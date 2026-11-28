@@ -16,7 +16,7 @@ INDEPENDENT_STRUCTURED_REVIEW_V1
   "title": "Method C Computational Cost Analysis Extended: PBS Self-Chaining Fully Configured, First Chained Job Queued, Autonomous HPC Execution Armed",
   "goal_id": "METHOD_C_COST_ANALYSIS_V1",
   "canonical_rules_sha256": "B1117C2B72931DEF23CA2C626F8F3469395906CC2878555467B648306BA44190",
-  "artifact_commit": "1c8ebbe55f9c7b029c08982bcb0ac927d646c4ed",
+  "artifact_commit": "284a7f26a9dc1972fcf77778b40810db1ee0ecfe",
   "checkpoint_artifact": "docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md",
   "checkpoint_artifact_sha256": "18DEC74E7065976EA48C905F7B29D1949550B153D0848A04F0E6A62D28D6CD7F",
   "research_contract": {
