@@ -1,21 +1,21 @@
 #!/bin/bash
-#PBS -N PK_COST_C2_NORM
+#PBS -N PK_COST_EXT_C2_N
 #PBS -l select=1:ncpus=1:mpiprocs=1:ompthreads=1:mem=8gb
 #PBS -l walltime=72:00:00
 #PBS -q entry_imfdfkmq
 #PBS -j oe
 #PBS -r n
-#PBS -o /scratchtemp/pr21vyci/runs/cost_analysis/case2_normal/pbs_execution.log
+#PBS -o /scratchtemp/pr21vyci/runs/cost_analysis_extended/case2_normal/pbs_execution.log
 #PBS -m abe
 #PBS -M pr21vyci@mailserver.tu-freiberg.de
 
 set -euo pipefail
 
-RUN_DIR="/scratchtemp/pr21vyci/runs/cost_analysis/case2_normal"
+RUN_DIR="/scratchtemp/pr21vyci/runs/cost_analysis_extended/case2_normal"
 mkdir -p "${RUN_DIR}"
 cd "${RUN_DIR}"
 
-export JOB_NAME="PK_COST_C2_NORM"
+export JOB_NAME="PK_COST_EXT_C2_N"
 export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
 
 if [ -f "${RUN_DIR}/job_notifications.sh" ]; then
@@ -35,7 +35,7 @@ module purge
 module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
 
 echo "================================================================="
-echo "Case 2 Normal Baseline Analysis (One-Shot Fixed Zone-Refined)"
+echo "Case 2 Area-Refined Normal Baseline Analysis (Redo)"
 echo "Host: $(hostname)"
 echo "Start time: $(date)"
 echo "Run directory: ${RUN_DIR}"
@@ -45,6 +45,6 @@ echo "================================================================="
 abaqus job=PK_COST_CASE2_NORMAL input=PK_COST_CASE2_NORMAL user=f42_mixed_uel.for cpus=1 interactive
 
 echo "================================================================="
-echo "Case 2 Normal Baseline Analysis Solver Finished"
+echo "Case 2 Area-Refined Normal Baseline Analysis Finished"
 echo "End time: $(date)"
 echo "================================================================="
