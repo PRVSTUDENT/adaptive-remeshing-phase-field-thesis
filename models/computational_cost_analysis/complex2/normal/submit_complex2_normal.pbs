@@ -1,5 +1,5 @@
 #!/bin/bash
-#PBS -N PK_COST_EXT_C2_N
+#PBS -N PK_COST_EXT_CPX2_N
 #PBS -l select=1:ncpus=1:mpiprocs=1:ompthreads=1:mem=8gb
 #PBS -l walltime=72:00:00
 #PBS -q entry_imfdfkmq
@@ -15,7 +15,7 @@ RUN_DIR="/scratchtemp/pr21vyci/runs/cost_analysis_extended/complex2_normal"
 mkdir -p "${RUN_DIR}"
 cd "${RUN_DIR}"
 
-export JOB_NAME="PK_COST_EXT_C2_N"
+export JOB_NAME="PK_COST_EXT_CPX2_N"
 export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
 
 if [ -f "${RUN_DIR}/job_notifications.sh" ]; then

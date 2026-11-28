@@ -8,10 +8,11 @@ Automated extraction and auditing of computational cost metrics from Abaqus run 
 - Total Abaqus increments and iterations (from .sta and .msg)
 - Peak memory usage (from .msg)
 - Element and node counts, active degrees of freedom (DOFs)
-- Output size on disk (ODB, logs, dat)
-- Method C specific metrics: adaptive cycle count, per-cycle wall time, per-cycle elements
+- Output size on disk: pre-purge scratch with exact additive breakdown (ODB, logs, temp solver, json, other) and post-purge retained size
+- Physical observables: peak RF2, terminal RF2, terminal displacement
+- Method C specific metrics: adaptive cycle count, per-transfer gate values (force continuity, healing), damage monotonicity
 
-Produces standardized JSON and CSV summaries conforming to METHOD_C_COST_ANALYSIS_V1.
+Produces standardized JSON and CSV summaries conforming to METHOD_C_COST_ANALYSIS_V1 / EXTENDED.
 """
 
 from __future__ import print_function, division
@@ -32,7 +33,6 @@ def parse_abaqus_log(log_path):
     with open(log_path, "r") as f:
         content = f.read()
 
-    # Look for: "Total CPU time: 123.45 seconds" or "User time: ... System time: ..."
     m_cpu = re.search(r"Total CPU time\s*:\s*([\d.]+)\s*seconds", content, re.IGNORECASE)
     if m_cpu:
         cpu_time_s = float(m_cpu.group(1))
@@ -63,14 +63,12 @@ def parse_abaqus_sta(sta_path):
     increments = 0
     cutbacks = 0
     steps = {}
-    current_step = 1
 
     with open(sta_path, "r") as f:
         for line in f:
             line_str = line.strip()
             if not line_str:
                 continue
-            # Header lines or dashes
             if line_str.startswith("SUMMARY") or line_str.startswith("STEP") or line_str.startswith("-") or line_str.startswith("STATUS"):
                 continue
             parts = line_str.split()
@@ -175,7 +173,7 @@ def parse_abaqus_inp_stats(inp_path):
                 in_u1 = False
                 in_u3 = False
                 u = l.upper()
-                if u.startswith("*NODE"):
+                if u.startswith("*NODE") and not u.startswith("*NODE PRINT") and not u.startswith("*NODE OUTPUT") and not u.startswith("*NODEFILE"):
                     in_nodes = True
                 elif "*ELEMENT" in u and "TYPE=U1" in u:
                     in_u1 = True
@@ -191,7 +189,6 @@ def parse_abaqus_inp_stats(inp_path):
 
     phys_elements = u1_elements + u3_elements
     total_elements = phys_elements * 3  # 3-layer formulation
-    # Layer 1 has 1 DOF (DOF 3); Layer 2 has 2 DOFs (DOFs 1, 2) => 3 DOFs per node + 2 for RP
     active_dofs = (nodes - 1) * 3 + 2 if nodes > 1 else 0
 
     return {
@@ -203,39 +200,104 @@ def parse_abaqus_inp_stats(inp_path):
     }
 
 
+def parse_abaqus_dat_forces(dat_path):
+    """Extracts peak RF2, terminal RF2, and terminal U2 from Abaqus .dat file for node set N_RP."""
+    if not os.path.isfile(dat_path):
+        return {"peak_rf2_kn": None, "terminal_rf2_kn": None, "terminal_u2_mm": None, "found": False}
+
+    u2_values = []
+    rf2_values = []
+
+    with open(dat_path, "r", errors="ignore") as f:
+        for line in f:
+            parts = line.strip().split()
+            if len(parts) >= 3 and parts[0] == "999999":
+                try:
+                    u2 = float(parts[1])
+                    rf2 = float(parts[2])
+                    u2_values.append(u2)
+                    rf2_values.append(rf2)
+                except ValueError:
+                    pass
+
+    if u2_values:
+        return {
+            "peak_rf2_kn": round(max(rf2_values), 6),
+            "terminal_rf2_kn": round(rf2_values[-1], 6),
+            "terminal_u2_mm": round(u2_values[-1], 6),
+            "found": True
+        }
+    return {"peak_rf2_kn": None, "terminal_rf2_kn": None, "terminal_u2_mm": None, "found": False}
+
+
 def compute_directory_output_size(run_dir):
-    """Computes disk usage of simulation outputs (ODB, log, dat, msg, sta, etc.)."""
-    total_bytes = 0
+    """
+    Computes disk usage of simulation outputs with exact additive pre-purge breakdown
+    and post-purge retained estimate.
+    """
     odb_bytes = 0
     logs_bytes = 0
+    temp_solver_bytes = 0
+    json_bytes = 0
+    other_bytes = 0
 
     if not os.path.isdir(run_dir):
-        return {"total_mb": 0.0, "odb_mb": 0.0, "logs_mb": 0.0}
+        return {
+            "pre_purge_total_mb": 0.0,
+            "odb_mb": 0.0,
+            "logs_mb": 0.0,
+            "temp_solver_mb": 0.0,
+            "json_mb": 0.0,
+            "other_mb": 0.0,
+            "post_purge_retained_mb": 0.0,
+            "breakdown_exact_sum": 0.0
+        }
 
-    for root, _, files in os.walk(run_dir):
+    for root, dirs, files in os.walk(run_dir):
         for f in files:
             fp = os.path.join(root, f)
-            sz = os.path.getsize(fp)
-            total_bytes += sz
+            try:
+                sz = os.path.getsize(fp)
+            except OSError:
+                sz = 0
             ext = os.path.splitext(f)[1].lower()
+            fn = f.lower()
+
             if ext == ".odb":
                 odb_bytes += sz
             elif ext in (".log", ".msg", ".sta", ".dat", ".prt"):
                 logs_bytes += sz
+            elif ext in (".sim", ".pac", ".res", ".stt", ".mdl", ".abq", ".023", ".cid", ".com", ".lck", ".sel") or "smabulk" in fn or "simdir" in root.lower():
+                temp_solver_bytes += sz
+            elif ext == ".json":
+                json_bytes += sz
+            else:
+                other_bytes += sz
+
+    total_pre_purge_bytes = odb_bytes + logs_bytes + temp_solver_bytes + json_bytes + other_bytes
+    retained_post_purge_bytes = logs_bytes + json_bytes + other_bytes
+
+    to_mb = lambda b: round(b / (1024.0 * 1024.0), 3)
 
     return {
-        "total_mb": round(total_bytes / (1024.0 * 1024.0), 2),
-        "odb_mb": round(odb_bytes / (1024.0 * 1024.0), 2),
-        "logs_mb": round(logs_bytes / (1024.0 * 1024.0), 2)
+        "pre_purge_total_mb": to_mb(total_pre_purge_bytes),
+        "odb_mb": to_mb(odb_bytes),
+        "logs_mb": to_mb(logs_bytes),
+        "temp_solver_mb": to_mb(temp_solver_bytes),
+        "json_mb": to_mb(json_bytes),
+        "other_mb": to_mb(other_bytes),
+        "post_purge_retained_mb": to_mb(retained_post_purge_bytes),
+        "breakdown_exact_sum": round(to_mb(odb_bytes) + to_mb(logs_bytes) + to_mb(temp_solver_bytes) + to_mb(json_bytes) + to_mb(other_bytes), 3)
     }
 
 
 def extract_normal_cost_metrics(run_dir, job_name):
-    """Extracts cost metrics for a normal (one-shot) baseline analysis."""
+    """Extracts complete cost and physical metrics for a normal (one-shot) baseline analysis."""
     log_info = parse_abaqus_log(os.path.join(run_dir, job_name + ".log"))
     sta_info = parse_abaqus_sta(os.path.join(run_dir, job_name + ".sta"))
     msg_info = parse_abaqus_msg(os.path.join(run_dir, job_name + ".msg"))
     inp_info = parse_abaqus_inp_stats(os.path.join(run_dir, job_name + ".inp"))
+    dat_forces = parse_abaqus_dat_forces(os.path.join(run_dir, job_name + ".dat"))
     disk_info = compute_directory_output_size(run_dir)
 
     wall_time = log_info["wall_time_s"] if log_info["wall_time_s"] > 0 else msg_info["wall_time_s"]
@@ -254,15 +316,24 @@ def extract_normal_cost_metrics(run_dir, job_name):
         "total_elements": inp_info["total_elements"],
         "nodes": inp_info["nodes"],
         "active_dofs": inp_info["active_dofs"],
-        "output_size_total_mb": disk_info["total_mb"],
-        "output_size_odb_mb": disk_info["odb_mb"],
-        "output_size_logs_mb": disk_info["logs_mb"]
+        "peak_rf2_kn": dat_forces["peak_rf2_kn"],
+        "terminal_rf2_kn": dat_forces["terminal_rf2_kn"],
+        "terminal_displacement_mm": dat_forces["terminal_u2_mm"],
+        "output_size_pre_purge_mb": disk_info["pre_purge_total_mb"],
+        "output_size_post_purge_retained_mb": disk_info["post_purge_retained_mb"],
+        "scratch_breakdown": {
+            "odb_mb": disk_info["odb_mb"],
+            "logs_mb": disk_info["logs_mb"],
+            "temp_solver_mb": disk_info["temp_solver_mb"],
+            "json_mb": disk_info["json_mb"],
+            "other_mb": disk_info["other_mb"],
+            "total_sum_mb": disk_info["breakdown_exact_sum"]
+        }
     }
 
 
 def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
-    """Extracts cost metrics for a Method C multi-cycle adaptive analysis."""
-    # Find full run summary
+    """Extracts complete cost, physical, and gate metrics for a Method C multi-cycle adaptive analysis."""
     summary_path = None
     if summary_json_name and os.path.isfile(os.path.join(run_dir, summary_json_name)):
         summary_path = os.path.join(run_dir, summary_json_name)
@@ -280,10 +351,33 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
     max_elements = 0
     max_dofs = 0
     terminal_elements = 0
+    peak_rf2_kn = 0.0
+    terminal_rf2_kn = 0.0
+    terminal_u2_mm = 0.0
+    gate_records = []
+    d_max_history = []
+    damage_monotonic = True
 
     if summary_path and os.path.isfile(summary_path):
         with open(summary_path, "r") as sf:
             s_data = json.load(sf)
+
+        peak_rf2_kn = s_data.get("peak_rf2_kn", 0.0)
+        terminal_rf2_kn = s_data.get("terminal_rf2_kn", 0.0)
+
+        # Check if pre-existing metrics json exists with pre-purge metrics
+        existing_metrics_path = None
+        for mf in glob.glob(os.path.join(run_dir, "*method_c_metrics.json")):
+            existing_metrics_path = mf
+            break
+        fallback_metrics = {}
+        if existing_metrics_path and os.path.isfile(existing_metrics_path):
+            try:
+                with open(existing_metrics_path, "r") as exf:
+                    fallback_metrics = json.load(exf)
+            except Exception:
+                pass
+
         cycles = s_data if isinstance(s_data, list) else s_data.get("cycles", [])
         for c in cycles:
             c_name = c.get("job_name", "")
@@ -292,7 +386,6 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
             c_msg = parse_abaqus_msg(os.path.join(run_dir, c_name + ".msg"))
             c_inp = parse_abaqus_inp_stats(os.path.join(run_dir, c_name + ".inp"))
 
-            # Wall time: prefer orchestrator elapsed if > 0, then log elapsed, then msg elapsed
             c_wall = c.get("elapsed_seconds")
             if c_wall is None or c_wall == 0.0:
                 c_wall = c_log["wall_time_s"] if c_log["wall_time_s"] > 0 else c_msg["wall_time_s"]
@@ -309,6 +402,23 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
             dofs = c_inp["active_dofs"]
             max_dofs = max(max_dofs, dofs)
 
+            d_max = c.get("max_damage", 0.0)
+            if d_max_history and (d_max < d_max_history[-1] - 1e-5):
+                damage_monotonic = False
+            d_max_history.append(d_max)
+
+            if c.get("terminal_u2_mm") is not None:
+                terminal_u2_mm = c["terminal_u2_mm"]
+
+            gr = c.get("gate_results")
+            if gr:
+                gate_records.append({
+                    "cycle": c.get("cycle"),
+                    "force_continuity_delta_pct": gr.get("force_continuity_delta_pct"),
+                    "force_continuity_pass": gr.get("force_continuity_pass"),
+                    "zero_healing_pass": gr.get("zero_healing_pass")
+                })
+
             cycle_data.append({
                 "cycle": c.get("cycle"),
                 "job_name": c_name,
@@ -318,8 +428,21 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
                 "iterations": c_msg["total_iterations"],
                 "elements": phys_elems,
                 "nodes": c.get("mesh_nodes", c_inp["nodes"]),
-                "d_max": c.get("max_damage", 0.0)
+                "d_max": d_max
             })
+
+        # Apply fallback from pre-purge metrics if raw solver files were already cleaned
+        if fallback_metrics:
+            if total_cpu_s == 0.0 and fallback_metrics.get("cpu_time_s", 0.0) > 0.0:
+                total_cpu_s = fallback_metrics["cpu_time_s"]
+            if total_increments == 0 and fallback_metrics.get("total_increments", 0) > 0:
+                total_increments = fallback_metrics["total_increments"]
+            if total_iterations == 0 and fallback_metrics.get("total_iterations", 0) > 0:
+                total_iterations = fallback_metrics["total_iterations"]
+            if max_peak_memory_mb == 0.0 and fallback_metrics.get("peak_memory_mb", 0.0) > 0.0:
+                max_peak_memory_mb = fallback_metrics["peak_memory_mb"]
+            if max_dofs == 0 and fallback_metrics.get("peak_active_dofs", 0) > 0:
+                max_dofs = fallback_metrics["peak_active_dofs"]
 
     disk_info = compute_directory_output_size(run_dir)
 
@@ -335,18 +458,30 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
         "terminal_elements": terminal_elements,
         "peak_elements": max_elements,
         "peak_active_dofs": max_dofs,
-        "output_size_total_mb": disk_info["total_mb"],
-        "output_size_odb_mb": disk_info["odb_mb"],
-        "output_size_logs_mb": disk_info["logs_mb"],
+        "peak_rf2_kn": peak_rf2_kn,
+        "terminal_rf2_kn": terminal_rf2_kn,
+        "terminal_displacement_mm": terminal_u2_mm,
+        "damage_monotonicity": "PASS (monotonically non-decreasing)" if damage_monotonic else "VIOLATED",
+        "per_transfer_gates": gate_records,
+        "output_size_pre_purge_mb": disk_info["pre_purge_total_mb"],
+        "output_size_post_purge_retained_mb": disk_info["post_purge_retained_mb"],
+        "scratch_breakdown": {
+            "odb_mb": disk_info["odb_mb"],
+            "logs_mb": disk_info["logs_mb"],
+            "temp_solver_mb": disk_info["temp_solver_mb"],
+            "json_mb": disk_info["json_mb"],
+            "other_mb": disk_info["other_mb"],
+            "total_sum_mb": disk_info["breakdown_exact_sum"]
+        },
         "per_cycle_metrics": cycle_data
     }
 
 
 def generate_case_comparison(case_id, normal_metrics, method_c_metrics, out_json_path, out_csv_path):
-    """Generates comparative cost analysis JSON and CSV."""
+    """Generates comparative cost analysis JSON and CSV conforming to METHOD_C_COST_ANALYSIS_V1/EXTENDED."""
     def calc_ratio(mc_val, norm_val):
-        if norm_val > 0:
-            return round(mc_val / float(norm_val), 4)
+        if norm_val is not None and norm_val > 0 and mc_val is not None:
+            return round(float(mc_val) / float(norm_val), 4)
         return 0.0
 
     comparison = {
@@ -388,13 +523,35 @@ def generate_case_comparison(case_id, normal_metrics, method_c_metrics, out_json
                 "method_c": method_c_metrics["peak_memory_mb"],
                 "ratio_mc_to_normal": calc_ratio(method_c_metrics["peak_memory_mb"], normal_metrics["peak_memory_mb"])
             },
-            "output_size_total_mb": {
-                "normal": normal_metrics["output_size_total_mb"],
-                "method_c": method_c_metrics["output_size_total_mb"],
-                "ratio_mc_to_normal": calc_ratio(method_c_metrics["output_size_total_mb"], normal_metrics["output_size_total_mb"])
+            "output_size_pre_purge_mb": {
+                "normal": normal_metrics["output_size_pre_purge_mb"],
+                "method_c": method_c_metrics["output_size_pre_purge_mb"],
+                "ratio_mc_to_normal": calc_ratio(method_c_metrics["output_size_pre_purge_mb"], normal_metrics["output_size_pre_purge_mb"])
+            },
+            "output_size_post_purge_retained_mb": {
+                "normal": normal_metrics["output_size_post_purge_retained_mb"],
+                "method_c": method_c_metrics["output_size_post_purge_retained_mb"],
+                "ratio_mc_to_normal": calc_ratio(method_c_metrics["output_size_post_purge_retained_mb"], normal_metrics["output_size_post_purge_retained_mb"])
+            },
+            "peak_rf2_kn": {
+                "normal": normal_metrics["peak_rf2_kn"],
+                "method_c": method_c_metrics["peak_rf2_kn"],
+                "ratio_mc_to_normal": calc_ratio(method_c_metrics["peak_rf2_kn"], normal_metrics["peak_rf2_kn"])
+            },
+            "terminal_rf2_kn": {
+                "normal": normal_metrics["terminal_rf2_kn"],
+                "method_c": method_c_metrics["terminal_rf2_kn"],
+                "ratio_mc_to_normal": calc_ratio(method_c_metrics["terminal_rf2_kn"], normal_metrics["terminal_rf2_kn"])
+            },
+            "terminal_displacement_mm": {
+                "normal": normal_metrics["terminal_displacement_mm"],
+                "method_c": method_c_metrics["terminal_displacement_mm"],
+                "ratio_mc_to_normal": calc_ratio(method_c_metrics["terminal_displacement_mm"], normal_metrics["terminal_displacement_mm"])
             }
         },
         "method_c_cycles": method_c_metrics["total_cycles"],
+        "damage_monotonicity": method_c_metrics.get("damage_monotonicity", "N/A"),
+        "per_transfer_gates": method_c_metrics.get("per_transfer_gates", []),
         "normal_raw": normal_metrics,
         "method_c_raw": method_c_metrics
     }
@@ -414,7 +571,17 @@ def generate_case_comparison(case_id, normal_metrics, method_c_metrics, out_json
         cf.write("Elements (Physical),%d,%d (term),%.4f\n" % (m["elements"]["normal_fixed"], m["elements"]["method_c_terminal"], m["elements"]["ratio_terminal_to_normal"]))
         cf.write("Active DOFs,%d,%d,%.4f\n" % (m["dofs"]["normal_fixed"], m["dofs"]["method_c_peak"], m["dofs"]["ratio_mc_to_normal"]))
         cf.write("Peak Memory (MB),%.1f,%.1f,%.4f\n" % (m["peak_memory_mb"]["normal"], m["peak_memory_mb"]["method_c"], m["peak_memory_mb"]["ratio_mc_to_normal"]))
-        cf.write("Output Size (MB),%.2f,%.2f,%.4f\n" % (m["output_size_total_mb"]["normal"], m["output_size_total_mb"]["method_c"], m["output_size_total_mb"]["ratio_mc_to_normal"]))
+        cf.write("Output Size Pre-Purge (MB),%.2f,%.2f,%.4f\n" % (m["output_size_pre_purge_mb"]["normal"], m["output_size_pre_purge_mb"]["method_c"], m["output_size_pre_purge_mb"]["ratio_mc_to_normal"]))
+        cf.write("Output Size Post-Purge Retained (MB),%.2f,%.2f,%.4f\n" % (m["output_size_post_purge_retained_mb"]["normal"], m["output_size_post_purge_retained_mb"]["method_c"], m["output_size_post_purge_retained_mb"]["ratio_mc_to_normal"]))
+        norm_peak = m["peak_rf2_kn"]["normal"] if m["peak_rf2_kn"]["normal"] is not None else 0.0
+        mc_peak = m["peak_rf2_kn"]["method_c"] if m["peak_rf2_kn"]["method_c"] is not None else 0.0
+        cf.write("Peak RF2 (kN),%.6f,%.6f,%.4f\n" % (norm_peak, mc_peak, m["peak_rf2_kn"]["ratio_mc_to_normal"]))
+        norm_term = m["terminal_rf2_kn"]["normal"] if m["terminal_rf2_kn"]["normal"] is not None else 0.0
+        mc_term = m["terminal_rf2_kn"]["method_c"] if m["terminal_rf2_kn"]["method_c"] is not None else 0.0
+        cf.write("Terminal RF2 (kN),%.6f,%.6f,%.4f\n" % (norm_term, mc_term, m["terminal_rf2_kn"]["ratio_mc_to_normal"]))
+        norm_u2 = m["terminal_displacement_mm"]["normal"] if m["terminal_displacement_mm"]["normal"] is not None else 0.0
+        mc_u2 = m["terminal_displacement_mm"]["method_c"] if m["terminal_displacement_mm"]["method_c"] is not None else 0.0
+        cf.write("Terminal Displacement (mm),%.6f,%.6f,%.4f\n" % (norm_u2, mc_u2, m["terminal_displacement_mm"]["ratio_mc_to_normal"]))
     print("Saved comparison CSV to: %s" % out_csv_path)
 
     return comparison
@@ -425,7 +592,7 @@ def parse_cli():
     parser = argparse.ArgumentParser(description="Extract cost metrics from Abaqus run directories")
     parser.add_argument("--dir", default=None, help="Run directory")
     parser.add_argument("--job", default=None, help="Job name (for normal analysis)")
-    parser.add_argument("--case", type=int, default=1, help="Benchmark case ID (1, 2, 3, 5)")
+    parser.add_argument("--case", default="1", help="Benchmark case ID (case1, case2, case3, case5, novel, complex1, complex2, complex3)")
     parser.add_argument("--mode", choices=["normal", "method_c", "compare"], default="normal", help="Analysis mode")
     parser.add_argument("--normal-dir", default=None, help="Normal run dir for compare")
     parser.add_argument("--method-c-dir", default=None, help="Method C run dir for compare")
@@ -437,8 +604,8 @@ def parse_cli():
 if __name__ == "__main__":
     args = parse_cli()
     if args.mode == "normal":
-        job = args.job or ("PK_COST_CASE%d_NORMAL" % args.case)
-        metrics = extract_normal_cost_metrics(args.dir, job)
+        job = args.job or ("PK_COST_CASE%s_NORMAL" % str(args.case).replace("case", ""))
+        metrics = extract_normal_cost_metrics(args.dir or ".", job)
         print(json.dumps(metrics, indent=2))
         if args.out_json:
             with open(args.out_json, "w") as jf:
@@ -448,19 +615,35 @@ if __name__ == "__main__":
             with open(args.out_csv, "w") as cf:
                 cf.write("Metric,Value\n")
                 for k, v in metrics.items():
-                    cf.write("%s,%s\n" % (k, str(v)))
+                    if isinstance(v, dict):
+                        for sub_k, sub_v in v.items():
+                            cf.write("%s.%s,%s\n" % (k, sub_k, str(sub_v)))
+                    else:
+                        cf.write("%s,%s\n" % (k, str(v)))
             print("Wrote normal metrics to: %s" % args.out_csv)
     elif args.mode == "method_c":
-        metrics = extract_method_c_cost_metrics(args.dir)
+        metrics = extract_method_c_cost_metrics(args.dir or ".")
         print(json.dumps(metrics, indent=2))
         if args.out_json:
             with open(args.out_json, "w") as jf:
                 json.dump(metrics, jf, indent=2)
             print("Wrote Method C metrics to: %s" % args.out_json)
+        if args.out_csv:
+            with open(args.out_csv, "w") as cf:
+                cf.write("Metric,Value\n")
+                for k, v in metrics.items():
+                    if isinstance(v, dict):
+                        for sub_k, sub_v in v.items():
+                            cf.write("%s.%s,%s\n" % (k, sub_k, str(sub_v)))
+                    elif isinstance(v, list):
+                        cf.write("%s,%d items\n" % (k, len(v)))
+                    else:
+                        cf.write("%s,%s\n" % (k, str(v)))
+            print("Wrote Method C metrics to: %s" % args.out_csv)
     elif args.mode == "compare":
-        n_job = args.job or ("PK_COST_CASE%d_NORMAL" % args.case)
+        n_job = args.job or ("PK_COST_CASE%s_NORMAL" % str(args.case).replace("case", ""))
         n_metrics = extract_normal_cost_metrics(args.normal_dir or args.dir, n_job)
         mc_metrics = extract_method_c_cost_metrics(args.method_c_dir or args.dir)
-        out_j = args.out_json or ("case%d_cost_comparison.json" % args.case)
-        out_c = args.out_csv or ("case%d_cost_comparison.csv" % args.case)
-        generate_case_comparison(args.case, n_metrics, mc_metrics, out_j, out_c)
+        out_j = args.out_json or ("case%s_cost_comparison.json" % str(args.case))
+        out_c = args.out_csv or ("case%s_cost_comparison.csv" % str(args.case))
+        generate_case_comparison(str(args.case), n_metrics, mc_metrics, out_j, out_c)
