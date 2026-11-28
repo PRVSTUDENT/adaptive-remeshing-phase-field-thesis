@@ -9,7 +9,8 @@
 #PBS -m abe
 #PBS -M pr21vyci@mailserver.tu-freiberg.de
 
-set -euo pipefail
+# Set non-fatal mode for execution so downstream chain steps ALWAYS run
+set -uo pipefail
 
 RUN_DIR="/scratchtemp/pr21vyci/runs/cost_analysis_extended/complex1_method_c"
 mkdir -p "${RUN_DIR}"
@@ -35,16 +36,48 @@ module purge
 module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
 
 echo "================================================================="
-echo "PK_COST_EXT_C1_MC Adaptive Analysis (Method C In-Job Campaign)"
+echo "Complex Problem 1 Adaptive Analysis (Method C In-Job Campaign)"
 echo "Host: $(hostname)"
 echo "Start time: $(date)"
 echo "Run directory: ${RUN_DIR}"
 echo "================================================================="
 
 # Execute in-allocation Python campaign runner on 1 CPU
-python3 run_two_hole_campaign.py --run-dir . --publish-dir . --cpus 1 --max-cycles 10
+SOLVER_EXIT=0
+python3 run_two_hole_campaign.py --run-dir . --publish-dir . --cpus 1 --max-cycles 10 || SOLVER_EXIT=$?
+
+if [ ${SOLVER_EXIT} -eq 0 ]; then
+    echo "SUCCESS (exit code 0)" > "${RUN_DIR}/STATUS"
+else
+    echo "FAILED (exit code ${SOLVER_EXIT})" > "${RUN_DIR}/STATUS"
+fi
 
 echo "================================================================="
-echo "PK_COST_EXT_C1_MC Adaptive Analysis Campaign Finished"
+echo "Extracting computational cost metrics..."
+echo "================================================================="
+python3 /scratchtemp/pr21vyci/runs/cost_analysis_extended/extract_cost_metrics.py \
+    --mode method_c \
+    --dir "${RUN_DIR}" \
+    --case complex1 \
+    --out-json "${RUN_DIR}/complex1_method_c_metrics.json" \
+    --out-csv "${RUN_DIR}/complex1_method_c_metrics.csv" || echo "WARNING: Metrics extraction failed"
+
+echo "================================================================="
+echo "Purging bulky scratch files to preserve /scratchtemp capacity..."
+echo "================================================================="
+rm -f "${RUN_DIR}"/*.odb "${RUN_DIR}"/*.res "${RUN_DIR}"/*.pac "${RUN_DIR}"/*.stt "${RUN_DIR}"/*.023 "${RUN_DIR}"/*.mdl "${RUN_DIR}"/*.abq "${RUN_DIR}"/*.sel "${RUN_DIR}"/*.sim || true
+rm -rf "${RUN_DIR}"/*.simdir || true
+
+echo "================================================================="
+echo "Submitting next chained job: /scratchtemp/pr21vyci/runs/cost_analysis_extended/complex2_method_c/submit_complex2_method_c.pbs"
+echo "================================================================="
+if [ -f "/scratchtemp/pr21vyci/runs/cost_analysis_extended/complex2_method_c/submit_complex2_method_c.pbs" ]; then
+    /opt/pbs/bin/qsub "/scratchtemp/pr21vyci/runs/cost_analysis_extended/complex2_method_c/submit_complex2_method_c.pbs" || echo "ERROR: Chained qsub submission failed for /scratchtemp/pr21vyci/runs/cost_analysis_extended/complex2_method_c/submit_complex2_method_c.pbs"
+else
+    echo "ERROR: Next script /scratchtemp/pr21vyci/runs/cost_analysis_extended/complex2_method_c/submit_complex2_method_c.pbs not found!"
+fi
+
+echo "================================================================="
+echo "Complex Problem 1 Adaptive Analysis (Method C In-Job Campaign) Finished"
 echo "End time: $(date)"
 echo "================================================================="

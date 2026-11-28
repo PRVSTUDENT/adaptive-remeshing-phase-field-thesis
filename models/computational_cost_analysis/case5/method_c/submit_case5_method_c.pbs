@@ -1,0 +1,83 @@
+#!/bin/bash
+#PBS -N PK_COST_EXT_C5_MC
+#PBS -l select=1:ncpus=1:mpiprocs=1:ompthreads=1:mem=8gb
+#PBS -l walltime=72:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c/pbs_execution.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+# Set non-fatal mode for execution so downstream chain steps ALWAYS run
+set -uo pipefail
+
+RUN_DIR="/scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c"
+mkdir -p "${RUN_DIR}"
+cd "${RUN_DIR}"
+
+export JOB_NAME="PK_COST_EXT_C5_MC"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+
+if [ -f "${RUN_DIR}/job_notifications.sh" ]; then
+    source "${RUN_DIR}/job_notifications.sh"
+elif [ -f "${HOME}/projects/adaptive-remeshing/scripts/hpc/notifications/job_notifications.sh" ]; then
+    source "${HOME}/projects/adaptive-remeshing/scripts/hpc/notifications/job_notifications.sh"
+fi
+
+if type notification_load_config >/dev/null 2>&1; then
+    notification_load_config
+    notification_install_terminal_trap
+    notify_start
+fi
+
+if ! type module >/dev/null 2>&1; then source /etc/profile.d/lmod.sh; fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+
+echo "================================================================="
+echo "Case 5 Method C Adaptive Analysis (Single-Job Multi-Cycle Orchestrator)"
+echo "Host: $(hostname)"
+echo "Start time: $(date)"
+echo "Run directory: ${RUN_DIR}"
+echo "================================================================="
+
+# Execute in-allocation Python campaign runner on 1 CPU
+SOLVER_EXIT=0
+python3 case5_single_job_orchestrator.py --run-dir "${RUN_DIR}" --cpus 1 --n-adaptive-steps 12 --load-increment 0.0005 --coarse-u2 0.0050 || SOLVER_EXIT=$?
+
+if [ ${SOLVER_EXIT} -eq 0 ]; then
+    echo "SUCCESS (exit code 0)" > "${RUN_DIR}/STATUS"
+else
+    echo "FAILED (exit code ${SOLVER_EXIT})" > "${RUN_DIR}/STATUS"
+fi
+
+echo "================================================================="
+echo "Extracting computational cost metrics..."
+echo "================================================================="
+python3 /scratchtemp/pr21vyci/runs/cost_analysis_extended/extract_cost_metrics.py \
+    --mode method_c \
+    --dir "${RUN_DIR}" \
+    --case case5 \
+    --out-json "${RUN_DIR}/case5_method_c_metrics.json" \
+    --out-csv "${RUN_DIR}/case5_method_c_metrics.csv" || echo "WARNING: Metrics extraction failed"
+
+echo "================================================================="
+echo "Purging bulky scratch files to preserve /scratchtemp capacity..."
+echo "================================================================="
+rm -f "${RUN_DIR}"/*.odb "${RUN_DIR}"/*.res "${RUN_DIR}"/*.pac "${RUN_DIR}"/*.stt "${RUN_DIR}"/*.023 "${RUN_DIR}"/*.mdl "${RUN_DIR}"/*.abq "${RUN_DIR}"/*.sel "${RUN_DIR}"/*.sim || true
+rm -rf "${RUN_DIR}"/*.simdir || true
+
+echo "================================================================="
+echo "Submitting next chained job: /scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_method_c/submit_novel_method_c.pbs"
+echo "================================================================="
+if [ -f "/scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_method_c/submit_novel_method_c.pbs" ]; then
+    /opt/pbs/bin/qsub "/scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_method_c/submit_novel_method_c.pbs" || echo "ERROR: Chained qsub submission failed for /scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_method_c/submit_novel_method_c.pbs"
+else
+    echo "ERROR: Next script /scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_method_c/submit_novel_method_c.pbs not found!"
+fi
+
+echo "================================================================="
+echo "Case 5 Method C Adaptive Analysis (Single-Job Multi-Cycle Orchestrator) Finished"
+echo "End time: $(date)"
+echo "================================================================="

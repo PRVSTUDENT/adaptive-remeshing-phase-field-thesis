@@ -9,7 +9,8 @@
 #PBS -m abe
 #PBS -M pr21vyci@mailserver.tu-freiberg.de
 
-set -euo pipefail
+# Set non-fatal mode for execution so downstream chain steps ALWAYS run
+set -uo pipefail
 
 RUN_DIR="/scratchtemp/pr21vyci/runs/cost_analysis_extended/complex3_normal"
 mkdir -p "${RUN_DIR}"
@@ -35,7 +36,7 @@ module purge
 module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
 
 echo "================================================================="
-echo "PK_COST_C3_NORMAL Baseline Analysis (One-Shot Zone-Refined)"
+echo "Complex Problem 3 Area-Refined Normal Baseline Analysis"
 echo "Host: $(hostname)"
 echo "Start time: $(date)"
 echo "Run directory: ${RUN_DIR}"
@@ -43,9 +44,42 @@ echo "================================================================="
 
 # Execute Abaqus solver on 1 CPU
 rm -f PK_COST_C3_NORMAL.lck
-abaqus job=PK_COST_C3_NORMAL input=PK_COST_C3_NORMAL user=f42_mixed_uel.for cpus=1 interactive
+SOLVER_EXIT=0
+abaqus job=PK_COST_C3_NORMAL input=PK_COST_C3_NORMAL user=f42_mixed_uel.for cpus=1 interactive || SOLVER_EXIT=$?
+
+if [ ${SOLVER_EXIT} -eq 0 ]; then
+    echo "SUCCESS (exit code 0)" > "${RUN_DIR}/STATUS"
+else
+    echo "FAILED (exit code ${SOLVER_EXIT})" > "${RUN_DIR}/STATUS"
+fi
 
 echo "================================================================="
-echo "PK_COST_C3_NORMAL Baseline Analysis Solver Finished"
+echo "Extracting computational cost metrics..."
+echo "================================================================="
+python3 /scratchtemp/pr21vyci/runs/cost_analysis_extended/extract_cost_metrics.py \
+    --mode normal \
+    --dir "${RUN_DIR}" \
+    --job PK_COST_C3_NORMAL \
+    --case complex3 \
+    --out-json "${RUN_DIR}/complex3_normal_metrics.json" \
+    --out-csv "${RUN_DIR}/complex3_normal_metrics.csv" || echo "WARNING: Metrics extraction failed"
+
+echo "================================================================="
+echo "Purging bulky scratch files to preserve /scratchtemp capacity..."
+echo "================================================================="
+rm -f "${RUN_DIR}"/*.odb "${RUN_DIR}"/*.res "${RUN_DIR}"/*.pac "${RUN_DIR}"/*.stt "${RUN_DIR}"/*.023 "${RUN_DIR}"/*.mdl "${RUN_DIR}"/*.abq "${RUN_DIR}"/*.sel "${RUN_DIR}"/*.sim || true
+rm -rf "${RUN_DIR}"/*.simdir || true
+
+echo "================================================================="
+echo "Submitting next chained job: /scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c/submit_case5_method_c.pbs"
+echo "================================================================="
+if [ -f "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c/submit_case5_method_c.pbs" ]; then
+    /opt/pbs/bin/qsub "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c/submit_case5_method_c.pbs" || echo "ERROR: Chained qsub submission failed for /scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c/submit_case5_method_c.pbs"
+else
+    echo "ERROR: Next script /scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c/submit_case5_method_c.pbs not found!"
+fi
+
+echo "================================================================="
+echo "Complex Problem 3 Area-Refined Normal Baseline Analysis Finished"
 echo "End time: $(date)"
 echo "================================================================="
