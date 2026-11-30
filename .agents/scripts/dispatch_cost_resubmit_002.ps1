@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 . "$PSScriptRoot/Invoke-ChatGPTBridge.ps1"
 
 $handoffId = "HND-METHOD-C-COST-RESUBMIT-002"
-$commitSha = "06bb7676645992614abcf67fdeace12bb2bf21cd"
+$commitSha = "57708bacd89d817c461877d65a707828b8bdc7fc"
 $reportSha = "55A710288665B7E13813D0FF2835728DE5D019EA71506D7112CDF0423001D1C9"
 
 $reviewPayload = @{
