@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 
 $handoffId = "HND-METHOD-C-COST-EXT-005"
 $commitSha = "39af37195c608167fb9244dc87d44a0ae3ec5b73"
-$pushedCommitSha = "39af37195c608167fb9244dc87d44a0ae3ec5b73"
+$pushedCommitSha = "001651294a1faf18336a300ec4d8b0409f8f81b6"
 $reportSha = "64E4D8227F8485B4C551B3638895E289D9709D55A3DC489395AB409E4143E765"
 
 $reviewPayload = @{
