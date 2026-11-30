@@ -137,3 +137,40 @@ All 14 extended-chain runs across 8 benchmarks are fully verified:
 - **Cluster State**: Clean. Zero jobs running or queued.
 - **Bitwise Frozen UEL**: `CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6` verified across all directories.
 - **Master Continuation Goal**: `METHOD_C_COST_ANALYSIS_EXTENDED_V1` strictly remains `OPEN`.
+
+---
+
+## Part 4: Dispatch HND-METHOD-C-COST-C5N-001 — Case 5 Normal Resubmission with Raised UEL Capacity (N_CAPACITY = 200,000)
+
+### 1. Review Directive & Rationale
+- **Bridge Review Response**: `cost_extended_005_response.json` returned `decision: INSUFFICIENT_EVIDENCE` for `HND-METHOD-C-COST-EXT-005`.
+- **Review Summary**: The consolidated computational cost report (commit `b5f63b9a`, SHA `CBBC436B...`) was verified and approved, but final closeout was held pending the user's directive (30 Nov 2026 ~20:02): raise the UEL capacity limit and resubmit Case 5 normal to obtain a genuine speedup rather than leaving Case 5 as `N/A (monolithic capacity wall)`.
+- **Subtask Goal ID**: `METHOD_C_COST_ANALYSIS_CASE5_N_CAPACITY_V1`.
+- **Task ID**: `METHOD-C-COST-CASE5-N-CAPACITY`.
+
+### 2. Implementation of UEL Capacity Increase
+- In `models/pandey_kumar_mode1/f42_mixed_uel.for`, `PARAMETER(N_CAPACITY=150000)` was raised to `PARAMETER(N_CAPACITY=200000)` across all three coupled subroutines sharing `COMMON /CB_STATE_TRANS/`:
+  - `UEXTERNALDB` (line 65): array dimension allocation;
+  - `UEL` (line 171): bounds check at line 242 (`PHYSIDX .GT. N_CAPACITY`);
+  - `UMAT` (line 845): companion visualizer element bounds check at line 888.
+- **Formulation Preservation**: Exactly 3 lines changed in the entire 907-line subroutine. The phase-field UEL mathematical formulation, energy calculation, and history field update are 100% bitwise preserved.
+- **Hashes**:
+  - Old UEL SHA-256: `CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6`
+  - New UEL SHA-256: `D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114`
+- Committed and pushed to GitHub `origin/main` at commit `470412cca`.
+
+### 3. Submission Script & Standalone Safeguards
+- In `models/computational_cost_analysis/case5/normal/submit_case5_normal.pbs`:
+  - Removed downstream chaining to `novel_normal` to ensure standalone execution.
+  - Committed and pushed at commit `9f7b6b812`.
+- Staged to cluster directory `/scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_normal/`:
+  - Uploaded updated `f42_mixed_uel.for` (verified SHA `d9c47d11...`).
+  - Uploaded updated `submit_case5_normal.pbs`.
+  - Cleaned all previous run artifacts (`STATUS`, `.msg`, `.prt`, `.dat`, `.com`, `.env`, `.lck`, `pbs_execution.log`, metrics files).
+
+### 4. Cluster Execution & Accounting
+- Submitted via plain `qsub` as **PBS Job `1425228.mmaster02`** (PK_COST_EXT_C5_N).
+- Queue: routed to `normal_imfdfkmq` (1 CPU, 8 GB RAM, 72h walltime).
+- Cumulative PBS submissions: exactly **101** (73 baseline + 27 cost jobs + 1 resubmission).
+- Active session retained (`active: true`) by `gemini-antigravity`.
+- Standing goals: `METHOD_C_COST_ANALYSIS_CASE5_N_CAPACITY_V1` and `METHOD_C_COST_ANALYSIS_EXTENDED_V1` strictly remain **`OPEN`**.
