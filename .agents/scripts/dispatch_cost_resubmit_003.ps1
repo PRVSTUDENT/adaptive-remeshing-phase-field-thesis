@@ -8,6 +8,7 @@ $ErrorActionPreference = "Stop"
 
 $handoffId = "HND-METHOD-C-COST-RESUBMIT-003"
 $commitSha = "b5f63b9ab1b949c2951403d90e5b8641b97350fd"
+$pushedCommitSha = "c8adfe96947b19da217bb7d5f0e34c679e96e73c"
 $reportSha = "CBBC436BCE0BBF89110729694F5DA0BD302D44F77BBD8621DE761200BB6429C3"
 
 $reviewPayload = @{
@@ -18,7 +19,7 @@ $reviewPayload = @{
     master_goal_status = "OPEN"
     parent_continuation_goal = "METHOD_C_COST_ANALYSIS_EXTENDED_V1"
     report_commit_sha = $commitSha
-    pushed_commit_sha = $commitSha
+    pushed_commit_sha = $pushedCommitSha
     checkpoint_artifact = "docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md"
     checkpoint_artifact_sha256 = $reportSha
     research_contract = @{
