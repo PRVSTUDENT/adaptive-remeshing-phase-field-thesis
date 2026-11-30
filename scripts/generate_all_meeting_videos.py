@@ -64,11 +64,11 @@ def render_case1(out_dir, videos_dir):
     for x in np.linspace(0.1, 0.9, 9):
         ax.plot([x-0.02, x+0.02], [-0.02, -0.02], color="#25384c", lw=1.5)
         ax.plot(x, -0.01, marker="o", color="#187ba1", markersize=4)
-    ax.annotate("Bottom edge restrained: u_y = 0", (0.5, 0.0), (0.5, -0.10),
-                fontsize=15, ha="center", arrowprops=dict(arrowstyle="->", color="#187ba1", lw=2))
     ax.plot(0.5, 0.0, marker="^", color="#25384c", markersize=10)
-    ax.annotate("Midpoint pinned: u_x = 0", (0.5, 0.0), (0.1, -0.10),
-                fontsize=14, arrowprops=dict(arrowstyle="->", color="#25384c"))
+    ax.annotate("Midpoint pinned: u_x = 0", (0.48, -0.015), (0.16, -0.08),
+                fontsize=13.5, ha="center", arrowprops=dict(arrowstyle="->", color="#25384c", lw=1.8))
+    ax.annotate("Bottom edge restrained: u_y = 0", (0.80, 0.0), (0.80, -0.08),
+                fontsize=13.5, ha="center", arrowprops=dict(arrowstyle="->", color="#187ba1", lw=1.8))
     for x in np.linspace(0.1, 0.9, 9):
         ax.annotate("", (x, 1.08), (x, 1.01), arrowprops=dict(arrowstyle="-|>", color="#bd3845", lw=2.5))
     ax.annotate("Top edge vertical displacement: u_y (EDGE_PULL), u_x = 0", (0.5, 1.0), (0.5, 1.12),
@@ -180,9 +180,7 @@ def render_case5(out_dir, videos_dir):
     ax = fig.add_axes([0.28, 0.12, 0.48, 0.72])
     ax.set_aspect("equal"); ax.set_xlim(-0.15, 1.15); ax.set_ylim(-0.15, 1.15); ax.axis("off")
     ax.add_patch(Rectangle((0, 0), 1.0, 1.0, facecolor="white", edgecolor="#25384c", lw=2.5))
-    ax.plot([0, 0.5], [0.5, 0.5], color="#bd3845", lw=4.5)
-    ax.plot(0.5, 0.5, marker="o", color="#bd3845", markersize=7)
-    # 7 holes
+    # 7 holes (Paper Table 6 / Section 4.6: natural crack initiation, no initial notch)
     holes = [
         (0.15, 0.40, 0.10), (0.50, 0.55, 0.10), (0.85, 0.50, 0.10),
         (0.30, 0.60, 0.05), (0.70, 0.60, 0.05), (0.40, 0.35, 0.05), (0.65, 0.35, 0.05)
@@ -202,8 +200,6 @@ def render_case5(out_dir, videos_dir):
         ax.annotate("", (x, 1.08), (x, 1.01), arrowprops=dict(arrowstyle="-|>", color="#bd3845", lw=2.5))
     ax.annotate("Top edge vertical displacement: u_y (EDGE_PULL), u_x = 0", (0.5, 1.0), (0.5, 1.12),
                 fontsize=15, ha="center", weight="bold", color="#bd3845")
-    ax.annotate("Notch a_0 = 0.5 mm\nat y = 0.5 mm", (0.25, 0.5), (0.05, 0.65),
-                fontsize=15, arrowprops=dict(arrowstyle="->", lw=2))
     fig.text(0.06, 0.15,
              "Material & Phase-Field Properties:\n"
              "E = 210.0 GPa\nnu = 0.30\n"
@@ -326,11 +322,11 @@ def render_lpanel(out_dir, videos_dir):
                 fontsize=14, weight="bold", color="#187ba1", arrowprops=dict(arrowstyle="->", color="#187ba1", lw=2))
     fig.text(0.06, 0.15,
              "Material & Phase-Field Properties:\n"
-             "E = 25.85 GPa (25,850 N/mm2)\nnu = 0.18\n"
-             "l_0 = 5.0 mm\n"
+             "E = 25.84 GPa (25,840 N/mm2)\nnu = 0.18\n"
+             "l_0 = 3.125 mm\n"
              "G_c = 0.000095 kN/mm (0.095 N/mm)\n"
              "k_res = 1.0e-7\n"
-             "h_ref = 2.0 mm (< l_0/2 = 2.5 mm)\n"
+             "h_ref = 1.50 mm (< l_0/2 = 1.5625 mm)\n"
              "Dynamic adaptive corridor tracking\n"
              "Step 1 Re-equilibration: <= 5.0% Gate\n"
              "Cycle 11: Cohesive snap-through limit",
@@ -512,22 +508,13 @@ if __name__ == "__main__":
     videos_dir = pathlib.Path("docs/meetings/2026-12-02/videos")
     videos_dir.mkdir(parents=True, exist_ok=True)
 
-    print("--- Rendering Case 1 Video ---")
+    print("--- Rendering Case 1 Video (Fixed Schematic) ---")
     render_case1(out_dir, videos_dir)
 
-    print("--- Rendering Case 2 Video ---")
-    render_case2(out_dir, videos_dir)
-
-    print("--- Rendering Case 5 Video ---")
+    print("--- Rendering Case 5 Video (Fixed Schematic) ---")
     render_case5(out_dir, videos_dir)
 
-    print("--- Rendering Mode-II Video ---")
-    render_mode2(out_dir, videos_dir)
-
-    print("--- Rendering L-Panel Video ---")
+    print("--- Rendering L-Panel Video (Fixed Schematic) ---")
     render_lpanel(out_dir, videos_dir)
 
-    print("--- Rendering Novel Narrow Band Video ---")
-    render_novel_narrow_band(out_dir, videos_dir)
-
-    print("ALL 6 VIDEOS GENERATED SUCCESSFULLY")
+    print("TARGETED 3 VIDEOS GENERATED SUCCESSFULLY")
