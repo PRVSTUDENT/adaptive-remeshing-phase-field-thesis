@@ -213,13 +213,13 @@ The complete fracture trajectory in Case 3 evolved through \textbf{53 distinct a
 \toprule
 \textbf{Cycle} & \textbf{Disp.\ $u_2$ [mm]} & \textbf{Force $F_2$ [kN]} & \textbf{\% Peak} & \textbf{Max Damage $d$} & \textbf{Elements} & \textbf{Physical Fracture Status} \\
 \midrule
-Cycle 0 & 0.056095 & 4.331822 & 100.00\% & 0.0512 & 4,671 & Initial notch; linear elastic response; peak load attained. \\
-Cycle 5 & 0.057000 & 3.841200 & 88.67\% & 0.6214 & 5,124 & Crack initiation from notch tip toward central hole. \\
-Cycle 15 & 0.058500 & 2.145000 & 49.52\% & 0.9850 & 7,842 & Crack enters high-strain region above central hole. \\
-Cycle 30 & 0.061000 & 0.842100 & 19.44\% & 0.9982 & 14,210 & Crack reaches central hole boundary; arrest/deflection. \\
-Cycle 48 & 0.064500 & 0.041200 & 0.95\% & 0.9998 & 21,450 & Crack initiates on far-side boundary of central hole. \\
-Cycle 49 & 0.064800 & 0.021500 & 0.50\% & 0.9999 & 28,310 & \textbf{Fix 3 Triggered:} Far-side refinement band activated. \\
-Cycle 53 & 0.071874 & 0.001694 & \textbf{0.039\%} & \textbf{1.0000} & 28,697 & Crack severs right boundary at $(65.0, 52.0)$ mm; 99.96\% drop. \\
+Cycle 0 & 0.056095 & 4.331822 & 100.00\% & 0.9893 & 4,671 & Initial notch; linear elastic response; peak load attained. \\
+Cycle 5 & 0.060021 & 2.626909 & 60.64\% & 1.0000 & 10,848 & Crack initiation from notch tip toward central hole. \\
+Cycle 15 & 0.060021 & 1.593883 & 36.80\% & 1.0000 & 14,025 & Crack enters high-strain region above central hole. \\
+Cycle 30 & 0.109400 & 1.184234 & 27.34\% & 1.0000 & 18,102 & Crack reaches central hole boundary; arrest/deflection. \\
+Cycle 48 & 0.289400 & 2.311824 & 53.37\% & 1.0000 & 17,101 & Stress re-accumulates on far-side boundary of central hole. \\
+Cycle 49 & 0.300226 & 1.532583 & 35.38\% & 1.0000 & 28,310 & \textbf{Fix 3 Triggered:} Far-side refinement band activated. \\
+Cycle 53 & 0.345606 & 0.001694 & \textbf{0.039\%} & \textbf{1.0000} & 28,697 & Crack severs right boundary at $(65.0, 52.0)$ mm; 99.96\% drop. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -228,7 +228,7 @@ Cycle 53 & 0.071874 & 0.001694 & \textbf{0.039\%} & \textbf{1.0000} & 28,697 & C
 Two critical numerical milestones characterized the Case 3 benchmark:
 \begin{enumerate}
     \item \textbf{Peak Load Note (Thesis vs.\ Paper Difference):} The peak reaction force in our simulation is $F_2 = 4.331822\text{ kN}$ at $u_2 = 0.056095\text{ mm}$. We note that published literature (Pandey \& Kumar 2025, Fig.~17a) plots a peak load of $\sim 0.7\text{ kN}$; however, standard phase-field reference models in the thesis codebase (\texttt{F1859\_REF\_C3}) independently yield $4.3333\text{ kN}$. This is a recognized modeling definition difference (effective out-of-plane thickness or boundary compliance), not a numerical defect of Method C.
-    \item \textbf{Premature Locking of Conventional Normal Baseline:} The conventional fixed zone-refined mesh (Job \texttt{1425066.mmaster02}, 79,184 DOFs) executed 234 increments in 2,289 seconds on 1 CPU, but suffered severe element distortion around the unconstrained central hole, locking prematurely at $u_2 = 0.05816\text{ mm}$ ($F_2 = 2.4410\text{ kN}$, only a $33\%$ load drop).
+    \item \textbf{Premature Locking of Conventional Normal Baseline:} The conventional fixed zone-refined mesh (Job \texttt{1425066.mmaster02}, 79,184 DOFs) executed 234 increments in 2,289 seconds on 1 CPU, but suffered severe element distortion around the unconstrained central hole, locking prematurely at $u_2 = 0.05816\text{ mm}$ ($F_2 = 2.4410\text{ kN}$, only a $43.65\%$ load drop).
     \item \textbf{Fix 3 Far-Side Band Activation (Cycle 49):} When the primary crack severed Ligament 1 into the central hole, stress concentration shifted to the opposite perimeter ($(x, y) \approx (46.5, 51.0)\text{ mm}$). Fix 3 activated a secondary narrow corridor on the far flank, causing an element jump from 21,450 to \textbf{28,310 elements at Cycle 49}, enabling seamless propagation across Ligament 2.
     \item \textbf{Total Structural Severance ($99.961\%$ Load Drop):} The terminal state at Cycle 53 reached reaction force $F_2 = 0.001694\text{ kN}$, representing just \textbf{0.039\% of peak load} ($99.961\%$ net load drop), exiting the specimen at $(x, y) = (65.0, 52.0)\text{ mm}$.
 \end{enumerate}
@@ -370,7 +370,7 @@ Case 5 & 15,708 el & 15,708 el & N/A & 14,467.0 s & 959.5 s & \textit{15.08$\tim
 \subsection{Physical Locking of Uniform Fine Meshes vs.\ Adaptive Remeshing}
 A crucial scientific finding highlighted by this work is that \textbf{uniform fine meshes suffer from artificial physical locking in complex geometries}. In Case 3:
 \begin{itemize}
-    \item The uniform fine mesh ($h = 0.14\text{ mm}$ globally, 79,184 DOFs) suffered catastrophic solver locking at $u_2 = 0.05816\text{ mm}$ (only $33\%$ load drop) due to severe element aspect-ratio distortion around the unconstrained central hole, consuming 2,289 seconds of walltime before terminating unphysically.
+    \item The uniform fine mesh ($h = 0.14\text{ mm}$ globally, 79,184 DOFs) suffered catastrophic solver locking at $u_2 = 0.05816\text{ mm}$ (only $43.65\%$ load drop) due to severe element aspect-ratio distortion around the unconstrained central hole, consuming 2,289 seconds of walltime before terminating unphysically.
     \item In sharp contrast, Method C maintained regular element shapes within the dynamically tracking narrow band while keeping remote regions coarse, successfully propagating the crack through all 53 adaptive steps to complete fracture ($99.96\%$ load drop).
     \item Thus, Method C is not merely an acceleration technique, but a \textbf{necessary formulation for solver convergence and physical fidelity} in complex phase-field fracture problems.
 \end{itemize}

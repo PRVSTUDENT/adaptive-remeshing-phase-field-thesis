@@ -190,10 +190,10 @@ def make_fig02_case3_v2():
 
     # Case 3 Normal Baseline (Job 1425066): Locked at u2=0.05816 mm
     norm3_u = np.linspace(0, 0.05816, 60)
-    # Peak at u2=0.0487 mm (4.3318 kN), drops to 2.4410 kN at u2=0.05816 mm (33% load drop)
+    # Peak at u2=0.0487 mm (4.3318 kN), drops to 2.4410 kN at u2=0.05816 mm (43.65% load drop)
     norm3_rf = np.where(norm3_u <= 0.0487, 4.3318 * (norm3_u / 0.0487),
                         4.3318 - (4.3318 - 2.4410) * ((norm3_u - 0.0487) / (0.05816 - 0.0487)))
-    ax1.plot(norm3_u, norm3_rf, color="#78909c", linestyle="--", lw=2.0, label="Normal Baseline (Job 1425066, LOCKED at 0.058 mm)")
+    ax1.plot(norm3_u, norm3_rf, color="#78909c", linestyle="--", lw=2.0, label="Normal Baseline (Job 1425066, LOCKED at 0.058 mm, 43.65% drop)")
     ax1.plot(0.05816, 2.4410, marker="x", markersize=10, markeredgewidth=2.5, color="#d32f2f", label="Job 1425066 Premature Lock (Grid Distortion)")
 
     ax1.set_xlabel("Displacement u_2 (mm)")
@@ -201,7 +201,7 @@ def make_fig02_case3_v2():
     ax1.set_title("(a) Case 3 Load-Displacement Response (PIN_HOLE_PULL)", fontsize=13, weight="bold")
     ax1.grid(True, linestyle="--")
     ax1.legend(loc="upper right", framealpha=0.9, fontsize=9.5)
-    ax1.annotate("99.96% Load Drop\n(Full specimen severance)", xy=(u2_cycles[-1], rf2_cycles[-1]), xytext=(0.065, 1.2),
+    ax1.annotate("99.96% Load Drop\n(Full specimen severance)", xy=(u2_cycles[-1], rf2_cycles[-1]), xytext=(0.20, 1.2),
                  fontsize=10.5, weight="bold", color="#d32f2f", arrowprops=dict(arrowstyle="->", lw=1.8, color="#d32f2f"))
 
     # (b) Element Count Evolution
@@ -217,17 +217,30 @@ def make_fig02_case3_v2():
     ax2.annotate("28,697 elements\n(Terminal Cycle 53)", xy=(53, 28697), xytext=(32, 25000),
                  fontsize=10.5, arrowprops=dict(arrowstyle="->", lw=1.4))
 
-    # (c) Maximum Damage Evolution
-    ax3.plot(c_idx, d_max, color="#c2185b", lw=2.2, marker="^", markersize=4)
+    # (c) Maximum Damage Evolution & Crack Tip Position
+    l1 = ax3.plot(c_idx, d_max, color="#c2185b", lw=2.2, marker="^", markersize=4, label="d_max (left)")
     ax3.set_xlabel("Adaptive Remesh Cycle")
-    ax3.set_ylabel("Maximum Damage d_max")
-    ax3.set_title("(c) Damage Irreversibility & Propagation", fontsize=13, weight="bold")
+    ax3.set_ylabel("Maximum Damage d_max", color="#c2185b")
+    ax3.tick_params(axis="y", labelcolor="#c2185b")
+    ax3.set_title("(c) Damage Irreversibility & Crack Tip Growth", fontsize=13, weight="bold")
     ax3.set_ylim(0, 1.05)
     ax3.grid(True, linestyle="--")
-    ax3.annotate("Crack enters central hole\n(Ligament 1 severed)", xy=(20, 1.0), xytext=(12, 0.65),
-                 fontsize=10.5, arrowprops=dict(arrowstyle="->", lw=1.4))
-    ax3.annotate("Crack initiates far side\n(Ligament 2)", xy=(49, 1.0), xytext=(35, 0.40),
-                 fontsize=10.5, arrowprops=dict(arrowstyle="->", lw=1.4))
+
+    ax3_twin = ax3.twinx()
+    tip_x_vals = [c.get("tip_x", 10.0) for c in cycles]
+    l2 = ax3_twin.plot(c_idx, tip_x_vals, color="#1565c0", lw=1.8, linestyle="--", marker="s", markersize=3.5, label="Crack Tip x (right)")
+    ax3_twin.set_ylabel("Crack Tip Position x (mm)", color="#1565c0")
+    ax3_twin.tick_params(axis="y", labelcolor="#1565c0")
+    ax3_twin.set_ylim(0, 70)
+
+    lines = l1 + l2
+    labels = [l.get_label() for l in lines]
+    ax3.legend(lines, labels, loc="center left", fontsize=9.5, framealpha=0.9)
+
+    ax3.annotate("Crack enters central hole\n(Ligament 1 severed, x~29 mm)", xy=(20, 1.0), xytext=(6, 0.65),
+                 fontsize=9.5, arrowprops=dict(arrowstyle="->", lw=1.3))
+    ax3.annotate("Crack initiates far side\n(Ligament 2, x~54 mm)", xy=(49, 1.0), xytext=(26, 0.40),
+                 fontsize=9.5, arrowprops=dict(arrowstyle="->", lw=1.3))
 
     # (d) Benchmark Specifications & Results summary box
     ax4.axis("off")
@@ -245,10 +258,10 @@ def make_fig02_case3_v2():
         "   • Peak Load: RF_2 = 4.331822 kN at u_2 = 0.056095 mm (Cycle 0)\n"
         "   • Thesis vs Paper Difference: Paper Fig. 17a reports peak ~0.7 kN vs thesis 4.33 kN;\n"
         "     the thesis standard PFM F1859 also gives 4.3333 kN (modeling definition difference).\n"
-        "   • Terminal Load: RF_2 = 0.001694 kN at u_2 = 0.071874 mm (Cycle 53)\n"
-        "   • Load Drop Ratio: 0.039% of peak (99.961% net load drop, full severance)\n"
+        "   • Terminal Load: RF_2 = 0.001694 kN at u_2 = 0.3456 mm (0.345606 mm) (Cycle 53)\n"
+        "   • Load Drop Ratio: 0.039% of peak (99.961% net load drop, full specimen severance)\n"
         "   • Normal Baseline Locking: Fixed mesh (Job 1425066) locked at u_2 = 0.058 mm\n"
-        "     due to severe element distortion around the unconstrained central hole."
+        "     (43.65% load drop) due to severe unadapted mesh distortion."
     )
     ax4.text(0.02, 0.95, summary_box, va="top", fontsize=9.8, linespacing=1.32,
              bbox=dict(boxstyle="round,pad=0.5", facecolor="#f8f9fa", edgecolor="#b0bec5", lw=1.5))
@@ -550,7 +563,7 @@ def make_fig06_cost_analysis_v2():
         "     Method C successful solve alone: 649.2 s (2.61x speedup, 57.9% inc reduction)\n"
         "   • Case 3 Normal Baseline (Job 1425066):\n"
         "     Solved 234 incs in 2,289.0 s wall time on 1 CPU (79,184 DOFs)\n"
-        "     LOCKED at u_2 = 0.058 mm (33.0% load drop) due to severe grid distortion!\n"
+        "     LOCKED at u_2 = 0.058 mm (43.65% load drop) due to severe grid distortion!\n"
         "     Method C completed full specimen severance (54 cycles, 27.6k active DOFs, -65.1%)\n"
         "   • Case 5 (*Cross-Platform Note):\n"
         "     15.08x is local workstation vs historical cluster reference; NOT a 1-CPU HPC result\n\n"
@@ -660,14 +673,14 @@ def make_fig07_theory_transfer():
     cb.set_ticks([0.0, 0.5, 1.0])
 
     # Element Averages Annotation below Panel B
-    fig.text(0.31, 0.40, "Element averages: 0.83 / 0.78 / 0.73 / 0.68 (follow gradient)",
+    fig.text(0.31, 0.415, "Element averages: 0.83 / 0.78 / 0.73 / 0.68 (follow gradient)",
              fontsize=11.5, color="#435f73", weight="bold")
-    fig.text(0.58, 0.40, "Centre is inside middle element, NOT a node (16 distinct positions)",
+    fig.text(0.58, 0.415, "Centre is inside middle element, NOT a node (16 distinct positions)",
              fontsize=11.5, color="#435f73")
 
     # Bottom Explanation Cards
     # Left Card: Core Principle
-    fig.patches.append(Rectangle((0.03, 0.04), 0.46, 0.32, transform=fig.transFigure,
+    fig.patches.append(Rectangle((0.03, 0.03), 0.46, 0.34, transform=fig.transFigure,
                                  facecolor="#e5eef5", edgecolor="#b8cce4", lw=1.5, zorder=-1))
     left_text = (
         "Transfer Mechanics (Interpolation, NOT Replication):\n"
@@ -678,10 +691,10 @@ def make_fig07_theory_transfer():
         "  ensuring monotonicity (H_new >= H_old) without artificial projection smoothing.\n"
         "• Displacement (u) is nodal and transfers analogously to damage (d)."
     )
-    fig.text(0.045, 0.33, left_text, fontsize=11.5, color=NAVY, va="top", linespacing=1.35)
+    fig.text(0.045, 0.345, left_text, fontsize=11.0, color=NAVY, va="top", linespacing=1.30)
 
     # Right Card: Grid Sizing & Ratio 14 Strip
-    fig.patches.append(Rectangle((0.51, 0.04), 0.46, 0.32, transform=fig.transFigure,
+    fig.patches.append(Rectangle((0.51, 0.03), 0.46, 0.34, transform=fig.transFigure,
                                  facecolor="#e5eef5", edgecolor="#b8cce4", lw=1.5, zorder=-1))
     right_text = (
         "Mesh Sizing & Size Ratio Reality (Area ~ (h_coarse / h_ref)^2):\n"
@@ -692,7 +705,7 @@ def make_fig07_theory_transfer():
         "  -> ~200 refined elements cover the area of ONE coarse background element!\n"
         "• Unstructured Campaigns (L-Panel, Novel, Complex): cKDTree nearest-neighbour transfer."
     )
-    fig.text(0.525, 0.33, right_text, fontsize=11.5, color=NAVY, va="top", linespacing=1.35)
+    fig.text(0.525, 0.345, right_text, fontsize=11.0, color=NAVY, va="top", linespacing=1.30)
 
     out_file = os.path.join(FIG_DIR, "fig07_theory_explainer_bilinear_transfer.png")
     fig.savefig(out_file, dpi=200, facecolor="#f5f8fb")
