@@ -43,13 +43,19 @@ def find_latest_checkpoint(results_dir):
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--donor", type=str, default=None, help="Explicit donor checkpoint to resume from")
+    parser = argparse.ArgumentParser(description="Run Method C Problem 2 Campaign (Double Notch Symmetrical Crack Coalescence)")
+    parser.add_argument("--run-dir", default=str(HERE / "run_campaign"), help="Execution working directory")
+    parser.add_argument("--publish-dir", default=str(HERE / "campaign_results"), help="Publication evidence directory")
+    parser.add_argument("--cpus", type=int, default=4, help="SMP CPUs for Abaqus solver (default: 4)")
+    parser.add_argument("--max-cycles", type=int, default=12, help="Maximum adaptive cycles (default: 12)")
+    parser.add_argument("--donor", default=None, help="Explicit donor checkpoint to resume from")
+    parser.add_argument("--donor-checkpoint", default=None, help="Alias for donor checkpoint")
     args = parser.parse_args()
 
-    publish_dir = HERE / "campaign_results"
-    if args.donor:
-        latest_cp = Path(args.donor).resolve()
+    publish_dir = Path(args.publish_dir).resolve()
+    donor_arg = args.donor or args.donor_checkpoint
+    if donor_arg:
+        latest_cp = Path(donor_arg).resolve()
     else:
         target_cp = publish_dir / "PK_METHOD_C_DOUBLE_NOTCH_CYCLE4_checkpoint.json"
         if target_cp.exists():
@@ -60,10 +66,10 @@ if __name__ == "__main__":
     if latest_cp:
         print(f"Resuming campaign from donor checkpoint: {latest_cp.name}")
     runner = LocalRunner(
-        run_dir=HERE / "run_campaign",
+        run_dir=Path(args.run_dir).resolve(),
         publish_dir=publish_dir,
-        cpus=4,
-        max_cycles=12,
+        cpus=args.cpus,
+        max_cycles=args.max_cycles,
         donor_checkpoint=latest_cp
     )
     runner.execute()

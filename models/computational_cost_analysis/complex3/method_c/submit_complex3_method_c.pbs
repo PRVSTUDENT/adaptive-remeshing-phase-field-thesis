@@ -33,7 +33,7 @@ fi
 
 if ! type module >/dev/null 2>&1; then source /etc/profile.d/lmod.sh; fi
 module purge
-module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load gcc/11.4.0 intel/2024.2.0 python/gcc/11.4.0/3.11.7 abaqus/2023
 
 echo "================================================================="
 echo "Complex Problem 3 Adaptive Analysis (Method C In-Job Campaign - Chain Terminal)"
@@ -69,11 +69,6 @@ rm -f "${RUN_DIR}"/*.odb "${RUN_DIR}"/*.res "${RUN_DIR}"/*.pac "${RUN_DIR}"/*.st
 rm -rf "${RUN_DIR}"/*.simdir || true
 
 echo "================================================================="
-echo "FINAL JOB IN SELF-CHAINED SUITE COMPLETED."
-echo "All 13 jobs executed autonomously."
-echo "================================================================="
-
-echo "================================================================="
-echo "Complex Problem 3 Adaptive Analysis (Method C In-Job Campaign - Chain Terminal) Finished"
+echo "Method C Complex Problem 3 Campaign Finished"
 echo "End time: $(date)"
 echo "================================================================="

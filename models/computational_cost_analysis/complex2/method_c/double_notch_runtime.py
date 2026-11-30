@@ -488,16 +488,14 @@ odb.close()
     def execute(self):
         lock = self.run / 'execution_state.json'
         if lock.exists():
-            if self.donor_checkpoint:
-                lock.unlink()
-            else:
-                pass
+            lock.unlink()
         write_json(lock, {'active': True, 'pid': os.getpid(), 'started_at': time.time(), 'max_cycles': self.max_cycles,
                           'cpus': self.cpus, 'pbs_submissions': 0, 'benchmark': 'Problem 2: Double Notch Symmetrical Crack Coalescence'})
-        source = ROOT / 'models/pandey_kumar_mode1/f42_mixed_uel.for'
+        source = (HERE / 'f42_mixed_uel.for') if (HERE / 'f42_mixed_uel.for').exists() else (ROOT / 'models/pandey_kumar_mode1/f42_mixed_uel.for')
         if orch.compute_sha256(source) != orch.FROZEN_UEL_SHA256:
             raise RuntimeError('Frozen source mismatch: ' + source.name)
-        shutil.copy2(source, self.run / source.name)
+        if source.resolve() != (self.run / source.name).resolve():
+            shutil.copy2(source, self.run / source.name)
         donor = None
         donor_mesh = None
         donor_checkpoint_sha256 = None

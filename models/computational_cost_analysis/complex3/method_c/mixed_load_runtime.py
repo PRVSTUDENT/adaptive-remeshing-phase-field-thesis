@@ -491,7 +491,11 @@ odb.close()
         print("Ceiling: < 35,000 elements, aspect ratio <= 5.0, positive Jacobians")
 
         source = self.run / "f42_mixed_uel.for"
-        shutil.copy2(SOURCE_FILE, source)
+        if not source.exists():
+            uel_candidate = (HERE / "f42_mixed_uel.for") if (HERE / "f42_mixed_uel.for").exists() else SOURCE_FILE
+            shutil.copy2(uel_candidate, source)
+        if file_sha256(source) != FROZEN_UEL_SHA256:
+            raise RuntimeError("Frozen source mismatch: %s" % source.name)
 
         donor = None
         donor_job = None

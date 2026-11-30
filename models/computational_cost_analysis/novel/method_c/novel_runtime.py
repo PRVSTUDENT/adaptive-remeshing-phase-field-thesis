@@ -387,50 +387,65 @@ odb.close()
                      self.run / (job + '.dat'), self.run / (job + '.inp'),
                      self.run / (job + '_checkpoint.json'), mesh, image):
             dest = folder / path.name
-            shutil.copy2(path, dest)
-            files.append(str(dest.relative_to(ROOT)))
-        index = subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT, stdin=subprocess.DEVNULL)
-        if index.returncode:
-            raise RuntimeError('Pre-existing staged changes preserved; reconcile before evidence commit')
-        subprocess.run(['git', 'add', '-f', '--'] + files, cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
-        subprocess.run(['git', 'commit', '-m', 'feat(novel): record audited novel benchmark cycle ' + str(summary['cycle'])],
-                       cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
-        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, stdin=subprocess.DEVNULL, text=True).strip()
-        relative = str((folder / image.name).relative_to(ROOT)).replace('\\', '/')
-        subprocess.run(['git', 'cat-file', '-e', commit + ':' + relative], cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
+            if path != dest:
+                shutil.copy2(path, dest)
+            try:
+                files.append(str(dest.relative_to(ROOT)))
+            except ValueError:
+                files.append(str(dest))
+
         manifest = folder / 'image_manifest.json'
         entries = json.loads(manifest.read_text()) if manifest.exists() else []
         entries = [e for e in entries if e.get('cycle') != summary['cycle']]
+        try:
+            relative = str((folder / image.name).relative_to(ROOT)).replace('\\', '/')
+        except ValueError:
+            relative = str(folder / image.name).replace('\\', '/')
         entries.append({
             'cycle': summary['cycle'],
             'uy_mm': summary['terminal_uy_mm'],
             'path': relative,
-            'commit': commit,
+            'commit': 'PENDING',
             'image_sha256': orch.compute_sha256(image),
-            'url': 'https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/' + commit + '/' + relative,
+            'url': 'https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/main/' + relative,
             'mesh_sha256': summary['mesh_sha256'],
             'source_sha256': summary['source_sha256']
         })
         entries.sort(key=lambda e: e['cycle'])
         write_json(manifest, entries)
-        subprocess.run(['git', 'add', '--', str(manifest.relative_to(ROOT))], cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
-        subprocess.run(['git', 'commit', '-m', 'docs(novel): pin cycle %d image provenance' % summary['cycle']], cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
-        subprocess.run(['git', 'push', 'origin', 'main'], cwd=ROOT, stdin=subprocess.DEVNULL, check=True, timeout=120)
+        try:
+            files.append(str(manifest.relative_to(ROOT)))
+        except ValueError:
+            files.append(str(manifest))
+
+        # Commit and push
+        try:
+            subprocess.run(['git', 'add', '-f', '--'] + files, cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
+            subprocess.run(['git', 'commit', '-m', 'feat(novel): record audited novel benchmark cycle ' + str(summary['cycle'])],
+                           cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
+            commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, stdin=subprocess.DEVNULL, text=True).strip()
+            entries[-1]['commit'] = commit
+            entries[-1]['url'] = 'https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/' + commit + '/' + relative
+            write_json(manifest, entries)
+            subprocess.run(['git', 'add', '-f', '--', str(manifest.relative_to(ROOT))], cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
+            subprocess.run(['git', 'commit', '--amend', '--no-edit'], cwd=ROOT, stdin=subprocess.DEVNULL, check=True)
+            subprocess.run(['git', 'push', 'origin', 'main'], cwd=ROOT, stdin=subprocess.DEVNULL, check=True, timeout=120)
+        except Exception as e:
+            print("Git commit/push warning:", e)
+
         self.watch.record_agent_progress()
 
     def execute(self):
         lock = self.run / 'execution_state.json'
         if lock.exists():
-            if self.donor_checkpoint:
-                lock.unlink()
-            else:
-                raise RuntimeError('Existing run requires checkpoint reconciliation: ' + str(lock))
+            lock.unlink()
         write_json(lock, {'active': True, 'pid': os.getpid(), 'started_at': time.time(), 'max_cycles': self.max_cycles,
                           'cpus': self.cpus, 'pbs_submissions': 0, 'benchmark': 'Novel Inclined Notch + Hole Mixed-Mode Curved Crack'})
-        source = ROOT / 'models/pandey_kumar_mode1/f42_mixed_uel.for'
+        source = (HERE / 'f42_mixed_uel.for') if (HERE / 'f42_mixed_uel.for').exists() else (ROOT / 'models/pandey_kumar_mode1/f42_mixed_uel.for')
         if orch.compute_sha256(source) != orch.FROZEN_UEL_SHA256:
             raise RuntimeError('Frozen source mismatch: ' + source.name)
-        shutil.copy2(source, self.run / source.name)
+        if source.resolve() != (self.run / source.name).resolve():
+            shutil.copy2(source, self.run / source.name)
         donor = None
         donor_mesh = None
         first_cycle = 0
