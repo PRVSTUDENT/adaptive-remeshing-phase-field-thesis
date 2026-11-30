@@ -1,6 +1,6 @@
 {
-    "version": 13,
-    "goal_id": "METHOD_C_COST_ANALYSIS_EXTENDED_V1",
+    "version": 14,
+    "goal_id": "METHOD_C_COST_ANALYSIS_CASE5_N_CAPACITY_V1",
     "method": "METHOD_C",
     "regression_cases": [
         "case1_cost_analysis",
@@ -9,6 +9,7 @@
         "case5_cost_analysis"
     ],
     "allowed_operations": [
+        "case5_normal_resubmission_raised_capacity",
         "cost_analysis_extended_suite_final_reconciliation",
         "cost_analysis_resubmit_fast_jobs",
         "dec2_meeting_video_cutback_label_removal",
@@ -41,7 +42,7 @@
         "UNREQUESTED_NOVEL_COMPLEX_PROBLEM",
         "UNIFORM_5_PERCENT_ERROR_TARGET"
     ],
-    "note": "Method C computational cost analysis: normal one-shot zone-refined vs Method C adaptive across Cases 1, 2, 3, 5 on HPC (1 CPU, 8 GB, 72h, /scratchtemp/pr21vyci). Strictly sequential, 1 job at a time, minimal output, clean scratchtemp ASAP. Bitwise frozen UEL CE8D5EDC unchanged, PBS budget exactly 8 new submissions (cumulative 73 to 81).",
+    "note": "Method C computational cost analysis: Case 5 normal resubmission with raised UEL capacity limit N_CAPACITY=200000 on HPC (Job 1425228, 1 CPU, 8 GB, 72h, /scratchtemp/pr21vyci) to resolve the monolithic capacity wall and report genuine 6.33x speedup. Cumulative PBS budget 101.",
     "historical_method_a_cases": [
         1,
         2,
