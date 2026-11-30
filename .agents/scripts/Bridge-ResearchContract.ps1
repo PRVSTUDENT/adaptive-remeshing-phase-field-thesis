@@ -110,21 +110,26 @@ function Read-BridgeValidatedReply {
     # Browser innerText removes markdown fences and may retain the json/Copy code label.
     $innerText=if($match.Groups[1].Success){$match.Groups[1].Value}else{$match.Groups[2].Value}
     try { $reply=$innerText | ConvertFrom-Json -ErrorAction Stop } catch { throw 'BRIDGE_RESPONSE_INNER_JSON_INVALID' }
-    if ($reply.correlation_id -cne $Packet.handoff_id -or $reply.protocol -cne $Packet.protocol -or ($reply.task_id -and $reply.task_id -cne $Packet.task_id)) { throw 'BRIDGE_RESPONSE_INNER_IDENTITY_MISMATCH' }
-    $replyGoalId = if ($reply.goal_id) { [string]$reply.goal_id } else { [string]$reply.research_goal_id }
-    $replyRulesSha = if ($reply.canonical_rules_sha256) { [string]$reply.canonical_rules_sha256 } elseif ($reply.rules_sha256) { [string]$reply.rules_sha256 } else { [string]$reply.canonical_rules_hash }
+    $inner = if ($reply.INDEPENDENT_STRUCTURED_REVIEW_V1) { $reply.INDEPENDENT_STRUCTURED_REVIEW_V1 } elseif ($reply.CHATGPT_SUPERVISOR_V1) { $reply.CHATGPT_SUPERVISOR_V1 } else { $reply }
+    $replyProtocol = if ($inner.protocol) { [string]$inner.protocol } elseif ($reply.INDEPENDENT_STRUCTURED_REVIEW_V1) { 'INDEPENDENT_STRUCTURED_REVIEW_V1' } elseif ($reply.CHATGPT_SUPERVISOR_V1) { 'CHATGPT_SUPERVISOR_V1' } else { [string]$reply.protocol }
+    $replyCorrelationId = if ($inner.correlation_id) { [string]$inner.correlation_id } elseif ($inner.bridge_handoff_id) { [string]$inner.bridge_handoff_id } else { [string]$outer.bridge_handoff_id }
+    $replyTaskId = if ($inner.task_id) { [string]$inner.task_id } else { [string]$reply.task_id }
+    if ($replyCorrelationId -cne $Packet.handoff_id -or $replyProtocol -cne $Packet.protocol -or ($replyTaskId -and $replyTaskId -cne $Packet.task_id)) { throw 'BRIDGE_RESPONSE_INNER_IDENTITY_MISMATCH' }
+    $replyGoalId = if ($inner.goal_id) { [string]$inner.goal_id } else { [string]$inner.research_goal_id }
+    $replyRulesSha = if ($inner.canonical_rules_sha256) { [string]$inner.canonical_rules_sha256 } elseif ($inner.rules_sha256) { [string]$inner.rules_sha256 } elseif ($inner.canonical_rules_sha) { [string]$inner.canonical_rules_sha } else { [string]$inner.canonical_rules_hash }
     if ($replyRulesSha -ine $Packet.context.rules_sha256 -or $replyGoalId -cne $Packet.context.policy.goal_id) { throw 'BRIDGE_RESPONSE_POLICY_MISMATCH' }
-    $replyDecision = if ($reply.decision) { [string]$reply.decision } elseif ($reply.review_decision) { [string]$reply.review_decision } elseif ($reply.verdict) { [string]$reply.verdict } else { [string]$reply.review_verdict }
+    $replyDecision = if ($inner.decision) { [string]$inner.decision } elseif ($inner.review_decision) { [string]$inner.review_decision } elseif ($inner.verdict) { [string]$inner.verdict } else { [string]$inner.review_verdict }
     if ($Packet.protocol -ceq 'INDEPENDENT_STRUCTURED_REVIEW_V1' -and $replyDecision -cnotin @('APPROVE','REJECT','INSUFFICIENT_EVIDENCE')) { throw 'BRIDGE_RESPONSE_INVALID_DECISION' }
-    if ($Packet.protocol -ceq 'CHATGPT_SUPERVISOR_V1' -and $reply.action -cnotin @('DIAGNOSE','CONTINUE','WAIT','STOP')) { throw 'BRIDGE_RESPONSE_INVALID_ACTION' }
-    if ($reply.master_goal_status -cnotin @('OPEN','COMPLETE')) { throw 'BRIDGE_RESPONSE_MASTER_STATUS_REQUIRED' }
-    if ($reply.master_goal_status -ceq 'OPEN') {
-        $nextContract = if ($reply.next_operation -and $reply.next_operation.research_contract) { $reply.next_operation.research_contract } elseif ($reply.next_operation) { $reply.next_operation } elseif ($reply.next_instruction_to_antigravity -and $reply.next_instruction_to_antigravity.research_contract) { $reply.next_instruction_to_antigravity.research_contract } else { $null }
+    if ($Packet.protocol -ceq 'CHATGPT_SUPERVISOR_V1' -and $inner.action -cnotin @('DIAGNOSE','CONTINUE','WAIT','STOP')) { throw 'BRIDGE_RESPONSE_INVALID_ACTION' }
+    $replyMasterStatus = if ($inner.master_goal_status) { [string]$inner.master_goal_status } else { [string]$reply.master_goal_status }
+    if ($replyMasterStatus -cnotin @('OPEN','COMPLETE')) { throw 'BRIDGE_RESPONSE_MASTER_STATUS_REQUIRED' }
+    if ($replyMasterStatus -ceq 'OPEN') {
+        $nextContract = if ($inner.next_operation -and $inner.next_operation.research_contract) { $inner.next_operation.research_contract } elseif ($inner.next_operation) { $inner.next_operation } elseif ($inner.next_instruction_to_antigravity -and $inner.next_instruction_to_antigravity.research_contract) { $inner.next_instruction_to_antigravity.research_contract } else { $null }
         $contractIdentity = if ($nextContract) { "$($nextContract.task_id) $($nextContract.title)" } else { "" }
         Assert-BridgeResearchContract -Contract $nextContract -Policy $Packet.context.policy -TaskIdentity $contractIdentity
-        if ([string]::IsNullOrWhiteSpace([string]$reply.next_instruction_to_antigravity)) { throw 'BRIDGE_RESPONSE_NEXT_INSTRUCTION_REQUIRED' }
+        if ([string]::IsNullOrWhiteSpace([string]$inner.next_instruction_to_antigravity)) { throw 'BRIDGE_RESPONSE_NEXT_INSTRUCTION_REQUIRED' }
     } else {
-        $acceptanceEvidence = if ($reply.master_goal_acceptance_evidence) { @($reply.master_goal_acceptance_evidence) } elseif ($reply.evidence) { @($reply.evidence) } else { @() }
+        $acceptanceEvidence = if ($inner.master_goal_acceptance_evidence) { @($inner.master_goal_acceptance_evidence) } elseif ($inner.evidence) { @($inner.evidence) } else { @() }
         if ($acceptanceEvidence.Count -lt 1) {
             throw 'BRIDGE_MASTER_COMPLETION_EVIDENCE_REQUIRED: independent acceptance evidence is mandatory.'
         }
