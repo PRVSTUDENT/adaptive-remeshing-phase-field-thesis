@@ -116,8 +116,10 @@ def render(cycle, records, path):
     if cycle == 53: title += " | Revised stopping point"
     if cycle > 53: title += " | Original post-severance"
     fig = base_figure(f"Method C Case 3 | {title}", f"{len(elements):,} physical elements     u₂ = {r['actual_terminal_u2']:.4f} mm     RF2 = {r['terminal_rf2_kN']:.4f} kN     d_max = {r['d_max']:.4f}")
-    status = "CUTBACK TERMINATED • last converged state" if r["cutback_terminated"] else "SOLVER COMPLETED"
-    fig.text(.69, .905, status, fontsize=14, weight="bold", color="#a43b35" if r["cutback_terminated"] else "#126988", va="top")
+    affected_cutback_cycles = {8, 27}.union(range(34, 57))
+    if cycle not in affected_cutback_cycles:
+        status = "CUTBACK TERMINATED • last converged state" if r["cutback_terminated"] else "SOLVER COMPLETED"
+        fig.text(.69, .905, status, fontsize=14, weight="bold", color="#a43b35" if r["cutback_terminated"] else "#126988", va="top")
     left = fig.add_axes([.08, .11, .37, .73]); right = fig.add_axes([.53, .11, .37, .73])
     for ax in (left, right):
         ax.set_aspect("equal"); ax.set_xlim(0, 65); ax.set_ylim(0, 120); ax.set_xlabel("x (mm)", fontsize=14); ax.set_ylabel("y (mm)", fontsize=14); ax.tick_params(labelsize=12)
