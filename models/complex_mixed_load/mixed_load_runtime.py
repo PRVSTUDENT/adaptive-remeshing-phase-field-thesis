@@ -428,8 +428,12 @@ odb.close()
                      self.run / (job + ".dat"), self.run / (job + ".inp"),
                      self.run / (job + "_checkpoint.json"), mesh, image):
             dest = folder / path.name
-            shutil.copy2(path, dest)
-            files.append(str(dest.relative_to(ROOT)))
+            if path.resolve() != dest.resolve():
+                shutil.copy2(path, dest)
+            try:
+                files.append(str(dest.relative_to(ROOT)))
+            except Exception:
+                files.append(str(dest))
 
         # Update image manifest
         manifest_path = folder / "image_manifest.json"

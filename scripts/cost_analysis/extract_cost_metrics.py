@@ -358,13 +358,33 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
     d_max_history = []
     damage_monotonic = True
 
+    cycles = []
     if summary_path and os.path.isfile(summary_path):
         with open(summary_path, "r") as sf:
             s_data = json.load(sf)
-
         peak_rf2_kn = s_data.get("peak_rf2_kn", 0.0)
         terminal_rf2_kn = s_data.get("terminal_rf2_kn", 0.0)
+        cycles = s_data if isinstance(s_data, list) else s_data.get("cycles", [])
+    else:
+        # Fallback: scan for individual *_SUMMARY.json files
+        individual_summaries = sorted(glob.glob(os.path.join(run_dir, "*SUMMARY.json")))
+        for isf in individual_summaries:
+            if "FULL_RUN_SUMMARY" in isf:
+                continue
+            try:
+                with open(isf, "r") as sf:
+                    c_data = json.load(sf)
+                    if isinstance(c_data, dict) and "cycle" in c_data:
+                        cycles.append(c_data)
+            except Exception:
+                pass
+        cycles.sort(key=lambda c: c.get("cycle", 0))
+        if cycles:
+            peak_rf2_kn = max(c.get("peak_rf2_kn", 0.0) for c in cycles)
+            last_c = cycles[-1]
+            terminal_rf2_kn = last_c.get("terminal_rf2_kn", last_c.get("terminal_rf2", 0.0))
 
+    if cycles:
         # Check if pre-existing metrics json exists with pre-purge metrics
         existing_metrics_path = None
         for mf in glob.glob(os.path.join(run_dir, "*method_c_metrics.json")):
@@ -378,7 +398,6 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
             except Exception:
                 pass
 
-        cycles = s_data if isinstance(s_data, list) else s_data.get("cycles", [])
         for c in cycles:
             c_name = c.get("job_name", "")
             c_log = parse_abaqus_log(os.path.join(run_dir, c_name + ".log"))
@@ -409,6 +428,8 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
 
             if c.get("terminal_u2_mm") is not None:
                 terminal_u2_mm = c["terminal_u2_mm"]
+            elif c.get("terminal_uy_mm") is not None:
+                terminal_u2_mm = c["terminal_uy_mm"]
 
             gr = c.get("gate_results")
             if gr:
@@ -416,7 +437,7 @@ def extract_method_c_cost_metrics(run_dir, summary_json_name=None):
                     "cycle": c.get("cycle"),
                     "force_continuity_delta_pct": gr.get("force_continuity_delta_pct"),
                     "force_continuity_pass": gr.get("force_continuity_pass"),
-                    "zero_healing_pass": gr.get("zero_healing_pass")
+                    "zero_healing_pass": gr.get("zero_healing_pass", gr.get("global_max_damage_nonhealing_pass", gr.get("damage_nonhealing_pass")))
                 })
 
             cycle_data.append({
