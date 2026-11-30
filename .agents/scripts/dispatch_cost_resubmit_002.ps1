@@ -178,4 +178,16 @@ if ($DryRun) {
 }
 
 Write-Host "Dispatching $handoffId via Invoke-ChatGPTBridge..."
-Invoke-ChatGPTBridge -PromptText $promptText -HandoffId $handoffId -TaskId "METHOD-C-COST-RESUBMIT" -RulesPath "$PSScriptRoot/bridge_rules.txt"
+$res = Invoke-ChatGPTBridge -PromptText $promptText -HandoffId $handoffId -TaskId "METHOD-C-COST-RESUBMIT" -RulesPath "$PSScriptRoot/bridge_rules.txt"
+
+$historyDir = Join-Path (Split-Path $PSScriptRoot -Parent) "bridge_history"
+if (-not (Test-Path -LiteralPath $historyDir)) {
+    New-Item -ItemType Directory -Path $historyDir -Force | Out-Null
+}
+$savedResponsePath = Join-Path $historyDir "cost_resubmit_002_response.json"
+[System.IO.File]::WriteAllText($savedResponsePath, $res, [System.Text.UTF8Encoding]::new($false))
+Write-Host "Saved response to $savedResponsePath" -ForegroundColor Green
+
+Write-Host "=== RESPONSE BEGIN ==="
+Write-Host $res
+Write-Host "=== RESPONSE END ==="
