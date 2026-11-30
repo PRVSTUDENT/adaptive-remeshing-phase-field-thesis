@@ -71,13 +71,8 @@ rm -f "${RUN_DIR}"/*.odb "${RUN_DIR}"/*.res "${RUN_DIR}"/*.pac "${RUN_DIR}"/*.st
 rm -rf "${RUN_DIR}"/*.simdir || true
 
 echo "================================================================="
-echo "Submitting next chained job: /scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_normal/submit_novel_normal.pbs"
+echo "Job execution complete. No downstream jobs (standalone resubmission)."
 echo "================================================================="
-if [ -f "/scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_normal/submit_novel_normal.pbs" ]; then
-    /opt/pbs/bin/qsub "/scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_normal/submit_novel_normal.pbs" || echo "ERROR: Chained qsub submission failed for /scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_normal/submit_novel_normal.pbs"
-else
-    echo "ERROR: Next script /scratchtemp/pr21vyci/runs/cost_analysis_extended/novel_normal/submit_novel_normal.pbs not found!"
-fi
 
 echo "================================================================="
 echo "Case 5 Area-Refined Normal Baseline Analysis Finished"
