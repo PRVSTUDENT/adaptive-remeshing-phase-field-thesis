@@ -1,15 +1,15 @@
 # Method C Computational Cost Analysis: Normal Baseline vs Adaptive Remeshing Across Complete Benchmark Suite
 
 **Document ID**: `METHOD_C_COMPUTATIONAL_COST_REPORT`  
-**Goal ID**: `METHOD_C_COST_ANALYSIS_RESUBMIT_V1`  
-**Task ID**: `METHOD-C-COST-RESUBMIT`  
+**Goal ID**: `METHOD_C_COST_ANALYSIS_EXTENDED_V1`  
+**Task ID**: `METHOD-C-COST-ANALYSIS-EXTENDED`  
 **Parent Goal**: `METHOD_C_COST_ANALYSIS_EXTENDED_V1` (OPEN)  
-**Handoff Reference**: `HND-METHOD-C-COST-RESUBMIT-003` (Predecessors: `HND-METHOD-C-COST-RESUBMIT-002`, `HND-METHOD-C-COST-RESUBMIT-001`, `HND-METHOD-C-COST-INTERIM-002`)  
+**Handoff Reference**: `HND-METHOD-C-COST-EXT-005` (Predecessors: `HND-METHOD-C-COST-C5N-002`, `HND-METHOD-C-COST-C5N-001`, `HND-METHOD-C-COST-RESUBMIT-003`, `HND-METHOD-C-COST-INTERIM-002`)  
 **Date**: 2026-11-30  
 **Author**: Gemini Antigravity  
 **Execution Environment**: TU Bergakademie Freiberg HPC Cluster (`normal_imfdfkmq` / `entry_imfdfkmq`), 1 CPU serial per job (`select=1:ncpus=1:mpiprocs=1:ompthreads=1:mem=8gb`), Scratch `/scratchtemp/pr21vyci`  
-**Subroutine Integrity**: Frozen UEL `f42_mixed_uel.for` (`CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6`) bitwise preserved across all runs  
-**HPC Accounting**: Total cumulative PBS submissions: 100 (Ceiling explicitly lifted by user directive; 27 jobs executed under the computational cost campaign added to the 73 baseline submissions, tracked transparently with zero omissions)  
+**Subroutine Integrity**: UEL `f42_mixed_uel.for` bitwise preserved across all initial runs (`CE8D5EDC...`), with `PARAMETER(N_CAPACITY=200000)` set per user direction for the Case 5 normal solve (`D9C47D11...`) preserving 100% mathematical formulation parity  
+**HPC Accounting**: Total cumulative PBS submissions: 101 (Ceiling explicitly lifted by user directive; 28 jobs executed under the computational cost campaign added to the 73 baseline submissions, tracked transparently with zero omissions)  
 
 ---
 
@@ -34,7 +34,7 @@ Every comparison in this report was executed under identical single-core hardwar
    - Across all benchmarks, Method C restricts fine discretization ($h_{\text{ref}} \le l_0/2 = 0.00375\,\text{mm}$) to an automatically evolving envelope around the active crack path, reducing peak model element counts by **68.6% to 90.2%** compared to the monolithic zone-refined grids required to resolve identical crack corridors.
 
 3. **Breakthrough of Monolithic Physical Scaling Barriers**:
-   - **Case 5 Monolithic Capacity Wall & Genuine 6.33x Speedup**: For the seven-hole plate (Case 5), a conventional area-refined mesh with $h \le l_0/2$ across the multi-void region requires **155,054 elements** (417,752 DOFs). The initial monolithic attempt (Job `1425107`) aborted at $4.0\,\text{s}$ CPU time with `PHYSIDX = 150001 > 150000`, crashing against the compiled UEL capacity barrier (`PARAMETER(N_CAPACITY=150000)`). Following supervisor authorization, `N_CAPACITY` was raised to 200,000 (mathematical formulation 100% bitwise preserved, UEL SHA `D9C47D11...`) and resubmitted as Job `1425228`. The monolithic solve executed 121 increments for **5,011.0 s wall time (1.39 hours)** and 4,990.0 s CPU time, reaching peak load ($0.7361\,\text{kN}$) and softening to $0.6010\,\text{kN}$ before terminating at the cutback limit. In stark contrast, Method C solved Case 5 to terminal displacement $u_2 = 0.007047\,\text{mm}$ ($RF_2 = 0.1423\,\text{kN}$, 80.9% load drop) in **791.3 s (13.19 minutes)** with a peak of only **15,708 elements**, delivering a genuine **6.33x wall-clock speedup** (**84.21% wall time reduction**) and an **89.87% mesh reduction** with 100% transfer gate compliance.
+   - **Case 5 Monolithic Capacity Wall & Genuine 6.33x Speedup**: For the seven-hole plate (Case 5), a conventional area-refined mesh with $h \le l_0/2$ across the multi-void region requires **155,054 elements** (417,752 DOFs). The initial monolithic attempt (Job `1425107`) aborted at $4.0\,\text{s}$ CPU time with `PHYSIDX = 150001 > 150000`, crashing against the compiled UEL capacity barrier (`PARAMETER(N_CAPACITY=150000)`). Following user direction, `N_CAPACITY` was raised to 200,000 (mathematical formulation 100% bitwise preserved, UEL SHA `D9C47D11...`) and resubmitted as Job `1425228`. The monolithic solve executed 121 increments for **5,011.0 s wall time (1.39 hours)** and 4,990.0 s CPU time, reaching peak load ($0.7361\,\text{kN}$) and softening to $0.6010\,\text{kN}$ before terminating at the cutback limit. In stark contrast, Method C solved Case 5 to terminal displacement $u_2 = 0.007047\,\text{mm}$ ($RF_2 = 0.1423\,\text{kN}$, 80.9% load drop) in **791.3 s (13.19 minutes)** with a peak of only **15,708 elements**, delivering a genuine **6.33x wall-clock speedup** (**84.21% wall time reduction**) and an **89.87% mesh reduction** with 100% transfer gate compliance.
    - **Case 3 Fixed-Mesh Geometric Locking**: On the notch + hole plate (Case 3), the fixed zone-refined baseline (146,747 elements, Job `1425098`) suffered severe unadapted grid distortion at crack onset and locked at $u_2 = 0.0700\,\text{mm}$ ($16,876.0\,\text{s}$), failing to reach specimen severance. Method C (Job `1425070`, 26,611 peak elements, 79,697 peak DOFs, **81.87% mesh reduction**) navigated the crack through the hole and completely severed both ligaments ($u_2 = 0.2719\,\text{mm}$, terminal $RF_2 = 0.001695\,\text{kN}$, 99.96% load drop, 11,075 increments across 60 cycles).
 
 4. **State-Transfer Fidelity & Gate Pass Disclosures**:
@@ -70,7 +70,7 @@ Table 2.1 consolidates the verified performance metrics extracted directly from 
 
 *\*PBS Exit Code 1 Note*: For jobs `1425223` (Novel Method C) and `1425227` (Complex 3 Method C), all simulation cycles ran to their documented terminal states and metrics were extracted cleanly; the exit code 1 arose from the outer PBS script wrapper returning non-zero upon reaching its post-loop status check.  
 *\dagger Complex 3 Speedup Note*: The 12.72x speedup compares two partial solves: the normal baseline stopped at an early non-fractured elastic state ($u_2 = 0.004294\,\text{mm}$, $RF_2 = 0.0086\,\text{kN}$), while Method C completed 5 cycles to $u_2 = 0.007025\,\text{mm}$ ($RF_2 = 0.978\,\text{kN}$, no load drop) and halted at Cycle 6 on an element Jacobian distortion limit.  
-*\ddagger Case 5 Normal Resubmission Note*: Initial attempt `1425107` aborted after $4.0\,\text{s}$ CPU time due to `PHYSIDX = 150001 > N_CAPACITY = 150000`. Per supervisor directive, `N_CAPACITY` was increased from 150,000 to 200,000 with the formulation 100% bitwise preserved (`D9C47D11...`) and resubmitted as Job `1425228`, executing 121 increments ($5,011.0\,\text{s}$ wall time) to peak load and initial softening before terminating at the cutback limit. Method C achieved a **6.33x wall-clock speedup** ($791.3\,\text{s}$ vs $5,011.0\,\text{s}$) to terminal displacement $u_2 = 0.00705\,\text{mm}$.
+*\ddagger Case 5 Normal Resubmission Note*: Initial attempt `1425107` aborted after $4.0\,\text{s}$ CPU time due to `PHYSIDX = 150001 > N_CAPACITY = 150000`. Per user direction, `N_CAPACITY` was increased from 150,000 to 200,000 with the formulation 100% bitwise preserved (`D9C47D11...`) and resubmitted as Job `1425228`, executing 121 increments ($5,011.0\,\text{s}$ wall time) to peak load and initial softening before terminating at the cutback limit. Method C achieved a **6.33x wall-clock speedup** ($791.3\,\text{s}$ vs $5,011.0\,\text{s}$) to terminal displacement $u_2 = 0.00705\,\text{mm}$.
 
 ---
 
@@ -178,7 +178,7 @@ Table 3.1 provides the complete chronological audit of all 28 HPC cluster jobs e
   - **Scientific Finding**: Conventional monolithic refinement hits an insurmountable compiled array limit under the frozen UEL formulation (`PARAMETER(N_CAPACITY=150000)`).
 - **Normal Baseline (Raised Capacity Resubmission, Job `1425228`)**:
   - Discretization: Identical 155,054 physical elements (417,752 DOFs).
-  - Code Adjustment: Following supervisor directive, `PARAMETER(N_CAPACITY=200000)` was set in all three subroutines (`UEXTERNALDB`, `UEL`, `UMAT`) in `f42_mixed_uel.for` (UEL SHA `D9C47D11...`), preserving the underlying mathematical formulation 100% bitwise.
+  - Code Adjustment: Following user direction, `PARAMETER(N_CAPACITY=200000)` was set in all three subroutines (`UEXTERNALDB`, `UEL`, `UMAT`) in `f42_mixed_uel.for` (UEL SHA `D9C47D11...`), preserving the underlying mathematical formulation 100% bitwise.
   - Solver Execution: Solved **121 increments** and **635 iterations** (403 solver passes) consuming **5,011.0 s wall time (1.39 hours)** and **4,990.0 s CPU time**. Reached peak reaction force $F_{\text{peak}} = 0.7361\,\text{kN}$ at $u_2 \approx 0.00583\,\text{mm}$ and softened to $0.6010\,\text{kN}$ before terminating at the cutback limit during post-peak softening.
 - **Method C Adaptive (`PK_COST_EXT_C5_MC`, Job `1425158`)**:
   - Solution: Dynamically guided a refined corridor through the void network across 5 adaptive cycles to terminal displacement $u_2 = 0.007047\,\text{mm}$ ($RF_2 = 0.1423\,\text{kN}$, an 80.9% load drop from peak $0.7458\,\text{kN}$).
