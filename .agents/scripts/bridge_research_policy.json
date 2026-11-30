@@ -1,40 +1,30 @@
 {
-    "version": 6,
-    "goal_id": "METHOD_C_CASE3_RERUN_V1",
+    "version": 8,
+    "goal_id": "METHOD_C_DEC2_MEETING_REPORT_V1",
     "method": "METHOD_C",
     "regression_cases": [
-        "demo_plate_hole_notch"
+        "case1_cost_analysis",
+        "case2_cost_analysis",
+        "case3_cost_analysis",
+        "case5_cost_analysis"
     ],
     "allowed_operations": [
+        "meeting_report_preparation",
+        "dec2_meeting_report_and_videos",
+        "computational_cost_analysis",
+        "method_c_cost_analysis",
+        "case1_cost_analysis",
+        "case2_cost_analysis",
+        "case3_cost_analysis",
+        "case5_cost_analysis",
         "method_c_case3_rerun_step_count",
         "method_c_complex_models_sequential",
         "method_c_phase1_demo_and_skeleton",
-        "method_c_phase1_kickoff_correction",
         "method_c_phase2_transfer_reequilibration",
-        "method_c_phase2_transfer_blocker",
-        "method_c_phase2_job1_submit",
-        "method_c_phase2_job1_monitor",
-        "method_c_phase2_job1_extract",
         "method_c_phase3_forward_propagation",
         "method_c_phase4_demo_outputs",
-        "demo_geometry_confirmation",
-        "coarse_donor_generation",
-        "loop_driver_skeleton",
-        "transfer_reequilibration_diagnosis",
-        "forward_increment_continuation",
         "independent_review",
-        "coupled_fracture_validation",
-        "state_transfer_investigation",
-        "wait",
-        "method_c_incremental_loop",
-        "method_c_demo_validation",
-        "method_c_meeting_outputs",
-        "method_c_phase2_case1_full_run",
-        "method_c_phase2_case2_full_run",
-        "method_c_phase2_case5_full_run",
-        "method_c_mode2_lpanel_setup_and_validation",
-        "method_c_mode2_local_qualification",
-        "method_c_lpanel_setup_and_validation"
+        "wait"
     ],
     "native_indicator": "NATIVE_ABAQUS_STRESS_RECOVERY_ERROR",
     "paused_task_pattern": "(?i)\\bTHESIS(?:[\\s_-]+WRITING)?\\b|\\bFINAL[\\s_-]+PRESENTATION\\b",
@@ -45,7 +35,7 @@
         "UNREQUESTED_NOVEL_COMPLEX_PROBLEM",
         "UNIFORM_5_PERCENT_ERROR_TARGET"
     ],
-    "note": "Re-run / evaluate Method C Case 3 under current improved framework to measure adaptive remesh step count vs original run (~52-56 steps). Local PC only, zero PBS, cumulative 73 preserved, bitwise frozen UEL CE8D5EDC unchanged, HPC job 1424916 untouched.",
+    "note": "Method C computational cost analysis: normal one-shot zone-refined vs Method C adaptive across Cases 1, 2, 3, 5 on HPC (1 CPU, 8 GB, 72h, /scratchtemp/pr21vyci). Strictly sequential, 1 job at a time, minimal output, clean scratchtemp ASAP. Bitwise frozen UEL CE8D5EDC unchanged, PBS budget exactly 8 new submissions (cumulative 73 to 81).",
     "historical_method_a_cases": [
         1,
         2,
@@ -53,9 +43,12 @@
         5
     ],
     "master_success_criteria": [
-        "Case 3 adaptive remesh step count evaluated under current improved framework compared to original baseline run",
-        "Fixed check_completion stopping logic verified in code and applied to evaluate step count",
-        "Terminal severance at Cycle 53 verified (RF2 < 5% of peak, 99.96% load drop)",
-        "Local PC only, 0 PBS consumed, cumulative 73 preserved, frozen UEL CE8D5EDC unchanged, HPC job 1424916 untouched"
+        "For each case (1, 2, 3, 5), normal one-shot zone-refined analysis and Method C adaptive analysis executed on HPC (1 CPU per job)",
+        "Accurate metrics recorded for every run: wall-clock time, CPU time, Abaqus increments/iterations, peak memory, element/DOF counts, output size, and Method C adaptive cycles",
+        "Strictly sequential execution adhering to /scratchtemp/pr21vyci constraints, 1 job at a time, scratch cleaned up ASAP",
+        "Independent review conducted after each case before starting the next case",
+        "Comprehensive report docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md and metrics files committed and pushed",
+        "Cumulative PBS submissions strictly bounded by 81 (8 new submissions)",
+        "Bitwise frozen UEL CE8D5EDC unchanged, job 1424916 untouched"
     ]
 }
