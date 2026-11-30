@@ -14,8 +14,8 @@
   "last_successful_pbs_job_id": "1425227.mmaster02",
   "last_failed_pbs_job_id": "1425226.mmaster02",
   "checkpoint_artifact": "docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md",
-  "checkpoint_artifact_sha256": "55A710288665B7E13813D0FF2835728DE5D019EA71506D7112CDF0423001D1C9",
-  "review_directive": "Diagnose every extended-chain job that finished abnormally fast, fix the cause, resubmit only the jobs that actually failed or produced no valid metrics (queued up front so they run one after another), then analyse the complete job set together and report once.",
+  "checkpoint_artifact_sha256": "CBBC436BCE0BBF89110729694F5DA0BD302D44F77BBD8621DE761200BB6429C3",
+  "review_directive": "Fix docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md addressing review gaps GAP-RESUB-01 through GAP-RESUB-13 from HND-METHOD-C-COST-RESUBMIT-002 with zero new PBS jobs and zero re-runs, then dispatch handoff HND-METHOD-C-COST-RESUBMIT-003.",
   "predecessor_task": {
     "task_id": "METHOD-C-COST-ANALYSIS-INTERIM",
     "checkpoint_artifact": "docs/validation/METHOD_C_COMPUTATIONAL_COST_INTERIM_ANALYSIS.md",
@@ -25,21 +25,21 @@
     "correlation_id": "HND-METHOD-C-COST-INTERIM-002",
     "commit_sha": "918904b1446763adb24c45a94bf9293ceb2c974e"
   },
-  "correlation_id": "HND-METHOD-C-COST-RESUBMIT-002",
-  "predecessor_correlation_id": "HND-METHOD-C-COST-RESUBMIT-001",
+  "correlation_id": "HND-METHOD-C-COST-RESUBMIT-003",
+  "predecessor_correlation_id": "HND-METHOD-C-COST-RESUBMIT-002",
   "scientific_operation": "cost_analysis_resubmit_fast_jobs",
   "scientific_operation_id": "cost_analysis_resubmit_fast_jobs_v1",
   "scientific_checkpoint_required": true,
   "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
   "max_new_pbs_submissions": "unbounded_user_authorized",
   "submissions_consumed": 5,
-  "cumulative_pbs_submissions": 88,
+  "cumulative_pbs_submissions": 100,
   "authorized_budget_ceiling": "LIFTED_BY_USER_DIRECTION",
   "current_case": "extended_chain_fast_jobs_investigation",
-  "current_step": "report_completed_awaiting_bridge_review",
+  "current_step": "report_v2_completed_awaiting_bridge_review",
   "standing_master_goal": "METHOD_C_COST_ANALYSIS_RESUBMIT_V1",
   "standing_master_goal_status": "OPEN",
   "parent_continuation_goal": "METHOD_C_COST_ANALYSIS_EXTENDED_V1",
   "parent_continuation_status": "OPEN",
-  "notes": "Consolidated computational cost analysis complete across all 8 benchmarks. All 14 extended-chain runs verified from cluster logs and committed records. Defeated monolithic physical barriers (Case 5 capacity wall, Case 3 mesh locking) and demonstrated speedups up to 158.3x with 68.6% to 90.2% element reduction and 100% force continuity."
+  "notes": "Consolidated computational cost analysis complete across all 8 benchmarks. All 14 extended-chain runs verified from cluster logs and committed records. All 13 review gaps (GAP-RESUB-01 through GAP-RESUB-13) resolved with complete fidelity to committed metrics: Case 3 gate rate 20/60 (33.33% overall, 20/21 pre-severance pass), Table 5.1 recomputed, Novel/Complex3 non-healing dips disclosed, cumulative PBS jobs 100, Case 5 capacity wall finding, Complex 1 two-crack kinematics restored, Novel circular hole, 1425066 load drop 43.65%, Complex 3 partial solve comparisons qualified."
 }
