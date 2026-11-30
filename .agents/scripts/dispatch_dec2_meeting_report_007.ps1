@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 . "$PSScriptRoot/Invoke-ChatGPTBridge.ps1"
 
 $handoffId = "HND-METHOD-C-DEC2-REPORT-007"
-$commitSha = "7f793565571d130547cc782616da1a4a51c3e02d"
+$commitSha = "a88a96487401b4c54bd1d1da6cd32d39db668e10"
 
 $reviewPayload = @{
     protocol = "INDEPENDENT_STRUCTURED_REVIEW_V1"
@@ -39,7 +39,7 @@ $reviewPayload = @{
         causal_donor_checkpoint = "docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v3.pdf"
         causal_donor_hash = "DBECF6CE9AC53F87E9D3CAD5EEC2B3FB8868BEEF665D599061152B1BE5C54CAF"
         verification_status = "AUTHENTIC_VERIFIED"
-        verification_provenance = "Full 10-benchmark suite with pre-peak ramps, unobscured curves, and visible video URLs in Git repository commit 7f7935655."
+        verification_provenance = "Full 10-benchmark suite with pre-peak ramps, unobscured curves, and visible video URLs in Git repository commit $commitSha."
     }
     figures_manifest = @(
         @{
@@ -184,7 +184,7 @@ $reviewPayload = @{
             "GAP-DEC2V3-02 Resolved: Table 3 in LaTeX report redesigned to print full un-truncated video filenames, full 64-character SHA-256 checksums, and full commit-pinned GitHub URLs (b0678336a771ca58ec99f20d48b5e3c2fff30c0c) as visible breakable text",
             "All 10 commit-pinned GitHub video URLs verified returning HTTP 200 from GitHub",
             "Compiled authoritative 12-page PDF METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v3.pdf (SHA DBECF6CE9AC53F87E9D3CAD5EEC2B3FB8868BEEF665D599061152B1BE5C54CAF) with zero errors, zero undefined references, exactly 12 pages (zero orphan pages)",
-            "Git commit 7f793565571d130547cc782616da1a4a51c3e02d pushed live on origin/main",
+            "Git commit $commitSha pushed live on origin/main",
             "Zero new PBS submissions consumed (cumulative count strictly preserved at 83 of authorized 95 ceiling)",
             "Standing HPC cost-analysis pipeline (Job 1425070 running on mnode098, Job 1425082 queued seed) strictly untouched",
             "Bitwise frozen UEL CE8D5EDC maintained identical"
