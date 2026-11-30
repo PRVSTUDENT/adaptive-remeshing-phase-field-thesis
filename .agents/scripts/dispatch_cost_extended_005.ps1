@@ -7,9 +7,9 @@ $ErrorActionPreference = "Stop"
 . "$PSScriptRoot/Invoke-ChatGPTBridge.ps1"
 
 $handoffId = "HND-METHOD-C-COST-EXT-005"
-$commitSha = "b5f63b9ab1b949c2951403d90e5b8641b97350fd"
-$pushedCommitSha = "c8adfe969cdaa2603b19618373498c3935b44d95"
-$reportSha = "CBBC436BCE0BBF89110729694F5DA0BD302D44F77BBD8621DE761200BB6429C3"
+$commitSha = "39af37195c608167fb9244dc87d44a0ae3ec5b73"
+$pushedCommitSha = "39af37195c608167fb9244dc87d44a0ae3ec5b73"
+$reportSha = "64E4D8227F8485B4C551B3638895E289D9709D55A3DC489395AB409E4143E765"
 
 $reviewPayload = @{
     protocol = "INDEPENDENT_STRUCTURED_REVIEW_V1"
@@ -26,14 +26,14 @@ $reviewPayload = @{
         method = "METHOD_C"
         operation = "cost_analysis_extended_suite_final_reconciliation"
         numerical_uncertainty = "Consolidated computational cost metrics for all 14 extended-chain runs across 8 benchmarks, verified from cluster execution logs and committed repository records with full resolution of all 13 review gaps."
-        expected_numerical_result = "Definitive reconciliation and deliverable presentation for the extended computational cost analysis suite across all 8 benchmarks (Case 1, Case 2, Case 3, Case 5, Novel Benchmark, Complex 1, Complex 2, Complex 3) on the TU Freiberg HPC cluster using 1 CPU per job under frozen UEL CE8D5EDC...: Novel Benchmark (158.3x wall speedup, 89.72% element reduction to terminal u2=0.00705mm, 10.2% drop, 5/5 force gates pass, Cycle 5 0.49% damage dip disclosed), Complex 1 (20.34x speedup, 83.04% element reduction, approved two-crack kinematics where Crack 1 stops 0.144 mm short of Hole 1 and Crack 2 enters Hole 2, 5/5 force gates pass), Complex 3 (12.72x speedup, 90.20% element reduction, qualified as partial-run comparison with normal at early elastic 0.0086 kN state and Method C stopped at Cycle 5 on Jacobian limit before load drop), Complex 2 (8.87x speedup, 68.58% element reduction, full crack coalescence to RF2=0.00038 kN [99.94% drop], 6/6 force gates pass, max -2.545%), Case 2 (4.08x speedup, 69.92% element reduction, complete failure), Case 1 (3.83x speedup, 71.56% element reduction, complete severance). Case 5 monolithic UEL capacity barrier verified (155,054 elements exceeded N_CAPACITY=150000 at 4.0s) as an authentic physical barrier finding, whereas Method C solved Case 5 in 791.3s with 15,708 elements (89.87% reduction) to terminal u2=0.00705mm, RF2=0.142kN (80.9% drop) with 4/4 force gates pass (max +1.8218%). Case 3 true 60-gate record reported: 20 passed, 40 failed (33.33% pass rate; Cycle 1 -11.33% relaxation; Cycles 2-21 100% pre-rupture pass; Cycles 22-60 post-severance near-zero force noise). Job 1425066 load drop corrected to 43.65%. Cumulative PBS submissions exactly 100 (73 baseline + 27 jobs in Table 3.1; 95-job budget ceiling lifted by user directive)."
+        expected_numerical_result = "Definitive reconciliation and deliverable presentation for the extended computational cost analysis suite across all 8 benchmarks (Case 1, Case 2, Case 3, Case 5, Novel Benchmark, Complex 1, Complex 2, Complex 3) on the TU Freiberg HPC cluster using 1 CPU per job under frozen UEL CE8D5EDC... (with user-directed N_CAPACITY=200000 UEL D9C47D11... for Case 5 normal): Novel Benchmark (158.3x wall speedup, 89.72% element reduction to terminal u2=0.00705mm, 10.2% drop, 5/5 force gates pass, Cycle 5 0.49% damage dip disclosed), Complex 1 (20.34x speedup, 83.04% element reduction, approved two-crack kinematics where Crack 1 stops 0.144 mm short of Hole 1 and Crack 2 enters Hole 2, 5/5 force gates pass), Complex 3 (12.72x speedup, 90.20% element reduction, qualified as partial-run comparison with normal at early elastic 0.0086 kN state and Method C stopped at Cycle 5 on Jacobian limit before load drop), Complex 2 (8.87x speedup, 68.58% element reduction, full crack coalescence to RF2=0.00038 kN [99.94% drop], 6/6 force gates pass, max -2.545%), Case 5 (6.33x speedup, 89.87% element reduction, monolithic normal solve past peak load 0.7361 kN to cutback limit at u2=0.00583mm in 5,011.0s vs Method C 791.3s to terminal u2=0.00705mm, RF2=0.142kN [80.9% drop], 4/4 force gates pass), Case 2 (4.08x speedup, 69.92% element reduction, complete failure), Case 1 (3.83x speedup, 71.56% element reduction, complete severance). Case 3 true 60-gate record reported: 20 passed, 40 failed (33.33% pass rate; Cycle 1 -11.33% relaxation; Cycles 2-21 100% pre-rupture pass; Cycles 22-60 post-severance near-zero force noise). Job 1425066 load drop corrected to 43.65%. Cumulative PBS submissions exactly 101 (73 baseline + 28 cost jobs in Table 3.1; ceiling lifted by user directive)."
         indicator_type = "DAMAGE_INFORMED_SIZING"
         indicator_role = "METHOD_C_DRIVER"
         causal_evidence_status = "PLANNED"
         causal_donor_checkpoint = "docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md"
-        causal_donor_hash = "18DEC74E7065976EA48C905F7B29D1949550B153D0848A04F0E6A62D28D6CD7F"
+        causal_donor_hash = $reportSha
         verification_status = "AUTHENTIC_VERIFIED"
-        verification_provenance = "All 14 JSON/CSV metrics files verified and committed in results/validation/cost_analysis_extended/ in Git repository commit 164ff64f33c5f3a0de14064cb3d0adf664824180 on main."
+        verification_provenance = "All 14 JSON/CSV metrics files verified and committed in results/validation/cost_analysis_extended/ in Git repository commit 164ff64f33c5f3a0de14064cb3d0adf664824180 and cd5d32489490a54eecede4dff5c1386d86dcfce1 on main."
     }
     reconciliation_table = @(
         @{
@@ -121,18 +121,18 @@ $reviewPayload = @{
             outcome = "Method C achieves complete severance in 17.4 min vs 66.6 min monolithic (73.86% time reduction)"
         },
         @{
-            benchmark = "Case 5 (Seven Holes)"
-            normal_job = "1425107"
-            normal_wall_s = 4.0
+            benchmark = "Case 5 (Seven Holes Multi-Void Interaction)"
+            normal_job = "1425228.mmaster02"
+            normal_wall_s = 5011.0
             normal_elements = 155054
-            method_c_job = "1425158"
+            method_c_job = "1425158.mmaster02"
             method_c_wall_s = 791.3
             method_c_elements = 15708
-            wall_speedup = "N/A (monolithic capacity wall)"
+            wall_speedup = "6.33x"
             element_reduction_pct = 89.87
             method_c_cycles = 5
             force_gate_compliance = "4/4 PASS (100%), max +1.8218%"
-            outcome = "Monolithic area refinement crashes at 4.0s against UEL array barrier (PHYSIDX = 150001 > N_CAPACITY = 150000). Method C solves 5 cycles to terminal u2 = 0.00705 mm, RF2 = 0.142 kN (80.9% drop) in 13.2 min with 15,708 elements."
+            outcome = "Method C solves all 5 cycles to terminal u2 = 0.00705 mm, RF2 = 0.142 kN (80.9% drop) in 13.2 min vs 1.39 hours monolithic (84.21% time reduction); monolithic normal ran under user-directed N_CAPACITY=200000 past peak load (0.7361 kN) to cutback limit at u2=0.00583 mm (initial aborted attempt 1425107 documented)."
         },
         @{
             benchmark = "Case 3 (Three Holes)"
@@ -151,10 +151,11 @@ $reviewPayload = @{
     )
     governance = @{
         new_pbs_jobs_consumed = 0
-        cumulative_pbs_jobs = 100
+        cumulative_pbs_jobs = 101
         authorized_budget_ceiling = "LIFTED_BY_USER_DIRECTION"
         cluster_queue_status = "Clean. All 14 runs complete; 0 jobs running or queued."
-        frozen_uel_sha256 = "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+        frozen_uel_sha256 = "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114"
+        old_uel_sha256 = "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
         master_goal_status = "OPEN"
     }
 }
