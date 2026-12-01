@@ -1,0 +1,364 @@
+\makeatletter \@namedef{ver@epstopdf-base.sty}{2020/01/24} \makeatother
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{graphicx,xcolor,tabularx,booktabs,array,enumitem,microtype,lmodern,fancyhdr,amsmath,amssymb,hyperref,xurl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    citecolor=navy,
+    urlcolor=blue,
+    pdfauthor={Pruthviraja Reddy Vandavagali},
+    pdftitle={Supervisor Meeting Report: Method C Incremental Adaptive Remeshing},
+    pdfsubject={Phase-field fracture mechanics with external-driver adaptive remeshing and state transfer}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlist{leftmargin=5mm,itemsep=1.0pt,topsep=1.5pt}
+
+% Float packing parameters to prevent premature page breaks
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+
+% Color definitions
+\definecolor{navy}{HTML}{17365D}
+\definecolor{blue}{HTML}{2F75B5}
+\definecolor{green}{HTML}{38761D}
+\definecolor{amber}{HTML}{B45F06}
+\definecolor{red}{HTML}{990000}
+\definecolor{gray}{HTML}{595959}
+\definecolor{lightgray}{HTML}{F2F2F2}
+\definecolor{boxbg}{HTML}{F8F9FA}
+\definecolor{borderblue}{HTML}{B8CCE4}
+\definecolor{cardbg}{HTML}{FAFAFA}
+
+\newcommand{\boxx}[2]{\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{#2}}}
+\newcommand{\headx}[1]{{\color{navy}\LARGE\bfseries #1}\par\vspace{1mm}{\color{blue}\rule{\linewidth}{1.2pt}}\vspace{1.5mm}}
+\newcommand{\subheadx}[1]{{\color{navy}\large\bfseries #1}\par\vspace{1mm}}
+\newcommand{\statusbadge}[2]{\colorbox{#1}{\textcolor{white}{\bfseries\scriptsize\strut\ #2\ }}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textcolor{navy}{\textbf{TU Bergakademie Freiberg}} $\cdot$ Master Thesis Progress Report}
+\rhead{\footnotesize\textcolor{gray}{Method C Adaptive Remeshing $\cdot$ Meeting: 2 Dec 2026}}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+% Header Block
+\headx{Method C Incremental Adaptive Remeshing: Technical Progress Report}
+\vspace{-1mm}
+{\Large\bfseries Theory, State-Transfer Mechanics, Four-Case Mode-I Results, Final 1-CPU HPC Cost Analysis, and Video Suite\par}
+\vspace{1.5mm}
+
+\begin{tabularx}{\linewidth}{@{}p{25mm}p{46mm}p{31mm}X@{}}
+\toprule
+\textbf{Candidate:} & Pruthviraja Reddy Vandavagali & \textbf{Supervisors:} & Prof.\ Dr.-Ing.\ Björn Kiefer, Dr.-Ing.\ Stephan Roth \\
+\textbf{Degree:} & M.Sc.\ Computational Science & \textbf{Institution:} & Institute of Mechanics and Fluid Dynamics (IMFD) \\
+\textbf{Meeting Date:} & 2 Dec 2026, 13:00 CET & \textbf{Thesis Deadline:} & 13 Jan 2027 (Research Freeze: 13 Dec 2026) \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2mm}
+
+\begin{minipage}[t]{0.64\linewidth}
+\subheadx{Executive Summary}
+This report summarizes the \textbf{Method C Incremental Adaptive Remeshing} framework for phase-field fracture mechanics across the four Mode-I benchmark cases (\textbf{Case 1, Case 2, Case 3, and Case 5}):
+\begin{enumerate}[leftmargin=4mm]
+    \item \textbf{Physics-Driven Narrow-Band Adaptivity:} Element sizing is governed directly by the phase-field regularization length scale ($h_{\text{ref}} < l_0/2$), restricting fine refinement to an active crack-tip corridor ($< 2\%$ of the domain area) with full displacement, damage, and Gauss-point history transfer.
+    \item \textbf{Case 3 Full Ligament Severance:} Method C traverses both ligaments of the asymmetric three-hole plate to complete structural severance ($99.96\%$ load drop), overcoming the mesh distortion locking that halts monolithic fixed-mesh baselines.
+    \item \textbf{1-CPU HPC Computational Efficiency:} Across the approved four-case HPC benchmark suite, Method C achieves wall-clock speedups of \textbf{$3.83\times$} (Case 1), \textbf{$4.08\times$} (Case 2, partial normal), and \textbf{$6.33\times$} conservative lower bound (Case 5, normal terminated at cutback limit), alongside \textbf{$69.92\%$--$89.87\%$} peak element reductions.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.33\linewidth}
+\boxx{boxbg}{
+\footnotesize
+\textbf{\color{navy}Key Quantitative Highlights:}
+\begin{itemize}
+    \item \statusbadge{green}{SCOPE} Four Mode-I benchmarks: Cases 1, 2, 3, 5.
+    \item \statusbadge{green}{CASE 1} $3.83\times$ speedup; $71.56\%$ fewer elements.
+    \item \statusbadge{green}{CASE 2} $4.08\times$ speedup; $69.92\%$ fewer elements.
+    \item \statusbadge{green}{CASE 3} $99.96\%$ drop ($81.87\%$ fewer elements); normal locked.
+    \item \statusbadge{green}{CASE 5} $6.33\times$ speedup (lower bound); $89.87\%$ fewer elements.
+    \item \statusbadge{blue}{VIDEOS} Eight Google Photos video links included.
+\end{itemize}
+\textbf{Research Freeze:} 13 December 2026\\
+\textbf{Thesis Submission:} 13 January 2027
+}
+\end{minipage}
+
+\vspace{2mm}
+
+% ==============================================================================
+% SECTION 1: THEORY OF METHOD C
+% ==============================================================================
+\section{Theoretical Foundations and Computational Architecture of Method C}
+
+\subsection{The Six-Step Incremental Remeshing Architecture}
+In phase-field fracture mechanics, capturing steep localized gradients across a narrow diffuse crack zone of characteristic width $\sim 2l_0$ requires an extremely fine mesh. Applying a uniformly fine discretization across an entire structural domain results in prohibitive computational cost ($\mathcal{O}(N^{2.5})$ to $\mathcal{O}(N^3)$ solver scaling) and frequently triggers artificial finite element locking due to aspect-ratio distortion in unadapted remote regions. Method C resolves this through an automated, iterative multi-cycle engine operating outside a single continuously running Abaqus analysis. At any incremental equilibrium state $t_k$, the engine performs the six-step sequence illustrated in Figure~\ref{fig:theory}:
+
+\begin{enumerate}[leftmargin=8mm]
+    \item \textbf{Solve:} Advance structural equilibrium under incremental displacement loading $\Delta u$ (or arc-length control) using Abaqus/Standard with the frozen user-element subroutine \texttt{f42\_mixed\_uel.for} (SHA-256 hash \texttt{CE8D5EDC\dots}).
+    \item \textbf{Extract:} Ingest the converged equilibrium state from the Abaqus output database (\texttt{.odb}), reading nodal displacement vectors $\mathbf{u} = (u_x, u_y)$, phase-field crack damage $d \in [0, 1]$, and Gauss-point history strain energy field $H(\mathbf{x})$.
+    \item \textbf{Decide:} Evaluate remeshing trigger criteria based on crack-tip advance, maximum damage increment $\Delta d_{\max}$, and proximity of the diffuse damage front ($d \ge 0.50$) to the outer boundary of the current refined zone. When the crack approaches the boundary of the refined corridor, a remeshing event is triggered.
+    \item \textbf{Remesh:} Dynamically construct a new discretization $\mathcal{M}_{k+1}$ featuring a localized narrow corridor tracking the active crack tip and projected trajectory with element edge length $h_{\text{ref}} < l_0/2$, while coarsening remote undamaged regions to $h_{\text{bg}}$.
+    \item \textbf{Transfer:} Interpolate all primary kinematic fields ($u_x, u_y$), the phase-field damage scalar $d$, and the Gauss-point history variable $H$ from donor mesh $\mathcal{M}_k$ onto target mesh $\mathcal{M}_{k+1}$. Enforce damage irreversibility ($\Delta d \ge 0$) and execute a single-increment Step 1 re-equilibration under fixed applied displacement $u_k$. Verify the reaction-force continuity gate:
+    \begin{equation}
+        \epsilon_{\text{RF}} = \frac{|F_{\text{target}} - F_{\text{donor}}|}{F_{\text{donor}}} \le 5.0\%
+    \end{equation}
+    \item \textbf{Advance:} Upon passing the re-equilibration gate and no-healing checks, increment external loading ($u_{k+1} = u_k + \Delta u$) and proceed with forward quasi-static equilibrium steps.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{figures/fig01_method_c_loop_and_theory_v7.png}
+    \caption{\textbf{Theoretical Foundations and Six-Step Cyclic Architecture of Method C.} (Left) The six-step cyclic execution architecture governing solve, extraction, decision, remeshing, state transfer, and load advance. (Top Right) Damage-driven narrow-band mesh refinement satisfying $h_{\text{ref}} < l_0/2$ governed by the regularization length scale $l_0$. (Bottom Right) Dual-tier state transfer: continuous nodal interpolation for kinematic/damage fields and spatial mapping for Gauss-point internal history $H$.}
+    \label{fig:theory}
+\end{figure}
+
+\subsection{Phase-Field Mesh Sizing: Physics-Driven \texorpdfstring{$h_{\text{ref}} < l_0/2$}{href < l0/2} vs.\ Error Percentages}
+A fundamental departure of Method C from classical Zienkiewicz--Zhu (ZZ) stress-error adaptive schemes is that the refined element size $h_{\text{ref}}$ is \textbf{governed directly by the physical phase-field length scale $l_0$}, rather than by an arbitrary stress-error percentage:
+\begin{equation}
+    h_{\text{ref}} \le \frac{l_0}{2} \quad \left(\text{recommended } h_{\text{ref}} \in \left[\frac{l_0}{3}, \frac{l_0}{2}\right]\right)
+\end{equation}
+In phase-field formulations, the regularization length scale $l_0$ governs the spatial width of the crack profile:
+\begin{equation}
+    d(x) = \exp\left(-\frac{|x|}{l_0}\right)
+\end{equation}
+Resolving the exponential decay of $d(x)$ across the diffuse interface requires at least 4 to 6 elements across the crack band $[-l_0, +l_0]$. If $h > l_0/2$, the finite element discretization cannot resolve the steep damage gradient, resulting in severe artificial over-stiffening, spurious crack arrest, and an overestimation of apparent fracture toughness. Conversely, refining undamaged elastic zones down to $h_{\text{ref}}$ wastes degrees of freedom without improving accuracy.
+
+In the four Mode-I benchmarks:
+\begin{itemize}
+    \item For the $1.0 \times 1.0\text{ mm}$ Mode-I plates (Cases 1, 2, 5): $l_0 = 0.0075\text{ mm} \implies \mathbf{h_{\text{ref}} = 0.0035\text{ mm}} < l_0/2$.
+    \item For the macroscopic three-hole plate (Case 3): $l_0 = 0.285\text{ mm} \implies \mathbf{h_{\text{ref}} = 0.140\text{ mm}} < l_0/2$.
+    \item Refinement is applied in an evolving narrow band of half-width $w_{\text{band}} \approx 3l_0$ to $5l_0$ tracking the active crack tip ($d \ge 0.50$), confining fine elements to $< 2.0\%$ of the total domain area.
+\end{itemize}
+
+\subsection{State and History Variable Transfer Mechanics (Interpolation, NOT Replication)}
+State transfer in non-matching adaptive meshes is fundamentally distinct from simple mesh replication. When the discretization topology changes from $\mathcal{M}_k$ to $\mathcal{M}_{k+1}$, all state variables must be mapped accurately:
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{figures/fig07_theory_explainer_bilinear_transfer_v7.png}
+    \caption{\textbf{Data Transfer Mechanics: Bilinear Interpolation, Grid Scaling, and Size Ratio Reality.} (Left) One donor element with nodal damage values $0.90, 0.80, 0.70, 0.60$. (Center) Subdivided into four elements ($2\times 2$ toy example): receiver nodes on edges take exact arithmetic averages ($0.85, 0.80, 0.70, 0.65$), the center node takes $0.75$, and element averages follow the gradient ($0.83 / 0.78 / 0.73 / 0.68$). \textit{Note: One-to-four is merely an illustrative toy example.} (Right) $3\times 3$ receiver mesh with 16 nodes, showing that the geometric center lies inside the middle element, not on a node. (Bottom Cards) Summary of nodal vs.\ Gauss-point transfer and the real Case 3 size ratio of $\sim 14$ ($h_{\text{coarse}} = 2.0\text{ mm}$ vs.\ $h_{\text{ref}} = 0.140\text{ mm}$), where $\sim 200$ fine elements cover one coarse element's area.}
+    \label{fig:theory_transfer}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Values Live at Nodes and Integration Points:} In our UEL formulation, displacements $\mathbf{u} = (u_1, u_2)$ and damage $d \equiv u_3$ live at element nodes. In contrast, the internal history variable $H(\mathbf{x}) = \max_{\tau \in [0, t]} \psi_0^+(\boldsymbol{\varepsilon}(\tau))$, which enforces damage irreversibility and drives damage evolution, lives at the \textbf{Gauss integration points}.
+    \item \textbf{Nodal Field Transfer (Bilinear Interpolation in Case 3):} When receiver nodes $\mathbf{x}_{\text{target}} \in \mathcal{M}_{k+1}$ are placed inside a donor quadrilateral element $\Omega_e \in \mathcal{M}_k$, each new node takes the value interpolated from the old mesh \textbf{at its exact spatial coordinates}:
+    \begin{equation}
+        d(\mathbf{x}_{\text{target}}) = \sum_{a=1}^4 N_a(\xi, \eta) d_a^{\text{donor}}, \quad \mathbf{u}(\mathbf{x}_{\text{target}}) = \sum_{a=1}^4 N_a(\xi, \eta) \mathbf{u}_a^{\text{donor}}
+    \end{equation}
+    As depicted in Figure~\ref{fig:theory_transfer}, corner nodes retain their donor values, edge midpoints take linear averages, and the element center takes the four-corner mean. The four new sub-elements do \textbf{not} all receive the same value; their element averages follow the gradient ($0.83 / 0.78 / 0.73 / 0.68$).
+    \item \textbf{Size Ratio Reality and Element Scaling:} The number of new elements covering one old element depends entirely on the size ratio:
+    \begin{equation}
+        N_{\text{new}} \propto \left(\frac{h_{\text{coarse}}}{h_{\text{ref}}}\right)^2
+    \end{equation}
+    In the toy example, $h_{\text{coarse}} = 2 h_{\text{ref}} \implies 2\times 2 = 4$ elements. In the Case 3 benchmark, coarse elements have $h_{\text{coarse}} = 2.0\text{ mm}$ and refined elements have $h_{\text{ref}} = 0.140\text{ mm}$, yielding a size ratio of $\sim \mathbf{14.3}$. Consequently, \textbf{approximately 200 refined elements cover the area of a single coarse element}.
+    \item \textbf{Spatial Nearest-Neighbour Mapping for Unstructured Meshes:} For unstructured quad-tri meshes where parametric inversion across distorted boundaries can be fragile, Method C employs a spatial Euclidean nearest-neighbour query via \texttt{scipy.spatial.cKDTree}, mapping nodal values from the nearest donor node.
+    \item \textbf{Gauss-Point History Mapping ($H$):} Projecting $H$ from Gauss points to nodes and re-interpolating onto new Gauss points introduces non-physical numerical diffusion, causing artificial damage healing or unphysical stress relaxation. Method C maps $H$ directly from donor integration points to target integration points using Euclidean nearest-neighbour querying, strictly preserving $H_{\text{new}} \ge H_{\text{old}}$.
+    \item \textbf{Single-Increment Step 1 Re-Equilibration:} Prior to applying forward load increments, target mesh $\mathcal{M}_{k+1}$ is solved for a single zero-load-increment hold step ($u = u_k$) to equilibrate internal stresses with the transferred state. The reaction force $F$ is audited against the $\pm 5.0\%$ gate, and non-healing is verified: $\Delta d = d_{k+1} - d_k \ge 0$.
+\end{itemize}
+
+\subsection{Orchestration Architecture: External Python Controller vs.\ Abaqus/Standard}
+\begin{itemize}
+    \item \textbf{No Native Phase-Field Model in Abaqus:} Abaqus/Standard provides no built-in phase-field fracture elements. The coupled phase-field formulation is implemented through a user-defined element subroutine (UEL) with 3 degrees of freedom per node ($u_1, u_2$ displacement, $u_3 \equiv d$ damage).
+    \item \textbf{No Native State Transfer for User Subroutines:} Abaqus's built-in solution mapping engine (\texttt{*MAP SOLUTION}) is strictly restricted to standard native continuum elements (e.g., CPS4R, C3D8) and cannot map internal solution-dependent state variables (SDVs) stored in user-subroutine common blocks across non-matching meshes.
+    \item \textbf{Python Controller Role:} Abaqus acts solely as an algebraic finite element solver. The external Python driver orchestrates all geometry processing, narrow-band sizing, input deck generation, field interpolation, boundary condition enforcement, output database parsing, and convergence auditing.
+\end{itemize}
+
+\vspace{2mm}
+
+% ==============================================================================
+% SECTION 2: CASE 3 DETAILED EXAMPLE
+% ==============================================================================
+\section{Detailed Benchmark Example: Case 3 Asymmetric Three-Hole Plate}
+
+\subsection{Benchmark Geometry, Material Parameters, and Experimental Setup}
+Case 3 represents the primary macro-scale benchmark demonstrating the full cyclic capabilities of Method C. As illustrated in Figure~\ref{fig:case3}, the specimen is an asymmetric plate featuring three circular holes and an initial horizontal edge notch, subjected to vertical displacement pull via rigid pins:
+\begin{itemize}
+    \item \textbf{Specimen Dimensions:} Width $W = 65.0\text{ mm}$, Height $H = 120.0\text{ mm}$, Thickness $t = 1.0\text{ mm}$.
+    \item \textbf{Defect Features:}
+    \begin{itemize}
+        \item Initial edge notch: Length $a_0 = 10.0\text{ mm}$ on left edge ($x \in [0, 10]\text{ mm}$ at $y = 70.0\text{ mm}$).
+        \item Central unconstrained hole: Center $(36.5, 51.0)\text{ mm}$, Radius $R_1 = 10.0\text{ mm}$.
+        \item Lower pin hole: Center $(20.0, 20.0)\text{ mm}$, Radius $R_2 = 5.0\text{ mm}$ (Fixed pin: $u_x = u_y = 0$).
+        \item Upper pin hole: Center $(20.0, 100.0)\text{ mm}$, Radius $R_3 = 5.0\text{ mm}$ (Displacement pull: $u_x = 0$, $u_y = u$).
+    \end{itemize}
+    \item \textbf{Material Properties:} Young's modulus $E = 210.0\text{ GPa}$, Poisson's ratio $\nu = 0.3$, Fracture energy $G_c = 0.00228\text{ kN/mm}$, Regularization length scale $l_0 = 0.285\text{ mm}$.
+    \item \textbf{Mesh Sizing:} Narrow-band width $w = \pm 1.0\text{ mm}$, element size in band $h_{\text{ref}} = 0.140\text{ mm} < l_0/2 = 0.1425\text{ mm}$, coarse outer mesh $h_{\text{coarse}} = 2.0\text{ mm}$.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\linewidth]{figures/fig02_case3_walkthrough_v7.png}
+    \caption{\textbf{Primary Benchmark: Case 3 Three-Hole Specimen.} (a) Reaction force vs.\ pin displacement curve starting strictly at $(0,0)$ with full within-cycle loading ramp. Method C drives the crack through both ligaments to terminal force $0.001694\text{ kN}$ ($99.96\%$ drop). The conventional Normal Baseline (Job 1425066) locked prematurely at $u_2 = 0.05816\text{ mm}$ due to severe element distortion around the central hole. (b) Dynamic element count evolution scaling from $4,671$ to $28,697$ elements across 54 cycles, featuring the far-side band jump at Cycle 49. (c) Verification of damage irreversibility ($\Delta d \ge 0$) and crack-tip coordinates. (d) Benchmark specifications and verification summary.}
+    \label{fig:case3}
+\end{figure}
+
+\subsection{Incremental Progression Across 53 Adaptive Steps (54 Retained Cycles)}
+The complete fracture trajectory in the Case 3 evaluation run evolved through \textbf{53 distinct adaptive remeshing steps (54 cycles retained)} under fixed stopping criteria ($d_{\max} \ge 0.999$, residual load $< 0.1\%$ peak).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Key Evolutionary Milestones for Case 3 Macro-Scale Three-Hole Fracture Benchmark.}
+\label{tab:case3_milestones}
+\begin{tabularx}{\linewidth}{@{}lrrrrrX@{}}
+\toprule
+\textbf{Cycle} & \textbf{Disp.\ $u_2$ [mm]} & \textbf{Force $F_2$ [kN]} & \textbf{\% Peak} & \textbf{Max Damage $d$} & \textbf{Elements} & \textbf{Physical Fracture Status} \\
+\midrule
+Cycle 0 & 0.056095 & 4.331822 & 100.00\% & 0.9893 & 4,671 & Initial notch; linear elastic response; peak load attained. \\
+Cycle 5 & 0.060021 & 2.626909 & 60.64\% & 1.0000 & 10,848 & Crack initiation from notch tip toward central hole. \\
+Cycle 15 & 0.060021 & 1.593883 & 36.80\% & 1.0000 & 14,025 & Crack enters high-strain region above central hole. \\
+Cycle 30 & 0.109400 & 1.184234 & 27.34\% & 1.0000 & 18,102 & Crack reaches central hole boundary; arrest/deflection. \\
+Cycle 48 & 0.289400 & 2.311824 & 53.37\% & 1.0000 & 17,101 & Stress re-accumulates on far-side boundary of central hole. \\
+Cycle 49 & 0.300226 & 1.532583 & 35.38\% & 1.0000 & 28,310 & Far-side refinement band activated on opposite hole flank. \\
+Cycle 53 & 0.345606 & 0.001694 & \textbf{0.039\%} & \textbf{1.0000} & 28,697 & Crack severs right boundary at $(65.0, 52.0)$ mm; 99.96\% drop. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Key Numerical Phenomena: Mesh Distortion Locking, Peak-Gap Flag, and Severance}
+\begin{enumerate}
+    \item \textbf{Peak Load Gap Flag (Thesis vs.\ Paper Difference):} The peak reaction force in our simulation is $F_2 = 4.331822\text{ kN}$ at $u_2 = 0.056095\text{ mm}$, whereas Pandey \& Kumar (2025, Fig.~17a) report a peak of about $0.7\text{ kN}$ (standard phase-field reference models in the thesis codebase, \texttt{F1859\_REF\_C3}, independently yield $4.3333\text{ kN}$). This discrepancy is likely attributable to a constitutive formulation split difference; accordingly, the thesis explicitly flags that its Case 3 peak load ($4.331822\text{ kN}$) does not reproduce the paper value ($\sim 0.7\text{ kN}$).
+    \item \textbf{Far-Side Band Activation (Cycle 49) and Structural Severance ($99.961\%$ Load Drop):} When the primary crack severed Ligament 1 into the central hole, stress concentration shifted to the opposite perimeter ($(x, y) \approx (46.5, 51.0)\text{ mm}$). Activating a secondary narrow corridor on the far flank caused an element jump from $21,450$ to \textbf{$28,310$ elements at Cycle 49}, enabling seamless propagation across Ligament 2 to terminal reaction force $F_2 = 0.001694\text{ kN}$ (\textbf{$0.039\%$ of peak load}, $99.961\%$ net drop) at $(x, y) = (65.0, 52.0)\text{ mm}$.
+\end{enumerate}
+
+The Case 3 standard (normal) simulation fails by mesh distortion locking (fixed mesh cannot follow the crack; elements near the tip soften and stretch, solver cannot converge). Evidence: narrow-band normal (Job 1425066, 26,431 elements) locked at $u_2 = 0.058\text{ mm}$ ($43.65\%$ drop from peak $4.3318\text{ kN}$); area-refined normal (Job 1425098, 146,747 elements) locked at $u_2 = 0.070\text{ mm}$ (terminal $RF_2 = 4.129\text{ kN}$, $80\%$ of peak $5.135\text{ kN}$). Increasing refinement does not fix it (area mesh already at $h = 0.140\text{ mm}$ equals Method C $h_{\text{ref}} < l_0/2 = 0.1425\text{ mm}$, $l_0 = 0.285\text{ mm}$; $5.6\times$ more elements moved the lock only from $0.058$ to $0.070\text{ mm}$). Method C contrast (Job 1425070: 60 cycles, full 2-ligament severance, terminal $u_2 = 0.272\text{ mm}$, terminal $RF_2 = 0.001695\text{ kN}$, $99.96\%$ drop, 26,611 peak elements).
+
+\vspace{2mm}
+
+% ==============================================================================
+% SECTION 3: FOUR-CASE MODE-I BENCHMARK RESULTS
+% ==============================================================================
+\section{Four-Case Mode-I Benchmark Results (Cases 1, 2, 3, 5)}
+
+Method C is evaluated across all four Mode-I benchmark problems (Cases 1, 2, 3, and 5) comparing the \textbf{Normal Baseline against Method C}. Every reaction-force curve begins strictly at $(0,0)$, and all summary cards are placed beneath the plot axes with unobstructed curves. Case 3 is detailed in Section 2; Cases 1, 2, and 5 are presented in Figure~\ref{fig:mode1} and below.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\linewidth]{figures/fig03_benchmarks_mode1_cases125_v7.png}
+    \caption{\textbf{Four-Case Mode-I Benchmark Comparisons: Cases 1, 2, and 5.} Direct comparison between conventional Normal Baseline and Method C Adaptive Remeshing with every curve starting at $(0,0)$ and summary cards positioned strictly below the plot axes. (d) Step 1 force-continuity re-equilibration gates ($\pm 5.0\%$) pass across all cycles (max deviation $\le 3.86\%$).}
+    \label{fig:mode1}
+\end{figure}
+
+\subsection{Mode-I Single-Edge-Notched Plate (Case 1)}
+Square plate ($1.0 \times 1.0\text{ mm}$) with horizontal edge notch ($a_0 = 0.5\text{ mm}$ at $y = 0.5\text{ mm}$).
+\begin{itemize}
+    \item \textbf{Normal Baseline (Job 1425060):} Solved in one shot to $u_2 = 0.008401\text{ mm}$ (568 increments). Peak load $F_{\text{peak}} = 0.770876\text{ kN}$ at $u_2 = 0.005986\text{ mm}$; terminal load dropped to $0.000843\text{ kN}$ ($99.89\%$ drop). Wall time: $1,369.0\text{ s}$ ($9,714$ physical elements).
+    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.797036\text{ kN}$ at Cycle 1; terminal force $F_2 = 0.010952\text{ kN}$ ($1.37\%$ of peak, $98.63\%$ load drop; terminated below $1.5\%$ of peak). Terminal tip reached $(0.9085, 0.4969)\text{ mm}$ ($s = 0.4085\text{ mm}$). Mesh evolved from $2,906$ to $9,047$ elements.
+    \item \textbf{Re-Equilibration Gate:} Maximum force discontinuity across all cycles was \textbf{$2.12\%$}, well below the $\pm 5.0\%$ gate.
+\end{itemize}
+
+\subsection{Mode-I Off-Center Notched Plate with Hole (Case 2)}
+Notch at $y = 0.2\text{ mm}$ with circular hole at $(0.5, 0.5)\text{ mm}$ ($R = 0.1\text{ mm}$), inducing curved crack deflection.
+\begin{itemize}
+    \item \textbf{Normal Baseline (Job 1425062):} Solved to $u_2 = 0.009395\text{ mm}$ (598 increments). Peak load $F_{\text{peak}} = 0.612450\text{ kN}$; terminal load $0.008500\text{ kN}$ ($98.61\%$ drop). Wall time: $1,693.0\text{ s}$ ($12,334$ physical elements).
+    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.619921\text{ kN}$ at Cycle 1; terminal force $F_2 = 0.008913\text{ kN}$ ($1.44\%$ of peak, $98.56\%$ load drop). Terminal tip reached $(0.9479, 0.6327)\text{ mm}$ through the hole ($s = 0.4905\text{ mm}$). Mesh scaled from $2,906$ to $9,876$ elements.
+    \item \textbf{Re-Equilibration Gate:} Maximum transfer force gate error was \textbf{$1.27\%$}.
+\end{itemize}
+
+\subsection{Mode-I Seven-Hole Plate (Case 5)}
+Square plate ($1.0 \times 1.0\text{ mm}$) with seven circular voids causing sequential crack deflection and void navigation.
+\begin{itemize}
+    \item \textbf{Normal Baseline (Job 1424423, \texttt{F1859\_REF\_C5}):} Peak force $F_2 = 0.7250\text{ kN}$ at $u_2 = 0.00572\text{ mm}$; terminal cutback in softening tail. Wall time: $14,467.0\text{ s}$ ($15,708$ elements).
+    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.745825\text{ kN}$ at Cycle 2; terminal force $F_2 = 0.079900\text{ kN}$ ($10.71\%$ of peak, $89.29\%$ load drop). Terminal tip reached $(1.0000, 0.4998)\text{ mm}$ ($s = 1.0050\text{ mm}$). Mesh evolved from $2,566$ to $15,708$ elements, with maximum transfer force discontinuity $3.86\% \le 5.0\%$.
+    \item \textbf{Terminal Load Disclosure:} Terminal load is \textbf{$10.71\%$ of peak} (above the nominal $5.0\%$ threshold), caused by crack arrest entering the compressive boundary field near the right edge.
+\end{itemize}
+
+\vspace{2mm}
+
+% ==============================================================================
+% SECTION 4: FINAL COMPUTATIONAL COST ANALYSIS
+% ==============================================================================
+\section{Final Computational Cost Analysis (1-CPU HPC Suite)}
+
+To perform a strict like-for-like computational cost comparison on the TU Bergakademie Freiberg HPC cluster (1 CPU serial, 8 GB RAM, Abaqus/Standard), each Mode-I benchmark was executed with an area-refined monolithic normal baseline satisfying $h \le l_0/2$ across the fracture region and compared against Method C adaptive remeshing. All metrics below are taken directly from the approved extended computational cost analysis (\nolinkurl{docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md}, commit \nolinkurl{39af37195c608167fb9244dc87d44a0ae3ec5b73}, SHA-256 \nolinkurl{64E4D8227F8485B4C551B3638895E289D9709D55A3DC489395AB409E4143E765}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Final 1-CPU HPC Computational Cost Comparison Across the Four Mode-I Benchmarks.}
+\label{tab:cost_summary}
+\begin{tabularx}{\linewidth}{@{}lrrrrrrX@{}}
+\toprule
+\textbf{Case} & \textbf{Normal El.} & \textbf{Method C El.} & \textbf{El.\ Red.} & \textbf{Normal Wall} & \textbf{Method C Wall} & \textbf{Speedup} & \textbf{Execution \& Outcome Notes} \\
+\midrule
+\textbf{Case 1} & 30,056 & 8,548 & \textbf{71.56\%} & 3,997.0 s & 1,044.6 s & \textbf{3.83$\times$} & Full severance ($u_2 = 0.008401\text{ mm}$ in both). \\
+\textbf{Case 2} & 33,085 & 9,953 & \textbf{69.92\%} & 2,650.0 s & 649.2 s & \textbf{4.08$\times$} & Normal partial ($u_2 = 0.00755\text{ mm}$, $RF_2 = 0.453\text{ kN}$, $82\%$ of peak); Method C full severance. \\
+\textbf{Case 3} & 146,747 & 26,611 & \textbf{81.87\%} & 16,876.0 s & 72,944.0 s & \textbf{N/A} & Normal locked at $u_2 = 0.070\text{ mm}$; Method C 60 cycles, full 2-ligament severance ($u_2 = 0.271923\text{ mm}$, $RF_2 = 0.001695\text{ kN}$, $99.96\%$ drop). \\
+\textbf{Case 5} & 155,054 & 15,708 & \textbf{89.87\%} & 5,011.0 s & 791.3 s & \textbf{6.33$\times$*} & *Conservative lower bound: normal terminated at cutback limit ($u_2 = 0.005829\text{ mm}$, $18.36\%$ drop). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{figures/fig06_computational_cost_summary_v7.png}
+    \caption{\textbf{Final 1-CPU HPC Computational Cost Summary (Cases 1, 2, 3, 5).} (a) Wall-clock speedups: $3.83\times$ (Case 1), $4.08\times$ (Case 2, normal partial), N/A for Case 3 because the area-refined monolithic baseline locked at $u_2 = 0.070\text{ mm}$, and $6.33\times$ conservative lower bound for Case 5 (normal terminated at cutback limit). (b) Peak element reductions of $69.92\%$ to $89.87\%$ relative to area-refined monolithic grids.}
+    \label{fig:cost}
+\end{figure}
+
+Key computational cost findings across the four Mode-I benchmarks:
+\begin{itemize}
+    \item \textbf{Case 1:} Method C completed full fracture in $1,044.6\text{ s}$ vs.\ $3,997.0\text{ s}$ for the area-refined monolithic baseline ($30,056$ vs.\ $8,548$ elements), yielding a \textbf{$3.83\times$ speedup} and \textbf{$71.56\%$ element reduction}.
+    \item \textbf{Case 2:} Method C solved to complete severance in $649.2\text{ s}$ vs.\ $2,650.0\text{ s}$ for the monolithic baseline ($33,085$ vs.\ $9,953$ elements), yielding a \textbf{$4.08\times$ speedup} and \textbf{$69.92\%$ element reduction}. The Case 2 normal baseline is partial, ending at terminal $u_2 = 0.00755\text{ mm}$ with terminal $RF_2 = 0.453\text{ kN}$ ($82\%$ of peak).
+    \item \textbf{Case 3:} The area-refined monolithic baseline ($146,747$ elements) locked at $u_2 = 0.070\text{ mm}$ ($16,876.0\text{ s}$). Method C ran 60 cycles in $72,944\text{ s}$ with a peak of $26,611$ elements (\textbf{$81.87\%$ element reduction}) to achieve full 2-ligament severance (terminal $u_2 = 0.271923\text{ mm}$, terminal $RF_2 = 0.001695\text{ kN}$, $99.96\%$ load drop). Speedup is not applicable because the monolithic baseline locked prior to severance.
+    \item \textbf{Case 5:} The $155,054$-element monolithic grid initially hit the compiled UEL capacity limit ($N_{\text{capacity}} = 150,000$); after raising capacity to $200,000$ (preserving the mathematical formulation), it ran $5,011.0\text{ s}$ and terminated at the cutback limit ($u_2 = 0.005829\text{ mm}$, $18.36\%$ load drop). Method C solved 5 cycles in $791.3\text{ s}$ with $15,708$ peak elements (\textbf{$89.87\%$ element reduction}), yielding a \textbf{$6.33\times$ speedup} as a conservative lower bound.
+\end{itemize}
+
+\vspace{2mm}
+
+\clearpage
+% ==============================================================================
+% SECTION 5: DELIVERABLES: VIDEOS
+% ==============================================================================
+\section{Adaptive Remeshing Video Suite}
+
+High-definition ($1920 \times 1080$, H.264 MP4, 30 fps) adaptive remeshing videos are available via the eight Google Photos links listed in Table~\ref{tab:videos}. Each video displays the specimen geometry and boundary conditions (0--3 s), the initial coarse discretization and damage contour (3--5 s), and the side-by-side adaptive mesh and phase-field damage evolution with per-cycle telemetry.
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{Adaptive Remeshing Video Links (Eight Google Photos Deliverables).}
+\label{tab:videos}
+\begin{tabularx}{\linewidth}{@{}p{36mm}X@{}}
+\toprule
+\textbf{Video Title} & \textbf{Full Google Photos URL} \\
+\midrule
+\textbf{Case 1} & \href{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipNJKC7jALL88iDEa8osO8mPBy808eIl4A2kRuwZ?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}{\nolinkurl{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipNJKC7jALL88iDEa8osO8mPBy808eIl4A2kRuwZ?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}} \\
+\addlinespace[2pt]
+\textbf{Case 2} & \href{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipM_8ayvUgpUnrPm55m6y2Ftj5FPHEh0TLoZ7P4m?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}{\nolinkurl{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipM_8ayvUgpUnrPm55m6y2Ftj5FPHEh0TLoZ7P4m?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}} \\
+\addlinespace[2pt]
+\textbf{Case 3} & \href{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipPB4oPDNbNTNzIZzkwKQN5_2PkY0bXpOm-H9lzk?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}{\nolinkurl{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipPB4oPDNbNTNzIZzkwKQN5_2PkY0bXpOm-H9lzk?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}} \\
+\addlinespace[2pt]
+\textbf{Case 5} & \href{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipPa0ddyNj-tR1-O9ZMolPu3rUmfo_XGu4RM7UVg?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}{\nolinkurl{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipPa0ddyNj-tR1-O9ZMolPu3rUmfo_XGu4RM7UVg?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}} \\
+\addlinespace[2pt]
+\textbf{L-Panel} & \href{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipP50EUKXeupb8Hre_DTm2Vo8E30lIX6DKMSO_6v?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}{\nolinkurl{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipP50EUKXeupb8Hre_DTm2Vo8E30lIX6DKMSO_6v?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}} \\
+\addlinespace[2pt]
+\textbf{Complex Problem 1} & \href{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipNUqpu6l_5Bcp15sMlR_kBvVjQMOvSUScZ5MaC8?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}{\nolinkurl{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipNUqpu6l_5Bcp15sMlR_kBvVjQMOvSUScZ5MaC8?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}} \\
+\addlinespace[2pt]
+\textbf{Complex Problem 2} & \href{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipMzF2wF2NZTEiLaq81BT8c8zQADZ4mOwZv8dVdm?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}{\nolinkurl{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipMzF2wF2NZTEiLaq81BT8c8zQADZ4mOwZv8dVdm?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}} \\
+\addlinespace[2pt]
+\textbf{Complex Problem 3} & \href{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipP_wbYOo1F7KNAyD0SFAo-5JR9RcNr8KahQWmT5?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}{\nolinkurl{https://photos.google.com/share/AF1QipO7gzggNPSWHrbfbWbey9DftAaeNFa4la36B-qXfkhQu0j4i0sOtWrmI16cO-ZyEA/photo/AF1QipP_wbYOo1F7KNAyD0SFAo-5JR9RcNr8KahQWmT5?key=eVloelJfOXpBNjUyYmtNZHBLc1N3cEhYSHFqX3VR}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{2mm}
+\rule{\linewidth}{0.4pt}
+\begin{center}
+\footnotesize\textcolor{gray}{TU Bergakademie Freiberg $\cdot$ Institute of Mechanics and Fluid Dynamics (IMFD) $\cdot$ Supervisor Meeting Report (2 December 2026)}
+\end{center}
+
+\end{document}
