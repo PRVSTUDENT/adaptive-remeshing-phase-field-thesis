@@ -77,3 +77,11 @@
 - **Qualification:** `1425265.mmaster02` queued in `normal_imfdfkmq` (blocked until Dec 7 due to `mnode100..105` offline and `mnode097/098/106` full); `1425267.mmaster02` ran on `mnode001` (`shortq`, `170s`), writing `PK_COST_CASE3_NORMAL_SDV1_QUAL.odb` (`156 MB`, `15` frames) and verified `pass: true` by `verify_case3_sdv1_odb.py` (exit `0`, zero missing `U` or `SDV1` across all frames).
 - **Full ODB Rerun (`1425269.mmaster02`):** Ran `1 CPU, 8 GB, 72h` in `longq` on `mnode002.cluster` (`3,158 s` wallclock, `3,070 s` CPU), reaching the exact Job `1425066` locking terminal state (`u2 = 0.0581585 mm`, `RF2 = 2.444674 kN`, peak `4.287774 kN`).
 - **Retained Verified ODB:** `/scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb/PK_COST_CASE3_NORMAL_SDV1.odb` (`2.3 GB`, NOT purged), verified `pass: true` across `236` total frames (`59` in `Step-1` increments `0..58`, `177` in `Step-2` increments `0..176`), `SDV1` (`103,909` Gauss points, `0.0 -> 0.545869 -> 1.000727`) and `U` (`26,389` nodes) present on every frame (`0` missing).
+
+## Official Approval & Session Release (`HND-METHOD-C-DEC2-REPORT-V7-008`, 2026-12-01 12:56 CET)
+- **Verdict:** `APPROVE` (`master_goal_status: COMPLETE`).
+- **Gap Actions Completed:**
+  - `GAP-V7-ODB-01`: Recorded `-1.02%` peak `RF2` note (`4.287774 kN` rerun vs `4.3318 kN` original Job `1425066`; terminal locking state matches at `u2 = 0.0581585 mm`, `RF2 = 2.444674 kN`).
+  - `GAP-V7-ODB-02`: Saved verified `odb_verification_summary.json` copy to `project_coordination/sessions/case3_narrow_band_odb_verification_summary.json` (`D4A15C5A4DA77323290EDE04D87AC77E63A738B9F273401FFC128DEE91B20223`) alongside cluster source `/scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb/odb_verification_summary.json`.
+  - `GAP-V7-ODB-03`: Cancelled superseded queued Job `1425265.mmaster02` via `qdel 1425265.mmaster02` and verified `qstat -u pr21vyci` is empty.
+- **Session State:** Released (`ACTIVE_SESSION.json` `"active": false`, `"ended_at": "2026-12-01T12:56:00+01:00"`).
