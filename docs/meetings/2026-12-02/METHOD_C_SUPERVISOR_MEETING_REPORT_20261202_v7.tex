@@ -364,6 +364,70 @@ High-definition ($1920 \times 1080$, H.264 MP4, 10 fps across the exported deliv
 \end{table}
 
 \vspace{2mm}
+\clearpage
+\rhead{\footnotesize\textcolor{gray}{Proposed Thesis Structure $\cdot$ Meeting: 2 Dec 2026}}
+% ==============================================================================
+% FINAL PAGE: PROPOSED TABLE OF CONTENTS FOR THE FINAL THESIS REPORT
+% ==============================================================================
+\section*{Proposed Table of Contents for the Final Thesis Report (for Discussion with the Supervisor)}
+\addcontentsline{toc}{section}{Proposed Table of Contents for the Final Thesis Report}
+
+\boxx{boxbg}{
+\footnotesize
+\textbf{\color{navy}Discussion Note for the 2 December Supervisor Meeting:} This page presents a proposed Master's thesis structure prepared for supervisor clarification on final scope, chapter depth, and the proposed framework nomenclature prior to thesis writing. Structure follows the TU Bergakademie Freiberg \textit{Guidelines for the Preparation of Scientific Papers} (Stand 07/2024: decimal structure up to three levels; 40--70 pages of main text; A4, Arial 12\,pt, 1.3--1.5 line spacing) and the Pandey \& Kumar (2025) benchmark layout. \textbf{Proposed framework names for confirmation:}
+\begin{itemize}[leftmargin=4mm,itemsep=0.5pt,topsep=1pt]
+    \item \textbf{One-Shot Error-Driven Adaptive Refinement} --- single-mesh error-driven refinement with the damage-envelope driver ($D_{\text{core}} = 0.5$).
+    \item \textbf{Incremental Adaptive Remeshing with History Transfer} --- stepwise multi-cycle loading with per-cycle remeshing, field interpolation, and history transfer.
+\end{itemize}
+}
+
+\vspace{1.5mm}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{64mm}X@{}}
+\toprule
+\textbf{Thesis Part / Decimal Section} & \textbf{Scope \& Content Summary (for Supervisor Clarification)} \\
+\midrule
+\textbf{Front Matter (Guidelines Order)} & Cover Sheet $\to$ Summary (max.\ 1 page) $\to$ Affidavit of Authorship $\to$ \textbf{AI Usage Disclosure} (coding and writing support) $\to$ Table of Contents. \\
+\addlinespace[2pt]
+\textbf{1 Introduction} & Motivation, problem statement, objectives, and thesis organization. \\
+\quad 1.1 Background and motivation & Phase-field fracture challenges and need for physics-guided adaptive meshing. \\
+\quad 1.2 Task and objectives & Framework development, validation suite, and computational efficiency goals. \\
+\quad 1.3 Structure of the thesis & Concise overview of chapters and deliverables. \\
+\addlinespace[2pt]
+\textbf{2 Theoretical Foundations and State of the Art} & Variational fracture theory, baseline adaptivity, Abaqus limits, and split formulations. \\
+\quad 2.1 Phase-field fracture mechanics & AT1/AT2 regularization, length scale $l_0$, fracture energy $G_c$, and irreversibility. \\
+\quad 2.2 Reference model and MISESERI adaptivity & Pandey \& Kumar (2025) benchmark and recovered-stress error indicator strategy. \\
+\quad 2.3 Adaptive remeshing in Abaqus & Native remeshing capabilities and constraints (\texttt{*MAP SOLUTION}, ALE, UEL limits). \\
+\quad 2.4 Constitutive energy split formulation & Miehe spectral split vs.\ volumetric-deviatoric split and mechanical implications. \\
+\addlinespace[2pt]
+\textbf{3 One-Shot Error-Driven Adaptive Refinement} & Single-mesh error-driven framework with damage-envelope sizing (proposal for confirmation). \\
+\quad 3.1 Concept and driver rule & Recovery error indicator paired with active damage-envelope criterion ($D_{\text{core}} = 0.5$). \\
+\quad 3.2 Mesh sizing criterion & Physics-driven crack-band resolution $h_{\text{ref}} < l_0/2$ governed directly by $l_0$. \\
+\quad 3.3 Benchmark results (Cases 1, 2, 3, 5) & Reaction-force curves, crack paths, peak loads, and relative errors vs.\ references. \\
+\quad 3.4 Limitations and conclusions & Suitability bounds and single-mesh distortion locking (notably Case 3). \\
+\addlinespace[2pt]
+\textbf{4 Incremental Adaptive Remeshing with History Transfer} & Stepwise cyclic remeshing architecture and full benchmark validation (proposal for confirmation). \\
+\quad 4.1 Motivation and necessity & Why one-shot single-mesh refinement fails under severe progressive crack turning. \\
+\quad 4.2 Six-step incremental cycle & External Python orchestration loop: Solve, Extract, Decide, Remesh, Transfer, Advance. \\
+\quad 4.3 State and history transfer & 4.3.1 Nodal bilinear \& \texttt{cKDTree} mapping; 4.3.2 Gauss history $H$; 4.3.3 Step 1 $\pm 5\%$ hold gate. \\
+\quad 4.4 Mode-I benchmarks (Cases 1, 2, 3, 5) & RF curves starting at $(0,0)$, full two-ligament severance in Case 3, and gate audit. \\
+\quad 4.5 Extended demonstrations & Mode-II, L-panel, novel inclined-notch-plus-hole, and Complex Problems 1--3. \\
+\quad 4.6 Computational cost and conclusions & 1-CPU HPC vs.\ area-refined baselines ($3.83\times$, $4.08\times$, Case 3 locked, $6.33\times$; element reductions). \\
+\addlinespace[2pt]
+\textbf{5 Discussion} & Cross-framework evaluation, constitutive sensitivity, and error bounds. \\
+\quad 5.1 Comparison of the two frameworks & Accuracy, robustness, automation overhead, and applicability regimes. \\
+\quad 5.2 Case 3 peak-load gap & Quantitative assessment of split formulation and thickness effects vs.\ Pandey \& Kumar (2025). \\
+\quad 5.3 Error analysis, limitations, and outlook & Interpolation smoothing, cutback sensitivity, and remaining numerical constraints. \\
+\addlinespace[2pt]
+\textbf{6 Summary and Outlook} & Consolidated scientific conclusions and future research directions (e.g.\ 3D extension). \\
+\addlinespace[2pt]
+\textbf{Bibliography} & Numbered references in order of appearance (peer-reviewed journals and textbooks preferred). \\
+\textbf{Lists (Back-Matter Order)} & Lists of Symbols and Abbreviations, Figures, Tables, and Appendices. \\
+\textbf{Appendix (A--D)} & A: Input decks/configs; B: Full RF curves \& mesh figures; C: Metrics JSON/CSV \& job logs; D: Video links. \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2mm}
 \rule{\linewidth}{0.4pt}
 \begin{center}
 \footnotesize\textcolor{gray}{TU Bergakademie Freiberg $\cdot$ Institute of Mechanics and Fluid Dynamics (IMFD) $\cdot$ Supervisor Meeting Report (2 December 2026)}
