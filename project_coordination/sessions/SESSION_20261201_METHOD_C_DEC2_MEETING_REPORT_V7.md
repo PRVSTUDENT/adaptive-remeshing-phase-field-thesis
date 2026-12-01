@@ -33,3 +33,12 @@
 ## Verified Hashes
 - `docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v7.tex`: `9BD55780BA7B8D164A7C4742BC5685AE28F429EAEDD67E9EE270B7E84C9709CC`
 - `docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v7.pdf`: `66CE37D2F5AD6EF29D8A4320AD329CD99F69A82A0615B4FFECEA765515274FD2` (9 pages, 0 warnings, 0 undefined references)
+
+## Amendment HND-METHOD-C-DEC2-REPORT-V7-002 (2026-12-01 10:15 CET)
+1. **Edit 1 (Removed Case 3 Figures b & c):** Removed Mesh Evolution Across 53 Adaptive Steps and Damage Irreversibility & Crack Tip Growth from `fig02_case3_walkthrough_v7.png` and `v7.tex` (already shown in the Case 3 video).
+2. **Edit 2 (Explicit Formulation Split in Case 3 Peak-Gap Flag):** Stated explicitly that the paper uses the Miehe spectral split while the thesis frozen UEL uses a volumetric-deviatoric split (appearing only in the driving-energy term; mechanical element degrades whole stiffness by $(1-d)^2$), flagging that Case 3 peak `4.331822 kN` does not reproduce paper `~0.7 kN`.
+3. **Edit 3 (Case 3 Step 1 Force Continuity Plot):** Plotted Case 3's 60 per-cycle `Delta RF_2 (%)` values directly in Case 3 Section 2 (`fig02_case3_walkthrough_v7.png` panel b: Cycle 1 `-11.33%`, Cycles 2–21 all within `±5%` max `2.11%` at Cycle 10, Cycles 22+ post-severance near-zero-force noise).
+4. **Edit 4 (Region-Refined Normal vs Method C Mesh Comparison Figure):** Added `fig08_mesh_comparison_area_vs_method_c_v7.png` (`ECE96AF0E8BE8878A6B91B6A91DC9D408BEE4F76CDE7575965FED264C275E19B`) in Section 4 Computational Cost Analysis comparing verified area-refined normal meshes (Case 2 `33,085 el` / `32.5%` area; Case 5 `155,054 el` / `63.5%` area) against Method C narrow-band meshes (`9,876` shown / `9,953` peak; `15,708`).
+5. **Amended Hashes:**
+   - `docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v7.tex`: `D141A01F29BF3AB05131D9E78F27B109B270E3BAB0E2681D88373D33B75DAE6E`
+   - `docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v7.pdf`: `180F8AAE3556EB8E66100D0DC127113CF6A5573EE2CCA0D4D58FDA1AE52D6FF6` (10 pages, 0 warnings/errors/overfull hboxes)

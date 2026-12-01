@@ -200,8 +200,8 @@ Case 3 represents the primary macro-scale benchmark demonstrating the full cycli
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.90\linewidth]{figures/fig02_case3_walkthrough_v7.png}
-    \caption{\textbf{Primary Benchmark: Case 3 Three-Hole Specimen.} (a) Reaction force vs.\ pin displacement curve starting strictly at $(0,0)$ with full within-cycle loading ramp. Method C drives the crack through both ligaments to terminal force $0.001694\text{ kN}$ ($99.96\%$ drop). The conventional Normal Baseline (Job 1425066) locked prematurely at $u_2 = 0.05816\text{ mm}$ due to severe element distortion around the central hole. (b) Dynamic element count evolution scaling from $4,671$ to $28,697$ elements across 54 cycles, featuring the far-side band jump at Cycle 49. (c) Verification of damage irreversibility ($\Delta d \ge 0$) and crack-tip coordinates. (d) Benchmark specifications and verification summary.}
+    \includegraphics[width=0.92\linewidth]{figures/fig02_case3_walkthrough_v7.png}
+    \caption{\textbf{Primary Benchmark: Case 3 Three-Hole Specimen.} (a) Reaction force vs.\ pin displacement curve starting strictly at $(0,0)$ with full within-cycle loading ramp. Method C drives the crack through both ligaments to terminal force $0.001694\text{ kN}$ ($99.96\%$ drop). The conventional Normal Baseline (Job 1425066) locked prematurely at $u_2 = 0.05816\text{ mm}$ due to severe element distortion around the central hole. (b) Case 3 Step 1 re-equilibration force continuity across 60 transfer cycles: Cycle 1 exhibits $\Delta RF_2 = -11.33\%$ from stiffness-locking relaxation; Cycles 2 to 21 all remain within $\pm 5.0\%$ (maximum $2.11\%$ at Cycle 10); Cycles 22 onward reflect post-severance near-zero-force noise ($RF_2 \approx 0.0017\text{ kN}$). (c) Benchmark specifications and verification summary.}
     \label{fig:case3}
 \end{figure}
 
@@ -228,9 +228,10 @@ Cycle 53 & 0.345606 & 0.001694 & \textbf{0.039\%} & \textbf{1.0000} & 28,697 & C
 \end{tabularx}
 \end{table}
 
-\subsection{Key Numerical Phenomena: Mesh Distortion Locking, Peak-Gap Flag, and Severance}
+\subsection{Key Numerical Phenomena: Mesh Distortion Locking, Peak-Gap Flag, Force Continuity, and Severance}
 \begin{enumerate}
-    \item \textbf{Peak Load Gap Flag (Thesis vs.\ Paper Difference):} The peak reaction force in our simulation is $F_2 = 4.331822\text{ kN}$ at $u_2 = 0.056095\text{ mm}$, whereas Pandey \& Kumar (2025, Fig.~17a) report a peak of about $0.7\text{ kN}$ (standard phase-field reference models in the thesis codebase, \texttt{F1859\_REF\_C3}, independently yield $4.3333\text{ kN}$). This discrepancy is likely attributable to a constitutive formulation split difference; accordingly, the thesis explicitly flags that its Case 3 peak load ($4.331822\text{ kN}$) does not reproduce the paper value ($\sim 0.7\text{ kN}$).
+    \item \textbf{Peak Load Gap Flag (Thesis vs.\ Paper Difference):} The peak reaction force in our simulation is $F_2 = 4.331822\text{ kN}$ at $u_2 = 0.056095\text{ mm}$, whereas Pandey \& Kumar (2025, Fig.~17a) report a peak of about $0.7\text{ kN}$ (standard phase-field reference models in the thesis codebase, \texttt{F1859\_REF\_C3}, independently yield $4.3333\text{ kN}$). This discrepancy is likely attributable to a constitutive formulation split difference: the paper uses the Miehe spectral split while the thesis frozen UEL uses a volumetric-deviatoric split; accordingly, the thesis explicitly flags that its Case 3 peak load ($4.331822\text{ kN}$) does not reproduce the paper value (about $0.7\text{ kN}$). (In the thesis frozen UEL, the split appears only in the driving-energy term; the mechanical element degrades the whole stiffness by $(1-d)^2$.)
+    \item \textbf{Step 1 Re-Equilibration Force Continuity:} Across the 60 transfer cycles of the 1-CPU HPC solve (Figure~\ref{fig:case3}b), Cycle 1 exhibits $\Delta RF_2 = -11.33\%$ due to stiffness-locking relaxation as the crack transitions off the initial coarse mesh; Cycles 2 to 21 all remain within the $\pm 5.0\%$ gate (maximum magnitude $2.11\%$ at Cycle 10); and Cycles 22 onward are post-severance near-zero-force noise ($RF_2 \approx 0.0017\text{ kN}$ after ligament rupture).
     \item \textbf{Far-Side Band Activation (Cycle 49) and Structural Severance ($99.961\%$ Load Drop):} When the primary crack severed Ligament 1 into the central hole, stress concentration shifted to the opposite perimeter ($(x, y) \approx (46.5, 51.0)\text{ mm}$). Activating a secondary narrow corridor on the far flank caused an element jump from $21,450$ to \textbf{$28,310$ elements at Cycle 49}, enabling seamless propagation across Ligament 2 to terminal reaction force $F_2 = 0.001694\text{ kN}$ (\textbf{$0.039\%$ of peak load}, $99.961\%$ net drop) at $(x, y) = (65.0, 52.0)\text{ mm}$.
 \end{enumerate}
 
@@ -248,7 +249,7 @@ Method C is evaluated across all four Mode-I benchmark problems (Cases 1, 2, 3, 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.90\linewidth]{figures/fig03_benchmarks_mode1_cases125_v7.png}
-    \caption{\textbf{Four-Case Mode-I Benchmark Comparisons: Cases 1, 2, and 5.} Direct comparison between conventional Normal Baseline and Method C Adaptive Remeshing with every curve starting at $(0,0)$ and summary cards positioned strictly below the plot axes. (d) Step 1 force-continuity re-equilibration gates ($\pm 5.0\%$) pass across all cycles (max deviation $\le 3.86\%$).}
+    \caption{\textbf{Four-Case Mode-I Benchmark Comparisons: Cases 1, 2, and 5.} Direct comparison between conventional Normal Baseline and Method C Adaptive Remeshing with every curve starting at $(0,0)$ and summary cards positioned strictly below the plot axes. (d) Step 1 force-continuity re-equilibration gates ($\pm 5.0\%$) for Cases 1, 2, and 5 (max deviation $\le 3.86\%$; Case 3 continuity is shown in Figure~\ref{fig:case3}b).}
     \label{fig:mode1}
 \end{figure}
 
@@ -283,7 +284,7 @@ Square plate ($1.0 \times 1.0\text{ mm}$) with seven circular voids causing sequ
 % ==============================================================================
 \section{Final Computational Cost Analysis (1-CPU HPC Suite)}
 
-To perform a strict like-for-like computational cost comparison on the TU Bergakademie Freiberg HPC cluster (1 CPU serial, 8 GB RAM, Abaqus/Standard), each Mode-I benchmark was executed with an area-refined monolithic normal baseline satisfying $h \le l_0/2$ across the fracture region and compared against Method C adaptive remeshing. All metrics below are taken directly from the approved extended computational cost analysis (\nolinkurl{docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md}, commit \nolinkurl{39af37195c608167fb9244dc87d44a0ae3ec5b73}, SHA-256 \nolinkurl{64E4D8227F8485B4C551B3638895E289D9709D55A3DC489395AB409E4143E765}).
+To perform a strict like-for-like computational cost comparison on the TU Bergakademie Freiberg HPC cluster (1 CPU serial, 8 GB RAM, Abaqus/Standard), each Mode-I benchmark was executed with an area-refined monolithic normal baseline satisfying $h \le l_0/2$ across the fracture region and compared against Method C adaptive remeshing (Table~\ref{tab:cost_summary}, Figure~\ref{fig:cost}, and Figure~\ref{fig:mesh_comparison}). All metrics below are taken directly from the approved extended computational cost analysis (\nolinkurl{docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md}, commit \nolinkurl{39af37195c608167fb9244dc87d44a0ae3ec5b73}, SHA-256 \nolinkurl{64E4D8227F8485B4C551B3638895E289D9709D55A3DC489395AB409E4143E765}).
 
 \begin{table}[htbp]
 \centering
@@ -307,6 +308,13 @@ To perform a strict like-for-like computational cost comparison on the TU Bergak
     \includegraphics[width=0.92\linewidth]{figures/fig06_computational_cost_summary_v7.png}
     \caption{\textbf{Final 1-CPU HPC Computational Cost Summary (Cases 1, 2, 3, 5).} (a) Wall-clock speedups: $3.83\times$ (Case 1), $4.08\times$ (Case 2, normal partial), N/A for Case 3 because the area-refined monolithic baseline locked at $u_2 = 0.070\text{ mm}$, and $6.33\times$ conservative lower bound for Case 5 (normal terminated at cutback limit). (b) Peak element reductions of $69.92\%$ to $89.87\%$ relative to area-refined monolithic grids.}
     \label{fig:cost}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{figures/fig08_mesh_comparison_area_vs_method_c_v7.png}
+    \caption{\textbf{Region-Refined Normal Mesh vs.\ Method C Narrow-Band Adaptive Mesh.} Direct comparison of the broad area-refined monolithic grids required for the normal baselines (left: Case 2 with $33,085$ elements covering $32.5\%$ domain area; Case 5 with $155,054$ elements covering $63.5\%$ domain area) against Method C's narrow damage-following band (right: Case 2 with $9,876$ elements shown / $9,953$ peak, $69.92\%$ reduction; Case 5 with $15,708$ elements, $89.87\%$ reduction).}
+    \label{fig:mesh_comparison}
 \end{figure}
 
 Key computational cost findings across the four Mode-I benchmarks:

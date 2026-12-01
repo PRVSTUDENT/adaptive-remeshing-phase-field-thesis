@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Polygon
+from matplotlib.collections import PolyCollection
 import numpy as np
 
 plt.rcParams.update({
@@ -165,15 +166,15 @@ def make_fig01_theory_v7():
 
 
 # ==============================================================================
-# FIGURE 2: CASE 3 DETAILED WALKTHROUGH (V7)
+# FIGURE 2: CASE 3 DETAILED WALKTHROUGH (V7 AMENDED: RF + FORCE CONTINUITY + SUMMARY)
 # ==============================================================================
 def make_fig02_case3_v7():
     c3_sum_path = "models/pandey_kumar_mode1/290_method_c_case3/local_windows_full_run/METHOD_C_CASE3_LOCAL_FULL_RUN_COMPLETED_SUMMARY.json"
-    manifest_path = "models/pandey_kumar_mode1/290_method_c_case3_rerun/case3_full_progression_manifest.json"
+    c3_cost_path = "results/validation/cost_analysis_extended/case3_method_c_metrics.json"
     coarse_dat = "models/pandey_kumar_mode1/290_method_c_case3/local_windows_full_run/PK_METHOD_C_CASE3_COARSE_JOB1.dat"
 
     data = json.load(open(c3_sum_path))
-    manifest = json.load(open(manifest_path))["cycles"]
+    cost_data = json.load(open(c3_cost_path))
     cycles = data[:54]  # 0 to 53 retained evaluation cycles
 
     ramp_pts = parse_dat_rf_u(coarse_dat)
@@ -186,13 +187,16 @@ def make_fig02_case3_v7():
     u_comb = [u for u, rf in zip(ramp_u, ramp_rf) if u < u2_cycles[0]] + u2_cycles
     rf_comb = [rf for u, rf in zip(ramp_u, ramp_rf) if u < u2_cycles[0]] + rf2_cycles
 
-    d_max = [c["d_max"] for c in cycles]
-    elems = [m["elements"] for m in manifest[:54]]
-    c_idx = [c["cycle_idx"] for c in cycles]
+    # Force continuity data from verified 60-cycle Case 3 metrics
+    gates = cost_data["per_transfer_gates"]
+    g_cyc = [g["cycle"] for g in gates]
+    g_pct = [g["delta_pct"] for g in gates]
 
-    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(14.5, 10.2), dpi=200, facecolor="white")
+    fig = plt.figure(figsize=(15.0, 9.2), dpi=200, facecolor="white")
+    gs = fig.add_gridspec(2, 2, height_ratios=[2.35, 1.05], hspace=0.30, wspace=0.22)
 
     # (a) Load-Displacement Curve: starting strictly at (0,0), zero overlap
+    ax1 = fig.add_subplot(gs[0, 0])
     ax1.plot(u_comb, rf_comb, color="#1565c0", lw=2.2, label="Method C Adaptive (Cycles 0-53)")
     ax1.plot(u2_cycles[0], rf2_cycles[0], marker="o", markersize=7, color="#2e7d32",
              label=f"Peak RF2: {max(rf_comb):.4f} kN (u2=0.056 mm)")
@@ -213,82 +217,73 @@ def make_fig02_case3_v7():
     ax1.set_ylabel("Reaction Force RF_2 (kN)")
     ax1.set_title("(a) Case 3 Load-Displacement Response (PIN_HOLE_PULL)", fontsize=12.5, weight="bold")
     ax1.grid(True, linestyle="--")
-    ax1.legend(loc="upper right", framealpha=0.94, fontsize=8.8)
+    ax1.legend(loc="upper right", framealpha=0.95, fontsize=8.6)
 
-    # Put 99.96% Load Drop box in empty lower-center pocket (y~0.55, x~0.11..0.24), completely clear of curve and legend
     ax1.annotate("99.96% Load Drop\n(Full specimen severance)",
-                 xy=(u2_cycles[-1], rf2_cycles[-1]), xytext=(0.115, 0.48),
-                 fontsize=9.6, weight="bold", color="#d32f2f",
+                 xy=(u2_cycles[-1], rf2_cycles[-1]), xytext=(0.115, 0.45),
+                 fontsize=9.4, weight="bold", color="#d32f2f",
                  bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#d32f2f", lw=1.2, alpha=0.96),
                  arrowprops=dict(arrowstyle="->", lw=1.6, color="#d32f2f"))
 
-    # (b) Element Count Evolution
-    ax2.plot(c_idx, elems, color="#7b1fa2", lw=2.2, marker="o", markersize=3.5)
-    ax2.axvline(49, color="#d32f2f", linestyle="--", lw=1.5, label="Cycle 49: Far-Side Band Jump (28,310)")
-    ax2.set_xlabel("Adaptive Remesh Cycle")
-    ax2.set_ylabel("Physical Element Count")
-    ax2.set_title("(b) Mesh Evolution Across 53 Adaptive Steps", fontsize=12.5, weight="bold")
-    ax2.set_ylim(2500, 31000)
-    ax2.grid(True, linestyle="--")
-    ax2.legend(loc="lower right", framealpha=0.94, fontsize=9.2)
-    ax2.annotate("4,671 elements\n(Coarse Cycle 0)", xy=(0, 4671), xytext=(9, 6000),
-                 fontsize=9.6, bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#7b1fa2", alpha=0.95),
-                 arrowprops=dict(arrowstyle="->", lw=1.3))
-    ax2.annotate("28,697 elements\n(Terminal Cycle 53)", xy=(53, 28697), xytext=(22, 25000),
-                 fontsize=9.6, bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#7b1fa2", alpha=0.95),
-                 arrowprops=dict(arrowstyle="->", lw=1.3))
+    # (b) Case 3 Step 1 Re-equilibration Force Continuity (Cycles 1 to 60)
+    ax2 = fig.add_subplot(gs[0, 1])
+    ax2.axhspan(-5.0, 5.0, color="#e8f5e9", alpha=0.75, zorder=0, label="±5.0% Gate Pass Band")
+    ax2.axvspan(21.5, 61.5, color="#f5f5f5", alpha=0.9, zorder=0, label="Post-Severance (RF2 ~ 0.0017 kN)")
+    ax2.axhline(5.0, color="#2e7d32", linestyle="--", lw=1.3, zorder=1)
+    ax2.axhline(-5.0, color="#2e7d32", linestyle="--", lw=1.3, zorder=1)
+    ax2.axhline(0.0, color="#90a4ae", linestyle=":", lw=1.0, zorder=1)
 
-    # (c) Maximum Damage Evolution & Crack Tip Position
-    l1 = ax3.plot(c_idx, d_max, color="#c2185b", lw=2.2, marker="^", markersize=3.5, label="d_max (left)")
-    ax3.set_xlabel("Adaptive Remesh Cycle")
-    ax3.set_ylabel("Maximum Damage d_max", color="#c2185b")
-    ax3.tick_params(axis="y", labelcolor="#c2185b")
-    ax3.set_title("(c) Damage Irreversibility & Crack Tip Growth", fontsize=12.5, weight="bold")
-    ax3.set_ylim(0, 1.09)
-    ax3.grid(True, linestyle="--")
+    # Plot Cycle 1, Cycles 2-21 (within +/-5%), and Cycles 23-60 (post-severance noise); clip Cycle 22 (-92.03%) cleanly
+    ax2.plot(g_cyc[0], g_pct[0], marker="D", markersize=7, color="#e65100", zorder=4,
+             label="Cycle 1: -11.33% (Locking Relaxation)")
+    ax2.plot(g_cyc[1:21], g_pct[1:21], marker="o", markersize=4.5, lw=2.0, color="#1565c0", zorder=4,
+             label="Cycles 2-21: All Pass (Max 2.11% at Cyc 10)")
+    ax2.plot(g_cyc[22:], g_pct[22:], marker="s", markersize=3.2, lw=1.5, color="#78909c", zorder=3,
+             label="Cycles 23-60: Near-Zero Force Noise")
 
-    ax3_twin = ax3.twinx()
-    tip_x_vals = [c.get("tip_x", 10.0) for c in cycles]
-    l2 = ax3_twin.plot(c_idx, tip_x_vals, color="#1565c0", lw=1.8, linestyle="--", marker="s", markersize=3.0, label="Crack Tip x (right)")
-    ax3_twin.set_ylabel("Crack Tip Position x (mm)", color="#1565c0")
-    ax3_twin.tick_params(axis="y", labelcolor="#1565c0")
-    ax3_twin.set_ylim(0, 72)
+    ax2.set_xlim(0, 62)
+    ax2.set_ylim(-17.5, 33.0)
+    ax2.set_xlabel("Transfer Cycle")
+    ax2.set_ylabel("Step 1 Hold Delta RF_2 (%)")
+    ax2.set_title("(b) Case 3 Step 1 Re-equilibration Force Continuity", fontsize=12.5, weight="bold")
+    ax2.grid(True, linestyle="--", zorder=0)
+    ax2.legend(loc="upper center", fontsize=7.4, framealpha=0.95, ncol=2)
 
-    lines = l1 + l2
-    labels = [l.get_label() for l in lines]
-    ax3.legend(lines, labels, loc="upper left", fontsize=9.0, framealpha=0.94)
+    # Clean annotations in open pockets
+    ax2.annotate("Cyc 1: -11.33%", xy=(1, -11.33), xytext=(6.5, -13.0),
+                 fontsize=8.8, weight="bold", color="#e65100",
+                 bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#e65100", alpha=0.95),
+                 arrowprops=dict(arrowstyle="->", lw=1.2, color="#e65100"))
+    ax2.annotate("Cyc 10: -2.11%\n(Max in Cyc 2-21)", xy=(10, -2.11), xytext=(12.5, -9.0),
+                 fontsize=8.6, weight="bold", color="#1565c0",
+                 bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#1565c0", alpha=0.95),
+                 arrowprops=dict(arrowstyle="->", lw=1.2, color="#1565c0"))
+    ax2.annotate("Cyc 22: -92.03%\n(Severance step)", xy=(22, -16.8), xytext=(27.0, -14.0),
+                 fontsize=8.4, color="#b71c1c", weight="bold",
+                 bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#b71c1c", alpha=0.95),
+                 arrowprops=dict(arrowstyle="->", lw=1.2, color="#b71c1c"))
+    ax2.annotate("Post-severance noise\n(+13.2% to +20.1% at ~0.0017 kN)", xy=(42, 20.12), xytext=(31.0, 9.2),
+                 fontsize=8.4, color="#455a64",
+                 bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#78909c", alpha=0.95),
+                 arrowprops=dict(arrowstyle="->", lw=1.2, color="#78909c"))
 
-    ax3.annotate("Crack enters central hole\n(Ligament 1 severed, x~29 mm)", xy=(20, 1.0), xytext=(7, 0.72),
-                 fontsize=9.0, bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#9e9e9e", alpha=0.95),
-                 arrowprops=dict(arrowstyle="->", lw=1.2, color="#424242"))
-    ax3.annotate("Crack initiates far side\n(Ligament 2, x~54 mm)", xy=(49, 1.0), xytext=(24, 0.42),
-                 fontsize=9.0, bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#9e9e9e", alpha=0.95),
-                 arrowprops=dict(arrowstyle="->", lw=1.2, color="#424242"))
-
-    # (d) Benchmark Specifications & Results summary box (no curve overlap, outside plot)
-    ax4.axis("off")
-    ax4.set_title("(d) Case 3 Specifications & Verification Summary", fontsize=12.5, weight="bold")
+    # (c) Benchmark Specifications & Verification Summary spanning full bottom width
+    ax_card = fig.add_subplot(gs[1, :])
+    ax_card.set_xlim(0, 1)
+    ax_card.set_ylim(0, 1)
+    ax_card.axis("off")
     summary_box = (
-        "Plate Dimensions: 65 x 120 mm, Thickness = 1.0 mm\n"
-        "Notch: a_0 = 10.0 mm at y = 70.0 mm on left edge\n"
-        "Three Holes:\n"
-        "   - Central hole: center (36.5, 51.0) mm, radius R = 10.0 mm\n"
-        "   - Lower pin: center (20.0, 20.0) mm, radius R = 5.0 mm (Fixed u_x=u_y=0)\n"
-        "   - Upper pin: center (20.0, 100.0) mm, radius R = 5.0 mm (Pulled u_2, u_1=0)\n\n"
-        "Material Constants: E = 210 GPa, nu = 0.3, l_0 = 0.285 mm, G_c = 0.00228 kN/mm\n"
-        "Narrow Band: Half-width w = +/-1.0 mm, Refined size h_ref = 0.140 mm (< l_0/2)\n\n"
-        "Key Production Results:\n"
-        "   • Peak Load: RF_2 = 4.331822 kN at u_2 = 0.056095 mm (Cycle 0)\n"
-        "   • Paper Peak Gap: Thesis peak 4.331822 kN vs paper ~0.7 kN (likely\n"
-        "     formulation split; thesis flags it does not reproduce the paper peak).\n"
-        "   • Terminal Load: RF_2 = 0.001694 kN at u_2 = 0.3456 mm (Cycle 53, 99.961% drop)\n"
-        "   • Normal Locking: Narrow-band (Job 1425066) locked at u_2 = 0.058 mm (43.65% drop);\n"
-        "     area-refined (Job 1425098, 146,747 el) locked at u_2 = 0.070 mm (4.129 kN)."
+        "(c) Case 3 Specifications & Verification Summary:\n"
+        "• Geometry & BCs: 65 x 120 x 1.0 mm plate; notch a_0 = 10.0 mm at y = 70.0 mm; central hole (36.5, 51.0) mm R = 10 mm; lower pin (20, 20) mm fixed; upper pin (20, 100) mm pulled u_2.\n"
+        "• Material & Band: E = 210 GPa, nu = 0.3, l_0 = 0.285 mm, G_c = 0.00228 kN/mm | Narrow band w = +/-1.0 mm, h_ref = 0.140 mm (< l_0/2 = 0.1425 mm).\n"
+        "• Peak-Gap Flag: Thesis peak 4.331822 kN (u_2 = 0.056095 mm) vs paper ~0.7 kN — paper uses Miehe spectral split while thesis frozen UEL uses volumetric-deviatoric split\n"
+        "  (in the driving-energy term only; mechanical element degrades whole stiffness by (1-d)^2). Thesis explicitly flags that its Case 3 peak does not reproduce the paper value.\n"
+        "• Normal Distortion Locking vs Method C: Narrow-band normal (Job 1425066, 26,431 el) locked at u_2 = 0.058 mm (43.65% drop); area-refined normal (Job 1425098, 146,747 el) locked\n"
+        "  at u_2 = 0.070 mm (4.129 kN, 80% of 5.135 kN). Method C (Job 1425070: 60 cycles, 26,611 peak el) achieved full 2-ligament severance (u_2 = 0.272 mm, RF_2 = 0.001695 kN, 99.96% drop)."
     )
-    ax4.text(0.01, 0.96, summary_box, va="top", fontsize=9.2, linespacing=1.28,
-             bbox=dict(boxstyle="round,pad=0.45", facecolor="#f8f9fa", edgecolor="#b0bec5", lw=1.4))
+    ax_card.text(0.5, 0.5, summary_box, ha="center", va="center", fontsize=8.8, linespacing=1.32,
+                 bbox=dict(boxstyle="round,pad=0.5", facecolor="#f8f9fa", edgecolor="#b0bec5", lw=1.4))
 
-    fig.tight_layout()
     out_file = os.path.join(FIG_DIR, "fig02_case3_walkthrough_v7.png")
     fig.savefig(out_file, dpi=200, facecolor="white", bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
@@ -416,7 +411,7 @@ def make_fig03_cases125_v7():
     ax4.axhline(5.0, color="#d32f2f", linestyle="--", lw=1.8, label="5.0% Force Gate Ceiling")
     ax4.set_xlabel("Transfer Cycle")
     ax4.set_ylabel("|Delta RF_2| (%) at Step 1 Hold")
-    ax4.set_title("(d) Step 1 Re-equilibration Force Continuity", fontsize=12.5, weight="bold")
+    ax4.set_title("(d) Step 1 Force Continuity (Cases 1, 2, 5)", fontsize=12.5, weight="bold")
     ax4.set_ylim(0, 5.6)
     ax4.grid(True, linestyle="--")
     ax4.legend(loc="center right", bbox_to_anchor=(0.98, 0.72), fontsize=9.2, framealpha=0.95)
@@ -627,10 +622,149 @@ def make_fig07_theory_transfer_v7():
     print("Saved:", out_file)
 
 
+# ==============================================================================
+# FIGURE 8: REGION-REFINED NORMAL MESH VS METHOD C ADAPTIVE MESH (V7)
+# ==============================================================================
+def _load_inp_layer1_polys(inp_path):
+    """Parse nodes and Layer-1 physical elements (U1/U3 or first quad/tri sets) from an Abaqus .inp."""
+    nodes = {}
+    elems = []
+    mode = None
+    reading_layer1 = False
+    with open(inp_path, "r", errors="ignore") as f:
+        for raw in f:
+            line = raw.strip()
+            if not line or line.startswith("**"):
+                continue
+            if line.startswith("*"):
+                up = line.upper()
+                if up.startswith("*NODE"):
+                    mode = "node"
+                elif up.startswith("*ELEMENT"):
+                    if "ELSET=PHASE_QUAD" in up or "ELSET=PHASE_TRI" in up:
+                        mode = "elem"
+                        reading_layer1 = True
+                    else:
+                        mode = None
+                        reading_layer1 = False
+                else:
+                    mode = None
+                continue
+            parts = [p.strip() for p in line.split(",") if p.strip()]
+            if mode == "node" and len(parts) >= 3:
+                nodes[int(parts[0])] = (float(parts[1]), float(parts[2]))
+            elif mode == "elem" and reading_layer1 and len(parts) >= 4:
+                elems.append([int(x) for x in parts[1:]])
+    polys = [np.array([nodes[nid] for nid in el]) for el in elems]
+    return polys
+
+
+def _load_json_mesh_polys(json_path):
+    """Load physical element polygons and nodal damage from extracted_data JSON."""
+    d = json.load(open(json_path))
+    nc = {int(k): v for k, v in d["node_coords"].items()}
+    dn = {int(k): v for k, v in d["d_nodal"].items()}
+    polys = [np.array([nc[nid] for nid in el]) for el in d["elements"]]
+    elem_d = [float(np.mean([dn.get(nid, 0.0) for nid in el])) for el in d["elements"]]
+    return polys, np.array(elem_d)
+
+
+def _poly_areas(polys):
+    areas = np.empty(len(polys))
+    for i, p in enumerate(polys):
+        x, y = p[:, 0], p[:, 1]
+        areas[i] = 0.5 * abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)))
+    return areas
+
+
+def make_fig08_mesh_comparison_v7():
+    """Render side-by-side comparison of broad region-refined normal meshes vs Method C narrow-band meshes."""
+    c2_norm_polys = _load_inp_layer1_polys("models/computational_cost_analysis/case2/normal/PK_COST_CASE2_NORMAL.inp")
+    c2_mc_polys, c2_mc_d = _load_json_mesh_polys("docs/meetings/2026-12-02/extracted_data/case2_cycle4.json")
+
+    c5_norm_polys = _load_inp_layer1_polys("models/computational_cost_analysis/case5/normal/PK_COST_CASE5_NORMAL.inp")
+    c5_mc_polys, c5_mc_d = _load_json_mesh_polys("docs/meetings/2026-12-02/extracted_data/case5_cycle5.json")
+
+    fig, axes = plt.subplots(2, 2, figsize=(13.5, 11.2), dpi=220, facecolor="white")
+
+    def plot_norm_panel(ax, polys, title, edge_lw, area_thresh):
+        areas = _poly_areas(polys)
+        # Shade fine elements soft blue, coarse elements very light gray so broad area refinement stands out
+        facecolors = ["#bbdefb" if a < area_thresh else "#f5f5f5" for a in areas]
+        pc = PolyCollection(polys, facecolors=facecolors, edgecolors="#263238", linewidths=edge_lw, antialiaseds=True)
+        ax.add_collection(pc)
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(-0.02, 1.02)
+        ax.set_aspect("equal")
+        ax.set_xlabel("x (mm)")
+        ax.set_ylabel("y (mm)")
+        ax.set_title(title, fontsize=11.5, weight="bold", pad=8)
+
+    def plot_mc_panel(ax, polys, elem_d, title, edge_lw, area_thresh):
+        areas = _poly_areas(polys)
+        # Shade narrow-band fine elements warm orange, damaged crack (>0.5) crimson, coarse background light gray
+        facecolors = []
+        for a, dv in zip(areas, elem_d):
+            if dv >= 0.5:
+                facecolors.append("#d32f2f")
+            elif a < area_thresh:
+                facecolors.append("#ffe0b2")
+            else:
+                facecolors.append("#f5f5f5")
+        pc = PolyCollection(polys, facecolors=facecolors, edgecolors="#263238", linewidths=edge_lw, antialiaseds=True)
+        ax.add_collection(pc)
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(-0.02, 1.02)
+        ax.set_aspect("equal")
+        ax.set_xlabel("x (mm)")
+        ax.set_ylabel("y (mm)")
+        ax.set_title(title, fontsize=11.5, weight="bold", pad=8)
+
+    # Row 1: Case 2 (Off-Axis Hole)
+    plot_norm_panel(
+        axes[0, 0], c2_norm_polys,
+        "(a) Case 2 Region-Refined Normal Mesh\n(33,085 el; broad area [0.30,1.01]x[0.35,0.80] = 32.5% area)",
+        edge_lw=0.18, area_thresh=5e-5,
+    )
+    plot_mc_panel(
+        axes[0, 1], c2_mc_polys, c2_mc_d,
+        "(b) Case 2 Method C Narrow-Band Mesh\n(9,876 el shown; 9,953 peak vs. 33,085 = 69.92% reduction)",
+        edge_lw=0.22, area_thresh=5e-5,
+    )
+
+    # Row 2: Case 5 (Seven Voids)
+    plot_norm_panel(
+        axes[1, 0], c5_norm_polys,
+        "(c) Case 5 Region-Refined Normal Mesh\n(155,054 el; broad area [-0.01,1.01]x[0.20,0.80] = 63.5% area)",
+        edge_lw=0.08, area_thresh=3e-5,
+    )
+    plot_mc_panel(
+        axes[1, 1], c5_mc_polys, c5_mc_d,
+        "(d) Case 5 Method C Narrow-Band Mesh\n(15,708 el; 89.87% reduction; narrow corridor across 7 voids)",
+        edge_lw=0.18, area_thresh=3e-5,
+    )
+
+    # Clean legend below figure
+    legend_handles = [
+        Rectangle((0, 0), 1, 1, facecolor="#f5f5f5", edgecolor="#263238", label="Coarse Background Mesh"),
+        Rectangle((0, 0), 1, 1, facecolor="#bbdefb", edgecolor="#263238", label="Normal Broad Area Refinement (h <= l_0/2)"),
+        Rectangle((0, 0), 1, 1, facecolor="#ffe0b2", edgecolor="#263238", label="Method C Narrow Band (h <= l_0/2)"),
+        Rectangle((0, 0), 1, 1, facecolor="#d32f2f", edgecolor="#263238", label="Active Crack Path (d >= 0.5)"),
+    ]
+    fig.legend(handles=legend_handles, loc="lower center", ncol=4, fontsize=9.5, frameon=True, bbox_to_anchor=(0.5, -0.015))
+    fig.tight_layout(rect=[0, 0.03, 1, 1])
+
+    out_file = os.path.join(FIG_DIR, "fig08_mesh_comparison_area_vs_method_c_v7.png")
+    fig.savefig(out_file, dpi=220, facecolor="white", bbox_inches="tight", pad_inches=0.15)
+    plt.close(fig)
+    print("Saved:", out_file)
+
+
 if __name__ == "__main__":
     make_fig01_theory_v7()
     make_fig02_case3_v7()
     make_fig03_cases125_v7()
     make_fig06_cost_analysis_v7()
     make_fig07_theory_transfer_v7()
-    print("ALL 5 V7 REPORT FIGURES SUCCESSFULLY GENERATED!")
+    make_fig08_mesh_comparison_v7()
+    print("ALL 6 V7 REPORT FIGURES SUCCESSFULLY GENERATED!")
