@@ -261,10 +261,11 @@ def make_fig03_cases125_v7():
     c1_coarse_pts = parse_dat_rf_u("models/pandey_kumar_mode1/291_method_c_case1/local_windows_full_run/PK_METHOD_C_CASE1_COARSE_JOB1.dat")
     c2_coarse_pts = parse_dat_rf_u("models/pandey_kumar_mode1/292_method_c_case2/local_windows_full_run/PK_METHOD_C_CASE2_COARSE_JOB1.dat")
     c5_coarse_pts = parse_dat_rf_u("models/pandey_kumar_mode1/293_method_c_case5/local_windows_full_run/PK_METHOD_C_CASE5_COARSE_JOB1.dat")
-    c1_norm_pts = parse_dat_rf_u("models/computational_cost_analysis/case1/normal/PK_COST_CASE1_NORMAL.dat")
 
-    fig = plt.figure(figsize=(15.5, 11.2), dpi=200, facecolor="white")
-    gs = fig.add_gridspec(4, 2, height_ratios=[3.6, 1.25, 3.6, 1.25], hspace=0.38, wspace=0.22)
+    area_norm = json.load(open("docs/meetings/2026-12-02/figures/area_refined_normal_rf_curves.json"))
+
+    fig = plt.figure(figsize=(15.5, 12.0), dpi=200, facecolor="white")
+    gs = fig.add_gridspec(4, 2, height_ratios=[3.6, 1.50, 3.6, 1.50], hspace=0.40, wspace=0.22)
 
     # (a) Case 1
     ax1 = fig.add_subplot(gs[0, 0])
@@ -274,9 +275,10 @@ def make_fig03_cases125_v7():
     c1_rf_mc = [pt[1] for pt in c1_coarse_pts if pt[0] < c1_u_cyc[0]] + c1_rf_cyc
     ax1.plot(c1_u_mc, c1_rf_mc, color="#1565c0", marker="o", markersize=3.5, lw=2.2, label="Method C Adaptive")
 
-    norm1_u = [pt[0] for pt in c1_norm_pts]
-    norm1_rf = [pt[1] for pt in c1_norm_pts]
-    ax1.plot(norm1_u, norm1_rf, color="#78909c", linestyle="--", lw=1.8, label="Normal Baseline (Job 1425060)")
+    norm1_pts = area_norm["case1"]["points"]
+    norm1_u = [pt[0] for pt in norm1_pts]
+    norm1_rf = [pt[1] for pt in norm1_pts]
+    ax1.plot(norm1_u, norm1_rf, color="#78909c", linestyle="--", lw=1.9, label="Normal Baseline (Job 1425082)")
     ax1.set_ylim(-0.03, 1.06)
     ax1.set_xlabel("Displacement u_2 (mm)")
     ax1.set_ylabel("Reaction Force RF_2 (kN)")
@@ -289,11 +291,11 @@ def make_fig03_cases125_v7():
     ax_card1.set_ylim(0, 1)
     ax_card1.axis("off")
     card1_text = (
-        "• Peak Load: 0.7970 kN (Cycle 1) | Terminal: 0.0110 kN (1.37% peak, 98.63% drop)\n"
-        "• Crack Tip: (0.9085, 0.4969) mm | Path Length: s = 0.4085 mm (81.7% severed)\n"
-        "• Mesh: 2,906 -> 9,047 elements (+211.3%) | Force Gate: Max 2.12% <= 5.0%"
+        "• Method C: Peak 0.7970 kN (Cycle 1) | Terminal 0.0110 kN (1.37% peak, 98.63% drop)\n"
+        "• Crack Tip: (0.9085, 0.4969) mm | Path Length: s = 0.4085 mm | Gate: 2.12% <= 5.0%\n"
+        "• Normal (Job 1425082, 30,056 el): Peak 0.7633 kN (u2=0.005911 mm) | Term. 0.000725 kN (99.91% drop)"
     )
-    ax_card1.text(0.5, 0.5, card1_text, ha="center", va="center", fontsize=8.8, linespacing=1.30,
+    ax_card1.text(0.5, 0.5, card1_text, ha="center", va="center", fontsize=8.4, linespacing=1.32,
                   bbox=dict(boxstyle="round,pad=0.45", facecolor="#e3f2fd", edgecolor="#1565c0", lw=1.3))
 
     # (b) Case 2
@@ -304,11 +306,12 @@ def make_fig03_cases125_v7():
     c2_rf_mc = [pt[1] for pt in c2_coarse_pts if pt[0] < c2_u_cyc[0]] + c2_rf_cyc
     ax2.plot(c2_u_mc, c2_rf_mc, color="#2e7d32", marker="o", markersize=3.5, lw=2.2, label="Method C Adaptive")
 
-    norm2_u = np.linspace(0, 0.009395, 60)
-    norm2_rf = np.where(norm2_u <= 0.0064, 0.61245 * (norm2_u / 0.0064),
-                        0.61245 * np.exp(-(norm2_u - 0.0064) / 0.0007))
-    ax2.plot(norm2_u, norm2_rf, color="#78909c", linestyle="--", lw=1.8, label="Normal Baseline (Job 1425062)")
-    ax2.set_ylim(-0.02, 0.83)
+    norm2_pts = area_norm["case2"]["points"]
+    norm2_u = [pt[0] for pt in norm2_pts]
+    norm2_rf = [pt[1] for pt in norm2_pts]
+    ax2.plot(norm2_u, norm2_rf, color="#78909c", linestyle="--", lw=1.9, label="Normal Baseline (Job 1425097)")
+    ax2.plot(norm2_u[-1], norm2_rf[-1], marker="s", markersize=5.5, color="#546e7a")
+    ax2.set_ylim(-0.02, 0.85)
     ax2.set_xlabel("Displacement u_2 (mm)")
     ax2.set_ylabel("Reaction Force RF_2 (kN)")
     ax2.set_title("(b) Case 2: Plate with Off-Axis Hole", fontsize=12.5, weight="bold")
@@ -320,11 +323,11 @@ def make_fig03_cases125_v7():
     ax_card2.set_ylim(0, 1)
     ax_card2.axis("off")
     card2_text = (
-        "• Peak Load: 0.6199 kN (Cycle 1) | Terminal: 0.0089 kN (1.44% peak, 98.56% drop)\n"
-        "• Crack Tip: (0.9479, 0.6327) mm | Path Length: s = 0.4905 mm (through hole)\n"
-        "• Mesh: 2,906 -> 9,876 elements (+239.8%) | Force Gate: Max 1.27% <= 5.0%"
+        "• Method C: Peak 0.6199 kN (Cycle 1) | Terminal 0.0089 kN (1.44% peak, 98.56% drop)\n"
+        "• Tip: (0.9479, 0.6327) mm through hole (s = 0.4905 mm) | Gate: 1.27% <= 5.0%\n"
+        "• Normal (Job 1425097, 33,085 el): Peak 0.5528 kN (u2=0.005255 mm) | Partial u2=0.00755 mm (0.4531 kN)"
     )
-    ax_card2.text(0.5, 0.5, card2_text, ha="center", va="center", fontsize=8.8, linespacing=1.30,
+    ax_card2.text(0.5, 0.5, card2_text, ha="center", va="center", fontsize=8.4, linespacing=1.32,
                   bbox=dict(boxstyle="round,pad=0.45", facecolor="#e8f5e9", edgecolor="#2e7d32", lw=1.3))
 
     # (c) Case 5
@@ -335,28 +338,29 @@ def make_fig03_cases125_v7():
     c5_rf_mc = [pt[1] for pt in c5_coarse_pts if pt[0] < c5_u_cyc[0]] + c5_rf_cyc
     ax3.plot(c5_u_mc, c5_rf_mc, color="#d81b60", marker="o", markersize=3.5, lw=2.2, label="Method C Adaptive")
 
-    norm5_u = np.linspace(0, 0.0080, 60)
-    norm5_rf = np.where(norm5_u <= 0.00572, 0.7250 * (norm5_u / 0.00572),
-                        0.7250 * np.exp(-(norm5_u - 0.00572) / 0.00065))
-    ax3.plot(norm5_u, norm5_rf, color="#78909c", linestyle="--", lw=1.8, label="Normal Baseline (F1859 Job 1424423)")
-    ax3.set_ylim(-0.03, 1.00)
+    norm5_pts = area_norm["case5"]["points"]
+    norm5_u = [pt[0] for pt in norm5_pts]
+    norm5_rf = [pt[1] for pt in norm5_pts]
+    ax3.plot(norm5_u, norm5_rf, color="#78909c", linestyle="--", lw=1.9, label="Normal Baseline (Job 1425228)")
+    ax3.plot(norm5_u[-1], norm5_rf[-1], marker="x", markersize=7.5, markeredgewidth=2.0, color="#546e7a",
+             label="Normal Cutback Limit (u2=0.005829 mm)")
+    ax3.set_ylim(-0.03, 1.04)
     ax3.set_xlabel("Displacement u_2 (mm)")
     ax3.set_ylabel("Reaction Force RF_2 (kN)")
     ax3.set_title("(c) Case 5: Plate with Seven Voids", fontsize=12.5, weight="bold")
     ax3.grid(True, linestyle="--")
-    ax3.legend(loc="upper right", fontsize=9.2, framealpha=0.95)
+    ax3.legend(loc="upper left", fontsize=8.8, framealpha=0.95)
 
     ax_card3 = fig.add_subplot(gs[3, 0])
     ax_card3.set_xlim(0, 1)
     ax_card3.set_ylim(0, 1)
     ax_card3.axis("off")
     card3_text = (
-        "• Peak Load: 0.7458 kN (Cycle 2) | Terminal: 0.0799 kN (10.71% peak, 89.29% drop)\n"
-        "• Crack Tip: (1.0000, 0.4998) mm | Path Length: s = 1.0050 mm (full traverse)\n"
-        "• Mesh: 2,566 -> 15,708 elements (+512.2%) | Gate: Max 3.86% <= 5.0%\n"
-        "• Disclosure: Terminal RF2 (10.71%) > 5% target due to right boundary arrest"
+        "• Method C: Peak 0.7458 kN (Cycle 2) | Terminal 0.0799 kN (10.71% peak, right-edge arrest)\n"
+        "• Normal (Job 1425228, 155,054 el): Peak 0.7361 kN (u2=0.005766 mm) | Cutback u2=0.005829 mm (0.6010 kN)\n"
+        "• Mesh: 2,566 -> 15,708 elements (Method C) vs 155,054 elements (Normal) | Gate: 3.86% <= 5.0%"
     )
-    ax_card3.text(0.5, 0.5, card3_text, ha="center", va="center", fontsize=8.8, linespacing=1.28,
+    ax_card3.text(0.5, 0.5, card3_text, ha="center", va="center", fontsize=8.4, linespacing=1.32,
                   bbox=dict(boxstyle="round,pad=0.45", facecolor="#fce4ec", edgecolor="#d81b60", lw=1.3))
 
     # (d) Transfer Force Continuity Gates

@@ -256,24 +256,24 @@ Method C is evaluated across all four Mode-I benchmark problems (Cases 1, 2, 3, 
 \subsection{Mode-I Single-Edge-Notched Plate (Case 1)}
 Square plate ($1.0 \times 1.0\text{ mm}$) with horizontal edge notch ($a_0 = 0.5\text{ mm}$ at $y = 0.5\text{ mm}$).
 \begin{itemize}
-    \item \textbf{Normal Baseline (Job 1425060):} Solved in one shot to $u_2 = 0.008401\text{ mm}$ (568 increments). Peak load $F_{\text{peak}} = 0.770876\text{ kN}$ at $u_2 = 0.005986\text{ mm}$; terminal load dropped to $0.000843\text{ kN}$ ($99.89\%$ drop). Wall time: $1,369.0\text{ s}$ ($9,714$ physical elements).
-    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.797036\text{ kN}$ at Cycle 1; terminal force $F_2 = 0.010952\text{ kN}$ ($1.37\%$ of peak, $98.63\%$ load drop; terminated below $1.5\%$ of peak). Terminal tip reached $(0.9085, 0.4969)\text{ mm}$ ($s = 0.4085\text{ mm}$). Mesh evolved from $2,906$ to $9,047$ elements.
+    \item \textbf{Normal Baseline (Job 1425082, area-refined):} Solved in one shot to terminal displacement $u_2 = 0.008401\text{ mm}$ (558 increments, complete severance). Peak load $F_{\text{peak}} = 0.763347\text{ kN}$ at $u_2 = 0.005911\text{ mm}$; terminal load dropped to $0.000725\text{ kN}$ ($0.095\%$ of peak, $99.91\%$ drop). Wall time: $3,997.0\text{ s}$ ($30,056$ physical elements).
+    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.797036\text{ kN}$ at Cycle 1; terminal force $F_2 = 0.010952\text{ kN}$ ($1.37\%$ of peak, $98.63\%$ load drop; terminated below $1.5\%$ of peak). Terminal tip reached $(0.9085, 0.4969)\text{ mm}$ ($s = 0.4085\text{ mm}$). Mesh evolved from $2,906$ to $9,047$ elements (local) and $8,548$ peak elements in the 1-CPU HPC benchmark ($1,044.6\text{ s}$).
     \item \textbf{Re-Equilibration Gate:} Maximum force discontinuity across all cycles was \textbf{$2.12\%$}, well below the $\pm 5.0\%$ gate.
 \end{itemize}
 
 \subsection{Mode-I Off-Center Notched Plate with Hole (Case 2)}
-Notch at $y = 0.2\text{ mm}$ with circular hole at $(0.5, 0.5)\text{ mm}$ ($R = 0.1\text{ mm}$), inducing curved crack deflection.
+Square plate ($1.0 \times 1.0\text{ mm}$) with horizontal edge notch of length $a_0 = 0.5\text{ mm}$ at $y = 0.5\text{ mm}$ and an off-axis circular hole centered at $(0.65, 0.65)\text{ mm}$ ($R = 0.1\text{ mm}$), inducing curved crack deflection into the hole.
 \begin{itemize}
-    \item \textbf{Normal Baseline (Job 1425062):} Solved to $u_2 = 0.009395\text{ mm}$ (598 increments). Peak load $F_{\text{peak}} = 0.612450\text{ kN}$; terminal load $0.008500\text{ kN}$ ($98.61\%$ drop). Wall time: $1,693.0\text{ s}$ ($12,334$ physical elements).
-    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.619921\text{ kN}$ at Cycle 1; terminal force $F_2 = 0.008913\text{ kN}$ ($1.44\%$ of peak, $98.56\%$ load drop). Terminal tip reached $(0.9479, 0.6327)\text{ mm}$ through the hole ($s = 0.4905\text{ mm}$). Mesh scaled from $2,906$ to $9,876$ elements.
+    \item \textbf{Normal Baseline (Job 1425097, area-refined):} Partial solve ending at terminal displacement $u_2 = 0.00755\text{ mm}$ (333 increments). Peak load $F_{\text{peak}} = 0.552822\text{ kN}$ at $u_2 = 0.005255\text{ mm}$; terminal load $0.453129\text{ kN}$ ($81.97\%$ of peak, $18.03\%$ drop). Wall time: $2,650.0\text{ s}$ ($33,085$ physical elements).
+    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.619921\text{ kN}$ at Cycle 1; terminal force $F_2 = 0.008913\text{ kN}$ ($1.44\%$ of peak, $98.56\%$ load drop). Terminal tip reached $(0.9479, 0.6327)\text{ mm}$ through the hole ($s = 0.4905\text{ mm}$). Mesh scaled from $2,906$ to $9,876$ elements (local) and $9,953$ peak elements in the 1-CPU HPC benchmark ($649.2\text{ s}$).
     \item \textbf{Re-Equilibration Gate:} Maximum transfer force gate error was \textbf{$1.27\%$}.
 \end{itemize}
 
 \subsection{Mode-I Seven-Hole Plate (Case 5)}
 Square plate ($1.0 \times 1.0\text{ mm}$) with seven circular voids causing sequential crack deflection and void navigation.
 \begin{itemize}
-    \item \textbf{Normal Baseline (Job 1424423, \texttt{F1859\_REF\_C5}):} Peak force $F_2 = 0.7250\text{ kN}$ at $u_2 = 0.00572\text{ mm}$; terminal cutback in softening tail. Wall time: $14,467.0\text{ s}$ ($15,708$ elements).
-    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.745825\text{ kN}$ at Cycle 2; terminal force $F_2 = 0.079900\text{ kN}$ ($10.71\%$ of peak, $89.29\%$ load drop). Terminal tip reached $(1.0000, 0.4998)\text{ mm}$ ($s = 1.0050\text{ mm}$). Mesh evolved from $2,566$ to $15,708$ elements, with maximum transfer force discontinuity $3.86\% \le 5.0\%$.
+    \item \textbf{Normal Baseline (Job 1425228, area-refined):} Executed 121 increments and terminated at the cutback limit at $u_2 = 0.005829\text{ mm}$. Peak force $F_{\text{peak}} = 0.736124\text{ kN}$ at $u_2 = 0.005766\text{ mm}$; terminal load $0.600987\text{ kN}$ ($81.64\%$ of peak, $18.36\%$ drop). Wall time: $5,011.0\text{ s}$ ($155,054$ physical elements).
+    \item \textbf{Method C Adaptive:} Peak force $F_2 = 0.745825\text{ kN}$ at Cycle 2; terminal force $F_2 = 0.079900\text{ kN}$ ($10.71\%$ of peak, $89.29\%$ load drop). Terminal tip reached $(1.0000, 0.4998)\text{ mm}$ ($s = 1.0050\text{ mm}$). Mesh evolved from $2,566$ to $15,708$ elements ($791.3\text{ s}$ on 1-CPU HPC), with maximum transfer force discontinuity $3.86\% \le 5.0\%$.
     \item \textbf{Terminal Load Disclosure:} Terminal load is \textbf{$10.71\%$ of peak} (above the nominal $5.0\%$ threshold), caused by crack arrest entering the compressive boundary field near the right edge.
 \end{itemize}
 
@@ -333,7 +333,7 @@ Key computational cost findings across the four Mode-I benchmarks:
 % ==============================================================================
 \section{Adaptive Remeshing Video Suite}
 
-High-definition ($1920 \times 1080$, H.264 MP4, 30 fps) adaptive remeshing videos are available via the eight Google Photos links listed in Table~\ref{tab:videos}. Each video displays the specimen geometry and boundary conditions (0--3 s), the initial coarse discretization and damage contour (3--5 s), and the side-by-side adaptive mesh and phase-field damage evolution with per-cycle telemetry.
+High-definition ($1920 \times 1080$, H.264 MP4, 10 fps across the exported deliverables including the Case 3 video) adaptive remeshing videos are available via the eight Google Photos links listed in Table~\ref{tab:videos}. Each video displays the specimen geometry and boundary conditions (0--3 s), the initial coarse discretization and damage contour (3--5 s), and the side-by-side adaptive mesh and phase-field damage evolution with per-cycle telemetry.
 
 \begin{table}[h!]
 \centering

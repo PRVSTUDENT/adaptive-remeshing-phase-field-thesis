@@ -1,0 +1,56 @@
+#!/bin/bash
+#PBS -N PK_C3_N_ODB
+#PBS -l select=1:ncpus=1:mpiprocs=1:ompthreads=1:mem=8gb
+#PBS -l walltime=72:00:00
+#PBS -q entryq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb/pbs_execution.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+
+RUN_DIR="/scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb"
+cd "${RUN_DIR}"
+
+export JOB_NAME="PK_C3_N_ODB"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+
+if [ -f "${RUN_DIR}/job_notifications.sh" ]; then
+    source "${RUN_DIR}/job_notifications.sh"
+elif [ -f "${HOME}/projects/adaptive-remeshing/scripts/hpc/notifications/job_notifications.sh" ]; then
+    source "${HOME}/projects/adaptive-remeshing/scripts/hpc/notifications/job_notifications.sh"
+fi
+
+if type notification_load_config >/dev/null 2>&1; then
+    notification_load_config
+    notification_install_terminal_trap
+    notify_start
+fi
+
+if ! type module >/dev/null 2>&1; then source /etc/profile.d/lmod.sh; fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+
+echo "================================================================="
+echo "Case 3 Narrow-Band Normal ODB Rerun (Job 1425066 Exact Setup + SDV1 Every Inc)"
+echo "Host: $(hostname)"
+echo "Start time: $(date)"
+echo "Run directory: ${RUN_DIR}"
+echo "================================================================="
+
+rm -f PK_COST_CASE3_NORMAL_SDV1.lck
+set +e
+abaqus job=PK_COST_CASE3_NORMAL_SDV1 input=PK_COST_CASE3_NORMAL_SDV1 user=f42_mixed_uel.for cpus=1 standard_memory="8000 MB" interactive
+ABQ_RC=$?
+set -e
+
+echo "Abaqus exited with code ${ABQ_RC} (expected non-zero at mesh distortion locking near u2=0.058 mm)"
+echo "Verifying retained ODB with SDV1 at successive increments..."
+abaqus python "${RUN_DIR}/verify_case3_sdv1_odb.py" "${RUN_DIR}/PK_COST_CASE3_NORMAL_SDV1.odb" "${RUN_DIR}/odb_verification_summary.json"
+VERIFY_RC=$?
+echo "ODB verification exited with code ${VERIFY_RC}"
+echo "IMPORTANT: ODB and all solver outputs retained (NO purge performed)."
+echo "End time: $(date)"
+exit "${VERIFY_RC}"

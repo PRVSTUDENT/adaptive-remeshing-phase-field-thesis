@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -N PK_C3_N_QUAL
+#PBS -l select=1:ncpus=1:mpiprocs=1:ompthreads=1:mem=8gb
+#PBS -l walltime=00:20:00
+#PBS -q entryq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb/qual/pbs_qual.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+
+QUAL_DIR="/scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb/qual"
+cd "${QUAL_DIR}"
+
+export JOB_NAME="PK_C3_N_QUAL"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+if [ -f "${QUAL_DIR}/job_notifications.sh" ]; then
+    source "${QUAL_DIR}/job_notifications.sh"
+    notification_load_config || true
+    notification_install_terminal_trap || true
+    notify_start || true
+fi
+
+if ! type module >/dev/null 2>&1; then source /etc/profile.d/lmod.sh; fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+
+rm -f PK_COST_CASE3_NORMAL_SDV1_QUAL.lck
+set +e
+abaqus job=PK_COST_CASE3_NORMAL_SDV1_QUAL input=PK_COST_CASE3_NORMAL_SDV1_QUAL user=f42_mixed_uel.for cpus=1 standard_memory="8000 MB" interactive
+ABQ_RC=$?
+set -e
+echo "Qual Abaqus exit code: ${ABQ_RC}"
+abaqus python ../verify_case3_sdv1_odb.py "${QUAL_DIR}/PK_COST_CASE3_NORMAL_SDV1_QUAL.odb" "${QUAL_DIR}/qual_odb_summary.json"
