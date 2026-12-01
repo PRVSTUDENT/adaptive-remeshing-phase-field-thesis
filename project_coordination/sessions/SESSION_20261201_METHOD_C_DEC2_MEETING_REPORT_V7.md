@@ -42,3 +42,14 @@
 5. **Amended Hashes:**
    - `docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v7.tex`: `D141A01F29BF3AB05131D9E78F27B109B270E3BAB0E2681D88373D33B75DAE6E`
    - `docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v7.pdf`: `180F8AAE3556EB8E66100D0DC127113CF6A5573EE2CCA0D4D58FDA1AE52D6FF6` (10 pages, 0 warnings/errors/overfull hboxes)
+
+## Amendment HND-METHOD-C-DEC2-REPORT-V7-004 (2026-12-01 11:02 CET)
+1. **Edit 1 (Removed Case 3 Step 1 Force Continuity Figure):** Removed Figure (b) Case 3 Step 1 Re-equilibration Force Continuity completely from `fig02_case3_walkthrough_v7.png` and `v7.tex`, keeping only `(a)` Load-Displacement Response and `(b)` Specifications & Verification Summary, with a brief text note on the 20/60 gate record in Section 2.3.
+2. **Edit 2 (Expanded Cost-Section Mesh Comparison to All 4 Cases):** Expanded `fig08_mesh_comparison_area_vs_method_c_v7.png` (`0CA153EF21779419A71F4958F1E141668FDEBB5321B47971B0C1BFB930E07362`) to show all four cases (Cases 1, 2, 3, 5) side-by-side:
+   - Case 1: `30,056` el normal (`[0.38,1.01]x[0.35,0.65] = 18.6%` area) vs `8,548` el peak (`9,047` shown, `71.56%` reduction)
+   - Case 2: `33,085` el normal (`[0.30,1.01]x[0.35,0.80] = 32.5%` area) vs `9,953` el peak (`9,876` shown, `69.92%` reduction)
+   - Case 3: `146,747` el normal (`[-1.0,66.0]x[39.0,79.0] = 34.4%` area) vs `26,611` el peak (`28,697` shown, `81.87%` reduction)
+   - Case 5: `155,054` el normal (`[-0.01,1.01]x[0.20,0.80] = 63.5%` area) vs `15,708` el peak (`89.87%` reduction)
+3. **Amended Hashes:**
+   - `docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v7.tex`: `5485145DEB0FEA7D0AEE5C7136961D49C20DA8A45A356516723D879B0A85AB5B`
+   - `docs/meetings/2026-12-02/METHOD_C_SUPERVISOR_MEETING_REPORT_20261202_v7.pdf`: `CBB8B0DEB1F68C3656A26DF414E92818C43A8C021DB46025CFD65EDC03BA4873` (10 pages, 0 warnings/errors/overfull hboxes)
