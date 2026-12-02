@@ -88,6 +88,7 @@ NOTCH_ROOT_Y_MM = 0.5000
 CRACK_COMPLETION_ARC_LENGTH_MM = 0.4800  # Primary completion criterion: cumulative arc length >= 0.4800 mm
 CRACK_COMPLETION_X_MM = 0.9800           # Secondary geometric completion criterion: x_tip >= 0.9800 mm
 LOAD_DROP_COMPLETION_RATIO = 0.05      # Secondary load-drop criterion: RF2 < 5% of peak RF2
+FINAL_STAGE_X_FRAC = 0.90              # Final-stage full remaining-area trigger at x >= 0.90 * PLATE_W
 
 # Load schedule defaults
 DEFAULT_COARSE_U2_MM = 0.0050
@@ -663,7 +664,6 @@ class MethodCCase1Orchestrator(object):
         self.load_increment_mm = float(load_increment_mm)
         self.coarse_u2_mm = float(coarse_u2_mm)
         self.cpus = int(cpus)
-        self.uel_path = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "f42_mixed_uel.for")
         self.current_tip_x = NOTCH_ROOT_X_MM
         self.current_tip_y = NOTCH_ROOT_Y_MM
         self.current_rf2 = 0.0
@@ -671,33 +671,52 @@ class MethodCCase1Orchestrator(object):
         self.current_arc_length = 0.0
         self.tip_history = []
         self.cycle_summaries = []
+        self.final_stage_active = False
+        self.final_stage_x_min = None
+        self.final_stage_trigger_event = None
 
         if not os.path.isdir(self.run_dir):
             os.makedirs(self.run_dir)
 
         # Stage frozen UEL and mesh generator into run_dir if not present
-        dest_uel = os.path.join(self.run_dir, "f42_mixed_uel.for")
-        if not os.path.isfile(dest_uel):
-            import shutil
-            shutil.copy2(self.uel_path, dest_uel)
+        local_uel = os.path.join(self.run_dir, "f42_mixed_uel.for")
+        if os.path.isfile(local_uel):
+            self.uel_path = local_uel
+        else:
+            repo_uel = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "f42_mixed_uel.for")
+            if os.path.isfile(repo_uel):
+                import shutil
+                shutil.copy2(repo_uel, local_uel)
+            self.uel_path = local_uel
+
+        if os.path.isfile(self.uel_path):
+            actual_sha = compute_sha256(self.uel_path)
+            if actual_sha != FROZEN_UEL_SHA256:
+                raise RuntimeError("Frozen UEL SHA mismatch! Expected %s, found %s" % (FROZEN_UEL_SHA256, actual_sha))
 
         dest_gen = os.path.join(self.run_dir, "generate_case1_adaptive_corridor_mesh.py")
-        src_gen = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "291_method_c_case1", "generate_case1_adaptive_corridor_mesh.py")
-        if os.path.isfile(src_gen):
-            import shutil
-            shutil.copy2(src_gen, dest_gen)
+        if not os.path.isfile(dest_gen):
+            src_gen = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "291_method_c_case1", "generate_case1_adaptive_corridor_mesh.py")
+            if os.path.isfile(src_gen):
+                import shutil
+                shutil.copy2(src_gen, dest_gen)
 
     def run_command(self, cmd, cwd=None, check=True):
         if cwd is None:
             cwd = self.run_dir
         cmd_str = " ".join(cmd) if isinstance(cmd, list) else cmd
         print("[Run Command] %s (cwd=%s)" % (cmd_str, cwd))
+        sys.stdout.flush()
         t0 = time.time()
-        p = subprocess.Popen(cmd_str, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, shell=True)
+        if isinstance(cmd, list):
+            p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        else:
+            p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, shell=True)
         out, _ = p.communicate()
         elapsed = time.time() - t0
         out_str = out.decode("utf-8", errors="replace") if isinstance(out, bytes) else str(out)
         print(out_str)
+        sys.stdout.flush()
         ret = p.returncode
         if check and ret != 0:
             raise RuntimeError("Command failed with exit %d: %s" % (ret, cmd_str))
@@ -726,8 +745,9 @@ class MethodCCase1Orchestrator(object):
             )
         return False, None
 
-    def generate_cycle_adaptive_mesh(self, cycle_idx, tip_x, tip_y=NOTCH_ROOT_Y_MM):
-        """Generates cycle-specific adaptive receiver mesh with narrow corridor for Case 1."""
+    def generate_cycle_adaptive_mesh(self, cycle_idx, tip_x, tip_y=NOTCH_ROOT_Y_MM,
+                                     final_stage_full_area=False, final_stage_x_min=None):
+        """Generates cycle-specific adaptive receiver mesh (narrow corridor or final-stage full remaining area) for Case 1."""
         cycle_mesh_name = "PK_METHOD_C_CASE1_CYCLE%d_PHYS.inp" % cycle_idx
         cycle_mesh_path = os.path.join(self.run_dir, cycle_mesh_name)
 
@@ -741,14 +761,18 @@ class MethodCCase1Orchestrator(object):
         try:
             cmd = [
                 "abaqus", "cae",
-                "noGUI=\"" + gen_script + "\"",
+                "noGUI=" + gen_script,
                 "--",
-                "\"" + cycle_mesh_path + "\"",
+                cycle_mesh_path,
                 "%.4f" % tip_x,
-                "%.4f" % tip_y
+                "%.4f" % tip_y,
+                "1" if final_stage_full_area else "0"
             ]
-            print("[Mesh Generation Cycle %d] Invoking Abaqus CAE subprocess for Case 1 mesh at tip (%.4f, %.4f) mm..." %
-                  (cycle_idx, tip_x, tip_y))
+            if final_stage_x_min is not None:
+                cmd.append("%.4f" % float(final_stage_x_min))
+            mode_label = "FINAL-STAGE FULL REMAINING AREA (rem_x_min=%s)" % str(final_stage_x_min) if final_stage_full_area else "NARROW BAND"
+            print("[Mesh Generation Cycle %d] Invoking Abaqus CAE subprocess (%s) for Case 1 mesh at tip (%.4f, %.4f) mm..." %
+                  (cycle_idx, mode_label, tip_x, tip_y))
             ret, _ = self.run_command(cmd, check=False)
             if ret == 0 and os.path.isfile(cycle_mesh_path) and os.path.getsize(cycle_mesh_path) > 1000:
                 print("[Mesh Generation Cycle %d] Successfully generated: %s (%d bytes)" %
@@ -769,6 +793,16 @@ class MethodCCase1Orchestrator(object):
             return repo_adapt
 
         raise RuntimeError("Failed to resolve receiver mesh for Cycle %d" % cycle_idx)
+
+    def purge_bulky_job_files(self, job_prefix):
+        """Removes bulky Abaqus solver scratch (.odb, .res, .pac, .stt, .sim, .mdl, .abq, .sel, .com) after state extraction."""
+        for ext in (".odb", ".res", ".pac", ".stt", ".sim", ".mdl", ".abq", ".sel", ".com", ".lck", ".odb_f", ".cid", ".023"):
+            p = os.path.join(self.run_dir, job_prefix + ext)
+            if os.path.isfile(p):
+                try:
+                    os.remove(p)
+                except Exception:
+                    pass
 
     def extract_cycle_state(self, job_prefix):
         """Extracts nodal damage, GP history, reaction forces, and crack tip from Abaqus ODB or DAT/STA."""
@@ -915,6 +949,20 @@ class MethodCCase1Orchestrator(object):
         with open(state_file, "w") as sf:
             json.dump(summary_state, sf, indent=2)
 
+        # Save lightweight nodal damage snapshot for visualization without retaining bulky ODBs
+        if d_nodal:
+            dmg_file = os.path.join(self.run_dir, job_prefix + "_damage_field.json")
+            with open(dmg_file, "w") as df:
+                json.dump({
+                    "job_prefix": job_prefix,
+                    "tip_x": round(float(tip_x), 6),
+                    "tip_y": round(float(tip_y), 6),
+                    "terminal_u2": round(float(terminal_u2), 6),
+                    "terminal_rf2": round(float(terminal_rf2), 6),
+                    "max_damage": round(float(max_d), 6),
+                    "d_nodal": {str(k): round(float(v), 5) for k, v in d_nodal.items()}
+                }, df)
+
         return state_data
 
     def evaluate_gates(self, donor_rf2, receiver_step1_rf2, donor_d_max, terminal_d_max):
@@ -1050,8 +1098,29 @@ class MethodCCase1Orchestrator(object):
                 cycle_idx += 1
                 continue
 
+            # 0. Check forward final-stage trigger (x >= 0.90 * PLATE_WIDTH_MM)
+            if not self.final_stage_active and self.current_tip_x >= FINAL_STAGE_X_FRAC * PLATE_WIDTH_MM:
+                self.final_stage_active = True
+                self.final_stage_x_min = max(NOTCH_ROOT_X_MM + 0.0500, min(0.9000 * PLATE_WIDTH_MM, self.current_tip_x - 0.0200))
+                self.final_stage_trigger_event = {
+                    "trigger_type": "FORWARD_TIP_THRESHOLD_90PCT",
+                    "cycle": cycle_idx,
+                    "donor_tip_x_mm": round(float(self.current_tip_x), 6),
+                    "final_stage_x_min_mm": round(float(self.final_stage_x_min), 6)
+                }
+                print("[Final-Stage Trigger Cycle %d] Forward trigger activated: donor tip_x = %.4f mm >= %.4f mm -> refining entire remaining area x >= %.4f mm" % (
+                    cycle_idx, self.current_tip_x, FINAL_STAGE_X_FRAC * PLATE_WIDTH_MM, self.final_stage_x_min
+                ))
+
+            # Current narrow-band right limit (used for causal unstable-jump guard when not yet in final stage)
+            narrow_band_x_max = min(PLATE_WIDTH_MM, max(0.6000, self.current_tip_x + BAND_AHEAD_MARGIN_MM))
+
             # 1. Generate Cycle-Specific Adaptive Receiver Mesh
-            recip_phys = self.generate_cycle_adaptive_mesh(cycle_idx, self.current_tip_x, self.current_tip_y)
+            recip_phys = self.generate_cycle_adaptive_mesh(
+                cycle_idx, self.current_tip_x, self.current_tip_y,
+                final_stage_full_area=self.final_stage_active,
+                final_stage_x_min=self.final_stage_x_min
+            )
 
             # 2. Parse Donor and Receiver Meshes
             d_nodes, d_quads, d_tris, _ = parse_physical_inp(donor_phys)
@@ -1077,7 +1146,9 @@ class MethodCCase1Orchestrator(object):
             )
 
             # 5. Solve Cycle Deck
-            print("[Solver Execution Cycle %d] Executing Abaqus solver on local PC..." % cycle_idx)
+            print("[Solver Execution Cycle %d] Executing Abaqus solver (cpus=%d, final_stage_full_area=%s)..." % (
+                cycle_idx, self.cpus, str(self.final_stage_active)
+            ))
             cmd = ["abaqus", "job=" + cycle_job, "input=" + cycle_job, "user=" + os.path.basename(self.uel_path),
                    "cpus=" + str(self.cpus), "interactive"]
             ret, elapsed = self.run_command(cmd, check=False)
@@ -1089,6 +1160,62 @@ class MethodCCase1Orchestrator(object):
             terminal_rf2 = recip_state["terminal_rf2"]
             terminal_u2 = recip_state["terminal_u2"] if recip_state["terminal_u2"] > 0 else target_u2
             terminal_d_max = recip_state["max_damage"]
+
+            # 6b. Causal Unstable-Runaway / Final-Stage Band-Escape Guard:
+            # If the crack shot past the narrow refined band into coarse mesh toward severance (or crossed 0.90*W)
+            # before final-stage full remaining-area refinement was active, reject the coarse-mesh final jump,
+            # activate full remaining-area refinement ahead of the narrow band, and re-solve Cycle k from the same donor.
+            cand_peak = max(self.peak_rf2, recip_state["peak_rf2"])
+            cand_tip_x = recip_state["tip_x"]
+            cand_arc = compute_cumulative_crack_arc_length(self.tip_history + [(cand_tip_x, recip_state["tip_y"])])
+            cand_done, cand_reason = self.check_completion(cand_tip_x, terminal_rf2, cand_peak, cand_arc)
+            escaped_band_into_final = (
+                (not self.final_stage_active) and
+                (narrow_band_x_max < PLATE_WIDTH_MM - 1e-4) and
+                (
+                    (cand_tip_x >= FINAL_STAGE_X_FRAC * PLATE_WIDTH_MM) or
+                    (cand_tip_x > narrow_band_x_max - 0.005 and (cand_done or (cand_peak > 0 and terminal_rf2 < 0.25 * cand_peak)))
+                )
+            )
+            if escaped_band_into_final:
+                rem_x_min = max(NOTCH_ROOT_X_MM + 0.0500, min(0.9000 * PLATE_WIDTH_MM, narrow_band_x_max - 0.0100))
+                self.final_stage_active = True
+                self.final_stage_x_min = rem_x_min
+                self.final_stage_trigger_event = {
+                    "trigger_type": "CAUSAL_UNSTABLE_FINAL_STAGE_ROLLBACK",
+                    "cycle": cycle_idx,
+                    "donor_tip_x_mm": round(float(self.current_tip_x), 6),
+                    "narrow_band_x_max_mm": round(float(narrow_band_x_max), 6),
+                    "narrow_band_attempt_tip_x_mm": round(float(cand_tip_x), 6),
+                    "narrow_band_attempt_terminal_rf2_kn": round(float(terminal_rf2), 6),
+                    "narrow_band_attempt_elapsed_s": round(float(elapsed), 1),
+                    "final_stage_x_min_mm": round(float(rem_x_min), 6)
+                }
+                print("=================================================================")
+                print("[Final-Stage Guard Cycle %d] Unstable final propagation escaped narrow band (tip_x=%.4f mm, band_x_max=%.4f mm, RF2=%.4f kN)." % (
+                    cycle_idx, cand_tip_x, narrow_band_x_max, terminal_rf2
+                ))
+                print("[Final-Stage Guard Cycle %d] Activating FULL REMAINING-AREA REFINEMENT (x in [%.4f, %.4f], y in [0, 1]) and re-solving Cycle %d from Cycle %d donor!" % (
+                    cycle_idx, rem_x_min, PLATE_WIDTH_MM, cycle_idx, cycle_idx - 1
+                ))
+                print("=================================================================")
+                self.purge_bulky_job_files(cycle_job)
+                # Archive lightweight logs of the narrow-band attempt and clear Cycle k files before re-solve
+                for suffix in (".dat", ".sta", ".msg", ".prt", ".inp", "_PHYS.inp", "_state.json", "_damage_field.json"):
+                    src_f = os.path.join(self.run_dir, cycle_job + suffix)
+                    if os.path.isfile(src_f):
+                        dst_f = os.path.join(self.run_dir, cycle_job + "_pre_final_stage" + suffix)
+                        try:
+                            if os.path.isfile(dst_f):
+                                os.remove(dst_f)
+                            os.rename(src_f, dst_f)
+                        except Exception:
+                            pass
+                # Re-run the same cycle_idx with self.final_stage_active = True from unchanged donor state
+                continue
+
+            # Purge bulky binary outputs of this cycle after state extraction (keep lightweight JSON/DAT/STA/PHYS.inp)
+            self.purge_bulky_job_files(cycle_job)
 
             # 7. Evaluate Quality & Continuity Gates
             gate_results = self.evaluate_gates(donor_rf2, step1_rf2, donor_d_max, terminal_d_max)
@@ -1121,6 +1248,8 @@ class MethodCCase1Orchestrator(object):
                 "max_damage": terminal_d_max,
                 "mesh_elements": len(r_quads) + len(r_tris),
                 "mesh_nodes": len(r_nodes),
+                "final_stage_full_area": self.final_stage_active,
+                "final_stage_x_min_mm": round(float(self.final_stage_x_min), 6) if self.final_stage_x_min is not None else None,
                 "gate_results": gate_results,
                 "elapsed_seconds": round(elapsed, 1)
             }
@@ -1130,8 +1259,9 @@ class MethodCCase1Orchestrator(object):
             with open(os.path.join(self.run_dir, cycle_job + "_SUMMARY.json"), "w") as sf:
                 json.dump(cycle_summary, sf, indent=2)
 
-            print("Cycle %d Complete: u2 = %.4f mm, RF2 = %.4f kN, tip = (%.4f, %.4f) mm, arc_length = %.4f mm" % (
-                cycle_idx, terminal_u2, terminal_rf2, self.current_tip_x, self.current_tip_y, self.current_arc_length
+            print("Cycle %d Complete: u2 = %.4f mm, RF2 = %.4f kN, tip = (%.4f, %.4f) mm, arc_length = %.4f mm, elems = %d, final_area = %s" % (
+                cycle_idx, terminal_u2, terminal_rf2, self.current_tip_x, self.current_tip_y,
+                self.current_arc_length, len(r_quads) + len(r_tris), str(self.final_stage_active)
             ))
 
             # 9. Check Completion
@@ -1151,6 +1281,9 @@ class MethodCCase1Orchestrator(object):
             donor_state = recip_state
             cycle_idx += 1
 
+        # Also clean coarse ODB once run ends
+        self.purge_bulky_job_files(coarse_job)
+
         # Write overall run summary
         full_summary_path = os.path.join(self.run_dir, "METHOD_C_CASE1_FULL_RUN_SUMMARY.json")
         with open(full_summary_path, "w") as sf:
@@ -1165,6 +1298,8 @@ class MethodCCase1Orchestrator(object):
                 "load_drop_ratio": round(self.current_rf2 / self.peak_rf2, 6) if self.peak_rf2 > 0 else 0.0,
                 "completed": is_done,
                 "completion_reason": reason if is_done else None,
+                "final_stage_full_area_triggered": self.final_stage_active,
+                "final_stage_trigger_event": self.final_stage_trigger_event,
                 "cycles": self.cycle_summaries
             }, sf, indent=2)
 

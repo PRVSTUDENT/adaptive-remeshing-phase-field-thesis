@@ -1,0 +1,111 @@
+{
+  "audit_date": "2026-12-02",
+  "goal_id": "METHOD_C_POST_MEETING_DEC2_V1",
+  "task_id": "TASK-2-DAMAGE-COMPARISON-VIDEOS",
+  "cluster_root_audited": "/scratchtemp/pr21vyci",
+  "audit_mode": "read_only_inventory",
+  "summary": {
+    "cases_with_both_adaptive_and_area_refined_normal_odbs": [],
+    "cases_with_adaptive_and_narrow_band_normal_odbs": ["Case 3 (Job 1425070 Method C vs Job 1425269 Narrow-Band Normal 26,431 el)"],
+    "missing_odbs_note": "Cost-analysis PBS wrappers intentionally purged .odb files after metric extraction to preserve /scratchtemp capacity. No missing .odb was regenerated (unauthorized per goal scope)."
+  },
+  "inventory": [
+    {
+      "case": "Case 1",
+      "run_type": "Method C Adaptive",
+      "job_id": "1425061.mmaster02",
+      "expected_path": "/scratchtemp/pr21vyci/runs/cost_analysis/case1_method_c/*.odb",
+      "status": "MISSING",
+      "size_bytes": 0,
+      "frames": 0,
+      "notes": "Purged after cost metric extraction (pre-purge ODB total was 869.75 MB across Cycles 0-4)."
+    },
+    {
+      "case": "Case 1",
+      "run_type": "Fully Refined Normal (Area-Refined, 30,056 el)",
+      "job_id": "1425082.mmaster02",
+      "expected_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case1_normal/PK_COST_CASE1_NORMAL.odb",
+      "status": "MISSING",
+      "size_bytes": 0,
+      "frames": 0,
+      "notes": "Purged after cost metric extraction (pre-purge ODB size was 45.786 MB)."
+    },
+    {
+      "case": "Case 2",
+      "run_type": "Method C Adaptive",
+      "job_id": "1425064.mmaster02",
+      "expected_path": "/scratchtemp/pr21vyci/runs/cost_analysis/case2_method_c/*.odb",
+      "status": "MISSING",
+      "size_bytes": 0,
+      "frames": 0,
+      "notes": "Purged after cost metric extraction (pre-purge ODB total was 249.90 MB across Cycles 0-4)."
+    },
+    {
+      "case": "Case 2",
+      "run_type": "Fully Refined Normal (Area-Refined, 33,085 el)",
+      "job_id": "1425097.mmaster02",
+      "expected_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case2_normal/PK_COST_CASE2_NORMAL.odb",
+      "status": "MISSING",
+      "size_bytes": 0,
+      "frames": 0,
+      "notes": "Purged after cost metric extraction (pre-purge ODB size was 47.359 MB)."
+    },
+    {
+      "case": "Case 3",
+      "run_type": "Method C Adaptive (60 cycles, 26,611 peak el)",
+      "job_id": "1425070.mmaster02",
+      "expected_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_*.odb",
+      "status": "PRESENT",
+      "odb_file_count": 61,
+      "size_bytes": 17968098404,
+      "size_gb": 17.97,
+      "frames": 2288,
+      "has_sdv1": true,
+      "has_u": true,
+      "notes": "All 61 cycle ODBs (COARSE_JOB1 + CYCLE1 through CYCLE60) present and verified readable with SDV1 and U."
+    },
+    {
+      "case": "Case 3",
+      "run_type": "Fully Refined Normal (Area-Refined, 146,747 el)",
+      "job_id": "1425098.mmaster02",
+      "expected_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_normal/PK_COST_CASE3_NORMAL.odb",
+      "status": "MISSING",
+      "size_bytes": 0,
+      "frames": 0,
+      "notes": "Purged after cost metric extraction (pre-purge ODB size was 196.969 MB)."
+    },
+    {
+      "case": "Case 3",
+      "run_type": "Narrow-Band Pre-Refined Normal (26,431 el, h_ref=0.140 mm)",
+      "job_id": "1425269.mmaster02 (rerun of 1425066.mmaster02)",
+      "expected_path": "/scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb/PK_COST_CASE3_NORMAL_SDV1.odb",
+      "status": "PRESENT",
+      "size_bytes": 2414453712,
+      "size_gb": 2.41,
+      "frames": 236,
+      "has_sdv1": true,
+      "has_u": true,
+      "notes": "Retained ODB with SDV1 (103,909 GPs) and U (26,389 nodes) verified across all 236 frames (59 Step-1 + 177 Step-2) through lock at u2=0.058158 mm, RF2=2.444674 kN. Also present: qualification ODB PK_COST_CASE3_NORMAL_SDV1_QUAL.odb (Job 1425267, 156.03 MB, 15 frames)."
+    },
+    {
+      "case": "Case 5",
+      "run_type": "Method C Adaptive (15,708 peak el)",
+      "job_id": "1425158.mmaster02",
+      "expected_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c/*.odb",
+      "status": "MISSING",
+      "size_bytes": 0,
+      "frames": 0,
+      "notes": "Purged after cost metric extraction (pre-purge ODB total was 260.1 MB)."
+    },
+    {
+      "case": "Case 5",
+      "run_type": "Fully Refined Normal (Area-Refined, 155,054 el)",
+      "job_id": "1425228.mmaster02",
+      "expected_path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_normal/PK_COST_CASE5_NORMAL.odb",
+      "status": "MISSING",
+      "size_bytes": 0,
+      "frames": 0,
+      "notes": "Purged after cost metric extraction (pre-purge ODB size was 204.7 MB)."
+    }
+  ]
+}

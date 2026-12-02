@@ -51,31 +51,52 @@ BAND_HEIGHT_MM = 0.0500      # Total band height = 2 * half_width (50 microns)
 BAND_WAKE_MARGIN_MM = 0.0500 # Wake extension behind notch root
 BAND_AHEAD_MARGIN_MM = 0.0500# Forward extension ahead of tip
 
+# Final-stage full remaining-area refinement trigger (Supervisor Dec 2 directive)
+FINAL_STAGE_X_FRAC = 0.90    # Trigger when crack tip reaches >= 90% of domain width
+
 
 def compute_narrow_band_spec(tip_x=0.5000, tip_y=0.5000,
                              half_width_mm=BAND_HALF_WIDTH_MM,
                              ahead_margin_mm=BAND_AHEAD_MARGIN_MM,
                              wake_margin_mm=BAND_WAKE_MARGIN_MM,
                              notch_x=NOTCH_A, notch_y=NOTCH_Y,
-                             plate_w=PLATE_W):
+                             plate_w=PLATE_W,
+                             final_stage_full_area=False,
+                             final_stage_x_min=None):
     """
     Computes narrow damage-following band geometry for Case 1 given crack tip position.
     Wake-preserving progressive advance:
-    - Retains wake corridor behind the advancing tip while dynamically refining ahead.
-    - Corridor extends from x_min to x_max, bounded within [y_min, y_max].
+    - Earlier stages: retains wake corridor behind advancing tip, dynamically refining narrow band ahead.
+    - Final stage (tip_x >= 0.90 * plate_w or explicit final_stage_full_area=True): retains wake narrow band
+      up to rem_x_min and refines the ENTIRE remaining domain [rem_x_min, plate_w] x [0, plate_h] at h_ref.
     """
     tip_x = float(tip_x)
     tip_y = float(tip_y)
 
     x_min = max(0.4000, notch_x - wake_margin_mm)
-    # Dynamic advance: advance corridor ahead of tip with ahead margin
-    x_max = min(plate_w, max(0.6000, tip_x + ahead_margin_mm))
+    is_final_stage = bool(final_stage_full_area) or (tip_x >= FINAL_STAGE_X_FRAC * plate_w)
 
     y_min = notch_y - half_width_mm
     y_max = notch_y + half_width_mm
 
-    band_length = x_max - x_min
-    band_area = band_length * (2.0 * half_width_mm)
+    if is_final_stage:
+        if final_stage_x_min is not None:
+            rem_x_min = max(notch_x + 0.0500, min(0.9000 * plate_w, float(final_stage_x_min)))
+        else:
+            rem_x_min = max(notch_x + 0.0500, min(0.9000 * plate_w, tip_x - 0.0200))
+        x_max = plate_w
+        wake_length = max(0.0, rem_x_min - x_min)
+        rem_length = max(0.0, plate_w - rem_x_min)
+        band_length = x_max - x_min
+        band_area = wake_length * (2.0 * half_width_mm) + rem_length * PLATE_H
+        band_type = "FINAL_STAGE_FULL_REMAINING_AREA"
+    else:
+        rem_x_min = None
+        # Dynamic advance: advance corridor ahead of tip with ahead margin
+        x_max = min(plate_w, max(0.6000, tip_x + ahead_margin_mm))
+        band_length = x_max - x_min
+        band_area = band_length * (2.0 * half_width_mm)
+        band_type = "NARROW_DAMAGE_FOLLOWING_BAND"
 
     polygon_vertices = [
         (x_min, y_min),
@@ -86,11 +107,14 @@ def compute_narrow_band_spec(tip_x=0.5000, tip_y=0.5000,
 
     elements_per_mm_advance = int(math.ceil((2.0 * half_width_mm) / (H_REF * H_REF)))
     refined_elements = int(math.ceil(band_area / (H_REF * H_REF)))
-    estimated_bg_elements = int(math.ceil((plate_w * PLATE_H - band_area) / (H_BG * H_BG)))
+    estimated_bg_elements = int(math.ceil(max(0.0, plate_w * PLATE_H - band_area) / (H_BG * H_BG)))
     estimated_total_elements = refined_elements + estimated_bg_elements
 
     return {
-        "band_type": "NARROW_DAMAGE_FOLLOWING_BAND",
+        "band_type": band_type,
+        "final_stage_full_area": is_final_stage,
+        "final_stage_x_min": rem_x_min,
+        "final_stage_trigger_x_mm": FINAL_STAGE_X_FRAC * plate_w,
         "tip_x": tip_x,
         "tip_y": tip_y,
         "notch_x": notch_x,
@@ -191,21 +215,38 @@ def evaluate_corridor_audit(nodes, elements, elem_type_map, tip_x=0.5000, tip_y=
     }
 
 
-def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000):
-    """Executes Abaqus CAE commands to generate physical mesh with narrow damage corridor and seam for Case 1."""
+def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000,
+                             final_stage_full_area=False, final_stage_x_min=None):
+    """Executes Abaqus CAE commands to generate physical mesh with narrow damage corridor or final-stage full remaining-area refinement for Case 1."""
     try:
         from abaqus import mdb
-        from abaqusConstants import TWO_D_PLANAR, DEFORMABLE_BODY, QUAD_DOMINATED, FREE, CPE4, CPE3, STANDARD, OFF, ON, ANALYSIS
+        from abaqusConstants import TWO_D_PLANAR, DEFORMABLE_BODY, QUAD_DOMINATED, QUAD, FREE, STRUCTURED, CPE4, CPE3, STANDARD, OFF, ON, ANALYSIS
         import regionToolset
         import mesh
     except ImportError:
         raise RuntimeError("Abaqus Python modules not available. Must be invoked via 'abaqus cae noGUI=...'")
 
-    spec = compute_narrow_band_spec(tip_x=tip_x, tip_y=tip_y)
-    print("Generating Case 1 Narrow Damage-Following Band physical mesh...")
-    print("Narrow band: x in [%.4f, %.4f] mm, y in [%.4f, %.4f] mm, height=%.4f mm" % (
-        spec["x_min"], spec["x_max"], spec["y_min"], spec["y_max"], spec["band_height_mm"]
-    ))
+    spec = compute_narrow_band_spec(
+        tip_x=tip_x, tip_y=tip_y,
+        final_stage_full_area=final_stage_full_area,
+        final_stage_x_min=final_stage_x_min
+    )
+    is_final = spec["final_stage_full_area"]
+    rem_x_min = spec["final_stage_x_min"]
+
+    if is_final:
+        print("Generating Case 1 FINAL-STAGE FULL REMAINING-AREA physical mesh...")
+        print("  Wake narrow band: x in [%.4f, %.4f] mm, y in [%.4f, %.4f] mm" % (
+            spec["x_min"], rem_x_min, spec["y_min"], spec["y_max"]
+        ))
+        print("  Full remaining area: x in [%.4f, %.4f] mm, y in [0.0000, %.4f] mm at h_ref=%.4f mm" % (
+            rem_x_min, PLATE_W, PLATE_H, H_REF
+        ))
+    else:
+        print("Generating Case 1 Narrow Damage-Following Band physical mesh...")
+        print("Narrow band: x in [%.4f, %.4f] mm, y in [%.4f, %.4f] mm, height=%.4f mm" % (
+            spec["x_min"], spec["x_max"], spec["y_min"], spec["y_max"], spec["band_height_mm"]
+        ))
 
     model_name = "CASE1_NARROW_BAND"
     if model_name in mdb.models:
@@ -227,16 +268,31 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000):
     p.BaseShell(sketch=s)
     del m.sketches["__profile__"]
 
-    # 2. Partition Face by Sketch for Seam: line from (0.0, 0.5) to (0.5, 0.5)
-    # And partition for the refinement corridor
+    # 2. Partition Face by Sketch for Seam & Refinement Region(s)
     sp = m.ConstrainedSketch(name="__corridor_partition__", sheetSize=5.0)
     # Seam line from (0.0, 0.5) to (0.5, 0.5)
     sp.Line(point1=(0.0, NOTCH_Y), point2=(NOTCH_A, NOTCH_Y))
 
-    # Refinement corridor box: [x_min, x_max] x [y_min, y_max]
-    poly = spec["polygon_vertices"]
-    for i in range(len(poly)):
-        sp.Line(point1=poly[i], point2=poly[(i + 1) % len(poly)])
+    x_min = spec["x_min"]
+    x_max = spec["x_max"]
+    y_min = spec["y_min"]
+    y_max = spec["y_max"]
+
+    if is_final:
+        # Wake corridor up to rem_x_min
+        sp.Line(point1=(x_min, y_min), point2=(rem_x_min, y_min))
+        sp.Line(point1=(x_min, y_max), point2=(rem_x_min, y_max))
+        sp.Line(point1=(x_min, y_min), point2=(x_min, y_max))
+        # Full-height vertical divider at rem_x_min
+        sp.Line(point1=(rem_x_min, 0.0), point2=(rem_x_min, PLATE_H))
+        # Horizontal continuations across remaining domain so all 3 remaining sub-faces are pure 4-sided rectangles
+        sp.Line(point1=(rem_x_min, y_min), point2=(PLATE_W, y_min))
+        sp.Line(point1=(rem_x_min, y_max), point2=(PLATE_W, y_max))
+    else:
+        # Refinement corridor box: [x_min, x_max] x [y_min, y_max]
+        poly = spec["polygon_vertices"]
+        for i in range(len(poly)):
+            sp.Line(point1=poly[i], point2=poly[(i + 1) % len(poly)])
 
     p.PartitionFaceBySketch(faces=p.faces, sketch=sp)
     del m.sketches["__corridor_partition__"]
@@ -261,17 +317,18 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000):
     # 5. Seeding: Part background seed
     p.seedPart(size=H_BG, deviationFactor=0.05, minSizeFactor=0.02)
 
-    # Find faces inside the refinement corridor
+    # Find faces inside the refinement corridor (and full remaining area when active)
     ref_faces = []
-    x_min = spec["x_min"]
-    x_max = spec["x_max"]
-    y_min = spec["y_min"]
-    y_max = spec["y_max"]
+    full_area_faces = []
 
     for f in p.faces:
         pt = f.pointOn[0]
-        if (x_min - 1e-4 <= pt[0] <= x_max + 1e-4) and (y_min - 1e-4 <= pt[1] <= y_max + 1e-4):
+        in_wake = (x_min - 1e-4 <= pt[0] <= x_max + 1e-4) and (y_min - 1e-4 <= pt[1] <= y_max + 1e-4)
+        in_full_rem = is_final and (pt[0] >= rem_x_min - 1e-4)
+        if in_wake or in_full_rem:
             ref_faces.append(f)
+        if in_full_rem:
+            full_area_faces.append(f)
 
     ref_edges = []
     edge_indices_seen = set()
@@ -286,6 +343,9 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000):
 
     # 6. Mesh Controls and Element Types
     p.setMeshControls(regions=p.faces, elemShape=QUAD_DOMINATED, technique=FREE)
+    if full_area_faces:
+        full_area_face_arr = p.faces.findAt(*[((f.pointOn[0][0], f.pointOn[0][1], f.pointOn[0][2]),) for f in full_area_faces])
+        p.setMeshControls(regions=full_area_face_arr, elemShape=QUAD, technique=STRUCTURED)
     elem_cpe4 = mesh.ElemType(elemCode=CPE4, elemLibrary=STANDARD)
     elem_cpe3 = mesh.ElemType(elemCode=CPE3, elemLibrary=STANDARD)
     p.setElementType(regions=(p.faces,), elemTypes=(elem_cpe4, elem_cpe3))
@@ -432,6 +492,8 @@ def parse_cli_args():
     out_target = "models/pandey_kumar_mode1/291_method_c_case1/PK_METHOD_C_CASE1_ADAPTIVE_PHYS.inp"
     tip_x = 0.5000
     tip_y = 0.5000
+    final_stage_full_area = False
+    final_stage_x_min = None
 
     if len(user_args) >= 1 and not user_args[0].startswith("-"):
         out_target = user_args[0]
@@ -445,15 +507,29 @@ def parse_cli_args():
             tip_y = float(user_args[2])
         except ValueError:
             pass
+    if len(user_args) >= 4:
+        flag = str(user_args[3]).strip().lower()
+        final_stage_full_area = flag in ("1", "true", "yes", "final", "final_area")
+    if len(user_args) >= 5:
+        try:
+            final_stage_x_min = float(user_args[4])
+        except ValueError:
+            pass
 
-    return out_target, tip_x, tip_y
+    return out_target, tip_x, tip_y, final_stage_full_area, final_stage_x_min
 
 
 if __name__ == "__main__":
-    out_target, tip_x, tip_y = parse_cli_args()
-    print("Case 1 Adaptive Mesh Generator CLI: out=%s, tip=(%.4f, %.4f)" % (out_target, tip_x, tip_y))
+    out_target, tip_x, tip_y, final_stage_full_area, final_stage_x_min = parse_cli_args()
+    print("Case 1 Adaptive Mesh Generator CLI: out=%s, tip=(%.4f, %.4f), final_stage_full_area=%s, rem_x_min=%s" % (
+        out_target, tip_x, tip_y, str(final_stage_full_area), str(final_stage_x_min)
+    ))
     try:
-        generate_abaqus_cae_mesh(out_target, tip_x=tip_x, tip_y=tip_y)
+        generate_abaqus_cae_mesh(
+            out_target, tip_x=tip_x, tip_y=tip_y,
+            final_stage_full_area=final_stage_full_area,
+            final_stage_x_min=final_stage_x_min
+        )
     except Exception as e:
         print("ERROR executing Abaqus CAE mesh generation: %s" % str(e))
         import traceback

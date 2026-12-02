@@ -1,0 +1,61 @@
+#!/bin/bash
+#PBS -N PK_C3_SENS_W15
+#PBS -l select=1:ncpus=1:mpiprocs=1:ompthreads=1:mem=8gb
+#PBS -l walltime=96:00:00
+#PBS -q entryq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/post_meeting_dec2/case3_sensitivity_w15/pbs_execution.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+
+RUN_DIR="/scratchtemp/pr21vyci/runs/post_meeting_dec2/case3_sensitivity_w15"
+mkdir -p "${RUN_DIR}"
+cd "${RUN_DIR}"
+
+export JOB_NAME="PK_C3_SENS_W15"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+
+if [ -f "${RUN_DIR}/job_notifications.sh" ]; then
+    source "${RUN_DIR}/job_notifications.sh"
+elif [ -f "${HOME}/projects/adaptive-remeshing/scripts/hpc/notifications/job_notifications.sh" ]; then
+    source "${HOME}/projects/adaptive-remeshing/scripts/hpc/notifications/job_notifications.sh"
+fi
+
+if type notification_load_config >/dev/null 2>&1; then
+    notification_load_config
+    notification_install_terminal_trap
+    notify_start
+fi
+
+if ! type module >/dev/null 2>&1; then source /etc/profile.d/lmod.sh; fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+
+echo "================================================================="
+echo "Case 3 Method C Refinement-Zone Sensitivity Check (BAND_HALF_WIDTH_MM = 1.5 mm)"
+echo "Baseline reference: Job 1425070 (BAND_HALF_WIDTH_MM = 1.0 mm, h_ref = 0.140 mm)"
+echo "Host: $(hostname)"
+echo "Start time: $(date)"
+echo "Run directory: ${RUN_DIR}"
+echo "UEL SHA256: $(sha256sum f42_mixed_uel.for)"
+echo "================================================================="
+
+python3 case3_single_job_orchestrator.py \
+    --run-dir "${RUN_DIR}" \
+    --cpus 1 \
+    --n-adaptive-steps 60 \
+    --load-increment-mm 0.010 \
+    --coarse-u2-mm 0.050
+
+# Clean bulky Abaqus binaries while keeping JSON summaries, DAT, STA, MSG, PHYS.inp
+rm -f "${RUN_DIR}"/*.odb "${RUN_DIR}"/*.res "${RUN_DIR}"/*.pac "${RUN_DIR}"/*.stt \
+      "${RUN_DIR}"/*.sim "${RUN_DIR}"/*.mdl "${RUN_DIR}"/*.abq "${RUN_DIR}"/*.sel \
+      "${RUN_DIR}"/*.com "${RUN_DIR}"/*.lck 2>/dev/null || true
+
+echo "================================================================="
+echo "Case 3 Sensitivity Check (w_half = 1.5 mm) Finished"
+echo "End time: $(date)"
+echo "================================================================="
