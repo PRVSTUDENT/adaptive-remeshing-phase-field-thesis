@@ -1,0 +1,3 @@
+# Thesis modularity note — 4 December 2026
+
+Task THESIS-MODULARITY-NOTE-20261204; agent codex; starting commit 41e3b05e954d1a37c514dc6421ef6cceb601ef42. Added user-provided findings and limitations to the thesis README for Section 4.3 and the user manual. Verified working-tree UEL SHA-256 D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114 and observed N_CAPACITY=200000; no independent comprehensive transfer audit was performed. Run-specific source hashes remain essential. README SHA-256 CD2BAD270FCE55480E00D65B478FA25A34F7DE61760243C846F82A7F3BEA03B1. git diff --check passed; no numerical jobs or code changes.
