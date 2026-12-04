@@ -1,3 +1,7 @@
+## 04 December: thesis writing entry point
+
+The shared Codex and AGY writing entry is docs/overleaf-thesis/README.md; see project_coordination/sessions/2026-12-04_codex_thesis_writing_entry.md. Research state and the open master goal below are unchanged.
+
 ## 04 December: thesis writing scaffold
 
 Task THESIS-SCAFFOLD-REPAIR-20261204 created the fresh, compile-verified scaffold at docs/overleaf-thesis with evidence-first writing guidance. Research status, open master goal, sensitivity checkpoint and PBS accounting below are unchanged. See project_coordination/sessions/2026-12-04_codex_thesis_scaffold.md.
