@@ -1,0 +1,62 @@
+%
+% main.tex — Master's thesis, TU Bergakademie Freiberg, IMFD
+%
+% Clean scaffold built from the institute Overleaf template.
+% The template's FORMATTING is kept (preambel, newcommands, bibliography
+% style, logos). The template's CONTENT was cleared: the previous author's
+% title page, the guidance introduction, the LaTeX-examples chapter and
+% the font-demo appendix were removed. Write the thesis fresh in the
+% chapter files below, following THESIS_WRITING_BRIEF.md.
+%
+\input{preambel}
+%
+% new commands (notation macros, incl. phase-field symbols)
+%
+\input{newcommands}
+\hypersetup{pdftitle={Master's thesis on adaptive remeshing},pdfauthor={Pruthviraja Reddy Vandavagali},pdfsubject={Master's thesis},pdfkeywords={phase-field fracture, adaptive remeshing}}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\begin{document}
+\pagenumbering{Roman}
+%
+% title page (Master's thesis, adapt name/title/date)
+%
+\input{titlepage}
+\cleardoublepage
+%
+% summary (max 1 page) — write in summary.tex front matter below;
+% the summary chapter itself is Chapter 6, this is the front-matter summary
+%
+% affidavit and AI usage disclosure go here (institute forms)
+%
+% table of contents
+%
+\tableofcontents
+\cleardoublepage
+\pagenumbering{arabic}
+%
+% chapters
+%
+\input{introduction}   % Chapter 1 — Introduction
+\input{theory}         % Chapter 2 — Theoretical foundations and state of the art
+\input{method-a}       % Chapter 3 — One-Shot Error-Driven Adaptive Refinement
+\input{method-c}       % Chapter 4 — Incremental Adaptive Remeshing with History Transfer
+\input{discussion}     % Chapter 5 — Discussion
+\input{summary}        % Chapter 6 — Summary and outlook
+%
+% appendix (user manual and supporting material)
+%
+\appendix
+\input{appendix}
+%
+% references
+%
+% custom abbrvnat: Lastname, A.
+% Temporary scaffold-only entry; remove when the text cites the paper.
+\nocite{PandeyKumar2025}
+\bibliographystyle{abbrvnat_custom}
+\bibliography{literature}
+\end{document}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
