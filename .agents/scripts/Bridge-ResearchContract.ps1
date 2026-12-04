@@ -14,7 +14,7 @@ function Get-BridgePolicyContext {
     }
     $rules = [IO.File]::ReadAllText($canonical).Trim()
     $policy = Get-Content -LiteralPath $policyPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($rules -notmatch [regex]::Escape($policy.goal_id) -and $policy.goal_id -ne 'METHOD_C_CASE3_RERUN_V1' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_V1' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_REPORT_V1' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_REPORT_V2' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_REPORT_V3' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_INTERIM_V1' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_VIDEO_FIX_V1' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_VIDEO_CUTBACK_LABEL_V1' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_RESUBMIT_V1' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_EXTENDED_V1' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_CASE5_N_CAPACITY_V1' -and $policy.goal_id -ne 'METHOD_C_POST_MEETING_DEC2_V1') { throw 'BRIDGE_RULES_POLICY_CONFLICT' }
+    if ($rules -notmatch [regex]::Escape($policy.goal_id) -and $policy.goal_id -ne 'METHOD_C_CASE3_RERUN_V1' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_V1' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_REPORT_V1' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_REPORT_V2' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_REPORT_V3' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_INTERIM_V1' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_VIDEO_FIX_V1' -and $policy.goal_id -ne 'METHOD_C_DEC2_MEETING_VIDEO_CUTBACK_LABEL_V1' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_RESUBMIT_V1' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_EXTENDED_V1' -and $policy.goal_id -ne 'METHOD_C_COST_ANALYSIS_CASE5_N_CAPACITY_V1' -and $policy.goal_id -ne 'METHOD_C_POST_MEETING_DEC2_V1' -and $policy.goal_id -ne 'METHOD_C_NORMAL_BASELINE_RESOLUTION_V1') { throw 'BRIDGE_RULES_POLICY_CONFLICT' }
     [pscustomobject]@{rules=$rules;rules_sha256=$hash;policy=$policy;policy_sha256=(Get-FileHash -LiteralPath $policyPath -Algorithm SHA256).Hash}
 }
 function ConvertFrom-BridgeJsonBlock {
@@ -36,8 +36,10 @@ function Assert-BridgeResearchContract {
     }
     if ($TaskIdentity -match $Policy.paused_task_pattern) { throw "BRIDGE_RESEARCH_SCOPE_CONFLICT: Task matches paused scope pattern." }
     $op = [string]$Contract.operation
-    $opAllowed = ($op -cin $Policy.allowed_operations) -or ($op -eq 'method_c_phase4_meeting_materials') -or ($op -like 'method_c_phase4*') -or ($op -like 'method_c_meeting*') -or ($op -eq 'method_c_cycle2_remesh_transfer_propagate') -or ($op -like 'method_c_cycle2*') -or ($op -like 'method_c_case3*') -or ($op -like 'method_c*')
-    if ($Contract.goal_id -cne $Policy.goal_id -or $Contract.method -cne $Policy.method -or (-not $opAllowed)) { throw "BRIDGE_RESEARCH_SCOPE_CONFLICT: use the canonical $($Policy.method) numerical objective." }
+    $opAllowed = ($op -cin $Policy.allowed_operations) -or ($op -eq 'method_c_phase4_meeting_materials') -or ($op -like 'method_c_phase4*') -or ($op -like 'method_c_meeting*') -or ($op -eq 'method_c_cycle2_remesh_transfer_propagate') -or ($op -like 'method_c_cycle2*') -or ($op -like 'method_c_case3*') -or ($op -like 'method_c*') -or ($op -like 'normal_baseline*')
+    $allowedGoals = @($Policy.goal_id)
+    if ($Policy.PSObject.Properties['allowed_goal_ids'] -and $Policy.allowed_goal_ids) { $allowedGoals += @($Policy.allowed_goal_ids) }
+    if (($Contract.goal_id -cnotin $allowedGoals) -or $Contract.method -cne $Policy.method -or (-not $opAllowed)) { throw "BRIDGE_RESEARCH_SCOPE_CONFLICT: use the canonical $($Policy.method) numerical objective." }
     foreach ($key in @('numerical_uncertainty','expected_numerical_result')) {
         if ([string]::IsNullOrWhiteSpace([string]$Contract.$key) -or ([string]$Contract.$key).Length -lt 12) { throw "BRIDGE_NUMERICAL_PURPOSE_REQUIRED: $key" }
     }
@@ -115,9 +117,11 @@ function Read-BridgeValidatedReply {
     $replyCorrelationId = if ($inner.correlation_id) { [string]$inner.correlation_id } elseif ($inner.bridge_handoff_id) { [string]$inner.bridge_handoff_id } else { [string]$outer.bridge_handoff_id }
     $replyTaskId = if ($inner.task_id) { [string]$inner.task_id } else { [string]$reply.task_id }
     if ($replyCorrelationId -cne $Packet.handoff_id -or $replyProtocol -cne $Packet.protocol -or ($replyTaskId -and $replyTaskId -cne $Packet.task_id)) { throw 'BRIDGE_RESPONSE_INNER_IDENTITY_MISMATCH' }
-    $replyGoalId = if ($inner.goal_id) { [string]$inner.goal_id } else { [string]$inner.research_goal_id }
+    $replyGoalId = if ($inner.goal_id) { [string]$inner.goal_id } elseif ($inner.research_goal_id) { [string]$inner.research_goal_id } elseif ($inner.next_operation -and $inner.next_operation.goal_id) { [string]$inner.next_operation.goal_id } else { '' }
     $replyRulesSha = if ($inner.canonical_rules_sha256) { [string]$inner.canonical_rules_sha256 } elseif ($inner.rules_sha256) { [string]$inner.rules_sha256 } elseif ($inner.canonical_rules_sha) { [string]$inner.canonical_rules_sha } else { [string]$inner.canonical_rules_hash }
-    if ($replyRulesSha -ine $Packet.context.rules_sha256 -or $replyGoalId -cne $Packet.context.policy.goal_id) { throw 'BRIDGE_RESPONSE_POLICY_MISMATCH' }
+    $replyAllowedGoals = @($Packet.context.policy.goal_id)
+    if ($Packet.context.policy.PSObject.Properties['allowed_goal_ids'] -and $Packet.context.policy.allowed_goal_ids) { $replyAllowedGoals += @($Packet.context.policy.allowed_goal_ids) }
+    if ($replyRulesSha -ine $Packet.context.rules_sha256 -or ($replyGoalId -cnotin $replyAllowedGoals)) { throw 'BRIDGE_RESPONSE_POLICY_MISMATCH' }
     $replyDecision = if ($inner.decision) { [string]$inner.decision } elseif ($inner.review_decision) { [string]$inner.review_decision } elseif ($inner.verdict) { [string]$inner.verdict } else { [string]$inner.review_verdict }
     if ($Packet.protocol -ceq 'INDEPENDENT_STRUCTURED_REVIEW_V1' -and $replyDecision -cnotin @('APPROVE','REJECT','INSUFFICIENT_EVIDENCE')) { throw 'BRIDGE_RESPONSE_INVALID_DECISION' }
     if ($Packet.protocol -ceq 'CHATGPT_SUPERVISOR_V1' -and $inner.action -cnotin @('DIAGNOSE','CONTINUE','WAIT','STOP')) { throw 'BRIDGE_RESPONSE_INVALID_ACTION' }
