@@ -1,0 +1,100 @@
+{
+  "reported_at": "2026-12-04T19:03:00+01:00",
+  "goal_id": "METHOD_C_POST_MEETING_DEC2_V1",
+  "task_id": "METHOD-C-POST-MEETING-DEC2-V1",
+  "dispatch_correlation_id": "HND-METHOD-C-POST-MEETING-DEC2-005",
+  "handoff_correlation_id": "HND-METHOD-C-POST-MEETING-DEC2-006",
+  "job_id": "1425369.mmaster02",
+  "job_name": "PK_C3_SENS_W15",
+  "terminal_state": {
+    "pbs_job_state": "F",
+    "exit_status": 1,
+    "failed_at": "2026-12-04T18:46:48+01:00",
+    "started_at": "2026-12-02T17:03:50+01:00",
+    "elapsed_walltime": "49:42:52",
+    "used_cput": "49:15:41",
+    "requested_walltime": "96:00:00",
+    "cpu_percent": 99,
+    "exec_host": "mnode001/1",
+    "queue": "longq",
+    "walltime_kill": false,
+    "scratch_path_related": false,
+    "run_dir": "/scratchtemp/pr21vyci/runs/post_meeting_dec2/case3_sensitivity_w15",
+    "run_dir_disk_usage": "554M",
+    "uel_sha256_verified_on_cluster": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "last_completed_cycle": {
+    "cycle": 27,
+    "state_json_path": "/scratchtemp/pr21vyci/runs/post_meeting_dec2/case3_sensitivity_w15/PK_METHOD_C_CASE3_CYCLE27_state.json",
+    "state_json_size_bytes": 8068068,
+    "state_json_sha256": "B6E943FC0B2014761B55B8AB2D38063F7A0548FCAFF3A5341DF3FA0A91B042A1",
+    "state_json_intact": true,
+    "completed_at": "2026-12-04T18:43:00+01:00",
+    "physical_elements": 30522,
+    "layered_elements": 91566,
+    "solver_wall_s": 122,
+    "terminal_u2_mm": 0.25851823,
+    "terminal_rf2_kn": 0.7952552,
+    "tip_x_mm": 63.5937,
+    "tip_y_mm": 52.3186,
+    "distance_to_right_edge_mm": 1.4063
+  },
+  "key_milestones_cycles_0_to_27": {
+    "cycle0_peak_rf2_kn": 4.3318216,
+    "baseline_1425070_peak_rf2_kn": 4.331822,
+    "hole_plateau_broken_after_cycle": 13,
+    "cycle13_wall_s": 54861,
+    "cycle14_to_27_wall_s_range": [122, 1402],
+    "second_ligament_peak_cycle": 24,
+    "second_ligament_peak_rf2_kn": 2.0774943,
+    "second_ligament_peak_u2_mm": 0.22647403,
+    "cycle25_terminal_rf2_kn": 1.245975,
+    "cycle26_terminal_rf2_kn": 1.042561,
+    "cycle27_terminal_rf2_kn": 0.7952552
+  },
+  "failure_cause": {
+    "failed_cycle": 28,
+    "timestamp": "2026-12-04T18:46:02+01:00",
+    "stage": "Abaqus Input File Processor (pre)",
+    "cycle28_physical_elements": 30751,
+    "cycle28_layered_elements": 92253,
+    "pre_wall_s": 4,
+    "distorted_elements_warning_count": 28,
+    "zero_small_negative_area_elements_count": 1,
+    "abaqus_error_set": "ErrElemAreaSmallNegZero",
+    "abaqus_fatal_errors": 1,
+    "verbatim_dat_error": "***ERROR: The area of 1 elements is zero, small, or negative. Check coordinates or node numbering, or modify the mesh seed. The elements have been identified in element set ErrElemAreaSmallNegZero.",
+    "downstream_odb_error": "RuntimeError: No frames found in ODB: /scratchtemp/pr21vyci/runs/post_meeting_dec2/case3_sensitivity_w15/PK_METHOD_C_CASE3_CYCLE28.odb (case3_single_job_orchestrator.py:979)",
+    "downstream_orchestrator_exception": "KeyError: 30549 in transfer_nodal_fields (case3_single_job_orchestrator.py:510) when Cycle 29 attempted nodal transfer against Cycle 28 mesh topology using Cycle 27 donor state"
+  },
+  "resume_option": {
+    "feasible": true,
+    "donor_state_intact": true,
+    "donor_cycle": 27,
+    "donor_state_sha256": "B6E943FC0B2014761B55B8AB2D38063F7A0548FCAFF3A5341DF3FA0A91B042A1",
+    "estimated_remaining_walltime_hours": "1-2",
+    "proposed_fix": "Fix mesh-quality / zero-area element handling in Cycle 28+ remeshing (plus abort/guard instead of falling through on failed pre/ODB) and resume from intact Cycle 27 state on /scratch/pr21vyci to finish Cycles 28-60 (~1.41 mm remaining to right edge). NO resubmission or resume executed pending Muse verdict."
+  },
+  "cluster_and_accounting_state": {
+    "running_jobs_untouched": [
+      {
+        "job_id": "1425704.mmaster02",
+        "case": "Case 2 RIKS normal (METHOD_C_NORMAL_BASELINE_RESOLUTION_V1)",
+        "state": "R",
+        "elapsed": "04:12",
+        "note": "Already reached severance (u2=0.007689 mm, RF2=0.003326 kN); left untouched."
+      },
+      {
+        "job_id": "1425705.mmaster02",
+        "case": "Case 5 RIKS normal (METHOD_C_NORMAL_BASELINE_RESOLUTION_V1)",
+        "state": "R",
+        "elapsed": "04:12",
+        "note": "Step 2 RIKS Inc 234 (u2=0.006911 mm, RF2=0.2216 kN); left untouched."
+      }
+    ],
+    "pbs_1424916_touched": false,
+    "job_1425369_resubmitted_or_resumed": false,
+    "cumulative_pbs_submissions": 111,
+    "cumulative_pbs_breakdown": "109 prior + 1425704 (Case 2 RIKS normal) + 1425705 (Case 5 RIKS normal)"
+  }
+}
