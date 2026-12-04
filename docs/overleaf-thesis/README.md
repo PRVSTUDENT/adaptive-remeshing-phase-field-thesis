@@ -29,7 +29,7 @@ The active research goal and its scientific gates are separate from routine writ
 | [`appendix.tex`](appendix.tex) | User manual, supporting material and disclosure as applicable. |
 | [`literature.bib`](literature.bib) | Verified sources cited in the thesis. |
 
-Use the descriptive method names in thesis prose. Call the procedure incremental rather than naming it by an arbitrary number of steps. Include the supervisor's requested state variables and explain modularity only as supported by the implementation. The Case 3 sensitivity result and other unfinished analyses must be checked against their latest evidence before inclusion.
+Use the descriptive method names in thesis prose. Call the procedure incremental rather than naming it by an arbitrary number of steps. Synthesize the task sheet in Section 1.2; place the energy split within Section 2.1; and present the one-shot benchmark as a reproduction baseline before the student's incremental contribution. Include all actually transferred state variables and explain modularity only as supported by the implementation. Use one representative benchmark for the detailed cost comparison. Define and investigate the Case 3 peak comparison and reference abort, including differences in the curves. The refinement-region sensitivity result and other unfinished analyses must be checked against their latest evidence before inclusion. Fundamental drawbacks of phase-field fracture theory are outside this thesis's scope.
 
 ## Template and Overleaf
 

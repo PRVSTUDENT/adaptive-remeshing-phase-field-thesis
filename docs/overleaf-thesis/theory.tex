@@ -8,13 +8,13 @@
 % reference model applies a full load to a coarse mesh in one shot,
 % unlike the incremental approach of this thesis.
 
-\section{Phase-field fracture}
+\section{Phase-field fracture mechanics}
 \label{sec:PhaseField}
 % TODO: Griffith fracture, the diffuse crack, the damage variable d,
 % the length scale l0, the chosen mesh-resolution criterion and its
 % justification, and the governing equations.
 %
-% SUBSECTION 2.1.x — Constitutive energy split (Miehe spectral vs
+% Constitutive energy split (Miehe spectral vs
 % volumetric-deviatoric). Put it HERE, inside 2.1. Explain that the
 % thesis uses the frozen UEL's volumetric-deviatoric split (only in
 % the driving-energy formula) and that the mechanical element degrades
@@ -22,11 +22,18 @@
 % Investigate the observed Case 3 peak difference separately; do not
 % assert its cause without a controlled, comparable analysis.
 
-\section{The Pandey and Kumar reference model}
+\subsection{Constitutive energy split formulation}
+\label{sec:EnergySplit}
+% TODO: introduce the split as part of the governing formulation,
+% citing original sources and distinguishing it from the frozen UEL.
+
+\section{Reference model and MISESERI adaptivity}
 \label{sec:PandeyKumar}
 % TODO: the reference model (idea and settings only — NO code was
 % provided to the student by Pandey and Kumar). Identify the source
 % and separate the paper's contributions from this implementation.
+% Verify the paper's coarse-mesh full-load pre-analysis and explain
+% how that one-shot procedure differs from incremental loading.
 % Include MISESERI (the native Abaqus error indicator) and the 5%
 % error target adopted in the paper.
 

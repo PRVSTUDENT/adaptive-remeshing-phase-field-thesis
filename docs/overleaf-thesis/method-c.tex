@@ -12,12 +12,12 @@
 % transferred displacement u, damage d and history H, identifying
 % storage locations and any other required variables per case.
 
-\section{Overview}
+\section{Motivation and necessity}
 \label{sec:MethodC-Overview}
 % TODO: the idea in one page — solve, extract damage, decide,
 % remesh, transfer, re-equilibrate at fixed load, advance load.
 
-\section{The incremental procedure}
+\section{Incremental adaptive remeshing procedure}
 \label{sec:MethodC-Procedure}
 % TODO: describe the procedure in prose, including the actual trigger,
 % mesh geometry, sizing, and final-stage policy for each reported run.
@@ -32,23 +32,20 @@
 
 \section{Mode-I benchmarks}
 \label{sec:MethodC-Benchmarks}
-% TODO: Cases 1, 2, 3, 5. Give the verified numbers (see
-% THESIS_WRITING_BRIEF.md for the verified values). Cases 1 and 2
-% complete to severance with the final-stage refinement (terminal
-% RF2 0.000733 kN and 0.000956 kN). Case 3 reaches severance
-% (u2 = 0.272 mm) where the fixed-mesh references lock. State the
-% honest caveats: Cases 2 and 5 used one canonical mesh from Cycle 1
-% (no re-generation after that); the framework proves the
-% transfer/advance machinery, not per-cycle re-remeshing.
+% TODO: Cases 1, 2, 3, 5. Check the latest reviewed records for each
+% selected run, endpoint, transfer gate and comparison. Distinguish
+% reused meshes from newly generated meshes and disclose incomplete or
+% failed reference runs and transfer checks.
 
-\section{Computational cost}
+\section{Additional demonstrations}
+\label{sec:MethodC-Additional}
+% Optional: include only if the agreed thesis scope and verified evidence
+% justify it; no new numerical studies are authorized by this heading.
+
+\section{Computational cost and conclusions}
 \label{sec:MethodC-Cost}
 % TODO: ONE representative benchmark with the full savings table
 % (DOF, increments, iterations, memory, wall-clock). Use Case 1
 % (both the adaptive and the fully refined runs completed there).
-% Verified values are in THESIS_WRITING_BRIEF.md. State the basis
-% for every ratio. Explain why the fully refined Case 3 reference
-% aborts after peak load using the recorded diagnostics; distinguish
-% observation from hypotheses and explain the comparison's limits.
-% The wider-band sensitivity comparison is pending at the last
-% checkpoint: report its outcome only after terminal evidence review.
+% Check the latest source records. State the basis and endpoint for
+% every ratio and account for remeshing and rollback where applicable.
