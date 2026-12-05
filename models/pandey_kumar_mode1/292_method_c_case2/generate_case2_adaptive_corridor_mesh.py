@@ -65,8 +65,9 @@ def compute_corridor_spec(tip_x=0.5000, tip_y=0.5000,
     - Earlier stages: Retains Primary Corridor (notch to hole: x in [0.45, 0.62], y in [0.46, 0.62])
       and dynamically extends Secondary Corridor (distal: x in [0.72, x_max], y in [0.58, 0.72]).
     - Final stage (tip_x >= 0.90 * PLATE_W or explicit final_stage_full_area=True): retains Primary
-      and Secondary wake corridors up to rem_x_min and refines the ENTIRE remaining domain
-      [rem_x_min, PLATE_W] x [0, PLATE_H] at h_ref.
+      and Secondary wake corridors up to rem_x_min and refines the remaining rectangular band
+      [rem_x_min, PLATE_W] x [p2_ymin, p2_ymax] at h_ref (same y-extent [0.5800, 0.7200] as the
+      preceding secondary corridor, NOT full height [0, PLATE_H]).
     """
     tip_x = float(tip_x)
     tip_y = float(tip_y)
@@ -91,7 +92,7 @@ def compute_corridor_spec(tip_x=0.5000, tip_y=0.5000,
         else:
             rem_x_min = max(0.7800, min(0.9000 * PLATE_W, tip_x - 0.0200))
         p2_xmax = rem_x_min
-        band_type = "CASE2_FINAL_STAGE_FULL_REMAINING_AREA"
+        band_type = "CASE2_FINAL_STAGE_RECTANGULAR_BAND"
     else:
         rem_x_min = None
         if tip_x <= 0.6000:
@@ -166,10 +167,12 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000,
     rem_x_min = spec["final_stage_x_min"]
 
     if is_final:
-        print("Generating Case 2 FINAL-STAGE FULL REMAINING-AREA physical mesh at tip (%.4f, %.4f)..." % (tip_x, tip_y))
-        print("  Primary band:       x in [%.4f, %.4f], y in [%.4f, %.4f]" % (p1["x_min"], p1["x_max"], p1["y_min"], p1["y_max"]))
-        print("  Secondary band:     x in [%.4f, %.4f], y in [%.4f, %.4f]" % (p2["x_min"], p2["x_max"], p2["y_min"], p2["y_max"]))
-        print("  Full remaining area: x in [%.4f, %.4f], y in [0.0000, %.4f] at h_ref=%.4f mm" % (rem_x_min, PLATE_W, PLATE_H, H_REF))
+        print("Generating Case 2 FINAL-STAGE RECTANGULAR-BAND physical mesh at tip (%.4f, %.4f)..." % (tip_x, tip_y))
+        print("  Primary band:          x in [%.4f, %.4f], y in [%.4f, %.4f]" % (p1["x_min"], p1["x_max"], p1["y_min"], p1["y_max"]))
+        print("  Secondary band:        x in [%.4f, %.4f], y in [%.4f, %.4f]" % (p2["x_min"], p2["x_max"], p2["y_min"], p2["y_max"]))
+        print("  Final rectangular band: x in [%.4f, %.4f], y in [%.4f, %.4f] at h_ref=%.4f mm (not full height)" % (
+            rem_x_min, PLATE_W, p2["y_min"], p2["y_max"], H_REF
+        ))
     else:
         print("Generating Case 2 Dual-Corridor physical mesh at tip (%.4f, %.4f)..." % (tip_x, tip_y))
         print("  Primary band:   x in [%.4f, %.4f], y in [%.4f, %.4f]" % (p1["x_min"], p1["x_max"], p1["y_min"], p1["y_max"]))
@@ -202,15 +205,11 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000,
         sp.Line(point1=poly1[i], point2=poly1[(i + 1) % len(poly1)])
 
     if is_final:
-        # Secondary corridor edges terminating at x = rem_x_min (avoid duplicate vertical line)
-        sp.Line(point1=(p2["x_min"], p2["y_min"]), point2=(rem_x_min, p2["y_min"]))
-        sp.Line(point1=(p2["x_min"], p2["y_max"]), point2=(rem_x_min, p2["y_max"]))
+        # Secondary rectangular band extended to right edge PLATE_W along [p2_ymin, p2_ymax] ONLY (not full height)
+        sp.Line(point1=(p2["x_min"], p2["y_min"]), point2=(PLATE_W, p2["y_min"]))
+        sp.Line(point1=(p2["x_min"], p2["y_max"]), point2=(PLATE_W, p2["y_max"]))
         sp.Line(point1=(p2["x_min"], p2["y_min"]), point2=(p2["x_min"], p2["y_max"]))
-        # Full-height vertical divider at rem_x_min
-        sp.Line(point1=(rem_x_min, 0.0), point2=(rem_x_min, PLATE_H))
-        # Horizontal continuations across remaining domain so all 3 remaining sub-faces are pure 4-sided rectangles
-        sp.Line(point1=(rem_x_min, p2["y_min"]), point2=(PLATE_W, p2["y_min"]))
-        sp.Line(point1=(rem_x_min, p2["y_max"]), point2=(PLATE_W, p2["y_max"]))
+        sp.Line(point1=(rem_x_min, p2["y_min"]), point2=(rem_x_min, p2["y_max"]))
     else:
         # Secondary corridor rectangle
         poly2 = p2["polygon"]
@@ -247,7 +246,7 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000,
         pt = f.pointOn[0]
         in_p1 = (p1["x_min"] - 1e-4 <= pt[0] <= p1["x_max"] + 1e-4) and (p1["y_min"] - 1e-4 <= pt[1] <= p1["y_max"] + 1e-4)
         in_p2 = (p2["x_min"] - 1e-4 <= pt[0] <= p2["x_max"] + 1e-4) and (p2["y_min"] - 1e-4 <= pt[1] <= p2["y_max"] + 1e-4)
-        in_full_rem = is_final and (pt[0] >= rem_x_min - 1e-4)
+        in_full_rem = is_final and (rem_x_min - 1e-4 <= pt[0] <= PLATE_W + 1e-4) and (p2["y_min"] - 1e-4 <= pt[1] <= p2["y_max"] + 1e-4)
         if in_p1 or in_p2 or in_full_rem:
             ref_faces.append(f)
         if in_full_rem:

@@ -68,7 +68,8 @@ def compute_narrow_band_spec(tip_x=0.5000, tip_y=0.5000,
     Wake-preserving progressive advance:
     - Earlier stages: retains wake corridor behind advancing tip, dynamically refining narrow band ahead.
     - Final stage (tip_x >= 0.90 * plate_w or explicit final_stage_full_area=True): retains wake narrow band
-      up to rem_x_min and refines the ENTIRE remaining domain [rem_x_min, plate_w] x [0, plate_h] at h_ref.
+      up to rem_x_min and refines the remaining rectangular band [rem_x_min, plate_w] x [y_min, y_max]
+      at h_ref (same y-extent as the preceding narrow band, NOT full height [0, plate_h]).
     """
     tip_x = float(tip_x)
     tip_y = float(tip_y)
@@ -85,11 +86,9 @@ def compute_narrow_band_spec(tip_x=0.5000, tip_y=0.5000,
         else:
             rem_x_min = max(notch_x + 0.0500, min(0.9000 * plate_w, tip_x - 0.0200))
         x_max = plate_w
-        wake_length = max(0.0, rem_x_min - x_min)
-        rem_length = max(0.0, plate_w - rem_x_min)
         band_length = x_max - x_min
-        band_area = wake_length * (2.0 * half_width_mm) + rem_length * PLATE_H
-        band_type = "FINAL_STAGE_FULL_REMAINING_AREA"
+        band_area = band_length * (2.0 * half_width_mm)
+        band_type = "FINAL_STAGE_RECTANGULAR_BAND"
     else:
         rem_x_min = None
         # Dynamic advance: advance corridor ahead of tip with ahead margin
@@ -235,12 +234,12 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000,
     rem_x_min = spec["final_stage_x_min"]
 
     if is_final:
-        print("Generating Case 1 FINAL-STAGE FULL REMAINING-AREA physical mesh...")
-        print("  Wake narrow band: x in [%.4f, %.4f] mm, y in [%.4f, %.4f] mm" % (
+        print("Generating Case 1 FINAL-STAGE RECTANGULAR-BAND physical mesh...")
+        print("  Wake narrow band:      x in [%.4f, %.4f] mm, y in [%.4f, %.4f] mm" % (
             spec["x_min"], rem_x_min, spec["y_min"], spec["y_max"]
         ))
-        print("  Full remaining area: x in [%.4f, %.4f] mm, y in [0.0000, %.4f] mm at h_ref=%.4f mm" % (
-            rem_x_min, PLATE_W, PLATE_H, H_REF
+        print("  Final rectangular band: x in [%.4f, %.4f] mm, y in [%.4f, %.4f] mm at h_ref=%.4f mm (not full height)" % (
+            rem_x_min, PLATE_W, spec["y_min"], spec["y_max"], H_REF
         ))
     else:
         print("Generating Case 1 Narrow Damage-Following Band physical mesh...")
@@ -279,15 +278,11 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000,
     y_max = spec["y_max"]
 
     if is_final:
-        # Wake corridor up to rem_x_min
-        sp.Line(point1=(x_min, y_min), point2=(rem_x_min, y_min))
-        sp.Line(point1=(x_min, y_max), point2=(rem_x_min, y_max))
+        # Rectangular band extending through remaining width [rem_x_min, PLATE_W] at narrow-band y-extent [y_min, y_max]
+        sp.Line(point1=(x_min, y_min), point2=(PLATE_W, y_min))
+        sp.Line(point1=(x_min, y_max), point2=(PLATE_W, y_max))
         sp.Line(point1=(x_min, y_min), point2=(x_min, y_max))
-        # Full-height vertical divider at rem_x_min
-        sp.Line(point1=(rem_x_min, 0.0), point2=(rem_x_min, PLATE_H))
-        # Horizontal continuations across remaining domain so all 3 remaining sub-faces are pure 4-sided rectangles
-        sp.Line(point1=(rem_x_min, y_min), point2=(PLATE_W, y_min))
-        sp.Line(point1=(rem_x_min, y_max), point2=(PLATE_W, y_max))
+        sp.Line(point1=(rem_x_min, y_min), point2=(rem_x_min, y_max))
     else:
         # Refinement corridor box: [x_min, x_max] x [y_min, y_max]
         poly = spec["polygon_vertices"]
@@ -323,8 +318,12 @@ def generate_abaqus_cae_mesh(out_phys_inp, tip_x=0.5000, tip_y=0.5000,
 
     for f in p.faces:
         pt = f.pointOn[0]
-        in_wake = (x_min - 1e-4 <= pt[0] <= x_max + 1e-4) and (y_min - 1e-4 <= pt[1] <= y_max + 1e-4)
-        in_full_rem = is_final and (pt[0] >= rem_x_min - 1e-4)
+        if is_final:
+            in_wake = (x_min - 1e-4 <= pt[0] <= rem_x_min + 1e-4) and (y_min - 1e-4 <= pt[1] <= y_max + 1e-4)
+            in_full_rem = (rem_x_min - 1e-4 <= pt[0] <= PLATE_W + 1e-4) and (y_min - 1e-4 <= pt[1] <= y_max + 1e-4)
+        else:
+            in_wake = (x_min - 1e-4 <= pt[0] <= x_max + 1e-4) and (y_min - 1e-4 <= pt[1] <= y_max + 1e-4)
+            in_full_rem = False
         if in_wake or in_full_rem:
             ref_faces.append(f)
         if in_full_rem:

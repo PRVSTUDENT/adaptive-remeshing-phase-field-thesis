@@ -770,7 +770,7 @@ class MethodCCase1Orchestrator(object):
             ]
             if final_stage_x_min is not None:
                 cmd.append("%.4f" % float(final_stage_x_min))
-            mode_label = "FINAL-STAGE FULL REMAINING AREA (rem_x_min=%s)" % str(final_stage_x_min) if final_stage_full_area else "NARROW BAND"
+            mode_label = "FINAL-STAGE RECTANGULAR BAND (rem_x_min=%s, y in [0.4750, 0.5250])" % str(final_stage_x_min) if final_stage_full_area else "NARROW BAND"
             print("[Mesh Generation Cycle %d] Invoking Abaqus CAE subprocess (%s) for Case 1 mesh at tip (%.4f, %.4f) mm..." %
                   (cycle_idx, mode_label, tip_x, tip_y))
             ret, _ = self.run_command(cmd, check=False)
@@ -1108,8 +1108,8 @@ class MethodCCase1Orchestrator(object):
                     "donor_tip_x_mm": round(float(self.current_tip_x), 6),
                     "final_stage_x_min_mm": round(float(self.final_stage_x_min), 6)
                 }
-                print("[Final-Stage Trigger Cycle %d] Forward trigger activated: donor tip_x = %.4f mm >= %.4f mm -> refining entire remaining area x >= %.4f mm" % (
-                    cycle_idx, self.current_tip_x, FINAL_STAGE_X_FRAC * PLATE_WIDTH_MM, self.final_stage_x_min
+                print("[Final-Stage Trigger Cycle %d] Forward trigger activated: donor tip_x = %.4f mm >= %.4f mm -> refining rectangular band [%.4f, %.4f] x [0.4750, 0.5250]" % (
+                    cycle_idx, self.current_tip_x, FINAL_STAGE_X_FRAC * PLATE_WIDTH_MM, self.final_stage_x_min, PLATE_WIDTH_MM
                 ))
 
             # Current narrow-band right limit (used for causal unstable-jump guard when not yet in final stage)
@@ -1189,13 +1189,16 @@ class MethodCCase1Orchestrator(object):
                     "narrow_band_attempt_tip_x_mm": round(float(cand_tip_x), 6),
                     "narrow_band_attempt_terminal_rf2_kn": round(float(terminal_rf2), 6),
                     "narrow_band_attempt_elapsed_s": round(float(elapsed), 1),
-                    "final_stage_x_min_mm": round(float(rem_x_min), 6)
+                    "final_stage_x_min_mm": round(float(rem_x_min), 6),
+                    "final_stage_y_min_mm": 0.475,
+                    "final_stage_y_max_mm": 0.525,
+                    "final_stage_band_mode": "RECTANGULAR_BAND"
                 }
                 print("=================================================================")
                 print("[Final-Stage Guard Cycle %d] Unstable final propagation escaped narrow band (tip_x=%.4f mm, band_x_max=%.4f mm, RF2=%.4f kN)." % (
                     cycle_idx, cand_tip_x, narrow_band_x_max, terminal_rf2
                 ))
-                print("[Final-Stage Guard Cycle %d] Activating FULL REMAINING-AREA REFINEMENT (x in [%.4f, %.4f], y in [0, 1]) and re-solving Cycle %d from Cycle %d donor!" % (
+                print("[Final-Stage Guard Cycle %d] Activating RECTANGULAR-BAND REFINEMENT (x in [%.4f, %.4f], y in [0.4750, 0.5250]) and re-solving Cycle %d from Cycle %d donor!" % (
                     cycle_idx, rem_x_min, PLATE_WIDTH_MM, cycle_idx, cycle_idx - 1
                 ))
                 print("=================================================================")
