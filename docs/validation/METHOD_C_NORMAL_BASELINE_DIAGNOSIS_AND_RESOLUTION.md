@@ -75,3 +75,10 @@ Per the coordination loop (`AGY coordinates with Muse via the bridge whenever it
    - Both `1425097` and `1425228` already drove `*STATIC` all the way down to `dt_min = 1.0E-8` (`du2 ~ 4.4e-11 mm`) and still diverged on brittle snap-through.
    - **Option B (Recommended — `*STATIC, RIKS`):** Switch Step 2 to `*STATIC, RIKS` (`0.001, 1.0, 1.0E-14, 0.002, 1.0`, `INC=20000`, `*CONTROLS, PARAMETERS=TIME INCREMENTATION` with `IA=15`), matching Method C's exact Step-2 arc-length solver while keeping the exact same fixed meshes, UEL, and Step-1 elastic ramp. Arc-length control can traverse vertical brittle drops and snap-backs (`du2 < 0`) cleanly to severance.
    - **Option A (Strengthened `*STATIC`):** Keep monotonic `*STATIC`, halve `dt_init`/`dt_max` (`0.002 -> 0.001`), lower `dt_min` (`1.0E-8 -> 1.0E-14`), raise `INC=40000`, and add `*CONTROLS, PARAMETERS=TIME INCREMENTATION` (`IA=15, I_0=8, I_R=12`). Note: if the equilibrium path exhibits true snap-back (`du2 < 0`), monotonic `*STATIC` may still stall at the same snap-through point.
+
+---
+
+## 5. Execution Status Update (`2026-12-05 06:13 CET`, Option B Approved under `HND-METHOD-C-NORMAL-BASELINE-RESOLUTION-002`)
+
+- **Case 5 `*STATIC, RIKS` (`Job 1425705.mmaster02`, `155,054` elements, UEL `D9C47D11...`):** **COMPLETED (`Exit_status = 0`)** in `07:57:26` PBS walltime (`28,601.0 s` solver wall, `430` converged increments, `LPF = 1.010`), traversing 25 snap-back reversals to full severance (**`peak_rf2 = 0.743665 kN`**, **`terminal_rf2 = 0.000838 kN`**, `0.1127%` of peak, **`u2 = 0.010156 mm`**). See `docs/validation/METHOD_C_NORMAL_BASELINE_CASE5_RIKS_VALIDATION.md` and `results/validation/normal_baseline_resolution/case5_normal_riks_validation.json`.
+- **Case 2 `*STATIC, RIKS` (`Job 1425704.mmaster02`, `33,085` elements, UEL `CE8D5EDC...`):** **STILL RUNNING (`R`)** on `mnode014/1` (`15:29:52` elapsed), untouched. Full Task 6 normal-baseline comparison (Cases 1, 2, 5) awaits completion of Job `1425704`.
