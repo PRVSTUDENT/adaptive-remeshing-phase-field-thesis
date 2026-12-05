@@ -46,3 +46,16 @@
 - JSON schema/parse validation passed for `results/validation/f1859_rereview_exit_and_case3_audit.json` and `results/validation/f1859_four_benchmark_reference_comparison_summary.json`.
 - `py -3 -m pytest tests/test_f1859_suite.py -v` (pre-edit baseline): `6 passed, 1 failed` (`test_active_task_accounting` expectedly fails because `ACTIVE_TASK.json` tracks subsequent tasks); note `test_report_exists_and_non_empty` previously required the stale string `"QUEUED / RUNNING"` which has been truthfully replaced in the rewritten report (historical unit test not modified).
 - Archived completed predecessor `bridge_response.ready` (`HND-METHOD-C-NORMAL-BASELINE-RESOLUTION-004`) to `C:\Users\pruth\OpenClawPAD\ChatGPTBridge\archive\response_20261205_063323_HND-METHOD-C-NORMAL-BASELINE-RESOLUTION-004.json`.
+
+---
+
+## 4. Independent Review Closeout (`HND-METHOD-A-F1859-REREVIEW-002`)
+
+- **Decision**: **`APPROVE`** (`master_goal_status = COMPLETE` for `METHOD_A_F1859_REREVIEW_V1`)
+- **Verified Commit**: `93ad1e079f4bd6afe20cf4dc094e430ac2cfd4d7` (`main`)
+- **Review Notes (`GAP-F1859-002-01`..`04`)**:
+  - `GAP-F1859-002-01` (NOTE): Raw `.log`/`.sta`/`.msg` files for the 8 F1859 jobs are `MISSING` from git; thesis should cite `HPC_JOB_LEDGER.csv` and the SHA-verified CSVs as the exit-status source.
+  - `GAP-F1859-002-02` (NOTE): Operation label note (`method_c_f1859_rereview_audit` vs dispatch `independent_review`).
+  - `GAP-F1859-002-03` (NOTE): `1425065` terminal `u2`/`RF2` is `REPORTED_ONLY` (not in `cost_analysis_extended` JSON).
+  - `GAP-F1859-002-04` (NOTE): `REF_C2` (`22` rows) and `REF_C5` (`294` rows) CSVs are incomplete mid-run snapshots; thesis must not cite them as final-run values.
+- **Session Released**: `project_coordination/ACTIVE_SESSION.json` set to `active: false` (`1425704.mmaster02` and `1424916.mmaster02` untouched; cumulative PBS = `112`).
