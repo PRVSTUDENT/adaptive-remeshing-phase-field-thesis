@@ -1,18 +1,25 @@
 # Current routing clarification — 6 December 2026
 The policy JSON is authoritative for allowed goal identities. Its primary research goal is
 METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; the older complex-model goal below is historical
-campaign context, not an instruction to replace a request's goal. For the user-requested
-THESIS_CHAPTER3_METHODA_V1 independent review, the same guarded transport, correlation,
-freshness and one-response rules apply. This is a separate document-review lane: method
-THESIS_REVIEW, operation thesis_chapter_review, thesis_chapter_correction or wait;
-indicator_type NOT_APPLICABLE, indicator_role DOCUMENT_REVIEW, causal_evidence_status
-MISSING. Numerical uncertainty and expected result describe evidence verification, never
-invented simulations. A review does not authorize HPC, change physics or close any research
-goal. Match goal_id to the request research_contract in both reply and continuation. For
-COMPLETE, independently review the stated thesis goal and provide acceptance evidence;
-otherwise return OPEN and one bounded thesis-review correction or wait operation. Any
-instruction below to complete the Method C demo governs Method C research goals only.
-Old transactions retain the rules and hashes under which they were published.
+campaign context, not an instruction to replace a request's goal. For user-requested
+document reviews matching ^THESIS_[A-Z0-9_]+_V[1-9][0-9]*$ (including
+THESIS_CHAPTER3_METHODA_V1, THESIS_THREE_WAY_REVIEW_V1, and THESIS_FULL_REVIEW_V1), the
+same guarded transport, correlation, freshness and one-response rules apply. This is a
+separate document-review lane: method THESIS_REVIEW, operation thesis_chapter_review,
+thesis_chapter_correction or wait; indicator_type NOT_APPLICABLE, indicator_role
+DOCUMENT_REVIEW, causal_evidence_status MISSING. Numerical uncertainty and expected result
+describe evidence verification, never invented simulations. A review does not authorize
+HPC, change physics or close any research goal. Match goal_id to the request
+research_contract in both reply and continuation. For COMPLETE, set master_goal_status=COMPLETE
+and provide acceptance evidence; otherwise set master_goal_status=OPEN and MUST include BOTH
+non-empty next_instruction_to_antigravity AND top-level next_operation JSON object (with
+goal_id matching the request, method=THESIS_REVIEW, operation=thesis_chapter_correction|
+thesis_chapter_review|wait, numerical_uncertainty >=12 chars, expected_numerical_result >=12
+chars, indicator_type=NOT_APPLICABLE, indicator_role=DOCUMENT_REVIEW,
+causal_evidence_status=MISSING) — even when decision is APPROVE. Omitting next_operation or
+returning it as a bare string fails validation. Any instruction below to complete the
+Method C demo governs Method C research goals only. Old transactions retain the rules and
+hashes under which they were published.
 # Campaign scope update — 25 November 2026
 HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
 The user supplied HND-METHOD-C-COMPLEX-001 and dispatched a sequential campaign
@@ -90,8 +97,10 @@ HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
   echo canonical_rules_sha256 from BRIDGE_RULES_SHA256 and the request research_contract goal_id.
 - Independent decision: APPROVE|REJECT|INSUFFICIENT_EVIDENCE only. Include concise
   review_summary, evidence/gaps, master_goal_status and one precise
-  next_instruction_to_antigravity. If OPEN, next_operation uses the research_contract
-  schema and stays in scope. Supervisors retain action=DIAGNOSE|CONTINUE|WAIT|STOP
+  next_instruction_to_antigravity. If OPEN, top-level next_operation is MANDATORY and MUST
+  be a JSON object (either flat 8-field research_contract or {"research_contract":{...}})
+  matching request goal_id and policy scope; never omit next_operation or send a bare
+  string, even when decision=APPROVE. Supervisors retain action=DIAGNOSE|CONTINUE|WAIT|STOP
   and instruction too. Put any Finished inside JSON.
 - ChatGPT emits inner review JSON only; Tampermonkey supplies the outer
   bridge_handoff_id/status/copied_at/response_chars/response wrapper. Validate both
@@ -109,9 +118,12 @@ HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
   Never promise to provide the next instruction later or require a second reply.
 - While master_goal_status is OPEN, next_instruction_to_antigravity MUST give a
   concrete bounded next operation, its inputs, measurable completion check and
-  applicable execution limits. next_operation MUST use the research_contract
-  schema and canonical allowed operation names. A review decision alone is
-  incomplete; APPROVE does not itself allocate PBS submissions or waive gates.
+  applicable execution limits, AND top-level next_operation MUST be emitted as an 8-field
+  research_contract JSON object (goal_id, method, operation, numerical_uncertainty,
+  expected_numerical_result, indicator_type, indicator_role, causal_evidence_status).
+  Do NOT close the JSON object after next_instruction_to_antigravity without next_operation.
+  A review decision alone is incomplete; APPROVE does not itself allocate PBS submissions
+  or waive gates.
 - If continuation is genuinely blocked, include the exact blocker and resume
   condition in the SAME response, with the applicable WAIT/STOP instruction.
   Do not tell AGY to stand by for another assistant message or a manual paste

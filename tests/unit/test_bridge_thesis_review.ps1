@@ -51,6 +51,15 @@ Write-Output 'PASS validated OPEN reply'
 $i=Inner; $i.goal_id=$ctx.policy.goal_id; MustFail { Read-BridgeValidatedReply (Response $i) $packet $at } 'BRIDGE_RESPONSE_POLICY_MISMATCH'
 $i=Inner; $i.task_id=''; MustFail { Read-BridgeValidatedReply (Response $i) $packet $at } 'BRIDGE_RESPONSE_INNER_IDENTITY_MISMATCH'
 $i=Inner; $i.next_operation.goal_id=$ctx.policy.goal_id; MustFail { Read-BridgeValidatedReply (Response $i) $packet $at } 'BRIDGE_RESPONSE_NEXT_GOAL_MISMATCH'
+$i=Inner; $i.Remove('next_operation'); MustFail { Read-BridgeValidatedReply (Response $i) $packet $at } 'BRIDGE_RESPONSE_NEXT_OPERATION_REQUIRED'
+$i=Inner; $i.next_operation='thesis_chapter_correction'; MustFail { Read-BridgeValidatedReply (Response $i) $packet $at } 'BRIDGE_RESPONSE_NEXT_OPERATION_SCHEMA_INVALID'
+$i=Inner; $i.next_operation=@{method='THESIS_REVIEW'}; MustFail { Read-BridgeValidatedReply (Response $i) $packet $at } 'BRIDGE_RESPONSE_NEXT_OPERATION_SCHEMA_INVALID'
+$i=Inner; $i.next_operation=[ordered]@{research_contract=(Contract)}; $nestedReply=Read-BridgeValidatedReply (Response $i) $packet $at
+if ((($nestedReply|ConvertFrom-Json).next_operation.research_contract.goal_id) -cne $goal) { throw 'Nested next_operation.research_contract failed' }
+Write-Output 'PASS OPEN next_operation presence, schema, and nested research_contract checks'
+if ($ctx.policy.thesis_review_goal_ids -notcontains 'THESIS_THREE_WAY_REVIEW_V1' -or $ctx.policy.thesis_review_goal_ids -notcontains 'THESIS_FULL_REVIEW_V1') { throw 'Policy missing thesis review goal ids' }
+if (-not $ctx.rules.Contains('THESIS_FULL_REVIEW_V1') -or -not $ctx.rules.Contains('top-level next_operation')) { throw 'Rules missing full-thesis routing and mandatory OPEN next_operation guidance' }
+Write-Output 'PASS policy v20 and canonical rules include THESIS_THREE_WAY_REVIEW_V1 / THESIS_FULL_REVIEW_V1 and mandatory OPEN next_operation'
 $i=Inner; $i.master_goal_status='COMPLETE'; MustFail { Read-BridgeValidatedReply (Response $i) $packet $at } 'BRIDGE_THESIS_COMPLETION_REQUIRES_APPROVE'
 $i.decision='APPROVE'; MustFail { Read-BridgeValidatedReply (Response $i) $packet $at } 'BRIDGE_MASTER_COMPLETION_EVIDENCE_REQUIRED'
 $wrapper=[IO.File]::ReadAllText((Join-Path $repo '.agents/scripts/Invoke-ChatGPTBridge.ps1'))

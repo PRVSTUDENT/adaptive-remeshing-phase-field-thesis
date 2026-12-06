@@ -164,8 +164,10 @@ function Read-BridgeValidatedReply {
     if ($replyMasterStatus -cnotin @('OPEN','COMPLETE')) { throw 'BRIDGE_RESPONSE_MASTER_STATUS_REQUIRED' }
     if ($replyMasterStatus -ceq 'OPEN') {
         $nextContract = if ($inner.next_operation -and $inner.next_operation.research_contract) { $inner.next_operation.research_contract } elseif ($inner.next_operation) { $inner.next_operation } elseif ($inner.next_instruction_to_antigravity -and $inner.next_instruction_to_antigravity.research_contract) { $inner.next_instruction_to_antigravity.research_contract } else { $null }
+        if (-not $nextContract) { throw 'BRIDGE_RESPONSE_NEXT_OPERATION_REQUIRED: OPEN response omitted mandatory next_operation research_contract.' }
+        if ($nextContract -is [string] -or -not $nextContract.PSObject.Properties['goal_id']) { throw 'BRIDGE_RESPONSE_NEXT_OPERATION_SCHEMA_INVALID: OPEN next_operation must be a structured research_contract object with goal_id.' }
         if ($Packet.goal_id -and $nextContract.goal_id -cne $Packet.goal_id) { throw 'BRIDGE_RESPONSE_NEXT_GOAL_MISMATCH' }
-        $contractIdentity = if ($nextContract) { "$($nextContract.task_id) $($nextContract.title)" } else { "" }
+        $contractIdentity = "$($nextContract.task_id) $($nextContract.title)"
         Assert-BridgeResearchContract -Contract $nextContract -Policy $Packet.context.policy -TaskIdentity $contractIdentity
         if ([string]::IsNullOrWhiteSpace([string]$inner.next_instruction_to_antigravity)) { throw 'BRIDGE_RESPONSE_NEXT_INSTRUCTION_REQUIRED' }
     } else {
