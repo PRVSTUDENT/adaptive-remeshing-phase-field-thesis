@@ -1,0 +1,193 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-TRI-GP-PROPOSAL-20261206-001",
+
+  "task_id": "METHOD-C-TRIANGLE-GP-PROPOSAL-20261206",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_triangle_gp_history_test_proposal",
+
+      "numerical_uncertainty": "Stage A-B are offline only (0 HPC, no shared-engine edits); downstream Step-1-Hold RF2, E_frac and crack-trajectory sensitivity of the candidate operator remains unmeasured until the gated Stage C single-remesh check, and the C48->C49 gate transition is milder than the worst-case C49->C50 divergence.",
+
+      "expected_numerical_result": "Execute Stage A synthetic unit tests (T1-T6) and Stage B offline mixed-mesh regression (phase1b C48->C52 and JOB3->JOB4 legacy-vs-candidate comparison, Package 171 R12 bitwise identity, Case 1/2/5 isolation), commit the results with pinned SHAs, and submit them for independent review before any Stage C solver work.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent review of the production/phase1b inventory and the Stage A-B-C proposal for replacing c3_orch.transfer_gp_history with fail-closed isoparametric_gp_transfer, at commit 344f5d4f57559b5089bb889e82bb1c4e1cdd2c30. Muse verified all 7 artifact SHAs, read the defect directly in the orchestrator source in both deployed copies, and checked every inventory number against the committed JSON. The defect is confirmed exactly as described: receiver quad GPs inside 1-GP donor triangles get H1/3 (range(1,4) with missing keys defaulting to 0.0, divided by 3), receiver tri GPs get an unweighted 4-GP quad mean or H1/3, and the tri branch has no fallback (returns 0.0). The operator-comparison audit confirms the actual seeded H matches c3_orch within %0.7e rounding (<= 5.00e-6 MPa quads, <= 4.92e-7 MPa tris, 0 above 1e-5 MPa) while diverging from the candidate by up to 67.0334 MPa (tris) and 62.1948 MPa (quads) in phase1b, and 0.1280 MPa in JOB3->JOB4 (already verified in the prior review). Scope separation is verified: Cases 1/2/5 orchestrators contain zero transfer_gp_history calls and use transfer_state_fields, and Package 171 R12 is pure-quad (12,996 -> 15,252 CPE4, CP03 checkpoint EAA122B9, Job 1419566) using the candidate operator. The inventory continuity tables (phase1b C48->C53 including the +61.17% C52->C53 anomaly, regen 1425933/1426087/1425937 including Case 5 C0->C1 -37.019% E_frac, final-cycle CSV endpoints, costs) all match the committed JSON. The proposal is sound: Stage A has exact pass criteria, Stage B is offline with a bitwise-identity check, Stage C is properly gated on review, frozen UELs are untouched, no HPC is used in A-B, and confounders are disclosed. Master goal stays OPEN; Stage C requires a further review after A-B.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 344f5d4f57559b5089bb889e82bb1c4e1cdd2c30 exists and all 7 artifact SHAs match",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 7 SHAs from commit-pinned raw downloads and all match the handoff exactly: proposal MD 7709693C..., inventory JSON 23D1E6E0..., isoparametric_gp_transfer.py 6B421EB1..., c3_orch.py (290) 9DDE7BB8..., c3_orch_cost.py 8B995373..., PACKAGE_MANIFEST.json 44D7E87C..., v2 audit JSON D14D3C9A... (re-verified, matching the prior review)."
+
+    },
+
+    {
+
+      "claim": "The transfer_gp_history defect exists in source exactly as described",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse read models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py (9DDE7BB8): def transfer_gp_history at L530; receiver quad GP inside donor tri at L694 uses gp_h = [donor_h_norm.get((best_eid, k), 0.0) for k in range(1, 4)] then h_val = sum(gp_h)/3, so a 1-GP donor tri contributes H1/3 (keys (eid,2) and (eid,3) are missing and default to 0.0); receiver tri GP at L733 uses gp_range = range(1, 5) if len(dconn) == 4 else range(1, 4) then h_val = sum(gp_h)/len(gp_h), an unweighted 4-GP mean inside donor quads (instead of bilinear Mk(xi,eta) + convex_clamp) and H1/3 inside donor tris; the tri branch has no fallback block, so best_eid None returns 0.0; the quad fallback (L658-681) still applies the bbox filter (xmin - 1e-5 <= gpx <= xmax + 1e-5). The cost-analysis copy (8B995373) is identical at L531/L695/L734. Muse independently verified the rerun copy SHA 0C9D07C1 and the scripts/remeshing copy SHA 9DDE7BB8 via raw download, matching the proposal."
+
+    },
+
+    {
+
+      "claim": "Operator-comparison audit: actual seeded H matches c3_orch and diverges from the candidate by up to 67.03 MPa (tris) / 62.19 MPa (quads)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the inventory JSON ic_vs_operators_audit over C48->C53: quad_ic_vs_orch_max 4.9317e-06, 5.0000e-06, 5.0000e-06, 5.0000e-06, 5.0000e-06 MPa (<= 5.00e-6); tri_ic_vs_orch_max 4.3118e-07, 4.5563e-07, 4.4059e-07, 4.9146e-07, 4.8439e-07 MPa (<= 4.92e-7); quad_ic_vs_orch_gt_1e5 and tri_ic_vs_orch_gt_1e5 are 0 on all five transitions; quad_ic_vs_iso_max up to 62.1948 MPa and tri_ic_vs_iso_max up to 67.0334 MPa (both at C49->C50); tri GPs above 1e-4 MPa per transition 26, 34, 91, 46, 32 (range 26-91); quad GPs above 1e-4 MPa 168, 294, 136, 256, 147 (range 136-294). All match the proposal and handoff. The quad-vs-orch maxima sit exactly at the %0.7e rounding band, consistent with the stated serialization precision."
+
+    },
+
+    {
+
+      "claim": "Scope separation: Cases 1/2/5 and Package 171 R12 are unaffected",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse downloaded the Case 1 orchestrator (SHA 5EE59E77, matching the inventory) and the Case 5 cost-analysis orchestrator (SHA C55FC4F6, matching the inventory): both contain 0 occurrences of transfer_gp_history and define transfer_state_fields (Case 1 L295, Case 5 L293) with compute_tri_gp_coords. The Case 2 orchestrator SHA 22141D56 is recorded in the inventory's repo_source_hashes. Muse verified build_package171_r12.py (SHA 30A6550E, matching the proposal): docstring and code load a C5 donor mesh of 12,996 CPE4 quads and a C6 receiver mesh of 15,252 CPE4 quads from Checkpoint 03, Job 1419566. Muse downloaded converged_checkpoint_03.json at this commit and recomputed SHA EAA122B9, matching the proposal exactly. The Package 171 manifest (44D7E87C) records initial_conditions_solution.inc SHA 22B331F3... (matching the proposal's Stage B bitwise-identity target) and f42_mixed_uel.for SHA CE8D5EDC... (frozen UEL)."
+
+    },
+
+    {
+
+      "claim": "Candidate reference operator nuance (silent 0.0 on missing tri keys) is real and included in the plan",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse read scripts/state_transfer/isoparametric_gp_transfer.py L619-624: for receiver tris, tri_key = (best_eid, 1) if present else (best_eid, 0), then h_lim = float(donor_history_dict.get(tri_key, 0.0)) silently returns 0.0 when both keys are missing, and h_lim = 0.0 when best_eid is None. The quad branch uses direct indexing donor_history_dict[(best_eid, g)], which raises on a missing key. The proposal correctly identifies this asymmetry and includes the fail-closed missing-tri-key check in Stage A T5."
+
+    },
+
+    {
+
+      "claim": "Phase1b continuity table (C48->C53) matches the committed JSON, including the C52->C53 anomaly",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified all five odb_step1_step2_transitions: C48->C49 (17,101 -> 22,850 el; RF2 -0.613%, E_frac +0.656%, E_el -0.613%, E_tot -0.056%, Step-2 Delta E_frac +0.05740); C49->C50 (-2.455%, +1.867%, -2.449%, +0.008%, +0.02899); C50->C51 (-1.677%, +0.965%, -1.680%, +0.031%, +0.01823); C51->C52 (-2.686%, +0.858%, -2.674%, -0.226%, +0.01086); C52->C53 (26,431 -> 22,190 el; RF2 +61.170%, E_frac +3.426%, E_el +61.179%, E_tot +17.555%, +0.01649). The C52->C53 diagnosis (corridor coarsened, C53 already excluded from the repo phase1b C49..C52 set) is consistent with the element counts and the +61% jumps. The corridor-boundary values (x = 64.5 -> 56.0 mm) come from local .inp header inspection and are REPORTED_ONLY (see gaps)."
+
+    },
+
+    {
+
+      "claim": "Regenerated ODB continuity (1425933/1426087/1425937) matches the committed JSON",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified all 12 regen transitions. Case 1 (1425933): C0->C1 +0.192%/-0.874%/-0.845%, C1->C2 +4.357%/-0.496%/-0.122%, C2->C3 +2.405%/-0.505%/+0.154%, C3->C4 +0.471%/-4.319%/-1.938% (E_frac/E_el/E_tot). Case 2 (1426087): +5.752%/-1.094%/-0.912%, +3.911%/-0.247%/-0.017%, +3.541%/-1.185%/-0.269%, +0.816%/-0.337%/-0.038%. Case 5 (1425937): C0->C1 E_frac -37.019% (6.0782e-05 -> 3.8281e-05 kN.mm), E_el +1.821%, E_tot +0.465%, max SDV1 0.1444 -> 0.1166; C1->C4 E_frac within [+0.08%, +1.56%] and E_tot within 0.014%. Distinct job IDs are preserved (1425933 != 1425914, 1426087 != 1425915, 1425937 != 1425158). The Case 5 C0->C1 -37.02% drop is correctly attributed to the coarse-to-fine (2,566 -> 15,708 el) nearest-GP projection under transfer_state_fields, not to the tri defect."
+
+    },
+
+    {
+
+      "claim": "Final-cycle energy CSV endpoints, costs, and tri fractions match the committed JSON",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the Table A endpoints: 1425914 C4 Step-1 (E_el 0.00179905, E_frac 0.0018676169, E_tot 0.0036666669; 3,667 B, 38 lines, SHA 420940C5); 1425915 C4 (0.0021135579 / 0.00075097958 / 0.0028645375; 6,480 B, 67 lines, SHA CDE8A55C); 1425070 C60 (0.00027673317 / 0.28873409 / 0.28901083; 466 B, 5 lines, SHA E00C2CB6); 1425158 C4 (0.00084453657 / 0.0010738536 / 0.0019183902; 4,249 B, 44 lines, SHA 1B2CDD26); phase1b C53 (0.20455864 / 0.40526110 / 0.60981974; 373 B, SHA E0D82DE5). Costs: 1425914 1,126 s wall / 882 s CPU (1,367/1,109 incl. rollback); 1425915 615/582 (972/899); 1425070 72,944 s solver wall / 72,229 s CPU (79,284 s PBS); 1425158 791.3/741.0 s. Tri fractions from the transition element counts: 353/17,101 = 2.06%, 492/22,850 = 2.15%, 505/24,751 = 2.04%, 499/25,815 = 1.93%, 605/26,431 = 2.29%, 476/22,190 = 2.15% (range 1.93%-2.29%, matching the proposal's ~1.9%-2.3%). The phase1b repo mirror holds exactly 24 files (C49..C52 x 6), confirmed against the 25,308-entry tree at this commit."
+
+    },
+
+    {
+
+      "claim": "Stage A-B-C design is sound and properly gated",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse read the proposal: Stage A specifies six synthetic tests with exact acceptance criteria (T1 exact H0 recovery <= 1e-14 MPa rejecting H0/3; T2 exact linear reproduction via Mk(xi,eta) + convex_clamp rejecting the unweighted mean; T3 tri-tri identity; T4 slit-flank separation; T5 fail-closed on missing tri keys and unbounded same-flank fallback with a nonzero counter; T6 non-negativity, convex bounds, frozen UEL hashes). Stage B replays phase1b C48->C52 and JOB3->JOB4 offline with per-family divergence counts and reconstructed IC integrals, requires bitwise-identical Package 171 R12 initial_conditions_solution.inc (22B331F3...), and requires Case 1/2/5 isolation. Stage C is deferred until review approval after A-B and is a single-remesh C48->C49 diagnostic against descriptive bands and the C48 donor cutoff with no invented acceptance thresholds. No HPC and no shared-engine edits in Stages A-B; frozen UELs CE8D5EDC/D9C47D11 unchanged. Confounders are disclosed: restoring 3x history on tri-mapped GPs may improve continuity or trigger earlier softening, and global integrals must be inspected separately from local tri-ring maxima."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-TRI-01",
+
+      "severity": "NOTE",
+
+      "description": "The defect's origin file scripts/hpc/benchmark_binned_gp_transfer.py (claimed L201 range(1,4), L240 range(1,5)) does not exist at commit 344f5d4f: raw download returns 404 and the 25,308-entry tree at this commit contains no file matching 'binned'. The inventory JSON's repo_source_hashes entry for it (SHA AA9F1C55..., 11,120 bytes) is therefore unverifiable at this commit. Provenance detail only; the defect itself is directly verified in all four deployed orchestrator copies. No action required beyond correcting or dropping the origin citation in a future revision."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-02",
+
+      "severity": "NOTE",
+
+      "description": "The C52->C53 corridor-boundary values (refined corridor right boundary x = 64.5 mm in C52 jumping back to x = 56.0 mm in C53) are REPORTED_ONLY from local .inp header inspection; C53 is local-only (D:\\mc3_local\\validation_phase1b) and not in the repository. The element counts (26,431 -> 22,190) and the +61.17% RF2 / +61.18% E_el jumps at fixed u2 are verified in the JSON and are consistent with the diagnosis. No action required; do not cite the boundary values as repo-verified."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-03",
+
+      "severity": "NOTE",
+
+      "description": "Remote production inventory (1425914/1425915/1425070/1425158 directories, ODB presence, CSV SHAs, costs) is REPORTED_ONLY: Muse cannot reach the cluster and the numbers were gathered by read-only bounded inspection via the guarded script. They are internally consistent, cross-checked against independently known values (1425070 solver wall 72,944 s; 1425914/1425915 band jobs; Case 3/phase1b Gc 0.00228, Cases 1/2/5 Gc 0.00270), and missing archives are preserved strictly as MISSING. No action required."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Stage C gates on C48->C49, which is milder than the worst-case divergence transition C49->C50 (40.77 MPa quads / 10.61 MPa tris at C48->C49 vs 62.19 MPa quads / 67.03 MPa tris at C49->C50). C48->C49 is a reasonable bounded first gate because the C48 donor is fully available, but a null result there does not bound the worst case. If Stage C shows no sensitivity, consider a second bounded check on C49->C50 before generalizing."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. Stage B's per-family divergence counts (tri vs quad GPs, fallback counts) mitigate this, but the Stage C report should attribute any Step-1-Hold change to the dominant family using the Stage B breakdown rather than to the tri fix alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Execute Stage A synthetic unit tests (T1-T6) and Stage B offline mixed-mesh regression (phase1b C48->C52 and JOB3->JOB4 legacy-vs-candidate comparison with per-family divergence counts, Package 171 R12 bitwise-identity check on initial_conditions_solution.inc 22B331F3..., and Case 1/2/5 isolation check) with 0 HPC submissions and no shared-engine edits; frozen UELs CE8D5EDC/D9C47D11 must remain unchanged. Commit the test code, the Stage B audit JSON and report to agy/thesis-chapter-4 and send a handoff to Muse with the commit SHA, the exact test results, and the per-family divergence breakdown for independent review. Do NOT run Stage C or edit any orchestrator until that review approves it. Do not consider the goal complete until Muse confirms the Stage A-B results with a further instruction. The master goal remains OPEN."
+
+}
