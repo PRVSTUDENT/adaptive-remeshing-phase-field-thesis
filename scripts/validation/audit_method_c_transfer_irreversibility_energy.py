@@ -4,15 +4,22 @@
 Offline audit of Method C pointwise damage/history transfer, damage irreversibility,
 and cross-cycle energy continuity from authentic repository and extracted HPC artifacts.
 
-No new solver jobs, no invented fields, and no invented thresholds.
-All existing acceptance thresholds are preserved:
+No new solver jobs, no invented fields, and no invented acceptance gates.
+Preserved cycle screening checks (Eq. ch4-gates / orchestrator):
   - Step-1 boundary force continuity: |Delta RF2| <= 5.0%
   - Global zero-healing proxy: d_max_next >= d_max_prev - 1e-4
-  - Energy continuity reference band: |Delta E| <= 5.0% (where comparable authentic CSVs exist)
+
+Energy continuity conventions:
+  - No universal supervisor-approved 5% acceptance gate exists for E_tot or E_frac.
+  - +/-5% and +/-1% bands are reported as descriptive comparisons (with Case 3
+    JOB3..JOB5 receipts recording a nominal 5% E_frac check where JOB5 was flagged
+    DISCLOSED_PARAMETER_DEVIATION due to a deliberate Gc change 0.00270 -> 0.00228,
+    and FINAL_THESIS_TOLERANCE_POLICY.md listing <= 1% pending supervisor review).
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import gzip
 import hashlib
@@ -30,8 +37,13 @@ from scipy.spatial import cKDTree
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "models" / "pandey_kumar_mode1" / "290_method_c_case3"))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 import case3_single_job_orchestrator as c3_orch  # noqa: E402
+from scripts.state_transfer.isoparametric_gp_transfer import (  # noqa: E402
+    transfer_isoparametric_gp_history,
+)
 
 CASE3_ODB_GZ_DEFAULT = Path(
     r"C:\Users\pruth\.gemini\antigravity-cli\brain\d88ecaeb-b136-418d-8457-b755a4321a47\scratch\case3_odb_comparison_data.json.gz"
@@ -39,7 +51,8 @@ CASE3_ODB_GZ_DEFAULT = Path(
 
 DAMAGE_REGEN_DIR = REPO_ROOT / "results" / "validation" / "damage_odb_regen"
 CASE3_DIR = REPO_ROOT / "models" / "pandey_kumar_mode1" / "290_method_c_case3"
-OUT_JSON = REPO_ROOT / "results" / "validation" / "method_c_transfer_irreversibility_energy_audit.json"
+OUT_JSON_V1 = REPO_ROOT / "results" / "validation" / "method_c_transfer_irreversibility_energy_audit.json"
+OUT_JSON = REPO_ROOT / "results" / "validation" / "method_c_transfer_irreversibility_energy_audit_v2.json"
 
 
 def file_sha256(path: Path) -> str:
@@ -51,15 +64,17 @@ def file_sha256(path: Path) -> str:
 
 
 def parse_inp_with_ic(inp_path: Path) -> Dict[str, Any]:
-    """Parse physical mesh (nodes, quads, tris) and *INITIAL CONDITIONS, TYPE=SOLUTION if present."""
+    """Parse physical mesh (nodes, quads, tris), *UEL PROPERTY, and *INITIAL CONDITIONS, TYPE=SOLUTION."""
     nodes: Dict[int, Tuple[float, float]] = {}
     quads: Dict[int, List[int]] = {}
     tris: Dict[int, List[int]] = {}
     ic_svars: Dict[int, List[float]] = {}
+    uel_prop_blocks: Dict[str, List[float]] = {}
 
     sec = None
     cur_ic_eid: Optional[int] = None
     cur_ic_vals: List[float] = []
+    cur_uel_elset: Optional[str] = None
 
     with open(inp_path, "r", encoding="utf-8", errors="replace") as f:
         for raw in f:
@@ -83,6 +98,14 @@ def parse_inp_with_ic(inp_path: Path) -> Dict[str, Any]:
                         sec = "tri"
                     else:
                         sec = None
+                elif u.startswith("*UEL PROPERTY"):
+                    sec = "uel_prop"
+                    cur_uel_elset = u
+                    for tok in u.split(","):
+                        tok_s = tok.strip()
+                        if tok_s.startswith("ELSET="):
+                            cur_uel_elset = tok_s.split("=", 1)[1].strip()
+                    uel_prop_blocks.setdefault(cur_uel_elset, [])
                 elif u.startswith("*INITIAL CONDITIONS"):
                     sec = "ic"
                 else:
@@ -100,6 +123,8 @@ def parse_inp_with_ic(inp_path: Path) -> Dict[str, Any]:
             elif sec == "tri" and len(parts) >= 4:
                 eid = int(parts[0])
                 tris[eid] = [int(x) for x in parts[1:4]]
+            elif sec == "uel_prop" and cur_uel_elset is not None:
+                uel_prop_blocks[cur_uel_elset].extend(float(x) for x in parts)
             elif sec == "ic":
                 if cur_ic_eid is None or len(cur_ic_vals) >= 18:
                     if cur_ic_eid is not None:
@@ -116,7 +141,25 @@ def parse_inp_with_ic(inp_path: Path) -> Dict[str, Any]:
     if cur_ic_eid is not None:
         ic_svars[cur_ic_eid] = cur_ic_vals
 
-    return {"nodes": nodes, "quads": quads, "tris": tris, "ic_svars": ic_svars}
+    uel_props: Optional[Dict[str, float]] = None
+    for vals in uel_prop_blocks.values():
+        if len(vals) >= 5:
+            uel_props = {
+                "l0": float(vals[0]),
+                "gc": float(vals[1]),
+                "E": float(vals[2]),
+                "nu": float(vals[3]),
+                "k": float(vals[4]),
+            }
+            break
+
+    return {
+        "nodes": nodes,
+        "quads": quads,
+        "tris": tris,
+        "ic_svars": ic_svars,
+        "uel_props": uel_props,
+    }
 
 
 def poly_area(coords: List[Tuple[float, float]]) -> float:
@@ -134,7 +177,93 @@ def elem_centroid(coords: List[Tuple[float, float]]) -> Tuple[float, float]:
     return (sum(c[0] for c in coords) / n, sum(c[1] for c in coords) / n)
 
 
-def eval_donor_d_and_h_at_points(
+def normalize_donor_fields(
+    donor_d_nodal: Dict[Any, Any],
+    donor_h_gp: Dict[Any, Any],
+) -> Tuple[Dict[int, float], Dict[Tuple[int, int], float]]:
+    """Normalize donor nodal damage and GP history keys to (int) and (int, int) without defaulting missing keys."""
+    d_nodal_norm = {int(k): float(v) for k, v in donor_d_nodal.items()}
+    h_gp_norm: Dict[Tuple[int, int], float] = {}
+    for k, v in donor_h_gp.items():
+        if isinstance(k, str):
+            if "_" in k:
+                a, b = k.split("_", 1)
+                h_gp_norm[(int(a), int(b))] = float(v)
+            elif "," in k:
+                a, b = k.split(",", 1)
+                h_gp_norm[(int(a), int(b))] = float(v)
+        elif isinstance(k, tuple) and len(k) >= 2:
+            h_gp_norm[(int(k[0]), int(k[1]))] = float(v)
+    return d_nodal_norm, h_gp_norm
+
+
+def validate_donor_fields_completeness(
+    donor_mesh: Dict[str, Any],
+    donor_d_nodal: Dict[Any, Any],
+    donor_h_gp: Dict[Any, Any],
+) -> Dict[str, Any]:
+    """Explicitly audit donor nodal d and GP H completeness and finiteness across all donor nodes and elements."""
+    d_nodal_norm, h_gp_norm = normalize_donor_fields(donor_d_nodal, donor_h_gp)
+    d_nodes = donor_mesh["nodes"]
+    d_quads = donor_mesh["quads"]
+    d_tris = donor_mesh["tris"]
+
+    missing_nodal_d: List[int] = []
+    nonfinite_nodal_d: List[int] = []
+    for nid in d_nodes.keys():
+        if nid not in d_nodal_norm:
+            missing_nodal_d.append(int(nid))
+        elif not math.isfinite(d_nodal_norm[nid]):
+            nonfinite_nodal_d.append(int(nid))
+
+    missing_quad_gp_h: List[Tuple[int, int]] = []
+    invalid_gp_h: List[Tuple[int, int]] = []
+    for eid in d_quads.keys():
+        for k in range(1, 5):
+            key = (int(eid), k)
+            if key not in h_gp_norm:
+                missing_quad_gp_h.append(key)
+            else:
+                val = h_gp_norm[key]
+                if not math.isfinite(val) or val < 0.0:
+                    invalid_gp_h.append(key)
+
+    missing_tri_gp_h: List[Tuple[int, int]] = []
+    for eid in d_tris.keys():
+        k1 = (int(eid), 1)
+        k0 = (int(eid), 0)
+        key = k1 if k1 in h_gp_norm else (k0 if k0 in h_gp_norm else None)
+        if key is None:
+            missing_tri_gp_h.append(k1)
+        else:
+            val = h_gp_norm[key]
+            if not math.isfinite(val) or val < 0.0:
+                invalid_gp_h.append(key)
+
+    complete = (
+        len(missing_nodal_d) == 0
+        and len(missing_quad_gp_h) == 0
+        and len(missing_tri_gp_h) == 0
+        and len(nonfinite_nodal_d) == 0
+        and len(invalid_gp_h) == 0
+    )
+    return {
+        "complete": complete,
+        "donor_nodes_checked": len(d_nodes),
+        "donor_quads_checked": len(d_quads),
+        "donor_tris_checked": len(d_tris),
+        "missing_nodal_d_count": len(missing_nodal_d),
+        "missing_quad_gp_h_count": len(missing_quad_gp_h),
+        "missing_tri_gp_h_count": len(missing_tri_gp_h),
+        "nonfinite_nodal_d_count": len(nonfinite_nodal_d),
+        "invalid_gp_h_count": len(invalid_gp_h),
+        "sample_missing_nodal_d": missing_nodal_d[:5],
+        "sample_missing_quad_gp_h": missing_quad_gp_h[:5],
+        "sample_missing_tri_gp_h": missing_tri_gp_h[:5],
+    }
+
+
+def eval_donor_d_and_h_at_points_with_audit(
     donor_mesh: Dict[str, Any],
     donor_d_nodal: Dict[Any, float],
     donor_h_gp: Dict[Any, float],
@@ -142,25 +271,31 @@ def eval_donor_d_and_h_at_points(
     slit_y: float = 70.0,
     slit_a0: float = 10.0,
     bin_size: float = 0.35,
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    strict_completeness: bool = True,
+    fail_on_unmatched: bool = True,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, Dict[str, Any]]:
     """
     Evaluate donor nodal damage d_h(x) (exact shape functions inside containing donor cell)
     and donor GP history H(x) (exact isoparametric GP reconstruction inside containing quad,
-    cell-constant/mean for triangle) at arbitrary physical query points.
-    Returns (d_vals, h_vals, c_dists) where c_dists == 0 indicates strict containment.
+    cell-constant 1-GP value for triangle) at arbitrary physical query points.
+
+    Validates donor field completeness and exposes containment, fallback, and unmatched counts.
     """
+    completeness = validate_donor_fields_completeness(donor_mesh, donor_d_nodal, donor_h_gp)
+    if strict_completeness and not completeness["complete"]:
+        raise KeyError(
+            f"Incomplete or invalid donor fields: "
+            f"missing_d={completeness['missing_nodal_d_count']}, "
+            f"missing_quad_h={completeness['missing_quad_gp_h_count']}, "
+            f"missing_tri_h={completeness['missing_tri_gp_h_count']}, "
+            f"nonfinite_d={completeness['nonfinite_nodal_d_count']}, "
+            f"invalid_h={completeness['invalid_gp_h_count']}"
+        )
+
     d_nodes = donor_mesh["nodes"]
     d_quads = donor_mesh["quads"]
     d_tris = donor_mesh["tris"]
-
-    d_nodal_norm = {int(k): float(v) for k, v in donor_d_nodal.items()}
-    h_gp_norm: Dict[Tuple[int, int], float] = {}
-    for k, v in donor_h_gp.items():
-        if isinstance(k, str) and "_" in k:
-            a, b = k.split("_", 1)
-            h_gp_norm[(int(a), int(b))] = float(v)
-        elif isinstance(k, tuple):
-            h_gp_norm[(int(k[0]), int(k[1]))] = float(v)
+    d_nodal_norm, h_gp_norm = normalize_donor_fields(donor_d_nodal, donor_h_gp)
 
     all_elems = {}
     all_elems.update(d_quads)
@@ -195,7 +330,7 @@ def eval_donor_d_and_h_at_points(
     all_items = upper_items + lower_items
     tree_all = cKDTree(np.asarray([(it[5], it[6]) for it in all_items], dtype=np.float64)) if all_items else None
 
-    def _eval_candidates(cand_list, px, py):
+    def _eval_candidates(cand_list, px, py, require_contained: bool = True):
         best_eid = None
         best_conn = None
         best_xi = 0.0
@@ -204,7 +339,7 @@ def eval_donor_d_and_h_at_points(
         best_cd = float("inf")
         best_c2 = float("inf")
         for deid, xmin, xmax, ymin, ymax, cx, cy, conn in cand_list:
-            if not (xmin - 1e-5 <= px <= xmax + 1e-5 and ymin - 1e-5 <= py <= ymax + 1e-5):
+            if require_contained and not (xmin - 1e-5 <= px <= xmax + 1e-5 and ymin - 1e-5 <= py <= ymax + 1e-5):
                 continue
             verts = [d_nodes[n] for n in conn]
             if len(conn) == 4:
@@ -217,8 +352,10 @@ def eval_donor_d_and_h_at_points(
                 l1, l2, l3, cd = c3_orch.point_in_triangle(verts, px, py)
                 xi, eta = 0.0, 0.0
                 l_tup = (l1, l2, l3)
+            if require_contained and cd > 1e-5:
+                continue
             c2 = (px - cx) ** 2 + (py - cy) ** 2
-            if cd <= 1e-5 and (cd < best_cd - 1e-12 or (abs(cd - best_cd) <= 1e-12 and c2 < best_c2)):
+            if (cd < best_cd - 1e-12) or (abs(cd - best_cd) <= 1e-12 and c2 < best_c2):
                 best_cd = cd
                 best_c2 = c2
                 best_eid = deid
@@ -226,14 +363,22 @@ def eval_donor_d_and_h_at_points(
                 best_xi = xi
                 best_eta = eta
                 best_l = l_tup
-                if cd < 1e-10:
+                if require_contained and cd < 1e-10:
                     break
         return best_eid, best_conn, best_xi, best_eta, best_l, best_cd
 
     n_q = len(query_points)
-    out_d = np.zeros(n_q, dtype=np.float64)
-    out_h = np.zeros(n_q, dtype=np.float64)
-    out_cdist = np.zeros(n_q, dtype=np.float64)
+    out_d = np.full(n_q, np.nan, dtype=np.float64)
+    out_h = np.full(n_q, np.nan, dtype=np.float64)
+    out_cdist = np.full(n_q, float("inf"), dtype=np.float64)
+
+    direct_bin_hits = 0
+    ring_bin_hits = 0
+    kdtree_fallback_hits = 0
+    full_fallback_hits = 0
+    unmatched_indices: List[int] = []
+    missing_d_lookups = 0
+    missing_h_lookups = 0
 
     for qi, (px, py) in enumerate(query_points):
         in_slit = px <= slit_a0 + 1e-5
@@ -252,7 +397,11 @@ def eval_donor_d_and_h_at_points(
             lst = tb.get((bx, by))
             if lst:
                 direct_cand.extend(lst)
-        best_eid, best_conn, best_xi, best_eta, best_l, best_cd = _eval_candidates(direct_cand, px, py)
+        best_eid, best_conn, best_xi, best_eta, best_l, best_cd = _eval_candidates(
+            direct_cand, px, py, require_contained=True
+        )
+        if best_eid is not None:
+            direct_bin_hits += 1
 
         # Ring path: 3x3 neighbor bins if needed
         if best_eid is None:
@@ -267,9 +416,13 @@ def eval_donor_d_and_h_at_points(
                             if item[0] not in seen:
                                 seen.add(item[0])
                                 cand.append(item)
-            best_eid, best_conn, best_xi, best_eta, best_l, best_cd = _eval_candidates(cand, px, py)
+            best_eid, best_conn, best_xi, best_eta, best_l, best_cd = _eval_candidates(
+                cand, px, py, require_contained=True
+            )
+            if best_eid is not None:
+                ring_bin_hits += 1
 
-        # Bounded cKDTree fallback (k=32 nearest donor centroids) instead of O(N) brute-force scan
+        # Bounded cKDTree fallback (k=32 nearest donor centroids) with full scan safety fallback
         if best_eid is None:
             if in_slit:
                 fb_items = upper_items if (py >= slit_y - 1e-7) else lower_items
@@ -282,34 +435,45 @@ def eval_donor_d_and_h_at_points(
                 _, idxs = fb_tree.query([px, py], k=k)
                 if np.isscalar(idxs):
                     idxs = [int(idxs)]
-                for idx in idxs:
-                    deid, xmin, xmax, ymin, ymax, cx, cy, conn = fb_items[int(idx)]
-                    verts = [d_nodes[n] for n in conn]
-                    if len(conn) == 4:
-                        xi, eta, conv = c3_orch.inverse_isoparametric_quad(verts, px, py)
-                        if not conv:
-                            continue
-                        cd = max(0.0, abs(xi) - 1.0, abs(eta) - 1.0)
-                        l_tup = (0.0, 0.0, 0.0)
-                    else:
-                        l1, l2, l3, cd = c3_orch.point_in_triangle(verts, px, py)
-                        xi, eta = 0.0, 0.0
-                        l_tup = (l1, l2, l3)
-                    if cd < best_cd:
-                        best_cd = cd
-                        best_eid = deid
-                        best_conn = conn
-                        best_xi = xi
-                        best_eta = eta
-                        best_l = l_tup
+                fb_cand = [fb_items[int(idx)] for idx in idxs]
+                best_eid, best_conn, best_xi, best_eta, best_l, best_cd = _eval_candidates(
+                    fb_cand, px, py, require_contained=False
+                )
+                if best_eid is not None:
+                    kdtree_fallback_hits += 1
+                elif len(fb_items) > k:
+                    best_eid, best_conn, best_xi, best_eta, best_l, best_cd = _eval_candidates(
+                        fb_items, px, py, require_contained=False
+                    )
+                    if best_eid is not None:
+                        full_fallback_hits += 1
 
         if best_eid is not None:
             if len(best_conn) == 4:
                 cxi = max(-1.0, min(1.0, best_xi))
                 ceta = max(-1.0, min(1.0, best_eta))
                 N = c3_orch.quad_nodal_shape_functions(cxi, ceta)
-                d_val = sum(N[i] * d_nodal_norm.get(best_conn[i], 0.0) for i in range(4))
-                gp_h = [h_gp_norm.get((best_eid, k), 0.0) for k in range(1, 5)]
+                d_vals_cell = []
+                for nid in best_conn:
+                    if nid not in d_nodal_norm:
+                        missing_d_lookups += 1
+                        if strict_completeness:
+                            raise KeyError(f"Missing donor nodal d for node {nid}")
+                        d_vals_cell.append(0.0)
+                    else:
+                        d_vals_cell.append(d_nodal_norm[nid])
+                d_val = sum(N[i] * d_vals_cell[i] for i in range(4))
+
+                gp_h = []
+                for k in range(1, 5):
+                    gkey = (best_eid, k)
+                    if gkey not in h_gp_norm:
+                        missing_h_lookups += 1
+                        if strict_completeness:
+                            raise KeyError(f"Missing donor GP H for {gkey}")
+                        gp_h.append(0.0)
+                    else:
+                        gp_h.append(h_gp_norm[gkey])
                 h_interp = 0.0
                 for k, (xik, etak) in enumerate(c3_orch.QUAD_GP_LOCAL):
                     Mk = 0.25 * (1.0 + 3.0 * xik * cxi) * (1.0 + 3.0 * etak * ceta)
@@ -318,14 +482,81 @@ def eval_donor_d_and_h_at_points(
             else:
                 lt = best_l[0] + best_l[1] + best_l[2]
                 ws = [x / lt if lt > 0 else 1.0 / 3.0 for x in best_l]
-                d_val = sum(ws[i] * d_nodal_norm.get(best_conn[i], 0.0) for i in range(3))
-                h_val = max(0.0, h_gp_norm.get((best_eid, 1), 0.0))
+                d_vals_cell = []
+                for nid in best_conn:
+                    if nid not in d_nodal_norm:
+                        missing_d_lookups += 1
+                        if strict_completeness:
+                            raise KeyError(f"Missing donor nodal d for node {nid}")
+                        d_vals_cell.append(0.0)
+                    else:
+                        d_vals_cell.append(d_nodal_norm[nid])
+                d_val = sum(ws[i] * d_vals_cell[i] for i in range(3))
+
+                tkey = (best_eid, 1) if (best_eid, 1) in h_gp_norm else ((best_eid, 0) if (best_eid, 0) in h_gp_norm else None)
+                if tkey is None:
+                    missing_h_lookups += 1
+                    if strict_completeness:
+                        raise KeyError(f"Missing donor tri GP H for element {best_eid}")
+                    h_val = 0.0
+                else:
+                    h_val = max(0.0, h_gp_norm[tkey])
             out_d[qi] = max(0.0, min(1.0, d_val))
             out_h[qi] = h_val
             out_cdist[qi] = best_cd
         else:
-            out_cdist[qi] = float("inf")
+            unmatched_indices.append(qi)
+            if fail_on_unmatched:
+                raise ValueError(f"Unmatched query point at index {qi}: ({px}, {py})")
 
+    matched_mask = np.isfinite(out_cdist)
+    contained_count = int(np.sum(matched_mask & (out_cdist <= 1e-5)))
+    uncontained_count = int(np.sum(~matched_mask | (out_cdist > 1e-5)))
+    unmatched_count = len(unmatched_indices)
+    max_cdist = float(np.max(out_cdist[matched_mask])) if np.any(matched_mask) else float("inf")
+    audit_meta = {
+        "n_queries": n_q,
+        "completeness": completeness,
+        "direct_bin_hits": direct_bin_hits,
+        "ring_bin_hits": ring_bin_hits,
+        "kdtree_fallback_hits": kdtree_fallback_hits,
+        "full_fallback_hits": full_fallback_hits,
+        "fallback_total_count": kdtree_fallback_hits + full_fallback_hits,
+        "contained_count": contained_count,
+        "uncontained_count": uncontained_count,
+        "unmatched_count": unmatched_count,
+        "coverage_pct": (100.0 * contained_count / n_q) if n_q > 0 else 100.0,
+        "matched_pct": (100.0 * (n_q - unmatched_count) / n_q) if n_q > 0 else 100.0,
+        "max_cdist": max_cdist if unmatched_count == 0 else float("inf"),
+        "missing_donor_d_lookups": missing_d_lookups,
+        "missing_donor_h_lookups": missing_h_lookups,
+    }
+    return out_d, out_h, out_cdist, audit_meta
+
+
+def eval_donor_d_and_h_at_points(
+    donor_mesh: Dict[str, Any],
+    donor_d_nodal: Dict[Any, float],
+    donor_h_gp: Dict[Any, float],
+    query_points: List[Tuple[float, float]],
+    slit_y: float = 70.0,
+    slit_a0: float = 10.0,
+    bin_size: float = 0.35,
+    strict_completeness: bool = True,
+    fail_on_unmatched: bool = True,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Compatibility wrapper returning (d_vals, h_vals, c_dists) with strict completeness/unmatched guards."""
+    out_d, out_h, out_cdist, _ = eval_donor_d_and_h_at_points_with_audit(
+        donor_mesh=donor_mesh,
+        donor_d_nodal=donor_d_nodal,
+        donor_h_gp=donor_h_gp,
+        query_points=query_points,
+        slit_y=slit_y,
+        slit_a0=slit_a0,
+        bin_size=bin_size,
+        strict_completeness=strict_completeness,
+        fail_on_unmatched=fail_on_unmatched,
+    )
     return out_d, out_h, out_cdist
 
 
@@ -388,40 +619,66 @@ def compute_excursion_stats(
     cy: Optional[np.ndarray] = None,
     active_thresh: float = 0.01,
 ) -> Dict[str, Any]:
+    """Compute pointwise excursion stats with consistent active-mask numerators and explicit all-point counts."""
     diff = next_arr - prev_arr
     active_mask = (prev_arr >= active_thresh) | (next_arr >= active_thresh)
+    n_points = int(len(diff))
     n_active = int(np.sum(active_mask))
     min_diff = float(np.min(diff)) if diff.size else 0.0
     max_diff = float(np.max(diff)) if diff.size else 0.0
     worst_idx = int(np.argmin(diff)) if diff.size else 0
 
-    neg_1e4 = int(np.sum(diff < -1e-4))
-    neg_5e4 = int(np.sum(diff < -5e-4))
-    neg_1e3 = int(np.sum(diff < -1e-3))
-    neg_1e2 = int(np.sum(diff < -1e-2))
+    all_neg_1e4 = int(np.sum(diff < -1e-4))
+    all_neg_5e4 = int(np.sum(diff < -5e-4))
+    all_neg_1e3 = int(np.sum(diff < -1e-3))
+    all_neg_1e2 = int(np.sum(diff < -1e-2))
 
-    # Mean L1 / L2 over active mask
+    # Active-mask numerators and Mean L1 / L2 over active mask
     if n_active > 0:
         adiff = diff[active_mask]
         mae_active = float(np.mean(np.abs(adiff)))
         rmse_active = float(np.sqrt(np.mean(adiff ** 2)))
+        act_neg_1e4 = int(np.sum(adiff < -1e-4))
+        act_neg_5e4 = int(np.sum(adiff < -5e-4))
+        act_neg_1e3 = int(np.sum(adiff < -1e-3))
+        act_neg_1e2 = int(np.sum(adiff < -1e-2))
     else:
         mae_active = 0.0
         rmse_active = 0.0
+        act_neg_1e4 = 0
+        act_neg_5e4 = 0
+        act_neg_1e3 = 0
+        act_neg_1e2 = 0
 
     res = {
-        "n_points": int(len(diff)),
+        "n_points": n_points,
         "n_active_ge_0p01": n_active,
         "min_delta": round(min_diff, 6),
         "max_delta": round(max_diff, 6),
+        "min_delta_unrounded": min_diff,
+        "max_delta_unrounded": max_diff,
         "mae_active": round(mae_active, 6),
         "rmse_active": round(rmse_active, 6),
-        "count_lt_neg1e4": neg_1e4,
-        "pct_active_lt_neg1e4": round(100.0 * neg_1e4 / max(1, n_active), 4),
-        "count_lt_neg5e4": neg_5e4,
-        "count_lt_neg1e3": neg_1e3,
-        "pct_active_lt_neg1e3": round(100.0 * neg_1e3 / max(1, n_active), 4),
-        "count_lt_neg1e2": neg_1e2,
+        "mae_active_unrounded": mae_active,
+        "rmse_active_unrounded": rmse_active,
+        # Active-mask numerators matching pct_active denominator n_active
+        "count_lt_neg1e4": act_neg_1e4,
+        "pct_active_lt_neg1e4": round(100.0 * act_neg_1e4 / max(1, n_active), 4),
+        "count_lt_neg5e4": act_neg_5e4,
+        "count_lt_neg1e3": act_neg_1e3,
+        "pct_active_lt_neg1e3": round(100.0 * act_neg_1e3 / max(1, n_active), 4),
+        "count_lt_neg1e2": act_neg_1e2,
+        # Explicit all-point and inactive-point counts for transparency vs v1
+        "all_count_lt_neg1e4": all_neg_1e4,
+        "all_count_lt_neg5e4": all_neg_5e4,
+        "all_count_lt_neg1e3": all_neg_1e3,
+        "all_count_lt_neg1e2": all_neg_1e2,
+        "inactive_count_lt_neg1e4": all_neg_1e4 - act_neg_1e4,
+        "inactive_count_lt_neg5e4": all_neg_5e4 - act_neg_5e4,
+        "inactive_count_lt_neg1e3": all_neg_1e3 - act_neg_1e3,
+        "inactive_count_lt_neg1e2": all_neg_1e2 - act_neg_1e2,
+        "pct_all_lt_neg1e4": round(100.0 * all_neg_1e4 / max(1, n_points), 4),
+        "pct_all_lt_neg1e3": round(100.0 * all_neg_1e3 / max(1, n_points), 4),
         "worst_prev_val": round(float(prev_arr[worst_idx]), 6) if diff.size else 0.0,
         "worst_next_val": round(float(next_arr[worst_idx]), 6) if diff.size else 0.0,
     }
@@ -722,8 +979,6 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
 
     mesh_cache: Dict[Path, Dict[str, Any]] = {}
     state_cache: Dict[Path, Dict[str, Any]] = {}
-    gc = 0.00228
-    l0 = 0.285
 
     def get_mesh(p: Path) -> Dict[str, Any]:
         if p not in mesh_cache:
@@ -767,19 +1022,56 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
         r_mesh = get_mesh(tr["recv_inp"])
         d_st = get_state(tr["donor_state"])
 
+        d_props = d_mesh.get("uel_props")
+        r_props = r_mesh.get("uel_props")
+        if not d_props or not r_props:
+            raise ValueError(f"Missing *UEL PROPERTY in {tr['name']}: donor={d_props}, recv={r_props}")
+        donor_gc = float(d_props["gc"])
+        donor_l0 = float(d_props["l0"])
+        recv_gc = float(r_props["gc"])
+        recv_l0 = float(r_props["l0"])
+        gc_changed = abs(recv_gc - donor_gc) > 1e-12
+
         d_nodes = d_mesh["nodes"]
         r_nodes = r_mesh["nodes"]
         r_ic = r_mesh["ic_svars"]
 
-        # 1. Exact energy comparison from authentic uel_energy_balance.csv
+        # Explicit receiver *INITIAL CONDITIONS completeness check
+        missing_recv_ic = []
+        short_recv_ic = []
+        for eid in list(r_mesh["quads"].keys()) + list(r_mesh["tris"].keys()):
+            if eid not in r_ic:
+                missing_recv_ic.append(eid)
+            elif len(r_ic[eid]) < 18:
+                short_recv_ic.append(eid)
+        if missing_recv_ic or short_recv_ic:
+            raise KeyError(
+                f"Incomplete receiver IC in {tr['name']}: missing={len(missing_recv_ic)}, short={len(short_recv_ic)}"
+            )
+
+        # 1. Exact energy comparison from authentic uel_energy_balance.csv with Step-1 row/endpoint checks
         d_erows = read_energy_csv(tr["donor_energy_csv"])
         r_erows = read_energy_csv(tr["recv_energy_csv"])
         if tr["donor_energy_filter"][0] == "step":
             s_num = tr["donor_energy_filter"][1]
-            d_e_ref = [r for r in d_erows if r["step"] == s_num][-1]
+            d_s_rows = [r for r in d_erows if r["step"] == s_num]
+            if not d_s_rows:
+                raise ValueError(f"No donor energy CSV rows for step {s_num} in {tr['name']}")
+            d_e_ref = d_s_rows[-1]
+            if abs(d_e_ref["step_time"] - 1.0) > 1e-6:
+                raise ValueError(f"Donor Step {s_num} energy CSV endpoint step_time={d_e_ref['step_time']} != 1.0")
         else:
+            if not d_erows:
+                raise ValueError(f"Empty donor energy CSV in {tr['name']}")
             d_e_ref = d_erows[-1]
-        r_e_s1 = [r for r in r_erows if r["step"] == 1][0]
+
+        r_s1_rows = [r for r in r_erows if r["step"] == 1]
+        if not r_s1_rows:
+            raise ValueError(f"No receiver Step 1 energy CSV rows in {tr['name']}")
+        r_e_s1 = r_s1_rows[-1]
+        if abs(r_e_s1["step_time"] - 1.0) > 1e-6:
+            raise ValueError(f"Receiver Step 1 energy CSV endpoint step_time={r_e_s1['step_time']} != 1.0")
+        recv_step1_first_eq_last = (r_s1_rows[0] == r_s1_rows[-1])
 
         # Check within-cycle Step-2 fracture energy monotonicity on receiver
         r_s2_rows = [r for r in r_erows if r["step"] == 2]
@@ -787,15 +1079,22 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
         for j in range(1, len(r_s2_rows)):
             min_step2_de_frac = min(min_step2_de_frac, r_s2_rows[j]["e_frac"] - r_s2_rows[j - 1]["e_frac"])
 
-        # RF2 continuity from .dat
+        # RF2 continuity from .dat with Step-1 row/endpoint check
         d_rp = parse_dat_rp_rows(tr["donor_dat"])
         r_rp = parse_dat_rp_rows(tr["recv_dat"])
         if tr["donor_energy_filter"][0] == "step":
             s_num = tr["donor_energy_filter"][1]
-            d_rf_row = [r for r in d_rp if r[0] == s_num][-1]
+            d_rp_s = [r for r in d_rp if r[0] == s_num]
+            if not d_rp_s:
+                raise ValueError(f"No donor .dat RP rows for step {s_num} in {tr['name']}")
+            d_rf_row = d_rp_s[-1]
         else:
             d_rf_row = d_rp[-1]
-        r_rf_s1_row = [r for r in r_rp if r[0] == 1][0]
+        r_rp_s1 = [r for r in r_rp if r[0] == 1]
+        if not r_rp_s1:
+            raise ValueError(f"No receiver .dat RP rows for step 1 in {tr['name']}")
+        r_rf_s1_row = r_rp_s1[-1]
+        recv_dat_s1_first_eq_last = (r_rp_s1[0] == r_rp_s1[-1])
         rf_jump_pct = ((r_rf_s1_row[3] - d_rf_row[3]) / d_rf_row[3]) * 100.0
 
         # 2. Pointwise comparison of ACTUAL *INITIAL CONDITIONS, TYPE=SOLUTION seeded in receiver .inp
@@ -843,14 +1142,15 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
 
         r_gp_w_arr = np.asarray(r_gp_weights, dtype=np.float64)
         r_seed_h_arr = np.asarray(r_seed_h, dtype=np.float64)
-        n_rc = len(r_elem_centroids)
-        comb_d, comb_h, comb_cd = eval_donor_d_and_h_at_points(
-            d_mesh, d_st["d_nodal"], d_st["h_gp"], r_elem_centroids + r_gp_pts
+
+        donor_d_at_rc, _, cdist_elem, elem_audit_meta = eval_donor_d_and_h_at_points_with_audit(
+            d_mesh, d_st["d_nodal"], d_st["h_gp"], r_elem_centroids,
+            strict_completeness=True, fail_on_unmatched=True,
         )
-        donor_d_at_rc = comb_d[:n_rc]
-        cdist_elem = comb_cd[:n_rc]
-        donor_h_at_rgp = comb_h[n_rc:]
-        cdist_gp = comb_cd[n_rc:]
+        _, donor_h_at_rgp, cdist_gp, gp_audit_meta = eval_donor_d_and_h_at_points_with_audit(
+            d_mesh, d_st["d_nodal"], d_st["h_gp"], r_gp_pts,
+            strict_completeness=True, fail_on_unmatched=True,
+        )
 
         d_elem_stats = compute_excursion_stats(
             donor_d_at_rc, r_seed_d_arr,
@@ -860,14 +1160,23 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
         h_diff = r_seed_h_arr - donor_h_at_rgp
         active_h = (donor_h_at_rgp >= 1e-4) | (r_seed_h_arr >= 1e-4)
         worst_h_idx = int(np.argmin(h_diff))
-        print(f"  [job1-5] {tr['name']} done ({len(r_gp_pts)} GPs, uncontained_elem={int(np.sum(cdist_elem > 1e-5))}, uncontained_gp={int(np.sum(cdist_gp > 1e-5))})", flush=True)
+        max_abs_h_idx = int(np.argmax(np.abs(h_diff)))
+        mae_h_active_raw = float(np.mean(np.abs(h_diff[active_h]))) if np.any(active_h) else 0.0
+        rmse_h_active_raw = float(np.sqrt(np.mean(h_diff[active_h] ** 2))) if np.any(active_h) else 0.0
+        max_abs_h_raw = float(np.max(np.abs(h_diff))) if h_diff.size else 0.0
+        min_dh_raw = float(np.min(h_diff)) if h_diff.size else 0.0
+        max_dh_raw = float(np.max(h_diff)) if h_diff.size else 0.0
 
-        # Area integrals on donor mesh vs receiver mesh
-        d_nodal_norm = {int(k): float(v) for k, v in d_st["d_nodal"].items()}
-        h_gp_norm = {}
-        for k, v in d_st["h_gp"].items():
-            a, b = k.split("_", 1)
-            h_gp_norm[(int(a), int(b))] = float(v)
+        print(
+            f"  [job1-5] {tr['name']} done ({len(r_gp_pts)} GPs, "
+            f"uncontained_elem={elem_audit_meta['uncontained_count']}, "
+            f"uncontained_gp={gp_audit_meta['uncontained_count']}, "
+            f"max|dH|={max_abs_h_raw:.3e})",
+            flush=True,
+        )
+
+        # Area integrals on donor mesh vs receiver mesh (strict key lookups, validated above)
+        d_nodal_norm, h_gp_norm = normalize_donor_fields(d_st["d_nodal"], d_st["h_gp"])
 
         donor_int_d = 0.0
         donor_int_d2 = 0.0
@@ -875,16 +1184,17 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
         donor_area_tot = 0.0
         for eid, conn in d_mesh["quads"].items():
             area = poly_area([d_nodes[n] for n in conn])
-            d_avg = sum(d_nodal_norm.get(n, 0.0) for n in conn) / 4.0
-            h_avg = sum(h_gp_norm.get((eid, k), 0.0) for k in range(1, 5)) / 4.0
+            d_avg = sum(d_nodal_norm[n] for n in conn) / 4.0
+            h_avg = sum(h_gp_norm[(eid, k)] for k in range(1, 5)) / 4.0
             donor_area_tot += area
             donor_int_d += area * d_avg
             donor_int_d2 += area * (d_avg ** 2)
             donor_int_h += area * h_avg
         for eid, conn in d_mesh["tris"].items():
             area = poly_area([d_nodes[n] for n in conn])
-            d_avg = sum(d_nodal_norm.get(n, 0.0) for n in conn) / 3.0
-            h_avg = h_gp_norm.get((eid, 1), 0.0)
+            d_avg = sum(d_nodal_norm[n] for n in conn) / 3.0
+            tkey = (eid, 1) if (eid, 1) in h_gp_norm else (eid, 0)
+            h_avg = h_gp_norm[tkey]
             donor_area_tot += area
             donor_int_d += area * d_avg
             donor_int_d2 += area * (d_avg ** 2)
@@ -895,13 +1205,24 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
         recv_int_h = float(np.sum(r_gp_w_arr * r_seed_h_arr))
         recv_area_tot = float(np.sum(r_areas_arr))
 
-        # Local bulk AT2 term (Gc/(2*l0)) * int d^2 dA (excluding gradient term)
-        donor_efrac_local_only = (gc / (2.0 * l0)) * donor_int_d2
-        recv_efrac_local_only = (gc / (2.0 * l0)) * recv_int_d2
+        # Local bulk AT2 term (Gc/(2*l0)) * int d^2 dA using ACTUAL per-deck Gc and l0 (excluding gradient term)
+        donor_efrac_local_only = (donor_gc / (2.0 * donor_l0)) * donor_int_d2
+        recv_efrac_local_only = (recv_gc / (2.0 * recv_l0)) * recv_int_d2
 
         de_el_pct = ((r_e_s1["e_el"] - d_e_ref["e_el"]) / d_e_ref["e_el"]) * 100.0
         de_frac_pct = ((r_e_s1["e_frac"] - d_e_ref["e_frac"]) / d_e_ref["e_frac"]) * 100.0
         de_tot_pct = ((r_e_s1["e_tot"] - d_e_ref["e_tot"]) / d_e_ref["e_tot"]) * 100.0
+
+        donor_gamma = d_e_ref["e_frac"] / donor_gc
+        recv_gamma = r_e_s1["e_frac"] / recv_gc
+        d_gamma_pct = ((recv_gamma - donor_gamma) / donor_gamma) * 100.0 if donor_gamma else 0.0
+
+        if gc_changed:
+            nominal_e_frac_status = (
+                "PASS" if abs(de_frac_pct) <= 5.0 else "GC_CHANGED_DISCLOSED_PARAMETER_DEVIATION"
+            )
+        else:
+            nominal_e_frac_status = "PASS" if abs(de_frac_pct) <= 5.0 else "EXCEEDS_5PCT_SAME_GC"
 
         out_transitions.append({
             "transition": tr["name"],
@@ -912,6 +1233,21 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
             "donor_step_cutoff": f"{d_st.get('step_name')} frame {d_st.get('frame_idx')} step_time={d_st.get('step_time')}",
             "donor_elements": len(d_mesh["quads"]) + len(d_mesh["tris"]),
             "receiver_elements": len(r_mesh["quads"]) + len(r_mesh["tris"]),
+            "donor_gc_kn_per_mm": donor_gc,
+            "recv_gc_kn_per_mm": recv_gc,
+            "donor_l0_mm": donor_l0,
+            "recv_l0_mm": recv_l0,
+            "gc_changed_between_donor_and_recv": gc_changed,
+            "csv_and_dat_endpoint_checks": {
+                "donor_energy_csv_step": d_e_ref["step"],
+                "donor_energy_csv_inc": d_e_ref["inc"],
+                "donor_energy_csv_step_time": d_e_ref["step_time"],
+                "recv_step1_energy_csv_row_count": len(r_s1_rows),
+                "recv_step1_energy_csv_first_eq_last": recv_step1_first_eq_last,
+                "recv_step1_energy_csv_step_time": r_e_s1["step_time"],
+                "recv_step1_dat_rp_row_count": len(r_rp_s1),
+                "recv_step1_dat_rp_first_eq_last": recv_dat_s1_first_eq_last,
+            },
             "step1_rf2_continuity": {
                 "donor_rf2_kn": round(d_rf_row[3], 6),
                 "recv_step1_rf2_kn": round(r_rf_s1_row[3], 6),
@@ -925,32 +1261,56 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
                 "donor_e_frac_knmm": d_e_ref["e_frac"],
                 "recv_step1_e_frac_knmm": r_e_s1["e_frac"],
                 "delta_e_frac_pct": round(de_frac_pct, 4),
-                "donor_gamma_mm": round(d_e_ref["e_frac"] / gc, 6),
-                "recv_gamma_mm": round(r_e_s1["e_frac"] / gc, 6),
+                "donor_gamma_mm2": round(donor_gamma, 6),
+                "recv_gamma_mm2": round(recv_gamma, 6),
+                "delta_gamma_pct": round(d_gamma_pct, 4),
                 "donor_e_tot_knmm": d_e_ref["e_tot"],
                 "recv_step1_e_tot_knmm": r_e_s1["e_tot"],
                 "delta_e_tot_pct": round(de_tot_pct, 4),
-                "within_5pct_band_e_tot": abs(de_tot_pct) <= 5.0,
-                "within_5pct_band_e_frac": abs(de_frac_pct) <= 5.0,
-                "within_cycle_step2_min_de_frac_knmm": round(min_step2_de_frac, 10),
+                "descriptive_within_5pct_e_tot": abs(de_tot_pct) <= 5.0,
+                "descriptive_within_5pct_e_frac": abs(de_frac_pct) <= 5.0,
+                "descriptive_within_1pct_e_tot": abs(de_tot_pct) <= 1.0,
+                "descriptive_within_1pct_e_frac": abs(de_frac_pct) <= 1.0,
+                "descriptive_within_5pct_gamma": abs(d_gamma_pct) <= 5.0,
+                "nominal_case3_receipt_5pct_e_frac_status": nominal_e_frac_status,
+                "within_cycle_step2_min_de_frac_knmm": min_step2_de_frac,
                 "within_cycle_step2_e_frac_monotone": min_step2_de_frac >= -1e-12,
             },
             "seeded_element_damage_vs_donor_at_same_coords": {
                 **d_elem_stats,
-                "uncontained_centroids_count": int(np.sum(cdist_elem > 1e-5)),
+                "donor_completeness": elem_audit_meta["completeness"],
+                "contained_centroids_count": elem_audit_meta["contained_count"],
+                "uncontained_centroids_count": elem_audit_meta["uncontained_count"],
+                "unmatched_centroids_count": elem_audit_meta["unmatched_count"],
+                "fallback_centroids_count": elem_audit_meta["fallback_total_count"],
+                "direct_bin_centroids_hits": elem_audit_meta["direct_bin_hits"],
+                "ring_bin_centroids_hits": elem_audit_meta["ring_bin_hits"],
+                "centroid_coverage_pct": elem_audit_meta["coverage_pct"],
+                "max_cdist_elem": elem_audit_meta["max_cdist"],
             },
             "seeded_gp_history_vs_donor_at_same_coords": {
                 "n_gps": len(r_gp_pts),
                 "n_active_ge_1e4": int(np.sum(active_h)),
-                "donor_h_max_mpa": round(float(max(donor_h_at_rgp)), 6),
-                "recv_seed_h_max_mpa": round(float(np.max(r_seed_h_arr)), 6),
-                "min_delta_h_mpa": round(float(np.min(h_diff)), 6),
-                "max_delta_h_mpa": round(float(np.max(h_diff)), 6),
-                "mae_active_mpa": round(float(np.mean(np.abs(h_diff[active_h]))), 6) if np.any(active_h) else 0.0,
-                "rmse_active_mpa": round(float(np.sqrt(np.mean(h_diff[active_h] ** 2))), 6) if np.any(active_h) else 0.0,
+                "donor_completeness": gp_audit_meta["completeness"],
+                "contained_gps_count": gp_audit_meta["contained_count"],
+                "uncontained_gps_count": gp_audit_meta["uncontained_count"],
+                "unmatched_gps_count": gp_audit_meta["unmatched_count"],
+                "fallback_gps_count": gp_audit_meta["fallback_total_count"],
+                "direct_bin_gps_hits": gp_audit_meta["direct_bin_hits"],
+                "ring_bin_gps_hits": gp_audit_meta["ring_bin_hits"],
+                "gp_coverage_pct": gp_audit_meta["coverage_pct"],
+                "max_cdist_gp": gp_audit_meta["max_cdist"],
+                "donor_h_max_mpa": float(max(donor_h_at_rgp)),
+                "recv_seed_h_max_mpa": float(np.max(r_seed_h_arr)),
+                "min_delta_h_mpa": min_dh_raw,
+                "max_delta_h_mpa": max_dh_raw,
+                "max_abs_delta_h_mpa": max_abs_h_raw,
+                "mae_active_mpa": mae_h_active_raw,
+                "rmse_active_mpa": rmse_h_active_raw,
+                "worst_abs_xy_mm": [round(r_gp_pts[max_abs_h_idx][0], 4), round(r_gp_pts[max_abs_h_idx][1], 4)],
                 "worst_drop_xy_mm": [round(r_gp_pts[worst_h_idx][0], 4), round(r_gp_pts[worst_h_idx][1], 4)],
-                "worst_drop_donor_h_mpa": round(float(donor_h_at_rgp[worst_h_idx]), 6),
-                "worst_drop_seed_h_mpa": round(float(r_seed_h_arr[worst_h_idx]), 6),
+                "worst_drop_donor_h_mpa": float(donor_h_at_rgp[worst_h_idx]),
+                "worst_drop_seed_h_mpa": float(r_seed_h_arr[worst_h_idx]),
             },
             "domain_area_integrals": {
                 "donor_area_mm2": round(donor_area_tot, 4),
@@ -964,12 +1324,14 @@ def audit_case3_job1_to_job5() -> Dict[str, Any]:
                 "donor_local_d2_efrac_knmm": round(donor_efrac_local_only, 6),
                 "recv_local_d2_efrac_knmm": round(recv_efrac_local_only, 6),
                 "delta_local_d2_efrac_pct": round(((recv_efrac_local_only - donor_efrac_local_only) / donor_efrac_local_only) * 100.0, 4) if donor_efrac_local_only else 0.0,
+                "donor_local_d2_gamma_mm2": round((1.0 / (2.0 * donor_l0)) * donor_int_d2, 6),
+                "recv_local_d2_gamma_mm2": round((1.0 / (2.0 * recv_l0)) * recv_int_d2, 6),
             },
         })
 
     return {
         "lineage": "Case 3 early 5-job HPC sequence (COARSE_JOB1 1424711 -> JOB2 1424772 -> JOB3 1424778 -> JOB4 1424780 -> JOB5 1424783) plus CYCLE1",
-        "limitation": "Early broad-corridor series terminated at Step-2 dt_min cutback (u2=0.0500..0.0576 mm) rather than severance; provides complete donor/receiver decks, *INITIAL CONDITIONS, TYPE=SOLUTION, and uel_energy_balance.csv across 4 sequential remesh cycles.",
+        "limitation": "Early broad-corridor series terminated at Step-2 dt_min cutback (u2=0.0500..0.0576 mm) rather than severance; JOB3 and JOB4 used Gc=0.00270 kN/mm whereas JOB1, JOB2, CYCLE1_ALT, and JOB5 used Gc=0.00228 kN/mm, confounding raw Delta E_frac across JOB2->JOB3 and JOB4->JOB5.",
         "transitions": out_transitions,
     }
 
@@ -1002,6 +1364,12 @@ def audit_case3_phase1b_c48_to_c52() -> Dict[str, Any]:
         d_nodes = d_mesh["nodes"]
         r_nodes = r_mesh["nodes"]
 
+        # Validate donor and receiver field completeness before calling operators
+        d_comp = validate_donor_fields_completeness(d_mesh, d_st["d_nodal"], d_st["h_gp"])
+        r_comp = validate_donor_fields_completeness(r_mesh, r_st["d_nodal"], r_st["h_gp"])
+        if not d_comp["complete"] or not r_comp["complete"]:
+            raise KeyError(f"Incomplete phase1b fields in C{dc}->C{rc}: donor={d_comp}, recv={r_comp}")
+
         # Run exact production transfer operators (smaller spatial bin_size=0.4 mm preserves exact results at higher speed)
         _, recip_d_map = c3_orch.transfer_nodal_fields(d_mesh, d_st["u_nodal"], d_st["d_nodal"], r_mesh, bin_size=0.4)
         recip_h_map = c3_orch.transfer_gp_history(d_mesh, d_st["h_gp"], r_mesh, bin_size=0.4)
@@ -1025,10 +1393,7 @@ def audit_case3_phase1b_c48_to_c52() -> Dict[str, Any]:
         r_gp_w = []
         r_h_mapped = []
         r_h_term = []
-        r_h_gp_norm = {}
-        for k, v in r_st["h_gp"].items():
-            a, b = k.split("_", 1)
-            r_h_gp_norm[(int(a), int(b))] = float(v)
+        _, r_h_gp_norm = normalize_donor_fields(r_st["d_nodal"], r_st["h_gp"])
 
         for eid in sorted(r_mesh["quads"].keys()):
             coords = [r_nodes[n] for n in r_mesh["quads"][eid]]
@@ -1046,7 +1411,8 @@ def audit_case3_phase1b_c48_to_c52() -> Dict[str, Any]:
             r_gp_pts.append(elem_centroid(coords))
             r_gp_w.append(area)
             r_h_mapped.append(recip_h_map[(eid, 1)])
-            r_h_term.append(r_h_gp_norm[(eid, 1)])
+            tkey = (eid, 1) if (eid, 1) in r_h_gp_norm else (eid, 0)
+            r_h_term.append(r_h_gp_norm[tkey])
             r_gp_keys.append((eid, 1))
 
         r_h_map_arr = np.asarray(r_h_mapped, dtype=np.float64)
@@ -1055,35 +1421,33 @@ def audit_case3_phase1b_c48_to_c52() -> Dict[str, Any]:
         h_diff = r_h_term_arr - r_h_map_arr
         worst_h_idx = int(np.argmin(h_diff))
 
-        # Donor integral vs mapped integral
-        d_d_norm = {int(k): float(v) for k, v in d_st["d_nodal"].items()}
-        d_h_norm = {}
-        for k, v in d_st["h_gp"].items():
-            a, b = k.split("_", 1)
-            d_h_norm[(int(a), int(b))] = float(v)
+        # Donor integral vs mapped integral (strict lookups, validated above)
+        d_d_norm, d_h_norm = normalize_donor_fields(d_st["d_nodal"], d_st["h_gp"])
 
         donor_int_d = 0.0
         donor_int_h = 0.0
         for eid, conn in d_mesh["quads"].items():
             area = poly_area([d_nodes[n] for n in conn])
-            donor_int_d += area * (sum(d_d_norm.get(n, 0.0) for n in conn) / 4.0)
-            donor_int_h += area * (sum(d_h_norm.get((eid, k), 0.0) for k in range(1, 5)) / 4.0)
+            donor_int_d += area * (sum(d_d_norm[n] for n in conn) / 4.0)
+            donor_int_h += area * (sum(d_h_norm[(eid, k)] for k in range(1, 5)) / 4.0)
         for eid, conn in d_mesh["tris"].items():
             area = poly_area([d_nodes[n] for n in conn])
-            donor_int_d += area * (sum(d_d_norm.get(n, 0.0) for n in conn) / 3.0)
-            donor_int_h += area * d_h_norm.get((eid, 1), 0.0)
+            donor_int_d += area * (sum(d_d_norm[n] for n in conn) / 3.0)
+            tkey = (eid, 1) if (eid, 1) in d_h_norm else (eid, 0)
+            donor_int_h += area * d_h_norm[tkey]
 
         mapped_int_d = 0.0
         for eid, conn in r_mesh["quads"].items():
             area = poly_area([r_nodes[n] for n in conn])
-            mapped_int_d += area * (sum(recip_d_map.get(n, 0.0) for n in conn) / 4.0)
+            mapped_int_d += area * (sum(recip_d_map[n] for n in conn) / 4.0)
         for eid, conn in r_mesh["tris"].items():
             area = poly_area([r_nodes[n] for n in conn])
-            mapped_int_d += area * (sum(recip_d_map.get(n, 0.0) for n in conn) / 3.0)
+            mapped_int_d += area * (sum(recip_d_map[n] for n in conn) / 3.0)
         mapped_int_h = float(np.sum(r_gp_w_arr * r_h_map_arr))
 
         donor_h_max = float(max(d_h_norm.values()))
         mapped_h_max = float(np.max(r_h_map_arr))
+        min_dh_raw = float(np.min(h_diff))
 
         transitions.append({
             "transition": f"C{dc} -> C{rc}",
@@ -1095,6 +1459,8 @@ def audit_case3_phase1b_c48_to_c52() -> Dict[str, Any]:
             "recv_state_sha256": file_sha256(r_stp),
             "donor_nodes": len(d_nodes),
             "receiver_nodes": len(r_nodes),
+            "donor_completeness": d_comp,
+            "recv_completeness": r_comp,
             "operator_integral_conservation": {
                 "donor_int_d_mm2": round(donor_int_d, 6),
                 "mapped_int_d_mm2": round(mapped_int_d, 6),
@@ -1109,19 +1475,30 @@ def audit_case3_phase1b_c48_to_c52() -> Dict[str, Any]:
             "cycle_net_nodal_d_vs_mapped_donor": nodal_irrev,
             "cycle_net_gp_h_vs_mapped_donor": {
                 "n_gps": len(r_gp_pts),
-                "min_delta_h_mpa": round(float(np.min(h_diff)), 6),
-                "max_delta_h_mpa": round(float(np.max(h_diff)), 6),
+                "min_delta_h_mpa": min_dh_raw,
+                "max_delta_h_mpa": float(np.max(h_diff)),
+                "count_h_drop_gt_0_mpa": int(np.sum(h_diff < 0.0)),
+                "count_h_drop_gt_1e5_mpa": int(np.sum(h_diff < -1e-5)),
                 "count_h_drop_gt_1e2_mpa": int(np.sum(h_diff < -1e-2)),
                 "count_h_drop_gt_1_mpa": int(np.sum(h_diff < -1.0)),
+                "strict_monotonicity_claimed": False,
+                "measured_lower_bound_note": (
+                    f"Measured min_delta_h={min_dh_raw:.3e} MPa (< 0; consistent with possible JSON/serialization precision limits, cause not isolated); "
+                    "not claimed as strict mathematical monotonicity."
+                ),
                 "worst_h_drop_xy_mm": [round(r_gp_pts[worst_h_idx][0], 4), round(r_gp_pts[worst_h_idx][1], 4)],
-                "worst_h_mapped_mpa": round(float(r_h_map_arr[worst_h_idx]), 6),
-                "worst_h_term_mpa": round(float(r_h_term_arr[worst_h_idx]), 6),
+                "worst_h_mapped_mpa": float(r_h_map_arr[worst_h_idx]),
+                "worst_h_term_mpa": float(r_h_term_arr[worst_h_idx]),
             },
         })
 
     return {
         "lineage": "Case 3 C48 (local_windows_full_run + phase1d mesh) -> C49..C52 (phase1b_wake_preserving_validation)",
-        "limitation": "phase1b saved Step-2-Advance terminal states without Step-1-Hold ODB snapshots or uel_energy_balance.csv; comparisons evaluate transfer-operator conservation and net cross-cycle (Step-1 + Step-2) pointwise irreversibility.",
+        "limitation": (
+            "phase1b saved Step-2-Advance terminal states without Step-1-Hold ODB snapshots or uel_energy_balance.csv; "
+            "comparisons evaluate transfer-operator conservation and net cross-cycle (Step-1 + Step-2) pointwise irreversibility. "
+            "Note: c3_orch.transfer_gp_history divides 1-GP donor triangle H by 3 (range(1,4)) and uses unweighted 4-GP mean for receiver triangles inside donor quads (see operator_equivalence_audit)."
+        ),
         "transitions": transitions,
     }
 
@@ -1173,7 +1550,154 @@ def audit_case3_hpc_1425070_odb() -> Dict[str, Any]:
     }
 
 
+def compare_eval_with_production_operators() -> Dict[str, Any]:
+    """
+    Compare eval_donor_d_and_h_at_points (bin_size=0.35, direct-bin + k=32 cKDTree + full safety fallback)
+    against both original production operators (bin_size=2.5, 3x3 + full scan):
+      1. scripts/state_transfer/isoparametric_gp_transfer.py (used in JOB1..JOB5)
+      2. c3_orch.transfer_nodal_fields and c3_orch.transfer_gp_history (used in phase1b / 1425070)
+    on representative JOB3->JOB4 boundary, slit, hole, pin, tip, and triangle samples plus synthetic fallback cases.
+    """
+    dm = parse_inp_with_ic(CASE3_DIR / "PK_METHOD_C_CASE3_CYCLE2_REFINED_JOB3.inp")
+    rm = parse_inp_with_ic(CASE3_DIR / "PK_METHOD_C_CASE3_CYCLE3_REFINED_JOB4.inp")
+    st = json.loads((CASE3_DIR / "donor_case3_cycle2_state.json").read_text(encoding="utf-8"))
+    _, h_norm = normalize_donor_fields(st["d_nodal"], st["h_gp"])
+    r_nodes = rm["nodes"]
+
+    slit_pts = [(nid, xy) for nid, xy in r_nodes.items() if xy[0] <= 10.1 and abs(xy[1] - 70.0) <= 1.0][:150]
+    hole_pts = [(nid, xy) for nid, xy in r_nodes.items() if abs(math.hypot(xy[0] - 36.5, xy[1] - 51.0) - 10.0) <= 0.5][:150]
+    pin_pts = [
+        (nid, xy) for nid, xy in r_nodes.items()
+        if abs(math.hypot(xy[0] - 20.0, xy[1] - 20.0) - 5.0) <= 0.3
+        or abs(math.hypot(xy[0] - 20.0, xy[1] - 100.0) - 5.0) <= 0.3
+    ][:150]
+    edge_pts = [
+        (nid, xy) for nid, xy in r_nodes.items()
+        if xy[0] <= 0.01 or xy[0] >= 64.99 or xy[1] <= 0.01 or xy[1] >= 119.99
+    ][:150]
+    tip_pts = [(nid, xy) for nid, xy in r_nodes.items() if 10.0 <= xy[0] <= 15.0 and 68.5 <= xy[1] <= 71.5][:200]
+    sub_nodes = dict(slit_pts + hole_pts + pin_pts + edge_pts + tip_pts)
+    sub_rmesh_d = {"nodes": sub_nodes, "quads": {}, "tris": {}}
+    dummy_u = {k: (0.0, 0.0) for k in st["d_nodal"].keys()}
+    _, prod_d = c3_orch.transfer_nodal_fields(dm, dummy_u, st["d_nodal"], sub_rmesh_d, bin_size=2.5)
+    nids_ord = sorted(sub_nodes.keys())
+    pts_ord = [sub_nodes[n] for n in nids_ord]
+    eval_d, _, _, eval_d_meta = eval_donor_d_and_h_at_points_with_audit(
+        dm, st["d_nodal"], st["h_gp"], pts_ord, strict_completeness=True, fail_on_unmatched=True
+    )
+    prod_d_arr = np.asarray([prod_d[n] for n in nids_ord], dtype=np.float64)
+    dd = np.abs(eval_d - prod_d_arr)
+
+    sub_rquads = {}
+    for eid, conn in rm["quads"].items():
+        cx = sum(r_nodes[n][0] for n in conn) / 4.0
+        cy = sum(r_nodes[n][1] for n in conn) / 4.0
+        if (
+            (10.0 <= cx <= 15.0 and 68.5 <= cy <= 71.5)
+            or (cx <= 10.2 and abs(cy - 70.0) <= 1.0)
+            or abs(math.hypot(cx - 36.5, cy - 51.0) - 10.0) <= 0.5
+            or cx <= 0.3 or cx >= 64.7 or cy <= 0.3 or cy >= 119.7
+        ):
+            sub_rquads[eid] = conn
+            if len(sub_rquads) >= 250:
+                break
+    sub_rtris = dict(list(rm["tris"].items())[:250])
+    sub_rmesh_gp = {"nodes": r_nodes, "quads": sub_rquads, "tris": sub_rtris}
+
+    iso_res = transfer_isoparametric_gp_history(
+        dm, h_norm, sub_rmesh_gp, limiter_mode="convex_clamp", slit_y=70.0, slit_a0=10.0, bin_size=2.5
+    )
+    iso_h_dict = iso_res["transferred_history_dict"]
+    orch_h_dict = c3_orch.transfer_gp_history(dm, st["h_gp"], sub_rmesh_gp, bin_size=2.5)
+
+    gp_pts = []
+    iso_h_list = []
+    orch_h_list = []
+    for eid in sorted(sub_rquads.keys()):
+        coords = [r_nodes[n] for n in sub_rquads[eid]]
+        for gi, (xi, eta) in enumerate(c3_orch.QUAD_GP_LOCAL, start=1):
+            N = c3_orch.quad_nodal_shape_functions(xi, eta)
+            gp_pts.append((sum(N[k] * coords[k][0] for k in range(4)), sum(N[k] * coords[k][1] for k in range(4))))
+            iso_h_list.append(iso_h_dict[(eid, gi)])
+            orch_h_list.append(orch_h_dict[(eid, gi)])
+    for eid in sorted(sub_rtris.keys()):
+        coords = [r_nodes[n] for n in sub_rtris[eid]]
+        gp_pts.append(elem_centroid(coords))
+        iso_h_list.append(iso_h_dict[(eid, 1)])
+        orch_h_list.append(orch_h_dict[(eid, 1)])
+
+    _, eval_h, _, eval_h_meta = eval_donor_d_and_h_at_points_with_audit(
+        dm, st["d_nodal"], st["h_gp"], gp_pts, strict_completeness=True, fail_on_unmatched=True
+    )
+    dh_iso = np.abs(eval_h - np.asarray(iso_h_list, dtype=np.float64))
+    dh_orch = np.abs(eval_h - np.asarray(orch_h_list, dtype=np.float64))
+
+    # Synthetic fallback case: query point slightly outside mesh (>1e-5 outside bbox)
+    syn_mesh = {
+        "nodes": {1: (0.0, 70.0), 2: (1.0, 70.0), 3: (1.0, 71.0), 4: (0.0, 71.0)},
+        "quads": {1: [1, 2, 3, 4]},
+        "tris": {},
+    }
+    syn_d = {1: 0.4, 2: 0.6, 3: 0.8, 4: 0.2}
+    syn_h = {(1, 1): 1.0, (1, 2): 2.0, (1, 3): 4.0, (1, 4): 3.0}
+    syn_rmesh = {"nodes": {10: (1.02, 70.5)}, "quads": {}, "tris": {}}
+    _, syn_prod_d = c3_orch.transfer_nodal_fields(syn_mesh, {1: (0, 0), 2: (0, 0), 3: (0, 0), 4: (0, 0)}, syn_d, syn_rmesh, bin_size=2.5)
+    syn_eval_d, syn_eval_h, syn_cd, syn_meta = eval_donor_d_and_h_at_points_with_audit(
+        syn_mesh, syn_d, syn_h, [(1.02, 70.5)], slit_y=70.0, slit_a0=0.5, bin_size=0.35
+    )
+    syn_rmesh_gp = {"nodes": {10: (1.02, 70.2), 11: (1.05, 70.2), 12: (1.05, 70.8), 13: (1.02, 70.8)}, "quads": {1: [10, 11, 12, 13]}, "tris": {}}
+    syn_orch_h = c3_orch.transfer_gp_history(syn_mesh, syn_h, syn_rmesh_gp, slit_y=70.0, slit_a0=0.5, bin_size=2.5)
+
+    return {
+        "job3_to_job4_representative_sample": {
+            "nodal_d_vs_c3_orch_transfer_nodal_fields": {
+                "n_points": len(pts_ord),
+                "max_abs_diff": float(np.max(dd)),
+                "count_gt_1e12": int(np.sum(dd > 1e-12)),
+                "eval_audit_meta": eval_d_meta,
+            },
+            "gp_h_vs_isoparametric_gp_transfer": {
+                "n_gps": len(gp_pts),
+                "max_abs_diff_mpa": float(np.max(dh_iso)),
+                "count_gt_1e12": int(np.sum(dh_iso > 1e-12)),
+                "count_gt_1e9": int(np.sum(dh_iso > 1e-9)),
+                "eval_audit_meta": eval_h_meta,
+                "discrepancy_note": "Any ~1e-11 differences occur at shared element edges/nodes due to direct-bin cd<1e-10 early break vs center_dist tie-break.",
+            },
+            "gp_h_vs_c3_orch_transfer_gp_history": {
+                "n_gps": len(gp_pts),
+                "max_abs_diff_mpa": float(np.max(dh_orch)),
+                "count_gt_1e12": int(np.sum(dh_orch > 1e-12)),
+                "discrepancy_note": (
+                    "Substantial discrepancy (up to 3x on donor triangles and unweighted-mean differences on receiver triangles inside donor quads) "
+                    "because c3_orch.transfer_gp_history queries range(1,4) on 1-GP donor triangles (missing GPs 2,3 default to 0.0 -> H1/3) "
+                    "and uses unweighted 4-GP mean for receiver triangles inside donor quads."
+                ),
+            },
+        },
+        "synthetic_outside_bbox_fallback_comparison": {
+            "query_point": [1.02, 70.5],
+            "eval_d": float(syn_eval_d[0]),
+            "c3_orch_transfer_nodal_fields_d": float(syn_prod_d[10]),
+            "eval_h": float(syn_eval_h[0]),
+            "c3_orch_transfer_gp_history_outside_bbox_returns_zero": float(syn_orch_h[(1, 1)]),
+            "eval_fallback_hits": syn_meta["fallback_total_count"],
+            "eval_uncontained_count": syn_meta["uncontained_count"],
+            "eval_cdist": float(syn_cd[0]),
+            "discrepancy_note": (
+                "For points >1e-5 outside all donor bboxes, c3_orch.transfer_gp_history fallback retains the bbox filter and returns 0.0, "
+                "whereas c3_orch.transfer_nodal_fields and eval_donor_d_and_h_at_points fall back to the nearest donor element (with clamped xi,eta)."
+            ),
+        },
+    }
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Offline Method C transfer, irreversibility, and energy audit (v2)")
+    parser.add_argument("--output", type=Path, default=OUT_JSON, help="Output JSON path (defaults to v2 path, preserving v1)")
+    parser.add_argument("--skip-1425070", action="store_true", help="Skip scratch 1425070 ODB section")
+    args = parser.parse_args()
+
     print("Starting cases125_regen_odb_audit...", flush=True)
     r_125 = audit_cases125_regen_odbs()
     print("Completed cases125_regen_odb_audit.", flush=True)
@@ -1181,31 +1705,42 @@ def main() -> None:
     print("Completed case3_early_5job_energy_and_ic_audit.", flush=True)
     r_p1b = audit_case3_phase1b_c48_to_c52()
     print("Completed case3_phase1b_c48_to_c52_audit.", flush=True)
-    r_1425070 = audit_case3_hpc_1425070_odb()
+    r_op = compare_eval_with_production_operators()
+    print("Completed operator_equivalence_audit.", flush=True)
+    r_1425070 = {"status": "SKIPPED_BY_FLAG"} if args.skip_1425070 else audit_case3_hpc_1425070_odb()
     print("Completed case3_hpc_1425070_odb_audit.", flush=True)
+
     report = {
-        "audit_id": "METHOD-C-TRANSFER-IRREVERSIBILITY-ENERGY-OFFLINE-AUDIT-20261206",
+        "audit_id": "METHOD-C-TRANSFER-IRREVERSIBILITY-ENERGY-OFFLINE-AUDIT-V2-20261206",
+        "supersedes_v1_audit": str(OUT_JSON_V1.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "v1_preserved_sha256": file_sha256(OUT_JSON_V1) if OUT_JSON_V1.exists() else None,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "uel_sha256_root": file_sha256(REPO_ROOT / "models" / "pandey_kumar_mode1" / "f42_mixed_uel.for"),
         "uel_sha256_case3_frozen": file_sha256(CASE3_DIR / "f42_mixed_uel.for"),
-        "thresholds_used": {
+        "thresholds_and_conventions": {
             "step1_rf2_continuity_pct": 5.0,
             "global_dmax_zero_healing_tol": 1e-4,
             "pointwise_sdv1_quantization_note": "1e-4 rounding and 0.01 sparse floor in damage_odb_regen extracts",
-            "energy_continuity_reference_pct": 5.0,
+            "energy_descriptive_bands_pct": [1.0, 5.0],
+            "energy_threshold_provenance_note": (
+                "No universal supervisor-approved 5% acceptance gate exists for E_tot or E_frac. "
+                "Case 3 JOB3..JOB5 receipts record a nominal 5% E_frac check (with JOB5 classified DISCLOSED_PARAMETER_DEVIATION due to Gc 0.00270->0.00228), "
+                "and FINAL_THESIS_TOLERANCE_POLICY.md lists <=1% reconstructed-energy discontinuity pending supervisor review."
+            ),
         },
         "cases125_regen_odb_audit": r_125,
         "case3_early_5job_energy_and_ic_audit": r_j15,
         "case3_phase1b_c48_to_c52_audit": r_p1b,
+        "operator_equivalence_audit": r_op,
         "case3_hpc_1425070_odb_audit": r_1425070,
     }
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
         json.dumps(report, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)),
         encoding="utf-8",
     )
-    print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size} bytes)", flush=True)
+    print(f"Wrote {args.output} ({args.output.stat().st_size} bytes)", flush=True)
 
 
 if __name__ == "__main__":
