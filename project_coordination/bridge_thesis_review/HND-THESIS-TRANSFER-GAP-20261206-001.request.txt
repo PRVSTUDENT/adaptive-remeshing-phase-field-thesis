@@ -1,0 +1,85 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-THESIS-TRANSFER-GAP-20261206-001",
+  "task_id": "THESIS-TRANSFER-ENERGY-GAP-AUDIT-20261206",
+  "title": "Independent review of Method C offline transfer, irreversibility, and energy audit and thesis updates",
+  "research_contract": {
+    "goal_id": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+    "method": "THESIS_REVIEW",
+    "operation": "thesis_chapter_correction",
+    "numerical_uncertainty": "Offline audit covers authentic Case 3 early 5-job decks/energy CSVs (1424711..1424783), phase1b C48..C52 states, Cases 1/2/4 regen SDV1 extracts, and Case 3 1425070 18-cycle scratch extract; production 1425914/1425915/1425070/1425158 Step-1 ODBs and uel_energy_balance.csv, full-field Step-1 u equivalence, unilateral nodal d>=d_old enforcement, Case 3 sixfold force-gap resolution, and user declarations remain missing or open.",
+    "expected_numerical_result": "Verify that the updated abstract.tex, method-c.tex, discussion.tex, and summary.tex accurately report the audited transfer, irreversibility, cross-cycle energy, and Case 3 model-difference findings and remaining gaps against commit ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b.",
+    "indicator_type": "NOT_APPLICABLE",
+    "indicator_role": "DOCUMENT_REVIEW",
+    "causal_evidence_status": "MISSING"
+  },
+  "commit_sha": "ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b",
+  "review_artifacts": [
+    {
+      "repository_path": "docs/overleaf-thesis/abstract.tex",
+      "sha256": "F4D0E5A009AA1ECC53A2A956B2271AB019050B5BEBE68EEE55514F2C2C64090F",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/docs/overleaf-thesis/abstract.tex"
+    },
+    {
+      "repository_path": "docs/overleaf-thesis/method-c.tex",
+      "sha256": "12ABC714A5800780D2E05B5A8C700CE3B0F4DC981421E225FD16AE8D7CC4F392",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/docs/overleaf-thesis/method-c.tex"
+    },
+    {
+      "repository_path": "docs/overleaf-thesis/discussion.tex",
+      "sha256": "FC364379E1BE8A8DAD4909173AB1E104A93E769915F7899218C3C564A21BF825",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/docs/overleaf-thesis/discussion.tex"
+    },
+    {
+      "repository_path": "docs/overleaf-thesis/summary.tex",
+      "sha256": "F13D9A6D5372F88925E7B6C597320C0FEA8B4471A6CCBC6E4044A7653BB57497",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/docs/overleaf-thesis/summary.tex"
+    }
+  ],
+  "supplemental_evidence": [
+    {
+      "repository_path": "scripts/validation/audit_method_c_transfer_irreversibility_energy.py",
+      "sha256": "C92135A6B2310FB5296ED802F2B988E98806E2EC28A5E4C2DD7EC5C3A88ABF86",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/scripts/validation/audit_method_c_transfer_irreversibility_energy.py"
+    },
+    {
+      "repository_path": "results/validation/method_c_transfer_irreversibility_energy_audit.json",
+      "sha256": "4A7E226D96BF635111FFC1B7100C130F9EC07244479F61963211C551B598951B",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/results/validation/method_c_transfer_irreversibility_energy_audit.json"
+    },
+    {
+      "repository_path": "docs/validation/METHOD_C_TRANSFER_IRREVERSIBILITY_ENERGY_AUDIT_REPORT.md",
+      "sha256": "D0C25157D8764E6DF88CF1C771882DF4A36F7448971692A5C8606D4E97F4EC25",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/docs/validation/METHOD_C_TRANSFER_IRREVERSIBILITY_ENERGY_AUDIT_REPORT.md"
+    },
+    {
+      "repository_path": "tests/unit/test_method_c_transfer_irreversibility_energy_audit.py",
+      "sha256": "4094F92ACE5F595643606668EA992A0B70F8B22F700FC22A5B9F26AE12BFD056",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/tests/unit/test_method_c_transfer_irreversibility_energy_audit.py"
+    },
+    {
+      "repository_path": "project_coordination/sessions/2026-12-06_gemini-antigravity_thesis_transfer_energy_gap_audit.md",
+      "sha256": "9B93A671F39EA6683834EB61166498A56746829C805BF64A9ABF3DE551A91C96",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b/project_coordination/sessions/2026-12-06_gemini-antigravity_thesis_transfer_energy_gap_audit.md"
+    }
+  ],
+  "uncommitted_compiled_pdf": {
+    "path": "docs/overleaf-thesis/main.pdf",
+    "sha256": "A5A61B150F0FE017E0F28FBF57C8E1AE6E18CCB58918536FDB4E58386FC95B2A",
+    "availability": "LOCAL_ONLY_NOT_ATTACHED; do not claim visual inspection of PDF unless independently accessible"
+  },
+  "request": "Please review the offline Method C transfer, irreversibility, and cross-cycle energy continuity audit and updated thesis files at commit ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b (0 new HPC runs, frozen UELs CE8D5EDC and D9C47D11 unchanged). Verify: (1) task-148 timeout diagnosis and task-140 completion with 0 uncontained centroids/GPs and 4/4 unit tests passing; (2) early Case 3 JOB1..JOB5 GP H MAE=0.0 MPa, Step-1 energy continuity within [-2.06%, +0.96%] on first 4 transitions, and -6.7542% Delta E_frac at JOB4->JOB5; (3) irreversibility separation (phase1b C48..C52 strict GP H monotonicity vs 13.9%-17.5% active wake nodal d drops up to -0.1065; Case 3 1425070 identical-mesh C21->C22 / C22->C60 SDV1 drops -0.0749 / -0.1814; Case 4 C0->C1 Step-1 Hold global d_max drop -0.02779); (4) Case 3 model differences vs Pandey & Kumar (2025) Sec. 4.3 documented without treating the paper peak as an equal-model target or claiming quantitative explanation of the 6x gap; and (5) honest preservation of missing production Step-1 ODBs/energy CSVs, unverified full-field Step-1 u, and deferred declarations/PDF presentation. Return exactly one json-fenced JSON response. Put mandatory top-level next_operation immediately after goal_id and before review_summary, with eight fields nested as shown in response_next_operation_example, master_goal_status OPEN if declarations/production energy logs remain open (or COMPLETE only if all THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1 criteria are met), and nonempty next_instruction_to_antigravity.",
+  "response_next_operation_example": {
+    "research_contract": {
+      "goal_id": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+      "method": "THESIS_REVIEW",
+      "operation": "thesis_chapter_correction",
+      "numerical_uncertainty": "Specify any remaining evidence gap or manuscript claim.",
+      "expected_numerical_result": "Specify the observable correction or bounded follow-up review.",
+      "indicator_type": "NOT_APPLICABLE",
+      "indicator_role": "DOCUMENT_REVIEW",
+      "causal_evidence_status": "MISSING"
+    }
+  }
+}

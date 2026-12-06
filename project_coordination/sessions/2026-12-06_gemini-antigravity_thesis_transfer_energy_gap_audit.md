@@ -55,11 +55,12 @@ After fixing two `np.bool_` JSON serialization casts (`identical_mesh`, `same`),
 
 Updated `docs/overleaf-thesis/{abstract,method-c,discussion,summary}.tex`:
 - `docs/overleaf-thesis/abstract.tex` (`F4D0E5A009AA1ECC53A2A956B2271AB019050B5BEBE68EEE55514F2C2C64090F`)
-- `docs/overleaf-thesis/method-c.tex` (`12ABC714A5800780D2E05B5A8C700CE3B0F4DC981421E225FD16AE8D7CC4F392`)
+- `docs/overleaf-thesis/method-c.tex` (`12ABC714A5800780D2E05B5A8C700CE3B0F4DC981421E225FD16AE8D7CC4F392`, updated post-Muse review to `151AD2BF3AAFBD90052B151F57A597F42BA24EDFA660A83C834FDCF812EBB6B5`)
 - `docs/overleaf-thesis/discussion.tex` (`FC364379E1BE8A8DAD4909173AB1E104A93E769915F7899218C3C564A21BF825`)
 - `docs/overleaf-thesis/summary.tex` (`F13D9A6D5372F88925E7B6C597320C0FEA8B4471A6CCBC6E4044A7653BB57497`)
 
-Recompiled `docs/overleaf-thesis/main.tex` (`pdflatex` + `bibtex` + `pdflatex` + `pdflatex` -> exits `0 0 0 0`, `60 pages`, `11,391,345` bytes, `0` errors, `0` undefined refs/citations, `warning$ -- 0` across `24` BibTeX entries, local `main.pdf` SHA-256 `A5A61B150F0FE017E0F28FBF57C8E1AE6E18CCB58918536FDB4E58386FC95B2A`; `git diff --check docs/overleaf-thesis` exited `0`).
+Initial recompile at commit `ee41e7c4fe4c71f2c9dc500f378ad0958f5e255b`: `docs/overleaf-thesis/main.pdf` SHA-256 `A5A61B150F0FE017E0F28FBF57C8E1AE6E18CCB58918536FDB4E58386FC95B2A` (`11,391,345` bytes).
+Post-`GAP-TG-01` recompile (`pdflatex` + `bibtex` + `pdflatex` + `pdflatex` -> exits `0 0 0 0`, `60 pages`, `11,391,429` bytes, `0` errors, `0` undefined refs/citations, `warning$ -- 0` across `24` BibTeX entries, local `main.pdf` SHA-256 `6C54778FB13164BAAFA4C6F2505124ED7DEFAB3CBEB196127345EBDD4F97CE67`; `git diff --check docs/overleaf-thesis` exited `0`).
 
 ---
 
@@ -69,3 +70,11 @@ Recompiled `docs/overleaf-thesis/main.tex` (`pdflatex` + `bibtex` + `pdflatex` +
 2. Full-field Step-1 reconstructed $\uvec$ equivalence remains unverified (`*INITIAL CONDITIONS, TYPE=DISPLACEMENT` unsupported on 3-layer UEL; Step-1 nodal `U` not archived).
 3. `f42_mixed_uel.for` enforces $\hist$ monotonicity without a unilateral nodal lower bound $d \ge d_{\mathrm{old}}$, allowing wake $d$ relaxation and the `JOB4->JOB5` `-6.7542%` $\Delta E_{\mathrm{frac}}$ drop.
 4. Case 3 peak-force discrepancy (`4.3318 kN` vs. `~0.7 kN`) requires a future controlled ablation (no HPC jobs in scope); `declarations.tex` and PDF presentation polish remain deferred per user directive.
+
+---
+
+## 5. Independent Guarded Bridge Review (`HND-THESIS-TRANSFER-GAP-20261206-001` & Follow-up)
+
+- Dispatched `HND-THESIS-TRANSFER-GAP-20261206-001` via `Invoke-ChatGPTBridge.ps1` (`DryRun` `20,242` chars Exit `0`; live dispatch Exit `0`, `15,225` chars saved to `project_coordination/bridge_thesis_review/HND-THESIS-TRANSFER-GAP-20261206-001.validated-response.json`).
+- Muse decision: `APPROVE` with `master_goal_status = "OPEN"` and one minor note `GAP-TG-01`: `docs/overleaf-thesis/method-c.tex` line 100 reported `[-2.06%, +0.39%]` for $\Delta E_{\mathrm{frac}}$ including alternate Cycle 1 instead of `[-2.06%, +0.96%]` (`+0.3944%` was $\Delta E_{\mathrm{tot}}$ max, `+0.9625%` was $\Delta E_{\mathrm{frac}}$ max).
+- Applied `GAP-TG-01` fix at `docs/overleaf-thesis/method-c.tex` line 100 (`[-2.06\%, +0.96\%]\text{ incl.\ alternate Cycle~1, with }\Delta E_{\mathrm{tot}} \in [-0.42\%, +0.39\%]`) and recompiled `main.pdf` cleanly (`6C54778F...`). Preparing follow-up handoff `HND-THESIS-TRANSFER-GAP-20261206-002` after committing and pushing to `origin/agy/thesis-chapter-4`.
