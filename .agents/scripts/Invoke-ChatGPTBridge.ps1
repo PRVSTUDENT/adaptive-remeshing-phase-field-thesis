@@ -203,15 +203,16 @@ Action Required: User must connect university eduVPN on workstation and complete
             # Resume the same published transaction only; never republish, paste, or
             # silently substitute the current rules for its original packet.
             if (Test-Path -LiteralPath $lockFile) { throw 'BRIDGE_RESUME_LOCK_RECONCILIATION_REQUIRED' }
-            if (-not (Test-Path -LiteralPath $requestReady -PathType Leaf) -or
-                (Test-Path -LiteralPath $requestTmp) -or (Test-Path -LiteralPath $responseTmp)) { throw 'BRIDGE_RESUME_TRANSACTION_INCOMPLETE' }
-            $saved=[IO.File]::ReadAllText($requestReady,[Text.Encoding]::UTF8)
-            if ($saved -cne $assembledPrompt) { throw 'BRIDGE_RESUME_ORIGINAL_PACKET_MISMATCH' }
+            if ((Test-Path -LiteralPath $requestTmp) -or (Test-Path -LiteralPath $responseTmp)) { throw 'BRIDGE_RESUME_TRANSACTION_INCOMPLETE' }
+            $hasReady=Test-Path -LiteralPath $requestReady -PathType Leaf
+            if (-not $hasReady -and -not (Test-Path -LiteralPath $responseReady -PathType Leaf)) { throw 'BRIDGE_RESUME_TRANSACTION_INCOMPLETE' }
+            $saved=$assembledPrompt
+            if ($hasReady -and [IO.File]::ReadAllText($requestReady,[Text.Encoding]::UTF8) -cne $saved) { throw 'BRIDGE_RESUME_ORIGINAL_PACKET_MISMATCH' }
             $matches=@(Get-ChildItem -LiteralPath $archiveDir -Filter "request_*_$HandoffId.txt" -File | Where-Object {
                 [IO.File]::ReadAllText($_.FullName,[Text.Encoding]::UTF8) -ceq $saved
             })
             if ($matches.Count -ne 1) { throw 'BRIDGE_RESUME_ARCHIVE_MISMATCH' }
-            $bridgePublishedAt=[DateTimeOffset]::new((Get-Item -LiteralPath $requestReady).LastWriteTimeUtc)
+            $bridgePublishedAt=[DateTimeOffset]::new($matches[0].LastWriteTimeUtc)
             $lockContent=[ordered]@{bridge_handoff_id=$HandoffId;locked_at=(Get-Date).ToString('o');pid=$PID;process_started_utc=(Get-Process -Id $PID).StartTime.ToUniversalTime().ToString('o')} | ConvertTo-Json -Compress
             [IO.File]::WriteAllText($lockFile,$lockContent,[Text.UTF8Encoding]::new($false))
             $ownsLockFile=$true
@@ -225,8 +226,9 @@ Action Required: User must connect university eduVPN on workstation and complete
             $archResponse=Join-Path $archiveDir (('response_resume_{0}_{1}_{2}.json' -f (Get-Date -Format 'yyyyMMdd_HHmmss'),$HandoffId,[guid]::NewGuid().ToString('N')))
             [IO.File]::WriteAllText($archResponse,$responseRaw,[Text.UTF8Encoding]::new($false))
             $replyText=Read-BridgeValidatedReply -Raw $responseRaw -Packet $bridgePacket -PublishedAt $bridgePublishedAt
-            if ([IO.File]::ReadAllText($requestReady,[Text.Encoding]::UTF8) -cne $saved -or [IO.File]::ReadAllText($responseReady,[Text.Encoding]::UTF8) -cne $responseRaw) { throw 'BRIDGE_RESUME_TRANSACTION_CHANGED' }
-            Remove-Item -LiteralPath $responseReady,$requestReady -Force
+            if (($hasReady -and (-not (Test-Path -LiteralPath $requestReady) -or [IO.File]::ReadAllText($requestReady,[Text.Encoding]::UTF8) -cne $saved)) -or [IO.File]::ReadAllText($responseReady,[Text.Encoding]::UTF8) -cne $responseRaw) { throw 'BRIDGE_RESUME_TRANSACTION_CHANGED' }
+            Remove-Item -LiteralPath $responseReady -Force
+            if ($hasReady) { Remove-Item -LiteralPath $requestReady -Force }
             Write-Host "[Bridge] Resumed and validated original handoff $HandoffId."
             return $replyText
         }

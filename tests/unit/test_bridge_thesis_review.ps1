@@ -73,4 +73,8 @@ if (-not ((Test-Path $ready) -and (Test-Path (Join-Path $dir 'bridge_response.re
 $validated=Invoke-ChatGPTBridge -PromptText $original -HandoffId $id -TaskId $task -BridgeDir $dir -Resume -TimeoutMinutes 0
 if (($validated|ConvertFrom-Json).correlation_id -cne $id -or (Test-Path $ready)) { throw 'Valid resume failed' }
 Write-Output 'PASS original transaction resumes without republication; invalid evidence remains preserved'
+[IO.File]::WriteAllText((Join-Path $dir 'bridge_response.ready'),(Response (Inner)),[Text.UTF8Encoding]::new($false))
+$validated=Invoke-ChatGPTBridge -PromptText $original -HandoffId $id -TaskId $task -BridgeDir $dir -Resume -TimeoutMinutes 0
+if (($validated|ConvertFrom-Json).correlation_id -cne $id -or (Test-Path (Join-Path $dir 'bridge_response.ready'))) { throw 'Consumed-request resume failed' }
+Write-Output 'PASS response resumes against archived request after PAD consumes ready file'
 Write-Output 'ALL THESIS BRIDGE TESTS PASS'
