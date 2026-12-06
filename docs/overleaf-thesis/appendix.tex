@@ -24,7 +24,7 @@ Executing simulations requires Abaqus/CAE and Abaqus/Standard (validated on Abaq
     \hline
     \textbf{Repository Path} & \textbf{Role} \tabularnewline
     \hline
-    \raggedright \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak f42\_\allowbreak mixed\_\allowbreak uel.for} & Frozen three-layer AT2 \texttt{UEL}/\texttt{UMAT} Fortran module (volumetric--deviatoric driving split; \texttt{CE8D5EDC} / \texttt{D9C47D11}). \tabularnewline
+    \raggedright \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak f42\_\allowbreak mixed\_\allowbreak uel.for} & Frozen three-layer AT2 \texttt{UEL}/\texttt{UMAT} Fortran module (hybrid positive-trace Lam\'e + full-strain driving, isotropic stiffness; \texttt{CE8D5EDC} / \texttt{D9C47D11}). \tabularnewline
     \raggedright \texttt{configs/\allowbreak remeshing/\allowbreak f1728\_\allowbreak case*.json} & Benchmark geometry, material ($\lzero, \Gc, E, \nu, k$), loading, and \texttt{RemeshingRule} parameter manifests (\texttt{case5} maps to thesis Case~4). \tabularnewline
     \raggedright \texttt{scripts/\allowbreak remeshing/\allowbreak generalized\_\allowbreak 2d\_\allowbreak adaptive\_\allowbreak framework\_\allowbreak driver\_\allowbreak selection\_\allowbreak f1852.py} & Shared one-shot driver selecting damage-envelope (\texttt{f1849}) or native \texttt{MISESERI} (\texttt{f1846}) branches (Chapter~\ref{ch:MethodA}). \tabularnewline
     \raggedright \texttt{scripts/\allowbreak remeshing/\allowbreak run\_\allowbreak f1852\_\allowbreak case.py} & One-shot case runner consuming donor snapshots and writing physical receiver meshes plus \texttt{audit.json}. \tabularnewline
