@@ -1,0 +1,55 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-THESIS-THREEWAY-20261206-001",
+    "task_id":  "THESIS-THREE-WAY-REVIEW-20261206",
+    "title":  "Independent review of AGY thesis edits, research-paper quality and evidence",
+    "research_contract":  {
+                              "goal_id":  "THESIS_THREE_WAY_REVIEW_V1",
+                              "method":  "THESIS_REVIEW",
+                              "operation":  "thesis_chapter_review",
+                              "numerical_uncertainty":  "AGY made corrections to Method C and discussion; numerical and storage claims need independent verification against committed evidence. The Case 3 force discrepancy and missing transfer audits remain unresolved.",
+                              "expected_numerical_result":  "Identify evidence-backed corrections and clearly distinguish verified findings from inaccessible evidence and unresolved research limitations.",
+                              "indicator_type":  "NOT_APPLICABLE",
+                              "indicator_role":  "DOCUMENT_REVIEW",
+                              "causal_evidence_status":  "MISSING"
+                          },
+    "commit_sha":  "f68834485cde47b6fe205d4dca9fbc026dcf341f",
+    "review_artifacts":  [
+                             {
+                                 "repository_path":  "docs/overleaf-thesis/method-a.tex",
+                                 "sha256":  "AC1FC5A623ECE569A3201A009C65C3306EFFF6A8C278610107EF142FD0DF7108",
+                                 "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f68834485cde47b6fe205d4dca9fbc026dcf341f/docs/overleaf-thesis/method-a.tex"
+                             },
+                             {
+                                 "repository_path":  "docs/overleaf-thesis/method-c.tex",
+                                 "sha256":  "9EA47BA83755F4E4549BD89D690FA8BFEBE910B20B29B6E718AE65E8B8E1CFE1",
+                                 "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f68834485cde47b6fe205d4dca9fbc026dcf341f/docs/overleaf-thesis/method-c.tex"
+                             },
+                             {
+                                 "repository_path":  "docs/overleaf-thesis/discussion.tex",
+                                 "sha256":  "9E4D995EF62C6CED740CC3C1BA1CC3ED4E6E35FB73790209D1A96C7B7C07BFBD",
+                                 "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f68834485cde47b6fe205d4dca9fbc026dcf341f/docs/overleaf-thesis/discussion.tex"
+                             },
+                             {
+                                 "repository_path":  "docs/overleaf-thesis/summary.tex",
+                                 "sha256":  "65508FCD3B03F925D5CA24D7C6E01022A720AD71CCE04E26C0B67843539FCD58",
+                                 "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f68834485cde47b6fe205d4dca9fbc026dcf341f/docs/overleaf-thesis/summary.tex"
+                             },
+                             {
+                                 "repository_path":  "docs/overleaf-thesis/appendix.tex",
+                                 "sha256":  "AA67B1A73B2AAEB82633BD1CA264064C670F08C36B1CB45706CDB744CE18F76A",
+                                 "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f68834485cde47b6fe205d4dca9fbc026dcf341f/docs/overleaf-thesis/appendix.tex"
+                             }
+                         ],
+    "uncommitted_compiled_pdf":  {
+                                     "path":  "docs/overleaf-thesis/main.pdf",
+                                     "sha256":  "5057E3B37C29EF76426303EBB43F8E0E44ADC8607AF3E6541FE58AEA7836CB27",
+                                     "availability":  "LOCAL_ONLY_NOT_ATTACHED; do not claim independent PDF visual inspection unless actually accessible"
+                                 },
+    "audit_evidence":  [
+                           "AGY changes are commit f68834485cde47b6fe205d4dca9fbc026dcf341f; compare with its parent and inspect project_coordination/sessions/2026-12-06_gemini-antigravity_thesis_agy_pass1.md",
+                           "Source evidence includes results/validation/cost_analysis_extended/case3_method_c_metrics.json and case5_method_c_metrics.json, results/validation/post_meeting_dec2/case3_sensitivity_w15_vs_w10_bundle.json, models/pandey_kumar_mode1/f42_mixed_uel.for and docs/validation/F1859_FOUR_BENCHMARK_REFERENCE_COMPARISON_REPORT.md at the same commit"
+                       ],
+    "request":  "This is an interim independent review of AGY first-pass edits, not final approval of the thesis. Independently open the commit-pinned source and evidence; verify the changes and inspect for mistakes, internal inconsistencies, unjustified conclusions, case naming, overstatement, and improvements or reductions needed for research-paper standards. Do not invent access to evidence. Identify precise file/line corrections, severity, and supporting evidence; preserve the Case 3 force discrepancy and distinguish transfer screening from full conservation. Chapters 1 and 2 are incomplete by design. Return INSUFFICIENT_EVIDENCE if source access is insufficient. The collaboration remains OPEN until AGY addresses both Muse and Codex reviews and Muse confirms the final revision. Return exactly one json-fenced JSON response with protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, decision, review_summary, evidence, master_goal_status OPEN, next_instruction_to_antigravity, and next_operation using the same research_contract schema."
+}
