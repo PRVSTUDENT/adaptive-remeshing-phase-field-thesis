@@ -2,10 +2,11 @@
 \label{ch:MethodC}
 
 \section{Motivation and contribution}
-
-The seven-void benchmark is called Case~4 in this thesis; the underlying project records, job names, and data files retain their historical Case~5 identifiers for traceability.
-
 \label{sec:MethodC-Motivation}
+
+
+
+% mapping note placed in Section 4.3 near Table 4.2
 
 Chapter~\ref{ch:MethodA} showed that the one-shot error-driven refinement strategy of \citet{PandeyKumar2025} resolves crack initiation when the fracture path stays close to its coarse-mesh stress estimate. Once propagation involves pronounced curving, void arrest, secondary ligament re-nucleation, or snap-back, a single pre-analysis mesh can either stall before severance or demand excessive uniform refinement across the whole corridor ($\hrefine < \lzero/2$). In Case~3, both the one-shot adapted mesh and broad fixed area-refined mesh ($146{,}747$ elements) stalled near peak onset under monotonic \texttt{*STATIC} control; in Case~4, broad area refinement required $155{,}054$ elements.
 
@@ -102,7 +103,9 @@ A failed force-continuity diagnostic in~\eqref{eq:ch4-gates} signals a boundary-
 \section{Benchmark setup}
 \label{sec:MethodC-Setup}
 
-All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3}, unit thickness $t = 1.0\,\mathrm{mm}$), $E = 210\,\mathrm{GPa}$, $\nu = 0.3$, and $k = 10^{-7}$. Tables~\ref{tab:ch4-setup-geom} and~\ref{tab:ch4-setup-ctrl} separate geometry/material definitions from boundary conditions, loading schedules, and mapping rules; full coordinate boxes and solver card parameters are archived in Appendix~\ref{app:corridors}. Verification against the actual input decks confirms two specific implementation details: first, in Case~3 \texttt{transfer\_\allowbreak nodal\_\allowbreak fields} and \texttt{transfer\_\allowbreak gp\_\allowbreak history}, quadrilateral natural coordinates use $\xi, \eta \in [-1, 1]^2$ (with triangles in normalized barycentric coordinates), whereas Cases~1, 2, and~4 use $3\times 3$ binned nearest-neighbor/GP lookups (\texttt{bin\_size = 0.0500 mm}); second, in Cases~1 and~2 both normal and adaptive decks constrain $u_x = 0$ across all top-edge nodes \texttt{N\_TOP} while coupling $u_y$ to \texttt{N\_RP}, whereas Case~4 adaptive decks constrain $u_x = 0$ only at the bottom-left pin and \texttt{N\_RP} (and at \texttt{N\_TOP} in fixed \texttt{build\_case5\_\allowbreak normal\_deck.py}).
+\paragraph*{Case numbering and provenance mapping.} Thesis Case~4 is the seven-hole problem, corresponding to Case~5 in \citet{PandeyKumar2025} (Section~4.6) and to the repository's \texttt{case5} artifacts (config \texttt{f1728\_\allowbreak case5\_\allowbreak seven\_\allowbreak hole.json}, fixed deck builder \texttt{build\_\allowbreak case5\_\allowbreak normal\_\allowbreak deck.py}, job IDs \texttt{1425107}, \texttt{1425228}, \texttt{1425705}, \texttt{1425158}, \texttt{1425936/37}, and \texttt{case5\_*} metrics files). It is renumbered to Case~4 in this thesis so the four Mode-I benchmarks run sequentially as Cases~1--4.
+
+All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3}, unit thickness $t = 1.0\,\mathrm{mm}$), $E = 210\,\mathrm{GPa}$, $\nu = 0.3$, and $k = 10^{-7}$. Tables~\ref{tab:ch4-setup-geom} and~\ref{tab:ch4-setup-ctrl} separate geometry/material definitions from boundary conditions, loading schedules, and mapping rules; full coordinate boxes and solver card parameters are archived in Appendix~\ref{app:corridors}. Verification against the actual input decks confirms two specific implementation details: first, in Case~3 \texttt{transfer\_\allowbreak nodal\_\allowbreak fields} and \texttt{transfer\_\allowbreak gp\_\allowbreak history}, quadrilateral natural coordinates use $\xi, \eta \in [-1, 1]^2$ (with triangles in normalized barycentric coordinates), whereas Cases~1, 2, and~4 use $3\times 3$ binned nearest-neighbor/GP lookups (\texttt{bin\_size = 0.0500 mm}); second, in Cases~1 and~2 both normal and adaptive decks constrain $u_x = 0$ across all top-edge nodes \texttt{N\_TOP} while coupling $u_y$ to \texttt{N\_RP}, whereas Case~4 adaptive decks constrain $u_x = 0$ only at the bottom-left pin and \texttt{N\_RP} (and at \texttt{N\_TOP} in fixed \texttt{build\_\allowbreak case5\_\allowbreak normal\_\allowbreak deck.py}).
 
 \begin{table}[htbp]
   \centering
@@ -147,7 +150,7 @@ All four benchmarks use 2D plane-strain kinematics (\texttt{CPE4}/\texttt{CPE3},
 \section{Benchmark results}
 \label{sec:MethodC-Results}
 
-Figures~\ref{fig:ch4-meshes-cases12} and~\ref{fig:ch4-meshes-cases35} contrast the fixed area-refined meshes against the adaptive meshes ($d \ge 0.5$ path highlighted). Only Case~4's $155{,}054$-element fixed mesh exceeded the $N_{\mathrm{capacity}} = 150{,}000$ array bound of \texttt{CE8D5EDC} (requiring \texttt{D9C47D11}), whereas Case~3's $146{,}747$-element fixed mesh remained below $150{,}000$ and stalled due to monotonic \texttt{*STATIC} increment cutbacks. Table~\ref{tab:ch4-benchmark-outcomes} compiles the primary benchmark comparisons (secondary local/sensitivity variants are archived in Appendix~\ref{app:run-inventory}), and Table~\ref{tab:ch4-transfer-gates} documents every Step-1 transfer-gate outcome.
+Figures~\ref{fig:ch4-meshes-cases12} and~\ref{fig:ch4-meshes-cases34} contrast the fixed area-refined meshes against the adaptive meshes ($d \ge 0.5$ path highlighted). Only Case~4's $155{,}054$-element fixed mesh exceeded the $N_{\mathrm{capacity}} = 150{,}000$ array bound of \texttt{CE8D5EDC} (requiring \texttt{D9C47D11}), whereas Case~3's $146{,}747$-element fixed mesh remained below $150{,}000$ and stalled due to monotonic \texttt{*STATIC} increment cutbacks. Table~\ref{tab:ch4-benchmark-outcomes} compiles the primary benchmark comparisons (secondary local/sensitivity variants are archived in Appendix~\ref{app:run-inventory}), and Table~\ref{tab:ch4-transfer-gates} documents every Step-1 transfer-gate outcome.
 
 \begin{figure}[htbp]
   \centering
@@ -158,9 +161,9 @@ Figures~\ref{fig:ch4-meshes-cases12} and~\ref{fig:ch4-meshes-cases35} contrast t
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{figures/fig_ch4_meshes_cases35.png}
+  \includegraphics[width=0.90\textwidth]{figures/fig_ch4_meshes_cases34.png}
   \caption{Cases~3 and~4 fixed broad-zone meshes versus incremental adaptive meshes ($d \ge 0.5$): peak element counts drop by $81.9\%$ in Case~3 ($146{,}747$ fixed vs.\ $26{,}611$ HPC) and $89.9\%$ in Case~4 ($155{,}054$ fixed requiring \texttt{D9C47D11} vs.\ $15{,}708$ geometry-prescribed corridor).}
-  \label{fig:ch4-meshes-cases35}
+  \label{fig:ch4-meshes-cases34}
 \end{figure}
 
 \begin{table}[htbp]
@@ -277,20 +280,20 @@ Figures~\ref{fig:ch4-case1-contours} and~\ref{fig:ch4-case2-contours} show damag
 
 \subsection{Case 4: Seven-void plate and unequal-endpoint RIKS comparison}
 
-\textbf{Observation:} Using \texttt{D9C47D11} ($N_{\mathrm{capacity}}=200{,}000$), fixed \texttt{*STATIC} (\texttt{1425228}) stalled at $u_2 = 0.00583\,\mathrm{mm}$, whereas \texttt{*STATIC, RIKS} (\texttt{1425705}) traversed $25$ snap-back reversals to $0.000838\,\mathrm{kN}$ ($99.89\%$ drop, $28{,}601\,\mathrm{s}$ solver wall time, Figure~\ref{fig:ch4-case5-riks}). The 5-cycle adaptive run (\texttt{1425158}, $15{,}708$-el geometry-prescribed corridor) matched peak load ($0.7458$ vs.\ $0.7437\,\mathrm{kN}$) in $791.3\,\mathrm{s}$ solver wall time, \textbf{stopping early at $u_2 = 0.00705\,\mathrm{mm}$ ($80.92\%$ load drop)}. A local 11-cycle run reached $x_{\mathrm{tip}}=1.000\,\mathrm{mm}$ while retaining $0.0799\,\mathrm{kN}$ ($89.30\%$ drop). Figure~\ref{fig:ch4-case5-contours} (smoothed regenerated ODBs \texttt{1425936}/\texttt{1425937}) shows a visually comparable upper five-void coalescence sequence over the shared 5-cycle window. Because endpoints are not comparable, no runtime speedup ratio is reported for Case~4.
+\textbf{Observation:} For Case~4 (Case~5 in \citet{PandeyKumar2025}, Section~4.6), using \texttt{D9C47D11} ($N_{\mathrm{capacity}}=200{,}000$), fixed \texttt{*STATIC} (\texttt{1425228}) stalled at $u_2 = 0.00583\,\mathrm{mm}$, whereas \texttt{*STATIC, RIKS} (\texttt{1425705}) traversed $25$ snap-back reversals to $0.000838\,\mathrm{kN}$ ($99.89\%$ drop, $28{,}601\,\mathrm{s}$ solver wall time, Figure~\ref{fig:ch4-case4-riks}). The 5-cycle adaptive run (\texttt{1425158}, $15{,}708$-el geometry-prescribed corridor) matched peak load ($0.7458$ vs.\ $0.7437\,\mathrm{kN}$) in $791.3\,\mathrm{s}$ solver wall time, \textbf{stopping early at $u_2 = 0.00705\,\mathrm{mm}$ ($80.92\%$ load drop)}. A local 11-cycle run reached $x_{\mathrm{tip}}=1.000\,\mathrm{mm}$ while retaining $0.0799\,\mathrm{kN}$ ($89.30\%$ drop). Figure~\ref{fig:ch4-case4-contours} (smoothed regenerated ODBs \texttt{1425936}/\texttt{1425937}) shows a visually comparable upper five-void coalescence sequence over the shared 5-cycle window. Because endpoints are not comparable, no runtime speedup ratio is reported for Case~4.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_ch4_case5_riks_comparison.pdf}
+  \includegraphics[width=\textwidth]{figures/fig_ch4_case4_riks_comparison.pdf}
   \caption{Case~4 seven-void plate comparison (1~CPU, 8~GB allocation; unified curve colors): (a)~$\abs{\rf_2}$--$u_2$ curves for stalled \texttt{*STATIC}, severed \texttt{RIKS}, and partial 5-cycle adaptive; (b)~unequal-endpoint solver wall times and peak elements.}
-  \label{fig:ch4-case5-riks}
+  \label{fig:ch4-case4-riks}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_ch4_case5_damage_contours.png}
+  \includegraphics[width=\textwidth]{figures/fig_ch4_case4_damage_contours.png}
   \caption{Case~4 spatial damage evolution ($0 \le \damage \le 1$, interpolated from regenerated ODB \texttt{SDV1}, jobs \texttt{1425936} and \texttt{1425937}; peaks match original runs to $<0.0001\%$), matched by fracture stage through the 5-cycle adaptive endpoint.}
-  \label{fig:ch4-case5-contours}
+  \label{fig:ch4-case4-contours}
 \end{figure}
 
 \section{Representative computational cost analysis}

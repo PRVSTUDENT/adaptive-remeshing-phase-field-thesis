@@ -345,7 +345,7 @@ def build_case5():
         "Seven-hole plate ($1.0 \\times 1.0$ mm, $h_{\\mathrm{ref}}=0.0035$ mm); panels matched by fracture stage (155,054 fixed RIKS vs. $2{,}566 \\to 15{,}708$ adaptive elements)",
         "(a) Standard Normal RIKS\n(1425936, 155,054 el)",
         "(b) Proposed Adaptive\n(1425937, 2.6k$\\to$15.7k el)",
-        OUT_DIR / "fig_ch4_case5_damage_contours.png",
+        OUT_DIR / "fig_ch4_case4_damage_contours.png",
     )
 
 

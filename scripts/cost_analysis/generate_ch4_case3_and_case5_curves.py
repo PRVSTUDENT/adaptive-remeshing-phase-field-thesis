@@ -32,7 +32,7 @@ ROOT = Path(r"D:\Master thesis\Adaptive remeshing")
 C3_BUNDLE = ROOT / "results/validation/post_meeting_dec2/case3_sensitivity_w15_vs_w10_bundle.json"
 C5_BUNDLE = ROOT / "results/validation/normal_baseline_resolution/case5_riks_vs_method_c_bundle.json"
 OUT_C3 = ROOT / "docs/overleaf-thesis/figures/fig_ch4_case3_sensitivity.pdf"
-OUT_C5 = ROOT / "docs/overleaf-thesis/figures/fig_ch4_case5_riks_comparison.pdf"
+OUT_C5 = ROOT / "docs/overleaf-thesis/figures/fig_ch4_case4_riks_comparison.pdf"
 
 
 def make_case3():
