@@ -1,0 +1,56 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-THESIS-CH3-METHODA-002",
+    "task_id":  "THESIS-CHAPTER3-METHODA-V1",
+    "title":  "Independent Chapter 3 figure and review-evidence clarification",
+    "research_contract":  {
+                              "goal_id":  "THESIS_CHAPTER3_METHODA_V1",
+                              "method":  "THESIS_REVIEW",
+                              "operation":  "thesis_chapter_review",
+                              "numerical_uncertainty":  "The earlier review did not document figure inspection and repeated stale transport statements; verify the committed figures and review evidence.",
+                              "expected_numerical_result":  "Independently inspect both commit-pinned figures, report specific visible features and check the numerical source evidence; otherwise classify evidence as insufficient.",
+                              "indicator_type":  "NOT_APPLICABLE",
+                              "indicator_role":  "DOCUMENT_REVIEW",
+                              "causal_evidence_status":  "MISSING"
+                          },
+    "commit_sha":  "942d2987cb535ade54a4651a019daf1ab2e572a0",
+    "review_artifacts":  [
+                             {
+                                 "repository_path":  "docs/overleaf-thesis/method-a.tex",
+                                 "sha256":  "AC1FC5A623ECE569A3201A009C65C3306EFFF6A8C278610107EF142FD0DF7108",
+                                 "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/942d2987cb535ade54a4651a019daf1ab2e572a0/docs/overleaf-thesis/method-a.tex",
+                                 "http_status_verified":  200
+                             },
+                             {
+                                 "repository_path":  "docs/overleaf-thesis/figures/fig_ch3_meshes_f1852.png",
+                                 "sha256":  "3365C99DB55A2BD67DBA9590AFCE556FA6D1787DEF12F8A4F8E8A933B6226855",
+                                 "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/942d2987cb535ade54a4651a019daf1ab2e572a0/docs/overleaf-thesis/figures/fig_ch3_meshes_f1852.png",
+                                 "http_status_verified":  200
+                             },
+                             {
+                                 "repository_path":  "docs/overleaf-thesis/figures/fig_ch3_f1859_rf_curves.pdf",
+                                 "sha256":  "E34C3F79C620B770BF189684DB77815EB44DEB25DA4CA45D1448B6CEA7795C98",
+                                 "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/942d2987cb535ade54a4651a019daf1ab2e572a0/docs/overleaf-thesis/figures/fig_ch3_f1859_rf_curves.pdf",
+                                 "http_status_verified":  200
+                             }
+                         ],
+    "uncommitted_compiled_pdf":  {
+                                     "path":  "docs/overleaf-thesis/main.pdf",
+                                     "sha256":  "858A134225333E7601F3267320781FA9B00A68E99664A6BF9015B60AAF6A0B18",
+                                     "availability":  "LOCAL_ONLY_NOT_ATTACHED; do not claim independent PDF visual inspection unless actually accessible"
+                                 },
+    "audit_evidence":  [
+                           "docs/validation/F1859_FOUR_BENCHMARK_REFERENCE_COMPARISON_REPORT.md at commit 93ad1e079f4bd6afe20cf4dc094e430ac2cfd4d7",
+                           "project_coordination/HPC_JOB_LEDGER.csv and committed F1859 extracted CSV records; raw solver logs are missing"
+                       ],
+    "acceptance_criteria":  [
+                                "Independently inspect commit-pinned chapter and figures; check quantitative claims and cite source evidence.",
+                                "Distinguish actual native MISESERI from damage sizing, preserve failed jobs and missing evidence.",
+                                "Treat other thesis chapters as unfinished; check the stated Chapter 4 and 5 consistency observations without changing them.",
+                                "Recommend APPROVE only if chapter review success criteria are actually met; otherwise identify corrections or missing evidence."
+                            ],
+    "request":  "This is a new bounded clarification after the first response was successfully received and validated through the guarded v19 bridge. Do not repeat earlier policy-v18 or manual-paste diagnoses. Independently OPEN and VISUALLY INSPECT both commit-pinned image/figure artifacts; for each identify concrete visual features and any limitations, and distinguish verified source data from reported values. The PDF was not attached to this handoff: do not claim to have received or inspected it unless actually available in your current context. If images or needed numerical evidence cannot be inspected, return INSUFFICIENT_EVIDENCE and OPEN with a bounded next instruction. Return exactly one json-fenced JSON response with protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, decision, review_summary, evidence, master_goal_status, next_instruction_to_antigravity and, if OPEN, next_operation containing the same research_contract schema. COMPLETE requires independent evidence for the stated review criteria.",
+    "prior_handoff_id":  "HND-THESIS-CH3-METHODA-001",
+    "prior_response_sha256":  "A27EB5A4508A33554326BCB4C12D153A8D00FA9CCB7566D784C61EFEAC975F91"
+}

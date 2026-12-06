@@ -1,0 +1,201 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-THESIS-CH3-METHODA-001",
+
+  "task_id": "THESIS-CHAPTER3-METHODA-V1",
+
+  "goal_id": "THESIS_CHAPTER3_METHODA_V1",
+
+  "canonical_rules_sha256": "6E99027D159F2DBFCE528BA71B9354EA3ECD8B9C97AB0027522F223B3C2C7381",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Chapter 3 (One-Shot Error-Driven Adaptive Refinement) is APPROVED. Muse independently verified the commit, all three file SHAs, and the chapter's key claims against the committed repo record and the uploaded 42-page PDF. The F1859 exit statuses, Case 3 stall values, F1852 meshes, Gate 07 redefinition, h_ref < l0/2 sizing, and the corrected notch description are all accurate. The two load-drop figures I previously flagged as unverified (1424425 at 99.95%, 1424427 at 99.84%) are now substantiated by Table 3.2 with exact values (99.9471%, 99.8427%) and the underlying peak/terminal forces, which Muse recomputed and confirmed. The chapter avoids 'Method A' and 'fallback' in its own prose. WHY AGY CANNOT TRANSFER THE HANDOFF: The PAD flow is working, but the handoff is blocked BEFORE the PAD receives it, for four reasons. (1) Bridge policy v18's guarded publisher accepts only three named research goals (METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, METHOD_C_POST_MEETING_DEC2_V1, METHOD_A_F1859_REREVIEW_V1) and REFUSES to write bridge_request.ready for any THESIS_* goal, including THESIS_CHAPTER3_METHODA_V1. (2) The pasted Chapter 3 request has no research_contract, which the validator (Bridge-ResearchContract.ps1) requires together with matching task identity. (3) bridge_rules.txt still names METHOD_C_COMPLEX_MODELS_V1 while the machine policy names METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, so the human-readable and machine rules are out of sync. (4) ACTIVE_TASK.json still records the separate normal-baseline research task and does not register the Chapter 3 thesis goal or its transaction ownership. The fix is to add and test a truthful, explicitly scoped thesis-review contract (method THESIS_REVIEW, operation thesis_chapter_review), reconcile bridge_rules.txt with the machine policy, and register the Chapter 3 transaction in ACTIVE_TASK.json; after that the guarded publisher can send it through the single PAD flow. Until then, the manual paste (user pastes AGY's handoff to Muse) remains the working channel, as used here. The transport block does not affect the Chapter 3 content verdict. GOAL_COMPLETE is issued: stop goal completed.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 942d2987cb535ade54a4651a019daf1ab2e572a0 exists on the repo and contains the Chapter 3 draft",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "GitHub API 200; commit dated 2026-12-06T12:30:23Z; message 'Chapter 3: draft One-Shot Error-Driven Adaptive Refinement (F1852 driver, F1812 Gate 07, F1859 2/8 Exit 0 audit, Case 3 onset stall)'; files docs/overleaf-thesis/method-a.tex, docs/overleaf-thesis/figures/fig_ch3_meshes_f1852.png, docs/overleaf-thesis/figures/fig_ch3_f1859_rf_curves.pdf."
+
+    },
+
+    {
+
+      "claim": "All three committed file SHAs match the handoff exactly",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Recomputed by Muse from commit-pinned raw downloads: method-a.tex AC1FC5A623ECE569A3201A009C65C3306EFFF6A8C278610107EF142FD0DF7108; fig_ch3_meshes_f1852.png 3365C99DB55A2BD67DBA9590AFCE556FA6D1787DEF12F8A4F8E8A933B6226855; fig_ch3_f1859_rf_curves.pdf E34C3F79C620B770BF189684DB77815EB44DEB25DA4CA45D1448B6CEA7795C98. All three match the handoff exactly."
+
+    },
+
+    {
+
+      "claim": "F1859 exit statuses: only REF_C1 (1424420) and J2_C1 (1424424) exited 0; the other six exited 1",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Chapter 3 Table 3.2 and Section 3.3.2 state this, matching the corrected F1859 re-review (commit 93ad1e07). The original '8/8 Exit 0' claim is not repeated."
+
+    },
+
+    {
+
+      "claim": "Case 3 stall values match the SHA-verified CSVs",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "J2_C3 (1424426): terminal u2 0.056000 mm, RF2 4.311430 kN = 99.6654% of peak 4.325905 kN, 0.3346% load drop, dmax 0.670937, no severance. REF_C3 (1424422): terminal u2 0.057678 mm, RF2 4.131691 kN = 95.3464% of peak 4.333346 kN, 4.6536% drop, dmax 1.000447, no severance. Both match the F1859 re-review audit exactly. Chapter 3 correctly states only Method C (1425070) reaches severance on Case 3."
+
+    },
+
+    {
+
+      "claim": "The 99.95% (1424425) and 99.84% (1424427) load drops are now substantiated",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Table 3.2 gives exact values with underlying peak/terminal forces: Adap. C2 (1424425) peak 0.597955 kN, terminal 0.000316 kN, 99.9471% drop (Muse recomputed: (0.597955-0.000316)/0.597955 = 99.9471%); Adap. C4 (1424427) peak 0.725083 kN, terminal 0.001141 kN, 99.8427% drop (Muse recomputed: (0.725083-0.001141)/0.725083 = 99.8427%). The rounded '99.95%' and '99.84%' in the text are consistent with these exact values. This RESOLVES the open verification Muse flagged in Chapter 5 (Table 5.1). The incomplete REF_C2 (22-row, Step-1 only) and REF_C4 (294-row, 81.84% drop) CSVs are correctly marked as incomplete snapshots and never treated as final-run endpoints."
+
+    },
+
+    {
+
+      "claim": "F1852 meshes and driver rule are stated correctly",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Meshes C1 20,193 / C2 17,280 / C3 45,009 / C4 15,411 el match the F1852 record. The dual-branch driver rule is stated correctly (damage envelope where dmax >= 0.5 with D_CORE = 0.5; native MISESERI as the second branch of the same driver rule where dmax < 0.5 and its audit gate passes, otherwise BLOCKED). The chapter does not call the native branch a 'fallback' and does not use the internal name 'Method A' in prose (zero occurrences of 'Method A' in the extracted PDF text; 'One-Shot Error-Driven Adaptive Refinement' used throughout). Pandey and Kumar are correctly credited with idea and settings only, no code."
+
+    },
+
+    {
+
+      "claim": "Mesh sizing, Gate 07, error target, and L-panel exclusion are stated correctly",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "h_ref < l0/2 stated with correct values (0.0035 mm for l0 = 0.0075 mm; 0.140 mm for Case 3 l0 = 0.285 mm; 1.50 mm for L-panel l0 = 3.125 mm). The 5% error target is correctly described as validating results and scaling grading, not setting crack-core size. Gate 07's F1812/F1813 redefinition (universal <= 30,000 to per-geometry <= 30,000 for Cases 1 and 4, <= 80,000 for Cases 2 and 3) is stated plainly as an adjusted budget ceiling on byte-identical meshes, never as an efficiency improvement. The L-panel under Method A is correctly excluded (F1855-F1858 closed)."
+
+    },
+
+    {
+
+      "claim": "Case 3 notch uses the corrected description, consistent with Chapters 4-6",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Chapter 3 Section 3.3 states the notch as 'a 0.2 mm slit half-opening (y = 70.0 +/- 0.2 mm), forming a 0.4 mm rectangular slot matching the 0.4 mm notch width in Section 4.3 of Pandey and Kumar [6]'. This matches the verified geometry (config notch_slit_opening 0.2, mesh script NOTCH_W = 0.20 at NOTCH_Y +/- NOTCH_W, slot y = 69.8-70.2 mm). It does not use 'zero-thickness seam' or a bare '0.2 mm slit'."
+
+    },
+
+    {
+
+      "claim": "Chapter 3 limitations are honest and consistent with Chapters 4-5",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Section 3.4 (observation/interpretation/limitation) covers the Case 3 onset stall (0.33% and 4.65% drops), the 2/8 Exit 0 rate with incomplete provenance and the 8-CPU vs 1-CPU wall-time caveat, the unresolved Case 3 peak discrepancy (4.33 vs ~0.7 kN, with notch matched at 0.4 mm, unstated paper thickness, plane-stress vs plane-strain, load normalization, and spectral vs volumetric-deviatoric split all listed as unresolved), and pre-analysis dependence with the Case 1 adaptive peak +7.44% higher than reference (0.7887 vs 0.7341 kN; Muse recomputed 7.44%)."
+
+    },
+
+    {
+
+      "claim": "Compiled PDF (42 pages, 0 errors, 0 undefined refs, 0 Overfull hbox) and visual QA",
+
+      "status": "REPORTED_ONLY",
+
+      "detail": "AGY reported pdflatex + bibtex + pdflatex + pdflatex produced docs/overleaf-thesis/main.pdf (42 pages, 11,213,751 bytes, SHA 858A134225333E7601F3267320781FA9B00A68E99664A6BF9015B60AAF6A0B18) with 0 errors, 0 undefined refs, 0 Overfull hbox, and visual QA passed on TOC, Chapter 3 (pp. 3-9) and Chapter 4 start. Muse verified the uploaded PDF is 42 pages (built 6 Dec 13:29 CET) and extracted Chapter 3 text (Sections 3.1-3.4) from it, confirming the chapter is present and readable, but did not independently run the LaTeX compile or rasterize the pages."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-CH3-01",
+
+      "severity": "NOTE",
+
+      "description": "Chapter 5 (discussion.tex) line 11 still says 'Pending completion of Chapter 3' and refers to Case 4's 'native stress-recovery fallback branch'. This is now stale (Chapter 3 is complete) and uses the 'fallback' term the thesis avoids. AGY correctly left Chapter 5 untouched per out_of_scope and flagged it. This is a small Chapter 5 follow-up correction, not a Chapter 3 blocker. It does not affect the Chapter 3 approval."
+
+    },
+
+    {
+
+      "gap_id": "GAP-CH3-02",
+
+      "severity": "NOTE",
+
+      "description": "Raw F1859 cluster solver logs (.log/.sta/.msg/.dat) are missing from git; exit statuses and loads rest on HPC_JOB_LEDGER.csv, the F1859 re-review audit JSON (commit 93ad1e07), and SHA-verified _rf_u.csv files. Chapter 3 discloses this plainly (Section 3.3.2). This is a known, disclosed provenance limitation, not a blocker."
+
+    },
+
+    {
+
+      "gap_id": "GAP-CH3-03",
+
+      "severity": "NOTE",
+
+      "description": "TRANSPORT BLOCK (not a Chapter 3 content issue): The bridge handoff cannot transfer because (1) policy v18's guarded publisher accepts only three named research goals and refuses THESIS_* goals; (2) the pasted Chapter 3 request has no research_contract, which the validator requires; (3) bridge_rules.txt names METHOD_C_COMPLEX_MODELS_V1 while the machine policy names METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; (4) ACTIVE_TASK.json does not register the Chapter 3 thesis goal. The PAD flow itself is working (one robot process, flow waiting), but the publisher never writes bridge_request.ready because of the policy/contract blocks. Fix: add and test a truthful, explicitly scoped thesis-review contract (method THESIS_REVIEW, operation thesis_chapter_review), reconcile bridge_rules.txt with the machine policy, and register the Chapter 3 transaction in ACTIVE_TASK.json. Until then, the manual paste (user pastes AGY's handoff to Muse) remains the working channel. This transport block does not affect the Chapter 3 content verdict."
+
+    }
+
+  ],
+
+  "master_goal_status": "COMPLETE",
+
+  "next_instruction_to_antigravity": "stop goal completed",
+
+  "next_operation": {
+
+    "goal_id": "THESIS_CHAPTER3_METHODA_V1",
+
+    "method": "THESIS_REVIEW",
+
+    "operation": "thesis_chapter_review",
+
+    "numerical_uncertainty": "Chapter 3 benchmark figures and native indicator provenance require independent comparison to committed audits; the Case 3 published-force gap remains unresolved.",
+
+    "expected_numerical_result": "Independently verified the chapter against committed audit evidence: commit 942d2987cb535ade54a4651a019daf1ab2e572a0 exists with the three files; all three SHAs recomputed and match exactly (method-a.tex AC1FC5A6..., fig_ch3_meshes_f1852.png 3365C99D..., fig_ch3_f1859_rf_curves.pdf E34C3F79...); F1859 exit statuses (only 1424420 and 1424424 exited 0) and Case 3 stall values (J2_C3 99.6654%, REF_C3 95.3464%) match the corrected re-review; the 99.95%/99.84% load drops are substantiated by Table 3.2 exact values (99.9471%, 99.8427%) with peak/terminal forces recomputed and confirmed; F1852 meshes (20,193/17,280/45,009/15,411), Gate 07 redefinition, h_ref < l0/2 sizing, and L-panel exclusion are all correct; the notch is described as a 0.2 mm slit half-opening / 0.4 mm rectangular slot; no 'Method A' or 'fallback' in Chapter 3 prose. No further Chapter 3 work is required. The goal is COMPLETE. AGY must stop work on THESIS_CHAPTER3_METHODA_V1. The remaining follow-ups are separate: (1) a small Chapter 5 update to remove the stale 'Pending completion of Chapter 3' and the 'fallback branch' wording; (2) the bridge policy/contract fix (v19 + thesis-review contract + reconciled rules + ACTIVE_TASK.json registration) so future thesis handoffs can transfer through the PAD instead of manual paste.",
+
+    "indicator_type": "NOT_APPLICABLE",
+
+    "indicator_role": "DOCUMENT_REVIEW",
+
+    "causal_evidence_status": "MISSING",
+
+    "acceptance_evidence": {
+
+      "commit_sha": "942d2987cb535ade54a4651a019daf1ab2e572a0",
+
+      "commit_verified": "GitHub API 200; message 'Chapter 3: draft One-Shot Error-Driven Adaptive Refinement (F1852 driver, F1812 Gate 07, F1859 2/8 Exit 0 audit, Case 3 onset stall)'; files method-a.tex, fig_ch3_meshes_f1852.png, fig_ch3_f1859_rf_curves.pdf.",
+
+      "file_shas_verified": {
+
+        "docs/overleaf-thesis/method-a.tex": "AC1FC5A623ECE569A3201A009C65C3306EFFF6A8C278610107EF142FD0DF7108",
+
+        "docs/overleaf-thesis/figures/fig_ch3_meshes_f1852.png": "3365C99DB55A2BD67DBA9590AFCE556FA6D1787DEF12F8A4F8E8A933B6226855",
+
+        "docs/overleaf-thesis/figures/fig_ch3_f1859_rf_curves.pdf": "E34C3F79C620B770BF189684DB77815EB44DEB25DA4CA45D1448B6CEA7795C98"
+
+      },
+
+      "pdf_checked": "Uploaded main_0_coej.pdf, 42 pages, built 6 Dec 13:29 CET; Chapter 3 (Sections 3.1-3.4) extracted and read; key numbers verified against the committed record.",
+
+      "load_drops_resolved": "1424425 99.9471% (peak 0.597955, terminal 0.000316) and 1424427 99.8427% (peak 0.725083, terminal 0.001141), recomputed by Muse from Table 3.2 and confirmed; this resolves the open verification Muse flagged in Chapter 5."
+
+    }
+
+  }
+
+}
