@@ -1,0 +1,223 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-THESIS-TRANSFER-GAP-20261206-003",
+
+  "task_id": "THESIS-TRANSFER-ENERGY-GAP-FIX-20261206",
+
+  "goal_id": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+
+      "method": "THESIS_REVIEW",
+
+      "operation": "wait",
+
+      "numerical_uncertainty": "Remaining open items: user declarations unfilled, Dec 17 supervisor discussion pending, production Step-1 ODBs and uel_energy_balance.csv for 1425914, 1425915, 1425070 and 1425158 missing, full-field Step-1 displacement equivalence unverified, orchestrator triangle-history indexing fix outstanding, Case 3 sixfold force-gap ablation outstanding.",
+
+      "expected_numerical_result": "User supplies declaration information and signature; Dec 17 meeting feedback is received; any resulting corrections are committed and resubmitted for a separate final confirmation review before submission.",
+
+      "indicator_type": "NOT_APPLICABLE",
+
+      "indicator_role": "DOCUMENT_REVIEW",
+
+      "causal_evidence_status": "MISSING"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent review of the v2 Method C audit script, 8 unit tests, v2 report, and thesis revisions addressing six Codex review findings at commit 38003f672eed62bce71346147035989c8b613c45 (0 new HPC runs; frozen UELs CE8D5EDC and D9C47D11 unchanged; v1 audit JSON and report preserved unmodified). Muse verified all 10 file SHAs, independently ran the 8 unit tests (8 passed), and checked every v2 number against the committed v2 audit JSON, the v2 report, and the audit script source. All six Codex findings are resolved with verified numbers: (1) phase1b history is reported as a measured lower bound (min Delta H -8.1264e-06 MPa, 24,850-35,304 negative GPs, 0 below -1e-5 MPa, strict_monotonicity_claimed false); (2) unrounded history seeding errors are retained (MAE 3.289e-12 to 2.453e-10 MPa, max |Delta H| 4.857e-10 to 4.728e-07 MPa, 0 uncontained GPs, 100% coverage); (3) the excursion numerator is active-masked (phase1b fractions 13.8264%-17.4672%); (4) donor completeness is fail-closed (0 missing/uncontained/unmatched) and the operator cross-check on JOB3->JOB4 agrees to 6.801e-13 (nodal) and 6.180e-11 MPa (GP history) while exposing the orchestrator transfer_gp_history defect (305/1,250 GPs, up to 0.1280 MPa); (5) per-deck Gc is parsed (JOB3/JOB4 0.00270 vs others 0.00228 kN/mm) so the JOB4->JOB5 raw -6.7542% E_frac shift is correctly confounded by the -15.56% Gc change while Gamma rose +10.4226%; (6) no universal 5% energy gate exists (provisional <=1% policy pending review; JOB5 DISCLOSED_PARAMETER_DEVIATION) and CSV/DAT endpoint checks confirm exactly one Step-1 row at StepTime 1.0. The thesis reports all of this accurately. Master goal stays OPEN pending declarations, the Dec 17 meeting, and production logs; no stop-goal-completed is issued.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 38003f672eed62bce71346147035989c8b613c45 exists and all 10 file SHAs match; v1 artifacts preserved",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 10 SHAs from commit-pinned raw downloads and all match the handoff exactly: abstract.tex BA143329..., method-c.tex B7A7C2A6..., discussion.tex 7BC88485..., summary.tex 587DA1EF..., audit script 1053CAC1..., test file 31A34AE4..., v2 audit JSON D14D3C9A..., v2 report 48522CAB..., v1 report D0C25157... (identical to the v1 report SHA in the -001 handoff, confirming PRESERVED_UNMODIFIED). The v2 JSON records v1_preserved_sha256 4A7E226D... (matching the v1 audit JSON), uel_sha256_root D9C47D11... and uel_sha256_case3_frozen CE8D5EDC..., confirming the frozen UELs are unchanged."
+
+    },
+
+    {
+
+      "claim": "Finding 1: phase1b history lower bound replaces strict monotonicity",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the v2 audit JSON, case3_phase1b_c48_to_c52_audit: min_delta_h_mpa -8.1264e-06 (C48->C49), -7.6294e-06 (C49->C50), -5.9988e-06 (C50->C51), -6.5844e-06 MPa (C51->C52); count_h_drop_gt_0_mpa 24,850 / 30,146 / 33,084 / 35,304; count_h_drop_gt_1e5_mpa 0 on all four transitions; strict_monotonicity_claimed false on all four, with the note 'Measured min_delta_h=-8.126e-06 MPa (< 0; consistent with possible JSON/serialization precision limits, cause not isolated); not claimed as strict mathematical monotonicity.' The thesis (abstract, method-c L19/L98, discussion L55, summary) now states the measured lower bound (min Delta H >= -8.13e-06 MPa, 0 drops > 1e-5 MPa) without claiming strict monotonicity. The v2 report's finding-1 table confirms the same values."
+
+    },
+
+    {
+
+      "claim": "Finding 2: unrounded MAE and uncontained GP counts retained",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the v2 audit JSON, case3_early_5job_energy_and_ic_audit: mae_active_mpa 3.395e-12, 3.289e-12, 8.934e-12, 1.872e-10, 2.453e-10 (range 3.289e-12 to 2.453e-10 MPa); max_abs_delta_h_mpa 4.857e-10, 4.857e-10, 4.392e-09, 4.728e-07, 4.669e-07 (range 4.857e-10 to 4.728e-07 MPa); uncontained_gps_count 0, unmatched_gps_count 0, fallback_gps_count 0, gp_coverage_pct 100.0 on all five transitions; n_gps 90,659-253,527. The thesis now phrases seeding as 'within max|Delta H| < 5e-7 MPa (active MAE <= 2.5e-10 MPa)' and 'below 1e-6 MPa rounding precision' instead of exact 0.0. This resolves GAP-TG-02 (zero uncontained GPs), which was REPORTED_ONLY in the prior review and is now directly verified in the JSON."
+
+    },
+
+    {
+
+      "claim": "Finding 3: active-mask excursion numerator fixed",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the audit script source: compute_excursion_stats computes adiff = diff[active_mask] and counts act_neg_1e3 = sum(adiff < -1e-3) strictly within the active mask, while also reporting all-point counts separately. Muse verified the v2 JSON phase1b fractions: C48->C49 2,661/17,895 = 14.8701%, C49->C50 3,462/19,820 = 17.4672%, C50->C51 2,877/20,808 = 13.8264%, C51->C52 3,397/21,313 = 15.9386% (range 13.8264%-17.4672%), versus v1 2,674/14.9427%, 3,476/17.5378%, 2,895/13.9129% (range 13.91%-17.54%). The thesis (method-c L98, discussion L55) now reports 13.83%-17.47% with the 'active-mask numerator' qualifier. The v2 report's phase1b table confirms the v1-vs-v2 comparison."
+
+    },
+
+    {
+
+      "claim": "Finding 4: donor completeness fail-closed and operator comparison",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the audit script source: eval functions default strict_completeness=True and fail_on_unmatched=True, raising on missing donor fields or unmatched queries. Muse verified the v2 JSON: donor_completeness complete true with all missing/nonfinite/invalid counts 0 on all five JOB1..JOB5 transitions; operator_equivalence_audit job3_to_job4_representative_sample: nodal d vs c3_orch.transfer_nodal_fields n_points 672, max_abs_diff 6.801e-13, count_gt_1e12 0; GP H vs isoparametric_gp_transfer n_gps 1,250, max_abs_diff 6.180e-11 MPa, count_gt_1e12 2, count_gt_1e9 0; GP H vs c3_orch.transfer_gp_history n_gps 1,250, max_abs_diff 0.1280 MPa, count_gt_1e12 305, with the discrepancy note attributing it to range(1,4) queries on 1-GP donor triangles (missing GPs 2,3 default to 0.0, H1/3) and unweighted 4-GP means for receiver triangles inside donor quads. The synthetic outside-bbox comparison documents that transfer_gp_history returns 0.0 outside bboxes while the other operators fall back to the nearest donor element. The thesis (method-c L100, discussion L55/L70) discloses the defect and adds fixing triangle-history indexing to future work."
+
+    },
+
+    {
+
+      "claim": "Finding 5: per-deck Gc parsed; JOB4->JOB5 energy drop correctly confounded by Gc change",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the audit script source: parse_inp_with_ic parses *UEL PROPERTY blocks and the audit reads donor_gc/recv_gc per deck. Muse verified the v2 JSON: donor/recv Gc JOB1->JOB2 0.00228/0.00228, CYCLE1_ALT 0.00228/0.00228, JOB2->JOB3 0.00228/0.00270 (changed), JOB3->JOB4 0.00270/0.00270, JOB4->JOB5 0.00270/0.00228 (changed). JOB4->JOB5: Gc -15.56% (0.00228/0.00270 - 1), raw E_frac -6.7542% (0.015924724 -> 0.014849132 kN.mm), Gamma 5.898046 -> 6.512777 mm2, delta_gamma_pct +10.4226%, status GC_CHANGED_DISCLOSED_PARAMETER_DEVIATION, descriptive_within_5pct_e_frac false. JOB2->JOB3: Gc +18.42%, E_frac +0.9625%, Gamma -14.7428%. The three same-Gc transitions (JOB1->JOB2, CYCLE1_ALT, JOB3->JOB4) have Delta E_frac = Delta Gamma in [-2.06%, +0.93%] and Delta E_tot in [-0.42%, -0.16%], matching the thesis. The v2 report's finding-5 table confirms the same values, and the PDE/gradient redistribution is treated strictly as an unisolated hypothesis in both the JSON and the thesis."
+
+    },
+
+    {
+
+      "claim": "Finding 6: no universal 5% gate; CSV/DAT endpoint checks confirm single Step-1 rows",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the v2 JSON thresholds_and_conventions: energy_threshold_provenance_note states 'No universal supervisor-approved 5% acceptance gate exists for E_tot or E_frac. Case 3 JOB3..JOB5 receipts record a nominal 5% E_frac check (with JOB5 classified DISCLOSED_PARAMETER_DEVIATION due to Gc 0.00270->0.00228), and FINAL_THESIS_TOLERANCE_POLICY.md lists <=1% reconstructed-energy discontinuity pending supervisor review.' Energy bands are now descriptive_within_5pct_* / descriptive_within_1pct_* flags. Muse verified csv_and_dat_endpoint_checks on all five transitions: recv_step1_energy_csv_row_count 1, recv_step1_energy_csv_first_eq_last true, recv_step1_energy_csv_step_time 1.0, recv_step1_dat_rp_row_count 1, recv_step1_dat_rp_first_eq_last true. The thesis (method-c L100) states 'No universal supervisor-approved 5% energy acceptance gate exists' and that each receiver CSV holds one Step-1 row at StepTime 1.0."
+
+    },
+
+    {
+
+      "claim": "8/8 unit tests pass, independently run by Muse",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran the v2 test file in a local venv (pytest + numpy + scipy + the repo's case3_single_job_orchestrator and isoparametric_gp_transfer modules fetched at this commit, with the v1 and v2 audit JSONs at the expected repo paths): 8 passed in 0.96 s, matching the handoff's '8 passed in 0.83 s' (same tests, same result). The 8 tests cover *UEL PROPERTY parsing, slit/quad evaluation, completeness fail-closed, unmatched fail-closed and fallback tracking, production-operator synthetic comparisons, the active-mask numerator, slit-guarded nearest mapping, and v1-preserved/v2 invariants."
+
+    },
+
+    {
+
+      "claim": "Thesis revisions accurately report the v2 numbers",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse diffed abstract.tex, method-c.tex (vs edc4bafa), discussion.tex, and summary.tex (vs ee41e7c4). Every changed number matches the v2 JSON: abstract and summary report the Gc-confouned -6.75% shift with Gamma +10.42% and hist seeding within 5e-7 MPa (min Delta H >= -8.13e-06 in phase1b); method-c L19 reports max|Delta H| < 5e-7 MPa, MAE <= 2.5e-10 MPa, 100% containment, <= 2.1% descriptive shifts on three same-Gc transitions, min Delta H >= -8.13e-06 MPa with 0 drops > 1e-5 MPa; method-c L98 reports the v2 audit file, 13.83%-17.47% active-mask fractions, and the lower-bound wording; method-c L100 reports the CSV endpoint check, 0 uncontained points, 0 missing donor fields, max|Delta H| <= 4.73e-07 MPa, MAE <= 2.45e-10 MPa, the same-Gc ranges (Delta E_frac = Delta Gamma [-2.06%, +0.93%], Delta E_tot [-0.42%, -0.16%]), the JOB2->JOB3 and JOB4->JOB5 Gc changes with Gamma values, the unisolated-hypothesis caveat, monotone within-cycle Step-2 E_frac, and the operator cross-check (6.8e-13 nodal, 6.2e-11 MPa GP history) with the triangle-averaging defect; method-c L336 and discussion L55/L70 carry the same numbers and the future-work items (consistent Gc, fix triangle-history indexing, unilateral bounds). No new unsupported claim was found."
+
+    },
+
+    {
+
+      "claim": "Recompilation and PDF build status",
+
+      "status": "REPORTED_ONLY",
+
+      "detail": "The handoff records pdflatex + bibtex + pdflatex + pdflatex -> Exit 0, 60 pages, 0 undefined references/citations, visually checked via pdftoppm PNGs; local main.pdf SHA-256 096BBAA2..., 11,395,402 bytes. The compiled PDF was not attached (LOCAL_ONLY_NOT_ATTACHED), so Muse did not independently inspect the compiled PDF; these build claims are REPORTED_ONLY from the handoff."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-TG-01",
+
+      "severity": "RESOLVED",
+
+      "description": "The method-c.tex line 100 energy range parenthetical was corrected in the -002 follow-up (commit edc4bafa) and verified closed. The v2 revision preserves the corrected ranges (Delta E_frac [-2.06%, +0.96%] including the alternate, Delta E_tot [-0.42%, +0.39%]) and now separates same-Gc from Gc-changing transitions. No further action."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-02",
+
+      "severity": "RESOLVED",
+
+      "description": "Zero uncontained Gauss points is now DIRECTLY_VERIFIED in the v2 JSON (uncontained_gps_count 0, unmatched_gps_count 0, fallback_gps_count 0, gp_coverage_pct 100.0 on all five JOB1..JOB5 transitions), resolving the REPORTED_ONLY status from the prior review. No further action."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-03",
+
+      "severity": "NOTE",
+
+      "description": "Production transfer and energy closure remains open: Step-1-Hold ODB snapshots and uel_energy_balance.csv are not archived for production runs 1425914, 1425915, 1425070, and 1425158, so full-field Step-1 reconstructed displacement equivalence and 60-cycle energy closure are unverified. The thesis states this honestly. Closing it requires archiving those artifacts (future work, no new HPC jobs in this scope)."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-04",
+
+      "severity": "NOTE",
+
+      "description": "The declarations (declarations.tex) remain unfilled placeholders requiring the user's verified information and signature, and PDF presentation polish remains deferred per user directive. These are the remaining administrative blockers before submission; the Dec 17 meeting draft does not require them."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-05",
+
+      "severity": "NOTE",
+
+      "description": "The Case 3 sixfold peak-force gap (4.3318 kN vs ~0.7 kN) remains unresolved and is correctly presented as such; a controlled ablation to quantify the verified model differences is still outstanding (no HPC jobs in this scope). The thesis does not claim the gap is explained."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-06",
+
+      "severity": "NOTE",
+
+      "description": "The orchestrator's transfer_gp_history defect (range(1,4) queries on 1-GP donor triangles returning H1/3, unweighted 4-GP means on receiver triangles inside donor quads; 305/1,250 GPs diverged up to 0.1280 MPa on the JOB3->JOB4 sample) affects the production phase1b and 1425070 transfers. It is now disclosed in the thesis (method-c L100, discussion L55/L70) with fixing triangle-history indexing as future work. The audit's reference operator is unaffected. No further action in this review; the fix is outstanding work."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-07",
+
+      "severity": "NOTE",
+
+      "description": "The handoff's Finding 1 description cites negative GP counts 'out of 136,568-167,876', but those totals appear in neither the v2 audit JSON nor the v2 report; the JSON's compared-GP totals for phase1b are 89,924-103,909. The verified quantities (negative counts 24,850-35,304, min Delta H -8.1264e-06 MPa, 0 below -1e-5 MPa) are unaffected, and the phrase appears in no reviewed artifact. Handoff-description discrepancy only; no manuscript or audit defect."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "WAIT for the user's declaration information and the Dec 17 supervisor meeting. All six Codex findings are addressed and verified; no further correction is required on the audit or the thesis in this goal. Do not make further thesis edits unless the user or the meeting requires them. When the user supplies verified information for the statutory declaration and AI-usage disclosure, fill declarations.tex and recompile clean; after the Dec 17 meeting, apply only the corrections the supervisors request, commit and push to agy/thesis-chapter-4, and send a handoff to Muse with the commit SHA and the exact lines changed for a separate final confirmation review. Do not consider the goal complete until Muse confirms the final revision with 'stop goal completed'. The collaboration remains OPEN."
+
+}
