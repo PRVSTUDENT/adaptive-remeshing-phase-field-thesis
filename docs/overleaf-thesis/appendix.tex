@@ -5,15 +5,113 @@
 
 \chapter{User manual}
 \label{app:UserManual}
-% TODO (student): a short manual for a future user of the framework.
-% - What the framework is and what it needs (Abaqus, the frozen UEL,
-%   Python, the repo layout).
-% - How to run a case (the orchestrator, the config files, the key
-%   parameters: l0, h_ref, the damage criterion, the load schedule).
-% - How to read the outputs (metrics JSON/CSV, the state files).
-% - The frozen UEL identity (SHA CE8D5EDC...) and the rule that it
-%   must not be changed without re-validating the benchmarks.
-% - Known limits (see Chapter 5).
+
+This manual documents how to configure, inspect, run locally, and extend the one-shot and incremental adaptive phase-field fracture workflows implemented in this thesis. Full source listings are omitted per repository scope; every command, flag, and interface below reflects the verified repository scripts. Cluster batch submission directives and site-specific scheduler wrappers lie outside this manual.
+
+\section{Prerequisites and repository layout}
+\label{app:manual-layout}
+
+Executing simulations requires Abaqus/CAE and Abaqus/Standard (validated on Abaqus~2024 locally and Abaqus~2023 in archived reference runs), an Abaqus-compatible Fortran compiler for user subroutine compilation, and Python~3 with \texttt{numpy}, \texttt{scipy}, and \texttt{matplotlib} for post-processing and plotting. Offline schema audits, metric aggregation, and figure regeneration require Python~3 without an Abaqus license. Table~\ref{tab:app-repo-layout} indexes the canonical repository components.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove{Repository layout and canonical modules for one-shot and incremental workflows.}
+  \label{tab:app-repo-layout}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \begin{tabular}{|p{6.0cm}|p{7.5cm}|}
+    \hline
+    \textbf{Repository Path} & \textbf{Role} \tabularnewline
+    \hline
+    \raggedright \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak f42\_\allowbreak mixed\_\allowbreak uel.for} & Frozen three-layer AT2 \texttt{UEL}/\texttt{UMAT} Fortran module (volumetric--deviatoric driving split; \texttt{CE8D5EDC} / \texttt{D9C47D11}). \tabularnewline
+    \raggedright \texttt{configs/\allowbreak remeshing/\allowbreak f1728\_\allowbreak case*.json} & Benchmark geometry, material ($\lzero, \Gc, E, \nu, k$), loading, and \texttt{RemeshingRule} parameter manifests (\texttt{case5} maps to thesis Case~4). \tabularnewline
+    \raggedright \texttt{scripts/\allowbreak remeshing/\allowbreak generalized\_\allowbreak 2d\_\allowbreak adaptive\_\allowbreak framework\_\allowbreak driver\_\allowbreak selection\_\allowbreak f1852.py} & Shared one-shot driver selecting damage-envelope (\texttt{f1849}) or native \texttt{MISESERI} (\texttt{f1846}) branches (Chapter~\ref{ch:MethodA}). \tabularnewline
+    \raggedright \texttt{scripts/\allowbreak remeshing/\allowbreak run\_\allowbreak f1852\_\allowbreak case.py} & One-shot case runner consuming donor snapshots and writing physical receiver meshes plus \texttt{audit.json}. \tabularnewline
+    \raggedright \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak 29\{0..3\}\_\allowbreak method\_\allowbreak c\_\allowbreak case*/\allowbreak *\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py} & Incremental multi-cycle orchestrators automating solve, extraction, meshing, state transfer, deck build, and gate evaluation (Chapter~\ref{ch:MethodC}). \tabularnewline
+    \raggedright \texttt{results/\allowbreak validation/} & Committed scalar curves, Step-1 continuity gate tables, and extracted contour bundles (\texttt{.json}, \texttt{.json.gz}, \texttt{.csv}). \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\section{Local execution workflows and key parameters}
+\label{app:manual-run}
+
+\subsection*{One-shot driver execution (Chapter~\ref{ch:MethodA})}
+Given pre-computed donor snapshots and configuration JSONs (\texttt{case<id>\_\allowbreak config.json}, \texttt{case<id>\_\allowbreak damage\_\allowbreak strength.json}, \texttt{case5\_\allowbreak native\_\allowbreak gate.json}), set \texttt{F1852\_\allowbreak ROOT} to the repository root and invoke the Abaqus Python runner for benchmark \texttt{<id>} ($\texttt{1, 2, 3, 5}$):
+\begin{verbatim}
+abaqus python scripts/remeshing/run_f1852_case.py <case_id>
+\end{verbatim}
+Inside \texttt{select\_\allowbreak driver(...)}, if donor $d_{\max} \ge d_{\mathrm{core}} = 0.5$ the driver constructs synthetic sizing fields from the multi-frame damage envelope (\texttt{CONSTRUCTED\_\allowbreak DAMAGE\_\allowbreak ENVELOPE}); otherwise it checks \texttt{native\_\allowbreak gate["accepted"]} and runs authentic \texttt{MISESERI} recovery (\texttt{NATIVE\_\allowbreak ABAQUS\_\allowbreak STRESS\_\allowbreak RECOVERY\_\allowbreak ERROR}), aborting immediately as \texttt{BLOCKED} if $d_{\max} < 0.5$ and the native stress-audit gate fails. Each run outputs the adapted \texttt{.inp} deck alongside \texttt{audit.json} containing Jacobian, aspect-ratio, coarsening, and element-size distribution checks.
+
+\subsection*{Incremental orchestrator execution (Chapter~\ref{ch:MethodC})}
+Each benchmark orchestrator runs Cycle~$0$ through completion inside one workstation directory via Abaqus CAE/Python and shared-memory \texttt{abaqus job=... user=\allowbreak f42\_\allowbreak mixed\_\allowbreak uel.for}. Table~\ref{tab:app-cli-flags} summarizes the verified command-line arguments across the Case~1 (\texttt{291\_\allowbreak method\_\allowbreak c\_\allowbreak case1/\allowbreak case1\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py}), Case~2 (\texttt{292\_\allowbreak method\_\allowbreak c\_\allowbreak case2/\allowbreak case2\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py}), Case~3 (\texttt{290\_\allowbreak method\_\allowbreak c\_\allowbreak case3/\allowbreak case3\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py}), and Case~4 (\texttt{293\_\allowbreak method\_\allowbreak c\_\allowbreak case5/\allowbreak case5\_\allowbreak single\_\allowbreak job\_\allowbreak orchestrator.py}) drivers.
+
+\begin{table}[htbp]
+  \centering
+  \captionabove{Verified CLI parameters across the incremental adaptive orchestrators (all defaults apply local workstation execution).}
+  \label{tab:app-cli-flags}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \begin{tabular}{|p{3.9cm}|p{3.6cm}|p{6.0cm}|}
+    \hline
+    \textbf{Argument} & \textbf{Representative Default} & \textbf{Function} \tabularnewline
+    \hline
+    \texttt{{-}{-}run-dir <path>} & \raggedright \texttt{D:\textbackslash mc3\_\allowbreak local\textbackslash case*\_\allowbreak full\_\allowbreak run} (C1/C2/C4) & Working folder for generated decks, logs, \texttt{\_state.json}, and \texttt{\_SUMMARY.json}. \tabularnewline
+    \texttt{{-}{-}coarse-u2-mm} / \texttt{{-}{-}coarse-u2} & \raggedright $0.0050\,\mathrm{mm}$ (C1/2/4); $0.0500\,\mathrm{mm}$ (C3) & Prescribes Cycle~0 hold displacement $u_2^{(0)}$ before Cycle~1 adaptation. \tabularnewline
+    \texttt{{-}{-}load-increment-mm} / \texttt{{-}{-}load-increment} & \raggedright $0.0010$ (C1/2); $0.0100$ (C3); $0.0005\,\mathrm{mm}$ (C4) & Equal per-cycle displacement advance $\Delta u_2$ across adaptive cycles. \tabularnewline
+    \texttt{{-}{-}n-adaptive-steps} & \raggedright $6$ (C1/2/4) or $4$ (C3; until termination rule) & Target step granularity / planned adaptive cycle count. \tabularnewline
+    \texttt{{-}{-}cpus <n>} & \raggedright $6$ (C1/2/4 local); $16$ (C3 default CLI) & Number of shared-memory threads passed to Abaqus (\texttt{cpus=<n>}). \tabularnewline
+    \texttt{{-}{-}dry-run} & Off (C2/C3/C4) & Validates deck templates, paths, and planned cycle schedules without solving. \tabularnewline
+    \texttt{{-}{-}resume-cycle <k>} & \texttt{None} (C2/C3/C4) & Resumes incrementally from saved Cycle~$k$ mesh and \texttt{\_state.json} checkpoint. \tabularnewline
+    \texttt{{-}{-}extract-odb}, \texttt{{-}{-}uel-path}, \texttt{{-}{-}ref-y} & \texttt{None} (C3) & Runs standalone ODB state extraction, overrides UEL path, or sets tip reference~$y$. \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+Example safe offline plan check on Case~3 without invoking Abaqus solves:
+\begin{verbatim}
+python models/pandey_kumar_mode1/290_method_c_case3/\
+  case3_single_job_orchestrator.py --dry-run
+\end{verbatim}
+And a local Case~1 multi-cycle workstation run overrides target increment and thread count explicitly:
+\begin{verbatim}
+python models/pandey_kumar_mode1/291_method_c_case1/\
+  case1_single_job_orchestrator.py --run-dir <local_dir> --cpus 6
+\end{verbatim}
+Physical fracture sizing inside these scripts is controlled by \texttt{BENCHMARK\_\allowbreak L0\_\allowbreak MM}, \texttt{H\_\allowbreak REF\_\allowbreak MM} ($\hrefine < \lzero/2$), background element size $h_{\mathrm{bg}}$, narrow-band half-width \texttt{BAND\_\allowbreak HALF\_\allowbreak WIDTH\_\allowbreak MM} ($w_{\mathrm{half}}$), ahead/wake margins, and operational stopping thresholds (\texttt{CRACK\_\allowbreak COMPLETION\_\allowbreak X\_\allowbreak MM}, \texttt{CRACK\_\allowbreak COMPLETION\_\allowbreak ARC\_\allowbreak LENGTH\_\allowbreak MM}, and \texttt{LOAD\_\allowbreak DROP\_\allowbreak COMPLETION\_\allowbreak RATIO = 0.05}).
+
+\section{Reading outputs and diagnostic gates}
+\label{app:manual-outputs}
+
+Each cycle produces standard Abaqus solver records (\texttt{.dat}, \texttt{.sta}, \texttt{.msg}) while automatically purging multi-gigabyte \texttt{.odb} files unless retention is requested. Machine-readable outputs record every state and screening gate:
+\begin{itemize}
+  \item \textbf{Per-cycle summary (\texttt{PK\_\allowbreak METHOD\_\allowbreak C\_\allowbreak *\_\allowbreak CYCLE<k>\_\allowbreak SUMMARY.json}):} records solver \texttt{status} (\texttt{CONVERGED\_\allowbreak TO\_\allowbreak TARGET} or \texttt{CUTBACK\_\allowbreak TERMINATED}), \texttt{donor\_\allowbreak u2\_\allowbreak mm}, \texttt{terminal\_\allowbreak u2\_\allowbreak mm}, \texttt{step1\_\allowbreak rf2\_\allowbreak kn}, \texttt{terminal\_\allowbreak rf2\_\allowbreak kn}, \texttt{peak\_\allowbreak rf2\_\allowbreak kn}, \texttt{tip\_\allowbreak x\_\allowbreak mm}, \texttt{tip\_\allowbreak y\_\allowbreak mm}, \texttt{cumulative\_\allowbreak arc\_\allowbreak length\_\allowbreak mm}, \texttt{max\_\allowbreak damage}, \texttt{mesh\_\allowbreak elements}, and \texttt{gate\_\allowbreak results} containing \texttt{force\_\allowbreak continuity\_\allowbreak delta\_\allowbreak pct}, \texttt{force\_\allowbreak continuity\_\allowbreak pass}, and \texttt{zero\_\allowbreak healing\_\allowbreak pass}.
+  \item \textbf{State transfer snapshot (\texttt{*\_\allowbreak CYCLE<k>\_\allowbreak state.json}):} stores donor scalars alongside the transferred field payload (\texttt{u\_\allowbreak nodal}, \texttt{d\_\allowbreak nodal}, \texttt{h\_\allowbreak gp} dictionaries keyed by node/element in Case~3; metadata counts and separate field bundles in Cases~1, 2, and~4) ingested by Step~1 \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION}.
+  \item \textbf{Combined run ledger (\texttt{METHOD\_\allowbreak C\_\allowbreak CASE*\_\allowbreak FULL\_\allowbreak RUN\_\allowbreak SUMMARY.json}):} aggregates cycle arrays, terminal load-drop ratios, final-stage full-area rollback triggers, and completion reasons across a full campaign.
+\end{itemize}
+When interpreting \texttt{gate\_\allowbreak results}, verify both pre-severance \texttt{force\_\allowbreak continuity\_\allowbreak pass} ($\abs{\Delta \rf_2} \le 5\%$) and whether any failing cycle occurred during initial coarse refinement (e.g., Case~3 Cycle~1), during a fixed-displacement Step-1 hold failure (Cycle~22), or in near-zero residual load noise after physical severance ($\abs{\rf_2} \sim 10^{-3}\,\mathrm{kN}$).
+
+\section{Frozen UEL governance and extension procedure}
+\label{app:manual-uel}
+
+All production benchmark physics are anchored to the frozen subroutine \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak f42\_\allowbreak mixed\_\allowbreak uel.for}: baseline SHA-256 \texttt{CE8D5EDC...} ($N_{\mathrm{capacity}} = 150{,}000$) and capacity-extended SHA-256 \texttt{D9C47D11...} ($N_{\mathrm{capacity}} = 200{,}000$, differing only in the three \texttt{PARAMETER(N\_CAPACITY=...)} declarations in \texttt{UEXTERNALDB}, \texttt{UEL}, and \texttt{UMAT}). Any change to constitutive energies, splitting rules, or damage degradation alters solver physics and must be isolated on a separate validation copy and re-qualified from Cycle~0.
+
+Replacing the AT2 law (e.g., testing AT1) or adding a transferred state variable is not confined to editing a single helper; the following synchronized changes and checks are required:
+\begin{enumerate}
+  \item \textbf{Dual element branches in \texttt{UEL}:} Update both the $2\times 2$-Gauss quadrilateral path (\texttt{JTYPE=1, 2}) and the $1$-Gauss triangular path (\texttt{JTYPE=3, 4}) identically inside \texttt{SUBROUTINE UEL} (residual \texttt{RHS}, tangent \texttt{AMATRX}, driving energy, and history update).
+  \item \textbf{Common block and state slot sizing:} Expand arrays in \texttt{COMMON /CB\_STATE\_TRANS/} identically inside \texttt{UEXTERNALDB}, \texttt{UEL}, and \texttt{UMAT}; update \texttt{NSVARS}/\texttt{NSTATV} bounds checks and companion \texttt{UMAT} \texttt{STATEV} exposure, plus \texttt{*USER ELEMENT, VARIABLES=...} and \texttt{*DEPVAR} counts in the orchestrator deck writers.
+  \item \textbf{Extractor, mapper, and \texttt{TYPE=SOLUTION} writer:} Extend \texttt{odbAccess} frame extraction, donor-to-receiver interpolation/binned lookup (preserving the crack-flank partition at $y = y_{\mathrm{notch}}$ and physical bounds), \texttt{\_state.json} serialization, and \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} formatting so the receiver initializes the added slot cleanly when $\texttt{KSTEP}=1$ and $\texttt{KINC}\le 1$.
+  \item \textbf{Pre-campaign verification:} Run an Abaqus syntax/datacheck test, a one-element/small-mesh parity test confirming monotonic history and expected energy scaling, and a cross-cycle Step-1 audit on the extended state variable before production runs.
+\end{enumerate}
+
+\section{Operational limits and troubleshooting notes}
+\label{app:manual-limits}
+
+Five practical boundaries govern normal usage (full analysis in Chapter~\ref{ch:Discussion}): (1)~displacements are never seeded into the \texttt{.inp} deck because \texttt{*INITIAL CONDITIONS, TYPE=DISPLACEMENT} and \texttt{*MAP SOLUTION} are unsupported on three-layer UELs; (2)~total layered elements must remain below $3 \times N_{\mathrm{capacity}}$ (using \texttt{CE8D5EDC} above $150{,}000$ physical elements triggers a \texttt{PHYSIDX} abort); (3)~when adaptive bands reach external boundaries without matching the plate edge coordinate, sliver triangles can abort \texttt{abaqus pre} unless coordinates snap cleanly (e.g., $x_{\max} = 65.0\,\mathrm{mm}$); (4)~monotonic \texttt{*STATIC} stepping can cut back prematurely across snap-back reversals handled by Step-2 \texttt{*STATIC, RIKS}; and (5)~one-shot native \texttt{MISESERI} branching requires clean non-zero Cauchy stresses on every element and raw solver log archival to qualify.
 
 \chapter{Supplementary results and provenance}
 \label{app:Supplementary}
@@ -72,6 +170,8 @@ Each physical element comprises three coincident layers coupled via \texttt{COMM
   \end{tabular}
   \endgroup
 \end{table}
+
+\noindent\textit{Provenance note on Case~3 Local RIKS-57:} Raw workstation outputs in \texttt{models/\allowbreak pandey\_\allowbreak kumar\_\allowbreak mode1/\allowbreak 290\_\allowbreak method\_\allowbreak c\_\allowbreak case3/\allowbreak local\_\allowbreak windows\_\allowbreak full\_\allowbreak run/} confirm that Cycle~52 completed Step~2 cleanly (\texttt{.sta}: $u_2 = 0.345514\,\mathrm{mm}$, $\abs{\rf_2} = 0.637734\,\mathrm{kN}$), Cycle~53 solved Step~1 ($0.073658\,\mathrm{kN}$) and four Step-2 RIKS increments to right-edge severance ($u_2 = 0.345606\,\mathrm{mm}$, $\abs{\rf_2} = 0.001694\,\mathrm{kN}$, tip $(65.0, 52.00)\,\mathrm{mm}$) before Step-2 Increment~5 hit cutback attempt limit, and Cycles~54--56 executed three post-severance tail cutbacks under the pre-fix stopping loop ($u_2 = 0.345941\,\mathrm{mm}$, $\abs{\rf_2} = 0.001621\,\mathrm{kN}$ at Cycle~56).
 
 \begin{table}[htbp]
   \centering
