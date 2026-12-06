@@ -341,7 +341,7 @@ def build_case5():
         })
     render_case_figure(
         5, cols,
-        "Case 5 Spatial Damage Evolution (Matched by Fracture Stage): Area-Refined RIKS (1425936) vs. Adaptive (1425937)",
+        "Case 4 Spatial Damage Evolution (Matched by Fracture Stage): Area-Refined RIKS (1425936) vs. Adaptive (1425937)",
         "Seven-hole plate ($1.0 \\times 1.0$ mm, $h_{\\mathrm{ref}}=0.0035$ mm); panels matched by fracture stage (155,054 fixed RIKS vs. $2{,}566 \\to 15{,}708$ adaptive elements)",
         "(a) Standard Normal RIKS\n(1425936, 155,054 el)",
         "(b) Proposed Adaptive\n(1425937, 2.6k$\\to$15.7k el)",

@@ -156,8 +156,8 @@ def build_four_case_meshes():
     )
     plot_norm(axes35[0, 0], c3_n, "(a) Case 3 Fixed (146,747 el)", 0.09, 0.06, xlim=(-1.5, 66.5), ylim=(-2.0, 122.0))
     plot_inc(axes35[0, 1], c3_m, c3_d, "(b) Case 3 Adaptive (28,697 loc; 26,611 HPC)", 0.18, 0.06, xlim=(-1.5, 66.5), ylim=(-2.0, 122.0))
-    plot_norm(axes35[1, 0], c5_n, "(c) Case 5 Fixed (155,054 el)", 0.09, 3.0e-5)
-    plot_inc(axes35[1, 1], c5_m, c5_d, "(d) Case 5 Corridor (15,708 el)", 0.20, 3.0e-5)
+    plot_norm(axes35[1, 0], c5_n, "(c) Case 4 Fixed (155,054 el)", 0.09, 3.0e-5)
+    plot_inc(axes35[1, 1], c5_m, c5_d, "(d) Case 4 Corridor (15,708 el)", 0.20, 3.0e-5)
     fig35.legend(handles=handles, loc="lower center", ncol=2, fontsize=10.2, frameon=True, bbox_to_anchor=(0.5, 0.005))
     out35 = OUT_DIR / "fig_ch4_meshes_cases35.png"
     fig35.savefig(out35, dpi=220, facecolor="white", bbox_inches="tight", pad_inches=0.16)

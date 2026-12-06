@@ -125,7 +125,7 @@ def make_case5():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.4), facecolor="white")
     fig.suptitle(
-        "Case 5 Seven-Hole Plate: Fixed Baselines vs. 5-Cycle Geometry-Prescribed Corridor Adaptive Run",
+        "Case 4 Seven-Hole Plate: Fixed Baselines vs. 5-Cycle Geometry-Prescribed Corridor Adaptive Run",
         weight="bold", color="#14283c", y=0.98
     )
 
