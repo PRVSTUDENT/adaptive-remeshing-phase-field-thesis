@@ -1,3 +1,7 @@
+## 06 December: guarded thesis-review bridge
+
+Policy v19 and guarded resume now support document-only thesis review. HND-THESIS-CH3-METHODA-001 and -002 received matching responses; the reviewer reports APPROVE and COMPLETE for Chapter 3 only, while unsigned UI-bridge provenance remains unverified. Separate Method C research goal remains OPEN. Earlier research response -004 is archived; its scheduler status is historical and needs a fresh guarded check before research execution. See project_coordination/sessions/2026-12-06_codex_bridge_thesis_review.md.
+
 ## 06 December: thesis benchmark numbering
 
 The seven-void benchmark is called Case 4 in the thesis and remains Case 5 in historical research records; the PDF was compiled and figures reviewed. See project_coordination/sessions/2026-12-06_codex_thesis_case4.md. Open research goals and HPC state are unchanged.

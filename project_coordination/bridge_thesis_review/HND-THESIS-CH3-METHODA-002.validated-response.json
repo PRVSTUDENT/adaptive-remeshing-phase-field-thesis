@@ -1,0 +1,159 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-THESIS-CH3-METHODA-002",
+
+  "task_id": "THESIS-CHAPTER3-METHODA-V1",
+
+  "goal_id": "THESIS_CHAPTER3_METHODA_V1",
+
+  "canonical_rules_sha256": "6E99027D159F2DBFCE528BA71B9354EA3ECD8B9C97AB0027522F223B3C2C7381",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Figure inspection complete. Muse independently opened and visually inspected both commit-pinned figure artifacts from commit 942d2987cb535ade54a4651a019daf1ab2e572a0. Fig 3.1 (fig_ch3_meshes_f1852.png): a 2x2 mesh overview. Case 1 shows a 1.0x1.0 mm plate with a visibly denser horizontal refined band around y = 0.45-0.55 mm (the crack corridor) and the notch at the left edge; Case 2 shows the 1.0x1.0 mm plate with a prominent circular void near (0.65, 0.65) and refinement around the hole and in a horizontal band extending rightward; Case 3 shows the tall 65x120 mm plate with three circular holes (upper pin at (20,100), central at (36.5,51), lower pin at (20,20)) and a dense dark refined band from the left-edge notch (y = 70) toward the central hole; Case 4 shows the 1.0x1.0 mm plate with seven clearly visible circular voids and refinement around the voids and inter-void ligaments. All four panel titles state element counts (20,193 / 17,280 / 45,009 / 15,411), quad percentages (97.3% / 97.3% / 97.3% / 97.7%), and branch labels (Damage env. for Cases 1-3, Native MISESERI for Case 4), all matching Table 3.1 and the F1852 record. Fig 3.2 (fig_ch3_f1859_rf_curves.pdf, rendered to PNG and inspected): a 2x2 load-displacement plot. Case 1 shows both curves (adaptive 20,193 el and fixed ref 13,960 el, both Exit 0) rising together from (0,0) to peaks near 0.79 and 0.73 kN, then dropping near-vertically to zero (severance). Case 2 shows the adaptive curve peaking near 0.60 kN, dropping to ~0.42 kN, rising to ~0.49 kN, then dropping to zero; the fixed-ref curve is only a short segment near the origin, with an orange circle marker at (0.0021, 0.24) labeled 'Committed CSV snapshot end', correctly marking the 22-row Step-1-only CSV. Case 3 shows both curves rising together to ~4.3 kN with two red X markers labeled 'Cutback stall (no severance)' at the adaptive endpoint (~0.056, 4.31) and the fixed-ref endpoint (~0.058, 4.13), with no post-peak curve. Case 4 shows both curves rising to ~0.73 kN then dropping in a stepped fashion (sequential ligament failures), with an orange circle marker at (~0.0071, 0.13) labeled 'Committed CSV snapshot end' where the 294-row partial fixed-ref CSV stops, and the adaptive curve continuing to zero. All curves start at (0,0). The curve shapes, peaks, terminals, stall markers, and snapshot-end markers are consistent with Table 3.2 and the SHA-verified CSV values. No figure error was found. Limitations noted (inherent to the data and honest presentation, not errors): Case 3 mesh lines are very dense at this scale; the Case 2 fixed-ref curve is nearly invisible beyond the origin because the CSV covers Step 1 only; the Case 3 curves overlap almost exactly on the rising part. The PDF was not attached to this handoff, but it is available in Muse's current context (the user uploaded main_0_coej.pdf, 42 pages, in the prior turn); Muse extracted and read Chapter 3 text (Sections 3.1-3.4) from it, and visually inspected the two figure artifacts directly in this turn. The earlier review (HND-THESIS-CH3-METHODA-001) already APPROVED the chapter's text and numbers; this clarification confirms the figures. GOAL_COMPLETE is confirmed: stop goal completed.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Fig 3.1 (fig_ch3_meshes_f1852.png) was opened and visually inspected by Muse",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse opened the commit-pinned PNG (SHA 3365C99DB55A2BD67DBA9590AFCE556FA6D1787DEF12F8A4F8E8A933B6226855, recomputed and matching the handoff). Visible features: 2x2 panels with axes (x [mm], y [mm]). Case 1 (top-left): 1.0x1.0 mm plate, denser horizontal refined band around y = 0.45-0.55 mm, notch at left edge, title '20,193 el | 97.3% quads | Damage env.'. Case 2 (top-right): 1.0x1.0 mm plate, large circular void near (0.65, 0.65) r ~0.1 mm, refinement around the hole and in a horizontal band to the right edge, title '17,280 el | 97.3% quads | Damage env.'. Case 3 (bottom-left): tall 65x120 mm plate, three circular holes (upper pin (20,100) r=5, central (36.5,51) r=10, lower pin (20,20) r=5), dense dark refined band from the left-edge notch (y=70) toward the central hole, title '45,009 el | 97.3% quads | Damage env.'. Case 4 (bottom-right): 1.0x1.0 mm plate, seven circular voids of varying sizes, refinement around voids and ligaments, title '15,411 el | 97.7% quads | Native MISESERI'. All element counts and quad percentages match Table 3.1 and the F1852 record. Branch labels are correct (damage envelope for Cases 1-3 where dmax >= 0.5; native MISESERI for Case 4 where dmax = 0.476 < 0.5). The figure shows meshes only, not the damage field; the caption states it is plotted from the committed physical .inp files."
+
+    },
+
+    {
+
+      "claim": "Fig 3.2 (fig_ch3_f1859_rf_curves.pdf) was opened, rendered, and visually inspected by Muse",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse rendered the commit-pinned 1-page PDF (SHA E34C3F79C620B770BF189684DB77815EB44DEB25DA4CA45D1448B6CEA7795C98, recomputed and matching the handoff) to PNG and inspected it. Visible features: 2x2 panels, axes Reaction force |R2| [kN] vs Displacement u2 [mm], all curves starting at (0,0). Case 1 (top-left): adaptive (solid blue, 20,193 el, Exit 0) and fixed ref (dashed orange, 13,960 el, Exit 0) rise together to peaks ~0.79 and ~0.73 kN, then drop near-vertically to zero. Case 2 (top-right): adaptive (solid blue, 17,280 el, Exit 1 tail) peaks ~0.60 kN, drops to ~0.42 kN, rises to ~0.49 kN, drops to zero; fixed-ref dashed curve is a short segment near the origin only, with an orange circle 'Committed CSV snapshot end' at (~0.0021, 0.24). Case 3 (bottom-left): both curves (adaptive 45,009 el and fixed ref 12,110 el, both Exit 1 stall) rise together to ~4.3 kN; two red X markers 'Cutback stall (no severance)' at (~0.056, 4.31) and (~0.058, 4.13); no post-peak curve. Case 4 (bottom-right): both curves rise to ~0.73 kN then drop in steps; orange circle 'Committed CSV snapshot end' at (~0.0071, 0.13) where the 294-row partial fixed-ref CSV stops; adaptive curve continues to zero. Title of Case 3 panel reads '(0.4 mm slot)', matching the corrected notch geometry. All peaks, terminals, stall points, and snapshot ends are consistent with Table 3.2."
+
+    },
+
+    {
+
+      "claim": "Figure values are consistent with the verified source data (Table 3.2 and SHA-verified CSVs)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The element counts and quad percentages in Fig 3.1 titles match Table 3.1 exactly. The curve peaks and terminals visible in Fig 3.2 match Table 3.2: Case 1 adaptive peak 0.7887 kN and fixed ref 0.7341 kN (visible as ~0.79 and ~0.73 kN); Case 2 adaptive peak 0.597955 kN (visible ~0.60 kN) and terminal 0.000316 kN (curve reaches zero); Case 3 adaptive terminal 0.056000 mm / 4.311430 kN and fixed-ref terminal 0.057678 mm / 4.131691 kN (visible as the two red X markers at ~0.056/4.31 and ~0.058/4.13); Case 4 adaptive peak 0.725083 kN (visible ~0.73 kN) and terminal 0.001141 kN (curve reaches zero). The snapshot-end markers match the incomplete CSVs (REF_C2 22-row ending at u2 = 0.002100 mm; REF_C4 294-row ending at 81.84% drop). The underlying curve data comes from the SHA-verified _rf_u.csv files (F1859 re-review, commit 93ad1e07); Muse verified the table values against those CSV-derived numbers in the prior review (HND-THESIS-CH3-METHODA-001) and recomputed the load drops (1424425: 99.9471%; 1424427: 99.8427%). Muse did not independently re-plot the CSVs to pixel-compare against the figure curves; the curve shapes, peaks, and endpoints are consistent with the table values, which is the check performed."
+
+    },
+
+    {
+
+      "claim": "The mesh figure is plotted from the committed .inp files and the hole/void positions match the config",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Fig 3.1 caption states the meshes are plotted from the committed physical .inp files. Visually, the hole/void positions match the committed configs: Case 2 void near (0.65, 0.65); Case 3 three holes at (20,100), (36.5,51), (20,20) with the central hole largest (r=10) and pin holes smaller (r=5); Case 4 seven voids across the plate. Muse did not independently re-plot the .inp files to pixel-compare; the visible geometry (hole positions, sizes, and the refinement bands) is consistent with the config values and Table 3.1."
+
+    },
+
+    {
+
+      "claim": "No figure error was found; the noted limitations are inherent to the data, not errors",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Limitations observed: (1) Case 3 mesh lines are very dense at this panel scale (45,009 elements in a small panel), so individual elements are not distinguishable â€” inherent to showing a large mesh as an overview. (2) The Case 2 fixed-ref curve in Fig 3.2 is nearly invisible beyond the origin because its CSV covers Step 1 only (22 rows); the legend and the orange snapshot-end marker explain this honestly. (3) The Case 3 curves in Fig 3.2 overlap almost exactly on the rising part and the two red X stall markers are close together; this is accurate (the two runs agree closely until the peak). None of these is a figure error; the figure honestly presents the data including its incompleteness (stall markers, snapshot-end markers, Exit 1 labels)."
+
+    },
+
+    {
+
+      "claim": "PDF availability in Muse's current context",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The compiled main.pdf was not attached to THIS handoff (HND-THESIS-CH3-METHODA-002), but it is available in Muse's current context: the user uploaded main_0_coej.pdf (42 pages, built 6 Dec 13:29 CET) in the prior turn, and Muse extracted and read Chapter 3 text (Sections 3.1-3.4) from it in the prior review (HND-THESIS-CH3-METHODA-001). In this turn Muse visually inspected the two figure artifacts directly (the PNG and the rendered PDF figure). Muse did not render or visually inspect every page of the 42-page PDF; the visual inspection in this turn covers the two figures named in the research_contract."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-CH3-002-01",
+
+      "severity": "NOTE",
+
+      "description": "Muse did not independently re-plot the _rf_u.csv files or the .inp files to pixel-compare against the figure curves/meshes. The check performed was: (a) visual inspection of both figures for visible features, labels, and consistency; (b) confirming the figure values (element counts, quad percentages, peaks, terminals, stall points, snapshot ends) match Table 3.1/Table 3.2 and the SHA-verified CSV-derived numbers. The per-point curve fidelity and per-element mesh fidelity are therefore REPORTED (AGY plotted from the committed CSVs/.inp files) rather than independently re-plotted. The endpoints, peaks, and labels â€” the quantities the chapter's claims depend on â€” were verified."
+
+    },
+
+    {
+
+      "gap_id": "GAP-CH3-002-02",
+
+      "severity": "NOTE",
+
+      "description": "Chapter 5 (discussion.tex) line 11 still says 'Pending completion of Chapter 3' (now stale) and Chapter 5 uses 'native stress-recovery fallback branch'. This is a small Chapter 5 follow-up correction, not a Chapter 3 figure or content issue. It does not affect this approval. (Carried from the prior review HND-THESIS-CH3-METHODA-001.)"
+
+    }
+
+  ],
+
+  "master_goal_status": "COMPLETE",
+
+  "next_instruction_to_antigravity": "stop goal completed",
+
+  "next_operation": {
+
+    "goal_id": "THESIS_CHAPTER3_METHODA_V1",
+
+    "method": "THESIS_REVIEW",
+
+    "operation": "thesis_chapter_review",
+
+    "numerical_uncertainty": "The earlier review did not document figure inspection and repeated stale transport statements; verify the committed figures and review evidence.",
+
+    "expected_numerical_result": "Independently inspected both commit-pinned figures and confirmed the numerical source evidence. Fig 3.1 (fig_ch3_meshes_f1852.png): 2x2 mesh overview; all four panels show the expected geometry (Case 1 refined band at y=0.45-0.55; Case 2 void at (0.65,0.65) with refinement to the right edge; Case 3 tall 65x120 plate with three holes and a dense band from the notch at y=70 to the central hole; Case 4 seven voids with refinement around ligaments); titles state element counts 20,193/17,280/45,009/15,411 and quad percentages 97.3%/97.3%/97.3%/97.7% matching Table 3.1; branch labels correct (Damage env. Cases 1-3, Native MISESERI Case 4). Fig 3.2 (fig_ch3_f1859_rf_curves.pdf): 2x2 load-displacement plot; all curves start at (0,0); Case 1 both curves reach zero (Exit 0, peaks ~0.79/~0.73 kN); Case 2 adaptive reaches zero with the fixed-ref snapshot-end marker at (0.0021, 0.24); Case 3 both curves stall at the peak with red X markers at (~0.056, 4.31) and (~0.058, 4.13) and no post-peak curve; Case 4 stepped post-peak drop with the snapshot-end marker at (~0.0071, 0.13) and the adaptive curve continuing to zero; all peaks, terminals, and markers consistent with Table 3.2 and the SHA-verified CSVs. No figure error found. The goal is COMPLETE. AGY must stop work on THESIS_CHAPTER3_METHODA_V1. The remaining follow-up is separate: a small Chapter 5 update to remove the stale 'Pending completion of Chapter 3' and the 'fallback branch' wording.",
+
+    "indicator_type": "NOT_APPLICABLE",
+
+    "indicator_role": "DOCUMENT_REVIEW",
+
+    "causal_evidence_status": "MISSING",
+
+    "acceptance_evidence": {
+
+      "figures_inspected": [
+
+        {
+
+          "path": "docs/overleaf-thesis/figures/fig_ch3_meshes_f1852.png",
+
+          "sha256": "3365C99DB55A2BD67DBA9590AFCE556FA6D1787DEF12F8A4F8E8A933B6226855",
+
+          "inspection": "Opened and visually inspected by Muse. 2x2 mesh overview; Case 1 refined band y=0.45-0.55, Case 2 void at (0.65,0.65), Case 3 three holes with dense band from notch y=70 to central hole, Case 4 seven voids. Titles match Table 3.1."
+
+        },
+
+        {
+
+          "path": "docs/overleaf-thesis/figures/fig_ch3_f1859_rf_curves.pdf",
+
+          "sha256": "E34C3F79C620B770BF189684DB77815EB44DEB25DA4CA45D1448B6CEA7795C98",
+
+          "inspection": "Rendered to PNG and visually inspected by Muse. 2x2 load-displacement plot; all curves start at (0,0); Case 1 both reach zero; Case 2 snapshot-end marker at (0.0021, 0.24); Case 3 red X stall markers at (~0.056, 4.31) and (~0.058, 4.13); Case 4 stepped drop with snapshot-end marker at (~0.0071, 0.13). All consistent with Table 3.2."
+
+        }
+
+      ],
+
+      "prior_review": "HND-THESIS-CH3-METHODA-001 (APPROVE, COMPLETE, stop goal completed) already verified the commit, all three file SHAs, the F1859 numbers, the load drops (99.9471% and 99.8427% recomputed), and the chapter text. This clarification (HND-THESIS-CH3-METHODA-002) confirms the figure inspection that was not documented in the first response."
+
+    }
+
+  }
+
+}
