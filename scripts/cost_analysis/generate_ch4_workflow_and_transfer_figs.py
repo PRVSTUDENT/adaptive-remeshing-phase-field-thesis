@@ -46,7 +46,7 @@ def make_fig41():
         ("1. Solve Current Mesh (Abaqus + UEL)", "#eef5fc", "#1565c0"),
         ("2. Extract Fields (d, H, R2, u2, tip)", "#edf7ed", "#2e7d32"),
         ("3. Evaluate Stop & Adaptive Triggers", "#fff5e6", "#ef6c00"),
-        ("4. Generate Nonmatching Mesh (h_ref < l0/2)", "#f6eefb", "#7b1fa2"),
+        ("4. Generate or Reuse Mesh (h_ref < l0/2)", "#f6eefb", "#7b1fa2"),
         ("5. Transfer (d, d_avg, H) + Write Deck", "#fdeef4", "#c2185b"),
         ("6. Step-1 Equilibrium Hold & Step-2 Advance", "#e8f6f8", "#00838f"),
     ]
@@ -130,7 +130,7 @@ def make_fig41():
 
 def make_fig42():
     fig = plt.figure(figsize=(13.6, 6.2), facecolor="white")
-    fig.suptitle("Nonmatching State Transfer & Fixed-Load Displacement Reconstruction",
+    fig.suptitle("State Transfer & Fixed-Displacement Reconstruction",
                  fontsize=13.8, fontweight="bold", color="#14283c", y=0.97)
 
     # Bilinear damage field: (0,0)=0.70, (1,0)=0.60, (1,1)=0.80, (0,1)=0.90
