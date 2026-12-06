@@ -40,7 +40,7 @@
 **Uncertainties & Limitations Explicitly Preserved:**
 1. ODB `SDV1`, `SDV17` (`E_frac`), and `SDV18` (`E_el`) are stored in 32-bit `float32` precision (`~1e-7` relative) and summed at `IP=1` per UEL convention (where `f42_mixed_uel.for` stores integrated element fracture and elastic energies in `SDV17` and `SDV18`).
 2. Restart `*INITIAL CONDITIONS, TYPE=SOLUTION` decks serialize values to `%0.7e` ASCII precision (`~1e-6` MPa rounding band at `phase1b` history magnitudes).
-3. All multi-cycle remesh transitions below involve **nonmatching discretizations** (`donor_elems != receiver_elems`) except Case 1 `C1->C2`, Case 2 `C1->C2->C3`, and Case 5 `C1->C2->C3->C4` fixed-corridor cycles; small `E_frac`/`E_el` jumps across nonmatching meshes reflect genuine spatial re-discretization error plus interpolation residual rather than exact conservation.
+3. All multi-cycle remesh transitions below involve **nonmatching discretizations** (`donor_elems != receiver_elems`) except Case 1 `C1->C2`, Case 2 `C1->C2->C3`, and Case 5 `C1->C2->C3->C4` fixed-corridor cycles; small `E_frac`/`E_el` jumps across nonmatching meshes are **not** established as exclusively spatial re-discretization plus interpolation residual—observed differences carry unisolated uncertainty from Step-1 equilibrium/solver tolerance adjustments, `float32`/`%0.7e` serialization rounding, and mapping artifacts (including `c3_orch.transfer_gp_history` on Case 3 / `phase1b`), rather than exact conservation.
 4. `Gc` and `l0` remain strictly constant within every run examined (`0.002700` kN/mm in Cases 1, 2, 5; `0.002280` kN/mm in Case 3 / `phase1b`), eliminating cross-cycle `Gc`-change confounding in these runs.
 
 #### A. Final-Cycle `uel_energy_balance.csv` Endpoints (Remote Production & Local Phase 1b)
@@ -91,7 +91,7 @@
 
 - Remote HPC costs: `1425914` Case 1 accepted `1,126s` wall / `882s` CPU (`1,367s` wall / `1,109s` CPU incl. rollback), `1425915` Case 2 accepted `615s` wall / `582s` CPU (`972s` wall / `899s` CPU incl. rollback), `1425158` Case 5 `791.3s` wall / `741.0s` CPU, `1425070` Case 3 `72,944s` solver wall / `72,229s` solver CPU (`79,284s` PBS wall).
 - Local read-only audit cost: extracting all ODB energy frames (`phase1b` + `1425937` + `1425933` + `1426087`) and running the Python continuity/operator checks completed locally in `< 120s` total with zero HPC usage.
-- Key limitation: because original Step-1 ODBs and per-cycle CSVs for `1425914`/`1425915`/`1425158` Cycles 0-3 and `1425070` Cycles 0-59 were purged/overwritten, full-field Step-1 displacement equivalence (`U_recv - U_donor_interp`) remains unverified on those production archives; `1425933`/`1426087`/`1425937` provide authentic regenerated ODB energy continuity only under their distinct job IDs.
+- Key limitation: original `.odb`s for `1425914`/`1425915`/`1425158` were purged (`MISSING`) with Cycles 0-3 `uel_energy_balance.csv` overwritten (`MISSING`), whereas for `1425070` all 61 `.odb`s (`~17.97 GB`) are `PRESENT_REMOTE_ONLY` (not downloaded; actual Step-1 frame content inside those remote ODBs is `NOT INSPECTED`) while Cycles 0-59 `uel_energy_balance.csv` were overwritten (`MISSING`, only Cycle 60 remains). Consequently, full-field Step-1 displacement equivalence (`U_recv - U_donor_interp`) remains unverified on all four production archives (`MISSING` on `1425914`/`1425915`/`1425158`; `NOT INSPECTED` on `1425070`); `1425933`/`1426087`/`1425937` provide authentic regenerated ODB energy continuity only under their distinct job IDs.
 
 ---
 
@@ -102,8 +102,7 @@
 ### 2.1 Operator Lineage and Scope Separation
 
 1. **Affected Family — Case 3 `transfer_gp_history` (`c3_orch`):**
-   - Originated in `scripts/hpc/benchmark_binned_gp_transfer.py` (L201 `range(1, 4)` on donor tris, L240 `range(1, 5)` on receiver tris).
-   - Deployed in four repository copies:
+   - Local untracked origin note (`GAP-TRI-01`): `scripts/hpc/benchmark_binned_gp_transfer.py` is `UNTRACKED_LOCAL_ONLY` (absent from committed repository history at `344f5d4f`/`87e183fe`); therefore it is **not** cited as committed provenance. The defect itself is directly verified in the four committed orchestrator copies below:
      - `models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py` (SHA `9DDE7BB8...`; `def transfer_gp_history` L530, L694, L733) — used in **`phase1b` (`C48->C52`)** and local Case 3 runs.
      - `scripts/remeshing/case3_single_job_orchestrator.py` (SHA `9DDE7BB8...`; identical L530, L694, L733).
      - `models/pandey_kumar_mode1/290_method_c_case3_rerun/case3_single_job_orchestrator.py` (SHA `0C9D07C1...`; L531, L695, L734) — used in **`1425369`/`1425778`**.
