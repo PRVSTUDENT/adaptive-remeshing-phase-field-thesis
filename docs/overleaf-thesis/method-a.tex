@@ -1,29 +1,131 @@
 \chapter{One-Shot Error-Driven Adaptive Refinement}
 \label{ch:MethodA}
 
-% TODO (student): Explain the independent implementation reproducing
-% the published benchmark concept as a baseline for the thesis method.
-% Describe the driver: damage envelope when max damage >= 0.5, else
-% native MISESERI only if its audit gate passes. Give the four
-% benchmark cases (Cases 1, 2, 3, 4) and the validation results.
-%
-% Report the exact benchmark coverage, non-reproductions and incomplete
-% runs from the reviewed evidence; do not assume full validation.
+This chapter presents the independent baseline implementation of one-shot error-driven adaptive refinement based on the workflow concept of \citet{PandeyKumar2025}. It documents the dual-branch driver rule, the length-scale sizing criterion and error-target validation role, the audited four-benchmark comparison (Cases~1--4), and the specific numerical limitations—most critically the immediate crack-onset stall on Case~3—that motivate the incremental remeshing framework developed in Chapter~\ref{ch:MethodC}.
 
 \section{Concept and driver rule}
 \label{sec:MethodA-Method}
-% TODO
+
+\subsection{One-shot workflow and independent implementation scope}
+
+In the one-shot error-driven approach of \citet{PandeyKumar2025}, the full prescribed displacement history is solved once on an initial coarse discretization (\texttt{Job-1}) without intermediate remeshing cycles. Field outputs from that pre-analysis solve are passed once to Abaqus/CAE \texttt{RemeshingRule} (\texttt{UNIFORM\_\allowbreak ERROR} on \texttt{MISESERI}) to generate a single statically refined mesh conforming to the anticipated fracture zone \citep{Abaqus2023}. A second analysis (\texttt{Job-2}) then applies the complete loading history from $u_2 = 0$ on that fixed adapted discretization without cycle-to-cycle transfer of displacements, damage, or history variables.
+
+\citet{PandeyKumar2025} supplied only the conceptual workflow, benchmark geometries, constitutive constants, and nominal sizing settings; no source code, input decks, or user subroutines were provided. Consequently, the Python/Abaqus~CAE driver, quality-audit suite, and three-layer \texttt{UEL}/\texttt{UMAT} deck generator were implemented independently around the frozen subroutine \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} (baseline \texttt{CE8D5EDC}, $N_{\mathrm{capacity}}=150{,}000$, 2D plane-strain \texttt{CPE4}/\texttt{CPE3} elements with unit thickness $t=1.0\,\mathrm{mm}$, and volumetric--deviatoric split of \citet{Amor2009}; Appendix~\ref{app:svars}). Pre-analysis meshing runs executed locally in Abaqus/CAE~2024, whereas production benchmark solves executed on the compute cluster in Abaqus/Standard~2023.
+
+\subsection{Dual-branch driver rule}
+
+Across heterogeneous benchmarks, a single linear-elastic pre-analysis gives only weak \texttt{MISESERI} stress-recovery error along uncracked distal ligaments where the pre-crack stress gradient is flat. To accommodate both strong-damage and pre-softening coarse donors within one shared driver without benchmark-specific branching or hardcoded crack coordinates, driver selection evaluates the measured peak phase-field damage $d_{\max}$ across available coarse-donor frames against the core threshold $d_{\mathrm{core}} = 0.5$ (retaining finite physical phase-field overshoot such as $d_{\max}=1.0022$ in Case~1 rather than clipping):
+\begin{enumerate}
+  \item \textbf{Damage-envelope branch ($d_{\max} \ge 0.5$):} When coarse donor damage reaches $d_{\max} \ge d_{\mathrm{core}}$, the driver builds an offline donor (\texttt{CONSTRUCTED\_}\hspace{0pt}\texttt{DAMAGE\_}\hspace{0pt}\texttt{ENVELOPE}) by taking the frame-wise maximum element damage $\damage_{\mathrm{env}}$ across available donor increments and mapping each cell to a target element size $h_{\mathrm{tgt}}$ via a piecewise analytical sizing law ($h_{\mathrm{core}} = \lzero/2.5$ for $\damage_{\mathrm{env}} \ge 0.5$; linear blend to $h_{\mathrm{proc}} = \lzero/1.2$ over $0.1 \le \damage_{\mathrm{env}} < 0.5$; linear blend to background $\hback$ over $0.01 \le \damage_{\mathrm{env}} < 0.1$; and $\hback$ below $0.01$). That target field is encoded into synthetic elementwise \texttt{EVOL}, \texttt{MISESAVG}, and \texttt{MISESERI} fields via $\hat{\eta} = \eta_R (h_{\mathrm{old}} / h_{\mathrm{tgt}})$ so Abaqus native \texttt{UNIFORM\_\allowbreak ERROR} refines across the active damage envelope. Because this branch aggregates multi-frame donor damage history offline, it is strictly distinct from, and never qualifies, native \texttt{MISESERI} stress-recovery error.
+  \item \textbf{Native stress-recovery branch ($d_{\max} < 0.5$):} When donor damage remains below $d_{\mathrm{core}}$, the second branch of the same driver rule (\texttt{NATIVE\_\allowbreak ABAQUS\_\allowbreak STRESS\_\allowbreak RECOVERY\_\allowbreak ERROR}) reads authentic native Abaqus recovered-stress fields (\texttt{MISESERI}, \texttt{MISESAVG}, \texttt{EVOL}, and Cauchy stress \texttt{S}) strictly from the last available donor frame (never a multi-frame stress envelope or synthetic relabeling), conditional on passing an explicit element-stress audit gate (requiring finite non-zero stresses on all \texttt{CPE4} and \texttt{CPE3} elements, added after an earlier Case~2 donor exhibited zero-stress \texttt{CPE3} triangles). If $d_{\max} < 0.5$ and that audit gate fails, execution halts immediately as \texttt{BLOCKED}.
+\end{enumerate}
 
 \section{Mesh sizing criterion}
 \label{sec:MethodA-MeshSizing}
-% TODO: define and justify the actual sizing rules and their limits.
+
+\subsection{Length-scale criterion versus error-target validation}
+
+Consistent with phase-field regularization \citep{Miehe2010a,Miehe2010b}, crack-core element resolution is governed directly by the phase-field length scale via $\hrefine < \lzero/2$:
+\begin{itemize}
+  \item In the $1.0\times 1.0\,\mathrm{mm}$ benchmarks with $\lzero = 0.0075\,\mathrm{mm}$ (Cases~1 and~2, and similarly $\lzero = 0.008\,\mathrm{mm}$ in Case~4), resolved core corridors satisfy $\hrefine < \lzero/2$ (targeting $\hrefine = 0.0035\,\mathrm{mm} < 0.00375\,\mathrm{mm}$ in thesis production corridors, with analytical core $h_{\mathrm{core}} = \lzero/2.5 = 0.0030\,\mathrm{mm}$ and lower bounds $h_{\min}$ from $0.0010$ to $0.0015\,\mathrm{mm}$).
+  \item In Case~3 ($65\times 120\,\mathrm{mm}$, $\lzero = 0.285\,\mathrm{mm}$, $\lzero/2 = 0.1425\,\mathrm{mm}$), core resolution enforces $\hrefine = 0.140\,\mathrm{mm} < \lzero/2$ (with $h_{\mathrm{core}} = 0.114\,\mathrm{mm}$ and $h_{\min} = 0.080\,\mathrm{mm}$).
+  \item In an exploratory L-shaped panel setup with length scale $\lzero = 3.125\,\mathrm{mm}$ ($\lzero/2 = 1.5625\,\mathrm{mm}$), corridor sizing specifies $\hrefine = 1.50\,\mathrm{mm} < \lzero/2$ (whereas an earlier one-shot L-panel driver check used $\lzero = 1.0\,\mathrm{mm}$ and $h_{\min} = 0.5\,\mathrm{mm}$).
+\end{itemize}
+Importantly, the nominal $\eta_R = 5\%$ error target adopted from Section~4.1.3 of \citet{PandeyKumar2025} serves to \emph{validate} results and scale global grading across $[h_{\min}, h_{\max}]$ (paired with per-case targets of $1.85\%$, $2.3\%$, $3.0\%$, and $5.68\%$ in the benchmark configurations); it does \emph{not} set the physical crack-core element size, which is determined independently by $\hrefine < \lzero/2$.
+
+\subsection{Element-budget redefinition and coarsening checks}
+
+During the multi-state recovery synthesis preceding the final driver (\texttt{F1811}/\texttt{F1812}), an initial element-budget criterion (\texttt{Gate~07}) imposed a universal ceiling of $\le 30{,}000$ physical elements across all four benchmarks. Under that ceiling, Case~1 ($25{,}461$ elements) and Case~4 ($15{,}466$ elements) passed, whereas Case~2 ($41{,}438$ elements) and Case~3 ($77{,}779$ elements) evaluated as fails. In the synthesis report (\texttt{F1812}/\texttt{F1813}), \texttt{Gate~07} was explicitly redefined as a per-geometry budget ($\le 30{,}000$ elements for Cases~1 and~4; $\le 80{,}000$ elements for Cases~2 and~3). That change is recorded plainly as an adjusted budget ceiling on byte-identical meshes—never as an algorithmic efficiency improvement. On the final unified one-shot meshes produced by the dual-branch driver (Section~\ref{sec:MethodA-Validation}), all four cases fall below those per-geometry ceilings, while the geometric far-to-core coarsening criterion ($\ge 2.0\times$, \texttt{Gate~06}) passes only on Case~2 ($2.205\times$) and Case~3 ($2.004\times$) and fails on Case~1 ($1.919\times$) and Case~4 ($1.939\times$).
 
 \section{Benchmark results}
 \label{sec:MethodA-Validation}
-% TODO: Cases 1, 2, 3, 4. Check each result against its specific
-% reference, loading range, and evidence; report discrepancies and
-% incomplete runs rather than assuming a common percentage error.
+
+\paragraph*{Case numbering and Case~3 notch geometry.}
+Consistent with Chapters~\ref{ch:MethodC} and~\ref{ch:Discussion}, thesis Case~4 is the seven-hole tensile benchmark corresponding to Case~5 in Section~4.6 of \citet{PandeyKumar2025} and to historical \texttt{case5} repository records (Section~\ref{sec:MethodC-Setup} and Appendix~\ref{app:run-inventory}). In Case~3, the left edge notch is modeled with a $0.2\,\mathrm{mm}$ slit half-opening ($y = 70.0 \pm 0.2\,\mathrm{mm}$), forming a $0.4\,\mathrm{mm}$ rectangular slot matching the $0.4\,\mathrm{mm}$ notch width in Section~4.3 of \citet{PandeyKumar2025}, under 2D plane-strain unit-thickness ($t = 1.0\,\mathrm{mm}$, \texttt{CPE4}/\texttt{CPE3}) assumptions.
+
+\subsection{Unified one-shot mesh generation}
+
+Figure~\ref{fig:ch3-meshes} and Table~\ref{tab:ch3-meshes} summarize the four one-shot adapted meshes built locally in Abaqus/CAE~2024 from coarse donors under the dual-branch driver rule (\texttt{F1852}). Cases~1--3 exceeded $d_{\mathrm{core}} = 0.5$ ($d_{\max}$ between $0.9976$ and $1.0022$) and entered the damage-envelope branch, yielding $20{,}193$, $17{,}280$, and $45{,}009$ elements, respectively. Case~4 ($2{,}566$-element coarse donor: $2{,}465$ \texttt{CPE4} and $101$ \texttt{CPE3}, $d_{\max} = 0.4760 < 0.5$) passed the native stress audit ($0$ zero-stress triangles) and entered the native \texttt{MISESERI} second branch at Step-2 Frame~341 ($t = 0.7789$), producing $15{,}411$ elements ($92.15\%$ process-zone area at $h \le \lzero$ and $44.21\%$ at $h \le \lzero/2$). Although geometric audits passed with $0$ non-positive Jacobians and maximum aspect ratios $\le 2.922$, raw cluster remeshing logs remain absent from the repository and pre-audit qualification flags recorded \texttt{qualifies\_}\allowbreak\texttt{native\_}\allowbreak\texttt{miseseri} $= \texttt{false}$ for Case~4 (Section~\ref{sec:Discussion-Interpretation}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_ch3_meshes_f1852.png}
+  \caption{One-shot error-driven adaptive meshes across Cases~1--4 plotted from the committed physical \texttt{.inp} files: Cases~1--3 refined via the damage-envelope branch ($d_{\max} \ge 0.5$), and Case~4 (paper Case~5) refined via the native \texttt{MISESERI} second branch ($d_{\max} = 0.476 < 0.5$).}
+  \label{fig:ch3-meshes}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \captionabove{One-shot adaptive mesh metrics and reference-mesh comparison (all meshes exhibit $0$ non-positive Jacobians; plane-strain \texttt{CPE4}/\texttt{CPE3}, $t=1.0\,\mathrm{mm}$).}
+  \label{tab:ch3-meshes}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \begin{tabular}{|p{1.6cm}|p{2.3cm}|p{1.5cm}|p{2.6cm}|p{2.2cm}|p{3.2cm}|}
+    \hline
+    \textbf{Case} & \textbf{Donor Pop.\ / $d_{\max}$} & \textbf{Selected Branch} & \textbf{One-Shot Elements / Quads} & \textbf{Max AR / Coarsening} & \textbf{Fixed Ref.\ Mesh Target} \tabularnewline
+    \hline
+    \raggedright Case~1 ($\lzero=0.0075$) & \raggedright $4{,}384$ ($2{,}906$ eval.) / $1.0022$ & \raggedright Damage env. & \raggedright $20{,}193$ / $97.30\%$ ($8.48\%$ $\le \lzero/2$) & \raggedright $2.469$ / $1.919\times$ (FAIL) & \raggedright $13{,}960$ el (paper Sec.~4.1: $13{,}941$) \tabularnewline
+    \raggedright Case~2 ($\lzero=0.0075$) & \raggedright $4{,}140$ ($2{,}906$ eval.) / $0.9976$ & \raggedright Damage env. & \raggedright $17{,}280$ / $97.25\%$ ($18.99\%$ $\le \lzero/2$) & \raggedright $2.646$ / $2.205\times$ (PASS) & \raggedright $23{,}965$ el (Sec.~4.2 Mode-II density ref.: $23{,}618$) \tabularnewline
+    \raggedright Case~3 ($\lzero=0.285$) & \raggedright $6{,}835$ ($3{,}923$ eval.) / $1.0000$ & \raggedright Damage env. & \raggedright $45{,}009$ / $97.29\%$ ($4.18\%$ $\le \lzero/2$) & \raggedright $2.922$ / $2.004\times$ (PASS) & \raggedright $12{,}110$ el (paper Sec.~4.3: $12{,}168$) \tabularnewline
+    \raggedright Case~4 ($\lzero=0.008$) & \raggedright $2{,}566$ / $0.4760$ & \raggedright Native \texttt{MISESERI} & \raggedright $15{,}411$ / $97.74\%$ ($39.28\%$ $\le \lzero/2$) & \raggedright $2.409$ / $1.939\times$ (FAIL) & \raggedright $15{,}708$ el (historical target: $15{,}330$) \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+\subsection{Eight-job reference comparison (audited re-review record)}
+
+The four one-shot adapted meshes (\texttt{F1859\_\allowbreak J2\_C1}--\texttt{J2\_C5}) and four fixed reference meshes (\texttt{F1859\_\allowbreak REF\_C1}--\texttt{REF\_C5}) were executed under Abaqus/Standard~2023 on the compute cluster (\texttt{entry\_\allowbreak imfdfkmq} queue, $8$~CPUs and $24\,\mathrm{GB}$ RAM per job, frozen subroutine \texttt{CE8D5EDC}). Because raw cluster \texttt{.log}, \texttt{.sta}, \texttt{.msg}, and \texttt{.dat} files were not committed to the repository, terminal exit statuses in Table~\ref{tab:ch3-f1859} are taken from the authoritative job ledger and audited JSON re-review (\texttt{93ad1e07}), and load--displacement trajectories in Figure~\ref{fig:ch3-rf} come directly from the eight SHA-verified \texttt{\_rf\_u.csv} extraction files.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_ch3_f1859_rf_curves.pdf}
+  \caption{Audited eight-job load--displacement comparison ($\abs{\rf_2}$ vs.\ $u_2$) from the committed \texttt{\_rf\_u.csv} files (Abaqus/Standard~2023, $8$~CPUs). Only Case~1 runs (\texttt{1424420}, \texttt{1424424}) exited~$0$; both Case~3 runs stalled immediately after peak onset without severance; and committed fixed-reference CSVs for Case~2 ($22$ rows) and Case~4 ($294$ rows) are incomplete snapshots.}
+  \label{fig:ch3-rf}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \captionabove{Audited eight-job comparison (\texttt{1424420}--\texttt{1424427}, Abaqus/Standard~2023, $8$~CPUs, $24\,\mathrm{GB}$ RAM; reconciled via ledger and SHA-verified CSVs; raw cluster logs not committed). Incomplete CSV snapshots are marked and never treated as final-run endpoints.}
+  \label{tab:ch3-f1859}
+  \begingroup
+  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \begin{tabular}{|p{2.3cm}|p{1.6cm}|p{1.5cm}|p{1.9cm}|p{2.4cm}|p{3.8cm}|}
+    \hline
+    \textbf{Run (Job ID)} & \textbf{Elements} & \textbf{Exit (Ledger)} & \textbf{Peak $\abs{\rf_2}$ (kN)} & \textbf{CSV Term.\ $u_2$ / $\abs{\rf_2}$} & \textbf{Load Drop / CSV Audit Status} \tabularnewline
+    \hline
+    \raggedright Ref.~C1 (\texttt{1424420}) & $13{,}960$ & \textbf{0 (COMP.)} & $0.734068$ ($0.00566\,\mathrm{mm}$) & $0.010000$ / $0.000234$ & \raggedright $99.9682\%$ drop; complete solve ($7{,}024\,\mathrm{s}$ solver) \tabularnewline
+    \raggedright Adap.~C1 (\texttt{1424424}) & $20{,}193$ & \textbf{0 (COMP.)} & $0.788708$ ($0.00616\,\mathrm{mm}$) & $0.009346$ / $0.000918$ & \raggedright $99.8836\%$ drop; complete solve ($10{,}738\,\mathrm{s}$ solver) \tabularnewline
+    \hline
+    \raggedright Ref.~C2 (\texttt{1424421}) & $23{,}965$ & \textbf{1 (FAIL)} & \emph{Snapshot: Step-1 only} & \emph{22-row CSV only} & \raggedright Post-Step-1 CSV missing (summary $0.5717\,\mathrm{kN}$ pk / $252$ fr; $14{,}455\,\mathrm{s}$) \tabularnewline
+    \raggedright Adap.~C2 (\texttt{1424425}) & $17{,}280$ & \textbf{1 (FAIL)} & $0.597955$ ($0.00577\,\mathrm{mm}$) & $0.011703$ / $0.000316$ & \raggedright $99.9471\%$ drop before $\Delta t_{\min}$ abort ($10{,}107\,\mathrm{s}$) \tabularnewline
+    \hline
+    \raggedright Ref.~C3 (\texttt{1424422}) & $12{,}110$ & \textbf{1 (FAIL)} & $4.333346$ ($0.05625\,\mathrm{mm}$) & $0.057678$ / $4.131691$ & \raggedright \textbf{$4.6536\%$ drop} ($95.35\%$ peak, $d_{\max}=1.0004$); stalled, no severance ($605\,\mathrm{s}$) \tabularnewline
+    \raggedright Adap.~C3 (\texttt{1424426}) & $45{,}009$ & \textbf{1 (FAIL)} & $4.325905$ ($0.05598\,\mathrm{mm}$) & $0.056000$ / $4.311430$ & \raggedright \textbf{$0.3346\%$ drop} ($99.67\%$ peak, $d_{\max}=0.6709$); stalled, no severance ($7{,}214\,\mathrm{s}$) \tabularnewline
+    \hline
+    \raggedright Ref.~C4 (\texttt{1424423}) & $15{,}708$ & \textbf{1 (FAIL)} & $0.724993$ ($0.00572\,\mathrm{mm}$) & \emph{294-row snapshot} & \raggedright \emph{Partial CSV ($81.84\%$ drop at fr.~293)}; fr.~294--411 missing ($14{,}467\,\mathrm{s}$) \tabularnewline
+    \raggedright Adap.~C4 (\texttt{1424427}) & $15{,}411$ & \textbf{1 (FAIL)} & $0.725083$ ($0.00572\,\mathrm{mm}$) & $0.009078$ / $0.001141$ & \raggedright $99.8427\%$ drop before $\Delta t_{\min}$ abort ($22{,}095\,\mathrm{s}$) \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
+
+Three verified findings follow directly from Table~\ref{tab:ch3-f1859} and Figure~\ref{fig:ch3-rf}:
+\begin{enumerate}
+  \item \textbf{Completion rate ($2/8$ Exit~0):} Only the two Case~1 simulations (\texttt{1424420} and \texttt{1424424}) exited~$0$ (\texttt{COMPLETED}). All six remaining runs terminated with Exit~$1$ (\texttt{FAILED}) at Abaqus/Standard time-increment cutback exhaustion ($\Delta t_{\min}$). Although the one-shot adaptive runs in Cases~2 and~4 (\texttt{1424425} and \texttt{1424427}) captured $>99.8\%$ post-peak softening tails before $\Delta t_{\min}$ abort ($99.95\%$ and $99.84\%$ drops), the committed fixed-reference CSVs for Case~2 ($22$ rows ending in Step~1 at $u_2 = 0.002100\,\mathrm{mm}$) and Case~4 ($294$ rows ending at frame~293 with $81.84\%$ drop) are incomplete snapshots whose terminal rows cannot be cited as final-run endpoints.
+  \item \textbf{Immediate onset stall on Case~3:} On Case~3, both the $45{,}009$-element one-shot adapted mesh (\texttt{1424426}) and the $12{,}110$-element fixed reference (\texttt{1424422}) aborted immediately after peak onset. One-shot adaptive Case~3 stopped at $u_2 = 0.056000\,\mathrm{mm}$ with $\abs{\rf_2} = 4.311430\,\mathrm{kN}$ ($99.6654\%$ of its $4.325905\,\mathrm{kN}$ peak; only $0.3346\%$ load drop, $d_{\max} = 0.670937$), and the fixed reference stopped at $u_2 = 0.057678\,\mathrm{mm}$ with $\abs{\rf_2} = 4.131691\,\mathrm{kN}$ ($95.3464\%$ of its $4.333346\,\mathrm{kN}$ peak; $4.6536\%$ drop, $d_{\max} = 1.000447$). Neither reached void traversal, secondary ligament nucleation, or specimen severance. Across all committed Case~3 runs in this thesis—including fixed \texttt{*STATIC} and \texttt{*STATIC, RIKS} baselines in Chapter~\ref{ch:MethodC}—only the $60$-cycle incremental adaptive run (\texttt{1425070}, Chapter~\ref{ch:MethodC}) traversed the entire specimen to full two-ligament severance ($u_2 = 0.271923\,\mathrm{mm}$, $\abs{\rf_2} = 0.001695\,\mathrm{kN}$).
+  \item \textbf{Exclusion of the L-panel benchmark:} An exploratory L-panel coarse-donor and one-shot driver check (\texttt{1424382}, peak $12.024\,\mathrm{kN}$ at $d_{\max}=0.6772$; $15{,}896$-element damage-envelope mesh and $567$-element elastic native comparison) was formally closed prior to the incremental campaign (\texttt{F1855}--\texttt{F1858}) and is excluded from the one-shot benchmark comparison in this thesis (with only brief exploratory incremental context noted in Section~\ref{sec:Discussion-Interpretation}).
+\end{enumerate}
 
 \section{Limitations}
 \label{sec:MethodA-Limitations}
-% TODO: explain what the one-shot baseline does and does not establish.
+
+Following the observation, interpretation, and limitation discipline of Chapters~\ref{ch:MethodC} and~\ref{ch:Discussion}, four boundaries restrict what the one-shot error-driven adaptive refinement baseline establishes:
+\begin{enumerate}
+  \item \textbf{Case~3 onset stall ($0.33\%$ and $4.65\%$ load drops):} \emph{Observation:} Both the one-shot adapted mesh (\texttt{1424426}, $45{,}009$ elements) and fixed reference (\texttt{1424422}, $12{,}110$ elements) aborted at $\Delta t_{\min}$ immediately after peak initiation without entering post-peak propagation. \emph{Interpretation:} A static pre-analysis mesh paired with monotonic \texttt{*STATIC} stepping cannot reliably negotiate sharp onset snap-back or secondary void-ligament re-nucleation. \emph{Limitation:} Peak agreement between \texttt{1424426} and \texttt{1424422} ($4.3259$ vs.\ $4.3333\,\mathrm{kN}$) reflects onset-load equivalence only, not propagation fidelity or severance capability (which was reached only under the incremental framework of Chapter~\ref{ch:MethodC}).
+  \item \textbf{Low solver completion ($2/8$ Exit~0) and incomplete provenance:} \emph{Observation:} Six of the eight comparison jobs exited~$1$, raw cluster logs were not committed, and two reference CSVs (\texttt{REF\_C2}, \texttt{REF\_C4}) are incomplete snapshots. \emph{Interpretation:} Under monotonic \texttt{*STATIC} stepping on a fixed discretization, post-peak fracture acceleration triggers cutback exhaustion across voided geometries (whereas Chapter~\ref{ch:MethodC} later showed that \texttt{*STATIC, RIKS} overcomes the monotonic cutback stalls in Cases~2 and~4). \emph{Limitation:} Quantitative end-to-end cost and terminal residual comparisons across Cases~2--4 cannot be drawn on equal footing from this $8$-CPU suite, nor can those $8$-CPU solver wall times be compared as direct speedups against the $1$-CPU serial cost benchmark in Section~\ref{sec:MethodC-Cost}.
+  \item \textbf{Unresolved Case~3 peak-force discrepancy ($4.33\,\mathrm{kN}$ vs.\ $\sim 0.7\,\mathrm{kN}$):} \emph{Observation:} Both the one-shot adapted mesh ($4.3259\,\mathrm{kN}$) and fixed reference ($4.3333\,\mathrm{kN}$) match the Cycle~0 peak of Chapter~\ref{ch:MethodC} ($4.3318\,\mathrm{kN}$) while exceeding the $\sim 0.7\,\mathrm{kN}$ curve in Section~4.3 of \citet{PandeyKumar2025} by a factor of six. \emph{Interpretation \& Limitation:} As detailed in Section~\ref{sec:Discussion-Limitations}, with the Case~3 notch matched at a $0.4\,\mathrm{mm}$ slot width ($0.2\,\mathrm{mm}$ slit half-opening), unstated paper thickness (fixed here at $t=1.0\,\mathrm{mm}$), plane-stress versus plane-strain selection (\texttt{CPE4}/\texttt{CPE3} here), load normalization, and spectral \citep{Miehe2010b} versus volumetric--deviatoric \citep{Amor2009} splitting remain unresolved; Case~3 therefore does not constitute a quantitative force reproduction of \citet{PandeyKumar2025}.
+  \item \textbf{Dependence on pre-analysis fields and unresolved native/convergence gaps:} \emph{Observation:} Only Case~4 entered the native \texttt{MISESERI} branch (with missing cluster remesh logs and \texttt{qualifies\_\allowbreak native\_\allowbreak miseseri = false}), while Cases~1--3 required offline multi-frame damage envelopes; no formal nested $h$-convergence sequence was performed, and Case~1 adaptive \texttt{1424424} yielded a $+7.44\%$ higher peak load than reference \texttt{1424420} ($0.7887$ vs.\ $0.7341\,\mathrm{kN}$). \emph{Interpretation \& Limitation:} A one-shot mesh relies fundamentally on an initial pre-analysis estimate that cannot anticipate crack deflection, void arrest, or secondary nucleation once propagation departs from the linear-elastic stress state. Overcoming that dependence—and avoiding $45{,}009$-element static over-refinement where fracture corridors are not yet active—requires the incremental solve--evaluate--remesh--transfer cycle investigated in Chapter~\ref{ch:MethodC}.
+\end{enumerate}
