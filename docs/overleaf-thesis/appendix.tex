@@ -30,7 +30,7 @@ Constitutive evaluation in \texttt{f42\_mixed\_uel.for} spans two verified build
 \end{itemize}
 Each physical element comprises three coincident layers coupled via \texttt{COMMON /CB\_STATE\_}\allowbreak\texttt{TRANS/}:
 \begin{itemize}
-  \item \textbf{Element-averaged damage $\bar{\damage}$}: Layer-1 \texttt{SVARS(1..4)}, \texttt{SVARS(13..14)}, and $g(\bar{\damage}) = (1-\bar{\damage})^2 + k$ in \texttt{SVARS(15)}; exposed to Abaqus \texttt{.odb} via companion \texttt{UMAT} \texttt{STATEV(1, 14, 15)}.
+  \item \textbf{Phase-field damage ($\damage_{\mathrm{GP}}$, $\bar{\damage}$)}: Gauss-point damage in Layer-1 \texttt{SVARS(1..4)} on quads (and $\bar{\damage}$ in \texttt{SVARS(1)} on tris), element-averaged damage $\bar{\damage}$ in \texttt{SVARS(13..14)}, and $g(\bar{\damage}) = (1-\bar{\damage})^2 + k$ in \texttt{SVARS(15)}; exposed to Abaqus \texttt{.odb} via companion \texttt{UMAT} \texttt{STATEV(1, 14, 15)}.
   \item \textbf{Gauss-point history $\hist$}: Layer-1 \texttt{SVARS(5..12)} and \texttt{SVARS(16)} on 4-node quadrilaterals (\texttt{JTYPE=1}, $2\times 2$ quadrature), or \texttt{SVARS(7..9)} on 3-node triangles (\texttt{JTYPE=3}, centroid integration); synchronized with \texttt{COMMON} arrays \texttt{SV\_H\_}\allowbreak\texttt{COMMITTED}, \texttt{SV\_H\_}\allowbreak\texttt{TRIAL} and \texttt{STATEV(2, 16)}. At cycle start (\texttt{KSTEP=1}, $\texttt{KINC}\le 1$), \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} seeds $\hist$ from \texttt{SVARS(9..12)} (quad) or \texttt{SVARS(7..9)} (tri).
 \end{itemize}
 
@@ -65,7 +65,7 @@ Each physical element comprises three coincident layers coupled via \texttt{COMM
     Case~1 Narrow (\texttt{1425061}) & 5 / $2{,}906 \to 8{,}553$ & $0.8247$ & $0.010084$ ($98.78\%$) & $0.00994$ / coarse tail \tabularnewline
     Case~2 Narrow (Local, 6-CPU) & 5 / $2{,}906 \to 9{,}876$ & $0.6199$ & $0.00891$ ($98.56\%$) & $0.00940$ / tip $(0.948, 0.633)$ \tabularnewline
     Case~2 Narrow (\texttt{1425064}) & 5 / $2{,}906 \to 9{,}959$ & $0.6200$ & $0.011462$ ($98.15\%$) & $0.00916$ / coarse tail \tabularnewline
-    Case~3 Local RIKS-57 (6-CPU) & 57 / $4{,}671 \to 30{,}253$ & $4.3318$ & $0.00169$ ($99.96\%$) & $0.34561$ / tip $(65.0, 52.00)$ \tabularnewline
+    Case~3 Local RIKS-57 (6-CPU) & 57 / $4{,}671 \to 30{,}253$ & $4.3318$ & $0.00169$ ($99.96\%$) & $0.34561$ (C53 sev.) / tip $(65.0, 52.00)$ \tabularnewline
     Case~3 Sens.\ $w_{\mathrm{half}}=1.5$ (\texttt{1425369+778}) & 60 / $4{,}671 \to 30{,}522$ & $4.3318$ & $0.00130$ ($99.97\%$) & $0.27593$ / exploratory tail \tabularnewline
     Case~4 Local (11 cyc, reused C1) & 11 / $2{,}566 \to 15{,}708$ & $0.7458$ & $0.0799$ ($89.30\%$) & $0.01011$ / edge arrival \tabularnewline
     \hline
