@@ -45,7 +45,7 @@ Consistent with Chapters~\ref{ch:MethodC} and~\ref{ch:Discussion}, thesis Case~4
 
 \subsection{Unified one-shot mesh generation}
 
-Figure~\ref{fig:ch3-meshes} and Table~\ref{tab:ch3-meshes} summarize the four one-shot adapted meshes built locally in Abaqus/CAE~2024 from coarse donors under the dual-branch driver rule (\texttt{F1852}). Cases~1--3 exceeded $d_{\mathrm{core}} = 0.5$ ($d_{\max}$ between $0.9976$ and $1.0022$) and entered the damage-envelope branch, yielding $20{,}193$, $17{,}280$, and $45{,}009$ elements, respectively. Case~4 ($2{,}566$-element coarse donor: $2{,}465$ \texttt{CPE4} and $101$ \texttt{CPE3}, $d_{\max} = 0.4760 < 0.5$) passed the native stress audit ($0$ zero-stress triangles) and entered the native \texttt{MISESERI} second branch at Step-2 Frame~341 ($t = 0.7789$), producing $15{,}411$ elements ($92.15\%$ process-zone area at $h \le \lzero$ and $44.21\%$ at $h \le \lzero/2$). Although geometric audits passed with $0$ non-positive Jacobians and maximum aspect ratios $\le 2.922$, raw cluster remeshing logs remain absent from the repository and pre-audit qualification flags recorded \texttt{qualifies\_}\allowbreak\texttt{native\_}\allowbreak\texttt{miseseri} $= \texttt{false}$ for Case~4 (Section~\ref{sec:Discussion-Interpretation}).
+Figure~\ref{fig:ch3-meshes} and Table~\ref{tab:ch3-meshes} summarize the four one-shot adapted meshes built locally in Abaqus/CAE~2024 from coarse donors under the dual-branch driver rule (\texttt{F1852}). Cases~1--3 exceeded $d_{\mathrm{core}} = 0.5$ ($d_{\max}$ between $0.9976$ and $1.0022$) and entered the damage-envelope branch, yielding $20{,}193$, $17{,}280$, and $45{,}009$ elements, respectively. Case~4 ($2{,}566$-element coarse donor: $2{,}465$ \texttt{CPE4} and $101$ \texttt{CPE3}, $d_{\max} = 0.4760 < 0.5$) passed the native stress audit ($0$ zero-stress triangles) and entered the native \texttt{MISESERI} second branch at Step-2 Frame~341 ($t = 0.7789$), producing $15{,}411$ elements ($92.15\%$ of the process-region area at $h \le \lzero$ and $44.21\%$ [$44.211\%$] of the process-region area at $h \le \lzero/2$, distinct from the $39.28\%$ [$39.284\%$] whole-mesh element-count fraction in Table~\ref{tab:ch3-meshes}). Although geometric audits passed with $0$ non-positive Jacobians and maximum aspect ratios $\le 2.922$, raw cluster remeshing logs remain absent from the repository and pre-audit qualification flags recorded \texttt{qualifies\_}\allowbreak\texttt{native\_}\allowbreak\texttt{miseseri} $= \texttt{false}$ for Case~4 (Section~\ref{sec:Discussion-Interpretation}).
 
 \begin{figure}[htbp]
   \centering
@@ -56,19 +56,19 @@ Figure~\ref{fig:ch3-meshes} and Table~\ref{tab:ch3-meshes} summarize the four on
 
 \begin{table}[htbp]
   \centering
-  \captionabove{One-shot adaptive mesh metrics and reference-mesh comparison (all meshes exhibit $0$ non-positive Jacobians; plane-strain \texttt{CPE4}/\texttt{CPE3}, $t=1.0\,\mathrm{mm}$).}
+  \captionabove{One-shot adaptive mesh metrics and reference-mesh comparison (all meshes exhibit $0$ non-positive Jacobians; plane-strain \texttt{CPE4}/\texttt{CPE3}, $t=1.0\,\mathrm{mm}$). Parenthetical $h \le \lzero/2$ shares in Column~4 report the percentage of \emph{all physical elements} in each mesh (distinct from process-region area coverage; e.g., Case~4 has $39.284\%$ of all $15{,}411$ elements vs.\ $44.211\%$ of the process-region area meeting $h \le \lzero/2$).}
   \label{tab:ch3-meshes}
   \begingroup
   \setlength{\tabcolsep}{3.5pt}
   \scriptsize
-  \begin{tabular}{|p{1.6cm}|p{2.3cm}|p{1.5cm}|p{2.6cm}|p{2.2cm}|p{3.2cm}|}
+  \begin{tabular}{|p{1.6cm}|p{2.2cm}|p{1.5cm}|p{2.9cm}|p{2.1cm}|p{3.1cm}|}
     \hline
-    \textbf{Case} & \textbf{Donor Pop.\ / $d_{\max}$} & \textbf{Selected Branch} & \textbf{One-Shot Elements / Quads} & \textbf{Max AR / Coarsening} & \textbf{Fixed Ref.\ Mesh Target} \tabularnewline
+    \textbf{Case} & \textbf{Donor Pop.\ / $d_{\max}$} & \textbf{Selected Branch} & \raggedright\textbf{One-Shot Elements / Quads (of all el.\ $\le \lzero/2$)} & \textbf{Max AR / Coarsening} & \textbf{Fixed Ref.\ Mesh Target} \tabularnewline
     \hline
-    \raggedright Case~1 ($\lzero=0.0075$) & \raggedright $4{,}384$ ($2{,}906$ eval.) / $1.0022$ & \raggedright Damage env. & \raggedright $20{,}193$ / $97.30\%$ ($8.48\%$ $\le \lzero/2$) & \raggedright $2.469$ / $1.919\times$ (FAIL) & \raggedright $13{,}960$ el (paper Sec.~4.1: $13{,}941$) \tabularnewline
-    \raggedright Case~2 ($\lzero=0.0075$) & \raggedright $4{,}140$ ($2{,}906$ eval.) / $0.9976$ & \raggedright Damage env. & \raggedright $17{,}280$ / $97.25\%$ ($18.99\%$ $\le \lzero/2$) & \raggedright $2.646$ / $2.205\times$ (PASS) & \raggedright $23{,}965$ el (Sec.~4.2 Mode-II density ref.: $23{,}618$) \tabularnewline
-    \raggedright Case~3 ($\lzero=0.285$) & \raggedright $6{,}835$ ($3{,}923$ eval.) / $1.0000$ & \raggedright Damage env. & \raggedright $45{,}009$ / $97.29\%$ ($4.18\%$ $\le \lzero/2$) & \raggedright $2.922$ / $2.004\times$ (PASS) & \raggedright $12{,}110$ el (paper Sec.~4.3: $12{,}168$) \tabularnewline
-    \raggedright Case~4 ($\lzero=0.008$) & \raggedright $2{,}566$ / $0.4760$ & \raggedright Native \texttt{MISESERI} & \raggedright $15{,}411$ / $97.74\%$ ($39.28\%$ $\le \lzero/2$) & \raggedright $2.409$ / $1.939\times$ (FAIL) & \raggedright $15{,}708$ el (historical target: $15{,}330$) \tabularnewline
+    \raggedright Case~1 ($\lzero=0.0075$) & \raggedright $4{,}384$ ($2{,}906$ eval.) / $1.0022$ & \raggedright Damage env. & \raggedright $20{,}193$ / $97.30\%$ ($8.48\%$ of all el.) & \raggedright $2.469$ / $1.919\times$ (FAIL) & \raggedright $13{,}960$ el (paper Sec.~4.1: $13{,}941$) \tabularnewline
+    \raggedright Case~2 ($\lzero=0.0075$) & \raggedright $4{,}140$ ($2{,}906$ eval.) / $0.9976$ & \raggedright Damage env. & \raggedright $17{,}280$ / $97.25\%$ ($18.99\%$ of all el.) & \raggedright $2.646$ / $2.205\times$ (PASS) & \raggedright $23{,}965$ el (Sec.~4.2 Mode-II density ref.: $23{,}618$) \tabularnewline
+    \raggedright Case~3 ($\lzero=0.285$) & \raggedright $6{,}835$ ($3{,}923$ eval.) / $1.0000$ & \raggedright Damage env. & \raggedright $45{,}009$ / $97.29\%$ ($4.18\%$ of all el.) & \raggedright $2.922$ / $2.004\times$ (PASS) & \raggedright $12{,}110$ el (paper Sec.~4.3: $12{,}168$) \tabularnewline
+    \raggedright Case~4 ($\lzero=0.008$) & \raggedright $2{,}566$ / $0.4760$ & \raggedright Native \texttt{MISESERI} & \raggedright $15{,}411$ / $97.74\%$ ($39.28\%$ of all el.; $39.284\%$ vs.\ $44.211\%$ proc.\ area) & \raggedright $2.409$ / $1.939\times$ (FAIL) & \raggedright $15{,}708$ el (historical target: $15{,}330$) \tabularnewline
     \hline
   \end{tabular}
   \endgroup
