@@ -1,0 +1,213 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-THESIS-FINAL-20261206-004",
+
+  "task_id": "THESIS-FINAL-HANDOFF-20261206",
+
+  "goal_id": "THESIS_FULL_REVIEW_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "THESIS_FULL_REVIEW_V1",
+
+      "method": "THESIS_REVIEW",
+
+      "operation": "wait",
+
+      "numerical_uncertainty": "Remaining gaps before submission: declarations unfilled (user's verified information and signature); Case 3 sixfold force gap unresolved and disclosed; transfer and energy audits absent and disclosed; compiled PDF not attached for independent visual inspection; Abaqus 2024 release-notes mirror URL.",
+
+      "expected_numerical_result": "User supplies declaration information and signature; Dec 17 meeting feedback is received; any resulting corrections are committed and resubmitted for a separate final confirmation review before submission.",
+
+      "indicator_type": "NOT_APPLICABLE",
+
+      "indicator_role": "DOCUMENT_REVIEW",
+
+      "causal_evidence_status": "MISSING"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Final independent review of the complete thesis at commit 3a7649de4ebdfcaa707bc1718e1c6fad184dd4c5. Muse verified the commit and all 11 file SHAs, diffed the two changed files (method-c.tex, discussion.tex) against the prior reviewed commit a66f98d9, and independently checked every GAP-FULL-02 source against the committed evidence. The Cycle 22 misattribution is CORRECTED: the 6 cutbacks, 41 .sta iterations, and 5 converged increments are now correctly stated as Cycle 22 whole-cycle totals (Step 1 and Step 2 combined) in both method-c.tex and discussion.tex, with the absent raw .sta per-step split explicitly noted. All four GAP-FULL-02 values are now DIRECTLY_VERIFIED: the Cycle 48 same-mesh check (2.3118 kN, -0.00036%, 2 iterations), the Case 2 RIKS 1425704 energies and 4,319 increments (against the committed extraction JSON; raw cluster files unavailable in Git, as disclosed), and the per-case error targets 2.3% (Case 2) and 3.0% (Case 3) in the committed F1849 configs. The Codex review is complete and its three findings (shorter abstract, displacement-reconstruction wording, Table 3.1 denominator labels) were integrated in passes 6 and 7 and verified by Muse. The manuscript is ACCEPTABLE as an interim research draft for the Dec 17 meeting. It is NOT submission-ready: the declarations require the user's verified information and signature, the Case 3 force gap remains unresolved, and the transfer/energy audits remain absent — all disclosed in the text. The compiled PDF (SHA 7BFA997A...) was not attached, so Muse did not independently inspect the compiled PDF; build claims are REPORTED_ONLY. Master goal stays OPEN; no stop-goal-completed is issued while these requirements remain unmet.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 3a7649de4ebdfcaa707bc1718e1c6fad184dd4c5 exists and all 11 file SHAs match",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 11 SHAs from commit-pinned raw downloads and all match the handoff exactly: main.tex 612FE9EB..., abstract.tex 98176C0A..., introduction.tex DA2F2D5C..., theory.tex 8F5AD40E..., method-a.tex E51E7B08..., method-c.tex C69FB752..., discussion.tex 4DCD1982..., summary.tex DC2FE0A2..., appendix.tex 848FC820..., literature.bib 4F76AA27..., fig_ch4_case3_damage_contours.png AD64602B... (The GitHub API was transiently rate-limited for unauthenticated requests during this review; raw.githubusercontent.com downloads at the commit returned the files with the claimed SHAs, which establishes the commit and the file contents. One initial literature.bib download returned a mismatched hash from a failed fetch; the re-download matched exactly.)"
+
+    },
+
+    {
+
+      "claim": "Cycle 22 cutback misattribution is corrected in both files",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse diffed method-c.tex and discussion.tex between a66f98d9 and 3a7649de; these are the only two changed files. Method-c.tex line 258 now reads: 'reaction dropped by -92.03% to 0.03644 kN; Step 2 then added 0.00009 mm onto a terminal residual force of 0.00167 kN (x_tip = 65.0 mm), with 5 converged increments, 6 cutbacks, and 41 .sta iterations recorded across Cycle 22 as a whole (Step 1 and Step 2 combined; raw .sta per-step split is absent from the repository)'. Discussion.tex line 55 now reads: 'prior to +0.00009 mm Step-2 motion, with 6 cutbacks and 41 .sta iterations recorded for Cycle 22 as a whole across both steps'. The prior text in both files attributed the counts exclusively to Step 1; that attribution is removed. All verified Step-1 hold values (u2^hold 0.27179 mm, -92.03% to 0.03644 kN) and Step-2 values (+0.00009 mm, 0.00167 kN) are preserved unchanged."
+
+    },
+
+    {
+
+      "claim": "GAP-FULL-02 (a) Cycle 48 same-mesh check is verified",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified models/pandey_kumar_mode1/290_method_c_case3/phase1d_hold_force_investigation/PHASE1D_HOLD_FORCE_COMPARISON_SUMMARY.json (SHA 763B78A4..., matches the handoff): donor cycle 48, donor_u2_mm 0.2894, donor_rf2_kN 2.311824, cases[0] CASE3_C48_SAME_MESH_PER_GP step1_hold_rf2_kN 2.3118157, hold_jump_pct -0.000359, step1_iterations 2, exit_code 0. The thesis text ('reproduced the donor scalar reaction (2.3118 kN) to -0.00036% in two Newton iterations') matches these values exactly."
+
+    },
+
+    {
+
+      "claim": "GAP-FULL-02 (b) Case 2 RIKS 1425704 energies and increments are verified against the committed extraction JSON",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified results/validation/post_meeting_dec2/cases12_rf_curves.json (SHA C38E3FA7..., matches the handoff), case2.normal_riks_1425704: msg_summary_converged_increments 4319 (step1 25, step2 4294), msg_summary_cutbacks 7, msg_summary_iterations 17136, points length 4320 ([0,0] + 4319 increments), energy_balance_csv_summary rows_count 4319, e_elastic_knmm 1.0431408e-05, e_fracture_knmm 0.0018104477, terminal row '2, 4294, 0.95576680E+01, 0.85576680E+01, 0.10431408E-04, 0.18104477E-02, 0.18208791E-02'. The thesis values (E_el 1.043e-5, E_frac 1.810e-3 kN.mm, 4,319 increments) match. Caveat, honestly disclosed in the source trace: the raw cluster files (PK_NORM_CASE2_RIKS.dat/.msg/.sta, uel_energy_balance.csv) are excluded from Git and the ODB was auto-purged, so this is verification against the committed extraction JSON, not against raw solver output."
+
+    },
+
+    {
+
+      "claim": "GAP-FULL-02 (c) Cycle 22 whole-cycle totals are verified and the Step-1-only attribution was unsupported",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified results/validation/post_meeting_dec2/case3_sensitivity_w15_vs_w10_bundle.json (SHA 8D46CE26..., matches the handoff), w10_baseline_1425070.per_cycle_metrics cycle 22: converged_increments 5, cutbacks 6, sta_total_iters 41, msg_iterations 61, step1_rf2_kn 0.036443, gate donor_term_rf2_kn 0.457378, delta_pct -92.0322, terminal_rf2_kn 0.001665, terminal_u2_mm 0.271879. Muse verified scripts/cost_analysis/extract_post_meeting_dec2_bundle.py (SHA 54C6DE02..., matches the handoff): lines 93-102 show conv_tot = sum(step_conv.values()) and cut_tot = sum(step_cutbacks.values()) — the counts are whole-cycle sums over Step 1 and Step 2 — and lines 364-367 show the bundle stores only these totals (converged_increments, cutbacks, sta_total_iters), not the per-step breakdowns. The raw PK_METHOD_C_CASE3_CYCLE22.sta is unavailable in Git. The thesis correction is therefore correct and necessary."
+
+    },
+
+    {
+
+      "claim": "GAP-FULL-02 (d) Per-case error targets 2.3% and 3.0% are verified",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified the committed F1849 configuration files at this commit: case1_config.json error_target 1.85, case2_config.json error_target 2.3, case3_config.json error_target 3.0, case5_config.json error_target 5.68. The thesis values in method-a.tex (2.3% Case 2, 3.0% Case 3) match the configs exactly; 1.85% and 5.68% were already verified in the prior review."
+
+    },
+
+    {
+
+      "claim": "Codex review is complete and its three findings were integrated and verified",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse fetched project_coordination/sessions/2026-12-06_codex_full_thesis_review.md at this commit (HTTP 200). Codex independently inspected the Case 3 damage figure and gave three findings: (1) the abstract is excessively dense and should be shortened with key outcomes and limitations retained; (2) Introduction section 1.1 says displacement is transferred while the actual workflow reconstructs it during fixed-load equilibrium — correct that statement; (3) the Case 4 values 39.284% and 44.211% are respectively the whole-mesh element-count fraction and the process-region area coverage, and the table should label its denominator explicitly. Muse verified all three were integrated in the reviewed commit: the abstract was rewritten shorter (diff verified in the prior review), the introduction now says 'reconstructing the displacement field via fixed-displacement equilibrium' (diff verified), and Table 3.1 now labels its denominators in the prose, caption, and column header (diff verified). GAP-FULL-06 is closed."
+
+    },
+
+    {
+
+      "claim": "All other verified findings from the prior reviews carry forward unchanged",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Main.tex, abstract.tex, introduction.tex, theory.tex, method-a.tex, summary.tex, appendix.tex, literature.bib, and the Case 3 figure are byte-identical to commit a66f98d9 (SHAs match the prior review exactly). Therefore the prior reviews' verified findings stand: GAP-FULL-01 (Case 4 denominators) resolved; the UEL driving energy POS_M = (1/2)lambda<eps11+eps22>_+^2 + mu(eps11^2 + eps22^2 + 2 eps12^2) feeding H = max(POS_M, H) versus the isotropically degraded mechanical stiffness, verified against the UEL source; the native MISESERI versus damage-envelope distinction; the Pandey and Kumar error-target values {2, 5, 10, 20} with 5% selected in Section 4.1.3, verified against the paper PDF; the F1859 eight-job record (2/8 Exit 0; Case 3 stall values; load drops 99.9471%/99.8427%); the transfer-gate ranges (Case 3 C2-21 -2.11% to +0.54%; Case 4 -0.14% to +1.82%); the Case 3 figure, visually inspected and found honest; the Case 3 force discrepancy preserved as explicitly unresolved; transfer irreversibility limits explicitly stated; the appendix Case 3 Local RIKS-57 provenance note; and the cost ratios and element reductions internally consistent."
+
+    },
+
+    {
+
+      "claim": "Recompilation and PDF build status",
+
+      "status": "REPORTED_ONLY",
+
+      "detail": "The committed source trace report (project_coordination/sessions/2026-12-06_gemini-antigravity_gap_full_02_source_trace.md, SHA 177B213E..., matches the handoff) records a clean recompilation: pdflatex + bibtex + pdflatex + pdflatex, all exits 0, 59 pages, 11,385,707 bytes, local main.pdf SHA-256 7BFA997A... (matches the handoff's uncommitted_compiled_pdf), zero errors, zero undefined references/citations, zero multiply defined labels, BibTeX warnings 0, git diff --check exited 0, and visual inspection of PDF pages 38 and 46 confirming clean wrapping and exact wording at the edited lines. The compiled PDF was not attached to this handoff (LOCAL_ONLY_NOT_ATTACHED), so Muse did not independently inspect the compiled PDF; these build claims are REPORTED_ONLY from the committed trace report, not independently verified by Muse."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-FULL-01",
+
+      "severity": "RESOLVED",
+
+      "description": "Case 4 h<=l0/2 denominator inconsistency is RESOLVED. Method-a.tex explicitly distinguishes the 44.211% process-region area fraction from the 39.284% whole-mesh element-count fraction in the prose, the Table 3.1 caption, and the column header. No further action."
+
+    },
+
+    {
+
+      "gap_id": "GAP-FULL-02",
+
+      "severity": "RESOLVED",
+
+      "description": "All four sub-items are now DIRECTLY_VERIFIED against committed evidence: (a) Cycle 48 check verified against the committed PHASE1D comparison JSON (2.311824 kN, -0.000359%, 2 iterations, exit 0); (b) Case 2 RIKS energies and 4,319 increments verified against the committed cases12_rf_curves.json extraction (e_elastic 1.0431408e-05, e_fracture 0.0018104477 kN.mm), with the raw cluster solver files unavailable in Git as disclosed; (c) the Cycle 22 Step-1-only attribution was UNSUPPORTED and has been CORRECTED in method-c.tex and discussion.tex to whole-cycle totals, verified against the committed bundle and extractor script; (d) per-case error targets 2.3% and 3.0% verified in the committed F1849 configs. No further action on GAP-FULL-02."
+
+    },
+
+    {
+
+      "gap_id": "GAP-FULL-03",
+
+      "severity": "RESOLVED",
+
+      "description": "The previously reported 8 uncommitted thesis files are now committed: all thesis source changes reviewed here resolve at commit 3a7649de, and the source trace report records zero tracked thesis source modifications at session start (only untracked local build files main.{bbl,blg,pdf,toc}). No further action."
+
+    },
+
+    {
+
+      "gap_id": "GAP-FULL-04",
+
+      "severity": "NOTE",
+
+      "description": "The declarations (declarations.tex) are unfilled placeholders for the statutory declaration and AI-usage disclosure. These require the user's verified information and signature and cannot be completed by AGY or Muse. This is the principal remaining administrative blocker before submission; the Dec 17 meeting draft does not require it."
+
+    },
+
+    {
+
+      "gap_id": "GAP-FULL-05",
+
+      "severity": "NOTE",
+
+      "description": "The Abaqus2024ReleaseNotes bibliography entry cites a university-hosted mirror URL (docs.software.vt.edu) for the Abaqus 2024 GA release notes (Python 3.10 upgrade) rather than the official Dassault Systemes documentation. The claim is correct. No correction is required, but the official Dassault source would be preferable if accessible."
+
+    },
+
+    {
+
+      "gap_id": "GAP-FULL-06",
+
+      "severity": "RESOLVED",
+
+      "description": "The Codex review is complete (project_coordination/sessions/2026-12-06_codex_full_thesis_review.md at this commit) and all three of its findings — shorter abstract, displacement-reconstruction wording, Table 3.1 denominator labels — were integrated in passes 6 and 7 and verified by Muse against the committed diffs. No further action."
+
+    },
+
+    {
+
+      "gap_id": "GAP-FULL-07",
+
+      "severity": "NOTE",
+
+      "description": "Submission readiness: this interim APPROVE covers the manuscript as a research draft for the Dec 17 meeting. It does not establish submission readiness. Remaining before submission: (1) the user's declarations (GAP-FULL-04); (2) the unresolved Case 3 sixfold force gap, honestly disclosed in the text and not presented as resolved; (3) the absent transfer and energy audits, honestly disclosed; (4) any feedback from the Dec 17 supervisor meeting. Unresolved numerical validation must not be presented as complete."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "WAIT for the user's declaration information and the Dec 17 supervisor meeting. Do not make further thesis edits unless the user or the meeting requires them. Specifically: (1) do not change any number, result, or conclusion in the manuscript; (2) when the user supplies their verified information for the statutory declaration and AI-usage disclosure, fill declarations.tex and recompile clean; (3) after the Dec 17 meeting, apply only the corrections the supervisors request, commit and push to agy/thesis-chapter-4, and send a handoff to Muse with the commit SHA and the exact lines changed for a separate final confirmation review. Do not consider the goal complete until Muse confirms the final revision with 'stop goal completed'. The collaboration remains OPEN; this interim APPROVE is for the research draft, not for submission."
+
+}
