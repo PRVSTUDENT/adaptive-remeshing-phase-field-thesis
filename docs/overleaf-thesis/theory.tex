@@ -1,44 +1,152 @@
 \chapter{Theoretical Foundations and State of the Art}
 \label{ch:Theory}
 
-% TODO (student): Write this chapter fresh. Supervisor direction
-% (Dec 2, 2026): the constitutive energy split belongs INSIDE the
-% phase-field fracture section (2.1), where the governing equations
-% are introduced — not as a separate section. Also emphasise that the
-% reference model applies a full load to a coarse mesh in one shot,
-% unlike the incremental approach of this thesis.
+This chapter establishes the continuum-mechanical and numerical foundations required to understand and evaluate both adaptive refinement strategies investigated in Chapters~\ref{ch:MethodA} and~\ref{ch:MethodC}. Section~\ref{sec:PhaseField} derives the regularized variational phase-field fracture model, states the mesh-resolution requirement $\hrefine < \lzero/2$, and specifies—within Section~\ref{sec:EnergySplit}—how published constitutive energy splits relate to the exact equations implemented in the frozen user subroutine \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for}. Section~\ref{sec:PandeyKumar} analyzes the one-shot \texttt{MISESERI} pre-analysis methodology of \citet{PandeyKumar2025} and contrasts it with incremental adaptive remeshing. Finally, Section~\ref{sec:AdaptiveRemeshingAbaqus} documents the tested roles and boundaries of Abaqus/Standard and Abaqus/CAE relative to the external Python driver.
 
 \section{Phase-field fracture mechanics}
 \label{sec:PhaseField}
-% TODO: Griffith fracture, the diffuse crack, the damage variable d,
-% the length scale l0, the chosen mesh-resolution criterion and its
-% justification, and the governing equations.
-%
-% Constitutive energy split (Miehe spectral vs
-% volumetric-deviatoric). Put it HERE, inside 2.1. Explain that the
-% thesis uses the frozen UEL's volumetric-deviatoric split (only in
-% the driving-energy formula) and that the mechanical element degrades
-% the whole stiffness by (1-d)^2 with no tension/compression split.
-% Investigate the observed Case 3 peak difference separately; do not
-% assert its cause without a controlled, comparable analysis.
+
+Consider a linear-elastic solid occupying a domain $\Omega \subset \mathbb{R}^{n_{\mathrm{dim}}}$ ($n_{\mathrm{dim}} = 2$ under plane-strain assumptions in this thesis) with external boundary $\partial\Omega = \Gamma_u \cup \Gamma_t$ ($\Gamma_u \cap \Gamma_t = \emptyset$), prescribed displacement $\bar{\uvec}$ on $\Gamma_u$, and surface traction $\bar{\boldsymbol{t}}$ on $\Gamma_t$. In the classical energetic theory of brittle fracture \citep{Griffith1921}, crack growth balances stored elastic strain energy release against the critical fracture energy per unit area $\Gc$ required to create new crack surface $\Gamma_c$. Extending Griffith's criterion to arbitrary crack nucleation, branching, and interaction, \citet{FrancfortMarigo1998} cast quasi-static brittle fracture as the global minimization of a free-discontinuity functional combining bulk elastic energy and surface energy $\Gc \mathcal{H}^{n_{\mathrm{dim}}-1}(\Gamma_c)$.
+
+Because direct numerical tracking of sharp free-discontinuity surfaces $\Gamma_c$ is intractable in general finite element topologies, \citet{Bourdin2000,Bourdin2008} adopted the elliptic regularization of \citet{AmbrosioTortorelli1990}, replacing the sharp crack $\Gamma_c$ with a continuous scalar phase-field damage variable $\damage(\boldsymbol{x}, t) \in [0, 1]$, where $\damage = 0$ denotes intact material and $\damage = 1$ denotes a fully fractured state. Introducing a regularization length scale $\lzero > 0$ and the quadratic (AT2) crack-density functional \citep{Bourdin2000,Miehe2010a}, the regularized crack surface area is approximated by the volume integral
+\begin{equation}
+  \Gamma_{\lzero}(\damage) = \int_{\Omega} \gamma(\damage, \nabla\damage)\,\mathrm{d}\Omega,
+  \qquad
+  \gamma(\damage, \nabla\damage) = \frac{1}{2\lzero}\damage^2 + \frac{\lzero}{2}\norm{\nabla\damage}^2,
+  \label{eq:ch2-crack-density}
+\end{equation}
+which $\Gamma$-converges to the discrete crack surface measure as $\lzero \to 0$ \citep{AmbrosioTortorelli1990,Bourdin2008}. In one dimension across a fully developed crack at $x = 0$ ($\damage(0) = 1$, $\damage(\pm\infty) = 0$), minimizing~\eqref{eq:ch2-crack-density} yields the exponential profile $\damage(x) = \exp(-\abs{x}/\lzero)$ \citep{Miehe2010a}. Resolving this steep exponential transition across the active band $[- \lzero, +\lzero]$ without artificial over-stiffening requires a local finite element size $\hrefine$ substantially smaller than $\lzero$ \citep{Miehe2010b,Molnar2017}; throughout this thesis, active fracture corridors enforce
+\begin{equation}
+  \hrefine < \frac{\lzero}{2},
+  \label{eq:ch2-mesh-criterion}
+\end{equation}
+consistent with the benchmark discretizations in Chapters~\ref{ch:MethodA} and~\ref{ch:MethodC}.
+
+With small-strain tensor $\eten(\uvec) = \frac{1}{2}(\nabla\uvec + \nabla\uvec^{\mathsf{T}})$ and quadratic degradation function
+\begin{equation}
+  g(\damage) = (1 - \damage)^2 + k,
+  \label{eq:ch2-degradation}
+\end{equation}
+where $k = 10^{-7}$ is a small positive residual stiffness preventing singular stiffness matrices when $\damage \to 1$, the regularized total potential energy functional reads \citep{Bourdin2008,Miehe2010a}
+\begin{equation}
+  \Pi(\uvec, \damage) = \int_{\Omega} \psie(\eten(\uvec), \damage)\,\mathrm{d}\Omega
+  + \int_{\Omega} \Gc \left( \frac{\damage^2}{2\lzero} + \frac{\lzero}{2}\norm{\nabla\damage}^2 \right) \mathrm{d}\Omega
+  - \int_{\Gamma_t} \bar{\boldsymbol{t}} \cdot \uvec\,\mathrm{d}\Gamma,
+  \label{eq:ch2-total-energy}
+\end{equation}
+ignoring body forces as in all thesis benchmarks. Fundamental theoretical limitations of the AT2 phase-field model itself—such as the absence of a purely elastic threshold prior to $\damage > 0$ or the $\lzero$-dependence of apparent nucleation stress—are outside the scope of this thesis.
 
 \subsection{Constitutive energy split formulation}
 \label{sec:EnergySplit}
-% TODO: introduce the split as part of the governing formulation,
-% citing original sources and distinguishing it from the frozen UEL.
+
+If the intact isotropic elastic strain energy density
+\begin{equation}
+  \psie_0(\eten) = \frac{1}{2}\lambda\left[\tr{\eten}\right]^2 + \mu\,(\eten : \eten)
+  = \frac{1}{2}\eten : \Cten_0 : \eten,
+  \label{eq:ch2-psi0}
+\end{equation}
+with Lam\'e parameters $\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)}$ and $\mu = \frac{E}{2(1+\nu)}$ under 2D plane-strain kinematics ($\varepsilon_{33} = \varepsilon_{13} = \varepsilon_{23} = 0$), is degraded isotropically as $\psie(\eten, \damage) = g(\damage)\psie_0(\eten)$, cracks can nucleate under compression and crack faces interpenetrate under reverse or shear loading \citep{Amor2009,Miehe2010a}. To distinguish tensile fracture from compressive resistance, the literature introduces an additive split $\psie_0(\eten) = \posE_0(\eten) + \psie_0^-(\eten)$ with degraded energy $\psie(\eten, \damage) = g(\damage)\posE_0(\eten) + \psie_0^-(\eten)$:
+\begin{itemize}
+  \item \textbf{Volumetric--deviatoric decomposition \citep{Amor2009}:} Separating dilatational and deviatoric deformations yields
+  \begin{equation}
+    \posE_{0,\mathrm{VD}}(\eten) = \frac{1}{2} K_0 \langle \tr{\eten} \rangle_+^2 + \mu\,(\eten^{\mathrm{dev}} : \eten^{\mathrm{dev}}),
+    \qquad
+    \psie_{0,\mathrm{VD}}^-(\eten) = \frac{1}{2} K_0 \langle -\tr{\eten} \rangle_+^2,
+    \label{eq:ch2-amor-split}
+  \end{equation}
+  where $\langle x \rangle_{\pm} = \frac{1}{2}(x \pm \abs{x})$ denotes the Macaulay bracket, $\eten^{\mathrm{dev}} = \eten - \frac{1}{n_{\mathrm{dim}}}\tr{\eten}\Iten$, and $K_0$ is the elastic bulk modulus ($K_0 = \lambda + \frac{2}{3}\mu$ in 3D, or $K_{\mathrm{2D}} = \lambda + \mu$ in 2D plane strain).
+  \item \textbf{Spectral (principal-strain) decomposition \citep{Miehe2010a,Miehe2010b}:} Using the spectral representation $\eten = \sum_{a=1}^{n_{\mathrm{dim}}} \varepsilon_a \boldsymbol{n}_a \otimes \boldsymbol{n}_a$ in terms of principal strains $\varepsilon_a$ and principal directions $\boldsymbol{n}_a$, the tensile and compressive parts are defined as
+  \begin{equation}
+    \posE_{0,\mathrm{spec}}(\eten) = \frac{1}{2}\lambda \langle \tr{\eten} \rangle_+^2 + \mu \sum_{a=1}^{n_{\mathrm{dim}}} \langle \varepsilon_a \rangle_+^2,
+    \qquad
+    \psie_{0,\mathrm{spec}}^-(\eten) = \frac{1}{2}\lambda \langle \tr{\eten} \rangle_-^2 + \mu \sum_{a=1}^{n_{\mathrm{dim}}} \langle \varepsilon_a \rangle_-^2.
+    \label{eq:ch2-miehe-split}
+  \end{equation}
+\end{itemize}
+\citet{PandeyKumar2025} state that their numerical benchmarks adopt the anisotropic spectral split~\eqref{eq:ch2-miehe-split} of \citet{Miehe2010b} within the staggered implementation of \citet{Molnar2017}.
+
+\paragraph*{Exact formulation implemented in \texttt{f42\_mixed\_uel.for}.}
+Inspection of the frozen Fortran user subroutine \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} (baseline SHA-256 \texttt{CE8D5EDC...} and capacity-extended \texttt{D9C47D11...}; Appendix~\ref{app:svars}) shows a hybrid-style decoupling (analogous in structure to the hybrid formulation of \citet{Ambati2015}) across its quadrilateral (\texttt{JTYPE=1,2}) and triangular (\texttt{JTYPE=3,4}) branches:
+\begin{enumerate}
+  \item \emph{Undegraded driving energy $\posE_0$:} At each Gauss point in the mechanical element (\texttt{JTYPE=2,4}), the driving energy entering the irreversibility history variable is evaluated using $C_{12}^0 = \lambda$ and $C_{33}^0 = \mu$ as
+  \begin{equation}
+    \posE_{0,\mathrm{UEL}}(\eten) = \frac{1}{2} C_{12}^0 \langle \varepsilon_{11} + \varepsilon_{22} \rangle_+^2
+    + C_{33}^0 \left( \varepsilon_{11}^2 + \varepsilon_{22}^2 + 2\varepsilon_{12}^2 \right),
+    \label{eq:ch2-uel-driving}
+  \end{equation}
+  which gates only the volumetric Lam\'e contribution $\frac{1}{2}\lambda\langle\tr{\eten}\rangle_+^2$ in tension while retaining the full quadratic strain contraction $\mu(\eten:\eten)$ (differing from~\eqref{eq:ch2-amor-split} in compression where $\eten^{\mathrm{dev}}:\eten^{\mathrm{dev}}$ removes the volumetric square, and differing from~\eqref{eq:ch2-miehe-split} because compressive principal strains still contribute to $\mu(\eten:\eten)$).
+  \item \emph{Isotropic mechanical stiffness degradation:} In the mechanical equilibrium element (\texttt{JTYPE=2,4}), the subroutine evaluates the element-averaged damage $\bar{\damage}$ from the paired phase-field element and degrades the \emph{entire} isotropic plane-strain elasticity matrix $\Cten_0$ uniformly without a tension--compression split:
+  \begin{equation}
+    \sten = g(\bar{\damage})\,\Cten_0 : \eten,
+    \qquad
+    \Cten_{\mathrm{mech}} = g(\bar{\damage})\,\Cten_0,
+    \qquad
+    g(\bar{\damage}) = (1 - \bar{\damage})^2 + k.
+    \label{eq:ch2-uel-stiffness}
+  \end{equation}
+\end{enumerate}
+This distinction between the Miehe spectral split~\eqref{eq:ch2-miehe-split} reported by \citet{PandeyKumar2025} and the frozen \texttt{UEL} equations~\eqref{eq:ch2-uel-driving}--\eqref{eq:ch2-uel-stiffness} is central to interpreting benchmark comparisons: as noted in Chapters~\ref{ch:MethodA}, \ref{ch:MethodC}, and~\ref{ch:Discussion}, whether this split difference—alongside unstated out-of-plane thickness, plane-stress versus plane-strain selection, and load normalization—accounts for the sixfold Case~3 peak-force discrepancy ($4.33\,\mathrm{kN}$ vs.\ $\sim 0.7\,\mathrm{kN}$) remains an unverified hypothesis without a controlled spectral-split \texttt{UEL} ablation.
+
+\paragraph*{Irreversibility, governing equations, and staggered FE discretization.}
+Following \citet{Miehe2010b}, crack healing ($\dot{\damage} < 0$) during a continuous Abaqus analysis is prevented by introducing the local Gauss-point history field
+\begin{equation}
+  \hist(\boldsymbol{x}, t) = \max_{\tau \in [0, t]} \posE_{0,\mathrm{UEL}}(\eten(\boldsymbol{x}, \tau)),
+  \label{eq:ch2-history}
+\end{equation}
+which replaces $\posE_0$ in the damage evolution law. Taking the first variation of~\eqref{eq:ch2-total-energy} under~\eqref{eq:ch2-uel-stiffness} and~\eqref{eq:ch2-history} gives the coupled strong-form boundary value problem \citep{Miehe2010b,Molnar2017}:
+\begin{align}
+  \nabla \cdot \sten &= \boldsymbol{0} \quad \text{in } \Omega, &
+  \uvec &= \bar{\uvec} \text{ on } \Gamma_u, \quad \sten \cdot \boldsymbol{n} = \bar{\boldsymbol{t}} \text{ on } \Gamma_t,
+  \label{eq:ch2-strong-mech} \\
+  \left(\frac{\Gc}{\lzero} + 2\hist\right)\damage - \Gc\lzero\Delta\damage &= 2\hist \quad \text{in } \Omega, &
+  \nabla\damage \cdot \boldsymbol{n} &= 0 \text{ on } \partial\Omega.
+  \label{eq:ch2-strong-phase}
+\end{align}
+Because~\eqref{eq:ch2-total-energy} is non-convex jointly in $(\uvec, \damage)$ yet convex in each field separately, \citet{Bourdin2000} and \citet{Miehe2010b} employ an alternating minimization (staggered) scheme that decouples the phase-field and mechanical updates. In \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for}, following \citet{Molnar2017}, each physical element is represented by coincident phase (\texttt{JTYPE=1,3}) and mechanical (\texttt{JTYPE=2,4}) user elements sharing identical nodes, yielding the uncoupled block tangent system within each Newton step:
+\begin{equation}
+  \mathbf{K}_d \Delta\mathbf{d} = \mathbf{R}_d,
+  \qquad
+  \mathbf{K}_u(\bar{\damage}) \Delta\mathbf{u} = \mathbf{R}_u,
+  \label{eq:ch2-staggered-system}
+\end{equation}
+where the element matrices and residuals in \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} are
+\begin{align}
+  \mathbf{K}_d^{e} &= \int_{\Omega_e} \left[ \Gc\lzero (\mathbf{B}_d)^{\mathsf{T}}\mathbf{B}_d + \left(\frac{\Gc}{\lzero} + 2\hist\right)\mathbf{N}_d^{\mathsf{T}}\mathbf{N}_d \right]\mathrm{d}\Omega, &
+  \mathbf{R}_d^{e} &= \int_{\Omega_e} 2\hist\,\mathbf{N}_d^{\mathsf{T}}\,\mathrm{d}\Omega - \mathbf{K}_d^{e}\mathbf{d}^{e},
+  \label{eq:ch2-phase-fe} \\
+  \mathbf{K}_u^{e} &= \int_{\Omega_e} \mathbf{B}_u^{\mathsf{T}} \Cten_{\mathrm{mech}}(\bar{\damage}) \mathbf{B}_u\,\mathrm{d}\Omega, &
+  \mathbf{R}_u^{e} &= -\int_{\Omega_e} \mathbf{B}_u^{\mathsf{T}}\sten\,\mathrm{d}\Omega,
+  \label{eq:ch2-mech-fe}
+\end{align}
+integrated via $2\times 2$ Gauss--Legendre quadrature on 4-node quadrilaterals (\texttt{JTYPE=1,2}) and 1-point centroid quadrature on 3-node triangles (\texttt{JTYPE=3,4}) at unit thickness $t = 1.0\,\mathrm{mm}$. Note that~\eqref{eq:ch2-history} enforces irreversibility of $\hist$ at fixed Gauss points within a single solver run; across separate remeshed analyses, Abaqus/Standard imposes no nodal unilateral lower bound $\damage \ge \damage_{\mathrm{old}}$ (Section~\ref{sec:MethodC-Method}).
 
 \section{Reference model and MISESERI adaptivity}
 \label{sec:PandeyKumar}
-% TODO: the reference model (idea and settings only — NO code was
-% provided to the student by Pandey and Kumar). Identify the source
-% and separate the paper's contributions from this implementation.
-% Verify the paper's coarse-mesh full-load pre-analysis and explain
-% how that one-shot procedure differs from incremental loading.
-% Include MISESERI (the native Abaqus error indicator) and the 5%
-% error target adopted in the paper.
+
+\citet{PandeyKumar2025} proposed a Python-scripted mesh refinement workflow inside Abaqus for brittle phase-field fracture. Crucially for evaluating the implementations in Chapters~\ref{ch:MethodA} and~\ref{ch:MethodC}, \textbf{only the published paper, conceptual workflow, benchmark geometries, material constants, and nominal settings were available; no source code, input decks, or user subroutines were provided by the authors}. All workflows, deck generators, and quality audits in this thesis were therefore engineered independently around \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for}.
+
+\subsection{Published one-shot pre-analysis procedure}
+
+In the workflow described by \citet{PandeyKumar2025}, the full prescribed displacement history is applied \emph{in one shot} to an initial coarse discretization (\texttt{Job-1\_UEL.inp}) prior to any mesh refinement. Alongside the phase-field and displacement user-element layers \citep{Molnar2017}, the input deck defines a post-processing \texttt{UMAT} element set (\texttt{umatelem}) and a coincident facsimile set (\texttt{All\_elem}) requesting Abaqus's built-in element error output \texttt{MISESERI}, element-average Mises stress \texttt{MISESAVG}, stress \texttt{S}, and element volume \texttt{EVOL} \citep{Abaqus2023}. After completing the full-load coarse solve, a Python script invokes Abaqus/CAE \texttt{RemeshingRule} with \texttt{sizingMethod=\allowbreak UNIFORM\_\allowbreak ERROR}, \texttt{variables=\allowbreak ('MISESERI',)}, \texttt{coarseningFactor=\allowbreak NOT\_\allowbreak ALLOWED}, prescribed bounds $[\texttt{minElementSize},\allowbreak \texttt{maxElementSize}]$, and an error target (tested across $1\%\text{--}5\%$, with $\texttt{errorTarget} = 5\%$ selected as a practical balance in Section~4.1.3 of \citet{PandeyKumar2025}). Calling \texttt{adaptiveRemesh(odb=...)} generates a single statically refined mesh (\texttt{Job-2\_UEL.inp}), after which the complete fracture simulation is restarted from $u = 0$ on the adapted mesh without transferring displacements, damage, or history variables across meshes.
+
+\subsection{MISESERI recovery indicator and methodological contrast}
+
+The Abaqus output variable \texttt{MISESERI} is an \emph{a posteriori} stress-discretization error indicator based on the Superconvergent Patch Recovery (SPR) technique \citep{ZienkiewiczZhu1987,ZienkiewiczZhu1992,Abaqus2023}. For each continuum element $e$, Abaqus recovers a smoothed continuous nodal stress field $\sten^*$ from element patches and evaluates the elementwise von Mises equivalent norm of the stress error $\sten^* - \sten_h$ relative to the raw finite element stress $\sten_h$ \citep{Abaqus2023,PandeyKumar2025}, yielding a stress-unit indicator ($\mathrm{MPa}$ or $\mathrm{kN/mm}^2$) normalized against the domain-average Mises stress \texttt{MISESAVG} when compared against \texttt{errorTarget}.
+
+Three technical distinctions separate \texttt{MISESERI}-based one-shot pre-analysis from incremental phase-field adaptivity:
+\begin{enumerate}
+  \item \textbf{Stress discretization error versus phase-field error:} \texttt{MISESERI} quantifies elastic or continuum stress approximation error—for example around $1/\sqrt{r}$ crack-tip singularities—rather than the phase-field discretization error $\norm{\damage - \damage_h}$ or surface-energy gradient error $\norm{\nabla\damage - \nabla\damage_h}$. Moreover, in a three-layer \texttt{UEL}/\texttt{UMAT} model whose Layer-3 companion \texttt{UMAT} uses a negligible dummy stiffness ($\mathbf{D}_{\mathrm{comp}} = 10^{-11}\mathbf{I}$ in \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for}, outputting zero physical stress), \texttt{MISESERI} cannot be evaluated meaningfully from the dummy layer; it requires either a standard linear-elastic continuum pre-analysis (\texttt{CPS4}/\texttt{CPE4}) or an alternative damage-based sizing field (as formalized in the dual-branch driver of Chapter~\ref{ch:MethodA}).
+  \item \textbf{Error-target scaling versus $\lzero$-governed core resolution:} Whereas \citet{PandeyKumar2025} use \texttt{errorTarget} (e.g., $1\%$--$5\%$) and \texttt{refinementFactor} to grade the mesh, phase-field fidelity in the active crack band requires $\hrefine < \lzero/2$~\eqref{eq:ch2-mesh-criterion} regardless of the global error percentage (Section~\ref{sec:MethodA-MeshSizing}).
+  \item \textbf{One-shot static anticipation versus incremental path following:} One-shot refinement relies on a single coarse-mesh solve to anticipate the entire crack zone. When a crack curves, arrests at a void, re-nucleates across a secondary ligament, or experiences snap-back (as in Case~3, Section~\ref{sec:MethodA-Validation}), the initial coarse-mesh stress/damage field can miss the post-arrest trajectory or force wide over-refinement. Incremental adaptive remeshing \citep{Heister2015,Hirshikesh2019,FreddiMingazzi2022} resolves this by advancing load in cycles and adapting the refined band around the evolving crack tip—at the cost of introducing nonmatching state transfer \citep{Peric1996} and re-equilibration challenges (Chapter~\ref{ch:MethodC}).
+\end{enumerate}
 
 \section{Adaptive remeshing in Abaqus}
 \label{sec:AdaptiveRemeshingAbaqus}
-% TODO: document the respective roles of Abaqus and the framework
-% using the actual implementation; support any capability limitations
-% or conclusions about *MAP SOLUTION with version-specific evidence.
+
+Implementing either adaptive strategy around phase-field user elements in cluster Abaqus/\allowbreak Standard~2023 and local Abaqus/\allowbreak CAE~2024 defines a clear boundary between Abaqus's native capabilities and the external Python framework:
+
+\begin{itemize}
+  \item \textbf{User-element representation and native \texttt{RemeshingRule}:} Because Abaqus has no built-in phase-field element, coupled fracture mechanics is solved inside \texttt{f42\_\allowbreak mixed\_\allowbreak uel.for} using three coincident layers (Phase \texttt{UEL}, Mechanical \texttt{UEL}, and dummy \texttt{CPE4}/\texttt{CPE3} \texttt{UMAT} overlay; Appendix~\ref{app:svars}). Abaqus/\allowbreak CAE \texttt{RemeshingRule} (\texttt{UNIFORM\_\allowbreak ERROR}) and \texttt{adaptiveRemesh} natively support standard continuum element sets (\texttt{All\_elem}) and accept Python-2 string tuples for the \texttt{variables} argument—specifically \texttt{('MISESERI',)}—in Abaqus~2023 and~2024 \citep{Abaqus2023}. Chapter~\ref{ch:MethodA} uses this native \texttt{RemeshingRule} pipeline directly for one-shot meshing, whereas Chapter~\ref{ch:MethodC} generates narrow advancing quad--triangle corridors in Abaqus/\allowbreak CAE from causal damage-tip state without calling \texttt{MISESERI}.
+  \item \textbf{Incompatibility of native Abaqus solution mapping with \texttt{UEL} decks:} According to the Abaqus documentation \citep{Abaqus2023}, Abaqus's built-in mesh-to-mesh rezoning command \texttt{*MAP SOLUTION} is restricted to standard continuum elements and does not support \texttt{*USER ELEMENT} (\texttt{UEL}) formulations or user-defined \texttt{SVARS} arrays. Likewise, \texttt{*IMPORT} does not support transferring state across newly remeshed, nonmatching \texttt{UEL} discretizations. Furthermore, direct Abaqus/Standard~2024 datacheck testing on the three-layer \texttt{UEL} deck confirmed that adding \texttt{*INITIAL CONDITIONS, TYPE=DISPLACEMENT} terminates immediately in the preprocessor with Fatal Error~144 (\texttt{Illegal value "DISPLACEMENT" for parameter "type"}), because static analyses disallow initial nodal displacements.
+  \item \textbf{Consequence for the incremental architecture:} Under the tested Abaqus~2023/2024 \texttt{UEL} setup, Abaqus acts solely as the finite element solver and mesh generator. An external Python/Abaqus~CAE orchestrator must extract donor fields from the \texttt{.odb}, map nodal damage $\damage$, element-averaged damage $\bar{\damage}$, and Gauss-point history $\hist$ across nonmatching meshes (via isoparametric/barycentric interpolation or spatial-bin nearest lookup), seed $(\bar{\damage}, \hist)$ through \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} (synchronized in \texttt{COMMON /CB\_STATE\_TRANS/} at \texttt{KSTEP=1}, $\texttt{KINC}\le 1$), and reconstruct $\uvec$ via a Step-1 fixed-displacement static solve $\mathbf{K}_u(\bar{\damage})\uvec = \mathbf{F}_{\mathrm{ext}}(u_2^{\mathrm{hold}})$ prior to Step-2 load continuation (Section~\ref{sec:MethodC-Method}).
+\end{itemize}
