@@ -258,8 +258,20 @@ Action Required: User must connect university eduVPN on workstation and complete
         $archRequest = Join-Path $archiveDir ("request_{0}_{1}.txt" -f $timestamp, $HandoffId)
         [System.IO.File]::WriteAllText($archRequest, $assembledPrompt, [System.Text.UTF8Encoding]::new($false))
         [System.IO.File]::WriteAllText($requestTmp, $assembledPrompt, [System.Text.UTF8Encoding]::new($false))
+        function Assert-FinalBridgeFile([string]$Path) {
+            if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw 'BRIDGE_FINAL_REQUEST_MISSING' }
+            $finalText=[IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8)
+            $trigger=[regex]::Matches($finalText,'(?m)^\s*\[BRIDGE_HANDOFF_ID=(HND-[A-Za-z0-9_-]+)\]\s*$')
+            if ($trigger.Count -ne 1 -or $trigger[0].Groups[1].Value -cne $HandoffId -or
+                $finalText -cnotmatch ('^\[BRIDGE_HANDOFF_ID=' + [regex]::Escape($HandoffId) + '\]\r?\n' + [regex]::Escape($bridgePacket.protocol) + '\r?\n') -or
+                $finalText -cne $assembledPrompt) { throw 'BRIDGE_FINAL_REQUEST_INVALID' }
+            $finalRequest=ConvertFrom-BridgeJsonBlock -Text $finalText
+            if ($finalRequest.correlation_id -cne $HandoffId -or $finalRequest.task_id -cne $TaskId -or $finalRequest.protocol -cne $bridgePacket.protocol) { throw 'BRIDGE_FINAL_REQUEST_IDENTITY_MISMATCH' }
+        }
+        Assert-FinalBridgeFile $requestTmp
         $bridgePublishedAt = [DateTimeOffset]::UtcNow
         Move-Item -LiteralPath $requestTmp -Destination $requestReady -Force
+        Assert-FinalBridgeFile $requestReady
 
         Write-Host "[Bridge] Plain-text request ready: $requestReady (Handoff ID: $HandoffId, size: $($assembledPrompt.Length) chars, archived: $archRequest)" -ForegroundColor Cyan
 
