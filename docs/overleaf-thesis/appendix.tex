@@ -15,11 +15,71 @@
 %   must not be changed without re-validating the benchmarks.
 % - Known limits (see Chapter 5).
 
-\chapter{Supplementary results}
+\chapter{Supplementary results and provenance}
 \label{app:Supplementary}
-% TODO (student): tables/figures that support the main text but would
-% break its flow (e.g. the full per-cycle gate records, the complete
-% cost tables). Keep this short; do not dump everything here.
 
-% TODO: include the required AI-use disclosure in the location and
-% wording confirmed by the institute; do not duplicate it by default.
+This appendix records implementation-level storage mappings, corridor bounds, and run identifiers supporting Chapter~\ref{ch:MethodC} without cluttering the main scientific argument.
+
+\section{UEL and UMAT state-variable layout}
+\label{app:svars}
+
+Constitutive evaluation in \texttt{f42\_mixed\_uel.for} spans two verified builds:
+\begin{itemize}
+  \item Baseline ($N_{\mathrm{capacity}} = 150{,}000$):\\ {\small\texttt{CE8D5EDC D2911DCB 018BB152 75271F87 4E7EA62B 8FB48CF4 A8297469 A83ACDD6}}.
+  \item Case~5 ($N_{\mathrm{capacity}} = 200{,}000$):\\ {\small\texttt{D9C47D11 1111B97C DE433B65 5DEB588E 44514C83 96FE5B07 91A0EC82 60CD8114}}.
+\end{itemize}
+Each physical element comprises three coincident layers coupled via \texttt{COMMON /CB\_STATE\_}\allowbreak\texttt{TRANS/}:
+\begin{itemize}
+  \item \textbf{Element-averaged damage $\bar{\damage}$}: Layer-1 \texttt{SVARS(1..4)}, \texttt{SVARS(13..14)}, and degradation factor $g(\bar{\damage}) = (1-\bar{\damage})^2 + k$ in \texttt{SVARS(15)}; exposed to Abaqus \texttt{.odb} via companion \texttt{UMAT} \texttt{STATEV(1, 14, 15)}.
+  \item \textbf{Gauss-point history $\hist$}: Layer-1 \texttt{SVARS(5..12)} and \texttt{SVARS(16)} on 4-node quadrilaterals (\texttt{JTYPE=1}, $2\times 2$ quadrature), or \texttt{SVARS(7..9)} on 3-node triangles (\texttt{JTYPE=3}, centroid integration); synchronized with \texttt{COMMON} arrays \texttt{SV\_H\_}\allowbreak\texttt{COMMITTED}, \texttt{SV\_H\_}\allowbreak\texttt{TRIAL} and companion \texttt{UMAT} \texttt{STATEV(2, 16)}. At cycle start (\texttt{KSTEP=1}, $\texttt{KINC}\le 1$), \texttt{*INITIAL CONDITIONS, TYPE=SOLUTION} seeds $\hist$ from \texttt{SVARS(9..12)} (quad) or \texttt{SVARS(7..9)} (tri).
+\end{itemize}
+
+\section{Corridor coordinate boxes}
+\label{app:corridors}
+
+\begin{itemize}
+  \item \textbf{Case~1}: fixed baseline corridor $x \in [0.4500, 1.0000]\,\mathrm{mm}$, $y \in [0.4750, 0.5250]\,\mathrm{mm}$ (narrow adaptive corridor wake start $x_{\min} = 0.4500\,\mathrm{mm}$, advance margin $0.0500\,\mathrm{mm}$, half-width $w_{\mathrm{half}} = 0.0250\,\mathrm{mm}$); final-stage rectangular band in \texttt{1425914} spanning $[0.7817, 1.0000] \times [0.4750, 0.5250]\,\mathrm{mm}$ (vs.\ full-height remaining-area test \texttt{1425354}, $31{,}227$ elements).
+  \item \textbf{Case~2}: adaptive primary corridor $[0.4500, 0.6200] \times [0.4600, 0.6200]\,\mathrm{mm}$ and distal band $[0.7200, x_{\max}] \times [0.5800, 0.7200]\,\mathrm{mm}$; final-stage rectangular band in \texttt{1425915} spanning $[0.8400, 1.0000] \times [0.5800, 0.7200]\,\mathrm{mm}$ (vs.\ full-height test \texttt{1425355}, $27{,}465$ elements).
+  \item \textbf{Case~3}: primary moving corridor starting behind notch root ($x_{\min} = 8.5\,\mathrm{mm}$) with $w_{\mathrm{half}} = 1.0\,\mathrm{mm}$ (\texttt{1425070}) or $1.5\,\mathrm{mm}$ (\texttt{1425369+1425778}); causal far-side activation ($\boldsymbol{x}_{\mathrm{tip}} : x_{\mathrm{tip}} \ge 35.0\,\mathrm{mm}$) refines $[44.0, 54.0]\times[44.0, 58.0]\,\mathrm{mm}$ / extending to $[44.0, 65.0]\,\mathrm{mm}$ around the central void $(36.5, 51.0)\,\mathrm{mm}$ ($R = 10.0\,\mathrm{mm}$). Notice in \texttt{1425778} Cycle~28, snapping the far-side edge cleanly to $x_{\max} = 65.0\,\mathrm{mm}$ resolved the zero-area edge sliver that stopped \texttt{1425369}.
+  \item \textbf{Case~5}: fixed baseline refinement box $[-0.01, 1.01] \times [0.20, 0.80]\,\mathrm{mm}$ ($155{,}054$ elements); adaptive corridor ($15{,}708$ elements) pre-meshed around primary voids $h_1(0.15, 0.40)$, $h_4(0.30, 0.60)$, $h_2(0.50, 0.55)$, $h_5(0.70, 0.60)$, and $h_3(0.85, 0.50)$ (plus secondary voids $(0.40, 0.35)$ and $(0.65, 0.35)$).
+\end{itemize}
+
+\section{Run inventory and data provenance}
+\label{app:run-inventory}
+
+\begin{table}[htbp]
+  \centering
+  \captionabove{Provenance inventory of HPC jobs, UEL builds, and committed/scratch data sources referenced in Chapter~\ref{ch:MethodC}.}
+  \label{tab:app-run-inventory}
+  \begingroup
+  \setlength{\tabcolsep}{3.0pt}
+  \scriptsize
+  \begin{tabular}{|p{1.75cm}|p{3.25cm}|p{1.75cm}|p{6.85cm}|}
+    \hline
+    \textbf{PBS ID} & \textbf{Benchmark / Role} & \textbf{UEL Hash} & \textbf{Recorded Outcome \& Archive Location} \tabularnewline
+    \hline
+    \texttt{1425082} & Case~1 fixed \texttt{*STATIC} & \texttt{CE8D5EDC} & \raggedright Exit~0 ($3{,}997\,\mathrm{s}$); \texttt{cases12\_rf\_curves.json}, \texttt{case1\_savings\_table\_audit.json} \tabularnewline
+    \texttt{1425061} & Case~1 narrow adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($1{,}045\,\mathrm{s}$ PBS); coarse-tail residual $0.010084\,\mathrm{kN}$ \tabularnewline
+    \texttt{1425914} & Case~1 final-band adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($1{,}517\,\mathrm{s}$ PBS incl.\ $252.7\,\mathrm{s}$ rollback); \texttt{case1\_final\_stage\_band\_metrics.json} \tabularnewline
+    \texttt{1425932/33} & Case~1 ODB contour regen & \texttt{CE8D5EDC} & \raggedright Exit~0; \texttt{damage\_odb\_regen/\allowbreak case1\_odb\_damage\_data.json.gz} \tabularnewline
+    \hline
+    \texttt{1425097} & Case~2 fixed \texttt{*STATIC} & \texttt{CE8D5EDC} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.00755\,\mathrm{mm}$); \texttt{diagnosis\_case2\_case5\_case1.json} \tabularnewline
+    \texttt{1425704} & Case~2 fixed \texttt{*STATIC, RIKS} & \texttt{CE8D5EDC} & \raggedright Exit~0 ($69{,}672\,\mathrm{s}$ solver / $19\,\mathrm{h}\,21\,\mathrm{m}\,45\,\mathrm{s}$ PBS); scratch \texttt{PK\_NORM\_CASE2\_RIKS.dat} extracted to \texttt{cases12\_rf\_curves.json} (\texttt{.odb} auto-purged) \tabularnewline
+    \texttt{1425064} & Case~2 narrow adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($0.011462\,\mathrm{kN}$ tail); \texttt{cases12\_rf\_curves.json} \tabularnewline
+    \texttt{1425915} & Case~2 final-band adaptive & \texttt{CE8D5EDC} & \raggedright Exit~0 ($1{,}163\,\mathrm{s}$ PBS); \texttt{case2\_final\_stage\_}\allowbreak\texttt{band\_metrics.json} \tabularnewline
+    \texttt{1425934/}\allowbreak\texttt{087} & Case~2 ODB contour regen & \texttt{CE8D5EDC} & \raggedright Exit~0; \texttt{damage\_odb\_regen/}\allowbreak\texttt{case2\_odb\_damage\_data.json.gz} \tabularnewline
+    \hline
+    \texttt{1425098} & Case~3 fixed \texttt{*STATIC} ($146{,}747$ el) & \texttt{CE8D5EDC} & Aborted $\Delta t_{\min}$ ($u_2=0.07005\,\mathrm{mm}$, \texttt{.odb} purged) \tabularnewline
+    \texttt{1425269} & Case~3 narrow fixed ($26{,}431$ el) & \texttt{CE8D5EDC} & Aborted $\Delta t_{\min}$ ($u_2=0.0582\,\mathrm{mm}$, contour \texttt{ODB} retained) \tabularnewline
+    \texttt{1425070} & Case~3 adaptive ($w_{\mathrm{half}}=1.0$) & \texttt{CE8D5EDC} & \raggedright Exit~0, 60 cyc ($79{,}284\,\mathrm{s}$ PBS / $72{,}944\,\mathrm{s}$ solver); \texttt{case3\_sensitivity\_}\allowbreak\texttt{w15\_vs\_w10\_bundle.json} \tabularnewline
+    \texttt{1425369}\allowbreak\texttt{+778} & Case~3 sens.\ ($w_{\mathrm{half}}=1.5$) & \texttt{CE8D5EDC} & \raggedright Resumed C28--60 after sliver fix ($179{,}029\,\mathrm{s}$ solver); \texttt{case3\_sensitivity\_}\allowbreak\texttt{w15\_metrics.json} \tabularnewline
+    \hline
+    \texttt{1425107} & Case~5 fixed ($155{,}054$ el) & \texttt{CE8D5EDC} & \raggedright Aborted Step-1 \texttt{PHYSIDX} ($150{,}001 > 150{,}000$) \tabularnewline
+    \texttt{1425228} & Case~5 fixed \texttt{*STATIC} & \texttt{D9C47D11} & \raggedright Aborted $\Delta t_{\min}$ ($u_2=0.00583\,\mathrm{mm}$, $5{,}011\,\mathrm{s}$) \tabularnewline
+    \texttt{1425705} & Case~5 fixed \texttt{*STATIC, RIKS} & \texttt{D9C47D11} & \raggedright Exit~0 ($28{,}601\,\mathrm{s}$ solver / $28{,}646\,\mathrm{s}$ PBS); \texttt{case5\_normal\_riks\_validation.json} \tabularnewline
+    \texttt{1425158} & Case~5 adaptive (5 cyc) & \texttt{CE8D5EDC} & \raggedright Exit~0 partial 5-cycle ($791.3\,\mathrm{s}$); \texttt{case5\_method\_c\_metrics.json} \tabularnewline
+    \texttt{1425936/}\allowbreak\texttt{37} & Case~5 ODB contour regen & \raggedright \texttt{D9C47D11} / \texttt{CE8D5EDC} & \raggedright Exit~0; \texttt{damage\_odb\_regen/}\allowbreak\texttt{case5\_odb\_damage\_data.json.gz} \tabularnewline
+    \hline
+  \end{tabular}
+  \endgroup
+\end{table}
