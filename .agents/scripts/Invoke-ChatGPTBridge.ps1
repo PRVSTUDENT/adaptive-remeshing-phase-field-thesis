@@ -224,6 +224,23 @@ Action Required: User must connect university eduVPN on workstation and complete
         foreach ($pendingFile in @($requestReady,$requestTmp,$responseReady,$responseTmp)) {
             if (Test-Path -LiteralPath $pendingFile) { throw "BRIDGE_PENDING_RECONCILIATION_REQUIRED: $pendingFile" }
         }
+        # Check for duplicate consumers before publishing any request.
+        # BEGIN PAD_SINGLE_RUNTIME_GUARD
+        if ($true) {
+            $padRobots = @(Get-CimInstance Win32_Process -Filter "Name='PAD.RobotV2.exe'" -ErrorAction Stop)
+            if (@($padRobots | Where-Object { [string]::IsNullOrWhiteSpace($_.CommandLine) }).Count -gt 0) {
+                throw 'PAD_RUNTIME_IDENTITY_UNRESOLVED: refusing another flow launch.'
+            }
+            $bridgeRobots = @($padRobots | Where-Object {
+                $_.CommandLine -match '(?i)--flowId\s+"?ddf92fce-?748d-?4446-?83b5-?d406c4d0f782"?(?=\s|$)'
+            })
+            if ($bridgeRobots.Count -gt 1) { throw 'PAD_DUPLICATE_BRIDGE_RUNTIMES: reconcile existing consumers; no new launch.' }
+            if ($bridgeRobots.Count -eq 1 -and $LaunchPad) {
+                Write-Host "[Bridge] Reusing existing PAD bridge runtime PID $($bridgeRobots[0].ProcessId); launch suppressed." -ForegroundColor Cyan
+                $LaunchPad = $false
+            }
+        }
+        # END PAD_SINGLE_RUNTIME_GUARD
         $lockContent = [ordered]@{
             bridge_handoff_id = $HandoffId
             locked_at = (Get-Date).ToString('o')
@@ -247,25 +264,6 @@ Action Required: User must connect university eduVPN on workstation and complete
         Write-Host "[Bridge] Plain-text request ready: $requestReady (Handoff ID: $HandoffId, size: $($assembledPrompt.Length) chars, archived: $archRequest)" -ForegroundColor Cyan
 
         # --- 6. Resolve PAD Trigger Mechanism & Heartbeat Check ---
-        # BEGIN PAD_SINGLE_RUNTIME_GUARD
-        if ($LaunchPad) {
-            # Reuse the visible bridge loop; never start a second consumer.
-            $padRobots = @(Get-CimInstance Win32_Process -Filter "Name='PAD.RobotV2.exe'" -ErrorAction Stop)
-            if (@($padRobots | Where-Object { [string]::IsNullOrWhiteSpace($_.CommandLine) }).Count -gt 0) {
-                throw 'PAD_RUNTIME_IDENTITY_UNRESOLVED: refusing another flow launch.'
-            }
-            $bridgeRobots = @($padRobots | Where-Object {
-                $_.CommandLine -match '(?i)--flowId\s+"?ddf92fce-?748d-?4446-?83b5-?d406c4d0f782"?(?=\s|$)'
-            })
-            if ($bridgeRobots.Count -gt 1) {
-                throw 'PAD_DUPLICATE_BRIDGE_RUNTIMES: reconcile existing consumers; no new launch.'
-            }
-            if ($bridgeRobots.Count -eq 1) {
-                Write-Host "[Bridge] Reusing existing PAD bridge runtime PID $($bridgeRobots[0].ProcessId); launch suppressed." -ForegroundColor Cyan
-                $LaunchPad = $false
-            }
-        }
-        # END PAD_SINGLE_RUNTIME_GUARD
         if ($LaunchPad) {
             $padShortcut = "C:\Users\pruth\Desktop\Antigravity_ChatGPT_Bridge - Power Automate.url"
             if (Test-Path -LiteralPath $padShortcut) {

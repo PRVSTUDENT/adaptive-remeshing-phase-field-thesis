@@ -1,71 +1,81 @@
 {
-    "version": 18,
-    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "allowed_goal_ids": [
-        "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-        "METHOD_C_POST_MEETING_DEC2_V1",
-        "METHOD_A_F1859_REREVIEW_V1"
-    ],
-    "method": "METHOD_C",
-    "regression_cases": [
-        "case1_cost_analysis",
-        "case2_cost_analysis",
-        "case3_cost_analysis",
-        "case5_cost_analysis"
-    ],
-    "allowed_operations": [
-        "normal_baseline_resolution",
-        "normal_baseline_resolution_and_comparison",
-        "case2_and_case5_normal_baseline_resolution",
-        "normal_baseline_diagnosis_and_rerun",
-        "post_meeting_final_stage_refinement_and_validation",
-        "case5_normal_resubmission_raised_capacity",
-        "cost_analysis_extended_suite_final_reconciliation",
-        "cost_analysis_resubmit_fast_jobs",
-        "dec2_meeting_video_cutback_label_removal",
-        "dec2_meeting_video_schematic_fixes",
-        "computational_cost_analysis_interim_results",
-        "meeting_report_revision_normal_vs_method_c",
-        "meeting_report_preparation",
-        "dec2_meeting_report_and_videos",
-        "computational_cost_analysis",
-        "method_c_cost_analysis",
-        "case1_cost_analysis",
-        "case2_cost_analysis",
-        "case3_cost_analysis",
-        "case5_cost_analysis",
-        "method_c_case3_rerun_step_count",
-        "method_c_complex_models_sequential",
-        "method_c_phase1_demo_and_skeleton",
-        "method_c_phase2_transfer_reequilibration",
-        "method_c_phase3_forward_propagation",
-        "method_c_phase4_demo_outputs",
-        "independent_review",
-        "wait"
-    ],
-    "native_indicator": "NATIVE_ABAQUS_STRESS_RECOVERY_ERROR",
-    "paused_task_pattern": "(?i)\\bTHESIS(?:[\\s_-]+WRITING)?\\b|\\bFINAL[\\s_-]+PRESENTATION\\b",
-    "prohibited_successors": [
-        "THESIS_WRITING_BEFORE_RESEARCH_FREEZE",
-        "FINAL_PRESENTATION",
-        "METHOD_A_OPTIMIZATION",
-        "UNREQUESTED_NOVEL_COMPLEX_PROBLEM",
-        "UNIFORM_5_PERCENT_ERROR_TARGET"
-    ],
-    "note": "Method C computational cost analysis: extended suite full reconciliation across all eight benchmarks on HPC (1 CPU, 8 GB, 72h, /scratchtemp/pr21vyci), with genuine Case 5 6.33x speedup, user-direction attribution, and 101 cumulative PBS submissions.",
-    "historical_method_a_cases": [
-        1,
-        2,
-        3,
-        5
-    ],
-    "master_success_criteria": [
-        "For each case (1, 2, 3, 5), normal one-shot zone-refined analysis and Method C adaptive analysis executed on HPC (1 CPU per job)",
-        "Accurate metrics recorded for every run: wall-clock time, CPU time, Abaqus increments/iterations, peak memory, element/DOF counts, output size, and Method C adaptive cycles",
-        "Strictly sequential execution adhering to /scratchtemp/pr21vyci constraints, 1 job at a time, scratch cleaned up ASAP",
-        "Independent review conducted after each case before starting the next case",
-        "Comprehensive report docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md and metrics files committed and pushed",
-        "Cumulative PBS submissions strictly bounded by 81 (8 new submissions)",
-        "Bitwise frozen UEL CE8D5EDC unchanged, job 1424916 untouched"
-    ]
+    "version":  19,
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "allowed_goal_ids":  [
+                             "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                             "METHOD_C_POST_MEETING_DEC2_V1",
+                             "METHOD_A_F1859_REREVIEW_V1",
+                             "THESIS_CHAPTER3_METHODA_V1"
+                         ],
+    "method":  "METHOD_C",
+    "regression_cases":  [
+                             "case1_cost_analysis",
+                             "case2_cost_analysis",
+                             "case3_cost_analysis",
+                             "case5_cost_analysis"
+                         ],
+    "allowed_operations":  [
+                               "normal_baseline_resolution",
+                               "normal_baseline_resolution_and_comparison",
+                               "case2_and_case5_normal_baseline_resolution",
+                               "normal_baseline_diagnosis_and_rerun",
+                               "post_meeting_final_stage_refinement_and_validation",
+                               "case5_normal_resubmission_raised_capacity",
+                               "cost_analysis_extended_suite_final_reconciliation",
+                               "cost_analysis_resubmit_fast_jobs",
+                               "dec2_meeting_video_cutback_label_removal",
+                               "dec2_meeting_video_schematic_fixes",
+                               "computational_cost_analysis_interim_results",
+                               "meeting_report_revision_normal_vs_method_c",
+                               "meeting_report_preparation",
+                               "dec2_meeting_report_and_videos",
+                               "computational_cost_analysis",
+                               "method_c_cost_analysis",
+                               "case1_cost_analysis",
+                               "case2_cost_analysis",
+                               "case3_cost_analysis",
+                               "case5_cost_analysis",
+                               "method_c_case3_rerun_step_count",
+                               "method_c_complex_models_sequential",
+                               "method_c_phase1_demo_and_skeleton",
+                               "method_c_phase2_transfer_reequilibration",
+                               "method_c_phase3_forward_propagation",
+                               "method_c_phase4_demo_outputs",
+                               "independent_review",
+                               "wait"
+                           ],
+    "native_indicator":  "NATIVE_ABAQUS_STRESS_RECOVERY_ERROR",
+    "paused_task_pattern":  "(?i)\\bTHESIS(?:[\\s_-]+WRITING)?\\b|\\bFINAL[\\s_-]+PRESENTATION\\b",
+    "prohibited_successors":  [
+                                  "THESIS_WRITING_BEFORE_RESEARCH_FREEZE",
+                                  "FINAL_PRESENTATION",
+                                  "METHOD_A_OPTIMIZATION",
+                                  "UNREQUESTED_NOVEL_COMPLEX_PROBLEM",
+                                  "UNIFORM_5_PERCENT_ERROR_TARGET"
+                              ],
+    "note":  "Method C research scope is unchanged. Thesis review goals use a separate document-review lane with no numerical execution authority.",
+    "historical_method_a_cases":  [
+                                      1,
+                                      2,
+                                      3,
+                                      5
+                                  ],
+    "master_success_criteria":  [
+                                    "For each case (1, 2, 3, 5), normal one-shot zone-refined analysis and Method C adaptive analysis executed on HPC (1 CPU per job)",
+                                    "Accurate metrics recorded for every run: wall-clock time, CPU time, Abaqus increments/iterations, peak memory, element/DOF counts, output size, and Method C adaptive cycles",
+                                    "Strictly sequential execution adhering to /scratchtemp/pr21vyci constraints, 1 job at a time, scratch cleaned up ASAP",
+                                    "Independent review conducted after each case before starting the next case",
+                                    "Comprehensive report docs/validation/METHOD_C_COMPUTATIONAL_COST_REPORT.md and metrics files committed and pushed",
+                                    "Cumulative PBS submissions strictly bounded by 81 (8 new submissions)",
+                                    "Bitwise frozen UEL CE8D5EDC unchanged, job 1424916 untouched"
+                                ],
+    "thesis_review_goal_ids":  [
+                                   "THESIS_CHAPTER3_METHODA_V1"
+                               ],
+    "thesis_review_operations":  [
+                                     "thesis_chapter_review",
+                                     "thesis_chapter_correction",
+                                     "wait"
+                                 ],
+    "thesis_review_goal_pattern":  "^THESIS_[A-Z0-9_]+_V[1-9][0-9]*$"
 }

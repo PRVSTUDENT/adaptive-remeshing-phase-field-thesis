@@ -12,7 +12,7 @@ function Reject([scriptblock]$Run,[string]$Expected) {
     Check ($errorText -match [regex]::Escape($Expected)) "$Expected rejected before dispatch"
 }
 function Contract {
-    [ordered]@{goal_id=$ctx.policy.goal_id;method='METHOD_A';operation='causal_remeshing_test';numerical_uncertainty='Can native stress error resolve the distal ligament before later crack growth?';expected_numerical_result='Measure area-weighted h/l0 and held-out later crack coverage across four cases.';indicator_type='NATIVE_ABAQUS_STRESS_RECOVERY_ERROR';indicator_role='PRIMARY_NATIVE_MISESERI';causal_evidence_status='PLANNED'}
+    [ordered]@{goal_id=$ctx.policy.goal_id;method='METHOD_C';operation='independent_review';numerical_uncertainty='Can native stress error resolve the distal ligament before later crack growth?';expected_numerical_result='Measure area-weighted h/l0 and held-out later crack coverage across four cases.';indicator_type='NATIVE_ABAQUS_STRESS_RECOVERY_ERROR';indicator_role='METHOD_C_DRIVER';causal_evidence_status='PLANNED'}
 }
 function Request($contract=(Contract),$taskName=$task) {
     $body=[ordered]@{protocol='INDEPENDENT_STRUCTURED_REVIEW_V1';correlation_id=$id;task_id=$taskName;title='Offline causal native MISESERI experiment';research_contract=$contract}
@@ -29,12 +29,12 @@ Check ((Packet $packet.text).text -ceq $packet.text) 'Canonical assembly is idem
 Reject {Packet ($good.Replace($id,'HND-WRONG'))} 'BRIDGE_REQUEST_CORRELATION_MISMATCH'
 Reject {Packet ($good.Replace("[BRIDGE_HANDOFF_ID=$id]","quoted [BRIDGE_HANDOFF_ID=$id]"))} 'BRIDGE_MALFORMED_HANDOFF_HEADER'
 Reject {Packet ("[BRIDGE_HANDOFF_ID=$id]`n"+$good)} 'BRIDGE_DUPLICATE_HANDOFF_HEADER'
-$c=Contract;$c.method='METHOD_C';Reject {Packet (Request $c)} 'BRIDGE_RESEARCH_SCOPE_CONFLICT'
-Reject {Packet (Request (Contract) 'F1792-METHOD-C-DIAGNOSTIC')} 'BRIDGE_RESEARCH_SCOPE_CONFLICT'
+$c=Contract;$c.method='METHOD_A';Reject {Packet (Request $c)} 'BRIDGE_RESEARCH_SCOPE_CONFLICT'
+Reject {Packet (Request (Contract) 'THESIS-WRITING-UNAUTHORIZED')} 'BRIDGE_RESEARCH_SCOPE_CONFLICT'
 $c=Contract;$c.operation='thesis_writing';Reject {Packet (Request $c)} 'BRIDGE_RESEARCH_SCOPE_CONFLICT'
 $c=Contract;$c.numerical_uncertainty='';Reject {Packet (Request $c)} 'BRIDGE_NUMERICAL_PURPOSE_REQUIRED'
-$c=Contract;$c.indicator_type='DAMAGE_INFORMED_SIZING';Reject {Packet (Request $c)} 'BRIDGE_SYNTHETIC_INDICATOR_NOT_NATIVE'
-$c.indicator_role='SEPARATE_COMPARISON';$c.qualifies_native_miseseri=$false;Check ($null -ne (Packet (Request $c))) 'Explicit damage comparison kept distinct from native acceptance'
+$c=Contract;$c.indicator_type='UNKNOWN_INDICATOR';Reject {Packet (Request $c)} 'BRIDGE_INDICATOR_PROVENANCE_REQUIRED'
+$c.indicator_type='DAMAGE_INFORMED_SIZING';$c.indicator_role='SEPARATE_COMPARISON';$c.qualifies_native_miseseri=$false;Check ($null -ne (Packet (Request $c))) 'Explicit damage comparison kept distinct from native acceptance'
 $c=Contract;$c.causal_evidence_status='VERIFIED';Reject {Packet (Request $c)} 'BRIDGE_CAUSAL_PROVENANCE_REQUIRED'
 $c.causal_evidence=@{donor_sha256=('A'*64);donor_step='Step-2';indicator_frame_range='1:10';held_out_later_solution='Later frames 11:20, not used for sizing';remesh_time=0.5;maximum_indicator_time=0.4;uses_future_frames=$false}
 Check ($null -ne (Packet (Request $c))) 'Declared cutoff chronology accepted as review evidence, not numerical proof'
@@ -65,7 +65,7 @@ $o=Outer;$o.response_chars=1;Reject {Read-BridgeValidatedReply ($o|ConvertTo-Jso
 $o=Outer;$o.copied_at=[DateTimeOffset]::UtcNow.AddHours(-1).ToString('o');Reject {Read-BridgeValidatedReply ($o|ConvertTo-Json -Depth 18) $packet $published} 'BRIDGE_RESPONSE_FRESHNESS_INVALID'
 $o=Outer;$o.response='Introduction'+$o.response;$o.response_chars=$o.response.Length;Reject {Read-BridgeValidatedReply ($o|ConvertTo-Json -Depth 18) $packet $published} 'BRIDGE_RESPONSE_JSON_ONLY_REQUIRED'
 $i=Inner;$i.canonical_rules_sha256='0'*64;Reject {Read-BridgeValidatedReply ((Outer $i)|ConvertTo-Json -Depth 18) $packet $published} 'BRIDGE_RESPONSE_POLICY_MISMATCH'
-$i=Inner;$i.next_operation.method='METHOD_C';Reject {Read-BridgeValidatedReply ((Outer $i)|ConvertTo-Json -Depth 18) $packet $published} 'BRIDGE_RESEARCH_SCOPE_CONFLICT'
+$i=Inner;$i.next_operation.method='METHOD_A';Reject {Read-BridgeValidatedReply ((Outer $i)|ConvertTo-Json -Depth 18) $packet $published} 'BRIDGE_RESEARCH_SCOPE_CONFLICT'
 $i=Inner;$i.master_goal_status='COMPLETE';Reject {Read-BridgeValidatedReply ((Outer $i)|ConvertTo-Json -Depth 18) $packet $published} 'BRIDGE_MASTER_COMPLETION_EVIDENCE_REQUIRED'
 # Integration: real wrapper/file accounting, local simulated reply; no PAD/SSH/model call.
 $script:fixtureDir=Join-Path $root 'transaction';$script:fixtureBad=$false

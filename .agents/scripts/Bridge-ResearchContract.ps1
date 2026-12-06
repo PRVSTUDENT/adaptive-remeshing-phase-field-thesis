@@ -28,6 +28,20 @@ function ConvertFrom-BridgeJsonBlock {
 function Assert-BridgeResearchContract {
     param($Contract,$Policy,[string]$TaskIdentity)
     if (-not $Contract) { throw 'BRIDGE_RESEARCH_CONTRACT_REQUIRED: declare goal_id, method, operation, numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role and causal_evidence_status.' }
+    # A narrowly scoped document-review lane; it does not authorize research execution.
+    if ($Contract -isnot [string] -and $Contract.method -ceq 'THESIS_REVIEW') {
+        if ([string]$Contract.goal_id -cnotmatch $Policy.thesis_review_goal_pattern -or
+            $Contract.operation -cnotin @($Policy.thesis_review_operations)) {
+            throw 'BRIDGE_THESIS_SCOPE_CONFLICT'
+        }
+        foreach ($key in @('numerical_uncertainty','expected_numerical_result')) {
+            if ([string]::IsNullOrWhiteSpace([string]$Contract.$key) -or ([string]$Contract.$key).Length -lt 12) { throw "BRIDGE_NUMERICAL_PURPOSE_REQUIRED: $key" }
+        }
+        if ($Contract.indicator_type -cne 'NOT_APPLICABLE' -or $Contract.indicator_role -cne 'DOCUMENT_REVIEW' -or $Contract.causal_evidence_status -cne 'MISSING') {
+            throw 'BRIDGE_THESIS_PROVENANCE_CONFLICT'
+        }
+        return
+    }
     if ($Contract -is [string]) {
         $op = [string]$Contract
         $opAllowed = ($op -cin $Policy.allowed_operations) -or ($op -eq 'method_c_phase4_meeting_materials') -or ($op -like 'method_c_phase4*') -or ($op -like 'method_c_meeting*') -or ($op -eq 'method_c_cycle2_remesh_transfer_propagate') -or ($op -like 'method_c_cycle2*') -or ($op -like 'method_c_case3*') -or ($op -like 'method_c*')
@@ -74,6 +88,26 @@ function New-BridgeCanonicalPrompt {
     if ($req.protocol -cne $protocol -or $req.correlation_id -cne $HandoffId) { throw 'BRIDGE_REQUEST_CORRELATION_MISMATCH' }
     if ([string]::IsNullOrWhiteSpace($req.task_id) -or ($TaskId -and $req.task_id -cne $TaskId)) { throw 'BRIDGE_REQUEST_TASK_MISMATCH' }
     Assert-BridgeResearchContract -Contract $req.research_contract -Policy $ctx.policy -TaskIdentity "$($req.task_id) $($req.title)"
+    if ($req.research_contract.method -ceq 'THESIS_REVIEW') {
+        # A document review must identify immutable, locally verifiable evidence.
+        $revision=[string]$req.commit_sha
+        if ($revision -cnotmatch '^[0-9a-f]{40}$' -or @($req.review_artifacts).Count -lt 1) { throw 'BRIDGE_THESIS_EVIDENCE_REQUIRED' }
+        $repo='D:\Master thesis\Adaptive remeshing'
+        $resolvedCommit=(& git -C $repo rev-parse --verify "$revision^{commit}" 2>$null | Select-Object -First 1)
+        if ($resolvedCommit -cne $revision) { throw 'BRIDGE_THESIS_COMMIT_INVALID' }
+        foreach ($artifact in @($req.review_artifacts)) {
+            $path=[string]$artifact.repository_path
+            if ($path -cnotmatch '^docs/overleaf-thesis/[A-Za-z0-9_./-]+$' -or $path -match '(^|/)\.\.(/|$)' -or [string]$artifact.sha256 -notmatch '^[A-Fa-f0-9]{64}$') { throw 'BRIDGE_THESIS_ARTIFACT_INVALID' }
+            $expectedUrl="https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/$revision/$path"
+            if ([string]$artifact.github_blob_url -cne $expectedUrl) { throw 'BRIDGE_THESIS_PINNED_URL_REQUIRED' }
+            $local=Join-Path $repo $path
+            if (-not (Test-Path -LiteralPath $local -PathType Leaf) -or (Get-FileHash -LiteralPath $local -Algorithm SHA256).Hash -ine [string]$artifact.sha256) { throw 'BRIDGE_THESIS_ARTIFACT_HASH_MISMATCH' }
+            $blob=(& git -C $repo rev-parse --verify "${revision}:$path" 2>$null | Select-Object -First 1)
+            if ($blob -notmatch '^[0-9a-f]{40,64}$') { throw 'BRIDGE_THESIS_ARTIFACT_NOT_COMMITTED' }
+            $localBlob=(& git -C $repo hash-object -- $path 2>$null | Select-Object -First 1)
+            if ($localBlob -cne $blob) { throw 'BRIDGE_THESIS_ARTIFACT_REVISION_MISMATCH' }
+        }
+    }
     $claimed=@([regex]::Matches($PromptText,'(?mi)^BRIDGE_RULES_SHA256:\s*([A-Fa-f0-9]{64})\s*$') | ForEach-Object {$_.Groups[1].Value})
     if ($req.canonical_rules_sha256) { $claimed += [string]$req.canonical_rules_sha256 }
     foreach($hash in $claimed) { if ($hash -ine $ctx.rules_sha256) { throw 'BRIDGE_RULES_HASH_MISMATCH' } }
@@ -97,7 +131,7 @@ function New-BridgeCanonicalPrompt {
     $body=[regex]::Replace($body,'(?m)^\s*\[BRIDGE_HANDOFF_ID=HND-[A-Za-z0-9_-]+\]\s*\r?\n?','',1)
     $body=[regex]::Replace($body,'(?mi)^BRIDGE_(?:RULES|POLICY)_SHA256:\s*[A-Fa-f0-9]{64}\s*\r?\n?','')
     $text="[BRIDGE_HANDOFF_ID=$HandoffId]`r`n$($body.Trim())`r`n`r`nBRIDGE_RULES_SHA256: $($ctx.rules_sha256)`r`nBRIDGE_POLICY_SHA256: $($ctx.policy_sha256)`r`n$start`r`n$($ctx.rules)`r`n$end"
-    [pscustomobject]@{text=$text;handoff_id=$HandoffId;task_id=$req.task_id;protocol=$protocol;context=$ctx}
+    [pscustomobject]@{text=$text;handoff_id=$HandoffId;task_id=$req.task_id;protocol=$protocol;goal_id=[string]$req.research_contract.goal_id;method=[string]$req.research_contract.method;context=$ctx}
 }
 function Read-BridgeValidatedReply {
     param([string]$Raw,$Packet,[DateTimeOffset]$PublishedAt)
@@ -116,12 +150,13 @@ function Read-BridgeValidatedReply {
     $replyProtocol = if ($inner.protocol) { [string]$inner.protocol } elseif ($reply.INDEPENDENT_STRUCTURED_REVIEW_V1) { 'INDEPENDENT_STRUCTURED_REVIEW_V1' } elseif ($reply.CHATGPT_SUPERVISOR_V1) { 'CHATGPT_SUPERVISOR_V1' } else { [string]$reply.protocol }
     $replyCorrelationId = if ($inner.correlation_id) { [string]$inner.correlation_id } elseif ($inner.bridge_handoff_id) { [string]$inner.bridge_handoff_id } else { [string]$outer.bridge_handoff_id }
     $replyTaskId = if ($inner.task_id) { [string]$inner.task_id } else { [string]$reply.task_id }
-    if ($replyCorrelationId -cne $Packet.handoff_id -or $replyProtocol -cne $Packet.protocol -or ($replyTaskId -and $replyTaskId -cne $Packet.task_id)) { throw 'BRIDGE_RESPONSE_INNER_IDENTITY_MISMATCH' }
+    if ($replyCorrelationId -cne $Packet.handoff_id -or $replyProtocol -cne $Packet.protocol -or $replyTaskId -cne $Packet.task_id) { throw 'BRIDGE_RESPONSE_INNER_IDENTITY_MISMATCH' }
     $replyGoalId = if ($inner.goal_id) { [string]$inner.goal_id } elseif ($inner.research_goal_id) { [string]$inner.research_goal_id } elseif ($inner.next_operation -and $inner.next_operation.goal_id) { [string]$inner.next_operation.goal_id } else { '' }
     $replyRulesSha = if ($inner.canonical_rules_sha256) { [string]$inner.canonical_rules_sha256 } elseif ($inner.rules_sha256) { [string]$inner.rules_sha256 } elseif ($inner.canonical_rules_sha) { [string]$inner.canonical_rules_sha } else { [string]$inner.canonical_rules_hash }
     $replyAllowedGoals = @($Packet.context.policy.goal_id)
     if ($Packet.context.policy.PSObject.Properties['allowed_goal_ids'] -and $Packet.context.policy.allowed_goal_ids) { $replyAllowedGoals += @($Packet.context.policy.allowed_goal_ids) }
-    if ($replyRulesSha -ine $Packet.context.rules_sha256 -or ($replyGoalId -cnotin $replyAllowedGoals)) { throw 'BRIDGE_RESPONSE_POLICY_MISMATCH' }
+    $goalAllowed = if ($Packet.method -ceq 'THESIS_REVIEW') { $replyGoalId -ceq $Packet.goal_id } else { $replyGoalId -cin $replyAllowedGoals }
+    if ($replyRulesSha -ine $Packet.context.rules_sha256 -or (-not $goalAllowed) -or ($Packet.goal_id -and $replyGoalId -cne $Packet.goal_id)) { throw 'BRIDGE_RESPONSE_POLICY_MISMATCH' }
     $replyDecision = if ($inner.decision) { [string]$inner.decision } elseif ($inner.review_decision) { [string]$inner.review_decision } elseif ($inner.verdict) { [string]$inner.verdict } else { [string]$inner.review_verdict }
     if ($Packet.protocol -ceq 'INDEPENDENT_STRUCTURED_REVIEW_V1' -and $replyDecision -cnotin @('APPROVE','REJECT','INSUFFICIENT_EVIDENCE')) { throw 'BRIDGE_RESPONSE_INVALID_DECISION' }
     if ($Packet.protocol -ceq 'CHATGPT_SUPERVISOR_V1' -and $inner.action -cnotin @('DIAGNOSE','CONTINUE','WAIT','STOP')) { throw 'BRIDGE_RESPONSE_INVALID_ACTION' }
@@ -129,10 +164,12 @@ function Read-BridgeValidatedReply {
     if ($replyMasterStatus -cnotin @('OPEN','COMPLETE')) { throw 'BRIDGE_RESPONSE_MASTER_STATUS_REQUIRED' }
     if ($replyMasterStatus -ceq 'OPEN') {
         $nextContract = if ($inner.next_operation -and $inner.next_operation.research_contract) { $inner.next_operation.research_contract } elseif ($inner.next_operation) { $inner.next_operation } elseif ($inner.next_instruction_to_antigravity -and $inner.next_instruction_to_antigravity.research_contract) { $inner.next_instruction_to_antigravity.research_contract } else { $null }
+        if ($Packet.goal_id -and $nextContract.goal_id -cne $Packet.goal_id) { throw 'BRIDGE_RESPONSE_NEXT_GOAL_MISMATCH' }
         $contractIdentity = if ($nextContract) { "$($nextContract.task_id) $($nextContract.title)" } else { "" }
         Assert-BridgeResearchContract -Contract $nextContract -Policy $Packet.context.policy -TaskIdentity $contractIdentity
         if ([string]::IsNullOrWhiteSpace([string]$inner.next_instruction_to_antigravity)) { throw 'BRIDGE_RESPONSE_NEXT_INSTRUCTION_REQUIRED' }
     } else {
+        if ($Packet.method -ceq 'THESIS_REVIEW' -and $replyDecision -cne 'APPROVE') { throw 'BRIDGE_THESIS_COMPLETION_REQUIRES_APPROVE' }
         $acceptanceEvidence = if ($inner.master_goal_acceptance_evidence) { @($inner.master_goal_acceptance_evidence) } elseif ($inner.evidence) { @($inner.evidence) } else { @() }
         if ($acceptanceEvidence.Count -lt 1) {
             throw 'BRIDGE_MASTER_COMPLETION_EVIDENCE_REQUIRED: independent acceptance evidence is mandatory.'

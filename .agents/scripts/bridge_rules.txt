@@ -1,5 +1,20 @@
+# Current routing clarification — 6 December 2026
+The policy JSON is authoritative for allowed goal identities. Its primary research goal is
+METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; the older complex-model goal below is historical
+campaign context, not an instruction to replace a request's goal. For the user-requested
+THESIS_CHAPTER3_METHODA_V1 independent review, the same guarded transport, correlation,
+freshness and one-response rules apply. This is a separate document-review lane: method
+THESIS_REVIEW, operation thesis_chapter_review, thesis_chapter_correction or wait;
+indicator_type NOT_APPLICABLE, indicator_role DOCUMENT_REVIEW, causal_evidence_status
+MISSING. Numerical uncertainty and expected result describe evidence verification, never
+invented simulations. A review does not authorize HPC, change physics or close any research
+goal. Match goal_id to the request research_contract in both reply and continuation. For
+COMPLETE, independently review the stated thesis goal and provide acceptance evidence;
+otherwise return OPEN and one bounded thesis-review correction or wait operation. Any
+instruction below to complete the Method C demo governs Method C research goals only.
+Old transactions retain the rules and hashes under which they were published.
 # Campaign scope update — 25 November 2026
-RESEARCH_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
 The user supplied HND-METHOD-C-COMPLEX-001 and dispatched a sequential campaign
 of three complex models under Method C: Problem 1 (inclined notch + two holes
 in series), Problem 2 (double notch with cracks growing toward each other), and
@@ -19,7 +34,7 @@ do not govern this active sequential campaign.
 
 Instructions for Method C incremental adaptive remeshing across load steps with state and history transfer on the Mode-I demonstration case, following the 19 Nov 2026 supervisor meeting.
 # Standing research execution and JOB-FIRST / REPORT-AFTER POLICY
-RESEARCH_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
 
 ## Scope and evidence
 - Primary work: Method C incremental adaptive remeshing and state transfer on the Mode-I
@@ -67,12 +82,12 @@ RESEARCH_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
 - AGY request: UTF-8 plain text, first line [BRIDGE_HANDOFF_ID=HND-<unique-id>],
   next line protocol, then standalone JSON object with matching protocol,
   correlation_id, task_id and research_contract; evidence follows unchanged.
-- research_contract fields: goal_id (above), method=METHOD_C, operation (from policy),
+- research_contract fields: goal_id from the request research_contract, method and operation from policy,
   numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role,
   causal_evidence_status=PLANNED|MISSING|VERIFIED.
 - ChatGPT: return exactly ONE json-fenced JSON object; no prose, headings, tables,
   citations outside JSON or trailing Finished. Copy protocol/correlation_id/task_id;
-  echo canonical_rules_sha256 from BRIDGE_RULES_SHA256 and goal_id above.
+  echo canonical_rules_sha256 from BRIDGE_RULES_SHA256 and the request research_contract goal_id.
 - Independent decision: APPROVE|REJECT|INSUFFICIENT_EVIDENCE only. Include concise
   review_summary, evidence/gaps, master_goal_status and one precise
   next_instruction_to_antigravity. If OPEN, next_operation uses the research_contract
@@ -112,8 +127,8 @@ RESEARCH_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
   -> ChatGPT/Muse -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_response.ready
   -> AGY;
   send, await matching completed response, validate, apply next operation, repeat.
-  Finished/commit/subtask closeout never means GOAL_COMPLETE. Completion requires
-  independently reviewed master criteria on the single demo: fixed-load transfer
+  Finished/commit/subtask closeout never means GOAL_COMPLETE. For the Method C demo,
+  completion requires independently reviewed master criteria: fixed-load transfer
   continuity/no healing under preserved thresholds; forward crack growth after
   transfer; multiple load increments with multiple remesh/transfer cycles; and
   authentic mesh/damage/path, response and measured cost evidence. Four historical
