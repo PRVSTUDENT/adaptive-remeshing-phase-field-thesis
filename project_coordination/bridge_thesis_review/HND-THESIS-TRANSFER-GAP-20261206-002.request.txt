@@ -1,0 +1,62 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-THESIS-TRANSFER-GAP-20261206-002",
+  "task_id": "THESIS-TRANSFER-ENERGY-GAP-AUDIT-20261206",
+  "title": "Follow-up verification of GAP-TG-01 closure in docs/overleaf-thesis/method-c.tex",
+  "research_contract": {
+    "goal_id": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+    "method": "THESIS_REVIEW",
+    "operation": "thesis_chapter_correction",
+    "numerical_uncertainty": "Follow-up verification covers the GAP-TG-01 manuscript fix at docs/overleaf-thesis/method-c.tex line 100 against edc4bafafe0267fb8b3000aad45c3f36ea2f0c73; production 1425914/1425915/1425070/1425158 Step-1 ODBs and uel_energy_balance.csv, full-field Step-1 u equivalence, unilateral nodal d>=d_old enforcement, Case 3 sixfold force-gap ablation, and user declarations remain open.",
+    "expected_numerical_result": "Confirm that docs/overleaf-thesis/method-c.tex line 100 accurately reports Delta E_frac in [-2.06%, +0.96%] including alternate Cycle 1 and Delta E_tot in [-0.42%, +0.39%], closing GAP-TG-01 from HND-THESIS-TRANSFER-GAP-20261206-001.",
+    "indicator_type": "NOT_APPLICABLE",
+    "indicator_role": "DOCUMENT_REVIEW",
+    "causal_evidence_status": "MISSING"
+  },
+  "commit_sha": "edc4bafafe0267fb8b3000aad45c3f36ea2f0c73",
+  "review_artifacts": [
+    {
+      "repository_path": "docs/overleaf-thesis/method-c.tex",
+      "sha256": "151AD2BF3AAFBD90052B151F57A597F42BA24EDFA660A83C834FDCF812EBB6B5",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/edc4bafafe0267fb8b3000aad45c3f36ea2f0c73/docs/overleaf-thesis/method-c.tex"
+    }
+  ],
+  "supplemental_evidence": [
+    {
+      "repository_path": "project_coordination/bridge_thesis_review/HND-THESIS-TRANSFER-GAP-20261206-001.validated-response.json",
+      "sha256": "FC804062A87E13F54BEF071D88DFD1CF981C0F21D54A0EF1C83E426FEEEB705A",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/edc4bafafe0267fb8b3000aad45c3f36ea2f0c73/project_coordination/bridge_thesis_review/HND-THESIS-TRANSFER-GAP-20261206-001.validated-response.json"
+    },
+    {
+      "repository_path": "project_coordination/sessions/2026-12-06_gemini-antigravity_thesis_transfer_energy_gap_audit.md",
+      "sha256": "3DFB4F1580537BAC9886FD5BD9B4CCAB3F5C9A3407524C8E4C2F8E145437AF04",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/edc4bafafe0267fb8b3000aad45c3f36ea2f0c73/project_coordination/sessions/2026-12-06_gemini-antigravity_thesis_transfer_energy_gap_audit.md"
+    },
+    {
+      "repository_path": "results/validation/method_c_transfer_irreversibility_energy_audit.json",
+      "sha256": "4A7E226D96BF635111FFC1B7100C130F9EC07244479F61963211C551B598951B",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/edc4bafafe0267fb8b3000aad45c3f36ea2f0c73/results/validation/method_c_transfer_irreversibility_energy_audit.json"
+    }
+  ],
+  "uncommitted_compiled_pdf": {
+    "path": "docs/overleaf-thesis/main.pdf",
+    "sha256": "6C54778FB13164BAAFA4C6F2505124ED7DEFAB3CBEB196127345EBDD4F97CE67",
+    "pages": 60,
+    "bytes": 11391429,
+    "availability": "LOCAL_ONLY_NOT_ATTACHED; do not claim visual inspection of PDF unless independently accessible"
+  },
+  "request": "Follow-up review for HND-THESIS-TRANSFER-GAP-20261206-001 note GAP-TG-01 at pushed commit edc4bafafe0267fb8b3000aad45c3f36ea2f0c73. Please verify: (1) docs/overleaf-thesis/method-c.tex line 100 (SHA256 151AD2BF3AAFBD90052B151F57A597F42BA24EDFA660A83C834FDCF812EBB6B5) now reads '[-2.06\\%, +0.96\\%]\\text{ incl.\\ alternate Cycle~1, with }\\Delta E_{\\mathrm{tot}} \\in [-0.42\\%, +0.39\\%]', accurately matching results/validation/method_c_transfer_irreversibility_energy_audit.json; (2) no new wording regressions or unsupported claims were introduced on line 100 or adjacent lines; and (3) GAP-TG-01 can be closed while keeping master_goal_status OPEN pending user declarations, Dec 17 supervisor discussion, and missing production Step-1 ODBs/energy CSVs. Return exactly one json-fenced JSON response. Put mandatory top-level next_operation immediately after goal_id and before review_summary, with eight fields nested under next_operation.research_contract as shown in response_next_operation_example, master_goal_status OPEN, and nonempty next_instruction_to_antigravity.",
+  "response_next_operation_example": {
+    "research_contract": {
+      "goal_id": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+      "method": "THESIS_REVIEW",
+      "operation": "thesis_chapter_correction",
+      "numerical_uncertainty": "Specify any remaining evidence gap.",
+      "expected_numerical_result": "Specify any remaining bounded review or thesis readiness action.",
+      "indicator_type": "NOT_APPLICABLE",
+      "indicator_role": "DOCUMENT_REVIEW",
+      "causal_evidence_status": "MISSING"
+    }
+  }
+}

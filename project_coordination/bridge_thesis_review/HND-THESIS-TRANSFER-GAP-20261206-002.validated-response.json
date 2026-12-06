@@ -1,0 +1,143 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-THESIS-TRANSFER-GAP-20261206-002",
+
+  "task_id": "THESIS-TRANSFER-ENERGY-GAP-AUDIT-20261206",
+
+  "goal_id": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+
+      "method": "THESIS_REVIEW",
+
+      "operation": "wait",
+
+      "numerical_uncertainty": "Remaining open items: user declarations unfilled, Dec 17 supervisor discussion pending, production Step-1 ODBs and uel_energy_balance.csv for 1425914, 1425915, 1425070 and 1425158 missing, full-field Step-1 displacement equivalence unverified, Case 3 sixfold force-gap ablation outstanding.",
+
+      "expected_numerical_result": "User supplies declaration information and signature; Dec 17 meeting feedback is received; any resulting corrections are committed and resubmitted for a separate final confirmation review before submission.",
+
+      "indicator_type": "NOT_APPLICABLE",
+
+      "indicator_role": "DOCUMENT_REVIEW",
+
+      "causal_evidence_status": "MISSING"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Follow-up verification of the GAP-TG-01 closure at commit edc4bafafe0267fb8b3000aad45c3f36ea2f0c73. Muse verified the method-c.tex SHA and diffed it against the prior commit ee41e7c4: exactly one line changed (line 100), and it now reads '([-2.06%, +0.96%] incl. alternate Cycle 1, with Delta E_tot in [-0.42%, +0.39%])'. Both ranges match the committed audit JSON, which Muse verified in the prior review: Delta E_frac across the first four transitions is -2.0622% (alternate Cycle 1), -0.2147%, +0.9625%, +0.9251%, giving [-2.06%, +0.96%]; Delta E_tot is -0.3845%, -0.4189%, +0.3944%, -0.1552%, giving [-0.42%, +0.39%]. No wording regressions or unsupported claims were introduced on line 100 or the adjacent lines; every other claim on line 100 was verified against the audit JSON in the prior review and is unchanged. GAP-TG-01 is CLOSED. Master goal stays OPEN pending user declarations, the Dec 17 supervisor discussion, and the missing production Step-1 ODBs and energy CSVs; no stop-goal-completed is issued.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit edc4bafafe0267fb8b3000aad45c3f36ea2f0c73 exists and the method-c.tex SHA matches",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed the SHA of method-c.tex from a commit-pinned raw download: 151AD2BF3AAFBD90052B151F57A597F42BA24EDFA660A83C834FDCF812EBB6B5, matching the handoff exactly."
+
+    },
+
+    {
+
+      "claim": "Line 100 now reads the corrected ranges",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse read line 100 at this commit. The energy-jump clause now reads: 'Step-1 energy jumps within [-0.39%, +0.96%] ([-2.06%, +0.96%] incl. alternate Cycle 1, with Delta E_tot in [-0.42%, +0.39%]) across the first four transitions'. This matches the wording the follow-up request specified. The prior text read '([-2.06%, +0.39%] incl. alternate Cycle 1)'; the mixed-quantity upper bound is corrected and the Delta E_tot range is now stated separately."
+
+    },
+
+    {
+
+      "claim": "The corrected ranges match the committed audit JSON",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse verified results/validation/method_c_transfer_irreversibility_energy_audit.json (SHA 4A7E226D..., unchanged from the prior review) in the prior review: first four transitions Delta E_frac -0.2147% (JOB1->JOB2), -2.0622% (JOB1->CYCLE1_ALT), +0.9625% (JOB2->JOB3), +0.9251% (JOB3->JOB4) — range [-2.06%, +0.96%]; Delta E_tot -0.3845%, -0.4189%, +0.3944%, -0.1552% — range [-0.42%, +0.39%]. The corrected line 100 reports both ranges exactly."
+
+    },
+
+    {
+
+      "claim": "No new wording regressions or unsupported claims on line 100 or adjacent lines",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse diffed method-c.tex between ee41e7c4 and edc4bafafe0267fb8b3000aad45c3f36ea2f0c73: exactly one line changed (line 100), and only within the energy-range parenthetical. Adjacent lines 96-104 (the irreversibility item, the ill-conditioned-gates item, the section header) are byte-identical to the prior review, and their claims were verified there. Every other claim on line 100 (exact hist seeding MAE 0.0 MPa across 90,659-253,527 GPs; Delta int hist [-0.36%, +1.95%]; Delta int d-bar [+0.11%, +0.14%]; the -6.75% Cycle 4->5 fracture-energy drop with 0.015925 -> 0.014849 kN.mm, Delta E_tot -1.68%, Delta |RF2| -0.95%; strictly monotone within-cycle Step-2 E_frac) was verified against the audit JSON in the prior review and is unchanged."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-TG-01",
+
+      "severity": "RESOLVED",
+
+      "description": "The method-c.tex line 100 energy range parenthetical is corrected: Delta E_frac in [-2.06%, +0.96%] including the alternate Cycle 1, with Delta E_tot in [-0.42%, +0.39%] stated separately. Both ranges verified against the committed audit JSON. No further action."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-02",
+
+      "severity": "NOTE",
+
+      "description": "Zero uncontained Gauss points remains REPORTED_ONLY from the session report's task-140 run log (carried from the prior review); the audit JSON records 0 uncontained centroids on all five transitions and exact 0.0 MPa GP history matching. No contradiction exists."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-03",
+
+      "severity": "NOTE",
+
+      "description": "Production transfer and energy closure remains open: Step-1-Hold ODB snapshots and uel_energy_balance.csv are not archived for production runs 1425914, 1425915, 1425070, and 1425158, so full-field Step-1 reconstructed displacement equivalence and 60-cycle energy closure are unverified. The thesis states this honestly. Closing it requires archiving those artifacts (future work, no new HPC jobs in this scope)."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-04",
+
+      "severity": "NOTE",
+
+      "description": "The declarations (declarations.tex) remain unfilled placeholders requiring the user's verified information and signature, and PDF presentation polish remains deferred per user directive. These are the remaining administrative blockers before submission; the Dec 17 meeting draft does not require them."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TG-05",
+
+      "severity": "NOTE",
+
+      "description": "The Case 3 sixfold peak-force gap (4.3318 kN vs ~0.7 kN) remains unresolved and is correctly presented as such; a controlled ablation to quantify the verified model differences is still outstanding (no HPC jobs in this scope). The thesis does not claim the gap is explained."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "WAIT for the user's declaration information and the Dec 17 supervisor meeting. GAP-TG-01 is closed and no further correction is required on method-c.tex. Do not make further thesis edits unless the user or the meeting requires them. When the user supplies verified information for the statutory declaration and AI-usage disclosure, fill declarations.tex and recompile clean; after the Dec 17 meeting, apply only the corrections the supervisors request, commit and push to agy/thesis-chapter-4, and send a handoff to Muse with the commit SHA and the exact lines changed for a separate final confirmation review. Do not consider the goal complete until Muse confirms the final revision with 'stop goal completed'. The collaboration remains OPEN."
+
+}
