@@ -199,6 +199,37 @@ Action Required: User must connect university eduVPN on workstation and complete
         try { $bridgeMutexHeld = $bridgeMutex.WaitOne(0) }
         catch [Threading.AbandonedMutexException] { $bridgeMutexHeld = $true }
         if (-not $bridgeMutexHeld) { throw 'Bridge is locked by another running transaction (OS owner lock).' }
+        if ($Resume) {
+            # Resume the same published transaction only; never republish, paste, or
+            # silently substitute the current rules for its original packet.
+            if (Test-Path -LiteralPath $lockFile) { throw 'BRIDGE_RESUME_LOCK_RECONCILIATION_REQUIRED' }
+            if (-not (Test-Path -LiteralPath $requestReady -PathType Leaf) -or
+                (Test-Path -LiteralPath $requestTmp) -or (Test-Path -LiteralPath $responseTmp)) { throw 'BRIDGE_RESUME_TRANSACTION_INCOMPLETE' }
+            $saved=[IO.File]::ReadAllText($requestReady,[Text.Encoding]::UTF8)
+            if ($saved -cne $assembledPrompt) { throw 'BRIDGE_RESUME_ORIGINAL_PACKET_MISMATCH' }
+            $matches=@(Get-ChildItem -LiteralPath $archiveDir -Filter "request_*_$HandoffId.txt" -File | Where-Object {
+                [IO.File]::ReadAllText($_.FullName,[Text.Encoding]::UTF8) -ceq $saved
+            })
+            if ($matches.Count -ne 1) { throw 'BRIDGE_RESUME_ARCHIVE_MISMATCH' }
+            $bridgePublishedAt=[DateTimeOffset]::new((Get-Item -LiteralPath $requestReady).LastWriteTimeUtc)
+            $lockContent=[ordered]@{bridge_handoff_id=$HandoffId;locked_at=(Get-Date).ToString('o');pid=$PID;process_started_utc=(Get-Process -Id $PID).StartTime.ToUniversalTime().ToString('o')} | ConvertTo-Json -Compress
+            [IO.File]::WriteAllText($lockFile,$lockContent,[Text.UTF8Encoding]::new($false))
+            $ownsLockFile=$true
+            $elapsed=0
+            while (-not (Test-Path -LiteralPath $responseReady) -and $elapsed -lt ($TimeoutMinutes * 60)) {
+                Start-Sleep -Seconds 2
+                $elapsed+=2
+            }
+            if (-not (Test-Path -LiteralPath $responseReady)) { throw "Bridge resume timeout (${TimeoutMinutes}m); original request preserved." }
+            $responseRaw=[IO.File]::ReadAllText($responseReady,[Text.Encoding]::UTF8)
+            $archResponse=Join-Path $archiveDir (('response_resume_{0}_{1}_{2}.json' -f (Get-Date -Format 'yyyyMMdd_HHmmss'),$HandoffId,[guid]::NewGuid().ToString('N')))
+            [IO.File]::WriteAllText($archResponse,$responseRaw,[Text.UTF8Encoding]::new($false))
+            $replyText=Read-BridgeValidatedReply -Raw $responseRaw -Packet $bridgePacket -PublishedAt $bridgePublishedAt
+            if ([IO.File]::ReadAllText($requestReady,[Text.Encoding]::UTF8) -cne $saved -or [IO.File]::ReadAllText($responseReady,[Text.Encoding]::UTF8) -cne $responseRaw) { throw 'BRIDGE_RESUME_TRANSACTION_CHANGED' }
+            Remove-Item -LiteralPath $responseReady,$requestReady -Force
+            Write-Host "[Bridge] Resumed and validated original handoff $HandoffId."
+            return $replyText
+        }
         if (Test-Path -LiteralPath $lockFile) {
             $existingLock = Get-Content -LiteralPath $lockFile -Raw -ErrorAction Stop
             try { $owner = $existingLock | ConvertFrom-Json -ErrorAction Stop }
@@ -213,13 +244,10 @@ Action Required: User must connect university eduVPN on workstation and complete
                 }
                 if ($sameOwner) { throw "Bridge is locked by live owner PID $($owner.pid); age does not override ownership." }
             }
-            $staleTag = 'orphan_' + [guid]::NewGuid().ToString('N')
-            foreach ($staleFile in @($lockFile, $requestReady, $requestTmp, $responseReady, $responseTmp)) {
-                if (Test-Path -LiteralPath $staleFile) {
-                    Move-Item -LiteralPath $staleFile -Destination (Join-Path $archiveDir ($staleTag + '_' + [IO.Path]::GetFileName($staleFile))) -ErrorAction Stop
-                }
+            if (@($requestReady,$requestTmp,$responseReady,$responseTmp | Where-Object { Test-Path -LiteralPath $_ }).Count -gt 0) {
+                throw 'BRIDGE_PENDING_RECONCILIATION_REQUIRED: stale lock and pending evidence preserved.'
             }
-            Write-Warning "Recovered orphaned bridge transaction from dead/reused PID $($owner.pid); evidence archived."
+            throw 'BRIDGE_STALE_LOCK_RECONCILIATION_REQUIRED: lock preserved for owner review.'
         }
         foreach ($pendingFile in @($requestReady,$requestTmp,$responseReady,$responseTmp)) {
             if (Test-Path -LiteralPath $pendingFile) { throw "BRIDGE_PENDING_RECONCILIATION_REQUIRED: $pendingFile" }

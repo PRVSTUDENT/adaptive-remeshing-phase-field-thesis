@@ -56,4 +56,21 @@ $i.decision='APPROVE'; MustFail { Read-BridgeValidatedReply (Response $i) $packe
 $wrapper=[IO.File]::ReadAllText((Join-Path $repo '.agents/scripts/Invoke-ChatGPTBridge.ps1'))
 if ($wrapper.IndexOf('# BEGIN PAD_SINGLE_RUNTIME_GUARD') -ge $wrapper.IndexOf('# --- 5. Atomic Plain-Text Request Creation ---')) { throw 'PAD guard must run before publication' }
 Write-Output 'PASS PAD singleton is checked before publication'
+$dir=Join-Path $env:TEMP ('bridge-thesis-resume-test-'+[guid]::NewGuid().ToString('N'))
+[void][IO.Directory]::CreateDirectory((Join-Path $dir 'archive'))
+$ready=Join-Path $dir 'bridge_request.ready'
+$original=Request
+$assembled=(New-BridgeCanonicalPrompt -PromptText $original -HandoffId $id -TaskId $task).text
+[IO.File]::WriteAllText($ready,$assembled,[Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $dir "archive/request_fixture_$id.txt"),$assembled,[Text.UTF8Encoding]::new($false))
+MustFail { Invoke-ChatGPTBridge -PromptText $original -HandoffId $id -TaskId $task -BridgeDir $dir -Resume -TimeoutMinutes 0 } 'Bridge resume timeout'
+if (-not (Test-Path $ready)) { throw 'Resume timeout must preserve original request' }
+$badInner=Inner; $badInner.correlation_id='HND-OTHER'
+[IO.File]::WriteAllText((Join-Path $dir 'bridge_response.ready'),(Response $badInner),[Text.UTF8Encoding]::new($false))
+MustFail { Invoke-ChatGPTBridge -PromptText $original -HandoffId $id -TaskId $task -BridgeDir $dir -Resume -TimeoutMinutes 0 } 'BRIDGE_RESPONSE_INNER_IDENTITY_MISMATCH'
+if (-not ((Test-Path $ready) -and (Test-Path (Join-Path $dir 'bridge_response.ready')))) { throw 'Rejected reply must be preserved' }
+[IO.File]::WriteAllText((Join-Path $dir 'bridge_response.ready'),(Response (Inner)),[Text.UTF8Encoding]::new($false))
+$validated=Invoke-ChatGPTBridge -PromptText $original -HandoffId $id -TaskId $task -BridgeDir $dir -Resume -TimeoutMinutes 0
+if (($validated|ConvertFrom-Json).correlation_id -cne $id -or (Test-Path $ready)) { throw 'Valid resume failed' }
+Write-Output 'PASS original transaction resumes without republication; invalid evidence remains preserved'
 Write-Output 'ALL THESIS BRIDGE TESTS PASS'
