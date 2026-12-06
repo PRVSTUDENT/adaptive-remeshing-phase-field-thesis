@@ -1,0 +1,876 @@
+{
+  "inventory_id": "METHOD-C-PROD-PHASE1B-INVENTORY-CONTINUITY-20261206",
+  "goal_context": {
+    "overarching_thesis_goal": "THESIS_TRANSFER_ENERGY_GAP_CLOSURE_V1",
+    "prior_review_handoff": "HND-THESIS-TRANSFER-GAP-20261206-003 (WAIT; not approval for new proposal)",
+    "active_research_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "primary_baseline_convention": "Highly refined standard FEM/phase-field baseline (not external paper equal-model validation)"
+  },
+  "verification_constraints": {
+    "remote_inspection": "Read-only bounded commands via .agents/scripts/Invoke-GuardedSsh.ps1; no tree scans, no bulky downloads, no HPC submissions, no raw SSH",
+    "missing_rule": "Overwritten CSVs and purged production ODBs preserved strictly as MISSING",
+    "source_identity_rule": "Distinct job IDs preserved (e.g., 1425933 != 1425914, 1426087 != 1425915, 1425937 != 1425158)",
+    "numerical_uncertainties": [
+      "Abaqus ODB SDV1/SDV17/SDV18 fields are stored in 32-bit float precision (~1e-7 relative) and are summed at IP=1 per UEL convention (where UEL stores total element E_frac in SDV17 and E_el in SDV18 across phase/disp layers).",
+      "Abaqus restart *INITIAL CONDITIONS, TYPE=SOLUTION entries are serialized in %0.7e ASCII precision in orchestrator decks.",
+      "Per-cycle uel_energy_balance.csv is overwritten in the shared run working directory by f42_mixed_uel.for, preserving only the final executed cycle."
+    ]
+  },
+  "remote_production_runs": {
+    "case1_1425914": {
+      "job_id": "1425914.mmaster02",
+      "remote_dir": "/scratch/pr21vyci/runs/method_c_final_stage_band/case1",
+      "status": "COMPLETED",
+      "orchestrator_sha256": "5EE59E772B1B0FC7F28752A422AA8209467F24E9CF0866C36C00D1E0C1557D7B",
+      "transfer_operator": "transfer_state_fields (nearest node / nearest GP)",
+      "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "uel_props_l0_Gc": [
+        0.0075,
+        0.0027
+      ],
+      "gc_constant_across_cycles": true,
+      "odbs_availability": "MISSING (purged post-run; remaining_bulky_binaries: [])",
+      "state_json_availability": "PRESENT (lightweight summaries only, 4.5-72.8 KB; full d_nodal/h_gp omitted)",
+      "damage_field_json_availability": "PRESENT (Step-2 terminal d_nodal only; no Step-1-Hold or h_gp)",
+      "inp_with_initial_conditions": [
+        {
+          "file": "PK_METHOD_C_CASE1_COARSE_JOB1.inp",
+          "bytes": 366250,
+          "mtime": "2026-12-05T10:28:39+01:00",
+          "sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6"
+        },
+        {
+          "file": "PK_METHOD_C_CASE1_CYCLE1.inp",
+          "bytes": 2288587,
+          "mtime": "2026-12-05T10:42:46+01:00",
+          "sha256": "2B68AC5BEC3A239F63ABBFDDB765013959E973116683E942CD4039517BBD0912"
+        },
+        {
+          "file": "PK_METHOD_C_CASE1_CYCLE2.inp",
+          "bytes": 2288587,
+          "mtime": "2026-12-05T10:43:56+01:00",
+          "sha256": "ADAFDF064A745592E8788F1775408FB02B702395745ECFB310FF0F6C51048284"
+        },
+        {
+          "file": "PK_METHOD_C_CASE1_CYCLE3.inp",
+          "bytes": 2754403,
+          "mtime": "2026-12-05T10:45:44+01:00",
+          "sha256": "DEC7CB34E295A08A0AD47D3938A841AE42B7C5E95DEBDC28860AFE44E5C8FC97"
+        },
+        {
+          "file": "PK_METHOD_C_CASE1_CYCLE4.inp",
+          "bytes": 4119204,
+          "mtime": "2026-12-05T10:55:09+01:00",
+          "sha256": "AC4DC68160EF2F5FD30D06EADC07251DC10A5C3F4FE6AFB7BC2016DDF031FFF6"
+        },
+        {
+          "file": "PK_METHOD_C_CASE1_CYCLE4_pre_final_stage.inp",
+          "bytes": 3620697,
+          "mtime": "2026-12-05T10:50:40+01:00",
+          "sha256": "9213696AA6DA823B71BC91160393BA036F89D3A93490668324436BC55AD9B631"
+        }
+      ],
+      "uel_energy_balance_csv": {
+        "availability": "PRESENT_FINAL_CYCLE_ONLY (Cycle 4 only; Cycles 0-3 overwritten = MISSING)",
+        "bytes": 3667,
+        "lines": 38,
+        "mtime": "2026-12-05T10:57:30+01:00",
+        "sha256": "420940C5400F42A7B8FF5C5B51FAE3D03431DED2EB280ECDA0FF8EF0D9F0BC1F",
+        "step1_inc1": {
+          "E_el_kNmm": 0.00179905,
+          "E_frac_kNmm": 0.0018676169,
+          "E_tot_kNmm": 0.0036666669
+        },
+        "step2_inc36_end": {
+          "E_el_kNmm": 2.668814e-06,
+          "E_frac_kNmm": 0.0027768505,
+          "E_tot_kNmm": 0.0027795193
+        }
+      },
+      "measured_cost": {
+        "accepted_cycles_solver_wall_s": 1126.0,
+        "accepted_cycles_solver_cpu_s": 882.0,
+        "including_rollback_wall_s": 1367.0,
+        "including_rollback_cpu_s": 1109.0
+      },
+      "matched_local_odb_regen": "1425933.mmaster02 (runs/damage_odb_regen/case1_adaptive)"
+    },
+    "case2_1425915": {
+      "job_id": "1425915.mmaster02",
+      "remote_dir": "/scratch/pr21vyci/runs/method_c_final_stage_band/case2",
+      "status": "COMPLETED",
+      "orchestrator_sha256": "22141D5684F93BF01422463AC452755F4CE0F3D902D83664773676393873CF8F",
+      "transfer_operator": "transfer_state_fields (nearest node / nearest GP)",
+      "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "uel_props_l0_Gc": [
+        0.0075,
+        0.0027
+      ],
+      "gc_constant_across_cycles": true,
+      "odbs_availability": "MISSING (purged post-run; remaining_bulky_binaries: [])",
+      "state_json_availability": "PRESENT (lightweight summaries only, 4.0-12.0 KB; full d_nodal/h_gp omitted)",
+      "damage_field_json_availability": "PRESENT (Step-2 terminal d_nodal only; no Step-1-Hold or h_gp)",
+      "inp_with_initial_conditions": [
+        {
+          "file": "PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+          "bytes": 372113,
+          "mtime": "2026-12-05T10:28:39+01:00",
+          "sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD"
+        },
+        {
+          "file": "PK_METHOD_C_CASE2_CYCLE1.inp",
+          "bytes": 4219872,
+          "mtime": "2026-12-05T10:33:25+01:00",
+          "sha256": "984234D40C997E4A1143BDAECE97487E552FF3B8EB7D335BEBDBC11BD4F86D2F"
+        },
+        {
+          "file": "PK_METHOD_C_CASE2_CYCLE2.inp",
+          "bytes": 4219872,
+          "mtime": "2026-12-05T10:35:34+01:00",
+          "sha256": "014C7143CFBFBC77527308038F56D9CDE1CAE1C3A68729F19F65CDE8DE053F85"
+        },
+        {
+          "file": "PK_METHOD_C_CASE2_CYCLE3.inp",
+          "bytes": 4219872,
+          "mtime": "2026-12-05T10:37:50+01:00",
+          "sha256": "0B40165ACF9EB7FB4AF476EFF339D621A43E8E95E01F0EF1319E426FD11C584E"
+        },
+        {
+          "file": "PK_METHOD_C_CASE2_CYCLE4.inp",
+          "bytes": 5113162,
+          "mtime": "2026-12-05T10:46:30+01:00",
+          "sha256": "C894EED30C38A647DF019524D8D3533FE24EADB97F7E8BAFD7C102C8A19D9540"
+        },
+        {
+          "file": "PK_METHOD_C_CASE2_CYCLE4_pre_final_stage.inp",
+          "bytes": 4219872,
+          "mtime": "2026-12-05T10:39:54+01:00",
+          "sha256": "A93E37C1C93112206F19049BE9FBCF46A5BCB000CD7CDD9CC444458DFB0BD63D"
+        }
+      ],
+      "uel_energy_balance_csv": {
+        "availability": "PRESENT_FINAL_CYCLE_ONLY (Cycle 4 only; Cycles 0-3 overwritten = MISSING)",
+        "bytes": 6480,
+        "lines": 67,
+        "mtime": "2026-12-05T10:51:35+01:00",
+        "sha256": "CDE8A55C6102DFEB0EFF4487FD2052804066771C634C0BC51C69F028585C9563",
+        "step1_inc1": {
+          "E_el_kNmm": 0.0021135579,
+          "E_frac_kNmm": 0.00075097958,
+          "E_tot_kNmm": 0.0028645375
+        },
+        "step2_inc65_end": {
+          "E_el_kNmm": 4.3223757e-06,
+          "E_frac_kNmm": 0.0019845687,
+          "E_tot_kNmm": 0.0019888911
+        }
+      },
+      "measured_cost": {
+        "accepted_cycles_solver_wall_s": 615.0,
+        "accepted_cycles_solver_cpu_s": 582.0,
+        "including_rollback_wall_s": 972.0,
+        "including_rollback_cpu_s": 899.0
+      },
+      "matched_local_odb_regen": "1426087.mmaster02 (runs/damage_odb_regen/case2_adaptive)"
+    },
+    "case3_1425070": {
+      "job_id": "1425070.mmaster02",
+      "remote_dir": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c",
+      "status": "COMPLETED (60 cycles)",
+      "orchestrator_sha256": "8B995373ACFE7796A369D3C6C35477E11D609ABD4A3B46BC744EF531E5186341",
+      "transfer_operator": "c3_orch.transfer_gp_history (affected by 1-GP tri range(1,4) defect)",
+      "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "uel_props_l0_Gc": [
+        0.285,
+        0.00228
+      ],
+      "gc_constant_across_cycles": true,
+      "odbs_availability": "PRESENT_REMOTE_ONLY (61 ODBs, ~17.97 GB in /scratchtemp; NOT downloaded per constraints)",
+      "state_json_availability": "PRESENT_REMOTE_ONLY (61 *_state.json with Step-2 terminal d_nodal, h_gp, u_nodal; local summary case3_odb_comparison_data.json.gz holds 18 cycles Step-2 SDV1 only)",
+      "uel_energy_balance_csv": {
+        "availability": "PRESENT_FINAL_CYCLE_ONLY (Cycle 60 only; Cycles 0-59 overwritten = MISSING)",
+        "bytes": 466,
+        "lines": 5,
+        "mtime": "2026-11-29T08:11:29+01:00",
+        "sha256": "E00C2CB620576FACC2D5F7FDC6B992DEC7A893C2B6E1FF8030EE637C9E2F43A7",
+        "step1_inc1": {
+          "E_el_kNmm": 0.00027673317,
+          "E_frac_kNmm": 0.28873409,
+          "E_tot_kNmm": 0.28901083
+        },
+        "step2_inc3_end": {
+          "E_el_kNmm": 0.00023048222,
+          "E_frac_kNmm": 0.2887653,
+          "E_tot_kNmm": 0.28899578
+        }
+      },
+      "measured_cost": {
+        "solver_wall_s": 72944.0,
+        "solver_cpu_s": 72229.0,
+        "pbs_wall_s": 79284.0,
+        "peak_memory_mb": 2048.0
+      }
+    },
+    "case5_1425158": {
+      "job_id": "1425158.mmaster02",
+      "remote_dir": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case5_method_c",
+      "status": "COMPLETED (4 cycles)",
+      "orchestrator_sha256": "C55FC4F62B7C0B23FA8ECCF0A814B9D45FD24AB9A9EC937493C011AB4A8A7C24",
+      "transfer_operator": "transfer_state_fields (nearest node / nearest GP)",
+      "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "uel_props_l0_Gc": [
+        0.008,
+        0.0027
+      ],
+      "gc_constant_across_cycles": true,
+      "odbs_availability": "MISSING (purged post-run)",
+      "state_json_availability": "PRESENT (lightweight summaries only, 4.2-7.6 KB)",
+      "inp_with_initial_conditions": [
+        {
+          "file": "PK_METHOD_C_CASE5_COARSE_JOB1.inp",
+          "bytes": 328835,
+          "mtime": "2026-11-28T10:22:06+01:00",
+          "sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D"
+        },
+        {
+          "file": "PK_METHOD_C_CASE5_CYCLE1.inp",
+          "bytes": 6762034,
+          "mtime": "2026-11-30T12:43:44+01:00",
+          "sha256": "C892DC8FB763F6CF97BADF927D59B75AF7AD49F7F0AFDB257B64A1B852E2D55E"
+        },
+        {
+          "file": "PK_METHOD_C_CASE5_CYCLE2.inp",
+          "bytes": 6762034,
+          "mtime": "2026-11-30T12:46:29+01:00",
+          "sha256": "19655F1746F958EE6E045CE591F396AAFEFE95D76A8E3FC01DAF86E33C23359D"
+        },
+        {
+          "file": "PK_METHOD_C_CASE5_CYCLE3.inp",
+          "bytes": 6762034,
+          "mtime": "2026-11-30T12:49:18+01:00",
+          "sha256": "3445D153A6472722C72F83323D7322D04C9C5BD2D68227F42E579B97C23BE1B8"
+        },
+        {
+          "file": "PK_METHOD_C_CASE5_CYCLE4.inp",
+          "bytes": 6762034,
+          "mtime": "2026-11-30T12:54:12+01:00",
+          "sha256": "D1EABDCE91FA0E139277620D71C32798F51D661E06740B7752CD694B228D7D14"
+        }
+      ],
+      "uel_energy_balance_csv": {
+        "availability": "PRESENT_FINAL_CYCLE_ONLY (Cycle 4 only; Cycles 0-3 overwritten = MISSING)",
+        "bytes": 4249,
+        "lines": 44,
+        "mtime": "2026-11-30T12:57:53+01:00",
+        "sha256": "1B2CDD26BA95F060D374276C3F0F276F83804A0731E5BE017F09C86C43E5B768",
+        "step1_inc1": {
+          "E_el_kNmm": 0.00084453657,
+          "E_frac_kNmm": 0.0010738536,
+          "E_tot_kNmm": 0.0019183902
+        },
+        "step2_inc42_end": {
+          "E_el_kNmm": 0.00050139927,
+          "E_frac_kNmm": 0.001287186,
+          "E_tot_kNmm": 0.0017885852
+        }
+      },
+      "measured_cost": {
+        "solver_wall_s": 791.3,
+        "solver_cpu_s": 741.0,
+        "peak_memory_mb": 2048.0
+      },
+      "matched_local_odb_regen": "1425937.mmaster02 (runs/damage_odb_regen/case5_adaptive)"
+    }
+  },
+  "local_phase1b_inventory_and_continuity": {
+    "repo_mirror_dir": "models/pandey_kumar_mode1/290_method_c_case3/phase1b_wake_preserving_validation (24 files C48_PHYS..C52, bitwise identical to D:\\mc3_local\\validation_phase1b)",
+    "local_validation_dir": "D:\\mc3_local\\validation_phase1b (contains C48_PHYS/state + C49..C53 ODB/INP/DAT/STA + C53-only uel_energy_balance.csv)",
+    "local_donor_dir": "D:\\mc3_local\\full_run (contains C48 donor ODB/INP/DAT/state)",
+    "transfer_operator": "c3_orch.transfer_gp_history (confirmed to <= 5.0e-6 MPa quad / <= 4.92e-7 MPa tri against actual C49..C53 .inp *INITIAL CONDITIONS; diverges from isoparametric_gp_transfer.py up to 67.03 MPa on tris and 62.19 MPa on quads)",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "uel_props_l0_Gc": [
+      0.285,
+      0.00228
+    ],
+    "gc_constant_across_cycles": true,
+    "uel_energy_balance_csv": {
+      "availability": "PRESENT_CYCLE53_ONLY (Cycles 49-52 overwritten = MISSING)",
+      "sha256": "E0D82DE5063B430B579468BA4C1FE34C5136364D86777B2D081916D3423092AD",
+      "bytes": 373,
+      "rows": [
+        {
+          "Step": "1",
+          "Increment": "1",
+          "TotalTime": "0.10000000E+01",
+          "StepTime": "0.10000000E+01",
+          "E_elastic_kNmm": "0.20455864E+00",
+          "E_fracture_kNmm": "0.40526110E+00",
+          "E_total_kNmm": "0.60981974E+00"
+        },
+        {
+          "Step": "2",
+          "Increment": "1",
+          "TotalTime": "0.10020000E+01",
+          "StepTime": "0.20000000E-02",
+          "E_elastic_kNmm": "0.18878779E+00",
+          "E_fracture_kNmm": "0.41182289E+00",
+          "E_total_kNmm": "0.60061068E+00"
+        },
+        {
+          "Step": "2",
+          "Increment": "2",
+          "TotalTime": "0.10040000E+01",
+          "StepTime": "0.40000000E-02",
+          "E_elastic_kNmm": "0.16141427E+00",
+          "E_fracture_kNmm": "0.42175049E+00",
+          "E_total_kNmm": "0.58316476E+00"
+        }
+      ]
+    },
+    "ic_vs_operators_audit": [
+      {
+        "transition": "C48 -> C49",
+        "n_quad_gps": 89432,
+        "n_tri_gps": 492,
+        "quad_ic_vs_orch_max": 4.931737819902082e-06,
+        "quad_ic_vs_orch_gt_1e5": 0,
+        "quad_ic_vs_iso_max": 40.77234111547851,
+        "quad_ic_vs_iso_gt_1e4": 168,
+        "tri_ic_vs_orch_max": 4.3118286185972465e-07,
+        "tri_ic_vs_orch_gt_1e5": 0,
+        "tri_ic_vs_iso_max": 10.61062475354004,
+        "tri_ic_vs_iso_gt_1e4": 26,
+        "uel_props": {
+          "l0": 0.285,
+          "gc": 0.00228,
+          "E": 210.0,
+          "nu": 0.3,
+          "k": 1e-07
+        }
+      },
+      {
+        "transition": "C49 -> C50",
+        "n_quad_gps": 96984,
+        "n_tri_gps": 505,
+        "quad_ic_vs_orch_max": 4.9999999873762135e-06,
+        "quad_ic_vs_orch_gt_1e5": 0,
+        "quad_ic_vs_iso_max": 62.19483458691406,
+        "quad_ic_vs_iso_gt_1e4": 294,
+        "tri_ic_vs_orch_max": 4.556274397771176e-07,
+        "tri_ic_vs_orch_gt_1e5": 0,
+        "tri_ic_vs_iso_max": 67.03340686328124,
+        "tri_ic_vs_iso_gt_1e4": 34,
+        "uel_props": {
+          "l0": 0.285,
+          "gc": 0.00228,
+          "E": 210.0,
+          "nu": 0.3,
+          "k": 1e-07
+        }
+      },
+      {
+        "transition": "C50 -> C51",
+        "n_quad_gps": 101264,
+        "n_tri_gps": 499,
+        "quad_ic_vs_orch_max": 4.999971025654304e-06,
+        "quad_ic_vs_orch_gt_1e5": 0,
+        "quad_ic_vs_iso_max": 55.200002051757814,
+        "quad_ic_vs_iso_gt_1e4": 136,
+        "tri_ic_vs_orch_max": 4.4059244785898954e-07,
+        "tri_ic_vs_orch_gt_1e5": 0,
+        "tri_ic_vs_iso_max": 62.67786129736328,
+        "tri_ic_vs_iso_gt_1e4": 91,
+        "uel_props": {
+          "l0": 0.285,
+          "gc": 0.00228,
+          "E": 210.0,
+          "nu": 0.3,
+          "k": 1e-07
+        }
+      },
+      {
+        "transition": "C51 -> C52",
+        "n_quad_gps": 103304,
+        "n_tri_gps": 605,
+        "quad_ic_vs_orch_max": 4.999971025654304e-06,
+        "quad_ic_vs_orch_gt_1e5": 0,
+        "quad_ic_vs_iso_max": 29.502870793212892,
+        "quad_ic_vs_iso_gt_1e4": 256,
+        "tri_ic_vs_orch_max": 4.91455082851644e-07,
+        "tri_ic_vs_orch_gt_1e5": 0,
+        "tri_ic_vs_iso_max": 51.80252112792969,
+        "tri_ic_vs_iso_gt_1e4": 46,
+        "uel_props": {
+          "l0": 0.285,
+          "gc": 0.00228,
+          "E": 210.0,
+          "nu": 0.3,
+          "k": 1e-07
+        }
+      },
+      {
+        "transition": "C52 -> C53",
+        "n_quad_gps": 86856,
+        "n_tri_gps": 476,
+        "quad_ic_vs_orch_max": 4.9999999873762135e-06,
+        "quad_ic_vs_orch_gt_1e5": 0,
+        "quad_ic_vs_iso_max": 54.84110471484375,
+        "quad_ic_vs_iso_gt_1e4": 147,
+        "tri_ic_vs_orch_max": 4.843902559059643e-07,
+        "tri_ic_vs_orch_gt_1e5": 0,
+        "tri_ic_vs_iso_max": 19.669125259985915,
+        "tri_ic_vs_iso_gt_1e4": 32,
+        "uel_props": {
+          "l0": 0.285,
+          "gc": 0.00228,
+          "E": 210.0,
+          "nu": 0.3,
+          "k": 1e-07
+        }
+      }
+    ],
+    "odb_step1_step2_transitions": [
+      {
+        "transition": "C48_full_run -> C49_phase1b",
+        "donor_elems": 17101,
+        "receiver_elems": 22850,
+        "u2_donor": 0.2894,
+        "u2_receiver_step1": 0.2894,
+        "rf2_donor": 2.3118236,
+        "rf2_receiver_step1": 2.2976434,
+        "rf2_delta_pct": -0.6133772490253908,
+        "efrac_donor": 0.26196385205531136,
+        "efrac_receiver_step1": 0.26368199523697794,
+        "efrac_delta_pct": 0.6558703302712945,
+        "eel_donor": 0.3345206990575214,
+        "eel_receiver_step1": 0.33246900240604477,
+        "eel_delta_pct": -0.6133242747779412,
+        "etot_donor": 0.5964845511128327,
+        "etot_receiver_step1": 0.5961509976430227,
+        "etot_delta_pct": -0.055919884125702146,
+        "max_sdv1_donor": 1.0052084922790527,
+        "max_sdv1_receiver_step1": 1.00435209274292,
+        "within_step2_efrac_delta": 0.057401543446661873
+      },
+      {
+        "transition": "C49_phase1b -> C50_phase1b",
+        "donor_elems": 22850,
+        "receiver_elems": 24751,
+        "u2_donor": 0.29998805,
+        "u2_receiver_step1": 0.3,
+        "rf2_donor": 1.619497,
+        "rf2_receiver_step1": 1.5797362,
+        "rf2_delta_pct": -2.455132673910482,
+        "efrac_donor": 0.3210835386836398,
+        "efrac_receiver_step1": 0.32707682500008556,
+        "efrac_delta_pct": 1.8665816195425908,
+        "eel_donor": 0.24290877840455233,
+        "eel_receiver_step1": 0.23696042299285963,
+        "eel_delta_pct": -2.4488021597086993,
+        "etot_donor": 0.5639923170881922,
+        "etot_receiver_step1": 0.5640372479929452,
+        "etot_delta_pct": 0.007966580996167618,
+        "max_sdv1_donor": 1.0043549537658691,
+        "max_sdv1_receiver_step1": 1.0055420398712158,
+        "within_step2_efrac_delta": 0.0289916394127554
+      },
+      {
+        "transition": "C50_phase1b -> C51_phase1b",
+        "donor_elems": 24751,
+        "receiver_elems": 25815,
+        "u2_donor": 0.31011458,
+        "u2_receiver_step1": 0.3101,
+        "rf2_donor": 1.2539727,
+        "rf2_receiver_step1": 1.2329422,
+        "rf2_delta_pct": -1.6771098764749783,
+        "efrac_donor": 0.35606846441284096,
+        "efrac_receiver_step1": 0.3595057552968263,
+        "efrac_delta_pct": 0.9653454960279844,
+        "eel_donor": 0.1944351578264079,
+        "eel_receiver_step1": 0.19116769438527237,
+        "eel_delta_pct": -1.680490029510373,
+        "etot_donor": 0.5505036222392489,
+        "etot_receiver_step1": 0.5506734496820986,
+        "etot_delta_pct": 0.030849468739001528,
+        "max_sdv1_donor": 1.005537748336792,
+        "max_sdv1_receiver_step1": 1.0057356357574463,
+        "within_step2_efrac_delta": 0.01822827054749504
+      },
+      {
+        "transition": "C51_phase1b -> C52_phase1b",
+        "donor_elems": 25815,
+        "receiver_elems": 26431,
+        "u2_donor": 0.32166309,
+        "u2_receiver_step1": 0.3217,
+        "rf2_donor": 1.0402789,
+        "rf2_receiver_step1": 1.0123367,
+        "rf2_delta_pct": -2.6860296791562157,
+        "efrac_donor": 0.37773402584432136,
+        "efrac_receiver_step1": 0.3809731897964844,
+        "efrac_delta_pct": 0.857525065400924,
+        "eel_donor": 0.16730760476392378,
+        "eel_receiver_step1": 0.16283435032806015,
+        "eel_delta_pct": -2.6736707169859573,
+        "etot_donor": 0.5450416306082452,
+        "etot_receiver_step1": 0.5438075401245446,
+        "etot_delta_pct": -0.22642132534415835,
+        "max_sdv1_donor": 1.0057356357574463,
+        "max_sdv1_receiver_step1": 1.0039105415344238,
+        "within_step2_efrac_delta": 0.010863415582347713
+      },
+      {
+        "transition": "C52_phase1b -> C53_phase1b",
+        "donor_elems": 26431,
+        "receiver_elems": 22190,
+        "u2_donor": 0.34458093,
+        "u2_receiver_step1": 0.3446,
+        "rf2_donor": 0.73662948,
+        "rf2_receiver_step1": 1.1872237,
+        "rf2_delta_pct": 61.16972402462092,
+        "efrac_donor": 0.39183660537883214,
+        "efrac_receiver_step1": 0.4052610980600785,
+        "efrac_delta_pct": 3.426043533698796,
+        "eel_donor": 0.12691423411505848,
+        "eel_receiver_step1": 0.20455863683769254,
+        "eel_delta_pct": 61.17864025578317,
+        "etot_donor": 0.5187508394938907,
+        "etot_receiver_step1": 0.609819734897771,
+        "etot_delta_pct": 17.555421306446448,
+        "max_sdv1_donor": 1.003910779953003,
+        "max_sdv1_receiver_step1": 1.0042502880096436,
+        "within_step2_efrac_delta": 0.016489393835246002
+      }
+    ],
+    "c52_to_c53_anomaly_diagnosis": "CYCLE53 (present only in D:\\mc3_local\\validation_phase1b, excluded from repo phase1b_wake_preserving_validation C49..C52 report) coarsened refined corridor boundary from x=64.5 mm back to x=56.0 mm (26,431 -> 22,190 elements), causing +61.17% RF2 jump and +61.18% E_el jump."
+  },
+  "local_damage_odb_regen_continuity": {
+    "identity_and_equivalence_note": "Jobs 1425933 (Case 1), 1426087 (Case 2), and 1425937 (Case 5) are distinct HPC Abaqus 2023 regeneration runs matching 1425914/1425915/1425158 in frozen UEL (CE8D5EDC...), bitwise-identical *_PHYS.inp meshes, and FULL_RUN_SUMMARY reaction/damage/element metrics (plus bitwise-identical Case 5 uel_energy_balance.csv 1B2CDD26...). Direct Case 1/2 .inp SHA256s differ where regen requested ODB *OUTPUT FIELD FREQUENCY=1 vs 5.",
+    "case1_1425933_transitions": [
+      {
+        "transition": "PK_METHOD_C_CASE1_COARSE_JOB1 -> PK_METHOD_C_CASE1_CYCLE1",
+        "donor_step_frame": "Step-2 inc 500 (t=1)",
+        "receiver_step_frame": "Step-1-Hold inc 1 (t=1)",
+        "donor_elems": 2906,
+        "receiver_elems": 5417,
+        "nonmatching_coverage": true,
+        "e_frac_donor_kNmm": 6.110615410733318e-05,
+        "e_frac_receiver_step1_kNmm": 6.122351718464207e-05,
+        "e_frac_delta_pct": 0.19206425117630027,
+        "e_el_donor_kNmm": 0.0022209831993064057,
+        "e_el_receiver_step1_kNmm": 0.0022015749480236418,
+        "e_el_delta_pct": -0.8738585365627709,
+        "e_tot_donor_kNmm": 0.002282089353413739,
+        "e_tot_receiver_step1_kNmm": 0.0022627984652082837,
+        "e_tot_delta_pct": -0.8453169538080699,
+        "max_sdv1_donor": 0.15165658295154572,
+        "max_sdv1_receiver_step1": 0.23218877613544464,
+        "within_step2_e_frac_delta_kNmm": 0.00017344178882812604,
+        "receiver_step2_end_e_frac_kNmm": 0.0002346653060127681,
+        "receiver_step2_end_e_el_kNmm": 0.0028109485282207533
+      },
+      {
+        "transition": "PK_METHOD_C_CASE1_CYCLE1 -> PK_METHOD_C_CASE1_CYCLE2",
+        "donor_step_frame": "Step-2-Advance inc 29 (t=1.10052)",
+        "receiver_step_frame": "Step-1-Hold inc 1 (t=1)",
+        "donor_elems": 5417,
+        "receiver_elems": 5417,
+        "nonmatching_coverage": false,
+        "e_frac_donor_kNmm": 0.0002346653060127681,
+        "e_frac_receiver_step1_kNmm": 0.0002448896022058118,
+        "e_frac_delta_pct": 4.3569696632050805,
+        "e_el_donor_kNmm": 0.0028109485282207533,
+        "e_el_receiver_step1_kNmm": 0.00279700332256285,
+        "e_el_delta_pct": -0.4961032021006227,
+        "e_tot_donor_kNmm": 0.0030456138342335216,
+        "e_tot_receiver_step1_kNmm": 0.003041892924768662,
+        "e_tot_delta_pct": -0.12217272666139604,
+        "max_sdv1_donor": 0.9927541613578796,
+        "max_sdv1_receiver_step1": 0.9939047694206238,
+        "within_step2_e_frac_delta_kNmm": 0.000565630994716811,
+        "receiver_step2_end_e_frac_kNmm": 0.0008105205969226228,
+        "receiver_step2_end_e_el_kNmm": 0.002768486598313978
+      },
+      {
+        "transition": "PK_METHOD_C_CASE1_CYCLE2 -> PK_METHOD_C_CASE1_CYCLE3",
+        "donor_step_frame": "Step-2-Advance inc 38 (t=1.45208)",
+        "receiver_step_frame": "Step-1-Hold inc 1 (t=1)",
+        "donor_elems": 5417,
+        "receiver_elems": 6513,
+        "nonmatching_coverage": true,
+        "e_frac_donor_kNmm": 0.0008105205969226228,
+        "e_frac_receiver_step1_kNmm": 0.0008300105437090763,
+        "e_frac_delta_pct": 2.4046207906933854,
+        "e_el_donor_kNmm": 0.002768486598313978,
+        "e_el_receiver_step1_kNmm": 0.0027545017332049324,
+        "e_el_delta_pct": -0.5051447645642324,
+        "e_tot_donor_kNmm": 0.0035790071952366007,
+        "e_tot_receiver_step1_kNmm": 0.003584512276914009,
+        "e_tot_delta_pct": 0.15381588739846694,
+        "max_sdv1_donor": 1.0003849267959595,
+        "max_sdv1_receiver_step1": 1.0030840635299683,
+        "within_step2_e_frac_delta_kNmm": 0.0010288597294061822,
+        "receiver_step2_end_e_frac_kNmm": 0.0018588702731152584,
+        "receiver_step2_end_e_el_kNmm": 0.001880250541072178
+      },
+      {
+        "transition": "PK_METHOD_C_CASE1_CYCLE3 -> PK_METHOD_C_CASE1_CYCLE4",
+        "donor_step_frame": "Step-2-Advance inc 115 (t=1.33679)",
+        "receiver_step_frame": "Step-1-Hold inc 1 (t=1)",
+        "donor_elems": 6513,
+        "receiver_elems": 9721,
+        "nonmatching_coverage": true,
+        "e_frac_donor_kNmm": 0.0018588702731152584,
+        "e_frac_receiver_step1_kNmm": 0.0018676169227538758,
+        "e_frac_delta_pct": 0.47053577461105084,
+        "e_el_donor_kNmm": 0.001880250541072178,
+        "e_el_receiver_step1_kNmm": 0.0017990500042289034,
+        "e_el_delta_pct": -4.3186019665746995,
+        "e_tot_donor_kNmm": 0.0037391208141874365,
+        "e_tot_receiver_step1_kNmm": 0.0036666669269827794,
+        "e_tot_delta_pct": -1.9377252248641854,
+        "max_sdv1_donor": 1.001525640487671,
+        "max_sdv1_receiver_step1": 1.005092978477478,
+        "within_step2_e_frac_delta_kNmm": 0.0009092335433199079,
+        "receiver_step2_end_e_frac_kNmm": 0.0027768504660737837,
+        "receiver_step2_end_e_el_kNmm": 2.6688140797543156e-06
+      }
+    ],
+    "case2_1426087_transitions": [
+      {
+        "transition": "PK_METHOD_C_CASE2_COARSE_JOB1 -> PK_METHOD_C_CASE2_CYCLE1",
+        "donor_step_frame": "Step-1 inc 50 (t=1)",
+        "receiver_step_frame": "Step-1-Hold inc 1 (t=1)",
+        "donor_elems": 2906,
+        "receiver_elems": 9959,
+        "nonmatching_coverage": true,
+        "e_frac_donor_kNmm": 3.690855692648347e-05,
+        "e_frac_receiver_step1_kNmm": 3.90313607844234e-05,
+        "e_frac_delta_pct": 5.751522234175253,
+        "e_el_donor_kNmm": 0.0013560144958142991,
+        "e_el_receiver_step1_kNmm": 0.001341185993003085,
+        "e_el_delta_pct": -1.093535714919433,
+        "e_tot_donor_kNmm": 0.0013929230527407826,
+        "e_tot_receiver_step1_kNmm": 0.0013802173537875084,
+        "e_tot_delta_pct": -0.9121608640386722,
+        "max_sdv1_donor": 0.16911815106868744,
+        "max_sdv1_receiver_step1": 0.30496543645858765,
+        "within_step2_e_frac_delta_kNmm": 7.053526289585145e-05,
+        "receiver_step2_end_e_frac_kNmm": 0.00010956662368027485,
+        "receiver_step2_end_e_el_kNmm": 0.0018719739775100378
+      },
+      {
+        "transition": "PK_METHOD_C_CASE2_CYCLE1 -> PK_METHOD_C_CASE2_CYCLE2",
+        "donor_step_frame": "Step-2-Advance inc 28 (t=1.05052)",
+        "receiver_step_frame": "Step-1-Hold inc 1 (t=1)",
+        "donor_elems": 9959,
+        "receiver_elems": 9959,
+        "nonmatching_coverage": false,
+        "e_frac_donor_kNmm": 0.00010956662368027485,
+        "e_frac_receiver_step1_kNmm": 0.00011385160064862554,
+        "e_frac_delta_pct": 3.910841481119865,
+        "e_el_donor_kNmm": 0.0018719739775100378,
+        "e_el_receiver_step1_kNmm": 0.0018673448536172122,
+        "e_el_delta_pct": -0.2472856967265605,
+        "e_tot_donor_kNmm": 0.0019815406011903128,
+        "e_tot_receiver_step1_kNmm": 0.001981196454265838,
+        "e_tot_delta_pct": -0.0173676443605667,
+        "max_sdv1_donor": 0.7292493581771851,
+        "max_sdv1_receiver_step1": 0.7639375329017639,
+        "within_step2_e_frac_delta_kNmm": 0.00036757717222966424,
+        "receiver_step2_end_e_frac_kNmm": 0.0004814287728782898,
+        "receiver_step2_end_e_el_kNmm": 0.0020022043070534365
+      },
+      {
+        "transition": "PK_METHOD_C_CASE2_CYCLE2 -> PK_METHOD_C_CASE2_CYCLE3",
+        "donor_step_frame": "Step-2-Advance inc 32 (t=1.25052)",
+        "receiver_step_frame": "Step-1-Hold inc 1 (t=1)",
+        "donor_elems": 9959,
+        "receiver_elems": 9959,
+        "nonmatching_coverage": false,
+        "e_frac_donor_kNmm": 0.0004814287728782898,
+        "e_frac_receiver_step1_kNmm": 0.0004984782845642393,
+        "e_frac_delta_pct": 3.541440114602323,
+        "e_el_donor_kNmm": 0.0020022043070534365,
+        "e_el_receiver_step1_kNmm": 0.0019784799059489383,
+        "e_el_delta_pct": -1.1849140979729749,
+        "e_tot_donor_kNmm": 0.0024836330799317264,
+        "e_tot_receiver_step1_kNmm": 0.0024769581905131777,
+        "e_tot_delta_pct": -0.268755053734918,
+        "max_sdv1_donor": 0.9994353652000427,
+        "max_sdv1_receiver_step1": 0.9995146989822388,
+        "within_step2_e_frac_delta_kNmm": 0.000246424784622526,
+        "receiver_step2_end_e_frac_kNmm": 0.0007449030691867653,
+        "receiver_step2_end_e_el_kNmm": 0.0021207135337753414
+      },
+      {
+        "transition": "PK_METHOD_C_CASE2_CYCLE3 -> PK_METHOD_C_CASE2_CYCLE4",
+        "donor_step_frame": "Step-2-Advance inc 25 (t=0.610867)",
+        "receiver_step_frame": "Step-1-Hold inc 1 (t=1)",
+        "donor_elems": 9959,
+        "receiver_elems": 11990,
+        "nonmatching_coverage": true,
+        "e_frac_donor_kNmm": 0.0007449030691867653,
+        "e_frac_receiver_step1_kNmm": 0.0007509795806635466,
+        "e_frac_delta_pct": 0.8157452597712143,
+        "e_el_donor_kNmm": 0.0021207135337753414,
+        "e_el_receiver_step1_kNmm": 0.002113557947860052,
+        "e_el_delta_pct": -0.3374140732035058,
+        "e_tot_donor_kNmm": 0.0028656166029621065,
+        "e_tot_receiver_step1_kNmm": 0.0028645375285235985,
+        "e_tot_delta_pct": -0.03765592498984862,
+        "max_sdv1_donor": 1.0002714395523071,
+        "max_sdv1_receiver_step1": 1.0002717971801758,
+        "within_step2_e_frac_delta_kNmm": 0.0012335891292488818,
+        "receiver_step2_end_e_frac_kNmm": 0.0019845687099124282,
+        "receiver_step2_end_e_el_kNmm": 4.322375643645302e-06
+      }
+    ],
+    "case5_1425937_transitions": [
+      {
+        "transition": "C0_1425937 -> C1_1425937",
+        "donor_elems": 2566,
+        "receiver_elems": 15708,
+        "efrac_donor": 6.078193984019632e-05,
+        "efrac_receiver_step1": 3.828084666934956e-05,
+        "efrac_delta_pct": -37.019373238177465,
+        "eel_donor": 0.0016791846917723063,
+        "eel_receiver_step1": 0.0017097685370694449,
+        "eel_delta_pct": 1.821350888141948,
+        "etot_donor": 0.0017399666316125027,
+        "etot_receiver_step1": 0.0017480493837387944,
+        "etot_delta_pct": 0.4645348927640718,
+        "max_sdv1_donor": 0.1443665474653244,
+        "max_sdv1_receiver_step1": 0.11657815426588058,
+        "within_step2_efrac_delta": 9.082074233414178e-05
+      },
+      {
+        "transition": "C1_1425937 -> C2_1425937",
+        "donor_elems": 15708,
+        "receiver_elems": 15708,
+        "efrac_donor": 0.00012910158900349133,
+        "efrac_receiver_step1": 0.0001297810037160542,
+        "efrac_delta_pct": 0.5262636330095717,
+        "eel_donor": 0.0019352267040639443,
+        "eel_receiver_step1": 0.001934446516706781,
+        "eel_delta_pct": -0.04031503676158259,
+        "etot_donor": 0.0020643282930674356,
+        "etot_receiver_step1": 0.002064227520422835,
+        "etot_delta_pct": -0.004881619117409981,
+        "max_sdv1_donor": 0.3038998246192932,
+        "max_sdv1_receiver_step1": 0.3072640597820282,
+        "within_step2_efrac_delta": 5.929757167290675e-05
+      },
+      {
+        "transition": "C2_1425937 -> C3_1425937",
+        "donor_elems": 15708,
+        "receiver_elems": 15708,
+        "efrac_donor": 0.00018907857538896095,
+        "efrac_receiver_step1": 0.000192035959409146,
+        "efrac_delta_pct": 1.564103185197638,
+        "eel_donor": 0.0022461799413797945,
+        "eel_receiver_step1": 0.0022428832644971336,
+        "eel_delta_pct": -0.14676815610043192,
+        "etot_donor": 0.0024352585167687554,
+        "etot_receiver_step1": 0.0024349192239062796,
+        "etot_delta_pct": -0.013932519284483422,
+        "max_sdv1_donor": 0.48660582304000854,
+        "max_sdv1_receiver_step1": 0.5032476186752319,
+        "within_step2_efrac_delta": 0.0008809505982661503
+      },
+      {
+        "transition": "C3_1425937 -> C4_1425937",
+        "donor_elems": 15708,
+        "receiver_elems": 15708,
+        "efrac_donor": 0.0010729865576752963,
+        "efrac_receiver_step1": 0.0010738536173188797,
+        "efrac_delta_pct": 0.08080806207506501,
+        "eel_donor": 0.0008455073337683614,
+        "eel_receiver_step1": 0.0008445365739726889,
+        "eel_delta_pct": -0.1148138823759025,
+        "etot_donor": 0.0019184938914436577,
+        "etot_receiver_step1": 0.0019183901912915686,
+        "etot_delta_pct": -0.00540528966766974,
+        "max_sdv1_donor": 1.0006933212280273,
+        "max_sdv1_receiver_step1": 1.000694990158081,
+        "within_step2_efrac_delta": 0.00021333235403595344
+      }
+    ]
+  },
+  "repo_source_hashes": {
+    "c3_orch_290": {
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+      "sha256": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D",
+      "size_bytes": 95282
+    },
+    "c3_orch_290_rerun": {
+      "path": "models/pandey_kumar_mode1/290_method_c_case3_rerun/case3_single_job_orchestrator.py",
+      "sha256": "0C9D07C1149820710C0798EDB07B55A9E5B3D109C6270FE0BDF0CFF32EEA4516",
+      "size_bytes": 96566
+    },
+    "c3_orch_scripts_remeshing": {
+      "path": "scripts/remeshing/case3_single_job_orchestrator.py",
+      "sha256": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D",
+      "size_bytes": 95282
+    },
+    "c3_orch_cost_case3": {
+      "path": "models/computational_cost_analysis/case3/method_c/case3_single_job_orchestrator.py",
+      "sha256": "8B995373ACFE7796A369D3C6C35477E11D609ABD4A3B46BC744EF531E5186341",
+      "size_bytes": 97076
+    },
+    "c1_orch_291": {
+      "path": "models/pandey_kumar_mode1/291_method_c_case1/case1_single_job_orchestrator.py",
+      "sha256": "5EE59E772B1B0FC7F28752A422AA8209467F24E9CF0866C36C00D1E0C1557D7B",
+      "size_bytes": 65403
+    },
+    "c2_orch_292": {
+      "path": "models/pandey_kumar_mode1/292_method_c_case2/case2_single_job_orchestrator.py",
+      "sha256": "22141D5684F93BF01422463AC452755F4CE0F3D902D83664773676393873CF8F",
+      "size_bytes": 65597
+    },
+    "c2_orch_cost_case2": {
+      "path": "models/computational_cost_analysis/case2/method_c/case2_single_job_orchestrator.py",
+      "sha256": "A060C9DE169DB0C179050769CE6A75F5DE63B62B29CB688B92715E7B0C8EC06D",
+      "size_bytes": 58174
+    },
+    "c5_orch_cost_case5": {
+      "path": "models/computational_cost_analysis/case5/method_c/case5_single_job_orchestrator.py",
+      "sha256": "C55FC4F62B7C0B23FA8ECCF0A814B9D45FD24AB9A9EC937493C011AB4A8A7C24",
+      "size_bytes": 58587
+    },
+    "isoparametric_gp_transfer": {
+      "path": "scripts/state_transfer/isoparametric_gp_transfer.py",
+      "sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+      "size_bytes": 27747
+    },
+    "build_package171_r12": {
+      "path": "scripts/state_transfer/build_package171_r12.py",
+      "sha256": "30A6550EC48F4B1945920B851C23D4207ACA5122703E16FD5D8E44187D943CEE",
+      "size_bytes": 16003
+    },
+    "package171_r12_manifest": {
+      "path": "models/pandey_kumar_mode1/171_c6_package171_r12_c3_0_adaptive_reequilibration/PACKAGE_MANIFEST.json",
+      "sha256": "44D7E87C9CB7E8EECA7898612AB639FB10185896B556B8F009D38D620E9494C3",
+      "size_bytes": 4485
+    },
+    "benchmark_binned_gp_transfer": {
+      "path": "scripts/hpc/benchmark_binned_gp_transfer.py",
+      "sha256": "AA9F1C5598741C7F4D5DE17721CFD34A1E97F7D8F4A8AB7D2C7BFD80DB2BAF6F",
+      "size_bytes": 11120
+    },
+    "frozen_uel_290": {
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "size_bytes": 29722
+    },
+    "audit_v2_script": {
+      "path": "scripts/validation/audit_method_c_transfer_irreversibility_energy.py",
+      "sha256": "1053CAC116E1BD36ED86DD416A95A374C44283ABDE46DB80B31235622EA950A6",
+      "size_bytes": 82663
+    },
+    "audit_v2_json": {
+      "path": "results/validation/method_c_transfer_irreversibility_energy_audit_v2.json",
+      "sha256": "D14D3C9AF7966DF0AD184A8A090ABFAFA006287FA311C526542183F99B064084",
+      "size_bytes": 157125
+    }
+  }
+}
