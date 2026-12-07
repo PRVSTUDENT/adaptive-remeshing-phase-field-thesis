@@ -1,0 +1,184 @@
+{
+  "purpose": "Stage A evidence gap closure for Phase 1 (H1-A/H1-B) and Phase 3A (C48->C49 Legacy vs R2)",
+  "separate_causal_donor_cutoffs": {
+    "phase1_c0_donor": {
+      "job_name": "PK_METHOD_C_CASE3_COARSE_JOB1",
+      "step_name": "Step-2",
+      "increment": 12,
+      "step_time": 1.0,
+      "actual_terminal_u2_mm": 0.05611011013388634,
+      "terminal_rf2_kN": 4.241979122161865,
+      "state_json_sha256": "9FEC7FA8F97F6043E175F7754EAADB3F879D6FC8A2DD03FA52BFC74AEC524862",
+      "uses_future_frames": false
+    },
+    "phase3a_c48_donor": {
+      "job_name": "PK_METHOD_C_CASE3_CYCLE48",
+      "step_name": "Step-2",
+      "increment": 202,
+      "step_time": 1.0,
+      "actual_terminal_u2_mm": 0.2894,
+      "terminal_rf2_kN": 2.311824,
+      "state_json_sha256": "D8F51CA38287E4E8FE97B3BC8FEFA758834F3CA862BF78C56DB826224BEB9ABD",
+      "uses_future_frames": false
+    }
+  },
+  "h1b_forward_classification_correction": "FAIL_INCOMPLETE_REQUESTED_ADVANCEMENT (Abaqus exit code 0, STATIC cutback floor at inc 12, terminal u2=0.056131 mm vs requested 0.0661101101 mm)",
+  "spatial_figure": {
+    "path": "results/figures/case3_defect_resolution/fig_case3_p1p3_spatial_damage_and_healing.png",
+    "sha256": "60AC7B3ABAD5AC920C48E748B1246412BA873BCA0D3D75146AFF79E3CEDE9EB3"
+  },
+  "runs": {
+    "h1a": {
+      "job_name": "PK_C3_PHASE1_H1A_LEGACY_HOLD",
+      "deck_path_local": "runs/local/case3_defect_resolution/phase1_hold/h1a/PK_C3_PHASE1_H1A_LEGACY_HOLD.inp",
+      "deck_sha256": "F7FDF8ABEA704FE35889AD5194017C4D6343B6FC93051DD8FE50DB0AAD582CC6",
+      "odb_path_local": "runs/local/case3_defect_resolution/phase1_hold/h1a/PK_C3_PHASE1_H1A_LEGACY_HOLD.odb",
+      "odb_sha256": "5348C694D5A3DE8E7C1402FDD99736A69575F3A420CD8D45F296B6EC7E2CBE2B",
+      "dat_sha256": "88D3244428D994F2670B2105B066DECE4C0AD7F0466E27C6C4B38CC8AE500B46",
+      "sta_sha256": "5936A286EB00A7482C43FAEAE7964A547DB84BAF06CB1234092485F9A2AB7EAD",
+      "msg_sha256": "44B612BEC64E392497820C59B4100DC3A3FD465C315884FC87663424F440DDA5",
+      "wrapper_dc_walltime_s": 37.867,
+      "internal_pre_exe_timing": {
+        "pre_exe_cpu_s": 0.7,
+        "pre_exe_wallclock_s": 1.0
+      },
+      "dc_timing_reconciliation": "Reported ~38-40s is outer Python/cmd wrapper duration including Abaqus licensing + ifx setvars + pre.exe; internal Abaqus pre.exe JOB TIME SUMMARY in *_DC.dat is 0.70s CPU / 1s wallclock.",
+      "sta_summary": {
+        "total_converged_increments": 203,
+        "terminal_converged": {
+          "step": 2,
+          "increment": 202,
+          "attempt": 1,
+          "step_time": 1.0,
+          "dt": 0.0035,
+          "is_riks": false
+        },
+        "cutback_floor_reached": false,
+        "incomplete_analysis": false
+      },
+      "published_files_sha256": {
+        "PK_C3_PHASE1_H1A_LEGACY_HOLD.sta": "5936A286EB00A7482C43FAEAE7964A547DB84BAF06CB1234092485F9A2AB7EAD",
+        "PK_C3_PHASE1_H1A_LEGACY_HOLD_DC.dat": "E76A334826A9EB34D71818B8C5714BE72D678B6D0C05013E7A103CA5BF5C043F",
+        "PK_C3_PHASE1_H1A_LEGACY_HOLD_chronological_rf_u2.csv": "837EC57320B361D78F37F28777D9EF482951C3038BB6BD6B56C608CA814BC654",
+        "PK_C3_PHASE1_H1A_LEGACY_HOLD_dat_extract.txt": "9C631DC7B6484B15D02935455BCC78E98042355A0BD047A62CEE9ADDF9C035F7",
+        "PK_C3_PHASE1_H1A_LEGACY_HOLD_msg_tail.txt": "96D3567D53B54FEC8BDAE0EA7409462EEC90B35ED29A2E8B5FA9A7562442F49A",
+        "PK_C3_PHASE1_H1A_LEGACY_HOLD_spatial_damage.csv": "7E0CDAA742C78BBD8D27AD512869BD4792C83C54CFB3611AA3124861D1E30175",
+        "PK_C3_PHASE1_H1A_LEGACY_HOLD_uel_energy_balance.csv": "E9149456A345745C3B6E2EA67C159EDDFB555C86F9F46C0591F280518E0E535D"
+      }
+    },
+    "h1b": {
+      "job_name": "PK_C3_PHASE1_H1B_CORRECTED_HOLD",
+      "deck_path_local": "runs/local/case3_defect_resolution/phase1_hold/h1b/PK_C3_PHASE1_H1B_CORRECTED_HOLD.inp",
+      "deck_sha256": "07E06A06D0BFA5DA75D29B6823F42EC98B0CC8656E9336C592FFFA93530657C8",
+      "odb_path_local": "runs/local/case3_defect_resolution/phase1_hold/h1b/PK_C3_PHASE1_H1B_CORRECTED_HOLD.odb",
+      "odb_sha256": "698DC6577AC72E55AC91BBDD2EC2CA9468437A2875D5A957D51B187FB2F5D952",
+      "dat_sha256": "5B4E48D285993779D7F4C72D0443EF5BA284B7B6ADEC84BCE0CA8775CAE36339",
+      "sta_sha256": "19EF262E109BD822D88A48CD6AB0698998590E879EE1E835593FBE1B24A0A45E",
+      "msg_sha256": "350B9D9A134E7F6A7C820C97FCB2C52123D6D7D558CC6C7B10F37835A7A42AC0",
+      "wrapper_dc_walltime_s": 37.49,
+      "internal_pre_exe_timing": {
+        "pre_exe_cpu_s": 0.9,
+        "pre_exe_wallclock_s": 1.0
+      },
+      "dc_timing_reconciliation": "Reported ~38-40s is outer Python/cmd wrapper duration including Abaqus licensing + ifx setvars + pre.exe; internal Abaqus pre.exe JOB TIME SUMMARY in *_DC.dat is 0.90s CPU / 1s wallclock.",
+      "sta_summary": {
+        "total_converged_increments": 12,
+        "terminal_converged": {
+          "step": 2,
+          "increment": 11,
+          "attempt": 3,
+          "step_time": 0.00214,
+          "dt": 6.993e-14,
+          "is_riks": false
+        },
+        "cutback_floor_reached": false,
+        "incomplete_analysis": true
+      },
+      "published_files_sha256": {
+        "PK_C3_PHASE1_H1B_CORRECTED_HOLD.sta": "19EF262E109BD822D88A48CD6AB0698998590E879EE1E835593FBE1B24A0A45E",
+        "PK_C3_PHASE1_H1B_CORRECTED_HOLD_DC.dat": "4F871915ED8923E2ECD2AE7D7C944DDA28CDF31639C44CB947DD98BD3884160E",
+        "PK_C3_PHASE1_H1B_CORRECTED_HOLD_chronological_rf_u2.csv": "2F0B652639F75B9CA448E32E774E273BA996D20A6CE93D9BDADE4ACF9B05CA65",
+        "PK_C3_PHASE1_H1B_CORRECTED_HOLD_dat_extract.txt": "A0ED6731E68EBC3BE6D9BEAB9A165312DE85771ABB5117CDA84F6767FFCF2642",
+        "PK_C3_PHASE1_H1B_CORRECTED_HOLD_msg_tail.txt": "F3FD2248797082BF22917E4169CA9F788C636CB6944803569579FCF7B74D729C",
+        "PK_C3_PHASE1_H1B_CORRECTED_HOLD_spatial_damage.csv": "34255C0127B0D5A68340A4226326564E5E5D9BDE8FC5B55683E2CE50668C0CE9",
+        "PK_C3_PHASE1_H1B_CORRECTED_HOLD_uel_energy_balance.csv": "8179CA45DDFD652166C7E99A88C28E0EA574F752CDBE44A2BCFEA67DF803702A"
+      }
+    },
+    "c49_legacy_gp": {
+      "job_name": "PK_C3_PHASE3_C49_LEGACY_GP",
+      "deck_path_local": "runs/local/case3_defect_resolution/phase3_c48_c49/c49_legacy_gp/PK_C3_PHASE3_C49_LEGACY_GP.inp",
+      "deck_sha256": "69D79E2D27D90474F6AE2E2C56EA53A959BB74ED18623C2772271342B7DCD09E",
+      "odb_path_local": "runs/local/case3_defect_resolution/phase3_c48_c49/c49_legacy_gp/PK_C3_PHASE3_C49_LEGACY_GP.odb",
+      "odb_sha256": "01E8D0D748A5BDFCA76178C6AC6F86EADDA0C8C2155302024B98616477BA9D9E",
+      "dat_sha256": "A4E80686A64BF7805A96E29104DC3E91606D17B7D890EDC9B59C21DBEE813F23",
+      "sta_sha256": "49D1B8152AB4FAE15B29CFCFA3056944B9D8288030852FAB814700FBBB76715A",
+      "msg_sha256": "5B12F8184CC0E92AE0D742267FBD889E383FA6D88674CD6545C26C5B4F06F057",
+      "wrapper_dc_walltime_s": 39.577,
+      "internal_pre_exe_timing": {
+        "pre_exe_cpu_s": 2.2,
+        "pre_exe_wallclock_s": 2.0
+      },
+      "dc_timing_reconciliation": "Reported ~38-40s is outer Python/cmd wrapper duration including Abaqus licensing + ifx setvars + pre.exe; internal Abaqus pre.exe JOB TIME SUMMARY in *_DC.dat is 2.20s CPU / 2s wallclock.",
+      "sta_summary": {
+        "total_converged_increments": 15,
+        "terminal_converged": {
+          "step": 2,
+          "increment": 14,
+          "attempt": 1,
+          "step_time": 1.06,
+          "dt": 0.1081,
+          "is_riks": true
+        },
+        "cutback_floor_reached": false,
+        "incomplete_analysis": false
+      },
+      "published_files_sha256": {
+        "PK_C3_PHASE3_C49_LEGACY_GP.sta": "49D1B8152AB4FAE15B29CFCFA3056944B9D8288030852FAB814700FBBB76715A",
+        "PK_C3_PHASE3_C49_LEGACY_GP_DC.dat": "0DF673FD96044B7761D900676B93BB0A573F7B77AE7F4C709CF5F5242C34C5E4",
+        "PK_C3_PHASE3_C49_LEGACY_GP_chronological_rf_u2.csv": "87D5EF9E0C8E620D4E684556806A97522E94CF68DC3927FF594A75D6A15ACA2D",
+        "PK_C3_PHASE3_C49_LEGACY_GP_dat_extract.txt": "40201A6F774759C027EF7F835074DF8AE382BD4C3A6772C7932CBE984806DFF0",
+        "PK_C3_PHASE3_C49_LEGACY_GP_msg_tail.txt": "8871277E69F5A5DDA0833DBBEC591EF5B07F4D75FE3442EAF9D06B5C42E60B0C",
+        "PK_C3_PHASE3_C49_LEGACY_GP_spatial_damage.csv": "7797834DFC53D22A0857FC6A95843CE52F4F64443087B3578D341E1CD156848F",
+        "PK_C3_PHASE3_C49_LEGACY_GP_uel_energy_balance.csv": "C8F5E6D2C6D5AFAA538A3FC84191A355B50EAA310BC7C4AC48C7E8B7D88B7A29"
+      }
+    },
+    "c49_patched_r2": {
+      "job_name": "PK_C3_PHASE3_C49_PATCHED_R2",
+      "deck_path_local": "runs/local/case3_defect_resolution/phase3_c48_c49/c49_patched_r2/PK_C3_PHASE3_C49_PATCHED_R2.inp",
+      "deck_sha256": "4C3B098A9BE3A63423040E2BCE50BCEE22CDBE38F53295623D026A04143822C5",
+      "odb_path_local": "runs/local/case3_defect_resolution/phase3_c48_c49/c49_patched_r2/PK_C3_PHASE3_C49_PATCHED_R2.odb",
+      "odb_sha256": "243060DE8FE0CB5A797B27F8B432C454EA9E87ED16A12B27DB7E0F1B65A008FB",
+      "dat_sha256": "3E6C18AE3BFB86E009D06BE00F23CB02C7E32B0D2B05EC0B29BF58F94B80CDDE",
+      "sta_sha256": "9FC14B9DCDA407D2B0F1DD0BC3089F3172A9ACC6FC40D8282F60B97BAB308833",
+      "msg_sha256": "8045B16C2AD9D814B4B66C2F342ECE5AE71D0B8E891C3FD7B12C4E935F289F99",
+      "wrapper_dc_walltime_s": 39.581,
+      "internal_pre_exe_timing": {
+        "pre_exe_cpu_s": 2.3,
+        "pre_exe_wallclock_s": 2.0
+      },
+      "dc_timing_reconciliation": "Reported ~38-40s is outer Python/cmd wrapper duration including Abaqus licensing + ifx setvars + pre.exe; internal Abaqus pre.exe JOB TIME SUMMARY in *_DC.dat is 2.30s CPU / 2s wallclock.",
+      "sta_summary": {
+        "total_converged_increments": 15,
+        "terminal_converged": {
+          "step": 2,
+          "increment": 14,
+          "attempt": 1,
+          "step_time": 1.06,
+          "dt": 0.1081,
+          "is_riks": true
+        },
+        "cutback_floor_reached": false,
+        "incomplete_analysis": false
+      },
+      "published_files_sha256": {
+        "PK_C3_PHASE3_C49_PATCHED_R2.sta": "9FC14B9DCDA407D2B0F1DD0BC3089F3172A9ACC6FC40D8282F60B97BAB308833",
+        "PK_C3_PHASE3_C49_PATCHED_R2_DC.dat": "57E29BE16E774ABC2760AFC3F5744A8ED65844791216EC0C727617A68157D68B",
+        "PK_C3_PHASE3_C49_PATCHED_R2_chronological_rf_u2.csv": "CD4748D441B1411260742F630BED5BCCAA56DCF1827517643886CBBB4A9CD2E0",
+        "PK_C3_PHASE3_C49_PATCHED_R2_dat_extract.txt": "BE76A36AEE553B7E541B69EECAF8380EFF999B2221F558F47C87E4BEF9D34A47",
+        "PK_C3_PHASE3_C49_PATCHED_R2_msg_tail.txt": "2861F1C3268B8A9B38D6FB222217E91A257B9212C530E38991C73CF1ED9BD33B",
+        "PK_C3_PHASE3_C49_PATCHED_R2_spatial_damage.csv": "F925BA4D78FC6C7CEEFB63663989EC293CDF1CD3378C873D09909E547934FDD9",
+        "PK_C3_PHASE3_C49_PATCHED_R2_uel_energy_balance.csv": "D2656EECE3A13E26935A87C01FF22CA86D74DF08215DC7C7EBEFBAC7914A7F54"
+      }
+    }
+  }
+}
