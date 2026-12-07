@@ -1,0 +1,303 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-C5-C6-AUDIT-20261207-001",
+
+  "task_id": "METHOD-C-C5-C6-CONSERVATION-REVIEW-20261207",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_c5_c6_fixed_load_package_preparation",
+
+      "numerical_uncertainty": "Offline package preparation only (0 HPC submissions, 0 executable package edits, frozen UEL CE8D5EDC unchanged). The coupled Abaqus Outer-1 mechanical relaxation u1 solve on C6 from stationary CP02 (F1640 REGISTERED_NOT_EXECUTED) remains unmeasured until a further review authorizes the bounded PBS job; the report Sec. 5 exploratory +5 nm forward-increment option is NOT accepted and no load advance is proposed ahead of fixed-load transfer verification.",
+
+      "expected_numerical_result": "Prepare offline the bounded fixed-load F1640 package (stationary CP02 donor 1419499 at u_y=0.0018653125442191958 mm onto the C6 P171-R12 receiver mesh, fail-closed isoparametric transfer, frozen UEL CE8D5EDC, no shared-engine edits) with pinned SHAs, the reconciled E_el/E_frac baseline, a deterministic Node-7685 tie-break rule, and a local dry-run, and submit the package definition with its Step-1-Hold comparison table for independent review before any HPC submission.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent review of the offline C5->C6 conservation, stationarity, and unit-semantics audit at commit 21972c1e146e6c2eeb3a7c8a1705a528765e3378. Muse verified all 4 artifact SHAs, all 32 source SHAs in the audit JSON from independently downloaded files, re-ran the audit script itself in a fresh commit-pinned layout (reproducing every numerical field exactly except the documented local-only parts), and ran the full 18-test suite (18/18 PASS). The CP03 non-stationarity finding is established: driver_package167 L257 copies the static CP02 .inc into every phase subproblem while L335 evaluates Python KKT on CP03 history, CP03 has 195 free nodes with exact free-solve max|dd|=5.270584e-4 at Node 6610 matching Abaqus same-mesh control 1420353 Outer 1 (5.270839e-4) to 2.55e-8, and CP03 under CP02 history reproduces the false Outer-2 convergence (0 free nodes). CP01 and CP02 are stationary (0 free nodes, max|dd|=0.0). The P171-R12 and offline CP02->C6 conservation figures are reproduced, and both release ~1,300-1,445 free nodes at (d0,H0) with max|dd| ~7.3-7.6e-3, so mesh refinement alone releases (d0,H0) equilibrium even from stationary CP02. The psi(u0)>H0 INDICATIVE_ONLY_NOT_A_CAUSE classification is justified for the t0 state (CP01 leg reproducible; P158 leg local-only). CP03 is retired as a donor. The next step is OFFLINE preparation of the bounded fixed-load F1640 package from CP02; the +5 nm forward-increment option is NOT accepted, no HPC submission is authorized by this review, and the previously authorized Stage C C48->C49 diagnostic is unaffected. Master goal stays OPEN.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 21972c1e146e6c2eeb3a7c8a1705a528765e3378 exists and all 4 artifact SHAs match",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 4 SHAs from commit-pinned raw downloads and all match the handoff exactly: audit script 091CD38F..., report 87C6554D..., audit JSON 03C19F2B..., tests F7454855.... The commit exists (2026-12-07T06:11:19Z, 'val(method_c): complete offline C5->C6 conservation, stationarity, and unit-semantics audit')."
+
+    },
+
+    {
+
+      "claim": "All 32 source SHAs in the audit JSON match independently downloaded files",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse downloaded all 32 required source files at the commit (frozen UELs CE8D5EDC in both 171-R12 and 167-R3, drivers 167 D5AA8D73 / 163_r2 C1B6E36D / 146_147 9EDE8336, C5/C6 meshes, CP01 DCFD3118 / CP02 acceptance C5F68CF5 / CP03 EAA122B9 JSONs, P167 CSVs/.inc 0C9D7DF0, P171 R11/R12 .inc files 897C12EC/22B331F3, P172/P173/P174 summaries and endpoints, F1631 6C127D52, F1636 2B246D51, P166 CSVs/.inc/.inp) and all 32 SHA-256 values match the audit JSON exactly."
+
+    },
+
+    {
+
+      "claim": "Audit re-run from the commit reproduces every numerical field exactly (except documented local-only parts)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran run_audit() in its own fresh layout (38.8 s): CP01 0 free / 0.0, CP02 0 free / 0.0, CP03 195 free / 5.270584e-4, P171-R12 1,445 free / 7.566787e-3, CP02->C6 1,300 free / 7.250367e-3, all identical to the committed JSON to <1e-12 relative. The only diffs are the documented local-only conditionals: the P158 block (UNTRACKED_LOCAL_ONLY_ABSENT in a clean layout), driver_166_r2 (None vs true), cp02_json hashes (absent), and CP02 RF2/E_tot at 6-digit acceptance-report precision (0.179443 / 0.000225501) instead of the untracked checkpoint's full precision (0.17944329015383154 / 0.000225500612)."
+
+    },
+
+    {
+
+      "claim": "18/18 pytest PASS reproduced (3 files, 5+8+5)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran tests/unit/test_c5_c6_transfer_conservation_and_stationarity.py (5/5, 0.66 s), test_method_c_transfer_irreversibility_energy_audit.py (8/8), and test_method_c_triangle_gp_stage_ab.py (5/5) in its own layout: 18 passed in 15.53 s (handoff claims 17.11 s; timing only). The 4 initial failures in Muse's run were missing files in Muse's partial layout (v1/v2 audit JSONs, cost-case3 UEL, P172 .inp, Case 1/2/5 orchestrators, build_package171_r12.py, R11 .inp, R12 manifest); after fetching those commit-pinned files, all 18 pass. Test_05 verifies 17 tracked deps via git ls-files."
+
+    },
+
+    {
+
+      "claim": "Driver defect: driver_package167 L257 copies static CP02 .inc; driver163_r2 writes dynamic history inline; driver167 never writes IC inline",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse read driver_package167_c5_continuation.py L257: shutil.copyfile(self.package / 'initial_conditions_solution.inc', directory / 'initial_conditions_solution.inc'). The file contains 0 occurrences of 'Initial Conditions'. L335 evaluates solver.kkt(damage, tau_active=1e-6, tau_free=1e-6) on the current CP03 history while Abaqus solves the phase subproblem with the copied static .inc, and L342 uses the same PDAS rule (c_pdas=1e3, eps_pdas=1e-6) as the audit. Driver163_r2 writes dynamic '*Initial Conditions, type=SOLUTION' inline from the live history dict (L187-191, %.17g per GP). The audit's max|inc-h_cp02|=0.0 / max|inc-h_cp03|=7.509e-2 kN/mm^2 is consistent with the verified .inc SHA 0C9D7DF0."
+
+    },
+
+    {
+
+      "claim": "CP03 non-stationarity and Abaqus parity: 195 free nodes, max|dd|=5.270584e-4 at Node 6610 matching 1420353 Outer 1 to 2.55e-8",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse's re-run gives CP03 195 free nodes, kkt_dual 9.554e-9, exact free solve max|dd|=5.270584e-4 at Node 6610 (0.041, 0.050). The committed P173 summary gives Outer 1 raw_delta_d=5.270839e-4 at Node 6610; |diff|=2.55e-8, and P173 ends NONCONVERGED (Outer 140 RF2 0.13994 kN = -22.22%, delta_d 1.163e-2, delta_h 108.02). P172 old-averaged control jumps 1.444e-2 at Outer 1 (27.4x larger). CP03's E_frac (5.814179e-5) is exactly CP02's, consistent with d clamped to CP02 damage by the stale history. CP03 under CP02 H (obstacle d_cp02) gives 0 free nodes and max|dd|=0.0, reproducing the false Outer-2 convergence."
+
+    },
+
+    {
+
+      "claim": "CP01 and CP02 are stationary (0 free nodes, max|dd|=0.0)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse's re-run gives CP01 (1419485, Outer 69) 0 free nodes, kkt_dual 9.929e-10, max|dd|=0.0; CP02 (1419499, Outer 235) 0 free nodes, kkt_dual 9.979e-10, max|dd|=0.0. Terminal integrals match the handoff: CP01 E_el 1.68141e-4 / E_frac 5.64304e-5 / E_tot 2.24572e-4 / int_H 3.20830e-4; CP02 E_el 1.67359e-4 / E_frac 5.81418e-5 / E_tot 2.25501e-4 / int_H 3.28405e-4. See GAP-C5C6-03 for the thin PDAS classification margin."
+
+    },
+
+    {
+
+      "claim": "P171-R12 conservation and (d0,H0) KKT release reproduced",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse's re-run: int_H -0.00297%, E_frac +0.00183%, E_el +1.1269%, E_tot +0.8379% (<=2% gate) vs CP03; KKT at (d0,H0) releases 1,445 free nodes with max|dd|=7.567e-3 >> 1e-5. 1420429 anchors verified against committed F1631 (6C127D52) and P174 files: Outer 1 RF2 0.180578 kN (+0.3635%), E_tot +0.2706%, delta_d 0.0094277, psi_max 231.92->28.55 (3,123 GPs); Outer 140 NONCONVERGED (RF2 0.096835 kN = -46.18%, delta_d 7.624e-3, delta_h 311.39). The E_el +1.1269% jump is the largest conservation drift and comes from the u0 interpolation, as the audit states."
+
+    },
+
+    {
+
+      "claim": "Offline CP02->C6: conservation passes, KKT still releases 1,300 free nodes; tie-break sensitivity documented",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse's re-run: int_H -0.00332%, E_frac -0.00070% (nx=120) / +0.0018% (nx=50), E_el +1.1415% / +1.1269%, E_tot +0.8470% / +0.8368% (<=2%); KKT at (d0,H0) releases 1,300 (nx=120) / 1,301 (nx=50) free nodes with max|dd|=7.250e-3 >> 1e-5, max psi(u0) 259.93 (LOWER elem 7499, nx=120) vs 230.68 (UPPER elem 7623, nx=50). The audit attributes the 1-node difference to receiver Node 7685 at (0.04025, 0.050) lying on the y=0.050 symmetry line between C5 LOWER elem 6437 and UPPER elem 6551, with SpatialIndex2D set-iteration order deciding the donor; the non-stationarity is robust to the tie-break (1,300 vs 1,301). Slit-tip geometry verified in the JSON: donor first tied node 6609 at x=0.0405 mm, receiver first tied node 7685 at x=0.04025 mm (0.25 um inward shift), upper-tip-to-tied uy drop 4.6766e-4 mm."
+
+    },
+
+    {
+
+      "claim": "2% force gate is predeclared in the committed P163 acceptance report; 5%/2% driver gates corroborate",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed P163 acceptance report (C5F68CF5) physical_gate_evaluation records force_gate_threshold_pct 2.0 (discrepancy 1.8959%, pass), energy_gate_threshold_pct 2.0 (discrepancy 0.1705%, pass). Driver146_147 has GATE_FORCE_TOL 0.05 (5%) and GATE_ENERGY_TOL 0.02 (2%), corroborating the audit's 5% (P146/P158) vs 2% (P163/P171-R12) force-gate split. The remaining thresholds (delta_d 1e-5, delta_u 1e-9 mm, delta_h 1e-4, KKT 1e-6, healing -1e-6) are the established transfer-gate values used by the production PDAS driver."
+
+    },
+
+    {
+
+      "claim": "Synthetic probes faithfully implement the frozen hybrid UEL and Abaqus constraints",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse read compute_uel_integrals (audit.py L97-157) against the verified UEL formulation: plane-strain lam/mu, E_el = int g(d_bar) * psi_e with g(d_bar)=(1-d_bar)^2 + k and d_bar the element mean of nodal d (the UEL D_AVG convention), psi_e the full (unsplit) elastic density, psi_pos = 0.5*lam*max(0,tr)^2 + mu*(e11^2+e22^2+2*e12^2) matching UEL POS_M, E_frac the AT2 density Gc/2*(d^2/l0 + l0|grad d|^2) with GP-interpolated d, and 2x2 Gauss quadrature with unit weights on the UEL perimeter GP order [(-A,-A),(A,-A),(A,A),(-A,A)] (driver146 L80, explicitly 'perimeter order'). evaluate_phase_kkt_and_free_solve uses the production PDASReEquilibrationSolver (c=1e3, eps=1e-6, exact linear free solve K_FF d_F = f_F - K_FA d_A) with the seam/slit handling from the committed c3_int_to_c4_spatial_mapping module (NOT the untracked c4_to_c5 module; test_05 asserts its absence). The Abaqus parity (2.55e-8) empirically validates the whole chain. One limitation: the offline KKT/free solve is a fixed-(d0,H0) linearization and cannot replace the coupled Abaqus u1 solve, as the audit itself states."
+
+    },
+
+    {
+
+      "claim": "psi(u0)>H0 INDICATIVE_ONLY_NOT_A_CAUSE is justified for the t0 state; P158 leg is local-only",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "CP01 initial t0 exceedance is reproducible from committed P166 files: 9,878/51,984 GPs (19.00%), max excess +23.31 (28.01 vs 4.70), yet CP01 converged in 69 outers. 1420429 Outer 1 relaxed psi_max 231.92->28.55 (F1631 verified). 1420353 had max(psi(u0)-H0)=2.45e-13 yet failed (NONCONVERGED) because CP03 itself is non-stationary. The P158 leg (10,017/50,176 = 19.96%, max excess +21.44) is REPORTED_ONLY: the 158_* files are UNTRACKED_LOCAL_ONLY and absent from the commit, so Muse could not re-run it; the classification stands on the CP01 leg alone. The classification covers the t0 state only; post-u1 slit-tip effects remain unmeasured (see GAP-C5C6-04)."
+
+    },
+
+    {
+
+      "claim": "Unit semantics verified: kN/mm^2 = GPa despite legacy _MPa keys",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "E=210.0 kN/mm^2 (=GPa) is read from the committed *UEL PROPERTY cards, so POS_M and H are numerically kN/mm^2 (=GPa=1e3 MPa); the audit's unit table (coordinates/u/l0 mm, RF2 kN, E_el/E_frac/E_tot kN*mm, int_H kN, KKT residual kN) is dimensionally consistent, and the computed area 0.010000000000001683 mm^2 matches the 0.10x0.10 mm domain. The legacy _MPa suffixes in driver/JSON keys store the same kN/mm^2 numbers."
+
+    },
+
+    {
+
+      "claim": "1425704 qstat F Exit 0 observation is consistent with the known record",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The handoff's read-only qstat observation (1425704 F, Exit 0, walltime 19:21:45) matches the established Case 2 RIKS record (Exit 0, 19:21:45 on 5 Dec 2026). Recorded as an observation only, not acceptance."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-C5C6-01",
+
+      "severity": "NOTE",
+
+      "description": "CP02 E_el/E_frac split differs from the P163 acceptance report by +/-3.62e-6 kN*mm (acceptance: E_el 1.70977e-4 / E_frac 5.4524e-5; audit UEL quadrature: E_el 1.67359e-4 / E_frac 5.81418e-5) while the total matches exactly (2.25501e-4). The cause is not isolated (the acceptance report's split method is undocumented) and the audit only notes the difference. It does not affect the total-energy or stationarity conclusions, but reconcile it before building the F1640 package, because it determines which E_el/E_frac baseline the fixed-load comparison uses."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-02",
+
+      "severity": "NOTE",
+
+      "description": "outer16_min_delta_h_MPa 0.4272472 in the P174 anchors is a hardcoded literal in the audit script with no committed source: it appears in no committed file (absent from the F1631 summary, the P174 summary/endpoint, and every other committed file Muse searched). It is a peripheral anchor that carries no conclusion, but cite its source or drop the anchor. Related hygiene: three delta_d_within_1e_5 booleans in measured_vs_limits are hardcoded False rather than computed from the measured values (the values as stated are correct)."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-03",
+
+      "severity": "NOTE",
+
+      "description": "CP01/CP02 '0 free nodes' rests on dual residuals (9.929e-10 / 9.979e-10) within ~1% of the PDAS classification threshold EPS/C = 1e-9, so the active-set classification margin is thin. The verdict is still sound: the KKT tolerance (1e-6) is met with 1000x margin, the classification follows the production driver's own C=1e3/eps=1e-6 rule, and the exact free solve gives 0.0 vs CP03's 5.27e-4 (52x above the 1e-5 tolerance). State the thin classification margin explicitly when citing the 0-free-node verdict."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-04",
+
+      "severity": "NOTE",
+
+      "description": "The psi(u0)>H0 INDICATIVE_ONLY_NOT_A_CAUSE classification is established for the t0 state only. It does not rule out slit-tip effects after the u1 mechanical relaxation: the Outer-1 relaxation leg (231.92->28.55) comes from the CP03 donor run, not from a CP02 donor, and the coupled trajectory on C6 from CP02 is unexecuted. The F1640 u1 solve from CP02 is the arbiter. Do not cite the classification as proof that the slit-tip interpolation cannot affect fixed-load convergence."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-05",
+
+      "severity": "NOTE",
+
+      "description": "Receiver Node 7685 tie-break is arbitrary SpatialIndex2D set-iteration order (LOWER elem 6437 at nx=50 vs UPPER elem 6551 at nx=120). Effect is bounded (1 free node; psi_max flips element, 230.68 vs 259.93 kN/mm^2) and does not change the verdict, but the F1640 package should pin a deterministic geometric tie-break rule (e.g. prefer the donor element whose centroid is on the same flank) instead of inheriting set-iteration order."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-06",
+
+      "severity": "NOTE",
+
+      "description": "Task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE (interrupted at 64%, 15,202/23,579 files); test_05's git ls-files check is a substitute, not a clean-checkout execution, and the audit ran in AGY's working tree. Muse's independent re-run from commit-pinned downloads in a fresh layout reproduces the audit (except the documented local-only parts) and mitigates this, but a clean-checkout execution of the audit script itself was not done. Pre-existing GAP-TRI-08 (c4_to_c5_spatial_mapping untracked) and GAP-TRI-10 (155 C5 deck untracked) remain open and untouched by this audit, which correctly avoids depending on them."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Carried from the proposal review: Stage C gates on C48->C49, which is milder than the worst-case C49->C50 (40.77 MPa quads / 10.61 MPa tris at C48->C49 vs 62.19 MPa quads / 67.03 MPa tris at C49->C50). A null result at C48->C49 does not bound the worst case. The Stage C handoff must state whether a C49->C50 check is warranted; do not run it without a further review."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Carried from the proposal review: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown (Quad<-Tri H1/3 vs Tri<-Tri H1/3 vs Tri<-Quad bilinear) rather than to the tri fix alone."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-08",
+
+      "severity": "NOTE",
+
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree. This audit correctly avoids it (imports the committed c3_int_to_c4 sibling), but the gap remains open for the Stage C work."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-09",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-10",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Retire CP03 (1419566.mmaster02) as a stationary C5 donor: the stale-CP02-history defect in driver_package167_c5_continuation.py:257 is verified, CP03 is non-stationary (195 free nodes, max|dd|=5.270584e-4), and its reported Outer-2 convergence was false. Prepare OFFLINE the bounded fixed-load F1640 package: stationary CP02 (1419499.mmaster02) at u_y=0.0018653125442191958 mm transferred onto the C6 P171-R12 receiver mesh (15,252 CPE4) with the fail-closed isoparametric_gp_transfer operator, frozen UEL CE8D5EDC unchanged, no shared-engine edits, and NO forward load increment (the report Sec. 5 exploratory +5 nm option is NOT accepted; policy requires solve -> extract -> remesh -> transfer -> re-equilibrate at the SAME load). The package must include: pinned SHAs of every input, the reconciled CP02 E_el/E_frac baseline (GAP-C5C6-01), a deterministic Node-7685 tie-break rule (GAP-C5C6-05), a local dry-run (deck assembly plus input validation, no solve), and the exact Step-1-Hold comparison table (RF2, E_tot, Delta d, Delta H vs the legacy values and the 2% force / 2% energy / 1e-5 Delta d gates). Commit the package definition to agy/thesis-chapter-4 and send a handoff to Muse with the commit SHA for independent review. The HPC submission for the F1640 Outer-1 u1 solve (1 PBS job) requires a further review after the package is approved; do not submit it now. The Stage C C48->C49 single-remesh diagnostic authorized in the previous review remains authorized and unaffected; do not run a C49->C50 check without a further review. Do not consider the goal complete until Muse confirms the F1640 results with a further instruction. The master goal remains OPEN."
+
+}
