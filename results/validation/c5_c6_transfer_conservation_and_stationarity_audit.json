@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "audit_id": "METHOD-C-C5-C6-TRANSFER-CONSERVATION-STATIONARITY-20261207",
-  "generated_at_utc": "2026-12-07T06:46:14Z",
+  "generated_at_utc": "2026-12-07T07:12:09Z",
   "scope": {
     "method_c_priority": "19 November 2026 C5->C6 Package 171 blocker investigation",
     "new_pbs_submissions": 0,
@@ -68,6 +68,7 @@
     "p169_ref_eval": "9D8FB532E1884C429BABE28E835C8870234E54FB214B8A943B1292514DED3C4B",
     "f1631_summary": "6C127D5262289F5E0F3958894ECA6011759466AFDA76F7EADB0536B7A538EDAC",
     "f1636_reconciliation": "2B246D518AC1B696C48AC59B2C51979A736201E041D4973ABD1BB938D07AAF00",
+    "cp02_prep_receipt": "15932A297E4BAE6BD068D5517C8874DD3415FB74332910F4D4E349541A432C85",
     "p166_u_csv": "D935DA0A5321B3042B16CA7B00FABAFCD5FA98D3466ECD0E6D6FE0F502C24827",
     "p166_d_csv": "2BA4B36CB59537C142E6C3294012631C042B579DACB352C06453C3C7DB3DE055",
     "p166_inc": "959CF645F87C824A287594DDE85741929368376B572840AF42A5844BE9FE3632",
@@ -1137,6 +1138,17 @@
             ]
           }
         }
+      },
+      "spatial_index_bin_sensitivity_nx50_vs_nx120": {
+        "nx50_exceed_count": 6689,
+        "nx120_option_a_exceed_count": 6696,
+        "symmetric_diff_gp_count": 245,
+        "max_abs_u_diff_mm": 4.336808689942018e-19,
+        "max_abs_d_diff": 2.220446049250313e-16,
+        "max_abs_psi_minus_h_on_diff_gps_kN_per_mm2": 5.35682609381638e-15,
+        "nx50_e_tot_kNmm": 0.00022738758809279127,
+        "nx50_free_nodes_d0_h0": 1301,
+        "explanation": "SpatialIndex2D(nx=50,ny=50) (shared SpatialTransferMapper default) vs SpatialIndex2D(nx=120,ny=120)+Node7685=6437 reorders candidate shared-edge host elements, producing <=4.34e-19 mm displacement and <=2.22e-16 damage floating-point roundoff that flips strict psi(u0)>H0 across 245 near-threshold GPs (net 6,689 vs 6,696)."
       },
       "selected_rule_status": "UNRESOLVED_FOR_INDEPENDENT_REVIEW"
     },

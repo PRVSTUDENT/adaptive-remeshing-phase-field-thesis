@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "validation_id": "F1640-OFFLINE-PACKAGE-BUILD-AND-DRYRUN-20261207",
+  "generated_at_utc": "2026-12-07T07:16:45Z",
+  "package_dir": "models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1",
+  "execution_status": "OFFLINE_VALIDATED_ZERO_SOLVER_ZERO_PBS",
+  "solver_runs_executed": 0,
+  "pbs_submissions": 0,
+  "frozen_uel_modified": false,
+  "shared_engines_modified": false,
+  "donor_cutoff_and_held_load": {
+    "checkpoint": "CP02 (1419499.mmaster02, P163-R3 Outer 235 converged)",
+    "cutoff_time_uy_mm": 0.0018653125442191958,
+    "target_uy_mm": 0.0018653125442191958,
+    "forward_load_advance_mm": 0.0,
+    "donor_reference_force_kN": 0.17944329015383154,
+    "donor_reference_total_energy_kNmm": 0.0002255006134401627,
+    "donor_reference_elastic_energy_kNmm": 0.00016735882313260867,
+    "donor_reference_fracture_energy_kNmm": 5.814179030755405e-05,
+    "cp02_pdas_free_nodes": 0,
+    "retired_donor_excluded": "1419566.mmaster02 (CP03, 195 free nodes)"
+  },
+  "node_7685_selection": {
+    "choice": "Option A (min host_eid -> LOWER elem 6437 via unmodified SpatialTransferMapper nx=50 default)",
+    "scientific_rationale": "Controlled reproducible choice preserving single-host nodal mapping parity with historical P171-R12; NOT claimed optimal physics. Options B and C remain preserved in method_c_f1640_fixed_load_test_definition.json.",
+    "u_7685_mm": [
+      -0.0004449675646591095,
+      0.0008099957133583628
+    ],
+    "d_7685": 0.6484626227592826
+  },
+  "offline_t0_transfer_verification": {
+    "nodes_mapped": 15559,
+    "rejected_nodes": 0,
+    "slit_flank_violations": 0,
+    "d_min": 0.0033899931,
+    "d_max": 0.6909814770368128,
+    "h_min_kN_per_mm2": 7.69768664333234e-09,
+    "h_max_kN_per_mm2": 13.972281077751388,
+    "nonuniform_h_elements": 15252,
+    "nonuniform_h_pct": 100.0,
+    "e_elas_kNmm": 0.00016924473124247215,
+    "e_frac_kNmm": 5.814285685031911e-05,
+    "e_tot_kNmm": 0.00022738758809279127,
+    "e_tot_drift_vs_cp02_pct": 0.8367935784481904,
+    "int_h_kN": 0.00032839360087164,
+    "int_h_drift_vs_cp02_pct": -0.0033190708741308223,
+    "psi_max_kN_per_mm2": 230.68015473919235,
+    "psi_exceeding_h0_gp_count": 6689,
+    "d0_h0_pdas_free_nodes": 1301,
+    "d0_h0_exact_free_solve_max_abs_dd": 0.007504951086517275,
+    "map_stats": {
+      "total_target_nodes": 15559,
+      "mapped_nodes": 15559,
+      "rejected_nodes": 0,
+      "coverage_pct": 100.0,
+      "max_coord_recon_error": 3.1031676915590914e-17,
+      "rms_coord_recon_error": 5.476688418143606e-18,
+      "flank_violations": 0
+    }
+  },
+  "dry_run_checks": {
+    "pinned_sources_verified": 17,
+    "lf_newlines_verified": true,
+    "driver_load_verified": true,
+    "driver_deck_mech_phase_synthesis_verified": true,
+    "smoke_import_returncode": 0,
+    "mode1_gate_schema_valid": true,
+    "mode1_gate_manifest_sha256": "42b644b25baa4aacb3e123d9e2527354e817b29a8777e6952036acf37a4ada0a",
+    "pbs_dual_channel_directives_present": true,
+    "untracked_c4_to_c5_absent_from_local_driver": true,
+    "cp03_constants_absent_from_decks_and_local_driver": true
+  },
+  "explicit_differences_vs_1420429": {
+    "1_donor_and_load": "CP02 (1419499, stationary 0 free nodes, uy=0.0018653125442191958 mm, 0.0 nm advance) replaces retired CP03 (1419566, 195 free nodes, uy=0.0018703125442191958 mm).",
+    "2_transferred_ic_and_c6_decks": "nodal_displacements_initial.csv, nodal_phase_field_initial.csv, d_lower_bounds.csv, active_set_boundary_cards.inc, initial_conditions_solution.inc, and all 5 .inp decks updated to CP02 state and held load uy=0.0018653125442191958 mm.",
+    "3_package_local_driver_and_gap_c5c6_07": "Replaces 1420429 runtime shared driver_package171_r12_c6_coupled_pdas.py (17C06418..., untracked c4_to_c5 import + CP03 globals/deck names) with package-local driver_f1640_cp02_c6_coupled_pdas.py importing committed c3_int_to_c4_spatial_mapping (109B0162...), binding CP02 refs from PACKAGE_MANIFEST.json, and driving F1640_* / M1_C6_CP02_R1_* jobs.",
+    "4_package_dir_and_pbs_runner": "Distinct directory 294_f1640_c6_cp02_held_load_r1, remote_run_dir, smoke_import.py, run_datacheck.sh, and submit_M1_C6_CP02_HELD_LOAD_R1.pbs invoking package-local driver with explicit --no-anderson.",
+    "5_unchanged_components": "Frozen UEL f42_mixed_uel.for (CE8D5EDC...), isoparametric_gp_transfer.py, driver_package146_147_pdas_continuation.py, anderson_acceleration.py, extract_package148_iteration.py, C6 15,252-element mesh topology, damped Picard PDAS controls (0.50->0.85 / 1.00->0.85, max_outer=140), and predeclared thresholds remain identical."
+  }
+}

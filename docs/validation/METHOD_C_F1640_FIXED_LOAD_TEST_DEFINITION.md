@@ -29,6 +29,7 @@
 | **CP02 `d_0` (committed)** | [nodal_phase_field_initial.csv](file:///D:/Master%20thesis/Adaptive%20remeshing/models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/nodal_phase_field_initial.csv) | `3B640A8B70DFB4D8C49D36ACDC3853AC3683A6155377ECE02C78DD7D1C0468CE` |
 | **CP02 `H_0` (committed)** | [initial_conditions_solution.inc](file:///D:/Master%20thesis/Adaptive%20remeshing/models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/initial_conditions_solution.inc) | `0C9D7DF05CA1FCF2FD1A0EC850210A999FD91F0034981036285249CF75B23197` |
 | **CP02 Acceptance Report** | [package163_r3_c5_continuation_acceptance_report.json](file:///D:/Master%20thesis/Adaptive%20remeshing/results/validation/package163_r3_c5_continuation_acceptance_report.json) | `C5F68CF5FF2C2F9F384235DE23ACD1DFDB550E632D13A33CEABBEC7A766D72A7` |
+| **CP02 Outer-235 Prep Receipt** | [preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json](file:///D:/Master%20thesis/Adaptive%20remeshing/results/validation/preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json) | `151BE6EC3AD7023E8E2AA0E957F61B7C547A16748EC3E41F39B38A96A9EE84CA` |
 | **P169 Reference A Eval** | [package169_reference_evaluation.json](file:///D:/Master%20thesis/Adaptive%20remeshing/results/validation/mode1_f1597/package169_reference_evaluation.json) | `9D8FB532E1884C429BABE28E835C8870234E54FB214B8A943B1292514DED3C4B` |
 | **GP Transfer Operator** | [isoparametric_gp_transfer.py](file:///D:/Master%20thesis/Adaptive%20remeshing/scripts/state_transfer/isoparametric_gp_transfer.py) | `6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1` |
 | **Nodal Spatial Mapper** | [c3_int_to_c4_spatial_mapping.py](file:///D:/Master%20thesis/Adaptive%20remeshing/scripts/state_transfer/c3_int_to_c4_spatial_mapping.py) | `109B01623F2C24FE1B66C17F62812D575FEFB72AB700F8979B829B85D2DDBBD8` |
@@ -59,7 +60,7 @@ Scanning all `15,559` C6 nodes confirms `Node 7685` at `(0.04025, 0.050)` mm is 
 
 | Option | Rule at `Node 7685` | `u_y(7685)` [mm] / `d(7685)` | `Delta E_el` / `Delta E_tot` vs `CP02` | Peak `psi_e^+(u_0)` [kN/mm^2] (`elem`) | `(d_0, H_0)` Free Nodes / `max |Delta d|` | Single-Host Mapper Impact |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Option A** | `min(host_eid)` (`LOWER 6437`, `P171-R12` / `nx=50`) | `8.1000e-4` / `0.64846` | `+1.1269%` / `+0.8368%` | `230.68` (`UPPER 7623` GP 2, `6,696` GPs) | `1,301` / `7.5050e-3` (`7562`) | Deterministic sort only; asymmetric `LOWER` pick |
+| **Option A** | `min(host_eid)` (`LOWER 6437`, `P171-R12` / `nx=50`) | `8.1000e-4` / `0.64846` | `+1.1269%` / `+0.8368%` | `230.68` (`UPPER 7623` GP 2; `6,689` @ `nx=50`, `6,696` @ `nx=120`) | `1,301` / `7.5050e-3` (`7562`) | Deterministic sort only; asymmetric `LOWER` pick |
 | **Option B** | `max(host_eid)` (`UPPER 6551`, `nx=120`) | `1.1221e-3` / `0.64412` | `+1.1415%` / `+0.8470%` | `259.93` (`LOWER 7499` GP 3, `6,696` GPs) | `1,300` / `7.2504e-3` (`7812`) | Deterministic sort only; asymmetric `UPPER` pick |
 | **Option C** | `symmetric_mean` of `{6437, 6551}` | `9.6603e-4` / `0.64629` | **`+0.6814%`** / **`+0.5058%`** | **`87.90`** (`LOWER 7499` GP 3, `6,700` GPs) | `1,302` / `7.5521e-3` (`7562`) | Restores `y=0.050` symmetry & cuts spike `~3x`, but changes single-element nodal rule |
 
@@ -73,7 +74,7 @@ Before any future approved executable `F1640` package build, the package-build s
 1. Pin SHA-256 of frozen UEL (`CE8D5EDC...`), `C5` and `C6` decks, `CP02` ICs, transfer operators, driver, and extractor; verify clean-checkout tracking via `git ls-files` (`0` reliance on untracked `GAP-TRI-08`/`GAP-TRI-10`).
 2. Verify `CP02` inputs (`13,278` nodes, `51,984` GPs) match `converged_checkpoint_02.json` (`0.0` diff) and pass `0`-free-node stationarity.
 3. Verify `C6` mesh (`15,252` CPE4, `15,559` physical nodes + `RP 999999`, `61,008` GPs, `96` seam pairs) and `N_RP` held displacement `u_y == 0.0018653125442191958` mm (`0.0` forward advance).
-4. Verify `100%` node/GP transfer coverage (`0` rejected, `0` slit-flank violations), `0 <= d_0 <= 1`, `H_0 >= 0`, `>99%` intra-element nonuniform `H_0` elements, initial conservation (`|Delta E_tot| <= 2%`, `|Delta int_H| < 0.01%`), and deterministic reproduction of the selected `Node 7685` option (`A`, `B`, or `C`).
+4. Verify `100%` node/GP transfer coverage (`0` rejected, `0` slit-flank violations), `0 <= d_0 <= 1`, `H_0 >= 0`, `>99%` intra-element nonuniform `H_0` elements, initial conservation (predeclared `|Delta E_tot| <= 2%`; **proposed** pre-build transfer diagnostic check `|Delta int_H| < 0.01%` [not an existing predeclared acceptance gate]), and deterministic reproduction of the selected `Node 7685` option (`A`, `B`, or `C`). (`SpatialIndex2D(nx=50)` vs `(nx=120)+Option A` reorders shared-edge candidates to `<=4.34e-19` mm `u` / `<=2.22e-16` `d` roundoff, shifting strict `psi>H0` count between `6,689` and `6,696` across `245` near-threshold GPs at zero physical impact.)
 5. Only after independent review approves the unresolved choices and authorizes a separate executable package-preparation task: run deck assembly + schema/dry-run validation (`0` solves), then separate datacheck/1-job PBS qualification (`1 CPU, <= 16 GB, <= 8 h, max_outer = 140, automatic_retry = false`; historical `1420429` runtime `01:20:20` walltime).
 
 ---
@@ -84,7 +85,7 @@ Before any future approved executable `F1640` package build, the package-build s
 
 | Case / State | Mesh | `u_y` [mm] | `RF2` [kN] (`Delta%`) | `E_tot` [kN*mm] (`Delta%`) | `int H` [kN] | `(d_0,H_0)` Free / `max |Delta d|` or `Delta d` | Causal Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`CP02` (`1419499`, `O235`)** | `C5` | `0.00186531` | `0.179443` (`+1.90%` vs Ref A) | `2.25501e-4` (`+0.17%` vs Ref A) | `3.28405e-4` | `0` / `1.48e-6` (`O235`) | `VERIFIED_DONOR` |
+| **`CP02` (`1419499`, `O235`)** | `C5` | `0.00186531` | `0.179443` (`+1.90%` vs Ref A) | `2.25501e-4` (`+0.17%` vs Ref A) | `3.28405e-4` | `0` / `1.48e-6` (`O235`, `preparation-0758057d`) | `VERIFIED_DONOR` |
 | **`F1640` Opt A (`t_0`, `6437`)** | `C6` | `0.00186531` | `PLANNED` | `2.27388e-4` (`+0.837%`) | `3.28394e-4` | `1,301` / `7.505e-3` (`d_0,H_0`) | `OFFLINE_T0_U1_PLANNED` |
 | **`F1640` Opt B (`t_0`, `6551`)** | `C6` | `0.00186531` | `PLANNED` | `2.27411e-4` (`+0.847%`) | `3.28394e-4` | `1,300` / `7.250e-3` (`d_0,H_0`) | `OFFLINE_T0_U1_PLANNED` |
 | **`F1640` Opt C (`t_0`, `mean`)** | `C6` | `0.00186531` | `PLANNED` | `2.26641e-4` (`+0.506%`) | `3.28394e-4` | `1,302` / `7.552e-3` (`d_0,H_0`) | `OFFLINE_T0_U1_PLANNED` |

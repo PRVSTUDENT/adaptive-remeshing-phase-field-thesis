@@ -138,6 +138,11 @@ def test_03_authentic_audit_json_findings_and_donor_separation():
     assert opts["option_b_max_donor_eid_upper_6551"]["phase_kkt_and_free_solve_at_d0_h0"]["pdas_free_count"] == 1300
     assert opts["option_c_symmetric_mean_containing_donors"]["phase_kkt_and_free_solve_at_d0_h0"]["pdas_free_count"] == 1302
     assert opts["option_c_symmetric_mean_containing_donors"]["transferred_integrals"]["psi_max_MPa"] < 100.0
+    bin_sens = n7685["spatial_index_bin_sensitivity_nx50_vs_nx120"]
+    assert bin_sens["nx50_exceed_count"] == 6689
+    assert bin_sens["nx120_option_a_exceed_count"] == 6696
+    assert bin_sens["max_abs_u_diff_mm"] < 1.0e-15
+    assert bin_sens["max_abs_d_diff"] < 1.0e-14
 
     # Distinct C4->C5 comparators preserved
     comp = data["distinct_c4_to_c5_comparators"]
@@ -211,6 +216,7 @@ def test_05_clean_checkout_dependencies_tracked_without_worktree():
         "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/nodal_phase_field_initial.csv",
         "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/initial_conditions_solution.inc",
         "results/validation/package163_r3_c5_continuation_acceptance_report.json",
+        "results/validation/preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json",
         "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/evidence/1419566.mmaster02/converged_checkpoint_03.json",
         "models/pandey_kumar_mode1/174_c6_r12_picard_baseline/evidence/1420429.mmaster02/re_equilibration_summary.json",
         "models/pandey_kumar_mode1/174_c6_r12_picard_baseline/evidence/1420429.mmaster02/endpoint.json",
@@ -272,10 +278,16 @@ def test_06_f1640_non_executable_definition_and_dependencies():
     f1640_tracked = [
         "models/pandey_kumar_mode1/171_c6_package171_r12_c3_0_adaptive_reequilibration/M1_C6_PACKAGE171_R12_C3_0_ADAPTIVE_REEQUILIBRATION.inp",
         "results/validation/mode1_f1597/package169_reference_evaluation.json",
+        "results/validation/preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json",
         "scripts/state_transfer/anderson_acceleration.py",
         "scripts/validation/extract_package148_iteration.py",
         "project_coordination/task_definitions/F1640-METHOD-C-CP02-C6-CONTROLLED-EXPERIMENT-QUALIFICATION.json",
     ]
+    cp02_row = next(r for r in defn["quantitative_comparison_table"] if r["case_id"] == "CP02_1419499_DONOR")
+    assert cp02_row["outer235_source_artifact"] == "results/validation/preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json"
+    pre_checks = " ".join(defn["input_validation_methodology"]["pre_build_and_pre_execution_checks"])
+    assert "proposed" in pre_checks.lower()
+    assert "not an existing predeclared acceptance gate" in pre_checks.lower()
     proc = subprocess.run(
         ["git", "ls-files", "--error-unmatch", *f1640_tracked],
         cwd=str(REPO_ROOT),

@@ -31,6 +31,7 @@
     "cp02_d_csv": "3B640A8B70DFB4D8C49D36ACDC3853AC3683A6155377ECE02C78DD7D1C0468CE",
     "cp02_h_inc": "0C9D7DF05CA1FCF2FD1A0EC850210A999FD91F0034981036285249CF75B23197",
     "cp02_acceptance_report": "C5F68CF5FF2C2F9F384235DE23ACD1DFDB550E632D13A33CEABBEC7A766D72A7",
+    "cp02_prep_receipt": "15932A297E4BAE6BD068D5517C8874DD3415FB74332910F4D4E349541A432C85",
     "p169_reference_evaluation": "9D8FB532E1884C429BABE28E835C8870234E54FB214B8A943B1292514DED3C4B",
     "isoparametric_gp_transfer": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
     "nodal_spatial_mapper": "109B01623F2C24FE1B66C17F62812D575FEFB72AB700F8979B829B85D2DDBBD8",
@@ -530,6 +531,17 @@
           }
         }
       },
+      "spatial_index_bin_sensitivity_nx50_vs_nx120": {
+        "nx50_exceed_count": 6689,
+        "nx120_option_a_exceed_count": 6696,
+        "symmetric_diff_gp_count": 245,
+        "max_abs_u_diff_mm": 4.336808689942018e-19,
+        "max_abs_d_diff": 2.220446049250313e-16,
+        "max_abs_psi_minus_h_on_diff_gps_kN_per_mm2": 5.35682609381638e-15,
+        "nx50_e_tot_kNmm": 0.00022738758809279127,
+        "nx50_free_nodes_d0_h0": 1301,
+        "explanation": "SpatialIndex2D(nx=50,ny=50) (shared SpatialTransferMapper default) vs SpatialIndex2D(nx=120,ny=120)+Node7685=6437 reorders candidate shared-edge host elements, producing <=4.34e-19 mm displacement and <=2.22e-16 damage floating-point roundoff that flips strict psi(u0)>H0 across 245 near-threshold GPs (net 6,689 vs 6,696)."
+      },
       "selected_rule_status": "UNRESOLVED_FOR_INDEPENDENT_REVIEW"
     },
     "cp02_energy_split_reconciliation": {
@@ -577,7 +589,7 @@
       "Verify clean-checkout dependency tracking via git ls-files (zero reliance on untracked GAP-TRI-08/GAP-TRI-10 paths).",
       "Verify CP02 donor inputs (13,278 nodes, 51,984 GPs) match converged_checkpoint_02.json (0.0 diff) and have 0 PDAS free nodes.",
       "Verify C6 mesh topology (15,252 CPE4, 15,559 physical nodes + RP 999999, 61,008 GPs, 96 seam pairs) and held N_RP BC u_y == 0.0018653125442191958 mm (0.0 forward advance).",
-      "Verify 100% node/GP coverage (0 rejected, 0 flank violations on slit pairs), 0 <= d0 <= 1, H0 >= 0, >99% nonuniform H0 elements, and initial t0 integral conservation (|Delta E_tot| <= 2%, |Delta int_H| < 0.01%).",
+      "Verify 100% node/GP coverage (0 rejected, 0 flank violations on slit pairs), 0 <= d0 <= 1, H0 >= 0, >99% nonuniform H0 elements, and initial t0 integral conservation (predeclared |Delta E_tot| <= 2%; proposed pre-build transfer check |Delta int_H| < 0.01% [proposed diagnostic check, NOT an existing predeclared acceptance gate]).",
       "Verify chosen Node 7685 rule (Option A, B, or C) deterministically reproduces the pinned u0/d0/E_el/E_frac/psi_max values.",
       "Dry-run assembly/schema validation only after independent review authorizes a separate executable package-preparation task; datachecks and 1-job PBS execution require their own subsequent qualified authorization."
     ]
@@ -607,6 +619,7 @@
       "delta_d": 1.4817222449003964e-06,
       "delta_u_mm": 9.892845747238796e-10,
       "delta_h_kN_per_mm2": 9.68011540898317e-05,
+      "outer235_source_artifact": "results/validation/preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json",
       "causal_status": "VERIFIED_DONOR_ACCEPTANCE_REF_A_PASS"
     },
     {

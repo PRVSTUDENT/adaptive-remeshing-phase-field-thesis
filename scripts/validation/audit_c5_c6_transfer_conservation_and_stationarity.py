@@ -482,6 +482,35 @@ def evaluate_node_7685_tiebreak_options(
             "phase_kkt_and_free_solve_at_d0_h0": kkt,
         }
 
+    # Quantify SpatialIndex2D(nx=50,ny=50) vs SpatialIndex2D(nx=120,ny=120)+Node7685=6437 (GAP-F1640-03)
+    mapper_nx50 = SpatialTransferMapper(donor_mesh, receiver_mesh)
+    nmap_50, _, rej_50 = mapper_nx50.build_node_transfer_map()
+    if rej_50:
+        raise RuntimeError(f"Unexpected nx=50 unmapped nodes: {len(rej_50)}")
+    u_nx50 = {
+        nid: (
+            sum(info["weights"][i] * u_donor[donor_mesh.elements[info["host_eid"]][i]][0] for i in range(4)),
+            sum(info["weights"][i] * u_donor[donor_mesh.elements[info["host_eid"]][i]][1] for i in range(4)),
+        )
+        for nid, info in nmap_50.items()
+    }
+    d_nx50 = {
+        nid: min(1.0, max(0.0, sum(info["weights"][i] * d_donor[donor_mesh.elements[info["host_eid"]][i]] for i in range(4))))
+        for nid, info in nmap_50.items()
+    }
+    integ_nx50 = compute_uel_integrals(receiver_mesh, u_nx50, d_nx50, h_rec)
+    exc_nx50 = summarize_psi_exceedance(receiver_mesh, integ_nx50["psi_gp"], h_rec, top_n=4)
+    kkt_nx50 = evaluate_phase_kkt_and_free_solve(receiver_mesh, d_nx50, h_rec)
+
+    u_opt_a = dict(u_base)
+    d_opt_a = dict(d_base)
+    u_opt_a[7685] = u_lo
+    d_opt_a[7685] = d_lo
+    integ_opt_a = compute_uel_integrals(receiver_mesh, u_opt_a, d_opt_a, h_rec)
+    e50_gps = {gp for gp, hval in h_rec.items() if integ_nx50["psi_gp"][gp] > hval}
+    e120_gps = {gp for gp, hval in h_rec.items() if integ_opt_a["psi_gp"][gp] > hval}
+    sym_diff_gps = e50_gps ^ e120_gps
+
     return {
         "nodes_with_distinct_containing_donor_values_count": len(multi_diff_nodes),
         "affected_nodes": multi_diff_nodes,
@@ -493,6 +522,27 @@ def evaluate_node_7685_tiebreak_options(
             "interpolations because C5 tip nodes 6608 and 13278 are untied."
         ),
         "options": options,
+        "spatial_index_bin_sensitivity_nx50_vs_nx120": {
+            "nx50_exceed_count": exc_nx50["exceed_count"],
+            "nx120_option_a_exceed_count": len(e120_gps),
+            "symmetric_diff_gp_count": len(sym_diff_gps),
+            "max_abs_u_diff_mm": max(
+                max(abs(u_nx50[n][0] - u_opt_a[n][0]), abs(u_nx50[n][1] - u_opt_a[n][1]))
+                for n in receiver_mesh.nodes
+            ),
+            "max_abs_d_diff": max(abs(d_nx50[n] - d_opt_a[n]) for n in receiver_mesh.nodes),
+            "max_abs_psi_minus_h_on_diff_gps_kN_per_mm2": max(
+                max(abs(integ_nx50["psi_gp"][gp] - h_rec[gp]), abs(integ_opt_a["psi_gp"][gp] - h_rec[gp]))
+                for gp in sym_diff_gps
+            ) if sym_diff_gps else 0.0,
+            "nx50_e_tot_kNmm": integ_nx50["e_tot_kNmm"],
+            "nx50_free_nodes_d0_h0": kkt_nx50["pdas_free_count"],
+            "explanation": (
+                "SpatialIndex2D(nx=50,ny=50) (shared SpatialTransferMapper default) vs SpatialIndex2D(nx=120,ny=120)+Node7685=6437 "
+                "reorders candidate shared-edge host elements, producing <=4.34e-19 mm displacement and <=2.22e-16 damage "
+                "floating-point roundoff that flips strict psi(u0)>H0 across 245 near-threshold GPs (net 6,689 vs 6,696)."
+            ),
+        },
         "selected_rule_status": "UNRESOLVED_FOR_INDEPENDENT_REVIEW",
     }
 
@@ -529,6 +579,7 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
         "p169_ref_eval": REPO_ROOT / "results/validation/mode1_f1597/package169_reference_evaluation.json",
         "f1631_summary": REPO_ROOT / "results/validation/f1631_early_divergence_forensics_summary.json",
         "f1636_reconciliation": REPO_ROOT / "results/validation/f1636_donor_energy_reconciliation.json",
+        "cp02_prep_receipt": REPO_ROOT / "results/validation/preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json",
         "p166_u_csv": REPO_ROOT / "models/pandey_kumar_mode1/166_c5_package166_r3_c2_0_nonaccumulating_history/nodal_displacements_initial.csv",
         "p166_d_csv": REPO_ROOT / "models/pandey_kumar_mode1/166_c5_package166_r3_c2_0_nonaccumulating_history/nodal_phase_field_initial.csv",
         "p166_inc": REPO_ROOT / "models/pandey_kumar_mode1/166_c5_package166_r3_c2_0_nonaccumulating_history/initial_conditions_solution.inc",
@@ -645,6 +696,7 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
     p174_endpoint = json.loads(required_paths["p174_endpoint"].read_text(encoding="utf-8"))
     p174_telemetry = json.loads(required_paths["p174_telemetry"].read_text(encoding="utf-8"))
     p169_ref_eval = json.loads(required_paths["p169_ref_eval"].read_text(encoding="utf-8"))
+    cp02_prep_receipt = json.loads(required_paths["cp02_prep_receipt"].read_text(encoding="utf-8"))
     cp03_summary_obj = json.loads(required_paths["cp03_summary_json"].read_text(encoding="utf-8"))
     f1631_summary = json.loads(required_paths["f1631_summary"].read_text(encoding="utf-8"))
 
@@ -988,6 +1040,7 @@ def build_f1640_non_executable_definition(
         "cp02_d_csv": REPO_ROOT / "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/nodal_phase_field_initial.csv",
         "cp02_h_inc": REPO_ROOT / "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/initial_conditions_solution.inc",
         "cp02_acceptance_report": REPO_ROOT / "results/validation/package163_r3_c5_continuation_acceptance_report.json",
+        "cp02_prep_receipt": REPO_ROOT / "results/validation/preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json",
         "p169_reference_evaluation": REPO_ROOT / "results/validation/mode1_f1597/package169_reference_evaluation.json",
         "isoparametric_gp_transfer": REPO_ROOT / "scripts/state_transfer/isoparametric_gp_transfer.py",
         "nodal_spatial_mapper": REPO_ROOT / "scripts/state_transfer/c3_int_to_c4_spatial_mapping.py",
@@ -1015,6 +1068,7 @@ def build_f1640_non_executable_definition(
     p169_ref_a = p169_ref["extracted_observables"]["reference_a"]
     p169_cmp = p169_ref["comparisons"]["Reference_A_vs_C5_R3"]
     cp02_acc = json.loads(dep_paths["cp02_acceptance_report"].read_text(encoding="utf-8"))
+    cp02_prep_receipt = json.loads(dep_paths["cp02_prep_receipt"].read_text(encoding="utf-8"))
 
     opt_a = opts["option_a_min_donor_eid_lower_6437"]
     opt_b = opts["option_b_max_donor_eid_upper_6551"]
@@ -1117,7 +1171,7 @@ def build_f1640_non_executable_definition(
                 "Verify clean-checkout dependency tracking via git ls-files (zero reliance on untracked GAP-TRI-08/GAP-TRI-10 paths).",
                 "Verify CP02 donor inputs (13,278 nodes, 51,984 GPs) match converged_checkpoint_02.json (0.0 diff) and have 0 PDAS free nodes.",
                 "Verify C6 mesh topology (15,252 CPE4, 15,559 physical nodes + RP 999999, 61,008 GPs, 96 seam pairs) and held N_RP BC u_y == 0.0018653125442191958 mm (0.0 forward advance).",
-                "Verify 100% node/GP coverage (0 rejected, 0 flank violations on slit pairs), 0 <= d0 <= 1, H0 >= 0, >99% nonuniform H0 elements, and initial t0 integral conservation (|Delta E_tot| <= 2%, |Delta int_H| < 0.01%).",
+                "Verify 100% node/GP coverage (0 rejected, 0 flank violations on slit pairs), 0 <= d0 <= 1, H0 >= 0, >99% nonuniform H0 elements, and initial t0 integral conservation (predeclared |Delta E_tot| <= 2%; proposed pre-build transfer check |Delta int_H| < 0.01% [proposed diagnostic check, NOT an existing predeclared acceptance gate]).",
                 "Verify chosen Node 7685 rule (Option A, B, or C) deterministically reproduces the pinned u0/d0/E_el/E_frac/psi_max values.",
                 "Dry-run assembly/schema validation only after independent review authorizes a separate executable package-preparation task; datachecks and 1-job PBS execution require their own subsequent qualified authorization.",
             ],
@@ -1135,9 +1189,10 @@ def build_f1640_non_executable_definition(
                 "e_tot_kNmm": split_rec["authoritative_uel_quadrature_from_committed_p167_ics"]["e_tot_kNmm"],
                 "int_h_kN": float(cp02_audit["integrals"]["int_h_kN"]),
                 "free_nodes_d0_h0": int(cp02_audit["phase_kkt_and_free_solve"]["pdas_free_count"]),
-                "delta_d": 1.4817222449003964e-06,
-                "delta_u_mm": 9.892845747238796e-10,
-                "delta_h_kN_per_mm2": 9.68011540898317e-05,
+                "delta_d": float(cp02_prep_receipt["evaluations"]["delta_d"]),
+                "delta_u_mm": float(cp02_prep_receipt["evaluations"]["delta_u_mm"]),
+                "delta_h_kN_per_mm2": float(cp02_prep_receipt["evaluations"]["delta_h_MPa"]),
+                "outer235_source_artifact": "results/validation/preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json",
                 "causal_status": "VERIFIED_DONOR_ACCEPTANCE_REF_A_PASS",
             },
             {
