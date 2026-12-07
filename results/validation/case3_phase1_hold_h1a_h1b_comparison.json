@@ -1,0 +1,154 @@
+{
+  "experiment": "PHASE1_C0_TO_C1_HOLD_DISPLACEMENT_COMPARISON",
+  "execution_environment": "Local Windows 11 PC, Abaqus 2024, Intel Fortran Compiler 2026.0 (ifx), 1 CPU serial",
+  "donor_provenance": {
+    "donor_state_json": "models/pandey_kumar_mode1/298_method_c_case3_defect_resolution_r1/fixtures/PK_METHOD_C_CASE3_COARSE_JOB1_state_corrected.json",
+    "donor_state_sha256": "9FEC7FA8F97F6043E175F7754EAADB3F879D6FC8A2DD03FA52BFC74AEC524862",
+    "donor_phys_inp": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_PHYS.inp",
+    "donor_phys_sha256": "29AF8622A20C006F31B488CCED8E0C054749CB243ACB0F2B2D9CBEF35067CCDD",
+    "receiver_phys_inp": "models/pandey_kumar_mode1/298_method_c_case3_defect_resolution_r1/fixtures/PK_METHOD_C_CASE3_CYCLE1_PHYS_6835.inp",
+    "receiver_phys_sha256": "CC859F22DC59B3B840ED5E1F0D7AB7B3E9C7A5F4C0D1D5AEC040E913130EE5A4",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "step_name": "Step-2",
+    "increment": 12,
+    "step_time": 0.016855476424098015,
+    "donor_terminal_u2_mm": 0.05611011013388634,
+    "donor_terminal_rf2_kN": 4.241979122161865,
+    "donor_peak_rf2_kN": 4.331821441650391,
+    "donor_step1_rf2_kN": 3.928812265396118,
+    "donor_e_el_kNmm": 0.11900896,
+    "donor_e_frac_kNmm": 0.0057432253,
+    "donor_e_tot_kNmm": 0.12475218,
+    "donor_tip_x_mm": 10.514647483825684,
+    "donor_tip_y_mm": 69.95085144042969,
+    "mapped_initial_tip_x_mm": 10.4592381,
+    "mapped_initial_tip_y_mm": 69.9430161
+  },
+  "deck_diff_count": 4,
+  "deck_diffs": [
+    {
+      "line": 6,
+      "h1a": "** Hold at u2 = 0.0500000000 mm, advancing to u2 = 0.0600000000 mm",
+      "h1b": "** Hold at u2 = 0.0561101101 mm, advancing to u2 = 0.0661101101 mm"
+    },
+    {
+      "line": 9,
+      "h1a": "Method C Case 3 Cycle 1 Deck (Hold u2=0.0500000000mm -> Advance u2=0.0600000000mm)",
+      "h1b": "Method C Case 3 Cycle 1 Deck (Hold u2=0.0561101101mm -> Advance u2=0.0661101101mm)"
+    },
+    {
+      "line": 48086,
+      "h1a": "N_RP, 2, 2, 0.0500000000",
+      "h1b": "N_RP, 2, 2, 0.0561101101"
+    },
+    {
+      "line": 48103,
+      "h1a": "N_RP, 2, 2, 0.0600000000",
+      "h1b": "N_RP, 2, 2, 0.0661101101"
+    }
+  ],
+  "runs": {
+    "h1a": {
+      "label": "Experiment H1-A (Legacy hardcoded hold u2=0.0500 mm)",
+      "job_name": "PK_C3_PHASE1_H1A_LEGACY_HOLD",
+      "inp_sha256": "F7FDF8ABEA704FE35889AD5194017C4D6343B6FC93051DD8FE50DB0AAD582CC6",
+      "datacheck": {
+        "rc": 0,
+        "walltime_s": 37.867,
+        "pass": true
+      },
+      "prescribed_hold_u2_mm": 0.05,
+      "prescribed_target_u2_mm": 0.06,
+      "solver": {
+        "rc": 0,
+        "walltime_s": 346.0,
+        "cpu_time_s": 303.0,
+        "total_converged_increments": 203,
+        "cutback_floor_reached": false,
+        "step1_hold": {
+          "u2_mm": 0.05000000074505806,
+          "rf2_kN": 3.7622125148773193,
+          "rf2_continuity_vs_c0_terminal_pct": -11.309970970343661,
+          "rf2_continuity_vs_c0_step1_pct": -4.2404609654211,
+          "e_el_kNmm": 0.09405531,
+          "e_frac_kNmm": 0.0058477429,
+          "e_tot_kNmm": 0.099903053,
+          "e_el_delta_vs_c0_pct": -20.967875023863744,
+          "e_frac_delta_vs_c0_pct": 1.8198415444367184,
+          "e_tot_delta_vs_c0_pct": -19.91879179987075,
+          "d_elem_max": 1.0048314332962036,
+          "delta_d_min": -0.02193822490421271,
+          "delta_d_max": 0.1128645725534203,
+          "delta_d_rms": 0.006330650588310464,
+          "healing_elems_lt_1e4": 2047,
+          "tip_x_elem_095_mm": 10.580123901367188,
+          "tip_y_elem_095_mm": 69.98812866210938,
+          "tip_advance_during_hold_mm": 0.12088580136718718
+        },
+        "step2_advance_terminal": {
+          "u2_mm": 0.05999999865889549,
+          "rf2_kN": 3.617448568344116,
+          "dat_terminal_u2_mm": 0.06,
+          "dat_terminal_rf2_kN": 3.6174485,
+          "e_el_kNmm": 0.10852344,
+          "e_frac_kNmm": 0.026100239,
+          "e_tot_kNmm": 0.13462368,
+          "d_elem_max": 1.0007215738296509,
+          "tip_x_elem_095_mm": 15.318496704101562,
+          "tip_y_elem_095_mm": 69.84391021728516
+        }
+      }
+    },
+    "h1b": {
+      "label": "Experiment H1-B (Corrected actual terminal hold u2=0.0561101101 mm)",
+      "job_name": "PK_C3_PHASE1_H1B_CORRECTED_HOLD",
+      "inp_sha256": "07E06A06D0BFA5DA75D29B6823F42EC98B0CC8656E9336C592FFFA93530657C8",
+      "datacheck": {
+        "rc": 0,
+        "walltime_s": 37.49,
+        "pass": true
+      },
+      "prescribed_hold_u2_mm": 0.0561101101,
+      "prescribed_target_u2_mm": 0.0661101101,
+      "solver": {
+        "rc": 0,
+        "walltime_s": 64.0,
+        "cpu_time_s": 56.0,
+        "total_converged_increments": 12,
+        "cutback_floor_reached": true,
+        "step1_hold": {
+          "u2_mm": 0.05611011013388634,
+          "rf2_kN": 4.221962928771973,
+          "rf2_continuity_vs_c0_terminal_pct": -0.4718597808584123,
+          "rf2_continuity_vs_c0_step1_pct": 7.461559463093814,
+          "e_el_kNmm": 0.11844741,
+          "e_frac_kNmm": 0.0058477429,
+          "e_tot_kNmm": 0.12429515,
+          "e_el_delta_vs_c0_pct": -0.47185522837943805,
+          "e_frac_delta_vs_c0_pct": 1.8198415444367184,
+          "e_tot_delta_vs_c0_pct": -0.36635031147352376,
+          "d_elem_max": 1.0048314332962036,
+          "delta_d_min": -0.02193822490421271,
+          "delta_d_max": 0.1128645725534203,
+          "delta_d_rms": 0.006330650588310464,
+          "healing_elems_lt_1e4": 2047,
+          "tip_x_elem_095_mm": 10.580123901367188,
+          "tip_y_elem_095_mm": 69.98812866210938,
+          "tip_advance_during_hold_mm": 0.12088580136718718
+        },
+        "step2_advance_terminal": {
+          "u2_mm": 0.05613148957490921,
+          "rf2_kN": 4.124562740325928,
+          "dat_terminal_u2_mm": 0.056131489,
+          "dat_terminal_rf2_kN": 4.1245629,
+          "e_el_kNmm": 0.11575893,
+          "e_frac_kNmm": 0.0081032917,
+          "e_tot_kNmm": 0.12386222,
+          "d_elem_max": 1.0027825832366943,
+          "tip_x_elem_095_mm": 11.24950122833252,
+          "tip_y_elem_095_mm": 69.96875
+        }
+      }
+    }
+  }
+}

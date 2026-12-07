@@ -1,0 +1,106 @@
+{
+  "experiment": "PHASE3_C48_TO_C49_TRIANGLE_GP_TRANSFER_COMPARISON",
+  "execution_environment": "Local Windows 11 PC, Abaqus 2024, Intel Fortran Compiler 2026.0 (ifx), 1 CPU(s)",
+  "deck_isolation": {
+    "total_lines": 160102,
+    "non_ic_diffs": 0,
+    "ic_diffs": 2656
+  },
+  "donor_c48_reference": {
+    "u2_mm": 0.2894,
+    "rf2_kN": 2.311824,
+    "e_el_kNmm": 0.33452,
+    "e_frac_kNmm": 0.26196,
+    "e_tot_kNmm": 0.59648
+  },
+  "runs": {
+    "c49_legacy_gp": {
+      "label": "Control C49 (Legacy c3_orch.transfer_gp_history)",
+      "job_name": "PK_C3_PHASE3_C49_LEGACY_GP",
+      "inp_sha256": "69D79E2D27D90474F6AE2E2C56EA53A959BB74ED18623C2772271342B7DCD09E",
+      "datacheck": {
+        "rc": 0,
+        "walltime_s": 39.577,
+        "pass": true
+      },
+      "solver": {
+        "rc": 0,
+        "walltime_s": 84.0,
+        "cpu_time_s": 71.0,
+        "total_converged_increments": 15,
+        "cutback_floor_reached": false,
+        "step1_hold": {
+          "u2_mm": 0.28940001130104065,
+          "rf2_kN": 2.2976434230804443,
+          "rf2_delta_pct": -0.6133934468867771,
+          "e_el_kNmm": 0.332469,
+          "e_frac_kNmm": 0.263682,
+          "e_tot_kNmm": 0.596151,
+          "e_el_delta_pct": -0.6131173024034346,
+          "e_frac_delta_pct": 0.6573522675217595,
+          "e_tot_delta_pct": -0.05515692060086235,
+          "delta_d_min": -0.07278226794858011,
+          "healing_elems_lt_1e4": 12277,
+          "healing_elems_lt_1e3": 7208
+        },
+        "step2_advance_terminal": {
+          "u2_mm": 0.2999880611896515,
+          "rf2_kN": 1.6194970607757568,
+          "dat_u2_mm": 0.29998805,
+          "dat_rf2_kN": 1.619497,
+          "e_el_kNmm": 0.24290878,
+          "e_frac_kNmm": 0.32108354,
+          "e_tot_kNmm": 0.56399232,
+          "delta_d_min": -0.07277830423970255,
+          "healing_elems_lt_1e4": 8723,
+          "far_side_d_max": 0.9999143481254578,
+          "tip_x_elem_095_mm": 53.179935455322266
+        }
+      }
+    },
+    "c49_patched_r2": {
+      "label": "Patched C49 (Package 297 R2 shared-engine GP transfer)",
+      "job_name": "PK_C3_PHASE3_C49_PATCHED_R2",
+      "inp_sha256": "4C3B098A9BE3A63423040E2BCE50BCEE22CDBE38F53295623D026A04143822C5",
+      "datacheck": {
+        "rc": 0,
+        "walltime_s": 39.581,
+        "pass": true
+      },
+      "solver": {
+        "rc": 0,
+        "walltime_s": 83.0,
+        "cpu_time_s": 71.0,
+        "total_converged_increments": 15,
+        "cutback_floor_reached": false,
+        "step1_hold": {
+          "u2_mm": 0.28940001130104065,
+          "rf2_kN": 2.297205924987793,
+          "rf2_delta_pct": -0.6323178153789878,
+          "e_el_kNmm": 0.3324057,
+          "e_frac_kNmm": 0.26380788,
+          "e_tot_kNmm": 0.59621359,
+          "e_el_delta_pct": -0.6320399378213435,
+          "e_frac_delta_pct": 0.7054054054053933,
+          "e_tot_delta_pct": -0.04466369366953631,
+          "delta_d_min": -0.07338999690671,
+          "healing_elems_lt_1e4": 11198,
+          "healing_elems_lt_1e3": 6571
+        },
+        "step2_advance_terminal": {
+          "u2_mm": 0.29998764395713806,
+          "rf2_kN": 1.61994469165802,
+          "dat_u2_mm": 0.29998763,
+          "dat_rf2_kN": 1.6199447,
+          "e_el_kNmm": 0.24297556,
+          "e_frac_kNmm": 0.32108187,
+          "e_tot_kNmm": 0.56405743,
+          "delta_d_min": -0.07338552655835184,
+          "healing_elems_lt_1e4": 7781,
+          "far_side_d_max": 0.9999159574508667,
+          "tip_x_elem_095_mm": 53.179935455322266
+        }
+      }
+    }
+  }
+}
