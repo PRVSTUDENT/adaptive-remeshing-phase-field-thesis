@@ -1,0 +1,283 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-GAP10-PROP-20261207-001",
+
+  "task_id": "METHOD-C-GAP-F1640-10-REPAIR-PROPOSAL-20261207",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_c5_c6_f1640_offline_diagnostic_and_followup_definition",
+
+      "numerical_uncertainty": "100% OFFLINE user governance decision gate (0 PBS submissions, 0 solver runs, 0 datachecks, 0 edits to scripts/controller/*, .agents/scripts/*, configs/controller/*, scripts/hpc/*, opdef registration_status, package 294, package 295, shared engines, or frozen UEL CE8D5EDC, 0 fabricated receipts; GAP-F1640-10 preserved OPEN). The reviewed repair proposal (commit ecd110a7) is presented to the user with Options R1/R2 for explicit decision. Whether the F1642 execution path unblocks remains PLANNED/UNRESOLVED until the user explicitly chooses Option R1 (apply R1-R4 + install Tampermonkey v1.6.0 + one fresh attested F1642 review) or Option R2 (explicit waiver for Invoke-Mode1Execution.ps1 on committed review 472DB9B6...).",
+
+      "expected_numerical_result": "Present the APPROVED repair proposal and Options R1/R2 to the user for explicit governance decision, then WAIT for that decision with the exact resume condition (user selects R1 or R2); no controller modification, datacheck, or PBS submission occurs until the decision is given, and the Stage C C48->C49 diagnostic remains separately authorized and unaffected.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent critical review of commit ecd110a7812a1a7bfb141cd2552979448437b2d0 ('docs(governance): prepare non-executable GAP-F1640-10 signed-receipt dispatcher repair proposal (0 controller edits, 0 HPC)'). Muse verified all 5 artifact SHAs, confirmed the non-executable boundary in the diff (11 files, all additions plus coordination bookkeeping; zero controller/dispatcher/opdef/hpc/294/295/UEL/state_transfer changes), and independently re-verified the proposal's empirical core by running the committed dispatcher code: the F1640 packet fingerprint is exactly CE5B23DE..., its canonical size is exactly 20,924,996 B, and the compact reconstruction is ~21.5 KB (~971x, well under the ~40 KB composer budget). The diagnosis is sound and adds one genuine new catch — the hardcoded timeout=360 at review_dispatcher.py L402/L409, which would have defeated a lone -TimeoutMinutes raise. R1 (HASH_MANIFEST_POINTER_V2, fail-closed STALE_EVIDENCE preserved), R2 (25 min default with the 1620 s subprocess ceiling), R3 (Tampermonkey v1.6.0 DOM capture with fail-closed MISSING_BRIDGE_DOM_PROVENANCE / MODEL_PROVENANCE_CONFLICT and authoritative attest injection), and R4 (Ed25519 trust boundary honestly stated as tamper-detection at Tier-1, with Tier-2 isolation and rotation) are all technically coherent, and the validation plan (isolated tmp_path fixtures, negative fail-closed tests, truthful Options R1/R2 with no retroactive fabrication) is the right shape. All 32 pytest tests pass in Muse's layout (3/3 new + 23/23 dispatcher + 6/6 F1642). The proposal is APPROVED as a proposal for user decision. The next step is option (a): pause and present the reviewed proposal with Options R1/R2 to the user for explicit governance decision before any controller modification or F1642 submission — option (b) would apply controller diffs before that decision, contradicting the sequencing the F1642 review set, and the R1-vs-R2 choice turns on the user's own workstation (Tampermonkey install, private-key handling, signer account), which only the user can decide. The Stage C C48->C49 diagnostic remains separately authorized and unaffected. Master goal stays OPEN.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit ecd110a7812a1a7bfb141cd2552979448437b2d0 exists and all 5 artifact SHAs match; non-executable boundary respected",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Commit verified via blobless clone (2026-12-07 13:13:58 +0100). All 5 SHAs recomputed from commit-pinned downloads and matched exactly (proposal MD D5897514, proposal JSON 563BA20B, new test 99011FB1, F1642 validated-response 472DB9B6, session C4AB929E). Diff 30542818..ecd110a7 touches 11 files (1,269 insertions, 18 deletions: the proposal doc, proposal JSON, new test, the F1642 request/transaction/validated-response records, the session file, and coordination bookkeeping ACTIVE_TASK/ARTIFACT_REGISTRY/CURRENT_STATE/TASK_LEDGER); the only f42_mixed_uel.for in the diff is none. No scripts/controller, .agents/scripts, configs/controller, scripts/hpc, operation_definitions, 294, 295, shared-engine, or UEL file changed; HPC accounting unchanged (0 submissions, 0 datachecks, 0 solver runs, 0 receipts fabricated)."
+
+    },
+
+    {
+
+      "claim": "All 15 pinned referenced source SHAs verified unmodified",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 15 SHAs from the commit and matched the proposal JSON exactly (review_dispatcher 5E1C72D9, attest_review 44696DC7, Invoke-IndependentReviewBridge 91A47DFE, Initialize-ReviewBridgeKeys DAE97F71, review_bridge_public.pem 0A3A774F, Invoke-ChatGPTBridge 411B24BD, Bridge-ResearchContract F548916E, Invoke-Mode1Execution 3775975C, test_review_dispatcher 4CA78E92, F1640 opdef 9E888CB4, 294 authorization B30FD4F7, 295 authorization 9952369C, 295 UEL CE8D5EDC, GAPS validated-response 979BD99D, F1642 validated-response 472DB9B6). The MD table lists 14 rows and omits the 295 UEL, which the JSON pins; the UEL is covered by the boundary statement (see GAP-GAP10-PROP-01). File sizes in the table match except the 294 authorization (see same gap)."
+
+    },
+
+    {
+
+      "claim": "R2 line numbers verified in source, including the newly caught secondary timeout",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Invoke-IndependentReviewBridge.ps1 L74 is exactly '$reply=Invoke-ChatGPTBridge -PromptText $prompt -HandoffId $request.correlation_id -TimeoutMinutes 5 -RequireHeartbeat'. review_dispatcher.py L402 and L409 are the two self.ps(...) calls each with timeout=360 (resume path and fresh path). The secondary 360 s defect is real: raising -TimeoutMinutes alone would still have Python kill PowerShell at 360 s, and the observed 623 s F1642 review latency exceeds both limits. L65 of Invoke-IndependentReviewBridge.ps1 is the 'Never invent placeholders' provenance instruction, and commit 6ebc669c6 (2026-11-24 16:20:21 +0100) exists with the cited date."
+
+    },
+
+    {
+
+      "claim": "Blocker 1 inline-evidence design verified in source",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "review_dispatcher.py L108-116 reads the full UTF-8 text of every source into body['evidence'] with only a 5,000,000-byte per-file cap and no total-packet ceiling, exactly as diagnosed. review_dispatcher.py L3-4 states 'The scientific author must not control that worker's signing key.' verify_receipt (L128-138) and attest_review.py L83-108 both strictly require non-empty rationale, assistant_message_id, and conversation_url matching https://chatgpt.com/c/[A-Za-z0-9-]+, and reviewer == 'ChatGPT-independent-review' — confirming the provenance deadlock as stated."
+
+    },
+
+    {
+
+      "claim": "F1640 packet measurements reproduced exactly from the committed dispatcher code; the 395 B GAPS-vs-proposal difference is a serialization difference, not a discrepancy",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran packet(root, 'method_c_c5_c6_f1640_hpc_datacheck_and_single_job') in a commit-pinned layout: fingerprint exactly CE5B23DEBE2BCDBE20D10CC259037986EF42987FC1543CFF0D27F4D8395BAA91, canonical(body) exactly 20,924,996 B (the proposal's number), json.dumps(body) exactly 20,925,391 B (the GAPS review's number — Python default separators add 395 B), 27 evidence entries. The compact R1 reconstruction (evidence replaced by 27 hash references) measures 21,560 B by the proposed diff's construction (evidence={}) and 21,546 B by the test's construction (evidence key dropped) — a 14 B / 0.06% difference, both ~971x and both far under the 65,536 B threshold (see GAP-GAP10-PROP-02)."
+
+    },
+
+    {
+
+      "claim": "F1642 package byte totals reproduced exactly",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Sum of the 18 files in 295_f1642_c6_cp02_held_load_opt_c_r1 is exactly 23,955,064 B; largest file F1642_ITER1_PHASE.inp is exactly 4,016,655 B, matching the proposal's measurements."
+
+    },
+
+    {
+
+      "claim": "Ed25519 public key verified; no private key material in the repository tree",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "configs/controller/review_bridge_public.pem is 113 B, hash 0A3A774FC4F56528A907424D483D11FF45496FA8E61C82BF1491D901B6FCDE88, containing only a BEGIN PUBLIC KEY block. A filename scan of the full tree at ecd110a7 finds no private-key file; the only .pem is the public key. Initialize-ReviewBridgeKeys.ps1 L4/L18 provisions the private key at %USERPROFILE%\\.config\\adaptive-remeshing\\review_bridge_ed25519.key and L41 generates it via Ed25519PrivateKey.generate(), confirming the workstation-side provisioning mechanism in source. Whether the private key file exists on the workstation is REPORTED_ONLY (proposal JSON asserts true)."
+
+    },
+
+    {
+
+      "claim": "Last review-dispatch commit date verified",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Commit af0588517682a30840d99bd9dd8bb2a0b57ce0b3 exists, dated 2026-11-07 14:17:14 +0100, consistent with the proposal's 'no signed receipt since 2026-11-07' claim (zero receipts in project_coordination/review_dispatch/ since then was established in the GAPS review)."
+
+    },
+
+    {
+
+      "claim": "32 pytest tests pass in Muse's layout (3/3 new + 23/23 dispatcher + 6/6 F1642)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran all three suites in a commit-pinned layout (venv: pytest 9.2.0, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, cryptography 51.0.1 installed for the dispatcher tests): 32 passed in 53.74 s (handoff claims 48.48 s; the difference is machine/layout speed, not result). Two initial collection failures were layout gaps only — missing scripts/controller, configs, .agents, and scripts/hpc files in the scratch layout — and each was resolved by checking out the pinned file; the final run is clean. The new test_02 reproduces the packet fingerprint, the 20,924,996 B canonical size, the 21,546 B compact size under its construction, and the 23,955,064 B package total from committed files."
+
+    },
+
+    {
+
+      "claim": "Predecessor F1642 validated-response is Muse's own F1642 review verbatim",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed HND-METHODC-F1642-PKG-20261207-001.validated-response.json hashes 472DB9B6F7569A301676DFA0BB70A35E8599E0586D4670EE075390AFE04555C3 as cited, with decision APPROVE, master_goal_status OPEN, correlation HND-METHODC-F1642-PKG-20261207-001, next_operation method_c_c5_c6_f1640_offline_diagnostic_and_followup_definition, next_instruction beginning 'Prepare OFFLINE ONLY a bounded GAP-F1640-10 repair proposal', and gaps GAP-F1642-PKG-01/02 + GAP-F1640-10 + GAP-F1640-EXEC-03 + GAP-C5C6-06 + GAP-TRI-04/05/08/09/10 — Muse's F1642 review verbatim."
+
+    },
+
+    {
+
+      "claim": "R3 and R4 designs are technically coherent as proposed (read from the proposal text, not executed)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "R3: the proposed attest_review.py diff reads conversation_url/assistant_message_id authoritatively from the Tampermonkey v1.6.0 bridge archive, fails closed MISSING_BRIDGE_DOM_PROVENANCE on absence/malformed URL, fails closed MODEL_PROVENANCE_CONFLICT on disagreement with the inner model JSON, injects the DOM values plus provenance_source before validate_decision(), and maps review_summary to rationale only when rationale is empty — all fail-closed, no placeholder fabrication. The v1.6.0 userscript snippet reads window.location.origin+pathname and closest('[data-message-id]') with a PROVENANCE_UNAVAILABLE fail-closed status; the userscript lives outside the repo, so installation cannot be verified here. R4: Tier-1 NTFS ACL hardening is honestly stated as tamper-detection rather than full separation, Tier-2 dedicated signer account isolation is the recommended separation, and rotation archives the retiring public key under retired_keys/ so historical receipts stay verifiable. The R1 mode selector (INLINE_TEXT_V1 below 65,536 B total for backward compatibility, HASH_MANIFEST_POINTER_V2 above, fingerprint still committing all hashes and references) preserves the fail-closed STALE_EVIDENCE check."
+
+    },
+
+    {
+
+      "claim": "Tampermonkey v1.5.0 outer JSON has exactly the 5 cited keys; Muse latencies 248/355/623 s; workstation private key exists",
+
+      "status": "REPORTED_ONLY",
+
+      "detail": "These rest on the live bridge archive (response_20261207_125530_HND-METHODC-F1642-PKG-20261207-001.json) and the user's workstation, neither of which is in the repository, so Muse could not re-verify them. They are consistent with what Muse observed: the F1642 review turn itself took roughly 8-10 minutes of verification work, matching the claimed 623 s, and the DIAG review turn spanned roughly 26-30 minutes wall-clock. The three PowerShell suites (bridge research contract 49 checks, AGY policy, thesis bridge) also remain REPORTED_ONLY — no PowerShell exists on this VM — the same standing caveat as every prior review."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-GAP10-PROP-01",
+
+      "severity": "NOTE",
+
+      "description": "Proposal MD Section 0 size column is wrong for one row and the table is incomplete: the 294 authorization JSON is listed as 3513 B but the file is 3688 B (its SHA B30FD4F7 is verified correct, so this is a size-column error only, not a verification failure), and the table has 14 rows while the proposal JSON pins 15 sources — the 295 UEL (CE8D5EDC) is in the JSON and the boundary statement but missing from the table. Correct both at implementation time so the table matches the JSON inventory exactly."
+
+    },
+
+    {
+
+      "gap_id": "GAP-GAP10-PROP-02",
+
+      "severity": "NOTE",
+
+      "description": "Compact-packet construction differs by 14 B between the three artifacts: the new test drops the 'evidence' key and asserts 21,546 B, while the proposed R1 diff emits evidence={} which measures 21,560 B (the 14 B is exactly the '\"evidence\":{},' entry); the MD design also mentions an optional 'github_blob_url' per reference that the proposed diff does not include. All variants are ~971x and far under 65,536 B, so the conclusion is unaffected — but reconcile MD, diff, and test at implementation time so the asserted size matches the shipped code exactly."
+
+    },
+
+    {
+
+      "gap_id": "GAP-GAP10-PROP-03",
+
+      "severity": "NOTE",
+
+      "description": "R1's pinned_commit_sha is None for the F1640 opdef: the operation definition carries no commit_sha field, so the compact packet for F1640 would lack the pinned-commit pointer unless the opdef is updated to carry one. Verification is unaffected (all 27 references still carry full SHA-256 digests and the fingerprint commits them), but the implementation should either add commit_sha to the opdef or document that the pointer is absent for F1640."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-10",
+
+      "severity": "GOVERNANCE",
+
+      "description": "Carried OPEN: this review APPROVES the repair proposal for user decision; it does not repair the deadlock. No controller, dispatcher, or opdef file may be modified, and no F1642 datacheck or PBS submission may proceed, until the user explicitly chooses Option R1 or Option R2 and the chosen path is itself reviewed after implementation/validation."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-EXEC-03",
+
+      "severity": "SCIENCE",
+
+      "description": "Carried OPEN: no stationary unpropagated equilibrium on C6 at CP02 held load has been demonstrated (F1640 1426465 NONCONVERGED @ Outer 140). F1642 is the discriminating test of the asymmetric-tip hypothesis; its outcome is PLANNED/UNRESOLVED until an authorized run executes."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-06",
+
+      "severity": "NOTE",
+
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE; mitigated by Muse's independent re-runs from commit-pinned downloads in a fresh layout."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Carried: Stage C gates on C48->C49, milder than worst-case C49->C50. A null result at C48->C49 does not bound the worst case; the Stage C report must state whether a C49->C50 check is warranted; do not run it without a further review."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Carried: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-08",
+
+      "severity": "NOTE",
+
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-09",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-10",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "PAUSE and present this reviewed GAP-F1640-10 repair proposal to the user for explicit governance decision — option (a): do NOT modify any controller, dispatcher, or opdef file, do NOT run any datacheck, and do NOT submit any PBS job until the user decides. Present exactly two options with their consequences: Option R1 (Recommended — Clean Forward Attestation): apply R1-R4 + install Tampermonkey v1.6.0 + run ONE fresh attested independent review of F1642 through the repaired v1.6.0 bridge so review_dispatcher --check-review passes natively with real DOM provenance and Ed25519 signature (0 fabricated provenance); or Option R2 (Explicit User Governance Decision): the user explicitly authorizes executing F1642 via scripts/hpc/Invoke-Mode1Execution.ps1 directly on the committed validated Muse review 472DB9B6... under the standing JOB-FIRST policy while keeping review_dispatcher --check-review strictly fail-closed until v1.6.0 is installed. WAIT for the user's explicit choice of R1 or R2 — that choice is the resume condition; do not infer it, do not apply the repo-side diffs meanwhile (option (b) is NOT authorized), and do not treat this pause as a stall. Once the user decides, send the decision as a handoff to Muse for review before acting on it. The Stage C C48->C49 single-remesh diagnostic remains separately authorized and unaffected. The master goal remains OPEN."
+
+}
