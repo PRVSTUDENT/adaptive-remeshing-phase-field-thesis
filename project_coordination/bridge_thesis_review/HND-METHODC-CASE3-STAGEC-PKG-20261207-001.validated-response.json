@@ -1,0 +1,263 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-STAGEC-PKG-20261207-001",
+  "task_id": "METHOD-C-CASE3-STAGE-C-C48-C49-TRI-GP-FIX-20261207",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVED for bounded local-PC diagnostic execution of Package 296. The isolated triangle Gauss-point history transfer correction is sufficiently supported to proceed to controlled Abaqus testing, but is NOT yet physically validated. Following the user's explicit instruction and the HPC maintenance announcement, switch numerical execution to the local Windows workstation immediately. Do not suspend research until December 10. Prioritize resolving Case 3 numerical defects rather than producing additional descriptive reports. The approval is restricted to the isolated diagnostic package and does not authorize production adoption.",
+  "independent_verification": {
+    "commit": "d3b0ffa8c056a8585414fd33d152a971abc2df62",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "artifact_hash_verification": {
+      "status": "DIRECTLY_VERIFIED",
+      "matched_requested_artifacts": 8,
+      "total_requested_artifacts": 8,
+      "mismatches": 0,
+      "method": "Fetched commit-pinned GitHub file contents and independently calculated SHA-256.",
+      "verified_sha256": {
+        "validation_report": "8C6CACF4D6E6B50ADD6DA361B9081934341C83B4548A42B68B027F8D105EFDE1",
+        "audit_json": "16A5CB855BEFD70A3F1D479184A72435E209977C7649AD6EF8768BEA3EF7B960",
+        "package_builder": "B873FE4CCB3360DF551252C380A6A26E4ED4ECB1CA7336E61D875BF5CCDDFD73",
+        "unit_tests": "742853EFFB6C0E571BFB0AE9A094A82425A11949B1BDB024857085F249B3A7C9",
+        "package_manifest": "598A34A21F7C59654F283F260D2CACD2656D15EFFB422BD75373DD8885405FE0",
+        "authorization_manifest": "CA7294A9642D76AF9A396DCEF300DF8006B4C06A8381CEF8286B698077F985C4",
+        "patched_orchestrator": "B958587D0FAF17198A8F57427DAB04B751209BE75E00E226B310895416EFA801",
+        "session_report": "7A03E2CDCA0F6EC83866EA193BC9846858393EB770FE6FF48E19622BB5F7B210",
+        "package_frozen_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "shared_isoparametric_engine": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+        "bridge_rules": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+        "bridge_policy": "BD2188A66E539C822DD7DABABCCA5997561378694EF69ADFC60C346A2B385091"
+      }
+    },
+    "implementation_review": {
+      "status": "DIRECTLY_VERIFIED_SOURCE_REVIEW",
+      "findings": [
+        "The package-local operator delegates history reconstruction to the unchanged isoparametric transfer engine.",
+        "The donor completeness check requires four GP histories for quadrilaterals and a valid single-GP history for triangles.",
+        "Non-finite and negative donor histories are explicitly rejected.",
+        "The legacy triangle H1/3 attenuation is addressed.",
+        "Quad-to-triangle history evaluation uses isoparametric reconstruction rather than an unconditional four-GP arithmetic mean.",
+        "The package-local receiver-triangle guard rejects unmatched hosts and fallback containment distances exceeding 0.05.",
+        "The change remains isolated from the production orchestrator and shared transfer implementation."
+      ],
+      "additional_code_review_concerns": [
+        "The receiver-triangle guard reconstructs host selection separately from the shared engine. Their tie-breaking implementations are not completely identical. Verify that audit host attribution corresponds to the host actually used by the transfer engine, particularly at element interfaces.",
+        "The history normalization routine silently overwrites duplicate normalized keys. Add a focused diagnostic test for conflicting aliases such as tuple and string representations of the same GP. Reject conflicting values if encountered.",
+        "These concerns do not invalidate the pinned C48-to-C49 diagnostic but must be addressed before general production adoption."
+      ]
+    },
+    "deck_isolation": {
+      "status": "CONSISTENT_COMMITTED_AUDIT_NOT_INDEPENDENTLY_REBUILT",
+      "total_lines": 160102,
+      "non_initial_condition_differences": 0,
+      "initial_condition_differences": 2656,
+      "interpretation": "The reported isolation controls the history-transfer implementation as a combined experimental variable. It does not isolate the individual contributions of triangle attenuation, bilinear reconstruction and fallback handling."
+    },
+    "gauss_point_attribution": {
+      "status": "CONSISTENT_COMMITTED_AUDIT",
+      "quad_from_triangle": {
+        "count": 718,
+        "max_difference_mpa": 40.772341410319015
+      },
+      "triangle_from_quad": {
+        "count": 479,
+        "max_difference_mpa": 10.610624551773071
+      },
+      "triangle_from_triangle": {
+        "count": 13,
+        "max_difference_mpa": 0.0002012323820963502
+      },
+      "quad_from_quad": {
+        "count": 88714,
+        "max_difference_mpa": 2.9435767601171392e-8
+      },
+      "total_gp_count": 89924,
+      "count_sum_check": "PASS",
+      "fallback_count_reported": 0,
+      "gp_coverage_pct_reported": 100.0,
+      "gp_differences_above_1_mpa": 20
+    },
+    "history_integral": {
+      "legacy_relative_difference_pct": -0.1578744907862279,
+      "patched_relative_difference_pct": -0.012979397534703166,
+      "interpretation": "Improved preservation of the reconstructed domain history integral is promising. However, the history integral is not the physical fracture energy or total mechanical energy, and its improvement alone cannot establish coupled energy conservation."
+    },
+    "software_tests": {
+      "local_pytest": "REPORTED_PASS_20_OF_20",
+      "clean_worktree_pytest": "REPORTED_PASS_20_OF_20",
+      "deterministic_rebuild": "REPORTED_PASS_9_OF_9",
+      "package171_r12_regression": "REPORTED_BITWISE_PASS",
+      "case1_case2_case5_isolation": "SUPPORTED_BY_COMMIT_SCOPE_AND_REPORTED_HASH_AUDIT",
+      "controller_dry_run": "REPORTED_EXIT_0",
+      "limitation": "I inspected the actual test implementation and authenticated the supplied artifact contents but did not independently execute the Python test suite, reconstruct the complete 9.92 MB input deck or run Abaqus. These outcomes must not be relabeled as independently executed tests."
+    }
+  },
+  "execution_platform_override": {
+    "source": "Explicit user instruction dated December 7, 2026",
+    "platform": "LOCAL_WINDOWS_PC",
+    "hpc_access": "BLOCKED_SECURITY_MAINTENANCE",
+    "expected_hpc_login_restoration": "Approximately December 10, 2026",
+    "new_pbs_submissions_allowed": 0,
+    "cumulative_pbs_submissions_preserve": 113,
+    "hpc_ssh_attempts_allowed_during_maintenance": 0,
+    "existing_hpc_jobs": "Preserve all existing queued and running jobs. Do not cancel, duplicate, resubmit or modify them.",
+    "protected_jobs": [
+      "1424916.mmaster02",
+      "1426465.mmaster02"
+    ],
+    "local_environment": {
+      "previously_documented_os": "Windows 11 x64",
+      "previously_documented_abaqus": "Abaqus 2024 RELr426",
+      "previously_documented_compiler": "Intel oneAPI 2026.0.0 with MSVC 2022",
+      "previously_exercised_local_cpu_configuration": 6,
+      "initial_diagnostic_cpu_count": 1,
+      "parallel_policy": "Use serial execution for the initial controlled comparison unless an identical qualified local SMP configuration is required to reproduce the legacy anchor. Never use distributed MPI.",
+      "memory_policy": "Check actual available RAM, disk space and license availability before launching. Avoid concurrent large jobs.",
+      "environment_verification_required": true
+    }
+  },
+  "unresolved_issues": [
+    {
+      "priority": 1,
+      "issue": "Triangle GP history transfer defect",
+      "status": "OFFLINE_CORRECTION_READY_FOR_COUPLED_TEST",
+      "next_test": "Isolated C48-to-C49 controlled local Abaqus comparison."
+    },
+    {
+      "priority": 2,
+      "issue": "Case 3 Cycle 1 force discontinuity",
+      "observed_force_jump_pct": -11.33,
+      "status": "UNRESOLVED",
+      "next_test": "Controlled initial-mesh resolution and identical-mesh transfer experiments to separate discretization relaxation from history-transfer error. Do not assume stiffness locking is the sole established cause."
+    },
+    {
+      "priority": 3,
+      "issue": "Case 3 Cycle 22 fixed-load rupture",
+      "observed_force_jump_pct": -92.0322,
+      "status": "UNRESOLVED",
+      "next_test": "Recover the authentic C21 donor state and compare same-mesh continuation, re-equilibration with transferred state and refined-mesh continuation under controlled load increments. Investigate whether rupture represents physical instability, an initialization artifact or their interaction."
+    },
+    {
+      "priority": 4,
+      "issue": "Damage irreversibility across remeshing",
+      "observed_negative_damage": -0.1065,
+      "status": "UNRESOLVED",
+      "next_test": "Distinguish nodal damage initialization, Gauss-point history monotonicity and actual converged damage evolution. Investigate an isolated, mathematically consistent bound-enforcement strategy without silently clipping postprocessed results or modifying the frozen UEL."
+    },
+    {
+      "priority": 5,
+      "issue": "C49-to-C50 higher-magnitude history-transfer discrepancies",
+      "status": "DEFERRED_UNTIL_C48_C49_REVIEW",
+      "reported_max_discrepancies_mpa": {
+        "triangle_to_triangle": 67.03,
+        "quad_to_triangle": 62.19,
+        "triangle_to_quad": 40.07
+      }
+    },
+    {
+      "priority": 6,
+      "issue": "Case 3 literature peak-force discrepancy",
+      "status": "UNRESOLVED",
+      "next_test": "Audit geometry, thickness, force normalization, loading configuration, material units, reaction-force aggregation and published figure digitization before authorizing a new simulation. Do not tune material parameters merely to reproduce the literature curve."
+    },
+    {
+      "priority": 7,
+      "issue": "Post-severance relative force-continuity noise",
+      "status": "UNRESOLVED",
+      "next_test": "Report absolute and relative force differences separately, with the original acceptance classification retained. Investigate physically meaningful termination after confirmed severance rather than repeatedly remeshing a disconnected specimen."
+    }
+  ],
+  "instruction": "Switch to local-PC research execution. Begin with the isolated Package 296 C48-to-C49 solver diagnostic, preserving the original numerical configuration and all historical evidence.",
+  "next_instruction_to_antigravity": {
+    "title": "Stage C1 — Immediate local Windows Abaqus validation of Package 296",
+    "objective": "Determine whether correcting triangle Gauss-point history transfer improves the actual coupled mechanical, fracture-energy and damage response, rather than only offline interpolation statistics.",
+    "execution_limits": {
+      "hpc_submissions": 0,
+      "hpc_connections": 0,
+      "local_datachecks_max": 2,
+      "local_coupled_solver_runs_max": 2,
+      "concurrent_solver_jobs_max": 1,
+      "initial_cpus": 1,
+      "automatic_retry": false,
+      "increment_inactivity_limit_hours": 2,
+      "diagnostic_run_limit_hours": 8,
+      "shared_engine_edits": 0,
+      "frozen_uel_edits": 0,
+      "production_rollout": false,
+      "full_60_cycle_rerun": false
+    },
+    "steps": [
+      "1. Acquire repository session ownership through the existing coordination mechanism. Preserve pre-existing changes and reconcile the pending bridge transaction without duplicating it.",
+      "2. Create a separate local diagnostic run directory using the commit-pinned Package 296. Do not change the original HPC authorization manifest or reinterpret its dry-run result as local execution verification. Register a separate local execution record.",
+      "3. Verify the actual Windows Abaqus executable, compiler, license, available memory, disk space, source hashes and frozen UEL. Re-run the relevant focused package tests if required by the local execution gate.",
+      "4. Rebuild and preserve both the legacy C49 deck and patched C49 deck from the same authentic C48 donor state and identical C49 receiver mesh. Confirm 160102 lines, zero non-IC differences and 2656 IC differences. Record both input hashes and the exact donor cutoff.",
+      "5. Confirm that transferred histories have the expected GP indexing and that receiver host attribution corresponds to the actual interpolation host. Check the duplicate-key concern using a small isolated synthetic test. Do not modify the shared engine.",
+      "6. Execute authentic local Abaqus datachecks for the selected diagnostic decks. Require successful completion and zero fatal errors. A dry run or Python smoke test is insufficient.",
+      "7. Execute the legacy control and patched diagnostic sequentially on the same local platform with identical CPU configuration, compiler, UEL, mesh, loading, solver controls and output requests. The only experimental variable shall be GP history initialization. A previously retained legacy result may replace a fresh legacy solve only if exact input provenance and execution equivalence are independently established.",
+      "8. Hold the donor displacement at u2 = 0.2894 mm during Step 1. Measure the complete re-equilibration response, including damage evolution, reaction forces, history evolution and energy balance. Apply the existing scientific gates without relaxation.",
+      "9. If Step 1 passes the applicable gates, evaluate the bounded Step 2 advancement toward u2 = 0.2994 mm. If the combined deck advances automatically despite a failed hold gate, classify its forward result as diagnostic-only and do not adopt it as an accepted continuation.",
+      "10. Extract the actual RF2, E_frac, E_el, E_tot, SDV1, nodal damage and GP history before and after the hold and advancement. Record minimum and maximum damage, local healing magnitude and location, gradient fidelity, crack-tip position and crack trajectory. Maximum damage alone is not an irreversibility test.",
+      "11. Preserve the .inp, .for, .dat, .msg, .sta, .log, ODB or lossless required field extracts, and separately named energy CSV for each control and patched run. Do not overwrite any per-cycle energy record or purge required evidence before verification.",
+      "12. Produce a concise paired numerical comparison and authentic donor/receiver damage and mesh plots. Commit the new diagnostic evidence and return a matching independent review handoff. Do not initiate C49-to-C50 or another production cycle before reviewing this result."
+    ],
+    "historical_comparison_anchor": {
+      "donor_cycle": 48,
+      "receiver_cycle": 49,
+      "donor_displacement_mm": 0.2894,
+      "target_displacement_mm": 0.2994,
+      "donor_rf2_kn": 2.311824,
+      "legacy_hold_rf2_kn": 2.297643,
+      "legacy_hold_force_difference_pct": -0.613412,
+      "legacy_fracture_energy_difference_pct": 0.656,
+      "legacy_elastic_energy_difference_pct": -0.613,
+      "legacy_total_energy_difference_pct": -0.056,
+      "legacy_terminal_displacement_mm": 0.29998805,
+      "legacy_terminal_rf2_kn": 1.619497,
+      "receiver_physical_elements": 22850,
+      "receiver_quads": 22358,
+      "receiver_triangles": 492
+    },
+    "acceptance_requirements": [
+      "Actual local Abaqus datacheck and coupled solver evidence.",
+      "Verified single-variable experimental isolation.",
+      "Existing force continuity, energy preservation and irreversibility thresholds maintained.",
+      "No fabricated PASS classification if any acceptance criterion is exceeded.",
+      "Quantitative comparison against an execution-equivalent legacy control.",
+      "Explicit distinction between improvements in history interpolation and improvements in the physical solution.",
+      "No assumption that the patched response must improve every observable; adverse results must be preserved and diagnosed.",
+      "Forward propagation accepted only after the fixed-load transfer gate passes."
+    ],
+    "subsequent_research_order": [
+      "Review the C48-to-C49 local solver results.",
+      "If justified, perform the isolated C49-to-C50 worst-case triangle-history diagnostic.",
+      "Investigate the unresolved C0-to-C1 force discontinuity using targeted local mesh-resolution controls.",
+      "Investigate C21-to-C22 fixed-load rupture using authentic checkpoints.",
+      "Resolve damage irreversibility and post-severance stopping behavior.",
+      "Complete the Case 3 force-normalization and literature comparison audit.",
+      "Only then consider a bounded integrated regression run and production adoption."
+    ],
+    "deadline_policy": "Research freeze remains December 13, 2026. Prioritize targeted checkpoint experiments over expensive complete reruns. Continue numerical work on the local PC during HPC maintenance. Do not weaken scientific acceptance criteria to meet the deadline."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The isolated history-transfer patch corrects identified interpolation defects offline, but its coupled influence on reaction force, physical energy, damage irreversibility and crack propagation is unknown. A controlled local Abaqus comparison is necessary. Cycle 1 force discontinuity, Cycle 22 fixed-load rupture and the literature peak discrepancy remain unresolved.",
+    "expected_numerical_result": "Complete the bounded local C48-to-C49 legacy-versus-patched Abaqus experiment using identical receiver meshes, frozen UEL, loading and solver controls. Provide authenticated datacheck and solver artifacts, measured force and energy continuity, spatial damage irreversibility and forward-propagation results, with explicit PASS or FAIL against unchanged criteria. Zero new PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": [
+    "All eight requested artifact SHA-256 values were independently verified against the pinned GitHub contents.",
+    "The full Python rebuild and pytest execution were not independently repeated in this review environment.",
+    "The reported regression results are supported by committed evidence but are not independently executed numerical results.",
+    "I cannot directly launch Abaqus on the user's Windows workstation from this conversation. The local execution directive is for Gemini Antigravity operating on that workstation.",
+    "The HPC maintenance announcement establishes the operational reason to use the local PC; no independent live HPC connection was attempted.",
+    "The original HPC execution requirement must remain historically recorded. The user's current instruction changes the platform for the new diagnostic experiments, not the provenance of earlier runs."
+  ],
+  "final_verdict": "APPROVE_BOUNDED_LOCAL_DIAGNOSTIC_CONTINUATION. BEGIN LOCAL NUMERICAL VALIDATION NOW. MASTER GOAL REMAINS OPEN."
+}
