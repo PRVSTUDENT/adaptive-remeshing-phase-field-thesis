@@ -1,0 +1,273 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-F1640-EXEC-20261207-001",
+
+  "task_id": "METHOD-C-F1640-HPC-EXECUTION-20261207",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_c5_c6_f1640_offline_diagnostic_and_followup_definition",
+
+      "numerical_uncertainty": "Offline diagnostic only (0 PBS submissions, 0 solver runs, 0 UEL/shared-engine edits): analyze the committed 1426465 Outer-1..140 trajectory and telemetry to pin down the spontaneous-propagation onset and test the C6 snap-through hypothesis, then prepare a non-executable follow-up test definition (reduced-load CP01 donor and/or Node-7685 Options B/C sensitivity) for independent review. Whether C6 admits a stationary unpropagated equilibrium at uy=0.00186531 mm remains UNRESOLVED until that definition is reviewed and a further authorized run executes.",
+
+      "expected_numerical_result": "Deliver an offline diagnostic report and a non-executable follow-up definition for review, identifying the propagation-onset outer and the estimated C6 equilibrium load capacity from the 1426465 trajectory, with pinned SHAs and predeclared thresholds, and submit it for independent review before any second PBS job is proposed.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent critical review of commit 80e5ce03797f256279ec92f90bd46f403bd5a557 ('val(method_c): execute F1640 held-load C5(CP02)->C6 HPC qualification (1426465.mmaster02, NONCONVERGED @ Outer 140)'). Muse verified all 10 artifact SHAs and all 3 figure SHAs, reproduced the full Outer-1..140 trajectory numbers exactly from the committed raw extract, visually inspected all 3 figures, and verified the execution accounting end to end. APPROVE here approves the execution record as authentic, correctly executed exactly as authorized, and honestly reported — it does NOT mean the physics passed: the run is SCIENTIFICALLY NONCONVERGED. The single authorized job (PBS 1426465.mmaster02, submitted 2026-12-07T08:46:39Z via the guarded Invoke-Mode1Execution.ps1 command sha 6c784a12, inside the 24 h authorization window) ran cleanly at the scheduler level (Exit 0, 1 CPU, 16 GB, 8 h limit, walltime 01:23:50, 280/280 subproblems, 0 rollbacks, Anderson 0, Stage 2 switch at Outer 103, KKT PASS) with all 4 datachecks PASS, but the coupled PDAS re-equilibration never found a stationary equilibrium at the held CP02 load: RF2 fell 43.31% (0.17944 -> 0.10172 kN), E_el fell 43.77%, E_frac rose 115.77%, E_tot drifted -2.45% (outside the 2% gate), d_max grew 0.6910 -> 0.9986 with the d>=0.90 crack front advancing 0.048 -> 0.0612 mm along y=0.050 mm, PDAS free nodes grew 1,314 -> 15,456, and the residuals never approached their gates (min Delta d 0.00194 at Outer 21 vs 1e-5; min Delta u 1.35e-6 mm at Outer 18 vs 1e-9; min Delta H 0.341 vs 1e-4). The minimum-residual outers (18/21) show the iteration briefly approached the transferred state and then propagated away — the signature of a load past the C6 snap-through threshold, which the report correctly labels a hypothesis, not a finding. Overall physical acceptance is FALSE, reported honestly. Governance is clean: exactly one new submission (GAP-F1640-09 reconciled — submissions 261->264, batches 263->266, the two extra entries being the Nov-22 case3 reservations for 1424910/1424916), opdef/authorization/manifest/UEL byte-identical to the reviewed deterministic package, no UEL/shared-engine/controller edits, no receipt fabricated, GAP-F1640-10 preserved OPEN. The next step is an offline diagnostic plus a reviewed follow-up definition — no second PBS job is authorized by this review. Master goal stays OPEN.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 80e5ce03797f256279ec92f90bd46f403bd5a557 exists and all 10 artifact SHAs plus all 3 figure SHAs match",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 10 SHAs from commit-pinned raw downloads (report E0E1B3F8, evaluation JSON 1F9E7164, raw extract B3B28FCA, re-equilibration summary D9AA79B7, telemetry 98808845, qstat 55EFDDF1, preflight proof 7448FF76, audit script 7947D9D0, ODB audit script C940AD55, session CFA9ABAD) and all 3 PNG SHAs from raw.githubusercontent downloads (trajectory B740AA3A, panels A81522AB, zoom 6FD30434) — every one matches the handoff exactly. Commit message and timestamp verified via blobless clone: 2026-12-07 11:31:19 +0100."
+
+    },
+
+    {
+
+      "claim": "Exactly one PBS job, submitted through the guarded path inside the authorization window",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "MODE1_BATCH_SUBMISSIONS.json at this commit records under manifest hash b30fd4f7: pbs_job_id 1426465.mmaster02, submitted_at 2026-12-07T08:46:39.0259928+00:00, command_sha256 6c784a12fb59d33f511fdfa90233fdb89f92dbaf53af32ca09de2d125949751c — the exact authorized command. Authorization generated 2026-12-07T07:16:45Z, expiry ~07:16 UTC 8 Dec; submission at 08:46:39Z is inside the window. The ledger batch entry shows attempts {M1_C6_CP02_HELD_LOAD_R1: 1}, SUBMISSION_RESERVED 08:46:36Z, qualified_at 08:46:28Z. qstat_fx (SHA-verified) shows Exit_status 0, job_state F, run_count 1, queue normal_imfdfkmq (routed from submitted -q entry_imfdfkmq), 1 CPU, 16 GB, walltime 08:00:00 limit, resources_used walltime 01:23:50, cput 01:02:12, mem 3006188kb, host mnode098/0, stime 09:46:42, obittime 11:10:37. The diff 416b68c0..80e5ce03 adds exactly 3 submission keys and 3 batch keys (see GAP-F1640-09), so no second F1640 job exists."
+
+    },
+
+    {
+
+      "claim": "All 4 datachecks PASS with matching .dat SHAs; technical preflight passed",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed evaluation JSON and raw extract both record AUTHENTIC_DATACHECK_PASS, 0 errors, for F1640_MECHANICAL_DC (37C36CDC), F1640_PHASE_DC (59641CE4), F1640_ITER1_MECH (D57C60B7), F1640_ITER1_PHASE (85C74A3D) — all four SHAs match the handoff exactly. The preflight proof (7448FF76) independently corroborates the two main .dat SHAs, candidate_manifest_sha256 b30fd4f7, authorized_command_sha256 6c784a12, checked_at 2026-12-07T08:46:30Z, passed=true, active_job_count 0, datacheck_verified PASS_BOTH. (The underlying .dat files remain on the cluster; only their SHAs are committed — see GAP-F1640-EXEC-01.)"
+
+    },
+
+    {
+
+      "claim": "Outer-1..140 trajectory reproduced exactly from the committed raw extract",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse read the 140-record trajectory in the SHA-verified raw extract and reproduced every handoff headline number: Outer 1 RF2 0.180096 kN (+0.363% vs CP02), E_tot 0.00022609235 (+0.262%), delta_d 0.0093388, 1,314 free nodes, d_max 0.6909814; minima min Delta u 1.3481e-6 mm at Outer 18, min Delta d 0.0019441 at Outer 21, min Delta H 0.34081 at Outer 18; max Delta d 0.0154855 at Outer 103 (Stage 2 switch); Outer 140 RF2 0.101721 kN (-43.31%), E_el 9.440142e-5 (-43.77% vs CP02 1.67358823e-4), E_frac 0.0001255797 (+115.77% vs CP02 5.81417903e-5), E_tot 0.0002199811 (-2.45%), d_max 0.998558, delta_d 0.0082927, delta_u_relaxed 5.8561e-5 mm, delta_h 342.5377, KKT max 5.9113e-8 (worst over all 140: 4.5551e-7), 15,456 free nodes, nodal min(d140-d0) -7.9868e-10. Crack front: t0 d>=0.50 x_max 0.048 mm (510 nodes, 0 with d>=0.80); Outer 140 d>=0.90 x_max 0.0612436 mm (352 nodes, Node 7728), d>=0.50 x_max 0.0704875 mm (2,030 nodes), max|y-0.05| 0.00125 mm. Telemetry file is a 140-record list covering Outers 1..140; raw extract confirms all_140_mech_sta_completed and all_140_phase_sta_completed true."
+
+    },
+
+    {
+
+      "claim": "Predeclared threshold evaluation reproduced: 5 FAIL, KKT PASS, healing Outer-140-only PASS with strict all-140 FAIL",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed evaluation JSON threshold_evaluation_at_outer_140 (recomputed by Muse from the raw extract values) gives: Delta d 0.0082927 vs 1e-5 FAIL; Delta u 5.8561e-5 mm vs 1e-9 FAIL; Delta H 342.5377 vs 1e-4 FAIL; RF2 -43.31% vs 2% FAIL; E_tot -2.45% vs 2% FAIL; KKT 5.9113e-8 vs 1e-6 PASS; healing Outer-140 min(d140-d0) -7.99e-10 with 0 violations PASS, but passed_strict_all_140_raw=false — 14 transient raw undershoots vs d0 (Outers 27: 1 at -1.052e-6; 28: 4 at -2.714e-6; 29: 8 at -2.686e-6; 36: 1 at -1.313e-6; global min -2.7138e-06). overall_physical_acceptance_passed=false. The handoff's 'PASS_FINAL_OUTER140_WITH_14_TRANSIENT_RAW_UNDERSHOOTS' label is honest; the strict-gate reading is recorded as GAP-F1640-EXEC-02."
+
+    },
+
+    {
+
+      "claim": "All 3 figures visually inspected and consistent with the trajectory numbers",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Trajectory figure: RF2 falls monotonically from the CP02 dashed line (~0.1794 kN) to ~0.102 kN, leaving the +/-2% band around Outer 20; E_el falls / E_frac rises with E_tot drifting just below the band by Outer 140; residuals panel shows Delta d/Delta u/Delta H all far above their dashed gates after ~Outer 20, with the Stage 2 switch marked at Outer 103; d_max reaches ~1.0 by Outer ~70 and the d>=0.50 front advances 0.048 -> ~0.0705 mm while PDAS free nodes rise to ~15,456. Damage panels: t0 d_max 0.6910, Outer 1 0.6910, Outer 50 0.8472 (no d>=0.9), Outer 100 0.9982 with x(d>=0.9)=0.0535, Outer 140 0.9986 with x(d>=0.9)=0.0612, growth panel max 0.6965 / min -1.00e-09 — all matching the trajectory records; the crack is a clean straight band along y=0.050 mm with no branching or off-axis damage. Corridor zoom: before d_max 0.6910 / E_frac 0.581e-4, after d_max 0.9986 / E_frac 1.256e-4, Node 7685 marked at x=0.04025 mm, mesh visible — consistent."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-09 RECONCILED: ledger counts verified by diff (261->264 submissions, 263->266 batches)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse diffed the ledgers between 416b68c0 and 80e5ce03: MODE1_BATCH_SUBMISSIONS.json 261 -> 264 keys; MODE1_EXECUTION_LEDGER.json batches 263 -> 266. The exactly 3 new keys in both files are a873c4e2, b30fd4f7 (F1640), fb835366. The two non-F1640 entries are Nov-22 case3_single_job_framework reservations (SUBMISSION_RESERVED 2026-11-22T11:14:13Z and 09:14:17Z); jobs 1424910 and 1424916 each appear exactly once in the submissions file and zero times in the ledger, confirming the handoff's explanation that the 263/265 figures came from the local dirty working tree carrying those 2 pre-existing uncommitted entries. Post-submission committed counts are 264/266 as claimed."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-10 preserved OPEN; opdef, authorization, manifest and UEL byte-identical; no extra jobs, no fabricated receipt, no UEL/shared/controller edits",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "At 80e5ce03 the opdef hashes 9E888CB4, the authorization B30FD4F7, the package manifest C744201F, and the package UEL CE8D5EDC — identical to the reviewed deterministic package. The 416b68c0..80e5ce03 diff touches 25 files (execution report, evaluation JSON, raw extract, telemetry, qstat, summary, preflight proof, 2 new audit scripts, 3 figures, coordination/ledger/session files) and no f42_mixed_uel.for, state_transfer, scripts/controller, or Invoke-Mode1Execution.ps1 file. The evaluation JSON governance block states GAP-F1640-10 OPEN with zero receipts fabricated and the opdef registration_status untouched. Predecessor validated-response hashes check out exactly: PKG F9B0EA7616A601FACC5A8B091A51B245B2BE18797640EB1F7DF2E9E057306493 and GAPS 979BD99D421AF27197C15135A432E3BF3BD56891AFBD72FC8DB608A9757F6510, both decision APPROVE."
+
+    },
+
+    {
+
+      "claim": "Execution report separates observed fact from hypothesis and submits no second job",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Report Sec 4 is headed 'Decisive Scientific Interpretation (Separating Observed Fact from Hypothesis)': the observed facts are the NONCONVERGED trajectory and the variational energy descent (E_tot -2.45% while E_frac rises); the C6 snap-through / unstable-regime explanation is stated as an appearance ('appears to push the system past the brittle snap-through threshold') and testing it 'requires independent review first; no additional HPC job was submitted'. The report also records 'compute_node_delivery = UNRESOLVED' in the preflight line while the job demonstrably ran on mnode098/0 — a preflight bookkeeping loose end, not a result-affecting defect."
+
+    },
+
+    {
+
+      "claim": "ODB SDV1 probe: fieldOutputs [RF, U] only; irreversibility verified from driver nodal data, not ODB SDV1",
+
+      "status": "REPORTED_ONLY",
+
+      "detail": "The evaluation JSON odb_sdv1_irreversibility_audit records probed_odb step_01_outer_01_phase/M1_C6_CP02_R1_PHASE_O01.odb with observed fieldOutputs [RF, U] and status SDV1_NOT_IN_SUBPROBLEM_ODB_FIELD_OUTPUTS; the 15,559-node x 140-outer irreversibility numbers (driver min raw healing -2.7138e-06, global min(d-d0) -2.7138e-06, global min(d-dprev) -0.0040821) come from the driver/telemetry, not from ODB field output. The underlying ODB is on the cluster and was not available to this review VM, so the probe result itself is REPORTED_ONLY; the report Sec 3 states the deck limitation explicitly. Recorded as GAP-F1640-EXEC-04."
+
+    },
+
+    {
+
+      "claim": "Donor CP02 reference values match the committed baseline; donor SHA not independently mapped",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The evaluation JSON donor_reference_cp02 (job 1419499, uy 0.0018653125442191958 mm, RF2 0.17944329015383154 kN, E_el 1.67358823e-4, E_frac 5.81417903e-5, E_tot 2.25500613e-4 kN*mm, 0 free nodes) matches the UEL-quadrature CP02 baseline established in the F1640 definition review exactly. The handoff's causal_evidence donor_sha256 0C9D7DF0... was not mapped by Muse to a specific committed file in this pass and is treated as REPORTED_ONLY; it does not affect any threshold evaluation, which uses the verified CP02 values above."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-F1640-EXEC-01",
+
+      "severity": "NOTE",
+
+      "description": "Reproducibility limit: the nodal snapshot CSV produced by remote-extract (used by local-audit to render the damage panels and corridor zoom) is NOT committed, and neither are the raw .sta/.dat/.odb files (only SHAs and the lightweight extract are in the repo). The figures are therefore verified by SHA plus visual inspection against the trajectory numbers, not by re-running audit_f1640_hpc_results.py --local-audit from the commit alone. Commit the snapshots CSV (or document its local-only path) so the figures are regenerable from the commit."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-EXEC-02",
+
+      "severity": "NOTE",
+
+      "description": "Healing gate reading: the strict all-140-outer raw healing gate FAILS — 14 transient undershoots vs d0 below -1e-6 (Outers 27, 28, 29, 36; worst -2.7138e-06 at Outer 28) — while Outer 140 alone passes (min -7.99e-10, 0 violations). The handoff and evaluation JSON label this honestly (passed_strict_all_140_raw=false), but any future acceptance statement must cite the strict reading, not the Outer-140-only pass. Additionally min(d_k - d_{k-1}) over all outers is -0.0040821 (Outer 76); iterate-to-iterate adjustments of that size are not a predeclared gate, but they show the PDAS iteration moved damage downward between outers before clamping, and the follow-up diagnostic should state whether that is expected under the alternating-minimization scheme."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-EXEC-03",
+
+      "severity": "SCIENCE",
+
+      "description": "No stationary unpropagated equilibrium exists on C6 at the CP02 held load within 140 coupled outers: residuals bottom out at Outer 18/21 (Delta u 1.35e-6 mm, Delta d 0.00194, Delta H 0.341 — all 2-3 orders above their gates) and then grow as the crack propagates spontaneously (RF2 -43.31%, d_max 0.6910 -> 0.9986, front 0.048 -> 0.0612 mm at d>=0.90). The C6 snap-through / unstable-regime explanation is a hypothesis, untested. The follow-up must be an offline diagnostic first (propagation-onset outer, estimated C6 equilibrium load capacity from the trajectory) and then a reviewed non-executable definition (e.g. reduced-load CP01 donor at uy=0.0018603125442191958 mm, and/or Node-7685 Options B/C sensitivity) — no second PBS job is authorized by this review, and the C5->C6 fixed-load re-equilibration remains the open blocker for the master goal."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-EXEC-04",
+
+      "severity": "NOTE",
+
+      "description": "ODB-level SDV1 verification unavailable: the F1640 subproblem decks do not request element-IP SDV1 ODB field output (fieldOutputs [RF, U] only), so damage irreversibility is verified from driver nodal d (U3) data, not from an independent ODB SDV1 read. If ODB-level verification is wanted for a follow-up run, request SDV1 in the subproblem decks at definition time."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-10",
+
+      "severity": "GOVERNANCE",
+
+      "description": "Carried: the signed-receipt deadlock stands — review_dispatcher --check-review remains unsatisfiable through the unsigned UI bridge (20.96 MB packet, 5 min hardcoded timeout, commit-6ebc669c6 provenance deadlock vs attest_review.py), zero receipts fabricated, opdef registration_status untouched. This execution proceeded via the authorized Invoke-Mode1Execution.ps1 path on two committed validated independent bridge reviews under the standing JOB-FIRST policy. Repair or explicit user governance decision is required before any dispatcher-mediated execution or any second job."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-06",
+
+      "severity": "NOTE",
+
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE; mitigated by Muse's independent re-runs from commit-pinned downloads in a fresh layout."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Carried: Stage C gates on C48->C49, milder than worst-case C49->C50. A null result at C48->C49 does not bound the worst case; the Stage C handoff must state whether a C49->C50 check is warranted; do not run it without a further review."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Carried: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-08",
+
+      "severity": "NOTE",
+
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-09",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-10",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Perform OFFLINE ONLY the F1640 diagnostic and follow-up definition (0 PBS submissions, 0 solver runs, 0 datachecks, 0 edits to the frozen UEL CE8D5EDC or shared engines, no attempt to satisfy review_dispatcher --check-review by fabricating a receipt or signature): (1) Analyze the committed 1426465 Outer-1..140 trajectory and live telemetry to pin down the spontaneous-propagation onset — report the outer at which d_max first exceeds 0.85 and 0.95, the outer at which RF2 first falls below 0.16 kN and below 0.13 kN, the minimum-residual outers (18/21) and what the trajectory implies for the C6 equilibrium load capacity at held uy=0.00186531 mm, and state explicitly whether the data support or only permit the snap-through hypothesis (do not present it as established). (2) Prepare a NON-EXECUTABLE follow-up test definition for independent review with pinned SHAs and predeclared thresholds: a reduced-load held-load candidate (earlier pre-peak donor CP01 1419485 at uy=0.0018603125442191958 mm onto C6, same Option A mapping, same controls) and/or a Node-7685 Options B/C tie-break sensitivity, each justified against the diagnostic in (1); include the GAP-F1640-EXEC-01 fix (commit or document the nodal snapshots CSV path) and request SDV1 in the subproblem decks if ODB-level verification is wanted (GAP-F1640-EXEC-04). (3) Commit and push the diagnostic report and the follow-up definition and send a handoff to Muse for independent review; do NOT submit any PBS job, run any datacheck, or change the opdef registration_status until that review approves a specific bounded execution. The Stage C C48->C49 single-remesh diagnostic authorized in the earlier review remains authorized and unaffected. The master goal remains OPEN."
+
+}

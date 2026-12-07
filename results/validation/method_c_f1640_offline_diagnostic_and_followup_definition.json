@@ -1,0 +1,753 @@
+{
+  "diagnostic_1426465_onset_and_regimes": {
+    "gap_f1640_exec_02_healing_and_iterate_analysis": {
+      "mechanistic_explanation": "Within a single held-load PDAS re-equilibration step, the enforced irreversibility lower bound is d >= d_0 (the transferred donor state), NOT d_k >= d_{k-1} between unconverged staggered iterates. As the crack tip advances past Outer 68, the wake behind the advancing tip elastically unloads, so the unconstrained phase subproblem lowers damage on wake/flank nodes from their intermediate over-predicted values d_{k-1} while staying strictly above d_0 (min(d_76 - d_0) = -5.66e-9). This non-monotone iterate behavior above d_0 is expected in alternating minimization for a single fixed-load step when the crack is actively moving; however, the 14 raw phase subproblem undershoots below d_0 in Outers 27-29 and 36 (worst -2.714e-6) represent genuine strict-gate failures before PDAS projection.",
+      "outer_140_final_d_minus_d0_passed": true,
+      "strict_all_140_raw_healing_gate_passed": false,
+      "transient_raw_undershoots_below_minus_1e6": [
+        {
+          "outer": 27,
+          "raw_healing_min": -1.0521450268807797e-06,
+          "raw_healing_violations": 1
+        },
+        {
+          "outer": 28,
+          "raw_healing_min": -2.7138302054197094e-06,
+          "raw_healing_violations": 4
+        },
+        {
+          "outer": 29,
+          "raw_healing_min": -2.686370813465011e-06,
+          "raw_healing_violations": 8
+        },
+        {
+          "outer": 36,
+          "raw_healing_min": -1.3127607544349829e-06,
+          "raw_healing_violations": 1
+        }
+      ],
+      "worst_outer_to_outer_d_decrease": {
+        "min_d_k_minus_d0_at_same_outer": -5.66034200066845e-09,
+        "min_d_k_minus_d_prev": -0.004082143306732178,
+        "nodes_decreasing_gt_1e6_vs_prev": 1756,
+        "outer": 76
+      }
+    },
+    "milestones": {
+      "d_ge_090_nucleates": {
+        "d_max": 0.9060022234916687,
+        "delta_d": 0.011215237610084916,
+        "delta_h": 10.426367717446055,
+        "delta_u_relaxed": 1.6774749383330345e-05,
+        "e_el_kNmm": 0.00015378816,
+        "e_frac_kNmm": 7.2133559e-05,
+        "e_tot_drift_pct": 0.18674297750813817,
+        "e_tot_kNmm": 0.00022592172,
+        "outer": 56,
+        "pdas_free_count": 12531,
+        "rf2_drift_pct": -7.133985753854024,
+        "rf2_mech_kN": 0.16664183139801025,
+        "stage": 1
+      },
+      "d_max_exceeds_085": {
+        "d_max": 0.8556357622146606,
+        "delta_d": 0.00821047221135307,
+        "delta_h": 4.3369806532273,
+        "delta_u_relaxed": 9.147333912551403e-06,
+        "e_el_kNmm": 0.00015768625,
+        "e_frac_kNmm": 6.8374185e-05,
+        "e_tot_drift_pct": 0.24825500529551295,
+        "e_tot_kNmm": 0.00022606043,
+        "outer": 51,
+        "pdas_free_count": 11595,
+        "rf2_drift_pct": -5.109942934378962,
+        "rf2_mech_kN": 0.17027384042739868,
+        "stage": 1
+      },
+      "d_max_exceeds_095": {
+        "d_max": 0.9516777396202087,
+        "delta_d": 0.013284164168946622,
+        "delta_h": 23.584291933067362,
+        "delta_u_relaxed": 2.927635796368122e-05,
+        "e_el_kNmm": 0.00014952923,
+        "e_frac_kNmm": 7.6096661e-05,
+        "e_tot_drift_pct": 0.055554864319923014,
+        "e_tot_kNmm": 0.00022562589,
+        "outer": 60,
+        "pdas_free_count": 13146,
+        "rf2_drift_pct": -9.411262288681067,
+        "rf2_mech_kN": 0.16255541145801544,
+        "stage": 1
+      },
+      "e_tot_leaves_2pct_band": {
+        "d_max": 0.9984016418457031,
+        "delta_d": 0.011670593481671543,
+        "delta_h": 536.0264141622879,
+        "delta_u_relaxed": 8.068494435819259e-05,
+        "e_el_kNmm": 0.0001075868,
+        "e_frac_kNmm": 0.00011339232,
+        "e_tot_drift_pct": -2.0050914146903187,
+        "e_tot_kNmm": 0.00022097912,
+        "outer": 114,
+        "pdas_free_count": 15318,
+        "rf2_drift_pct": -35.29681350237124,
+        "rf2_mech_kN": 0.11610552668571472,
+        "stage": 2
+      },
+      "min_delta_d": {
+        "d_max": 0.7409225702285767,
+        "delta_d": 0.0019440932531651356,
+        "delta_h": 0.35229491028707116,
+        "delta_u_relaxed": 1.3695680536329746e-06,
+        "e_tot_drift_pct": 0.2580598566716069,
+        "e_tot_kNmm": 0.00022608254,
+        "outer": 21,
+        "pdas_free_count": 4023,
+        "rf2_drift_pct": -0.6933874998033875,
+        "rf2_mech_kN": 0.17819905281066895,
+        "stage": 1
+      },
+      "min_delta_u_and_delta_h": {
+        "d_max": 0.736355721950531,
+        "delta_d": 0.001966642109152983,
+        "delta_h": 0.34080705665307676,
+        "delta_u_relaxed": 1.3481476344168186e-06,
+        "e_tot_drift_pct": 0.25696008139288384,
+        "e_tot_kNmm": 0.00022608006,
+        "outer": 18,
+        "pdas_free_count": 3420,
+        "rf2_drift_pct": -0.5053742337176615,
+        "rf2_mech_kN": 0.17853643000125885,
+        "stage": 1
+      },
+      "outer_140_final": {
+        "d_max": 0.9985584020614624,
+        "delta_d": 0.008292702897741644,
+        "delta_h": 342.5376864060652,
+        "delta_u_relaxed": 5.8560825440115384e-05,
+        "e_el_kNmm": 9.4401421e-05,
+        "e_frac_kNmm": 0.00012557967,
+        "e_tot_drift_pct": -2.447675576557727,
+        "e_tot_kNmm": 0.00021998109,
+        "outer": 140,
+        "pdas_free_count": 15456,
+        "rf2_drift_pct": -43.31290413314912,
+        "rf2_mech_kN": 0.10172118991613388,
+        "stage": 2
+      },
+      "outer_1_initial": {
+        "d_max": 0.6909814476966858,
+        "delta_d": 0.009338781536847418,
+        "delta_h": null,
+        "delta_u_relaxed": null,
+        "e_el_kNmm": 0.00016789147,
+        "e_frac_kNmm": 5.8200872e-05,
+        "e_tot_drift_pct": 0.2624101774314208,
+        "e_tot_kNmm": 0.00022609235,
+        "outer": 1,
+        "pdas_free_count": 1314,
+        "rf2_drift_pct": 0.36347608284447946,
+        "rf2_mech_kN": 0.18009552359580994,
+        "stage": 1
+      },
+      "rf2_falls_below_013_kN": {
+        "d_max": 0.9981482028961182,
+        "delta_d": 0.010025405761346584,
+        "delta_h": 467.02380419074007,
+        "delta_u_relaxed": 7.472466677427292e-05,
+        "e_el_kNmm": 0.00012005881,
+        "e_frac_kNmm": 0.00010209206,
+        "e_tot_drift_pct": -1.485469768378958,
+        "e_tot_kNmm": 0.00022215087,
+        "outer": 94,
+        "pdas_free_count": 15132,
+        "rf2_drift_pct": -27.58643438540959,
+        "rf2_mech_kN": 0.12994128465652466,
+        "stage": 1
+      },
+      "rf2_falls_below_016_kN": {
+        "d_max": 0.9790449142456055,
+        "delta_d": 0.014338790069009733,
+        "delta_h": 59.19469457360165,
+        "delta_u_relaxed": 4.457595059648156e-05,
+        "e_el_kNmm": 0.00014588922,
+        "e_frac_kNmm": 7.9362459e-05,
+        "e_tot_drift_pct": -0.11039146916944408,
+        "e_tot_kNmm": 0.00022525168,
+        "outer": 63,
+        "pdas_free_count": 13531,
+        "rf2_drift_pct": -11.48301219766907,
+        "rf2_mech_kN": 0.15883779525756836,
+        "stage": 1
+      },
+      "rf2_leaves_2pct_band": {
+        "d_max": 0.772352933883667,
+        "delta_d": 0.0030986641154880923,
+        "delta_h": 0.7713181895054078,
+        "delta_u_relaxed": 2.521672286093235e-06,
+        "e_el_kNmm": 0.00016354185,
+        "e_frac_kNmm": 6.2555379e-05,
+        "e_tot_drift_pct": 0.264574251366994,
+        "e_tot_kNmm": 0.00022609723,
+        "outer": 36,
+        "pdas_free_count": 7889,
+        "rf2_drift_pct": -2.02252611307794,
+        "rf2_mech_kN": 0.17581400275230408,
+        "stage": 1
+      },
+      "stage2_switch": {
+        "d_max": 0.9982641935348511,
+        "delta_d": 0.015485496762362438,
+        "delta_h": 422.67003991075967,
+        "delta_u_relaxed": 7.009523687884212e-05,
+        "e_el_kNmm": 0.00011515628,
+        "e_frac_kNmm": 0.00010651033,
+        "e_tot_drift_pct": -1.7002186298619868,
+        "e_tot_kNmm": 0.00022166661,
+        "outer": 103,
+        "pdas_free_count": 15241,
+        "rf2_drift_pct": -30.59976612418847,
+        "rf2_mech_kN": 0.12453406304121017,
+        "stage": 2
+      }
+    },
+    "regimes": {
+      "regime_1_near_neutral_plateau_outer_1_35": {
+        "d_max_start_end": [
+          0.6909814476966858,
+          0.7692930698394775
+        ],
+        "delta_e_el_kNmm": -4.121370000000009e-06,
+        "delta_e_frac_kNmm": 4.1251489999999996e-06,
+        "delta_e_tot_kNmm": 3.770000000006234e-09,
+        "delta_rf2_kN": -0.004059731960296631,
+        "elastic_release_to_fracture_cost_ratio_minus_dEel_over_dEfrac": 0.9990839118780944,
+        "outer_range": [
+          1,
+          35
+        ],
+        "pdas_free_start_end": [
+          1314,
+          7608
+        ],
+        "rf2_start_end_kN": [
+          0.18009552359580994,
+          0.1760357916355133
+        ]
+      },
+      "regime_2_localization_onset_outer_36_65": {
+        "d_max_start_end": [
+          0.772352933883667,
+          0.9900203943252563
+        ],
+        "delta_e_el_kNmm": -2.0068840000000016e-05,
+        "delta_e_frac_kNmm": 1.8930983999999995e-05,
+        "delta_e_tot_kNmm": -1.1378599999999918e-06,
+        "delta_rf2_kN": -0.019588902592658997,
+        "elastic_release_to_fracture_cost_ratio_minus_dEel_over_dEfrac": 1.0601054863286568,
+        "outer_range": [
+          36,
+          65
+        ],
+        "pdas_free_start_end": [
+          7889,
+          13770
+        ],
+        "rf2_start_end_kN": [
+          0.17581400275230408,
+          0.15622510015964508
+        ]
+      },
+      "regime_3_propagating_softening_outer_66_140": {
+        "d_max_start_end": [
+          0.9933561682701111,
+          0.9985584020614624
+        ],
+        "delta_e_el_kNmm": -4.7912348999999986e-05,
+        "delta_e_frac_kNmm": 4.308082399999999e-05,
+        "delta_e_tot_kNmm": -4.831519999999991e-06,
+        "delta_rf2_kN": -0.05321023613214493,
+        "elastic_release_to_fracture_cost_ratio_minus_dEel_over_dEfrac": 1.1121502457798857,
+        "outer_range": [
+          66,
+          140
+        ],
+        "pdas_free_start_end": [
+          13873,
+          15456
+        ],
+        "rf2_start_end_kN": [
+          0.1549314260482788,
+          0.10172118991613388
+        ]
+      }
+    },
+    "stiffness_and_capacity_implications": {
+      "c6_outer140_secant_stiffness_kN_per_mm": 54.533054115450405,
+      "c6_outer1_secant_stiffness_kN_per_mm": 96.54978419243753,
+      "cp01_donor_uy_mm": 0.0018603125442191958,
+      "cp01_load_reduction_vs_cp02_nm": 5.000000000000013,
+      "cp01_load_reduction_vs_cp02_pct": -0.2680515935785427,
+      "cp02_donor_rf2_kN": 0.17944329015383154,
+      "cp02_donor_uy_mm": 0.0018653125442191958,
+      "cp02_secant_stiffness_kN_per_mm": 96.20011976542247,
+      "epistemic_classification_of_snap_through_hypothesis": "CONSISTENT_WITH_AND_PERMITTED_BY_1426465_NOT_ESTABLISHED: The 1426465 trajectory (minimum residuals at Outers 18/21 followed by flat energy-exchange plateau Outer 1..35, then steep -dE_el/dE_frac > 1 variational descent across Outers 36..140 with clean straight-line crack growth along y=0.050 mm) is physically consistent with held uy=0.00186531 mm lying at or slightly above the C6 unstable snap-through threshold, but a single held-load run CANNOT prove that no stationary unpropagated equilibrium exists on C6 at uy=0.00186531 mm (e.g., an alternative basin or tie-break perturbation could still behave differently). Therefore the snap-through explanation remains a TESTABLE HYPOTHESIS, not an established fact.",
+      "indicative_reduced_rf2_kN_from_energy_ratio": 0.17077377832184362,
+      "indicative_reduced_uy_upper_bound_mm_from_energy_ratio": 0.0017687639568563617,
+      "outer1_stiffness_excess_vs_cp02_pct": 0.3634760828444809,
+      "propagation_regime_minus_dEel_over_dEfrac": 1.1121502457798857
+    }
+  },
+  "donor_cp01_baseline_verified": {
+    "c4_predecessor_rf2_kN": 0.184117075783354,
+    "c5_cp01_to_cp02_softening_regime_verified": {
+      "delta_rf2_kN": -0.0013232178293761665,
+      "delta_rf2_pct": -0.7320038673862566,
+      "delta_uy_mm": 5.000000000000013e-06,
+      "post_peak_softening_confirmed_on_c5": true,
+      "tangent_stiffness_dRF2_duy_kN_per_mm": -264.6435658752326
+    },
+    "c5_kkt_dual_residual_max": 9.928839037621717e-10,
+    "c5_pdas_free_nodes": 0,
+    "c5_uel_metrics": {
+      "e_elas_kNmm": 0.0001681410634308075,
+      "e_frac_kNmm": 5.6430444190612853e-05,
+      "e_tot_kNmm": 0.00022457150762142034,
+      "int_h_kN": 0.0003208302623570235
+    },
+    "checkpoint": "CP01 (P166-R3 Step 1 converged, ALREADY post-peak softening vs C4 donor 0.184117 kN)",
+    "d_max": 0.6670186519622803,
+    "d_min": 0.0033899931,
+    "job_id": "1419485.mmaster02",
+    "rf2_kN": 0.1807665079832077,
+    "summary_e_el_kNmm": 0.00016814111,
+    "summary_e_frac_kNmm": 5.6430403e-05,
+    "summary_e_tot_kNmm": 0.00022457151300000003,
+    "uy_mm": 0.0018603125442191958
+  },
+  "gap_remediations_included": {
+    "GAP-F1640-10": {
+      "note": "No second PBS job is proposed for execution until Muse reviews this definition AND GAP-F1640-10 (review_dispatcher --check-review vs unsigned UI bridge) is either repaired or explicitly decided by the user.",
+      "status": "OPEN_GOVERNANCE_GAP_PRESERVED"
+    },
+    "GAP-F1640-EXEC-01": {
+      "committed_path": "runs/hpc/mode1_f1640_c6_cp02_held_load_r1/evidence/1426465.mmaster02/f1640_1426465_snapshots.csv.gz",
+      "note": "audit_f1640_hpc_results.py now supports .csv.gz directly so all 3 figures + evaluation JSON + report are 100% regenerable from the commit alone.",
+      "sha256": "A4BFFB5C0E0AB6600D632E13E86F0913A2CA6B032EE17FD6A92BE64F5DD00075",
+      "status": "CLOSED_COMMITTED_SNAPSHOTS_GZ"
+    },
+    "GAP-F1640-EXEC-02": {
+      "note": "Strict all-140 raw healing gate FAIL (14 transient undershoots in Outers 27-29, 36 down to -2.714e-6) is always reported alongside Outer-140 PASS (-7.987e-10) and intermediate d_k - d_{k-1} analysis (-4.082e-3 at Outer 76 above d_0).",
+      "status": "DOCUMENTED_WITH_STRICT_GATE_DISCIPLINE"
+    },
+    "GAP-F1640-EXEC-04": {
+      "note": "All proposed follow-up subproblem decks explicitly add *ELEMENT OUTPUT, ELSET=UMATELEM -> SDV (including SDV1/SDV14/SDV17/SDV18) so ODB-level IP irreversibility is directly verifiable.",
+      "status": "INCLUDED_IN_FOLLOWUP_DECK_SPEC"
+    },
+    "donor_sha256_mapping_clarification": {
+      "committed_path": "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/initial_conditions_solution.inc",
+      "note": "Explicitly maps CP02 history donor SHA 0C9D7DF0... to its committed repository file.",
+      "sha256": "0C9D7DF05CA1FCF2FD1A0EC850210A999FD91F0034981036285249CF75B23197"
+    }
+  },
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "offline_t0_transfer_matrix_c5_to_c6": {
+    "cp01_1419485_to_c6": {
+      "A_lower_6437": {
+        "donor_uel_metrics": {
+          "e_elas_kNmm": 0.0001681410634308075,
+          "e_frac_kNmm": 5.6430444190612853e-05,
+          "e_tot_kNmm": 0.00022457150762142034,
+          "int_h_kN": 0.0003208302623570235
+        },
+        "drift_vs_donor_pct": {
+          "e_elas_pct": 1.1393334198953782,
+          "e_frac_pct": 0.0017006892788529913,
+          "e_tot_pct": 0.8534684809526714,
+          "int_h_pct": -0.0010950031468843124
+        },
+        "map_stats": {
+          "flank_violations": 0,
+          "mapped_nodes": 15559,
+          "rejected_nodes": 0
+        },
+        "node_7685_d": 0.6270309090614319,
+        "node_7685_u_mm": [
+          -0.00044549752783495933,
+          0.0008149901987053454
+        ],
+        "option": "A_lower_6437",
+        "receiver_c6_t0_metrics": {
+          "e_elas_kNmm": 0.00017005675075904217,
+          "e_frac_kNmm": 5.643140389712721e-05,
+          "e_tot_kNmm": 0.00022648815465616939,
+          "int_h_kN": 0.00032082674925555454
+        },
+        "t0_phase_kkt_and_free_solve": {
+          "exact_free_solve_max_abs_dd": 0.007146023786596012,
+          "kkt_dual_residual_max": 3.283439319350584e-07,
+          "pdas_active_nodes": 14271,
+          "pdas_free_nodes": 1288
+        },
+        "t0_psi_vs_h0": {
+          "exceeding_pct": 10.295371098872279,
+          "max_psi_minus_h0_kN_per_mm2": 202.21605228406918,
+          "psi_exceeding_h0_gp_count": 6281,
+          "psi_max_kN_per_mm2": 209.0780978711138,
+          "total_gps": 61008
+        }
+      },
+      "B_upper_6551": {
+        "donor_uel_metrics": {
+          "e_elas_kNmm": 0.0001681410634308075,
+          "e_frac_kNmm": 5.6430444190612853e-05,
+          "e_tot_kNmm": 0.00022457150762142034,
+          "int_h_kN": 0.0003208302623570235
+        },
+        "drift_vs_donor_pct": {
+          "e_elas_pct": 1.154376147077009,
+          "e_frac_pct": -0.0006278410048261885,
+          "e_tot_pct": 0.8641461496043923,
+          "int_h_pct": -0.0010950031468843124
+        },
+        "map_stats": {
+          "flank_violations": 0,
+          "mapped_nodes": 15559,
+          "rejected_nodes": 0
+        },
+        "node_7685_d": 0.6228651106357574,
+        "node_7685_u_mm": [
+          -0.00043248133442830294,
+          0.0011123526783194393
+        ],
+        "option": "B_upper_6551",
+        "receiver_c6_t0_metrics": {
+          "e_elas_kNmm": 0.00017008204376049436,
+          "e_frac_kNmm": 5.643008989714502e-05,
+          "e_tot_kNmm": 0.00022651213365763937,
+          "int_h_kN": 0.00032082674925555454
+        },
+        "t0_phase_kkt_and_free_solve": {
+          "exact_free_solve_max_abs_dd": 0.006720440116884663,
+          "kkt_dual_residual_max": 3.283439319350584e-07,
+          "pdas_active_nodes": 14272,
+          "pdas_free_nodes": 1287
+        },
+        "t0_psi_vs_h0": {
+          "exceeding_pct": 10.295371098872279,
+          "max_psi_minus_h0_kN_per_mm2": 227.2398171887847,
+          "psi_exceeding_h0_gp_count": 6281,
+          "psi_max_kN_per_mm2": 235.3664718048181,
+          "total_gps": 61008
+        }
+      },
+      "C_symmetric_mean": {
+        "donor_uel_metrics": {
+          "e_elas_kNmm": 0.0001681410634308075,
+          "e_frac_kNmm": 5.6430444190612853e-05,
+          "e_tot_kNmm": 0.00022457150762142034,
+          "int_h_kN": 0.0003208302623570235
+        },
+        "drift_vs_donor_pct": {
+          "e_elas_pct": 0.6882222211465787,
+          "e_frac_pct": 0.0003288050750472526,
+          "e_tot_pct": 0.5153680089810992,
+          "int_h_pct": -0.0010950031468843124
+        },
+        "map_stats": {
+          "flank_violations": 0,
+          "mapped_nodes": 15559,
+          "rejected_nodes": 0
+        },
+        "node_7685_d": 0.6249480098485947,
+        "node_7685_u_mm": [
+          -0.00043898943113163114,
+          0.0009636714385123923
+        ],
+        "option": "C_symmetric_mean",
+        "receiver_c6_t0_metrics": {
+          "e_elas_kNmm": 0.00016929824759221048,
+          "e_frac_kNmm": 5.6430629736777224e-05,
+          "e_tot_kNmm": 0.0002257288773289877,
+          "int_h_kN": 0.00032082674925555454
+        },
+        "t0_phase_kkt_and_free_solve": {
+          "exact_free_solve_max_abs_dd": 0.006720440116884663,
+          "kkt_dual_residual_max": 3.283439319350584e-07,
+          "pdas_active_nodes": 14272,
+          "pdas_free_nodes": 1287
+        },
+        "t0_psi_vs_h0": {
+          "exceeding_pct": 10.301927616050355,
+          "max_psi_minus_h0_kN_per_mm2": 71.3020853291373,
+          "psi_exceeding_h0_gp_count": 6285,
+          "psi_max_kN_per_mm2": 79.4287399451707,
+          "total_gps": 61008
+        }
+      }
+    },
+    "cp02_1419499_to_c6": {
+      "A_lower_6437": {
+        "donor_uel_metrics": {
+          "e_elas_kNmm": 0.00016735882313260867,
+          "e_frac_kNmm": 5.814179030755405e-05,
+          "e_tot_kNmm": 0.0002255006134401627,
+          "int_h_kN": 0.00032840450084977704
+        },
+        "drift_vs_donor_pct": {
+          "e_elas_pct": 1.126865064275197,
+          "e_frac_pct": 0.001834382394177159,
+          "e_tot_pct": 0.8367935784481904,
+          "int_h_pct": -0.0033190708741308223
+        },
+        "map_stats": {
+          "flank_violations": 0,
+          "mapped_nodes": 15559,
+          "rejected_nodes": 0
+        },
+        "node_7685_d": 0.6484626227592826,
+        "node_7685_u_mm": [
+          -0.0004449675646591095,
+          0.0008099957133583628
+        ],
+        "option": "A_lower_6437",
+        "receiver_c6_t0_metrics": {
+          "e_elas_kNmm": 0.00016924473124247215,
+          "e_frac_kNmm": 5.814285685031911e-05,
+          "e_tot_kNmm": 0.00022738758809279127,
+          "int_h_kN": 0.00032839360087164
+        },
+        "t0_phase_kkt_and_free_solve": {
+          "exact_free_solve_max_abs_dd": 0.007504951086517275,
+          "kkt_dual_residual_max": 3.4085134500278716e-07,
+          "pdas_active_nodes": 14258,
+          "pdas_free_nodes": 1301
+        },
+        "t0_psi_vs_h0": {
+          "exceeding_pct": 10.96413585103593,
+          "max_psi_minus_h0_kN_per_mm2": 222.960836358663,
+          "psi_exceeding_h0_gp_count": 6689,
+          "psi_max_kN_per_mm2": 230.68015473919235,
+          "total_gps": 61008
+        }
+      },
+      "B_upper_6551": {
+        "donor_uel_metrics": {
+          "e_elas_kNmm": 0.00016735882313260867,
+          "e_frac_kNmm": 5.814179030755405e-05,
+          "e_tot_kNmm": 0.0002255006134401627,
+          "int_h_kN": 0.00032840450084977704
+        },
+        "drift_vs_donor_pct": {
+          "e_elas_pct": 1.1414604439598344,
+          "e_frac_pct": -0.0006980024652281408,
+          "e_tot_pct": 0.8469728331415708,
+          "int_h_pct": -0.0033190708741308223
+        },
+        "map_stats": {
+          "flank_violations": 0,
+          "mapped_nodes": 15559,
+          "rejected_nodes": 0
+        },
+        "node_7685_d": 0.6441213988755057,
+        "node_7685_u_mm": [
+          -0.00043123454018186003,
+          0.001122060391725165
+        ],
+        "option": "B_upper_6551",
+        "receiver_c6_t0_metrics": {
+          "e_elas_kNmm": 0.0001692691578981441,
+          "e_frac_kNmm": 5.8141384476424376e-05,
+          "e_tot_kNmm": 0.00022741054237456848,
+          "int_h_kN": 0.00032839360087164
+        },
+        "t0_phase_kkt_and_free_solve": {
+          "exact_free_solve_max_abs_dd": 0.0072503674089706704,
+          "kkt_dual_residual_max": 3.4085134500278716e-07,
+          "pdas_active_nodes": 14259,
+          "pdas_free_nodes": 1300
+        },
+        "t0_psi_vs_h0": {
+          "exceeding_pct": 10.96413585103593,
+          "max_psi_minus_h0_kN_per_mm2": 250.80304065805197,
+          "psi_exceeding_h0_gp_count": 6689,
+          "psi_max_kN_per_mm2": 259.9316524273787,
+          "total_gps": 61008
+        }
+      },
+      "C_symmetric_mean": {
+        "donor_uel_metrics": {
+          "e_elas_kNmm": 0.00016735882313260867,
+          "e_frac_kNmm": 5.814179030755405e-05,
+          "e_tot_kNmm": 0.0002255006134401627,
+          "int_h_kN": 0.00032840450084977704
+        },
+        "drift_vs_donor_pct": {
+          "e_elas_pct": 0.6813677519435613,
+          "e_frac_pct": 0.00034935326445945087,
+          "e_tot_pct": 0.5057778574083428,
+          "int_h_pct": -0.0033190708741308223
+        },
+        "map_stats": {
+          "flank_violations": 0,
+          "mapped_nodes": 15559,
+          "rejected_nodes": 0
+        },
+        "node_7685_d": 0.6462920108173942,
+        "node_7685_u_mm": [
+          -0.00043810105242048477,
+          0.0009660280525417639
+        ],
+        "option": "C_symmetric_mean",
+        "receiver_c6_t0_metrics": {
+          "e_elas_kNmm": 0.00016849915218346653,
+          "e_frac_kNmm": 5.8141993427796505e-05,
+          "e_tot_kNmm": 0.00022664114561126304,
+          "int_h_kN": 0.00032839360087164
+        },
+        "t0_phase_kkt_and_free_solve": {
+          "exact_free_solve_max_abs_dd": 0.00755209587052752,
+          "kkt_dual_residual_max": 3.4085134500278716e-07,
+          "pdas_active_nodes": 14257,
+          "pdas_free_nodes": 1302
+        },
+        "t0_psi_vs_h0": {
+          "exceeding_pct": 10.970692368214005,
+          "max_psi_minus_h0_kN_per_mm2": 78.77054242304837,
+          "psi_exceeding_h0_gp_count": 6693,
+          "psi_max_kN_per_mm2": 87.89915419237511,
+          "total_gps": 61008
+        }
+      }
+    }
+  },
+  "operation": "method_c_c5_c6_f1640_offline_diagnostic_and_followup_definition",
+  "pinned_sources": {
+    "c5_mesh_p173_inp": {
+      "path": "models/pandey_kumar_mode1/173_c5_same_mesh_corrected_control/P173_MECHANICAL_DC.inp",
+      "sha256": "2357A16B0FE73461B1B2F2F3D6273F62967ED7B4849896B35C79B1FA8926AF84"
+    },
+    "c6_mesh_f1640_inp": {
+      "path": "models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1/M1_C6_CP02_HELD_LOAD_R1.inp",
+      "sha256": "18EA1C5125BB31846771CE8C1B8AFC00713CBFC2959A258AA8D225D453F39541"
+    },
+    "cp01_donor_checkpoint_json": {
+      "path": "models/pandey_kumar_mode1/166_c5_package166_r3_c2_0_nonaccumulating_history/evidence/1419485.mmaster02/converged_checkpoint_01.json",
+      "sha256": "DCFD31186061FA81111DA18071CF8ADFB9BAF2C5CB343CB60F08416741C1B64A"
+    },
+    "cp01_donor_summary_json": {
+      "path": "models/pandey_kumar_mode1/166_c5_package166_r3_c2_0_nonaccumulating_history/evidence/1419485.mmaster02/re_equilibration_summary.json",
+      "sha256": "5ED1C64FEF927D7F180D55F11575F3D6C8B3C25AB136536AF86F58ABA047B68F"
+    },
+    "cp02_donor_d_csv": {
+      "path": "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/nodal_phase_field_initial.csv",
+      "sha256": "3B640A8B70DFB4D8C49D36ACDC3853AC3683A6155377ECE02C78DD7D1C0468CE"
+    },
+    "cp02_donor_h_inc": {
+      "path": "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/initial_conditions_solution.inc",
+      "sha256": "0C9D7DF05CA1FCF2FD1A0EC850210A999FD91F0034981036285249CF75B23197"
+    },
+    "cp02_donor_u_csv": {
+      "path": "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/nodal_displacements_initial.csv",
+      "sha256": "D7761BE149D26A65C2EBBE87C70C002635CE4F05A6E5E04686C04B45A0824BB4"
+    },
+    "f1640_1426465_evaluation_json": {
+      "path": "results/validation/method_c_f1640_hpc_execution_evaluation.json",
+      "sha256": "1F9E7164E30A45B9FDC62A2303AEAAB9A6430A663E4BE348B343A889F0682259"
+    },
+    "f1640_1426465_raw_extract_json": {
+      "path": "runs/hpc/mode1_f1640_c6_cp02_held_load_r1/evidence/1426465.mmaster02/f1640_1426465_raw_extract.json",
+      "sha256": "B3B28FCACA2089D88AD512E4A1F5BB6992D843F05D56FE03CB1367EE1D61FB14"
+    },
+    "f1640_1426465_snapshots_csv_gz": {
+      "path": "runs/hpc/mode1_f1640_c6_cp02_held_load_r1/evidence/1426465.mmaster02/f1640_1426465_snapshots.csv.gz",
+      "sha256": "A4BFFB5C0E0AB6600D632E13E86F0913A2CA6B032EE17FD6A92BE64F5DD00075"
+    },
+    "frozen_uel": {
+      "path": "models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    }
+  },
+  "proposed_non_executable_followup_candidates": {
+    "alternative_diagnostic_note_fixed_c6_monotonic_curve": "If Muse prefers directly establishing the true C6 peak/snap-through load uy_peak(C6) rather than testing a single -5 nm step (CP01) or Node-7685 Option C, a clean monotonic fixed-C6 baseline curve from u_y = 0 to 0.0020 mm (or an earlier pre-peak donor well below 0.00186 mm) would directly bracket uy_peak(C6) vs uy_CP02.",
+    "primary_candidate_F1641_CP01_OptionA": {
+      "candidate_id": "F1641_C6_CP01_HELD_LOAD_OPT_A",
+      "diagnostic_risk_note": "Offline t_0 metrics for CP01 -> C6 (Option A) still show 1288 PDAS free nodes and E_tot +0.8535% / psi_max 209.08 kN/mm^2 because the C5->C6 first-tied-node shift (0.0405 -> 0.04025 mm) and mesh refinement persist at CP01 (-0.268% load is much smaller than the ~5.18% indicative energy-ratio margin estimated from 1426465 Outer 66..140, and CP01 is already post-peak on C5). Therefore CP01 alone may still propagate if C6 snap-through lies below 0.00186031 mm \u2014 making CP01 a sharp falsifiable test of whether the 5 nm CP01->CP02 step crossed the threshold.",
+      "donor": "CP01 (1419485.mmaster02, uy=0.0018603125442191958 mm, 0.0 nm advance, 0 C5 free nodes)",
+      "node_7685_rule": "Option A (min host_eid -> LOWER 6437, identical to 1426465 so ONLY donor load/state changes)",
+      "odb_output_upgrade": "Request *ELEMENT OUTPUT, ELSET=UMATELEM -> SDV on subproblem decks (closes GAP-F1640-EXEC-04).",
+      "offline_t0_prediction": {
+        "e_tot_drift_pct": 0.8534684809526714,
+        "exact_free_solve_max_abs_dd": 0.007146023786596012,
+        "int_h_drift_pct": -0.0010950031468843124,
+        "pdas_free_nodes": 1288,
+        "psi_max_kN_per_mm2": 209.0780978711138
+      },
+      "predeclared_thresholds": {
+        "delta_d_max": 1e-05,
+        "delta_h_kN_per_mm2_max": 0.0001,
+        "delta_u_mm_max": 1e-09,
+        "etot_rel_pct_max_vs_cp01": 2.0,
+        "kkt_max": 1e-06,
+        "rf2_rel_pct_max_vs_cp01": 2.0,
+        "strict_all_outer_raw_healing_min": -1e-06
+      },
+      "resources_if_later_authorized": {
+        "anderson": false,
+        "cpus": 1,
+        "max_outer": 140,
+        "max_submissions": 1,
+        "memory_gb": 16,
+        "walltime_hours": 8
+      },
+      "scientific_question": "Does reducing the held displacement by 5 nm (-0.268%) to strictly stationary donor CP01 (1419485, uy=0.0018603125442191958 mm, RF2=0.180767 kN, d_max=0.6670 vs CP02 RF2=0.179443 kN / d_max=0.6910; note BOTH CP01 and CP02 are already on the C5 post-peak softening branch, dRF2/du_y = -264.64 kN/mm) stabilize C5->C6 held-load re-equilibration under the exact same Option A mapping and solver controls as 1426465?",
+      "status": "NON_EXECUTABLE_DEFINITION_ONLY_PENDING_REVIEW"
+    },
+    "secondary_candidate_F1642_CP02_OptionC": {
+      "candidate_id": "F1642_C6_CP02_HELD_LOAD_OPT_C",
+      "diagnostic_risk_note": "Option C cuts t_0 E_tot drift (+0.837% -> +0.506%) and psi_max (230.68 -> 87.90 kN/mm^2) substantially, but does NOT reduce t_0 PDAS free nodes (1,302 vs 1,301) or exact free-solve max|dd| (7.552e-3 vs 7.505e-3). Comparing F1642 directly against 1426465 isolates whether Node 7685 asymmetry triggered the instability or whether the instability is intrinsic to C6 at uy=0.00186531 mm.",
+      "donor": "CP02 (1419499.mmaster02, uy=0.0018653125442191958 mm, 0.0 nm advance, identical to 1426465)",
+      "node_7685_rule": "Option C (symmetric mean of LOWER 6437 and UPPER 6551 at Node 7685 only; all other 15,558 nodes unchanged)",
+      "odb_output_upgrade": "Request *ELEMENT OUTPUT, ELSET=UMATELEM -> SDV on subproblem decks (closes GAP-F1640-EXEC-04).",
+      "offline_t0_prediction": {
+        "e_tot_drift_pct": 0.5057778574083428,
+        "exact_free_solve_max_abs_dd": 0.00755209587052752,
+        "int_h_drift_pct": -0.0033190708741308223,
+        "pdas_free_nodes": 1302,
+        "psi_max_kN_per_mm2": 87.89915419237511
+      },
+      "predeclared_thresholds": {
+        "delta_d_max": 1e-05,
+        "delta_h_kN_per_mm2_max": 0.0001,
+        "delta_u_mm_max": 1e-09,
+        "etot_rel_pct_max_vs_cp02": 2.0,
+        "kkt_max": 1e-06,
+        "rf2_rel_pct_max_vs_cp02": 2.0,
+        "strict_all_outer_raw_healing_min": -1e-06
+      },
+      "resources_if_later_authorized": {
+        "anderson": false,
+        "cpus": 1,
+        "max_outer": 140,
+        "max_submissions": 1,
+        "memory_gb": 16,
+        "walltime_hours": 8
+      },
+      "scientific_question": "Does removing the asymmetric Option A single-host spike at Node 7685 via Option C symmetric mean {6437, 6551} (which cuts t_0 psi_max from 230.68 to 87.90 kN/mm^2 and t_0 E_tot drift from +0.837% to +0.506%) eliminate or delay the Outer-18..36 propagation onset on C6 at the exact same CP02 load as 1426465?",
+      "status": "NON_EXECUTABLE_DEFINITION_ONLY_PENDING_REVIEW"
+    }
+  },
+  "schema": 1,
+  "scope_and_non_executable_status": {
+    "datachecks_executed": 0,
+    "dispatcher_receipts_fabricated": 0,
+    "executable_package_created": false,
+    "frozen_uel_modified": false,
+    "offline_diagnostic_and_non_executable_definition_only": true,
+    "opdef_registration_status_modified": false,
+    "pbs_submissions": 0,
+    "shared_engines_modified": false,
+    "solver_runs": 0
+  },
+  "task_id": "METHOD-C-F1640-OFFLINE-DIAGNOSTIC-AND-FOLLOWUP-20261207"
+}

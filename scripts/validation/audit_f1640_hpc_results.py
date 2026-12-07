@@ -19,6 +19,7 @@ Two modes:
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -595,11 +596,16 @@ def run_local_audit(
     plt.close(fig)
 
     # Figure 2: Authentic Spatial Damage Field Evolution & Crack Path (t0, Outer 1, Outer 50, Outer 100, Outer 140, and d_140 - d_0)
+    def _open_snap(p: Path):
+        return gzip.open(p, "rt", encoding="utf-8") if str(p).endswith(".gz") else p.open("r", encoding="utf-8")
+
     xs, ys = [], []
+    node_ids_sorted = []
     snaps: Dict[str, List[float]] = {k: [] for k in ("d_o0", "d_o1", "d_o10", "d_o25", "d_o50", "d_o100", "d_o140")}
-    with snapshots_csv.open("r", encoding="utf-8") as fh:
+    with _open_snap(snapshots_csv) as fh:
         reader = csv.DictReader(fh)
         for row in reader:
+            node_ids_sorted.append(int(row["node_id"]))
             xs.append(float(row["x"]))
             ys.append(float(row["y"]))
             for k in snaps:
@@ -609,11 +615,6 @@ def run_local_audit(
 
     # Load exact C6 quad connectivity to triangulate cleanly without bridging the slit!
     inp_local = Path("models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1/M1_C6_CP02_HELD_LOAD_R1.inp")
-    node_ids_sorted = []
-    with snapshots_csv.open("r", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
-        for row in reader:
-            node_ids_sorted.append(int(row["node_id"]))
     nid_to_idx = {nid: idx for idx, nid in enumerate(node_ids_sorted)}
     _, quads = parse_c6_nodes_and_elements(inp_local)
     tris = []
