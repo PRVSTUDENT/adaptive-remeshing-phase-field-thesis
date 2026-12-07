@@ -58,3 +58,13 @@
 - `py -3 scripts/controller/review_dispatcher.py --operation-id method_c_c5_c6_f1640_hpc_datacheck_and_single_job --dry-run`: **`DRY_RUN_NO_DISPATCH`**, `fingerprint = CE5B23DEBE2BCDBE20D10CC259037986EF42987FC1543CFF0D27F4D8395BAA91`, `accounting = {"status": "NOT_SUBMITTED"}` (Exit `0`).
 - `py -3 scripts/controller/review_dispatcher.py --operation-id method_c_c5_c6_f1640_hpc_datacheck_and_single_job --check-review`: **`ValueError: INDEPENDENT_REVIEW_MISSING_OR_STALE`** (Exit `1`, fail-closed).
 - `py -3 scripts/validation/check_multi_agent_bootstrap.py`: pre-existing `FAIL` (Exit `1`, v1 bootstrap string checks + active session lock).
+
+
+---
+
+## 4. Guarded Bridge Dispatch (`HND-METHODC-F1640-GAPS-20261207-001`) & Genuine Transport Block
+
+- **Published Commit:** `416b68c057bdf3f3eedc7501556313d4df90f874` (`agy/thesis-chapter-4`, pushed to `origin/agy/thesis-chapter-4`).
+- **Guarded Request:** [HND-METHODC-F1640-GAPS-20261207-001.request.txt](file:///D:/Master%20thesis/Adaptive%20remeshing/project_coordination/bridge_thesis_review/HND-METHODC-F1640-GAPS-20261207-001.request.txt) (`32,558` chars, `SHA-256: C4A20E40849D2D6E4B17B6531764477E7BCCF5C636313DBC838D0CF54C3731C5`), `-DryRun` passed, published atomically at `2026-12-07 09:07:10 CET` reusing existing single `PAD.RobotV2.exe` (`PID 13196`, flow `ddf92fce-748d-4446-83b5-d406c4d0f782`, archived at `C:\Users\pruth\OpenClawPAD\ChatGPTBridge\archive\request_20261207_090710_HND-METHODC-F1640-GAPS-20261207-001.txt`).
+- **Observed Transport Block:** PAD run `f03805e3-65d6-4ef8-85ce-c073ce54fecc` (`Actions.log`) detected `bridge_request.ready`, set clipboard to `WAITING_BRIDGE_RESPONSE`, polled `time = 0..600`, and exited at `2026-12-07T08:17:54.471Z` (`09:17:54 CET`) with `BRIDGE_RESPONSE_TIMEOUT` (`PAD.RobotV2.exe` exited cleanly). `Invoke-ChatGPTBridge.ps1` completed its `20m` wait (`09:27:15 CET`), released `bridge.lock`, and exited with code `1`.
+- **Preservation & Governance:** Pending `C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_request.ready` (`32,564` B) and archive preserved untouched (zero overwrite, zero resend, zero duplicate PAD launch). Recorded [HND-METHODC-F1640-GAPS-20261207-001.transaction.json](file:///D:/Master%20thesis/Adaptive%20remeshing/project_coordination/bridge_thesis_review/HND-METHODC-F1640-GAPS-20261207-001.transaction.json). Master goal `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` remains **`OPEN`**; session `2026-12-07_gemini-antigravity_method_c_f1640_gap_fixes_and_gate_audit` released (`active: false`).
