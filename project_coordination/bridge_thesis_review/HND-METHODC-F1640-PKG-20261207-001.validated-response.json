@@ -1,0 +1,263 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-F1640-PKG-20261207-001",
+
+  "task_id": "METHOD-C-F1640-PACKAGE-BUILD-20261207",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_c5_c6_f1640_hpc_datacheck_and_single_job",
+
+      "numerical_uncertainty": "Scoped HPC qualification only: stage package 294 to /scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1 via the guarded execution path, run the 4 Abaqus datachecks, and submit exactly 1 PBS job (M1_C6_CP02_HELD_LOAD_R1, 1 CPU, 16 GB, 8 h, max_outer 140, --no-anderson) within the 24 h authorization window. Coupled Outer-1..140 Abaqus relaxation on C6 from CP02 remains PLANNED until this run returns; no forward load advance, no Options B/C, no C49->C50, no shared-engine or UEL edits.",
+
+      "expected_numerical_result": "Execute the scoped HPC datacheck plus single-job F1640 qualification and submit the results handoff to Muse with the PBS job ID, the 4 datacheck verdicts, and the Outer-1..140 trajectory (RF2, E_frac, E_el, E_tot, SDV1 irreversibility, crack path) evaluated against the predeclared thresholds (Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4, KKT <= 1e-6, healing >= -1e-6, |Delta RF2| <= 2%, |Delta E_tot| <= 2% vs CP02).",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent critical review of the offline F1640 (294) CP02->C6 package build at commit 08e1a327ed0718afb52c1a782068592a0f9e7605. Muse verified all 13 artifact SHAs, rebuilt the entire package from the pinned sources in a fresh commit-pinned layout and reproduced all 14 content files byte-for-byte (5 decks, driver, frozen UEL, 3 CSVs, 2 .inc, job_notifications.sh, run_datacheck.sh, smoke_import.py, PBS), re-ran the audit script and reproduced the audit JSON except generated_at, the documented local-only blocks, and ~1e-13 float noise, and ran the test suites (22/24 passed in the scratch layout; the 2 failures are git ls-files checks that fail only because the scratch layout's git index lacks the new files, and Muse confirmed via the commit tree API that all 22 deps and all package files are tracked at the real commit, so 24/24 is corroborated). The package-local GAP-C5C6-07 remediation is exactly the intended 60-line driver diff (committed c3_int_to_c4 import replacing the untracked c4_to_c5 import, whose QUAD_GP_LOCAL was unused; CP03 globals replaced by CP02 values rebound fail-closed from the manifest with a 1e-15 uy validation; F1640 step/job naming; the R11/R10/R9/R8 deck fallback chain replaced by a fail-closed error), with no physics change. Node 7685 is Option A in the package CSVs exactly (u=(-4.44967564659109506e-04, 8.09995713358362818e-04), d=0.6484626227592826), the t0 transfer is 15,559/15,559 nodes, 6,689 exceeding GPs (nx=50), 1,301 free nodes, E_tot +0.8368%, int_H -0.003319%. GAP-F1640-01 is genuinely resolved (the prep receipt is a real committed F1598 record whose evaluations carry the exact Outer-235 deltas, loaded dynamically by the audit script), GAP-F1640-02 is resolved (the int_H qualifier is explicit in the definition and audit), GAP-F1640-03 is resolved and reproduced exactly (6689 vs 6696 across 245 near-threshold GPs from <=4.34e-19 mm / <=2.22e-16 roundoff), and GAP-F1640-04 is resolved (the bootstrap FAIL is verified pre-existing: the Aug-2026 v1 script requires 'Protocol version: 1' while GEMINI.md at this commit declares version 2, and the F1640 commit touches no bootstrap files). The gate validation passed in Muse's own run (the gate enforces the frozen UEL, per-file SHAs, 1 CPU/16 GB/8 h, serial, entry_imfdfkmq, once-only, and the exact guarded command). Two .md-only errors remain (stale prep SHA 151BE6EC in two files; stale 4.98e-15 psi bound in the package report), plus the manifest's key-order non-determinism and the definition scope block's staleness — all NOTE severity, none blocking. The package satisfies readiness for the scoped HPC datacheck plus the single-job qualification. Master goal stays OPEN.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 08e1a327ed0718afb52c1a782068592a0f9e7605 exists and all 13 artifact SHAs match",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 13 SHAs from commit-pinned raw downloads and all match the handoff exactly (package report FFF758B4, dry-run JSON 79A2F3E0, manifest E7F504CD, authorization 42B644B2, driver 7C6FB26D, PBS 2610E08B, build script 985FBDAA, package tests 08B3BD23, definition JSON 4702A7CB, definition MD 930A18F4, audit JSON A05E0A26, audit script AC279B17, tests 5BED9C73). Commit dated 2026-12-07T07:18:57Z, 'feat(method_c): build offline F1640 CP02->C6 package (294) and remediate GAP-F1640-01..04 + GAP-C5C6-07'. The predecessor citation 8c3a33eea8cf350e42d1c194e32fad596be2c24f also resolves and is the coordination commit recording the DEF review (parent 85dccd8c), not a wrong hash."
+
+    },
+
+    {
+
+      "claim": "Independent rebuild reproduces all 14 package content files byte-for-byte",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran build_f1640_cp02_c6_package.py in a fresh commit-pinned layout (49.6 s, Exit 0): 15,559 nodes mapped, Option A invariant held (Node 7685 host_eid 6437), 6,689 exceeding GPs, 1,301 free nodes, execution_status OFFLINE_VALIDATED_ZERO_SOLVER_ZERO_PBS. SHA comparison of the rebuilt 294 dir vs the committed snapshot: all 5 .inp decks, the package-local driver, the frozen UEL, the 3 CSVs, the 2 .inc files, job_notifications.sh, run_datacheck.sh, smoke_import.py, and the PBS script are byte-identical. Only PACKAGE_MANIFEST.json and the authorization JSON differ, and only in JSON key order (identical file SHAs/sizes inside; the manifest SHA differs, so the auth JSON's manifest entry and the gate manifest hash differ). My rebuilt dry-run JSON differs from the committed one only in mode1_gate_manifest_sha256 (189d4e02 vs 42b644b2), tracing entirely to that key-order effect; mode1_gate_schema_valid is true in both."
+
+    },
+
+    {
+
+      "claim": "Package-local GAP-C5C6-07 remediation is exactly the intended driver diff, no physics change",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse diffed driver_f1640_cp02_c6_coupled_pdas.py against the shared R12 driver (17C06418): exactly 60 diff lines, all intended — docstring CP03->CP02; L56 import c4_to_c5 (Mesh2D, QUAD_GP_LOCAL) -> committed c3_int_to_c4 (Mesh2D); L65-68 CP03 globals (0.17992419 kN / 0.00022639903 kN*mm / 0.00020088927 / 0.00002550976) -> CP02 values (0.17944329015383154 / 0.0002255006134401627 / 0.00016735882313260867 / 5.814179030755405e-05); deck resolution changed from the R12/R11/R10/R9/R8 silent fallback chain to a single F1640 deck with a fail-closed FileNotFoundError; load() now requires PACKAGE_MANIFEST.json, requires donor_source.target_uy_mm, validates it equals 0.0018653125442191958 mm within 1e-15, and rebinds the DONOR_REFERENCE_* globals from the manifest; step names C3_0_Step -> F1640_Step; job names M1_C6_P171_R12_ -> M1_C6_CP02_R1_. QUAD_GP_LOCAL appears only in the R12 import line (unused import; safe removal). No PDAS constants, solver controls, or UEL calls changed. The shared R12 driver is untouched (SHA 17C06418 in the manifest's pinned sources)."
+
+    },
+
+    {
+
+      "claim": "Option A is in the package CSVs exactly; t0 transfer and conservation reproduce",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "nodal_displacements_initial.csv line 7686: Node 7685 u=(-4.44967564659109506e-04, 8.09995713358362818e-04); nodal_phase_field_initial.csv: d=0.6484626227592826 — exactly the audit's Option A (LOWER 6437). CSVs have 15,559 data rows each; d_lower_bounds.csv has 15,252 element rows (d0_1..4, h0_1..4) whose h0 values match initial_conditions_solution.inc element 1 exactly (4.73380796498902717e-02, 2.71802617455619462e-02, 1.33793861204395889e-02, 2.33482246635595692e-02). All 5 decks contain N_RP, 2, 2, 0.0018653125442191958 and no CP03 load (0.0018703125 absent); the 30,504 element rows per deck equal 15,252 elements x 2 UEL layers. The manifest's t0 block (15,559/15,559 mapped, 0 rejected, 0 flank violations, d0 in [0.003390, 0.690981], H0 in [7.6977e-09, 13.9723], 100% nonuniform H0, E_tot +0.8368%, int_H -0.003319%, 6,689 exceeding, 1,301 free, max|dd| 7.5050e-3) matches the dry-run JSON and Muse's rebuild."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-01 resolved: CP02 Outer-235 deltas now sourced from a committed preparation record, loaded dynamically",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed preparation-0758057d-7424-4273-807d-4cd3c0af5ae7.json (SHA 15932A297E4BAE6BD068D5517C8874DD3415FB74332910F4D4E349541A432C85, matching def3.json source_sha256.cp02_prep_receipt) is the F1598 preparation record for Job 1419499 (PREPARATION_COMPLETE, converged Outer 235, Exit 0) whose evaluations carry exactly delta_d 1.4817222449003964e-06, delta_u_mm 9.892845747238796e-10, delta_h_MPa 9.68011540898317e-05, 0 healing violations, 0 history drops, rf2 discrepancy 2.1935742861664487% vs C4-R6 (PHYSICAL_FAIL vs the old C4-R6 reference; the definition already discloses this and evaluates CP02 vs Ref A at 1.896% PASS). The audit script loads the receipt at L699/L1071 and reads the three deltas from its evaluations at L1192-1194; no hardcoded Outer-235 literals remain. The receipt's evidence_sources pin the local 1419499 files (C3149B08, 8201D820, FF3B14FC, 3601083C) and the acceptance evaluation (E5BC2AF6)."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-02 resolved: int_H <0.01% explicitly qualified as proposed, not a predeclared gate",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The definition JSON's pre-build check now reads 'proposed pre-build transfer check |Delta int_H| < 0.01% [proposed diagnostic check, NOT an existing predeclared acceptance gate]', and the definition MD carries the same qualifier in bold. The Sec 5 predeclared thresholds still contain only the 7 sourced thresholds. test_06 asserts both strings are present."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-03 resolved and reproduced exactly: 6689 (nx=50) vs 6696 (nx=120+Option A) across 245 near-threshold GPs",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The bin-sensitivity block (nested in offline_cp02_to_c6_comparison.node_7685_tiebreak_comparison in the audit JSON and in the definition JSON) records nx50 6689, nx120+Option A 6696, symmetric_diff 245, max|du| 4.336808689942018e-19 mm, max|dd| 2.220446049250313e-16, max|psi-H0| on diff GPs 5.35682609381638e-15, nx50 E_tot 0.00022738758809279127, 1,301 free nodes. Muse's independent audit re-run reproduces this block EXACTLY (all fields identical). The definition MD's Option A row now correctly distinguishes '6,689 @ nx=50, 6,696 @ nx=120'."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-04 resolved: Windows policy suites executed; bootstrap FAIL verified pre-existing and unrelated",
+
+      "status": "REPORTED_ONLY",
+
+      "detail": "No PowerShell is available on this review VM, so the 49/49 bridge, AGY policy, and thesis bridge .ps1 results remain REPORTED_ONLY. The check_multi_agent_bootstrap FAIL is independently corroborated: the script (added 2026-08-10, Mode-II era) requires 'Protocol version: 1' in GEMINI.md (L346), but GEMINI.md at this commit declares 'Protocol version: 2' (L40) while AGENTS.md declares version 1 (L131); ACTIVE_TASK.json task_id is METHOD-C-NORMAL-BASELINE-RESOLUTION-V1 as the handoff states. The F1640 commit's 34 changed files include no bootstrap files (only project_coordination session bookkeeping: ACTIVE_SESSION/ACTIVE_TASK 4-5 lines each, ARTIFACT_REGISTRY, CURRENT_STATE, TASK_LEDGER, session note), so the failure is pre-existing and unrelated to F1640."
+
+    },
+
+    {
+
+      "claim": "24/24 pytest corroborated (22 passed in scratch layout; 2 failures are layout artifacts)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran the 4 suites in the layout: 22 passed in 17.23 s. The 2 failures (test_05, test_06 in test_c5_c6) are the git ls-files --error-unmatch checks, which fail only because the scratch layout's git index does not contain the newly added files (prep receipt etc.). Muse verified against the commit's recursive git tree via the GitHub API that all 22 test_05 deps and all 22 package/build/test files (build script, package tests, dry-run JSON, package report, all 18 files of the 294 dir) are tracked at commit 08e1a327, so the checks pass in a real checkout. All 5 new package tests passed in the layout (pinned sources + manifest SHAs, donor cutoff + zero CP03 contamination in all 5 decks, Option A t0 bounds, driver GAP-C5C6-07 + _deck synthesis + smoke import, gate schema + dual-channel notifications). The audit re-run (90 s) reproduces the committed audit JSON except generated_at, the documented local-only blocks, and ~1e-13 float noise (CP01 psi excess 1.0125e-13 vs 1.0036e-13, same as the previous review)."
+
+    },
+
+    {
+
+      "claim": "Gate validation passed in Muse's own run; PBS and notification setup verified directly",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse read scripts/hpc/mode1_execution_gate.py validate_manifest: it enforces adapter mode1-qualified-batch-v2, scope MODE1, stage MODE1_BASELINE, automatic_retry False, 1-2 jobs == max_submissions, remote_run_dir matching /scratch9/pr21vyci/runs/mode1_[a-z0-9_/]+ (so /scratch9 is the gate-required path, corroborated by the committed P169 evaluation's run_directory /scratch9/pr21vyci/runs/mode1_c4_two_checkpoint_reference), per-file SHA verification, frozen UEL + notifications required, acceptance criteria required, resource bounds (1 CPU, <=16 GB, <=8 h, serial, queue entry_imfdfkmq), job input in files, PBS name pattern, and the exact guarded command string + its SHA. The build and test_05 both ran validate_manifest successfully in Muse's layout. The PBS script was read directly: 1 CPU, 16 GB, 8 h, queue entry_imfdfkmq, #PBS -m abe + -M pr21vyci@mailserver.tu-freiberg.de, job_notifications.sh + notification_install_terminal_trap + notify_start, module load abaqus/2023, driver invocation with --no-anderson, --max-outer 140, --timeout 25200, omega-d 0.50->0.85, omega-u 1.00->0.85, and the PDAS switching/rollback caps matching R12. run_datacheck.sh runs the 4 DC decks through Abaqus datacheck requiring AUTHENTIC_DATACHECK_PASS and failing on ***ERROR."
+
+    },
+
+    {
+
+      "claim": "All 5 differences vs 1420429 disclosed and verified; frozen UEL and shared engines untouched",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The manifest and dry-run JSON list the 5 differences; Muse verified each: (1) CP02 donor + 0.0018653125442191958 mm load (manifest donor_source, decks, driver); (2) CP02 ICs + 5 decks (CSVs, .inc, decks verified above); (3) package-local driver (60-line diff verified); (4) isolated 294 dir + PBS --no-anderson (PBS read directly); (5) unchanged components — the package UEL hashes CE8D5EDC (29,722 bytes, verified), and all 17 pinned sources in build.py verify against their SHAs (job_notifications 41A1D403, C5 mesh 2357A16B, C6 templates 4CF715F5/D86C2798/4C9315D9/C5F81AE9/D7972673, CP02 CSVs D7761BE1/3B640A8B, CP02 .inc 0C9D7DF0, R12 driver 17C06418, mapper 109B0162, isoparametric 6B421EB1, PDAS base 9EDE8336, Anderson 57D004E8, extractor 4EB4B445 — all matched in Muse's layout). The commit's 34 changed files contain no shared-engine or UEL edits."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-F1640-05",
+
+      "severity": "NOTE",
+
+      "description": "The preparation-receipt SHA cited in the two .md files (151BE6EC3AD7023E8E2AA0E957F61B7C547A16748EC3E41F39B38A96A9EE84CA, in METHOD_C_F1640_PACKAGE_BUILD_AND_DRY_RUN_REPORT.md and METHOD_C_F1640_FIXED_LOAD_TEST_DEFINITION.md) does NOT match the committed file (15932A297E4BAE6BD068D5517C8874DD3415FB74332910F4D4E349541A432C85, confirmed by Muse's download and by def3.json source_sha256.cp02_prep_receipt). No line-ending, trailing-newline, or re-serialization variant of the committed file reproduces 151BE6EC; it is a stale hash from an earlier file version. The machine-readable records are correct; correct the two .md citations to 15932A29."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-06",
+
+      "severity": "NOTE",
+
+      "description": "The package build report states the bin-sensitivity roundoff as '|psi - H_0| <= 4.98e-15', but the committed audit JSON, the definition JSON, and Muse's independent audit re-run all give max_abs_psi_minus_h_on_diff_gps_kN_per_mm2 = 5.35682609381638e-15. The 4.98e-15 figure appears in no committed JSON or script. Scientific conclusion unaffected (both ~5e-15, far below every threshold); correct the report to 5.3568e-15."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-07",
+
+      "severity": "NOTE",
+
+      "description": "The definition JSON's scope_and_non_executable_status still records executable_package_created false, executable_decks_created 0, and pbs_scripts_created 0 in a commit that creates the 294 package (5 decks + PBS script). The definition remains a valid specification and the package build report is the authoritative package record, but a reader of the definition alone would conclude no package exists. Annotate the definition to cross-reference the built package (models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1) or update the scope fields; test_06 currently asserts the stale values, so update the test with the annotation."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-08",
+
+      "severity": "NOTE",
+
+      "description": "The manifest is not byte-deterministic across rebuilds: Muse's independent rebuild reproduced all 14 content files byte-for-byte, but PACKAGE_MANIFEST.json's 'files' dict key order differed, so its SHA, the authorization JSON's manifest entry, and the mode1 gate manifest hash differ from the committed values (content-identical). The gate validates file contents, not the manifest SHA, so this does not block execution. Pin the files-dict ordering (e.g., sort keys) in build_f1640_cp02_c6_package.py so a rebuild reproduces the manifest byte-for-byte."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-06",
+
+      "severity": "NOTE",
+
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE (interrupted at 64%); test_05's git ls-files check is a substitute, not a clean-checkout execution, and the audit ran in AGY's working tree. Muse's independent re-runs from commit-pinned downloads in a fresh layout reproduce the audit (except the documented local-only parts) and mitigate this."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Carried from the proposal review: Stage C gates on C48->C49, which is milder than the worst-case C49->C50 (40.77 MPa quads / 10.61 MPa tris at C48->C49 vs 62.19 MPa quads / 67.03 MPa tris at C49->C50). A null result at C48->C49 does not bound the worst case. The Stage C handoff must state whether a C49->C50 check is warranted; do not run it without a further review."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Carried from the proposal review: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown (Quad<-Tri H1/3 vs Tri<-Tri H1/3 vs Tri<-Quad bilinear) rather than to the tri fix alone."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-08",
+
+      "severity": "NOTE",
+
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree. The F1640 package no longer depends on it (see GAP-C5C6-07 remediation); the remaining references should be removed or replaced with the committed c3_int_to_c4 module."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-09",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-10",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Execute the scoped HPC qualification for F1640 (1 PBS job only, within the authorization's 24 h validity from its 2026-12-07T07:16:45Z generation): (1) Stage package models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1 to /scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1 and run run_datacheck.sh there (the 4 DC decks F1640_MECHANICAL_DC, F1640_PHASE_DC, F1640_ITER1_MECH, F1640_ITER1_PHASE through Abaqus datacheck); require AUTHENTIC_DATACHECK_PASS on all 4 and stop with a handoff to Muse if any datacheck fails — do not submit the main job on a failed datacheck. (2) Submit exactly ONE PBS job via the guarded execution path only (scripts/hpc/Invoke-Mode1Execution.ps1 with the authorization's exact command: qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1/submit_M1_C6_CP02_HELD_LOAD_R1.pbs); no direct qsub, no second submission, no automatic retry. (3) Monitor the job to completion and extract the Outer-1..140 trajectory (RF2, E_frac, E_el, E_tot, SDV1 irreversibility, crack path) with the committed extractor, evaluating it against the predeclared thresholds (Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, KKT <= 1e-6, healing >= -1e-6, |Delta RF2| <= 2%, |Delta E_tot| <= 2% vs CP02 0.17944329 kN / 0.00022550061 kN*mm) and against the legacy contextual records only (1420429/1420353 at the CP03 load are NOT comparators). (4) In the same execution record, fix the two .md numbers from the package review (prep receipt SHA 151BE6EC -> 15932A297E4BAE6BD068D5517C8874DD3415FB74332910F4D4E349541A432C85 in the package report and the definition MD; bin-sensitivity bound 4.98e-15 -> 5.3568e-15 in the package report) and pin the manifest files-dict ordering in build_f1640_cp02_c6_package.py so a rebuild is byte-deterministic. Commit and push the execution record and send a handoff to Muse with the PBS job ID, the 4 datacheck verdicts, the Outer-1..140 results, and the pinned manifest for independent review. Do not advance the load, do not run Options B/C, do not run C49->C50, and do not consider the goal complete until Muse confirms the F1640 results with a further instruction. The Stage C C48->C49 single-remesh diagnostic authorized in the earlier review remains authorized and unaffected. The master goal remains OPEN."
+
+}
