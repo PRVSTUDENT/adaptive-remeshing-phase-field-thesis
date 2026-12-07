@@ -1,0 +1,273 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-F1640-DEF-20261207-001",
+
+  "task_id": "METHOD-C-F1640-GAP-AUDIT-AND-DEF-20261207",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_c5_c6_f1640_package_build",
+
+      "numerical_uncertainty": "Offline executable-package preparation only (0 PBS submissions, 0 solver runs, frozen UEL CE8D5EDC unchanged, no shared-engine edits). The coupled Abaqus Outer-1 u1 solve on C6 from CP02 (F1640) remains PLANNED/unexecuted until a further review approves the built package; the +5 nm forward increment is NOT accepted; Node 7685 Options B/C remain follow-up hypotheses, not package-build choices.",
+
+      "expected_numerical_result": "Build offline the executable F1640 package (remediated R12 driver with CP02 metadata and the committed c3_int_to_c4 import, Option A min-eid LOWER 6437 mapping for Node 7685, assembled decks plus 1-job PBS script with pinned SHAs, dry-run and schema validation only) and submit it with its manifest for independent review before any HPC submission is requested.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent critical review of the non-executable GAP-C5C6-01..05/07 reconciliation and F1640 fixed-load test definition at commit 85dccd8cf3f408b69a2197214caa875da84cfff3. Muse verified all 6 artifact SHAs, re-ran the updated audit script itself in a fresh commit-pinned layout (57 s) and reproduced every numerical field exactly except the documented local-only conditionals and one 1e-13 float-noise value, and ran the full suite (19/19 PASS, 15.66 s). The reconciliation is sound: the UEL-quadrature CP02 baseline (E_el 1.67358823e-4 / E_frac 5.81417903e-5 / E_tot 2.25500613e-4) is adopted while the acceptance-report split is preserved as UNRESOLVED with its P169 Ref A coincidence (5.4524172e-5) verified from committed data; the Outer-16 anchor is now telemetry-sourced (0.43205430713653215, the minimum positive delta_h over all 140 outers, at Outer 16) with the legacy 0.4272472 retained as UNSUPPORTED_HISTORICAL_BRIDGE_REPORT_VALUE; the booleans are computed dynamically; the PDAS margins are quantified (CP01 0.712%, CP02 0.206% below EPS/C=1e-9); and the R12 driver bindings (GAP-C5C6-07) are verified in source (L56 untracked import, L65-68/L264 CP03 globals). On Node 7685: all three options are correctly left UNRESOLVED, and Option C has NOT established correctness by lowering t0 psi_max (87.90 vs 230.68/259.93) — it worsens the other t0 metrics (6,700 exceeding GPs, 1,302 free nodes, max|dd| 7.5521e-3, highest of the three) and changes the mapping rule without a physical derivation. The t0 metrics cannot decide between A/B/C (the choice moves 1-2 free nodes out of ~1,300 and max|dd| by <4%), so the coupled u1 solve is the arbiter and the package must be built with the historical Option A (single-host rule, matching P171-R12) to change only donor and load versus 1420429. The same-load CP02->C6 Step-1-Hold comparator is correctly recorded as MISSING and the legacy CP03 runs as contextual only; |Delta int_H| < 0.01% is correctly excluded from the predeclared thresholds. Master goal stays OPEN; the next step is the offline executable package build.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 85dccd8cf3f408b69a2197214caa875da84cfff3 exists and all 6 artifact SHAs match",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 6 SHAs from commit-pinned raw downloads and all match the handoff exactly: definition MD C63F2F34, definition JSON 2419D3BC, updated report A5109132, updated audit JSON 663A74DE, updated audit script 8F5C5E40, updated tests 251A5D2D. The commit exists (2026-12-07T06:48:29Z, 'val(method_c): reconcile GAP-C5C6-01..05 and publish non-executable F1640 definition')."
+
+    },
+
+    {
+
+      "claim": "Updated audit re-run reproduces every numerical field exactly (except documented local-only parts and 1e-13 float noise)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran the updated audit script in its own fresh layout (57 s): CP01 0 free / 0.0, CP02 0 free / 0.0, CP03 195 free / 5.270584e-4, P173 O1 5.270839e-4, P171-R12 int_H -0.00297% / E_el +1.1269% / E_frac +0.00183%, KKT 1,445 free / 7.5668e-3, CP02->C6 1,300 free / 7.2504e-3. The full JSON diff vs committed shows only: (a) generated_at_utc; (b) CP02 RF2/E_tot at 6-digit acceptance precision (0.179443 / 0.000225501) vs full precision from the untracked checkpoint JSON; (c) the local-only P158 block, cp02 runtime summary, driver_166_r2 flag, and 6 local-only source SHAs (all UNTRACKED_LOCAL_ONLY_ABSENT in a clean layout); (d) one float-noise value, CP01 psi top_exceedances[2] excess 1.0125e-13 (committed) vs 1.0036e-13 (re-run) — a ~1e-13 kN/mm^2 rounding artifact, below every threshold, not a discrepancy. The definition JSON built by the same run matches the committed definition except the same RF2/local-SHA conditionals."
+
+    },
+
+    {
+
+      "claim": "19/19 pytest PASS reproduced (6+8+5), including new test_06",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran the 3 files in its own layout: 19 passed in 15.66 s (handoff claims 19.41 s; timing only). New test_06 asserts the F1640 definition scope (PLANNED, 0 decks/PBS/solves, frozen UEL unchanged, 0.0 forward advance, +5 nm rejected), the CP02 donor (1419499, 0.0018653125442191958 mm, 0 free nodes), CP03 retired, and the three options UNRESOLVED. Updated test_03 asserts the PDAS margins (CP01 in (0,2.0)%, CP02 in (0,1.0)%), the Outer-16 anchor (0.43205430713653215), the split reconciliation (UNRESOLVED, E_tot offset <1e-8, CP03 clamped E_frac diff <1e-11), and the option free counts (1,301/1,300/1,302). Test_05 now checks 21 tracked deps via git ls-files."
+
+    },
+
+    {
+
+      "claim": "Node 7685 Options A/B/C all reproduced exactly; Option C does not establish correctness",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse's re-run reproduces all three options exactly (integrals, exceedances, KKT). Option A (LOWER 6437): E_el +1.1269%, E_frac +0.0018%, E_tot +0.8368%, psi_max 230.68 (UPPER 7623 GP2), 6,696 exceeding GPs, 1,301 free, max|dd| 7.5050e-3 (Node 7562, LOWER). Option B (UPPER 6551): E_el +1.1415%, E_frac -0.0007%, E_tot +0.8470%, psi_max 259.93 (LOWER 7499 GP3), 6,696 exceeding, 1,300 free, max|dd| 7.2504e-3 (Node 7812, UPPER). Option C (mean): E_el +0.6814%, E_frac +0.0003%, E_tot +0.5058%, psi_max 87.90 (LOWER 7499 GP3), 6,700 exceeding, 1,302 free, max|dd| 7.5521e-3 (Node 7562). The audit's evaluate_node_7685_tiebreak_options scans all 15,559 C6 nodes and proves 7685 is the unique node with distinct containing-donor values (|Delta uy| 3.1206e-4 mm, |Delta d| 4.3412e-3); the donor values (LOWER 6437 u=(-4.4497e-4, 8.1000e-4), d=0.64846; UPPER 6551 u=(-4.3123e-4, 1.1221e-3), d=0.64412; mean u=(-4.3810e-4, 9.6603e-4), d=0.64629) check arithmetically. The t0 choice moves 1-2 free nodes out of ~1,300 and max|dd| by <4%, so the (d0,H0) non-stationarity is robust to the choice; the max|dd| node flipping flanks (7562 LOWER vs 7812 UPPER) shows the tip release is symmetric in character. Option C lowers peak psi and E_el drift but raises exceeding GPs, free nodes, and max|dd|, and its mean is an ad hoc symmetrization of a genuinely asymmetric donor tip field (faces separated by 3.12e-4 mm), not a derivation from the UEL or any equilibrium condition. The definition correctly leaves all three UNRESOLVED."
+
+    },
+
+    {
+
+      "claim": "GAP-C5C6-01 reconciliation verified: UEL-quadrature baseline adopted, acceptance split preserved UNRESOLVED, P169 coincidence verified",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The UEL-quadrature CP02 split (1.67358823e-4 / 5.81417903e-5 / 2.25500613e-4) matches the local 1419499 runtime summary to <1.6e-6 relative (diffs 8.7e-11 / 8.8e-11 / 1.4e-12, per the committed JSON's local-only block) and the committed CP03 clamped-d E_frac to 3.08e-13. The P169 Ref A E_fr = 5.4524172e-5 is verified in the committed package169_reference_evaluation.json (SHA 9D8FB532); 5.4524e-5 is its 5-sig-fig rounding, and 0.000225501 - 5.4524e-5 = 0.000170977 exactly, so the acceptance report's E_el is consistent with E_tot minus a copied Ref A E_frac — but with no committed generator script the split's production path remains UNRESOLVED, as the definition states. The P169 comparison block independently confirms the 2% gates (force 1.8959%, energy 0.1705%)."
+
+    },
+
+    {
+
+      "claim": "GAP-C5C6-02 resolved: Outer-16 anchor is telemetry-sourced; legacy 0.4272472 retained as UNSUPPORTED",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed 1420429 live_iteration_telemetry.json (SHA F7B9E8B7, 140 outers) has Outer 16 delta_h = 0.43205430713653215, delta_u_relaxed = 1.6978010535240173e-06, delta_d = 0.0024678168119862676, and Outer 16 is the minimum positive delta_h over the whole trajectory (verified by scanning all 140 records). The audit script now reads the value directly from the telemetry file instead of the hardcoded 0.4272472, which is retained as legacy_f1630_report_outer16_delta_h_MPa with provenance UNSUPPORTED_HISTORICAL_BRIDGE_REPORT_VALUE. All three previously hardcoded delta_d_within_1e_5 booleans are now computed dynamically (verified in the script diff and by the passing test_03 assertions)."
+
+    },
+
+    {
+
+      "claim": "GAP-C5C6-03/04 quantified and scoped: PDAS margins, t0-only psi classification",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The KKT blocks now carry pdas_activation_threshold_kNmm = EPS/C = 1e-9 and the margin fields: CP01 dual 9.9288e-10 is 0.712% below threshold, CP02 dual 9.9794e-10 is 0.206% below (asserted in test_03). The C6 (d0,H0) dual error 3.4085e-07 exceeds the 1e-9 threshold by 33985%, so the C6 non-stationarity verdict is decisive, not borderline. The report and definition both scope psi(u0)>H0 INDICATIVE_ONLY_NOT_A_CAUSE to t0 only and state the coupled u1 solve is unexecuted."
+
+    },
+
+    {
+
+      "claim": "GAP-C5C6-07 verified in source: R12 driver L56 untracked import, L65-68/L264 CP03 globals",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "driver_package171_r12_c6_coupled_pdas.py (SHA 17C06418) L56 imports c4_to_c5_spatial_mapping (GAP-TRI-08), L65-68 hardcode CP03 reference globals (0.17992419 kN / 0.00022639903 kN*mm / 0.00020088927 / 0.00002550976), and L264 defaults target_uy to 0.0018703125442191958 (CP03). The definition Sec 3.3 documents all three bindings and requires their remediation in the package build; the driver is untouched in this commit."
+
+    },
+
+    {
+
+      "claim": "Same-load comparator correctly MISSING; legacy runs are contextual only; int_H <0.01% correctly excluded from predeclared thresholds",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The definition's comparison table and Sec 5 state the legacy CP03 (1419566, u_y 0.00187031 mm, RETIRED_FAILURE), 1420429 O1 (0.180578 kN, +0.364%, 1,471 free / 9.428e-3) and O140 (0.096835 kN, -46.18% FAIL, 15,493 free / 7.624e-3), and 1420353 O140 (-22.22% FAIL) as historical legs at the CP03 load, distinct from the F1640 load 0.00186531 mm; the F1640 Outer 1..140 row is PLANNED with null values. The predeclared_acceptance_thresholds list exactly the 7 sourced thresholds (RF2 2%/5%, E_tot 2%, delta_d 1e-5, delta_u 1e-9 mm, delta_h 1e-4, KKT 1e-6, healing -1e-6) with no int_H gate. The |Delta int_H| < 0.01% figure appears only as a pre-build check in Sec 4 / input_validation_methodology (see GAP-F1640-02 for the missing qualifier)."
+
+    },
+
+    {
+
+      "claim": "Definition is non-executable and internally consistent; task definition pinned",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The definition JSON is generated by build_f1640_non_executable_definition from the audit (verified in the script diff), not hand-written: all 16 source SHAs match the definition doc's table and Muse's independent downloads (frozen UEL CE8D5EDC, C5/C6 meshes, CP02 CSVs/.inc, acceptance report C5F68CF5, P169 9D8FB532, isoparametric 6B421EB1, c3_int_to_c4 109B0162, driver146 9EDE8336, R12 driver 17C06418, anderson 57D004E8, extractor 4EB4B445, C6 main .inp 4CF715F5, F1640 task def D39B9622). Scope flags: 0 decks, 0 PBS scripts, 0 solves, 0 submissions, forward advance 0.0, +5 nm rejected, authorization NOT_AUTHORIZED_FOR_HPC_SUBMISSION. The pinned F1640 task definition is READ_ONLY_SCIENTIFIC_EVALUATION with max_new_pbs_submissions 0 (created 2026-11-06). Cost estimate: 1 future job if approved, 1 CPU / 16 GB / 8 h / max_outer 140 / no auto-retry, anchored on 1420429's 01:20:20 walltime."
+
+    },
+
+    {
+
+      "claim": "Bridge contract 49/49 count structurally corroborated; AGY policy test exists but not executed here",
+
+      "status": "REPORTED_ONLY",
+
+      "detail": "No PowerShell is available on this review VM, so neither .ps1 suite was executed. Muse counted the committed test_bridge_research_contract.ps1 (113 lines): 18 top-level Check executions (17 with parens plus 1 bare call, with the foreach-loop Check executing 3 times) plus 29 Reject invocations, each contributing 1 internal Check = 49 increments exactly, matching the claimed 49/49. The AGY policy test file exists at the commit (71 lines, throw-based quota/cooldown/budget assertions) but references Windows-local controller paths and was not executed."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-F1640-01",
+
+      "severity": "NOTE",
+
+      "description": "The CP02 comparison-table deltas (delta_d 1.4817222449003964e-06, delta_u 9.892845747238796e-10, delta_h 9.68011540898317e-05) are hardcoded literals in build_f1640_non_executable_definition with no committed source: they appear in no committed file Muse searched (not in F1636, the P163 acceptance report, or the P169 evaluation) and presumably come from the untracked local 1419499 runtime summary. Peripheral (the row's acceptance-relevant values RF2/E_tot/free nodes are verified), but source them from a committed file or drop them from the table before the package build."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-02",
+
+      "severity": "NOTE",
+
+      "description": "The |Delta int_H| < 0.01% pre-build check is correctly excluded from the Sec 5 predeclared thresholds, but the Sec 4 / input_validation_methodology check text carries no explicit 'proposed, not a predeclared acceptance gate' qualifier, so a reader could mistake it for a sourced gate. Add the qualifier in the definition before the package build."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-03",
+
+      "severity": "NOTE",
+
+      "description": "The updated report replaces the task-266 probe's Option-A exceedance (6,689 GPs) with the audit pipeline's 6,696 without flagging the 7-GP difference. The two numbers come from different transfer code paths (probe_cp02_c6.py vs map_nodal_fields plus isoparametric transfer); Muse reproduced the new 6,696 exactly in its own re-run, and both options now come from the single audit pipeline, so the numbers are consistent — but record the pipeline difference for traceability."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-04",
+
+      "severity": "NOTE",
+
+      "description": "Bridge contract 49/49 and AGY policy PASS are REPORTED_ONLY for this review (no PowerShell on the review VM; the AGY policy test also references Windows-local controller paths). Muse corroborated the 49 count structurally from the committed test file (20 direct Check executions including 3 foreach iterations, plus 29 via Reject). Run both .ps1 suites on the Windows side and record the output before relying on them as package-build gates."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-06",
+
+      "severity": "NOTE",
+
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE (interrupted at 64%); test_05's git ls-files check is a substitute, not a clean-checkout execution, and the audit ran in AGY's working tree. Muse's independent re-run from commit-pinned downloads in a fresh layout reproduces the audit (except the documented local-only parts) and mitigates this."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-07",
+
+      "severity": "NOTE",
+
+      "description": "Carried as the package-build prerequisite (specified, not yet executed): driver_package171_r12_c6_coupled_pdas.py must have its L56 untracked c4_to_c5 import replaced with the committed c3_int_to_c4_spatial_mapping and its L65-68/L264 CP03 globals re-pointed to CP02 metadata (0.17944329 kN / 0.00022550061 kN*mm / 0.0018653125 mm) before any executable F1640 package is built. Do not edit the frozen UEL or the shared engine."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Carried from the proposal review: Stage C gates on C48->C49, which is milder than the worst-case C49->C50 (40.77 MPa quads / 10.61 MPa tris at C48->C49 vs 62.19 MPa quads / 67.03 MPa tris at C49->C50). A null result at C48->C49 does not bound the worst case. The Stage C handoff must state whether a C49->C50 check is warranted; do not run it without a further review."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Carried from the proposal review: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown (Quad<-Tri H1/3 vs Tri<-Tri H1/3 vs Tri<-Quad bilinear) rather than to the tri fix alone."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-08",
+
+      "severity": "NOTE",
+
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree. The F1640 package build must not depend on it (see GAP-C5C6-07)."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-09",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-10",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Build OFFLINE the executable F1640 package (0 PBS submissions, 0 solver runs): (1) Remediate driver_package171_r12_c6_coupled_pdas.py in the new F1640 package directory (do not edit the frozen UEL CE8D5EDC or the shared engine): replace the L56 untracked c4_to_c5_spatial_mapping import with the committed c3_int_to_c4_spatial_mapping, and re-point the L65-68/L264 CP03 globals to CP02 metadata (0.17944329 kN / 0.00022550061 kN*mm / 0.0018653125 mm). (2) Use Option A (min(host_eid) -> LOWER elem 6437) for Node 7685: it preserves the existing single-host mapping rule and exactly matches the historical P171-R12 transfer, so the F1640 experiment changes only the donor (CP02) and the load (0.0018653125442191958 mm) versus 1420429; do NOT select an option on t0 grounds (Option C's lower psi_max does not establish correctness, and the t0 choice moves only 1-2 free nodes out of ~1,300). Options B/C remain follow-up hypotheses only if the Option-A run fails to converge or shows tip-localized pathology. (3) Assemble the C6 decks and the 1-job PBS script (1 CPU, <=16 GB, <=8 h, max_outer 140, automatic_retry false) with a pinned manifest of all source SHAs, and run deck assembly plus schema/dry-run validation only (no solve, no submission). (4) Address GAP-F1640-01 (source or drop the CP02 Outer-235 delta literals), GAP-F1640-02 (label the int_H <0.01% check explicitly as proposed, not a predeclared gate), and GAP-F1640-03 (record the 6,689 vs 6,696 pipeline difference). Commit the package to agy/thesis-chapter-4 and send a handoff to Muse with the commit SHA, the PBS job ID only if a submission is requested (it is NOT authorized here), and the dry-run validation record for independent review. The HPC submission for the F1640 Outer-1 u1 solve requires a further review after the package is approved; do not submit it now. The Stage C C48->C49 single-remesh diagnostic authorized in the previous review remains authorized and unaffected; do not run a C49->C50 check without a further review. Do not consider the goal complete until Muse confirms the F1640 results with a further instruction. The master goal remains OPEN."
+
+}
