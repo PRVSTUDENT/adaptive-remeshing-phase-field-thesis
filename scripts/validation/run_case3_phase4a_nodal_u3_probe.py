@@ -366,15 +366,24 @@ def main():
     fig.savefig(FIG_PATH, dpi=180, bbox_inches="tight")
     plt.close(fig)
 
-    # Archive compact raw probe evidence
-    for src, dst in [(inp_p, job + ".inp"), (sta_p, job + ".sta"), (dat_p, job + ".dat"), (uel_csv, job + "_uel_energy_balance.csv")]:
+    # Archive compact raw probe evidence (with .txt extensions so git tracks them past *.dat/*.sta ignore rules)
+    for src, dst in [
+        (inp_p, job + ".inp"),
+        (sta_p, job + "_sta.txt"),
+        (dat_p, job + "_dat.txt"),
+        (os.path.join(dc_dir, job + "_DC.dat"), job + "_DC_dat.txt"),
+        (uel_csv, job + "_uel_energy_balance.csv"),
+    ]:
         shutil.copy2(src, os.path.join(EVID_DIR, dst))
+    for old_raw in (os.path.join(EVID_DIR, job + ".sta"), os.path.join(EVID_DIR, job + ".dat")):
+        if os.path.isfile(old_raw):
+            os.remove(old_raw)
 
     summary = {
         "experiment": "Phase 4A Known-Value Nodal Phase-Field & Unit Convention Probe",
         "frozen_uel_sha256": FROZEN_UEL_SHA256,
-        "datacheck": {"rc": dc_rc, "wrapper_walltime_s": round(dc_wall, 3), "pass": True},
-        "solve": {"rc": sl_rc, "wrapper_walltime_s": round(sl_wall, 3), "sta": parse_sta_file(sta_p)},
+        "datacheck": {"rc": dc_rc, "internal_wallclock_s": dc_wall, "status": "PASS_AUTHENTIC_ABAQUS_RUN"},
+        "solve": {"rc": sl_rc, "internal_wallclock_s": sl_wall, "sta": parse_sta_file(sta_p), "note": "Original probe ran interactively on 1 CPU; postprocess-only reads JOB TIME SUMMARY from actual .dat"},
         "step1_all_zero_test": {
             "odb_u_component_labels": odb_res["steps"]["Step-1-AllZero"]["u_component_labels"],
             "odb_has_u3": odb_res["steps"]["Step-1-AllZero"]["has_odb_u3"],

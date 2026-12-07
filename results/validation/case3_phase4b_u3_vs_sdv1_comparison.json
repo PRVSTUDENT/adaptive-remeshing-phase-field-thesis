@@ -1,0 +1,360 @@
+{
+  "experiment": "Stage F Phase 4B Controlled Authentic Nodal U3 vs Reconstructed SDV1 Comparison",
+  "execution_counts": {
+    "datachecks": 3,
+    "solves_1cpu": 3,
+    "hpc_pbs": 0,
+    "ssh": 0
+  },
+  "c49_auth_donor": {
+    "job_name": "PK_C3_PHASE4B_C49_AUTH_DONOR",
+    "deck_sha256": "2BAF2DEB1F0EDFC237B2F7D900431C7098150C8B94C772C40B93E0655BB2FEC9",
+    "odb_sha256": "626629890EF4AA4A7E4564764C6E5E2A2E010B8BA4796D8BEC2DE039C82D8BCD",
+    "dat_sha256": "02D68BA2B19387D56FF96505882A43E85D4738862CF99EC4FA3464C375E2D034",
+    "sta_sha256": "1E7DEDAB8152EF97C21E17D00D4DC9B467DBC30B6586DFD08A67A817539BCE40",
+    "terminal_step": "Step-2-Advance",
+    "terminal_inc": 14,
+    "terminal_u2_mm": 0.29998764395713806,
+    "terminal_rf2_kN": 1.61994469165802,
+    "terminal_e_elas_kNmm": 0.24297556,
+    "terminal_e_frac_kNmm": 0.32108187,
+    "terminal_e_tot_kNmm": 0.56405743,
+    "raw_u3_min": -0.0043962796,
+    "raw_u3_max": 1.030556,
+    "raw_u3_overshoot_above_1": 483,
+    "raw_u3_undershoot_below_0": 13,
+    "completeness_pct": 100.0,
+    "sdv1_vs_u3_donor_error": {
+      "max_abs_err": 0.20946055872596736,
+      "rms_err": 0.011280660029986926,
+      "area_weighted_l2_err": 0.013893376655729891
+    },
+    "post_hole_tip_x_y_ref52": [
+      53.048912,
+      51.655323
+    ]
+  },
+  "pre_equilibration_transfer_diff_c50": {
+    "comp_a_raw_min": 1.2067684451722037e-07,
+    "comp_a_raw_max": 1.0009982984852355,
+    "comp_b_raw_min": -0.0008182792034544212,
+    "comp_b_raw_max": 1.018047982853313,
+    "comp_b_overshoot_count": 315,
+    "comp_b_undershoot_count": 10,
+    "max_abs_diff_u3_minus_sdv1": 0.20946055872596725,
+    "rms_diff_u3_minus_sdv1": 0.009399315989791218
+  },
+  "deck_isolation": {
+    "total_lines": 173406,
+    "non_ic_diffs": 0,
+    "ic_diffs": 49502
+  },
+  "converged_comparison_findings": {
+    "max_abs_hold_u3_diff_b_minus_a": 0.0,
+    "explanation": "Frozen f42_mixed_uel.for JTYPE=1/3 reads only H from SVARS(9..12) and solves unconstrained K_d(H) d = f_d(H) directly; writing nodal d into SVARS(1..4) via *INITIAL CONDITIONS, TYPE=SOLUTION does NOT enforce or constrain DOF 3. Therefore unconstrained Comp A and Comp B converge identically after equilibration, while true nodal healing (min \u0394d=-0.06320 vs authentic mapped U3 / overshoot up to 1.03666) persists and requires explicit DOF-3 constraints (Phase 5 PDAS)."
+  },
+  "figure": {
+    "path": "results/figures/case3_defect_resolution/fig_case3_phase4b_authentic_u3_vs_sdv1.png",
+    "sha256": "90BA511109CA0547115CDCD36EC3A90624996E0FFEADABAD6BCA95BB33C93694"
+  },
+  "runs": {
+    "comp_a_sdv1_control": {
+      "job_name": "PK_C3_PHASE4B_C50_A_SDV1_CTRL",
+      "deck_sha256": "4A44F809E483F74AC845B662AE18C260E4350D795B78AD4B394EDD72CC060C14",
+      "odb_sha256": "3C94A9B36F836A5B660F9A3CC6AD59783B7D3FAA48437BC901691F1ACE3CBCB9",
+      "dat_sha256": "80C82997F99D5DA1BC034D4E0FB43187B0026574C7D53BEF7455A2FE85F950E3",
+      "sta_sha256": "D9AE6A0C6FAF3614353D4CB3EDB907CB38E7F6F1D2D0A11BFB0DE27A40158EA8",
+      "datacheck_wrapper_s": 39.608,
+      "solve_wrapper_s": 128.09,
+      "solver_completed": true,
+      "terminal_step": "Step-2-Advance",
+      "terminal_inc": 13,
+      "hold_u2_mm": 0.29998764,
+      "hold_rf2_kN": 1.57824,
+      "hold_rf2_diff_vs_c49_pct": -2.5744515768211205,
+      "hold_e_elas_kNmm": 0.23672624,
+      "hold_e_frac_kNmm": 0.32751944,
+      "hold_e_tot_kNmm": 0.56424568,
+      "hold_e_el_diff_vs_c49_pct": -2.5719953068530854,
+      "hold_e_frac_diff_vs_c49_pct": 2.0049621612082937,
+      "hold_e_tot_diff_vs_c49_pct": 0.03337426119889972,
+      "hold_u3_min": -0.019705335,
+      "hold_u3_max": 1.0366583,
+      "hold_overshoot_above_1": 495,
+      "hold_undershoot_below_0": 16,
+      "hold_min_dd_vs_self_mapped": -0.10378002627483311,
+      "hold_min_dd_vs_auth_u3_mapped": -0.0632044143994267,
+      "hold_viol_nodes_vs_auth_1e4": 5824,
+      "hold_viol_area_pct_vs_auth": 23.755975715571353,
+      "terminal_u2_mm": 0.31009856,
+      "terminal_rf2_kN": 1.2534297,
+      "terminal_e_elas_kNmm": 0.19434091,
+      "terminal_e_frac_kNmm": 0.3563852,
+      "terminal_e_tot_kNmm": 0.55072612,
+      "step2_external_work_kNmm": 0.013866457043779529,
+      "step2_delta_e_tot_kNmm": -0.013519559999999986,
+      "step2_energy_balance_residual_kNmm": 0.027386017043779513,
+      "terminal_u3_min": -0.019705335,
+      "terminal_u3_max": 1.0366591,
+      "terminal_tip_x_mm": 37.973609924316406,
+      "terminal_tip_y_mm": 61.5982666015625,
+      "step2_increment_u3_trace": [
+        {
+          "increment": 1,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.10378002650183311,
+          "viol_nodes_below_minus_1e4": 10452,
+          "viol_area_pct": 39.879599512038716
+        },
+        {
+          "increment": 2,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.10378002660183311,
+          "viol_nodes_below_minus_1e4": 10368,
+          "viol_area_pct": 39.53204340797179
+        },
+        {
+          "increment": 3,
+          "min_u3": -0.019705336,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.1037800266358331,
+          "viol_nodes_below_minus_1e4": 10328,
+          "viol_area_pct": 39.3432869231582
+        },
+        {
+          "increment": 4,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.10378002660483311,
+          "viol_nodes_below_minus_1e4": 10310,
+          "viol_area_pct": 39.101112311955674
+        },
+        {
+          "increment": 5,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.1037800265768331,
+          "viol_nodes_below_minus_1e4": 10293,
+          "viol_area_pct": 39.06635757112357
+        },
+        {
+          "increment": 6,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.1037800265518331,
+          "viol_nodes_below_minus_1e4": 10275,
+          "viol_area_pct": 38.840512718082756
+        },
+        {
+          "increment": 7,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.10378002652783311,
+          "viol_nodes_below_minus_1e4": 10261,
+          "viol_area_pct": 38.73603186927547
+        },
+        {
+          "increment": 8,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.10378002650583311,
+          "viol_nodes_below_minus_1e4": 10249,
+          "viol_area_pct": 38.53085946153632
+        },
+        {
+          "increment": 9,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.1037800264828331,
+          "viol_nodes_below_minus_1e4": 10240,
+          "viol_area_pct": 38.445275930748586
+        },
+        {
+          "increment": 10,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.10378002645883311,
+          "viol_nodes_below_minus_1e4": 10234,
+          "viol_area_pct": 38.38593326138726
+        },
+        {
+          "increment": 11,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.10378002643783311,
+          "viol_nodes_below_minus_1e4": 10227,
+          "viol_area_pct": 38.42948996371012
+        },
+        {
+          "increment": 12,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.1037800264068331,
+          "viol_nodes_below_minus_1e4": 10221,
+          "viol_area_pct": 38.326764369941124
+        },
+        {
+          "increment": 13,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.10378002630683311,
+          "viol_nodes_below_minus_1e4": 10213,
+          "viol_area_pct": 38.19640690727012
+        }
+      ]
+    },
+    "comp_b_authentic_u3": {
+      "job_name": "PK_C3_PHASE4B_C50_B_AUTH_U3",
+      "deck_sha256": "022A3F8CE1E1B1DA59A905EBE86481B965995201F904F296ECC6B94163E5FC45",
+      "odb_sha256": "25B4E515F0F298B89E85E022E3549C57FF44F2F016938248C1ED83E5D5A11B28",
+      "dat_sha256": "57AAFC23335D82AF25ED195000167DDBE7D28F9F37582E8BFFF281C148247965",
+      "sta_sha256": "DFED019EDE29859BAFE3D78CA40AFBFC54E4389F27FC76DC8DE1CD4812961B41",
+      "datacheck_wrapper_s": 40.093,
+      "solve_wrapper_s": 128.508,
+      "solver_completed": true,
+      "terminal_step": "Step-2-Advance",
+      "terminal_inc": 13,
+      "hold_u2_mm": 0.29998764,
+      "hold_rf2_kN": 1.57824,
+      "hold_rf2_diff_vs_c49_pct": -2.5744515768211205,
+      "hold_e_elas_kNmm": 0.23672624,
+      "hold_e_frac_kNmm": 0.32751944,
+      "hold_e_tot_kNmm": 0.56424568,
+      "hold_e_el_diff_vs_c49_pct": -2.5719953068530854,
+      "hold_e_frac_diff_vs_c49_pct": 2.0049621612082937,
+      "hold_e_tot_diff_vs_c49_pct": 0.03337426119889972,
+      "hold_u3_min": -0.019705335,
+      "hold_u3_max": 1.0366583,
+      "hold_overshoot_above_1": 495,
+      "hold_undershoot_below_0": 16,
+      "hold_min_dd_vs_self_mapped": -0.0632044143994267,
+      "hold_min_dd_vs_auth_u3_mapped": -0.0632044143994267,
+      "hold_viol_nodes_vs_auth_1e4": 5824,
+      "hold_viol_area_pct_vs_auth": 23.755975715571353,
+      "terminal_u2_mm": 0.31009856,
+      "terminal_rf2_kN": 1.2534297,
+      "terminal_e_elas_kNmm": 0.19434091,
+      "terminal_e_frac_kNmm": 0.3563852,
+      "terminal_e_tot_kNmm": 0.55072612,
+      "step2_external_work_kNmm": 0.013866457043779529,
+      "step2_delta_e_tot_kNmm": -0.013519559999999986,
+      "step2_energy_balance_residual_kNmm": 0.027386017043779513,
+      "terminal_u3_min": -0.019705335,
+      "terminal_u3_max": 1.0366591,
+      "terminal_tip_x_mm": 37.973609924316406,
+      "terminal_tip_y_mm": 61.5982666015625,
+      "step2_increment_u3_trace": [
+        {
+          "increment": 1,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06319216439942665,
+          "viol_nodes_below_minus_1e4": 5776,
+          "viol_area_pct": 23.3416229581434
+        },
+        {
+          "increment": 2,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06318851439942663,
+          "viol_nodes_below_minus_1e4": 5762,
+          "viol_area_pct": 23.182818554883955
+        },
+        {
+          "increment": 3,
+          "min_u3": -0.019705336,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06318587439942669,
+          "viol_nodes_below_minus_1e4": 5751,
+          "viol_area_pct": 23.09906734434771
+        },
+        {
+          "increment": 4,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06318321439942665,
+          "viol_nodes_below_minus_1e4": 5747,
+          "viol_area_pct": 23.060337529768248
+        },
+        {
+          "increment": 5,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06318061439942668,
+          "viol_nodes_below_minus_1e4": 5739,
+          "viol_area_pct": 22.915839288513595
+        },
+        {
+          "increment": 6,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06317804439942665,
+          "viol_nodes_below_minus_1e4": 5728,
+          "viol_area_pct": 22.750979352638474
+        },
+        {
+          "increment": 7,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06317549439942671,
+          "viol_nodes_below_minus_1e4": 5720,
+          "viol_area_pct": 22.65100341587978
+        },
+        {
+          "increment": 8,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06317291439942663,
+          "viol_nodes_below_minus_1e4": 5717,
+          "viol_area_pct": 22.707076191827266
+        },
+        {
+          "increment": 9,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.0631702343994267,
+          "viol_nodes_below_minus_1e4": 5712,
+          "viol_area_pct": 22.671500059445496
+        },
+        {
+          "increment": 10,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06316741439942664,
+          "viol_nodes_below_minus_1e4": 5709,
+          "viol_area_pct": 22.675115896432356
+        },
+        {
+          "increment": 11,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06316460439942662,
+          "viol_nodes_below_minus_1e4": 5708,
+          "viol_area_pct": 22.71422442955958
+        },
+        {
+          "increment": 12,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06316179439942671,
+          "viol_nodes_below_minus_1e4": 5702,
+          "viol_area_pct": 22.68573372134146
+        },
+        {
+          "increment": 13,
+          "min_u3": -0.019705335,
+          "max_u3": 1.0366591,
+          "min_dd_vs_mapped": -0.06315903439942672,
+          "viol_nodes_below_minus_1e4": 5704,
+          "viol_area_pct": 22.755381607156117
+        }
+      ],
+      "post_hole_tip_x_y_ref52": [
+        58.4188919,
+        51.7840462
+      ]
+    }
+  }
+}

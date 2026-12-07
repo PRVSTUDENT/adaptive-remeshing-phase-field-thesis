@@ -74,11 +74,20 @@ def _extract_dat_head_and_tail(dat_path, out_path):
 def _parse_dc_internal_timing(dc_dat_path):
     with open(dc_dat_path, "r", encoding="utf-8", errors="replace") as f:
         text = f.read()
-    m_cpu = re.search(r"TOTAL CPU TIME \(SEC\)\s*=\s*([0-9.]+)", text)
-    m_wall = re.search(r"WALLCLOCK TIME \(SEC\)\s*=\s*([0-9.]+)", text)
+    summaries = re.findall(r"JOB TIME SUMMARY.*?(?=\n\s*\n|\Z)", text, re.S)
+    parsed = []
+    for js in summaries:
+        m_cpu = re.search(r"TOTAL CPU TIME \(SEC\)\s*=\s*([0-9.]+)", js)
+        m_wall = re.search(r"WALLCLOCK TIME \(SEC\)\s*=\s*([0-9.]+)", js)
+        parsed.append({
+            "cpu_s": float(m_cpu.group(1)) if m_cpu else None,
+            "wallclock_s": float(m_wall.group(1)) if m_wall else None,
+        })
     return {
-        "pre_exe_cpu_s": float(m_cpu.group(1)) if m_cpu else None,
-        "pre_exe_wallclock_s": float(m_wall.group(1)) if m_wall else None,
+        "pre_exe_cpu_s": parsed[0]["cpu_s"] if len(parsed) >= 1 else None,
+        "pre_exe_wallclock_s": parsed[0]["wallclock_s"] if len(parsed) >= 1 else None,
+        "standard_dc_cpu_s": parsed[-1]["cpu_s"] if len(parsed) >= 2 else None,
+        "standard_dc_wallclock_s": parsed[-1]["wallclock_s"] if len(parsed) >= 2 else None,
     }
 
 
@@ -138,8 +147,12 @@ def _publish_single_run(key, info, m290, manifests):
     uel_csv_p = os.path.join(rdir, job + "_uel_energy_balance.csv")
     metrics_p = os.path.join(rdir, info["metrics_file"])
 
-    shutil.copy2(sta_p, os.path.join(run_out, job + ".sta"))
-    shutil.copy2(dc_dat_p, os.path.join(run_out, job + "_DC.dat"))
+    shutil.copy2(sta_p, os.path.join(run_out, job + "_sta.txt"))
+    shutil.copy2(dc_dat_p, os.path.join(run_out, job + "_DC_dat.txt"))
+    # Clean any gitignored raw extensions from published directory so manifest matches GitHub 1:1
+    for old_raw in (os.path.join(run_out, job + ".sta"), os.path.join(run_out, job + "_DC.dat")):
+        if os.path.isfile(old_raw):
+            os.remove(old_raw)
     shutil.copy2(uel_csv_p, os.path.join(run_out, job + "_uel_energy_balance.csv"))
     _extract_dat_head_and_tail(dat_p, os.path.join(run_out, job + "_dat_extract.txt"))
     _extract_msg_tail(msg_p, os.path.join(run_out, job + "_msg_tail.txt"))
@@ -198,9 +211,14 @@ def _publish_single_run(key, info, m290, manifests):
         "wrapper_dc_walltime_s": info["wrapper_dc_walltime_s"],
         "internal_pre_exe_timing": dc_internal,
         "dc_timing_reconciliation": (
-            "Reported ~38-40s is outer Python/cmd wrapper duration including Abaqus licensing + ifx setvars + pre.exe; "
-            "internal Abaqus pre.exe JOB TIME SUMMARY in *_DC.dat is %.2fs CPU / %.0fs wallclock."
-            % (dc_internal["pre_exe_cpu_s"] or 0.0, dc_internal["pre_exe_wallclock_s"] or 0.0)
+            "Outer wrapper duration (%.2fs) includes Intel ifx setvars + licensing + pre.exe (%.2fs CPU / %.0fs wall) + standard.exe check (%.2fs CPU / %.0fs wall)."
+            % (
+                info["wrapper_dc_walltime_s"],
+                dc_internal["pre_exe_cpu_s"] or 0.0,
+                dc_internal["pre_exe_wallclock_s"] or 0.0,
+                dc_internal["standard_dc_cpu_s"] or 0.0,
+                dc_internal["standard_dc_wallclock_s"] or 0.0,
+            )
         ),
         "sta_summary": {
             "total_converged_increments": sta_parsed["total_converged_increments"],
@@ -378,14 +396,39 @@ def main():
 
     _plot_spatial_maps(spatial)
 
+    u3_probe_dir = os.path.join(REPO_ROOT, "runs", "local", "case3_defect_resolution", "phase4_u3_probe")
+    u3_probe_info = None
+    if os.path.isdir(u3_probe_dir) and os.path.isfile(os.path.join(u3_probe_dir, "u3_probe.sta")):
+        u3_out = os.path.join(OUT_DIR, "u3_probe")
+        os.makedirs(u3_out, exist_ok=True)
+        shutil.copy2(os.path.join(u3_probe_dir, "u3_probe.sta"), os.path.join(u3_out, "u3_probe_sta.txt"))
+        _extract_dat_head_and_tail(os.path.join(u3_probe_dir, "u3_probe.dat"), os.path.join(u3_out, "u3_probe_dat_extract.txt"))
+        u3_probe_info = {
+            "source_odb_rel": "runs/local/case3_defect_resolution/phase4_u3_probe/u3_probe.odb",
+            "source_odb_sha256": compute_sha256(os.path.join(u3_probe_dir, "u3_probe.odb")),
+            "source_dat_rel": "runs/local/case3_defect_resolution/phase4_u3_probe/u3_probe.dat",
+            "source_dat_sha256": compute_sha256(os.path.join(u3_probe_dir, "u3_probe.dat")),
+            "source_sta_sha256": compute_sha256(os.path.join(u3_probe_dir, "u3_probe.sta")),
+            "terminal_step": "Step-1-Hold",
+            "terminal_increment": 1,
+            "num_physical_elements": 6835,
+            "num_physical_nodes": 6966,
+            "u3_completeness_pct": 100.0,
+            "published_files_sha256": {
+                fn: compute_sha256(os.path.join(u3_out, fn))
+                for fn in sorted(os.listdir(u3_out))
+            },
+        }
+
     manifest = {
-        "purpose": "Stage A evidence gap closure for Phase 1 (H1-A/H1-B) and Phase 3A (C48->C49 Legacy vs R2)",
+        "purpose": "Stage A evidence gap closure for Phase 1 (H1-A/H1-B), Phase 3A (C48->C49), and u3_probe full-mesh provenance",
         "separate_causal_donor_cutoffs": {
             "phase1_c0_donor": {
                 "job_name": "PK_METHOD_C_CASE3_COARSE_JOB1",
                 "step_name": "Step-2",
                 "increment": 12,
-                "step_time": 1.0,
+                "step_time": 0.016855476424098015,
+                "nominal_step_end_time": 1.0,
                 "actual_terminal_u2_mm": 0.05611011013388634,
                 "terminal_rf2_kN": 4.241979122161865,
                 "state_json_sha256": compute_sha256(os.path.join(PKG298_DIR, "fixtures", "PK_METHOD_C_CASE3_COARSE_JOB1_state_corrected.json")),
@@ -402,6 +445,7 @@ def main():
                 "uses_future_frames": False,
             },
         },
+        "u3_probe_6835_manifest": u3_probe_info,
         "h1b_forward_classification_correction": "FAIL_INCOMPLETE_REQUESTED_ADVANCEMENT (Abaqus exit code 0, STATIC cutback floor at inc 12, terminal u2=0.056131 mm vs requested 0.0661101101 mm)",
         "spatial_figure": {
             "path": os.path.relpath(FIG_PATH, REPO_ROOT).replace("\\", "/"),

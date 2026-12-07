@@ -1,0 +1,663 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-P3B-P4A-LOCAL-20261207-001",
+  "task_id": "METHOD-C-CASE3-DEFECT-RESOLUTION-LOCAL-VALIDATION-20261207",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVED for bounded Phase 4B and Phase 5 continuation on the local Windows PC. The C49-to-C50 history-transfer comparison establishes that Package 297 R2 removes the identified triangle GP attenuation defect without substantially perturbing the global mechanical response. More importantly, Phase 4A establishes a practical solver-native route for extracting the actual phase-field DOF through Abaqus DAT NODE PRINT U3, independently of the companion visualization elements. This is a substantial research advance because it removes the need to treat reconstructed element-average SDV1 as authentic nodal damage. However, the unconstrained solution still exhibits healing and damage overshoot. Package 299 also contains remaining implementation weaknesses in its claimed crack-connectivity verification, damage-state provenance, and legacy transfer pathway. These must be corrected before production acceptance. Proceed directly to authentic nodal transfer and constrained irreversibility experiments. Do not stop the campaign.",
+  "independent_artifact_verification": {
+    "commit": "78326e1b08836709a884646ef93212bfdc97811f",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "method": "Fetched the actual commit-pinned repository artifacts, independently calculated SHA-256 values, decoded and visually inspected all three supplied PNG figures, inspected the Package 299 implementation and selected published numerical solver extracts.",
+    "text_artifacts_verified": 10,
+    "image_artifacts_verified": 3,
+    "total_unique_artifacts_verified": 13,
+    "hash_mismatches": 0,
+    "status": "DIRECTLY_VERIFIED",
+    "verified_sha256": {
+      "validation_report": "31996C1248187A20E6CC6E09671A4E3BA5676503960E8116B619D07392AD1896",
+      "package_299_manifest": "01A812E47DDD61CF8E0889113FA0346CD4ED643F0D3816E8F5067DBB89CFEBF6",
+      "package_299_source": "9F24872E32DB75D512586A3C2BF0C09C70D5A656F3C2E8E0D61A1D5F7908E040",
+      "package_299_tests": "F11ECA046F98519D21F1A8424E3F03A8B92F468704F26EE9BB01232193A6B9A4",
+      "stage_a_evidence_publisher": "20F48468228AA5B9DD88BB226A79FB33B36181EE20D778DAD46229BDDE3C2A1B",
+      "phase3b_experiment_driver": "D2B61067DB02B77371D51D0394BF07721852DF9EE7A9976281BAE75E320EA12E",
+      "phase4a_probe_driver": "1AC1827A98E48FBA78C303E937AAB130B7E4E4B000E85ABE883CA70DD8814A12",
+      "stage_a_evidence_manifest": "7801E81769FE954C78905FDD1DB70E08F2F2385FFD578C43226A2785D3614820",
+      "phase3b_comparison_json": "800F4C375106A0FB07BB8C48639ED48A8BAFC457E9D81C85B0BFCBCB00891B91",
+      "phase4a_probe_json": "545B3889DA89D3A2F295C9F881D90870AEE01C7C8D28BB6B8905E9AA9C4BCF7E",
+      "phase1_phase3_spatial_figure": "60AC7B3ABAD5AC920C48E748B1246412BA873BCA0D3D75146AFF79E3CEDE9EB3",
+      "phase3b_comparison_figure": "C678A660A7FE42F78A273A3E9865C3DC13DDC4CF96889A27A9FEFEA436BC48FB",
+      "phase4a_probe_figure": "2CBBE9F1E5D08BB4506AA52711C38AB838DE39BBF5F49B6866F83F5266D6B551"
+    },
+    "additional_directly_inspected_artifacts": [
+      "results/validation/evidence_c49_c50/c50_legacy_gp/PK_C3_PHASE3B_C50_LEGACY_GP_chronological_rf_u2.csv",
+      "results/validation/evidence_c49_c50/c50_patched_r2/PK_C3_PHASE3B_C50_PATCHED_R2_uel_energy_balance.csv",
+      "results/validation/evidence_phase4a_probe/PK_C3_PHASE4A_KNOWN_VALUE_PROBE.inp"
+    ],
+    "verification_boundary": "The artifact hashes, inspected source content, figures and selected numerical extracts are directly verified. I did not independently execute Abaqus, rerun the 42-test suite, rebuild the complete paired input decks or inspect the original local ODB files."
+  },
+  "stage_a_evidence_gap_review": {
+    "decision": "APPROVE_PARTIAL_EVIDENCE_GAP_CLOSURE",
+    "findings": [
+      "H1-B is now correctly classified as FAIL_INCOMPLETE_REQUESTED_ADVANCEMENT.",
+      "Published evidence includes separate donor identities, paired deck-difference audits, chronological reaction-force data and spatial element-average damage comparisons.",
+      "The distinction between external wrapper runtime and internal Abaqus preprocessing time is appropriate.",
+      "The spatial maps provide substantially better evidence of where damage decreases occur."
+    ],
+    "remaining_corrections": [
+      {
+        "id": "EVIDENCE-TIME-01",
+        "issue": "The new C0 donor metadata reports Step-2 increment 12 with step_time=1.0, whereas the previously reviewed C0 comparison JSON reports step_time=0.016855476424098015.",
+        "required_fix": "Reconcile the actual terminal frame value using authentic ODB or STA/DAT evidence. Do not substitute the nominal step completion time for the terminal converged time."
+      },
+      {
+        "id": "EVIDENCE-TIME-02",
+        "issue": "The new report states internal H1-A/H1-B preprocessor CPU time of 0.50 seconds, but the inspected evidence manifest records H1-A as 0.70 seconds.",
+        "required_fix": "Preserve exact per-run values from the original datacheck files rather than reporting one rounded common value."
+      },
+      {
+        "id": "EVIDENCE-RAW-01",
+        "issue": "The manifest claims published STA and datacheck files, but the direct pinned repository fetch for PK_C3_PHASE1_H1B_CORRECTED_HOLD.sta returned NOT_FOUND.",
+        "required_fix": "Audit every published manifest entry against actual commit-pinned repository availability. If repository ignore rules exclude solver extensions, publish authenticated text copies with explicit original-file hashes. Do not claim complete public evidence availability until verified."
+      }
+    ],
+    "priority": "Correct these metadata and evidence-publication gaps alongside numerical progress. They do not justify stopping the remaining local research."
+  },
+  "phase3b_c49_c50_review": {
+    "decision": "APPROVE_BOUNDED_HISTORY_TRANSFER_DIAGNOSTIC",
+    "status": "TWO_CHECKPOINT_COUPLED_HISTORY_TRANSFER_COMPARISONS_SUPPORTED",
+    "donor": {
+      "cycle": 49,
+      "source": "Historical phase1b wake-preserving checkpoint",
+      "terminal_displacement_mm": 0.29998805,
+      "terminal_reaction_force_kN": 1.619497,
+      "terminal_increment": 14,
+      "local_odb_status": "MISSING_LOCAL_ODB",
+      "state_sha256": "3BB71EC413659B62CFE93D49906F721711342BBD086873DBE5CE3C1776CA096A"
+    },
+    "receiver": {
+      "physical_elements": 24751,
+      "quadrilaterals": 24246,
+      "triangles": 505,
+      "total_gauss_points": 97489,
+      "reported_mesh_transition": "GENUINE_REMESH"
+    },
+    "deck_isolation": {
+      "total_lines": 173402,
+      "non_initial_condition_differences": 0,
+      "initial_condition_differences": 2816,
+      "status": "COMMITTED_AUDIT_VERIFIED_NOT_INDEPENDENTLY_REBUILT"
+    },
+    "gauss_point_review": {
+      "triangle_to_triangle": {
+        "gp_count": 27,
+        "max_difference_native_kN_mm2": 67.03340657552084
+      },
+      "triangle_to_quad": {
+        "gp_count": 691,
+        "max_difference_native_kN_mm2": 62.194834391276046
+      },
+      "quad_to_triangle": {
+        "gp_count": 478,
+        "max_difference_native_kN_mm2": 40.06703023913078
+      },
+      "quad_to_quad": {
+        "gp_count": 96293,
+        "max_difference_native_kN_mm2": 6.066410662697308e-8
+      },
+      "total_gp_count": 97489,
+      "count_sum_check": "PASS",
+      "reported_coverage_pct": 100,
+      "reported_fallbacks": 0,
+      "reported_extrapolation_count": 66473,
+      "reported_clamped_count": 26749,
+      "reported_negative_prevented_count": 530,
+      "interpretation": "Zero fallback mappings establish reported host coverage, not absence of reconstruction extrapolation. Approximately 68.2% of receiver GPs involve the reported extrapolation classification and approximately 27.4% involve clamping. Distinguish points outside the donor GP sampling box from points outside the donor physical element."
+    },
+    "legacy_gp": {
+      "hold_force_kN": 1.579673171043396,
+      "hold_force_difference_pct": -2.4590245586502455,
+      "force_continuity_gate": "PASS",
+      "hold_total_energy_difference_pct_vs_proxy": -0.006924826785807904,
+      "hold_healing_elements": 11275,
+      "minimum_hold_element_damage_increment": -0.07810513475107617,
+      "terminal_displacement_mm": 0.3101016581058502,
+      "terminal_force_kN": 1.2539464235305786,
+      "terminal_tip_x_mm": 58.351633071899414,
+      "reported_solver_walltime_s": 123.969
+    },
+    "patched_r2_gp": {
+      "hold_force_kN": 1.577773,
+      "hold_force_difference_pct": -2.5764,
+      "force_continuity_gate": "PASS",
+      "hold_total_energy_difference_pct_vs_proxy": 0.023,
+      "hold_healing_elements": 9880,
+      "minimum_hold_element_damage_increment": -0.078104,
+      "terminal_displacement_mm": 0.310093,
+      "terminal_force_kN": 1.253098,
+      "terminal_tip_x_mm": 58.3516,
+      "reported_solver_walltime_s": 124.06
+    },
+    "comparative_conclusions": {
+      "triangle_attenuation_correction": "SUPPORTED",
+      "global_mechanical_response": "Nearly identical legacy and R2 RIKS trajectories over the tested advancement.",
+      "hold_force_improvement": false,
+      "healing_element_count_reduction_pct": 12.37,
+      "remaining_patched_healing_fraction_pct": 39.92,
+      "worst_local_damage_decrease_improved_materially": false,
+      "damage_irreversibility_gate": "UNRESOLVED",
+      "runtime_improvement_demonstrated": false,
+      "production_rollout_authorized": false
+    },
+    "important_energy_reference_limitation": {
+      "issue": "The historical C49 donor field and force correspond to the legacy phase1b checkpoint, while the reference energy is taken from the newly reproduced patched R2 C49 result. These are similar but not identical physical states.",
+      "classification": "PROXY_REFERENCE_NOT_EXACT_DONOR_ENERGY",
+      "required_fix": "Use the execution-equivalent legacy C49 reproduction as the closer comparison reference where full state parity can be demonstrated. Otherwise explicitly retain the proxy label and quantify reference uncertainty. Do not call the present energy differences exact donor-to-receiver conservation errors."
+    },
+    "unit_and_family_corrections": [
+      "The handoff summary reverses the tri-to-quad and quad-to-tri discrepancy assignments. The inspected comparison JSON and detailed report establish tri-to-quad=62.194834 and quad-to-tri=40.067030 in native units.",
+      "The native history units are kN/mm^2. Consequently 67.0334 kN/mm^2 corresponds to 67033.4 MPa, not 67.0334 MPa.",
+      "Correct the earlier historical metadata labels without changing the numerical field values.",
+      "The very large local history values warrant a targeted physical plausibility audit of strains, Jacobians, stress concentrations, GP association and history extraction. Do not assume a unit-label error explains the magnitude of the underlying numerical field."
+    ],
+    "final_stage_b_verdict": "The identified triangle transfer correction is accepted within the two tested transitions C48-to-C49 and C49-to-C50. Further repetitions of these same legacy-versus-R2 experiments are not a priority unless a new defect or regression is found. Move to nodal damage and irreversibility."
+  },
+  "phase4a_authentic_nodal_damage_review": {
+    "decision": "APPROVE_SOLVER_NATIVE_NODAL_OUTPUT_METHOD",
+    "status": "KNOWN_VALUE_EXTRACTION_METHOD_SUPPORTED",
+    "direct_source_observations": [
+      "The inspected known-value input deck defines phase UEL types U1 and U3 with active nodal DOF 3.",
+      "Displacement UEL types U2 and U4 activate DOFs 1 and 2.",
+      "The companion CPE4/CPE3 visualization elements represent planar mechanical displacement.",
+      "The known-value deck explicitly requests NODE PRINT U3 in both steps.",
+      "The second step prescribes nine known nonuniform nodal phase-field values."
+    ],
+    "known_value_probe": {
+      "physical_nodes": 9,
+      "quadrilaterals": 2,
+      "triangles": 4,
+      "prescribed_phase_field": "d(x,y)=0.1+0.15*x+0.1*y",
+      "odb_u_component_labels": [
+        "U1",
+        "U2"
+      ],
+      "reported_dat_u3_max_absolute_error": 1.1102230246251565e-16,
+      "reported_sdv1_reconstruction_max_absolute_error": 0.20000001192092895,
+      "reported_sdv1_reconstruction_rms_error": 0.13195013028591648,
+      "all_zero_damage_field": "REPORTED_PASS",
+      "interpretation": "The prescribed-value probe demonstrates that DAT NODE PRINT U3 can recover the intended nodal phase-field values. The reported near-machine-zero error reflects the particular prescribed decimal values and Python floating-point comparison. It does not establish machine-precision recovery of arbitrary unconstrained solver-generated values from formatted DAT output."
+    },
+    "full_mesh_extraction": {
+      "physical_elements": 6835,
+      "physical_nodes": 6966,
+      "reported_completeness_pct": 100,
+      "representation": "DAT_NODE_PRINT_U3",
+      "raw_minimum_damage": -0.000030063478,
+      "raw_maximum_damage": 1.0097944,
+      "reported_damage_overshoot_above_one": 0.0097944,
+      "admissibility_status": "FAIL_OR_UNRESOLVED_PENDING_GOVERNED_TOLERANCE_AND_COUPLED_CONSTRAINT_VALIDATION",
+      "interpretation": "Authentic nodal extraction exposes damage overshoot that previous clipping could conceal. This is precisely why Phase 5 must address both lower-bound irreversibility and upper-bound admissibility."
+    },
+    "unit_verification": {
+      "force": "kN",
+      "length": "mm",
+      "stress_and_history": "kN/mm^2",
+      "stress_conversion": "1 kN/mm^2 = 1000 MPa = 1 GPa",
+      "fracture_toughness": "kN/mm",
+      "energy": "kN*mm = J",
+      "analytical_history_kN_mm2": 0.003533653846153846,
+      "analytical_history_MPa": 3.5336538461538463,
+      "measured_minimum_sdv2_kN_mm2": 0.0035336539149284363,
+      "measured_maximum_sdv2_kN_mm2": 0.0059623331762850285,
+      "measured_elastic_energy_kNmm": 0.0075187317,
+      "interpretation": "The probe supports the declared consistent unit system. Matching the minimum SDV2 to an analytical reference does not establish uniform GP history parity because the measured maximum differs. Likewise, the elastic endpoint check does not constitute a complete coupled energy-balance validation."
+    },
+    "remaining_probe_evidence_gaps": [
+      "The Phase 4A comparison JSON records both datacheck and solver wrapper walltimes as 0.0 seconds. Establish whether these are cached-artifact placeholders and record the actual execution provenance and durations.",
+      "Publish the actual known-value DAT U3 tables and corresponding STA records, including the all-zero table banner.",
+      "Publish a hash-pinned manifest for the separate 6835-element u3_probe extraction, including the original source DAT and ODB hashes, exact terminal step/increment, and nodal value completeness.",
+      "Quantify DAT print precision on non-prescribed solver-generated values and ensure the output precision supports the governed irreversibility tolerance."
+    ],
+    "scientific_conclusion": "The authentic U3 output route is accepted as the basis for Phase 4B. The production coupled transfer of authentic nodal damage and its physical benefits remain to be demonstrated."
+  },
+  "stage_d_package299_hardening_review": {
+    "decision": "APPROVE_PARTIAL_HARDENING_WITH_REQUIRED_CORRECTIONS",
+    "reported_tests": "42 passed in 111.96 seconds across six suites; three PowerShell bridge/policy suites reported PASS.",
+    "positive_source_findings": [
+      "The package provides availability-based nodal phase-field extraction.",
+      "Raw damage values are preserved rather than unconditionally clamped during extraction.",
+      "NODE PRINT U3 requests are generated for both hold and advance steps.",
+      "The stopping routine now rejects large negative compressive forces.",
+      "Absolute reaction-force magnitude participates in the stopping decision.",
+      "The mesh-signature implementation distinguishes many formatting and renumbering changes from genuine geometric changes.",
+      "State-cache and frame-provenance checks are stronger than those in Package 298."
+    ],
+    "additional_independently_identified_defects": [
+      {
+        "id": "P299-CONNECTIVITY-01",
+        "severity": "HIGH",
+        "source_function": "verify_ligament_connectivity",
+        "status": "OPEN",
+        "issue": "The function does not implement actual topological connectivity. It divides the post-hole region into x-coordinate bins and checks whether each bin contains at least one node above a damage threshold. Spatially disconnected damaged islands at unrelated y coordinates can satisfy every bin.",
+        "required_fix": "Implement graph-based connectivity using actual mesh connectivity and an explicitly defined damage criterion. Require a connected damaged path from the relevant hole boundary to the true right boundary. Verify both ligaments where necessary for complete specimen severance. Add a synthetic counterexample with alternating high-damage islands in different y locations that passes the old bin test but must fail the new connectivity test.",
+        "restriction": "Retain the bin test only as a screening diagnostic. Do not label its result connected_severed without actual connectivity evidence."
+      },
+      {
+        "id": "P299-STOP-02",
+        "severity": "HIGH",
+        "source_function": "check_completion",
+        "status": "OPEN",
+        "issue": "Authentic crack evidence defaults to True, and connectivity verification is optional when mesh or damage arguments are absent. A caller can therefore receive a completion decision without providing actual current-frame spatial evidence.",
+        "required_fix": "Require authentic current-frame crack evidence explicitly for production stopping decisions. Missing mesh, nodal damage, boundary association or provenance must prevent final scientific acceptance. Preserve the governed 5% peak-force threshold."
+      },
+      {
+        "id": "P299-STOP-03",
+        "severity": "MEDIUM",
+        "source_function": "check_completion",
+        "status": "REVIEW_REQUIRED",
+        "issue": "The additional negative-force rejection floor is defined as -max(0.02*peak,0.01). This introduces an additional numerical rule that is not identical to the existing 5% force-drop criterion.",
+        "required_fix": "Document its physical justification and treat it as a proposed diagnostic safeguard rather than an independently accepted production threshold. Compare against an explicitly oriented tensile-force convention and the governed force-magnitude criterion."
+      },
+      {
+        "id": "P299-DAT-U3-01",
+        "severity": "HIGH",
+        "source_function": "parse_node_print_u3_from_dat",
+        "status": "OPEN",
+        "issue": "Multiple rows for the same node and step/increment overwrite previous values without checking conflicts. Duplicate blocks can also merge values from different attempts.",
+        "required_fix": "Reject conflicting duplicates, bind parsed data to the accepted converged increment and distinguish repeated identical pagination rows from incompatible records. Add STA-aware tests for failed attempts and repeated increment summaries."
+      },
+      {
+        "id": "P299-DAT-U3-02",
+        "severity": "MEDIUM",
+        "source_function": "parse_node_print_u3_from_dat",
+        "status": "OPEN",
+        "issue": "The parser stores all_values_zero_table internally but omits that field from its successful returned dictionary.",
+        "required_fix": "Return the zero-table provenance flag explicitly and preserve it in the extracted donor-state metadata."
+      },
+      {
+        "id": "P299-DAT-U3-03",
+        "severity": "HIGH",
+        "source_function": "parse_node_print_u3_from_dat",
+        "status": "OPEN",
+        "issue": "The completeness check detects missing expected nodes but does not reject unexpected nodes. A subsequent length comparison alone does not establish correct node identity.",
+        "required_fix": "Require exact equality between expected and observed physical node sets after explicitly removing permitted reference nodes. Verify the model-instance convention and reject unexpected identifiers."
+      },
+      {
+        "id": "P299-DAT-U3-04",
+        "severity": "HIGH",
+        "source_function": "extract_state_from_odb",
+        "status": "OPEN",
+        "issue": "The newly authentic damage field comes from DAT output, but the inspected output metadata primarily authenticates the ODB. The DAT parser does not return the source DAT hash in its successful result.",
+        "required_fix": "Record and validate source DAT SHA-256, source STA SHA-256, source ODB SHA-256, input hash, job identity and exact step/increment association for every authentic transferred damage state."
+      },
+      {
+        "id": "P299-TRANSFER-01",
+        "severity": "HIGH",
+        "source_function": "transfer_state",
+        "status": "OPEN",
+        "issue": "Package 299 still delegates nodal transfer to the legacy transfer_nodal_fields implementation and accepts donor_state['d_nodal'] without requiring an authentic representation.",
+        "required_fix": "Inspect the complete legacy nodal transfer path for clipping, fallback behavior, boundary mixing and same-mesh treatment. Enforce an explicit authentic-damage requirement for qualified runs. Permit reconstructed SDV1 only in clearly identified experimental controls."
+      },
+      {
+        "id": "P299-UNITS-01",
+        "severity": "MEDIUM",
+        "source_function": "extract_state_from_odb",
+        "status": "OPEN",
+        "issue": "The compatibility field max_history_MPa still receives the same unconverted native numeric value as max_history_kN_mm2.",
+        "required_fix": "Use an explicitly native-unit compatibility field or provide an actual converted MPa value. Audit all downstream consumers before changing the schema so that no implicit factor-of-1000 numerical change enters the solver."
+      },
+      {
+        "id": "P299-MESH-01",
+        "severity": "MEDIUM",
+        "source_function": "compute_canonical_mesh_signature",
+        "status": "PARTIALLY_RESOLVED",
+        "issue": "The signature replaces node identifiers with coordinates rounded to six decimal places. This does not fully preserve topological identity when distinct coincident nodes exist on opposite notch flanks.",
+        "required_fix": "Test coincident-node topology, element adjacency, duplicate slit nodes and boundary-set association. Distinguish geometric equivalence from topological and boundary-condition equivalence before declaring same-mesh reuse."
+      },
+      {
+        "id": "P299-CACHE-01",
+        "severity": "MEDIUM",
+        "source_function": "extract_cycle_state",
+        "status": "PARTIALLY_RESOLVED",
+        "issue": "Cache verification is conditional on available expected hashes, and the job-name check permits a missing job_name field.",
+        "required_fix": "Require complete provenance for newly qualified production states. Keep an explicit separate historical-fixture mode for incomplete archived states rather than allowing silent production fallback."
+      }
+    ],
+    "implementation_conclusion": "Package 299 is a useful diagnostic and extraction package, not yet a qualified production orchestrator. Apply the focused corrections in a new isolated revision without modifying historical Packages 296 through 299."
+  },
+  "independent_visual_review": {
+    "status": "ALL_THREE_ORIGINAL_PNGS_VISUALLY_INSPECTED",
+    "stage_a_spatial_damage_figure": {
+      "findings": [
+        "The corrected early hold exhibits localized damage around the initial notch tip.",
+        "The late-cycle C49 damage field preserves the visually evident fracture wake and a post-hole localization zone.",
+        "Element-average damage decreases occur extensively along the existing wake and around the newly developing crack."
+      ],
+      "limitation": "These are element-centroid damage comparisons, not direct proof of true nodal irreversibility."
+    },
+    "phase3b_c49_c50_figure": {
+      "findings": [
+        "The legacy and patched R2 RIKS curves nearly overlap.",
+        "Both force discontinuities are inside the existing +/-5% force gate.",
+        "The damage field shows a developing post-hole crack.",
+        "Substantial element-average decreases persist behind the active crack tip."
+      ],
+      "limitation": "The figure does not demonstrate a connected fully severed plate or eliminate the need for an authentic nodal damage audit."
+    },
+    "phase4a_probe_figure": {
+      "findings": [
+        "DAT U3 markers coincide with the prescribed analytical values.",
+        "Reconstructed SDV1 nodal values smooth high and low damage values.",
+        "The all-zero DAT U3 result remains correctly zero.",
+        "The plotted errors corroborate the reported maximum absolute SDV1 reconstruction error of approximately 0.2."
+      ],
+      "limitation": "The horizontal axis is node identifier, not a continuous spatial trajectory. Do not interpret the connecting line as a physical one-dimensional damage profile."
+    },
+    "required_next_visuals": [
+      "Authentic donor nodal U3 field.",
+      "Transferred receiver nodal damage before re-equilibration.",
+      "Legacy reconstructed versus authentic nodal damage difference.",
+      "Actual converged nodal damage after hold.",
+      "Actual converged nodal damage after advance.",
+      "Spatial irreversibility violation magnitude and affected area.",
+      "Lower-bound and upper-bound active sets.",
+      "Actual receiver mesh connectivity and crack path."
+    ]
+  },
+  "next_instruction_to_antigravity": {
+    "title": "Phase 4B and Phase 5 — Authentic nodal transfer and mathematically consistent coupled damage irreversibility",
+    "priority": "CRITICAL",
+    "objective": "Resolve the remaining damage-field representation and irreversibility defects using the authenticated nodal U3 extraction method. Establish whether correct nodal transfer alone removes or reduces healing, then qualify a mathematically consistent constrained damage update. Make numerical progress rather than expanding descriptive documentation.",
+    "execution_environment": {
+      "platform": "LOCAL_WINDOWS_PC",
+      "abaqus": "2024",
+      "compiler": "Intel Fortran ifx 2026.0",
+      "cpus": 1,
+      "simultaneous_solver_runs_max": 1,
+      "new_hpc_submissions": 0,
+      "new_hpc_ssh_connections": 0,
+      "cumulative_pbs_submissions_preserve": 113,
+      "automatic_retry": false,
+      "increment_inactivity_limit_hours": 2,
+      "individual_diagnostic_run_limit_hours": 8
+    },
+    "execution_budget": {
+      "local_authentic_donor_reproduction_datachecks_max": 1,
+      "local_authentic_donor_reproduction_solves_max": 1,
+      "phase4b_comparison_datachecks_max": 2,
+      "phase4b_comparison_solves_max": 2,
+      "phase5_small_constrained_probe_datachecks_max": 1,
+      "phase5_small_constrained_probe_solves_max": 1,
+      "phase5_conditional_checkpoint_datachecks_max": 1,
+      "phase5_conditional_checkpoint_solves_max": 1,
+      "local_total_datachecks_max": 5,
+      "local_total_solver_runs_max": 5,
+      "frozen_uel_modifications": 0,
+      "shared_engine_modifications": 0,
+      "production_rollout": false,
+      "full_case3_rerun": false
+    },
+    "stage_E_focused_package_hardening": {
+      "instructions": [
+        "Acquire the existing repository session lock and preserve all pending transactions.",
+        "Create the next available separately versioned isolated Case 3 diagnostic package.",
+        "Preserve Packages 296, 297, 298 and 299 unchanged.",
+        "Correct P299-DAT-U3-01 through P299-DAT-U3-04 and enforce authentic nodal damage provenance before Phase 4B.",
+        "Inspect and qualify the complete legacy nodal transfer path. Preserve raw values before any explicitly justified feasibility operation.",
+        "Implement true graph-based ligament-connectivity verification and mandatory current-frame stopping evidence.",
+        "Correct unit metadata and protect all existing numerical field values.",
+        "Add focused regression tests for duplicate rows, missing nodes, unexpected nodes, all-zero output, stale hashes, coincident-node topology and disconnected crack islands.",
+        "Correct evidence metadata inconsistencies identified in this review.",
+        "Do not repeat already accepted history-transfer experiments unless a relevant regression is found."
+      ],
+      "completion_check": "All focused tests pass, actual required protected files exist, raw nodal data and source identities are preserved, and no new defects are hidden by silent fallback or clipping."
+    },
+    "stage_F_phase4b_authentic_nodal_transfer": {
+      "experiment_selection": {
+        "preferred_checkpoint": "Use an existing authentic C48 or C49 donor state only if actual terminal nodal U3 and all required source identities are recoverable.",
+        "alternative_checkpoint": "Use the documented full-mesh u3_probe donor or another authentic Case 3 checkpoint with complete DAT U3, mechanical fields, history and corresponding physical mesh, provided its fracture state is appropriate for the selected receiver.",
+        "reproduction_rule": "If necessary, reproduce one bounded donor checkpoint with NODE PRINT U3 enabled using unchanged physical equations. Verify its response and state before using it as a common donor.",
+        "prohibited_shortcut": "Do not present reconstructed K_d(H) inverse solutions or SDV1 nodal averages as authentic historical U3."
+      },
+      "comparison_A": {
+        "name": "SDV1_RECONSTRUCTED_CONTROL",
+        "damage_initialization": "Element-average SDV1 reconstructed onto donor nodes, using the documented historical control procedure.",
+        "history_initialization": "Qualified Package 297 R2 GP transfer."
+      },
+      "comparison_B": {
+        "name": "AUTHENTIC_NODAL_U3",
+        "damage_initialization": "Actual solver-native nodal U3 extracted from the same donor terminal frame.",
+        "history_initialization": "Identical qualified Package 297 R2 GP transfer."
+      },
+      "controlled_variables": [
+        "Identical donor mechanical displacement and history fields.",
+        "Identical donor and receiver meshes.",
+        "Identical actual terminal donor loading.",
+        "Identical frozen UEL.",
+        "Identical material parameters.",
+        "Identical remapping settings apart from damage representation.",
+        "Identical solver and increment controls.",
+        "Identical Step-2 target or explicitly controlled arc-length endpoint.",
+        "Identical CPU configuration and output requests."
+      ],
+      "implementation_requirement": "Inspect whether the assembled input deck genuinely initializes the actual nodal phase-field unknown or merely writes element-average damage into solution-dependent variables. Demonstrate how the transferred nodal field influences the UEL state and converged solution. Do not assume that writing an element-average initial condition constitutes exact nodal DOF transfer.",
+      "required_measurements": [
+        "Raw donor nodal U3 minimum, maximum and completeness.",
+        "Donor SDV1 reconstruction maximum, RMS and area-weighted errors.",
+        "Receiver transferred nodal damage before any equilibration.",
+        "Transfer-only damage-field difference evaluated at common physical sample points.",
+        "Actual nodal U3 after the fixed-load hold.",
+        "Actual nodal U3 at each converged advancement increment.",
+        "Minimum nodal damage increment and maximum local healing.",
+        "Number and area fraction of violating points.",
+        "Nodal overshoot above one and undershoot below zero.",
+        "Damage-gradient and crack-surface energy changes.",
+        "Elastic, fracture and total energy.",
+        "External work and applicable energy residual.",
+        "Reaction-force continuity against the exact common donor.",
+        "Chronological forward force-displacement response.",
+        "Crack trajectory and tip movement.",
+        "Actual solver completion or failure reason."
+      ],
+      "acceptance_rule": "Retain the existing +/-5% force gate and all applicable damage and energy criteria. Report the independent contribution of authentic nodal transfer. If healing persists, preserve the failed irreversibility classification and continue the constrained investigation."
+    },
+    "stage_G_phase5_constrained_formulation": {
+      "decision": "APPROVE_BOUNDED_MATHEMATICAL_AND_COUPLED_DIAGNOSTIC_INVESTIGATION",
+      "objective": "Develop and validate a constrained damage solution that is compatible with the actual implemented phase-field equations and does not rely on postprocessing clipping.",
+      "mathematical_requirements": {
+        "objective_function": "For the verified fixed-history quadratic damage subproblem, minimize Pi_d(d;H)=0.5*d^T*K_d(H)*d-f_d(H)^T*d.",
+        "constraints": "d_lower <= d <= 1",
+        "irreversibility_lower_bound": "Construct from the previously accepted physical damage state mapped onto the receiver discretization, with a transparent and independently audited transfer procedure.",
+        "stationarity": "K_d*d-f_d-lambda_lower+lambda_upper=0",
+        "dual_feasibility": "lambda_lower >= 0 and lambda_upper >= 0",
+        "lower_complementarity": "lambda_lower*(d-d_lower)=0",
+        "upper_complementarity": "lambda_upper*(1-d)=0",
+        "required_checks": [
+          "Primal feasibility.",
+          "Dual feasibility.",
+          "Stationarity residual.",
+          "Lower and upper complementarity.",
+          "Free-set residual.",
+          "Active-set stability.",
+          "Energy consistency.",
+          "Mechanical equilibrium.",
+          "History update consistency."
+        ]
+      },
+      "critical_feasibility_requirement": {
+        "problem": "The authentic donor extraction reports raw d_max=1.0097944. Imposing the unmodified raw donor as a lower bound while simultaneously requiring d<=1 creates an infeasible constraint set at nodes with donor d>1.",
+        "required_action": [
+          "Detect and explicitly reject infeasible bounds before invoking PDAS.",
+          "Preserve and quantify the original raw donor violations.",
+          "Prefer constructing a newly qualified admissible donor state for the constrained experiment.",
+          "If an isolated feasibility projection is investigated, label it as a separate numerical operation and quantify changes in damage, fracture energy, reaction force and irreversibility.",
+          "Do not silently clip d_old and then claim that exact historical irreversibility has been maintained."
+        ]
+      },
+      "stage_G1_offline_verification": [
+        "Verify the assembled K_d and f_d against the frozen UEL weak form and actual quadrilateral and triangle quadrature.",
+        "Reproduce the previous fixed-H surrogate using committed reproducible code rather than local scratch outputs.",
+        "Verify KKT conditions on small analytical and mixed-element systems.",
+        "Include unconstrained feasible, lower-active, upper-active, mixed-active and infeasible-bound cases.",
+        "Compare against an independent bound-constrained reference solver.",
+        "Establish that the active-set implementation uses consistent residual signs and tolerances."
+      ],
+      "stage_G2_small_coupled_abaqus_probe": [
+        "Perform one small controlled mixed-quad/triangle Abaqus experiment with the frozen UEL.",
+        "Use an admissible known donor phase-field state.",
+        "Demonstrate the actual application and update of lower and upper active constraints.",
+        "Extract authentic U3, mechanical reactions, history variables and relevant damage-constraint reactions or equivalent residual evidence.",
+        "Demonstrate coupling between the mechanical and damage subproblems.",
+        "Include advancement or unloading sufficient to exercise the irreversibility mechanism.",
+        "Verify mechanical boundary conditions remain intact when damage constraints are updated."
+      ],
+      "stage_G3_conditional_case3_checkpoint": {
+        "authorization_condition": "Execute the single bounded Case 3 constrained checkpoint experiment only if the offline KKT tests and small coupled Abaqus probe demonstrate a mathematically consistent and genuinely enforced constraint, with no concealed feasibility or state-provenance failure.",
+        "instructions": [
+          "Use the authentic donor and receiver qualified in Phase 4B.",
+          "Compare against the authentic unconstrained U3 result.",
+          "Enforce lower and upper damage bounds throughout the claimed validated increments.",
+          "Preserve accepted history and mechanical equilibrium.",
+          "Audit actual solver-native damage at every required converged frame.",
+          "Measure additional computational cost, including all active-set iterations and solver calls."
+        ],
+        "not_authorized": [
+          "A full Case 3 production simulation.",
+          "An unreviewed modification of the frozen UEL.",
+          "A method that freezes every damage DOF and calls the resulting mechanical solve a constrained phase-field minimizer.",
+          "A hold-only constraint followed by unrestricted damage evolution presented as global irreversibility.",
+          "Repeated solver restarts without consistent preservation of accepted internal variables."
+        ]
+      },
+      "critical_coupling_requirements": [
+        "The phase-field history field must be updated consistently with the actual accepted mechanical solution.",
+        "An active set computed once at fixed initial H is insufficient for a general advancing coupled simulation.",
+        "The external active-set scheme must distinguish trial states from accepted states and must support rollback.",
+        "A lower bound enforced only at receiver nodes does not automatically prove pointwise irreversibility on nonmatching meshes. Evaluate common physical locations and quantify between-node mapping violations.",
+        "Do not assume that BOUNDARY OP=MOD removes previously imposed damage boundary conditions. Verify the actual Abaqus semantics and generated deck behavior.",
+        "If the proposed external approach cannot enforce damage inequalities consistently during RIKS incrementation, document that exact mathematical and implementation limitation.",
+        "If a frozen-UEL modification becomes necessary, submit the smallest justified formulation change for explicit independent review before implementing it."
+      ],
+      "completion_check": "Provide actual coupled nodal damage evidence, KKT residuals, active-set evolution, force and energy results, and explicit hold and advancement gate classifications. Demonstrate the constrained mechanism rather than relying on a fixed-H surrogate or visually preserved crack."
+    }
+  },
+  "remaining_campaign_order": [
+    {
+      "phase": "4B",
+      "status": "AUTHORIZED_BOUNDED_LOCAL_COMPARISON",
+      "objective": "Establish the physical effect of transferring authentic nodal U3 instead of reconstructed SDV1."
+    },
+    {
+      "phase": "5",
+      "status": "AUTHORIZED_BOUNDED_CONSTRAINED_PROBE_AND_CONDITIONAL_CHECKPOINT",
+      "objective": "Demonstrate mathematically consistent damage admissibility and irreversibility."
+    },
+    {
+      "phase": "1_FORWARD",
+      "status": "OPEN",
+      "objective": "Resolve the corrected C0-to-C1 post-peak STATIC cutback using qualified continuation controls, including RIKS where appropriate."
+    },
+    {
+      "phase": "6",
+      "status": "OPEN",
+      "objective": "Determine whether the historical Cycle 22 fixed-load rupture is physical instability or state-transfer/reinitialization error."
+    },
+    {
+      "phase": "7",
+      "status": "PARTIAL_REPLAY_ONLY",
+      "objective": "Demonstrate actual post-severance termination using authentic current-state force and genuine connected-crack evidence."
+    },
+    {
+      "phase": "8",
+      "status": "OPEN",
+      "objective": "Execute an integrated corrected Case 3 multi-cycle simulation through complete fracture."
+    },
+    {
+      "phase": "9",
+      "status": "PARTIAL_REGRESSION_PASS",
+      "objective": "Complete regression protection and production integration checks."
+    },
+    {
+      "phase": "LITERATURE_COMPARISON",
+      "status": "OPEN",
+      "objective": "Resolve or scientifically establish the remaining Case 3 peak-force discrepancy, with special attention to thickness, force normalization, loading configuration and consistent units."
+    }
+  ],
+  "current_defect_resolution_matrix": {
+    "incorrect_C1_hold_displacement": "CORE_CORRECTION_ACCEPTED_WITHIN_TESTED_HOLD_SCOPE",
+    "stale_terminal_reaction_force": "CORE_CORRECTION_IMPLEMENTED_INTEGRATED_VALIDATION_PENDING",
+    "C1_force_discontinuity": "HOLD_FORCE_GATE_PASS_REPORTED_MINUS_0.4719_PERCENT",
+    "C1_forward_continuation": "OPEN_STATIC_CUTBACK",
+    "triangle_GP_attenuation": "BOUNDED_C48_C49_AND_C49_C50_CORRECTION_ACCEPTED",
+    "authentic_nodal_damage_output": "DAT_U3_METHOD_ACCEPTED",
+    "authentic_nodal_damage_transfer": "OPEN_PHASE4B",
+    "damage_upper_bound_overshoot": "OPEN",
+    "damage_lower_bound_undershoot": "OPEN",
+    "damage_irreversibility": "OPEN_PHASE5",
+    "actual_graph_based_crack_connectivity": "OPEN_PACKAGE299_BIN_TEST_INSUFFICIENT",
+    "post_severance_stopping": "REPLAY_SUPPORTED_PRODUCTION_EXECUTION_PENDING",
+    "Cycle22_fixed_load_rupture": "OPEN",
+    "complete_integrated_case3_framework": "OPEN",
+    "master_goal": "OPEN"
+  },
+  "required_next_handoff_evidence": [
+    "New unique correlation ID and commit-pinned package.",
+    "Exact donor and receiver input hashes.",
+    "Authentic donor DAT, STA and ODB identity.",
+    "Actual accepted chronological terminal-frame provenance.",
+    "Published solver datacheck and execution artifacts.",
+    "Paired Phase 4B input-deck difference audit.",
+    "Authentic nodal damage values before and after transfer.",
+    "Authentic nodal damage at hold and advance increments.",
+    "Spatial damage-difference maps on common physical locations.",
+    "PDAS formulation, active sets and KKT residual evidence.",
+    "Actual force, elastic energy, fracture energy, external work and applicable energy residual.",
+    "Explicit evidence of infeasible-bound detection.",
+    "True graph-connectivity regression test.",
+    "Exact local solver and datacheck counts.",
+    "Protected-file integrity verification.",
+    "Zero new HPC submissions and zero SSH connections.",
+    "Explicit PASS, FAIL, INCOMPLETE or MISSING classification for every scientific gate."
+  ],
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The triangle GP transfer correction is supported by two bounded coupled checkpoint comparisons, and DAT NODE PRINT U3 establishes a practical authentic nodal damage extraction route. However, the physical effect of authentic nodal initialization is unmeasured, substantial damage healing and upper-bound overshoot remain, raw donor overshoot can make the proposed irreversibility constraints infeasible, and the current stopping connectivity test does not establish topological crack connectivity.",
+    "expected_numerical_result": "Complete a controlled local authentic U3 versus reconstructed SDV1 transfer comparison, qualify the actual nodal initialization mechanism, implement focused extraction and connectivity hardening, and perform bounded mathematically consistent PDAS or equivalent damage-constraint diagnostics. Execute the conditional coupled Case 3 constrained checkpoint only after the small coupled probe passes. Provide authentic numerical fields, force and energy continuity, KKT evidence, unchanged acceptance criteria and zero new HPC submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "continuous_review_loop": {
+    "goal_achieved": false,
+    "master_goal_status": "OPEN",
+    "transport": [
+      "AGY/Codex",
+      "PAD",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_request.ready",
+      "ChatGPT/Muse",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_response.ready",
+      "AGY/Codex"
+    ],
+    "instruction": "Continue executing bounded numerical operations and submit the resulting evidence for independent review. Do not stop after completing Phase 4B, Phase 5, a package revision or a successful solver run. Preserve one active session owner and reconcile pending bridge transactions without duplicate dispatch.",
+    "completion_rule": "Only terminate the campaign after independently verified integrated scientific acceptance and receipt of a matching canonical final response containing decision=APPROVE, master_goal_status=COMPLETE and action=STOP.",
+    "research_freeze": "2026-12-13",
+    "deadline_policy": "Prioritize authentic nodal transfer, irreversibility and corrected coupled continuation. Use efficient checkpoint experiments. Do not introduce unrelated benchmark optimization, weaken numerical acceptance or conceal remaining limitations to meet the deadline."
+  },
+  "review_limitations": [
+    "All thirteen unique supplied artifact hashes matched independently calculated values.",
+    "All three original PNG figures were visually inspected.",
+    "Selected committed numerical extracts and the actual known-value input deck were directly inspected.",
+    "The complete local ODB files, all raw solver files, and the full paired deck reconstructions were not independently inspected.",
+    "The attempted fetch of a claimed published H1-B STA file returned NOT_FOUND.",
+    "The reported 42-test suite and local Abaqus simulations were not independently rerun.",
+    "Historical C49 donor energy remains a proxy-based comparison rather than an exact authenticated donor-energy measurement.",
+    "The historical HPC Cycle 21 and Cycle 22 evidence remains unavailable where previously classified remote-only or missing.",
+    "No repository changes, local solver executions or HPC submissions were performed by this independent reviewer."
+  ],
+  "final_verdict": "APPROVE_BOUNDED_PHASE4B_AND_PHASE5_CONTINUATION. AUTHENTIC NODAL U3 EXTRACTION IS A MAJOR ADVANCE. PRIORITIZE REAL NODAL STATE TRANSFER AND MATHEMATICALLY CONSISTENT DAMAGE IRREVERSIBILITY NOW. CORRECT THE REMAINING PACKAGE 299 EXTRACTION AND CONNECTIVITY DEFECTS. KEEP ALL FROZEN SOURCES AND SCIENTIFIC THRESHOLDS PROTECTED. MASTER GOAL REMAINS OPEN."
+}

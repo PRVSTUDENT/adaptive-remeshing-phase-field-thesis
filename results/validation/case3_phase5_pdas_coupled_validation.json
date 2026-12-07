@@ -1,0 +1,99 @@
+{
+  "experiment": "Stage G2 Small Coupled Mixed Quad/Tri Abaqus PDAS Probe & Conditional G3 Gate Evaluation",
+  "execution_counts": {
+    "datachecks": 1,
+    "solves_1cpu": 1,
+    "stage_g3_executed": false,
+    "hpc_pbs": 0,
+    "ssh": 0
+  },
+  "stage_g2_probe": {
+    "job_name": "PK_C3_PHASE5_G2_PDAS_PROBE",
+    "deck_sha256": "EB99863FC3D3ED0D42E418A60241F6C6D11714978900A5169DA4C2FC2056CB56",
+    "step1_hold_status": "PASS_EXACT_KKT_IN_ABAQUS",
+    "step1_active_lower_nodes": [
+      1,
+      2,
+      4
+    ],
+    "step1_active_upper_nodes": [
+      9
+    ],
+    "step1_u3_abaqus": [
+      0.85,
+      0.72,
+      0.400584,
+      0.85,
+      0.88120498,
+      0.88376696,
+      0.89219243,
+      0.97688684,
+      1.0
+    ],
+    "step1_rf3_abaqus": [
+      0.002004137,
+      0.0036984136,
+      0.0,
+      0.0014871112,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0031625349
+    ],
+    "step1_max_abs_rf3_vs_Kd_fd": 2.591277192820485e-10,
+    "step1_primal_min_slack_lower": 0.0,
+    "step1_primal_min_slack_upper": 0.0,
+    "step1_dual_min_rf3_lower": 0.0014871112,
+    "step1_dual_min_neg_rf3_upper": 0.0031625349,
+    "step1_free_max_abs_rf3": 0.0,
+    "step2_op_new_release_verified": true,
+    "step2_open_loop_advance_status": "FAIL_OPEN_LOOP_ACTIVE_SET_DRIFT",
+    "step2_u3_abaqus": [
+      0.93506052,
+      0.51028502,
+      0.46186819,
+      0.97292123,
+      0.99460856,
+      0.94649908,
+      1.0049336,
+      0.97688684,
+      1.0
+    ],
+    "step2_rf3_abaqus": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0011787685,
+      -0.0018947159
+    ],
+    "step2_max_abs_rf3_vs_Kd_fd": 2.0265894579152288e-07,
+    "step2_min_u3_minus_step1": -0.20971498,
+    "step2_max_u3": 1.0049336,
+    "step2_true_coupled_H_active_lower": [
+      2
+    ],
+    "step2_limitation_finding": "Step 1 PDAS-Hold satisfies all primal, dual, complementarity, and free-set KKT conditions inside Abaqus to 2.59e-10. Step 2 proves *BOUNDARY, OP=NEW genuinely releases nodes 1 and 4 while preserving mechanics, but open-loop Step-2 active-set prediction assuming uniform strain fails (node 2 drops to 0.510 < 0.72, node 7 overshoots to 1.0049 > 1.0) because softening-induced strain localization shifts H(u) dynamically. Advancing coupled increments with frozen UEL therefore requires either iterative per-increment active-set rollback restarts (incompatible with continuous multi-inc RIKS) or a minimal reviewed active-set inequality constraint inside the Phase UEL."
+  },
+  "stage_g3_conditional_gate": {
+    "executed": false,
+    "status": "HALTED_PER_CONDITIONAL_GATE_STAGE_G2_STEP2_ADVANCE_FAILED",
+    "c50_raw_donor_infeasibility_audit": {
+      "rejected": true,
+      "violating_nodes": 315,
+      "max_excess": 0.018047982853313105
+    },
+    "c50_b_authentic_post_hole_tip_x_y_ref52": [
+      58.4188919,
+      51.7840462
+    ]
+  },
+  "figure": {
+    "path": "results/figures/case3_defect_resolution/fig_case3_phase5_pdas_kkt_and_irreversibility.png",
+    "sha256": "8D5B5FDF5E58A7E46127C0749FECA4C7964E37F42F3D5EDE51A27A13725A3FDF"
+  }
+}
