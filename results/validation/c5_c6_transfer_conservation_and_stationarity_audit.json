@@ -1,0 +1,918 @@
+{
+  "schema": 1,
+  "audit_id": "METHOD-C-C5-C6-TRANSFER-CONSERVATION-STATIONARITY-20261207",
+  "generated_at_utc": "2026-12-07T06:09:13Z",
+  "scope": {
+    "method_c_priority": "19 November 2026 C5->C6 Package 171 blocker investigation",
+    "new_pbs_submissions": 0,
+    "executable_packages_prepared": 0,
+    "shared_engines_or_frozen_uels_modified": false,
+    "distinct_c5_donors_preserved": true,
+    "clean_checkout_compatible": true,
+    "hpc_authorization_claimed": false
+  },
+  "calibration_and_declared_units": {
+    "domain_mm": [
+      0.0,
+      0.1,
+      0.0,
+      0.1
+    ],
+    "crack_seam_y_mm": 0.05,
+    "crack_tip_a0_mm": 0.04,
+    "out_of_plane_thickness_mm": 1.0,
+    "uel_properties": {
+      "l0_mm": 0.0075,
+      "gc_kN_per_mm": 0.0027,
+      "e_kN_per_mm2": 210.0,
+      "nu": 0.3,
+      "k_reg": 1e-07
+    },
+    "unit_semantics": {
+      "coordinates_and_displacement": "mm",
+      "force": "kN",
+      "energy_e_elas_e_frac_e_tot": "kN*mm (= J under B = 1.0 mm thickness)",
+      "driving_energy_and_history_H": "kN/mm^2 (= GPa = 10^3 MPa; legacy JSON/driver keys suffixed '_MPa' store numerical kN/mm^2 values from E=210.0 kN/mm^2)",
+      "domain_integral_int_H_and_int_psi": "kN (area integral of kN/mm^2 over mm^2; equals kN*mm under B = 1.0 mm)",
+      "phase_kkt_residual_r": "kN (or kN*mm under B = 1.0 mm; d is dimensionless)"
+    }
+  },
+  "source_sha256": {
+    "frozen_uel_171_r12": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "frozen_uel_167_r3": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "driver_167": "D5AA8D73D07234E8F57F1BFB3E37AC363ED1A6C1824BEC9A87D7B6E50B160D0F",
+    "driver_163_r2": "C1B6E36D2ADC7C66AAF9F109832227F2D84402BFD07DBAA3C619BC03A79033CD",
+    "c5_mesh_inp": "2357A16B0FE73461B1B2F2F3D6273F62967ED7B4849896B35C79B1FA8926AF84",
+    "c6_mesh_inp": "D86C2798164EFD9A9896B37C2E5D32081863A7E7ED89F323B13E164015F04780",
+    "cp01_json": "DCFD31186061FA81111DA18071CF8ADFB9BAF2C5CB343CB60F08416741C1B64A",
+    "cp02_acceptance_json": "C5F68CF5FF2C2F9F384235DE23ACD1DFDB550E632D13A33CEABBEC7A766D72A7",
+    "p167_u_csv": "D7761BE149D26A65C2EBBE87C70C002635CE4F05A6E5E04686C04B45A0824BB4",
+    "p167_d_csv": "3B640A8B70DFB4D8C49D36ACDC3853AC3683A6155377ECE02C78DD7D1C0468CE",
+    "p167_inc": "0C9D7DF05CA1FCF2FD1A0EC850210A999FD91F0034981036285249CF75B23197",
+    "cp03_json": "EAA122B911FDFC353D230C4BFFCCD60F75D7FAF4A9FBBEC9E5CF6A8B51C0A476",
+    "cp03_summary_json": "A2EAF0B4BF28969474E619F3B9768E4A144D6C2FD2F2DEDCD7ED742B4539C921",
+    "cp03_telemetry_json": "F970B6B029AA57C72E4AEC5EF8B6853F048BB936D1593EF9EE92EF2F8F1B5664",
+    "p171_r11_inc": "897C12ECE3FE0665FA369B0154039B119AE875D901F51C1B38DD866B3133C196",
+    "p171_r12_inc": "22B331F3F55521F06D9F5E25AD653FFA13FDE10287D331375E6CF8A390BDA101",
+    "p171_r12_u_csv": "A90A6A315B09049611857702A13496057CFDF7520EB3158EE6C8AEDE44A193AB",
+    "p171_r12_d_csv": "AFE56919B5B5494D72E14307A6C078460E538466C80318225AABA7433258BB6C",
+    "p172_summary": "A96290A31A47ADB06888CE1C225077F4739967B563F4B9F6EE1CB4F771FF030B",
+    "p172_o1_phase": "1289CE9E784EFFB471B8715A36338EE1251E3E694E1396D6736F153B546C2F2B",
+    "p173_summary": "E6773F1CCCA0E9A50A44AE2E360F24BDA0527E950A5B9377545AC1C5F5587586",
+    "p173_o1_mech": "E0EF986FE3E28687275C4F13643BF2F1FF9F56F6AA1B846349A9DA13E8254D88",
+    "p173_o1_phase": "ABB9867956030A59843A89354EEA4A11AF5C48FEEF4F48A8F4BDCFB840C8B32C",
+    "p173_o140_mech": "AF9F9B6AB093B24CEE7CB488046E72F2E084B176B57D4C73C116641478EB2CED",
+    "p174_summary": "5A935B7B441CBA11745D5CB0E24AD9E389A9EAFB920968EB3F9D6E82B9F121A1",
+    "p174_endpoint": "AAC7624178855CB5E5F4032667F1E3C71417586DF2F2E6D72CA394E6E9C5309E",
+    "f1631_summary": "6C127D5262289F5E0F3958894ECA6011759466AFDA76F7EADB0536B7A538EDAC",
+    "f1636_reconciliation": "2B246D518AC1B696C48AC59B2C51979A736201E041D4973ABD1BB938D07AAF00",
+    "p166_u_csv": "D935DA0A5321B3042B16CA7B00FABAFCD5FA98D3466ECD0E6D6FE0F502C24827",
+    "p166_d_csv": "2BA4B36CB59537C142E6C3294012631C042B579DACB352C06453C3C7DB3DE055",
+    "p166_inc": "959CF645F87C824A287594DDE85741929368376B572840AF42A5844BE9FE3632",
+    "p166_inp": "ED80F49AD84B977AA45A6E320B1862CA38A18F5CC9D0A83A036D3EABDA4ACD70",
+    "driver_166_r2": "A8EC8AD11188AC2D054AB366EB05B489D80EF9F9C8129B73EB21B6582B794513",
+    "cp02_json": "8201D8200A12C8A493ABA8550DA7D66DB9301C2389A9EA1409BCB5B9E57B4FEA",
+    "c5_158_inp": "14F3623087FB3AB24A696C8894CB2674542D214DF561ABA0CD59BBFCFD57AB4D",
+    "p158_u_csv": "40541DA379E30CE1B90FBF709DD8FF14EC456855729D387169E6F7ADE84A6A79",
+    "p158_d_csv": "6061E845AB06761BC07D8113BA42D6CF64669889E392D0DD5C9218F0E364CDFA",
+    "p158_inc": "8CA5342F2FC70A53AD851F4DE364F2EFB3E0942CD539D9567F58E31E7886A4D9"
+  },
+  "driver_history_wiring_audit": {
+    "driver_167_stale_cp02_inc_copy_defect_present": true,
+    "driver_166_r2_writes_dynamic_history_inline": true,
+    "driver_163_r2_writes_dynamic_history_inline": true,
+    "mechanism": "scripts/state_transfer/driver_package167_c5_continuation.py:257 copies static self.package/initial_conditions_solution.inc (CP02 history at uy=0.00186531 mm) into every phase subproblem directory while evaluating Python solver.kkt() on CP03 history (uy=0.00187031 mm). Thus Abaqus solved s1_o2_phase with stale CP02 history and clamped d at CP02 damage, producing a false delta_d=0.0 convergence at Outer 2."
+  },
+  "c5_donor_stationarity_audit": {
+    "cp01_1419485": {
+      "target_uy_mm": 0.0018603125442191958,
+      "outer_iteration": 69,
+      "reaction_force_kN": null,
+      "reported_total_energy_kNmm": null,
+      "integrals": {
+        "area_mm2": 0.010000000000001683,
+        "e_elas_kNmm": 0.0001681410634308075,
+        "e_frac_kNmm": 5.6430444190612853e-05,
+        "e_tot_kNmm": 0.00022457150762142034,
+        "int_h_kN": 0.0003208302623570235,
+        "int_psi_kN": 0.0003098241939460828,
+        "h_max_MPa": 12.460510883259353,
+        "h_min_MPa": 7.69768664333234e-09,
+        "psi_max_MPa": 12.46051088325909
+      },
+      "psi_minus_h0_exceedance": {
+        "total_gps": 51984,
+        "exceed_count": 5516,
+        "exceed_pct": 10.610957217605417,
+        "max_excess_MPa": 2.184918912462308e-13,
+        "top_exceedances": [
+          {
+            "element_id": 6551,
+            "gp_idx": 2,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 10.353771312782419,
+            "h0_MPa": 10.3537713127822,
+            "excess_MPa": 2.184918912462308e-13
+          },
+          {
+            "element_id": 6551,
+            "gp_idx": 3,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 7.381445992466896,
+            "h0_MPa": 7.381445992466695,
+            "excess_MPa": 2.007283228522283e-13
+          },
+          {
+            "element_id": 6437,
+            "gp_idx": 4,
+            "centroid_xy_mm": [
+              0.04025,
+              0.04975
+            ],
+            "psi_plus_MPa": 5.089624235466491,
+            "h0_MPa": 5.08962423546639,
+            "excess_MPa": 1.0125233984581428e-13
+          },
+          {
+            "element_id": 6665,
+            "gp_idx": 2,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05075
+            ],
+            "psi_plus_MPa": 3.905940783911684,
+            "h0_MPa": 3.905940783911615,
+            "excess_MPa": 6.927791673660977e-14
+          },
+          {
+            "element_id": 6552,
+            "gp_idx": 1,
+            "centroid_xy_mm": [
+              0.04075,
+              0.05025
+            ],
+            "psi_plus_MPa": 11.762608847602928,
+            "h0_MPa": 11.76260884760287,
+            "excess_MPa": 5.861977570020827e-14
+          }
+        ]
+      },
+      "phase_kkt_and_free_solve": {
+        "nodes_total": 13278,
+        "pdas_active_count": 13278,
+        "pdas_free_count": 0,
+        "kkt_free_error_kNmm": 0.0,
+        "kkt_dual_error_kNmm": 9.928839037621717e-10,
+        "kkt_complementarity_kNmm": 0.0,
+        "exact_free_solve_max_abs_dd": 0.0,
+        "exact_free_solve_max_pos_dd": 0.0,
+        "exact_free_solve_min_dd": 0.0,
+        "max_dd_node_id": null,
+        "max_dd_node_xy_mm": null
+      }
+    },
+    "cp02_1419499": {
+      "target_uy_mm": 0.0018653125442191958,
+      "outer_iteration": 235,
+      "reaction_force_kN": 0.17944329015383154,
+      "reported_total_energy_kNmm": 0.000225500612,
+      "integrals": {
+        "area_mm2": 0.010000000000001683,
+        "e_elas_kNmm": 0.00016735882313260867,
+        "e_frac_kNmm": 5.814179030755405e-05,
+        "e_tot_kNmm": 0.0002255006134401627,
+        "int_h_kN": 0.00032840450084977704,
+        "int_psi_kN": 0.00031620579388729126,
+        "h_max_MPa": 13.972281077751388,
+        "h_min_MPa": 7.69768664333234e-09,
+        "psi_max_MPa": 13.972281077751108
+      },
+      "psi_minus_h0_exceedance": {
+        "total_gps": 51984,
+        "exceed_count": 5881,
+        "exceed_pct": 11.313096337334564,
+        "max_excess_MPa": 2.6290081223123707e-13,
+        "top_exceedances": [
+          {
+            "element_id": 6551,
+            "gp_idx": 2,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 11.59304203113834,
+            "h0_MPa": 11.593042031138078,
+            "excess_MPa": 2.6290081223123707e-13
+          },
+          {
+            "element_id": 6551,
+            "gp_idx": 3,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 8.341181172650764,
+            "h0_MPa": 8.341181172650533,
+            "excess_MPa": 2.3092638912203256e-13
+          },
+          {
+            "element_id": 6437,
+            "gp_idx": 4,
+            "centroid_xy_mm": [
+              0.04025,
+              0.04975
+            ],
+            "psi_plus_MPa": 5.736515276927778,
+            "h0_MPa": 5.736515276927668,
+            "excess_MPa": 1.1013412404281553e-13
+          },
+          {
+            "element_id": 6552,
+            "gp_idx": 1,
+            "centroid_xy_mm": [
+              0.04075,
+              0.05025
+            ],
+            "psi_plus_MPa": 13.295016592380705,
+            "h0_MPa": 13.295016592380614,
+            "excess_MPa": 9.059419880941277e-14
+          },
+          {
+            "element_id": 6552,
+            "gp_idx": 4,
+            "centroid_xy_mm": [
+              0.04075,
+              0.05025
+            ],
+            "psi_plus_MPa": 10.11105950381163,
+            "h0_MPa": 10.111059503811553,
+            "excess_MPa": 7.638334409421077e-14
+          }
+        ]
+      },
+      "phase_kkt_and_free_solve": {
+        "nodes_total": 13278,
+        "pdas_active_count": 13278,
+        "pdas_free_count": 0,
+        "kkt_free_error_kNmm": 0.0,
+        "kkt_dual_error_kNmm": 9.97937412653438e-10,
+        "kkt_complementarity_kNmm": 0.0,
+        "exact_free_solve_max_abs_dd": 0.0,
+        "exact_free_solve_max_pos_dd": 0.0,
+        "exact_free_solve_min_dd": 0.0,
+        "max_dd_node_id": null,
+        "max_dd_node_xy_mm": null
+      }
+    },
+    "cp03_1419566": {
+      "target_uy_mm": 0.0018703125442191958,
+      "outer_iteration": 2,
+      "reaction_force_kN": 0.17992419004440308,
+      "reported_total_energy_kNmm": 0.00022639903,
+      "integrals": {
+        "area_mm2": 0.010000000000001683,
+        "e_elas_kNmm": 0.0001682572329515751,
+        "e_frac_kNmm": 5.814179016344166e-05,
+        "e_tot_kNmm": 0.00022639902311501675,
+        "int_h_kN": 0.0003294196043854252,
+        "int_psi_kN": 0.0003179035287564976,
+        "h_max_MPa": 14.047374982502223,
+        "h_min_MPa": 7.69768664333234e-09,
+        "psi_max_MPa": 14.047374982501918
+      },
+      "psi_minus_h0_exceedance": {
+        "total_gps": 51984,
+        "exceed_count": 6514,
+        "exceed_pct": 12.530778701138813,
+        "max_excess_MPa": 2.4513724383723456e-13,
+        "top_exceedances": [
+          {
+            "element_id": 6551,
+            "gp_idx": 2,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 11.655352985438533,
+            "h0_MPa": 11.655352985438288,
+            "excess_MPa": 2.4513724383723456e-13
+          },
+          {
+            "element_id": 6551,
+            "gp_idx": 3,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 8.386017359722482,
+            "h0_MPa": 8.38601735972226,
+            "excess_MPa": 2.220446049250313e-13
+          },
+          {
+            "element_id": 6437,
+            "gp_idx": 4,
+            "centroid_xy_mm": [
+              0.04025,
+              0.04975
+            ],
+            "psi_plus_MPa": 5.767348960670128,
+            "h0_MPa": 5.767348960670004,
+            "excess_MPa": 1.234568003383174e-13
+          },
+          {
+            "element_id": 6552,
+            "gp_idx": 1,
+            "centroid_xy_mm": [
+              0.04075,
+              0.05025
+            ],
+            "psi_plus_MPa": 13.366481864217574,
+            "h0_MPa": 13.366481864217494,
+            "excess_MPa": 7.993605777301127e-14
+          },
+          {
+            "element_id": 6665,
+            "gp_idx": 3,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05075
+            ],
+            "psi_plus_MPa": 3.3567153727811196,
+            "h0_MPa": 3.3567153727810553,
+            "excess_MPa": 6.439293542825908e-14
+          }
+        ]
+      },
+      "phase_kkt_and_free_solve": {
+        "nodes_total": 13278,
+        "pdas_active_count": 13083,
+        "pdas_free_count": 195,
+        "kkt_free_error_kNmm": 0.0,
+        "kkt_dual_error_kNmm": 9.554049372897308e-09,
+        "kkt_complementarity_kNmm": 0.0,
+        "exact_free_solve_max_abs_dd": 0.0005270584230375741,
+        "exact_free_solve_max_pos_dd": 0.0005270584230375741,
+        "exact_free_solve_min_dd": 1.565044338558419e-05,
+        "max_dd_node_id": 6610,
+        "max_dd_node_xy_mm": [
+          0.041,
+          0.05
+        ]
+      }
+    }
+  },
+  "cp03_stale_cp02_h_reproduction": {
+    "nodes_total": 13278,
+    "pdas_active_count": 13278,
+    "pdas_free_count": 0,
+    "kkt_free_error_kNmm": 2.6162651858591558e-12,
+    "kkt_dual_error_kNmm": 9.979472536919128e-10,
+    "kkt_complementarity_kNmm": 4.6676356244821855e-18,
+    "exact_free_solve_max_abs_dd": 0.0,
+    "exact_free_solve_max_pos_dd": 0.0,
+    "exact_free_solve_min_dd": 0.0,
+    "max_dd_node_id": null,
+    "max_dd_node_xy_mm": null
+  },
+  "same_mesh_controls_comparison": {
+    "p172_1420352_old_averaged_control": {
+      "outer1_raw_delta_d": 0.014439582824707031,
+      "outer1_phase_fracture_kNmm": 5.8491743e-05,
+      "outer140_delta_d": 0.0069537038734783785,
+      "outer140_delta_h_MPa": 52.96670114801168,
+      "status": "NONCONVERGED"
+    },
+    "p173_1420353_corrected_isoparametric_control": {
+      "outer1_mech_rf2_kN": 0.17992419004440308,
+      "outer1_mech_e_tot_kNmm": 0.00022639903,
+      "outer1_raw_delta_d": 0.0005270838737487793,
+      "outer1_max_dd_node_id": 6610,
+      "outer1_max_dd_signed": 0.0005270838737487793,
+      "outer1_phase_fracture_kNmm": 5.8158412e-05,
+      "outer140_mech_rf2_kN": 0.13994204998016357,
+      "outer140_delta_d": 0.01162810928520075,
+      "outer140_delta_h_MPa": 108.02058577061871,
+      "status": "NONCONVERGED",
+      "exact_free_solve_parity_abs_diff": 2.545071120518827e-08
+    }
+  },
+  "c5_cp03_to_c6_package171_r12_audit": {
+    "initial_transferred_integrals_r12": {
+      "area_mm2": 0.010000000000001162,
+      "e_elas_kNmm": 0.00017015327517562475,
+      "e_frac_kNmm": 5.814285683543799e-05,
+      "e_tot_kNmm": 0.00022829613201106274,
+      "int_h_kN": 0.00032940982009090183,
+      "int_psi_kN": 0.00033275137410021245,
+      "h_max_MPa": 14.047374982502223,
+      "h_min_MPa": 7.69768664333234e-09,
+      "psi_max_MPa": 231.91979233162357
+    },
+    "initial_transferred_integrals_r11_averaged": {
+      "area_mm2": 0.010000000000001162,
+      "e_elas_kNmm": 0.00017015327517562475,
+      "e_frac_kNmm": 5.814285683543799e-05,
+      "e_tot_kNmm": 0.00022829613201106274,
+      "int_h_kN": 0.00032941967481331423,
+      "int_psi_kN": 0.00033275137410021245,
+      "h_max_MPa": 8.805541886661029,
+      "h_min_MPa": 2.948380472282011e-08,
+      "psi_max_MPa": 231.91979233162357
+    },
+    "conservation_vs_cp03_pct": {
+      "e_elas_pct": 1.1268711548319224,
+      "e_frac_pct": 0.0018346046678826887,
+      "e_tot_pct": 0.8379492410981854,
+      "int_h_r12_pct": -0.0029701615790602215,
+      "int_h_r11_pct": 2.1379386082296304e-05,
+      "int_psi_u0_pct": 4.670550654720087
+    },
+    "psi_u0_minus_h0_exceedance": {
+      "total_gps": 61008,
+      "exceed_count": 7727,
+      "exceed_pct": 12.665552058746394,
+      "max_excess_MPa": 224.15898155047154,
+      "top_exceedances": [
+        {
+          "element_id": 7623,
+          "gp_idx": 2,
+          "centroid_xy_mm": [
+            0.040125,
+            0.050125
+          ],
+          "psi_plus_MPa": 231.91979233162357,
+          "h0_MPa": 7.76081078115203,
+          "excess_MPa": 224.15898155047154
+        },
+        {
+          "element_id": 7624,
+          "gp_idx": 1,
+          "centroid_xy_mm": [
+            0.040375,
+            0.050125
+          ],
+          "psi_plus_MPa": 212.65924449904807,
+          "h0_MPa": 10.168533710019538,
+          "excess_MPa": 202.49071078902853
+        },
+        {
+          "element_id": 7624,
+          "gp_idx": 4,
+          "centroid_xy_mm": [
+            0.040375,
+            0.050125
+          ],
+          "psi_plus_MPa": 190.75148193150454,
+          "h0_MPa": 8.489494661716753,
+          "excess_MPa": 182.2619872697878
+        },
+        {
+          "element_id": 7623,
+          "gp_idx": 3,
+          "centroid_xy_mm": [
+            0.040125,
+            0.050125
+          ],
+          "psi_plus_MPa": 176.88550750861697,
+          "h0_MPa": 6.030536243392591,
+          "excess_MPa": 170.85497126522438
+        },
+        {
+          "element_id": 7623,
+          "gp_idx": 1,
+          "centroid_xy_mm": [
+            0.040125,
+            0.050125
+          ],
+          "psi_plus_MPa": 83.21011951491985,
+          "h0_MPa": 4.471800095044833,
+          "excess_MPa": 78.73831941987503
+        }
+      ]
+    },
+    "phase_kkt_and_free_solve_at_d0_h0": {
+      "nodes_total": 15559,
+      "pdas_active_count": 14114,
+      "pdas_free_count": 1445,
+      "kkt_free_error_kNmm": 0.0,
+      "kkt_dual_error_kNmm": 3.4249244116460953e-07,
+      "kkt_complementarity_kNmm": 0.0,
+      "exact_free_solve_max_abs_dd": 0.007566786609512266,
+      "exact_free_solve_max_pos_dd": 0.007566786609512266,
+      "exact_free_solve_min_dd": 3.1531759472763765e-06,
+      "max_dd_node_id": 7562,
+      "max_dd_node_xy_mm": [
+        0.04075,
+        0.04975
+      ]
+    },
+    "slit_tip_closing_shift": {
+      "donor_last_seam_pair": {
+        "lower_nid": 6608,
+        "upper_nid": 13278,
+        "x_mm": 0.04,
+        "u_lower_mm": [
+          -0.0004476520116440952,
+          0.0006540229078382254
+        ],
+        "u_upper_mm": [
+          -0.0004201122501399368,
+          0.0012798269744962454
+        ],
+        "tip_opening_jump_uy_mm": 0.00062580406665802,
+        "first_tied_node": {
+          "node_id": 6609,
+          "x_mm": 0.0405,
+          "u_mm": [
+            -0.0004446683742571622,
+            0.000970310065895319
+          ]
+        }
+      },
+      "receiver_last_seam_pair": {
+        "lower_nid": 7684,
+        "upper_nid": 15559,
+        "x_mm": 0.04,
+        "u_lower_mm": [
+          -0.0004476520116440952,
+          0.0006540229078382254
+        ],
+        "u_upper_mm": [
+          -0.0004201122501399368,
+          0.0012798269744962454
+        ],
+        "tip_opening_jump_uy_mm": 0.00062580406665802,
+        "first_tied_node": {
+          "node_id": 7685,
+          "x_mm": 0.04025,
+          "u_mm": [
+            -0.0004461601929506287,
+            0.0008121664868667722
+          ]
+        },
+        "shared_elements_connecting_upper_tip_to_tied_node": [
+          {
+            "element_id": 7623,
+            "connectivity": [
+              15559,
+              7685,
+              7810,
+              7809
+            ]
+          }
+        ],
+        "upper_tip_to_tied_uy_drop_mm": 0.0004676604876294732,
+        "span_dx_mm": 0.0002500000000000002
+      }
+    },
+    "p174_1420429_cluster_trajectory_anchors": {
+      "outer1_rf2_kN": 0.18057826161384583,
+      "outer1_max_psi_plus_MPa": 28.546415174370566,
+      "outer1_gps_exceeding_h0": 3123,
+      "outer16_min_delta_h_MPa": 0.4272472,
+      "outer140_status": "NONCONVERGED",
+      "outer140_rf2_kN": 0.0968354344367981,
+      "outer140_delta_d": 0.007623740766273923,
+      "outer140_delta_h_MPa": 311.39484253715636,
+      "note_outer1_missing_local_odb": "Outer 1 and Outer 16 values come from committed F1631 forensic summary (6C127D52...); raw intermediate ODBs remain on HPC."
+    }
+  },
+  "offline_cp02_to_c6_comparison": {
+    "donor_job_id": "1419499.mmaster02",
+    "target_uy_mm": 0.0018653125442191958,
+    "node_mapping_stats": {
+      "total_target_nodes": 15559,
+      "mapped_nodes": 15559,
+      "rejected_nodes": 0,
+      "coverage_pct": 100.0,
+      "max_coord_recon_error": 3.1031676915590914e-17,
+      "rms_coord_recon_error": 5.453112278747329e-18,
+      "flank_violations": 0
+    },
+    "transferred_integrals": {
+      "area_mm2": 0.010000000000001162,
+      "e_elas_kNmm": 0.000169269157898144,
+      "e_frac_kNmm": 5.814138447642436e-05,
+      "e_tot_kNmm": 0.00022741054237456835,
+      "int_h_kN": 0.00032839360087164,
+      "int_psi_kN": 0.0003313171320353668,
+      "h_max_MPa": 13.972281077751388,
+      "h_min_MPa": 7.69768664333234e-09,
+      "psi_max_MPa": 259.9316524273787
+    },
+    "conservation_vs_cp02_pct": {
+      "e_elas_pct": 1.1414604439597695,
+      "e_frac_pct": -0.0006980024652514503,
+      "e_tot_pct": 0.8469728331415107,
+      "int_h_pct": -0.0033190708741308223,
+      "int_psi_u0_pct": 4.778956755441953
+    },
+    "psi_u0_minus_h0_exceedance": {
+      "total_gps": 61008,
+      "exceed_count": 6696,
+      "exceed_pct": 10.975609756097562,
+      "max_excess_MPa": 250.80304065805197,
+      "top_exceedances": [
+        {
+          "element_id": 7499,
+          "gp_idx": 3,
+          "centroid_xy_mm": [
+            0.040125,
+            0.049875
+          ],
+          "psi_plus_MPa": 259.9316524273787,
+          "h0_MPa": 9.128611769326731,
+          "excess_MPa": 250.80304065805197
+        },
+        {
+          "element_id": 7500,
+          "gp_idx": 4,
+          "centroid_xy_mm": [
+            0.040375,
+            0.049875
+          ],
+          "psi_plus_MPa": 198.5445868019288,
+          "h0_MPa": 12.188710060772973,
+          "excess_MPa": 186.35587674115584
+        },
+        {
+          "element_id": 7500,
+          "gp_idx": 1,
+          "centroid_xy_mm": [
+            0.040375,
+            0.049875
+          ],
+          "psi_plus_MPa": 190.38457773938154,
+          "h0_MPa": 9.929134294932505,
+          "excess_MPa": 180.45544344444903
+        },
+        {
+          "element_id": 7499,
+          "gp_idx": 2,
+          "centroid_xy_mm": [
+            0.040125,
+            0.049875
+          ],
+          "psi_plus_MPa": 187.1467616087263,
+          "h0_MPa": 6.993614211048261,
+          "excess_MPa": 180.15314739767805
+        },
+        {
+          "element_id": 7499,
+          "gp_idx": 4,
+          "centroid_xy_mm": [
+            0.040125,
+            0.049875
+          ],
+          "psi_plus_MPa": 91.3741766956646,
+          "h0_MPa": 4.948439765133928,
+          "excess_MPa": 86.42573693053068
+        }
+      ]
+    },
+    "phase_kkt_and_free_solve_at_d0_h0": {
+      "nodes_total": 15559,
+      "pdas_active_count": 14259,
+      "pdas_free_count": 1300,
+      "kkt_free_error_kNmm": 0.0,
+      "kkt_dual_error_kNmm": 3.4085134500278716e-07,
+      "kkt_complementarity_kNmm": 0.0,
+      "exact_free_solve_max_abs_dd": 0.0072503674089706704,
+      "exact_free_solve_max_pos_dd": 0.0072503674089706704,
+      "exact_free_solve_min_dd": 3.1532988971766374e-06,
+      "max_dd_node_id": 7812,
+      "max_dd_node_xy_mm": [
+        0.04075,
+        0.05025
+      ]
+    },
+    "spatial_index_tiebreak_sensitivity": "Receiver node 7685 at (0.04025, 0.050) lies on y=0.050 between C5 LOWER elem 6437 and UPPER elem 6551. SpatialIndex2D(nx=120,ny=120) maps 7685 from UPPER elem 6551 (1,300 free nodes; max psi(u0)=259.93 in LOWER elem 7499), whereas default SpatialIndex2D(nx=50,ny=50) (matching P171-R12 CSV and task-266 probe) maps 7685 from LOWER elem 6437 (1,301 free nodes; E_el=+1.1269%, E_frac=+0.0018%, E_tot=+0.8368%, 6,689 exceeding GPs, max psi(u0)=230.68 in UPPER elem 7623).",
+    "uncertainty": "Purely offline initial-state and fixed-H0 KKT evaluation; Abaqus Outer 1 mechanical relaxation u1 and coupled trajectory on C6 from CP02 remain unexecuted (F1640 REGISTERED_NOT_EXECUTED)."
+  },
+  "psi_u0_exceedance_classification": {
+    "status": "INDICATIVE_ONLY_NOT_A_CAUSE",
+    "rationale": [
+      "Converged C4->C5 transfers P158-R5 (1419269: 10,017/50,176 = 19.96% GPs, max excess +21.44 kN/mm^2) and P166-R3 CP01 (1419485: 9,878/51,984 = 19.00% GPs, max excess +23.31 kN/mm^2) also exhibited large initial psi(u0)>H0 exceedances yet converged in 69 outer iterations.",
+      "In P171-R12 (1420429), Outer 1 mechanical solve u1 immediately relaxes peak psi_e^+ from 231.92 to 28.55 kN/mm^2 (3,123/61,008 GPs).",
+      "Same-mesh control P173 (1420353, C5->C5 from CP03) had max(psi(u0)-H0) = 2.45e-13 yet still failed to converge (Outer 140 NONCONVERGED) because CP03 itself is non-stationary (195 free nodes)."
+    ]
+  },
+  "predeclared_limits_comparison": {
+    "thresholds": {
+      "force_continuity_pct_p163_p171_r12": 2.0,
+      "force_continuity_pct_p146_p158": 5.0,
+      "total_energy_continuity_pct": 2.0,
+      "delta_d_max": 1e-05,
+      "delta_u_max_mm": 1e-09,
+      "delta_h_max_kN_per_mm2": 0.0001,
+      "kkt_error_max": 1e-06,
+      "healing_min_delta_d": -1e-06
+    },
+    "measured_vs_limits": {
+      "p171_r12_initial_t0_vs_cp03": {
+        "e_tot_drift_pct": 0.8379492410981854,
+        "e_tot_within_2pct": true,
+        "int_h_drift_pct": -0.0029701615790602215,
+        "d0_h0_free_nodes": 1445,
+        "d0_h0_exact_free_solve_max_abs_dd": 0.007566786609512266,
+        "d0_h0_dd_within_1e_5": false
+      },
+      "p174_1420429_outer1_vs_cp03": {
+        "rf2_drift_pct": 0.36352619916273193,
+        "e_tot_drift_pct": 0.2706372019350127,
+        "delta_d": 0.009427741169929504,
+        "delta_d_within_1e_5": false
+      },
+      "p174_1420429_outer140_vs_cp03": {
+        "rf2_drift_pct": -46.17986919218572,
+        "rf2_within_2pct": false,
+        "rf2_within_5pct": false,
+        "delta_d": 0.007623740766273923,
+        "delta_d_within_1e_5": false,
+        "status": "NONCONVERGED"
+      },
+      "p173_1420353_same_mesh_outer140_vs_cp03": {
+        "rf2_drift_pct": -22.22165905227774,
+        "delta_d": 0.01162810928520075,
+        "status": "NONCONVERGED"
+      },
+      "offline_cp02_to_c6_initial_t0_vs_cp02": {
+        "e_tot_drift_pct": 0.8469728331415107,
+        "e_tot_within_2pct": true,
+        "int_h_drift_pct": -0.0033190708741308223,
+        "d0_h0_free_nodes": 1300,
+        "d0_h0_exact_free_solve_max_abs_dd": 0.0072503674089706704,
+        "d0_h0_dd_within_1e_5": false
+      }
+    }
+  },
+  "distinct_c4_to_c5_comparators": {
+    "p158_r5_1419269_initial_12544el": {
+      "git_tracking_status": "UNTRACKED_LOCAL_ONLY",
+      "target_uy_mm": 0.0018503125442191958,
+      "receiver_elements": 12544,
+      "receiver_seam_pairs": 52,
+      "initial_integrals": {
+        "area_mm2": 0.010000000000001676,
+        "e_elas_kNmm": 0.0001720640399416659,
+        "e_frac_kNmm": 5.113238437375614e-05,
+        "e_tot_kNmm": 0.00022319642431542204,
+        "int_h_kN": 0.0002996917900429385,
+        "int_psi_kN": 0.0002994959427935606,
+        "h_max_MPa": 7.134233037310842,
+        "h_min_MPa": 0.0,
+        "psi_max_MPa": 25.715834063895826
+      },
+      "psi_u0_minus_h0_exceedance": {
+        "total_gps": 50176,
+        "exceed_count": 10017,
+        "exceed_pct": 19.963727678571427,
+        "max_excess_MPa": 21.439081339759277,
+        "top_exceedances": [
+          {
+            "element_id": 6324,
+            "gp_idx": 2,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 25.715834063895826,
+            "h0_MPa": 4.27675272413655,
+            "excess_MPa": 21.439081339759277
+          },
+          {
+            "element_id": 6325,
+            "gp_idx": 1,
+            "centroid_xy_mm": [
+              0.04075,
+              0.05025
+            ],
+            "psi_plus_MPa": 25.355763717311877,
+            "h0_MPa": 5.912245787751355,
+            "excess_MPa": 19.44351792956052
+          },
+          {
+            "element_id": 6325,
+            "gp_idx": 4,
+            "centroid_xy_mm": [
+              0.04075,
+              0.05025
+            ],
+            "psi_plus_MPa": 21.503157574679502,
+            "h0_MPa": 4.763617408665721,
+            "excess_MPa": 16.739540166013782
+          },
+          {
+            "element_id": 6324,
+            "gp_idx": 3,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 18.85883492423116,
+            "h0_MPa": 3.1339660440582913,
+            "excess_MPa": 15.72486888017287
+          },
+          {
+            "element_id": 6324,
+            "gp_idx": 1,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 10.073295160560654,
+            "h0_MPa": 2.0426276515254242,
+            "excess_MPa": 8.03066750903523
+          }
+        ]
+      },
+      "reported_terminal_status": "HPC_JOB_LEDGER:L484 P158_R5_CONVERGED_OUTER69_PHYSICAL_CONTINUITY_PASS (force -1.33%, energy +0.16%, 0 healing); raw terminal ODB/endpoint JSON not in Git."
+    },
+    "p166_r3_1419485_initial_12996el": {
+      "target_uy_mm": 0.0018603125442191958,
+      "receiver_elements": 12996,
+      "receiver_seam_pairs": 53,
+      "initial_integrals": {
+        "area_mm2": 0.010000000000001683,
+        "e_elas_kNmm": 0.00017215578497056523,
+        "e_frac_kNmm": 5.288830200069711e-05,
+        "e_tot_kNmm": 0.00022504408697126234,
+        "int_h_kN": 0.00030638851226603324,
+        "int_psi_kN": 0.0003057141788443359,
+        "h_max_MPa": 6.868951434128797,
+        "h_min_MPa": 0.0,
+        "psi_max_MPa": 28.0098394334211
+      },
+      "psi_u0_minus_h0_exceedance": {
+        "total_gps": 51984,
+        "exceed_count": 9878,
+        "exceed_pct": 19.002000615574023,
+        "max_excess_MPa": 23.305026796073538,
+        "top_exceedances": [
+          {
+            "element_id": 6551,
+            "gp_idx": 2,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 28.0098394334211,
+            "h0_MPa": 4.704812637347562,
+            "excess_MPa": 23.305026796073538
+          },
+          {
+            "element_id": 6552,
+            "gp_idx": 1,
+            "centroid_xy_mm": [
+              0.04075,
+              0.05025
+            ],
+            "psi_plus_MPa": 27.664868313977863,
+            "h0_MPa": 6.488354453119683,
+            "excess_MPa": 21.17651386085818
+          },
+          {
+            "element_id": 6552,
+            "gp_idx": 4,
+            "centroid_xy_mm": [
+              0.04075,
+              0.05025
+            ],
+            "psi_plus_MPa": 23.533504312888454,
+            "h0_MPa": 5.254384726773047,
+            "excess_MPa": 18.279119586115407
+          },
+          {
+            "element_id": 6551,
+            "gp_idx": 3,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 20.580178143535715,
+            "h0_MPa": 3.4598425241001016,
+            "excess_MPa": 17.120335619435615
+          },
+          {
+            "element_id": 6551,
+            "gp_idx": 1,
+            "centroid_xy_mm": [
+              0.04025,
+              0.05025
+            ],
+            "psi_plus_MPa": 11.029433033787603,
+            "h0_MPa": 2.2684492082909506,
+            "excess_MPa": 8.760983825496652
+          }
+        ]
+      },
+      "terminal_checkpoint": "converged_checkpoint_01.json verified stationary (0 free nodes) above."
+    }
+  }
+}
