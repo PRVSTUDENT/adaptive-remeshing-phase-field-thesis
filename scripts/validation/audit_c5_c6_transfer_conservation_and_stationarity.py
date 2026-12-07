@@ -1074,6 +1074,35 @@ def build_f1640_non_executable_definition(
     opt_b = opts["option_b_max_donor_eid_upper_6551"]
     opt_c = opts["option_c_symmetric_mean_containing_donors"]
 
+    pkg_dir_rel = "models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1"
+    pkg_manifest_path = REPO_ROOT / pkg_dir_rel / "PACKAGE_MANIFEST.json"
+    auth_manifest_path = REPO_ROOT / pkg_dir_rel / "M1_C6_CP02_HELD_LOAD_R1_AUTHORIZATION.json"
+    if pkg_manifest_path.is_file():
+        pkg_manifest_obj = json.loads(pkg_manifest_path.read_text(encoding="utf-8"))
+        subsequent_build_ref: Dict[str, Any] = {
+            "status_scope": "POST_DEFINITION_OFFLINE_PACKAGE_NOW_BUILT",
+            "executable_package_now_built": True,
+            "built_package_dir": pkg_dir_rel,
+            "package_manifest_path": f"{pkg_dir_rel}/PACKAGE_MANIFEST.json",
+            "package_manifest_sha256": sha256_file(pkg_manifest_path),
+            "authorization_manifest_path": f"{pkg_dir_rel}/M1_C6_CP02_HELD_LOAD_R1_AUTHORIZATION.json",
+            "authorization_manifest_sha256": sha256_file(auth_manifest_path) if auth_manifest_path.is_file() else None,
+            "executable_decks_now_created": sum(1 for k in pkg_manifest_obj.get("files", {}) if k.endswith(".inp")),
+            "pbs_scripts_now_created": sum(1 for k in pkg_manifest_obj.get("files", {}) if k.endswith(".pbs")),
+            "datacheck_scripts_now_created": sum(1 for k in pkg_manifest_obj.get("files", {}) if k == "run_datacheck.sh"),
+            "node_7685_option_selected": pkg_manifest_obj.get("node_7685_selection", {}).get("choice"),
+            "package_build_report": "docs/validation/METHOD_C_F1640_PACKAGE_BUILD_AND_DRY_RUN_REPORT.md",
+            "dry_run_validation_json": "results/validation/method_c_f1640_package_dry_run_validation.json",
+            "new_pbs_submissions": 0,
+            "solver_runs_executed": 0,
+            "causal_evidence_status": "PLANNED",
+        }
+    else:
+        subsequent_build_ref = {
+            "status_scope": "POST_DEFINITION_OFFLINE_PACKAGE_NOT_BUILT",
+            "executable_package_now_built": False,
+        }
+
     definition = {
         "schema": 1,
         "definition_id": "METHOD-C-F1640-FIXED-LOAD-TEST-DEFINITION-20261207",
@@ -1085,6 +1114,7 @@ def build_f1640_non_executable_definition(
             "ui_bridge_authority_note": "Matching UI-bridge scientific review confers ZERO signed dispatcher provenance and ZERO HPC execution approval.",
         },
         "scope_and_non_executable_status": {
+            "status_scope": "DEFINITION_TIME_PRE_BUILD_SNAPSHOT",
             "definition_mode": "NON_EXECUTABLE_SPECIFICATION_AND_REVIEW_PACKET",
             "causal_evidence_status": "PLANNED",
             "executable_package_created": False,
@@ -1097,7 +1127,13 @@ def build_f1640_non_executable_definition(
             "hpc_approval_claimed": False,
             "forward_load_advance_mm": 0.0,
             "exploratory_plus_5nm_option_rejected": True,
+            "definition_time_note": (
+                "Preserves the definition-time pre-build status (0 decks, 0 PBS scripts) evaluated under "
+                "HND-METHODC-F1640-DEF-20261207-001; see subsequent_package_build_cross_reference for the offline "
+                "294_f1640_c6_cp02_held_load_r1 package built afterwards."
+            ),
         },
+        "subsequent_package_build_cross_reference": subsequent_build_ref,
         "source_sha256": dep_hashes,
         "optional_untracked_local_sha256": {
             "converged_checkpoint_02_json": cp02_local_sha,

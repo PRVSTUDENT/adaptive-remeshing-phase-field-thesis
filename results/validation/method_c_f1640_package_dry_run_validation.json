@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "validation_id": "F1640-OFFLINE-PACKAGE-BUILD-AND-DRYRUN-20261207",
-  "generated_at_utc": "2026-12-07T07:16:45Z",
+  "generated_at_utc": "2026-12-07T07:41:07Z",
   "package_dir": "models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1",
   "execution_status": "OFFLINE_VALIDATED_ZERO_SOLVER_ZERO_PBS",
   "solver_runs_executed": 0,
@@ -10,54 +10,54 @@
   "shared_engines_modified": false,
   "donor_cutoff_and_held_load": {
     "checkpoint": "CP02 (1419499.mmaster02, P163-R3 Outer 235 converged)",
-    "cutoff_time_uy_mm": 0.0018653125442191958,
-    "target_uy_mm": 0.0018653125442191958,
-    "forward_load_advance_mm": 0.0,
-    "donor_reference_force_kN": 0.17944329015383154,
-    "donor_reference_total_energy_kNmm": 0.0002255006134401627,
-    "donor_reference_elastic_energy_kNmm": 0.00016735882313260867,
-    "donor_reference_fracture_energy_kNmm": 5.814179030755405e-05,
     "cp02_pdas_free_nodes": 0,
-    "retired_donor_excluded": "1419566.mmaster02 (CP03, 195 free nodes)"
+    "cutoff_time_uy_mm": 0.0018653125442191958,
+    "donor_reference_elastic_energy_kNmm": 0.00016735882313260867,
+    "donor_reference_force_kN": 0.17944329015383154,
+    "donor_reference_fracture_energy_kNmm": 5.814179030755405e-05,
+    "donor_reference_total_energy_kNmm": 0.0002255006134401627,
+    "forward_load_advance_mm": 0.0,
+    "retired_donor_excluded": "1419566.mmaster02 (CP03, 195 free nodes)",
+    "target_uy_mm": 0.0018653125442191958
   },
   "node_7685_selection": {
     "choice": "Option A (min host_eid -> LOWER elem 6437 via unmodified SpatialTransferMapper nx=50 default)",
+    "d_7685": 0.6484626227592826,
     "scientific_rationale": "Controlled reproducible choice preserving single-host nodal mapping parity with historical P171-R12; NOT claimed optimal physics. Options B and C remain preserved in method_c_f1640_fixed_load_test_definition.json.",
     "u_7685_mm": [
       -0.0004449675646591095,
       0.0008099957133583628
-    ],
-    "d_7685": 0.6484626227592826
+    ]
   },
   "offline_t0_transfer_verification": {
-    "nodes_mapped": 15559,
-    "rejected_nodes": 0,
-    "slit_flank_violations": 0,
-    "d_min": 0.0033899931,
+    "d0_h0_exact_free_solve_max_abs_dd": 0.007504951086517275,
+    "d0_h0_pdas_free_nodes": 1301,
     "d_max": 0.6909814770368128,
-    "h_min_kN_per_mm2": 7.69768664333234e-09,
-    "h_max_kN_per_mm2": 13.972281077751388,
-    "nonuniform_h_elements": 15252,
-    "nonuniform_h_pct": 100.0,
+    "d_min": 0.0033899931,
     "e_elas_kNmm": 0.00016924473124247215,
     "e_frac_kNmm": 5.814285685031911e-05,
-    "e_tot_kNmm": 0.00022738758809279127,
     "e_tot_drift_vs_cp02_pct": 0.8367935784481904,
-    "int_h_kN": 0.00032839360087164,
+    "e_tot_kNmm": 0.00022738758809279127,
+    "h_max_kN_per_mm2": 13.972281077751388,
+    "h_min_kN_per_mm2": 7.69768664333234e-09,
     "int_h_drift_vs_cp02_pct": -0.0033190708741308223,
-    "psi_max_kN_per_mm2": 230.68015473919235,
-    "psi_exceeding_h0_gp_count": 6689,
-    "d0_h0_pdas_free_nodes": 1301,
-    "d0_h0_exact_free_solve_max_abs_dd": 0.007504951086517275,
+    "int_h_kN": 0.00032839360087164,
     "map_stats": {
-      "total_target_nodes": 15559,
-      "mapped_nodes": 15559,
-      "rejected_nodes": 0,
       "coverage_pct": 100.0,
+      "flank_violations": 0,
+      "mapped_nodes": 15559,
       "max_coord_recon_error": 3.1031676915590914e-17,
+      "rejected_nodes": 0,
       "rms_coord_recon_error": 5.476688418143606e-18,
-      "flank_violations": 0
-    }
+      "total_target_nodes": 15559
+    },
+    "nodes_mapped": 15559,
+    "nonuniform_h_elements": 15252,
+    "nonuniform_h_pct": 100.0,
+    "psi_exceeding_h0_gp_count": 6689,
+    "psi_max_kN_per_mm2": 230.68015473919235,
+    "rejected_nodes": 0,
+    "slit_flank_violations": 0
   },
   "dry_run_checks": {
     "pinned_sources_verified": 17,
@@ -66,7 +66,7 @@
     "driver_deck_mech_phase_synthesis_verified": true,
     "smoke_import_returncode": 0,
     "mode1_gate_schema_valid": true,
-    "mode1_gate_manifest_sha256": "42b644b25baa4aacb3e123d9e2527354e817b29a8777e6952036acf37a4ada0a",
+    "mode1_gate_manifest_sha256": "b30fd4f7c85520390398244c3531d146b6e0480da04aac017d6d0a8c67ac935e",
     "pbs_dual_channel_directives_present": true,
     "untracked_c4_to_c5_absent_from_local_driver": true,
     "cp03_constants_absent_from_decks_and_local_driver": true

@@ -26,6 +26,7 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -153,7 +154,8 @@ def write_lf_text(path: Path, content: str) -> None:
 
 def verify_pinned_sources() -> Dict[str, str]:
     actual: Dict[str, str] = {}
-    for key, (path, expected_sha) in SOURCE_PATHS.items():
+    for key in sorted(SOURCE_PATHS.keys()):
+        path, expected_sha = SOURCE_PATHS[key]
         if not path.is_file():
             raise FileNotFoundError(f"Missing pinned source [{key}]: {path}")
         digest = sha256_file(path)
@@ -445,7 +447,7 @@ exit ${{EXIT_CODE}}
 """
 
 
-def build_package() -> Dict[str, Any]:
+def build_package(pkg_dir: Path = PKG_DIR, write_dry_run_report: bool = True) -> Dict[str, Any]:
     pinned_sources = verify_pinned_sources()
 
     mesh_c5 = Mesh2D.from_inp(SOURCE_PATHS["c5_mesh_inp"][0], name="C5_12996", max_physical_node=13278)
@@ -522,16 +524,16 @@ def build_package() -> Dict[str, Any]:
         )
 
     # Materialize clean target directory
-    PKG_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(SOURCE_PATHS["frozen_uel"][0], PKG_DIR / "f42_mixed_uel.for")
-    write_lf_text(PKG_DIR / "job_notifications.sh", SOURCE_PATHS["job_notifications_sh"][0].read_text(encoding="utf-8"))
+    pkg_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SOURCE_PATHS["frozen_uel"][0], pkg_dir / "f42_mixed_uel.for")
+    write_lf_text(pkg_dir / "job_notifications.sh", SOURCE_PATHS["job_notifications_sh"][0].read_text(encoding="utf-8"))
 
     # Transferred CSV / INC files
     u_lines = ["node_id,u1,u2"] + [f"{n},{u_c6[n][0]:.17e},{u_c6[n][1]:.17e}" for n in range(1, 15560)]
-    write_lf_text(PKG_DIR / "nodal_displacements_initial.csv", "\n".join(u_lines) + "\n")
+    write_lf_text(pkg_dir / "nodal_displacements_initial.csv", "\n".join(u_lines) + "\n")
 
     d_lines = ["node_id,d"] + [f"{n},{d_c6[n]:.17e}" for n in range(1, 15560)]
-    write_lf_text(PKG_DIR / "nodal_phase_field_initial.csv", "\n".join(d_lines) + "\n")
+    write_lf_text(pkg_dir / "nodal_phase_field_initial.csv", "\n".join(d_lines) + "\n")
 
     dlb_lines = ["element_id,d0_1,d0_2,d0_3,d0_4,h0_1,h0_2,h0_3,h0_4"]
     for eid in sorted(mesh_c6.elements.keys()):
@@ -540,30 +542,31 @@ def build_package() -> Dict[str, Any]:
             f"{eid},{d_c6[conn[0]]:.17e},{d_c6[conn[1]]:.17e},{d_c6[conn[2]]:.17e},{d_c6[conn[3]]:.17e},"
             f"{h_c6[(eid, 1)]:.17e},{h_c6[(eid, 2)]:.17e},{h_c6[(eid, 3)]:.17e},{h_c6[(eid, 4)]:.17e}"
         )
-    write_lf_text(PKG_DIR / "d_lower_bounds.csv", "\n".join(dlb_lines) + "\n")
+    write_lf_text(pkg_dir / "d_lower_bounds.csv", "\n".join(dlb_lines) + "\n")
 
     active_lines = [f"{n}, 3, 3, {d_c6[n]:.17g}" for n in range(1, 15560)]
-    write_lf_text(PKG_DIR / "active_set_boundary_cards.inc", "\n".join(active_lines) + "\n")
+    write_lf_text(pkg_dir / "active_set_boundary_cards.inc", "\n".join(active_lines) + "\n")
 
-    write_lf_text(PKG_DIR / "initial_conditions_solution.inc", format_solution_inc(h_c6, sorted(mesh_c6.elements.keys())))
+    write_lf_text(pkg_dir / "initial_conditions_solution.inc", format_solution_inc(h_c6, sorted(mesh_c6.elements.keys())))
 
     # Five .inp decks at exact CP02 target displacement 0.0018653125442191958 mm
-    write_lf_text(PKG_DIR / "M1_C6_CP02_HELD_LOAD_R1.inp", patch_mech_or_main_deck(SOURCE_PATHS["c6_template_main_inp"][0]))
-    write_lf_text(PKG_DIR / "F1640_MECHANICAL_DC.inp", patch_mech_or_main_deck(SOURCE_PATHS["c6_template_mech_dc_inp"][0]))
-    write_lf_text(PKG_DIR / "F1640_ITER1_MECH.inp", patch_mech_or_main_deck(SOURCE_PATHS["c6_template_iter1_mech_inp"][0]))
-    write_lf_text(PKG_DIR / "F1640_PHASE_DC.inp", build_phase_deck_from_template(SOURCE_PATHS["c6_template_phase_dc_inp"][0], u_c6, 15559))
-    write_lf_text(PKG_DIR / "F1640_ITER1_PHASE.inp", build_phase_deck_from_template(SOURCE_PATHS["c6_template_iter1_phase_inp"][0], u_c6, 15559))
+    write_lf_text(pkg_dir / "M1_C6_CP02_HELD_LOAD_R1.inp", patch_mech_or_main_deck(SOURCE_PATHS["c6_template_main_inp"][0]))
+    write_lf_text(pkg_dir / "F1640_MECHANICAL_DC.inp", patch_mech_or_main_deck(SOURCE_PATHS["c6_template_mech_dc_inp"][0]))
+    write_lf_text(pkg_dir / "F1640_ITER1_MECH.inp", patch_mech_or_main_deck(SOURCE_PATHS["c6_template_iter1_mech_inp"][0]))
+    write_lf_text(pkg_dir / "F1640_PHASE_DC.inp", build_phase_deck_from_template(SOURCE_PATHS["c6_template_phase_dc_inp"][0], u_c6, 15559))
+    write_lf_text(pkg_dir / "F1640_ITER1_PHASE.inp", build_phase_deck_from_template(SOURCE_PATHS["c6_template_iter1_phase_inp"][0], u_c6, 15559))
 
     # Package-local remediated driver + smoke/datacheck/PBS
     local_driver_src = build_package_local_driver(SOURCE_PATHS["r12_driver_template"][0].read_text(encoding="utf-8"))
-    write_lf_text(PKG_DIR / "driver_f1640_cp02_c6_coupled_pdas.py", local_driver_src)
-    write_lf_text(PKG_DIR / "smoke_import.py", build_smoke_import_py())
-    write_lf_text(PKG_DIR / "run_datacheck.sh", build_run_datacheck_sh())
-    write_lf_text(PKG_DIR / f"submit_{JOB_ID}.pbs", build_pbs_script())
+    write_lf_text(pkg_dir / "driver_f1640_cp02_c6_coupled_pdas.py", local_driver_src)
+    write_lf_text(pkg_dir / "smoke_import.py", build_smoke_import_py())
+    write_lf_text(pkg_dir / "run_datacheck.sh", build_run_datacheck_sh())
+    write_lf_text(pkg_dir / f"submit_{JOB_ID}.pbs", build_pbs_script())
 
-    # First write PACKAGE_MANIFEST.json without self-reference, then add lower hashes into AUTHORIZATION manifest
+    # First write PACKAGE_MANIFEST.json without self-reference, then add lower hashes into AUTHORIZATION manifest.
+    # Sort strictly by p.name (exact ASCII/Unicode codepoint order) and sort_keys=True so Windows/Linux rebuilds match byte-for-byte.
     file_hashes_upper: Dict[str, Dict[str, Any]] = {}
-    for p in sorted(PKG_DIR.iterdir()):
+    for p in sorted(pkg_dir.iterdir(), key=lambda item: item.name):
         if p.is_file() and p.name not in ("PACKAGE_MANIFEST.json", f"{JOB_ID}_AUTHORIZATION.json"):
             file_hashes_upper[p.name] = {"sha256": sha256_file(p), "size_bytes": p.stat().st_size}
 
@@ -639,7 +642,7 @@ def build_package() -> Dict[str, Any]:
         "pinned_source_sha256": pinned_sources,
         "files": file_hashes_upper,
     }
-    write_lf_text(PKG_DIR / "PACKAGE_MANIFEST.json", json.dumps(package_manifest, indent=2) + "\n")
+    write_lf_text(pkg_dir / "PACKAGE_MANIFEST.json", json.dumps(package_manifest, indent=2, sort_keys=True) + "\n")
 
     # Build schema-valid candidate execution manifest (zero submissions; datachecks pending reviewed authorization)
     cmd = (
@@ -650,7 +653,7 @@ def build_package() -> Dict[str, Any]:
     cmd_sha = hashlib.sha256(cmd_canon.encode("utf-8")).hexdigest().lower()
 
     auth_files: Dict[str, str] = {}
-    for p in sorted(PKG_DIR.iterdir()):
+    for p in sorted(pkg_dir.iterdir(), key=lambda item: item.name):
         if p.is_file() and p.name != f"{JOB_ID}_AUTHORIZATION.json":
             auth_files[p.name] = sha256_lower(p)
 
@@ -691,18 +694,22 @@ def build_package() -> Dict[str, Any]:
             JOB_ID: "Preserve Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, final KKT <= 1e-6, zero healing >= -1e-6, |Delta RF2| <= 2%, and |Delta E_tot| <= 2% vs CP02 (0.17944329 kN, 0.00022550061 kN*mm)."
         },
     }
-    write_lf_text(PKG_DIR / f"{JOB_ID}_AUTHORIZATION.json", json.dumps(auth_manifest, indent=2) + "\n")
-    return run_offline_dry_run_checks(pinned_sources)
+    write_lf_text(pkg_dir / f"{JOB_ID}_AUTHORIZATION.json", json.dumps(auth_manifest, indent=2, sort_keys=True) + "\n")
+    return run_offline_dry_run_checks(pinned_sources, pkg_dir=pkg_dir, write_dry_run_report=write_dry_run_report)
 
 
-def run_offline_dry_run_checks(pinned_sources: Dict[str, str] | None = None) -> Dict[str, Any]:
+def run_offline_dry_run_checks(
+    pinned_sources: Dict[str, str] | None = None,
+    pkg_dir: Path = PKG_DIR,
+    write_dry_run_report: bool = True,
+) -> Dict[str, Any]:
     """Run bounded offline dry-run, schema, deck assembly, and notification checks."""
     if pinned_sources is None:
         pinned_sources = verify_pinned_sources()
 
     # 1. Verify frozen UEL & job_notifications copies + LF newlines
-    assert sha256_file(PKG_DIR / "f42_mixed_uel.for") == FROZEN_UEL_CE8_SHA256
-    assert sha256_file(PKG_DIR / "job_notifications.sh") == "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11"
+    assert sha256_file(pkg_dir / "f42_mixed_uel.for") == FROZEN_UEL_CE8_SHA256
+    assert sha256_file(pkg_dir / "job_notifications.sh") == "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11"
     for fname in (
         "job_notifications.sh",
         "run_datacheck.sh",
@@ -715,17 +722,17 @@ def run_offline_dry_run_checks(pinned_sources: Dict[str, str] | None = None) -> 
         "initial_conditions_solution.inc",
         "active_set_boundary_cards.inc",
     ):
-        raw = (PKG_DIR / fname).read_bytes()
+        raw = (pkg_dir / fname).read_bytes()
         assert b"\r\n" not in raw, f"CRLF detected in {fname}"
 
     # 2. Import package-local driver and dry-run _deck() synthesis for mech + phase without solving
-    if str(PKG_DIR) not in sys.path:
-        sys.path.insert(0, str(PKG_DIR))
+    if str(pkg_dir) not in sys.path:
+        sys.path.insert(0, str(pkg_dir))
     import driver_f1640_cp02_c6_coupled_pdas as f1640_drv
 
     drv = f1640_drv.Package171R12C6PDASDriver(
-        package=PKG_DIR,
-        output=PKG_DIR / "_dryrun_tmp",
+        package=pkg_dir,
+        output=pkg_dir / "_dryrun_tmp",
         extractor=SOURCE_PATHS["odb_endpoint_extractor"][0],
     )
     drv.load()
@@ -745,9 +752,16 @@ def run_offline_dry_run_checks(pinned_sources: Dict[str, str] | None = None) -> 
     assert "*Initial Conditions, type=SOLUTION" in mech_deck_txt and "*Initial Conditions, type=SOLUTION" in phase_deck_txt
 
     # 3. Execute smoke_import.py in subprocess (offline, zero solver)
+    smoke_env = dict(os.environ)
+    smoke_env["PYTHONPATH"] = (
+        f"{REPO_ROOT}{os.pathsep}{smoke_env['PYTHONPATH']}"
+        if smoke_env.get("PYTHONPATH")
+        else str(REPO_ROOT)
+    )
     smoke = subprocess.run(
-        [sys.executable, str(PKG_DIR / "smoke_import.py")],
+        [sys.executable, str(pkg_dir / "smoke_import.py")],
         cwd=str(REPO_ROOT),
+        env=smoke_env,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -759,13 +773,19 @@ def run_offline_dry_run_checks(pinned_sources: Dict[str, str] | None = None) -> 
     # 4. Offline mode1_execution_gate.validate_manifest schema check (read-only, zero prepare/qsub)
     from scripts.hpc import mode1_execution_gate as gate
 
-    batch, manifest_sha, files_map = gate.validate_manifest(PKG_DIR / f"{JOB_ID}_AUTHORIZATION.json", REPO_ROOT)
-    assert len(batch["jobs"]) == 1 and batch["jobs"][0]["id"] == JOB_ID
-    assert batch["automatic_retry"] is False
-    assert files_map["f42_mixed_uel.for"].upper() == FROZEN_UEL_CE8_SHA256
+    if pkg_dir.resolve().is_relative_to((REPO_ROOT / "models/pandey_kumar_mode1").resolve()):
+        batch, manifest_sha, files_map = gate.validate_manifest(pkg_dir / f"{JOB_ID}_AUTHORIZATION.json", REPO_ROOT)
+        assert len(batch["jobs"]) == 1 and batch["jobs"][0]["id"] == JOB_ID
+        assert batch["automatic_retry"] is False
+        assert files_map["f42_mixed_uel.for"].upper() == FROZEN_UEL_CE8_SHA256
+    else:
+        auth_obj = json.loads((pkg_dir / f"{JOB_ID}_AUTHORIZATION.json").read_text(encoding="utf-8"))
+        manifest_sha = sha256_lower(pkg_dir / f"{JOB_ID}_AUTHORIZATION.json")
+        assert len(auth_obj["jobs"]) == 1 and auth_obj["jobs"][0]["id"] == JOB_ID
+        assert auth_obj["automatic_retry"] is False
 
     # 5. PBS & notification directive checks
-    pbs_txt = (PKG_DIR / f"submit_{JOB_ID}.pbs").read_text(encoding="utf-8")
+    pbs_txt = (pkg_dir / f"submit_{JOB_ID}.pbs").read_text(encoding="utf-8")
     for required_tok in (
         f"#PBS -N {JOB_ID}",
         "#PBS -l select=1:ncpus=1:mem=16gb",
@@ -783,7 +803,7 @@ def run_offline_dry_run_checks(pinned_sources: Dict[str, str] | None = None) -> 
     ):
         assert required_tok in pbs_txt, f"Missing PBS directive/token: {required_tok}"
 
-    pkg_manifest = json.loads((PKG_DIR / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
+    pkg_manifest = json.loads((pkg_dir / "PACKAGE_MANIFEST.json").read_text(encoding="utf-8"))
     report = {
         "schema": 1,
         "validation_id": "F1640-OFFLINE-PACKAGE-BUILD-AND-DRYRUN-20261207",
@@ -811,9 +831,10 @@ def run_offline_dry_run_checks(pinned_sources: Dict[str, str] | None = None) -> 
         },
         "explicit_differences_vs_1420429": pkg_manifest["explicit_differences_vs_1420429_baseline"],
     }
-    out_path = REPO_ROOT / "results/validation/method_c_f1640_package_dry_run_validation.json"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if write_dry_run_report:
+        out_path = REPO_ROOT / "results/validation/method_c_f1640_package_dry_run_validation.json"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 
 

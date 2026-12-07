@@ -32,6 +32,7 @@ from scripts.validation.build_f1640_cp02_c6_package import (
     PKG_DIR,
     SOURCE_PATHS,
     TARGET_UY_MM,
+    build_package,
     verify_pinned_sources,
 )
 
@@ -168,3 +169,30 @@ def test_05_mode1_gate_schema_and_dual_channel_notifications_offline():
     assert dry["solver_runs_executed"] == 0
     assert dry["pbs_submissions"] == 0
     assert dry["dry_run_checks"]["mode1_gate_schema_valid"] is True
+
+
+def test_06_deterministic_manifest_ordering_and_rebuild_byte_parity(tmp_path: Path):
+    pkg_manifest_path = PKG_DIR / "PACKAGE_MANIFEST.json"
+    auth_manifest_path = PKG_DIR / f"{JOB_ID}_AUTHORIZATION.json"
+    pkg_raw = pkg_manifest_path.read_text(encoding="utf-8")
+    auth_raw = auth_manifest_path.read_text(encoding="utf-8")
+    pkg_obj = json.loads(pkg_raw)
+    auth_obj = json.loads(auth_raw)
+
+    assert list(pkg_obj["files"].keys()) == sorted(pkg_obj["files"].keys())
+    assert list(auth_obj["files"].keys()) == sorted(auth_obj["files"].keys())
+    assert list(pkg_obj["pinned_source_sha256"].keys()) == sorted(pkg_obj["pinned_source_sha256"].keys())
+    assert pkg_raw == json.dumps(pkg_obj, indent=2, sort_keys=True) + "\n"
+    assert auth_raw == json.dumps(auth_obj, indent=2, sort_keys=True) + "\n"
+
+    rebuild_dir = tmp_path / "rebuild_294"
+    build_package(pkg_dir=rebuild_dir, write_dry_run_report=False)
+
+    expected_files = sorted(p.name for p in PKG_DIR.iterdir() if p.is_file())
+    rebuilt_files = sorted(p.name for p in rebuild_dir.iterdir() if p.is_file())
+    assert rebuilt_files == expected_files
+    assert len(expected_files) == 18
+    for fname in expected_files:
+        assert (rebuild_dir / fname).read_bytes() == (PKG_DIR / fname).read_bytes(), (
+            f"Rebuild byte mismatch for {fname}"
+        )

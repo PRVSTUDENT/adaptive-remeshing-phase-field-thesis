@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "operation_id": "method_c_c5_c6_f1640_hpc_datacheck_and_single_job",
+  "registration_status": "PROPOSED_FOR_INDEPENDENT_REVIEW",
+  "task_id": "METHOD-C-F1640-GAP-FIXES-AND-GATE-AUDIT-20261207",
+  "title": "F1640 Controlled C5(CP02)->C6 Held-Load Re-Equilibration Scoped Datacheck and Single-Job Candidate",
+  "author": "gemini-antigravity",
+  "stage": "C3-0",
+  "operation_mode": "QUALIFIED_EXECUTION",
+  "candidate_job": "M1_C6_CP02_HELD_LOAD_R1",
+  "scope": "Bounded F1640 Method C controlled experiment on C6 (15,252 CPE4 quads, 15,559 physical nodes, 59 seam-slit pairs) from stationary C5 CP02 donor (Job 1419499.mmaster02, uy=0.0018653125442191958 mm, 0.0 nm load advance) using Option A (SpatialTransferMapper nx=50 -> LOWER 6437 at Node 7685), package-local GAP-C5C6-07 driver, unchanged frozen UEL CE8D5EDC..., unchanged damped Picard PDAS controls (--no-anderson, max_outer=140, omega_d 0.50->0.85, omega_u 1.00->0.85), and unchanged predeclared thresholds. Requires 4 authentic Abaqus datachecks (AUTHENTIC_DATACHECK_PASS) and at most 1 serial PBS job (1 CPU, 16 GB, 8 h, entry_imfdfkmq, automatic_retry=false) executed only through scripts/hpc/Invoke-Mode1Execution.ps1 after authenticated independent review and technical qualification.",
+  "physical_acceptance": "UNVERIFIED",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_c5_c6_f1640_hpc_datacheck_and_single_job",
+    "numerical_uncertainty": "Coupled Outer-1..140 Abaqus staggered PDAS relaxation on C6 from stationary CP02 (1419499, uy=0.0018653125442191958 mm, 0.0 nm advance, Option A LOWER 6437) remains PLANNED/unexecuted. Offline t0 KKT probe shows 1,301 free nodes (max |Delta d| = 7.5050e-3) and E_tot +0.8368%; whether removing CP03 non-stationarity yields coupled convergence within 140 outer iterations under unchanged damped Picard controls is an unverified falsifiable hypothesis.",
+    "expected_numerical_result": "Only after all scientific, provenance, and technical gates pass: 4-deck AUTHENTIC_DATACHECK_PASS and at most 1 serial PBS job (M1_C6_CP02_HELD_LOAD_R1) evaluated across Outer-1..140 against predeclared thresholds (Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, KKT <= 1e-6, healing >= -1e-6, |Delta RF2| <= 2%, |Delta E_tot| <= 2% vs CP02).",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "scientific_hypothesis": "Offline UEL quadrature and PDAS probes established that retired donor CP03 (Job 1419566) was non-stationary (195 free nodes, max |Delta d| = 5.2706e-4 due to stale CP02 initial_conditions_solution.inc in driver_package167:257), whereas CP02 (Job 1419499, uy=0.0018653125442191958 mm) is stationary (0 free nodes) and Ref-A accepted. Falsifiable hypothesis: transferring stationary CP02 onto the same C6 receiver at held load uy=0.0018653125442191958 mm (0.0 nm advance) under unchanged frozen UEL CE8D5EDC... and damped Picard PDAS controls (max_outer=140, --no-anderson) tests whether eliminating donor non-stationarity permits coupled C6 re-equilibration; failure directly weakens the donor-stationarity explanation and preserves the failure evidence.",
+  "mathematical_formulation": {
+    "mesh_level": "C6 (15,252 CPE4 elements, 15,559 physical nodes + RP 999999, 59 duplicate seam-slit pairs)",
+    "donor_checkpoint": "C5 CP02 (Job 1419499.mmaster02, uy=0.0018653125442191958 mm, 0 free nodes)",
+    "node_7685_mapping_rule": "Option A (SpatialTransferMapper nx=50 -> LOWER element 6437, reproducible controlled choice preserving single-host parity with P171-R12; Options B/C retained unexecuted)",
+    "damping_formulation": "Unchanged R12 damped Picard two-phase PDAS: Stage 1 omega_d=0.50, omega_u=1.00; Stage 2 omega_d=0.85, omega_u=0.85 upon |A_k|<=500, |Delta A_k|<=10, Delta A^+=0 for 3 consecutive iterations; Anderson disabled (--no-anderson)",
+    "forward_load_advance_mm": 0.0,
+    "holding_displacement_mm": 0.0018653125442191958,
+    "max_outer_iterations": 140,
+    "physical_continuity_gates": {
+      "donor_reference_force_kN": 0.17944329015383154,
+      "force_discrepancy_gate_pct": 2.0,
+      "donor_reference_total_energy_kNmm": 0.0002255006134401627,
+      "donor_reference_elastic_energy_kNmm": 0.00016735882313260867,
+      "donor_reference_fracture_energy_kNmm": 5.814179030755405e-05,
+      "energy_discrepancy_gate_pct": 2.0
+    }
+  },
+  "acceptance_criteria": {
+    "delta_d_max": 1e-05,
+    "delta_u_mm_max": 1e-09,
+    "delta_h_kN_per_mm2_max": 0.0001,
+    "final_consistency_delta_u_mm_max": 1e-09,
+    "final_consistency_delta_h_kN_per_mm2_max": 0.0001,
+    "signed_kkt_dual_kNmm_max": 1e-06,
+    "signed_kkt_free_kNmm_max": 1e-06,
+    "max_healing_tolerance": 1e-06,
+    "healing_violations_max": 0,
+    "history_monotonicity_violations_max": 0,
+    "force_discrepancy_pct_max": 2.0,
+    "total_energy_discrepancy_pct_max": 2.0,
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "source_differences": "Compared to Job 1420429.mmaster02 (174_c6_r12_picard_baseline): (1) Stationary donor CP02 (1419499, uy=0.0018653125442191958 mm, 0.0 nm advance) replaces non-stationary CP03 (1419566, uy=0.0018703125442191958 mm); (2) Transferred nodal/GP CSVs, .inc files, and all 5 .inp decks reflect CP02 (Option A LOWER 6437) and held uy=0.0018653125442191958 mm; (3) Package-local driver_f1640_cp02_c6_coupled_pdas.py applies the 60-line GAP-C5C6-07 fix (committed c3_int_to_c4 import, fail-closed CP02 manifest binding, isolated F1640_Step* / M1_C6_CP02_R1_* naming; shared R12 driver untouched); (4) Isolated package 294_f1640_c6_cp02_held_load_r1 and deterministic GAP-F1640-08 sorted manifests (PACKAGE_MANIFEST.json C744201F..., M1_C6_CP02_HELD_LOAD_R1_AUTHORIZATION.json B30FD4F7...; all 16 content files byte-identical to 08e1a327); (5) Frozen UEL CE8D5EDC..., C6 15,252-element mesh, shared state-transfer/PDAS/extractor modules, damped Picard controls, and all predeclared thresholds are unchanged.",
+  "manifest": "models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1/M1_C6_CP02_HELD_LOAD_R1_AUTHORIZATION.json",
+  "evidence_sources": {
+    "project_coordination/bridge_thesis_review/HND-METHODC-F1640-PKG-20261207-001.validated-response.json": "F9B0EA7616A601FACC5A8B091A51B245B2BE18797640EB1F7DF2E9E057306493",
+    "results/validation/c5_c6_transfer_conservation_and_stationarity_audit.json": "FE013A722754F2293FA31FD889657D572227031B95BF8B9061E535ED0674707D",
+    "results/validation/method_c_f1640_fixed_load_test_definition.json": "678945CEEEB36698B5CB7A70C0C2A5AC141082C2A6CB19075A8F8155399B2CBE",
+    "results/validation/method_c_f1640_package_dry_run_validation.json": "74B720924E39827057475C0B8CC75925F53AEACD981A9DF434D773D5A64A0C78",
+    "scripts/validation/audit_c5_c6_transfer_conservation_and_stationarity.py": "B99FADC4572ECC1BC587DC7737F4931951660C7C145673163E8469C3C2FF5080",
+    "scripts/validation/build_f1640_cp02_c6_package.py": "9BA7A2C452BEF576F61E3D8C65A237810A3E6B62005FD84CD3043734540D3198",
+    "tests/unit/test_c5_c6_transfer_conservation_and_stationarity.py": "C41EB20BBB27DB367F9ADDC442EF35B4B1C267FD7BBEFB8D349B6222004DF052",
+    "tests/unit/test_f1640_cp02_c6_package.py": "172A31D716E45D118DBEBED3B43D06B409830E358D85927E2A5E020016B8D584"
+  },
+  "execution_prerequisites": [
+    "Independent scientific review of the updated GAP-F1640-05..08 revision and deterministic manifest B30FD4F7...",
+    "Authenticated dispatcher provenance (review_dispatcher.py --check-review PASS) without fabricating placeholders or circumventing policy",
+    "Real Abaqus 2023 datachecks (AUTHENTIC_DATACHECK_PASS) on all 4 F1640 DC decks in /scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1",
+    "Dual-channel notification end-to-end verification (Telegram + PBS mail) and live scheduler preflight via Invoke-Mode1Execution.ps1",
+    "At most 1 PBS job submission (M1_C6_CP02_HELD_LOAD_R1; single-rank serial 1 CPU, 16 GB, 8 h, entry_imfdfkmq, automatic_retry=false) preserving once-only accounting",
+    "Frozen UEL SHA-256 unchanged: CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  ]
+}

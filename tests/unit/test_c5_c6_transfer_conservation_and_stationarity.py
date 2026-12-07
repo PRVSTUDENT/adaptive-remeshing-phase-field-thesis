@@ -247,6 +247,7 @@ def test_06_f1640_non_executable_definition_and_dependencies():
     defn = json.loads(def_path.read_text(encoding="utf-8"))
 
     scope = defn["scope_and_non_executable_status"]
+    assert scope["status_scope"] == "DEFINITION_TIME_PRE_BUILD_SNAPSHOT"
     assert scope["causal_evidence_status"] == "PLANNED"
     assert scope["executable_package_created"] is False
     assert scope["executable_decks_created"] == 0
@@ -258,6 +259,17 @@ def test_06_f1640_non_executable_definition_and_dependencies():
     assert scope["hpc_approval_claimed"] is False
     assert scope["forward_load_advance_mm"] == 0.0
     assert scope["exploratory_plus_5nm_option_rejected"] is True
+
+    built_ref = defn["subsequent_package_build_cross_reference"]
+    assert built_ref["status_scope"] == "POST_DEFINITION_OFFLINE_PACKAGE_NOW_BUILT"
+    assert built_ref["executable_package_now_built"] is True
+    assert built_ref["built_package_dir"] == "models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1"
+    assert built_ref["executable_decks_now_created"] == 5
+    assert built_ref["pbs_scripts_now_created"] == 1
+    assert built_ref["datacheck_scripts_now_created"] == 1
+    assert built_ref["new_pbs_submissions"] == 0
+    assert built_ref["solver_runs_executed"] == 0
+    assert built_ref["causal_evidence_status"] == "PLANNED"
 
     assert defn["source_sha256"]["frozen_uel"] == FROZEN_UEL_CE8_SHA256
     donor = defn["donor_specification_and_cutoff"]["active_donor"]

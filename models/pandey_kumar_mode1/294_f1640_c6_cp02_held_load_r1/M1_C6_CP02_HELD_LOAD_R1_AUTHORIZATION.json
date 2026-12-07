@@ -1,57 +1,57 @@
 {
-  "batch_name": "MODE1_F1640_CP02_C6_HELD_LOAD_R1",
+  "acceptance": {
+    "M1_C6_CP02_HELD_LOAD_R1": "Preserve Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, final KKT <= 1e-6, zero healing >= -1e-6, |Delta RF2| <= 2%, and |Delta E_tot| <= 2% vs CP02 (0.17944329 kN, 0.00022550061 kN*mm)."
+  },
   "adapter": "mode1-qualified-batch-v2",
-  "scientific_scope": "MODE1",
-  "technical_stage": "MODE1_BASELINE",
+  "automatic_retry": false,
+  "batch_name": "MODE1_F1640_CP02_C6_HELD_LOAD_R1",
   "configuration": "MODE1_BASELINE",
   "execution_status": "OFFLINE_CANDIDATE_NOT_SUBMITTED",
-  "max_submissions": 1,
-  "hours_valid": 24,
-  "automatic_retry": false,
-  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1",
-  "runtime_root": "/scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1/runtime",
   "files": {
-    "active_set_boundary_cards.inc": "3ee2621d99579ceeaf98734efa75fc2ec00ec3d4f31caac3c2bbe56293f9537b",
-    "d_lower_bounds.csv": "6e11021b289629f8f93bf24f7fac68537150c23bbbbba0a85ed0dba438fca13e",
-    "driver_f1640_cp02_c6_coupled_pdas.py": "7c6fb26d4f65b71c39178aaf741187aaf78609672f1149f21a72af4312b5254a",
     "F1640_ITER1_MECH.inp": "15621069bf6339714b6b77d71704d2aee751c6e1ad5d88a9ba44f2e393179148",
     "F1640_ITER1_PHASE.inp": "bfd3fc762b5ea64e874ce87ff29fb8dc43eeef9756c6ff5ea24a89b5648b4ad5",
     "F1640_MECHANICAL_DC.inp": "d07555db75052156c769b44aef9ea3cf414f43eb88002706536fae7f2d51c03d",
     "F1640_PHASE_DC.inp": "cec00b24278c41e986d218a21b3d6c4e729f718744343e280a84d2dec77ec3de",
+    "M1_C6_CP02_HELD_LOAD_R1.inp": "18ea1c5125bb31846771ce8c1b8afc00713cbfc2959a258aa8d225d453f39541",
+    "PACKAGE_MANIFEST.json": "c744201f73bec4f9b31930ae82394918b508e9e233499540f4267041e931e7cb",
+    "active_set_boundary_cards.inc": "3ee2621d99579ceeaf98734efa75fc2ec00ec3d4f31caac3c2bbe56293f9537b",
+    "d_lower_bounds.csv": "6e11021b289629f8f93bf24f7fac68537150c23bbbbba0a85ed0dba438fca13e",
+    "driver_f1640_cp02_c6_coupled_pdas.py": "7c6fb26d4f65b71c39178aaf741187aaf78609672f1149f21a72af4312b5254a",
     "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
     "initial_conditions_solution.inc": "71d0f079dd4cc510ec171d4a2a2941327db2c7b19709415bb44eb167d0a028e9",
     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
-    "M1_C6_CP02_HELD_LOAD_R1.inp": "18ea1c5125bb31846771ce8c1b8afc00713cbfc2959a258aa8d225d453f39541",
     "nodal_displacements_initial.csv": "d3371fa1f6111ae2bbcf1cdb50df203a07aaf4a5c9d5f9d93b97a61cb8a95388",
     "nodal_phase_field_initial.csv": "d2f30b2a0858c9afa8c2efca8dc4635b5113a1056cf471a59f6a566fbbfbac5b",
-    "PACKAGE_MANIFEST.json": "e7f504cdd827730ff047497736433e959d05048d34c458d69b24502fc63b86b5",
     "run_datacheck.sh": "ab156b76551e84db772977976364cae9134c09b9ad57dd256a3e147f86ff49a3",
     "smoke_import.py": "3481f28519da37fdee9bfe052757906eadae4549fb0e0b272ef7ebe5fdcd8e8a",
     "submit_M1_C6_CP02_HELD_LOAD_R1.pbs": "2610e08b555d830841d2b5a6d59b4aa31a7a3333cff88a04bded4e7879c5f7dc"
   },
-  "scientific_predecessor_review": "Offline candidate manifest prepared per validated review HND-METHODC-F1640-DEF-20261207-001 (8c3a33eea); pending reviewed execution qualification and datachecks.",
+  "hours_valid": 24,
   "jobs": [
     {
-      "id": "M1_C6_CP02_HELD_LOAD_R1",
-      "pbs": "submit_M1_C6_CP02_HELD_LOAD_R1.pbs",
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1/submit_M1_C6_CP02_HELD_LOAD_R1.pbs\"",
-      "max_submissions": 1,
-      "depends_on": [],
-      "purpose": "F1640 controlled C5(CP02)->C6 held-load re-equilibration at uy=0.0018653125442191958 mm (0.0 nm advance, Option A node 7685, max_outer=140, 1 CPU serial, 16 GB, 8h, Anderson disabled).",
-      "cpus": 1,
-      "memory_gb": 16,
-      "walltime_hours": 8,
-      "queue": "entry_imfdfkmq",
-      "execution": "single-rank serial",
-      "input": "F1640_MECHANICAL_DC.inp",
-      "datacheck": "F1640_MECHANICAL_DC.dat",
       "additional_datachecks": [
         "F1640_PHASE_DC.dat"
       ],
-      "command_sha256": "6c784a12fb59d33f511fdfa90233fdb89f92dbaf53af32ca09de2d125949751c"
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1/submit_M1_C6_CP02_HELD_LOAD_R1.pbs\"",
+      "command_sha256": "6c784a12fb59d33f511fdfa90233fdb89f92dbaf53af32ca09de2d125949751c",
+      "cpus": 1,
+      "datacheck": "F1640_MECHANICAL_DC.dat",
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "id": "M1_C6_CP02_HELD_LOAD_R1",
+      "input": "F1640_MECHANICAL_DC.inp",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "pbs": "submit_M1_C6_CP02_HELD_LOAD_R1.pbs",
+      "purpose": "F1640 controlled C5(CP02)->C6 held-load re-equilibration at uy=0.0018653125442191958 mm (0.0 nm advance, Option A node 7685, max_outer=140, 1 CPU serial, 16 GB, 8h, Anderson disabled).",
+      "queue": "entry_imfdfkmq",
+      "walltime_hours": 8
     }
   ],
-  "acceptance": {
-    "M1_C6_CP02_HELD_LOAD_R1": "Preserve Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, final KKT <= 1e-6, zero healing >= -1e-6, |Delta RF2| <= 2%, and |Delta E_tot| <= 2% vs CP02 (0.17944329 kN, 0.00022550061 kN*mm)."
-  }
+  "max_submissions": 1,
+  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1",
+  "runtime_root": "/scratch9/pr21vyci/runs/mode1_f1640_c6_cp02_held_load_r1/runtime",
+  "scientific_predecessor_review": "Offline candidate manifest prepared per validated review HND-METHODC-F1640-DEF-20261207-001 (8c3a33eea); pending reviewed execution qualification and datachecks.",
+  "scientific_scope": "MODE1",
+  "technical_stage": "MODE1_BASELINE"
 }
