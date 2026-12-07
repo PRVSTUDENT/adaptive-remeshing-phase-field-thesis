@@ -1,0 +1,173 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-TRI-GP-STAGE-AB-20261206-001",
+
+  "task_id": "METHOD-C-TRIANGLE-GP-STAGE-AB-20261206",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_triangle_gp_history_stage_ab_verification",
+
+      "numerical_uncertainty": "Stage A-B are offline only (0 HPC, no shared-engine edits); downstream Step-1-Hold solver effects (RF2, E_frac, E_el, E_tot, SDV1 irreversibility, crack trajectory) remain unmeasured (causal_evidence_status=PLANNED) until the gated Stage C single-remesh diagnostic runs, and the C48->C49 gate transition is milder than the worst-case C49->C50 divergence.",
+
+      "expected_numerical_result": "Execute the gated Stage C single-remesh C48->C49 diagnostic (1 PBS job, patched operator in a separate test copy of the orchestrator, frozen UELs CE8D5EDC/D9C47D11 unchanged, no shared-engine edits), compare Step-1-Hold RF2, E_frac, E_el, E_tot and SDV1 irreversibility against the legacy C48->C49 values with per-family attribution, and submit the comparison for independent review before any further solver work.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent review of the offline Stage A-B verification of the triangle GP history transfer at commit cd6834147bc8ef9228adcf7e78b241eca9e60e90. Muse verified all 6 artifact SHAs, ran the Stage A-B test file itself (5/5 PASS), ran the v2 audit tests (8/8 PASS) and the Package 171 qualification suite (10/10 PASS), and independently replayed all five Stage B transitions from committed files, reproducing the audit JSON's numerical fields exactly (relative difference < 1e-9), including the JOB3->JOB4 committed-IC comparison (candidate 4.730e-7 MPa vs legacy 0.4710 MPa on quads) and the phase1b per-family divergence maxima (67.03 MPa tris, 62.19 MPa quads). The three claimed corrections are verified exactly in the diffs: GAP-TRI-01 untracked flag, the 1425070 PRESENT_REMOTE_ONLY / NOT INSPECTED distinction, and the unisolated-uncertainty wording. The 39/39 pytest claim is only partly reproducible from the commit: Muse reproduced 33/39, with 6 isoparametric tests erroring at their fixture because the 155 C5 candidate deck is local-only (see GAP-TRI-10); the Stage A-B core (5/5) is fully verified. Two further provenance gaps are recorded (missing c4_to_c5_spatial_mapping module, missing 290 UEL path) with hashes verified from committed copies. Master goal stays OPEN; Stage C is authorized as a single bounded C48->C49 diagnostic with per-family attribution, and C49->C50 requires a further review.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit cd6834147bc8ef9228adcf7e78b241eca9e60e90 exists and all 6 artifact SHAs match",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed all 6 SHAs from commit-pinned raw downloads and all match the handoff exactly: Stage A-B report 3394A407..., audit JSON C30C2BFC..., verify script E9190AF0..., Stage A-B tests 815D83DC..., corrected proposal 5A688366..., corrected inventory JSON 665F3B7C.... The commit exists (2026-12-06T21:48:37Z, 'val(method_c): execute offline Stage A-B triangle GP tests and fix 1425070 inventory consistency'). The v2 audit JSON is unchanged at D14D3C9A...."
+
+    },
+
+    {
+
+      "claim": "Stage A T1-T6 pass with the fail-closed wrapper, verified by independent execution",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran tests/unit/test_method_c_triangle_gp_stage_ab.py in its own layout: 5/5 PASSED in 21.49 s. test_stage_a_t1_to_t6_synthetic_suite passes (T1 exact 12.5 MPa, legacy H1/3 = 4.166667; T2 exact 16.5 MPa with err 3.55e-15, legacy unweighted mean 11.5; T3 exact 12.5 both, legacy 4.166667 on shifted tri; T4 slit-flank isolation max_err 0.0; T5 KeyError fail-closed for both quad and tri receivers with missing tri key, out-of-bbox fallback 4 quad + 1 tri GPs, far out-of-domain quad ValueError; T6 bounds 0.0 <= H <= 10.0 with frozen UEL hashes CE8D5EDC/D9C47D11). Muse read the wrapper run_candidate_isoparametric_gp_transfer (verify.py L234-345): it pre-validates donor completeness via validate_donor_fields_completeness and raises KeyError on missing/invalid GP history, calls unmodified transfer_isoparametric_gp_history, then audits hosts and raises ValueError on unmatched receiver triangles."
+
+    },
+
+    {
+
+      "claim": "Stage B per-family divergence and integrals reproduce exactly from committed files",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse independently replayed all five Stage B transitions by calling run_stage_b_transition on the committed decks (JOB3 .inp + donor_case3_cycle2_state.json + JOB4 .inp; phase1b mirror C49..C52 PHYS.inp + state.json; phase1d CYCLE48_PHYS.inp + local_windows_full_run CYCLE48_state.json) and compared every field against the audit JSON: all numerical fields match with relative difference < 1e-9. JOB3->JOB4: 38,301/1,011 -> 59,936/1,752 (2.84% tris), 241,496 GPs, coverage 100.0% (0/0), Quad<-Quad max 9.66e-10, Quad<-Tri H1/3 2,396 GPs max 0.4710 (>1e-4: 173), Tri<-Tri H1/3 25 GPs max 0.000127 (>1e-4: 3), Tri<-Quad 1,727 GPs max 0.4110 (>1e-4: 8); integrals donor 1.44685, legacy -0.666%, candidate -0.355%, tri subdomain +2.42%, E_frac^(0) 0.012982. Phase1b C48->C49: Quad<-Tri 718 max 40.7723 (>1e-4: 168, >1.0: 15), Tri<-Tri 13 max 0.000201, Tri<-Quad 479 max 10.6106 (>1e-4: 24, >1.0: 5), integrals donor 867.910, legacy -0.158%, candidate -0.013%, tri +4.74%. C49->C50: Quad<-Tri 691 max 62.1948 (294/8), Tri<-Tri 27 max 67.0334 (6/1), Tri<-Quad 478 max 40.0670 (28/11), tri +10.40%. C50->C51: Quad<-Tri 503 max 55.2000 (136/13), Tri<-Tri 140 max 62.6779 (81/4), Tri<-Quad 359 max 13.5630 (10/3), tri +75.29%. C51->C52: Quad<-Tri 578 max 29.5029 (256/7), Tri<-Tri 137 max 51.8025 (20/4), Tri<-Quad 468 max 19.7550 (26/7), tri +32.84%. Family counts sum exactly to receiver GP totals on all five transitions. The JOB3->JOB4 committed-IC comparison also reproduced: candidate 4.730e-7 MPa (Q) / 1.672e-8 MPa (T) vs legacy 0.4710 MPa (Q) / 0.4110 MPa (T) against PK_METHOD_C_CASE3_CYCLE3_REFINED_JOB4.inp (SHA 6D5411A6..., verified by download), confirming JOB4 was built with the isoparametric operator. The phase1b local-IC comparisons (CYCLE49..52.inp) are NOT reproducible from the commit (local-only files, correctly tagged local_only_not_committed_to_git)."
+
+    },
+
+    {
+
+      "claim": "Package 171 R12 bitwise identity and Case 1/2/5 isolation verified by independent execution",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran test_stage_b_package171_r12_bitwise_identity and test_stage_b_case125_isolation_and_frozen_uels: both PASS. The in-memory rebuild of initial_conditions_solution.inc yields SHA 22B331F3... identical to the on-disk file (verified by download), with extrapolation_count 26,412, clamped_count 11,994, negative_prevented_count 7, exceptional_mapping_count 0; C5 12,996 -> C6 15,252 CPE4, 0 triangles, CP03 EAA122B9, manifest 44D7E87C, UEL CE8D5EDC. Case 1/2/5 orchestrators (5EE59E77, 22141D56, A060C9DE, C55FC4F6) all match their SHAs, contain 0 occurrences of transfer_gp_history or isoparametric_gp_transfer, and define transfer_state_fields with compute_tri_gp_coords. The v2 audit test file also passes 8/8 in Muse's run (0.82 s), and the Package 171 qualification suite passes 10/10 (9.58 s)."
+
+    },
+
+    {
+
+      "claim": "The three claimed corrections are present exactly as described",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse diffed the corrected files against the proposal versions. Inventory JSON diff: exactly one change — benchmark_binned_gp_transfer now carries git_tracking_status 'UNTRACKED_LOCAL_ONLY (GAP-TRI-01; absent from committed repo history, not cited as committed provenance)'. Proposal .md diff: exactly three changes — (1) the exclusive re-discretization-plus-interpolation claim is replaced with unisolated-uncertainty wording (Step-1 equilibrium/solver tolerance, float32/%0.7e rounding, mapping artifacts); (2) the 1425070 distinction is now explicit (1425914/1425915/1425158 purged MISSING with Cycles 0-3 CSVs overwritten MISSING, vs 1425070's 61 ODBs ~17.97 GB PRESENT_REMOTE_ONLY, Step-1 content NOT INSPECTED, Cycles 0-59 CSVs overwritten MISSING with only Cycle 60 remaining); (3) GAP-TRI-01 flags the origin file as UNTRACKED_LOCAL_ONLY, not committed provenance, with the defect verified in the four committed orchestrator copies. The v2 audit JSON is unchanged (D14D3C9A...)."
+
+    },
+
+    {
+
+      "claim": "39/39 pytest claim is only partly reproducible from the commit",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran the exact four-file pytest command in its own layout: 33 passed, 6 errors in 30.36 s (handoff claims 39/39 in 39.69 s). The 6 errors are all in tests/unit/test_isoparametric_gp_transfer.py (test_exact_same_mesh_gp_history_identity, ..._without_shortcut, test_same_mesh_modified_coordinates_bypasses_shortcut, test_fail_closed_missing_donor_history_raises_keyerror, test_fail_closed_unresolved_host_element_raises_valueerror, test_contrast_with_old_element_averaging_operator) and all fail at the fixture: load_c5_mesh() raises FileNotFoundError for models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp. The 155_c5_candidate_mesh directory does not exist anywhere in the 25,315-entry tree at this commit (zero CANDIDATE_MESH matches); the deck is local-only. The other 10 isoparametric tests pass. The 39/39 figure is therefore REPORTED_ONLY for those 6 tests; the Stage A-B core (5/5) that this handoff is about is fully reproduced."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-TRI-08",
+
+      "severity": "NOTE",
+
+      "description": "scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by both build_package171_r12.py (L35) and verify_method_c_triangle_gp_stage_ab.py (L40) but does NOT exist in the committed tree at cd683414 (the only spatial_mapping module committed is c3_int_to_c4_spatial_mapping.py). The verify script and the test suite therefore cannot run from a clean checkout; they were executed in the agent's local environment where the module exists untracked. Muse substituted the committed sibling c3_int_to_c4_spatial_mapping.py Mesh2D (same from_inp interface) and the Package 171 bitwise identity reproduced exactly (22B331F3...), which corroborates the result but does not prove the local module is identical. Fix by committing the module or correcting the imports to the committed sibling."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-09",
+
+      "severity": "NOTE",
+
+      "description": "The frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree at cd683414 (also absent at 344f5d4f). The recorded hash CE8D5EDC is correct and independently verified from two committed copies (models/computational_cost_analysis/case3/method_c/f42_mixed_uel.for and the 171 R12 copy, both 29,722 bytes, both CE8D5EDC...), and Muse substituted the committed cost-case3 copy for its test run (5/5 PASS). Fix by committing the file at the cited path or correcting the path to a committed copy."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-10",
+
+      "severity": "NOTE",
+
+      "description": "The 6 isoparametric qualification tests error at their fixture because models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree (the 155 directory does not exist at this commit). The handoff's 39/39 PASSED claim is therefore not reproducible from the commit alone; Muse reproduced 33/39. The 6 tests are pre-existing operator-qualification tests, not Stage A-B artifacts, so this does not affect the Stage A-B verdict. Fix by committing the deck or re-pointing the fixture to a committed C5 mesh."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-11",
+
+      "severity": "NOTE",
+
+      "description": "The phase1b historical-IC comparisons (CYCLE49..52.inp, D:\\mc3_local\\validation_phase1b) depend on local-only files and are not independently reproducible from the commit; they are correctly tagged local_only_not_committed_to_git in the audit JSON, and the legacy-vs-candidate divergences they report are consistent with the independently reproduced per-family breakdowns. No action required beyond preserving the tag."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Carried from the proposal review: Stage C gates on C48->C49, which is milder than the worst-case C49->C50 (40.77 MPa quads / 10.61 MPa tris at C48->C49 vs 62.19 MPa quads / 67.03 MPa tris at C49->C50). A null result at C48->C49 does not bound the worst case. The Stage C handoff must state whether a C49->C50 check is warranted; do not run it without a further review."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Carried from the proposal review: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown (Quad<-Tri H1/3 vs Tri<-Tri H1/3 vs Tri<-Quad bilinear) rather than to the tri fix alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Execute the gated Stage C single-remesh C48->C49 diagnostic: one bounded PBS job comparing the patched operator (isoparametric_gp_transfer with the fail-closed wrapper, in a separate test copy of the Case 3 orchestrator) against the legacy c3_orch.transfer_gp_history run, starting from the verified C48 donor state (phase1d CYCLE48_PHYS.inp + local_windows_full_run CYCLE48_state.json) on the C49 receiver mesh. Frozen UELs CE8D5EDC/D9C47D11 must remain unchanged; do NOT edit scripts/state_transfer/isoparametric_gp_transfer.py or any shared engine. Compare Step-1-Hold RF2, E_frac, E_el, E_tot, SDV1 irreversibility and the energy CSV against the legacy C48->C49 values and the descriptive bands, and attribute any change per family using the Stage B breakdown (Quad<-Tri H1/3 vs Tri<-Tri H1/3 vs Tri<-Quad bilinear). Do NOT run a C49->C50 check without a further review. Also close GAP-TRI-08/-09/-10 by committing the missing files (scripts/state_transfer/c4_to_c5_spatial_mapping.py, the 290 f42_mixed_uel.for, the 155 C5 candidate deck) or correcting the cited paths, and include the corrected SHAs in the handoff. Commit all Stage C artifacts to agy/thesis-chapter-4 and send a handoff to Muse with the commit SHA, the PBS job ID, and the Step-1-Hold comparison table for independent review. Do not consider the goal complete until Muse confirms the Stage C results with a further instruction. The master goal remains OPEN."
+
+}

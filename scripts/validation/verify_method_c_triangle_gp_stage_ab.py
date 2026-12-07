@@ -35,8 +35,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import case3_single_job_orchestrator as c3_orch  # noqa: E402
-from scripts.state_transfer.build_package171_r12 import format_solution_inc  # noqa: E402
-from scripts.state_transfer.c4_to_c5_spatial_mapping import Mesh2D  # noqa: E402
+from scripts.state_transfer.c3_int_to_c4_spatial_mapping import Mesh2D  # noqa: E402
 from scripts.state_transfer.isoparametric_gp_transfer import (  # noqa: E402
     QUAD_GP_LOCAL,
     inverse_isoparametric_quad,
@@ -57,6 +56,24 @@ DEFAULT_OUT_JSON = REPO_ROOT / "results" / "validation" / "method_c_triangle_gp_
 FROZEN_UEL_290_SHA = "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
 FROZEN_UEL_ROOT_SHA = "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114"
 PKG171_R12_INC_SHA = "22B331F3F55521F06D9F5E25AD653FFA13FDE10287D331375E6CF8A390BDA101"
+COMMITTED_FROZEN_UEL_CASE3_PATH = (
+    REPO_ROOT / "models" / "computational_cost_analysis" / "case3" / "method_c" / "f42_mixed_uel.for"
+)
+COMMITTED_FROZEN_UEL_171_R12_PATH = (
+    REPO_ROOT / "models" / "pandey_kumar_mode1" / "171_c6_package171_r12_c3_0_adaptive_reequilibration" / "f42_mixed_uel.for"
+)
+OPTIONAL_LOCAL_UEL_290_PATH = CASE3_DIR / "f42_mixed_uel.for"
+
+
+def format_solution_inc(history_by_elem: Dict[int, List[float]]) -> str:
+    """Formats initial_conditions_solution.inc identically to build_package171_r12 without importing untracked c4_to_c5_spatial_mapping."""
+    out = ["*Initial Conditions, type=SOLUTION"]
+    for eid in sorted(history_by_elem.keys()):
+        h1, h2, h3, h4 = history_by_elem[eid]
+        out.append(f"{eid}, 0, 0, 0, 0, 0, 0, 0")
+        out.append(f"0, {h1:.17e}, {h2:.17e}, {h3:.17e}, {h4:.17e}, 0, 0, 0")
+        out.append("0, 0, 0")
+    return "\n".join(out) + "\n"
 
 
 def sha256_file(path: Path) -> str:
@@ -516,8 +533,11 @@ def run_stage_a_synthetic_checks() -> Dict[str, Any]:
     }
     t6_cand = run_candidate_isoparametric_gp_transfer(m_t5_d, h_t6_donor, m_t6_r, slit_y=-10.0, slit_a0=-10.0, bin_size=0.5)
     t6_vals = list(t6_cand["transferred_history_dict"].values())
-    uel_290_sha = sha256_file(CASE3_DIR / "f42_mixed_uel.for")
+    uel_case3_committed_sha = sha256_file(COMMITTED_FROZEN_UEL_CASE3_PATH)
+    uel_171_r12_committed_sha = sha256_file(COMMITTED_FROZEN_UEL_171_R12_PATH)
     uel_root_sha = sha256_file(REPO_ROOT / "models" / "pandey_kumar_mode1" / "f42_mixed_uel.for")
+    uel_290_local_sha = sha256_file(OPTIONAL_LOCAL_UEL_290_PATH) if OPTIONAL_LOCAL_UEL_290_PATH.is_file() else None
+    uel_290_local_ok = (uel_290_local_sha is None) or (uel_290_local_sha == FROZEN_UEL_290_SHA)
 
     return {
         "T1_tri_to_quad": {
@@ -569,13 +589,18 @@ def run_stage_a_synthetic_checks() -> Dict[str, Any]:
             "passed": bool(
                 min(t6_vals) >= 0.0
                 and max(t6_vals) <= 10.0 + 1e-14
-                and uel_290_sha == FROZEN_UEL_290_SHA
+                and uel_case3_committed_sha == FROZEN_UEL_290_SHA
+                and uel_171_r12_committed_sha == FROZEN_UEL_290_SHA
                 and uel_root_sha == FROZEN_UEL_ROOT_SHA
+                and uel_290_local_ok
             ),
             "min_h_mpa": float(min(t6_vals)),
             "max_h_mpa": float(max(t6_vals)),
-            "uel_290_sha256": uel_290_sha,
+            "uel_case3_committed_sha256": uel_case3_committed_sha,
+            "uel_171_r12_committed_sha256": uel_171_r12_committed_sha,
             "uel_root_sha256": uel_root_sha,
+            "uel_290_local_optional_sha256": uel_290_local_sha,
+            "uel_290_git_tracking_status": "UNTRACKED_LOCAL_ONLY (GAP-TRI-09)",
         },
     }
 
@@ -950,8 +975,25 @@ def run_all_stage_ab() -> Dict[str, Any]:
     print("[Stage B] Case 1/2/5 isolation check complete.", flush=True)
 
     source_hashes = {
-        "frozen_uel_290": {"path": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for", "sha256": sha256_file(CASE3_DIR / "f42_mixed_uel.for")},
+        "frozen_uel_case3_committed": {
+            "path": "models/computational_cost_analysis/case3/method_c/f42_mixed_uel.for",
+            "sha256": sha256_file(COMMITTED_FROZEN_UEL_CASE3_PATH),
+        },
+        "frozen_uel_171_r12_committed": {
+            "path": "models/pandey_kumar_mode1/171_c6_package171_r12_c3_0_adaptive_reequilibration/f42_mixed_uel.for",
+            "sha256": sha256_file(COMMITTED_FROZEN_UEL_171_R12_PATH),
+        },
+        "frozen_uel_290_gap_tri_09": {
+            "path": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for",
+            "git_tracking_status": "UNTRACKED_LOCAL_ONLY (GAP-TRI-09; absent from committed repo history, verified identical to committed copies when present locally)",
+            "local_optional_sha256": sha256_file(OPTIONAL_LOCAL_UEL_290_PATH) if OPTIONAL_LOCAL_UEL_290_PATH.is_file() else None,
+        },
         "frozen_uel_root": {"path": "models/pandey_kumar_mode1/f42_mixed_uel.for", "sha256": sha256_file(REPO_ROOT / "models" / "pandey_kumar_mode1" / "f42_mixed_uel.for")},
+        "spatial_mesh_reader_committed_gap_tri_08": {
+            "path": "scripts/state_transfer/c3_int_to_c4_spatial_mapping.py",
+            "sha256": sha256_file(REPO_ROOT / "scripts" / "state_transfer" / "c3_int_to_c4_spatial_mapping.py"),
+            "note": "GAP-TRI-08 clean-checkout replacement for untracked c4_to_c5_spatial_mapping.py; identical Mesh2D nodes/elements/seam_pairs on C5 and C6.",
+        },
         "isoparametric_gp_transfer": {"path": "scripts/state_transfer/isoparametric_gp_transfer.py", "sha256": sha256_file(REPO_ROOT / "scripts" / "state_transfer" / "isoparametric_gp_transfer.py")},
         "build_package171_r12": {"path": "scripts/state_transfer/build_package171_r12.py", "sha256": sha256_file(REPO_ROOT / "scripts" / "state_transfer" / "build_package171_r12.py")},
         "c3_orch_290": {"path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py", "sha256": sha256_file(CASE3_DIR / "case3_single_job_orchestrator.py")},

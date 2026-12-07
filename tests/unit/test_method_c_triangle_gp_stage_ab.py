@@ -19,8 +19,11 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.validation.verify_method_c_triangle_gp_stage_ab import (  # noqa: E402
+    COMMITTED_FROZEN_UEL_171_R12_PATH,
+    COMMITTED_FROZEN_UEL_CASE3_PATH,
     FROZEN_UEL_290_SHA,
     FROZEN_UEL_ROOT_SHA,
+    OPTIONAL_LOCAL_UEL_290_PATH,
     PKG171_R12_INC_SHA,
     run_candidate_isoparametric_gp_transfer,
     run_stage_a_synthetic_checks,
@@ -107,5 +110,8 @@ def test_stage_b_case125_isolation_and_frozen_uels() -> None:
         assert row["defines_transfer_state_fields"] is True
         assert row["uses_compute_tri_gp_coords"] is True
 
-    assert sha256_file(REPO_ROOT / "models" / "pandey_kumar_mode1" / "290_method_c_case3" / "f42_mixed_uel.for") == FROZEN_UEL_290_SHA
+    assert sha256_file(COMMITTED_FROZEN_UEL_CASE3_PATH) == FROZEN_UEL_290_SHA
+    assert sha256_file(COMMITTED_FROZEN_UEL_171_R12_PATH) == FROZEN_UEL_290_SHA
     assert sha256_file(REPO_ROOT / "models" / "pandey_kumar_mode1" / "f42_mixed_uel.for") == FROZEN_UEL_ROOT_SHA
+    if OPTIONAL_LOCAL_UEL_290_PATH.is_file():
+        assert sha256_file(OPTIONAL_LOCAL_UEL_290_PATH) == FROZEN_UEL_290_SHA

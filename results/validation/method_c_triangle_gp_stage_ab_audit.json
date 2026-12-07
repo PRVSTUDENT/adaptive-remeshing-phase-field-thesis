@@ -1,6 +1,6 @@
 {
   "audit_id": "METHOD-C-TRIANGLE-GP-STAGE-AB-20261206",
-  "generated_utc": "2026-12-06T21:46:34.677400+00:00",
+  "generated_utc": "2026-12-07T05:33:37.471223+00:00",
   "governance": {
     "hpc_submissions": 0,
     "uel_edits": 0,
@@ -10,13 +10,27 @@
     "causal_evidence_status": "PLANNED (Stage A-B offline only; downstream Step-1-Hold solver check deferred to Stage C pending independent review)"
   },
   "source_hashes": {
-    "frozen_uel_290": {
-      "path": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for",
+    "frozen_uel_case3_committed": {
+      "path": "models/computational_cost_analysis/case3/method_c/f42_mixed_uel.for",
       "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    "frozen_uel_171_r12_committed": {
+      "path": "models/pandey_kumar_mode1/171_c6_package171_r12_c3_0_adaptive_reequilibration/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    "frozen_uel_290_gap_tri_09": {
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for",
+      "git_tracking_status": "UNTRACKED_LOCAL_ONLY (GAP-TRI-09; absent from committed repo history, verified identical to committed copies when present locally)",
+      "local_optional_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
     },
     "frozen_uel_root": {
       "path": "models/pandey_kumar_mode1/f42_mixed_uel.for",
       "sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114"
+    },
+    "spatial_mesh_reader_committed_gap_tri_08": {
+      "path": "scripts/state_transfer/c3_int_to_c4_spatial_mapping.py",
+      "sha256": "109B01623F2C24FE1B66C17F62812D575FEFB72AB700F8979B829B85D2DDBBD8",
+      "note": "GAP-TRI-08 clean-checkout replacement for untracked c4_to_c5_spatial_mapping.py; identical Mesh2D nodes/elements/seam_pairs on C5 and C6."
     },
     "isoparametric_gp_transfer": {
       "path": "scripts/state_transfer/isoparametric_gp_transfer.py",
@@ -91,8 +105,11 @@
       "passed": true,
       "min_h_mpa": 0.0,
       "max_h_mpa": 10.0,
-      "uel_290_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
-      "uel_root_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114"
+      "uel_case3_committed_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "uel_171_r12_committed_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "uel_root_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+      "uel_290_local_optional_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "uel_290_git_tracking_status": "UNTRACKED_LOCAL_ONLY (GAP-TRI-09)"
     }
   },
   "stage_b_mixed_mesh_transitions": [
