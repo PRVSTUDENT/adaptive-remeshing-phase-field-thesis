@@ -1,0 +1,350 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-F1642-PKG-20261207-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-METHODC-F1642-PKG-20261207-001",
+    "task_id":  "METHOD-C-F1642-PACKAGE-BUILD-20261207",
+    "title":  "Independent Scientific Review of Offline F1642 (295) CP02-\u003eC6 Option C Symmetric Mean + 3-Layer UMATELEM SDV Executable Package (0 HPC)",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "method_c_c5_c6_f1640_package_build",
+                              "numerical_uncertainty":  "100% OFFLINE executable package build and local dry-run for candidate F1642_C6_CP02_HELD_LOAD_OPT_C in separate test copy models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/ (0 PBS submissions, 0 solver runs, 0 datachecks, 0 edits to frozen UEL CE8D5EDC, shared engines, package 294, or opdef registration_status, 0 fabricated receipts; GAP-F1640-10 preserved OPEN). Built from pinned CP02 donor (1419499) at held uy=0.0018653125442191958 mm (0.0 nm advance), single unmodified SpatialTransferMapper(nx=50) base map overriding ONLY Node 7685 (0.04025, 0.050) to Option C symmetric mean 0.5*(6437+6551), plus verified zero-stress 3rd layer UMATELEM CPE4 companion visualizer (*Element Output, elset=UMATELEM -\u003e SDV) exercising SUBROUTINE UMAT in frozen f42_mixed_uel.for. Whether F1642 converges on C6 remains PLANNED/UNRESOLVED until this package is reviewed AND GAP-F1640-10 is repaired or explicitly decided by the user.",
+                              "expected_numerical_result":  "Independent critical review of commit 305428180b222903c517edd15fb80d228c9360a3 verifying: (1) all 18 package files (deterministic manifests PACKAGE_MANIFEST 3C9700A8..., authorization 9952369C..., 18/18 rebuild byte parity, zero __pycache__); (2) strict single-variable isolation vs package 294 (ONLY Node 7685 changed to exact symmetric mean; all 15,558 other nodes and all 61,008 GP histories H0 identical; package 294 untouched); (3) t0 metrics matching reviewed nx=50 matrix (E_tot +0.5058%, psi_max 87.90 kN/mm^2, 6,693 exceeding GPs, 1,302 free nodes, max|dd| 7.5521e-3) and GAP-F1640-DIAG-01..03 clarifications; (4) 3-layer UMATELEM COMPANION_UMAT *Depvar 20 + *Element Output, elset=UMATELEM -\u003e SDV across all 5 decks and driver._deck() closing GAP-F1640-EXEC-04 with frozen UEL CE8D5EDC unchanged; (5) 34/34 pytest + 3/3 PS1 suites PASS; and (6) exact next bounded action (explicit GAP-F1640-10 governance decision/repair before any F1642 datacheck or PBS submission) keeping master_goal_status=OPEN.",
+                              "indicator_type":  "F1852_MEASURED_DRIVER",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "causal_evidence_status":  "PLANNED"
+                          },
+    "commit_sha":  "305428180b222903c517edd15fb80d228c9360a3",
+    "branch":  "agy/thesis-chapter-4",
+    "canonical_rules_sha256":  "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+    "master_goal_status":  "OPEN",
+    "execution_boundary":  {
+                               "mode":  "OFFLINE_PACKAGE_BUILD_AND_DRY_RUN_ONLY",
+                               "package_dir":  "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1",
+                               "job_id":  "F1642_C6_CP02_HELD_LOAD_OPT_C",
+                               "pbs_submissions":  0,
+                               "solver_runs":  0,
+                               "datachecks":  0,
+                               "frozen_uel_edited":  false,
+                               "frozen_uel_sha256":  "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+                               "shared_engines_edited":  false,
+                               "package_294_untouched":  true,
+                               "package_294_manifest_sha256":  "C744201F73BEC4F9B31930AE82394918B508E9E233499540F4267041E931E7CB",
+                               "opdef_registration_status_untouched":  true,
+                               "receipts_fabricated":  0,
+                               "gap_f1640_10_status":  "OPEN"
+                           },
+    "predecessor_reviews":  [
+                                {
+                                    "handoff_id":  "HND-METHODC-F1640-PKG-20261207-001",
+                                    "decision":  "APPROVE",
+                                    "sha256":  "F9B0EA7616A601FACC5A8B091A51B245B2BE18797640EB1F7DF2E9E057306493"
+                                },
+                                {
+                                    "handoff_id":  "HND-METHODC-F1640-GAPS-20261207-001",
+                                    "decision":  "APPROVE",
+                                    "sha256":  "979BD99D421AF27197C15135A432E3BF3BD56891AFBD72FC8DB608A9757F6510"
+                                },
+                                {
+                                    "handoff_id":  "HND-METHODC-F1640-EXEC-20261207-001",
+                                    "decision":  "APPROVE",
+                                    "sha256":  "F55FCE8AE421549B272DC1F0AFC4A9C55F142F487439F5112FAB242806378EE2"
+                                },
+                                {
+                                    "handoff_id":  "HND-METHODC-F1640-DIAG-20261207-001",
+                                    "decision":  "APPROVE",
+                                    "sha256":  "6844314BBCBC97133B86FEA703E6F018D3B2AE8EB0B61C925E32F313EDF5DBF9",
+                                    "original_utf16_sha256":  "E3F8BB95881EE101015A3D6AAFFCEEBBA7E2ED4F53EE6C7859CE8F73C99EA3A0"
+                                }
+                            ],
+    "f1642_package_summary":  {
+                                  "package_manifest_sha256":  "3C9700A81BD41101E4FC83BE2291933086EF38116572CD55362876FF3D598125",
+                                  "authorization_manifest_sha256":  "9952369CEC8F8DCCF127FE310E2F7CF612A71D5CE23E8EF734C79C18E8360408",
+                                  "file_count":  18,
+                                  "rebuild_byte_parity":  "18/18 byte-identical, zero __pycache__",
+                                  "donor":  "CP02 (1419499.mmaster02), held uy=0.0018653125442191958 mm, 0.0 nm advance, 0 C5 KKT exact-free-solve nodes",
+                                  "node_7685_option_c":  {
+                                                             "mapper_basis":  "Single unmodified SpatialTransferMapper(nx=50) base map (GAP-F1640-DIAG-01); ONLY Node 7685 differs from package 294 across all 15,559 nodes; initial_conditions_solution.inc bitwise identical to 294 (71D0F079...)",
+                                                             "host_6437_lower_u_mm":  [
+                                                                                          -0.00044496756465910951,
+                                                                                          0.00080999571335836282
+                                                                                      ],
+                                                             "host_6437_lower_d":  0.64846262275928257,
+                                                             "host_6551_upper_u_mm":  [
+                                                                                          -0.00043123454018186003,
+                                                                                          0.0011220603917251649
+                                                                                      ],
+                                                             "host_6551_upper_d":  0.64412139887550568,
+                                                             "option_c_u_mm":  [
+                                                                                   -0.00043810105242048477,
+                                                                                   0.00096602805254176387
+                                                                               ],
+                                                             "option_c_d":  0.64629201081739418
+                                                         },
+                                  "t0_metrics_verified":  {
+                                                              "nodes_mapped":  15559,
+                                                              "rejected_nodes":  0,
+                                                              "slit_flank_violations":  0,
+                                                              "nonuniform_h_pct":  100,
+                                                              "e_elas_drift_pct":  0.6814,
+                                                              "e_frac_drift_pct":  0.0003,
+                                                              "e_tot_drift_pct":  0.5058,
+                                                              "int_h_drift_pct":  -0.003319,
+                                                              "psi_max_kN_per_mm2":  87.8992,
+                                                              "psi_exceeding_h0_gp_count_nx50":  6693,
+                                                              "d0_h0_pdas_free_nodes":  1302,
+                                                              "d0_h0_exact_free_solve_max_abs_dd":  0.00755209587052752
+                                                          },
+                                  "odb_sdv_upgrade_gap_f1640_exec_04":  {
+                                                                            "layer_3":  "*Element, type=CPE4, elset=UMATELEM (IDs 30505..45756 = 2*15252 + eid)",
+                                                                            "section_and_material":  "*Solid Section, elset=UMATELEM, material=COMPANION_UMAT; *User Material, constants=3 -\u003e 210.0, 0.3, 15252.0; *Depvar -\u003e 20",
+                                                                            "output_card":  "*Element Output, elset=UMATELEM -\u003e SDV across all 5 .inp decks and driver._deck() (replaces ineffective MECH_QUADS SDV)",
+                                                                            "frozen_uel_umat_abi":  "Matches SUBROUTINE UMAT lines 839-907 of frozen f42_mixed_uel.for (CE8D5EDC...): zero stress, SSE=0, DDSDDE_ii=1e-11, exports SDV1/2/14/15/16/17/18/19/20; matches extract_package148_iteration.py lines 149-180."
+                                                                        },
+                                  "gap_clarifications":  {
+                                                             "GAP_F1640_DIAG_01":  "Mapper basis explicitly documented (nx=50 -\u003e 6,693 exceeding GPs vs nx=120 -\u003e 6,700).",
+                                                             "GAP_F1640_DIAG_02":  "Footnote disambiguating KKT exact-free-solve count (0) vs CP01 driver active-set bookkeeping (11,428 = 13,278 - 1,850).",
+                                                             "GAP_F1640_DIAG_03":  "RF2_est basis documented (0.17077 kN scaled from Outer-1 0.180096 kN vs 0.17016 kN from CP02 0.179443 kN).",
+                                                             "GAP_F1640_EXEC_02":  "Strict all-outer raw healing \u003e= -1e-6 explicitly enforced in manifest and authorization acceptance.",
+                                                             "GAP_F1640_EXEC_04":  "3-layer UMATELEM COMPANION_UMAT ODB SDV output implemented in all 5 decks and driver._deck().",
+                                                             "GAP_F1640_10":  "Preserved OPEN: no datacheck or PBS submission authorized until package review approves AND GAP-F1640-10 is repaired or explicitly decided by the user."
+                                                         },
+                                  "resources_and_gates":  "1 CPU serial, 16 GB, 8 h, entry_imfdfkmq, max_outer 140, --no-anderson, max_submissions 1, automatic_retry false; Delta d \u003c= 1e-5, Delta u \u003c= 1e-9 mm, Delta H \u003c= 1e-4 kN/mm^2, KKT \u003c= 1e-6, strict all-outer raw healing \u003e= -1e-6, |Delta RF2| \u003c= 2%, |Delta E_tot| \u003c= 2% vs CP02."
+                              },
+    "tests_run":  {
+                      "pytest_6_suites":  "34 passed in 97.83s (0:01:37) — includes 6 new F1642 tests (18/18 rebuild byte parity, zero __pycache__, Node 7685 Option C + 15,558-node parity vs 294, t0 matrix match, UMATELEM SDV deck synthesis, mode1_execution_gate.validate_manifest, package 294 immutability)",
+                      "test_bridge_research_contract":  "ALL 49 CHECKS PASS",
+                      "test_agy_policy":  "PASS",
+                      "test_bridge_thesis_review":  "ALL THESIS BRIDGE TESTS PASS"
+                  },
+    "artifact_manifest":  [
+                              {
+                                  "path":  "docs/validation/METHOD_C_F1642_PACKAGE_BUILD_AND_DRY_RUN_REPORT.md",
+                                  "sha256":  "F886D6F5740505D7AC729F8D567C93D0EBEC0E9B62F5A3729B7D5F5E63589B0F",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/docs/validation/METHOD_C_F1642_PACKAGE_BUILD_AND_DRY_RUN_REPORT.md"
+                              },
+                              {
+                                  "path":  "results/validation/method_c_f1642_package_dry_run_validation.json",
+                                  "sha256":  "4BD7F2E77F122DD072442CE5C43E5A5456BC2035E23CC23C83917CEC735D93A2",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/results/validation/method_c_f1642_package_dry_run_validation.json"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/PACKAGE_MANIFEST.json",
+                                  "sha256":  "3C9700A81BD41101E4FC83BE2291933086EF38116572CD55362876FF3D598125",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/PACKAGE_MANIFEST.json"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/F1642_C6_CP02_HELD_LOAD_OPT_C_AUTHORIZATION.json",
+                                  "sha256":  "9952369CEC8F8DCCF127FE310E2F7CF612A71D5CE23E8EF734C79C18E8360408",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/F1642_C6_CP02_HELD_LOAD_OPT_C_AUTHORIZATION.json"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/driver_f1642_cp02_c6_opt_c_coupled_pdas.py",
+                                  "sha256":  "0863D80C35AEE25E8187281169B626ACD19C2248676997C7C632C17992DE9AE3",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/driver_f1642_cp02_c6_opt_c_coupled_pdas.py"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/submit_F1642_C6_CP02_HELD_LOAD_OPT_C.pbs",
+                                  "sha256":  "54B5EAB4D457A9A3ED11BBE99ACAFA0EE886198EA5FE84D8792DCA034E8554D6",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/submit_F1642_C6_CP02_HELD_LOAD_OPT_C.pbs"
+                              },
+                              {
+                                  "path":  "scripts/validation/build_f1642_cp02_c6_opt_c_package.py",
+                                  "sha256":  "9CFB14F90AB455B3BAAE56648D6667DDAABF5717D461205B138FA552F2ED707A",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/scripts/validation/build_f1642_cp02_c6_opt_c_package.py"
+                              },
+                              {
+                                  "path":  "tests/unit/test_f1642_cp02_c6_opt_c_package.py",
+                                  "sha256":  "151AFA8745A3C50E754D5574CBBEAC315A1EE4439AAB6A70D5F2209E5C411A26",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/tests/unit/test_f1642_cp02_c6_opt_c_package.py"
+                              },
+                              {
+                                  "path":  "project_coordination/bridge_thesis_review/HND-METHODC-F1640-DIAG-20261207-001.validated-response.json",
+                                  "sha256":  "6844314BBCBC97133B86FEA703E6F018D3B2AE8EB0B61C925E32F313EDF5DBF9",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/project_coordination/bridge_thesis_review/HND-METHODC-F1640-DIAG-20261207-001.validated-response.json"
+                              },
+                              {
+                                  "path":  "project_coordination/sessions/2026-12-07_gemini-antigravity_method_c_f1642_package_build.md",
+                                  "sha256":  "457A5B11CAEA6F072E2F29C2A2434FA9F5FEDC14DFA3EB7AD51D63F9C52FD33A",
+                                  "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/305428180b222903c517edd15fb80d228c9360a3/project_coordination/sessions/2026-12-07_gemini-antigravity_method_c_f1642_package_build.md"
+                              }
+                          ],
+    "questions_for_reviewer":  [
+                                   "1. Do you APPROVE the offline F1642 (295) package at commit 305428180b222903c517edd15fb80d228c9360a3 (18 deterministic files, Option C symmetric mean at Node 7685 with 15,558-node + H0 parity vs 294, reviewed t0 matrix match, 3-layer UMATELEM COMPANION_UMAT ODB SDV upgrade closing GAP-F1640-EXEC-04, GAP-F1640-DIAG-01..03 clarifications, and 34/34 pytest)?",
+                                   "2. Since GAP-F1640-10 remains OPEN (signed-receipt dispatcher deadlock vs unsigned UI bridge), what exact next bounded step do you direct: (a) pause for explicit user governance decision/repair on GAP-F1640-10 before any F1642 datacheck or PBS submission, (b) scope a bounded offline GAP-F1640-10 repair proposal, or (c) execute another offline diagnostic (e.g., Stage C C48-\u003eC49) while awaiting user decision on GAP-F1640-10?"
+                               ],
+    "response_requirements":  "Return exactly ONE json-fenced JSON object (no surrounding prose) following INDEPENDENT_STRUCTURED_REVIEW_V1 with matching protocol, correlation_id=HND-METHODC-F1642-PKG-20261207-001, task_id=METHOD-C-F1642-PACKAGE-BUILD-20261207, goal_id=METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, canonical_rules_sha256=2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355, decision, review_summary, evidence, gaps, next_operation.research_contract, master_goal_status (OPEN), and next_instruction_to_antigravity."
+}
+
+BRIDGE_RULES_SHA256: 2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355
+BRIDGE_POLICY_SHA256: BD2188A66E539C822DD7DABABCCA5997561378694EF69ADFC60C346A2B385091
+---------------- BRIDGE CONTROLLER RULES ----------------
+# Current routing clarification — 6 December 2026
+The policy JSON is authoritative for allowed goal identities. Its primary research goal is
+METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; the older complex-model goal below is historical
+campaign context, not an instruction to replace a request's goal. For user-requested
+document reviews matching ^THESIS_[A-Z0-9_]+_V[1-9][0-9]*$ (including
+THESIS_CHAPTER3_METHODA_V1, THESIS_THREE_WAY_REVIEW_V1, and THESIS_FULL_REVIEW_V1), the
+same guarded transport, correlation, freshness and one-response rules apply. This is a
+separate document-review lane: method THESIS_REVIEW, operation thesis_chapter_review,
+thesis_chapter_correction or wait; indicator_type NOT_APPLICABLE, indicator_role
+DOCUMENT_REVIEW, causal_evidence_status MISSING. Numerical uncertainty and expected result
+describe evidence verification, never invented simulations. A review does not authorize
+HPC, change physics or close any research goal. Match goal_id to the request
+research_contract in both reply and continuation. For COMPLETE, set master_goal_status=COMPLETE
+and provide acceptance evidence; otherwise set master_goal_status=OPEN and MUST include BOTH
+non-empty next_instruction_to_antigravity AND top-level next_operation JSON object (with
+goal_id matching the request, method=THESIS_REVIEW, operation=thesis_chapter_correction|
+thesis_chapter_review|wait, numerical_uncertainty >=12 chars, expected_numerical_result >=12
+chars, indicator_type=NOT_APPLICABLE, indicator_role=DOCUMENT_REVIEW,
+causal_evidence_status=MISSING) — even when decision is APPROVE. Omitting next_operation or
+returning it as a bare string fails validation. Any instruction below to complete the
+Method C demo governs Method C research goals only. Old transactions retain the rules and
+hashes under which they were published.
+# Campaign scope update — 25 November 2026
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+The user supplied HND-METHOD-C-COMPLEX-001 and dispatched a sequential campaign
+of three complex models under Method C: Problem 1 (inclined notch + two holes
+in series), Problem 2 (double notch with cracks growing toward each other), and
+Problem 3 (inclined notch + hole under combined tension + shear).
+Local PC only, 0 PBS, cumulative 73 preserved; do not touch job 1424916.
+Existing force/no-healing thresholds (+/-5% gate) and bitwise frozen UEL
+CE8D5EDC remain unchanged. Narrow damage-following band, cKDTree transfer.
+Commit/push each cycle, publish mesh/damage views with pinned manifests.
+Stall checks: 2-hour increment inactivity, 8-hour cycle limit, 4-hour agent
+progress. Preserve evidence and use guarded review dispatch; no automatic retry.
+Independent review required after each problem before proceeding to the next.
+The master goal is achieved when all three problems are independently reviewed
+and approved. Old transactions retain their original rules/hash, unchanged.
+The historical policy below remains applicable where consistent with this
+explicit user scope update; references limiting scope to previous campaigns
+do not govern this active sequential campaign.
+
+Instructions for Method C incremental adaptive remeshing across load steps with state and history transfer on the Mode-I demonstration case, following the 19 Nov 2026 supervisor meeting.
+# Standing research execution and JOB-FIRST / REPORT-AFTER POLICY
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+
+## Scope and evidence
+- Primary work: Method C incremental adaptive remeshing and state transfer on the Mode-I
+  demonstration benchmark (1x1 mm plate with edge notch and hole ahead of crack line).
+- One shared remeshing engine (F1852 driver: damage envelope when max damage >= 0.5,
+  else native MISESERI only if its audit gate passes). Keep damage and native
+  stress-error provenance distinct. No manually seeded future crack corridors.
+- Fixed-load state transfer re-equilibration (clearing the C5->C6 blocker) and forward crack
+  propagation under advancing load.
+- Method A F1852 on Cases 1/2/3/5 is sufficient per the user's supervisor report;
+  reuse it unchanged. Do not reopen four-case optimization, the L-panel, new
+  benchmarks, validation beyond this demo or the parked uniform 5% error target.
+- Prioritize the unresolved Package 171 C5->C6 fixed-load re-equilibration; test
+  Gauss-point history smoothing as a hypothesis, not an established cause.
+  Then demonstrate crack growth after transfer and multiple incremental remeshes.
+- Loop: solve -> extract SDV1 damage and MISESERI -> evaluate remeshing -> remesh
+  if indicated -> transfer displacement/damage/history -> re-equilibrate at the
+  same load -> advance load. Never skip transfer merely to meet a deadline.
+- Proposed geometry (requires confirmation): 1x1 mm plate, 0.5 mm notch at y=0.5,
+  hole centre (0.75,0.5) mm, r=0.1 mm. Proposed EDGE_PULL loading: u2=0.005 mm,
+  then 4-6 increments to 0.01 mm. Generated artifacts alone do not confirm a proposal.
+- Meeting outputs are authorized: mesh/damage animations, load-displacement,
+  crack-length/load, element-count/load plots and a short write-up/slides for
+  2 Dec 2026 at 13:00 Europe/Berlin. Research freeze 13 Dec 2026; thesis writing
+  follows the freeze, submission 13 Jan 2027. Dates do not waive scientific gates.
+- Inspect authentic artifacts before claims; label DIRECTLY_VERIFIED, REPORTED_ONLY,
+  INFERRED or MISSING. No fabricated hashes, receipts, or links.
+- Every handoff supplies commit-pinned evidence and verifiable numerical audits:
+  load/increment, donor step/frame/time cutoff and hash, transferred fields,
+  source/input/mesh hashes, force and energy continuity, no-healing checks,
+  mesh quality, element count, walltime and CPU cost. Later fields are held out.
+- The reported C4->C5 job 1419269 result (-1.33% force, +0.16% energy, no healing)
+  is a comparison requiring source verification, not a new acceptance threshold
+  or proof that C5->C6 works. Preserve distinct donor/checkpoint identities.
+- Publish state-specific mesh/damage images and numerical audits before review,
+  with repository paths, verified commit-pinned URLs and artifact/source hashes.
+  Reviewers inspect images and corroborate numerical results. Routine unchanged
+  F1852 reuse requires no new Cases 1/2/3/5 meshes. Missing evidence stays MISSING.
+- Fixed-load equilibration, solver Exit0, generated meshes and passing software
+  tests alone do not prove forward propagation or a completed Method C loop.
+  If blocked, report a partial demonstration and its exact unresolved failure.
+
+## Required request/reply contract
+- Canonical machine scope: .agents/scripts/bridge_research_policy.json.
+- AGY request: UTF-8 plain text, first line [BRIDGE_HANDOFF_ID=HND-<unique-id>],
+  next line protocol, then standalone JSON object with matching protocol,
+  correlation_id, task_id and research_contract; evidence follows unchanged.
+- research_contract fields: goal_id from the request research_contract, method and operation from policy,
+  numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role,
+  causal_evidence_status=PLANNED|MISSING|VERIFIED.
+- ChatGPT: return exactly ONE json-fenced JSON object; no prose, headings, tables,
+  citations outside JSON or trailing Finished. Copy protocol/correlation_id/task_id;
+  echo canonical_rules_sha256 from BRIDGE_RULES_SHA256 and the request research_contract goal_id.
+- Independent decision: APPROVE|REJECT|INSUFFICIENT_EVIDENCE only. Include concise
+  review_summary, evidence/gaps, master_goal_status and one precise
+  next_instruction_to_antigravity. If OPEN, top-level next_operation is MANDATORY and MUST
+  be a JSON object (either flat 8-field research_contract or {"research_contract":{...}})
+  matching request goal_id and policy scope; never omit next_operation or send a bare
+  string, even when decision=APPROVE. Supervisors retain action=DIAGNOSE|CONTINUE|WAIT|STOP
+  and instruction too. Put any Finished inside JSON.
+- ChatGPT emits inner review JSON only; Tampermonkey supplies the outer
+  bridge_handoff_id/status/copied_at/response_chars/response wrapper. Validate both
+  identities and freshness. Transport OK is not scientific APPROVE or signed provenance.
+
+## Single-response completion requirement (Muse / ChatGPT)
+- The bridge copies only the FIRST assistant response. Muse / ChatGPT MUST place
+  the complete review AND the executable continuation directive in that FIRST
+  and ONLY assistant message: exactly one json-fenced JSON object, no surrounding
+  prose. Do not send an acknowledgement, progress message, partial review or
+  separate follow-up response. Finish evidence inspection before responding.
+- Include decision, review_summary, evidence/gaps, master_goal_status,
+  next_instruction_to_antigravity and next_operation together in that same object,
+  preserving the protocol, correlation_id, task_id and canonical rules hash.
+  Never promise to provide the next instruction later or require a second reply.
+- While master_goal_status is OPEN, next_instruction_to_antigravity MUST give a
+  concrete bounded next operation, its inputs, measurable completion check and
+  applicable execution limits, AND top-level next_operation MUST be emitted as an 8-field
+  research_contract JSON object (goal_id, method, operation, numerical_uncertainty,
+  expected_numerical_result, indicator_type, indicator_role, causal_evidence_status).
+  Do NOT close the JSON object after next_instruction_to_antigravity without next_operation.
+  A review decision alone is incomplete; APPROVE does not itself allocate PBS submissions
+  or waive gates.
+- If continuation is genuinely blocked, include the exact blocker and resume
+  condition in the SAME response, with the applicable WAIT/STOP instruction.
+  Do not tell AGY to stand by for another assistant message or a manual paste
+  of instructions omitted from the first response.
+- Before sending, verify the single JSON object contains both the review and
+  the next instruction. Treat missing continuation fields as an incomplete reply;
+  preserve it for owner reconciliation, never infer scientific approval or replay
+  an ambiguous transaction automatically.
+
+## Continuation and execution safety
+- While goal <> achieved (master goal OPEN), repeat the complete bridge loop:
+  AGY -> PAD -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_request.ready
+  -> ChatGPT/Muse -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_response.ready
+  -> AGY;
+  send, await matching completed response, validate, apply next operation, repeat.
+  Finished/commit/subtask closeout never means GOAL_COMPLETE. For the Method C demo,
+  completion requires independently reviewed master criteria: fixed-load transfer
+  continuity/no healing under preserved thresholds; forward crack growth after
+  transfer; multiple load increments with multiple remesh/transfer cycles; and
+  authentic mesh/damage/path, response and measured cost evidence. Four historical
+  Method A meshes do not establish Method C completion.
+- Exactly one PAD flow consumer; reuse the visible runtime. Never replay pending
+  requests, responses, locks or ambiguous receipts. Real paste into live composer
+  must arm Tampermonkey; file existence is not proof of send. No extra Enter.
+- Genuine safety/ownership/auth/quota/transport block: preserve transaction and
+  OPEN goal, report exact blocker/resume condition; no blind retries/account rotation.
+- Preserve frozen UEL CE8D5EDC, thresholds, scientific review, registered exact HPC budget,
+  real datacheck/notifications/live resources and once-only accounting. Execute only
+  through scripts/hpc/Invoke-Mode1Execution.ps1. No direct qsub, qdel/qmove, duplicate
+  jobs, blanket batch authorization or administrative human-permit/enrollment loops.
+- Live task/session/history remains in project_coordination/. Technical schema
+  checks never establish numerical acceptance or bypass authenticated controller gates.
+## Rules revision and pending transactions
+- A rules update governs future publications. Preserve every already-published
+  request, embedded rules/hash, packet context, response and lock unchanged.
+  Validate its reply against its original packet context; never silently rehash,
+  rewrite, replay or invent a replacement approval. A stale-policy gate requires
+  explicit reconciliation by the transaction owner, with evidence preserved.
+- This plan does not allocate an unspecified PBS budget. Keep exact named scope,
+  resources, submission cap and consumed count visible before qualified execution.
+Canonical source: .agents/scripts/bridge_rules.txt; deployed copy must match.
+---------------- END BRIDGE CONTROLLER RULES ----------------

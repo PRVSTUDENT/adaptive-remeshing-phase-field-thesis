@@ -1,0 +1,243 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-F1642-PKG-20261207-001",
+
+  "task_id": "METHOD-C-F1642-PACKAGE-BUILD-20261207",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_c5_c6_f1640_offline_diagnostic_and_followup_definition",
+
+      "numerical_uncertainty": "100% OFFLINE bounded GAP-F1640-10 repair proposal definition (0 PBS submissions, 0 solver runs, 0 datachecks, 0 edits to frozen UEL CE8D5EDC, shared engines, package 294, package 295, or opdef registration_status, 0 fabricated receipts; GAP-F1640-10 preserved OPEN until the proposal is reviewed AND the user explicitly decides). Define the repair for the signed-receipt dispatcher deadlock (20.96 MB inline packet, hardcoded 5 min timeout, commit-6ebc669c6 provenance deadlock vs attest_review.py): bounded evidence payload (hashes + file references instead of full inline evidence text), timeout change, Tampermonkey outer-JSON provenance capture (reviewer identity, correlation/fingerprint/reviewed hashes, rationale, assistant message ID, conversation URL), and Ed25519 signing-key wiring, with a validation plan (dry-run review_dispatcher --check-review against the two committed validated bridge reviews) and the exact code diffs as a proposal, NOT applied. Whether the F1642 execution path unblocks remains PLANNED/UNRESOLVED until the proposal is reviewed and GAP-F1640-10 is repaired or explicitly decided by the user.",
+
+      "expected_numerical_result": "Deliver a non-executable GAP-F1640-10 repair proposal document (bounded payload design, timeout, provenance capture, signing-key wiring, validation plan, exact proposed diffs, rollback) for independent review, with pinned SHAs for every referenced file and an explicit statement that no dispatcher, controller, or opdef file is modified by the proposal itself, and submit it for independent review before any F1642 datacheck or PBS submission is proposed.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent critical review of commit 305428180b222903c517edd15fb80d228c9360a3 ('val(method_c): build offline F1642 (295) CP02->C6 Option C + 3-layer UMATELEM SDV package and dry-run audit (0 HPC)'). Muse verified all 10 artifact SHAs, confirmed the offline boundary in the diff (32 files, all additions plus coordination bookkeeping; no package 294, opdef, ledger, UEL, state_transfer, or controller change), and independently re-verified the package's two central claims by direct computation: strict single-variable isolation (the 294-vs-295 nodal CSVs differ in exactly ONE row each — Node 7685 only — and Node 7685 equals the exact symmetric mean of LOWER 6437 / UPPER 6551 to <1e-15, with the GP-history .inc bitwise identical at 71D0F079) and the 3-layer UMATELEM upgrade (CPE4 overlay 30505..45756 in all 5 decks sharing exactly the physical elements' nodes, *User Material 210.0/0.3/15252.0, *Depvar 20, *Element Output elset=UMATELEM -> SDV in all 5 decks and driver._deck() L322, MECH_QUADS SDV card replaced, *Node Output U/RF retained; the UMAT source itself verified zero-stress with DDSDDE diag 1e-11 and STATEV exports SDV1/2/14/15/16/17/18/19/20, and the extractor's overlay contract at L149-180 matches). The t0 metrics match the reviewed nx=50 matrix exactly, GAP-F1640-DIAG-01..03 are genuinely closed by the report's clarifications, and all 6 new F1642 tests pass in Muse's layout (including rebuild byte parity via the build script); the full 34-test count is corroborated (32 passed directly, 2 git-check tests failing only because the scratch layout is not a git checkout, both corroborated via the commit tree). GAP-F1640-EXEC-04 is CLOSED and GAP-F1640-EXEC-02 is enforced in the manifest and authorization acceptance. The package is approved as an offline candidate. No datacheck or PBS submission is authorized by this review: GAP-F1640-10 remains OPEN, and the next bounded step is option (b) — a bounded offline GAP-F1640-10 repair proposal, which directly unblocks the F1642 execution path without stalling the loop (option a) and without diverting to a different track (option c). The Stage C C48->C49 diagnostic remains separately authorized and unaffected. Master goal stays OPEN.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 305428180b222903c517edd15fb80d228c9360a3 exists and all 10 artifact SHAs match; offline boundary respected",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Commit verified via blobless clone (2026-12-07 12:53:48 +0100). All 10 SHAs recomputed from commit-pinned raw downloads and matched exactly (report F886D6F5, dry-run JSON 4BD7F2E7, manifest 3C9700A8, authorization 9952369C, driver 0863D80C, PBS 54B5EAB4, build script 9CFB14F9, F1642 tests 151AFA87, DIAG validated-response 6844314B, session 457A5B11). Diff 9d7d6e64..30542818 touches 32 files (483,625 insertions, 24 deletions: the 295 package, build/test/report artifacts, the DIAG request/transaction/validated-response records, and coordination bookkeeping); the only f42_mixed_uel.for in the diff is the new 295 package's own copy. No package 294, opdef, submission/execution ledger, shared engine, controller, or Invoke-Mode1Execution file changed; HPC accounting unchanged (0 submissions, 0 datachecks, 0 solver runs)."
+
+    },
+
+    {
+
+      "claim": "Package 295 is 18 deterministic files; manifest and authorization match claims",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "295 directory lists exactly 18 files (5 .inp decks, PACKAGE_MANIFEST.json, authorization JSON, driver, UEL copy, .inc, 2 nodal CSVs, active-set .inc, d_lower_bounds.csv, PBS, run_datacheck.sh, job_notifications.sh, smoke_import.py). PACKAGE_MANIFEST.json hashes 3C9700A81BD41101E4FC83BE2291933086EF38116572CD55362876FF3D598125; authorization hashes 9952369CEC8F8DCCF127FE310E2F7CF612A71D5CE23E8EF734C79C18E8360408; execution_status OFFLINE_CANDIDATE_NOT_SUBMITTED, max_submissions 1, automatic_retry false, hours_valid 24, gap_f1640_10_status OPEN_PRESERVED_NO_FABRICATED_RECEIPT, frozen_uel_modified/shared_engines_modified/package_294_modified all false. The manifest lists 16 files (excluding itself and the authorization JSON, which cannot self-hash) — the same pattern as package 294's manifest, not a defect. Dry-run JSON execution_status OFFLINE_VALIDATED_ZERO_SOLVER_ZERO_DATACHECK_ZERO_PBS, datachecks_executed 0, solver_runs_executed 0, pbs_submissions 0, pinned_sources_verified 17, mode1_gate manifest SHA 9952369C matches."
+
+    },
+
+    {
+
+      "claim": "Strict single-variable isolation vs package 294 verified by direct diff",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse diffed the commit-pinned 294 and 295 nodal CSVs row by row: each has 15,560 rows (header + 15,559 nodes) with identical headers and exactly ONE differing row — Node 7685. 294 Node 7685 u=(-4.44967564659109506e-04, 8.09995713358362818e-04), d=0.648462622759282570; 295 Node 7685 u=(-4.38101052420484768e-04, 9.66028052541763869e-04), d=0.646292010817394180 — equal to the exact symmetric mean of the F1640-DEF-verified LOWER 6437 / UPPER 6551 values to <1e-15 in every component, matching the handoff's option_c values exactly. initial_conditions_solution.inc is bitwise identical between 294 and 295 (71D0F079DD4CC510EC171D4A2A2941327DB2C7B19709415BB44EB167D0A028E9), so all 61,008 GP histories H0 are identical. Package 294's manifest still hashes C744201F73BEC4F9B31930AE82394918B508E9E233499540F4267041E931E7CB at this commit, and both UEL copies hash CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6."
+
+    },
+
+    {
+
+      "claim": "t0 metrics match the reviewed nx=50 matrix exactly",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Manifest offline_t0_transfer_verification: 15,559 nodes mapped, 0 rejected, 0 slit-flank violations, E_el drift +0.6813677519435613% (reviewed +0.6814%), E_frac drift +0.00034935326445945087% (+0.0003%), E_tot drift +0.5057778574083428% (+0.5058%), int_H drift -0.0033190708741308223% (-0.003319%), psi_max 87.8992 kN/mm^2, 6,693 exceeding GPs, 1,302 free nodes, max|dd| 0.00755209587052752 — all matching the F1640-DIAG-reviewed CP02 Option C row exactly."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-DIAG-01..03 clarifications genuinely present in the report and dry-run JSON",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Report L42 (DIAG-01): single SpatialTransferMapper(nx=50) base map stated, 6,693 exceeding GPs vs 6,700 under nx=120, differing by 7 near-threshold GPs with |psi - H_0| <= 5.3568e-15 kN/mm^2. Report L43 (DIAG-02): footnote disambiguating the KKT exact-free-solve count (0) from CP01 driver bookkeeping (1,850 active + 11,428 free = 13,278 C5 nodes). Report L44 (DIAG-03): RF2_est basis documented (0.17077 kN from Outer-1 0.180096 kN vs 0.17016 kN from CP02 0.179443 kN, 0.36%). The same DIAG-02/DIAG-03 notes appear in the dry-run JSON donor_cutoff_and_held_load block, and the manifest node_7685_selection carries the nx=50 mapper-basis note. All three NOTE gaps are therefore CLOSED."
+
+    },
+
+    {
+
+      "claim": "3-layer UMATELEM SDV upgrade verified in source, decks, and driver; GAP-F1640-EXEC-04 CLOSED",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "All 5 decks contain exactly 3 element blocks: PHASE_QUADS U1 1..15252, MECH_QUADS U2 15253..30504, UMATELEM CPE4 30505..45756. Muse verified all 15,252 UMATELEM elements share exactly the physical elements' node connectivity (UMATELEM[30504+e] == MECH_QUADS[15252+e] == PHASE_QUADS[e] for e=1..15252). Each deck has *Solid Section elset=UMATELEM material=COMPANION_UMAT, *User Material constants=3 (210.0, 0.3, 15252.0), *Depvar 20, and exactly one *Element Output card: elset=UMATELEM -> SDV; *Node Output U, RF is retained. The keyword-line diff of the 294 vs 295 main decks shows the ONLY changes are the F1640->F1642 header/step naming, the UMATELEM element block, the COMPANION_UMAT section, and the output-card elset MECH_QUADS -> UMATELEM. driver._deck() L322 emits '*Element Output, elset=UMATELEM\\nSDV\\n'. The frozen UMAT (L839-907) was read: PROPS(3)=15252 -> NPHYS_VAL, PHYSIDX = NOEL - 2*15252 (1..15252 for the overlay), STRESS=0, DDSDDE=0 with diagonal 1e-11, SSE=SPD=SCD=0, STATEV(1)=d, (2)=H, (14)=d, (15)=(1-d)^2+1e-7, (16)=H, (17)=E_frac, (18)=E_el, (19)=psi_F, (20)=psi_E — matching the handoff's SDV list. extract_package148_iteration.py L149-180 expects exactly this contract: overlay elements 2N+1..3N with SDV17/SDV18 present at all 4 GPs agreeing per element. The companion layer adds no new nodes and its 1e-11 stiffness is ~13 orders below E=210 kN/mm^2, so the mechanics are unperturbed by construction."
+
+    },
+
+    {
+
+      "claim": "Authorization, PBS, and gates match the claimed resources and thresholds",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Authorization acceptance: Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, final KKT <= 1e-6, strict all-outer raw healing >= -1e-6, |Delta RF2| <= 2% and |Delta E_tot| <= 2% vs CP02 (0.17944329 kN, 0.00022550061 kN*mm), with ODB UMATELEM SDV1/SDV14/SDV17/SDV18 verified — enforcing GAP-F1640-EXEC-02's strict reading. PBS script: select=1:ncpus=1:mem=16gb, walltime 08:00:00, queue entry_imfdfkmq, driver invocation with --max-outer 140 --no-anderson --timeout 25200, remote run dir /scratch9/pr21vyci/runs/mode1_f1642_c6_cp02_held_load_opt_c_r1. Job ID F1642_C6_CP02_HELD_LOAD_OPT_C throughout."
+
+    },
+
+    {
+
+      "claim": "34 pytest tests corroborated (32 passed directly in Muse's layout; 2 git-check tests corroborated via commit tree)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse collected exactly 34 tests across the 6 suites in a commit-pinned layout (venv: pytest 9.2.0, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2): all 6 new F1642 tests passed (including test_06 deterministic manifest ordering and rebuild byte parity, which runs the build script itself — 18/18 byte parity independently confirmed), and the remaining 26 passed except test_05/test_06 of test_c5_c6_transfer_conservation_and_stationarity.py, which fail ONLY on `git ls-files --error-unmatch` because the scratch layout is not a git checkout. All 6 test_06 F1640 dependencies were verified tracked at 30542818 via the commit tree, and all 22 test_05 dependencies were verified tracked at 9d7d6e64 in the DIAG review with the dependency files unchanged since (the diff touches none of them). The handoff's '34 passed in 97.83s' count is therefore corroborated; Muse's runtimes (F1642 suite 52.59 s, C5-C6 suite 53.94 s, other four suites 74.58 s) differ by machine/layout speed, not by result. The three PowerShell suites (bridge research contract 49 checks, AGY policy, thesis bridge) remain REPORTED_ONLY — no PowerShell exists on this VM — the same standing caveat as every prior review."
+
+    },
+
+    {
+
+      "claim": "Predecessor DIAG validated-response is Muse's own DIAG review verbatim",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed HND-METHODC-F1640-DIAG-20261207-001.validated-response.json is plain UTF-8 JSON hashing 6844314BBCBC97133B86FEA703E6F018D3B2AE8EB0B61C925E32F313EDF5DBF9 as cited, with decision APPROVE, master_goal_status OPEN, correlation HND-METHODC-F1640-DIAG-20261207-001, next_operation method_c_c5_c6_f1640_package_build, next_instruction beginning 'Build OFFLINE ONLY the F1642 executable package', and gaps GAP-F1640-DIAG-01..03 + GAP-F1640-10 + carried GAP-C5C6-06/GAP-TRI-04/05/08/09/10 — Muse's DIAG review verbatim. (The handoff's additional 'original_utf16_sha256 E3F8BB95' label refers to the transport-side encoding of the original text, not the committed file; see GAP-F1642-PKG-02.)"
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-F1642-PKG-01",
+
+      "severity": "NOTE",
+
+      "description": "Deck companion comment is incomplete: the COMPANION VISUALIZER UMAT comment in all 5 decks lists STATEV exports only through (18)=E_elas, omitting (19)=psi_F and (20)=psi_E, which the UMAT source (L839-907) does write and which the handoff correctly lists. Cosmetic only — the code, the *Depvar 20 card, and the extractor contract are all correct — but the comment should be completed in the next package revision so a deck reader does not conclude SDV19/SDV20 are unwritten."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1642-PKG-02",
+
+      "severity": "NOTE",
+
+      "description": "Predecessor hash label: the handoff cites the DIAG validated-response as sha256 6844314B (the committed UTF-8 file, verified verbatim above) alongside an 'original_utf16_sha256 E3F8BB95'. The two labels describe different encodings of the same review text; the committed file is the authority. No action needed beyond recording the explanation so a future auditor is not confused by the dual hash."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-10",
+
+      "severity": "GOVERNANCE",
+
+      "description": "Carried OPEN: the signed-receipt deadlock stands — review_dispatcher --check-review remains unsatisfiable through the unsigned UI bridge (20.96 MB inline packet, 5 min hardcoded timeout, commit-6ebc669c6 provenance deadlock vs attest_review.py), zero receipts fabricated, opdef registration_status untouched. No F1642 datacheck or PBS submission may proceed until the repair proposal from this review is itself reviewed AND GAP-F1640-10 is repaired or explicitly decided by the user."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-EXEC-03",
+
+      "severity": "SCIENCE",
+
+      "description": "Carried OPEN: no stationary unpropagated equilibrium on C6 at CP02 held load has been demonstrated (F1640 1426465 NONCONVERGED @ Outer 140). F1642 is the discriminating test of the asymmetric-tip hypothesis; its outcome is PLANNED/UNRESOLVED until an authorized run executes."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-06",
+
+      "severity": "NOTE",
+
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE; mitigated by Muse's independent re-runs from commit-pinned downloads in a fresh layout."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Carried: Stage C gates on C48->C49, milder than worst-case C49->C50. A null result at C48->C49 does not bound the worst case; the Stage C report must state whether a C49->C50 check is warranted; do not run it without a further review."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Carried: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-08",
+
+      "severity": "NOTE",
+
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-09",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-10",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Prepare OFFLINE ONLY a bounded GAP-F1640-10 repair proposal as a non-executable definition document (option (b)) — 0 PBS submissions, 0 solver runs, 0 datachecks, 0 edits to the frozen UEL CE8D5EDC, shared engines, package 294, package 295, controller scripts, or opdef registration_status, no attempt to satisfy review_dispatcher --check-review by fabricating a receipt or signature: (1) Diagnose the three verified blockers from the committed sources — the 20.96 MB inline evidence packet (review_dispatcher.py packet generation embeds full evidence-file text), the hardcoded 5-minute timeout in Invoke-IndependentReviewBridge.ps1, and the provenance deadlock (attest_review.py requires reviewer identity, correlation/fingerprint/reviewed hashes, rationale, assistant message ID, conversation URL, and an Ed25519 signature, none of which the Tampermonkey outer JSON captures; zero signed receipts exist in project_coordination/review_dispatch/ since 8 Nov 2026). (2) Propose the exact bounded repair: evidence payload reduced to hashes + file references with a pinned-manifest pointer instead of full inline text; timeout raised to a stated value with a stated rationale; Tampermonkey outer-JSON provenance capture for the missing attestation fields; Ed25519 signing-key wiring with the key's storage and rotation stated. (3) Include the exact proposed code diffs as a proposal (DO NOT apply them), a validation plan (dry-run review_dispatcher --check-review against the two committed validated bridge reviews for F1640 and F1642, expecting PASS without executing anything), and a rollback statement. (4) Commit and push the proposal document and send a handoff to Muse for independent review; do NOT modify any dispatcher, controller, or opdef file, run any datacheck, or submit any PBS job until that proposal review approves AND GAP-F1640-10 is repaired or explicitly decided by the user. F1641 (CP01, Option A) remains the queued second candidate if F1642 propagates; the fixed-C6 monotonic sweep is the fallback if both propagate. The Stage C C48->C49 single-remesh diagnostic remains separately authorized and unaffected. The master goal remains OPEN."
+
+}
