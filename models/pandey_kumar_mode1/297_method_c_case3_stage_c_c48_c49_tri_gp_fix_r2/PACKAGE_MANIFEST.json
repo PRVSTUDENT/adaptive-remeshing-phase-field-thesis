@@ -1,0 +1,258 @@
+{
+  "c48_c49_actual_vs_audited_host_parity": {
+    "exact_100pct_actual_vs_audited_parity": true,
+    "method": "donor_element_id_probe_through_unmodified_shared_engine",
+    "quad_host_eid_mismatches": 0,
+    "quad_host_type_mismatches": 0,
+    "total_gps_checked": 89924,
+    "tri_host_eid_mismatches": 0,
+    "tri_host_type_mismatches": 0
+  },
+  "c48_donor_key_integrity_audit": {
+    "duplicate_conflicting_count": 0,
+    "duplicate_identical_count": 0,
+    "normalized_key_count": 67345,
+    "raw_key_count": 67345,
+    "tri_both_gp0_and_gp1_count": 0
+  },
+  "causal_cutoff": {
+    "donor_phys_inp": "models/pandey_kumar_mode1/290_method_c_case3/phase1d_hold_force_investigation/PK_METHOD_C_CASE3_CYCLE48_PHYS.inp",
+    "donor_phys_inp_sha256": "3B56CC50DD5E34557FF8F688F9D9E5DEE77EADC9DD9EC5BC8A9D1273B37EABA8",
+    "donor_rf2_kn": 2.311824,
+    "donor_state_json": "models/pandey_kumar_mode1/290_method_c_case3/local_windows_full_run/PK_METHOD_C_CASE3_CYCLE48_state.json",
+    "donor_state_json_sha256": "D8F51CA38287E4E8FE97B3BC8FEFA758834F3CA862BF78C56DB826224BEB9ABD",
+    "donor_u2_mm": 0.2894,
+    "receiver_phys_inp": "models/pandey_kumar_mode1/290_method_c_case3/phase1b_wake_preserving_validation/PK_METHOD_C_CASE3_CYCLE49_PHYS.inp",
+    "receiver_phys_inp_sha256": "ECA0A9E036CED82DDE87D73D9DD536467E3297D8544BD61CDD9C24E5E7D0B98D",
+    "target_u2_mm": 0.2994,
+    "transition": "phase1b C48 -> C49",
+    "uses_future_frames": false
+  },
+  "causal_evidence_status": "PLANNED (offline isolated R2 package & verification only; 0 local solver runs, 0 local datachecks, 0 HPC submissions, 0 HPC SSH connections until execution scope and scientific gates are established)",
+  "combined_history_operator_deck_isolation": {
+    "ic_solution_line_differences": 2656,
+    "isolates_combined_history_transfer_operator_ic_only": true,
+    "isolates_individual_sub_mechanisms": false,
+    "non_ic_line_differences": 0,
+    "simultaneous_operator_changes": [
+      "donor_triangle_H1_over_3_attenuation_removal",
+      "receiver_triangle_from_donor_quad_bilinear_Mk_convex_clamp_vs_4gp_mean",
+      "fail_closed_donor_completeness_conflicting_key_rejection_and_bounded_fallback_guard"
+    ],
+    "total_lines": 160102
+  },
+  "deck_ic_roundtrip_verification": {
+    "quad_ic_vs_legacy_max_mpa": 40.7723412948405,
+    "quad_ic_vs_patched_max_mpa": 4.931737834112937e-06,
+    "tri_ic_vs_legacy_max_mpa": 10.610624798233033,
+    "tri_ic_vs_patched_max_mpa": 4.1552734586502993e-07
+  },
+  "derived_from": {
+    "frozen_uel": "models/computational_cost_analysis/case3/method_c/f42_mixed_uel.for",
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "orchestrator": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+    "orchestrator_sha256": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D",
+    "r1_package_manifest": "models/pandey_kumar_mode1/296_method_c_case3_stage_c_c48_c49_tri_gp_fix_r1/PACKAGE_MANIFEST.json",
+    "r1_package_manifest_sha256": "598A34A21F7C59654F283F260D2CACD2656D15EFFB422BD75373DD8885405FE0",
+    "r1_patched_deck_sha256": "4C3B098A9BE3A63423040E2BCE50BCEE22CDBE38F53295623D026A04143822C5",
+    "r2_vs_r1_deck_bitwise_identical": true,
+    "shared_isoparametric_engine": "scripts/state_transfer/isoparametric_gp_transfer.py",
+    "shared_isoparametric_engine_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1"
+  },
+  "deterministic_defects_fixed_in_r2": [
+    "Removed early `cd < 1e-10` break in receiver host locator that bypassed shared-engine centroid tie-breaking at shared element edges.",
+    "Imported exact shared-engine `inverse_isoparametric_quad`, `point_in_triangle`, `quad_nodal_shape_functions`, and `QUAD_GP_LOCAL` primitives for host auditing and receiver-triangle guarding.",
+    "Aligned fallback host search to shared-engine flat strict-`<` containment-distance selection and mirrored quad same-mesh shortcut parity.",
+    "Added fail-closed ValueError rejection for conflicting duplicate normalized GP keys (e.g., `(1, 1)` vs `'1_1'`, `'1,1'` vs `'1_1'`) and conflicting donor triangle `(eid, 1)` vs `(eid, 0)` aliases, plus strict key arity and non-boolean validation."
+  ],
+  "execution_status": "OFFLINE_PREPARED_ZERO_LOCAL_SOLVER_ZERO_HPC_EXECUTION_SCOPE_UNESTABLISHED",
+  "files": {
+    "PK_METHOD_C_CASE3_STAGE_C_C49_R2_PATCHED.inp": {
+      "bytes": 9920469,
+      "sha256": "4C3B098A9BE3A63423040E2BCE50BCEE22CDBE38F53295623D026A04143822C5"
+    },
+    "case3_stage_c_orchestrator_patched_r2.py": {
+      "bytes": 104030,
+      "sha256": "A92B4AA85FE6E491774586FBF6C2854B91DDC8C1F67FF20AF5481484B0ED5FA5"
+    },
+    "f42_mixed_uel.for": {
+      "bytes": 29722,
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    "job_notifications.sh": {
+      "bytes": 11258,
+      "sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11"
+    },
+    "run_datacheck.sh": {
+      "bytes": 926,
+      "sha256": "0D0F8C87B6E3348FD5BFFE495B498BABE4B549D22BA8A8B12B974D0C5F48C5D6"
+    },
+    "smoke_import.py": {
+      "bytes": 2668,
+      "sha256": "7DB5F2962F23AE6E509BA712A50690D8245A86CFCF2F5D5337E6ABF849C81B14"
+    },
+    "submit_M1_MC_C3_STAGEC_C49_R2.pbs": {
+      "bytes": 1482,
+      "sha256": "2034F06940A2F0B3494623B95ED2709D69F45B7358C5218E067E76D8FABB3000"
+    }
+  },
+  "frozen_uel_modified": false,
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "legacy_c48_c49_baseline_reference": {
+    "donor_rf2_kn": 2.311824,
+    "provenance": "Committed models/pandey_kumar_mode1/290_method_c_case3/phase1b_wake_preserving_validation/PK_METHOD_C_CASE3_CYCLE49_SUMMARY.json and reviewed results/validation/method_c_prod_phase1b_inventory_and_continuity.json (local Windows Abaqus phase1b run).",
+    "step1_eel_delta_pct": -0.613,
+    "step1_eel_donor_knmm": 0.33452,
+    "step1_eel_hold_knmm": 0.33247,
+    "step1_efrac_delta_pct": 0.656,
+    "step1_efrac_donor_knmm": 0.26196,
+    "step1_efrac_hold_knmm": 0.26368,
+    "step1_etot_delta_pct": -0.056,
+    "step1_hold_rf2_delta_pct_in_summary": -0.6098,
+    "step1_hold_rf2_delta_pct_vs_donor": -0.613412,
+    "step1_hold_rf2_kn": 2.297643,
+    "step2_delta_efrac_knmm": 0.0574,
+    "step2_terminal_rf2_kn": 1.619497,
+    "step2_terminal_u2_mm": 0.29998805
+  },
+  "legacy_case3_orchestrators_modified": false,
+  "mesh_counts": {
+    "donor_nodes": 17170,
+    "donor_quads": 16748,
+    "donor_tris": 353,
+    "n_quad_gps": 89432,
+    "n_total_gps": 89924,
+    "n_tri_gps": 492,
+    "receiver_layered_elements": 68550,
+    "receiver_nodes": 22863,
+    "receiver_physical_elements": 22850,
+    "receiver_quads": 22358,
+    "receiver_tri_pct": 2.1531728665207877,
+    "receiver_tris": 492
+  },
+  "package_id": "297_method_c_case3_stage_c_c48_c49_tri_gp_fix_r2",
+  "per_family_divergence_patched_vs_legacy": {
+    "all_gps": {
+      "count": 89924,
+      "count_gt_1e0": 20,
+      "count_gt_1e12": 2575,
+      "count_gt_1e4": 194,
+      "mae_mpa": 0.0030090271952061772,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 0.2606840323685907
+    },
+    "receiver_quads_all": {
+      "count": 89432,
+      "count_gt_1e0": 15,
+      "count_gt_1e12": 2083,
+      "count_gt_1e4": 168,
+      "mae_mpa": 0.0027982954098065547,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 0.25855888453321557
+    },
+    "receiver_quads_from_donor_quads": {
+      "count": 88714,
+      "count_gt_1e0": 0,
+      "count_gt_1e12": 1365,
+      "count_gt_1e4": 0,
+      "mae_mpa": 2.3389206848261462e-11,
+      "max_abs_diff_mpa": 2.9435767601171392e-08,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 4.564242892027601e-10
+    },
+    "receiver_quads_from_donor_tris_H1_over_3": {
+      "count": 718,
+      "count_gt_1e0": 15,
+      "count_gt_1e12": 718,
+      "count_gt_1e4": 168,
+      "mae_mpa": 0.3485475668730776,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 20.386170705159504,
+      "max_patched_mpa": 61.158512115478516,
+      "rms_diff_mpa": 2.885650401871962
+    },
+    "receiver_tris_all": {
+      "count": 492,
+      "count_gt_1e0": 5,
+      "count_gt_1e12": 492,
+      "count_gt_1e4": 26,
+      "mae_mpa": 0.04131424067459461,
+      "max_abs_diff_mpa": 10.610624551773071,
+      "max_legacy_mpa": 93.2922477722168,
+      "max_patched_mpa": 94.22639530523895,
+      "rms_diff_mpa": 0.5182047256200417
+    },
+    "receiver_tris_from_donor_quads_mean_vs_bilinear": {
+      "count": 479,
+      "count_gt_1e0": 5,
+      "count_gt_1e12": 479,
+      "count_gt_1e4": 24,
+      "mae_mpa": 0.04243350925065911,
+      "max_abs_diff_mpa": 10.610624551773071,
+      "max_legacy_mpa": 93.2922477722168,
+      "max_patched_mpa": 94.22639530523895,
+      "rms_diff_mpa": 0.5251896558079621
+    },
+    "receiver_tris_from_donor_tris_H1_over_3": {
+      "count": 13,
+      "count_gt_1e0": 0,
+      "count_gt_1e12": 13,
+      "count_gt_1e4": 2,
+      "mae_mpa": 7.349852575656596e-05,
+      "max_abs_diff_mpa": 0.0002012323820963502,
+      "max_legacy_mpa": 0.0001006161910481751,
+      "max_patched_mpa": 0.0003018485731445253,
+      "rms_diff_mpa": 9.127740713324411e-05
+    }
+  },
+  "physical_parameters": {
+    "E_gpa": 210.0,
+    "bin_size_mm": 0.4,
+    "gc_kn_per_mm": 0.00228,
+    "k_res": 1e-07,
+    "l0_mm": 0.285,
+    "limiter_mode": "convex_clamp",
+    "nu": 0.3,
+    "slit_a0_mm": 10.0,
+    "slit_y_mm": 70.0
+  },
+  "physical_validation_status": "UNVALIDATED_OFFLINE_ONLY",
+  "prior_packages_modified": false,
+  "reconstructed_domain_integrals": {
+    "donor_int_h_quads_kN": 866.037849144228,
+    "donor_int_h_total_kN": 867.9104397529292,
+    "donor_int_h_tris_kN": 1.8725906087011852,
+    "legacy_int_h_quads_kN": 865.010467437145,
+    "legacy_int_h_total_kN": 866.5402305656887,
+    "legacy_int_h_tris_kN": 1.5297631285437117,
+    "legacy_vs_donor_int_h_delta_pct": -0.1578744907862279,
+    "note": "Reconstructed domain history integral is an offline interpolation metric, NOT physical fracture energy or coupled energy conservation.",
+    "patched_int_h_quads_kN": 866.1955491461679,
+    "patched_int_h_total_kN": 867.7977902067084,
+    "patched_int_h_tris_kN": 1.6022410605405868,
+    "patched_vs_donor_int_h_delta_pct": -0.012979397534703166,
+    "patched_vs_legacy_int_h_tri_delta_pct": 4.737853243062012,
+    "reconstructed_initial_efrac_from_d_kNmm": 0.23385255056900062
+  },
+  "shared_engines_modified": false,
+  "supersedes_package_id": "296_method_c_case3_stage_c_c48_c49_tri_gp_fix_r1",
+  "task_id": "METHOD-C-CASE3-STAGE-C-C48-C49-TRI-GP-R2-AUDIT-FIX-20261207",
+  "transfer_audit_summary": {
+    "clamped_count": 24680,
+    "donor_max_h_mpa": 533.4915771484375,
+    "extrapolation_count": 59460,
+    "fallback_total_count": 0,
+    "gp_coverage_pct": 100.0,
+    "max_extrapolation_distance": 0.4226476954253726,
+    "negative_prevented_count": 465,
+    "patched_max_h_mpa": 533.4915771484375,
+    "patched_min_h_mpa": 1.2056531673123497e-11,
+    "quad_fallback_count": 0,
+    "tri_fallback_count": 0
+  }
+}

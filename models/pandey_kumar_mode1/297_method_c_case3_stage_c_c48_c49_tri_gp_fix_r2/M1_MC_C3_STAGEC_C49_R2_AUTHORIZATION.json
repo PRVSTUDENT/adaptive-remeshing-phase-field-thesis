@@ -1,0 +1,45 @@
+{
+  "acceptance": {
+    "M1_MC_C3_STAGEC_C49_R2": "Single-remesh C48->C49 diagnostic comparing the R2 combined history-transfer operator replacement (fail-closed isoparametric_gp_transfer wrapper with exact shared-engine host-locator parity and conflicting-key rejection; simultaneously changing donor-tri H1/3, quad-to-tri bilinear vs mean, and fail-closed/fallback handling) against an execution-equivalent legacy control and historical phase1b anchor (RF2 -0.613%, E_frac +0.656%, E_el -0.613%, E_tot -0.056%), preserving unchanged acceptance thresholds, SDV1 irreversibility audit, and uel_energy_balance.csv."
+  },
+  "adapter": "mode1-qualified-batch-v2",
+  "automatic_retry": false,
+  "batch_name": "MODE1_METHOD_C_CASE3_STAGE_C_C48_C49_TRI_GP_FIX_R2",
+  "configuration": "MODE1_BASELINE",
+  "execution_status": "OFFLINE_CANDIDATE_NOT_SUBMITTED_EXECUTION_SCOPE_UNESTABLISHED",
+  "files": {
+    "PACKAGE_MANIFEST.json": "825c760555da0595d852029c0677cb00477e5b431ae8669521a4029567782173",
+    "PK_METHOD_C_CASE3_STAGE_C_C49_R2_PATCHED.inp": "4c3b098a9be3a63423040e2bce50bcee22cdbe38f53295623d026a04143822c5",
+    "case3_stage_c_orchestrator_patched_r2.py": "a92b4aa85fe6e491774586fbf6c2854b91ddc8c1f67ff20af5481484b0ed5fa5",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "run_datacheck.sh": "0d0f8c87b6e3348fd5bffe495b498babe4b549d22ba8a8b12b974d0c5f48c5d6",
+    "smoke_import.py": "7db5f2962f23ae6e509ba712a50690d8245a86cfcf2f5d5337e6abf849c81b14",
+    "submit_M1_MC_C3_STAGEC_C49_R2.pbs": "2034f06940a2f0b3494623b95ed2709d69f45b7358c5218e067e76d8fabb3000"
+  },
+  "hours_valid": 24,
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_297_case3_stage_c_c48_c49_tri_gp_fix_r2/submit_M1_MC_C3_STAGEC_C49_R2.pbs\"",
+      "command_sha256": "35b07c2ba91ee680b7ea0f4f2ebdf2a55da973e16ec46c5c2076552e76854331",
+      "cpus": 1,
+      "datacheck": "M1_MC_C3_STAGEC_C49_R2_DC.dat",
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "id": "M1_MC_C3_STAGEC_C49_R2",
+      "input": "PK_METHOD_C_CASE3_STAGE_C_C49_R2_PATCHED.inp",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "pbs": "submit_M1_MC_C3_STAGEC_C49_R2.pbs",
+      "purpose": "Stage C single-remesh Case 3 C48->C49 R2 diagnostic testing the combined history-transfer operator replacement (isolated package-local wrapper with exact host-selection parity and conflicting-key rejection; frozen UEL CE8D5EDC unchanged, 0 shared-engine edits) once execution platform scope and scientific gates are explicitly established.",
+      "queue": "entry_imfdfkmq",
+      "walltime_hours": 4
+    }
+  ],
+  "max_submissions": 1,
+  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_297_case3_stage_c_c48_c49_tri_gp_fix_r2",
+  "runtime_root": "/scratch9/pr21vyci/runs/mode1_297_case3_stage_c_c48_c49_tri_gp_fix_r2/runtime",
+  "scientific_predecessor_review": "R2 offline package superseding R1 package 296 after independent review HND-METHODC-CASE3-STAGEC-PKG-20261207-001 (D261CB93...): resolves both code-review defects (actual-vs-audited host selection parity and conflicting normalized GP keys) offline. Zero local or HPC solver runs permitted until applicable execution scope (explicit user confirmation of local Windows vs restored HPC) and independent review of R2 are established.",
+  "scientific_scope": "MODE1",
+  "technical_stage": "MODE1_BASELINE"
+}

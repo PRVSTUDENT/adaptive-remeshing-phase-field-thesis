@@ -1,0 +1,394 @@
+{
+  "audit_id": "METHOD-C-CASE3-STAGE-C-C48-C49-TRI-GP-PACKAGE-R2-20261207",
+  "authorization_manifest_sha256": "A25C2EE9DDEEF3942FCFF3F4B614C829FDDC83971488A21B3F874A578F62DC6C",
+  "c48_c49_actual_vs_audited_host_parity": {
+    "exact_100pct_actual_vs_audited_parity": true,
+    "method": "donor_element_id_probe_through_unmodified_shared_engine",
+    "quad_host_eid_mismatches": 0,
+    "quad_host_type_mismatches": 0,
+    "total_gps_checked": 89924,
+    "tri_host_eid_mismatches": 0,
+    "tri_host_type_mismatches": 0
+  },
+  "c48_donor_key_integrity_audit": {
+    "duplicate_conflicting_count": 0,
+    "duplicate_identical_count": 0,
+    "normalized_key_count": 67345,
+    "raw_key_count": 67345,
+    "tri_both_gp0_and_gp1_count": 0
+  },
+  "combined_history_operator_deck_isolation": {
+    "ic_solution_line_differences": 2656,
+    "isolates_combined_history_transfer_operator_ic_only": true,
+    "isolates_individual_sub_mechanisms": false,
+    "non_ic_line_differences": 0,
+    "simultaneous_operator_changes": [
+      "donor_triangle_H1_over_3_attenuation_removal",
+      "receiver_triangle_from_donor_quad_bilinear_Mk_convex_clamp_vs_4gp_mean",
+      "fail_closed_donor_completeness_conflicting_key_rejection_and_bounded_fallback_guard"
+    ],
+    "total_lines": 160102
+  },
+  "deck_ic_roundtrip_verification": {
+    "quad_ic_vs_legacy_max_mpa": 40.7723412948405,
+    "quad_ic_vs_patched_max_mpa": 4.931737834112937e-06,
+    "tri_ic_vs_legacy_max_mpa": 10.610624798233033,
+    "tri_ic_vs_patched_max_mpa": 4.1552734586502993e-07
+  },
+  "explicit_unfixed_issues_preserved": {
+    "cycle22_fixed_load_rupture_1425070": {
+      "observed_elements_donor_to_recv": [
+        26611,
+        26611
+      ],
+      "observed_hpc_1425070_delta_pct": -92.0322,
+      "observed_hpc_1425070_rf2_kn": [
+        0.457378,
+        0.036443
+      ],
+      "observed_u2_mm": 0.271793,
+      "post_severance_cycles_23_60_rf2_kn_range": [
+        0.001665,
+        0.002036
+      ],
+      "status": "UNFIXED_REQUIRES_CONTROLLED_SOLVER_INVESTIGATION"
+    },
+    "early_cycle_1_hold_jump": {
+      "cause_status": "UNPROVEN_HYPOTHESIS_ONLY",
+      "hypothesized_mechanisms_to_separate": [
+        "coarse_to_refined_discretization_or_stiffness_relaxation",
+        "history_and_nodal_state_transfer_error"
+      ],
+      "observed_hpc_1425070_delta_pct": -11.3283,
+      "observed_hpc_1425070_rf2_kn": [
+        4.241979,
+        3.761434
+      ],
+      "observed_local_full_run_delta_pct": -11.31,
+      "observed_local_full_run_rf2_kn": [
+        4.242,
+        3.7622
+      ],
+      "status": "UNFIXED_REQUIRES_CONTROLLED_MESH_RESOLUTION_AND_IDENTICAL_MESH_TRANSFER_EXPERIMENTS"
+    },
+    "missing_artifacts_preserved": [
+      "1425914/1425915/1425158 purged ODBs (MISSING) and Cycles 0-3 overwritten uel_energy_balance.csv (MISSING)",
+      "1425070 Cycles 0-59 overwritten uel_energy_balance.csv (MISSING); 61 ODBs PRESENT_REMOTE_ONLY / Step-1 NOT INSPECTED",
+      "phase1b Cycles 49-52 overwritten uel_energy_balance.csv (MISSING); C53 local-only outside repo",
+      "GAP-TRI-01 (scripts/hpc/benchmark_binned_gp_transfer.py UNTRACKED_LOCAL_ONLY)",
+      "GAP-TRI-08/09/10 pre-existing untracked local-only fixtures for older test_package171_r12_qualification.py and test_isoparametric_gp_transfer.py",
+      "Unilateral nodal lower bound d >= d_old absent across remeshing/unloading (phase1b wake d drops to -0.1065)",
+      "Case 3 6x peak-force discrepancy (4.3318 kN vs ~0.7 kN literature) unresolved"
+    ]
+  },
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "governance": {
+    "causal_evidence_status": "PLANNED",
+    "frozen_uel_edits": 0,
+    "hpc_ssh_connections": 0,
+    "hpc_submissions": 0,
+    "legacy_orchestrator_edits": 0,
+    "local_datachecks_executed": 0,
+    "local_solver_runs": 0,
+    "physical_validation_status": "UNVALIDATED_OFFLINE_ONLY",
+    "r1_package_296_edits": 0,
+    "review_scrutiny": {
+      "archived_review_handoff_id": "HND-METHODC-CASE3-STAGEC-PKG-20261207-001",
+      "archived_review_preserved_untouched": true,
+      "archived_review_sha256": "D261CB93DBD2AEA21B90BE73522217F1D5C108F6AAAF22386EAD7115645D7EC4",
+      "muse_local_windows_override_accepted": false,
+      "muse_local_windows_override_scrutiny": "Rejected as an active user execution directive: Muse claimed an explicit user instruction dated December 7, 2026 authorizing local Windows PC execution, whereas the canonical bridge request's local-PC-only passage explicitly describes HISTORICAL_CAMPAIGN_GOAL_ID METHOD_C_COMPLEX_MODELS_V1 (dated 25 November 2026) and does not establish execution scope for this Case 3 METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 diagnostic.",
+      "transaction_resent": false,
+      "user_reported_pad_duplicate_paste": true
+    },
+    "shared_engine_edits": 0
+  },
+  "legacy_c48_c49_baseline_reference": {
+    "donor_rf2_kn": 2.311824,
+    "provenance": "Committed models/pandey_kumar_mode1/290_method_c_case3/phase1b_wake_preserving_validation/PK_METHOD_C_CASE3_CYCLE49_SUMMARY.json and reviewed results/validation/method_c_prod_phase1b_inventory_and_continuity.json (local Windows Abaqus phase1b run).",
+    "step1_eel_delta_pct": -0.613,
+    "step1_eel_donor_knmm": 0.33452,
+    "step1_eel_hold_knmm": 0.33247,
+    "step1_efrac_delta_pct": 0.656,
+    "step1_efrac_donor_knmm": 0.26196,
+    "step1_efrac_hold_knmm": 0.26368,
+    "step1_etot_delta_pct": -0.056,
+    "step1_hold_rf2_delta_pct_in_summary": -0.6098,
+    "step1_hold_rf2_delta_pct_vs_donor": -0.613412,
+    "step1_hold_rf2_kn": 2.297643,
+    "step2_delta_efrac_knmm": 0.0574,
+    "step2_terminal_rf2_kn": 1.619497,
+    "step2_terminal_u2_mm": 0.29998805
+  },
+  "package_dir": "models/pandey_kumar_mode1/297_method_c_case3_stage_c_c48_c49_tri_gp_fix_r2",
+  "package_file_hashes": {
+    "M1_MC_C3_STAGEC_C49_R2_AUTHORIZATION.json": "A25C2EE9DDEEF3942FCFF3F4B614C829FDDC83971488A21B3F874A578F62DC6C",
+    "PACKAGE_MANIFEST.json": "825C760555DA0595D852029C0677CB00477E5B431AE8669521A4029567782173",
+    "PK_METHOD_C_CASE3_STAGE_C_C49_R2_PATCHED.inp": "4C3B098A9BE3A63423040E2BCE50BCEE22CDBE38F53295623D026A04143822C5",
+    "case3_stage_c_orchestrator_patched_r2.py": "A92B4AA85FE6E491774586FBF6C2854B91DDC8C1F67FF20AF5481484B0ED5FA5",
+    "f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "job_notifications.sh": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "run_datacheck.sh": "0D0F8C87B6E3348FD5BFFE495B498BABE4B549D22BA8A8B12B974D0C5F48C5D6",
+    "smoke_import.py": "7DB5F2962F23AE6E509BA712A50690D8245A86CFCF2F5D5337E6ABF849C81B14",
+    "submit_M1_MC_C3_STAGEC_C49_R2.pbs": "2034F06940A2F0B3494623B95ED2709D69F45B7358C5218E067E76D8FABB3000"
+  },
+  "package_manifest_sha256": "825C760555DA0595D852029C0677CB00477E5B431AE8669521A4029567782173",
+  "per_family_divergence_patched_vs_legacy": {
+    "all_gps": {
+      "count": 89924,
+      "count_gt_1e0": 20,
+      "count_gt_1e12": 2575,
+      "count_gt_1e4": 194,
+      "mae_mpa": 0.0030090271952061772,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 0.2606840323685907
+    },
+    "receiver_quads_all": {
+      "count": 89432,
+      "count_gt_1e0": 15,
+      "count_gt_1e12": 2083,
+      "count_gt_1e4": 168,
+      "mae_mpa": 0.0027982954098065547,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 0.25855888453321557
+    },
+    "receiver_quads_from_donor_quads": {
+      "count": 88714,
+      "count_gt_1e0": 0,
+      "count_gt_1e12": 1365,
+      "count_gt_1e4": 0,
+      "mae_mpa": 2.3389206848261462e-11,
+      "max_abs_diff_mpa": 2.9435767601171392e-08,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 4.564242892027601e-10
+    },
+    "receiver_quads_from_donor_tris_H1_over_3": {
+      "count": 718,
+      "count_gt_1e0": 15,
+      "count_gt_1e12": 718,
+      "count_gt_1e4": 168,
+      "mae_mpa": 0.3485475668730776,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 20.386170705159504,
+      "max_patched_mpa": 61.158512115478516,
+      "rms_diff_mpa": 2.885650401871962
+    },
+    "receiver_tris_all": {
+      "count": 492,
+      "count_gt_1e0": 5,
+      "count_gt_1e12": 492,
+      "count_gt_1e4": 26,
+      "mae_mpa": 0.04131424067459461,
+      "max_abs_diff_mpa": 10.610624551773071,
+      "max_legacy_mpa": 93.2922477722168,
+      "max_patched_mpa": 94.22639530523895,
+      "rms_diff_mpa": 0.5182047256200417
+    },
+    "receiver_tris_from_donor_quads_mean_vs_bilinear": {
+      "count": 479,
+      "count_gt_1e0": 5,
+      "count_gt_1e12": 479,
+      "count_gt_1e4": 24,
+      "mae_mpa": 0.04243350925065911,
+      "max_abs_diff_mpa": 10.610624551773071,
+      "max_legacy_mpa": 93.2922477722168,
+      "max_patched_mpa": 94.22639530523895,
+      "rms_diff_mpa": 0.5251896558079621
+    },
+    "receiver_tris_from_donor_tris_H1_over_3": {
+      "count": 13,
+      "count_gt_1e0": 0,
+      "count_gt_1e12": 13,
+      "count_gt_1e4": 2,
+      "mae_mpa": 7.349852575656596e-05,
+      "max_abs_diff_mpa": 0.0002012323820963502,
+      "max_legacy_mpa": 0.0001006161910481751,
+      "max_patched_mpa": 0.0003018485731445253,
+      "rms_diff_mpa": 9.127740713324411e-05
+    }
+  },
+  "r2_vs_r1_deck_bitwise_identical": true,
+  "reconstructed_domain_integrals": {
+    "donor_int_h_quads_kN": 866.037849144228,
+    "donor_int_h_total_kN": 867.9104397529292,
+    "donor_int_h_tris_kN": 1.8725906087011852,
+    "legacy_int_h_quads_kN": 865.010467437145,
+    "legacy_int_h_total_kN": 866.5402305656887,
+    "legacy_int_h_tris_kN": 1.5297631285437117,
+    "legacy_vs_donor_int_h_delta_pct": -0.1578744907862279,
+    "note": "Reconstructed domain history integral is an offline interpolation metric, NOT physical fracture energy or coupled energy conservation.",
+    "patched_int_h_quads_kN": 866.1955491461679,
+    "patched_int_h_total_kN": 867.7977902067084,
+    "patched_int_h_tris_kN": 1.6022410605405868,
+    "patched_vs_donor_int_h_delta_pct": -0.012979397534703166,
+    "patched_vs_legacy_int_h_tri_delta_pct": 4.737853243062012,
+    "reconstructed_initial_efrac_from_d_kNmm": 0.23385255056900062
+  },
+  "regression_scope": {
+    "case125_isolation": {
+      "all_isolated": true,
+      "orchestrators": [
+        {
+          "actual_sha256": "5EE59E772B1B0FC7F28752A422AA8209467F24E9CF0866C36C00D1E0C1557D7B",
+          "defines_transfer_state_fields": true,
+          "expected_sha256": "5EE59E772B1B0FC7F28752A422AA8209467F24E9CF0866C36C00D1E0C1557D7B",
+          "isolated": true,
+          "isoparametric_gp_transfer_occurrences": 0,
+          "label": "case1_291",
+          "path": "models/pandey_kumar_mode1/291_method_c_case1/case1_single_job_orchestrator.py",
+          "sha_match": true,
+          "transfer_gp_history_occurrences": 0,
+          "uses_compute_tri_gp_coords": true
+        },
+        {
+          "actual_sha256": "22141D5684F93BF01422463AC452755F4CE0F3D902D83664773676393873CF8F",
+          "defines_transfer_state_fields": true,
+          "expected_sha256": "22141D5684F93BF01422463AC452755F4CE0F3D902D83664773676393873CF8F",
+          "isolated": true,
+          "isoparametric_gp_transfer_occurrences": 0,
+          "label": "case2_292",
+          "path": "models/pandey_kumar_mode1/292_method_c_case2/case2_single_job_orchestrator.py",
+          "sha_match": true,
+          "transfer_gp_history_occurrences": 0,
+          "uses_compute_tri_gp_coords": true
+        },
+        {
+          "actual_sha256": "A060C9DE169DB0C179050769CE6A75F5DE63B62B29CB688B92715E7B0C8EC06D",
+          "defines_transfer_state_fields": true,
+          "expected_sha256": "A060C9DE169DB0C179050769CE6A75F5DE63B62B29CB688B92715E7B0C8EC06D",
+          "isolated": true,
+          "isoparametric_gp_transfer_occurrences": 0,
+          "label": "case2_cost",
+          "path": "models/computational_cost_analysis/case2/method_c/case2_single_job_orchestrator.py",
+          "sha_match": true,
+          "transfer_gp_history_occurrences": 0,
+          "uses_compute_tri_gp_coords": true
+        },
+        {
+          "actual_sha256": "C55FC4F62B7C0B23FA8ECCF0A814B9D45FD24AB9A9EC937493C011AB4A8A7C24",
+          "defines_transfer_state_fields": true,
+          "expected_sha256": "C55FC4F62B7C0B23FA8ECCF0A814B9D45FD24AB9A9EC937493C011AB4A8A7C24",
+          "isolated": true,
+          "isoparametric_gp_transfer_occurrences": 0,
+          "label": "case5_cost",
+          "path": "models/computational_cost_analysis/case5/method_c/case5_single_job_orchestrator.py",
+          "sha_match": true,
+          "transfer_gp_history_occurrences": 0,
+          "uses_compute_tri_gp_coords": true
+        }
+      ]
+    },
+    "package171_r12_bitwise_identity": {
+      "bitwise_identical": true,
+      "c5_donor_elements": 12996,
+      "c6_receiver_elements": 15252,
+      "clamped_count": 11994,
+      "cp03_sha256": "EAA122B911FDFC353D230C4BFFCCD60F75D7FAF4A9FBBEC9E5CF6A8B51C0A476",
+      "exceptional_mapping_count": 0,
+      "expected_inc_sha256": "22B331F3F55521F06D9F5E25AD653FFA13FDE10287D331375E6CF8A390BDA101",
+      "extrapolation_count": 26412,
+      "in_memory_rebuilt_inc_sha256": "22B331F3F55521F06D9F5E25AD653FFA13FDE10287D331375E6CF8A390BDA101",
+      "negative_prevented_count": 7,
+      "on_disk_inc_sha256": "22B331F3F55521F06D9F5E25AD653FFA13FDE10287D331375E6CF8A390BDA101",
+      "package_manifest_sha256": "44D7E87C9CB7E8EECA7898612AB639FB10185896B556B8F009D38D620E9494C3",
+      "package_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "triangle_elements_count": 0
+    }
+  },
+  "stage_a_and_r2_diagnostics": {
+    "T1_tri_to_quad": {
+      "legacy_h_mpa": 4.166666666666667,
+      "passed": true,
+      "patched_max_abs_err_mpa": 0.0
+    },
+    "T2_quad_to_tri": {
+      "exact_h_mpa": 16.5,
+      "legacy_unweighted_mean_mpa": 11.499999999999998,
+      "passed": true,
+      "patched_abs_err_mpa": 3.552713678800501e-15,
+      "patched_h_mpa": 16.499999999999996
+    },
+    "T3_tri_to_tri": {
+      "legacy_shifted_h_mpa": 4.166666666666667,
+      "passed": true,
+      "same_mesh_err_mpa": 0.0,
+      "shifted_mesh_err_mpa": 0.0
+    },
+    "T4_slit_flank_separation": {
+      "max_cross_flank_err_mpa": 0.0,
+      "passed": true
+    },
+    "T5_fail_closed_and_fallback": {
+      "far_outside_tri_raises_valueerror": true,
+      "legacy_outside_bbox_all_zero": true,
+      "missing_quad_raises_keyerror": true,
+      "missing_tri_raises_keyerror": true,
+      "passed": true,
+      "quad_fallback_count": 4,
+      "tri_fallback_count": 1
+    },
+    "T6_convex_clamp_bounds": {
+      "max_h_mpa": 10.0,
+      "min_h_mpa": 0.0,
+      "passed": true
+    },
+    "T7_interface_actual_vs_audited_host_parity": {
+      "passed": true,
+      "r1_quad_gp2_actual_h_mpa": 99.0,
+      "r1_quad_gp2_audited_host_type_defective": 4,
+      "r1_tri_actual_h_mpa": 99.0,
+      "r1_tri_audited_host_type_defective": 4,
+      "r2_quad_gp2_actual_h_mpa": 99.0,
+      "r2_quad_gp2_audited_host_eid": 2,
+      "r2_quad_gp2_audited_host_type": 3,
+      "r2_tri_actual_h_mpa": 99.0,
+      "r2_tri_audited_host_eid": 2,
+      "r2_tri_audited_host_type": 3
+    },
+    "T8_conflicting_normalized_gp_keys_rejection": {
+      "passed": true,
+      "r1_silent_overwrite_tuple_vs_underscore_mpa": 25.0,
+      "r1_silent_tri_0_vs_1_mpa": 10.0,
+      "r2_accepts_idempotent_equal_alias": true,
+      "r2_rejects_bad_tuple_arity": true,
+      "r2_rejects_comma_vs_underscore": true,
+      "r2_rejects_tri_0_vs_1_conflict": true,
+      "r2_rejects_tuple_vs_underscore": true
+    }
+  },
+  "supersedes_package_dir": "models/pandey_kumar_mode1/296_method_c_case3_stage_c_c48_c49_tri_gp_fix_r1",
+  "task_id": "METHOD-C-CASE3-STAGE-C-C48-C49-TRI-GP-R2-AUDIT-FIX-20261207",
+  "transfer_audit_summary": {
+    "clamped_count": 24680,
+    "donor_max_h_mpa": 533.4915771484375,
+    "extrapolation_count": 59460,
+    "fallback_total_count": 0,
+    "gp_coverage_pct": 100.0,
+    "max_extrapolation_distance": 0.4226476954253726,
+    "negative_prevented_count": 465,
+    "patched_max_h_mpa": 533.4915771484375,
+    "patched_min_h_mpa": 1.2056531673123497e-11,
+    "quad_fallback_count": 0,
+    "tri_fallback_count": 0
+  },
+  "verified_source_hashes": {
+    "c3_orch_290_base": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D",
+    "c3_orch_scripts_remeshing": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D",
+    "c48_donor_phys_inp": "3B56CC50DD5E34557FF8F688F9D9E5DEE77EADC9DD9EC5BC8A9D1273B37EABA8",
+    "c48_donor_state_json": "D8F51CA38287E4E8FE97B3BC8FEFA758834F3CA862BF78C56DB826224BEB9ABD",
+    "c49_legacy_summary_json": "4F427DC60DB17DC314F3F461CD9DE92FEA805D49E9D5F1D816DEC201E7B3520E",
+    "c49_receiver_phys_inp": "ECA0A9E036CED82DDE87D73D9DD536467E3297D8544BD61CDD9C24E5E7D0B98D",
+    "frozen_uel_case3": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "frozen_uel_root": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+    "isoparametric_gp_transfer": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "job_notifications_sh": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "r1_package_manifest": "598A34A21F7C59654F283F260D2CACD2656D15EFFB422BD75373DD8885405FE0",
+    "r1_patched_deck": "4C3B098A9BE3A63423040E2BCE50BCEE22CDBE38F53295623D026A04143822C5",
+    "r1_patched_orchestrator": "B958587D0FAF17198A8F57427DAB04B751209BE75E00E226B310895416EFA801"
+  }
+}
