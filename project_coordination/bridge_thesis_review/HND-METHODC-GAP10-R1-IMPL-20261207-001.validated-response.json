@@ -1,0 +1,157 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-GAP10-R1-IMPL-20261207-001",
+  "task_id": "METHOD-C-GAP-F1640-10-R1-IMPLEMENTATION-20261207",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "next_operation": {
+    "research_contract": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_c5_c6_f1640_offline_diagnostic_and_followup_definition",
+      "numerical_uncertainty": "Next bounded step after APPROVE of the R1 implementation: user installs AGY's committed Tampermonkey v1.6.0 and confirms it in the browser, then exactly ONE fresh attested F1642 review runs through the repaired bridge (compact packet, real DOM provenance, Ed25519 signature) and is submitted to Muse for review. 0 F1642 datachecks, 0 solver runs, 0 PBS submissions until that fresh attested review is itself reviewed and approved. GAP-F1640-10 stays OPEN until the fresh attested review passes end-to-end and Muse approves it. Whether the F1642 execution path unblocks remains PLANNED/UNRESOLVED until then.",
+      "expected_numerical_result": "Deliver: (1) user confirmation that AGY's committed Tampermonkey v1.6.0 (scripts/controller/tampermonkey_chatgpt_bridge_v1.6.0.user.js, SHA 06BC9951...) is installed and the console reports '[ChatGPT Bridge] v1.6.0 loaded.' with exactly one bridge script enabled; (2) one fresh attested independent review of F1642 package 295 through the repaired bridge, with review_dispatcher.py --check-review returning AUTHENTICATED_INDEPENDENT_REVIEW (Exit 0) natively on real DOM provenance and an Ed25519 signature, submitted to Muse via the bridge for review.",
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  },
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "decision": "APPROVE",
+  "review_summary": "APPROVE of the GAP-F1640-10 Option R1 implementation at commit a19ea463a5caf8a95b2478ff64b494d786ada1fb on branch agy/gap-f1640-10-r1-implementation. All 10 artifact SHAs match exactly; the exact R1-R4 controller diffs are applied (compact packet, timeout alignment, DOM provenance attestation, Ed25519 signing_key_id); the F1642 operation definition is registered; NOTE gaps GAP-GAP10-PROP-01..03 are genuinely closed; 37/37 pytest pass in Muse's independent commit-pinned layout; the compact packet fingerprints reproduce exactly (F1640 410B633A, 21,560 B; F1642 6FFA5EAD, 20,817 B); and the offline boundary is genuine (0 PBS, 0 solver runs, 0 datachecks, no package 294/295, frozen UEL, shared engine, or F1640 opdef changes). Two new NOTE gaps are recorded (a handoff-text opdef hash transcription error and the unverifiable v1.5.0 base path); neither affects the implementation. On the user's report that the bridge did not trigger on this handoff: the handoff arrived by manual paste and AGY's committed v1.6.0 has the full trigger path verified present in source, so the failure is most likely browser-side (v1.6.0 not yet installed, v1.5.0 disabled, or the ChatGPT tab not reloaded); the next instruction covers the install-and-confirm steps, and Muse's earlier reconstruction is superseded by AGY's committed version and must not run alongside it. Master goal stays OPEN; GAP-F1640-10 stays OPEN until the fresh attested F1642 review passes.",
+  "evidence": [
+    {
+      "claim": "Commit a19ea463 exists on the claimed branch with the claimed parent",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "git cat-file confirms a19ea463a5caf8a95b2478ff64b494d786ada1fb is a commit, parent 36347fb797d992a42454eab6267af146a109f2f3, timestamp 2026-12-07 15:31:15 +0100, message 'feat(governance): implement GAP-F1640-10 Option R1 (R1-R4 diffs, F1642 opdef, PROP-01..03 closure, v1.6.0 userscript, 37/37 offline pytest, 0 HPC)'. git ls-remote confirms it is the tip of refs/heads/agy/gap-f1640-10-r1-implementation. Parent commit message archives the approved proposal review (69F3B9E4) and pauses for the user R1/R2 decision, matching the authorized sequence."
+    },
+    {
+      "claim": "All 10 artifact SHAs match the handoff exactly",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "Verified by git show + sha256sum at commit a19ea463: review_dispatcher.py 05E54E4B..., attest_review.py 99F9114C..., Invoke-IndependentReviewBridge.ps1 12E58396..., tampermonkey v1.6.0 06BC9951..., F1642 opdef 89DDAE05..., R1 implementation report E67AA870..., proposal MD 6862FCE2..., proposal JSON C021A0BE..., test_gap_f1640_10_r1_implementation.py 950B5C10..., test_gap_f1640_10_repair_proposal.py F25D4E52... — all MATCH."
+    },
+    {
+      "claim": "Controller before/after SHAs and sizes match the handoff",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "Parent commit versions: review_dispatcher.py 5E1C72D9 / 24,305 B, Invoke-IndependentReviewBridge.ps1 91A47DFE / 4,553 B, attest_review.py 44696DC7 / 8,212 B — all match the handoff's before values. After versions: 05E54E4B / 25,384 B, 12E58396 / 4,771 B, 99F9114C / 10,035 B — all match."
+    },
+    {
+      "claim": "Exact R1-R4 diffs are present in the three controller files",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "review_dispatcher.py: INLINE_EVIDENCE_MAX_TOTAL_BYTES=65_536 (L21), HASH_MANIFEST_POINTER_V2 compact mode with evidence_references and pinned_commit_sha (L110-131), PRV_REVIEW_BRIDGE_TIMEOUT_MINUTES bounded [5..45] default 25 with ps timeout timeout_min*60+120 and -LaunchPad on fresh dispatch (L407-430). Invoke-IndependentReviewBridge.ps1: [ValidateRange(5,45)][int]$TimeoutMinutes=25 and [switch]$LaunchPad (L5-6), wired into @bridgeParams (L84-86). attest_review.py: signing_key_id=sha256(public_pem)[:16] in sign_decision_with_kid() (L113-129), MISSING_BRIDGE_DOM_PROVENANCE and MODEL_PROVENANCE_CONFLICT fail-closed (L154-164), provenance_source=tampermonkey_v1.6.0_dom_capture (L167), signing_key_id recorded in every receipt (L184-185)."
+    },
+    {
+      "claim": "Both predecessor validated-response SHAs verify against committed files",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "Proposal review file project_coordination/bridge_thesis_review/HND-METHODC-GAP10-PROP-20261207-001.validated-response.json hashes to 69f3b9e4db872f0ffe824592ad922a4d291188617f091d2036dd5056bb5c9994 (matches handoff 69F3B9E4...). R1 decision file HND-METHODC-GAP10-R1-20261207-001.validated-response.json hashes to 04a2b13cee11c83bbe7ffcef1b1614226bbf87589479f1b7bb7138752a3224c5 (matches handoff 04A2B13C...) and its body is verbatim the R1 decision JSON Muse sent 7 Dec 2026 15:17 CET."
+    },
+    {
+      "claim": "F1642 operation definition is registered with the reviewed content",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "project_coordination/operation_definitions/method_c_c5_c6_f1642_hpc_datacheck_and_single_job.json, SHA 89DDAE05 (MATCH): operation_id method_c_c5_c6_f1642_hpc_datacheck_and_single_job, registration_status PROPOSED_FOR_INDEPENDENT_REVIEW, commit_sha 305428180b222903c517edd15fb80d228c9360a3, candidate F1642_C6_CP02_HELD_LOAD_OPT_C, frozen_uel_sha256 CE8D5EDC..., acceptance thresholds Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4, KKT <= 1e-6, strict all-outer raw healing >= -1e-6, |Delta RF2| and |Delta E_tot| <= 2% vs CP02, ODB UMATELEM SDV verification required. Its scope states it requires the fresh attested independent review through repaired Tampermonkey v1.6.0 before any datacheck or PBS job."
+    },
+    {
+      "claim": "F1640 opdef is bitwise untouched and the F1640 opdef hash is 9E888CB43616...",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "The F1640 opdef file hashes to 9e888cb436167274ba08965fdfebfd45e2108a5ce476d7c9f5ddd7ae6e49a361 identically at commit a19ea463, parent 36347fb7, and proposal commit ecd110a7, and the diff touches no F1640 opdef file. The committed proposal JSON (lines 52, 72) records the same correct hash. The handoff's compact_packet_measurements.f1640.opdef_sha256 value 9E888CB4A77A... differs after the first 8 hex chars and is a handoff-text transcription error only (see GAP-R1IMPL-01); it does not affect the implementation or the reproduced fingerprint."
+    },
+    {
+      "claim": "NOTE gaps GAP-GAP10-PROP-01..03 are genuinely closed",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "GAP-GAP10-PROP-01: MD Section 0 table now lists the 294 authorization as 3688 B (was 3513 B) and has the 15th row (295 f42_mixed_uel.for, 29722 B, CE8D5EDC...). GAP-GAP10-PROP-02: compact size is 21,560 B consistently across MD (L43, L71, L74, L320), JSON (f1640_compact_canonical_bytes 21560, GAP_GAP10_PROP_02 CLOSED), shipped review_dispatcher.py (evidence={}), and tests; no github_blob_url phrasing remains in the MD. GAP-GAP10-PROP-03: JSON records f1640_pinned_commit_sha null with the F1640 opdef preserved bitwise untouched, and f1642_pinned_commit_sha 305428180b222903c517edd15fb80d228c9360a3."
+    },
+    {
+      "claim": "Compact packet measurements reproduce exactly from the committed code",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "Running packet() from the commit-pinned layout: F1640 fingerprint 410B633A517B6BCED1B65C6031D8AD5EF44BF5BCB07C063BA3D9CE005E7760F6, canonical 21,560 B, mode HASH_MANIFEST_POINTER_V2, 27 evidence_references, pinned_commit_sha None. F1642 fingerprint 6FFA5EAD0A8BF4FD053474398A8456F931E91DBDBAFE05386A1E5232730EDDFF, canonical 20,817 B, 24 evidence_references, pinned_commit_sha 305428180b222903c517edd15fb80d228c9360a3. Both fingerprints and both sizes match the handoff exactly. The passing test_01 additionally asserts 1-byte mutation of any source triggers STALE_EVIDENCE for both operations."
+    },
+    {
+      "claim": "37/37 pytest pass in Muse's independent commit-pinned layout",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "Layout built from the f1642/run layout overlaid with all 16 changed files from commit a19ea463 (hashes re-verified after overlay). Ran test_gap_f1640_10_r1_implementation.py + test_gap_f1640_10_repair_proposal.py + test_review_dispatcher.py + test_f1642_cp02_c6_opt_c_package.py with the existing venv (cryptography installed): 37 passed in 55.52s. The handoff claims 37 passed in 53.74s; the difference is machine/layout speed only. The new suite contributes 5 cases (test_02 parametrized over F1640 and F1642 isolated --check-review fixtures, both returning AUTHENTICATED_INDEPENDENT_REVIEW Exit 0 per the passing run)."
+    },
+    {
+      "claim": "Offline boundary is genuine: 0 PBS, 0 solver runs, 0 datachecks, no protected-file changes",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "Diff 36347fb7..a19ea463: 16 files changed, 1,897 insertions, 170 deletions. No file under models/pandey_kumar_mode1/294_f1640*, 295_f1642*, no f42_mixed_uel.for, no Invoke-Mode1Execution.ps1, no state-transfer/shared-engine file, and no opdef registration_status change appears in the diff (grep for those paths returns nothing). The F1640 opdef file is absent from the diff. Execution boundary fields in the handoff (0 datachecks/solver/PBS, 0 fabricated receipts) are consistent with the diff."
+    },
+    {
+      "claim": "AGY's Tampermonkey v1.6.0 userscript is present, syntactically valid, and carries the full trigger path plus R3 provenance",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "scripts/controller/tampermonkey_chatgpt_bridge_v1.6.0.user.js, SHA 06BC9951 (MATCH), 32,900 B, 1,001 lines; node --check Exit 0 in Muse's layout. @version 1.6.0, @match https://chatgpt.com/*, @grant GM_setClipboard. Trigger regex preserved exactly as the v1.5.0 contract: /^\\s*\\[BRIDGE_HANDOFF_ID=(HND-[A-Za-z0-9_-]+)\\]\\s*$/m. Paste listener present (document.addEventListener 'paste', composer check, clipboard text read, extractHandoffId, startPasteWatch, no preventDefault). findComposer (#prompt-textarea first), findSendButton, button.click() then startResponseWatch present. captureVerifiedDomProvenance() reads live /c/<id> URL and assistant [data-message-id], emits capture_schema_version 1.6.0, and fails closed with PROVENANCE_UNAVAILABLE (status PROVENANCE_UNAVAILABLE, error DOM_PROVENANCE_UNAVAILABLE) when absent; finishResponse writes that status and shows an amber panel instead of the green COPIED panel."
+    },
+    {
+      "claim": "The bridge did not trigger on this handoff; the failure is most likely browser-side",
+      "status": "INFERRED",
+      "detail": "The user reports the bridge did not trigger and pasted handoff HND-METHODC-GAP10-R1-IMPL-20261207-001 manually at 15:37 CET. The handoff itself states tampermonkey_v1_6_0_installed_by_user=false, so AGY's committed v1.6.0 was not installed when this handoff was pasted. AGY's script source (verified above) contains the complete trigger path, and the v1.5.0 trigger worked all day on 7 Dec 2026, so a script-source trigger defect is unlikely; the likely causes are: no bridge script currently active (v1.5.0 disabled per the install note while v1.6.0 is not yet installed), the ChatGPT tab not reloaded after install, or Muse's superseded reconstruction (delivered 15:28 CET, built from the Muse v1.0.2 port) active instead of AGY's committed version. The exact browser-side cause cannot be established from this VM; the next instruction requires the install-and-confirm steps before the fresh attested review."
+    },
+    {
+      "claim": "Tier-1 NTFS ACL hardening applied on the workstation",
+      "status": "REPORTED_ONLY",
+      "detail": "Handoff states icacls %USERPROFILE%\\.config\\adaptive-remeshing\\review_bridge_ed25519.key /inheritance:r /grant:r %USERNAME%:R was applied and verified as PRUTHVI\\pruth:(R), with zero key bytes read or logged. The workstation filesystem is not reachable from Muse's VM, so this cannot be independently verified here. Tier-2 dedicated signer account is recorded as DEFERRED_NON_BLOCKING (workstation admin configuration by user)."
+    },
+    {
+      "claim": "PowerShell bridge contract, policy, and thesis-review suites pass",
+      "status": "REPORTED_ONLY",
+      "detail": "Handoff claims 49/49 bridge contract checks, test_agy_policy PASS, all thesis bridge tests PASS, and Invoke-IndependentReviewBridge.ps1 PS1_PARSE_OK ERRORS=0. PowerShell is unavailable on Muse's VM, so these suites cannot be re-run here; the PS1 parser check and the PowerShell suites remain REPORTED_ONLY, as in the proposal review."
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-F1640-10",
+      "severity": "GOVERNANCE",
+      "description": "Carried OPEN: the R1 implementation is approved, but the deadlock is not repaired until the user confirms Tampermonkey v1.6.0 browser installation AND one fresh attested F1642 review passes end-to-end through the repaired bridge and is itself reviewed and approved. No F1642 datacheck or PBS submission until then."
+    },
+    {
+      "gap_id": "GAP-R1IMPL-01",
+      "severity": "NOTE",
+      "description": "Handoff-text transcription error only: compact_packet_measurements.f1640.opdef_sha256 is printed as 9E888CB4A77A283A61E8357ADDF7888E14D569771C3A1F848F2D673A982BA5DF, but the true F1640 opdef hash is 9E888CB436167274BA08965FDFEBFD45E2108A5CE476D7C9F5DDD7AE6E49A361 (verified identical at commits a19ea463, 36347fb7, and ecd110a7, and recorded correctly in the committed proposal JSON lines 52 and 72). The implementation, the committed records, and the reproduced F1640 fingerprint 410B633A are unaffected. Correct the value in the implementation report at the next touch."
+    },
+    {
+      "gap_id": "GAP-R1IMPL-02",
+      "severity": "NOTE",
+      "description": "The claimed v1.5.0 base script .agents/tampermonkey/chatgpt_autonomous_bridge_auto_send.user.js (30,637 B) is absent from the repository at commit a19ea463 and at parent 36347fb7 (no .agents/tampermonkey/ directory exists in the tree), so the v1.6.0-vs-v1.5.0 diff cannot be verified here and base provenance is REPORTED_ONLY. The v1.6.0 script itself was verified structurally (trigger, paste, send, R3 provenance, node --check). If the base is committed later, re-verify the diff; do not treat this as blocking the install-and-confirm step."
+    },
+    {
+      "gap_id": "GAP-R1IMPL-03",
+      "severity": "NOTE",
+      "description": "Bridge trigger failure on this handoff (user report, 7 Dec 2026 15:37 CET; handoff arrived by manual paste, tampermonkey_v1_6_0_installed_by_user=false). The trigger path is verified present in AGY's committed v1.6.0 source, so the cause is most likely browser-side (script not installed/enabled, tab not reloaded, or Muse's superseded 15:28 CET reconstruction active instead). The next instruction requires exactly one bridge script enabled (AGY's committed v1.6.0), a tab reload, and the console confirmation '[ChatGPT Bridge] v1.6.0 loaded.' before the fresh attested review is attempted. If the trigger still fails after those steps, the user exports the installed v1.5.0 script and the trigger is diagnosed from that exact base."
+    },
+    {
+      "gap_id": "GAP-F1640-EXEC-03",
+      "severity": "SCIENCE",
+      "description": "Carried OPEN: no stationary unpropagated equilibrium on C6 at CP02 held load has been demonstrated (F1640 1426465 NONCONVERGED @ Outer 140). F1642 is the discriminating test; its outcome is PLANNED/UNRESOLVED until an authorized run executes."
+    },
+    {
+      "gap_id": "GAP-C5C6-06",
+      "severity": "NOTE",
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE; mitigated by independent re-runs from commit-pinned downloads in a fresh layout."
+    },
+    {
+      "gap_id": "GAP-TRI-04",
+      "severity": "NOTE",
+      "description": "Carried: Stage C gates on C48->C49, milder than worst-case C49->C50. A null result at C48->C49 does not bound the worst case; the Stage C report must state whether a C49->C50 check is warranted; do not run it without a further review."
+    },
+    {
+      "gap_id": "GAP-TRI-05",
+      "severity": "NOTE",
+      "description": "Carried: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown."
+    },
+    {
+      "gap_id": "GAP-TRI-08",
+      "severity": "NOTE",
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree."
+    },
+    {
+      "gap_id": "GAP-TRI-09",
+      "severity": "NOTE",
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+    },
+    {
+      "gap_id": "GAP-TRI-10",
+      "severity": "NOTE",
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+    }
+  ],
+  "master_goal_status": "OPEN",
+  "next_instruction_to_antigravity": "PAUSE and present the verified Tampermonkey v1.6.0 installation instructions to the user, and do NOT run the fresh attested F1642 review, any datacheck, or any PBS submission until the user confirms installation. Installation (user action, on the workstation): (1) install ONLY AGY's committed script scripts/controller/tampermonkey_chatgpt_bridge_v1.6.0.user.js at commit a19ea463 (SHA-256 06BC9951598E6463D0F9CEA0EC5F111046EDBC4548BDE7D149BEE364A8DBD1F4) — open it in Chrome and let Tampermonkey install it; (2) ensure EXACTLY ONE bridge script is enabled: disable or remove Muse's superseded 15:28 CET reconstruction (chatgpt-autonomous-bridge-v1.6.0.user.js, built from the Muse v1.0.2 port) and disable v1.5.0 — keep v1.5.0 exported as backup, do not delete it; (3) reload the chatgpt.com tab completely; (4) confirm the browser console reports '[ChatGPT Bridge] v1.6.0 loaded.' and the Tampermonkey dashboard shows v1.6.0 enabled on chatgpt.com. The user confirms installation back to Muse. Only after that confirmation, run the SINGLE fresh attested F1642 review through the repaired bridge: dispatch the F1642 operation (method_c_c5_c6_f1642_hpc_datacheck_and_single_job, opdef 89DDAE05, pinned commit 30542818) with the compact packet (fingerprint 6FFA5EAD..., 20,817 B) via review_dispatcher.py, obtain the independent review through Tampermonkey v1.6.0 with real DOM provenance and Ed25519 signature, verify it with review_dispatcher.py --check-review (expect AUTHENTICATED_INDEPENDENT_REVIEW, Exit 0), and submit the result (handoff, verification, final work) directly to Muse via the bridge (bridge_request.ready) for review; do not consider the goal complete until Muse sends 'stop goal completed'. If the bridge still does not trigger after installation and reload, stop and report the exact browser-side symptom (console message, whether the paste listener fired, whether the status panel appeared) instead of retrying blindly, and the user exports the installed v1.5.0 script so the trigger can be diagnosed from that exact base. GAP-F1640-10 stays OPEN; 0 F1642 datachecks and 0 PBS submissions until the fresh attested F1642 review is itself reviewed and approved. The master goal remains OPEN."
+}
