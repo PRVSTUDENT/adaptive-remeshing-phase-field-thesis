@@ -1,0 +1,134 @@
+{
+  "datachecks_executed": 0,
+  "donor_cutoff_and_held_load": {
+    "capacity_estimate_rf2_basis_note_gap_f1640_diag_03": "In the 1426465 offline diagnostic, indicative RF2_est = 0.17077 kN was scaled from Outer-1 measured RF2 (0.180096 kN); scaling from CP02 donor RF2 (0.179443 kN) yields 0.17016 kN (0.36% basis difference).",
+    "checkpoint": "CP02 (1419499.mmaster02, P163-R3 Outer 235 converged)",
+    "cp02_kkt_exact_free_solve_nodes": 0,
+    "cutoff_time_uy_mm": 0.0018653125442191958,
+    "donor_reference_elastic_energy_kNmm": 0.00016735882313260867,
+    "donor_reference_force_kN": 0.17944329015383154,
+    "donor_reference_fracture_energy_kNmm": 5.814179030755405e-05,
+    "donor_reference_total_energy_kNmm": 0.0002255006134401627,
+    "forward_load_advance_mm": 0.0,
+    "pdas_free_nodes_terminology_note_gap_f1640_diag_02": "0 denotes the KKT exact-free-solve stationarity count (nodes moving when irreversibility bounds are released at fixed H); distinct from driver active-set bookkeeping counts (e.g. CP01 re_equilibration_summary.json pdas_free_nodes_count=11428 = 13278 - 1850 active).",
+    "retired_donor_excluded": "1419566.mmaster02 (CP03, 195 free nodes)",
+    "target_uy_mm": 0.0018653125442191958
+  },
+  "dry_run_checks": {
+    "cp03_constants_absent_from_decks_and_local_driver": true,
+    "driver_deck_mech_phase_synthesis_verified": true,
+    "driver_load_verified": true,
+    "lf_newlines_verified": true,
+    "mode1_gate_manifest_sha256": "9952369cec8f8dccf127fe310e2f7cf612a71d5ce23e8ef734c79c18e8360408",
+    "mode1_gate_schema_valid": true,
+    "pbs_dual_channel_directives_present": true,
+    "pinned_sources_verified": 17,
+    "smoke_import_returncode": 0,
+    "umatelem_sdv_verified_all_decks": true,
+    "untracked_c4_to_c5_absent_from_local_driver": true
+  },
+  "execution_status": "OFFLINE_VALIDATED_ZERO_SOLVER_ZERO_DATACHECK_ZERO_PBS",
+  "explicit_differences_vs_294_1426465": {
+    "1_node_7685_option_c": "Overrides ONLY Node 7685 (0.04025, 0.050) from Option A (LOWER 6437) to Option C symmetric mean 0.5*(6437 + 6551); all other 15,558 nodes and all 61,008 GP histories H0 are identical.",
+    "2_umatelem_odb_sdv_output": "Adds 3rd layer zero-stress companion CPE4 overlay (UMATELEM IDs 30505..45756, COMPANION_UMAT, *Depvar 20) and *Element Output, elset=UMATELEM -> SDV across all 5 decks and driver._deck() to close GAP-F1640-EXEC-04.",
+    "3_strict_all_outer_healing_gate": "Explicitly enforces strict all-outer raw healing >= -1e-6 (not Outer-140-only) per GAP-F1640-EXEC-02.",
+    "4_isolated_package_and_job_ids": "Separate directory 295_f1642_c6_cp02_held_load_opt_c_r1, job ID F1642_C6_CP02_HELD_LOAD_OPT_C, remote_run_dir, and driver_f1642_cp02_c6_opt_c_coupled_pdas.py; package 294 untouched.",
+    "5_unchanged_components": "Identical CP02 donor (1419499), held uy=0.0018653125442191958 mm (0.0 nm advance), frozen UEL CE8D5EDC, shared state-transfer engines, C6 15,252-element mesh, damped Picard PDAS controls (max_outer=140, --no-anderson), and 1 CPU / 16 GB / 8 h budget."
+  },
+  "frozen_uel_modified": false,
+  "gap_f1640_10_status": "OPEN_PRESERVED_NO_FABRICATED_RECEIPT",
+  "generated_at_utc": "2026-12-07T11:49:45Z",
+  "job_id": "F1642_C6_CP02_HELD_LOAD_OPT_C",
+  "node_7685_selection": {
+    "choice": "Option C (symmetric mean 0.5*(LOWER host 6437 + UPPER host 6551) at Node 7685 ONLY)",
+    "d_7685": 0.6462920108173942,
+    "host_6437_lower_d": 0.6484626227592826,
+    "host_6437_lower_u_mm": [
+      -0.0004449675646591095,
+      0.0008099957133583628
+    ],
+    "host_6551_upper_d": 0.6441213988755057,
+    "host_6551_upper_u_mm": [
+      -0.00043123454018186003,
+      0.001122060391725165
+    ],
+    "mapper_basis_gap_f1640_diag_01": "Single unmodified SpatialTransferMapper(nx=50) base map for all 15,558 non-tie nodes (value-identical to package 294 / PBS 1426465), overriding ONLY Node 7685 (0.04025, 0.050). Under nx=50 this yields 6,693 exceeding GPs (vs 6,700 under nx=120 in F1640-DEF due to 7 near-threshold GPs with |psi - H_0| <= 5.3568e-15 kN/mm^2).",
+    "scientific_rationale": "Clean single-variable sensitivity test vs PBS 1426465.mmaster02 (Option A) at identical CP02 donor and held uy=0.0018653125442191958 mm: cuts t0 psi_max from 230.68 to 87.90 kN/mm^2 and E_tot drift from +0.8368% to +0.5058% to isolate whether asymmetric Node 7685 perturbation triggered the Outer-18..36 runaway or whether C6 still propagates at held CP02 load.",
+    "u_7685_mm": [
+      -0.00043810105242048477,
+      0.0009660280525417639
+    ]
+  },
+  "odb_sdv_upgrade_gap_f1640_exec_04": {
+    "companion_element_type": "CPE4",
+    "companion_elset": "UMATELEM",
+    "companion_material": "COMPANION_UMAT",
+    "depvar_count": 20,
+    "element_output_card": "*Element Output, elset=UMATELEM -> SDV",
+    "exported_sdvs_from_frozen_uel_umat": [
+      "SDV1 (d)",
+      "SDV2 (H)",
+      "SDV14 (d)",
+      "SDV15 (g(d))",
+      "SDV16 (H)",
+      "SDV17 (E_frac)",
+      "SDV18 (E_elas)",
+      "SDV19 (psi_f)",
+      "SDV20 (psi_e)"
+    ],
+    "frozen_uel_unchanged": true,
+    "user_material_constants": [
+      210.0,
+      0.3,
+      15252.0
+    ]
+  },
+  "offline_t0_transfer_verification": {
+    "d0_h0_exact_free_solve_max_abs_dd": 0.00755209587052752,
+    "d0_h0_pdas_free_nodes": 1302,
+    "d_max": 0.6909814770368128,
+    "d_min": 0.0033899931,
+    "e_elas_drift_vs_cp02_pct": 0.6813677519435613,
+    "e_elas_kNmm": 0.00016849915218346653,
+    "e_frac_drift_vs_cp02_pct": 0.00034935326445945087,
+    "e_frac_kNmm": 5.8141993427796505e-05,
+    "e_tot_drift_vs_cp02_pct": 0.5057778574083428,
+    "e_tot_kNmm": 0.00022664114561126304,
+    "h_max_kN_per_mm2": 13.972281077751388,
+    "h_min_kN_per_mm2": 7.69768664333234e-09,
+    "int_h_drift_vs_cp02_pct": -0.0033190708741308223,
+    "int_h_kN": 0.00032839360087164,
+    "map_stats": {
+      "coverage_pct": 100.0,
+      "flank_violations": 0,
+      "mapped_nodes": 15559,
+      "max_coord_recon_error": 3.1031676915590914e-17,
+      "rejected_nodes": 0,
+      "rms_coord_recon_error": 5.476688418143606e-18,
+      "total_target_nodes": 15559
+    },
+    "nodes_mapped": 15559,
+    "nonuniform_h_elements": 15252,
+    "nonuniform_h_pct": 100.0,
+    "psi_exceeding_h0_gp_count": 6693,
+    "psi_max_kN_per_mm2": 87.89915419237511,
+    "rejected_nodes": 0,
+    "slit_flank_violations": 0
+  },
+  "package_294_modified": false,
+  "package_dir": "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1",
+  "pbs_submissions": 0,
+  "predeclared_acceptance_thresholds": {
+    "abs_etot_drift_vs_cp02_pct_max": 2.0,
+    "abs_rf2_drift_vs_cp02_pct_max": 2.0,
+    "delta_d_max": 1e-05,
+    "delta_h_kN_per_mm2_max": 0.0001,
+    "delta_u_mm_max": 1e-09,
+    "kkt_dual_max": 1e-06,
+    "strict_all_outer_raw_healing_min": -1e-06
+  },
+  "schema": 1,
+  "shared_engines_modified": false,
+  "solver_runs_executed": 0,
+  "validation_id": "F1642-OFFLINE-PACKAGE-BUILD-AND-DRYRUN-20261207"
+}

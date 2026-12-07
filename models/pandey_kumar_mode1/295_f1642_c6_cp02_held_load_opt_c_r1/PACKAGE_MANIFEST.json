@@ -1,0 +1,215 @@
+{
+  "donor_source": {
+    "capacity_estimate_rf2_basis_note_gap_f1640_diag_03": "In the 1426465 offline diagnostic, indicative RF2_est = 0.17077 kN was scaled from Outer-1 measured RF2 (0.180096 kN); scaling from CP02 donor RF2 (0.179443 kN) yields 0.17016 kN (0.36% basis difference).",
+    "checkpoint": "CP02 (1419499.mmaster02, P163-R3 Outer 235 converged)",
+    "cp02_kkt_exact_free_solve_nodes": 0,
+    "cutoff_time_uy_mm": 0.0018653125442191958,
+    "donor_reference_elastic_energy_kNmm": 0.00016735882313260867,
+    "donor_reference_force_kN": 0.17944329015383154,
+    "donor_reference_fracture_energy_kNmm": 5.814179030755405e-05,
+    "donor_reference_total_energy_kNmm": 0.0002255006134401627,
+    "forward_load_advance_mm": 0.0,
+    "pdas_free_nodes_terminology_note_gap_f1640_diag_02": "0 denotes the KKT exact-free-solve stationarity count (nodes moving when irreversibility bounds are released at fixed H); distinct from driver active-set bookkeeping counts (e.g. CP01 re_equilibration_summary.json pdas_free_nodes_count=11428 = 13278 - 1850 active).",
+    "retired_donor_excluded": "1419566.mmaster02 (CP03, 195 free nodes)",
+    "target_uy_mm": 0.0018653125442191958
+  },
+  "execution_status": "OFFLINE_PREPARED_ZERO_SOLVER_ZERO_DATACHECK_ZERO_PBS",
+  "explicit_differences_vs_294_1426465": {
+    "1_node_7685_option_c": "Overrides ONLY Node 7685 (0.04025, 0.050) from Option A (LOWER 6437) to Option C symmetric mean 0.5*(6437 + 6551); all other 15,558 nodes and all 61,008 GP histories H0 are identical.",
+    "2_umatelem_odb_sdv_output": "Adds 3rd layer zero-stress companion CPE4 overlay (UMATELEM IDs 30505..45756, COMPANION_UMAT, *Depvar 20) and *Element Output, elset=UMATELEM -> SDV across all 5 decks and driver._deck() to close GAP-F1640-EXEC-04.",
+    "3_strict_all_outer_healing_gate": "Explicitly enforces strict all-outer raw healing >= -1e-6 (not Outer-140-only) per GAP-F1640-EXEC-02.",
+    "4_isolated_package_and_job_ids": "Separate directory 295_f1642_c6_cp02_held_load_opt_c_r1, job ID F1642_C6_CP02_HELD_LOAD_OPT_C, remote_run_dir, and driver_f1642_cp02_c6_opt_c_coupled_pdas.py; package 294 untouched.",
+    "5_unchanged_components": "Identical CP02 donor (1419499), held uy=0.0018653125442191958 mm (0.0 nm advance), frozen UEL CE8D5EDC, shared state-transfer engines, C6 15,252-element mesh, damped Picard PDAS controls (max_outer=140, --no-anderson), and 1 CPU / 16 GB / 8 h budget."
+  },
+  "files": {
+    "F1642_C6_CP02_HELD_LOAD_OPT_C.inp": {
+      "sha256": "688C956C625EEF1458DF83A2F4A1FB691B43861445DAAA354B61E164505B3723",
+      "size_bytes": 2920827
+    },
+    "F1642_ITER1_MECH.inp": {
+      "sha256": "998E79B772B78EC48FE761D8EA17470088D095318BE02DDC5D63239FE96DE147",
+      "size_bytes": 2920612
+    },
+    "F1642_ITER1_PHASE.inp": {
+      "sha256": "98DDF6D5760912C4278D8A1E3D19DD388344C60733299DC334BE8DA380906975",
+      "size_bytes": 4016655
+    },
+    "F1642_MECHANICAL_DC.inp": {
+      "sha256": "F0499C59EFF3110C2692C81B4F98CDC3A5C3FA72DD794D96F449A50474DBF7AC",
+      "size_bytes": 2920585
+    },
+    "F1642_PHASE_DC.inp": {
+      "sha256": "51FF2B5002900F1CA7B461CFFA22135E1FB000EBDFA5A7E4832C1B09D33B8B9E",
+      "size_bytes": 4016628
+    },
+    "active_set_boundary_cards.inc": {
+      "sha256": "93CF2F454389F9FB459FD3D59091E84E6488891C05CD1ACDF67900B19F2150D3",
+      "size_bytes": 507490
+    },
+    "d_lower_bounds.csv": {
+      "sha256": "8126BA130A8F084E0DA0CBC412159025A64679CFA7FD26E6BAC51497A11E44BC",
+      "size_bytes": 3008841
+    },
+    "driver_f1642_cp02_c6_opt_c_coupled_pdas.py": {
+      "sha256": "0863D80C35AEE25E8187281169B626ACD19C2248676997C7C632C17992DE9AE3",
+      "size_bytes": 67829
+    },
+    "f42_mixed_uel.for": {
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "size_bytes": 29722
+    },
+    "initial_conditions_solution.inc": {
+      "sha256": "71D0F079DD4CC510EC171D4A2A2941327DB2C7B19709415BB44EB167D0A028E9",
+      "size_bytes": 2215721
+    },
+    "job_notifications.sh": {
+      "sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+      "size_bytes": 11258
+    },
+    "nodal_displacements_initial.csv": {
+      "sha256": "A0AFDAB977F5C1FF88C8DC4199A270E44D1181C0F8E2DCB82BA15A66B89FE4C0",
+      "size_bytes": 843560
+    },
+    "nodal_phase_field_initial.csv": {
+      "sha256": "91861ABE206952122AEB0E53C472E0FC9F0833D9BEB475CB0E22C83E1210E3CE",
+      "size_bytes": 455674
+    },
+    "run_datacheck.sh": {
+      "sha256": "8949E3698D30A2145EC4204CC5F9F7A1FB808F349B1C69004077FA666624D3E2",
+      "size_bytes": 947
+    },
+    "smoke_import.py": {
+      "sha256": "0D191D58C90C29E6F9B67441C99E0201649A39AAAC9DEC5C6299915167B7DCD0",
+      "size_bytes": 2350
+    },
+    "submit_F1642_C6_CP02_HELD_LOAD_OPT_C.pbs": {
+      "sha256": "54B5EAB4D457A9A3ED11BBE99ACAFA0EE886198EA5FE84D8792DCA034E8554D6",
+      "size_bytes": 1754
+    }
+  },
+  "frozen_uel_modified": false,
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "gap_f1640_10_status": "OPEN_PRESERVED_NO_FABRICATED_RECEIPT",
+  "job_id": "F1642_C6_CP02_HELD_LOAD_OPT_C",
+  "node_7685_selection": {
+    "choice": "Option C (symmetric mean 0.5*(LOWER host 6437 + UPPER host 6551) at Node 7685 ONLY)",
+    "d_7685": 0.6462920108173942,
+    "host_6437_lower_d": 0.6484626227592826,
+    "host_6437_lower_u_mm": [
+      -0.0004449675646591095,
+      0.0008099957133583628
+    ],
+    "host_6551_upper_d": 0.6441213988755057,
+    "host_6551_upper_u_mm": [
+      -0.00043123454018186003,
+      0.001122060391725165
+    ],
+    "mapper_basis_gap_f1640_diag_01": "Single unmodified SpatialTransferMapper(nx=50) base map for all 15,558 non-tie nodes (value-identical to package 294 / PBS 1426465), overriding ONLY Node 7685 (0.04025, 0.050). Under nx=50 this yields 6,693 exceeding GPs (vs 6,700 under nx=120 in F1640-DEF due to 7 near-threshold GPs with |psi - H_0| <= 5.3568e-15 kN/mm^2).",
+    "scientific_rationale": "Clean single-variable sensitivity test vs PBS 1426465.mmaster02 (Option A) at identical CP02 donor and held uy=0.0018653125442191958 mm: cuts t0 psi_max from 230.68 to 87.90 kN/mm^2 and E_tot drift from +0.8368% to +0.5058% to isolate whether asymmetric Node 7685 perturbation triggered the Outer-18..36 runaway or whether C6 still propagates at held CP02 load.",
+    "u_7685_mm": [
+      -0.00043810105242048477,
+      0.0009660280525417639
+    ]
+  },
+  "odb_sdv_upgrade_gap_f1640_exec_04": {
+    "companion_element_type": "CPE4",
+    "companion_elset": "UMATELEM",
+    "companion_material": "COMPANION_UMAT",
+    "depvar_count": 20,
+    "element_output_card": "*Element Output, elset=UMATELEM -> SDV",
+    "exported_sdvs_from_frozen_uel_umat": [
+      "SDV1 (d)",
+      "SDV2 (H)",
+      "SDV14 (d)",
+      "SDV15 (g(d))",
+      "SDV16 (H)",
+      "SDV17 (E_frac)",
+      "SDV18 (E_elas)",
+      "SDV19 (psi_f)",
+      "SDV20 (psi_e)"
+    ],
+    "frozen_uel_unchanged": true,
+    "user_material_constants": [
+      210.0,
+      0.3,
+      15252.0
+    ]
+  },
+  "offline_t0_transfer_verification": {
+    "d0_h0_exact_free_solve_max_abs_dd": 0.00755209587052752,
+    "d0_h0_pdas_free_nodes": 1302,
+    "d_max": 0.6909814770368128,
+    "d_min": 0.0033899931,
+    "e_elas_drift_vs_cp02_pct": 0.6813677519435613,
+    "e_elas_kNmm": 0.00016849915218346653,
+    "e_frac_drift_vs_cp02_pct": 0.00034935326445945087,
+    "e_frac_kNmm": 5.8141993427796505e-05,
+    "e_tot_drift_vs_cp02_pct": 0.5057778574083428,
+    "e_tot_kNmm": 0.00022664114561126304,
+    "h_max_kN_per_mm2": 13.972281077751388,
+    "h_min_kN_per_mm2": 7.69768664333234e-09,
+    "int_h_drift_vs_cp02_pct": -0.0033190708741308223,
+    "int_h_kN": 0.00032839360087164,
+    "map_stats": {
+      "coverage_pct": 100.0,
+      "flank_violations": 0,
+      "mapped_nodes": 15559,
+      "max_coord_recon_error": 3.1031676915590914e-17,
+      "rejected_nodes": 0,
+      "rms_coord_recon_error": 5.476688418143606e-18,
+      "total_target_nodes": 15559
+    },
+    "nodes_mapped": 15559,
+    "nonuniform_h_elements": 15252,
+    "nonuniform_h_pct": 100.0,
+    "psi_exceeding_h0_gp_count": 6693,
+    "psi_max_kN_per_mm2": 87.89915419237511,
+    "rejected_nodes": 0,
+    "slit_flank_violations": 0
+  },
+  "package_294_modified": false,
+  "package_id": "295_f1642_c6_cp02_held_load_opt_c_r1",
+  "pinned_source_sha256": {
+    "anderson_accelerator": "57D004E81F97B504FD185C22AF1EB1F9176A9BEFBB6D485B0D1056AE4A44A3EE",
+    "c5_mesh_inp": "2357A16B0FE73461B1B2F2F3D6273F62967ED7B4849896B35C79B1FA8926AF84",
+    "c6_template_iter1_mech_inp": "C5F81AE967685618756AD2C88974290F6F28ECFDE6F1AAE14C668A3AE996FAD4",
+    "c6_template_iter1_phase_inp": "D797267315D441C8272BCB0241BF6720CD877D1B1B8F1827770708F946EE1C13",
+    "c6_template_main_inp": "4CF715F57FF30D2B5F9B0D6064169BF44C67D5051DD924BF889CFC8BCE54BDAC",
+    "c6_template_mech_dc_inp": "D86C2798164EFD9A9896B37C2E5D32081863A7E7ED89F323B13E164015F04780",
+    "c6_template_phase_dc_inp": "4C9315D9BCCA9DE60D1BAA07DDA61FC11EB78DA952BF66CA5A466F8FFFE9AF38",
+    "cp02_d_csv": "3B640A8B70DFB4D8C49D36ACDC3853AC3683A6155377ECE02C78DD7D1C0468CE",
+    "cp02_h_inc": "0C9D7DF05CA1FCF2FD1A0EC850210A999FD91F0034981036285249CF75B23197",
+    "cp02_u_csv": "D7761BE149D26A65C2EBBE87C70C002635CE4F05A6E5E04686C04B45A0824BB4",
+    "frozen_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "isoparametric_gp_transfer": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "job_notifications_sh": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "nodal_spatial_mapper": "109B01623F2C24FE1B66C17F62812D575FEFB72AB700F8979B829B85D2DDBBD8",
+    "odb_endpoint_extractor": "4EB4B445A6CC35650A6E3A14FA79B48FDF37B4AE1E27BDFC1499C751DF403CEC",
+    "pdas_base_driver": "9EDE833668340A41AD590CB2387F8CB72A6C9C63DE9DF6B2185A3CABD1B21265",
+    "r12_driver_template": "17C064184A569019E7A2BC72B7880C7F3404B0A9E92C37B2D04F4BE3BAAC7166"
+  },
+  "predeclared_acceptance_thresholds": {
+    "abs_etot_drift_vs_cp02_pct_max": 2.0,
+    "abs_rf2_drift_vs_cp02_pct_max": 2.0,
+    "delta_d_max": 1e-05,
+    "delta_h_kN_per_mm2_max": 0.0001,
+    "delta_u_mm_max": 1e-09,
+    "kkt_dual_max": 1e-06,
+    "strict_all_outer_raw_healing_min": -1e-06
+  },
+  "receiver_mesh": {
+    "elements_quad_cpe4_umatelem_companion": 15252,
+    "elements_quad_u1_phase": 15252,
+    "elements_quad_u2_mech": 15252,
+    "name": "C6_15252",
+    "physical_nodes": 15559,
+    "reference_point_id": 999999,
+    "slit_pairs": 96,
+    "umatelem_element_id_range": [
+      30505,
+      45756
+    ]
+  },
+  "schema": 1,
+  "shared_engines_modified": false
+}

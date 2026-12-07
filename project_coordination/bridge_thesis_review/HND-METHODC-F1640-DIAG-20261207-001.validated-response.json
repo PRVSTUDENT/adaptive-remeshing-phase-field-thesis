@@ -1,0 +1,273 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-F1640-DIAG-20261207-001",
+
+  "task_id": "METHOD-C-F1640-OFFLINE-DIAGNOSTIC-AND-FOLLOWUP-20261207",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_c5_c6_f1640_package_build",
+
+      "numerical_uncertainty": "Offline executable package build for candidate F1642 only (0 PBS submissions, 0 solver runs, 0 datachecks, 0 edits to frozen UEL CE8D5EDC, shared engines, package 294, or opdef registration_status, 0 fabricated receipts; GAP-F1640-10 preserved OPEN). Build the F1642 package in a separate test copy from pinned inputs (CP02 donor 1419499 at held uy=0.0018653125442191958 mm, Option C symmetric mean {6437, 6551} at Node 7685, SDV ODB output in subproblem decks, deterministic manifests, local dry-run only). Whether F1642 converges on C6 remains PLANNED/UNRESOLVED until the package is reviewed and a further authorized execution runs.",
+
+      "expected_numerical_result": "Deliver the F1642 offline executable package (decks, PBS script, driver, manifests, authorization JSON, dry-run validation) for independent review, with pinned SHAs for every package file and t0 metrics matching the reviewed matrix (E_tot drift +0.5058%, psi_max 87.90 kN/mm^2, 1,302 free nodes), and submit it for independent review before any datacheck or PBS submission is proposed.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "decision": "APPROVE",
+
+  "review_summary": "Independent critical review of commit 9d7d6e6420ccb31098d0262eebb0a323348bcc9d ('val(method_c): complete offline 1426465 onset diagnostic, C5 softening finding, GAP-F1640-EXEC-01 closure, and non-executable F1641/F1642 definitions (0 HPC)'). Muse verified all 8 artifact SHAs, reproduced the diagnostic end to end by running the committed audit script itself (103 s; the regenerated definition JSON is identical to the committed one, the MD identical modulo CRLF line endings), recomputed every onset milestone and all three energy-exchange ratios exactly from the committed 1426465 raw extract, and reproduced 26/28 pytest tests in a scratch layout with the remaining 2 corroborated via the commit tree. The diagnostic is sound and its central finding is new and consequential: BOTH CP01 and CP02 sit on the C5 post-peak softening branch (dRF2/du_y = -264.64 kN/mm across the +5 nm CP01->CP02 step; CP01 already -1.82% below its C4 predecessor at 0.184117 kN), so the F1641 -5 nm step is ~19x smaller than the indicative ~5.18% energy-ratio excess and is a weak probe of the load hypothesis. The snap-through explanation is handled with correct epistemic discipline (permitted, not established). GAP-F1640-EXEC-01 is genuinely CLOSED (snapshots .gz committed, figures regenerable, local audit reproduced), GAP-F1640-EXEC-02 is addressed with the strict all-outer healing gate enforced in the follow-up thresholds, GAP-F1640-EXEC-04 is addressed in the deck spec (SDV1/SDV14/SDV17/SDV18), the CP02 donor SHA 0C9D7DF0 now maps explicitly to its committed file, and GAP-F1640-10 is preserved OPEN with no second job proposed. The next bounded step is option (a): the offline F1642 package build (CP02, Option C, identical held load) — the cleanest single-variable test, isolating the asymmetric Node 7685 tip perturbation from intrinsic C6 load capacity. F1641 stays queued second if F1642 propagates; the fixed-C6 monotonic sweep is the fallback if both propagate. No datacheck or PBS submission is authorized by this review; execution requires a further package review AND a GAP-F1640-10 repair or explicit user governance decision. Master goal stays OPEN.",
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit 9d7d6e6420ccb31098d0262eebb0a323348bcc9d exists and all 8 artifact SHAs match; diff respects the offline boundary",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Commit verified via blobless clone (2026-12-07 12:00:39 +0100). All 8 SHAs recomputed from commit-pinned raw downloads and matched exactly (diagnostic MD 3C388494, definition JSON D12AB385, snapshots .gz A4BFFB5C, diagnostic script C088CFBC, updated hpc-results script C0C94838, diagnostic tests CC64B926, EXEC validated-response F55FCE8A, session B9C41DDB). Snapshots .gz is 771,923 B as claimed. Diff 80e5ce03..9d7d6e64 touches 14 files (2,376 insertions, 16 deletions: diagnostic artifacts, session/coordination bookkeeping, the EXEC validated-response file); no package 294, opdef, ledger, UEL, state_transfer, controller, or Invoke-Mode1Execution file changed; HPC accounting unchanged from 80e5ce03."
+
+    },
+
+    {
+
+      "claim": "All onset milestones reproduced exactly from the committed 1426465 raw extract",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse recomputed from the SHA-verified raw extract: Outer 1 RF2 0.180096 kN (+0.363%), E_tot 2.260923e-4 (+0.262%), d_max 0.6910, 1,314 free; min Delta u 1.3481e-6 mm and min Delta H 0.34081 at Outer 18; min Delta d 0.0019441 at Outer 21; RF2 leaves the 2% band at Outer 36; d_max > 0.85 at Outer 51; d>=0.90 nucleates at Outer 56; d_max > 0.95 at Outer 60; RF2 < 0.16 kN at Outer 63; RF2 < 0.13 kN at Outer 94; Stage 2 switch at Outer 103; E_tot leaves the 2% band at Outer 114; final Outer 140 RF2 0.101721 kN (-43.31%), E_tot -2.45%, d_max 0.9986, 15,456 free. Every milestone record's numeric fields in the definition JSON were spot-checked against the trajectory and matched."
+
+    },
+
+    {
+
+      "claim": "Three-regime energy-exchange ratios reproduced exactly (phase energies)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Regime 1 (Outers 1..35): Delta RF2 -0.00405973 kN, Delta E_el -4.12137e-06, Delta E_frac +4.12515e-06, Delta E_tot +3.77e-09 kN*mm, ratio 0.999084 (handoff 0.9991). Regime 2 (36..65): -0.0195889, -2.00688e-05, +1.8931e-05, -1.13786e-06, ratio 1.06011 (handoff 1.0601). Regime 3 (66..140): -0.0532102, -4.79123e-05, +4.30808e-05, -4.83152e-06, ratio 1.11215 (handoff 1.1122). All match to stated precision."
+
+    },
+
+    {
+
+      "claim": "C5 post-peak softening finding verified from committed CP01/CP02 sources",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "CP01 checkpoint DCFD31186061FA81... and re_equilibration_summary.json exist at the commit: status CONVERGED, target uy 0.0018603125442191958 mm, RF2 0.1807665079832077 kN, d_max 0.6670186519622803, donor_reference_force_kN 0.184117075783354 kN (the C4 predecessor value is sourced to this committed file), force discrepancy 1.8198%, KKT dual 9.9096e-10. Tangent stiffness (0.17944329-0.18076651)/5e-6 mm = -264.644 kN/mm, matching the handoff. CP01 vs C4: -1.8198% (handoff -1.82%). CP01 UEL metrics in the definition JSON (E_el 1.68141e-4, E_frac 5.64304e-5, E_tot 2.24572e-4, int_H 3.20830e-4 kN, KKT dual 9.9288e-10) match the C5-C6 audit's CP01 values exactly. Both CP01 and CP02 are therefore post-peak on C5, as claimed."
+
+    },
+
+    {
+
+      "claim": "C6 capacity diagnostic estimate reproduced exactly with the unrounded ratio",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Using the unrounded regime-3 ratio 1.1121502457798857: u_y,est = 0.0018653125442191958/sqrt(1.1121502457798857) = 0.0017687639568563617 mm, exactly the definition JSON value (handoff prose rounds to 0.00176876 mm and the ratio to 1.1122); -5.178% below CP02. RF2_est = 0.17077377832184362 kN, reproduced exactly by scaling the Outer-1 measured RF2 (0.180096 kN) — NOT the CP02 donor RF2 (0.179443 kN, which would give 0.17016 kN). The 0.36% basis difference is immaterial to an indicative estimate but the basis is unstated in the MD/JSON (GAP-F1640-DIAG-03, NOTE). CP01 is -0.268% below CP02 in load; 5.18/0.268 = 19.3x as claimed."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-EXEC-02 healing and iterate analysis verified from the committed trajectory",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The Outer 76 trajectory record in the SHA-verified raw extract confirms n_heal_vs_prev_gt_1e6 = 1,756, min(d_76 - d_0) = -5.66034200066845e-09, min(d_k - d_{k-1}) = -0.004082143306732178 — exactly the diagnostic values. The 14 transient raw undershoots (Outers 27/28/29/36, worst -2.7138e-06) and the Outer-140-only pass (min -7.987e-10, 0 violations) match the EXEC review's verified numbers. The mechanistic explanation (step lower bound d >= d_0, not d_k >= d_{k-1}; wake/flank unloading behind the advancing tip) is consistent with the data and is correctly labeled as the reason iterate-to-iterate decreases above d_0 are expected, while the 14 sub-d_0 undershoots remain genuine strict-gate failures."
+
+    },
+
+    {
+
+      "claim": "GAP-F1640-EXEC-01 CLOSED: snapshots .gz committed and figures regenerable; local audit reproduced",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed f1640_1426465_snapshots.csv.gz (771,923 B, A4BFFB5C) decompresses to 15,559 rows with d_o0/d_o1/d_o10/d_o25/d_o50/d_o100/d_o140 and u1/u2 at Outers 1 and 140. Muse verified d_max matches the trajectory at every snapshot outer (0.690981, 0.723415, 0.747303, 0.847159, 0.998230, 0.998558) and Node 7685 matches the trajectory records exactly at Outers 1/50/100/140. The audit_f1640_hpc_results.py diff vs 80e5ce03 is minimal and correct (gzip import plus a _open_snap helper reading .csv.gz directly). The new diagnostic test suite's test_03 (local audit reproducible from the committed .gz) passed in Muse's layout."
+
+    },
+
+    {
+
+      "claim": "Offline t0 CP01/CP02 x Options A/B/C matrix reproduced exactly by running the committed diagnostic script",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran scripts/validation/audit_f1640_offline_diagnostic_and_followup.py (103 s, Exit 0) in a commit-pinned layout: the regenerated definition JSON is identical to the committed one (zero differences on a full recursive comparison) and the MD is identical modulo CRLF line endings in the committed file. All six matrix cells reproduced exactly, including CP01 Opt A (E_el +1.139%, E_frac +0.0017%, E_tot +0.8535%, int_H -0.0011%, psi_max 209.08, 6,281 exceeding GPs, 1,288 free, max|dd| 0.0071460) and CP02 Opt C (E_el +0.681%, E_frac +0.0003%, E_tot +0.5058%, int_H -0.0033%, psi_max 87.90, 6,693 exceeding GPs, 1,302 free, max|dd| 0.0075521). The script uses one shared SpatialTransferMapper (nx=50) base map with only Node 7685 overridden per option — so the matrix B/C exceed counts (6,689/6,693) are nx=50 figures, while the F1640-DEF review's B/C figures (6,696/6,700) used nx=120; the MD/JSON never state this (GAP-F1640-DIAG-01, NOTE). All other matrix quantities (psi_max, free nodes, max|dd|, energy drifts) agree with the DEF review exactly."
+
+    },
+
+    {
+
+      "claim": "CP02 donor SHA 0C9D7DF0 maps explicitly to its committed file; all 11 pinned sources verified",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/initial_conditions_solution.inc hashes exactly 0C9D7DF05CA1FCF2FD1A0EC850210A999FD91F0034981036285249CF75B23197. All 11 pinned_sources in the definition JSON were re-hashed from commit-pinned files and matched (P173 .inp 2357A16B, C6 .inp 18EA1C51, CP01 checkpoint DCFD3118, CP01 summary 5ED1C64F, CP02 u/d CSVs D7761BE1/3B640A8B, CP02 .inc 0C9D7DF0, evaluation JSON 1F9E7164, raw extract B3B28FCA, snapshots .gz A4BFFB5C, frozen UEL CE8D5EDC)."
+
+    },
+
+    {
+
+      "claim": "F1641/F1642 non-executable definitions verified with SDV upgrade and strict thresholds",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "F1641 (F1641_C6_CP01_HELD_LOAD_OPT_A): CP01 donor at held uy=0.0018603125442191958 mm, Option A LOWER 6437, 0.0 nm advance; F1642 (F1642_C6_CP02_HELD_LOAD_OPT_C): CP02 donor at held uy=0.0018653125442191958 mm, Option C symmetric mean {6437, 6551} at Node 7685 only. Both carry the ODB upgrade (*ELEMENT OUTPUT, ELSET=UMATELEM -> SDV, explicitly SDV1/SDV14/SDV17/SDV18), predeclared thresholds Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4, KKT <= 1e-6, strict all-outer raw healing >= -1e-6, |Delta RF2| and |Delta E_tot| <= 2% vs the respective donor, and resources 1 CPU / 16 GB / 8 h / max_outer 140 / --no-anderson / max_submissions 1. t0 predictions match the matrix exactly. Both risk notes are honest: F1641's note states CP01 may still propagate (-0.268% vs ~5.18% indicative excess, CP01 already post-peak); F1642's note states Option C does NOT reduce t0 free nodes (1,302 vs 1,301) or max|dd| (7.552e-3 vs 7.505e-3)."
+
+    },
+
+    {
+
+      "claim": "28 pytest tests corroborated (26 pass in scratch layout; 2 git-checks pass via commit-tree verification)",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "Muse ran all 5 suites in a commit-pinned layout (venv: pytest 9.2.0, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2): 26 passed, 2 failed in 102.39 s. The 3 new diagnostic tests all passed, including the local-audit reproducibility test. The 2 failures are test_05 and test_06 of test_c5_c6_transfer_conservation_and_stationarity.py, both failing ONLY on `git ls-files --error-unmatch` because the scratch layout is not a git checkout; with a stub git both pass (2 passed in 1.24 s), and Muse verified via the commit tree that all 22 test_05 dependencies and all 6 test_06 dependencies are TRACKED at 9d7d6e64. The handoff's '28 passed in 64.86s' count is therefore corroborated; the runtime difference (102 s here) is machine speed, not a result difference. The .ps1 suites (bridge research contract 49 checks, agy policy, thesis bridge) remain REPORTED_ONLY — no PowerShell on this VM — the same standing caveat as every prior review."
+
+    },
+
+    {
+
+      "claim": "Predecessor EXEC validated-response is Muse's own EXEC review verbatim; GAP-F1640-10 preserved OPEN",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed HND-METHODC-F1640-EXEC-20261207-001.validated-response.json hashes F55FCE8AE421549B272DC1F0AFC4A9C55F142F487439F5112FAB242806378EE2 as cited, with decision APPROVE, master_goal_status OPEN, and next_instruction_to_antigravity beginning 'Perform OFFLINE ONLY the F1640 diagnostic and follow-up definition' — Muse's EXEC review verbatim. The definition JSON's GAP-F1640-10 entry records status OPEN_GOVERNANCE_GAP_PRESERVED with no second PBS job proposed until this definition is reviewed AND GAP-F1640-10 is repaired or explicitly decided by the user; zero receipts fabricated; the diff contains no opdef, ledger, or dispatcher change."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-F1640-DIAG-01",
+
+      "severity": "NOTE",
+
+      "description": "t0 matrix mapper basis unstated in the MD/JSON: all six matrix cells use one shared SpatialTransferMapper (nx=50) base map with only Node 7685 overridden per option (script docstring L57), so the matrix B/C exceed counts (6,689/6,693) are nx=50 figures while the F1640-DEF review's B/C figures (6,696/6,700) used nx=120. All other matrix quantities agree exactly, so this is documentation-only, but the F1642 package build must state the mapper basis explicitly so its t0 exceed count is compared against the right baseline."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-DIAG-02",
+
+      "severity": "NOTE",
+
+      "description": "Terminology collision on 'PDAS free nodes': the definition JSON/MD report '0 C5 PDAS free nodes' for CP01, which is the KKT exact-free-solve count (nodes that move when the irreversibility bounds are released — the stationarity measure used throughout the C5-C6 audit), while the committed CP01 source summary reports pdas_free_nodes_count = 11,428 under the same name (the driver's active-set bookkeeping: 1,850 active + 11,428 free = 13,278 C5 nodes). Both numbers are correct under their own definitions, but the MD/JSON do not disambiguate them; add one clarifying footnote so a reader comparing against the source summary is not misled."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-DIAG-03",
+
+      "severity": "NOTE",
+
+      "description": "Capacity-estimate RF2 basis unstated: the indicative RF2_est 0.17077 kN is scaled from the Outer-1 measured RF2 (0.180096 kN), not from the CP02 donor RF2 (0.179443 kN, which would give 0.17016 kN). The 0.36% difference is immaterial to an indicative order-of-magnitude estimate, and the u_y,est value itself was reproduced exactly from the unrounded ratio 1.1121502457798857; record the RF2 basis in the F1642 package definition for completeness."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-10",
+
+      "severity": "GOVERNANCE",
+
+      "description": "Carried: the signed-receipt deadlock stands — review_dispatcher --check-review remains unsatisfiable through the unsigned UI bridge (20.96 MB packet, 5 min hardcoded timeout, commit-6ebc669c6 provenance deadlock vs attest_review.py), zero receipts fabricated, opdef registration_status untouched. No second PBS job may be submitted until this definition is reviewed AND GAP-F1640-10 is repaired or explicitly decided by the user."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C5C6-06",
+
+      "severity": "NOTE",
+
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE; mitigated by Muse's independent re-runs from commit-pinned downloads in a fresh layout."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-04",
+
+      "severity": "NOTE",
+
+      "description": "Carried: Stage C gates on C48->C49, milder than worst-case C49->C50. A null result at C48->C49 does not bound the worst case; the Stage C handoff must state whether a C49->C50 check is warranted; do not run it without a further review."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-05",
+
+      "severity": "NOTE",
+
+      "description": "Carried: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-08",
+
+      "severity": "NOTE",
+
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-09",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+
+    },
+
+    {
+
+      "gap_id": "GAP-TRI-10",
+
+      "severity": "NOTE",
+
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Build OFFLINE ONLY the F1642 executable package (candidate F1642_C6_CP02_HELD_LOAD_OPT_C) in a separate test copy — 0 PBS submissions, 0 solver runs, 0 datachecks, 0 edits to the frozen UEL CE8D5EDC, shared engines, package 294, or opdef registration_status, no attempt to satisfy review_dispatcher --check-review by fabricating a receipt or signature: (1) Assemble the package from pinned inputs — CP02 donor 1419499 at held uy=0.0018653125442191958 mm (0.0 nm advance), Option C symmetric mean {6437, 6551} at Node 7685 only (all other 15,558 nodes unchanged, single nx=50 SpatialTransferMapper base map — state the mapper basis explicitly per GAP-F1640-DIAG-01), frozen UEL CE8D5EDC unchanged, 1 CPU / 16 GB / 8 h / max_outer 140 / --no-anderson, with *ELEMENT OUTPUT, ELSET=UMATELEM -> SDV (SDV1/SDV14/SDV17/SDV18) in the subproblem decks per GAP-F1640-EXEC-04. (2) Include deterministic manifests (sorted keys, ASCII-sorted paths, rebuild byte-parity test), the authorization JSON (max_submissions 1, automatic_retry false), the predeclared thresholds from the reviewed definition (Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, KKT <= 1e-6, strict all-outer raw healing >= -1e-6, |Delta RF2| and |Delta E_tot| <= 2% vs CP02), and a local dry-run only (deck assembly + input/schema validation, NO solve). (3) Verify the package t0 metrics match the reviewed matrix (E_tot drift +0.5058%, psi_max 87.90 kN/mm^2, 1,302 free nodes, max|dd| 7.5521e-3) and the Node 7685 values equal the symmetric mean. (4) Commit and push the package and send a handoff to Muse for independent review; do NOT run any datacheck, submit any PBS job, or change the opdef registration_status until that package review approves AND GAP-F1640-10 is repaired or explicitly decided by the user. F1641 (CP01, Option A) remains the queued second candidate if F1642 propagates; the fixed-C6 monotonic sweep is the fallback if both propagate. The Stage C C48->C49 single-remesh diagnostic authorized in the earlier review remains authorized and unaffected. The master goal remains OPEN."
+
+}

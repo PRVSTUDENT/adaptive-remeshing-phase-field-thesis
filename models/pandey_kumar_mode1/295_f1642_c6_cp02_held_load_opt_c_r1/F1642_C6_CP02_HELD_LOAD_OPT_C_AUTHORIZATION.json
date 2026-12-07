@@ -1,0 +1,57 @@
+{
+  "acceptance": {
+    "F1642_C6_CP02_HELD_LOAD_OPT_C": "Preserve Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, final KKT <= 1e-6, strict all-outer raw healing >= -1e-6, |Delta RF2| <= 2%, and |Delta E_tot| <= 2% vs CP02 (0.17944329 kN, 0.00022550061 kN*mm), with ODB UMATELEM SDV1/SDV14/SDV17/SDV18 verified."
+  },
+  "adapter": "mode1-qualified-batch-v2",
+  "automatic_retry": false,
+  "batch_name": "MODE1_F1642_CP02_C6_HELD_LOAD_OPT_C_R1",
+  "configuration": "MODE1_BASELINE",
+  "execution_status": "OFFLINE_CANDIDATE_NOT_SUBMITTED",
+  "files": {
+    "F1642_C6_CP02_HELD_LOAD_OPT_C.inp": "688c956c625eef1458df83a2f4a1fb691b43861445daaa354b61e164505b3723",
+    "F1642_ITER1_MECH.inp": "998e79b772b78ec48fe761d8ea17470088d095318be02ddc5d63239fe96de147",
+    "F1642_ITER1_PHASE.inp": "98ddf6d5760912c4278d8a1e3d19dd388344c60733299dc334be8da380906975",
+    "F1642_MECHANICAL_DC.inp": "f0499c59eff3110c2692c81b4f98cdc3a5c3fa72dd794d96f449a50474dbf7ac",
+    "F1642_PHASE_DC.inp": "51ff2b5002900f1ca7b461cffa22135e1fb000ebdfa5a7e4832c1b09d33b8b9e",
+    "PACKAGE_MANIFEST.json": "3c9700a81bd41101e4fc83be2291933086ef38116572cd55362876ff3d598125",
+    "active_set_boundary_cards.inc": "93cf2f454389f9fb459fd3d59091e84e6488891c05cd1acdf67900b19f2150d3",
+    "d_lower_bounds.csv": "8126ba130a8f084e0da0cbc412159025a64679cfa7fd26e6bac51497a11e44bc",
+    "driver_f1642_cp02_c6_opt_c_coupled_pdas.py": "0863d80c35aee25e8187281169b626acd19c2248676997c7c632c17992de9ae3",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "initial_conditions_solution.inc": "71d0f079dd4cc510ec171d4a2a2941327db2c7b19709415bb44eb167d0a028e9",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "nodal_displacements_initial.csv": "a0afdab977f5c1ff88c8dc4199a270e44d1181c0f8e2dcb82ba15a66b89fe4c0",
+    "nodal_phase_field_initial.csv": "91861abe206952122aeb0e53c472e0fc9f0833d9beb475cb0e22c83e1210e3ce",
+    "run_datacheck.sh": "8949e3698d30a2145ec4204cc5f9f7a1fb808f349b1c69004077fa666624d3e2",
+    "smoke_import.py": "0d191d58c90c29e6f9b67441c99e0201649a39aaac9dec5c6299915167b7dcd0",
+    "submit_F1642_C6_CP02_HELD_LOAD_OPT_C.pbs": "54b5eab4d457a9a3ed11bbe99acafa0ee886198ea5fe84d8792dca034e8554d6"
+  },
+  "hours_valid": 24,
+  "jobs": [
+    {
+      "additional_datachecks": [
+        "F1642_PHASE_DC.dat"
+      ],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_f1642_c6_cp02_held_load_opt_c_r1/submit_F1642_C6_CP02_HELD_LOAD_OPT_C.pbs\"",
+      "command_sha256": "97d328d2948b0977db045aff78f66a0e585f47512fddfd33b210d517ee7f30e9",
+      "cpus": 1,
+      "datacheck": "F1642_MECHANICAL_DC.dat",
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "id": "F1642_C6_CP02_HELD_LOAD_OPT_C",
+      "input": "F1642_MECHANICAL_DC.inp",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "pbs": "submit_F1642_C6_CP02_HELD_LOAD_OPT_C.pbs",
+      "purpose": "F1642 controlled C5(CP02)->C6 held-load re-equilibration at uy=0.0018653125442191958 mm (0.0 nm advance, Option C symmetric mean {6437, 6551} at Node 7685 only, nx=50 base map, 3-layer UMATELEM ODB SDV output, max_outer=140, 1 CPU serial, 16 GB, 8h, Anderson disabled).",
+      "queue": "entry_imfdfkmq",
+      "walltime_hours": 8
+    }
+  ],
+  "max_submissions": 1,
+  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_f1642_c6_cp02_held_load_opt_c_r1",
+  "runtime_root": "/scratch9/pr21vyci/runs/mode1_f1642_c6_cp02_held_load_opt_c_r1/runtime",
+  "scientific_predecessor_review": "Offline candidate manifest prepared per validated review HND-METHODC-F1640-DIAG-20261207-001 (6844314B...); NOT authorized for datacheck or submission until F1642 package review approves AND GAP-F1640-10 is repaired or explicitly decided by the user.",
+  "scientific_scope": "MODE1",
+  "technical_stage": "MODE1_BASELINE"
+}
