@@ -33,6 +33,8 @@ from scripts.state_transfer.c3_int_to_c4_spatial_mapping import (
     Mesh2D,
     SpatialIndex2D,
     SpatialTransferMapper,
+    inverse_isoparametric_quad,
+    quad_shape_functions as map_quad_shape_functions,
 )
 from scripts.state_transfer.driver_package146_147_pdas_continuation import (
     E_MODULUS,
@@ -217,8 +219,11 @@ def evaluate_phase_kkt_and_free_solve(
         "nodes_total": len(nodes),
         "pdas_active_count": len(pdas_active),
         "pdas_free_count": len(free_nodes),
+        "pdas_activation_threshold_kNmm": EPS_PDAS / C_PDAS,
         "kkt_free_error_kNmm": float(kkt["free_error"]),
         "kkt_dual_error_kNmm": float(kkt["dual_error"]),
+        "pdas_margin_below_eps_over_c_kNmm": (EPS_PDAS / C_PDAS) - float(kkt["dual_error"]),
+        "pdas_margin_pct_of_eps_over_c": 100.0 * ((EPS_PDAS / C_PDAS) - float(kkt["dual_error"])) / (EPS_PDAS / C_PDAS),
         "kkt_complementarity_kNmm": float(kkt["complementarity"]),
         "exact_free_solve_max_abs_dd": max_abs_dd,
         "exact_free_solve_max_pos_dd": max_pos_dd,
@@ -349,6 +354,149 @@ def inspect_slit_tip_closing(
     }
 
 
+def evaluate_node_7685_tiebreak_options(
+    donor_mesh: Mesh2D,
+    receiver_mesh: Mesh2D,
+    u_donor: Dict[int, Tuple[float, float]],
+    d_donor: Dict[int, float],
+    u_base: Dict[int, Tuple[float, float]],
+    d_base: Dict[int, float],
+    h_rec: Dict[Tuple[int, int], float],
+    cp02_integrals: Dict[str, Any],
+) -> Dict[str, Any]:
+    """
+    Verify which receiver nodes have >1 containing donor element with distinct
+    interpolated (u, d) values, and compare reproducible geometry-specific
+    choices at Node 7685 without assuming a rule.
+    """
+    idx = SpatialIndex2D(donor_mesh, nx=120, ny=120)
+    multi_diff_nodes = []
+    node_7685_hits: Dict[int, Dict[str, Any]] = {}
+    for nid, (x, y) in sorted(receiver_mesh.nodes.items()):
+        flank = receiver_mesh.node_flank.get(nid, "LIGAMENT")
+        fc = flank if flank in ("UPPER", "LOWER") else None
+        cands = idx.query_candidates(x, y, flank_constraint=fc)
+        hits = []
+        for eid in sorted(cands):
+            conn = donor_mesh.elements[eid]
+            verts = [donor_mesh.nodes[n] for n in conn]
+            xi, eta, conv, _ = inverse_isoparametric_quad(verts, x, y)
+            if conv and math.sqrt(max(0.0, abs(xi) - 1.0) ** 2 + max(0.0, abs(eta) - 1.0) ** 2) <= 1.0e-6:
+                w = map_quad_shape_functions(xi, eta)
+                ux = sum(w[i] * u_donor[conn[i]][0] for i in range(4))
+                uy = sum(w[i] * u_donor[conn[i]][1] for i in range(4))
+                dv = min(1.0, max(0.0, sum(w[i] * d_donor[conn[i]] for i in range(4))))
+                hits.append({
+                    "donor_eid": eid,
+                    "donor_flank": donor_mesh.element_flank[eid],
+                    "u_mm": [ux, uy],
+                    "d": dv,
+                    "xi": xi,
+                    "eta": eta,
+                })
+        if len(hits) > 1:
+            max_dux = max(abs(h["u_mm"][0] - hits[0]["u_mm"][0]) for h in hits)
+            max_duy = max(abs(h["u_mm"][1] - hits[0]["u_mm"][1]) for h in hits)
+            max_dd = max(abs(h["d"] - hits[0]["d"]) for h in hits)
+            if max(max_dux, max_duy, max_dd) > 1.0e-12:
+                multi_diff_nodes.append({
+                    "node_id": nid,
+                    "xy_mm": [x, y],
+                    "receiver_node_flank": flank,
+                    "max_delta_ux_mm": max_dux,
+                    "max_delta_uy_mm": max_duy,
+                    "max_delta_d": max_dd,
+                    "containing_donors": hits,
+                })
+                if nid == 7685:
+                    for h in hits:
+                        node_7685_hits[h["donor_eid"]] = h
+
+    touching_c6 = [
+        {"element_id": eid, "flank": receiver_mesh.element_flank[eid], "connectivity": conn}
+        for eid, conn in sorted(receiver_mesh.elements.items())
+        if 7685 in conn
+    ]
+
+    lo_eid = min(node_7685_hits)
+    hi_eid = max(node_7685_hits)
+    u_lo = tuple(node_7685_hits[lo_eid]["u_mm"])
+    d_lo = float(node_7685_hits[lo_eid]["d"])
+    u_hi = tuple(node_7685_hits[hi_eid]["u_mm"])
+    d_hi = float(node_7685_hits[hi_eid]["d"])
+    u_sym = (0.5 * (u_lo[0] + u_hi[0]), 0.5 * (u_lo[1] + u_hi[1]))
+    d_sym = 0.5 * (d_lo + d_hi)
+
+    def pct(a: float, b: float) -> float:
+        return 100.0 * (a - b) / b
+
+    options = {}
+    for key, label, rule_desc, shared_engine_change, u_val, d_val in [
+        (
+            "option_a_min_donor_eid_lower_6437",
+            "Deterministic min(host_eid) -> LOWER elem 6437",
+            "Matches SpatialIndex2D(nx=50,ny=50) and historical P171-R12 CSV; selects LOWER donor flank by sorted element ID.",
+            False,
+            u_lo,
+            d_lo,
+        ),
+        (
+            "option_b_max_donor_eid_upper_6551",
+            "Deterministic max(host_eid) -> UPPER elem 6551",
+            "Matches SpatialIndex2D(nx=120,ny=120); selects UPPER donor flank by reverse-sorted element ID.",
+            False,
+            u_hi,
+            d_hi,
+        ),
+        (
+            "option_c_symmetric_mean_containing_donors",
+            "Symmetric mean of containing donors {6437, 6551}",
+            "Averages all containing donor elements (0.5*(LOWER+UPPER)) at shared symmetry-line node 7685; preserves y=0.050 symmetry but alters single-host-element nodal mapping.",
+            True,
+            u_sym,
+            d_sym,
+        ),
+    ]:
+        u_m = dict(u_base)
+        d_m = dict(d_base)
+        u_m[7685] = u_val
+        d_m[7685] = d_val
+        integ = compute_uel_integrals(receiver_mesh, u_m, d_m, h_rec)
+        exc = summarize_psi_exceedance(receiver_mesh, integ["psi_gp"], h_rec, top_n=4)
+        kkt = evaluate_phase_kkt_and_free_solve(receiver_mesh, d_m, h_rec)
+        options[key] = {
+            "label": label,
+            "rule_description": rule_desc,
+            "requires_nodal_mapper_rule_change": shared_engine_change,
+            "u_7685_mm": [u_val[0], u_val[1]],
+            "d_7685": d_val,
+            "transferred_integrals": {k: v for k, v in integ.items() if k != "psi_gp"},
+            "conservation_vs_cp02_pct": {
+                "e_elas_pct": pct(integ["e_elas_kNmm"], cp02_integrals["e_elas_kNmm"]),
+                "e_frac_pct": pct(integ["e_frac_kNmm"], cp02_integrals["e_frac_kNmm"]),
+                "e_tot_pct": pct(integ["e_tot_kNmm"], cp02_integrals["e_tot_kNmm"]),
+                "int_h_pct": pct(integ["int_h_kN"], cp02_integrals["int_h_kN"]),
+                "int_psi_u0_pct": pct(integ["int_psi_kN"], cp02_integrals["int_psi_kN"]),
+            },
+            "psi_u0_minus_h0_exceedance": exc,
+            "phase_kkt_and_free_solve_at_d0_h0": kkt,
+        }
+
+    return {
+        "nodes_with_distinct_containing_donor_values_count": len(multi_diff_nodes),
+        "affected_nodes": multi_diff_nodes,
+        "c6_elements_touching_node_7685": touching_c6,
+        "why_no_self_evident_same_flank": (
+            "Node 7685 at (0.04025, 0.050) mm is the first tied ligament node on y=0.050 ahead of a0=0.040 mm; "
+            "it belongs to 4 C6 elements (LOWER 7499, 7500 and UPPER 7623, 7624) and lies strictly inside the "
+            "C5 slit-tip span (0.040, 0.0405) where C5 LOWER 6437 and UPPER 6551 carry different slit-opening "
+            "interpolations because C5 tip nodes 6608 and 13278 are untied."
+        ),
+        "options": options,
+        "selected_rule_status": "UNRESOLVED_FOR_INDEPENDENT_REVIEW",
+    }
+
+
 def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
     required_paths = {
         "frozen_uel_171_r12": REPO_ROOT / "models/pandey_kumar_mode1/171_c6_package171_r12_c3_0_adaptive_reequilibration/f42_mixed_uel.for",
@@ -377,6 +525,8 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
         "p173_o140_mech": REPO_ROOT / "models/pandey_kumar_mode1/173_c5_same_mesh_corrected_control/evidence/1420353.mmaster02/outer_140_mech_endpoint.json",
         "p174_summary": REPO_ROOT / "models/pandey_kumar_mode1/174_c6_r12_picard_baseline/evidence/1420429.mmaster02/re_equilibration_summary.json",
         "p174_endpoint": REPO_ROOT / "models/pandey_kumar_mode1/174_c6_r12_picard_baseline/evidence/1420429.mmaster02/endpoint.json",
+        "p174_telemetry": REPO_ROOT / "models/pandey_kumar_mode1/174_c6_r12_picard_baseline/evidence/1420429.mmaster02/live_iteration_telemetry.json",
+        "p169_ref_eval": REPO_ROOT / "results/validation/mode1_f1597/package169_reference_evaluation.json",
         "f1631_summary": REPO_ROOT / "results/validation/f1631_early_divergence_forensics_summary.json",
         "f1636_reconciliation": REPO_ROOT / "results/validation/f1636_donor_energy_reconciliation.json",
         "p166_u_csv": REPO_ROOT / "models/pandey_kumar_mode1/166_c5_package166_r3_c2_0_nonaccumulating_history/nodal_displacements_initial.csv",
@@ -387,6 +537,7 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
     optional_untracked_paths = {
         "driver_166_r2": REPO_ROOT / "scripts/state_transfer/driver_package166_r2_c5_nonaccumulating_history.py",
         "cp02_json": REPO_ROOT / "models/pandey_kumar_mode1/163_c5_package163_r3_c2_1_continuation/evidence/1419499.mmaster02/converged_checkpoint_02.json",
+        "cp02_runtime_summary": REPO_ROOT / "models/pandey_kumar_mode1/163_c5_package163_r3_c2_1_continuation/evidence/1419499.mmaster02/c5_forward_continuation_summary.json",
         "c5_158_inp": REPO_ROOT / "models/pandey_kumar_mode1/158_error_driven_receiver_re_equilibration/P158_MECHANICAL_DC.inp",
         "p158_u_csv": REPO_ROOT / "models/pandey_kumar_mode1/158_error_driven_receiver_re_equilibration/nodal_displacements_initial.csv",
         "p158_d_csv": REPO_ROOT / "models/pandey_kumar_mode1/158_error_driven_receiver_re_equilibration/nodal_phase_field_initial.csv",
@@ -492,7 +643,15 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
 
     p174_summary = json.loads(required_paths["p174_summary"].read_text(encoding="utf-8"))
     p174_endpoint = json.loads(required_paths["p174_endpoint"].read_text(encoding="utf-8"))
+    p174_telemetry = json.loads(required_paths["p174_telemetry"].read_text(encoding="utf-8"))
+    p169_ref_eval = json.loads(required_paths["p169_ref_eval"].read_text(encoding="utf-8"))
+    cp03_summary_obj = json.loads(required_paths["cp03_summary_json"].read_text(encoding="utf-8"))
     f1631_summary = json.loads(required_paths["f1631_summary"].read_text(encoding="utf-8"))
+
+    # Derive minimum Regime-I delta_h from committed 1420429 live_iteration_telemetry.json
+    p174_positive_dh = [(float(r["delta_h"]), int(r["outer"])) for r in p174_telemetry if r.get("delta_h") is not None and float(r["delta_h"]) > 0.0]
+    p174_min_dh_val, p174_min_dh_outer = min(p174_positive_dh)
+    p174_outer16_rec = next(r for r in p174_telemetry if int(r["outer"]) == 16)
 
     # 3. Offline CP02 -> C6 initial state conservation & KKT comparison (purely in memory)
     u_c6_02, d_c6_02, map_stats_02 = map_nodal_fields(mesh_c5, mesh_c6, u_cp02, d_cp02)
@@ -514,6 +673,65 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
     exc_c6_02 = summarize_psi_exceedance(mesh_c6, integ_c6_02["psi_gp"], h_c6_02)
     kkt_c6_02_h0 = evaluate_phase_kkt_and_free_solve(mesh_c6, d_c6_02, h_c6_02)
     cp02_i = c5_checks["cp02_1419499"]["integrals"]
+    node_7685_comparison = evaluate_node_7685_tiebreak_options(
+        mesh_c5, mesh_c6, u_cp02, d_cp02, u_c6_02, d_c6_02, h_c6_02, cp02_i
+    )
+
+    # CP02 E_el / E_frac split provenance reconciliation (GAP-C5C6-01)
+    cp02_runtime_split = None
+    if optional_untracked_paths["cp02_runtime_summary"].is_file():
+        cp02_rs = json.loads(optional_untracked_paths["cp02_runtime_summary"].read_text(encoding="utf-8"))
+        cp02_runtime_split = {
+            "git_tracking_status": "UNTRACKED_LOCAL_ONLY",
+            "elastic_energy_kNmm": float(cp02_rs["elastic_energy_kNmm"]),
+            "fracture_energy_kNmm": float(cp02_rs["fracture_energy_kNmm"]),
+            "total_energy_kNmm": float(cp02_rs["total_energy_kNmm"]),
+            "abs_diff_vs_uel_quadrature_kNmm": {
+                "e_elas": abs(float(cp02_rs["elastic_energy_kNmm"]) - cp02_i["e_elas_kNmm"]),
+                "e_frac": abs(float(cp02_rs["fracture_energy_kNmm"]) - cp02_i["e_frac_kNmm"]),
+                "e_tot": abs(float(cp02_rs["total_energy_kNmm"]) - cp02_i["e_tot_kNmm"]),
+            },
+        }
+    else:
+        cp02_runtime_split = {"git_tracking_status": "UNTRACKED_LOCAL_ONLY_ABSENT"}
+
+    cp02_accept_obs = cp02_accept["c5_r3_observables"]
+    p169_ref_a = p169_ref_eval["extracted_observables"]["reference_a"]
+    cp02_energy_split_reconciliation = {
+        "authoritative_uel_quadrature_from_committed_p167_ics": {
+            "e_elas_kNmm": cp02_i["e_elas_kNmm"],
+            "e_frac_kNmm": cp02_i["e_frac_kNmm"],
+            "e_tot_kNmm": cp02_i["e_tot_kNmm"],
+            "provenance": "Exact frozen-UEL Q4 quadrature over committed 167_* ICs (verified 0.0 diff vs local converged_checkpoint_02.json).",
+        },
+        "cp02_1419499_local_runtime_summary": cp02_runtime_split,
+        "committed_cp03_1419566_clamped_d_fracture_energy_kNmm": {
+            "fracture_energy_kNmm": float(cp03_summary_obj["fracture_energy_kNmm"]),
+            "abs_diff_vs_cp02_uel_quadrature_kNmm": abs(float(cp03_summary_obj["fracture_energy_kNmm"]) - cp02_i["e_frac_kNmm"]),
+            "provenance": "Committed 1419566 summary where stale CP02 history clamped d at CP02.",
+        },
+        "committed_p163_acceptance_report_split": {
+            "e_elas_kNmm": float(cp02_accept_obs["elastic_energy_kNmm"]),
+            "e_frac_kNmm": float(cp02_accept_obs["fracture_energy_kNmm"]),
+            "e_tot_kNmm": float(cp02_accept_obs["etot_actual_kNmm"]),
+            "component_offset_vs_uel_quadrature_kNmm": {
+                "e_elas_diff": float(cp02_accept_obs["elastic_energy_kNmm"]) - cp02_i["e_elas_kNmm"],
+                "e_frac_diff": float(cp02_accept_obs["fracture_energy_kNmm"]) - cp02_i["e_frac_kNmm"],
+                "e_tot_diff": float(cp02_accept_obs["etot_actual_kNmm"]) - cp02_i["e_tot_kNmm"],
+            },
+            "p169_reference_a_c4_e_frac_kNmm": float(p169_ref_a["crack_fracture_energy_Efr_kNmm"]),
+            "note_numeric_coincidence": (
+                "Acceptance report fracture_energy_kNmm (5.4524e-5) equals Package 169 Reference A (C4 Job 1419543) "
+                "crack_fracture_energy_Efr_kNmm (5.4524172e-5) rounded to 5 sig figs, and 0.000225501 - 5.4524e-5 = 0.000170977; "
+                "no committed script writes package163_r3_c5_continuation_acceptance_report.json, so the acceptance report split origin is UNRESOLVED."
+            ),
+            "provenance_status": "UNRESOLVED",
+        },
+        "reconciled_f1640_baseline_policy": (
+            "Use frozen-UEL Q4 quadrature from committed CP02 ICs (E_el=1.673589e-4, E_frac=5.814179e-5, E_tot=2.255007e-4 kN*mm) "
+            "as the UEL-consistent CP02 component baseline while preserving the unresolved acceptance-report split (1.70977e-4 / 5.4524e-5) separately."
+        ),
+    }
 
     # 4. Historical C4 -> C5 comparators (158/1419269 untracked local only; 166/1419485 committed)
     if all(optional_untracked_paths[k].is_file() for k in ("c5_158_inp", "p158_u_csv", "p158_d_csv", "p158_inc")):
@@ -595,6 +813,7 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
             ),
         },
         "c5_donor_stationarity_audit": c5_checks,
+        "cp02_energy_split_reconciliation": cp02_energy_split_reconciliation,
         "cp03_stale_cp02_h_reproduction": kkt_cp03_under_cp02_h,
         "same_mesh_controls_comparison": {
             "p172_1420352_old_averaged_control": {
@@ -638,12 +857,18 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
                 "outer1_rf2_kN": f1631_summary["iterations"]["1"]["force_and_energy"]["rf2_kN"],
                 "outer1_max_psi_plus_MPa": f1631_summary["iterations"]["1"]["history_evolution"]["max_psi_plus_MPa"],
                 "outer1_gps_exceeding_h0": f1631_summary["iterations"]["1"]["history_evolution"]["gps_exceeding_h0_count"],
-                "outer16_min_delta_h_MPa": 0.4272472,
+                "outer16_min_delta_h_MPa": float(p174_outer16_rec["delta_h"]),
+                "outer16_min_delta_h_outer": p174_min_dh_outer,
+                "outer16_min_delta_h_source": "models/pandey_kumar_mode1/174_c6_r12_picard_baseline/evidence/1420429.mmaster02/live_iteration_telemetry.json",
+                "outer16_delta_u_relaxed_mm": float(p174_outer16_rec["delta_u_relaxed"]),
+                "outer16_delta_d": float(p174_outer16_rec["delta_d"]),
+                "legacy_f1630_report_outer16_delta_h_MPa": 0.4272472,
+                "legacy_f1630_report_outer16_delta_h_provenance": "UNSUPPORTED_HISTORICAL_BRIDGE_REPORT_VALUE (cited in f1630_terminal_evaluation_bridge_report.md L41/L43 without committed telemetry backing; retained for traceability).",
                 "outer140_status": p174_summary["status"],
                 "outer140_rf2_kN": p174_endpoint["rf2_kN"],
                 "outer140_delta_d": p174_summary["last_delta_d"],
                 "outer140_delta_h_MPa": p174_summary["last_delta_h"],
-                "note_outer1_missing_local_odb": "Outer 1 and Outer 16 values come from committed F1631 forensic summary (6C127D52...); raw intermediate ODBs remain on HPC.",
+                "note_outer1_missing_local_odb": "Outer 1 values come from committed F1631 forensic summary (6C127D52...); Outer 16 values come directly from committed 1420429 live_iteration_telemetry.json; raw intermediate ODBs remain on HPC.",
             },
         },
         "offline_cp02_to_c6_comparison": {
@@ -660,13 +885,8 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
             },
             "psi_u0_minus_h0_exceedance": exc_c6_02,
             "phase_kkt_and_free_solve_at_d0_h0": kkt_c6_02_h0,
-            "spatial_index_tiebreak_sensitivity": (
-                "Receiver node 7685 at (0.04025, 0.050) lies on y=0.050 between C5 LOWER elem 6437 and UPPER elem 6551. "
-                "SpatialIndex2D(nx=120,ny=120) maps 7685 from UPPER elem 6551 (1,300 free nodes; max psi(u0)=259.93 in LOWER elem 7499), "
-                "whereas default SpatialIndex2D(nx=50,ny=50) (matching P171-R12 CSV and task-266 probe) maps 7685 from LOWER elem 6437 "
-                "(1,301 free nodes; E_el=+1.1269%, E_frac=+0.0018%, E_tot=+0.8368%, 6,689 exceeding GPs, max psi(u0)=230.68 in UPPER elem 7623)."
-            ),
-            "uncertainty": "Purely offline initial-state and fixed-H0 KKT evaluation; Abaqus Outer 1 mechanical relaxation u1 and coupled trajectory on C6 from CP02 remain unexecuted (F1640 REGISTERED_NOT_EXECUTED).",
+            "node_7685_tiebreak_comparison": node_7685_comparison,
+            "uncertainty": "Purely offline initial-state and fixed-H0 KKT evaluation; Abaqus Outer 1 mechanical relaxation u1 and coupled trajectory on C6 from CP02 remain unexecuted (F1640 PLANNED / NON-EXECUTABLE).",
         },
         "psi_u0_exceedance_classification": {
             "status": "INDICATIVE_ONLY_NOT_A_CAUSE",
@@ -698,21 +918,26 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
                 },
                 "p174_1420429_outer1_vs_cp03": {
                     "rf2_drift_pct": f1631_summary["iterations"]["1"]["force_and_energy"]["rf2_drift_vs_donor_pct"],
+                    "rf2_within_2pct": abs(float(f1631_summary["iterations"]["1"]["force_and_energy"]["rf2_drift_vs_donor_pct"])) <= 2.0,
                     "e_tot_drift_pct": f1631_summary["iterations"]["1"]["force_and_energy"]["e_total_drift_vs_donor_pct"],
+                    "e_tot_within_2pct": abs(float(f1631_summary["iterations"]["1"]["force_and_energy"]["e_total_drift_vs_donor_pct"])) <= 2.0,
                     "delta_d": f1631_summary["iterations"]["1"]["telemetry_parity"]["telem_delta_d"],
-                    "delta_d_within_1e_5": False,
+                    "delta_d_within_1e_5": float(f1631_summary["iterations"]["1"]["telemetry_parity"]["telem_delta_d"]) <= 1.0e-5,
                 },
                 "p174_1420429_outer140_vs_cp03": {
                     "rf2_drift_pct": pct(p174_endpoint["rf2_kN"], cp03["reaction_force_kN"]),
                     "rf2_within_2pct": abs(pct(p174_endpoint["rf2_kN"], cp03["reaction_force_kN"])) <= 2.0,
                     "rf2_within_5pct": abs(pct(p174_endpoint["rf2_kN"], cp03["reaction_force_kN"])) <= 5.0,
                     "delta_d": p174_summary["last_delta_d"],
-                    "delta_d_within_1e_5": False,
+                    "delta_d_within_1e_5": float(p174_summary["last_delta_d"]) <= 1.0e-5,
                     "status": p174_summary["status"],
                 },
                 "p173_1420353_same_mesh_outer140_vs_cp03": {
                     "rf2_drift_pct": pct(p173_o140_mech["rf2_kN"], cp03["reaction_force_kN"]),
+                    "rf2_within_2pct": abs(pct(p173_o140_mech["rf2_kN"], cp03["reaction_force_kN"])) <= 2.0,
+                    "rf2_within_5pct": abs(pct(p173_o140_mech["rf2_kN"], cp03["reaction_force_kN"])) <= 5.0,
                     "delta_d": p173_summary["last_delta_d"],
+                    "delta_d_within_1e_5": float(p173_summary["last_delta_d"]) <= 1.0e-5,
                     "status": p173_summary["status"],
                 },
                 "offline_cp02_to_c6_initial_t0_vs_cp02": {
@@ -745,10 +970,308 @@ def run_audit(output_json: Optional[Path] = None) -> Dict[str, Any]:
     return audit
 
 
+def build_f1640_non_executable_definition(
+    audit: Dict[str, Any],
+    output_json: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Assemble the concrete NON-EXECUTABLE F1640 fixed-load test definition JSON
+    from committed authentic data and the conservation/stationarity audit.
+    Zero executable decks, zero PBS scripts, zero shared-engine/UEL edits.
+    """
+    dep_paths = {
+        "frozen_uel": REPO_ROOT / "models/pandey_kumar_mode1/171_c6_package171_r12_c3_0_adaptive_reequilibration/f42_mixed_uel.for",
+        "c5_mesh_inp": REPO_ROOT / "models/pandey_kumar_mode1/173_c5_same_mesh_corrected_control/P173_MECHANICAL_DC.inp",
+        "c6_mesh_dc_inp": REPO_ROOT / "models/pandey_kumar_mode1/171_c6_package171_r12_c3_0_adaptive_reequilibration/P171_MECHANICAL_DC.inp",
+        "c6_mesh_main_inp": REPO_ROOT / "models/pandey_kumar_mode1/171_c6_package171_r12_c3_0_adaptive_reequilibration/M1_C6_PACKAGE171_R12_C3_0_ADAPTIVE_REEQUILIBRATION.inp",
+        "cp02_u_csv": REPO_ROOT / "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/nodal_displacements_initial.csv",
+        "cp02_d_csv": REPO_ROOT / "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/nodal_phase_field_initial.csv",
+        "cp02_h_inc": REPO_ROOT / "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/initial_conditions_solution.inc",
+        "cp02_acceptance_report": REPO_ROOT / "results/validation/package163_r3_c5_continuation_acceptance_report.json",
+        "p169_reference_evaluation": REPO_ROOT / "results/validation/mode1_f1597/package169_reference_evaluation.json",
+        "isoparametric_gp_transfer": REPO_ROOT / "scripts/state_transfer/isoparametric_gp_transfer.py",
+        "nodal_spatial_mapper": REPO_ROOT / "scripts/state_transfer/c3_int_to_c4_spatial_mapping.py",
+        "pdas_base_driver": REPO_ROOT / "scripts/state_transfer/driver_package146_147_pdas_continuation.py",
+        "c6_coupled_driver_ref": REPO_ROOT / "scripts/state_transfer/driver_package171_r12_c6_coupled_pdas.py",
+        "anderson_accelerator": REPO_ROOT / "scripts/state_transfer/anderson_acceleration.py",
+        "odb_endpoint_extractor": REPO_ROOT / "scripts/validation/extract_package148_iteration.py",
+        "f1640_task_definition": REPO_ROOT / "project_coordination/task_definitions/F1640-METHOD-C-CP02-C6-CONTROLLED-EXPERIMENT-QUALIFICATION.json",
+    }
+    dep_hashes = {k: sha256_file(p) for k, p in dep_paths.items()}
+    assert dep_hashes["frozen_uel"] == FROZEN_UEL_CE8_SHA256
+
+    cp02_local_path = REPO_ROOT / "models/pandey_kumar_mode1/163_c5_package163_r3_c2_1_continuation/evidence/1419499.mmaster02/converged_checkpoint_02.json"
+    cp02_local_sha = sha256_file(cp02_local_path) if cp02_local_path.is_file() else "UNTRACKED_LOCAL_ONLY_ABSENT"
+
+    cp02_audit = audit["c5_donor_stationarity_audit"]["cp02_1419499"]
+    cp03_audit = audit["c5_donor_stationarity_audit"]["cp03_1419566"]
+    split_rec = audit["cp02_energy_split_reconciliation"]
+    p171_audit = audit["c5_cp03_to_c6_package171_r12_audit"]
+    cp02_c6 = audit["offline_cp02_to_c6_comparison"]
+    n7685 = cp02_c6["node_7685_tiebreak_comparison"]
+    opts = n7685["options"]
+    thresholds = audit["predeclared_limits_comparison"]["thresholds"]
+    p169_ref = json.loads(dep_paths["p169_reference_evaluation"].read_text(encoding="utf-8"))
+    p169_ref_a = p169_ref["extracted_observables"]["reference_a"]
+    p169_cmp = p169_ref["comparisons"]["Reference_A_vs_C5_R3"]
+    cp02_acc = json.loads(dep_paths["cp02_acceptance_report"].read_text(encoding="utf-8"))
+
+    opt_a = opts["option_a_min_donor_eid_lower_6437"]
+    opt_b = opts["option_b_max_donor_eid_upper_6551"]
+    opt_c = opts["option_c_symmetric_mean_containing_donors"]
+
+    definition = {
+        "schema": 1,
+        "definition_id": "METHOD-C-F1640-FIXED-LOAD-TEST-DEFINITION-20261207",
+        "task_id": "F1640-METHOD-C-CP02-C6-CONTROLLED-EXPERIMENT-QUALIFICATION",
+        "predecessor_review": {
+            "handoff_id": "HND-METHODC-C5-C6-AUDIT-20261207-001",
+            "decision": "APPROVE",
+            "master_goal_status": "OPEN",
+            "ui_bridge_authority_note": "Matching UI-bridge scientific review confers ZERO signed dispatcher provenance and ZERO HPC execution approval.",
+        },
+        "scope_and_non_executable_status": {
+            "definition_mode": "NON_EXECUTABLE_SPECIFICATION_AND_REVIEW_PACKET",
+            "causal_evidence_status": "PLANNED",
+            "executable_package_created": False,
+            "executable_decks_created": 0,
+            "pbs_scripts_created": 0,
+            "new_pbs_submissions": 0,
+            "solver_runs_executed": 0,
+            "shared_engines_modified": False,
+            "frozen_uel_modified": False,
+            "hpc_approval_claimed": False,
+            "forward_load_advance_mm": 0.0,
+            "exploratory_plus_5nm_option_rejected": True,
+        },
+        "source_sha256": dep_hashes,
+        "optional_untracked_local_sha256": {
+            "converged_checkpoint_02_json": cp02_local_sha,
+            "cp02_runtime_summary_json": audit["source_sha256"].get("cp02_runtime_summary", "UNTRACKED_LOCAL_ONLY_ABSENT"),
+        },
+        "donor_specification_and_cutoff": {
+            "active_donor": {
+                "name": "CP02",
+                "job_id": "1419499.mmaster02",
+                "package": "163_c5_package163_r3_c2_1_continuation",
+                "mesh": "C5 (12,996 CPE4, 13,278 nodes, 51,984 GPs, 53 seam pairs)",
+                "target_uy_mm": float(cp02_audit["target_uy_mm"]),
+                "converged_outer_iteration": int(cp02_audit["outer_iteration"]),
+                "causal_cutoff": "C5 Outer 235 terminal state at uy=0.0018653125442191958 mm (prior to C6 transfer; zero future fields used).",
+                "committed_state_source": "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/{nodal_displacements_initial.csv,nodal_phase_field_initial.csv,initial_conditions_solution.inc} (verified 0.0 diff vs local converged_checkpoint_02.json)",
+                "stationarity": cp02_audit["phase_kkt_and_free_solve"],
+            },
+            "retired_donor_preserved": {
+                "name": "CP03",
+                "job_id": "1419566.mmaster02",
+                "target_uy_mm": float(cp03_audit["target_uy_mm"]),
+                "status": "RETIRED_NON_STATIONARY_DO_NOT_SUBSTITUTE",
+                "reason": "driver_package167_c5_continuation.py:257 copied stale CP02 initial_conditions_solution.inc into phase subproblems while Python KKT used CP03 H; CP03 has 195 free nodes and max|Delta d|=5.270584e-4 matching 1420353 Outer 1 to 2.55e-8.",
+                "stationarity": cp03_audit["phase_kkt_and_free_solve"],
+            },
+        },
+        "receiver_and_transfer_specification": {
+            "receiver_mesh": "C6 (P171-R12: 15,252 CPE4, 15,559 physical nodes + RP 999999, 61,008 GPs, 96 slit seam pairs along y=0.050 mm, x<=0.040 mm)",
+            "held_displacement_uy_mm": float(cp02_audit["target_uy_mm"]),
+            "load_step_schedule": "Single held-displacement Step-1 re-equilibration at uy=0.0018653125442191958 mm before any load advance.",
+            "frozen_uel_sha256": FROZEN_UEL_CE8_SHA256,
+            "history_transfer_operator": "scripts/state_transfer/isoparametric_gp_transfer.py::transfer_isoparametric_gp_history (limiter_mode='convex_clamp', slit_y=0.050, slit_a0=0.040, bin_size=0.005)",
+            "nodal_transfer_operator": "scripts/state_transfer/c3_int_to_c4_spatial_mapping.py::SpatialTransferMapper (subject to unresolved Node 7685 option selection)",
+            "coupled_solver_controls": {
+                "driver_reference": "Package 171-R12 two-stage damped Picard PDAS (omega_d: 0.50->0.85, omega_u: 1.00->0.85, Anderson=False baseline, c_pdas=1e3, eps_pdas=1e-6, max_outer=140)",
+                "note_clean_checkout_driver_bindings": (
+                    "GAP-C5C6-07: driver_package171_r12_c6_coupled_pdas.py (17C06418...) currently imports an untracked GAP-TRI-08 spatial mapping module (L56) instead of tracked c3_int_to_c4_spatial_mapping.py, "
+                    "hardcodes CP03 reference globals (0.17992419 kN / 0.00022639903 kN*mm, L65-68), and defaults target_uy fallback to CP03 (L264). "
+                    "Untouched here; any future executable F1640 package preparation must resolve those bindings cleanly without changing physics."
+                ),
+            },
+        },
+        "donor_baselines_with_uncertainty": {
+            "cp02_rf2_kN": float(cp02_audit["reaction_force_kN"]),
+            "cp02_rf2_acceptance_report_6sig_kN": float(cp02_acc["c5_r3_observables"]["rf2_actual_kN"]),
+            "cp02_reconciled_uel_quadrature_energy": split_rec["authoritative_uel_quadrature_from_committed_p167_ics"],
+            "cp02_acceptance_report_unresolved_split": split_rec["committed_p163_acceptance_report_split"],
+            "cp02_p169_reference_a_parity": {
+                "ref_a_job_id": "1419543.mmaster02",
+                "ref_a_rf2_kN": float(p169_ref_a["reaction_force_rf2_kN"]),
+                "ref_a_etot_kNmm": float(p169_ref_a["total_raw_energy_Etot_kNmm"]),
+                "rf2_discrepancy_pct": float(p169_cmp["force_discrepancy_pct"]),
+                "etot_discrepancy_pct": float(p169_cmp["energy_discrepancy_pct"]),
+                "prior_c4_r6_rf2_discrepancy_pct": 2.1935742861664487,
+            },
+            "uncertainties": [
+                "GAP-C5C6-01: package163_r3_c5_continuation_acceptance_report.json splits E_tot differently (1.70977e-4 / 5.4524e-5) with UNRESOLVED provenance; UEL-quadrature baseline (1.673588e-4 / 5.814179e-5) matches 1419499 runtime summary and CP03 clamped-d E_frac.",
+                "GAP-C5C6-03: CP02 0-free-node PDAS verdict sits 0.21% below EPS/C=1e-9 (kkt_dual=9.979e-10 vs 1e-9), despite 1000x margin vs 1e-6 KKT tol and 0.0 exact free solve.",
+                "GAP-C5C6-04: psi(u0)>H0 INDICATIVE_ONLY_NOT_A_CAUSE applies only to t0; coupled Abaqus Outer-1 u1 relaxation and post-u1 slit-tip trajectory on C6 from CP02 remain unexecuted (PLANNED).",
+                "GAP-C5C6-05: Node 7685 at (0.04025, 0.050) has no single-flank owner; Options A/B/C remain unresolved for independent review.",
+                "GAP-C5C6-07: Existing R12 driver script has CP03 globals and untracked c4_to_c5 import (untouched here); local converged_checkpoint_02.json is untracked while committed 167_* CSV/.inc files match bitwise.",
+            ],
+        },
+        "unresolved_scientific_choices": {
+            "node_7685_options_comparison": n7685,
+            "cp02_energy_split_reconciliation": split_rec,
+        },
+        "input_validation_methodology": {
+            "pre_build_and_pre_execution_checks": [
+                "Verify SHA-256 of frozen UEL f42_mixed_uel.for == CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6.",
+                "Verify clean-checkout dependency tracking via git ls-files (zero reliance on untracked GAP-TRI-08/GAP-TRI-10 paths).",
+                "Verify CP02 donor inputs (13,278 nodes, 51,984 GPs) match converged_checkpoint_02.json (0.0 diff) and have 0 PDAS free nodes.",
+                "Verify C6 mesh topology (15,252 CPE4, 15,559 physical nodes + RP 999999, 61,008 GPs, 96 seam pairs) and held N_RP BC u_y == 0.0018653125442191958 mm (0.0 forward advance).",
+                "Verify 100% node/GP coverage (0 rejected, 0 flank violations on slit pairs), 0 <= d0 <= 1, H0 >= 0, >99% nonuniform H0 elements, and initial t0 integral conservation (|Delta E_tot| <= 2%, |Delta int_H| < 0.01%).",
+                "Verify chosen Node 7685 rule (Option A, B, or C) deterministically reproduces the pinned u0/d0/E_el/E_frac/psi_max values.",
+                "Dry-run assembly/schema validation only after independent review authorizes a separate executable package-preparation task; datachecks and 1-job PBS execution require their own subsequent qualified authorization.",
+            ],
+        },
+        "predeclared_acceptance_thresholds": thresholds,
+        "quantitative_comparison_table": [
+            {
+                "case_id": "CP02_1419499_DONOR",
+                "mesh": "C5 (12,996 CPE4)",
+                "uy_mm": float(cp02_audit["target_uy_mm"]),
+                "state": "Outer 235 (CONVERGED)",
+                "rf2_kN": float(cp02_audit["reaction_force_kN"]),
+                "e_elas_kNmm": split_rec["authoritative_uel_quadrature_from_committed_p167_ics"]["e_elas_kNmm"],
+                "e_frac_kNmm": split_rec["authoritative_uel_quadrature_from_committed_p167_ics"]["e_frac_kNmm"],
+                "e_tot_kNmm": split_rec["authoritative_uel_quadrature_from_committed_p167_ics"]["e_tot_kNmm"],
+                "int_h_kN": float(cp02_audit["integrals"]["int_h_kN"]),
+                "free_nodes_d0_h0": int(cp02_audit["phase_kkt_and_free_solve"]["pdas_free_count"]),
+                "delta_d": 1.4817222449003964e-06,
+                "delta_u_mm": 9.892845747238796e-10,
+                "delta_h_kN_per_mm2": 9.68011540898317e-05,
+                "causal_status": "VERIFIED_DONOR_ACCEPTANCE_REF_A_PASS",
+            },
+            {
+                "case_id": "F1640_CP02_TO_C6_OPTION_A_T0",
+                "mesh": "C6 (15,252 CPE4)",
+                "uy_mm": float(cp02_audit["target_uy_mm"]),
+                "state": "t0 transferred (Node 7685 min_eid LOWER 6437)",
+                "rf2_kN": None,
+                "e_elas_kNmm": opt_a["transferred_integrals"]["e_elas_kNmm"],
+                "e_frac_kNmm": opt_a["transferred_integrals"]["e_frac_kNmm"],
+                "e_tot_kNmm": opt_a["transferred_integrals"]["e_tot_kNmm"],
+                "e_tot_drift_vs_cp02_pct": opt_a["conservation_vs_cp02_pct"]["e_tot_pct"],
+                "int_h_kN": opt_a["transferred_integrals"]["int_h_kN"],
+                "psi_max_kN_per_mm2": opt_a["transferred_integrals"]["psi_max_MPa"],
+                "free_nodes_d0_h0": opt_a["phase_kkt_and_free_solve_at_d0_h0"]["pdas_free_count"],
+                "exact_free_solve_max_abs_dd": opt_a["phase_kkt_and_free_solve_at_d0_h0"]["exact_free_solve_max_abs_dd"],
+                "causal_status": "OFFLINE_T0_MEASURED_U1_PLANNED",
+            },
+            {
+                "case_id": "F1640_CP02_TO_C6_OPTION_B_T0",
+                "mesh": "C6 (15,252 CPE4)",
+                "uy_mm": float(cp02_audit["target_uy_mm"]),
+                "state": "t0 transferred (Node 7685 max_eid UPPER 6551)",
+                "rf2_kN": None,
+                "e_elas_kNmm": opt_b["transferred_integrals"]["e_elas_kNmm"],
+                "e_frac_kNmm": opt_b["transferred_integrals"]["e_frac_kNmm"],
+                "e_tot_kNmm": opt_b["transferred_integrals"]["e_tot_kNmm"],
+                "e_tot_drift_vs_cp02_pct": opt_b["conservation_vs_cp02_pct"]["e_tot_pct"],
+                "int_h_kN": opt_b["transferred_integrals"]["int_h_kN"],
+                "psi_max_kN_per_mm2": opt_b["transferred_integrals"]["psi_max_MPa"],
+                "free_nodes_d0_h0": opt_b["phase_kkt_and_free_solve_at_d0_h0"]["pdas_free_count"],
+                "exact_free_solve_max_abs_dd": opt_b["phase_kkt_and_free_solve_at_d0_h0"]["exact_free_solve_max_abs_dd"],
+                "causal_status": "OFFLINE_T0_MEASURED_U1_PLANNED",
+            },
+            {
+                "case_id": "F1640_CP02_TO_C6_OPTION_C_T0",
+                "mesh": "C6 (15,252 CPE4)",
+                "uy_mm": float(cp02_audit["target_uy_mm"]),
+                "state": "t0 transferred (Node 7685 symmetric mean {6437,6551})",
+                "rf2_kN": None,
+                "e_elas_kNmm": opt_c["transferred_integrals"]["e_elas_kNmm"],
+                "e_frac_kNmm": opt_c["transferred_integrals"]["e_frac_kNmm"],
+                "e_tot_kNmm": opt_c["transferred_integrals"]["e_tot_kNmm"],
+                "e_tot_drift_vs_cp02_pct": opt_c["conservation_vs_cp02_pct"]["e_tot_pct"],
+                "int_h_kN": opt_c["transferred_integrals"]["int_h_kN"],
+                "psi_max_kN_per_mm2": opt_c["transferred_integrals"]["psi_max_MPa"],
+                "free_nodes_d0_h0": opt_c["phase_kkt_and_free_solve_at_d0_h0"]["pdas_free_count"],
+                "exact_free_solve_max_abs_dd": opt_c["phase_kkt_and_free_solve_at_d0_h0"]["exact_free_solve_max_abs_dd"],
+                "causal_status": "OFFLINE_T0_MEASURED_U1_PLANNED",
+            },
+            {
+                "case_id": "F1640_COUPLED_U1_AND_STEP1_HOLD",
+                "mesh": "C6 (15,252 CPE4)",
+                "uy_mm": float(cp02_audit["target_uy_mm"]),
+                "state": "Outer 1..140 Step-1-Hold coupled solve",
+                "rf2_kN": None,
+                "e_tot_kNmm": None,
+                "delta_d": None,
+                "delta_u_mm": None,
+                "delta_h_kN_per_mm2": None,
+                "causal_status": "PLANNED",
+            },
+            {
+                "case_id": "LEGACY_CP03_1419566_RETIRED",
+                "mesh": "C5 (12,996 CPE4)",
+                "uy_mm": float(cp03_audit["target_uy_mm"]),
+                "state": "Outer 2 (FALSE_CONVERGENCE_STALE_CP02_INC)",
+                "rf2_kN": float(cp03_audit["reaction_force_kN"]),
+                "e_elas_kNmm": float(cp03_audit["integrals"]["e_elas_kNmm"]),
+                "e_frac_kNmm": float(cp03_audit["integrals"]["e_frac_kNmm"]),
+                "e_tot_kNmm": float(cp03_audit["integrals"]["e_tot_kNmm"]),
+                "int_h_kN": float(cp03_audit["integrals"]["int_h_kN"]),
+                "free_nodes_d0_h0": int(cp03_audit["phase_kkt_and_free_solve"]["pdas_free_count"]),
+                "exact_free_solve_max_abs_dd": float(cp03_audit["phase_kkt_and_free_solve"]["exact_free_solve_max_abs_dd"]),
+                "causal_status": "PRESERVED_RETIRED_FAILURE",
+            },
+            {
+                "case_id": "LEGACY_P174_1420429_OUTER1",
+                "mesh": "C6 (15,252 CPE4)",
+                "uy_mm": float(cp03_audit["target_uy_mm"]),
+                "state": "Outer 1 (from CP03)",
+                "rf2_kN": float(p171_audit["p174_1420429_cluster_trajectory_anchors"]["outer1_rf2_kN"]),
+                "rf2_drift_vs_cp03_pct": float(audit["predeclared_limits_comparison"]["measured_vs_limits"]["p174_1420429_outer1_vs_cp03"]["rf2_drift_pct"]),
+                "e_tot_drift_vs_cp03_pct": float(audit["predeclared_limits_comparison"]["measured_vs_limits"]["p174_1420429_outer1_vs_cp03"]["e_tot_drift_pct"]),
+                "psi_max_kN_per_mm2": float(p171_audit["p174_1420429_cluster_trajectory_anchors"]["outer1_max_psi_plus_MPa"]),
+                "delta_d": float(audit["predeclared_limits_comparison"]["measured_vs_limits"]["p174_1420429_outer1_vs_cp03"]["delta_d"]),
+                "causal_status": "PRESERVED_HISTORICAL_FAILURE_LEG",
+            },
+            {
+                "case_id": "LEGACY_P174_1420429_OUTER140",
+                "mesh": "C6 (15,252 CPE4)",
+                "uy_mm": float(cp03_audit["target_uy_mm"]),
+                "state": "Outer 140 (NONCONVERGED, from CP03)",
+                "rf2_kN": float(p171_audit["p174_1420429_cluster_trajectory_anchors"]["outer140_rf2_kN"]),
+                "rf2_drift_vs_cp03_pct": float(audit["predeclared_limits_comparison"]["measured_vs_limits"]["p174_1420429_outer140_vs_cp03"]["rf2_drift_pct"]),
+                "delta_d": float(p171_audit["p174_1420429_cluster_trajectory_anchors"]["outer140_delta_d"]),
+                "delta_h_kN_per_mm2": float(p171_audit["p174_1420429_cluster_trajectory_anchors"]["outer140_delta_h_MPa"]),
+                "causal_status": "PRESERVED_HISTORICAL_FAILURE",
+            },
+            {
+                "case_id": "LEGACY_P173_1420353_SAME_MESH_OUTER140",
+                "mesh": "C5 (12,996 CPE4)",
+                "uy_mm": float(cp03_audit["target_uy_mm"]),
+                "state": "Outer 140 (NONCONVERGED, same-mesh CP03)",
+                "rf2_kN": float(audit["same_mesh_controls_comparison"]["p173_1420353_corrected_isoparametric_control"]["outer140_mech_rf2_kN"]),
+                "rf2_drift_vs_cp03_pct": float(audit["predeclared_limits_comparison"]["measured_vs_limits"]["p173_1420353_same_mesh_outer140_vs_cp03"]["rf2_drift_pct"]),
+                "delta_d": float(audit["same_mesh_controls_comparison"]["p173_1420353_corrected_isoparametric_control"]["outer140_delta_d"]),
+                "delta_h_kN_per_mm2": float(audit["same_mesh_controls_comparison"]["p173_1420353_corrected_isoparametric_control"]["outer140_delta_h_MPa"]),
+                "causal_status": "PRESERVED_HISTORICAL_FAILURE",
+            },
+        ],
+        "planned_future_execution_cost_estimate": {
+            "current_task_pbs_submissions": 0,
+            "proposed_future_solver_pbs_jobs_if_approved": 1,
+            "proposed_resources_per_job": {"cpus": 1, "memory_gb": 16, "walltime_hours": 8, "max_outer": 140, "automatic_retry": False},
+            "historical_runtime_anchor": "1420429.mmaster02 on C6 (15,252 CPE4, 140 outers = 280 subproblems) used 01:20:20 walltime, 00:59:59 CPU time.",
+            "authorization_status": "NOT_AUTHORIZED_FOR_HPC_SUBMISSION",
+        },
+    }
+
+    if output_json is not None:
+        output_json.parent.mkdir(parents=True, exist_ok=True)
+        output_json.write_text(json.dumps(definition, indent=2) + "\n", encoding="utf-8")
+
+    return definition
+
+
 if __name__ == "__main__":
     out_path = REPO_ROOT / "results/validation/c5_c6_transfer_conservation_and_stationarity_audit.json"
     res = run_audit(out_path)
+    def_path = REPO_ROOT / "results/validation/method_c_f1640_fixed_load_test_definition.json"
+    build_f1640_non_executable_definition(res, def_path)
     print("Audit written:", out_path)
+    print("F1640 definition written:", def_path)
     print("CP01 free / max|dd|:", res["c5_donor_stationarity_audit"]["cp01_1419485"]["phase_kkt_and_free_solve"]["pdas_free_count"], res["c5_donor_stationarity_audit"]["cp01_1419485"]["phase_kkt_and_free_solve"]["exact_free_solve_max_abs_dd"])
     print("CP02 free / max|dd|:", res["c5_donor_stationarity_audit"]["cp02_1419499"]["phase_kkt_and_free_solve"]["pdas_free_count"], res["c5_donor_stationarity_audit"]["cp02_1419499"]["phase_kkt_and_free_solve"]["exact_free_solve_max_abs_dd"])
     print("CP03 free / max|dd|:", res["c5_donor_stationarity_audit"]["cp03_1419566"]["phase_kkt_and_free_solve"]["pdas_free_count"], res["c5_donor_stationarity_audit"]["cp03_1419566"]["phase_kkt_and_free_solve"]["exact_free_solve_max_abs_dd"])

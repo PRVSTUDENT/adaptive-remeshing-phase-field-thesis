@@ -1,0 +1,734 @@
+{
+  "schema": 1,
+  "definition_id": "METHOD-C-F1640-FIXED-LOAD-TEST-DEFINITION-20261207",
+  "task_id": "F1640-METHOD-C-CP02-C6-CONTROLLED-EXPERIMENT-QUALIFICATION",
+  "predecessor_review": {
+    "handoff_id": "HND-METHODC-C5-C6-AUDIT-20261207-001",
+    "decision": "APPROVE",
+    "master_goal_status": "OPEN",
+    "ui_bridge_authority_note": "Matching UI-bridge scientific review confers ZERO signed dispatcher provenance and ZERO HPC execution approval."
+  },
+  "scope_and_non_executable_status": {
+    "definition_mode": "NON_EXECUTABLE_SPECIFICATION_AND_REVIEW_PACKET",
+    "causal_evidence_status": "PLANNED",
+    "executable_package_created": false,
+    "executable_decks_created": 0,
+    "pbs_scripts_created": 0,
+    "new_pbs_submissions": 0,
+    "solver_runs_executed": 0,
+    "shared_engines_modified": false,
+    "frozen_uel_modified": false,
+    "hpc_approval_claimed": false,
+    "forward_load_advance_mm": 0.0,
+    "exploratory_plus_5nm_option_rejected": true
+  },
+  "source_sha256": {
+    "frozen_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "c5_mesh_inp": "2357A16B0FE73461B1B2F2F3D6273F62967ED7B4849896B35C79B1FA8926AF84",
+    "c6_mesh_dc_inp": "D86C2798164EFD9A9896B37C2E5D32081863A7E7ED89F323B13E164015F04780",
+    "c6_mesh_main_inp": "4CF715F57FF30D2B5F9B0D6064169BF44C67D5051DD924BF889CFC8BCE54BDAC",
+    "cp02_u_csv": "D7761BE149D26A65C2EBBE87C70C002635CE4F05A6E5E04686C04B45A0824BB4",
+    "cp02_d_csv": "3B640A8B70DFB4D8C49D36ACDC3853AC3683A6155377ECE02C78DD7D1C0468CE",
+    "cp02_h_inc": "0C9D7DF05CA1FCF2FD1A0EC850210A999FD91F0034981036285249CF75B23197",
+    "cp02_acceptance_report": "C5F68CF5FF2C2F9F384235DE23ACD1DFDB550E632D13A33CEABBEC7A766D72A7",
+    "p169_reference_evaluation": "9D8FB532E1884C429BABE28E835C8870234E54FB214B8A943B1292514DED3C4B",
+    "isoparametric_gp_transfer": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "nodal_spatial_mapper": "109B01623F2C24FE1B66C17F62812D575FEFB72AB700F8979B829B85D2DDBBD8",
+    "pdas_base_driver": "9EDE833668340A41AD590CB2387F8CB72A6C9C63DE9DF6B2185A3CABD1B21265",
+    "c6_coupled_driver_ref": "17C064184A569019E7A2BC72B7880C7F3404B0A9E92C37B2D04F4BE3BAAC7166",
+    "anderson_accelerator": "57D004E81F97B504FD185C22AF1EB1F9176A9BEFBB6D485B0D1056AE4A44A3EE",
+    "odb_endpoint_extractor": "4EB4B445A6CC35650A6E3A14FA79B48FDF37B4AE1E27BDFC1499C751DF403CEC",
+    "f1640_task_definition": "D39B96226932CF06AEA618505CDC701D522E289D49A1A48AAAA3F1983A29045B"
+  },
+  "optional_untracked_local_sha256": {
+    "converged_checkpoint_02_json": "8201D8200A12C8A493ABA8550DA7D66DB9301C2389A9EA1409BCB5B9E57B4FEA",
+    "cp02_runtime_summary_json": "C3149B088E0221B1490F967ECB5FFDF15684508925AC35F0AF7893F8C86ED8F4"
+  },
+  "donor_specification_and_cutoff": {
+    "active_donor": {
+      "name": "CP02",
+      "job_id": "1419499.mmaster02",
+      "package": "163_c5_package163_r3_c2_1_continuation",
+      "mesh": "C5 (12,996 CPE4, 13,278 nodes, 51,984 GPs, 53 seam pairs)",
+      "target_uy_mm": 0.0018653125442191958,
+      "converged_outer_iteration": 235,
+      "causal_cutoff": "C5 Outer 235 terminal state at uy=0.0018653125442191958 mm (prior to C6 transfer; zero future fields used).",
+      "committed_state_source": "models/pandey_kumar_mode1/167_c5_package167_r3_c2_2_continuation/{nodal_displacements_initial.csv,nodal_phase_field_initial.csv,initial_conditions_solution.inc} (verified 0.0 diff vs local converged_checkpoint_02.json)",
+      "stationarity": {
+        "nodes_total": 13278,
+        "pdas_active_count": 13278,
+        "pdas_free_count": 0,
+        "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
+        "kkt_free_error_kNmm": 0.0,
+        "kkt_dual_error_kNmm": 9.97937412653438e-10,
+        "pdas_margin_below_eps_over_c_kNmm": 2.0625873465618105e-12,
+        "pdas_margin_pct_of_eps_over_c": 0.20625873465618108,
+        "kkt_complementarity_kNmm": 0.0,
+        "exact_free_solve_max_abs_dd": 0.0,
+        "exact_free_solve_max_pos_dd": 0.0,
+        "exact_free_solve_min_dd": 0.0,
+        "max_dd_node_id": null,
+        "max_dd_node_xy_mm": null
+      }
+    },
+    "retired_donor_preserved": {
+      "name": "CP03",
+      "job_id": "1419566.mmaster02",
+      "target_uy_mm": 0.0018703125442191958,
+      "status": "RETIRED_NON_STATIONARY_DO_NOT_SUBSTITUTE",
+      "reason": "driver_package167_c5_continuation.py:257 copied stale CP02 initial_conditions_solution.inc into phase subproblems while Python KKT used CP03 H; CP03 has 195 free nodes and max|Delta d|=5.270584e-4 matching 1420353 Outer 1 to 2.55e-8.",
+      "stationarity": {
+        "nodes_total": 13278,
+        "pdas_active_count": 13083,
+        "pdas_free_count": 195,
+        "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
+        "kkt_free_error_kNmm": 0.0,
+        "kkt_dual_error_kNmm": 9.554049372897308e-09,
+        "pdas_margin_below_eps_over_c_kNmm": -8.554049372897309e-09,
+        "pdas_margin_pct_of_eps_over_c": -855.404937289731,
+        "kkt_complementarity_kNmm": 0.0,
+        "exact_free_solve_max_abs_dd": 0.0005270584230375741,
+        "exact_free_solve_max_pos_dd": 0.0005270584230375741,
+        "exact_free_solve_min_dd": 1.565044338558419e-05,
+        "max_dd_node_id": 6610,
+        "max_dd_node_xy_mm": [
+          0.041,
+          0.05
+        ]
+      }
+    }
+  },
+  "receiver_and_transfer_specification": {
+    "receiver_mesh": "C6 (P171-R12: 15,252 CPE4, 15,559 physical nodes + RP 999999, 61,008 GPs, 96 slit seam pairs along y=0.050 mm, x<=0.040 mm)",
+    "held_displacement_uy_mm": 0.0018653125442191958,
+    "load_step_schedule": "Single held-displacement Step-1 re-equilibration at uy=0.0018653125442191958 mm before any load advance.",
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "history_transfer_operator": "scripts/state_transfer/isoparametric_gp_transfer.py::transfer_isoparametric_gp_history (limiter_mode='convex_clamp', slit_y=0.050, slit_a0=0.040, bin_size=0.005)",
+    "nodal_transfer_operator": "scripts/state_transfer/c3_int_to_c4_spatial_mapping.py::SpatialTransferMapper (subject to unresolved Node 7685 option selection)",
+    "coupled_solver_controls": {
+      "driver_reference": "Package 171-R12 two-stage damped Picard PDAS (omega_d: 0.50->0.85, omega_u: 1.00->0.85, Anderson=False baseline, c_pdas=1e3, eps_pdas=1e-6, max_outer=140)",
+      "note_clean_checkout_driver_bindings": "GAP-C5C6-07: driver_package171_r12_c6_coupled_pdas.py (17C06418...) currently imports an untracked GAP-TRI-08 spatial mapping module (L56) instead of tracked c3_int_to_c4_spatial_mapping.py, hardcodes CP03 reference globals (0.17992419 kN / 0.00022639903 kN*mm, L65-68), and defaults target_uy fallback to CP03 (L264). Untouched here; any future executable F1640 package preparation must resolve those bindings cleanly without changing physics."
+    }
+  },
+  "donor_baselines_with_uncertainty": {
+    "cp02_rf2_kN": 0.17944329015383154,
+    "cp02_rf2_acceptance_report_6sig_kN": 0.179443,
+    "cp02_reconciled_uel_quadrature_energy": {
+      "e_elas_kNmm": 0.00016735882313260867,
+      "e_frac_kNmm": 5.814179030755405e-05,
+      "e_tot_kNmm": 0.0002255006134401627,
+      "provenance": "Exact frozen-UEL Q4 quadrature over committed 167_* ICs (verified 0.0 diff vs local converged_checkpoint_02.json)."
+    },
+    "cp02_acceptance_report_unresolved_split": {
+      "e_elas_kNmm": 0.000170977,
+      "e_frac_kNmm": 5.4524e-05,
+      "e_tot_kNmm": 0.000225501,
+      "component_offset_vs_uel_quadrature_kNmm": {
+        "e_elas_diff": 3.6181768673913296e-06,
+        "e_frac_diff": -3.6177903075540485e-06,
+        "e_tot_diff": 3.865598372811401e-10
+      },
+      "p169_reference_a_c4_e_frac_kNmm": 5.4524172e-05,
+      "note_numeric_coincidence": "Acceptance report fracture_energy_kNmm (5.4524e-5) equals Package 169 Reference A (C4 Job 1419543) crack_fracture_energy_Efr_kNmm (5.4524172e-5) rounded to 5 sig figs, and 0.000225501 - 5.4524e-5 = 0.000170977; no committed script writes package163_r3_c5_continuation_acceptance_report.json, so the acceptance report split origin is UNRESOLVED.",
+      "provenance_status": "UNRESOLVED"
+    },
+    "cp02_p169_reference_a_parity": {
+      "ref_a_job_id": "1419543.mmaster02",
+      "ref_a_rf2_kN": 0.18291074,
+      "ref_a_etot_kNmm": 0.00022511709,
+      "rf2_discrepancy_pct": 1.8958646168070814,
+      "etot_discrepancy_pct": 0.17053791873374957,
+      "prior_c4_r6_rf2_discrepancy_pct": 2.1935742861664487
+    },
+    "uncertainties": [
+      "GAP-C5C6-01: package163_r3_c5_continuation_acceptance_report.json splits E_tot differently (1.70977e-4 / 5.4524e-5) with UNRESOLVED provenance; UEL-quadrature baseline (1.673588e-4 / 5.814179e-5) matches 1419499 runtime summary and CP03 clamped-d E_frac.",
+      "GAP-C5C6-03: CP02 0-free-node PDAS verdict sits 0.21% below EPS/C=1e-9 (kkt_dual=9.979e-10 vs 1e-9), despite 1000x margin vs 1e-6 KKT tol and 0.0 exact free solve.",
+      "GAP-C5C6-04: psi(u0)>H0 INDICATIVE_ONLY_NOT_A_CAUSE applies only to t0; coupled Abaqus Outer-1 u1 relaxation and post-u1 slit-tip trajectory on C6 from CP02 remain unexecuted (PLANNED).",
+      "GAP-C5C6-05: Node 7685 at (0.04025, 0.050) has no single-flank owner; Options A/B/C remain unresolved for independent review.",
+      "GAP-C5C6-07: Existing R12 driver script has CP03 globals and untracked c4_to_c5 import (untouched here); local converged_checkpoint_02.json is untracked while committed 167_* CSV/.inc files match bitwise."
+    ]
+  },
+  "unresolved_scientific_choices": {
+    "node_7685_options_comparison": {
+      "nodes_with_distinct_containing_donor_values_count": 1,
+      "affected_nodes": [
+        {
+          "node_id": 7685,
+          "xy_mm": [
+            0.04025,
+            0.05
+          ],
+          "receiver_node_flank": "LIGAMENT",
+          "max_delta_ux_mm": 1.3733024477249477e-05,
+          "max_delta_uy_mm": 0.0003120646783668021,
+          "max_delta_d": 0.00434122388377689,
+          "containing_donors": [
+            {
+              "donor_eid": 6437,
+              "donor_flank": "LOWER",
+              "u_mm": [
+                -0.0004449675646591095,
+                0.0008099957133583628
+              ],
+              "d": 0.6484626227592826,
+              "xi": 0.0,
+              "eta": 1.0
+            },
+            {
+              "donor_eid": 6551,
+              "donor_flank": "UPPER",
+              "u_mm": [
+                -0.00043123454018186003,
+                0.001122060391725165
+              ],
+              "d": 0.6441213988755057,
+              "xi": 0.0,
+              "eta": -1.0
+            }
+          ]
+        }
+      ],
+      "c6_elements_touching_node_7685": [
+        {
+          "element_id": 7499,
+          "flank": "LOWER",
+          "connectivity": [
+            7559,
+            7560,
+            7685,
+            7684
+          ]
+        },
+        {
+          "element_id": 7500,
+          "flank": "LOWER",
+          "connectivity": [
+            7560,
+            7561,
+            7686,
+            7685
+          ]
+        },
+        {
+          "element_id": 7623,
+          "flank": "UPPER",
+          "connectivity": [
+            15559,
+            7685,
+            7810,
+            7809
+          ]
+        },
+        {
+          "element_id": 7624,
+          "flank": "UPPER",
+          "connectivity": [
+            7685,
+            7686,
+            7811,
+            7810
+          ]
+        }
+      ],
+      "why_no_self_evident_same_flank": "Node 7685 at (0.04025, 0.050) mm is the first tied ligament node on y=0.050 ahead of a0=0.040 mm; it belongs to 4 C6 elements (LOWER 7499, 7500 and UPPER 7623, 7624) and lies strictly inside the C5 slit-tip span (0.040, 0.0405) where C5 LOWER 6437 and UPPER 6551 carry different slit-opening interpolations because C5 tip nodes 6608 and 13278 are untied.",
+      "options": {
+        "option_a_min_donor_eid_lower_6437": {
+          "label": "Deterministic min(host_eid) -> LOWER elem 6437",
+          "rule_description": "Matches SpatialIndex2D(nx=50,ny=50) and historical P171-R12 CSV; selects LOWER donor flank by sorted element ID.",
+          "requires_nodal_mapper_rule_change": false,
+          "u_7685_mm": [
+            -0.0004449675646591095,
+            0.0008099957133583628
+          ],
+          "d_7685": 0.6484626227592826,
+          "transferred_integrals": {
+            "area_mm2": 0.010000000000001162,
+            "e_elas_kNmm": 0.0001692447312424721,
+            "e_frac_kNmm": 5.81428568503191e-05,
+            "e_tot_kNmm": 0.0002273875880927912,
+            "int_h_kN": 0.00032839360087164,
+            "int_psi_kN": 0.00033097427200523674,
+            "h_max_MPa": 13.972281077751388,
+            "h_min_MPa": 7.69768664333234e-09,
+            "psi_max_MPa": 230.68015473919235
+          },
+          "conservation_vs_cp02_pct": {
+            "e_elas_pct": 1.1268650642751645,
+            "e_frac_pct": 0.0018343823941538496,
+            "e_tot_pct": 0.8367935784481543,
+            "int_h_pct": -0.0033190708741308223,
+            "int_psi_u0_pct": 4.670527360168983
+          },
+          "psi_u0_minus_h0_exceedance": {
+            "total_gps": 61008,
+            "exceed_count": 6696,
+            "exceed_pct": 10.975609756097562,
+            "max_excess_MPa": 222.960836358663,
+            "top_exceedances": [
+              {
+                "element_id": 7623,
+                "gp_idx": 2,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.050125
+                ],
+                "psi_plus_MPa": 230.68015473919235,
+                "h0_MPa": 7.719318380529349,
+                "excess_MPa": 222.960836358663
+              },
+              {
+                "element_id": 7624,
+                "gp_idx": 1,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.050125
+                ],
+                "psi_plus_MPa": 211.52255991710797,
+                "h0_MPa": 10.114170821141851,
+                "excess_MPa": 201.40838909596613
+              },
+              {
+                "element_id": 7624,
+                "gp_idx": 4,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.050125
+                ],
+                "psi_plus_MPa": 189.73187657814753,
+                "h0_MPa": 8.444107399855369,
+                "excess_MPa": 181.28776917829217
+              },
+              {
+                "element_id": 7623,
+                "gp_idx": 3,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.050125
+                ],
+                "psi_plus_MPa": 175.94003628461812,
+                "h0_MPa": 5.9982945695708425,
+                "excess_MPa": 169.94174171504727
+              }
+            ]
+          },
+          "phase_kkt_and_free_solve_at_d0_h0": {
+            "nodes_total": 15559,
+            "pdas_active_count": 14258,
+            "pdas_free_count": 1301,
+            "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
+            "kkt_free_error_kNmm": 0.0,
+            "kkt_dual_error_kNmm": 3.4085134500278716e-07,
+            "pdas_margin_below_eps_over_c_kNmm": -3.3985134500278713e-07,
+            "pdas_margin_pct_of_eps_over_c": -33985.13450027872,
+            "kkt_complementarity_kNmm": 0.0,
+            "exact_free_solve_max_abs_dd": 0.007504951086517275,
+            "exact_free_solve_max_pos_dd": 0.007504951086517275,
+            "exact_free_solve_min_dd": 3.1532988971766374e-06,
+            "max_dd_node_id": 7562,
+            "max_dd_node_xy_mm": [
+              0.04075,
+              0.04975
+            ]
+          }
+        },
+        "option_b_max_donor_eid_upper_6551": {
+          "label": "Deterministic max(host_eid) -> UPPER elem 6551",
+          "rule_description": "Matches SpatialIndex2D(nx=120,ny=120); selects UPPER donor flank by reverse-sorted element ID.",
+          "requires_nodal_mapper_rule_change": false,
+          "u_7685_mm": [
+            -0.00043123454018186003,
+            0.001122060391725165
+          ],
+          "d_7685": 0.6441213988755057,
+          "transferred_integrals": {
+            "area_mm2": 0.010000000000001162,
+            "e_elas_kNmm": 0.000169269157898144,
+            "e_frac_kNmm": 5.814138447642436e-05,
+            "e_tot_kNmm": 0.00022741054237456835,
+            "int_h_kN": 0.00032839360087164,
+            "int_psi_kN": 0.0003313171320353668,
+            "h_max_MPa": 13.972281077751388,
+            "h_min_MPa": 7.69768664333234e-09,
+            "psi_max_MPa": 259.9316524273787
+          },
+          "conservation_vs_cp02_pct": {
+            "e_elas_pct": 1.1414604439597695,
+            "e_frac_pct": -0.0006980024652514503,
+            "e_tot_pct": 0.8469728331415107,
+            "int_h_pct": -0.0033190708741308223,
+            "int_psi_u0_pct": 4.778956755441953
+          },
+          "psi_u0_minus_h0_exceedance": {
+            "total_gps": 61008,
+            "exceed_count": 6696,
+            "exceed_pct": 10.975609756097562,
+            "max_excess_MPa": 250.80304065805197,
+            "top_exceedances": [
+              {
+                "element_id": 7499,
+                "gp_idx": 3,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.049875
+                ],
+                "psi_plus_MPa": 259.9316524273787,
+                "h0_MPa": 9.128611769326731,
+                "excess_MPa": 250.80304065805197
+              },
+              {
+                "element_id": 7500,
+                "gp_idx": 4,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.049875
+                ],
+                "psi_plus_MPa": 198.5445868019288,
+                "h0_MPa": 12.188710060772973,
+                "excess_MPa": 186.35587674115584
+              },
+              {
+                "element_id": 7500,
+                "gp_idx": 1,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.049875
+                ],
+                "psi_plus_MPa": 190.38457773938154,
+                "h0_MPa": 9.929134294932505,
+                "excess_MPa": 180.45544344444903
+              },
+              {
+                "element_id": 7499,
+                "gp_idx": 2,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.049875
+                ],
+                "psi_plus_MPa": 187.1467616087263,
+                "h0_MPa": 6.993614211048261,
+                "excess_MPa": 180.15314739767805
+              }
+            ]
+          },
+          "phase_kkt_and_free_solve_at_d0_h0": {
+            "nodes_total": 15559,
+            "pdas_active_count": 14259,
+            "pdas_free_count": 1300,
+            "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
+            "kkt_free_error_kNmm": 0.0,
+            "kkt_dual_error_kNmm": 3.4085134500278716e-07,
+            "pdas_margin_below_eps_over_c_kNmm": -3.3985134500278713e-07,
+            "pdas_margin_pct_of_eps_over_c": -33985.13450027872,
+            "kkt_complementarity_kNmm": 0.0,
+            "exact_free_solve_max_abs_dd": 0.0072503674089706704,
+            "exact_free_solve_max_pos_dd": 0.0072503674089706704,
+            "exact_free_solve_min_dd": 3.1532988971766374e-06,
+            "max_dd_node_id": 7812,
+            "max_dd_node_xy_mm": [
+              0.04075,
+              0.05025
+            ]
+          }
+        },
+        "option_c_symmetric_mean_containing_donors": {
+          "label": "Symmetric mean of containing donors {6437, 6551}",
+          "rule_description": "Averages all containing donor elements (0.5*(LOWER+UPPER)) at shared symmetry-line node 7685; preserves y=0.050 symmetry but alters single-host-element nodal mapping.",
+          "requires_nodal_mapper_rule_change": true,
+          "u_7685_mm": [
+            -0.00043810105242048477,
+            0.0009660280525417639
+          ],
+          "d_7685": 0.6462920108173942,
+          "transferred_integrals": {
+            "area_mm2": 0.010000000000001162,
+            "e_elas_kNmm": 0.00016849915218346647,
+            "e_frac_kNmm": 5.814199342779649e-05,
+            "e_tot_kNmm": 0.00022664114561126296,
+            "int_h_kN": 0.00032839360087164,
+            "int_psi_kN": 0.0003252351872692925,
+            "h_max_MPa": 13.972281077751388,
+            "h_min_MPa": 7.69768664333234e-09,
+            "psi_max_MPa": 87.89915419237511
+          },
+          "conservation_vs_cp02_pct": {
+            "e_elas_pct": 0.6813677519435288,
+            "e_frac_pct": 0.00034935326443614144,
+            "e_tot_pct": 0.5057778574083067,
+            "int_h_pct": -0.0033190708741308223,
+            "int_psi_u0_pct": 2.855543306464431
+          },
+          "psi_u0_minus_h0_exceedance": {
+            "total_gps": 61008,
+            "exceed_count": 6700,
+            "exceed_pct": 10.982166273275636,
+            "max_excess_MPa": 78.77054242304837,
+            "top_exceedances": [
+              {
+                "element_id": 7499,
+                "gp_idx": 3,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.049875
+                ],
+                "psi_plus_MPa": 87.89915419237511,
+                "h0_MPa": 9.128611769326731,
+                "excess_MPa": 78.77054242304837
+              },
+              {
+                "element_id": 7623,
+                "gp_idx": 2,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.050125
+                ],
+                "psi_plus_MPa": 76.88840502289511,
+                "h0_MPa": 7.719318380529349,
+                "excess_MPa": 69.16908664236577
+              },
+              {
+                "element_id": 7500,
+                "gp_idx": 1,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.049875
+                ],
+                "psi_plus_MPa": 65.09836610960896,
+                "h0_MPa": 9.929134294932505,
+                "excess_MPa": 55.16923181467646
+              },
+              {
+                "element_id": 7624,
+                "gp_idx": 4,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.050125
+                ],
+                "psi_plus_MPa": 62.91116831437381,
+                "h0_MPa": 8.444107399855369,
+                "excess_MPa": 54.46706091451844
+              }
+            ]
+          },
+          "phase_kkt_and_free_solve_at_d0_h0": {
+            "nodes_total": 15559,
+            "pdas_active_count": 14257,
+            "pdas_free_count": 1302,
+            "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
+            "kkt_free_error_kNmm": 0.0,
+            "kkt_dual_error_kNmm": 3.4085134500278716e-07,
+            "pdas_margin_below_eps_over_c_kNmm": -3.3985134500278713e-07,
+            "pdas_margin_pct_of_eps_over_c": -33985.13450027872,
+            "kkt_complementarity_kNmm": 0.0,
+            "exact_free_solve_max_abs_dd": 0.00755209587052752,
+            "exact_free_solve_max_pos_dd": 0.00755209587052752,
+            "exact_free_solve_min_dd": 3.1532988971766374e-06,
+            "max_dd_node_id": 7562,
+            "max_dd_node_xy_mm": [
+              0.04075,
+              0.04975
+            ]
+          }
+        }
+      },
+      "selected_rule_status": "UNRESOLVED_FOR_INDEPENDENT_REVIEW"
+    },
+    "cp02_energy_split_reconciliation": {
+      "authoritative_uel_quadrature_from_committed_p167_ics": {
+        "e_elas_kNmm": 0.00016735882313260867,
+        "e_frac_kNmm": 5.814179030755405e-05,
+        "e_tot_kNmm": 0.0002255006134401627,
+        "provenance": "Exact frozen-UEL Q4 quadrature over committed 167_* ICs (verified 0.0 diff vs local converged_checkpoint_02.json)."
+      },
+      "cp02_1419499_local_runtime_summary": {
+        "git_tracking_status": "UNTRACKED_LOCAL_ONLY",
+        "elastic_energy_kNmm": 0.00016735891,
+        "fracture_energy_kNmm": 5.8141702e-05,
+        "total_energy_kNmm": 0.000225500612,
+        "abs_diff_vs_uel_quadrature_kNmm": {
+          "e_elas": 8.686739131832932e-11,
+          "e_frac": 8.830755405213461e-11,
+          "e_tot": 1.440162713476495e-12
+        }
+      },
+      "committed_cp03_1419566_clamped_d_fracture_energy_kNmm": {
+        "fracture_energy_kNmm": 5.814179e-05,
+        "abs_diff_vs_cp02_uel_quadrature_kNmm": 3.0755405139954936e-13,
+        "provenance": "Committed 1419566 summary where stale CP02 history clamped d at CP02."
+      },
+      "committed_p163_acceptance_report_split": {
+        "e_elas_kNmm": 0.000170977,
+        "e_frac_kNmm": 5.4524e-05,
+        "e_tot_kNmm": 0.000225501,
+        "component_offset_vs_uel_quadrature_kNmm": {
+          "e_elas_diff": 3.6181768673913296e-06,
+          "e_frac_diff": -3.6177903075540485e-06,
+          "e_tot_diff": 3.865598372811401e-10
+        },
+        "p169_reference_a_c4_e_frac_kNmm": 5.4524172e-05,
+        "note_numeric_coincidence": "Acceptance report fracture_energy_kNmm (5.4524e-5) equals Package 169 Reference A (C4 Job 1419543) crack_fracture_energy_Efr_kNmm (5.4524172e-5) rounded to 5 sig figs, and 0.000225501 - 5.4524e-5 = 0.000170977; no committed script writes package163_r3_c5_continuation_acceptance_report.json, so the acceptance report split origin is UNRESOLVED.",
+        "provenance_status": "UNRESOLVED"
+      },
+      "reconciled_f1640_baseline_policy": "Use frozen-UEL Q4 quadrature from committed CP02 ICs (E_el=1.673589e-4, E_frac=5.814179e-5, E_tot=2.255007e-4 kN*mm) as the UEL-consistent CP02 component baseline while preserving the unresolved acceptance-report split (1.70977e-4 / 5.4524e-5) separately."
+    }
+  },
+  "input_validation_methodology": {
+    "pre_build_and_pre_execution_checks": [
+      "Verify SHA-256 of frozen UEL f42_mixed_uel.for == CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6.",
+      "Verify clean-checkout dependency tracking via git ls-files (zero reliance on untracked GAP-TRI-08/GAP-TRI-10 paths).",
+      "Verify CP02 donor inputs (13,278 nodes, 51,984 GPs) match converged_checkpoint_02.json (0.0 diff) and have 0 PDAS free nodes.",
+      "Verify C6 mesh topology (15,252 CPE4, 15,559 physical nodes + RP 999999, 61,008 GPs, 96 seam pairs) and held N_RP BC u_y == 0.0018653125442191958 mm (0.0 forward advance).",
+      "Verify 100% node/GP coverage (0 rejected, 0 flank violations on slit pairs), 0 <= d0 <= 1, H0 >= 0, >99% nonuniform H0 elements, and initial t0 integral conservation (|Delta E_tot| <= 2%, |Delta int_H| < 0.01%).",
+      "Verify chosen Node 7685 rule (Option A, B, or C) deterministically reproduces the pinned u0/d0/E_el/E_frac/psi_max values.",
+      "Dry-run assembly/schema validation only after independent review authorizes a separate executable package-preparation task; datachecks and 1-job PBS execution require their own subsequent qualified authorization."
+    ]
+  },
+  "predeclared_acceptance_thresholds": {
+    "force_continuity_pct_p163_p171_r12": 2.0,
+    "force_continuity_pct_p146_p158": 5.0,
+    "total_energy_continuity_pct": 2.0,
+    "delta_d_max": 1e-05,
+    "delta_u_max_mm": 1e-09,
+    "delta_h_max_kN_per_mm2": 0.0001,
+    "kkt_error_max": 1e-06,
+    "healing_min_delta_d": -1e-06
+  },
+  "quantitative_comparison_table": [
+    {
+      "case_id": "CP02_1419499_DONOR",
+      "mesh": "C5 (12,996 CPE4)",
+      "uy_mm": 0.0018653125442191958,
+      "state": "Outer 235 (CONVERGED)",
+      "rf2_kN": 0.17944329015383154,
+      "e_elas_kNmm": 0.00016735882313260867,
+      "e_frac_kNmm": 5.814179030755405e-05,
+      "e_tot_kNmm": 0.0002255006134401627,
+      "int_h_kN": 0.00032840450084977704,
+      "free_nodes_d0_h0": 0,
+      "delta_d": 1.4817222449003964e-06,
+      "delta_u_mm": 9.892845747238796e-10,
+      "delta_h_kN_per_mm2": 9.68011540898317e-05,
+      "causal_status": "VERIFIED_DONOR_ACCEPTANCE_REF_A_PASS"
+    },
+    {
+      "case_id": "F1640_CP02_TO_C6_OPTION_A_T0",
+      "mesh": "C6 (15,252 CPE4)",
+      "uy_mm": 0.0018653125442191958,
+      "state": "t0 transferred (Node 7685 min_eid LOWER 6437)",
+      "rf2_kN": null,
+      "e_elas_kNmm": 0.0001692447312424721,
+      "e_frac_kNmm": 5.81428568503191e-05,
+      "e_tot_kNmm": 0.0002273875880927912,
+      "e_tot_drift_vs_cp02_pct": 0.8367935784481543,
+      "int_h_kN": 0.00032839360087164,
+      "psi_max_kN_per_mm2": 230.68015473919235,
+      "free_nodes_d0_h0": 1301,
+      "exact_free_solve_max_abs_dd": 0.007504951086517275,
+      "causal_status": "OFFLINE_T0_MEASURED_U1_PLANNED"
+    },
+    {
+      "case_id": "F1640_CP02_TO_C6_OPTION_B_T0",
+      "mesh": "C6 (15,252 CPE4)",
+      "uy_mm": 0.0018653125442191958,
+      "state": "t0 transferred (Node 7685 max_eid UPPER 6551)",
+      "rf2_kN": null,
+      "e_elas_kNmm": 0.000169269157898144,
+      "e_frac_kNmm": 5.814138447642436e-05,
+      "e_tot_kNmm": 0.00022741054237456835,
+      "e_tot_drift_vs_cp02_pct": 0.8469728331415107,
+      "int_h_kN": 0.00032839360087164,
+      "psi_max_kN_per_mm2": 259.9316524273787,
+      "free_nodes_d0_h0": 1300,
+      "exact_free_solve_max_abs_dd": 0.0072503674089706704,
+      "causal_status": "OFFLINE_T0_MEASURED_U1_PLANNED"
+    },
+    {
+      "case_id": "F1640_CP02_TO_C6_OPTION_C_T0",
+      "mesh": "C6 (15,252 CPE4)",
+      "uy_mm": 0.0018653125442191958,
+      "state": "t0 transferred (Node 7685 symmetric mean {6437,6551})",
+      "rf2_kN": null,
+      "e_elas_kNmm": 0.00016849915218346647,
+      "e_frac_kNmm": 5.814199342779649e-05,
+      "e_tot_kNmm": 0.00022664114561126296,
+      "e_tot_drift_vs_cp02_pct": 0.5057778574083067,
+      "int_h_kN": 0.00032839360087164,
+      "psi_max_kN_per_mm2": 87.89915419237511,
+      "free_nodes_d0_h0": 1302,
+      "exact_free_solve_max_abs_dd": 0.00755209587052752,
+      "causal_status": "OFFLINE_T0_MEASURED_U1_PLANNED"
+    },
+    {
+      "case_id": "F1640_COUPLED_U1_AND_STEP1_HOLD",
+      "mesh": "C6 (15,252 CPE4)",
+      "uy_mm": 0.0018653125442191958,
+      "state": "Outer 1..140 Step-1-Hold coupled solve",
+      "rf2_kN": null,
+      "e_tot_kNmm": null,
+      "delta_d": null,
+      "delta_u_mm": null,
+      "delta_h_kN_per_mm2": null,
+      "causal_status": "PLANNED"
+    },
+    {
+      "case_id": "LEGACY_CP03_1419566_RETIRED",
+      "mesh": "C5 (12,996 CPE4)",
+      "uy_mm": 0.0018703125442191958,
+      "state": "Outer 2 (FALSE_CONVERGENCE_STALE_CP02_INC)",
+      "rf2_kN": 0.17992419004440308,
+      "e_elas_kNmm": 0.0001682572329515751,
+      "e_frac_kNmm": 5.814179016344166e-05,
+      "e_tot_kNmm": 0.00022639902311501675,
+      "int_h_kN": 0.0003294196043854252,
+      "free_nodes_d0_h0": 195,
+      "exact_free_solve_max_abs_dd": 0.0005270584230375741,
+      "causal_status": "PRESERVED_RETIRED_FAILURE"
+    },
+    {
+      "case_id": "LEGACY_P174_1420429_OUTER1",
+      "mesh": "C6 (15,252 CPE4)",
+      "uy_mm": 0.0018703125442191958,
+      "state": "Outer 1 (from CP03)",
+      "rf2_kN": 0.18057826161384583,
+      "rf2_drift_vs_cp03_pct": 0.36352619916273193,
+      "e_tot_drift_vs_cp03_pct": 0.2706372019350127,
+      "psi_max_kN_per_mm2": 28.546415174370566,
+      "delta_d": 0.009427741169929504,
+      "causal_status": "PRESERVED_HISTORICAL_FAILURE_LEG"
+    },
+    {
+      "case_id": "LEGACY_P174_1420429_OUTER140",
+      "mesh": "C6 (15,252 CPE4)",
+      "uy_mm": 0.0018703125442191958,
+      "state": "Outer 140 (NONCONVERGED, from CP03)",
+      "rf2_kN": 0.0968354344367981,
+      "rf2_drift_vs_cp03_pct": -46.17986919218572,
+      "delta_d": 0.007623740766273923,
+      "delta_h_kN_per_mm2": 311.39484253715636,
+      "causal_status": "PRESERVED_HISTORICAL_FAILURE"
+    },
+    {
+      "case_id": "LEGACY_P173_1420353_SAME_MESH_OUTER140",
+      "mesh": "C5 (12,996 CPE4)",
+      "uy_mm": 0.0018703125442191958,
+      "state": "Outer 140 (NONCONVERGED, same-mesh CP03)",
+      "rf2_kN": 0.13994204998016357,
+      "rf2_drift_vs_cp03_pct": -22.22165905227774,
+      "delta_d": 0.01162810928520075,
+      "delta_h_kN_per_mm2": 108.02058577061871,
+      "causal_status": "PRESERVED_HISTORICAL_FAILURE"
+    }
+  ],
+  "planned_future_execution_cost_estimate": {
+    "current_task_pbs_submissions": 0,
+    "proposed_future_solver_pbs_jobs_if_approved": 1,
+    "proposed_resources_per_job": {
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 8,
+      "max_outer": 140,
+      "automatic_retry": false
+    },
+    "historical_runtime_anchor": "1420429.mmaster02 on C6 (15,252 CPE4, 140 outers = 280 subproblems) used 01:20:20 walltime, 00:59:59 CPU time.",
+    "authorization_status": "NOT_AUTHORIZED_FOR_HPC_SUBMISSION"
+  }
+}

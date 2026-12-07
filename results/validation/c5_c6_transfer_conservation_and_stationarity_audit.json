@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "audit_id": "METHOD-C-C5-C6-TRANSFER-CONSERVATION-STATIONARITY-20261207",
-  "generated_at_utc": "2026-12-07T06:09:13Z",
+  "generated_at_utc": "2026-12-07T06:46:14Z",
   "scope": {
     "method_c_priority": "19 November 2026 C5->C6 Package 171 blocker investigation",
     "new_pbs_submissions": 0,
@@ -64,6 +64,8 @@
     "p173_o140_mech": "AF9F9B6AB093B24CEE7CB488046E72F2E084B176B57D4C73C116641478EB2CED",
     "p174_summary": "5A935B7B441CBA11745D5CB0E24AD9E389A9EAFB920968EB3F9D6E82B9F121A1",
     "p174_endpoint": "AAC7624178855CB5E5F4032667F1E3C71417586DF2F2E6D72CA394E6E9C5309E",
+    "p174_telemetry": "F7B9E8B7F3E848E9DF742502B3322604CE39048173ED6E480D1C2608B18C6683",
+    "p169_ref_eval": "9D8FB532E1884C429BABE28E835C8870234E54FB214B8A943B1292514DED3C4B",
     "f1631_summary": "6C127D5262289F5E0F3958894ECA6011759466AFDA76F7EADB0536B7A538EDAC",
     "f1636_reconciliation": "2B246D518AC1B696C48AC59B2C51979A736201E041D4973ABD1BB938D07AAF00",
     "p166_u_csv": "D935DA0A5321B3042B16CA7B00FABAFCD5FA98D3466ECD0E6D6FE0F502C24827",
@@ -72,6 +74,7 @@
     "p166_inp": "ED80F49AD84B977AA45A6E320B1862CA38A18F5CC9D0A83A036D3EABDA4ACD70",
     "driver_166_r2": "A8EC8AD11188AC2D054AB366EB05B489D80EF9F9C8129B73EB21B6582B794513",
     "cp02_json": "8201D8200A12C8A493ABA8550DA7D66DB9301C2389A9EA1409BCB5B9E57B4FEA",
+    "cp02_runtime_summary": "C3149B088E0221B1490F967ECB5FFDF15684508925AC35F0AF7893F8C86ED8F4",
     "c5_158_inp": "14F3623087FB3AB24A696C8894CB2674542D214DF561ABA0CD59BBFCFD57AB4D",
     "p158_u_csv": "40541DA379E30CE1B90FBF709DD8FF14EC456855729D387169E6F7ADE84A6A79",
     "p158_d_csv": "6061E845AB06761BC07D8113BA42D6CF64669889E392D0DD5C9218F0E364CDFA",
@@ -167,8 +170,11 @@
         "nodes_total": 13278,
         "pdas_active_count": 13278,
         "pdas_free_count": 0,
+        "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
         "kkt_free_error_kNmm": 0.0,
         "kkt_dual_error_kNmm": 9.928839037621717e-10,
+        "pdas_margin_below_eps_over_c_kNmm": 7.11609623782817e-12,
+        "pdas_margin_pct_of_eps_over_c": 0.7116096237828171,
         "kkt_complementarity_kNmm": 0.0,
         "exact_free_solve_max_abs_dd": 0.0,
         "exact_free_solve_max_pos_dd": 0.0,
@@ -260,8 +266,11 @@
         "nodes_total": 13278,
         "pdas_active_count": 13278,
         "pdas_free_count": 0,
+        "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
         "kkt_free_error_kNmm": 0.0,
         "kkt_dual_error_kNmm": 9.97937412653438e-10,
+        "pdas_margin_below_eps_over_c_kNmm": 2.0625873465618105e-12,
+        "pdas_margin_pct_of_eps_over_c": 0.20625873465618108,
         "kkt_complementarity_kNmm": 0.0,
         "exact_free_solve_max_abs_dd": 0.0,
         "exact_free_solve_max_pos_dd": 0.0,
@@ -353,8 +362,11 @@
         "nodes_total": 13278,
         "pdas_active_count": 13083,
         "pdas_free_count": 195,
+        "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
         "kkt_free_error_kNmm": 0.0,
         "kkt_dual_error_kNmm": 9.554049372897308e-09,
+        "pdas_margin_below_eps_over_c_kNmm": -8.554049372897309e-09,
+        "pdas_margin_pct_of_eps_over_c": -855.404937289731,
         "kkt_complementarity_kNmm": 0.0,
         "exact_free_solve_max_abs_dd": 0.0005270584230375741,
         "exact_free_solve_max_pos_dd": 0.0005270584230375741,
@@ -367,12 +379,53 @@
       }
     }
   },
+  "cp02_energy_split_reconciliation": {
+    "authoritative_uel_quadrature_from_committed_p167_ics": {
+      "e_elas_kNmm": 0.00016735882313260867,
+      "e_frac_kNmm": 5.814179030755405e-05,
+      "e_tot_kNmm": 0.0002255006134401627,
+      "provenance": "Exact frozen-UEL Q4 quadrature over committed 167_* ICs (verified 0.0 diff vs local converged_checkpoint_02.json)."
+    },
+    "cp02_1419499_local_runtime_summary": {
+      "git_tracking_status": "UNTRACKED_LOCAL_ONLY",
+      "elastic_energy_kNmm": 0.00016735891,
+      "fracture_energy_kNmm": 5.8141702e-05,
+      "total_energy_kNmm": 0.000225500612,
+      "abs_diff_vs_uel_quadrature_kNmm": {
+        "e_elas": 8.686739131832932e-11,
+        "e_frac": 8.830755405213461e-11,
+        "e_tot": 1.440162713476495e-12
+      }
+    },
+    "committed_cp03_1419566_clamped_d_fracture_energy_kNmm": {
+      "fracture_energy_kNmm": 5.814179e-05,
+      "abs_diff_vs_cp02_uel_quadrature_kNmm": 3.0755405139954936e-13,
+      "provenance": "Committed 1419566 summary where stale CP02 history clamped d at CP02."
+    },
+    "committed_p163_acceptance_report_split": {
+      "e_elas_kNmm": 0.000170977,
+      "e_frac_kNmm": 5.4524e-05,
+      "e_tot_kNmm": 0.000225501,
+      "component_offset_vs_uel_quadrature_kNmm": {
+        "e_elas_diff": 3.6181768673913296e-06,
+        "e_frac_diff": -3.6177903075540485e-06,
+        "e_tot_diff": 3.865598372811401e-10
+      },
+      "p169_reference_a_c4_e_frac_kNmm": 5.4524172e-05,
+      "note_numeric_coincidence": "Acceptance report fracture_energy_kNmm (5.4524e-5) equals Package 169 Reference A (C4 Job 1419543) crack_fracture_energy_Efr_kNmm (5.4524172e-5) rounded to 5 sig figs, and 0.000225501 - 5.4524e-5 = 0.000170977; no committed script writes package163_r3_c5_continuation_acceptance_report.json, so the acceptance report split origin is UNRESOLVED.",
+      "provenance_status": "UNRESOLVED"
+    },
+    "reconciled_f1640_baseline_policy": "Use frozen-UEL Q4 quadrature from committed CP02 ICs (E_el=1.673589e-4, E_frac=5.814179e-5, E_tot=2.255007e-4 kN*mm) as the UEL-consistent CP02 component baseline while preserving the unresolved acceptance-report split (1.70977e-4 / 5.4524e-5) separately."
+  },
   "cp03_stale_cp02_h_reproduction": {
     "nodes_total": 13278,
     "pdas_active_count": 13278,
     "pdas_free_count": 0,
+    "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
     "kkt_free_error_kNmm": 2.6162651858591558e-12,
     "kkt_dual_error_kNmm": 9.979472536919128e-10,
+    "pdas_margin_below_eps_over_c_kNmm": 2.052746308087016e-12,
+    "pdas_margin_pct_of_eps_over_c": 0.20527463080870165,
     "kkt_complementarity_kNmm": 4.6676356244821855e-18,
     "exact_free_solve_max_abs_dd": 0.0,
     "exact_free_solve_max_pos_dd": 0.0,
@@ -500,8 +553,11 @@
       "nodes_total": 15559,
       "pdas_active_count": 14114,
       "pdas_free_count": 1445,
+      "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
       "kkt_free_error_kNmm": 0.0,
       "kkt_dual_error_kNmm": 3.4249244116460953e-07,
+      "pdas_margin_below_eps_over_c_kNmm": -3.414924411646095e-07,
+      "pdas_margin_pct_of_eps_over_c": -34149.244116460955,
       "kkt_complementarity_kNmm": 0.0,
       "exact_free_solve_max_abs_dd": 0.007566786609512266,
       "exact_free_solve_max_pos_dd": 0.007566786609512266,
@@ -575,12 +631,18 @@
       "outer1_rf2_kN": 0.18057826161384583,
       "outer1_max_psi_plus_MPa": 28.546415174370566,
       "outer1_gps_exceeding_h0": 3123,
-      "outer16_min_delta_h_MPa": 0.4272472,
+      "outer16_min_delta_h_MPa": 0.43205430713653215,
+      "outer16_min_delta_h_outer": 16,
+      "outer16_min_delta_h_source": "models/pandey_kumar_mode1/174_c6_r12_picard_baseline/evidence/1420429.mmaster02/live_iteration_telemetry.json",
+      "outer16_delta_u_relaxed_mm": 1.6978010535240173e-06,
+      "outer16_delta_d": 0.0024678168119862676,
+      "legacy_f1630_report_outer16_delta_h_MPa": 0.4272472,
+      "legacy_f1630_report_outer16_delta_h_provenance": "UNSUPPORTED_HISTORICAL_BRIDGE_REPORT_VALUE (cited in f1630_terminal_evaluation_bridge_report.md L41/L43 without committed telemetry backing; retained for traceability).",
       "outer140_status": "NONCONVERGED",
       "outer140_rf2_kN": 0.0968354344367981,
       "outer140_delta_d": 0.007623740766273923,
       "outer140_delta_h_MPa": 311.39484253715636,
-      "note_outer1_missing_local_odb": "Outer 1 and Outer 16 values come from committed F1631 forensic summary (6C127D52...); raw intermediate ODBs remain on HPC."
+      "note_outer1_missing_local_odb": "Outer 1 values come from committed F1631 forensic summary (6C127D52...); Outer 16 values come directly from committed 1420429 live_iteration_telemetry.json; raw intermediate ODBs remain on HPC."
     }
   },
   "offline_cp02_to_c6_comparison": {
@@ -680,8 +742,11 @@
       "nodes_total": 15559,
       "pdas_active_count": 14259,
       "pdas_free_count": 1300,
+      "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
       "kkt_free_error_kNmm": 0.0,
       "kkt_dual_error_kNmm": 3.4085134500278716e-07,
+      "pdas_margin_below_eps_over_c_kNmm": -3.3985134500278713e-07,
+      "pdas_margin_pct_of_eps_over_c": -33985.13450027872,
       "kkt_complementarity_kNmm": 0.0,
       "exact_free_solve_max_abs_dd": 0.0072503674089706704,
       "exact_free_solve_max_pos_dd": 0.0072503674089706704,
@@ -692,8 +757,390 @@
         0.05025
       ]
     },
-    "spatial_index_tiebreak_sensitivity": "Receiver node 7685 at (0.04025, 0.050) lies on y=0.050 between C5 LOWER elem 6437 and UPPER elem 6551. SpatialIndex2D(nx=120,ny=120) maps 7685 from UPPER elem 6551 (1,300 free nodes; max psi(u0)=259.93 in LOWER elem 7499), whereas default SpatialIndex2D(nx=50,ny=50) (matching P171-R12 CSV and task-266 probe) maps 7685 from LOWER elem 6437 (1,301 free nodes; E_el=+1.1269%, E_frac=+0.0018%, E_tot=+0.8368%, 6,689 exceeding GPs, max psi(u0)=230.68 in UPPER elem 7623).",
-    "uncertainty": "Purely offline initial-state and fixed-H0 KKT evaluation; Abaqus Outer 1 mechanical relaxation u1 and coupled trajectory on C6 from CP02 remain unexecuted (F1640 REGISTERED_NOT_EXECUTED)."
+    "node_7685_tiebreak_comparison": {
+      "nodes_with_distinct_containing_donor_values_count": 1,
+      "affected_nodes": [
+        {
+          "node_id": 7685,
+          "xy_mm": [
+            0.04025,
+            0.05
+          ],
+          "receiver_node_flank": "LIGAMENT",
+          "max_delta_ux_mm": 1.3733024477249477e-05,
+          "max_delta_uy_mm": 0.0003120646783668021,
+          "max_delta_d": 0.00434122388377689,
+          "containing_donors": [
+            {
+              "donor_eid": 6437,
+              "donor_flank": "LOWER",
+              "u_mm": [
+                -0.0004449675646591095,
+                0.0008099957133583628
+              ],
+              "d": 0.6484626227592826,
+              "xi": 0.0,
+              "eta": 1.0
+            },
+            {
+              "donor_eid": 6551,
+              "donor_flank": "UPPER",
+              "u_mm": [
+                -0.00043123454018186003,
+                0.001122060391725165
+              ],
+              "d": 0.6441213988755057,
+              "xi": 0.0,
+              "eta": -1.0
+            }
+          ]
+        }
+      ],
+      "c6_elements_touching_node_7685": [
+        {
+          "element_id": 7499,
+          "flank": "LOWER",
+          "connectivity": [
+            7559,
+            7560,
+            7685,
+            7684
+          ]
+        },
+        {
+          "element_id": 7500,
+          "flank": "LOWER",
+          "connectivity": [
+            7560,
+            7561,
+            7686,
+            7685
+          ]
+        },
+        {
+          "element_id": 7623,
+          "flank": "UPPER",
+          "connectivity": [
+            15559,
+            7685,
+            7810,
+            7809
+          ]
+        },
+        {
+          "element_id": 7624,
+          "flank": "UPPER",
+          "connectivity": [
+            7685,
+            7686,
+            7811,
+            7810
+          ]
+        }
+      ],
+      "why_no_self_evident_same_flank": "Node 7685 at (0.04025, 0.050) mm is the first tied ligament node on y=0.050 ahead of a0=0.040 mm; it belongs to 4 C6 elements (LOWER 7499, 7500 and UPPER 7623, 7624) and lies strictly inside the C5 slit-tip span (0.040, 0.0405) where C5 LOWER 6437 and UPPER 6551 carry different slit-opening interpolations because C5 tip nodes 6608 and 13278 are untied.",
+      "options": {
+        "option_a_min_donor_eid_lower_6437": {
+          "label": "Deterministic min(host_eid) -> LOWER elem 6437",
+          "rule_description": "Matches SpatialIndex2D(nx=50,ny=50) and historical P171-R12 CSV; selects LOWER donor flank by sorted element ID.",
+          "requires_nodal_mapper_rule_change": false,
+          "u_7685_mm": [
+            -0.0004449675646591095,
+            0.0008099957133583628
+          ],
+          "d_7685": 0.6484626227592826,
+          "transferred_integrals": {
+            "area_mm2": 0.010000000000001162,
+            "e_elas_kNmm": 0.0001692447312424721,
+            "e_frac_kNmm": 5.81428568503191e-05,
+            "e_tot_kNmm": 0.0002273875880927912,
+            "int_h_kN": 0.00032839360087164,
+            "int_psi_kN": 0.00033097427200523674,
+            "h_max_MPa": 13.972281077751388,
+            "h_min_MPa": 7.69768664333234e-09,
+            "psi_max_MPa": 230.68015473919235
+          },
+          "conservation_vs_cp02_pct": {
+            "e_elas_pct": 1.1268650642751645,
+            "e_frac_pct": 0.0018343823941538496,
+            "e_tot_pct": 0.8367935784481543,
+            "int_h_pct": -0.0033190708741308223,
+            "int_psi_u0_pct": 4.670527360168983
+          },
+          "psi_u0_minus_h0_exceedance": {
+            "total_gps": 61008,
+            "exceed_count": 6696,
+            "exceed_pct": 10.975609756097562,
+            "max_excess_MPa": 222.960836358663,
+            "top_exceedances": [
+              {
+                "element_id": 7623,
+                "gp_idx": 2,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.050125
+                ],
+                "psi_plus_MPa": 230.68015473919235,
+                "h0_MPa": 7.719318380529349,
+                "excess_MPa": 222.960836358663
+              },
+              {
+                "element_id": 7624,
+                "gp_idx": 1,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.050125
+                ],
+                "psi_plus_MPa": 211.52255991710797,
+                "h0_MPa": 10.114170821141851,
+                "excess_MPa": 201.40838909596613
+              },
+              {
+                "element_id": 7624,
+                "gp_idx": 4,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.050125
+                ],
+                "psi_plus_MPa": 189.73187657814753,
+                "h0_MPa": 8.444107399855369,
+                "excess_MPa": 181.28776917829217
+              },
+              {
+                "element_id": 7623,
+                "gp_idx": 3,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.050125
+                ],
+                "psi_plus_MPa": 175.94003628461812,
+                "h0_MPa": 5.9982945695708425,
+                "excess_MPa": 169.94174171504727
+              }
+            ]
+          },
+          "phase_kkt_and_free_solve_at_d0_h0": {
+            "nodes_total": 15559,
+            "pdas_active_count": 14258,
+            "pdas_free_count": 1301,
+            "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
+            "kkt_free_error_kNmm": 0.0,
+            "kkt_dual_error_kNmm": 3.4085134500278716e-07,
+            "pdas_margin_below_eps_over_c_kNmm": -3.3985134500278713e-07,
+            "pdas_margin_pct_of_eps_over_c": -33985.13450027872,
+            "kkt_complementarity_kNmm": 0.0,
+            "exact_free_solve_max_abs_dd": 0.007504951086517275,
+            "exact_free_solve_max_pos_dd": 0.007504951086517275,
+            "exact_free_solve_min_dd": 3.1532988971766374e-06,
+            "max_dd_node_id": 7562,
+            "max_dd_node_xy_mm": [
+              0.04075,
+              0.04975
+            ]
+          }
+        },
+        "option_b_max_donor_eid_upper_6551": {
+          "label": "Deterministic max(host_eid) -> UPPER elem 6551",
+          "rule_description": "Matches SpatialIndex2D(nx=120,ny=120); selects UPPER donor flank by reverse-sorted element ID.",
+          "requires_nodal_mapper_rule_change": false,
+          "u_7685_mm": [
+            -0.00043123454018186003,
+            0.001122060391725165
+          ],
+          "d_7685": 0.6441213988755057,
+          "transferred_integrals": {
+            "area_mm2": 0.010000000000001162,
+            "e_elas_kNmm": 0.000169269157898144,
+            "e_frac_kNmm": 5.814138447642436e-05,
+            "e_tot_kNmm": 0.00022741054237456835,
+            "int_h_kN": 0.00032839360087164,
+            "int_psi_kN": 0.0003313171320353668,
+            "h_max_MPa": 13.972281077751388,
+            "h_min_MPa": 7.69768664333234e-09,
+            "psi_max_MPa": 259.9316524273787
+          },
+          "conservation_vs_cp02_pct": {
+            "e_elas_pct": 1.1414604439597695,
+            "e_frac_pct": -0.0006980024652514503,
+            "e_tot_pct": 0.8469728331415107,
+            "int_h_pct": -0.0033190708741308223,
+            "int_psi_u0_pct": 4.778956755441953
+          },
+          "psi_u0_minus_h0_exceedance": {
+            "total_gps": 61008,
+            "exceed_count": 6696,
+            "exceed_pct": 10.975609756097562,
+            "max_excess_MPa": 250.80304065805197,
+            "top_exceedances": [
+              {
+                "element_id": 7499,
+                "gp_idx": 3,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.049875
+                ],
+                "psi_plus_MPa": 259.9316524273787,
+                "h0_MPa": 9.128611769326731,
+                "excess_MPa": 250.80304065805197
+              },
+              {
+                "element_id": 7500,
+                "gp_idx": 4,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.049875
+                ],
+                "psi_plus_MPa": 198.5445868019288,
+                "h0_MPa": 12.188710060772973,
+                "excess_MPa": 186.35587674115584
+              },
+              {
+                "element_id": 7500,
+                "gp_idx": 1,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.049875
+                ],
+                "psi_plus_MPa": 190.38457773938154,
+                "h0_MPa": 9.929134294932505,
+                "excess_MPa": 180.45544344444903
+              },
+              {
+                "element_id": 7499,
+                "gp_idx": 2,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.049875
+                ],
+                "psi_plus_MPa": 187.1467616087263,
+                "h0_MPa": 6.993614211048261,
+                "excess_MPa": 180.15314739767805
+              }
+            ]
+          },
+          "phase_kkt_and_free_solve_at_d0_h0": {
+            "nodes_total": 15559,
+            "pdas_active_count": 14259,
+            "pdas_free_count": 1300,
+            "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
+            "kkt_free_error_kNmm": 0.0,
+            "kkt_dual_error_kNmm": 3.4085134500278716e-07,
+            "pdas_margin_below_eps_over_c_kNmm": -3.3985134500278713e-07,
+            "pdas_margin_pct_of_eps_over_c": -33985.13450027872,
+            "kkt_complementarity_kNmm": 0.0,
+            "exact_free_solve_max_abs_dd": 0.0072503674089706704,
+            "exact_free_solve_max_pos_dd": 0.0072503674089706704,
+            "exact_free_solve_min_dd": 3.1532988971766374e-06,
+            "max_dd_node_id": 7812,
+            "max_dd_node_xy_mm": [
+              0.04075,
+              0.05025
+            ]
+          }
+        },
+        "option_c_symmetric_mean_containing_donors": {
+          "label": "Symmetric mean of containing donors {6437, 6551}",
+          "rule_description": "Averages all containing donor elements (0.5*(LOWER+UPPER)) at shared symmetry-line node 7685; preserves y=0.050 symmetry but alters single-host-element nodal mapping.",
+          "requires_nodal_mapper_rule_change": true,
+          "u_7685_mm": [
+            -0.00043810105242048477,
+            0.0009660280525417639
+          ],
+          "d_7685": 0.6462920108173942,
+          "transferred_integrals": {
+            "area_mm2": 0.010000000000001162,
+            "e_elas_kNmm": 0.00016849915218346647,
+            "e_frac_kNmm": 5.814199342779649e-05,
+            "e_tot_kNmm": 0.00022664114561126296,
+            "int_h_kN": 0.00032839360087164,
+            "int_psi_kN": 0.0003252351872692925,
+            "h_max_MPa": 13.972281077751388,
+            "h_min_MPa": 7.69768664333234e-09,
+            "psi_max_MPa": 87.89915419237511
+          },
+          "conservation_vs_cp02_pct": {
+            "e_elas_pct": 0.6813677519435288,
+            "e_frac_pct": 0.00034935326443614144,
+            "e_tot_pct": 0.5057778574083067,
+            "int_h_pct": -0.0033190708741308223,
+            "int_psi_u0_pct": 2.855543306464431
+          },
+          "psi_u0_minus_h0_exceedance": {
+            "total_gps": 61008,
+            "exceed_count": 6700,
+            "exceed_pct": 10.982166273275636,
+            "max_excess_MPa": 78.77054242304837,
+            "top_exceedances": [
+              {
+                "element_id": 7499,
+                "gp_idx": 3,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.049875
+                ],
+                "psi_plus_MPa": 87.89915419237511,
+                "h0_MPa": 9.128611769326731,
+                "excess_MPa": 78.77054242304837
+              },
+              {
+                "element_id": 7623,
+                "gp_idx": 2,
+                "centroid_xy_mm": [
+                  0.040125,
+                  0.050125
+                ],
+                "psi_plus_MPa": 76.88840502289511,
+                "h0_MPa": 7.719318380529349,
+                "excess_MPa": 69.16908664236577
+              },
+              {
+                "element_id": 7500,
+                "gp_idx": 1,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.049875
+                ],
+                "psi_plus_MPa": 65.09836610960896,
+                "h0_MPa": 9.929134294932505,
+                "excess_MPa": 55.16923181467646
+              },
+              {
+                "element_id": 7624,
+                "gp_idx": 4,
+                "centroid_xy_mm": [
+                  0.040375,
+                  0.050125
+                ],
+                "psi_plus_MPa": 62.91116831437381,
+                "h0_MPa": 8.444107399855369,
+                "excess_MPa": 54.46706091451844
+              }
+            ]
+          },
+          "phase_kkt_and_free_solve_at_d0_h0": {
+            "nodes_total": 15559,
+            "pdas_active_count": 14257,
+            "pdas_free_count": 1302,
+            "pdas_activation_threshold_kNmm": 9.999999999999999e-10,
+            "kkt_free_error_kNmm": 0.0,
+            "kkt_dual_error_kNmm": 3.4085134500278716e-07,
+            "pdas_margin_below_eps_over_c_kNmm": -3.3985134500278713e-07,
+            "pdas_margin_pct_of_eps_over_c": -33985.13450027872,
+            "kkt_complementarity_kNmm": 0.0,
+            "exact_free_solve_max_abs_dd": 0.00755209587052752,
+            "exact_free_solve_max_pos_dd": 0.00755209587052752,
+            "exact_free_solve_min_dd": 3.1532988971766374e-06,
+            "max_dd_node_id": 7562,
+            "max_dd_node_xy_mm": [
+              0.04075,
+              0.04975
+            ]
+          }
+        }
+      },
+      "selected_rule_status": "UNRESOLVED_FOR_INDEPENDENT_REVIEW"
+    },
+    "uncertainty": "Purely offline initial-state and fixed-H0 KKT evaluation; Abaqus Outer 1 mechanical relaxation u1 and coupled trajectory on C6 from CP02 remain unexecuted (F1640 PLANNED / NON-EXECUTABLE)."
   },
   "psi_u0_exceedance_classification": {
     "status": "INDICATIVE_ONLY_NOT_A_CAUSE",
@@ -725,7 +1172,9 @@
       },
       "p174_1420429_outer1_vs_cp03": {
         "rf2_drift_pct": 0.36352619916273193,
+        "rf2_within_2pct": true,
         "e_tot_drift_pct": 0.2706372019350127,
+        "e_tot_within_2pct": true,
         "delta_d": 0.009427741169929504,
         "delta_d_within_1e_5": false
       },
@@ -739,7 +1188,10 @@
       },
       "p173_1420353_same_mesh_outer140_vs_cp03": {
         "rf2_drift_pct": -22.22165905227774,
+        "rf2_within_2pct": false,
+        "rf2_within_5pct": false,
         "delta_d": 0.01162810928520075,
+        "delta_d_within_1e_5": false,
         "status": "NONCONVERGED"
       },
       "offline_cp02_to_c6_initial_t0_vs_cp02": {
