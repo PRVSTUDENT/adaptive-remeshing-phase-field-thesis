@@ -1,29 +1,45 @@
 {
-  "schema": 1,
+  "schema": 2,
   "proposal_id": "GAP-F1640-10-REPAIR-PROPOSAL-20261207",
-  "task_id": "METHOD-C-GAP-F1640-10-REPAIR-PROPOSAL-20261207",
+  "task_id": "METHOD-C-GAP-F1640-10-R1-IMPLEMENTATION-20261207",
   "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
   "master_goal_status": "OPEN",
-  "status": "PROPOSAL_ONLY_NOT_APPLIED",
-  "applied": false,
-  "controller_files_modified": 0,
-  "dispatcher_files_modified": 0,
-  "opdef_files_modified": 0,
+  "status": "IMPLEMENTED_ON_BRANCH_OFFLINE_VALIDATED_PENDING_REVIEW",
+  "applied": true,
+  "applied_branch": "agy/gap-f1640-10-r1-implementation",
+  "controller_files_modified": 3,
+  "opdef_files_registered": 1,
+  "f1640_opdef_modified": false,
   "package_294_modified": false,
   "package_295_modified": false,
   "frozen_uel_modified": false,
+  "shared_engines_modified": false,
   "datachecks_executed": 0,
   "solver_runs_executed": 0,
   "pbs_submissions": 0,
   "receipts_fabricated": 0,
-  "gap_f1640_10_status": "OPEN_PROPOSAL_SUBMITTED_FOR_REVIEW",
-  "predecessor_review": {
-    "handoff_id": "HND-METHODC-F1642-PKG-20261207-001",
-    "decision": "APPROVE",
-    "validated_response_sha256": "472DB9B6F7569A301676DFA0BB70A35E8599E0586D4670EE075390AFE04555C3",
-    "commit_sha": "305428180b222903c517edd15fb80d228c9360a3"
-  },
-  "pinned_referenced_sources": {
+  "tampermonkey_v1_6_0_installed_by_user": false,
+  "gap_f1640_10_status": "OPEN_R1_IMPLEMENTED_PENDING_REVIEW_AND_USER_V1_6_0_INSTALL",
+  "predecessor_reviews": [
+    {
+      "handoff_id": "HND-METHODC-F1642-PKG-20261207-001",
+      "decision": "APPROVE",
+      "validated_response_sha256": "472DB9B6F7569A301676DFA0BB70A35E8599E0586D4670EE075390AFE04555C3",
+      "commit_sha": "305428180b222903c517edd15fb80d228c9360a3"
+    },
+    {
+      "handoff_id": "HND-METHODC-GAP10-PROP-20261207-001",
+      "decision": "APPROVE",
+      "validated_response_sha256": "69F3B9E4DB872F0FFE824592AD922A4D291188617F091D2036DD5056BB5C9994",
+      "commit_sha": "ecd110a7812a1a7bfb141cd2552979448437b2d0"
+    },
+    {
+      "handoff_id": "HND-METHODC-GAP10-R1-20261207-001",
+      "decision": "APPROVE",
+      "note": "User explicitly chose Option R1 on 7 Dec 2026 15:17 CET"
+    }
+  ],
+  "pre_implementation_baseline_sources": {
     "scripts/controller/review_dispatcher.py": "5E1C72D9D7B85AC7521F022768E8F6A973E4D821071132FA5EDBDC0E04961734",
     "scripts/controller/attest_review.py": "44696DC728B801095B90DAE298599847D957736013A08DFA44876B5D855510B7",
     "scripts/controller/Invoke-IndependentReviewBridge.ps1": "91A47DFEFC4E3FEA334B1C0AE3D59FE872EDC7767326B743739A43A6DC01A050",
@@ -40,75 +56,54 @@
     "project_coordination/bridge_thesis_review/HND-METHODC-F1640-GAPS-20261207-001.validated-response.json": "979BD99D421AF27197C15135A432E3BF3BD56891AFBD72FC8DB608A9757F6510",
     "project_coordination/bridge_thesis_review/HND-METHODC-F1642-PKG-20261207-001.validated-response.json": "472DB9B6F7569A301676DFA0BB70A35E8599E0586D4670EE075390AFE04555C3"
   },
+  "post_implementation_modified_and_new_sources": {
+    "scripts/controller/review_dispatcher.py": "05E54E4B77959FDD4900A267E22785474EC4FD2A0446034CEE712AFC60453F66",
+    "scripts/controller/attest_review.py": "99F9114C86B99CCA6A04B648EC51B087F925692939BADAD072BDA7820C7B89DF",
+    "scripts/controller/Invoke-IndependentReviewBridge.ps1": "12E5839692C6879654F5997914C45206F3710FFD016D9F101E111D8CA61D0CD2",
+    "project_coordination/operation_definitions/method_c_c5_c6_f1642_hpc_datacheck_and_single_job.json": "89DDAE05FBD0AB852C7A4D645436A19C9818A7A0AA47FD6CF04F30C4F518DD32"
+  },
+  "pinned_unmodified_non_controller_sources": {
+    "scripts/controller/Initialize-ReviewBridgeKeys.ps1": "DAE97F71E8E7649E9FCE09E22D13232589DDB844827D6E0FAB8199CCABA9F538",
+    "configs/controller/review_bridge_public.pem": "0A3A774FC4F56528A907424D483D11FF45496FA8E61C82BF1491D901B6FCDE88",
+    ".agents/scripts/Invoke-ChatGPTBridge.ps1": "411B24BDB0F945E28011F012CFF0CC88FECF6252C2D5D8E00A32ED120AC07271",
+    ".agents/scripts/Bridge-ResearchContract.ps1": "F548916E9F8176BC015B81DFCC0BBD673880ECA188CFC0551FCBE91A9E890854",
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "3775975C47C4D69F3DF09D7298A31A58D4460031B9D984D0FC6A4E23F3905926",
+    "tests/unit/test_review_dispatcher.py": "4CA78E92D4E2EF19303CC3A1C5D610E953AF07E3403002138AB0C3F9FA12123B",
+    "project_coordination/operation_definitions/method_c_c5_c6_f1640_hpc_datacheck_and_single_job.json": "9E888CB436167274BA08965FDFEBFD45E2108A5CE476D7C9F5DDD7AE6E49A361",
+    "models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1/M1_C6_CP02_HELD_LOAD_R1_AUTHORIZATION.json": "B30FD4F7C85520390398244C3531D146B6E0480DA04AAC017D6D0A8C67AC935E",
+    "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/F1642_C6_CP02_HELD_LOAD_OPT_C_AUTHORIZATION.json": "9952369CEC8F8DCCF127FE310E2F7CF612A71D5CE23E8EF734C79C18E8360408",
+    "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "project_coordination/bridge_thesis_review/HND-METHODC-F1640-GAPS-20261207-001.validated-response.json": "979BD99D421AF27197C15135A432E3BF3BD56891AFBD72FC8DB608A9757F6510",
+    "project_coordination/bridge_thesis_review/HND-METHODC-F1642-PKG-20261207-001.validated-response.json": "472DB9B6F7569A301676DFA0BB70A35E8599E0586D4670EE075390AFE04555C3"
+  },
+  "reconciled_proposal_gaps": {
+    "GAP_GAP10_PROP_01": "CLOSED: Corrected 294 authorization size in proposal MD Section 0 from 3513 B to 3688 B and added the 15th row (295 f42_mixed_uel.for, 29722 B, CE8D5EDC...) so MD table matches all 15 baseline JSON sources.",
+    "GAP_GAP10_PROP_02": "CLOSED: Reconciled compact canonical byte count across MD, JSON, shipped review_dispatcher.py (evidence={}), and tests to exact 21,560 B (970.5x reduction for F1640) and 20,817 B for F1642; removed unused github_blob_url mention from MD.",
+    "GAP_GAP10_PROP_03": "CLOSED: Documented explicitly that historical F1640 opdef (9E888CB4...) is preserved bitwise untouched (pinned_commit_sha=None), while newly registered F1642 opdef carries commit_sha=305428180b222903c517edd15fb80d228c9360a3 so pinned_commit_sha is populated and verified on F1642."
+  },
   "empirical_measurements": {
-    "last_review_dispatch_commit_sha": "af0588517682a30840d99bd9dd8bb2a0b57ce0b3",
-    "last_review_dispatch_commit_date": "2026-11-07 14:17:14 +0100",
-    "provenance_commit_sha": "6ebc669c6ec61220816189f94f2aff265655e6c8",
-    "provenance_commit_date": "2026-11-24 16:20:21 +0100",
-    "f1640_current_fingerprint": "CE5B23DEBE2BCDBE20D10CC259037986EF42987FC1543CFF0D27F4D8395BAA91",
+    "f1640_legacy_inline_fingerprint": "CE5B23DEBE2BCDBE20D10CC259037986EF42987FC1543CFF0D27F4D8395BAA91",
+    "f1640_legacy_inline_canonical_bytes": 20924996,
     "f1640_source_count": 27,
-    "f1640_inline_canonical_bytes": 20924996,
-    "f1640_compact_canonical_bytes": 21546,
-    "f1640_size_reduction_factor": 971.2,
+    "f1640_compact_canonical_bytes": 21560,
+    "f1640_size_reduction_factor": 970.5,
+    "f1640_shipped_compact_fingerprint": "410B633A517B6BCED1B65C6031D8AD5EF44BF5BCB07C063BA3D9CE005E7760F6",
+    "f1640_pinned_commit_sha": null,
+    "f1642_source_count": 24,
     "f1642_package_total_bytes": 23955064,
     "f1642_largest_file_name": "F1642_ITER1_PHASE.inp",
     "f1642_largest_file_bytes": 4016655,
-    "tampermonkey_v1_5_0_outer_keys": [
-      "bridge_handoff_id",
-      "status",
-      "copied_at",
-      "response_chars",
-      "response"
-    ],
-    "observed_muse_latencies_seconds_2026_12_07": {
-      "HND-METHODC-F1640-EXEC-20261207-001": 248,
-      "HND-METHODC-F1640-DEF-20261207-001": 355,
-      "HND-METHODC-F1642-PKG-20261207-001": 623
-    },
-    "workstation_ed25519_private_key_exists": true,
-    "workstation_ed25519_private_key_path": "%USERPROFILE%/.config/adaptive-remeshing/review_bridge_ed25519.key"
+    "f1642_compact_canonical_bytes": 20817,
+    "f1642_shipped_compact_fingerprint": "6FFA5EAD0A8BF4FD053474398A8456F931E91DBDBAFE05386A1E5232730EDDFF",
+    "f1642_pinned_commit_sha": "305428180b222903c517edd15fb80d228c9360a3"
   },
-  "proposed_repair_components": {
-    "R1_compact_packet": {
-      "target_file": "scripts/controller/review_dispatcher.py",
-      "target_lines": "108-120",
-      "inline_threshold_total_bytes": 65536,
-      "compact_mode_name": "HASH_MANIFEST_POINTER_V2",
-      "preserves_local_sha256_verification": true,
-      "backward_compatible_with_existing_unit_tests": true
-    },
-    "R2_timeout_alignment": {
-      "target_files": [
-        "scripts/controller/Invoke-IndependentReviewBridge.ps1 (L2, L74)",
-        "scripts/controller/review_dispatcher.py (L402, L409)"
-      ],
-      "default_timeout_minutes": 25,
-      "allowed_range_minutes": [5, 45],
-      "python_subprocess_timeout_formula": "timeout_minutes * 60 + 120 (1620s default)"
-    },
-    "R3_dom_provenance_capture_and_attestation": {
-      "browser_userscript_upgrade": "Tampermonkey v1.5.0 -> v1.6.0 (external browser extension)",
-      "new_outer_keys": [
-        "capture_schema_version",
-        "conversation_url",
-        "assistant_message_id"
-      ],
-      "attest_worker": "scripts/controller/attest_review.py (L125-156)",
-      "fail_closed_on_missing_dom_provenance": true,
-      "fail_closed_on_model_provenance_conflict": true,
-      "zero_placeholder_fabrication": true
-    },
-    "R4_ed25519_key_wiring_and_rotation": {
-      "public_key_repo_path": "configs/controller/review_bridge_public.pem",
-      "public_key_sha256": "0A3A774FC4F56528A907424D483D11FF45496FA8E61C82BF1491D901B6FCDE88",
-      "private_key_default_path": "%USERPROFILE%/.config/adaptive-remeshing/review_bridge_ed25519.key",
-      "tier1_hardening": "NTFS user-only read ACL + signing_key_id metadata",
-      "tier2_isolation": "Dedicated non-agent local signer account / human-invoked wrapper so agent turns cannot read private key directly",
-      "rotation_protocol": "Archive retiring PEM to configs/controller/retired_keys/<kid>.pem, regenerate via Initialize-ReviewBridgeKeys.ps1 -Force, commit updated review_bridge_public.pem"
-    }
-  },
-  "governance_unblocking_options_for_user": {
-    "Option_R1_recommended": "Approve and apply R1-R4 + install Tampermonkey v1.6.0, then run one fresh attested independent review of F1642 so review_dispatcher --check-review passes natively with real DOM provenance and Ed25519 signature.",
-    "Option_R2_explicit_user_waiver": "User explicitly authorizes executing F1642 via scripts/hpc/Invoke-Mode1Execution.ps1 directly on committed validated Muse review 472DB9B6... while keeping review_dispatcher --check-review strictly fail-closed until v1.6.0 rollout."
+  "tier_key_hardening": {
+    "tier_1_applied": true,
+    "tier_1_icacls_command": "icacls %USERPROFILE%\\.config\\adaptive-remeshing\\review_bridge_ed25519.key /inheritance:r /grant:r \"%USERNAME%:R\"",
+    "tier_1_observed_acl": "PRUTHVI\\pruth:(R)",
+    "signing_key_id_recorded_in_receipts": true,
+    "signing_key_id_formula": "sha256(SubjectPublicKeyInfo_PEM).upper()[:16]",
+    "tier_2_status": "DEFERRED_NON_BLOCKING",
+    "tier_2_reason": "Dedicated local signer OS account / Windows service requires workstation administrator setup by the user; deferred per HND-METHODC-GAP10-R1-20261207-001 without blocking this implementation."
   }
 }

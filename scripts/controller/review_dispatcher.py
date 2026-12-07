@@ -18,6 +18,8 @@ import uuid
 
 REVIEWER = 'ChatGPT-independent-review'
 FROZEN = 'CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6'
+INLINE_EVIDENCE_MAX_TOTAL_BYTES = 65_536
+DEFAULT_BRIDGE_TIMEOUT_MINUTES = 25
 
 
 def canonical(value):
@@ -103,17 +105,30 @@ def packet(root, operation):
     for name, digest in sources.items():
         if sha(inside(root, name)) != digest.upper():
             raise ValueError('STALE_EVIDENCE: ' + name)
-    # Complete, exact text evidence, not a summary-only request. Binary outputs
-    # are intentionally excluded; a candidate must supply extracted evidence.
-    texts = {}
-    for name in sources:
-        path = inside(root, name)
-        if path.stat().st_size > 5_000_000:
-            raise ValueError('EVIDENCE_TOO_LARGE: provide bounded extracted evidence')
-        texts[name] = path.read_text(encoding='utf-8-sig')
+    # Verify all sources exist and match pinned SHA-256 digests locally.
+    # Inline small fixtures (<64 KB total) for backward compatibility; emit compact
+    # hash-manifest pointers (HASH_MANIFEST_POINTER_V2) for large mesh/package packets.
+    total_bytes = sum(inside(root, name).stat().st_size for name in sources)
+    evidence_refs = [
+        {
+            'path': name,
+            'sha256': sources[name].upper(),
+            'size_bytes': inside(root, name).stat().st_size,
+        }
+        for name in sorted(sources)
+    ]
+    if total_bytes <= INLINE_EVIDENCE_MAX_TOTAL_BYTES:
+        texts = {name: inside(root, name).read_text(encoding='utf-8-sig') for name in sorted(sources)}
+        evidence_mode = 'INLINE_TEXT_V1'
+    else:
+        texts = {}
+        evidence_mode = 'HASH_MANIFEST_POINTER_V2'
     body = dict(schema=1, operation_id=operation, definition=definition,
                 manifest=manifest, hashes={k: v.upper() for k, v in sources.items()},
+                evidence_mode=evidence_mode, evidence_references=evidence_refs,
                 evidence=texts, required_decisions=['APPROVE', 'REJECT', 'INSUFFICIENT_EVIDENCE'])
+    if definition.get('commit_sha'):
+        body['pinned_commit_sha'] = definition['commit_sha']
     body['source_differences'] = definition.get('source_differences',
         'No explicit parent diff supplied: require INSUFFICIENT_EVIDENCE if exact sources alone cannot establish the change')
     body['fingerprint'] = hashlib.sha256(canonical(body)).hexdigest().upper()
@@ -389,6 +404,10 @@ class LiveHooks:
         return dict(status='NOT_SUBMITTED')
 
     def review(self, request, request_path, resume):
+        timeout_min = int(os.environ.get('PRV_REVIEW_BRIDGE_TIMEOUT_MINUTES', DEFAULT_BRIDGE_TIMEOUT_MINUTES))
+        if not (5 <= timeout_min <= 45):
+            raise ValueError(f'INVALID_BRIDGE_TIMEOUT_MINUTES: {timeout_min}')
+        ps_timeout_s = timeout_min * 60 + 120
         response = request_path.with_suffix('.response.json')
         if response.is_file():
             return read(response)
@@ -399,14 +418,16 @@ class LiveHooks:
                 matches = list(archive_dir.glob(f"*{request['correlation_id']}*.json"))
                 if matches:
                     self.ps(['-File', 'scripts/controller/Invoke-IndependentReviewBridge.ps1',
-                             '-RequestPath', str(request_path), '-ResponsePath', str(response)], timeout=360)
+                             '-RequestPath', str(request_path), '-ResponsePath', str(response),
+                             '-TimeoutMinutes', str(timeout_min)], timeout=ps_timeout_s)
                     if response.is_file():
                         return read(response)
             raise ValueError('Uncertain prior bridge dispatch: recover signed archived response for same correlation; no automatic resend')
         if not self.key or not Path(self.key).is_file():
             raise ValueError('Authenticated bridge public key unavailable; unsigned legacy bridge is insufficient')
         self.ps(['-File', 'scripts/controller/Invoke-IndependentReviewBridge.ps1',
-                 '-RequestPath', str(request_path), '-ResponsePath', str(response)], timeout=360)
+                 '-RequestPath', str(request_path), '-ResponsePath', str(response),
+                 '-TimeoutMinutes', str(timeout_min), '-LaunchPad'], timeout=ps_timeout_s)
         return read(response)
 
     def verify(self, receipt, request):

@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Offline verification suite for the non-executable GAP-F1640-10 repair proposal.
+Reconciled offline verification suite for the GAP-F1640-10 Option R1
+implementation record and reconciled proposal invariants (GAP-GAP10-PROP-01..03).
 
 Verifies:
-1. All 15 referenced controller/dispatcher/bridge/package/opdef sources remain
-   bitwise unmodified (zero controller, dispatcher, opdef, UEL, or package edits).
-2. Empirical inline vs compact packet byte counts and F1640 fingerprint match
-   live recomputation from committed files.
-3. Proposal Markdown and JSON document all four repair components (R1-R4),
-   exact proposed diffs (NOT applied), dry-run validation plan, and rollback.
+1. All 12 non-controller referenced sources (packages 294/295, frozen UEL CE8D5EDC,
+   F1640 opdef, Invoke-ChatGPTBridge.ps1, Invoke-Mode1Execution.ps1, public PEM, etc.)
+   remain bitwise untouched.
+2. The 3 implemented controller scripts + registered F1642 opdef match their pinned
+   post-implementation SHAs.
+3. Shipped review_dispatcher.packet() reproduces the exact reconciled compact byte
+   counts (F1640: 21,560 B; F1642: 20,817 B), fingerprints, and GAP-GAP10-PROP-01..03
+   closures across MD, JSON, and code.
 """
 
 from __future__ import annotations
@@ -33,83 +36,77 @@ def _sha256_upper(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest().upper()
 
 
-def test_01_proposal_non_executable_and_all_15_referenced_sources_unmodified():
+def test_01_r1_implementation_boundaries_and_pinned_hashes():
     assert PROPOSAL_JSON.is_file() and PROPOSAL_MD.is_file()
     prop = json.loads(PROPOSAL_JSON.read_text(encoding="utf-8"))
 
-    assert prop["status"] == "PROPOSAL_ONLY_NOT_APPLIED"
-    assert prop["applied"] is False
-    assert prop["controller_files_modified"] == 0
-    assert prop["dispatcher_files_modified"] == 0
-    assert prop["opdef_files_modified"] == 0
+    assert prop["status"] == "IMPLEMENTED_ON_BRANCH_OFFLINE_VALIDATED_PENDING_REVIEW"
+    assert prop["applied"] is True
+    assert prop["controller_files_modified"] == 3
+    assert prop["opdef_files_registered"] == 1
+    assert prop["f1640_opdef_modified"] is False
     assert prop["package_294_modified"] is False
     assert prop["package_295_modified"] is False
     assert prop["frozen_uel_modified"] is False
+    assert prop["shared_engines_modified"] is False
     assert prop["datachecks_executed"] == 0
     assert prop["solver_runs_executed"] == 0
     assert prop["pbs_submissions"] == 0
     assert prop["receipts_fabricated"] == 0
+    assert prop["tampermonkey_v1_6_0_installed_by_user"] is False
     assert prop["master_goal_status"] == "OPEN"
 
-    sources = prop["pinned_referenced_sources"]
-    assert len(sources) == 15
-    for rel, expected_sha in sources.items():
+    assert len(prop["pre_implementation_baseline_sources"]) == 15
+    for rel, expected_sha in prop["pinned_unmodified_non_controller_sources"].items():
         fpath = REPO_ROOT / rel
-        assert fpath.is_file(), f"Missing referenced source: {rel}"
-        assert _sha256_upper(fpath) == expected_sha, f"Source modified or hash mismatch: {rel}"
+        assert fpath.is_file(), f"Missing unmodified source: {rel}"
+        assert _sha256_upper(fpath) == expected_sha, f"Unmodified source changed: {rel}"
+
+    for rel, expected_sha in prop["post_implementation_modified_and_new_sources"].items():
+        fpath = REPO_ROOT / rel
+        assert fpath.is_file(), f"Missing implemented source: {rel}"
+        assert _sha256_upper(fpath) == expected_sha, f"Implemented source hash mismatch: {rel}"
 
 
-def test_02_empirical_packet_size_and_fingerprint_reproduced_live():
+def test_02_shipped_compact_packets_reconcile_gap_prop_02_and_03():
     prop = json.loads(PROPOSAL_JSON.read_text(encoding="utf-8"))
     meas = prop["empirical_measurements"]
 
-    pkt = packet(REPO_ROOT, "method_c_c5_c6_f1640_hpc_datacheck_and_single_job")
-    assert pkt["fingerprint"] == meas["f1640_current_fingerprint"]
-    assert len(pkt["hashes"]) == meas["f1640_source_count"] == 27
+    pkt_f1640 = packet(REPO_ROOT, "method_c_c5_c6_f1640_hpc_datacheck_and_single_job")
+    assert pkt_f1640["evidence_mode"] == "HASH_MANIFEST_POINTER_V2"
+    assert pkt_f1640["evidence"] == {}
+    assert len(pkt_f1640["hashes"]) == meas["f1640_source_count"] == 27
+    assert len(canonical(pkt_f1640)) == meas["f1640_compact_canonical_bytes"] == 21560
+    assert pkt_f1640["fingerprint"] == meas["f1640_shipped_compact_fingerprint"]
+    assert "pinned_commit_sha" not in pkt_f1640
 
-    inline_bytes = len(canonical(pkt))
-    assert inline_bytes == meas["f1640_inline_canonical_bytes"] == 20924996
-
-    compact = {k: v for k, v in pkt.items() if k != "evidence"}
-    compact["evidence_mode"] = "HASH_MANIFEST_POINTER_V2"
-    compact["evidence_references"] = [
-        {"path": p, "sha256": h, "size_bytes": (REPO_ROOT / p).stat().st_size}
-        for p, h in sorted(pkt["hashes"].items())
-    ]
-    compact_bytes = len(canonical(compact))
-    assert compact_bytes == meas["f1640_compact_canonical_bytes"] == 21546
-    assert compact_bytes < 65_536
-
-    p295 = REPO_ROOT / "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1"
-    p295_total = sum(f.stat().st_size for f in p295.iterdir() if f.is_file())
-    assert p295_total == meas["f1642_package_total_bytes"] == 23955064
+    pkt_f1642 = packet(REPO_ROOT, "method_c_c5_c6_f1642_hpc_datacheck_and_single_job")
+    assert pkt_f1642["evidence_mode"] == "HASH_MANIFEST_POINTER_V2"
+    assert pkt_f1642["evidence"] == {}
+    assert len(pkt_f1642["hashes"]) == meas["f1642_source_count"] == 24
+    assert len(canonical(pkt_f1642)) == meas["f1642_compact_canonical_bytes"] == 20817
+    assert pkt_f1642["fingerprint"] == meas["f1642_shipped_compact_fingerprint"]
+    assert pkt_f1642["pinned_commit_sha"] == meas["f1642_pinned_commit_sha"] == "305428180b222903c517edd15fb80d228c9360a3"
 
 
-def test_03_proposal_markdown_covers_all_required_sections_and_diffs():
+def test_03_proposal_markdown_reconciles_gap_prop_01_02_03():
     md = PROPOSAL_MD.read_text(encoding="utf-8")
     for required in (
-        "NON-EXECUTABLE PROPOSAL ONLY",
+        "3688",
+        "29722",
+        "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "21,560",
+        "970.5x",
+        "20,817",
+        "GAP-GAP10-PROP-02",
+        "GAP-GAP10-PROP-03",
         "HASH_MANIFEST_POINTER_V2",
-        "20,924,996",
-        "21,546",
-        "971.2x",
         "timeout=360",
         "TimeoutMinutes = 25",
-        "Tampermonkey",
-        "1.6.0",
-        "conversation_url",
-        "assistant_message_id",
         "MISSING_BRIDGE_DOM_PROVENANCE",
         "MODEL_PROVENANCE_CONFLICT",
-        "review_bridge_public.pem",
-        "Initialize-ReviewBridgeKeys.ps1",
-        "PROPOSAL ONLY — NOT APPLIED",
-        "--- a/scripts/controller/review_dispatcher.py",
-        "--- a/scripts/controller/Invoke-IndependentReviewBridge.ps1",
-        "--- a/scripts/controller/attest_review.py",
-        "Dry-Run Validation Plan",
         "Rollback Statement",
-        "Option R1",
-        "Option R2",
     ):
-        assert required in md, f"Missing required proposal section/token: {required}"
+        assert required in md, f"Missing reconciled proposal token: {required}"
+    assert "3513" not in md
+    assert "github_blob_url" not in md

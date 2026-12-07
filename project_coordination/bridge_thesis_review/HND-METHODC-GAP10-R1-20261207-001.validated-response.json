@@ -1,0 +1,97 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-GAP10-R1-20261207-001",
+  "task_id": "METHOD-C-GAP-F1640-10-R1-IMPLEMENTATION-20261207",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "next_operation": {
+    "research_contract": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_c5_c6_f1640_offline_diagnostic_and_followup_definition",
+      "numerical_uncertainty": "User-directed Option R1 implementation (APPROVE of the R1 path, 7 Dec 2026 15:17 CET): apply the exact proposed R1-R4 diffs from approved proposal commit ecd110a7, reconcile NOTE gaps GAP-GAP10-PROP-01..03, run the dry-run validation plan offline, and prepare the Tampermonkey v1.6.0 userscript for user installation. 0 PBS submissions, 0 solver runs, 0 datachecks, 0 fabricated receipts; no changes to packages 294/295, frozen UEL CE8D5EDC, shared engines, or opdef registration_status except registering the F1642 operation definition. GAP-F1640-10 stays OPEN until the implementation is validated AND one fresh attested F1642 review passes through the repaired bridge and is itself reviewed and approved. Whether the F1642 execution path unblocks remains PLANNED/UNRESOLVED until then.",
+      "expected_numerical_result": "Deliver the R1 implementation on its own branch with: (1) the three controller diffs applied exactly as proposed; (2) NOTE gaps GAP-GAP10-PROP-01..03 reconciled; (3) the full dry-run validation plan executed offline with PASS on backward-compat pytest, compact-packet size + STALE_EVIDENCE mutation checks, isolated tmp_path --check-review fixtures for F1640 and F1642 (expect AUTHENTICATED_INDEPENDENT_REVIEW, Exit 0, both fixtures), and all negative fail-closed tests; (4) Tier-1 key hardening applied and the Tampermonkey v1.6.0 userscript prepared for user installation; and (5) a handoff to Muse for independent review of the implementation. The fresh attested F1642 review runs only after the user confirms v1.6.0 installation.",
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  },
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "decision": "APPROVE",
+  "review_summary": "User governance decision received directly in chat on 7 Dec 2026 at 15:17 CET: Option R1 — apply R1-R4, install Tampermonkey v1.6.0, and run one fresh attested F1642 review. This authorizes the R1 implementation path from the APPROVED repair proposal (commit ecd110a7, reviewed 7 Dec 13:28 CET, APPROVE, master OPEN) and retires option (a)'s pause: AGY is to implement R1-R4 now, validate offline, and prepare the v1.6.0 userscript, then submit that implementation to Muse for review. The fresh attested F1642 review itself runs only after the user confirms v1.6.0 is installed in the browser, and no F1642 datacheck or PBS submission is authorized until that fresh review is itself reviewed and approved. Option R2 is not taken. The Stage C C48->C49 diagnostic remains separately authorized and unaffected. Master goal stays OPEN.",
+  "evidence": [
+    {
+      "claim": "User explicitly chose Option R1 in this chat",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "User tapped the option 'Option R1 — apply R1–R4, install Tampermonkey v1.6.0, and run one fresh attested F1642 review' on 7 Dec 2026 at 15:17 CET. This is the explicit governance decision the GAP-F1640-10 proposal review (option (a)) was waiting on. Recorded in MEMORY.md."
+    },
+    {
+      "claim": "The R1 path was already independently reviewed and APPROVED as a proposal",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "Proposal review HND-METHODC-GAP10-PROP-20261207-001, commit ecd110a7812a1a7bfb141cd2552979448437b2d0, delivered 7 Dec 2026 13:28 CET: APPROVE, master OPEN. All 5 artifact SHAs verified, packet reproduction exact (fingerprint CE5B23DE..., canonical 20,924,996 B, compact ~21.5 KB, ~971x), 32/32 pytest pass in Muse's layout, 0 controller/dispatcher/opdef edits, 0 fabricated receipts. The proposal document is docs/validation/GAP_F1640_10_SIGNED_RECEIPT_DISPATCHER_REPAIR_PROPOSAL.md (D5897514...) and the machine-readable record is results/validation/gap_f1640_10_repair_proposal.json (563BA20B...)."
+    },
+    {
+      "claim": "NOTE gaps GAP-GAP10-PROP-01..03 are the reconciliation items for this implementation",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "GAP-GAP10-PROP-01: MD Section 0 lists the 294 authorization as 3513 B but the file is 3688 B (SHA B30FD4F7 correct), and the table has 14 rows while the JSON pins 15 sources (295 UEL missing from the table). GAP-GAP10-PROP-02: compact size 21,546 B (test drops the 'evidence' key) vs 21,560 B (proposed diff emits evidence={}); the MD also mentions an optional 'github_blob_url' the diff does not include. GAP-GAP10-PROP-03: the F1640 opdef definition carries no commit_sha, so R1's pinned_commit_sha would be absent for F1640."
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-F1640-10",
+      "severity": "GOVERNANCE",
+      "description": "Carried OPEN: R1 implementation is authorized by the user's explicit choice, but the deadlock is not repaired until the implementation is validated AND one fresh attested F1642 review passes through the repaired v1.6.0 bridge and is itself reviewed and approved. No F1642 datacheck or PBS submission until then."
+    },
+    {
+      "gap_id": "GAP-GAP10-PROP-01",
+      "severity": "NOTE",
+      "description": "To be reconciled in this implementation: correct the 294 authorization size (3688 B) in the MD table and add the 295 UEL row so the table matches the 15 pinned sources in the JSON exactly."
+    },
+    {
+      "gap_id": "GAP-GAP10-PROP-02",
+      "severity": "NOTE",
+      "description": "To be reconciled in this implementation: make the compact size consistent across MD, diff, and test (shipped code emits evidence={} at 21,560 B; the test asserts 21,546 B by dropping the key) and either include 'github_blob_url' in the diff or remove it from the MD design."
+    },
+    {
+      "gap_id": "GAP-GAP10-PROP-03",
+      "severity": "NOTE",
+      "description": "To be reconciled in this implementation: add commit_sha to the F1640 opdef definition or document that pinned_commit_sha is absent for F1640."
+    },
+    {
+      "gap_id": "GAP-F1640-EXEC-03",
+      "severity": "SCIENCE",
+      "description": "Carried OPEN: no stationary unpropagated equilibrium on C6 at CP02 held load has been demonstrated (F1640 1426465 NONCONVERGED @ Outer 140). F1642 is the discriminating test; its outcome is PLANNED/UNRESOLVED until an authorized run executes."
+    },
+    {
+      "gap_id": "GAP-C5C6-06",
+      "severity": "NOTE",
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE; mitigated by independent re-runs from commit-pinned downloads in a fresh layout."
+    },
+    {
+      "gap_id": "GAP-TRI-04",
+      "severity": "NOTE",
+      "description": "Carried: Stage C gates on C48->C49, milder than worst-case C49->C50. A null result at C48->C49 does not bound the worst case; the Stage C report must state whether a C49->C50 check is warranted; do not run it without a further review."
+    },
+    {
+      "gap_id": "GAP-TRI-05",
+      "severity": "NOTE",
+      "description": "Carried: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown."
+    },
+    {
+      "gap_id": "GAP-TRI-08",
+      "severity": "NOTE",
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree."
+    },
+    {
+      "gap_id": "GAP-TRI-09",
+      "severity": "NOTE",
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+    },
+    {
+      "gap_id": "GAP-TRI-10",
+      "severity": "NOTE",
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+    }
+  ],
+  "master_goal_status": "OPEN",
+  "next_instruction_to_antigravity": "Implement Option R1 from the APPROVED GAP-F1640-10 repair proposal (commit ecd110a7; proposal doc docs/validation/GAP_F1640_10_SIGNED_RECEIPT_DISPATCHER_REPAIR_PROPOSAL.md, proposal JSON results/validation/gap_f1640_10_repair_proposal.json) on its own branch — 0 PBS submissions, 0 solver runs, 0 datachecks, 0 fabricated receipts, no changes to packages 294/295, frozen UEL CE8D5EDC, or shared engines. (1) Apply the exact proposed diffs from proposal §3, nothing more: review_dispatcher.py (INLINE_EVIDENCE_MAX_TOTAL_BYTES=65_536, DEFAULT_BRIDGE_TIMEOUT_MINUTES=25, HASH_MANIFEST_POINTER_V2 compact mode with fail-closed STALE_EVIDENCE unchanged; PRV_REVIEW_BRIDGE_TIMEOUT_MINUTES env bounded 5..45, ps timeout = N*60+120 at L402/L409), Invoke-IndependentReviewBridge.ps1 ([ValidateRange(5,45)][int]$TimeoutMinutes=25, [switch]$LaunchPad, prompt instruction update stating the bridge and attest_review.py capture and verify DOM provenance), attest_review.py (read conversation_url/assistant_message_id authoritatively from the bridge archive, fail closed MISSING_BRIDGE_DOM_PROVENANCE and MODEL_PROVENANCE_CONFLICT, inject verified values plus provenance_source before validate_decision(), map review_summary to rationale only when rationale is empty). (2) Reconcile the three NOTE gaps from the proposal review: GAP-GAP10-PROP-01 (fix the 294 authorization size to 3688 B in the MD table and add the 295 UEL row so the table matches the 15 pinned sources), GAP-GAP10-PROP-02 (make the compact size consistent across MD, diff, and test — shipped code emits evidence={} at 21,560 B; update the asserted 21,546 B or the construction and document the choice; include 'github_blob_url' in the diff or remove it from the MD), GAP-GAP10-PROP-03 (add commit_sha to the F1640 opdef definition or document that pinned_commit_sha is absent for F1640). (3) Run the dry-run validation plan from proposal §4, 100% offline: backward-compat pytest (test_review_dispatcher.py + test_bridge_research_contract.ps1 + test_bridge_thesis_review.ps1 + test_agy_policy.ps1, require 100% PASS); compact-packet size and hash-binding verification for F1640 (expect evidence_mode HASH_MANIFEST_POINTER_V2, <65,536 B, all 27 source SHA-256 digests verified locally, 1-byte mutation of any source triggers STALE_EVIDENCE) and for F1642 (18 package files + dry-run/report/test artifacts, <65,536 B); isolated tmp_path --check-review fixtures for F1640 and F1642 with committed manifests and committed validated review bodies (979BD99D... / 472DB9B6...) wrapped in synthetic Tampermonkey v1.6.0 outer envelopes with an ephemeral test Ed25519 keypair (expect ATTESTED_RECEIPT_PRODUCED and AUTHENTICATED_INDEPENDENT_REVIEW, Exit 0, BOTH fixtures); negative fail-closed tests (v1.5.0 archive missing provenance, malformed conversation_url, MODEL_PROVENANCE_CONFLICT, altered reviewed_hashes/signature, unsigned legacy response — all must REJECT). (4) Apply Tier-1 key hardening: icacls on %USERPROFILE%\\.config\\adaptive-remeshing\\review_bridge_ed25519.key (/inheritance:r /grant:r \"%USERNAME%:R\"); never log or read key bytes in any script; record signing_key_id = sha256(public_pem)[:16] in every receipt. Tier-2 dedicated signer account is recommended — document whether it was applied or deferred with the reason; do not block this implementation on Tier-2. (5) Prepare the complete Tampermonkey v1.6.0 userscript (DOM capture of conversation_url and assistant_message_id, PROVENANCE_UNAVAILABLE fail-closed status) as a file the user can install in the browser extension, with short install steps; do NOT claim v1.6.0 is installed — installation is the user's action and the fresh attested review waits on their confirmation. Commit and push the implementation, then submit your results (handoff, verification, final work) directly to Muse via the bridge (bridge_request.ready) for independent review, and do not consider the goal complete until Muse sends 'stop goal completed'. Do NOT run the fresh attested F1642 review, any datacheck, or any PBS submission in this instruction — those follow only after the user confirms v1.6.0 installation AND Muse reviews and approves this implementation. The master goal remains OPEN."
+}

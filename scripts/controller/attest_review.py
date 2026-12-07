@@ -6,6 +6,7 @@ The signing private key must reside outside the repository in the user's protect
 """
 import argparse
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -108,22 +109,36 @@ def validate_decision(decision, request):
         raise ValueError('VALIDATION_FAILED: ' + '; '.join(errors))
 
 
-def sign_decision(decision, key_path):
-    """Sign the canonical JSON of decision using Ed25519 private key."""
+def sign_decision_with_kid(decision, key_path):
+    """Sign the canonical JSON of decision using Ed25519 private key and derive signing_key_id."""
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-    from cryptography.hazmat.primitives.serialization import load_pem_private_key
+    from cryptography.hazmat.primitives.serialization import (
+        Encoding,
+        PublicFormat,
+        load_pem_private_key,
+    )
 
     key_bytes = Path(key_path).read_bytes()
     key = load_pem_private_key(key_bytes, password=None)
     if not isinstance(key, Ed25519PrivateKey):
         raise ValueError('NOT_AN_ED25519_PRIVATE_KEY')
 
+    pub_pem = key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo)
+    signing_key_id = hashlib.sha256(pub_pem).hexdigest().upper()[:16]
     sig = key.sign(canonical(decision))
-    return base64.b64encode(sig).decode('ascii')
+    return base64.b64encode(sig).decode('ascii'), signing_key_id
+
+
+def sign_decision(decision, key_path):
+    """Sign the canonical JSON of decision using Ed25519 private key."""
+    sig_b64, _ = sign_decision_with_kid(decision, key_path)
+    return sig_b64
 
 
 def attest(request_path, response_path, raw_reply, key_path=None, bridge_archive=None):
     request = read_json(request_path)
+    dom_conv_url = None
+    dom_msg_id = None
     if bridge_archive:
         arch_data = read_json(bridge_archive)
         if arch_data.get('bridge_handoff_id') != request.get('correlation_id'):
@@ -132,9 +147,26 @@ def attest(request_path, response_path, raw_reply, key_path=None, bridge_archive
             raise ValueError(f"BRIDGE_STATUS_NOT_OK: {arch_data.get('status')}")
         if not arch_data.get('response'):
             raise ValueError("EMPTY_BRIDGE_RESPONSE_IN_ARCHIVE")
+        dom_conv_url = (arch_data.get('conversation_url') or '').strip()
+        dom_msg_id = (arch_data.get('assistant_message_id') or '').strip()
+        if not dom_msg_id or not re.fullmatch(r'https://chatgpt\.com/c/[A-Za-z0-9-]+', dom_conv_url):
+            raise ValueError(
+                "MISSING_BRIDGE_DOM_PROVENANCE: Tampermonkey v1.6.0 outer archive must supply "
+                "authentic conversation_url (https://chatgpt.com/c/<id>) and assistant_message_id"
+            )
         raw_reply = arch_data['response']
 
     decision, existing_sig = extract_decision(raw_reply)
+    if bridge_archive:
+        if decision.get('conversation_url') and decision['conversation_url'] != dom_conv_url:
+            raise ValueError('MODEL_PROVENANCE_CONFLICT: conversation_url disagrees with bridge DOM capture')
+        if decision.get('assistant_message_id') and decision['assistant_message_id'] != dom_msg_id:
+            raise ValueError('MODEL_PROVENANCE_CONFLICT: assistant_message_id disagrees with bridge DOM capture')
+        decision['conversation_url'] = dom_conv_url
+        decision['assistant_message_id'] = dom_msg_id
+        decision['provenance_source'] = 'tampermonkey_v1.6.0_dom_capture'
+    if not decision.get('rationale') and decision.get('review_summary'):
+        decision['rationale'] = decision['review_summary']
     validate_decision(decision, request)
 
     if existing_sig:
@@ -149,8 +181,8 @@ def attest(request_path, response_path, raw_reply, key_path=None, bridge_archive
                 f"REVIEW_BRIDGE_KEY_NOT_CONFIGURED: Missing Ed25519 private key at {key_file}. "
                 "Configure key outside repo using Initialize-ReviewBridgeKeys.ps1."
             )
-        signature = sign_decision(decision, key_file)
-        receipt = dict(decision=decision, signature=signature)
+        signature, signing_key_id = sign_decision_with_kid(decision, key_file)
+        receipt = dict(decision=decision, signature=signature, signing_key_id=signing_key_id)
 
     atomic_write_json(response_path, receipt)
     return receipt

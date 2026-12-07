@@ -1,5 +1,11 @@
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$RequestPath,[Parameter(Mandatory)][string]$ResponsePath,[switch]$DryRun)
+param(
+    [Parameter(Mandatory)][string]$RequestPath,
+    [Parameter(Mandatory)][string]$ResponsePath,
+    [ValidateRange(5, 45)][int]$TimeoutMinutes = 25,
+    [switch]$LaunchPad,
+    [switch]$DryRun
+)
 $ErrorActionPreference='Stop'
 $root=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $request=Get-Content -LiteralPath $RequestPath -Raw|ConvertFrom-Json
@@ -62,7 +68,7 @@ Required JSON fields:
 - master_goal_status: "OPEN"
 - next_operation: a valid research_contract for your next recommended operation
 - next_instruction_to_antigravity: specific scientific next instruction
-- assistant_message_id and conversation_url: actual independently verified message provenance only. Never invent placeholders. If unavailable, state that in rationale; the dispatcher must not treat missing provenance as approval.
+- assistant_message_id and conversation_url: DO NOT invent or guess these fields. The Tampermonkey v1.6.0 bridge and attest_review.py capture and verify them directly from the live ChatGPT DOM envelope.
 
 Do not sign or invent provenance; the separate bridge worker verifies and signs the receipt.
 
@@ -71,7 +77,14 @@ Do not sign or invent provenance; the separate bridge worker verifies and signs 
         Invoke-ChatGPTBridge -PromptText $prompt -HandoffId $request.correlation_id -TaskId $taskId -DryRun
         return
     }
-    $reply=Invoke-ChatGPTBridge -PromptText $prompt -HandoffId $request.correlation_id -TimeoutMinutes 5 -RequireHeartbeat
+    $bridgeParams = @{
+        PromptText = $prompt
+        HandoffId = $request.correlation_id
+        TaskId = $taskId
+        TimeoutMinutes = $TimeoutMinutes
+    }
+    if ($LaunchPad) { $bridgeParams['LaunchPad'] = $true }
+    $reply = Invoke-ChatGPTBridge @bridgeParams
     $matchedArchives = @(Get-ChildItem -Path $bridgeArchiveDir -Filter "*$($request.correlation_id)*.json" | Sort-Object LastWriteTime -Descending)
     if ($matchedArchives.Count -gt 0) {
         $matchedArchive = $matchedArchives[0].FullName

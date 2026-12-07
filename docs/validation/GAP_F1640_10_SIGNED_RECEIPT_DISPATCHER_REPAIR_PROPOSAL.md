@@ -4,7 +4,7 @@
 - **Task ID:** `METHOD-C-GAP-F1640-10-REPAIR-PROPOSAL-20261207`
 - **Goal ID:** `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` (`master_goal_status = OPEN`)
 - **Predecessor Validated Review:** `HND-METHODC-F1642-PKG-20261207-001` (`APPROVE` of offline `F1642` package `295`, `472DB9B6F7569A30...`, directing option `(b)` offline `GAP-F1640-10` repair proposal).
-- **STRICT NON-EXECUTABLE BOUNDARY:** **This document is a proposal ONLY (`applied = false`).** Zero edits have been made to `scripts/controller/review_dispatcher.py`, `scripts/controller/attest_review.py`, `scripts/controller/Invoke-IndependentReviewBridge.ps1`, `scripts/controller/Initialize-ReviewBridgeKeys.ps1`, `.agents/scripts/Invoke-ChatGPTBridge.ps1`, `.agents/scripts/Bridge-ResearchContract.ps1`, `configs/controller/review_bridge_public.pem`, `scripts/hpc/Invoke-Mode1Execution.ps1`, `project_coordination/operation_definitions/*`, `models/pandey_kumar_mode1/294_*`, `models/pandey_kumar_mode1/295_*`, or frozen UEL `f42_mixed_uel.for` (`CE8D5EDC...`). Zero datachecks, zero solver runs, zero PBS submissions, and zero fabricated receipts/signatures have been performed. `GAP-F1640-10` remains **OPEN** until this proposal is reviewed AND the user explicitly approves implementation or issues a governance decision.
+- **Post-Approval Implementation Note (`HND-METHODC-GAP10-R1-20261207-001`, 7 Dec 2026):** This proposal was **APPROVED** by Muse (`HND-METHODC-GAP10-PROP-20261207-001`, `69F3B9E4...`) and explicitly authorized by the user under **Option R1** (`HND-METHODC-GAP10-R1-20261207-001`). The three Section 3 diffs have now been applied on branch `agy/gap-f1640-10-r1-implementation` with `GAP-GAP10-PROP-01..03` reconciled below; Section 0 preserves the exact pre-implementation baseline inventory from commit `305428180b222903c517edd15fb80d228c9360a3`. Zero datachecks, zero solver runs, zero PBS submissions, and zero edits to packages `294`/`295`, frozen UEL `CE8D5EDC...`, shared engines, or `F1640` opdef have occurred. `GAP-F1640-10` remains **OPEN** until this implementation is reviewed AND one fresh attested `F1642` review passes through the user-installed Tampermonkey v1.6.0 bridge.
 
 ---
 
@@ -22,8 +22,9 @@
 | `scripts/hpc/Invoke-Mode1Execution.ps1` | `5889` | `3775975C47C4D69F3DF09D7298A31A58D4460031B9D984D0FC6A4E23F3905926` | **NO** |
 | `tests/unit/test_review_dispatcher.py` | `10264` | `4CA78E92D4E2EF19303CC3A1C5D610E953AF07E3403002138AB0C3F9FA12123B` | **NO** |
 | `project_coordination/operation_definitions/method_c_c5_c6_f1640_hpc_datacheck_and_single_job.json` | `8247` | `9E888CB436167274BA08965FDFEBFD45E2108A5CE476D7C9F5DDD7AE6E49A361` | **NO** |
-| `models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1/M1_C6_CP02_HELD_LOAD_R1_AUTHORIZATION.json` | `3513` | `B30FD4F7C85520390398244C3531D146B6E0480DA04AAC017D6D0A8C67AC935E` | **NO** |
+| `models/pandey_kumar_mode1/294_f1640_c6_cp02_held_load_r1/M1_C6_CP02_HELD_LOAD_R1_AUTHORIZATION.json` | `3688` | `B30FD4F7C85520390398244C3531D146B6E0480DA04AAC017D6D0A8C67AC935E` | **NO** |
 | `models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/F1642_C6_CP02_HELD_LOAD_OPT_C_AUTHORIZATION.json` | `3995` | `9952369CEC8F8DCCF127FE310E2F7CF612A71D5CE23E8EF734C79C18E8360408` | **NO** |
+| `models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/f42_mixed_uel.for` | `29722` | `CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6` | **NO** |
 | `project_coordination/bridge_thesis_review/HND-METHODC-F1640-GAPS-20261207-001.validated-response.json` | `26062` | `979BD99D421AF27197C15135A432E3BF3BD56891AFBD72FC8DB608A9757F6510` | **NO** |
 | `project_coordination/bridge_thesis_review/HND-METHODC-F1642-PKG-20261207-001.validated-response.json` | `20252` | `472DB9B6F7569A301676DFA0BB70A35E8599E0586D4670EE075390AFE04555C3` | **NO** |
 
@@ -39,7 +40,7 @@ No signed cryptographic receipt has been produced in `project_coordination/revie
 - **Measured byte counts (read-only verification):**
   - `F1640` (`294`, `27` sources, fingerprint `CE5B23DEBE2BCDBE20D10CC259037986EF42987FC1543CFF0D27F4D8395BAA91`): inline canonical packet = **`20,924,996` bytes** (`20,957,593` chars formatted in `-DryRun`).
   - `F1642` (`295`, `18` package files including 3-layer `UMATELEM` decks up to `4,016,655` B): package files alone total **`23,955,064` bytes** (`~24.0 MB`) before adding evidence sources.
-  - By contrast, the compact hash-reference packet proposed below for the exact same `27` `F1640` sources is **`21,546` bytes** (**`971.2x` reduction**), well within the `~33–40 KB` live composer budget proven on 7 Dec 2026 (`HND-METHODC-F1642-PKG-20261207-001` succeeded cleanly at `33,064` chars).
+  - By contrast, the compact hash-reference packet implemented below (`evidence={}`) for the exact same `27` `F1640` sources is **`21,560` bytes** (**`970.5x` reduction**, fingerprint `410B633A...`; reconciled per `GAP-GAP10-PROP-02`), and for the `24` `F1642` sources is **`20,817` bytes** (fingerprint `6FFA5EAD...`), well within the `~33–40 KB` live composer budget proven on 7 Dec 2026 (`HND-METHODC-F1642-PKG-20261207-001` succeeded cleanly at `33,064` chars).
 
 ### 1.2 Blocker 2 — Hardcoded 5-Minute Bridge Timeout AND Hardcoded 360 s Python Subprocess Timeout (`Invoke-IndependentReviewBridge.ps1` L74; `review_dispatcher.py` L402, L409)
 - `Invoke-IndependentReviewBridge.ps1` L74 hardcodes `-TimeoutMinutes 5` (`300 s`) with `-RequireHeartbeat` (and omits `-LaunchPad`).
@@ -66,10 +67,11 @@ No signed cryptographic receipt has been produced in `project_coordination/revie
 ### Component R1 — Compact Hash-Reference Evidence Packet (`HASH_MANIFEST_POINTER_V2`)
 - **Design:** In `review_dispatcher.py::packet()`, continue computing and verifying `sha(inside(root, name)) == digest.upper()` locally for **100% of `sources`** (fail-closed `STALE_EVIDENCE` unchanged!). Replace unconditional full-text inlining with a mode selector (default `compact` when total text size exceeds `INLINE_EVIDENCE_MAX_TOTAL_BYTES = 65_536`, preserving full inline mode for tiny unit-test fixtures so all existing `test_review_dispatcher.py` tests remain 100% backward compatible):
   - `evidence_mode = "HASH_MANIFEST_POINTER_V2"`
-  - `evidence_references`: sorted list of `{ "path": rel, "sha256": digest, "size_bytes": sz, "github_blob_url": optional_pinned_url }`
-  - `pinned_commit_sha`: optional git commit SHA from `definition.get("commit_sha")` so the reviewer fetches exact commit-pinned raw files and verifies every SHA-256 independently.
+  - `evidence_references`: sorted list of `{ "path": rel, "sha256": digest, "size_bytes": sz }` (reconciled per `GAP-GAP10-PROP-02` — matches shipped `review_dispatcher.py` verbatim with exact keys `path`, `sha256`, and `size_bytes` only).
+  - `evidence = {}` (empty dict preserved in compact mode for schema uniformity, yielding exact `21,560` B for `F1640` and `20,817` B for `F1642`).
+  - `pinned_commit_sha`: optional git commit SHA from `definition.get("commit_sha")`. Per `GAP-GAP10-PROP-03`, `pinned_commit_sha` is intentionally **absent (`None`)** on the historical `F1640` opdef (`9E888CB4...`, preserved bitwise untouched) and **populated (`305428180b222903c517edd15fb80d228c9360a3`)** on the newly registered `F1642` opdef (`method_c_c5_c6_f1642_hpc_datacheck_and_single_job.json`).
   - `fingerprint = sha256(canonical(body))` still cryptographically commits `definition`, `manifest`, `hashes`, `evidence_references`, and `source_differences`.
-- **Measured Effect:** Cuts `F1640` packet from `20,924,996` B to **`21,546` B** (`971.2x` smaller) and keeps `F1642` (`~22 KB`) comfortably under the `~40 KB` live composer budget.
+- **Measured Effect:** Cuts `F1640` packet from `20,924,996` B to **`21,560` B** (`970.5x` smaller) and keeps `F1642` (`20,817` B) comfortably under the `~40 KB` live composer budget.
 
 ### Component R2 — Configurable Bridge & Subprocess Timeouts (`25 min` Default, `1620 s` Subprocess Ceiling)
 - **Design:**
@@ -315,8 +317,8 @@ Once this proposal is reviewed and explicitly approved by the user, implementati
 
 1. **Backward-Compatibility Regression:** Run existing `pytest tests/unit/test_review_dispatcher.py` (`16+` tests) and all `test_bridge_research_contract.ps1` (`49` checks) + `test_bridge_thesis_review.ps1` + `test_agy_policy.ps1` suites -> require `100% PASS`.
 2. **Compact Packet Size & Hash-Binding Verification:**
-   - Assert `packet(root, "method_c_c5_c6_f1640_hpc_datacheck_and_single_job")` produces `evidence_mode == "HASH_MANIFEST_POINTER_V2"`, canonical size `< 65,536` bytes (`21,546` B measured), all `27` source SHA-256 digests verified locally, and mutating any 1 byte of any source triggers `ValueError("STALE_EVIDENCE")`.
-   - Repeat for a candidate `F1642` operation definition referencing `295_f1642_c6_cp02_held_load_opt_c_r1/F1642_C6_CP02_HELD_LOAD_OPT_C_AUTHORIZATION.json` (`9952369C...`), asserting `< 65,536` B and full SHA-256 coverage of all 18 package files + dry-run/report/test artifacts.
+   - Assert `packet(root, "method_c_c5_c6_f1640_hpc_datacheck_and_single_job")` produces `evidence_mode == "HASH_MANIFEST_POINTER_V2"`, canonical size `< 65,536` bytes (`21,560` B measured with `evidence={}`), all `27` source SHA-256 digests verified locally, and mutating any 1 byte of any source triggers `ValueError("STALE_EVIDENCE")`.
+   - Repeat for the registered `F1642` operation definition (`method_c_c5_c6_f1642_hpc_datacheck_and_single_job.json`, `pinned_commit_sha = 305428180b222903c517edd15fb80d228c9360a3`) referencing `295_f1642_c6_cp02_held_load_opt_c_r1/F1642_C6_CP02_HELD_LOAD_OPT_C_AUTHORIZATION.json` (`9952369C...`), asserting `20,817` B (`< 65,536` B) and full SHA-256 coverage of all 24 sources (18 package files + 5 evidence sources + opdef JSON).
 3. **Dry-Run `review_dispatcher.py --check-review` Verification (F1640 & F1642 Fixtures, Isolated `tmp_path`):**
    - Construct isolated `tmp_path` workspace fixtures populated with the exact committed `F1640` (`294`) and `F1642` (`295`) manifests and committed validated Muse review bodies (`979BD99D...` / `472DB9B6...`), wrapped in synthetic Tampermonkey v1.6.0 outer envelopes with an ephemeral test Ed25519 keypair:
      - Run `attest_review.py --bridge-archive ...` -> assert `ATTESTED_RECEIPT_PRODUCED`.

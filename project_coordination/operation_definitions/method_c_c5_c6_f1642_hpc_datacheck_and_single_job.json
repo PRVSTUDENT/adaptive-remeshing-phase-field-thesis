@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "operation_id": "method_c_c5_c6_f1642_hpc_datacheck_and_single_job",
+  "registration_status": "PROPOSED_FOR_INDEPENDENT_REVIEW",
+  "commit_sha": "305428180b222903c517edd15fb80d228c9360a3",
+  "task_id": "METHOD-C-F1642-PACKAGE-BUILD-20261207",
+  "title": "F1642 Controlled C5(CP02)->C6 Held-Load Option C Symmetric Mean + 3-Layer UMATELEM SDV Candidate",
+  "author": "gemini-antigravity",
+  "stage": "C3-0",
+  "operation_mode": "QUALIFIED_EXECUTION",
+  "candidate_job": "F1642_C6_CP02_HELD_LOAD_OPT_C",
+  "scope": "Bounded F1642 Method C single-variable sensitivity experiment on C6 (15,252 CPE4 quads, 15,559 physical nodes, 96 seam-slit pairs) from stationary C5 CP02 donor (Job 1419499.mmaster02, uy=0.0018653125442191958 mm, 0.0 nm load advance) overriding ONLY unique symmetry-line tie Node 7685 (0.04025, 0.050) to Option C symmetric mean 0.5*(LOWER 6437 + UPPER 6551) on the identical nx=50 SpatialTransferMapper base map, plus 3-layer zero-stress UMATELEM companion CPE4 visualizer (*Element Output, elset=UMATELEM -> SDV) exercising frozen UEL CE8D5EDC..., unchanged damped Picard PDAS controls (--no-anderson, max_outer=140, omega_d 0.50->0.85, omega_u 1.00->0.85), and predeclared thresholds including strict all-outer raw healing >= -1e-6. Requires fresh attested independent review through repaired Tampermonkey v1.6.0 bridge, 4 authentic Abaqus datachecks (AUTHENTIC_DATACHECK_PASS), and at most 1 serial PBS job (1 CPU, 16 GB, 8 h, entry_imfdfkmq, automatic_retry=false) executed only through scripts/hpc/Invoke-Mode1Execution.ps1.",
+  "physical_acceptance": "UNVERIFIED",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_c5_c6_f1642_hpc_datacheck_and_single_job",
+    "numerical_uncertainty": "Coupled Outer-1..140 Abaqus staggered PDAS relaxation on C6 from stationary CP02 (1419499, uy=0.0018653125442191958 mm, 0.0 nm advance, Option C symmetric mean {6437, 6551} at Node 7685, 3-layer UMATELEM SDV) remains PLANNED/unexecuted. Offline t0 audit matches reviewed matrix (E_tot +0.5058%, psi_max 87.90 kN/mm^2, 6,693 exceeding GPs at nx=50, 1,302 free nodes, max|dd|=7.5521e-3); whether removing asymmetric Node 7685 Option A perturbation eliminates the Outer-18..36 runaway observed in PBS 1426465 or confirms intrinsic C6 snap-through at held CP02 load is an unverified falsifiable hypothesis.",
+    "expected_numerical_result": "Only after GAP-F1640-10 R1 validation, user Tampermonkey v1.6.0 installation, fresh attested independent review PASS, and technical preflight: 4-deck AUTHENTIC_DATACHECK_PASS and at most 1 serial PBS job (F1642_C6_CP02_HELD_LOAD_OPT_C) evaluated across Outer-1..140 against predeclared thresholds (Delta d <= 1e-5, Delta u <= 1e-9 mm, Delta H <= 1e-4 kN/mm^2, KKT <= 1e-6, strict all-outer raw healing >= -1e-6, |Delta RF2| <= 2%, |Delta E_tot| <= 2% vs CP02, plus ODB UMATELEM SDV1/SDV14/SDV17/SDV18 verification).",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "scientific_hypothesis": "PBS 1426465.mmaster02 (package 294, Option A LOWER 6437 at Node 7685) started from stationary CP02 at held uy=0.0018653125442191958 mm, dipped to residual minima at Outers 18/21, and then propagated spontaneously (RF2 -43.31%, E_tot -2.45%). Falsifiable hypothesis: changing ONLY Node 7685 to Option C symmetric mean {6437, 6551} (cutting t0 psi_max 230.68 -> 87.90 kN/mm^2 and E_tot drift +0.8368% -> +0.5058%) while adding zero-stress UMATELEM ODB SDV instrumentation isolates whether asymmetric crack-tip perturbation triggered the 1426465 runaway or whether C6 still propagates at held CP02 load.",
+  "mathematical_formulation": {
+    "mesh_level": "C6 (15,252 U1 + 15,252 U2 + 15,252 UMATELEM CPE4 overlay elements, 15,559 physical nodes + RP 999999, 96 duplicate seam-slit pairs)",
+    "donor_checkpoint": "C5 CP02 (Job 1419499.mmaster02, uy=0.0018653125442191958 mm, 0 KKT exact-free-solve nodes)",
+    "node_7685_mapping_rule": "Option C symmetric mean 0.5*(LOWER host 6437 + UPPER host 6551) at Node 7685 ONLY; all other 15,558 nodes use identical unmodified SpatialTransferMapper(nx=50) base map",
+    "damping_formulation": "Unchanged R12 damped Picard two-phase PDAS: Stage 1 omega_d=0.50, omega_u=1.00; Stage 2 omega_d=0.85, omega_u=0.85; Anderson disabled (--no-anderson)",
+    "forward_load_advance_mm": 0.0,
+    "holding_displacement_mm": 0.0018653125442191958,
+    "max_outer_iterations": 140,
+    "physical_continuity_gates": {
+      "donor_reference_force_kN": 0.17944329015383154,
+      "force_discrepancy_gate_pct": 2.0,
+      "donor_reference_total_energy_kNmm": 0.0002255006134401627,
+      "donor_reference_elastic_energy_kNmm": 0.00016735882313260867,
+      "donor_reference_fracture_energy_kNmm": 5.814179030755405e-05,
+      "energy_discrepancy_gate_pct": 2.0
+    }
+  },
+  "acceptance_criteria": {
+    "delta_d_max": 1e-05,
+    "delta_u_mm_max": 1e-09,
+    "delta_h_kN_per_mm2_max": 0.0001,
+    "final_consistency_delta_u_mm_max": 1e-09,
+    "final_consistency_delta_h_kN_per_mm2_max": 0.0001,
+    "signed_kkt_dual_kNmm_max": 1e-06,
+    "signed_kkt_free_kNmm_max": 1e-06,
+    "strict_all_outer_raw_healing_min": -1e-06,
+    "healing_violations_max": 0,
+    "history_monotonicity_violations_max": 0,
+    "force_discrepancy_pct_max": 2.0,
+    "total_energy_discrepancy_pct_max": 2.0,
+    "odb_umatelem_sdv_verified": true,
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "source_differences": "Compared to package 294 (PBS 1426465.mmaster02): (1) Overrides ONLY Node 7685 (0.04025, 0.050) from Option A (LOWER 6437) to Option C symmetric mean 0.5*(6437 + 6551); all 15,558 other nodes and all 61,008 GP histories H0 are identical; (2) Adds 3rd zero-stress companion visualizer layer (*Element, type=CPE4, elset=UMATELEM, IDs 30505..45756; COMPANION_UMAT; *Depvar 20) and *Element Output, elset=UMATELEM -> SDV across all 5 decks and driver._deck() to close GAP-F1640-EXEC-04; (3) Enforces strict all-outer raw healing >= -1e-6; (4) Package 294, frozen UEL CE8D5EDC..., shared state-transfer engines, damped Picard controls, and 1 CPU / 16 GB / 8 h envelope remain unchanged.",
+  "manifest": "models/pandey_kumar_mode1/295_f1642_c6_cp02_held_load_opt_c_r1/F1642_C6_CP02_HELD_LOAD_OPT_C_AUTHORIZATION.json",
+  "evidence_sources": {
+    "docs/validation/METHOD_C_F1642_PACKAGE_BUILD_AND_DRY_RUN_REPORT.md": "F886D6F5740505D7AC729F8D567C93D0EBEC0E9B62F5A3729B7D5F5E63589B0F",
+    "project_coordination/bridge_thesis_review/HND-METHODC-F1642-PKG-20261207-001.validated-response.json": "472DB9B6F7569A301676DFA0BB70A35E8599E0586D4670EE075390AFE04555C3",
+    "results/validation/method_c_f1642_package_dry_run_validation.json": "4BD7F2E77F122DD072442CE5C43E5A5456BC2035E23CC23C83917CEC735D93A2",
+    "scripts/validation/build_f1642_cp02_c6_opt_c_package.py": "9CFB14F90AB455B3BAAE56648D6667DDAABF5717D461205B138FA552F2ED707A",
+    "tests/unit/test_f1642_cp02_c6_opt_c_package.py": "151AFA8745A3C50E754D5574CBBEAC315A1EE4439AAB6A70D5F2209E5C411A26"
+  },
+  "execution_prerequisites": [
+    "Independent Muse review APPROVE of GAP-F1640-10 R1 implementation on branch agy/gap-f1640-10-r1-implementation",
+    "User confirmation that Tampermonkey v1.6.0 userscript is installed in browser",
+    "One fresh attested independent review of F1642 through repaired v1.6.0 bridge producing review_dispatcher.py --check-review AUTHENTICATED_INDEPENDENT_REVIEW",
+    "Real Abaqus 2023 datachecks (AUTHENTIC_DATACHECK_PASS) on all 4 F1642 DC decks in /scratch9/pr21vyci/runs/mode1_f1642_c6_cp02_held_load_opt_c_r1",
+    "Dual-channel notification end-to-end verification and live scheduler preflight via scripts/hpc/Invoke-Mode1Execution.ps1",
+    "At most 1 PBS job submission (F1642_C6_CP02_HELD_LOAD_OPT_C; 1 CPU serial, 16 GB, 8 h, entry_imfdfkmq, automatic_retry=false) preserving once-only accounting",
+    "Frozen UEL SHA-256 unchanged: CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  ]
+}
