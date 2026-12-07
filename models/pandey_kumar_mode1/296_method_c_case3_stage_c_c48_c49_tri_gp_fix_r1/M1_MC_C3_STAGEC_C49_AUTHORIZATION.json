@@ -1,0 +1,45 @@
+{
+  "acceptance": {
+    "M1_MC_C3_STAGEC_C49": "Single-remesh C48->C49 diagnostic comparing patched fail-closed isoparametric_gp_transfer against legacy phase1b C48->C49 baseline (RF2 -0.613%, E_frac +0.656%, E_el -0.613%, E_tot -0.056%) with per-family attribution (Quad<-Tri H1/3 718 GPs max 40.77 MPa; Tri<-Tri H1/3 13 GPs max 0.0002 MPa; Tri<-Quad bilinear 479 GPs max 10.61 MPa; Quad<-Quad 88,714 GPs max 2.94e-8 MPa; 0 fallbacks), preserving SDV1 irreversibility audit and uel_energy_balance.csv without inventing new acceptance thresholds."
+  },
+  "adapter": "mode1-qualified-batch-v2",
+  "automatic_retry": false,
+  "batch_name": "MODE1_METHOD_C_CASE3_STAGE_C_C48_C49_TRI_GP_FIX_R1",
+  "configuration": "MODE1_BASELINE",
+  "execution_status": "OFFLINE_CANDIDATE_NOT_SUBMITTED_HPC_MAINTENANCE_BLOCKED",
+  "files": {
+    "PACKAGE_MANIFEST.json": "598a34a21f7c59654f283f260d2cacd2656d15effb422bd75373dd8885405fe0",
+    "PK_METHOD_C_CASE3_STAGE_C_C49_PATCHED.inp": "4c3b098a9be3a63423040e2bce50bcee22cdbe38f53295623d026a04143822c5",
+    "case3_stage_c_orchestrator_patched.py": "b958587d0faf17198a8f57427dab04b751209be75e00e226b310895416efa801",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "run_datacheck.sh": "e538339351134f862a25d4cddea2c538f407e92efb54f8109d7d135250ce8f1f",
+    "smoke_import.py": "7d5b64045fb3a065a0aef2ebd010847103aded22b623c604415c75c09f15a848",
+    "submit_M1_MC_C3_STAGEC_C49.pbs": "09c2fd66803bde86e3ac63dde37246b9d12da0fab297a7497bd0358d5c324819"
+  },
+  "hours_valid": 24,
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_296_case3_stage_c_c48_c49_tri_gp_fix_r1/submit_M1_MC_C3_STAGEC_C49.pbs\"",
+      "command_sha256": "4aefded566cacf0806d646c53aab2980c4b204a7dad23694359a8d673fe97bd5",
+      "cpus": 1,
+      "datacheck": "M1_MC_C3_STAGEC_C49_DC.dat",
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "id": "M1_MC_C3_STAGEC_C49",
+      "input": "PK_METHOD_C_CASE3_STAGE_C_C49_PATCHED.inp",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "pbs": "submit_M1_MC_C3_STAGEC_C49.pbs",
+      "purpose": "Stage C single-remesh Case 3 C48->C49 diagnostic isolating the patched triangle GP history transfer operator (fail-closed isoparametric_gp_transfer in package-local test copy) vs legacy c3_orch.transfer_gp_history, frozen UEL CE8D5EDC unchanged, 1 CPU serial, 16 GB, 4h, entry_imfdfkmq.",
+      "queue": "entry_imfdfkmq",
+      "walltime_hours": 4
+    }
+  ],
+  "max_submissions": 1,
+  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_296_case3_stage_c_c48_c49_tri_gp_fix_r1",
+  "runtime_root": "/scratch9/pr21vyci/runs/mode1_296_case3_stage_c_c48_c49_tri_gp_fix_r1/runtime",
+  "scientific_predecessor_review": "Authorized as bounded Stage C C48->C49 single-remesh diagnostic by Muse review HND-METHODC-TRI-GP-STAGE-AB-20261206-001 (APPROVE, master_goal_status=OPEN); NOT submitted because HPC cluster login node 139.20.68.154 is unreachable due to urgent security maintenance and this built package awaits independent review.",
+  "scientific_scope": "MODE1",
+  "technical_stage": "MODE1_BASELINE"
+}

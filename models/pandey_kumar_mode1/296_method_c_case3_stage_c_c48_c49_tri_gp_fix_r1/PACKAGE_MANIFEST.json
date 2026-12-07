@@ -1,0 +1,223 @@
+{
+  "causal_cutoff": {
+    "donor_phys_inp": "models/pandey_kumar_mode1/290_method_c_case3/phase1d_hold_force_investigation/PK_METHOD_C_CASE3_CYCLE48_PHYS.inp",
+    "donor_phys_inp_sha256": "3B56CC50DD5E34557FF8F688F9D9E5DEE77EADC9DD9EC5BC8A9D1273B37EABA8",
+    "donor_rf2_kn": 2.311824,
+    "donor_state_json": "models/pandey_kumar_mode1/290_method_c_case3/local_windows_full_run/PK_METHOD_C_CASE3_CYCLE48_state.json",
+    "donor_state_json_sha256": "D8F51CA38287E4E8FE97B3BC8FEFA758834F3CA862BF78C56DB826224BEB9ABD",
+    "donor_u2_mm": 0.2894,
+    "receiver_phys_inp": "models/pandey_kumar_mode1/290_method_c_case3/phase1b_wake_preserving_validation/PK_METHOD_C_CASE3_CYCLE49_PHYS.inp",
+    "receiver_phys_inp_sha256": "ECA0A9E036CED82DDE87D73D9DD536467E3297D8544BD61CDD9C24E5E7D0B98D",
+    "target_u2_mm": 0.2994,
+    "transition": "phase1b C48 -> C49",
+    "uses_future_frames": false
+  },
+  "causal_evidence_status": "PLANNED (offline isolated package & verification only; HPC login node 139.20.68.154 unreachable due to urgent security maintenance)",
+  "deck_ic_roundtrip_verification": {
+    "quad_ic_vs_legacy_max_mpa": 40.7723412948405,
+    "quad_ic_vs_patched_max_mpa": 4.931737834112937e-06,
+    "tri_ic_vs_legacy_max_mpa": 10.610624798233033,
+    "tri_ic_vs_patched_max_mpa": 4.1552734586502993e-07
+  },
+  "derived_from": {
+    "frozen_uel": "models/computational_cost_analysis/case3/method_c/f42_mixed_uel.for",
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "orchestrator": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py",
+    "orchestrator_sha256": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D",
+    "shared_isoparametric_engine": "scripts/state_transfer/isoparametric_gp_transfer.py",
+    "shared_isoparametric_engine_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1"
+  },
+  "execution_status": "OFFLINE_PREPARED_ZERO_SOLVER_ZERO_DATACHECK_ZERO_PBS_HPC_MAINTENANCE_BLOCKED",
+  "files": {
+    "PK_METHOD_C_CASE3_STAGE_C_C49_PATCHED.inp": {
+      "bytes": 9920469,
+      "sha256": "4C3B098A9BE3A63423040E2BCE50BCEE22CDBE38F53295623D026A04143822C5"
+    },
+    "case3_stage_c_orchestrator_patched.py": {
+      "bytes": 97979,
+      "sha256": "B958587D0FAF17198A8F57427DAB04B751209BE75E00E226B310895416EFA801"
+    },
+    "f42_mixed_uel.for": {
+      "bytes": 29722,
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    "job_notifications.sh": {
+      "bytes": 11258,
+      "sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11"
+    },
+    "run_datacheck.sh": {
+      "bytes": 917,
+      "sha256": "E538339351134F862A25D4CDDEA2C538F407E92EFB54F8109D7D135250CE8F1F"
+    },
+    "smoke_import.py": {
+      "bytes": 1956,
+      "sha256": "7D5B64045FB3A065A0AEF2EBD010847103ADED22B623C604415C75C09F15A848"
+    },
+    "submit_M1_MC_C3_STAGEC_C49.pbs": {
+      "bytes": 1464,
+      "sha256": "09C2FD66803BDE86E3AC63DDE37246B9D12DA0FAB297A7497BD0358D5C324819"
+    }
+  },
+  "frozen_uel_modified": false,
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "legacy_c48_c49_baseline_reference": {
+    "donor_rf2_kn": 2.311824,
+    "provenance": "Committed models/pandey_kumar_mode1/290_method_c_case3/phase1b_wake_preserving_validation/PK_METHOD_C_CASE3_CYCLE49_SUMMARY.json and reviewed results/validation/method_c_prod_phase1b_inventory_and_continuity.json (local Windows Abaqus phase1b run).",
+    "step1_eel_delta_pct": -0.613,
+    "step1_eel_donor_knmm": 0.33452,
+    "step1_eel_hold_knmm": 0.33247,
+    "step1_efrac_delta_pct": 0.656,
+    "step1_efrac_donor_knmm": 0.26196,
+    "step1_efrac_hold_knmm": 0.26368,
+    "step1_etot_delta_pct": -0.056,
+    "step1_hold_rf2_delta_pct_in_summary": -0.6098,
+    "step1_hold_rf2_delta_pct_vs_donor": -0.613412,
+    "step1_hold_rf2_kn": 2.297643,
+    "step2_delta_efrac_knmm": 0.0574,
+    "step2_terminal_rf2_kn": 1.619497,
+    "step2_terminal_u2_mm": 0.29998805
+  },
+  "legacy_case3_orchestrators_modified": false,
+  "mesh_counts": {
+    "donor_nodes": 17170,
+    "donor_quads": 16748,
+    "donor_tris": 353,
+    "n_quad_gps": 89432,
+    "n_total_gps": 89924,
+    "n_tri_gps": 492,
+    "receiver_layered_elements": 68550,
+    "receiver_nodes": 22863,
+    "receiver_physical_elements": 22850,
+    "receiver_quads": 22358,
+    "receiver_tri_pct": 2.1531728665207877,
+    "receiver_tris": 492
+  },
+  "package_id": "296_method_c_case3_stage_c_c48_c49_tri_gp_fix_r1",
+  "per_family_divergence_patched_vs_legacy": {
+    "all_gps": {
+      "count": 89924,
+      "count_gt_1e0": 20,
+      "count_gt_1e12": 2575,
+      "count_gt_1e4": 194,
+      "mae_mpa": 0.0030090271952061772,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 0.2606840323685907
+    },
+    "receiver_quads_all": {
+      "count": 89432,
+      "count_gt_1e0": 15,
+      "count_gt_1e12": 2083,
+      "count_gt_1e4": 168,
+      "mae_mpa": 0.0027982954098065547,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 0.25855888453321557
+    },
+    "receiver_quads_from_donor_quads": {
+      "count": 88714,
+      "count_gt_1e0": 0,
+      "count_gt_1e12": 1365,
+      "count_gt_1e4": 0,
+      "mae_mpa": 2.3389206848261462e-11,
+      "max_abs_diff_mpa": 2.9435767601171392e-08,
+      "max_legacy_mpa": 533.4915771484375,
+      "max_patched_mpa": 533.4915771484375,
+      "rms_diff_mpa": 4.564242892027601e-10
+    },
+    "receiver_quads_from_donor_tris_H1_over_3": {
+      "count": 718,
+      "count_gt_1e0": 15,
+      "count_gt_1e12": 718,
+      "count_gt_1e4": 168,
+      "mae_mpa": 0.3485475668730776,
+      "max_abs_diff_mpa": 40.772341410319015,
+      "max_legacy_mpa": 20.386170705159504,
+      "max_patched_mpa": 61.158512115478516,
+      "rms_diff_mpa": 2.885650401871962
+    },
+    "receiver_tris_all": {
+      "count": 492,
+      "count_gt_1e0": 5,
+      "count_gt_1e12": 492,
+      "count_gt_1e4": 26,
+      "mae_mpa": 0.04131424067459461,
+      "max_abs_diff_mpa": 10.610624551773071,
+      "max_legacy_mpa": 93.2922477722168,
+      "max_patched_mpa": 94.22639530523895,
+      "rms_diff_mpa": 0.5182047256200417
+    },
+    "receiver_tris_from_donor_quads_mean_vs_bilinear": {
+      "count": 479,
+      "count_gt_1e0": 5,
+      "count_gt_1e12": 479,
+      "count_gt_1e4": 24,
+      "mae_mpa": 0.04243350925065911,
+      "max_abs_diff_mpa": 10.610624551773071,
+      "max_legacy_mpa": 93.2922477722168,
+      "max_patched_mpa": 94.22639530523895,
+      "rms_diff_mpa": 0.5251896558079621
+    },
+    "receiver_tris_from_donor_tris_H1_over_3": {
+      "count": 13,
+      "count_gt_1e0": 0,
+      "count_gt_1e12": 13,
+      "count_gt_1e4": 2,
+      "mae_mpa": 7.349852575656596e-05,
+      "max_abs_diff_mpa": 0.0002012323820963502,
+      "max_legacy_mpa": 0.0001006161910481751,
+      "max_patched_mpa": 0.0003018485731445253,
+      "rms_diff_mpa": 9.127740713324411e-05
+    }
+  },
+  "physical_parameters": {
+    "E_gpa": 210.0,
+    "bin_size_mm": 0.4,
+    "gc_kn_per_mm": 0.00228,
+    "k_res": 1e-07,
+    "l0_mm": 0.285,
+    "limiter_mode": "convex_clamp",
+    "nu": 0.3,
+    "slit_a0_mm": 10.0,
+    "slit_y_mm": 70.0
+  },
+  "prior_packages_modified": false,
+  "reconstructed_domain_integrals": {
+    "donor_int_h_quads_kN": 866.037849144228,
+    "donor_int_h_total_kN": 867.9104397529292,
+    "donor_int_h_tris_kN": 1.8725906087011852,
+    "legacy_int_h_quads_kN": 865.010467437145,
+    "legacy_int_h_total_kN": 866.5402305656887,
+    "legacy_int_h_tris_kN": 1.5297631285437117,
+    "legacy_vs_donor_int_h_delta_pct": -0.1578744907862279,
+    "patched_int_h_quads_kN": 866.1955491461679,
+    "patched_int_h_total_kN": 867.7977902067084,
+    "patched_int_h_tris_kN": 1.6022410605405868,
+    "patched_vs_donor_int_h_delta_pct": -0.012979397534703166,
+    "patched_vs_legacy_int_h_tri_delta_pct": 4.737853243062012,
+    "reconstructed_initial_efrac_from_d_kNmm": 0.23385255056900062
+  },
+  "shared_engines_modified": false,
+  "single_variable_deck_isolation": {
+    "ic_solution_line_differences": 2656,
+    "non_ic_line_differences": 0,
+    "strictly_single_variable_ic_only_diff": true,
+    "total_lines": 160102
+  },
+  "task_id": "METHOD-C-CASE3-STAGE-C-C48-C49-TRI-GP-FIX-20261207",
+  "transfer_audit_summary": {
+    "clamped_count": 24680,
+    "donor_max_h_mpa": 533.4915771484375,
+    "extrapolation_count": 59460,
+    "fallback_total_count": 0,
+    "gp_coverage_pct": 100.0,
+    "max_extrapolation_distance": 0.4226476954253726,
+    "negative_prevented_count": 465,
+    "patched_max_h_mpa": 533.4915771484375,
+    "patched_min_h_mpa": 1.2056531673123497e-11,
+    "quad_fallback_count": 0,
+    "tri_fallback_count": 0
+  }
+}
