@@ -1,0 +1,63 @@
+{
+  "schema": "CASE3_STAGE_N1_PKG311_WORKSTATION_READINESS_V1",
+  "generated_at_utc": "2026-12-08T12:16:00Z",
+  "task_id": "METHOD-C-CASE3-PKG311-WORKSTATION-PORTABLE-20261208",
+  "master_goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "master_goal_status": "OPEN",
+  "execution_counts": {
+    "local_abaqus_runs": 0,
+    "workstation_abaqus_runs": 0,
+    "hpc_pbs_submissions": 0,
+    "hpc_ssh_connections": 0,
+    "cumulative_pbs_submissions_preserved": 113
+  },
+  "package_dir": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable",
+  "package_manifest_sha256": "06B61E47C282B07828998E5C8D3D9FE5001F11D36599161086EF37289FBB4330",
+  "zip_archive": {
+    "path": "C:\\Users\\pruth\\Downloads\\Method_C_Case3_Stage_N1_University_PC_P311.zip",
+    "sha256": "99ED883C2A13A825BCDC3BC3635E8F6D5D7724EDC8C800775C58949109CE9096",
+    "compressed_bytes": 783279,
+    "uncompressed_bytes": 6607035,
+    "file_count": 48,
+    "unix_lf_and_0755_verified": true,
+    "extracted_self_test_passed": true
+  },
+  "preserved_hashes": {
+    "frozen_stage_n_commit": "199a50dec8f4a599f8f7ae08b25d459796d3cc6d",
+    "package_304_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "stage_n1_inp_sha256": "359A50827C72BCB852CE682737BD61084560F800B5745C00D6C77C13126F673B",
+    "execution_limits_sha256": "5AD3B0F53AD491BB92659EE01BD841FFE134554E50111FFF320A6EBF9955301D",
+    "acceptance_criteria_sha256": "C5632CDC14FA5924669C23A33C65CC5C3C9E775EB895599AD84EB43468AA440F"
+  },
+  "p310_preflight_closure": [
+    "P310-PREFLIGHT-01",
+    "P310-PREFLIGHT-02",
+    "P310-PREFLIGHT-03",
+    "P310-PREFLIGHT-04",
+    "P310-PREFLIGHT-05",
+    "P310-PREFLIGHT-06",
+    "P310-PREFLIGHT-07",
+    "P310-PREFLIGHT-08"
+  ],
+  "verification": {
+    "combined_case3_pytest": "112 passed, 0 skipped in 127.61s",
+    "package311_pytest": "8 passed",
+    "standalone_offline_smoke_tests": "7 passed in 1.029s",
+    "bash_syntax_check": "8/8 .sh scripts passed Git Bash -n",
+    "powershell_governance": "test_agy_policy.ps1, test_bridge_research_contract.ps1 (49/49), test_bridge_thesis_review.ps1 PASS"
+  },
+  "workstation_deployment": {
+    "target_host": "imfd024",
+    "install_dir": "$HOME/Master_thesis/Method_C_Case3_Stage_N",
+    "scratch_run_root": "/scratch/$USER/method_c_case3_stage_n",
+    "single_command": "mkdir -p \"$HOME/Master_thesis/Method_C_Case3_Stage_N\" && unzip -oq \"$HOME/Downloads/Method_C_Case3_Stage_N1_University_PC_P311.zip\" -d \"$HOME/Master_thesis/Method_C_Case3_Stage_N\" && bash \"$HOME/Master_thesis/Method_C_Case3_Stage_N/run_stage_n1.sh\"",
+    "monitoring_command": "bash \"$HOME/Master_thesis/Method_C_Case3_Stage_N/monitor_status.sh\"",
+    "gdrive_target": "gdrive:Master_thesis/Method_C_Case3_Stage_N"
+  },
+  "pending_workstation_live_checks": [
+    "imfd024 hostname, pr21vyci username, /proc/meminfo MemAvailable >= 12 GB, /scratch free >= 30 GB",
+    "ifort 2021.5.0 via /app/intel/oneapi/setvars.sh and /app/bin/abq2025 release & licensing -r probe",
+    "rclone 1.76.0 gdrive: remote check",
+    "Live N0-LICENSE-01 MSG/stdout academic license corroboration during bounded N1 datacheck"
+  ]
+}

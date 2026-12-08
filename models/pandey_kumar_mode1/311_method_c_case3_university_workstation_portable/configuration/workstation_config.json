@@ -1,0 +1,48 @@
+{
+  "package_id": "311_method_c_case3_university_workstation_portable",
+  "workstation_role": "UNIVERSITY_WORKSTATION_PORTABLE_N1_EXECUTION",
+  "target_host": {
+    "hostname": "imfd024",
+    "username": "pr21vyci",
+    "operating_system": "Debian Linux 13.8",
+    "cpu": "AMD Ryzen 9 3950X",
+    "physical_cores": 16,
+    "logical_processors": 32,
+    "ram_approx_gb": 64,
+    "nvme_capacity_gib": 350,
+    "sudo_available": false
+  },
+  "executables": {
+    "abaqus": "/app/bin/abq2025",
+    "intel_oneapi_setvars": "/app/intel/oneapi/setvars.sh",
+    "ifort_expected_version": "2021.5.0",
+    "python": "/usr/bin/python3",
+    "rclone": "$HOME/.local/bin/rclone"
+  },
+  "directories": {
+    "package_install_dir_default": "$HOME/Master_thesis/Method_C_Case3_Stage_N",
+    "scratch_run_root_default": "/scratch/$USER/method_c_case3_stage_n",
+    "preserve_existing_benchmark_dir": "/scratch/$USER/method_c_all_benchmarks_pc",
+    "preserve_existing_sync_script": "$HOME/scripts/sync_method_c.sh"
+  },
+  "rclone_monitoring": {
+    "remote_target": "gdrive:Master_thesis/Method_C_Case3_Stage_N",
+    "sync_interval_seconds": 300,
+    "lightweight_excludes": [
+      "*.odb",
+      "*.fil",
+      "*.res",
+      "*.abq",
+      "*.pac",
+      "*.sel",
+      "*.stt",
+      "*.mdl",
+      "*.prt",
+      "*.lck",
+      "*.com",
+      "*.sim",
+      "*/__pycache__/**"
+    ],
+    "note": "Uses existing $HOME/.local/bin/rclone and user gdrive: configuration; never creates crontab entries or reads/writes credentials."
+  }
+}

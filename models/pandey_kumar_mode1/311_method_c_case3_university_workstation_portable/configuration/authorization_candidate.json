@@ -1,0 +1,27 @@
+{
+  "schema": "WORKSTATION_BOUNDED_AUTHORIZATION_CANDIDATE_V1",
+  "package_id": "311_method_c_case3_university_workstation_portable",
+  "master_goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "authorization_status": "CANDIDATE_NOT_AUTHORIZED_AWAITING_MUSE_AND_USER",
+  "live_execution_authorized": false,
+  "authorized_by_muse_handoff_id": null,
+  "authorized_by_user_confirmation": false,
+  "authorized_at_utc": null,
+  "n1_dc_reservation_id": null,
+  "n1_solve_reservation_id": null,
+  "workstation_hostname": "imfd024",
+  "workstation_username": "pr21vyci",
+  "abaqus_executable": "/app/bin/abq2025",
+  "cpus": 1,
+  "abaqus_memory": "8 gb",
+  "automatic_retry": false,
+  "stop_before_n2": true,
+  "required_hashes": {
+    "package_manifest_sha256": null,
+    "inp_sha256": "359A50827C72BCB852CE682737BD61084560F800B5745C00D6C77C13126F673B",
+    "uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "execution_limits_sha256": "5AD3B0F53AD491BB92659EE01BD841FFE134554E50111FFF320A6EBF9955301D",
+    "acceptance_criteria_sha256": "C5632CDC14FA5924669C23A33C65CC5C3C9E775EB895599AD84EB43468AA440F"
+  },
+  "instructions": "preflight.sh ALWAYS runs safely with this candidate file. Live Abaqus execution requires copying a separate approved configuration/authorized_execution.json with live_execution_authorized=true, non-null n1_dc_reservation_id and n1_solve_reservation_id, matching Muse handoff approval, and exact SHA-256 bindings."
+}

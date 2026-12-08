@@ -1,0 +1,8 @@
+# Single-Command Copy-Paste Initiation (University Workstation imfd024)
+# Runs offline smoke tests + workstation preflight; once approved configuration/authorized_execution.json is present,
+# executes bounded N1 datacheck + 1-CPU N1 solve + extraction + scientific audit + plots + final sync cleanly before stopping for N1 review.
+
+mkdir -p "$HOME/Master_thesis/Method_C_Case3_Stage_N" && unzip -oq "$HOME/Downloads/Method_C_Case3_Stage_N1_University_PC_P311.zip" -d "$HOME/Master_thesis/Method_C_Case3_Stage_N" && bash "$HOME/Master_thesis/Method_C_Case3_Stage_N/run_stage_n1.sh"
+
+# Detached execution variant (once authorized_execution.json is installed in configuration/):
+# bash "$HOME/Master_thesis/Method_C_Case3_Stage_N/run_stage_n1.sh" --detached

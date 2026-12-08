@@ -1,0 +1,140 @@
+{
+  "stage": "K2_authentic_C0_donor_reproduction",
+  "job_name": "PK_C3_STAGE_K2_C0_AUTH_U3",
+  "units": {
+    "length": "mm",
+    "displacement": "mm",
+    "force": "kN",
+    "youngs_modulus": "kN/mm^2 (1 GPa = 1 kN/mm^2)",
+    "fracture_toughness_Gc": "kN/mm",
+    "adopted_thickness": "1.0 mm (plane strain)",
+    "total_energy_at_t1mm": "kN*mm (1 kN*mm = 1.0 J = 1000 mJ)",
+    "energy_per_unit_thickness": "kN*mm/mm = kN (1 J/mm)",
+    "phase_residual_and_multiplier_at_t1mm": "kN*mm (1 J generalized force conjugate to dimensionless d)",
+    "stress": "kN/mm^2 (GPa)"
+  },
+  "provenance": {
+    "orig_c0_inp_path": "D:\\mc3_local\\full_run\\PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+    "orig_c0_inp_sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+    "repro_c0_inp_sha256": "2144D9DE3ED7376C729EAF70A2EDB06EFD0145DCA607402BD3AE7808E9FC0C51",
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "repro_sta_sha256": "5795BC8D29B2FBA02627D4B2A44470814E137F5F99B3D19E817563F2FA991C6E",
+    "repro_dat_sha256": "DC3CAC3AFA0AEA25AE2328F27F7ED88DD76146777BCADBCAE6483DC0BE7A7CA1",
+    "repro_odb_sha256": "DC05C2942614AF7E570F63CD033C58BD1911B3A55A7367889549DF18E5349AA8",
+    "repro_energy_csv_sha256": "8EFF657656C1B94F67E5365236CCD7F6068E415524DF746A8DC96D13C7431CC2",
+    "auth_donor_state_sha256": "8B51577B3FB19CE55A433D02F8A2DF0D8F7F9A5C417537239016C3DF6A752745",
+    "deck_diff_added_lines_count": 4,
+    "deck_diff_removed_lines_count": 0
+  },
+  "mesh_reconciliation": {
+    "n_quads": 4542,
+    "n_tris": 129,
+    "n_phys_elements_verified": 4671,
+    "n_total_nodes": 4813,
+    "n_phase_nodes": 4812,
+    "n_gp_histories_extracted": 18297,
+    "expected_gp_count": 18297
+  },
+  "timing": {
+    "abq_datacheck_cpu_s": 0.5,
+    "abq_datacheck_wall_s": 1.0,
+    "abq_solve_cpu_s": 76.0,
+    "abq_solve_wall_s": 87.0,
+    "wrapper_dc_wall_s": 38.161,
+    "wrapper_solve_wall_s": 128.041
+  },
+  "historical_reproduction_parity": {
+    "accepted_increments_total": 62,
+    "terminal_step": 2,
+    "terminal_increment": 12,
+    "terminal_step_time": 0.0169,
+    "repro_terminal_u2_mm": 0.05611011,
+    "hist_terminal_u2_mm": 0.05611011013388634,
+    "diff_terminal_u2_mm": -1.3388633951505469e-10,
+    "repro_terminal_rf2_kN": 4.2419791,
+    "hist_terminal_rf2_kN": 4.241979122161865,
+    "diff_terminal_rf2_kN": -2.2161865231851152e-08,
+    "repro_peak_rf2_kN": 4.3318216,
+    "hist_peak_rf2_kN": 4.331821441650391,
+    "diff_peak_rf2_kN": 1.5834960898075678e-07,
+    "terminal_energy_kNmm": {
+      "e_elastic_kNmm": 0.11900896,
+      "e_fracture_kNmm": 0.0057432253,
+      "e_total_kNmm": 0.12475218,
+      "total_time": 1.0168555,
+      "step_time": 0.016855477
+    }
+  },
+  "authentic_nodal_u3_audit": {
+    "damage_representation": "AUTHENTIC_SOLVER_NATIVE_DAT_NODE_PRINT_U3",
+    "n_phase_nodes_expected": 4812,
+    "n_nodes_printed_in_dat": 4812,
+    "n_nodes_zero_omitted_in_dat": 0,
+    "raw_u3_min": -7.7819363e-05,
+    "raw_u3_max": 1.0052879,
+    "count_u3_below_zero": 19,
+    "min_negative_u3": -7.7819363e-05,
+    "sample_below_zero_nodes": [
+      [
+        41,
+        -7.1195129e-07
+      ],
+      [
+        57,
+        -2.1548126e-05
+      ],
+      [
+        60,
+        -2.1406431e-05
+      ],
+      [
+        76,
+        -2.4832738e-08
+      ],
+      [
+        79,
+        -1.8698981e-08
+      ],
+      [
+        82,
+        -4.4598668e-07
+      ],
+      [
+        112,
+        -2.3739605e-08
+      ],
+      [
+        113,
+        -6.2027883e-09
+      ],
+      [
+        114,
+        -4.0115047e-08
+      ],
+      [
+        121,
+        -2.8138978e-08
+      ]
+    ],
+    "count_u3_above_one": 3,
+    "max_above_one_u3": 1.0052879,
+    "sample_above_one_nodes": [
+      [
+        814,
+        1.0020685
+      ],
+      [
+        916,
+        1.0045999
+      ],
+      [
+        1105,
+        1.0052879
+      ]
+    ],
+    "raw_admissible_0_1": false,
+    "vs_historical_sdv1_max_abs_diff": 0.09769523273803715,
+    "vs_historical_sdv1_rms_diff": 0.004398426844867825
+  },
+  "k3_eligibility_decision": "RAW_INADMISSIBLE_HOLD_K3_PER_CRITICAL_FEASIBILITY_BRANCH"
+}
