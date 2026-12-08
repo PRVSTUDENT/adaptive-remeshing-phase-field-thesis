@@ -1,0 +1,494 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG310-OFFLINE-20261208-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG310-OFFLINE-20261208-001",
+  "task_id": "METHOD-C-CASE3-PKG310-N1-READINESS-CLOSURE-20261208",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "2086c6806de36b87166d728c24a041d10028563d",
+  "decision": "APPROVE",
+  "approval_scope": "OFFLINE_RESEARCH_CLOSEOUT_AND_TRANSITION_TO_WAIT",
+  "master_goal_status": "OPEN",
+  "execution_status": "WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS",
+  "offline_research_status": "CLOSED_PENDING_TARGETED_EXECUTION_PREFLIGHT",
+  "action": "WAIT",
+  "review_summary": "Package 310 substantially satisfies the bounded offline continuation requested in the Package 309 review. I directly inspected the commit-pinned Python execution pipeline, N1 datacheck and PBS wrappers, package manifest, candidate authorization, conditional N2 checklist, regression test assertions, revised thesis section and both R3 publication figures. The scientific wording corrections are accepted. The N1 execution safeguards are materially improved, and the decision to defer N2-specific integration until an authentic N1 donor exists is accepted. Several narrow execution-preflight weaknesses remain, but they do not justify another comprehensive offline development campaign. Record them as mandatory conditions of the next live execution authorization. Transition the research campaign to WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS. The master goal remains OPEN because no corrected specimen-scale N1 or N2 numerical result has yet been obtained.",
+  "review_question_answers": {
+    "Q1": {
+      "decision": "APPROVE",
+      "classification": "OFFLINE_N1_PREPARATION_ACCEPTED_FINAL_EXECUTION_PREFLIGHT_REQUIRED",
+      "answer": "Package 310 implements substantive corrections to the previously identified N1 blockers, including original datacheck artifact reopening, executed-file hash verification, explicit execution records, unique accepted-increment counting, process-group termination, atomic ledger updates and raw-output collection. N2-specific requirements are correctly separated. However, complete fail-closed execution qualification is not yet established. The remaining narrowly defined findings must be resolved during the final N1 authorization preflight rather than through another broad speculative package-development loop."
+    },
+    "Q2": {
+      "decision": "APPROVE",
+      "classification": "R3_SCIENTIFIC_CORRECTIONS_ACCEPTED",
+      "answer": "The two R3 figures and revised standalone LaTeX section satisfactorily address the substantive Package 309 scientific interpretation findings. Midpoint attribution is distinguished from independently isolated physical errors, the algebraically closing remainder is identified correctly, reconstructed history is acknowledged, first-increment sensitivity is disclosed, the M3b expression is corrected, the literature comparison is conditional on thickness normalization, and Cycle 22 is treated as a failed continuity transition requiring diagnostic termination. These materials are accepted as working thesis evidence within their stated limitations."
+    },
+    "Q3": {
+      "decision": "APPROVE",
+      "classification": "WAIT_FOR_AUTHORIZED_ACCESS",
+      "answer": "Yes. End the repeated offline correction cycle. Preserve Package 310 and the frozen Stage N implementation, retain the exact remaining execution-preflight checklist, and enter a clean WAIT state until legitimate university HPC access is officially restored or an authorized local Abaqus installation is verified. Once that condition is satisfied, request a narrowly bounded N1-only execution authorization. Do not start N2 or another broad offline development campaign."
+    }
+  },
+  "evidence": [
+    {
+      "id": "P310-EVIDENCE-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/310_method_c_case3_stage_n1_hpc_closure/stage_n1_hpc_closure.py",
+      "finding": "The inspected implementation contains explicit execution-record processing, original datacheck artifact hashing, receipt reopening, actual attempt-copy verification, immutable attempt-directory handling, atomic ledger operations, unique accepted-increment parsing and raw-output manifest construction."
+    },
+    {
+      "id": "P310-EVIDENCE-02",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/310_method_c_case3_stage_n1_hpc_closure/run_n1_datacheck_hpc.sh",
+      "finding": "The datacheck wrapper preserves historical evidence, creates a fresh attempt, verifies copied input and UEL hashes, records monitored execution and generates a datacheck receipt tied to the executed attempt files."
+    },
+    {
+      "id": "P310-EVIDENCE-03",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/310_method_c_case3_stage_n1_hpc_closure/submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs",
+      "finding": "The PBS wrapper verifies the datacheck receipt and solve-attempt files before launching Abaqus, specifies one CPU, requests 16 GB scheduler memory, implements the accepted-increment watchdog and collects authentic solver output artifacts."
+    },
+    {
+      "id": "P310-EVIDENCE-04",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/310_method_c_case3_stage_n1_hpc_closure/N2_CONDITIONAL_REQUIREMENTS_CHECKLIST.json",
+      "finding": "The outstanding N2 donor, transfer and receiver-generation requirements are explicitly deferred until an authentic N1 solution is available. The checklist correctly separates these issues from immediate N1 execution preparation."
+    },
+    {
+      "id": "P310-EVIDENCE-05",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/310_method_c_case3_stage_n1_hpc_closure/M1_MC_C3_STAGE_N1_PKG310_HPC_AUTHORIZATION.json",
+      "finding": "The candidate authorization remains OFFLINE_CANDIDATE_NOT_SUBMITTED_WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS. It proposes one N1 submission, one CPU, 16 GB memory, eight-hour walltime and automatic_retry=false. Telegram delivery remains UNRESOLVED."
+    },
+    {
+      "id": "P310-EVIDENCE-06",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "tests/unit/test_case3_package310_n1_closure.py",
+      "finding": "The inspected regression assertions cover missing execution records, cross-job and cross-reservation receipts, tampered original datacheck artifacts, altered UEL copies, duplicate accepted-increment records, process-group termination, duplicate reservations and raw-output collection."
+    },
+    {
+      "id": "P310-EVIDENCE-07",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "docs/validation/thesis_draft_case3_method_c_section_r3.tex",
+      "finding": "The revised thesis section incorporates the requested energy attribution, reconstructed-history, literature normalization, constitutive-scaling and historical continuity-failure qualifications."
+    },
+    {
+      "id": "P310-EVIDENCE-08",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/figures/fig_case3_pkg310_energy_variational_decomposition_r3.png",
+      "finding": "The actual commit-pinned R3 energy figure was retrieved and visually inspected. The midpoint attribution terminology, algebraic remainder, reconstructed-history qualification, corrected M3b expression and large first-increment sensitivity are present."
+    },
+    {
+      "id": "P310-EVIDENCE-09",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/figures/fig_case3_pkg310_literature_stiffness_scaling_r3.png",
+      "finding": "The actual commit-pinned R3 literature figure was retrieved and visually inspected. It distinguishes unit-thickness estimates from the conditionally comparable published total-force band and explicitly preserves the unresolved published parameter-response discrepancy."
+    },
+    {
+      "id": "P310-EVIDENCE-10",
+      "status": "REPORTED_ONLY",
+      "finding": "The reported 104/104 combined pytest results, five Package 310 tests, zero skipped tests, PowerShell governance checks, dry-run success and protected-artifact bitwise preservation were not independently rerun during this review."
+    }
+  ],
+  "package_310_n1_closure_assessment": {
+    "P309-HPC-RECEIPT-01": {
+      "status": "SUBSTANTIALLY_ADDRESSED_FINAL_PREFLIGHT_REQUIRED",
+      "finding": "The revised receipt validator reopens and rehashes the original DAT, MSG, stdout, execution record and executed input and UEL files. This is a material improvement over Package 309."
+    },
+    "P309-HPC-PROCESS-01": {
+      "status": "SUBSTANTIALLY_ADDRESSED_FINAL_PREFLIGHT_REQUIRED",
+      "finding": "Production receipt creation now requires an explicit execution record. The previous permissive default solver_process_exited=True has been removed."
+    },
+    "P309-HPC-WATCHDOG-02": {
+      "status": "SUBSTANTIALLY_ADDRESSED",
+      "finding": "The implementation now rejects duplicate accepted-increment records as progress and escalates POSIX termination to the complete process group rather than conditioning SIGKILL solely on parent-process activity."
+    },
+    "P309-HPC-LEDGER-01": {
+      "status": "SUBSTANTIALLY_ADDRESSED",
+      "finding": "Atomic ledger locking and replacement, separate reservation identities and lifecycle updates are implemented. Integration with actual externally authorized execution reservations remains a live preflight requirement."
+    },
+    "P309-HPC-COPY-01": {
+      "status": "IMPLEMENTED",
+      "finding": "Actual attempt-directory input and UEL files are hash-checked and the datacheck receipt records the executed copies rather than only their package-directory sources."
+    },
+    "P309-HPC-INTEGRATION-02-N1": {
+      "status": "OFFLINE_OUTPUT_COLLECTION_IMPLEMENTED",
+      "finding": "The N1 output collection routine explicitly requires STA, MSG, DAT, FIL and ODB files and mandatory UEL energy and state CSVs. This establishes a defined raw-output retrieval mechanism, not completion of the subsequent scientific audit."
+    },
+    "P309-HPC-N2-ONLY": {
+      "status": "CORRECTLY_DEFERRED",
+      "finding": "Complete donor-state authentication, receiver construction, causal indicator binding, common-point transfer verification and N2 scientific acceptance remain conditional on an authentic N1 result."
+    }
+  },
+  "final_n1_execution_preflight_findings": [
+    {
+      "id": "P310-PREFLIGHT-01",
+      "severity": "MANDATORY_BEFORE_N1_SOLVE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "verify_datacheck_receipt_for_solve_v3 conditionally checks the ledger only when the ledger file exists. It rejects FAILED and TERMINATED states but does not explicitly require the corresponding datacheck reservation to be COMPLETED.",
+      "required_action": "Require an existing matching N1_DC ledger reservation in COMPLETED status. Bind the exact reservation, receipt hash, execution-record hash, attempt directory and externally authorized transaction. Missing or incomplete ledger evidence must prevent solve launch.",
+      "requires_another_broad_offline_package": false
+    },
+    {
+      "id": "P310-PREFLIGHT-02",
+      "severity": "MANDATORY_BEFORE_N1_SOLVE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The execution record is reopened and hash-checked, but the inspected receipt-generation implementation does not explicitly compare its embedded attempt_id, reservation_id and stdout_sha256 with the current attempt and actual wrapper output. Missing launch timestamps can also bypass freshness comparisons.",
+      "required_action": "Require explicit matching execution identities, finite launch and exit timestamps, consistent return status, timeout absence and actual stdout hash parity. Require descendants_verified_dead=True rather than accepting a missing field. Confirm all original execution artifacts belong to the registered attempt directory."
+    },
+    {
+      "id": "P310-PREFLIGHT-03",
+      "severity": "MANDATORY_BEFORE_N1_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The datacheck wrapper invokes the generic accepted-increment watchdog without a STA path. The current CLI leaves accepted-increment monitoring enabled, so a datacheck lasting more than 1800 seconds would be classified as increment inactivity even though datacheck is not expected to advance physical solution increments.",
+      "required_action": "Use a separately justified finite datacheck wall-time limit. Do not apply a nonlinear accepted-increment inactivity criterion to a datacheck operation that produces no accepted physical increments. Preserve the two-hour accepted-increment and eight-hour wall limits for the actual nonlinear N1 solve."
+    },
+    {
+      "id": "P310-PREFLIGHT-04",
+      "severity": "MANDATORY_BEFORE_N1_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The candidate PBS script requires MC3_N1_DC_RESERVATION_ID, but the registered candidate command does not visibly supply that variable. The script also provides a generated fallback solve-reservation identifier.",
+      "required_action": "During final authorization, verify that the guarded execution controller provides the exact registered datacheck and solve reservation identities and deploys the package to the expected directory. Reject missing external authorization rather than relying on generated fallback identities. Confirm the complete registered launch sequence without issuing an unauthorized test submission."
+    },
+    {
+      "id": "P310-PREFLIGHT-05",
+      "severity": "MANDATORY_BEFORE_N1_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The PBS resource request is 16 GB and the Abaqus command also specifies memory=16 gb, leaving no explicit scheduler-allocation margin for the wrapper, runtime overhead and other processes.",
+      "required_action": "Verify the university cluster memory-accounting convention and preserve an appropriate margin between the scheduler allocation and Abaqus memory setting. Any resource adjustment must be recorded in the fresh bounded authorization. Do not infer sufficient runtime memory from the static Fortran BSS size."
+    },
+    {
+      "id": "P310-PREFLIGHT-06",
+      "severity": "MANDATORY_BEFORE_N1_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The Package 310 N1 input-deck hash differs from the Package 309 input-deck hash. A changed hash does not establish a physical modification, but bytewise preservation of the accepted model cannot be inferred solely from unchanged UEL hashes.",
+      "required_action": "Verify the reason for the input-deck hash change and confirm semantic equivalence to the frozen Stage N model, including coordinates, element connectivity, initial conditions, material parameters, boundary conditions, STATIC and RIKS definitions, requested outputs and prescribed stopping displacement. Preserve the existing strict serialized-deck checks."
+    },
+    {
+      "id": "P310-PREFLIGHT-07",
+      "severity": "MANDATORY_BEFORE_ACCEPTING_N1_OUTPUTS",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The raw-output collector checks existence, nonzero size, freshness and hashes. These checks do not establish successful scientific completion. Its readiness flag can be true without a separately verified accepted-increment completion or equilibrium audit.",
+      "required_action": "Treat ready_for_frozen_n1_audit as an artifact-availability classification only. Preserve and retrieve the actual execution record, stdout, STA, MSG, DAT, FIL, ODB, input deck and UEL state records. Use the existing frozen extraction and scientific audit routines, including the required FIL conversion if applicable, before classifying N1 as numerically accepted."
+    },
+    {
+      "id": "P310-PREFLIGHT-08",
+      "severity": "MANDATORY_RUNTIME_QUALIFICATION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The monitor initializes descendants_dead=True and explicitly probes process-group termination on watchdog timeout. Normal wrapper-process completion does not by itself establish that all descendant solver processes have terminated.",
+      "required_action": "Use the actual managed HPC process or scheduler evidence to establish complete job termination after both ordinary completion and watchdog termination. If process-tree status is ambiguous, preserve the attempt as unresolved and do not retry automatically."
+    }
+  ],
+  "preflight_scope_control": {
+    "decision": "NO_FURTHER_BROAD_OFFLINE_CAMPAIGN",
+    "interpretation": "The listed findings are narrow execution-qualification conditions. They do not reopen the accepted scientific formulation, the previous patch-level numerical achievements or the three offline scientific investigations.",
+    "implementation_timing": "Address them as part of the final authorization preflight when legitimate execution access becomes available. Preserve Package 310 as immutable evidence and record any necessary focused launcher amendment in the subsequently authorized execution package.",
+    "prohibited_scope_expansion": [
+      "Another comprehensive synthetic N1-to-N2 workflow redesign",
+      "Additional UEL development without new numerical evidence",
+      "New benchmark campaigns",
+      "New mortar fracture simulations",
+      "Repeated rewriting of accepted R3 scientific material",
+      "Repeated review handoffs containing unchanged offline evidence"
+    ]
+  },
+  "scientific_review": {
+    "investigation_A_energy_consistency": {
+      "decision": "APPROVE",
+      "issue_id": "CASE3-ENERGY-01",
+      "issue_status": "OPEN",
+      "classification": "ACCEPTED_PATCH_LEVEL_MIDPOINT_DIAGNOSTIC",
+      "accepted_results": {
+        "patch_nodes": 9,
+        "patch_elements": 6,
+        "nodal_snapshots": 34,
+        "first_increment_signed_gap_mJ": 0.3994,
+        "dense_tail_signed_gap_mJ": -0.5887,
+        "full_step_signed_gap_mJ": -0.1893,
+        "full_step_accumulated_absolute_gap_mJ": 0.9881,
+        "full_step_signed_gap_pct_external_work": -1.7,
+        "full_step_accumulated_absolute_gap_pct_external_work": 8.89,
+        "dense_tail_gap_pct_external_work": -33.22,
+        "dense_tail_gap_pct_mechanical_release": -17.78,
+        "dense_tail_centroid_GP_contribution_mJ": -0.3859,
+        "dense_tail_reconstructed_history_contribution_mJ": -0.2089,
+        "dense_tail_endpoint_midpoint_contribution_mJ": -0.1979,
+        "dense_tail_algebraic_closing_remainder_mJ": 0.204,
+        "first_increment_endpoint_midpoint_contribution_mJ": -41.0003,
+        "first_increment_algebraic_closing_remainder_mJ": 42.3891
+      },
+      "correction_assessment": {
+        "P309-A-01": "SATISFIED: The final contribution is explicitly identified as an algebraically closing remainder rather than an independently measured quadrature error.",
+        "P309-A-02": "SATISFIED: History is identified as reconstructed under the implemented update rule.",
+        "P309-A-03": "SATISFIED: The M3b figure expression is corrected to psi_plus_end minus psi_plus_mid.",
+        "P309-A-04": "SATISFIED: The large opposing first-increment contributions and sensitivity of the midpoint attribution are disclosed."
+      },
+      "scientific_conclusion": "The energy inconsistency is now substantially better understood. The offline calculations quantify important contributions on the verification patch and demonstrate that a relatively small signed cumulative residual can conceal larger incremental discrepancies. Energy consistency is not established on the full specimen, and the intrinsic mismatch between the mechanical degradation and phase-field driving discretizations has not been eliminated.",
+      "blocks_N1_execution": false,
+      "new_UEL_development_required_now": false
+    },
+    "investigation_B_cycle_22_force_collapse": {
+      "decision": "APPROVE",
+      "classification": "HISTORICAL_DIAGNOSTIC_ACCEPTED",
+      "issue_status": "PARTIALLY_RESOLVED_CAUSAL_MECHANISM_PENDING",
+      "accepted_results": {
+        "historical_transition": "1425070_C21_TO_C22",
+        "reported_same_mesh": true,
+        "physical_elements": 26611,
+        "fixed_load_force_drop_pct": -92.0322,
+        "projected_remaining_ligament_mm": 0.63671875,
+        "projected_remaining_ligament_over_l0": 2.2341,
+        "reported_damage_healing": -0.0749,
+        "raw_remote_artifacts": "PRESENT_REMOTE_ONLY",
+        "physical_severance_certified": false
+      },
+      "correction_assessment": "SATISFIED: The R3 thesis draft distinguishes diagnostic termination following a failed continuity gate from scientifically certified physical severance. It preserves the near-severance instability hypothesis, alternative explanations and missing raw evidence.",
+      "scientific_conclusion": "The existing historical evidence disfavors a newly generated nonmatching receiver mesh as the immediate necessary trigger of Cycle 22. It does not establish a unique physical instability mechanism. Historical potential continuation-cost reductions remain counterfactual, not realized performance gains from the corrected framework.",
+      "blocks_N1_execution": false,
+      "next_evidence": "Retrieve the existing raw C21/C22 artifacts when separately authorized university access is restored. Do not rerun historical simulations solely to resolve this offline diagnostic."
+    },
+    "investigation_C_literature_stiffness_scaling": {
+      "decision": "APPROVE",
+      "classification": "ACCEPTED_CONDITIONAL_LEADING_ORDER_EXPLANATION",
+      "issue_status": "PUBLISHED_PARAMETER_RESPONSE_REPRODUCIBILITY_QUESTION_OPEN",
+      "accepted_results": {
+        "repository_E_GPa": 210,
+        "repository_nu": 0.3,
+        "reported_mortar_E_GPa": 5.9827,
+        "reported_mortar_nu": 0.221,
+        "repository_FEM_initial_stiffness_kN_per_mm": 81.19603,
+        "repository_Abaqus_initial_stiffness_kN_per_mm": 81.19604,
+        "stiffness_scaling_estimate_plane_strain": 5.9901,
+        "stiffness_scaling_estimate_plane_stress": 6.1078,
+        "repository_peak_force_kN": 4.3333,
+        "repository_peak_displacement_mm": 0.05625,
+        "estimated_mortar_force_per_thickness_kN_per_mm": [
+          0.7095,
+          0.7234
+        ],
+        "estimated_mortar_peak_displacement_mm": [
+          0.337,
+          0.3436
+        ],
+        "reported_Pandey_Fig17a_total_force_peak_kN": [
+          0.68,
+          0.7
+        ],
+        "reported_Pandey_Fig17a_peak_displacement_mm": 0.37
+      },
+      "correction_assessment": {
+        "P309-C-01": "SATISFIED_AS_EVIDENCE_QUALIFICATION: Ambati's primary publication remains explicitly uninspected, and its peak metadata is not represented as independently verified.",
+        "P309-C-02": "SATISFIED: The R3 figure and thesis section explicitly identify the conditional thickness normalization required to compare unit-thickness predictions with the published total-force range.",
+        "P309-C-03": "SATISFIED_IN_SUBSTANCE: The exact constitutive-tensor scaling theorem now includes the essential matching formulation, degradation, history and transformed-loading assumptions. Exact equivalence remains explicitly unclaimed for the present comparison."
+      },
+      "scientific_conclusion": "The approximately sixfold discrepancy is strongly consistent with the difference in elastic stiffness. The reported initial linear FEM stiffness agrees with the repository Abaqus response, but this does not prove that the published Pandey and Kumar simulation used the material parameters stated in its text. Preserve the distinction between an approximate quantitative reconciliation and an independently reproduced literature solution.",
+      "material_parameter_changes_authorized": false,
+      "new_mortar_simulation_required_now": false,
+      "blocks_N1_execution": false
+    }
+  },
+  "publication_figure_review": [
+    {
+      "figure": "results/figures/fig_case3_pkg310_energy_variational_decomposition_r3.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "decision": "APPROVE",
+      "assessment": "The corrected figure clearly presents the measured patch energy trajectory, cumulative cancellation, first-increment sensitivity, midpoint-based contribution estimates and algebraically closing remainder. The distinction between patch-level results and historical specimen-scale results is maintained."
+    },
+    {
+      "figure": "results/figures/fig_case3_pkg310_literature_stiffness_scaling_r3.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "decision": "APPROVE",
+      "assessment": "The figure explicitly identifies the unit-thickness assumption, approximate scaling, differing constitutive parameters, unconfirmed published thickness convention and unresolved literature reproducibility question. It no longer implies an independently solved mortar fracture trajectory."
+    },
+    {
+      "figure": "results/figures/fig_case3_pkg309_c22_potential_avoided_cost_r2.png",
+      "visual_inspection": "DIRECTLY_VERIFIED_IN_PREDECESSOR_REVIEW",
+      "decision": "APPROVAL_RETAINED",
+      "assessment": "No new figure development is required for this historical diagnostic. Its existing failed-gate and counterfactual-cost qualifications remain appropriate."
+    }
+  ],
+  "thesis_draft_review": {
+    "file": "docs/validation/thesis_draft_case3_method_c_section_r3.tex",
+    "decision": "APPROVE_AS_SCIENTIFICALLY_QUALIFIED_WORKING_DRAFT",
+    "main_thesis_integration_authorized": false,
+    "assessment": "The R3 draft is accepted for subsequent thesis preparation within its stated evidence boundaries. No further substantive rewrite is required before obtaining authentic N1 numerical results. Primary literature verification and final document integration remain separate tasks.",
+    "recommended_thesis_framing": "Numerical defect diagnosis, constrained formulation development, patch verification, historical specimen-scale diagnostics and preparation for adaptive remeshing validation.",
+    "prohibited_claim": "Do not present Package 310 as completed full-specimen Method C validation."
+  },
+  "master_goal_assessment": {
+    "master_goal_status": "OPEN",
+    "original_hold_displacement_defect": "RESOLVED_IN_PREVIOUS_VERIFICATION",
+    "original_force_continuity_defect": "RESOLVED_FOR_PREVIOUSLY_TESTED_TRANSITIONS",
+    "authentic_nodal_damage_extraction": "RESOLVED",
+    "damage_bound_enforcement": "PATCH_VERIFIED",
+    "damage_irreversibility_formulation": "PATCH_VERIFIED",
+    "coupled_mechanical_phase_field_formulation": "PATCH_VERIFIED",
+    "authentic_solver_rollback": "PATCH_VERIFIED",
+    "coordinate_serialization_defect": "OFFLINE_CORRECTED_LIVE_DATACHECK_PENDING",
+    "stage_n_local_workflow": "FROZEN_PENDING_LEGITIMATE_EXECUTION_ACCESS",
+    "stage_n_hpc_workflow": "OFFLINE_PREPARED_FINAL_EXECUTION_PREFLIGHT_REQUIRED",
+    "energy_inconsistency": "SUBSTANTIALLY_DIAGNOSED_NOT_ELIMINATED",
+    "cycle_22_force_collapse": "HISTORICAL_DIAGNOSIS_ADVANCED_CAUSAL_MECHANISM_PENDING",
+    "literature_peak_force_discrepancy": "LEADING_ORDER_EXPLANATION_ACCEPTED_EXACT_REPRODUCTION_PENDING",
+    "full_geometry_constrained_N1": "NOT_EXECUTED",
+    "first_constrained_nonmatching_mesh_N2": "NOT_EXECUTED",
+    "multiple_constrained_adaptive_remeshing_cycles": "NOT_DEMONSTRATED",
+    "physical_fracture_completion": "NOT_CERTIFIED",
+    "complete_corrected_case3_method_c": "NOT_DEMONSTRATED",
+    "authorized_abaqus_execution_access": "BLOCKED",
+    "remaining_critical_path": [
+      "Restore legitimate Abaqus execution access",
+      "Complete the final N1-specific execution preflight",
+      "Perform the bounded N1 datacheck",
+      "Obtain the authentic full-specimen constrained N1 solution",
+      "Independently audit N1 equilibrium, damage, history and endpoint",
+      "Generate and verify the actual causal N2 receiver",
+      "Perform the bounded N2 remesh-and-continue simulation",
+      "Demonstrate repeated adaptive cycles and qualified fracture termination"
+    ],
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13"
+  },
+  "current_execution_authorization": {
+    "live_execution_authorized": false,
+    "local_abaqus_datachecks": 0,
+    "local_abaqus_solves": 0,
+    "hpc_ssh_connections": 0,
+    "hpc_pbs_submissions": 0,
+    "cumulative_pbs_submissions_preserve": 113,
+    "automatic_retry": false,
+    "protected_UEL_modifications_authorized": false,
+    "frozen_stage_n_modifications_authorized": false,
+    "material_parameter_changes_authorized": false,
+    "main_thesis_integration_authorized": false
+  },
+  "wait_state": {
+    "classification": "WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS",
+    "wait_is_not_goal_cancellation": true,
+    "wait_is_not_scientific_completion": true,
+    "blockers": [
+      "The university HPC is reportedly undergoing security maintenance.",
+      "Legitimate local Abaqus installation and license entitlement have not been independently established.",
+      "The final live execution environment and notification requirements remain unqualified."
+    ],
+    "reported_HPC_reopening_estimate": "2026-12-10",
+    "reopening_independently_confirmed": false,
+    "resume_conditions_any_of": [
+      "Official university confirmation that the HPC execution environment is available again.",
+      "Verified configuration of a legitimately authorized local Abaqus installation."
+    ],
+    "while_waiting": [
+      "Preserve the accepted research state and all immutable evidence.",
+      "Retain the final N1 execution-preflight checklist.",
+      "Do not generate additional speculative implementation packages.",
+      "Do not repeatedly dispatch unchanged WAIT handoffs.",
+      "Do not initiate unauthorized SSH connections, scheduler submissions or local Abaqus runs.",
+      "Do not reinterpret the estimated maintenance-end date as actual execution permission."
+    ],
+    "resume_operation": "Request fresh bounded N1-only execution authorization once a resume condition is genuinely satisfied."
+  },
+  "prospective_n1_execution_contract": {
+    "authorization_status": "CANDIDATE_ONLY_NOT_AUTHORIZED_BY_THIS_REVIEW",
+    "candidate_package": 310,
+    "candidate_PBS_job": "M1_MC_C3_STAGE_N1_P310",
+    "datacheck_job": "PK_C3_STAGE_N1_C0_CONSTR_DC",
+    "solver_job": "PK_C3_STAGE_N1_C0_CONSTR",
+    "maximum_candidate_datachecks": 1,
+    "maximum_candidate_solver_launches": 1,
+    "maximum_simultaneous_solver_runs": 1,
+    "candidate_HPC_solver_submissions": 1,
+    "candidate_CPUs": 1,
+    "candidate_scheduler_memory_GB": 16,
+    "candidate_solver_walltime_hours": 8,
+    "accepted_increment_inactivity_limit_hours": 2,
+    "automatic_retry": false,
+    "datacheck_accounting": "The fresh authorization must explicitly register the datacheck execution location, resource allocation, reservation and any scheduler submission it requires. A datacheck PBS submission is not an uncounted operation.",
+    "reference_UEL_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "candidate_input_sha256": "0ECB8D1FABE9E30BCCA4C5773DE1C327E93C82803BC951272280CF0197F257E6",
+    "expected_model": {
+      "physical_elements": 4671,
+      "phase_nodes": 4812,
+      "Gauss_points": 18297,
+      "E_kN_per_mm2": 210,
+      "nu": 0.3,
+      "Gc_kN_per_mm": 0.00228,
+      "l0_mm": 0.285,
+      "k_res": 1e-7,
+      "thickness_mm": 1,
+      "STATIC_target_u2_mm": 0.05,
+      "RIKS_stopping_target_u2_mm": 0.0575
+    },
+    "mandatory_preconditions": [
+      "Verify legitimate execution access and license entitlement.",
+      "Complete the narrow P310 final execution-preflight findings.",
+      "Verify semantic equivalence to the frozen Stage N model.",
+      "Verify live compiler, Abaqus module, scratch and memory resources.",
+      "Qualify the required notification mechanism without fabricating receipts.",
+      "Register exact immutable artifact hashes and authorized reservation identities.",
+      "Preserve the frozen prospective scientific acceptance criteria.",
+      "Execute only through the existing guarded controller.",
+      "Prevent duplicate or conflicting execution.",
+      "Require successful authentic datacheck before launching the solve."
+    ],
+    "scientific_acceptance_requirements": {
+      "phase_stationarity_inf_max_kNmm": 1e-6,
+      "projection_residual_inf_max_kNmm": 1e-6,
+      "mechanical_free_DOF_residual_inf_max_kN": 1e-7,
+      "mechanical_Dirichlet_RF_residual_inf_max_kN": 1e-7,
+      "mechanical_RP_coupling_abs_residual_max_kN": 1e-7,
+      "MPC_kinematic_error_max_mm": 1e-12,
+      "damage_feasibility_tolerance": 1e-7,
+      "required_exact_raw_terminal_damage_range_for_N2": [
+        0,
+        1
+      ],
+      "damage_driver_threshold": 0.5,
+      "require_actual_prospective_endpoint_completion": true,
+      "require_authentic_chronological_damage_irreversibility": true,
+      "require_authentic_Gauss_point_history_audit": true,
+      "require_signed_chronological_energy_accounting": true,
+      "require_complete_terminal_donor_provenance": true,
+      "allow_retrospective_threshold_relaxation": false,
+      "allow_silent_damage_clipping": false
+    },
+    "required_return_evidence": [
+      "Live authorization and resource qualification evidence",
+      "Exact execution reservation and immutable attempt manifests",
+      "Authentic datacheck receipt and underlying solver artifacts",
+      "Complete solver execution record and termination status",
+      "STA, MSG, DAT, FIL and ODB artifacts",
+      "Authentic accepted-increment and cutback chronology",
+      "Nodal displacement, damage and multiplier extraction",
+      "Independent coupled equilibrium and complementarity audits",
+      "Chronological damage irreversibility and Gauss-point history audits",
+      "Actual prescribed endpoint status",
+      "Signed external-work and internal-energy accounting",
+      "Complete terminal donor-state and physical-mesh artifact hashes",
+      "Authentic specimen-scale mesh, damage and force-displacement figures",
+      "CPU time, walltime, active equations and equilibrium iterations"
+    ],
+    "N2_authorized": false,
+    "N3_or_multicycle_execution_authorized": false
+  },
+  "strategic_direction": {
+    "decision": "STOP_OFFLINE_EXPANSION_AND_PRIORITIZE_NUMERICAL_EVIDENCE",
+    "reason": "The central scientific uncertainty can no longer be resolved through additional launcher development, synthetic fixtures or repeated analysis of the same historical data. Authentic specimen-scale constrained N1 execution is now the decisive experiment.",
+    "priority_after_access_restoration": "N1_FIRST",
+    "conditional_followup": "N2_ONLY_AFTER_INDEPENDENT_N1_ACCEPTANCE",
+    "deadline_policy": "The December 13 research freeze does not justify bypassing numerical, physical, licensing or execution-provenance acceptance gates. If access or solver convergence prevents completion, preserve a defensible partial research result and report the exact unresolved limitation.",
+    "current_recommendation": "Do not create Package 311 merely to continue the offline loop. Resume implementation only for the narrow execution-preflight requirements and subsequently observed numerical evidence."
+  },
+  "review_limitations": "Selected commit-pinned Package 310 source files, candidate authorization, package manifest, N2 checklist, test assertions, revised thesis section and both R3 PNG figures were directly inspected. I did not independently rerun the reported 104-test regression suite, execute the watchdog tests, run the PowerShell controller, recompute every supplied SHA-256 hash, run Abaqus, compile the LaTeX draft, inspect the raw remote C21/C22 files or verify official HPC maintenance completion. The previous numerical datasets were not independently recomputed during this closeout review. Ambati's primary reference figure remains uninspected. Package 310 is therefore approved as an offline research closeout and execution-preparation candidate, not as a validated specimen-scale solver result or unconditional execution authorization. The decision to stop broad offline development is intentional and reflects the approaching research freeze and the greater scientific value of obtaining authentic N1 results.",
+  "next_instruction_to_antigravity": "ENTER WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS NOW. Close the bounded offline preparation campaign without closing METHOD_C_NORMAL_BASELINE_RESOLUTION_V1. Preserve commit 2086c6806de36b87166d728c24a041d10028563d, frozen Stage N commit 199a50dec, Packages 304, 307, 308, 309 and 310, all protected UELs, the shared transfer engine, historical numerical evidence and the existing main thesis directory. Accept the R3 scientific corrections and retain CASE3-ENERGY-01 OPEN, the Cycle 22 causal mechanism conditional, and the literature comparison as an approximate stiffness-based reconciliation. Record P310-PREFLIGHT-01 through P310-PREFLIGHT-08 as the mandatory final N1 execution-preflight checklist. Do not initiate another comprehensive offline package, speculative UEL redesign, benchmark campaign, thesis rewrite or repeated unchanged review handoff. Preserve zero new local Abaqus datachecks, zero local solves, zero HPC SSH connections, zero PBS submissions, cumulative PBS count 113 and automatic_retry=false. Resume only after official university HPC availability is confirmed or a legitimately authorized local Abaqus installation is verified. At that point, complete the narrowly scoped final execution preflight and request fresh bounded N1-only authorization identifying the exact datacheck and solver operations, platform, resources, artifact hashes and accounting. Execute neither N1 nor N2 under this offline approval. Once N1 is separately authorized and executed, return its authentic numerical evidence for independent review before any causal N2 receiver preparation or execution authorization. Keep the master goal OPEN throughout.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "wait",
+    "numerical_uncertainty": "The principal remaining numerical uncertainty is whether the accepted coupled constrained formulation converges on the complete Case 3 specimen through its prescribed 0.0575 mm RIKS endpoint while satisfying equilibrium, complementarity, chronological irreversibility and exact raw terminal damage admissibility. The first causal nonmatching-mesh transfer and advancing continuation remain unexecuted. Legitimate execution access, final execution-preflight conditions and live notification qualification remain pending.",
+    "expected_numerical_result": "Preserve the immutable offline research closeout with master_goal_status=OPEN, zero new executions, zero HPC SSH connections, zero PBS submissions and cumulative PBS count 113. After genuinely verified restoration of authorized Abaqus access, complete the focused N1 preflight and submit a fresh bounded N1-only execution authorization request. No new numerical result is claimed during the WAIT operation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
