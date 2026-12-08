@@ -1,0 +1,13 @@
+# Session Closeout — Case 3 Stage K Package 304 Lossless Rollback & Authentic C0 U3 Audit (`2026-12-08`)
+
+- **Agent**: `gemini-antigravity`
+- **Branch**: `agy/gap-f1640-10-r1-implementation`
+- **Starting Commit**: `3248377f98f37eb24ccca3b5ebf67384ff193d1d`
+- **Authorization**: `HND-METHODC-CASE3-STAGEJ-LOCAL-20261208-001` (`APPROVE`, `master_goal_status = OPEN`, transaction `3BC27531...`).
+- **Execution Environment**: Local Windows 11 PC (`Abaqus 2024 RELr426 190762`, `ifx 2026.0.0`, live RAM `11.05/23.35 GB`, disk `D:` `52.61 GB`, `1` CPU serial sequential; `2/3` local DCs used, `2/3` solves used [`1` DC and `1` solve preserved unspent], `0` HPC PBS submissions, `0` SSH connections, `cumulative_pbs_submissions = 113` preserved).
+
+## Summary of Work & Results
+1. **Isolated Package `304_method_c_case3_uel_v3_r2`** (`f42_mixed_uel_v3_r2.for` `DF936C9F...`): Minimal surgical revision addressing `V303-COMMIT-01..03`, `V303-SWEEP-01`, `V303-ROLLBACK-AUDIT-01`, `V303-SCALE-01`, and `V303-UNITS-02` (`1 kN*mm = 1.0 J = 1000 mJ`) while preserving Package 303 physics and all frozen baselines unchanged. `K0` compiled `ifx /check:bounds` (`PASS_R2_SUITE` + 4 negative `XIT` exit `42`) and offline regression tests PASS.
+2. **K1 Authentic Cutback & Lossless Array Rollback (`PASS`, 1 DC + 1 solve)**: Completed `0.005 -> 0.08000 mm` (`14` accepted increments, `4` authentic `.sta` rejected attempts `S2 I1 1U..4U`, `5/5` lossless array-level rollback pairs across `9` nodes & `12` GPs with `0.0` restoration error and 100% SHA-256 bit-exact match; `max ||r_d+lam|| = 1.619e-9`, `||R_u-RF||_18 = 3.583e-8`).
+3. **K2 Authentic `C0` Donor Reproduction (`PASS_REPRODUCED / DONOR_RAW_INADMISSIBLE`, 1 DC + 1 solve)**: Exact parity to historical `PK_METHOD_C_CASE3_COARSE_JOB1` (`4,671` physical elems, frozen UEL `CE8D5EDC...`, `+4` `*NODE PRINT U3` lines, Solve CPU `76.0 s`): `S2 I12` `u2 = 0.05611011 mm` (`diff -1.34e-10`), `RF2 = 4.2419791 kN` (`diff -2.22e-8`). Complete `4,812/4,812` authentic raw nodal `U3` spans `[-7.7819363e-5, 1.0052879]` (`19 < 0`, `3 > 1`, `max |U3 - d_SDV1| = 0.097695`), failing strict admissibility without clipping.
+4. **K3 (`NOT_EXECUTED`, 1 DC & 1 solve preserved) & K4 (`PASS / Energy Gate OPEN`)**: Strictly honored `K2 critical_feasibility_branch`; verified `V303-SCALE-01` topology on both `4,671`-elem C0 (`4,812` U5 nodes) and `6,835`-elem C1 (`6,966` U5 nodes); corrected `J2-MECH-MAX-01` (`9.249e-8 kN`); quantified J2 first advancing interval (`84.05%` of `W_ext = 0.011114 J`); prepared Stage L proposal (`L1` constrained `C0_CONSTR` donor + conditional `L2` `C0_CONSTR -> C1_CONSTR`).

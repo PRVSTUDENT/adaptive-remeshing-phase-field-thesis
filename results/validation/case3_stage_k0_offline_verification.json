@@ -1,0 +1,57 @@
+{
+  "stage": "K0_preserve_and_prepare",
+  "package": "304_method_c_case3_uel_v3_r2",
+  "status": "PASS",
+  "solver_budget_used": {
+    "datachecks": 0,
+    "solves": 0
+  },
+  "live_environment_verified_before_stage_k": {
+    "platform": "LOCAL_WINDOWS_PC",
+    "abaqus": "Abaqus 2024 RELr426 190762",
+    "compiler": "Intel Fortran ifx 2026.0.0 Build 20260331 (/O2 /fixed /check:bounds)",
+    "ram_free_gb": 11.05,
+    "ram_total_gb": 23.35,
+    "disk_free_gb_D": 52.61
+  },
+  "units": {
+    "length": "mm",
+    "displacement": "mm",
+    "force": "kN",
+    "youngs_modulus": "kN/mm^2 (1 GPa = 1 kN/mm^2)",
+    "fracture_toughness_Gc": "kN/mm",
+    "adopted_thickness": "1.0 mm (plane strain)",
+    "total_energy_at_t1mm": "kN*mm (1 kN*mm = 1.0 J = 1000 mJ)",
+    "energy_per_unit_thickness": "kN*mm/mm = kN (1 J/mm)",
+    "phase_residual_and_multiplier_at_t1mm": "kN*mm (1 J generalized force conjugate to dimensionless d)",
+    "stress": "kN/mm^2 (GPa)"
+  },
+  "protected_sources_preserved": {
+    "frozen_uel_290_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "capacity_uel_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+    "gp_engine_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "pkg303_uel_v3_sha256": "D594E41B565FE189D196FF1B11BB6B58961A652EF43AB46B20133586C7B18018",
+    "pkg304_uel_v3_r2_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "pkg304_manifest_sha256": "ACF5250A84460164DF149169A074044CC0719B85153D6E9FF34CA8095FD3FBB6"
+  },
+  "v303_findings_addressed": {
+    "V303-COMMIT-01": "Internal LOP=2 gate accurately scoped as phase-KKT & admissibility gate combined with Abaqus mechanical convergence; independent full mechanical equilibrium audit retained at every increment.",
+    "V303-COMMIT-02": "Dimensionless COMMIT_FEAS_TOL (U5 PROPS(11), default 1e-9) completely decoupled from dimensional COMMIT_STAT_TOL (PROPS(10)); NEG_FEAS_SEPARATE rejected d=lb-5e-9 with S_TOL=1e-6 (XIT exit 42).",
+    "V303-COMMIT-03": "Raw SV_NODE_D_COMMITTED preserved without clipping; next-increment LB bounded by MIN(UB, MAX(LB, D_VAL)) with explicit LB<=UB assertion; verified on d=1+5e-10, d=lb-5e-10, and lb=ub=1.0.",
+    "V303-SWEEP-01": "Explicit deck-expected N_PHYS (PROPS(6)) and N_U5_EXPECTED (U5 PROPS(12)) verified against N_EL_INIT_CNT, N_U5_INIT_CNT, and SWEEP_EL_CNT; NEG_MISS_TAIL, NEG_MISS_INTERIOR, NEG_INCOMP_SWEEP all exit 42.",
+    "V303-ROLLBACK-AUDIT-01": "Lossless ES24.16E3 per-node (d, lb, ub, lam) and per-GP (H, phase) snapshots emitted to uel_rollback_snapshots.csv via DUMP_V3_SNAPSHOT (U5 PROPS(13)=1.0); verified 0.0 error & exact SHA-256 match.",
+    "V303-SCALE-01": "Full-scale topology validator verified on both actual 4,671-element C0 and 6,835-element C1 meshes (detJ>0, coincident slit/notch nodes distinct, RP excluded, unique U5 bijection).",
+    "V303-UNITS-02": "Corrected 1 kN*mm = 1000 N * 0.001 m = 1.0 J = 1000 mJ across Package 304 criteria, code, audits, and report without rescaling native numerical values."
+  },
+  "compiled_fortran_r2_unit_tests": {
+    "PASS_R2_SUITE_exit_code": 0,
+    "FORTRAN_SNAP_VERIFY_exact_hash_match": true,
+    "FORTRAN_SNAP_VERIFY_h_exc_discarded": 99.0,
+    "FORTRAN_SNAP_VERIFY_d_err": 0.0,
+    "FORTRAN_SNAP_VERIFY_h_err": 0.0,
+    "NEG_FEAS_SEPARATE_xit_code": 42,
+    "NEG_MISS_TAIL_xit_code": 42,
+    "NEG_MISS_INTERIOR_xit_code": 42,
+    "NEG_INCOMP_SWEEP_xit_code": 42
+  }
+}

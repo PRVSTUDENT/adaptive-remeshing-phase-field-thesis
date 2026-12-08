@@ -1,0 +1,779 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-STAGEJ-LOCAL-20261208-001",
+  "task_id": "METHOD-C-CASE3-DEFECT-RESOLUTION-LOCAL-VALIDATION-20261207",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVED for bounded Stage K execution. Package 303 represents a major numerical breakthrough in the Case 3 defect-resolution campaign. The combined Q4/T3 formulation resolves the previously demonstrated stale-history coupling defect on the controlled mixed-element patch, reducing the Step-2 phase stationarity residual from approximately 0.0320113 to 1.38959e-9. Continuous constrained RIKS now demonstrates meaningful displacement advancement, substantial mechanical softening, six dynamic active-set transitions and damage irreversibility throughout the reported accepted sequence. Independent inspection of all 34 chronological numerical records confirms zero extracted nodal healing and exact agreement between each increment's recorded lower bound and the preceding accepted nodal damage. These results justify moving toward the first constrained Case 3 remesh-and-continue experiment. However, actual Abaqus rollback remains unqualified because J3 failed during preprocessing, authentic C0 donor damage remains unavailable, and the advancing energy balance remains unresolved. Authorize the requested three-datacheck, three-solve Stage K campaign, with strict prerequisites and focused corrections. Do not reopen already accepted small-patch experiments unnecessarily.",
+  "independent_artifact_review": {
+    "commit": "3248377f98f37eb24ccca3b5ebf67384ff193d1d",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "directly_inspected_artifacts": [
+      "docs/validation/METHOD_C_CASE3_STAGE_J_PACKAGE303_REPORT.md",
+      "models/pandey_kumar_mode1/303_method_c_case3_uel_v3_r1/f42_mixed_uel_v3.for",
+      "models/pandey_kumar_mode1/303_method_c_case3_uel_v3_r1/case3_uel_v3_r1.py",
+      "models/pandey_kumar_mode1/303_method_c_case3_uel_v3_r1/PROSPECTIVE_ACCEPTANCE_CRITERIA.json",
+      "results/validation/case3_stage_j0_offline_verification.json",
+      "results/validation/case3_stage_j1_static_probe.json",
+      "results/validation/case3_stage_j2_riks_probe.json",
+      "results/validation/case3_stage_j3_rollback_probe.json",
+      "results/validation/case3_stage_j5_energy_consistency.json",
+      "scripts/validation/run_case3_stage_j2_j3_probes.py"
+    ],
+    "visual_inspection": {
+      "fig_case3_stage_j1_j2_coupled_kkt_and_riks.png": "DIRECTLY_INSPECTED",
+      "fig_case3_stage_j5_energy_and_defect_status.png": "DIRECTLY_INSPECTED"
+    },
+    "independent_numerical_recalculation": {
+      "chronological_J2_records": 34,
+      "records_reporting_pass": 34,
+      "minimum_incremental_nodal_damage_change": 0,
+      "maximum_difference_between_recorded_lower_bound_and_previous_damage": 0,
+      "maximum_phase_stationarity_residual": 3.5420646650116683e-09,
+      "maximum_mechanical_free_DOF_residual_kN": 9.249286730961259e-08,
+      "classification": "DIRECTLY_VERIFIED_FROM_COMMITTED_NUMERICAL_RECORDS"
+    },
+    "verification_boundary": "The commit-pinned source code, numerical records, acceptance criteria, experiment driver and both original figures were directly retrieved and inspected. Chronological damage monotonicity and maximum residuals were independently recalculated from the committed J2 records. Full SHA-256 manifest recalculation, original ODB inspection, compiler reproduction, Abaqus execution and pytest reproduction were not performed. The committed numerical evidence is independently reviewed but not independently reproduced by a second solver execution."
+  },
+  "answers_to_review_questions": {
+    "question_1": {
+      "decision": "APPROVE_WITH_TESTED_SCOPE",
+      "answer": "Accept J0, J1 and J2 as strong verification of the same-state combined formulation on the nine-node mixed Q4/T3 patch. The previous stale-history defect is resolved within this demonstrated scope, and meaningful continuous constrained RIKS softening with dynamic active-set transitions is supported by the chronological records. This does not yet establish full Case 3 adaptive-remeshing capability."
+    },
+    "question_2": {
+      "decision": "APPROVE_WITH_ENERGY_AND_METADATA_QUALIFICATIONS",
+      "answer": "Accept the preservation of the failed J3 datacheck, the decision not to retry automatically, the unused execution allocation and the corrected Stage I accounting. Accept J5 as an improved energy diagnostic, not as quantitative closure of the constitutive energy discrepancy."
+    },
+    "question_3": {
+      "decision": "APPROVE_BOUNDED_STAGE_K",
+      "answer": "Authorize up to three new local datachecks and three sequential single-CPU local solves for rollback validation, authentic C0 donor reproduction and a conditional constrained C0-to-C1 checkpoint. K3 must not execute unless the preceding rollback and donor gates pass."
+    }
+  },
+  "stage_J0_combined_formulation_review": {
+    "decision": "APPROVE_MATHEMATICAL_AND_IMPLEMENTATION_BASIS",
+    "status": "SUPPORTED_BY_DIRECT_SOURCE_INSPECTION_AND_REPORTED_COMPILED_TESTS",
+    "architecture": {
+      "quadrilateral_combined_element": "JTYPE=11, Q4, 12 physical DOFs",
+      "triangular_combined_element": "JTYPE=13, T3, 9 physical DOFs",
+      "nodal_constraint_element": "JTYPE=5, U5, damage and signed multiplier",
+      "physical_unknowns": "u1, u2, d",
+      "signed_multiplier": "lambda=lambda_U-lambda_L",
+      "history_update": "H_trial=max(H_committed,psi_plus(u_trial))",
+      "coupled_tangent": [
+        "K_uu",
+        "K_ud",
+        "K_du",
+        "K_dd"
+      ]
+    },
+    "reported_finite_difference_tangent_errors": {
+      "Q4_active_positive_trace": 3.382e-11,
+      "Q4_active_negative_trace": 6.158e-11,
+      "Q4_inactive_history": 8.577e-11,
+      "T3_active_history": 4.952e-11,
+      "T3_inactive_history": 5.975e-11,
+      "prospective_absolute_tolerance": 1e-08
+    },
+    "reported_negative_tests": {
+      "NaN_rejection": "PASS",
+      "infinity_rejection": "PASS",
+      "stale_residual_rejection": "PASS",
+      "detected_stale_residual": 2.992440318302391e-05,
+      "expected_rejection_exit_code": 42
+    },
+    "reported_regressions": {
+      "case3_pytest": "57 of 57 PASS",
+      "package303_offline_tests": "6 of 6 PASS",
+      "bridge_research_contract": "49 of 49 PASS",
+      "other_governance_suites": "REPORTED_PASS"
+    },
+    "scientific_conclusions": [
+      "Evaluating displacement, damage and history within one combined element removes the specific cross-element stale-history dependency observed in Package 302.",
+      "The four-block tangent is the appropriate derivative structure for the resulting coupled nonlinear residual.",
+      "The separate U5 element remains a mathematically defensible global nodal constraint contribution.",
+      "Preserving the original centroid degradation and GP history-driving equations isolates the coupling correction from a separate constitutive energy-model redesign.",
+      "The history correction prevents intermediate Newton-iterate maxima from automatically contaminating the accepted history.",
+      "The combined equations need not derive from one common discrete energy potential merely because their residual and tangent are evaluated consistently."
+    ]
+  },
+  "stage_J1_STATIC_review": {
+    "decision": "APPROVE_COMPLETE_SMALL_PATCH_STATIC_PATH",
+    "status": "PASS_SUPPORTED_BY_COMMITTED_CHRONOLOGICAL_EVIDENCE",
+    "comparison": {
+      "Package302_previous_failed_step2_residual": 0.032011302433511024,
+      "Package303_corrected_step2_residual": 1.3895905663120767e-09,
+      "approximate_residual_reduction_factor": 23036500,
+      "strict_stationarity_threshold": 1e-07
+    },
+    "step_1": {
+      "u2_mm": 0.01,
+      "phase_stationarity_inf": 3.395416680023605e-10,
+      "mechanical_equilibrium_inf_kN": 2.524587573715653e-09,
+      "reference_damage_difference_inf": 4.665475339393765e-09,
+      "classification": "PASS"
+    },
+    "step_2": {
+      "u2_mm": 0.045,
+      "phase_stationarity_inf": 1.3895905663120767e-09,
+      "mechanical_equilibrium_inf_kN": 1.2e-09,
+      "reference_damage_difference_inf": 3.737e-09,
+      "classification": "PASS"
+    },
+    "step_3": {
+      "u2_mm": 0.065,
+      "phase_stationarity_inf": 8.857476085054328e-10,
+      "mechanical_equilibrium_inf_kN": 3.9421157484176295e-10,
+      "reference_damage_difference_inf": 2.3957237305083368e-09,
+      "classification": "PASS"
+    },
+    "interpretation": "Unlike Package 302, the complete three-step chronological STATIC sequence satisfies the reported strict phase equilibrium, mechanical equilibrium, admissibility and independent fixed-history PDAS reference comparisons. The earlier stale-history failure is resolved on this patch.",
+    "scope": "Accept the demonstrated small-patch formulation. Do not require additional identical STATIC experiments unless a relevant source change or numerical regression occurs."
+  },
+  "stage_J2_continuous_RIKS_review": {
+    "decision": "APPROVE_SMALL_PATCH_CONTINUOUS_CONSTRAINED_RIKS",
+    "status": "MAJOR_MILESTONE_ACHIEVED",
+    "pre_equilibration": {
+      "displacement_mm": 0.005,
+      "reaction_force_kN": 1.45760791,
+      "phase_stationarity_inf": 3.2330240698139057e-11
+    },
+    "advancement": {
+      "continuous_RIKS_increments": 33,
+      "total_accepted_records_including_hold": 34,
+      "first_actual_RIKS_displacement_mm": 0.016284948,
+      "terminal_displacement_mm": 0.088110778,
+      "total_advancement_mm": 0.083110778,
+      "first_RIKS_LPF": 0.1411,
+      "terminal_RIKS_LPF": 1.039,
+      "terminal_reaction_force_kN": 0.0016795151000000002,
+      "force_drop_relative_to_hold_pct": 99.8848,
+      "dynamic_active_set_transitions": 6,
+      "reported_cutbacks": 0
+    },
+    "independently_recomputed_damage_and_equilibrium_metrics": {
+      "maximum_phase_stationarity_inf": 3.5420646650116683e-09,
+      "maximum_mechanical_free_DOF_residual_kN": 9.249286730961259e-08,
+      "minimum_chronological_damage_increment": 0,
+      "maximum_previous_damage_vs_next_lower_bound_difference": 0,
+      "all_34_records_report_pass": true,
+      "phase_stationarity_gate": "PASS",
+      "mechanical_equilibrium_gate": "PASS",
+      "nodal_irreversibility_gate": "PASS_AT_REPORTED_EXTRACTION_PRECISION",
+      "dynamic_active_set_gate": "PASS",
+      "meaningful_advancement_gate": "PASS",
+      "softening_gate": "PASS"
+    },
+    "important_metadata_correction": {
+      "id": "J2-MECH-MAX-01",
+      "issue": "The Stage J handoff and report state a maximum free mechanical residual of approximately 1.98e-9 kN. The actual J2 JSON summary and independent maximum across the chronological records give 9.249286730961259e-8 kN.",
+      "required_fix": "Report the actual maximum over all 34 accepted records. The result still satisfies the prospectively frozen 1e-7 kN mechanical equilibrium criterion, but it is substantially closer to that limit.",
+      "gate_change": false
+    },
+    "remaining_limitations": [
+      "Displacement reversal and unloading under the constrained RIKS formulation have not been independently demonstrated.",
+      "The first advancing RIKS increment contains a relatively large displacement and damage change.",
+      "No authentic cutback occurred in J2.",
+      "The experiment uses a very small mixed-element patch rather than the Case 3 specimen.",
+      "The force collapse demonstrates patch softening, not complete Case 3 ligament severance.",
+      "Nonmatching-mesh damage transfer is not exercised by this experiment."
+    ],
+    "scientific_conclusion": "The signed-multiplier constrained formulation has progressed from a mathematical prototype to a functioning coupled continuous-RIKS small-patch implementation. The previous Stage I RIKS stagnation is resolved within this tested configuration."
+  },
+  "additional_focused_source_findings": [
+    {
+      "id": "V303-COMMIT-01",
+      "priority": "HIGH",
+      "source": "Package 303 UEXTERNALDB LOP=2",
+      "issue": "The internal commit gate independently assembles and checks the physical phase stationarity residual and U5 projection residual. It does not independently assemble the complete mechanical equilibrium residual against all applied loads, reactions and multipoint constraints.",
+      "required_action": "Describe the internal gate accurately as a phase-KKT and admissibility gate combined with Abaqus mechanical convergence. Retain the independent mechanical equilibrium audit for every scientifically accepted increment. If the external audit fails, that state and its descendants must not be used as qualified donor states.",
+      "scope": "Do not initiate a broad mechanical solver redesign solely because this separate independent audit is required."
+    },
+    {
+      "id": "V303-COMMIT-02",
+      "priority": "HIGH",
+      "issue": "The Fortran feasibility guard uses max(FEAS_GUARD,0.1*S_TOL), with FEAS_GUARD=1e-8. This couples a dimensionless damage tolerance to the dimensional phase residual tolerance and may be looser than the 1e-9 STATIC criterion.",
+      "required_action": "Separate the dimensionless damage feasibility criterion from the generalized phase residual tolerance. Preserve the existing prospective STATIC, RIKS and Case 3 numerical thresholds. Test strict commit rejection without relying on unit-inconsistent tolerance scaling."
+    },
+    {
+      "id": "V303-COMMIT-03",
+      "priority": "HIGH",
+      "issue": "The commit logic no longer clips the lower bound. However, it can accept d slightly above the upper bound within its numerical feasibility guard, and subsequently assign that raw value to the committed lower bound. This can create lb>ub for the next increment.",
+      "required_action": "Define a mathematically consistent treatment of finite-precision bounds before K3. Detect infeasible committed intervals explicitly. Preserve raw solver values and distinguish admissible numerical tolerance handling from hidden damage clipping. Add boundary cases with d just above one, d just below the prior lower bound, and an exactly equal lower and upper bound."
+    },
+    {
+      "id": "V303-SWEEP-01",
+      "priority": "HIGH",
+      "issue": "The sweep-completeness check derives the expected count from the maximum initialized physical-element and U5 slot indices. The sweep reset is triggered by repeat visitation of an element slot. This does not by itself establish the expected full model topology or guarantee that every supported Abaqus call pattern forms a complete consistent sweep.",
+      "required_action": "Before full Case 3 execution, authenticate expected physical-element and nodal constraint counts independently from the generated deck. Test missing tail slots, missing interior slots, duplicate visits, mixed element order, incomplete sweeps and the actual RIKS residual-call sequence. Preserve serial execution.",
+      "restriction": "Do not claim universal order independence solely from the successful nine-node experiment."
+    },
+    {
+      "id": "V303-ROLLBACK-AUDIT-01",
+      "priority": "CRITICAL_FOR_K1",
+      "issue": "The existing J3 driver matches rollback records and computes restoration metrics from the published rollback audit representation. The visible Fortran audit contains aggregate extrema rather than complete accepted and rejected arrays. Aggregate agreement cannot establish the previously required per-node and per-GP restoration tolerance.",
+      "required_action": "Add lossless array-level rollback evidence, or independently verifiable full-state snapshots plus numerical difference records, before executing the corrected rollback experiment. Include damage, lower bounds, multipliers, history and all relevant committed shared state."
+    },
+    {
+      "id": "V303-SCALE-01",
+      "priority": "HIGH_BEFORE_K3",
+      "issue": "The combined element's U5 slot association uses stored integer-valued SVARS entries. Successful mapping on the nine-node patch does not establish correct full-scale mapping across all Case 3 nodes, duplicate notch coordinates and companion visualization elements.",
+      "required_action": "Validate complete element-to-node-slot connectivity against the actual 6835-element receiver mesh. Verify unique physical node identifiers, correct triangle and quadrilateral ordering, visualization labels, state-variable indexing and array capacity. Reject missing or ambiguous mappings before datacheck."
+    },
+    {
+      "id": "V303-UNITS-02",
+      "priority": "MEDIUM",
+      "issue": "The Stage J report and numerical metadata describe kN*mm as mJ. This is dimensionally incorrect.",
+      "required_correction": "1 kN*mm = 1000 N * 0.001 m = 1 J, not 1 mJ. Therefore 0.0111138019 kN*mm equals 0.0111138019 J, or 11.1138019 mJ. Correct unit metadata without rescaling native numerical values.",
+      "additional_requirement": "Distinguish total integrated energy at the adopted 1 mm thickness from energy per unit thickness. Keep generalized phase residuals and multipliers in the corresponding consistent units."
+    }
+  ],
+  "stage_J3_rollback_review": {
+    "decision": "APPROVE_FAILURE_PRESERVATION_AUTHORIZE_CORRECTED_DIAGNOSTIC",
+    "status": "FAIL_DATACHECK_NO_SOLVER_EXECUTION",
+    "reported_datacheck_attempts": 1,
+    "reported_solver_launches": 0,
+    "directly_inspected_failure_record": "results/validation/case3_stage_j3_rollback_probe.json",
+    "recorded_preprocessor_error": "FIRST ITERATION FOR DIVERGENCE CHECK CANNOT BE LESS THAN 3",
+    "incorrect_control_line": "2, 3, 4, 4, 4, 4, , 10",
+    "prepared_corrected_control_line": "3, 4, 4, 4, 4, 5, , 10",
+    "governance_assessment": "The datacheck allocation was consumed by the failed preprocessing attempt. Not retrying automatically and not launching K3-equivalent work were correct decisions.",
+    "scientific_assessment": "This failure is an input-control error, not evidence that the combined constrained formulation cannot roll back. Conversely, the successful offline rollback test cannot substitute for an authentic Abaqus rejected-attempt test.",
+    "next_action": "Execute the corrected bounded K1 rollback experiment after the focused audit instrumentation and deck preflight checks are complete."
+  },
+  "stage_J4_donor_review": {
+    "decision": "APPROVE_NON_EXECUTION",
+    "status": "AUTHENTIC_C0_DONOR_REPRODUCTION_REQUIRED",
+    "historical_C0": {
+      "job_name": "PK_METHOD_C_CASE3_COARSE_JOB1",
+      "historical_terminal_displacement_mm": 0.05611011013388634,
+      "historical_terminal_force_kN": 4.241979122161865,
+      "authentic_nodal_U3": "REPORTED_UNAVAILABLE_IN_ARCHIVED_SOLVER_OUTPUT",
+      "historical_damage_representation": "SDV1_ELEMENT_AVERAGE_RECONSTRUCTED"
+    },
+    "scientific_conclusion": "The historical reconstructed damage field cannot establish the true nodal lower bound. Reproduce the original coarse solution with authentic nodal U3 output before any qualified constrained Case 3 transfer.",
+    "additional_metadata_check": "Reconcile the reported C0 physical-element counts of 4671 and 4672 against the actual authenticated input deck. Distinguish physical elements, reference entities and any nonphysical bookkeeping elements.",
+    "critical_donor_feasibility_warning": "The original frozen formulation is unconstrained. Reproducing it with better output requests may expose authentic damage below zero or above one even when the previous reconstructed field appeared admissible. Do not assume K2 will produce an eligible lower-bound state."
+  },
+  "stage_J5_energy_review": {
+    "decision": "APPROVE_NUMERICAL_ACCOUNTING_KEEP_PHYSICAL_ENERGY_GATE_OPEN",
+    "status": "SUBSTANTIALLY_IMPROVED_DIAGNOSTIC_NOT_COMPLETE_ENERGY_CONSISTENCY",
+    "reported_J2_quantities_kNmm": {
+      "external_work": 0.011113801919449552,
+      "elastic_energy_change": -0.003570028107,
+      "fracture_energy_change": 0.014873133,
+      "total_energy_change": 0.011303104299999998,
+      "mechanical_release": 0.014683830026449553,
+      "work_minus_total_energy_change": -0.0001893023805504459,
+      "relative_residual_pct": -1.7033089299455655,
+      "reported_terminal_variational_derivative_mismatch": 0.0017
+    },
+    "new_energy_quadrature_finding": {
+      "id": "J5-ENERGY-QUAD-01",
+      "priority": "HIGH",
+      "first_RIKS_increment": {
+        "start_displacement_mm": 0.005,
+        "end_displacement_mm": 0.016284948,
+        "start_force_kN": 1.45760791,
+        "end_force_kN": 0.197977086,
+        "trapezoidal_work_kNmm": 0.009341595294720104
+      },
+      "first_interval_share_of_total_reported_external_work_pct": 84.05,
+      "interpretation": "Although the analysis contains 33 advancing increments, approximately 84% of its reported external work is accumulated by trapezoidal integration over the first advancing interval. This interval also contains a large damage and force transition. Consequently, the description of the entire work integral as a sufficiently dense quadrature is not yet established.",
+      "required_action": "Separate the first advancing interval from the remaining work-energy history. Investigate the sensitivity of the work integral to early arc-length resolution in a subsequent bounded experiment if required. Do not attribute the entire residual to constitutive mismatch merely because all accepted equilibrium residuals are small."
+    },
+    "variational_interpretation": {
+      "accepted_finding": "The original centroid-based mechanical damage derivative and GP history-driven phase residual are generally different.",
+      "not_established": "The terminal generalized-force mismatch of 0.0017 kN*mm does not quantitatively equal the integrated work-energy discrepancy. A force-like derivative discrepancy must be integrated consistently against the damage evolution before its energy contribution is established.",
+      "additional_requirement": "Derive and evaluate the damage-driving mismatch work along the accepted chronological path. Include the effects of active history, constraints, mechanical degradation representation and temporal quadrature.",
+      "restriction": "Do not introduce a compensating energy term merely to force numerical balance."
+    },
+    "comparison_with_previous_C50_result": "The J2 small-patch relative work-energy discrepancy is considerably smaller than the earlier reported C50 discrepancy. However, these experiments differ in geometry, loading, damage state, discretization and numerical formulation. Their percentages cannot establish an isolated quantitative improvement caused solely by the combined-element implementation.",
+    "priority": "Continue the Case 3 qualification campaign while preserving this separate scientific gate as OPEN. Do not delay K1 and K2 to conduct another extensive standalone energy-model redesign."
+  },
+  "independent_visual_review": {
+    "status": "BOTH_ORIGINAL_FIGURES_VISUALLY_INSPECTED",
+    "J1_J2_figure": {
+      "findings": [
+        "The Step-2 stale-history residual is substantially reduced by the combined formulation.",
+        "The continuous RIKS force-displacement curve advances into pronounced softening.",
+        "The active-set counts change during the advancing response.",
+        "The plotted phase stationarity values remain below the specified threshold."
+      ],
+      "required_qualifications": [
+        "Retain the different units of phase residual, mechanical residual and damage error in the residual comparison.",
+        "The first large softening interval should be visually identifiable rather than treated as densely sampled fracture evolution.",
+        "Do not interpret the small-patch terminal force as evidence of complete Case 3 specimen severance."
+      ]
+    },
+    "J5_energy_figure": {
+      "findings": [
+        "The cumulative external work and total stored-plus-fracture energy change are close in the reported small-patch experiment.",
+        "A large proportion of the work and fracture-energy change occurs in the first advancing interval.",
+        "The remaining work-energy residual is visible and correctly identified as an open gate.",
+        "The reported compiled tangent errors are below the displayed absolute finite-difference threshold."
+      ],
+      "required_qualifications": [
+        "Preserve the open physical energy classification.",
+        "Distinguish quadrature error from measured constitutive mismatch work.",
+        "Use block-specific dimensional or appropriately normalized tangent errors when making general claims across the mixed mechanical and phase variables."
+      ]
+    }
+  },
+  "authorization_decision": {
+    "selected_option": "APPROVE_STAGE_K_ROLLBACK_DONOR_AND_CONDITIONAL_CASE3",
+    "requested_datachecks": 3,
+    "requested_solver_launches": 3,
+    "authorized_datachecks": 3,
+    "authorized_solver_launches": 3,
+    "local_PC_only": true,
+    "automatic_retry": false,
+    "frozen_UEL_modifications_authorized": false,
+    "historical_package_modifications_authorized": false,
+    "focused_isolated_audit_revision_authorized": true,
+    "production_rollout_authorized": false,
+    "full_Case3_simulation_authorized": false,
+    "scientific_rationale": "The principal coupled formulation is now sufficiently supported to move from small-patch mathematical experiments toward a bounded full-geometry adaptive transfer. Actual cutback restoration and authentic donor eligibility are the remaining prerequisites. Preserve the successful Package 303 formulation rather than unnecessarily redesigning it."
+  },
+  "instruction": "CONTINUE IMMEDIATELY WITH STAGE K. Correct the rollback input controls and provide authentic array-level restoration evidence. Reproduce the original Case 3 coarse donor with solver-native nodal U3 output. If and only if rollback qualification and donor feasibility pass, execute the first combined constrained Case 3 C0-to-C1 remesh-and-RIKS checkpoint. Preserve Package 303 and both frozen benchmark UELs. Do not reopen already accepted small-patch STATIC and RIKS experiments without a directly relevant regression. Keep the master goal OPEN.",
+  "next_instruction_to_antigravity": {
+    "title": "Stage K \u2014 Authentic rollback qualification, admissible C0 donor reproduction and first constrained Case 3 remesh",
+    "priority": "CRITICAL",
+    "execution_limits": {
+      "platform": "LOCAL_WINDOWS_PC",
+      "abaqus": "2024",
+      "compiler": "Intel Fortran ifx 2026.0",
+      "cpus": 1,
+      "simultaneous_solver_runs_max": 1,
+      "K1_datachecks_max": 1,
+      "K1_solver_launches_max": 1,
+      "K2_datachecks_max": 1,
+      "K2_solver_launches_max": 1,
+      "K3_conditional_datachecks_max": 1,
+      "K3_conditional_solver_launches_max": 1,
+      "total_datachecks_max": 3,
+      "total_solver_launches_max": 3,
+      "new_HPC_submissions": 0,
+      "HPC_SSH_connections": 0,
+      "cumulative_PBS_submissions_preserve": 113,
+      "automatic_retry": false,
+      "increment_inactivity_limit_hours": 2,
+      "individual_solver_run_limit_hours": 8,
+      "frozen_UEL_edits": 0,
+      "shared_transfer_engine_edits": 0,
+      "historical_package_edits": 0,
+      "full_Case3_rerun": false
+    },
+    "K0_preserve_and_prepare": {
+      "solver_budget": 0,
+      "instructions": [
+        "Acquire the existing repository session lock and reconcile the active bridge transaction.",
+        "Preserve the complete Stage J evidence, including the failed J3 datacheck.",
+        "Preserve Packages 171 R12 and 296 through 303, Cases 1/2/5, and both frozen benchmark UELs.",
+        "Use a separately identified isolated revision for any necessary source instrumentation or commit-guard corrections.",
+        "Preserve the Package 303 physical residual and tangent equations.",
+        "Verify actual available RAM, disk space, compiler and authorized Abaqus license before execution.",
+        "Use the existing governed execution controller and preserve once-only accounting.",
+        "Correct the J2 maximum mechanical residual metadata.",
+        "Correct the kN*mm versus mJ unit error.",
+        "Reconcile the Case 3 coarse physical-element count.",
+        "Implement the focused array-level rollback evidence instrumentation.",
+        "Correct the dimensionally inconsistent feasibility-guard scaling and prevent infeasible accepted lower bounds.",
+        "Validate actual expected element and constraint counts independently from the generated deck.",
+        "Execute focused compiled and offline regressions covering the specific modified state-management and audit functions.",
+        "Freeze all applicable numerical acceptance criteria before launching the new experiments."
+      ],
+      "restriction": "Do not turn this preparation into a broad Package 304 redesign. Make only the minimum changes required for trustworthy rollback, admissibility and scale-up verification.",
+      "completion_check": "All focused offline and compiled tests pass, actual deck topology and expected state-array sizes are verified, and the previously successful physical formulation remains unchanged."
+    },
+    "K1_authentic_Abaqus_cutback_and_array_rollback": {
+      "objective": "Qualify actual solver rollback of the combined constrained UEL before using it for Case 3 adaptive continuation.",
+      "inputs": {
+        "mesh": "Existing nine-node mixed Q4/T3 verification patch",
+        "initial_equilibrated_displacement_mm": 0.005,
+        "advance_target_mm": 0.08,
+        "corrected_time_incrementation_controls": "3, 4, 4, 4, 4, 5, , 10",
+        "physical_formulation": "Package 303 combined Q4/T3 plus U5",
+        "previous_failed_experiment": "PK_C3_STAGE_J3_CUTBACK_ROLLBACK"
+      },
+      "instructions": [
+        "Validate the complete generated deck, including the corrected Abaqus control parameters, before consuming the single authorized datacheck.",
+        "Preserve an immutable copy of the exact input and source hashes.",
+        "Use a separate new job identity and run directory; do not overwrite the historical failed J3 files.",
+        "Execute one authentic datacheck.",
+        "Launch one bounded coupled solve only if the datacheck passes.",
+        "Complete the initial coupled equilibrium before attempting the cutback-provoking advancing step.",
+        "Record actual STA unsuccessful attempts and accepted increments.",
+        "Capture complete committed state immediately before the rejected attempt.",
+        "Capture the actual rejected trial state, including any elevated trial damage or history.",
+        "Capture the state restored at the beginning of the next attempt.",
+        "Compare restoration for every physical GP and every constrained node.",
+        "Record actual accepted damage, lower bounds, upper bounds, signed multipliers, history and other required shared variables.",
+        "Verify final phase-field stationarity and mechanical equilibrium at each accepted increment.",
+        "Verify rejected trial maxima do not contaminate the committed history.",
+        "Verify only scientifically admissible states can become subsequent qualified donors.",
+        "Record actual solver completion and the requested displacement endpoint."
+      ],
+      "acceptance": {
+        "minimum_authentic_rejected_attempts_or_cutbacks": 1,
+        "maximum_array_level_rollback_error": 1e-12,
+        "maximum_history_pollution_error": 1e-12,
+        "phase_stationarity_inf_max": 1e-07,
+        "projection_residual_inf_max": 1e-07,
+        "mechanical_equilibrium_inf_max_kN": 1e-07,
+        "STATIC_damage_feasibility_tolerance": 1e-09,
+        "complete_requested_loading_required": true,
+        "unsupported_cross_process_restart_prohibited": true
+      },
+      "required_rollback_evidence": [
+        "Accepted state before cutback.",
+        "Rejected trial state.",
+        "Restored state at subsequent attempt.",
+        "Per-node damage restoration error.",
+        "Per-node lower-bound restoration error.",
+        "Per-node multiplier restoration error.",
+        "Per-GP history restoration error.",
+        "Relevant state-array hashes or lossless numerical snapshots.",
+        "Actual STA attempt correspondence.",
+        "Chronological accepted-state KKT and mechanical-equilibrium records."
+      ],
+      "failure_rules": [
+        "If the datacheck fails, preserve the failure and do not retry automatically.",
+        "If no authentic cutback occurs, classify the rollback experiment as incomplete even if the loading path converges.",
+        "If only aggregate extrema are available, classify full array-level restoration as unverified.",
+        "If rollback passes but a subsequent accepted increment fails the strict physical criteria, retain separate rollback and coupled-path classifications.",
+        "Do not execute the conditional full-geometry receiver experiment if K1 is not qualified."
+      ],
+      "completion_check": "At least one authentic solver-rejected attempt is matched to lossless committed and restored state evidence, with restoration errors inside the frozen tolerances and a qualified subsequent coupled solution."
+    },
+    "K2_authentic_C0_donor_reproduction": {
+      "authorization_condition": "K1 passes its applicable rollback and coupled-equilibrium requirements.",
+      "objective": "Obtain the actual original-reference Case 3 terminal nodal phase field rather than using element-average reconstruction.",
+      "reference_case": {
+        "original_job": "PK_METHOD_C_CASE3_COARSE_JOB1",
+        "expected_historical_terminal_displacement_mm": 0.05611011013388634,
+        "expected_historical_terminal_force_kN": 4.241979122161865,
+        "expected_historical_peak_force_kN": 4.331821441650391,
+        "reference_physics": "Original frozen CE8D5EDC UEL, NPROPS=6"
+      },
+      "instructions": [
+        "Recover and authenticate the exact original C0 input deck, physical mesh, material properties, loading schedule and original frozen UEL.",
+        "Verify the physical-element count directly from the deck.",
+        "Use the same original coarse discretization and reference physics.",
+        "Add complete authentic NODE PRINT U3 output and the other necessary state output requests.",
+        "Preserve exact original and reproduced input hashes and a complete deck-difference audit.",
+        "Do not change material parameters, geometry, mesh resolution, fracture toughness, length scale, residual stiffness or loading controls to obtain a convenient donor.",
+        "Use a separate new job identity.",
+        "Execute one local datacheck and one bounded local solve.",
+        "Verify actual chronological force-displacement response against the original reference.",
+        "Recover actual terminal step, increment, frame, displacement, reaction force and GP history.",
+        "Extract authentic raw nodal U3 at the intended terminal donor cutoff.",
+        "Verify exact physical node-set completeness, source identities and solver output precision.",
+        "Record all raw damage values below zero and above one without clipping.",
+        "Compare authentic nodal U3 with the previous SDV1-reconstructed field.",
+        "Measure force, energy, history, crack position and damage differences.",
+        "Construct the causally valid donor-state manifest from the actual reproduced terminal state.",
+        "Use the reproduced donor's actual terminal displacement and force in all subsequent receiver comparisons."
+      ],
+      "required_donor_evidence": [
+        "Original and reproduced input decks.",
+        "Frozen UEL source hash.",
+        "Physical mesh hash and topology.",
+        "Actual DAT, STA, ODB and input hashes.",
+        "Authentic nodal U3 representation.",
+        "Complete physical node identifiers.",
+        "Complete authentic displacement and GP history arrays.",
+        "Exact chronological terminal frame identity.",
+        "Raw minimum and maximum damage.",
+        "Count and magnitude of inadmissible damage values.",
+        "Historical versus reproduced force-displacement curves.",
+        "Exact donor elastic, fracture and total energies.",
+        "Causal remeshing indicator provenance."
+      ],
+      "donor_acceptance": {
+        "authentic_U3_required": true,
+        "complete_GP_history_required": true,
+        "complete_mechanical_state_required": true,
+        "raw_admissible_damage_required": true,
+        "qualified_mapping_required": true,
+        "no_silent_projection": true,
+        "no_reconstructed_SDV1_as_authentic_U3": true
+      },
+      "critical_feasibility_branch": {
+        "if_original_reference_C0_is_admissible": "Proceed to offline receiver mapping and K3 eligibility checks.",
+        "if_original_reference_C0_has_inadmissible_raw_damage": "Preserve the authentic reference result, classify it as unsuitable for an exact constrained lower-bound transfer, and do not launch K3 using those bounds.",
+        "if_original_reference_C0_does_not_reproduce_the_historical_response": "Investigate the exact difference in numerical provenance. Do not silently use the historical force or displacement values as the new donor reference.",
+        "future_alternative_if_infeasible": "Prepare a separately identified constrained Case 3 coarse donor generated from an admissible initial state using the qualified combined formulation. Such a donor represents a different numerical formulation and must be reviewed separately before execution.",
+        "restriction": "The unused K3 allocation is not automatically transferable to an unreviewed full coarse or full specimen simulation."
+      },
+      "completion_check": "An authenticated solver-native donor state is produced with explicitly verified chronological provenance, complete displacement and GP history, actual nodal U3, and a scientifically defensible admissibility classification."
+    },
+    "K3_conditional_first_constrained_Case3_remesh": {
+      "authorization_condition": "K1 passes; K2 produces an authentic and admissible donor; the mapped receiver bounds are feasible; all full-scale mesh, state mapping and execution preflight gates pass.",
+      "objective": "Demonstrate the first genuine Case 3 remesh-transfer-fixed-load-re-equilibration-and-advancement cycle using the combined constrained formulation.",
+      "preferred_receiver": {
+        "historical_receiver_physical_elements": 6835,
+        "historical_transition": "C0-to-C1",
+        "reference_hold_displacement_mm": 0.05611011013388634,
+        "reference_advance_target_mm": 0.0661101101,
+        "actual_hold_displacement_rule": "Use the authenticated newly reproduced C0 terminal displacement rather than the historical nominal value.",
+        "actual_advance_target_rule": "Use the established advancement interval from the newly authenticated hold state, with any exact target difference explicitly recorded."
+      },
+      "preflight_requirements": [
+        "Validate that the selected 6835-element historical receiver is causally reproducible from the actual donor indicator, or regenerate the receiver using the governed causal remeshing procedure.",
+        "Do not automatically reuse a receiver mesh constructed using information from later solution states.",
+        "Verify the donor-to-receiver mesh transition is genuine rather than a renumbered identical mesh.",
+        "Validate the physical Q4/T3 connectivity and positive element Jacobians.",
+        "Check notch-flank separation and coincident-node topology.",
+        "Validate all U11/U13 element node-slot associations.",
+        "Generate exactly one U5 constraint element per physical phase-field node.",
+        "Exclude nonphysical reference points and visualization-only nodes from damage constraints.",
+        "Verify all array capacities and numbering ranges.",
+        "Validate every initial history and lower-bound value.",
+        "Use the qualified R2 GP history-transfer operator.",
+        "Audit the complete mapped receiver damage field without silently clipping it.",
+        "Reject infeasible mapped lower bounds before datacheck.",
+        "Verify the actual deck-to-Fortran state-variable indexing.",
+        "Record exact source, input, donor, receiver, mapping and remeshing configuration hashes.",
+        "Verify that the generated Abaqus RIKS step has a consistent reference-loading definition and valid endpoint criteria.",
+        "Account for the additional multiplier unknowns in peak DOF and memory estimates."
+      ],
+      "fixed_load_hold": {
+        "instructions": [
+          "Apply the actual donor terminal mechanical loading.",
+          "Initialize the transferred history from the authenticated donor state.",
+          "Apply the authenticated mapped damage as the persistent irreversibility lower bound.",
+          "Allow mechanical and phase-field equilibration using the combined same-state residual.",
+          "Verify the actual accepted hold damage and generalized multipliers.",
+          "Measure reaction-force continuity against the exact newly reproduced donor.",
+          "Evaluate elastic, fracture and total energy differences using consistent physical units.",
+          "Evaluate damage irreversibility at receiver nodes and common physical sample points.",
+          "Distinguish any transfer-only interpolation loss from subsequent equilibrium damage evolution."
+        ],
+        "acceptance": {
+          "force_continuity_absolute_pct_max": 5,
+          "nodal_damage_feasibility_tolerance": 1e-07,
+          "phase_stationarity_inf_max": 1e-06,
+          "projection_residual_inf_max": 1e-06,
+          "no_unapproved_healing": true,
+          "actual_coupled_equilibrium_required": true,
+          "all_applicable_existing_energy_gates_preserved": true
+        },
+        "important_restriction": "Enforcing the mapped nodal lower bound does not automatically establish pointwise irreversibility throughout the nonmatching finite-element fields. Audit between-node and common-point differences explicitly."
+      },
+      "forward_RIKS_advancement": {
+        "authorization_condition": "The fixed-load hold satisfies its applicable scientific acceptance criteria.",
+        "instructions": [
+          "Continue through the post-peak region using the combined constrained RIKS formulation.",
+          "Retain dynamic lower and upper active-set evaluation.",
+          "Request authentic nodal damage, multipliers, mechanical fields, history and energy records at all necessary accepted increments.",
+          "Preserve chronological RIKS order and actual LPF values.",
+          "Audit mechanical equilibrium, phase stationarity, projection complementarity and raw damage bounds at each accepted increment.",
+          "Check the actual accepted lower-bound updates throughout advancement.",
+          "Measure genuine crack-tip extension and spatial crack-path evolution.",
+          "Distinguish solver completion from physical completion.",
+          "If cutbacks occur, preserve the actual accepted and rejected state evidence.",
+          "Measure the total computational overhead of the combined constrained formulation."
+        ],
+        "required_results": [
+          "Actual terminal displacement.",
+          "Actual terminal reaction force.",
+          "Continuous chronological force-displacement response.",
+          "Crack-tip extension and spatial damage evolution.",
+          "Nodal and common-point irreversibility.",
+          "Damage undershoot and overshoot.",
+          "Phase KKT and mechanical equilibrium.",
+          "Active-set evolution.",
+          "History consistency.",
+          "Elastic and fracture energies.",
+          "External work and unresolved energy residual.",
+          "Actual solver increments, iterations and cutbacks.",
+          "Peak active DOFs.",
+          "CPU time, solver walltime and end-to-end computational cost."
+        ],
+        "failure_handling": "If a combined hold-and-advance deck automatically advances despite a failed externally audited hold gate, classify all subsequent results as diagnostic-only. Do not adopt that sequence as a scientifically accepted adaptive continuation."
+      },
+      "scientific_comparison": {
+        "primary_reference": "The actual newly reproduced C0 donor.",
+        "historical_comparison": "Stage H2 unconstrained C0-to-C1 RIKS continuation.",
+        "comparison_metrics": [
+          "Fixed-load force discontinuity.",
+          "Damage admissibility.",
+          "Damage irreversibility.",
+          "Fracture wake preservation.",
+          "Crack-tip advancement.",
+          "Phase equilibrium.",
+          "Mechanical equilibrium.",
+          "Energy differences.",
+          "Computational overhead."
+        ],
+        "restriction": "The new receiver changes constraint enforcement, trial-history semantics and coupling architecture relative to the frozen formulation. Do not attribute every measured difference to a single mechanism without an appropriately isolated comparison."
+      },
+      "completion_check": "One authentic full-geometry Case 3 adaptive transition demonstrates causal remeshing, authenticated state transfer, accepted fixed-load equilibrium and meaningful constrained forward crack growth. Every applicable scientific criterion is reported separately. An unresolved energy gate or failed common-point irreversibility audit prevents complete integrated qualification."
+    },
+    "K4_offline_energy_and_scale_up_preparation": {
+      "additional_solver_budget": 0,
+      "instructions": [
+        "Correct the dimensional unit metadata across the new numerical records.",
+        "Recompute and report the first advancing interval's contribution to the J2 external work.",
+        "Preserve the distinction between endpoint derivative mismatch and integrated mismatch work.",
+        "If K3 executes, publish chronological per-increment work-energy records.",
+        "Estimate additional constraint DOFs and shared-array overhead directly from the actual mesh.",
+        "Prepare the next local near-severance experiment using the identified C52-to-C53 checkpoint or a newly qualified constrained equivalent.",
+        "Do not introduce a new energy-consistent constitutive variant during Stage K.",
+        "Do not initiate unrelated benchmark geometries or reopen Method A optimization."
+      ]
+    }
+  },
+  "subsequent_research_sequence": [
+    {
+      "sequence": 1,
+      "operation": "Complete Stage K rollback and authentic donor qualification."
+    },
+    {
+      "sequence": 2,
+      "operation": "Demonstrate the first qualified full-geometry constrained Case 3 adaptive transition."
+    },
+    {
+      "sequence": 3,
+      "operation": "Integrate the qualified combined formulation into the isolated adaptive orchestrator, including genuine causal remeshing, authenticated state transfer and current-frame stopping evidence."
+    },
+    {
+      "sequence": 4,
+      "operation": "Demonstrate multiple accepted remesh-transfer-advance cycles, prioritizing actual crack growth rather than another extended small-patch development campaign."
+    },
+    {
+      "sequence": 5,
+      "operation": "Investigate energy consistency using chronological mismatch-work integration and appropriately resolved advancement increments. Introduce a separate constitutive variant only if scientifically necessary and independently reviewed."
+    },
+    {
+      "sequence": 6,
+      "operation": "Investigate local near-severance rupture using same-mesh continuation, reinitialization and remeshing controls."
+    },
+    {
+      "sequence": 7,
+      "operation": "Validate actual terminal reaction-force extraction, graph-based connected crack evidence and physically justified termination."
+    },
+    {
+      "sequence": 8,
+      "operation": "Resolve or scientifically establish the historical Case 3 peak-force discrepancy and historical HPC C21-to-C22 rupture limitations."
+    },
+    {
+      "sequence": 9,
+      "operation": "Complete integrated fracture demonstration, computational-cost comparison, regression verification and final independent master-goal acceptance."
+    }
+  ],
+  "current_defect_resolution_matrix": {
+    "incorrect_C1_hold_displacement": "CORE_CORRECTION_ACCEPTED",
+    "C1_force_continuity": "PREVIOUS_BOUNDED_PASS_MINUS_0.471858_PERCENT",
+    "C1_forward_STATIC_stall": "RESOLVED_WITH_UNCONSTRAINED_RIKS_WITHIN_TESTED_SCOPE",
+    "triangle_GP_history_transfer": "BOUNDED_CORRECTION_ACCEPTED",
+    "authentic_nodal_U3_output_method": "ACCEPTED",
+    "effective_nodal_damage_constraint": "DEMONSTRATED_ON_SMALL_PATCH",
+    "signed_multiplier_complementarity": "ACCEPTED_MATHEMATICAL_BASIS",
+    "combined_same_state_coupled_residual": "SMALL_PATCH_VERIFICATION_PASS",
+    "full_four_block_consistent_tangent": "REPORTED_COMPILED_VERIFICATION_PASS",
+    "stale_history_coupling": "RESOLVED_ON_TESTED_PATCH",
+    "strict_STATIC_constraint_path": "PASS_ALL_THREE_STEPS",
+    "continuous_constrained_RIKS": "PASS_SMALL_PATCH_33_ADVANCING_INCREMENTS",
+    "dynamic_active_set_evolution": "PASS_SIX_TRANSITIONS",
+    "nodal_damage_irreversibility": "PASS_SMALL_PATCH_ALL_34_RECORDS",
+    "damage_admissibility": "PASS_SMALL_PATCH_FULL_SCALE_OPEN",
+    "constrained_RIKS_unloading_or_displacement_reversal": "NOT_YET_DEMONSTRATED",
+    "authentic_Abaqus_array_level_rollback": "OPEN_K1_AUTHORIZED",
+    "authentic_admissible_C0_donor": "OPEN_K2_AUTHORIZED",
+    "full_geometry_constrained_C0_C1": "NOT_EXECUTED_K3_CONDITIONAL",
+    "nonmatching_mesh_pointwise_irreversibility": "OPEN",
+    "advancing_energy_balance": "OPEN_WITH_IMPROVED_DIAGNOSTIC",
+    "energy_unit_metadata": "CORRECTION_REQUIRED",
+    "terminal_force_extraction": "CORE_CORRECTION_ACCEPTED_INTEGRATED_EXECUTION_PENDING",
+    "post_severance_termination": "OPEN_INTEGRATED_EXECUTION_PENDING",
+    "historical_HPC_C22_rupture": "OPEN",
+    "local_near_severance_rupture": "DIAGNOSTIC_PENDING",
+    "literature_peak_force_discrepancy": "OPEN",
+    "multiple_qualified_adaptive_cycles": "OPEN",
+    "integrated_Case3_complete_fracture": "OPEN",
+    "master_goal": "OPEN"
+  },
+  "execution_governance": {
+    "Stage_J_consumed_datachecks": 3,
+    "Stage_J_consumed_solves": 2,
+    "Stage_J_unused_datachecks": 1,
+    "Stage_J_unused_solves": 2,
+    "Stage_K_new_authorized_datachecks": 3,
+    "Stage_K_new_authorized_solves": 3,
+    "unused_previous_allocations_automatically_carried_forward": false,
+    "new_PBS_submissions": 0,
+    "new_HPC_SSH_connections": 0,
+    "cumulative_PBS_submissions_preserve": 113,
+    "existing_HPC_jobs": "Preserve without modification, cancellation, duplication or resubmission.",
+    "license_condition": "Use only an authorized Abaqus installation and compiler with verified local execution permission.",
+    "resource_condition": "Recheck live RAM and disk availability before each full-geometry solve. The previously reported 11.98 GB free RAM and 52.63 GB free disk space are historical measurements, not guaranteed current capacity.",
+    "protected_source_policy": "Preserve frozen CE8D5EDC, capacity D9C47D11, shared GP engine 6B421EB1, Package 171 R12 and all historical packages. New research revisions must be separately identified."
+  },
+  "required_next_handoff_evidence": [
+    "New unique correlation ID and exact commit-pinned artifact identities.",
+    "Focused source and audit changes relative to Package 303.",
+    "Protected-source SHA-256 verification.",
+    "Authentic K1 datacheck and solver artifacts.",
+    "Actual STA unsuccessful attempt records.",
+    "Complete array-level accepted, rejected and restored state evidence.",
+    "Strict chronological KKT and mechanical-equilibrium audit.",
+    "Actual C0 original and reproduced deck identities.",
+    "Authentic raw C0 nodal U3 field with full provenance.",
+    "Exact donor displacement, reaction force, GP history and energies.",
+    "Explicit donor and receiver bound-feasibility classifications.",
+    "Actual causal remeshing indicator and cutoff if K3 executes.",
+    "Exact combined-element and U5 topology validation.",
+    "Authentic receiver mesh and state-transfer evidence.",
+    "Fixed-load force, damage and energy continuity.",
+    "Actual forward crack growth and chronological RIKS response.",
+    "Spatial damage, healing, overshoot, active-set and crack-path figures.",
+    "Corrected J2 maximum mechanical residual metadata.",
+    "Correct energy unit metadata.",
+    "Actual datacheck and solve counts including failed preprocessing.",
+    "Exact measured computational costs.",
+    "Explicit PASS, FAIL, PARTIAL, INCOMPLETE, MISSING or NOT_EXECUTED classifications."
+  ],
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The same-state combined formulation now satisfies the controlled STATIC and continuous constrained RIKS small-patch equilibrium and irreversibility gates. Actual Abaqus array-level rollback remains unqualified after the J3 preprocessing failure. The original C0 checkpoint lacks authentic nodal U3, and reproduction may reveal infeasible raw damage bounds. Full-geometry remeshing, pointwise damage irreversibility, constrained continuation and advancing energy consistency remain unverified.",
+    "expected_numerical_result": "Complete one authentic bounded rollback experiment with per-node and per-GP restoration evidence, reproduce the original Case 3 coarse donor with authentic nodal U3, and conditionally execute the first combined constrained Case 3 C0-to-C1 remesh-and-RIKS transition using a fully authenticated admissible donor. Maintain all existing scientific acceptance gates, preserve frozen sources and historical evidence, and consume no more than three local datachecks and three sequential local solves with zero new HPC submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "continuous_review_loop": {
+    "goal_achieved": false,
+    "master_goal_status": "OPEN",
+    "transport": [
+      "AGY/Codex",
+      "PAD",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_request.ready",
+      "ChatGPT/Muse",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_response.ready",
+      "AGY/Codex"
+    ],
+    "instruction": "Execute Stage K within the bounded allocation, preserve authentic successful and failed numerical evidence, and submit the next matching structured handoff. Continue while the master goal remains OPEN. Preserve one active repository owner, one bridge consumer and unique transaction identities.",
+    "completion_rule": "Only terminate the research campaign following independently verified integrated scientific acceptance and receipt of a matching canonical final response with decision=APPROVE, master_goal_status=COMPLETE and action=STOP, or upon an explicit user stop instruction or genuine execution blocker.",
+    "research_freeze": "2026-12-13",
+    "deadline_policy": "Prioritize actual full-geometry adaptive numerical progress. The successful combined formulation should now move toward genuine Case 3 state transfer rather than repeated small-patch demonstrations. Do not sacrifice scientific validity, silently relax acceptance thresholds or conceal unresolved limitations to meet the research freeze."
+  },
+  "review_limitations": [
+    "The main Stage J report, acceptance criteria, combined Fortran implementation, selected Python implementation and experiment sources, and J0/J1/J2/J3/J5 numerical records were directly inspected.",
+    "Both supplied original figures were visually inspected.",
+    "The maximum mechanical residual, maximum phase residual, chronological nodal damage monotonicity and preceding-state lower-bound agreement were independently recalculated from all 34 committed J2 records.",
+    "Complete independent SHA-256 manifest verification was not performed.",
+    "The original local Abaqus ODB files, complete raw solver artifacts and full compiled regression suite were not independently reproduced.",
+    "The reported authentic C0 output limitation is consistent with the previously inspected reconstructed checkpoint; direct inspection of the user's local Windows ODB was not performed by this reviewer.",
+    "Actual rollback qualification remains pending.",
+    "The Stage J energy residual has not been uniquely attributed to constitutive inconsistency because early work quadrature and integrated damage-driving mismatch remain unresolved.",
+    "The authorized Stage K operation is a bounded research campaign, not production adoption of the combined formulation.",
+    "No repository modifications, local Abaqus executions or HPC submissions were performed by this independent reviewer."
+  ],
+  "final_verdict": "APPROVE_BOUNDED_STAGE_K. PACKAGE 303 HAS RESOLVED THE DEMONSTRATED SMALL-PATCH STALE-HISTORY COUPLING DEFECT AND ACHIEVED MEANINGFUL CONTINUOUS CONSTRAINED RIKS WITH STRICT PHASE EQUILIBRIUM AND VERIFIED CHRONOLOGICAL NODAL DAMAGE IRREVERSIBILITY IN THE COMMITTED RECORDS. THIS IS A MAJOR RESEARCH MILESTONE. COMPLETE AUTHENTIC ARRAY-LEVEL ROLLBACK, REPRODUCE THE C0 DONOR WITH TRUE NODAL U3, AND EXECUTE THE FIRST CONSTRAINED CASE 3 REMESH-AND-CONTINUE CYCLE ONLY IF ALL PREREQUISITES PASS. KEEP ENERGY CONSISTENCY, FULL-SCALE TRANSFER AND INTEGRATED FRACTURE QUALIFICATION OPEN. CONTINUE LOCAL RESEARCH."
+}

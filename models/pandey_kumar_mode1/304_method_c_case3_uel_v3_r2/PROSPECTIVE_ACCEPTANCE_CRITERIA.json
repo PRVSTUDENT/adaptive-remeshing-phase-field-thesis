@@ -1,0 +1,59 @@
+{
+  "schema": "METHOD_C_CASE3_PACKAGE304_PROSPECTIVE_CRITERIA_V1",
+  "frozen_before_stage_k_solver_runs": true,
+  "package_dir": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2",
+  "uel_filename": "f42_mixed_uel_v3_r2.for",
+  "authorization_source": "HND-METHODC-CASE3-STAGEJ-LOCAL-20261208-001",
+  "dimensional_convention_v303_units_02": {
+    "length_and_displacement": "mm",
+    "force": "kN",
+    "elastic_modulus_stress_and_H": "kN/mm^2 (1 GPa = 1 kN/mm^2; 1 MPa = 1e-3 kN/mm^2)",
+    "fracture_toughness_Gc": "kN/mm",
+    "adopted_plane_strain_thickness_mm": 1.0,
+    "phase_field_d": "dimensionless (-)",
+    "total_integrated_energy_at_t1mm": "kN*mm (1 kN*mm = 1000 N * 0.001 m = 1.0 J = 1000 mJ)",
+    "energy_per_unit_thickness": "kN*mm/mm = kN (1 kN = 1 J/mm)",
+    "generalized_phase_residual_and_multiplier_at_t1mm": "kN*mm (1 J generalized energetic force conjugate to dimensionless d at t=1.0 mm)",
+    "penalty_scale_c_at_t1mm": "kN*mm"
+  },
+  "stage_k_execution_limits": {
+    "K1_datachecks_max": 1,
+    "K1_solver_launches_max": 1,
+    "K2_datachecks_max": 1,
+    "K2_solver_launches_max": 1,
+    "K3_conditional_datachecks_max": 1,
+    "K3_conditional_solver_launches_max": 1,
+    "total_datachecks_max": 3,
+    "total_solver_launches_max": 3,
+    "automatic_retry": false,
+    "new_HPC_submissions": 0,
+    "HPC_SSH_connections": 0
+  },
+  "K1_authentic_Abaqus_cutback_and_array_rollback": {
+    "minimum_authentic_rejected_attempts_or_cutbacks": 1,
+    "maximum_array_level_rollback_error": 1.0e-12,
+    "maximum_history_pollution_error": 1.0e-12,
+    "phase_stationarity_inf_max_kNmm": 1.0e-07,
+    "projection_residual_inf_max_kNmm": 1.0e-07,
+    "mechanical_equilibrium_inf_max_kN": 1.0e-07,
+    "STATIC_damage_feasibility_tolerance": 1.0e-09,
+    "complete_requested_loading_required": true,
+    "unsupported_cross_process_restart_prohibited": true
+  },
+  "K2_authentic_C0_donor_reproduction": {
+    "authentic_U3_required": true,
+    "complete_GP_history_required": true,
+    "complete_mechanical_state_required": true,
+    "raw_admissible_damage_required": true,
+    "no_silent_projection": true,
+    "no_reconstructed_SDV1_as_authentic_U3": true
+  },
+  "K3_conditional_first_constrained_Case3_remesh": {
+    "hold_force_continuity_pct_max": 5.0,
+    "nodal_damage_feasibility_tolerance": 1.0e-07,
+    "phase_stationarity_inf_max_kNmm": 1.0e-06,
+    "projection_residual_inf_max_kNmm": 1.0e-06,
+    "no_unapproved_healing": true,
+    "all_accepted_states_must_pass": true
+  }
+}

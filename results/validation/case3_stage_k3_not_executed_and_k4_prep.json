@@ -1,0 +1,119 @@
+{
+  "stage": "K3_NOT_EXECUTED_AND_K4_OFFLINE_PREP",
+  "units": {
+    "length": "mm",
+    "displacement": "mm",
+    "force": "kN",
+    "youngs_modulus": "kN/mm^2 (1 GPa = 1 kN/mm^2)",
+    "fracture_toughness_Gc": "kN/mm",
+    "adopted_thickness": "1.0 mm (plane strain)",
+    "total_energy_at_t1mm": "kN*mm (1 kN*mm = 1.0 J = 1000 mJ)",
+    "energy_per_unit_thickness": "kN*mm/mm = kN (1 J/mm)",
+    "phase_residual_and_multiplier_at_t1mm": "kN*mm (1 J generalized force conjugate to dimensionless d)",
+    "stress": "kN/mm^2 (GPa)"
+  },
+  "K3_status": {
+    "classification": "NOT_EXECUTED",
+    "datachecks_consumed": 0,
+    "solves_consumed": 0,
+    "reason": "Strictly honored K2 critical_feasibility_branch: reproduced original reference C0 donor (PK_C3_STAGE_K2_C0_AUTH_U3, matching historical u2=0.05611011 mm to -1.34e-10 mm and RF2=4.241979 kN to -2.22e-8 kN) produced raw authentic nodal U3 in [-7.781936e-5, 1.005288] (19 nodes < 0, 3 nodes > 1; max abs diff vs historical SDV1 = 0.097695). No clipping was applied and K3 was NOT launched, preserving 1/3 Stage K datacheck and 1/3 Stage K solve unspent.",
+    "fail_closed_donor_bound_check": {
+      "rejected_by_strict_bounds_validator": true,
+      "reason": "Fail-closed: Infeasible phase-field box bounds (negative_lower_bound) at 19 nodes (max_excess=7.781936e-05; sample=[(41, -7.1195129e-07, 1.0, 7.1195129e-07), (57, -2.1548126e-05, 1.0, 2.1548126e-05), (60, -2.1406431e-05, 1.0, 2.1406431e-05), (76, -2.4832738e-08, 1.0, 2.4832738e-08), (79, -1.8698981e-08, 1.0, 1.8698981e-08), (82, -4.4598668e-07, 1.0, 4.4598668e-07), (112, -2.3739605e-08, 1.0, 2.3739605e-08), (113, -6.2027883e-09, 1.0, 6.2027883e-09), (114, -4.0115047e-08, 1.0, 4.0115047e-08), (121, -2.8138978e-08, 1.0, 2.8138978e-08)])"
+    }
+  },
+  "V303_SCALE_01_full_scale_topology_verification": {
+    "C0_coarse_mesh_4671_elems": {
+      "n_phys_elements": 4671,
+      "n_quads": 4542,
+      "n_tris": 129,
+      "n_u5_nodes": 4812,
+      "n_non_phase_nodes_excluded": 1,
+      "coincident_coordinate_groups": 0,
+      "min_gp_detj": 0.0011951466999446463,
+      "u5_offset": 14013,
+      "max_element_id": 18825,
+      "topology_valid": true
+    },
+    "C1_receiver_mesh_6835_elems": {
+      "n_phys_elements": 6835,
+      "n_quads": 6642,
+      "n_tris": 193,
+      "n_u5_nodes": 6966,
+      "n_non_phase_nodes_excluded": 1,
+      "coincident_coordinate_groups": 0,
+      "min_gp_detj": 0.0007451679370819747,
+      "u5_offset": 20505,
+      "max_element_id": 27471,
+      "topology_valid": true
+    },
+    "dof_and_memory_overhead": {
+      "C0_CONSTR_4671_elems": {
+        "n_phys_elements": 4671,
+        "n_phase_nodes": 4812,
+        "unconstrained_dofs_3_per_node": 14436,
+        "constrained_dofs_4_per_node": 19248,
+        "additional_u5_multiplier_dofs": 4812,
+        "dof_increase_pct": 33.3333,
+        "common_block_static_mb": 36.6
+      },
+      "C1_CONSTR_6835_elems": {
+        "n_phys_elements": 6835,
+        "n_phase_nodes": 6966,
+        "unconstrained_dofs_3_per_node": 20898,
+        "constrained_dofs_4_per_node": 27864,
+        "additional_u5_multiplier_dofs": 6966,
+        "dof_increase_pct": 33.3333,
+        "common_block_static_mb": 36.6
+      }
+    }
+  },
+  "K4_j2_metadata_and_first_interval_energy_audit": {
+    "J2_MECH_MAX_01_correction": {
+      "previously_misreported_in_stage_j_text_kN": 1.98e-09,
+      "actual_maximum_free_mech_residual_kN": 9.249286730961259e-08,
+      "occurring_at_step_inc": [
+        2,
+        10
+      ],
+      "prospective_gate_kN": 1e-07,
+      "still_passes_gate": true
+    },
+    "V303_UNITS_02_example_conversion": {
+      "j2_w_ext_total_kNmm": 0.011113801919449552,
+      "j2_w_ext_total_J": 0.011113801919449552,
+      "j2_w_ext_total_mJ": 11.113801919449552,
+      "note": "1 kN*mm = 1000 N * 0.001 m = 1.0 J = 1000 mJ (at adopted thickness t=1.0 mm)."
+    },
+    "j2_first_advancing_riks_interval_contribution": {
+      "u2_start_mm": 0.005,
+      "u2_after_inc1_mm": 0.016284948,
+      "du2_inc1_mm": 0.011284948,
+      "rf2_start_kN": 1.45760791,
+      "rf2_after_inc1_kN": 0.197977086,
+      "w_ext_inc1_trapz_kNmm": 0.009341595294720104,
+      "w_ext_total_33incs_kNmm": 0.011113801919449552,
+      "inc1_share_of_total_w_ext_pct": 84.05400206361405,
+      "de_el_inc1_kNmm": -0.0020319965,
+      "de_fr_inc1_kNmm": 0.010974182,
+      "gap_inc1_w_minus_detot_kNmm": 0.0003994097947201021,
+      "gap_remaining_32incs_kNmm": -0.0005887127682705504,
+      "total_gap_33incs_kNmm": -0.0001893029735504483,
+      "interpretation": "The first RIKS increment (u2: 0.0050 -> 0.016285 mm) accounts for 84.05% of total W_ext (+0.009342 kN*mm of +0.011114 kN*mm = 0.011114 J = 11.1138 mJ) and contributes a positive trapezoid quadrature/softening gap (+0.000399 kN*mm), while the remaining 32 dense increments contribute -0.000589 kN*mm, summing to -0.000189 kN*mm (-1.70%). Endpoint derivative mismatch (1.700e-3 kN*mm) is distinct from path-integrated mismatch work."
+    },
+    "energy_gate_status": "OPEN_UNCHANGED_NO_NEW_CONSTITUTIVE_LAW_IN_STAGE_K"
+  },
+  "stage_l_prepared_proposals": {
+    "L1_constrained_coarse_donor_C0_CONSTR": {
+      "rationale": "Because K2 proved that even Cycle 0 of the unconstrained frozen UEL produces 19 undershoots (-7.78e-5) and 3 overshoots (1.005288), an exact clipping-free constrained C0->C1 transition requires a separately identified constrained coarse donor C0_CONSTR started from admissible d_0=0, H_0=0 using qualified Package 304 (f42_mixed_uel_v3_r2.for) on the exact verified 4,671-element C0 mesh (4,812 U5 nodes, 19,248 active DOFs, detJ>0 verified).",
+      "loading": "Step 1 *STATIC to u2=0.0500 mm, Step 2 *STATIC, RIKS advancing cleanly past peak to u2~0.05611 mm (matching C0 donor cutoff range with raw 0 <= U3 <= 1 guaranteed).",
+      "budget_request": "1 local DC + 1 local 1-CPU solve"
+    },
+    "L2_conditional_constrained_C0_CONSTR_to_C1_CONSTR": {
+      "condition": "L1 C0_CONSTR passes strict coupled KKT, mechanical equilibrium, and raw 0<=U3<=1 admissibility, and mapped 6,835-element C1 bounds are raw admissible.",
+      "mesh": "6,835 physical elements (6,966 U5 nodes, 27,864 active DOFs, V303-SCALE-01 verified), R2 GP history transfer, Package 304 combined UEL.",
+      "budget_request": "1 local DC + 1 local 1-CPU solve"
+    },
+    "near_severance_c52_c53_preparation": "Local near-severance C52->C53 checkpoint (u2~0.354 mm, ligament nearly severed) remains documented for subsequent Stage M once L1+L2 qualify the first full-geometry constrained remesh-and-RIKS cycle."
+  }
+}
