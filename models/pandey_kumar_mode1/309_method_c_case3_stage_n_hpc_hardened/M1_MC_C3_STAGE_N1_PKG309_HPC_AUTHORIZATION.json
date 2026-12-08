@@ -1,0 +1,48 @@
+{
+  "acceptance": {
+    "M1_MC_C3_STAGE_N1_P309": "Full-geometry constrained Case 3 C0 donor (4,671 phys elems, 4,812 U5 nodes, unchanged Package 304 UEL DF936C9F, 16-digit HP LF deck, 1 CPU serial, Step-1 STATIC 0.05 mm -> Step-2 RIKS 0.0575 mm) inside immutable attempt directories with calibrated DAT+MSG+receipt binding and 2h accepted-increment watchdog."
+  },
+  "adapter": "mode1-qualified-batch-v2",
+  "automatic_retry": false,
+  "batch_name": "MODE1_METHOD_C_CASE3_STAGE_N1_HPC_PKG309",
+  "configuration": "MODE1_BASELINE",
+  "execution_status": "OFFLINE_CANDIDATE_NOT_SUBMITTED_WAITING_FOR_HPC_MAINTENANCE_END_AND_NEW_AUTH",
+  "files": {
+    "PACKAGE_MANIFEST.json": "91e64703370056d73945b909cb77766ac19b62abb84929d56f1d68176bd5e65d",
+    "PK_C3_STAGE_N1_C0_CONSTR.inp": "6e4050ba1d56250fcb681ae13411d9ed2331fe0b9e7c35d7052ef44cab305ba0",
+    "f42_mixed_uel_v3_r2.for": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "run_n1_datacheck_hpc.sh": "04ea58d26c048c93c1b5caa41ef152d555a4c097267c61f9aa5461ea1c525733",
+    "run_n2_datacheck_hpc.sh": "5748dcb151a4d875af0c013d9ab422988c32f0490e98536c3096e9ce9e545ec0",
+    "smoke_import.py": "820d1cf21ab9838a6c218aea8c3dc41210b4a5c361d5f868e263ca3e339b078e",
+    "stage_n_hpc_pipeline.py": "8031e760a42fb5ef28559d4589b49898ca5b3316a04e21cd02ecbd64bad020cd",
+    "submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs": "83ebde560195fe25f3a7905ff083a7e1ca6ef65a73b1519c3a4c9b788d861982",
+    "submit_M1_MC_C3_STAGE_N2_C1_CONSTR.pbs": "071b68ac815c736765984b0fd2b8eabc5658ff209b7ca6cacbafe368df352da5"
+  },
+  "hours_valid": 24,
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_309_case3_stage_n_hpc_hardened/pkg309/submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs\"",
+      "command_sha256": "e96e1b7d102c614aab569a29e9d3b0d1287ccd5d8e071ecff8a73cc96ed09711",
+      "cpus": 1,
+      "datacheck": "PK_C3_STAGE_N1_C0_CONSTR_DC.dat",
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "id": "M1_MC_C3_STAGE_N1_P309",
+      "input": "PK_C3_STAGE_N1_C0_CONSTR.inp",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "pbs": "submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs",
+      "purpose": "Stage N1 full-geometry constrained Case 3 C0 donor on licensed TU Bergakademie Freiberg HPC using hardened Package 309 immutable-attempt workflow (0 SSH/PBS until maintenance ends and fresh bounded authorization is granted).",
+      "queue": "entry_imfdfkmq",
+      "walltime_hours": 8
+    }
+  ],
+  "max_submissions": 1,
+  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_309_case3_stage_n_hpc_hardened",
+  "runtime_root": "/scratch9/pr21vyci/runs/mode1_309_case3_stage_n_hpc_hardened/runtime",
+  "scientific_predecessor_review": "Reconciles Muse review HND-METHODC-CASE3-PKG308-OFFLINE-20261208-001 (F9C647B4...): closes all P308-HPC-* blocking findings offline while keeping 199a50dec & Package 308 frozen and cumulative PBS 113 unchanged.",
+  "scientific_scope": "MODE1",
+  "technical_stage": "MODE1_BASELINE",
+  "telegram_notification_contract": "UNRESOLVED"
+}

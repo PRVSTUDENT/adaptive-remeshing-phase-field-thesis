@@ -1,0 +1,251 @@
+{
+  "audit_id": "CASE3_PKG309_CORRECTED_SCIENCE_AUDITS_20261208",
+  "execution_counts": {
+    "local_abaqus_runs": 0,
+    "hpc_pbs_submissions": 0,
+    "hpc_ssh_connections": 0,
+    "cumulative_pbs_preserved": 113
+  },
+  "investigation_A_energy_consistency": {
+    "issue_id": "CASE3-ENERGY-01",
+    "issue_status": "OPEN",
+    "j2_field_snapshot_source": {
+      "patch_description": "9-node, 6-element (2 Q4 + 4 T3) verification patch (NOT full specimen)",
+      "inp_sha256": "A2CC9B1AFFFAF70CB6CCE061DC9880FF2A50892BDB5C5441740B859F49301832",
+      "dat_sha256": "37890AC56C0C737E6FA88D44FE10A510EC141BD62AA55AD60FF1044E89B11580",
+      "eng_csv_sha256": "5014B2BC2CA781DD81018CF2709748CB727578A4E6836E7CA8BF00458904A35B",
+      "independent_e_el_max_diff_vs_uel_csv_kNmm": 1.2259468874092905e-10,
+      "independent_e_fr_max_diff_vs_uel_csv_kNmm": 4.549617731164357e-10
+    },
+    "j2_inc1_sharp_jump": {
+      "signed_cumulative_gap_mJ": 0.3994096492525474,
+      "accumulated_abs_incremental_gap_mJ": 0.3994096492525474,
+      "max_single_increment_abs_gap_mJ": 0.3994096492525474,
+      "signed_gap_pct_w_ext": 4.275604290824876,
+      "abs_gap_pct_w_ext": 4.275604290824876,
+      "signed_gap_pct_r_mech": 3.5117283621039554,
+      "abs_gap_pct_r_mech": 3.5117283621039554,
+      "w_ext_mJ": 9.341595294720104,
+      "de_el_mJ": -2.0319965116020726,
+      "de_fr_mJ": 10.97418215706963,
+      "r_mech_mJ": 11.373591806322176,
+      "isolated_components_mJ": {
+        "m1_centroid_vs_gp_psi0": 0.0478647688775364,
+        "m2_tensile_split_vs_psi0": -5.550318711096347e-15,
+        "m3_history_h_minus_psi_plus": -41.86266359711044,
+        "m3a_history_freeze_h_minus_psi_plus_end": -0.8623707854668744,
+        "m3b_backward_euler_h_endpoint_lag": -41.00029281164357,
+        "m4_lam_trap_work": -0.1749396669032301,
+        "m4_lam_end_work": 0.672632545,
+        "m5_finite_inc_quad_remainder": 42.389148144388685
+      }
+    },
+    "j2_dense_tail_incs_2_to_33": {
+      "signed_cumulative_gap_mJ": -0.5887125053406101,
+      "accumulated_abs_incremental_gap_mJ": 0.5887125053406101,
+      "max_single_increment_abs_gap_mJ": 0.026843783513620805,
+      "signed_gap_pct_w_ext": -33.21917981378076,
+      "abs_gap_pct_w_ext": 33.21917981378076,
+      "signed_gap_pct_r_mech": -17.78459624661774,
+      "abs_gap_pct_r_mech": 17.78459624661774,
+      "w_ext_mJ": 1.772206624729448,
+      "de_el_mJ": -1.5380316127710019,
+      "de_fr_mJ": 3.8989507428410612,
+      "r_mech_mJ": 3.31023823750045,
+      "isolated_components_mJ": {
+        "m1_centroid_vs_gp_psi0": -0.38593856838420515,
+        "m2_tensile_split_vs_psi0": -6.46813734301766e-16,
+        "m3_history_h_minus_psi_plus": -0.40678608222813084,
+        "m3a_history_freeze_h_minus_psi_plus_end": -0.20892493511472895,
+        "m3b_backward_euler_h_endpoint_lag": -0.19786114711340194,
+        "m4_lam_trap_work": 1.8907235878304516e-07,
+        "m4_lam_end_work": 3.781447175660903e-07,
+        "m5_finite_inc_quad_remainder": 0.20401195619936754
+      }
+    },
+    "j2_full_step2_incs_1_to_33": {
+      "signed_cumulative_gap_mJ": -0.18930285608806288,
+      "accumulated_abs_incremental_gap_mJ": 0.9881221545931577,
+      "max_single_increment_abs_gap_mJ": 0.3994096492525474,
+      "signed_gap_pct_w_ext": -1.703313208747909,
+      "abs_gap_pct_w_ext": 8.89094624643173,
+      "signed_gap_pct_r_mech": -1.2891926392712587,
+      "abs_gap_pct_r_mech": 6.729321652758119,
+      "w_ext_mJ": 11.113801919449552,
+      "de_el_mJ": -3.570028124373073,
+      "de_fr_mJ": 14.87313289991069,
+      "r_mech_mJ": 14.68383004382262,
+      "isolated_components_mJ": {
+        "m1_centroid_vs_gp_psi0": -0.33807379950666877,
+        "m2_tensile_split_vs_psi0": -6.197132445398112e-15,
+        "m3_history_h_minus_psi_plus": -42.26944967933858,
+        "m3a_history_freeze_h_minus_psi_plus_end": -1.0712957205816032,
+        "m3b_backward_euler_h_endpoint_lag": -41.19815395875697,
+        "m4_lam_trap_work": -0.1749394778308713,
+        "m4_lam_end_work": 0.6726329231447176,
+        "m5_finite_inc_quad_remainder": 42.593160100588044
+      }
+    },
+    "staggered_full_geometry_22850el": {
+      "c49_auth_step2": {
+        "signed_cumulative_gap_mJ": 51.817130080638016,
+        "accumulated_abs_incremental_gap_mJ": 51.817130080638016,
+        "max_single_increment_abs_gap_mJ": 5.274786956508019,
+        "signed_gap_pct_w_ext": 263.553272641756,
+        "abs_gap_pct_w_ext": 263.553272641756,
+        "signed_gap_pct_r_mech": 47.49894839491118,
+        "abs_gap_pct_r_mech": 47.49894839491118,
+        "w_ext_mJ": 19.660970080638027,
+        "de_el_mJ": -89.43014000000002,
+        "de_fr_mJ": 57.27399,
+        "r_mech_mJ": 109.09111008063805,
+        "note": "Measured TOTAL work-energy residual on staggered 22,850-elem C49_AUTH; individual staggered lag vs centroid/GP/history mechanisms were NOT separately isolated without trial H_prev snapshots."
+      },
+      "c50_b_step2": {
+        "signed_cumulative_gap_mJ": 27.386017043779518,
+        "accumulated_abs_incremental_gap_mJ": 27.386017043779518,
+        "max_single_increment_abs_gap_mJ": 2.7477007144309322,
+        "signed_gap_pct_w_ext": 197.49830080831526,
+        "abs_gap_pct_w_ext": 197.49830080831526,
+        "signed_gap_pct_r_mech": 48.6847058253733,
+        "abs_gap_pct_r_mech": 48.6847058253733,
+        "w_ext_mJ": 13.86645704377953,
+        "de_el_mJ": -42.385329999999996,
+        "de_fr_mJ": 28.86576000000002,
+        "r_mech_mJ": 56.25178704377953,
+        "note": "Measured TOTAL work-energy residual on staggered 22,850-elem C50_B; single-pass lag contributes alongside centroid/GP and history/split effects (not independently isolated)."
+      }
+    }
+  },
+  "investigation_B_c22_rupture_and_post_severance": {
+    "issue_status": "PARTIALLY_RESOLVED_CAUSAL_MECHANISM_PENDING",
+    "c22_validation_classification": "HISTORICAL_FAILED_FORCE_CONTINUITY_GATE_WITH_APPARENT_SEVERANCE_NOT_CERTIFIED_COMPLETION",
+    "evidence_classification": {
+      "hpc_1425070_metrics_and_v2_odb_audit": "DIRECTLY_VERIFIED_FROM_COMMITTED_REPO_JSON",
+      "hpc_1425070_raw_inp_odb_c21_c60": "PRESENT_REMOTE_ONLY (HPC maintenance active; NOT claimed recovered)",
+      "hpc_1425070_uel_energy_balance_csv": "MISSING",
+      "local_windows_full_run_c0_to_c56": "DIRECTLY_VERIFIED_FROM_COMMITTED_SUMMARY_JSONS"
+    },
+    "hpc_1425070_c21_c22": {
+      "reported_same_mesh": true,
+      "physical_elements": 26611,
+      "c21_terminal_rf2_kN": 0.457378,
+      "c22_hold_rf2_kN": 0.036443,
+      "c22_terminal_rf2_kN": 0.001665,
+      "fixed_load_force_drop_pct": -92.0322,
+      "c21_threshold_dependent_projected_ligament_mm": 0.63671875,
+      "c21_projected_ligament_over_l0": 2.2341008771929824,
+      "threshold_convention": "max x among elements/nodes with d >= 0.5 vs x_max = 65.0 mm (threshold-dependent diagnostic, NOT a universal physical ligament constant)",
+      "scientific_interpretation": "Because historical mesh identity reports same_mesh=True (26,611 elements) at C21->C22, an immediate newly generated nonmatching receiver mesh is disfavored as the direct trigger. The simultaneous approach of damage toward x=65.0 mm is consistent with a near-severance instability hypothesis during fixed-displacement re-equilibration; however, snap-through, snap-back, discontinuous branch switching, same-mesh state reinitialization error, damage healing (min_delta=-0.0749), and stale staggered fields cannot be separated without the PRESENT_REMOTE_ONLY raw files."
+    },
+    "local_full_run_comparison_c52_c53": {
+      "c52_threshold_dependent_projected_ligament_mm": 0.861699999999999,
+      "c52_projected_ligament_over_l0": 3.0235087719298215,
+      "c53_hold_drop_pct": -88.45,
+      "c53_terminal_rf2_kN": 0.001694
+    },
+    "retrospective_potential_avoided_costs_NOT_realized_savings": {
+      "classification": "RETROSPECTIVE_COUNTERFACTUAL_ESTIMATE_NOT_REALIZED_LIVE_SAVINGS",
+      "hpc_1425070_w10": {
+        "candidate_termination_cycle": 22,
+        "additional_cycles_after_apparent_severance": 38,
+        "solver_walltime_s": 2744.0,
+        "solver_walltime_pct": 3.7617898661987277,
+        "solver_cpu_time_s": 2697.0,
+        "equilibrium_iterations": 2032
+      },
+      "hpc_1425369_w15": {
+        "candidate_termination_cycle": 29,
+        "additional_cycles_after_apparent_severance": 31,
+        "solver_walltime_s": 3205.0,
+        "solver_walltime_pct": 1.7902127588267822,
+        "solver_cpu_time_s": 3005.0,
+        "equilibrium_iterations": 1533
+      },
+      "local_windows_full_run": {
+        "candidate_termination_cycle": 53,
+        "additional_cycles_after_apparent_severance": 3,
+        "equilibrium_iterations": 33
+      }
+    },
+    "hpc_raw_c21_c22_retrieval_and_verification_checklist_NO_RESIMULATION": [
+      "1. Locate and verify immutable paths/hashes on cluster (/scratch9/... for job 1425070) for C21 and C22 .inp, _PHYS.inp, _state.json, .dat, .msg, .sta, .odb without launching new simulations.",
+      "2. Verify raw node coordinates and element connectivity identity between C21 and C22 meshes (independent check of same_mesh=True vs identical element count only).",
+      "3. Inspect C22 Step-1-Hold *BOUNDARY displacement, *INITIAL CONDITIONS (H, d), and Step-1/Step-2 .sta/.msg incrementation & cutbacks.",
+      "4. Compare C21 terminal vs C22 Hold/terminal nodal damage fields across wake and right-edge ligament to isolate branch selection / snap-through / snap-back vs reinitialization drop.",
+      "5. Upgrade repository records from PRESENT_REMOTE_ONLY to DIRECTLY_VERIFIED only after archiving extracted non-bulky audits/hashes."
+    ]
+  },
+  "investigation_C_literature_stiffness_scaling": {
+    "issue_status": "LEADING_ORDER_STIFFNESS_SCALING_EXPLANATION_EXACT_NONLINEAR_EQUIVALENCE_NOT_CLAIMED",
+    "theorem_vs_approximation_C_SCALING_01": {
+      "exact_constitutive_tensor_theorem": "If the complete fourth-order elastic constitutive tensor satisfies C_new = alpha^2 * C_old everywhere with identical Poisson's ratio, identical 2D reduction (plane strain/stress), identical geometry, BCs, Gc, and l0, then (u/alpha, alpha*F, d) is an exact solution of the AT2 equilibrium trajectory.",
+      "why_current_comparison_is_approximate": "Between Pandey & Kumar (2025) Sec. 4.3 text (E=210 GPa, nu=0.30, plane strain) and Ambati et al. (2015) Sec. 4.6 mortar (lambda=1.94, mu=2.45 kN/mm^2 => E=5.9827 GPa, nu=0.2210), Poisson's ratio differs (0.30 vs 0.221) and the plane-stress reduction differs. Thus sqrt(K0_C3 / K0_Amb) yields an initial-structural-stiffness-based square-root scaling estimate rather than an exact nonlinear fracture equivalence."
+    },
+    "source_verification_audit_C_LITERATURE_01_02": {
+      "pandey_kumar_2025_primary_pdf_verified_locally": {
+        "file": "Literature review/TSP_CMES_67858.pdf",
+        "sha256": "EA493FFA0D676F22CEA3BAEC67C1A7C6519DAB4BBACBC16B7DF11AD038C1F389",
+        "citation": "Pandey & Kumar (2025), CMES 144(3):3251-3286, Section 4.3, pp. 3271-3274",
+        "text_p3272": "States E = 210 GPa, nu = 0.3 [62] (Patil, Mishra & Singh 2018), l0 = 0.285 mm, Gc = 2.28e-3 kN/mm, Miehe et al. [32] anisotropic formulation, cites Ambati et al. [39].",
+        "figure_17a_p3274_visually_inspected": "Plots Reaction Force [KN] (0..0.8) vs Displacement [mm] (0..1.6): first crack-initiation peak s1/a1 ~0.68-0.70 kN near u~0.37 mm, secondary nucleation peak s3/a3 ~0.27 kN near u~1.35 mm -> mortar-scale slope (~1.9-2.3 kN/mm) despite E=210 GPa in p.3272 text!"
+      },
+      "ambati_2015_section_correction": {
+        "citation": "Ambati, Gerasimov & De Lorenzis (2015), Comput. Mech. 55(2):383-405, Section 4.6 ('Notched plate with hole', Figs. 26-29), doi:10.1007/s00466-014-1109-y",
+        "earlier_section_54_error_corrected": true,
+        "primary_pdf_local_inspection_status": "UNINSPECTED_IN_PRIMARY_PDF_CITED_METADATA_ONLY (ETHZ SSL cert check failed against 2026 clock; primary Ambati Fig. 29 unit/thickness vs t=15 mm normalization must not be claimed directly inspected until verified locally)."
+      }
+    },
+    "reproducible_linear_fem_audit_C_LITERATURE_04": {
+      "mesh_source": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+      "mesh_sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+      "n_phys_elements": 4671,
+      "n_quads": 4542,
+      "n_tris": 129,
+      "n_nodes": 4813,
+      "bc_convention": "N_LOWER_HOLE u1=u2=0; N_UPPER_HOLE u1=0, u2=0.05 mm; RF2_total = sum(RF2 on N_UPPER_HOLE)",
+      "fem_c3_pstrain": {
+        "K0_kN_per_mm": 81.19603302036461,
+        "rf2_at_u2_kN": 4.059801651018231,
+        "u2_mm": 0.05,
+        "e_el_kNmm": 0.10149504127545578,
+        "kff_sym_err_inf": 1.1368683772161603e-13,
+        "kff_solve_res_inf": 3.042011087472929e-14,
+        "n_free_dofs": 9560,
+        "n_fixed_dofs": 66
+      },
+      "fem_ambati_pstrain": {
+        "K0_kN_per_mm": 2.2629109185371803,
+        "rf2_at_u2_kN": 0.11314554592685902,
+        "u2_mm": 0.05,
+        "e_el_kNmm": 0.0028286386481714758
+      },
+      "fem_ambati_pstress": {
+        "K0_kN_per_mm": 2.1765655494176266,
+        "rf2_at_u2_kN": 0.10882827747088133,
+        "u2_mm": 0.05,
+        "e_el_kNmm": 0.0027207069367720335
+      },
+      "abaqus_k2_inc1_stiffness_kN_per_mm": 81.196041,
+      "k0_diff_pct_vs_abaqus_k2": -9.82761632978948e-06,
+      "stiffness_sqrt_ratios": {
+        "plane_strain_alpha": 5.9900945401278625,
+        "plane_stress_alpha": 6.10775390869847
+      },
+      "approximate_stiffness_scaled_mortar_estimates": {
+        "abaqus_k2_c0_4671el_peak_rf2_kN": 4.3318216,
+        "abaqus_k2_c0_4671el_peak_u2_mm": 0.056094531,
+        "abaqus_f1859_ref_c3_12110el_peak_rf2_kN": 4.3333466,
+        "abaqus_f1859_ref_c3_12110el_peak_u2_mm": 0.056253125,
+        "invariant_product_Fpeak_upeak_kNmm": 0.243764287958125,
+        "back_projected_ambati_pstrain_Fpeak_per_1mm_kN": 0.7234187325376585,
+        "back_projected_ambati_pstress_Fpeak_per_1mm_kN": 0.7094828417740593,
+        "back_projected_ambati_pstrain_Fpeak_at_15mm_kN": 10.851280988064879,
+        "back_projected_ambati_pstress_Fpeak_at_15mm_kN": 10.642242626610889,
+        "back_projected_ambati_pstrain_upeak_mm": 0.3369615369276265,
+        "back_projected_ambati_pstress_upeak_mm": 0.3435802440952529
+      },
+      "narrowed_scope_conclusion_C_LITERATURE_03": "Reconstructed linear-elastic FEM stiffness matches Abaqus K2 Inc-1 (81.1960 kN/mm to -1.0e-5%), confirming leading-order stiffness consistency with the repository elastic parameterization. Structural-stiffness square-root scaling (5.99x-6.11x) yields estimated mortar peak magnitudes consistent with the ~0.70 kN range plotted in Pandey & Kumar (2025) Fig. 17(a) (~0.37 mm) without modifying material constants. Because Poisson's ratio and constitutive splits differ and Ambati's primary Fig. 29 PDF was not directly opened, exact nonlinear equivalence is not claimed."
+    }
+  }
+}

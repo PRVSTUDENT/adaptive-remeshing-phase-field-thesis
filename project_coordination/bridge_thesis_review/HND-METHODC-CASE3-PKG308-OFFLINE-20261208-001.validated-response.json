@@ -1,0 +1,543 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG308-OFFLINE-20261208-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG308-OFFLINE-20261208-001",
+  "task_id": "METHOD-C-CASE3-OFFLINE-HPC-PREP-AND-SCIENCE-AUDITS-20261208",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "fcc32dad933161449c556d9cef0de49eb3249801",
+  "decision": "APPROVE",
+  "approval_scope": "OFFLINE_RESEARCH_PROGRESS_AND_BOUNDED_CORRECTIVE_CONTINUATION_ONLY",
+  "master_goal_status": "OPEN",
+  "execution_status": "WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS",
+  "offline_research_status": "CONTINUE",
+  "action": "CONTINUE",
+  "review_summary": "Package 308 constitutes useful and substantial offline research progress during the unavoidable Abaqus execution interruption. I directly inspected the commit-pinned scientific report, numerical audit records, HPC shell scripts, PBS scripts, cross-platform acceptance gates, regression tests, authorization candidate, standalone thesis LaTeX section and all three publication PNG figures. The numerical investigations substantially improve our understanding of the remaining Case 3 issues. In particular, the literature peak-force discrepancy now has a strong quantitative explanation, the Cycle 22 investigation provides evidence against nonmatching-mesh interpolation as the immediate trigger, and the energy investigation identifies a plausible intrinsic inconsistency between mechanical degradation and phase-field driving forces. However, several conclusions currently exceed their supporting evidence. The square-root stiffness scaling is not mathematically exact when Poisson's ratio and plane-stress/plane-strain assumptions change; the Cycle 22 mechanism is not conclusively proven; and the observed energy residuals have not been independently decomposed into their individual mathematical contributions. Furthermore, the HPC workflow does not yet preserve every hardened Stage N execution and acceptance requirement. Approve the offline contribution, retain the execution pause, and complete one narrowly scoped correction package before requesting live execution authorization.",
+  "review_question_answers": {
+    "Q1": {
+      "decision": "APPROVE",
+      "classification": "OFFLINE_HPC_PREPARATION_ACCEPTED_LIVE_READINESS_CONDITIONAL",
+      "answer": "The isolated Package 308 architecture, high-precision input preparation, static Fortran compatibility checks, candidate authorization and notification scaffolding are appropriate. The reported local ifx compile-only result is encouraging. Nevertheless, Linux ifort and Abaqus 2023 compatibility have not been verified through an actual authorized HPC execution. The inspected HPC scripts also omit several safeguards that were mandatory in the frozen Stage N workflow. Therefore classify Package 308 as an offline-prepared HPC execution candidate, not an execution-qualified HPC implementation."
+    },
+    "Q2": {
+      "decision": "APPROVE",
+      "classification": "SCIENTIFIC_DIAGNOSTICS_ACCEPTED_SUBJECT_TO_CLAIM_CORRECTION",
+      "answer": "The three investigations are valuable thesis material. Their numerical summaries and figures are internally coherent to the extent inspected. Investigation C provides strong evidence that the large elastic-modulus difference explains the approximate magnitude of the literature discrepancy. Investigation B establishes that the reported force collapse coincided with near-severance on a reportedly unchanged mesh. Investigation A correctly identifies important possible sources of energy inconsistency. The mathematical exactness, causal attribution and realized computational-saving claims must nevertheless be qualified before final thesis integration."
+    },
+    "Q3": {
+      "decision": "APPROVE",
+      "classification": "BOUNDED_OFFLINE_HARDENING_REQUIRED",
+      "answer": "Complete the specific HPC provenance, accepted-increment watchdog, donor and receiver gate integration, scientific terminology, source citation and numerical attribution corrections below. Do not reopen the accepted Package 304 formulation or begin unrelated benchmark development. No live Abaqus execution, HPC SSH connection or PBS submission is authorized by this review."
+    }
+  },
+  "evidence": [
+    {
+      "id": "P308-HPC-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/308_method_c_case3_stage_n_hpc_ready/M1_MC_C3_STAGE_N1_HPC_AUTHORIZATION.json",
+      "finding": "The authorization candidate explicitly records OFFLINE_CANDIDATE_NOT_SUBMITTED_WAITING_FOR_HPC_MAINTENANCE_END_AND_NEW_AUTH, one proposed N1 submission, one CPU, 16 GB memory, eight-hour walltime and automatic_retry=false. Telegram notification qualification remains UNRESOLVED. This is correctly distinguished from an active authorization."
+    },
+    {
+      "id": "P308-HPC-02",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/308_method_c_case3_stage_n_hpc_ready/stage_n_hpc_audit_and_transfer.py",
+      "finding": "The cross-platform gate checks wrapper completion identity, DAT and MSG errors, license attribution, donor source classification, donor NPZ SHA-256 and exact raw damage admissibility. These are useful safeguards but are incomplete relative to the frozen Stage N acceptance contract."
+    },
+    {
+      "id": "P308-HPC-03",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/308_method_c_case3_stage_n_hpc_ready/submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs",
+      "finding": "The PBS script requests one CPU, 16 GB memory and eight-hour walltime. It loads the proposed compiler and Abaqus modules, initializes notification hooks, checks datacheck files and invokes the N1 solve. An accepted-increment inactivity watchdog is not present in the inspected script."
+    },
+    {
+      "id": "P308-HPC-04",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/308_method_c_case3_stage_n_hpc_ready/submit_M1_MC_C3_STAGE_N2_C1_CONSTR.pbs",
+      "finding": "The N2 script requires N1 audit, N2 transfer-manifest and N2 datacheck files. However, the receiver transfer manifest is checked only for file existence rather than scientific content and cryptographic binding to the actual N1 donor and N2 deck."
+    },
+    {
+      "id": "P308-HPC-05",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "tests/unit/test_case3_package308_hpc_and_science_audits.py",
+      "finding": "Four offline test functions cover selected artifact-integrity, portability, datacheck, license, donor-gate and scientific-summary checks. Some numerical tests validate stored results rather than independently reproduce the underlying FEM calculations or source-data extraction."
+    },
+    {
+      "id": "P308-REGRESSION-01",
+      "status": "REPORTED_ONLY",
+      "finding": "The reported 93/93 combined pytest results, zero skipped tests, PowerShell governance results, dry-run success and bitwise preservation of the frozen Stage N implementation were not independently rerun during this review."
+    },
+    {
+      "id": "P308-ENERGY-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_offline_science_audits_energy_c22_lit.json",
+      "finding": "The committed J2 numerical summary reports total external work 11.113802 mJ, elastic-energy change -3.570028 mJ, fracture-energy change 14.873133 mJ and total work-energy residual -0.189302 mJ. The reported total residual equals approximately -1.7033 percent of external work."
+    },
+    {
+      "id": "P308-ENERGY-02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The first J2 increment contributes +0.399410 mJ to the residual, whereas increments 2-33 contribute -0.588712 mJ. Their cancellation produces the relatively small final net residual. The dense-tail residual corresponds to -17.7846 percent of mechanical energy release and -33.2192 percent of tail external work."
+    },
+    {
+      "id": "P308-ENERGY-03",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed C49_AUTH and C50_B summaries report work-energy residuals of +51.817 and +27.386 mJ, equivalent to +47.499 and +48.691 percent of their respective mechanical energy releases. These are measured total residuals, not independently isolated staggered-lag contributions."
+    },
+    {
+      "id": "P308-C22-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_offline_science_audits_energy_c22_lit.json",
+      "finding": "The committed C21/C22 records report 26,611 physical elements in both cycles, a same_mesh=True historical audit result, C21 terminal force 0.457378 kN, C22 hold force 0.036443 kN, and C22 terminal force 0.001665 kN. The calculated fixed-load reaction-force drop is approximately 92.03 percent."
+    },
+    {
+      "id": "P308-C22-02",
+      "status": "INFERRED",
+      "finding": "The reported tip coordinate x=64.36328125 mm gives a projected remaining right-edge distance of 0.63671875 mm, equivalent to approximately 2.234 times the prescribed length scale of 0.285 mm. This is consistent with near-severance instability but does not independently establish a physical critical ligament length."
+    },
+    {
+      "id": "P308-LITERATURE-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "Pandey and Kumar (2025), Section 4.3, journal page 3272, project reference TSP_CMES_67858.pdf",
+      "finding": "The actual prescribed paper explicitly uses Young's modulus 210 GPa, Poisson's ratio 0.3, length scale 0.285 mm and fracture toughness 2.28e-3 kN/mm for the rectangular notched plate with a hole. It also specifies the anisotropic Miehe formulation. The repository parameterization is therefore consistent with the cited elastic and fracture constants."
+    },
+    {
+      "id": "P308-LITERATURE-02",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_offline_science_audits_energy_c22_lit.json",
+      "finding": "The committed audit reports linear FEM stiffnesses 81.1960330 kN/mm for Case 3, 2.2629109 kN/mm for mortar plane strain and 2.1765655 kN/mm for mortar plane stress. The corresponding stiffness-root ratios 5.9900945 and 6.1077539 are arithmetically consistent with those values."
+    },
+    {
+      "id": "P308-LITERATURE-03",
+      "status": "INFERRED",
+      "finding": "The approximate sixfold peak-force ratio is strongly consistent with the change in elastic stiffness. The reported projected mortar peaks of 0.723419 and 0.709483 kN/mm are plausible stiffness-normalized estimates, not independently simulated mortar fracture peaks."
+    },
+    {
+      "id": "P308-FIGURES-01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "All three commit-pinned PNG publication figures were retrieved and visually inspected. Their plotted values are broadly consistent with the numerical summaries. The figures are legible and suitable as a basis for revised thesis figures, but several panel titles, captions and interpretations need scientific qualification."
+    },
+    {
+      "id": "P308-THESIS-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "docs/validation/thesis_draft_case3_method_c_section.tex",
+      "finding": "The standalone LaTeX section presents the three investigations with mathematical equations, numerical results and figure references. It currently repeats overstrong claims of exact scaling, established causal mechanisms and realized post-severance savings. It must remain a draft until these claims are corrected."
+    }
+  ],
+  "scientific_review": {
+    "investigation_A_energy_consistency": {
+      "decision": "APPROVE",
+      "classification": "MECHANISMS_IDENTIFIED_QUANTITATIVE_CAUSAL_DECOMPOSITION_INCOMPLETE",
+      "issue_id": "CASE3-ENERGY-01",
+      "issue_status": "OPEN",
+      "accepted_results": {
+        "j2_total_energy_gap_mJ": -0.189302,
+        "j2_total_gap_pct_external_work": -1.7033,
+        "j2_increment_1_gap_mJ": 0.39941,
+        "j2_increments_2_to_33_gap_mJ": -0.588712,
+        "j2_tail_gap_pct_mechanical_release": -17.7846,
+        "j2_tail_gap_pct_external_work": -33.2192,
+        "c49_auth_gap_pct_mechanical_release": 47.499,
+        "c50_b_gap_pct_mechanical_release": 48.691
+      },
+      "mathematical_assessment": "The differential mechanical energy identity is valid for a mechanically equilibrated, fixed-mesh path when elastic energy is differentiated consistently and all external work contributions are included. For element-averaged degradation, differentiation with respect to the nodal damage variables indeed produces an element-averaged mechanical driving term. A separately integrated Gauss-point history-driven phase equation need not be the derivative of that same elastic energy. Consequently, simultaneous equilibrium of the two residuals does not automatically imply a common variational potential or an exact work-energy balance.",
+      "required_mathematical_corrections": [
+        {
+          "id": "A-ENERGY-01",
+          "severity": "SCIENTIFIC_CLAIM_CORRECTION",
+          "finding": "The report describes the entire +47.5 to +48.7 percent historical residual as the staggered-lag contribution.",
+          "correction": "Replace this with measured total energy residuals in the historical staggered runs. Single-pass lag is a plausible contributor, but its quantitative isolated magnitude has not been established. The comparison also changes specimen geometry, mesh, loading trajectory, constraint formulation and coupling architecture."
+        },
+        {
+          "id": "A-ENERGY-02",
+          "severity": "SCIENTIFIC_CLAIM_CORRECTION",
+          "finding": "The first-increment residual of +0.399 mJ is identified entirely as trapezoidal quadrature error, and the dense-tail residual of -0.589 mJ is identified entirely as intrinsic centroid/GP/history mismatch.",
+          "correction": "These are observed residuals over different portions of the trajectory. Neither contribution has been separately isolated. Use smaller-increment comparison, path integration with actual field snapshots, or an independently justified quadrature-error estimate before assigning the entire residual to one mechanism."
+        },
+        {
+          "id": "A-ENERGY-03",
+          "severity": "MATHEMATICAL_QUALIFICATION",
+          "finding": "The derivation treats multiplier work as zero and appends staggered and quadrature residuals to an exact differential identity without fully distinguishing continuous and finite-increment statements.",
+          "correction": "For a fixed-mesh differentiable path, state the assumptions under which lambda dot d_dot equals zero. For finite increments, derive the corresponding endpoint multiplier contribution rather than assuming it vanishes. Keep work-integration errors and coupling residuals in a separately defined discrete balance. Include equilibrium residual work and mapping-induced energy jumps when applicable."
+        },
+        {
+          "id": "A-ENERGY-04",
+          "severity": "MATHEMATICAL_QUALIFICATION",
+          "finding": "H_g is defined through tensile energy, but the decomposition uses psi_0,g and labels the difference as monotonic history excess.",
+          "correction": "Distinguish total undamaged elastic energy psi_0, tensile energy psi_plus and the history maximum H. H minus psi_plus is nonnegative by definition under the stated history update; H minus total psi_0 is not necessarily nonnegative. Separate the tension-compression split contribution explicitly from history accumulation."
+        },
+        {
+          "id": "A-ENERGY-05",
+          "severity": "REQUIRED_DIAGNOSTIC",
+          "finding": "The final net J2 residual hides cancellation between larger signed contributions.",
+          "correction": "Report signed cumulative gap, accumulated absolute incremental gap, maximum incremental gap, normalization by external work and normalization by mechanical release. Do not describe a small final net gap as proof of uniformly accurate energy evolution."
+        }
+      ],
+      "recommended_thesis_conclusion": "The offline analysis identifies a structural reason why the retained centroid-degraded mechanical formulation and Gauss-point history-driven phase-field equation need not satisfy an identical discrete energy functional. Same-state coupling removes the explicit staggered update lag by construction, while nonzero measured work-energy residuals remain. Further matched-state numerical decomposition and specimen-scale verification are required.",
+      "physics_modification_authorized": false
+    },
+    "investigation_B_cycle_22_force_collapse": {
+      "decision": "APPROVE",
+      "classification": "IMMEDIATE_NONMATCHING_MESH_TRIGGER_DISFAVORED_NEAR_SEVERANCE_HYPOTHESIS_SUPPORTED",
+      "issue_status": "PARTIALLY_RESOLVED_CAUSAL_MECHANISM_PENDING",
+      "accepted_results": {
+        "historical_hpc_job": 1425070,
+        "transition": "C21_TO_C22",
+        "reported_same_mesh": true,
+        "physical_elements": 26611,
+        "donor_terminal_rf2_kN": 0.457378,
+        "receiver_hold_rf2_kN": 0.036443,
+        "receiver_terminal_rf2_kN": 0.001665,
+        "fixed_load_force_drop_pct": -92.0322,
+        "projected_remaining_ligament_mm": 0.63671875,
+        "projected_remaining_ligament_over_l0": 2.2341,
+        "reported_local_comparison_ligament_mm": 0.862,
+        "reported_local_comparison_force_drop_pct": -88.45
+      },
+      "scientific_interpretation": "If the historical mesh identity audit is correct, the C21-to-C22 collapse cannot require a newly generated nonmatching receiver mesh at that immediate transition. This is meaningful evidence against one previously suspected mechanism. The simultaneous approach of the damage front to the right boundary supports a near-severance instability hypothesis. However, it does not exclude same-mesh state reinitialization errors, stale staggered fields, damage healing, earlier accumulated transfer errors, history reconstruction effects, altered constraints or selection of another nonlinear equilibrium branch.",
+      "required_corrections": [
+        {
+          "id": "B-C22-01",
+          "severity": "SCIENTIFIC_CLAIM_CORRECTION",
+          "correction": "Replace 'forensic proof of physical snap-through severance' with 'historical evidence consistent with near-severance instability during fixed-displacement re-equilibration'. Distinguish snap-through, snap-back and discontinuous equilibrium-branch changes unless the actual equilibrium path establishes one specific mechanism."
+        },
+        {
+          "id": "B-C22-02",
+          "severity": "REQUIRED_WHEN_RAW_EVIDENCE_AVAILABLE",
+          "correction": "When authorized HPC access returns, retrieve the existing C21/C22 raw inputs and solver outputs without starting another simulation. Verify mesh identity by coordinates and connectivity, initial displacement and history fields, boundary conditions, damage profiles, actual accepted increment identities and hold-step equilibrium evolution. Preserve PRESENT_REMOTE_ONLY or MISSING classifications until retrieval succeeds."
+        },
+        {
+          "id": "B-C22-03",
+          "severity": "BLOCKING_BEFORE_PHYSICAL_SEVERANCE_CERTIFICATION",
+          "correction": "C22 failed the preserved 5 percent fixed-load force-continuity gate. Therefore its low terminal reaction force and reported right-edge crack tip cannot automatically satisfy the hardened scientific physical-stop criterion. Classify C22 as a historical failed transition with apparent severance, not an independently accepted fracture-completion state."
+        },
+        {
+          "id": "B-C22-04",
+          "severity": "SCIENTIFIC_CLAIM_CORRECTION",
+          "correction": "The 0.637 mm and 0.862 mm values are projected x-direction distances from a damage-tip metric to the right boundary. Do not call them established critical physical ligament lengths or a universal instability threshold. Document damage threshold, connectivity, mesh resolution and extraction convention."
+        },
+        {
+          "id": "B-C22-05",
+          "severity": "SCIENTIFIC_CLAIM_CORRECTION",
+          "correction": "Reclassify the post-severance savings as retrospective potential avoided costs. The historical data support a counterfactual estimate of unnecessary continuation after apparent severance, but the corrected workflow has not yet demonstrated these savings in a qualified live simulation."
+        }
+      ],
+      "potential_avoided_costs": {
+        "classification": "RETROSPECTIVE_ESTIMATE_NOT_REALIZED_SAVINGS",
+        "hpc_1425070": {
+          "additional_cycles_after_apparent_severance": 38,
+          "solver_walltime_s": 2744,
+          "solver_cpu_time_s": 2697,
+          "equilibrium_iterations": 2032,
+          "solver_walltime_fraction_pct": 3.7618
+        },
+        "hpc_1425369": {
+          "additional_cycles_after_apparent_severance": 31,
+          "solver_walltime_s": 3205,
+          "solver_cpu_time_s": 3005,
+          "equilibrium_iterations": 1533
+        },
+        "local_full_run": {
+          "additional_cycles_after_apparent_severance": 3,
+          "equilibrium_iterations": 33
+        }
+      },
+      "recommended_thesis_conclusion": "Historical same-mesh and adaptive-mesh transitions exhibit abrupt reaction-force collapse as the damaged region approaches the right boundary. These observations support investigating final-ligament instability and state re-equilibration rather than attributing all force discontinuities to nonmatching-mesh interpolation. A connectivity- and force-based termination criterion could avoid substantial unnecessary continuation, provided the preceding state satisfies all scientific acceptance gates."
+    },
+    "investigation_C_literature_peak_force_discrepancy": {
+      "decision": "APPROVE",
+      "classification": "DOMINANT_SCALING_EXPLANATION_ACCEPTED_EXACT_EQUIVALENCE_NOT_ESTABLISHED",
+      "issue_status": "QUANTITATIVELY_EXPLAINED_TO_LEADING_ORDER",
+      "accepted_material_parameters": {
+        "pandey_kumar_case3": {
+          "E_GPa": 210,
+          "nu": 0.3,
+          "Gc_kN_per_mm": 0.00228,
+          "l0_mm": 0.285
+        },
+        "reported_ambati_mortar": {
+          "lambda_GPa": 1.94,
+          "mu_GPa": 2.45,
+          "derived_E_GPa": 5.9826879271,
+          "derived_nu": 0.2209567198
+        }
+      },
+      "accepted_arithmetic": {
+        "case3_linear_FEM_K0_kN_per_mm": 81.1960330204,
+        "reported_abaqus_K2_K0_kN_per_mm": 81.196041,
+        "relative_difference_pct": -9.8276e-06,
+        "mortar_plane_strain_K0_kN_per_mm": 2.2629109185,
+        "mortar_plane_stress_K0_kN_per_mm": 2.1765655494,
+        "stiffness_root_ratio_plane_strain": 5.9900945401,
+        "stiffness_root_ratio_plane_stress": 6.1077539087,
+        "reference_case3_peak_force_kN": 4.3333466,
+        "reference_case3_peak_displacement_mm": 0.056253125,
+        "estimated_mortar_plane_strain_peak_force_per_thickness_kN_per_mm": 0.7234187325,
+        "estimated_mortar_plane_stress_peak_force_per_thickness_kN_per_mm": 0.7094828418,
+        "estimated_mortar_plane_strain_peak_displacement_mm": 0.3369615369,
+        "estimated_mortar_plane_stress_peak_displacement_mm": 0.3435802441
+      },
+      "critical_mathematical_finding": {
+        "id": "C-SCALING-01",
+        "severity": "MAJOR_THESIS_CORRECTION",
+        "finding": "Exact scalar stiffness homogeneity is valid when the complete elastic constitutive tensor is multiplied by a scalar, with the dimensionless constitutive structure, fracture formulation, geometry and loading assumptions otherwise preserved. It is not established solely by matching a scalar initial structural stiffness K0.",
+        "exact_condition": "C_new = alpha^2 * C_old",
+        "exact_transformation_under_condition": "u_new = u_old / alpha; F_new = alpha * F_old; d_new = d_old",
+        "why_current_application_is_approximate": "The compared Poisson ratios differ, 0.30 versus approximately 0.221. The plane-stress comparison also changes the constitutive reduction relative to the Case 3 plane-strain model. These changes alter the elastic tensor structure, local stress and strain distributions, energy partition and potentially the damage evolution. Equality of one scalar structural stiffness ratio cannot establish invariance of the entire nonlinear phase-field fracture solution.",
+        "required_correction": "Retain the calculated numerical scaling factors. Replace 'exact AT2/LEFM homogeneity scaling between the two models' with 'initial-structural-stiffness-based square-root scaling estimate'. Explain separately the exact tensor-scaling theorem and the approximate application to these two different constitutive models."
+      },
+      "additional_corrections": [
+        {
+          "id": "C-LITERATURE-01",
+          "severity": "SOURCE_VERIFICATION_REQUIRED",
+          "finding": "The report and LaTeX draft repeatedly cite Section 5.4 of Ambati, Gerasimov and De Lorenzis (2015) for the notched plate with a hole. An indexed copy of the cited review identifies a notched-plate-with-hole section numbered 4.6.",
+          "required_correction": "Verify the original publication DOI, exact section number, figure number, axis units, numerical versus experimental curve identity and peak extraction. Correct the thesis citation. Do not rely on an earlier secondary benchmark summary.",
+          "source_to_verify": "https://www.research-collection.ethz.ch/entities/publication/fb713fff-583c-402b-ae5c-ca7f91dd7925"
+        },
+        {
+          "id": "C-LITERATURE-02",
+          "severity": "SOURCE_VERIFICATION_REQUIRED",
+          "finding": "The stated Ambati peak range and approximately 0.34 mm peak displacement are used as direct validation targets.",
+          "required_correction": "Independently inspect the original reference figure and distinguish first crack-initiation peak, subsequent crack-nucleation peak, global maximum and experimental peak. Confirm whether the plotted reaction force is total force or force per unit thickness before multiplying by 15 mm."
+        },
+        {
+          "id": "C-LITERATURE-03",
+          "severity": "SCIENTIFIC_CLAIM_CORRECTION",
+          "finding": "The conclusion states that no solver, unit, thickness or boundary-condition defect is present.",
+          "required_correction": "The reported linear stiffness parity establishes consistency with the particular reconstructed linear elastic model, not proof that every nonlinear solver implementation, fracture parameter, constitutive split and literature boundary condition is identical. Narrow the conclusion to the evidence actually obtained."
+        },
+        {
+          "id": "C-LITERATURE-04",
+          "severity": "REPRODUCIBILITY_REQUIRED",
+          "required_correction": "Publish the independent linear FEM assembly script, constitutive matrices, boundary constraints, mesh-source hash, reaction-force extraction and matrix residual audit. Label the calculation reproducible from stored outputs until an independent reviewer has rerun it."
+        }
+      ],
+      "recommended_thesis_conclusion": "The approximately sixfold difference in peak force is quantitatively consistent with the substantially larger elastic stiffness adopted in Pandey and Kumar's Case 3 parameterization compared with the reported mortar benchmark. Structural-stiffness-based square-root scaling predicts force and displacement magnitudes close to the cited reference values without modifying the repository material parameters. Because Poisson's ratio and constitutive reduction differ, this comparison is an approximate scaling reconciliation rather than an exact nonlinear fracture equivalence.",
+      "material_parameter_changes_authorized": false,
+      "new_mortar_fracture_simulation_required_now": false
+    }
+  },
+  "hpc_execution_findings": [
+    {
+      "id": "P308-HPC-FRESHNESS-01",
+      "severity": "BLOCKING_BEFORE_LIVE_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Both datacheck shell scripts delete existing DAT, MSG, STA, LOG and LCK files using rm -f. Removing previous outputs is not equivalent to establishing a fresh execution directory and risks destroying evidence or removing an active job lock.",
+      "required_correction": "Use unique immutable attempt directories and reject any conflicting reservation, existing output or active job. Preserve previous evidence. Never remove an existing LCK file merely to make a preflight check pass."
+    },
+    {
+      "id": "P308-HPC-DATACHECK-01",
+      "severity": "BLOCKING_BEFORE_SOLVER_LAUNCH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The cross-platform datacheck verifier does not accept or independently validate launch timestamps, process return codes, timeout status, current process exit evidence or exact deck and UEL hashes. A matching historical wrapper completion string and existing DAT/MSG files can satisfy its checks.",
+      "required_correction": "Bind fresh DAT, MSG and wrapper output to a unique execution attempt, actual return status, input-deck SHA-256, UEL SHA-256 and completion timestamp. Verify expected solver-process termination and reject stale, contradictory or reused evidence. Validate the actual contents of the datacheck receipt rather than file existence."
+    },
+    {
+      "id": "P308-HPC-DATACHECK-02",
+      "severity": "REQUIRED_GATE_CORRECTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The literal ANALYSIS DATACHECK COMPLETE requirement has not been tested against authentic successful Abaqus 2023 HPC output. The wrapper's generic fatal error substring check can also reject legitimate zero-fatal-error summaries.",
+      "required_correction": "Calibrate the positive completion parser against archived authentic Abaqus 2023 successful datacheck outputs, while retaining strict fail-closed behavior. Add positive and negative tests for spaced headings, case variations, zero error counts and positive error counts."
+    },
+    {
+      "id": "P308-HPC-WATCHDOG-01",
+      "severity": "BLOCKING_BEFORE_LIVE_SOLVER_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The inspected PBS scripts invoke Abaqus synchronously and provide the scheduler eight-hour walltime limit but no explicit two-hour accepted-increment inactivity watchdog.",
+      "required_correction": "Port the frozen Stage N accepted-increment monitoring logic to Linux. Distinguish successful accepted increment advancement from cutbacks and generic output growth. Preserve partial evidence and use the authorized cluster-compatible termination mechanism if the watchdog fires."
+    },
+    {
+      "id": "P308-HPC-TRANSFER-01",
+      "severity": "BLOCKING_BEFORE_N2",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The HPC N2 datacheck and PBS scripts only test whether N2_TRANSFER_MANIFEST_VERIFIED.json exists. They do not validate the actual donor-frame cutoff, mapped-state hashes, common-point healing results, receiver mesh identity, receiver deck hash or transfer acceptance.",
+      "required_correction": "Validate every required transfer-manifest field and recompute actual hashes. Bind the eligible N1 donor artifact, donor mesh, accepted frame, F1852 indicator evidence, receiver mesh, mapped fields and final N2 input deck. Reject incomplete, stale, fabricated or mismatched manifests."
+    },
+    {
+      "id": "P308-HPC-DONOR-01",
+      "severity": "BLOCKING_BEFORE_N2",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "check_n2_donor_gate_cross_platform checks source-class and eligibility flags plus the donor NPZ hash and d_term values. It does not independently establish that the N1 run completed, that all chronological equilibrium gates passed, that the actual terminal displacement satisfies the prescribed endpoint or that the remaining displacement, history and multiplier arrays are complete and valid.",
+      "required_correction": "Reuse the entire frozen N1 scientific acceptance contract. Validate explicit successful completion, accepted step/increment, terminal displacement, residuals, exact raw damage, chronological irreversibility, expected node and Gauss-point identities, field completeness, finite values and consistent provenance. Add negative tests for valid-looking flags paired with incomplete or inconsistent NPZ content."
+    },
+    {
+      "id": "P308-HPC-INTEGRATION-01",
+      "severity": "BLOCKING_BEFORE_HPC_READINESS_CERTIFICATION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The inspected standalone HPC gate implements verification functions but not complete N1 postprocessing, causal F1852 receiver generation, state mapping, N2 input construction or advancing RIKS scientific audits. The PBS solve scripts terminate after copying selected CSV files.",
+      "required_correction": "Provide a complete cross-platform execution and postprocessing integration map identifying which frozen Stage N routines generate each required artifact. Demonstrate the complete offline control flow with archived fixtures or synthetic inputs clearly identified as such. Ensure actual N1 outputs can reach the causal N2 preparation stage without Windows-specific paths or dependencies."
+    },
+    {
+      "id": "P308-HPC-PROVENANCE-01",
+      "severity": "BLOCKING_BEFORE_LIVE_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The N1 datacheck script verifies the UEL hash, but the inspected solve scripts and N2 datacheck script do not independently repeat equivalent UEL and input-deck integrity checks immediately before execution.",
+      "required_correction": "Revalidate the complete registered immutable artifact manifest before each authorized datacheck and solve. Require that the deck and UEL used by a solver match the exact successfully qualified datacheck artifacts."
+    },
+    {
+      "id": "P308-HPC-ISOLATION-01",
+      "severity": "REQUIRED_BEFORE_LIVE_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "N1 and N2 use the same fixed remote run directory and several generic UEL CSV filenames. Existing generic files could be mistaken for fresh output or overwritten between operations.",
+      "required_correction": "Use isolated N1 and N2 attempt directories, independently registered execution reservations and explicit output manifests. Check freshness and content of all expected solver-generated files before copying or accepting them."
+    },
+    {
+      "id": "P308-HPC-LICENSE-01",
+      "severity": "BLOCKING_BEFORE_LIVE_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "License attribution checking after datacheck is useful but cannot independently establish legitimate license entitlement. The current helper accepts specified organization-name substrings.",
+      "required_correction": "Retain N0-LICENSE-01 as an independent pre-execution requirement. Obtain genuine authorization through the university-managed installation and approved execution environment. Treat attribution strings as corroborating evidence, not proof of legal authorization. Do not modify or circumvent licensing controls."
+    },
+    {
+      "id": "P308-HPC-NOTIFY-01",
+      "severity": "PENDING_LIVE_QUALIFICATION",
+      "status": "REPORTED_ONLY",
+      "finding": "The notification contract remains UNRESOLVED.",
+      "required_correction": "Preserve the unresolved status. When HPC access is officially restored and separately authorized, qualify the actual notification path in accordance with the existing controller policy. Do not fabricate a delivery receipt."
+    },
+    {
+      "id": "P308-HPC-RESOURCE-01",
+      "severity": "PENDING_LIVE_QUALIFICATION",
+      "finding": "Static BSS size and Windows ifx compilation do not establish Linux ifort compatibility, maximum solver memory consumption, scratch capacity or Abaqus 2023 runtime behavior.",
+      "required_correction": "Preserve the proposed one-CPU, 16 GB, eight-hour candidate resource specification unless live evidence and a new authorization justify a change. Verify installed modules, actual compiler availability, authorized license access, scratch capacity and memory estimates before submission."
+    }
+  ],
+  "publication_figure_review": [
+    {
+      "figure": "results/figures/fig_case3_energy_variational_decomposition.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "decision": "APPROVE_WITH_CORRECTIONS",
+      "assessment": "The three panels clearly communicate the cumulative J2 energy evolution, the historical staggered-run energy budgets and normalized residual comparisons. The signed numerical values and energy units are readable.",
+      "required_corrections": [
+        "Identify J2 explicitly as a nine-node verification patch and C49_AUTH/C50_B as full-specimen runs.",
+        "Replace the title 'Staggered Lag vs. Centroid/GP Residual' with 'Measured Work-Energy Residuals Across Formulations'.",
+        "Do not imply that the plotted total residuals have been isolated into distinct mathematical mechanisms.",
+        "Explain that the relatively small net J2 gap results from cancellation and is not representative of the entire softening trajectory."
+      ]
+    },
+    {
+      "figure": "results/figures/fig_case3_c22_rupture_and_post_severance_audit.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "decision": "APPROVE_WITH_CORRECTIONS",
+      "assessment": "The plots successfully show force collapse, damage-tip approach to the right edge and retrospective continuation costs. The three historical runs are distinguishable.",
+      "required_corrections": [
+        "Label the indicated cycles as apparent severance or candidate termination points.",
+        "Replace 'Post-Severance Waste Eliminated by Stopping Gate' with 'Potential Avoided Continuation Cost'.",
+        "Identify the C22 hold transition as failed under the preserved 5 percent force-continuity gate.",
+        "Label crack-tip x-coordinate and ligament estimates as threshold-dependent diagnostics.",
+        "Retain the distinction between historical measurements and corrected-workflow predictions."
+      ]
+    },
+    {
+      "figure": "results/figures/fig_case3_literature_peak_force_scaling_audit.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "decision": "APPROVE_WITH_CORRECTIONS",
+      "assessment": "The figure provides a useful quantitative comparison between the reported Case 3 response, initial stiffness and stiffness-normalized mortar estimates. The reported peak ratios are displayed clearly.",
+      "required_corrections": [
+        "Remove 'Exact' from the nonlinear stiffness-scaling title and projected fracture-response legend.",
+        "Label the projected mortar curves explicitly as analytical rescaling estimates, not independently solved mortar FEM fracture curves.",
+        "Distinguish the verified linear FEM stiffness calculation from approximate nonlinear peak prediction.",
+        "Verify the original literature comparison band and displacement range against the primary reference before retaining them as publication evidence.",
+        "Avoid truncated-axis bar charts that visually exaggerate the relatively small differences among scaling ratios, or explicitly emphasize the nonzero axis origin."
+      ]
+    }
+  ],
+  "thesis_draft_review": {
+    "file": "docs/validation/thesis_draft_case3_method_c_section.tex",
+    "decision": "APPROVE_AS_WORKING_DRAFT_ONLY",
+    "integration_into_final_thesis_authorized": false,
+    "required_revision": "Correct the scientific claims identified in Investigations A, B and C; verify primary literature citations; distinguish historical runs, patch verification, offline estimates and specimen-scale validation; and update all affected figure captions. Preserve the existing main thesis directory unchanged until the user explicitly authorizes integration.",
+    "recommended_scientific_framing": "Present this section as defect identification, offline numerical investigation and preparation for specimen-scale adaptive validation rather than completed Method C validation. The newly developed coupled constrained UEL has been patch-verified, while full-geometry constrained donor generation and nonmatching-mesh continuation remain pending."
+  },
+  "master_goal_assessment": {
+    "status": "OPEN",
+    "original_hold_displacement_defect": "RESOLVED_IN_PREVIOUS_TESTS",
+    "original_excessive_force_discontinuity": "RESOLVED_FOR_PREVIOUSLY_TESTED_TRANSITIONS",
+    "authentic_nodal_damage_extraction": "RESOLVED",
+    "coupled_damage_constraints": "PATCH_VERIFIED_FULL_SPECIMEN_PENDING",
+    "solver_rollback": "PATCH_VERIFIED",
+    "coordinate_serialization_defect": "OFFLINE_CORRECTED_LIVE_DATACHECK_PENDING",
+    "stage_n_local_implementation": "FROZEN_REPORTED_89_OF_89_TESTS_PASS",
+    "stage_n_hpc_implementation": "OFFLINE_PREPARED_ADDITIONAL_INTEGRATION_GATES_REQUIRED",
+    "energy_inconsistency": "MECHANISMS_IDENTIFIED_NOT_RESOLVED",
+    "cycle_22_force_collapse": "NEAR_SEVERANCE_HYPOTHESIS_SUPPORTED_CAUSAL_PROOF_PENDING",
+    "literature_peak_force_discrepancy": "STRONG_QUANTITATIVE_LEADING_ORDER_EXPLANATION",
+    "physical_stopping_criterion": "OFFLINE_PREPARED_LIVE_CERTIFICATION_PENDING",
+    "full_geometry_constrained_donor": "NOT_EXECUTED",
+    "first_constrained_nonmatching_mesh_transition": "NOT_EXECUTED",
+    "multiple_constrained_adaptive_cycles": "NOT_DEMONSTRATED",
+    "complete_corrected_case3_fracture": "NOT_DEMONSTRATED",
+    "authorized_abaqus_execution_access": "BLOCKED",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13"
+  },
+  "execution_authorization": {
+    "live_execution_authorized": false,
+    "local_abaqus_datachecks_authorized": 0,
+    "local_abaqus_solves_authorized": 0,
+    "hpc_ssh_connections_authorized": 0,
+    "hpc_pbs_submissions_authorized": 0,
+    "cumulative_pbs_submissions_preserve": 113,
+    "automatic_retry": false,
+    "protected_uel_modifications_authorized": false,
+    "frozen_stage_n_modifications_authorized": false,
+    "existing_main_thesis_modifications_authorized": false,
+    "resume_conditions": [
+      "Official university HPC access has been restored or a legitimately authorized local Abaqus installation has been verified.",
+      "Applicable Stage N execution preflight conditions are satisfied.",
+      "For HPC execution, the blocking Package 308 workflow findings are corrected and independently reviewed.",
+      "A fresh bounded execution authorization identifies the exact permitted jobs, platform, resources, artifact hashes and submission limits."
+    ]
+  },
+  "next_offline_package": {
+    "suggested_package_number": 309,
+    "scope": "HPC_INTEGRATION_AND_SCIENTIFIC_CLAIM_CORRECTION",
+    "priority_order": [
+      {
+        "priority": 1,
+        "task": "Complete the end-to-end HPC execution, scientific extraction and donor-to-receiver workflow using the frozen Stage N logic. Address the blocking provenance, freshness, watchdog, manifest-validation and execution-isolation findings."
+      },
+      {
+        "priority": 2,
+        "task": "Correct the literature scaling theorem and thesis interpretation. Verify the original Ambati reference, exact section, original figure units and peak definition."
+      },
+      {
+        "priority": 3,
+        "task": "Separate measured energy residuals from hypothesized causal contributions. Where existing authentic snapshots permit, calculate independent centroid/GP and history/split driving-force mismatch terms. Otherwise explicitly identify the missing inputs."
+      },
+      {
+        "priority": 4,
+        "task": "Reclassify historical Cycle 22 findings and retrospective computational savings. Prepare a raw-evidence retrieval checklist for when authorized HPC access returns."
+      },
+      {
+        "priority": 5,
+        "task": "Regenerate the corrected figures and standalone thesis draft. Preserve Package 308 and the main thesis directory."
+      }
+    ],
+    "measurable_completion_checks": [
+      "All newly identified blocking HPC integration findings are closed through directly inspectable implementation and negative regression tests.",
+      "No datacheck or solve can proceed from a stale or mismatched execution receipt.",
+      "A valid-looking but incomplete or mismatched N1 donor or N2 transfer manifest is rejected.",
+      "The two-hour accepted-increment watchdog is explicitly implemented and tested offline.",
+      "N1 and N2 use isolated attempt directories with preserved evidence and once-only execution accounting.",
+      "The complete postprocessing and causal transfer integration path is documented and exercised with clearly identified offline fixtures.",
+      "Exact tensor-scaling mathematics is distinguished from approximate structural-stiffness scaling in the report, figures and LaTeX draft.",
+      "Energy residual measurements are distinguished from separately quantified or hypothesized physical mechanisms.",
+      "Historical force-collapse states that failed scientific gates are not certified as successful fracture completion.",
+      "Potential avoided computational costs are distinguished from realized savings.",
+      "All new source, report, figure and test artifacts are committed with pinned provenance.",
+      "Zero new local Abaqus runs, zero HPC SSH connections, zero PBS submissions and cumulative PBS count 113 are preserved."
+    ],
+    "scope_limit": "Do not initiate another broad mathematical-formulation redesign, new benchmark campaign or open-ended offline optimization. The priority remains obtaining qualified N1 and N2 specimen-scale numerical evidence once authorized execution access becomes available."
+  },
+  "review_limitations": "Selected commit-pinned repository source files, numerical JSON summaries, authorization candidate, tests, report, LaTeX draft and all three PNG figures were directly inspected. Pandey and Kumar Section 4.3 was independently checked against the supplied primary paper. I did not independently rerun the reported Python FEM assembly, pytest suite, PowerShell dry-run, local compiler test or any Abaqus simulation. I did not recompute every supplied artifact hash, inspect the raw remote C21/C22 ODB and input files, compile the standalone thesis LaTeX or independently verify the original Ambati load-displacement figure. Accordingly, the original numerical values are accepted as committed reported evidence where appropriate, while stronger causal, mathematical and validation claims remain conditional. The HPC reopening date of approximately December 10 is a reported estimate, not independently confirmed availability.",
+  "next_instruction_to_antigravity": "CONTINUE OFFLINE ONLY WITH ONE BOUNDED PACKAGE 309 CORRECTION CAMPAIGN. Preserve the Stage N implementation at commit 199a50dec8f4a599f8f7ae08b25d459796d3cc6d, Package 308, accepted Package 304 UEL DF936C9F, all protected source artifacts and the main thesis directory unchanged. Prioritize a complete and scientifically equivalent HPC port of the frozen Stage N workflow, addressing freshness, immutable attempt directories, accepted-increment inactivity monitoring, exact datacheck-to-solve artifact binding, complete N1 scientific donor acceptance, complete N2 causal receiver-manifest validation and cross-platform postprocessing integration. Remove destructive stale-output deletion from the HPC datacheck preparation. Retain the unresolved live notification and licensing conditions. Correct Investigation A so that measured total work-energy residuals are not falsely presented as individually isolated staggered, centroid/GP, history or quadrature contributions. Preserve CASE3-ENERGY-01 as OPEN. Correct Investigation B so that same-mesh historical evidence supports a near-severance instability hypothesis without claiming proof of a physical snap-through mechanism; explicitly retain the C22 force-continuity failure and classify continuation savings as retrospective potential avoided cost. Correct Investigation C by distinguishing the exact constitutive-tensor scaling theorem from approximate square-root structural-stiffness scaling when Poisson's ratio and plane-stress/plane-strain conditions differ. Verify the original Ambati citation, figure, load units and peak definition. Retain the useful approximately sixfold stiffness-based explanation and do not alter any material constants. Regenerate the three publication figures and standalone thesis section with scientifically qualified captions and conclusions. Publish the correction package, regression evidence and immutable manifests for independent review. This operation authorizes zero local Abaqus datachecks, zero local Abaqus solves, zero HPC SSH connections and zero PBS submissions. Preserve cumulative PBS count 113 and automatic_retry=false. Once the university officially restores HPC access or an authorized local installation is verified, request fresh bounded N1 and conditional N2 execution authorization. Do not use this offline approval as live execution permission. Keep the master goal OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The coupled constrained full-specimen N1 solution, exact raw terminal damage admissibility, causal nonmatching-mesh N2 state transfer and advancing RIKS continuation remain unexecuted. The HPC port requires additional provenance and control-flow safeguards before live qualification. Historical observations support a near-severance explanation of Cycle 22 but do not establish its unique physical mechanism. Energy residual measurements are available but the individual causal terms have not been completely isolated. The approximate sixfold literature discrepancy is strongly consistent with elastic stiffness scaling, but exact nonlinear equivalence across differing constitutive tensors is not established.",
+    "expected_numerical_result": "Produce one immutable offline correction package that preserves frozen Stage N physics and implements the complete cross-platform execution and scientific acceptance workflow, passes explicit negative provenance and transfer-gate tests, provides a mathematically qualified literature scaling analysis, distinguishes observed energy residuals from causal attribution, correctly classifies historical Cycle 22 evidence and potential computational savings, and contains corrected publication figures and thesis draft. Preserve zero live Abaqus executions, zero HPC SSH connections, zero PBS submissions and cumulative PBS count 113. Retain the master goal OPEN pending authorized specimen-scale N1 and conditional N2 numerical validation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

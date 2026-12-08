@@ -1,0 +1,77 @@
+#!/bin/bash
+#PBS -N M1_MC_C3_STAGE_N1_P309
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=08:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratch9/pr21vyci/runs/mode1_309_case3_stage_n_hpc_hardened/pbs_n1_p309.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+RUN_ROOT="/scratch9/pr21vyci/runs/mode1_309_case3_stage_n_hpc_hardened"
+PKG_DIR="${RUN_ROOT}/pkg309"
+ATTEMPT_ID="${PBS_JOBID:-n1_solve_manual}"
+ATTEMPT_DIR="${RUN_ROOT}/attempts/n1_solve_${ATTEMPT_ID}"
+LEDGER_PATH="${RUN_ROOT}/hpc_stage_n_once_only_ledger.json"
+
+export JOB_NAME="M1_MC_C3_STAGE_N1_P309"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${PKG_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+command -v ifort
+
+SOLVE_JOB="PK_C3_STAGE_N1_C0_CONSTR"
+INP_NAME="PK_C3_STAGE_N1_C0_CONSTR.inp"
+USER_SUB="f42_mixed_uel_v3_r2.for"
+
+# 1. P308-HPC-PROVENANCE-01: Revalidate manifest, UEL, deck, and exact N1 datacheck receipt
+python3 "${PKG_DIR}/stage_n_hpc_pipeline.py" \
+    --verify-solve-precondition \
+    --pkg-dir "${PKG_DIR}" \
+    --dc-receipt "${RUN_ROOT}/N1_DATACHECK_RECEIPT.json" \
+    --inp-path "${PKG_DIR}/${INP_NAME}"
+
+# 2. P308-HPC-FRESHNESS-01 & ISOLATION-01: Immutable fresh attempt directory & once-only ledger
+python3 "${PKG_DIR}/stage_n_hpc_pipeline.py" \
+    --prepare-attempt --attempt-dir "${ATTEMPT_DIR}" --ledger-path "${LEDGER_PATH}" \
+    --attempt-id "n1_solve_${ATTEMPT_ID}" --step-key "N1_SOLVE" --inp-path "${PKG_DIR}/${INP_NAME}"
+
+cp -p "${PKG_DIR}/${INP_NAME}" "${ATTEMPT_DIR}/${INP_NAME}"
+cp -p "${PKG_DIR}/${USER_SUB}" "${ATTEMPT_DIR}/${USER_SUB}"
+cd "${ATTEMPT_DIR}"
+
+LAUNCH_EPOCH="$(python3 -c 'import time; print(time.time())')"
+# 3. P308-HPC-WATCHDOG-01: 2h accepted-increment .sta inactivity monitor + 8h total wall cap
+set +e
+python3 "${PKG_DIR}/stage_n_hpc_pipeline.py" \
+    --run-monitored-cmd \
+    --attempt-dir "${ATTEMPT_DIR}" \
+    --sta-path "${ATTEMPT_DIR}/${SOLVE_JOB}.sta" \
+    --stdout-log "${ATTEMPT_DIR}/${SOLVE_JOB}_wrapper_stdout.txt" \
+    --inactivity-s 7200 \
+    --wall-s 28800 \
+    -- abaqus job="${SOLVE_JOB}" input="${INP_NAME}" user="${USER_SUB}" cpus=1 memory="12 gb" interactive
+EXIT_CODE=$?
+set -e
+
+# 4. P308-HPC-ISOLATION-01 & INTEGRATION-01: Verify CSV freshness and run N1 postprocessing audit
+python3 - <<PY
+import sys
+sys.path.insert(0, "${PKG_DIR}")
+import stage_n_hpc_pipeline as p309
+res = p309.collect_and_promote_fresh_solver_csvs("${ATTEMPT_DIR}", "${SOLVE_JOB}", ${LAUNCH_EPOCH}, "${ATTEMPT_DIR}/${SOLVE_JOB}.sta")
+open("${ATTEMPT_DIR}/N1_OUTPUT_MANIFEST.json", "w").write(__import__("json").dumps(res, indent=2))
+PY
+
+echo "Stage N1 Solve finished with Exit Code: ${EXIT_CODE} (attempt=${ATTEMPT_ID})"
+exit ${EXIT_CODE}

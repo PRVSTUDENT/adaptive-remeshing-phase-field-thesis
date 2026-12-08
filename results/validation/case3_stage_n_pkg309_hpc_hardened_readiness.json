@@ -1,0 +1,33 @@
+{
+  "package": "309_method_c_case3_stage_n_hpc_hardened",
+  "execution_counts": {
+    "local_abaqus_runs": 0,
+    "hpc_pbs_submissions": 0,
+    "hpc_ssh_connections": 0,
+    "cumulative_pbs_submissions_preserved": 113
+  },
+  "frozen_stage_n_199a50dec_preserved": true,
+  "deck_n0_deck_01_validation": {
+    "strict_deck_valid": true,
+    "inp_sha256": "6E4050BA1D56250FCB681AE13411D9ED2331FE0B9E7C35D7052EF44CAB305BA0",
+    "n_nodes": 4813,
+    "n_phys": 4671,
+    "n_u5": 4812,
+    "max_dx_mm": 0.0,
+    "max_dy_mm": 0.0,
+    "max_line_len_chars": 183
+  },
+  "integration_map": {
+    "N1_deck_serializer": "306/stage_m_launcher.py :: write_case3_full_scale_v3_r2_deck_hp",
+    "N1_N2_strict_deck_validator": "307/stage_n_preflight_and_transfer.py :: validate_serialized_stage_n_deck_strict",
+    "N1_fil_and_equilibrium_auditor": "305/stage_l_full_scale.py :: parse_ascii_fil_nodal_u_rf, audit_full_geometry_case3_increment",
+    "N1_post_solve_driver": "scripts/validation/run_case3_stage_n1_c0_constr.py :: audit_completed_stage_n1",
+    "N1_endpoint_and_raw_bounds_gate": "307/stage_n_preflight_and_transfer.py :: evaluate_n1_donor_eligibility",
+    "N2_causal_f1852_transfer_manifest": "307/stage_n_preflight_and_transfer.py :: build_stage_n2_transfer_manifest",
+    "N2_signed_energy_decomposition": "scripts/validation/run_case3_stage_n2_c1_constr.py :: compute_stage_n2_energy_decomposition",
+    "M3_mesh_and_stop_auditor": "307/stage_n3_orchestrator_hardened.py :: HardenedCase3CycleTracker, audit_mesh_identity_and_quality_m3"
+  },
+  "package_309_manifest_sha256": "91E64703370056D73945B909CB77766AC19B62ABB84929D56F1D68176BD5E65D",
+  "authorization_manifest_sha256": "835C7776768213A0A9D3F32A3F59E9BFA308DC6EEEFB4EACCEBBC610D7D45918",
+  "telegram_notification_contract": "UNRESOLVED"
+}
