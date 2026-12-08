@@ -1,0 +1,63 @@
+% Standalone modular thesis draft for Method C Case 3 (notched plate with a hole)
+% Preserves MA_AdaptiveRemeshing_Report_2026/ untouched until explicit integration approval.
+% Verified BibTeX keys from MA_AdaptiveRemeshing_Report_2026/literature.bib:
+%   ambati2015, miehe2010b, pandey2025
+
+\section{Incremental Adaptive Remeshing Validation on the Notched Plate with a Hole}
+\label{sec:method_c_case3_validation}
+
+This section documents the numerical defect resolution, variational energy attribution, near-severance ligament stability analysis, and literature peak-force scaling verification for the asymmetric notched plate with an eccentric circular hole \citep{ambati2015,pandey2025}. In accordance with the project validation boundary, all statements distinguish directly verified finite-element solutions, mathematical derivations, and deferred specimen-scale runs pending licensed cluster execution.
+
+\subsection{Resolution of Peak-Force Scaling Against Literature Benchmarks}
+\label{subsec:case3_literature_scaling}
+
+The specimen geometry ($65.0 \times 120.0\,\mathrm{mm}$, initial edge notch of length $10.0\,\mathrm{mm}$ at $y = 70.0\,\mathrm{mm}$, central hole of radius $10.0\,\mathrm{mm}$ centered at $(36.5, 51.0)\,\mathrm{mm}$, and loading pin holes of radius $5.0\,\mathrm{mm}$ at $(20.0, 20.0)\,\mathrm{mm}$ and $(20.0, 100.0)\,\mathrm{mm}$) follows the experimental mortar benchmark of \citet{ambati2015}, which used Lam\'e constants $\lambda = 1.94\,\mathrm{kN/mm^2}$ and $\mu = 2.45\,\mathrm{kN/mm^2}$ ($E = 5.9827\,\mathrm{GPa}$, $\nu = 0.2210$), fracture toughness $G_c = 2.28 \times 10^{-3}\,\mathrm{kN/mm}$, and regularization length $\ell_0 = 0.285\,\mathrm{mm}$, reporting a peak load of $0.70\text{--}0.73\,\mathrm{kN/mm}$ per unit thickness ($10.5\text{--}11.0\,\mathrm{kN}$ for a $15\,\mathrm{mm}$ thick plate) at $u_{\mathrm{peak}} \approx 0.34\,\mathrm{mm}$. In contrast, Section~4.3 of \citet{pandey2025}---preserved verbatim in the present Case~3 configuration---combines the same geometry and fracture parameters ($G_c = 2.28 \times 10^{-3}\,\mathrm{kN/mm}$, $\ell_0 = 0.285\,\mathrm{mm}$, plane strain, $t = 1.0\,\mathrm{mm}$) with steel elastic constants $E = 210.0\,\mathrm{GPa}$ and $\nu = 0.30$, yielding an observed peak load of $F_{\max} = 4.3333\,\mathrm{kN}$ at $u_{\mathrm{peak}} = 0.05625\,\mathrm{mm}$.
+
+For fixed geometry and identical $(G_c, \ell_0)$, the quadratic AT2 elastic--fracture energy functional is homogeneous of degree two in $\mathbf{u}$ and degree one in the elastic stiffness $K_0$. Scaling the structural stiffness by $K_0 \mapsto \alpha^2 K_0$ leaves the critical damage state invariant under
+\begin{equation}
+  F_{\max} \mapsto \alpha F_{\max}, \qquad
+  u_{\mathrm{peak}} \mapsto \alpha^{-1} u_{\mathrm{peak}}, \qquad
+  F_{\max} u_{\mathrm{peak}} = \text{const.} \propto t\,G_c\,L_{\mathrm{geom}}.
+  \label{eq:case3_lefm_scaling}
+\end{equation}
+Direct two-dimensional linear-elastic finite-element assembly on the $4{,}671$-element Case~3 mesh reproduces the Abaqus initial stiffness $K_0 = 81.1960\,\mathrm{kN/mm}$ to within $0.000\%$ relative difference, and yields exact mortar stiffnesses $K_{0,\mathrm{Amb}} = 2.2629\,\mathrm{kN/mm}$ (plane strain) and $2.1765\,\mathrm{kN/mm}$ (plane stress), giving $\alpha = \sqrt{K_{0,\mathrm{C3}} / K_{0,\mathrm{Amb}}} = 5.9901$ (plane strain) and $6.1078$ (plane stress). Back-projecting the simulated peak $(4.3333\,\mathrm{kN}, 0.05625\,\mathrm{mm})$ via \eqref{eq:case3_lefm_scaling} yields $F_{\max}/t = 0.7234\,\mathrm{kN/mm}$ (plane strain) and $0.7095\,\mathrm{kN/mm}$ (plane stress)---corresponding to $10.64\text{--}10.85\,\mathrm{kN}$ at $t = 15\,\mathrm{mm}$---and $u_{\mathrm{peak}} = 0.3370\text{--}0.3436\,\mathrm{mm}$, quantitatively reconciling the sixfold peak-force ratio without modifying material constants (Figure~\ref{fig:case3_lit_scaling}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_case3_literature_peak_force_scaling_audit.pdf}
+  \caption{Exact $\sqrt{K_0}$ homogeneity scaling between the Case~3 plane-strain steel parameterization ($E = 210\,\mathrm{GPa}$, $\nu = 0.30$) and the cement-mortar benchmark of \citet{ambati2015} ($E = 5.983\,\mathrm{GPa}$, $\nu = 0.221$) at identical $G_c = 2.28 \times 10^{-3}\,\mathrm{kN/mm}$ and $\ell_0 = 0.285\,\mathrm{mm}$.}
+  \label{fig:case3_lit_scaling}
+\end{figure}
+
+\subsection{Discrete Variational Energy Balance and Non-Variational Residual Attribution}
+\label{subsec:case3_energy_balance}
+
+In the adopted mixed user-element discretization, mechanical stiffness is degraded uniformly per element using the element-averaged phase field $\bar{d}_e = \frac{1}{n_e}\sum_{a=1}^{n_e} d_{e,a}$, whereas the phase-field residual integrates the history driving term $H_g = \max_{\tau \le t} \psi_+(\boldsymbol{\varepsilon}_g(\tau))$ \citep{miehe2010b} at individual Gauss points with interpolated damage $d_g$. Along a quasi-static equilibrium path satisfying Clapeyron's identity $E_{\mathrm{el}} = \frac{1}{2}\mathbf{f}_{\mathrm{ext}}^\top \mathbf{u}$, the incremental work--energy residual is
+\begin{equation}
+  \mathrm{d}W_{\mathrm{ext}} - (\mathrm{d}E_{\mathrm{el}} + \mathrm{d}E_{\mathrm{fr}})
+  = \sum_{e=1}^{N_{\mathrm{el}}} 2\left[(1 - \bar{d}_e)\Psi_{0,e}\,\mathrm{d}\bar{d}_e
+    - \sum_{g=1}^{n_g} w_{e,g}(1 - d_g)\psi_{0,g}\,\mathrm{d}d_g\right]
+  - \sum_{e,g} w_{e,g}\,2(1 - d_g)(H_g - \psi_{0,g})\,\mathrm{d}d_g
+  + \mathcal{R}_{\mathrm{stag}} + \mathcal{R}_{\mathrm{quad}}.
+  \label{eq:case3_energy_residual}
+\end{equation}
+In the staggered user-element formulation, the single-pass lag term $\mathcal{R}_{\mathrm{stag}}$ dominates advancing softening steps, producing positive energy deficits of $+51.82\,\mathrm{mJ}$ ($+47.5\%$ of mechanical release $R_{\mathrm{mech}} = W_{\mathrm{ext}} - \Delta E_{\mathrm{el}}$) and $+27.39\,\mathrm{mJ}$ ($+48.7\%$ of $R_{\mathrm{mech}}$) on $22{,}850$-element post-hole steps. Introducing the same-state coupled complementarity element eliminates $\mathcal{R}_{\mathrm{stag}}$ and reduces the net work--energy gap over a $33$-increment arc-length softening step to $-0.189\,\mathrm{mJ}$ ($-1.70\%$ of $W_{\mathrm{ext}}$), arising from partial cancellation between the first-increment trapezoidal quadrature error ($+0.399\,\mathrm{mJ}$) and the intrinsic centroid-versus-Gauss-point/history residual along the dense softening tail ($-0.589\,\mathrm{mJ}$, $-17.8\%$ of tail $R_{\mathrm{mech}}$; Figure~\ref{fig:case3_energy}). Because this residual originates from the preserved constitutive discretization rather than a postprocessing error, advancing-step energy consistency is retained as an open diagnostic metric.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_case3_energy_variational_decomposition.pdf}
+  \caption{Work--energy balance decomposition comparing coupled constrained arc-length softening (zero staggered lag) against staggered full-specimen advancing steps ($1\,\mathrm{mJ} = 10^{-3}\,\mathrm{kN{\cdot}mm}$ at $t = 1\,\mathrm{mm}$).}
+  \label{fig:case3_energy}
+\end{figure}
+
+\subsection{Critical-Ligament Snap-Through Severance and Post-Severance Termination}
+\label{subsec:case3_c22_severance}
+
+Forensic examination of multi-cycle adaptive histories demonstrates that abrupt fixed-load force collapses near complete fracture are governed by critical-ligament instability rather than nonmatching-mesh history interpolation. In the $61$-cycle cluster baseline run, the $-92.03\%$ hold-step force drop at Cycle~22 ($0.4574 \to 0.0364 \to 0.0017\,\mathrm{kN}$) occurred on an identical $26{,}611$-element mesh (zero remeshing) once the unbroken right-edge ligament narrowed to $0.637\,\mathrm{mm} = 2.23\,\ell_0$. An independent local $57$-cycle run exhibited the same transition at Cycle~53 ($-88.45\%$ hold drop at remaining ligament $0.862\,\mathrm{mm} = 3.02\,\ell_0$). In both cases, enforcing the governed severance stopping rule ($|F_y| < 0.05\,F_{\max,\mathrm{cum}}$ coupled with boundary-reaching crack connectivity) eliminates $38$ redundant post-severance cycles ($2{,}744\,\mathrm{s}$ solver walltime, $2{,}032$ equilibrium iterations) in the baseline run, $31$ redundant cycles ($3{,}205\,\mathrm{s}$, $1{,}533$ iterations) in the wider-band sensitivity run, and $3$ redundant cycles in the local run, while preventing spurious wake healing ($\Delta d_{\min} = -0.1814$) during post-fracture cycling (Figure~\ref{fig:case3_c22}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_case3_c22_rupture_and_post_severance_audit.pdf}
+  \caption{Chronological reaction force, crack-tip advance into the critical right-edge ligament, and quantified post-severance computational waste eliminated by the corrected stopping gate across three multi-cycle Case~3 histories.}
+  \label{fig:case3_c22}
+\end{figure}

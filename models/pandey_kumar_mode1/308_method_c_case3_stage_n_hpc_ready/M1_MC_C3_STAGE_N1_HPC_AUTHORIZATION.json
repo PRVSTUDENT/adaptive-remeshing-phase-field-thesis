@@ -1,0 +1,48 @@
+{
+  "acceptance": {
+    "M1_MC_C3_STAGE_N1": "Full-geometry constrained Case 3 C0 donor (4,671 phys elems, 4,812 U5 nodes, unchanged Package 304 UEL DF936C9F, 16-digit HP deck, 1 CPU serial, Step-1 STATIC 0.05 mm -> Step-2 RIKS 0.0575 mm) satisfying frozen Package 307 N1-ENDPOINT-01, N1-RAW-BOUNDS-01, L0-FIL-01, and coupled equilibrium/KKT gates before conditional Stage N2."
+  },
+  "adapter": "mode1-qualified-batch-v2",
+  "automatic_retry": false,
+  "batch_name": "MODE1_METHOD_C_CASE3_STAGE_N1_HPC_PKG308",
+  "configuration": "MODE1_BASELINE",
+  "execution_status": "OFFLINE_CANDIDATE_NOT_SUBMITTED_WAITING_FOR_HPC_MAINTENANCE_END_AND_NEW_AUTH",
+  "files": {
+    "PACKAGE_MANIFEST.json": "b0469d84051e7d2259bb63428616888469e41d6f307d5c95f4bde380cfa85b63",
+    "PK_C3_STAGE_N1_C0_CONSTR.inp": "ebcb3498653b0e3a9560f0c24486418b4a2b07c0aa4321cce2a5d433680ca8c4",
+    "f42_mixed_uel_v3_r2.for": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "run_n1_datacheck_hpc.sh": "c1913b9db0d2d5dbb8ba641f25de403925060c15c44d8565f3f8739f7f862bca",
+    "run_n2_datacheck_hpc.sh": "8327ae4d350f1d26401eb06ef4194b8e613ff3a74e65e09ad2495a80c316fb2f",
+    "smoke_import.py": "8965695ab28c6c682eee8dc1f3352292e053fc3c83987c78583545d90efb8809",
+    "stage_n_hpc_audit_and_transfer.py": "bc4309ae33ceb25af344e170e5e816570f674ddbf8221ebb80d3c8f21bd87bc2",
+    "submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs": "59cbf8f3fc2c5604070811e28e9f4440168df03d98160787bee9e7c3b8e1bd3e",
+    "submit_M1_MC_C3_STAGE_N2_C1_CONSTR.pbs": "6a1656a6cdced858aec6934ed2db8963a45e674c970fadde230a5887582b2c4d"
+  },
+  "hours_valid": 24,
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_308_case3_stage_n_hpc_ready/submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs\"",
+      "command_sha256": "dca743c4bd9eae9433b579622b0b9db79521772b2d092bff4ed8660081641c82",
+      "cpus": 1,
+      "datacheck": "PK_C3_STAGE_N1_C0_CONSTR_DC.dat",
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "id": "M1_MC_C3_STAGE_N1",
+      "input": "PK_C3_STAGE_N1_C0_CONSTR.inp",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "pbs": "submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs",
+      "purpose": "Stage N1 full-geometry constrained Case 3 C0 donor on licensed TU Bergakademie Freiberg HPC (abaqus/2023 + intel/2024.2.0 ifort), held offline during security maintenance until new bounded execution authorization is requested.",
+      "queue": "entry_imfdfkmq",
+      "walltime_hours": 8
+    }
+  ],
+  "max_submissions": 1,
+  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_308_case3_stage_n_hpc_ready",
+  "runtime_root": "/scratch9/pr21vyci/runs/mode1_308_case3_stage_n_hpc_ready/runtime",
+  "scientific_predecessor_review": "Stage M review HND-METHODC-CASE3-STAGEM-LOCAL-20261208-001 (A883D3A1...) raised blocking N0-LICENSE-01 on local Abaqus; Stage N implementation frozen at 199a50dec; Package 308 prepares HPC-ready offline workflow only (0 SSH, 0 PBS, cumulative 113 preserved) pending HPC restoration and fresh bounded execution authorization.",
+  "scientific_scope": "MODE1",
+  "technical_stage": "MODE1_BASELINE",
+  "telegram_notification_contract": "UNRESOLVED"
+}

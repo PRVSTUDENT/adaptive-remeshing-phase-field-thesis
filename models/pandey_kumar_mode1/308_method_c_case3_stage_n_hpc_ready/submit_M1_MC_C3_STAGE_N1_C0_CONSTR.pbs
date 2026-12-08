@@ -1,0 +1,59 @@
+#!/bin/bash
+#PBS -N M1_MC_C3_STAGE_N1
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=08:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratch9/pr21vyci/runs/mode1_308_case3_stage_n_hpc_ready/pbs_n1_execution.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+RUN_DIR="/scratch9/pr21vyci/runs/mode1_308_case3_stage_n_hpc_ready"
+cd "${RUN_DIR}"
+
+export JOB_NAME="M1_MC_C3_STAGE_N1"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+command -v ifort
+
+SOLVE_JOB="PK_C3_STAGE_N1_C0_CONSTR"
+DC_JOB="PK_C3_STAGE_N1_C0_CONSTR_DC"
+INP_NAME="PK_C3_STAGE_N1_C0_CONSTR.inp"
+USER_SUB="f42_mixed_uel_v3_r2.for"
+
+# Fail-closed: require verified fresh datacheck & license attribution before launching solve
+test -f "${RUN_DIR}/N1_DATACHECK_VERIFIED.json"
+python3 "${RUN_DIR}/stage_n_hpc_audit_and_transfer.py" \
+    --verify-datacheck \
+    --dc-job "${DC_JOB}" \
+    --dc-dat "${RUN_DIR}/${DC_JOB}.dat" \
+    --dc-msg "${RUN_DIR}/${DC_JOB}.msg" \
+    --dc-stdout "${RUN_DIR}/${DC_JOB}_wrapper_stdout.txt"
+
+test ! -e "${SOLVE_JOB}.lck"
+
+echo "Starting Stage N1 Full-Geometry Constrained C0 Donor (1 CPU serial, Package 304 UEL DF936C9F)..."
+set +e
+abaqus job="${SOLVE_JOB}" input="${INP_NAME}" user="${USER_SUB}" cpus=1 memory="12 gb" interactive > "${SOLVE_JOB}_wrapper_stdout.txt" 2>&1
+EXIT_CODE=$?
+set -e
+
+for f in uel_energy_balance.csv uel_u5_state_audit.csv uel_commit_rollback_audit.csv uel_rollback_snapshots.csv; do
+    if [ -f "${f}" ]; then
+        cp -p "${f}" "${SOLVE_JOB}_${f}"
+    fi
+done
+
+echo "Stage N1 finished with Exit Code: ${EXIT_CODE}"
+exit ${EXIT_CODE}

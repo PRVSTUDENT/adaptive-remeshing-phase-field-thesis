@@ -1,0 +1,126 @@
+{
+  "package": "308_method_c_case3_stage_n_hpc_ready",
+  "frozen_stage_n_commit": "199a50dec8f4a599f8f7ae08b25d459796d3cc6d",
+  "execution_counts": {
+    "local_abaqus_runs": 0,
+    "hpc_pbs_submissions": 0,
+    "hpc_ssh_connections": 0,
+    "cumulative_pbs_submissions_preserved": 113
+  },
+  "frozen_pkg307_integrity": {
+    "all_match": true,
+    "files": {
+      "models/pandey_kumar_mode1/307_method_c_case3_stage_n_full_scale/PACKAGE_MANIFEST.json": {
+        "expected": "6B880984A7E186CDED76A1DD8CFF12E48AD0DC3CA3DD96409705702394A87F53",
+        "actual": "6B880984A7E186CDED76A1DD8CFF12E48AD0DC3CA3DD96409705702394A87F53",
+        "match": true
+      },
+      "models/pandey_kumar_mode1/307_method_c_case3_stage_n_full_scale/PROSPECTIVE_ACCEPTANCE_CRITERIA.json": {
+        "expected": "C5632CDC14FA5924669C23A33C65CC5C3C9E775EB895599AD84EB43468AA440F",
+        "actual": "C5632CDC14FA5924669C23A33C65CC5C3C9E775EB895599AD84EB43468AA440F",
+        "match": true
+      },
+      "models/pandey_kumar_mode1/307_method_c_case3_stage_n_full_scale/stage_n_preflight_and_transfer.py": {
+        "expected": "01EA33093888AC5B5779435209BC4EB0F02C128AF9816B4F85A744C0934B393E",
+        "actual": "01EA33093888AC5B5779435209BC4EB0F02C128AF9816B4F85A744C0934B393E",
+        "match": true
+      },
+      "models/pandey_kumar_mode1/307_method_c_case3_stage_n_full_scale/stage_n3_orchestrator_hardened.py": {
+        "expected": "20ECE3641865F4D9E1435F466F652B85E78F72B71DF9B95BAC799135517B4F8D",
+        "actual": "20ECE3641865F4D9E1435F466F652B85E78F72B71DF9B95BAC799135517B4F8D",
+        "match": true
+      },
+      "models/pandey_kumar_mode1/307_method_c_case3_stage_n_full_scale/smoke_import.py": {
+        "expected": "A9965E44D1A272CE1D46F8195146FD543B9DFDB3B5D490C8EC11FB5EFB6C0BAC",
+        "actual": "A9965E44D1A272CE1D46F8195146FD543B9DFDB3B5D490C8EC11FB5EFB6C0BAC",
+        "match": true
+      },
+      "scripts/validation/run_case3_stage_n1_c0_constr.py": {
+        "expected": "528C94199F4B8A82DBD26505909086F4A5B283DC567A6819A4042FF6192413CB",
+        "actual": "528C94199F4B8A82DBD26505909086F4A5B283DC567A6819A4042FF6192413CB",
+        "match": true
+      },
+      "scripts/validation/run_case3_stage_n2_c1_constr.py": {
+        "expected": "4FC7F0BCBAD3198A1233E60BC50D1D07519B79D1548B222F65FF8A5C5605E35F",
+        "actual": "4FC7F0BCBAD3198A1233E60BC50D1D07519B79D1548B222F65FF8A5C5605E35F",
+        "match": true
+      }
+    }
+  },
+  "fortran_hpc_portability_audit": {
+    "uel_path": "models/pandey_kumar_mode1/308_method_c_case3_stage_n_hpc_ready/f42_mixed_uel_v3_r2.for",
+    "uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "total_lines": 1861,
+    "bytes": 68471,
+    "crlf_count": 0,
+    "lf_count": 1861,
+    "lines_exceeding_72_cols": [],
+    "windows_backslash_lines": [],
+    "include_directives": [
+      {
+        "line": 42,
+        "file": "ABA_PARAM.INC"
+      },
+      {
+        "line": 504,
+        "file": "ABA_PARAM.INC"
+      },
+      {
+        "line": 1683,
+        "file": "ABA_PARAM.INC"
+      },
+      {
+        "line": 1752,
+        "file": "ABA_PARAM.INC"
+      }
+    ],
+    "include_parity_with_hpc_proven_f42_mixed_uel": true,
+    "flush_call_lines": [
+      207,
+      255,
+      367,
+      433,
+      449,
+      482,
+      1856
+    ],
+    "open_statement_count": 7,
+    "common_block_declarations": 7,
+    "n_capacity": 150000,
+    "estimated_common_bss_mb": 35.48,
+    "linux_mcmodel_small_safe_lt_2gb": true,
+    "ifort_2024_2_0_abaqus_2023_notes": [
+      "ABA_PARAM.INC matches frozen HPC-proven 290/f42_mixed_uel.for verbatim (Abaqus Linux abaqus_v6.env provides ABA_PARAM.INC -> aba_param_dp.inc).",
+      "All 4 CSV outputs use GETOUTDIR(OUTDIR_STR, L_OUTDIR) // '/uel_*.csv' (POSIX forward slash, zero Windows paths).",
+      "CALL FLUSH(unit) matches frozen HPC-proven 290/f42_mixed_uel.for (supported as Intel Fortran extension in both ifort 2024.2.0 and ifx 2026.0.0).",
+      "Zero non-comment lines exceed fixed-form column 72; static COMMON BSS (~38 MB) is well below the 2 GB Linux -mcmodel=small threshold.",
+      "Note on line endings: Package 304 UEL is preserved bitwise verbatim; run_n1_datacheck_hpc.sh verifies live ifort compilation on Linux before any solve."
+    ],
+    "local_ifx_compile_only_check_no_abaqus": {
+      "executed": true,
+      "returncode": 0,
+      "object_emitted": true,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "warnings_sample": [],
+      "errors_sample": [],
+      "compiler_banner": "Intel(R) Fortran Compiler for applications running on Intel(R) 64, Version 2026.0.0 Build 20260331"
+    },
+    "static_portability_pass": true
+  },
+  "hpc_n1_deck_n0_deck_01_validation": {
+    "strict_deck_valid": true,
+    "inp_sha256": "EBCB3498653B0E3A9560F0C24486418B4A2B07C0AA4321CCE2A5D433680CA8C4",
+    "n_nodes": 4813,
+    "n_phys": 4671,
+    "n_u5": 4812,
+    "max_dx_mm": 0.0,
+    "max_dy_mm": 0.0,
+    "max_line_len_chars": 183
+  },
+  "hpc_n1_deck_lf_only_verified": true,
+  "package_308_manifest_sha256": "B0469D84051E7D2259BB63428616888469E41D6F307D5C95F4BDE380CFA85B63",
+  "authorization_manifest_sha256": "408B691D4EED54184AC1D43B71FDB8378D13A054DBD6110FD390FC4CA7075F6D",
+  "telegram_notification_contract": "UNRESOLVED",
+  "overall_offline_readiness": "PASS_OFFLINE_HPC_WORKFLOW_READY_AWAITING_HPC_RETURN_AND_AUTH"
+}
