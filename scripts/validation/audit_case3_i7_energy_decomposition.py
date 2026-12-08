@@ -126,14 +126,22 @@ def main():
             "saved_4_odb_frames_centroid_integral_r_mech_kNmm": r_mech_4frame_dbar,
             "total_01_discrepancy_kNmm": gap_01,
             "component_w_ext_13inc_vs_4frame_quadrature_kNmm": quad_w_gap,
-            "component_4frame_centroid_trapezoid_vs_sparse_wext_kNmm": nonlin_4frame_gap,
+            "unresolved_sparse_field_and_formulation_discrepancy_kNmm": nonlin_4frame_gap,
             "physical_interpretation": (
                 "Because PK_C3_PHASE4B_C50_B_AUTH_U3.odb saved only 4 Step-2 field frames (*OUTPUT, FIELD, FREQUENCY=5: "
-                "Step1-End plus Step2 inc 5, 10, 13) across a 13-increment RIKS curve with softening/reversal between saved frames, "
-                "4-frame trapezoidal integration omits sub-interval RIKS path work (%+.6f kN*mm) and sub-interval nonlinear variation "
-                "of (1-D_avg)*psi_0*d(D_avg) (%+.6f kN*mm), accounting together identically for %.6f kN*mm."
+                "Step1-End plus Step2 inc 5, 10, 13) across a 13-increment RIKS curve with softening/reversal, "
+                "4-frame trapezoidal integration omits sub-interval RIKS path work (%+.6f kN*mm), while the remaining "
+                "difference (%+.6f kN*mm) represents an unresolved sparse-field integration and formulation discrepancy "
+                "(centroid-degraded mechanical work vs GP history-driven phase-field evolution), not an independently closed "
+                "nonlinear work measurement; both terms sum arithmetically to %.6f kN*mm."
                 % (quad_w_gap, nonlin_4frame_gap, gap_01)
             ),
+            "unit_convention": {
+                "modulus_and_stress": "kN/mm^2 (1 GPa = 1 kN/mm^2)",
+                "force": "kN",
+                "displacement": "mm",
+                "energy_per_1mm_thickness": "kN*mm (mJ at t=1.0 mm)",
+            },
         },
         "energy_attribution_02_c49_consistency": {
             "c49_auth_step2_w_ext_kNmm": c49["all_inc_w_ext_kNmm"],

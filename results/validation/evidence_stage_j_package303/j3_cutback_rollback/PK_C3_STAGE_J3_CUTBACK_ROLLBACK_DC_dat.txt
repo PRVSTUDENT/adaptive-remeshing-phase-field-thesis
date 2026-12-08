@@ -1,0 +1,207 @@
+1
+
+   Abaqus 2024                                  Date 08-Dec-2026   Time 07:35:20
+   For use by Supplied by Team-SolidSQUAD under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes SIMULIA Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine PRUTHVI 
+                          you are authorized to run
+                          Abaqus/Standard until 31-Dec-2055
+
+                          Your site id is:  
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                       Abaqus 2024                       * 
+                *                                                         * 
+                *       BUILD ID: 2023_09_21-14.55.25 RELr426 190762      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2024 manuals                            * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *USER ELEMENT, NODES=4, TYPE=U11, PROPERTIES=7, COORDINATES=2, VARIABLES=22, UNSYMM
+  *USER ELEMENT, NODES=3, TYPE=U13, PROPERTIES=7, COORDINATES=2, VARIABLES=22, UNSYMM
+  *USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=10, COORDINATES=2, VARIABLES=22, UNSYMM
+  *HEADING
+          PKG303 UEL-V3 COMBINED SAME-STATE PROBE (CONSTR_MODE=2)                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+  *ELEMENT, TYPE=U11, ELSET=COMB_QUAD
+  *ELEMENT, TYPE=U13, ELSET=COMB_TRI
+  *ELEMENT, TYPE=U5, ELSET=CONSTR_U5
+  *ELEMENT, TYPE=CPE4, ELSET=umatelem_quad
+  *ELEMENT, TYPE=CPE3, ELSET=umatelem_tri
+  *ELSET, ELSET=All_elem
+  *ELSET, ELSET=umatelem
+  *MATERIAL, NAME=DUMMY_MAT
+  *USER MATERIAL, CONSTANTS=3
+  *DEPVAR
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT
+  *USER ELEMENT, NODES=4, TYPE=U11, PROPERTIES=7, COORDINATES=2, VARIABLES=22, UNSYMM
+  *USER ELEMENT, NODES=3, TYPE=U13, PROPERTIES=7, COORDINATES=2, VARIABLES=22, UNSYMM
+  *USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=10, COORDINATES=2, VARIABLES=22, UNSYMM
+  *SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *BOUNDARY
+  *BOUNDARY, OP=NEW
+  *BOUNDARY
+  *UEL PROPERTY, ELSET=COMB_QUAD
+  *UEL PROPERTY, ELSET=COMB_TRI
+  *UEL PROPERTY, ELSET=CONSTR_U5
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *STEP, NAME=HOLD_PRE, NLGEOM=NO, INC=20, UNSYMM=YES
+  *OUTPUT, FIELD, FREQUENCY=1
+  *STEP, NAME=JUMP_CUTBACK, NLGEOM=NO, INC=60, UNSYMM=YES
+  *OUTPUT, FIELD, FREQUENCY=1
+  *STEP, NAME=HOLD_PRE, NLGEOM=NO, INC=20, UNSYMM=YES
+  *STEP, NAME=JUMP_CUTBACK, NLGEOM=NO, INC=60, UNSYMM=YES
+  *STEP, NAME=HOLD_PRE, NLGEOM=NO, INC=20, UNSYMM=YES
+  *STATIC
+  *CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
+  *CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
+  *BOUNDARY
+  *OUTPUT, FIELD, FREQUENCY=1
+  *NODE OUTPUT
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *NODE PRINT, FREQ=1, SUMMARY=NO
+  *NODE PRINT, FREQ=1, SUMMARY=NO
+  *NODE PRINT, FREQ=1, SUMMARY=NO
+  *END STEP
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+  *STEP, NAME=JUMP_CUTBACK, NLGEOM=NO, INC=60, UNSYMM=YES
+  *STATIC
+  *CONTROLS, PARAMETERS=TIME INCREMENTATION
+
+ ***ERROR: FIRST ITERATION FOR DIVERGENCE CHECK CANNOT BE LESS THAN 3.DEFAULT 
+           VALUE (4) USED
+ LINE IMAGE: 2, 3, 4, 4, 4, 4, , 10
+ ***NOTE: DUE TO AN INPUT ERROR THE ANALYSIS PRE-PROCESSOR HAS BEEN UNABLE TO 
+          INTERPRET SOME DATA.  SUBSEQUENT ERRORS MAY BE CAUSED BY THIS OMISSION
+  *CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
+  *CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
+  *BOUNDARY, OP=NEW
+  *OUTPUT, FIELD, FREQUENCY=1
+  *NODE OUTPUT
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *NODE PRINT, FREQ=1, SUMMARY=NO
+  *NODE PRINT, FREQ=1, SUMMARY=NO
+  *NODE PRINT, FREQ=1, SUMMARY=NO
+  *END STEP
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+  *STEP, NAME=HOLD_PRE, NLGEOM=NO, INC=20, UNSYMM=YES
+  *STATIC
+  *BOUNDARY
+  *END STEP
+  *STEP, NAME=JUMP_CUTBACK, NLGEOM=NO, INC=60, UNSYMM=YES
+  *STATIC
+  *BOUNDARY, OP=NEW
+  *END STEP
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                    21
+          NUMBER OF NODES IS                                        9
+          NUMBER OF NODES DEFINED BY THE USER                       9
+          TOTAL NUMBER OF VARIABLES IN THE MODEL                   36
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+
+
+          THE PROGRAM HAS DISCOVERED     1 FATAL ERRORS
+
+               ** EXECUTION IS TERMINATED **
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     0.20    
+       SYSTEM TIME (SEC)    =     0.10    
+       TOTAL CPU TIME (SEC) =     0.30    
+       WALLCLOCK TIME (SEC) =            0

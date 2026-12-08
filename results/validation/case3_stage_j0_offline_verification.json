@@ -1,0 +1,72 @@
+{
+  "stage": "J0_offline_coupling_and_state_consistency",
+  "package": "303_method_c_case3_uel_v3_r1",
+  "status": "PASS",
+  "solver_budget_used": {
+    "datachecks": 0,
+    "solves": 0
+  },
+  "environment_verified": {
+    "platform": "LOCAL_WINDOWS_PC",
+    "abaqus": "Abaqus 2024 RELr426 190762",
+    "compiler": "Intel Fortran ifx 2026.0.0 Build 20260331 (/O2 /fixed /check:bounds)",
+    "disk_free_gb_D": 52.63,
+    "ram_free_gb": 11.98,
+    "ram_total_gb": 23.35
+  },
+  "package_manifest_sha256": "CE3625D76A853FFE85F547285BDA55748C6DE3DEC1FCD6A76D8F6826FDA3C492",
+  "uel_v3_sha256": "D594E41B565FE189D196FF1B11BB6B58961A652EF43AB46B20133586C7B18018",
+  "protected_sources_preserved": {
+    "frozen_uel_290_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "capacity_uel_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+    "gp_engine_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "pkg301_r4_sha256": "F37F57A5D7D3BE0AE3B237B1A6F4537D9245EAA6206DE77B2DA8D61B6E8E025D",
+    "pkg302_v2_sha256": "649439EA19569EF0922F96B76F656C86C36E7171AF676728C758EC413EE9DF2E",
+    "pkg302_uel_v2_sha256": "F0BA3ABAAFDB1C1A3A091A82FBCF6F28EE95019B97F967ECA8DDBDFCD02D8937"
+  },
+  "v302_findings_addressed": {
+    "V302-COUPLING-01": "Same-state combined JTYPE=11 (Q4, 12-DOF) and JTYPE=13 (T3, 9-DOF) with exact 4-block tangent [K_uu, K_ud; K_du, K_dd] + separate JTYPE=5 U5 complementarity element",
+    "V302-PROPS-01": "Strictly nested NPROPS>=7 guard; verified under ifx /check:bounds with 6-element PROPS6 array",
+    "V302-COMMIT-01_03": "Order-independent SWEEP_SEQ + SV_EL_SWEEP_MARK/SV_U5_SWEEP_MARK full-sweep assembled SWEEP_R_D and SWEEP_PHI gate in UEXTERNALDB(LOP=2) without silent clipping",
+    "V302-FINITE-01": "IS_FINITE_DP rejects NaN, +Inf, and -Inf in both U11/U13 and U5 nodal states and ICs",
+    "V302-NONMUTATING-01": "Strict IS_INIT_CALL vs IS_MUTABLE (KINC>=1 and LFLAGS(3)==1); LFLAGS(3)=2/5 verified non-mutating",
+    "V302-AUDIT-01": "audit_chronological_v3_run freezes tracked lb_cur on any failed increment",
+    "V302-AUDIT-02": "parse_energy_csv_strict fails closed on missing CSV/keys instead of defaulting to 0.0",
+    "V302-RIKS-LPF-01": "Authoritative RIKS LPF extracted from .sta (blank TOTAL TIME + trailing R) and .msg/.dat summaries",
+    "V302-UNITS-01": {
+      "length": "mm",
+      "displacement": "mm",
+      "force": "kN",
+      "youngs_modulus": "kN/mm^2 (GPa)",
+      "fracture_toughness_Gc": "kN/mm",
+      "energy_thickness_t1mm": "kN*mm (mJ at thickness=1 mm)",
+      "stress": "kN/mm^2 (GPa)"
+    }
+  },
+  "compiled_fortran_unit_results": {
+    "compiler_flags": "ifx /O2 /fixed /check:bounds",
+    "pass_suite_exit_code": 0,
+    "q4_12x12_fd_max_err_active_tr_pos": 3.382e-11,
+    "q4_12x12_fd_max_err_active_tr_neg": 6.158e-11,
+    "q4_12x12_fd_max_err_inactive_H": 8.577e-11,
+    "t3_9x9_fd_max_err_active_H": 4.952e-11,
+    "t3_9x9_fd_max_err_inactive_H": 5.975e-11,
+    "trial_h_spike_discarded_ratio": {
+      "h_spike": 2.766,
+      "h_low": 0.02766
+    },
+    "non_mutating_lflags5_passed": true,
+    "lop1_rollback_events_verified": 1,
+    "negative_xit_tests": {
+      "NEG_NAN_exit_code": 42,
+      "NEG_INF_exit_code": 42,
+      "NEG_STALE_H_lop2_gate_exit_code": 42,
+      "NEG_STALE_H_detected_max_rd_kNmm": 2.992440318302391e-05
+    }
+  },
+  "python_offline_pytest": {
+    "suite": "tests/unit/test_case3_package303_uel_v3_offline.py",
+    "passed": 6,
+    "failed": 0
+  }
+}

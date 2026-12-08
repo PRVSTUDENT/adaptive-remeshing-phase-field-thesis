@@ -1,0 +1,16 @@
+{
+  "stage": "J3_cutback_and_state_commit_validation",
+  "job_name": "PK_C3_STAGE_J3_CUTBACK_ROLLBACK",
+  "status": "FAILED_DATACHECK_PRESERVED_NO_AUTO_RETRY",
+  "datachecks_consumed": 1,
+  "solver_launches_consumed": 0,
+  "inp_sha256": "1079BC32A4142305B950FD7DBE9FC09DF86C3F53C2CF78632B571AFE08673D9B",
+  "dc_dat_sha256": "AF10802CB07B9057BAF62D497091CF07403F852CB2DB378F84FB56DA61C7F6A5",
+  "abq_datacheck_cpu_s": 0.3,
+  "abq_datacheck_wall_s": 0.0,
+  "fatal_error_exact": "FIRST ITERATION FOR DIVERGENCE CHECK CANNOT BE LESS THAN 3. DEFAULT VALUE (4) USED. LINE IMAGE: 2, 3, 4, 4, 4, 4, , 10",
+  "root_cause": "Input deck typo set I_0=2 (< Abaqus minimum 3) in Step 2 *CONTROLS, PARAMETERS=TIME INCREMENTATION.",
+  "governance_action": "Honored J3_rollback_datachecks_max=1 and automatic_retry=false; halted without launching J3 solver or J4 full-scale run, preserving 1/4 Stage J datacheck and 2/4 Stage J solver launches unused.",
+  "script_fix_prepared_not_executed": "Updated Step 2 control line in scripts/validation/run_case3_stage_j2_j3_probes.py to '3, 4, 4, 4, 4, 5, , 10' ready for bounded next-stage re-authorization.",
+  "j3_pass": false
+}

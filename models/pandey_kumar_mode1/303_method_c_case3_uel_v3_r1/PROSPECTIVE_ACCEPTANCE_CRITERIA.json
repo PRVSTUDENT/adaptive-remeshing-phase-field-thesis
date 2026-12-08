@@ -1,0 +1,60 @@
+{
+  "schema": "METHOD_C_CASE3_PACKAGE303_PROSPECTIVE_CRITERIA_V1",
+  "frozen_before_stage_j_solver_runs": true,
+  "package_dir": "models/pandey_kumar_mode1/303_method_c_case3_uel_v3_r1",
+  "uel_filename": "f42_mixed_uel_v3.for",
+  "authorization_source": "HND-METHODC-CASE3-STAGEI-LOCAL-20261208-001",
+  "dimensional_convention_v302_units_01": {
+    "geometry_mm": "mm",
+    "elastic_modulus_stress_H": "kN/mm^2 (1 GPa = 1 kN/mm^2; 1 MPa = 1e-3 kN/mm^2)",
+    "fracture_toughness_Gc": "kN/mm",
+    "thickness": "1.0 mm (plane strain implicit)",
+    "phase_field_d": "dimensionless (-)",
+    "generalized_phase_residual_and_multiplier": "kN*mm generalized energetic force conjugate to dimensionless d at thickness t=1.0 mm (numerically equal to kN per mm thickness)",
+    "penalty_scale_c": "kN*mm (per unit mm thickness)"
+  },
+  "J0_offline_and_compiled_fortran": {
+    "coupled_fd_tangent_abs_tol": 1.0e-08,
+    "coupled_fd_tangent_rel_tol": 1.0e-07,
+    "kkt_stationarity_inf_tol_kNmm": 1.0e-12,
+    "disabled_parity_abs_tol": 1.0e-14,
+    "history_overshoot_pollution_tol": 1.0e-14,
+    "non_mutating_lflags_tol": 1.0e-15,
+    "bounds_check_ifx": true,
+    "nan_and_inf_rejected": true
+  },
+  "J1_constrained_STATIC_reference": {
+    "stationarity_inf_max_kNmm": 1.0e-07,
+    "projection_residual_inf_max_kNmm": 1.0e-07,
+    "mechanical_nodal_equilibrium_inf_max_kN": 1.0e-07,
+    "damage_feasibility_tolerance": 1.0e-09,
+    "reference_damage_difference_max": 1.0e-07,
+    "reference_multiplier_difference_max_kNmm": 1.0e-07,
+    "complete_requested_loading_required": true,
+    "every_accepted_increment_must_pass": true
+  },
+  "J2_pre_equilibrated_continuous_RIKS": {
+    "minimum_accepted_RIKS_increments": 5,
+    "stationarity_inf_max_kNmm": 1.0e-07,
+    "projection_residual_inf_max_kNmm": 1.0e-07,
+    "mechanical_nodal_equilibrium_inf_max_kN": 1.0e-07,
+    "damage_feasibility_tolerance": 1.0e-08,
+    "dynamic_active_set_transitions_required": true,
+    "meaningful_physical_loading_advancement_required": true,
+    "softening_demonstration_required_for_claimed_fracture_capability": true
+  },
+  "J3_cutback_and_state_commit_validation": {
+    "minimum_authentic_rejected_attempts": 1,
+    "rollback_state_difference_max": 1.0e-12,
+    "history_pollution_tolerance": 1.0e-12,
+    "stationarity_inf_max_kNmm": 1.0e-07,
+    "abq_restart_supported": false
+  },
+  "J4_conditional_Case3_or_donor_reproduction": {
+    "hold_force_continuity_pct_max": 5.0,
+    "damage_feasibility_tolerance": 1.0e-07,
+    "stationarity_inf_max_kNmm": 1.0e-06,
+    "projection_residual_inf_max_kNmm": 1.0e-06,
+    "all_accepted_states_must_pass": true
+  }
+}
