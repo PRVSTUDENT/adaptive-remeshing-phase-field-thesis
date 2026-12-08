@@ -1,0 +1,137 @@
+{
+  "stage": "STAGE_M_OUTCOMES_AND_M3_FIXES",
+  "recorded_at_utc": "2026-12-08T08:10:02Z",
+  "units": {
+    "length": "mm",
+    "displacement": "mm",
+    "force": "kN",
+    "youngs_modulus": "kN/mm^2 (1 GPa = 1 kN/mm^2)",
+    "fracture_toughness_Gc": "kN/mm",
+    "adopted_thickness": "1.0 mm (plane strain)",
+    "total_energy_at_t1mm": "kN*mm (1 kN*mm = 1.0 J = 1000 mJ)",
+    "energy_per_unit_thickness": "kN*mm/mm = kN (1 J/mm)",
+    "phase_residual_and_multiplier_at_t1mm": "kN*mm (1 J generalized force conjugate to dimensionless d)",
+    "stress": "kN/mm^2 (GPa)"
+  },
+  "protected_sources_verified": {
+    "frozen_uel_290": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "capacity_uel": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+    "shared_gp_engine": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "package_303_uel_v3": "D594E41B565FE189D196FF1B11BB6B58961A652EF43AB46B20133586C7B18018",
+    "package_304_uel_v3_r2": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "stage_l_failure_dir_preserved_untouched": true
+  },
+  "execution_accounting": {
+    "Stage_M_authorized_datachecks": 2,
+    "Stage_M_authorized_solves": 2,
+    "Stage_M_consumed_datachecks": 1,
+    "Stage_M_consumed_solves": 0,
+    "Stage_M_unused_datachecks": 1,
+    "Stage_M_unused_solves": 2,
+    "automatic_retry_performed": false,
+    "new_hpc_pbs_submissions": 0,
+    "hpc_ssh_connections": 0,
+    "cumulative_pbs_submissions_preserved": 113,
+    "once_only_ledger": {
+      "hpc_pbs_submissions_added": 0,
+      "cumulative_pbs_submissions_preserved": 113,
+      "reservations": {
+        "M1_DC": {
+          "job_name": "PK_C3_STAGE_M1_C0_CONSTR_DC",
+          "inp_sha256": "D9A4AE260940EFBF25420E76C13C3D96BCFD0690F7B9B88CBB3C38673F6EFC88",
+          "uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+          "reserved_at_utc": "2026-12-08T08:05:17Z",
+          "status": "FAIL_NO_RETRY",
+          "wall_s": 77.034,
+          "gate": {
+            "passed": false,
+            "reasons": [
+              "stdout contains failure marker 'abaqus error'",
+              "stdout contains failure marker 'exited with error'",
+              "stdout missing exact current-job completion marker for 'PK_C3_STAGE_M1_C0_CONSTR_DC'"
+            ],
+            "expected_dc_job_name": "PK_C3_STAGE_M1_C0_CONSTR_DC"
+          },
+          "updated_at_utc": "2026-12-08T08:06:40Z"
+        }
+      }
+    }
+  },
+  "M0_hardened_launcher_live_qualification": {
+    "classification": "PASS_LIVE_VERIFIED_COMPILE_LINK_PRE_STANDARD_AND_FAIL_CLOSED_GATE",
+    "live_toolchain": {
+      "env_verified": true,
+      "returncode": 0,
+      "vs2022_install_dir": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+      "oneapi_setvars_bat": "C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat",
+      "ifx_path": "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\ifx.exe",
+      "ifx_version": "Intel(R) Fortran Compiler for applications running on Intel(R) 64, Version 2026.0.0 Build 20260331 | Copyright (C) 1985-2026 Intel Corporation. All rights reserved.",
+      "msvc_link_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\link.exe",
+      "msvc_link_version": "Microsoft (R) Incremental Linker Version 14.44.35226.0",
+      "abaqus_path": "C:\\SIMULIA\\Commands\\abaqus.bat",
+      "checked_at_utc": "2026-12-08T08:10:02Z"
+    },
+    "live_abaqus_2024_milestones_verified": [
+      "FlexNet license checkout succeeded (5 tokens checked out, 9994/9999 available)",
+      "Intel Fortran ifx 2026.0.0 compiled f42_mixed_uel_v3_r2.for cleanly",
+      "MSVC 14.44.35207 link.exe linked standardU.dll cleanly (resolving Stage L linker blocker)",
+      "Abaqus pre.exe processed all 14,154 elements (4,542 U11 + 129 U13 + 4,812 U5 + 4,671 CPE) and 19,249 model variables in 0.80s CPU with ZERO errors",
+      "Abaqus standard.exe entered Analysis Datacheck and executed Package 304 UEL (0.20s CPU)",
+      "Hardened L1-LAUNCHER-02 datacheck gate detected user-subroutine XIT error immediately and BLOCKED solve launch (0 solves wasted!)"
+    ]
+  },
+  "M1_constrained_coarse_donor": {
+    "job_name": "PK_C3_STAGE_M1_C0_CONSTR",
+    "classification": "FAIL_DATACHECK_NO_RETRY",
+    "datachecks_consumed": 1,
+    "solves_consumed": 0,
+    "pre_exe_cpu_s": 0.8,
+    "standard_dc_cpu_s": 0.2,
+    "wrapper_wall_s": 77.034,
+    "abq_dat_model_size": {
+      "number_of_elements": 14154,
+      "number_of_nodes": 4813,
+      "total_variables_in_model": 19249
+    },
+    "exact_root_cause_from_msg": "PK_C3_STAGE_M1_C0_CONSTR_DC.msg: 'ERROR: U5 coord mismatch JELEM: 14014' triggered by f42_mixed_uel_v3_r2.for line 1595 (ABS(COORDS(2,1) - SVARS(6)) > 1.D-6). Package 305 write_case3_full_scale_v3_r2_deck() serialized *INITIAL CONDITIONS, TYPE=SOLUTION using %14.7e, which truncated Node 1 y=101.913414 mm to 1.0191341e+02 (4.0e-6 mm error > 1.0e-6 mm). This was hidden on the 4x2 mm small patch where %14.7e has 1e-7 mm resolution.",
+    "fix_implemented_and_unit_tested": "Implemented write_case3_full_scale_v3_r2_deck_hp() using %.15e (16-digit double precision, <= 256 chars/line) and validate_serialized_u5_coord_precision() in Package 306. Verified via pytest on all 4,812 U5 nodes of the actual 65x120 mm Case 3 mesh: max |dx| <= 1e-12 mm, max |dy| <= 1e-12 mm (vs 1e-6 mm UEL check), max line length <= 256 chars; and confirmed the legacy M1 deck fails validate_serialized_u5_coord_precision().",
+    "preserved_evidence_sha256": {
+      "PK_C3_STAGE_M1_C0_CONSTR_DC_wrapper_stdout.log": "C967C2B2BBAAE5EB229CFD82EDD527D60B8B3A21598FEFA513A1F58965F3A46C",
+      "PK_C3_STAGE_M1_C0_CONSTR_DC_dat.txt": "EBAEA713BB12C2CC7C019180C14028777DDF337F9AC26B54A93D67389B4358C4",
+      "PK_C3_STAGE_M1_C0_CONSTR_DC_msg.txt": "5BC8857198775F9576F0D62E6095F74A1FE06A1DA47B11B02BAA8C4D41C560E6",
+      "stage_m_once_only_ledger.json": "7D5905C72EEEDA611B62AD272B506E10BE2098214637FC240F0CBE69ACEA2A72"
+    }
+  },
+  "M2_conditional_constrained_C0_to_C1": {
+    "classification": "NOT_EXECUTED",
+    "datachecks_consumed": 0,
+    "solves_consumed": 0,
+    "reason": "Strictly held per M1 failure_rules (M1 datacheck failed, 0 solves launched; 1/2 DC & 2/2 solves preserved unspent as historical Stage M accounting)."
+  },
+  "M3_offline_orchestrator_corrections": {
+    "classification": "PASS_OFFLINE_CORRECTED",
+    "module": "models/pandey_kumar_mode1/306_method_c_case3_stage_m_full_scale/stage_m3_orchestrator_fixed.py",
+    "closed_findings": {
+      "L3_CONNECTIVITY_01": "True perimeter-edge adjacency ONLY (zero Q4 diagonal edges); diagonal-only Q4 counterexample test PASS.",
+      "L3_CONNECTIVITY_02": "Degree-1 topological boundary loop extraction & two-ligament hole-aware severance check (notch->hole + hole->true right boundary); 2-ligament, island, and short-of-boundary tests PASS.",
+      "L3_MESH_IDENTITY_01": "Canonical coordinate/incident-centroid physical mesh SHA-256 invariant to node/elem renumbering & cyclic/reversed connectivity; renumbering vs refinement tests PASS.",
+      "L3_STOP_FORCE_01": "Oriented tensile convention + |RF2|/cumulative_peak <= 0.05; rejects large negative compressive RF2 (-2.0 kN) and nonpositive peak references.",
+      "L3_STOP_PROVENANCE_01": "Strict binding of connected_crack_report to exact current (step, inc, terminal_state_sha256, AUTHENTIC_* representation) and scientific_gates_passed."
+    }
+  },
+  "proposed_stage_n_bounded_action": {
+    "N1_constrained_C0_CONSTR": {
+      "job_name": "PK_C3_STAGE_N1_C0_CONSTR",
+      "run_dir": "D:\\mc3_local\\stage_n\\n1_c0_constr",
+      "deck_writer": "Package 306 write_case3_full_scale_v3_r2_deck_hp (16-digit %.15e SVARS, verified <= 1e-12 mm across all 4,812 U5 nodes)",
+      "reference_uel": "Unchanged Package 304 f42_mixed_uel_v3_r2.for (DF936C9F...)",
+      "budget_request": "1 local DC + 1 local 1-CPU solve"
+    },
+    "N2_conditional_constrained_C0_to_C1": {
+      "job_name": "PK_C3_STAGE_N2_C1_CONSTR",
+      "condition": "N1 passes strict coupled full-geometry equilibrium, raw [0,1] admissibility, and causal F1852 receiver mapping passes common-point transfer irreversibility & HP serialized-deck validation.",
+      "budget_request": "1 local DC + 1 local 1-CPU solve"
+    },
+    "total_requested_budget": "max 2 local DCs + max 2 sequential 1-CPU solves, 0 HPC submissions, 0 SSH connections, automatic_retry=false."
+  }
+}

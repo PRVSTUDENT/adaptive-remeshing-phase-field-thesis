@@ -1,0 +1,776 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-STAGEL-LOCAL-20261208-001",
+  "task_id": "METHOD-C-CASE3-DEFECT-RESOLUTION-LOCAL-VALIDATION-20261207",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVED for bounded Stage M execution. Stage L did not expose a new physical or numerical failure of the combined constrained UEL. The attempted full-geometry simulation failed before numerical execution because of an incorrect Windows compiler-linker environment and an insufficient datacheck success gate. Both defects have identifiable implementation corrections. The inspected Package 305 source supports the proposed environment repair and substantially stronger datacheck validation. However, the corrected launcher has not yet demonstrated successful full-geometry Abaqus execution. Independent source inspection also identifies three important regressions in the offline multi-cycle stopping preparation: quadrilateral diagonal connectivity, label-dependent remesh classification, and signed reaction-force stopping without an absolute-magnitude safeguard. These must be corrected before integrated stopping is qualified, but they must not unnecessarily delay M1 donor generation. Authorize two new local datachecks and two sequential local solves, preserving Package 304 physics, all scientific thresholds and zero HPC activity. The immediate priority remains obtaining the first actual full-geometry constrained Case 3 numerical result.",
+  "independent_artifact_review": {
+    "commit": "0733081b2bfefca1eae5f6350ff5e475a6c0228f",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "directly_inspected_artifacts": [
+      "models/pandey_kumar_mode1/305_method_c_case3_stage_l_full_scale/stage_l_full_scale.py",
+      "models/pandey_kumar_mode1/305_method_c_case3_stage_l_full_scale/stage_l3_orchestrator_prep.py",
+      "models/pandey_kumar_mode1/305_method_c_case3_stage_l_full_scale/PROSPECTIVE_ACCEPTANCE_CRITERIA.json",
+      "scripts/validation/run_case3_stage_l1_c0_constr.py",
+      "results/validation/case3_stage_l1_wrapper_fail_no_retry.json"
+    ],
+    "visual_inspection": {
+      "artifact": "results/figures/case3_defect_resolution/fig_case3_stage_k1_lossless_rollback.png",
+      "status": "DIRECTLY_INSPECTED",
+      "previous_plotting_defects_corrected": true,
+      "four_authentic_cutbacks_distinguished_from_step_entry": true,
+      "maximum_history_excursion_visible": true,
+      "maximum_history_excursion_kN_per_mm2": 2054.3072181822104,
+      "zero_error_plotting_floor_explicit": true
+    },
+    "verification_boundary": "Commit-pinned implementation excerpts, the execution-failure JSON, prospective acceptance criteria and corrected rollback figure were directly retrieved and inspected. The complete manifest hashes, original failure COM files, original local Windows environment, full serialized input deck, complete regression suite and local Abaqus execution were not independently reproduced. Full-geometry numerical performance remains unverified."
+  },
+  "answers_to_review_questions": {
+    "question_1": {
+      "decision": "APPROVE_OFFLINE_PREPARATION_WITH_FOCUSED_CORRECTIONS",
+      "answer": "Accept the Package 305 offline preparation as useful progress toward specimen-scale execution. The corrected K1 figure is accepted. The common-point transfer auditor has an appropriate sampling-based structure, and the prospective full-geometry equilibrium criteria are appropriately specified. The reported parser and vectorized residual verification remain bounded offline results. Do not classify the full-geometry auditor as solver-qualified until authentic M1 results are processed. L3 is accepted as preparatory code only because its current connectivity, mesh classification and reaction-force stopping implementations contain identifiable scientific regressions."
+    },
+    "question_2": {
+      "decision": "APPROVE_FAILURE_PRESERVATION_AND_CORRECTED_LAUNCHER_DIRECTION",
+      "answer": "Accept the L1 failure classification, the preservation of the failed attempts and the decision not to retry automatically. The source supports the addition of VS2022INSTALLDIR, compiler/linker discovery, persistent wrapper logs and a nonempty datacheck DAT requirement. However, the phrase permanently fixed is premature until the repaired execution path successfully completes an actual Abaqus datacheck and solve. Address the focused launcher weaknesses identified below before M1."
+    },
+    "question_3": {
+      "decision": "APPROVE_BOUNDED_STAGE_M",
+      "answer": "Authorize one new M1 datacheck and one M1 solve, followed conditionally by one M2 datacheck and one M2 solve. Use the same previously qualified Package 304 physical formulation and the existing scientific gates. No additional solver allocation, automatic retry, HPC submission or frozen-source modification is authorized."
+    }
+  },
+  "stage_L0_review": {
+    "decision": "APPROVE_OFFLINE_PREPARATION",
+    "status": "PASS_REPORTED_WITH_SOURCE_INSPECTION",
+    "reported_mesh": {
+      "physical_elements": 4671,
+      "quadrilaterals": 4542,
+      "triangles": 129,
+      "physical_phase_nodes": 4812,
+      "reference_nodes": 1,
+      "nodal_constraint_elements": 4812,
+      "nominal_physical_nodal_unknowns": 19248,
+      "reported_free_mechanical_DOFs": 9560,
+      "reported_dirichlet_DOFs": 48,
+      "reported_equations": 16,
+      "minimum_integration_point_Jacobian_determinant": 0.0011951466999446463
+    },
+    "reported_material_parameters": {
+      "youngs_modulus_kN_per_mm2": 210,
+      "poisson_ratio": 0.3,
+      "fracture_toughness_kN_per_mm": 0.00228,
+      "length_scale_mm": 0.285,
+      "residual_stiffness": 1e-07,
+      "thickness_mm": 1
+    },
+    "reported_regressions": {
+      "Case3_pytest": "69 of 69 PASS",
+      "Package305_tests": "8 of 8 PASS",
+      "bridge_research_contract": "49 of 49 PASS",
+      "classification": "REPORTED_ONLY"
+    },
+    "positive_findings": [
+      "The prospective full-geometry acceptance criteria retain the established phase stationarity, projection, damage feasibility and mechanical equilibrium tolerances.",
+      "The proposed initial donor state remains admissible and preserves the original geometric notch representation.",
+      "The reported initial-state preparation does not require the inadmissible historical K2 nodal damage.",
+      "The common-point transfer auditor evaluates donor nodes, receiver nodes, receiver integration points and additional wake samples.",
+      "The corrected K1 rollback figure now distinguishes four authentic cutbacks from one step-entry restoration and displays the full reported rejected history excursion.",
+      "The ASCII FIL route is a reasonable approach to obtaining higher-precision nodal numerical output, subject to authentic solver-output validation."
+    ],
+    "mandatory_metadata_and_audit_qualifications": [
+      {
+        "id": "L0-DOF-ACCOUNTING-01",
+        "issue": "The reported 19248 unknowns are the nominal four physical nodal unknowns per phase node, not necessarily the actual independent Abaqus equation count.",
+        "required_action": "Report actual solver equation counts separately from nominal physical nodal unknowns, prescribed DOFs, reference-point variables and eliminated equation constraints."
+      },
+      {
+        "id": "L0-FIL-01",
+        "issue": "The existence of a synthetic or offline-tested ASCII FIL parser does not establish that the generated Abaqus deck will provide every required field with the expected record structure and precision.",
+        "required_action": "Validate the first actual M1 FIL records against solver-native DAT and ODB output. Verify record types, record lengths, step and increment identities, node labels, component ordering, displacement, rotations or multiplier representation, reaction forces and output precision. Missing records must fail closed rather than defaulting to zero."
+      },
+      {
+        "id": "L0-TIME-01",
+        "issue": "The inspected prospective criteria specify frozen_timestamp_utc=2026-12-08T08:40:00Z, whereas the current review is occurring on December 8, 2026 at approximately 08:56 CET, corresponding to 07:56 UTC. The declared UTC freeze timestamp is therefore later than the current review time.",
+        "required_action": "Reconcile whether the timestamp was recorded in local CET but mislabeled UTC. Preserve the existing artifact and document the correction with actual execution and commit timestamps. Do not claim independently established prospective chronology from an inconsistent timestamp."
+      }
+    ]
+  },
+  "stage_L1_execution_failure_review": {
+    "decision": "APPROVE_FAILURE_CLASSIFICATION",
+    "status": "FAILED_BEFORE_NUMERICAL_SOLVER_EXECUTION",
+    "job_name": "PK_C3_STAGE_L1_C0_CONSTR",
+    "consumed_datacheck_wrapper_launches": 1,
+    "consumed_solve_wrapper_launches": 1,
+    "reported_datacheck_wrapper_wall_s": 9.05,
+    "reported_solve_wrapper_wall_s": 8.42,
+    "reported_runtime_artifact_status": {
+      "DAT": false,
+      "STA": false,
+      "ODB": false,
+      "FIL": false,
+      "COM_and_environment": true
+    },
+    "root_cause_review": {
+      "compiler_linker_environment": {
+        "status": "REPORTED_ROOT_CAUSE_SUPPORTED_BY_CORRECTED_SOURCE",
+        "issue": "Missing VS2022INSTALLDIR prevented Intel oneAPI environment setup from discovering the required Visual Studio MSVC linker.",
+        "correction": "The new launcher explicitly defines VS2022INSTALLDIR and calls oneAPI setvars.bat with the intended Intel64 and Visual Studio configuration."
+      },
+      "datacheck_gate": {
+        "status": "DEFECT_AND_CORRECTION_SUPPORTED_BY_SOURCE_INSPECTION",
+        "issue": "The previous implementation could interpret a missing DAT file as empty error-free output and continue to the solve wrapper.",
+        "correction": "The new gate checks return code, wrapper output, failure strings, completion text, actual DAT existence, nonzero DAT size and selected fatal-error strings."
+      }
+    },
+    "scientific_interpretation": [
+      "No full-geometry constrained mechanical or phase-field solution was produced.",
+      "This failure is not evidence that the combined constrained formulation fails to converge.",
+      "This failure is also not evidence that the full-geometry formulation will converge after the launcher repair.",
+      "The failed solve wrapper was launched despite the failed datacheck because the previous gate was defective.",
+      "Both wrapper launches correctly count toward the historical Stage L execution allocation.",
+      "The absence of an automatic retry after detecting the problem is accepted."
+    ],
+    "governance_classification": "FAILURE_PRESERVED_CORRECTLY_WITH_DATACHECK_GATE_DEFECT",
+    "numerical_formulation_classification": "NOT_TESTED_AT_FULL_GEOMETRY"
+  },
+  "focused_launcher_source_review": {
+    "decision": "APPROVE_CORRECTION_DIRECTION_REQUIRE_MINIMAL_PREFLIGHT_HARDENING",
+    "source": "models/pandey_kumar_mode1/305_method_c3_stage_l_full_scale/stage_l_full_scale.py",
+    "findings": [
+      {
+        "id": "L1-LAUNCHER-01",
+        "severity": "HIGH",
+        "function": "verify_compiler_and_linker_env",
+        "issue": "The inspected preflight calls setvars.bat and then executes three where commands. The final batch return code can reflect the last command rather than successful execution of every preceding command. It also permits a fallback to any executable named link.exe.",
+        "required_fix": "Check the environment initialization return code explicitly. Require the selected linker to be the intended Visual Studio MSVC linker or a separately authenticated equivalent. Verify the actual resolved compiler and linker versions in the same execution environment that will launch Abaqus."
+      },
+      {
+        "id": "L1-LAUNCHER-02",
+        "severity": "HIGH",
+        "function": "validate_datacheck_completed_strict",
+        "issue": "The current stdout check accepts any occurrence of the substring completed, while the DAT check uses selected case-sensitive error strings. A stale nonempty DAT file or ambiguous completion message could still produce an incorrect success classification.",
+        "required_fix": "Use a fresh unique M1 run directory and job identity. Require newly generated datacheck artifacts belonging to the current launch and the intended source and input identities. Verify an authentic positive datacheck completion indication and reject explicit failure or incomplete termination. Parse fatal-error summaries without confusing a zero-error summary with an actual fatal error."
+      },
+      {
+        "id": "L1-LAUNCHER-03",
+        "severity": "HIGH",
+        "function": "run_abaqus_local_verified",
+        "issue": "The inspected launcher uses subprocess.communicate(timeout=timeout_s) and writes the captured output only after normal completion. No visible TimeoutExpired handling guarantees preservation of partial stdout, process ownership reconciliation or prevention of an orphan solver process.",
+        "required_fix": "Integrate streaming or continuously persisted logs, actual increment-progress monitoring, and explicit timeout/process-ownership handling into the existing authorized execution controller. Do not launch another job if the previous solver process might still be running. Preserve partial evidence and respect the existing two-hour inactivity and eight-hour run limits."
+      },
+      {
+        "id": "L1-LAUNCHER-04",
+        "severity": "HIGH",
+        "issue": "The proposed M1 runner reuses a script whose prospective configuration contains the historical L1 job identity.",
+        "required_fix": "Generate an explicit Stage M execution configuration using PK_C3_STAGE_M1_C0_CONSTR and a new isolated directory. Preserve the original L1 configuration, failure artifacts and historical execution ledger. Verify that no M1 execution overwrites L1 results."
+      },
+      {
+        "id": "L1-LAUNCHER-05",
+        "severity": "HIGH",
+        "issue": "The inspected Python helper launches Abaqus directly through a generated batch file. The handoff does not independently establish how that helper is registered with the mandated execution controller.",
+        "required_fix": "Integrate or verify the corrected launcher under scripts/hpc/Invoke-Mode1Execution.ps1 and the existing once-only execution governance. Do not bypass the registered controller, license checks, resource checks or execution accounting."
+      }
+    ],
+    "scope_management": "Make the minimum necessary launcher and preflight corrections. These findings do not require a new physical UEL formulation, another small-patch Abaqus experiment or additional solver allocation. Complete the offline checks and proceed directly to the single authorized M1 datacheck."
+  },
+  "stage_L2_review": {
+    "decision": "APPROVE_NON_EXECUTION",
+    "classification": "NOT_EXECUTED_CORRECTLY",
+    "reason": "L1 produced no authenticated constrained coarse donor. The scientific prerequisites for causal constrained remeshing were therefore absent.",
+    "consumed_datachecks": 0,
+    "consumed_solver_launches": 0,
+    "unused_stage_L_datachecks": 1,
+    "unused_stage_L_solves": 1,
+    "automatic_carry_forward": false
+  },
+  "stage_L3_orchestrator_source_review": {
+    "decision": "APPROVE_PREPARATORY_STRUCTURE_REJECT_CURRENT_STOPPING_QUALIFICATION",
+    "status": "OFFLINE_PREPARATION_ONLY",
+    "positive_findings": [
+      "The tracker preserves a cumulative peak reaction force across cycles.",
+      "Missing and nonfinite terminal force and displacement values are rejected.",
+      "Solver-incomplete termination is distinguished from physical fracture completion.",
+      "A connectivity-based fracture criterion is included in the proposed stopping decision.",
+      "The code begins to distinguish mesh reuse from adaptive mesh changes."
+    ],
+    "critical_source_findings": [
+      {
+        "id": "L3-CONNECTIVITY-01",
+        "severity": "HIGH",
+        "function": "evaluate_graph_connected_crack",
+        "issue": "The implementation connects every damaged node in an element to every other damaged node in that element. For a Q4 this creates diagonal graph connections even when the intervening edge nodes are undamaged.",
+        "consequence": "Disconnected high-damage regions may be incorrectly classified as a continuous fracture path.",
+        "required_fix": "Reuse the previously qualified perimeter-edge adjacency approach from Package 301 or implement an explicitly justified continuous damage-contour connectivity algorithm. Add the previously identified diagonal-only quadrilateral counterexample. Do not reintroduce the already diagnosed Package 300 connectivity defect."
+      },
+      {
+        "id": "L3-CONNECTIVITY-02",
+        "severity": "HIGH",
+        "function": "evaluate_graph_connected_crack",
+        "issue": "The current graph requires a path from the initial notch-root region to x greater than or equal to 64.25 mm. Case 3 contains an intervening physical hole. A severing crack may connect the notch to one side of the hole and the opposite hole boundary to the outer specimen boundary without possessing a continuous damaged-node path across the void.",
+        "consequence": "The proposed graph could reject genuine two-ligament severance or incorrectly rely on an unrelated damage path around the hole.",
+        "required_fix": "Restore explicit topology-aware pre-hole and post-hole ligament checks. Use actual hole and outer-boundary associations. Establish connected separation across the relevant fracture topology without inventing material edges through the hole. Replace the approximate x greater than or equal to 64.25 criterion with a verified association to the actual right boundary for final severance acceptance."
+      },
+      {
+        "id": "L3-MESH-IDENTITY-01",
+        "severity": "HIGH",
+        "functions": [
+          "compute_mesh_topology_sha256",
+          "classify_mesh_change"
+        ],
+        "issue": "The fingerprint includes original node IDs, element IDs and the supplied connectivity ordering. Any renumbering can change the fingerprint even when the physical mesh is unchanged. Every unequal fingerprint is classified as GENUINE_REMESH.",
+        "consequence": "A renumbered identical mesh can be counted as a genuine adaptive remeshing event.",
+        "required_fix": "Reuse the previously developed canonical geometric and topological equivalence mechanism, with explicit boundary and notch-flank association. Preserve raw file identity separately from canonical physical mesh equivalence. Add identical-mesh renumbering, reordered connectivity, genuine refinement and coincident-node topology tests."
+      },
+      {
+        "id": "L3-STOP-FORCE-01",
+        "severity": "CRITICAL_FOR_INTEGRATED_STOPPING",
+        "function": "IntegratedCase3CycleTracker.record_cycle_and_evaluate_stop",
+        "issue": "The source computes rf_ratio=rf2_t/cumulative_peak_rf2_kN and compares this signed quantity directly with the positive 0.05 threshold. A large negative compressive reaction force can therefore satisfy the low-force gate.",
+        "required_fix": "Require an explicitly oriented tensile force convention and use the absolute terminal force magnitude in the governed five-percent force criterion. Retain the previously qualified rejection of substantial compressive forces rather than accepting them as fracture completion. Reject missing or nonpositive valid tensile peak references."
+      },
+      {
+        "id": "L3-STOP-PROVENANCE-01",
+        "severity": "HIGH",
+        "function": "IntegratedCase3CycleTracker.record_cycle_and_evaluate_stop",
+        "issue": "The stopping routine accepts a supplied connected_crack_report dictionary without an authenticated binding to the exact current terminal state. The visible method arguments do not require a complete current-frame state manifest or all scientific acceptance classifications.",
+        "required_fix": "Bind connected-crack evidence, terminal force, displacement, mesh, damage representation and physical acceptance results to the same authenticated terminal step and increment. Missing current-frame evidence must prevent final scientific completion. Solver completion alone must not qualify a donor or severance decision."
+      }
+    ],
+    "priority": "Correct these regressions offline before the first integrated multi-cycle stopping experiment. They need not block the isolated M1 coarse donor simulation. Do not spend additional Abaqus launches on these software-only corrections.",
+    "scientific_conclusion": "The L3 tracker is not yet a qualified production adaptive orchestrator. Preserve its useful structure while restoring previously accepted topology and stopping safeguards."
+  },
+  "common_point_transfer_auditor_review": {
+    "decision": "APPROVE_SAMPLING_BASED_AUDIT_DIRECTION",
+    "function": "audit_common_point_transfer_irreversibility",
+    "directly_inspected_sampling_strategy": [
+      "All donor phase nodes.",
+      "All receiver phase nodes.",
+      "Receiver Q4 integration points.",
+      "Receiver T3 centroid integration points.",
+      "Additional interior samples in selected receiver wake elements."
+    ],
+    "required_qualifications": [
+      {
+        "id": "L0-COMMONPOINT-01",
+        "issue": "Finite common-point sampling is a numerical verification strategy, not an analytical proof of continuous pointwise irreversibility over the entire nonmatching mesh.",
+        "required_action": "Describe successful results as no violations at the audited sample locations and resolution. If strict pointwise dominance is claimed, provide an appropriate overlay-based or otherwise mathematically justified verification."
+      },
+      {
+        "id": "L0-COMMONPOINT-02",
+        "issue": "The spatial audit must distinguish a physical-field difference from failure to locate an evaluation point in the opposite mesh.",
+        "required_action": "Report coverage and unmatched points separately for donor nodes, receiver nodes, integration points and wake samples. Do not silently drop uncovered points when evaluating irreversibility. Establish treatment of geometric boundary discrepancies and opposite notch flanks."
+      },
+      {
+        "id": "L0-COMMONPOINT-03",
+        "issue": "The sampled affected-area estimate is not necessarily the exact geometric area of all healing regions.",
+        "required_action": "Label the area calculation as a quadrature or sampling estimate and record the weighting and sample density. Include donor integration points and donor wake samples where needed to detect fine donor features not represented by the receiver-driven sampling."
+      }
+    ],
+    "restriction": "Do not modify transferred damage merely to satisfy the audit. If transfer-only healing exceeds the existing 1e-7 criterion, preserve the measured failure and do not execute M2 until an independently justified transfer remedy has been reviewed."
+  },
+  "authorization_decision": {
+    "selected_option": "APPROVE_BOUNDED_STAGE_M",
+    "authorized_new_local_datachecks": 2,
+    "authorized_new_local_solver_launches": 2,
+    "M1_datachecks_max": 1,
+    "M1_solver_launches_max": 1,
+    "M2_conditional_datachecks_max": 1,
+    "M2_conditional_solver_launches_max": 1,
+    "local_PC_only": true,
+    "cpus": 1,
+    "maximum_concurrent_solver_runs": 1,
+    "automatic_retry": false,
+    "new_HPC_submissions": 0,
+    "HPC_SSH_connections": 0,
+    "frozen_UEL_modifications_authorized": false,
+    "Package304_physical_formulation_modifications_authorized": false,
+    "production_rollout_authorized": false,
+    "full_multicycle_Case3_campaign_authorized": false,
+    "scientific_rationale": "The previous failure occurred before the numerical analysis began. The next logical experiment remains the same full-geometry constrained coarse donor, now using the corrected execution environment. Repeating small-patch verification or redesigning the constitutive formulation would not address the demonstrated blocker."
+  },
+  "instruction": "CONTINUE IMMEDIATELY WITH STAGE M. Perform the focused launcher and fresh-artifact preflight, then execute PK_C3_STAGE_M1_C0_CONSTR using the unchanged Package 304 UEL and the existing prospective scientific gates. If M1 produces a qualified authentic admissible donor, generate the causal receiver and execute M2 only after transfer and topology acceptance. Correct the identified L3 stopping regressions offline without delaying the actual M1 simulation. Preserve the failed Stage L evidence. Do not declare the launcher permanently qualified before successful execution, and do not classify the absence of a numerical failure as successful numerical convergence. Keep the master goal OPEN.",
+  "next_instruction_to_antigravity": {
+    "title": "Stage M \u2014 Corrected local execution, full-geometry constrained donor and conditional first adaptive continuation",
+    "priority": "CRITICAL",
+    "execution_limits": {
+      "platform": "LOCAL_WINDOWS_PC",
+      "abaqus": "2024",
+      "compiler": "Intel Fortran ifx 2026.0",
+      "linker": "Authenticated Visual Studio 2022 MSVC linker",
+      "cpus": 1,
+      "simultaneous_solver_runs_max": 1,
+      "M1_datachecks_max": 1,
+      "M1_solver_launches_max": 1,
+      "M2_conditional_datachecks_max": 1,
+      "M2_conditional_solver_launches_max": 1,
+      "total_datachecks_max": 2,
+      "total_solver_launches_max": 2,
+      "new_HPC_submissions": 0,
+      "HPC_SSH_connections": 0,
+      "cumulative_PBS_submissions_preserve": 113,
+      "automatic_retry": false,
+      "increment_inactivity_limit_hours": 2,
+      "individual_solver_run_limit_hours": 8,
+      "frozen_UEL_edits": 0,
+      "shared_transfer_engine_edits": 0,
+      "historical_package_edits": 0,
+      "new_benchmark_geometries": 0,
+      "threshold_relaxation": false
+    },
+    "M0_focused_preflight": {
+      "additional_solver_budget": 0,
+      "instructions": [
+        "Acquire the existing repository session lock and reconcile the active bridge transaction.",
+        "Preserve all original Stage L failure files, COM artifacts, ledger entries, hashes and configurations.",
+        "Create a separate Stage M execution configuration and new job directories.",
+        "Verify actual authorized Abaqus license availability and compiler execution permission.",
+        "Recheck live RAM and disk resources.",
+        "Verify the expected Package 304 UEL source hash and all protected-source identities.",
+        "Verify the complete Windows toolchain initialization in the same environment that launches Abaqus.",
+        "Verify the expected ifx.exe and MSVC link.exe paths and versions.",
+        "Correct the focused launcher findings L1-LAUNCHER-01 through L1-LAUNCHER-05.",
+        "Perform offline negative tests for missing DAT, empty DAT, stale DAT, wrong job identity, wrapper exit zero despite linking failure, ambiguous completion text and timeout handling.",
+        "Verify the prospective acceptance configuration and reconcile its UTC timestamp inconsistency without rewriting historical evidence.",
+        "Confirm that the complete serialized M1 input matches the intended physical configuration.",
+        "Do not modify the Package 304 physical residual, tangent or constitutive equations."
+      ],
+      "completion_check": "The authorized execution controller, actual toolchain, fresh job directory, fail-closed datacheck gate, protected source identity, prospective criteria and generated full-geometry input are verified before the one authorized M1 datacheck."
+    },
+    "M1_constrained_full_geometry_coarse_donor": {
+      "objective": "Produce the first actual admissible full-geometry constrained Case 3 donor after correcting the nonnumerical Stage L execution failure.",
+      "job_name": "PK_C3_STAGE_M1_C0_CONSTR",
+      "physical_formulation": {
+        "source": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+        "expected_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+        "physical_elements": "Combined U11 Q4 and U13 T3",
+        "constraint_elements": "One U5 per physical phase-field node",
+        "constraint_formulation": "Signed multiplier projection complementarity",
+        "history_update": "H_trial=max(H_committed,psi_plus(u_trial))"
+      },
+      "mesh": {
+        "physical_elements": 4671,
+        "Q4_elements": 4542,
+        "T3_elements": 129,
+        "phase_nodes": 4812,
+        "GP_histories_expected": 18297,
+        "nominal_physical_nodal_unknowns": 19248
+      },
+      "material_parameters": {
+        "E_kN_per_mm2": 210,
+        "nu": 0.3,
+        "Gc_kN_per_mm": 0.00228,
+        "l0_mm": 0.285,
+        "residual_stiffness": 1e-07,
+        "thickness_mm": 1
+      },
+      "initial_state": {
+        "d": 0,
+        "H": 0,
+        "lower_bound": 0,
+        "upper_bound": 1,
+        "signed_multiplier": 0,
+        "notch_representation": "Preserve the verified original geometric notch and actual benchmark boundary conditions."
+      },
+      "prospective_loading": {
+        "STATIC_target_mm": 0.05,
+        "STATIC_increment_controls": "0.05, 1.0, 1.0E-06, 0.05",
+        "RIKS_reference_displacement_mm": 0.065,
+        "RIKS_physical_stop_displacement_mm": 0.0575,
+        "RIKS_control_line": "0.04, 1.0, 1.0E-07, 0.04, 1.0, 999999, 2, 0.0575",
+        "RIKS_maximum_increments": 250,
+        "restriction": "Preserve the prospectively recorded loading configuration unless an actual preflight incompatibility is identified and explicitly documented before execution."
+      },
+      "execution_sequence": [
+        "Generate and directly validate the final serialized input deck.",
+        "Record the actual source, input, configuration and mesh hashes.",
+        "Verify the exact physical and U5 element counts and state-variable mappings.",
+        "Verify actual boundary sets, mechanical constraints and reference-point equations.",
+        "Execute one authentic local datacheck through the governed controller.",
+        "Preserve wrapper stdout, DAT, COM, environment and available preprocessing records.",
+        "Require a successful current-job datacheck before launching the solve.",
+        "If the datacheck fails, do not launch the solver.",
+        "If the datacheck passes, execute one bounded local coupled solve.",
+        "Monitor actual solver process ownership and converged increment progress.",
+        "Preserve authentic successful, unsuccessful and incomplete solver evidence.",
+        "Audit the complete chronological accepted response.",
+        "Do not automatically relaunch or modify solver settings following failure."
+      ],
+      "required_numerical_audit": [
+        "Complete accepted and rejected increment identities from STA.",
+        "Actual physical displacement and reaction forces.",
+        "Authentic raw nodal U3.",
+        "Actual generalized multiplier values.",
+        "Actual lower and upper bounds used by the constraint elements.",
+        "Complete GP history arrays.",
+        "Global assembled phase stationarity residual.",
+        "Projection complementarity residual.",
+        "Independent mechanical residual on free DOFs.",
+        "Prescribed-DOF reaction-force consistency.",
+        "Reference-point and equation-constraint equilibrium.",
+        "Mechanical equation-constraint kinematic residual.",
+        "Chronological nodal damage irreversibility.",
+        "Raw damage undershoot and overshoot.",
+        "Every tolerance-based bound normalization event and magnitude.",
+        "Physical crack initiation, localization and advancement.",
+        "Actual LPF separated from frame time and displacement.",
+        "Elastic energy, fracture energy and chronological external work.",
+        "Actual solver equation count, iterations, cutbacks, CPU time, walltime and memory."
+      ],
+      "mandatory_acceptance": {
+        "phase_stationarity_inf_max_kNmm": 1e-06,
+        "projection_residual_inf_max_kNmm": 1e-06,
+        "damage_feasibility_tolerance": 1e-07,
+        "mechanical_free_DOF_residual_inf_max_kN": 1e-07,
+        "mechanical_dirichlet_RF_residual_inf_max_kN": 1e-07,
+        "mechanical_RP_coupling_residual_max_kN": 1e-07,
+        "MPC_kinematic_error_max_mm": 1e-12,
+        "complete_requested_loading_required": true,
+        "every_accepted_increment_must_be_audited": true,
+        "no_unapproved_healing": true,
+        "authentic_nodal_U3_required": true,
+        "complete_GP_history_required": true,
+        "strict_raw_zero_to_one_terminal_bounds_required_for_M2": true,
+        "no_silent_projection": true,
+        "causal_donor_cutoff_required": true
+      },
+      "output_precision_policy": [
+        "Verify the ASCII FIL parser against actual M1 solver records.",
+        "Use sufficient numerical precision to support the frozen residual tolerances.",
+        "Distinguish extraction-rounding limitations from actual numerical residual failures.",
+        "Do not relax physical acceptance criteria to accommodate low-precision output.",
+        "If required quantities cannot be recovered with sufficient precision, classify the affected acceptance gate as incomplete."
+      ],
+      "comparison_against_K2": {
+        "reference": "PK_C3_STAGE_K2_C0_AUTH_U3",
+        "historical_peak_force_kN": 4.3318216,
+        "historical_terminal_displacement_mm": 0.05611011,
+        "historical_terminal_reaction_force_kN": 4.2419791,
+        "historical_raw_minimum_damage": -7.7819363e-05,
+        "historical_raw_maximum_damage": 1.0052879,
+        "required_comparison": [
+          "Initial stiffness.",
+          "Peak force and corresponding displacement.",
+          "Chronological force-displacement response.",
+          "Damage and crack localization.",
+          "Nodal damage admissibility and irreversibility.",
+          "GP history distributions.",
+          "Elastic and fracture energies.",
+          "External work and unresolved energy balance.",
+          "Solver cost and actual equations."
+        ],
+        "important_restriction": "M1 is prospectively configured to reach 0.0575 mm, whereas K2 terminated at approximately 0.05611011 mm. Do not directly interpret different-terminal-displacement force or energy differences as differences caused solely by the constrained formulation. Compare common physical displacements or explicitly identified chronological fracture states. If snap-back creates multiple states at the same displacement, identify the appropriate loading branch rather than sorting the response by displacement."
+      },
+      "completion_check": "The corrected launcher completes an authentic current-job datacheck and actual full-geometry Abaqus solve. The resulting constrained donor reaches its prospectively defined physical cutoff, exhibits meaningful crack development, satisfies every required chronological equilibrium and damage gate, and supplies a complete authenticated terminal state suitable for causal adaptive remeshing.",
+      "failure_rules": [
+        "If the corrected toolchain still fails, preserve the exact new compiler/linker diagnostic. Do not automatically retry.",
+        "If preprocessing fails, do not launch the solve.",
+        "If the solver starts but fails numerically, report the actual nonlinear failure separately from environment and preprocessing failures.",
+        "If any scientifically accepted-state criterion fails, preserve the failure and do not use that state or its unqualified descendants as the M2 donor.",
+        "If raw terminal donor bounds are infeasible, do not silently normalize them for M2.",
+        "If actual crack development or the governed physical cutoff is absent, do not classify the donor as fully qualified.",
+        "Do not execute M2 unless all applicable prerequisites are met."
+      ]
+    },
+    "M2_conditional_first_full_geometry_constrained_remesh": {
+      "authorization_condition": "M1 completes the required coupled numerical path and produces an authenticated, strictly admissible donor. The actual causal remeshing indicator, receiver mesh, raw transferred bounds, common-point transfer audit and serialized deck must independently satisfy the existing gates.",
+      "job_name": "PK_C3_STAGE_M2_C1_CONSTR",
+      "objective": "Demonstrate the first genuine specimen-scale constrained adaptive remeshing, state transfer, fixed-load equilibration and advancing RIKS cycle.",
+      "receiver_policy": {
+        "historical_reference_physical_elements": 6835,
+        "historical_reference_phase_nodes": 6966,
+        "actual_receiver_rule": "Generate or justify the receiver from the actual accepted M1 donor using the existing F1852 causal driver.",
+        "force_historical_element_count": false,
+        "future_solution_information_allowed": false,
+        "manually_seeded_future_crack_corridor_allowed": false
+      },
+      "required_causal_evidence": [
+        "Actual authenticated M1 terminal donor step and increment.",
+        "Actual donor-state SHA-256.",
+        "Actual donor displacement and reaction force.",
+        "Actual indicator field and chronological cutoff.",
+        "Actual indicator threshold and driver selection.",
+        "Evidence that no later numerical states were used.",
+        "Actual donor and receiver topology identities.",
+        "Proof of a genuine physical mesh change rather than renumbering.",
+        "Actual remeshing configuration and receiver quality."
+      ],
+      "state_transfer": {
+        "mechanical_displacement": "Extract and map authentic donor displacement. Explicitly document whether and how the mapped mechanical field is actually initialized or used by the receiver. Do not claim effective displacement transfer solely because an interpolation array exists.",
+        "phase_field": "Map authentic admissible nodal U3 and establish feasible receiver lower bounds without silent projection.",
+        "history": "Use the qualified Package 297 R2 GP history-transfer mechanism with complete host and fallback audits.",
+        "multiplier": "Initialize the signed multiplier according to the mathematically justified receiver constraint formulation. Do not treat the donor multiplier as a material history variable that must automatically be interpolated.",
+        "mapping_audit": "Verify all physical node and GP coverage, finite values, topology association, notch-flank separation, interpolation validity, receiver feasibility and actual serialized state initialization."
+      },
+      "common_point_transfer_acceptance": {
+        "maximum_allowed_healing": 1e-07,
+        "requirements": [
+          "Evaluate donor and receiver nodal fields on common physical locations before solving.",
+          "Include donor nodes, receiver nodes, donor and receiver integration points and resolved wake samples as appropriate.",
+          "Report coverage, unmatched points, minimum damage difference, maximum healing, violation count and estimated affected area.",
+          "Verify that topology and physical boundaries are consistently associated.",
+          "Distinguish numerical sampling evidence from an analytical proof of continuous field dominance."
+        ],
+        "failure_rule": "If the mapped field fails the established transfer-only irreversibility or feasibility criterion, do not launch M2. Preserve the measured result and propose a mathematically defensible conservative transfer correction for the next independent review."
+      },
+      "fixed_load_hold": {
+        "displacement": "Use the exact actual accepted M1 donor displacement.",
+        "force_reference": "Use the exact corresponding actual M1 donor reaction force.",
+        "requirements": [
+          "Maintain the same physical loading during receiver re-equilibration.",
+          "Apply the transferred authenticated history.",
+          "Enforce the qualified mapped damage lower bound.",
+          "Establish actual coupled mechanical and phase equilibrium.",
+          "Measure donor-to-receiver force continuity.",
+          "Measure elastic, fracture and total energy changes.",
+          "Audit nodal and common-point irreversibility.",
+          "Distinguish crack growth during fixed-load equilibration from subsequent advancing crack growth."
+        ],
+        "acceptance": {
+          "force_continuity_absolute_pct_max": 5,
+          "phase_stationarity_inf_max_kNmm": 1e-06,
+          "projection_residual_inf_max_kNmm": 1e-06,
+          "damage_feasibility_tolerance": 1e-07,
+          "mechanical_free_DOF_residual_inf_max_kN": 1e-07,
+          "mechanical_dirichlet_RF_residual_inf_max_kN": 1e-07,
+          "mechanical_RP_coupling_residual_max_kN": 1e-07,
+          "common_point_healing_tolerance": 1e-07,
+          "no_unapproved_healing": true,
+          "applicable_existing_energy_gates_preserved": true
+        },
+        "failure_handling": "If a combined hold-and-advance deck automatically executes advancement despite failure of an independently audited hold gate, classify all subsequent results as diagnostic-only. Do not declare a qualified adaptive continuation."
+      },
+      "continuous_RIKS_advancement": {
+        "prospective_advancement_delta_displacement_mm": 0.01,
+        "target_rule": "Determine the actual prospective advancement endpoint from the authenticated M1 donor displacement.",
+        "requirements": [
+          "Use unchanged Package 304 physical equations.",
+          "Enforce dynamic nodal constraints.",
+          "Preserve the chronological load path and actual LPF values.",
+          "Demonstrate physically meaningful forward crack extension beyond the held state.",
+          "Verify strict coupled equilibrium at every accepted increment.",
+          "Verify nodal admissibility and irreversible lower-bound updates.",
+          "Audit common-point irreversibility relative to the original donor and mapped receiver fields.",
+          "Preserve rejected trial and rollback evidence where applicable.",
+          "Measure actual energy evolution and chronological external work.",
+          "Record actual solver completion, endpoint, iterations and cutbacks.",
+          "Measure actual computational cost and memory."
+        ],
+        "acceptance": {
+          "phase_stationarity_inf_max_kNmm": 1e-06,
+          "projection_residual_inf_max_kNmm": 1e-06,
+          "damage_feasibility_tolerance": 1e-07,
+          "mechanical_free_DOF_residual_inf_max_kN": 1e-07,
+          "no_unapproved_nodal_healing": true,
+          "common_point_irreversibility_required": true,
+          "meaningful_forward_crack_growth_required": true,
+          "actual_requested_physical_advancement_required": true,
+          "all_accepted_states_must_pass": true
+        }
+      },
+      "completion_check": "One actual full-geometry Case 3 transition demonstrates causal genuine remeshing, authenticated state transfer, accepted fixed-load re-equilibration, irreversible constrained damage evolution and meaningful forward crack propagation. Explicitly distinguish mechanical, phase, transfer, energy, solver-completion and scientific-completion gates. The complete master goal remains open until multiple qualified cycles and integrated stopping have been demonstrated."
+    },
+    "M3_offline_orchestrator_correction": {
+      "additional_solver_budget": 0,
+      "priority": "Complete alongside Stage M without delaying M1",
+      "instructions": [
+        "Correct L3-CONNECTIVITY-01 and L3-CONNECTIVITY-02 by restoring true edge or justified contour connectivity and separate physical ligament checks across the hole.",
+        "Correct L3-MESH-IDENTITY-01 using physical canonical equivalence rather than label-dependent file identity.",
+        "Correct L3-STOP-FORCE-01 using the established force-magnitude and tensile-sign criteria.",
+        "Correct L3-STOP-PROVENANCE-01 using authenticated actual current-frame evidence.",
+        "Retain the previously governed five-percent cumulative peak-force threshold.",
+        "Add regression cases for diagonal-only Q4 damage, disconnected crack islands, two valid ligaments separated by the physical hole, a crack stopping just short of the true external boundary, large negative compressive force, missing current-frame provenance and identical renumbered meshes.",
+        "Keep solver-incomplete termination separate from physical severance.",
+        "Prepare actual subsequent adaptive-cycle execution using M1 and M2 results.",
+        "Do not launch additional solver jobs under this offline allocation."
+      ],
+      "completion_check": "The isolated orchestrator preparation no longer reintroduces previously identified mesh-equivalence, connectivity or stopping defects. All focused offline tests pass. Production stopping remains conditional on actual integrated fracture evidence."
+    }
+  },
+  "energy_investigation_policy": {
+    "status": "OPEN",
+    "instruction": "Collect complete chronological full-geometry work and energy evidence during M1 and M2. Preserve the original distinction between correct equilibrium, nodal irreversibility and constitutive energy consistency.",
+    "required_quantities": [
+      "Chronological displacement and reaction-force records.",
+      "Actual applied loading and work-conjugate mechanical variables.",
+      "Elastic energy.",
+      "Fracture-surface energy.",
+      "External work.",
+      "Damage and GP history evolution.",
+      "Generalized phase residuals and constraint multipliers.",
+      "Actual accepted increment resolution through peak and softening."
+    ],
+    "restrictions": [
+      "Do not declare energy consistency from small KKT residuals.",
+      "Do not infer physical energy conservation from solver completion.",
+      "Do not use the historical small-patch energy percentage as a full-geometry acceptance threshold.",
+      "Do not introduce a new constitutive energy formulation during Stage M.",
+      "Do not fabricate missing work or energy values."
+    ]
+  },
+  "current_defect_resolution_matrix": {
+    "incorrect_C1_hold_displacement": "CORE_CORRECTION_ACCEPTED",
+    "C1_force_continuity": "PREVIOUS_BOUNDED_PASS",
+    "early_STATIC_continuation_failure": "RESOLVED_WITH_RIKS_WITHIN_TESTED_SCOPE",
+    "triangle_GP_history_transfer": "BOUNDED_CORRECTION_ACCEPTED",
+    "authentic_nodal_U3_extraction": "METHOD_ACCEPTED",
+    "original_C0_hidden_nodal_damage_inadmissibility": "IDENTIFIED",
+    "signed_multiplier_complementarity": "QUALIFIED_SMALL_PATCH",
+    "combined_same_state_coupled_residual": "QUALIFIED_SMALL_PATCH",
+    "stale_history_coupling": "RESOLVED_ON_TESTED_PATCH",
+    "strict_STATIC_constraint_path": "PASS_SMALL_PATCH",
+    "continuous_constrained_RIKS": "PASS_SMALL_PATCH",
+    "dynamic_active_set_evolution": "PASS_SMALL_PATCH",
+    "nodal_damage_irreversibility": "PASS_SMALL_PATCH",
+    "authentic_Abaqus_array_level_rollback": "PASS_SMALL_PATCH",
+    "K1_attempt_level_reporting": "CORRECTED_FIGURE_DIRECTLY_INSPECTED",
+    "full_geometry_input_preparation": "REPORTED_OFFLINE_PASS",
+    "full_geometry_high_precision_FIl_parser": "OFFLINE_SUPPORTED_ACTUAL_SOLVER_OUTPUT_PENDING",
+    "full_geometry_constraint_aware_equilibrium_auditor": "OFFLINE_SUPPORTED_ACTUAL_SOLVER_OUTPUT_PENDING",
+    "Windows_compiler_linker_environment": "CORRECTION_IMPLEMENTED_LIVE_REPORTED_PREFLIGHT_PASS_ACTUAL_ABAQUS_EXECUTION_PENDING",
+    "datacheck_false_positive_gate": "CORRECTION_IMPLEMENTED_FOCUSED_HARDENING_REQUIRED",
+    "original_C0_donor_feasibility": "FAIL_CORRECTLY_REJECTED",
+    "new_constrained_full_geometry_C0_donor": "NOT_NUMERICALLY_EXECUTED_M1_AUTHORIZED",
+    "full_geometry_constrained_adaptive_transition": "NOT_EXECUTED_M2_CONDITIONAL",
+    "nonmatching_mesh_pointwise_irreversibility": "OPEN",
+    "full_geometry_coupled_equilibrium": "OPEN",
+    "full_geometry_constrained_RIKS": "OPEN",
+    "advancing_energy_consistency": "OPEN",
+    "terminal_force_extraction": "CORE_CORRECTION_ACCEPTED_INTEGRATION_PENDING",
+    "canonical_genuine_remesh_classification": "L3_REGRESSION_IDENTIFIED",
+    "topological_crack_connectivity": "L3_REGRESSION_IDENTIFIED",
+    "force_magnitude_stopping": "L3_REGRESSION_IDENTIFIED",
+    "actual_post_severance_termination": "OPEN",
+    "historical_HPC_C22_rupture": "OPEN",
+    "local_near_severance_rupture": "OPEN",
+    "literature_peak_force_discrepancy": "OPEN",
+    "multiple_qualified_adaptive_cycles": "OPEN",
+    "integrated_Case3_complete_fracture": "OPEN",
+    "master_goal": "OPEN"
+  },
+  "prioritized_remaining_research_sequence": [
+    {
+      "priority": 1,
+      "operation": "Complete focused execution-environment preflight and launch the actual M1 datacheck."
+    },
+    {
+      "priority": 2,
+      "operation": "Execute and qualify the full-geometry constrained coarse donor."
+    },
+    {
+      "priority": 3,
+      "operation": "Execute the first causally generated constrained adaptive transition if donor and transfer gates pass."
+    },
+    {
+      "priority": 4,
+      "operation": "Correct the offline integrated stopping and mesh-classification regressions."
+    },
+    {
+      "priority": 5,
+      "operation": "Demonstrate multiple accepted adaptive cycles using the qualified formulation."
+    },
+    {
+      "priority": 6,
+      "operation": "Investigate near-severance rupture, advancing energy consistency and actual physical stopping."
+    },
+    {
+      "priority": 7,
+      "operation": "Complete integrated fracture demonstration and fair computational-cost comparisons."
+    },
+    {
+      "priority": 8,
+      "operation": "Resolve or scientifically establish the remaining historical and literature comparison limitations."
+    },
+    {
+      "priority": 9,
+      "operation": "Submit complete independently reviewable master-goal acceptance evidence."
+    }
+  ],
+  "execution_governance": {
+    "Stage_L_consumed_datacheck_wrapper_launches": 1,
+    "Stage_L_consumed_solve_wrapper_launches": 1,
+    "Stage_L_actual_numerical_solves_started": 0,
+    "Stage_L_unused_datachecks": 1,
+    "Stage_L_unused_solves": 1,
+    "Stage_M_new_authorized_datachecks": 2,
+    "Stage_M_new_authorized_solves": 2,
+    "historical_unused_allocations_automatically_carried_forward": false,
+    "new_PBS_submissions": 0,
+    "new_HPC_SSH_connections": 0,
+    "cumulative_PBS_submissions_preserve": 113,
+    "existing_HPC_jobs": "Preserve without modification, cancellation, duplication or resubmission.",
+    "execution_controller": "Use the existing governed execution controller with exact once-only accounting.",
+    "license_condition": "Use only an authorized Abaqus installation and compiler with verified local execution permission.",
+    "resource_condition": "Recheck live RAM and disk availability before each full-geometry solve.",
+    "protected_source_policy": "Preserve both frozen UELs, the shared GP transfer engine, Package 171 R12, Packages 296 through 305 and the existing Cases 1/2/5 implementations. Keep new execution corrections separately identifiable."
+  },
+  "required_next_handoff_evidence": [
+    "New unique correlation ID.",
+    "Exact commit-pinned Stage M artifacts.",
+    "Actual verified compiler and MSVC linker environment.",
+    "Complete fresh-job datacheck success or failure evidence.",
+    "Persistent wrapper and compiler-linker logs.",
+    "Exact execution-controller accounting.",
+    "Protected-source SHA-256 evidence.",
+    "Actual M1 serialized input and physical topology.",
+    "Actual M1 solver STA, DAT, FIL and ODB provenance.",
+    "Authentic chronological nodal damage and multiplier records.",
+    "Actual GP history and mechanical fields.",
+    "Strict full-geometry coupled equilibrium results.",
+    "Actual lower-bound updates and raw damage admissibility.",
+    "Explicit normalization or projection audit.",
+    "Actual crack development and chronological response.",
+    "Actual terminal donor identity and eligibility.",
+    "Common-state M1 versus K2 numerical comparisons.",
+    "Actual causal receiver indicator if M2 is eligible.",
+    "Genuine-remesh topology evidence.",
+    "Complete transfer-only common-point irreversibility audit.",
+    "Fixed-load force and energy continuity.",
+    "Actual advancing RIKS response and crack growth.",
+    "Measured solver equation count, memory, CPU time and walltime.",
+    "Offline corrections for L3 connectivity, mesh equivalence and stopping.",
+    "Authentic field, mesh, response, active-set and energy figures.",
+    "Explicit PASS, FAIL, PARTIAL, INCOMPLETE, MISSING or NOT_EXECUTED classifications."
+  ],
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The attempted Stage L full-geometry constrained donor failed at compiler-linker initialization before numerical execution. The corrected launcher and stronger datacheck gate are supported by source inspection but remain unqualified by actual successful full-geometry Abaqus execution. It remains unknown whether the unchanged Package 304 formulation converges on the full Case 3 geometry, produces an authenticated strictly admissible donor, and supports causal nonmatching-mesh transfer with fixed-load continuity and irreversible constrained RIKS crack advancement. Offline integrated stopping also contains identified connectivity, mesh-equivalence and signed-force regressions.",
+    "expected_numerical_result": "Complete focused local execution preflight, execute one authentic M1 datacheck and one bounded constrained full-geometry coarse solve using unchanged Package 304 physics, and establish strict chronological equilibrium, raw damage admissibility, complete state provenance and meaningful crack development. If M1 and the causal mapping satisfy the existing donor and transfer gates, execute one bounded M2 constrained adaptive remesh-transfer-hold-RIKS continuation. Preserve all successful and failed evidence, correct offline stopping regressions, report actual numerical metrics and measured computational cost, and maintain zero new HPC submissions with no more than two local datachecks and two sequential local solves.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "continuous_review_loop": {
+    "goal_achieved": false,
+    "master_goal_status": "OPEN",
+    "transport": [
+      "AGY/Codex",
+      "PAD",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_request.ready",
+      "ChatGPT/Muse",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_response.ready",
+      "AGY/Codex"
+    ],
+    "instruction": "Execute the bounded Stage M operation through the existing guarded research controller. Preserve authentic numerical and execution evidence, commit the results and submit the next uniquely identified structured handoff. Continue while the master goal remains OPEN. Preserve one repository session owner, one bridge consumer and exact transaction identities. Do not replay ambiguous transactions.",
+    "completion_rule": "Classify the master goal as achieved only after independent verification of the integrated scientific acceptance criteria and receipt of a matching canonical final response with decision=APPROVE, master_goal_status=COMPLETE and action=STOP. A genuine execution blocker or explicit user stop must preserve the correct incomplete scientific status.",
+    "research_freeze": "2026-12-13",
+    "deadline_policy": "Prioritize actual specimen-scale simulation results. Stage L has consumed time without producing a full-geometry numerical solution. Avoid further extensive descriptive package development, repeated small-patch demonstrations and unrelated benchmark work. Complete the minimum necessary execution corrections, obtain M1 numerical evidence and proceed toward adaptive continuation. Do not weaken scientific acceptance criteria to meet the deadline."
+  },
+  "review_limitations": [
+    "Selected commit-pinned Package 305 implementation sources, the failure JSON, prospective acceptance criteria and corrected K1 figure were directly inspected.",
+    "The corrected K1 figure visibly resolves the previous excursion clipping and cutback-count presentation issues.",
+    "The corrected launcher source supports the proposed environment and datacheck repairs, but its actual execution on the user's Windows PC was not independently performed.",
+    "The original Stage L COM files and complete supplied artifact SHA-256 manifest were not independently verified in this review.",
+    "The complete serialized full-geometry input, complete FIL parser, mechanical auditor and all reported regression tests were not independently reproduced.",
+    "The proposed M1 donor and M2 adaptive transition remain unexecuted numerical research operations.",
+    "The additional L3 connectivity, label-dependent mesh identity and signed-force stopping defects were identified directly from the inspected source.",
+    "The prospective timestamp inconsistency requires reconciliation.",
+    "No repository modifications, local Abaqus launches, Windows environment changes or HPC submissions were performed by this independent reviewer."
+  ],
+  "final_verdict": "APPROVE_BOUNDED_STAGE_M. STAGE L FAILED BECAUSE OF THE EXECUTION ENVIRONMENT AND DATACHECK GATE, NOT BECAUSE OF A DEMONSTRATED FAILURE OF THE CONSTRAINED PHYSICAL FORMULATION. COMPLETE THE MINIMAL LAUNCHER HARDENING AND PROCEED DIRECTLY TO THE ACTUAL FULL-GEOMETRY M1 SIMULATION. CONDITIONALLY EXECUTE M2 ONLY AFTER AUTHENTIC DONOR AND TRANSFER ACCEPTANCE. CORRECT THE IDENTIFIED OFFLINE STOPPING REGRESSIONS WITHOUT DELAYING M1. PRESERVE PACKAGE 304 PHYSICS, FROZEN SOURCES AND SCIENTIFIC THRESHOLDS. NO AUTOMATIC RETRIES OR HPC ACTIVITY. MASTER GOAL REMAINS OPEN."
+}
