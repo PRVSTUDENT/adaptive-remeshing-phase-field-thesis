@@ -75,7 +75,7 @@ def main():
     cb_keys = set((p["step"], p["increment"]) for p in k1["lossless_rollback_pairs"])
     cb_u2 = [r["u2_top_mm"] for r in incs if (r["step"], r["increment"]) in cb_keys]
     cb_rf2 = [r["rf2_top_kN"] for r in incs if (r["step"], r["increment"]) in cb_keys]
-    ax.scatter(cb_u2, cb_rf2, marker="s", color="#d62728", s=58, zorder=6, label="Increments recovered after authentic cutbacks (%d pairs)" % len(k1["lossless_rollback_pairs"]))
+    ax.scatter(cb_u2, cb_rf2, marker="s", color="#d62728", s=58, zorder=6, label="Increment recovered after 4 authentic .sta cutbacks (1U..4U)")
     ax.set_xlabel("Top displacement u2 [mm]")
     ax.set_ylabel("Top reaction force RF2 [kN]")
     ax.set_title("(a) K1 Cutback-Provoking Path Completion (PASS)\n(max ||r_d+lam|| = %.2e kN*mm; ||R_u-RF||_18 = %.2e kN)" % (
@@ -91,18 +91,19 @@ def main():
     d_exc = [max(p["rejected_excursion_max_d"], 1e-16) for p in pairs]
     arr_err = [max(p["restoration_err_max_h"], p["restoration_err_max_d"], p["restoration_err_max_lam"], 1e-16) for p in pairs]
     w = 0.26
-    ax.bar(x - w, h_exc, width=w, color="#ff7f0e", alpha=0.9, label="Rejected trial max |Delta H| [kN/mm^2]")
-    ax.bar(x, d_exc, width=w, color="#d62728", alpha=0.88, label="Rejected trial max |Delta d| [-]")
-    ax.bar(x + w, arr_err, width=w, color="#2ca02c", alpha=0.92, label="Restored array error (exact 0.0; plotted at 1e-16 floor)")
+    ax.bar(x - w, h_exc, width=w, color="#ff7f0e", alpha=0.9, label="Rejected trial max |Delta H| [kN/mm^2] (peak 2054.31)")
+    ax.bar(x, d_exc, width=w, color="#d62728", alpha=0.88, label="Rejected trial max |Delta d| [-] (peak 9.20)")
+    ax.bar(x + w, arr_err, width=w, color="#2ca02c", alpha=0.92, label="Restored array max err [native units] (exact 0.0; 1e-16 floor)")
     ax.axhline(1.0e-12, color="#333333", linestyle="--", linewidth=1.2, label="Array restoration tolerance (1e-12)")
     ax.set_yscale("log")
-    ax.set_ylim(5e-17, 2e1)
+    ax.set_ylim(3e-17, 2e4)
+    labels = ["Step-entry\n(0 exc.)"] + ["Cutback %dU\n(S2 I1)" % i for i in range(1, len(pairs))]
     ax.set_xticks(x)
-    ax.set_xticklabels(["S%d I%d\nAtt %d" % (p["step"], p["increment"], p["attempt"]) for p in pairs])
-    ax.set_ylabel("Excursion / Restoration error")
-    ax.set_title("(b) Lossless Per-Node (9) & Per-GP (12) Rollback\n(5/5 pairs bit-exact SHA-256 match, max err = 0.0)")
+    ax.set_xticklabels(labels)
+    ax.set_ylabel("Magnitude in series-specific physical units (log scale)")
+    ax.set_title("(b) Lossless Rollback: 4 Authentic Cutbacks + 1 Step-Entry\n(All 9 U5 nodes & 12 GPs restored: 5/5 SHA-256 match, max err = 0.0)")
     ax.grid(True, which="both", linestyle=":", alpha=0.45)
-    ax.legend(loc="lower right", framealpha=0.94)
+    ax.legend(loc="lower right", framealpha=0.94, fontsize=7.6)
 
     fig.tight_layout()
     f1 = os.path.join(FIG_DIR, "fig_case3_stage_k1_lossless_rollback.png")

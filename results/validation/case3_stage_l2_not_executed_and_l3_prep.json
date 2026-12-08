@@ -1,0 +1,42 @@
+{
+  "stage": "L2_NOT_EXECUTED_AND_L3_OFFLINE_PREP",
+  "L2_status": {
+    "classification": "NOT_EXECUTED",
+    "budget_consumed": {
+      "local_datachecks": 0,
+      "local_solver_launches": 0
+    },
+    "stage_l_unused_preserved": {
+      "unused_datachecks": 1,
+      "unused_solves": 1
+    },
+    "reason": "L1 failed at wrapper linking (FAIL_WRAPPER_ENV_LINK_NO_RETRY) before producing an authenticated constrained donor; L2 was strictly held unexecuted and the unused 1 DC / 1 solve allocation is preserved as historical Stage L accounting (not auto-carried forward)."
+  },
+  "L3_offline_multicycle_prep": {
+    "classification": "PASS_OFFLINE_PREP",
+    "budget_consumed": {
+      "local_datachecks": 0,
+      "local_solver_launches": 0
+    },
+    "module": "models/pandey_kumar_mode1/305_method_c_case3_stage_l_full_scale/stage_l3_orchestrator_prep.py",
+    "implemented_components": [
+      "compute_mesh_topology_sha256 & classify_mesh_change (distinguishes genuine remeshing from unchanged mesh reuse)",
+      "evaluate_graph_connected_crack (element-adjacency BFS on d >= 0.90 from notch root to far boundary x >= 64.25 mm)",
+      "IntegratedCase3CycleTracker (preserves cumulative global peak RF2 across cycles, rejects missing/non-finite terminal u2/RF2, distinguishes temporary low force with intact ligament from verified physical severance, handles solver-incomplete stops cleanly)"
+    ],
+    "near_severance_and_energy_plan": "Upon M1+M2 completing the first full-geometry constrained C0_CONSTR and C0_CONSTR->C1_CONSTR transition, Stage N will run multi-cycle adaptive continuation using stage_l3_orchestrator_prep.py, chronological full-geometry energy auditing, and the local near-severance C52->C53 rupture diagnostic."
+  },
+  "proposed_stage_m_bounded_action": {
+    "M1_constrained_C0_CONSTR": {
+      "job_name": "PK_C3_STAGE_M1_C0_CONSTR",
+      "script": "scripts/validation/run_case3_stage_l1_c0_constr.py (reusing fixed run_abaqus_local_verified + validate_datacheck_completed_strict + verified 4,671-elem serialized deck)",
+      "budget_request": "1 local DC + 1 local 1-CPU solve"
+    },
+    "M2_conditional_constrained_C0_to_C1": {
+      "job_name": "PK_C3_STAGE_M2_C1_CONSTR",
+      "condition": "M1 passes strict coupled full-geometry equilibrium, raw [0, 1] admissibility, and causal F1852 receiver mapping passes common-point irreversibility & serialized-deck validation.",
+      "budget_request": "1 local DC + 1 local 1-CPU solve"
+    },
+    "total_requested_budget": "max 2 local DCs + max 2 sequential 1-CPU solves, 0 HPC submissions, 0 SSH connections, automatic_retry=false."
+  }
+}

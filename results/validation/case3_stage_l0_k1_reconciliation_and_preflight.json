@@ -1,0 +1,190 @@
+{
+  "stage": "L0_preparation_k1_reconciliation_and_preflight",
+  "classification": "PASS",
+  "budget_used": {
+    "datachecks": 0,
+    "solves": 0,
+    "hpc_pbs": 0,
+    "ssh": 0
+  },
+  "units": {
+    "length": "mm",
+    "displacement": "mm",
+    "force": "kN",
+    "youngs_modulus": "kN/mm^2 (1 GPa = 1 kN/mm^2)",
+    "fracture_toughness_Gc": "kN/mm",
+    "adopted_thickness": "1.0 mm (plane strain)",
+    "total_energy_at_t1mm": "kN*mm (1 kN*mm = 1.0 J = 1000 mJ)",
+    "energy_per_unit_thickness": "kN*mm/mm = kN (1 J/mm)",
+    "phase_residual_and_multiplier_at_t1mm": "kN*mm (1 J generalized force conjugate to dimensionless d)",
+    "stress": "kN/mm^2 (GPa)"
+  },
+  "protected_sources_verified": {
+    "frozen_uel_290": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "capacity_uel": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+    "shared_gp_engine": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "package_303_uel_v3": "D594E41B565FE189D196FF1B11BB6B58961A652EF43AB46B20133586C7B18018",
+    "package_304_uel_v3_r2": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
+  },
+  "live_compiler_linker_preflight_verified": {
+    "env_verified": true,
+    "returncode": 0,
+    "vs2022_install_dir": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+    "oneapi_setvars_bat": "C:\\Program Files (x86)\\Intel\\oneAPI\\setvars.bat",
+    "ifx_path": "C:\\Program Files (x86)\\Intel\\oneAPI\\compiler\\latest\\bin\\ifx.exe",
+    "link_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\link.exe",
+    "abaqus_path": "C:\\SIMULIA\\Commands\\abaqus.bat"
+  },
+  "serialized_l1_deck_direct_validation": {
+    "serialized_deck_valid": true,
+    "inp_sha256": "758447F9409C6E78C77CEDF2329BB0EAA122A9B452F4C36BB73987C3BCBFE521",
+    "n_nodes_total": 4813,
+    "n_u11": 4542,
+    "n_u13": 129,
+    "n_u5": 4812,
+    "n_cpe4": 4542,
+    "n_cpe3": 129,
+    "n_init_sol_records": 9483,
+    "n_equations": 16,
+    "n_steps": 2,
+    "file_format_steps": [
+      [
+        1,
+        "*FILE FORMAT, ASCII"
+      ]
+    ],
+    "u5_props": [
+      0.285,
+      0.00228,
+      210.0,
+      0.3,
+      1e-07,
+      4671.0,
+      2.0,
+      14013.0,
+      1.0,
+      1e-06,
+      1e-07,
+      4812.0,
+      1.0
+    ],
+    "topology": {
+      "n_phys_elements": 4671,
+      "n_quads": 4542,
+      "n_tris": 129,
+      "n_u5_nodes": 4812,
+      "n_non_phase_nodes_excluded": 1,
+      "coincident_coordinate_groups": 0,
+      "min_gp_detj": 0.0011951466999446463,
+      "u5_offset": 14013,
+      "max_element_id": 18825,
+      "topology_valid": true
+    }
+  },
+  "k1_minor_reconciliation_no_rerun": {
+    "K1_ROLLBACK_COUNT_01": "Explicitly distinguishes 4 authentic .sta cutbacks (S2 I1 1U..4U) from 1 zero-excursion step-entry restoration (5 total captured restorations).",
+    "K1_EXCURSION_01": {
+      "max_rejected_excursion_h_kN_per_mm2": 2054.3072181822104,
+      "max_rejected_excursion_d_dimensionless": 9.199944131121283,
+      "max_rejected_excursion_lam_kNmm": 172.8339564443645,
+      "figure_updated": "results/figures/case3_defect_resolution/fig_case3_stage_k1_lossless_rollback.png (y-axis extended to 2e4 so 2054.31 kN/mm^2 is unclipped; units labeled; 4 cutbacks vs 1 step-entry distinguished)"
+    },
+    "K1_AUDIT_IDENTITY_01": {
+      "authentic_cutbacks_count": 4,
+      "step_entry_restorations_count": 1,
+      "total_captured_restorations": 5,
+      "max_restoration_error": 0.0,
+      "max_rejected_excursion_h_kN_per_mm2": 2054.3072181822104,
+      "max_rejected_excursion_d_dimensionless": 9.199944131121283,
+      "max_rejected_excursion_lam_kNmm": 172.8339564443645,
+      "attempt_correspondence_exact": true,
+      "step_entry_restorations": [
+        {
+          "step": 2,
+          "increment": 1,
+          "attempt_callback": 2,
+          "rollback_counter": 2,
+          "prior_committed_key": [
+            1,
+            1
+          ],
+          "rejected_excursion_max_d_dimensionless": 0.0,
+          "rejected_excursion_max_lam_kNmm": 0.0,
+          "rejected_excursion_max_h_kN_per_mm2": 0.0,
+          "max_restoration_error": 0.0,
+          "event_classification": "STEP_ENTRY_RESTORATION_ZERO_EXCURSION"
+        }
+      ],
+      "authentic_cutbacks": [
+        {
+          "step": 2,
+          "increment": 1,
+          "attempt_callback": 3,
+          "rollback_counter": 3,
+          "prior_committed_key": [
+            1,
+            1
+          ],
+          "rejected_excursion_max_d_dimensionless": 5.24161076917891,
+          "rejected_excursion_max_lam_kNmm": 172.8339564443645,
+          "rejected_excursion_max_h_kN_per_mm2": 2054.3072181822104,
+          "max_restoration_error": 0.0,
+          "event_classification": "AUTHENTIC_CUTBACK_ROLLBACK",
+          "matched_sta_attempt_token": "1U",
+          "matched_sta_attempt_num": 1
+        },
+        {
+          "step": 2,
+          "increment": 1,
+          "attempt_callback": 4,
+          "rollback_counter": 4,
+          "prior_committed_key": [
+            1,
+            1
+          ],
+          "rejected_excursion_max_d_dimensionless": 9.199944131121283,
+          "rejected_excursion_max_lam_kNmm": 0.11620290543731696,
+          "rejected_excursion_max_h_kN_per_mm2": 1.4143356504137308,
+          "max_restoration_error": 0.0,
+          "event_classification": "AUTHENTIC_CUTBACK_ROLLBACK",
+          "matched_sta_attempt_token": "2U",
+          "matched_sta_attempt_num": 2
+        },
+        {
+          "step": 2,
+          "increment": 1,
+          "attempt_callback": 5,
+          "rollback_counter": 5,
+          "prior_committed_key": [
+            1,
+            1
+          ],
+          "rejected_excursion_max_d_dimensionless": 1.2109509766044033,
+          "rejected_excursion_max_lam_kNmm": 0.02922815775660546,
+          "rejected_excursion_max_h_kN_per_mm2": 0.10030417238208743,
+          "max_restoration_error": 0.0,
+          "event_classification": "AUTHENTIC_CUTBACK_ROLLBACK",
+          "matched_sta_attempt_token": "3U",
+          "matched_sta_attempt_num": 3
+        },
+        {
+          "step": 2,
+          "increment": 1,
+          "attempt_callback": 6,
+          "rollback_counter": 6,
+          "prior_committed_key": [
+            1,
+            1
+          ],
+          "rejected_excursion_max_d_dimensionless": 0.11748567826364176,
+          "rejected_excursion_max_lam_kNmm": 0.00045795028821793107,
+          "rejected_excursion_max_h_kN_per_mm2": 0.0005322059187471363,
+          "max_restoration_error": 0.0,
+          "event_classification": "AUTHENTIC_CUTBACK_ROLLBACK",
+          "matched_sta_attempt_token": "4U",
+          "matched_sta_attempt_num": 4
+        }
+      ]
+    }
+  }
+}

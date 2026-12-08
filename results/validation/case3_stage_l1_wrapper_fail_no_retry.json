@@ -1,0 +1,37 @@
+{
+  "stage": "L1_constrained_full_geometry_coarse_donor",
+  "job_name": "PK_C3_STAGE_L1_C0_CONSTR",
+  "classification": "FAIL_WRAPPER_ENV_LINK_NO_RETRY",
+  "budget_consumed": {
+    "local_datachecks": 1,
+    "local_solver_launches": 1,
+    "hpc_pbs": 0,
+    "ssh": 0,
+    "automatic_retry_performed": false
+  },
+  "serialized_deck_sha256": "758447F9409C6E78C77CEDF2329BB0EAA122A9B452F4C36BB73987C3BCBFE521",
+  "serialized_deck_valid": true,
+  "preserved_failure_artifacts": {
+    "PK_C3_STAGE_L1_C0_CONSTR_DC.com": "21DBDEE6E93EFA27AF9BF7581292C99C997200A27A0B6D54D7EB4228A0DA1195",
+    "PK_C3_STAGE_L1_C0_CONSTR.com": "C9C777006C63FC6A2D9CEACE21250408A2A4597691DCB038327C3B24FFCFC74E"
+  },
+  "runtime_artifacts_created": {
+    "dat_created": false,
+    "sta_created": false,
+    "odb_created": false,
+    "fil_created": false,
+    "com_and_env_created": true,
+    "datacheck_wrapper_wall_s": 9.05,
+    "solve_wrapper_wall_s": 8.42
+  },
+  "exact_root_cause": {
+    "defect_1_env_omission": "Initial run_abaqus_local() in run_case3_stage_l1_c0_constr.py omitted 'set VS2022INSTALLDIR=C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools' before calling Intel oneAPI setvars.bat intel64 vs2022. Verified live without Abaqus launch: setvars.bat printed WARNING Visual Studio not found and left MSVC link.exe absent from PATH (where link -> not found), causing Abaqus user-subroutine linking to abort in ~8-9s before pre.exe created .dat/.sta/.odb.",
+    "defect_2_missing_dc_dat_existence_gate": "Initial run_case3_stage_l1_c0_constr.py evaluated '***ERROR not in dc_txt' where dc_txt defaulted to '' when _DC.dat did not exist, and did not persist interactive stdout logs or check for 'Abaqus Error:' / 'COMPLETED'; because abaqus.bat returned exit code 0 on Windows, it proceeded to launch the solve wrapper into the same broken link.exe environment."
+  },
+  "permanent_fixes_implemented_and_tested": {
+    "centralized_launcher": "models/pandey_kumar_mode1/305_method_c_case3_stage_l_full_scale/stage_l_full_scale.py::run_abaqus_local_verified()",
+    "pre_launch_toolchain_guard": "verify_compiler_and_linker_env() verifies BOTH ifx.exe and MSVC link.exe on PATH before any Abaqus invocation (verified live PASS).",
+    "fail_closed_datacheck_gate": "validate_datacheck_completed_strict() requires rc==0, zero 'Abaqus Error:'/'Problem during linking', 'COMPLETED' in stdout, existing non-empty _DC.dat, and zero ***ERROR/FATAL ERRORS; persists wrapper stdout logs.",
+    "governance_compliance": "Strictly honored L1_datachecks_max=1, L1_solver_launches_max=1, and automatic_retry=false; halted immediately without launching a second L1 datacheck or solve."
+  }
+}
