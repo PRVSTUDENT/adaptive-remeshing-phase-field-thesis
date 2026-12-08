@@ -1,0 +1,112 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-P311-LOCALPC-20261208-002",
+  "task_id": "METHOD-C-P311-LOCALPC-VARIANT-20261208",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "next_operation": {
+    "research_contract": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "wait",
+      "numerical_uncertainty": "WAIT after APPROVE of the fail-closed stop: no local-PC variant build, no local datacheck, no local solve, no HPC submission until one of three resume conditions is met: (a) an official TU Bergakademie Freiberg / Dassault Systemes Academic FlexNet or DSLS license is configured on the local PC and re-probed with affirmative attribution, (b) university workstation imfd024 becomes available for the verified P311 R1 ZIP (017F1FCB...), or (c) TU Freiberg HPC reopens. The local Abaqus 2024 is confirmed unauthorized (Team-SolidSQUAD / 29100@localhost / 9999 tokens), so no execution path exists on the laptop under the current license. Master goal stays OPEN.",
+      "expected_numerical_result": "The user decides which resume path to take. On the chosen path: (a) re-probe the local license (abaqus licensing -r + lmstat + .msg attribution) and submit the probe output for review, or (b/c) run the verified P311 R1 one-command on imfd024 / HPC and submit the preflight result for authorization review. No new build or run is authorized by this review.",
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  },
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "decision": "APPROVE",
+  "review_summary": "APPROVE of the fail-closed stop: AGY correctly stopped the local-PC variant build before creating any runnable package, exactly as HND-METHODC-P311-LOCALPC-20261208-001 Instruction (1) required. The local Abaqus 2024 on host PRUTHVI is confirmed unauthorized by five mutually corroborating probe outputs (licensing -r 9999 tokens, 29100@localhost config, lmstat 29100@localhost UP with 9999 licenses, simulialm.lic TEAM SOLIDSQUAD-SSQ header, and a preserved Stage M1 .msg reading 'For use by Supplied by Team-SolidSQUAD'), with no TU Bergakademie Freiberg / Dassault academic attribution anywhere. Commit c4d9cd1d is verified (tip of agy/gap-f1640-10-r1-implementation, descendant of a19ea463), both committed artifacts hash-match, the protected UEL/deck/manifest hashes match the verified P311 R1 archive, and the accounting is clean (0 variant ZIP, 0 datachecks, 0 solves, 0 HPC, cumulative PBS 113 preserved). The build must stay stopped; the only ways forward are an official academic license on the laptop, imfd024, or HPC. Master goal stays OPEN.",
+  "evidence": [
+    {
+      "claim": "Commit c4d9cd1d exists on the claimed branch and descends from the R1 implementation commit",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "git cat-file confirms c4d9cd1db74e3de3eb9378da86fd88b6b9369cb1 is a commit, parent 682231c7775c60eb8329bb9c26c8af92c23aef98, timestamp 2026-12-08 15:05:58 +0100, message 'Case 3 P311 local-PC variant: stop build fail-closed on SolidSQUAD 29100@localhost 9999 probe (0 built, 0 Abaqus/HPC)'. git ls-remote confirms it is the tip of refs/heads/agy/gap-f1640-10-r1-implementation, and git merge-base confirms a19ea463 is an ancestor. Diff (parent..c4d9cd1d): 8 files, 269 insertions, 10 deletions — only the two license-block artifacts plus coordination files (ACTIVE_SESSION, ACTIVE_TASK, ARTIFACT_REGISTRY, CURRENT_STATE, TASK_LEDGER, session file). No variant package, no controller change, no solver or HPC artifact."
+    },
+    {
+      "claim": "Both committed artifacts hash-match the handoff exactly",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "Verified by git show + sha256sum at commit c4d9cd1d: results/validation/case3_p311_localpc_license_probe_block.json 3B96B403... (MATCH) and docs/validation/METHOD_C_CASE3_P311_LOCALPC_LICENSE_BLOCK_REPORT.md 2BCA51FC... (MATCH)."
+    },
+    {
+      "claim": "Source archive and protected artifacts are verified untouched",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "The block JSON records the source archive C:\\Users\\pruth\\Downloads\\Method_C_Case3_Stage_N1_University_PC_P311_R1.zip, 788,633 bytes, 48 files, SHA-256 017F1FCB97520F0BDAB9705F60DA0B2A2E473770C510241FE640C66B6CC112CC, sha256_match true — the same hash Muse independently verified 8 Dec 2026 from the uploaded ZIP. Protected hashes in the block JSON match Muse's own extraction of the P311 R1 ZIP: UEL f42_mixed_uel_v3_r2.for DF936C9F..., N1 deck PK_C3_STAGE_N1_C0_CONSTR.inp 359A5082..., manifest PACKAGE_MANIFEST.json 5D35FD30... (all three re-hashed by Muse from /home/hatch/p311-work and identical). Capacity UEL D9C47D11 and shared GP engine 6B421EB1 are as recorded."
+    },
+    {
+      "claim": "Local Abaqus 2024 discovery is as reported (Abaqus 2024 RELr426, C:\\SIMULIA)",
+      "status": "REPORTED_ONLY",
+      "detail": "Workstation-side discovery recorded in the committed block JSON and report: host PRUTHVI, user pruth, where.exe abaqus -> C:\\SIMULIA\\Commands\\abaqus.bat -> abq2024.bat -> SMALauncher.exe; registry InstallDir C:\\SIMULIA\\EstProducts\\2024\\win_b64; abaqus information=release rc=0, Abaqus 2024, Sequence 2023_09_21-14.55.25 RELr426 190762, Site ID blank; license env vars LM_LICENSE_FILE, ABAQUSLM_LICENSE_FILE, DSLS_CONFIG, SIMULIA_LICENSING, ABAQUS_BAT_PATH all unset. Cannot be re-run from Muse's VM; the values are internally consistent with the probe outputs below."
+    },
+    {
+      "claim": "The license probe proves an unauthorized SolidSQUAD license on five independent signals",
+      "status": "REPORTED_ONLY",
+      "detail": "Workstation-side probe outputs recorded verbatim in the committed block JSON (and summarized in the committed report MD), mutually corroborating: (1) 'abaqus.bat licensing -r' rc=0, 184 lines, every Abaqus feature (standard, cae, cpus, explicit, foundation, parallel, etc.) Version 70.0, 9999 licenses, Vendor ABAQUSLM, Expires 31-dec-2055; fe-safe/TOSCA 99990, 31-dec-2055. (2) EstablishedProductsConfig.ini: LICENSE_SERVER_TYPE=flex, FLEX_LICENSE_CONFIG=29100@localhost. (3) lmutil lmstat -a -c 29100@localhost rc=0: 'License server status: 29100@localhost', license file C:\\SIMULIA\\License\\2024\\win_b64\\code\\bin\\simulialm.lic, 'localhost: license server UP v11.16.5', 'ABAQUSLM: UP v11.16.5', 'Total of 9999 licenses issued'. (4) simulialm.lic header lines: '# TEAM SOLIDSQUAD-SSQ', '2020/11/25', 'SERVER this_host ID=20170101 29100', 'NOTICE=\"Supplied by Team-SolidSQUAD\"'. (5) Preserved Stage M1 .msg: 'For use by Supplied by Team-SolidSQUAD under license from Dassault Systemes or its subsidiary.' The block JSON fail_closed_gate_evaluation records solidsquad_marker_detected true, localhost_9999_flexnet_detected true, affirmative_tubaf_academic_attribution_present false, both gates FAIL_CLOSED. These are workstation-side outputs and cannot be re-executed from Muse's VM, but five independent sources agree exactly, and the committed JSON contains the full 184-line licensing output and the full config ini text."
+    },
+    {
+      "claim": "The stop satisfies the dispatch instruction and the accounting is clean",
+      "status": "DIRECTLY_VERIFIED",
+      "detail": "HND-METHODC-P311-LOCALPC-20261208-001 Instruction (1) required: probe the local license first, and if it shows SolidSQUAD / localhost:9999 / no affirmative attribution, STOP the build, do not work around it, and report the exact probe output. The block JSON records decision STOP_BUILD_FAIL_CLOSED_ON_N0_LICENSE_01, build_executed false, local_pc_variant_zip_created false, and execution accounting 0 datachecks, 0 solves, 0 HPC PBS submissions, 0 HPC SSH connections, 2 read-only license probes. The commit diff contains no variant ZIP or runnable package. This is exactly the instructed outcome."
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-P311-LOCALPC-01",
+      "severity": "NOTE",
+      "description": "CLOSED as confirmed-unauthorized: the local license question is answered — the laptop Abaqus 2024 is a Team-SolidSQUAD crack (29100@localhost, 9999 tokens, no TU Freiberg attribution). No local-PC variant may be built or run under this license. Reopens only if an official TU Bergakademie Freiberg / Dassault Systemes Academic FlexNet or DSLS license is configured and re-probed with affirmative attribution."
+    },
+    {
+      "gap_id": "GAP-P311-LOCALPC-03",
+      "severity": "NOTE",
+      "description": "The preserved Stage M1 .msg attribution ('For use by Supplied by Team-SolidSQUAD') shows that earlier local runs (Package 306 Stage M1) were also produced under this same unauthorized license. Those Stage M1 results must not be cited as produced under a licensed Abaqus without disclosure; whether they remain usable as internal diagnostics is a supervisor matter, not decided by this review."
+    },
+    {
+      "gap_id": "GAP-P311-LOCALPC-02",
+      "severity": "NOTE",
+      "description": "Carried as moot for the local path: the Windows execution differences (paths, locks, scratch, sync) were never established because the build stopped at the license gate, correctly. They become relevant again only if an official license is configured and the variant build is re-authorized."
+    },
+    {
+      "gap_id": "GAP-F1640-10",
+      "severity": "GOVERNANCE",
+      "description": "Carried OPEN: the R1 implementation is approved, but the deadlock is not repaired until the user confirms Tampermonkey v1.6.0 browser installation AND one fresh attested F1642 review passes end-to-end through the repaired bridge and is itself reviewed and approved. This license-block outcome does not change that; no F1642 datacheck or PBS submission until then."
+    },
+    {
+      "gap_id": "GAP-F1640-EXEC-03",
+      "severity": "SCIENCE",
+      "description": "Carried OPEN: no stationary unpropagated equilibrium on C6 at CP02 held load has been demonstrated (F1640 1426465 NONCONVERGED @ Outer 140). F1642 is the discriminating test; its outcome is PLANNED/UNRESOLVED until an authorized run executes."
+    },
+    {
+      "gap_id": "GAP-C5C6-06",
+      "severity": "NOTE",
+      "description": "Carried: task-305 clean-checkout worktree agy_clean_chk_c5c6 remains INCOMPLETE; mitigated by independent re-runs from commit-pinned downloads in a fresh layout."
+    },
+    {
+      "gap_id": "GAP-TRI-04",
+      "severity": "NOTE",
+      "description": "Carried: Stage C gates on C48->C49, milder than worst-case C49->C50. A null result at C48->C49 does not bound the worst case; the Stage C report must state whether a C49->C50 check is warranted; do not run it without a further review."
+    },
+    {
+      "gap_id": "GAP-TRI-05",
+      "severity": "NOTE",
+      "description": "Carried: Stage C conflates three candidate changes (tri H1/3 fix, quad-to-tri bilinear interpolation, unbounded fallback) in a single unpatched-vs-patched comparison. The Stage C report must attribute any Step-1-Hold change to the dominant family using the Stage B per-family breakdown."
+    },
+    {
+      "gap_id": "GAP-TRI-08",
+      "severity": "NOTE",
+      "description": "Carried: scripts/state_transfer/c4_to_c5_spatial_mapping.py is imported by build_package171_r12.py and verify_method_c_triangle_gp_stage_ab.py but does NOT exist in the committed tree."
+    },
+    {
+      "gap_id": "GAP-TRI-09",
+      "severity": "NOTE",
+      "description": "Carried: the frozen_uel_290 path models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for does not exist in the committed tree; hash CE8D5EDC is verified from committed copies only."
+    },
+    {
+      "gap_id": "GAP-TRI-10",
+      "severity": "NOTE",
+      "description": "Carried: the 155 C5 candidate deck models/pandey_kumar_mode1/155_c5_candidate_mesh/M1_C5_CANDIDATE_MESH.inp is absent from the committed tree, so 6 isoparametric qualification tests are not reproducible from the commit alone."
+    }
+  ],
+  "master_goal_status": "OPEN",
+  "next_instruction_to_antigravity": "WAIT — do not build any local-PC variant, do not run any local datacheck or solve, and do not submit any HPC job. The local Abaqus 2024 is confirmed unauthorized (Team-SolidSQUAD / 29100@localhost / 9999 tokens) and the fail-closed stop is approved. The resume condition is the user's decision among three paths: (a) configure an official TU Bergakademie Freiberg / Dassault Systemes Academic FlexNet or DSLS license on the local PC — then re-run ONLY the read-only license probe (abaqus licensing -r, lmstat, and the .msg attribution check) and submit the probe output to Muse for review before any build is re-attempted; (b) wait for university workstation imfd024 to become available and run the verified P311 R1 one-command there (ZIP SHA-256 017F1FCB97520F0BDAB9705F60DA0B2A2E473770C510241FE640C66B6CC112CC), submitting the preflight result to Muse for authorization review; or (c) wait for TU Freiberg HPC to reopen. Do not attempt any workaround of the license gate, do not edit or delete the SolidSQUAD license files to hide the markers, and do not cite the preserved Stage M1 results as licensed-Abaqus output. Report back only when one of the three resume conditions is met, with the evidence for that condition. The master goal remains OPEN."
+}
