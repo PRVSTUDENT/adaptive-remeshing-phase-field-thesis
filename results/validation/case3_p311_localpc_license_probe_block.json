@@ -1,0 +1,156 @@
+{
+  "schema": "case3_p311_localpc_license_probe_block_v1",
+  "recorded_at_utc": "2026-12-08T14:04:35Z",
+  "task_id": "METHOD-C-P311-LOCALPC-VARIANT-20261208",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "incoming_handoff_id": "HND-METHODC-P311-LOCALPC-20261208-001",
+  "decision": "STOP_BUILD_FAIL_CLOSED_ON_N0_LICENSE_01",
+  "build_executed": false,
+  "local_pc_variant_zip_created": false,
+  "execution_accounting": {
+    "abaqus_datachecks_executed": 0,
+    "abaqus_solves_executed": 0,
+    "hpc_pbs_submissions": 0,
+    "hpc_ssh_connections": 0,
+    "readonly_license_probes_executed": 2
+  },
+  "source_archive_verification": {
+    "path": "C:\\Users\\pruth\\Downloads\\Method_C_Case3_Stage_N1_University_PC_P311_R1.zip",
+    "size_bytes": 788633,
+    "file_count": 48,
+    "sha256": "017F1FCB97520F0BDAB9705F60DA0B2A2E473770C510241FE640C66B6CC112CC",
+    "expected_sha256": "017F1FCB97520F0BDAB9705F60DA0B2A2E473770C510241FE640C66B6CC112CC",
+    "sha256_match": true,
+    "unmodified": true
+  },
+  "protected_artifacts_unchanged": {
+    "package_304_uel_v3_r2_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "package_311_r1_uel_v3_r2_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "package_311_r1_n1_deck_sha256": "359A50827C72BCB852CE682737BD61084560F800B5745C00D6C77C13126F673B",
+    "package_311_r1_manifest_sha256": "5D35FD30EBC30808619BE06B4B816244E8F184F709E4DC8BF7224B5E3D5A86B6",
+    "capacity_uel_f42_mixed_uel_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+    "shared_gp_engine_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1"
+  },
+  "local_machine_discovery": {
+    "hostname": "PRUTHVI",
+    "username": "pruth",
+    "where_abaqus": "C:\\SIMULIA\\Commands\\abaqus.BAT",
+    "abaqus_bat_path": "C:\\SIMULIA\\Commands\\abaqus.bat",
+    "abaqus_bat_content": "@echo off\n\"C:\\SIMULIA\\Commands\\abq2024.bat\" %*",
+    "abq2024_bat_path": "C:\\SIMULIA\\Commands\\abq2024.bat",
+    "abq2024_bat_content": "@echo off\nsetlocal\nset ABA_DRIVERNAME=%~nx0\n\"C:\\SIMULIA\\EstProducts\\2024\\win_b64\\code\\bin\\SMALauncher.exe\" %*\nendlocal",
+    "registry_abaqus_2024_install_dir": "C:\\SIMULIA\\EstProducts\\2024\\win_b64",
+    "registry_flexlm_service": "SIMULIA FLEXnet License Manager",
+    "abaqus_information_release_rc": 0,
+    "abaqus_information_release_stdout": "Abaqus JOB abaqus\nAbaqus 2024\nAbaqus Site ID: \nAbaqus is located in the directory C:\\SIMULIA\\EstProducts\\2024 C:\\SIMULIA\\EstProducts\\2024\\win_b64 C:\\SIMULIA\\EstProducts\\2024\\win_b64\\code C:\\SIMULIA\\EstProducts\\2024\\win_b64\\code\\bin C:\\SIMULIA\\EstProducts\\2024\\win_b64\\code\\bin\\SMAExternal C:\\SIMULIA\\EstProducts\\2024\\win_b64\\CAEresources C:\\SIMULIA\\EstProducts\\2024\\win_b64\\SMA\nSequence Information:\n    C:\\SIMULIA\\EstProducts\\2024\\win_b64: 2023_09_21-14.55.25 RELr426 190762\nThe Abaqus information files are located in the directory C:\\SIMULIA\\EstProducts\\2024\\win_b64\\SMA\\info\n\n        Release Notes and Installation & Licensing User Assistance\n \n   The Release Notes and the installation user assistance are accessible\n   from the SIMULIA Established Products documentation.\n   They are also accessible at http://help.3ds.com.\n   Select the SIMULIA Version for this release, then select\n   the SIMULIA Established Products link and click on the section\n   on the left. The Release Notes can be found under Abaqus > Release Notes.\n   Abaqus installation and licensing information is available\n   under Installation, Licensing & Configuration.\n \n   The list of supported platforms and other system requirements is given\n   in the Dassault Systemes Program Directory. The Program Directory is\n   additional documentation, similar to release notes, available at\n   http://media.3ds.com/support/progdir. Choose SIMULIA as the\n   product line and the appropriate level, then choose\n   Prerequisites in the left-hand pane. A support contract and private\n   login account are required for access.\n \n   \n Abaqus JOB abaqus COMPLETED\n",
+    "license_env_vars_process": {
+      "LM_LICENSE_FILE": null,
+      "ABAQUSLM_LICENSE_FILE": null,
+      "DSLS_CONFIG": null,
+      "SIMULIA_LICENSING": null,
+      "ABAQUS_BAT_PATH": null
+    },
+    "established_products_config_ini": "###########################################\n# Established Products Configuration\n#   generic section, applies to all products:\n#      [EstablishedProducts]\n#   specific product sections, override values in generic section:\n#      [Abaqus]\n#      [Tosca]\n#      [fe-safe]\n#   example key/value pairs:\n#      LICENSE_SERVER_TYPE=dsls (or flex)\n#      DSLS_LICENSE_CONFIG=C:\\ProgramData\\DassaultSystemes\\Licenses\\DSLicSrv.txt\n#      FLEX_LICENSE_CONFIG=@myFlexnetServer\n#      ACADEMIC_TYPE=teaching (or research)\n###########################################\n[EstablishedProducts]\nLICENSE_SERVER_TYPE=flex\nFLEX_LICENSE_CONFIG=29100@localhost\n[Tosca]\nINS_TSO_ABAQUS_PATH=C:\\SIMULIA\\EstProducts\\2024\\win_b64\\code\\bin\\SMALauncher.exe\nINS_TSO_FESAFE_PATH=C:\\SIMULIA\\EstProducts\\2024\\win_b64\\code\\bin\\fe-safe_cl.exe\nINS_TSO_DEFAULT_SOLVER=abaqus\nINS_TFO_DEFAULT_SOLVER=starccmp\nINS_TFO_STARCCMP_PATH=\nINS_TFO_STARCCMP_POD=\nINS_TFO_FLUENT_PATH=\nINS_TFO_SCRATCH=C:\\temp\n",
+    "custom_v6_env": "# Installation of Established Products 2024\n# Tue Feb 24 19:15:19 2026\nplugin_central_dir=\"C:\\\\SIMULIA\\\\CAE\\\\plugins\\\\2024\"\n# retrieve licensing configuration from EstablishedProductsConfig.ini\nimportEnv('licensing.env')\n\n# Local compatibility override for Intel oneAPI 2026, which provides ifx.exe\n# instead of the legacy ifort.exe expected by the Abaqus 2024 defaults.\ncompile_fortran[0] = 'ifx'\ncompile_fortran = [arg for arg in compile_fortran\n                   if arg not in ('/Qprec-sqrt', '/Qfp-stack-check')]\n"
+  },
+  "readonly_license_probe": {
+    "abaqus_licensing_r_cmd": [
+      "C:\\SIMULIA\\Commands\\abaqus.bat",
+      "licensing",
+      "-r"
+    ],
+    "abaqus_licensing_r_returncode": 0,
+    "abaqus_licensing_r_line_count": 184,
+    "abaqus_licensing_r_key_features": [
+      "Feature                         Version     #licenses    Vendor        Expires",
+      "_______                         _________   _________    ______        ________",
+      "cae                             70.0         9999        ABAQUSLM      31-dec-2055",
+      "cae_nogui                       70.0         9999        ABAQUSLM      31-dec-2055",
+      "cpus                            70.0         9999        ABAQUSLM      31-dec-2055",
+      "explicit                        70.0         9999        ABAQUSLM      31-dec-2055",
+      "foundation                      70.0         9999        ABAQUSLM      31-dec-2055",
+      "parallel                        70.0         9999        ABAQUSLM      31-dec-2055",
+      "standard                        70.0         9999        ABAQUSLM      31-dec-2055"
+    ],
+    "abaqus_licensing_r_stdout_full": "Feature                         Version     #licenses    Vendor        Expires\n _______                         _________   _________    ______        ________\n acp                             70.0         9999        ABAQUSLM      31-dec-2055\n adams                           70.0         9999        ABAQUSLM      31-dec-2055\n afcv5_structural                70.0         9999        ABAQUSLM      31-dec-2055\n afcv5_thermal                   70.0         9999        ABAQUSLM      31-dec-2055\n ams                             70.0         9999        ABAQUSLM      31-dec-2055\n aqua                            70.0         9999        ABAQUSLM      31-dec-2055\n atom                            70.0         9999        ABAQUSLM      31-dec-2055\n atom_smooth                     70.0         9999        ABAQUSLM      31-dec-2055\n available                       70.0         9999        ABAQUSLM      31-dec-2055\n barrier_adv2k                   70.0         9999        ABAQUSLM      31-dec-2055\n barrier_aemdb_side              70.0         9999        ABAQUSLM      31-dec-2055\n barrier_eevc                    70.0         9999        ABAQUSLM      31-dec-2055\n barrier_iihs                    70.0         9999        ABAQUSLM      31-dec-2055\n barrier_nhtsa                   70.0         9999        ABAQUSLM      31-dec-2055\n barrier_trl_fwdb_front          70.0         9999        ABAQUSLM      31-dec-2055\n beamSectGen                     70.0         9999        ABAQUSLM      31-dec-2055\n biorid                          70.0         9999        ABAQUSLM      31-dec-2055\n cadporter_catia                 70.0         9999        ABAQUSLM      31-dec-2055\n cadporter_catiav5               70.0         9999        ABAQUSLM      31-dec-2055\n cadporter_catiav6               70.0         9999        ABAQUSLM      31-dec-2055\n cadporter_flow                  70.0         9999        ABAQUSLM      31-dec-2055\n cadporter_ideas                 70.0         9999        ABAQUSLM      31-dec-2055\n cadporter_parasolid             70.0         9999        ABAQUSLM      31-dec-2055\n cadporter_proe                  70.0         9999        ABAQUSLM      31-dec-2055\n cae                             70.0         9999        ABAQUSLM      31-dec-2055\n cae_nogui                       70.0         9999        ABAQUSLM      31-dec-2055\n catiav5_assoc_import            70.0         9999        ABAQUSLM      31-dec-2055\n catia_v6_assoc_import           70.0         9999        ABAQUSLM      31-dec-2055\n catiav5_import                  70.0         9999        ABAQUSLM      31-dec-2055\n cel                             70.0         9999        ABAQUSLM      31-dec-2055\n cfd                             70.0         9999        ABAQUSLM      31-dec-2055\n cmold                           70.0         9999        ABAQUSLM      31-dec-2055\n cosim_abaqus                    70.0         9999        ABAQUSLM      31-dec-2055\n cosim_acusolve                  70.0         9999        ABAQUSLM      31-dec-2055\n cosim_direct                    70.0         9999        ABAQUSLM      31-dec-2055\n cosim_madymo                    70.0         9999        ABAQUSLM      31-dec-2055\n cosim_mpcci                     70.0         9999        ABAQUSLM      31-dec-2055\n cosim_user                      70.0         9999        ABAQUSLM      31-dec-2055\n cosimulation                    70.0         9999        ABAQUSLM      31-dec-2055\n cpus                            70.0         9999        ABAQUSLM      31-dec-2055\n cse                             70.0         9999        ABAQUSLM      31-dec-2055\n cse_token                       70.0         9999        ABAQUSLM      31-dec-2055\n debug                           70.0         9999        ABAQUSLM      31-dec-2055\n design                          70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_emhf               70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_es2                70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_es2re              70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_flexpli            70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_h305               70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_h305_blst          70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_h350               70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_h350_blst          70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_h395               70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_h395_blst          70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_q10                70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_q6                 70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_sid2s_sblc         70.0         9999        ABAQUSLM      31-dec-2055\n dummy_hmntcs_sid2s_sbld         70.0         9999        ABAQUSLM      31-dec-2055\n euler_lagrange                  70.0         9999        ABAQUSLM      31-dec-2055\n explicit                        70.0         9999        ABAQUSLM      31-dec-2055\n foundation                      70.0         9999        ABAQUSLM      31-dec-2055\n geotech                         70.0         9999        ABAQUSLM      31-dec-2055\n gpgpu                           70.0         9999        ABAQUSLM      31-dec-2055\n gpus                            70.0         9999        ABAQUSLM      31-dec-2055\n heart_model                     70.0         9999        ABAQUSLM      31-dec-2055\n headform_peevc                  70.0         9999        ABAQUSLM      31-dec-2055\n iads                            70.0         9999        ABAQUSLM      31-dec-2055\n kwlic                           70.0         9999        ABAQUSLM      31-dec-2055\n location                        70.0         9999        ABAQUSLM      31-dec-2055\n madymo                          70.0         9999        ABAQUSLM      31-dec-2055\n moldflow                        70.0         9999        ABAQUSLM      31-dec-2055\n multiphysics                    70.0         9999        ABAQUSLM      31-dec-2055\n nx_assoc_import                 70.0         9999        ABAQUSLM      31-dec-2055\n noGUI                           70.0         9999        ABAQUSLM      31-dec-2055\n parallel                        70.0         9999        ABAQUSLM      31-dec-2055\n proe_assoc_import               70.0         9999        ABAQUSLM      31-dec-2055\n safe                            70.0         9999        ABAQUSLM      31-dec-2055\n soliter                         70.0         9999        ABAQUSLM      31-dec-2055\n sph                             70.0         9999        ABAQUSLM      31-dec-2055\n standard                        70.0         9999        ABAQUSLM      31-dec-2055\n sw_assoc_import                 70.0         9999        ABAQUSLM      31-dec-2055\n sw_import                       70.0         9999        ABAQUSLM      31-dec-2055\n viewer                          70.0         9999        ABAQUSLM      31-dec-2055\n world_sid                       70.0         9999        ABAQUSLM      31-dec-2055\n edb                             70.0         9999        ABAQUSLM      31-dec-2055\n gateway                         70.0         9999        ABAQUSLM      31-dec-2055\n isight                          70.0         9999        ABAQUSLM      31-dec-2055\n products                        70.0         9999        ABAQUSLM      31-dec-2055\n rtgateway                       70.0         9999        ABAQUSLM      31-dec-2055\n see                             70.0         9999        ABAQUSLM      31-dec-2055\n simflow                         70.0         9999        ABAQUSLM      31-dec-2055\n simflowparallel                 70.0         9999        ABAQUSLM      31-dec-2055\n tomee                           70.0         9999        ABAQUSLM      31-dec-2055\n webuser                         70.0         9999        ABAQUSLM      31-dec-2055\n compst_m_cae                    70.0         9999        ABAQUSLM      31-dec-2055\n czone                           70.0         9999        ABAQUSLM      31-dec-2055\n FED_LIC_PICKPOINTS              80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_CONVERT_ONF               80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_CONVERT_STL               80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_CONVERT_LSDYNA            80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_CONVERT_ABQ               80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_CONVERT_PAM               80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_CONVERT_CORE              80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_SMOOTH              80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_POST                80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_PARALLEL            80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_CORE                80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_INT_OPEN            80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_INT_CCMP            80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_INT_FLUENT          80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_SHAPE_SENS          80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_TOPO_SENS           80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_TOPO_BASIC          80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_ONF2VTF                   80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_SMOOTH                    80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_CORE                      80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_ONF                   80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_PERMAS                80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_MARC                  80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_NXNASTRAN_DESKTOP     80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_NXNASTRAN             80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_MDDESKTOP             80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_NASTRAN               80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_ANSYS                 80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_INT_ABAQUS                80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_SIZING                    80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_BEAD                      80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_SHAPE                     80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_TOPO                      80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_ADV_MORPH                 80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_ADV_TEMPERATURE           80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_ADV_NVH                   80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_ADV_DURABILITY            80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_ADV_NONLINEAR             80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_PRERELEASE          80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_PRERELEASE                80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_FLUID_DEV_PARTNER         80.0         9999        ABAQUSLM      31-dec-2055\n FED_PRODUCT_NX                  80.0         9999        ABAQUSLM      31-dec-2055\n FED_PRODUCT_FEMAP               80.0         9999        ABAQUSLM      31-dec-2055\n FED_PRODUCT_ATOM                80.0         9999        ABAQUSLM      31-dec-2055\n FED_PRODUCT_TFLUID              80.0         9999        ABAQUSLM      31-dec-2055\n FED_PRODUCT_TSTRUCT             80.0         9999        ABAQUSLM      31-dec-2055\n TOSCA_REPORT                    80.0         9999        ABAQUSLM      31-dec-2055\n tfluid_topo                     80.0         9999        ABAQUSLM      31-dec-2055\n tfluid_int_ccmp                 80.0         9999        ABAQUSLM      31-dec-2055\n tfluid_int_fluent               80.0         9999        ABAQUSLM      31-dec-2055\n tfluid_parallel                 80.0         9999        ABAQUSLM      31-dec-2055\n tfluid_smooth                   80.0         9999        ABAQUSLM      31-dec-2055\n safe_cmf                        2014.0       99990       ABAQUSLM      31-dec-2055\n safe_comp                       2014.0       99990       ABAQUSLM      31-dec-2055\n safe_fatigue                    2014.0       99990       ABAQUSLM      31-dec-2055\n safe_rotate                     2014.0       99990       ABAQUSLM      31-dec-2055\n safe_rubber                     2014.0       99990       ABAQUSLM      31-dec-2055\n safe_tmf                        2014.0       99990       ABAQUSLM      31-dec-2055\n safe_true                       2014.0       99990       ABAQUSLM      31-dec-2055\n safe_turbo                      2014.0       99990       ABAQUSLM      31-dec-2055\n safe_verity                     2014.0       99990       ABAQUSLM      31-dec-2055\n analysis_engine                 2014.0       99990       ABAQUSLM      31-dec-2055\n developer                       2014.0       99990       ABAQUSLM      31-dec-2055\n DMP                             2014.0       99990       ABAQUSLM      31-dec-2055\n Endurica_rubber                 2014.0       99990       ABAQUSLM      31-dec-2055\n Extended                        2014.0       99990       ABAQUSLM      31-dec-2055\n firehole_composites             2014.0       99990       ABAQUSLM      31-dec-2055\n gauge_fatigue                   2014.0       99990       ABAQUSLM      31-dec-2055\n generic                         2014.0       99990       ABAQUSLM      31-dec-2055\n licence_creator                 2014.0       99990       ABAQUSLM      31-dec-2055\n material_manipula               2014.0       99990       ABAQUSLM      31-dec-2055\n plugins                         2014.0       99990       ABAQUSLM      31-dec-2055\n PRODUCT_EXCITE_Fatigue          2014.0       99990       ABAQUSLM      31-dec-2055\n PRODUCT_fesafe                  2014.0       99990       ABAQUSLM      31-dec-2055\n PRODUCT_safe4fatigue            2014.0       99990       ABAQUSLM      31-dec-2055\n Rotate                          2014.0       99990       ABAQUSLM      31-dec-2055\n safe4fatigue                    2014.0       99990       ABAQUSLM      31-dec-2055\n safe4mat                        2014.0       99990       ABAQUSLM      31-dec-2055\n safe4materials                  2014.0       99990       ABAQUSLM      31-dec-2055\n signal_manipulation             2014.0       99990       ABAQUSLM      31-dec-2055\n TMF                             2014.0       99990       ABAQUSLM      31-dec-2055\n Token                           2014.0       99990       ABAQUSLM      31-dec-2055\n TrueLoad                        2014.0       99990       ABAQUSLM      31-dec-2055\n TURBOlife                       2014.0       99990       ABAQUSLM      31-dec-2055\n uniaxial_fatigue                2014.0       99990       ABAQUSLM      31-dec-2055\n ",
+    "lmstat_cmd": [
+      "C:\\SIMULIA\\License\\2024\\win_b64\\code\\bin\\lmutil.exe",
+      "lmstat",
+      "-a",
+      "-c",
+      "29100@localhost"
+    ],
+    "lmstat_returncode": 0,
+    "lmstat_head_lines": [
+      "lmutil - Copyright (c) 1989-2019 Flexera. All Rights Reserved.",
+      "Flexible License Manager status on Tue 12/8/2026 15:04",
+      "",
+      "[Detecting lmgrd processes...]",
+      "License server status: 29100@localhost",
+      "    License file(s) on localhost: C:\\SIMULIA\\License\\2024\\win_b64\\code\\bin\\simulialm.lic:",
+      "",
+      " localhost: license server UP v11.16.5",
+      "",
+      "Vendor daemon status (on PRUTHVI):",
+      "",
+      "  ABAQUSLM: UP v11.16.5",
+      "Feature usage info:",
+      "",
+      "Users of acp:  (Total of 9999 licenses issued;  Total of 0 licenses in use)",
+      "",
+      "Users of adams:  (Total of 9999 licenses issued;  Total of 0 licenses in use)",
+      "",
+      "Users of afcv5_structural:  (Total of 9999 licenses issued;  Total of 0 licenses in use)",
+      "",
+      "Users of afcv5_thermal:  (Total of 9999 licenses issued;  Total of 0 licenses in use)",
+      "",
+      "Users of ams:  (Total of 9999 licenses issued;  Total of 0 licenses in use)",
+      "",
+      "Users of aqua:  (Total of 9999 licenses issued;  Total of 0 licenses in use)"
+    ],
+    "simulialm_lic_path": "C:\\SIMULIA\\License\\2024\\win_b64\\code\\bin\\simulialm.lic",
+    "simulialm_lic_header_lines": [
+      "#",
+      "#     DASSAULT SYSTEMES SIMULIA",
+      "# ABAQUS / TOSCA / FE-SAFE / ISIGHT",
+      "#             LICENSE FILE",
+      "#",
+      "#         TEAM SOLIDSQUAD-SSQ",
+      "#              2020/11/25",
+      "#",
+      "SERVER this_host ID=20170101 29100",
+      "VENDOR ABAQUSLM",
+      "USE_SERVER",
+      "#",
+      "FEATURE acp ABAQUSLM 70.0 31-dec-2055 9999 VENDOR_STRING=commercial \\",
+      "\tHOSTID=ANY ISSUED=31-dec-2011 NOTICE=\"Supplied by \\",
+      "\tTeam-SolidSQUAD\" ck=8 START=31-dec-2010 SIGN=AEBE041E43F4",
+      "FEATURE adams ABAQUSLM 70.0 31-dec-2055 9999 VENDOR_STRING=commercial \\"
+    ],
+    "preserved_stage_m1_msg_path": "results/validation/evidence_stage_m_package306/m1_dc_coord_precision_fail_no_retry/PK_C3_STAGE_M1_C0_CONSTR_DC_msg.txt",
+    "preserved_stage_m1_msg_head": [
+      "1",
+      "",
+      "   Abaqus 2024                                  Date 08-Dec-2026   Time 09:06:33",
+      "   For use by Supplied by Team-SolidSQUAD under license from Dassault Systemes or its subsidiary.",
+      "",
+      " PK_C3_STAGE_M1_C0_CONSTR: FULL-GEOMETRY CONSTRAINED C0 DONOR (PKG304 UEL-V3-R2) ",
+      "                                                                                 ",
+      " STEP    1     INCREMENT     1     STEP TIME    0.00    "
+    ],
+    "preserved_stage_m1_for_use_by_line": "For use by Supplied by Team-SolidSQUAD under license from Dassault Systemes or its subsidiary."
+  },
+  "fail_closed_gate_evaluation": {
+    "p311_license_01_02_status": "FAIL_CLOSED",
+    "n0_license_01_status": "FAIL_CLOSED_BLOCKED_BEFORE_BUILD",
+    "solidsquad_marker_detected": true,
+    "localhost_9999_flexnet_detected": true,
+    "affirmative_tubaf_academic_attribution_present": false,
+    "triggers_matched": [
+      "TEAM SOLIDSQUAD-SSQ and NOTICE=\"Supplied by Team-SolidSQUAD\" in C:\\SIMULIA\\License\\2024\\win_b64\\code\\bin\\simulialm.lic",
+      "FLEX_LICENSE_CONFIG=29100@localhost in C:\\SIMULIA\\EstProducts\\2024\\win_b64\\SMA\\site\\EstablishedProductsConfig.ini and lmstat server 29100@localhost",
+      "9999 licenses across Abaqus features (standard, cae, cpus, etc.) with Vendor ABAQUSLM expires 31-dec-2055 in abaqus licensing -r",
+      "Preserved Stage M1 .msg For use by line: Supplied by Team-SolidSQUAD (no TU Bergakademie Freiberg / Dassault Systemes Academic attribution)"
+    ]
+  }
+}
