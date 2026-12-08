@@ -1,0 +1,472 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG309-OFFLINE-20261208-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG309-OFFLINE-20261208-001",
+  "task_id": "METHOD-C-CASE3-OFFLINE-HPC-PREP-AND-SCIENCE-AUDITS-20261208",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "51f8e5e705056df754bd21061bc666447e947457",
+  "decision": "APPROVE",
+  "approval_scope": "OFFLINE_SCIENTIFIC_PROGRESS_AND_CONDITIONAL_EXECUTION_PREPARATION",
+  "master_goal_status": "OPEN",
+  "execution_status": "WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS",
+  "offline_research_status": "CONTINUE",
+  "action": "CONTINUE",
+  "review_summary": "Package 309 substantially improves Package 308 in both scientific interpretation and execution governance. I directly inspected the commit-pinned HPC pipeline, N1 datacheck and PBS scripts, regression fixtures, package manifest, scientific audit implementation, numerical summaries, revised LaTeX section and all three revised PNG figures. Investigation A now provides a meaningful field-level explanation of the energy residual on the verification patch. Investigation B correctly preserves Cycle 22 as a failed continuity transition with apparent severance. Investigation C correctly distinguishes exact constitutive-tensor scaling from approximate structural-stiffness scaling. Nevertheless, several execution-gate closure claims remain stronger than the implementation supports. Most importantly, the HPC integration function validates pre-existing artifacts but does not generate them, the datacheck receipt is not fully authenticated against its original execution, and the N2 donor and transfer gates still accept incomplete scientific provenance. These remaining issues should be addressed narrowly without initiating another broad research or UEL redesign campaign. The immediate priority remains obtaining the first full-specimen constrained N1 solution as soon as authorized execution access becomes available.",
+  "review_question_answers": {
+    "Q1": {
+      "decision": "APPROVE",
+      "classification": "SUBSTANTIAL_OFFLINE_HARDENING_ACCEPTED_COMPLETE_CLOSURE_NOT_ESTABLISHED",
+      "answer": "Package 309 genuinely improves immutable attempt-directory handling, watchdog implementation, hash validation, datacheck parsing and donor-array inspection. However, direct source inspection identifies remaining fail-closed and integration gaps. The assertion that every Package 308 HPC finding is completely closed is not yet accepted. Separate N1 execution readiness from conditional N2 readiness so that unresolved receiver integration does not unnecessarily delay a qualified N1 donor simulation."
+    },
+    "Q2": {
+      "decision": "APPROVE",
+      "classification": "SCIENTIFIC_AUDITS_ACCEPTED_WITH_LIMITED_REMAINING_QUALIFICATIONS",
+      "answer": "The revised scientific investigations and figures are substantially more defensible than Package 308. Investigation A provides useful quantitative midpoint-based residual attribution rather than merely comparing different simulations. Investigation B now correctly respects historical evidence limitations. Investigation C provides strong leading-order evidence for the stiffness explanation, but the newly documented discrepancy between Pandey and Kumar's stated elastic constants and plotted response remains an unresolved literature reproducibility question. A few mathematical labels and normalization qualifications require correction before final thesis integration."
+    },
+    "Q3": {
+      "decision": "APPROVE",
+      "classification": "N1_FIRST_CONDITIONAL_N2_LATER",
+      "answer": "Once legitimate execution access is restored, prioritize one bounded N1 constrained full-specimen donor simulation. Do not make complete N2 orchestration, historical Cycle 22 retrieval or final thesis figure polishing prerequisites for N1. N2 should remain separately gated by the authentic N1 results and validated causal receiver preparation. No live execution authorization is granted by this offline review."
+    }
+  },
+  "evidence": [
+    {
+      "id": "P309-EVIDENCE-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/309_method_c_case3_stage_n_hpc_hardened/stage_n_hpc_pipeline.py",
+      "finding": "The implementation now provides separate attempt-directory reservations, package-file hash verification, DAT/MSG datacheck parsing, accepted-increment monitoring, N1 donor-array checks and N2 transfer-manifest checks. These are substantive improvements over Package 308."
+    },
+    {
+      "id": "P309-EVIDENCE-02",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/309_method_c_case3_stage_n_hpc_hardened/run_n1_datacheck_hpc.sh",
+      "finding": "The inspected N1 datacheck script no longer deletes historical solver outputs or lock files. It prepares a fresh attempt directory, copies the input and UEL, executes datacheck and generates a receipt."
+    },
+    {
+      "id": "P309-EVIDENCE-03",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/309_method_c_case3_stage_n_hpc_hardened/submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs",
+      "finding": "The N1 PBS script includes one CPU, 16 GB scheduler memory, eight-hour walltime, notification hooks and the two-hour accepted-increment watchdog. It verifies a datacheck receipt before launching the solve."
+    },
+    {
+      "id": "P309-EVIDENCE-04",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "tests/unit/test_case3_package309_hpc_and_science_r2.py",
+      "finding": "The inspected tests use historical Abaqus DAT/MSG files and synthetic donor, transfer and execution fixtures. They provide useful offline coverage, but they do not establish authentic end-to-end N1-to-N2 scientific execution."
+    },
+    {
+      "id": "P309-EVIDENCE-05",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/case3_pkg309_corrected_science_audits.py",
+      "finding": "The energy audit reconstructs elastic and fracture energies, evaluates midpoint displacement and damage fields, calculates centroid/GP, tensile-split, history and multiplier terms, and obtains a final remainder by subtracting those terms from the measured work-energy gap."
+    },
+    {
+      "id": "P309-EVIDENCE-06",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_pkg309_corrected_science_audits.json",
+      "finding": "The committed numerical values, signed residuals, absolute residual sums, literature scaling factors and Cycle 22 classifications were inspected. Their principal arithmetic relationships are internally consistent."
+    },
+    {
+      "id": "P309-EVIDENCE-07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "All three revised R2 PNG figures were retrieved and visually inspected. They now substantially improve the distinction between patch verification, historical specimen-scale simulations, approximate scaling and counterfactual computational savings."
+    },
+    {
+      "id": "P309-EVIDENCE-08",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "docs/validation/thesis_draft_case3_method_c_section_r2.tex",
+      "finding": "The revised thesis section substantially corrects the overstatements identified in Package 308 and explicitly acknowledges the uninspected Ambati primary publication."
+    },
+    {
+      "id": "P309-EVIDENCE-09",
+      "status": "REPORTED_ONLY",
+      "finding": "The reported 99/99 combined pytest passes, zero skipped tests, six Package 309 tests, PowerShell governance checks, dry-run success and protected-artifact bitwise preservation were not independently rerun."
+    }
+  ],
+  "scientific_review": {
+    "investigation_A_energy_consistency": {
+      "decision": "APPROVE",
+      "classification": "FIELD_LEVEL_PATCH_RESIDUAL_ATTRIBUTION_SUBSTANTIALLY_ADVANCED",
+      "issue_id": "CASE3-ENERGY-01",
+      "issue_status": "OPEN",
+      "accepted_numerical_results": {
+        "verification_patch_nodes": 9,
+        "verification_patch_elements": 6,
+        "nodal_snapshots": 34,
+        "reported_elastic_energy_reconstruction_error_kNmm": 1.2259468874092905e-10,
+        "reported_fracture_energy_reconstruction_error_kNmm": 4.549617731164357e-10,
+        "first_increment_gap_mJ": 0.3994096493,
+        "dense_tail_gap_mJ": -0.5887125053,
+        "full_step_signed_gap_mJ": -0.1893028561,
+        "full_step_absolute_incremental_gap_sum_mJ": 0.9881221546,
+        "signed_gap_pct_external_work": -1.7033132087,
+        "absolute_gap_sum_pct_external_work": 8.8909462464,
+        "dense_tail_gap_pct_external_work": -33.2191798138,
+        "dense_tail_gap_pct_mechanical_release": -17.7845962466,
+        "dense_tail_components_mJ": {
+          "M1_centroid_vs_GP": -0.3859385684,
+          "M2_tensile_split": -6.46813734301766e-16,
+          "M3a_history_freeze": -0.2089249351,
+          "M3b_endpoint_vs_midpoint": -0.1978611471,
+          "M4_trapezoidal_multiplier_work": 1.8907235878304516e-7,
+          "M5_unattributed_finite_increment_remainder": 0.2040119562
+        }
+      },
+      "scientific_interpretation": "The strongest new result is the independent field-level reconstruction of the patch energy terms. The centroid-versus-Gauss-point degradation mismatch and the history contribution are now quantitatively evaluated for the selected midpoint approximation. This provides a much stronger mechanistic explanation than Package 308. The result also demonstrates why a small final signed energy residual must not be interpreted as uniformly accurate energy evolution. The accumulated absolute incremental discrepancy is approximately 8.89 percent of external work, and the dense softening tail exhibits a substantially larger relative discrepancy.",
+      "remaining_findings": [
+        {
+          "id": "P309-A-01",
+          "severity": "SCIENTIFIC_TERMINOLOGY_CORRECTION",
+          "status": "DIRECTLY_VERIFIED",
+          "finding": "The implementation calculates M5 using rem_quad_and_step = gap - isolated_sum. Consequently, exact closure of the sum of M1 through M5 is guaranteed algebraically by the definition of M5.",
+          "required_correction": "Replace 'exact midpoint field isolation' and 'exact match' with 'midpoint-based field attribution with algebraically closing remainder'. M5 is not an independently measured quadrature error. It may contain quadrature error, finite-increment approximation, equilibrium residual work and other unrepresented contributions."
+        },
+        {
+          "id": "P309-A-02",
+          "severity": "MATHEMATICAL_QUALIFICATION",
+          "status": "DIRECTLY_VERIFIED",
+          "finding": "The script reconstructs history from chronological nodal snapshots beginning with initialized history values. It does not directly extract every committed Gauss-point history value from the actual solver state.",
+          "required_correction": "Label the history quantities as reconstructed history under the implemented update rule unless independent parity against authentic committed history is demonstrated. Energy reconstruction parity alone does not establish exact history reconstruction."
+        },
+        {
+          "id": "P309-A-03",
+          "severity": "FIGURE_LABEL_CORRECTION",
+          "status": "DIRECTLY_VERIFIED",
+          "finding": "The energy figure labels M3b with H_end minus psi_plus_mid. However, the implemented M3b expression uses psi_plus_end minus psi_plus_mid. H_end minus psi_plus_mid corresponds to the combined M3a plus M3b history term.",
+          "required_correction": "Correct the M3b label to psi_plus_end minus psi_plus_mid. Describe M3b as the endpoint-versus-midpoint contribution rather than implying that an independently isolated temporal discretization error has been proven."
+        },
+        {
+          "id": "P309-A-04",
+          "severity": "REQUIRED_DIAGNOSTIC_QUALIFICATION",
+          "finding": "For the first sharp increment, the reported combined history term is approximately -41.863 mJ and the closing remainder is approximately +42.389 mJ, despite a measured total increment gap of only +0.399 mJ.",
+          "required_correction": "Explicitly document that the midpoint attribution is especially sensitive across the large first increment. Do not generalize dense-tail mechanism percentages to the entire trajectory. Publish the first-increment component breakdown alongside the tail results."
+        }
+      ],
+      "thesis_readiness": "ACCEPTED_AS_PATCH_LEVEL_DIAGNOSTIC_AFTER_MINOR_CLAIM_CORRECTIONS",
+      "new_uel_development_required_before_N1": false,
+      "scientific_conclusion": "The energy inconsistency has been substantially diagnosed but not eliminated. The retained non-common-potential formulation can exhibit work-energy imbalance even when coupled residual equilibrium is achieved. Full-specimen N1 and N2 energy diagnostics remain mandatory."
+    },
+    "investigation_B_cycle_22_force_collapse": {
+      "decision": "APPROVE",
+      "classification": "HISTORICAL_EVIDENCE_CORRECTLY_RECLASSIFIED",
+      "issue_status": "PARTIALLY_RESOLVED_CAUSAL_MECHANISM_PENDING",
+      "accepted_results": {
+        "historical_transition": "1425070_C21_TO_C22",
+        "reported_same_mesh": true,
+        "physical_elements": 26611,
+        "fixed_load_force_drop_pct": -92.0322,
+        "projected_ligament_mm": 0.63671875,
+        "projected_ligament_over_l0": 2.2341008772,
+        "local_comparison_force_drop_pct": -88.45,
+        "local_comparison_projected_ligament_mm": 0.8617,
+        "raw_remote_input_and_output_status": "PRESENT_REMOTE_ONLY",
+        "physical_severance_certified": false
+      },
+      "potential_avoided_continuation_cost": {
+        "classification": "RETROSPECTIVE_COUNTERFACTUAL_NOT_REALIZED_SAVINGS",
+        "hpc_1425070": {
+          "cycles": 38,
+          "walltime_s": 2744,
+          "cpu_time_s": 2697,
+          "equilibrium_iterations": 2032
+        },
+        "hpc_1425369": {
+          "cycles": 31,
+          "walltime_s": 3205,
+          "equilibrium_iterations": 1533
+        },
+        "local_full_run": {
+          "cycles": 3,
+          "equilibrium_iterations": 33
+        }
+      },
+      "scientific_interpretation": "The revised classification is accepted. The historical same-mesh metadata disfavors immediate nonmatching-mesh transfer as a necessary trigger for C22. Near-severance instability remains a credible explanation, but the underlying nonlinear branch mechanism is not uniquely identified. The reported wake healing further prevents acceptance as an admissible irreversible fracture transition.",
+      "remaining_qualification": "The LaTeX statement that enforcing the dual physical-severance gate would have avoided all 38 continuation cycles remains slightly too strong. Since C22 failed the scientific continuity gate, the hardened workflow should halt diagnostically there rather than certify successful physical severance. The costs represent continuation after a candidate stopping point, not demonstrated savings from a scientifically accepted fracture-completion algorithm.",
+      "next_required_evidence": "Retrieve the existing raw C21/C22 artifacts when separately authorized HPC access becomes available. Do not launch an additional historical reproduction simulation merely to complete this offline investigation.",
+      "blocking_N1": false
+    },
+    "investigation_C_literature_peak_force_discrepancy": {
+      "decision": "APPROVE",
+      "classification": "LEADING_ORDER_STIFFNESS_EXPLANATION_ACCEPTED_LITERATURE_REPRODUCIBILITY_REMAINS_OPEN",
+      "accepted_results": {
+        "repository_E_GPa": 210.0,
+        "repository_nu": 0.3,
+        "reported_mortar_E_GPa": 5.9826879271,
+        "reported_mortar_nu": 0.2209567198,
+        "repository_initial_FEM_stiffness_kN_per_mm": 81.1960330204,
+        "repository_Abaqus_K2_initial_stiffness_kN_per_mm": 81.196041,
+        "relative_stiffness_difference_pct": -0.0000098276,
+        "reported_matrix_symmetry_error_inf": 1.1368683772161603e-13,
+        "reported_linear_solve_residual_inf": 3.042011087472929e-14,
+        "plane_strain_stiffness_scaling_estimate": 5.9900945401,
+        "plane_stress_stiffness_scaling_estimate": 6.1077539087,
+        "estimated_mortar_peak_force_per_unit_thickness_kN_per_mm": [
+          0.7094828418,
+          0.7234187325
+        ],
+        "estimated_mortar_peak_displacement_mm": [
+          0.3369615369,
+          0.3435802441
+        ]
+      },
+      "scientific_interpretation": "The corrected mathematical distinction between full constitutive-tensor scaling and approximate initial structural stiffness scaling is accepted. The linear elastic FEM parity strongly supports the internal stiffness consistency of the repository model. The sixfold difference is quantitatively consistent with the very different elastic moduli.",
+      "important_new_observation": {
+        "classification": "PUBLISHED_PARAMETER_RESPONSE_DISCREPANCY",
+        "finding": "The Package 309 report states that Pandey and Kumar's Section 4.3 specifies E=210 GPa and nu=0.30, while their Fig. 17(a) exhibits a first peak near 0.68-0.70 kN at approximately 0.37 mm. The repository model with those stated material constants instead exhibits a peak near 4.333 kN at 0.05625 mm. This means the discrepancy is not simply a comparison between an explicitly steel-based study and an explicitly mortar-based study: there is also a potential internal parameter-response inconsistency in the published reference.",
+        "required_interpretation": "Do not conclude that Pandey and Kumar actually used mortar constants unless their original input files or independent supporting evidence establish that fact. The plotted response is consistent with mortar-scale compliance, but the actual implemented reference parameters remain uncertain."
+      },
+      "remaining_findings": [
+        {
+          "id": "P309-C-01",
+          "severity": "SOURCE_VERIFICATION_PENDING",
+          "finding": "The original Ambati primary PDF remains uninspected according to the package and thesis draft.",
+          "required_correction": "Retain its material parameters and peak metadata as secondary-source information until the original publication and figure normalization have been checked. Do not declare the Ambati benchmark independently reproduced."
+        },
+        {
+          "id": "P309-C-02",
+          "severity": "FIGURE_UNIT_QUALIFICATION",
+          "status": "DIRECTLY_VERIFIED",
+          "finding": "The revised literature figure uses a vertical axis of force per unit thickness in kN/mm but overlays the reported Pandey and Kumar Fig. 17(a) force range labeled in kN.",
+          "required_correction": "Confirm the reference thickness convention before presenting these quantities on a common normalized axis. If thickness is not established, distinguish the published total-force band from the unit-thickness analytical estimates and mark the comparison conditional."
+        },
+        {
+          "id": "P309-C-03",
+          "severity": "MATHEMATICAL_QUALIFICATION",
+          "finding": "The exact tensor-scaling theorem should explicitly preserve the same fracture formulation, dimensionless degradation law, history initialization and proportionally transformed loading path.",
+          "required_correction": "Add these assumptions to the theorem. Retain the approximate status of the present steel-to-mortar comparison."
+        }
+      ],
+      "material_parameter_changes_authorized": false,
+      "additional_nonlinear_mortar_simulation_required_now": false,
+      "blocking_N1": false
+    }
+  },
+  "remaining_hpc_findings": [
+    {
+      "id": "P309-HPC-RECEIPT-01",
+      "severity": "BLOCKING_BEFORE_N1_SOLVE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "verify_datacheck_receipt_for_solve checks the receipt's reported pass, return code, process-exit flag, input hash, UEL hash and package-manifest hash. It does not reopen and verify the actual DAT/MSG/stdout artifacts, their original attempt directory, expected job identity, reservation identity or execution freshness.",
+      "required_correction": "Bind the receipt to the exact authorized job and reservation. Verify the original output artifacts and their hashes, explicit timeout status, launch timestamp and actual process result before allowing the solve. Reject stale, cross-job and contradictory receipts."
+    },
+    {
+      "id": "P309-HPC-PROCESS-01",
+      "severity": "BLOCKING_BEFORE_N1_SOLVE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "verify_hpc_datacheck_strict_v2 defaults solver_process_exited=True. The inspected command-line wrapper does not supply independent solver-process exit evidence. The reported exit flag is therefore partly a default assertion.",
+      "required_correction": "Remove the permissive default for production execution. Supply explicit process-exit and timeout evidence from the monitored execution record. Verify that no orphan solver remains."
+    },
+    {
+      "id": "P309-HPC-WATCHDOG-02",
+      "severity": "BLOCKING_BEFORE_N1_SOLVE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The POSIX termination helper sends SIGTERM to the process group but issues SIGKILL only if the parent process remains active. A parent can exit while descendant processes remain alive. The accepted-increment counter also counts matching STA lines rather than establishing unique chronological accepted step/increment advancement.",
+      "required_correction": "Verify termination of the complete authorized process group, including surviving descendants. Track unique accepted step/increment identities so repeated accepted-looking records cannot indefinitely reset the inactivity watchdog. Retain the two-hour and eight-hour limits."
+    },
+    {
+      "id": "P309-HPC-LEDGER-01",
+      "severity": "REQUIRED_BEFORE_N1_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The attempt directory is isolated and existing reservations are rejected, but the ledger uses an unlocked read-modify-write sequence and initially records only RESERVED_FRESH.",
+      "required_correction": "Use the existing guarded controller's single-consumer execution accounting or an equivalent atomic reservation mechanism. Record terminal outcomes and bind the actual launch receipt to the reservation. Do not introduce a second independent submission authority."
+    },
+    {
+      "id": "P309-HPC-COPY-01",
+      "severity": "REQUIRED_BEFORE_N1_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The N1 wrappers validate package artifacts before copying them into the attempt directory. The final execution copies are not independently rehashed immediately before invoking Abaqus. Datacheck receipt generation references the UEL in the package directory rather than the executed attempt-directory copy.",
+      "required_correction": "Verify the exact input and UEL bytes in the actual attempt directory immediately before execution. Bind the receipt to those executed files and to the externally registered manifest."
+    },
+    {
+      "id": "P309-HPC-DONOR-02",
+      "severity": "BLOCKING_BEFORE_N2_ONLY",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "verify_n1_donor_acceptance_complete_v2 improves array completeness and damage checking but still relies on eligibility booleans. It does not enforce unique authentic node identities, exact element/Gauss-point identity pairs, terminal step/increment binding, scalar reaction-force finiteness, full lower-bound consistency or the actual max-increment exhaustion flag. The expected_phys_elems argument is not used in the inspected implementation.",
+      "required_correction": "Bind the donor to the actual N1 mesh and accepted terminal frame. Validate all required field shapes, finite values, unique identities, correct integration-point connectivity, lower-bound admissibility, chronological equilibrium evidence and prescribed loading completion. Use the frozen prospective endpoint rule rather than introducing an unreviewed tolerance."
+    },
+    {
+      "id": "P309-HPC-TRANSFER-02",
+      "severity": "BLOCKING_BEFORE_N2_ONLY",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "verify_n2_transfer_manifest_strict checks selected booleans, donor hash, minimum Jacobian, sampled healing and final deck hash. It does not independently bind the actual F1852 cutoff and indicator artifact, physical receiver mesh, mapped displacement/damage/history artifacts or serialized Hold boundary displacement. Nonfinite numeric values can also evade several comparison-based checks.",
+      "required_correction": "Validate actual finite metrics and recompute the required artifact hashes. Bind exact donor step/increment, causal frame cutoff, mesh connectivity, mapped fields and serialized Hold loading. Reject unchanged-mesh substitution, NaN metrics and false positive manifests."
+    },
+    {
+      "id": "P309-HPC-INTEGRATION-02",
+      "severity": "BLOCKING_BEFORE_N2_ONLY_WITH_N1_OUTPUT_RETRIEVAL_REQUIRED",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "execute_n1_to_n2_control_flow validates already-existing N1 and N2 artifacts. It does not execute the frozen N1 scientific extraction, construct a causal F1852 receiver, transfer the fields or generate the N2 input. The N1 PBS script currently ends after promoting solver CSVs and writing an output manifest.",
+      "required_correction": "Distinguish artifact validation from artifact generation. For the immediate N1 campaign, ensure all authentic raw outputs needed for the frozen N1 scientific auditor are retained and can be retrieved. Complete and demonstrate the receiver-generation integration before N2, not necessarily before N1."
+    },
+    {
+      "id": "P309-HPC-TEST-02",
+      "severity": "REQUIRED_NEGATIVE_TEST_CORRECTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The positive integration fixture copies the N1 input directly to the N2 input path while supplying mesh_changed=True. It also uses synthetic Gauss-point identifiers extending from 1 through 18297 rather than real element/Gauss-point pairs for 4671 elements. Historical DAT/MSG files are reused with synthetic current-job wrapper text.",
+      "required_correction": "Retain these fixtures as explicitly synthetic control-flow tests, not scientific provenance tests. Add negative regressions rejecting identical N1/N2 meshes presented as genuine refinement, invalid Gauss-point identities and mismatched execution artifacts. Use physically consistent synthetic fixtures for positive scientific-gate tests."
+    },
+    {
+      "id": "P309-HPC-LIVE-01",
+      "severity": "PENDING_AUTHORIZED_LIVE_PREFLIGHT",
+      "finding": "Official HPC availability, authorized Abaqus access, Linux ifort/Abaqus 2023 runtime compatibility, actual memory and scratch resources, and compute-node Telegram delivery remain unverified.",
+      "required_correction": "Preserve the live-execution pause and telegram_notification_contract=UNRESOLVED. Qualify these conditions only through separately authorized access to the university-managed environment."
+    }
+  ],
+  "publication_figure_review": [
+    {
+      "figure": "fig_case3_pkg309_energy_variational_decomposition_r2.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "decision": "APPROVE_WITH_MINOR_CORRECTIONS",
+      "assessment": "The figure now clearly identifies the nine-node patch, the larger historical specimen runs, signed cancellation and accumulated absolute residual. Correct the M3b mathematical label and replace exact isolation language with midpoint-based attribution and closing remainder."
+    },
+    {
+      "figure": "fig_case3_pkg309_c22_potential_avoided_cost_r2.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "decision": "APPROVE",
+      "assessment": "The revised figure correctly identifies C22 as a failed continuity transition, the damage-tip measure as threshold-dependent, and the cost estimate as counterfactual. This is a substantial improvement and is acceptable as a historical diagnostic figure."
+    },
+    {
+      "figure": "fig_case3_pkg309_literature_stiffness_scaling_r2.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "decision": "APPROVE_WITH_UNIT_QUALIFICATION",
+      "assessment": "The zero-based bars and approximate-scaling labels are appropriate. The plotted estimates are clearly distinguished from independently solved nonlinear FEM curves. Qualify the total-force versus unit-thickness normalization of the published reference band."
+    }
+  ],
+  "thesis_draft_review": {
+    "decision": "APPROVE_AS_REVISED_WORKING_DRAFT",
+    "file": "docs/validation/thesis_draft_case3_method_c_section_r2.tex",
+    "main_thesis_integration_authorized": false,
+    "assessment": "The revised section is now scientifically much more defensible and requires only focused mathematical, source-normalization and stopping-criterion qualifications. Do not spend the remaining research days repeatedly rewriting this section while the actual specimen-scale simulation remains unexecuted.",
+    "priority": "Complete the limited corrections without delaying N1 execution once legitimate access becomes available."
+  },
+  "recommended_next_execution_strategy": {
+    "strategy": "N1_FIRST_SEPARATE_N2_AUTHORIZATION",
+    "reason": "The central unresolved scientific uncertainty is whether the accepted constrained coupled UEL converges on the complete Case 3 specimen. N1 can answer this question without requiring a fully completed N2 remeshing pipeline.",
+    "future_N1_candidate": {
+      "authorization_status": "NOT_AUTHORIZED_BY_THIS_REVIEW",
+      "platform": "OFFICIALLY_AUTHORIZED_TU_BERGAKADEMIE_FREIBERG_HPC_OR_VERIFIED_AUTHORIZED_LOCAL_ABAQUS",
+      "candidate_hpc_job": "M1_MC_C3_STAGE_N1_P309",
+      "candidate_abaqus_job": "PK_C3_STAGE_N1_C0_CONSTR",
+      "maximum_candidate_solver_submissions": 1,
+      "maximum_candidate_datachecks": 1,
+      "cpus": 1,
+      "candidate_scheduler_memory_GB": 16,
+      "candidate_walltime_hours": 8,
+      "accepted_increment_inactivity_limit_hours": 2,
+      "automatic_retry": false,
+      "reference_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+      "physical_elements": 4671,
+      "phase_nodes": 4812,
+      "gauss_points": 18297,
+      "static_target_u2_mm": 0.05,
+      "riks_target_u2_mm": 0.0575,
+      "conditions": [
+        "Official execution access and legitimate license entitlement are verified.",
+        "The N1-specific blocking findings in this review are corrected.",
+        "The actual execution platform, queue, module versions, resource estimates and notification requirements are qualified.",
+        "The exact prospective Stage N acceptance contract is preserved.",
+        "A fresh guarded authorization registers every intended datacheck and solver operation and its accounting treatment.",
+        "The datacheck passes using the exact execution input and unchanged Package 304 UEL.",
+        "No conflicting execution or duplicate reservation exists."
+      ],
+      "required_postsolve_evidence": [
+        "Authentic STA, MSG, DAT, FIL and ODB output provenance.",
+        "Complete chronological accepted-increment and cutback records.",
+        "Mechanical equilibrium and constrained phase-field residual audits.",
+        "Authentic raw nodal damage and multiplier values.",
+        "Gauss-point history and chronological damage irreversibility.",
+        "Actual prescribed endpoint completion.",
+        "Full signed energy accounting.",
+        "Verified terminal donor artifact and its complete mesh and state identity."
+      ]
+    },
+    "future_N2_candidate": {
+      "authorization_status": "DEFERRED_UNTIL_AUTHENTIC_N1_RESULT",
+      "candidate_abaqus_job": "PK_C3_STAGE_N2_C1_CONSTR",
+      "maximum_candidate_datachecks": 1,
+      "maximum_candidate_solver_launches": 1,
+      "condition": "N1 passes all frozen scientific gates, authentic terminal damage is exactly within [0,1], and the actual F1852 receiver preparation passes the corrected full donor and transfer provenance requirements.",
+      "fixed_load_force_continuity_limit_pct": 5.0,
+      "sampled_common_point_healing_tolerance": 1e-7,
+      "prospective_physical_advancement_mm": 0.01,
+      "automatic_retry": false
+    }
+  },
+  "master_goal_assessment": {
+    "master_goal_status": "OPEN",
+    "original_hold_displacement_defect": "RESOLVED_IN_PREVIOUS_VERIFICATION",
+    "original_force_continuity_defect": "RESOLVED_FOR_PREVIOUSLY_TESTED_TRANSITIONS",
+    "authentic_damage_extraction": "RESOLVED",
+    "coupled_damage_constraint_formulation": "PATCH_VERIFIED",
+    "rollback_consistency": "PATCH_VERIFIED",
+    "coordinate_serialization_defect": "CORRECTED_OFFLINE_LIVE_DATACHECK_PENDING",
+    "stage_n_local_workflow": "FROZEN_REPORTED_READY_SUBJECT_TO_LICENSE",
+    "stage_n_hpc_workflow": "SUBSTANTIALLY_HARDENED_TARGETED_REMAINING_GATES",
+    "energy_inconsistency": "QUANTITATIVELY_DIAGNOSED_ON_PATCH_NOT_ELIMINATED",
+    "cycle_22_force_collapse": "IMMEDIATE_NONMATCHING_MESH_TRIGGER_DISFAVORED_NEAR_SEVERANCE_HYPOTHESIS_SUPPORTED",
+    "literature_peak_force_discrepancy": "LEADING_ORDER_STIFFNESS_EXPLANATION_ESTABLISHED_PUBLISHED_PARAMETER_RESPONSE_QUESTION_OPEN",
+    "full_geometry_constrained_N1": "NOT_EXECUTED",
+    "first_constrained_adaptive_N2_transition": "NOT_EXECUTED",
+    "multiple_constrained_adaptive_cycles": "NOT_DEMONSTRATED",
+    "complete_corrected_case3_fracture": "NOT_DEMONSTRATED",
+    "authorized_execution_access": "BLOCKED",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "strategic_priority": "Stop expanding offline research scope. Obtain the first qualified full-specimen constrained solution at the earliest legitimately authorized opportunity."
+  },
+  "current_execution_authorization": {
+    "local_abaqus_datachecks": 0,
+    "local_abaqus_solves": 0,
+    "hpc_ssh_connections": 0,
+    "hpc_pbs_submissions": 0,
+    "cumulative_pbs_submissions_preserve": 113,
+    "automatic_retry": false,
+    "protected_uel_modifications_authorized": false,
+    "material_parameter_changes_authorized": false,
+    "frozen_stage_n_modifications_authorized": false,
+    "main_thesis_integration_authorized": false
+  },
+  "bounded_offline_continuation": {
+    "suggested_package_number": 310,
+    "scope": "MINIMAL_N1_READINESS_CLOSURE_AND_SCIENTIFIC_LABEL_CORRECTIONS",
+    "priority_1": "Correct only the remaining N1-specific execution blockers: receipt authenticity, explicit process-exit evidence, process-group watchdog termination, unique accepted-increment tracking, guarded reservation accounting and actual executed-file hash binding.",
+    "priority_2": "Prepare the authentic N1 output collection and retrieval contract so that the frozen scientific auditor can process a completed HPC solution.",
+    "priority_3": "Apply the small energy attribution, literature normalization and counterfactual stopping-language corrections in the standalone draft and figures.",
+    "priority_4": "Preserve the identified N2-only findings in a separate conditional implementation checklist. Address them using the actual N1 donor when available, rather than delaying N1 for another comprehensive synthetic integration campaign.",
+    "completion_checks": [
+      "Negative tests reject stale and cross-job datacheck receipts.",
+      "Negative tests reject altered execution input and UEL copies.",
+      "Watchdog tests distinguish unique accepted increments from duplicate records and cutback chatter.",
+      "Process-group termination tests establish that no descendant solver remains.",
+      "Guarded once-only execution accounting remains intact.",
+      "All required authentic N1 scientific output artifacts have a defined collection and retrieval path.",
+      "The scientific report distinguishes evaluated midpoint terms from the algebraic closing remainder.",
+      "The M3b figure label is corrected.",
+      "Historical Cycle 22 remains a failed continuity transition, not certified fracture completion.",
+      "The published literature force normalization uncertainty remains explicit.",
+      "All protected artifacts and frozen packages remain unchanged.",
+      "Zero new live Abaqus runs, zero HPC SSH connections, zero PBS submissions and cumulative PBS count 113 are preserved."
+    ],
+    "scope_exclusions": [
+      "No new physical formulation.",
+      "No new UEL redesign.",
+      "No additional benchmark campaign.",
+      "No new mortar fracture simulation.",
+      "No retrospective relaxation of numerical acceptance thresholds.",
+      "No unnecessary comprehensive rewrite of already accepted offline scientific investigations."
+    ]
+  },
+  "review_limitations": "I directly inspected selected commit-pinned source files, test fixtures, scientific audit code, numerical summaries, package manifest, revised thesis section and all three R2 PNG figures. I did not independently rerun the 99-test suite, execute the linear FEM or energy reconstruction scripts, recompute every supplied SHA-256 hash, run Abaqus, compile the LaTeX draft or inspect the raw remote C21/C22 files. The original Ambati primary figure and the newly reported Pandey and Kumar Fig. 17(a) numerical peak extraction were not independently reopened during this review. Their exact normalization remains conditional. The university HPC reopening around December 10 is a reported estimate rather than confirmed availability. My decision intentionally separates N1 execution preparation from N2 integration to minimize unnecessary offline development while preserving scientific acceptance.",
+  "next_instruction_to_antigravity": "CONTINUE OFFLINE WITH ONE MINIMAL N1-READINESS CLOSURE PACKAGE. Preserve commit 199a50dec, Packages 304, 307, 308 and 309, all protected UELs, the shared transfer engine, previous validation evidence and the existing main thesis directory unchanged. Prioritize only the N1-specific execution blockers identified in this review: authenticate the datacheck receipt against its actual job and reservation, verify original DAT/MSG/stdout hashes and explicit process-exit evidence, bind the exact executed input and UEL copies, ensure complete process-group termination and unique accepted-increment monitoring, and retain the existing guarded once-only execution accounting. Prepare the complete N1 raw-output retrieval and scientific-audit contract. Correct the limited R2 scientific labels: describe the energy attribution as midpoint-based with an algebraic closing remainder, correct the M3b expression, retain reconstructed-history qualifications, and clarify the literature total-force versus unit-thickness comparison. Preserve the Cycle 22 failed-gate classification and retrospective potential cost estimate. Do not initiate another broad offline redesign or make unresolved N2-only integration issues prerequisites for a qualified N1 solve. Publish the focused corrections and regression evidence. Keep CASE3-ENERGY-01 OPEN and the master goal OPEN. Authorize no local Abaqus executions, HPC SSH connections or PBS submissions during this operation; preserve cumulative PBS count 113 and automatic_retry=false. Once official university HPC access is restored or a legitimate local Abaqus installation is verified, request fresh bounded authorization for N1 first, with one datacheck and one solver launch, unchanged Package 304 UEL, preserved prospective endpoint and scientific gates. Review the authentic N1 numerical outcome before allocating conditional N2 execution. If all useful offline preparation is complete and execution access remains unavailable, enter WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS rather than generating repeated speculative implementation packages.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The principal remaining numerical uncertainty is full-specimen constrained N1 convergence through the prescribed RIKS endpoint and authentic exact raw damage admissibility. Package 309 substantially improves execution preparation and scientific diagnosis, but selected N1 execution-receipt and process-monitoring safeguards require narrow correction. N2 causal receiver generation and complete nonmatching-mesh scientific validation remain dependent on an authentic accepted N1 donor. Live authorized Abaqus access remains unavailable.",
+    "expected_numerical_result": "Produce a minimal immutable N1-readiness closure package with directly inspectable execution safeguards and negative regression evidence, retain complete authentic N1 output retrieval requirements, correct the limited remaining scientific labels, preserve all accepted physics and historical evidence, and maintain zero live executions, zero HPC SSH connections, zero PBS submissions and cumulative PBS count 113. Upon verified restoration of legitimate execution access, submit a fresh bounded N1-only authorization request. Do not declare numerical completion until authentic specimen-scale results have been independently reviewed.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "condition": "Required AFTER N1 solve completes, BEFORE authorizing N2 receiver preparation",
+      "id": "P309-HPC-DONOR-02",
+      "requirements": [
+        "Bind N1 donor state .npz to exact 4671 physical elements, unique sorted 4813 node IDs, exact (eid, kpt) pairs across 18297 Gauss points",
+        "Enforce finite scalar RF2, full lower-bound lb consistency, max_inc_exhausted=False, and authentic chronological equilibrium records matching frozen evaluate_n1_donor_eligibility"
+      ]
+    },
+    {
+      "condition": "Required AFTER N1 acceptance, BEFORE N2 datacheck/solve",
+      "id": "P309-HPC-TRANSFER-02",
+      "requirements": [
+        "Validate actual finite metrics and recompute hashes of F1852 causal indicator, receiver mesh, mapped displacement/damage/history fields, and serialized Hold displacement BC",
+        "Reject unchanged-mesh substitution (canvas node/element SHA identity), NaN metrics, and false-positive manifests"
+      ]
+    },
+    {
+      "condition": "Required ONLY once authentic N1 donor exists",
+      "id": "P309-HPC-INTEGRATION-02-RECEIVER-BUILD",
+      "requirements": [
+        "Execute frozen 305/307 N1 scientific extraction -> F1852 causal receiver generation -> GP history & nodal damage transfer -> serialized N2 deck creation"
+      ]
+    }
+  ],
+  "scope": "SEPARATE_CONDITIONAL_POST_N1_REQUIREMENTS_DO_NOT_BLOCK_N1"
+}

@@ -1,0 +1,47 @@
+{
+  "acceptance": {
+    "M1_MC_C3_STAGE_N1_P310": "Minimal N1-only Stage N1 constrained C0 donor (4671 phys elems, 4812 U5 nodes, unchanged UEL DF936C9F, 1 CPU serial, Step-1 0.05 mm -> Step-2 0.0575 mm) closing all P309-HPC-* N1 blockers (RECEIPT-01, PROCESS-01, WATCHDOG-02, LEDGER-01, COPY-01, N1 retrieval manifest); N2 conditionally separated."
+  },
+  "adapter": "mode1-qualified-batch-v2",
+  "automatic_retry": false,
+  "batch_name": "MODE1_METHOD_C_CASE3_STAGE_N1_HPC_PKG310",
+  "configuration": "MODE1_BASELINE",
+  "execution_status": "OFFLINE_CANDIDATE_NOT_SUBMITTED_WAITING_FOR_AUTHORIZED_ABAQUS_ACCESS",
+  "files": {
+    "N2_CONDITIONAL_REQUIREMENTS_CHECKLIST.json": "5dacffedc1c3bc4d978afa4c290bf14f4d8617ee31f8c4fc6d92fa2d75e1704a",
+    "PACKAGE_MANIFEST.json": "0801d21bd779035183077b2fb94ee5ba6a5acb1b93eddb44d880730ca2b51722",
+    "PK_C3_STAGE_N1_C0_CONSTR.inp": "0ecb8d1fabe9e30bcca4c5773de1c327e93c82803bc951272280cf0197f257e6",
+    "f42_mixed_uel_v3_r2.for": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "run_n1_datacheck_hpc.sh": "c6e34b4f3f7a0d7ba03ccdc1cd7baee9fe93145a964624bdcb7b8642277be3a1",
+    "smoke_import.py": "b0fc1f4e8d0cc2250d6a789a4a76fe5ca6028e654a561418e925d754e3b52962",
+    "stage_n1_hpc_closure.py": "983446702c8402dfc0dd5bc1a379a55df1c8198fe0abb1ab7b79c4ab2dbda5db",
+    "submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs": "645980c04735386b1304b81acd7512f2877e4cecc546a64e002b6bbe20117091"
+  },
+  "hours_valid": 24,
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_310_case3_stage_n1_hpc_closure/pkg310/submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs\"",
+      "command_sha256": "5dc369b7707df6da34742511d322118fdfca40e8baee630e796cd1eae8692989",
+      "cpus": 1,
+      "datacheck": "PK_C3_STAGE_N1_C0_CONSTR_DC.dat",
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "id": "M1_MC_C3_STAGE_N1_P310",
+      "input": "PK_C3_STAGE_N1_C0_CONSTR.inp",
+      "max_submissions": 1,
+      "memory_gb": 16,
+      "pbs": "submit_M1_MC_C3_STAGE_N1_C0_CONSTR.pbs",
+      "purpose": "Single bounded N1 constrained C0 donor solve on officially licensed HPC (or verified local Abaqus) closing all P309-HPC N1 blockers with N2 deferred to authentic N1 acceptance.",
+      "queue": "entry_imfdfkmq",
+      "walltime_hours": 8
+    }
+  ],
+  "max_submissions": 1,
+  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_310_case3_stage_n1_hpc_closure",
+  "runtime_root": "/scratch9/pr21vyci/runs/mode1_310_case3_stage_n1_hpc_closure/runtime",
+  "scientific_predecessor_review": "Reconciles HND-METHODC-CASE3-PKG309-OFFLINE-20261208-001 (77EE7DE5...): closes all P309-HPC N1 blockers offline while keeping 199a50dec & Pkg 309 frozen and cumulative PBS 113 unchanged.",
+  "scientific_scope": "MODE1",
+  "technical_stage": "MODE1_BASELINE",
+  "telegram_notification_contract": "UNRESOLVED"
+}
