@@ -1,0 +1,34 @@
+{
+  "stage": "I1",
+  "package": "models/pandey_kumar_mode1/302_method_c_case3_uel_v2_r1",
+  "uel_filename": "f42_mixed_uel_v2.for",
+  "execution": {"abaqus_datachecks": 0, "abaqus_solves": 0, "hpc_submissions": 0, "ssh_connections": 0},
+  "pytest_suite": {
+    "file": "tests/unit/test_case3_package302_uel_v2_offline.py",
+    "test_functions": 12,
+    "mandatory_offline_scenarios_covered": 18,
+    "status": "PASS",
+    "pen_c_sensitivity_summary": {
+      "pen_c_0.001_below_Kd_scale": {"converged": false, "iters": 30, "max_phi": 9.0e-4, "note": "Unstable oscillation when c < diag(K_d)"},
+      "pen_c_0.01": {"converged": true, "iters": 6, "max_phi": 0.0},
+      "pen_c_0.1": {"converged": true, "iters": 5, "max_phi": 0.0},
+      "pen_c_0.5_to_100": {"converged": true, "iters": 4, "max_phi": 0.0}
+    }
+  },
+  "direct_compiled_fortran_unit_test": {
+    "compiler": "Intel(R) Fortran Compiler (ifx) 2026.0.0 Build 20260331",
+    "status": "FORTRAN_UNIT_PASS",
+    "checks": [
+      "Disabled CONSTR_MODE=0 (NPROPS=6) retains legacy H_SPIKE=2.37260 across iterates",
+      "Enabled CONSTR_MODE=1 (NPROPS=7) resets transient iterate-1 spike to converged H_LOW=0.0237260 (UEL-HISTORY-TRIAL-01)",
+      "NRHS=2 RIKS Column 2 RHS(:,2) identically zero (<= 1e-15)",
+      "LFLAGS(3)=4 initial stiffness call does not mutate SV_NODE_D_TRIAL (<= 1e-15)",
+      "JTYPE=5 finite-difference residual-vs-tangent max error = 4.313e-10 (<= 1e-9)",
+      "UEXTERNALDB(LOP=1) cutback rollback count = 1 restores SV_NODE_D_TRIAL and SV_NODE_LB_COMMITTED to 0.45 (<= 1e-14)"
+    ],
+    "h_spike": 2.37260,
+    "h_low": 0.0237260,
+    "fd_tangent_max_err": 4.313e-10,
+    "rollbacks_verified": 1
+  }
+}

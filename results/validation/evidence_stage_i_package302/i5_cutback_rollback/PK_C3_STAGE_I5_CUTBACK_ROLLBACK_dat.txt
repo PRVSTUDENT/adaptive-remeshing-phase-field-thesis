@@ -1,0 +1,1222 @@
+1
+
+   Abaqus 2024                                  Date 08-Dec-2026   Time 06:56:39
+   For use by Supplied by Team-SolidSQUAD under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes SIMULIA Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine PRUTHVI 
+                          you are authorized to run
+                          Abaqus/Standard until 31-Dec-2055
+
+                          Your site id is:  
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                       Abaqus 2024                       * 
+                *                                                         * 
+                *       BUILD ID: 2023_09_21-14.55.25 RELr426 190762      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2024 manuals                            * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *USER ELEMENT, NODES=4, TYPE=U1, PROPERTIES=7, COORDINATES=2, VARIABLES=18, UNSYMM
+  *USER ELEMENT, NODES=3, TYPE=U3, PROPERTIES=7, COORDINATES=2, VARIABLES=18, UNSYMM
+  *USER ELEMENT, NODES=4, TYPE=U2, PROPERTIES=7, COORDINATES=2, VARIABLES=18, UNSYMM
+  *USER ELEMENT, NODES=3, TYPE=U4, PROPERTIES=7, COORDINATES=2, VARIABLES=18, UNSYMM
+  *USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=9, COORDINATES=2, VARIABLES=18, UNSYMM
+  *HEADING
+          PKG302 UEL-V2 PROBE (CONSTR_MODE=1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+  *ELEMENT, TYPE=U1, ELSET=PHASE_QUAD
+  *ELEMENT, TYPE=U3, ELSET=PHASE_TRI
+  *ELEMENT, TYPE=U2, ELSET=DISP_QUAD
+  *ELEMENT, TYPE=U4, ELSET=DISP_TRI
+  *ELEMENT, TYPE=U5, ELSET=CONSTR_U5
+  *ELEMENT, TYPE=CPE4, ELSET=umatelem_quad
+  *ELEMENT, TYPE=CPE3, ELSET=umatelem_tri
+  *ELSET, ELSET=All_elem
+  *ELSET, ELSET=umatelem
+  *MATERIAL, NAME=DUMMY_MAT
+  *USER MATERIAL, CONSTANTS=3
+  *DEPVAR
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT
+  *USER ELEMENT, NODES=4, TYPE=U1, PROPERTIES=7, COORDINATES=2, VARIABLES=18, UNSYMM
+  *USER ELEMENT, NODES=3, TYPE=U3, PROPERTIES=7, COORDINATES=2, VARIABLES=18, UNSYMM
+  *USER ELEMENT, NODES=4, TYPE=U2, PROPERTIES=7, COORDINATES=2, VARIABLES=18, UNSYMM
+  *USER ELEMENT, NODES=3, TYPE=U4, PROPERTIES=7, COORDINATES=2, VARIABLES=18, UNSYMM
+  *USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=9, COORDINATES=2, VARIABLES=18, UNSYMM
+  *SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *BOUNDARY
+  *BOUNDARY, OP=NEW
+  *BOUNDARY
+  *UEL PROPERTY, ELSET=PHASE_QUAD
+  *UEL PROPERTY, ELSET=DISP_QUAD
+  *UEL PROPERTY, ELSET=PHASE_TRI
+  *UEL PROPERTY, ELSET=DISP_TRI
+  *UEL PROPERTY, ELSET=CONSTR_U5
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *STEP, NAME=HOLD_PRE, NLGEOM=NO, INC=20, UNSYMM=YES
+  *OUTPUT, FIELD, FREQUENCY=1
+  *STEP, NAME=JUMP_CUTBACK, NLGEOM=NO, INC=60, UNSYMM=YES
+  *OUTPUT, FIELD, FREQUENCY=1
+  *STEP, NAME=HOLD_PRE, NLGEOM=NO, INC=20, UNSYMM=YES
+  *STEP, NAME=JUMP_CUTBACK, NLGEOM=NO, INC=60, UNSYMM=YES
+  *STEP, NAME=HOLD_PRE, NLGEOM=NO, INC=20, UNSYMM=YES
+  *STATIC
+  *CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
+  *CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
+  *BOUNDARY
+  *OUTPUT, FIELD, FREQUENCY=1
+  *NODE OUTPUT
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *NODE PRINT, FREQ=1, SUMMARY=NO
+  *NODE PRINT, FREQ=1, NSET=N_TOP
+  *END STEP
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+  *STEP, NAME=JUMP_CUTBACK, NLGEOM=NO, INC=60, UNSYMM=YES
+  *STATIC
+  *CONTROLS, PARAMETERS=TIME INCREMENTATION
+  *CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
+  *CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
+  *BOUNDARY, OP=NEW
+  *OUTPUT, FIELD, FREQUENCY=1
+  *NODE OUTPUT
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *NODE PRINT, FREQ=1, SUMMARY=NO
+  *NODE PRINT, FREQ=1, NSET=N_TOP
+  *END STEP
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+  *STEP, NAME=HOLD_PRE, NLGEOM=NO, INC=20, UNSYMM=YES
+  *STATIC
+  *BOUNDARY
+  *END STEP
+  *STEP, NAME=JUMP_CUTBACK, NLGEOM=NO, INC=60, UNSYMM=YES
+  *STATIC
+  *BOUNDARY, OP=NEW
+  *END STEP
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                    27
+          NUMBER OF NODES IS                                        9
+          NUMBER OF NODES DEFINED BY THE USER                       9
+          TOTAL NUMBER OF VARIABLES IN THE MODEL                   36
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     0.20    
+       SYSTEM TIME (SEC)    =     0.10    
+       TOTAL CPU TIME (SEC) =     0.30    
+       WALLCLOCK TIME (SEC) =            0
+1
+
+   Abaqus 2024                                  Date 08-Dec-2026   Time 06:56:58
+   For use by Supplied by Team-SolidSQUAD under license from Dassault Systemes or its subsidiary.
+
+     PKG302 UEL-V2 PROBE (CONSTR_MODE=1)                                                       STEP    1  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       1     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                 1.00    
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-06
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          9.90E+03               17                 24
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+
+
+                                INCREMENT     1 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  0.250    ,  FRACTION OF STEP COMPLETED  0.250    
+ STEP TIME COMPLETED       0.250    ,  TOTAL TIME COMPLETED        0.250    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0276233E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7668352E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.3460562E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9994441E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.5149746E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -6.3377562E-04  0.0000000E+00  0.0000000E+00 
+         7      5.0000000E-02 -7.3298859E-06  0.0000000E+00  0.0000000E+00 
+         8      7.3994409E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.7268323E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.2500000E-03  9.1358475E-02 
+         8      1.2500000E-03  2.1140527E-01 
+         9      1.2500000E-03  1.3170510E-01 
+
+ MAXIMUM         1.2500E-03  0.2114    
+ AT NODE                 7           8
+
+ MINIMUM         1.2500E-03  9.1358E-02
+ AT NODE                 7           7
+
+
+                                INCREMENT     2 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  2.344E-02,  FRACTION OF STEP COMPLETED  0.273    
+ STEP TIME COMPLETED       0.273    ,  TOTAL TIME COMPLETED        0.273    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0177104E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7430273E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.2790345E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9836416E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4790508E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -6.1390641E-04  0.0000000E+00  0.0000000E+00 
+         7      5.0000000E-02 -3.5568049E-06  0.0000000E+00  0.0000000E+00 
+         8      7.6374081E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.6280970E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.3671875E-03  9.9865618E-02 
+         8      1.3671875E-03  2.3105321E-01 
+         9      1.3671875E-03  1.4405995E-01 
+
+ MAXIMUM         1.3672E-03  0.2311    
+ AT NODE                 7           8
+
+ MINIMUM         1.3672E-03  9.9866E-02
+ AT NODE                 7           7
+
+
+                                INCREMENT     3 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  2.344E-02,  FRACTION OF STEP COMPLETED  0.297    
+ STEP TIME COMPLETED       0.297    ,  TOTAL TIME COMPLETED        0.297    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0070953E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7174518E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.2061085E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9664165E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4398998E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.9241784E-04  0.0000000E+00  0.0000000E+00 
+         7      5.0299823E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      7.8974446E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.5192214E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.4843750E-03  1.0834809E-01 
+         8      1.4843750E-03  2.5064619E-01 
+         9      1.4843750E-03  1.5641714E-01 
+
+ MAXIMUM         1.4844E-03  0.2506    
+ AT NODE                 7           8
+
+ MINIMUM         1.4844E-03  0.1083    
+ AT NODE                 7           7
+
+
+                                INCREMENT     4 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  1.465E-03,  FRACTION OF STEP COMPLETED  0.298    
+ STEP TIME COMPLETED       0.298    ,  TOTAL TIME COMPLETED        0.298    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0070953E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7174518E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.2061085E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9664165E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4398998E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.9241784E-04  0.0000000E+00  0.0000000E+00 
+         7      5.0299824E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      7.8974446E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.5192213E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.4916992E-03  1.0888271E-01 
+         8      1.4916992E-03  2.5188293E-01 
+         9      1.4916992E-03  1.5718894E-01 
+
+ MAXIMUM         1.4917E-03  0.2519    
+ AT NODE                 7           8
+
+ MINIMUM         1.4917E-03  0.1089    
+ AT NODE                 7           7
+
+
+                                INCREMENT     5 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  1.465E-03,  FRACTION OF STEP COMPLETED  0.300    
+ STEP TIME COMPLETED       0.300    ,  TOTAL TIME COMPLETED        0.300    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0056865E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7140666E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1965605E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9641346E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4347633E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.8958983E-04  0.0000000E+00  0.0000000E+00 
+         7      5.0545198E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      7.9269447E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.5050232E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.4990234E-03  1.0940212E-01 
+         8      1.4990234E-03  2.5308963E-01 
+         9      1.4990234E-03  1.5796200E-01 
+
+ MAXIMUM         1.4990E-03  0.2531    
+ AT NODE                 7           8
+
+ MINIMUM         1.4990E-03  0.1094    
+ AT NODE                 7           7
+
+
+                                INCREMENT     6 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  2.197E-03,  FRACTION OF STEP COMPLETED  0.302    
+ STEP TIME COMPLETED       0.302    ,  TOTAL TIME COMPLETED        0.302    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0046555E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7115599E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1893511E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9624129E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4308764E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.8747217E-04  0.0000000E+00  0.0000000E+00 
+         7      5.0740843E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      7.9500776E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4941154E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.5100098E-03  1.1019182E-01 
+         8      1.5100098E-03  2.5492070E-01 
+         9      1.5100098E-03  1.5912071E-01 
+
+ MAXIMUM         1.5100E-03  0.2549    
+ AT NODE                 7           8
+
+ MINIMUM         1.5100E-03  0.1102    
+ AT NODE                 7           7
+
+
+                                INCREMENT     7 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  2.197E-03,  FRACTION OF STEP COMPLETED  0.304    
+ STEP TIME COMPLETED       0.304    ,  TOTAL TIME COMPLETED        0.304    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0035823E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7089810E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1820759E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9606745E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4269632E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.8531749E-04  0.0000000E+00  0.0000000E+00 
+         7      5.0927740E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      7.9725498E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4832972E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.5209961E-03  1.1098179E-01 
+         8      1.5209961E-03  2.5675220E-01 
+         9      1.5209961E-03  1.6027940E-01 
+
+ MAXIMUM         1.5210E-03  0.2568    
+ AT NODE                 7           8
+
+ MINIMUM         1.5210E-03  0.1110    
+ AT NODE                 7           7
+
+
+                                INCREMENT     8 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  2.197E-03,  FRACTION OF STEP COMPLETED  0.306    
+ STEP TIME COMPLETED       0.306    ,  TOTAL TIME COMPLETED        0.306    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0025317E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7064307E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1747596E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9589274E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4230203E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.8316614E-04  0.0000000E+00  0.0000000E+00 
+         7      5.1124788E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      7.9959031E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4722531E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.5319824E-03  1.1177103E-01 
+         8      1.5319824E-03  2.5858235E-01 
+         9      1.5319824E-03  1.6143815E-01 
+
+ MAXIMUM         1.5320E-03  0.2586    
+ AT NODE                 7           8
+
+ MINIMUM         1.5320E-03  0.1118    
+ AT NODE                 7           7
+
+
+                                INCREMENT     9 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  2.197E-03,  FRACTION OF STEP COMPLETED  0.309    
+ STEP TIME COMPLETED       0.309    ,  TOTAL TIME COMPLETED        0.309    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -1.0014603E-03  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.7038413E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1673855E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9571662E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4190501E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.8099097E-04  0.0000000E+00  0.0000000E+00 
+         7      5.1319337E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.0191007E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4611954E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.5429688E-03  1.1256021E-01 
+         8      1.5429688E-03  2.6041235E-01 
+         9      1.5429688E-03  1.6259690E-01 
+
+ MAXIMUM         1.5430E-03  0.2604    
+ AT NODE                 7           8
+
+ MINIMUM         1.5430E-03  0.1126    
+ AT NODE                 7           7
+
+
+                                INCREMENT    10 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  3.296E-03,  FRACTION OF STEP COMPLETED  0.312    
+ STEP TIME COMPLETED       0.312    ,  TOTAL TIME COMPLETED        0.312    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9981379E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6998837E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1562161E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9544979E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4130432E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.7768358E-04  0.0000000E+00  0.0000000E+00 
+         7      5.1606321E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.0536035E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4445834E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.5594482E-03  1.1374389E-01 
+         8      1.5594482E-03  2.6315709E-01 
+         9      1.5594482E-03  1.6433504E-01 
+
+ MAXIMUM         1.5594E-03  0.2632    
+ AT NODE                 7           8
+
+ MINIMUM         1.5594E-03  0.1137    
+ AT NODE                 7           7
+
+
+                                INCREMENT    11 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  3.296E-03,  FRACTION OF STEP COMPLETED  0.315    
+ STEP TIME COMPLETED       0.315    ,  TOTAL TIME COMPLETED        0.315    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9819898E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6959606E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1449467E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9518077E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4069708E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.7437168E-04  0.0000000E+00  0.0000000E+00 
+         7      5.1910519E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.0896294E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4275571E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.5759277E-03  1.1492619E-01 
+         8      1.5759277E-03  2.6589925E-01 
+         9      1.5759277E-03  1.6607329E-01 
+
+ MAXIMUM         1.5759E-03  0.2659    
+ AT NODE                 7           8
+
+ MINIMUM         1.5759E-03  0.1149    
+ AT NODE                 7           7
+
+
+                                INCREMENT    12 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  3.296E-03,  FRACTION OF STEP COMPLETED  0.318    
+ STEP TIME COMPLETED       0.318    ,  TOTAL TIME COMPLETED        0.318    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9654609E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6919633E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1335508E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9490869E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.4008362E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.7101172E-04  0.0000000E+00  0.0000000E+00 
+         7      5.2211622E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.1255145E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4104572E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.5924072E-03  1.1610823E-01 
+         8      1.5924072E-03  2.6864084E-01 
+         9      1.5924072E-03  1.6781157E-01 
+
+ MAXIMUM         1.5924E-03  0.2686    
+ AT NODE                 7           8
+
+ MINIMUM         1.5924E-03  0.1161    
+ AT NODE                 7           7
+
+
+                                INCREMENT    13 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  8.240E-04,  FRACTION OF STEP COMPLETED  0.319    
+ STEP TIME COMPLETED       0.319    ,  TOTAL TIME COMPLETED        0.319    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9612991E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6909571E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1306832E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9484386E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.3993941E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.7016611E-04  0.0000000E+00  0.0000000E+00 
+         7      5.2211622E-02  2.5339828E-07  0.0000000E+00  0.0000000E+00 
+         8      8.1255145E-02  4.8341402E-07  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4059056E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.5965271E-03  1.1640862E-01 
+         8      1.5965271E-03  2.6933587E-01 
+         9      1.5965271E-03  1.6824573E-01 
+
+ MAXIMUM         1.5965E-03  0.2693    
+ AT NODE                 7           8
+
+ MINIMUM         1.5965E-03  0.1164    
+ AT NODE                 7           7
+
+
+                                INCREMENT    14 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  8.240E-04,  FRACTION OF STEP COMPLETED  0.320    
+ STEP TIME COMPLETED       0.320    ,  TOTAL TIME COMPLETED        0.320    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9569966E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6899280E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1278033E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9477143E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.3977459E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.6931025E-04  0.0000000E+00  0.0000000E+00 
+         7      5.2359339E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.1432710E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.4019068E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.6006470E-03  1.1669923E-01 
+         8      1.6006470E-03  2.7001156E-01 
+         9      1.6006470E-03  1.6868071E-01 
+
+ MAXIMUM         1.6006E-03  0.2700    
+ AT NODE                 7           8
+
+ MINIMUM         1.6006E-03  0.1167    
+ AT NODE                 7           7
+
+
+                                INCREMENT    15 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  1.236E-03,  FRACTION OF STEP COMPLETED  0.321    
+ STEP TIME COMPLETED       0.321    ,  TOTAL TIME COMPLETED        0.321    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9509479E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6884458E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1234856E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9466843E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.3954163E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.6804882E-04  0.0000000E+00  0.0000000E+00 
+         7      5.2480153E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.1574268E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.3953055E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.6068268E-03  1.1714185E-01 
+         8      1.6068268E-03  2.7103846E-01 
+         9      1.6068268E-03  1.6933261E-01 
+
+ MAXIMUM         1.6068E-03  0.2710    
+ AT NODE                 7           8
+
+ MINIMUM         1.6068E-03  0.1171    
+ AT NODE                 7           7
+
+
+                                INCREMENT    16 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  1.854E-03,  FRACTION OF STEP COMPLETED  0.323    
+ STEP TIME COMPLETED       0.323    ,  TOTAL TIME COMPLETED        0.323    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9413970E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6861441E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1169615E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9451266E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.3919073E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.6612049E-04  0.0000000E+00  0.0000000E+00 
+         7      5.2649569E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.1777253E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.3855680E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.6160965E-03  1.1780632E-01 
+         8      1.6160965E-03  2.7257974E-01 
+         9      1.6160965E-03  1.7031043E-01 
+
+ MAXIMUM         1.6161E-03  0.2726    
+ AT NODE                 7           8
+
+ MINIMUM         1.6161E-03  0.1178    
+ AT NODE                 7           7
+
+
+                                INCREMENT    17 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  1.854E-03,  FRACTION OF STEP COMPLETED  0.325    
+ STEP TIME COMPLETED       0.325    ,  TOTAL TIME COMPLETED        0.325    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9318918E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6838448E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1104036E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9435614E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.3883778E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.6418735E-04  0.0000000E+00  0.0000000E+00 
+         7      5.2822835E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.1983752E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.3757261E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.6253662E-03  1.1847043E-01 
+         8      1.6253662E-03  2.7412033E-01 
+         9      1.6253662E-03  1.7128827E-01 
+
+ MAXIMUM         1.6254E-03  0.2741    
+ AT NODE                 7           8
+
+ MINIMUM         1.6254E-03  0.1185    
+ AT NODE                 7           7
+
+
+                                INCREMENT    18 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  1.854E-03,  FRACTION OF STEP COMPLETED  0.327    
+ STEP TIME COMPLETED       0.327    ,  TOTAL TIME COMPLETED        0.327    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9223378E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6815332E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.1038084E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9419873E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.3848283E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.6224348E-04  0.0000000E+00  0.0000000E+00 
+         7      5.2997200E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.2191516E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.3658258E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.6346359E-03  1.1913434E-01 
+         8      1.6346359E-03  2.7566053E-01 
+         9      1.6346359E-03  1.7226613E-01 
+
+ MAXIMUM         1.6346E-03  0.2757    
+ AT NODE                 7           8
+
+ MINIMUM         1.6346E-03  0.1191    
+ AT NODE                 7           7
+
+
+                                INCREMENT    19 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  2.781E-03,  FRACTION OF STEP COMPLETED  0.330    
+ STEP TIME COMPLETED       0.330    ,  TOTAL TIME COMPLETED        0.330    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9079079E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6780417E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.0938454E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9396096E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.3794667E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.5930716E-04  0.0000000E+00  0.0000000E+00 
+         7      5.3260590E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.2505363E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.3508693E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.6485405E-03  1.2012981E-01 
+         8      1.6485405E-03  2.7797007E-01 
+         9      1.6485405E-03  1.7373295E-01 
+
+ MAXIMUM         1.6485E-03  0.2780    
+ AT NODE                 7           8
+
+ MINIMUM         1.6485E-03  0.1201    
+ AT NODE                 7           7
+
+
+                                INCREMENT    20 SUMMARY
+
+
+ TIME INCREMENT COMPLETED  1.043E-03,  FRACTION OF STEP COMPLETED  0.331    
+ STEP TIME COMPLETED       0.331    ,  TOTAL TIME COMPLETED        0.331    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR ALL NODES
+  
+       NODE FOOT-  U3             UR1            RF3            RM1          
+            NOTE
+  
+         1      4.0000000E-01 -9.9024688E-04  0.0000000E+00  0.0000000E+00 
+         2      3.5000000E-01 -1.6767253E-03  0.0000000E+00  0.0000000E+00 
+         3      5.0000000E-02 -1.0900877E-04  0.0000000E+00  0.0000000E+00 
+         4      4.0000000E-01 -1.9387129E-03  0.0000000E+00  0.0000000E+00 
+         5      2.5000000E-01 -2.3774445E-03  0.0000000E+00  0.0000000E+00 
+         6      5.0000000E-02 -5.5819986E-04  0.0000000E+00  0.0000000E+00 
+         7      5.3360009E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         8      8.2623798E-02  0.0000000E+00  0.0000000E+00  0.0000000E+00 
+         9      5.0000000E-02 -3.3452266E-04  0.0000000E+00  0.0000000E+00 
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_TOP
+  
+       NODE FOOT-  U2             RF2          
+            NOTE
+  
+         7      1.6537547E-03  1.2050300E-01 
+         8      1.6537547E-03  2.7883591E-01 
+         9      1.6537547E-03  1.7428302E-01 
+
+ MAXIMUM         1.6538E-03  0.2788    
+ AT NODE                 7           8
+
+ MINIMUM         1.6538E-03  0.1205    
+ AT NODE                 7           7
+
+
+
+                              ANALYSIS COMPLETE
+                              WITH      2 ERROR MESSAGES ON THE MSG FILE
+                              AND      10 WARNING MESSAGES ON THE DAT FILE
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     0.60    
+       SYSTEM TIME (SEC)    =     0.30    
+       TOTAL CPU TIME (SEC) =     0.90    
+       WALLCLOCK TIME (SEC) =            1

@@ -1,0 +1,70 @@
+{
+  "schema": "METHOD_C_CASE3_PACKAGE302_PROSPECTIVE_CRITERIA_V1",
+  "frozen_before_stage_i_solver_runs": true,
+  "package_dir": "models/pandey_kumar_mode1/302_method_c_case3_uel_v2_r1",
+  "uel_filename": "f42_mixed_uel_v2.for",
+  "authorization_source": "HND-METHODC-CASE3-STAGEH-LOCAL-20261208-001",
+  "stage_h_kkt_tolerance_clarification": {
+    "finding_id": "H1-KKT-TOL-01",
+    "increment_1_stationarity_inf": 9.19337758920058e-07,
+    "increment_2_stationarity_inf": 9.932978061932829e-05,
+    "stage_h_diagnostic_limit": 1.0e-04,
+    "strict_1e7_comparison_status_inc2": "FAIL",
+    "classification": "Increment 2 converged only under relaxed 1e-4 diagnostic tolerance, not 1e-7 strict KKT convergence."
+  },
+  "I1_offline_verification": {
+    "primal_feasibility_tol": 1.0e-12,
+    "stationarity_inf_tol": 1.0e-12,
+    "complementarity_phi_inf_tol": 1.0e-12,
+    "fd_tangent_abs_tol": 1.0e-07,
+    "fd_tangent_rel_tol": 1.0e-07,
+    "disabled_parity_abs_tol": 1.0e-14,
+    "history_overshoot_pollution_tol": 1.0e-14,
+    "rollback_state_diff_tol": 1.0e-14
+  },
+  "I2_unconstrained_baseline_parity": {
+    "note": "Exact floating-point equivalence target between 6-property f42_mixed_uel_v2.for (disabled mode) and frozen CE8D5EDC... without claiming bitwise solver output equality.",
+    "max_u3_diff_tol": 1.0e-10,
+    "max_u12_diff_tol": 1.0e-10,
+    "max_rf2_diff_tol": 1.0e-10,
+    "max_h_gp_diff_tol": 1.0e-10,
+    "max_e_el_diff_tol": 1.0e-10,
+    "max_e_fr_diff_tol": 1.0e-10
+  },
+  "I3_constrained_static_reference_probe": {
+    "lower_bound_feasibility_tol": 1.0e-09,
+    "upper_bound_feasibility_tol": 1.0e-09,
+    "irreversibility_non_healing_tol": 1.0e-09,
+    "stationarity_inf_tol_kN": 1.0e-07,
+    "complementarity_phi_inf_tol": 1.0e-07,
+    "free_set_multiplier_inf_tol_kN": 1.0e-07,
+    "mechanical_nodal_equilibrium_inf_tol_kN": 1.0e-07,
+    "pdas_reference_u3_diff_tol": 1.0e-07,
+    "pdas_reference_lam_diff_tol_kN": 1.0e-07
+  },
+  "I4_continuous_riks_constraint_probe": {
+    "min_accepted_increments": 5,
+    "lower_bound_feasibility_tol": 1.0e-08,
+    "upper_bound_feasibility_tol": 1.0e-08,
+    "irreversibility_non_healing_tol": 1.0e-08,
+    "stationarity_inf_tol_kN": 1.0e-07,
+    "complementarity_phi_inf_tol": 1.0e-07,
+    "free_set_multiplier_inf_tol_kN": 1.0e-07,
+    "dynamic_active_set_transitions_required": true
+  },
+  "I5_cutback_and_state_commit_probe": {
+    "min_rejected_attempts_or_cutbacks": 1,
+    "committed_lb_violation_on_rollback_tol": 1.0e-12,
+    "committed_history_overshoot_pollution_tol": 1.0e-12,
+    "abq_restart_supported": false
+  },
+  "I6_conditional_case3_checkpoint": {
+    "prerequisite": "All I1..I5 gates PASS and authenticated donor nodal field satisfies 0 <= d_lb <= 1",
+    "hold_force_continuity_pct_max": 5.0,
+    "lower_bound_feasibility_tol": 1.0e-07,
+    "upper_bound_feasibility_tol": 1.0e-07,
+    "irreversibility_non_healing_tol": 1.0e-07,
+    "stationarity_inf_tol_kN": 1.0e-06,
+    "complementarity_phi_inf_tol": 1.0e-06
+  }
+}

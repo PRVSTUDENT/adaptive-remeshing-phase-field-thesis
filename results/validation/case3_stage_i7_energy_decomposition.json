@@ -1,0 +1,53 @@
+{
+  "audit_id": "STAGE_I7_OFFLINE_ENERGY_DECOMPOSITION",
+  "execution": {
+    "abaqus_runs": 0,
+    "datachecks": 0,
+    "hpc_submissions": 0,
+    "ssh": 0
+  },
+  "energy_attribution_01_c50b_decomposition": {
+    "chronological_all_13_inc_w_ext_kNmm": 0.013866457043779529,
+    "chronological_all_13_inc_de_el_kNmm": -0.04238533,
+    "chronological_all_13_inc_r_mech_kNmm": 0.056251787043779526,
+    "chronological_all_13_inc_de_fr_kNmm": 0.028865760000000018,
+    "chronological_all_13_inc_residual_kNmm": 0.027386027043779508,
+    "saved_4_odb_frames_increments": [
+      1,
+      5,
+      10,
+      13
+    ],
+    "saved_4_odb_frames_w_ext_trapezoid_kNmm": 0.01391810385755603,
+    "saved_4_odb_frames_r_mech_from_wext_kNmm": 0.056303433857556026,
+    "saved_4_odb_frames_centroid_integral_r_mech_kNmm": 0.04428175,
+    "total_01_discrepancy_kNmm": 0.011970037043779524,
+    "component_w_ext_13inc_vs_4frame_quadrature_kNmm": -5.164681377649999e-05,
+    "component_4frame_centroid_trapezoid_vs_sparse_wext_kNmm": 0.012021683857556024,
+    "physical_interpretation": "Because PK_C3_PHASE4B_C50_B_AUTH_U3.odb saved only 4 Step-2 field frames (*OUTPUT, FIELD, FREQUENCY=5: Step1-End plus Step2 inc 5, 10, 13) across a 13-increment RIKS curve with softening/reversal between saved frames, 4-frame trapezoidal integration omits sub-interval RIKS path work (-0.000052 kN*mm) and sub-interval nonlinear variation of (1-D_avg)*psi_0*d(D_avg) (+0.012022 kN*mm), accounting together identically for 0.011970 kN*mm."
+  },
+  "energy_attribution_02_c49_consistency": {
+    "c49_auth_step2_w_ext_kNmm": 0.019660970080638027,
+    "c49_auth_step2_de_el_kNmm": -0.08943014000000002,
+    "c49_auth_step2_r_mech_kNmm": 0.10909111008063804,
+    "c49_auth_step2_de_fr_kNmm": 0.05727399,
+    "c49_auth_step2_residual_kNmm": 0.051817120080638046,
+    "narrative_typo_corrected_in_h3_audit_script": true
+  },
+  "energy_attribution_03_exact_uel_constitutive_equations": {
+    "plane_strain_lame_params": {
+      "C12_0": "lambda = E*nu / ((1 + nu)*(1 - 2*nu))",
+      "C33_0": "mu = E / (2*(1 + nu))",
+      "C11_0": "lambda + 2*mu = E*(1 - nu) / ((1 + nu)*(1 - 2*nu))"
+    },
+    "implemented_POS_M_lines_524_525_795_796": "POS_M = 0.5*lambda*(max(0, eps_11 + eps_22))^2 + mu*(eps_11^2 + eps_22^2 + 2*eps_12^2)",
+    "exact_undeg_isotropic_psi_0": "psi_0 = 0.5*lambda*(eps_11 + eps_22)^2 + mu*(eps_11^2 + eps_22^2 + 2*eps_12^2)",
+    "is_exact_spectral_Miehe_split": false,
+    "distinction": "POS_M omits only the compressive volumetric Lame term 0.5*lambda*<tr(eps)>_-^2 when tr(eps) < 0, while retaining the FULL unsplit shear/normal norm mu*(eps:eps) (including negative principal strain components). For tr(eps) >= 0, POS_M == psi_0 identically.",
+    "mechanical_centroid_degradation_derivative": "Psi_el,e(u, d_bar_e) = ((1 - d_bar_e)^2 + k) * sum_gp w_gp * psi_0(eps_gp), where d_bar_e = (1/m)*sum_{a=1..m} d_a. Hence the exact variational derivative is dPsi_el,e/dd_a = -(2/m)*(1 - d_bar_e)*sum_gp w_gp*psi_0(eps_gp).",
+    "mismatch_with_implemented_phase_residual": "Implemented JTYPE=1/3 solves (K_frac + sum_e sum_gp w_gp*2*H_gp*N*N^T) d = sum_e sum_gp w_gp*2*H_gp*N, using nodal-interpolated D_PT and irreversible Gauss-point history H_gp >= POS_M instead of centroid-degraded instantaneous -(2/m)*(1-d_bar_e)*psi_0, plus staggered single-pass lag and baseline Newton trial-iterate H accumulation (UEL-HISTORY-TRIAL-01).",
+    "kkt_constraint_work_note": "In Package 302 UEL-v2 (JTYPE=5), ENERGY(1..8)=0 identically: Lagrange multipliers enforce box complementarity on d without injecting artificial multiplier work into ALLSE/fracture energy balance."
+  },
+  "energy_gate_status": "OPEN_NON_CONSERVATIVE_IN_ADVANCING_SOFTENING_STEP",
+  "proposed_future_energy_consistent_variant_design_not_implemented": "If separate energy closure is later authorized, replace centroid D_AVG in JTYPE=2/4 with GP-wise degradation g(N_vec . d), align driving energy psi_+ degradation split with mechanical stiffness split, and compare monolithic/staggered residual balance on Stage I benchmark."
+}
