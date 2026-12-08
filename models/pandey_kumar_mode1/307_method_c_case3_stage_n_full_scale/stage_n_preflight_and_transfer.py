@@ -24,11 +24,17 @@ Pure-offline Stage N0/N1/N2 hardening module closing all Stage M review findings
 
 from __future__ import division, print_function
 
+import ctypes
 import importlib.util
+import json
 import math
 import os
 import re
+import shutil
+import subprocess
 import sys
+import threading
+import time
 
 import numpy as np
 
@@ -36,6 +42,50 @@ PKG307_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(PKG307_DIR, "..", "..", ".."))
 PKG305_DIR = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "305_method_c_case3_stage_l_full_scale")
 PKG306_DIR = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "306_method_c_case3_stage_m_full_scale")
+
+STAGE_N_RUN_BASE = r"D:\mc3_local\stage_n"
+STAGE_N_LEDGER_PATH = os.path.join(STAGE_N_RUN_BASE, "stage_n_once_only_ledger.json")
+STAGE_N_ALLOWED_RESERVATION_KEYS = ("N1_DC", "N1_SOLVE", "N2_DC", "N2_SOLVE")
+STAGE_N_CRITERIA_PATH = os.path.join(PKG307_DIR, "PROSPECTIVE_ACCEPTANCE_CRITERIA.json")
+DEFAULT_M1_MSG_SAMPLE = os.path.join(
+    REPO_ROOT, "results", "validation", "evidence_stage_m_package306",
+    "m1_dc_coord_precision_fail_no_retry", "PK_C3_STAGE_M1_C0_CONSTR_DC_msg.txt",
+)
+DEFAULT_M1_STDOUT_SAMPLE = os.path.join(
+    REPO_ROOT, "results", "validation", "evidence_stage_m_package306",
+    "m1_dc_coord_precision_fail_no_retry", "PK_C3_STAGE_M1_C0_CONSTR_DC_wrapper_stdout.txt",
+)
+
+PROTECTED_ARTIFACTS_SHA256 = {
+    "frozen_uel_290": (
+        os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "290_method_c_case3", "f42_mixed_uel.for"),
+        "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    ),
+    "capacity_uel_root": (
+        os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "f42_mixed_uel.for"),
+        "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+    ),
+    "shared_gp_engine": (
+        os.path.join(REPO_ROOT, "scripts", "state_transfer", "isoparametric_gp_transfer.py"),
+        "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    ),
+    "pkg303_uel_v3": (
+        os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "303_method_c_case3_uel_v3_r1", "f42_mixed_uel_v3.for"),
+        "D594E41B565FE189D196FF1B11BB6B58961A652EF43AB46B20133586C7B18018",
+    ),
+    "pkg304_uel_v3_r2": (
+        os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "304_method_c_case3_uel_v3_r2", "f42_mixed_uel_v3_r2.for"),
+        "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    ),
+    "legacy_case3_orchestrator_290": (
+        os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "290_method_c_case3", "case3_single_job_orchestrator.py"),
+        "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D",
+    ),
+}
+
+
+class LicenseEntitlementError(RuntimeError):
+    """Fail-closed exception raised whenever N0-LICENSE-01 is not satisfied."""
 
 
 def _load(name, path):
@@ -532,3 +582,424 @@ def build_stage_n2_transfer_manifest(
         },
         "n2_transfer_gate_pass": bool(raw_recv_lb_exact_0_1 and sampled_irrev_pass),
     }
+
+
+def verify_protected_artifacts_sha256():
+    """Verify live on-disk SHA-256 of every protected UEL, shared engine, and legacy reference."""
+    results = {}
+    all_ok = True
+    for name, (fpath, expected_sha) in PROTECTED_ARTIFACTS_SHA256.items():
+        if not os.path.isfile(fpath):
+            results[name] = {
+                "path": os.path.relpath(fpath, REPO_ROOT).replace("\\", "/"),
+                "expected_sha256": expected_sha,
+                "actual_sha256": None,
+                "match": False,
+                "reason": "missing_file",
+            }
+            all_ok = False
+            continue
+        actual = sl.compute_sha256(fpath)
+        ok = (actual.upper() == expected_sha.upper())
+        results[name] = {
+            "path": os.path.relpath(fpath, REPO_ROOT).replace("\\", "/"),
+            "expected_sha256": expected_sha,
+            "actual_sha256": actual,
+            "match": ok,
+        }
+        if not ok:
+            all_ok = False
+    return {"all_match": all_ok, "artifacts": results}
+
+
+def get_local_machine_resources(drive_path=r"D:\\"):
+    """Read-only live RAM and disk telemetry on Windows (zero solver launches)."""
+    class MEMORYSTATUSEX(ctypes.Structure):
+        _fields_ = [
+            ("dwLength", ctypes.c_ulong),
+            ("dwMemoryLoad", ctypes.c_ulong),
+            ("ullTotalPhys", ctypes.c_ulonglong),
+            ("ullAvailPhys", ctypes.c_ulonglong),
+            ("ullTotalPageFile", ctypes.c_ulonglong),
+            ("ullAvailPageFile", ctypes.c_ulonglong),
+            ("ullTotalVirtual", ctypes.c_ulonglong),
+            ("ullAvailVirtual", ctypes.c_ulonglong),
+            ("sullAvailExtendedVirtual", ctypes.c_ulonglong),
+        ]
+
+    ms = MEMORYSTATUSEX()
+    ms.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(ms))
+    du = shutil.disk_usage(drive_path)
+    return {
+        "ram_avail_gb": round(ms.ullAvailPhys / (1024.0 ** 3), 2),
+        "ram_total_gb": round(ms.ullTotalPhys / (1024.0 ** 3), 2),
+        "disk_path": drive_path,
+        "disk_free_gb": round(du.free / (1024.0 ** 3), 2),
+        "disk_total_gb": round(du.total / (1024.0 ** 3), 2),
+        "measured_at_utc": ml.utc_now_iso(),
+    }
+
+
+def reserve_stage_n_execution_once(ledger_path, reservation_key, metadata):
+    """
+    Stage N bounded once-only ledger (strictly separate from historical Stage M ledger):
+      - Allows ONLY N1_DC, N1_SOLVE, N2_DC, N2_SOLVE (max 2 DCs, max 2 solves);
+      - Enforces automatic_retry=False (raises on duplicate reservation);
+      - Preserves hpc_pbs_submissions_added=0, hpc_ssh_connections=0, cumulative_pbs=113.
+    """
+    if os.path.abspath(ledger_path) == os.path.abspath(ml.STAGE_M_LEDGER_PATH):
+        raise ValueError("Stage N ledger must be completely separate from historical Stage M ledger!")
+    if reservation_key not in STAGE_N_ALLOWED_RESERVATION_KEYS:
+        raise ValueError("Invalid Stage N reservation key %r (allowed: %r)" % (reservation_key, STAGE_N_ALLOWED_RESERVATION_KEYS))
+    os.makedirs(os.path.dirname(ledger_path), exist_ok=True)
+    if os.path.isfile(ledger_path):
+        data = json.load(open(ledger_path, "r", encoding="utf-8"))
+    else:
+        data = {
+            "stage": "STAGE_N_PACKAGE_307",
+            "automatic_retry": False,
+            "maximum_new_datachecks": 2,
+            "maximum_new_solver_launches": 2,
+            "hpc_pbs_submissions_added": 0,
+            "hpc_ssh_connections": 0,
+            "cumulative_pbs_submissions_preserved": 113,
+            "historical_stage_m_unused_budget_carried_over": False,
+            "reservations": {},
+        }
+    if reservation_key in data["reservations"]:
+        raise RuntimeError(
+            "Stage N once-only violation (automatic_retry=false): '%s' already reserved at %s"
+            % (reservation_key, data["reservations"][reservation_key].get("reserved_at_utc"))
+        )
+    dc_used = sum(1 for k in data["reservations"] if k.endswith("_DC"))
+    sl_used = sum(1 for k in data["reservations"] if k.endswith("_SOLVE"))
+    if reservation_key.endswith("_DC") and dc_used >= 2:
+        raise RuntimeError("Stage N datacheck budget exhausted (2/2)")
+    if reservation_key.endswith("_SOLVE") and sl_used >= 2:
+        raise RuntimeError("Stage N solver budget exhausted (2/2)")
+    rec = dict(metadata)
+    rec["reserved_at_utc"] = ml.utc_now_iso()
+    rec["status"] = "RESERVED_LAUNCHING"
+    data["reservations"][reservation_key] = rec
+    with open(ledger_path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2)
+    return rec
+
+
+def run_monitored_process_with_accepted_increment_watchdog(
+    cmd,
+    work_dir,
+    stdout_log_path,
+    sta_path=None,
+    inactivity_limit_s=7200.0,
+    total_wall_limit_s=28800.0,
+    poll_interval_s=1.0,
+    use_accepted_increment_watchdog=True,
+):
+    """
+    N0-WATCHDOG-01: Execute a child process with streamed logging and strict accepted-increment
+    inactivity monitoring. When use_accepted_increment_watchdog=True (mandatory for solves),
+    ONLY newly accepted rows in sta_path reset the inactivity timer; stdout output and rejected
+    'U' attempts in .sta NEVER reset the clock. Kills the full process tree on timeout.
+    """
+    os.makedirs(work_dir, exist_ok=True)
+    os.makedirs(os.path.dirname(stdout_log_path), exist_ok=True)
+    launch_epoch = time.time()
+    wd = AcceptedIncrementWatchdog(
+        launch_epoch=launch_epoch,
+        inactivity_limit_s=inactivity_limit_s,
+        total_wall_limit_s=total_wall_limit_s,
+    )
+    out_chunks = []
+    timed_out_reason = None
+    process_tree_terminated = False
+    accepted_count = 0
+
+    with open(stdout_log_path, "w", encoding="utf-8", newline="\n") as logf:
+        logf.write("# Launch UTC: %s\n# Cmd: %r\n" % (ml.utc_now_iso(), cmd))
+        logf.flush()
+        p = subprocess.Popen(
+            cmd,
+            cwd=work_dir,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            bufsize=1,
+            universal_newlines=True,
+            errors="replace",
+        )
+
+        def _reader():
+            for line in p.stdout:
+                out_chunks.append(line)
+                logf.write(line)
+                logf.flush()
+
+        t_rd = threading.Thread(target=_reader, daemon=True)
+        t_rd.start()
+
+        while p.poll() is None:
+            now = time.time()
+            if use_accepted_increment_watchdog:
+                st = wd.poll(sta_path, now)
+                accepted_count = st["accepted_increments"]
+                if st["expired"]:
+                    timed_out_reason = st["reason"]
+                    break
+            else:
+                if (now - launch_epoch) > total_wall_limit_s:
+                    timed_out_reason = "TOTAL_WALL_LIMIT_EXCEEDED_%.0fs" % total_wall_limit_s
+                    break
+            time.sleep(poll_interval_s)
+
+        if timed_out_reason is not None:
+            subprocess.call(
+                ["taskkill", "/PID", str(p.pid), "/T", "/F"],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            process_tree_terminated = True
+            logf.write("\n# TERMINATED_BY_WATCHDOG: %s at %s\n" % (timed_out_reason, ml.utc_now_iso()))
+            logf.flush()
+
+        t_rd.join(timeout=10.0)
+        rc = p.wait(timeout=15.0) if p.poll() is None else p.returncode
+
+    wall_s = time.time() - launch_epoch
+    return {
+        "returncode": int(rc),
+        "wall_s": float(wall_s),
+        "launch_epoch": float(launch_epoch),
+        "timed_out_reason": timed_out_reason,
+        "process_tree_terminated": bool(process_tree_terminated),
+        "accepted_increments_observed": int(accepted_count),
+        "stdout": "".join(out_chunks),
+        "stdout_log_path": stdout_log_path,
+    }
+
+
+def run_abaqus_stage_n_monitored(
+    work_dir,
+    abaqus_args,
+    stdout_log_path,
+    license_msg_sample_path=DEFAULT_M1_MSG_SAMPLE,
+    license_stdout_sample_path=DEFAULT_M1_STDOUT_SAMPLE,
+    authorized_org_patterns=None,
+    sta_path=None,
+    inactivity_limit_s=7200.0,
+    total_wall_limit_s=28800.0,
+    is_datacheck=False,
+):
+    """
+    Fail-closed Stage N Abaqus launcher:
+      1. Enforces N0-LICENSE-01 BEFORE any toolchain, ledger, or subprocess call;
+      2. Verifies protected UEL SHA-256 and zero orphan Abaqus solver processes;
+      3. Verifies strict ifx + MSVC link.exe toolchain;
+      4. Runs under AcceptedIncrementWatchdog (for solves) or bounded wall cap (for datacheck).
+    """
+    lic = verify_abaqus_license_entitlement_preflight(
+        msg_sample_path=license_msg_sample_path,
+        stdout_sample_path=license_stdout_sample_path,
+        authorized_org_patterns=authorized_org_patterns,
+    )
+    if not lic["licensed_execution_authorized"]:
+        raise LicenseEntitlementError(
+            "N0-LICENSE-01 BLOCKED BEFORE EXECUTION: %s" % ("; ".join(lic["reasons"]),)
+        )
+
+    prot = verify_protected_artifacts_sha256()
+    if not prot["all_match"]:
+        raise RuntimeError("Protected artifact hash mismatch before Stage N launch: %r" % (prot,))
+
+    orph = ml.check_no_orphan_abaqus_solvers()
+    if not orph["clean"]:
+        raise RuntimeError("Refusing launch while active Abaqus solver processes exist: %r" % (orph,))
+
+    tc = ml.verify_toolchain_strict(work_dir=work_dir)
+    if not tc["env_verified"]:
+        raise RuntimeError("Strict compiler/linker preflight failed before launch: %r" % (tc,))
+
+    bat_path = os.path.join(work_dir, "_run_stage_n_abq.bat")
+    arg_str = subprocess.list2cmdline(abaqus_args)
+    with open(bat_path, "w", encoding="utf-8", newline="\r\n") as bf:
+        bf.write("@echo off\n")
+        bf.write('set "VS2022INSTALLDIR=%s"\n' % ml.VS2022_INSTALL_DIR)
+        bf.write('call "%s" intel64 vs2022 > nul\n' % ml.ONEAPI_SETVARS_BAT)
+        bf.write("if errorlevel 1 exit /b 91\n")
+        bf.write("abaqus %s\n" % arg_str)
+        bf.write("exit /b %ERRORLEVEL%\n")
+
+    res = run_monitored_process_with_accepted_increment_watchdog(
+        cmd=["cmd.exe", "/c", bat_path],
+        work_dir=work_dir,
+        stdout_log_path=stdout_log_path,
+        sta_path=sta_path,
+        inactivity_limit_s=inactivity_limit_s,
+        total_wall_limit_s=total_wall_limit_s,
+        use_accepted_increment_watchdog=(not is_datacheck),
+    )
+    res["toolchain"] = tc
+    res["license_preflight"] = lic
+    return res
+
+
+def build_stage_n1_step_lines():
+    """Frozen Stage N1 step definition: Step-1 STATIC 0.05 mm -> Step-2 RIKS 0.0575 mm target."""
+    return [
+        "** ----------------------------------------------------------",
+        "** STEP 1: Pre-critical constrained STATIC to u2 = 0.0500 mm",
+        "** ----------------------------------------------------------",
+        "*STEP, NAME=Step-1, NLGEOM=NO, INC=100, UNSYMM=YES",
+        "*STATIC",
+        "0.05, 1.0, 1.0E-06, 0.05",
+        "*CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT",
+        "1.0E-08, 1.0E-08",
+        "*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION",
+        "1.0E-08, 1.0E-08",
+        "*BOUNDARY",
+        "N_LOWER_HOLE, 1, 2, 0.0",
+        "N_UPPER_HOLE, 1, 1, 0.0",
+        "N_RP, 1, 1, 0.0",
+        "N_RP, 2, 2, 0.0500000000",
+        "*FILE FORMAT, ASCII",
+        "*NODE FILE, FREQUENCY=1",
+        "U, RF",
+        "*OUTPUT, FIELD, FREQUENCY=1",
+        "*NODE OUTPUT",
+        "U, UR, RF, RM",
+        "*ELEMENT OUTPUT, ELSET=umatelem",
+        "S, MISESERI, MISESAVG, EVOL, SDV",
+        "*NODE PRINT, FREQ=1, NSET=N_RP",
+        "U1, U2, RF1, RF2",
+        "*END STEP",
+        "** ----------------------------------------------------------",
+        "** STEP 2: Continuous constrained RIKS past peak to u2 = 0.0575 mm",
+        "** ----------------------------------------------------------",
+        "*STEP, NAME=Step-2, NLGEOM=NO, INC=250, UNSYMM=YES",
+        "*STATIC, RIKS",
+        "0.04, 1.0, 1.0E-07, 0.04, 1.0, 999999, 2, 0.0575000000",
+        "*CONTROLS, PARAMETERS=TIME INCREMENTATION",
+        "8, 12",
+        "*CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT",
+        "1.0E-08, 1.0E-08",
+        "*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION",
+        "1.0E-08, 1.0E-08",
+        "*BOUNDARY",
+        "N_LOWER_HOLE, 1, 2, 0.0",
+        "N_UPPER_HOLE, 1, 1, 0.0",
+        "N_RP, 1, 1, 0.0",
+        "N_RP, 2, 2, 0.0650000000",
+        "*NODE FILE, FREQUENCY=1",
+        "U, RF",
+        "*OUTPUT, FIELD, FREQUENCY=1",
+        "*NODE OUTPUT",
+        "U, UR, RF, RM",
+        "*ELEMENT OUTPUT, ELSET=umatelem",
+        "S, MISESERI, MISESAVG, EVOL, SDV",
+        "*NODE PRINT, FREQ=1, NSET=N_RP",
+        "U1, U2, RF1, RF2",
+        "*END STEP",
+    ]
+
+
+def run_stage_n0_preflight_audit(
+    orig_c0_inp=r"D:\mc3_local\full_run\PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+    staged_n1_inp_path=None,
+    msg_sample_path=DEFAULT_M1_MSG_SAMPLE,
+    stdout_sample_path=DEFAULT_M1_STDOUT_SAMPLE,
+    authorized_org_patterns=None,
+    check_toolchain=True,
+):
+    """
+    Complete pure-offline Stage N0 preflight audit (0 Abaqus launches, 0 HPC submissions):
+      1. N0-LICENSE-01 entitlement check;
+      2. Protected artifact SHA-256 verification against disk;
+      3. Frozen Stage N PROSPECTIVE_ACCEPTANCE_CRITERIA.json verification;
+      4. Live local RAM, disk, orphan Abaqus solver check, and strict ifx/MSVC link check;
+      5. Disjoint Stage N directory verification (separate from Stage L & Stage M);
+      6. Full-geometry 4,671-elem high-precision N1 deck generation & N0-DECK-01 strict audit.
+    """
+    crit = json.load(open(STAGE_N_CRITERIA_PATH, "r", encoding="utf-8"))
+    crit_sha = sl.compute_sha256(STAGE_N_CRITERIA_PATH)
+    lic = verify_abaqus_license_entitlement_preflight(
+        msg_sample_path=msg_sample_path,
+        stdout_sample_path=stdout_sample_path,
+        authorized_org_patterns=authorized_org_patterns,
+    )
+    prot = verify_protected_artifacts_sha256()
+    res_sys = get_local_machine_resources(r"D:\\")
+    orph = ml.check_no_orphan_abaqus_solvers()
+    tc = ml.verify_toolchain_strict() if check_toolchain else {"env_verified": None, "skipped": True}
+
+    n1_dir = crit["N1_constrained_coarse_donor"]["run_dir"]
+    n2_dir = crit["N2_causal_remesh_and_transfer"]["run_dir"]
+    disjoint_dirs_ok = (
+        os.path.abspath(n1_dir) != os.path.abspath(r"D:\mc3_local\stage_l\l1_c0_constr")
+        and os.path.abspath(n1_dir) != os.path.abspath(r"D:\mc3_local\stage_m\m1_c0_constr")
+        and os.path.abspath(n1_dir) != os.path.abspath(n2_dir)
+    )
+
+    if staged_n1_inp_path is None:
+        staged_n1_inp_path = os.path.join(n1_dir, crit["N1_constrained_coarse_donor"]["job_name"] + ".inp")
+    os.makedirs(os.path.dirname(staged_n1_inp_path), exist_ok=True)
+
+    mesh = sl.parse_case3_mesh_and_sets_from_inp(orig_c0_inp)
+    nodes, quads, tris, nsets, equations = mesh["nodes"], mesh["quads"], mesh["tris"], mesh["nsets"], mesh["equations"]
+    phase_nids = sorted(set(n for c in list(quads.values()) + list(tris.values()) for n in c))
+    props_mat = (0.2850, 0.002280, 210.0, 0.30, 1.0e-7)
+    h_zero = {(e, g): 0.0 for e in quads for g in range(1, 5)}
+    h_zero.update({(e, 1): 0.0 for e in tris})
+    lb0 = {n: 0.0 for n in phase_nids}
+    ub1 = {n: 1.0 for n in phase_nids}
+
+    ml.write_case3_full_scale_v3_r2_deck_hp(
+        staged_n1_inp_path,
+        nodes, quads, tris, nsets, equations,
+        props_mat, h_zero, build_stage_n1_step_lines(), lb0, ub1,
+        pen_c=1.0, commit_stat_tol=1.0e-6, commit_feas_tol=1.0e-7, snapshot_flag=1,
+        heading="PK_C3_STAGE_N1_C0_CONSTR: FULL-GEOMETRY CONSTRAINED C0 DONOR (PKG307 16-DIGIT HP)",
+    )
+    deck_val = validate_serialized_stage_n_deck_strict(
+        staged_n1_inp_path, expected_n_phys=4671, expected_n_u5=4812, max_coord_err=1.0e-12
+    )
+
+    non_license_ok = bool(
+        prot["all_match"]
+        and orph["clean"]
+        and (tc["env_verified"] is True if check_toolchain else True)
+        and disjoint_dirs_ok
+        and deck_val["strict_deck_valid"]
+        and res_sys["ram_avail_gb"] >= 4.0
+        and res_sys["disk_free_gb"] >= 10.0
+    )
+    ready_live = bool(non_license_ok and lic["licensed_execution_authorized"])
+    return {
+        "preflight_timestamp_utc": ml.utc_now_iso(),
+        "execution_counts": {
+            "abaqus_datachecks_launched": 0,
+            "abaqus_solves_launched": 0,
+            "hpc_pbs_submissions": 0,
+            "hpc_ssh_connections": 0,
+            "cumulative_pbs_submissions_preserved": 113,
+        },
+        "criteria_sha256": crit_sha,
+        "license_entitlement_N0_LICENSE_01": lic,
+        "protected_artifacts_integrity": prot,
+        "machine_resources": res_sys,
+        "orphan_abaqus_check": orph,
+        "toolchain_check": tc,
+        "disjoint_stage_n_dirs_ok": disjoint_dirs_ok,
+        "full_scale_n1_deck_audit_N0_DECK_01": {
+            "orig_c0_inp_sha256": sl.compute_sha256(orig_c0_inp),
+            "staged_n1_inp_path": staged_n1_inp_path,
+            "validation": deck_val,
+        },
+        "non_license_n0_preflight_pass": non_license_ok,
+        "ready_for_live_execution": ready_live,
+        "overall_status": "READY_FOR_STAGE_N1" if ready_live else (
+            "BLOCKED_ON_N0_LICENSE_01_NON_LICENSE_PREFLIGHT_PASS" if non_license_ok else "PREFLIGHT_FAILED"
+        ),
+    }
+

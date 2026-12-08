@@ -21,6 +21,7 @@ covering every single Stage M review finding:
 
 import hashlib
 import importlib.util
+import json
 import os
 import sys
 import time
@@ -251,3 +252,165 @@ def test_m3_provenance_02_peak_01_mesh_02_and_connectivity_03(tmp_path):
             canonical_mesh_sha256="E" * 64, raw_mesh_sha256="F" * 64, connected_crack_report=crack_fake,
             solver_completed=True, scientific_gates_passed=True,
         )
+
+
+def test_n0_watchdog_live_process_tree_kill_on_rejected_u_only_sta(tmp_path):
+    """N0-WATCHDOG-01: Live non-Abaqus child emitting stdout + U-only .sta rows MUST be killed on inactivity."""
+    sta_p = tmp_path / "dummy.sta"
+    log_p = tmp_path / "dummy_stdout.log"
+    script_p = tmp_path / "chatter_dummy.py"
+    script_p.write_text(
+        "import sys, time\n"
+        "sta = sys.argv[1]\n"
+        "with open(sta, 'w', encoding='utf-8') as f:\n"
+        "    f.write('SUMMARY OF JOB INFORMATION:\\n')\n"
+        "for k in range(1, 50):\n"
+        "    print(f'chatter line {k}', flush=True)\n"
+        "    with open(sta, 'a', encoding='utf-8') as f:\n"
+        "        f.write(f'  2   1  {k}U    0    2    2   0.001   0.001   1e-4\\n')\n"
+        "    time.sleep(0.2)\n",
+        encoding="utf-8",
+    )
+    res = npf.run_monitored_process_with_accepted_increment_watchdog(
+        cmd=[sys.executable, str(script_p), str(sta_p)],
+        work_dir=str(tmp_path),
+        stdout_log_path=str(log_p),
+        sta_path=str(sta_p),
+        inactivity_limit_s=1.2,
+        total_wall_limit_s=10.0,
+        poll_interval_s=0.2,
+        use_accepted_increment_watchdog=True,
+    )
+    assert res["process_tree_terminated"] is True
+    assert res["timed_out_reason"] is not None
+    assert "ACCEPTED_INCREMENT_INACTIVITY" in res["timed_out_reason"]
+    assert res["accepted_increments_observed"] == 0
+    assert "chatter line 1" in res["stdout"]
+    assert "TERMINATED_BY_WATCHDOG" in log_p.read_text(encoding="utf-8")
+
+
+def test_stage_n_ledger_isolation_and_license_block_before_launch(tmp_path):
+    """Stage N ledger must be isolated from Stage M, enforce once-only & caps, and launcher must fail-closed on N0-LICENSE-01."""
+    # Reject Stage M ledger path
+    with pytest.raises(ValueError, match="Stage M"):
+        npf.reserve_stage_n_execution_once(npf.ml.STAGE_M_LEDGER_PATH, "N1_DC", {"job_name": "X"})
+
+    led = str(tmp_path / "stage_n_once_only_ledger.json")
+    with pytest.raises(ValueError, match="Invalid Stage N"):
+        npf.reserve_stage_n_execution_once(led, "N3_SOLVE", {"job_name": "X"})
+
+    npf.reserve_stage_n_execution_once(led, "N1_DC", {"job_name": "PK_C3_STAGE_N1_C0_CONSTR_DC"})
+    with pytest.raises(RuntimeError, match="automatic_retry=false"):
+        npf.reserve_stage_n_execution_once(led, "N1_DC", {"job_name": "PK_C3_STAGE_N1_C0_CONSTR_DC"})
+
+    data = json.load(open(led, "r", encoding="utf-8"))
+    assert data["hpc_pbs_submissions_added"] == 0
+    assert data["cumulative_pbs_submissions_preserved"] == 113
+    assert data["historical_stage_m_unused_budget_carried_over"] is False
+
+    # Fail-closed N0-LICENSE-01 before spawning ANY Abaqus subprocess
+    with pytest.raises(npf.LicenseEntitlementError, match="N0-LICENSE-01"):
+        npf.run_abaqus_stage_n_monitored(
+            work_dir=str(tmp_path),
+            abaqus_args=["job=SHOULD_NEVER_RUN"],
+            stdout_log_path=str(tmp_path / "never.log"),
+        )
+
+
+def test_stage_n1_runner_fail_closed_execute_and_offline_preflight(tmp_path):
+    """run_case3_stage_n1_c0_constr.py --execute MUST exit 3 with 0 Abaqus launches; --preflight-only passes all non-license gates."""
+    n1_mod = _load("test_n1_runner", os.path.join(REPO_ROOT, "scripts", "validation", "run_case3_stage_n1_c0_constr.py"))
+    res_exec = n1_mod.execute_stage_n1()
+    assert res_exec["status"] == "BLOCKED_N0_LICENSE_01"
+    assert res_exec["reservations_created"] == 0
+    assert res_exec["abaqus_launches"] == 0
+
+    out_pref = str(tmp_path / "n0_preflight.json")
+    rep = n1_mod.run_preflight_only(out_json=out_pref, check_toolchain=False)
+    assert rep["execution_counts"]["abaqus_datachecks_launched"] == 0
+    assert rep["execution_counts"]["abaqus_solves_launched"] == 0
+    assert rep["execution_counts"]["hpc_pbs_submissions"] == 0
+    assert rep["execution_counts"]["cumulative_pbs_submissions_preserved"] == 113
+    assert rep["protected_artifacts_integrity"]["all_match"] is True
+    assert rep["full_scale_n1_deck_audit_N0_DECK_01"]["validation"]["strict_deck_valid"] is True
+    assert rep["full_scale_n1_deck_audit_N0_DECK_01"]["validation"]["max_dx_mm"] <= 1.0e-12
+    assert rep["full_scale_n1_deck_audit_N0_DECK_01"]["validation"]["max_dy_mm"] <= 1.0e-12
+    assert rep["non_license_n0_preflight_pass"] is True
+    assert rep["ready_for_live_execution"] is False
+    assert rep["overall_status"] == "BLOCKED_ON_N0_LICENSE_01_NON_LICENSE_PREFLIGHT_PASS"
+
+
+def test_stage_n2_donor_gate_and_signed_energy_decomposition(tmp_path):
+    """N2 donor gate must reject K2, clipped/out-of-[0,1] donors, tampered .npz hashes; energy decomposition preserves signed RIKS work."""
+    import numpy as np
+    n2_mod = _load("test_n2_runner", os.path.join(REPO_ROOT, "scripts", "validation", "run_case3_stage_n2_c1_constr.py"))
+
+    npz_ok = tmp_path / "n1_ok.npz"
+    np.savez(npz_ok, d_term=np.array([0.0, 0.35, 0.88, 1.0], dtype=np.float64))
+    sha_ok = npf.sl.compute_sha256(str(npz_ok))
+
+    # 1. Valid exact [0,1] N1 donor -> PASS
+    j_ok = tmp_path / "n1_ok.json"
+    j_ok.write_text(json.dumps({
+        "donor_source_class": "STAGE_N1_CONSTRAINED_AUTHENTIC",
+        "donor_eligibility_N1_ENDPOINT_AND_RAW_BOUNDS": {
+            "n1_endpoint_pass": True,
+            "exact_raw_0_1_admissible": True,
+            "n2_authorized_exact_raw": True,
+        },
+        "provenance": {
+            "terminal_donor_state_npz": str(npz_ok),
+            "terminal_donor_state_sha256": sha_ok,
+        },
+    }), encoding="utf-8")
+    assert n2_mod.validate_n2_donor_gate(str(j_ok))["eligible"] is True
+
+    # 2. Historical K2 donor -> REJECTED
+    j_k2 = tmp_path / "k2_bad.json"
+    j_k2.write_text(json.dumps({
+        "donor_source_class": "HISTORICAL_K2_UNCONSTRAINED",
+        "donor_eligibility_N1_ENDPOINT_AND_RAW_BOUNDS": {
+            "n1_endpoint_pass": True,
+            "exact_raw_0_1_admissible": True,
+            "n2_authorized_exact_raw": True,
+        },
+        "provenance": {"terminal_donor_state_npz": str(npz_ok), "terminal_donor_state_sha256": sha_ok},
+    }), encoding="utf-8")
+    g_k2 = n2_mod.validate_n2_donor_gate(str(j_k2))
+    assert g_k2["eligible"] is False and any("K2" in r for r in g_k2["reasons"])
+
+    # 3. Raw .npz damage 1.0 + 1e-9 even if JSON flag lied -> REJECTED!
+    npz_bad = tmp_path / "n1_bad_bounds.npz"
+    np.savez(npz_bad, d_term=np.array([0.0, 0.5, 1.0 + 1.0e-9], dtype=np.float64))
+    sha_bad = npf.sl.compute_sha256(str(npz_bad))
+    j_bad = tmp_path / "n1_bad.json"
+    j_bad.write_text(json.dumps({
+        "donor_source_class": "STAGE_N1_CONSTRAINED_AUTHENTIC",
+        "donor_eligibility_N1_ENDPOINT_AND_RAW_BOUNDS": {
+            "n1_endpoint_pass": True,
+            "exact_raw_0_1_admissible": True,
+            "n2_authorized_exact_raw": True,
+        },
+        "provenance": {"terminal_donor_state_npz": str(npz_bad), "terminal_donor_state_sha256": sha_bad},
+    }), encoding="utf-8")
+    g_bad = n2_mod.validate_n2_donor_gate(str(j_bad))
+    assert g_bad["eligible"] is False and any("N1-RAW-BOUNDS-01" in r for r in g_bad["reasons"])
+
+    # 4. Signed RIKS energy decomposition with displacement reversal
+    ed = n2_mod.compute_stage_n2_energy_decomposition(
+        donor_e_elas=0.10, donor_e_frac=0.05,
+        mapped_e_elas=0.101, mapped_e_frac=0.052,
+        hold_e_elas=0.099, hold_e_frac=0.053,
+        adv_chron_u2=[0.0575, 0.0600, 0.0590, 0.0675],  # includes reversal 0.0600 -> 0.0590!
+        adv_chron_rf2=[4.0, 3.8, 3.4, 3.0],
+        adv_end_e_elas=0.095, adv_end_e_frac=0.085,
+    )
+    expected_w = (
+        0.5 * (4.0 + 3.8) * (0.0600 - 0.0575)
+        + 0.5 * (3.8 + 3.4) * (0.0590 - 0.0600)  # negative signed work during snap-back!
+        + 0.5 * (3.4 + 3.0) * (0.0675 - 0.0590)
+    )
+    assert abs(ed["advancing_load_evolution_kNmm"]["signed_w_ext_adv"] - expected_w) < 1e-12
+    assert abs(ed["mapping_induced_change_kNmm"]["delta_e_total"] - 0.003) < 1e-12
+    assert abs(ed["fixed_load_reequilibration_change_kNmm"]["delta_e_total"] - (-0.001)) < 1e-12
+
