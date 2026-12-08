@@ -1,0 +1,389 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-STAGEM-LOCAL-20261208-001",
+  "correlation_id": "HND-METHODC-CASE3-STAGEM-LOCAL-20261208-001",
+  "task_id": "METHOD-C-CASE3-DEFECT-RESOLUTION-LOCAL-VALIDATION-20261207",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "f356839e04eb080cab48fc59b0ff735c78bfe82f",
+  "decision": "APPROVE",
+  "approval_scope": "CONDITIONAL_BOUNDED_STAGE_N_EXECUTION_ONLY",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "Stage M represents genuine execution-environment progress. The previous compiler-linker blocker has been resolved, Abaqus reached the actual user-element datacheck execution, and the launcher correctly prevented an invalid solver launch. The newly identified coordinate serialization defect is technically credible and the proposed high-precision correction addresses its root cause without changing the accepted Package 304 physics. However, the corrected deck has not yet passed a live Abaqus datacheck, no specimen-scale constrained nonlinear solution exists, and several additional acceptance-gate weaknesses were identified during direct source inspection. Approve bounded Stage N subject to the explicit pre-execution and conditional N2 requirements below. Do not treat this approval as full scientific validation of Package 306 or completion of Method C.",
+  "review_question_answers": {
+    "question_1": {
+      "decision": "APPROVE",
+      "classification": "M0_LIVE_NEGATIVE_PATH_VERIFIED_M1_FAILURE_CONFIRMED_HP_CORRECTION_ACCEPTED_FOR_TESTING",
+      "reason": "Direct inspection of the commit-pinned wrapper stdout, MSG file, execution ledger, Package 304 Fortran coordinate check and Package 306 high-precision writer establishes a coherent failure mechanism. The reported failure at JELEM 14014 is confirmed. The coordinate error of approximately 4.0e-6 mm exceeds the unchanged UEL tolerance of 1.0e-6 mm. Writing both nodal coordinates and initial solution state variables using %.15e is an appropriate correction. Live verification of the corrected deck remains pending."
+    },
+    "question_2": {
+      "decision": "APPROVE",
+      "classification": "M3_PARTIAL_OFFLINE_CORRECTION_ACCEPTED_WITH_REMAINING_FINDINGS",
+      "reason": "Direct source inspection confirms the implementation of perimeter-only adjacency, internal-hole-aware connectivity, renumbering-invariant mesh fingerprints, absolute reaction-force stopping criteria and current-frame crack-report binding. These are substantial improvements. Nevertheless, the provenance implementation and its integration into the production orchestrator are not sufficiently complete to authorize automatic physical-severance certification. Retain the additional findings below."
+    },
+    "question_3": {
+      "decision": "APPROVE",
+      "classification": "BOUNDED_STAGE_N_CONDITIONAL_AUTHORIZATION",
+      "reason": "The next scientifically informative operation is the constrained full-geometry donor simulation, followed conditionally by its first genuine adaptive remesh. No further broad UEL redesign is justified before obtaining this numerical evidence."
+    }
+  },
+  "evidence": [
+    {
+      "id": "M0-EVIDENCE-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/evidence_stage_m_package306/m1_dc_coord_precision_fail_no_retry/PK_C3_STAGE_M1_C0_CONSTR_DC_wrapper_stdout.txt",
+      "finding": "The preserved wrapper output shows successful progression through compilation, linking, input processing and entry into Abaqus/Standard datacheck. The previous unresolved linker failure is no longer the immediate blocker.",
+      "qualification": "The linker emitted LNK4210 warnings concerning the CRT section and possible static initializers or terminators. Therefore describe linking as successful with warnings, not warning-free."
+    },
+    {
+      "id": "M1-EVIDENCE-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/evidence_stage_m_package306/m1_dc_coord_precision_fail_no_retry/PK_C3_STAGE_M1_C0_CONSTR_DC_msg.txt",
+      "finding": "The MSG explicitly records ERROR: U5 coord mismatch JELEM: 14014, followed by termination from a user subroutine during datacheck. This is not a nonlinear convergence failure and provides no negative evidence concerning full-specimen equilibrium."
+    },
+    {
+      "id": "M1-EVIDENCE-02",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+      "finding": "The unchanged U5 initialization code compares COORDS(1,1) and COORDS(2,1) against SVARS(5) and SVARS(6), respectively, with a 1.D-6 tolerance and calls XIT on mismatch. The reported serialization defect is consistent with the implemented guard."
+    },
+    {
+      "id": "M1-EVIDENCE-03",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/306_method_c_case3_stage_m_full_scale/stage_m_launcher.py",
+      "finding": "The high-precision writer uses %.15e for nodal coordinates and all 22 serialized state variables, preserving the existing UEL coordinate tolerance. The serialized-deck validator reparses node and U5 records and evaluates their coordinate discrepancies."
+    },
+    {
+      "id": "M1-EVIDENCE-04",
+      "status": "INFERRED",
+      "finding": "For the supplied coordinate 101.913414 mm, serialization as 1.0191341e+02 produces 101.913410 mm, giving an absolute error of approximately 4.0e-6 mm. The higher-precision format should eliminate this particular discrepancy.",
+      "qualification": "Actual Abaqus parsing and successful initialization of all corrected U5 records have not yet been demonstrated."
+    },
+    {
+      "id": "M1-EVIDENCE-05",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/evidence_stage_m_package306/m1_dc_coord_precision_fail_no_retry/stage_m_once_only_ledger.json",
+      "finding": "The ledger contains one M1_DC reservation classified FAIL_NO_RETRY. It records zero additional HPC submissions and preserves cumulative PBS submissions at 113. No solver reservation is present in the inspected ledger."
+    },
+    {
+      "id": "M3-EVIDENCE-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/306_method_c_case3_stage_m_full_scale/stage_m3_orchestrator_fixed.py",
+      "finding": "Q4 adjacency now excludes diagonal connections. Hole-aware crack connectivity requires both ligaments to reach the same internal hole component. The stopping criterion uses absolute terminal reaction force relative to a positive tensile peak."
+    },
+    {
+      "id": "M3-EVIDENCE-02",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "tests/unit/test_case3_package306_stage_m_offline.py",
+      "finding": "The inspected tests include negative datacheck cases, duplicate reservation rejection, diagonal-only Q4 damage, two-ligament connectivity, disconnected damage islands, mesh renumbering versus refinement, compressive reaction-force rejection and stale crack-report provenance."
+    },
+    {
+      "id": "M-REGRESSION-01",
+      "status": "REPORTED_ONLY",
+      "finding": "The reported 78/78 Case 3 pytest results, PowerShell policy tests and full-mesh coordinate precision measurements were not independently rerun. The full-mesh precision test contains conditional skip logic when the original local input file is unavailable. A passing test summary must therefore explicitly distinguish passed, skipped and failed tests."
+    },
+    {
+      "id": "M-HASH-01",
+      "status": "REPORTED_ONLY",
+      "finding": "Protected artifact SHA-256 values were supplied in the handoff. Selected commit-pinned source files were retrieved and inspected directly, but all artifact SHA-256 values were not independently recomputed from their original binary representations."
+    },
+    {
+      "id": "M-FIGURE-01",
+      "status": "MISSING",
+      "finding": "No new specimen-scale damage, displacement, energy or mesh-evolution results exist from Stage M because the nonlinear solve was never launched. The historical Stage K1 rollback figure was not independently inspected in this review and cannot establish Stage N performance."
+    }
+  ],
+  "additional_findings": [
+    {
+      "id": "N0-LICENSE-01",
+      "severity": "BLOCKING_BEFORE_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The preserved Abaqus MSG header contains the text 'Supplied by Team-SolidSQUAD'. The wrapper also reports checkout from a localhost FlexNet server with 9999 available tokens. Successful checkout alone does not establish legitimate software licensing. The unusual attribution requires explicit verification.",
+      "required_correction": "Before any new Abaqus datacheck or solve, confirm that the local installation and license entitlement are legitimately authorized by Dassault Systemes or the university. Record appropriate non-sensitive evidence of authorization. If legitimate authorization cannot be established, stop local Abaqus execution and use an officially authorized installation. Do not modify or circumvent licensing controls."
+    },
+    {
+      "id": "N0-DECK-01",
+      "severity": "BLOCKING_BEFORE_N1_DATACHECK",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "validate_serialized_u5_coord_precision() does not explicitly reject nonfinite parsed coordinates or SVARS coordinate values. NaN comparisons can evaluate false and thereby evade the current greater-than tolerance check. Dictionary assignment can also conceal duplicate serialized identifiers.",
+      "required_correction": "Reject NaN and infinity explicitly, duplicate node identifiers, duplicate U5 element identifiers, duplicate initial-condition records, missing node references, incorrect U5-to-node mappings and incorrect U5 counts. Verify serialized SVARS(4) node identity and SVARS(5:6) coordinate consistency. Preserve the existing 1e-12 mm serialized-coordinate tolerance and unchanged Fortran 1e-6 mm runtime guard."
+    },
+    {
+      "id": "N0-DATACHECK-01",
+      "severity": "BLOCKING_BEFORE_SOLVER_LAUNCH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "validate_datacheck_completed_strict() correctly rejects the observed M1 failure, but its DAT-file positive-evidence condition accepts generic DATA CHECK or SUMMARY text. It does not independently inspect the current MSG file. Consequently, the observed negative path is verified, but a general fail-closed datacheck guarantee is not yet established.",
+      "required_correction": "Require fresh current-job DAT and MSG evidence, exact wrapper completion identity, successful return status, no timeout, absence of user-subroutine termination or positive error counts, and verified solver-process exit. Parse zero-error summaries without confusing them with positive fatal-error reports. Add negative regression tests containing generic SUMMARY text, contradictory MSG failure, timeout status and nonzero error counts."
+    },
+    {
+      "id": "N0-WATCHDOG-01",
+      "severity": "BLOCKING_BEFORE_SOLVER_LAUNCH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The inspected watchdog resets last_activity_t on any stdout line and any change in STA file size. This implements general process-output inactivity monitoring rather than the governed two-hour accepted-increment inactivity limit.",
+      "required_correction": "Track accepted step/increment advancement separately from generic process activity. Failed attempts, repeated warnings or growing output without accepted-increment progress must not indefinitely reset the accepted-increment watchdog. Retain the eight-hour total wall limit and verify process-tree termination if either limit is reached."
+    },
+    {
+      "id": "N1-ENDPOINT-01",
+      "severity": "BLOCKING_BEFORE_N1_SCIENTIFIC_ACCEPTANCE",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/run_case3_stage_m1_c0_constr.py",
+      "finding": "The inspected M1 acceptance expression uses terminal u2 >= 0.056 mm, whereas the frozen prospective loading specifies an actual stopping displacement of 0.0575 mm. This allows a prematurely terminated solution to satisfy the implementation's numerical endpoint test.",
+      "required_correction": "Before launching N1, freeze an explicit endpoint acceptance rule consistent with the prescribed RIKS stopping target of 0.0575 mm, including a justified tolerance or documented first crossing. Distinguish successful physical endpoint completion from maximum-increment exhaustion, partial convergence and an earlier accepted checkpoint. Do not lower the target retrospectively."
+    },
+    {
+      "id": "N1-RAW-BOUNDS-01",
+      "severity": "BLOCKING_BEFORE_N2",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The inspected M1 reporting code distinguishes tolerance-admissible damage from exact raw [0,1] admissibility. However, the overall M1 PASS expression accepts tolerance-admissible values.",
+      "required_correction": "Make N2 authorization depend explicitly on the exact raw terminal admissibility field, not the general N1 PASS flag. If any authentic raw terminal nodal damage is outside [0,1], even within the existing feasibility tolerance, preserve the donor and hold N2 for review. Do not silently clip, normalize or reconstruct the donor."
+    },
+    {
+      "id": "N2-TRANSFER-01",
+      "severity": "BLOCKING_BEFORE_N2",
+      "status": "MISSING",
+      "finding": "The high-precision writer demonstrates initialization of Gauss-point history and nodal lower and upper bounds. It does not by itself establish complete transfer of displacement, damage, multiplier-related state or fixed-load initialization into the receiver.",
+      "required_correction": "Demonstrate the complete N2 initialization sequence using the actual accepted N1 donor. Document every transferred field, its representation, donor association and receiver initialization mechanism. Distinguish transferred primal fields, irreversible lower bounds, reconstructed history, reset algorithmic variables and quantities recomputed by equilibrium."
+    },
+    {
+      "id": "M3-PROVENANCE-02",
+      "severity": "BLOCKING_BEFORE_AUTOMATIC_PHYSICAL_STOP_CERTIFICATION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "QualifiedCase3CycleTracker defaults solver_completed=True and scientific_gates_passed=True. It also accepts any damage-representation string beginning with AUTHENTIC_ and any nonempty terminal_state_sha256 string. Matching supplied identifiers does not independently authenticate their underlying state.",
+      "required_correction": "Require explicit completion and scientific-gate evidence, validate SHA-256 syntax and provenance against the actual artifact, use an allowlist of supported authentic representations, and bind force, displacement, physical mesh, damage and crack report to the same accepted terminal state. Missing evidence must fail closed."
+    },
+    {
+      "id": "M3-PEAK-01",
+      "severity": "BLOCKING_BEFORE_MULTICYCLE_STOP_CERTIFICATION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The cycle tracker updates the cumulative tensile peak before evaluating scientific_gates_passed. An invalid cycle can consequently contaminate the peak reference used by later physical stopping decisions if the tracker is reused.",
+      "required_correction": "Update cumulative accepted peak force only after successful scientific acceptance. Preserve invalid-cycle force values separately as diagnostic observations. Add a regression demonstrating that a rejected cycle with an artificially large peak cannot enable premature severance certification."
+    },
+    {
+      "id": "M3-MESH-02",
+      "severity": "REQUIRED_BEFORE_GENERALIZED_MULTICYCLE_ACCEPTANCE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The canonical mesh fingerprint rounds coordinates to six decimal places and uses incident-element centroid signatures. This is a useful Case 3 fingerprint but is not a general proof of mesh topological equivalence. Small coordinate changes or pathological coincident-node configurations may be indistinguishable.",
+      "required_correction": "Document the geometric equivalence tolerance explicitly. Retain independent raw hashes, element-type counts, connectivity and slit-flank separation checks, mesh quality, positive Jacobians and local h/l distributions. Do not equate fingerprint inequality alone with successful adaptive refinement."
+    },
+    {
+      "id": "M3-CONNECTIVITY-03",
+      "severity": "REQUIRED_BEFORE_AUTOMATIC_PHYSICAL_STOP_CERTIFICATION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The boundary extraction routine identifies connected components of edges belonging to one element and classifies the largest bounding-box component as the outer boundary. It does not explicitly establish that every component is a valid closed boundary loop or reject nonmanifold topology.",
+      "required_correction": "Validate boundary topology against the known Case 3 geometry, reject malformed or ambiguous boundary components, confirm notch association and internal-hole identity, and inspect actual terminal damage contours. Preserve the existing threshold-based connectivity diagnostic without presenting it as proof of literal geometric separation."
+    }
+  ],
+  "stage_n_execution_authorization": {
+    "authorized": true,
+    "conditional": true,
+    "platform": "LOCAL_WINDOWS_PC_WITH_VERIFIED_AUTHORIZED_ABAQUS_INSTALLATION",
+    "maximum_new_datachecks": 2,
+    "maximum_new_solver_launches": 2,
+    "maximum_simultaneous_solver_runs": 1,
+    "cpus_per_solver": 1,
+    "maximum_new_hpc_submissions": 0,
+    "maximum_hpc_ssh_connections": 0,
+    "cumulative_pbs_submissions_preserve": 113,
+    "automatic_retry": false,
+    "accepted_increment_inactivity_limit_hours": 2,
+    "individual_solver_wall_limit_hours": 8,
+    "protected_uel_modifications_allowed": false,
+    "historical_stage_m_datachecks_consumed": 1,
+    "historical_stage_m_solves_consumed": 0,
+    "budget_accounting_rule": "Stage N receives its own bounded ledger. Unused Stage M authorizations are historical and must not be added to the Stage N budget.",
+    "jobs": [
+      {
+        "stage": "N1",
+        "job_name": "PK_C3_STAGE_N1_C0_CONSTR",
+        "maximum_datachecks": 1,
+        "maximum_solver_launches": 1,
+        "condition": "N0 licensing, source integrity, fresh-directory, deck validation, toolchain, resource and launcher acceptance gates pass."
+      },
+      {
+        "stage": "N2",
+        "job_name": "PK_C3_STAGE_N2_C1_CONSTR",
+        "maximum_datachecks": 1,
+        "maximum_solver_launches": 1,
+        "condition": "N1 completes its prescribed loading, passes strict independent equilibrium and chronological state audits, has exactly admissible authentic raw terminal damage, and a causally generated genuine receiver mesh passes all prospective transfer and initialization gates."
+      }
+    ]
+  },
+  "stage_n_acceptance_requirements": {
+    "N0_preflight": {
+      "required": [
+        "Verify legitimate Abaqus installation and license authorization.",
+        "Verify protected source hashes against the accepted Package 304 reference.",
+        "Freeze Stage N prospective acceptance criteria before execution.",
+        "Resolve the blocking offline findings without altering the accepted physical formulation.",
+        "Verify live local memory, disk, compiler, linker and absence of conflicting Abaqus processes.",
+        "Use fresh N1 and N2 run directories with independent once-only reservations.",
+        "Record passed, skipped and failed regression tests separately.",
+        "Run the actual full-geometry high-precision serialization check without skipping the local mesh-dependent test."
+      ]
+    },
+    "N1_constrained_donor": {
+      "physical_elements_expected": 4671,
+      "phase_nodes_expected": 4812,
+      "gauss_points_expected": 18297,
+      "total_model_variables_expected": 19249,
+      "material_parameters_preserved": {
+        "l0_mm": 0.285,
+        "Gc_kN_per_mm": 0.00228,
+        "E_kN_per_mm2": 210.0,
+        "nu": 0.3,
+        "k_res": 1e-07,
+        "thickness_mm": 1.0
+      },
+      "reference_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+      "prescribed_static_target_mm": 0.05,
+      "prescribed_riks_stopping_target_mm": 0.0575,
+      "phase_stationarity_inf_max_kNmm": 1e-06,
+      "projection_residual_inf_max_kNmm": 1e-06,
+      "mechanical_free_dof_inf_max_kN": 1e-07,
+      "mechanical_dirichlet_rf_inf_max_kN": 1e-07,
+      "mechanical_rp_coupling_abs_max_kN": 1e-07,
+      "mpc_kinematic_error_max_mm": 1e-12,
+      "damage_feasibility_tolerance": 1e-07,
+      "required_terminal_raw_damage_min": 0.0,
+      "required_terminal_raw_damage_max": 1.0,
+      "maximum_damage_required_for_damage_driver": 0.5,
+      "required_evidence": [
+        "Successful live datacheck using the corrected serialized deck.",
+        "Actual accepted STATIC and RIKS increments through the prescribed physical endpoint.",
+        "Authentic chronological nodal U3 and multiplier output.",
+        "Independently assembled mechanical and constrained phase-field residuals.",
+        "Chronological damage irreversibility and Gauss-point history audits.",
+        "Actual reference-point displacement, reaction force and load-proportionality factor.",
+        "Independent chronological signed external-work and internal-energy accounting.",
+        "Complete terminal donor state with source mesh, accepted step, increment and verified artifact hash.",
+        "Comparison against historical K2 at matched physical states rather than different terminal displacements."
+      ]
+    },
+    "N2_causal_remesh_and_transfer": {
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "required_donor": "Actual accepted admissible N1 terminal state",
+      "historical_K2_donor_allowed": false,
+      "future_frame_usage_allowed": false,
+      "manual_future_crack_corridor_allowed": false,
+      "require_genuine_physical_mesh_change": true,
+      "common_point_damage_healing_tolerance": 1e-07,
+      "maximum_fixed_load_force_discontinuity_pct": 5.0,
+      "prospective_physical_advancement_delta_u2_mm": 0.01,
+      "required": [
+        "Bind the F1852 indicator to the actual N1 accepted frame and donor artifact hash.",
+        "Use damage-envelope refinement when the governed damage threshold is reached; retain native MISESERI only under its separate audit gate.",
+        "Preserve geometric notch and hole topology, boundary conditions and reference-point equations.",
+        "Verify receiver mesh quality and actual refinement relative to the donor.",
+        "Verify displacement, nodal damage, damage lower bounds and integration-point history transfer.",
+        "Audit donor and receiver damage at common physical locations, respecting coincident crack flanks and material-domain membership.",
+        "Report the maximum sampled healing, its physical location, sampling coverage and unresolved regions. A finite sample audit must not be described as a mathematical proof of pointwise irreversibility everywhere.",
+        "Re-equilibrate at the actual donor terminal displacement before advancing load.",
+        "Measure force discontinuity using authentic reaction forces from matched accepted physical states.",
+        "Apply all existing coupled equilibrium, complementarity, admissibility and irreversibility thresholds.",
+        "Demonstrate actual forward crack growth after transfer and attainment of the prospectively specified physical advancement.",
+        "Preserve all accepted and rejected RIKS increments and physical displacement reversals."
+      ]
+    },
+    "energy_accounting": {
+      "classification": "MANDATORY_DIAGNOSTIC_OPEN_SCIENTIFIC_ISSUE",
+      "unit": "kN*mm = J",
+      "requirements": [
+        "Report elastic energy, fracture energy, external work and energy residual at matched physical states.",
+        "Integrate external work along the actual chronological signed force-displacement path, including any RIKS displacement reversals.",
+        "Separate mapping-induced energy change, fixed-load re-equilibration energy change and advancing-load energy evolution.",
+        "Account for the initial energy reference and all relevant external work contributions.",
+        "Do not interpret fracture-energy monotonicity alone as proof of total energy consistency.",
+        "Do not hide energy imbalance through clipping, rescaling, absolute-value work integration or smoothing.",
+        "Where no prospective energy tolerance exists, report measured discrepancies without inventing a retrospective pass threshold."
+      ]
+    }
+  },
+  "execution_order": [
+    "Complete a narrowly scoped N0 preflight addressing the explicitly blocking findings. Do not initiate another broad physical-formulation redesign.",
+    "Generate the fresh high-precision N1 deck using the unchanged Package 304 UEL and original Case 3 coarse geometry.",
+    "Execute exactly one authorized N1 datacheck after all pre-execution conditions pass.",
+    "If N1 datacheck fails, preserve every output and return FAIL_DATACHECK_NO_RETRY without launching N1 or N2.",
+    "If N1 datacheck passes, execute exactly one monitored N1 solver launch.",
+    "Perform the complete chronological and terminal donor scientific audits.",
+    "If N1 fails any donor eligibility gate, preserve its actual accepted checkpoint and hold N2 without retry.",
+    "If N1 passes, generate and audit the causal F1852 receiver mesh and state transfer.",
+    "Execute at most one N2 datacheck and, conditionally, one N2 solve covering fixed-load re-equilibration and advancing RIKS continuation.",
+    "Publish the numerical evidence and return for independent review before any further adaptive-cycle execution."
+  ],
+  "explicit_stop_conditions": [
+    "Legitimate local Abaqus licensing cannot be established.",
+    "Protected UEL or shared-engine hash mismatch.",
+    "Fresh-run or once-only execution provenance cannot be established.",
+    "Nonfinite or inconsistent serialized state data.",
+    "Failed, ambiguous or stale datacheck evidence.",
+    "Accepted-increment inactivity exceeding two hours.",
+    "Individual solver wall time exceeding eight hours.",
+    "Unexpected solver termination or unverified process-tree status.",
+    "Failure of coupled equilibrium, complementarity or existing irreversibility gates.",
+    "N1 does not reach the prescribed physical endpoint.",
+    "Any raw terminal N1 nodal damage outside [0,1] before N2 initialization.",
+    "Noncausal indicator usage, invalid receiver topology or failed common-point damage-transfer audit.",
+    "Fixed-load force discontinuity exceeding the governed 5 percent threshold.",
+    "Exhaustion of the explicitly authorized Stage N execution budget."
+  ],
+  "required_return_package": {
+    "suggested_package_number": 307,
+    "required_artifacts": [
+      "Stage N prospective acceptance criteria and once-only execution ledger.",
+      "Pinned source, donor, receiver, deck and protected UEL hashes.",
+      "N0 preflight report and explicitly classified regression-test outcomes.",
+      "Fresh wrapper stdout, DAT, MSG and STA evidence.",
+      "Authentic FIL and ODB extraction provenance.",
+      "Chronological displacement, force, damage, multiplier and equilibrium audits.",
+      "Gauss-point history and state rollback evidence where applicable.",
+      "N1 terminal donor artifact and matched-state comparison against K2.",
+      "Causal F1852 marking report and receiver mesh equivalence and quality audit.",
+      "Common-point donor-to-receiver damage-transfer report.",
+      "Fixed-load and advancing-load energy accounting.",
+      "Measured element counts, active equations, CPU time, wall time and equilibrium iterations.",
+      "Commit-pinned figures of donor mesh and damage, receiver mesh, mapped damage, equilibrated damage and advancing crack evolution.",
+      "Explicit N1 and N2 outcome classifications and remaining unresolved scientific issues."
+    ],
+    "minimum_figures_if_N2_passes": [
+      "N1 donor force-displacement response with historical K2 comparison at matched displacement.",
+      "N1 donor versus N2 receiver mesh and local h/l distribution.",
+      "Donor damage versus mapped and re-equilibrated receiver damage at identical physical displacement.",
+      "Spatial common-point damage discrepancy and healing audit.",
+      "Chronological force-displacement response identifying the exact remesh transition.",
+      "Elastic energy, fracture energy, external work and energy residual.",
+      "Authentic crack evolution during advancing RIKS increments."
+    ]
+  },
+  "master_goal_assessment": {
+    "status": "OPEN",
+    "compiler_linker_blocker": "RESOLVED_FOR_OBSERVED_DATACHECK",
+    "coordinate_serialization_defect": "CORRECTION_IMPLEMENTED_LIVE_VERIFICATION_PENDING",
+    "full_geometry_constrained_donor": "PENDING",
+    "first_constrained_adaptive_transition": "PENDING",
+    "nonmatching_mesh_irreversibility": "PENDING",
+    "multiple_constrained_remesh_cycles": "PENDING",
+    "advancing_energy_consistency": "OPEN",
+    "orchestrator_integration": "PARTIAL_OFFLINE_CORRECTION",
+    "cycle_22_force_collapse": "UNRESOLVED",
+    "physical_fracture_termination": "UNVERIFIED",
+    "literature_peak_force_discrepancy": "OPEN",
+    "complete_corrected_case3_fracture": "NOT_DEMONSTRATED",
+    "research_priority": "Obtain actual specimen-scale numerical evidence before further extensive software redesign.",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13"
+  },
+  "review_limitations": "Selected commit-pinned Fortran and Python sources, acceptance criteria, tests, wrapper output, MSG evidence and ledger were directly inspected through repository access. I did not independently execute Abaqus, rerun pytest, inspect the historical rollback image, recompute every supplied SHA-256 value or access the original local Windows input deck. The complete Stage N execution and numerical outcomes therefore remain unverified. Conditional authorization is a research continuation decision, not a certificate of numerical correctness or software licensing.",
+  "next_instruction_to_antigravity": "CONTINUE WITH BOUNDED STAGE N. Preserve Package 306, all Stage M failure evidence, historical ledgers and every protected UEL unchanged. First perform the narrow N0 corrections and confirm legitimate local Abaqus authorization. Correct the fail-closed datacheck evidence checks, accepted-increment watchdog, finite and unique serialized-state validation, and N1 endpoint acceptance inconsistency. Do not redesign the accepted coupled formulation. Freeze the Stage N acceptance contract before launching. Generate PK_C3_STAGE_N1_C0_CONSTR from the original 4671-element, 4812-phase-node Case 3 geometry using Package 306 high-precision serialization and unchanged Package 304 UEL DF936C9F. Execute at most one fresh local N1 datacheck and, only if it passes, one monitored single-CPU N1 solve. Require actual completion of the prescribed 0.0575 mm RIKS stopping target and strict chronological coupled equilibrium audits. If the authentic raw terminal donor is exactly admissible in [0,1], generate the receiver solely from the accepted N1 state using the governed causal F1852 driver. Verify genuine mesh refinement, complete state initialization, common-point damage irreversibility and receiver deck integrity. Only then execute at most one fresh N2 datacheck and one N2 solve, retaining the existing 5 percent fixed-load force-continuity limit and prospective 0.01 mm physical advancement. Record signed chronological energy accounting without artificial correction. Correct the remaining M3 provenance, cumulative peak and topology issues offline before using automatic severance certification, but do not delay a qualified N1 solve for unrelated generalized orchestrator work. Publish Package 307 or the next available immutable package with all authentic numerical evidence and return the next structured independent review. Maximum Stage N budget: two local datachecks, two sequential single-CPU solves, one simultaneous solver, zero HPC submissions, zero SSH connections, cumulative PBS 113 preserved, automatic retry disabled, two-hour accepted-increment inactivity limit and eight-hour individual solver wall limit. Stop immediately at any failed execution or scientific eligibility gate. Do not launch N2 from historical K2, a clipped donor or an unaccepted N1 checkpoint. Do not proceed to N3 or further remeshing cycles without another independent review.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The original Stage L linker blocker has been overcome and the Stage M coordinate initialization failure is directly confirmed. It remains unknown whether the high-precision corrected deck passes live Abaqus datacheck, whether the constrained combined UEL converges on the complete Case 3 specimen through its prescribed RIKS endpoint, whether an exactly admissible donor can be transferred irreversibly between nonmatching meshes, and whether fixed-load equilibrium and meaningful forward crack growth can be maintained with acceptable force continuity and transparent energy accounting.",
+    "expected_numerical_result": "Following qualified N0 preflight, obtain one genuine constrained full-geometry N1 donor solution satisfying the frozen equilibrium and raw damage-admissibility criteria. Conditional on successful N1 and causal receiver-transfer audits, obtain one genuine N2 adaptive remesh with fixed-load reaction-force discontinuity no greater than 5 percent, common-point healing no greater than the existing 1e-7 tolerance, acceptable coupled equilibrium and complementarity residuals, actual forward crack growth and the prescribed physical advancement. Otherwise preserve the exact failure and unused execution budget without automatic retry.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
