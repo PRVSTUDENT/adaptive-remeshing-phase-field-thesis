@@ -1,0 +1,12 @@
+# Session Report — Case 3 Package 311 R1 Portable University Workstation Corrections
+
+- **Session ID**: `2026-12-08_gemini-antigravity_case3_pkg311_r1_correction`
+- **Task ID**: `METHOD-C-CASE3-PKG311-R1-WORKSTATION-20261208`
+- **Predecessor Commit / Review**: `417d0b40ed89c7db7124802637cef952e0dd8b57` / `HND-METHODC-CASE3-PKG311-WORKSTATION-20261208-001` (`47E14A07...`)
+- **Executions**: `0` local/workstation Abaqus runs, `0` HPC PBS/SSH (`cumulative_pbs_submissions = 113` preserved).
+
+## Summary of Corrections & Verification
+1. Created isolated corrected package `models/pandey_kumar_mode1/311_r1_method_c_case3_university_workstation_portable/` and regenerated `C:\Users\pruth\Downloads\Method_C_Case3_Stage_N1_University_PC_P311_R1.zip` (`017F1FCB97520F0BDAB9705F60DA0B2A2E473770C510241FE640C66B6CC112CC`, `788,633` bytes compressed, `6,624,370` bytes uncompressed, `48` files, manifest `5D35FD30...`) while preserving Package 311 (`417d0b40e`) & frozen Stage N (`199a50dec`).
+2. Fixed all Muse findings: exact frozen `sta_info["rows"]` / `sl.parse_ascii_fil_nodal_u_rf()` (`"increment"`, `"U"`, `"RF"`) / `parse_energy_csv_strict` / `parse_u5_state_audit_csv` / full `LOP2_COMMIT` nodal+GP verification / 13-array `<job>_terminal_donor_state.npz` serialization (`P311-AUDIT-01..06`); affirmative fail-closed `probe_workstation_license_readonly` & direct-entrypoint checks (`P311-LICENSE-01..02`); review-bound & expiry-checked authorization (`P311-AUTH-01`); frozen `validate_serialized_stage_n_deck_strict` + 16-`*EQUATION` parity (`P311-DECK-01`); workstation-wide ledger `$HOME/.local/state/method_c_case3_stage_n1` (`P311-PREFLIGHT-03`); SHA-256-verified safe extractor & non-overwriting `flock` detached logs (`P311-ZIP-01..03`); `600 s` allowlisted `rclone` sync with truthful status (`P311-SYNC-01..04`); partial failure preservation (`P311-FAILURE-01`); and permanent verified raw backup in `$HOME/Master_thesis/Method_C_Case3_Stage_N_Archive` (`P311-BACKUP-01`).
+3. Verified `118/118` combined Case 3 pytest (`126.02s`, `0` skipped, including `6/6` R1 tests covering all 15 Muse regression cases), `7/7` extracted/repo standalone smoke tests (`1.701s`), `8/8` `bash -n`, and `3/3` PS1 governance suites (`49/49` bridge checks).
+4. Releasing `ACTIVE_SESSION.json`, committing/pushing, and submitting one concise structured review `HND-METHODC-CASE3-PKG311-R1-WORKSTATION-20261208-001`.

@@ -1,0 +1,7 @@
+# Single-Command Copy-Paste Initiation (University Workstation imfd024 — Package 311 R1)
+# Pass EXPECTED_ZIP_SHA256 from docs/validation/METHOD_C_CASE3_PKG311_R1_UNIVERSITY_WORKSTATION_REPORT.md
+# (or use the exact expanded copy-paste command provided in the readiness report / closeout summary).
+# Verifies ZIP SHA-256 BEFORE extraction, rejects unsafe archive paths, prevents blind overwrite
+# of a different existing installation, checks manifests/SHA256SUMS.txt, and runs offline smoke tests + preflight.
+
+ZIP="$HOME/Downloads/Method_C_Case3_Stage_N1_University_PC_P311_R1.zip" && DEST="$HOME/Master_thesis/Method_C_Case3_Stage_N_P311_R1" && echo "${EXPECTED_ZIP_SHA256:?Set EXPECTED_ZIP_SHA256 from readiness report}  $ZIP" | sha256sum -c - && /usr/bin/python3 -c "import zipfile,sys; zf=zipfile.ZipFile(sys.argv[1]); bad=[n for n in zf.namelist() if n.startswith('/') or '..' in n.split('/')]; sys.exit(2 if bad else 0)" "$ZIP" && ( [ ! -d "$DEST" ] || (cd "$DEST" && sha256sum -c manifests/SHA256SUMS.txt >/dev/null 2>&1) ) && mkdir -p "$DEST" && unzip -q -n "$ZIP" -d "$DEST" && (cd "$DEST" && sha256sum -c manifests/SHA256SUMS.txt >/dev/null) && bash "$DEST/run_stage_n1.sh"

@@ -1,0 +1,444 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG311-WORKSTATION-20261208-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG311-WORKSTATION-20261208-001",
+  "task_id": "METHOD-C-CASE3-PKG311-WORKSTATION-PORTABLE-20261208",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "417d0b40ed89c7db7124802637cef952e0dd8b57",
+  "decision": "APPROVE",
+  "approval_scope": "WORKSTATION_PORTABILITY_ARCHITECTURE_AND_BOUNDED_CORRECTIVE_PREPARATION_ONLY",
+  "master_goal_status": "OPEN",
+  "execution_status": "PORTABLE_PACKAGE_PREPARED_TARGETED_CORRECTIONS_REQUIRED_BEFORE_LIVE_EXECUTION",
+  "action": "CONTINUE",
+  "review_summary": "The university workstation is an appropriate alternative to the unavailable HPC cluster. Package 311 substantially implements the requested portable ZIP architecture, isolated execution directories, single-command orchestration, one-CPU execution, datacheck and nonlinear watchdog separation, immutable execution evidence and Google Drive monitoring. However, direct inspection of the commit-pinned implementation identifies several concrete defects, including incompatible interfaces between the portable scientific auditor and the frozen Stage L parser. These defects would prevent successful automatic postprocessing even if the actual Abaqus simulation converges. The authorization and license preflight also require narrowly scoped corrections. Approve the portability architecture, but withhold live Abaqus execution authorization for the current ZIP. Correct the specific defects below in one focused release on the personal PC, regenerate the ZIP, and preserve the one-command university workstation workflow. No new physical formulation or broad development campaign is required.",
+  "review_question_answers": {
+    "Q1": {
+      "decision": "APPROVE",
+      "classification": "PORTABILITY_ARCHITECTURE_ACCEPTED_FUNCTIONAL_CLOSURE_INCOMPLETE",
+      "answer": "Package 311 is a substantial implementation of the requested workstation package. It separates the execution environment from the frozen numerical formulation and contains the relevant input deck, UEL, Python modules, execution controls and documentation. Nevertheless, the claim that all P310-PREFLIGHT conditions and the complete scientific postprocessing workflow are closed is not supported by the inspected source. Several specific integration defects remain."
+    },
+    "Q2": {
+      "decision": "REJECT",
+      "classification": "CURRENT_ARCHIVE_NOT_YET_QUALIFIED_FOR_LIVE_N1_EXECUTION",
+      "answer": "I support the proposed bounded N1-only workstation campaign using Abaqus 2025, one CPU, 8 GB Abaqus memory, one datacheck and one nonlinear solve. However, authorization for actual execution of the current immutable archive is withheld until the mandatory launch safeguards below are corrected. The user may transfer the corrected package and conduct non-solver workstation preflight checks. Actual datacheck and solve execution require legitimate license entitlement, corrected execution gates, matching immutable artifact hashes and genuine user confirmation."
+    }
+  },
+  "evidence": [
+    {
+      "id": "P311-EVIDENCE-01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable/run_stage_n1.sh",
+      "finding": "The launcher implements preflight, bounded authorization checking, datacheck, nonlinear solve, raw-output collection, scientific postprocessing and final synchronization. It explicitly stops before N2 and supports detached execution."
+    },
+    {
+      "id": "P311-EVIDENCE-02",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable/manifests/PACKAGE_MANIFEST.json",
+      "finding": "The manifest identifies 46 registered payload files, including the N1 input deck, accepted Package 304 UEL, frozen Stage L/N dependencies and the portable execution and postprocessing modules. The UEL hash recorded in the manifest matches the accepted Package 304 reference."
+    },
+    {
+      "id": "P311-EVIDENCE-03",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable/configuration/authorization_candidate.json",
+      "finding": "The supplied authorization remains candidate-only, with live_execution_authorized=false, no approved Muse identity, no user confirmation and no registered execution reservation IDs."
+    },
+    {
+      "id": "P311-EVIDENCE-04",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/311_method_c3_university_workstation_portable/src/execution_controller.py",
+      "finding": "The controller uses workstation-local execution, separates datacheck from nonlinear solution monitoring, copies and verifies actual execution artifacts, and does not require PBS or HPC module loading."
+    },
+    {
+      "id": "P311-EVIDENCE-05",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable/src/execution_provenance.py",
+      "finding": "The implementation checks package hashes, workstation identity, available resources, compiler availability, license markers, authorization fields and datacheck provenance. Several checks remain incomplete or permissive."
+    },
+    {
+      "id": "P311-EVIDENCE-06",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable/src/scientific_audit.py",
+      "finding": "The portable auditor attempts to reuse the frozen Stage L equilibrium routines but implements a new extraction and chronological audit adapter. Its interfaces do not match several actual frozen parser return fields."
+    },
+    {
+      "id": "P311-EVIDENCE-07",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/run_case3_stage_n1_c0_constr.py",
+      "finding": "The original frozen N1 auditor already provides authentic FIL-based displacement, damage and multiplier extraction, accepted-STA chronology, committed Gauss-point snapshot comparison and terminal donor NPZ serialization. This is the appropriate reference implementation for correcting the portable auditor."
+    },
+    {
+      "id": "P311-EVIDENCE-08",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable/src/state_extraction.py",
+      "finding": "The package collects and hashes raw solver artifacts, launches Abaqus Python ODB extraction and constructs a lightweight review archive. The archive intentionally excludes ODB, FIL and restart binaries."
+    },
+    {
+      "id": "P311-EVIDENCE-09",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable/sync_results.sh",
+      "finding": "The synchronization script uses non-destructive rclone copy and excludes large active solver binary files. Its actual implementation differs from several requested synchronization and concurrency controls."
+    },
+    {
+      "id": "P311-EVIDENCE-10",
+      "status": "REPORTED_ONLY",
+      "finding": "The ZIP creation, ZIP SHA-256, 48-file inventory, 112/112 combined pytest passes, eight Package 311 tests, seven extracted smoke tests, eight shell syntax checks and PowerShell governance checks are reported in the handoff. I did not independently access the Windows Downloads archive or rerun those tests."
+    }
+  ],
+  "critical_scientific_postprocessing_findings": [
+    {
+      "id": "P311-AUDIT-01",
+      "severity": "BLOCKING_AUTOMATIC_POSTPROCESSING",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "scientific_audit.py uses inc['inc'], inc['u'] and inc['rf'] after calling sl.parse_ascii_fil_nodal_u_rf(). The actual frozen parser returns 'increment', 'U' and 'RF'.",
+      "consequence": "A valid authentic ASCII FIL result can immediately produce a KeyError during automatic postprocessing.",
+      "required_correction": "Reuse the exact frozen FIL extraction interface. Read increment, U and RF using their original keys and preserve all four physical-node solution components U1, U2, damage and multiplier."
+    },
+    {
+      "id": "P311-AUDIT-02",
+      "severity": "BLOCKING_SCIENTIFIC_ACCEPTANCE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The portable auditor treats uel_u5_state_audit.csv as a per-node damage and multiplier dataset and accesses row['inc'], row['nid'], row['d'] and row['lam']. The frozen N1 auditor instead extracts authentic damage and multiplier values directly from the third and fourth FIL solution components and uses the U5 CSV for aggregate increment diagnostics.",
+      "consequence": "The portable auditor can fail on the actual CSV schema, skip valid increments or fail to recover authentic raw damage.",
+      "required_correction": "Use the original frozen N1 extraction logic for U1, U2, U3 and multiplier values. Parse the authentic U5 and energy CSV schemas through the existing frozen parser functions. Do not invent a new per-node CSV schema."
+    },
+    {
+      "id": "P311-AUDIT-03",
+      "severity": "BLOCKING_SCIENTIFIC_ACCEPTANCE",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The portable auditor iterates over available FIL increments and silently continues past increments with absent or incomplete U5 rows. It subsequently computes all_pass from only the remaining audited increments.",
+      "consequence": "A subset of the actual accepted solver trajectory could be incorrectly classified as complete scientific acceptance.",
+      "required_correction": "Iterate over authentic accepted STA step/increment identities, exactly as the frozen N1 auditor does. Require one corresponding complete FIL state for every accepted increment, reject missing or duplicate states, and require complete node and constrained-reaction coverage."
+    },
+    {
+      "id": "P311-AUDIT-04",
+      "severity": "BLOCKING_N2_DONOR_ELIGIBILITY",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The inspected portable scientific auditor reconstructs history through h_trial and lower-bound updates but does not implement the complete frozen N1 comparison against authentic LOP2_COMMIT nodal and Gauss-point history snapshots.",
+      "consequence": "Reconstructed history can be mistaken for independently verified committed solver history.",
+      "required_correction": "Preserve the frozen LOP2_COMMIT extraction and compare authentic FIL damage and multiplier states and independently reconstructed history against the committed UEL snapshots. Require complete expected node identities and 18,297 Gauss-point identities. Explicitly classify any missing authentic snapshot evidence."
+    },
+    {
+      "id": "P311-AUDIT-05",
+      "severity": "BLOCKING_N2_DONOR_PREPARATION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The inspected portable scientific auditor does not serialize the complete terminal donor NPZ produced by the frozen N1 auditor.",
+      "required_correction": "Reuse the frozen NPZ serialization, including all_nids, phase_nids, u_term, d_term, lam_term, lb_term, gp_eids, gp_kpts, h_term, terminal_step, terminal_increment, terminal_u2_mm and terminal_rf2_kN. Record the NPZ hash and exact terminal-frame provenance. Do not classify N2 as eligible without the required authentic donor artifact."
+    },
+    {
+      "id": "P311-AUDIT-06",
+      "severity": "REQUIRED_TEST_CORRECTION",
+      "finding": "The reported syntax checks and smoke tests did not expose the directly observable parser-interface incompatibilities.",
+      "required_correction": "Exercise the actual portable scientific-audit entrypoint against authentic archived FIL, STA, DAT and UEL CSV formats, preferably the existing Package 304/J2 or suitable historical fixtures. Explicitly distinguish fixture execution from live specimen-scale validation. Include negative tests for missing accepted increments and incomplete node or GP states."
+    }
+  ],
+  "mandatory_execution_preflight_findings": [
+    {
+      "id": "P311-LICENSE-01",
+      "severity": "BLOCKING_BEFORE_DATACHECK",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "probe_workstation_license_readonly() determines preflight_readonly_pass solely from the absence of specified suspicious markers. A failed license probe, nonzero return code, missing executable or caught subprocess exception does not necessarily add a failure reason.",
+      "required_correction": "Require affirmative evidence of legitimate university-managed Abaqus entitlement before the first datacheck. A missing, failed, timed-out or unrecognized licensing query must remain unverified. University installation provenance and authorized academic use must be established separately from the absence of suspicious strings. Authentic datacheck MSG/stdout attribution remains a corroboration gate before the nonlinear solve.",
+      "important_boundary": "No modification or circumvention of licensing controls is authorized."
+    },
+    {
+      "id": "P311-LICENSE-02",
+      "severity": "BLOCKING_BEFORE_DATACHECK",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "execute_datacheck() repeats authorization, package integrity and workstation environment checks but does not independently repeat the legitimate-license precondition. Direct invocation of run_datacheck.sh can therefore bypass the license check performed by the top-level orchestration script.",
+      "required_correction": "Enforce all mandatory authorization, license and technical preflight requirements at the actual datacheck launch entrypoint. Direct helper execution must not provide a weaker gate than the top-level launcher."
+    },
+    {
+      "id": "P311-AUTH-01",
+      "severity": "BLOCKING_BEFORE_LIVE_EXECUTION",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "verify_authorized_execution() validates user-confirmation booleans, a syntactically valid Muse handoff ID, two reservation strings and artifact hashes. It does not establish that the referenced Muse decision is an actual validated approval or that the authorization remains fresh and scoped to the requested workstation and execution.",
+      "required_correction": "Bind the authorization to the actual archived validated review response and genuine user confirmation. Check the exact goal, package identity, approved workstation, username, Abaqus executable, job names, one-CPU allocation, memory limit, operation limits, stop-before-N2 condition and validity interval. Preserve distinct non-placeholder reservation IDs and the exact approved manifest hash."
+    },
+    {
+      "id": "P311-DECK-01",
+      "severity": "BLOCKING_BEFORE_DATACHECK",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The new semantic deck parser checks selected geometry, material, U5 initialization and loading properties but does not enforce the complete frozen strict serialized-deck contract. For example, some element and initial-condition dictionaries overwrite duplicate identifiers, equation terms are collected without complete validation, and several material checks use comparisons that do not explicitly reject nonfinite values.",
+      "required_correction": "Invoke the existing frozen validate_serialized_stage_n_deck_strict() implementation rather than relying exclusively on the new partial parser. Preserve all exact topology, U5 coordinate, SVARS, boundary condition, MPC, output request and load-step checks. Explain the changed N1 input hash relative to Packages 309 and 310 through normalized semantic comparison."
+    },
+    {
+      "id": "P311-PREFLIGHT-01",
+      "severity": "REQUIRED_BEFORE_LIVE_EXECUTION",
+      "finding": "The proposed Abaqus 2025 executable and Intel ifort 2021.5.0 environment have not been tested with the exact Package 304 constrained UEL on this workstation during the present campaign.",
+      "required_correction": "Verify the live compiler and Abaqus release on imfd024. Use the single authorized datacheck to qualify actual compilation, linking and input preprocessing. Previous success with another custom UEL is encouraging but does not establish compatibility of this exact implementation."
+    },
+    {
+      "id": "P311-PREFLIGHT-02",
+      "severity": "REQUIRED_BEFORE_LIVE_EXECUTION",
+      "finding": "The package reports available workstation memory and scratch resources and checks for processes matching the Stage N1 job prefix. Current shared-workstation load and approved academic execution conditions remain unverified.",
+      "required_correction": "Verify current available memory, scratch space, existing user workloads, conflicting Stage N reservations and university permission to execute the proposed job. Preserve the one-CPU limit, minimum 12 GB available RAM, minimum 30 GB free scratch and 8 GB Abaqus allocation unless a newly reviewed resource adjustment is justified."
+    },
+    {
+      "id": "P311-PREFLIGHT-03",
+      "severity": "REQUIRED_BEFORE_LIVE_EXECUTION",
+      "finding": "The current execution ledger is located inside the extracted package directory while runtime attempts are located in scratch. The launcher supports alternate extraction locations and scratch-root overrides.",
+      "required_correction": "Ensure once-only accounting is authoritative across duplicate package extraction, alternative scratch paths and repeated launches. Use a single workstation-level guarded campaign lock and persistent reservation ledger. Do not allow a second extracted copy of the ZIP to create another independent execution budget."
+    }
+  ],
+  "single_command_delivery_review": {
+    "status": "TARGETED_CORRECTION_REQUIRED",
+    "source": "models/pandey_kumar_mode1/311_method_c_case3_university_workstation_portable/ONE_COMMAND.txt",
+    "findings": [
+      {
+        "id": "P311-ZIP-01",
+        "severity": "REQUIRED_BEFORE_DELIVERY",
+        "finding": "The current one-command instruction uses unzip -oq into a fixed destination. This can overwrite previously extracted package files and does not verify the externally supplied ZIP checksum before extraction.",
+        "required_correction": "Provide a single copy-paste command that verifies the final ZIP SHA-256, rejects unsafe archive paths, extracts into a new or explicitly verified immutable installation directory, and validates all package payload hashes before invoking the controller."
+      },
+      {
+        "id": "P311-ZIP-02",
+        "severity": "REQUIRED_BEFORE_DELIVERY",
+        "finding": "ONE_COMMAND.txt states that offline smoke tests execute during initiation, but the inspected run_stage_n1.sh begins directly with workstation preflight.",
+        "required_correction": "Either execute the promised smoke tests as part of the one-command workflow or correct the documentation to distinguish previously completed offline tests from runtime preflight."
+      },
+      {
+        "id": "P311-ZIP-03",
+        "severity": "REQUIRED_BEFORE_DELIVERY",
+        "finding": "Detached execution currently creates or truncates a fixed nohup log before authorization and reservation checks.",
+        "required_correction": "Prevent repeated launcher invocations from overwriting an existing active campaign log. Use a guarded unique log or refuse an already active campaign. Preserve the original solver and controller evidence."
+      }
+    ],
+    "user_experience_requirement": "Do not replace the requested single-command workflow with numerous manual configuration steps. The final package should support one command for extraction, verification and non-solver preflight. Once genuine authorization is registered, the same launcher should automatically perform the bounded datacheck, conditional solve, extraction, scientific audit and evidence backup.",
+    "current_zip": {
+      "filename": "Method_C_Case3_Stage_N1_University_PC_P311.zip",
+      "reported_path": "C:\\Users\\pruth\\Downloads\\Method_C_Case3_Stage_N1_University_PC_P311.zip",
+      "reported_sha256": "99ED883C2A13A825BCDC3BC3635E8F6D5D7724EDC8C800775C58949109CE9096",
+      "reported_size_bytes": 783279,
+      "reported_file_count": 48,
+      "independently_verified_archive": false,
+      "disposition": "PRESERVE_AS_REVIEWED_PREDECESSOR_DO_NOT_USE_AS_FINAL_AUTHORIZED_EXECUTION_ARCHIVE"
+    }
+  },
+  "google_drive_and_evidence_preservation_review": {
+    "decision": "APPROVE_WITH_CORRECTIONS",
+    "destination": "gdrive:Master_thesis/Method_C_Case3_Stage_N",
+    "findings": [
+      {
+        "id": "P311-SYNC-01",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "sync_results.sh defaults to a 300-second synchronization interval instead of the requested 600 seconds. The inspected rclone commands do not implement the requested transfer count, checker count, bandwidth limit, minimum file age or flock protection.",
+        "required_correction": "Restore the requested 600-second interval, two transfers, four checkers, 5 MiB/s bandwidth limit, minimum file age of one minute and package-specific flock protection."
+      },
+      {
+        "id": "P311-SYNC-02",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The synchronization script suppresses rclone failures using '|| true' and subsequently prints a completed synchronization message.",
+        "required_correction": "Record actual transfer return codes and a truthful synchronization status. Synchronization failure must not invalidate or restart the numerical solve, but it must remain visible as a monitoring or backup failure."
+      },
+      {
+        "id": "P311-SYNC-03",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The periodic synchronization script uses a PID file without the requested robust concurrency lock and process-identity verification.",
+        "required_correction": "Use package-specific flock and verify synchronization process identity before termination. Do not interfere with existing benchmark synchronization processes."
+      },
+      {
+        "id": "P311-SYNC-04",
+        "severity": "DATA_HANDLING_REQUIREMENT",
+        "finding": "The script includes configuration and workstation-state folders and uploads input and UEL files from scratch. These artifacts may contain research or authorization metadata beyond lightweight monitoring data.",
+        "required_correction": "Use a deliberate allowlist of approved monitoring artifacts. Confirm university permission for storing the relevant research data on personal Google Drive. Do not transfer authentication files, credentials, license configuration or unnecessary authorization metadata."
+      },
+      {
+        "id": "P311-BACKUP-01",
+        "severity": "REQUIRED_BEFORE_N1_EVIDENCE_CLOSEOUT",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "build_review_archive() creates a lightweight review bundle and deliberately excludes ODB, FIL and restart binary artifacts. The inspected workflow does not provide the requested complete persistent raw-evidence backup from scratch.",
+        "required_correction": "After verified solver termination, preserve the complete authentic raw datacheck and solve attempt directories in permanent university storage, including ODB, FIL, DAT, MSG, STA, input, UEL, execution records, UEL CSVs, committed history snapshots and terminal donor NPZ. Construct a complete hash manifest and verify the backup before any scratch cleanup. The lightweight Google Drive bundle remains a separate monitoring and review product."
+      },
+      {
+        "id": "P311-FAILURE-01",
+        "severity": "REQUIRED_FOR_ROBUST_EXECUTION",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "run_stage_n1.sh uses set -e and therefore exits before collect_results.sh and postprocess.sh if the datacheck or nonlinear solve fails. Its EXIT trap only stops synchronization.",
+        "required_correction": "Ensure failure paths preserve authentic partial outputs, produce an explicit diagnostic status and attempt a final permitted lightweight backup. Do not invoke successful-simulation acceptance on partial evidence and do not automatically retry."
+      }
+    ],
+    "priority_note": "Google Drive availability is useful for remote monitoring but must not be confused with scientific validity. If cloud transfer is unavailable or not permitted, retain complete evidence in permanent university storage and continue only under the authorized local evidence-preservation contract."
+  },
+  "bounded_workstation_n1_authorization": {
+    "status": "CONDITIONAL_CANDIDATE_CURRENT_ARCHIVE_NOT_AUTHORIZED",
+    "live_execution_authorized": false,
+    "authorization_granted_now": {
+      "personal_windows_abaqus_datachecks": 0,
+      "personal_windows_abaqus_solves": 0,
+      "university_workstation_abaqus_datachecks": 0,
+      "university_workstation_abaqus_solves": 0,
+      "hpc_ssh_connections": 0,
+      "hpc_pbs_submissions": 0,
+      "cumulative_pbs_submissions_preserved": 113
+    },
+    "approved_preparation_scope": "Correct the portable adapter, rebuild and verify the ZIP, prepare its transfer, and conduct authorized non-solver workstation preflight. No live Abaqus datacheck or nonlinear solution is authorized by this approval.",
+    "prospective_execution_scope": {
+      "workstation": "imfd024",
+      "username": "pr21vyci",
+      "execution_environment": "University-managed Debian Linux workstation",
+      "abaqus_executable": "/app/bin/abq2025",
+      "fortran_environment": "/app/intel/oneapi/setvars.sh",
+      "preferred_fortran_compiler": "ifort 2021.5.0",
+      "maximum_datachecks": 1,
+      "datacheck_job": "PK_C3_STAGE_N1_C0_CONSTR_DC",
+      "datacheck_walltime_limit_s": 1800,
+      "datacheck_accepted_increment_watchdog": false,
+      "maximum_nonlinear_solves": 1,
+      "nonlinear_job": "PK_C3_STAGE_N1_C0_CONSTR",
+      "maximum_simultaneous_solvers": 1,
+      "cpus": 1,
+      "abaqus_memory": "8 gb",
+      "minimum_available_ram_gb": 12,
+      "minimum_available_scratch_gb": 30,
+      "accepted_increment_inactivity_limit_s": 7200,
+      "nonlinear_walltime_limit_s": 28800,
+      "automatic_retry": false,
+      "stop_before_n2": true,
+      "hpc_ssh_connections": 0,
+      "hpc_pbs_submissions": 0,
+      "cumulative_pbs_submissions_preserve": 113
+    },
+    "reference_physics": {
+      "uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+      "physical_elements": 4671,
+      "quadrilateral_elements": 4542,
+      "triangular_elements": 129,
+      "phase_nodes": 4812,
+      "total_nodes_including_rp": 4813,
+      "gauss_points": 18297,
+      "youngs_modulus_kN_per_mm2": 210,
+      "poisson_ratio": 0.3,
+      "fracture_energy_kN_per_mm": 0.00228,
+      "length_scale_mm": 0.285,
+      "residual_stiffness": 1e-7,
+      "thickness_mm": 1,
+      "static_displacement_target_mm": 0.05,
+      "riks_stopping_target_mm": 0.0575,
+      "riks_endpoint_tolerance_mm": 0.0001,
+      "maximum_step2_increments": 250
+    },
+    "scientific_acceptance": {
+      "phase_stationarity_inf_max_kNmm": 1e-6,
+      "projection_residual_inf_max_kNmm": 1e-6,
+      "mechanical_free_DOF_residual_inf_max_kN": 1e-7,
+      "mechanical_Dirichlet_RF_residual_inf_max_kN": 1e-7,
+      "mechanical_RP_coupling_abs_residual_max_kN": 1e-7,
+      "MPC_kinematic_error_max_mm": 1e-12,
+      "damage_feasibility_tolerance": 1e-7,
+      "exact_raw_terminal_damage_range_for_N2": [
+        0,
+        1
+      ],
+      "damage_driver_threshold": 0.5,
+      "require_every_accepted_increment_audited": true,
+      "require_authentic_raw_nodal_damage": true,
+      "require_authentic_committed_history_verification": true,
+      "require_complete_terminal_donor_provenance": true,
+      "require_signed_chronological_energy_accounting": true,
+      "require_actual_prospective_endpoint_completion": true,
+      "reject_max_increment_exhaustion": true,
+      "reject_partial_convergence_as_completion": true,
+      "allow_damage_clipping": false,
+      "allow_retrospective_threshold_relaxation": false
+    },
+    "conditions_for_fresh_execution_approval": [
+      "Correct the identified parser and scientific extraction interfaces.",
+      "Correct the actual launch-entrypoint license and authorization gates.",
+      "Enforce the complete frozen strict deck validator.",
+      "Verify immutable package and ZIP integrity.",
+      "Provide authoritative once-only workstation execution accounting.",
+      "Verify legitimate university Abaqus entitlement before datacheck.",
+      "Verify the current workstation resources and actual compiler environment.",
+      "Register the exact corrected package hashes and genuine user confirmation.",
+      "Require successful authentic datacheck before nonlinear execution.",
+      "Preserve all raw and partial evidence.",
+      "Stop before N2."
+    ]
+  },
+  "focused_correction_release": {
+    "suggested_release": "P311_R1",
+    "scope": "PORTABLE_INTERFACE_CORRECTION_AND_FINAL_EXECUTION_QUALIFICATION",
+    "new_physics_development_authorized": false,
+    "priority_order": [
+      {
+        "priority": 1,
+        "task": "Replace the defective portable scientific extraction adapter with the existing frozen N1 audit logic, correcting only paths and platform-specific interfaces. Verify authentic FIL keys, U5 CSV schema, accepted-increment coverage, committed-history comparison and terminal donor NPZ generation."
+      },
+      {
+        "priority": 2,
+        "task": "Correct the license, authorization, semantic deck and once-only execution preconditions. Ensure direct helper invocation cannot bypass the complete mandatory launch gate."
+      },
+      {
+        "priority": 3,
+        "task": "Finalize the one-command installer, external archive verification, isolated logging and duplicate-launch protection."
+      },
+      {
+        "priority": 4,
+        "task": "Correct Google Drive synchronization settings, truthful transfer status, failure evidence collection and permanent raw-output backup."
+      },
+      {
+        "priority": 5,
+        "task": "Rebuild the final portable ZIP, verify its extraction and dependencies, run focused regression tests and submit one concise independent review handoff."
+      }
+    ],
+    "required_regression_cases": [
+      "Actual frozen FIL parser output successfully reaches the portable scientific auditor without field-name errors.",
+      "Actual frozen UEL energy and U5 CSV schemas are accepted.",
+      "Missing accepted STA increment is rejected.",
+      "Missing physical-node damage or multiplier component is rejected.",
+      "Incomplete or inconsistent committed Gauss-point history blocks donor acceptance.",
+      "Terminal donor NPZ contains the required complete field arrays and frame identity.",
+      "Missing or failed license probe cannot authorize datacheck.",
+      "Direct helper invocation without verified license or authorization cannot launch Abaqus.",
+      "Invalid, expired or unbound review authorization is rejected.",
+      "Duplicate execution from a second extracted package copy is rejected.",
+      "Altered ZIP or payload hash is rejected.",
+      "Frozen strict serialized-deck validation passes.",
+      "Failed solver execution still produces preserved failure evidence.",
+      "Synchronization configuration matches the requested controls.",
+      "Permanent raw-output backup remains separate from the lightweight review bundle."
+    ],
+    "implementation_guidance": "Do not develop another independent scientific auditor. The existing frozen N1 auditor already contains the required chronological extraction and donor serialization logic. Extract or adapt that proven logic into a portable entrypoint while preserving its mathematical behavior and thresholds. Use authentic archived fixtures to test the adapter. Do not redesign the UEL, remeshing engine or Case 3 physical model.",
+    "final_user_deliverables": [
+      "Exact absolute Windows path to the corrected portable ZIP in Downloads.",
+      "Final ZIP SHA-256 checksum.",
+      "Complete file inventory and compressed size.",
+      "One exact terminal command for the university workstation.",
+      "One monitoring command.",
+      "Exact Google Drive monitoring destination.",
+      "Exact permanent university raw-evidence backup location.",
+      "Clear authorization status and remaining live preflight requirements."
+    ]
+  },
+  "master_goal_assessment": {
+    "master_goal_status": "OPEN",
+    "numerical_formulation": "PATCH_VERIFIED_FULL_SPECIMEN_PENDING",
+    "workstation_execution_alternative": "ACCEPTED",
+    "portable_package_architecture": "SUBSTANTIALLY_IMPLEMENTED",
+    "portable_scientific_auditor": "TARGETED_INTERFACE_CORRECTION_REQUIRED",
+    "legitimate_workstation_license": "PENDING_LIVE_VERIFICATION",
+    "full_specimen_N1": "NOT_EXECUTED",
+    "first_adaptive_N2_transition": "NOT_EXECUTED",
+    "multiple_adaptive_cycles": "NOT_DEMONSTRATED",
+    "energy_inconsistency": "SUBSTANTIALLY_DIAGNOSED_NOT_ELIMINATED",
+    "cycle_22_force_collapse": "HISTORICAL_DIAGNOSIS_ACCEPTED_CAUSAL_MECHANISM_PENDING",
+    "literature_peak_discrepancy": "LEADING_ORDER_EXPLANATION_ACCEPTED",
+    "scientific_completion": false,
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "strategic_priority": "Prepare the corrected portable archive on the personal PC so the user can transfer it and obtain authentic N1 results on the university workstation without waiting for HPC maintenance to conclude."
+  },
+  "review_limitations": "I directly inspected selected commit-pinned Package 311 execution scripts, manifest, authorization candidate, execution limits, scientific acceptance criteria, provenance implementation, execution controller, scientific auditor, state extraction module, synchronization script and single-command documentation. I also compared the portable scientific-audit implementation against the original frozen N1 auditor and Stage L ASCII FIL parser. The parser-key incompatibilities and incomplete donor extraction are concrete source-level findings, not hypothetical concerns. I did not access the actual Windows ZIP archive, independently recompute all supplied hashes, rerun the reported 112 tests, execute the package on Debian, verify current workstation availability or establish live university license entitlement. No Abaqus execution was performed during this review. The requested one-command experience is retained, but convenience cannot substitute for genuine authorization and complete scientific evidence.",
+  "next_instruction_to_antigravity": "CONTINUE WITH ONE FOCUSED P311_R1 PORTABLE CORRECTION RELEASE ON THE PERSONAL WINDOWS PC. Preserve commit 417d0b40ed89c7db7124802637cef952e0dd8b57, the original Package 311 archive, frozen Stage N commit 199a50dec, Packages 304 and 307-310, all protected UELs, the shared transfer engine, historical numerical evidence and main thesis directory. Fix the directly verified portable scientific-audit incompatibilities first: the frozen ASCII FIL parser returns increment, U and RF, not inc, u and rf; authentic nodal damage and multiplier must come from FIL components three and four, not an invented per-node U5 CSV schema. Reuse the original frozen N1 accepted-STA chronology, equilibrium audits, committed-history comparisons and terminal donor NPZ serialization. Correct the legitimate-license precondition, actual launch-entrypoint authorization enforcement, frozen strict deck validation and authoritative workstation-wide once-only reservations. Complete the safe one-command archive verification and installation, requested synchronization controls, truthful failure reporting and permanent raw-evidence backup. Run focused authentic-format fixture tests and negative execution-gate tests. Regenerate one final self-contained ZIP on the personal PC, preferably Method_C_Case3_Stage_N1_University_PC_P311_R1.zip in the user's Downloads directory. Give the user its exact absolute path, verified SHA-256, one copy-paste university terminal command, monitoring command and Google Drive destination. Submit one concise commit-pinned independent review handoff for the corrected immutable archive. Do not reopen physics development or introduce another broad package redesign. During preparation preserve zero personal-PC Abaqus executions, zero university-workstation Abaqus executions, zero HPC SSH connections, zero PBS submissions, cumulative PBS count 113 and automatic_retry=false. The corrected archive may be transferred and used for authorized non-solver preflight. Actual N1 datacheck and nonlinear solve require fresh bounded execution approval, affirmative legitimate university license verification, genuine user confirmation and exact corrected artifact binding. The prospective campaign remains one N1 datacheck with a 1800-second wall limit and one one-CPU N1 solve with 8 GB Abaqus memory, 7200-second accepted-increment inactivity limit and 28800-second wall limit. Stop before N2 and return authentic N1 results for independent review. Keep METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The portable workstation adapter currently contains concrete scientific extraction interface mismatches and incomplete terminal donor-state generation. These are implementation defects, not evidence that the underlying constrained phase-field formulation is numerically incorrect. Legitimate university execution access, exact Package 304 UEL compilation under Abaqus 2025 and full-specimen convergence to the prescribed RIKS endpoint remain unverified.",
+    "expected_numerical_result": "Produce one corrected, immutable, self-contained workstation ZIP that passes authentic-format extraction fixture tests, complete chronological audit and donor serialization checks, fail-closed authorization and license checks, strict deck validation and archive integrity checks. Deliver the exact ZIP path and single-command workflow to the user for transfer to imfd024. Preserve all numerical physics and acceptance thresholds, zero live Abaqus executions during preparation, zero HPC SSH connections, zero PBS submissions and cumulative PBS count 113. Request fresh bounded N1-only authorization for the corrected package and stop before N2 pending authentic N1 scientific acceptance.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

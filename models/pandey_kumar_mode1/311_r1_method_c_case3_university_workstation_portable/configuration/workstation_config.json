@@ -1,0 +1,51 @@
+{
+  "package_id": "311_r1_method_c_case3_university_workstation_portable",
+  "workstation_role": "UNIVERSITY_WORKSTATION_PORTABLE_N1_EXECUTION_R1",
+  "target_host": {
+    "hostname": "imfd024",
+    "username": "pr21vyci",
+    "operating_system": "Debian Linux 13.8",
+    "cpu": "AMD Ryzen 9 3950X",
+    "physical_cores": 16,
+    "logical_processors": 32,
+    "ram_approx_gb": 64,
+    "nvme_capacity_gib": 350,
+    "sudo_available": false
+  },
+  "executables": {
+    "abaqus": "/app/bin/abq2025",
+    "intel_oneapi_setvars": "/app/intel/oneapi/setvars.sh",
+    "ifort_expected_version": "2021.5.0",
+    "python": "/usr/bin/python3",
+    "rclone": "$HOME/.local/bin/rclone"
+  },
+  "directories": {
+    "package_install_dir_default": "$HOME/Master_thesis/Method_C_Case3_Stage_N_P311_R1",
+    "authoritative_state_dir_default": "$HOME/.local/state/method_c_case3_stage_n1",
+    "permanent_raw_backup_dir_default": "$HOME/Master_thesis/Method_C_Case3_Stage_N_Archive",
+    "scratch_run_root_default": "/scratch/$USER/method_c_case3_stage_n",
+    "preserve_existing_benchmark_dir": "/scratch/$USER/method_c_all_benchmarks_pc",
+    "preserve_existing_sync_script": "$HOME/scripts/sync_method_c.sh"
+  },
+  "rclone_monitoring": {
+    "remote_target": "gdrive:Master_thesis/Method_C_Case3_Stage_N",
+    "sync_interval_seconds": 600,
+    "transfers": 2,
+    "checkers": 4,
+    "bwlimit": "5M",
+    "min_age": "1m",
+    "flock_file": "/tmp/method_c_p311_r1_sync_$USER.lock",
+    "lightweight_allowlist": [
+      "results/*.json",
+      "results/*.csv",
+      "results/*.png",
+      "results/*.md",
+      "results/*.tar.gz",
+      "attempts/**/*.sta",
+      "attempts/**/*.msg",
+      "attempts/**/*.dat",
+      "attempts/**/*.log"
+    ],
+    "note": "Monitoring allowlist excludes configuration/, authorization JSONs, credentials, license files, .inp, .for, .odb, .fil, and .res. Permanent full raw backup goes ONLY to directories.permanent_raw_backup_dir_default."
+  }
+}
