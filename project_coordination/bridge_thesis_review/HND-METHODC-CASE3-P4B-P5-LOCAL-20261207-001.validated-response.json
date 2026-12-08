@@ -1,0 +1,531 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-P4B-P5-LOCAL-20261207-001",
+  "task_id": "METHOD-C-CASE3-DEFECT-RESOLUTION-LOCAL-VALIDATION-20261207",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVED for bounded continuation using Option A, with a closed-loop active-set investigation rather than another open-loop constraint prediction. Phase 4B provides an important negative numerical result: improving the extracted nodal damage and writing it into the existing solution-dependent initial conditions does not preserve that damage as an effective irreversible nodal constraint. Both C50 variants converge to identical reported nodal damage despite substantially different initial damage representations. The Stage G2 Abaqus probe establishes that external active-set boundary constraints can satisfy the fixed-history phase-field KKT conditions at a selected hold state. However, the subsequent advancing step fails irreversibility and upper-bound admissibility. The conditional decision not to execute G3 was correct. Do not modify the frozen UEL yet. First investigate a genuine closed-loop coupled active-set correction on the small probe, resolve the corrected C0-to-C1 RIKS continuation, and investigate a newly identified energy-balance discrepancy. Option B may become necessary, but an isolated modified UEL requires a mathematically specified implementation and independent review before execution.",
+  "independent_artifact_review": {
+    "commit": "4a5aa64c9c157f200f1b9be78420516b8f1a842d",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "directly_inspected": [
+      "docs/validation/METHOD_C_CASE3_STAGE_E_TO_G_P4B_P5_LOCAL_VALIDATION_REPORT.md",
+      "models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/case3_defect_resolution_r3.py",
+      "models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/pdas_phase_field.py",
+      "tests/unit/test_case3_package300_hardening_and_pdas.py",
+      "scripts/validation/run_case3_stage_f_phase4b.py",
+      "scripts/validation/run_case3_stage_g2_g3_phase5_pdas.py",
+      "results/validation/case3_phase4b_u3_vs_sdv1_comparison.json",
+      "results/validation/case3_phase5_pdas_coupled_validation.json",
+      "results/validation/evidence_phase4b/c49_auth_donor/PK_C3_PHASE4B_C49_AUTH_DONOR_sta.txt",
+      "results/validation/evidence_phase4b/comp_b_authentic_u3/PK_C3_PHASE4B_C50_B_AUTH_U3_sta.txt",
+      "results/validation/evidence_phase5_pdas/stage_g2_probe/PK_C3_PHASE5_G2_PDAS_PROBE_dat.txt"
+    ],
+    "visual_inspection": {
+      "phase4b_figure": "DIRECTLY_INSPECTED",
+      "phase5_pdas_figure": "DIRECTLY_INSPECTED"
+    },
+    "hash_verification": {
+      "status": "NOT_FULLY_COMPLETED",
+      "reason": "The attempted complete manifest verification exceeded the available connector tool-call limit. The inspected artifact contents and original figures were retrieved directly, but this review does not certify that all supplied SHA-256 values were independently recalculated and matched.",
+      "frozen_uel_original_path_fetch": "NOT_FOUND",
+      "protected_source_integrity": "REPORTED_PASS_WITH_INDEPENDENT_FULL_HASH_VERIFICATION_PENDING"
+    },
+    "solver_verification_boundary": "The committed source, comparison records, selected original solver text outputs and figures were inspected. No independent Abaqus execution or complete pytest rerun was performed."
+  },
+  "stage_E_package300_review": {
+    "decision": "APPROVE_PARTIAL_HARDENING",
+    "positive_findings": [
+      "The production stopping interface now requires an explicit authentic-damage evidence dictionary.",
+      "The previous one-dimensional x-bin connectivity test is replaced by graph traversal.",
+      "The implementation checks both pre-hole and post-hole damage paths.",
+      "The nodal-transfer implementation preserves raw interpolated damage and distinguishes explicitly requested feasibility projection.",
+      "The PDAS module implements separate lower, upper and free active sets.",
+      "Infeasible damage bounds are explicitly detected."
+    ],
+    "reported_regression": {
+      "pytest": "34 passed in 130.13 seconds",
+      "bridge_research_contract": "49 of 49 reported PASS",
+      "other_governance_suites": "Reported PASS",
+      "classification": "REPORTED_ONLY"
+    },
+    "remaining_source_review_findings": [
+      {
+        "id": "P300-CONNECTIVITY-01",
+        "severity": "MEDIUM",
+        "issue": "verify_graph_crack_connectivity describes traversal over actual element edges, but its implementation connects every damaged node in an element to every other damaged node in that element. For Q4 elements this includes diagonally opposite nodes.",
+        "required_fix": "Use true edge adjacency or explicitly justify a damage-contour connectivity formulation. Add a Q4 counterexample with only diagonally opposite damaged nodes and intact intervening nodes. Do not equate element co-membership with a proven continuous high-damage contour."
+      },
+      {
+        "id": "P300-CONNECTIVITY-02",
+        "severity": "MEDIUM",
+        "issue": "The hole and outer-boundary associations still use coordinate tolerances rather than actual boundary-edge topology.",
+        "required_fix": "Use physical boundary sets or extracted mesh boundary edges wherever possible. Preserve the existing damage threshold while distinguishing a connected high-damage path from complete mechanical separation."
+      },
+      {
+        "id": "P300-PROVENANCE-01",
+        "severity": "HIGH",
+        "issue": "The audited nodal-transfer function defaults donor_representation to DAT_NODE_PRINT_U3. A caller omitting the representation can implicitly classify arbitrary damage data as authentic.",
+        "required_fix": "Require an explicit authenticated donor representation and provenance object for qualified transfer. Missing representation must fail closed."
+      },
+      {
+        "id": "P300-PDAS-01",
+        "severity": "HIGH",
+        "issue": "assemble_phase_system silently substitutes zero history when an expected GP history key is missing.",
+        "required_fix": "Require complete, finite and nonnegative GP history coverage with the correct triangle and quadrilateral indexing. Missing GP history must raise an error instead of changing the physical damage-driving force."
+      },
+      {
+        "id": "P300-PDAS-02",
+        "severity": "MEDIUM",
+        "issue": "The PDAS bounds validator permits small lower-bound versus upper-bound inconsistencies within its tolerance and does not explicitly reject negative lower bounds or upper bounds exceeding one.",
+        "required_fix": "Distinguish numerical equality tolerance from physical feasibility. Validate 0 <= lower <= upper <= 1 explicitly for production admissibility, including equal-bound nodes."
+      },
+      {
+        "id": "P300-PDAS-03",
+        "severity": "MEDIUM",
+        "issue": "The PDAS assembly exposes default Gc and length-scale values that must not silently differ from the actual benchmark input deck.",
+        "required_fix": "Require explicit material parameters from the authenticated input deck in all qualified assembly calls. Verify quadrature, thickness, stiffness, residual and energy expressions against the actual frozen UEL."
+      }
+    ],
+    "scope_restriction": "Correct these focused implementation weaknesses without initiating another broad package redesign. Numerical progress remains the primary priority."
+  },
+  "phase4b_authentic_nodal_transfer_review": {
+    "decision": "APPROVE_DIAGNOSTIC_RESULT_NOT_IRREVERSIBLE_TRANSFER",
+    "status": "IMPORTANT_NEGATIVE_EXPERIMENTAL_RESULT",
+    "authentic_C49_donor": {
+      "job_name": "PK_C3_PHASE4B_C49_AUTH_DONOR",
+      "physical_nodes": 22863,
+      "reported_nodal_completeness_pct": 100,
+      "terminal_step": "Step-2-Advance",
+      "terminal_increment": 14,
+      "terminal_displacement_mm": 0.29998764395713806,
+      "terminal_reaction_force_kN": 1.61994469165802,
+      "raw_damage_minimum": -0.0043962796,
+      "raw_damage_maximum": 1.030556,
+      "nodes_above_one": 483,
+      "nodes_below_zero": 13,
+      "SDV1_reconstruction_maximum_error": 0.20946055872596736,
+      "SDV1_reconstruction_RMS_error": 0.011280660029986926,
+      "SDV1_reconstruction_area_weighted_L2_error": 0.013893376655729891,
+      "solver_completion": "CORROBORATED_BY_DIRECTLY_INSPECTED_STA"
+    },
+    "C50_transfer": {
+      "deck_total_lines": 173406,
+      "reported_non_IC_differences": 0,
+      "reported_IC_differences": 49502,
+      "maximum_pre_hold_damage_difference": 0.20946055872596725,
+      "RMS_pre_hold_damage_difference": 0.009399315989791218,
+      "raw_mapped_authentic_damage_minimum": -0.0008182792034544212,
+      "raw_mapped_authentic_damage_maximum": 1.018047982853313,
+      "mapped_nodes_above_one": 315,
+      "mapped_nodes_below_zero": 10
+    },
+    "paired_converged_results": {
+      "hold_force_both_variants_kN": 1.57824,
+      "hold_force_difference_pct": -2.5744515768211205,
+      "force_continuity_gate": "PASS",
+      "maximum_reported_converged_nodal_difference_between_variants": 0,
+      "hold_elastic_energy_kNmm": 0.23672624,
+      "hold_fracture_energy_kNmm": 0.32751944,
+      "hold_total_energy_kNmm": 0.56424568,
+      "hold_total_energy_difference_pct": 0.03337426119889972,
+      "hold_raw_damage_minimum": -0.019705335,
+      "hold_raw_damage_maximum": 1.0366583,
+      "hold_nodes_above_one": 495,
+      "hold_nodes_below_zero": 16,
+      "hold_healing_nodes": 5824,
+      "hold_healing_area_pct": 23.755975715571353,
+      "minimum_damage_increment_vs_mapped_authentic_donor": -0.0632044143994267,
+      "irreversibility_gate": "FAIL",
+      "damage_admissibility_gate": "FAIL",
+      "terminal_displacement_mm": 0.31009856,
+      "terminal_force_kN": 1.2534297,
+      "terminal_post_hole_tip_mm": [
+        58.4188919,
+        51.7840462
+      ],
+      "reported_post_hole_tip_advance_mm": 5.37
+    },
+    "scientific_interpretation": [
+      "Authentic nodal U3 extraction is essential for assessing damage transfer and irreversibility.",
+      "The SDV1 reconstruction can substantially distort the phase-field gradient.",
+      "Improved initial damage representation alone does not produce improved converged damage in the tested unconstrained initialization mechanism.",
+      "The paired result supports the explanation that the existing solution-dependent initial conditions do not impose an irreversible nodal lower bound.",
+      "The experiment does not demonstrate that authentic nodal damage is generally irrelevant to adaptive remeshing. It demonstrates that the particular implementation does not effectively enforce it.",
+      "The exact equality of the reported converged damage fields is equality at the precision of the extracted numerical representation, not independently established bitwise equality of every internal Abaqus variable.",
+      "The full frozen UEL source at its original path was not independently retrieved in this review. Therefore the categorical statement that all relevant damage SVARS are ignored throughout the entire implementation remains a source-level claim requiring the complete verified Fortran audit.",
+      "Forward crack propagation is supported for this unconstrained transition, but the result cannot be classified as a qualified irreversible adaptive transfer."
+    ]
+  },
+  "new_critical_energy_balance_finding": {
+    "id": "CASE3-ENERGY-01",
+    "priority": "HIGH",
+    "source": "Directly inspected results/validation/case3_phase4b_u3_vs_sdv1_comparison.json",
+    "measured_or_reported_quantities": {
+      "hold_total_energy_kNmm": 0.56424568,
+      "terminal_total_energy_kNmm": 0.55072612,
+      "step2_external_work_kNmm": 0.013866457043779529,
+      "step2_total_energy_change_kNmm": -0.013519559999999986,
+      "reported_work_minus_energy_change_kNmm": 0.027386017043779513,
+      "residual_as_fraction_of_reported_external_work_pct": 197.5
+    },
+    "interpretation": "The hold total-energy difference is small, but the advancing step shows a positive reported external work while elastic-plus-fracture energy decreases. This is a material discrepancy in the currently reported balance. The history-field formulation need not be exactly equivalent to a fully variational irreversible formulation, and the reported UEL energy quantities may not capture every contribution. Therefore this is not yet proof that the solver violates the complete first-law balance. It is an unresolved energy-accounting or formulation-consistency question that must be investigated.",
+    "required_investigation": [
+      "Independently recompute chronological external work from the actual accepted displacement and reaction-force records.",
+      "Confirm the reaction-force sign convention and contributions from all loaded or moving boundaries.",
+      "Confirm the integration starts at the completed hold state and does not include artificial initialization loading.",
+      "Preserve the chronological RIKS path, including any displacement or LPF reversals.",
+      "Verify the UEL elastic and fracture energy definitions, element integration, thickness and units.",
+      "Check whether the mechanical degradation uses the same phase-field representation as the fracture-energy calculation.",
+      "Check whether the history-field approximation, stabilization, residual stiffness, numerical dissipation or other terms explain the residual.",
+      "Distinguish energy preservation during fixed-displacement remeshing from energy balance during subsequent advancing loading.",
+      "Do not relabel elastic-plus-fracture energy continuity as complete energy conservation without the required derivation."
+    ],
+    "acceptance_status": "OPEN",
+    "restriction": "Do not change material parameters or introduce an arbitrary compensating energy term to force the residual to zero."
+  },
+  "phase5_pdas_review": {
+    "stage_G1_offline": {
+      "decision": "APPROVE_FIXED_HISTORY_MATHEMATICAL_BASIS_WITH_SOURCE_HARDENING",
+      "formulation": "Minimize 0.5*d^T*K_d(H)*d - f_d(H)^T*d subject to d_lower <= d <= 1.",
+      "stationarity": "K_d(H)*d - f_d(H) - lambda_lower + lambda_upper = 0",
+      "reported_reference_solver_comparison": "Five KKT regimes tested against scipy.optimize.lsq_linear",
+      "verification_note": "The inspected tests use different numerical assertions for different regimes, including damage-vector agreement below 1e-8 and tighter KKT residual tolerances. Do not generalize every reference-solver comparison to agreement below 1e-13.",
+      "infeasible_C50_lower_bounds": {
+        "violating_nodes": 315,
+        "maximum_excess": 0.018047982853313105,
+        "status": "CORRECTLY_REJECTED_REPORTED"
+      }
+    },
+    "stage_G2_fixed_load_probe": {
+      "decision": "APPROVE_BOUNDED_FIXED_HISTORY_KKT_DEMONSTRATION",
+      "mesh": "9 nodes, 2 quadrilateral elements, 4 triangular elements",
+      "active_lower_nodes": [
+        1,
+        2,
+        4
+      ],
+      "active_upper_nodes": [
+        9
+      ],
+      "free_nodes": [
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "reported_RF3_residual_agreement": 2.591277192820485e-10,
+      "minimum_lower_active_reaction": 0.0014871112,
+      "minimum_upper_active_multiplier": 0.0031625349,
+      "free_node_RF3": 0,
+      "status": "SUPPORTED_BY_DIRECTLY_INSPECTED_DAT_AND_COMPARISON_JSON",
+      "qualification": "The selected active constraints produce the expected multiplier signs and reported fixed-history phase-field KKT agreement. This is a useful implementation verification, but it does not establish a general coupled active-set solution when the mechanical field and H evolve. RF3 equal to zero on unconstrained DOFs is not sufficient by itself; independently assembled physical residuals remain necessary."
+    },
+    "stage_G2_advancement": {
+      "decision": "REJECT_OPEN_LOOP_ACTIVE_SET_PREDICTION",
+      "node_2_previous_damage": 0.72,
+      "node_2_advanced_damage": 0.51028502,
+      "minimum_damage_increment": -0.20971498,
+      "node_7_advanced_damage": 1.0049336,
+      "upper_bound_violation": 0.0049336,
+      "OP_NEW_release": "SUPPORTED_BY_DIRECTLY_INSPECTED_DAT",
+      "mechanical_displacement_mm": 0.045,
+      "irreversibility": "FAIL",
+      "upper_bound_admissibility": "FAIL",
+      "scientific_interpretation": "A prescribed active set computed from an approximate uniform-strain history does not remain valid after coupled strain localization. A released node may need to become active again, and a previously free node may reach the upper bound. This establishes failure of the tested open-loop prediction, not mathematical impossibility of every external closed-loop active-set strategy."
+    },
+    "stage_G3_conditional_gate": {
+      "decision": "APPROVE_NOT_EXECUTED",
+      "status": "CORRECTLY_HALTED",
+      "reason": "The advancing probe failed the required irreversibility and admissibility conditions. In addition, the historical C50 lower-bound field is infeasible without an explicitly justified treatment of donor overshoot.",
+      "full_C50_constrained_execution": "NOT_AUTHORIZED_IN_THIS_NEXT_OPERATION"
+    }
+  },
+  "independent_figure_review": {
+    "phase4b": {
+      "findings": [
+        "The authentic donor damage field shows a clear pre-hole wake and a developing post-hole crack.",
+        "The difference between reconstructed SDV1 and authentic U3 is concentrated around important damage gradients.",
+        "The reported converged hold difference is visually zero throughout the plotted region.",
+        "The true nodal healing map shows substantial damage decreases behind the active crack front.",
+        "The terminal field shows further post-hole crack advancement."
+      ],
+      "required_improvement": "Add explicit separate overshoot and undershoot maps. The damage-field color scale ending at one visually saturates values above one and does not independently communicate the extent of inadmissible damage."
+    },
+    "phase5_pdas": {
+      "findings": [
+        "The fixed-load active-set solution demonstrates the expected lower-bound and upper-bound constraint reactions.",
+        "The advancing result visibly violates the previous accepted damage at node 2.",
+        "Node 7 exceeds the upper admissibility bound.",
+        "The selected Step-2 constraints fail to follow the evolving coupled solution."
+      ],
+      "required_improvement": "Label any offline fixed-H target separately from the actual coupled Abaqus solution. Plot the previous accepted damage as the lower bound for Step 2, not merely the original Step-1 lower bound."
+    }
+  },
+  "authorization_decision": {
+    "selected_option": "OPTION_A_FROZEN_UEL_CLOSED_LOOP_DIAGNOSTIC_AND_RIKS_CONTINUATION",
+    "option_A_hold_only_C50": "DEFERRED",
+    "option_B_new_UEL": "MATHEMATICAL_DESIGN_ONLY_AUTHORIZED_IMPLEMENTATION_NOT_YET_AUTHORIZED",
+    "reasoning": [
+      "The research objective is irreversible adaptive state transfer with continued fracture propagation, not merely successful fixed-load constraint enforcement.",
+      "A C50 hold-only experiment using a projected historical donor would demonstrate only a narrower result and would not resolve advancement irreversibility.",
+      "The existing small probe provides a sufficiently inexpensive setting for testing a genuine closed-loop active-set update.",
+      "The frozen UEL is the established benchmark reference and must remain bitwise unchanged.",
+      "Introducing a new constraint formulation into the UEL is a substantive numerical-method change. It should not be undertaken as an unreviewed shortcut to passing acceptance gates.",
+      "The corrected early RIKS continuation and energy-accounting investigation can proceed independently without committing to a modified UEL."
+    ],
+    "important_mathematical_warning": "Do not implement nodal inequality enforcement by independently replacing shared nodal residual rows inside each adjacent UEL. The global nodal KKT problem must account consistently for assembled contributions from all connected elements. A local per-element clamp or row replacement can produce an inconsistent global residual, tangent and constraint reaction."
+  },
+  "instruction": "CONTINUE NOW WITH THE FROZEN UEL. Implement the smallest scientifically consistent closed-loop active-set diagnostic, investigate the corrected early RIKS continuation, and audit the energy discrepancy. Do not repeat the failed open-loop experiment unchanged. Do not proceed to a full Case 3 constrained run or modify the UEL before the next independent review.",
+  "next_instruction_to_antigravity": {
+    "title": "Stage H — Closed-loop coupled active-set verification, corrected C1 RIKS continuation and energy-balance diagnosis",
+    "priority": "CRITICAL",
+    "execution_limits": {
+      "platform": "LOCAL_WINDOWS_PC",
+      "abaqus": "2024",
+      "compiler": "Intel Fortran ifx 2026.0",
+      "cpus": 1,
+      "concurrent_solver_runs_max": 1,
+      "closed_loop_small_probe_datachecks_max": 4,
+      "closed_loop_small_probe_solver_runs_max": 4,
+      "corrected_C1_RIKS_datachecks_max": 1,
+      "corrected_C1_RIKS_solver_runs_max": 1,
+      "total_local_datachecks_max": 5,
+      "total_local_solver_runs_max": 5,
+      "new_HPC_submissions": 0,
+      "HPC_SSH_connections": 0,
+      "cumulative_PBS_submissions_preserve": 113,
+      "automatic_solver_retry": false,
+      "increment_inactivity_limit_hours": 2,
+      "individual_solver_run_limit_hours": 8,
+      "frozen_UEL_edits": 0,
+      "shared_transfer_engine_edits": 0,
+      "historical_package_edits": 0,
+      "full_C50_PDAS_execution": false,
+      "full_Case3_rerun": false
+    },
+    "H0_preserve_and_prepare": {
+      "instructions": [
+        "Acquire the existing repository session lock and preserve pending bridge transactions.",
+        "Preserve Packages 296 through 300 and all historical solver evidence.",
+        "Create a separately versioned isolated diagnostic package using the next available identifier.",
+        "Record the current frozen UEL, shared transfer engine and protected source hashes.",
+        "Provide a fetchable authenticated copy or other independently verifiable source evidence for the frozen UEL.",
+        "Verify the local Abaqus environment, authorized license, available resources and compiler before execution.",
+        "Correct the focused Package 300 source issues identified in this review."
+      ]
+    },
+    "H1_closed_loop_small_coupled_probe": {
+      "objective": "Determine whether external active-set updates can enforce the actual coupled phase-field inequalities without changing the frozen UEL.",
+      "inputs": {
+        "mesh": "Existing 9-node G2 mixed Q4/T3 patch",
+        "accepted_donor": "Authentic converged Step-1-PDAS-Hold state",
+        "previous_accepted_damage": [
+          0.85,
+          0.72,
+          0.400584,
+          0.85,
+          0.88120498,
+          0.88376696,
+          0.89219243,
+          0.97688684,
+          1
+        ],
+        "initial_advancement_target_mm": 0.045,
+        "initial_H": "Actual verified accepted donor history, not an assumed uniform-strain field"
+      },
+      "required_algorithm": [
+        "Freeze the previously accepted donor state and its authenticated history.",
+        "Define the irreversible lower bound from the previously accepted admissible nodal damage.",
+        "Maintain a separate trial state for each outer active-set correction.",
+        "Use the existing failed advancing trial as an initial diagnostic estimate where its complete history and provenance are available.",
+        "Extract actual trial mechanical displacement, nodal damage and GP history.",
+        "Assemble the phase-field system using the actual trial history.",
+        "Solve the box-constrained phase-field problem and determine updated lower and upper active sets.",
+        "Repeat the same target-load coupled equilibrium from the same accepted starting state with the updated constraint set.",
+        "Discard rejected trial states rather than permanently accumulating their maximum history or damage.",
+        "Recompute the mechanical solution and history after each active-set correction.",
+        "Check the actual global KKT residual, not only the reactions on prescribed damage DOFs.",
+        "Accept an increment only when the mechanical equilibrium, history update and constrained phase-field solution are mutually consistent.",
+        "Update the irreversible damage lower bound only after accepting the increment."
+      ],
+      "critical_constraint": "The lower bound must remain fixed to the previously accepted state during correction of a particular trial increment. Do not use the maximum of rejected trial damage values as the next physical lower bound.",
+      "restart_requirements": [
+        "Determine whether Abaqus restart can reproduce the exact accepted state with the required boundary changes.",
+        "Preserve UEL internal variables and any relevant global shared-array state.",
+        "If a restart is not demonstrably state-equivalent, reconstruct each small probe experiment from the identical original Step-1 input and verify Step-1 parity before comparing Step 2.",
+        "Do not assume standard restart capability automatically preserves all custom Fortran COMMON or module state.",
+        "Do not claim compatibility with continuous RIKS continuation until independently demonstrated."
+      ],
+      "required_measurements": [
+        "Actual U3 and RF3 at every accepted and rejected trial.",
+        "Actual mechanical displacement and reaction force.",
+        "Actual GP history before and after each trial.",
+        "Lower and upper active-set membership.",
+        "Primal feasibility.",
+        "Dual feasibility.",
+        "Stationarity residual.",
+        "Lower and upper complementarity.",
+        "Free-set residual.",
+        "Mechanical equilibrium residual.",
+        "History monotonicity relative to the accepted state.",
+        "Elastic and fracture energies.",
+        "External work and applicable energy residual.",
+        "Number of solver launches and total computational cost."
+      ],
+      "completion_check": "Demonstrate at least one corrected advancing coupled increment satisfying the existing irreversibility and admissibility requirements, with actual-history KKT consistency and preserved mechanical equilibrium. If the bounded four-solve budget permits, demonstrate a second accepted increment to establish that the lower bound updates correctly.",
+      "failure_rule": "If the active sets oscillate, accepted-state rollback cannot be guaranteed, or convergence cannot be established within the bounded budget, preserve the complete failure evidence. Do not automatically repeat the same configuration. Submit the exact limitation together with the proposed isolated UEL-v2 formulation."
+    },
+    "H2_corrected_C0_to_C1_RIKS": {
+      "objective": "Resolve the previously incomplete corrected C1 forward STATIC continuation independently of the damage-constraint development.",
+      "donor": {
+        "cycle": 0,
+        "terminal_displacement_mm": 0.05611011013388634,
+        "terminal_reaction_force_kN": 4.241979122161865,
+        "terminal_step": "Step-2",
+        "terminal_increment": 12
+      },
+      "receiver_physical_elements": 6835,
+      "previous_corrected_hold_force_difference_pct": -0.4718597808584123,
+      "previous_STATIC_terminal_displacement_mm": 0.05613148957490921,
+      "requested_advance_target_mm": 0.0661101101,
+      "instructions": [
+        "Use the authenticated C0 terminal state and corresponding C1 receiver mesh.",
+        "Preserve the corrected actual donor hold displacement and donor force reference.",
+        "Use the same physical parameters and frozen UEL.",
+        "Keep the history-transfer and damage-initialization choices identical to H1-B wherever feasible so the continuation-method change is isolated.",
+        "Replace the failed advancing STATIC step with an explicitly configured RIKS continuation.",
+        "Verify the RIKS reference loading, prescribed displacement behavior, LPF definition and endpoint criteria.",
+        "Request authentic nodal U3 throughout the hold and advancing response.",
+        "Execute one authentic datacheck and one bounded coupled solve.",
+        "Inspect the actual chronological response through the post-peak region.",
+        "Report the effect of continuation independently from the unresolved irreversibility defect."
+      ],
+      "completion_check": "Demonstrate whether RIKS permits physically meaningful advancement beyond the previous STATIC cutback endpoint while retaining the corrected hold-displacement force gate. Report the actual endpoint, force response, crack propagation and damage violations.",
+      "classification_restriction": "Even if RIKS succeeds, this remains a continuation-method diagnostic unless all applicable damage and energy gates pass."
+    },
+    "H3_energy_balance_audit": {
+      "execution_type": "OFFLINE_SOURCE_AND_NUMERICAL_EVIDENCE_INVESTIGATION",
+      "new_solver_runs_required": 0,
+      "instructions": [
+        "Investigate CASE3-ENERGY-01 using the existing C49_AUTH and C50 Phase 4B solver artifacts.",
+        "Recompute external work from chronological accepted frames using the correct signed force convention.",
+        "Recompute the energy change using exact corresponding increment records.",
+        "Audit the UEL energy formulas and all relevant integration weights.",
+        "Distinguish physical fracture-surface energy from the history-driven phase-field quadratic functional.",
+        "Determine whether the reported total-energy decrease is attributable to energy extraction, sign conventions, inconsistent discretization, the history formulation or another verified mechanism.",
+        "If the discrepancy remains unresolved, explicitly identify the missing numerical quantities and preserve the failed or unresolved energy-balance classification."
+      ],
+      "completion_check": "Provide a reproducible work-energy table with consistent units and accepted-frame provenance. Explain the reported 0.027386017 kN*mm residual or preserve it as an open scientific limitation."
+    },
+    "H4_cycle22_checkpoint_preparation": {
+      "execution_type": "OFFLINE_PREPARATION_ONLY",
+      "instructions": [
+        "Inspect whether authentic C21 and C22 historical states are already available locally.",
+        "Do not initiate HPC access during maintenance.",
+        "Prepare a controlled same-mesh continuation versus state-reinitialization experiment plan using exact checkpoint identities.",
+        "If historical evidence is unavailable, identify a suitable local near-severance donor for later testing.",
+        "Do not equate a newly generated local donor with historical HPC job 1425070."
+      ]
+    }
+  },
+  "conditional_UEL_v2_design_requirements": {
+    "implementation_authorized": false,
+    "design_authorized": true,
+    "trigger": "The bounded closed-loop frozen-UEL investigation demonstrates a specific unresolved mathematical or solver-interface limitation.",
+    "required_design": [
+      "Describe the exact existing weak form and the additional damage inequality formulation.",
+      "Explain whether the proposed method is nodal PDAS, a complementarity formulation, an augmented Lagrangian or another consistent constrained method.",
+      "Do not conflate penalty regularization with exact inequality enforcement.",
+      "Define how global nodal multipliers and shared nodal contributions are assembled.",
+      "Provide the residual and consistent tangent derivation.",
+      "Define previous accepted damage storage separately from current trial damage.",
+      "Define state commitment and rollback for failed Newton iterations, cutbacks and restarts.",
+      "Explain compatibility with both quadrilateral and triangular phase elements.",
+      "Explain compatibility with the mechanical degradation coupling and RIKS continuation.",
+      "Preserve a switch or separate baseline allowing the original unconstrained equations to be recovered for regression testing.",
+      "Define energy contributions and the effect on the existing history-field formulation.",
+      "Specify a small analytical and coupled numerical verification suite before any full benchmark execution."
+    ],
+    "protected_reference_policy": "The original CE8D5EDC and D9C47D11 UEL sources must remain bitwise unchanged. Any subsequently authorized implementation must be a distinctly identified research variant, not a silent replacement of the original benchmark formulation."
+  },
+  "current_campaign_status": {
+    "incorrect_C1_hold_displacement": "CORE_CORRECTION_ACCEPTED",
+    "C1_force_continuity": "BOUNDED_HOLD_PASS",
+    "C1_forward_continuation": "OPEN_RIKS_DIAGNOSTIC_AUTHORIZED",
+    "terminal_force_extraction": "CORE_IMPLEMENTATION_ACCEPTED_INTEGRATION_PENDING",
+    "triangle_GP_history_transfer": "BOUNDED_CORRECTION_ACCEPTED",
+    "authentic_nodal_U3_extraction": "ACCEPTED_METHOD",
+    "authentic_nodal_damage_representation": "SUPPORTED_BY_COUPLED_DIAGNOSTIC",
+    "effective_nodal_damage_initialization": "UNRESOLVED_EXISTING_IC_PATH_INEFFECTIVE_AS_IRREVERSIBLE_CONSTRAINT",
+    "fixed_history_PDas": "BOUNDED_MATHEMATICAL_BASIS_ACCEPTED",
+    "small_probe_hold_KKT": "BOUNDED_PASS",
+    "open_loop_forward_PDas": "FAIL",
+    "closed_loop_coupled_PDas": "OPEN_NEXT_DIAGNOSTIC",
+    "damage_irreversibility": "OPEN",
+    "damage_admissibility": "OPEN",
+    "advancing_energy_balance": "NEW_HIGH_PRIORITY_OPEN_FINDING",
+    "graph_crack_connectivity": "IMPROVED_FURTHER_TOPOLOGY_HARDENING_REQUIRED",
+    "Cycle22_fixed_load_rupture": "OPEN",
+    "actual_post_severance_termination": "OPEN",
+    "integrated_corrected_Case3": "OPEN",
+    "complete_regression": "OPEN",
+    "master_goal": "OPEN"
+  },
+  "required_next_handoff": [
+    "New unique correlation ID and commit-pinned evidence.",
+    "Exact protected-source hashes and fetchable source artifacts.",
+    "Closed-loop active-set iteration history and accepted-state rollback evidence.",
+    "Actual lower and upper bounds, authentic U3, RF3 and GP history.",
+    "Actual-history KKT residuals and mechanical equilibrium checks.",
+    "Corrected C1 RIKS datacheck, solver artifacts and chronological response.",
+    "Explicit force, energy, admissibility and irreversibility classifications.",
+    "Reproducible CASE3-ENERGY-01 audit.",
+    "Authentic damage, healing, overshoot, active-set and crack-path plots.",
+    "Precise local datacheck and solver-launch counts.",
+    "Focused regression results.",
+    "Zero new HPC submissions and zero SSH connections.",
+    "If the frozen-uel closed-loop method fails, the exact limitation and independently reviewable UEL-v2 mathematical design."
+  ],
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The authentic nodal transfer experiment demonstrates that the current unconstrained initial-condition mechanism does not preserve an irreversible nodal damage field. Fixed-history active-set enforcement works on the selected hold probe, but open-loop advancement produces healing of -0.20971498 and overshoot above one. It remains unknown whether a closed-loop external active-set method can enforce the coupled constraints with correct rollback while retaining the frozen UEL. Corrected C1 forward RIKS continuation and a reported advancing work-energy residual of 0.027386017 kN*mm also remain unresolved.",
+    "expected_numerical_result": "Complete a bounded closed-loop coupled active-set investigation on the existing nine-node probe, execute one corrected C0-to-C1 local RIKS diagnostic, and independently audit the Phase 4B work-energy discrepancy. Provide authentic accepted and trial field evidence, actual-history KKT metrics, mechanical equilibrium, force and energy results, explicit gate classifications, protected-source verification and zero new HPC submissions. If the external constrained approach fails, provide the exact demonstrated limitation and a mathematically consistent isolated UEL-v2 design for independent authorization.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "continuous_review_loop": {
+    "goal_achieved": false,
+    "master_goal_status": "OPEN",
+    "transport": [
+      "AGY/Codex",
+      "PAD",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_request.ready",
+      "ChatGPT/Muse",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_response.ready",
+      "AGY/Codex"
+    ],
+    "instruction": "Continue the governed review loop. Execute the bounded next operation, preserve successful and failed results, and submit a matching independent handoff. Do not stop merely because a package, probe or individual correction has been completed.",
+    "completion_rule": "Only terminate the campaign when the integrated acceptance criteria are independently satisfied and a matching final review returns decision=APPROVE, master_goal_status=COMPLETE and action=STOP.",
+    "research_freeze": "2026-12-13",
+    "deadline_policy": "Prioritize resolving the principal coupled numerical defects. Do not expand benchmark scope, relax scientific thresholds or conceal limitations to meet the deadline."
+  },
+  "review_limitations": [
+    "The main numerical reports, implementation sources, selected original Abaqus text outputs and both figures were directly inspected.",
+    "Complete independent manifest hash verification was not finished because of the connector tool-call limit.",
+    "The original frozen UEL source path returned NOT_FOUND during direct retrieval.",
+    "No independent local Abaqus execution or full regression rerun was performed.",
+    "The current review selects preservation of the frozen UEL and one bounded closed-loop diagnostic before authorizing a modified numerical formulation.",
+    "The existing successful fixed-history probe does not establish general coupled irreversibility.",
+    "The advancing energy-balance discrepancy is unresolved.",
+    "No repository modifications, solver launches or HPC submissions were performed by this reviewer."
+  ],
+  "final_verdict": "APPROVE_OPTION_A_WITH_CLOSED_LOOP_ACTIVE_SET_CORRECTION. AUTHENTIC NODAL EXTRACTION AND FIXED-HISTORY KKT ENFORCEMENT ARE IMPORTANT ADVANCES. THE EXISTING FROZEN UEL INITIALIZATION DOES NOT EFFECTIVELY ENFORCE NODAL IRREVERSIBILITY, AND THE OPEN-LOOP ADVANCEMENT HAS FAILED. TEST A GENUINE CLOSED-LOOP COUPLED CORRECTION, RESOLVE THE EARLY RIKS CONTINUATION AND INVESTIGATE THE ENERGY-BALANCE DISCREPANCY. DO NOT MODIFY THE FROZEN UEL OR DECLARE THE MASTER GOAL COMPLETE. CONTINUE LOCAL NUMERICAL RESEARCH."
+}

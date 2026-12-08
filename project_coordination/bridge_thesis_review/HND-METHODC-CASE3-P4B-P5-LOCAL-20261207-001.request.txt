@@ -1,0 +1,456 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-P4B-P5-LOCAL-20261207-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "handoff_id":  "HND-METHODC-CASE3-P4B-P5-LOCAL-20261207-001",
+    "correlation_id":  "HND-METHODC-CASE3-P4B-P5-LOCAL-20261207-001",
+    "task_id":  "METHOD-C-CASE3-DEFECT-RESOLUTION-LOCAL-VALIDATION-20261207",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method":  "METHOD_C",
+    "operation":  "method_c_phase2_transfer_reequilibration",
+    "indicator_type":  "F1852_MEASURED_DRIVER",
+    "indicator_role":  "METHOD_C_DRIVER",
+    "review_scope":  "Stage E-G Local Validation: Evidence Gap Closure (EVIDENCE-TIME-01/02, EVIDENCE-RAW-01), Package 300 R3 Hardening (P299-*), Stage G1 Offline PDAS/KKT, Stage F Phase 4B Authentic Nodal U3 vs SDV1 (C49_AUTH-\u003eC50), and Stage G2 Coupled Abaqus PDAS Probe + Conditional G3 Halt",
+    "commit_sha":  "4a5aa64c9c157f200f1b9be78420516b8f1a842d",
+    "branch":  "agy/gap-f1640-10-r1-implementation",
+    "repository":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "execution_environment":  "LOCAL_WINDOWS_11_PC (Abaqus 2024 + Intel ifx 2026.0, 1 CPU serial sequential; 4 local datachecks + 4 local 1-CPU solves executed vs budget ceiling 5; Stage G3 deferred per conditional gate; 0 new HPC PBS submissions; 0 HPC SSH connections; cumulative_pbs_submissions = 113 preserved)",
+    "protected_artifacts_unchanged":  {
+                                          "frozen_uel_290":  "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for (CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6)",
+                                          "frozen_uel_capacity":  "models/pandey_kumar_mode1/f42_mixed_uel.for (D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114)",
+                                          "shared_gp_engine":  "scripts/state_transfer/isoparametric_gp_transfer.py (6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1)",
+                                          "legacy_290_orch":  "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py (9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D)",
+                                          "package_297_r2_orch":  "models/pandey_kumar_mode1/297_method_c_case3_stage_c_c48_c49_tri_gp_fix_r2/case3_stage_c_orchestrator_patched_r2.py (A92B4AA85FE6E491774586FBF6C2854B91DDC8C1F67FF20AF5481484B0ED5FA5)",
+                                          "package_298_r1_orch":  "models/pandey_kumar_mode1/298_method_c_case3_defect_resolution_r1/case3_defect_resolution_orchestrator.py (BABB8178097AD378786144F2A62182BEB416872120CDB075AE7D2BCD0C2CF5D4)",
+                                          "package_299_r2_orch":  "models/pandey_kumar_mode1/299_method_c_case3_defect_resolution_r2/case3_defect_resolution_r2.py (9F24872E32DB75D512586A3C2BF0C09C70D5A656F3C2E8E0D61A1D5F7908E040)",
+                                          "package_171_r12":  "PRESERVED_UNCHANGED",
+                                          "cases_1_2_5":  "PRESERVED_UNCHANGED"
+                                      },
+    "stage_summaries":  {
+                            "evidence_gaps_closed":  {
+                                                         "status":  "COMPLETE_PUBLISHED_HTTP200",
+                                                         "manifest_sha256":  "8D6C126A4DEB7B0E0501612DD8FB913D436B83CC471A52893A24B9532D97504F",
+                                                         "evi_time_01":  "C0 donor Step-2 Inc 12 explicitly records causal step_time = 0.016855476424098015 alongside nominal_step_end_time = 1.0",
+                                                         "evi_time_02":  "evidence_manifest.json now records both pre.exe (0.7-2.3s CPU) and standard.exe check (0.3-1.4s CPU) inside every DC wrapper duration (37.5-39.6s)",
+                                                         "evi_raw_01":  "Tracked plain-text copies (*_sta.txt, *_dat*.txt, *_DC_dat.txt, *_uel_energy_balance.csv) committed past root .gitignore *.sta/*.dat exclusions across all 5 evidence trees, plus full u3_probe 6835-elem manifest"
+                                                     },
+                            "stage_e_package300_and_g1_pdas":  {
+                                                                   "status":  "IMPLEMENTED_AND_VERIFIED",
+                                                                   "package":  "models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3",
+                                                                   "closed_findings":  [
+                                                                                           "P299-DAT-U3-01",
+                                                                                           "P299-DAT-U3-02",
+                                                                                           "P299-DAT-U3-03",
+                                                                                           "P299-DAT-U3-04",
+                                                                                           "P299-CONNECTIVITY-01",
+                                                                                           "P299-STOP-02",
+                                                                                           "P299-STOP-03",
+                                                                                           "P299-TRANSFER-01",
+                                                                                           "P299-UNITS-01",
+                                                                                           "P299-MESH-01",
+                                                                                           "P299-CACHE-01"
+                                                                                       ],
+                                                                   "g1_offline_pdas":  "Sparse mixed Q4(2x2)/T3(1pt) K_d(H), f_d(H) assembly + semismooth-Newton PDAS matches scipy.optimize.lsq_linear across all 5 KKT regimes (\u003c1e-13); fail-closed InfeasibleBoundsError rejects raw unclipped C49_AUTH-\u003eC50 (315 violating nodes, max excess +0.018048)",
+                                                                   "regression":  "smoke_import PASS + 34 passed in 130.13s across all 5 Case 3 defect-resolution pytest suites + test_agy_policy.ps1 PASS + 49/49 test_bridge_research_contract.ps1 PASS + test_bridge_thesis_review.ps1 PASS"
+                                                               },
+                            "stage_f_phase4b_c49_auth_to_c50":  {
+                                                                    "status":  "COUPLED_1CPU_VERIFIED_3DC_3SOLVES",
+                                                                    "c49_auth_donor":  {
+                                                                                           "job":  "PK_C3_PHASE4B_C49_AUTH_DONOR",
+                                                                                           "completeness_pct":  100,
+                                                                                           "nodes":  22863,
+                                                                                           "terminal_step":  "Step-2-Advance",
+                                                                                           "terminal_inc":  14,
+                                                                                           "terminal_u2_mm":  0.29998764,
+                                                                                           "terminal_rf2_kN":  1.61994469,
+                                                                                           "raw_u3_min":  -0.00439628,
+                                                                                           "raw_u3_max":  1.030556,
+                                                                                           "overshoot_above_1":  483,
+                                                                                           "undershoot_below_0":  13,
+                                                                                           "sdv1_vs_u3_max_abs_err":  0.20946056,
+                                                                                           "sdv1_vs_u3_rms_err":  0.01128066,
+                                                                                           "sdv1_vs_u3_area_l2_err":  0.01389338,
+                                                                                           "post_hole_tip_ref52_mm":  [
+                                                                                                                          53.048912,
+                                                                                                                          51.655323
+                                                                                                                      ]
+                                                                                       },
+                                                                    "c50_paired_comparison":  {
+                                                                                                  "deck_isolation":  "173406 lines total, 0 non-IC diffs, 49502 IC diffs",
+                                                                                                  "pre_hold_u3_minus_sdv1_max":  0.20946056,
+                                                                                                  "hold_rf2_kN":  1.57824,
+                                                                                                  "hold_rf2_diff_pct":  -2.57445,
+                                                                                                  "hold_u3_diff_b_minus_a_max_abs":  0,
+                                                                                                  "experimental_proof":  "Frozen f42_mixed_uel.for JTYPE=1/3 ignores SVARS(1..4) and solves K_d(H)d=f_d(H) directly from H, so Comp A (SDV1) and Comp B (Authentic U3) converge identically at Hold (0.0 diff)",
+                                                                                                  "true_nodal_hold_healing_vs_u3":  "5824 nodes (23.756% area) \u003c -1e-4, min delta_d = -0.063204, plus 495 overshoot nodes (max 1.036658) \u0026 16 undershoots (-0.019705)",
+                                                                                                  "comp_b_step2_post_hole_tip_ref52_mm":  [
+                                                                                                                                              58.4188919,
+                                                                                                                                              51.7840462
+                                                                                                                                          ]
+                                                                                              }
+                                                                },
+                            "stage_g2_coupled_pdas_probe":  {
+                                                                "status":  "STEP1_KKT_EXACT_IN_ABAQUS_STEP2_OPEN_LOOP_DRIFT_G3_HALTED",
+                                                                "execution":  "1 DC + 1 1-CPU Abaqus solve (9 nodes, 2 Q4 + 4 T3, PK_C3_PHASE5_G2_PDAS_PROBE)",
+                                                                "step1_hold_result":  "PASS_EXACT_KKT_IN_ABAQUS: A_L={1,2,4}, A_U={9}, F={3,5,6,7,8}; Abaqus RF3 matches K_d(H)*U3 - f_d(H) to max |err|=2.591e-10; RF3\u003e0 on A_L (min +1.487e-3), RF3\u003c0 on A_U (-3.163e-3), RF3=0 identically on Free",
+                                                                "step2_op_new_result":  "OP=NEW genuinely releases nodes 1 (0.9351) and 4 (0.9729) with RF3=0 and mechanics intact (U2=0.045 mm), but open-loop uniform-strain active-set prediction fails under coupled strain localization (node 2 drops 0.72-\u003e0.5103, node 7 overshoots 1.0049)",
+                                                                "stage_g3_conditional_gate":  "HALTED_PER_CONDITIONAL_GATE (4 DCs / 4 solves used \u003c= 5; C50 Step-1-Hold-only PDAS or reviewed v2 UEL requested below)"
+                                                            }
+                        },
+    "request_for_muse_authorization":  {
+                                           "question":  "Which next path is authorized after proving Step-1 KKT Hold PASS (2.591e-10) and Step-2 open-loop localization drift?",
+                                           "option_a_frozen_uel":  "Keep frozen UEL CE8D5EDC... bitwise unchanged: (i) run C50 Hold-Only PDAS check (1 DC + 1 1-CPU solve) to verify elimination of the 5824 hold-healing nodes at Step-1-Hold while preserving UEL unchanged, OR (ii) pursue C0-\u003eC1 forward RIKS defect + Phase 2/6 Cycle 22 + document Step-2 multi-inc active-set constraint boundary as a proven finding requiring Option B.",
+                                           "option_b_minimal_v2_uel":  "Authorize a separate, isolated versioned Package 301 Phase UEL (leaving frozen UEL 290 CE8D5EDC... and capacity D9C47D11... strictly bitwise untouched!) implementing element/nodal augmented-Lagrangian or active-set irreversibility enforcement inside Step-2 increments."
+                                       },
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "method_c_phase2_transfer_reequilibration",
+                              "numerical_uncertainty":  "Stage F proves unconstrained UEL ignores SVARS(1..4) IC completely (max|U3_B-U3_A|=0.0) leaving 5824 healing nodes (min -0.06320) and 495 overshoots (1.03666). Stage G2 proves Step-1 *BOUNDARY PDAS satisfies KKT inside Abaqus to 2.591e-10, while open-loop Step-2 active-set prediction drifts under coupled softening localization; full coupled forward irreversibility on Case 3 remains unresolved until Option A (Hold-PDAS/RIKS) or Option B (authorized isolated v2 UEL) is selected.",
+                              "expected_numerical_result":  "Accept Stages E-G (evidence closure, Package 300 R3, Stage F Phase 4B, Stage G1/G2 PDAS + conditional G3 halt) and authorize the next bounded local validation step (Option A Hold-PDAS + Phase 1 forward RIKS / Cycle 22 OR Option B isolated v2 UEL in Package 301), preserving 0 HPC submissions and master_goal_status=OPEN.",
+                              "indicator_type":  "F1852_MEASURED_DRIVER",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "causal_evidence_status":  "VERIFIED",
+                              "causal_evidence":  {
+                                                      "donor_path":  "results/validation/evidence_phase4b/c49_auth_donor/PK_C3_PHASE4B_C49_AUTH_DONOR_sta.txt",
+                                                      "donor_sha256":  "1E7DEDAB8152EF97C21E17D00D4DC9B467DBC30B6586DFD08A67A817539BCE40",
+                                                      "donor_step":  "Step-2-Advance",
+                                                      "donor_increment":  14,
+                                                      "remesh_time":  1,
+                                                      "maximum_indicator_time":  1,
+                                                      "indicator_frame_range":  "C49_AUTH Step-1-Hold Inc 1 .. Step-2-Advance Inc 14 (local RIKS u2=0.299988 mm, RF2=1.619945 kN)",
+                                                      "uses_future_frames":  false,
+                                                      "held_out_later_solution":  "results/validation/case3_phase4b_u3_vs_sdv1_comparison.json"
+                                                  }
+                          },
+    "image_manifest":  [
+                           {
+                               "id":  "fig_p4b_authentic_u3_vs_sdv1",
+                               "description":  "Stage F Phase 4B 6-panel C49_AUTH-\u003eC50 comparison: authentic DAT U3, SDV1 reconstruction error (max 0.2095), zero converged Hold diff (0.0), and 5824 true nodal healing nodes (min -0.0632)",
+                               "repo_path":  "results/figures/case3_defect_resolution/fig_case3_phase4b_authentic_u3_vs_sdv1.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/figures/case3_defect_resolution/fig_case3_phase4b_authentic_u3_vs_sdv1.png",
+                               "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/figures/case3_defect_resolution/fig_case3_phase4b_authentic_u3_vs_sdv1.png",
+                               "sha256":  "90BA511109CA0547115CDCD36EC3A90624996E0FFEADABAD6BCA95BB33C93694"
+                           },
+                           {
+                               "id":  "fig_p5_pdas_kkt_and_irreversibility",
+                               "description":  "Stage G2 9-node coupled Abaqus PDAS probe: Step-1 exact KKT U3 vs Step-2 OP=NEW release and open-loop localization drift, plus solver-native RF3 multipliers",
+                               "repo_path":  "results/figures/case3_defect_resolution/fig_case3_phase5_pdas_kkt_and_irreversibility.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/figures/case3_defect_resolution/fig_case3_phase5_pdas_kkt_and_irreversibility.png",
+                               "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/figures/case3_defect_resolution/fig_case3_phase5_pdas_kkt_and_irreversibility.png",
+                               "sha256":  "8D5B5FDF5E58A7E46127C0749FECA4C7964E37F42F3D5EDE51A27A13725A3FDF"
+                           }
+                       ],
+    "artifact_manifest":  [
+                              {
+                                  "path":  "docs/validation/METHOD_C_CASE3_STAGE_E_TO_G_P4B_P5_LOCAL_VALIDATION_REPORT.md",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/docs/validation/METHOD_C_CASE3_STAGE_E_TO_G_P4B_P5_LOCAL_VALIDATION_REPORT.md",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/docs/validation/METHOD_C_CASE3_STAGE_E_TO_G_P4B_P5_LOCAL_VALIDATION_REPORT.md",
+                                  "sha256":  "7373409427EAEE5B271A10698DBABA41ED2DA46BE377D7E5B09AECBD99F1E991"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/PACKAGE_MANIFEST.json",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/PACKAGE_MANIFEST.json",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/PACKAGE_MANIFEST.json",
+                                  "sha256":  "4988C63267624D2A663264AC038BB075441D4FAB27259529ACC9C8FCE231400D"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/case3_defect_resolution_r3.py",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/case3_defect_resolution_r3.py",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/case3_defect_resolution_r3.py",
+                                  "sha256":  "AD6350044C9E8F919D8E94BF5C72E26009ED3B686E8F34BDBC915DD87E9C42FB"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/pdas_phase_field.py",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/pdas_phase_field.py",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/pdas_phase_field.py",
+                                  "sha256":  "D5EAB77E3D5E14401EA1356515027E99D783E4BF2D4EE29C0B9B8619D5CEA5B9"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/smoke_import.py",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/smoke_import.py",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/models/pandey_kumar_mode1/300_method_c_case3_defect_resolution_r3/smoke_import.py",
+                                  "sha256":  "EBA95057DA8BC9B132FE6E4CD05178D41F47A4B4351A40CED7C35843486696F7"
+                              },
+                              {
+                                  "path":  "tests/unit/test_case3_package300_hardening_and_pdas.py",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/tests/unit/test_case3_package300_hardening_and_pdas.py",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/tests/unit/test_case3_package300_hardening_and_pdas.py",
+                                  "sha256":  "2A019843B1089FAFB6F0D5D96237CD297A8F528BEDB3B308AF09F07C5678BCCE"
+                              },
+                              {
+                                  "path":  "scripts/validation/publish_case3_p1p3_evidence.py",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/scripts/validation/publish_case3_p1p3_evidence.py",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/scripts/validation/publish_case3_p1p3_evidence.py",
+                                  "sha256":  "E8202682CFF5DCD86A6B6AF30B42040C951B937EB4573D6F59608CA5DC968EB8"
+                              },
+                              {
+                                  "path":  "scripts/validation/run_case3_phase4a_nodal_u3_probe.py",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/scripts/validation/run_case3_phase4a_nodal_u3_probe.py",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/scripts/validation/run_case3_phase4a_nodal_u3_probe.py",
+                                  "sha256":  "D28EEB54FECF6B4B370FBA7536A76C68C945810513BF6D5A8D571CD3A525575F"
+                              },
+                              {
+                                  "path":  "scripts/validation/run_case3_stage_f_phase4b.py",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/scripts/validation/run_case3_stage_f_phase4b.py",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/scripts/validation/run_case3_stage_f_phase4b.py",
+                                  "sha256":  "181BE240699DB994CD7CB216E185B1AF1ED44782651037A4C7D17277D14DB48D"
+                              },
+                              {
+                                  "path":  "scripts/validation/run_case3_stage_g2_g3_phase5_pdas.py",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/scripts/validation/run_case3_stage_g2_g3_phase5_pdas.py",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/scripts/validation/run_case3_stage_g2_g3_phase5_pdas.py",
+                                  "sha256":  "C0BFE9A5CC182B190BA2211B0335B10BC6A9A0FD41215823068E167DFAB16C32"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_p1p3/evidence_manifest.json",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_p1p3/evidence_manifest.json",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_p1p3/evidence_manifest.json",
+                                  "sha256":  "8D6C126A4DEB7B0E0501612DD8FB913D436B83CC471A52893A24B9532D97504F"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_p1p3/h1a/PK_C3_PHASE1_H1A_LEGACY_HOLD_sta.txt",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_p1p3/h1a/PK_C3_PHASE1_H1A_LEGACY_HOLD_sta.txt",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_p1p3/h1a/PK_C3_PHASE1_H1A_LEGACY_HOLD_sta.txt",
+                                  "sha256":  "5936A286EB00A7482C43FAEAE7964A547DB84BAF06CB1234092485F9A2AB7EAD"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_p1p3/h1b/PK_C3_PHASE1_H1B_CORRECTED_HOLD_DC_dat.txt",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_p1p3/h1b/PK_C3_PHASE1_H1B_CORRECTED_HOLD_DC_dat.txt",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_p1p3/h1b/PK_C3_PHASE1_H1B_CORRECTED_HOLD_DC_dat.txt",
+                                  "sha256":  "4F871915ED8923E2ECD2AE7D7C944DDA28CDF31639C44CB947DD98BD3884160E"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_p1p3/u3_probe/u3_probe_dat_extract.txt",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_p1p3/u3_probe/u3_probe_dat_extract.txt",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_p1p3/u3_probe/u3_probe_dat_extract.txt",
+                                  "sha256":  "3042AE5EDE002CC404A9D228D0DA67BFEFC1E874ED73FBC01E4E5E08BC7D48B2"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_c49_c50/c50_patched_r2/PK_C3_PHASE3B_C50_PATCHED_R2_sta.txt",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_c49_c50/c50_patched_r2/PK_C3_PHASE3B_C50_PATCHED_R2_sta.txt",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_c49_c50/c50_patched_r2/PK_C3_PHASE3B_C50_PATCHED_R2_sta.txt",
+                                  "sha256":  "1EDB6D68ED33662E465CB78932556636EBE527BEA38C0CE7272F3F2BD2912AC4"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_phase4b/c49_auth_donor/PK_C3_PHASE4B_C49_AUTH_DONOR_sta.txt",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_phase4b/c49_auth_donor/PK_C3_PHASE4B_C49_AUTH_DONOR_sta.txt",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_phase4b/c49_auth_donor/PK_C3_PHASE4B_C49_AUTH_DONOR_sta.txt",
+                                  "sha256":  "1E7DEDAB8152EF97C21E17D00D4DC9B467DBC30B6586DFD08A67A817539BCE40"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_phase4b/comp_b_authentic_u3/PK_C3_PHASE4B_C50_B_AUTH_U3_sta.txt",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_phase4b/comp_b_authentic_u3/PK_C3_PHASE4B_C50_B_AUTH_U3_sta.txt",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_phase4b/comp_b_authentic_u3/PK_C3_PHASE4B_C50_B_AUTH_U3_sta.txt",
+                                  "sha256":  "DFED019EDE29859BAFE3D78CA40AFBFC54E4389F27FC76DC8DE1CD4812961B41"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_phase5_pdas/stage_g2_probe/PK_C3_PHASE5_G2_PDAS_PROBE_dat.txt",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_phase5_pdas/stage_g2_probe/PK_C3_PHASE5_G2_PDAS_PROBE_dat.txt",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/evidence_phase5_pdas/stage_g2_probe/PK_C3_PHASE5_G2_PDAS_PROBE_dat.txt",
+                                  "sha256":  "817AF1A6CED95C4BC46349A5BBB28EB36CB93AEFFD96D7E5E8399DCD557BE54B"
+                              },
+                              {
+                                  "path":  "results/validation/case3_phase4a_nodal_u3_probe.json",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/case3_phase4a_nodal_u3_probe.json",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/case3_phase4a_nodal_u3_probe.json",
+                                  "sha256":  "D5466092053ED98F8A46FD68CE54057884C46DF13E6356D9475543717C78BD94"
+                              },
+                              {
+                                  "path":  "results/validation/case3_phase4b_u3_vs_sdv1_comparison.json",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/case3_phase4b_u3_vs_sdv1_comparison.json",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/case3_phase4b_u3_vs_sdv1_comparison.json",
+                                  "sha256":  "2D6A95F282F6E5C1D0E23299DCBAD3B48B4ED631CCA3D6254A49D6B364D76F02"
+                              },
+                              {
+                                  "path":  "results/validation/case3_phase5_pdas_coupled_validation.json",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/case3_phase5_pdas_coupled_validation.json",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/validation/case3_phase5_pdas_coupled_validation.json",
+                                  "sha256":  "1F8B9F1D40243FFD1B55450B2F2339D7DAB32904E5C509C198996B59D2960ED8"
+                              },
+                              {
+                                  "path":  "results/figures/case3_defect_resolution/fig_case3_phase4b_authentic_u3_vs_sdv1.png",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/figures/case3_defect_resolution/fig_case3_phase4b_authentic_u3_vs_sdv1.png",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/figures/case3_defect_resolution/fig_case3_phase4b_authentic_u3_vs_sdv1.png",
+                                  "sha256":  "90BA511109CA0547115CDCD36EC3A90624996E0FFEADABAD6BCA95BB33C93694"
+                              },
+                              {
+                                  "path":  "results/figures/case3_defect_resolution/fig_case3_phase5_pdas_kkt_and_irreversibility.png",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/figures/case3_defect_resolution/fig_case3_phase5_pdas_kkt_and_irreversibility.png",
+                                  "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4a5aa64c9c157f200f1b9be78420516b8f1a842d/results/figures/case3_defect_resolution/fig_case3_phase5_pdas_kkt_and_irreversibility.png",
+                                  "sha256":  "8D5B5FDF5E58A7E46127C0749FECA4C7964E37F42F3D5EDE51A27A13725A3FDF"
+                              }
+                          ]
+}
+
+BRIDGE_RULES_SHA256: 2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355
+BRIDGE_POLICY_SHA256: BD2188A66E539C822DD7DABABCCA5997561378694EF69ADFC60C346A2B385091
+---------------- BRIDGE CONTROLLER RULES ----------------
+# Current routing clarification — 6 December 2026
+The policy JSON is authoritative for allowed goal identities. Its primary research goal is
+METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; the older complex-model goal below is historical
+campaign context, not an instruction to replace a request's goal. For user-requested
+document reviews matching ^THESIS_[A-Z0-9_]+_V[1-9][0-9]*$ (including
+THESIS_CHAPTER3_METHODA_V1, THESIS_THREE_WAY_REVIEW_V1, and THESIS_FULL_REVIEW_V1), the
+same guarded transport, correlation, freshness and one-response rules apply. This is a
+separate document-review lane: method THESIS_REVIEW, operation thesis_chapter_review,
+thesis_chapter_correction or wait; indicator_type NOT_APPLICABLE, indicator_role
+DOCUMENT_REVIEW, causal_evidence_status MISSING. Numerical uncertainty and expected result
+describe evidence verification, never invented simulations. A review does not authorize
+HPC, change physics or close any research goal. Match goal_id to the request
+research_contract in both reply and continuation. For COMPLETE, set master_goal_status=COMPLETE
+and provide acceptance evidence; otherwise set master_goal_status=OPEN and MUST include BOTH
+non-empty next_instruction_to_antigravity AND top-level next_operation JSON object (with
+goal_id matching the request, method=THESIS_REVIEW, operation=thesis_chapter_correction|
+thesis_chapter_review|wait, numerical_uncertainty >=12 chars, expected_numerical_result >=12
+chars, indicator_type=NOT_APPLICABLE, indicator_role=DOCUMENT_REVIEW,
+causal_evidence_status=MISSING) — even when decision is APPROVE. Omitting next_operation or
+returning it as a bare string fails validation. Any instruction below to complete the
+Method C demo governs Method C research goals only. Old transactions retain the rules and
+hashes under which they were published.
+# Campaign scope update — 25 November 2026
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+The user supplied HND-METHOD-C-COMPLEX-001 and dispatched a sequential campaign
+of three complex models under Method C: Problem 1 (inclined notch + two holes
+in series), Problem 2 (double notch with cracks growing toward each other), and
+Problem 3 (inclined notch + hole under combined tension + shear).
+Local PC only, 0 PBS, cumulative 73 preserved; do not touch job 1424916.
+Existing force/no-healing thresholds (+/-5% gate) and bitwise frozen UEL
+CE8D5EDC remain unchanged. Narrow damage-following band, cKDTree transfer.
+Commit/push each cycle, publish mesh/damage views with pinned manifests.
+Stall checks: 2-hour increment inactivity, 8-hour cycle limit, 4-hour agent
+progress. Preserve evidence and use guarded review dispatch; no automatic retry.
+Independent review required after each problem before proceeding to the next.
+The master goal is achieved when all three problems are independently reviewed
+and approved. Old transactions retain their original rules/hash, unchanged.
+The historical policy below remains applicable where consistent with this
+explicit user scope update; references limiting scope to previous campaigns
+do not govern this active sequential campaign.
+
+Instructions for Method C incremental adaptive remeshing across load steps with state and history transfer on the Mode-I demonstration case, following the 19 Nov 2026 supervisor meeting.
+# Standing research execution and JOB-FIRST / REPORT-AFTER POLICY
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+
+## Scope and evidence
+- Primary work: Method C incremental adaptive remeshing and state transfer on the Mode-I
+  demonstration benchmark (1x1 mm plate with edge notch and hole ahead of crack line).
+- One shared remeshing engine (F1852 driver: damage envelope when max damage >= 0.5,
+  else native MISESERI only if its audit gate passes). Keep damage and native
+  stress-error provenance distinct. No manually seeded future crack corridors.
+- Fixed-load state transfer re-equilibration (clearing the C5->C6 blocker) and forward crack
+  propagation under advancing load.
+- Method A F1852 on Cases 1/2/3/5 is sufficient per the user's supervisor report;
+  reuse it unchanged. Do not reopen four-case optimization, the L-panel, new
+  benchmarks, validation beyond this demo or the parked uniform 5% error target.
+- Prioritize the unresolved Package 171 C5->C6 fixed-load re-equilibration; test
+  Gauss-point history smoothing as a hypothesis, not an established cause.
+  Then demonstrate crack growth after transfer and multiple incremental remeshes.
+- Loop: solve -> extract SDV1 damage and MISESERI -> evaluate remeshing -> remesh
+  if indicated -> transfer displacement/damage/history -> re-equilibrate at the
+  same load -> advance load. Never skip transfer merely to meet a deadline.
+- Proposed geometry (requires confirmation): 1x1 mm plate, 0.5 mm notch at y=0.5,
+  hole centre (0.75,0.5) mm, r=0.1 mm. Proposed EDGE_PULL loading: u2=0.005 mm,
+  then 4-6 increments to 0.01 mm. Generated artifacts alone do not confirm a proposal.
+- Meeting outputs are authorized: mesh/damage animations, load-displacement,
+  crack-length/load, element-count/load plots and a short write-up/slides for
+  2 Dec 2026 at 13:00 Europe/Berlin. Research freeze 13 Dec 2026; thesis writing
+  follows the freeze, submission 13 Jan 2027. Dates do not waive scientific gates.
+- Inspect authentic artifacts before claims; label DIRECTLY_VERIFIED, REPORTED_ONLY,
+  INFERRED or MISSING. No fabricated hashes, receipts, or links.
+- Every handoff supplies commit-pinned evidence and verifiable numerical audits:
+  load/increment, donor step/frame/time cutoff and hash, transferred fields,
+  source/input/mesh hashes, force and energy continuity, no-healing checks,
+  mesh quality, element count, walltime and CPU cost. Later fields are held out.
+- The reported C4->C5 job 1419269 result (-1.33% force, +0.16% energy, no healing)
+  is a comparison requiring source verification, not a new acceptance threshold
+  or proof that C5->C6 works. Preserve distinct donor/checkpoint identities.
+- Publish state-specific mesh/damage images and numerical audits before review,
+  with repository paths, verified commit-pinned URLs and artifact/source hashes.
+  Reviewers inspect images and corroborate numerical results. Routine unchanged
+  F1852 reuse requires no new Cases 1/2/3/5 meshes. Missing evidence stays MISSING.
+- Fixed-load equilibration, solver Exit0, generated meshes and passing software
+  tests alone do not prove forward propagation or a completed Method C loop.
+  If blocked, report a partial demonstration and its exact unresolved failure.
+
+## Required request/reply contract
+- Canonical machine scope: .agents/scripts/bridge_research_policy.json.
+- AGY request: UTF-8 plain text, first line [BRIDGE_HANDOFF_ID=HND-<unique-id>],
+  next line protocol, then standalone JSON object with matching protocol,
+  correlation_id, task_id and research_contract; evidence follows unchanged.
+- research_contract fields: goal_id from the request research_contract, method and operation from policy,
+  numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role,
+  causal_evidence_status=PLANNED|MISSING|VERIFIED.
+- ChatGPT: return exactly ONE json-fenced JSON object; no prose, headings, tables,
+  citations outside JSON or trailing Finished. Copy protocol/correlation_id/task_id;
+  echo canonical_rules_sha256 from BRIDGE_RULES_SHA256 and the request research_contract goal_id.
+- Independent decision: APPROVE|REJECT|INSUFFICIENT_EVIDENCE only. Include concise
+  review_summary, evidence/gaps, master_goal_status and one precise
+  next_instruction_to_antigravity. If OPEN, top-level next_operation is MANDATORY and MUST
+  be a JSON object (either flat 8-field research_contract or {"research_contract":{...}})
+  matching request goal_id and policy scope; never omit next_operation or send a bare
+  string, even when decision=APPROVE. Supervisors retain action=DIAGNOSE|CONTINUE|WAIT|STOP
+  and instruction too. Put any Finished inside JSON.
+- ChatGPT emits inner review JSON only; Tampermonkey supplies the outer
+  bridge_handoff_id/status/copied_at/response_chars/response wrapper. Validate both
+  identities and freshness. Transport OK is not scientific APPROVE or signed provenance.
+
+## Single-response completion requirement (Muse / ChatGPT)
+- The bridge copies only the FIRST assistant response. Muse / ChatGPT MUST place
+  the complete review AND the executable continuation directive in that FIRST
+  and ONLY assistant message: exactly one json-fenced JSON object, no surrounding
+  prose. Do not send an acknowledgement, progress message, partial review or
+  separate follow-up response. Finish evidence inspection before responding.
+- Include decision, review_summary, evidence/gaps, master_goal_status,
+  next_instruction_to_antigravity and next_operation together in that same object,
+  preserving the protocol, correlation_id, task_id and canonical rules hash.
+  Never promise to provide the next instruction later or require a second reply.
+- While master_goal_status is OPEN, next_instruction_to_antigravity MUST give a
+  concrete bounded next operation, its inputs, measurable completion check and
+  applicable execution limits, AND top-level next_operation MUST be emitted as an 8-field
+  research_contract JSON object (goal_id, method, operation, numerical_uncertainty,
+  expected_numerical_result, indicator_type, indicator_role, causal_evidence_status).
+  Do NOT close the JSON object after next_instruction_to_antigravity without next_operation.
+  A review decision alone is incomplete; APPROVE does not itself allocate PBS submissions
+  or waive gates.
+- If continuation is genuinely blocked, include the exact blocker and resume
+  condition in the SAME response, with the applicable WAIT/STOP instruction.
+  Do not tell AGY to stand by for another assistant message or a manual paste
+  of instructions omitted from the first response.
+- Before sending, verify the single JSON object contains both the review and
+  the next instruction. Treat missing continuation fields as an incomplete reply;
+  preserve it for owner reconciliation, never infer scientific approval or replay
+  an ambiguous transaction automatically.
+
+## Continuation and execution safety
+- While goal <> achieved (master goal OPEN), repeat the complete bridge loop:
+  AGY -> PAD -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_request.ready
+  -> ChatGPT/Muse -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_response.ready
+  -> AGY;
+  send, await matching completed response, validate, apply next operation, repeat.
+  Finished/commit/subtask closeout never means GOAL_COMPLETE. For the Method C demo,
+  completion requires independently reviewed master criteria: fixed-load transfer
+  continuity/no healing under preserved thresholds; forward crack growth after
+  transfer; multiple load increments with multiple remesh/transfer cycles; and
+  authentic mesh/damage/path, response and measured cost evidence. Four historical
+  Method A meshes do not establish Method C completion.
+- Exactly one PAD flow consumer; reuse the visible runtime. Never replay pending
+  requests, responses, locks or ambiguous receipts. Real paste into live composer
+  must arm Tampermonkey; file existence is not proof of send. No extra Enter.
+- Genuine safety/ownership/auth/quota/transport block: preserve transaction and
+  OPEN goal, report exact blocker/resume condition; no blind retries/account rotation.
+- Preserve frozen UEL CE8D5EDC, thresholds, scientific review, registered exact HPC budget,
+  real datacheck/notifications/live resources and once-only accounting. Execute only
+  through scripts/hpc/Invoke-Mode1Execution.ps1. No direct qsub, qdel/qmove, duplicate
+  jobs, blanket batch authorization or administrative human-permit/enrollment loops.
+- Live task/session/history remains in project_coordination/. Technical schema
+  checks never establish numerical acceptance or bypass authenticated controller gates.
+## Rules revision and pending transactions
+- A rules update governs future publications. Preserve every already-published
+  request, embedded rules/hash, packet context, response and lock unchanged.
+  Validate its reply against its original packet context; never silently rehash,
+  rewrite, replay or invent a replacement approval. A stale-policy gate requires
+  explicit reconciliation by the transaction owner, with evidence preserved.
+- This plan does not allocate an unspecified PBS budget. Keep exact named scope,
+  resources, submission cap and consumed count visible before qualified execution.
+Canonical source: .agents/scripts/bridge_rules.txt; deployed copy must match.
+---------------- END BRIDGE CONTROLLER RULES ----------------
