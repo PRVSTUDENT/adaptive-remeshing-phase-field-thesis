@@ -16,7 +16,7 @@
 
 ## 1. Forensic Diagnosis of Failed Dependent N2 Solve `1426865.mmaster02`
 
-PBS job `1426865.mmaster02` (`M1_MC_C3_STAGE_N2_SOLVE`, manifest `30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03`, reservation `RES-M1C3-N2-30748E804273-M1_MC_C3_STAGE_N2_SOLVE`, `1` CPU, `16` GB, `mnode098/0`) passed `verify-solve-precondition`, compiled `f42_mixed_uel_v3_r2.for`, and executed Abaqus 2023 cleanly through Step 1 Increments `1..23`, then terminated with **`Exit_status = 1` (`86` s CPU, `88` s wall)** at Increment `24` Attempt `4` (`dt = 1.0e-6`, `***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED`).
+PBS job `1426865.mmaster02` (`M1_MC_C3_STAGE_N2_SOLVE`, manifest `30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03`, reservation `RES-M1C3-N2-30748E804273-M1_MC_C3_STAGE_N2_SOLVE`, `1` CPU, `16` GB, `mnode098/0`) passed `verify-solve-precondition`, compiled `f42_mixed_uel_v3_r2.for`, and executed Abaqus 2023 cleanly through Step 1 Increments `1..23`, then terminated with **`Exit_status = 1` (`86` s CPU, `88` s wall)** at Increment `24` with terminal executed Attempt `3` (`dt = 1.0e-6`; proposed fourth cutback was not executed, `***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED`).
 
 All evidence is preserved in `results/validation/evidence_stage_n2_1426865_solve_fail/` (`.sta`, `.msg`, `.dat`, `_stdout.log`, `pbs_...log`, `qstat_xf_1426865.txt`, `uel_energy_balance.csv`, `uel_u5_state_audit.csv`, `uel_commit_rollback_audit.csv`, and accessible `.txt` mirrors).
 

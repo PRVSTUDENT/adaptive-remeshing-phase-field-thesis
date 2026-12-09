@@ -44,7 +44,7 @@ cp -p "${RUN_DIR}/f42_mixed_uel_v3_r2.for" "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2.f
 
 python3 - <<'PYEOF'
 import hashlib, json
-assert hashlib.sha256(open("PK_C3_STAGE_N2_C1_CONSTR.inp", "rb").read()).hexdigest().upper() == "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690"
+assert hashlib.sha256(open("PK_C3_STAGE_N2_C1_CONSTR.inp", "rb").read()).hexdigest().upper() == "A576472F352402257CA1534CE7703E19575062906B4766C6EC2445405DA3440E"
 assert hashlib.sha256(open("f42_mixed_uel_v3_r2.for", "rb").read()).hexdigest().upper() == "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
 PYEOF
 
@@ -53,7 +53,7 @@ MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_
 cd "${ATTEMPT_DIR}"
 python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog   --work-dir "${ATTEMPT_DIR}"   --stdout-log "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"   --no-sta-watchdog   --wall-s 3300   --exec-record "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_exec_record.json"   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${RES_ID}"   -- abaqus job=PK_C3_STAGE_N2_C1_CONSTR_DC input="PK_C3_STAGE_N2_C1_CONSTR.inp" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" datacheck interactive
 
-python3 "${RUN_DIR}/n2_execution_guard.py" verify-datacheck   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${RES_ID}"   --attempt-dir "${ATTEMPT_DIR}"   --dc-job "PK_C3_STAGE_N2_C1_CONSTR_DC"   --dc-dat "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"   --dc-msg "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"   --dc-stdout "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"   --attempt-inp "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp"   --attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2.for"   --manifest-sha256 "${MANIFEST_SHA}"   --exec-record "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_exec_record.json"   --expected-inp-sha256 "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690"   --expected-uel-sha256 "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"   --pbs-job-id "${PBS_JOBID:-}"   --binding-json "${RUN_DIR}/M1_MC_C3_DC_BINDING.json"   --receipt-out "${RUN_DIR}/N2_DATACHECK_RECEIPT.json"
+python3 "${RUN_DIR}/n2_execution_guard.py" verify-datacheck   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${RES_ID}"   --attempt-dir "${ATTEMPT_DIR}"   --dc-job "PK_C3_STAGE_N2_C1_CONSTR_DC"   --dc-dat "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"   --dc-msg "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"   --dc-stdout "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"   --attempt-inp "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp"   --attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2.for"   --manifest-sha256 "${MANIFEST_SHA}"   --exec-record "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_exec_record.json"   --expected-inp-sha256 "A576472F352402257CA1534CE7703E19575062906B4766C6EC2445405DA3440E"   --expected-uel-sha256 "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"   --pbs-job-id "${PBS_JOBID:-}"   --binding-json "${RUN_DIR}/M1_MC_C3_DC_BINDING.json"   --receipt-out "${RUN_DIR}/N2_DATACHECK_RECEIPT.json"
 
 cp -p "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat" "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
 cp -p "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg" "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"

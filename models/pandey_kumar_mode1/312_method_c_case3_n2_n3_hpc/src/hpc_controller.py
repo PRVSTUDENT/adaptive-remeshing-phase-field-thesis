@@ -168,36 +168,86 @@ def _load_initial_transferred_state(recv_inp_path, transferred_state_npz_path, p
         if not math.isfinite(fh):
             raise ValueError("Non-finite h_mapped at GP %s" % (gk,))
         h_mapped[gk] = fh
-    return h_mapped, lb_mapped
+    u_mapped = {}
+    if "u_mapped" in z.files and "all_nids" in z.files:
+        for n, uv in zip([int(x) for x in z["all_nids"]], z["u_mapped"]):
+            u1, u2 = float(uv[0]), float(uv[1])
+            if not (math.isfinite(u1) and math.isfinite(u2)):
+                raise ValueError("Non-finite u_mapped for node %d" % n)
+            u_mapped[n] = (u1, u2)
+    return h_mapped, lb_mapped, u_mapped
 
 
 def _parse_inp_step_schedule(recv_inp_path):
-    """Detect Step IDs from *STEP, NAME=... headers (supports 2-step Hold/Advance or R4 4-step RIKS-protected schedule)."""
+    """Detect and strictly validate ordered *STEP, NAME=... headers (2-step Hold/Advance or R4 4-step)."""
     import re
     step_names = []
+    incr_u_mode = False
     try:
         with open(recv_inp_path, "r", encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 s = line.strip()
-                if s.upper().startswith("*STEP"):
+                su = s.upper()
+                if su.startswith("*USER ELEMENT") and ("TYPE=U11" in su or "TYPE=U13" in su) and "PROPERTIES=8" in su:
+                    incr_u_mode = True
+                elif su.startswith("*STEP"):
                     m = re.search(r"NAME\s*=\s*([^,\s]+)", s, re.I)
                     step_names.append(m.group(1).strip().upper() if m else ("STEP-%d" % (len(step_names) + 1)))
     except OSError:
-        pass
-    if "STEP-3-HOLD-EXACT" in step_names and "STEP-4-ADVANCE" in step_names:
         return {
+            "schedule_valid": False,
+            "schedule_error": "Unable to read receiver input deck: %s" % recv_inp_path,
+            "step_names": [],
+            "expected_step_order": [],
+            "allowed_steps": set(),
+            "preload_steps": set(),
+            "hold_step": 1,
+            "adv_step": 2,
+            "incr_u_mode": False,
+            "schedule_mode": "INVALID_UNREADABLE",
+        }
+
+    expected_4 = ["STEP-1-PRELOAD", "STEP-2-HOLD-RIKS", "STEP-3-HOLD-EXACT", "STEP-4-ADVANCE"]
+    if step_names == expected_4:
+        return {
+            "schedule_valid": True,
+            "schedule_error": None,
+            "step_names": step_names,
+            "expected_step_order": [1, 2, 3, 4],
             "allowed_steps": {1, 2, 3, 4},
             "preload_steps": {1, 2},
             "hold_step": 3,
             "adv_step": 4,
+            "incr_u_mode": incr_u_mode,
             "schedule_mode": "R4_4STEP_PRELOAD_RIKS_HOLDEXACT_ADVANCE",
         }
+    if len(step_names) == 0 or step_names in (
+        ["STEP-1-HOLD", "STEP-2-ADVANCE"],
+        ["STEP-1-HOLD", "STEP-2-ADVANCE-RIKS"],
+    ):
+        return {
+            "schedule_valid": True,
+            "schedule_error": None,
+            "step_names": step_names,
+            "expected_step_order": [1, 2],
+            "allowed_steps": set(),
+            "preload_steps": set(),
+            "hold_step": 1,
+            "adv_step": 2,
+            "incr_u_mode": incr_u_mode,
+            "schedule_mode": "GENUINE_INCR_U_2STEP_HOLD_ADVANCE" if incr_u_mode else "LEGACY_2STEP_HOLD_ADVANCE",
+        }
     return {
-        "allowed_steps": {1, 2},
+        "schedule_valid": False,
+        "schedule_error": "Invalid or misordered *STEP schedule: %r" % (step_names,),
+        "step_names": step_names,
+        "expected_step_order": [],
+        "allowed_steps": set(),
         "preload_steps": set(),
         "hold_step": 1,
         "adv_step": 2,
-        "schedule_mode": "LEGACY_2STEP_HOLD_ADVANCE",
+        "incr_u_mode": incr_u_mode,
+        "schedule_mode": "INVALID_STEP_SCHEDULE",
     }
 
 
@@ -245,7 +295,7 @@ def evaluate_hold_and_continuation_results(
 
     reasons = []
     try:
-        h_init, lb_mapped = _load_initial_transferred_state(
+        h_init, lb_mapped, u_mapped = _load_initial_transferred_state(
             recv_inp_path, transferred_state_npz_path, phase_nids, expected_gp_keys
         )
     except Exception as exc:
@@ -308,12 +358,24 @@ def evaluate_hold_and_continuation_results(
     d_prev = dict(lb_mapped)
 
     sched = _parse_inp_step_schedule(recv_inp_path)
-    allowed_steps = sched["allowed_steps"]
+    if not sched.get("schedule_valid"):
+        return {
+            "passed": False,
+            "diagnostic_numerical_passed": False,
+            "hold_gate_passed": False,
+            "eligible_for_next_donor": False,
+            "schedule_mode": sched.get("schedule_mode"),
+            "reasons": reasons + [sched.get("schedule_error") or "Invalid *STEP schedule"],
+        }
+    allowed_steps = sched["allowed_steps"] or set(sched["expected_step_order"])
+    expected_step_order = sched["expected_step_order"]
     preload_steps = sched["preload_steps"]
     hold_step = sched["hold_step"]
     adv_step = sched["adv_step"]
+    incr_u_mode = bool(sched.get("incr_u_mode"))
 
     preload_rows = []
+    rows_by_step = {s: [] for s in expected_step_order}
     hold_rows = []
     adv_rows = []
     all_rows = []
@@ -360,6 +422,8 @@ def evaluate_hold_and_continuation_results(
             return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Unexpected analysis step %d at %s" % (key[0], key)]}
         if prev_key is not None and key <= prev_key:
             return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Out-of-order or duplicate STA increment %s after %s" % (key, prev_key)]}
+        if prev_step is not None and key[0] < prev_step:
+            return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Chronological step regression %d after %d" % (key[0], prev_step)]}
         prev_key = key
         fil_r = fil_by_key.get(key)
         eng_r = eng_rows.get(key)
@@ -385,6 +449,9 @@ def evaluate_hold_and_continuation_results(
             if not (math.isfinite(u1) and math.isfinite(u2)):
                 reasons.append("Non-finite U at node %d (%s)" % (nid, key))
                 return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+            if incr_u_mode and nid in u_mapped:
+                u1 += u_mapped[nid][0]
+                u2 += u_mapped[nid][1]
             u_by_nid[nid] = [u1, u2]
             if nid in phase_set:
                 if len(uv) < 4:
@@ -579,6 +646,8 @@ def evaluate_hold_and_continuation_results(
             "d_by_nid": d_by_nid,
         }
         all_rows.append(rec)
+        if key[0] in rows_by_step:
+            rows_by_step[key[0]].append(rec)
         if key[0] in preload_steps:
             preload_rows.append(rec)
         elif key[0] == hold_step:
@@ -591,8 +660,23 @@ def evaluate_hold_and_continuation_results(
         lb_cur = dict(aud["next_lb_by_nid"])
         d_prev = d_by_nid
 
+    missing_steps = [s for s in expected_step_order if not rows_by_step.get(s)]
+    if missing_steps:
+        return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Missing accepted increments for declared step(s): %s" % missing_steps]}
     if not hold_rows:
         return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Missing Hold step (%d) accepted increments" % hold_step]}
+
+    step1_end_ok = True
+    step2_end_ok = True
+    if preload_steps:
+        s1_end = rows_by_step[1][-1]
+        s2_end = rows_by_step[2][-1]
+        if not (-1.0e-6 <= s1_end["u2_rp_mm"] <= float(donor_u2_mm) + 1.0e-4):
+            reasons.append("Step-1 preload terminal u2=%.8f outside [0, %.8f] mm" % (s1_end["u2_rp_mm"], float(donor_u2_mm)))
+            step1_end_ok = False
+        if abs(s2_end["u2_rp_mm"] - float(donor_u2_mm)) > 5.0e-3:
+            reasons.append("Step-2 Hold-RIKS terminal u2=%.8f failed to approach donor_u2=%.8f mm" % (s2_end["u2_rp_mm"], float(donor_u2_mm)))
+            step2_end_ok = False
 
     hold_end = hold_rows[-1]
     hold_force_diff_kN = hold_end["rf2_rp_kN"] - float(donor_rf2_kN)
@@ -600,7 +684,7 @@ def evaluate_hold_and_continuation_results(
     hold_u2_err_mm = abs(hold_end["u2_rp_mm"] - float(donor_u2_mm))
     preload_gate_ok = (
         True if not preload_steps
-        else (preload_residuals_ok and preload_coverage_ok and preload_bounds_ok and preload_irrev_ok and preload_u2_ok)
+        else (preload_residuals_ok and preload_coverage_ok and preload_bounds_ok and preload_irrev_ok and preload_u2_ok and step1_end_ok and step2_end_ok)
     )
     hold_gate_pass = (
         abs(hold_force_diff_pct) <= acc["hold_force_rel_pct_max"]
@@ -679,8 +763,25 @@ def evaluate_hold_and_continuation_results(
     hold_de_elas = hold_end["e_elas_kNmm"] - hold_ref_elas
     hold_de_frac = hold_end["e_frac_kNmm"] - hold_ref_frac
     hold_signed_gap = hold_w_ext_signed - (hold_de_elas + hold_de_frac)
-    hold_sum_abs_gaps = sum(x["abs_gap_kNmm"] for x in hold_inc_energy_gaps)
-    hold_max_abs_gap = max((x["abs_gap_kNmm"] for x in hold_inc_energy_gaps), default=0.0)
+    preload_s1_incs = [x for x in preload_inc_energy_gaps if x["step"] == 1]
+    preload_s2_incs = [x for x in preload_inc_energy_gaps if x["step"] == 2]
+    s1_w = sum(x["dw_ext_signed_kNmm"] for x in preload_s1_incs)
+    s2_w = sum(x["dw_ext_signed_kNmm"] for x in preload_s2_incs)
+    s1_ee_end = rows_by_step[1][-1]["e_elas_kNmm"] if rows_by_step.get(1) else 0.0
+    s1_ef_end = rows_by_step[1][-1]["e_frac_kNmm"] if rows_by_step.get(1) else float(mapped_e_frac_kNmm)
+    s2_ee_end = rows_by_step[2][-1]["e_elas_kNmm"] if rows_by_step.get(2) else s1_ee_end
+    s2_ef_end = rows_by_step[2][-1]["e_frac_kNmm"] if rows_by_step.get(2) else s1_ef_end
+    mech_reinit_de_elas = (-float(mapped_e_elas_kNmm)) if preload_steps else 0.0
+    map_de_total = (float(mapped_e_elas_kNmm) + float(mapped_e_frac_kNmm)) - (float(donor_e_elas_kNmm) + float(donor_e_frac_kNmm))
+    chain_reconstructed_term = (
+        float(donor_e_elas_kNmm) + float(donor_e_frac_kNmm)
+        + map_de_total
+        + mech_reinit_de_elas
+        + (preload_w_ext_signed - sum(x["signed_gap_kNmm"] for x in preload_inc_energy_gaps))
+        + (hold_w_ext_signed - hold_signed_gap)
+        + (adv_w_ext_signed - adv_signed_gap)
+    )
+    chain_closure_err = chain_reconstructed_term - (term["e_elas_kNmm"] + term["e_frac_kNmm"])
 
     def _strip_d(r):
         return {k: v for k, v in r.items() if k != "d_by_nid"}
@@ -733,6 +834,10 @@ def evaluate_hold_and_continuation_results(
         },
         "energy_audit_CASE3_ENERGY_01": {
             "status": "OPEN",
+            "mechanical_reinitialization_mode": (
+                "AUTHENTIC_U_MAPPED_PLUS_DELTA_U" if incr_u_mode
+                else ("ZERO_DISPLACEMENT_RELOAD_FROM_U0" if preload_steps else "DIRECT_FIXED_DISPLACEMENT")
+            ),
             "mapping_phase": {
                 "donor_e_elas_kNmm": float(donor_e_elas_kNmm),
                 "donor_e_frac_kNmm": float(donor_e_frac_kNmm),
@@ -740,7 +845,25 @@ def evaluate_hold_and_continuation_results(
                 "mapped_e_frac_kNmm": float(mapped_e_frac_kNmm),
                 "delta_e_elas_kNmm": float(mapped_e_elas_kNmm) - float(donor_e_elas_kNmm),
                 "delta_e_frac_kNmm": float(mapped_e_frac_kNmm) - float(donor_e_frac_kNmm),
-                "delta_e_total_kNmm": (float(mapped_e_elas_kNmm) + float(mapped_e_frac_kNmm)) - (float(donor_e_elas_kNmm) + float(donor_e_frac_kNmm)),
+                "delta_e_total_kNmm": float(map_de_total),
+            },
+            "mechanical_reinitialization_phase": {
+                "classification": "ZERO_RESET_OF_MAPPED_ELASTIC_ENERGY" if preload_steps else "PRESERVED_MAPPED_ELASTIC_STATE",
+                "delta_e_elas_kNmm": float(mech_reinit_de_elas),
+                "delta_e_frac_kNmm": 0.0,
+                "delta_e_total_kNmm": float(mech_reinit_de_elas),
+            },
+            "preload_step1_phase": {
+                "signed_w_ext_kNmm": float(s1_w),
+                "delta_e_elas_kNmm": float(s1_ee_end - 0.0) if preload_steps else 0.0,
+                "delta_e_frac_kNmm": float(s1_ef_end - float(mapped_e_frac_kNmm)) if preload_steps else 0.0,
+                "sum_abs_inc_gaps_kNmm": float(sum(x["abs_gap_kNmm"] for x in preload_s1_incs)),
+            },
+            "preload_step2_riks_phase": {
+                "signed_w_ext_kNmm": float(s2_w),
+                "delta_e_elas_kNmm": float(s2_ee_end - s1_ee_end),
+                "delta_e_frac_kNmm": float(s2_ef_end - s1_ef_end),
+                "sum_abs_inc_gaps_kNmm": float(sum(x["abs_gap_kNmm"] for x in preload_s2_incs)),
             },
             "hold_phase": {
                 "hold_signed_w_ext_kNmm": float(hold_w_ext_signed),
@@ -749,8 +872,8 @@ def evaluate_hold_and_continuation_results(
                 "hold_delta_e_frac_kNmm": float(hold_de_frac),
                 "hold_delta_e_total_kNmm": float(hold_de_elas + hold_de_frac),
                 "hold_signed_gap_kNmm": float(hold_signed_gap),
-                "hold_sum_abs_inc_gaps_kNmm": float(hold_sum_abs_gaps),
-                "hold_max_abs_inc_gap_kNmm": float(hold_max_abs_gap),
+                "hold_sum_abs_inc_gaps_kNmm": float(sum(x["abs_gap_kNmm"] for x in hold_inc_energy_gaps)),
+                "hold_max_abs_inc_gap_kNmm": max((x["abs_gap_kNmm"] for x in hold_inc_energy_gaps), default=0.0),
                 "increments": hold_inc_energy_gaps,
             },
             "advance_phase": {
@@ -765,9 +888,16 @@ def evaluate_hold_and_continuation_results(
                 "advance_abs_gap_over_abs_work_pct": float((adv_sum_abs_gaps / adv_w_ext_abs) * 100.0) if adv_w_ext_abs > 0 else 0.0,
                 "increments": adv_inc_energy_gaps,
             },
+            "continuous_chain_ledger": {
+                "donor_total_energy_kNmm": float(donor_e_elas_kNmm) + float(donor_e_frac_kNmm),
+                "terminal_total_energy_kNmm": float(term["e_elas_kNmm"] + term["e_frac_kNmm"]),
+                "reconstructed_terminal_total_energy_kNmm": float(chain_reconstructed_term),
+                "chain_closure_error_kNmm": float(chain_closure_err),
+            },
             "schedule_mode": sched["schedule_mode"],
-        "hold_increments": hold_inc_energy_gaps,
-        "preload_increments": preload_inc_energy_gaps,
+            "step_names": sched["step_names"],
+            "hold_increments": hold_inc_energy_gaps,
+            "preload_increments": preload_inc_energy_gaps,
             "advance_increments": adv_inc_energy_gaps,
         },
         "reasons": reasons,
@@ -780,17 +910,26 @@ def write_n2_hpc_bundle(
     dc_job_id="M1_MC_C3_STAGE_N2_DC",
     solve_job_id="M1_MC_C3_STAGE_N2_SOLVE",
     inp_name="PK_C3_STAGE_N2_C1_CONSTR.inp",
+    uel_src_path=None,
+    adapter="mode1-case3-methodc-v1",
+    hypothesis=None,
+    dc_job_stem=None,
+    solve_job_stem=None,
+    manifest_filename="M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
+    historical_cumulative_pbs_submissions=116,
+    solve_walltime_hours=8,
 ):
     """
     Generate Compute Cluster 2019 PBS scripts with n2_execution_guard.py watchdog &
-    authenticated datacheck binding, plus manifest M1_MC_C3_STAGE_N2_AUTHORIZATION.json
-    configured for exclusive routing through scripts/hpc/Invoke-Mode1Execution.ps1.
-    (0 PBS submissions executed.)
+    authenticated datacheck binding, plus manifest configured for exclusive routing
+    through scripts/hpc/Invoke-Mode1Execution.ps1. (0 PBS submissions executed.)
     """
     os.makedirs(n2_pkg_dir, exist_ok=True)
-    uel_src = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "304_method_c_case3_uel_v3_r2", "f42_mixed_uel_v3_r2.for")
-    uel_dst = os.path.join(n2_pkg_dir, "f42_mixed_uel_v3_r2.for")
-    shutil.copy2(uel_src, uel_dst)
+    uel_src = uel_src_path or os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "304_method_c_case3_uel_v3_r2", "f42_mixed_uel_v3_r2.for")
+    uel_name = os.path.basename(uel_src)
+    uel_dst = os.path.join(n2_pkg_dir, uel_name)
+    if os.path.abspath(uel_src) != os.path.abspath(uel_dst):
+        shutil.copy2(uel_src, uel_dst)
 
     notif_src = os.path.join(REPO_ROOT, "scripts", "hpc", "notifications", "job_notifications.sh")
     notif_dst = os.path.join(n2_pkg_dir, "job_notifications.sh")
@@ -808,8 +947,8 @@ def write_n2_hpc_bundle(
 
     pbs_dc_name = "submit_%s.pbs" % dc_job_id
     pbs_solve_name = "submit_%s.pbs" % solve_job_id
-    dc_job_stem = "PK_C3_STAGE_N2_C1_CONSTR_DC"
-    solve_job_stem = "PK_C3_STAGE_N2_C1_CONSTR"
+    dc_job_stem = dc_job_stem or "PK_C3_STAGE_N2_C1_CONSTR_DC"
+    solve_job_stem = solve_job_stem or "PK_C3_STAGE_N2_C1_CONSTR"
 
     dc_script = """#!/bin/bash
 #PBS -N {dc_job_id}
@@ -853,15 +992,15 @@ fi
 ATTEMPT_DIR="${{RUN_DIR}}/attempts/${{ATTEMPT_ID}}"
 mkdir -p "${{ATTEMPT_DIR}}"
 cp -p "${{RUN_DIR}}/{inp_name}" "${{ATTEMPT_DIR}}/{inp_name}"
-cp -p "${{RUN_DIR}}/f42_mixed_uel_v3_r2.for" "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for"
+cp -p "${{RUN_DIR}}/{uel_name}" "${{ATTEMPT_DIR}}/{uel_name}"
 
 python3 - <<'PYEOF'
 import hashlib, json
 assert hashlib.sha256(open("{inp_name}", "rb").read()).hexdigest().upper() == "{inp_sha}"
-assert hashlib.sha256(open("f42_mixed_uel_v3_r2.for", "rb").read()).hexdigest().upper() == "{uel_sha}"
+assert hashlib.sha256(open("{uel_name}", "rb").read()).hexdigest().upper() == "{uel_sha}"
 PYEOF
 
-MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_STAGE_N2_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
+MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("{manifest_filename}","rb").read()).hexdigest().upper())')"
 
 cd "${{ATTEMPT_DIR}}"
 python3 "${{RUN_DIR}}/n2_execution_guard.py" run-watchdog \
@@ -872,7 +1011,7 @@ python3 "${{RUN_DIR}}/n2_execution_guard.py" run-watchdog \
   --exec-record "${{ATTEMPT_DIR}}/{dc_job_stem}_exec_record.json" \
   --attempt-id "${{ATTEMPT_ID}}" \
   --reservation-id "${{RES_ID}}" \
-  -- abaqus job={dc_job_stem} input="{inp_name}" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" datacheck interactive
+  -- abaqus job={dc_job_stem} input="{inp_name}" user="{uel_name}" cpus=1 memory="16 gb" datacheck interactive
 
 python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-datacheck \
   --attempt-id "${{ATTEMPT_ID}}" \
@@ -883,7 +1022,7 @@ python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-datacheck \
   --dc-msg "${{ATTEMPT_DIR}}/{dc_job_stem}.msg" \
   --dc-stdout "${{ATTEMPT_DIR}}/{dc_job_stem}_stdout.log" \
   --attempt-inp "${{ATTEMPT_DIR}}/{inp_name}" \
-  --attempt-uel "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for" \
+  --attempt-uel "${{ATTEMPT_DIR}}/{uel_name}" \
   --manifest-sha256 "${{MANIFEST_SHA}}" \
   --exec-record "${{ATTEMPT_DIR}}/{dc_job_stem}_exec_record.json" \
   --expected-inp-sha256 "{inp_sha}" \
@@ -901,13 +1040,15 @@ echo "N2_DATACHECK_COMPLETE"
         remote_run_dir=remote_run_dir,
         inp_name=inp_name,
         inp_sha=inp_sha,
+        uel_name=uel_name,
         uel_sha=uel_sha,
+        manifest_filename=manifest_filename,
     )
 
     solve_script = """#!/bin/bash
 #PBS -N {solve_job_id}
 #PBS -l select=1:ncpus=1:mem=16gb
-#PBS -l walltime=08:00:00
+#PBS -l walltime={solve_walltime_hms}
 #PBS -q entry_imfdfkmq
 #PBS -j oe
 #PBS -r n
@@ -950,9 +1091,9 @@ fi
 ATTEMPT_DIR="${{RUN_DIR}}/attempts/${{ATTEMPT_ID}}"
 mkdir -p "${{ATTEMPT_DIR}}"
 cp -p "${{RUN_DIR}}/{inp_name}" "${{ATTEMPT_DIR}}/{inp_name}"
-cp -p "${{RUN_DIR}}/f42_mixed_uel_v3_r2.for" "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for"
+cp -p "${{RUN_DIR}}/{uel_name}" "${{ATTEMPT_DIR}}/{uel_name}"
 
-MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_STAGE_N2_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
+MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("{manifest_filename}","rb").read()).hexdigest().upper())')"
 
 # Precondition: reopen and rehash ALL N2 datacheck receipt artifacts + mandatory binding
 python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-solve-precondition \
@@ -963,7 +1104,7 @@ python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-solve-precondition \
   --scientific-review-json "${{RUN_DIR}}/N2_DC_SCIENTIFIC_REVIEW.json" \
   --expected-manifest-sha256 "${{MANIFEST_SHA}}" \
   --solve-attempt-inp "${{ATTEMPT_DIR}}/{inp_name}" \
-  --solve-attempt-uel "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for" \
+  --solve-attempt-uel "${{ATTEMPT_DIR}}/{uel_name}" \
   --expected-inp-sha256 "{inp_sha}" \
   --expected-uel-sha256 "{uel_sha}"
 
@@ -974,11 +1115,11 @@ python3 "${{RUN_DIR}}/n2_execution_guard.py" run-watchdog \
   --stdout-log "${{ATTEMPT_DIR}}/{solve_job_stem}_stdout.log" \
   --sta-path "${{ATTEMPT_DIR}}/{solve_job_stem}.sta" \
   --inactivity-s 7200 \
-  --wall-s 28500 \
+  --wall-s {solve_wall_s} \
   --exec-record "${{ATTEMPT_DIR}}/{solve_job_stem}_exec_record.json" \
   --attempt-id "${{ATTEMPT_ID}}" \
   --reservation-id "${{SOLVE_RES_ID}}" \
-  -- abaqus job={solve_job_stem} input="{inp_name}" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" interactive
+  -- abaqus job={solve_job_stem} input="{inp_name}" user="{uel_name}" cpus=1 memory="16 gb" interactive
 echo "N2_SOLVE_FINISHED"
 """.format(
         solve_job_id=solve_job_id,
@@ -987,7 +1128,11 @@ echo "N2_SOLVE_FINISHED"
         remote_run_dir=remote_run_dir,
         inp_name=inp_name,
         inp_sha=inp_sha,
+        uel_name=uel_name,
         uel_sha=uel_sha,
+        manifest_filename=manifest_filename,
+        solve_walltime_hms="%02d:00:00" % int(solve_walltime_hours),
+        solve_wall_s=int(solve_walltime_hours) * 3600 - 300,
     )
 
     pbs_dc_path = os.path.join(n2_pkg_dir, pbs_dc_name)
@@ -1007,12 +1152,12 @@ echo "N2_SOLVE_FINISHED"
     sl_cmd, sl_cmd_sha = _cmd_and_sha(pbs_solve_name)
 
     files_map = {}
-    for fn in (inp_name, "f42_mixed_uel_v3_r2.for", "job_notifications.sh", "n2_execution_guard.py", pbs_dc_name, pbs_solve_name):
+    for fn in (inp_name, uel_name, "job_notifications.sh", "n2_execution_guard.py", pbs_dc_name, pbs_solve_name):
         files_map[fn] = compute_sha256(os.path.join(n2_pkg_dir, fn)).lower()
 
     manifest = {
         "batch_name": "M1_MC_C3_STAGE_N2_C1_CONSTR_BATCH",
-        "adapter": "mode1-case3-methodc-v1",
+        "adapter": adapter,
         "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
         "scientific_scope": "MODE1",
         "technical_stage": "CASE3_METHOD_C_N2",
@@ -1020,7 +1165,7 @@ echo "N2_SOLVE_FINISHED"
         "automatic_retry": False,
         "max_submissions": 2,
         "remote_run_dir": remote_run_dir,
-        "historical_cumulative_pbs_submissions": 116,
+        "historical_cumulative_pbs_submissions": int(historical_cumulative_pbs_submissions),
         "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
         "dependency_thresholds": {
             "datacheck_errors": 0,
@@ -1039,7 +1184,7 @@ echo "N2_SOLVE_FINISHED"
                 "job_kind": "DATACHECK_BOOTSTRAP",
                 "purpose": "Stage N2 R4 4-step RIKS-stabilized conformal receiver datacheck on Compute Cluster 2019",
                 "input": inp_name,
-                "user_subroutine": "f42_mixed_uel_v3_r2.for",
+                "user_subroutine": uel_name,
                 "pbs": pbs_dc_name,
                 "datacheck": dc_job_stem + ".dat",
                 "cpus": 1,
@@ -1055,15 +1200,15 @@ echo "N2_SOLVE_FINISHED"
             {
                 "id": solve_job_id,
                 "job_kind": "SOLVE",
-                "purpose": "Stage N2 R4 bounded diagnostic RIKS-stabilized solve (Step-1-Preload + Step-2-Hold-RIKS + Step-3-Hold-Exact + Step-4-Advance) with retrospective scientific gate",
+                "purpose": "Stage N2 bounded solve with retrospective scientific gate",
                 "depends_on": [dc_job_id],
                 "input": inp_name,
-                "user_subroutine": "f42_mixed_uel_v3_r2.for",
+                "user_subroutine": uel_name,
                 "pbs": pbs_solve_name,
                 "datacheck": dc_job_stem + ".dat",
                 "cpus": 1,
                 "memory_gb": 16,
-                "walltime_hours": 8,
+                "walltime_hours": int(solve_walltime_hours),
                 "queue": "entry_imfdfkmq",
                 "execution": "single-rank serial",
                 "max_submissions": 1,
@@ -1072,8 +1217,10 @@ echo "N2_SOLVE_FINISHED"
             },
         ],
     }
+    if hypothesis:
+        manifest["hypothesis"] = hypothesis
 
-    manifest_path = os.path.join(n2_pkg_dir, "M1_MC_C3_STAGE_N2_AUTHORIZATION.json")
+    manifest_path = os.path.join(n2_pkg_dir, manifest_filename)
     with open(manifest_path, "w", encoding="utf-8", newline="\n") as mf:
         json.dump(manifest, mf, indent=2)
     return {

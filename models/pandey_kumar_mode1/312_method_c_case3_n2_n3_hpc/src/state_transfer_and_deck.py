@@ -572,3 +572,217 @@ def build_receiver_cycle_package(
     summary["audit_json_path"] = audit_json_path
     summary["audit_json_sha256"] = compute_sha256(audit_json_path)
     return summary
+
+
+def build_incremental_u_step_lines_validated(delta_u2_mm=0.01, rp_nid=999999):
+    """
+    Build clean 2-step genuine incremental-displacement Hold + Advance-RIKS schedule
+    for INCR_U_MODE (U_LOC = U_BASE + U_ABAQUS, D_LOC = D_BASE + d_Abaqus).
+    RIKS is strictly the LAST step in the deck (fixing 1426886 Abaqus pre error).
+    """
+    d_u2 = float(delta_u2_mm)
+    if not math.isfinite(d_u2) or d_u2 <= 0.0:
+        raise ValueError("Invalid continuation displacement increment: %r" % delta_u2_mm)
+    lines = _build_constrained_step_body(
+        step_name="Step-1-Hold",
+        method_lines=["*STATIC", "1.0, 1.0, 1.0E-06, 1.0"],
+        u2_bc_mm=0.0,
+        inc_limit=50,
+        include_time_controls=True,
+        include_file_format_ascii=True,
+    )
+    lines.extend(
+        _build_constrained_step_body(
+            step_name="Step-2-Advance",
+            method_lines=["*STATIC, RIKS", "0.02, 1.0, 1.0E-08, 0.01, , %d, 2, %.15e" % (int(rp_nid), d_u2)],
+            u2_bc_mm=d_u2,
+            inc_limit=300,
+            include_time_controls=True,
+            include_file_format_ascii=False,
+        )
+    )
+    return lines
+
+
+def write_case3_incr_u_deck_hp(
+    inp_path,
+    nodes,
+    quads,
+    tris,
+    nsets,
+    equations,
+    props_mat,
+    h_init,
+    step_lines,
+    u_base_by_nid,
+    d_base_by_nid,
+    lb_by_nid,
+    ub_by_nid,
+    lam_base_by_nid=None,
+    hold_u2_mm=0.0,
+    bc_tol_mm=1.0e-10,
+    pen_c=1.0,
+    commit_stat_tol=1.0e-6,
+    commit_feas_tol=1.0e-7,
+    snapshot_flag=1,
+    heading="PKG312 REV312-R4-G01 INCR_U GENUINE MECHANICAL STATE INITIALIZATION",
+):
+    """
+    High-precision serializer for isolated candidate f42_mixed_uel_v3_r2_incr_u.for
+    encoding U_BASE (SVARS 23..30) and D_BASE (SVARS 31..34) on JTYPE=11/13 (NSVARS=34, PROPS(8)=1.0)
+    and LB_0/LAM_0 on JTYPE=5 (PROPS(14)=1.0), enforcing kinematic boundary compatibility.
+    """
+    v3r2 = sl.v3r2
+    l0, gc, e_mod, nu, k_res = [float(x) for x in props_mat]
+    all_eids = sorted(set(quads.keys()) | set(tris.keys()))
+    n_phys = max(all_eids)
+    phase_elems = {**quads, **tris}
+    u5_offset = 3 * n_phys
+    u5_entries = v3r2.build_u5_node_mapping(phase_elems, nodes, u5_offset)
+    topo = v3r2.validate_full_scale_v3_r2_topology(nodes, quads, tris, u5_offset, u5_entries)
+    nid_to_u5_slot = {int(row["nid"]): int(row["slot"]) for row in u5_entries}
+
+    phase_nids = sorted(int(r["nid"]) for r in u5_entries)
+    lb_vec = np.array([float(lb_by_nid[n]) for n in phase_nids], dtype=np.float64)
+    ub_vec = np.array([float(ub_by_nid[n]) for n in phase_nids], dtype=np.float64)
+    lb_arr, ub_arr, _ = v3r2.validate_or_reject_box_bounds(lb_vec, ub_vec, node_ids=phase_nids, production_strict=True)
+    lb_valid = {n: float(lb_arr[i]) for i, n in enumerate(phase_nids)}
+    ub_valid = {n: float(ub_arr[i]) for i, n in enumerate(phase_nids)}
+
+    u_clean = {int(n): (float(u_base_by_nid[n][0]), float(u_base_by_nid[n][1])) for n in nodes}
+    for ln in nsets.get("N_LOWER_HOLE", []):
+        ux, uy = u_clean[int(ln)]
+        if max(abs(ux), abs(uy)) > bc_tol_mm:
+            raise ValueError("N_LOWER_HOLE u_base deviates by %.3e > %.3e mm" % (max(abs(ux), abs(uy)), bc_tol_mm))
+        u_clean[int(ln)] = (0.0, 0.0)
+    for un in nsets.get("N_UPPER_HOLE", []) + nsets.get("N_RP", []):
+        ux, uy = u_clean[int(un)]
+        err = max(abs(ux), abs(uy - float(hold_u2_mm)))
+        if err > bc_tol_mm:
+            raise ValueError("N_UPPER_HOLE/N_RP u_base deviates by %.3e > %.3e mm" % (err, bc_tol_mm))
+        u_clean[int(un)] = (0.0, float(hold_u2_mm))
+
+    d_clean = {}
+    for n in phase_nids:
+        dv = float(d_base_by_nid[n])
+        if not math.isfinite(dv) or dv < 0.0 or dv > 1.0:
+            raise ValueError("Invalid d_base at node %d: %r" % (n, dv))
+        d_clean[n] = dv
+    lam_clean = {n: float((lam_base_by_nid or {}).get(n, 0.0)) for n in phase_nids}
+
+    for eid in quads:
+        for gpt in range(1, 5):
+            hv = float(h_init[(eid, gpt)])
+            if not math.isfinite(hv) or hv < 0.0:
+                raise ValueError("Invalid H_init at Q4 elem %d gp %d" % (eid, gpt))
+    for eid in tris:
+        hv = float(h_init[(eid, 1)])
+        if not math.isfinite(hv) or hv < 0.0:
+            raise ValueError("Invalid H_init at T3 elem %d gp 1" % eid)
+
+    def _write_sv_record(out_fh, eid_val, sv_vals):
+        # First line: eid + up to 7 values; continuation lines: up to 8 values each (<256 chars)
+        out_fh.write("%d, " % eid_val + ", ".join("%.15e" % v for v in sv_vals[:7]) + "\n")
+        for idx in range(7, len(sv_vals), 8):
+            out_fh.write(" " + ", ".join("%.15e" % v for v in sv_vals[idx : idx + 8]) + "\n")
+
+    sorted_all_nids = sorted(nodes.keys())
+    with open(inp_path, "w", encoding="utf-8", newline="\n") as out:
+        out.write("*HEADING\n%s\n" % heading)
+        out.write("*PREPRINT, ECHO=NO, MODEL=NO, HISTORY=NO\n")
+        out.write("*NODE, NSET=ALLNODES\n")
+        for nid in sorted_all_nids:
+            out.write("%d, %.15e, %.15e\n" % (nid, nodes[nid][0], nodes[nid][1]))
+
+        if quads:
+            out.write("*USER ELEMENT, NODES=4, TYPE=U11, PROPERTIES=8, COORDINATES=2, VARIABLES=34, UNSYMM\n1, 2, 3\n")
+            out.write("*ELEMENT, TYPE=U11, ELSET=COMB_QUAD\n")
+            for eid in sorted(quads.keys()):
+                out.write("%d, %d, %d, %d, %d\n" % ((eid,) + quads[eid]))
+        if tris:
+            out.write("*USER ELEMENT, NODES=3, TYPE=U13, PROPERTIES=8, COORDINATES=2, VARIABLES=34, UNSYMM\n1, 2, 3\n")
+            out.write("*ELEMENT, TYPE=U13, ELSET=COMB_TRI\n")
+            for eid in sorted(tris.keys()):
+                out.write("%d, %d, %d, %d\n" % ((eid,) + tris[eid]))
+
+        out.write("*USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=14, COORDINATES=2, VARIABLES=22, UNSYMM\n3, 4\n")
+        out.write("*ELEMENT, TYPE=U5, ELSET=CONSTR_U5\n")
+        for row in u5_entries:
+            out.write("%d, %d\n" % (row["u5_eid"], row["nid"]))
+
+        if quads:
+            out.write("*ELEMENT, TYPE=CPE4, ELSET=umatelem_quad\n")
+            for eid in sorted(quads.keys()):
+                out.write("%d, %d, %d, %d, %d\n" % ((eid + 2 * n_phys,) + quads[eid]))
+        if tris:
+            out.write("*ELEMENT, TYPE=CPE3, ELSET=umatelem_tri\n")
+            for eid in sorted(tris.keys()):
+                out.write("%d, %d, %d, %d\n" % ((eid + 2 * n_phys,) + tris[eid]))
+
+        all_vis = [x for x, flag in [("umatelem_quad", bool(quads)), ("umatelem_tri", bool(tris))] if flag]
+        out.write("*ELSET, ELSET=All_elem\n" + ", ".join(all_vis) + "\n*ELSET, ELSET=umatelem\nAll_elem\n")
+
+        for ns_name in ("N_LOWER_HOLE", "N_UPPER_HOLE", "N_RP"):
+            if ns_name in nsets:
+                out.write("*NSET, NSET=%s\n" % ns_name)
+                vals = nsets[ns_name]
+                for i in range(0, len(vals), 16):
+                    out.write(", ".join(str(v) for v in vals[i : i + 16]) + "\n")
+
+        if quads:
+            out.write("*UEL PROPERTY, ELSET=COMB_QUAD\n%.10f, %.10f, %.6f, %.6f, %.6e, %.1f, 2.0, 1.0\n" % (
+                l0, gc, e_mod, nu, k_res, float(n_phys)
+            ))
+        if tris:
+            out.write("*UEL PROPERTY, ELSET=COMB_TRI\n%.10f, %.10f, %.6f, %.6f, %.6e, %.1f, 2.0, 1.0\n" % (
+                l0, gc, e_mod, nu, k_res, float(n_phys)
+            ))
+        out.write(
+            "*UEL PROPERTY, ELSET=CONSTR_U5\n%.10f, %.10f, %.6f, %.6f, %.6e, %.1f, 2.0, %.1f,\n"
+            "%.10f, %.6e, %.6e, %.1f, %.1f, 1.0\n" % (
+                l0, gc, e_mod, nu, k_res, float(n_phys), float(u5_offset),
+                float(pen_c), float(commit_stat_tol), float(commit_feas_tol),
+                float(len(u5_entries)), float(snapshot_flag),
+            )
+        )
+
+        out.write("*SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT\n1.0\n")
+        out.write("*MATERIAL, NAME=DUMMY_MAT\n*USER MATERIAL, CONSTANTS=3\n%.6f, %.6f, %.1f\n*DEPVAR\n20\n" % (
+            e_mod, nu, float(n_phys)
+        ))
+
+        out.write("*INITIAL CONDITIONS, TYPE=SOLUTION\n")
+        for eid in sorted(quads.keys()):
+            h1, h2, h3, h4 = [float(h_init[(eid, g)]) for g in range(1, 5)]
+            slots = [float(nid_to_u5_slot[nid]) for nid in quads[eid]]
+            u_b = [v for nid in quads[eid] for v in u_clean[nid]]
+            d_b = [d_clean[nid] for nid in quads[eid]]
+            sv = [0.0] * 4 + [h1, h2, h3, h4, h1, h2, h3, h4, 0.0, 0.0, 1.0 + k_res, h1, 0.0, 0.0] + slots + u_b + d_b
+            _write_sv_record(out, eid, sv)
+        for eid in sorted(tris.keys()):
+            hv = float(h_init[(eid, 1)])
+            slots = [float(nid_to_u5_slot[nid]) for nid in tris[eid]] + [0.0]
+            u_b = [v for nid in tris[eid] for v in u_clean[nid]] + [0.0, 0.0]
+            d_b = [d_clean[nid] for nid in tris[eid]] + [0.0]
+            sv = [0.0, 0.0, 0.0, 0.0, hv, hv, hv, hv, hv, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 + k_res, hv, 0.0, 0.0] + slots + u_b + d_b
+            _write_sv_record(out, eid, sv)
+        for row in u5_entries:
+            nid = int(row["nid"])
+            sv_u5 = [lb_valid[nid], ub_valid[nid], lam_clean[nid], float(nid), float(row["x"]), float(row["y"])] + [0.0] * 16
+            _write_sv_record(out, row["u5_eid"], sv_u5)
+
+        for eq_terms in equations:
+            out.write("*EQUATION\n%d\n" % len(eq_terms))
+            out.write(", ".join("%d, %d, %.6f" % (n, d, c) for (n, d, c) in eq_terms) + "\n")
+
+        for sline in step_lines:
+            out.write(sline.rstrip("\n") + "\n")
+
+    return {
+        "inp_path": inp_path,
+        "inp_sha256": compute_sha256(inp_path),
+        "n_phys": n_phys,
+        "n_u5": len(u5_entries),
+        "u5_offset": u5_offset,
+        "topology": topo,
+    }

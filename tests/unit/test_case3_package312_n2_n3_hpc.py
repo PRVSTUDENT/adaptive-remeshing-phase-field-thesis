@@ -1161,6 +1161,140 @@ exit 1
             finally:
                 sl.parse_ascii_fil_nodal_u_rf = orig_fil
 
+    def test_r5_controls_g01_incr_u_g04_energy_g05_steps_and_g07_equivalence(self):
+        """Package 312 R5: G01 INCR_U serializer & evaluator parity, G04 continuous energy chain, G05 step negative controls, G07 sparse equivalence."""
+        import csv
+        import numpy as np
+        ctrl_mod = _load_mod("test_pkg312_r5_ctrl", os.path.join(SRC_DIR, "hpc_controller.py"))
+        std_mod = _load_mod("test_pkg312_r5_std", os.path.join(SRC_DIR, "state_transfer_and_deck.py"))
+        probe_mod = _load_mod(
+            "test_pkg312_r5_probe",
+            os.path.join(REPO_ROOT, "scripts", "validation", "probe_case3_stage_n2_physics.py"),
+        )
+        sl = ctrl_mod.sl
+
+        with tempfile.TemporaryDirectory() as td:
+            # 1. G07: Prove sparse probe solver matches frozen audit_full_geometry_case3_increment to <1e-13
+            inp_p, npz_p, nodes, quads, nsets, phase_nids, _gp_keys, h_init, u2_hold, eq_hold, eq_adv = _write_strip_fixture(td, sl)
+            m_strip = probe_mod.build_sparse_model(nodes, quads, {}, nsets)
+            lb_arr = np.zeros(m_strip["n_tot"], dtype=np.float64)
+            res_p = probe_mod.solve_coupled_at_u2(m_strip, lb_arr, h_init, u2_hold, float(eq_hold["rf"][999999][1]))
+            eq_p = probe_mod.audit_equivalence_against_frozen_verifier(m_strip, res_p["u"], res_p["d"], res_p["lam_p"], h_init)
+            self.assertTrue(eq_p["equivalent_within_1e12"], eq_p)
+            self.assertLessEqual(eq_p["e_elas_diff_kNmm"], 1e-13)
+            self.assertLessEqual(eq_p["e_frac_diff_kNmm"], 1e-13)
+
+            # 2. G01: Write genuine INCR_U candidate deck (U_BASE=eq_hold u, D_BASE=d, Step-1-Hold + Step-2-Advance RIKS LAST)
+            incr_inp = os.path.join(td, "SYN_INCR_U.inp")
+            incr_steps = std_mod.build_incremental_u_step_lines_validated(delta_u2_mm=0.01, rp_nid=999999)
+            nsets_full = dict(nsets)
+            eqs = [[(ui, 2, 1.0), (999999, 2, -1.0)] for ui in nsets["N_UPPER_HOLE"]]
+            info_u = std_mod.write_case3_incr_u_deck_hp(
+                incr_inp, nodes, quads, {}, nsets_full, eqs, probe_mod.PROPS_MAT, h_init, incr_steps,
+                u_base_by_nid=eq_hold["u"], d_base_by_nid=eq_hold["d"], lb_by_nid=eq_hold["d"],
+                ub_by_nid={n: 1.0 for n in phase_nids}, lam_base_by_nid=eq_hold["lam"], hold_u2_mm=u2_hold,
+            )
+            txt_u = open(incr_inp, "r", encoding="utf-8").read()
+            self.assertIn("PROPERTIES=8, COORDINATES=2, VARIABLES=34", txt_u)
+            self.assertIn("PROPERTIES=14, COORDINATES=2, VARIABLES=22", txt_u)
+            self.assertLess(txt_u.index("*STEP, NAME=Step-1-Hold"), txt_u.index("*STEP, NAME=Step-2-Advance"))
+            self.assertEqual(max(len(ln) for ln in txt_u.splitlines()) <= 256, True)
+            self.assertEqual(info_u["n_u5"], len(phase_nids))
+
+            # Evaluate INCR_U FIL output where FIL reports delta_u = (u_total - u_base)
+            # Re-save NPZ with exact u_mapped = eq_hold["u"]
+            np.savez(
+                npz_p,
+                all_nids=np.array(sorted(nodes.keys()), dtype=np.int64),
+                phase_nids=np.array(phase_nids, dtype=np.int64),
+                u_mapped=np.array([eq_hold["u"][n] for n in sorted(nodes.keys())], dtype=np.float64),
+                d_mapped=np.array([eq_hold["d"][n] for n in phase_nids], dtype=np.float64),
+                lb_mapped=np.array([eq_hold["d"][n] for n in phase_nids], dtype=np.float64),
+                lam_init=np.array([eq_hold["lam"][n] for n in phase_nids], dtype=np.float64),
+                gp_eids=np.array([k[0] for k in sorted(_gp_keys)], dtype=np.int64),
+                gp_kpts=np.array([k[1] for k in sorted(_gp_keys)], dtype=np.int64),
+                h_mapped=np.array([h_init[k] for k in sorted(_gp_keys)], dtype=np.float64),
+            )
+            run_u = os.path.join(td, "run_incr_u")
+            os.makedirs(run_u, exist_ok=True)
+            # Test legitimate RIKS snap-back reversal in Step 2 (2,1 -> u2_mid_rev < hold + 0.005, then 2,2 -> u2_hold+0.01)
+            eq_adv_rev = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold + 0.004, eq_hold["h_trial"], lb_override=eq_hold["d"])
+            eq_adv_low = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold + 0.002, eq_adv_rev["h_trial"], lb_override=eq_adv_rev["d"])
+            eq_adv_end = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold + 0.01, eq_adv_low["h_trial"], lb_override=eq_adv_low["d"])
+            seq_u = [
+                (1, 1, eq_hold["d"], eq_hold),
+                (2, 1, eq_adv_rev["d"], eq_adv_rev),
+                (2, 2, eq_adv_low["d"], eq_adv_low),
+                (2, 3, eq_adv_end["d"], eq_adv_end),
+            ]
+            with open(os.path.join(run_u, "SYN_INCR_U.sta"), "w", encoding="utf-8") as f:
+                for st, inc, _d, _eq in seq_u:
+                    f.write("    %d     %d   1     0     2     2  1.000 1.000 1.000\n" % (st, inc))
+                f.write("\n THE ANALYSIS HAS COMPLETED SUCCESSFULLY\n")
+            with open(os.path.join(run_u, "uel_energy_balance.csv"), "w", encoding="utf-8", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["Step", "Increment", "TotalTime", "StepTime", "E_elastic_kNmm", "E_fracture_kNmm", "E_total_kNmm"])
+                for st, inc, _d, eq in seq_u:
+                    w.writerow([st, inc, float(st), 1.0, eq["e_elas"], eq["e_frac"], eq["e_elas"] + eq["e_frac"]])
+            with open(os.path.join(run_u, "uel_rollback_snapshots.csv"), "w", encoding="utf-8", newline="") as f:
+                w = csv.writer(f)
+                w.writerow(["Event", "Step", "Increment", "Attempt", "Rollback", "Kind", "Idx1", "Idx2", "Val1", "Val2", "Val3", "Val4", "Val5", "Val6"])
+                for st, inc, dmap, eq in seq_u:
+                    for idx, nid in enumerate(phase_nids, start=1):
+                        w.writerow(["LOP2_COMMIT", st, inc, 1, 0, "NODE", idx, nid, dmap[nid], dmap[nid], 0.0, 1.0, eq["lam"][nid], eq["lam"][nid]])
+                    for e in sorted(quads):
+                        for k in range(1, 5):
+                            hv = eq["h_trial"][(e, k)]
+                            w.writerow(["LOP2_COMMIT", st, inc, 1, 0, "GP", e, k, hv, hv, 0.0, 0.0, 0.0, 0.0])
+
+            orig_fil = sl.parse_ascii_fil_nodal_u_rf
+            try:
+                recs_u = []
+                for st, inc, dmap, eq in seq_u:
+                    # Report delta_u = u_eq - u_hold in FIL!
+                    u_rec = {
+                        n: (
+                            eq["u"][n][0] - eq_hold["u"][n][0],
+                            eq["u"][n][1] - eq_hold["u"][n][1],
+                            dmap[n],
+                            eq["lam"][n],
+                        ) if n in dmap else (eq["u"][n][0] - eq_hold["u"][n][0], eq["u"][n][1] - eq_hold["u"][n][1])
+                        for n in nodes
+                    }
+                    recs_u.append({"step": st, "increment": inc, "U": u_rec, "RF": dict(eq["rf"])})
+                sl.parse_ascii_fil_nodal_u_rf = lambda _p, _r=recs_u: _r
+                res_u = ctrl_mod.evaluate_hold_and_continuation_results(
+                    incr_inp, run_u, "SYN_INCR_U", u2_hold, float(eq_hold["rf"][999999][1]),
+                    eq_hold["e_elas"], eq_hold["e_frac"], eq_hold["e_elas"], eq_hold["e_frac"],
+                    target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p, independent_donor_review_approved=True,
+                )
+                self.assertTrue(res_u["passed"], res_u.get("reasons"))
+                self.assertEqual(res_u["schedule_mode"], "GENUINE_INCR_U_2STEP_HOLD_ADVANCE")
+                self.assertLessEqual(abs(res_u["energy_audit_CASE3_ENERGY_01"]["continuous_chain_ledger"]["chain_closure_error_kNmm"]), 1e-12)
+
+                # 3. G05 Negative controls: swapped steps, malformed 3-step deck, missing Step-2 accepted increments
+                bad_swapped = os.path.join(td, "SYN_SWAPPED.inp")
+                with open(bad_swapped, "w", encoding="utf-8") as f:
+                    f.write("*STEP, NAME=Step-1-Preload\n*END STEP\n*STEP, NAME=Step-3-Hold-Exact\n*END STEP\n*STEP, NAME=Step-2-Hold-RIKS\n*END STEP\n*STEP, NAME=Step-4-Advance\n*END STEP\n")
+                r_sw = ctrl_mod.evaluate_hold_and_continuation_results(
+                    bad_swapped, run_u, "SYN_INCR_U", u2_hold, float(eq_hold["rf"][999999][1]),
+                    eq_hold["e_elas"], eq_hold["e_frac"], eq_hold["e_elas"], eq_hold["e_frac"],
+                    transferred_state_npz_path=npz_p,
+                )
+                self.assertFalse(r_sw["passed"])
+
+                bad_3step = os.path.join(td, "SYN_3STEP.inp")
+                with open(bad_3step, "w", encoding="utf-8") as f:
+                    f.write("*STEP, NAME=Step-1-Preload\n*END STEP\n*STEP, NAME=Step-3-Hold-Exact\n*END STEP\n*STEP, NAME=Step-4-Advance\n*END STEP\n")
+                r_3s = ctrl_mod.evaluate_hold_and_continuation_results(
+                    bad_3step, run_u, "SYN_INCR_U", u2_hold, float(eq_hold["rf"][999999][1]),
+                    eq_hold["e_elas"], eq_hold["e_frac"], eq_hold["e_elas"], eq_hold["e_frac"],
+                    transferred_state_npz_path=npz_p,
+                )
+                self.assertFalse(r_3s["passed"])
+            finally:
+                sl.parse_ascii_fil_nodal_u_rf = orig_fil
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,57 @@
+#!/bin/bash
+#PBS -N M1_MC_C3_N2_INCR_SOLVE
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=08:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_lvl2_incr_u/pbs_M1_MC_C3_N2_INCR_SOLVE.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_lvl2_incr_u"
+mkdir -p "${RUN_DIR}/attempts"
+cd "${RUN_DIR}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+
+export JOB_NAME="M1_MC_C3_N2_INCR_SOLVE"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
+command -v ifort
+
+ATTEMPT_ID="n2_solve_${PBS_JOBID:-manual}"
+SOLVE_RES_ID="$(python3 -c 'import json; d=json.load(open("M1_MC_C3_SOLVE_BINDING.json")); v=d.get("solve_reservation_id","").strip(); assert v, "Empty solve_reservation_id"; print(v)')"
+DC_RES_ID="$(python3 -c 'import json; d=json.load(open("M1_MC_C3_SOLVE_BINDING.json")); v=d.get("expected_dc_reservation_id","").strip(); assert v, "Empty expected_dc_reservation_id"; print(v)')"
+if [[ -n "${MC3_N2_SOLVE_RESERVATION_ID:-}" && "${MC3_N2_SOLVE_RESERVATION_ID}" != "${SOLVE_RES_ID}" ]]; then
+    echo "Discrepancy between MC3_N2_SOLVE_RESERVATION_ID and authoritative M1_MC_C3_SOLVE_BINDING.json"
+    exit 72
+fi
+if [[ -n "${MC3_N2_DC_RESERVATION_ID:-}" && "${MC3_N2_DC_RESERVATION_ID}" != "${DC_RES_ID}" ]]; then
+    echo "Discrepancy between MC3_N2_DC_RESERVATION_ID and authoritative M1_MC_C3_SOLVE_BINDING.json"
+    exit 72
+fi
+ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
+mkdir -p "${ATTEMPT_DIR}"
+cp -p "${RUN_DIR}/PK_C3_STAGE_N2_LVL2_INCR_U.inp" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_LVL2_INCR_U.inp"
+cp -p "${RUN_DIR}/f42_mixed_uel_v3_r2_incr_u.for" "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2_incr_u.for"
+
+MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_N2_INCR_U_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
+
+# Precondition: reopen and rehash ALL N2 datacheck receipt artifacts + mandatory binding
+python3 "${RUN_DIR}/n2_execution_guard.py" verify-solve-precondition   --receipt-path "${RUN_DIR}/N2_DATACHECK_RECEIPT.json"   --expected-dc-job "PK_C3_STAGE_N2_LVL2_INCR_U_DC"   --expected-dc-reservation-id "${DC_RES_ID}"   --solve-binding-json "${RUN_DIR}/M1_MC_C3_SOLVE_BINDING.json"   --scientific-review-json "${RUN_DIR}/N2_DC_SCIENTIFIC_REVIEW.json"   --expected-manifest-sha256 "${MANIFEST_SHA}"   --solve-attempt-inp "${ATTEMPT_DIR}/PK_C3_STAGE_N2_LVL2_INCR_U.inp"   --solve-attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2_incr_u.for"   --expected-inp-sha256 "05D87E613336AFBBE2324A90519090D2113F3E886353EE9670DE659828137946"   --expected-uel-sha256 "A4EF27E98C63A481C8275BC655930CCA782ABC75AC9D2751B458DDBA49BEF2A5"
+
+# Combined Step-1-Hold + Step-2-Advance bounded diagnostic solve under 7200s accepted-increment watchdog
+cd "${ATTEMPT_DIR}"
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog   --work-dir "${ATTEMPT_DIR}"   --stdout-log "${ATTEMPT_DIR}/PK_C3_STAGE_N2_LVL2_INCR_U_stdout.log"   --sta-path "${ATTEMPT_DIR}/PK_C3_STAGE_N2_LVL2_INCR_U.sta"   --inactivity-s 7200   --wall-s 28500   --exec-record "${ATTEMPT_DIR}/PK_C3_STAGE_N2_LVL2_INCR_U_exec_record.json"   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${SOLVE_RES_ID}"   -- abaqus job=PK_C3_STAGE_N2_LVL2_INCR_U input="PK_C3_STAGE_N2_LVL2_INCR_U.inp" user="f42_mixed_uel_v3_r2_incr_u.for" cpus=1 memory="16 gb" interactive
+echo "N2_SOLVE_FINISHED"

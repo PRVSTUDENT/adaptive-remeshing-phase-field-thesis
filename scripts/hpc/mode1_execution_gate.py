@@ -29,6 +29,8 @@ AMOR_SPLIT_UEL = '6778b6857c4acc83ebbb1f921947e089ba09910c8e2361f62863dae61f7491
 AMOR_SPLIT_UEL_V2 = '91612e94e7a2e3f30845ae80815ef4337f582044e25e33bed80072e4aec40243'
 F1721_STAGGERED_COUPLING_UEL = '2eceb8b3b945d56a53d94b9d853f07d59bc2467901cd26df614d8ba3e5604e5c'
 CASE3_COUPLED_UEL = 'df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e'
+CASE3_INCR_U_CANDIDATE_UEL = 'a4ef27e98c63a481c8275bc655930cca782abc75ac9d2751b458ddba49bef2a5'
+CASE3_METHODC_ADAPTERS = ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')
 
 
 def require(ok, reason):
@@ -54,7 +56,7 @@ def validate_manifest(path, root=ROOT):
     path=Path(path).resolve()
     require(path.is_relative_to((root/'models/pandey_kumar_mode1').resolve()), 'Manifest outside Mode-I models')
     batch=load(path)
-    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1') and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
+    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1') and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
     require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT'), 'Outside active scientific stages')
     require(batch.get('automatic_retry') is False, 'Blind automatic retries disallowed')
     jobs=batch['jobs']
@@ -75,7 +77,8 @@ def validate_manifest(path, root=ROOT):
     is_five_hole_amor = (batch.get('adapter') in ('mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1') or batch.get('configuration') in ('FIVE_HOLE_AMOR', 'FIVE_HOLE_STAGGERED') or batch.get('technical_stage') in ('FIVE_HOLE_AMOR', 'FIVE_HOLE_ADAPTED', 'FIVE_HOLE_CAUSAL_PILOT') or batch.get('scientific_scope') == 'FIVE_HOLE')
     is_continuum = (batch.get('adapter') == 'mode1-continuum-preanalysis-v1' or batch.get('configuration') == 'CONTINUUM_PREANALYSIS')
     is_trace = batch.get('adapter') == 'mode1-uel-trace-v1'
-    is_case3_method_c = (batch.get('adapter') == 'mode1-case3-methodc-v1')
+    is_case3_method_c = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
+    is_case3_incr_u = (batch.get('adapter') == 'mode1-case3-methodc-incr-u-v1')
     is_method_c_demo = (batch.get('batch_name', '').startswith('MODE1_METHOD_C') or 'demo' in str(path).lower())
     if is_trace:
         require(batch.get('diagnostic_kind')=='NONINVASIVE_HISTORY_CALL_TRACE' and batch.get('hypothesis'), 'Reviewed trace hypothesis required')
@@ -105,6 +108,9 @@ def validate_manifest(path, root=ROOT):
         require(batch.get('purpose') or any(j.get('purpose') for j in jobs), 'Scientific purpose required for five-hole Amor configuration')
         uel_hash = files.get('f1721_proposed_staggered_coupling_uel.for') or files.get('f42_amor_split_uel_v2.for') or files.get('f42_amor_split_uel.for')
         require(uel_hash in (AMOR_SPLIT_UEL, AMOR_SPLIT_UEL_V2, F1721_STAGGERED_COUPLING_UEL) and files.get('job_notifications.sh'), 'Versioned Amor UEL and notifications required')
+    elif is_case3_incr_u:
+        require(batch.get('hypothesis'), 'Scientific hypothesis required for isolated Case 3 INCR_U candidate')
+        require(files.get('f42_mixed_uel_v3_r2_incr_u.for')==CASE3_INCR_U_CANDIDATE_UEL and files.get('job_notifications.sh'), 'Pinned isolated Case 3 INCR_U UEL and notifications required')
     elif is_case3_method_c:
         require(files.get('f42_mixed_uel_v3_r2.for')==CASE3_COUPLED_UEL and files.get('job_notifications.sh'), 'Frozen Case 3 UEL and notifications required')
     else:
@@ -186,9 +192,9 @@ def prepare(request,root=ROOT):
     require(proof.get('candidate_manifest_sha256')==key and proof.get('file_hashes')==files,'Preflight is not bound to current manifest/files')
     require(proof.get('batch_spec_sha256')==digest(json.dumps(batch,sort_keys=True,separators=(',',':')).encode()),'Preflight batch mismatch')
     require(-30 <= (datetime.now(timezone.utc)-datetime.fromisoformat(proof['checked_at'])).total_seconds()<300,'Refresh technical preflight')
-    max_active_limit = 1 if batch.get('adapter')=='mode1-case3-methodc-v1' else 4
+    max_active_limit = 1 if batch.get('adapter') in CASE3_METHODC_ADAPTERS else 4
     require(type(proof.get('active_job_count')) is int and 0<=proof['active_job_count']<max_active_limit,'Live scheduler resource count required')
-    is_c3mc = (batch.get('adapter')=='mode1-case3-methodc-v1')
+    is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     for job in batch['jobs']:
         dc=proof.get('datachecks',{}).get(job['id'],{})
         if is_c3mc and job.get('job_kind')=='DATACHECK_BOOTSTRAP':
@@ -221,7 +227,7 @@ def prepare(request,root=ROOT):
 def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
     if not job.get('depends_on'):return None
     try:
-        is_c3mc = (batch.get('adapter')=='mode1-case3-methodc-v1')
+        is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
         if is_c3mc:
             require(proof is not None, 'Preflight proof required for Case 3 dependent SOLVE')
             dc = proof.get('datachecks',{}).get(job['id'],{})
@@ -283,7 +289,7 @@ def reserve(command,root=ROOT):
             proof=record['preflight']
             checked=datetime.fromisoformat(proof['checked_at'])
             reservations=sum(1 for b in data['batches'].values() for event in b.get('audit',[]) if event.get('event')=='SUBMISSION_RESERVED' and datetime.fromisoformat(event['at'])>=checked)
-            if batch.get('adapter')=='mode1-case3-methodc-v1':
+            if batch.get('adapter') in CASE3_METHODC_ADAPTERS:
                 require(proof['active_job_count']+reservations==0,'Case 3 single-job scheduler exclusivity violated: active job or pending reservation exists')
             else:
                 require(proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')

@@ -1,0 +1,72 @@
+{
+  "batch_name": "M1_MC_C3_STAGE_N2_C1_CONSTR_BATCH",
+  "adapter": "mode1-case3-methodc-incr-u-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_lvl2_incr_u",
+  "historical_cumulative_pbs_submissions": 117,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "R4 4-step RIKS-stabilized schedule (Step-1-Preload 0->0.04, Step-2-Hold-RIKS 0.04->0.05753527, Step-3-Hold-Exact @ 0.05753526875958086 mm, Step-4-Advance +0.01 mm -> 0.06753526875958085 mm): Step-3-Hold-Exact |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals across Steps 1..4 (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds everywhere, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-4-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
+  "files": {
+    "PK_C3_STAGE_N2_LVL2_INCR_U.inp": "05d87e613336afbbe2324a90519090d2113f3e886353ee9670de659828137946",
+    "f42_mixed_uel_v3_r2_incr_u.for": "a4ef27e98c63a481c8275bc655930cca782abc75ac9d2751b458ddba49bef2a5",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_N2_INCR_DC.pbs": "1e7d97fe0590f2fd17014953bd0f472fddd64f169e79cc573a776b5864e73e10",
+    "submit_M1_MC_C3_N2_INCR_SOLVE.pbs": "d44ec511a243a739289bbda75644816f2cce8801225d9cf2cc8894f416fd514d"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_N2_INCR_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Stage N2 R4 4-step RIKS-stabilized conformal receiver datacheck on Compute Cluster 2019",
+      "input": "PK_C3_STAGE_N2_LVL2_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N2_INCR_DC.pbs",
+      "datacheck": "PK_C3_STAGE_N2_LVL2_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_lvl2_incr_u/submit_M1_MC_C3_N2_INCR_DC.pbs\"",
+      "command_sha256": "641dc86c3b11e03ba73bec99056c3ddaa529185fff6ab438f01a4d2c432ddec3"
+    },
+    {
+      "id": "M1_MC_C3_N2_INCR_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "Stage N2 bounded solve with retrospective scientific gate",
+      "depends_on": [
+        "M1_MC_C3_N2_INCR_DC"
+      ],
+      "input": "PK_C3_STAGE_N2_LVL2_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N2_INCR_SOLVE.pbs",
+      "datacheck": "PK_C3_STAGE_N2_LVL2_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 8,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_lvl2_incr_u/submit_M1_MC_C3_N2_INCR_SOLVE.pbs\"",
+      "command_sha256": "ff26bcb179091b542ee686e5d1e81d0996d38cdcd087fda86a4871080c359598"
+    }
+  ],
+  "hypothesis": "Isolated REV312-R4-G01 genuine INCR_U mapped mechanical state on N2 6360-elem conformal mesh eliminates U=0 unloading/reloading crash and tests predeclared coupled Hold target RF2=3.6750 kN (-12.04% vs N1) caused by N1->N2 discrete toughness reduction."
+}
