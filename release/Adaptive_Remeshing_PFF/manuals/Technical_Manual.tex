@@ -22,6 +22,8 @@
 \begin{document}
 \maketitle
 \tableofcontents
+\section*{Qualification status}
+\textbf{Not ready for supervisor release.} The adaptive and conventional CLI paths currently fail closed. No four-case standalone live qualification has been performed. The offline checks and archived visualizations do not demonstrate a live adaptive cycle. See \texttt{KNOWN\_LIMITATIONS.md} and the qualification matrix for current evidence.
 \section{Phase-Field Fracture Formulation}
 The implementation solves the coupled quasi-static brittle phase-field fracture problem in 2D plane strain with displacement $\mathbf{u}(\mathbf{x})$ and scalar phase field $d(\mathbf{x}) \in [0,1]$ ($d=0$ intact, $d=1$ fully broken), using the Miehe spectral tension-compression split of elastic strain energy $\psi_e^+(\boldsymbol{\varepsilon})$, residual stiffness $k_{\mathrm{res}} = 10^{-7}$, critical energy release rate $G_c$, and regularization length scale $\ell_0$:
 \[
@@ -31,8 +33,8 @@ The implementation solves the coupled quasi-static brittle phase-field fracture 
 Three cleanly separated Fortran user-element implementations reside in \texttt{uel/}:
 \begin{enumerate}
   \item \texttt{f42\_mixed\_uel\_historical.for} (SHA-256 \texttt{CE8D5EDC...}): Historical staggered/history-field Q4/T3 UEL used in the completed full-fracture benchmark campaigns (\texttt{Case\_1}, \texttt{Case\_2}, \texttt{Case\_3} \texttt{1425070}/\texttt{1425369}/\texttt{1425778}, and \texttt{Case\_4}/\texttt{Case\_5}).
-  \item \texttt{f42\_mixed\_uel\_v3\_r2\_constrained.for} (Package 304, SHA-256 \texttt{DF936C9F...}): Coupled constrained PDAS active-set UEL enforcing signed nodal multipliers, lower/upper box bounds $d_{\mathrm{lb}} \le d \le 1$, monotone Gauss-point history $H \ge 0$, and LOP2 commit/rollback verification.
-  \item \texttt{f42\_mixed\_uel\_v3\_r2\_incr\_u.for} (R6 \texttt{INCR\_U\_MODE}, SHA-256 \texttt{244B5A2C...}): Uniform \texttt{VARIABLES=34} across \texttt{U11}/\texttt{U13}/\texttt{U5} initializing $\mathbf{u}_{\mathrm{total}}=\mathbf{u}_{\mathrm{base}}+\Delta\mathbf{u}$, $d_{\mathrm{total}}=d_{\mathrm{base}}+\Delta d$, and $\lambda_{\mathrm{total}}=\lambda_{\mathrm{base}}+\Delta\lambda$ so fixed-load Hold executes at $\Delta u_2 = 0$ without unloading/reloading (verified in live Abaqus job \texttt{1426917} to $+8.503\times 10^{-14}\%$ force identity in 1 iteration).
+  \item \texttt{f42\_\allowbreak{}mixed\_\allowbreak{}uel\_\allowbreak{}v3\_\allowbreak{}r2\_\allowbreak{}constrained.for} (Package 304, SHA-256 \texttt{DF936C9F...}): Coupled constrained PDAS active-set UEL enforcing signed nodal multipliers, lower/upper box bounds $d_{\mathrm{lb}} \le d \le 1$, monotone Gauss-point history $H \ge 0$, and LOP2 commit/rollback verification.
+  \item \texttt{f42\_\allowbreak{}mixed\_\allowbreak{}uel\_\allowbreak{}v3\_\allowbreak{}r2\_\allowbreak{}incr\_\allowbreak{}u.for} (R6 \texttt{INCR\_U\_MODE}, SHA-256 \texttt{244B5A2C...}): Uniform \texttt{VARIABLES=34} across \texttt{U11}/\texttt{U13}/\texttt{U5} initializing $\mathbf{u}_{\mathrm{total}}=\mathbf{u}_{\mathrm{base}}+\Delta\mathbf{u}$, $d_{\mathrm{total}}=d_{\mathrm{base}}+\Delta d$, and $\lambda_{\mathrm{total}}=\lambda_{\mathrm{base}}+\Delta\lambda$ so fixed-load Hold executes at $\Delta u_2 = 0$ without unloading/reloading (verified in live Abaqus job \texttt{1426917} to $+8.503\times 10^{-14}\%$ force identity in 1 iteration).
 \end{enumerate}
 \section{Conformal Remeshing and Isoparametric State Transfer}
 \begin{itemize}

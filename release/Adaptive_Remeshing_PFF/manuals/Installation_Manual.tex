@@ -22,9 +22,11 @@
 \begin{document}
 \maketitle
 \tableofcontents
+\section*{Qualification status}
+\textbf{Not ready for supervisor release.} The adaptive and conventional CLI paths currently fail closed. No four-case standalone live qualification has been performed. The offline checks and archived visualizations do not demonstrate a live adaptive cycle. See \texttt{KNOWN\_LIMITATIONS.md} and the qualification matrix for current evidence.
 \section{Supported Platforms and Verified Toolchain}
 \begin{itemize}
-  \item \textbf{Operating Systems:} Linux (Rocky Linux 8 / Debian 13, verified on Compute Cluster 2019 \texttt{mlogin01}/\texttt{mnode098} and university workstation \texttt{imfd026}) and Windows 10/11 (offline visualization, verification, and local packaging).
+  \item \textbf{Operating Systems:} Windows (isolated offline tests). Linux standalone qualification remains unexecuted; historical jobs used university Linux systems.
   \item \textbf{Python:} Python 3.11--3.13 (tested with Python 3.11.7 on HPC and Python 3.13.5 on Windows).
   \item \textbf{Python Packages:} \texttt{numpy} ($\ge 1.24$), \texttt{scipy} ($\ge 1.11$), \texttt{matplotlib} ($\ge 3.8$).
   \item \textbf{Finite Element Solver (Required only for live solver runs):} Official Abaqus/Standard 2023 or 2025 with compatible Intel Fortran Classic (\texttt{ifort 2021.13.0} verified on Compute Cluster 2019; \texttt{ifort 2021.5.0} verified on \texttt{imfd026}) and institutional TU Bergakademie Freiberg FlexNet academic license (\texttt{license4.imfd.tu-freiberg.de}).
@@ -42,7 +44,7 @@ Run the built-in self-check from inside the extracted \texttt{Adaptive\_Remeshin
 \begin{lstlisting}[language=bash]
 python run_benchmark.py --check-env
 \end{lstlisting}
-Verify that \texttt{standalone\_core.portable\_state\_transfer} reports \texttt{"OK"} and that \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, and \texttt{ffmpeg} are detected. Offline visualization and reference reproduction (\texttt{--mode verify-offline}) execute without Abaqus or Fortran.
+Offline readiness is reported separately from live solver readiness, which remains \texttt{UNVERIFIED} until authentic Abaqus compilation, linking and licensing are checked. Verify that \texttt{standalone\_\allowbreak{}core.portable\_\allowbreak{}state\_\allowbreak{}transfer} reports \texttt{"OK"} and that \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}, and \texttt{ffmpeg} are detected. Offline visualization and reference reproduction (\texttt{--mode verify-offline}) execute without Abaqus or Fortran.
 \section{Abaqus and Fortran Setup on Linux HPC}
 \begin{lstlisting}[language=bash]
 module load intel/2024.2.0 gcc/11.4.0 python/gcc/11.4.0/3.11.7 abaqus/2023

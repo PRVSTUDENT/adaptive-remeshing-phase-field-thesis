@@ -22,6 +22,8 @@
 \begin{document}
 \maketitle
 \tableofcontents
+\section*{Qualification status}
+\textbf{Not ready for supervisor release.} The adaptive and conventional CLI paths currently fail closed. No four-case standalone live qualification has been performed. The offline checks and archived visualizations do not demonstrate a live adaptive cycle. See \texttt{KNOWN\_LIMITATIONS.md} and the qualification matrix for current evidence.
 \section{Quick Start (Offline Verification Without Abaqus)}
 All four benchmark reference datasets can be audited and plotted immediately without a solver license:
 \begin{lstlisting}[language=bash]
@@ -33,19 +35,12 @@ The command writes per-case \texttt{visualization\_manifest.json} files, mesh $h
 \begin{itemize}
   \item \texttt{--benchmark Case\_1}: Mode-I single-edge-notched plate ($1\times 1\;\text{mm}$).
   \item \texttt{--benchmark Case\_2}: Mode-I edge-notched plate with off-axis hole at $(0.65, 0.65)\;\text{mm}$.
-  \item \texttt{--benchmark Case\_3 --implementation historical}: Preserved historical full-fracture adaptive workflow (\texttt{1425070}, \texttt{1425369}/\texttt{1425778}, UEL \texttt{f42\_mixed\_uel\_historical.for}).
-  \item \texttt{--benchmark Case\_3 --implementation improved}: Constrained PDAS Package 304 UEL (\texttt{f42\_mixed\_uel\_v3\_r2\_constrained.for}) and incremental-DOF restart UEL (\texttt{f42\_mixed\_uel\_v3\_r2\_incr\_u.for}, verified in job \texttt{1426917}).
+  \item \texttt{--benchmark Case\_\allowbreak{}3 --implementation historical}: Preserved historical full-fracture adaptive workflow (\texttt{1425070}, \texttt{1425369}/\texttt{1425778}, UEL \texttt{f42\_mixed\_uel\_historical.for}).
+  \item \texttt{--benchmark Case\_\allowbreak{}3 --implementation improved}: Constrained PDAS Package 304 UEL (\texttt{f42\_\allowbreak{}mixed\_\allowbreak{}uel\_\allowbreak{}v3\_\allowbreak{}r2\_\allowbreak{}constrained.for}) and incremental-DOF restart UEL (\texttt{f42\_\allowbreak{}mixed\_\allowbreak{}uel\_\allowbreak{}v3\_\allowbreak{}r2\_\allowbreak{}incr\_\allowbreak{}u.for}, verified in job \texttt{1426917}).
   \item \texttt{--benchmark Case\_4}: Seven-hole plate ($1\times 1\;\text{mm}$, internal repository ID \texttt{Case\_5}).
 \end{itemize}
-\section{Live Solver Execution Commands}
-\begin{lstlisting}[language=bash]
-python run_benchmark.py --benchmark Case_1 --mode adaptive --cpus 1 --workdir ./work_case1
-python run_benchmark.py --benchmark Case_2 --mode adaptive --cpus 1 --workdir ./work_case2
-python run_benchmark.py --benchmark Case_3 --implementation historical --mode adaptive --cpus 1 --workdir ./work_case3_hist
-python run_benchmark.py --benchmark Case_3 --implementation improved --mode adaptive --cpus 1 --workdir ./work_case3_impr
-python run_benchmark.py --benchmark Case_4 --mode adaptive --cpus 1 --workdir ./work_case4
-\end{lstlisting}
-Optional overrides include \texttt{--abaqus-cmd <path>} and \texttt{--uel <path>}. Serial \texttt{--cpus 1} is the default reference configuration.
+\section{Solver execution status}
+The adaptive command is disabled until scientifically qualified production adapters implement extraction, remeshing, transfer, Hold, gates, and continuation. The conventional command is disabled because its configured input decks are coarse adaptive donors. An Abaqus executable or a passing offline check does not change this status.
 \section{Standalone Automated Visualization Pipeline}
 \begin{lstlisting}[language=bash]
 python visualization/generate_all_visualizations.py --benchmark all --source reference --output-dir ./outputs --dpi 200 --fps 4
@@ -56,6 +51,8 @@ python visualization/generate_all_visualizations.py --benchmark Case_3 --source 
   \item Exit 2: Missing Python dependency or invalid CLI arguments.
   \item Exit 3: Abaqus executable not found on \texttt{PATH} (fail-closed; no placeholder success).
   \item Exit 5/6: Missing configured UEL or input deck.
+  \item Exit 7: Adaptive workflow is incomplete.
+  \item Exit 8: Configured conventional deck is a coarse adaptive donor.
   \item Exit 10: \texttt{--strict-complete} requested while historical reference gaps exist.
 \end{itemize}
 \end{document}
