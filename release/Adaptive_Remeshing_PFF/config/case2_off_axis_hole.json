@@ -1,19 +1,24 @@
 {
   "release_id": "Case_2",
   "internal_repo_id": "Case_2",
+  "verified_against_executed_decks": [
+    "models/computational_cost_analysis/case2/method_c/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+    "models/computational_cost_analysis/case2/normal/PK_COST_CASE2_NORMAL.inp",
+    "models/computational_cost_analysis/case2/method_c/generate_case2_adaptive_corridor_mesh.py"
+  ],
   "title": "Mode-I Edge-Notched Plate with Off-Axis Hole (Case 2)",
   "geometry_mm": {
     "width": 1.0,
     "height": 1.0,
     "thickness": 1.0,
-    "notch_length": 0.5,
+    "notch_a": 0.5,
     "notch_y": 0.5,
     "holes": [
       {
-        "name": "h1",
-        "x": 0.75,
-        "y": 0.5,
-        "r": 0.1
+        "name": "off_axis_hole",
+        "x_mm": 0.65,
+        "y_mm": 0.65,
+        "radius_mm": 0.1
       }
     ]
   },
@@ -25,15 +30,27 @@
     "k_res": 1e-07,
     "plane_strain": true
   },
+  "loading_and_bc": "Bottom edge fixed (u1=u2=0); top edge uniform vertical pull u2 (EDGE_PULL).",
   "implementations": {
     "historical": {
+      "status": "HISTORICAL_COMPLETED_HPC_1425064",
       "uel": "uel/f42_mixed_uel_historical.for",
-      "orchestrator": "benchmarks/Case_2/case2_single_job_orchestrator.py",
-      "initial_inp": "benchmarks/Case_2/PK_METHOD_C_CASE2_COARSE_JOB1.inp"
+      "initial_inp": "benchmarks/Case_2/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+      "adaptive_phys_inp": "benchmarks/Case_2/PK_METHOD_C_CASE2_ADAPTIVE_PHYS.inp",
+      "mesh_generator": "benchmarks/Case_2/original_source/generate_case2_adaptive_corridor_mesh.py",
+      "orchestrator": "benchmarks/Case_2/original_source/case2_single_job_orchestrator.py",
+      "default_cpus": 1
     },
     "conventional": {
+      "status": "REFERENCE_DECK_GENERATOR_BUNDLED",
       "uel": "uel/f42_mixed_uel_historical.for",
-      "inp": "models/computational_cost_analysis/case2/normal/PK_COST_CASE2_NORMAL.inp"
+      "inp": "benchmarks/Case_2/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+      "full_area_generator": "benchmarks/conventional_generator/generate_normal_decks.py",
+      "reference_jobs": [
+        "1425355",
+        "1425704 (PK_NORM_C2_RIKS, 33,085 elems)"
+      ],
+      "default_cpus": 1
     }
   },
   "reference_results_dir": "reference_results/Case_2"

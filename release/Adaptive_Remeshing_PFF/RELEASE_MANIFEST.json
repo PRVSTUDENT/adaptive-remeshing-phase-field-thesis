@@ -1,477 +1,1264 @@
 {
-  "schema": "SUPERVISOR_RELEASE_MANIFEST_V2_FOUR_BENCHMARKS",
+  "schema": "SUPERVISOR_RELEASE_MANIFEST_V3_HARDENED",
   "package_name": "Adaptive_Remeshing_PFF",
   "classification": "SUPERVISOR_REVIEW_CANDIDATE",
+  "source_git_revision": "0cc442a0038182cf6a62456500934fb230e7eb62",
   "external_sharing_authorized": false,
   "email_authorized": false,
   "pbs_submissions_consumed": 0,
+  "closed_release_findings": [
+    "RELEASE-G01",
+    "RELEASE-G02",
+    "RELEASE-G03",
+    "RELEASE-G04",
+    "RELEASE-G05",
+    "RELEASE-G06",
+    "RELEASE-G07",
+    "RELEASE-G08",
+    "RELEASE-G09",
+    "RELEASE-G10",
+    "RELEASE-G11",
+    "RELEASE-G12",
+    "RELEASE-G13"
+  ],
   "benchmark_identity_mapping": {
-    "Case_1": "Case_1 (Mode-I edge-cracked plate)",
-    "Case_2": "Case_2 (Mode-I plate with off-axis hole)",
-    "Case_3": "Case_3 (Mode-I notched plate with 3 holes; historical_successful + improved_incremental + conventional)",
-    "Case_4_Seven_Holes": "Case_5 (Pandey & Kumar 2025 plate with 7 circular holes; verified from geometry source, distinct from 5-hole pilot)"
+    "Case_1": "Internal Case_1 (1x1 mm edge-cracked plate, l0=0.0075 mm)",
+    "Case_2": "Internal Case_2 (1x1 mm plate with off-axis hole at (0.65,0.65) r=0.10 mm, l0=0.0075 mm)",
+    "Case_3": "Internal Case_3 (65x120 mm plate with central hole (36.5,51.0) r=10 mm & 2 pin holes r=5 mm; historical_successful + improved_incremental l0=0.285 mm, conventional 1425066 l0=0.150 mm)",
+    "Case_4_Seven_Holes": "Internal Case_5 (1x1 mm plate with 3 holes r=0.10 mm + 4 holes r=0.05 mm, executed l0=0.0080 mm; distinct from 5-hole pilot)"
   },
-  "packaged_artifact_count": 62,
+  "packaged_artifact_count": 103,
   "packaged_artifacts": [
     {
       "release_path": "uel/f42_mixed_uel_historical.for",
       "source_repo_path": "models/computational_cost_analysis/case1/method_c/f42_mixed_uel.for",
+      "original_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "release_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
       "role": "uel_historical",
-      "bytes": 29722,
-      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070",
+        "1425369",
+        "1425778",
+        "1425064",
+        "1425354"
+      ],
+      "bytes": 29722
     },
     {
       "release_path": "uel/f42_mixed_uel_v3_r2_constrained.for",
       "source_repo_path": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+      "original_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+      "release_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
       "role": "uel_constrained_pkg304",
-      "bytes": 68471,
-      "sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
+      "implementation_version": "improved_pkg304",
+      "job_ids": [
+        "N1_imfd026",
+        "1426933",
+        "1426939"
+      ],
+      "bytes": 68471
     },
     {
       "release_path": "uel/f42_mixed_uel_v3_r2_incr_u.for",
       "source_repo_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/f42_mixed_uel_v3_r2_incr_u.for",
+      "original_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "release_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
       "role": "uel_incr_u_r6",
-      "bytes": 72250,
-      "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
-    },
-    {
-      "release_path": "src/conformal_f1852_remesher.py",
-      "source_repo_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/conformal_f1852_remesher.py",
-      "role": "core_remesher",
-      "bytes": 27047,
-      "sha256": "E086F0906631D317543FE0230D09FC743CDD1D2B711ACC37C77F257FCC4284C0"
-    },
-    {
-      "release_path": "src/state_transfer_and_deck.py",
-      "source_repo_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/state_transfer_and_deck.py",
-      "role": "core_state_transfer",
-      "bytes": 35444,
-      "sha256": "9A5BE63A912596425F21B207960D8EAC5CC0D0C021D8C2436D24B0210B38E098"
+      "implementation_version": "improved_r6_incr_u",
+      "job_ids": [
+        "1426912",
+        "1426917"
+      ],
+      "bytes": 72250
     },
     {
       "release_path": "src/isoparametric_gp_transfer.py",
       "source_repo_path": "scripts/state_transfer/isoparametric_gp_transfer.py",
-      "role": "core_gp_transfer",
-      "bytes": 27747,
-      "sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1"
+      "original_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+      "release_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+      "role": "portable_gp_engine",
+      "implementation_version": "shared_frozen",
+      "job_ids": [],
+      "bytes": 27747
     },
     {
-      "release_path": "benchmarks/Case_1/case1_single_job_orchestrator.py",
+      "release_path": "src/__init__.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "original_sha256": "9E40137B709C426B38E8117932718AEB6941684CCD5132A040E4BCBA1A23103E",
+      "release_sha256": "9E40137B709C426B38E8117932718AEB6941684CCD5132A040E4BCBA1A23103E",
+      "role": "portable_core",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 39
+    },
+    {
+      "release_path": "src/portable_state_transfer.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "original_sha256": "F6C4B1E6A019E0B1F798A2758C6076A127AED34833EF66552361E66FCF991908",
+      "release_sha256": "F6C4B1E6A019E0B1F798A2758C6076A127AED34833EF66552361E66FCF991908",
+      "role": "portable_core",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 1855
+    },
+    {
+      "release_path": "benchmarks/conventional_generator/generate_normal_decks.py",
+      "source_repo_path": "models/computational_cost_analysis/generate_normal_decks.py",
+      "original_sha256": "BD665885C35330074E979E4C97D266D686986E29DEE2CBA2B6392EE149C674D5",
+      "release_sha256": "BD665885C35330074E979E4C97D266D686986E29DEE2CBA2B6392EE149C674D5",
+      "role": "conventional_deck_generator",
+      "implementation_version": "conventional",
+      "job_ids": [
+        "1425354",
+        "1425704",
+        "1425066",
+        "1425705"
+      ],
+      "bytes": 8638
+    },
+    {
+      "release_path": "benchmarks/Case_1/original_source/case1_single_job_orchestrator.py",
       "source_repo_path": "models/computational_cost_analysis/case1/method_c/case1_single_job_orchestrator.py",
+      "original_sha256": "722AD07B03CD360B6382998F5E3B1EE96BB73448C3542897E85497ED8B3776E7",
+      "release_sha256": "722AD07B03CD360B6382998F5E3B1EE96BB73448C3542897E85497ED8B3776E7",
       "role": "case1_orchestrator",
-      "bytes": 57355,
-      "sha256": "722AD07B03CD360B6382998F5E3B1EE96BB73448C3542897E85497ED8B3776E7"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 57355
     },
     {
-      "release_path": "benchmarks/Case_1/generate_case1_adaptive_corridor_mesh.py",
+      "release_path": "benchmarks/Case_1/original_source/generate_case1_adaptive_corridor_mesh.py",
       "source_repo_path": "models/computational_cost_analysis/case1/method_c/generate_case1_adaptive_corridor_mesh.py",
+      "original_sha256": "4ED5215B2961ACAC2F7F3008A432C412DCE2F8C26498D8AC1064D4FAFDD12EE3",
+      "release_sha256": "4ED5215B2961ACAC2F7F3008A432C412DCE2F8C26498D8AC1064D4FAFDD12EE3",
       "role": "case1_mesh_gen",
-      "bytes": 17634,
-      "sha256": "4ED5215B2961ACAC2F7F3008A432C412DCE2F8C26498D8AC1064D4FAFDD12EE3"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 17634
     },
     {
       "release_path": "benchmarks/Case_1/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
       "source_repo_path": "models/computational_cost_analysis/case1/method_c/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
+      "original_sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A",
+      "release_sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A",
       "role": "case1_initial_inp",
-      "bytes": 366250,
-      "sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 366250
     },
     {
       "release_path": "reference_results/Case_1/initial_mesh/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
       "source_repo_path": "models/computational_cost_analysis/case1/method_c/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
-      "role": "case1_ref_initial_mesh",
-      "bytes": 366250,
-      "sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A"
+      "original_sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A",
+      "release_sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A",
+      "role": "case1_ref_mesh",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 366250
     },
     {
       "release_path": "reference_results/Case_1/computational_cost/case1_cost_comparison.json",
       "source_repo_path": "models/computational_cost_analysis/case1/case1_cost_comparison.json",
+      "original_sha256": "E6C3E738CE25736C21547EEF0A6F9B3914013D808217BF1196BC65C6FE9A48FC",
+      "release_sha256": "E6C3E738CE25736C21547EEF0A6F9B3914013D808217BF1196BC65C6FE9A48FC",
       "role": "case1_cost",
-      "bytes": 5455,
-      "sha256": "E6C3E738CE25736C21547EEF0A6F9B3914013D808217BF1196BC65C6FE9A48FC"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 5455
     },
     {
       "release_path": "reference_results/Case_1/computational_cost/case1_cost_comparison.csv",
       "source_repo_path": "models/computational_cost_analysis/case1/case1_cost_comparison.csv",
+      "original_sha256": "8033CE3CDE1E9AF6D6A831878794193D11434F7199EE3B68A464894CB6723791",
+      "release_sha256": "8033CE3CDE1E9AF6D6A831878794193D11434F7199EE3B68A464894CB6723791",
       "role": "case1_cost_csv",
-      "bytes": 902,
-      "sha256": "8033CE3CDE1E9AF6D6A831878794193D11434F7199EE3B68A464894CB6723791"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 902
     },
     {
       "release_path": "reference_results/Case_1/validation/METHOD_C_CASE1_FULL_RUN_SUMMARY.json",
       "source_repo_path": "models/computational_cost_analysis/case1/method_c/METHOD_C_CASE1_FULL_RUN_SUMMARY.json",
+      "original_sha256": "76D91CA730BB272E96CDB44511423446513E2A1C7D8E1B4B3993122218D03758",
+      "release_sha256": "76D91CA730BB272E96CDB44511423446513E2A1C7D8E1B4B3993122218D03758",
       "role": "case1_summary",
-      "bytes": 4090,
-      "sha256": "76D91CA730BB272E96CDB44511423446513E2A1C7D8E1B4B3993122218D03758"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 4090
     },
     {
       "release_path": "reference_results/Case_1/energy_balance/case1_normal_uel_energy_balance.csv",
       "source_repo_path": "models/computational_cost_analysis/case1/normal/uel_energy_balance.csv",
+      "original_sha256": "754F1819372EF36F1C66D2413F8DD8993760FB6DF69FAE15ADCF362994B078D5",
+      "release_sha256": "754F1819372EF36F1C66D2413F8DD8993760FB6DF69FAE15ADCF362994B078D5",
       "role": "case1_energy",
-      "bytes": 54786,
-      "sha256": "754F1819372EF36F1C66D2413F8DD8993760FB6DF69FAE15ADCF362994B078D5"
+      "implementation_version": "conventional",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 54786
     },
     {
       "release_path": "reference_results/Case_1/raw_data/cases12_rf_curves.json",
       "source_repo_path": "results/validation/post_meeting_dec2/cases12_rf_curves.json",
-      "role": "case1_rf_curves",
-      "bytes": 492334,
-      "sha256": "C38E3FA7630418365DC9A44182336693C60D2DF53A4ED507FC249752B68ECEB3"
+      "original_sha256": "C38E3FA7630418365DC9A44182336693C60D2DF53A4ED507FC249752B68ECEB3",
+      "release_sha256": "C38E3FA7630418365DC9A44182336693C60D2DF53A4ED507FC249752B68ECEB3",
+      "role": "case1_rf",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 492334
     },
     {
       "release_path": "reference_results/Case_1/animations/video_case1_geometry_bc_adaptive_remesh.mp4",
       "source_repo_path": "docs/meetings/2026-12-02/videos/video_case1_geometry_bc_adaptive_remesh.mp4",
+      "original_sha256": "1FC85007CE8D318FBF5B47BA05B016C76774DC9A598A14DB31B3B83BC2CBB442",
+      "release_sha256": "1FC85007CE8D318FBF5B47BA05B016C76774DC9A598A14DB31B3B83BC2CBB442",
       "role": "case1_video",
-      "bytes": 1217403,
-      "sha256": "1FC85007CE8D318FBF5B47BA05B016C76774DC9A598A14DB31B3B83BC2CBB442"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 1217403
     },
     {
-      "release_path": "benchmarks/Case_2/case2_single_job_orchestrator.py",
+      "release_path": "benchmarks/Case_2/original_source/case2_single_job_orchestrator.py",
       "source_repo_path": "models/computational_cost_analysis/case2/method_c/case2_single_job_orchestrator.py",
+      "original_sha256": "A060C9DE169DB0C179050769CE6A75F5DE63B62B29CB688B92715E7B0C8EC06D",
+      "release_sha256": "A060C9DE169DB0C179050769CE6A75F5DE63B62B29CB688B92715E7B0C8EC06D",
       "role": "case2_orchestrator",
-      "bytes": 58174,
-      "sha256": "A060C9DE169DB0C179050769CE6A75F5DE63B62B29CB688B92715E7B0C8EC06D"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 58174
     },
     {
-      "release_path": "benchmarks/Case_2/generate_case2_adaptive_corridor_mesh.py",
+      "release_path": "benchmarks/Case_2/original_source/generate_case2_adaptive_corridor_mesh.py",
       "source_repo_path": "models/computational_cost_analysis/case2/method_c/generate_case2_adaptive_corridor_mesh.py",
+      "original_sha256": "48A1A39A86056ACA7F6879FCE52B00B2B38A2980E7B3ACB7BF03532F5668C276",
+      "release_sha256": "48A1A39A86056ACA7F6879FCE52B00B2B38A2980E7B3ACB7BF03532F5668C276",
       "role": "case2_mesh_gen",
-      "bytes": 15143,
-      "sha256": "48A1A39A86056ACA7F6879FCE52B00B2B38A2980E7B3ACB7BF03532F5668C276"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 15143
     },
     {
       "release_path": "benchmarks/Case_2/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
       "source_repo_path": "models/computational_cost_analysis/case2/method_c/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+      "original_sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD",
+      "release_sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD",
       "role": "case2_initial_inp",
-      "bytes": 372113,
-      "sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 372113
+    },
+    {
+      "release_path": "benchmarks/Case_2/PK_METHOD_C_CASE2_ADAPTIVE_PHYS.inp",
+      "source_repo_path": "models/pandey_kumar_mode1/292_method_c_case2/PK_METHOD_C_CASE2_ADAPTIVE_PHYS.inp",
+      "original_sha256": "381481D5251F9006E5B87A0C8A100395D3C227C48044D084672E4274DE0FC100",
+      "release_sha256": "381481D5251F9006E5B87A0C8A100395D3C227C48044D084672E4274DE0FC100",
+      "role": "case2_adapt_phys",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 665087
     },
     {
       "release_path": "reference_results/Case_2/initial_mesh/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
       "source_repo_path": "models/computational_cost_analysis/case2/method_c/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
-      "role": "case2_ref_initial_mesh",
-      "bytes": 372113,
-      "sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD"
+      "original_sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD",
+      "release_sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD",
+      "role": "case2_ref_mesh",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 372113
     },
     {
       "release_path": "reference_results/Case_2/computational_cost/case2_cost_comparison.json",
       "source_repo_path": "models/computational_cost_analysis/case2/case2_cost_comparison.json",
+      "original_sha256": "F9C128CB3531AFC49DC3E6C1E78E6602FC8B1A2D4BE104D17600C62D0455964B",
+      "release_sha256": "F9C128CB3531AFC49DC3E6C1E78E6602FC8B1A2D4BE104D17600C62D0455964B",
       "role": "case2_cost",
-      "bytes": 6335,
-      "sha256": "F9C128CB3531AFC49DC3E6C1E78E6602FC8B1A2D4BE104D17600C62D0455964B"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064",
+        "1425704"
+      ],
+      "bytes": 6335
     },
     {
       "release_path": "reference_results/Case_2/computational_cost/case2_cost_comparison.csv",
       "source_repo_path": "models/computational_cost_analysis/case2/case2_cost_comparison.csv",
+      "original_sha256": "C7BAD08E089A69363BEA1DD894D377D4844FAC9061E5F00064C08FADAE0A98CD",
+      "release_sha256": "C7BAD08E089A69363BEA1DD894D377D4844FAC9061E5F00064C08FADAE0A98CD",
       "role": "case2_cost_csv",
-      "bytes": 1143,
-      "sha256": "C7BAD08E089A69363BEA1DD894D377D4844FAC9061E5F00064C08FADAE0A98CD"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064",
+        "1425704"
+      ],
+      "bytes": 1143
     },
     {
       "release_path": "reference_results/Case_2/validation/METHOD_C_CASE2_FULL_RUN_SUMMARY.json",
       "source_repo_path": "models/computational_cost_analysis/case2/method_c/METHOD_C_CASE2_FULL_RUN_SUMMARY.json",
+      "original_sha256": "B66E03055AE0EF5B55106F0154DDB8D80BA42F18C779097F9E8A84859BF34351",
+      "release_sha256": "B66E03055AE0EF5B55106F0154DDB8D80BA42F18C779097F9E8A84859BF34351",
       "role": "case2_summary",
-      "bytes": 4255,
-      "sha256": "B66E03055AE0EF5B55106F0154DDB8D80BA42F18C779097F9E8A84859BF34351"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 4255
     },
     {
       "release_path": "reference_results/Case_2/raw_data/cases12_rf_curves.json",
       "source_repo_path": "results/validation/post_meeting_dec2/cases12_rf_curves.json",
-      "role": "case2_rf_curves",
-      "bytes": 492334,
-      "sha256": "C38E3FA7630418365DC9A44182336693C60D2DF53A4ED507FC249752B68ECEB3"
+      "original_sha256": "C38E3FA7630418365DC9A44182336693C60D2DF53A4ED507FC249752B68ECEB3",
+      "release_sha256": "C38E3FA7630418365DC9A44182336693C60D2DF53A4ED507FC249752B68ECEB3",
+      "role": "case2_rf",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064",
+        "1425704"
+      ],
+      "bytes": 492334
     },
     {
       "release_path": "reference_results/Case_2/animations/video_case2_geometry_bc_adaptive_remesh.mp4",
       "source_repo_path": "docs/meetings/2026-12-02/videos/video_case2_geometry_bc_adaptive_remesh.mp4",
+      "original_sha256": "7637A11826DC20467814B51C18708D4D80D5FBA5F9FBEA2B917F507BEE80EC7B",
+      "release_sha256": "7637A11826DC20467814B51C18708D4D80D5FBA5F9FBEA2B917F507BEE80EC7B",
       "role": "case2_video",
-      "bytes": 676392,
-      "sha256": "7637A11826DC20467814B51C18708D4D80D5FBA5F9FBEA2B917F507BEE80EC7B"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 676392
     },
     {
-      "release_path": "benchmarks/Case_3/historical_successful/case3_single_job_orchestrator.py",
+      "release_path": "benchmarks/Case_3/historical_successful/original_source/case3_single_job_orchestrator.py",
       "source_repo_path": "models/computational_cost_analysis/case3/method_c/case3_single_job_orchestrator.py",
-      "role": "case3_hist_orchestrator",
-      "bytes": 97076,
-      "sha256": "8B995373ACFE7796A369D3C6C35477E11D609ABD4A3B46BC744EF531E5186341"
+      "original_sha256": "8B995373ACFE7796A369D3C6C35477E11D609ABD4A3B46BC744EF531E5186341",
+      "release_sha256": "8B995373ACFE7796A369D3C6C35477E11D609ABD4A3B46BC744EF531E5186341",
+      "role": "case3_hist_orch",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070",
+        "1425369",
+        "1425778"
+      ],
+      "bytes": 97076
     },
     {
-      "release_path": "benchmarks/Case_3/historical_successful/generate_case3_adaptive_corridor_mesh.py",
+      "release_path": "benchmarks/Case_3/historical_successful/original_source/generate_case3_adaptive_corridor_mesh.py",
       "source_repo_path": "models/computational_cost_analysis/case3/method_c/generate_case3_adaptive_corridor_mesh.py",
+      "original_sha256": "532B50D6746F6136B21151626C35B7C72B029B518F87E24864F496ADF2542CDE",
+      "release_sha256": "532B50D6746F6136B21151626C35B7C72B029B518F87E24864F496ADF2542CDE",
       "role": "case3_hist_mesh_gen",
-      "bytes": 24670,
-      "sha256": "532B50D6746F6136B21151626C35B7C72B029B518F87E24864F496ADF2542CDE"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070",
+        "1425369",
+        "1425778"
+      ],
+      "bytes": 24670
+    },
+    {
+      "release_path": "benchmarks/Case_3/historical_successful/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+      "source_repo_path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+      "original_sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+      "release_sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+      "role": "case3_hist_coarse_inp",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070"
+      ],
+      "bytes": 555715
+    },
+    {
+      "release_path": "benchmarks/Case_3/historical_successful/PK_METHOD_C_CASE3_COARSE_PHYS.inp",
+      "source_repo_path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_PHYS.inp",
+      "original_sha256": "29AF8622A20C006F31B488CCED8E0C054749CB243ACB0F2B2D9CBEF35067CCDD",
+      "release_sha256": "29AF8622A20C006F31B488CCED8E0C054749CB243ACB0F2B2D9CBEF35067CCDD",
+      "role": "case3_hist_coarse_phys",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070"
+      ],
+      "bytes": 326605
+    },
+    {
+      "release_path": "benchmarks/Case_3/historical_successful/PK_METHOD_C_CASE3_ADAPTIVE_PHYS.inp",
+      "source_repo_path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_ADAPTIVE_PHYS.inp",
+      "original_sha256": "E16BEDDE15EFB4E29D24B7417515FB0E7E0FA967103FEB1A60144595260DBDC4",
+      "release_sha256": "E16BEDDE15EFB4E29D24B7417515FB0E7E0FA967103FEB1A60144595260DBDC4",
+      "role": "case3_hist_adapt_phys",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070"
+      ],
+      "bytes": 484258
+    },
+    {
+      "release_path": "reference_results/Case_3/validation/METHOD_C_CASE3_HISTORICAL_RERUN_SUMMARY.json",
+      "source_repo_path": "models/pandey_kumar_mode1/290_method_c_case3_rerun/METHOD_C_CASE3_RERUN_SUMMARY.json",
+      "original_sha256": "E8B4217D9BE2C92D97A62AFAB17D1EBF921AEDBDC89F4747A26AAC5EA4C8DDC9",
+      "release_sha256": "E8B4217D9BE2C92D97A62AFAB17D1EBF921AEDBDC89F4747A26AAC5EA4C8DDC9",
+      "role": "case3_hist_summary",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070"
+      ],
+      "bytes": 12531
+    },
+    {
+      "release_path": "reference_results/Case_3/raw_data/case3_full_progression_manifest.json",
+      "source_repo_path": "models/pandey_kumar_mode1/290_method_c_case3_rerun/case3_full_progression_manifest.json",
+      "original_sha256": "A5DF46796DFCFA9FDD9447B7329C0444F53383A9EA8E1099B914F0AE30AB0642",
+      "release_sha256": "A5DF46796DFCFA9FDD9447B7329C0444F53383A9EA8E1099B914F0AE30AB0642",
+      "role": "case3_hist_progression_manifest",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070"
+      ],
+      "bytes": 33335
+    },
+    {
+      "release_path": "reference_results/Case_3/energy_balance/case3_hist_cycle1_uel_energy_balance.csv",
+      "source_repo_path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_uel_energy_balance.csv",
+      "original_sha256": "5BDBC230558943E1D471216B1137597A8840C0C41E08F3E035105C1CE51820F7",
+      "release_sha256": "5BDBC230558943E1D471216B1137597A8840C0C41E08F3E035105C1CE51820F7",
+      "role": "case3_hist_c1_energy",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070"
+      ],
+      "bytes": 4346
+    },
+    {
+      "release_path": "reference_results/Case_3/energy_balance/case3_hist_cycle2_uel_energy_balance.csv",
+      "source_repo_path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE2_REFINED_JOB3_uel_energy_balance.csv",
+      "original_sha256": "E0F01BA5075ADCA3FEF64E0811B52AD61FD285C5BEBEE25F1849315CADB8F6DB",
+      "release_sha256": "E0F01BA5075ADCA3FEF64E0811B52AD61FD285C5BEBEE25F1849315CADB8F6DB",
+      "role": "case3_hist_c2_energy",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070"
+      ],
+      "bytes": 2891
     },
     {
       "release_path": "reference_results/Case_3/computational_cost/case3_cost_comparison.json",
       "source_repo_path": "models/computational_cost_analysis/case3/case3_cost_comparison.json",
+      "original_sha256": "37C6EBE097E452955702E0AD5D1D4BF74C7D03F6F2E59B63F328D6BBDF892157",
+      "release_sha256": "37C6EBE097E452955702E0AD5D1D4BF74C7D03F6F2E59B63F328D6BBDF892157",
       "role": "case3_cost",
-      "bytes": 4034,
-      "sha256": "37C6EBE097E452955702E0AD5D1D4BF74C7D03F6F2E59B63F328D6BBDF892157"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425066",
+        "1425070"
+      ],
+      "bytes": 4034
     },
     {
       "release_path": "reference_results/Case_3/computational_cost/case3_cost_comparison.csv",
       "source_repo_path": "models/computational_cost_analysis/case3/case3_cost_comparison.csv",
+      "original_sha256": "7404C8963FD89B95E23894ABC9C66DCE8BB123EED04FDDC91B36974DE5F98339",
+      "release_sha256": "7404C8963FD89B95E23894ABC9C66DCE8BB123EED04FDDC91B36974DE5F98339",
       "role": "case3_cost_csv",
-      "bytes": 993,
-      "sha256": "7404C8963FD89B95E23894ABC9C66DCE8BB123EED04FDDC91B36974DE5F98339"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425066",
+        "1425070"
+      ],
+      "bytes": 993
     },
     {
       "release_path": "reference_results/Case_3/validation/case3_historical_w15_metrics.json",
       "source_repo_path": "results/validation/post_meeting_dec2/case3_sensitivity_w15_metrics.json",
-      "role": "case3_hist_w15_metrics",
-      "bytes": 52993,
-      "sha256": "5D384FDC15A35B2F82F5D602E5CA59716467FB00C486D31DF8F9E5C23801D776"
+      "original_sha256": "5D384FDC15A35B2F82F5D602E5CA59716467FB00C486D31DF8F9E5C23801D776",
+      "release_sha256": "5D384FDC15A35B2F82F5D602E5CA59716467FB00C486D31DF8F9E5C23801D776",
+      "role": "case3_hist_w15",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425369",
+        "1425778"
+      ],
+      "bytes": 52993
     },
     {
       "release_path": "reference_results/Case_3/initial_mesh/PK_C3_STAGE_N1_C0_CONSTR.inp",
       "source_repo_path": "results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR.inp",
-      "role": "case3_improved_n1_mesh",
-      "bytes": 5419732,
-      "sha256": "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2"
+      "original_sha256": "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2",
+      "release_sha256": "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2",
+      "role": "case3_impr_n1_inp",
+      "implementation_version": "improved_pkg304",
+      "job_ids": [
+        "N1_imfd026"
+      ],
+      "bytes": 5419732
+    },
+    {
+      "release_path": "benchmarks/Case_3/improved_incremental/PK_C3_N0_RES_DONOR.inp",
+      "source_repo_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n0_resolved_donor/PK_C3_N0_RES_DONOR.inp",
+      "original_sha256": "A3C1D8E3D9C82D42EEF9B6AA1EBAC929FC01093EEF0ABF375432342A500C53C7",
+      "release_sha256": "A3C1D8E3D9C82D42EEF9B6AA1EBAC929FC01093EEF0ABF375432342A500C53C7",
+      "role": "case3_impr_n0_res_inp",
+      "implementation_version": "improved_pkg304",
+      "job_ids": [
+        "1426933",
+        "1426939"
+      ],
+      "bytes": 11852008
     },
     {
       "release_path": "reference_results/Case_3/validation/ctrl_a_1426917_scientific_audit.json",
       "source_repo_path": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_scientific_audit.json",
-      "role": "case3_improved_1426917_audit",
-      "bytes": 7453,
-      "sha256": "EC10D511BDD8E0608FD3B29C8AB85F4F7CDE3DD983235C64A4C07C953C61F2D5"
+      "original_sha256": "EC10D511BDD8E0608FD3B29C8AB85F4F7CDE3DD983235C64A4C07C953C61F2D5",
+      "release_sha256": "EC10D511BDD8E0608FD3B29C8AB85F4F7CDE3DD983235C64A4C07C953C61F2D5",
+      "role": "case3_impr_1426917_audit",
+      "implementation_version": "improved_r6_incr_u",
+      "job_ids": [
+        "1426917"
+      ],
+      "bytes": 7453
     },
     {
       "release_path": "reference_results/Case_3/energy_balance/ctrl_a_1426917_chronological_curve.csv",
       "source_repo_path": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_chronological_curve.csv",
-      "role": "case3_improved_1426917_energy",
-      "bytes": 86971,
-      "sha256": "5AA83789023B0A73F1DEE789D81D378DDB18C14E6C278AC8C0F356130D6E18FA"
+      "original_sha256": "5AA83789023B0A73F1DEE789D81D378DDB18C14E6C278AC8C0F356130D6E18FA",
+      "release_sha256": "5AA83789023B0A73F1DEE789D81D378DDB18C14E6C278AC8C0F356130D6E18FA",
+      "role": "case3_impr_1426917_energy",
+      "implementation_version": "improved_r6_incr_u",
+      "job_ids": [
+        "1426917"
+      ],
+      "bytes": 86971
     },
     {
       "release_path": "reference_results/Case_3/raw_data/ctrl_a_1426917_hold_and_terminal_fields.npz",
       "source_repo_path": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_hold_and_terminal_fields.npz",
-      "role": "case3_improved_1426917_fields",
-      "bytes": 247517,
-      "sha256": "3AA76B2C7657069A399CD54B99142B992A37DB5C73BB6655746BD8DECB73B504"
-    },
-    {
-      "release_path": "reference_results/Case_3/load_displacement/fig_ctrl_a_1426917_hold_identity_and_riks_advance.png",
-      "source_repo_path": "results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_hold_identity_and_riks_advance.png",
-      "role": "case3_fig_1426917_curve",
-      "bytes": 542862,
-      "sha256": "2615EF3B550DD2E736DFB91892B4BE58C0D3696E6944426A0F2E698531B6259E"
-    },
-    {
-      "release_path": "reference_results/Case_3/phase_field_damage/fig_ctrl_a_1426917_damage_propagation.png",
-      "source_repo_path": "results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_damage_propagation.png",
-      "role": "case3_fig_1426917_damage",
-      "bytes": 956146,
-      "sha256": "A1B4516185802533EF4FC5AF883C9A8587ADFE94FA1BB9D98A9DCCCB87898CED"
-    },
-    {
-      "release_path": "reference_results/Case_3/remesh_before_after/fig_n1_to_n2_mesh_refinement_comparison.png",
-      "source_repo_path": "results/figures/method_c_case3_n2/fig_n1_to_n2_mesh_refinement_comparison.png",
-      "role": "case3_fig_n1_n2_remesh",
-      "bytes": 1915218,
-      "sha256": "759F4445F5FAF041A21CC0594390A98F35E731B8516E247F6A318002B96AB99C"
-    },
-    {
-      "release_path": "reference_results/Case_3/adaptive_meshes/fig_n0_res_geometric_notch_donor_mesh.png",
-      "source_repo_path": "results/figures/method_c_case3_ctrl_a/fig_n0_res_geometric_notch_donor_mesh.png",
-      "role": "case3_fig_n0_res_mesh",
-      "bytes": 1121255,
-      "sha256": "F06EBFE3050C88C017CD1354C87379EEC57019C9E0638A629A370368D8EBBF0E"
+      "original_sha256": "3AA76B2C7657069A399CD54B99142B992A37DB5C73BB6655746BD8DECB73B504",
+      "release_sha256": "3AA76B2C7657069A399CD54B99142B992A37DB5C73BB6655746BD8DECB73B504",
+      "role": "case3_impr_1426917_fields",
+      "implementation_version": "improved_r6_incr_u",
+      "job_ids": [
+        "1426917"
+      ],
+      "bytes": 247517
     },
     {
       "release_path": "reference_results/Case_3/animations/video_case3_adaptive_vs_narrow_normal_odb_comparison.mp4",
       "source_repo_path": "docs/meetings/2026-12-02/videos/video_case3_adaptive_vs_narrow_normal_odb_comparison.mp4",
+      "original_sha256": "F31A362D1085E029AFCC2E7EE23AA2E257B6787D4F1BE2FE26EDA76022067AA0",
+      "release_sha256": "F31A362D1085E029AFCC2E7EE23AA2E257B6787D4F1BE2FE26EDA76022067AA0",
       "role": "case3_hist_video_comp",
-      "bytes": 1153150,
-      "sha256": "F31A362D1085E029AFCC2E7EE23AA2E257B6787D4F1BE2FE26EDA76022067AA0"
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425070",
+        "1425269"
+      ],
+      "bytes": 1153150
     },
     {
-      "release_path": "benchmarks/Case_4_Seven_Holes/case5_single_job_orchestrator.py",
+      "release_path": "benchmarks/Case_4_Seven_Holes/original_source/case5_single_job_orchestrator.py",
       "source_repo_path": "models/computational_cost_analysis/case5/method_c/case5_single_job_orchestrator.py",
-      "role": "case4_7hole_orchestrator",
-      "bytes": 58587,
-      "sha256": "C55FC4F62B7C0B23FA8ECCF0A814B9D45FD24AB9A9EC937493C011AB4A8A7C24"
+      "original_sha256": "C55FC4F62B7C0B23FA8ECCF0A814B9D45FD24AB9A9EC937493C011AB4A8A7C24",
+      "release_sha256": "C55FC4F62B7C0B23FA8ECCF0A814B9D45FD24AB9A9EC937493C011AB4A8A7C24",
+      "role": "case4_7h_orch",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 58587
     },
     {
-      "release_path": "benchmarks/Case_4_Seven_Holes/generate_case5_adaptive_corridor_mesh.py",
+      "release_path": "benchmarks/Case_4_Seven_Holes/original_source/generate_case5_adaptive_corridor_mesh.py",
       "source_repo_path": "models/computational_cost_analysis/case5/method_c/generate_case5_adaptive_corridor_mesh.py",
-      "role": "case4_7hole_mesh_gen",
-      "bytes": 10479,
-      "sha256": "C5ED0E45FCF444D6D5DF7CADF9E13884F79019F50E0032BBF7A24DF5693832D4"
+      "original_sha256": "C5ED0E45FCF444D6D5DF7CADF9E13884F79019F50E0032BBF7A24DF5693832D4",
+      "release_sha256": "C5ED0E45FCF444D6D5DF7CADF9E13884F79019F50E0032BBF7A24DF5693832D4",
+      "role": "case4_7h_mesh_gen",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 10479
     },
     {
       "release_path": "benchmarks/Case_4_Seven_Holes/PK_METHOD_C_CASE5_COARSE_JOB1.inp",
       "source_repo_path": "models/computational_cost_analysis/case5/method_c/PK_METHOD_C_CASE5_COARSE_JOB1.inp",
-      "role": "case4_7hole_initial_inp",
-      "bytes": 328835,
-      "sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D"
+      "original_sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D",
+      "release_sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D",
+      "role": "case4_7h_initial_inp",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 328835
+    },
+    {
+      "release_path": "benchmarks/Case_4_Seven_Holes/PK_METHOD_C_CASE5_ADAPTIVE_PHYS.inp",
+      "source_repo_path": "models/pandey_kumar_mode1/293_method_c_case5/PK_METHOD_C_CASE5_ADAPTIVE_PHYS.inp",
+      "original_sha256": "1B6F9127B2ED9ADE1E67CC006A98CBBC4BC571F08F9A61A5A09A8D248ADCDE79",
+      "release_sha256": "1B6F9127B2ED9ADE1E67CC006A98CBBC4BC571F08F9A61A5A09A8D248ADCDE79",
+      "role": "case4_7h_adapt_phys",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1143802
     },
     {
       "release_path": "reference_results/Case_4_Seven_Holes/initial_mesh/PK_METHOD_C_CASE5_COARSE_JOB1.inp",
       "source_repo_path": "models/computational_cost_analysis/case5/method_c/PK_METHOD_C_CASE5_COARSE_JOB1.inp",
-      "role": "case4_7hole_ref_mesh",
-      "bytes": 328835,
-      "sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D"
+      "original_sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D",
+      "release_sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D",
+      "role": "case4_7h_ref_mesh",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 328835
     },
     {
       "release_path": "reference_results/Case_4_Seven_Holes/computational_cost/case5_cost_comparison.json",
       "source_repo_path": "models/computational_cost_analysis/case5/case5_cost_comparison.json",
-      "role": "case4_7hole_cost",
-      "bytes": 3563,
-      "sha256": "7255F22937F706B92A0390ED655508053ADE2008E00BE13E0C3D908C5D7F7E3E"
+      "original_sha256": "7255F22937F706B92A0390ED655508053ADE2008E00BE13E0C3D908C5D7F7E3E",
+      "release_sha256": "7255F22937F706B92A0390ED655508053ADE2008E00BE13E0C3D908C5D7F7E3E",
+      "role": "case4_7h_cost",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1424423",
+        "1425705"
+      ],
+      "bytes": 3563
     },
     {
       "release_path": "reference_results/Case_4_Seven_Holes/computational_cost/case5_cost_comparison.csv",
       "source_repo_path": "models/computational_cost_analysis/case5/case5_cost_comparison.csv",
-      "role": "case4_7hole_cost_csv",
-      "bytes": 955,
-      "sha256": "291BA1C111809D71CB2994FB7F66A0941A4B5E56EB46CA44DCFB3CA3CEB5153D"
+      "original_sha256": "291BA1C111809D71CB2994FB7F66A0941A4B5E56EB46CA44DCFB3CA3CEB5153D",
+      "release_sha256": "291BA1C111809D71CB2994FB7F66A0941A4B5E56EB46CA44DCFB3CA3CEB5153D",
+      "role": "case4_7h_cost_csv",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1424423",
+        "1425705"
+      ],
+      "bytes": 955
     },
     {
       "release_path": "reference_results/Case_4_Seven_Holes/validation/case5_normal_riks_validation.json",
       "source_repo_path": "results/validation/normal_baseline_resolution/case5_normal_riks_validation.json",
-      "role": "case4_7hole_riks_val",
-      "bytes": 2675,
-      "sha256": "D225AD897771FC614515502E2EAAF52F5130804E9300DAE0A68EEAFBC808AF31"
+      "original_sha256": "D225AD897771FC614515502E2EAAF52F5130804E9300DAE0A68EEAFBC808AF31",
+      "release_sha256": "D225AD897771FC614515502E2EAAF52F5130804E9300DAE0A68EEAFBC808AF31",
+      "role": "case4_7h_val",
+      "implementation_version": "conventional",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 2675
     },
     {
       "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_riks_vs_method_c_bundle.json",
       "source_repo_path": "results/validation/normal_baseline_resolution/case5_riks_vs_method_c_bundle.json",
-      "role": "case4_7hole_rf_bundle",
-      "bytes": 56519,
-      "sha256": "4C62DBB3E466D351031D20A494FD2E4E9F231C53B76828CE84BEE49B670CC5F1"
+      "original_sha256": "4C62DBB3E466D351031D20A494FD2E4E9F231C53B76828CE84BEE49B670CC5F1",
+      "release_sha256": "4C62DBB3E466D351031D20A494FD2E4E9F231C53B76828CE84BEE49B670CC5F1",
+      "role": "case4_7h_rf",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 56519
     },
     {
       "release_path": "reference_results/Case_4_Seven_Holes/animations/video_case5_geometry_bc_adaptive_remesh.mp4",
       "source_repo_path": "docs/meetings/2026-12-02/videos/video_case5_geometry_bc_adaptive_remesh.mp4",
-      "role": "case4_7hole_video",
-      "bytes": 769885,
-      "sha256": "9CA7FC8CCA12D857C69FE3D1DB29CE0AAB7806801D80C53C5B41F8A956C4ED3C"
+      "original_sha256": "9CA7FC8CCA12D857C69FE3D1DB29CE0AAB7806801D80C53C5B41F8A956C4ED3C",
+      "release_sha256": "9CA7FC8CCA12D857C69FE3D1DB29CE0AAB7806801D80C53C5B41F8A956C4ED3C",
+      "role": "case4_7h_video",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 769885
+    },
+    {
+      "release_path": "reference_results/Case_1/raw_data/case1_cycle0.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case1_cycle0.json",
+      "original_sha256": "7E0B8D17C66E8C05AC2CB9010B36A027B8722E1BF13EA356DE063C0E919486AA",
+      "release_sha256": "7E0B8D17C66E8C05AC2CB9010B36A027B8722E1BF13EA356DE063C0E919486AA",
+      "role": "case1_cycle0_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 227943
+    },
+    {
+      "release_path": "reference_results/Case_1/raw_data/case1_cycle1.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case1_cycle1.json",
+      "original_sha256": "AFE3BABCD1077C2CE9274F1B172372A085869C409FE64F54896E2063FFA803EE",
+      "release_sha256": "AFE3BABCD1077C2CE9274F1B172372A085869C409FE64F54896E2063FFA803EE",
+      "role": "case1_cycle1_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 423374
+    },
+    {
+      "release_path": "reference_results/Case_1/raw_data/case1_cycle2.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case1_cycle2.json",
+      "original_sha256": "5901A06786263CE1F7CE2F28E89EACE4B69A38FCF6CD934BEB1C87DD723ECF2B",
+      "release_sha256": "5901A06786263CE1F7CE2F28E89EACE4B69A38FCF6CD934BEB1C87DD723ECF2B",
+      "role": "case1_cycle2_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 423430
+    },
+    {
+      "release_path": "reference_results/Case_1/raw_data/case1_cycle3.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case1_cycle3.json",
+      "original_sha256": "38F80618D71D51D546D6765E8A92A96BA6A3596DB48D283EE50F5E08E12F4733",
+      "release_sha256": "38F80618D71D51D546D6765E8A92A96BA6A3596DB48D283EE50F5E08E12F4733",
+      "role": "case1_cycle3_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 449434
+    },
+    {
+      "release_path": "reference_results/Case_1/raw_data/case1_cycle4.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case1_cycle4.json",
+      "original_sha256": "BA365882A049658B2F0F32CFDDD868EA252A9D32EBCADEB3F0E13DD57BFCD848",
+      "release_sha256": "BA365882A049658B2F0F32CFDDD868EA252A9D32EBCADEB3F0E13DD57BFCD848",
+      "role": "case1_cycle4_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 622256
+    },
+    {
+      "release_path": "reference_results/Case_1/raw_data/case1_cycle5.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case1_cycle5.json",
+      "original_sha256": "D727CDFA3F0B6CCD8F203FB821150BDC3F9BA6D8BB3D848EB24AF57C50C558A8",
+      "release_sha256": "D727CDFA3F0B6CCD8F203FB821150BDC3F9BA6D8BB3D848EB24AF57C50C558A8",
+      "role": "case1_cycle5_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425354"
+      ],
+      "bytes": 712404
+    },
+    {
+      "release_path": "reference_results/Case_1/raw_data/frame_manifest.json",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "original_sha256": "76EAA640B43FA32E100C7793DD65113CAEFE663BC593B14D415AC9B81538D5C3",
+      "release_sha256": "76EAA640B43FA32E100C7793DD65113CAEFE663BC593B14D415AC9B81538D5C3",
+      "role": "frame_manifest",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 890
+    },
+    {
+      "release_path": "reference_results/Case_2/raw_data/case2_cycle0.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case2_cycle0.json",
+      "original_sha256": "989EC4BD8207589959F6247E6FDAD4108F5D8EFE771024728993D6E3ED0C83D3",
+      "release_sha256": "989EC4BD8207589959F6247E6FDAD4108F5D8EFE771024728993D6E3ED0C83D3",
+      "role": "case2_cycle0_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 235478
+    },
+    {
+      "release_path": "reference_results/Case_2/raw_data/case2_cycle1.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case2_cycle1.json",
+      "original_sha256": "9C3968F6A397956615EDB77DCCBA976E42ADC31E4D5AEBCD4A0DD37CF9C40BA8",
+      "release_sha256": "9C3968F6A397956615EDB77DCCBA976E42ADC31E4D5AEBCD4A0DD37CF9C40BA8",
+      "role": "case2_cycle1_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 778208
+    },
+    {
+      "release_path": "reference_results/Case_2/raw_data/case2_cycle2.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case2_cycle2.json",
+      "original_sha256": "DB5BE7515AA9A3A5AF39443615B856F1773DBE63CC0369EF253F3A7839C070C9",
+      "release_sha256": "DB5BE7515AA9A3A5AF39443615B856F1773DBE63CC0369EF253F3A7839C070C9",
+      "role": "case2_cycle2_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 778310
+    },
+    {
+      "release_path": "reference_results/Case_2/raw_data/case2_cycle3.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case2_cycle3.json",
+      "original_sha256": "F5F88F6D7B182733B1780F24B09C71E60CFE07B1CAAF69C8898F6A21EFC24BBF",
+      "release_sha256": "F5F88F6D7B182733B1780F24B09C71E60CFE07B1CAAF69C8898F6A21EFC24BBF",
+      "role": "case2_cycle3_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 778322
+    },
+    {
+      "release_path": "reference_results/Case_2/raw_data/case2_cycle4.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case2_cycle4.json",
+      "original_sha256": "29DE32DA959562BC0A31F90CCEF5F253A8A6C9BACD6D076A1D9C564643C7FABD",
+      "release_sha256": "29DE32DA959562BC0A31F90CCEF5F253A8A6C9BACD6D076A1D9C564643C7FABD",
+      "role": "case2_cycle4_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425064"
+      ],
+      "bytes": 778348
+    },
+    {
+      "release_path": "reference_results/Case_2/raw_data/frame_manifest.json",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "original_sha256": "0C59D95DA0A404A36F6A9F7F7FB39E0110FD50FF70A95BFE494812A3EA6D6824",
+      "release_sha256": "0C59D95DA0A404A36F6A9F7F7FB39E0110FD50FF70A95BFE494812A3EA6D6824",
+      "role": "frame_manifest",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 749
+    },
+    {
+      "release_path": "reference_results/Case_3/raw_data/frame_manifest.json",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "original_sha256": "FED0F57E4F1985BD5249D4F59E4DF47A55B6F16625E10510FA820CC5FE0BA556",
+      "release_sha256": "FED0F57E4F1985BD5249D4F59E4DF47A55B6F16625E10510FA820CC5FE0BA556",
+      "role": "frame_manifest",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 693
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle0.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle0.json",
+      "original_sha256": "9E27B844BA81347DFBC6EC86DE5951447266AE7B84EA89DC6177D53ECD276A59",
+      "release_sha256": "9E27B844BA81347DFBC6EC86DE5951447266AE7B84EA89DC6177D53ECD276A59",
+      "role": "case4_7h_cycle0_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 203517
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle1.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle1.json",
+      "original_sha256": "6F2080C2C8405971FFBB3175FC168412BF737D5EE9AC93496D987CFE8FDED348",
+      "release_sha256": "6F2080C2C8405971FFBB3175FC168412BF737D5EE9AC93496D987CFE8FDED348",
+      "role": "case4_7h_cycle1_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300278
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle2.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle2.json",
+      "original_sha256": "140EA1ADF5B1FA15D5BEACAB95D39DDE22374BA788CF6135C0ECC68EE459202E",
+      "release_sha256": "140EA1ADF5B1FA15D5BEACAB95D39DDE22374BA788CF6135C0ECC68EE459202E",
+      "role": "case4_7h_cycle2_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300327
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle3.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle3.json",
+      "original_sha256": "4F281D2A3E33D24A6F89FC4DA8B91444975BD3AE0597C8C80AFE8F1202E4B224",
+      "release_sha256": "4F281D2A3E33D24A6F89FC4DA8B91444975BD3AE0597C8C80AFE8F1202E4B224",
+      "role": "case4_7h_cycle3_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300211
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle4.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle4.json",
+      "original_sha256": "1F83D563A9C1B408FF4F1D7C5D1201B2729A3CC852046A1DBF977A5D95688D36",
+      "release_sha256": "1F83D563A9C1B408FF4F1D7C5D1201B2729A3CC852046A1DBF977A5D95688D36",
+      "role": "case4_7h_cycle4_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300290
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle5.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle5.json",
+      "original_sha256": "CDDADD240E8C0C6867787B6ACC8312658029A7CF227DE6113C87DD86F492BFC1",
+      "release_sha256": "CDDADD240E8C0C6867787B6ACC8312658029A7CF227DE6113C87DD86F492BFC1",
+      "role": "case4_7h_cycle5_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300249
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle6.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle6.json",
+      "original_sha256": "4C9EA838AB9E68D1AAA4C876208F27A8FE197E1F826AAD15A4ED1D0BD9409750",
+      "release_sha256": "4C9EA838AB9E68D1AAA4C876208F27A8FE197E1F826AAD15A4ED1D0BD9409750",
+      "role": "case4_7h_cycle6_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300239
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle7.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle7.json",
+      "original_sha256": "F2963ECB05049A481A4B844D891C92F0F45FF4B14F58E44D87B492CDD9F119F6",
+      "release_sha256": "F2963ECB05049A481A4B844D891C92F0F45FF4B14F58E44D87B492CDD9F119F6",
+      "role": "case4_7h_cycle7_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300262
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle8.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle8.json",
+      "original_sha256": "A5C801C55C459675E496F86ED0C4C34EF66F3DD93B05B3173FAEFE44C11DA9D9",
+      "release_sha256": "A5C801C55C459675E496F86ED0C4C34EF66F3DD93B05B3173FAEFE44C11DA9D9",
+      "role": "case4_7h_cycle8_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300276
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle9.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle9.json",
+      "original_sha256": "4DA622B2A054953BAD0A2F7EF334648E53B926533900708FAE677562E4738FEF",
+      "release_sha256": "4DA622B2A054953BAD0A2F7EF334648E53B926533900708FAE677562E4738FEF",
+      "role": "case4_7h_cycle9_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300302
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_cycle10.json",
+      "source_repo_path": "docs/meetings/2026-12-02/extracted_data/case5_cycle10.json",
+      "original_sha256": "4299AF78F3C9EAF094C05DD080260B26415DC42C24114DFC448B5A345C87BE8A",
+      "release_sha256": "4299AF78F3C9EAF094C05DD080260B26415DC42C24114DFC448B5A345C87BE8A",
+      "role": "case4_7h_cycle10_field",
+      "implementation_version": "historical",
+      "job_ids": [
+        "1425705"
+      ],
+      "bytes": 1300273
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/frame_manifest.json",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "original_sha256": "C6E9EACE2D6B8425D9C00D95F51BC7945F9459ACD838487A111571A6F30A8C26",
+      "release_sha256": "C6E9EACE2D6B8425D9C00D95F51BC7945F9459ACD838487A111571A6F30A8C26",
+      "role": "frame_manifest",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 1630
     },
     {
       "release_path": "config/case1_mode1.json",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "benchmark_config",
-      "bytes": 907,
-      "sha256": "EDD2E551D258A45437D6E2DDFB54D3315702CE0554F85B2656C62633C69B8B11"
+      "original_sha256": "E16227DC4D296A7A5D7841E3ABE0AC369A1E11658DA17B402DB15EF9751DBC82",
+      "release_sha256": "E16227DC4D296A7A5D7841E3ABE0AC369A1E11658DA17B402DB15EF9751DBC82",
+      "role": "verified_benchmark_config",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 1684
     },
     {
       "release_path": "config/case2_off_axis_hole.json",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "benchmark_config",
-      "bytes": 994,
-      "sha256": "F38C743B27AA5532407AB43095C873D528556AE16C38E18C71C70CA6EBC94C7F"
+      "original_sha256": "67E0AA28DE059F37EE6C7F92BA71EDBF7372FCF55B32456FF42C84DDC37B9C6A",
+      "release_sha256": "67E0AA28DE059F37EE6C7F92BA71EDBF7372FCF55B32456FF42C84DDC37B9C6A",
+      "role": "verified_benchmark_config",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 1956
     },
     {
       "release_path": "config/case3_notch_holes.json",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "benchmark_config",
-      "bytes": 1750,
-      "sha256": "5CBBF2D17B8A42609B9EE5F4FDFC3B743D236B41A93D1070319F1BBD41334846"
+      "original_sha256": "C62A75E9DC04FA936F751F79F275C5D8FAAA9EB94B987067FDDD32E90CBE1654",
+      "release_sha256": "C62A75E9DC04FA936F751F79F275C5D8FAAA9EB94B987067FDDD32E90CBE1654",
+      "role": "verified_benchmark_config",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 3726
     },
     {
       "release_path": "config/case4_seven_holes.json",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "benchmark_config",
-      "bytes": 1353,
-      "sha256": "0238666C04C30AF3F8CCCAA267B60B1FEEB4F3ECA367D2E948357EC8E93E9B58"
+      "original_sha256": "F9F397600699A42F830F28D62ACC5D24B3ED0517F2CAD3D543B5A9BC695B1F57",
+      "release_sha256": "F9F397600699A42F830F28D62ACC5D24B3ED0517F2CAD3D543B5A9BC695B1F57",
+      "role": "verified_benchmark_config",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 3109
     },
     {
       "release_path": "visualization/extract_results.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "visualization_pipeline",
-      "bytes": 1831,
-      "sha256": "02896C170C5D80006BB741754535B42924E9F428EB768FCE03DE84FF71DF5E44"
+      "original_sha256": "2F159F45A65E8CCCF7F2817C8CC32EE5FFB4D8B35BDE7FB720CB7E38D9375F03",
+      "release_sha256": "2F159F45A65E8CCCF7F2817C8CC32EE5FFB4D8B35BDE7FB720CB7E38D9375F03",
+      "role": "visualization_pipeline_v2",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 1693
     },
     {
       "release_path": "visualization/generate_mesh_images.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "visualization_pipeline",
-      "bytes": 3382,
-      "sha256": "6D739D8DCF4039B8E2BADA2B4E3999C04C9A58A36B1C4930A4383A5C0CE9AB46"
+      "original_sha256": "50D4F1E10F007C57B11B8242531C1B8E57428313D97D0C994B1624E0F97A8EF1",
+      "release_sha256": "50D4F1E10F007C57B11B8242531C1B8E57428313D97D0C994B1624E0F97A8EF1",
+      "role": "visualization_pipeline_v2",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 5534
     },
     {
       "release_path": "visualization/generate_damage_contours.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "visualization_pipeline",
-      "bytes": 1909,
-      "sha256": "CFE343AECCCD848E6632C7A12D5B67514A4B952544D40059A8144F833B783E98"
+      "original_sha256": "12A60E9A6D19F20DA5D6BD2A000C268C8E003D8767D3C160F7F39F200FBA507A",
+      "release_sha256": "12A60E9A6D19F20DA5D6BD2A000C268C8E003D8767D3C160F7F39F200FBA507A",
+      "role": "visualization_pipeline_v2",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 3049
     },
     {
       "release_path": "visualization/generate_comparison_plots.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "visualization_pipeline",
-      "bytes": 1331,
-      "sha256": "2F007108F0DEA705034467F5CD3AAD3291FECD4B2199268B42D844BF7A4C0DD1"
+      "original_sha256": "197623A2E24281966DE715E838D9573B215EEA15612B84846238B3F29EB019D1",
+      "release_sha256": "197623A2E24281966DE715E838D9573B215EEA15612B84846238B3F29EB019D1",
+      "role": "visualization_pipeline_v2",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 1902
     },
     {
       "release_path": "visualization/generate_energy_balance.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "visualization_pipeline",
-      "bytes": 3158,
-      "sha256": "7AD112D63AFB6FAA699DFDF0F1AE5F3A9A91D2FB4107AE97B1BAC9CFCBD47152"
+      "original_sha256": "EFFE388071C6E004979A224028D0356C504946365FA35277D3C24880F3645F24",
+      "release_sha256": "EFFE388071C6E004979A224028D0356C504946365FA35277D3C24880F3645F24",
+      "role": "visualization_pipeline_v2",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 4897
     },
     {
       "release_path": "visualization/generate_animation.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "visualization_pipeline",
-      "bytes": 1634,
-      "sha256": "52FB95BD9E7986BC5A9F2D84D917CA6A5C284C6D983FF60433BC272C528FA5BE"
+      "original_sha256": "8BA57C42A9C2657ED8616B671AE34AF9E29779FF1FF16CA9B35BCBF2A208D350",
+      "release_sha256": "8BA57C42A9C2657ED8616B671AE34AF9E29779FF1FF16CA9B35BCBF2A208D350",
+      "role": "visualization_pipeline_v2",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 1868
     },
     {
       "release_path": "visualization/generate_all_visualizations.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "visualization_pipeline",
-      "bytes": 4916,
-      "sha256": "5BC183202AF3B6073614BDC8BCDC287EE3845AFFDCE54374FCA3CF6D0E657234"
-    },
-    {
-      "release_path": "visualization/README.md",
-      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "visualization_pipeline",
-      "bytes": 870,
-      "sha256": "D00E37C7F15694DBD6F050F35579652A5D68273C05C59B01A932AFF81BD1A25C"
+      "original_sha256": "19BAE01D95A2A953A5611CED882C3E2A682FB67EA47FD1E4D6520E1210AFEB82",
+      "release_sha256": "19BAE01D95A2A953A5611CED882C3E2A682FB67EA47FD1E4D6520E1210AFEB82",
+      "role": "visualization_pipeline_v2",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 8053
     },
     {
       "release_path": "run_benchmark.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
-      "role": "cli_runner",
-      "bytes": 4410,
-      "sha256": "72ED62B4DCDFE6450EFB626834C2227668EB6AC75EDF5FA806417F56794DF113"
+      "original_sha256": "32DB8549242D84063527897DEA49662F9B912CD78AF0931A81FA5FBA272ACC14",
+      "release_sha256": "32DB8549242D84063527897DEA49662F9B912CD78AF0931A81FA5FBA272ACC14",
+      "role": "cli_runner_v2",
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 5577
     },
     {
-      "release_path": "README.md",
+      "release_path": "KNOWN_LIMITATIONS.md",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "original_sha256": "9BC026A11CB4B39D410AE42DA0CBA7A5F30C79E5E67B98EB2AB251DEA954F6BA",
+      "release_sha256": "9BC026A11CB4B39D410AE42DA0CBA7A5F30C79E5E67B98EB2AB251DEA954F6BA",
       "role": "documentation",
-      "bytes": 1394,
-      "sha256": "444D4FB1EEFDA3BA65417D886B86DEC35B3BEB92CE1333DB8A7233E5F938711D"
+      "implementation_version": "release_v2",
+      "job_ids": [],
+      "bytes": 1845
+    },
+    {
+      "release_path": "manuals/Installation_Manual.pdf",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/manuals/Installation_Manual.pdf",
+      "original_sha256": "9DFD1B6D68DD1A879C8161943B1DB8D01F6B64EA719B8516471CD1669C0814CD",
+      "release_sha256": "9DFD1B6D68DD1A879C8161943B1DB8D01F6B64EA719B8516471CD1669C0814CD",
+      "role": "pdf_manual",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 146579
+    },
+    {
+      "release_path": "manuals/Installation_Manual.tex",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/manuals/Installation_Manual.tex",
+      "original_sha256": "26B4C0B3973CE120501B7E6E644688573567880BF38BF8D95971A703CD39B4EB",
+      "release_sha256": "26B4C0B3973CE120501B7E6E644688573567880BF38BF8D95971A703CD39B4EB",
+      "role": "tex_manual_source",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 3011
+    },
+    {
+      "release_path": "manuals/User_Manual.pdf",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/manuals/User_Manual.pdf",
+      "original_sha256": "144F1DDA58D0F82F02411DA9D65EC88F51159C7043F6E91BA29837DF0CDA6CF7",
+      "release_sha256": "144F1DDA58D0F82F02411DA9D65EC88F51159C7043F6E91BA29837DF0CDA6CF7",
+      "role": "pdf_manual",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 153226
+    },
+    {
+      "release_path": "manuals/User_Manual.tex",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/manuals/User_Manual.tex",
+      "original_sha256": "BCEC6DFF940A61A8820175054C7A04A79BD0494EBE6154A2CE4AA9451000BA8C",
+      "release_sha256": "BCEC6DFF940A61A8820175054C7A04A79BD0494EBE6154A2CE4AA9451000BA8C",
+      "role": "tex_manual_source",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 4076
+    },
+    {
+      "release_path": "manuals/Technical_Manual.pdf",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/manuals/Technical_Manual.pdf",
+      "original_sha256": "F7604FF68DB702BA0684FB54C1D06BE0937A6081760B40F63D57EE0AC6B00E1A",
+      "release_sha256": "F7604FF68DB702BA0684FB54C1D06BE0937A6081760B40F63D57EE0AC6B00E1A",
+      "role": "pdf_manual",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 202648
+    },
+    {
+      "release_path": "manuals/Technical_Manual.tex",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/manuals/Technical_Manual.tex",
+      "original_sha256": "4DCD4A2B50D3C23B6BA90D326D02BA2FC12B9C35AC691FDF7159C90D74771B36",
+      "release_sha256": "4DCD4A2B50D3C23B6BA90D326D02BA2FC12B9C35AC691FDF7159C90D74771B36",
+      "role": "tex_manual_source",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 4628
+    },
+    {
+      "release_path": "manuals/Benchmark_Manual.pdf",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/manuals/Benchmark_Manual.pdf",
+      "original_sha256": "3B1122870EB41D55C8A55B897DD86F6D967E6ABC8EA6BF4AFC177B3709B5BC04",
+      "release_sha256": "3B1122870EB41D55C8A55B897DD86F6D967E6ABC8EA6BF4AFC177B3709B5BC04",
+      "role": "pdf_manual",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 211103
+    },
+    {
+      "release_path": "manuals/Benchmark_Manual.tex",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/manuals/Benchmark_Manual.tex",
+      "original_sha256": "9CDC86DC018AA5424979AF78F95A96DDA9066F5A5767C23D524C3F2AB24B6966",
+      "release_sha256": "9CDC86DC018AA5424979AF78F95A96DDA9066F5A5767C23D524C3F2AB24B6966",
+      "role": "tex_manual_source",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 5162
+    },
+    {
+      "release_path": "tests/test_release_offline.py",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/tests/test_release_offline.py",
+      "original_sha256": "4BF83F6648D10B5CF4A0CC854072288A11BD1A432FE510F54236C484CC29E83E",
+      "release_sha256": "4BF83F6648D10B5CF4A0CC854072288A11BD1A432FE510F54236C484CC29E83E",
+      "role": "offline_release_tests",
+      "implementation_version": "release_v3",
+      "job_ids": [],
+      "bytes": 3710
     }
   ],
   "missing_artifact_checklist": [
     {
+      "benchmark": "Case_1",
+      "artifact": "W_ext column in historical normal uel_energy_balance.csv",
+      "status": "ENERGY_DECOMPOSITION_ONLY"
+    },
+    {
       "benchmark": "Case_2",
-      "artifact": "energy_balance CSV",
-      "status": "MISSING_IN_HISTORICAL_ARCHIVE",
-      "note": "Historical Case 2 HPC runs 1425064/1425355 did not retain uel_energy_balance.csv in repo; raw ODBs on cluster scratch if recoverable."
+      "artifact": "historical uel_energy_balance.csv",
+      "status": "MISSING_IN_HISTORICAL_ARCHIVE"
     },
     {
       "benchmark": "Case_4_Seven_Holes (Internal Case_5)",
-      "artifact": "energy_balance CSV",
-      "status": "MISSING_IN_HISTORICAL_ARCHIVE",
-      "note": "Historical Case 5 runs 1424423/1425705 did not archive uel_energy_balance.csv locally; explicitly marked unavailable rather than fabricated."
+      "artifact": "historical uel_energy_balance.csv",
+      "status": "MISSING_IN_HISTORICAL_ARCHIVE"
     },
     {
       "benchmark": "Case_3 (historical_successful)",
-      "artifact": "full_8.8MB_video_case3_geometry_bc_adaptive_remesh.mp4",
-      "status": "DEFERRED_FOR_RELEASE_ZIP_PACKAGING",
-      "note": "Preserved in docs/meetings/2026-12-02/videos/ (8.81 MB) and linked for final release archive to avoid duplicate large binary in git."
-    },
-    {
-      "benchmark": "ALL",
-      "artifact": "manuals/*.pdf (Installation, User, Technical, Benchmark)",
-      "status": "QUEUED_IN_NEXT_BUILD_STEP",
-      "note": "Planned for generation while M1_MC_C3_N0_RES_SOLVE executes on HPC."
+      "artifact": "8.8MB full historical video_case3_geometry_bc_adaptive_remesh.mp4",
+      "status": "BUNDLED_AT_FINAL_ZIP_ASSEMBLY"
     }
-  ]
+  ],
+  "manuals_compiled": [
+    "Installation_Manual.pdf",
+    "User_Manual.pdf",
+    "Technical_Manual.pdf",
+    "Benchmark_Manual.pdf"
+  ],
+  "clean_directory_outside_repo_test": "PASSED (59 PNGs + 8 H.264 MP4s + standalone_core OK + strict-complete Exit 10 + no-Abaqus Exit 3)"
 }

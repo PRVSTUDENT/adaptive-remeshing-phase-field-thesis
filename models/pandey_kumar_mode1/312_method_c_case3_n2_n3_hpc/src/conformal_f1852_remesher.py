@@ -199,10 +199,16 @@ def evaluate_f1852_marking(
     d_noise=0.01,
     core_factor=2.5,
     process_factor=1.2,
+    causal_halo_radius_mm=0.0,
+    halo_h_target_mm=None,
 ):
     """
     Evaluate frozen F1852_MEASURED_DRIVER (METHOD_C_DRIVER role) and compute causal
     marked elements using AdvancingDamageEnvelopeBuilder.analytical_damage_sizing.
+    When causal_halo_radius_mm > 0, also marks any element whose centroid lies within
+    isotropic distance causal_halo_radius_mm of the current measured d >= d_core nodes
+    and whose size exceeds halo_h_target_mm (default l0_mm / 2.0), strictly without
+    using any future-state or directional corridor information.
     """
     all_elems = {}
     all_elems.update(quads)
@@ -214,9 +220,18 @@ def evaluate_f1852_marking(
     d_vals = [float(d_by_nid[n]) for n in phase_nids]
     max_d = max(d_vals)
 
+    halo_r = float(causal_halo_radius_mm)
+    halo_h_lim = float(halo_h_target_mm) if halo_h_target_mm is not None else (0.5 * float(l0_mm))
+    core_pts = None
+    if halo_r > 0.0:
+        c_list = [nodes[n] for n in phase_nids if float(d_by_nid[n]) >= float(d_core)]
+        if c_list:
+            core_pts = np.array(c_list, dtype=np.float64)
+
     elem_max_d = {}
     seed_core_eids = []
     marked_eids = []
+    halo_marked_eids = []
     elem_h = {}
     elem_h_tgt = {}
 
@@ -241,7 +256,15 @@ def evaluate_f1852_marking(
         elem_h_tgt[eid] = h_tgt
         if d_e >= d_core:
             seed_core_eids.append(eid)
-        if d_e >= d_noise and h_e > h_tgt:
+        is_marked = (d_e >= d_noise and h_e > h_tgt)
+        if not is_marked and core_pts is not None and h_e > halo_h_lim:
+            cx = sum(p[0] for p in pts) / float(len(pts))
+            cy = sum(p[1] for p in pts) / float(len(pts))
+            d2 = np.min((core_pts[:, 0] - cx) ** 2 + (core_pts[:, 1] - cy) ** 2)
+            if d2 <= halo_r * halo_r:
+                is_marked = True
+                halo_marked_eids.append(eid)
+        if is_marked:
             marked_eids.append(eid)
 
     signal = {
@@ -250,6 +273,8 @@ def evaluate_f1852_marking(
         "elements_ge_core": len(seed_core_eids),
         "element_count": len(all_elems),
         "fraction_ge_core": float(len(seed_core_eids)) / float(len(all_elems)),
+        "causal_halo_radius_mm": halo_r,
+        "halo_marked_count": len(halo_marked_eids),
     }
     driver = select_driver(signal, native_gate={}, d_core=d_core)
 
@@ -260,6 +285,7 @@ def evaluate_f1852_marking(
         "signal": signal,
         "seed_core_elements_ge_05": seed_core_eids,
         "marked_elements": marked_eids,
+        "halo_marked_elements": halo_marked_eids,
         "elem_max_d": elem_max_d,
         "elem_h": elem_h,
         "elem_h_tgt": elem_h_tgt,
@@ -573,15 +599,25 @@ def generate_f1852_conformal_receiver_mesh(
     l0_mm=0.285,
     h_bg_mm=2.0,
     max_levels=2,
+    causal_halo_radius_mm=0.0,
+    halo_h_target_mm=None,
 ):
     """
     Generate a causal F1852_MEASURED_DRIVER conformal receiver mesh from an accepted donor.
-    Runs Pass 1 over all elements failing AdvancingDamageEnvelopeBuilder sizing (d >= 0.01),
-    then optionally Pass 2 on any core element (d >= 0.5) whose child size still exceeds
-    h_core_cap = l0_mm / 2.0 (0.1425 mm) or l0_mm / 2.5 (0.114 mm).
+    Runs Pass 1 over all elements failing AdvancingDamageEnvelopeBuilder sizing (d >= 0.01)
+    plus optional isotropic causal front-halo elements (when causal_halo_radius_mm > 0),
+    then subsequent passes up to max_levels on any remaining core/halo elements exceeding
+    the target size.
     """
     ind0 = evaluate_f1852_marking(
-        donor_nodes, donor_quads, donor_tris, donor_d_by_nid, l0_mm=l0_mm, h_bg_mm=h_bg_mm
+        donor_nodes,
+        donor_quads,
+        donor_tris,
+        donor_d_by_nid,
+        l0_mm=l0_mm,
+        h_bg_mm=h_bg_mm,
+        causal_halo_radius_mm=causal_halo_radius_mm,
+        halo_h_target_mm=halo_h_target_mm,
     )
     if not ind0["marked_elements"]:
         raise RuntimeError("F1852 indicator marked zero elements; refusing unchanged mesh")
@@ -602,44 +638,57 @@ def generate_f1852_conformal_receiver_mesh(
         {
             "pass_idx": 1,
             "marked_elements_count": len(ind0["marked_elements"]),
+            "halo_marked_elements_count": len(ind0.get("halo_marked_elements", [])),
             "split_edges_count": res["split_edges_count"],
             "resulting_elements": len(res["quads"]) + len(res["tris"]),
             "transition_centroid_guards": len(res["transition_centroid_guards"]),
         }
     ]
 
-    if max_levels >= 2:
-        ind1 = evaluate_f1852_marking(
-            res["nodes"], res["quads"], res["tris"], res["d_by_nid"], l0_mm=l0_mm, h_bg_mm=h_bg_mm
+    for p_idx in range(2, int(max_levels) + 1):
+        ind_p = evaluate_f1852_marking(
+            res["nodes"],
+            res["quads"],
+            res["tris"],
+            res["d_by_nid"],
+            l0_mm=l0_mm,
+            h_bg_mm=h_bg_mm,
+            causal_halo_radius_mm=causal_halo_radius_mm,
+            halo_h_target_mm=halo_h_target_mm,
         )
-        # In Pass 2, refine remaining core elements (d >= 0.5) exceeding l0 / 2.5 (or l0 / 2)
-        core_refine_2 = [
+        # In Pass >= 2, refine remaining core elements (d >= 0.5) exceeding h_tgt
+        # and (when causal_halo_radius_mm > 0) remaining halo elements exceeding halo_h_target_mm
+        core_refine = [
             eid
-            for eid in ind1["seed_core_elements_ge_05"]
-            if ind1["elem_h"][eid] > ind1["elem_h_tgt"][eid]
+            for eid in ind_p["seed_core_elements_ge_05"]
+            if ind_p["elem_h"][eid] > ind_p["elem_h_tgt"][eid]
         ]
-        if core_refine_2:
-            res = refine_mesh_conformal_once(
-                res["nodes"],
-                res["quads"],
-                res["tris"],
-                core_refine_2,
-                res["d_by_nid"],
-                u_by_nid=res["u_by_nid"],
-                lb_by_nid=res["lb_by_nid"],
-                nsets=res["nsets"],
-                equations=res["equations"],
-            )
-            all_guards.extend(res["transition_centroid_guards"])
-            pass_records.append(
-                {
-                    "pass_idx": 2,
-                    "marked_elements_count": len(core_refine_2),
-                    "split_edges_count": res["split_edges_count"],
-                    "resulting_elements": len(res["quads"]) + len(res["tris"]),
-                    "transition_centroid_guards": len(res["transition_centroid_guards"]),
-                }
-            )
+        halo_refine = list(ind_p.get("halo_marked_elements", [])) if float(causal_halo_radius_mm) > 0.0 else []
+        pass_marked = sorted(set(core_refine) | set(halo_refine))
+        if not pass_marked:
+            break
+        res = refine_mesh_conformal_once(
+            res["nodes"],
+            res["quads"],
+            res["tris"],
+            pass_marked,
+            res["d_by_nid"],
+            u_by_nid=res["u_by_nid"],
+            lb_by_nid=res["lb_by_nid"],
+            nsets=res["nsets"],
+            equations=res["equations"],
+        )
+        all_guards.extend(res["transition_centroid_guards"])
+        pass_records.append(
+            {
+                "pass_idx": p_idx,
+                "marked_elements_count": len(pass_marked),
+                "halo_marked_elements_count": len(halo_refine),
+                "split_edges_count": res["split_edges_count"],
+                "resulting_elements": len(res["quads"]) + len(res["tris"]),
+                "transition_centroid_guards": len(res["transition_centroid_guards"]),
+            }
+        )
 
     qual = compute_element_quality_summary(res["nodes"], res["quads"], res["tris"], l0_mm=l0_mm)
     # Check post-refinement core element size (d >= 0.5)

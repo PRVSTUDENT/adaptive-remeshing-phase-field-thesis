@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  breaklines=true
+}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{Adaptive\_Remeshing\_PFF --- Benchmark Manual}\\
+\large Verified Geometries, Executed Parameters, and Reference Results for Cases 1--4}
+\author{Pruthvi Raj V. --- Master Thesis Software Distribution}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{Authoritative Four-Benchmark Summary}
+All parameters below were verified directly against the executed Abaqus \texttt{.inp} files and mesh generators (closing \texttt{RELEASE-G01} and \texttt{RELEASE-G02}).
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Release ID} & \textbf{Internal ID} & \textbf{Domain (mm)} & \textbf{$E$ / $\nu$} & \textbf{$G_c$ (kN/mm)} & \textbf{$\ell_0$ (mm)} \\
+\midrule
+\texttt{Case\_1} & \texttt{Case\_1} & $1.0\times 1.0$, notch $a=0.5, y=0.5$ & $210$ / $0.30$ & $0.00270$ & $0.0075$ \\
+\texttt{Case\_2} & \texttt{Case\_2} & $1.0\times 1.0$, notch + hole $(0.65,0.65), r=0.10$ & $210$ / $0.30$ & $0.00270$ & $0.0075$ \\
+\texttt{Case\_3} & \texttt{Case\_3} & $65\times 120$, notch $a=10, y=70$ + 3 holes & $210$ / $0.30$ & $0.00228^\dagger$ & $0.2850^\dagger$ \\
+\texttt{Case\_4} & \texttt{Case\_5} & $1.0\times 1.0$, 7 circular holes (3 large, 4 small) & $210$ / $0.30$ & $0.00270$ & $0.0080$ \\
+\bottomrule
+\end{tabular}
+\caption{Verified benchmark parameters ($k_{\mathrm{res}}=10^{-7}$, thickness $1\;\text{mm}$, plane strain). $^\dagger$Historical conventional job \texttt{1425066} used $\ell_0=0.150\;\text{mm}, G_c=0.00270\;\text{kN/mm}$; all historical adaptive (\texttt{1425070}/\texttt{1425369}/\texttt{1425778}) and improved constrained/incremental runs use $\ell_0=0.285\;\text{mm}, G_c=0.00228\;\text{kN/mm}$.}
+\end{table}
+
+\section{Case\_1: Mode-I Single-Edge-Notched Plate}
+Six authentic adaptive cycle field snapshots (\texttt{case1\_cycle0..5.json}), conventional energy decomposition (\texttt{uel\_energy\_balance.csv}), computational cost comparison ($1.31\times$ walltime / $1.40\times$ CPU speedup on 1-CPU HPC), and adaptive animation (\texttt{video\_case1\_geometry\_bc\_adaptive\_remesh.mp4}) are packaged under \texttt{reference\_results/Case\_1/}.
+
+\section{Case\_2: Edge-Notched Plate with Off-Axis Hole}
+Circular void centered at $(0.6500, 0.6500)\;\text{mm}$ with radius $r=0.1000\;\text{mm}$. Five authentic adaptive cycle field snapshots (\texttt{case2\_cycle0..4.json}), HPC computational cost comparison (job \texttt{1425064}: $2.61\times$ walltime / $2.82\times$ CPU speedup vs normal \texttt{1425704}), and animation are packaged under \texttt{reference\_results/Case\_2/}. Historical \texttt{uel\_energy\_balance.csv} is absent from the archive and explicitly labeled missing.
+
+\section{Case\_3: Notched Plate with Three Holes}
+Three circular holes: upper pin $(20.0, 100.0)\;\text{mm}$ ($r=5.0\;\text{mm}$), central void $(36.5, 51.0)\;\text{mm}$ ($r=10.0\;\text{mm}$), lower pin $(20.0, 20.0)\;\text{mm}$ ($r=5.0\;\text{mm}$).
+\begin{itemize}
+  \item \textbf{Historical Successful Campaigns:} Narrow-band 54-cycle full severance (\texttt{1425070}) and expanded-band 60-cycle severance (\texttt{1425369}/\texttt{1425778}), preserved separately under \texttt{benchmarks/Case\_3/historical\_successful/} with historical cycle energy CSVs and comparison video.
+  \item \textbf{Improved Constrained \& Incremental Variant:} Live Abaqus job \texttt{1426917.mmaster02} verified $+8.503\times 10^{-14}\%$ Step-1 Hold force identity, 301 accepted increments (0 cutbacks), all 7 frozen residual gates passed, and $+0.9430\;\text{mm}$ connected crack advance (with \texttt{INC=300} horizon cap and \texttt{CASE3-ENERGY-01 OPEN} preserved transparently). Geometrically notch-resolved donor \texttt{N0\_RES} ($R_{\mathrm{notch}}=3.0\;\text{mm}$, $10{,}643$ elements, $h/\ell_0=0.4787\le 0.5$) passed datacheck \texttt{1426933} (0 errors) and is executing solve \texttt{1426939}.
+\end{itemize}
+
+\section{Case\_4\_Seven\_Holes (Internal Repository ID: Case\_5)}
+Square plate ($1.0\times 1.0\;\text{mm}$, $\ell_0=0.0080\;\text{mm}$) with seven circular holes:
+\begin{itemize}
+  \item Three large holes ($r=0.10\;\text{mm}$): $h_1=(0.15, 0.40)$, $h_2=(0.50, 0.55)$, $h_3=(0.85, 0.50)\;\text{mm}$.
+  \item Four small holes ($r=0.05\;\text{mm}$): $h_4=(0.30, 0.60)$, $h_5=(0.70, 0.60)$, $h_6=(0.40, 0.35)$, $h_7=(0.65, 0.35)\;\text{mm}$.
+\end{itemize}
+Eleven authentic adaptive cycle snapshots (\texttt{case5\_cycle0..10.json}), RIKS conventional reference validation (\texttt{1425705}, $155{,}054$ elements, 430 increments), cost context (\texttt{1424423} vs local Method C), and animation are packaged under \texttt{reference\_results/Case\_4\_Seven\_Holes/}. Historical \texttt{uel\_energy\_balance.csv} is explicitly marked unavailable.
+\end{document}

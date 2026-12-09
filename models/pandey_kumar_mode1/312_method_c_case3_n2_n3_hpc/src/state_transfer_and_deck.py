@@ -574,7 +574,13 @@ def build_receiver_cycle_package(
     return summary
 
 
-def build_incremental_u_step_lines_validated(delta_u2_mm=0.01, rp_nid=999999):
+def build_incremental_u_step_lines_validated(
+    delta_u2_mm=0.01,
+    rp_nid=999999,
+    advance_inc_limit=300,
+    riks_init_arc=0.02,
+    riks_max_arc=0.01,
+):
     """
     Build clean 2-step genuine incremental-displacement Hold + Advance-RIKS schedule
     for INCR_U_MODE (U_LOC = U_BASE + U_ABAQUS, D_LOC = D_BASE + d_Abaqus).
@@ -594,9 +600,12 @@ def build_incremental_u_step_lines_validated(delta_u2_mm=0.01, rp_nid=999999):
     lines.extend(
         _build_constrained_step_body(
             step_name="Step-2-Advance",
-            method_lines=["*STATIC, RIKS", "0.02, 1.0, 1.0E-08, 0.01, , %d, 2, %.15e" % (int(rp_nid), d_u2)],
+            method_lines=[
+                "*STATIC, RIKS",
+                "%.6g, 1.0, 1.0E-08, %.6g, , %d, 2, %.15e" % (float(riks_init_arc), float(riks_max_arc), int(rp_nid), d_u2),
+            ],
             u2_bc_mm=d_u2,
-            inc_limit=300,
+            inc_limit=int(advance_inc_limit),
             include_time_controls=True,
             include_file_format_ascii=False,
         )

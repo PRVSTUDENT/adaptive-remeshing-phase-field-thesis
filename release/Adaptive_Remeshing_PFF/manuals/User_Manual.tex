@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  breaklines=true
+}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{Adaptive\_Remeshing\_PFF --- User Manual}\\
+\large Running All Four Benchmarks, Visualization, and Energy Audits}
+\author{Pruthvi Raj V. --- Master Thesis Software Distribution}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{Quick Start (Offline Verification Without Abaqus)}
+All four benchmark reference datasets can be audited and plotted immediately without a solver license:
+\begin{lstlisting}[language=bash]
+python run_benchmark.py --check-env
+python run_benchmark.py --benchmark all --mode verify-offline --workdir ./outputs_all --dpi 160 --fps 2
+\end{lstlisting}
+The command writes per-case \texttt{visualization\_manifest.json} files, mesh $h/\ell_0$ frames, element-averaged phase-field damage contours, element-count evolution plots, computational-cost bar charts, energy-balance plots, and playable H.264 MP4 animations. Its return status explicitly distinguishes \texttt{COMPLETE} from \texttt{PARTIAL\_REFERENCE\_AVAILABILITY} (for example, where historical \texttt{Case\_2} and \texttt{Case\_4} archives lacked \texttt{uel\_energy\_balance.csv}). Passing \texttt{--strict-complete} exits with code 10 whenever any artifact is missing.
+\section{Selecting Benchmarks and Implementation Variants}
+\begin{itemize}
+  \item \texttt{--benchmark Case\_1}: Mode-I single-edge-notched plate ($1\times 1\;\text{mm}$).
+  \item \texttt{--benchmark Case\_2}: Mode-I edge-notched plate with off-axis hole at $(0.65, 0.65)\;\text{mm}$.
+  \item \texttt{--benchmark Case\_3 --implementation historical}: Preserved historical full-fracture adaptive workflow (\texttt{1425070}, \texttt{1425369}/\texttt{1425778}, UEL \texttt{f42\_mixed\_uel\_historical.for}).
+  \item \texttt{--benchmark Case\_3 --implementation improved}: Constrained PDAS Package 304 UEL (\texttt{f42\_mixed\_uel\_v3\_r2\_constrained.for}) and incremental-DOF restart UEL (\texttt{f42\_mixed\_uel\_v3\_r2\_incr\_u.for}, verified in job \texttt{1426917}).
+  \item \texttt{--benchmark Case\_4}: Seven-hole plate ($1\times 1\;\text{mm}$, internal repository ID \texttt{Case\_5}).
+\end{itemize}
+\section{Live Solver Execution Commands}
+\begin{lstlisting}[language=bash]
+python run_benchmark.py --benchmark Case_1 --mode adaptive --cpus 1 --workdir ./work_case1
+python run_benchmark.py --benchmark Case_2 --mode adaptive --cpus 1 --workdir ./work_case2
+python run_benchmark.py --benchmark Case_3 --implementation historical --mode adaptive --cpus 1 --workdir ./work_case3_hist
+python run_benchmark.py --benchmark Case_3 --implementation improved --mode adaptive --cpus 1 --workdir ./work_case3_impr
+python run_benchmark.py --benchmark Case_4 --mode adaptive --cpus 1 --workdir ./work_case4
+\end{lstlisting}
+Optional overrides include \texttt{--abaqus-cmd <path>} and \texttt{--uel <path>}. Serial \texttt{--cpus 1} is the default reference configuration.
+\section{Standalone Automated Visualization Pipeline}
+\begin{lstlisting}[language=bash]
+python visualization/generate_all_visualizations.py --benchmark all --source reference --output-dir ./outputs --dpi 200 --fps 4
+python visualization/generate_all_visualizations.py --benchmark Case_3 --source reference --output-dir ./outputs_c3 --normalize-energy --no-mesh-overlay
+\end{lstlisting}
+\section{Diagnostics and Failure Codes}
+\begin{itemize}
+  \item Exit 2: Missing Python dependency or invalid CLI arguments.
+  \item Exit 3: Abaqus executable not found on \texttt{PATH} (fail-closed; no placeholder success).
+  \item Exit 5/6: Missing configured UEL or input deck.
+  \item Exit 10: \texttt{--strict-complete} requested while historical reference gaps exist.
+\end{itemize}
+\end{document}

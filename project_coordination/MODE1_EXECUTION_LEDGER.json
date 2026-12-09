@@ -15492,7 +15492,8 @@
     "4ce2ed129f9a36d747687d5f924d8929607e6dc281070d8048b76c045229b66f": {
       "manifest_path": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\312_method_c_case3_n2_n3_hpc\\n0_resolved_donor\\M1_MC_C3_N0_RES_AUTHORIZATION.json",
       "attempts": {
-        "M1_MC_C3_N0_RES_DC": 1
+        "M1_MC_C3_N0_RES_DC": 1,
+        "M1_MC_C3_N0_RES_SOLVE": 1
       },
       "audit": [
         {
@@ -15501,6 +15502,13 @@
           "reservation_id": "RES-M1C3-N2-4CE2ED129F9A-M1_MC_C3_N0_RES_DC",
           "at": "2026-12-09T14:05:45.482694+00:00",
           "command_sha256": "bb69778da75d18480bd6357edf70f6770a91ba68e4126c02e3df18208fe4cb2e"
+        },
+        {
+          "job": "M1_MC_C3_N0_RES_SOLVE",
+          "event": "SUBMISSION_RESERVED",
+          "reservation_id": "RES-M1C3-N2-4CE2ED129F9A-M1_MC_C3_N0_RES_SOLVE",
+          "at": "2026-12-09T14:19:17.169161+00:00",
+          "command_sha256": "fc98064297980e99d1bf74dd15352e3b62879124dc689317566fb19694e59eac"
         }
       ],
       "preflight": {
@@ -15511,13 +15519,24 @@
             "status": "BOOTSTRAP_READY",
             "job_kind": "DATACHECK_BOOTSTRAP",
             "input_sha256": "a3c1d8e3d9c82d42eef9b6aa1ebac929fc01093eef0abf375432342a500c53c7",
-            "dat_sha256": null
+            "dat_sha256": "dac9dff46047641837674422b52dd6b990cbdeab6f2ddeea3688b040f4a45b34"
           },
           "M1_MC_C3_N0_RES_SOLVE": {
-            "status": "PENDING_PREDECESSOR_DATACHECK",
-            "job_kind": "SOLVE",
+            "status": "PASS",
             "input_sha256": "a3c1d8e3d9c82d42eef9b6aa1ebac929fc01093eef0abf375432342a500c53c7",
-            "dat_sha256": null
+            "dat_sha256": "dac9dff46047641837674422b52dd6b990cbdeab6f2ddeea3688b040f4a45b34",
+            "job_kind": "SOLVE",
+            "receipt_sha256": "6AEA3A58CCD2E29B67293059985524625C2F2F7E37A7031A9765E17AEEEDEB03",
+            "receipt_reservation_id": "RES-M1C3-N2-4CE2ED129F9A-M1_MC_C3_N0_RES_DC",
+            "receipt_pbs_job_id": "1426933.mmaster02",
+            "artifact_hashes": {
+              "dat": "dac9dff46047641837674422b52dd6b990cbdeab6f2ddeea3688b040f4a45b34",
+              "msg": "234d70bdf069f017d7b4ecd2daa927a137961b1f1dd759264bb70022430eacd5",
+              "stdout": "0f1a544084643ef28c7ba711e425e3d81468e67de1dff3441534423675257a40",
+              "exec_record": "eaab31884d6b1b7c6d25ac1cf5b62efd98221a2b9387e0567ae72689d648a442",
+              "inp": "a3c1d8e3d9c82d42eef9b6aa1ebac929fc01093eef0abf375432342a500c53c7",
+              "uel": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e"
+            }
           }
         },
         "batch_spec_sha256": "99a2a39a02e62cd36163a2cff39809b677768bffb02b1f58149c285a52091c3e",
@@ -15527,10 +15546,10 @@
         "submission_queue": "entry_imfdfkmq",
         "queue_access_preflight": "PASS",
         "compiler_environment": "PASS_LOGIN_NODE",
-        "datacheck_verified": "BOOTSTRAP_DC_READY__SOLVE_PENDING",
+        "datacheck_verified": "PASS_BOTH",
         "candidate_manifest_sha256": "4ce2ed129f9a36d747687d5f924d8929607e6dc281070d8048b76c045229b66f",
         "authorized_command_sha256": "bb69778da75d18480bd6357edf70f6770a91ba68e4126c02e3df18208fe4cb2e",
-        "checked_at": "2026-12-09T14:05:41.079071+00:00",
+        "checked_at": "2026-12-09T14:19:13.434418+00:00",
         "config_path": "/home/pr21vyci/.config/adaptive-remeshing/notifications.env",
         "config_mode": "600",
         "file_hashes": {
@@ -15547,9 +15566,10 @@
         "compute_node_delivery": "UNRESOLVED",
         "lifecycle_tests": "PASS"
       },
-      "qualified_at": "2026-12-09T14:05:40.658593+00:00",
+      "qualified_at": "2026-12-09T14:19:12.951409+00:00",
       "reservations": {
-        "M1_MC_C3_N0_RES_DC": "RES-M1C3-N2-4CE2ED129F9A-M1_MC_C3_N0_RES_DC"
+        "M1_MC_C3_N0_RES_DC": "RES-M1C3-N2-4CE2ED129F9A-M1_MC_C3_N0_RES_DC",
+        "M1_MC_C3_N0_RES_SOLVE": "RES-M1C3-N2-4CE2ED129F9A-M1_MC_C3_N0_RES_SOLVE"
       }
     }
   }

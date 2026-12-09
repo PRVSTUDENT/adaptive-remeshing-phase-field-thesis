@@ -1,31 +1,38 @@
 {
   "release_id": "Case_3",
   "internal_repo_id": "Case_3",
+  "verified_against_executed_decks": [
+    "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+    "results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR.inp",
+    "models/computational_cost_analysis/case3/method_c/generate_case3_adaptive_corridor_mesh.py",
+    "models/computational_cost_analysis/case3/normal/PK_COST_CASE3_NORMAL.inp"
+  ],
   "title": "Mode-I Notched Plate with Three Holes (Pandey & Kumar 2025 Sec. 4.3)",
   "geometry_mm": {
     "width": 65.0,
     "height": 120.0,
     "thickness": 1.0,
-    "notch_length": 10.0,
+    "notch_a": 10.0,
     "notch_y": 70.0,
+    "notch_width": 0.2,
     "holes": [
       {
         "name": "upper_pin",
-        "x": 20.0,
-        "y": 100.0,
-        "r": 5.0
+        "x_mm": 20.0,
+        "y_mm": 100.0,
+        "radius_mm": 5.0
       },
       {
-        "name": "center_hole",
-        "x": 37.0,
-        "y": 51.0,
-        "r": 10.0
+        "name": "central_hole",
+        "x_mm": 36.5,
+        "y_mm": 51.0,
+        "radius_mm": 10.0
       },
       {
         "name": "lower_pin",
-        "x": 20.0,
-        "y": 20.0,
-        "r": 5.0
+        "x_mm": 20.0,
+        "y_mm": 20.0,
+        "radius_mm": 5.0
       }
     ]
   },
@@ -35,34 +42,50 @@
     "Gc_kN_mm": 0.00228,
     "l0_mm": 0.285,
     "k_res": 1e-07,
-    "plane_strain": true
+    "plane_strain": true,
+    "conventional_1425066_note": "Historical HPC normal deck PK_COST_CASE3_NORMAL.inp (job 1425066) used l0=0.1500 mm, Gc=0.002700 kN/mm and locked at u2=0.058 mm; historical adaptive (1425070/1425369/1425778) and improved constrained/INCR_U runs use l0=0.2850 mm, Gc=0.002280 kN/mm."
   },
+  "loading_and_bc": "Lower pin hole fixed (u1=u2=0); upper pin hole u1=0 with u2 coupled via *EQUATION to reference point N_RP (999999).",
   "implementations": {
     "historical": {
       "status": "HISTORICAL_FULL_FRACTURE_COMPLETED_WITH_DOCUMENTED_LIMITATIONS",
       "uel": "uel/f42_mixed_uel_historical.for",
-      "orchestrator": "benchmarks/Case_3/historical_successful/case3_single_job_orchestrator.py",
+      "initial_inp": "benchmarks/Case_3/historical_successful/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+      "coarse_phys_inp": "benchmarks/Case_3/historical_successful/PK_METHOD_C_CASE3_COARSE_PHYS.inp",
+      "adaptive_phys_inp": "benchmarks/Case_3/historical_successful/PK_METHOD_C_CASE3_ADAPTIVE_PHYS.inp",
+      "mesh_generator": "benchmarks/Case_3/historical_successful/original_source/generate_case3_adaptive_corridor_mesh.py",
+      "orchestrator": "benchmarks/Case_3/historical_successful/original_source/case3_single_job_orchestrator.py",
       "campaigns": [
         "1425070 (narrow-band 54 cycles)",
-        "1425369/1425778 (expanded-band 60 cycles)"
-      ]
+        "1425369/1425778 (expanded-band 60 cycles -> severance at x=65.0 mm)"
+      ],
+      "default_cpus": 1
     },
     "improved": {
-      "status": "CONSTRAINED_PDAS_AND_VERIFIED_INCR_U_CONTROL_A_ACTIVE_DEVELOPMENT",
+      "status": "VERIFIED_INCR_U_CONTROL_A_1426917_AND_N0_RES_ACTIVE",
+      "uel": "uel/f42_mixed_uel_v3_r2_constrained.for",
       "uel_virgin": "uel/f42_mixed_uel_v3_r2_constrained.for",
       "uel_incr_u": "uel/f42_mixed_uel_v3_r2_incr_u.for",
+      "initial_inp": "benchmarks/Case_3/improved_incremental/PK_C3_N0_RES_DONOR.inp",
+      "control_a_inp": "benchmarks/Case_3/improved_incremental/PK_C3_CTRL_A_SAME_MESH_INCR_U.inp",
       "evidence_jobs": [
         "N1 imfd026",
         "1426917.mmaster02 Control-A (+8.50e-14% Hold)",
-        "1426933.mmaster02 N0_RES DC PASS"
-      ]
+        "1426933.mmaster02 N0_RES DC PASS",
+        "1426939.mmaster02 N0_RES SOLVE"
+      ],
+      "default_cpus": 1
     },
     "conventional": {
+      "status": "PARTIAL_HISTORICAL_REFERENCE",
       "uel": "uel/f42_mixed_uel_historical.for",
+      "inp": "benchmarks/Case_3/historical_successful/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+      "full_area_generator": "benchmarks/conventional_generator/generate_normal_decks.py",
       "reference_jobs": [
-        "1425066",
-        "1425269"
-      ]
+        "1425066 (locked at u2=0.058 mm)",
+        "1425269 (narrow-band ODB 236 frames)"
+      ],
+      "default_cpus": 1
     }
   },
   "reference_results_dir": "reference_results/Case_3"

@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  breaklines=true
+}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{Adaptive\_Remeshing\_PFF --- Technical Manual}\\
+\large Phase-Field Fracture Formulation, Conformal Remeshing, State Transfer, and Energy Accounting}
+\author{Pruthvi Raj V. --- Master Thesis Software Distribution}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{Phase-Field Fracture Formulation}
+The implementation solves the coupled quasi-static brittle phase-field fracture problem in 2D plane strain with displacement $\mathbf{u}(\mathbf{x})$ and scalar phase field $d(\mathbf{x}) \in [0,1]$ ($d=0$ intact, $d=1$ fully broken), using the Miehe spectral tension-compression split of elastic strain energy $\psi_e^+(\boldsymbol{\varepsilon})$, residual stiffness $k_{\mathrm{res}} = 10^{-7}$, critical energy release rate $G_c$, and regularization length scale $\ell_0$:
+\[
+  \Pi(\mathbf{u}, d) = \int_\Omega \left[ \left((1-d)^2 + k_{\mathrm{res}}\right)\psi_e^+(\boldsymbol{\varepsilon}) + \psi_e^-(\boldsymbol{\varepsilon}) \right]\,\mathrm{d}\Omega + \int_\Omega \frac{G_c}{2\ell_0}\left( d^2 + \ell_0^2 \|\nabla d\|^2 \right)\,\mathrm{d}\Omega.
+\]
+\section{Versioned Fortran UEL Implementations}
+Three cleanly separated Fortran user-element implementations reside in \texttt{uel/}:
+\begin{enumerate}
+  \item \texttt{f42\_mixed\_uel\_historical.for} (SHA-256 \texttt{CE8D5EDC...}): Historical staggered/history-field Q4/T3 UEL used in the completed full-fracture benchmark campaigns (\texttt{Case\_1}, \texttt{Case\_2}, \texttt{Case\_3} \texttt{1425070}/\texttt{1425369}/\texttt{1425778}, and \texttt{Case\_4}/\texttt{Case\_5}).
+  \item \texttt{f42\_mixed\_uel\_v3\_r2\_constrained.for} (Package 304, SHA-256 \texttt{DF936C9F...}): Coupled constrained PDAS active-set UEL enforcing signed nodal multipliers, lower/upper box bounds $d_{\mathrm{lb}} \le d \le 1$, monotone Gauss-point history $H \ge 0$, and LOP2 commit/rollback verification.
+  \item \texttt{f42\_mixed\_uel\_v3\_r2\_incr\_u.for} (R6 \texttt{INCR\_U\_MODE}, SHA-256 \texttt{244B5A2C...}): Uniform \texttt{VARIABLES=34} across \texttt{U11}/\texttt{U13}/\texttt{U5} initializing $\mathbf{u}_{\mathrm{total}}=\mathbf{u}_{\mathrm{base}}+\Delta\mathbf{u}$, $d_{\mathrm{total}}=d_{\mathrm{base}}+\Delta d$, and $\lambda_{\mathrm{total}}=\lambda_{\mathrm{base}}+\Delta\lambda$ so fixed-load Hold executes at $\Delta u_2 = 0$ without unloading/reloading (verified in live Abaqus job \texttt{1426917} to $+8.503\times 10^{-14}\%$ force identity in 1 iteration).
+\end{enumerate}
+\section{Conformal Remeshing and Isoparametric State Transfer}
+\begin{itemize}
+  \item \textbf{Causal Refinement:} Marked elements are driven strictly by the measured donor phase-field state at cutoff $t_k$ ($d \ge 0.5$ envelope with conformal transition elements, preserving holes and slit flanks; zero future-frame information).
+  \item \textbf{State Transfer:} \texttt{src/isoparametric\_gp\_transfer.py} (SHA-256 \texttt{6B421EB1...}) maps Gauss-point history $H$ via exact donor-host parent-coordinate inversion and convex clamping without interpolating across holes or crack flanks.
+  \item \textbf{Resolved-Zone Buffer Criterion:} Local element size $h \le \ell_0/2$ in the active fracture process zone prevents coarse-to-fine Bourdin toughness jumps ($1 + h/(2\ell_0)$), reducing offline coupled fixed-load Hold force discontinuity on Case 3 from $-12.04\%$ to $-0.5076\%$.
+\end{itemize}
+\section{Chronological Energy Accounting (\texttt{CASE3-ENERGY-01 OPEN})}
+Incremental external work preserves signed RIKS displacement increments:
+\[
+  \Delta W_{\mathrm{ext},i} = \frac{1}{2}\left(RF_{2,i} + RF_{2,i-1}\right)\left(u_{2,i} - u_{2,i-1}\right), \qquad r_i = \Delta W_{\mathrm{ext},i} - \Delta E_{\mathrm{total},i},
+\]
+with cumulative signed residual $\sum r_i$, accumulated absolute residual $\sum |r_i|$, and explicit tracking of $E_{\mathrm{total}} - E_{\mathrm{initial}}$ for nonzero-initial restarts. \texttt{CASE3-ENERGY-01} remains explicitly \textbf{OPEN}: live Control-A job \texttt{1426917} exhibited a systematic positive Advance discrepancy ($+0.0002537\;\text{kNmm}$, $1.90\%$ of absolute Advance work, $0.177\%$ of terminal total energy, continuous chain closure error $0.0$).
+\end{document}
