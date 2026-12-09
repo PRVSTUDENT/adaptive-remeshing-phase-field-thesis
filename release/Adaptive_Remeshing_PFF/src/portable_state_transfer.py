@@ -31,11 +31,17 @@ def canonical_mesh_fingerprint(nodes, quads, tris, tol=1.0e-6):
     return h.hexdigest().upper()
 
 
-def transfer_gp_history_portable(donor_nodes, donor_quads, donor_tris, donor_h_gp, recv_nodes, recv_quads, recv_tris, **transfer_options):
-    """Standalone wrapper around frozen isoparametric_gp_transfer.py (6B421EB1...)."""
+def transfer_gp_history_portable(donor_nodes, donor_quads, donor_tris, donor_h_gp, recv_nodes, recv_quads, recv_tris, *, slit_y, slit_a0, **transfer_options):
+    """Transfer GP history with explicitly specified donor slit geometry.
+
+    Slit parameters must come from the physical donor configuration; the underlying
+    engine defaults are not generally valid for these four benchmark geometries.
+    """
     donor_mesh = {"nodes": donor_nodes, "quads": donor_quads, "tris": donor_tris}
     recv_mesh = {"nodes": recv_nodes, "quads": recv_quads, "tris": recv_tris}
-    return gp_engine.transfer_isoparametric_gp_history(donor_mesh, donor_h_gp, recv_mesh, **transfer_options)
+    return gp_engine.transfer_isoparametric_gp_history(
+        donor_mesh, donor_h_gp, recv_mesh, slit_y=slit_y, slit_a0=slit_a0, **transfer_options
+    )
 
 
 def verify_standalone_imports():

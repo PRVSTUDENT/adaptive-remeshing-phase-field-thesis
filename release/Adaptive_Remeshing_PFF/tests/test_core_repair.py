@@ -30,6 +30,19 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
             p = subprocess.run([sys.executable, '-I', '-c', code, os.path.join(ROOT, 'src')], cwd=td, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, p.stderr)
 
+    def test_nonmanifold_boundary_is_rejected(self):
+        sys.path.insert(0, os.path.join(ROOT, 'src'))
+        from qualified_primitives import extract_and_validate_manifold_boundary_loops
+        nodes = {1:(0.,0.), 2:(1.,0.), 3:(0.,1.), 4:(0.,-1.), 5:(.5,1.)}
+        with self.assertRaises(ValueError):
+            extract_and_validate_manifold_boundary_loops(nodes, {}, {1:(1,2,3), 2:(2,1,4), 3:(1,2,5)})
+
+    def test_history_transfer_requires_explicit_slit_geometry(self):
+        sys.path.insert(0, os.path.join(ROOT, 'src'))
+        import portable_state_transfer as transfer
+        with self.assertRaises(TypeError):
+            transfer.transfer_gp_history_portable({}, {}, {}, {}, {}, {}, {})
+
     def test_history_transfer_preserves_same_mesh_gp_values(self):
         sys.path.insert(0, os.path.join(ROOT, 'src'))
         import portable_state_transfer as transfer
@@ -61,6 +74,15 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
             for case in ('Case_1', 'Case_2', 'Case_3', 'Case_4'):
                 self.assertEqual(run_benchmark.run_solver_mode(case, 'historical', 'conventional', td, 1, 'abaqus', None), 8)
             launch.assert_not_called()
+
+    def test_release_manifest_hashes_match(self):
+        import hashlib
+        with open(os.path.join(ROOT, 'RELEASE_MANIFEST.json'), encoding='utf-8') as fh:
+            manifest = json.load(fh)
+        self.assertEqual(manifest['packaged_artifact_count'], len(manifest['packaged_artifacts']))
+        for entry in manifest['packaged_artifacts']:
+            with open(os.path.join(ROOT, entry['release_path']), 'rb') as fh:
+                self.assertEqual(hashlib.sha256(fh.read()).hexdigest().upper(), entry['release_sha256'], entry['release_path'])
 
     def test_environment_never_claims_live_solver_from_path_detection(self):
         from io import StringIO
