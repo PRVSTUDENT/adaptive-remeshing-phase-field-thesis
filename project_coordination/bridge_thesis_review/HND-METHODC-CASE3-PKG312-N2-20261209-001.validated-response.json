@@ -1,0 +1,241 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-N2-20261209-001",
+  "task_id": "METHOD-C-CASE3-N2-N3-HPC-20261209",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "commit_sha": "8b2bd06ee26a377aa5aad9059d3b475b799f8b56",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Package 312 represents substantial scientific progress toward Method C incremental adaptive remeshing. The reported N1 recovery, conformal N2 refinement, displacement transfer, Gauss-point history coverage and sampled irreversibility preservation are promising. Both commit-pinned figures were retrieved and visually inspected. However, independent inspection of the actual committed HPC controller, authorization manifest and canonical research policy identified material discrepancies between the claimed execution safeguards and their implementation. Reject the current live execution request, not the underlying N2 mesh or transfer methodology. These implementation deficiencies must be corrected before consuming additional HPC submissions.",
+  "review_classification": {
+    "n1_donor_recovery": "PROVISIONALLY_ACCEPTED_REPORTED_EVIDENCE",
+    "n2_conformal_mesh": "ACCEPTED_FOR_OFFLINE_PREPARATION",
+    "n2_state_transfer": "PROMISING_REPORTED_NUMERICAL_EVIDENCE",
+    "n2_visual_evidence": "DIRECTLY_INSPECTED_WITH_MARKING_FIGURE_DEFICIENCY",
+    "n2_hpc_execution_readiness": "REJECTED_PENDING_CORRECTION",
+    "n2_fixed_load_reequilibration": "NOT_EXECUTED",
+    "n2_forward_crack_propagation": "NOT_EXECUTED",
+    "n3_to_n5_campaign": "NOT_AUTHORIZED",
+    "CASE3-ENERGY-01": "OPEN"
+  },
+  "evidence": [
+    {
+      "id": "REV312-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved the Package 312 readiness report from the exact requested GitHub commit. Its reported donor identities, numerical metrics, receiver mesh statistics and execution proposal agree with the handoff.",
+      "source": "docs/validation/METHOD_C_CASE3_PKG312_N2_N3_READINESS_REPORT.md"
+    },
+    {
+      "id": "REV312-E02",
+      "status": "REPORTED_ONLY",
+      "finding": "N1 donor reached u2 = 0.05753526875958086 mm and RF2 = 4.178104169212716 kN, with 234 accepted increments, 950 equilibrium iterations, 407.0 seconds CPU and 425.14 seconds walltime. Reported terminal residuals and raw phase-field bounds satisfy the stated thresholds. Original FIL, NPZ and chronological numerical arrays were not independently reconstructed during this review."
+    },
+    {
+      "id": "REV312-E03",
+      "status": "INFERRED",
+      "finding": "The reported N2 element count increases from 4671 to 6360, approximately 36.16%. The reported maximum core element size gives h_max/l0 approximately 0.3943, satisfying the prescribed local h/l0 <= 0.5 resolution criterion. This does not independently establish mesh convergence or computational savings."
+    },
+    {
+      "id": "REV312-E04",
+      "status": "REPORTED_ONLY",
+      "finding": "The reported transfer covers 22392 receiver Gauss points with zero fallbacks. Across 59914 common-point samples, the minimum phase-field lower-bound difference is -2.109335e-11, approximately 4741 times smaller in magnitude than the permitted 1e-7 healing tolerance. Maximum displacement transfer discrepancies are 1.875e-13 mm and 2.086e-12 mm. These support offline transfer consistency but do not prove receiver equilibrium or continuous-domain irreversibility."
+    },
+    {
+      "id": "REV312-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Inspected the actual commit-pinned N1-to-N2 mesh comparison image. The three-hole plate geometry and existing notch are visually preserved. The crack-tip neighborhood around (12.32, 69.75) mm shows clear local refinement and a spatially consistent transferred damage envelope. The receiver contour represents the mapped lower bound, not an equilibrated N2 solution.",
+      "source": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b2bd06ee26a377aa5aad9059d3b475b799f8b56/results/figures/method_c_case3_n2/fig_n1_to_n2_mesh_refinement_comparison.png"
+    },
+    {
+      "id": "REV312-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Inspected the second commit-pinned figure and its generation code. The history field is spatially concentrated near the existing crack region. However, the marking panel colors non-seed elements according to max(d) >= 0.01 rather than membership in the actual F1852 marked-element set. Consequently, the figure cannot independently substantiate its title claiming 261 marked elements.",
+      "source": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8b2bd06ee26a377aa5aad9059d3b475b799f8b56/results/figures/method_c_case3_n2/fig_n2_f1852_marking_and_gp_transfer.png"
+    },
+    {
+      "id": "REV312-E07",
+      "status": "INFERRED",
+      "finding": "Using the reported donor total energy of 0.13018129639249554 kNmm, the mapping energy change of -0.00014677508792557137 kNmm corresponds to approximately -0.11275%. This is encouraging for mapping consistency but cannot close CASE3-ENERGY-01 because Hold and Advance energy contributions remain unknown."
+    },
+    {
+      "id": "REV312-E08",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved and inspected the committed authorization manifest. It defines two named N2 jobs, one CPU per job, 16 GB memory, respective walltime limits of one and eight hours, and automatic_retry=false. The recorded commands directly invoke qsub through Invoke-GuardedSsh.ps1, conflicting with the supplied rule requiring execution exclusively through Invoke-Mode1Execution.ps1.",
+      "source": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json"
+    },
+    {
+      "id": "REV312-E09",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved and inspected the canonical bridge research policy. Version 20 permits the requested operation and goal identity, but its master_success_criteria still specify a historical cumulative PBS cap of 81 and frozen UEL CE8D5EDC. These conflict with the reported cumulative count of 113 and the currently proposed Case 3 UEL DF936C9F. The applicable authorization scope requires explicit reconciliation.",
+      "source": ".agents/scripts/bridge_research_policy.json"
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "REV312-B01",
+      "severity": "CRITICAL",
+      "component": "evaluate_hold_and_continuation_results",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The evaluator claims to check all frozen scientific acceptance gates but does not calculate or compare mechanical equilibrium, Dirichlet residual, RP coupling residual, MPC residual, phase stationarity or phase projection residual against their required thresholds. all_gates_ok primarily represents the presence of FIL, energy and snapshot records, not satisfaction of the scientific gates.",
+      "required_correction": "Reuse the established frozen residual audit implementation or provide an equivalent independently tested implementation. Require every applicable residual gate to pass before accepting Hold, Advance or subsequent donor eligibility."
+    },
+    {
+      "id": "REV312-B02",
+      "severity": "CRITICAL",
+      "component": "evaluate_hold_and_continuation_results",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The evaluator checks raw damage bounds only at the final overall recorded increment. It does not independently enforce exact raw bounds at the Hold endpoint, chronological damage irreversibility, common-point no-healing relative to the mapped state, history monotonicity or exact committed node and Gauss-point coverage. Returning last_h_count is not a coverage gate.",
+      "required_correction": "Require exact expected identifier coverage, finite values, duplicate-record rejection, matched accepted increment keys, Hold and Advance endpoint raw bounds, chronological irreversibility and the prescribed common-point tolerance. Missing or nonfinite evidence must fail closed."
+    },
+    {
+      "id": "REV312-B03",
+      "severity": "CRITICAL",
+      "component": "evaluate_hold_and_continuation_results",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The Advance acceptance test checks whether the maximum recorded displacement reaches target_u2 minus 1e-4 mm. It does not establish spatial crack-tip progression, connected crack-front evolution, successful terminal analysis completion or eligibility of the selected terminal state as the next donor.",
+      "required_correction": "Audit crack-front movement using a predeclared spatial criterion derived from the accepted Hold state and existing notch-connected damage region. Distinguish the maximum displacement reached during RIKS from the terminal accepted state. A displacement increase alone must never constitute forward crack propagation."
+    },
+    {
+      "id": "REV312-B04",
+      "severity": "CRITICAL",
+      "component": "Hold-to-Advance execution boundary",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The proposed PBS solve launches the combined Hold and Advance deck without an implemented scientific gate between those steps. The reviewed evaluator operates retrospectively on completed solver outputs. Therefore, the claimed immediate stop on failed Hold is not demonstrated.",
+      "required_correction": "Demonstrate an existing validated mechanism that evaluates the completed Hold before permitting Advance, or explicitly classify the combined solve as a bounded diagnostic whose Advance results cannot be accepted if Hold fails. Do not silently describe retrospective rejection as an enforced runtime inter-step gate."
+    },
+    {
+      "id": "REV312-B05",
+      "severity": "CRITICAL",
+      "component": "HPC execution routing",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed manifest uses direct guarded-SSH qsub commands while the controller rules prohibit direct qsub execution. The readiness report also acknowledges that the qualified execution wrappers still require storage-path alignment.",
+      "required_correction": "Implement the narrowly scoped /scratchtemp/pr21vyci alignment in the existing qualified execution adapter. Preserve authentication, command and artifact hashing, notifications, dependency validation, duplicate prevention, submission accounting and fail-closed behavior. Execute no live scheduler command during this correction."
+    },
+    {
+      "id": "REV312-B06",
+      "severity": "HIGH",
+      "component": "Generated PBS scripts",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The controller documentation claims a 7200-second accepted-increment watchdog, but the inspected generated solve script contains a foreground Abaqus command piped to tee and no corresponding watchdog implementation. The solve precondition checks a datacheck completion string without itself binding that output to the current reservation and exact artifact identities.",
+      "required_correction": "Demonstrate the watchdog and authenticated fresh datacheck dependency in the qualified wrapper or implement them in the appropriate execution layer. Add offline tests for stale datacheck artifacts, wrong reservation identity, wrong artifact hashes and inactivity termination."
+    },
+    {
+      "id": "REV312-B07",
+      "severity": "HIGH",
+      "component": "Case3SequentialCampaignController",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The reviewed prepare_next_cycle_from_accepted_donor method accepts caller-provided donor paths and checks the cycle cap, but does not itself require an authenticated prior scientific PASS receipt. The instantiated HardenedCase3CycleTracker is not consulted in the inspected preparation method. The method therefore does not demonstrate the advertised autonomous fail-closed sequence.",
+      "required_correction": "Disable live N3-N5 progression for the current package. Subsequent cycle preparation must require the exact accepted predecessor, scientific audit, donor hashes, remaining submission budget and stop-condition evaluation. Do not infer prior acceptance from a method name."
+    },
+    {
+      "id": "REV312-B08",
+      "severity": "HIGH",
+      "component": "CASE3-ENERGY-01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The evaluator returns separate mapping, Hold and Advance energy changes and signed Advance external work, but does not produce a complete chronological signed energy discrepancy audit with absolute incremental discrepancies and applicable work contributions.",
+      "required_correction": "Retain CASE3-ENERGY-01 as OPEN. Report donor-to-mapped energy differences, mapped-to-Hold changes, signed chronological Advance work, elastic and fracture energy changes and unexplained residuals separately. Do not introduce a new arbitrary energy tolerance or change the constitutive model."
+    },
+    {
+      "id": "REV312-B09",
+      "severity": "HIGH",
+      "component": "Canonical authorization policy",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed policy contains historical numerical limits inconsistent with the current Package 312 request. The historical Package 34 frozen-asset hash test also remains failed. This reviewer cannot establish which current execution authorization supersedes those historical restrictions.",
+      "required_correction": "Reconcile the applicable Case 3 authorization and frozen-asset identities with the transaction owner. Preserve the existing transaction, historical submission count of 113 and all historical asset hashes. Do not silently rewrite old policy records or restore an unrelated UEL merely to make a regression test pass."
+    },
+    {
+      "id": "REV312-B10",
+      "severity": "MEDIUM",
+      "component": "F1852 marking visualization",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The marking visualization substitutes a damage threshold classification for the actual recorded F1852 marking membership.",
+      "required_correction": "Regenerate the panel from the authoritative pass-1 marked-element IDs and seed IDs, distinguishing the 55 seeds, 261 marked elements and unmarked elements with a discrete legend. Preserve the actual remeshing algorithm."
+    }
+  ],
+  "acceptance_gates_preserved": {
+    "hold_reference_u2_mm": 0.05753526875958086,
+    "hold_reference_rf2_kN": 4.178104169212716,
+    "hold_force_relative_tolerance_percent": 5.0,
+    "hold_force_absolute_tolerance_kN": 0.2089052084606358,
+    "hold_force_lower_kN": 3.96919896075208,
+    "hold_force_upper_kN": 4.387009377673352,
+    "hold_displacement_tolerance_mm": 0.000001,
+    "stationarity_max_kNmm": 0.000001,
+    "phase_projection_max_kNmm": 0.000001,
+    "mechanical_dirichlet_rp_residual_max_kN": 0.0000001,
+    "mpc_kinematic_residual_max_mm": 1e-12,
+    "feasibility_tolerance": 1e-7,
+    "common_point_healing_tolerance": 1e-7,
+    "terminal_raw_damage_bounds": [
+      0.0,
+      1.0
+    ],
+    "commit_coverage_percent": 100.0,
+    "gp_coverage_percent": 100.0,
+    "gp_fallbacks_required_for_current_n2": 0,
+    "advance_prescribed_displacement_increment_mm": 0.01,
+    "advance_target_u2_mm": 0.06753526875958085,
+    "forward_spatial_crack_growth_required": true,
+    "automatic_retry": false
+  },
+  "execution_authorization": {
+    "authorized": false,
+    "new_pbs_submissions_authorized": 0,
+    "cumulative_pbs_submissions_reported": 113,
+    "cumulative_pbs_submissions_target_during_correction": 113,
+    "n2_datacheck_authorized": false,
+    "n2_solve_authorized": false,
+    "n3_n4_n5_authorized": false,
+    "offline_correction_permitted": true,
+    "read_only_cluster_verification_permitted": true,
+    "proposed_future_n2_budget_subject_to_fresh_review": {
+      "max_submissions": 2,
+      "maximum_simultaneous_jobs": 1,
+      "queue": "entry_imfdfkmq",
+      "cpus_per_job": 1,
+      "memory_gb_per_job": 16,
+      "jobs": [
+        {
+          "id": "M1_MC_C3_STAGE_N2_DC",
+          "max_submissions": 1,
+          "walltime_hours": 1
+        },
+        {
+          "id": "M1_MC_C3_STAGE_N2_SOLVE",
+          "max_submissions": 1,
+          "walltime_hours": 8,
+          "dependency": "Fresh authenticated N2 datacheck PASS and qualified execution preflight PASS"
+        }
+      ]
+    }
+  },
+  "review_limitations": [
+    "The readiness report, authorization manifest, controller source, canonical research policy and both PNG figures were retrieved from the requested GitHub commit and inspected directly.",
+    "The claimed SHA-256 digests of all original binary artifacts were not independently recomputed in this review. GitHub blob identifiers are not substitutes for the supplied SHA-256 digests.",
+    "The underlying N1 and N2 numerical arrays, constitutive history reconstruction, raw FIL records and live HPC scheduler state were not independently reproduced.",
+    "The supplied numerical audits are therefore distinguished from directly inspected implementation evidence.",
+    "No repository modifications, solver runs or HPC submissions were performed by this reviewer.",
+    "The decision to restrict the next operation to N2 execution readiness is intended to conserve the remaining research time and HPC resources. It is not a change to the master research objective."
+  ],
+  "next_instruction_to_antigravity": "Perform a narrowly scoped Package 312 R1 offline execution-readiness correction. Preserve the accepted N1 donor identity, current N2 mesh, mapped fields, F1852 causal cutoff, GP transfer engine and Case 3 UEL DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E unchanged. Correct REV312-B01 through REV312-B10, prioritizing the qualified HPC adapter, authenticated datacheck dependency and scientific acceptance evaluator. Reuse existing validated scientific audit routines rather than developing unnecessary new numerical machinery. Add synthetic negative-control tests proving rejection of excessive residuals, missing or duplicate commits, incomplete GP coverage, raw bound violations at Hold, healing, nonfinite values, absent spatial crack growth, incomplete analysis, stale datacheck evidence and attempted duplicate submissions. Demonstrate the actual Hold-to-Advance enforcement or explicitly bound the combined solve as diagnostic with retrospective rejection. Regenerate the true F1852 marking figure, preserve CASE3-ENERGY-01 as OPEN, reconcile the applicable policy and frozen-asset scope without altering historical records, and produce a minimal commit-pinned R1 readiness report with exact changed-file hashes and test results. Submit a fresh independent review requesting only the named N2 datacheck and dependent N2 solve. Execute zero PBS submissions during this correction, preserve cumulative 113, do not modify Method A, do not change material parameters, do not reopen other benchmark cases, and do not prepare live N3-N5 jobs before actual N2 scientific acceptance. With the research freeze on 13 December 2026, prioritize this minimum defensible N2 remesh-Hold-Advance demonstration over expanding the campaign. Resume qualified HPC execution only after the identified blockers are resolved, the applicable registered authorization is valid and the new independent review passes.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The N2 mapped state satisfies promising reported offline continuity metrics, but receiver fixed-load equilibrium remains untested and the committed scientific evaluator and HPC execution adapter do not yet enforce their claimed acceptance and execution safeguards.",
+    "expected_numerical_result": "Produce Package 312 R1 with unchanged N1 donor, N2 receiver mesh, mapped displacement, damage and history fields, and frozen Case 3 UEL; demonstrate passing positive-control and fail-closed negative-control acceptance tests, valid qualified execution routing, authentic marking visualization and reconciled authorization scope, with zero new PBS submissions. The subsequent physical N2 Hold target remains RF2 within 3.96919896075208 to 4.387009377673352 kN at u2 = 0.05753526875958086 mm, followed by verified spatial crack growth during Advance toward u2 = 0.06753526875958085 mm.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED"
+  },
+  "causal_evidence_status_qualification": "VERIFIED preserves the supplied research-contract status and existing donor cutoff; independent reconstruction of the raw causal indicator arrays was not completed in this review.",
+  "instruction": "Correct the bounded N2 execution-readiness defects offline and return a fresh commit-pinned independent review packet. Preserve cumulative PBS count 113 and all frozen scientific thresholds. Do not dispatch the current Package 312 manifest.",
+  "completion_status": {
+    "independent_review_completed": true,
+    "offline_preparation_accepted_in_principle": true,
+    "scientific_master_goal_achieved": false,
+    "next_operation_required": true
+  }
+}

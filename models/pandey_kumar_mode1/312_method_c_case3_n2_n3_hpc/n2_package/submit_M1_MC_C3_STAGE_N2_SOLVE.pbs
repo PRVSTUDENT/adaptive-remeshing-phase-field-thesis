@@ -25,23 +25,24 @@ if ! type module >/dev/null 2>&1; then
     source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
 fi
 module purge
-module load gcc/11.4.0 intel/2024.2.0 python/gcc/11.4.0/3.11.7 abaqus/2023
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
-# Precondition: verified N2 datacheck output must exist
-grep -q "ANALYSIS DATACHECK COMPLETE" "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
-
-ATTEMPT_DIR="${RUN_DIR}/attempts/n2_solve_${PBS_JOBID:-manual}"
+ATTEMPT_ID="n2_solve_${PBS_JOBID:-manual}"
+SOLVE_RES_ID="${MC3_N2_SOLVE_RESERVATION_ID:-RES_N2_SOLVE_${ATTEMPT_ID}}"
+DC_RES_ID="${MC3_N2_DC_RESERVATION_ID:-}"
+ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
 mkdir -p "${ATTEMPT_DIR}"
 cp -p "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp"
 cp -p "${RUN_DIR}/f42_mixed_uel_v3_r2.for" "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2.for"
+
+MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_STAGE_N2_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
+
+# Precondition: reopen and rehash ALL N2 datacheck receipt artifacts + solve attempt inputs
+python3 "${RUN_DIR}/n2_execution_guard.py" verify-solve-precondition   --receipt-path "${RUN_DIR}/N2_DATACHECK_RECEIPT.json"   --expected-dc-job "PK_C3_STAGE_N2_C1_CONSTR_DC"   --expected-dc-reservation-id "${DC_RES_ID}"   --expected-manifest-sha256 "${MANIFEST_SHA}"   --solve-attempt-inp "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp"   --solve-attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2.for"   --expected-inp-sha256 "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690"   --expected-uel-sha256 "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
+
+# Combined Step-1-Hold + Step-2-Advance bounded diagnostic solve under 7200s accepted-increment watchdog
 cd "${ATTEMPT_DIR}"
-
-python3 - <<'PYEOF'
-import hashlib
-assert hashlib.sha256(open("PK_C3_STAGE_N2_C1_CONSTR.inp", "rb").read()).hexdigest().upper() == "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690"
-assert hashlib.sha256(open("f42_mixed_uel_v3_r2.for", "rb").read()).hexdigest().upper() == "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
-PYEOF
-
-abaqus job=PK_C3_STAGE_N2_C1_CONSTR input="PK_C3_STAGE_N2_C1_CONSTR.inp" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" interactive | tee "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_stdout.log"
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog   --work-dir "${ATTEMPT_DIR}"   --stdout-log "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_stdout.log"   --sta-path "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.sta"   --inactivity-s 7200   --wall-s 28500   --exec-record "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_exec_record.json"   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${SOLVE_RES_ID}"   -- abaqus job=PK_C3_STAGE_N2_C1_CONSTR input="PK_C3_STAGE_N2_C1_CONSTR.inp" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" interactive
 echo "N2_SOLVE_FINISHED"

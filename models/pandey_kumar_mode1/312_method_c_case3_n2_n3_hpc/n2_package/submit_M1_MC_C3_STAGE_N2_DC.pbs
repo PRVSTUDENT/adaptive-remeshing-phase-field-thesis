@@ -26,29 +26,30 @@ if ! type module >/dev/null 2>&1; then
     source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
 fi
 module purge
-module load gcc/11.4.0 intel/2024.2.0 python/gcc/11.4.0/3.11.7 abaqus/2023
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
-ATTEMPT_DIR="${RUN_DIR}/attempts/n2_dc_${PBS_JOBID:-manual}"
+ATTEMPT_ID="n2_dc_${PBS_JOBID:-manual}"
+RES_ID="${MC3_N2_DC_RESERVATION_ID:-RES_N2_DC_${ATTEMPT_ID}}"
+ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
 mkdir -p "${ATTEMPT_DIR}"
 cp -p "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp"
 cp -p "${RUN_DIR}/f42_mixed_uel_v3_r2.for" "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2.for"
 
 python3 - <<'PYEOF'
-import hashlib
+import hashlib, json
 assert hashlib.sha256(open("PK_C3_STAGE_N2_C1_CONSTR.inp", "rb").read()).hexdigest().upper() == "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690"
 assert hashlib.sha256(open("f42_mixed_uel_v3_r2.for", "rb").read()).hexdigest().upper() == "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
 PYEOF
 
-cd "${ATTEMPT_DIR}"
-abaqus job=PK_C3_STAGE_N2_C1_CONSTR_DC input="PK_C3_STAGE_N2_C1_CONSTR.inp" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" datacheck interactive | tee "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"
+MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_STAGE_N2_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
 
-grep -q "ANALYSIS DATACHECK COMPLETE" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
-grep -q "TU Bergakademie Freiberg" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg" || true
-if grep -q "\*\*\*ERROR" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat" || grep -q "\*\*\*ERROR" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"; then
-    echo "DATACHECK_ERROR_FOUND"
-    exit 41
-fi
+cd "${ATTEMPT_DIR}"
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog   --work-dir "${ATTEMPT_DIR}"   --stdout-log "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"   --no-sta-watchdog   --wall-s 3300   --exec-record "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_exec_record.json"   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${RES_ID}"   -- abaqus job=PK_C3_STAGE_N2_C1_CONSTR_DC input="PK_C3_STAGE_N2_C1_CONSTR.inp" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" datacheck interactive
+
+python3 "${RUN_DIR}/n2_execution_guard.py" verify-datacheck   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${RES_ID}"   --attempt-dir "${ATTEMPT_DIR}"   --dc-job "PK_C3_STAGE_N2_C1_CONSTR_DC"   --dc-dat "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"   --dc-msg "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"   --dc-stdout "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"   --attempt-inp "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp"   --attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2.for"   --manifest-sha256 "${MANIFEST_SHA}"   --exec-record "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_exec_record.json"   --expected-inp-sha256 "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690"   --expected-uel-sha256 "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"   --receipt-out "${RUN_DIR}/N2_DATACHECK_RECEIPT.json"
+
 cp -p "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat" "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
 cp -p "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg" "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"
 echo "N2_DATACHECK_COMPLETE"

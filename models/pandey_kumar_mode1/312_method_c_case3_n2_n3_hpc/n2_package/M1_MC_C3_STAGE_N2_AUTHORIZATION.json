@@ -1,19 +1,32 @@
 {
   "batch_name": "M1_MC_C3_STAGE_N2_C1_CONSTR_BATCH",
-  "adapter": "mode1-qualified-batch-v2",
+  "adapter": "mode1-case3-methodc-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
   "scientific_scope": "MODE1",
-  "technical_stage": "C1-1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
   "automatic_retry": false,
   "max_submissions": 2,
   "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc",
   "historical_cumulative_pbs_submissions": 113,
-  "acceptance": "Step-1-Hold |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, frozen residuals, exact raw [0,1] bounds, Step-2-Advance u2=0.06753526875958086 mm.",
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "Step-1-Hold |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds at Hold and Advance, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-2-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
   "files": {
     "PK_C3_STAGE_N2_C1_CONSTR.inp": "8e745d66ee68effc27468205fd56e417a18b08423b249822bfd46bf49c669690",
     "f42_mixed_uel_v3_r2.for": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e",
     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
-    "submit_M1_MC_C3_STAGE_N2_DC.pbs": "11a246758234598c39ef21b743853c0e205854717e513764da49dfcea7a45c45",
-    "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs": "1d6741b6f7094b13f5b10cb58e48facb27207d0e2c6ad67dccd27944c515f275"
+    "n2_execution_guard.py": "88c36f2cfc15cadc2e6d628f89e6446f1ee5a044da7f12752b0b6722e35fd91c",
+    "submit_M1_MC_C3_STAGE_N2_DC.pbs": "933417e25f00455d7e88e49d9d61fad90d2b709f15cd6e5a8469a539e39e7c9e",
+    "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs": "5891b7504479ad6795db60ab939160a547fc731fa4e99fb92994434053a17f12"
   },
   "jobs": [
     {
@@ -29,13 +42,16 @@
       "queue": "entry_imfdfkmq",
       "execution": "single-rank serial",
       "max_submissions": 1,
+      "depends_on": [],
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc/submit_M1_MC_C3_STAGE_N2_DC.pbs\"",
       "command_sha256": "fb349bb42c944af8cd4b3523eaa9c42cb3dbaa986481e3a43883a91139a81e80"
     },
     {
       "id": "M1_MC_C3_STAGE_N2_SOLVE",
-      "purpose": "Stage N2 fixed-load Hold (0.057535 mm) + RIKS advance (+0.01 mm -> 0.067535 mm)",
-      "depends_on": "M1_MC_C3_STAGE_N2_DC",
+      "purpose": "Stage N2 bounded diagnostic combined solve: Step-1-Hold (0.057535 mm) + Step-2-Advance (+0.01 mm -> 0.067535 mm) with retrospective Hold/Advance scientific gate",
+      "depends_on": [
+        "M1_MC_C3_STAGE_N2_DC"
+      ],
       "input": "PK_C3_STAGE_N2_C1_CONSTR.inp",
       "user_subroutine": "f42_mixed_uel_v3_r2.for",
       "pbs": "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs",

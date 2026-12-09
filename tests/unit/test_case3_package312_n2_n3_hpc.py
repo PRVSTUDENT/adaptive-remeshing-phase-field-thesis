@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Offline verification tests for Method C Case 3 Package 312 (N1 provenance, N2 remesh/transfer/deck, N3 controller)."""
+"""Comprehensive verification and fail-closed negative-control suite for Package 312 R1."""
 
 from __future__ import division, print_function
 
@@ -8,13 +8,19 @@ import hashlib
 import importlib.util
 import json
 import os
+import sys
 import tempfile
+import time
 import unittest
 
 import numpy as np
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 PKG312_DIR = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "312_method_c_case3_n2_n3_hpc")
+SRC_DIR = os.path.join(PKG312_DIR, "src")
 N2_PKG_DIR = os.path.join(PKG312_DIR, "n2_package")
 EVIDENCE_N1_DIR = os.path.join(REPO_ROOT, "results", "validation", "evidence_stage_n1_imfd026_r1")
 
@@ -22,6 +28,7 @@ EVIDENCE_N1_DIR = os.path.join(REPO_ROOT, "results", "validation", "evidence_sta
 def _load_mod(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
     spec.loader.exec_module(mod)
     return mod
 
@@ -37,7 +44,65 @@ def _sha256_upper(path):
     return h.hexdigest().upper()
 
 
-class TestPackage312MethodCCase3N2N3(unittest.TestCase):
+def _solve_strip_free_equilibrium(sl_mod, nodes, quads, nsets, u2_val, h_prev_map, lb_override=None):
+    """Compute exact mechanical & free-phase equilibrium (lam=0 => rd=0, phi=0) on a 3-Q4 strip."""
+    props_mat = (0.2850, 0.002280, 210.0, 0.30, 1.0e-7)
+    phase_nids = sorted(n for n in nodes if n != 999999)
+    u_by_nid = {}
+    for nid, (x, y) in nodes.items():
+        if nid == 999999 or y > 65.0:
+            u_by_nid[nid] = [0.0, float(u2_val)]
+        else:
+            u_by_nid[nid] = [0.0, 0.0]
+
+    ub1 = {n: 1.0 for n in phase_nids}
+    lb_zero = {n: 0.0 for n in phase_nids}
+    lam_zero = {n: 0.0 for n in phase_nids}
+
+    # Assemble linear phase operator r_d(d) = A*d + c for fixed u and H_trial(u, h_prev)
+    d_zero = {n: 0.0 for n in phase_nids}
+    asm0 = sl_mod.assemble_combined_system_residuals_fast(
+        nodes, quads, {}, props_mat, u_by_nid, d_zero, h_prev_map, lb_zero, ub1, lam_zero, pen_c=1.0
+    )
+    nid_to_idx = asm0["nid_to_idx"]
+    p_idx = [nid_to_idx[n] for n in phase_nids]
+    c_vec = asm0["r_d_phys"][p_idx].copy()
+    k = len(phase_nids)
+    a_mat = np.zeros((k, k), dtype=np.float64)
+    for j, nj in enumerate(phase_nids):
+        dj = dict(d_zero)
+        dj[nj] = 1.0
+        asm_j = sl_mod.assemble_combined_system_residuals_fast(
+            nodes, quads, {}, props_mat, u_by_nid, dj, h_prev_map, lb_zero, ub1, lam_zero, pen_c=1.0
+        )
+        a_mat[:, j] = asm_j["r_d_phys"][p_idx] - c_vec
+    d_sol = np.linalg.solve(a_mat, -c_vec)
+    d_map = {n: float(d_sol[i]) for i, n in enumerate(phase_nids)}
+
+    lb_use = lb_override if lb_override is not None else lb_zero
+    asm = sl_mod.assemble_combined_system_residuals_fast(
+        nodes, quads, {}, props_mat, u_by_nid, d_map, h_prev_map, lb_use, ub1, lam_zero, pen_c=1.0
+    )
+    r_u = asm["r_u_global"]
+    rf_by_nid = {}
+    for nid in sorted(nodes.keys()):
+        if nid == 999999:
+            rf_by_nid[nid] = (0.0, sum(float(r_u[2 * nid_to_idx[n] + 1]) for n in nsets["N_UPPER_HOLE"]))
+        else:
+            idx = nid_to_idx[nid]
+            rf_by_nid[nid] = (float(r_u[2 * idx]), float(r_u[2 * idx + 1]))
+    return {
+        "u": u_by_nid,
+        "rf": rf_by_nid,
+        "d": d_map,
+        "lam": dict(lam_zero),
+        "h_trial": dict(asm["h_trial"]),
+        "e_elas": float(asm["e_elas_total"]),
+        "e_frac": float(asm["e_frac_total"]),
+    }
+
+
+class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
     def test_n1_provenance_and_exact_55_seeds(self):
         prov_path = os.path.join(REPO_ROOT, "results", "validation", "case3_stage_n1_c0_constr_imfd026_r1.json")
         self.assertTrue(os.path.isfile(prov_path))
@@ -57,7 +122,7 @@ class TestPackage312MethodCCase3N2N3(unittest.TestCase):
         self.assertEqual(_sha256_upper(inp_path), "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2")
 
         sl = _load_mod(
-            "test_pkg312_sl",
+            "test_pkg312_r1_sl",
             os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "305_method_c_case3_stage_l_full_scale", "stage_l_full_scale.py"),
         )
         mesh = sl.parse_case3_mesh_and_sets_from_inp(inp_path)
@@ -86,9 +151,13 @@ class TestPackage312MethodCCase3N2N3(unittest.TestCase):
         self.assertEqual(rem["seed_core_elements_ge_05_count"], 55)
         self.assertGreater(rem["pass1_marked_elements_count"], 55)
         self.assertTrue(rem["mesh_changed_physically"])
-        self.assertNotEqual(
+        self.assertEqual(
             rem["donor_mesh_audit_M3_MESH_02"]["canonical_mesh_sha256"],
+            "406050405F35FC2154BE6B0FC389C349ECB5168FF54C6D0AFB34600BB3366BC9",
+        )
+        self.assertEqual(
             rem["receiver_mesh_audit_M3_MESH_02"]["canonical_mesh_sha256"],
+            "C4DA2F2E46EE62EFF6DA1EA78BDDD4661D10794385C28DD2CD27FD3AA76D9D53",
         )
         self.assertEqual(rem["donor_mesh_audit_M3_MESH_02"]["n_phys_elements"], 4671)
         self.assertEqual(rem["receiver_mesh_audit_M3_MESH_02"]["n_phys_elements"], 6360)
@@ -118,6 +187,7 @@ class TestPackage312MethodCCase3N2N3(unittest.TestCase):
             txt = f.read()
 
         self.assertEqual(_sha256_upper(inp_path), "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690")
+        self.assertEqual(_sha256_upper(npz_path), "7E1AC46BBCDFC494B2C17F8BEC5F5182D93441059FFD1BAE8DF901829716FABF")
         self.assertEqual(txt.count("*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION"), 2)
         self.assertIn("1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08", txt)
         self.assertIn("5.753526875958086e-02", txt)
@@ -132,105 +202,355 @@ class TestPackage312MethodCCase3N2N3(unittest.TestCase):
         self.assertLessEqual(float(np.max(z["lb_mapped"])), 1.0)
         self.assertEqual(float(np.max(np.abs(z["lam_init"]))), 0.0)
 
-    def test_n2_hpc_bundle_and_pbs_contracts(self):
+    def test_n2_hpc_bundle_and_mode1_execution_gate_contracts(self):
+        from scripts.hpc.mode1_execution_gate import reserve, validate_manifest
+
         manifest_path = os.path.join(N2_PKG_DIR, "M1_MC_C3_STAGE_N2_AUTHORIZATION.json")
-        with open(manifest_path, "r", encoding="utf-8") as f:
-            man = json.load(f)
-
-        self.assertFalse(man["automatic_retry"])
-        self.assertEqual(man["max_submissions"], 2)
-        self.assertEqual(man["historical_cumulative_pbs_submissions"], 113)
-        self.assertEqual(man["remote_run_dir"], "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc")
-        self.assertEqual(len(man["jobs"]), 2)
-        self.assertEqual(man["jobs"][0]["cpus"], 1)
-        self.assertEqual(man["jobs"][0]["memory_gb"], 16)
-        self.assertEqual(man["jobs"][0]["walltime_hours"], 1)
-        self.assertEqual(man["jobs"][1]["walltime_hours"], 8)
-
-        for fn, expected_sha in man["files"].items():
-            fp = os.path.join(N2_PKG_DIR, fn)
-            self.assertEqual(_sha256_upper(fp).lower(), expected_sha.lower())
-        for job in man["jobs"]:
-            expected_cmd_sha = hashlib.sha256(job["command"].encode("utf-8")).hexdigest().lower()
-            self.assertEqual(job["command_sha256"].lower(), expected_cmd_sha)
+        batch, manifest_key, files = validate_manifest(manifest_path)
+        self.assertEqual(batch["adapter"], "mode1-case3-methodc-v1")
+        self.assertEqual(batch["technical_stage"], "CASE3_METHOD_C_N2")
+        self.assertEqual(batch["execution_entrypoint"], "scripts/hpc/Invoke-Mode1Execution.ps1")
+        self.assertEqual(batch["execution_boundary_classification"], "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE")
+        self.assertFalse(batch["automatic_retry"])
+        self.assertEqual(batch["max_submissions"], 2)
+        self.assertEqual(batch["historical_cumulative_pbs_submissions"], 113)
+        self.assertEqual(batch["remote_run_dir"], "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc")
+        self.assertEqual(batch["jobs"][1]["depends_on"], ["M1_MC_C3_STAGE_N2_DC"])
+        self.assertIn("n2_execution_guard.py", files)
 
         for pbs_name in ("submit_M1_MC_C3_STAGE_N2_DC.pbs", "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs"):
             with open(os.path.join(N2_PKG_DIR, pbs_name), "r", encoding="utf-8") as f:
                 pbs_txt = f.read()
             self.assertIn("#PBS -m abe", pbs_txt)
-            self.assertIn('if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi', pbs_txt)
-            self.assertIn("job_notifications.sh", pbs_txt)
-            self.assertIn("notification_install_terminal_trap", pbs_txt)
-            self.assertIn("notify_start", pbs_txt)
-            self.assertIn("/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc", pbs_txt)
+            self.assertIn("n2_execution_guard.py", pbs_txt)
+            self.assertIn("run-watchdog", pbs_txt)
+            self.assertIn("module load gcc/11.4.0 intel/2024.2.0 abaqus/2023", pbs_txt)
+            self.assertIn("module load python/gcc/11.4.0/3.11.7", pbs_txt)
+        with open(os.path.join(N2_PKG_DIR, "submit_M1_MC_C3_STAGE_N2_DC.pbs"), "r", encoding="utf-8") as f:
+            self.assertIn("verify-datacheck", f.read())
+        with open(os.path.join(N2_PKG_DIR, "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs"), "r", encoding="utf-8") as f:
+            stxt = f.read()
+            self.assertIn("verify-solve-precondition", stxt)
+            self.assertIn("--inactivity-s 7200", stxt)
 
-    def test_sequential_campaign_controller_cycle_cap_and_hold_gate(self):
-        ctrl_mod = _load_mod(
-            "test_pkg312_ctrl",
-            os.path.join(PKG312_DIR, "src", "hpc_controller.py"),
-        )
+        # Negative control: attempted duplicate submission blocked in mode1_execution_gate.reserve
         with tempfile.TemporaryDirectory() as td:
-            ctrl = ctrl_mod.Case3SequentialCampaignController(td, max_cycles=4)
-            res = ctrl.prepare_next_cycle_from_accepted_donor(
-                5,
-                os.path.join(EVIDENCE_N1_DIR, "PK_C3_STAGE_N1_C0_CONSTR.inp"),
-                os.path.join(EVIDENCE_N1_DIR, "PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz"),
+            root = os.path.join(td, "repo")
+            pkg_rel = os.path.join("models", "pandey_kumar_mode1", "312_method_c_case3_n2_n3_hpc", "n2_package")
+            pkg_abs = os.path.join(root, pkg_rel)
+            os.makedirs(pkg_abs, exist_ok=True)
+            for fn in os.listdir(N2_PKG_DIR):
+                src = os.path.join(N2_PKG_DIR, fn)
+                if os.path.isfile(src):
+                    with open(src, "rb") as sf, open(os.path.join(pkg_abs, fn), "wb") as df:
+                        df.write(sf.read())
+            coord = os.path.join(root, "project_coordination")
+            os.makedirs(coord, exist_ok=True)
+            sub_json = {manifest_key: {"M1_MC_C3_STAGE_N2_DC": {"pbs_job_id": "1499999.mmaster02", "command_sha256": batch["jobs"][0]["command_sha256"]}}}
+            with open(os.path.join(coord, "MODE1_BATCH_SUBMISSIONS.json"), "w", encoding="utf-8") as f:
+                json.dump(sub_json, f)
+            from datetime import datetime, timezone
+            from pathlib import Path
+            ledger = {
+                "version": 1,
+                "batches": {
+                    manifest_key: {
+                        "manifest_path": os.path.join(pkg_abs, "M1_MC_C3_STAGE_N2_AUTHORIZATION.json"),
+                        "attempts": {"M1_MC_C3_STAGE_N2_DC": 1},
+                        "audit": [],
+                        "preflight": {"checked_at": datetime.now(timezone.utc).isoformat(), "active_job_count": 0},
+                    }
+                },
+            }
+            with open(os.path.join(coord, "MODE1_EXECUTION_LEDGER.json"), "w", encoding="utf-8") as f:
+                json.dump(ledger, f)
+            with self.assertRaisesRegex(ValueError, "already submitted/reserved"):
+                reserve(batch["jobs"][0]["command"], root=Path(root))
+
+    def test_n2_execution_guard_negative_controls_and_watchdog(self):
+        guard = _load_mod("test_pkg312_r1_guard", os.path.join(SRC_DIR, "n2_execution_guard.py"))
+        with tempfile.TemporaryDirectory() as td:
+            inp_p = os.path.join(td, "dc.inp")
+            uel_p = os.path.join(td, "uel.for")
+            dat_p = os.path.join(td, "dc.dat")
+            msg_p = os.path.join(td, "dc.msg")
+            out_p = os.path.join(td, "dc_stdout.log")
+            rec_p = os.path.join(td, "dc_exec.json")
+            rcpt_p = os.path.join(td, "N2_DATACHECK_RECEIPT.json")
+
+            for p, txt in (
+                (inp_p, "*HEADING\n"),
+                (uel_p, "SUBROUTINE UEL()\n"),
+                (dat_p, "ANALYSIS DATACHECK COMPLETE\n"),
+                (msg_p, "For use by TU Bergakademie Freiberg\n"),
+                (out_p, "Abaqus JOB PK_N2_DC COMPLETED\n"),
+            ):
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(txt)
+
+            inp_sha = guard.compute_sha256(inp_p)
+            uel_sha = guard.compute_sha256(uel_p)
+            man_sha = "A" * 64
+            launch_ep = time.time() - 5.0
+            with open(rec_p, "w", encoding="utf-8") as f:
+                json.dump({
+                    "reservation_id": "RES_DC_001",
+                    "returncode": 0,
+                    "launch_epoch": launch_ep,
+                    "solver_process_exited": True,
+                    "descendants_verified_dead": True,
+                    "timed_out_reason": None,
+                }, f)
+
+            ok = guard.verify_hpc_datacheck_strict(
+                "att1", "RES_DC_001", td, "PK_N2_DC", dat_p, msg_p, out_p, inp_p, uel_p, man_sha, rec_p, uel_sha, inp_sha
             )
-            self.assertTrue(res["stopped"])
-            self.assertIn("CYCLE_CAP_REACHED", res["reason"])
+            self.assertTrue(ok["passed"], ok["reasons"])
+            guard._atomic_write_json(rcpt_p, ok)
+            sol_ok = guard.verify_solve_precondition(rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha)
+            self.assertTrue(sol_ok["authorized"], sol_ok["reasons"])
 
-            # Synthetic Hold gate pass vs fail check
-            run_dir = os.path.join(td, "syn_run")
-            os.makedirs(run_dir, exist_ok=True)
-            recv_inp = os.path.join(N2_PKG_DIR, "PK_C3_STAGE_N2_C1_CONSTR.inp")
-            mesh = ctrl_mod.sl.parse_case3_mesh_and_sets_from_inp(recv_inp)
-            rp_nid = int(mesh["nsets"]["N_RP"][0])
-            phase_nids = sorted(set(n for c in list(mesh["quads"].values()) + list(mesh["tris"].values()) for n in c))
+            # Negative 1: Wrong reservation ID
+            bad_res = guard.verify_solve_precondition(rcpt_p, "PK_N2_DC", "RES_OTHER", man_sha, inp_p, uel_p, inp_sha, uel_sha)
+            self.assertFalse(bad_res["authorized"])
 
-            def _write_syn_outputs(hold_rf2_kN):
-                with open(os.path.join(run_dir, "SYN.sta"), "w", encoding="utf-8") as f:
+            # Negative 2: Wrong manifest hash
+            bad_man = guard.verify_solve_precondition(rcpt_p, "PK_N2_DC", "RES_DC_001", "B" * 64, inp_p, uel_p, inp_sha, uel_sha)
+            self.assertFalse(bad_man["authorized"])
+
+            # Negative 3: Stale datacheck DAT artifact (mtime older than launch_epoch)
+            old_t = launch_ep - 60.0
+            os.utime(dat_p, (old_t, old_t))
+            stale = guard.verify_hpc_datacheck_strict(
+                "att1", "RES_DC_001", td, "PK_N2_DC", dat_p, msg_p, out_p, inp_p, uel_p, man_sha, rec_p, uel_sha, inp_sha
+            )
+            self.assertFalse(stale["passed"])
+            self.assertTrue(any("stale DAT" in r for r in stale["reasons"]))
+
+            # Negative 4: Live inactivity watchdog terminates stalled child process group
+            sta_idle = os.path.join(td, "idle.sta")
+            with open(sta_idle, "w", encoding="utf-8") as f:
+                f.write("      1     1   1     0     1     1  0.25 0.25 0.25\n")
+            wd_rec = guard.monitor_hpc_command_with_unique_increment_watchdog(
+                [sys.executable, "-c", "import time; time.sleep(10)"],
+                td, os.path.join(td, "wd_stdout.log"), sta_path=sta_idle,
+                inactivity_limit_s=0.25, total_wall_limit_s=5.0, poll_interval_s=0.05,
+                exec_record_out=os.path.join(td, "wd_exec.json"), attempt_id="wd1", reservation_id="RES_WD",
+            )
+            self.assertTrue(wd_rec["process_tree_terminated"])
+            self.assertTrue(wd_rec["descendants_verified_dead"])
+            self.assertIn("INACTIVITY_EXCEEDED", wd_rec["timed_out_reason"])
+
+    def test_evaluator_positive_control_and_10_negative_controls(self):
+        ctrl_mod = _load_mod("test_pkg312_r1_ctrl", os.path.join(SRC_DIR, "hpc_controller.py"))
+        sl = ctrl_mod.sl
+        with tempfile.TemporaryDirectory() as td:
+            # 3-Q4 strip: height=400 mm (-330 to +70) so Hold eps gives d_free ~0.42 <0.5
+            # except Elem 1 seeded via h_init=0.020, and Advance eps gives d_free >0.5 on Elem 3!
+            inp_p = os.path.join(td, "SYN_N2.inp")
+            npz_p = os.path.join(td, "SYN_N2_transferred_state.npz")
+            with open(inp_p, "w", encoding="utf-8") as f:
+                f.write("""*HEADING
+SYN_N2_3ELEM
+*NODE, NSET=ALLNODES
+1, 10.0, 58.5
+2, 11.0, 58.5
+3, 12.0, 58.5
+4, 13.0, 58.5
+5, 10.0, 70.0
+6, 11.0, 70.0
+7, 12.0, 70.0
+8, 13.0, 70.0
+999999, 11.5, 70.0
+*NSET, NSET=N_LOWER_HOLE
+1, 2, 3, 4
+*NSET, NSET=N_UPPER_HOLE
+5, 6, 7, 8
+*NSET, NSET=N_RP
+999999
+*ELEMENT, TYPE=CPE4, ELSET=umatelem
+1, 1, 2, 6, 5
+2, 2, 3, 7, 6
+3, 3, 4, 8, 7
+*END STEP
+""")
+            mesh = sl.parse_case3_mesh_and_sets_from_inp(inp_p)
+            nodes, quads, nsets = mesh["nodes"], mesh["quads"], mesh["nsets"]
+            phase_nids = sorted([1, 2, 3, 4, 5, 6, 7, 8])
+            gp_keys = sorted((e, g) for e in (1, 2, 3) for g in range(1, 5))
+
+            u2_hold = 0.05753526875958086
+            u2_adv = 0.06753526875958086
+            h_init = {(e, g): (0.0044 if e == 1 else 0.0) for e, g in gp_keys}
+
+            eq_hold = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold, h_init)
+            eq_adv = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_adv, eq_hold["h_trial"])
+
+            # Verify test fixture geometry properties before asserting
+            self.assertGreaterEqual(max(eq_hold["d"][n] for n in quads[1]), 0.5)
+            self.assertLess(max(eq_hold["d"][n] for n in quads[3]), 0.5)
+            self.assertGreaterEqual(max(eq_adv["d"][n] for n in quads[3]), 0.5)
+
+            np.savez(
+                npz_p,
+                all_nids=np.array(sorted(nodes.keys()), dtype=np.int64),
+                phase_nids=np.array(phase_nids, dtype=np.int64),
+                u_mapped=np.zeros((9, 2), dtype=np.float64),
+                d_mapped=np.zeros(8, dtype=np.float64),
+                lb_mapped=np.zeros(8, dtype=np.float64),
+                lam_init=np.zeros(8, dtype=np.float64),
+                gp_eids=np.array([k[0] for k in gp_keys], dtype=np.int64),
+                gp_kpts=np.array([k[1] for k in gp_keys], dtype=np.int64),
+                h_mapped=np.array([h_init[k] for k in gp_keys], dtype=np.float64),
+            )
+
+            donor_rf2 = float(eq_hold["rf"][999999][1])
+
+            def _build_run(
+                rdir,
+                sta_completed=True,
+                hold_rf2_override=None,
+                hold_lam_shift=0.0,
+                hold_d_override=None,
+                adv_d_override=None,
+                adv_h_override=None,
+                omit_hold_commit=False,
+                duplicate_commit=False,
+                drop_gp=False,
+                nonfinite_h=False,
+            ):
+                os.makedirs(rdir, exist_ok=True)
+                with open(os.path.join(rdir, "SYN_N2.sta"), "w", encoding="utf-8") as f:
                     f.write("Abaqus/Standard\n")
                     f.write("      1     1   1     0     1     1  1.00       1.00       1.000\n")
                     f.write("      2     1   1     0     1     1  1.50       1.50       0.500\n")
-                with open(os.path.join(run_dir, "uel_energy_balance.csv"), "w", encoding="utf-8", newline="") as f:
+                    if sta_completed:
+                        f.write(" THE ANALYSIS HAS COMPLETED SUCCESSFULLY\n")
+
+                dh = dict(eq_hold["d"])
+                if hold_d_override:
+                    dh.update(hold_d_override)
+                da = dict(adv_d_override if adv_d_override is not None else eq_adv["d"])
+                ha = dict(adv_h_override if adv_h_override is not None else eq_adv["h_trial"])
+
+                with open(os.path.join(rdir, "uel_energy_balance.csv"), "w", encoding="utf-8", newline="") as f:
                     w = csv.writer(f)
                     w.writerow(["Step", "Increment", "TotalTime", "StepTime", "E_elastic_kNmm", "E_fracture_kNmm", "E_total_kNmm"])
-                    w.writerow([1, 1, 1.0, 1.0, 0.1200, 0.0100, 0.1300])
-                    w.writerow([2, 1, 1.5, 0.5, 0.1500, 0.0180, 0.1680])
-                with open(os.path.join(run_dir, "uel_rollback_snapshots.csv"), "w", encoding="utf-8", newline="") as f:
+                    w.writerow([1, 1, 1.0, 1.0, eq_hold["e_elas"], eq_hold["e_frac"], eq_hold["e_elas"] + eq_hold["e_frac"]])
+                    w.writerow([2, 1, 1.5, 0.5, eq_adv["e_elas"], eq_adv["e_frac"], eq_adv["e_elas"] + eq_adv["e_frac"]])
+
+                with open(os.path.join(rdir, "uel_rollback_snapshots.csv"), "w", encoding="utf-8", newline="") as f:
                     w = csv.writer(f)
                     w.writerow(["Event", "Step", "Increment", "Attempt", "Rollback", "Kind", "Idx1", "Idx2", "Val1", "Val2", "Val3", "Val4", "Val5", "Val6"])
-                    for stp in (1, 2):
-                        w.writerow(["LOP2_COMMIT", stp, 1, 1, 0, "NODE", 1, phase_nids[0], 0.0, 0.2 if stp == 1 else 0.4, 0.2, 1.0, 0.0, 0.0])
-                        w.writerow(["LOP2_COMMIT", stp, 1, 1, 0, "GP", 1, 1, 0.0, 1.0 if stp == 1 else 1.2, 0.0, 0.0, 0.0, 0.0])
-                ctrl_mod.sl.parse_ascii_fil_nodal_u_rf = lambda _p: [
-                    {"step": 1, "increment": 1, "U": {rp_nid: (0.0, 0.05753526875958086)}, "RF": {rp_nid: (0.0, hold_rf2_kN)}},
-                    {"step": 2, "increment": 1, "U": {rp_nid: (0.0, 0.06753526875958086)}, "RF": {rp_nid: (0.0, 3.80)}},
+                    for stp, dmap, eq, hmap in ((1, dh, eq_hold, eq_hold["h_trial"]), (2, da, eq_adv, ha)):
+                        if stp == 1 and omit_hold_commit:
+                            continue
+                        for idx_n, nid in enumerate(phase_nids, start=1):
+                            lamv = eq["lam"][nid] + (hold_lam_shift if stp == 1 else 0.0)
+                            row = ["LOP2_COMMIT", stp, 1, 1, 0, "NODE", idx_n, nid, dmap[nid], dmap[nid], dmap[nid], 1.0, lamv, lamv]
+                            w.writerow(row)
+                            if duplicate_commit and stp == 1 and nid == 1:
+                                w.writerow(row)
+                        for idx_g, gk in enumerate(gp_keys):
+                            if drop_gp and stp == 1 and idx_g == 0:
+                                continue
+                            hv = float("nan") if (nonfinite_h and stp == 2 and idx_g == 0) else hmap[gk]
+                            w.writerow(["LOP2_COMMIT", stp, 1, 1, 0, "GP", gk[0], gk[1], hv, hv, 0.0, 0.0, 0.0, 0.0])
+
+                def _fil_entry(stp, eq, dmap, rf_ov=None, lam_sh=0.0):
+                    u_rec = {nid: (eq["u"][nid][0], eq["u"][nid][1], dmap[nid], eq["lam"][nid] + lam_sh) if nid in dmap else tuple(eq["u"][nid]) for nid in nodes}
+                    rf_rec = dict(eq["rf"])
+                    if rf_ov is not None:
+                        rf_rec[999999] = (0.0, rf_ov)
+                    return {"step": stp, "increment": 1, "U": u_rec, "RF": rf_rec}
+
+                return [
+                    _fil_entry(1, eq_hold, dh, rf_ov=hold_rf2_override, lam_sh=hold_lam_shift),
+                    _fil_entry(2, eq_adv, da),
                 ]
 
-            orig_fil = ctrl_mod.sl.parse_ascii_fil_nodal_u_rf
+            orig_fil = sl.parse_ascii_fil_nodal_u_rf
             try:
-                _write_syn_outputs(4.15)  # -0.67% diff -> pass
-                ok_res = ctrl_mod.evaluate_hold_and_continuation_results(
-                    recv_inp, run_dir, "SYN",
-                    0.05753526875958086, 4.178104169212716,
-                    0.12019417314058958, 0.009987123251905951,
-                    0.12003270525372967, 0.010001816050840296,
+                # 1. Positive control: MUST PASS all frozen residuals, bounds, coverage, spatial growth
+                r0 = os.path.join(td, "pos")
+                fil0 = _build_run(r0)
+                sl.parse_ascii_fil_nodal_u_rf = lambda _p, _recs=fil0: _recs
+                pos = ctrl_mod.evaluate_hold_and_continuation_results(
+                    inp_p, r0, "SYN_N2", u2_hold, donor_rf2, 0.0, 0.0, eq_hold["e_elas"], eq_hold["e_frac"],
+                    target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p,
                 )
-                self.assertTrue(ok_res["hold_gate_passed"])
-                self.assertTrue(ok_res["passed"])
+                self.assertTrue(pos["passed"], pos["reasons"])
+                self.assertTrue(pos["eligible_for_next_donor"])
+                self.assertTrue(pos["spatial_growth_passed"])
+                self.assertEqual(pos["energy_audit_CASE3_ENERGY_01"]["status"], "OPEN")
 
-                _write_syn_outputs(3.80)  # -9.05% diff -> fail Hold gate
-                bad_res = ctrl_mod.evaluate_hold_and_continuation_results(
-                    recv_inp, run_dir, "SYN",
-                    0.05753526875958086, 4.178104169212716,
-                    0.12019417314058958, 0.009987123251905951,
-                    0.12003270525372967, 0.010001816050840296,
-                )
-                self.assertFalse(bad_res["hold_gate_passed"])
-                self.assertFalse(bad_res["passed"])
+                # 2-11. Ten negative controls
+                neg_cases = [
+                    ("excess_hold_force_diff", {"hold_rf2_override": donor_rf2 * 0.90}),
+                    ("excess_residual", {"hold_lam_shift": 1.0e-3}),
+                    ("missing_commit", {"omit_hold_commit": True}),
+                    ("duplicate_commit", {"duplicate_commit": True}),
+                    ("incomplete_gp_coverage", {"drop_gp": True}),
+                    ("raw_bound_viol_hold", {"hold_d_override": {1: 1.01}}),
+                    ("healing_viol_hold", {"hold_d_override": {4: -0.005}}),
+                    ("nonfinite_h", {"nonfinite_h": True}),
+                    ("absent_spatial_growth", {"adv_d_override": dict(eq_hold["d"]), "adv_h_override": dict(eq_hold["h_trial"])}),
+                    ("incomplete_sta", {"sta_completed": False}),
+                ]
+                for tag, kw in neg_cases:
+                    rd = os.path.join(td, "neg_" + tag)
+                    fil_d = _build_run(rd, **kw)
+                    sl.parse_ascii_fil_nodal_u_rf = lambda _p, _recs=fil_d: _recs
+                    bad = ctrl_mod.evaluate_hold_and_continuation_results(
+                        inp_p, rd, "SYN_N2", u2_hold, donor_rf2, 0.0, 0.0, eq_hold["e_elas"], eq_hold["e_frac"],
+                        target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p,
+                    )
+                    self.assertFalse(bad["passed"], "Expected fail for %s" % tag)
+                    self.assertFalse(bad["eligible_for_next_donor"], "Expected ineligible for %s" % tag)
             finally:
-                ctrl_mod.sl.parse_ascii_fil_nodal_u_rf = orig_fil
+                sl.parse_ascii_fil_nodal_u_rf = orig_fil
+
+    def test_sequential_campaign_controller_n3_disabled_and_gates(self):
+        ctrl_mod = _load_mod("test_pkg312_r1_ctrl2", os.path.join(SRC_DIR, "hpc_controller.py"))
+        self.assertFalse(ctrl_mod.Case3SequentialCampaignController.LIVE_N3_N5_ENABLED)
+        with tempfile.TemporaryDirectory() as td:
+            ctrl = ctrl_mod.Case3SequentialCampaignController(td, max_cycles=4)
+            self.assertFalse(ctrl.n3_to_n5_live_enabled)
+            # Blocked when N3-N5 progression disabled
+            r_dis = ctrl.prepare_next_cycle_from_accepted_donor(
+                2,
+                os.path.join(EVIDENCE_N1_DIR, "PK_C3_STAGE_N1_C0_CONSTR.inp"),
+                os.path.join(EVIDENCE_N1_DIR, "PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz"),
+                enable_live_n3_n5=True,
+            )
+            self.assertTrue(r_dis["stopped"])
+            self.assertIn("LIVE_N3_N5_DISABLED", r_dis["reason"])
+
+            # Even if live progression is explicitly toggled in a synthetic test, missing predecessor audit blocks it
+            ctrl.LIVE_N3_N5_ENABLED = True
+            ctrl.n3_to_n5_live_enabled = True
+            r_no_aud = ctrl.prepare_next_cycle_from_accepted_donor(
+                2,
+                os.path.join(EVIDENCE_N1_DIR, "PK_C3_STAGE_N1_C0_CONSTR.inp"),
+                os.path.join(EVIDENCE_N1_DIR, "PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz"),
+                predecessor_audit_json_path=None,
+                enable_live_n3_n5=True,
+            )
+            self.assertTrue(r_no_aud["stopped"])
+            self.assertEqual(r_no_aud["reason"], "MISSING_PREDECESSOR_SCIENTIFIC_AUDIT")
+
+            bad_aud = os.path.join(td, "bad_aud.json")
+            with open(bad_aud, "w", encoding="utf-8") as f:
+                json.dump({"passed": False, "eligible_for_next_donor": False, "hold_gate_passed": False}, f)
+            r_bad_aud = ctrl.prepare_next_cycle_from_accepted_donor(
+                2,
+                os.path.join(EVIDENCE_N1_DIR, "PK_C3_STAGE_N1_C0_CONSTR.inp"),
+                os.path.join(EVIDENCE_N1_DIR, "PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz"),
+                predecessor_audit_json_path=bad_aud,
+                enable_live_n3_n5=True,
+            )
+            self.assertTrue(r_bad_aud["stopped"])
+            self.assertEqual(r_bad_aud["reason"], "PREDECESSOR_SCIENTIFIC_AUDIT_NOT_PASSED")
 
 
 if __name__ == "__main__":

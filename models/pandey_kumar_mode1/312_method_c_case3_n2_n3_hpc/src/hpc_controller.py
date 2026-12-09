@@ -1,22 +1,22 @@
 # -*- coding: utf-8 -*-
 """
-hpc_controller.py (Package 312)
-===============================
+hpc_controller.py (Package 312 R1)
+==================================
 Compute Cluster 2019 (mlogin01.cluster / mmaster02) HPC artifact builder,
-N2 Hold + Continuation evaluator, and bounded sequential multi-cycle N3+
-campaign controller.
+frozen-residual scientific evaluator (REV312-B01..B08), fail-closed watchdog/
+datacheck receipt integration (REV312-B06), authentic F1852 marking visualizer
+(REV312-B10), and gated sequential multi-cycle controller (REV312-B07).
 
 Design invariants:
-  - Zero unauthorized PBS submissions; generates ready PBS scripts, manifest,
-    and staging bundle for bounded Muse + user review prior to execution;
-  - Uses /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc (verified active
-    8.7 TB PanFS/NFSv4 mount on mlogin01; /scratch9 is currently unmounted);
-  - Preserves dual-channel notifications (-m abe + job_notifications.sh),
-    hard /home/ execution guard (exit 88), module load gcc/11.4.0 intel/2024.2.0
-    python/gcc/11.4.0/3.11.7 abaqus/2023, 7200s accepted-increment watchdog,
-    and automatic_retry=false once-only accounting;
-  - Enforces strict Hold gate (|Delta RF2| <= 5.0%, residuals, exact raw [0,1])
-    and HardenedCase3CycleTracker stop conditions across N2..N5 (cycle_cap=4).
+  - Zero unauthorized PBS submissions; live N3-N5 progression disabled until
+    independent N2 scientific acceptance.
+  - Operator execution entrypoint routes exclusively through
+    scripts/hpc/Invoke-Mode1Execution.ps1 (adapter mode1-case3-methodc-v1)
+    on verified /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc.
+  - Combined Step-1-Hold + Step-2-Advance N2 solve is explicitly classified as
+    BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE:
+    any Step-1-Hold failure renders Step-2-Advance rejected and ineligible as an
+    N3 donor.
 """
 
 from __future__ import division, print_function
@@ -40,6 +40,7 @@ if REPO_ROOT not in sys.path:
 if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 
+from conformal_f1852_remesher import evaluate_f1852_marking
 from state_transfer_and_deck import (
     EXPECTED_N1_INP_SHA256,
     EXPECTED_N1_NPZ_SHA256,
@@ -71,6 +72,103 @@ sl = sn.sl
 v3r2 = sl.v3r2
 
 REMOTE_RUN_DIR_DEFAULT = "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc"
+FROZEN_ACC = {
+    "phase_stationarity_inf_max_kNmm": 1.0e-6,
+    "projection_residual_inf_max_kNmm": 1.0e-6,
+    "mechanical_free_dof_inf_max_kN": 1.0e-7,
+    "mechanical_dirichlet_rf_inf_max_kN": 1.0e-7,
+    "mechanical_rp_coupling_abs_max_kN": 1.0e-7,
+    "mpc_kinematic_error_max_mm": 1.0e-12,
+    "damage_feasibility_tolerance": 1.0e-7,
+    "common_point_healing_max": 1.0e-7,
+    "hold_force_rel_pct_max": 5.0,
+    "hold_u2_err_max_mm": 1.0e-6,
+}
+
+
+def _connected_damage_front(nodes, quads, tris, d_by_nid, thresh=0.5, notch_x=10.0, notch_y=70.0):
+    """Compute notch-connected d >= thresh element cluster, connected tip_x, and max radius."""
+    all_elems = {}
+    all_elems.update(quads)
+    all_elems.update(tris)
+    node_to_elems = {}
+    active_elems = set()
+    seed_elems = set()
+    for eid, conn in all_elems.items():
+        if max(float(d_by_nid[n]) for n in conn) >= thresh:
+            active_elems.add(eid)
+            for n in conn:
+                node_to_elems.setdefault(n, set()).add(eid)
+                x, y = nodes[n]
+                if x <= notch_x + 0.35 and abs(y - notch_y) <= 0.60 and float(d_by_nid[n]) >= thresh:
+                    seed_elems.add(eid)
+
+    connected = set()
+    queue = sorted(seed_elems)
+    while queue:
+        cur = queue.pop(0)
+        if cur in connected:
+            continue
+        connected.add(cur)
+        for n in all_elems[cur]:
+            for nb in node_to_elems.get(n, ()):
+                if nb in active_elems and nb not in connected:
+                    queue.append(nb)
+
+    conn_nodes = sorted(set(n for eid in connected for n in all_elems[eid] if float(d_by_nid[n]) >= thresh))
+    if not conn_nodes:
+        return {
+            "connected_elements": sorted(connected),
+            "connected_elem_count": 0,
+            "connected_node_count": 0,
+            "connected_tip_x_mm": None,
+            "connected_tip_y_mm": None,
+            "connected_max_radial_mm": 0.0,
+        }
+    tip_nid = max(conn_nodes, key=lambda n: (nodes[n][0], -abs(nodes[n][1] - notch_y)))
+    max_rad = max(math.hypot(nodes[n][0] - notch_x, nodes[n][1] - notch_y) for n in conn_nodes)
+    return {
+        "connected_elements": sorted(connected),
+        "connected_elem_count": len(connected),
+        "connected_node_count": len(conn_nodes),
+        "connected_tip_x_mm": float(nodes[tip_nid][0]),
+        "connected_tip_y_mm": float(nodes[tip_nid][1]),
+        "connected_max_radial_mm": float(max_rad),
+    }
+
+
+def _load_initial_transferred_state(recv_inp_path, transferred_state_npz_path, phase_nids, expected_gp_keys):
+    """Load exact transferred h_mapped and lb_mapped arrays to initialize Hold audit."""
+    if transferred_state_npz_path is None:
+        base = recv_inp_path[:-4] if recv_inp_path.lower().endswith(".inp") else recv_inp_path
+        candidate = base + "_transferred_state.npz"
+        if os.path.isfile(candidate):
+            transferred_state_npz_path = candidate
+
+    if not transferred_state_npz_path or not os.path.isfile(transferred_state_npz_path):
+        raise ValueError("Missing mandatory transferred state NPZ (%r) for initial Hold state" % transferred_state_npz_path)
+
+    z = np.load(transferred_state_npz_path)
+    p_nids = [int(n) for n in z["phase_nids"]]
+    if set(p_nids) != set(phase_nids):
+        raise ValueError("Transferred state phase_nids mismatch vs receiver deck")
+    lb_mapped = {}
+    for n, v in zip(p_nids, z["lb_mapped"]):
+        fv = float(v)
+        if not math.isfinite(fv):
+            raise ValueError("Non-finite lb_mapped for node %d" % n)
+        lb_mapped[n] = fv
+
+    gp_pairs = [(int(e), int(k)) for e, k in zip(z["gp_eids"], z["gp_kpts"])]
+    if set(gp_pairs) != expected_gp_keys:
+        raise ValueError("Transferred state GP keys mismatch vs receiver deck (%d != %d)" % (len(gp_pairs), len(expected_gp_keys)))
+    h_mapped = {}
+    for gk, hv in zip(gp_pairs, z["h_mapped"]):
+        fh = float(hv)
+        if not math.isfinite(fh):
+            raise ValueError("Non-finite h_mapped at GP %s" % (gk,))
+        h_mapped[gk] = fh
+    return h_mapped, lb_mapped
 
 
 def evaluate_hold_and_continuation_results(
@@ -84,30 +182,65 @@ def evaluate_hold_and_continuation_results(
     mapped_e_elas_kNmm,
     mapped_e_frac_kNmm,
     target_delta_u2_mm=0.01,
+    transferred_state_npz_path=None,
+    acc_thresholds=None,
 ):
     """
-    Evaluate completed receiver job (Step-1-Hold + Step-2-Advance) against ALL frozen
-    scientific acceptance gates, chronological signed energy decomposition, and
-    N3 donor eligibility.
+    Fail-closed frozen scientific evaluation of combined N2 Step-1-Hold + Step-2-Advance:
+      - Requires STA successful completion & exact unique FIL + energy + LOP2_COMMIT records;
+      - Runs frozen sl.audit_full_geometry_case3_increment at EVERY accepted increment;
+      - Enforces exact nodal (phase_nids) and GP coverage, finite values, duplicate rejection,
+        history monotonicity (dH >= -1e-12), chronological + Hold/Advance raw [0,1] bounds,
+        and mapped-vs-Hold/Advance irreversibility (<= 1e-7);
+      - Enforces notch-connected spatial crack-front propagation at Advance terminal state;
+      - Explicitly marks Advance rejected and donor-ineligible whenever Step-1-Hold fails;
+      - Computes complete chronological CASE3-ENERGY-01 (OPEN) signed energy decomposition.
     """
+    acc = dict(FROZEN_ACC)
+    if acc_thresholds:
+        acc.update(acc_thresholds)
+
     mesh = sl.parse_case3_mesh_and_sets_from_inp(recv_inp_path)
     nodes, quads, tris, nsets = mesh["nodes"], mesh["quads"], mesh["tris"], mesh["nsets"]
     phase_nids = sorted(set(n for c in list(quads.values()) + list(tris.values()) for n in c))
+    phase_set = set(phase_nids)
+    expected_gp_keys = set((e, g) for e in quads for g in range(1, 5)) | set((e, 1) for e in tris)
     props_mat = (0.2850, 0.002280, 210.0, 0.30, 1.0e-7)
 
     sta_p = os.path.join(run_dir, job_prefix + ".sta")
-    dat_p = os.path.join(run_dir, job_prefix + ".dat")
     fil_p = os.path.join(run_dir, job_prefix + ".fil")
     eng_p = os.path.join(run_dir, "uel_energy_balance.csv")
     snap_p = os.path.join(run_dir, "uel_rollback_snapshots.csv")
 
+    reasons = []
+    try:
+        h_init, lb_mapped = _load_initial_transferred_state(
+            recv_inp_path, transferred_state_npz_path, phase_nids, expected_gp_keys
+        )
+    except Exception as exc:
+        return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": [str(exc)]}
+
     sta_info = v3r2.parse_authoritative_sta_rows(sta_p)
     accepted_sta = sta_info["rows"]
+    if not sta_info.get("completed_successfully"):
+        reasons.append("Analysis .sta missing 'THE ANALYSIS HAS COMPLETED SUCCESSFULLY'")
+    if not accepted_sta:
+        return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Empty accepted STA increments"]}
+
     eng_rows = v3r2.parse_energy_csv_strict(eng_p)
     fil_incs = sl.parse_ascii_fil_nodal_u_rf(fil_p)
-    fil_by_key = {(inc["step"], inc["increment"]): inc for inc in fil_incs if inc["step"] is not None}
+    fil_by_key = {}
+    for inc in fil_incs:
+        if inc.get("step") is None:
+            continue
+        k = (int(inc["step"]), int(inc["increment"]))
+        if k in fil_by_key:
+            return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": ["L0-FIL-01 duplicate (step, increment) %s in ASCII .fil" % (k,)]}
+        fil_by_key[k] = inc
 
     snap_commits_by_key = {}
+    if not os.path.isfile(snap_p):
+        return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": ["Missing uel_rollback_snapshots.csv"]}
     with open(snap_p, "r", encoding="utf-8") as sf:
         for row in csv.DictReader(sf):
             if row["Event"].strip() != "LOP2_COMMIT":
@@ -117,89 +250,358 @@ def evaluate_hold_and_continuation_results(
             kind = row["Kind"].strip()
             if kind == "NODE":
                 nid = int(row["Idx2"])
-                blk["d_comm"][nid] = float(row["Val2"])
-                blk["lb_comm"][nid] = float(row["Val3"])
-                blk["lam_comm"][nid] = float(row["Val6"])
+                if nid in blk["d_comm"]:
+                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": ["Duplicate LOP2_COMMIT NODE record (%s, nid=%d)" % (key, nid)]}
+                d_v, lb_v, lam_v = float(row["Val2"]), float(row["Val3"]), float(row["Val6"])
+                if not (math.isfinite(d_v) and math.isfinite(lb_v) and math.isfinite(lam_v)):
+                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": ["Non-finite LOP2_COMMIT NODE value (%s, nid=%d)" % (key, nid)]}
+                blk["d_comm"][nid] = d_v
+                blk["lb_comm"][nid] = lb_v
+                blk["lam_comm"][nid] = lam_v
             elif kind == "GP":
-                blk["h_comm"][(int(row["Idx1"]), int(row["Idx2"]))] = float(row["Val2"])
+                gk = (int(row["Idx1"]), int(row["Idx2"]))
+                if gk in blk["h_comm"]:
+                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": ["Duplicate LOP2_COMMIT GP record (%s, gp=%s)" % (key, gk)]}
+                h_v = float(row["Val2"])
+                if not math.isfinite(h_v):
+                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": ["Non-finite LOP2_COMMIT GP value (%s, gp=%s)" % (key, gk)]}
+                blk["h_comm"][gk] = h_v
 
     rp_nid = int(nsets["N_RP"][0])
+    lower_set = set(int(x) for x in nsets["N_LOWER_HOLE"])
+    upper_set = set(int(x) for x in nsets["N_UPPER_HOLE"])
+    ub1 = {n: 1.0 for n in phase_nids}
+
+    h_prev = dict(h_init)
+    lb_cur = dict(lb_mapped)
+    d_prev = dict(lb_mapped)
+
     hold_rows = []
     adv_rows = []
     all_rows = []
-    all_gates_ok = True
-    last_h = None
+    hold_residuals_ok = True
+    adv_residuals_ok = True
+    hold_coverage_ok = True
+    adv_coverage_ok = True
+    hold_bounds_ok = True
+    adv_bounds_ok = True
+    hold_irrev_ok = True
+    adv_irrev_ok = True
+    hist_monotonic_ok = True
 
-    for row in accepted_sta:
-        key = (int(row["step"]), int(row["increment"]))
+    hold_inc_energy_gaps = []
+    adv_inc_energy_gaps = []
+    prev_step = None
+    prev_e_elas_for_step = float(mapped_e_elas_kNmm)
+    prev_e_frac_for_step = float(mapped_e_frac_kNmm)
+    prev_u2_for_step = float(donor_u2_mm)
+    prev_rf2_for_step = float(donor_rf2_kN)
+
+    for sta_r in accepted_sta:
+        key = (int(sta_r["step"]), int(sta_r["increment"]))
         fil_r = fil_by_key.get(key)
         eng_r = eng_rows.get(key)
         snap_r = snap_commits_by_key.get(key)
         if not (fil_r and eng_r and snap_r):
-            all_gates_ok = False
+            reasons.append("Missing FIL/energy/LOP2_COMMIT record for accepted increment %s" % (key,))
+            if key[0] == 1:
+                hold_coverage_ok = False
+            else:
+                adv_coverage_ok = False
             continue
-        u2_rp = float(fil_r["U"][rp_nid][1])
-        rf2_rp = float(fil_r["RF"][rp_nid][1])
-        d_vals = list(snap_r["d_comm"].values())
+
+        # Build complete U/RF/d/lam dicts from .fil with non-finite guards
+        u_by_nid, rf_by_nid, d_by_nid, lam_by_nid = {}, {}, {}, {}
+        for nid in nodes:
+            if nid not in fil_r["U"] or len(fil_r["U"][nid]) < 2:
+                reasons.append("Missing FIL U record for node %d at %s" % (nid, key))
+                return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+            uv = fil_r["U"][nid]
+            u1, u2 = float(uv[0]), float(uv[1])
+            if not (math.isfinite(u1) and math.isfinite(u2)):
+                reasons.append("Non-finite U at node %d (%s)" % (nid, key))
+                return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+            u_by_nid[nid] = [u1, u2]
+            if nid in phase_set:
+                if len(uv) < 4:
+                    reasons.append("Missing d/lam in FIL U record for phase node %d at %s" % (nid, key))
+                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+                dv, lv = float(uv[2]), float(uv[3])
+                if not (math.isfinite(dv) and math.isfinite(lv)):
+                    reasons.append("Non-finite d/lam at phase node %d (%s)" % (nid, key))
+                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+                d_by_nid[nid] = dv
+                lam_by_nid[nid] = lv
+            if nid in fil_r["RF"]:
+                rf1, rf2 = float(fil_r["RF"][nid][0]), float(fil_r["RF"][nid][1])
+                if not (math.isfinite(rf1) and math.isfinite(rf2)):
+                    reasons.append("Non-finite RF at node %d (%s)" % (nid, key))
+                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+                rf_by_nid[nid] = (rf1, rf2)
+            else:
+                if nid == rp_nid or nid in lower_set or nid in upper_set:
+                    reasons.append("Missing constrained RF at node %d (%s)" % (nid, key))
+                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+                rf_by_nid[nid] = (0.0, 0.0)
+
+        # Coverage + commit parity check
+        cov_ok = (
+            set(snap_r["d_comm"].keys()) == phase_set
+            and set(snap_r["lb_comm"].keys()) == phase_set
+            and set(snap_r["lam_comm"].keys()) == phase_set
+            and set(snap_r["h_comm"].keys()) == expected_gp_keys
+        )
+        if not cov_ok:
+            reasons.append("Incomplete LOP2_COMMIT coverage at %s (nodes=%d/%d, gp=%d/%d)" % (
+                key, len(snap_r["d_comm"]), len(phase_set), len(snap_r["h_comm"]), len(expected_gp_keys)
+            ))
+            if key[0] == 1:
+                hold_coverage_ok = False
+            else:
+                adv_coverage_ok = False
+            continue
+
+        # Run frozen full-geometry mechanical & phase residual audit
+        aud = sl.audit_full_geometry_case3_increment(
+            nodes, quads, tris, nsets, props_mat, u_by_nid, rf_by_nid, d_by_nid, lam_by_nid,
+            h_prev, lb_cur, ub1, d_prev_by_nid=d_prev, pen_c=1.0,
+            stat_tol=acc["phase_stationarity_inf_max_kNmm"],
+            phi_tol=acc["projection_residual_inf_max_kNmm"],
+            feas_tol=acc["damage_feasibility_tolerance"],
+            mech_tol=acc["mechanical_free_dof_inf_max_kN"],
+        )
+
+        inc_res_ok = (
+            float(aud["max_free_mech_residual_kN"]) <= acc["mechanical_free_dof_inf_max_kN"]
+            and float(aud["max_dirichlet_rf_residual_kN"]) <= acc["mechanical_dirichlet_rf_inf_max_kN"]
+            and float(aud["rp_coupling_residual_kN"]) <= acc["mechanical_rp_coupling_abs_max_kN"]
+            and float(aud["mpc_kinematic_err_mm"]) <= acc["mpc_kinematic_error_max_mm"]
+            and float(aud["stationarity_inf_kNmm"]) <= acc["phase_stationarity_inf_max_kNmm"]
+            and float(aud["phi_inf_kNmm"]) <= acc["projection_residual_inf_max_kNmm"]
+            and float(aud["feasibility_violation"]) <= acc["damage_feasibility_tolerance"]
+        )
+        max_fil_snap_d = max(abs(d_by_nid[n] - snap_r["d_comm"][n]) for n in phase_nids)
+        max_fil_snap_lam = max(abs(lam_by_nid[n] - snap_r["lam_comm"][n]) for n in phase_nids)
+        if max(max_fil_snap_d, max_fil_snap_lam) > 1.0e-6:
+            reasons.append("FIL vs LOP2_COMMIT parity > 1e-6 at %s (d=%.3e, lam=%.3e)" % (key, max_fil_snap_d, max_fil_snap_lam))
+            inc_res_ok = False
+        if not inc_res_ok:
+            reasons.append("Residual threshold exceeded at %s (mech=%.3e, dir=%.3e, rp=%.3e, mpc=%.3e, rd=%.3e, phi=%.3e, feas=%.3e)" % (
+                key, aud["max_free_mech_residual_kN"], aud["max_dirichlet_rf_residual_kN"],
+                aud["rp_coupling_residual_kN"], aud["mpc_kinematic_err_mm"],
+                aud["stationarity_inf_kNmm"], aud["phi_inf_kNmm"], aud["feasibility_violation"],
+            ))
+            if key[0] == 1:
+                hold_residuals_ok = False
+            else:
+                adv_residuals_ok = False
+
+        # Chronological H monotonicity & mapped irreversibility
+        min_dh = min(snap_r["h_comm"][gk] - h_prev[gk] for gk in expected_gp_keys)
+        if min_dh < -1.0e-12:
+            reasons.append("Negative committed GP history increment at %s (min_dh=%.3e)" % (key, min_dh))
+            hist_monotonic_ok = False
+
+        min_d_vs_mapped = min(d_by_nid[n] - lb_mapped[n] for n in phase_nids)
+        min_dd_prev = min(d_by_nid[n] - d_prev[n] for n in phase_nids)
+        if min_d_vs_mapped < -acc["common_point_healing_max"] or min_dd_prev < -acc["common_point_healing_max"]:
+            reasons.append("Damage healing violation at %s (vs_mapped=%.3e, vs_prev=%.3e)" % (key, min_d_vs_mapped, min_dd_prev))
+            if key[0] == 1:
+                hold_irrev_ok = False
+            else:
+                adv_irrev_ok = False
+
+        raw_min_d = float(min(d_by_nid.values()))
+        raw_max_d = float(max(d_by_nid.values()))
+        bounds_ok = (raw_min_d >= 0.0) and (raw_max_d <= 1.0)
+        if not bounds_ok:
+            reasons.append("Exact raw [0,1] violation at %s (min=%.3e, max=%.12f)" % (key, raw_min_d, raw_max_d))
+            if key[0] == 1:
+                hold_bounds_ok = False
+            else:
+                adv_bounds_ok = False
+
+        u2_rp = float(u_by_nid[rp_nid][1])
+        rf2_rp = float(rf_by_nid[rp_nid][1])
+        ee_cur = float(eng_r["e_elastic_kNmm"])
+        ef_cur = float(eng_r["e_fracture_kNmm"])
+        if prev_step is not None and prev_step != key[0]:
+            # Step-2 Advance increments measure incrementally from Step-1 Hold terminal state
+            prev_u2_for_step = hold_rows[-1]["u2_rp_mm"]
+            prev_rf2_for_step = hold_rows[-1]["rf2_rp_kN"]
+            prev_e_elas_for_step = hold_rows[-1]["e_elas_kNmm"]
+            prev_e_frac_for_step = hold_rows[-1]["e_frac_kNmm"]
+
+        dw_i = 0.5 * (prev_rf2_for_step + rf2_rp) * (u2_rp - prev_u2_for_step)
+        de_tot_i = (ee_cur - prev_e_elas_for_step) + (ef_cur - prev_e_frac_for_step)
+        gap_i = dw_i - de_tot_i
+        inc_eng_rec = {
+            "step": key[0],
+            "increment": key[1],
+            "dw_ext_signed_kNmm": float(dw_i),
+            "dw_ext_abs_kNmm": float(abs(dw_i)),
+            "de_total_kNmm": float(de_tot_i),
+            "signed_gap_kNmm": float(gap_i),
+            "abs_gap_kNmm": float(abs(gap_i)),
+        }
+        if key[0] == 1:
+            hold_inc_energy_gaps.append(inc_eng_rec)
+        else:
+            adv_inc_energy_gaps.append(inc_eng_rec)
+
+        prev_step = key[0]
+        prev_u2_for_step, prev_rf2_for_step = u2_rp, rf2_rp
+        prev_e_elas_for_step, prev_e_frac_for_step = ee_cur, ef_cur
+
         rec = {
             "step": key[0],
             "increment": key[1],
             "u2_rp_mm": u2_rp,
             "rf2_rp_kN": rf2_rp,
-            "e_elas_kNmm": float(eng_r["e_elastic_kNmm"]),
-            "e_frac_kNmm": float(eng_r["e_fracture_kNmm"]),
-            "raw_min_d": float(min(d_vals)),
-            "raw_max_d": float(max(d_vals)),
+            "e_elas_kNmm": ee_cur,
+            "e_frac_kNmm": ef_cur,
+            "raw_min_d": raw_min_d,
+            "raw_max_d": raw_max_d,
+            "max_free_mech_residual_kN": float(aud["max_free_mech_residual_kN"]),
+            "max_dirichlet_rf_residual_kN": float(aud["max_dirichlet_rf_residual_kN"]),
+            "rp_coupling_residual_kN": float(aud["rp_coupling_residual_kN"]),
+            "mpc_kinematic_err_mm": float(aud["mpc_kinematic_err_mm"]),
+            "stationarity_inf_kNmm": float(aud["stationarity_inf_kNmm"]),
+            "phi_inf_kNmm": float(aud["phi_inf_kNmm"]),
+            "feasibility_violation": float(aud["feasibility_violation"]),
+            "d_by_nid": d_by_nid,
         }
         all_rows.append(rec)
         if key[0] == 1:
             hold_rows.append(rec)
         elif key[0] == 2:
             adv_rows.append(rec)
-        last_h = snap_r["h_comm"]
+
+        # Advance state from committed solver state
+        h_prev = dict(snap_r["h_comm"])
+        lb_cur = dict(aud["next_lb_by_nid"])
+        d_prev = d_by_nid
 
     if not hold_rows:
-        return {"passed": False, "hold_gate_passed": False, "reasons": ["Missing Step-1-Hold accepted increments"]}
+        return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Missing Step-1-Hold accepted increments"]}
 
     hold_end = hold_rows[-1]
     hold_force_diff_kN = hold_end["rf2_rp_kN"] - float(donor_rf2_kN)
     hold_force_diff_pct = (hold_force_diff_kN / float(donor_rf2_kN)) * 100.0 if donor_rf2_kN != 0 else 0.0
     hold_u2_err_mm = abs(hold_end["u2_rp_mm"] - float(donor_u2_mm))
-    hold_gate_pass = (abs(hold_force_diff_pct) <= 5.0) and (hold_u2_err_mm <= 1.0e-6) and all_gates_ok
+    hold_gate_pass = (
+        abs(hold_force_diff_pct) <= acc["hold_force_rel_pct_max"]
+        and hold_u2_err_mm <= acc["hold_u2_err_max_mm"]
+        and hold_residuals_ok
+        and hold_coverage_ok
+        and hold_bounds_ok
+        and hold_irrev_ok
+        and hist_monotonic_ok
+    )
+
+    if not adv_rows:
+        reasons.append("Missing Step-2-Advance accepted increments")
 
     term = all_rows[-1]
-    raw_bounds_exact = (0.0 <= term["raw_min_d"]) and (term["raw_max_d"] <= 1.0)
+    max_u2_adv = max(r["u2_rp_mm"] for r in adv_rows) if adv_rows else term["u2_rp_mm"]
     target_u2 = float(donor_u2_mm) + float(target_delta_u2_mm)
-    adv_endpoint_pass = bool(adv_rows) and (max(r["u2_rp_mm"] for r in adv_rows) >= target_u2 - 1.0e-4)
+    adv_terminal_u2_ok = bool(adv_rows) and bool(sta_info.get("completed_successfully")) and (term["u2_rp_mm"] >= target_u2 - 1.0e-4)
 
-    # Signed chronological energy decomposition (mapping vs hold vs advance)
-    w_ext_adv = 0.0
-    adv_seq = [hold_end] + adv_rows
-    for i in range(1, len(adv_seq)):
-        w_ext_adv += 0.5 * (adv_seq[i - 1]["rf2_rp_kN"] + adv_seq[i]["rf2_rp_kN"]) * (
-            adv_seq[i]["u2_rp_mm"] - adv_seq[i - 1]["u2_rp_mm"]
-        )
+    hold_front = _connected_damage_front(nodes, quads, tris, hold_end["d_by_nid"], thresh=0.5)
+    term_front = _connected_damage_front(nodes, quads, tris, term["d_by_nid"], thresh=0.5)
+    new_conn_elems = sorted(set(term_front["connected_elements"]) - set(hold_front["connected_elements"]))
+    delta_tip_x = (
+        (term_front["connected_tip_x_mm"] - hold_front["connected_tip_x_mm"])
+        if (term_front["connected_tip_x_mm"] is not None and hold_front["connected_tip_x_mm"] is not None)
+        else 0.0
+    )
+    delta_rad = term_front["connected_max_radial_mm"] - hold_front["connected_max_radial_mm"]
+    spatial_growth_ok = (len(new_conn_elems) > 0) and ((delta_tip_x > 1.0e-4) or (delta_rad > 1.0e-3))
+    if not spatial_growth_ok:
+        reasons.append("No connected spatial crack-front propagation beyond Hold state (new_elems=%d, dtip_x=%.4e mm, drad=%.4e mm)" % (len(new_conn_elems), delta_tip_x, delta_rad))
+
+    if not hold_gate_pass:
+        reasons.append("Step-1-Hold failed; combined solve is diagnostic only and Step-2-Advance is rejected/ineligible as next donor")
+
+    adv_gate_pass = (
+        hold_gate_pass
+        and adv_terminal_u2_ok
+        and spatial_growth_ok
+        and adv_residuals_ok
+        and adv_coverage_ok
+        and adv_bounds_ok
+        and adv_irrev_ok
+        and hist_monotonic_ok
+        and bool(sta_info.get("completed_successfully"))
+    )
+
+    adv_w_ext_signed = sum(x["dw_ext_signed_kNmm"] for x in adv_inc_energy_gaps)
+    adv_w_ext_abs = sum(x["dw_ext_abs_kNmm"] for x in adv_inc_energy_gaps)
+    adv_sum_abs_gaps = sum(x["abs_gap_kNmm"] for x in adv_inc_energy_gaps)
+    adv_max_abs_gap = max((x["abs_gap_kNmm"] for x in adv_inc_energy_gaps), default=0.0)
+    adv_de_elas = term["e_elas_kNmm"] - hold_end["e_elas_kNmm"]
+    adv_de_frac = term["e_frac_kNmm"] - hold_end["e_frac_kNmm"]
+    adv_signed_gap = adv_w_ext_signed - (adv_de_elas + adv_de_frac)
+
+    hold_sum_abs_gaps = sum(x["abs_gap_kNmm"] for x in hold_inc_energy_gaps)
+    hold_max_abs_gap = max((x["abs_gap_kNmm"] for x in hold_inc_energy_gaps), default=0.0)
+
+    def _strip_d(r):
+        return {k: v for k, v in r.items() if k != "d_by_nid"}
 
     return {
-        "passed": bool(hold_gate_pass and adv_endpoint_pass and raw_bounds_exact and all_gates_ok),
+        "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+        "passed": bool(adv_gate_pass),
+        "eligible_for_next_donor": bool(adv_gate_pass),
+        "advance_rejected_by_hold_gate": bool(not hold_gate_pass),
+        "sta_completed_successfully": bool(sta_info.get("completed_successfully")),
         "hold_gate_passed": bool(hold_gate_pass),
-        "adv_endpoint_passed": bool(adv_endpoint_pass),
-        "raw_bounds_exact_0_1": bool(raw_bounds_exact),
-        "hold_terminal": hold_end,
+        "hold_residuals_ok": bool(hold_residuals_ok),
+        "hold_coverage_ok": bool(hold_coverage_ok),
+        "hold_bounds_ok": bool(hold_bounds_ok),
+        "hold_irrev_ok": bool(hold_irrev_ok),
+        "adv_endpoint_passed": bool(adv_terminal_u2_ok),
+        "spatial_growth_passed": bool(spatial_growth_ok),
+        "adv_residuals_ok": bool(adv_residuals_ok),
+        "adv_coverage_ok": bool(adv_coverage_ok),
+        "adv_bounds_ok": bool(adv_bounds_ok),
+        "adv_irrev_ok": bool(adv_irrev_ok),
+        "hist_monotonic_ok": bool(hist_monotonic_ok),
+        "hold_terminal": _strip_d(hold_end),
         "hold_force_diff_kN": float(hold_force_diff_kN),
         "hold_force_diff_pct": float(hold_force_diff_pct),
         "hold_u2_err_mm": float(hold_u2_err_mm),
-        "continuation_terminal": term,
-        "energy_decomposition_kNmm": {
-            "mapping_delta_e_elas": float(mapped_e_elas_kNmm) - float(donor_e_elas_kNmm),
-            "mapping_delta_e_frac": float(mapped_e_frac_kNmm) - float(donor_e_frac_kNmm),
-            "hold_delta_e_elas": hold_end["e_elas_kNmm"] - float(mapped_e_elas_kNmm),
-            "hold_delta_e_frac": hold_end["e_frac_kNmm"] - float(mapped_e_frac_kNmm),
-            "advance_signed_w_ext": float(w_ext_adv),
-            "advance_delta_e_elas": term["e_elas_kNmm"] - hold_end["e_elas_kNmm"],
-            "advance_delta_e_frac": term["e_frac_kNmm"] - hold_end["e_frac_kNmm"],
+        "continuation_terminal": _strip_d(term),
+        "max_u2_reached_mm": float(max_u2_adv),
+        "terminal_u2_rp_mm": float(term["u2_rp_mm"]),
+        "spatial_crack_front": {
+            "hold_connected_tip_x_mm": hold_front["connected_tip_x_mm"],
+            "terminal_connected_tip_x_mm": term_front["connected_tip_x_mm"],
+            "delta_connected_tip_x_mm": float(delta_tip_x),
+            "delta_connected_radial_mm": float(delta_rad),
+            "hold_connected_elem_count": hold_front["connected_elem_count"],
+            "terminal_connected_elem_count": term_front["connected_elem_count"],
+            "new_connected_d_ge_05_elems_count": len(new_conn_elems),
         },
-        "last_h_count": len(last_h) if last_h else 0,
+        "energy_audit_CASE3_ENERGY_01": {
+            "status": "OPEN",
+            "mapping_delta_e_elas_kNmm": float(mapped_e_elas_kNmm) - float(donor_e_elas_kNmm),
+            "mapping_delta_e_frac_kNmm": float(mapped_e_frac_kNmm) - float(donor_e_frac_kNmm),
+            "mapping_delta_e_total_kNmm": (float(mapped_e_elas_kNmm) + float(mapped_e_frac_kNmm)) - (float(donor_e_elas_kNmm) + float(donor_e_frac_kNmm)),
+            "hold_delta_e_elas_kNmm": hold_end["e_elas_kNmm"] - float(mapped_e_elas_kNmm),
+            "hold_delta_e_frac_kNmm": hold_end["e_frac_kNmm"] - float(mapped_e_frac_kNmm),
+            "hold_sum_abs_inc_gaps_kNmm": float(hold_sum_abs_gaps),
+            "hold_max_abs_inc_gap_kNmm": float(hold_max_abs_gap),
+            "advance_signed_w_ext_kNmm": float(adv_w_ext_signed),
+            "advance_abs_w_ext_kNmm": float(adv_w_ext_abs),
+            "advance_delta_e_elas_kNmm": float(adv_de_elas),
+            "advance_delta_e_frac_kNmm": float(adv_de_frac),
+            "advance_signed_gap_kNmm": float(adv_signed_gap),
+            "advance_sum_abs_inc_gaps_kNmm": float(adv_sum_abs_gaps),
+            "advance_max_abs_inc_gap_kNmm": float(adv_max_abs_gap),
+            "advance_abs_gap_over_abs_work_pct": float((adv_sum_abs_gaps / adv_w_ext_abs) * 100.0) if adv_w_ext_abs > 0 else 0.0,
+        },
+        "reasons": reasons,
     }
 
 
@@ -211,8 +613,10 @@ def write_n2_hpc_bundle(
     inp_name="PK_C3_STAGE_N2_C1_CONSTR.inp",
 ):
     """
-    Generate Compute Cluster 2019 PBS scripts, job notifications copy, and bounded
-    manifest M1_MC_C3_STAGE_N2_AUTHORIZATION.json (0 PBS submissions executed).
+    Generate Compute Cluster 2019 PBS scripts with n2_execution_guard.py watchdog &
+    authenticated datacheck binding, plus manifest M1_MC_C3_STAGE_N2_AUTHORIZATION.json
+    configured for exclusive routing through scripts/hpc/Invoke-Mode1Execution.ps1.
+    (0 PBS submissions executed.)
     """
     os.makedirs(n2_pkg_dir, exist_ok=True)
     uel_src = os.path.join(REPO_ROOT, "models", "pandey_kumar_mode1", "304_method_c_case3_uel_v3_r2", "f42_mixed_uel_v3_r2.for")
@@ -223,6 +627,10 @@ def write_n2_hpc_bundle(
     notif_dst = os.path.join(n2_pkg_dir, "job_notifications.sh")
     shutil.copy2(notif_src, notif_dst)
 
+    guard_src = os.path.join(SRC_DIR, "n2_execution_guard.py")
+    guard_dst = os.path.join(n2_pkg_dir, "n2_execution_guard.py")
+    shutil.copy2(guard_src, guard_dst)
+
     inp_path = os.path.join(n2_pkg_dir, inp_name)
     if not os.path.isfile(inp_path):
         raise FileNotFoundError("Missing N2 receiver deck %s; run build_receiver_cycle_package first" % inp_path)
@@ -231,6 +639,8 @@ def write_n2_hpc_bundle(
 
     pbs_dc_name = "submit_%s.pbs" % dc_job_id
     pbs_solve_name = "submit_%s.pbs" % solve_job_id
+    dc_job_stem = "PK_C3_STAGE_N2_C1_CONSTR_DC"
+    solve_job_stem = "PK_C3_STAGE_N2_C1_CONSTR"
 
     dc_script = """#!/bin/bash
 #PBS -N {dc_job_id}
@@ -260,34 +670,58 @@ if ! type module >/dev/null 2>&1; then
     source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
 fi
 module purge
-module load gcc/11.4.0 intel/2024.2.0 python/gcc/11.4.0/3.11.7 abaqus/2023
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
-ATTEMPT_DIR="${{RUN_DIR}}/attempts/n2_dc_${{PBS_JOBID:-manual}}"
+ATTEMPT_ID="n2_dc_${{PBS_JOBID:-manual}}"
+RES_ID="${{MC3_N2_DC_RESERVATION_ID:-RES_N2_DC_${{ATTEMPT_ID}}}}"
+ATTEMPT_DIR="${{RUN_DIR}}/attempts/${{ATTEMPT_ID}}"
 mkdir -p "${{ATTEMPT_DIR}}"
 cp -p "${{RUN_DIR}}/{inp_name}" "${{ATTEMPT_DIR}}/{inp_name}"
 cp -p "${{RUN_DIR}}/f42_mixed_uel_v3_r2.for" "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for"
 
 python3 - <<'PYEOF'
-import hashlib
+import hashlib, json
 assert hashlib.sha256(open("{inp_name}", "rb").read()).hexdigest().upper() == "{inp_sha}"
 assert hashlib.sha256(open("f42_mixed_uel_v3_r2.for", "rb").read()).hexdigest().upper() == "{uel_sha}"
 PYEOF
 
-cd "${{ATTEMPT_DIR}}"
-abaqus job=PK_C3_STAGE_N2_C1_CONSTR_DC input="{inp_name}" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" datacheck interactive | tee "${{ATTEMPT_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"
+MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_STAGE_N2_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
 
-grep -q "ANALYSIS DATACHECK COMPLETE" "${{ATTEMPT_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
-grep -q "TU Bergakademie Freiberg" "${{ATTEMPT_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg" || true
-if grep -q "\\*\\*\\*ERROR" "${{ATTEMPT_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat" || grep -q "\\*\\*\\*ERROR" "${{ATTEMPT_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"; then
-    echo "DATACHECK_ERROR_FOUND"
-    exit 41
-fi
-cp -p "${{ATTEMPT_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat" "${{RUN_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
-cp -p "${{ATTEMPT_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg" "${{RUN_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"
+cd "${{ATTEMPT_DIR}}"
+python3 "${{RUN_DIR}}/n2_execution_guard.py" run-watchdog \
+  --work-dir "${{ATTEMPT_DIR}}" \
+  --stdout-log "${{ATTEMPT_DIR}}/{dc_job_stem}_stdout.log" \
+  --no-sta-watchdog \
+  --wall-s 3300 \
+  --exec-record "${{ATTEMPT_DIR}}/{dc_job_stem}_exec_record.json" \
+  --attempt-id "${{ATTEMPT_ID}}" \
+  --reservation-id "${{RES_ID}}" \
+  -- abaqus job={dc_job_stem} input="{inp_name}" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" datacheck interactive
+
+python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-datacheck \
+  --attempt-id "${{ATTEMPT_ID}}" \
+  --reservation-id "${{RES_ID}}" \
+  --attempt-dir "${{ATTEMPT_DIR}}" \
+  --dc-job "{dc_job_stem}" \
+  --dc-dat "${{ATTEMPT_DIR}}/{dc_job_stem}.dat" \
+  --dc-msg "${{ATTEMPT_DIR}}/{dc_job_stem}.msg" \
+  --dc-stdout "${{ATTEMPT_DIR}}/{dc_job_stem}_stdout.log" \
+  --attempt-inp "${{ATTEMPT_DIR}}/{inp_name}" \
+  --attempt-uel "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for" \
+  --manifest-sha256 "${{MANIFEST_SHA}}" \
+  --exec-record "${{ATTEMPT_DIR}}/{dc_job_stem}_exec_record.json" \
+  --expected-inp-sha256 "{inp_sha}" \
+  --expected-uel-sha256 "{uel_sha}" \
+  --receipt-out "${{RUN_DIR}}/N2_DATACHECK_RECEIPT.json"
+
+cp -p "${{ATTEMPT_DIR}}/{dc_job_stem}.dat" "${{RUN_DIR}}/{dc_job_stem}.dat"
+cp -p "${{ATTEMPT_DIR}}/{dc_job_stem}.msg" "${{RUN_DIR}}/{dc_job_stem}.msg"
 echo "N2_DATACHECK_COMPLETE"
 """.format(
         dc_job_id=dc_job_id,
+        dc_job_stem=dc_job_stem,
         remote_run_dir=remote_run_dir,
         inp_name=inp_name,
         inp_sha=inp_sha,
@@ -321,28 +755,48 @@ if ! type module >/dev/null 2>&1; then
     source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
 fi
 module purge
-module load gcc/11.4.0 intel/2024.2.0 python/gcc/11.4.0/3.11.7 abaqus/2023
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
-# Precondition: verified N2 datacheck output must exist
-grep -q "ANALYSIS DATACHECK COMPLETE" "${{RUN_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
-
-ATTEMPT_DIR="${{RUN_DIR}}/attempts/n2_solve_${{PBS_JOBID:-manual}}"
+ATTEMPT_ID="n2_solve_${{PBS_JOBID:-manual}}"
+SOLVE_RES_ID="${{MC3_N2_SOLVE_RESERVATION_ID:-RES_N2_SOLVE_${{ATTEMPT_ID}}}}"
+DC_RES_ID="${{MC3_N2_DC_RESERVATION_ID:-}}"
+ATTEMPT_DIR="${{RUN_DIR}}/attempts/${{ATTEMPT_ID}}"
 mkdir -p "${{ATTEMPT_DIR}}"
 cp -p "${{RUN_DIR}}/{inp_name}" "${{ATTEMPT_DIR}}/{inp_name}"
 cp -p "${{RUN_DIR}}/f42_mixed_uel_v3_r2.for" "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for"
+
+MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_STAGE_N2_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
+
+# Precondition: reopen and rehash ALL N2 datacheck receipt artifacts + solve attempt inputs
+python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-solve-precondition \
+  --receipt-path "${{RUN_DIR}}/N2_DATACHECK_RECEIPT.json" \
+  --expected-dc-job "{dc_job_stem}" \
+  --expected-dc-reservation-id "${{DC_RES_ID}}" \
+  --expected-manifest-sha256 "${{MANIFEST_SHA}}" \
+  --solve-attempt-inp "${{ATTEMPT_DIR}}/{inp_name}" \
+  --solve-attempt-uel "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for" \
+  --expected-inp-sha256 "{inp_sha}" \
+  --expected-uel-sha256 "{uel_sha}"
+
+# Combined Step-1-Hold + Step-2-Advance bounded diagnostic solve under 7200s accepted-increment watchdog
 cd "${{ATTEMPT_DIR}}"
-
-python3 - <<'PYEOF'
-import hashlib
-assert hashlib.sha256(open("{inp_name}", "rb").read()).hexdigest().upper() == "{inp_sha}"
-assert hashlib.sha256(open("f42_mixed_uel_v3_r2.for", "rb").read()).hexdigest().upper() == "{uel_sha}"
-PYEOF
-
-abaqus job=PK_C3_STAGE_N2_C1_CONSTR input="{inp_name}" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" interactive | tee "${{ATTEMPT_DIR}}/PK_C3_STAGE_N2_C1_CONSTR_stdout.log"
+python3 "${{RUN_DIR}}/n2_execution_guard.py" run-watchdog \
+  --work-dir "${{ATTEMPT_DIR}}" \
+  --stdout-log "${{ATTEMPT_DIR}}/{solve_job_stem}_stdout.log" \
+  --sta-path "${{ATTEMPT_DIR}}/{solve_job_stem}.sta" \
+  --inactivity-s 7200 \
+  --wall-s 28500 \
+  --exec-record "${{ATTEMPT_DIR}}/{solve_job_stem}_exec_record.json" \
+  --attempt-id "${{ATTEMPT_ID}}" \
+  --reservation-id "${{SOLVE_RES_ID}}" \
+  -- abaqus job={solve_job_stem} input="{inp_name}" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" interactive
 echo "N2_SOLVE_FINISHED"
 """.format(
         solve_job_id=solve_job_id,
+        solve_job_stem=solve_job_stem,
+        dc_job_stem=dc_job_stem,
         remote_run_dir=remote_run_dir,
         inp_name=inp_name,
         inp_sha=inp_sha,
@@ -366,19 +820,31 @@ echo "N2_SOLVE_FINISHED"
     sl_cmd, sl_cmd_sha = _cmd_and_sha(pbs_solve_name)
 
     files_map = {}
-    for fn in (inp_name, "f42_mixed_uel_v3_r2.for", "job_notifications.sh", pbs_dc_name, pbs_solve_name):
+    for fn in (inp_name, "f42_mixed_uel_v3_r2.for", "job_notifications.sh", "n2_execution_guard.py", pbs_dc_name, pbs_solve_name):
         files_map[fn] = compute_sha256(os.path.join(n2_pkg_dir, fn)).lower()
 
     manifest = {
         "batch_name": "M1_MC_C3_STAGE_N2_C1_CONSTR_BATCH",
-        "adapter": "mode1-qualified-batch-v2",
+        "adapter": "mode1-case3-methodc-v1",
+        "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
         "scientific_scope": "MODE1",
-        "technical_stage": "C1-1",
+        "technical_stage": "CASE3_METHOD_C_N2",
+        "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
         "automatic_retry": False,
         "max_submissions": 2,
         "remote_run_dir": remote_run_dir,
         "historical_cumulative_pbs_submissions": 113,
-        "acceptance": "Step-1-Hold |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, frozen residuals, exact raw [0,1] bounds, Step-2-Advance u2=0.06753526875958086 mm.",
+        "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+        "dependency_thresholds": {
+            "datacheck_errors": 0,
+            "uel_sha256_verified": 1,
+        },
+        "required_state_checks": [
+            "datacheck_completed_banner",
+            "license_attribution_verified",
+            "n2_datacheck_receipt_hashed",
+        ],
+        "acceptance": "Step-1-Hold |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds at Hold and Advance, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-2-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
         "files": files_map,
         "jobs": [
             {
@@ -387,24 +853,25 @@ echo "N2_SOLVE_FINISHED"
                 "input": inp_name,
                 "user_subroutine": "f42_mixed_uel_v3_r2.for",
                 "pbs": pbs_dc_name,
-                "datacheck": "PK_C3_STAGE_N2_C1_CONSTR_DC.dat",
+                "datacheck": dc_job_stem + ".dat",
                 "cpus": 1,
                 "memory_gb": 16,
                 "walltime_hours": 1,
                 "queue": "entry_imfdfkmq",
                 "execution": "single-rank serial",
                 "max_submissions": 1,
+                "depends_on": [],
                 "command": dc_cmd,
                 "command_sha256": dc_cmd_sha,
             },
             {
                 "id": solve_job_id,
-                "purpose": "Stage N2 fixed-load Hold (0.057535 mm) + RIKS advance (+0.01 mm -> 0.067535 mm)",
-                "depends_on": dc_job_id,
+                "purpose": "Stage N2 bounded diagnostic combined solve: Step-1-Hold (0.057535 mm) + Step-2-Advance (+0.01 mm -> 0.067535 mm) with retrospective Hold/Advance scientific gate",
+                "depends_on": [dc_job_id],
                 "input": inp_name,
                 "user_subroutine": "f42_mixed_uel_v3_r2.for",
                 "pbs": pbs_solve_name,
-                "datacheck": "PK_C3_STAGE_N2_C1_CONSTR_DC.dat",
+                "datacheck": dc_job_stem + ".dat",
                 "cpus": 1,
                 "memory_gb": 16,
                 "walltime_hours": 8,
@@ -431,16 +898,23 @@ echo "N2_SOLVE_FINISHED"
 
 class Case3SequentialCampaignController(object):
     """
-    Bounded detached multi-cycle adaptive campaign controller for N2 -> N3 -> N4 -> N5.
-    Stops fail-closed at the first failed scientific or execution gate, upon physical
-    plate severance, or upon reaching cycle_cap.
+    Gated multi-cycle adaptive controller for future N3 -> N4 -> N5 progression.
+    Live N3-N5 progression is DISABLED in Package 312 R1 pending verified N2
+    scientific acceptance; even when explicitly enabled later, every cycle
+    requires an authenticated prior scientific PASS audit receipt, matching donor
+    hashes, remaining submission budget, and HardenedCase3CycleTracker approval.
     """
 
-    def __init__(self, campaign_root, max_cycles=4, delta_u2_mm=0.01, remote_run_root=REMOTE_RUN_DIR_DEFAULT):
+    LIVE_N3_N5_ENABLED = False
+
+    def __init__(self, campaign_root, max_cycles=4, delta_u2_mm=0.01, max_pbs_budget=8, remote_run_root=REMOTE_RUN_DIR_DEFAULT):
         self.campaign_root = os.path.abspath(campaign_root)
         self.max_cycles = int(max_cycles)
         self.delta_u2_mm = float(delta_u2_mm)
+        self.max_pbs_budget = int(max_pbs_budget)
+        self.pbs_submissions_planned_or_used = 0
         self.remote_run_root = remote_run_root
+        self.n3_to_n5_live_enabled = False
         self.tracker = n3.HardenedCase3CycleTracker(severance_rf_ratio=0.05)
         self.cycle_records = []
 
@@ -449,11 +923,46 @@ class Case3SequentialCampaignController(object):
         cycle_idx,
         donor_inp_path,
         donor_npz_path,
+        predecessor_audit_json_path=None,
         donor_e_elas_kNmm=None,
         donor_e_frac_kNmm=None,
+        enable_live_n3_n5=False,
     ):
+        if cycle_idx >= 2 and not (self.LIVE_N3_N5_ENABLED and self.n3_to_n5_live_enabled and enable_live_n3_n5):
+            return {"stopped": True, "reason": "LIVE_N3_N5_DISABLED_PENDING_N2_ACCEPTANCE"}
         if cycle_idx > self.max_cycles:
             return {"stopped": True, "reason": "CYCLE_CAP_REACHED (%d)" % self.max_cycles}
+        if self.pbs_submissions_planned_or_used + 2 > self.max_pbs_budget:
+            return {"stopped": True, "reason": "PBS_BUDGET_EXCEEDED (%d/%d)" % (self.pbs_submissions_planned_or_used, self.max_pbs_budget)}
+
+        if not predecessor_audit_json_path or not os.path.isfile(predecessor_audit_json_path):
+            return {"stopped": True, "reason": "MISSING_PREDECESSOR_SCIENTIFIC_AUDIT"}
+        with open(predecessor_audit_json_path, "r", encoding="utf-8") as af:
+            pred = json.load(af)
+        if not (pred.get("passed") is True and pred.get("eligible_for_next_donor") is True and pred.get("hold_gate_passed") is True):
+            return {"stopped": True, "reason": "PREDECESSOR_SCIENTIFIC_AUDIT_NOT_PASSED"}
+
+        exp_inp_sha = pred.get("terminal_inp_sha256")
+        exp_npz_sha = pred.get("terminal_npz_sha256")
+        if exp_inp_sha and compute_sha256(donor_inp_path) != str(exp_inp_sha).upper():
+            return {"stopped": True, "reason": "DONOR_INP_SHA256_MISMATCH"}
+        if exp_npz_sha and compute_sha256(donor_npz_path) != str(exp_npz_sha).upper():
+            return {"stopped": True, "reason": "DONOR_NPZ_SHA256_MISMATCH"}
+
+        cont = pred.get("continuation_terminal") or {}
+        track_res = self.tracker.record_cycle(
+            cycle_idx=cycle_idx - 1,
+            rf2_kN=float(cont.get("rf2_rp_kN", 0.0)),
+            u2_mm=float(cont.get("u2_rp_mm", 0.0)),
+            hold_rel_diff_pct=abs(float(pred.get("hold_force_diff_pct", 0.0))),
+            residuals_ok=bool(pred.get("hold_residuals_ok") and pred.get("adv_residuals_ok")),
+            bounds_ok=bool(pred.get("hold_bounds_ok") and pred.get("adv_bounds_ok")),
+            no_healing_ok=bool(pred.get("hold_irrev_ok") and pred.get("adv_irrev_ok")),
+            hist_ok=bool(pred.get("hist_monotonic_ok")),
+            completed_ok=bool(pred.get("sta_completed_successfully")),
+        )
+        if track_res.get("should_stop"):
+            return {"stopped": True, "reason": "TRACKER_STOP: %s" % track_res.get("stop_reason")}
 
         job_name = "PK_C3_STAGE_N%d_C%d_CONSTR" % (cycle_idx + 1, cycle_idx)
         cycle_dir = os.path.join(self.campaign_root, "cycle_%d_%s" % (cycle_idx, job_name.lower()))
@@ -473,6 +982,7 @@ class Case3SequentialCampaignController(object):
             solve_job_id="M1_MC_C3_N%d_SOLVE" % (cycle_idx + 1),
             inp_name=job_name + ".inp",
         )
+        self.pbs_submissions_planned_or_used += 2
         rec = {
             "cycle_idx": int(cycle_idx),
             "job_name": job_name,
@@ -495,18 +1005,21 @@ def generate_n1_to_n2_figures(
     recv_inp_path,
     out_fig_dir,
 ):
-    """Generate publication-quality before/after mesh, damage, F1852 indicator, and transfer figures."""
+    """Generate publication-quality mesh/damage comparison and authentic F1852 marking + GP H figures."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.collections import PolyCollection
+    from matplotlib.colors import ListedColormap
+    from matplotlib.patches import Patch
 
     os.makedirs(out_fig_dir, exist_ok=True)
     dm = sl.parse_case3_mesh_and_sets_from_inp(donor_inp_path)
     rm = sl.parse_case3_mesh_and_sets_from_inp(recv_inp_path)
     d_npz = np.load(donor_npz_path)
     r_npz = np.load(recv_state_npz_path)
-    audit = json.load(open(recv_audit_json_path, "r", encoding="utf-8"))
+    with open(recv_audit_json_path, "r", encoding="utf-8") as af:
+        audit = json.load(af)
 
     d_map = {int(n): float(v) for n, v in zip(d_npz["phase_nids"], d_npz["d_term"])}
     r_lb = {int(n): float(v) for n, v in zip(r_npz["phase_nids"], r_npz["lb_mapped"])}
@@ -527,7 +1040,7 @@ def generate_n1_to_n2_figures(
         (axes[0, 0], d_polys, d_vals, "N1 Donor Mesh (4,671 elems; Full Plate)", (0, 65), (0, 120)),
         (axes[0, 1], r_polys, r_vals, "N2 Conformal F1852 Receiver (6,360 elems; Full Plate)", (0, 65), (0, 120)),
         (axes[1, 0], d_polys, d_vals, "N1 Donor Zoom Near Crack Tip (12.32, 69.75 mm)", (8.0, 16.0), (66.5, 73.5)),
-        (axes[1, 1], r_polys, r_vals, "N2 Receiver Zoom (core h <= 0.112 mm < l0/2)", (8.0, 16.0), (66.5, 73.5)),
+        (axes[1, 1], r_polys, r_vals, "N2 Receiver Mapped Lower Bound (core h <= 0.112 mm < l0/2)", (8.0, 16.0), (66.5, 73.5)),
     ):
         pc = PolyCollection(polys, array=vals, cmap="inferno", edgecolors="#222222", linewidths=0.25 if xlim[1] < 20 else 0.12)
         pc.set_clim(0.0, 1.0)
@@ -538,36 +1051,64 @@ def generate_n1_to_n2_figures(
         ax.set_title(title, fontsize=10.5)
         ax.set_xlabel("x [mm]")
         ax.set_ylabel("y [mm]")
-        fig.colorbar(pc, ax=ax, fraction=0.046, pad=0.04, label="Phase field / lb")
+        fig.colorbar(pc, ax=ax, fraction=0.046, pad=0.04, label="Phase field / mapped lb")
     fig.suptitle("Case 3 Stage N1 -> N2 Causal F1852 Conformal Mesh Refinement", fontsize=12.5, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.97])
     fig.savefig(fig1, dpi=300)
     plt.close(fig)
 
-    # Figure 2: F1852 Seed/Marked Elements + Transferred GP History H
+    # Figure 2: Authoritative F1852 Seed/Marked Elements + Transferred GP History H (REV312-B10)
     fig2 = os.path.join(out_fig_dir, "fig_n2_f1852_marking_and_gp_transfer.png")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.8), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 5.0), dpi=300)
 
-    seed_set = set(audit["f1852_causal_remeshing"]["seed_core_elements_ge_05"])
+    seed_set = set(int(x) for x in audit["f1852_causal_remeshing"]["seed_core_elements_ge_05"])
+    f1852_eval = evaluate_f1852_marking(dm["nodes"], dm["quads"], dm["tris"], d_map, l0_mm=0.285, h_bg_mm=2.0)
+    marked_set = set(int(x) for x in f1852_eval["marked_elements"])
+    assert len(seed_set) == 55 and set(int(x) for x in f1852_eval["seed_core_elements_ge_05"]) == seed_set
+    assert len(marked_set) == int(audit["f1852_causal_remeshing"]["pass1_marked_elements_count"])
+
     d_elems = list(dm["quads"].items()) + list(dm["tris"].items())
     mark_vals = []
-    for eid, conn in d_elems:
-        md = max(d_map[n] for n in conn)
+    n_seed, n_seed_marked, n_buf, n_unm = 0, 0, 0, 0
+    for eid, _ in d_elems:
         if eid in seed_set:
             mark_vals.append(2.0)
-        elif md >= 0.01:
+            n_seed += 1
+            if eid in marked_set:
+                n_seed_marked += 1
+        elif eid in marked_set:
             mark_vals.append(1.0)
+            n_buf += 1
         else:
             mark_vals.append(0.0)
-    pc1 = PolyCollection([[dm["nodes"][n] for n in c] for _, c in d_elems], array=np.array(mark_vals), cmap="viridis", edgecolors="#333333", linewidths=0.25)
-    pc1.set_clim(0.0, 2.0)
+            n_unm += 1
+
+    discrete_cmap = ListedColormap(["#dfe5ec", "#2b8cbe", "#fdae61"])
+    pc1 = PolyCollection(
+        [[dm["nodes"][n] for n in c] for _, c in d_elems],
+        array=np.array(mark_vals, dtype=np.float64),
+        cmap=discrete_cmap,
+        edgecolors="#333333",
+        linewidths=0.25,
+    )
+    pc1.set_clim(-0.5, 2.5)
     ax1.add_collection(pc1)
     ax1.set_xlim(7.5, 16.5)
     ax1.set_ylim(66.5, 73.5)
     ax1.set_aspect("equal")
-    ax1.set_title("F1852 Causal Marking (55 Seeds d>=0.5, 261 Marked)", fontsize=10.5)
+    ax1.set_title("F1852 Pass-1 Marking: %d Marked (%d Seeds + %d Buffer)" % (len(marked_set), n_seed_marked, n_buf), fontsize=9.8)
     ax1.set_xlabel("x [mm]")
     ax1.set_ylabel("y [mm]")
+    ax1.legend(
+        handles=[
+            Patch(facecolor="#fdae61", edgecolor="#333333", label="Seed d>=0.5 (%d: %d marked + %d fine)" % (n_seed, n_seed_marked, n_seed - n_seed_marked)),
+            Patch(facecolor="#2b8cbe", edgecolor="#333333", label="Marked Buffer Not Seed (%d)" % n_buf),
+            Patch(facecolor="#dfe5ec", edgecolor="#333333", label="Unmarked Not Seed (%d)" % n_unm),
+        ],
+        loc="lower right",
+        fontsize=7.8,
+        framealpha=0.95,
+    )
 
     # Receiver GP history H_mapped per element mean
     h_by_e = {}
@@ -581,7 +1122,7 @@ def generate_n1_to_n2_figures(
     ax2.set_xlim(7.5, 16.5)
     ax2.set_ylim(66.5, 73.5)
     ax2.set_aspect("equal")
-    ax2.set_title("Transferred GP History H (22,392 GPs, 100% cov)", fontsize=10.5)
+    ax2.set_title("Transferred GP History H (22,392 GPs, 100% cov)", fontsize=10.0)
     ax2.set_xlabel("x [mm]")
     ax2.set_ylabel("y [mm]")
     fig.colorbar(pc2, ax=ax2, fraction=0.046, pad=0.04, label="H [kN/mm^2]")

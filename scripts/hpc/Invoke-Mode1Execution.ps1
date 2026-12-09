@@ -41,7 +41,18 @@ $manifestHash=(Get-FileHash $ManifestPath).Hash.ToLowerInvariant()
 $payload=@{files=$batch.files;manifest_sha256=$manifestHash;command_sha256=$batch.jobs[0].command_sha256;submission_queue=$selectedQueue;batch=$batch}|ConvertTo-Json -Depth 30 -Compress
 $code64=Compress64 ([IO.File]::ReadAllBytes((Join-Path $repo 'scripts/hpc/preflight_package49_authorization.py')))
 $data64=Compress64 ([Text.Encoding]::UTF8.GetBytes($payload))
-$remote="python3 /scratch9/pr21vyci/preflight_package49_authorization.py $data64"
+$preflightScript = '/scratch9/pr21vyci/preflight_package49_authorization.py'
+if($batch.remote_run_dir -match '^/scratchtemp/pr21vyci/'){
+    $syncPy = "import base64,gzip,pathlib; p=pathlib.Path('/scratchtemp/pr21vyci/preflight_package49_authorization.py'); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(gzip.decompress(base64.b64decode('$code64')))"
+    $syncRemote = 'python3 -c "' + $syncPy + '"'
+    Push-Location $repo
+    try{
+        $syncOut=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $syncRemote
+        if($LASTEXITCODE -ne 0){throw "Technical preflight deploy failed: $syncOut"}
+    }finally{Pop-Location}
+    $preflightScript='/scratchtemp/pr21vyci/preflight_package49_authorization.py'
+}
+$remote="python3 $preflightScript $data64"
 Push-Location $repo
 try {
  $output=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $remote
