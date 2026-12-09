@@ -1,0 +1,402 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-N2RES-PREP-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "handoff_id":  "HND-METHODC-CASE3-PKG312-N2RES-PREP-20261209-001",
+    "correlation_id":  "HND-METHODC-CASE3-PKG312-N2RES-PREP-20261209-001",
+    "in_reply_to":  "HND-METHODC-CASE3-PKG312-N1RES1427007-REVIEW-20261209-001",
+    "task_id":  "METHOD-C-CASE3-N1-RES-G01-G05-AND-N2-RES-PREP-20261209",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method":  "METHOD_C",
+    "operation":  "method_c_phase2_transfer_reequilibration",
+    "indicator_type":  "F1852_MEASURED_DRIVER",
+    "indicator_role":  "METHOD_C_DRIVER",
+    "causal_evidence_status":  "VERIFIED",
+    "numerical_uncertainty":  "Whether Cycle 2 non-matching receiver PK_C3_N2_RES_INCR_U.inp (12,873 elems, R=3.0 mm causal front halo, h/l0=0.4985 \u003c= 0.5) passes live Abaqus datacheck, achieves monolithic live Step-1-Hold RF2 continuity within \u003c= 5% of donor 3.446433 kN (offline coupled Hold -0.0598%), and extends the connected crack tip ahead of (11.979, 69.835) mm into newly refined N2_RES elements during Step-2-Advance RIKS (du2=+0.025 mm, max_arc=0.05, INC=450) within 16 GB PBS memory and 4 h walltime.",
+    "expected_numerical_result":  "Authenticated M1_MC_C3_N2_RES_DC PASS (0 errors, license4 verified, cumulative 124 -\u003e 125) followed, after dependent approval, by M1_MC_C3_N2_RES_SOLVE Exit 0 achieving Hold RF2 within [3.274111, 3.618755] kN, zero healing \u003c= 1e-7, all 7 residual gates, and verified spatial crack propagation into newly refined N2_RES halo elements (~8.45 GB mem, ~33.6 min walltime).",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "method_c_phase2_transfer_reequilibration",
+                              "numerical_uncertainty":  "Whether Cycle 2 non-matching receiver PK_C3_N2_RES_INCR_U.inp (12,873 elems, R=3.0 mm causal front halo, h/l0=0.4985 \u003c= 0.5) passes live Abaqus datacheck, achieves monolithic live Step-1-Hold RF2 continuity within \u003c= 5% of donor 3.446433 kN (offline coupled Hold -0.0598%), and extends the connected crack tip ahead of (11.979, 69.835) mm into newly refined N2_RES elements during Step-2-Advance RIKS (du2=+0.025 mm, max_arc=0.05, INC=450) within 16 GB PBS memory and 4 h walltime.",
+                              "expected_numerical_result":  "Authenticated M1_MC_C3_N2_RES_DC PASS (0 errors, license4 verified, cumulative 124 -\u003e 125) followed, after dependent approval, by M1_MC_C3_N2_RES_SOLVE Exit 0 achieving Hold RF2 within [3.274111, 3.618755] kN, zero healing \u003c= 1e-7, all 7 residual gates, and verified spatial crack propagation into newly refined N2_RES halo elements (~8.45 GB mem, ~33.6 min walltime).",
+                              "indicator_type":  "F1852_MEASURED_DRIVER",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "causal_evidence_status":  "VERIFIED",
+                              "causal_evidence":  {
+                                                      "donor_sha256":  "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+                                                      "donor_step":  "Step-2 Increment 800 (1427007.mmaster02)",
+                                                      "indicator_frame_range":  "Step-1 Inc 1 through Step-2 Inc 800",
+                                                      "held_out_later_solution":  "Pending live N2_RES continuation (unexecuted offline)",
+                                                      "uses_future_frames":  false,
+                                                      "remesh_time":  0.0467831527177997,
+                                                      "maximum_indicator_time":  0.0467831527177997
+                                                  }
+                          },
+    "commit_sha":  "8e155a2d8a2750bb8cba58211f365961bb1cf5a9",
+    "branch":  "main",
+    "repository":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "pbs_accounting_preserved":  {
+                                     "new_pbs_submissions_during_this_task":  0,
+                                     "cumulative_pbs_submissions":  124,
+                                     "last_pbs_job_id":  "1427007.mmaster02",
+                                     "codex_workstream_b_untouched":  true
+                                 },
+    "rev312_n1res_live_g01_g02_g03_closure":  {
+                                                  "script_path":  "scripts/validation/audit_n1_res_1427007_streaming.py",
+                                                  "script_sha256":  "7EC574B884B43E78C3502317DA000636AE11914A36EEC1FD2B64E2D29969F5C5",
+                                                  "historical_files_preserved_untouched":  [
+                                                                                               "results/validation/evidence_stage_n2_1427007_n1_res_solve/n1_res_1427007_scientific_audit.json",
+                                                                                               "results/validation/evidence_stage_n2_1427007_n1_res_solve/n1_res_1427007_chronological_audit.csv"
+                                                                                           ],
+                                                  "r1_outputs":  {
+                                                                     "audit_json":  "results/validation/evidence_stage_n2_1427007_n1_res_solve/n1_res_1427007_scientific_audit_r1.json",
+                                                                     "audit_json_sha256":  "A5D90DE614B347BA5B3666A231E55D44E51D1190364CF39ADD71943CD0D87282",
+                                                                     "chronological_csv_sha256":  "E8713368A1665B7A5C1D8A96D5A698EF5A9B1E5305D7EF5F1E832F091E42FF26",
+                                                                     "connected_membership_json_sha256":  "BF42B4EBDF218F7532C13383C7804EE66AEA0C04F0C1157591181A70836E968B",
+                                                                     "causal_checkpoint_r1_npz_sha256":  "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+                                                                     "inc800_npz_parity_max_diff":  0,
+                                                                     "accepted_increments_recomputed":  801,
+                                                                     "mlogin01_recompute_runtime_s":  469.8,
+                                                                     "conn_elems_hold_to_terminal":  "169 -\u003e 263",
+                                                                     "active_d_ge_05_elems_terminal":  263,
+                                                                     "terminal_conn_core_h_max_mm":  0.10450943013852591,
+                                                                     "terminal_conn_core_h_over_l0":  0.36669975487202078,
+                                                                     "max_conn_halo_broken_in_972_halo":  0,
+                                                                     "max_active_halo_broken_in_972_halo":  0,
+                                                                     "terminal_buffer_to_coarse_mm":  2.2856045991325464,
+                                                                     "committed_overshoot_incs":  0,
+                                                                     "committed_undershoot_incs":  0,
+                                                                     "diagnostic_fil_1ulp_overshoot_incs":  461,
+                                                                     "max_fil_vs_committed_d_diff":  2.2204460492503131E-16
+                                                                 },
+                                                  "regression_tests":  {
+                                                                           "test_file":  "tests/unit/test_case3_package312_n2_n3_hpc.py",
+                                                                           "test_name":  "test_n1_res_audit_r1_strict_connected_and_active_metrics_regression",
+                                                                           "pytest_result":  "14 passed in 10.95s",
+                                                                           "ps1_bridge_tests":  "ALL 49 CHECKS PASS + ALL THESIS BRIDGE TESTS PASS"
+                                                                       }
+                                              },
+    "rev312_n1res_live_g04_g05_n2_res_preparation":  {
+                                                         "preparation_script":  "scripts/validation/prepare_case3_n2_res_adaptive.py",
+                                                         "preparation_script_sha256":  "1C37C5055CA0D86B549B65DE50A6736E133472135BA9FD10D54823A79993BD8E",
+                                                         "donor_checkpoint_step_inc":  [
+                                                                                           2,
+                                                                                           800
+                                                                                       ],
+                                                         "donor_u2_mm":  0.0467831527177997,
+                                                         "donor_rf2_kN":  3.4464330999219368,
+                                                         "hold_5pct_band_kN":  [
+                                                                                   3.2741114449258397,
+                                                                                   3.6187547549180339
+                                                                               ],
+                                                         "mesh":  {
+                                                                      "donor_elems":  12208,
+                                                                      "receiver_elems":  12873,
+                                                                      "added_elems":  665,
+                                                                      "growth_pct":  5.45,
+                                                                      "receiver_quads":  9487,
+                                                                      "receiver_tris":  3386,
+                                                                      "receiver_phase_nodes":  11405,
+                                                                      "core_h_max_mm":  0.10450943013852591,
+                                                                      "front_halo_h_max_mm":  0.1420610181902526,
+                                                                      "front_halo_h_over_l0":  0.49845971294825481,
+                                                                      "min_gp_detj":  0.00044726541098163882,
+                                                                      "lineage_counts":  {
+                                                                                             "unchanged_n1_front_halo":  891,
+                                                                                             "unchanged_n1_resolved":  7543,
+                                                                                             "unchanged_n1_coarse":  2672,
+                                                                                             "unchanged_n1_far_field":  965,
+                                                                                             "newly_refined_from_n1_coarse":  470,
+                                                                                             "newly_refined_from_n1_front_halo":  282,
+                                                                                             "newly_refined_from_n1_resolved":  13,
+                                                                                             "newly_refined_from_n1_far_field":  37
+                                                                                         },
+                                                                      "lineage_json_sha256":  "D3EA6FAFE05FCFF888856C4CC1FDA875B3A215881EE581AA7F4BADA7A1AFF58C"
+                                                                  },
+                                                         "gp_transfer":  {
+                                                                             "shared_engine":  "scripts/state_transfer/isoparametric_gp_transfer.py",
+                                                                             "shared_engine_sha256":  "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+                                                                             "total_gps":  41334,
+                                                                             "coverage_pct":  100,
+                                                                             "fallback_total_count":  0,
+                                                                             "exceptional_mappings_count":  0,
+                                                                             "extrapolation_count":  828,
+                                                                             "clamped_count":  304,
+                                                                             "max_extrapolation_distance":  0.31698729811098325
+                                                                         },
+                                                         "common_point_no_healing":  {
+                                                                                         "sample_count":  35236,
+                                                                                         "coverage_pct":  100,
+                                                                                         "restart_lb_minus_donor_accepted_d_min":  -9.3706292725315166E-14,
+                                                                                         "offline_equil_d_minus_donor_accepted_d_min":  -2.7977620220553945E-14,
+                                                                                         "violations_lt_neg_1e7":  0,
+                                                                                         "max_abs_u1_diff_mm":  5.4645178049024176E-06,
+                                                                                         "max_abs_u2_diff_mm":  1.1633591186700765E-05
+                                                                                     },
+                                                         "offline_coupled_pdas_hold":  {
+                                                                                           "receiver_hold_rf2_kN":  3.4443717149537361,
+                                                                                           "rel_diff_pct":  -0.0598121277400554,
+                                                                                           "within_5pct_gate":  true,
+                                                                                           "ru_free_max_kN":  3.7747582837255322E-14,
+                                                                                           "stat_inf_kNmm":  2.0816681711721685E-17,
+                                                                                           "phi_inf_kNmm":  7.589415207398531E-18,
+                                                                                           "outer_staggered_picard_iters":  300,
+                                                                                           "outer_staggered_picard_note":  "Hit max_stag=300 under fixed H staggered Picard on softening snap-back state while all PDE/PDAS residuals reached \u003c=3.8e-14; live Abaqus Step-1-Hold uses monolithic Newton-Raphson."
+                                                                                       },
+                                                         "mapping_energy_CASE3_ENERGY_01_OPEN":  {
+                                                                                                     "donor_e_total_kNmm":  0.0874566446369111,
+                                                                                                     "mapped_e_total_kNmm":  0.0874586707039673,
+                                                                                                     "diff_kNmm":  2.0260670562100014E-06,
+                                                                                                     "rel_diff_pct":  0.0023166530852189809
+                                                                                                 },
+                                                         "g05_resource_and_riks_calibration":  {
+                                                                                                   "riks_delta_u2_mm":  0.025,
+                                                                                                   "riks_init_arc":  0.02,
+                                                                                                   "riks_max_arc":  0.05,
+                                                                                                   "advance_inc_limit":  450,
+                                                                                                   "estimated_written_disk_gb":  7.78,
+                                                                                                   "estimated_pbs_cgroup_mem_gb":  8.45,
+                                                                                                   "requested_pbs_mem_gb":  16,
+                                                                                                   "estimated_walltime_min":  33.6,
+                                                                                                   "requested_walltime_hours":  4,
+                                                                                                   "scratchtemp_free_tb":  8.7
+                                                                                               },
+                                                         "verify_only_preflight":  "TECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_DC_READY__SOLVE_PENDING; active jobs=0; login notifications verified; compute delivery=UNRESOLVED"
+                                                     },
+    "execution_request":  {
+                              "requested_jobs":  [
+                                                     {
+                                                         "id":  "M1_MC_C3_N2_RES_DC",
+                                                         "queue":  "entry_imfdfkmq",
+                                                         "cpus":  1,
+                                                         "memory_gb":  16,
+                                                         "walltime_hours":  1,
+                                                         "max_submissions":  1,
+                                                         "expected_cum":  "124 -\u003e 125"
+                                                     },
+                                                     {
+                                                         "id":  "M1_MC_C3_N2_RES_SOLVE",
+                                                         "queue":  "entry_imfdfkmq",
+                                                         "cpus":  1,
+                                                         "memory_gb":  16,
+                                                         "walltime_hours":  4,
+                                                         "max_submissions":  1,
+                                                         "gated_on":  "fresh authenticated DC PASS + N2_DC_SCIENTIFIC_REVIEW"
+                                                     }
+                                                 ],
+                              "authorization_manifest_path":  "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_adaptive/M1_MC_C3_N2_RES_AUTHORIZATION.json",
+                              "authorization_manifest_sha256":  "E036EB8CDE289E586908446EF88AADAD3CDB2BCD2D98836386F30FC2567B0A82",
+                              "inp_sha256":  "A3BB0688F2CC62CC15AF0645BEA8776F9F3E1C5D2FEB80CA94E4631FBD83A69F",
+                              "uel_incr_u_sha256":  "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+                              "automatic_retry":  false
+                          },
+    "image_manifest":  [
+                           {
+                               "id":  "FIG_N1_R1_FIX",
+                               "repo_path":  "results/figures/method_c_case3_n1_res/fig_n1_res_1427007_r1_connected_and_halo_fix.png",
+                               "sha256":  "A3094C2203116DF34E93F8C49E93E9636B324774DD55673F437D4AB4C4A8E0B8",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8e155a2d8a2750bb8cba58211f365961bb1cf5a9/results/figures/method_c_case3_n1_res/fig_n1_res_1427007_r1_connected_and_halo_fix.png",
+                               "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/8e155a2d8a2750bb8cba58211f365961bb1cf5a9/results/figures/method_c_case3_n1_res/fig_n1_res_1427007_r1_connected_and_halo_fix.png"
+                           },
+                           {
+                               "id":  "FIG_N2_RES_PREP",
+                               "repo_path":  "results/figures/method_c_case3_n2_res/fig_n1_res_to_n2_res_lineage_and_hold.png",
+                               "sha256":  "0F0158391E27CB0CA05D229EBC226B8BFA9AF4988AD9B278F224B120BA09B12E",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8e155a2d8a2750bb8cba58211f365961bb1cf5a9/results/figures/method_c_case3_n2_res/fig_n1_res_to_n2_res_lineage_and_hold.png",
+                               "github_raw_url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/8e155a2d8a2750bb8cba58211f365961bb1cf5a9/results/figures/method_c_case3_n2_res/fig_n1_res_to_n2_res_lineage_and_hold.png"
+                           }
+                       ],
+    "next_operation":  {
+                           "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                           "method":  "METHOD_C",
+                           "operation":  "method_c_phase2_transfer_reequilibration",
+                           "numerical_uncertainty":  "Whether Cycle 2 non-matching receiver PK_C3_N2_RES_INCR_U.inp (12,873 elems, R=3.0 mm causal front halo, h/l0=0.4985 \u003c= 0.5) passes live Abaqus datacheck, achieves monolithic live Step-1-Hold RF2 continuity within \u003c= 5% of donor 3.446433 kN (offline coupled Hold -0.0598%), and extends the connected crack tip ahead of (11.979, 69.835) mm into newly refined N2_RES elements during Step-2-Advance RIKS (du2=+0.025 mm, max_arc=0.05, INC=450) within 16 GB PBS memory and 4 h walltime.",
+                           "expected_numerical_result":  "Authenticated M1_MC_C3_N2_RES_DC PASS (0 errors, license4 verified, cumulative 124 -\u003e 125) followed, after dependent approval, by M1_MC_C3_N2_RES_SOLVE Exit 0 achieving Hold RF2 within [3.274111, 3.618755] kN, zero healing \u003c= 1e-7, all 7 residual gates, and verified spatial crack propagation into newly refined N2_RES halo elements (~8.45 GB mem, ~33.6 min walltime).",
+                           "indicator_type":  "F1852_MEASURED_DRIVER",
+                           "indicator_role":  "METHOD_C_DRIVER",
+                           "causal_evidence_status":  "VERIFIED",
+                           "causal_evidence":  {
+                                                   "donor_sha256":  "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+                                                   "donor_step":  "Step-2 Increment 800 (1427007.mmaster02)",
+                                                   "indicator_frame_range":  "Step-1 Inc 1 through Step-2 Inc 800",
+                                                   "held_out_later_solution":  "Pending live N2_RES continuation (unexecuted offline)",
+                                                   "uses_future_frames":  false,
+                                                   "remesh_time":  0.0467831527177997,
+                                                   "maximum_indicator_time":  0.0467831527177997
+                                               }
+                       }
+}
+
+BRIDGE_RULES_SHA256: 2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355
+BRIDGE_POLICY_SHA256: D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80
+---------------- BRIDGE CONTROLLER RULES ----------------
+# Current routing clarification — 6 December 2026
+The policy JSON is authoritative for allowed goal identities. Its primary research goal is
+METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; the older complex-model goal below is historical
+campaign context, not an instruction to replace a request's goal. For user-requested
+document reviews matching ^THESIS_[A-Z0-9_]+_V[1-9][0-9]*$ (including
+THESIS_CHAPTER3_METHODA_V1, THESIS_THREE_WAY_REVIEW_V1, and THESIS_FULL_REVIEW_V1), the
+same guarded transport, correlation, freshness and one-response rules apply. This is a
+separate document-review lane: method THESIS_REVIEW, operation thesis_chapter_review,
+thesis_chapter_correction or wait; indicator_type NOT_APPLICABLE, indicator_role
+DOCUMENT_REVIEW, causal_evidence_status MISSING. Numerical uncertainty and expected result
+describe evidence verification, never invented simulations. A review does not authorize
+HPC, change physics or close any research goal. Match goal_id to the request
+research_contract in both reply and continuation. For COMPLETE, set master_goal_status=COMPLETE
+and provide acceptance evidence; otherwise set master_goal_status=OPEN and MUST include BOTH
+non-empty next_instruction_to_antigravity AND top-level next_operation JSON object (with
+goal_id matching the request, method=THESIS_REVIEW, operation=thesis_chapter_correction|
+thesis_chapter_review|wait, numerical_uncertainty >=12 chars, expected_numerical_result >=12
+chars, indicator_type=NOT_APPLICABLE, indicator_role=DOCUMENT_REVIEW,
+causal_evidence_status=MISSING) — even when decision is APPROVE. Omitting next_operation or
+returning it as a bare string fails validation. Any instruction below to complete the
+Method C demo governs Method C research goals only. Old transactions retain the rules and
+hashes under which they were published.
+# Campaign scope update — 25 November 2026
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+The user supplied HND-METHOD-C-COMPLEX-001 and dispatched a sequential campaign
+of three complex models under Method C: Problem 1 (inclined notch + two holes
+in series), Problem 2 (double notch with cracks growing toward each other), and
+Problem 3 (inclined notch + hole under combined tension + shear).
+Local PC only, 0 PBS, cumulative 73 preserved; do not touch job 1424916.
+Existing force/no-healing thresholds (+/-5% gate) and bitwise frozen UEL
+CE8D5EDC remain unchanged. Narrow damage-following band, cKDTree transfer.
+Commit/push each cycle, publish mesh/damage views with pinned manifests.
+Stall checks: 2-hour increment inactivity, 8-hour cycle limit, 4-hour agent
+progress. Preserve evidence and use guarded review dispatch; no automatic retry.
+Independent review required after each problem before proceeding to the next.
+The master goal is achieved when all three problems are independently reviewed
+and approved. Old transactions retain their original rules/hash, unchanged.
+The historical policy below remains applicable where consistent with this
+explicit user scope update; references limiting scope to previous campaigns
+do not govern this active sequential campaign.
+
+Instructions for Method C incremental adaptive remeshing across load steps with state and history transfer on the Mode-I demonstration case, following the 19 Nov 2026 supervisor meeting.
+# Standing research execution and JOB-FIRST / REPORT-AFTER POLICY
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+
+## Scope and evidence
+- Primary work: Method C incremental adaptive remeshing and state transfer on the Mode-I
+  demonstration benchmark (1x1 mm plate with edge notch and hole ahead of crack line).
+- One shared remeshing engine (F1852 driver: damage envelope when max damage >= 0.5,
+  else native MISESERI only if its audit gate passes). Keep damage and native
+  stress-error provenance distinct. No manually seeded future crack corridors.
+- Fixed-load state transfer re-equilibration (clearing the C5->C6 blocker) and forward crack
+  propagation under advancing load.
+- Method A F1852 on Cases 1/2/3/5 is sufficient per the user's supervisor report;
+  reuse it unchanged. Do not reopen four-case optimization, the L-panel, new
+  benchmarks, validation beyond this demo or the parked uniform 5% error target.
+- Prioritize the unresolved Package 171 C5->C6 fixed-load re-equilibration; test
+  Gauss-point history smoothing as a hypothesis, not an established cause.
+  Then demonstrate crack growth after transfer and multiple incremental remeshes.
+- Loop: solve -> extract SDV1 damage and MISESERI -> evaluate remeshing -> remesh
+  if indicated -> transfer displacement/damage/history -> re-equilibrate at the
+  same load -> advance load. Never skip transfer merely to meet a deadline.
+- Proposed geometry (requires confirmation): 1x1 mm plate, 0.5 mm notch at y=0.5,
+  hole centre (0.75,0.5) mm, r=0.1 mm. Proposed EDGE_PULL loading: u2=0.005 mm,
+  then 4-6 increments to 0.01 mm. Generated artifacts alone do not confirm a proposal.
+- Meeting outputs are authorized: mesh/damage animations, load-displacement,
+  crack-length/load, element-count/load plots and a short write-up/slides for
+  2 Dec 2026 at 13:00 Europe/Berlin. Research freeze 13 Dec 2026; thesis writing
+  follows the freeze, submission 13 Jan 2027. Dates do not waive scientific gates.
+- Inspect authentic artifacts before claims; label DIRECTLY_VERIFIED, REPORTED_ONLY,
+  INFERRED or MISSING. No fabricated hashes, receipts, or links.
+- Every handoff supplies commit-pinned evidence and verifiable numerical audits:
+  load/increment, donor step/frame/time cutoff and hash, transferred fields,
+  source/input/mesh hashes, force and energy continuity, no-healing checks,
+  mesh quality, element count, walltime and CPU cost. Later fields are held out.
+- The reported C4->C5 job 1419269 result (-1.33% force, +0.16% energy, no healing)
+  is a comparison requiring source verification, not a new acceptance threshold
+  or proof that C5->C6 works. Preserve distinct donor/checkpoint identities.
+- Publish state-specific mesh/damage images and numerical audits before review,
+  with repository paths, verified commit-pinned URLs and artifact/source hashes.
+  Reviewers inspect images and corroborate numerical results. Routine unchanged
+  F1852 reuse requires no new Cases 1/2/3/5 meshes. Missing evidence stays MISSING.
+- Fixed-load equilibration, solver Exit0, generated meshes and passing software
+  tests alone do not prove forward propagation or a completed Method C loop.
+  If blocked, report a partial demonstration and its exact unresolved failure.
+
+## Required request/reply contract
+- Canonical machine scope: .agents/scripts/bridge_research_policy.json.
+- AGY request: UTF-8 plain text, first line [BRIDGE_HANDOFF_ID=HND-<unique-id>],
+  next line protocol, then standalone JSON object with matching protocol,
+  correlation_id, task_id and research_contract; evidence follows unchanged.
+- research_contract fields: goal_id from the request research_contract, method and operation from policy,
+  numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role,
+  causal_evidence_status=PLANNED|MISSING|VERIFIED.
+- ChatGPT: return exactly ONE json-fenced JSON object; no prose, headings, tables,
+  citations outside JSON or trailing Finished. Copy protocol/correlation_id/task_id;
+  echo canonical_rules_sha256 from BRIDGE_RULES_SHA256 and the request research_contract goal_id.
+- Independent decision: APPROVE|REJECT|INSUFFICIENT_EVIDENCE only. Include concise
+  review_summary, evidence/gaps, master_goal_status and one precise
+  next_instruction_to_antigravity. If OPEN, top-level next_operation is MANDATORY and MUST
+  be a JSON object (either flat 8-field research_contract or {"research_contract":{...}})
+  matching request goal_id and policy scope; never omit next_operation or send a bare
+  string, even when decision=APPROVE. Supervisors retain action=DIAGNOSE|CONTINUE|WAIT|STOP
+  and instruction too. Put any Finished inside JSON.
+- ChatGPT emits inner review JSON only; Tampermonkey supplies the outer
+  bridge_handoff_id/status/copied_at/response_chars/response wrapper. Validate both
+  identities and freshness. Transport OK is not scientific APPROVE or signed provenance.
+
+## Single-response completion requirement (Muse / ChatGPT)
+- The bridge copies only the FIRST assistant response. Muse / ChatGPT MUST place
+  the complete review AND the executable continuation directive in that FIRST
+  and ONLY assistant message: exactly one json-fenced JSON object, no surrounding
+  prose. Do not send an acknowledgement, progress message, partial review or
+  separate follow-up response. Finish evidence inspection before responding.
+- Include decision, review_summary, evidence/gaps, master_goal_status,
+  next_instruction_to_antigravity and next_operation together in that same object,
+  preserving the protocol, correlation_id, task_id and canonical rules hash.
+  Never promise to provide the next instruction later or require a second reply.
+- While master_goal_status is OPEN, next_instruction_to_antigravity MUST give a
+  concrete bounded next operation, its inputs, measurable completion check and
+  applicable execution limits, AND top-level next_operation MUST be emitted as an 8-field
+  research_contract JSON object (goal_id, method, operation, numerical_uncertainty,
+  expected_numerical_result, indicator_type, indicator_role, causal_evidence_status).
+  Do NOT close the JSON object after next_instruction_to_antigravity without next_operation.
+  A review decision alone is incomplete; APPROVE does not itself allocate PBS submissions
+  or waive gates.
+- If continuation is genuinely blocked, include the exact blocker and resume
+  condition in the SAME response, with the applicable WAIT/STOP instruction.
+  Do not tell AGY to stand by for another assistant message or a manual paste
+  of instructions omitted from the first response.
+- Before sending, verify the single JSON object contains both the review and
+  the next instruction. Treat missing continuation fields as an incomplete reply;
+  preserve it for owner reconciliation, never infer scientific approval or replay
+  an ambiguous transaction automatically.
+
+## Continuation and execution safety
+- While goal <> achieved (master goal OPEN), repeat the complete bridge loop:
+  AGY -> PAD -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_request.ready
+  -> ChatGPT/Muse -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_response.ready
+  -> AGY;
+  send, await matching completed response, validate, apply next operation, repeat.
+  Finished/commit/subtask closeout never means GOAL_COMPLETE. For the Method C demo,
+  completion requires independently reviewed master criteria: fixed-load transfer
+  continuity/no healing under preserved thresholds; forward crack growth after
+  transfer; multiple load increments with multiple remesh/transfer cycles; and
+  authentic mesh/damage/path, response and measured cost evidence. Four historical
+  Method A meshes do not establish Method C completion.
+- Exactly one PAD flow consumer; reuse the visible runtime. Never replay pending
+  requests, responses, locks or ambiguous receipts. Real paste into live composer
+  must arm Tampermonkey; file existence is not proof of send. No extra Enter.
+- Genuine safety/ownership/auth/quota/transport block: preserve transaction and
+  OPEN goal, report exact blocker/resume condition; no blind retries/account rotation.
+- Preserve frozen UEL CE8D5EDC, thresholds, scientific review, registered exact HPC budget,
+  real datacheck/notifications/live resources and once-only accounting. Execute only
+  through scripts/hpc/Invoke-Mode1Execution.ps1. No direct qsub, qdel/qmove, duplicate
+  jobs, blanket batch authorization or administrative human-permit/enrollment loops.
+- Live task/session/history remains in project_coordination/. Technical schema
+  checks never establish numerical acceptance or bypass authenticated controller gates.
+## Rules revision and pending transactions
+- A rules update governs future publications. Preserve every already-published
+  request, embedded rules/hash, packet context, response and lock unchanged.
+  Validate its reply against its original packet context; never silently rehash,
+  rewrite, replay or invent a replacement approval. A stale-policy gate requires
+  explicit reconciliation by the transaction owner, with evidence preserved.
+- This plan does not allocate an unspecified PBS budget. Keep exact named scope,
+  resources, submission cap and consumed count visible before qualified execution.
+Canonical source: .agents/scripts/bridge_rules.txt; deployed copy must match.
+---------------- END BRIDGE CONTROLLER RULES ----------------

@@ -63,6 +63,14 @@ def check(payload):
         require(actual == digest.lower(), 'Staged hash mismatch: ' + name)
         facts[name] = actual
 
+    manifest_filename = payload.get('manifest_filename')
+    if manifest_filename:
+        require(Path(manifest_filename).name == manifest_filename, 'Invalid manifest filename')
+        mpath = RUN / manifest_filename
+        require(mpath.is_file(), 'Missing staged runtime dependency (manifest): ' + manifest_filename)
+        m_actual = hashlib.sha256(mpath.read_bytes()).hexdigest()
+        require(m_actual == payload['manifest_sha256'].lower(), 'Staged manifest hash mismatch: ' + manifest_filename)
+
     batch = payload.get('batch')
     require(batch is not None, 'Batch specification required')
     if batch.get('runtime_source_hashes'):
@@ -94,6 +102,13 @@ def check(payload):
             require(directive in text, 'Batch PBS contract missing: ' + job['pbs'])
         require(subprocess.call(['bash', '-n', str(pbs_path)]) == 0,
                 'Batch PBS syntax failure: ' + job['pbs'])
+        for m_auth in re.findall(r'open\(\s*["\']([A-Za-z0-9_.-]+AUTHORIZATION\.json)["\']', text):
+            ap = RUN / m_auth
+            require(ap.is_file(), 'Missing staged runtime dependency (manifest): ' + m_auth)
+            require(hashlib.sha256(ap.read_bytes()).hexdigest().lower() == payload['manifest_sha256'].lower(),
+                    'Staged manifest hash mismatch: ' + m_auth)
+        for dep in re.findall(r'(?:source|python3?|cp\s+(?:-p\s+)?)\s+["\']?\$\{RUN_DIR\}/([A-Za-z0-9_.-]+)["\']?', text):
+            require((RUN / dep).is_file(), 'Missing staged runtime dependency: ' + dep)
 
     helper = RUN / 'job_notifications.sh'
     require(helper.is_file(), 'Missing staged notification helper')

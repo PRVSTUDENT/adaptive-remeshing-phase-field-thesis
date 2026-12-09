@@ -38,7 +38,7 @@ if($DryRun){
 }
 function Compress64([byte[]]$data){$b=New-Object IO.MemoryStream;$g=New-Object IO.Compression.GZipStream($b,[IO.Compression.CompressionMode]::Compress,$true);try{$g.Write($data,0,$data.Length)}finally{$g.Dispose()};$v=[Convert]::ToBase64String($b.ToArray());$b.Dispose();return $v}
 $manifestHash=(Get-FileHash $ManifestPath).Hash.ToLowerInvariant()
-$payload=@{files=$batch.files;manifest_sha256=$manifestHash;command_sha256=$batch.jobs[0].command_sha256;submission_queue=$selectedQueue;batch=$batch}|ConvertTo-Json -Depth 30 -Compress
+$payload=@{files=$batch.files;manifest_filename=[IO.Path]::GetFileName($ManifestPath);manifest_sha256=$manifestHash;command_sha256=$batch.jobs[0].command_sha256;submission_queue=$selectedQueue;batch=$batch}|ConvertTo-Json -Depth 30 -Compress
 $code64=Compress64 ([IO.File]::ReadAllBytes((Join-Path $repo 'scripts/hpc/preflight_package49_authorization.py')))
 $data64=Compress64 ([Text.Encoding]::UTF8.GetBytes($payload))
 $preflightScript = '/scratch9/pr21vyci/preflight_package49_authorization.py'

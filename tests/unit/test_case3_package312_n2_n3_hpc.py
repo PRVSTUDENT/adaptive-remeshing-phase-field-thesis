@@ -1598,6 +1598,96 @@ exit 1
                 front_mismatch, all_elems, d_field, elem_h, front_halo_set, front_halo_above_half_l0
             )
 
+    def test_preflight_detects_missing_runtime_manifest_and_guard(self):
+        """1427076 recovery: preflight_package49_authorization fails closed on missing manifest/runtime dependencies."""
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest import mock
+        from scripts.hpc import mode1_execution_gate as gate
+        from scripts.hpc import preflight_package49_authorization as pre
+
+        n2_dir = Path(PKG312_DIR) / "n2_res_adaptive"
+        man_p = n2_dir / "M1_MC_C3_N2_RES_R2_AUTHORIZATION.json"
+        batch, man_key, _files = gate.validate_manifest(man_p)
+
+        with tempfile.TemporaryDirectory() as td:
+            scratch = Path(td) / "scratch"
+            scratch.mkdir()
+            home_dir = Path(td) / "home"
+            cfg_p = home_dir / ".config/adaptive-remeshing/notifications.env"
+            cfg_p.parent.mkdir(parents=True, exist_ok=True)
+            cfg_p.write_text("T=1\n", encoding="utf-8")
+
+            for fn in list(batch["files"].keys()) + ["M1_MC_C3_N2_RES_R2_AUTHORIZATION.json"]:
+                (scratch / fn).write_bytes((n2_dir / fn).read_bytes())
+
+            real_path_cls = Path
+            class _ScratchPath(type(Path())):
+                def __new__(cls, *args, **kwargs):
+                    if args and str(args[0]).startswith("/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_res_adaptive"):
+                        rel = str(args[0]).split("/mode1_312_case3_n2_res_adaptive_r2", 1)[-1].lstrip("/")
+                        return real_path_cls(scratch / rel) if rel else real_path_cls(scratch)
+                    return real_path_cls(*args, **kwargs)
+
+            def _fake_run(cmd, **_kw):
+                if cmd[:2] == ["qstat", "-f"]:
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+                if cmd[:2] == ["qstat", "-Qf"]:
+                    return SimpleNamespace(returncode=0, stdout="queue_type = Route\nenabled = True\nstarted = True\nnormal_imfdfkmq\n", stderr="")
+                return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+            def _fake_run_shell(script, expected_status=0):
+                import re as _re
+                m = _re.search(r"export CAPTURE=([^\r\n]+)", script)
+                if m:
+                    cap_p = Path(m.group(1).strip())
+                    if "notify_submitted" in script:
+                        cap_p.write_text(" - SUBMITTED]\n - STARTED]\n - COMPLETED]\n - COMPLETED]\n - FAILED]\n - TERMINATED]\n", encoding="utf-8")
+                    elif "exit 0" in script:
+                        cap_p.write_text(" - COMPLETED]\n", encoding="utf-8")
+                    elif "exit 1" in script:
+                        cap_p.write_text(" - FAILED]\n", encoding="utf-8")
+                    elif "kill -TERM" in script:
+                        cap_p.write_text(" - TERMINATED]\n", encoding="utf-8")
+                return ""
+
+            payload = {
+                "files": batch["files"],
+                "manifest_filename": "M1_MC_C3_N2_RES_R2_AUTHORIZATION.json",
+                "manifest_sha256": man_key,
+                "command_sha256": batch["jobs"][0]["command_sha256"],
+                "submission_queue": "entry_imfdfkmq",
+                "batch": batch,
+            }
+            orig_stat = real_path_cls.stat
+            with mock.patch.object(pre, "Path", _ScratchPath), \
+                 mock.patch.object(pre.subprocess, "run", side_effect=_fake_run), \
+                 mock.patch.object(pre.subprocess, "call", return_value=0), \
+                 mock.patch.object(pre, "run_shell", side_effect=_fake_run_shell), \
+                 mock.patch.object(pre.shutil, "which", return_value="/usr/sbin/sendmail"), \
+                 mock.patch.object(_ScratchPath, "home", return_value=home_dir), \
+                 mock.patch.object(real_path_cls, "stat", lambda self_p, **kw: SimpleNamespace(st_mode=0o100600) if str(self_p).endswith("notifications.env") else orig_stat(self_p, **kw)):
+                # Positive control: all runtime dependencies present
+                ok = pre.check(payload)
+                self.assertTrue(ok["passed"])
+
+                # Negative control 1: missing manifest JSON on scratch (exact 1427076 defect)
+                (scratch / "M1_MC_C3_N2_RES_R2_AUTHORIZATION.json").unlink()
+                with self.assertRaisesRegex(RuntimeError, "Missing staged runtime dependency"):
+                    pre.check(payload)
+
+                # Negative control 2: manifest present with wrong hash
+                (scratch / "M1_MC_C3_N2_RES_R2_AUTHORIZATION.json").write_text("{}", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, "Staged manifest hash mismatch"):
+                    pre.check(payload)
+
+                # Negative control 3: missing manifest detected via PBS regex even without manifest_filename key
+                payload_no_key = dict(payload)
+                payload_no_key.pop("manifest_filename")
+                (scratch / "M1_MC_C3_N2_RES_R2_AUTHORIZATION.json").unlink()
+                with self.assertRaisesRegex(RuntimeError, "Missing staged runtime dependency"):
+                    pre.check(payload_no_key)
+
 
 if __name__ == "__main__":
     unittest.main()
