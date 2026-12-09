@@ -73,7 +73,15 @@ def run_solver_mode(benchmark, implementation, mode, workdir, cpus, abaqus_cmd, 
     if cpus < 1:
         sys.stderr.write("ERROR: --cpus must be >= 1\n")
         return 2
-    cfg = json.load(open(os.path.join(ROOT, CFG_MAP[benchmark]), "r", encoding="utf-8"))
+    try:
+        with open(os.path.join(ROOT, CFG_MAP[benchmark]), "r", encoding="utf-8") as fh:
+            cfg = json.load(fh)
+        sys.path.insert(0, os.path.join(ROOT, "src"))
+        from config_validation import validate_config
+        validate_config(cfg, benchmark, ROOT)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        sys.stderr.write("ERROR: Invalid benchmark configuration: %s\n" % exc)
+        return 2
     abq = shutil.which(abaqus_cmd)
     if not abq:
         sys.stderr.write(f"ERROR: Abaqus executable '{abaqus_cmd}' not found on PATH. Cannot run {benchmark} ({mode}/{implementation}). Use --mode verify-offline for Abaqus-free verification.\n")

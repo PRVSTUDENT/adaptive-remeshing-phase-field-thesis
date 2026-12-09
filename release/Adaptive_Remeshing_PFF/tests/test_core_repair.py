@@ -84,6 +84,21 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
             with open(os.path.join(ROOT, entry['release_path']), 'rb') as fh:
                 self.assertEqual(hashlib.sha256(fh.read()).hexdigest().upper(), entry['release_sha256'], entry['release_path'])
 
+    def test_four_case_configs_validate_and_invalid_geometry_fails(self):
+        import copy
+        sys.path.insert(0, os.path.join(ROOT, 'src'))
+        from config_validation import validate_config
+        for case, rel in run_benchmark.CFG_MAP.items():
+            with open(os.path.join(ROOT, rel), encoding='utf-8') as fh:
+                cfg = json.load(fh)
+            self.assertTrue(validate_config(cfg, case, ROOT))
+            broken = copy.deepcopy(cfg)
+            broken['material']['l0_mm'] = 0
+            with self.assertRaises(ValueError): validate_config(broken, case, ROOT)
+            broken = copy.deepcopy(cfg)
+            broken['implementations']['historical']['uel'] = '../outside.for'
+            with self.assertRaises(ValueError): validate_config(broken, case, ROOT)
+
     def test_environment_never_claims_live_solver_from_path_detection(self):
         from io import StringIO
         with mock.patch.object(run_benchmark.shutil, 'which', return_value='/some/tool'), mock.patch('sys.stdout', new_callable=StringIO) as out:
