@@ -1,0 +1,299 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-DC1426850-REVIEW-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-DC1426850-REVIEW-20261209-001",
+  "task_id": "METHOD-C-CASE3-PKG312-DC1426850-20261209",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "a0edd8478dc22b7da15d54a6bab09e7f80904e56",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE the successful N2 datacheck checkpoint and conditionally approve exactly one dependent N2 Hold and Advance diagnostic solve. Independent inspection confirms the preserved scheduler completion record for job 1426850.mmaster02, the successful datacheck receipt, matching execution record and actual correction of REV312-R3-S01 in Submit-Mode1Batch.ps1. The previous working-directory failure has been overcome. The remaining missing raw DAT, MSG and stdout files must be reopened and verified through the existing authenticated preflight and scientific-review pathway before SOLVE submission. No further broad infrastructure revision is required. Proceed toward authentic numerical results.",
+  "review_questions": {
+    "Q1": {
+      "datacheck_checkpoint": "ACCEPTED_WITH_RAW_EVIDENCE_VERIFICATION_CONDITION",
+      "REV312-R3-S01": "CLOSED_BY_SOURCE_INSPECTION",
+      "REV312-R3-S02": "PARTIALLY_RESOLVED_EXTERNAL_NOTIFICATION_DELIVERY_UNVERIFIED",
+      "explanation": "The scheduler record, datacheck receipt and execution record consistently identify the successful R3 datacheck. The previously missing scientific-review staging operation is now present in the actual PowerShell submission adapter. The targeted regression test executes the submission adapter against a mocked scheduler and scratch filesystem and checks the staged scientific-review document, including missing and tampered document rejection."
+    },
+    "Q2": {
+      "decision": "APPROVE",
+      "authorized_job": "M1_MC_C3_STAGE_N2_SOLVE",
+      "max_new_submissions": 1,
+      "authorization_type": "BOUNDED_DIAGNOSTIC_COMBINED_HOLD_ADVANCE",
+      "conditions": "Authenticate the original raw datacheck artifacts, preserve their exact hashes, materialize the PASS scientific-review document, reconcile the scheduler ledger and satisfy the existing live execution gate.",
+      "n3_n4_n5_authorized": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "REV312-DC-V01",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426850_dc_pass/qstat_xf_1426850.txt",
+      "finding": "The archived scheduler record identifies 1426850.mmaster02, job_state=F, Exit_status=0, exec_host=mnode098/0, run_count=1, CPU time 12 seconds, walltime 17 seconds and memory usage 427556 KB.",
+      "status": "PASS"
+    },
+    {
+      "id": "REV312-DC-V02",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426850_dc_pass/N2_DATACHECK_RECEIPT.json",
+      "finding": "The receipt records passed=true, dc_rc=0, solver_process_exited=true, timed_out_reason=null and an empty reasons array. The PBS identifier, reservation identifier, manifest digest, receiver input digest and UEL digest match the requested R3 execution.",
+      "status": "PASS_RECEIPT_CONTENT"
+    },
+    {
+      "id": "REV312-DC-V03",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426850_dc_pass/PK_C3_STAGE_N2_C1_CONSTR_DC_exec_record.json",
+      "finding": "The execution record independently corroborates the attempt and reservation identity, returncode=0, solver_process_exited=true, descendants_verified_dead=true, timed_out_reason=null and 14.004729 seconds of subprocess walltime.",
+      "status": "PASS"
+    },
+    {
+      "id": "REV312-DC-V04",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/hpc/Submit-Mode1Batch.ps1",
+      "finding": "The SOLVE branch now reads the actual scientific-review file bytes, base64-encodes them, publishes N2_DC_SCIENTIFIC_REVIEW.json to the remote run directory using temporary-file creation and os.replace, checks deployment status and then publishes the associated SOLVE binding before scheduler submission.",
+      "status": "PASS",
+      "closes": "REV312-R3-S01"
+    },
+    {
+      "id": "REV312-DC-V05",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "tests/unit/test_case3_package312_n2_n3_hpc.py",
+      "finding": "The new test_r3_submit_mode1batch_solve_review_staging_and_negative_controls invokes the actual PowerShell submission adapter in an isolated test repository with a mocked guarded SSH transport and scheduler. It asserts the presence and matching hashes of the staged review and binding, verifies the solve precondition and rejects missing and tampered scientific-review files.",
+      "status": "PASS_TEST_IMPLEMENTATION"
+    },
+    {
+      "id": "REV312-DC-V06",
+      "classification": "REPORTED_ONLY",
+      "finding": "36/36 targeted Python tests and all three PowerShell contract suites passed.",
+      "status": "REPORTED_PASS"
+    },
+    {
+      "id": "REV312-DC-V07",
+      "classification": "REPORTED_ONLY",
+      "finding": "Abaqus 2023 completed datacheck with zero errors and ten warning messages. The reported warning breakdown consists of two distorted transition elements, six UEL element-output notices, one RIKS NLGEOM=NO notice and one inactive reference-point DOF warning.",
+      "status": "REPORTED_PASS_WITH_WARNINGS"
+    },
+    {
+      "id": "REV312-DC-V08",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The retrieved datacheck receipt records official TU Bergakademie Freiberg license attribution and license4.imfd.tu-freiberg.de with corroborating_attribution_pass=true. The underlying raw MSG and stdout license lines have not been independently reopened.",
+      "status": "PASS_RECEIPT_CONTENT"
+    },
+    {
+      "id": "REV312-DC-V09",
+      "classification": "INFERRED",
+      "finding": "The scheduler and execution records are consistent with successful correction of the preceding Exit-88 working-directory failure and genuine datacheck execution. This does not establish convergence of the subsequent nonlinear fracture simulation.",
+      "status": "EXECUTION_BLOCKER_OVERCOME"
+    },
+    {
+      "id": "REV312-DC-V10",
+      "classification": "REPORTED_ONLY",
+      "finding": "The R3 authorization manifest and all frozen numerical assets remain unchanged, and the cumulative PBS submission count is 115.",
+      "status": "REPORTED_PRESERVED"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "REV312-DC-G01",
+      "severity": "HIGH",
+      "classification": "MISSING",
+      "blocking_scope": "FINAL_LIVE_SOLVE_PREFLIGHT",
+      "finding": "The raw datacheck DAT, MSG, stdout and PBS log paths returned HTTP 404 through the authenticated repository connector. Inspection of the reviewed commit's changed-file list confirms that the scheduler record, receipt, binding and execution record were committed, but these four raw solver artifacts were not included in that commit.",
+      "required_correction": "Retrieve the original raw artifacts from their authenticated scratch attempt directory. Reopen and hash them against the preserved receipt before submitting SOLVE. Preserve commit-accessible text copies or an evidence archive if repository ignore rules exclude Abaqus output extensions. Record any transformation separately from the original raw byte hashes. Do not rerun datacheck merely to recover artifacts that already exist.",
+      "new_datacheck_required": false
+    },
+    {
+      "id": "REV312-DC-G02",
+      "severity": "MEDIUM",
+      "classification": "REPORTED_ONLY",
+      "blocking_scope": "NUMERICAL_INTERPRETATION",
+      "finding": "Two receiver elements reportedly trigger WarnElemDistorted. Positive minimum Jacobian alone is not sufficient to establish adequate local solution quality.",
+      "required_correction": "Identify the two affected element IDs, their element type, coordinates, aspect ratios, corner angles, Jacobian quality and position relative to the damage core and advancing crack front. Preserve the current receiver mesh for this diagnostic unless an actual invalidity or unacceptable quality defect is identified. Evaluate the warnings against the authentic N2 solution rather than remeshing unnecessarily."
+    },
+    {
+      "id": "REV312-DC-G03",
+      "severity": "MEDIUM",
+      "classification": "MISSING",
+      "blocking_scope": "NOTIFICATION_VERIFICATION_ONLY",
+      "finding": "External compute-node notification delivery remains unresolved. The original PBS notification log was unavailable through the repository connector.",
+      "required_correction": "Preserve actual compute-node notification evidence and confirm delivery when possible. Maintain the existing notification and terminal-trap pathway. Do not duplicate the successful datacheck solely because external Telegram delivery cannot be independently observed."
+    },
+    {
+      "id": "REV312-DC-G04",
+      "severity": "MEDIUM",
+      "classification": "DIRECTLY_VERIFIED_INCONSISTENCY",
+      "blocking_scope": "ARTIFACT_PROVENANCE",
+      "finding": "The submitted adapter SHA-256 is identical to the SHA-256 reported for the previously inspected R3 adapter, although the current source now contains additional scientific-review staging statements absent from the earlier retrieved source.",
+      "required_correction": "Recompute the current Submit-Mode1Batch.ps1 SHA-256 directly from its exact committed bytes and reconcile the reported artifact digest. Preserve the unchanged numerical authorization manifest. Correct metadata rather than altering the verified numerical package. Perform this inexpensive check before SOLVE submission."
+    },
+    {
+      "id": "CASE3-ENERGY-01",
+      "severity": "HIGH",
+      "classification": "MISSING_LIVE_N2_EVIDENCE",
+      "blocking_scope": "FINAL_SCIENTIFIC_QUALIFICATION",
+      "status": "OPEN",
+      "required_correction": "Use the forthcoming authentic N2 chronological solution to distinguish mapping-induced changes, fixed-load redistribution and advancing-step energy discrepancies. Evaluate discrete external work, elastic energy, fracture energy, signed residuals and accumulated absolute residuals separately. Do not declare energy consistency based solely on a small net residual."
+    },
+    {
+      "id": "CASE3-PARALLEL-01",
+      "severity": "HIGH",
+      "classification": "DIRECTLY_VERIFIED_PREVIOUS_REVIEW",
+      "blocking_scope": "MULTICORE_SOLVER_EXECUTION",
+      "status": "OPEN",
+      "required_correction": "Continue isolated thread/process-safety development of the UEL and qualify serial-versus-parallel equivalence before increasing CPU counts. The user permits 16, 32 and 64 CPUs during testing where technically justified, but this specific diagnostic must retain the qualified serial reference configuration."
+    }
+  ],
+  "execution_authorization": {
+    "authorized_job": "M1_MC_C3_STAGE_N2_SOLVE",
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
+    "manifest_sha256": "30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03",
+    "predecessor_pbs_job_id": "1426850.mmaster02",
+    "predecessor_reservation_id": "RES-M1C3-N2-30748E804273-M1_MC_C3_STAGE_N2_DC",
+    "predecessor_receipt_sha256": "4ECB506605FC4662E77C606E8A719C6D67F88D4B998DD97BFDDF420103AD9F85",
+    "max_new_submissions": 1,
+    "historical_cumulative_pbs_submissions": 115,
+    "expected_cumulative_after_authentic_submission": 116,
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 8,
+    "accepted_increment_inactivity_limit_seconds": 7200,
+    "internal_walltime_limit_seconds": 28500,
+    "queue": "entry_imfdfkmq",
+    "maximum_simultaneous_jobs": 1,
+    "automatic_retry": false,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "datacheck_resubmission_authorized": false,
+    "n3_n4_n5_authorized": false,
+    "direct_qsub_authorized": false,
+    "parallel_solver_submission_authorized": false,
+    "required_live_conditions": [
+      "Reopen and verify all six predecessor receipt artifacts against their original hashes.",
+      "Reconcile the current submission adapter digest with its exact committed bytes.",
+      "Confirm the scheduler completion record and predecessor reservation.",
+      "Materialize N2_DC_SCIENTIFIC_REVIEW.json with actual verified evidence and required quantitative metrics.",
+      "Confirm the existing datacheck reservation is consumed and the dependent SOLVE has not already been submitted.",
+      "Verify the live scheduler, license, compiler, frozen input, UEL, scratch directory and notification conditions.",
+      "Require the compute-side guard to authenticate the staged scientific-review document and receipt before Abaqus launch."
+    ]
+  },
+  "scientific_review_materialization": {
+    "path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+    "required_scientific_review": "PASS",
+    "batch_manifest_sha256": "30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03",
+    "predecessor_pbs_job_id": "1426850.mmaster02",
+    "predecessor_reservation_id": "RES-M1C3-N2-30748E804273-M1_MC_C3_STAGE_N2_DC",
+    "datacheck_receipt_sha256": "4ECB506605FC4662E77C606E8A719C6D67F88D4B998DD97BFDDF420103AD9F85",
+    "terminal_exit_status": 0,
+    "expected_evidence_hashes": {
+      "dat": "4850c842c099bc76a03ad2541d43993e0206a23954cf6487c7f93e4e4e082e1d",
+      "msg": "46228b62801639aad1f99febcfa05f00dd4b3ce0f5ab697c847220ba5becbfe3",
+      "stdout": "253df0443f7baf8d749326a5e4d0a261a204b5b0d0bcdba975ac660e6cafa2c5",
+      "exec_record": "d55c6488c60e534026258121b76133af20fd71e804d005fa6db11579f75b8f66",
+      "inp": "8e745d66ee68effc27468205fd56e417a18b08423b249822bfd46bf49c669690",
+      "uel": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e"
+    },
+    "condition": "These are the expected hashes obtained from the preserved receipt, not newly computed independent byte hashes. Materialize PASS only after reopening and verifying the original artifacts. Do not copy expected metrics into an observed-result field without verification."
+  },
+  "numerical_acceptance_targets": {
+    "donor": {
+      "step": 2,
+      "increment": 214,
+      "displacement_mm": 0.05753526875958086,
+      "reaction_force_kN": 4.178104169212716,
+      "physical_elements": 4671
+    },
+    "receiver": {
+      "physical_elements": 6360,
+      "reported_gp_count": 22392,
+      "frozen_mesh_and_transfer_required": true
+    },
+    "hold": {
+      "displacement_mm": 0.05753526875958086,
+      "reaction_force_relative_tolerance_percent": 5.0,
+      "reaction_force_lower_kN": 3.96919896075208,
+      "reaction_force_upper_kN": 4.387009377673352,
+      "constant_displacement_at_every_accepted_increment": true,
+      "full_equilibrium_audit_required": true,
+      "complete_history_and_damage_coverage_required": true
+    },
+    "advance": {
+      "target_displacement_mm": 0.06753526875958086,
+      "endpoint_tolerance_mm": 0.0001,
+      "connected_spatial_crack_growth_required": true,
+      "reject_advance_if_hold_fails": true
+    },
+    "preserved_residual_thresholds": {
+      "mechanical_residual_max_kN": 1e-7,
+      "dirichlet_residual_max_kN": 1e-7,
+      "reference_point_residual_max_kN": 1e-7,
+      "mpc_kinematic_error_max_mm": 1e-12,
+      "phase_stationarity_max_kNmm": 1e-6,
+      "phase_projection_residual_max_kNmm": 1e-6,
+      "damage_feasibility_tolerance": 1e-7,
+      "mapped_damage_healing_tolerance": 1e-7,
+      "gp_history_decrement_tolerance": 1e-12
+    },
+    "raw_phase_field_bounds": [0.0, 1.0],
+    "automatic_next_donor_eligibility": false,
+    "CASE3_ENERGY_01": "OPEN",
+    "numerical_status": "PENDING_AUTHENTIC_SOLVE"
+  },
+  "post_solve_evidence_requirements": [
+    "Authentic PBS terminal record and resource accounting.",
+    "Actual Abaqus DAT, MSG, STA, FIL and available ODB evidence.",
+    "Complete committed nodal displacement, phase-field and Gauss-point history records.",
+    "Chronological accepted-increment mechanical and constrained phase-field residual audits.",
+    "Donor versus mapped versus equilibrated damage comparisons at common spatial points.",
+    "Fixed-load reaction-force continuity and displacement verification at every accepted Hold increment.",
+    "Connected crack-front evolution during Advance, excluding disconnected damage islands.",
+    "Separate mapping, Hold and Advance work-energy ledgers with signed and absolute discrepancies.",
+    "State-specific mesh and damage plots, including the two reported distorted elements.",
+    "Measured solver walltime, CPU time, memory, cutbacks, iterations and accepted increments.",
+    "Exact source, input, transfer, output and audit hashes.",
+    "Explicit independent donor eligibility assessment before any subsequent adaptive cycle."
+  ],
+  "development_directive": {
+    "code_validation_freeze_target": "2026-12-13",
+    "final_thesis_submission": "2027-01-13",
+    "primary_priority": "Actual numerical testing and substantive scientific improvements.",
+    "production_simulations_after_december_13": true,
+    "established_benchmark_ids": [1, 2, 3, 5],
+    "additional_test_cpu_counts_permitted_by_user": [4, 8, 16, 32, 64],
+    "parallel_qualification_required": true,
+    "preserve_serial_reference": true,
+    "preserve_historical_method_a_and_method_c_results": true,
+    "preserve_job_1424916": true,
+    "continue_thesis_documentation": true,
+    "avoid_unnecessary_infrastructure_redesign": true,
+    "blanket_submission_authorization": false
+  },
+  "instruction": "Complete the inexpensive raw-artifact and adapter-digest verification conditions, then immediately execute the single dependent N2 diagnostic SOLVE through the existing qualified pathway. The successful datacheck need not be repeated. Focus subsequent research on physical and numerical acceptance rather than additional infrastructure expansion.",
+  "next_instruction_to_antigravity": "Preserve successful datacheck job 1426850.mmaster02 and its consumed reservation. Reopen the original DAT, MSG, stdout, execution record, input and UEL artifacts from the authentic scratch attempt, verify all hashes against receipt 4ECB506605FC4662E77C606E8A719C6D67F88D4B998DD97BFDDF420103AD9F85, confirm zero errors, official university licensing and the actual warning breakdown, and preserve accessible raw evidence copies. Recompute the actual Submit-Mode1Batch.ps1 digest and reconcile the stale or inconsistent reported digest without modifying the frozen numerical manifest. Materialize the authenticated N2_DC_SCIENTIFIC_REVIEW.json PASS record with the existing required metrics, evidence hashes and predecessor identities. Once those checks pass, immediately execute exactly one M1_MC_C3_STAGE_N2_SOLVE through scripts/hpc/Invoke-Mode1Execution.ps1 using unchanged R3 manifest 30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03, 1 CPU, 16 GB, 8 hours, entry_imfdfkmq, maximum_simultaneous_jobs=1, 7200-second accepted-increment inactivity limit and automatic_retry=false. Advance cumulative submissions from 115 to 116 only after authentic scheduler acceptance. Do not repeat datacheck or alter its provenance. Identify and assess the two reported distorted elements without unnecessarily regenerating the receiver mesh. Preserve and evaluate all accepted Hold and Advance increments using the established equilibrium, damage, history, bounds and spatial crack-propagation gates. If Hold fails, reject the complete combined diagnostic as a donor regardless of subsequent solver progress. Publish full chronological energy accounting with CASE3-ENERGY-01 remaining OPEN until scientifically resolved. While the solve is queued or running, prioritize isolated energy-consistency analysis and parallel UEL safety development. Do not submit N3-N5 or multicore solver jobs under this approval. After terminal execution, commit authentic raw evidence, numerical audits and mesh/damage figures, and dispatch the independent numerical acceptance review. If the solve fails, preserve the exact failure state and diagnose the actual numerical cause without automatic retry. Maintain the December 13 code-finalization target and January 13 thesis submission objective.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The corrected N2 datacheck has completed successfully according to mutually consistent scheduler, receipt and execution records. Actual fixed-load equilibrium after conformal remeshing, constrained damage irreversibility, connected crack propagation and advancing-step energy consistency remain unverified.",
+    "expected_numerical_result": "Execute exactly one qualified dependent N2 diagnostic solve, preserving cumulative PBS accounting from 115 to 116. Demonstrate fixed-load Hold reaction force between 3.96919896075208 and 4.387009377673352 kN at displacement 0.05753526875958086 mm, followed by connected forward crack propagation toward 0.06753526875958086 mm under all unchanged residual, irreversibility, phase-field bound and chronological energy audit requirements.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "Independent review examined the commit-pinned scheduler record, datacheck receipt, execution record, correction report, actual PowerShell submission adapter, new regression-test implementation and changed-file list. The raw DAT, MSG, stdout and PBS log files could not be retrieved at their stated repository paths. Their actual byte hashes, warning contents and notification logs were therefore not independently recomputed or inspected. Regression results remain reported rather than independently executed. The current adapter source confirms the staging correction, but the reported adapter digest requires reconciliation. No live HPC action, source mutation, numerical binary verification or donor-frame provenance reconstruction was performed. The continuation deliberately uses causal_evidence_status=PLANNED. This conditional approval authorizes a bounded diagnostic execution, not final scientific acceptance of Method C.",
+  "completion_status": {
+    "independent_datacheck_review": "FINISHED",
+    "datacheck_execution": "SUCCESSFUL",
+    "REV312_R3_S01": "CLOSED_BY_SOURCE_INSPECTION",
+    "dependent_solve": "APPROVED_CONDITIONALLY",
+    "additional_datacheck": "NOT_REQUIRED",
+    "fixed_load_reequilibration": "PENDING",
+    "forward_crack_propagation": "PENDING",
+    "CASE3_ENERGY_01": "OPEN",
+    "parallel_execution_qualification": "OPEN",
+    "multiple_corrected_adaptive_cycles": "PENDING",
+    "final_code_release": "OPEN",
+    "master_goal": "OPEN"
+  }
+}

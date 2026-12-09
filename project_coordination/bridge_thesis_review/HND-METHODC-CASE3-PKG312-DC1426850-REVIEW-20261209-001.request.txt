@@ -1,0 +1,112 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-DC1426850-REVIEW-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-DC1426850-REVIEW-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-DC1426850-REVIEW-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-R3-20261209-001",
+  "task_id": "METHOD-C-CASE3-PKG312-DC1426850-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "commit_sha": "a0edd8478dc22b7da15d54a6bab09e7f80904e56",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "dc_1426850_verification": {
+    "pbs_job_id": "1426850.mmaster02",
+    "reservation_id": "RES-M1C3-N2-30748E804273-M1_MC_C3_STAGE_N2_DC",
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
+    "manifest_sha256": "30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03",
+    "scheduler_state": "F",
+    "exit_status": 0,
+    "exec_host": "mnode098/0",
+    "cput": "00:00:12",
+    "walltime": "00:00:17",
+    "mem_used": "427556kb",
+    "cumulative_pbs_submissions": 115,
+    "compiler": "ifort 2021.13.0 compiled & linked f42_mixed_uel_v3_r2.for cleanly",
+    "license_attribution": "TECHNISCHE UNIVERSITAET BERGAKADEMIE FREIBERG under license from Dassault Systemes or its subsidiary. (license4.imfd.tu-freiberg.de, 5 tokens, 132/300 available)",
+    "datacheck_banner": "ANALYSIS DATACHECK COMPLETE WITH 10 WARNING MESSAGES ON THE DAT FILE (0 ***ERROR: 2 WarnElemDistorted conformal elements with min_gp_detj=0.0007547>0, 6 *ELEMENT OUTPUT UEL notices, 1 RIKS NLGEOM=NO notice matching N1, 1 RP inactive DOF1 notice)",
+    "receipt_sha256": "4ECB506605FC4662E77C606E8A719C6D67F88D4B998DD97BFDDF420103AD9F85",
+    "evidence_hashes": {
+      "dat": "4850c842c099bc76a03ad2541d43993e0206a23954cf6487c7f93e4e4e082e1d",
+      "msg": "46228b62801639aad1f99febcfa05f00dd4b3ce0f5ab697c847220ba5becbfe3",
+      "stdout": "253df0443f7baf8d749326a5e4d0a261a204b5b0d0bcdba975ac660e6cafa2c5",
+      "exec_record": "d55c6488c60e534026258121b76133af20fd71e804d005fa6db11579f75b8f66",
+      "inp": "8e745d66ee68effc27468205fd56e417a18b08423b249822bfd46bf49c669690",
+      "uel": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e"
+    },
+    "compute_notification_note_REV312_R3_S02": "notify_start and notification_install_terminal_trap ran under set -euo pipefail with exit 0 in pbs_M1_MC_C3_STAGE_N2_DC.log (073CC83D...); external Telegram UI delivery cannot be verified from login node so compute_node_delivery remains UNRESOLVED unless externally confirmed."
+  },
+  "rev312_r3_s01_closure": {
+    "submit_mode1batch_ps1_sha256": "E895DBE2591C4772A25C04D8750DF7E3ED8C67B7BB63A017AC59F181F27892E8",
+    "test_file_sha256": "17F6BAF5FF85135A4AB1EFE97024E91F157C078C51C00964F5EAAF9B70C3BD30",
+    "adapter_staging_test": "test_r3_submit_mode1batch_solve_review_staging_and_negative_controls executes real Submit-Mode1Batch.ps1 SOLVE branch, verifies atomic upload of N2_DC_SCIENTIFIC_REVIEW.json + M1_MC_C3_SOLVE_BINDING.json, passes verify_solve_precondition, and rejects tampered or missing review files.",
+    "pytest_result": "36 passed (0 failed, 0 skipped)",
+    "ps1_suites": "test_agy_policy.ps1 PASS; test_bridge_research_contract.ps1 ALL 49 CHECKS PASS; test_bridge_thesis_review.ps1 PASS",
+    "r3_manifest_untouched": true
+  },
+  "artifact_manifest": [
+    {
+      "path": "docs/validation/METHOD_C_CASE3_PKG312_1426850_DC_REPORT.md",
+      "sha256": "66A3651A08A978BBFB618C9D277BD70A9219D3B03B654C3BF56E8B0425395F21",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a0edd8478dc22b7da15d54a6bab09e7f80904e56/docs/validation/METHOD_C_CASE3_PKG312_1426850_DC_REPORT.md"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426850_dc_pass/N2_DATACHECK_RECEIPT.json",
+      "sha256": "4ECB506605FC4662E77C606E8A719C6D67F88D4B998DD97BFDDF420103AD9F85",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a0edd8478dc22b7da15d54a6bab09e7f80904e56/results/validation/evidence_stage_n2_1426850_dc_pass/N2_DATACHECK_RECEIPT.json"
+    },
+    {
+      "path": "scripts/hpc/Submit-Mode1Batch.ps1",
+      "sha256": "E895DBE2591C4772A25C04D8750DF7E3ED8C67B7BB63A017AC59F181F27892E8",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a0edd8478dc22b7da15d54a6bab09e7f80904e56/scripts/hpc/Submit-Mode1Batch.ps1"
+    },
+    {
+      "path": "tests/unit/test_case3_package312_n2_n3_hpc.py",
+      "sha256": "17F6BAF5FF85135A4AB1EFE97024E91F157C078C51C00964F5EAAF9B70C3BD30",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a0edd8478dc22b7da15d54a6bab09e7f80904e56/tests/unit/test_case3_package312_n2_n3_hpc.py"
+    }
+  ],
+  "bounded_execution_request": {
+    "authorized_job_requested": "M1_MC_C3_STAGE_N2_SOLVE",
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
+    "manifest_sha256": "30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03",
+    "predecessor_dc_job": "1426850.mmaster02",
+    "max_new_submissions": 1,
+    "historical_cumulative_pbs_submissions": 115,
+    "expected_cumulative_after_n2_solve": 116,
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 8,
+    "queue": "entry_imfdfkmq",
+    "maximum_simultaneous_jobs": 1,
+    "automatic_retry": false,
+    "n3_n4_n5_authorized": false
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "M1_MC_C3_STAGE_N2_DC (1426850.mmaster02) compiled f42_mixed_uel_v3_r2.for cleanly and passed Abaqus 2023 datacheck under official university licensing, and REV312-R3-S01 is closed and tested; however, N2 fixed-load Hold equilibrium continuity at u2=0.05753526875958086 mm, connected Advance crack growth toward 0.06753526875958086 mm, and CASE3-ENERGY-01 advancing discrepancy remain untested live.",
+    "expected_numerical_result": "Authorize one bounded serial M1_MC_C3_STAGE_N2_SOLVE run on manifest 30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03 via Invoke-Mode1Execution.ps1 (1 CPU, 16 GB, 8h, cumulative 115 -> 116), expecting Step-1-Hold RF2 in [3.96919896075208, 4.387009377673352] kN, frozen residuals, raw [0,1] bounds, irreversibility <= 1e-7, Step-2-Advance connected spatial crack growth toward 0.06753526875958086 mm, and complete CASE3-ENERGY-01 chronological energy decomposition.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+      "donor_step": "Step-2 RIKS increment 214 (terminal accepted N1 donor state, total accepted increments = 234)",
+      "indicator_frame_range": "Step-2 increment 214 only (u2 = 0.05753526875958086 mm)",
+      "held_out_later_solution": "None (terminal N1 donor endpoint u2 = 0.05753526875958086 mm; N2 continuation pending SOLVE approval)",
+      "uses_future_frames": false,
+      "remesh_time": 0.05753526875958086,
+      "maximum_indicator_time": 0.05753526875958086
+    }
+  },
+  "response_schema_note": "If next_operation sets causal_evidence_status='VERIFIED', include the 7-field causal_evidence object; otherwise set causal_evidence_status='PLANNED'.",
+  "review_questions": [
+    "Q1: Accept authentic N2 datacheck 1426850.mmaster02 (Exit_status=0, ANALYSIS DATACHECK COMPLETE 0 errors, official TUBAF license4.imfd.tu-freiberg.de attribution, receipt 4ECB5066...) and confirm REV312-R3-S01 closure at commit a0edd8478dc22b7da15d54a6bab09e7f80904e56?",
+    "Q2: Approve 1 bounded submission for dependent M1_MC_C3_STAGE_N2_SOLVE (1 CPU, 16 GB, 8h, entry_imfdfkmq, automatic_retry=false, cumulative 115 -> 116) on unchanged R3 manifest 30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03 through scripts/hpc/Invoke-Mode1Execution.ps1?"
+  ]
+}
