@@ -71,7 +71,7 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
 
     def test_conventional_does_not_run_mislabeled_coarse_deck(self):
         with tempfile.TemporaryDirectory() as td, mock.patch.object(run_benchmark.shutil, 'which', return_value='abaqus'), mock.patch.object(run_benchmark.subprocess, 'run') as launch:
-            for case in ('Case_1', 'Case_2', 'Case_3', 'Case_4'):
+            for case in ('Case_1', 'Case_3'):
                 self.assertEqual(run_benchmark.run_solver_mode(case, 'historical', 'conventional', td, 1, 'abaqus', None), 8)
             launch.assert_not_called()
 
@@ -98,6 +98,24 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
             broken = copy.deepcopy(cfg)
             broken['implementations']['historical']['uel'] = '../outside.for'
             with self.assertRaises(ValueError): validate_config(broken, case, ROOT)
+
+    def test_historical_conventional_deck_and_uel_pairings(self):
+        import hashlib
+        for case in ('Case_2', 'Case_4'):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as td, mock.patch.object(run_benchmark.shutil, 'which', return_value='abaqus'), mock.patch.object(run_benchmark.subprocess, 'run') as launch:
+                launch.return_value.returncode = 0
+                self.assertEqual(run_benchmark.run_solver_mode(case, 'historical', 'conventional', td, 1, 'abaqus', None), 0)
+                with open(os.path.join(ROOT, run_benchmark.CFG_MAP[case]), encoding='utf-8') as fh: cfg=json.load(fh)['implementations']['conventional']
+                with open(os.path.join(td, case+'_conventional_conventional.inp'), 'rb') as fh: self.assertEqual(hashlib.sha256(fh.read()).hexdigest().upper(), cfg['input_sha256'])
+                with open(os.path.join(td, os.path.basename(cfg['uel'])), 'rb') as fh: self.assertEqual(hashlib.sha256(fh.read()).hexdigest().upper(), cfg['uel_sha256'])
+                launch.assert_called_once()
+
+    def test_conventional_rejects_wrong_uel_without_launching(self):
+        with tempfile.TemporaryDirectory() as td, tempfile.TemporaryDirectory() as source, mock.patch.object(run_benchmark.shutil, 'which', return_value='abaqus'), mock.patch.object(run_benchmark.subprocess, 'run') as launch:
+            bad = os.path.join(source, 'wrong.for')
+            with open(bad, 'w', encoding='utf-8') as fh: fh.write('wrong')
+            self.assertEqual(run_benchmark.run_solver_mode('Case_4', 'historical', 'conventional', td, 1, 'abaqus', bad), 9)
+            launch.assert_not_called()
 
     def test_environment_never_claims_live_solver_from_path_detection(self):
         from io import StringIO

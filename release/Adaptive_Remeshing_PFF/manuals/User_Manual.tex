@@ -23,7 +23,7 @@
 \maketitle
 \tableofcontents
 \section*{Qualification status}
-\textbf{Not ready for supervisor release.} The adaptive and conventional CLI paths currently fail closed. No four-case standalone live qualification has been performed. The offline checks and archived visualizations do not demonstrate a live adaptive cycle. See \texttt{KNOWN\_LIMITATIONS.md} and the qualification matrix for current evidence.
+\textbf{Not ready for supervisor release.} The adaptive CLI fails closed. Conventional Case 2 and Case 4 inputs are staged from hash-verified historical records; standalone live execution remains unverified. Conventional Case 1 and Case 3 remain disabled. No four-case standalone live qualification has been performed. The offline checks and archived visualizations do not demonstrate a live adaptive cycle. See \texttt{KNOWN\_LIMITATIONS.md} and the qualification matrix for current evidence.
 \section{Quick Start (Offline Verification Without Abaqus)}
 All four benchmark reference datasets can be audited and plotted immediately without a solver license:
 \begin{lstlisting}[language=bash]
@@ -40,7 +40,12 @@ The command writes per-case \texttt{visualization\_manifest.json} files, mesh $h
   \item \texttt{--benchmark Case\_4}: Seven-hole plate ($1\times 1\;\text{mm}$, internal repository ID \texttt{Case\_5}).
 \end{itemize}
 \section{Solver execution status}
-The adaptive command is disabled until scientifically qualified production adapters implement extraction, remeshing, transfer, Hold, gates, and continuation. The conventional command is disabled because its configured input decks are coarse adaptive donors. An Abaqus executable or a passing offline check does not change this status.
+The adaptive command is disabled until scientifically qualified production adapters implement extraction, remeshing, transfer, Hold, gates, and continuation. Case 2 and Case 4 conventional commands stage the historical RIKS input and its matching UEL after hash checks. They have only been tested with a subprocess double in this package. Case 1 and Case 3 conventional commands remain disabled because their configured inputs are coarse donors. An Abaqus executable or a passing offline check does not change this status.
+\begin{lstlisting}[language=bash]
+python run_benchmark.py --benchmark Case_2 --mode conventional --cpus 1 --workdir ./work_case2_normal
+python run_benchmark.py --benchmark Case_4 --mode conventional --cpus 1 --workdir ./work_case4_normal
+\end{lstlisting}
+Use fresh work directories. The recorded full runs took about 19.4 and 8.0 hours respectively.
 \section{Standalone Automated Visualization Pipeline}
 \begin{lstlisting}[language=bash]
 python visualization/generate_all_visualizations.py --benchmark all --source reference --output-dir ./outputs --dpi 200 --fps 4
@@ -53,6 +58,7 @@ python visualization/generate_all_visualizations.py --benchmark Case_3 --source 
   \item Exit 5/6: Missing configured UEL or input deck.
   \item Exit 7: Adaptive workflow is incomplete.
   \item Exit 8: Configured conventional deck is a coarse adaptive donor.
+  \item Exit 9: Existing output, or reference deck or UEL hash failure.
   \item Exit 10: \texttt{--strict-complete} requested while historical reference gaps exist.
 \end{itemize}
 \end{document}

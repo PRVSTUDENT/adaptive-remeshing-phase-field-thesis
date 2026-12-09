@@ -7,6 +7,9 @@ Explicitly propagates --cpus, --uel, --abaqus-cmd, and --workdir; never silently
 or returns fake success when Abaqus or required inputs are absent.
 """
 import argparse
+import gzip
+import hashlib
+import tempfile
 import json
 import os
 import shutil
@@ -122,7 +125,42 @@ def run_solver_mode(benchmark, implementation, mode, workdir, cpus, abaqus_cmd, 
     job_name = f"{benchmark}_{impl_key}_{mode}"
     dst_inp = os.path.join(workdir, job_name + ".inp")
     dst_uel = os.path.join(workdir, os.path.basename(uel_abs))
-    shutil.copy2(os.path.join(ROOT, inp_rel), dst_inp)
+    if os.path.exists(dst_inp) or os.path.exists(dst_uel):
+        sys.stderr.write("ERROR: Work directory already contains the target input or UEL; choose a fresh work directory.\n")
+        return 9
+    expected_uel = impl_cfg.get("uel_sha256")
+    if expected_uel:
+        with open(uel_abs, "rb") as fh:
+            actual_uel = hashlib.sha256(fh.read()).hexdigest().upper()
+        if actual_uel != expected_uel.upper():
+            sys.stderr.write("ERROR: UEL hash does not match the recorded reference pairing.\n")
+            return 9
+    if inp_rel.endswith(".gz"):
+        expected = impl_cfg.get("input_sha256")
+        if not expected:
+            sys.stderr.write("ERROR: Missing uncompressed reference deck hash.\n")
+            return 9
+        temp_path = None
+        try:
+            digest = hashlib.sha256()
+            with tempfile.NamedTemporaryFile(dir=workdir, prefix=".deck_", delete=False) as temp:
+                temp_path = temp.name
+                with gzip.open(os.path.join(ROOT, inp_rel), "rb") as src:
+                    for block in iter(lambda: src.read(1048576), b""):
+                        digest.update(block)
+                        temp.write(block)
+            if digest.hexdigest().upper() != expected.upper():
+                raise ValueError("uncompressed deck hash mismatch")
+            os.replace(temp_path, dst_inp)
+            temp_path = None
+        except (OSError, EOFError, ValueError) as exc:
+            sys.stderr.write("ERROR: Reference deck verification failed: %s\n" % exc)
+            return 9
+        finally:
+            if temp_path and os.path.exists(temp_path):
+                os.remove(temp_path)
+    else:
+        shutil.copy2(os.path.join(ROOT, inp_rel), dst_inp)
     shutil.copy2(uel_abs, dst_uel)
     cmd = [abq, f"job={job_name}", f"user={os.path.basename(dst_uel)}", f"cpus={cpus}", "interactive"]
     print(f"[RUN] Executing portable solver command in {workdir}: {' '.join(cmd)}")

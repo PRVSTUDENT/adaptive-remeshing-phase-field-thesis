@@ -6,4 +6,4 @@
 4. **External Sharing / Licensing:** Official Abaqus + Intel Fortran licensing is required for live solver runs (`--mode adaptive` / `--mode conventional`); offline visualization and verification (`--mode verify-offline`) run completely without Abaqus.
 
 5. **Adaptive CLI unavailable:** `--mode adaptive` fails closed until an end-to-end adaptive controller is implemented and qualified. The packaged remesher and transfer primitives alone do not constitute a complete workflow.
-6. **Conventional CLI unavailable:** all four conventional configurations point to their historical coarse adaptive donor decks, not full-area reference decks. The runner refuses to mislabel them while reference generation is being qualified.
+6. **Conventional CLI partially available:** Cases 2 and 4 stage hash-verified reconstructions and their historical UEL pairings; standalone live runs remain unexecuted. Cases 1 and 3 still point to coarse donors and are refused. Historical Case 2 and 4 full runs consumed about 19.4 and 8.0 hours, respectively.
