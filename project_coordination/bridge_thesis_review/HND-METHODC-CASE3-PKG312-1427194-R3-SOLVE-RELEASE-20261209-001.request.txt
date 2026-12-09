@@ -1,0 +1,132 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-1427194-R3-SOLVE-RELEASE-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "CRITICAL_OUTPUT_FORMAT_REQUIREMENT": "You MUST reply with EXACTLY ONE ```json ... ``` fenced JSON object and ZERO prose, ZERO headings, ZERO tables, and ZERO citations outside that JSON block. Echo protocol='INDEPENDENT_STRUCTURED_REVIEW_V1', handoff_id='HND-METHODC-CASE3-PKG312-1427194-R3-SOLVE-RELEASE-20261209-001', correlation_id='HND-METHODC-CASE3-PKG312-1427194-R3-SOLVE-RELEASE-20261209-001', task_id='METHOD-C-CASE3-N1-CTRL-SOLVE-AND-R3-DC-20261209', goal_id='METHOD_C_NORMAL_BASELINE_RESOLUTION_V1', canonical_rules_sha256 from BRIDGE_RULES_SHA256, decision, approved_jobs, master_goal_status='OPEN', next_instruction_to_antigravity, and top-level next_operation containing nested research_contract AND nested causal_evidence (remesh_time=801, maximum_indicator_time=801, uses_future_frames=false).",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-1427194-R3-SOLVE-RELEASE-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-1427194-R3-SOLVE-RELEASE-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-1427141-N1CTRL-SOLVE-AND-R3-DC-20261209-001",
+  "task_id": "METHOD-C-CASE3-N1-CTRL-SOLVE-AND-R3-DC-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "indicator_type": "F1852_MEASURED_DRIVER",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "VERIFIED",
+  "numerical_uncertainty": "Matched same-mesh control M1_MC_C3_N1_CTRL_SOLVE (1427145.mmaster02) completed Exit_status=0 over 234 increments (Hold RF2=3.4464331 kN in 1 it; RIKS Inc 233 LPF=1.02, RF2=3.8682086 kN, tip 11.995->18.852 mm, 0 healing), isolating 1427139's Hold Inc 1 failure as remesh-specific. Option 1 R3 datacheck M1_MC_C3_N2_RES_R3_DC (1427194.mmaster02) passed Exit_status=0 (37,151 elems, 45,621 vars, 0 errors, 10 reconciled warnings, license4 verified, receipt AA703A60...). The remaining live uncertainty is whether equilibrium-initialized Option 1 M1_MC_C3_N2_RES_R3_SOLVE converges cleanly in live Abaqus Step-1-Hold (RF2 within <=5.0% of donor 3.446433 kN, all 7 residuals, 100% LOP2_COMMIT, zero healing vs both donor and eq init) and propagates >0.1 mm connected crack growth in Step-2-Advance RIKS into the 586-element causal newly refined N2_RES region.",
+  "expected_numerical_result": "Authorize single bounded execution of receipt-bound M1_MC_C3_N2_RES_R3_SOLVE (1 CPU, 16 GB, 4 h, queue=entry_imfdfkmq, automatic_retry=false, cumulative 130->131) under unchanged manifest C4B53486... and receipt AA703A60..., then archive full live Hold & RIKS Advance evidence, compare at matched u2 against 1427145 N1_CTRL, and evaluate all registered Cycle 2 gates.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Matched same-mesh control M1_MC_C3_N1_CTRL_SOLVE (1427145.mmaster02) completed Exit_status=0 over 234 increments (Hold RF2=3.4464331 kN in 1 it; RIKS Inc 233 LPF=1.02, RF2=3.8682086 kN, tip 11.995->18.852 mm, 0 healing), isolating 1427139's Hold Inc 1 failure as remesh-specific. Option 1 R3 datacheck M1_MC_C3_N2_RES_R3_DC (1427194.mmaster02) passed Exit_status=0 (37,151 elems, 45,621 vars, 0 errors, 10 reconciled warnings, license4 verified, receipt AA703A60...). The remaining live uncertainty is whether equilibrium-initialized Option 1 M1_MC_C3_N2_RES_R3_SOLVE converges cleanly in live Abaqus Step-1-Hold (RF2 within <=5.0% of donor 3.446433 kN, all 7 residuals, 100% LOP2_COMMIT, zero healing vs both donor and eq init) and propagates >0.1 mm connected crack growth in Step-2-Advance RIKS into the 586-element causal newly refined N2_RES region.",
+    "expected_numerical_result": "Authorize single bounded execution of receipt-bound M1_MC_C3_N2_RES_R3_SOLVE (1 CPU, 16 GB, 4 h, queue=entry_imfdfkmq, automatic_retry=false, cumulative 130->131) under unchanged manifest C4B53486... and receipt AA703A60..., then archive full live Hold & RIKS Advance evidence, compare at matched u2 against 1427145 N1_CTRL, and evaluate all registered Cycle 2 gates.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+      "donor_step": "Step-2 Increment 800 (chronological_sequence_index=801, 1427007.mmaster02)",
+      "indicator_frame_range": "Step-1 Inc 1 through Step-2 Inc 800 (chronological_sequence_index 1..801)",
+      "held_out_later_solution": "1427145 N1_CTRL uses only 1427007 (2,800) with zero remeshing. Option 1 N2_RES_R3 preserves the causal seq=801 receiver geometry and independent raw donor lb_mapped with H_mapped unchanged; live N1_CTRL and R3 Advance fields remain completely held out from indicator construction.",
+      "uses_future_frames": false,
+      "remesh_time": 801,
+      "maximum_indicator_time": 801
+    }
+  },
+  "commit_sha": "784b9b9a0661b408cf53a8ebbea33af56b6920c4",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "validation_report": {
+    "path": "docs/validation/METHOD_C_CASE3_PKG312_1427145_N1_CTRL_SOLVE_AND_1427194_R3_DC_REPORT.md",
+    "sha256": "9895C9F06D0F7D78409C5E4BE02D72455941C81BDC98F7089A6F57FE0B05B5BF",
+    "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/784b9b9a0661b408cf53a8ebbea33af56b6920c4/docs/validation/METHOD_C_CASE3_PKG312_1427145_N1_CTRL_SOLVE_AND_1427194_R3_DC_REPORT.md"
+  },
+  "pbs_accounting": {
+    "executed_sequential_jobs": [
+      {"job_id": "1427145.mmaster02", "job_name": "M1_MC_C3_N1_CTRL_SOLVE", "outcome": "PASS_EXIT_0", "cum": 129},
+      {"job_id": "1427194.mmaster02", "job_name": "M1_MC_C3_N2_RES_R3_DC", "outcome": "PASS_EXIT_0", "cum": 130}
+    ],
+    "current_cumulative_pbs_submissions": 130,
+    "requested_job": "M1_MC_C3_N2_RES_R3_SOLVE",
+    "projected_cumulative_if_approved_and_submitted": 131,
+    "active_pbs_jobs_now": 0,
+    "codex_supervisor_package_untouched": true
+  },
+  "item_1_1427145_n1_ctrl_solve_pass": {
+    "pbs_job_id": "1427145.mmaster02",
+    "reservation_id": "RES-M1C3-N2-A09B1465078E-M1_MC_C3_N1_CTRL_SOLVE",
+    "manifest_sha256": "A09B1465078EAA693DF8470CA26C33577826551A9A3E8063850B8BF757FF5531",
+    "qstat_outcome": "job_state=F, Exit_status=0, cput=00:18:28, walltime=00:18:55, mem=4577220kb, mnode098/0",
+    "audit_json": {
+      "path": "results/validation/evidence_stage_n2_1427145_n1_ctrl_solve_pass/n1_ctrl_1427145_audit.json",
+      "sha256": "5CBFBEABB131B1F889C806EFBE2F7FA7E96CCD8B9B8376D65F6217BD593D31F6",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/784b9b9a0661b408cf53a8ebbea33af56b6920c4/results/validation/evidence_stage_n2_1427145_n1_ctrl_solve_pass/n1_ctrl_1427145_audit.json"
+    },
+    "metrics": {
+      "accepted_increments_total": 234,
+      "step1_hold_iters": 1,
+      "step1_hold_rf2_kN": 3.4464331,
+      "step1_hold_rf2_diff_pct": 2.265e-9,
+      "step1_hold_free_mech_kN": 2.237e-10,
+      "step2_advance_incs": 233,
+      "min_rf2_snapback_kN": "3.0882021 at Inc 140 (u2_total=0.04532965 mm)",
+      "terminal_inc233": "LPF=1.02, u2_inc=+0.02561990 mm, u2_total=0.07240305 mm, RF2=3.8682086 kN, E_el=0.14003506, E_fr=0.03822811, E_tot=0.17826316 kNmm",
+      "lop2_commit_coverage_pct": 100.0,
+      "rollback_restore_pairs": 3,
+      "max_assembled_rd_abs": 2.1754e-11,
+      "max_phi_abs": 8.3663e-11,
+      "min_delta_d_committed": -8.3663e-11,
+      "odb_sdv1_ge_05_gps": "797 (Hold) -> 1536 (Inc 233)",
+      "connected_sdv1_0p5_tip_mm": "(11.9950, 69.6828) [230 elems] -> (18.8517, 69.1914) [471 elems, +6.857 mm]",
+      "msg_diagnostics": "0 errors, 0 numerical problem warnings, 358 negative eigenvalue warnings (RIKS), 10 DAT warnings"
+    }
+  },
+  "item_2_1427194_n2_res_r3_dc_pass_receipt": {
+    "pbs_job_id": "1427194.mmaster02",
+    "reservation_id": "RES-M1C3-N2-C4B53486FD30-M1_MC_C3_N2_RES_R3_DC",
+    "manifest_sha256": "C4B53486FD301CA66007CB1C63574BA4A5371A1379CE7D431D6B4E6E0F1C41D5",
+    "qstat_outcome": "job_state=F, Exit_status=0, cput=00:00:14, walltime=00:00:19, mem=445412kb, mnode098/0",
+    "compiler_and_license": "ifort 2021.13.0, abaqus/2023, license4.imfd.tu-freiberg.de (corroborating_attribution_pass=true)",
+    "model_stats": "37,151 elements (12,873 U11/U13 + 12,873 umatelem + 11,405 U5), 11,406 nodes, 45,621 vars, 0 errors, 10 warnings (1 distorted pair 27336/27793 + 6 UEL *ELEMENT OUTPUT + 1 RIKS NLGEOM + 2 inactive RP DOF 1)",
+    "receipt_json": {
+      "path": "results/validation/evidence_stage_n2_1427194_n2_res_r3_dc_pass/N2_DATACHECK_RECEIPT.json",
+      "sha256": "AA703A608D4CEDD45B002306BCEDB70A47B7E49D5B9183DE7F9D21716461C1B1",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/784b9b9a0661b408cf53a8ebbea33af56b6920c4/results/validation/evidence_stage_n2_1427194_n2_res_r3_dc_pass/N2_DATACHECK_RECEIPT.json"
+    },
+    "evidence_hashes_sha256": {
+      "inp": "36C6A7C96A27519594A72B98269BC923FDB4E179DDC17A7C3DF9CBC485747B59",
+      "uel": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "dat": "5C4D3226D19A4C95D42F23A160F4774B73700076CB63BF31F8ED90A8CB56CDBD",
+      "msg": "05FBA0280BF30576E90FF2289B1863AF38E899B373B758FC26CA018921628A05",
+      "stdout": "51DCFE321CDB5665382F1A1AE8124049B01114B9CB10D8E39BC259F5DC066349",
+      "exec_record": "03650AD44A02E701A5C8AD251987B11AD1A369644481E0C8EB219B09379D194C",
+      "pbs_log": "716D77BB5914BFD708961C185C566C748BBA98836B65F72F248EB486E04C694E",
+      "qstat": "872DE756A2E5DCB3527D3B61B281924310A6989A9FD06D08B3D4C2939182072C",
+      "binding": "B30AB61BC8DE758FCF8A99DC070A038D1EB2F0370EE7F56F2337101EEEE17B59"
+    }
+  },
+  "item_3_reconciliations_and_tests": {
+    "warning_reconciliation_1427141_1427145_1427194": "All 3 DATs reconciled 1+6+1+2=10 warnings (0 errors): 1427141/1427145 have 2 distorted elems 26009/26466 (41.08/44.75 deg, identical to passing N1_RES PK_C3_STAGE_N1_C0_CONSTR.dat); 1427194 has 27336/27793 (identical to 1427138).",
+    "rev312_n2res_r3_qa01_fix": "Replaced 'or True' in prepare_case3_n2_res_r3_adaptive.py (5314C0C0...) with 'if g == 1: assert abs(sv[3 + g] - sv[15]) == 0.0' verifying SVARS(16)=SV_H_TRIAL(PHYSIDX,1); R3 INP/manifest untouched.",
+    "rev312_n2res_r3_qa03_accounting": "Controller cleanly tracked 128->129->130 without modifying M1_MC_C3_N2_RES_R3_AUTHORIZATION.json.",
+    "tests_passed": "19 passed in 11.64s (test_case3_package312_n2_n3_hpc.py) + 49/49 PS1 research contract + ALL THESIS BRIDGE TESTS PASS"
+  },
+  "requested_decision": {
+    "job_id": "M1_MC_C3_N2_RES_R3_SOLVE",
+    "manifest_sha256": "C4B53486FD301CA66007CB1C63574BA4A5371A1379CE7D431D6B4E6E0F1C41D5",
+    "predecessor_receipt": "1427194.mmaster02 (AA703A60...)",
+    "resources": "1 CPU, 16 GB, 4 h, queue=entry_imfdfkmq, automatic_retry=false",
+    "cumulative_transition": "130 -> 131"
+  },
+  "image_manifest": [
+    {
+      "label": "1427145 N1_CTRL Trajectory, CASE3-ENERGY-01, SDV1 Damage Growth & N2_RES_R3 Init",
+      "state_and_load": "1427145 (234 incs, LPF=1.02, RF2=3.868 kN, tip 11.99->18.85 mm) vs 1427139 fail vs N2_RES_R3 Option 1 init (1427194 DC PASS)",
+      "path": "results/figures/method_c_case3_n2_res/fig_n1_ctrl_1427145_trajectory_and_r3_dc_ready.png",
+      "sha256": "89023F3F403F65076BA0A8546A962BACF09A94F41F2E97893D1301C7F027CFD5",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/784b9b9a0661b408cf53a8ebbea33af56b6920c4/results/figures/method_c_case3_n2_res/fig_n1_ctrl_1427145_trajectory_and_r3_dc_ready.png"
+    }
+  ]
+}

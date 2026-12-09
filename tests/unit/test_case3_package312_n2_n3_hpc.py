@@ -1833,6 +1833,38 @@ exit 1
         rec194 = json.loads((ev194 / "N2_DATACHECK_RECEIPT.json").read_text(encoding="utf-8"))
         self.assertTrue(rec194["passed"])
         self.assertEqual(rec194["dc_rc"], 0)
+        r1_p = ev145 / "n1_ctrl_1427145_audit_r1.json"
+        if r1_p.is_file():
+            r1 = json.loads(r1_p.read_text(encoding="utf-8"))
+            term = r1["terminal_inc233"]
+            self.assertAlmostEqual(term["solver_lpf_from_sta"], 1.02, places=6)
+            self.assertAlmostEqual(term["uel_step_time"], 11.363906, places=6)
+            self.assertGreater(term["lpf_exact_from_u2_inc"], 1.02)
+            self.assertLess(abs(r1["step2_signed_energy_defect_kNmm"]), 5e-4)
+            self.assertTrue((ev145 / "n1_ctrl_1427145_trajectory.csv").is_file())
+
+    def test_1427313_n2_res_r3_live_hold_and_halo_penetration_audit(self):
+        from pathlib import Path
+        ev313 = Path(REPO_ROOT) / "results" / "validation" / "evidence_stage_n2_1427313_n2_res_r3_solve"
+        audit_p = ev313 / "n2_res_r3_1427313_scientific_audit.json"
+        if not audit_p.is_file():
+            self.skipTest("n2_res_r3_1427313_scientific_audit.json not present")
+        a = json.loads(audit_p.read_text(encoding="utf-8"))
+        self.assertEqual(a["pbs_job_id"], "1427313.mmaster02")
+        self.assertEqual(a["exit_status"], 1)
+        self.assertEqual(a["accepted_increments_total"], 213)
+        self.assertEqual(a["lop2_commit_events"], 213)
+        self.assertEqual(a["lop2_commit_coverage_pct"], 100.0)
+        self.assertTrue(a["hold_gate"]["passed"])
+        self.assertLess(abs(a["hold_gate"]["diff_vs_donor_pct"]), 5.0)
+        self.assertLess(a["hold_gate"]["hold_free_mech_residual_kN"], 1e-11)
+        self.assertTrue(a["advance_gate"]["causal_halo_penetration_gate_passed"])
+        self.assertGreater(a["advance_gate"]["connected_tip_0p5_growth_past_live_hold_mm"], 2.0)
+        self.assertGreater(a["advance_gate"]["terminal_connected_0p5_intersection_with_586"], 0)
+        self.assertGreater(a["advance_gate"]["terminal_connected_0p9_intersection_with_586"], 0)
+        self.assertFalse(a["advance_gate"]["full_schedule_lpf_1p0_completed"])
+        self.assertGreaterEqual(a["max_across_213_accepted_incs"]["min_delta_d_committed"], -1e-9)
+        self.assertTrue((ev313 / "n2_res_r3_1427313_trajectory.csv").is_file())
 
 
 if __name__ == "__main__":

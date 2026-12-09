@@ -1,0 +1,6426 @@
+1
+
+   Abaqus 2023                                  Date 09-Dec-2026   Time 22:14:40
+   For use by TECHNISCHE UNIVERSITAET BERGAKADEMIE FREIBERG under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes SIMULIA Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine mnode098.cluster 
+                          you are authorized to run
+                          Abaqus/Standard until 30-Nov-2027
+
+                          Your site id is: 200000000053187 
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      http://www.3ds.com/products/simulia/locations/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                       Abaqus 2023                       * 
+                *                                                         * 
+                *          BUILD ID: 2022_09_28-20.11.55 183150           * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2023 manuals                            * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *   This program may not be used for commercial purposes  * 
+                *           without payment of a commercial fee.          * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *USER ELEMENT, NODES=4, TYPE=U11, PROPERTIES=8, COORDINATES=2, VARIABLES=34, UNSYMM
+  *USER ELEMENT, NODES=3, TYPE=U13, PROPERTIES=8, COORDINATES=2, VARIABLES=34, UNSYMM
+  *USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=14, COORDINATES=2, VARIABLES=34, UNSYMM
+  *HEADING
+          PK_C3_N2_RES_R3_INCR_U: OPTION 1 DAMPED MONOLITHIC EQUILIBRIUM INITIALIZATION + DONOR LB                                                                                                                                                                                                                                                                                                                                                                                                                                        
+  *NODE, NSET=ALLNODES
+  *ELEMENT, TYPE=U11, ELSET=COMB_QUAD
+  *ELEMENT, TYPE=U13, ELSET=COMB_TRI
+  *ELEMENT, TYPE=U5, ELSET=CONSTR_U5
+  *ELEMENT, TYPE=CPE4, ELSET=umatelem_quad
+  *ELEMENT, TYPE=CPE3, ELSET=umatelem_tri
+  *ELSET, ELSET=All_elem
+  *ELSET, ELSET=umatelem
+  *NSET, NSET=N_LOWER_HOLE
+  *NSET, NSET=N_UPPER_HOLE
+  *NSET, NSET=N_RP
+  *FILE FORMAT, ASCII
+  *MATERIAL, NAME=DUMMY_MAT
+  *USER MATERIAL, CONSTANTS=3
+  *DEPVAR
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT
+  *USER ELEMENT, NODES=4, TYPE=U11, PROPERTIES=8, COORDINATES=2, VARIABLES=34, UNSYMM
+  *USER ELEMENT, NODES=3, TYPE=U13, PROPERTIES=8, COORDINATES=2, VARIABLES=34, UNSYMM
+  *USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=14, COORDINATES=2, VARIABLES=34, UNSYMM
+  *SOLID SECTION, ELSET=All_elem, MATERIAL=DUMMY_MAT
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *BOUNDARY
+  *BOUNDARY
+  *BOUNDARY
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *EQUATION
+  *UEL PROPERTY, ELSET=COMB_QUAD
+  *UEL PROPERTY, ELSET=COMB_TRI
+  *UEL PROPERTY, ELSET=CONSTR_U5
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *INITIAL CONDITIONS, TYPE=SOLUTION
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *OUTPUT, FIELD, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *ELEMENT OUTPUT, ELSET=umatelem
+
+ ***NOTE: MPCS (EXTERNAL or INTERNAL, including those generated from rigid body 
+          definitions), KINEMATIC COUPLINGS, AND/OR EQUATIONS WILL ACTIVATE 
+          ADDITIONAL DEGREES OF FREEDOM
+  
+                               E L E M E N T   Q U A L I T Y  C H E C K S        
+  
+  
+ ***NOTES: DISTORTED ISOPARAMETRIC ELEMENTS: ANGLE BETWEEN ISOPARAMETRIC LINES 
+           IS LESS THAN 45 DEGREES OR GREATER THAN 135 DEGREES.
+  
+           TETRAHEDRAL QUALITY MEASURE: VOLUME OF TETRAHEDRON DIVIDED BY THE 
+           VOLUME OF EQUILATERAL TETRAHEDRON WITH SAME CIRCUMSPHERE RADIUS; 
+           0 FOR DEGENERATE TETRAHEDRON AND 1 FOR EQUILATERIAL TETRAHEDRON. IT 
+           IS RECOMMENDED THAT THE TETRAHEDRAL QUALITY MEASURE BE GREATER THAN 
+           0.02, THE MIN INTERIOR (DIHEDRAL) ANGLE BE GREATER THAN 10 DEGREES, 
+           AND THE MAX INTERIOR (DIHEDRAL) ANGLE BE LESS THAN 160 DEGREES. 
+  
+           MODIFIED TETRAHEDRAL QUALITY MEASURE: ANGLES BETWEEN THE TWO LINE 
+           SEGMENTS ON EACH EDGE; THE EDGES OF MODIFIED TETRAHEDRAL SHOULD BE 
+           AS STRAIGHT AS POSSIBLE. IT IS RECOMMENDED THAT THE ANGLE BETWEEN 
+           THE TWO LINE SEGMENTS ON EACH EDGE IS BETWEEN 160 AND 180 DEGREES. 
+  
+           TRIANGULAR QUALITY MEASURE: AREA OF TRIANGLE DIVIDED BY THE AREA OF 
+           EQUILATERAL TRIANGLE WITH SAME CIRCUMCIRCLE RADIUS; 0 FOR DEGENERATE 
+           TRIANGLE AND 1 FOR EQUILATERAL TRIANGLE. IT IS RECOMMENDED THAT THE
+           TRIANGULAR QUALITY MEASURE BE GREATER THAN 0.01, THE MIN INTERIOR 
+           ANGLE BE GREATER THAN 10 DEGREES, AND THE MAX INTERIOR ANGLE BE LESS 
+           THAN 160 DEGREES. 
+  
+           NODAL ADJUSTMENTS ARISING FROM CONTACT INTERACTIONS AND/OR TIE 
+           CONSTRAINTS CAN CAUSE SEVERE ELEMENT DISTORTION. IT MAY BE NECESSARY 
+           TO REMESH IN ORDER TO REDUCE THE AMOUNT OF ADJUSTMENT. 
+
+ ***WARNING: 2 elements are distorted. Either the isoparametric angles are out 
+             of the suggested limits or the triangular or tetrahedral quality 
+             measure is bad. The elements have been identified in element set 
+             WarnElemDistorted.
+  
+ --------------------------------------------------------------------------------
+ Distorted isoparametric elements
+  
+  Element   Min/max angle   Adjusted nodes 
+ --------- ---------------- -------------- 
+     27336          41.0756       NO       
+     27793          44.7487       NO       
+  
+  
+  *STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=50, UNSYMM=YES
+  *OUTPUT, FIELD, FREQUENCY=1
+  *STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=450, UNSYMM=YES
+  *OUTPUT, FIELD, FREQUENCY=1
+  *STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=50, UNSYMM=YES
+  *STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=450, UNSYMM=YES
+  *STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=50, UNSYMM=YES
+  *STATIC
+  *CONTROLS, PARAMETERS=TIME INCREMENTATION
+  *CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
+  *CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
+  *BOUNDARY
+  *NODE FILE, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *NODE OUTPUT
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *NODE PRINT, FREQ=1, NSET=N_RP
+  *END STEP
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+  *STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=450, UNSYMM=YES
+  *STATIC, RIKS
+  *CONTROLS, PARAMETERS=TIME INCREMENTATION
+  *CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
+  *CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
+  *BOUNDARY
+  *NODE FILE, FREQUENCY=1
+  *OUTPUT, FIELD, FREQUENCY=1
+  *NODE OUTPUT
+  *ELEMENT OUTPUT, ELSET=umatelem
+  *NODE PRINT, FREQ=1, NSET=N_RP
+  *END STEP
+
+ ***WARNING: THE NLGEOM FLAG SHOULD BE ACTIVATED FOR THE RIKS STEP. OTHERWISE, 
+             THE GEOMETRIC NONLINEARITY WILL NOT BE CONSIDERED.
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+
+ ***WARNING: THE *ELEMENT OUTPUT OPTION IS NOT SUPPORTED FOR USER ELEMENTS
+  *STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=50, UNSYMM=YES
+  *STATIC
+  *BOUNDARY
+  *END STEP
+  *STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=450, UNSYMM=YES
+  *STATIC, RIKS
+  *BOUNDARY
+  *END STEP
+
+ ***WARNING: DEGREE OF FREEDOM 1 IS NOT ACTIVE ON NODE 999999 - THIS BOUNDARY 
+             CONDITION IS IGNORED
+
+ ***NOTE: Boundary conditions are specified on inactive dof of 1 nodes. The 
+          nodes have been identified in node set WarnNodeBCInactiveDof.
+
+ ***WARNING: DEGREE OF FREEDOM 1 IS NOT ACTIVE ON NODE 999999 - THIS BOUNDARY 
+             CONDITION IS IGNORED
+
+ ***NOTE: Boundary conditions are specified on inactive dof of 1 nodes. The 
+          nodes have been identified in node set WarnNodeBCInactiveDof.
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                 37151
+          NUMBER OF NODES IS                                    11406
+          NUMBER OF NODES DEFINED BY THE USER                   11406
+          TOTAL NUMBER OF VARIABLES IN THE MODEL                45621
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =      1.2    
+       SYSTEM TIME (SEC)    =     0.11    
+       TOTAL CPU TIME (SEC) =      1.3    
+       WALLCLOCK TIME (SEC) =            1
+1
+
+   Abaqus 2023                                  Date 09-Dec-2026   Time 22:14:42
+   For use by TECHNISCHE UNIVERSITAET BERGAKADEMIE FREIBERG under license from Dassault Systemes or its subsidiary.
+
+     PK_C3_N2_RES_R3_INCR_U: OPTION 1 DAMPED MONOLITHIC EQUILIBRIUM INITIALIZATION +           STEP    1  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       1     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC TIME CONTROL WITH -
+          A SUGGESTED INITIAL TIME INCREMENT OF                 1.00    
+          AND A TOTAL TIME PERIOD OF                            1.00    
+          THE MINIMUM TIME INCREMENT ALLOWED IS                1.000E-06
+          THE MAXIMUM TIME INCREMENT ALLOWED IS                 1.00    
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          2.23E+09               36                183
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+
+
+                                INCREMENT     1 SUMMARY
+
+
+ TIME INCREMENT COMPLETED   1.00    ,  FRACTION OF STEP COMPLETED   1.00    
+ STEP TIME COMPLETED        1.00    ,  TOTAL TIME COMPLETED         1.00    
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     0.0000000E+00                 3.4030063E+00 
+
+ MAXIMUM          0.000       0.000       0.000       3.403    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000       0.000       0.000       3.403    
+ AT NODE                 0      999999           0      999999
+1
+
+   Abaqus 2023                                  Date 09-Dec-2026   Time 22:14:45
+   For use by TECHNISCHE UNIVERSITAET BERGAKADEMIE FREIBERG under license from Dassault Systemes or its subsidiary.
+
+     PK_C3_N2_RES_R3_INCR_U: OPTION 1 DAMPED MONOLITHIC EQUILIBRIUM INITIALIZATION +           STEP    2  INCREMENT    1
+                                                                                          TIME COMPLETED IN THIS STEP   0.00    
+
+
+                        S T E P       2     S T A T I C   A N A L Y S I S
+
+
+                                                                                          
+
+     AUTOMATIC LOAD CONTROL WITH -
+          A SUGGESTED INITIAL INCREMENT IN ARC LENGTH           2.000E-02
+          AND A TOTAL ARC LENGTH SCALE FACTOR OF                 1.00    
+          THE MINIMUM ARC LENGTH INCREMENT ALLOWED IS           1.000E-08
+          THE MAXIMUM ARC LENGTH INCREMENT ALLOWED IS           5.000E-02
+
+     LINEAR EQUATION SOLVER TYPE         DIRECT SPARSE
+
+     MODIFIED RIKS METHOD IS USED - AMPLITUDE REFERENCES ARE IGNORED
+
+     THE STEP ENDS WHEN DISPLACEMENT AT NODE     999999 DOF  2 EXCEEDS   2.500E-02
+
+          UNSYMMETRIC MATRIX STORAGE AND SOLUTION WILL BE USED
+  
+                   M E M O R Y   E S T I M A T E
+  
+ PROCESS      FLOATING PT       MINIMUM MEMORY        MEMORY TO
+              OPERATIONS           REQUIRED          MINIMIZE I/O
+             PER ITERATION           (MB)               (MB)
+  
+     1          2.23E+09               35                185
+  
+ NOTE:
+      (1) SINCE ABAQUS DOES NOT PRE-ALLOCATE MEMORY AND ONLY ALLOCATES MEMORY AS NEEDED DURING THE ANALYSIS,
+          THE MEMORY REQUIREMENT PRINTED HERE CAN ONLY BE VIEWED AS A GENERAL GUIDELINE BASED ON THE BEST
+          KNOWLEDGE AVAILABLE AT THE BEGINNING OF A STEP BEFORE THE SOLUTION PROCESS HAS BEGUN.
+      (2) THE ESTIMATE IS NORMALLY UPDATED AT THE BEGINNING OF EVERY STEP. IT IS THE MAXIMUM VALUE OF THE
+          ESTIMATE FROM THE CURRENT STEP TO THE LAST STEP OF THE ANALYSIS, WITH UNSYMMETRIC SOLUTION TAKEN
+          INTO ACCOUNT IF APPLICABLE. 
+      (3) SINCE THE ESTIMATE IS BASED ON THE ACTIVE DEGREES OF FREEDOM IN THE FIRST ITERATION OF THE 
+          CURRENT STEP, THE MEMORY ESTIMATE MIGHT BE SIGNIFICANTLY DIFFERENT THAN ACTUAL USAGE FOR 
+          PROBLEMS WITH SUBSTANTIAL CHANGES IN ACTIVE DEGREES OF FREEDOM BETWEEN STEPS (OR EVEN WITHIN
+          THE SAME STEP). EXAMPLES ARE: PROBLEMS WITH SIGNIFICANT CONTACT CHANGES, PROBLEMS WITH MODEL
+          CHANGE, PROBLEMS WITH BOTH STATIC STEP AND STEADY STATE DYNAMIC PROCEDURES WHERE ACOUSTIC 
+          ELEMENTS WILL ONLY BE ACTIVATED IN THE STEADY STATE DYNAMIC STEPS.
+      (4) FOR MULTI-PROCESS EXECUTION, THE ESTIMATED VALUE OF FLOATING POINT OPERATIONS FOR EACH PROCESS
+          IS BASED ON AN INITIAL SCHEDULING OF OPERATIONS AND MIGHT NOT REFLECT THE ACTUAL FLOATING 
+          POINT OPERATIONS COMPLETED ON EACH PROCESS. OPERATIONS ARE DYNAMICALLY BALANCED DURING EXECUTION, 
+          SO THE ACTUAL BALANCE OF OPERATIONS BETWEEN PROCESSES IS EXPECTED TO BE BETTER THAN THE ESTIMATE
+          PRINTED HERE.
+      (5) THE UPPER LIMIT OF MEMORY THAT CAN BE ALLOCATED BY ABAQUS WILL IN GENERAL DEPEND ON THE VALUE OF
+          THE "MEMORY" PARAMETER AND THE AMOUNT OF PHYSICAL MEMORY AVAILABLE ON THE MACHINE. PLEASE SEE
+          THE "ABAQUS ANALYSIS USER'S MANUAL" FOR MORE DETAILS. THE ACTUAL USAGE OF MEMORY AND OF DISK
+          SPACE FOR SCRATCH DATA WILL DEPEND ON THIS UPPER LIMIT AS WELL AS THE MEMORY REQUIRED TO MINIMIZE
+          I/O. IF THE MEMORY UPPER LIMIT IS GREATER THAN THE MEMORY REQUIRED TO MINIMIZE I/O, THEN THE ACTUAL
+          MEMORY USAGE WILL BE CLOSE TO THE ESTIMATED "MEMORY TO MINIMIZE I/O" VALUE, AND THE SCRATCH DISK
+          USAGE WILL BE CLOSE-TO-ZERO; OTHERWISE, THE ACTUAL MEMORY USED WILL BE CLOSE TO THE PREVIOUSLY
+          MENTIONED MEMORY LIMIT, AND THE SCRATCH DISK USAGE WILL BE ROUGHLY PROPORTIONAL TO THE DIFFERENCE
+          BETWEEN THE ESTIMATED "MEMORY TO MINIMIZE I/O" AND THE MEMORY UPPER LIMIT. HOWEVER ACCURATE
+          ESTIMATE OF THE SCRATCH DISK SPACE IS NOT POSSIBLE.
+      (6) USING "*RESTART, WRITE" CAN GENERATE A LARGE AMOUNT OF DATA WRITTEN IN THE WORK DIRECTORY.
+
+
+                                INCREMENT     1 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.5503E-03
+     TOTAL ARC LENGTH   5.000E-03, INCREMENT OF ARC LENGTH   5.000E-03
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.8757411E-05                 3.4019121E+00 
+
+ MAXIMUM          0.000      3.8757E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.8757E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT     2 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.6301E-03
+     TOTAL ARC LENGTH   1.000E-02, INCREMENT OF ARC LENGTH   5.000E-03
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.0753700E-05                 3.4018615E+00 
+
+ MAXIMUM          0.000      4.0754E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.0754E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT     3 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.7094E-03
+     TOTAL ARC LENGTH   1.500E-02, INCREMENT OF ARC LENGTH   5.000E-03
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.2734548E-05                 3.4018096E+00 
+
+ MAXIMUM          0.000      4.2735E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.2735E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT     4 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.8267E-03
+     TOTAL ARC LENGTH   2.250E-02, INCREMENT OF ARC LENGTH   7.500E-03
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.5668187E-05                 3.4017289E+00 
+
+ MAXIMUM          0.000      4.5668E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.5668E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT     5 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.9984E-03
+     TOTAL ARC LENGTH   3.375E-02, INCREMENT OF ARC LENGTH   1.125E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9959124E-05                 3.4015995E+00 
+
+ MAXIMUM          0.000      4.9959E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9959E-05   0.000       3.402    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT     6 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.2444E-03
+     TOTAL ARC LENGTH   5.063E-02, INCREMENT OF ARC LENGTH   1.688E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     5.6110409E-05                 3.4013835E+00 
+
+ MAXIMUM          0.000      5.6110E-05   0.000       3.401    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      5.6110E-05   0.000       3.401    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT     7 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.5588E-03
+     TOTAL ARC LENGTH   7.594E-02, INCREMENT OF ARC LENGTH   2.531E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     6.3970498E-05                 3.4009577E+00 
+
+ MAXIMUM          0.000      6.3970E-05   0.000       3.401    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      6.3970E-05   0.000       3.401    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT     8 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.8640E-03
+     TOTAL ARC LENGTH   0.114    , INCREMENT OF ARC LENGTH   3.797E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     7.1598937E-05                 3.4000100E+00 
+
+ MAXIMUM          0.000      7.1599E-05   0.000       3.400    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      7.1599E-05   0.000       3.400    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT     9 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.9442E-03
+     TOTAL ARC LENGTH   0.164    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     7.3604312E-05                 3.3981649E+00 
+
+ MAXIMUM          0.000      7.3604E-05   0.000       3.398    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      7.3604E-05   0.000       3.398    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    10 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.5662E-03
+     TOTAL ARC LENGTH   0.214    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     6.4155081E-05                 3.3954724E+00 
+
+ MAXIMUM          0.000      6.4155E-05   0.000       3.395    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      6.4155E-05   0.000       3.395    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    11 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.9140E-03
+     TOTAL ARC LENGTH   0.264    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.7849623E-05                 3.3922661E+00 
+
+ MAXIMUM          0.000      4.7850E-05   0.000       3.392    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.7850E-05   0.000       3.392    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    12 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.3491E-03
+     TOTAL ARC LENGTH   0.314    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.3727523E-05                 3.3892044E+00 
+
+ MAXIMUM          0.000      3.3728E-05   0.000       3.389    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.3728E-05   0.000       3.389    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    13 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.1241E-03
+     TOTAL ARC LENGTH   0.364    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.8103379E-05                 3.3867487E+00 
+
+ MAXIMUM          0.000      2.8103E-05   0.000       3.387    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.8103E-05   0.000       3.387    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    14 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.3746E-03
+     TOTAL ARC LENGTH   0.414    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.4364047E-05                 3.3851476E+00 
+
+ MAXIMUM          0.000      3.4364E-05   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.4364E-05   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    15 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.1351E-03
+     TOTAL ARC LENGTH   0.464    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     5.3377219E-05                 3.3844664E+00 
+
+ MAXIMUM          0.000      5.3377E-05   0.000       3.384    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      5.3377E-05   0.000       3.384    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    16 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         3.2947E-03
+     TOTAL ARC LENGTH   0.514    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     8.2367403E-05                 3.3845060E+00 
+
+ MAXIMUM          0.000      8.2367E-05   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      8.2367E-05   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    17 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.6920E-03
+     TOTAL ARC LENGTH   0.564    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1729895E-04                 3.3849793E+00 
+
+ MAXIMUM          0.000      1.1730E-04   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1730E-04   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    18 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         6.0452E-03
+     TOTAL ARC LENGTH   0.614    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.5112995E-04                 3.3853713E+00 
+
+ MAXIMUM          0.000      1.5113E-04   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.5113E-04   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    19 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.1712E-03
+     TOTAL ARC LENGTH   0.664    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.7927998E-04                 3.3853508E+00 
+
+ MAXIMUM          0.000      1.7928E-04   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.7928E-04   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    20 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.9015E-03
+     TOTAL ARC LENGTH   0.714    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.9753783E-04                 3.3846149E+00 
+
+ MAXIMUM          0.000      1.9754E-04   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.9754E-04   0.000       3.385    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    21 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.9609E-03
+     TOTAL ARC LENGTH   0.764    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.9902233E-04                 3.3826654E+00 
+
+ MAXIMUM          0.000      1.9902E-04   0.000       3.383    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.9902E-04   0.000       3.383    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    22 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.2159E-03
+     TOTAL ARC LENGTH   0.814    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.8039742E-04                 3.3792516E+00 
+
+ MAXIMUM          0.000      1.8040E-04   0.000       3.379    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.8040E-04   0.000       3.379    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    23 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         5.9339E-03
+     TOTAL ARC LENGTH   0.864    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.4834676E-04                 3.3748519E+00 
+
+ MAXIMUM          0.000      1.4835E-04   0.000       3.375    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.4835E-04   0.000       3.375    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    24 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.1968E-03
+     TOTAL ARC LENGTH   0.914    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.0491899E-04                 3.3696151E+00 
+
+ MAXIMUM          0.000      1.0492E-04   0.000       3.370    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.0492E-04   0.000       3.370    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    25 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.2993E-03
+     TOTAL ARC LENGTH   0.964    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     5.7482799E-05                 3.3640736E+00 
+
+ MAXIMUM          0.000      5.7483E-05   0.000       3.364    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      5.7483E-05   0.000       3.364    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    26 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         6.3333E-04
+     TOTAL ARC LENGTH    1.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.5833312E-05                 3.3589378E+00 
+
+ MAXIMUM          0.000      1.5833E-05   0.000       3.359    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.5833E-05   0.000       3.359    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    27 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.5800E-04
+     TOTAL ARC LENGTH    1.06    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.3950105E-05                 3.3546494E+00 
+
+ MAXIMUM          0.000     -1.3950E-05   0.000       3.355    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.3950E-05   0.000       3.355    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    28 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.0326E-03
+     TOTAL ARC LENGTH    1.11    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.5816110E-05                 3.3516462E+00 
+
+ MAXIMUM          0.000     -2.5816E-05   0.000       3.352    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.5816E-05   0.000       3.352    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    29 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.4358E-04
+     TOTAL ARC LENGTH    1.16    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.8589457E-05                 3.3500138E+00 
+
+ MAXIMUM          0.000     -1.8589E-05   0.000       3.350    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.8589E-05   0.000       3.350    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    30 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.2652E-04
+     TOTAL ARC LENGTH    1.21    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.1630107E-06                 3.3494242E+00 
+
+ MAXIMUM          0.000      3.1630E-06   0.000       3.349    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.1630E-06   0.000       3.349    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    31 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.3129E-03
+     TOTAL ARC LENGTH    1.26    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.2822860E-05                 3.3494014E+00 
+
+ MAXIMUM          0.000      3.2823E-05   0.000       3.349    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.2823E-05   0.000       3.349    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    32 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.6102E-03
+     TOTAL ARC LENGTH    1.31    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     6.5254434E-05                 3.3495805E+00 
+
+ MAXIMUM          0.000      6.5254E-05   0.000       3.350    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      6.5254E-05   0.000       3.350    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    33 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         3.7319E-03
+     TOTAL ARC LENGTH    1.36    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     9.3296888E-05                 3.3494429E+00 
+
+ MAXIMUM          0.000      9.3297E-05   0.000       3.349    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      9.3297E-05   0.000       3.349    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    34 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.4645E-03
+     TOTAL ARC LENGTH    1.41    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1161244E-04                 3.3485998E+00 
+
+ MAXIMUM          0.000      1.1161E-04   0.000       3.349    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1161E-04   0.000       3.349    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    35 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.7762E-03
+     TOTAL ARC LENGTH    1.46    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1940595E-04                 3.3469934E+00 
+
+ MAXIMUM          0.000      1.1941E-04   0.000       3.347    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1941E-04   0.000       3.347    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    36 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.7823E-03
+     TOTAL ARC LENGTH    1.51    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1955715E-04                 3.3448319E+00 
+
+ MAXIMUM          0.000      1.1956E-04   0.000       3.345    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1956E-04   0.000       3.345    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    37 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.6938E-03
+     TOTAL ARC LENGTH    1.56    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1734447E-04                 3.3424941E+00 
+
+ MAXIMUM          0.000      1.1734E-04   0.000       3.342    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1734E-04   0.000       3.342    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    38 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.6133E-03
+     TOTAL ARC LENGTH    1.61    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1533244E-04                 3.3401665E+00 
+
+ MAXIMUM          0.000      1.1533E-04   0.000       3.340    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1533E-04   0.000       3.340    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    39 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.5032E-03
+     TOTAL ARC LENGTH    1.66    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1258085E-04                 3.3377866E+00 
+
+ MAXIMUM          0.000      1.1258E-04   0.000       3.338    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1258E-04   0.000       3.338    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    40 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.1020E-03
+     TOTAL ARC LENGTH    1.71    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.0254941E-04                 3.3348853E+00 
+
+ MAXIMUM          0.000      1.0255E-04   0.000       3.335    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.0255E-04   0.000       3.335    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    41 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         3.0813E-03
+     TOTAL ARC LENGTH    1.76    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     7.7033585E-05                 3.3308692E+00 
+
+ MAXIMUM          0.000      7.7034E-05   0.000       3.331    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      7.7034E-05   0.000       3.331    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    42 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.7867E-03
+     TOTAL ARC LENGTH    1.81    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.4667578E-05                 3.3263507E+00 
+
+ MAXIMUM          0.000      4.4668E-05   0.000       3.326    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.4668E-05   0.000       3.326    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    43 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.2570E-04
+     TOTAL ARC LENGTH    1.86    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.8142486E-05                 3.3222346E+00 
+
+ MAXIMUM          0.000      1.8142E-05   0.000       3.322    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.8142E-05   0.000       3.322    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    44 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.4376E-04
+     TOTAL ARC LENGTH    1.91    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.5938855E-06                 3.3189641E+00 
+
+ MAXIMUM          0.000      3.5939E-06   0.000       3.319    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.5939E-06   0.000       3.319    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    45 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.6493E-05
+     TOTAL ARC LENGTH    1.96    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -6.6232757E-07                 3.3164246E+00 
+
+ MAXIMUM          0.000     -6.6233E-07   0.000       3.316    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -6.6233E-07   0.000       3.316    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    46 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.4462E-05
+     TOTAL ARC LENGTH    2.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6115425E-06                 3.3141210E+00 
+
+ MAXIMUM          0.000     -1.6115E-06   0.000       3.314    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6115E-06   0.000       3.314    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    47 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.0864E-05
+     TOTAL ARC LENGTH    2.06    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0215942E-06                 3.3119277E+00 
+
+ MAXIMUM          0.000     -1.0216E-06   0.000       3.312    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0216E-06   0.000       3.312    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    48 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.1309E-04
+     TOTAL ARC LENGTH    2.11    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.8271804E-06                 3.3099677E+00 
+
+ MAXIMUM          0.000      2.8272E-06   0.000       3.310    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.8272E-06   0.000       3.310    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    49 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.3757E-04
+     TOTAL ARC LENGTH    2.16    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.0939300E-05                 3.3083135E+00 
+
+ MAXIMUM          0.000      1.0939E-05   0.000       3.308    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.0939E-05   0.000       3.308    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    50 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.0767E-03
+     TOTAL ARC LENGTH    2.21    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.6916551E-05                 3.3072214E+00 
+
+ MAXIMUM          0.000      2.6917E-05   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.6917E-05   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    51 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.0629E-03
+     TOTAL ARC LENGTH    2.26    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     5.1573525E-05                 3.3067499E+00 
+
+ MAXIMUM          0.000      5.1574E-05   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      5.1574E-05   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    52 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         3.3006E-03
+     TOTAL ARC LENGTH    2.31    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     8.2515840E-05                 3.3067290E+00 
+
+ MAXIMUM          0.000      8.2516E-05   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      8.2516E-05   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    53 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.6250E-03
+     TOTAL ARC LENGTH    2.36    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1562462E-04                 3.3068696E+00 
+
+ MAXIMUM          0.000      1.1562E-04   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1562E-04   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    54 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         5.8427E-03
+     TOTAL ARC LENGTH    2.41    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.4606663E-04                 3.3068304E+00 
+
+ MAXIMUM          0.000      1.4607E-04   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.4607E-04   0.000       3.307    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    55 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         6.7952E-03
+     TOTAL ARC LENGTH    2.46    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.6987966E-04                 3.3063325E+00 
+
+ MAXIMUM          0.000      1.6988E-04   0.000       3.306    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.6988E-04   0.000       3.306    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    56 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.3971E-03
+     TOTAL ARC LENGTH    2.51    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.8492860E-04                 3.3052248E+00 
+
+ MAXIMUM          0.000      1.8493E-04   0.000       3.305    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.8493E-04   0.000       3.305    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    57 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.5731E-03
+     TOTAL ARC LENGTH    2.56    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.8932863E-04                 3.3033718E+00 
+
+ MAXIMUM          0.000      1.8933E-04   0.000       3.303    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.8933E-04   0.000       3.303    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    58 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.2583E-03
+     TOTAL ARC LENGTH    2.61    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.8145867E-04                 3.3006600E+00 
+
+ MAXIMUM          0.000      1.8146E-04   0.000       3.301    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.8146E-04   0.000       3.301    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    59 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         6.3698E-03
+     TOTAL ARC LENGTH    2.66    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.5924617E-04                 3.2969426E+00 
+
+ MAXIMUM          0.000      1.5925E-04   0.000       3.297    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.5925E-04   0.000       3.297    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    60 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.7814E-03
+     TOTAL ARC LENGTH    2.71    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1953584E-04                 3.2919955E+00 
+
+ MAXIMUM          0.000      1.1954E-04   0.000       3.292    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1954E-04   0.000       3.292    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    61 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.3585E-03
+     TOTAL ARC LENGTH    2.76    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     5.8963704E-05                 3.2855779E+00 
+
+ MAXIMUM          0.000      5.8964E-05   0.000       3.286    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      5.8964E-05   0.000       3.286    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    62 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.8829E-04
+     TOTAL ARC LENGTH    2.81    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7207176E-05                 3.2780602E+00 
+
+ MAXIMUM          0.000     -1.7207E-05   0.000       3.278    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7207E-05   0.000       3.278    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    63 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.9956E-03
+     TOTAL ARC LENGTH    2.86    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -9.9891085E-05                 3.2700870E+00 
+
+ MAXIMUM          0.000     -9.9891E-05   0.000       3.270    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -9.9891E-05   0.000       3.270    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    64 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.1408E-03
+     TOTAL ARC LENGTH    2.91    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7851927E-04                 3.2624092E+00 
+
+ MAXIMUM          0.000     -1.7852E-04   0.000       3.262    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7852E-04   0.000       3.262    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    65 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -9.8450E-03
+     TOTAL ARC LENGTH    2.96    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.4612615E-04                 3.2555241E+00 
+
+ MAXIMUM          0.000     -2.4613E-04   0.000       3.256    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.4613E-04   0.000       3.256    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    66 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.1830E-02
+     TOTAL ARC LENGTH    3.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.9575364E-04                 3.2499284E+00 
+
+ MAXIMUM          0.000     -2.9575E-04   0.000       3.250    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.9575E-04   0.000       3.250    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    67 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.3031E-02
+     TOTAL ARC LENGTH    3.06    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -3.2577100E-04                 3.2457415E+00 
+
+ MAXIMUM          0.000     -3.2577E-04   0.000       3.246    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -3.2577E-04   0.000       3.246    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    68 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.3618E-02
+     TOTAL ARC LENGTH    3.11    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -3.4046224E-04                 3.2426633E+00 
+
+ MAXIMUM          0.000     -3.4046E-04   0.000       3.243    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -3.4046E-04   0.000       3.243    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    69 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.3929E-02
+     TOTAL ARC LENGTH    3.16    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -3.4821844E-04                 3.2401035E+00 
+
+ MAXIMUM          0.000     -3.4822E-04   0.000       3.240    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -3.4822E-04   0.000       3.240    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    70 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.4690E-02
+     TOTAL ARC LENGTH    3.21    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -3.6724940E-04                 3.2367830E+00 
+
+ MAXIMUM          0.000     -3.6725E-04   0.000       3.237    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -3.6725E-04   0.000       3.237    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    71 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.6605E-02
+     TOTAL ARC LENGTH    3.26    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -4.1513532E-04                 3.2314585E+00 
+
+ MAXIMUM          0.000     -4.1514E-04   0.000       3.231    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -4.1514E-04   0.000       3.231    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    72 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.9875E-02
+     TOTAL ARC LENGTH    3.31    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -4.9686464E-04                 3.2237758E+00 
+
+ MAXIMUM          0.000     -4.9686E-04   0.000       3.224    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -4.9686E-04   0.000       3.224    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    73 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.3945E-02
+     TOTAL ARC LENGTH    3.36    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.9863173E-04                 3.2147030E+00 
+
+ MAXIMUM          0.000     -5.9863E-04   0.000       3.215    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.9863E-04   0.000       3.215    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    74 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.7981E-02
+     TOTAL ARC LENGTH    3.41    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -6.9953339E-04                 3.2057087E+00 
+
+ MAXIMUM          0.000     -6.9953E-04   0.000       3.206    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -6.9953E-04   0.000       3.206    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    75 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.0715E-02
+     TOTAL ARC LENGTH    3.46    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -7.6786806E-04                 3.1990280E+00 
+
+ MAXIMUM          0.000     -7.6787E-04   0.000       3.199    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -7.6787E-04   0.000       3.199    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    76 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.0790E-02
+     TOTAL ARC LENGTH    3.51    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -7.6976145E-04                 3.1970860E+00 
+
+ MAXIMUM          0.000     -7.6976E-04   0.000       3.197    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -7.6976E-04   0.000       3.197    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    77 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.0515E-02
+     TOTAL ARC LENGTH    3.56    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -7.6287808E-04                 3.1957576E+00 
+
+ MAXIMUM          0.000     -7.6288E-04   0.000       3.196    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -7.6288E-04   0.000       3.196    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    78 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.9689E-02
+     TOTAL ARC LENGTH    3.61    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -7.4222759E-04                 3.1953991E+00 
+
+ MAXIMUM          0.000     -7.4223E-04   0.000       3.195    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -7.4223E-04   0.000       3.195    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    79 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.8350E-02
+     TOTAL ARC LENGTH    3.66    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -7.0875952E-04                 3.1959491E+00 
+
+ MAXIMUM          0.000     -7.0876E-04   0.000       3.196    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -7.0876E-04   0.000       3.196    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    80 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.6692E-02
+     TOTAL ARC LENGTH    3.71    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -6.6731249E-04                 3.1970721E+00 
+
+ MAXIMUM          0.000     -6.6731E-04   0.000       3.197    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -6.6731E-04   0.000       3.197    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    81 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.4928E-02
+     TOTAL ARC LENGTH    3.76    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -6.2319528E-04                 3.1983989E+00 
+
+ MAXIMUM          0.000     -6.2320E-04   0.000       3.198    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -6.2320E-04   0.000       3.198    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    82 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.3272E-02
+     TOTAL ARC LENGTH    3.81    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.8181056E-04                 3.1995521E+00 
+
+ MAXIMUM          0.000     -5.8181E-04   0.000       3.200    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.8181E-04   0.000       3.200    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    83 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.1908E-02
+     TOTAL ARC LENGTH    3.86    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.4768903E-04                 3.2002158E+00 
+
+ MAXIMUM          0.000     -5.4769E-04   0.000       3.200    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.4769E-04   0.000       3.200    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    84 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.0986E-02
+     TOTAL ARC LENGTH    3.91    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.2465749E-04                 3.2001230E+00 
+
+ MAXIMUM          0.000     -5.2466E-04   0.000       3.200    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.2466E-04   0.000       3.200    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    85 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.0769E-02
+     TOTAL ARC LENGTH    3.96    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.1922361E-04                 3.1988208E+00 
+
+ MAXIMUM          0.000     -5.1922E-04   0.000       3.199    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.1922E-04   0.000       3.199    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    86 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.1377E-02
+     TOTAL ARC LENGTH    4.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.3442727E-04                 3.1960937E+00 
+
+ MAXIMUM          0.000     -5.3443E-04   0.000       3.196    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.3443E-04   0.000       3.196    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    87 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.2727E-02
+     TOTAL ARC LENGTH    4.06    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.6817678E-04                 3.1920849E+00 
+
+ MAXIMUM          0.000     -5.6818E-04   0.000       3.192    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.6818E-04   0.000       3.192    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    88 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.4692E-02
+     TOTAL ARC LENGTH    4.11    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -6.1729015E-04                 3.1870130E+00 
+
+ MAXIMUM          0.000     -6.1729E-04   0.000       3.187    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -6.1729E-04   0.000       3.187    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    89 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.7185E-02
+     TOTAL ARC LENGTH    4.16    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -6.7963726E-04                 3.1810233E+00 
+
+ MAXIMUM          0.000     -6.7964E-04   0.000       3.181    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -6.7964E-04   0.000       3.181    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    90 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.0177E-02
+     TOTAL ARC LENGTH    4.21    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -7.5441513E-04                 3.1741706E+00 
+
+ MAXIMUM          0.000     -7.5442E-04   0.000       3.174    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -7.5442E-04   0.000       3.174    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    91 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.3489E-02
+     TOTAL ARC LENGTH    4.26    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -8.3722723E-04                 3.1667594E+00 
+
+ MAXIMUM          0.000     -8.3723E-04   0.000       3.167    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -8.3723E-04   0.000       3.167    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    92 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.6899E-02
+     TOTAL ARC LENGTH    4.31    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -9.2248220E-04                 3.1591797E+00 
+
+ MAXIMUM          0.000     -9.2248E-04   0.000       3.159    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -9.2248E-04   0.000       3.159    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    93 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.0148E-02
+     TOTAL ARC LENGTH    4.36    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0036946E-03                 3.1518813E+00 
+
+ MAXIMUM          0.000     -1.0037E-03   0.000       3.152    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0037E-03   0.000       3.152    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    94 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.3048E-02
+     TOTAL ARC LENGTH    4.41    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0762063E-03                 3.1451878E+00 
+
+ MAXIMUM          0.000     -1.0762E-03   0.000       3.145    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0762E-03   0.000       3.145    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    95 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.5499E-02
+     TOTAL ARC LENGTH    4.46    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.1374678E-03                 3.1392775E+00 
+
+ MAXIMUM          0.000     -1.1375E-03   0.000       3.139    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.1375E-03   0.000       3.139    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    96 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.7489E-02
+     TOTAL ARC LENGTH    4.51    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.1872208E-03                 3.1341698E+00 
+
+ MAXIMUM          0.000     -1.1872E-03   0.000       3.134    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.1872E-03   0.000       3.134    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    97 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.9131E-02
+     TOTAL ARC LENGTH    4.56    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.2282819E-03                 3.1296726E+00 
+
+ MAXIMUM          0.000     -1.2283E-03   0.000       3.130    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.2283E-03   0.000       3.130    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    98 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.0666E-02
+     TOTAL ARC LENGTH    4.61    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.2666450E-03                 3.1253760E+00 
+
+ MAXIMUM          0.000     -1.2666E-03   0.000       3.125    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.2666E-03   0.000       3.125    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT    99 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.2038E-02
+     TOTAL ARC LENGTH    4.66    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.3009528E-03                 3.1213965E+00 
+
+ MAXIMUM          0.000     -1.3010E-03   0.000       3.121    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.3010E-03   0.000       3.121    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   100 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.4165E-02
+     TOTAL ARC LENGTH    4.71    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.3541145E-03                 3.1161446E+00 
+
+ MAXIMUM          0.000     -1.3541E-03   0.000       3.116    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.3541E-03   0.000       3.116    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   101 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.7703E-02
+     TOTAL ARC LENGTH    4.76    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.4425680E-03                 3.1084715E+00 
+
+ MAXIMUM          0.000     -1.4426E-03   0.000       3.108    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.4426E-03   0.000       3.108    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   102 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.2358E-02
+     TOTAL ARC LENGTH    4.81    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.5589392E-03                 3.0988813E+00 
+
+ MAXIMUM          0.000     -1.5589E-03   0.000       3.099    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.5589E-03   0.000       3.099    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   103 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.7321E-02
+     TOTAL ARC LENGTH    4.86    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6830326E-03                 3.0887563E+00 
+
+ MAXIMUM          0.000     -1.6830E-03   0.000       3.089    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6830E-03   0.000       3.089    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   104 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.1521E-02
+     TOTAL ARC LENGTH    4.91    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7880306E-03                 3.0799318E+00 
+
+ MAXIMUM          0.000     -1.7880E-03   0.000       3.080    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7880E-03   0.000       3.080    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   105 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.3572E-02
+     TOTAL ARC LENGTH    4.96    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.8392909E-03                 3.0747935E+00 
+
+ MAXIMUM          0.000     -1.8393E-03   0.000       3.075    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.8393E-03   0.000       3.075    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   106 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.3244E-02
+     TOTAL ARC LENGTH    5.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.8311051E-03                 3.0737534E+00 
+
+ MAXIMUM          0.000     -1.8311E-03   0.000       3.074    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.8311E-03   0.000       3.074    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   107 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.2684E-02
+     TOTAL ARC LENGTH    5.06    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.8170991E-03                 3.0730965E+00 
+
+ MAXIMUM          0.000     -1.8171E-03   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.8171E-03   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   108 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.1998E-02
+     TOTAL ARC LENGTH    5.11    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7999596E-03                 3.0726422E+00 
+
+ MAXIMUM          0.000     -1.8000E-03   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.8000E-03   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   109 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.1371E-02
+     TOTAL ARC LENGTH    5.16    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7842685E-03                 3.0720795E+00 
+
+ MAXIMUM          0.000     -1.7843E-03   0.000       3.072    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7843E-03   0.000       3.072    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   110 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.1084E-02
+     TOTAL ARC LENGTH    5.21    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7770982E-03                 3.0709249E+00 
+
+ MAXIMUM          0.000     -1.7771E-03   0.000       3.071    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7771E-03   0.000       3.071    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   111 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.1049E-02
+     TOTAL ARC LENGTH    5.26    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7762366E-03                 3.0693266E+00 
+
+ MAXIMUM          0.000     -1.7762E-03   0.000       3.069    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7762E-03   0.000       3.069    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   112 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.1050E-02
+     TOTAL ARC LENGTH    5.31    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7762526E-03                 3.0676530E+00 
+
+ MAXIMUM          0.000     -1.7763E-03   0.000       3.068    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7763E-03   0.000       3.068    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   113 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.0946E-02
+     TOTAL ARC LENGTH    5.36    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7736435E-03                 3.0661417E+00 
+
+ MAXIMUM          0.000     -1.7736E-03   0.000       3.066    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7736E-03   0.000       3.066    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   114 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.0648E-02
+     TOTAL ARC LENGTH    5.41    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7662109E-03                 3.0649410E+00 
+
+ MAXIMUM          0.000     -1.7662E-03   0.000       3.065    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7662E-03   0.000       3.065    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   115 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.0266E-02
+     TOTAL ARC LENGTH    5.46    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7566389E-03                 3.0638687E+00 
+
+ MAXIMUM          0.000     -1.7566E-03   0.000       3.064    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7566E-03   0.000       3.064    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   116 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.9882E-02
+     TOTAL ARC LENGTH    5.51    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7470590E-03                 3.0627804E+00 
+
+ MAXIMUM          0.000     -1.7471E-03   0.000       3.063    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7471E-03   0.000       3.063    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   117 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.9428E-02
+     TOTAL ARC LENGTH    5.56    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7356980E-03                 3.0617960E+00 
+
+ MAXIMUM          0.000     -1.7357E-03   0.000       3.062    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7357E-03   0.000       3.062    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   118 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.8877E-02
+     TOTAL ARC LENGTH    5.61    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7219249E-03                 3.0609574E+00 
+
+ MAXIMUM          0.000     -1.7219E-03   0.000       3.061    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7219E-03   0.000       3.061    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   119 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.8283E-02
+     TOTAL ARC LENGTH    5.66    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7070769E-03                 3.0601729E+00 
+
+ MAXIMUM          0.000     -1.7071E-03   0.000       3.060    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7071E-03   0.000       3.060    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   120 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.7853E-02
+     TOTAL ARC LENGTH    5.71    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6963365E-03                 3.0590905E+00 
+
+ MAXIMUM          0.000     -1.6963E-03   0.000       3.059    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6963E-03   0.000       3.059    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   121 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.7643E-02
+     TOTAL ARC LENGTH    5.76    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6910717E-03                 3.0576140E+00 
+
+ MAXIMUM          0.000     -1.6911E-03   0.000       3.058    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6911E-03   0.000       3.058    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   122 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.7333E-02
+     TOTAL ARC LENGTH    5.81    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6833305E-03                 3.0562788E+00 
+
+ MAXIMUM          0.000     -1.6833E-03   0.000       3.056    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6833E-03   0.000       3.056    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   123 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.6724E-02
+     TOTAL ARC LENGTH    5.86    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6680887E-03                 3.0554253E+00 
+
+ MAXIMUM          0.000     -1.6681E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6681E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   124 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.5880E-02
+     TOTAL ARC LENGTH    5.91    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6470118E-03                 3.0549409E+00 
+
+ MAXIMUM          0.000     -1.6470E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6470E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   125 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.4931E-02
+     TOTAL ARC LENGTH    5.96    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6232628E-03                 3.0546119E+00 
+
+ MAXIMUM          0.000     -1.6233E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6233E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   126 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.3744E-02
+     TOTAL ARC LENGTH    6.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.5936101E-03                 3.0546551E+00 
+
+ MAXIMUM          0.000     -1.5936E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.5936E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   127 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.2190E-02
+     TOTAL ARC LENGTH    6.06    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.5547549E-03                 3.0552917E+00 
+
+ MAXIMUM          0.000     -1.5548E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.5548E-03   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   128 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.0237E-02
+     TOTAL ARC LENGTH    6.11    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.5059342E-03                 3.0565719E+00 
+
+ MAXIMUM          0.000     -1.5059E-03   0.000       3.057    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.5059E-03   0.000       3.057    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   129 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.7911E-02
+     TOTAL ARC LENGTH    6.16    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.4477839E-03                 3.0584521E+00 
+
+ MAXIMUM          0.000     -1.4478E-03   0.000       3.058    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.4478E-03   0.000       3.058    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   130 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.5356E-02
+     TOTAL ARC LENGTH    6.21    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.3839103E-03                 3.0606900E+00 
+
+ MAXIMUM          0.000     -1.3839E-03   0.000       3.061    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.3839E-03   0.000       3.061    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   131 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.2715E-02
+     TOTAL ARC LENGTH    6.26    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.3178836E-03                 3.0630455E+00 
+
+ MAXIMUM          0.000     -1.3179E-03   0.000       3.063    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.3179E-03   0.000       3.063    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   132 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.0112E-02
+     TOTAL ARC LENGTH    6.31    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.2528119E-03                 3.0653077E+00 
+
+ MAXIMUM          0.000     -1.2528E-03   0.000       3.065    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.2528E-03   0.000       3.065    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   133 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.7651E-02
+     TOTAL ARC LENGTH    6.36    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.1912753E-03                 3.0673021E+00 
+
+ MAXIMUM          0.000     -1.1913E-03   0.000       3.067    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.1913E-03   0.000       3.067    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   134 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.5480E-02
+     TOTAL ARC LENGTH    6.41    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.1369884E-03                 3.0687798E+00 
+
+ MAXIMUM          0.000     -1.1370E-03   0.000       3.069    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.1370E-03   0.000       3.069    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   135 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.3755E-02
+     TOTAL ARC LENGTH    6.46    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0938719E-03                 3.0694800E+00 
+
+ MAXIMUM          0.000     -1.0939E-03   0.000       3.069    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0939E-03   0.000       3.069    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   136 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.2377E-02
+     TOTAL ARC LENGTH    6.51    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0594257E-03                 3.0695688E+00 
+
+ MAXIMUM          0.000     -1.0594E-03   0.000       3.070    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0594E-03   0.000       3.070    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   137 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.1416E-02
+     TOTAL ARC LENGTH    6.56    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0353914E-03                 3.0689317E+00 
+
+ MAXIMUM          0.000     -1.0354E-03   0.000       3.069    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0354E-03   0.000       3.069    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   138 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.0869E-02
+     TOTAL ARC LENGTH    6.61    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0217139E-03                 3.0675756E+00 
+
+ MAXIMUM          0.000     -1.0217E-03   0.000       3.068    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0217E-03   0.000       3.068    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   139 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.0254E-02
+     TOTAL ARC LENGTH    6.66    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0063577E-03                 3.0663034E+00 
+
+ MAXIMUM          0.000     -1.0064E-03   0.000       3.066    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0064E-03   0.000       3.066    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   140 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.8974E-02
+     TOTAL ARC LENGTH    6.71    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -9.7435726E-04                 3.0661140E+00 
+
+ MAXIMUM          0.000     -9.7436E-04   0.000       3.066    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -9.7436E-04   0.000       3.066    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   141 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.6608E-02
+     TOTAL ARC LENGTH    6.76    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -9.1519063E-04                 3.0677181E+00 
+
+ MAXIMUM          0.000     -9.1519E-04   0.000       3.068    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -9.1519E-04   0.000       3.068    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   142 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.3326E-02
+     TOTAL ARC LENGTH    6.81    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -8.3314125E-04                 3.0708359E+00 
+
+ MAXIMUM          0.000     -8.3314E-04   0.000       3.071    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -8.3314E-04   0.000       3.071    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   143 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.9679E-02
+     TOTAL ARC LENGTH    6.86    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -7.4197594E-04                 3.0745514E+00 
+
+ MAXIMUM          0.000     -7.4198E-04   0.000       3.075    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -7.4198E-04   0.000       3.075    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   144 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.6069E-02
+     TOTAL ARC LENGTH    6.91    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -6.5173630E-04                 3.0781935E+00 
+
+ MAXIMUM          0.000     -6.5174E-04   0.000       3.078    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -6.5174E-04   0.000       3.078    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   145 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.2693E-02
+     TOTAL ARC LENGTH    6.96    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.6732421E-04                 3.0814314E+00 
+
+ MAXIMUM          0.000     -5.6732E-04   0.000       3.081    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.6732E-04   0.000       3.081    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   146 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.9711E-02
+     TOTAL ARC LENGTH    7.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -4.9277952E-04                 3.0839961E+00 
+
+ MAXIMUM          0.000     -4.9278E-04   0.000       3.084    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -4.9278E-04   0.000       3.084    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   147 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.7003E-02
+     TOTAL ARC LENGTH    7.06    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -4.2506693E-04                 3.0860866E+00 
+
+ MAXIMUM          0.000     -4.2507E-04   0.000       3.086    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -4.2507E-04   0.000       3.086    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   148 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.4435E-02
+     TOTAL ARC LENGTH    7.11    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -3.6087271E-04                 3.0879237E+00 
+
+ MAXIMUM          0.000     -3.6087E-04   0.000       3.088    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -3.6087E-04   0.000       3.088    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   149 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.1847E-02
+     TOTAL ARC LENGTH    7.16    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.9616665E-04                 3.0897737E+00 
+
+ MAXIMUM          0.000     -2.9617E-04   0.000       3.090    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.9617E-04   0.000       3.090    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   150 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -9.1432E-03
+     TOTAL ARC LENGTH    7.21    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.2857921E-04                 3.0917937E+00 
+
+ MAXIMUM          0.000     -2.2858E-04   0.000       3.092    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.2858E-04   0.000       3.092    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   151 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -6.4383E-03
+     TOTAL ARC LENGTH    7.26    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.6095665E-04                 3.0937989E+00 
+
+ MAXIMUM          0.000     -1.6096E-04   0.000       3.094    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.6096E-04   0.000       3.094    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   152 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.2930E-03
+     TOTAL ARC LENGTH    7.31    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0732603E-04                 3.0948863E+00 
+
+ MAXIMUM          0.000     -1.0733E-04   0.000       3.095    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0733E-04   0.000       3.095    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   153 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.6680E-03
+     TOTAL ARC LENGTH    7.36    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.1670090E-04                 3.0918453E+00 
+
+ MAXIMUM          0.000     -1.1670E-04   0.000       3.092    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.1670E-04   0.000       3.092    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   154 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.0710E-03
+     TOTAL ARC LENGTH    7.41    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.7677463E-04                 3.0854492E+00 
+
+ MAXIMUM          0.000     -1.7677E-04   0.000       3.085    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.7677E-04   0.000       3.085    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   155 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -9.8143E-03
+     TOTAL ARC LENGTH    7.46    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.4535682E-04                 3.0784669E+00 
+
+ MAXIMUM          0.000     -2.4536E-04   0.000       3.078    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.4536E-04   0.000       3.078    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   156 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -9.8520E-03
+     TOTAL ARC LENGTH    7.51    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.4629987E-04                 3.0759338E+00 
+
+ MAXIMUM          0.000     -2.4630E-04   0.000       3.076    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.4630E-04   0.000       3.076    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   157 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -9.3691E-03
+     TOTAL ARC LENGTH    7.56    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.3422761E-04                 3.0742383E+00 
+
+ MAXIMUM          0.000     -2.3423E-04   0.000       3.074    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.3423E-04   0.000       3.074    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   158 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -8.5542E-03
+     TOTAL ARC LENGTH    7.61    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -2.1385442E-04                 3.0730493E+00 
+
+ MAXIMUM          0.000     -2.1385E-04   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -2.1385E-04   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   159 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -7.2968E-03
+     TOTAL ARC LENGTH    7.66    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.8242082E-04                 3.0725511E+00 
+
+ MAXIMUM          0.000     -1.8242E-04   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.8242E-04   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   160 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -5.7379E-03
+     TOTAL ARC LENGTH    7.71    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.4344642E-04                 3.0725138E+00 
+
+ MAXIMUM          0.000     -1.4345E-04   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.4345E-04   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   161 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.9903E-03
+     TOTAL ARC LENGTH    7.76    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -9.9758641E-05                 3.0727475E+00 
+
+ MAXIMUM          0.000     -9.9759E-05   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -9.9759E-05   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   162 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.1926E-03
+     TOTAL ARC LENGTH    7.81    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.4815025E-05                 3.0730277E+00 
+
+ MAXIMUM          0.000     -5.4815E-05   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.4815E-05   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   163 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -4.0155E-04
+     TOTAL ARC LENGTH    7.86    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -1.0038764E-05                 3.0732705E+00 
+
+ MAXIMUM          0.000     -1.0039E-05   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -1.0039E-05   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   164 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         9.3269E-04
+     TOTAL ARC LENGTH    7.91    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.3317170E-05                 3.0727559E+00 
+
+ MAXIMUM          0.000      2.3317E-05   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.3317E-05   0.000       3.073    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   165 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.1916E-03
+     TOTAL ARC LENGTH    7.96    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.9790373E-05                 3.0704630E+00 
+
+ MAXIMUM          0.000      2.9790E-05   0.000       3.070    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.9790E-05   0.000       3.070    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   166 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         7.1445E-05
+     TOTAL ARC LENGTH    8.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.7861141E-06                 3.0658870E+00 
+
+ MAXIMUM          0.000      1.7861E-06   0.000       3.066    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.7861E-06   0.000       3.066    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   167 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -1.7258E-03
+     TOTAL ARC LENGTH    8.06    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -4.3145272E-05                 3.0601461E+00 
+
+ MAXIMUM          0.000     -4.3145E-05   0.000       3.060    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -4.3145E-05   0.000       3.060    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   168 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.1524E-03
+     TOTAL ARC LENGTH    8.11    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -7.8809861E-05                 3.0549276E+00 
+
+ MAXIMUM          0.000     -7.8810E-05   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -7.8810E-05   0.000       3.055    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   169 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -3.4451E-03
+     TOTAL ARC LENGTH    8.16    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -8.6128741E-05                 3.0514595E+00 
+
+ MAXIMUM          0.000     -8.6129E-05   0.000       3.051    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -8.6129E-05   0.000       3.051    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   170 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR        -2.1548E-03
+     TOTAL ARC LENGTH    8.21    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                    -5.3869920E-05                 3.0504759E+00 
+
+ MAXIMUM          0.000     -5.3870E-05   0.000       3.050    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000     -5.3870E-05   0.000       3.050    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   171 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         3.1256E-04
+     TOTAL ARC LENGTH    8.26    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     7.8139084E-06                 3.0512823E+00 
+
+ MAXIMUM          0.000      7.8139E-06   0.000       3.051    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      7.8139E-06   0.000       3.051    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   172 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.0285E-03
+     TOTAL ARC LENGTH    8.31    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.0071336E-04                 3.0539524E+00 
+
+ MAXIMUM          0.000      1.0071E-04   0.000       3.054    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.0071E-04   0.000       3.054    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   173 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         8.5951E-03
+     TOTAL ARC LENGTH    8.36    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.1487867E-04                 3.0578500E+00 
+
+ MAXIMUM          0.000      2.1488E-04   0.000       3.058    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.1488E-04   0.000       3.058    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   174 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.3749E-02
+     TOTAL ARC LENGTH    8.41    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.4373032E-04                 3.0625337E+00 
+
+ MAXIMUM          0.000      3.4373E-04   0.000       3.063    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.4373E-04   0.000       3.063    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   175 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         1.9789E-02
+     TOTAL ARC LENGTH    8.46    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9473675E-04                 3.0684505E+00 
+
+ MAXIMUM          0.000      4.9474E-04   0.000       3.068    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9474E-04   0.000       3.068    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   176 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         2.7148E-02
+     TOTAL ARC LENGTH    8.51    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     6.7870782E-04                 3.0762505E+00 
+
+ MAXIMUM          0.000      6.7871E-04   0.000       3.076    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      6.7871E-04   0.000       3.076    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   177 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         3.6015E-02
+     TOTAL ARC LENGTH    8.56    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     9.0037420E-04                 3.0861927E+00 
+
+ MAXIMUM          0.000      9.0037E-04   0.000       3.086    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      9.0037E-04   0.000       3.086    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   178 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         4.5940E-02
+     TOTAL ARC LENGTH    8.61    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.1484973E-03                 3.0975383E+00 
+
+ MAXIMUM          0.000      1.1485E-03   0.000       3.098    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.1485E-03   0.000       3.098    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   179 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         5.6783E-02
+     TOTAL ARC LENGTH    8.66    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.4195817E-03                 3.1100251E+00 
+
+ MAXIMUM          0.000      1.4196E-03   0.000       3.110    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.4196E-03   0.000       3.110    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   180 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         6.8934E-02
+     TOTAL ARC LENGTH    8.71    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     1.7233388E-03                 3.1242294E+00 
+
+ MAXIMUM          0.000      1.7233E-03   0.000       3.124    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      1.7233E-03   0.000       3.124    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   181 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         8.2887E-02
+     TOTAL ARC LENGTH    8.76    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.0721815E-03                 3.1409036E+00 
+
+ MAXIMUM          0.000      2.0722E-03   0.000       3.141    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.0722E-03   0.000       3.141    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   182 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         9.8010E-02
+     TOTAL ARC LENGTH    8.81    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.4502433E-03                 3.1590195E+00 
+
+ MAXIMUM          0.000      2.4502E-03   0.000       3.159    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.4502E-03   0.000       3.159    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   183 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1145    
+     TOTAL ARC LENGTH    8.86    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     2.8631305E-03                 3.1789185E+00 
+
+ MAXIMUM          0.000      2.8631E-03   0.000       3.179    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      2.8631E-03   0.000       3.179    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   184 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1328    
+     TOTAL ARC LENGTH    8.91    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.3209763E-03                 3.2012741E+00 
+
+ MAXIMUM          0.000      3.3210E-03   0.000       3.201    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.3210E-03   0.000       3.201    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   185 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1535    
+     TOTAL ARC LENGTH    8.96    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     3.8367779E-03                 3.2269417E+00 
+
+ MAXIMUM          0.000      3.8368E-03   0.000       3.227    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      3.8368E-03   0.000       3.227    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   186 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1765    
+     TOTAL ARC LENGTH    9.01    , INCREMENT OF ARC LENGTH   5.000E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.4120684E-03                 3.2560641E+00 
+
+ MAXIMUM          0.000      4.4121E-03   0.000       3.256    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.4121E-03   0.000       3.256    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   187 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1826    
+     TOTAL ARC LENGTH    9.03    , INCREMENT OF ARC LENGTH   1.250E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.5638310E-03                 3.2638074E+00 
+
+ MAXIMUM          0.000      4.5638E-03   0.000       3.264    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.5638E-03   0.000       3.264    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   188 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1887    
+     TOTAL ARC LENGTH    9.04    , INCREMENT OF ARC LENGTH   1.250E-02
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.7180953E-03                 3.2716910E+00 
+
+ MAXIMUM          0.000      4.7181E-03   0.000       3.272    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.7181E-03   0.000       3.272    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   189 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1922    
+     TOTAL ARC LENGTH    9.04    , INCREMENT OF ARC LENGTH   4.688E-03
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.8055123E-03                 3.2761599E+00 
+
+ MAXIMUM          0.000      4.8055E-03   0.000       3.276    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.8055E-03   0.000       3.276    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   190 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   7.031E-03
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130156E-03                 3.2815985E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   191 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   2.747E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130158E-03                 3.2815985E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   192 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   2.747E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130161E-03                 3.2815985E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   193 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   4.120E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130164E-03                 3.2815985E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   194 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   6.180E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130169E-03                 3.2815986E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   195 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   9.270E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130182E-03                 3.2815986E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   196 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   1.390E-04
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130190E-03                 3.2815987E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   197 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   2.086E-04
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130201E-03                 3.2815987E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   198 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   3.129E-04
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130218E-03                 3.2815988E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   199 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   4.693E-04
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130244E-03                 3.2815989E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   200 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   7.039E-04
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130282E-03                 3.2815991E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   201 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   6.599E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130285E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   202 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   9.899E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130290E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   203 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   9.280E-06
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130290E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   204 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   1.392E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130291E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   205 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   2.088E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130291E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   206 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   3.132E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130292E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   207 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   4.698E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130293E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   208 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   7.047E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130295E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   209 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   6.607E-06
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130295E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   210 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   9.910E-06
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130295E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   211 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   1.487E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130296E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   212 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   2.230E-05
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130296E-03                 3.2815992E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+                                INCREMENT   213 SUMMARY
+
+
+     CURRENT LOAD PROPORTIONALITY FACTOR         0.1965    
+     TOTAL ARC LENGTH    9.05    , INCREMENT OF ARC LENGTH   1.000E-35
+  
+  
+  
+  
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET N_RP
+  
+       NODE FOOT-  U1             U2             RF1            RF2          
+            NOTE
+  
+    999999                     4.9130296E-03                 3.2816004E+00 
+
+ MAXIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+ MINIMUM          0.000      4.9130E-03   0.000       3.282    
+ AT NODE                 0      999999           0      999999
+
+
+
+                              ANALYSIS COMPLETE
+                              WITH      2 ERROR MESSAGES ON THE MSG FILE
+                              AND      10 WARNING MESSAGES ON THE DAT FILE
+                              AND     361 WARNING MESSAGES ON THE MSG FILE
+                                      361 WARNINGS ARE FOR NEGATIVE EIGENVALUES
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =     1.08E+03
+       SYSTEM TIME (SEC)    =      43.    
+       TOTAL CPU TIME (SEC) =     1.13E+03
+       WALLCLOCK TIME (SEC) =         1150

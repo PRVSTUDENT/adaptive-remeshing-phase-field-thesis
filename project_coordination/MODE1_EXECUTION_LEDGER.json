@@ -15887,7 +15887,8 @@
     "c4b53486fd301ca66007cb1c63574ba4a5371a1379ce7d431d6b4e6e0f1c41d5": {
       "manifest_path": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\312_method_c_case3_n2_n3_hpc\\n2_res_r3_adaptive\\M1_MC_C3_N2_RES_R3_AUTHORIZATION.json",
       "attempts": {
-        "M1_MC_C3_N2_RES_R3_DC": 1
+        "M1_MC_C3_N2_RES_R3_DC": 1,
+        "M1_MC_C3_N2_RES_R3_SOLVE": 1
       },
       "audit": [
         {
@@ -15896,6 +15897,13 @@
           "reservation_id": "RES-M1C3-N2-C4B53486FD30-M1_MC_C3_N2_RES_R3_DC",
           "at": "2026-12-09T20:54:52.659950+00:00",
           "command_sha256": "0cdf173560ef1ba391978bdcc41da084d9306a5f34f42fc6a275798b524dbe62"
+        },
+        {
+          "job": "M1_MC_C3_N2_RES_R3_SOLVE",
+          "event": "SUBMISSION_RESERVED",
+          "reservation_id": "RES-M1C3-N2-C4B53486FD30-M1_MC_C3_N2_RES_R3_SOLVE",
+          "at": "2026-12-09T21:14:18.422043+00:00",
+          "command_sha256": "24e7737c7637205f91d461d12a361bdd0cd6d60704a8d95a5cc4e674ffc94c34"
         }
       ],
       "preflight": {
@@ -15906,13 +15914,24 @@
             "status": "BOOTSTRAP_READY",
             "job_kind": "DATACHECK_BOOTSTRAP",
             "input_sha256": "36c6a7c96a27519594a72b98269bc923fdb4e179ddc17a7c3df9cbc485747b59",
-            "dat_sha256": null
+            "dat_sha256": "5c4d3226d19a4c95d42f23a160f4774b73700076cb63bf31f8ed90a8cb56cdbd"
           },
           "M1_MC_C3_N2_RES_R3_SOLVE": {
-            "status": "PENDING_PREDECESSOR_DATACHECK",
-            "job_kind": "SOLVE",
+            "status": "PASS",
             "input_sha256": "36c6a7c96a27519594a72b98269bc923fdb4e179ddc17a7c3df9cbc485747b59",
-            "dat_sha256": null
+            "dat_sha256": "5c4d3226d19a4c95d42f23a160f4774b73700076cb63bf31f8ed90a8cb56cdbd",
+            "job_kind": "SOLVE",
+            "receipt_sha256": "AA703A608D4CEDD45B002306BCEDB70A47B7E49D5B9183DE7F9D21716461C1B1",
+            "receipt_reservation_id": "RES-M1C3-N2-C4B53486FD30-M1_MC_C3_N2_RES_R3_DC",
+            "receipt_pbs_job_id": "1427194.mmaster02",
+            "artifact_hashes": {
+              "dat": "5c4d3226d19a4c95d42f23a160f4774b73700076cb63bf31f8ed90a8cb56cdbd",
+              "msg": "05fba0280bf30576e90ff2289b1863af38e899b373b758fc26ca018921628a05",
+              "stdout": "51dcfe321cdb5665382f1a1ae8124049b01114b9cb10d8e39bc259f5dc066349",
+              "exec_record": "03650ad44a02e701a5c8ad251987b11ad1a369644481e0c8eb219b09379d194c",
+              "inp": "36c6a7c96a27519594a72b98269bc923fdb4e179ddc17a7c3df9cbc485747b59",
+              "uel": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696"
+            }
           }
         },
         "batch_spec_sha256": "fbb76479bb7a442edd0d060d9f5c586100bbacb1a264f7d3240217fd47e2c79b",
@@ -15922,10 +15941,10 @@
         "submission_queue": "entry_imfdfkmq",
         "queue_access_preflight": "PASS",
         "compiler_environment": "PASS_LOGIN_NODE",
-        "datacheck_verified": "BOOTSTRAP_DC_READY__SOLVE_PENDING",
+        "datacheck_verified": "PASS_BOTH",
         "candidate_manifest_sha256": "c4b53486fd301ca66007cb1c63574ba4a5371a1379ce7d431d6b4e6e0f1c41d5",
         "authorized_command_sha256": "0cdf173560ef1ba391978bdcc41da084d9306a5f34f42fc6a275798b524dbe62",
-        "checked_at": "2026-12-09T20:54:46.337749+00:00",
+        "checked_at": "2026-12-09T21:14:11.173630+00:00",
         "config_path": "/home/pr21vyci/.config/adaptive-remeshing/notifications.env",
         "config_mode": "600",
         "file_hashes": {
@@ -15942,9 +15961,10 @@
         "compute_node_delivery": "UNRESOLVED",
         "lifecycle_tests": "PASS"
       },
-      "qualified_at": "2026-12-09T20:54:47.229949+00:00",
+      "qualified_at": "2026-12-09T21:14:12.038712+00:00",
       "reservations": {
-        "M1_MC_C3_N2_RES_R3_DC": "RES-M1C3-N2-C4B53486FD30-M1_MC_C3_N2_RES_R3_DC"
+        "M1_MC_C3_N2_RES_R3_DC": "RES-M1C3-N2-C4B53486FD30-M1_MC_C3_N2_RES_R3_DC",
+        "M1_MC_C3_N2_RES_R3_SOLVE": "RES-M1C3-N2-C4B53486FD30-M1_MC_C3_N2_RES_R3_SOLVE"
       }
     }
   }
