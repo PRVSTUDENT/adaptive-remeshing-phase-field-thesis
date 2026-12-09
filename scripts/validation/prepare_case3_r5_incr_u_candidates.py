@@ -54,11 +54,12 @@ def _validate_incr_u_inp_strict(inp_path, expected_n_phys, expected_n_u5):
     saw_u5 = False
     nodes = {}
     u5 = {}
-    u11_13 = set()
+    u11_13 = {}
     init_sol = {}
+    init_sol_lines = {}
     mode = None
     cur_eid = None
-    cur_expected_len = 22
+    cur_expected_len = 34
     with open(inp_path, "r", encoding="utf-8") as fh:
         for ln in fh:
             s = ln.rstrip("\r\n")
@@ -70,7 +71,7 @@ def _validate_incr_u_inp_strict(inp_path, expected_n_phys, expected_n_u5):
             if su.startswith("*USER ELEMENT") and "TYPE=U11" in su:
                 saw_u11 = ("PROPERTIES=8" in su and "VARIABLES=34" in su)
             elif su.startswith("*USER ELEMENT") and "TYPE=U5" in su:
-                saw_u5 = ("PROPERTIES=14" in su and "VARIABLES=22" in su)
+                saw_u5 = ("PROPERTIES=14" in su and "VARIABLES=34" in su)
             elif su.startswith("*STEP"):
                 m = re.search(r"NAME\s*=\s*([^,\s]+)", st, re.I)
                 step_names.append(m.group(1) if m else "")
@@ -90,59 +91,83 @@ def _validate_incr_u_inp_strict(inp_path, expected_n_phys, expected_n_u5):
             if mode == "NODE":
                 nodes[int(parts[0])] = (float(parts[1]), float(parts[2]))
             elif mode == "U11_13":
-                u11_13.add(int(parts[0]))
+                u11_13[int(parts[0])] = [int(p) for p in parts[1:]]
             elif mode == "U5":
                 u5[int(parts[0])] = int(parts[1])
             elif mode == "INIT_SOL":
                 if cur_eid is None or len(init_sol[cur_eid]) >= cur_expected_len:
                     cur_eid = int(parts[0])
-                    cur_expected_len = 34 if cur_eid in u11_13 else 22
+                    cur_expected_len = 34
                     init_sol[cur_eid] = [float(p) for p in parts[1:]]
+                    init_sol_lines[cur_eid] = 1
                 else:
                     init_sol[cur_eid].extend(float(p) for p in parts)
+                    init_sol_lines[cur_eid] += 1
 
     if max_len > 256:
         raise ValueError("Line length > 256 in %s: %d" % (inp_path, max_len))
     if not (saw_u11 and saw_u5):
-        raise ValueError("Missing expected INCR_U *USER ELEMENT headers in %s" % inp_path)
+        raise ValueError("Missing uniform VARIABLES=34 INCR_U *USER ELEMENT headers in %s" % inp_path)
     if step_names != ["Step-1-Hold", "Step-2-Advance"]:
         raise ValueError("Unexpected steps in %s: %s" % (inp_path, step_names))
     if len(u11_13) != expected_n_phys or len(u5) != expected_n_u5:
         raise ValueError("Topology count mismatch: phys=%d!=%d u5=%d!=%d" % (len(u11_13), expected_n_phys, len(u5), expected_n_u5))
     max_dx, max_dy = 0.0, 0.0
+    u5_by_nid = {nid: u5_eid for u5_eid, nid in u5.items()}
     for eid in u11_13:
-        if len(init_sol.get(eid, [])) != 34:
-            raise ValueError("Elem %d expected 34 SVARS, got %d" % (eid, len(init_sol.get(eid, []))))
+        if len(init_sol.get(eid, [])) != 34 or init_sol_lines.get(eid) != 5:
+            raise ValueError("Elem %d expected 34 SVARS across 5 lines, got %d (%s lines)" % (eid, len(init_sol.get(eid, [])), init_sol_lines.get(eid)))
     for u5_eid, nid in u5.items():
         sv = init_sol.get(u5_eid, [])
-        if len(sv) != 22:
-            raise ValueError("U5 %d expected 22 SVARS, got %d" % (u5_eid, len(sv)))
+        if len(sv) != 34 or init_sol_lines.get(u5_eid) != 5:
+            raise ValueError("U5 %d expected 34 SVARS across 5 lines, got %d (%s lines)" % (u5_eid, len(sv), init_sol_lines.get(u5_eid)))
         dx, dy = abs(sv[4] - nodes[nid][0]), abs(sv[5] - nodes[nid][1])
         max_dx, max_dy = max(max_dx, dx), max(max_dy, dy)
         if dx > 1.0e-12 or dy > 1.0e-12:
             raise ValueError("U5 %d coord error dx=%.3e dy=%.3e > 1e-12" % (u5_eid, dx, dy))
+    # REV312-R5-G02: exact parity between element-local SVARS(31..34) and U5 SVARS(7) D_BASE_0
+    max_elem_vs_u5_dbase = 0.0
+    for eid, conn in u11_13.items():
+        sv_e = init_sol[eid]
+        for loc_i, nid in enumerate(conn):
+            u5_eid = u5_by_nid[nid]
+            d_elem = sv_e[30 + loc_i]
+            d_u5 = init_sol[u5_eid][6]
+            diff = abs(d_elem - d_u5)
+            if diff > max_elem_vs_u5_dbase:
+                max_elem_vs_u5_dbase = diff
+            if diff > 1.0e-15:
+                raise ValueError(
+                    "REV312-R5-G02 mismatch elem %d node %d: SVARS(%d)=%.15e != U5 SVARS(7)=%.15e"
+                    % (eid, nid, 31 + loc_i, d_elem, d_u5)
+                )
     return {
         "inp_sha256": std.compute_sha256(inp_path),
         "max_line_len": max_len,
         "step_names": step_names,
+        "uniform_nsvars": 34,
         "expected_n_phys": int(expected_n_phys),
         "expected_n_u5": int(expected_n_u5),
         "u5_coord_check": {"u5_coord_precision_valid": True, "n_u5_checked": len(u5), "max_dx_mm": max_dx, "max_dy_mm": max_dy},
+        "g02_elem_vs_u5_dbase_max_diff": float(max_elem_vs_u5_dbase),
     }
 
 
-def _save_state_npz(npz_path, nodes, phase_nids, u_by_nid, d_by_nid, lb_by_nid, lam_by_nid, h_gp, donor):
+def _save_state_npz(npz_path, nodes, phase_nids, u_by_nid, d_by_nid, lb_by_nid, lam_by_nid, h_gp, donor, d_base_by_nid=None):
     all_nids = sorted(nodes.keys())
     p_nids = sorted(phase_nids)
     gp_keys = sorted(h_gp.keys())
+    d_base_src = d_base_by_nid if d_base_by_nid is not None else d_by_nid
     np.savez(
         npz_path,
         all_nids=np.array(all_nids, dtype=np.int64),
         phase_nids=np.array(p_nids, dtype=np.int64),
         u_mapped=np.array([u_by_nid[n] for n in all_nids], dtype=np.float64),
         d_mapped=np.array([d_by_nid[n] for n in p_nids], dtype=np.float64),
+        d_base=np.array([d_base_src[n] for n in p_nids], dtype=np.float64),
         lb_mapped=np.array([lb_by_nid[n] for n in p_nids], dtype=np.float64),
         lam_init=np.array([lam_by_nid.get(n, 0.0) for n in p_nids], dtype=np.float64),
+        lam_base=np.array([lam_by_nid.get(n, 0.0) for n in p_nids], dtype=np.float64),
         gp_eids=np.array([k[0] for k in gp_keys], dtype=np.int64),
         gp_kpts=np.array([k[1] for k in gp_keys], dtype=np.int64),
         h_mapped=np.array([h_gp[k] for k in gp_keys], dtype=np.float64),
@@ -185,7 +210,11 @@ def build_all_candidates():
         hold_u2_mm=u2_hold,
         heading="PK_C3_CTRL_A_SAME_MESH_INCR_U: REV312-R4-G01 IDENTITY CONTROL",
     )
-    _save_state_npz(c_a_npz, dm["nodes"], d_phase_nids, donor["u_by_nid"], donor["d_by_nid"], donor["lb_by_nid"], donor["lam_by_nid"], donor["h_gp"], donor)
+    _save_state_npz(
+        c_a_npz, dm["nodes"], d_phase_nids, donor["u_by_nid"], donor["d_by_nid"],
+        donor["lb_by_nid"], donor["lam_by_nid"], donor["h_gp"], donor,
+        d_base_by_nid=donor["d_by_nid"],
+    )
     val_a = _validate_incr_u_inp_strict(c_a_inp, len(dm["quads"]) + len(dm["tris"]), len(d_phase_nids))
     hpc_a = ctrl.write_n2_hpc_bundle(
         c_a_dir,
@@ -195,12 +224,21 @@ def build_all_candidates():
         inp_name="PK_C3_CTRL_A_SAME_MESH_INCR_U.inp",
         uel_src_path=UEL_INCR_SRC,
         adapter="mode1-case3-methodc-incr-u-v1",
-        hypothesis="Isolated REV312-R4-G01 incremental-DOF initialization (U_total=U_base+dU) reproduces N1 same-mesh equilibrium RF2=4.178104169212716 kN at Step-1-Hold (du2=0) and advances cleanly under trailing RIKS Step-2-Advance.",
+        hypothesis="Isolated REV312-R4-G01 / R5-G02 uniform-NSVARS=34 incremental-DOF initialization (U_total=U_base+dU, D_total=D_base+dD, LAM_total=LAM_base+dLAM) reproduces N1 same-mesh equilibrium RF2=4.178104169212716 kN at Step-1-Hold (du2=0) and advances cleanly under trailing RIKS Step-2-Advance.",
         dc_job_stem="PK_C3_CTRL_A_SAME_MESH_INCR_U_DC",
         solve_job_stem="PK_C3_CTRL_A_SAME_MESH_INCR_U",
         manifest_filename="M1_MC_C3_CTRL_A_AUTHORIZATION.json",
-        historical_cumulative_pbs_submissions=117,
+        historical_cumulative_pbs_submissions=118,
         solve_walltime_hours=2,
+        acceptance_text=(
+            "INCR_U 2-step same-mesh Control A schedule (Step-1-Hold *STATIC at du2=0.0, physical u2=0.05753526875958086 mm; "
+            "trailing Step-2-Advance *STATIC, RIKS du2=+0.01 mm -> physical u2=0.06753526875958085 mm): "
+            "Step-1-Hold near-precision same-mesh RF2 identity vs donor 4.178104169212716 kN (formal gate <= 5.0%), "
+            "complete physical u/d/lam reconstruction, all frozen residuals (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), "
+            "exact physical [0,1] bounds, irreversibility <= 1e-7, full LOP2_COMMIT coverage; Advance rejected if Hold fails."
+        ),
+        dc_purpose="Case 3 C3-CONTROL-A same-mesh INCR_U (2-step, uniform NSVARS=34) datacheck on Compute Cluster 2019",
+        solve_purpose="Case 3 C3-CONTROL-A same-mesh INCR_U (Step-1-Hold du2=0 + trailing RIKS Step-2-Advance) bounded solve",
     )
     manifest["candidates"]["C3_CONTROL_A_SAME_MESH"] = {
         "inp_path": c_a_inp, "npz_path": c_a_npz, "npz_sha256": std.compute_sha256(c_a_npz), "validation": val_a,
@@ -256,7 +294,10 @@ def build_all_candidates():
         ub_by_nid=ub1_l1, lam_base_by_nid={n: 0.0 for n in r1_p_nids}, hold_u2_mm=u2_hold,
         heading="PK_C3_STAGE_N2_LVL1_INCR_U: PROGRESSIVE 1-LEVEL F1852 + INCR_U",
     )
-    _save_state_npz(l1_npz, r1_nodes, r1_p_nids, r1_u, rem1["d_by_nid"], rem1["lb_by_nid"], {}, h1_recv, donor)
+    _save_state_npz(
+        l1_npz, r1_nodes, r1_p_nids, r1_u, rem1["d_by_nid"], rem1["lb_by_nid"],
+        {}, h1_recv, donor, d_base_by_nid=rem1["lb_by_nid"],
+    )
     val_l1 = _validate_incr_u_inp_strict(l1_inp, len(r1_quads) + len(r1_tris), len(r1_p_nids))
     l1_mesh_aud = n3.audit_mesh_identity_and_quality_m3(r1_nodes, r1_quads, r1_tris, val_l1["inp_sha256"], l0_mm=0.285)
     gp1_summary = {
@@ -277,11 +318,11 @@ def build_all_candidates():
     r2_all = [int(x) for x in z2["all_nids"]]
     r2_p = [int(x) for x in z2["phase_nids"]]
     r2_u = {r2_all[i]: (float(z2["u_mapped"][i, 0]), float(z2["u_mapped"][i, 1])) for i in range(len(r2_all))}
+    r2_d = {r2_p[i]: float(z2["d_mapped"][i]) for i in range(len(r2_p))}
     r2_lb = {r2_p[i]: float(z2["lb_mapped"][i]) for i in range(len(r2_p))}
     r2_h = {(int(z2["gp_eids"][i]), int(z2["gp_kpts"][i])): float(z2["h_mapped"][i]) for i in range(len(z2["gp_eids"]))}
     l2_inp = os.path.join(l2_dir, "PK_C3_STAGE_N2_LVL2_INCR_U.inp")
     l2_npz = os.path.join(l2_dir, "PK_C3_STAGE_N2_LVL2_INCR_U_transferred_state.npz")
-    shutil.copy2(N2_LVL2_NPZ, l2_npz)
     steps_l2 = std.build_incremental_u_step_lines_validated(delta_u2_mm=0.01, rp_nid=int(rm2["nsets"]["N_RP"][0]))
     ub1_l2 = {n: 1.0 for n in r2_p}
     std.write_case3_incr_u_deck_hp(
@@ -289,6 +330,10 @@ def build_all_candidates():
         u_base_by_nid=r2_u, d_base_by_nid=r2_lb, lb_by_nid=r2_lb,
         ub_by_nid=ub1_l2, lam_base_by_nid={n: 0.0 for n in r2_p}, hold_u2_mm=u2_hold,
         heading="PK_C3_STAGE_N2_LVL2_INCR_U: EXISTING 6360-ELEM F1852 + INCR_U",
+    )
+    _save_state_npz(
+        l2_npz, rm2["nodes"], r2_p, r2_u, r2_d, r2_lb,
+        {n: 0.0 for n in r2_p}, r2_h, donor, d_base_by_nid=r2_lb,
     )
     val_l2 = _validate_incr_u_inp_strict(l2_inp, len(rm2["quads"]) + len(rm2["tris"]), len(r2_p))
     hpc_l2 = ctrl.write_n2_hpc_bundle(
@@ -299,12 +344,21 @@ def build_all_candidates():
         inp_name="PK_C3_STAGE_N2_LVL2_INCR_U.inp",
         uel_src_path=UEL_INCR_SRC,
         adapter="mode1-case3-methodc-incr-u-v1",
-        hypothesis="Isolated REV312-R4-G01 genuine INCR_U mapped mechanical state on N2 6360-elem conformal mesh eliminates U=0 unloading/reloading crash and tests predeclared coupled Hold target RF2=3.6750 kN (-12.04% vs N1) caused by N1->N2 discrete toughness reduction.",
+        hypothesis="Isolated REV312-R4-G01 / R5-G02 genuine INCR_U mapped mechanical state on N2 6360-elem conformal mesh eliminates U=0 unloading/reloading crash and diagnoses coupled Hold RF2=3.6750 kN (-12.04% vs coarse N1, diagnostic if |dRF2|>5%).",
         dc_job_stem="PK_C3_STAGE_N2_LVL2_INCR_U_DC",
         solve_job_stem="PK_C3_STAGE_N2_LVL2_INCR_U",
         manifest_filename="M1_MC_C3_N2_INCR_U_AUTHORIZATION.json",
-        historical_cumulative_pbs_submissions=117,
+        historical_cumulative_pbs_submissions=118,
         solve_walltime_hours=8,
+        acceptance_text=(
+            "INCR_U 2-step N2_LVL2 conformal diagnostic schedule (Step-1-Hold *STATIC at du2=0.0, physical u2=0.05753526875958086 mm; "
+            "trailing Step-2-Advance *STATIC, RIKS du2=+0.01 mm -> physical u2=0.06753526875958085 mm): "
+            "Unchanged formal production continuity gate |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) preserved; "
+            "predicted coarse-N1-to-refined-N2 jump (-12.04%, 3.6750 kN) classified as DIAGNOSTIC_ONLY if |Delta RF2| > 5.0%, "
+            "all frozen residuals, physical bounds, irreversibility, and LOP2_COMMIT coverage enforced."
+        ),
+        dc_purpose="Case 3 N2_LVL2 conformal INCR_U (2-step, uniform NSVARS=34) datacheck on Compute Cluster 2019",
+        solve_purpose="Case 3 N2_LVL2 conformal INCR_U (Step-1-Hold du2=0 + trailing RIKS Step-2-Advance) bounded diagnostic solve",
     )
     manifest["candidates"]["N2_LVL2_EXISTING_INCR_U"] = {
         "inp_path": l2_inp, "npz_path": l2_npz, "npz_sha256": std.compute_sha256(l2_npz), "validation": val_l2,

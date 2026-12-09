@@ -1,0 +1,126 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-R5-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-R5-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R5-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-R4-20261209-001",
+  "task_id": "METHOD-C-CASE3-PKG312-R5-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "commit_sha": "8e4d4d07566879929bb7be6eef8823d5b3bb6f82",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "failed_r4_dc_forensics": {
+    "pbs_job_id": "1426886.mmaster02",
+    "job_name": "M1_MC_C3_STAGE_N2_DC",
+    "manifest_sha256": "02A9CBF6B6929FDAA2759880457324F83D5B0F98A93616F1EB9F5F4197674E69",
+    "scheduler_state": "F",
+    "exit_status": 1,
+    "exec_host": "mnode098/0",
+    "cput_s": 11,
+    "walltime_s": 15,
+    "pre_cpu_s": 0.70,
+    "cumulative_pbs_submissions": 117,
+    "verified_toolchain": "ifort 2021.13.0 compiled f42_mixed_uel_v3_r2.for cleanly; FlexNet license4.imfd.tu-freiberg.de checked out 5 Abaqus/Standard tokens (92/300 available, exp 30-Nov-2027).",
+    "root_cause": "Single Abaqus pre error: ***ERROR: IF A RIKS STEP IS SPECIFIED IT MUST BE THE LAST STEP IN A DATA DECK at Step-3-Hold-Exact (*STATIC) after Step-2-Hold-RIKS (*STATIC, RIKS).",
+    "preserved_evidence_dir": "results/validation/evidence_stage_n2_1426886_r4_dc_fail/"
+  },
+  "rev312_r4_g01_to_g07_closures": {
+    "G07_uel_equivalence": "Published scripts/validation/probe_case3_stage_n2_physics.py (EECAAF83...) -> results/validation/pkg312_r5_controls/c3_controls_summary.json (4C77C30D...). Against frozen stage_l_full_scale.audit_full_geometry_case3_increment: N1 e_elas_diff=2.78e-17, e_frac_diff=1.73e-18, stationarity=5.55e-17 vs 3.93e-17, max_h_trial_diff=2.70e-13 (within 1e-12); N2 coupled e_elas_diff=0.0, e_frac_diff=1.39e-17, stationarity=7.1402e-13 vs 7.1403e-13, max_h_trial_diff=1.63e-11.",
+    "G02_controlled_experiments": "C3-CONTROL-A (same-mesh N1 4671 elems, genuine u_mapped): RF2=4.178104169212787 kN (+1.71e-12%), tip_x=12.3172703 mm (40 nodes d>=0.5), ru_free=3.38e-14 kN, stat=2.43e-17 kNmm, zero healing. C3-CONTROL-B (N2 6360 elems fixed d_mapped): RF2=4.14097131285952 kN (-0.8887%, inside +/-5% gate). C3-CONTROL-C (N2 coupled PDAS from u_mapped, 241 iters): RF2=3.6749785271582116 kN (-12.0420%), tip_x=14.934301125 mm (351 nodes).",
+    "G03_mesh_sensitivity_unchanged_params": "Explicit crack-normal h_perp (E=210, nu=0.30, Gc=0.00228, l0=0.285, k_res=1e-7 unchanged): lvl0_N1 (0.4674 mm, 1+h/2l0=1.820) RF2_cpl=4.1781; seed_only_once (0.2274 mm) 3.9540 (-5.36%); lvl1_conformal (0.2274 mm, 6060 elems) 3.6781 (-11.97%); lvl2_N2 (0.1117 mm, 6360 elems) 3.6750 (-12.04%); lvl3_fine (0.0549 mm, 7661 elems) 3.6738 (-12.07%). Virgin fixed-mesh (d=0,H=0 -> u2=0.057535 mm): VIRGIN_N1=4.188401 kN (tip_x=12.317 mm) vs VIRGIN_N2=3.693888 kN (-11.81%, tip_x=14.934 mm), proving coarse-N1 over-toughening while resolved lvl1->lvl2->lvl3 (h_perp<=l0) jump <=0.08% with zero tip jump.",
+    "G04_G05_G06": "CASE3-ENERGY-01 OPEN (W_ext_hold=0.0, dE_el=-0.01340551, dE_fr=+0.01101980, dE_tot=-0.00238571 kNmm <=0). Strict ordered _parse_inp_step_schedule() enforces RIKS-last, non-empty per-step acceptance, and RIKS-reversal preservation; Attempt-3 (1426865) metadata fixed in R4 report.",
+    "G01_isolated_incr_u_candidates": "Isolated f42_mixed_uel_v3_r2_incr_u.for (A4EF27E9...) adds opt-in INCR_U_MODE (Step-1-Hold *STATIC du2=0.0 -> Step-2-Advance *STATIC, RIKS du2=+0.01 LAST); frozen Package 304 UEL (DF936C9F...) and n2_package/* preserved untouched. Registered mode1-case3-methodc-incr-u-v1; prepared isolated C3_CONTROL_A (manifest EB9E0D19...) and N2_LVL2 (manifest 9D0D48C2...)."
+  },
+  "verification_before_dispatch": {
+    "pytest_targeted": "40 passed in 15.25s (test_case3_package312_n2_n3_hpc.py 11/11 + Pkg 307 + F1716 + Pkg 148)",
+    "ps1_contract_suites": "test_bridge_thesis_review.ps1 PASS; test_bridge_research_contract.ps1 ALL 49 CHECKS PASS",
+    "dry_runs": "Invoke-Mode1Execution.ps1 -DryRun Exit 0 on M1_MC_C3_CTRL_A_AUTHORIZATION.json (EB9E0D19...) and M1_MC_C3_N2_INCR_U_AUTHORIZATION.json (9D0D48C2...)"
+  },
+  "artifact_manifest": [
+    {
+      "path": "docs/validation/METHOD_C_CASE3_PKG312_1426886_DC_AND_R5_CONTROLS_REPORT.md",
+      "sha256": "340D58F405CF564C4B7D471BB6839A623BF8ABEEDADE7145858CDDF6DAD09060",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8e4d4d07566879929bb7be6eef8823d5b3bb6f82/docs/validation/METHOD_C_CASE3_PKG312_1426886_DC_AND_R5_CONTROLS_REPORT.md"
+    },
+    {
+      "path": "results/validation/pkg312_r5_controls/c3_controls_summary.json",
+      "sha256": "4C77C30D3458E9201BF87D1267F0FFE5F16FA33BAAC50644F6250753ED6E407F",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8e4d4d07566879929bb7be6eef8823d5b3bb6f82/results/validation/pkg312_r5_controls/c3_controls_summary.json"
+    },
+    {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/f42_mixed_uel_v3_r2_incr_u.for",
+      "sha256": "A4EF27E98C63A481C8275BC655930CCA782ABC75AC9D2751B458DDBA49BEF2A5",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8e4d4d07566879929bb7be6eef8823d5b3bb6f82/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/f42_mixed_uel_v3_r2_incr_u.for"
+    },
+    {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json",
+      "sha256": "EB9E0D19A7D1AD582387914171412F4C4DB769BACD322DE684C564042A668C72",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8e4d4d07566879929bb7be6eef8823d5b3bb6f82/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json"
+    },
+    {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/n2_lvl2_existing/M1_MC_C3_N2_INCR_U_AUTHORIZATION.json",
+      "sha256": "9D0D48C23A0958D74AEA774F93EDD937C1B67F9AAAA757DCDA643EC6F8F8C8B5",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8e4d4d07566879929bb7be6eef8823d5b3bb6f82/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/n2_lvl2_existing/M1_MC_C3_N2_INCR_U_AUTHORIZATION.json"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426886_r4_dc_fail/PK_C3_STAGE_N2_C1_CONSTR_DC_dat.txt",
+      "sha256": "361C3E0C60F646159AAFB40687F6FE393BE9937141BA9F6D81239D4A0F87FE11",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8e4d4d07566879929bb7be6eef8823d5b3bb6f82/results/validation/evidence_stage_n2_1426886_r4_dc_fail/PK_C3_STAGE_N2_C1_CONSTR_DC_dat.txt"
+    }
+  ],
+  "bounded_execution_request": {
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json",
+    "manifest_sha256": "EB9E0D19A7D1AD582387914171412F4C4DB769BACD322DE684C564042A668C72",
+    "jobs_requested": [
+      {
+        "job": "M1_MC_C3_CTRL_A_DC",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 1,
+        "queue": "entry_imfdfkmq",
+        "max_submissions": 1,
+        "cumulative_pbs": "117 -> 118"
+      },
+      {
+        "job": "M1_MC_C3_CTRL_A_SOLVE",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 2,
+        "queue": "entry_imfdfkmq",
+        "max_submissions": 1,
+        "cumulative_pbs": "118 -> 119",
+        "dependency": "Only after live M1_MC_C3_CTRL_A_DC Exit 0 + N2_DATACHECK_RECEIPT PASS + technical preflight PASS"
+      }
+    ],
+    "automatic_retry": false,
+    "n2_lvl2_execution_status": "STAGED_AWAITING_CTRL_A_AND_GUIDANCE"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Sparse Python offline controls prove C3-CONTROL-A recovers N1 RF2=4.178104 kN (+1.71e-12%) while N2 coupled drops -12.04% (3.6750 kN, matched by virgin N2 -11.81% at 3.6939 kN); live Abaqus 2023 compilation and Step-1-Hold + Step-2-Advance RIKS continuation of f42_mixed_uel_v3_r2_incr_u.for in INCR_U_MODE remain untested on Compute Cluster 2019.",
+    "expected_numerical_result": "Authorize bounded C3_CONTROL_A sequence (M1_MC_C3_CTRL_A_DC 117->118 and contingent M1_MC_C3_CTRL_A_SOLVE 118->119 on manifest EB9E0D19... through Invoke-Mode1Execution.ps1) to verify live Abaqus INCR_U_MODE same-mesh Hold identity (RF2 within 4.178104 kN +/-5%, residual gates passed) and RIKS Advance toward 0.067535 mm before live N2_LVL2_EXISTING_INCR_U.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+      "donor_step": "Step-2-Riks inc 214 (N1 terminal u2=0.05753526875958086 mm)",
+      "indicator_frame_range": "Step-1 STATIC inc 1-20 + Step-2 RIKS inc 1-214 (causal cutoff inc 234)",
+      "held_out_later_solution": "None of post-cutoff Advance (+0.01 mm to u2=0.06753526875958085 mm) used in marking or transfer.",
+      "uses_future_frames": false,
+      "remesh_time": 0.05753526875958086,
+      "maximum_indicator_time": 0.05753526875958086
+    }
+  },
+  "review_questions": [
+    "Q1: Verify 1426886.mmaster02 R4 DC forensics and closure of REV312-R4-G01..G07 at commit 8e4d4d07566879929bb7be6eef8823d5b3bb6f82, including C3-CONTROL-A..D findings (coarse N1 over-toughening vs <=0.08% converged jumps for h_perp <= l0).",
+    "Q2: Authorize bounded execution of M1_MC_C3_CTRL_A_DC (1 CPU, 16 GB, 1h, cumulative 117->118) and contingent M1_MC_C3_CTRL_A_SOLVE (1 CPU, 16 GB, 2h, cumulative 118->119) on M1_MC_C3_CTRL_A_AUTHORIZATION.json (EB9E0D19...) via Invoke-Mode1Execution.ps1 (automatic_retry=false).",
+    "Q3: Confirm acceptance framing for subsequent N2_LVL2_EXISTING_INCR_U (9D0D48C2...): fixed-load Step-1-Hold equilibrium vs C3-CONTROL-C (-12.04% coarse-N1 step / virgin N2 -11.81%) and <=5% relative force continuity on subsequent resolved N2->N3 transitions (h_perp <= l0)."
+  ]
+}

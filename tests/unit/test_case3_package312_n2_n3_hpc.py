@@ -1196,7 +1196,7 @@ exit 1
             )
             txt_u = open(incr_inp, "r", encoding="utf-8").read()
             self.assertIn("PROPERTIES=8, COORDINATES=2, VARIABLES=34", txt_u)
-            self.assertIn("PROPERTIES=14, COORDINATES=2, VARIABLES=22", txt_u)
+            self.assertIn("PROPERTIES=14, COORDINATES=2, VARIABLES=34", txt_u)
             self.assertLess(txt_u.index("*STEP, NAME=Step-1-Hold"), txt_u.index("*STEP, NAME=Step-2-Advance"))
             self.assertEqual(max(len(ln) for ln in txt_u.splitlines()) <= 256, True)
             self.assertEqual(info_u["n_u5"], len(phase_nids))
@@ -1251,13 +1251,13 @@ exit 1
             try:
                 recs_u = []
                 for st, inc, dmap, eq in seq_u:
-                    # Report delta_u = u_eq - u_hold in FIL!
+                    # Authentic INCR_U_MODE FIL reports incremental (du1, du2, dd, dlam) relative to immutable baseline!
                     u_rec = {
                         n: (
                             eq["u"][n][0] - eq_hold["u"][n][0],
                             eq["u"][n][1] - eq_hold["u"][n][1],
-                            dmap[n],
-                            eq["lam"][n],
+                            dmap[n] - eq_hold["d"][n],
+                            eq["lam"][n] - eq_hold["lam"][n],
                         ) if n in dmap else (eq["u"][n][0] - eq_hold["u"][n][0], eq["u"][n][1] - eq_hold["u"][n][1])
                         for n in nodes
                     }
@@ -1292,6 +1292,186 @@ exit 1
                     transferred_state_npz_path=npz_p,
                 )
                 self.assertFalse(r_3s["passed"])
+            finally:
+                sl.parse_ascii_fil_nodal_u_rf = orig_fil
+
+    def test_r6_g01_incr_u_full_field_reconstruction_and_g02_baseline_parity(self):
+        """REV312-R5-G01 & G02: zero-increment nonzero-baseline identity, signed increments, healing/bounds rejection, baseline integrity, commit parity, uniform NSVARS=34."""
+        import csv
+        import numpy as np
+        ctrl_mod = _load_mod("test_pkg312_r6_ctrl", os.path.join(SRC_DIR, "hpc_controller.py"))
+        std_mod = _load_mod("test_pkg312_r6_std", os.path.join(SRC_DIR, "state_transfer_and_deck.py"))
+        prep_mod = _load_mod(
+            "test_pkg312_r6_prep",
+            os.path.join(REPO_ROOT, "scripts", "validation", "prepare_case3_r5_incr_u_candidates.py"),
+        )
+        sl = ctrl_mod.sl
+
+        with tempfile.TemporaryDirectory() as td:
+            inp_p, _npz0, nodes, quads, nsets, phase_nids, _gp_keys, h_init, u2_hold, eq_hold, _eq_adv = _write_strip_fixture(td, sl)
+            # Construct a nonzero-damage, nonzero-multiplier equilibrium baseline by clamping notch node slightly above unconstrained d
+            u2_base = u2_hold
+            lb_nonzero = {n: min(0.95, eq_hold["d"][n] + (0.08 if n == phase_nids[0] else 0.0)) for n in phase_nids}
+            eq_base = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_base, h_init, lb_override=lb_nonzero)
+            self.assertGreater(max(eq_base["d"].values()), 0.5)
+            self.assertGreater(max(abs(v) for v in eq_base["lam"].values()), 1.0e-8)
+
+            # Advance state at u2_base + 0.01 (signed dlam and positive dd with connected spatial crack growth)
+            eq_adv = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_base + 0.01, eq_base["h_trial"], lb_override=eq_base["d"])
+            self.assertGreater(max(eq_adv["d"][n] - eq_base["d"][n] for n in phase_nids), 1.0e-3)
+            self.assertGreater(max(abs(eq_adv["lam"][n] - eq_base["lam"][n]) for n in phase_nids), 1.0e-8)
+            incr_inp = os.path.join(td, "R6_CTRL_A.inp")
+            incr_steps = std_mod.build_incremental_u_step_lines_validated(delta_u2_mm=0.01, rp_nid=999999)
+            eqs = [[(ui, 2, 1.0), (999999, 2, -1.0)] for ui in nsets["N_UPPER_HOLE"]]
+            std_mod.write_case3_incr_u_deck_hp(
+                incr_inp, nodes, quads, {}, dict(nsets), eqs, prep_mod.PROPS_MAT, eq_base["h_trial"], incr_steps,
+                u_base_by_nid=eq_base["u"], d_base_by_nid=eq_base["d"], lb_by_nid=eq_base["d"],
+                ub_by_nid={n: 1.0 for n in phase_nids}, lam_base_by_nid=eq_base["lam"], hold_u2_mm=u2_base,
+            )
+            # Verify uniform NSVARS=34 & G02 elem-vs-U5 parity == 0.0
+            val_ok = prep_mod._validate_incr_u_inp_strict(incr_inp, len(quads), len(phase_nids))
+            self.assertEqual(val_ok["uniform_nsvars"], 34)
+            self.assertEqual(val_ok["g02_elem_vs_u5_dbase_max_diff"], 0.0)
+
+            # Negative control on G02/1426906: tampering U5 VARIABLES=22 fails offline validation
+            bad_u5_inp = os.path.join(td, "R6_BAD_U5_V22.inp")
+            with open(bad_u5_inp, "w", encoding="utf-8") as f:
+                f.write(open(incr_inp, "r", encoding="utf-8").read().replace("TYPE=U5, PROPERTIES=14, COORDINATES=2, VARIABLES=34", "TYPE=U5, PROPERTIES=14, COORDINATES=2, VARIABLES=22"))
+            with self.assertRaises(ValueError):
+                prep_mod._validate_incr_u_inp_strict(bad_u5_inp, len(quads), len(phase_nids))
+
+            def _save_npz(path, drop_key=None, dup_phase=False, nan_d=False, missing_u_node=False):
+                all_n = sorted(nodes.keys())
+                if missing_u_node:
+                    all_n = all_n[:-1]
+                p_n = list(phase_nids) + ([phase_nids[0]] if dup_phase else [])
+                d_arr = np.array([eq_base["d"][n] for n in p_n], dtype=np.float64)
+                if nan_d:
+                    d_arr[0] = np.nan
+                kw = {
+                    "all_nids": np.array(all_n, dtype=np.int64),
+                    "phase_nids": np.array(p_n, dtype=np.int64),
+                    "u_mapped": np.array([eq_base["u"][n] for n in all_n], dtype=np.float64),
+                    "d_mapped": d_arr,
+                    "d_base": d_arr,
+                    "lb_mapped": np.array([eq_base["d"][n] for n in p_n], dtype=np.float64),
+                    "lam_init": np.array([eq_base["lam"][n] for n in p_n], dtype=np.float64),
+                    "lam_base": np.array([eq_base["lam"][n] for n in p_n], dtype=np.float64),
+                    "gp_eids": np.array([k[0] for k in sorted(_gp_keys)], dtype=np.int64),
+                    "gp_kpts": np.array([k[1] for k in sorted(_gp_keys)], dtype=np.int64),
+                    "h_mapped": np.array([eq_base["h_trial"][k] for k in sorted(_gp_keys)], dtype=np.float64),
+                }
+                if drop_key:
+                    for dk in (drop_key if isinstance(drop_key, tuple) else (drop_key,)):
+                        kw.pop(dk, None)
+                np.savez(path, **kw)
+
+            npz_ok = os.path.join(td, "R6_CTRL_A_transferred_state.npz")
+            _save_npz(npz_ok)
+
+            def _build_run(rdir, dd_hold_shift=0.0, dlam_hold_shift=0.0, snap_d_shift=0.0):
+                os.makedirs(rdir, exist_ok=True)
+                seq = [(1, 1, eq_base), (2, 1, eq_adv)]
+                with open(os.path.join(rdir, "R6_CTRL_A.sta"), "w", encoding="utf-8") as f:
+                    for st, inc, _eq in seq:
+                        f.write("    %d     %d   1     0     2     2  1.000 1.000 1.000\n" % (st, inc))
+                    f.write("\n THE ANALYSIS HAS COMPLETED SUCCESSFULLY\n")
+                with open(os.path.join(rdir, "uel_energy_balance.csv"), "w", encoding="utf-8", newline="") as f:
+                    w = csv.writer(f)
+                    w.writerow(["Step", "Increment", "TotalTime", "StepTime", "E_elastic_kNmm", "E_fracture_kNmm", "E_total_kNmm"])
+                    for st, inc, eq in seq:
+                        w.writerow([st, inc, float(st), 1.0, eq["e_elas"], eq["e_frac"], eq["e_elas"] + eq["e_frac"]])
+                with open(os.path.join(rdir, "uel_rollback_snapshots.csv"), "w", encoding="utf-8", newline="") as f:
+                    w = csv.writer(f)
+                    w.writerow(["Event", "Step", "Increment", "Attempt", "Rollback", "Kind", "Idx1", "Idx2", "Val1", "Val2", "Val3", "Val4", "Val5", "Val6"])
+                    for st, inc, eq in seq:
+                        for idx, nid in enumerate(phase_nids, start=1):
+                            ds = (snap_d_shift if (st == 1 and idx == 1) else 0.0)
+                            w.writerow(["LOP2_COMMIT", st, inc, 1, 0, "NODE", idx, nid, eq["d"][nid] + ds, eq["d"][nid] + ds, eq_base["d"][nid], 1.0, eq["lam"][nid], eq["lam"][nid]])
+                        for e in sorted(quads):
+                            for k in range(1, 5):
+                                hv = eq["h_trial"][(e, k)]
+                                w.writerow(["LOP2_COMMIT", st, inc, 1, 0, "GP", e, k, hv, hv, 0.0, 0.0, 0.0, 0.0])
+                recs = []
+                for st, inc, eq in seq:
+                    u_rec = {}
+                    for n in nodes:
+                        du1 = eq["u"][n][0] - eq_base["u"][n][0]
+                        du2 = eq["u"][n][1] - eq_base["u"][n][1]
+                        if n in eq["d"]:
+                            dd = (eq["d"][n] - eq_base["d"][n]) + (dd_hold_shift if (st == 1 and n == phase_nids[0]) else 0.0)
+                            dl = (eq["lam"][n] - eq_base["lam"][n]) + (dlam_hold_shift if (st == 1 and n == phase_nids[0]) else 0.0)
+                            u_rec[n] = (du1, du2, dd, dl)
+                        else:
+                            u_rec[n] = (du1, du2)
+                    recs.append({"step": st, "increment": inc, "U": u_rec, "RF": dict(eq["rf"])})
+                return recs
+
+            orig_fil = sl.parse_ascii_fil_nodal_u_rf
+            try:
+                # (1) Zero-increment identity at Hold with nonzero d_base & lam_base + signed Advance increments -> PASS
+                r_id = os.path.join(td, "r_identity")
+                recs_id = _build_run(r_id)
+                self.assertEqual(recs_id[0]["U"][phase_nids[0]], (0.0, 0.0, 0.0, 0.0))
+                sl.parse_ascii_fil_nodal_u_rf = lambda _p, _r=recs_id: _r
+                res_id = ctrl_mod.evaluate_hold_and_continuation_results(
+                    incr_inp, r_id, "R6_CTRL_A", u2_base, float(eq_base["rf"][999999][1]),
+                    eq_base["e_elas"], eq_base["e_frac"], eq_base["e_elas"], eq_base["e_frac"],
+                    target_delta_u2_mm=0.01, transferred_state_npz_path=npz_ok, independent_donor_review_approved=True,
+                )
+                self.assertTrue(res_id["passed"], res_id.get("reasons"))
+                self.assertTrue(res_id["hold_gate_passed"])
+
+                # (2) Physical healing (negative delta_d below lb_mapped - 1e-7) -> REJECTED
+                r_heal = os.path.join(td, "r_heal")
+                recs_heal = _build_run(r_heal, dd_hold_shift=-1.0e-4)
+                sl.parse_ascii_fil_nodal_u_rf = lambda _p, _r=recs_heal: _r
+                res_heal = ctrl_mod.evaluate_hold_and_continuation_results(
+                    incr_inp, r_heal, "R6_CTRL_A", u2_base, float(eq_base["rf"][999999][1]),
+                    eq_base["e_elas"], eq_base["e_frac"], eq_base["e_elas"], eq_base["e_frac"],
+                    target_delta_u2_mm=0.01, transferred_state_npz_path=npz_ok, independent_donor_review_approved=True,
+                )
+                self.assertFalse(res_heal["passed"])
+
+                # (3) Total damage bound violation (d_base + dd > 1.0) -> REJECTED
+                r_bnd = os.path.join(td, "r_bnd")
+                recs_bnd = _build_run(r_bnd, dd_hold_shift=0.95)
+                sl.parse_ascii_fil_nodal_u_rf = lambda _p, _r=recs_bnd: _r
+                res_bnd = ctrl_mod.evaluate_hold_and_continuation_results(
+                    incr_inp, r_bnd, "R6_CTRL_A", u2_base, float(eq_base["rf"][999999][1]),
+                    eq_base["e_elas"], eq_base["e_frac"], eq_base["e_elas"], eq_base["e_frac"],
+                    target_delta_u2_mm=0.01, transferred_state_npz_path=npz_ok, independent_donor_review_approved=True,
+                )
+                self.assertFalse(res_bnd["passed"])
+
+                # (4) Reconstructed FIL vs LOP2_COMMIT parity mismatch -> REJECTED
+                r_par = os.path.join(td, "r_par")
+                recs_par = _build_run(r_par, snap_d_shift=1.0e-3)
+                sl.parse_ascii_fil_nodal_u_rf = lambda _p, _r=recs_par: _r
+                res_par = ctrl_mod.evaluate_hold_and_continuation_results(
+                    incr_inp, r_par, "R6_CTRL_A", u2_base, float(eq_base["rf"][999999][1]),
+                    eq_base["e_elas"], eq_base["e_frac"], eq_base["e_elas"], eq_base["e_frac"],
+                    target_delta_u2_mm=0.01, transferred_state_npz_path=npz_ok, independent_donor_review_approved=True,
+                )
+                self.assertFalse(res_par["passed"])
+
+                # (5) Missing, duplicate, incomplete, and non-finite baselines -> ALL REJECTED
+                sl.parse_ascii_fil_nodal_u_rf = lambda _p, _r=recs_id: _r
+                for tag, kw in (
+                    ("missing_d", {"drop_key": ("d_base", "d_mapped")}),
+                    ("missing_lam", {"drop_key": ("lam_base", "lam_init")}),
+                    ("missing_u_node", {"missing_u_node": True}),
+                    ("dup_phase", {"dup_phase": True}),
+                    ("nan_d", {"nan_d": True}),
+                ):
+                    np_bad = os.path.join(td, "bad_%s.npz" % tag)
+                    _save_npz(np_bad, **kw)
+                    rb = ctrl_mod.evaluate_hold_and_continuation_results(
+                        incr_inp, r_id, "R6_CTRL_A", u2_base, float(eq_base["rf"][999999][1]),
+                        eq_base["e_elas"], eq_base["e_frac"], eq_base["e_elas"], eq_base["e_frac"],
+                        target_delta_u2_mm=0.01, transferred_state_npz_path=np_bad, independent_donor_review_approved=True,
+                    )
+                    self.assertFalse(rb["passed"], "Expected fail-closed baseline rejection for %s" % tag)
             finally:
                 sl.parse_ascii_fil_nodal_u_rf = orig_fil
 

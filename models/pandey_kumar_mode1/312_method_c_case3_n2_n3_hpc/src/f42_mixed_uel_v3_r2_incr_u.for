@@ -619,7 +619,8 @@ C ======================================================================
       DOUBLE PRECISION D_PT, GRAD_D(2), GRAD_D_SQ, PSI_F_PT
       DOUBLE PRECISION E_FRAC_ELEM, VOL_ELEM, PSI_E_PT, E_ELAS_ELEM
       DOUBLE PRECISION PEN_C, D_CUR, LAM_CUR, LB_CUR, UB_CUR
-      DOUBLE PRECISION Z_VAL, PHI_VAL, LB_0, UB_0, LAM_0, BTX, BTY
+      DOUBLE PRECISION Z_VAL, PHI_VAL, LB_0, UB_0, LAM_0, D_BASE_0
+      DOUBLE PRECISION BTX, BTY
 
       IF (NPROPS .LT. 6) THEN
         WRITE(7,*) 'ERROR: NPROPS < 6:', NPROPS, ' JELEM=', JELEM
@@ -1657,10 +1658,25 @@ C ======================================================================
           SV_NODE_LB_COMMITTED(PHYSIDX)  = LB_0
           SV_NODE_UB_COMMITTED(PHYSIDX)  = UB_0
           IF (NPROPS .GE. 14 .AND. PROPS(14) .GT. 0.5D0) THEN
-            SV_NODE_D_BASE(PHYSIDX)      = LB_0
+            IF (NSVARS .LT. 34) THEN
+              WRITE(7,*) 'ERROR: U5 INCR_U_MODE requires NSVARS>=34:',
+     1          NSVARS, PHYSIDX
+              CALL XIT
+            ENDIF
+            D_BASE_0 = SVARS(7)
+            IF (.NOT. IS_FINITE_DP(D_BASE_0)) THEN
+              WRITE(7,*) 'ERROR: Non-finite U5 D_BASE_0:', PHYSIDX
+              CALL XIT
+            ENDIF
+            IF (D_BASE_0 .LT. ZERO .OR. D_BASE_0 .GT. ONE) THEN
+              WRITE(7,*) 'ERROR: Out-of-bounds U5 D_BASE_0:', PHYSIDX,
+     1          D_BASE_0
+              CALL XIT
+            ENDIF
+            SV_NODE_D_BASE(PHYSIDX)      = D_BASE_0
             SV_NODE_LAM_BASE(PHYSIDX)    = LAM_0
-            SV_NODE_D_COMMITTED(PHYSIDX) = LB_0
-            SV_NODE_D_TRIAL(PHYSIDX)     = LB_0
+            SV_NODE_D_COMMITTED(PHYSIDX) = D_BASE_0
+            SV_NODE_D_TRIAL(PHYSIDX)     = D_BASE_0
           ELSE
             SV_NODE_D_BASE(PHYSIDX)      = ZERO
             SV_NODE_LAM_BASE(PHYSIDX)    = ZERO

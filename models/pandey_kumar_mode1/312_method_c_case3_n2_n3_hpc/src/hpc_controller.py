@@ -137,8 +137,15 @@ def _connected_damage_front(nodes, quads, tris, d_by_nid, thresh=0.5, notch_x=10
     }
 
 
-def _load_initial_transferred_state(recv_inp_path, transferred_state_npz_path, phase_nids, expected_gp_keys):
-    """Load exact transferred h_mapped and lb_mapped arrays to initialize Hold audit."""
+def _load_initial_transferred_state(
+    recv_inp_path,
+    transferred_state_npz_path,
+    phase_nids,
+    expected_gp_keys,
+    all_nids=None,
+    require_incr_u_baselines=False,
+):
+    """Load and validate immutable transferred state arrays to initialize Hold audit."""
     if transferred_state_npz_path is None:
         base = recv_inp_path[:-4] if recv_inp_path.lower().endswith(".inp") else recv_inp_path
         candidate = base + "_transferred_state.npz"
@@ -150,32 +157,90 @@ def _load_initial_transferred_state(recv_inp_path, transferred_state_npz_path, p
 
     z = np.load(transferred_state_npz_path)
     p_nids = [int(n) for n in z["phase_nids"]]
+    if len(p_nids) != len(set(p_nids)):
+        raise ValueError("Duplicate phase_nids in transferred state NPZ")
     if set(p_nids) != set(phase_nids):
         raise ValueError("Transferred state phase_nids mismatch vs receiver deck")
+    if len(z["lb_mapped"]) != len(p_nids):
+        raise ValueError("lb_mapped length mismatch vs phase_nids")
     lb_mapped = {}
     for n, v in zip(p_nids, z["lb_mapped"]):
         fv = float(v)
-        if not math.isfinite(fv):
-            raise ValueError("Non-finite lb_mapped for node %d" % n)
+        if not math.isfinite(fv) or fv < 0.0 or fv > 1.0:
+            raise ValueError("Invalid/non-finite lb_mapped for node %d: %r" % (n, v))
         lb_mapped[n] = fv
 
     gp_pairs = [(int(e), int(k)) for e, k in zip(z["gp_eids"], z["gp_kpts"])]
+    if len(gp_pairs) != len(set(gp_pairs)):
+        raise ValueError("Duplicate GP keys in transferred state NPZ")
     if set(gp_pairs) != expected_gp_keys:
         raise ValueError("Transferred state GP keys mismatch vs receiver deck (%d != %d)" % (len(gp_pairs), len(expected_gp_keys)))
+    if len(z["h_mapped"]) != len(gp_pairs):
+        raise ValueError("h_mapped length mismatch vs GP keys")
     h_mapped = {}
     for gk, hv in zip(gp_pairs, z["h_mapped"]):
         fh = float(hv)
-        if not math.isfinite(fh):
-            raise ValueError("Non-finite h_mapped at GP %s" % (gk,))
+        if not math.isfinite(fh) or fh < 0.0:
+            raise ValueError("Invalid/non-finite h_mapped at GP %s: %r" % (gk, hv))
         h_mapped[gk] = fh
+
     u_mapped = {}
     if "u_mapped" in z.files and "all_nids" in z.files:
-        for n, uv in zip([int(x) for x in z["all_nids"]], z["u_mapped"]):
+        a_nids = [int(x) for x in z["all_nids"]]
+        if len(a_nids) != len(set(a_nids)):
+            raise ValueError("Duplicate all_nids in transferred state NPZ")
+        if len(z["u_mapped"]) != len(a_nids):
+            raise ValueError("u_mapped length mismatch vs all_nids")
+        for n, uv in zip(a_nids, z["u_mapped"]):
             u1, u2 = float(uv[0]), float(uv[1])
             if not (math.isfinite(u1) and math.isfinite(u2)):
                 raise ValueError("Non-finite u_mapped for node %d" % n)
             u_mapped[n] = (u1, u2)
-    return h_mapped, lb_mapped, u_mapped
+    elif require_incr_u_baselines:
+        raise ValueError("Missing mandatory all_nids/u_mapped baseline in transferred state NPZ for INCR_U_MODE")
+
+    if require_incr_u_baselines and all_nids is not None:
+        if set(u_mapped.keys()) != set(int(n) for n in all_nids):
+            raise ValueError(
+                "Incomplete u_mapped baseline coverage for INCR_U_MODE (%d != %d)"
+                % (len(u_mapped), len(all_nids))
+            )
+
+    d_base = {}
+    d_key = "d_base" if "d_base" in z.files else ("d_mapped" if "d_mapped" in z.files else None)
+    if d_key is not None:
+        d_arr = z[d_key]
+        if len(d_arr) != len(p_nids):
+            raise ValueError("%s length mismatch vs phase_nids" % d_key)
+        for n, dv in zip(p_nids, d_arr):
+            fd = float(dv)
+            if not math.isfinite(fd) or fd < 0.0 or fd > 1.0:
+                raise ValueError("Invalid/non-finite %s for node %d: %r" % (d_key, n, dv))
+            d_base[n] = fd
+    elif require_incr_u_baselines:
+        raise ValueError("Missing mandatory d_base/d_mapped baseline in transferred state NPZ for INCR_U_MODE")
+
+    lam_base = {}
+    lam_key = "lam_base" if "lam_base" in z.files else ("lam_init" if "lam_init" in z.files else None)
+    if lam_key is not None:
+        lam_arr = z[lam_key]
+        if len(lam_arr) != len(p_nids):
+            raise ValueError("%s length mismatch vs phase_nids" % lam_key)
+        for n, lv in zip(p_nids, lam_arr):
+            fl = float(lv)
+            if not math.isfinite(fl):
+                raise ValueError("Non-finite %s for node %d: %r" % (lam_key, n, lv))
+            lam_base[n] = fl
+    elif require_incr_u_baselines:
+        raise ValueError("Missing mandatory lam_base/lam_init baseline in transferred state NPZ for INCR_U_MODE")
+
+    if require_incr_u_baselines:
+        if set(d_base.keys()) != set(phase_nids):
+            raise ValueError("Incomplete d_base coverage for INCR_U_MODE")
+        if set(lam_base.keys()) != set(phase_nids):
+            raise ValueError("Incomplete lam_base coverage for INCR_U_MODE")
+
+    return h_mapped, lb_mapped, u_mapped, d_base, lam_base
 
 
 def _parse_inp_step_schedule(recv_inp_path):
@@ -294,12 +359,34 @@ def evaluate_hold_and_continuation_results(
     snap_p = os.path.join(run_dir, "uel_rollback_snapshots.csv")
 
     reasons = []
+    sched = _parse_inp_step_schedule(recv_inp_path)
+    if not sched.get("schedule_valid"):
+        return {
+            "passed": False,
+            "diagnostic_numerical_passed": False,
+            "hold_gate_passed": False,
+            "eligible_for_next_donor": False,
+            "schedule_mode": sched.get("schedule_mode"),
+            "reasons": reasons + [sched.get("schedule_error") or "Invalid *STEP schedule"],
+        }
+    incr_u_mode = bool(sched.get("incr_u_mode"))
     try:
-        h_init, lb_mapped, u_mapped = _load_initial_transferred_state(
-            recv_inp_path, transferred_state_npz_path, phase_nids, expected_gp_keys
+        h_init, lb_mapped, u_mapped, d_base, lam_base = _load_initial_transferred_state(
+            recv_inp_path,
+            transferred_state_npz_path,
+            phase_nids,
+            expected_gp_keys,
+            all_nids=list(nodes.keys()),
+            require_incr_u_baselines=incr_u_mode,
         )
     except Exception as exc:
-        return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": [str(exc)]}
+        return {
+            "passed": False,
+            "diagnostic_numerical_passed": False,
+            "hold_gate_passed": False,
+            "eligible_for_next_donor": False,
+            "reasons": [str(exc)],
+        }
 
     sta_info = v3r2.parse_authoritative_sta_rows(sta_p)
     accepted_sta = sta_info["rows"]
@@ -355,24 +442,13 @@ def evaluate_hold_and_continuation_results(
 
     h_prev = dict(h_init)
     lb_cur = dict(lb_mapped)
-    d_prev = dict(lb_mapped)
+    d_prev = dict(d_base) if incr_u_mode else dict(lb_mapped)
 
-    sched = _parse_inp_step_schedule(recv_inp_path)
-    if not sched.get("schedule_valid"):
-        return {
-            "passed": False,
-            "diagnostic_numerical_passed": False,
-            "hold_gate_passed": False,
-            "eligible_for_next_donor": False,
-            "schedule_mode": sched.get("schedule_mode"),
-            "reasons": reasons + [sched.get("schedule_error") or "Invalid *STEP schedule"],
-        }
     allowed_steps = sched["allowed_steps"] or set(sched["expected_step_order"])
     expected_step_order = sched["expected_step_order"]
     preload_steps = sched["preload_steps"]
     hold_step = sched["hold_step"]
     adv_step = sched["adv_step"]
-    incr_u_mode = bool(sched.get("incr_u_mode"))
 
     preload_rows = []
     rows_by_step = {s: [] for s in expected_step_order}
@@ -449,18 +525,27 @@ def evaluate_hold_and_continuation_results(
             if not (math.isfinite(u1) and math.isfinite(u2)):
                 reasons.append("Non-finite U at node %d (%s)" % (nid, key))
                 return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
-            if incr_u_mode and nid in u_mapped:
+            if incr_u_mode:
+                if nid not in u_mapped:
+                    reasons.append("Missing immutable u_mapped baseline for node %d in INCR_U_MODE" % nid)
+                    return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
                 u1 += u_mapped[nid][0]
                 u2 += u_mapped[nid][1]
             u_by_nid[nid] = [u1, u2]
             if nid in phase_set:
                 if len(uv) < 4:
                     reasons.append("Missing d/lam in FIL U record for phase node %d at %s" % (nid, key))
-                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+                    return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
                 dv, lv = float(uv[2]), float(uv[3])
                 if not (math.isfinite(dv) and math.isfinite(lv)):
                     reasons.append("Non-finite d/lam at phase node %d (%s)" % (nid, key))
-                    return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+                    return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+                if incr_u_mode:
+                    if nid not in d_base or nid not in lam_base:
+                        reasons.append("Missing immutable d_base/lam_base for phase node %d in INCR_U_MODE" % nid)
+                        return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons}
+                    dv = d_base[nid] + dv
+                    lv = lam_base[nid] + lv
                 d_by_nid[nid] = dv
                 lam_by_nid[nid] = lv
             if nid in fil_r["RF"]:
@@ -918,6 +1003,9 @@ def write_n2_hpc_bundle(
     manifest_filename="M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
     historical_cumulative_pbs_submissions=116,
     solve_walltime_hours=8,
+    acceptance_text=None,
+    dc_purpose=None,
+    solve_purpose=None,
 ):
     """
     Generate Compute Cluster 2019 PBS scripts with n2_execution_guard.py watchdog &
@@ -1176,13 +1264,13 @@ echo "N2_SOLVE_FINISHED"
             "license_attribution_verified",
             "n2_datacheck_receipt_hashed",
         ],
-        "acceptance": "R4 4-step RIKS-stabilized schedule (Step-1-Preload 0->0.04, Step-2-Hold-RIKS 0.04->0.05753527, Step-3-Hold-Exact @ 0.05753526875958086 mm, Step-4-Advance +0.01 mm -> 0.06753526875958085 mm): Step-3-Hold-Exact |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals across Steps 1..4 (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds everywhere, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-4-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
+        "acceptance": acceptance_text or "R4 4-step RIKS-stabilized schedule (Step-1-Preload 0->0.04, Step-2-Hold-RIKS 0.04->0.05753527, Step-3-Hold-Exact @ 0.05753526875958086 mm, Step-4-Advance +0.01 mm -> 0.06753526875958085 mm): Step-3-Hold-Exact |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals across Steps 1..4 (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds everywhere, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-4-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
         "files": files_map,
         "jobs": [
             {
                 "id": dc_job_id,
                 "job_kind": "DATACHECK_BOOTSTRAP",
-                "purpose": "Stage N2 R4 4-step RIKS-stabilized conformal receiver datacheck on Compute Cluster 2019",
+                "purpose": dc_purpose or "Stage N2 R4 4-step RIKS-stabilized conformal receiver datacheck on Compute Cluster 2019",
                 "input": inp_name,
                 "user_subroutine": uel_name,
                 "pbs": pbs_dc_name,
@@ -1200,7 +1288,7 @@ echo "N2_SOLVE_FINISHED"
             {
                 "id": solve_job_id,
                 "job_kind": "SOLVE",
-                "purpose": "Stage N2 bounded solve with retrospective scientific gate",
+                "purpose": solve_purpose or "Stage N2 bounded solve with retrospective scientific gate",
                 "depends_on": [dc_job_id],
                 "input": inp_name,
                 "user_subroutine": uel_name,

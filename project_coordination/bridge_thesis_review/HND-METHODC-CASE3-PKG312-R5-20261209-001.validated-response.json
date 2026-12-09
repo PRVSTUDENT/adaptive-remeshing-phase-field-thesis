@@ -1,0 +1,343 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-R5-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R5-20261209-001",
+  "task_id": "METHOD-C-CASE3-PKG312-R5-20261209",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "8e4d4d07566879929bb7be6eef8823d5b3bb6f82",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "R5 represents substantial scientific progress. The published offline controls strongly support the hypothesis that coarse-donor spatial discretization, rather than interpolation error alone, causes the approximately 12% reaction-force discontinuity. The isolated INCR_U formulation directly addresses the previously missing mechanical initialization by reconstructing total displacement from the transferred baseline plus Abaqus incremental degrees of freedom. Approve the bounded same-mesh Control A datacheck. The dependent Control A solve is scientifically justified but remains conditional on authentic datacheck acceptance and correction of a concrete evaluator defect: the current evaluator reconstructs total mechanical displacement but incorrectly interprets incremental damage and multiplier degrees of freedom as total physical values. Correct this narrowly while the datacheck is running. Do not reopen unrelated infrastructure or repeat the failed R4 loading schedule.",
+  "review_questions": {
+    "Q1": {
+      "r4_datacheck_failure": "CONFIRMED",
+      "offline_same_mesh_identity": "SUPPORTED_BY_PUBLISHED_NUMERICAL_EVIDENCE",
+      "mesh_resolution_hypothesis": "STRONGLY_SUPPORTED_NOT_UNIVERSALLY_PROVEN",
+      "incremental_mechanical_initialization": "IMPLEMENTED_PENDING_LIVE_VALIDATION",
+      "REV312_R4_G01": "PARTIALLY_RESOLVED",
+      "REV312_R4_G02": "SUBSTANTIALLY_RESOLVED_OFFLINE",
+      "REV312_R4_G03": "SUBSTANTIALLY_RESOLVED_OFFLINE",
+      "REV312_R4_G04": "PARTIALLY_RESOLVED_ENERGY_OPEN",
+      "REV312_R4_G05": "IMPROVED",
+      "REV312_R4_G06": "CORRECTED_IN_REPORT",
+      "REV312_R4_G07": "SUBSTANTIALLY_IMPROVED_NOT_FULL_UEL_EQUIVALENCE"
+    },
+    "Q2": {
+      "datacheck_decision": "APPROVE",
+      "datacheck_job": "M1_MC_C3_CTRL_A_DC",
+      "datacheck_max_submissions": 1,
+      "dependent_solve": "CONDITIONALLY_APPROVED_SCIENTIFIC_SCOPE",
+      "dependent_solve_job": "M1_MC_C3_CTRL_A_SOLVE",
+      "dependent_solve_max_submissions": 1,
+      "dependent_solve_immediate_execution_authorized": false,
+      "conditions": "Authentic successful datacheck, authenticated predecessor review, corrected incremental-field evaluator, accurate manifest acceptance description and existing execution qualification."
+    },
+    "Q3": {
+      "existing_coarse_n1_to_n2_transition": "DIAGNOSTIC_ONLY_IF_FORCE_ERROR_EXCEEDS_5_PERCENT",
+      "expected_n2_reaction_force_kN": 3.6749785271582116,
+      "predicted_relative_force_error_percent": -12.041960221142812,
+      "subsequent_resolved_mesh_strategy": "APPROVE_FOR_DEVELOPMENT",
+      "explanation": "Agreement with the offline refined equilibrium is a useful diagnostic target, but does not replace the original donor-to-receiver continuity gate. A coarse N1 to refined N2 force discontinuity exceeding 5% remains a failed production transition. Establish a separate, properly resolved donor generated from the beginning of loading, then demonstrate subsequent causal remeshing with the unchanged continuity requirement."
+    }
+  },
+  "evidence": [
+    {
+      "id": "REV312-R5-V01",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426886_r4_dc_fail/PK_C3_STAGE_N2_C1_CONSTR_DC_dat.txt",
+      "finding": "The preserved Abaqus input-processor output explicitly states that a RIKS step must be the last step in a data deck and that additional steps may be defined using the restart option. The output reports one fatal error. This confirms the R4 deck incompatibility."
+    },
+    {
+      "id": "REV312-R5-V02",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/pkg312_r5_controls/c3_controls_summary.json",
+      "finding": "The published same-mesh Control A result records RF2=4.178104169212787 kN, relative force difference 1.709743457922741e-12 percent, mechanical residual 3.375077994860476e-14 kN, zero MPC error and negligible damage change. These are directly inspected stored numerical results, not independently rerun calculations."
+    },
+    {
+      "id": "REV312-R5-V03",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The published refined fixed-damage Control B result records RF2=4.14097131285952 kN, corresponding to -0.8887489361040335 percent relative to the original donor."
+    },
+    {
+      "id": "REV312-R5-V04",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The published fully coupled Control C result records RF2=3.6749785271582116 kN, relative difference -12.041960221142812 percent, terminal tip_x=14.934301125 mm, 351 nodes with damage at least 0.5 and 241 outer iterations. The terminal stored residual and damage convergence values are small."
+    },
+    {
+      "id": "REV312-R5-V05",
+      "classification": "INFERRED",
+      "finding": "The difference between Control B and Control C indicates that allowing coupled fracture evolution after refinement produces a much larger reaction-force change than fixed-damage mechanical redistribution. The reported virgin-mesh comparisons additionally support a substantial spatial discretization contribution independent of transfer."
+    },
+    {
+      "id": "REV312-R5-V06",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/probe_case3_stage_n2_physics.py",
+      "finding": "The previously missing offline physics probe is now available. It contains sparse mechanical assembly, constrained phase-field PDAS solution, coupled equilibrium iteration, mesh-size measurement and comparisons with the frozen independent residual auditor."
+    },
+    {
+      "id": "REV312-R5-V07",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/f42_mixed_uel_v3_r2_incr_u.for",
+      "finding": "The isolated UEL loads baseline element displacement and damage values from solution-dependent initial variables. In INCR_U_MODE it evaluates U_LOC=SV_U_BASE+U and D_LOC=SV_D_BASE+U_damage. The U5 constraint element similarly reconstructs total damage and multiplier values from its stored baseline plus incremental degrees of freedom."
+    },
+    {
+      "id": "REV312-R5-V08",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/prepare_case3_r5_incr_u_candidates.py",
+      "finding": "The preparation script generates the isolated same-mesh and refined candidates from preserved donor and transferred states, supplies baseline displacement, damage, multiplier and history information, and checks the intended two-step schedule."
+    },
+    {
+      "id": "REV312-R5-V09",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The execution gate recognizes mode1-case3-methodc-incr-u-v1, pins the isolated UEL hash, requires explicit ordered DATACHECK_BOOTSTRAP and dependent SOLVE jobs and preserves serial resource limits."
+    },
+    {
+      "id": "REV312-R5-V10",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The Control A PBS scripts use candidate-specific input and UEL hashes, isolated scratch storage, authoritative reservation bindings and the existing receipt and scientific-review verification pathway."
+    },
+    {
+      "id": "REV312-R5-V11",
+      "classification": "REPORTED_ONLY",
+      "finding": "40 targeted Python tests, 49 PowerShell research-contract checks, successful thesis bridge tests and successful dry runs on both candidate manifests."
+    },
+    {
+      "id": "REV312-R5-V12",
+      "classification": "MISSING",
+      "finding": "Authentic Abaqus compilation and execution of the isolated incremental UEL, live same-mesh identity, live refined fixed-load equilibrium, independently reproduced offline calculations and qualified multicore execution."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "REV312-R5-G01",
+      "severity": "HIGH",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "DEPENDENT_SOLVE_SCIENTIFIC_EVALUATION",
+      "finding": "The candidate UEL reconstructs total displacement, damage and multiplier fields. However, hpc_controller.py reconstructs only mechanical displacement from the mapped baseline. It assigns dv=float(uv[2]) and lv=float(uv[3]) directly to physical damage and multiplier dictionaries. For INCR_U_MODE these FIL values are incremental degrees of freedom, not total physical fields. Consequently, an otherwise correct same-mesh solution with nearly zero incremental damage would be falsely interpreted as damage healing, and residual and commit-parity audits would use inconsistent physical states.",
+      "required_correction": "Load and validate complete immutable baseline displacement, damage and multiplier arrays. For every accepted FIL increment reconstruct u_total=u_base+delta_u, d_total=d_base+delta_d and lambda_total=lambda_base+delta_lambda before performing bounds, irreversibility, equilibrium, commit-parity, energy and crack-front evaluations. Require complete baseline coverage rather than silently falling back to incremental values for missing nodes.",
+      "required_tests": [
+        "Zero-increment identity with nonzero initial damage and multiplier values.",
+        "Positive and negative incremental values that reconstruct admissible total damage.",
+        "Physical healing and total damage bound violations correctly rejected.",
+        "Missing, duplicate, inconsistent and non-finite baseline records rejected.",
+        "Reconstructed FIL physical fields agree with UEL committed physical snapshots.",
+        "Legacy non-INCR_U evaluation remains unchanged."
+      ],
+      "datacheck_execution_blocked": false
+    },
+    {
+      "id": "REV312-R5-G02",
+      "severity": "HIGH",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "AUTHENTIC_SAME_MESH_IDENTITY",
+      "finding": "The physical U11/U13 elements initialize their damage baseline from SVARS(31..34), whereas U5 initializes its nodal damage baseline from LB_0. The Control A preparation script supplies donor damage and donor lower-bound arrays separately. Their exact consistency must be established for every node, especially where numerical tolerance permits small differences between committed damage and its lower bound.",
+      "required_correction": "Verify that all element-local physical damage baselines match the corresponding U5 baseline and evaluator baseline within the frozen tolerance. Verify multiplier initialization and nodal mapping consistency. If committed damage and lower bound differ materially, preserve their distinct meanings and initialize the physical damage baseline explicitly rather than substituting the lower bound.",
+      "datacheck_execution_blocked": false
+    },
+    {
+      "id": "REV312-R5-G03",
+      "severity": "MEDIUM",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "MANIFEST_SCIENTIFIC_ACCEPTANCE",
+      "finding": "The new Control A authorization manifest still describes the obsolete R4 four-step preload/Hold-RIKS/Hold-Exact/Advance schedule in its acceptance field and datacheck purpose. The actual candidate hypothesis concerns genuine incremental initialization with two steps.",
+      "required_correction": "Reconcile the machine-readable scientific acceptance description with the actual candidate schedule: Step-1-Hold at zero additional displacement, followed by Step-2-Advance as the final RIKS step. The physical donor displacement is 0.05753526875958086 mm and the final total displacement target is 0.06753526875958085 mm. Do not silently rewrite an already-consumed authorization manifest. Preserve its transaction identity and use a properly bound supplementary review or qualified revision according to the existing policy.",
+      "datacheck_execution_blocked": false
+    },
+    {
+      "id": "REV312-R5-G04",
+      "severity": "MEDIUM",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "FULL_NUMERICAL_EQUIVALENCE_CLAIM",
+      "finding": "The published controls summary explicitly reports equivalent_within_1e12=false for both the mapped N2 and coupled N2 comparisons. Their maximum history-trial differences are approximately 1.94e-12 and 1.63e-11, respectively. Therefore, full equivalence at the stated 1e-12 criterion has not been demonstrated.",
+      "required_correction": "Report the actual observed differences and separate agreement within physical residual tolerances from strict history-trial numerical equivalence. Investigate the discrepancy using matching history, degradation and integration definitions. Do not relax the frozen GP history monotonicity tolerance merely to make the equivalence claim pass."
+    },
+    {
+      "id": "REV312-R5-G05",
+      "severity": "HIGH",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "ENERGY_ACCOUNTING",
+      "finding": "The narrative report gives the coupled Hold energy change as -0.00238571 kNmm relative to the fixed-damage equilibrated state. The controls summary gives -0.0032924683127864285 kNmm relative to the original mapped state. Both can be meaningful, but they describe different starting states and must not be presented as the same energy increment.",
+      "required_correction": "Publish one continuous ledger with distinct donor-to-mapped, mapped-to-fixed-damage-equilibrated and fixed-damage-to-coupled-equilibrated transitions. At fixed physical displacement the external work is zero. Explain the residual energy decrease without asserting that its sign alone proves complete thermodynamic or discrete variational consistency.",
+      "CASE3_ENERGY_01": "OPEN"
+    },
+    {
+      "id": "REV312-R5-G06",
+      "severity": "HIGH",
+      "classification": "INFERRED",
+      "blocking_scope": "GENERALIZED_MESH_RESOLUTION_RULE",
+      "finding": "The observed force differences between conformal levels 1, 2 and 3 are promising. However, the seed-only refinement and conformal level-1 mesh have approximately the same reported mean crack-normal element size but substantially different coupled force responses. Mean h_perp alone is therefore insufficient to qualify a resolved fracture process zone.",
+      "required_correction": "Use spatial refinement coverage, local maximum crack-normal size, transition-element quality and process-zone resolution together with measured force and energy convergence. Establish a causal minimum resolution policy from pre-initiation or early-loading states. Do not use the already observed future crack path to construct production refinement corridors."
+    },
+    {
+      "id": "REV312-R5-G07",
+      "severity": "MEDIUM",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "ARTIFACT_PROVENANCE",
+      "finding": "The R4 failed datacheck DAT digest in the handoff differs from the digest stated in the R5 report. Additionally, the reviewed commit changes the original n2_package DC and SOLVE PBS files despite the narrative statement that n2_package files were preserved untouched.",
+      "required_correction": "Rehash the exact archived DAT bytes and identify the original versus text-mirror digest. Inspect the two changed legacy PBS files and reconcile their historical package identity. Preserve all prior manifest-pinned revisions and avoid overwriting consumed evidence."
+    },
+    {
+      "id": "CASE3-PARALLEL-01",
+      "severity": "HIGH",
+      "classification": "DIRECTLY_VERIFIED_PREVIOUS_REVIEW",
+      "blocking_scope": "MULTICORE_SOLVER_EXECUTION",
+      "status": "OPEN",
+      "finding": "The incremental UEL adds further shared COMMON-block baseline arrays. Parallel execution safety is still unproven.",
+      "required_correction": "Continue isolated thread/process-safety development and serial-versus-parallel numerical equivalence testing. Additional CPUs are permitted by the user where justified, but the current Control A reference must remain serial."
+    }
+  ],
+  "execution_authorization": {
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json",
+    "manifest_sha256": "EB9E0D19A7D1AD582387914171412F4C4DB769BACD322DE684C564042A668C72",
+    "reviewed_commit_sha": "8e4d4d07566879929bb7be6eef8823d5b3bb6f82",
+    "isolated_uel_sha256": "A4EF27E98C63A481C8275BC655930CCA782ABC75AC9D2751B458DDBA49BEF2A5",
+    "same_mesh_input_sha256": "EF0A62D1F3F8480FA2798409C83E7B94B94D1083ED44EAB53160C7D793C2739B",
+    "historical_cumulative_pbs_submissions": 117,
+    "maximum_immediately_authorized_new_submissions": 1,
+    "maximum_total_named_sequence_submissions": 2,
+    "jobs": [
+      {
+        "id": "M1_MC_C3_CTRL_A_DC",
+        "authorization": "APPROVED_CONDITIONALLY_ON_LIVE_TECHNICAL_PREFLIGHT",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 1,
+        "max_submissions": 1,
+        "expected_cumulative_after_authentic_submission": 118
+      },
+      {
+        "id": "M1_MC_C3_CTRL_A_SOLVE",
+        "authorization": "SCIENTIFIC_SCOPE_APPROVED_EXECUTION_GATE_NOT_YET_RELEASED",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 2,
+        "internal_walltime_limit_seconds": 6900,
+        "max_submissions": 1,
+        "expected_cumulative_after_authentic_submission": 119,
+        "conditions": [
+          "Successful authentic Control A datacheck.",
+          "Verified original raw DAT, MSG, stdout, execution record, input and UEL hashes.",
+          "Matching independent datacheck review and predecessor receipt.",
+          "REV312-R5-G01 corrected and targeted regression controls passed.",
+          "Baseline consistency under REV312-R5-G02 verified.",
+          "Scientific acceptance schedule reconciled without invalidating the predecessor manifest.",
+          "Live qualified execution gate passed."
+        ]
+      }
+    ],
+    "queue": "entry_imfdfkmq",
+    "maximum_simultaneous_jobs": 1,
+    "automatic_retry": false,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "n2_lvl2_submission_authorized": false,
+    "n3_n4_n5_authorized": false,
+    "parallel_solver_submission_authorized": false,
+    "direct_qsub_authorized": false
+  },
+  "same_mesh_control_acceptance": {
+    "physical_baseline_displacement_mm": 0.05753526875958086,
+    "abaqus_hold_incremental_displacement_mm": 0.0,
+    "donor_reaction_force_kN": 4.178104169212716,
+    "formal_hold_force_tolerance_percent": 5.0,
+    "formal_hold_force_lower_kN": 3.96919896075208,
+    "formal_hold_force_upper_kN": 4.387009377673352,
+    "same_mesh_identity_expectation": "Near numerical precision agreement with the donor, substantially stronger than merely falling inside the 5% operational remeshing gate.",
+    "hold_displacement_tolerance_mm": 1e-6,
+    "advance_incremental_target_mm": 0.01,
+    "advance_total_target_mm": 0.06753526875958085,
+    "advance_endpoint_tolerance_mm": 0.0001,
+    "mechanical_residual_max_kN": 1e-7,
+    "dirichlet_residual_max_kN": 1e-7,
+    "reference_point_residual_max_kN": 1e-7,
+    "mpc_kinematic_error_max_mm": 1e-12,
+    "phase_stationarity_max_kNmm": 1e-6,
+    "phase_projection_residual_max_kNmm": 1e-6,
+    "damage_feasibility_tolerance": 1e-7,
+    "damage_irreversibility_tolerance": 1e-7,
+    "gp_history_decrement_tolerance": 1e-12,
+    "total_physical_damage_bounds": [0.0, 1.0],
+    "required_checks": [
+      "Actual solver-side baseline initialization.",
+      "Complete physical displacement reconstruction.",
+      "Complete physical damage and multiplier reconstruction.",
+      "No artificial mechanical unloading or reloading.",
+      "Preserved same-mesh damage and history at fixed load.",
+      "Reaction-force and stored-energy identity.",
+      "Independent residual audit and full committed-state coverage.",
+      "Correct trial-state rollback after rejected increments.",
+      "Forward propagation during Advance assessed separately from Hold identity."
+    ]
+  },
+  "scientific_strategy": {
+    "main_finding": "The evidence now strongly supports two distinct problems: incorrect mechanical state initialization in the previous implementation and insufficient donor fracture-process-zone resolution. R5 addresses the first through an isolated incremental formulation and provides controlled evidence for the second.",
+    "coarse_donor_diagnostic": {
+      "historical_n1_elements": 4671,
+      "refined_n2_elements": 6360,
+      "fixed_damage_force_error_percent": -0.8887489361040335,
+      "coupled_force_error_percent": -12.041960221142812,
+      "production_acceptance": "FAIL_IF_REPRODUCED",
+      "scientific_value": "Quantifies the effect of spatial discretization and irreversible fracture redistribution after refinement."
+    },
+    "recommended_production_remedy": {
+      "step_1": "Qualify genuine mechanical, damage and history initialization through live same-mesh identity.",
+      "step_2": "Generate an adequately resolved donor from an authentic early-loading or virgin state using unchanged material parameters.",
+      "step_3": "Verify process-zone resolution and force/energy convergence before accepting that donor.",
+      "step_4": "Perform causal adaptive refinement around the currently measured crack front.",
+      "step_5": "Re-equilibrate at zero additional prescribed displacement.",
+      "step_6": "Verify the unchanged 5% force gate, irreversibility, physical bounds and residual requirements.",
+      "step_7": "Advance load and repeat across independently accepted adaptive cycles."
+    },
+    "prohibited_shortcuts": [
+      "Do not replace the donor continuity criterion with agreement against an offline refined equilibrium.",
+      "Do not declare the coarse N1 to refined N2 transition accepted at a 12% force discrepancy.",
+      "Do not tune Gc or l0 to compensate for a coarse mesh.",
+      "Do not initialize a new production donor from a failed transition without explicit scientific reconciliation.",
+      "Do not claim universal mesh convergence from the current three conformal resolution levels.",
+      "Do not confuse solver completion with scientific acceptance."
+    ]
+  },
+  "development_directive": {
+    "code_validation_freeze_target": "2026-12-13",
+    "final_thesis_submission": "2027-01-13",
+    "production_simulations_after_december_13": true,
+    "established_benchmark_ids": [1, 2, 3, 5],
+    "additional_test_cpu_counts_permitted_by_user": [4, 8, 16, 32, 64],
+    "parallel_qualification_required": true,
+    "priority": "Finish the genuine incremental initialization and resolved-donor methodology before investing further effort in full benchmark production runs.",
+    "preserve_frozen_serial_reference": true,
+    "preserve_historical_method_a_and_method_c_results": true,
+    "preserve_job_1424916": true,
+    "continue_thesis_documentation": true,
+    "avoid_unnecessary_infrastructure_redesign": true,
+    "blanket_submission_authorization": false
+  },
+  "instruction": "Proceed immediately with the bounded Control A datacheck. Correct the incremental damage and multiplier reconstruction defect in parallel without changing the running datacheck package. Preserve the existing force acceptance threshold. Prioritize a genuinely resolved production donor rather than attempting to make the previously coarse donor pass through numerical tuning.",
+  "next_instruction_to_antigravity": "Validate this structured response and execute exactly one M1_MC_C3_CTRL_A_DC through scripts/hpc/Invoke-Mode1Execution.ps1 using commit 8e4d4d07566879929bb7be6eef8823d5b3bb6f82 and manifest EB9E0D19A7D1AD582387914171412F4C4DB769BACD322DE684C564042A668C72, 1 CPU, 16 GB, 1 hour, entry_imfdfkmq, maximum_simultaneous_jobs=1 and automatic_retry=false. Reconcile the failed R4 job and preserve cumulative count 117 until authentic submission acceptance, then record 118. While the datacheck is queued or running, correct REV312-R5-G01 in hpc_controller.py by reconstructing total physical damage and multiplier values from their immutable baselines plus FIL increments, and verify element-local versus U5 baseline consistency under G02. Add targeted identity, reconstruction, missing-baseline and physical-healing negative controls. Reconcile the stale R4 schedule description without invalidating the datacheck manifest identity. Publish the exact datacheck evidence, correction source and test results for the existing dependent scientific-review gate. Once authentic datacheck acceptance and these conditions are established, the next scientifically approved scope is one M1_MC_C3_CTRL_A_SOLVE, 1 CPU, 16 GB, 2 hours, cumulative 118 to 119, through the same qualified entrypoint. Do not submit a second datacheck or the refined N2 candidate automatically. Evaluate the live same-mesh Hold against near-identity behavior as well as all frozen operational tolerances. Independently of this live test, develop the causal resolved-donor strategy using the published mesh-resolution controls and unchanged physical parameters. Treat the existing coarse N1 to N2 transition as a diagnostic if its approximately 12% force discontinuity is reproduced. Prepare a resolved donor from an authentic early-loading or virgin state for subsequent production remeshing. Continue the energy-consistency investigation and isolated multicore safety work. Preserve all historical evidence and target the best scientifically validated code release by December 13.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The offline controls provide strong evidence for coarse-donor fracture discretization effects and demonstrate same-mesh identity in the sparse reference solver. The isolated Abaqus incremental UEL has not yet been compiled or executed live, and its independent evaluator requires consistent reconstruction of total damage and multiplier fields.",
+    "expected_numerical_result": "Obtain one successful authentic Control A datacheck with zero errors, verified candidate input and UEL hashes and official university licensing, preserving cumulative submissions from 117 to 118. Correct and regression-test physical-field reconstruction so the subsequent same-mesh Hold can verify donor reaction force approximately 4.178104169212716 kN, zero additional displacement, preserved physical damage/history and all frozen residual criteria without artificial reloading.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "Independent review examined the commit-pinned failed R4 DAT output, R5 correction report, published numerical summary, sparse physics probe, candidate preparation script, incremental Fortran UEL, independent evaluator, Control A authorization manifest, both candidate PBS scripts, submission adapter, execution gate and changed-file list. The offline calculations and reported regression suites were not independently executed. Binary numerical assets, actual file hashes, full donor-frame provenance and live scheduler state were not independently reconstructed. The evidence supports the proposed scientific direction but does not establish full UEL equivalence or generalized mesh convergence. No live HPC submission or repository mutation was performed by this reviewer.",
+  "completion_status": {
+    "r4_failure_diagnosis": "CONFIRMED",
+    "offline_same_mesh_identity": "SUPPORTED",
+    "coarse_donor_mesh_dependence": "STRONGLY_SUPPORTED",
+    "incremental_uel_candidate": "IMPLEMENTED",
+    "incremental_damage_multiplier_evaluator": "TARGETED_CORRECTION_REQUIRED",
+    "control_a_datacheck": "APPROVED",
+    "control_a_solve": "CONDITIONAL",
+    "resolved_production_donor": "NEXT_MAJOR_SCIENTIFIC_DEVELOPMENT",
+    "CASE3_ENERGY_01": "OPEN",
+    "parallel_execution_qualification": "OPEN",
+    "final_code_release": "OPEN",
+    "master_goal": "OPEN"
+  }
+}

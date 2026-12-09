@@ -8,7 +8,7 @@
   "automatic_retry": false,
   "max_submissions": 2,
   "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_ctrl_a_incr_u",
-  "historical_cumulative_pbs_submissions": 117,
+  "historical_cumulative_pbs_submissions": 118,
   "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
   "dependency_thresholds": {
     "datacheck_errors": 0,
@@ -19,20 +19,20 @@
     "license_attribution_verified",
     "n2_datacheck_receipt_hashed"
   ],
-  "acceptance": "R4 4-step RIKS-stabilized schedule (Step-1-Preload 0->0.04, Step-2-Hold-RIKS 0.04->0.05753527, Step-3-Hold-Exact @ 0.05753526875958086 mm, Step-4-Advance +0.01 mm -> 0.06753526875958085 mm): Step-3-Hold-Exact |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals across Steps 1..4 (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds everywhere, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-4-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
+  "acceptance": "INCR_U 2-step same-mesh Control A schedule (Step-1-Hold *STATIC at du2=0.0, physical u2=0.05753526875958086 mm; trailing Step-2-Advance *STATIC, RIKS du2=+0.01 mm -> physical u2=0.06753526875958085 mm): Step-1-Hold near-precision same-mesh RF2 identity vs donor 4.178104169212716 kN (formal gate <= 5.0%), complete physical u/d/lam reconstruction, all frozen residuals (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact physical [0,1] bounds, irreversibility <= 1e-7, full LOP2_COMMIT coverage; Advance rejected if Hold fails.",
   "files": {
-    "PK_C3_CTRL_A_SAME_MESH_INCR_U.inp": "ef0a62d1f3f8480fa2798409c83e7b94b94d1083ed44eab53160c7d793c2739b",
-    "f42_mixed_uel_v3_r2_incr_u.for": "a4ef27e98c63a481c8275bc655930cca782abc75ac9d2751b458ddba49bef2a5",
+    "PK_C3_CTRL_A_SAME_MESH_INCR_U.inp": "7cbe8a3ad8c70e0ee4938ceef1814f0cb92e01e6b3775a73007100b44e9f3c3e",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
     "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
-    "submit_M1_MC_C3_CTRL_A_DC.pbs": "05335960eb3fe7ffc14a2642aec0a87b73d61d677561dc336cdf810d7a4cb2cb",
-    "submit_M1_MC_C3_CTRL_A_SOLVE.pbs": "eb50d8da0d647da7cc868566768b37e2d6c2c2d68522ee2d2fd4f55e0a9cfcec"
+    "submit_M1_MC_C3_CTRL_A_DC.pbs": "5a9bb93ac944332717b3dbffdfbdb9d1e89f34fe807debac3eb4ad576cb452b1",
+    "submit_M1_MC_C3_CTRL_A_SOLVE.pbs": "8f186bf16223abbc20c3b889e5f8fb8259f35fca4b6a6b07f6fc9212865cbbdb"
   },
   "jobs": [
     {
       "id": "M1_MC_C3_CTRL_A_DC",
       "job_kind": "DATACHECK_BOOTSTRAP",
-      "purpose": "Stage N2 R4 4-step RIKS-stabilized conformal receiver datacheck on Compute Cluster 2019",
+      "purpose": "Case 3 C3-CONTROL-A same-mesh INCR_U (2-step, uniform NSVARS=34) datacheck on Compute Cluster 2019",
       "input": "PK_C3_CTRL_A_SAME_MESH_INCR_U.inp",
       "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
       "pbs": "submit_M1_MC_C3_CTRL_A_DC.pbs",
@@ -50,7 +50,7 @@
     {
       "id": "M1_MC_C3_CTRL_A_SOLVE",
       "job_kind": "SOLVE",
-      "purpose": "Stage N2 bounded solve with retrospective scientific gate",
+      "purpose": "Case 3 C3-CONTROL-A same-mesh INCR_U (Step-1-Hold du2=0 + trailing RIKS Step-2-Advance) bounded solve",
       "depends_on": [
         "M1_MC_C3_CTRL_A_DC"
       ],
@@ -68,5 +68,5 @@
       "command_sha256": "e13437efe71f15514bd3e818868a7aad99f86d6628e5e939589146c4cef6dda1"
     }
   ],
-  "hypothesis": "Isolated REV312-R4-G01 incremental-DOF initialization (U_total=U_base+dU) reproduces N1 same-mesh equilibrium RF2=4.178104169212716 kN at Step-1-Hold (du2=0) and advances cleanly under trailing RIKS Step-2-Advance."
+  "hypothesis": "Isolated REV312-R4-G01 / R5-G02 uniform-NSVARS=34 incremental-DOF initialization (U_total=U_base+dU, D_total=D_base+dD, LAM_total=LAM_base+dLAM) reproduces N1 same-mesh equilibrium RF2=4.178104169212716 kN at Step-1-Hold (du2=0) and advances cleanly under trailing RIKS Step-2-Advance."
 }

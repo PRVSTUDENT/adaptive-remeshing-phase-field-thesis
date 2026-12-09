@@ -705,7 +705,7 @@ def write_case3_incr_u_deck_hp(
             for eid in sorted(tris.keys()):
                 out.write("%d, %d, %d, %d\n" % ((eid,) + tris[eid]))
 
-        out.write("*USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=14, COORDINATES=2, VARIABLES=22, UNSYMM\n3, 4\n")
+        out.write("*USER ELEMENT, NODES=1, TYPE=U5, PROPERTIES=14, COORDINATES=2, VARIABLES=34, UNSYMM\n3, 4\n")
         out.write("*ELEMENT, TYPE=U5, ELSET=CONSTR_U5\n")
         for row in u5_entries:
             out.write("%d, %d\n" % (row["u5_eid"], row["nid"]))
@@ -768,7 +768,7 @@ def write_case3_incr_u_deck_hp(
             _write_sv_record(out, eid, sv)
         for row in u5_entries:
             nid = int(row["nid"])
-            sv_u5 = [lb_valid[nid], ub_valid[nid], lam_clean[nid], float(nid), float(row["x"]), float(row["y"])] + [0.0] * 16
+            sv_u5 = [lb_valid[nid], ub_valid[nid], lam_clean[nid], float(nid), float(row["x"]), float(row["y"]), d_clean[nid]] + [0.0] * 27
             _write_sv_record(out, row["u5_eid"], sv_u5)
 
         for eq_terms in equations:
