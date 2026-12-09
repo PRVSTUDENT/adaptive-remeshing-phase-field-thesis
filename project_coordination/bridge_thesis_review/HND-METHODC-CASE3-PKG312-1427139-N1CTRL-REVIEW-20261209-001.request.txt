@@ -1,0 +1,160 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-1427139-N1CTRL-REVIEW-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-1427139-N1CTRL-REVIEW-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-1427139-N1CTRL-REVIEW-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-N2RES-DC1427138-REVIEW-20261209-001",
+  "task_id": "METHOD-C-CASE3-N2-RES-R2-SOLVE-EXEC-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "indicator_type": "F1852_MEASURED_DRIVER",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "VERIFIED",
+  "numerical_uncertainty": "Live Cycle 2 M1_MC_C3_N2_RES_R2_SOLVE (1427139.mmaster02) failed in Step-1-Hold Inc 1 Attempt 5U (0 accepted increments, 2 negative eigenvalues, combined Advance formally REJECTED). Offline forensics proved this failure is a genuine fixed-u2 snap-through limit point between u2=0.046583 and 0.046783 mm from crack-tip refinement coupled with undamped Newton overshoot, and recovered exact damped monolithic Hold equilibrium (it=83, RF2=3.403006 kN, -1.2601%, all 7 residuals <=3.01e-14, 35236-pt no-healing >=-4.62e-13). The remaining scientific uncertainties are: (1) matched same-mesh N1_RES continuation behavior (M1_MC_C3_N1_CTRL) without non-matching remeshing over the same RIKS Advance schedule (du2=+0.025 mm, max_arc=0.05, INC=450), and (2) whether initializing N2_RES_R3 from the exact damped Hold equilibrium while keeping lb_mapped anchored to raw donor d (Option 1) or adding isolated Step-1 UEL damping (Option 2) enables live Abaqus Step-1-Hold acceptance and Step-2-Advance RIKS growth into the 586-element causal newly refined N2_RES region.",
+  "expected_numerical_result": "Authorize bounded execution of M1_MC_C3_N1_CTRL_DC (1 CPU, 16 GB, 1 h) and, upon datacheck Exit 0 and controller receipt verification, dependent M1_MC_C3_N1_CTRL_SOLVE (1 CPU, 16 GB, 4 h; cumulative submissions 127->129, no automatic retry) under manifest A09B1465... to establish the matched same-mesh N1_RES continuation baseline, and select the N2_RES_R3 remedy option (Option 1 damped Hold-equilibrated start vs Option 2 UEL Step-1 damping) for subsequent preparation.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Live Cycle 2 M1_MC_C3_N2_RES_R2_SOLVE (1427139.mmaster02) failed in Step-1-Hold Inc 1 Attempt 5U (0 accepted increments, 2 negative eigenvalues, combined Advance formally REJECTED). Offline forensics proved this failure is a genuine fixed-u2 snap-through limit point between u2=0.046583 and 0.046783 mm from crack-tip refinement coupled with undamped Newton overshoot, and recovered exact damped monolithic Hold equilibrium (it=83, RF2=3.403006 kN, -1.2601%, all 7 residuals <=3.01e-14, 35236-pt no-healing >=-4.62e-13). The remaining scientific uncertainties are: (1) matched same-mesh N1_RES continuation behavior (M1_MC_C3_N1_CTRL) without non-matching remeshing over the same RIKS Advance schedule (du2=+0.025 mm, max_arc=0.05, INC=450), and (2) whether initializing N2_RES_R3 from the exact damped Hold equilibrium while keeping lb_mapped anchored to raw donor d (Option 1) or adding isolated Step-1 UEL damping (Option 2) enables live Abaqus Step-1-Hold acceptance and Step-2-Advance RIKS growth into the 586-element causal newly refined N2_RES region.",
+    "expected_numerical_result": "Authorize bounded execution of M1_MC_C3_N1_CTRL_DC (1 CPU, 16 GB, 1 h) and, upon datacheck Exit 0 and controller receipt verification, dependent M1_MC_C3_N1_CTRL_SOLVE (1 CPU, 16 GB, 4 h; cumulative submissions 127->129, no automatic retry) under manifest A09B1465... to establish the matched same-mesh N1_RES continuation baseline, and select the N2_RES_R3 remedy option (Option 1 damped Hold-equilibrated start vs Option 2 UEL Step-1 damping) for subsequent preparation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+      "donor_step": "Step-2 Increment 800 (chronological_sequence_index=801, 1427007.mmaster02)",
+      "indicator_frame_range": "Step-1 Inc 1 through Step-2 Inc 800 (chronological_sequence_index 1..801)",
+      "held_out_later_solution": "1427139.mmaster02 failed at Step-1-Hold Inc 1 (0 accepted increments); N1_CTRL uses only 1427007 Step-2 Inc 800 (seq=801) with zero remeshing and zero future frames",
+      "uses_future_frames": false,
+      "remesh_time": 801,
+      "maximum_indicator_time": 801
+    }
+  },
+  "commit_sha": "b870a62268b87a33f326fb9cc2121f5477c4368b",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "validation_report": {
+    "path": "docs/validation/METHOD_C_CASE3_PKG312_1427139_HOLD_FAIL_DIAGNOSIS_AND_N1_CTRL_REPORT.md",
+    "sha256": "BA781AFE17BF42BBEE0AFA00179107238B177E5036A30E82232D59B66D353CEA",
+    "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b870a62268b87a33f326fb9cc2121f5477c4368b/docs/validation/METHOD_C_CASE3_PKG312_1427139_HOLD_FAIL_DIAGNOSIS_AND_N1_CTRL_REPORT.md"
+  },
+  "pbs_accounting": {
+    "live_solve_job": "1427139.mmaster02",
+    "live_solve_outcome": "FAILED_EXIT_1_STEP1_HOLD_INC1_ATTEMPT_5U_0_ACCEPTED_INCS",
+    "combined_advance_classification": "REJECTED",
+    "current_cumulative_pbs_submissions": 127,
+    "requested_jobs": [
+      "M1_MC_C3_N1_CTRL_DC",
+      "M1_MC_C3_N1_CTRL_SOLVE"
+    ],
+    "projected_cumulative_if_approved_and_submitted": 129,
+    "active_pbs_jobs_now": 0,
+    "codex_supervisor_package_untouched": true
+  },
+  "item_1_1427139_hold_failure_and_damped_recovery": {
+    "pbs_job_id": "1427139.mmaster02",
+    "job_name": "M1_MC_C3_N2_RES_R2_SOLVE",
+    "manifest_sha256": "B37877BCBFC3504788052B0E15A98AB7B68924A40C50D6D997CCE1D7C2E89D00",
+    "qstat_outcome": "job_state=F, Exit_status=1, cput=00:00:50, walltime=00:00:55, mem=719484kb, mnode098/0",
+    "abaqus_termination": "Step-1 Inc 1 Attempt 5U (DTIME=0.003906), 40 equilibrium iters, 5 cutbacks, 2 negative eigenvalues at node 1003415 DOF 3, 0 accepted increments",
+    "preserved_evidence_dir": "results/validation/evidence_stage_n2_1427139_n2_res_solve_fail/",
+    "forensics_script": {
+      "path": "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "sha256": "2ECA98E964A1CAE8A7A57CF6E293318ECCAF34A844CB3585D8A2850245B56CCF",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b870a62268b87a33f326fb9cc2121f5477c4368b/scripts/validation/generate_1427139_forensics_and_figure.py"
+    },
+    "forensics_json": {
+      "path": "results/validation/evidence_stage_n2_1427139_n2_res_solve_fail/n2_res_1427139_hold_failure_forensics.json",
+      "sha256": "6D04B84450456B8FC78CC9F2B84A2AD4732CB87A81FC437F30F87CAE8CF7C000",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b870a62268b87a33f326fb9cc2121f5477c4368b/results/validation/evidence_stage_n2_1427139_n2_res_solve_fail/n2_res_1427139_hold_failure_forensics.json"
+    },
+    "unload_reload_limit_point_proof": "Unload du2=-0.002 mm (u2=0.044783 mm) and 10 reload increments converged cleanly (<=5.42e-11) for increments 1..9/10 (u2<=0.046583 mm) and failed at increment 10/10 (u2=0.046783 mm, last_res=5.338e-4)",
+    "damped_monolithic_equilibrium_recovery": {
+      "schedule": "alpha=0.25 for it<=80, alpha=1.0 for it>80 -> quadratic convergence at it=83",
+      "rf2_kN": 3.403006252607883,
+      "donor_rf2_kN": 3.446433099921937,
+      "rel_diff_pct": -1.260051945155628,
+      "e_el_kNmm": 0.07960168060769124,
+      "e_fr_kNmm": 0.007849979960964105,
+      "e_tot_kNmm": 0.08745166056865535,
+      "tip_mm": [12.3172703, 69.7478256],
+      "tip_advance_from_donor_mm": 0.33827,
+      "connected_elem_count": 293,
+      "connected_intersection_with_586": 0,
+      "connected_intersection_with_1173": 0,
+      "seven_residuals": {
+        "max_free_mech_residual_kN": 3.0107860649053464e-14,
+        "max_dirichlet_rf_residual_kN": 2.373101715136272e-15,
+        "rp_coupling_residual_kN": 4.884981308350689e-15,
+        "mpc_kinematic_err_mm": 0.0,
+        "stationarity_inf_kNmm": 9.154054467566675e-17,
+        "phi_inf_kNmm": 7.632783294297951e-17,
+        "feasibility_violation": 7.632783294297951e-17
+      },
+      "common_point_no_healing_35236": {
+        "n_points": 35236,
+        "min_diff": -4.618527782440651e-13,
+        "violations_below_neg_1e7": 0
+      }
+    }
+  },
+  "item_2_rev312_n2res_live_g03_closure_and_streaming_audit": {
+    "presolve_audit_script": {
+      "path": "scripts/validation/audit_n2_res_g01_to_g05_presolve.py",
+      "sha256": "862ACAA5BDF9284D65598A239ED20777C24FCEA55A92A96B415B1C362762DF3F",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b870a62268b87a33f326fb9cc2121f5477c4368b/scripts/validation/audit_n2_res_g01_to_g05_presolve.py",
+      "presolve_audit_json_preserved_untouched_sha256": "684FB613B9C412EDAE41A3CB6A9645C64898BEF93D3CAC3C6CE837658CAA1EF9"
+    },
+    "streaming_audit_script": {
+      "path": "scripts/validation/audit_n2_res_streaming.py",
+      "sha256": "044FC97C3C0FE7C95E290839D79C284FD77C0AC3120FB6B77DB018B523E499A5",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b870a62268b87a33f326fb9cc2121f5477c4368b/scripts/validation/audit_n2_res_streaming.py",
+      "unit_test_regression": "test_n2_res_activation_metrics_separates_586_and_1173 PASS"
+    }
+  },
+  "item_3_n1_ctrl_same_mesh_control_staged_and_verifyonly_pass": {
+    "builder_script": {
+      "path": "scripts/validation/prepare_case3_n1_res_ctrl_same_mesh.py",
+      "sha256": "767025BFE62B8B2EC4E3147CF728D8A67F0CBBED26EBC36BBFFF4A327C519FF5"
+    },
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n1_res_ctrl_same_mesh/M1_MC_C3_N1_CTRL_AUTHORIZATION.json",
+    "manifest_sha256": "A09B1465078EAA693DF8470CA26C33577826551A9A3E8063850B8BF757FF5531",
+    "inp_sha256": "2FDB438C015BD4F1D76175258779BBF6DDA10F45D1C8B1C87478E76A40C163C1",
+    "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "npz_sha256": "992E1E2EA7879A6D51B1008DD78AEB02BBC66ADD7363C222869CA196FDD88D56",
+    "prep_audit_sha256": "5D17FF8A376A3941AFD369AE1DB90872A539A4936BBE30B784702BAFC4473B58",
+    "n_elems": 12208,
+    "n_gps": 39991,
+    "eval_state_rf2_diff_pct": 2.35804157650419e-12,
+    "t0_max_free_mech_residual_kN": 2.467941215972269e-11,
+    "t0_mpc_err_mm": 0.0,
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n1_res_ctrl_same_mesh",
+    "live_verifyonly_and_dryrun": "TECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_DC_READY__SOLVE_PENDING; active jobs=0; login notifications verified; compute delivery=UNRESOLVED",
+    "tests_passed": "17 passed in 11.80s (test_case3_package312_n2_n3_hpc.py) + 49/49 PS1 research contract + ALL THESIS BRIDGE TESTS PASS"
+  },
+  "requested_decisions": {
+    "decision_1_n1_ctrl_execution": {
+      "action": "APPROVE bounded execution of M1_MC_C3_N1_CTRL_DC (1 CPU, 16 GB, 1 h) and, upon verified datacheck Exit 0 + receipt-bound scientific dependency review, dependent M1_MC_C3_N1_CTRL_SOLVE (1 CPU, 16 GB, 4 h; cumulative 127->129, automatic_retry=false)",
+      "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n1_res_ctrl_same_mesh/M1_MC_C3_N1_CTRL_AUTHORIZATION.json",
+      "manifest_sha256": "A09B1465078EAA693DF8470CA26C33577826551A9A3E8063850B8BF757FF5531"
+    },
+    "decision_2_n2_res_r3_remedy": {
+      "preferred_option": "Option 1: Initialize PK_C3_N2_RES_R3 from the exact damped monolithic Hold-equilibrated state (RF2=3.403006 kN, -1.2601%) while keeping lb_mapped anchored to the raw donor damage field, then execute live Abaqus Step-1-Hold + Step-2-Advance RIKS",
+      "alternative_option": "Option 2: Isolated UEL Step-1 damping within the Abaqus solver loop"
+    },
+    "note_for_muse_reply_schema": "IMPORTANT: When emitting master_goal_status='OPEN' and causal_evidence_status='VERIFIED' in next_operation, Muse MUST include the complete nested causal_evidence object inside next_operation using numeric chronological sequence cutoff (remesh_time=801, maximum_indicator_time=801, uses_future_frames=false) so Read-BridgeValidatedReply validates cleanly."
+  },
+  "image_manifest": [
+    {
+      "label": "Job 1427139 Hold Failure Forensics & Exact Damped Monolithic Equilibrium Recovery (N2_RES)",
+      "state_and_load": "N1_RES donor (2,800) vs N2_RES damped Hold eq (it=83, u2=0.046783 mm, RF2=3.403006 kN, -1.26%)",
+      "path": "results/figures/method_c_case3_n2_res/fig_n2_res_1427139_hold_fail_and_damped_eq.png",
+      "sha256": "0D2A326A7DBA2F93BC9A9E79B1EDC1C77FDAD24011AB0AAA39D18D594DF9C61A",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b870a62268b87a33f326fb9cc2121f5477c4368b/results/figures/method_c_case3_n2_res/fig_n2_res_1427139_hold_fail_and_damped_eq.png"
+    }
+  ]
+}
