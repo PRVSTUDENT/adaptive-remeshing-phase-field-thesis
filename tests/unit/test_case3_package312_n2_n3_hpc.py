@@ -1802,6 +1802,38 @@ exit 1
         man = json.loads((r3_dir / "M1_MC_C3_N2_RES_R3_AUTHORIZATION.json").read_text(encoding="utf-8"))
         self.assertEqual([j["id"] for j in man["jobs"]], ["M1_MC_C3_N2_RES_R3_DC", "M1_MC_C3_N2_RES_R3_SOLVE"])
 
+    def test_1427145_n1_ctrl_solve_and_1427194_r3_dc_audit(self):
+        from pathlib import Path
+        prep_src = (Path(REPO_ROOT) / "scripts" / "validation" / "prepare_case3_n2_res_r3_adaptive.py").read_text(encoding="utf-8")
+        self.assertNotIn("or True", prep_src)
+        ev145 = Path(REPO_ROOT) / "results" / "validation" / "evidence_stage_n2_1427145_n1_ctrl_solve_pass"
+        ev194 = Path(REPO_ROOT) / "results" / "validation" / "evidence_stage_n2_1427194_n2_res_r3_dc_pass"
+        audit_p = ev145 / "n1_ctrl_1427145_audit.json"
+        if not audit_p.is_file():
+            self.skipTest("n1_ctrl_1427145_audit.json not present")
+        audit = json.loads(audit_p.read_text(encoding="utf-8"))
+        ctrl = audit["job_1427145_n1_ctrl_solve"]
+        self.assertEqual(ctrl["pbs_job_id"], "1427145.mmaster02")
+        self.assertEqual(ctrl["exit_status"], 0)
+        self.assertEqual(ctrl["accepted_increments_total"], 234)
+        self.assertEqual(ctrl["lop2_commit_events"], 234)
+        self.assertEqual(ctrl["lop2_commit_coverage_pct"], 100.0)
+        self.assertLess(abs(ctrl["hold_rf2_diff_pct"]), 1e-6)
+        self.assertGreater(ctrl["terminal_inc233"]["e_fracture_kNmm"], 0.03)
+        self.assertGreaterEqual(ctrl["max_across_234_incs"]["min_delta_d_committed"], -1e-9)
+        self.assertGreater(ctrl["key_frame_audits"][-1]["connected_tip_0p5_x_mm"], 18.0)
+        for tag in ("job_1427145_n1_ctrl_solve", "job_1427194_n2_res_r3_dc"):
+            w = audit[tag]["dat_warnings"]
+            self.assertEqual(w["banner_warning_count"], 10)
+            self.assertEqual(sum(w["categories"].values()), 10)
+            self.assertEqual(w["error_count"], 0)
+        w141 = audit["warning_reconciliation_1427141"]
+        self.assertEqual(w141["banner_warning_count"], 10)
+        self.assertEqual(sum(w141["categories"].values()), 10)
+        rec194 = json.loads((ev194 / "N2_DATACHECK_RECEIPT.json").read_text(encoding="utf-8"))
+        self.assertTrue(rec194["passed"])
+        self.assertEqual(rec194["dc_rc"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

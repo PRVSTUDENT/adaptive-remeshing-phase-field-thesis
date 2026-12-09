@@ -1,0 +1,185 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-1427141-N1CTRL-SOLVE-AND-R3-DC-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "CRITICAL_OUTPUT_FORMAT_REQUIREMENT": "You MUST reply with EXACTLY ONE ```json ... ``` fenced JSON object and ZERO prose, ZERO headings, ZERO tables, and ZERO citations outside that JSON block. Echo protocol='INDEPENDENT_STRUCTURED_REVIEW_V1', handoff_id='HND-METHODC-CASE3-PKG312-1427141-N1CTRL-SOLVE-AND-R3-DC-20261209-001', correlation_id='HND-METHODC-CASE3-PKG312-1427141-N1CTRL-SOLVE-AND-R3-DC-20261209-001', task_id='METHOD-C-CASE3-N1-CTRL-DC-AND-N2-RES-R3-PREP-20261209', goal_id='METHOD_C_NORMAL_BASELINE_RESOLUTION_V1', canonical_rules_sha256 from BRIDGE_RULES_SHA256, decision, approved_jobs, master_goal_status='OPEN', next_instruction_to_antigravity, and top-level next_operation containing nested research_contract AND nested causal_evidence (remesh_time=801, maximum_indicator_time=801, uses_future_frames=false).",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-1427141-N1CTRL-SOLVE-AND-R3-DC-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-1427141-N1CTRL-SOLVE-AND-R3-DC-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-1427139-N1CTRL-REVIEW-20261209-002",
+  "task_id": "METHOD-C-CASE3-N1-CTRL-DC-AND-N2-RES-R3-PREP-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "indicator_type": "F1852_MEASURED_DRIVER",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "VERIFIED",
+  "numerical_uncertainty": "Job 1427141.mmaster02 (M1_MC_C3_N1_CTRL_DC) passed with Exit_status=0 and 0 errors, validating compilation and geometry/IC ingestion of the matched same-mesh N1_RES control; offline Option 1 N2_RES_R3 preparation (manifest C4B53486...) satisfied all 7 residuals <=2.998e-14 on the reconstructed INP while keeping donor-derived lb_mapped independent from d_eq (max_diff=0.428248 across 7,376 nodes). The remaining live uncertainties are: (1) whether M1_MC_C3_N1_CTRL_SOLVE converges over Step-1-Hold and Step-2-Advance RIKS without non-matching remeshing, establishing whether 1427139's instability is remesh-specific vs RIKS continuation behavior, and (2) whether live Abaqus datacheck M1_MC_C3_N2_RES_R3_DC compiles/ingests the 34-SVAR equilibrium-initialized Option 1 R3 deck cleanly before its receipt-bound live solve release.",
+  "expected_numerical_result": "Authorize bounded execution of M1_MC_C3_N1_CTRL_SOLVE (1 CPU, 16 GB, 4 h, bound to 1427141 receipt CE4B4830..., cumulative 128->129, automatic_retry=false) under manifest A09B1465... AND independent datacheck M1_MC_C3_N2_RES_R3_DC (1 CPU, 16 GB, 1 h, cumulative 129->130, automatic_retry=false) under manifest C4B53486..., executed sequentially under Case 3 scheduler constraints (with M1_MC_C3_N2_RES_R3_SOLVE held pending separate receipt-bound review after N2_RES_R3_DC Exit 0).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Job 1427141.mmaster02 (M1_MC_C3_N1_CTRL_DC) passed with Exit_status=0 and 0 errors, validating compilation and geometry/IC ingestion of the matched same-mesh N1_RES control; offline Option 1 N2_RES_R3 preparation (manifest C4B53486...) satisfied all 7 residuals <=2.998e-14 on the reconstructed INP while keeping donor-derived lb_mapped independent from d_eq (max_diff=0.428248 across 7,376 nodes). The remaining live uncertainties are: (1) whether M1_MC_C3_N1_CTRL_SOLVE converges over Step-1-Hold and Step-2-Advance RIKS without non-matching remeshing, establishing whether 1427139's instability is remesh-specific vs RIKS continuation behavior, and (2) whether live Abaqus datacheck M1_MC_C3_N2_RES_R3_DC compiles/ingests the 34-SVAR equilibrium-initialized Option 1 R3 deck cleanly before its receipt-bound live solve release.",
+    "expected_numerical_result": "Authorize bounded execution of M1_MC_C3_N1_CTRL_SOLVE (1 CPU, 16 GB, 4 h, bound to 1427141 receipt CE4B4830..., cumulative 128->129, automatic_retry=false) under manifest A09B1465... AND independent datacheck M1_MC_C3_N2_RES_R3_DC (1 CPU, 16 GB, 1 h, cumulative 129->130, automatic_retry=false) under manifest C4B53486..., executed sequentially under Case 3 scheduler constraints (with M1_MC_C3_N2_RES_R3_SOLVE held pending separate receipt-bound review after N2_RES_R3_DC Exit 0).",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+      "donor_step": "Step-2 Increment 800 (chronological_sequence_index=801, 1427007.mmaster02)",
+      "indicator_frame_range": "Step-1 Inc 1 through Step-2 Inc 800 (chronological_sequence_index 1..801)",
+      "held_out_later_solution": "N1_CTRL uses only the authenticated 1427007 donor with zero remeshing. Option 1 N2_RES_R3 preserves the existing causal donor-driven receiver mesh from seq=801 and uses same-load offline damped equilibrium (u2=0.046783 mm, H_mapped unchanged) only as Step-1-Hold initialization with raw donor lb_mapped held independent. Future live control and R3 Advance fields remain held out.",
+      "uses_future_frames": false,
+      "remesh_time": 801,
+      "maximum_indicator_time": 801
+    }
+  },
+  "commit_sha": "4aca4d1ef5236bedcebee5b4e9b00a12d453eaa5",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "validation_report": {
+    "path": "docs/validation/METHOD_C_CASE3_PKG312_1427141_N1_CTRL_DC_PASS_AND_N2_RES_R3_PREP_REPORT.md",
+    "sha256": "06D51B207F0F7627FD4315C194838616AA78BC9D8B0A245EE7EEAFA4A2072E09",
+    "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4aca4d1ef5236bedcebee5b4e9b00a12d453eaa5/docs/validation/METHOD_C_CASE3_PKG312_1427141_N1_CTRL_DC_PASS_AND_N2_RES_R3_PREP_REPORT.md"
+  },
+  "pbs_accounting": {
+    "executed_job": "1427141.mmaster02",
+    "executed_job_name": "M1_MC_C3_N1_CTRL_DC",
+    "executed_outcome": "PASS_EXIT_0",
+    "current_cumulative_pbs_submissions": 128,
+    "requested_jobs": [
+      "M1_MC_C3_N1_CTRL_SOLVE",
+      "M1_MC_C3_N2_RES_R3_DC"
+    ],
+    "projected_cumulative_if_approved_and_submitted": 130,
+    "active_pbs_jobs_now": 0,
+    "codex_supervisor_package_untouched": true
+  },
+  "item_1_1427141_n1_ctrl_dc_pass_receipt": {
+    "pbs_job_id": "1427141.mmaster02",
+    "reservation_id": "RES-M1C3-N2-A09B1465078E-M1_MC_C3_N1_CTRL_DC",
+    "manifest_sha256": "A09B1465078EAA693DF8470CA26C33577826551A9A3E8063850B8BF757FF5531",
+    "qstat_outcome": "job_state=F, Exit_status=0, cput=00:00:14, walltime=00:00:18, mem=440664kb, mnode098/0",
+    "compiler_and_license": "ifort 2021.13.0, abaqus/2023, license4.imfd.tu-freiberg.de (corroborating_attribution_pass=true)",
+    "model_stats": {
+      "elements": 35374,
+      "nodes": 10959,
+      "variables": 43833,
+      "errors": 0,
+      "warnings": 10,
+      "distorted_element_warnings": 0,
+      "classified_warnings": "1 RIKS NLGEOM, 6 UEL *ELEMENT OUTPUT, 2 inactive RP DOF 1"
+    },
+    "receipt_json": {
+      "path": "results/validation/evidence_stage_n2_1427141_n1_ctrl_dc_pass/N2_DATACHECK_RECEIPT.json",
+      "sha256": "CE4B483097F59F44B8F81CABF470CEEB6E551983BF37BAAF7634428B72C4E1C3",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4aca4d1ef5236bedcebee5b4e9b00a12d453eaa5/results/validation/evidence_stage_n2_1427141_n1_ctrl_dc_pass/N2_DATACHECK_RECEIPT.json"
+    },
+    "evidence_hashes_sha256": {
+      "inp": "2FDB438C015BD4F1D76175258779BBF6DDA10F45D1C8B1C87478E76A40C163C1",
+      "uel": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "dat": "01EF9FEAE88B3E6672A67B8C459A7B4BEC4695A2F454115ADBEECDDC1EFC4B6E",
+      "msg": "C4261D3DF107D70CD2C6C429D4CB1ABB245931F06654D74E0C7035B34E2BE143",
+      "stdout": "4FF3D767B637244359D1F578DD185C37FF0B3008D78BAF75EB45794A1B3FFA4D",
+      "exec_record": "D4FA30D69164FFA12B9C380B4A966C738DB665460CC77B956309FAB82863A1F6",
+      "pbs_log": "160E4F9A7FED595499FB167D0F5C37DE2B76C075ADC8B989079D47365F763ADC",
+      "qstat": "FFF5A66BB68D81E1F9AF35B3FEA5276B7ABFCE64A620E697BAFDA860FB95501E",
+      "binding": "ACD11EC101EE7DDEED38936EE9A640E784BD8AEDBDEBC5B525BD16EDE48C7B6F"
+    }
+  },
+  "item_2_option1_n2_res_r3_preparation_and_staging": {
+    "package_dir": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_r3_adaptive/",
+    "script": {
+      "path": "scripts/validation/prepare_case3_n2_res_r3_adaptive.py",
+      "sha256": "18658DEF3A2A7B4C11998C4102F86729C60000863E0759A06912AFE129B4A1F9",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4aca4d1ef5236bedcebee5b4e9b00a12d453eaa5/scripts/validation/prepare_case3_n2_res_r3_adaptive.py"
+    },
+    "manifest": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_r3_adaptive/M1_MC_C3_N2_RES_R3_AUTHORIZATION.json",
+      "sha256": "C4B53486FD301CA66007CB1C63574BA4A5371A1379CE7D431D6B4E6E0F1C41D5",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4aca4d1ef5236bedcebee5b4e9b00a12d453eaa5/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_r3_adaptive/M1_MC_C3_N2_RES_R3_AUTHORIZATION.json"
+    },
+    "audit_json": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_r3_adaptive/n2_res_r3_preparation_audit.json",
+      "sha256": "3A71DCF1FCBECF2729237441580BFBF75077675B72B25939E22867D57D006FAC",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4aca4d1ef5236bedcebee5b4e9b00a12d453eaa5/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_r3_adaptive/n2_res_r3_preparation_audit.json"
+    },
+    "artifacts_sha256": {
+      "r3_inp": "36C6A7C96A27519594A72B98269BC923FDB4E179DDC17A7C3DF9CBC485747B59",
+      "uel": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "damped_eq_checkpoint_npz": "04F231911EC25424F98FD8B9985F0BF805D24CFA60773623811E981617419F25",
+      "transferred_state_npz": "9958A29BA85D69260AC3D79024BA2185CC0B4ADD9B06A3A5FD7EF2D8837269E2",
+      "dc_pbs": "CBCEDA60CF5AC5BBAF98B90C033E937E20992675FCBEE1A3B0803AC757C7B9E9",
+      "solve_pbs": "DA60CFFF43934878FC6B0D774CDF711750B961C38BEF399F88D704501EBEC9BB"
+    },
+    "reconstructed_inp_roundtrip_and_residuals": {
+      "max_u_diff_mm": 6.938893903907228e-18,
+      "max_d_base_diff": 5.551115123125783e-17,
+      "max_u5_vs_u11_d_base_diff": 0.0,
+      "max_lb_diff": 5.551115123125783e-17,
+      "max_lam_diff": 5.421010862427522e-20,
+      "max_h_mapped_diff": 5.329070518200751e-15,
+      "max_free_mech_residual_kN": 2.998469528225911e-14,
+      "max_dirichlet_rf_residual_kN": 2.456368441983159e-15,
+      "rp_coupling_residual_kN": 3.9968028886505635e-15,
+      "mpc_kinematic_err_mm": 0.0,
+      "stationarity_inf_kNmm": 9.091712842648758e-17,
+      "phi_inf_kNmm": 7.979727989493313e-17,
+      "feasibility_violation": 7.979727989493313e-17
+    },
+    "lb_independence_and_history_semantics": {
+      "min_d_eq_minus_lb": -7.979727989493313e-17,
+      "max_d_eq_minus_lb": 0.42824832257609,
+      "nodes_with_d_eq_gt_lb_1e7": 7376,
+      "n_gps": 41334,
+      "gps_with_psi_plus_gt_h_mapped_at_eq": 6809,
+      "expected_first_accepted_hold_max_h_growth": 6.540664917015789,
+      "common_point_no_healing_35236_min": -4.618527782440651e-13,
+      "common_point_no_healing_35236_violations": 0
+    },
+    "case3_energy_01_accounting": {
+      "donor_rf2_kN": 3.446433099921937,
+      "donor_e_tot_kNmm": 0.0874566446369111,
+      "mapped_e_tot_kNmm": 0.08745867070396733,
+      "eq_r3_init_rf2_kN": 3.403006252607883,
+      "eq_r3_init_rf2_diff_pct": -1.260051945155628,
+      "eq_r3_init_e_el_kNmm": 0.07960168060769122,
+      "eq_r3_init_e_fr_kNmm": 0.007849979960964105,
+      "eq_r3_init_e_tot_kNmm": 0.08745166056865533,
+      "delta_from_mapped_e_tot_kNmm": -7.010135311999455e-06,
+      "tip_relaxation_mm": 0.3382703,
+      "connected_elem_count": 293,
+      "connected_intersection_with_586": 0
+    },
+    "remote_staging_and_preflight": {
+      "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_res_r3_adaptive",
+      "verifyonly_and_dryrun": "TECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_DC_READY__SOLVE_PENDING; active jobs=0",
+      "unit_tests": "18 passed in 11.12s (test_case3_package312_n2_n3_hpc.py) + 49/49 PS1 research contract + ALL THESIS BRIDGE TESTS PASS"
+    }
+  },
+  "requested_decisions": {
+    "decision_1_expedited_n1_ctrl_solve_release": {
+      "job_id": "M1_MC_C3_N1_CTRL_SOLVE",
+      "manifest_sha256": "A09B1465078EAA693DF8470CA26C33577826551A9A3E8063850B8BF757FF5531",
+      "resources": "1 CPU, 16 GB, 4 h, queue=entry_imfdfkmq, automatic_retry=false",
+      "predecessor_receipt": "1427141.mmaster02 (N2_DATACHECK_RECEIPT.json CE4B4830...)",
+      "cumulative_transition": "128 -> 129"
+    },
+    "decision_2_n2_res_r3_dc_approval": {
+      "job_id": "M1_MC_C3_N2_RES_R3_DC",
+      "manifest_sha256": "C4B53486FD301CA66007CB1C63574BA4A5371A1379CE7D431D6B4E6E0F1C41D5",
+      "resources": "1 CPU, 16 GB, 1 h, queue=entry_imfdfkmq, automatic_retry=false",
+      "cumulative_transition": "129 -> 130 (sequentially after N1_CTRL_SOLVE or before it; R3_SOLVE remains gated on separate receipt-bound review)"
+    }
+  },
+  "image_manifest": [
+    {
+      "label": "Option 1 N2_RES_R3 Initialization, Independent lb_mapped & R3 Deck Verification",
+      "state_and_load": "Donor 1427007 vs mapped vs Option 1 R3 init (u2=0.046783 mm, RF2=3.403006 kN, -1.26%, all 7 residuals <=2.998e-14)",
+      "path": "results/figures/method_c_case3_n2_res/fig_n2_res_r3_option1_init_and_independence.png",
+      "sha256": "DCC3FFABF8F4896D9B2EF81C9111B2206491FAFE659751D10FF87BF62F8BD926",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4aca4d1ef5236bedcebee5b4e9b00a12d453eaa5/results/figures/method_c_case3_n2_res/fig_n2_res_r3_option1_init_and_independence.png"
+    }
+  ]
+}

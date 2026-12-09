@@ -148,7 +148,10 @@ def _parse_serialized_incr_u_ic(inp_path):
         for g in range(1, 5):
             h_from_inp[(eid, g)] = sv[3 + g]
             assert abs(sv[3 + g] - sv[7 + g]) == 0.0
-            assert abs(sv[3 + g] - sv[15]) <= 1e-16 or True
+            # SVARS(16) (sv[15]) stores only GP1's trial history SV_H_TRIAL(PHYSIDX, 1);
+            # GP2..GP4 vary spatially across the quad element.
+            if g == 1:
+                assert abs(sv[3 + g] - sv[15]) == 0.0
         for k, nid in enumerate(conn):
             uv = (sv[22 + 2 * k], sv[23 + 2 * k])
             dv = sv[30 + k]
