@@ -80,8 +80,30 @@ def _solve_strip_free_equilibrium(sl_mod, nodes, quads, nsets, u2_val, h_prev_ma
     d_map = {n: float(d_sol[i]) for i, n in enumerate(phase_nids)}
 
     lb_use = lb_override if lb_override is not None else lb_zero
+    if lb_override is not None:
+        lb_arr = np.array([lb_use[n] for n in phase_nids], dtype=np.float64)
+        d_p = np.maximum(d_sol.copy(), lb_arr)
+        lam_p = -(a_mat @ d_p + c_vec)
+        for _ in range(12):
+            act_l = (lam_p + (d_p - lb_arr)) < 0.0
+            act_u = ((lam_p - (1.0 - d_p)) > 0.0) & (~act_l)
+            free = ~(act_l | act_u)
+            dn = d_p.copy()
+            dn[act_l] = lb_arr[act_l]
+            dn[act_u] = 1.0
+            fi = np.where(free)[0]
+            if len(fi) > 0:
+                rhs_f = -c_vec[fi] - (a_mat[np.ix_(fi, ~free)] @ dn[~free] if np.any(~free) else 0.0)
+                dn[fi] = np.linalg.solve(a_mat[np.ix_(fi, fi)], rhs_f)
+            ln = -(a_mat @ dn + c_vec)
+            ln[free] = 0.0
+            d_p, lam_p = dn, ln
+        d_map = {n: float(d_p[i]) for i, n in enumerate(phase_nids)}
+        lam_used = {n: float(lam_p[i]) for i, n in enumerate(phase_nids)}
+    else:
+        lam_used = dict(lam_zero)
     asm = sl_mod.assemble_combined_system_residuals_fast(
-        nodes, quads, {}, props_mat, u_by_nid, d_map, h_prev_map, lb_use, ub1, lam_zero, pen_c=1.0
+        nodes, quads, {}, props_mat, u_by_nid, d_map, h_prev_map, lb_use, ub1, lam_used, pen_c=1.0
     )
     r_u = asm["r_u_global"]
     rf_by_nid = {}
@@ -95,11 +117,63 @@ def _solve_strip_free_equilibrium(sl_mod, nodes, quads, nsets, u2_val, h_prev_ma
         "u": u_by_nid,
         "rf": rf_by_nid,
         "d": d_map,
-        "lam": dict(lam_zero),
+        "lam": lam_used,
         "h_trial": dict(asm["h_trial"]),
         "e_elas": float(asm["e_elas_total"]),
         "e_frac": float(asm["e_frac_total"]),
     }
+
+
+def _write_strip_fixture(td, sl_mod, extra_steps=""):
+    inp_p = os.path.join(td, "SYN_N2.inp")
+    npz_p = os.path.join(td, "SYN_N2_transferred_state.npz")
+    with open(inp_p, "w", encoding="utf-8") as f:
+        f.write("""*HEADING
+SYN_N2_3ELEM
+*NODE, NSET=ALLNODES
+1, 10.0, 58.5
+2, 11.0, 58.5
+3, 12.0, 58.5
+4, 13.0, 58.5
+5, 10.0, 70.0
+6, 11.0, 70.0
+7, 12.0, 70.0
+8, 13.0, 70.0
+999999, 11.5, 70.0
+*NSET, NSET=N_LOWER_HOLE
+1, 2, 3, 4
+*NSET, NSET=N_UPPER_HOLE
+5, 6, 7, 8
+*NSET, NSET=N_RP
+999999
+*ELEMENT, TYPE=CPE4, ELSET=umatelem
+1, 1, 2, 6, 5
+2, 2, 3, 7, 6
+3, 3, 4, 8, 7
+*END STEP
+""" + extra_steps)
+    mesh = sl_mod.parse_case3_mesh_and_sets_from_inp(inp_p)
+    nodes, quads, nsets = mesh["nodes"], mesh["quads"], mesh["nsets"]
+    phase_nids = sorted([1, 2, 3, 4, 5, 6, 7, 8])
+    gp_keys = sorted((e, g) for e in (1, 2, 3) for g in range(1, 5))
+    u2_hold = 0.05753526875958086
+    u2_adv = 0.06753526875958086
+    h_init = {(e, g): (0.0044 if e == 1 else 0.0) for e, g in gp_keys}
+    eq_hold = _solve_strip_free_equilibrium(sl_mod, nodes, quads, nsets, u2_hold, h_init)
+    eq_adv = _solve_strip_free_equilibrium(sl_mod, nodes, quads, nsets, u2_adv, eq_hold["h_trial"])
+    np.savez(
+        npz_p,
+        all_nids=np.array(sorted(nodes.keys()), dtype=np.int64),
+        phase_nids=np.array(phase_nids, dtype=np.int64),
+        u_mapped=np.zeros((9, 2), dtype=np.float64),
+        d_mapped=np.zeros(8, dtype=np.float64),
+        lb_mapped=np.zeros(8, dtype=np.float64),
+        lam_init=np.zeros(8, dtype=np.float64),
+        gp_eids=np.array([k[0] for k in gp_keys], dtype=np.int64),
+        gp_kpts=np.array([k[1] for k in gp_keys], dtype=np.int64),
+        h_mapped=np.array([h_init[k] for k in gp_keys], dtype=np.float64),
+    )
+    return inp_p, npz_p, nodes, quads, nsets, phase_nids, gp_keys, h_init, u2_hold, eq_hold, eq_adv
 
 
 class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
@@ -186,9 +260,9 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
         with open(inp_path, "r", encoding="utf-8") as f:
             txt = f.read()
 
-        self.assertEqual(_sha256_upper(inp_path), "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690")
+        self.assertEqual(_sha256_upper(inp_path), "A576472F352402257CA1534CE7703E19575062906B4766C6EC2445405DA3440E")
         self.assertEqual(_sha256_upper(npz_path), "7E1AC46BBCDFC494B2C17F8BEC5F5182D93441059FFD1BAE8DF901829716FABF")
-        self.assertEqual(txt.count("*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION"), 2)
+        self.assertEqual(txt.count("*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION"), 4)
         self.assertIn("1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08", txt)
         self.assertIn("5.753526875958086e-02", txt)
         self.assertIn("6.753526875958085e-02", txt)
@@ -213,7 +287,7 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
         self.assertEqual(batch["execution_boundary_classification"], "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE")
         self.assertFalse(batch["automatic_retry"])
         self.assertEqual(batch["max_submissions"], 2)
-        self.assertEqual(batch["historical_cumulative_pbs_submissions"], 114)
+        self.assertEqual(batch["historical_cumulative_pbs_submissions"], 116)
         self.assertEqual(batch["remote_run_dir"], "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc")
         self.assertEqual(batch["jobs"][1]["depends_on"], ["M1_MC_C3_STAGE_N2_DC"])
         self.assertIn("n2_execution_guard.py", files)
@@ -427,64 +501,13 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
         ctrl_mod = _load_mod("test_pkg312_r1_ctrl", os.path.join(SRC_DIR, "hpc_controller.py"))
         sl = ctrl_mod.sl
         with tempfile.TemporaryDirectory() as td:
-            # 3-Q4 strip: height=400 mm (-330 to +70) so Hold eps gives d_free ~0.42 <0.5
-            # except Elem 1 seeded via h_init=0.020, and Advance eps gives d_free >0.5 on Elem 3!
-            inp_p = os.path.join(td, "SYN_N2.inp")
-            npz_p = os.path.join(td, "SYN_N2_transferred_state.npz")
-            with open(inp_p, "w", encoding="utf-8") as f:
-                f.write("""*HEADING
-SYN_N2_3ELEM
-*NODE, NSET=ALLNODES
-1, 10.0, 58.5
-2, 11.0, 58.5
-3, 12.0, 58.5
-4, 13.0, 58.5
-5, 10.0, 70.0
-6, 11.0, 70.0
-7, 12.0, 70.0
-8, 13.0, 70.0
-999999, 11.5, 70.0
-*NSET, NSET=N_LOWER_HOLE
-1, 2, 3, 4
-*NSET, NSET=N_UPPER_HOLE
-5, 6, 7, 8
-*NSET, NSET=N_RP
-999999
-*ELEMENT, TYPE=CPE4, ELSET=umatelem
-1, 1, 2, 6, 5
-2, 2, 3, 7, 6
-3, 3, 4, 8, 7
-*END STEP
-""")
-            mesh = sl.parse_case3_mesh_and_sets_from_inp(inp_p)
-            nodes, quads, nsets = mesh["nodes"], mesh["quads"], mesh["nsets"]
-            phase_nids = sorted([1, 2, 3, 4, 5, 6, 7, 8])
-            gp_keys = sorted((e, g) for e in (1, 2, 3) for g in range(1, 5))
+            inp_p, npz_p, nodes, quads, nsets, phase_nids, gp_keys, h_init, u2_hold, eq_hold, eq_adv = _write_strip_fixture(td, sl)
 
-            u2_hold = 0.05753526875958086
-            u2_adv = 0.06753526875958086
-            h_init = {(e, g): (0.0044 if e == 1 else 0.0) for e, g in gp_keys}
-
-            eq_hold = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold, h_init)
-            eq_adv = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_adv, eq_hold["h_trial"])
-
+            u2_adv = u2_hold + 0.01
             # Verify test fixture geometry properties before asserting
             self.assertGreaterEqual(max(eq_hold["d"][n] for n in quads[1]), 0.5)
             self.assertLess(max(eq_hold["d"][n] for n in quads[3]), 0.5)
             self.assertGreaterEqual(max(eq_adv["d"][n] for n in quads[3]), 0.5)
-
-            np.savez(
-                npz_p,
-                all_nids=np.array(sorted(nodes.keys()), dtype=np.int64),
-                phase_nids=np.array(phase_nids, dtype=np.int64),
-                u_mapped=np.zeros((9, 2), dtype=np.float64),
-                d_mapped=np.zeros(8, dtype=np.float64),
-                lb_mapped=np.zeros(8, dtype=np.float64),
-                lam_init=np.zeros(8, dtype=np.float64),
-                gp_eids=np.array([k[0] for k in gp_keys], dtype=np.int64),
-                gp_kpts=np.array([k[1] for k in gp_keys], dtype=np.int64),
-                h_mapped=np.array([h_init[k] for k in gp_keys], dtype=np.float64),
-            )
 
             donor_rf2 = float(eq_hold["rf"][999999][1])
 
@@ -1032,6 +1055,111 @@ exit 1
                 solve_binding_path=staged_bnd, scientific_review_path=staged_rev,
             )
             self.assertFalse(chk_miss["authorized"])
+
+    def test_r4_4step_riks_schedule_and_evaluator_positive_and_negative_controls(self):
+        """Package 312 R4: 4-step RIKS-stabilized N2 deck headers & 4-step evaluator positive/negative controls."""
+        import csv
+        ctrl_mod = _load_mod("test_pkg312_r4_ctrl", os.path.join(SRC_DIR, "hpc_controller.py"))
+        sl = ctrl_mod.sl
+        inp_real = os.path.join(N2_PKG_DIR, "PK_C3_STAGE_N2_C1_CONSTR.inp")
+        txt = open(inp_real, "r", encoding="utf-8").read()
+        for tok in (
+            "*STEP, NAME=Step-1-Preload",
+            "*STEP, NAME=Step-2-Hold-RIKS",
+            "*STEP, NAME=Step-3-Hold-Exact",
+            "*STEP, NAME=Step-4-Advance",
+        ):
+            self.assertIn(tok, txt)
+        self.assertEqual(txt.count("1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08"), 4)
+
+        with tempfile.TemporaryDirectory() as td:
+            r4_steps = (
+                "*STEP, NAME=Step-1-Preload, NLGEOM=NO\n*END STEP\n"
+                "*STEP, NAME=Step-2-Hold-RIKS, NLGEOM=NO\n*END STEP\n"
+                "*STEP, NAME=Step-3-Hold-Exact, NLGEOM=NO\n*END STEP\n"
+                "*STEP, NAME=Step-4-Advance, NLGEOM=NO\n*END STEP\n"
+            )
+            inp_p, npz_p, nodes, quads, nsets, phase_nids, _gp_keys, h_init, u2_hold, eq_hold_0, eq_adv_0 = _write_strip_fixture(td, sl, extra_steps=r4_steps)
+            lb0 = {n: 0.0 for n in phase_nids}
+            eq_pre1 = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, 0.04, h_init, lb_override=lb0)
+            eq_pre2 = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold - 0.002, eq_pre1["h_trial"], lb_override=eq_pre1["d"])
+            eq_hold = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold, eq_pre2["h_trial"], lb_override=eq_pre2["d"])
+            eq_adv = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold + 0.01, eq_hold["h_trial"], lb_override=eq_hold["d"])
+            donor_rf2 = float(eq_hold["rf"][999999][1])
+
+            orig_fil = sl.parse_ascii_fil_nodal_u_rf
+            try:
+                def _build_4step(run_dir, preload_lam_shift=0.0, hold_u2_excursion=False, extra_step5=False):
+                    os.makedirs(run_dir, exist_ok=True)
+                    with open(os.path.join(run_dir, "SYN_N2_R4.sta"), "w", encoding="utf-8") as f:
+                        f.write("    1     1   1     0     2     2  0.500 0.500 0.500\n")
+                        f.write("    2     1   1     0     2     2  1.000 0.500 0.500\n")
+                        f.write("    3     1   1     0     2     2  2.000 1.000 1.000\n")
+                        f.write("    4     1   1     0     2     2  3.000 1.000 1.000\n")
+                        if extra_step5:
+                            f.write("    5     1   1     0     2     2  4.000 1.000 1.000\n")
+                        f.write("\n THE ANALYSIS HAS COMPLETED SUCCESSFULLY\n")
+                    eh_ex = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold + 0.001, h_init) if hold_u2_excursion else eq_hold
+                    seq = [
+                        (1, 1, eq_pre1["d"], eq_pre1),
+                        (2, 1, eq_pre2["d"], eq_pre2),
+                        (3, 1, eh_ex["d"] if hold_u2_excursion else eq_hold["d"], eh_ex),
+                        (4, 1, eq_adv["d"], eq_adv),
+                    ]
+                    if extra_step5:
+                        seq.append((5, 1, eq_adv["d"], eq_adv))
+                    with open(os.path.join(run_dir, "uel_energy_balance.csv"), "w", encoding="utf-8", newline="") as f:
+                        w = csv.writer(f)
+                        w.writerow(["Step", "Increment", "TotalTime", "StepTime", "E_elastic_kNmm", "E_fracture_kNmm", "E_total_kNmm"])
+                        for st, inc, _d, eq in seq:
+                            w.writerow([st, inc, float(st), 1.0, eq["e_elas"], eq["e_frac"], eq["e_elas"] + eq["e_frac"]])
+                    with open(os.path.join(run_dir, "uel_rollback_snapshots.csv"), "w", encoding="utf-8", newline="") as f:
+                        w = csv.writer(f)
+                        w.writerow(["Event", "Step", "Increment", "Attempt", "Rollback", "Kind", "Idx1", "Idx2", "Val1", "Val2", "Val3", "Val4", "Val5", "Val6"])
+                        for st, inc, dmap, eq in seq:
+                            lam_shift = preload_lam_shift if st == 1 else 0.0
+                            for idx, nid in enumerate(phase_nids, start=1):
+                                lamv = eq["lam"][nid] + lam_shift
+                                w.writerow(["LOP2_COMMIT", st, inc, 1, 0, "NODE", idx, nid, dmap[nid], dmap[nid], 0.0, 1.0, lamv, lamv])
+                            for e in sorted(quads):
+                                for k in range(1, 5):
+                                    hv = eq["h_trial"][(e, k)]
+                                    w.writerow(["LOP2_COMMIT", st, inc, 1, 0, "GP", e, k, hv, hv, 0.0, 0.0, 0.0, 0.0])
+                    recs = []
+                    for st, inc, dmap, eq in seq:
+                        lam_use = preload_lam_shift if st == 1 else 0.0
+                        u_rec = {n: (eq["u"][n][0], eq["u"][n][1], dmap[n], eq["lam"][n] + lam_use) if n in dmap else tuple(eq["u"][n]) for n in nodes}
+                        recs.append({"step": st, "increment": inc, "U": u_rec, "RF": dict(eq["rf"])})
+                    return recs
+
+                r_ok = os.path.join(td, "r4_ok")
+                recs_ok = _build_4step(r_ok)
+                sl.parse_ascii_fil_nodal_u_rf = lambda _p, _r=recs_ok: _r
+                res_ok = ctrl_mod.evaluate_hold_and_continuation_results(
+                    inp_p, r_ok, "SYN_N2_R4", u2_hold, donor_rf2, 0.0, 0.0, eq_hold["e_elas"], eq_hold["e_frac"],
+                    target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p, independent_donor_review_approved=True,
+                )
+                self.assertTrue(res_ok["passed"], res_ok.get("reasons"))
+                self.assertTrue(res_ok["hold_gate_passed"])
+                self.assertTrue(res_ok["eligible_for_next_donor"])
+                self.assertEqual(res_ok["schedule_mode"], "R4_4STEP_PRELOAD_RIKS_HOLDEXACT_ADVANCE")
+
+                for tag, kw in (
+                    ("preload_res", {"preload_lam_shift": 1.0e-3}),
+                    ("step3_hold_excursion", {"hold_u2_excursion": True}),
+                    ("unexpected_step5", {"extra_step5": True}),
+                ):
+                    r_bad = os.path.join(td, "r4_" + tag)
+                    recs_bad = _build_4step(r_bad, **kw)
+                    sl.parse_ascii_fil_nodal_u_rf = lambda _p, _r=recs_bad: _r
+                    res_bad = ctrl_mod.evaluate_hold_and_continuation_results(
+                        inp_p, r_bad, "SYN_N2_R4", u2_hold, donor_rf2, 0.0, 0.0, eq_hold["e_elas"], eq_hold["e_frac"],
+                        target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p, independent_donor_review_approved=True,
+                    )
+                    self.assertFalse(res_bad["passed"], "Expected R4 negative control fail for %s" % tag)
+                    self.assertFalse(res_bad["eligible_for_next_donor"])
+            finally:
+                sl.parse_ascii_fil_nodal_u_rf = orig_fil
 
 
 if __name__ == "__main__":

@@ -171,6 +171,36 @@ def _load_initial_transferred_state(recv_inp_path, transferred_state_npz_path, p
     return h_mapped, lb_mapped
 
 
+def _parse_inp_step_schedule(recv_inp_path):
+    """Detect Step IDs from *STEP, NAME=... headers (supports 2-step Hold/Advance or R4 4-step RIKS-protected schedule)."""
+    import re
+    step_names = []
+    try:
+        with open(recv_inp_path, "r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                s = line.strip()
+                if s.upper().startswith("*STEP"):
+                    m = re.search(r"NAME\s*=\s*([^,\s]+)", s, re.I)
+                    step_names.append(m.group(1).strip().upper() if m else ("STEP-%d" % (len(step_names) + 1)))
+    except OSError:
+        pass
+    if "STEP-3-HOLD-EXACT" in step_names and "STEP-4-ADVANCE" in step_names:
+        return {
+            "allowed_steps": {1, 2, 3, 4},
+            "preload_steps": {1, 2},
+            "hold_step": 3,
+            "adv_step": 4,
+            "schedule_mode": "R4_4STEP_PRELOAD_RIKS_HOLDEXACT_ADVANCE",
+        }
+    return {
+        "allowed_steps": {1, 2},
+        "preload_steps": set(),
+        "hold_step": 1,
+        "adv_step": 2,
+        "schedule_mode": "LEGACY_2STEP_HOLD_ADVANCE",
+    }
+
+
 def evaluate_hold_and_continuation_results(
     recv_inp_path,
     run_dir,
@@ -277,9 +307,21 @@ def evaluate_hold_and_continuation_results(
     lb_cur = dict(lb_mapped)
     d_prev = dict(lb_mapped)
 
+    sched = _parse_inp_step_schedule(recv_inp_path)
+    allowed_steps = sched["allowed_steps"]
+    preload_steps = sched["preload_steps"]
+    hold_step = sched["hold_step"]
+    adv_step = sched["adv_step"]
+
+    preload_rows = []
     hold_rows = []
     adv_rows = []
     all_rows = []
+    preload_residuals_ok = True
+    preload_coverage_ok = True
+    preload_bounds_ok = True
+    preload_irrev_ok = True
+    preload_u2_ok = True
     hold_residuals_ok = True
     adv_residuals_ok = True
     hold_coverage_ok = True
@@ -293,20 +335,28 @@ def evaluate_hold_and_continuation_results(
     hold_u2_constant_ok = True
     adv_u2_chronology_ok = True
     step_order_ok = True
+    preload_inc_energy_gaps = []
     hold_inc_energy_gaps = []
     adv_inc_energy_gaps = []
+    preload_cum_gap = 0.0
     hold_cum_gap = 0.0
     adv_cum_gap = 0.0
     prev_key = None
     prev_step = None
-    prev_e_elas_for_step = float(mapped_e_elas_kNmm)
-    prev_e_frac_for_step = float(mapped_e_frac_kNmm)
-    prev_u2_for_step = float(donor_u2_mm)
-    prev_rf2_for_step = float(donor_rf2_kN)
+    if preload_steps:
+        prev_e_elas_for_step = 0.0
+        prev_e_frac_for_step = float(mapped_e_frac_kNmm)
+        prev_u2_for_step = 0.0
+        prev_rf2_for_step = 0.0
+    else:
+        prev_e_elas_for_step = float(mapped_e_elas_kNmm)
+        prev_e_frac_for_step = float(mapped_e_frac_kNmm)
+        prev_u2_for_step = float(donor_u2_mm)
+        prev_rf2_for_step = float(donor_rf2_kN)
 
     for sta_r in accepted_sta:
         key = (int(sta_r["step"]), int(sta_r["increment"]))
-        if key[0] not in (1, 2):
+        if key[0] not in allowed_steps:
             return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Unexpected analysis step %d at %s" % (key[0], key)]}
         if prev_key is not None and key <= prev_key:
             return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Out-of-order or duplicate STA increment %s after %s" % (key, prev_key)]}
@@ -316,7 +366,9 @@ def evaluate_hold_and_continuation_results(
         snap_r = snap_commits_by_key.get(key)
         if not (fil_r and eng_r and snap_r):
             reasons.append("Missing FIL/energy/LOP2_COMMIT record for accepted increment %s" % (key,))
-            if key[0] == 1:
+            if key[0] in preload_steps:
+                preload_coverage_ok = False
+            elif key[0] == hold_step:
                 hold_coverage_ok = False
             else:
                 adv_coverage_ok = False
@@ -367,7 +419,9 @@ def evaluate_hold_and_continuation_results(
             reasons.append("Incomplete LOP2_COMMIT coverage at %s (nodes=%d/%d, gp=%d/%d)" % (
                 key, len(snap_r["d_comm"]), len(phase_set), len(snap_r["h_comm"]), len(expected_gp_keys)
             ))
-            if key[0] == 1:
+            if key[0] in preload_steps:
+                preload_coverage_ok = False
+            elif key[0] == hold_step:
                 hold_coverage_ok = False
             else:
                 adv_coverage_ok = False
@@ -403,7 +457,9 @@ def evaluate_hold_and_continuation_results(
                 aud["rp_coupling_residual_kN"], aud["mpc_kinematic_err_mm"],
                 aud["stationarity_inf_kNmm"], aud["phi_inf_kNmm"], aud["feasibility_violation"],
             ))
-            if key[0] == 1:
+            if key[0] in preload_steps:
+                preload_residuals_ok = False
+            elif key[0] == hold_step:
                 hold_residuals_ok = False
             else:
                 adv_residuals_ok = False
@@ -418,7 +474,9 @@ def evaluate_hold_and_continuation_results(
         min_dd_prev = min(d_by_nid[n] - d_prev[n] for n in phase_nids)
         if min_d_vs_mapped < -acc["common_point_healing_max"] or min_dd_prev < -acc["common_point_healing_max"]:
             reasons.append("Damage healing violation at %s (vs_mapped=%.3e, vs_prev=%.3e)" % (key, min_d_vs_mapped, min_dd_prev))
-            if key[0] == 1:
+            if key[0] in preload_steps:
+                preload_irrev_ok = False
+            elif key[0] == hold_step:
                 hold_irrev_ok = False
             else:
                 adv_irrev_ok = False
@@ -428,7 +486,9 @@ def evaluate_hold_and_continuation_results(
         bounds_ok = (raw_min_d >= 0.0) and (raw_max_d <= 1.0)
         if not bounds_ok:
             reasons.append("Exact raw [0,1] violation at %s (min=%.3e, max=%.12f)" % (key, raw_min_d, raw_max_d))
-            if key[0] == 1:
+            if key[0] in preload_steps:
+                preload_bounds_ok = False
+            elif key[0] == hold_step:
                 hold_bounds_ok = False
             else:
                 adv_bounds_ok = False
@@ -440,25 +500,36 @@ def evaluate_hold_and_continuation_results(
         et_cur = float(eng_r["e_total_kNmm"])
         if not (math.isfinite(ee_cur) and math.isfinite(ef_cur) and math.isfinite(et_cur)):
             return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Non-finite energy CSV value at %s" % (key,)]}
-        if key[0] == 1 and abs(u2_rp - float(donor_u2_mm)) > acc["hold_u2_err_max_mm"]:
+        if key[0] in preload_steps and not (-1.0e-6 <= u2_rp <= float(donor_u2_mm) + 0.015):
+            reasons.append("Preload/Hold-RIKS u2 out of bounded range at %s (u2=%.9f)" % (key, u2_rp))
+            preload_u2_ok = False
+        if key[0] == hold_step and abs(u2_rp - float(donor_u2_mm)) > acc["hold_u2_err_max_mm"]:
             reasons.append("Hold prescribed u2 excursion at %s (u2=%.9f != %.9f)" % (key, u2_rp, float(donor_u2_mm)))
             hold_u2_constant_ok = False
-        if key[0] == 2 and u2_rp < float(donor_u2_mm) - 1.0e-6:
+        if key[0] == adv_step and u2_rp < float(donor_u2_mm) - 1.0e-6:
             reasons.append("Advance displacement below Hold baseline at %s (u2=%.9f < %.9f)" % (key, u2_rp, float(donor_u2_mm)))
             adv_u2_chronology_ok = False
         if prev_step is not None and prev_step != key[0]:
-            # Step-2 Advance increments measure incrementally from Step-1 Hold terminal state
-            prev_u2_for_step = hold_rows[-1]["u2_rp_mm"]
-            prev_rf2_for_step = hold_rows[-1]["rf2_rp_kN"]
-            prev_e_elas_for_step = hold_rows[-1]["e_elas_kNmm"]
-            prev_e_frac_for_step = hold_rows[-1]["e_frac_kNmm"]
+            if key[0] == hold_step and preload_rows:
+                prev_u2_for_step = preload_rows[-1]["u2_rp_mm"]
+                prev_rf2_for_step = preload_rows[-1]["rf2_rp_kN"]
+                prev_e_elas_for_step = preload_rows[-1]["e_elas_kNmm"]
+                prev_e_frac_for_step = preload_rows[-1]["e_frac_kNmm"]
+            elif key[0] == adv_step and hold_rows:
+                prev_u2_for_step = hold_rows[-1]["u2_rp_mm"]
+                prev_rf2_for_step = hold_rows[-1]["rf2_rp_kN"]
+                prev_e_elas_for_step = hold_rows[-1]["e_elas_kNmm"]
+                prev_e_frac_for_step = hold_rows[-1]["e_frac_kNmm"]
 
         de_elas_i = ee_cur - prev_e_elas_for_step
         de_frac_i = ef_cur - prev_e_frac_for_step
         dw_i = 0.5 * (prev_rf2_for_step + rf2_rp) * (u2_rp - prev_u2_for_step)
         de_tot_i = de_elas_i + de_frac_i
         gap_i = dw_i - de_tot_i
-        if key[0] == 1:
+        if key[0] in preload_steps:
+            preload_cum_gap += gap_i
+            cum_g = preload_cum_gap
+        elif key[0] == hold_step:
             hold_cum_gap += gap_i
             cum_g = hold_cum_gap
         else:
@@ -478,7 +549,9 @@ def evaluate_hold_and_continuation_results(
             "abs_gap_kNmm": float(abs(gap_i)),
             "cum_signed_gap_kNmm": float(cum_g),
         }
-        if key[0] == 1:
+        if key[0] in preload_steps:
+            preload_inc_energy_gaps.append(inc_eng_rec)
+        elif key[0] == hold_step:
             hold_inc_energy_gaps.append(inc_eng_rec)
         else:
             adv_inc_energy_gaps.append(inc_eng_rec)
@@ -506,9 +579,11 @@ def evaluate_hold_and_continuation_results(
             "d_by_nid": d_by_nid,
         }
         all_rows.append(rec)
-        if key[0] == 1:
+        if key[0] in preload_steps:
+            preload_rows.append(rec)
+        elif key[0] == hold_step:
             hold_rows.append(rec)
-        elif key[0] == 2:
+        elif key[0] == adv_step:
             adv_rows.append(rec)
 
         # Advance state from committed solver state
@@ -517,16 +592,21 @@ def evaluate_hold_and_continuation_results(
         d_prev = d_by_nid
 
     if not hold_rows:
-        return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Missing Step-1-Hold accepted increments"]}
+        return {"passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Missing Hold step (%d) accepted increments" % hold_step]}
 
     hold_end = hold_rows[-1]
     hold_force_diff_kN = hold_end["rf2_rp_kN"] - float(donor_rf2_kN)
     hold_force_diff_pct = (hold_force_diff_kN / float(donor_rf2_kN)) * 100.0 if donor_rf2_kN != 0 else 0.0
     hold_u2_err_mm = abs(hold_end["u2_rp_mm"] - float(donor_u2_mm))
+    preload_gate_ok = (
+        True if not preload_steps
+        else (preload_residuals_ok and preload_coverage_ok and preload_bounds_ok and preload_irrev_ok and preload_u2_ok)
+    )
     hold_gate_pass = (
         abs(hold_force_diff_pct) <= acc["hold_force_rel_pct_max"]
         and hold_u2_err_mm <= acc["hold_u2_err_max_mm"]
         and hold_u2_constant_ok
+        and preload_gate_ok
         and hold_residuals_ok
         and hold_coverage_ok
         and hold_bounds_ok
@@ -535,10 +615,10 @@ def evaluate_hold_and_continuation_results(
     )
 
     if not adv_rows:
-        reasons.append("Missing Step-2-Advance accepted increments")
+        reasons.append("Missing Advance step (%d) accepted increments" % adv_step)
 
     term = adv_rows[-1] if adv_rows else all_rows[-1]
-    terminal_is_step2_final = bool(adv_rows) and (all_rows[-1] is adv_rows[-1]) and (all_rows[-1]["step"] == 2)
+    terminal_is_step2_final = bool(adv_rows) and (all_rows[-1] is adv_rows[-1]) and (all_rows[-1]["step"] == adv_step)
     max_u2_adv = max(r["u2_rp_mm"] for r in adv_rows) if adv_rows else term["u2_rp_mm"]
     target_u2 = float(donor_u2_mm) + float(target_delta_u2_mm)
     adv_terminal_u2_ok = (
@@ -587,10 +667,17 @@ def evaluate_hold_and_continuation_results(
     adv_de_frac = term["e_frac_kNmm"] - hold_end["e_frac_kNmm"]
     adv_signed_gap = adv_w_ext_signed - (adv_de_elas + adv_de_frac)
 
+    preload_w_ext_signed = sum(x["dw_ext_signed_kNmm"] for x in preload_inc_energy_gaps)
+    preload_w_ext_abs = sum(x["dw_ext_abs_kNmm"] for x in preload_inc_energy_gaps)
+    preload_sum_abs_gaps = sum(x["abs_gap_kNmm"] for x in preload_inc_energy_gaps)
+    preload_max_abs_gap = max((x["abs_gap_kNmm"] for x in preload_inc_energy_gaps), default=0.0)
+    hold_ref_elas = preload_rows[-1]["e_elas_kNmm"] if preload_rows else float(mapped_e_elas_kNmm)
+    hold_ref_frac = preload_rows[-1]["e_frac_kNmm"] if preload_rows else float(mapped_e_frac_kNmm)
+
     hold_w_ext_signed = sum(x["dw_ext_signed_kNmm"] for x in hold_inc_energy_gaps)
     hold_w_ext_abs = sum(x["dw_ext_abs_kNmm"] for x in hold_inc_energy_gaps)
-    hold_de_elas = hold_end["e_elas_kNmm"] - float(mapped_e_elas_kNmm)
-    hold_de_frac = hold_end["e_frac_kNmm"] - float(mapped_e_frac_kNmm)
+    hold_de_elas = hold_end["e_elas_kNmm"] - hold_ref_elas
+    hold_de_frac = hold_end["e_frac_kNmm"] - hold_ref_frac
     hold_signed_gap = hold_w_ext_signed - (hold_de_elas + hold_de_frac)
     hold_sum_abs_gaps = sum(x["abs_gap_kNmm"] for x in hold_inc_energy_gaps)
     hold_max_abs_gap = max((x["abs_gap_kNmm"] for x in hold_inc_energy_gaps), default=0.0)
@@ -601,6 +688,7 @@ def evaluate_hold_and_continuation_results(
     donor_authorized = bool(adv_gate_pass and independent_donor_review_approved)
 
     return {
+        "schedule_mode": sched["schedule_mode"],
         "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
         "passed": bool(adv_gate_pass),
         "diagnostic_numerical_passed": bool(adv_gate_pass),
@@ -677,7 +765,9 @@ def evaluate_hold_and_continuation_results(
                 "advance_abs_gap_over_abs_work_pct": float((adv_sum_abs_gaps / adv_w_ext_abs) * 100.0) if adv_w_ext_abs > 0 else 0.0,
                 "increments": adv_inc_energy_gaps,
             },
-            "hold_increments": hold_inc_energy_gaps,
+            "schedule_mode": sched["schedule_mode"],
+        "hold_increments": hold_inc_energy_gaps,
+        "preload_increments": preload_inc_energy_gaps,
             "advance_increments": adv_inc_energy_gaps,
         },
         "reasons": reasons,
@@ -930,7 +1020,7 @@ echo "N2_SOLVE_FINISHED"
         "automatic_retry": False,
         "max_submissions": 2,
         "remote_run_dir": remote_run_dir,
-        "historical_cumulative_pbs_submissions": 114,
+        "historical_cumulative_pbs_submissions": 116,
         "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
         "dependency_thresholds": {
             "datacheck_errors": 0,
@@ -941,13 +1031,13 @@ echo "N2_SOLVE_FINISHED"
             "license_attribution_verified",
             "n2_datacheck_receipt_hashed",
         ],
-        "acceptance": "Step-1-Hold |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds at Hold and Advance, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-2-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
+        "acceptance": "R4 4-step RIKS-stabilized schedule (Step-1-Preload 0->0.04, Step-2-Hold-RIKS 0.04->0.05753527, Step-3-Hold-Exact @ 0.05753526875958086 mm, Step-4-Advance +0.01 mm -> 0.06753526875958085 mm): Step-3-Hold-Exact |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals across Steps 1..4 (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds everywhere, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-4-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
         "files": files_map,
         "jobs": [
             {
                 "id": dc_job_id,
                 "job_kind": "DATACHECK_BOOTSTRAP",
-                "purpose": "Stage N2 F1852 conformal receiver datacheck on Compute Cluster 2019",
+                "purpose": "Stage N2 R4 4-step RIKS-stabilized conformal receiver datacheck on Compute Cluster 2019",
                 "input": inp_name,
                 "user_subroutine": "f42_mixed_uel_v3_r2.for",
                 "pbs": pbs_dc_name,
@@ -965,7 +1055,7 @@ echo "N2_SOLVE_FINISHED"
             {
                 "id": solve_job_id,
                 "job_kind": "SOLVE",
-                "purpose": "Stage N2 bounded diagnostic combined solve: Step-1-Hold (0.057535 mm) + Step-2-Advance (+0.01 mm -> 0.067535 mm) with retrospective Hold/Advance scientific gate",
+                "purpose": "Stage N2 R4 bounded diagnostic RIKS-stabilized solve (Step-1-Preload + Step-2-Hold-RIKS + Step-3-Hold-Exact + Step-4-Advance) with retrospective scientific gate",
                 "depends_on": [dc_job_id],
                 "input": inp_name,
                 "user_subroutine": "f42_mixed_uel_v3_r2.for",

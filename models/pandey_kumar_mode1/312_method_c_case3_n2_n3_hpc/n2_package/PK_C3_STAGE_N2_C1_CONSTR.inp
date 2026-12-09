@@ -62297,9 +62297,9 @@ All_elem
 2
 1000015, 2, 1.000000, 999999, 2, -1.000000
 ** ----------------------------------------------------------
-** STEP 1: Fixed-load re-equilibration Hold at exact donor u2 = 5.753526875958086e-02 mm
+** STEP 1: Pre-critical constrained STATIC preload to u2 = 4.000000000000000e-02 mm
 ** ----------------------------------------------------------
-*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=100, UNSYMM=YES
+*STEP, NAME=Step-1-Preload, NLGEOM=NO, INC=100, UNSYMM=YES
 *STATIC
 0.25, 1.0, 1.0E-06, 0.25
 *CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
@@ -62310,7 +62310,7 @@ All_elem
 N_LOWER_HOLE, 1, 2, 0.0
 N_UPPER_HOLE, 1, 1, 0.0
 N_RP, 1, 1, 0.0
-N_RP, 2, 2, 5.753526875958086e-02
+N_RP, 2, 2, 4.000000000000000e-02
 *FILE FORMAT, ASCII
 *NODE FILE, FREQUENCY=1
 U, RF
@@ -62323,9 +62323,61 @@ S, MISESERI, MISESAVG, EVOL, SDV
 U1, U2, RF1, RF2
 *END STEP
 ** ----------------------------------------------------------
-** STEP 2: Continuous constrained RIKS forward crack growth (+0.0100 mm -> 6.753526875958085e-02 mm)
+** STEP 2: RIKS-stabilized Hold-target equilibration to u2 = 5.753526875958086e-02 mm
 ** ----------------------------------------------------------
-*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=300, UNSYMM=YES
+*STEP, NAME=Step-2-Hold-RIKS, NLGEOM=NO, INC=300, UNSYMM=YES
+*STATIC, RIKS
+0.02, 1.0, 1.0E-07, 0.01, 1.0, 999999, 2, 5.753526875958086e-02
+*CONTROLS, PARAMETERS=TIME INCREMENTATION
+8, 12
+*CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
+1.0E-08, 1.0E-08
+*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
+1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08
+*BOUNDARY
+N_LOWER_HOLE, 1, 2, 0.0
+N_UPPER_HOLE, 1, 1, 0.0
+N_RP, 1, 1, 0.0
+N_RP, 2, 2, 6.953526875958085e-02
+*NODE FILE, FREQUENCY=1
+U, RF
+*OUTPUT, FIELD, FREQUENCY=1
+*NODE OUTPUT
+U, UR, RF, RM
+*ELEMENT OUTPUT, ELSET=umatelem
+S, MISESERI, MISESAVG, EVOL, SDV
+*NODE PRINT, FREQ=1, NSET=N_RP
+U1, U2, RF1, RF2
+*END STEP
+** ----------------------------------------------------------
+** STEP 3: Exact Fixed-Displacement Hold lock at u2 = 5.753526875958086e-02 mm
+** ----------------------------------------------------------
+*STEP, NAME=Step-3-Hold-Exact, NLGEOM=NO, INC=50, UNSYMM=YES
+*STATIC
+1.0, 1.0, 1.0E-06, 1.0
+*CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT
+1.0E-08, 1.0E-08
+*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
+1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08
+*BOUNDARY
+N_LOWER_HOLE, 1, 2, 0.0
+N_UPPER_HOLE, 1, 1, 0.0
+N_RP, 1, 1, 0.0
+N_RP, 2, 2, 5.753526875958086e-02
+*NODE FILE, FREQUENCY=1
+U, RF
+*OUTPUT, FIELD, FREQUENCY=1
+*NODE OUTPUT
+U, UR, RF, RM
+*ELEMENT OUTPUT, ELSET=umatelem
+S, MISESERI, MISESAVG, EVOL, SDV
+*NODE PRINT, FREQ=1, NSET=N_RP
+U1, U2, RF1, RF2
+*END STEP
+** ----------------------------------------------------------
+** STEP 4: Continuous constrained RIKS forward crack growth (+0.0100 mm -> 6.753526875958085e-02 mm)
+** ----------------------------------------------------------
+*STEP, NAME=Step-4-Advance, NLGEOM=NO, INC=300, UNSYMM=YES
 *STATIC, RIKS
 0.04, 1.0, 1.0E-07, 0.04, 1.0, 999999, 2, 6.753526875958085e-02
 *CONTROLS, PARAMETERS=TIME INCREMENTATION

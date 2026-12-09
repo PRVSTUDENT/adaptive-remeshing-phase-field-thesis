@@ -8,7 +8,7 @@
   "automatic_retry": false,
   "max_submissions": 2,
   "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc",
-  "historical_cumulative_pbs_submissions": 114,
+  "historical_cumulative_pbs_submissions": 116,
   "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
   "dependency_thresholds": {
     "datacheck_errors": 0,
@@ -19,20 +19,20 @@
     "license_attribution_verified",
     "n2_datacheck_receipt_hashed"
   ],
-  "acceptance": "Step-1-Hold |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds at Hold and Advance, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-2-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
+  "acceptance": "R4 4-step RIKS-stabilized schedule (Step-1-Preload 0->0.04, Step-2-Hold-RIKS 0.04->0.05753527, Step-3-Hold-Exact @ 0.05753526875958086 mm, Step-4-Advance +0.01 mm -> 0.06753526875958085 mm): Step-3-Hold-Exact |Delta RF2| <= 5.0% vs N1 (4.178104169212716 kN) at u2=0.05753526875958086 mm, all frozen residuals across Steps 1..4 (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact raw [0,1] bounds everywhere, mapped irreversibility <= 1e-7, full LOP2_COMMIT nodal/GP coverage, Step-4-Advance u2=0.06753526875958085 mm with notch-connected spatial crack growth; Advance rejected if Hold fails.",
   "files": {
-    "PK_C3_STAGE_N2_C1_CONSTR.inp": "8e745d66ee68effc27468205fd56e417a18b08423b249822bfd46bf49c669690",
+    "PK_C3_STAGE_N2_C1_CONSTR.inp": "a576472f352402257ca1534ce7703e19575062906b4766c6ec2445405da3440e",
     "f42_mixed_uel_v3_r2.for": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e",
     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
     "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
-    "submit_M1_MC_C3_STAGE_N2_DC.pbs": "f7f9438c52ecf44d9d8d451eb7c5922e52dad34f67018ff31c6f0d10ce7a7746",
-    "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs": "b8edf8a63350ddd4f96452966aa8f6cab9a0dd18e77674622e0abfc66ce981a5"
+    "submit_M1_MC_C3_STAGE_N2_DC.pbs": "7474df77a56059791edbad3835b2340fab0f8300078188488d8a1b70fcad1f33",
+    "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs": "05287ac34ae8877d1ebcd5694d22ac0075c6fab92911ca3bdf4c6947d43cd637"
   },
   "jobs": [
     {
       "id": "M1_MC_C3_STAGE_N2_DC",
       "job_kind": "DATACHECK_BOOTSTRAP",
-      "purpose": "Stage N2 F1852 conformal receiver datacheck on Compute Cluster 2019",
+      "purpose": "Stage N2 R4 4-step RIKS-stabilized conformal receiver datacheck on Compute Cluster 2019",
       "input": "PK_C3_STAGE_N2_C1_CONSTR.inp",
       "user_subroutine": "f42_mixed_uel_v3_r2.for",
       "pbs": "submit_M1_MC_C3_STAGE_N2_DC.pbs",
@@ -50,7 +50,7 @@
     {
       "id": "M1_MC_C3_STAGE_N2_SOLVE",
       "job_kind": "SOLVE",
-      "purpose": "Stage N2 bounded diagnostic combined solve: Step-1-Hold (0.057535 mm) + Step-2-Advance (+0.01 mm -> 0.067535 mm) with retrospective Hold/Advance scientific gate",
+      "purpose": "Stage N2 R4 bounded diagnostic RIKS-stabilized solve (Step-1-Preload + Step-2-Hold-RIKS + Step-3-Hold-Exact + Step-4-Advance) with retrospective scientific gate",
       "depends_on": [
         "M1_MC_C3_STAGE_N2_DC"
       ],

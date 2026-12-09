@@ -154,8 +154,8 @@ def run_prepare_n2():
             pkg_files[rel] = compute_sha256(fp)
     pkg_manifest = {
         "package": "312_method_c_case3_n2_n3_hpc",
-        "execution_status": "N2_R3_OFFLINE_PREPARED_AWAITING_MUSE_REVIEW_FOR_COMPUTE_CLUSTER_2019",
-        "cumulative_pbs_submissions_preserved": 114,
+        "execution_status": "N2_R4_OFFLINE_PREPARED_AWAITING_MUSE_REVIEW_FOR_COMPUTE_CLUSTER_2019",
+        "cumulative_pbs_submissions_preserved": 116,
         "new_pbs_submissions_added": 0,
         "reference_uel_sha256": EXPECTED_UEL_V3_R2_SHA256,
         "shared_gp_engine_sha256": EXPECTED_SHARED_GP_SHA256,
@@ -227,7 +227,7 @@ def run_prepare_n2():
             for k, v in figs.items()
         },
         "new_pbs_submissions_added": 0,
-        "cumulative_pbs_submissions_preserved": 114,
+        "cumulative_pbs_submissions_preserved": 116,
     }
     with open(OUT_N2_PREP_JSON, "w", encoding="utf-8", newline="\n") as rfh:
         json.dump(readiness, rfh, indent=2)

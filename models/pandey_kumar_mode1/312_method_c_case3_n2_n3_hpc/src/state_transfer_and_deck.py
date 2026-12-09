@@ -150,23 +150,23 @@ def load_verified_donor_state(donor_inp_path, donor_npz_path, expected_npz_sha25
     }
 
 
-def build_stage_n2_step_lines_validated(donor_u2_mm, delta_u2_mm=0.01, rp_nid=999999):
-    """
-    Stage N2+ step definition preserving the validated 8-field N1 ROTATION controls:
-      *CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION
-      1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08
-    Step-1-Hold enforces exact donor u2_hold; Step-2-Advance targets u2_hold + delta_u2_mm.
-    """
-    u2_hold = float(donor_u2_mm)
-    u2_target = u2_hold + float(delta_u2_mm)
-    u2_upper = u2_target + float(delta_u2_mm)
-    return [
-        "** ----------------------------------------------------------",
-        "** STEP 1: Fixed-load re-equilibration Hold at exact donor u2 = %.15e mm" % u2_hold,
-        "** ----------------------------------------------------------",
-        "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=100, UNSYMM=YES",
-        "*STATIC",
-        "0.25, 1.0, 1.0E-06, 0.25",
+def _build_constrained_step_body(
+    step_name,
+    method_lines,
+    u2_bc_mm,
+    inc_limit=100,
+    include_time_controls=False,
+    include_file_format_ascii=False,
+):
+    lines = [
+        "*STEP, NAME=%s, NLGEOM=NO, INC=%d, UNSYMM=YES" % (step_name, int(inc_limit)),
+    ] + list(method_lines)
+    if include_time_controls:
+        lines += [
+            "*CONTROLS, PARAMETERS=TIME INCREMENTATION",
+            "8, 12",
+        ]
+    lines += [
         "*CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT",
         "1.0E-08, 1.0E-08",
         "*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION",
@@ -175,35 +175,11 @@ def build_stage_n2_step_lines_validated(donor_u2_mm, delta_u2_mm=0.01, rp_nid=99
         "N_LOWER_HOLE, 1, 2, 0.0",
         "N_UPPER_HOLE, 1, 1, 0.0",
         "N_RP, 1, 1, 0.0",
-        "N_RP, 2, 2, %.15e" % u2_hold,
-        "*FILE FORMAT, ASCII",
-        "*NODE FILE, FREQUENCY=1",
-        "U, RF",
-        "*OUTPUT, FIELD, FREQUENCY=1",
-        "*NODE OUTPUT",
-        "U, UR, RF, RM",
-        "*ELEMENT OUTPUT, ELSET=umatelem",
-        "S, MISESERI, MISESAVG, EVOL, SDV",
-        "*NODE PRINT, FREQ=1, NSET=N_RP",
-        "U1, U2, RF1, RF2",
-        "*END STEP",
-        "** ----------------------------------------------------------",
-        "** STEP 2: Continuous constrained RIKS forward crack growth (+%.4f mm -> %.15e mm)" % (delta_u2_mm, u2_target),
-        "** ----------------------------------------------------------",
-        "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=300, UNSYMM=YES",
-        "*STATIC, RIKS",
-        "0.04, 1.0, 1.0E-07, 0.04, 1.0, %d, 2, %.15e" % (int(rp_nid), u2_target),
-        "*CONTROLS, PARAMETERS=TIME INCREMENTATION",
-        "8, 12",
-        "*CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT",
-        "1.0E-08, 1.0E-08",
-        "*CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION",
-        "1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08",
-        "*BOUNDARY",
-        "N_LOWER_HOLE, 1, 2, 0.0",
-        "N_UPPER_HOLE, 1, 1, 0.0",
-        "N_RP, 1, 1, 0.0",
-        "N_RP, 2, 2, %.15e" % u2_upper,
+        "N_RP, 2, 2, %.15e" % float(u2_bc_mm),
+    ]
+    if include_file_format_ascii:
+        lines.append("*FILE FORMAT, ASCII")
+    lines += [
         "*NODE FILE, FREQUENCY=1",
         "U, RF",
         "*OUTPUT, FIELD, FREQUENCY=1",
@@ -215,6 +191,71 @@ def build_stage_n2_step_lines_validated(donor_u2_mm, delta_u2_mm=0.01, rp_nid=99
         "U1, U2, RF1, RF2",
         "*END STEP",
     ]
+    return lines
+
+
+def build_stage_n2_step_lines_validated(donor_u2_mm, delta_u2_mm=0.01, rp_nid=999999, preload_u2_mm=0.04):
+    """
+    Stage N2+ R4 4-step RIKS-stabilized schedule preserving the validated 8-field
+    N1 ROTATION controls on every step:
+      Step-1-Preload    (*STATIC)      : 0 -> preload_u2_mm (strictly pre-instability; <= 0.70*u2_hold)
+      Step-2-Hold-RIKS  (*STATIC,RIKS) : preload_u2_mm -> u2_hold (traverses snap-back cleanly)
+      Step-3-Hold-Exact (*STATIC)      : locks exact N_RP u2 = u2_hold (|err| <= 1e-6 mm) & separates RIKS steps
+      Step-4-Advance    (*STATIC,RIKS) : u2_hold -> u2_hold + delta_u2_mm (+0.01 mm forward growth)
+    """
+    u2_hold = float(donor_u2_mm)
+    u2_preload = min(float(preload_u2_mm), 0.70 * u2_hold)
+    u2_hold_upper = u2_hold + 0.012
+    u2_target = u2_hold + float(delta_u2_mm)
+    u2_upper = u2_target + float(delta_u2_mm)
+    lines = [
+        "** ----------------------------------------------------------",
+        "** STEP 1: Pre-critical constrained STATIC preload to u2 = %.15e mm" % u2_preload,
+        "** ----------------------------------------------------------",
+    ]
+    lines += _build_constrained_step_body(
+        "Step-1-Preload",
+        ["*STATIC", "0.25, 1.0, 1.0E-06, 0.25"],
+        u2_preload,
+        inc_limit=100,
+        include_file_format_ascii=True,
+    )
+    lines += [
+        "** ----------------------------------------------------------",
+        "** STEP 2: RIKS-stabilized Hold-target equilibration to u2 = %.15e mm" % u2_hold,
+        "** ----------------------------------------------------------",
+    ]
+    lines += _build_constrained_step_body(
+        "Step-2-Hold-RIKS",
+        ["*STATIC, RIKS", "0.02, 1.0, 1.0E-07, 0.01, 1.0, %d, 2, %.15e" % (int(rp_nid), u2_hold)],
+        u2_hold_upper,
+        inc_limit=300,
+        include_time_controls=True,
+    )
+    lines += [
+        "** ----------------------------------------------------------",
+        "** STEP 3: Exact Fixed-Displacement Hold lock at u2 = %.15e mm" % u2_hold,
+        "** ----------------------------------------------------------",
+    ]
+    lines += _build_constrained_step_body(
+        "Step-3-Hold-Exact",
+        ["*STATIC", "1.0, 1.0, 1.0E-06, 1.0"],
+        u2_hold,
+        inc_limit=50,
+    )
+    lines += [
+        "** ----------------------------------------------------------",
+        "** STEP 4: Continuous constrained RIKS forward crack growth (+%.4f mm -> %.15e mm)" % (delta_u2_mm, u2_target),
+        "** ----------------------------------------------------------",
+    ]
+    lines += _build_constrained_step_body(
+        "Step-4-Advance",
+        ["*STATIC, RIKS", "0.04, 1.0, 1.0E-07, 0.04, 1.0, %d, 2, %.15e" % (int(rp_nid), u2_target)],
+        u2_upper,
+        inc_limit=300,
+        include_time_controls=True,
+    )
+    return lines
 
 
 def build_receiver_cycle_package(
