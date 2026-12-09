@@ -25,19 +25,39 @@ try{
  $payload=@{toolCall=@{args=@{CommandLine=$j.command}}}|ConvertTo-Json -Depth 5 -Compress
  $decision=$payload|& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\qsub-safety-gate.ps1|ConvertFrom-Json
  if($decision.decision -ne 'allow'){throw $decision.reason}
+ $digest=(Get-FileHash $ManifestPath).Hash.ToLowerInvariant()
+ $resId="RES-M1C3-N2-$($digest.Substring(0,12).ToUpper())-$Job"
+ if($batch.adapter -eq 'mode1-case3-methodc-v1'){
+  if($j.job_kind -eq 'DATACHECK_BOOTSTRAP'){
+   $bindObj=@{reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job='PK_C3_STAGE_N2_C1_CONSTR_DC';inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
+   $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
+   $bindPy="import base64,pathlib; pathlib.Path('$run/M1_MC_C3_DC_BINDING.json').write_bytes(base64.b64decode('$bindB64'))"
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand ('python3 -c "' + $bindPy + '"')
+   if($LASTEXITCODE -ne 0){throw 'Case 3 DC reservation binding deploy failed before qsub'}
+  }elseif($j.job_kind -eq 'SOLVE'){
+   $revPath=Join-Path $repo $batch.dependency_review_path
+   if(-not (Test-Path -LiteralPath $revPath)){throw 'Missing dependency_review_path before Case 3 SOLVE submission'}
+   $revSha=(Get-FileHash $revPath).Hash.ToUpperInvariant()
+   $revObj=Get-Content $revPath -Raw -Encoding UTF8|ConvertFrom-Json
+   $bindObj=@{solve_reservation_id=$resId;manifest_sha256=$digest.ToUpper();expected_dc_job='PK_C3_STAGE_N2_C1_CONSTR_DC';expected_dc_pbs_job_id=$revObj.predecessor_pbs_job_id;expected_dc_reservation_id=$revObj.predecessor_reservation_id;expected_dc_receipt_sha256=$revObj.datacheck_receipt_sha256.ToUpper();expected_scientific_review_sha256=$revSha;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
+   $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
+   $bindPy="import base64,pathlib; pathlib.Path('$run/M1_MC_C3_SOLVE_BINDING.json').write_bytes(base64.b64decode('$bindB64'))"
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand ('python3 -c "' + $bindPy + '"')
+   if($LASTEXITCODE -ne 0){throw 'Case 3 SOLVE cryptographic binding deploy failed before qsub'}
+  }
+ }
  $result=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $remote
  $status=$LASTEXITCODE
  Write-Output $result
  if($status -ne 0){throw 'Submission status uncertain or failed; inspect scheduler and ledger; never repeat automatically'}
  $id=($result|Out-String).Trim()
  if($id -notmatch '^\d+\.mmaster02$'){throw 'Unrecognized scheduler response; reconcile scheduler; no retry'}
- $digest=(Get-FileHash $ManifestPath).Hash.ToLowerInvariant()
  $receipt=Join-Path $repo 'project_coordination/MODE1_BATCH_SUBMISSIONS.json'
  $all=if(Test-Path -LiteralPath $receipt){Get-Content $receipt -Raw|ConvertFrom-Json}else{[pscustomobject]@{}}
  if(-not $all.PSObject.Properties[$digest]){$all|Add-Member -NotePropertyName $digest -NotePropertyValue ([pscustomobject]@{})}
  $entries=$all.PSObject.Properties[$digest].Value
  if($entries.PSObject.Properties[$Job]){throw "PBS accepted $id; previous receipt exists; reconcile without resubmission"}
- $entries|Add-Member -NotePropertyName $Job -NotePropertyValue @{pbs_job_id=$id;submitted_at=[DateTimeOffset]::UtcNow.ToString('o');command_sha256=$j.command_sha256}
+ $entries|Add-Member -NotePropertyName $Job -NotePropertyValue @{pbs_job_id=$id;reservation_id=$resId;submitted_at=[DateTimeOffset]::UtcNow.ToString('o');command_sha256=$j.command_sha256}
  $tmp=$receipt+'.tmp';[IO.File]::WriteAllText($tmp,($all|ConvertTo-Json -Depth 20),[Text.UTF8Encoding]::new($false));Move-Item -LiteralPath $tmp -Destination $receipt -Force
  $name=[IO.Path]::GetFileNameWithoutExtension($j.pbs).Replace('submit_','')
  Add-Content -LiteralPath (Join-Path $repo 'project_coordination/HPC_JOB_LEDGER.csv') -Value "$id,$name,$run,,entry_imfdfkmq,$([DateTimeOffset]::UtcNow.ToString('o')),SUBMITTED,,STANDING_MODE1_V2_ACCEPTED_ONCE,$($batch.files.PSObject.Properties[$j.input].Value)"

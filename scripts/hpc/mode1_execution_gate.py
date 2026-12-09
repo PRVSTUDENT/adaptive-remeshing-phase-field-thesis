@@ -127,6 +127,9 @@ def validate_manifest(path, root=ROOT):
         require(job['command']==expected and digest(canonical(expected).encode())==job['command_sha256'],'Command differs from exact guarded manifest')
         require(set(job.get('depends_on',[]))<=seen,'Unknown or cyclic predecessor')
         seen.add(job['id'])
+    if is_case3_method_c:
+        require(len(jobs)==2 and jobs[0].get('job_kind')=='DATACHECK_BOOTSTRAP' and not jobs[0].get('depends_on'), 'Case 3 adapter requires explicit DATACHECK_BOOTSTRAP first job')
+        require(jobs[1].get('job_kind')=='SOLVE' and jobs[1].get('depends_on')==[jobs[0]['id']], 'Case 3 adapter requires explicit SOLVE dependent second job')
     return batch,digest(path.read_bytes()),files
 
 
@@ -183,10 +186,17 @@ def prepare(request,root=ROOT):
     require(proof.get('candidate_manifest_sha256')==key and proof.get('file_hashes')==files,'Preflight is not bound to current manifest/files')
     require(proof.get('batch_spec_sha256')==digest(json.dumps(batch,sort_keys=True,separators=(',',':')).encode()),'Preflight batch mismatch')
     require(-30 <= (datetime.now(timezone.utc)-datetime.fromisoformat(proof['checked_at'])).total_seconds()<300,'Refresh technical preflight')
-    require(type(proof.get('active_job_count')) is int and 0<=proof['active_job_count']<4,'Live scheduler resource count required')
+    max_active_limit = 1 if batch.get('adapter')=='mode1-case3-methodc-v1' else 4
+    require(type(proof.get('active_job_count')) is int and 0<=proof['active_job_count']<max_active_limit,'Live scheduler resource count required')
+    is_c3mc = (batch.get('adapter')=='mode1-case3-methodc-v1')
     for job in batch['jobs']:
         dc=proof.get('datachecks',{}).get(job['id'],{})
-        require(dc.get('status')=='PASS' and dc.get('input_sha256')==files[job['input']] and re.fullmatch(r'[0-9a-f]{64}',dc.get('dat_sha256','')),'Input-bound datacheck required')
+        if is_c3mc and job.get('job_kind')=='DATACHECK_BOOTSTRAP':
+            require(dc.get('status') in ('BOOTSTRAP_READY','PASS') and dc.get('input_sha256')==files[job['input']], 'Bootstrap datacheck input mismatch')
+        elif is_c3mc and dc.get('status')=='PENDING_PREDECESSOR_DATACHECK' and job.get('depends_on'):
+            require(dc.get('input_sha256')==files[job['input']], 'Pending solve input mismatch')
+        else:
+            require(dc.get('status')=='PASS' and dc.get('input_sha256')==files[job['input']] and re.fullmatch(r'[0-9a-f]{64}',dc.get('dat_sha256','')),'Input-bound datacheck required')
         for name in job.get('additional_datachecks', []):
             require(name.endswith('.dat') and Path(name).name == name, 'Unsafe additional datacheck')
             extra=dc.get('additional',{}).get(name,{})
@@ -208,9 +218,16 @@ def prepare(request,root=ROOT):
     return key
 
 
-def dependency_error(batch,key,job,root=ROOT):
+def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
     if not job.get('depends_on'):return None
     try:
+        is_c3mc = (batch.get('adapter')=='mode1-case3-methodc-v1')
+        if is_c3mc:
+            require(proof is not None, 'Preflight proof required for Case 3 dependent SOLVE')
+            dc = proof.get('datachecks',{}).get(job['id'],{})
+            require(dc.get('status')=='PASS' and re.fullmatch(r'[0-9a-f]{64}',dc.get('dat_sha256','')), 'Predecessor datacheck not completed/verified on scratch')
+            require(re.fullmatch(r'[0-9a-fA-F]{64}', str(dc.get('receipt_sha256',''))), 'Missing compute-side N2_DATACHECK_RECEIPT hash')
+            require(bool(dc.get('receipt_reservation_id')), 'Missing compute-side datacheck reservation_id')
         path=(root/batch['dependency_review_path']).resolve()
         require(path.is_relative_to((root/'project_coordination').resolve()),'Review outside coordination')
         require(path.is_file(),'Predecessor scientific review pending')
@@ -220,12 +237,30 @@ def dependency_error(batch,key,job,root=ROOT):
         actual=receipts(root,key)
         for predecessor in job['depends_on']:
             require(actual.get(predecessor,{}).get('pbs_job_id')==review.get('predecessor_pbs_job_id') and re.fullmatch(r'\d+[.]mmaster02',review.get('predecessor_pbs_job_id','')),'Actual predecessor PBS receipt missing')
+            if is_c3mc:
+                pred_res = actual.get(predecessor,{}).get('reservation_id') or (record or {}).get('reservations',{}).get(predecessor)
+                require(bool(pred_res) and review.get('predecessor_reservation_id')==pred_res, 'Predecessor reservation_id mismatch with review')
+                require(dc.get('receipt_reservation_id')==pred_res, 'Compute receipt reservation_id does not match predecessor reservation')
+                require(str(review.get('datacheck_receipt_sha256','')).upper()==str(dc.get('receipt_sha256','')).upper(), 'Scientific review not bound to exact N2_DATACHECK_RECEIPT SHA-256')
+                if dc.get('receipt_pbs_job_id'):
+                    require(dc.get('receipt_pbs_job_id')==review.get('predecessor_pbs_job_id'), 'Compute receipt pbs_job_id mismatch')
         require(batch.get('dependency_thresholds') and batch.get('required_state_checks'),'Scientific gates missing')
         for name,limit in batch['dependency_thresholds'].items():
             value=float(review['metrics'][name]);require(math.isfinite(value) and 0<=value<=limit,'Failed quantitative criterion: '+name)
         require(all(review.get('state_checks',{}).get(name) is True for name in batch['required_state_checks']),'State preservation unverified')
         hashes=review.get('evidence_hashes',{})
         require(hashes and all(re.fullmatch(r'[0-9a-fA-F]{64}',h) for h in hashes.values()),'Actual hashed evidence required')
+        if is_c3mc:
+            art_hashes = dc.get('artifact_hashes') or {}
+            require(art_hashes.get('dat','')==str(hashes.get('dat','')).lower(), 'Review dat hash mismatches compute receipt dat')
+            require(art_hashes.get('msg','')==str(hashes.get('msg','')).lower(), 'Review msg hash mismatches compute receipt msg')
+            require(art_hashes.get('inp','')==str(hashes.get('inp','')).lower(), 'Review inp hash mismatches compute receipt inp')
+            require(art_hashes.get('uel','')==str(hashes.get('uel','')).lower(), 'Review uel hash mismatches compute receipt uel')
+            local_ev = review.get('local_evidence_paths') or {}
+            for lk, lp_rel in local_ev.items():
+                lp = (root / lp_rel).resolve()
+                require(lp.is_relative_to(root.resolve()) and lp.is_file(), 'Missing local review evidence file: ' + lk)
+                require(digest(lp.read_bytes()).lower() == str(hashes.get(lk,'')).lower(), 'Reopened local review evidence byte mismatch: ' + lk)
     except (ValueError,KeyError,TypeError) as error:return str(error)
     return None
 
@@ -249,22 +284,28 @@ def reserve(command,root=ROOT):
             proof=record['preflight']
             checked=datetime.fromisoformat(proof['checked_at'])
             reservations=sum(1 for b in data['batches'].values() for event in b.get('audit',[]) if event.get('event')=='SUBMISSION_RESERVED' and datetime.fromisoformat(event['at'])>=checked)
-            require(proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')
+            if batch.get('adapter')=='mode1-case3-methodc-v1':
+                require(proof['active_job_count']+reservations==0,'Case 3 single-job scheduler exclusivity violated: active job or pending reservation exists')
+            else:
+                require(proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')
             require(record['attempts'].get(job['id'],0)==0 and job['id'] not in receipts(root,key),'Job already submitted/reserved; reconcile scheduler; no duplicate')
-            error=dependency_error(batch,key,job,root);require(error is None,error)
+            error=dependency_error(batch,key,job,root,proof=proof,record=record);require(error is None,error)
+            res_id = 'RES-M1C3-N2-%s-%s' % (key[:12].upper(), job['id'])
+            record.setdefault('reservations', {})[job['id']] = res_id
             record['attempts'][job['id']]=1
-            record['audit'].append({'job':job['id'],'event':'SUBMISSION_RESERVED','at':datetime.now(timezone.utc).isoformat(),'command_sha256':job['command_sha256']})
-            save_ledger(data,root);return
+            record['audit'].append({'job':job['id'],'event':'SUBMISSION_RESERVED','reservation_id':res_id,'at':datetime.now(timezone.utc).isoformat(),'command_sha256':job['command_sha256']})
+            save_ledger(data,root);return res_id
         raise ValueError('No matching technically qualified manifest; run Invoke-Mode1Execution.ps1')
 
 
 def status(key,root=ROOT):
     data=read_ledger(root);record=data['batches'][key];batch,actual,_=validate_manifest(record['manifest_path'],root)
     require(actual==key,'Manifest changed; refresh preflight')
+    proof=record.get('preflight')
     ready=[];blocked=[]
     for job in batch['jobs']:
         if record['attempts'].get(job['id'],0) or job['id'] in receipts(root,key):continue
-        error=dependency_error(batch,key,job,root)
+        error=dependency_error(batch,key,job,root,proof=proof,record=record)
         if error:blocked.append({'job':job['id'],'reason':error})
         else:ready.append(job['id'])
     return {'ready_jobs':ready,'blocked_jobs':blocked,'attempts':record['attempts']}
@@ -284,7 +325,7 @@ def main():
             print(json.dumps({'manifest_sha256':prepare(request)}))
         elif args.status:print(json.dumps(status(args.status)))
         elif args.command64:
-            reserve(base64.b64decode(args.command64,validate=True).decode());print(json.dumps({'decision':'allow'}))
+            res_id=reserve(base64.b64decode(args.command64,validate=True).decode());print(json.dumps({'decision':'allow','reservation_id':res_id}))
         else:raise ValueError('Missing technical execution action')
     except Exception as error:
         print(json.dumps({'decision':'deny','reason':str(error)}));return 1

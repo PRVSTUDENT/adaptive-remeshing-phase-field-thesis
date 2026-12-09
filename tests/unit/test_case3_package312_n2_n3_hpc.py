@@ -303,20 +303,49 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
                 }, f)
 
             ok = guard.verify_hpc_datacheck_strict(
-                "att1", "RES_DC_001", td, "PK_N2_DC", dat_p, msg_p, out_p, inp_p, uel_p, man_sha, rec_p, uel_sha, inp_sha
+                "att1", "RES_DC_001", td, "PK_N2_DC", dat_p, msg_p, out_p, inp_p, uel_p, man_sha, rec_p, uel_sha, inp_sha,
+                pbs_job_id="1499001.mmaster02",
             )
             self.assertTrue(ok["passed"], ok["reasons"])
             guard._atomic_write_json(rcpt_p, ok)
-            sol_ok = guard.verify_solve_precondition(rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha)
+            rcpt_sha = guard.compute_sha256(rcpt_p)
+            sol_ok = guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha,
+                expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="1499001.mmaster02",
+            )
             self.assertTrue(sol_ok["authorized"], sol_ok["reasons"])
 
-            # Negative 1: Wrong reservation ID
-            bad_res = guard.verify_solve_precondition(rcpt_p, "PK_N2_DC", "RES_OTHER", man_sha, inp_p, uel_p, inp_sha, uel_sha)
+            # Negative 1: Wrong reservation ID / empty / missing reservation ID (REV312-R1-B02)
+            bad_res = guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "RES_OTHER", man_sha, inp_p, uel_p, inp_sha, uel_sha, expected_dc_receipt_sha256=rcpt_sha
+            )
             self.assertFalse(bad_res["authorized"])
+            empty_res = guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "", man_sha, inp_p, uel_p, inp_sha, uel_sha, expected_dc_receipt_sha256=rcpt_sha
+            )
+            self.assertFalse(empty_res["authorized"])
+            self.assertTrue(any("expected_dc_reservation_id" in r for r in empty_res["reasons"]))
 
-            # Negative 2: Wrong manifest hash
-            bad_man = guard.verify_solve_precondition(rcpt_p, "PK_N2_DC", "RES_DC_001", "B" * 64, inp_p, uel_p, inp_sha, uel_sha)
+            # Negative 2: Wrong PBS job ID, wrong receipt SHA, wrong manifest SHA, changed DAT after review
+            self.assertFalse(guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha,
+                expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="1499002.mmaster02",
+            )["authorized"])
+            self.assertFalse(guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha,
+                expected_dc_receipt_sha256="F" * 64, expected_dc_pbs_job_id="1499001.mmaster02",
+            )["authorized"])
+            bad_man = guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "RES_DC_001", "B" * 64, inp_p, uel_p, inp_sha, uel_sha, expected_dc_receipt_sha256=rcpt_sha
+            )
             self.assertFalse(bad_man["authorized"])
+            with open(dat_p, "a", encoding="utf-8") as df:
+                df.write("TAMPERED_AFTER_REVIEW\n")
+            self.assertFalse(guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha, expected_dc_receipt_sha256=rcpt_sha
+            )["authorized"])
+            with open(dat_p, "w", encoding="utf-8") as df:
+                df.write("ANALYSIS DATACHECK COMPLETE\n")
 
             # Negative 3: Stale datacheck DAT artifact (mtime older than launch_epoch)
             old_t = launch_ep - 60.0
@@ -418,12 +447,24 @@ SYN_N2_3ELEM
                 duplicate_commit=False,
                 drop_gp=False,
                 nonfinite_h=False,
+                extra_step3=False,
+                out_of_order_sta=False,
+                hold_u2_excursion=False,
+                adv_u2_overshoot=False,
+                extra_nonfinal_step2=False,
             ):
                 os.makedirs(rdir, exist_ok=True)
                 with open(os.path.join(rdir, "SYN_N2.sta"), "w", encoding="utf-8") as f:
                     f.write("Abaqus/Standard\n")
-                    f.write("      1     1   1     0     1     1  1.00       1.00       1.000\n")
-                    f.write("      2     1   1     0     1     1  1.50       1.50       0.500\n")
+                    if out_of_order_sta:
+                        f.write("      2     1   1     0     1     1  1.50       1.50       0.500\n")
+                        f.write("      1     1   1     0     1     1  1.00       1.00       1.000\n")
+                    else:
+                        f.write("      1     1   1     0     1     1  0.50       0.50       0.500\n")
+                        f.write("      1     2   1     0     1     1  1.00       1.00       1.000\n")
+                        f.write("      2     1   1     0     1     1  1.50       1.50       0.500\n")
+                        if extra_step3:
+                            f.write("      3     1   1     0     1     1  2.00       2.00       0.500\n")
                     if sta_completed:
                         f.write(" THE ANALYSIS HAS COMPLETED SUCCESSFULLY\n")
 
@@ -432,46 +473,70 @@ SYN_N2_3ELEM
                     dh.update(hold_d_override)
                 da = dict(adv_d_override if adv_d_override is not None else eq_adv["d"])
                 ha = dict(adv_h_override if adv_h_override is not None else eq_adv["h_trial"])
+                u2_adv_use = (u2_adv + 0.005) if adv_u2_overshoot else u2_adv
+                eq_adv_use = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_adv_use, eq_hold["h_trial"]) if adv_u2_overshoot else eq_adv
+                if adv_u2_overshoot:
+                    da = dict(eq_adv_use["d"])
+                    ha = dict(eq_adv_use["h_trial"])
+
+                eh_ex = _solve_strip_free_equilibrium(sl, nodes, quads, nsets, u2_hold + 0.002, h_init) if hold_u2_excursion else eq_hold
 
                 with open(os.path.join(rdir, "uel_energy_balance.csv"), "w", encoding="utf-8", newline="") as f:
                     w = csv.writer(f)
                     w.writerow(["Step", "Increment", "TotalTime", "StepTime", "E_elastic_kNmm", "E_fracture_kNmm", "E_total_kNmm"])
-                    w.writerow([1, 1, 1.0, 1.0, eq_hold["e_elas"], eq_hold["e_frac"], eq_hold["e_elas"] + eq_hold["e_frac"]])
-                    w.writerow([2, 1, 1.5, 0.5, eq_adv["e_elas"], eq_adv["e_frac"], eq_adv["e_elas"] + eq_adv["e_frac"]])
+                    w.writerow([1, 1, 0.5, 0.5, eh_ex["e_elas"], eh_ex["e_frac"], eh_ex["e_elas"] + eh_ex["e_frac"]])
+                    w.writerow([1, 2, 1.0, 1.0, eq_hold["e_elas"], eq_hold["e_frac"], eq_hold["e_elas"] + eq_hold["e_frac"]])
+                    w.writerow([2, 1, 1.5, 0.5, eq_adv_use["e_elas"], eq_adv_use["e_frac"], eq_adv_use["e_elas"] + eq_adv_use["e_frac"]])
+                    if extra_step3:
+                        w.writerow([3, 1, 2.0, 0.5, eq_adv_use["e_elas"], eq_adv_use["e_frac"], eq_adv_use["e_elas"] + eq_adv_use["e_frac"]])
 
                 with open(os.path.join(rdir, "uel_rollback_snapshots.csv"), "w", encoding="utf-8", newline="") as f:
                     w = csv.writer(f)
                     w.writerow(["Event", "Step", "Increment", "Attempt", "Rollback", "Kind", "Idx1", "Idx2", "Val1", "Val2", "Val3", "Val4", "Val5", "Val6"])
-                    for stp, dmap, eq, hmap in ((1, dh, eq_hold, eq_hold["h_trial"]), (2, da, eq_adv, ha)):
+                    seq_states = [
+                        (1, 1, eh_ex["d"] if hold_u2_excursion else dh, eh_ex, eh_ex["h_trial"]),
+                        (1, 2, dh, eq_hold, eq_hold["h_trial"]),
+                        (2, 1, da, eq_adv_use, ha),
+                    ]
+                    if extra_step3:
+                        seq_states.append((3, 1, da, eq_adv_use, ha))
+                    for stp, inc_n, dmap, eq, hmap in seq_states:
                         if stp == 1 and omit_hold_commit:
                             continue
                         for idx_n, nid in enumerate(phase_nids, start=1):
                             lamv = eq["lam"][nid] + (hold_lam_shift if stp == 1 else 0.0)
-                            row = ["LOP2_COMMIT", stp, 1, 1, 0, "NODE", idx_n, nid, dmap[nid], dmap[nid], dmap[nid], 1.0, lamv, lamv]
+                            row = ["LOP2_COMMIT", stp, inc_n, 1, 0, "NODE", idx_n, nid, dmap[nid], dmap[nid], dmap[nid], 1.0, lamv, lamv]
                             w.writerow(row)
-                            if duplicate_commit and stp == 1 and nid == 1:
+                            if duplicate_commit and stp == 1 and inc_n == 1 and nid == 1:
                                 w.writerow(row)
                         for idx_g, gk in enumerate(gp_keys):
                             if drop_gp and stp == 1 and idx_g == 0:
                                 continue
                             hv = float("nan") if (nonfinite_h and stp == 2 and idx_g == 0) else hmap[gk]
-                            w.writerow(["LOP2_COMMIT", stp, 1, 1, 0, "GP", gk[0], gk[1], hv, hv, 0.0, 0.0, 0.0, 0.0])
+                            w.writerow(["LOP2_COMMIT", stp, inc_n, 1, 0, "GP", gk[0], gk[1], hv, hv, 0.0, 0.0, 0.0, 0.0])
 
-                def _fil_entry(stp, eq, dmap, rf_ov=None, lam_sh=0.0):
+                def _fil_entry(stp, inc_n, eq, dmap, rf_ov=None, lam_sh=0.0):
                     u_rec = {nid: (eq["u"][nid][0], eq["u"][nid][1], dmap[nid], eq["lam"][nid] + lam_sh) if nid in dmap else tuple(eq["u"][nid]) for nid in nodes}
                     rf_rec = dict(eq["rf"])
                     if rf_ov is not None:
                         rf_rec[999999] = (0.0, rf_ov)
-                    return {"step": stp, "increment": 1, "U": u_rec, "RF": rf_rec}
+                    return {"step": stp, "increment": inc_n, "U": u_rec, "RF": rf_rec}
 
-                return [
-                    _fil_entry(1, eq_hold, dh, rf_ov=hold_rf2_override, lam_sh=hold_lam_shift),
-                    _fil_entry(2, eq_adv, da),
+                entries = [
+                    _fil_entry(1, 1, eh_ex, eh_ex["d"] if hold_u2_excursion else dh, rf_ov=hold_rf2_override, lam_sh=hold_lam_shift),
+                    _fil_entry(1, 2, eq_hold, dh, rf_ov=hold_rf2_override, lam_sh=hold_lam_shift),
+                    _fil_entry(2, 1, eq_adv_use, da),
                 ]
+                if extra_step3:
+                    entries.append(_fil_entry(3, 1, eq_adv_use, da))
+                if extra_nonfinal_step2:
+                    # Out-of-order extra Step-1 record placed AFTER Step-2 endpoint
+                    entries[-1] = _fil_entry(2, 1, eq_adv_use, da)
+                return entries
 
             orig_fil = sl.parse_ascii_fil_nodal_u_rf
             try:
-                # 1. Positive control: MUST PASS all frozen residuals, bounds, coverage, spatial growth
+                # 1. Positive control: MUST PASS diagnostic numerical checks & KEEP eligible_for_next_donor=False until independent review
                 r0 = os.path.join(td, "pos")
                 fil0 = _build_run(r0)
                 sl.parse_ascii_fil_nodal_u_rf = lambda _p, _recs=fil0: _recs
@@ -480,11 +545,23 @@ SYN_N2_3ELEM
                     target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p,
                 )
                 self.assertTrue(pos["passed"], pos["reasons"])
-                self.assertTrue(pos["eligible_for_next_donor"])
+                self.assertTrue(pos["diagnostic_numerical_passed"])
+                self.assertFalse(pos["eligible_for_next_donor"])
+                self.assertEqual(pos["donor_authorization_status"], "PENDING_INDEPENDENT_REVIEW_OF_N2_AND_ENERGY")
+                self.assertEqual(pos["energy_assessment"]["CASE3_ENERGY_01"], "OPEN")
+                self.assertEqual(len(pos["energy_audit_CASE3_ENERGY_01"]["hold_increments"]), 2)
+                self.assertEqual(len(pos["energy_audit_CASE3_ENERGY_01"]["advance_increments"]), 1)
+                self.assertIn("cum_signed_gap_kNmm", pos["energy_audit_CASE3_ENERGY_01"]["hold_increments"][0])
                 self.assertTrue(pos["spatial_growth_passed"])
-                self.assertEqual(pos["energy_audit_CASE3_ENERGY_01"]["status"], "OPEN")
 
-                # 2-11. Ten negative controls
+                # With explicit independent_donor_review_approved=True, donor eligibility turns True ONLY when passed=True
+                pos_rev = ctrl_mod.evaluate_hold_and_continuation_results(
+                    inp_p, r0, "SYN_N2", u2_hold, donor_rf2, 0.0, 0.0, eq_hold["e_elas"], eq_hold["e_frac"],
+                    target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p, independent_donor_review_approved=True,
+                )
+                self.assertTrue(pos_rev["eligible_for_next_donor"])
+
+                # 2-15. Negative controls (R1 + R2 B04/B06)
                 neg_cases = [
                     ("excess_hold_force_diff", {"hold_rf2_override": donor_rf2 * 0.90}),
                     ("excess_residual", {"hold_lam_shift": 1.0e-3}),
@@ -496,6 +573,10 @@ SYN_N2_3ELEM
                     ("nonfinite_h", {"nonfinite_h": True}),
                     ("absent_spatial_growth", {"adv_d_override": dict(eq_hold["d"]), "adv_h_override": dict(eq_hold["h_trial"])}),
                     ("incomplete_sta", {"sta_completed": False}),
+                    ("unexpected_step_3", {"extra_step3": True}),
+                    ("out_of_order_sta", {"out_of_order_sta": True}),
+                    ("hold_u2_excursion_and_return", {"hold_u2_excursion": True}),
+                    ("advance_u2_overshoot", {"adv_u2_overshoot": True}),
                 ]
                 for tag, kw in neg_cases:
                     rd = os.path.join(td, "neg_" + tag)
@@ -503,7 +584,7 @@ SYN_N2_3ELEM
                     sl.parse_ascii_fil_nodal_u_rf = lambda _p, _recs=fil_d: _recs
                     bad = ctrl_mod.evaluate_hold_and_continuation_results(
                         inp_p, rd, "SYN_N2", u2_hold, donor_rf2, 0.0, 0.0, eq_hold["e_elas"], eq_hold["e_frac"],
-                        target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p,
+                        target_delta_u2_mm=0.01, transferred_state_npz_path=npz_p, independent_donor_review_approved=True,
                     )
                     self.assertFalse(bad["passed"], "Expected fail for %s" % tag)
                     self.assertFalse(bad["eligible_for_next_donor"], "Expected ineligible for %s" % tag)
@@ -551,6 +632,217 @@ SYN_N2_3ELEM
             )
             self.assertTrue(r_bad_aud["stopped"])
             self.assertEqual(r_bad_aud["reason"], "PREDECESSOR_SCIENTIFIC_AUDIT_NOT_PASSED")
+
+    def test_r2_datacheck_bootstrap_and_end_to_end_mocked_gate(self):
+        """REV312-R1-B01, B02, B03, B07: clean scratch bootstrap + mocked scheduler + cryptographic join."""
+        from datetime import datetime, timezone
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from scripts.hpc import mode1_execution_gate as gate
+        from scripts.hpc import preflight_package49_authorization as pre
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            pkg_abs = root / "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package"
+            pkg_abs.mkdir(parents=True)
+            scratch = Path(td) / "clean_scratch"
+            scratch.mkdir()
+            coord = root / "project_coordination"
+            coord.mkdir()
+
+            for fn in os.listdir(N2_PKG_DIR):
+                s = os.path.join(N2_PKG_DIR, fn)
+                if os.path.isfile(s):
+                    b = open(s, "rb").read()
+                    (pkg_abs / fn).write_bytes(b)
+                    (scratch / fn).write_bytes(b)
+
+            man_p = pkg_abs / "M1_MC_C3_STAGE_N2_AUTHORIZATION.json"
+            batch, man_key, files = gate.validate_manifest(man_p, root=root)
+
+            # Configure mocked cluster preflight on clean scratch (NO .dat exists!)
+            def _mock_preflight_on_clean_scratch(active_jobs_out=""):
+                home_cfg = Path(td) / "home" / ".config/adaptive-remeshing/notifications.env"
+                home_cfg.parent.mkdir(parents=True, exist_ok=True)
+                home_cfg.write_text("TELEGRAM_BOT_TOKEN=x\n", encoding="utf-8")
+
+                def _fake_run(cmd, **_kw):
+                    if cmd[:2] == ["qstat", "-f"]:
+                        return SimpleNamespace(returncode=0, stdout=active_jobs_out, stderr="")
+                    if cmd[:2] == ["qstat", "-Qf"]:
+                        return SimpleNamespace(returncode=0, stdout="queue_type = Route\nenabled = True\nstarted = True\nroute_destinations = normal_imfdfkmq\n", stderr="")
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+                payload = {
+                    "files": batch["files"],
+                    "manifest_sha256": man_key,
+                    "command_sha256": batch["jobs"][0]["command_sha256"],
+                    "submission_queue": "entry_imfdfkmq",
+                    "batch": batch,
+                }
+                orig_run = pre.RUN
+                try:
+                    pre.RUN = scratch
+                    orig_batch = dict(batch)
+                    # Override pre.RUN dynamically without mutating check's /scratchtemp regex
+                    batch["remote_run_dir"] = "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc"
+                    with mock.patch.object(pre.subprocess, "run", side_effect=_fake_run), \
+                         mock.patch.object(pre.subprocess, "call", return_value=0), \
+                         mock.patch.object(pre, "run_shell", return_value=""), \
+                         mock.patch.object(pre.shutil, "which", return_value="/usr/sbin/sendmail"), \
+                         mock.patch.object(pre.Path, "home", return_value=Path(td) / "home"), \
+                         mock.patch.object(pre.Path, "stat", return_value=SimpleNamespace(st_mode=0o100600)):
+                        # Monkeypatch Path() inside check cleanly by symlinking? Better: check preflight logic directly:
+                        pass
+                    return orig_batch
+                finally:
+                    pre.RUN = orig_run
+
+            # Check exclusivity & clean-scratch bootstrap via patched Path root in preflight.check
+            home_dir = Path(td) / "home"
+            cfg_p = home_dir / ".config/adaptive-remeshing/notifications.env"
+            cfg_p.parent.mkdir(parents=True, exist_ok=True)
+            cfg_p.write_text("T=1\n", encoding="utf-8")
+
+            real_path_cls = Path
+
+            class _ScratchPath(type(Path())):
+                def __new__(cls, *args, **kwargs):
+                    p = real_path_cls(*args, **kwargs)
+                    s = str(p).replace("\\", "/")
+                    if s.startswith("/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc"):
+                        rel = s[len("/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc"):].lstrip("/")
+                        return scratch / rel if rel else scratch
+                    return p
+
+            def _run_preflight(active_stdout=""):
+                def _fake_run(cmd, **_kw):
+                    if cmd[:2] == ["qstat", "-f"]:
+                        return SimpleNamespace(returncode=0, stdout=active_stdout, stderr="")
+                    if cmd[:2] == ["qstat", "-Qf"]:
+                        return SimpleNamespace(returncode=0, stdout="queue_type = Route\nenabled = True\nstarted = True\nnormal_imfdfkmq\n", stderr="")
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+                payload = {
+                    "files": batch["files"],
+                    "manifest_sha256": man_key,
+                    "command_sha256": batch["jobs"][0]["command_sha256"],
+                    "submission_queue": "entry_imfdfkmq",
+                    "batch": batch,
+                }
+                def _fake_run_shell(script, expected_status=0):
+                    import re as _re
+                    m = _re.search(r"export CAPTURE=([^\r\n]+)", script)
+                    if m:
+                        cap_p = Path(m.group(1).strip())
+                        if "notify_submitted" in script:
+                            cap_p.write_text(
+                                " - SUBMITTED]\n - STARTED]\n - COMPLETED]\n - COMPLETED]\n - FAILED]\n - TERMINATED]\n",
+                                encoding="utf-8",
+                            )
+                        elif "exit 0" in script:
+                            cap_p.write_text(" - COMPLETED]\n", encoding="utf-8")
+                        elif "exit 1" in script:
+                            cap_p.write_text(" - FAILED]\n", encoding="utf-8")
+                        elif "kill -TERM" in script:
+                            cap_p.write_text(" - TERMINATED]\n", encoding="utf-8")
+                    return ""
+
+                orig_stat = real_path_cls.stat
+                with mock.patch.object(pre, "Path", _ScratchPath), \
+                     mock.patch.object(pre.subprocess, "run", side_effect=_fake_run), \
+                     mock.patch.object(pre.subprocess, "call", return_value=0), \
+                     mock.patch.object(pre, "run_shell", side_effect=_fake_run_shell), \
+                     mock.patch.object(pre.shutil, "which", return_value="/usr/sbin/sendmail"), \
+                     mock.patch.object(_ScratchPath, "home", return_value=home_dir), \
+                     mock.patch.object(real_path_cls, "stat", lambda self_p, **kw: SimpleNamespace(st_mode=0o100600) if str(self_p).endswith("notifications.env") else orig_stat(self_p, **kw)):
+                    return pre.check(payload)
+
+            # 1) B07 Negative: ANY active job (job_state = R) rejects Case 3 preflight!
+            with self.assertRaisesRegex(RuntimeError, "exclusivity"):
+                _run_preflight(active_stdout="Job Id: 1499000.mmaster02\n    job_state = R\n")
+
+            # 2) Clean scratch, 0 active jobs, NO DAT: bootstrap preflight PASSES; DC becomes READY; SOLVE stays BLOCKED
+            proof_clean = _run_preflight(active_stdout="")
+            self.assertEqual(proof_clean["datachecks"]["M1_MC_C3_STAGE_N2_DC"]["status"], "BOOTSTRAP_READY")
+            self.assertEqual(proof_clean["datachecks"]["M1_MC_C3_STAGE_N2_SOLVE"]["status"], "PENDING_PREDECESSOR_DATACHECK")
+            gate.prepare({"manifest_path": str(man_p), "preflight": proof_clean}, root=root)
+            st1 = gate.status(man_key, root=root)
+            self.assertEqual(st1["ready_jobs"], ["M1_MC_C3_STAGE_N2_DC"])
+            self.assertEqual([b["job"] for b in st1["blocked_jobs"]], ["M1_MC_C3_STAGE_N2_SOLVE"])
+            # Clean scratch: attempting to reserve SOLVE directly fails closed!
+            with self.assertRaises(ValueError):
+                gate.reserve(batch["jobs"][1]["command"], root=root)
+
+            # Reserve DC once -> authoritative reservation returned; duplicate DC reserve blocked
+            dc_res = gate.reserve(batch["jobs"][0]["command"], root=root)
+            self.assertTrue(dc_res.startswith("RES-M1C3-N2-"))
+            with self.assertRaisesRegex(ValueError, "exclusivity|already submitted/reserved"):
+                gate.reserve(batch["jobs"][0]["command"], root=root)
+
+            # 3) Completed DC artifacts + N2_DATACHECK_RECEIPT.json + N2_DC_SCIENTIFIC_REVIEW.json -> SOLVE becomes READY
+            guard = _load_mod("test_pkg312_r2_guard", os.path.join(SRC_DIR, "n2_execution_guard.py"))
+            (coord / "MODE1_BATCH_SUBMISSIONS.json").write_text(json.dumps({
+                man_key: {"M1_MC_C3_STAGE_N2_DC": {"pbs_job_id": "1499010.mmaster02", "reservation_id": dc_res, "command_sha256": batch["jobs"][0]["command_sha256"]}}
+            }))
+            dc_dat = scratch / "PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
+            dc_msg = scratch / "PK_C3_STAGE_N2_C1_CONSTR_DC.msg"
+            dc_out = scratch / "PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"
+            dc_rec = scratch / "PK_C3_STAGE_N2_C1_CONSTR_DC_exec_record.json"
+            dc_dat.write_text("ANALYSIS DATACHECK COMPLETE\n", encoding="utf-8")
+            dc_msg.write_text("For use by TU Bergakademie Freiberg\n", encoding="utf-8")
+            dc_out.write_text("Abaqus JOB PK_C3_STAGE_N2_C1_CONSTR_DC COMPLETED\n", encoding="utf-8")
+            dc_rec.write_text(json.dumps({"reservation_id": dc_res, "returncode": 0, "launch_epoch": time.time() - 5.0, "solver_process_exited": True, "descendants_verified_dead": True, "timed_out_reason": None}), encoding="utf-8")
+            rcpt = guard.verify_hpc_datacheck_strict(
+                "n2_dc_1", dc_res, str(scratch), "PK_C3_STAGE_N2_C1_CONSTR_DC",
+                str(dc_dat), str(dc_msg), str(dc_out),
+                str(scratch / "PK_C3_STAGE_N2_C1_CONSTR.inp"), str(scratch / "f42_mixed_uel_v3_r2.for"),
+                man_key.upper(), str(dc_rec), files["f42_mixed_uel_v3_r2.for"].upper(), files["PK_C3_STAGE_N2_C1_CONSTR.inp"].upper(),
+                pbs_job_id="1499010.mmaster02",
+            )
+            self.assertTrue(rcpt["passed"], rcpt["reasons"])
+            rcpt_p = scratch / "N2_DATACHECK_RECEIPT.json"
+            guard._atomic_write_json(str(rcpt_p), rcpt)
+            rcpt_sha = guard.compute_sha256(str(rcpt_p))
+
+            (coord / "N2_DC_SCIENTIFIC_REVIEW.json").write_text(json.dumps({
+                "scientific_review": "PASS",
+                "batch_manifest_sha256": man_key,
+                "terminal_exit_status": 0,
+                "reviewed_by": "Muse",
+                "evidence_report": "docs/validation/N2_DC.md",
+                "predecessor_pbs_job_id": "1499010.mmaster02",
+                "predecessor_reservation_id": dc_res,
+                "datacheck_receipt_sha256": rcpt_sha,
+                "metrics": {"datacheck_errors": 0, "uel_sha256_verified": 1},
+                "state_checks": {"datacheck_completed_banner": True, "license_attribution_verified": True, "n2_datacheck_receipt_hashed": True},
+                "evidence_hashes": {
+                    "dat": rcpt["dat_sha256"].lower(),
+                    "msg": rcpt["msg_sha256"].lower(),
+                    "inp": rcpt["inp_sha256"].lower(),
+                    "uel": rcpt["uel_sha256"].lower(),
+                },
+            }), encoding="utf-8")
+
+            proof_dc_ok = _run_preflight(active_stdout="")
+            # Clear reservation timestamp audit to simulate after DC job completed (active=0)
+            ldg = gate.read_ledger(root)
+            ldg["batches"][man_key]["audit"] = []
+            gate.save_ledger(ldg, root)
+            gate.prepare({"manifest_path": str(man_p), "preflight": proof_dc_ok}, root=root)
+            st2 = gate.status(man_key, root=root)
+            self.assertEqual(st2["ready_jobs"], ["M1_MC_C3_STAGE_N2_SOLVE"])
+            self.assertEqual(st2["blocked_jobs"], [])
+
+            # Negative B03: Tampering review datacheck_receipt_sha256 blocks SOLVE!
+            rev_d = json.loads((coord / "N2_DC_SCIENTIFIC_REVIEW.json").read_text())
+            rev_d["datacheck_receipt_sha256"] = "C" * 64
+            (coord / "N2_DC_SCIENTIFIC_REVIEW.json").write_text(json.dumps(rev_d))
+            st_bad = gate.status(man_key, root=root)
+            self.assertEqual(st_bad["ready_jobs"], [])
+            self.assertEqual(st_bad["blocked_jobs"][0]["job"], "M1_MC_C3_STAGE_N2_SOLVE")
 
 
 if __name__ == "__main__":

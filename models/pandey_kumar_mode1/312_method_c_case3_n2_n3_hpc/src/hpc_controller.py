@@ -184,6 +184,7 @@ def evaluate_hold_and_continuation_results(
     target_delta_u2_mm=0.01,
     transferred_state_npz_path=None,
     acc_thresholds=None,
+    independent_donor_review_approved=False,
 ):
     """
     Fail-closed frozen scientific evaluation of combined N2 Step-1-Hold + Step-2-Advance:
@@ -289,8 +290,14 @@ def evaluate_hold_and_continuation_results(
     adv_irrev_ok = True
     hist_monotonic_ok = True
 
+    hold_u2_constant_ok = True
+    adv_u2_chronology_ok = True
+    step_order_ok = True
     hold_inc_energy_gaps = []
     adv_inc_energy_gaps = []
+    hold_cum_gap = 0.0
+    adv_cum_gap = 0.0
+    prev_key = None
     prev_step = None
     prev_e_elas_for_step = float(mapped_e_elas_kNmm)
     prev_e_frac_for_step = float(mapped_e_frac_kNmm)
@@ -299,6 +306,11 @@ def evaluate_hold_and_continuation_results(
 
     for sta_r in accepted_sta:
         key = (int(sta_r["step"]), int(sta_r["increment"]))
+        if key[0] not in (1, 2):
+            return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Unexpected analysis step %d at %s" % (key[0], key)]}
+        if prev_key is not None and key <= prev_key:
+            return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Out-of-order or duplicate STA increment %s after %s" % (key, prev_key)]}
+        prev_key = key
         fil_r = fil_by_key.get(key)
         eng_r = eng_rows.get(key)
         snap_r = snap_commits_by_key.get(key)
@@ -425,6 +437,15 @@ def evaluate_hold_and_continuation_results(
         rf2_rp = float(rf_by_nid[rp_nid][1])
         ee_cur = float(eng_r["e_elastic_kNmm"])
         ef_cur = float(eng_r["e_fracture_kNmm"])
+        et_cur = float(eng_r["e_total_kNmm"])
+        if not (math.isfinite(ee_cur) and math.isfinite(ef_cur) and math.isfinite(et_cur)):
+            return {"passed": False, "diagnostic_numerical_passed": False, "hold_gate_passed": False, "eligible_for_next_donor": False, "reasons": reasons + ["Non-finite energy CSV value at %s" % (key,)]}
+        if key[0] == 1 and abs(u2_rp - float(donor_u2_mm)) > acc["hold_u2_err_max_mm"]:
+            reasons.append("Hold prescribed u2 excursion at %s (u2=%.9f != %.9f)" % (key, u2_rp, float(donor_u2_mm)))
+            hold_u2_constant_ok = False
+        if key[0] == 2 and u2_rp < float(donor_u2_mm) - 1.0e-6:
+            reasons.append("Advance displacement below Hold baseline at %s (u2=%.9f < %.9f)" % (key, u2_rp, float(donor_u2_mm)))
+            adv_u2_chronology_ok = False
         if prev_step is not None and prev_step != key[0]:
             # Step-2 Advance increments measure incrementally from Step-1 Hold terminal state
             prev_u2_for_step = hold_rows[-1]["u2_rp_mm"]
@@ -432,17 +453,30 @@ def evaluate_hold_and_continuation_results(
             prev_e_elas_for_step = hold_rows[-1]["e_elas_kNmm"]
             prev_e_frac_for_step = hold_rows[-1]["e_frac_kNmm"]
 
+        de_elas_i = ee_cur - prev_e_elas_for_step
+        de_frac_i = ef_cur - prev_e_frac_for_step
         dw_i = 0.5 * (prev_rf2_for_step + rf2_rp) * (u2_rp - prev_u2_for_step)
-        de_tot_i = (ee_cur - prev_e_elas_for_step) + (ef_cur - prev_e_frac_for_step)
+        de_tot_i = de_elas_i + de_frac_i
         gap_i = dw_i - de_tot_i
+        if key[0] == 1:
+            hold_cum_gap += gap_i
+            cum_g = hold_cum_gap
+        else:
+            adv_cum_gap += gap_i
+            cum_g = adv_cum_gap
         inc_eng_rec = {
             "step": key[0],
             "increment": key[1],
+            "u2_rp_mm": float(u2_rp),
+            "rf2_rp_kN": float(rf2_rp),
             "dw_ext_signed_kNmm": float(dw_i),
             "dw_ext_abs_kNmm": float(abs(dw_i)),
+            "de_elas_kNmm": float(de_elas_i),
+            "de_frac_kNmm": float(de_frac_i),
             "de_total_kNmm": float(de_tot_i),
             "signed_gap_kNmm": float(gap_i),
             "abs_gap_kNmm": float(abs(gap_i)),
+            "cum_signed_gap_kNmm": float(cum_g),
         }
         if key[0] == 1:
             hold_inc_energy_gaps.append(inc_eng_rec)
@@ -492,6 +526,7 @@ def evaluate_hold_and_continuation_results(
     hold_gate_pass = (
         abs(hold_force_diff_pct) <= acc["hold_force_rel_pct_max"]
         and hold_u2_err_mm <= acc["hold_u2_err_max_mm"]
+        and hold_u2_constant_ok
         and hold_residuals_ok
         and hold_coverage_ok
         and hold_bounds_ok
@@ -502,10 +537,19 @@ def evaluate_hold_and_continuation_results(
     if not adv_rows:
         reasons.append("Missing Step-2-Advance accepted increments")
 
-    term = all_rows[-1]
+    term = adv_rows[-1] if adv_rows else all_rows[-1]
+    terminal_is_step2_final = bool(adv_rows) and (all_rows[-1] is adv_rows[-1]) and (all_rows[-1]["step"] == 2)
     max_u2_adv = max(r["u2_rp_mm"] for r in adv_rows) if adv_rows else term["u2_rp_mm"]
     target_u2 = float(donor_u2_mm) + float(target_delta_u2_mm)
-    adv_terminal_u2_ok = bool(adv_rows) and bool(sta_info.get("completed_successfully")) and (term["u2_rp_mm"] >= target_u2 - 1.0e-4)
+    adv_terminal_u2_ok = (
+        bool(adv_rows)
+        and terminal_is_step2_final
+        and adv_u2_chronology_ok
+        and bool(sta_info.get("completed_successfully"))
+        and (abs(term["u2_rp_mm"] - target_u2) <= 1.0e-4)
+    )
+    if adv_rows and not (abs(term["u2_rp_mm"] - target_u2) <= 1.0e-4):
+        reasons.append("Advance terminal u2=%.8f outside symmetric [%.8f +/- 1e-4] mm" % (term["u2_rp_mm"], target_u2))
 
     hold_front = _connected_damage_front(nodes, quads, tris, hold_end["d_by_nid"], thresh=0.5)
     term_front = _connected_damage_front(nodes, quads, tris, term["d_by_nid"], thresh=0.5)
@@ -543,24 +587,36 @@ def evaluate_hold_and_continuation_results(
     adv_de_frac = term["e_frac_kNmm"] - hold_end["e_frac_kNmm"]
     adv_signed_gap = adv_w_ext_signed - (adv_de_elas + adv_de_frac)
 
+    hold_w_ext_signed = sum(x["dw_ext_signed_kNmm"] for x in hold_inc_energy_gaps)
+    hold_w_ext_abs = sum(x["dw_ext_abs_kNmm"] for x in hold_inc_energy_gaps)
+    hold_de_elas = hold_end["e_elas_kNmm"] - float(mapped_e_elas_kNmm)
+    hold_de_frac = hold_end["e_frac_kNmm"] - float(mapped_e_frac_kNmm)
+    hold_signed_gap = hold_w_ext_signed - (hold_de_elas + hold_de_frac)
     hold_sum_abs_gaps = sum(x["abs_gap_kNmm"] for x in hold_inc_energy_gaps)
     hold_max_abs_gap = max((x["abs_gap_kNmm"] for x in hold_inc_energy_gaps), default=0.0)
 
     def _strip_d(r):
         return {k: v for k, v in r.items() if k != "d_by_nid"}
 
+    donor_authorized = bool(adv_gate_pass and independent_donor_review_approved)
+
     return {
         "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
         "passed": bool(adv_gate_pass),
-        "eligible_for_next_donor": bool(adv_gate_pass),
+        "diagnostic_numerical_passed": bool(adv_gate_pass),
+        "eligible_for_next_donor": donor_authorized,
+        "donor_authorization_status": "AUTHORIZED" if donor_authorized else "PENDING_INDEPENDENT_REVIEW_OF_N2_AND_ENERGY",
         "advance_rejected_by_hold_gate": bool(not hold_gate_pass),
         "sta_completed_successfully": bool(sta_info.get("completed_successfully")),
+        "terminal_is_step2_final": bool(terminal_is_step2_final),
         "hold_gate_passed": bool(hold_gate_pass),
+        "hold_u2_constant_ok": bool(hold_u2_constant_ok),
         "hold_residuals_ok": bool(hold_residuals_ok),
         "hold_coverage_ok": bool(hold_coverage_ok),
         "hold_bounds_ok": bool(hold_bounds_ok),
         "hold_irrev_ok": bool(hold_irrev_ok),
         "adv_endpoint_passed": bool(adv_terminal_u2_ok),
+        "adv_u2_chronology_ok": bool(adv_u2_chronology_ok),
         "spatial_growth_passed": bool(spatial_growth_ok),
         "adv_residuals_ok": bool(adv_residuals_ok),
         "adv_coverage_ok": bool(adv_coverage_ok),
@@ -583,23 +639,46 @@ def evaluate_hold_and_continuation_results(
             "terminal_connected_elem_count": term_front["connected_elem_count"],
             "new_connected_d_ge_05_elems_count": len(new_conn_elems),
         },
+        "energy_assessment": {
+            "CASE3_ENERGY_01": "OPEN",
+            "requires_independent_review": True,
+        },
         "energy_audit_CASE3_ENERGY_01": {
             "status": "OPEN",
-            "mapping_delta_e_elas_kNmm": float(mapped_e_elas_kNmm) - float(donor_e_elas_kNmm),
-            "mapping_delta_e_frac_kNmm": float(mapped_e_frac_kNmm) - float(donor_e_frac_kNmm),
-            "mapping_delta_e_total_kNmm": (float(mapped_e_elas_kNmm) + float(mapped_e_frac_kNmm)) - (float(donor_e_elas_kNmm) + float(donor_e_frac_kNmm)),
-            "hold_delta_e_elas_kNmm": hold_end["e_elas_kNmm"] - float(mapped_e_elas_kNmm),
-            "hold_delta_e_frac_kNmm": hold_end["e_frac_kNmm"] - float(mapped_e_frac_kNmm),
-            "hold_sum_abs_inc_gaps_kNmm": float(hold_sum_abs_gaps),
-            "hold_max_abs_inc_gap_kNmm": float(hold_max_abs_gap),
-            "advance_signed_w_ext_kNmm": float(adv_w_ext_signed),
-            "advance_abs_w_ext_kNmm": float(adv_w_ext_abs),
-            "advance_delta_e_elas_kNmm": float(adv_de_elas),
-            "advance_delta_e_frac_kNmm": float(adv_de_frac),
-            "advance_signed_gap_kNmm": float(adv_signed_gap),
-            "advance_sum_abs_inc_gaps_kNmm": float(adv_sum_abs_gaps),
-            "advance_max_abs_inc_gap_kNmm": float(adv_max_abs_gap),
-            "advance_abs_gap_over_abs_work_pct": float((adv_sum_abs_gaps / adv_w_ext_abs) * 100.0) if adv_w_ext_abs > 0 else 0.0,
+            "mapping_phase": {
+                "donor_e_elas_kNmm": float(donor_e_elas_kNmm),
+                "donor_e_frac_kNmm": float(donor_e_frac_kNmm),
+                "mapped_e_elas_kNmm": float(mapped_e_elas_kNmm),
+                "mapped_e_frac_kNmm": float(mapped_e_frac_kNmm),
+                "delta_e_elas_kNmm": float(mapped_e_elas_kNmm) - float(donor_e_elas_kNmm),
+                "delta_e_frac_kNmm": float(mapped_e_frac_kNmm) - float(donor_e_frac_kNmm),
+                "delta_e_total_kNmm": (float(mapped_e_elas_kNmm) + float(mapped_e_frac_kNmm)) - (float(donor_e_elas_kNmm) + float(donor_e_frac_kNmm)),
+            },
+            "hold_phase": {
+                "hold_signed_w_ext_kNmm": float(hold_w_ext_signed),
+                "hold_abs_w_ext_kNmm": float(hold_w_ext_abs),
+                "hold_delta_e_elas_kNmm": float(hold_de_elas),
+                "hold_delta_e_frac_kNmm": float(hold_de_frac),
+                "hold_delta_e_total_kNmm": float(hold_de_elas + hold_de_frac),
+                "hold_signed_gap_kNmm": float(hold_signed_gap),
+                "hold_sum_abs_inc_gaps_kNmm": float(hold_sum_abs_gaps),
+                "hold_max_abs_inc_gap_kNmm": float(hold_max_abs_gap),
+                "increments": hold_inc_energy_gaps,
+            },
+            "advance_phase": {
+                "advance_signed_w_ext_kNmm": float(adv_w_ext_signed),
+                "advance_abs_w_ext_kNmm": float(adv_w_ext_abs),
+                "advance_delta_e_elas_kNmm": float(adv_de_elas),
+                "advance_delta_e_frac_kNmm": float(adv_de_frac),
+                "advance_delta_e_total_kNmm": float(adv_de_elas + adv_de_frac),
+                "advance_signed_gap_kNmm": float(adv_signed_gap),
+                "advance_sum_abs_inc_gaps_kNmm": float(adv_sum_abs_gaps),
+                "advance_max_abs_inc_gap_kNmm": float(adv_max_abs_gap),
+                "advance_abs_gap_over_abs_work_pct": float((adv_sum_abs_gaps / adv_w_ext_abs) * 100.0) if adv_w_ext_abs > 0 else 0.0,
+                "increments": adv_inc_energy_gaps,
+            },
+            "hold_increments": hold_inc_energy_gaps,
+            "advance_increments": adv_inc_energy_gaps,
         },
         "reasons": reasons,
     }
@@ -675,7 +754,8 @@ module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
 ATTEMPT_ID="n2_dc_${{PBS_JOBID:-manual}}"
-RES_ID="${{MC3_N2_DC_RESERVATION_ID:-RES_N2_DC_${{ATTEMPT_ID}}}}"
+RES_ID="${{MC3_N2_DC_RESERVATION_ID:-$(python3 -c 'import json; d=json.load(open("M1_MC_C3_DC_BINDING.json")); v=d.get("reservation_id","").strip(); assert v, "Empty DC reservation_id"; print(v)')}}"
+if [[ -z "${{RES_ID}}" ]]; then echo "Missing mandatory DC reservation_id"; exit 71; fi
 ATTEMPT_DIR="${{RUN_DIR}}/attempts/${{ATTEMPT_ID}}"
 mkdir -p "${{ATTEMPT_DIR}}"
 cp -p "${{RUN_DIR}}/{inp_name}" "${{ATTEMPT_DIR}}/{inp_name}"
@@ -714,6 +794,8 @@ python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-datacheck \
   --exec-record "${{ATTEMPT_DIR}}/{dc_job_stem}_exec_record.json" \
   --expected-inp-sha256 "{inp_sha}" \
   --expected-uel-sha256 "{uel_sha}" \
+  --pbs-job-id "${{PBS_JOBID:-}}" \
+  --binding-json "${{RUN_DIR}}/M1_MC_C3_DC_BINDING.json" \
   --receipt-out "${{RUN_DIR}}/N2_DATACHECK_RECEIPT.json"
 
 cp -p "${{ATTEMPT_DIR}}/{dc_job_stem}.dat" "${{RUN_DIR}}/{dc_job_stem}.dat"
@@ -760,8 +842,8 @@ module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
 ATTEMPT_ID="n2_solve_${{PBS_JOBID:-manual}}"
-SOLVE_RES_ID="${{MC3_N2_SOLVE_RESERVATION_ID:-RES_N2_SOLVE_${{ATTEMPT_ID}}}}"
-DC_RES_ID="${{MC3_N2_DC_RESERVATION_ID:-}}"
+SOLVE_RES_ID="${{MC3_N2_SOLVE_RESERVATION_ID:-$(python3 -c 'import json; d=json.load(open("M1_MC_C3_SOLVE_BINDING.json")); v=d.get("solve_reservation_id","").strip(); assert v, "Empty solve_reservation_id"; print(v)')}}"
+DC_RES_ID="${{MC3_N2_DC_RESERVATION_ID:-$(python3 -c 'import json; d=json.load(open("M1_MC_C3_SOLVE_BINDING.json")); v=d.get("expected_dc_reservation_id","").strip(); assert v, "Empty expected_dc_reservation_id"; print(v)')}}"
 ATTEMPT_DIR="${{RUN_DIR}}/attempts/${{ATTEMPT_ID}}"
 mkdir -p "${{ATTEMPT_DIR}}"
 cp -p "${{RUN_DIR}}/{inp_name}" "${{ATTEMPT_DIR}}/{inp_name}"
@@ -769,11 +851,12 @@ cp -p "${{RUN_DIR}}/f42_mixed_uel_v3_r2.for" "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_
 
 MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_STAGE_N2_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
 
-# Precondition: reopen and rehash ALL N2 datacheck receipt artifacts + solve attempt inputs
+# Precondition: reopen and rehash ALL N2 datacheck receipt artifacts + mandatory binding
 python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-solve-precondition \
   --receipt-path "${{RUN_DIR}}/N2_DATACHECK_RECEIPT.json" \
   --expected-dc-job "{dc_job_stem}" \
   --expected-dc-reservation-id "${{DC_RES_ID}}" \
+  --solve-binding-json "${{RUN_DIR}}/M1_MC_C3_SOLVE_BINDING.json" \
   --expected-manifest-sha256 "${{MANIFEST_SHA}}" \
   --solve-attempt-inp "${{ATTEMPT_DIR}}/{inp_name}" \
   --solve-attempt-uel "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for" \
@@ -849,6 +932,7 @@ echo "N2_SOLVE_FINISHED"
         "jobs": [
             {
                 "id": dc_job_id,
+                "job_kind": "DATACHECK_BOOTSTRAP",
                 "purpose": "Stage N2 F1852 conformal receiver datacheck on Compute Cluster 2019",
                 "input": inp_name,
                 "user_subroutine": "f42_mixed_uel_v3_r2.for",
@@ -866,6 +950,7 @@ echo "N2_SOLVE_FINISHED"
             },
             {
                 "id": solve_job_id,
+                "job_kind": "SOLVE",
                 "purpose": "Stage N2 bounded diagnostic combined solve: Step-1-Hold (0.057535 mm) + Step-2-Advance (+0.01 mm -> 0.067535 mm) with retrospective Hold/Advance scientific gate",
                 "depends_on": [dc_job_id],
                 "input": inp_name,

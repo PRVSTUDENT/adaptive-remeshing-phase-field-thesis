@@ -339,9 +339,23 @@ def verify_hpc_datacheck_strict(
     exec_record_path,
     expected_uel_sha256,
     expected_inp_sha256,
+    pbs_job_id="",
+    dc_binding_path=None,
 ):
-    """Fail-closed datacheck receipt verification bound to reservation, manifest, and exact artifact SHA-256s."""
+    """Fail-closed datacheck receipt verification bound to reservation, PBS ID, manifest, and artifacts."""
     reasons = []
+    if not str(reservation_id or "").strip():
+        reasons.append("Missing/empty mandatory DC reservation_id")
+    if dc_binding_path is not None:
+        if not os.path.isfile(dc_binding_path):
+            reasons.append("Missing mandatory M1_MC_C3_DC_BINDING.json: %r" % dc_binding_path)
+        else:
+            with open(dc_binding_path, "r", encoding="utf-8") as bf:
+                bnd = json.load(bf)
+            if str(bnd.get("reservation_id") or "") != str(reservation_id or ""):
+                reasons.append("DC binding reservation_id mismatch (%r != %r)" % (bnd.get("reservation_id"), reservation_id))
+            if str(bnd.get("manifest_sha256") or "").upper() != str(manifest_sha256 or "").upper():
+                reasons.append("DC binding manifest_sha256 mismatch")
     exec_sha = None
     dc_rc = None
     launch_epoch = None
@@ -359,7 +373,7 @@ def verify_hpc_datacheck_strict(
             reasons.append("Descendant processes not verified dead")
         if er.get("timed_out_reason") is not None:
             reasons.append("Execution timed out: %s" % er.get("timed_out_reason"))
-        if reservation_id and er.get("reservation_id") != reservation_id:
+        if er.get("reservation_id") != reservation_id:
             reasons.append("Exec record reservation_id mismatch (%r != %r)" % (er.get("reservation_id"), reservation_id))
         dc_rc = er.get("returncode")
         launch_epoch = er.get("launch_epoch")
@@ -381,10 +395,11 @@ def verify_hpc_datacheck_strict(
     reasons.extend(parse_reasons)
 
     return {
-        "schema": "PKG312_R1_N2_DATACHECK_RECEIPT_V1",
+        "schema": "PKG312_R2_N2_DATACHECK_RECEIPT_V1",
         "passed": len(reasons) == 0,
         "attempt_id": attempt_id,
         "reservation_id": reservation_id,
+        "pbs_job_id": str(pbs_job_id or "").strip(),
         "attempt_dir": os.path.abspath(attempt_dir),
         "dc_job": dc_job,
         "dc_rc": int(dc_rc) if dc_rc is not None else None,
@@ -419,11 +434,38 @@ def verify_solve_precondition(
     solve_attempt_uel_path,
     expected_inp_sha256,
     expected_uel_sha256,
+    expected_dc_receipt_sha256="",
+    expected_dc_pbs_job_id="",
+    solve_binding_path=None,
 ):
-    """Reopen and rehash EVERY original DC artifact and verify exact binding before solve."""
+    """Reopen and rehash EVERY original DC artifact and verify mandatory reservation/PBS/receipt binding."""
     reasons = []
+    if solve_binding_path is not None:
+        if not os.path.isfile(solve_binding_path):
+            return {"authorized": False, "reasons": ["Missing mandatory M1_MC_C3_SOLVE_BINDING.json: %r" % solve_binding_path]}
+        with open(solve_binding_path, "r", encoding="utf-8") as bf:
+            sbnd = json.load(bf)
+        expected_dc_reservation_id = expected_dc_reservation_id or str(sbnd.get("expected_dc_reservation_id") or "")
+        expected_dc_receipt_sha256 = expected_dc_receipt_sha256 or str(sbnd.get("expected_dc_receipt_sha256") or "")
+        expected_dc_pbs_job_id = expected_dc_pbs_job_id or str(sbnd.get("expected_dc_pbs_job_id") or "")
+        if not str(sbnd.get("solve_reservation_id") or "").strip():
+            reasons.append("SOLVE binding missing mandatory solve_reservation_id")
+        if not str(sbnd.get("expected_scientific_review_sha256") or "").strip():
+            reasons.append("SOLVE binding missing mandatory expected_scientific_review_sha256")
+        if str(sbnd.get("manifest_sha256") or "").upper() != str(expected_manifest_sha256).upper():
+            reasons.append("SOLVE binding manifest_sha256 mismatch")
+
+    if not str(expected_dc_reservation_id or "").strip():
+        reasons.append("Missing/empty mandatory expected_dc_reservation_id")
+    if not str(expected_dc_receipt_sha256 or "").strip():
+        reasons.append("Missing/empty mandatory expected_dc_receipt_sha256")
+
     if not receipt_path or not os.path.isfile(receipt_path):
-        return {"authorized": False, "reasons": ["Missing authenticated N2 datacheck receipt: %r" % receipt_path]}
+        return {"authorized": False, "reasons": reasons + ["Missing authenticated N2 datacheck receipt: %r" % receipt_path]}
+    actual_rcpt_sha = compute_sha256(receipt_path)
+    if str(expected_dc_receipt_sha256 or "").strip() and actual_rcpt_sha != str(expected_dc_receipt_sha256).upper():
+        reasons.append("Datacheck receipt SHA-256 mismatch (%s != %s)" % (actual_rcpt_sha, expected_dc_receipt_sha256))
+
     with open(receipt_path, "r", encoding="utf-8") as f:
         rcpt = json.load(f)
 
@@ -436,8 +478,10 @@ def verify_solve_precondition(
         reasons.append("Datacheck receipt status/exit/timeout check failed")
     if rcpt.get("dc_job") != expected_dc_job:
         reasons.append("Cross-job DC receipt mismatch (%r != %r)" % (rcpt.get("dc_job"), expected_dc_job))
-    if expected_dc_reservation_id and rcpt.get("reservation_id") != expected_dc_reservation_id:
+    if not str(rcpt.get("reservation_id") or "").strip() or rcpt.get("reservation_id") != expected_dc_reservation_id:
         reasons.append("Cross-reservation DC receipt mismatch (%r != %r)" % (rcpt.get("reservation_id"), expected_dc_reservation_id))
+    if str(expected_dc_pbs_job_id or "").strip() and rcpt.get("pbs_job_id") != expected_dc_pbs_job_id:
+        reasons.append("Cross-PBS-job DC receipt mismatch (%r != %r)" % (rcpt.get("pbs_job_id"), expected_dc_pbs_job_id))
     if str(rcpt.get("manifest_sha256") or "").upper() != str(expected_manifest_sha256).upper():
         reasons.append("DC receipt manifest_sha256 mismatch (%r != %r)" % (rcpt.get("manifest_sha256"), expected_manifest_sha256))
 
@@ -513,12 +557,17 @@ def main(argv=None):
     vd.add_argument("--exec-record", required=True)
     vd.add_argument("--expected-inp-sha256", required=True)
     vd.add_argument("--expected-uel-sha256", required=True)
+    vd.add_argument("--pbs-job-id", default="")
+    vd.add_argument("--binding-json", default=None)
     vd.add_argument("--receipt-out", required=True)
 
     vs = sub.add_parser("verify-solve-precondition")
     vs.add_argument("--receipt-path", required=True)
     vs.add_argument("--expected-dc-job", required=True)
     vs.add_argument("--expected-dc-reservation-id", default="")
+    vs.add_argument("--expected-dc-receipt-sha256", default="")
+    vs.add_argument("--expected-dc-pbs-job-id", default="")
+    vs.add_argument("--solve-binding-json", default=None)
     vs.add_argument("--expected-manifest-sha256", required=True)
     vs.add_argument("--solve-attempt-inp", required=True)
     vs.add_argument("--solve-attempt-uel", required=True)
@@ -562,6 +611,8 @@ def main(argv=None):
             exec_record_path=args.exec_record,
             expected_uel_sha256=args.expected_uel_sha256,
             expected_inp_sha256=args.expected_inp_sha256,
+            pbs_job_id=args.pbs_job_id,
+            dc_binding_path=args.binding_json,
         )
         _atomic_write_json(args.receipt_out, rcpt)
         print(json.dumps(rcpt, indent=2))
@@ -576,6 +627,9 @@ def main(argv=None):
             solve_attempt_uel_path=args.solve_attempt_uel,
             expected_inp_sha256=args.expected_inp_sha256,
             expected_uel_sha256=args.expected_uel_sha256,
+            expected_dc_receipt_sha256=args.expected_dc_receipt_sha256,
+            expected_dc_pbs_job_id=args.expected_dc_pbs_job_id,
+            solve_binding_path=args.solve_binding_json,
         )
         print(json.dumps(res, indent=2))
         return 0 if res["authorized"] else 44

@@ -24,13 +24,14 @@
     "PK_C3_STAGE_N2_C1_CONSTR.inp": "8e745d66ee68effc27468205fd56e417a18b08423b249822bfd46bf49c669690",
     "f42_mixed_uel_v3_r2.for": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e",
     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
-    "n2_execution_guard.py": "88c36f2cfc15cadc2e6d628f89e6446f1ee5a044da7f12752b0b6722e35fd91c",
-    "submit_M1_MC_C3_STAGE_N2_DC.pbs": "933417e25f00455d7e88e49d9d61fad90d2b709f15cd6e5a8469a539e39e7c9e",
-    "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs": "5891b7504479ad6795db60ab939160a547fc731fa4e99fb92994434053a17f12"
+    "n2_execution_guard.py": "2ddc76c5653586f47578723c73f93ead8c607334dd0ffaa6fd97f041641412ba",
+    "submit_M1_MC_C3_STAGE_N2_DC.pbs": "8f098139435d83276e8f3e528d879582e31856ddc4b0dc7d98e6eb04c1b073ef",
+    "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs": "dcb99445e92de69c478610bae73c4040981ca7651c2a5aed457815e686827113"
   },
   "jobs": [
     {
       "id": "M1_MC_C3_STAGE_N2_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
       "purpose": "Stage N2 F1852 conformal receiver datacheck on Compute Cluster 2019",
       "input": "PK_C3_STAGE_N2_C1_CONSTR.inp",
       "user_subroutine": "f42_mixed_uel_v3_r2.for",
@@ -48,6 +49,7 @@
     },
     {
       "id": "M1_MC_C3_STAGE_N2_SOLVE",
+      "job_kind": "SOLVE",
       "purpose": "Stage N2 bounded diagnostic combined solve: Step-1-Hold (0.057535 mm) + Step-2-Advance (+0.01 mm -> 0.067535 mm) with retrospective Hold/Advance scientific gate",
       "depends_on": [
         "M1_MC_C3_STAGE_N2_DC"

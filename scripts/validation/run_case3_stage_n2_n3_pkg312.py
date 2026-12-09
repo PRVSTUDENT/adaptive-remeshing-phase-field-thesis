@@ -165,9 +165,53 @@ def run_prepare_n2():
     with open(pkg_man_path, "w", encoding="utf-8", newline="\n") as pm:
         json.dump(pkg_manifest, pm, indent=2)
 
+    # Machine-readable R2 marking, transfer, mesh quality & binary byte/SHA-256 evidence (REV312-R1-B08)
+    from conformal_f1852_remesher import evaluate_f1852_marking
+    import numpy as np
+    sl_mod = __import__("hpc_controller").sl
+    dm_mesh = sl_mod.parse_case3_mesh_and_sets_from_inp(donor_inp)
+    d_npz_arr = np.load(donor_npz)
+    d_map_arr = {int(n): float(v) for n, v in zip(d_npz_arr["phase_nids"], d_npz_arr["d_term"])}
+    f1852_full = evaluate_f1852_marking(dm_mesh["nodes"], dm_mesh["quads"], dm_mesh["tris"], d_map_arr, l0_mm=0.285, h_bg_mm=2.0)
+
+    def _finfo(rel_p):
+        ap = os.path.join(REPO_ROOT, rel_p)
+        return {"path": rel_p.replace("\\", "/"), "bytes": os.path.getsize(ap), "sha256": compute_sha256(ap)}
+
+    mech_ev = {
+        "schema": "STAGE_N2_PKG312_R2_MACHINE_EVIDENCE_V1",
+        "f1852_marking_membership": {
+            "seed_elements_ge_05_count": len(f1852_full["seed_core_elements_ge_05"]),
+            "seed_elements_ge_05": [int(x) for x in f1852_full["seed_core_elements_ge_05"]],
+            "pass1_marked_elements_count": len(f1852_full["marked_elements"]),
+            "pass1_marked_elements": [int(x) for x in f1852_full["marked_elements"]],
+            "marked_seed_count": len(set(f1852_full["seed_core_elements_ge_05"]) & set(f1852_full["marked_elements"])),
+            "marked_buffer_count": len(set(f1852_full["marked_elements"]) - set(f1852_full["seed_core_elements_ge_05"])),
+            "fine_seed_not_marked_count": len(set(f1852_full["seed_core_elements_ge_05"]) - set(f1852_full["marked_elements"])),
+        },
+        "receiver_mesh_quality": pkg["f1852_causal_remeshing"]["receiver_quality_summary"],
+        "gp_transfer_audit": pkg["state_transfer_verification"]["transfer_manifest"]["gp_transfer_audit"],
+        "common_point_L0": pkg["state_transfer_verification"]["transfer_manifest"]["common_point_sampled_audit_L0_COMMONPOINT_01_03"],
+        "verified_binary_and_visual_assets": [
+            _finfo("results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz"),
+            _finfo("results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR.inp"),
+            _finfo("models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for"),
+            _finfo("scripts/state_transfer/isoparametric_gp_transfer.py"),
+            _finfo("models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/PK_C3_STAGE_N2_C1_CONSTR_transferred_state.npz"),
+            _finfo("models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/PK_C3_STAGE_N2_C1_CONSTR.inp"),
+            _finfo("results/figures/method_c_case3_n2/fig_n1_to_n2_mesh_refinement_comparison.png"),
+            _finfo("results/figures/method_c_case3_n2/fig_n2_f1852_marking_and_gp_transfer.png"),
+        ],
+    }
+    mech_out_p = os.path.join(REPO_ROOT, "results", "validation", "case3_stage_n2_pkg312_r2_machine_evidence.json")
+    with open(mech_out_p, "w", encoding="utf-8", newline="\n") as mf:
+        json.dump(mech_ev, mf, indent=2)
+
     readiness = {
         "schema": "STAGE_N2_PKG312_READINESS_V1",
         "n1_provenance_record": os.path.relpath(OUT_N1_REG_JSON, REPO_ROOT).replace("\\", "/"),
+        "machine_evidence_json": os.path.relpath(mech_out_p, REPO_ROOT).replace("\\", "/"),
+        "machine_evidence_sha256": compute_sha256(mech_out_p),
         "n1_seeds_verified_exact_55_of_55": True,
         "package_manifest_path": os.path.relpath(pkg_man_path, REPO_ROOT).replace("\\", "/"),
         "package_manifest_sha256": compute_sha256(pkg_man_path),

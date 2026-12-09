@@ -37,7 +37,11 @@ def check(payload):
     active=subprocess.run(['qstat','-f','-u','pr21vyci'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True,timeout=20)
     require(active.returncode==0,'Cannot verify live scheduler capacity')
     active_count=len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b',active.stdout))
-    require(active_count < 4,'Four-job project resource limit reached; preserve running jobs')
+    is_case3_mc = payload.get('batch', {}).get('adapter') == 'mode1-case3-methodc-v1'
+    if is_case3_mc:
+        require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')
+    else:
+        require(active_count < 4,'Four-job project resource limit reached; preserve running jobs')
     facts = {}
     queue = payload.get('submission_queue', 'entry_imfdfkmq')
     require(queue in ('normal_imfdfkmq', 'entry_imfdfkmq'), 'Unapproved queue')
@@ -154,12 +158,54 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
     for job in batch['jobs']:
         require(Path(job['datacheck']).name == job['datacheck'], 'Unsafe datacheck filename')
         dat_file=RUN/job['datacheck']
+        if is_case3_mc and job.get('job_kind') == 'DATACHECK_BOOTSTRAP':
+            require(job['input'] in facts, 'Unbound datacheck input')
+            dc_rec = {'status':'BOOTSTRAP_READY','job_kind':'DATACHECK_BOOTSTRAP','input_sha256':facts[job['input']],'dat_sha256':None}
+            if dat_file.is_file():
+                dbytes = dat_file.read_bytes()
+                dtxt = dbytes.decode(errors='replace')
+                if 'ANALYSIS DATACHECK COMPLETE' in dtxt and '***ERROR' not in dtxt:
+                    dc_rec['dat_sha256'] = hashlib.sha256(dbytes).hexdigest()
+            datachecks[job['id']] = dc_rec
+            continue
+        if is_case3_mc and not dat_file.is_file() and job.get('depends_on'):
+            require(job['input'] in facts, 'Unbound solve input')
+            datachecks[job['id']] = {'status':'PENDING_PREDECESSOR_DATACHECK','job_kind':'SOLVE','input_sha256':facts[job['input']],'dat_sha256':None}
+            continue
         require(dat_file.is_file(), 'Datacheck output missing: '+job['datacheck'])
         data=dat_file.read_bytes()
         text=data.decode(errors='replace')
         require('ANALYSIS DATACHECK COMPLETE' in text and '***ERROR' not in text, 'Datacheck failed')
         require(job['input'] in facts,'Unbound datacheck input')
-        datachecks[job['id']]={'status':'PASS','input_sha256':facts[job['input']], 'dat_sha256':hashlib.sha256(data).hexdigest()}
+        entry = {'status':'PASS','input_sha256':facts[job['input']], 'dat_sha256':hashlib.sha256(data).hexdigest()}
+        if is_case3_mc:
+            rcpt_path = RUN / 'N2_DATACHECK_RECEIPT.json'
+            require(rcpt_path.is_file(), 'Missing N2_DATACHECK_RECEIPT.json on compute scratch')
+            rcpt_bytes = rcpt_path.read_bytes()
+            rcpt = json.loads(rcpt_bytes.decode('utf-8'))
+            require(rcpt.get('passed') is True and rcpt.get('dc_rc') == 0 and rcpt.get('solver_process_exited') is True and rcpt.get('timed_out_reason') is None, 'N2_DATACHECK_RECEIPT failed')
+            require(str(rcpt.get('manifest_sha256','')).upper() == payload['manifest_sha256'].upper(), 'DC receipt manifest mismatch')
+            require(bool(rcpt.get('reservation_id')), 'DC receipt missing mandatory reservation_id')
+            require(str(rcpt.get('inp_sha256','')).lower() == facts[job['input']], 'DC receipt input hash mismatch')
+            art_hashes = {}
+            for ak, pk, hk in (
+                ('dat', 'dc_dat_path', 'dat_sha256'),
+                ('msg', 'dc_msg_path', 'msg_sha256'),
+                ('stdout', 'dc_stdout_path', 'stdout_sha256'),
+                ('exec_record', 'exec_record_path', 'exec_record_sha256'),
+                ('inp', 'attempt_inp_path', 'inp_sha256'),
+                ('uel', 'attempt_uel_path', 'uel_sha256'),
+            ):
+                ap = Path(rcpt.get(pk) or '')
+                eh = str(rcpt.get(hk) or '').upper()
+                require(ap.is_file() and hashlib.sha256(ap.read_bytes()).hexdigest().upper() == eh, 'DC receipt reopened artifact hash mismatch: ' + ak)
+                art_hashes[ak] = eh.lower()
+            entry['job_kind'] = 'SOLVE'
+            entry['receipt_sha256'] = hashlib.sha256(rcpt_bytes).hexdigest().upper()
+            entry['receipt_reservation_id'] = rcpt.get('reservation_id')
+            entry['receipt_pbs_job_id'] = rcpt.get('pbs_job_id')
+            entry['artifact_hashes'] = art_hashes
+        datachecks[job['id']] = entry
         for extra in job.get('additional_datachecks', []):
             require(Path(extra).name == extra, 'Unsafe additional datacheck')
             require(extra.endswith('.dat'), 'Additional datacheck must be a DAT file')

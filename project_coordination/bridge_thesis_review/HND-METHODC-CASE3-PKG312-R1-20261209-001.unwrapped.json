@@ -1,0 +1,232 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R1-20261209-001",
+  "task_id": "METHOD-C-CASE3-PKG312-R1-20261209",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "7bb4e5c30f4618c689f57e534e63a34b3e857b12",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Package 312 R1 represents substantial progress toward a defensible Method C implementation. Direct inspection of the commit-pinned readiness report, authorization manifest, evaluator, execution guard, PBS scripts, execution adapter and research policy confirms several important corrections. However, the proposed live execution remains blocked by a circular datacheck dependency in the qualified execution pathway. Additional weaknesses exist in reservation binding and scientific acceptance. These are targeted implementation defects, not evidence that the underlying phase-field formulation or Gauss-point transfer method is incorrect. Preserve the numerical assets and correct the execution and acceptance infrastructure only.",
+  "evidence": {
+    "DIRECTLY_VERIFIED": [
+      {
+        "id": "REV312-R1-V01",
+        "finding": "The commit-pinned readiness report and authorization manifest are accessible through the authenticated GitHub connector. The manifest contains exactly two named jobs, automatic_retry=false, 1 CPU and 16 GB per job, with walltime limits of 1 hour and 8 hours.",
+        "status": "PASS"
+      },
+      {
+        "id": "REV312-R1-V02",
+        "finding": "hpc_controller.py initializes historical and lower-bound states from the transferred state and calls audit_full_geometry_case3_increment for accepted increments. It implements residual, coverage, finite-value, raw damage bounds, history monotonicity and chronological irreversibility checks.",
+        "status": "SUBSTANTIALLY_RESOLVED"
+      },
+      {
+        "id": "REV312-R1-V03",
+        "finding": "The continuation evaluator requires successful STA completion, terminal displacement attainment and connected spatial damage-front growth. A failed Hold gate prevents overall acceptance and subsequent donor eligibility.",
+        "status": "SUBSTANTIALLY_RESOLVED"
+      },
+      {
+        "id": "REV312-R1-V04",
+        "finding": "The combined Hold/Advance execution is explicitly classified as BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE. It is not represented as a prospectively gated production continuation.",
+        "status": "PASS"
+      },
+      {
+        "id": "REV312-R1-V05",
+        "finding": "Both PBS scripts contain the requested serial resource limits and invoke the bundled execution watchdog. The solve script specifies 7200 seconds of accepted-increment inactivity and a 28500-second internal walltime limit.",
+        "status": "PASS_STATIC_INSPECTION"
+      },
+      {
+        "id": "REV312-R1-V06",
+        "finding": "The canonical research policy identifies the active Case 3 UEL DF936C9F..., cumulative submission count 113 and scratchtemp execution scope separately from the historical CE8D5EDC campaign.",
+        "status": "PASS_STATIC_INSPECTION"
+      }
+    ],
+    "REPORTED_ONLY": [
+      "N1 donor reaction force of 4.178104169212716 kN at u2=0.05753526875958086 mm.",
+      "N2 conformal receiver mesh containing 6360 elements.",
+      "22392 transferred Gauss points with zero fallbacks.",
+      "Maximum absolute transferred lower-bound discrepancy of 2.11e-11 across 59914 samples.",
+      "F1852 marking counts of 54 eligible seeds, 207 buffer elements and one already sufficiently refined seed.",
+      "34 passing Python tests and 49 passing PowerShell research-contract checks.",
+      "Zero new PBS submissions during R1.",
+      "Exact SHA-256 integrity of binary numerical assets and published figures.",
+      "Causal provenance of the donor indicator frames, pending direct inspection of the underlying numerical artifacts."
+    ],
+    "MISSING": [
+      "Authentic live N2 datacheck completion evidence.",
+      "Independent reproduction of the reported test results.",
+      "Direct visual inspection and independent byte-level SHA-256 verification of both published PNG figures.",
+      "Live N2 fixed-displacement re-equilibration evidence.",
+      "Live N2 forward crack propagation evidence.",
+      "Complete resolution of CASE3-ENERGY-01.",
+      "Verified execution and scientific acceptance of subsequent adaptive cycles."
+    ]
+  },
+  "gaps": [
+    {
+      "id": "REV312-R1-B01",
+      "severity": "CRITICAL",
+      "title": "Circular dependency prevents the first datacheck submission",
+      "classification": "DIRECTLY_VERIFIED",
+      "files": [
+        "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "scripts/hpc/preflight_package49_authorization.py",
+        "scripts/hpc/mode1_execution_gate.py",
+        "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json"
+      ],
+      "finding": "Invoke-Mode1Execution.ps1 performs remote technical preflight before preparing or submitting any job. preflight_package49_authorization.py requires an existing datacheck output for every manifest job, including M1_MC_C3_STAGE_N2_DC itself. Both manifest jobs reference PK_C3_STAGE_N2_C1_CONSTR_DC.dat, which is supposed to be generated by the first PBS job. Furthermore, mode1_execution_gate.prepare requires datacheck status PASS and a datacheck hash for every job. On a clean execution directory, the first datacheck cannot be submitted until its own output already exists.",
+      "consequence": "A successful DryRun does not demonstrate that the qualified live execution path is reachable. Reusing an unrelated or stale datacheck output would undermine the requested provenance guarantees.",
+      "required_correction": "Introduce an explicitly typed DATACHECK bootstrap job for the Case 3 adapter. Its pre-submission qualification must verify candidate hashes, queue, resources, notifications, scheduler conditions and once-only accounting without requiring the datacheck result it will generate. The dependent SOLVE must continue to require a genuine completed datacheck and scientific review. Do not weaken datacheck requirements for existing production adapters.",
+      "required_negative_and_positive_controls": [
+        "Clean scratch directory with no DAT file: DATACHECK becomes ready.",
+        "Clean scratch directory with no DAT file: SOLVE remains blocked.",
+        "Failed, stale or unrelated DAT output: SOLVE remains blocked.",
+        "Authentic completed DATACHECK with matching reservation, manifest, input, UEL, receipt and scientific review: SOLVE becomes ready.",
+        "Repeated execution entrypoint invocation: no duplicate DATACHECK or SOLVE reservation."
+      ]
+    },
+    {
+      "id": "REV312-R1-B02",
+      "severity": "HIGH",
+      "title": "Datacheck reservation binding is optional rather than mandatory",
+      "classification": "DIRECTLY_VERIFIED",
+      "files": [
+        "scripts/hpc/Submit-Mode1Batch.ps1",
+        "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/n2_execution_guard.py",
+        "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/submit_M1_MC_C3_STAGE_N2_DC.pbs",
+        "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/submit_M1_MC_C3_STAGE_N2_SOLVE.pbs"
+      ],
+      "finding": "The solve PBS script defaults MC3_N2_DC_RESERVATION_ID to an empty string. verify_solve_precondition checks reservation equality only when expected_dc_reservation_id is non-empty. The inspected submission adapter does not visibly propagate an authoritative predecessor reservation identifier into the submitted solve job. The datacheck and solve scripts also permit locally constructed fallback reservation identifiers.",
+      "consequence": "A receipt from a different attempt may satisfy the solve guard when the expected reservation is absent. Artifact hashing alone does not establish that the receipt belongs to the scheduler-approved predecessor transaction.",
+      "required_correction": "Require non-empty authoritative reservation identifiers for both jobs. Bind the solve to the actual predecessor PBS job ID, datacheck reservation, exact approved manifest hash and datacheck receipt hash. Eliminate permissive fallback identifiers for qualified live execution.",
+      "required_negative_controls": [
+        "Missing expected reservation ID.",
+        "Empty expected reservation ID.",
+        "Receipt from another PBS attempt with otherwise identical input hashes.",
+        "Receipt whose DAT or MSG was changed after scientific review.",
+        "Receipt referencing another approved manifest."
+      ]
+    },
+    {
+      "id": "REV312-R1-B03",
+      "severity": "HIGH",
+      "title": "Scientific dependency review is not cryptographically joined to the compute-side receipt",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "mode1_execution_gate.dependency_error checks the predecessor PBS receipt and scientific review fields, but evidence_hashes are checked for SHA-256 syntax rather than demonstrably reopened and compared against the named evidence bytes. The compute-side solve guard receives the datacheck receipt but not the scientific review hash or the expected receipt hash from that review.",
+      "consequence": "The local scientific approval and compute-side evidence can refer to different artifact versions without a demonstrated end-to-end binding.",
+      "required_correction": "Bind N2_DC_SCIENTIFIC_REVIEW.json to the exact N2_DATACHECK_RECEIPT.json SHA-256, actual PBS job ID, reservation, candidate manifest and reviewed evidence files. Reopen and verify these bindings immediately before solve submission and again before Abaqus launch. Preserve the existing guarded execution architecture."
+    },
+    {
+      "id": "REV312-R1-B04",
+      "severity": "HIGH",
+      "title": "Chronological energy audit implementation does not publish the complete chronological ledger",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The evaluator constructs hold_inc_energy_gaps and adv_inc_energy_gaps internally. The returned CASE3-ENERGY-01 object publishes aggregate values but does not expose those complete chronological arrays. The Hold section also lacks an explicit signed external-work and signed-gap summary comparable to Advance. The claimed complete chronological decomposition is therefore not present in the returned evaluator output.",
+      "required_correction": "Publish per-increment displacement, reaction, signed external work, elastic-energy increment, fracture-energy increment, signed gap, absolute gap and cumulative gap. Retain Mapping, Hold and Advance as separate phases. Include the explicit non-finite checks required for all energy quantities and identify any missing or inconsistent accepted-increment records.",
+      "scientific_boundary": "CASE3-ENERGY-01 must remain OPEN. Do not invent a new energy tolerance or declare energy conservation established from aggregate cancellation."
+    },
+    {
+      "id": "REV312-R1-B05",
+      "severity": "HIGH",
+      "title": "Open energy discrepancy is not distinguished from subsequent donor eligibility",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The evaluator assigns eligible_for_next_donor directly from adv_gate_pass while simultaneously returning CASE3-ENERGY-01 status OPEN.",
+      "consequence": "A numerically converged diagnostic run may be interpreted as scientifically accepted continuation despite unresolved energy discrepancies.",
+      "required_correction": "Separate diagnostic numerical acceptance, energy assessment and independently reviewed next-donor authorization. N2 can produce useful diagnostic evidence without automatically becoming an authorized N3 donor. Keep LIVE_N3_N5_ENABLED=False until independent review evaluates the actual energy discrepancy and all other acceptance evidence."
+    },
+    {
+      "id": "REV312-R1-B06",
+      "severity": "MEDIUM",
+      "title": "Terminal displacement and load-path acceptance require stricter state identity",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The Advance terminal displacement gate uses a one-sided lower bound and selects all_rows[-1] rather than explicitly establishing that the terminal record is the intended Step-2 endpoint. Hold acceptance checks the terminal prescribed displacement but does not explicitly establish constant prescribed displacement throughout every accepted Hold increment.",
+      "required_correction": "Require ordered, unique accepted increments belonging exclusively to the intended Hold and Advance steps. Verify fixed prescribed displacement throughout Hold and the prescribed loading chronology during Advance. Bind the terminal state explicitly to the final accepted Step-2 record. Use the already specified 1e-4 mm endpoint tolerance symmetrically around the intended target.",
+      "required_negative_controls": [
+        "Unexpected third analysis step.",
+        "Advance displacement overshoot beyond the endpoint tolerance.",
+        "Hold displacement excursion followed by return to the donor displacement.",
+        "Out-of-order accepted increment records.",
+        "Terminal record inconsistent with the final Step-2 accepted increment."
+      ]
+    },
+    {
+      "id": "REV312-R1-B07",
+      "severity": "MEDIUM",
+      "title": "Scheduler exclusivity is not established by the visible qualified gate",
+      "classification": "DIRECTLY_VERIFIED_PARTIAL",
+      "finding": "The inspected gate permits active_job_count below four, whereas the active campaign calls for sequential execution with one job at a time. A separate enforcing scheduler condition may exist, but it has not been demonstrated by the inspected code.",
+      "required_correction": "Demonstrate the Case 3 specific one-at-a-time execution condition using the real scheduler and existing ledger. Ensure no overlap between the N2 datacheck and solve, and preserve unrelated existing jobs without modification."
+    },
+    {
+      "id": "REV312-R1-B08",
+      "severity": "MEDIUM",
+      "title": "Independent numerical artifact and figure inspection remains incomplete",
+      "classification": "MISSING",
+      "finding": "Repository source files were successfully retrieved, but the original NPZ states, canonical mesh, figure bytes and full reported test artifacts were not independently inspected or rehashed during this review.",
+      "required_correction": "Include directly accessible figure evidence and machine-readable marking, transfer, mesh-quality and test artifacts in the next handoff. Preserve the exact R1 numerical assets unless an independently identified numerical defect requires correction."
+    }
+  ],
+  "numerical_assessment": {
+    "n1_donor_rf2_kN": 4.178104169212716,
+    "hold_displacement_mm": 0.05753526875958086,
+    "hold_force_acceptance_relative_percent": 5.0,
+    "hold_force_acceptance_lower_kN": 3.96919896075208,
+    "hold_force_acceptance_upper_kN": 4.387009377673352,
+    "advance_target_displacement_mm": 0.06753526875958085,
+    "advance_endpoint_tolerance_mm": 0.0001,
+    "advance_endpoint_lower_mm": 0.06743526875958085,
+    "advance_endpoint_upper_mm": 0.06763526875958085,
+    "reported_donor_elements": 4671,
+    "reported_receiver_elements": 6360,
+    "additional_elements": 1689,
+    "element_count_increase_percent_approx": 36.16,
+    "interpretation": "The reported N2 refinement and transfer results are promising. The element-count increase is consistent with refinement but does not demonstrate computational savings against a uniformly fine reference. Fixed-load equilibrium, energy behaviour and connected crack propagation remain the decisive unresolved numerical questions.",
+    "CASE3_ENERGY_01": "OPEN"
+  },
+  "execution_authorization": {
+    "authorized": false,
+    "new_pbs_submissions_authorized": 0,
+    "cumulative_pbs_submissions_to_preserve": 113,
+    "n2_datacheck": "BLOCKED_PENDING_TARGETED_EXECUTION_CORRECTION",
+    "n2_solve": "BLOCKED",
+    "n3_to_n5": "DISABLED",
+    "automatic_retry": false,
+    "direct_qsub": false,
+    "frozen_physics_changes": false
+  },
+  "preserve_frozen_assets": {
+    "n1_donor_npz_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+    "case3_uel_v3_r2_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "shared_gp_engine_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "n2_receiver_canonical_mesh_sha256": "C4DA2F2E46EE62EFF6DA1EA78BDDD4661D10794385C28DD2CD27FD3AA76D9D53",
+    "n2_transferred_state_npz_sha256": "7E1AC46BBCDFC494B2C17F8BEC5F5182D93441059FFD1BAE8DF901829716FABF",
+    "n2_inp_sha256": "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690",
+    "historical_uel_assets": "UNCHANGED",
+    "job_1424916": "DO_NOT_TOUCH"
+  },
+  "priority": {
+    "level": "IMMEDIATE",
+    "reason": "The research freeze is 13 December 2026. The current critical path is reaching the first genuine N2 fixed-load re-equilibration and continuation result. Do not expand the research scope or introduce additional numerical formulations.",
+    "implementation_strategy": "Targeted Package 312 R2 correction using the existing adapter and execution infrastructure. Avoid another broad framework redesign."
+  },
+  "instruction": "Correct the directly identified R1 execution deadlock, strengthen the receipt and reservation bindings, complete the chronological energy output, and separate diagnostic acceptance from subsequent donor authorization. Preserve all frozen numerical assets and submit the corrected package for independent review before any live PBS submission.",
+  "next_instruction_to_antigravity": "Immediately prepare Package 312 R2 as a narrowly scoped offline correction with zero PBS submissions. First resolve REV312-R1-B01 by adding an explicit DATACHECK bootstrap state to the existing qualified Case 3 execution adapter; demonstrate with an end-to-end mocked scheduler and clean scratch directory that Invoke-Mode1Execution.ps1 reaches the first datacheck reservation without any pre-existing DAT output, while SOLVE remains blocked. Then resolve B02-B03 using mandatory authoritative reservation, predecessor PBS ID, manifest, receipt and scientific-review hash bindings. Resolve B04-B06 in the evaluator without altering the frozen UEL, transfer engine, mesh, transferred state, input deck or established force and residual thresholds. Demonstrate B07 scheduler exclusivity and supply the missing evidence under B08. Rerun the previously reported regression suites and add explicit positive and negative controls for every new blocker. Publish the exact test outputs, chronological energy audit schema, updated execution state machine, commit-pinned source files, figures and SHA-256 manifests. Preserve cumulative PBS count 113, automatic_retry=false and LIVE_N3_N5_ENABLED=False. Reconcile all eight findings in a new R2 readiness report and dispatch one fresh independent structured review requesting only M1_MC_C3_STAGE_N2_DC and the conditionally dependent M1_MC_C3_STAGE_N2_SOLVE under the existing two-submission maximum. No direct qsub, fabricated datacheck, stale receipt reuse, numerical asset modification, new benchmark, or N3-N5 preparation is permitted. Once the corrected pathway passes independent review, prioritize the actual N2 numerical result over further infrastructure expansion.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The N2 fixed-load reaction continuity, chronological energy discrepancy and forward connected crack growth remain experimentally unresolved because the qualified execution pathway contains a directly verified datacheck bootstrap deadlock and incomplete predecessor provenance bindings.",
+    "expected_numerical_result": "Deliver an offline-verified Package 312 R2 that permits exactly one authentic N2 datacheck from a clean execution directory and blocks the dependent solve until all genuine predecessor evidence passes. Preserve the subsequent numerical target of Hold RF2 between 3.969199 and 4.387009 kN at u2=0.05753526875958086 mm, followed by connected crack growth toward u2=0.06753526875958085 mm. Zero new PBS submissions during R2 correction.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED"
+  },
+  "review_limitations": "This was an independent static source-code and manifest review using the authenticated GitHub connector. The public GitHub URLs were inaccessible through ordinary browsing. No Abaqus execution, scheduler interaction, independent regression execution, binary asset rehashing or figure inspection was performed. The next_operation retains the request's previously established causal-evidence classification for bridge continuity; it does not constitute a fresh independent verification of the donor frame contents. The proposed corrections concern execution qualification, evidence integrity and scientific acceptance, not changes to the constitutive formulation.",
+  "completion_status": {
+    "R1_independent_review": "FINISHED",
+    "R1_execution_readiness": "REJECTED",
+    "method_c_n2_scientific_validation": "NOT_YET_ESTABLISHED",
+    "master_goal": "OPEN"
+  }
+}
