@@ -1546,6 +1546,58 @@ exit 1
             with self.assertRaises(ValueError):
                 prep._validate_incr_u_inp_strict(bad_dup_el, 6360, 6076)
 
+    def test_n1_res_audit_r1_strict_connected_and_active_metrics_regression(self):
+        """REV312-N1RES-LIVE-G01/G02: fail on legacy connected_elem_ids omission, enforce cardinality, report nonzero halo/core h."""
+        import importlib.util
+
+        mod_path = os.path.join(REPO_ROOT, "scripts", "validation", "audit_n1_res_1427007_streaming.py")
+        spec = importlib.util.spec_from_file_location("audit_n1_res_r1_test", mod_path)
+        aud = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(aud)
+
+        all_elems = {
+            1: [1, 2, 3, 4],
+            2: [3, 4, 5, 6],
+            3: [7, 8, 9, 10],
+        }
+        d_field = {
+            1: 0.9, 2: 0.85, 3: 0.72, 4: 0.65, 5: 0.2, 6: 0.1,
+            7: 0.60, 8: 0.10, 9: 0.05, 10: 0.02,
+        }
+        elem_h = {1: 0.11, 2: 0.12, 3: 0.18}
+        front_halo_set = {2, 3}
+        front_halo_above_half_l0 = {3}
+
+        # Positive control: nonzero connected cluster -> non-zero core h, connected halo broken, and total active halo broken
+        front_ok = {"connected_elements": [1, 2], "connected_elem_count": 2}
+        res = aud.extract_strict_connected_and_active_metrics(
+            front_ok, all_elems, d_field, elem_h, front_halo_set, front_halo_above_half_l0, thresh=0.5, l0_mm=0.285
+        )
+        self.assertEqual(res["conn_elems_sorted"], [1, 2])
+        self.assertEqual(res["active_elems_sorted"], [1, 2, 3])
+        self.assertEqual(res["conn_halo_broken_count"], 1)
+        self.assertEqual(res["conn_halo_broken_ids"], [2])
+        self.assertEqual(res["active_halo_broken_count"], 2)
+        self.assertEqual(res["active_halo_broken_ids"], [2, 3])
+        self.assertEqual(res["active_halo_broken_gt_half_l0_count"], 1)
+        self.assertAlmostEqual(res["conn_core_h_max_mm"], 0.12, places=12)
+        self.assertAlmostEqual(res["active_core_h_max_mm"], 0.18, places=12)
+        self.assertGreater(res["conn_core_h_max_mm"], 0.0)
+
+        # Regression negative control (the original G01/G02 bug): dict with legacy 'connected_elem_ids' without 'connected_elements' MUST fail
+        front_legacy_bug = {"connected_elem_ids": [1, 2], "connected_elem_count": 2}
+        with self.assertRaises(KeyError):
+            aud.extract_strict_connected_and_active_metrics(
+                front_legacy_bug, all_elems, d_field, elem_h, front_halo_set, front_halo_above_half_l0
+            )
+
+        # Cardinality mismatch negative control
+        front_mismatch = {"connected_elements": [1], "connected_elem_count": 2}
+        with self.assertRaises(ValueError):
+            aud.extract_strict_connected_and_active_metrics(
+                front_mismatch, all_elems, d_field, elem_h, front_halo_set, front_halo_above_half_l0
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
