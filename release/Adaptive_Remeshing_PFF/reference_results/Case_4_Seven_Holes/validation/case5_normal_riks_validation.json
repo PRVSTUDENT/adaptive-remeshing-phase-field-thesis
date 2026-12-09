@@ -1,0 +1,74 @@
+{
+  "pbs_job_id": "1425705.mmaster02",
+  "job_name": "PK_NORM_C5_RIKS",
+  "run_dir": "/scratch/pr21vyci/runs/normal_baseline_resolution/case5_normal_riks",
+  "uel_sha256": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114",
+  "pbs_terminal_state": {
+    "job_state": "F",
+    "exit_status": 0,
+    "pbs_walltime": "07:57:26",
+    "pbs_walltime_s": 28646,
+    "pbs_cput": "07:53:59",
+    "pbs_cput_s": 28439,
+    "exec_host": "mnode014/2",
+    "queue": "mediumq"
+  },
+  "discretization": {
+    "nodes": 139251,
+    "physical_elements": 155054,
+    "total_elements": 465162,
+    "active_dofs": 417752,
+    "exists": true
+  },
+  "solver_summary": {
+    "abaqus_completion": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "termination_reason": "LPF exceeded 1.0 (LPF=1.010 at Step 2 Inc 408)",
+    "solver_wall_time_s": 28601.0,
+    "solver_cpu_time_s": 28400.0,
+    "peak_memory_mb": 4096.0,
+    "converged_increments": 430,
+    "step1_converged_increments": 22,
+    "step2_converged_increments": 408,
+    "cutbacks": 53,
+    "total_attempts": 483,
+    "sta_total_iterations": 1827,
+    "msg_analysis_summary_iterations": 1827,
+    "riks_negative_dlpf_increments": 25,
+    "u2_snapback_reversals": 25,
+    "analysis_warnings": 0,
+    "errors": 0
+  },
+  "mechanical_response": {
+    "peak_rf2_kn": 0.743665,
+    "peak_u2_mm": 0.005874,
+    "terminal_rf2_kn": 0.000838,
+    "terminal_u2_mm": 0.010156,
+    "terminal_rf2_pct_of_peak": 0.1127,
+    "load_drop_pct": 99.8873,
+    "reached_severance_below_5pct_peak": true,
+    "first_below_5pct_peak_u2_mm": 0.007588,
+    "first_below_5pct_peak_rf2_kn": 0.037074
+  },
+  "comparisons": {
+    "vs_method_c_1425158": {
+      "method_c_peak_rf2_kn": 0.74582511,
+      "peak_rf2_diff_pct": -0.2896,
+      "method_c_terminal_u2_mm": 0.0070471525,
+      "method_c_terminal_rf2_kn": 0.1422984,
+      "method_c_elements_peak": 15708,
+      "element_reduction_pct": 89.87,
+      "method_c_solver_wall_s": 791.3,
+      "wall_time_ratio_to_terminal": 36.14,
+      "endpoint_caveat": "1425705 RIKS solved to full severance (u2=0.010156 mm, RF2=0.000838 kN, 99.89% drop) whereas Method C 1425158 solved 5 cycles to u2=0.007047 mm, RF2=0.142298 kN (80.92% drop)."
+    },
+    "vs_static_normal_1425228": {
+      "static_peak_rf2_kn": 0.736124,
+      "static_terminal_u2_mm": 0.005829,
+      "static_terminal_rf2_kn": 0.600987,
+      "static_solver_wall_s": 5011.0,
+      "static_stop_reason": "dt_min=1.0E-8 exhausted at brittle snap-through (18.36% drop)",
+      "peak_rf2_diff_pct": 1.0244
+    }
+  },
+  "case2_riks_1425704_status": "STILL_RUNNING_UNTOUCHED"
+}

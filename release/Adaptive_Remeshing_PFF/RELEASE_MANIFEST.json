@@ -1,0 +1,477 @@
+{
+  "schema": "SUPERVISOR_RELEASE_MANIFEST_V2_FOUR_BENCHMARKS",
+  "package_name": "Adaptive_Remeshing_PFF",
+  "classification": "SUPERVISOR_REVIEW_CANDIDATE",
+  "external_sharing_authorized": false,
+  "email_authorized": false,
+  "pbs_submissions_consumed": 0,
+  "benchmark_identity_mapping": {
+    "Case_1": "Case_1 (Mode-I edge-cracked plate)",
+    "Case_2": "Case_2 (Mode-I plate with off-axis hole)",
+    "Case_3": "Case_3 (Mode-I notched plate with 3 holes; historical_successful + improved_incremental + conventional)",
+    "Case_4_Seven_Holes": "Case_5 (Pandey & Kumar 2025 plate with 7 circular holes; verified from geometry source, distinct from 5-hole pilot)"
+  },
+  "packaged_artifact_count": 62,
+  "packaged_artifacts": [
+    {
+      "release_path": "uel/f42_mixed_uel_historical.for",
+      "source_repo_path": "models/computational_cost_analysis/case1/method_c/f42_mixed_uel.for",
+      "role": "uel_historical",
+      "bytes": 29722,
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    {
+      "release_path": "uel/f42_mixed_uel_v3_r2_constrained.for",
+      "source_repo_path": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+      "role": "uel_constrained_pkg304",
+      "bytes": 68471,
+      "sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
+    },
+    {
+      "release_path": "uel/f42_mixed_uel_v3_r2_incr_u.for",
+      "source_repo_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/f42_mixed_uel_v3_r2_incr_u.for",
+      "role": "uel_incr_u_r6",
+      "bytes": 72250,
+      "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    },
+    {
+      "release_path": "src/conformal_f1852_remesher.py",
+      "source_repo_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/conformal_f1852_remesher.py",
+      "role": "core_remesher",
+      "bytes": 27047,
+      "sha256": "E086F0906631D317543FE0230D09FC743CDD1D2B711ACC37C77F257FCC4284C0"
+    },
+    {
+      "release_path": "src/state_transfer_and_deck.py",
+      "source_repo_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/state_transfer_and_deck.py",
+      "role": "core_state_transfer",
+      "bytes": 35444,
+      "sha256": "9A5BE63A912596425F21B207960D8EAC5CC0D0C021D8C2436D24B0210B38E098"
+    },
+    {
+      "release_path": "src/isoparametric_gp_transfer.py",
+      "source_repo_path": "scripts/state_transfer/isoparametric_gp_transfer.py",
+      "role": "core_gp_transfer",
+      "bytes": 27747,
+      "sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1"
+    },
+    {
+      "release_path": "benchmarks/Case_1/case1_single_job_orchestrator.py",
+      "source_repo_path": "models/computational_cost_analysis/case1/method_c/case1_single_job_orchestrator.py",
+      "role": "case1_orchestrator",
+      "bytes": 57355,
+      "sha256": "722AD07B03CD360B6382998F5E3B1EE96BB73448C3542897E85497ED8B3776E7"
+    },
+    {
+      "release_path": "benchmarks/Case_1/generate_case1_adaptive_corridor_mesh.py",
+      "source_repo_path": "models/computational_cost_analysis/case1/method_c/generate_case1_adaptive_corridor_mesh.py",
+      "role": "case1_mesh_gen",
+      "bytes": 17634,
+      "sha256": "4ED5215B2961ACAC2F7F3008A432C412DCE2F8C26498D8AC1064D4FAFDD12EE3"
+    },
+    {
+      "release_path": "benchmarks/Case_1/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
+      "source_repo_path": "models/computational_cost_analysis/case1/method_c/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
+      "role": "case1_initial_inp",
+      "bytes": 366250,
+      "sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A"
+    },
+    {
+      "release_path": "reference_results/Case_1/initial_mesh/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
+      "source_repo_path": "models/computational_cost_analysis/case1/method_c/PK_METHOD_C_CASE1_COARSE_JOB1.inp",
+      "role": "case1_ref_initial_mesh",
+      "bytes": 366250,
+      "sha256": "6E671AB2444A478AEC0129EBF3B3EE44CC91FFC049FF18639CA3733B7AA8DD6A"
+    },
+    {
+      "release_path": "reference_results/Case_1/computational_cost/case1_cost_comparison.json",
+      "source_repo_path": "models/computational_cost_analysis/case1/case1_cost_comparison.json",
+      "role": "case1_cost",
+      "bytes": 5455,
+      "sha256": "E6C3E738CE25736C21547EEF0A6F9B3914013D808217BF1196BC65C6FE9A48FC"
+    },
+    {
+      "release_path": "reference_results/Case_1/computational_cost/case1_cost_comparison.csv",
+      "source_repo_path": "models/computational_cost_analysis/case1/case1_cost_comparison.csv",
+      "role": "case1_cost_csv",
+      "bytes": 902,
+      "sha256": "8033CE3CDE1E9AF6D6A831878794193D11434F7199EE3B68A464894CB6723791"
+    },
+    {
+      "release_path": "reference_results/Case_1/validation/METHOD_C_CASE1_FULL_RUN_SUMMARY.json",
+      "source_repo_path": "models/computational_cost_analysis/case1/method_c/METHOD_C_CASE1_FULL_RUN_SUMMARY.json",
+      "role": "case1_summary",
+      "bytes": 4090,
+      "sha256": "76D91CA730BB272E96CDB44511423446513E2A1C7D8E1B4B3993122218D03758"
+    },
+    {
+      "release_path": "reference_results/Case_1/energy_balance/case1_normal_uel_energy_balance.csv",
+      "source_repo_path": "models/computational_cost_analysis/case1/normal/uel_energy_balance.csv",
+      "role": "case1_energy",
+      "bytes": 54786,
+      "sha256": "754F1819372EF36F1C66D2413F8DD8993760FB6DF69FAE15ADCF362994B078D5"
+    },
+    {
+      "release_path": "reference_results/Case_1/raw_data/cases12_rf_curves.json",
+      "source_repo_path": "results/validation/post_meeting_dec2/cases12_rf_curves.json",
+      "role": "case1_rf_curves",
+      "bytes": 492334,
+      "sha256": "C38E3FA7630418365DC9A44182336693C60D2DF53A4ED507FC249752B68ECEB3"
+    },
+    {
+      "release_path": "reference_results/Case_1/animations/video_case1_geometry_bc_adaptive_remesh.mp4",
+      "source_repo_path": "docs/meetings/2026-12-02/videos/video_case1_geometry_bc_adaptive_remesh.mp4",
+      "role": "case1_video",
+      "bytes": 1217403,
+      "sha256": "1FC85007CE8D318FBF5B47BA05B016C76774DC9A598A14DB31B3B83BC2CBB442"
+    },
+    {
+      "release_path": "benchmarks/Case_2/case2_single_job_orchestrator.py",
+      "source_repo_path": "models/computational_cost_analysis/case2/method_c/case2_single_job_orchestrator.py",
+      "role": "case2_orchestrator",
+      "bytes": 58174,
+      "sha256": "A060C9DE169DB0C179050769CE6A75F5DE63B62B29CB688B92715E7B0C8EC06D"
+    },
+    {
+      "release_path": "benchmarks/Case_2/generate_case2_adaptive_corridor_mesh.py",
+      "source_repo_path": "models/computational_cost_analysis/case2/method_c/generate_case2_adaptive_corridor_mesh.py",
+      "role": "case2_mesh_gen",
+      "bytes": 15143,
+      "sha256": "48A1A39A86056ACA7F6879FCE52B00B2B38A2980E7B3ACB7BF03532F5668C276"
+    },
+    {
+      "release_path": "benchmarks/Case_2/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+      "source_repo_path": "models/computational_cost_analysis/case2/method_c/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+      "role": "case2_initial_inp",
+      "bytes": 372113,
+      "sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD"
+    },
+    {
+      "release_path": "reference_results/Case_2/initial_mesh/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+      "source_repo_path": "models/computational_cost_analysis/case2/method_c/PK_METHOD_C_CASE2_COARSE_JOB1.inp",
+      "role": "case2_ref_initial_mesh",
+      "bytes": 372113,
+      "sha256": "66D241154D4F5055301D58DFD8E971818C01BF998B5DC6D6708178B1E17FB0BD"
+    },
+    {
+      "release_path": "reference_results/Case_2/computational_cost/case2_cost_comparison.json",
+      "source_repo_path": "models/computational_cost_analysis/case2/case2_cost_comparison.json",
+      "role": "case2_cost",
+      "bytes": 6335,
+      "sha256": "F9C128CB3531AFC49DC3E6C1E78E6602FC8B1A2D4BE104D17600C62D0455964B"
+    },
+    {
+      "release_path": "reference_results/Case_2/computational_cost/case2_cost_comparison.csv",
+      "source_repo_path": "models/computational_cost_analysis/case2/case2_cost_comparison.csv",
+      "role": "case2_cost_csv",
+      "bytes": 1143,
+      "sha256": "C7BAD08E089A69363BEA1DD894D377D4844FAC9061E5F00064C08FADAE0A98CD"
+    },
+    {
+      "release_path": "reference_results/Case_2/validation/METHOD_C_CASE2_FULL_RUN_SUMMARY.json",
+      "source_repo_path": "models/computational_cost_analysis/case2/method_c/METHOD_C_CASE2_FULL_RUN_SUMMARY.json",
+      "role": "case2_summary",
+      "bytes": 4255,
+      "sha256": "B66E03055AE0EF5B55106F0154DDB8D80BA42F18C779097F9E8A84859BF34351"
+    },
+    {
+      "release_path": "reference_results/Case_2/raw_data/cases12_rf_curves.json",
+      "source_repo_path": "results/validation/post_meeting_dec2/cases12_rf_curves.json",
+      "role": "case2_rf_curves",
+      "bytes": 492334,
+      "sha256": "C38E3FA7630418365DC9A44182336693C60D2DF53A4ED507FC249752B68ECEB3"
+    },
+    {
+      "release_path": "reference_results/Case_2/animations/video_case2_geometry_bc_adaptive_remesh.mp4",
+      "source_repo_path": "docs/meetings/2026-12-02/videos/video_case2_geometry_bc_adaptive_remesh.mp4",
+      "role": "case2_video",
+      "bytes": 676392,
+      "sha256": "7637A11826DC20467814B51C18708D4D80D5FBA5F9FBEA2B917F507BEE80EC7B"
+    },
+    {
+      "release_path": "benchmarks/Case_3/historical_successful/case3_single_job_orchestrator.py",
+      "source_repo_path": "models/computational_cost_analysis/case3/method_c/case3_single_job_orchestrator.py",
+      "role": "case3_hist_orchestrator",
+      "bytes": 97076,
+      "sha256": "8B995373ACFE7796A369D3C6C35477E11D609ABD4A3B46BC744EF531E5186341"
+    },
+    {
+      "release_path": "benchmarks/Case_3/historical_successful/generate_case3_adaptive_corridor_mesh.py",
+      "source_repo_path": "models/computational_cost_analysis/case3/method_c/generate_case3_adaptive_corridor_mesh.py",
+      "role": "case3_hist_mesh_gen",
+      "bytes": 24670,
+      "sha256": "532B50D6746F6136B21151626C35B7C72B029B518F87E24864F496ADF2542CDE"
+    },
+    {
+      "release_path": "reference_results/Case_3/computational_cost/case3_cost_comparison.json",
+      "source_repo_path": "models/computational_cost_analysis/case3/case3_cost_comparison.json",
+      "role": "case3_cost",
+      "bytes": 4034,
+      "sha256": "37C6EBE097E452955702E0AD5D1D4BF74C7D03F6F2E59B63F328D6BBDF892157"
+    },
+    {
+      "release_path": "reference_results/Case_3/computational_cost/case3_cost_comparison.csv",
+      "source_repo_path": "models/computational_cost_analysis/case3/case3_cost_comparison.csv",
+      "role": "case3_cost_csv",
+      "bytes": 993,
+      "sha256": "7404C8963FD89B95E23894ABC9C66DCE8BB123EED04FDDC91B36974DE5F98339"
+    },
+    {
+      "release_path": "reference_results/Case_3/validation/case3_historical_w15_metrics.json",
+      "source_repo_path": "results/validation/post_meeting_dec2/case3_sensitivity_w15_metrics.json",
+      "role": "case3_hist_w15_metrics",
+      "bytes": 52993,
+      "sha256": "5D384FDC15A35B2F82F5D602E5CA59716467FB00C486D31DF8F9E5C23801D776"
+    },
+    {
+      "release_path": "reference_results/Case_3/initial_mesh/PK_C3_STAGE_N1_C0_CONSTR.inp",
+      "source_repo_path": "results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR.inp",
+      "role": "case3_improved_n1_mesh",
+      "bytes": 5419732,
+      "sha256": "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2"
+    },
+    {
+      "release_path": "reference_results/Case_3/validation/ctrl_a_1426917_scientific_audit.json",
+      "source_repo_path": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_scientific_audit.json",
+      "role": "case3_improved_1426917_audit",
+      "bytes": 7453,
+      "sha256": "EC10D511BDD8E0608FD3B29C8AB85F4F7CDE3DD983235C64A4C07C953C61F2D5"
+    },
+    {
+      "release_path": "reference_results/Case_3/energy_balance/ctrl_a_1426917_chronological_curve.csv",
+      "source_repo_path": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_chronological_curve.csv",
+      "role": "case3_improved_1426917_energy",
+      "bytes": 86971,
+      "sha256": "5AA83789023B0A73F1DEE789D81D378DDB18C14E6C278AC8C0F356130D6E18FA"
+    },
+    {
+      "release_path": "reference_results/Case_3/raw_data/ctrl_a_1426917_hold_and_terminal_fields.npz",
+      "source_repo_path": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_hold_and_terminal_fields.npz",
+      "role": "case3_improved_1426917_fields",
+      "bytes": 247517,
+      "sha256": "3AA76B2C7657069A399CD54B99142B992A37DB5C73BB6655746BD8DECB73B504"
+    },
+    {
+      "release_path": "reference_results/Case_3/load_displacement/fig_ctrl_a_1426917_hold_identity_and_riks_advance.png",
+      "source_repo_path": "results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_hold_identity_and_riks_advance.png",
+      "role": "case3_fig_1426917_curve",
+      "bytes": 542862,
+      "sha256": "2615EF3B550DD2E736DFB91892B4BE58C0D3696E6944426A0F2E698531B6259E"
+    },
+    {
+      "release_path": "reference_results/Case_3/phase_field_damage/fig_ctrl_a_1426917_damage_propagation.png",
+      "source_repo_path": "results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_damage_propagation.png",
+      "role": "case3_fig_1426917_damage",
+      "bytes": 956146,
+      "sha256": "A1B4516185802533EF4FC5AF883C9A8587ADFE94FA1BB9D98A9DCCCB87898CED"
+    },
+    {
+      "release_path": "reference_results/Case_3/remesh_before_after/fig_n1_to_n2_mesh_refinement_comparison.png",
+      "source_repo_path": "results/figures/method_c_case3_n2/fig_n1_to_n2_mesh_refinement_comparison.png",
+      "role": "case3_fig_n1_n2_remesh",
+      "bytes": 1915218,
+      "sha256": "759F4445F5FAF041A21CC0594390A98F35E731B8516E247F6A318002B96AB99C"
+    },
+    {
+      "release_path": "reference_results/Case_3/adaptive_meshes/fig_n0_res_geometric_notch_donor_mesh.png",
+      "source_repo_path": "results/figures/method_c_case3_ctrl_a/fig_n0_res_geometric_notch_donor_mesh.png",
+      "role": "case3_fig_n0_res_mesh",
+      "bytes": 1121255,
+      "sha256": "F06EBFE3050C88C017CD1354C87379EEC57019C9E0638A629A370368D8EBBF0E"
+    },
+    {
+      "release_path": "reference_results/Case_3/animations/video_case3_adaptive_vs_narrow_normal_odb_comparison.mp4",
+      "source_repo_path": "docs/meetings/2026-12-02/videos/video_case3_adaptive_vs_narrow_normal_odb_comparison.mp4",
+      "role": "case3_hist_video_comp",
+      "bytes": 1153150,
+      "sha256": "F31A362D1085E029AFCC2E7EE23AA2E257B6787D4F1BE2FE26EDA76022067AA0"
+    },
+    {
+      "release_path": "benchmarks/Case_4_Seven_Holes/case5_single_job_orchestrator.py",
+      "source_repo_path": "models/computational_cost_analysis/case5/method_c/case5_single_job_orchestrator.py",
+      "role": "case4_7hole_orchestrator",
+      "bytes": 58587,
+      "sha256": "C55FC4F62B7C0B23FA8ECCF0A814B9D45FD24AB9A9EC937493C011AB4A8A7C24"
+    },
+    {
+      "release_path": "benchmarks/Case_4_Seven_Holes/generate_case5_adaptive_corridor_mesh.py",
+      "source_repo_path": "models/computational_cost_analysis/case5/method_c/generate_case5_adaptive_corridor_mesh.py",
+      "role": "case4_7hole_mesh_gen",
+      "bytes": 10479,
+      "sha256": "C5ED0E45FCF444D6D5DF7CADF9E13884F79019F50E0032BBF7A24DF5693832D4"
+    },
+    {
+      "release_path": "benchmarks/Case_4_Seven_Holes/PK_METHOD_C_CASE5_COARSE_JOB1.inp",
+      "source_repo_path": "models/computational_cost_analysis/case5/method_c/PK_METHOD_C_CASE5_COARSE_JOB1.inp",
+      "role": "case4_7hole_initial_inp",
+      "bytes": 328835,
+      "sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D"
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/initial_mesh/PK_METHOD_C_CASE5_COARSE_JOB1.inp",
+      "source_repo_path": "models/computational_cost_analysis/case5/method_c/PK_METHOD_C_CASE5_COARSE_JOB1.inp",
+      "role": "case4_7hole_ref_mesh",
+      "bytes": 328835,
+      "sha256": "464E559D36279E103AEDF3193A9EFCB458459EE68584192772E38C9CC7E1F30D"
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/computational_cost/case5_cost_comparison.json",
+      "source_repo_path": "models/computational_cost_analysis/case5/case5_cost_comparison.json",
+      "role": "case4_7hole_cost",
+      "bytes": 3563,
+      "sha256": "7255F22937F706B92A0390ED655508053ADE2008E00BE13E0C3D908C5D7F7E3E"
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/computational_cost/case5_cost_comparison.csv",
+      "source_repo_path": "models/computational_cost_analysis/case5/case5_cost_comparison.csv",
+      "role": "case4_7hole_cost_csv",
+      "bytes": 955,
+      "sha256": "291BA1C111809D71CB2994FB7F66A0941A4B5E56EB46CA44DCFB3CA3CEB5153D"
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/validation/case5_normal_riks_validation.json",
+      "source_repo_path": "results/validation/normal_baseline_resolution/case5_normal_riks_validation.json",
+      "role": "case4_7hole_riks_val",
+      "bytes": 2675,
+      "sha256": "D225AD897771FC614515502E2EAAF52F5130804E9300DAE0A68EEAFBC808AF31"
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/raw_data/case5_riks_vs_method_c_bundle.json",
+      "source_repo_path": "results/validation/normal_baseline_resolution/case5_riks_vs_method_c_bundle.json",
+      "role": "case4_7hole_rf_bundle",
+      "bytes": 56519,
+      "sha256": "4C62DBB3E466D351031D20A494FD2E4E9F231C53B76828CE84BEE49B670CC5F1"
+    },
+    {
+      "release_path": "reference_results/Case_4_Seven_Holes/animations/video_case5_geometry_bc_adaptive_remesh.mp4",
+      "source_repo_path": "docs/meetings/2026-12-02/videos/video_case5_geometry_bc_adaptive_remesh.mp4",
+      "role": "case4_7hole_video",
+      "bytes": 769885,
+      "sha256": "9CA7FC8CCA12D857C69FE3D1DB29CE0AAB7806801D80C53C5B41F8A956C4ED3C"
+    },
+    {
+      "release_path": "config/case1_mode1.json",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "benchmark_config",
+      "bytes": 907,
+      "sha256": "EDD2E551D258A45437D6E2DDFB54D3315702CE0554F85B2656C62633C69B8B11"
+    },
+    {
+      "release_path": "config/case2_off_axis_hole.json",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "benchmark_config",
+      "bytes": 994,
+      "sha256": "F38C743B27AA5532407AB43095C873D528556AE16C38E18C71C70CA6EBC94C7F"
+    },
+    {
+      "release_path": "config/case3_notch_holes.json",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "benchmark_config",
+      "bytes": 1750,
+      "sha256": "5CBBF2D17B8A42609B9EE5F4FDFC3B743D236B41A93D1070319F1BBD41334846"
+    },
+    {
+      "release_path": "config/case4_seven_holes.json",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "benchmark_config",
+      "bytes": 1353,
+      "sha256": "0238666C04C30AF3F8CCCAA267B60B1FEEB4F3ECA367D2E948357EC8E93E9B58"
+    },
+    {
+      "release_path": "visualization/extract_results.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "visualization_pipeline",
+      "bytes": 1831,
+      "sha256": "02896C170C5D80006BB741754535B42924E9F428EB768FCE03DE84FF71DF5E44"
+    },
+    {
+      "release_path": "visualization/generate_mesh_images.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "visualization_pipeline",
+      "bytes": 3382,
+      "sha256": "6D739D8DCF4039B8E2BADA2B4E3999C04C9A58A36B1C4930A4383A5C0CE9AB46"
+    },
+    {
+      "release_path": "visualization/generate_damage_contours.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "visualization_pipeline",
+      "bytes": 1909,
+      "sha256": "CFE343AECCCD848E6632C7A12D5B67514A4B952544D40059A8144F833B783E98"
+    },
+    {
+      "release_path": "visualization/generate_comparison_plots.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "visualization_pipeline",
+      "bytes": 1331,
+      "sha256": "2F007108F0DEA705034467F5CD3AAD3291FECD4B2199268B42D844BF7A4C0DD1"
+    },
+    {
+      "release_path": "visualization/generate_energy_balance.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "visualization_pipeline",
+      "bytes": 3158,
+      "sha256": "7AD112D63AFB6FAA699DFDF0F1AE5F3A9A91D2FB4107AE97B1BAC9CFCBD47152"
+    },
+    {
+      "release_path": "visualization/generate_animation.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "visualization_pipeline",
+      "bytes": 1634,
+      "sha256": "52FB95BD9E7986BC5A9F2D84D917CA6A5C284C6D983FF60433BC272C528FA5BE"
+    },
+    {
+      "release_path": "visualization/generate_all_visualizations.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "visualization_pipeline",
+      "bytes": 4916,
+      "sha256": "5BC183202AF3B6073614BDC8BCDC287EE3845AFFDCE54374FCA3CF6D0E657234"
+    },
+    {
+      "release_path": "visualization/README.md",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "visualization_pipeline",
+      "bytes": 870,
+      "sha256": "D00E37C7F15694DBD6F050F35579652A5D68273C05C59B01A932AFF81BD1A25C"
+    },
+    {
+      "release_path": "run_benchmark.py",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "cli_runner",
+      "bytes": 4410,
+      "sha256": "72ED62B4DCDFE6450EFB626834C2227668EB6AC75EDF5FA806417F56794DF113"
+    },
+    {
+      "release_path": "README.md",
+      "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
+      "role": "documentation",
+      "bytes": 1394,
+      "sha256": "444D4FB1EEFDA3BA65417D886B86DEC35B3BEB92CE1333DB8A7233E5F938711D"
+    }
+  ],
+  "missing_artifact_checklist": [
+    {
+      "benchmark": "Case_2",
+      "artifact": "energy_balance CSV",
+      "status": "MISSING_IN_HISTORICAL_ARCHIVE",
+      "note": "Historical Case 2 HPC runs 1425064/1425355 did not retain uel_energy_balance.csv in repo; raw ODBs on cluster scratch if recoverable."
+    },
+    {
+      "benchmark": "Case_4_Seven_Holes (Internal Case_5)",
+      "artifact": "energy_balance CSV",
+      "status": "MISSING_IN_HISTORICAL_ARCHIVE",
+      "note": "Historical Case 5 runs 1424423/1425705 did not archive uel_energy_balance.csv locally; explicitly marked unavailable rather than fabricated."
+    },
+    {
+      "benchmark": "Case_3 (historical_successful)",
+      "artifact": "full_8.8MB_video_case3_geometry_bc_adaptive_remesh.mp4",
+      "status": "DEFERRED_FOR_RELEASE_ZIP_PACKAGING",
+      "note": "Preserved in docs/meetings/2026-12-02/videos/ (8.81 MB) and linked for final release archive to avoid duplicate large binary in git."
+    },
+    {
+      "benchmark": "ALL",
+      "artifact": "manuals/*.pdf (Installation, User, Technical, Benchmark)",
+      "status": "QUEUED_IN_NEXT_BUILD_STEP",
+      "note": "Planned for generation while M1_MC_C3_N0_RES_SOLVE executes on HPC."
+    }
+  ]
+}

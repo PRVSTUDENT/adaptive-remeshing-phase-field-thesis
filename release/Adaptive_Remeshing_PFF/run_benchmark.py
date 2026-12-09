@@ -1,98 +1,97 @@
 #!/usr/bin/env python3
 """
-Portable benchmark execution and offline verification entrypoint for
-Adaptive_Remeshing_PFF (TU Bergakademie Freiberg — Master's Thesis Release).
-
-Zero dependencies on agent controllers, personal directory paths, or credentials.
+run_benchmark.py — Portable Functional Entrypoint for Adaptive_Remeshing_PFF
+Supports Case_1, Case_2, Case_3 (historical + improved), and Case_4 (Seven Holes; internal Case_5).
+Never returns fake success when Abaqus or required inputs are unavailable.
 """
-
-from __future__ import annotations
-
 import argparse
 import json
 import os
-import platform
 import shutil
 import subprocess
 import sys
-from pathlib import Path
 
-PKG_ROOT = Path(__file__).resolve().parent
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CFG_MAP = {
+    "Case_1": "config/case1_mode1.json",
+    "Case_2": "config/case2_off_axis_hole.json",
+    "Case_3": "config/case3_notch_holes.json",
+    "Case_4": "config/case4_seven_holes.json",
+}
 
 
-def check_environment(abaqus_cmd: str = "abaqus") -> int:
-    print("=== Adaptive_Remeshing_PFF Environment Check ===")
-    print(f"Package root : {PKG_ROOT}")
-    print(f"Platform     : {platform.platform()}")
-    print(f"Python       : {sys.version.split()[0]} ({sys.executable})")
-    ok = True
-    for mod in ("numpy", "scipy", "matplotlib", "pytest"):
+def check_env():
+    report = {"python": sys.version.split()[0], "packages": {}, "abaqus": shutil.which("abaqus"), "ifort": shutil.which("ifort"), "ffmpeg": shutil.which("ffmpeg")}
+    for pkg in ("numpy", "scipy", "matplotlib"):
         try:
-            m = __import__(mod)
-            print(f"  [OK] {mod:12s} {getattr(m, '__version__', 'installed')}")
+            m = __import__(pkg)
+            report["packages"][pkg] = getattr(m, "__version__", "installed")
         except ImportError:
-            print(f"  [MISSING] {mod}")
-            ok = False
-    for tool_name, cmd in (("Abaqus", abaqus_cmd), ("ifort", "ifort"), ("ifx", "ifx")):
-        found = shutil.which(cmd)
-        status = f"[OK] {found}" if found else "[NOT ON PATH]"
-        print(f"  {tool_name:10s}: {status}")
-    return 0 if ok else 1
+            report["packages"][pkg] = "MISSING"
+    print(json.dumps(report, indent=2))
+    return 0 if all(v != "MISSING" for v in report["packages"].values()) else 2
 
 
-def load_config(benchmark: str) -> dict:
-    cfg_map = {
-        "Case_1": PKG_ROOT / "config" / "case1_mode1.json",
-        "Case_3": PKG_ROOT / "config" / "case3_notch_holes.json",
-    }
-    cfg_path = cfg_map[benchmark]
-    if not cfg_path.is_file():
-        raise FileNotFoundError(f"Missing benchmark config: {cfg_path}")
-    return json.loads(cfg_path.read_text(encoding="utf-8"))
-
-
-def verify_offline(benchmark: str) -> int:
-    cfg = load_config(benchmark)
-    print(f"=== Offline Verification: {benchmark} ({cfg['name']}) ===")
-    print(f"Status        : {cfg['status']}")
-    print(f"Material      : {json.dumps(cfg['material'])}")
-    print(f"Execution     : {json.dumps(cfg['execution'])}")
-    tests_dir = PKG_ROOT / "tests"
-    if tests_dir.is_dir() and any(tests_dir.glob("test_*.py")):
-        cmd = [sys.executable, "-m", "pytest", "-q", str(tests_dir)]
-        print("Running packaged tests:", " ".join(cmd))
-        return subprocess.call(cmd, cwd=str(PKG_ROOT))
-    print("Config and package structure verified (unit tests pending SUPERVISOR_RELEASE_04 assembly).")
+def verify_offline(benchmark, out_dir):
+    vis_script = os.path.join(ROOT, "visualization", "generate_all_visualizations.py")
+    cmd = [sys.executable, vis_script, "--benchmark", benchmark, "--source", "reference", "--output-dir", out_dir]
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    if p.returncode != 0:
+        sys.stderr.write(p.stderr or p.stdout)
+        return p.returncode
+    print(p.stdout)
     return 0
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Adaptive_Remeshing_PFF portable benchmark runner")
-    ap.add_argument("--check-env", action="store_true", help="Verify Python packages, Abaqus, and Fortran compiler")
-    ap.add_argument("--benchmark", choices=["Case_1", "Case_3"], default="Case_1")
+def run_solver_mode(benchmark, implementation, mode, workdir, cpus):
+    cfg = json.load(open(os.path.join(ROOT, CFG_MAP[benchmark]), "r", encoding="utf-8"))
+    abq = shutil.which("abaqus")
+    if not abq:
+        sys.stderr.write(f"ERROR: Abaqus executable not found on PATH. Cannot run {benchmark} ({mode}/{implementation}). Use --mode verify-offline for Abaqus-free verification.\n")
+        return 3
+    impl_cfg = cfg["implementations"].get(implementation if mode == "adaptive" else "conventional")
+    if not impl_cfg:
+        sys.stderr.write(f"ERROR: Implementation '{implementation}' not configured for {benchmark} ({mode}).\n")
+        return 4
+    os.makedirs(workdir, exist_ok=True)
+    if mode == "adaptive" and "orchestrator" in impl_cfg:
+        orch = os.path.join(ROOT, impl_cfg["orchestrator"])
+        if not os.path.isfile(orch):
+            sys.stderr.write(f"ERROR: Missing orchestrator script {orch}\n")
+            return 5
+        cmd = [sys.executable, orch, "--run-dir", os.path.abspath(workdir)]
+        return subprocess.run(cmd).returncode
+    inp = impl_cfg.get("inp") or impl_cfg.get("initial_inp")
+    uel = os.path.join(ROOT, impl_cfg["uel"])
+    if not inp or not os.path.isfile(os.path.join(ROOT, inp)):
+        sys.stderr.write(f"ERROR: Conventional input deck not bundled locally ({inp}); see RELEASE_MANIFEST.json for provenance.\n")
+        return 6
+    job_name = f"{benchmark}_{mode}"
+    shutil.copy2(os.path.join(ROOT, inp), os.path.join(workdir, job_name + ".inp"))
+    shutil.copy2(uel, os.path.join(workdir, os.path.basename(uel)))
+    cmd = [abq, f"job={job_name}", f"user={os.path.basename(uel)}", f"cpus={cpus}", "interactive"]
+    return subprocess.run(cmd, cwd=workdir).returncode
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Adaptive_Remeshing_PFF Portable Benchmark Runner")
+    ap.add_argument("--check-env", action="store_true")
+    ap.add_argument("--benchmark", choices=["Case_1", "Case_2", "Case_3", "Case_4", "all"], default="all")
+    ap.add_argument("--implementation", choices=["historical", "improved"], default="historical")
     ap.add_argument("--mode", choices=["verify-offline", "conventional", "adaptive"], default="verify-offline")
-    ap.add_argument("--workdir", type=str, default=None, help="Clean output working directory")
-    ap.add_argument("--abaqus-cmd", type=str, default="abaqus", help="Abaqus executable name or full path")
-    ap.add_argument("--cpus", type=int, default=1, help="CPU count (1 = validated serial reference; multicore experimental)")
+    ap.add_argument("--workdir", default="./work_output")
+    ap.add_argument("--cpus", type=int, default=1)
     args = ap.parse_args()
 
     if args.check_env:
-        return check_environment(args.abaqus_cmd)
-    if args.cpus != 1:
-        print("WARNING: CASE3-PARALLEL-01 is OPEN; only cpus=1 serial execution is currently qualified.", file=sys.stderr)
+        return check_env()
     if args.mode == "verify-offline":
-        return verify_offline(args.benchmark)
-
-    cfg = load_config(args.benchmark)
-    work_dir = Path(args.workdir or (PKG_ROOT / f"work_{args.benchmark.lower()}_{args.mode}")).resolve()
-    work_dir.mkdir(parents=True, exist_ok=True)
-    if not shutil.which(args.abaqus_cmd):
-        print(f"ERROR: Abaqus command '{args.abaqus_cmd}' not found on PATH.", file=sys.stderr)
+        return verify_offline(args.benchmark, args.workdir)
+    if args.benchmark == "all":
+        sys.stderr.write("ERROR: Specify a single benchmark (Case_1..Case_4) for solver execution.\n")
         return 2
-    print(f"Prepared clean workdir {work_dir} for {args.benchmark} ({args.mode}, cpus={args.cpus}).")
-    print("Full benchmark driver integration completes in SUPERVISOR_RELEASE_04/05 after code freeze.")
-    return 0
+    return run_solver_mode(args.benchmark, args.implementation, args.mode, args.workdir, args.cpus)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

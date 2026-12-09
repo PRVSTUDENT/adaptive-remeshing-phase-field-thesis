@@ -1,0 +1,199 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-CTRLA1426917-REVIEW-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "handoff_id":  "HND-METHODC-CASE3-PKG312-CTRLA1426917-REVIEW-20261209-001",
+    "correlation_id":  "HND-METHODC-CASE3-PKG312-CTRLA1426917-REVIEW-20261209-001",
+    "in_reply_to":  "HND-METHODC-CASE3-PKG312-DC1426912-REVIEW-20261209-001",
+    "task_id":  "METHOD-C-CASE3-CTRL-A-SOLVE-20261209",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method":  "METHOD_C",
+    "operation":  "method_c_phase2_transfer_reequilibration",
+    "commit_sha":  "696c2109f390d7b06751447e1ad58c382a8de62e",
+    "branch":  "main",
+    "repository":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "completed_live_solve_1426917":  {
+                                         "pbs_job_id":  "1426917.mmaster02",
+                                         "job_name":  "M1_MC_C3_CTRL_A_SOLVE",
+                                         "reservation_id":  "RES-M1C3-N2-95D0E4F374BE-M1_MC_C3_CTRL_A_SOLVE",
+                                         "unchanged_manifest_sha256":  "95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69",
+                                         "scheduler_state":  "F",
+                                         "exit_status":  0,
+                                         "exec_host":  "mnode098/0",
+                                         "cput":  "00:06:33",
+                                         "walltime":  "00:06:53",
+                                         "mem_kb":  2704204,
+                                         "cumulative_pbs_submissions":  120,
+                                         "accepted_increments":  301,
+                                         "cutbacks":  0,
+                                         "sta_completed_successfully":  true,
+                                         "hold_step1_inc1":  {
+                                                                 "hold_gate_passed":  true,
+                                                                 "equilibrium_iterations":  1,
+                                                                 "u2_rp_mm":  0.057535268759580857,
+                                                                 "hold_u2_err_mm":  0,
+                                                                 "rf2_rp_kN":  4.17810416921272,
+                                                                 "donor_rf2_kN":  4.1781041692127161,
+                                                                 "hold_force_diff_pct":  8.5031716178343678E-14,
+                                                                 "e_elas_kNmm":  0.12019417,
+                                                                 "e_frac_kNmm":  0.0099871233,
+                                                                 "raw_damage_range":  [
+                                                                                          2.3885990621385965E-26,
+                                                                                          1
+                                                                                      ],
+                                                                 "max_free_mech_kN":  1.2435798918408736E-14,
+                                                                 "stationarity_inf_kNmm":  3.1340219048409113E-17,
+                                                                 "phi_inf_kNmm":  4.4408920985006262E-15
+                                                             },
+                                         "advance_step2_300incs":  {
+                                                                       "adv_residuals_ok":  true,
+                                                                       "adv_coverage_ok":  true,
+                                                                       "adv_irrev_ok":  true,
+                                                                       "hist_monotonic_ok":  true,
+                                                                       "spatial_growth_passed":  true,
+                                                                       "adv_endpoint_passed":  false,
+                                                                       "terminal_u2_rp_mm":  0.060659476932715554,
+                                                                       "terminal_rf2_rp_kN":  4.239241775174702,
+                                                                       "peak_rf2_inc":  151,
+                                                                       "peak_rf2_kN":  4.2570570973888744,
+                                                                       "snapback_reversal_increments":  "Inc 204-215 negative dLPF traversed smoothly with 0 cutbacks",
+                                                                       "connected_tip_x_hold_to_term_mm":  [
+                                                                                                               12.3172703,
+                                                                                                               13.2602949
+                                                                                                           ],
+                                                                       "delta_connected_tip_x_mm":  0.9430246,
+                                                                       "connected_d_ge_05_elems_hold_to_term":  [
+                                                                                                                    55,
+                                                                                                                    63
+                                                                                                                ],
+                                                                       "worst_case_residuals_all_301_incs":  {
+                                                                                                                 "max_free_mech_kN":  9.4610083656299082E-11,
+                                                                                                                 "max_dirichlet_rf_kN":  4.2466030691912238E-15,
+                                                                                                                 "max_rp_coupling_kN":  2.9309887850104133E-14,
+                                                                                                                 "max_mpc_err_mm":  0,
+                                                                                                                 "max_stationarity_kNmm":  1.4711890961612131E-10,
+                                                                                                                 "max_phi_inf_kNmm":  1.2893312459349993E-10,
+                                                                                                                 "max_feas_viol":  1.2893312459349993E-10
+                                                                                                             },
+                                                                       "honest_limitations":  [
+                                                                                                  "INC=300 cap terminated Step-2 RIKS cleanly at u2=0.06065948 mm (+0.003124 mm past Hold) before +0.01 mm target 0.06753527 mm; production RIKS Advance decks will use INC=1200.",
+                                                                                                  "3 intermediate increments logged floating-point roundoff undershoot on intact nodes: (2,19) -2.003e-25, (2,22) -5.161e-25, (2,215) -1.700e-23 (identical in nature to N1 -1.42e-24), while Hold (1,1) [2.39e-26,1.0] and Terminal (2,300) [3.22e-26,1.0] satisfied exact [0,1].",
+                                                                                                  "CASE3-ENERGY-01 remains OPEN: advance_signed_w_ext=0.013196928 kNmm, advance_abs_w_ext=0.013352230 kNmm, advance_dE_tot=0.012943216 kNmm, advance_signed_gap=+0.000253712 kNmm (1.900% of abs work, 0.177% of E_term), chain_closure_error=0.0."
+                                                                                              ]
+                                                                   },
+                                         "audit_json_sha256":  "EC10D511BDD8E0608FD3B29C8AB85F4F7CDE3DD983235C64A4C07C953C61F2D5"
+                                     },
+    "closed_gates_and_tests":  {
+                                   "REV312_R6_G02":  "Closed in prepare_case3_r5_incr_u_candidates.py (U13 header check + duplicate NODE/ELEMENT/INITIAL_CONDITIONS ID rejection) with unit test test_r6_g02_strict_validator_rejects_missing_u13_and_duplicate_ids.",
+                                   "pytest_pkg312":  "13/13 PASSED (tests/unit/test_case3_package312_n2_n3_hpc.py)",
+                                   "ps1_bridge_suites":  "49/49 PASSED (test_bridge_research_contract.ps1) + ALL PASS (test_bridge_thesis_review.ps1)",
+                                   "supervisor_release_progress":  "SUPERVISOR_RELEASE_01 inventory + SUPERVISOR_RELEASE_02 clean scaffold under release/Adaptive_Remeshing_PFF/ verified via --check-env and --mode verify-offline (0 PBS submissions, zero external sharing)."
+                               },
+    "proposed_n0_res_production_donor":  {
+                                             "scientific_rationale":  "Retroactively refining the under-resolved 4,671-elem N1 donor (h/l0=2.3-3.5 at tip x=12.32 mm) reduces Bourdin toughening 1+h/(2*l0) by -34%, causing an intrinsic -12.04% coupled Hold drop. Starting from isotropic geometric notch refinement R_notch=3.0 mm around known geometric notch (10,70) mm (zero future crack corridor, h/l0=0.4787\u003c=0.5) and remeshing causally while the tip remains resolved reduces coupled Hold RF2 discontinuity by 24x to -0.5076% offline (10,643 -\u003e 11,403 elems, +760 elems, 100% GP coverage, 0 fallbacks, 6 iters).",
+                                             "offline_proof_json_sha256":  "6FEA227292F4F77B0E2F77E2A5395FF852DA92FB5246AF2A5AC3DDCFAB8B48D9",
+                                             "uel_source":  "Frozen Package 304 f42_mixed_uel_v3_r2.for (DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E)",
+                                             "inp_path":  "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n0_resolved_donor/PK_C3_N0_RES_DONOR.inp",
+                                             "inp_sha256":  "A3C1D8E3D9C82D42EEF9B6AA1EBAC929FC01093EEF0ABF375432342A500C53C7",
+                                             "manifest_path":  "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n0_resolved_donor/M1_MC_C3_N0_RES_AUTHORIZATION.json",
+                                             "manifest_sha256":  "4CE2ED129F9A36D747687D5F924D8929607E6DC281070D8048B76C045229B66F",
+                                             "adapter":  "mode1-case3-methodc-v1",
+                                             "execution_entrypoint":  "scripts/hpc/Invoke-Mode1Execution.ps1",
+                                             "live_mlogin01_preflight":  "TECHNICAL_PREFLIGHT_PASS (DryRun Exit 0, VerifyOnly Exit 0, active jobs=0, 0 submissions consumed)",
+                                             "requested_jobs":  [
+                                                                    {
+                                                                        "id":  "M1_MC_C3_N0_RES_DC",
+                                                                        "cpus":  1,
+                                                                        "memory_gb":  16,
+                                                                        "walltime_hours":  1,
+                                                                        "queue":  "entry_imfdfkmq",
+                                                                        "max_submissions":  1
+                                                                    },
+                                                                    {
+                                                                        "id":  "M1_MC_C3_N0_RES_SOLVE",
+                                                                        "cpus":  1,
+                                                                        "memory_gb":  16,
+                                                                        "walltime_hours":  4,
+                                                                        "queue":  "entry_imfdfkmq",
+                                                                        "max_submissions":  1,
+                                                                        "dependency":  "Fresh M1_MC_C3_N0_RES_DC PASS receipt"
+                                                                    }
+                                                                ],
+                                             "max_new_submissions":  2,
+                                             "expected_cumulative_pbs_submissions":  122,
+                                             "automatic_retry":  false
+                                         },
+    "image_manifest":  [
+                           {
+                               "figure_id":  "FIG_CTRL_A_1426917_CURVE_ENERGY_RESIDUALS",
+                               "state_and_load":  "1426917.mmaster02 Step-1 Hold (u2=0.05754 mm) + Step-2 RIKS Advance (300 incs to u2=0.06066 mm)",
+                               "path":  "results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_hold_identity_and_riks_advance.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/696c2109f390d7b06751447e1ad58c382a8de62e/results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_hold_identity_and_riks_advance.png",
+                               "source_revision":  "696c2109f390d7b06751447e1ad58c382a8de62e",
+                               "sha256":  "2615EF3B550DD2E736DFB91892B4BE58C0D3696E6944426A0F2E698531B6259E"
+                           },
+                           {
+                               "figure_id":  "FIG_CTRL_A_1426917_DAMAGE_PROPAGATION",
+                               "state_and_load":  "1426917.mmaster02 Step-1 Hold (tip_x=12.317 mm) vs Terminal Inc 300 (tip_x=13.260 mm, +0.943 mm)",
+                               "path":  "results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_damage_propagation.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/696c2109f390d7b06751447e1ad58c382a8de62e/results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_damage_propagation.png",
+                               "source_revision":  "696c2109f390d7b06751447e1ad58c382a8de62e",
+                               "sha256":  "A1B4516185802533EF4FC5AF883C9A8587ADFE94FA1BB9D98A9DCCCB87898CED"
+                           },
+                           {
+                               "figure_id":  "FIG_N0_RES_GEOMETRIC_NOTCH_DONOR_MESH",
+                               "state_and_load":  "Virgin geometric notch-resolved donor N0_RES (R_notch=3.0 mm, 10,643 elems, h/l0=0.479) vs coarse N1 (4,671 elems)",
+                               "path":  "results/figures/method_c_case3_ctrl_a/fig_n0_res_geometric_notch_donor_mesh.png",
+                               "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/696c2109f390d7b06751447e1ad58c382a8de62e/results/figures/method_c_case3_ctrl_a/fig_n0_res_geometric_notch_donor_mesh.png",
+                               "source_revision":  "696c2109f390d7b06751447e1ad58c382a8de62e",
+                               "sha256":  "F06EBFE3050C88C017CD1354C87379EEC57019C9E0638A629A370368D8EBBF0E"
+                           }
+                       ],
+    "artifact_manifest":  [
+                              {
+                                  "path":  "docs/validation/METHOD_C_CASE3_PKG312_1426917_CTRL_A_SOLVE_REPORT.md",
+                                  "sha256":  "EE9EC0A8D44EF453FCCFD2D53FEA899FAB71E4152055EA2597F726AB67447295",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/696c2109f390d7b06751447e1ad58c382a8de62e/docs/validation/METHOD_C_CASE3_PKG312_1426917_CTRL_A_SOLVE_REPORT.md"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_scientific_audit.json",
+                                  "sha256":  "EC10D511BDD8E0608FD3B29C8AB85F4F7CDE3DD983235C64A4C07C953C61F2D5",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/696c2109f390d7b06751447e1ad58c382a8de62e/results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_scientific_audit.json"
+                              },
+                              {
+                                  "path":  "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/n0_res_r3p0_offline_hold_continuity_proof.json",
+                                  "sha256":  "6FEA227292F4F77B0E2F77E2A5395FF852DA92FB5246AF2A5AC3DDCFAB8B48D9",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/696c2109f390d7b06751447e1ad58c382a8de62e/results/validation/evidence_stage_n2_1426917_ctrl_a_solve/n0_res_r3p0_offline_hold_continuity_proof.json"
+                              },
+                              {
+                                  "path":  "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n0_resolved_donor/M1_MC_C3_N0_RES_AUTHORIZATION.json",
+                                  "sha256":  "4CE2ED129F9A36D747687D5F924D8929607E6DC281070D8048B76C045229B66F",
+                                  "github_blob_url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/696c2109f390d7b06751447e1ad58c382a8de62e/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n0_resolved_donor/M1_MC_C3_N0_RES_AUTHORIZATION.json"
+                              }
+                          ],
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "method_c_phase2_transfer_reequilibration",
+                              "numerical_uncertainty":  "Live Abaqus 2023 INCR_U Control-A 1426917.mmaster02 confirmed exact same-mesh Hold identity (+8.503e-14%) and 300-inc RIKS snap-back propagation (+0.9430 mm), and offline N0_RES (R_notch=3.0 mm) -\u003e N1_RES proved -0.5076% coupled Hold continuity; live Abaqus execution of the notch-resolved virgin donor N0_RES and subsequent live non-matching N0_RES -\u003e N1_RES -\u003e N2_RES adaptive cycles remain untested.",
+                              "expected_numerical_result":  "Accept live Control-A 1426917.mmaster02 INCR_U verification and authorize bounded M1_MC_C3_N0_RES_DC + dependent M1_MC_C3_N0_RES_SOLVE (1 CPU, 16 GB, 1h+4h, cumulative 120-\u003e122, frozen Pkg 304 UEL DF936C9F...) via Invoke-Mode1Execution.ps1 to generate the authentic notch-resolved donor state for genuine multi-cycle Method C adaptive remeshing (N0_RES -\u003e N1_RES -\u003e N2_RES) with |Delta RF2| \u003c\u003c 5.0%.",
+                              "indicator_type":  "F1852_MEASURED_DRIVER",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "causal_evidence_status":  "VERIFIED",
+                              "causal_evidence":  {
+                                                      "donor_sha256":  "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+                                                      "donor_step":  "Control-A 1426917 Step-1 Hold (u2=0.057535 mm) + Step-2 RIKS inc 1-300; proposed N0_RES uses purely geometric R_notch=3.0 mm around known notch (10,70) mm with zero future solution fields",
+                                                      "indicator_frame_range":  "Step-1 STATIC + Step-2 RIKS causal cutoff; N0_RES virgin geometry at t=0",
+                                                      "held_out_later_solution":  "Zero future crack-path or post-cutoff fields used in N0_RES mesh generation or F1852 marking.",
+                                                      "uses_future_frames":  false,
+                                                      "remesh_time":  0.057535268759580857,
+                                                      "maximum_indicator_time":  0.057535268759580857
+                                                  }
+                          },
+    "review_questions":  [
+                             "Q1: Inspect commit-pinned figures (2615EF3B, A1B45161) and 301-increment scientific audit (EC10D511) and confirm live Abaqus 2023 verification of INCR_U_MODE (1426917.mmaster02: +8.503e-14% Step-1 Hold identity, 0-cutback RIKS snap-back, all 301 incs pass frozen residuals, +0.9430 mm crack advance, CASE3-ENERGY-01 OPEN, honest INC=300 and intermediate -1.7e-23 roundoff reporting).",
+                             "Q2: Inspect commit-pinned N0_RES mesh figure (F06EBFE3), offline -0.5076% Hold continuity proof (6FEA2272), and live mlogin01 VerifyOnly PASS on manifest 4CE2ED12..., and authorize bounded M1_MC_C3_N0_RES_DC (1h, 120-\u003e121) and dependent M1_MC_C3_N0_RES_SOLVE (4h, 121-\u003e122, automatic_retry=false) via Invoke-Mode1Execution.ps1 (frozen Pkg 304 UEL DF936C9F...).",
+                             "Q3: Confirm direction for the subsequent live N0_RES -\u003e N1_RES -\u003e N2_RES multi-cycle adaptive campaign using verified INCR_U (244B5A2C..., INC=1200) and parallel Prof. Roth release/Adaptive_Remeshing_PFF/ packaging."
+                         ]
+}

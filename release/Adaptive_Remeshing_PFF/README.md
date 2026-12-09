@@ -1,33 +1,22 @@
-# Adaptive_Remeshing_PFF (Supervisor Review Candidate)
+# Adaptive_Remeshing_PFF — Supervisor Review Candidate (4 Benchmarks)
 
-Portable Abaqus/Standard + Fortran UEL phase-field fracture and incremental adaptive remeshing framework developed for the Master's thesis at **TU Bergakademie Freiberg** (IMFD).
+Portable phase-field fracture adaptive remeshing package prepared for **Prof. Stephan Roth** (TU Bergakademie Freiberg, IMFD).
 
-> **Release Status:** `SUPERVISOR_REVIEW_CANDIDATE` (pre-freeze scaffold prepared for Prof. Stephan Roth's review; final validated code and benchmark integration targeted for 2026-12-13/14).
+## Included Benchmarks
 
-## Quick Start
+| Release ID | Internal Repo ID | Geometry | Variants Included |
+|---|---|---|---|
+| `Case_1` | `Case_1` | `1.0 x 1.0 mm` Mode-I edge-cracked plate | `historical` adaptive + `conventional` reference |
+| `Case_2` | `Case_2` | `1.0 x 1.0 mm` Mode-I plate with off-axis hole | `historical` adaptive + `conventional` reference |
+| `Case_3` | `Case_3` | `65 x 120 mm` notched plate with 3 holes | `historical_successful` (`1425070`, `1425369`/`1425778`), `improved_incremental` (Pkg 304 + R6 `INCR_U` `1426917`), `conventional` |
+| `Case_4` (`Case_4_Seven_Holes`) | `Case_5` | `1.0 x 1.0 mm` plate with **7 circular holes** (`r=0.05 mm`) | `historical` adaptive + `conventional` reference (`1425705`/`1424423`) |
 
-1. **Check Environment:**
-   ```bash
-   python run_benchmark.py --check-env
-   ```
-2. **Offline Verification (No Abaqus License Required):**
-   ```bash
-   python run_benchmark.py --benchmark Case_1 --mode verify-offline
-   python run_benchmark.py --benchmark Case_3 --mode verify-offline
-   ```
-3. **Run Benchmark (Requires Official Abaqus/Standard + Intel Fortran `ifort`/`ifx`):**
-   ```bash
-   python run_benchmark.py --benchmark Case_1 --mode adaptive --workdir ./work_case1 --abaqus-cmd abaqus
-   ```
+## Quick Start (Offline Verification — No Abaqus Required)
 
-## Package Layout
+```bash
+python run_benchmark.py --check-env
+python run_benchmark.py --benchmark all --mode verify-offline --workdir ./outputs_all
+python visualization/generate_all_visualizations.py --benchmark all --source reference --output-dir ./outputs_all
+```
 
-- `src/` — Portable mesh generation, conformal `F1852` refinement, isoparametric Gauss-point history transfer, deck serialization, and independent residual/irreversibility/energy validation.
-- `uel/` — Versioned Fortran UEL subroutines (`f42_mixed_uel_v1_frozen.for`, `f42_mixed_uel_v3_r2_constrained.for`, experimental `f42_mixed_uel_v3_r2_incr_u.for`).
-- `config/` — Documented benchmark parameters (`case1_mode1.json`, `case3_notch_holes.json`).
-- `benchmarks/Case_1/` — Primary reproducible benchmark (Mode-I single-edge notched plate; conventional vs adaptive Method C).
-- `benchmarks/Case_3/` — Supplementary advanced benchmark (notched plate with three holes; constrained PDAS formulation & incremental transfer).
-- `reference_results/` — Authentic published CSV/JSON/PNG outputs pinned to source revisions.
-- `manuals/` — Installation, User, and Technical manuals.
-- `tests/` — Reproducible offline unit and regression checks.
-- `KNOWN_LIMITATIONS.md` — Explicit scope, validated vs experimental status, and open scientific items (`CASE3-ENERGY-01`, `CASE3-PARALLEL-01`).
+See `KNOWN_LIMITATIONS.md`, `CHANGELOG.md`, and `RELEASE_MANIFEST.json` for exact artifact SHA-256 hashes, provenance, and missing-data disclosures.

@@ -1,0 +1,546 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-CTRLA1426917-REVIEW-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-CTRLA1426917-REVIEW-20261209-001",
+  "task_id": "METHOD-C-CASE3-CTRL-A-SOLVE-20261209",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "696c2109f390d7b06751447e1ad58c382a8de62e",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "This is a major scientific milestone. Live Abaqus execution now demonstrates same-mesh mechanical state initialization with reaction-force agreement to numerical precision and subsequent connected crack propagation. Independent inspection of the scientific audit, scheduler record, STA and all three supplied figures supports the successful Hold identity and partial forward continuation. The complete Advance acceptance gate nevertheless remains failed because the prescribed endpoint was not reached and three intermediate increments violate the exact raw damage bound by extremely small roundoff amounts. Accept the demonstrated capabilities without accepting the complete diagnostic as a production donor. Approve bounded development of the resolved virgin donor N0_RES. IMPORTANT USER UPDATE: expand the supervisor software distribution immediately to include all four requested benchmarks, including the previously successful historical Case 3 implementation regardless of ongoing improvements, Case 2, and Case 4 defined by the user as the plate with seven holes. Include all available adaptive mesh images, phase-field damage spatial contours, animations, automated visualization generation scripts and energy-balance results.",
+  "review_questions": {
+    "Q1": {
+      "live_incremental_state_initialization": "PASS",
+      "same_mesh_hold_identity": "PASS",
+      "connected_forward_crack_propagation": "PASS_FOR_OBSERVED_INTERVAL",
+      "all_301_increment_residual_gates": "PASS_REPORTED_IN_INSPECTED_AUDIT",
+      "complete_advance_endpoint": "FAIL",
+      "exact_raw_damage_bounds_all_increments": "FAIL",
+      "complete_diagnostic_acceptance": "NOT_PASSED",
+      "eligible_for_next_donor": false,
+      "CASE3_ENERGY_01": "OPEN"
+    },
+    "Q2": {
+      "resolved_donor_strategy": "APPROVE",
+      "offline_hold_continuity": "PROMISING",
+      "authorized_sequence": [
+        "M1_MC_C3_N0_RES_DC",
+        "M1_MC_C3_N0_RES_SOLVE"
+      ],
+      "maximum_total_new_submissions": 2,
+      "maximum_immediately_authorized_submissions": 1,
+      "dependent_solve": "CONDITIONAL_ON_AUTHENTIC_DATACHECK_AND_INDEPENDENT_PREDECESSOR_GATE"
+    },
+    "Q3": {
+      "resolved_donor_adaptive_campaign": "APPROVE_SCIENTIFIC_DIRECTION",
+      "subsequent_adaptive_cycle_execution": "REQUIRES_INDEPENDENT_ACCEPTANCE_AND_EXACT_REGISTERED_BUDGET",
+      "supervisor_software_distribution": "EXPAND_SCOPE_IMMEDIATELY_PER_USER_REQUEST"
+    }
+  },
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/qstat_xf_1426917.txt",
+      "finding": "Job 1426917.mmaster02 completed with Exit_status=0, CPU time 393 seconds, walltime 413 seconds, one CPU and memory usage 2704204 KB."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/PK_C3_CTRL_A_SAME_MESH_INCR_U_sta.txt",
+      "finding": "The archived STA terminates at Step-2 increment 300 with THE ANALYSIS HAS COMPLETED SUCCESSFULLY. This establishes solver completion, not achievement of the prescribed displacement endpoint."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/ctrl_a_1426917_scientific_audit.json",
+      "finding": "The stored audit records Hold RF2=4.17810416921272 kN versus donor RF2=4.178104169212716 kN, relative difference 8.503171617834368e-14 percent and zero prescribed displacement error."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The same audit records 301 audited increments, successful Hold residual, coverage, bounds and irreversibility checks, successful Advance residual and history monotonicity checks, but passed=false, diagnostic_numerical_passed=false, adv_endpoint_passed=false, adv_bounds_ok=false and eligible_for_next_donor=false."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The recorded connected crack tip advances from x=12.3172703 mm to x=13.2602949 mm, representing 0.9430246 mm of forward propagation, with connected damaged elements increasing from 55 to 63."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_hold_identity_and_riks_advance.png",
+      "finding": "Retrieved and visually inspected the actual PNG. The force-displacement curve shows the donor-to-Hold connection and subsequent nonlinear continuation. The energy plot explicitly identifies the open energy issue and displays a growing positive cumulative discrepancy. Residual histories remain beneath the plotted acceptance thresholds."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/figures/method_c_case3_ctrl_a/fig_ctrl_a_1426917_damage_propagation.png",
+      "finding": "Retrieved and visually inspected the actual PNG. Hold and terminal damage contours depict forward growth from the notch, and the damage-increment panel concentrates growth near the advancing crack front."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/figures/method_c_case3_ctrl_a/fig_n0_res_geometric_notch_donor_mesh.png",
+      "finding": "Retrieved and visually inspected the actual PNG. The proposed mesh exhibits localized geometric refinement around the initial notch rather than a pre-refined corridor extending along the future crack path."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426917_ctrl_a_solve/n0_res_r3p0_offline_hold_continuity_proof.json",
+      "finding": "The stored offline result reports a 10643-to-11403-element transition at u2=0.05 mm, donor RF2=3.922976896586704 kN, receiver RF2=3.9030653568160214 kN, relative difference=-0.5075619942602002 percent, six coupled equilibration iterations, 100 percent GP coverage and zero fallbacks."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/prepare_case3_n0_resolved_donor.py",
+      "finding": "The initial refinement indicator is constructed solely from distance to the known geometric notch tip at (10,70) mm, using a radius of 3 mm. The generated donor begins with zero history and zero damage lower bounds and retains the original material constants."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n0_resolved_donor/M1_MC_C3_N0_RES_AUTHORIZATION.json",
+      "finding": "The proposed manifest specifies a bounded virgin donor datacheck and dependent solve, serial resource configuration, frozen Package 304 UEL and explicit acceptance requirements."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "release/Adaptive_Remeshing_PFF/run_benchmark.py",
+      "finding": "The supervisor release currently contains an actual portable CLI scaffold, but it only recognizes Case_1 and Case_3. Its conventional and adaptive execution branches prepare a working directory and print a pending-integration message rather than launching a complete benchmark."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "docs/validation/SUPERVISOR_RELEASE_01_INVENTORY.md",
+      "finding": "The software dependency inventory has been created and identifies the existing UEL variants, remeshing engine, state-transfer scripts, evaluator, benchmark sources and outstanding portability work."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "13/13 Package 312 regression tests, PowerShell contract checks and the live N0_RES VerifyOnly preflight passed. These were not independently executed by this reviewer."
+    }
+  ],
+  "scientific_milestone": {
+    "title": "Successful genuine incremental state initialization in live Abaqus",
+    "status": "ACCEPTED_CAPABILITY",
+    "same_mesh_hold_force_error_percent": 8.503171617834368e-14,
+    "hold_displacement_error_mm": 0.0,
+    "audited_increments": 301,
+    "reported_cutbacks": 0,
+    "forward_crack_growth_mm": 0.9430246,
+    "maximum_free_mechanical_residual_kN": 9.461008365629908e-11,
+    "maximum_phase_stationarity_residual_kNmm": 1.4711890961612131e-10,
+    "interpretation": "The previously critical mechanical reinitialization defect is substantially resolved for the tested same-mesh configuration. The incremental UEL can recover the donor equilibrium and continue fracture propagation without artificial unloading and reloading.",
+    "remaining_limitation": "Same-mesh identity does not establish successful non-matching mesh transfer or repeated scientifically accepted adaptive cycles."
+  },
+  "gaps": [
+    {
+      "id": "REV312-CTRL-A-G01",
+      "severity": "HIGH",
+      "finding": "The complete Advance endpoint was not reached. Terminal physical displacement is 0.060659476932715554 mm instead of 0.06753526875958085 mm.",
+      "required_action": "Use a separately qualified higher increment cap for subsequent candidate decks where appropriate. Preserve the existing endpoint acceptance criterion. Do not retrospectively declare the original endpoint passed."
+    },
+    {
+      "id": "REV312-CTRL-A-G02",
+      "severity": "MEDIUM",
+      "finding": "The raw damage bound is violated in three accepted increments by negative values between approximately -2.0e-25 and -1.7e-23. These are consistent with numerical roundoff, but the frozen exact bound test remains failed.",
+      "required_action": "Investigate the numerical origin and distinguish raw solver values from reconstructed physical values. Preserve the original audit and do not silently clip evidence or relax acceptance thresholds."
+    },
+    {
+      "id": "REV312-CTRL-A-G03",
+      "severity": "MEDIUM",
+      "finding": "The energy audit contains a nonzero preload_step2_riks_phase energy increment despite the genuine two-step schedule reporting zero preload increments.",
+      "required_action": "Correct the phase-specific energy bookkeeping so that nonexistent preload phases contain zero contributions. Ensure Advance energy is not counted twice. Preserve the independently meaningful continuous ledger and original evidence."
+    },
+    {
+      "id": "REV312-N0-RES-G01",
+      "severity": "HIGH",
+      "finding": "The offline resolved-mesh continuity result was obtained at u2=0.05 mm, while the proposed live donor terminates at u2=0.0535 mm. The former does not guarantee force continuity at the latter.",
+      "required_action": "Select the live remesh checkpoint causally using actual damage-envelope growth, local resolution and the required resolved-zone buffer. Retain the complete chronological donor trajectory and reject a checkpoint whose active process zone has escaped the resolved region."
+    },
+    {
+      "id": "REV312-N0-RES-G02",
+      "severity": "MEDIUM",
+      "finding": "The offline proof summary contains useful force and transfer statistics but does not independently establish the full required residual, common-point irreversibility and energy acceptance of the non-matching transition.",
+      "required_action": "Publish the underlying numerical fields, residual histories, common-point checks and full energy accounting when developing the live adaptive transition."
+    },
+    {
+      "id": "CASE3-ENERGY-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "The observed Advance energy discrepancy is positive and systematic rather than a fully closed discrete energy balance.",
+      "required_action": "Retain chronological signed and absolute work-energy discrepancies. Investigate history-field, degradation interpolation, quadrature and integration contributions."
+    },
+    {
+      "id": "SUPERVISOR-RELEASE-G01",
+      "severity": "HIGH",
+      "finding": "The current release scaffold is not yet a complete executable software distribution. The benchmark runner contains placeholder execution behavior.",
+      "required_action": "Implement functional conventional and adaptive benchmark execution modes. Never return a successful execution status merely because a directory was created or a configuration file was read."
+    },
+    {
+      "id": "SUPERVISOR-RELEASE-G02",
+      "severity": "HIGH",
+      "finding": "The current package scope excludes Case 2 and the requested seven-hole plate, and does not adequately preserve the previously successful historical Case 3 adaptive workflow as a separately executable implementation.",
+      "required_action": "Expand the package according to the user's explicit updated requirements below. Preserve exact historical benchmark identities and reconcile any internal Case_5 naming with the user's requested public Case_4 seven-hole designation."
+    }
+  ],
+  "execution_authorization": {
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n0_resolved_donor/M1_MC_C3_N0_RES_AUTHORIZATION.json",
+    "manifest_sha256": "4CE2ED129F9A36D747687D5F924D8929607E6DC281070D8048B76C045229B66F",
+    "input_sha256": "A3C1D8E3D9C82D42EEF9B6AA1EBAC929FC01093EEF0ABF375432342A500C53C7",
+    "frozen_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "historical_cumulative_pbs_submissions": 120,
+    "maximum_total_new_submissions": 2,
+    "maximum_immediately_authorized_submissions": 1,
+    "maximum_simultaneous_jobs": 1,
+    "automatic_retry": false,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "jobs": [
+      {
+        "id": "M1_MC_C3_N0_RES_DC",
+        "authorization": "APPROVED_CONDITIONALLY_ON_LIVE_PREFLIGHT",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 1,
+        "queue": "entry_imfdfkmq",
+        "max_submissions": 1,
+        "expected_cumulative_after_submission": 121
+      },
+      {
+        "id": "M1_MC_C3_N0_RES_SOLVE",
+        "authorization": "APPROVED_SCIENTIFIC_SCOPE_WITH_MANDATORY_PREDECESSOR_GATE",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 4,
+        "queue": "entry_imfdfkmq",
+        "max_submissions": 1,
+        "expected_cumulative_after_submission": 122,
+        "conditions": [
+          "Successful authentic N0_RES datacheck.",
+          "Zero datacheck errors and verified official university licensing.",
+          "Complete matching artifact hashes and authentic predecessor receipt.",
+          "Independent predecessor scientific-review PASS.",
+          "Successful qualified technical preflight.",
+          "No duplicate or unresolved submission reservation."
+        ]
+      }
+    ],
+    "subsequent_n1_res_n2_res_jobs_authorized": false,
+    "multicore_execution_authorized": false,
+    "direct_qsub_authorized": false
+  },
+  "UPDATED_USER_DIRECTIVE_SUPERVISOR_SOFTWARE_PACKAGE": {
+    "priority": "START_IMMEDIATELY_IN_PARALLEL_WITH_NUMERICAL_RESEARCH",
+    "mandatory": true,
+    "package_name": "Adaptive_Remeshing_PFF",
+    "release_directory": "release/Adaptive_Remeshing_PFF/",
+    "release_classification": "SUPERVISOR_REVIEW_CANDIDATE",
+    "user_instruction": "Include the previously successful Case 3 implementation even though some numerical issues remain under investigation. Also include Case 2 and Case 4, the plate with seven holes. Include all available adaptive remesh images, all adaptive-remesh phase-field damage spatial contours, videos or animations, an automated script to generate images and videos, and energy balance.",
+    "supersedes_previous_two_benchmark_release_scope": true,
+    "wait_for_all_numerical_improvements": false,
+    "additional_pbs_submissions_authorized": 0,
+    "required_benchmarks": [
+      {
+        "release_id": "Case_1",
+        "description": "Established Mode-I benchmark.",
+        "include": [
+          "Conventional reference implementation.",
+          "Previously successful adaptive implementation.",
+          "Complete reproducible benchmark data.",
+          "Historical computational cost comparisons.",
+          "Mesh and damage evolution.",
+          "Available energy results."
+        ]
+      },
+      {
+        "release_id": "Case_2",
+        "description": "Existing Case 2 benchmark from the research repository.",
+        "include": [
+          "Exact established geometry and material parameters.",
+          "Existing conventional and adaptive implementations.",
+          "All available verified results.",
+          "Adaptive mesh and phase-field damage evolution.",
+          "Available energy balance and computational cost results."
+        ]
+      },
+      {
+        "release_id": "Case_3",
+        "description": "Notched plate with holes, including the historically successful full-fracture adaptive workflow and the improved incremental implementation.",
+        "mandatory_historical_implementation": true,
+        "historical_workflows_to_recover": [
+          "Original completed narrow-band adaptive campaign associated with job 1425070.",
+          "Expanded-band adaptive sensitivity campaign associated with jobs 1425369 and 1425778.",
+          "Matching historical source versions, input decks, mesh generation, state-transfer scripts and reference data."
+        ],
+        "additional_improved_implementation": [
+          "Frozen constrained Package 304 UEL.",
+          "R6 incremental UEL and successful live same-mesh Control A evidence from job 1426917.",
+          "Resolved-donor workflow when scientifically accepted."
+        ],
+        "release_policy": "Include the original successful historical implementation now. Do not replace it with an incomplete experimental candidate. Clearly identify historical completion, known scientific limitations and the status of the improved version."
+      },
+      {
+        "release_id": "Case_4",
+        "description": "Plate with seven holes, explicitly requested by the user.",
+        "mandatory": true,
+        "repository_identity_requirement": "Inspect the authentic geometry and benchmark data before assigning its internal source ID. If this geometry is called Case_5 internally, preserve that provenance and document Case_4 as the supervisor-package alias. Do not substitute a five-hole geometry or invent a new benchmark.",
+        "include": [
+          "Exact seven-hole geometry and dimensions.",
+          "Complete existing input decks and material parameters.",
+          "Boundary conditions and loading.",
+          "Existing adaptive and conventional implementations where available.",
+          "All available adaptive mesh images and phase-field damage contours.",
+          "Reference curves, videos, energy results and cost evidence."
+        ]
+      }
+    ],
+    "required_package_structure": {
+      "Adaptive_Remeshing_PFF/": {
+        "README.md": "Quick start and supported workflows for all four benchmarks.",
+        "requirements.txt": "Tested Python dependencies.",
+        "src/": "Portable solver orchestration, meshing, adaptive refinement, state transfer and scientific evaluation.",
+        "uel/": "Versioned original, constrained and incremental Fortran UEL implementations.",
+        "config/": "Documented configuration files for all four benchmark geometries and available implementation variants.",
+        "benchmarks/": {
+          "Case_1/": "Complete Case 1 benchmark.",
+          "Case_2/": "Complete Case 2 benchmark.",
+          "Case_3/": {
+            "historical_successful/": "Preserved original completed adaptive implementation and matching data.",
+            "improved_incremental/": "Latest improved implementation with explicit validation status.",
+            "conventional/": "Available conventional reference implementation."
+          },
+          "Case_4_Seven_Holes/": "Exact seven-hole plate benchmark with internal repository identity documented."
+        },
+        "manuals/": {
+          "Installation_Manual.pdf": "Installation and software environment setup.",
+          "User_Manual.pdf": "Running all benchmark cases, editing configuration and generating outputs.",
+          "Technical_Manual.pdf": "Mathematical formulation, UEL, adaptive remeshing, state transfer, damage irreversibility and energy accounting.",
+          "Benchmark_Manual.pdf": "Geometry, parameters, execution procedures and expected results for every included case."
+        },
+        "reference_results/": {
+          "Case_1/": "Authentic Case 1 results.",
+          "Case_2/": "Authentic Case 2 results.",
+          "Case_3/": "Separate historical and improved result sets.",
+          "Case_4_Seven_Holes/": "Authentic seven-hole plate results."
+        },
+        "visualization/": {
+          "extract_results.py": "Extract solver outputs and convert to portable documented field datasets.",
+          "generate_mesh_images.py": "Generate adaptive mesh images for every available remeshing cycle.",
+          "generate_damage_contours.py": "Generate spatial phase-field damage contours.",
+          "generate_comparison_plots.py": "Generate conventional versus adaptive benchmark comparisons.",
+          "generate_energy_balance.py": "Generate chronological energy curves and residual diagnostics.",
+          "generate_animation.py": "Generate MP4 and optional GIF animations from authentic numerical frames.",
+          "generate_all_visualizations.py": "Single-command automatic visualization generation for selected or all benchmarks.",
+          "README.md": "Instructions, required inputs, output definitions and dependencies."
+        },
+        "tests/": "Functional offline tests, benchmark integrity checks, visualization regression tests and qualified solver smoke tests.",
+        "run_benchmark.py": "Actual functional portable execution entrypoint.",
+        "KNOWN_LIMITATIONS.md": "Transparent limitations for each benchmark and implementation.",
+        "CHANGELOG.md": "Historical and improved implementation differences.",
+        "RELEASE_MANIFEST.json": "Exact source revisions, artifact hashes, provenance and validation status."
+      }
+    },
+    "required_benchmark_result_subdirectories": [
+      "geometry/",
+      "input_files/",
+      "initial_mesh/",
+      "adaptive_meshes/",
+      "phase_field_damage/",
+      "mesh_damage_overlays/",
+      "remesh_before_after/",
+      "crack_path/",
+      "load_displacement/",
+      "energy_balance/",
+      "computational_cost/",
+      "animations/",
+      "raw_data/",
+      "validation/"
+    ],
+    "mandatory_visualization_outputs": {
+      "mesh_images": [
+        "Initial mesh of every benchmark.",
+        "Conventional reference mesh.",
+        "Every available adaptive remeshing cycle.",
+        "Before-and-after remeshing comparisons.",
+        "Full specimen views and local crack-tip zooms.",
+        "Local element-size distribution h/l0.",
+        "Element and node count evolution."
+      ],
+      "phase_field_damage": [
+        "Spatial damage contour d(x,y) at every available accepted remeshing checkpoint.",
+        "Initial, intermediate and terminal damage fields.",
+        "Damage contours with adaptive mesh overlay.",
+        "Donor versus transferred receiver damage.",
+        "Post-Hold equilibrated damage.",
+        "Forward damage evolution during Advance.",
+        "Damage increment and healing diagnostic maps where available.",
+        "Connected crack-front and crack-path evolution."
+      ],
+      "animations": [
+        "Complete adaptive mesh evolution video for each benchmark.",
+        "Complete available phase-field fracture propagation video for each benchmark.",
+        "Combined mesh and damage evolution video.",
+        "Optional synchronized force-displacement marker and energy evolution panel.",
+        "MP4 as the primary portable video format, with GIF as an optional preview."
+      ],
+      "plotting_consistency": [
+        "Use consistent physical coordinates, units and specimen aspect ratios.",
+        "Use a fixed physical damage color scale from 0 to 1.",
+        "Clearly identify nodal versus element-averaged damage contours.",
+        "Respect actual Q4/T3 mesh connectivity and preserve holes and notch boundaries.",
+        "Do not draw contours across voids through unconstrained triangulation.",
+        "Label cycle, step, increment, physical displacement, reaction force and element count.",
+        "For RIKS sequences, order frames by chronological accepted increment rather than sorting by displacement or load proportionality factor.",
+        "Identify missing frames instead of fabricating interpolated simulation results.",
+        "Preserve raw physical values independently of visualization color clipping."
+      ]
+    },
+    "automated_postprocessing_requirements": {
+      "purpose": "Professor Roth should be able to regenerate the complete benchmark visualization and energy outputs from either newly executed simulations or the included reference datasets.",
+      "proposed_cli_examples": [
+        "python run_benchmark.py --benchmark Case_1 --mode adaptive --workdir ./work_case1",
+        "python run_benchmark.py --benchmark Case_2 --mode adaptive --workdir ./work_case2",
+        "python run_benchmark.py --benchmark Case_3 --implementation historical --mode adaptive --workdir ./work_case3",
+        "python run_benchmark.py --benchmark Case_4 --mode adaptive --workdir ./work_case4",
+        "python visualization/generate_all_visualizations.py --benchmark Case_3 --results-dir ./work_case3 --output-dir ./outputs_case3",
+        "python visualization/generate_all_visualizations.py --benchmark all --source reference --output-dir ./outputs_all"
+      ],
+      "implementation_note": "These are proposed target interfaces, not existing verified commands. Implement and test them before documenting them as executable.",
+      "required_configurable_parameters": [
+        "Benchmark.",
+        "Implementation variant.",
+        "Result input directory.",
+        "Output directory.",
+        "Frame selection.",
+        "Image DPI.",
+        "Video frame rate.",
+        "Full specimen or crack-tip zoom.",
+        "Mesh overlay visibility.",
+        "Video encoding options.",
+        "Energy plot normalization."
+      ],
+      "execution_modes": [
+        "Offline visualization from packaged numerical reference arrays without Abaqus.",
+        "Postprocessing of newly generated solver output.",
+        "Optional Abaqus ODB extraction using the appropriate Abaqus Python environment."
+      ],
+      "failure_policy": "Missing fields, unavailable encoders, malformed mesh data or absent result frames must produce actionable diagnostics rather than false success."
+    },
+    "mandatory_energy_balance": {
+      "include_for_all_four_cases": true,
+      "retain_historical_energy_data": true,
+      "physical_quantities": [
+        "Elastic strain energy.",
+        "Fracture surface energy.",
+        "Total stored energy.",
+        "Signed external work.",
+        "Absolute external work.",
+        "Incremental work-energy residual.",
+        "Cumulative signed energy discrepancy.",
+        "Accumulated absolute energy discrepancy.",
+        "Normalized energy-balance discrepancy."
+      ],
+      "adaptive_transition_energy_accounting": [
+        "Donor-to-mapped energy change.",
+        "Mechanical initialization energy change.",
+        "Fixed-load Hold re-equilibration energy change.",
+        "Advancing-step energy change.",
+        "Continuous multi-cycle energy ledger."
+      ],
+      "required_figures": [
+        "Elastic, fracture and total energy versus displacement.",
+        "External work versus total energy change.",
+        "Energy residual versus chronological accepted increment.",
+        "Energy discontinuity at each remeshing event.",
+        "Conventional versus adaptive energy comparisons where equivalent reference data exist."
+      ],
+      "calculation_convention": {
+        "incremental_external_work": "dW_ext = 0.5*(F_i + F_previous)*(u_i - u_previous), generalized to all relevant external work contributions.",
+        "total_energy": "E_total = E_elastic + E_fracture for the stated formulation, with any additional physically relevant contributions explicitly documented.",
+        "incremental_energy_residual": "r_i = dW_ext - dE_total.",
+        "cumulative_signed_residual": "sum(r_i).",
+        "accumulated_absolute_residual": "sum(abs(r_i)).",
+        "fixed_displacement_hold": "No external work from a prescribed displacement that remains constant, subject to accounting for any other actual external work contributions.",
+        "ri ks_note": "Preserve signed work during displacement reversals. Do not take absolute displacement increments before computing physical external work."
+      },
+      "scientific_integrity": [
+        "Do not claim energy conservation where the measured discrepancy remains unresolved.",
+        "Preserve CASE3-ENERGY-01 as OPEN.",
+        "Use the actual energy definitions associated with each historical UEL version.",
+        "Do not compare inconsistent energy definitions across implementations without explaining the differences.",
+        "When historical data are missing, recover authentic raw outputs or explicitly mark the quantity unavailable.",
+        "Do not invent missing energy values or launch unapproved simulations solely to fill missing plots."
+      ]
+    },
+    "historical_case3_preservation_policy": {
+      "status": "MANDATORY",
+      "instruction": "The user's request is to include the previously successful Case 3 adaptive implementation now, not to postpone its inclusion until the improved implementation is completely fixed.",
+      "required_reference_campaigns": [
+        "Original narrow-band completed adaptive campaign.",
+        "Expanded-band sensitivity campaign.",
+        "Associated mesh evolution and phase-field damage results.",
+        "Available crack propagation animations.",
+        "Original reaction-force curves and computational resource measurements.",
+        "Available historical energy balance."
+      ],
+      "version_separation": "Maintain historical_successful and improved_incremental variants with independent source hashes and matching benchmark data.",
+      "scientific_labeling": "Successful historical execution and apparent full fracture are distinct from rigorous satisfaction of the subsequently introduced state-transfer, energy and irreversibility gates."
+    },
+    "release_validation_requirements": [
+      "All four benchmark geometries are correctly identified.",
+      "All required source and input files are included or explicitly listed as missing.",
+      "The historical Case 3 workflow is preserved and independently selectable.",
+      "The improved Case 3 implementation is independently selectable.",
+      "The conventional and adaptive CLI modes perform actual execution.",
+      "Every available remesh checkpoint has corresponding authentic mesh and damage data.",
+      "Offline visualization works without a proprietary solver when reference arrays are present.",
+      "The complete image and animation generation pipeline has been tested.",
+      "Energy-balance plots are generated from actual numerical data.",
+      "Reference results match their exact source and execution versions.",
+      "Missing historical outputs are transparently recorded.",
+      "All manuals describe implemented and tested functionality.",
+      "No personal paths, credentials or bridge infrastructure are required.",
+      "The release manifest binds every distributed artifact to its provenance.",
+      "A clean-directory reproducibility test is completed before release."
+    ],
+    "delivery_target": "2026-12-13 to 2026-12-14",
+    "delivery_target_classification": "PLANNING_TARGET_NOT_GUARANTEED",
+    "external_sharing_authorized": false,
+    "email_authorized": false
+  },
+  "parallel_workstreams": {
+    "A_numerical_research": {
+      "priority": 1,
+      "instruction": "Continue the newly successful incremental state-transfer methodology and resolved-donor adaptive research without interruption."
+    },
+    "B_supervisor_release": {
+      "priority": 2,
+      "instruction": "Immediately expand the existing release scaffold to all four requested benchmarks and preserve the original successful Case 3 implementation. Prioritize automatic image, video and energy postprocessing alongside the manuals."
+    },
+    "C_thesis_documentation": {
+      "priority": 3,
+      "instruction": "Reuse authentic release figures and energy audits for the thesis. Document the successful same-mesh initialization breakthrough and the remaining non-matching mesh validation."
+    }
+  },
+  "instruction": "Accept the demonstrated same-mesh initialization capability and observed forward propagation. Continue bounded resolved-donor execution. Simultaneously implement the user's expanded software distribution requirements. Do not wait for final numerical fixes before including the successful historical Case 3 workflow and the remaining benchmark cases.",
+  "next_instruction_to_antigravity": "Immediately execute the qualified M1_MC_C3_N0_RES_DC through scripts/hpc/Invoke-Mode1Execution.ps1 using manifest 4CE2ED129F9A36D747687D5F924D8929607E6DC281070D8048B76C045229B66F, 1 CPU, 16 GB, 1 hour, automatic_retry=false and cumulative submissions 120 to 121. Subject to authentic datacheck acceptance and the mandatory independent predecessor scientific-review gate, proceed with the single dependent M1_MC_C3_N0_RES_SOLVE, 1 CPU, 16 GB, 4 hours, cumulative 121 to 122. Preserve the successful same-mesh Control A evidence and its failed full Advance acceptance status. Prepare the causal resolved-donor transfer campaign without relaxing thresholds or authorizing unregistered jobs. In parallel, immediately update release/Adaptive_Remeshing_PFF/ according to UPDATED_USER_DIRECTIVE_SUPERVISOR_SOFTWARE_PACKAGE. Expand the benchmark scope to Case 1, Case 2, Case 3 and Case 4 defined as the seven-hole plate. Resolve any internal Case_5 naming from actual geometry evidence. Include the previously successful historical Case 3 implementation and its original full-fracture adaptive campaigns now, regardless of the remaining improved-code issues. Preserve this implementation separately from the improved incremental variant. Collect all available adaptive mesh images, phase-field damage spatial contours, crack-path results, videos and authentic numerical datasets for all four cases. Implement a portable automated visualization pipeline generating all mesh images, damage contours, animations and energy-balance plots. Include actual historical and current energy results, clearly labeling unavailable quantities and open consistency issues. Replace the benchmark runner's placeholder execution behavior with functional workflows. Complete the installation, user, technical and benchmark manuals using verified commands. Commit the expanded release inventory, benchmark identity mapping, visualization implementation, available result manifest and missing-artifact checklist. Continue offline release preparation without consuming additional PBS submissions. Do not email or externally publish the package. Report numerical and software-release progress separately in the next handoff. Preserve the December 13 code-validation target and January 13 thesis submission objective.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The live same-mesh incremental initialization and observed forward crack growth have succeeded. The complete Advance endpoint and exact all-increment damage bounds remain failed. The proposed notch-resolved donor has promising offline force-continuity evidence, but genuine live non-matching adaptive transitions, repeated cycles and full energy consistency remain unverified.",
+    "expected_numerical_result": "Obtain an authentic successful N0_RES datacheck and, after mandatory predecessor approval, a qualified notch-resolved virgin donor simulation, preserving cumulative PBS accounting from 120 to at most 122. Select an authentic causal donor checkpoint with sufficient process-zone resolution and buffer for subsequent adaptive remeshing. Concurrently expand the supervisor release to all four requested benchmark cases, preserving historical successful Case 3 execution and providing reproducible visualization, animation and energy postprocessing.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "Independent review examined the commit-pinned scientific audit, scheduler record, STA termination, offline resolved-donor proof, donor preparation source, authorization manifest, both proposed PBS scripts, actual supervisor release README, inventory and benchmark runner. All three requested PNG figures were retrieved as binary content and visually inspected. Exact artifact byte hashes, complete numerical fields, regression execution, the offline coupled calculation and full donor chronology were not independently reproduced. The seven-hole benchmark's internal repository identity and completeness of historical results have not yet been verified. The expanded software package and visualization scripts are new user-directed preparation requirements, not completed deliverables. No live HPC submission, repository modification, package creation or external delivery was performed by this reviewer.",
+  "completion_status": {
+    "live_same_mesh_incremental_initialization": "PASS",
+    "observed_forward_crack_propagation": "PASS",
+    "full_advance_acceptance": "FAIL_ENDPOINT_AND_EXACT_RAW_BOUNDS",
+    "control_a_next_donor_eligibility": false,
+    "resolved_donor_datacheck": "APPROVED",
+    "resolved_donor_solve": "APPROVED_CONDITIONALLY",
+    "supervisor_release_inventory": "EXISTING",
+    "supervisor_release_scaffold": "EXISTING_BUT_INCOMPLETE",
+    "four_benchmark_release_expansion": "START_IMMEDIATELY",
+    "historical_successful_case3_inclusion": "MANDATORY",
+    "all_adaptive_mesh_images": "MANDATORY_WHERE_AUTHENTIC_DATA_AVAILABLE",
+    "all_phase_field_damage_contours": "MANDATORY_WHERE_AUTHENTIC_DATA_AVAILABLE",
+    "automated_visualization_and_video_scripts": "MANDATORY",
+    "energy_balance_for_all_four_cases": "MANDATORY_WITH_EXPLICIT_DATA_LIMITATIONS",
+    "CASE3_ENERGY_01": "OPEN",
+    "parallel_execution_qualification": "OPEN",
+    "final_code_release": "OPEN",
+    "master_goal": "OPEN"
+  }
+}

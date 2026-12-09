@@ -1,0 +1,40 @@
+{
+  "release_id": "Case_2",
+  "internal_repo_id": "Case_2",
+  "title": "Mode-I Edge-Notched Plate with Off-Axis Hole (Case 2)",
+  "geometry_mm": {
+    "width": 1.0,
+    "height": 1.0,
+    "thickness": 1.0,
+    "notch_length": 0.5,
+    "notch_y": 0.5,
+    "holes": [
+      {
+        "name": "h1",
+        "x": 0.75,
+        "y": 0.5,
+        "r": 0.1
+      }
+    ]
+  },
+  "material": {
+    "E_kN_mm2": 210.0,
+    "nu": 0.3,
+    "Gc_kN_mm": 0.0027,
+    "l0_mm": 0.0075,
+    "k_res": 1e-07,
+    "plane_strain": true
+  },
+  "implementations": {
+    "historical": {
+      "uel": "uel/f42_mixed_uel_historical.for",
+      "orchestrator": "benchmarks/Case_2/case2_single_job_orchestrator.py",
+      "initial_inp": "benchmarks/Case_2/PK_METHOD_C_CASE2_COARSE_JOB1.inp"
+    },
+    "conventional": {
+      "uel": "uel/f42_mixed_uel_historical.for",
+      "inp": "models/computational_cost_analysis/case2/normal/PK_COST_CASE2_NORMAL.inp"
+    }
+  },
+  "reference_results_dir": "reference_results/Case_2"
+}
