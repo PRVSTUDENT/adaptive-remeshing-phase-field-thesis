@@ -15721,7 +15721,8 @@
     "b37877bcbfc3504788052b0e15a98ab7b68924a40c50d6d997cce1d7c2e89d00": {
       "manifest_path": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\312_method_c_case3_n2_n3_hpc\\n2_res_adaptive\\M1_MC_C3_N2_RES_R2_AUTHORIZATION.json",
       "attempts": {
-        "M1_MC_C3_N2_RES_R2_DC": 1
+        "M1_MC_C3_N2_RES_R2_DC": 1,
+        "M1_MC_C3_N2_RES_R2_SOLVE": 1
       },
       "audit": [
         {
@@ -15730,6 +15731,13 @@
           "reservation_id": "RES-M1C3-N2-B37877BCBFC3-M1_MC_C3_N2_RES_R2_DC",
           "at": "2026-12-09T19:12:59.562506+00:00",
           "command_sha256": "1683a04f678aa0e639a56685adf94a1687ca96bb2cb3115faba08ccae619312b"
+        },
+        {
+          "job": "M1_MC_C3_N2_RES_R2_SOLVE",
+          "event": "SUBMISSION_RESERVED",
+          "reservation_id": "RES-M1C3-N2-B37877BCBFC3-M1_MC_C3_N2_RES_R2_SOLVE",
+          "at": "2026-12-09T19:23:55.481650+00:00",
+          "command_sha256": "0d5d19101dcc7454e258e6d661e2458617fcf4f8be3396dd29e7b67c4fade4bb"
         }
       ],
       "preflight": {
@@ -15740,13 +15748,24 @@
             "status": "BOOTSTRAP_READY",
             "job_kind": "DATACHECK_BOOTSTRAP",
             "input_sha256": "a3bb0688f2cc62cc15af0645bea8776f9f3e1c5d2feb80ca94e4631fbd83a69f",
-            "dat_sha256": null
+            "dat_sha256": "ada7ac1347f5a5ac53695b6de7fbb777902a1c50f573397084d04f05c3fe2cb7"
           },
           "M1_MC_C3_N2_RES_R2_SOLVE": {
-            "status": "PENDING_PREDECESSOR_DATACHECK",
-            "job_kind": "SOLVE",
+            "status": "PASS",
             "input_sha256": "a3bb0688f2cc62cc15af0645bea8776f9f3e1c5d2feb80ca94e4631fbd83a69f",
-            "dat_sha256": null
+            "dat_sha256": "ada7ac1347f5a5ac53695b6de7fbb777902a1c50f573397084d04f05c3fe2cb7",
+            "job_kind": "SOLVE",
+            "receipt_sha256": "878748948F46D423644FC225AD80506071611A456C0BB4B11991E9628A948651",
+            "receipt_reservation_id": "RES-M1C3-N2-B37877BCBFC3-M1_MC_C3_N2_RES_R2_DC",
+            "receipt_pbs_job_id": "1427138.mmaster02",
+            "artifact_hashes": {
+              "dat": "ada7ac1347f5a5ac53695b6de7fbb777902a1c50f573397084d04f05c3fe2cb7",
+              "msg": "6f7d2c6fc0fe50be0a53474737c70becdb0deddc0349b1dbad156fc3ebf48b62",
+              "stdout": "61085cafd00a6a94bbbb44d8d1e5d5a580337185c327b23e8a136eeecb7e70d3",
+              "exec_record": "43da82720a6c6f0de800df32f348cc52f15990f7ca0079fb84359d4807889224",
+              "inp": "a3bb0688f2cc62cc15af0645bea8776f9f3e1c5d2feb80ca94e4631fbd83a69f",
+              "uel": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696"
+            }
           }
         },
         "batch_spec_sha256": "990df8f4df7fc14957a894f585b715f37a164bf0b20f304b30aeb40b81718328",
@@ -15756,10 +15775,10 @@
         "submission_queue": "entry_imfdfkmq",
         "queue_access_preflight": "PASS",
         "compiler_environment": "PASS_LOGIN_NODE",
-        "datacheck_verified": "BOOTSTRAP_DC_READY__SOLVE_PENDING",
+        "datacheck_verified": "PASS_BOTH",
         "candidate_manifest_sha256": "b37877bcbfc3504788052b0e15a98ab7b68924a40c50d6d997cce1d7c2e89d00",
         "authorized_command_sha256": "1683a04f678aa0e639a56685adf94a1687ca96bb2cb3115faba08ccae619312b",
-        "checked_at": "2026-12-09T19:12:51.943117+00:00",
+        "checked_at": "2026-12-09T19:23:50.879755+00:00",
         "config_path": "/home/pr21vyci/.config/adaptive-remeshing/notifications.env",
         "config_mode": "600",
         "file_hashes": {
@@ -15776,9 +15795,10 @@
         "compute_node_delivery": "UNRESOLVED",
         "lifecycle_tests": "PASS"
       },
-      "qualified_at": "2026-12-09T19:12:52.149661+00:00",
+      "qualified_at": "2026-12-09T19:23:51.195527+00:00",
       "reservations": {
-        "M1_MC_C3_N2_RES_R2_DC": "RES-M1C3-N2-B37877BCBFC3-M1_MC_C3_N2_RES_R2_DC"
+        "M1_MC_C3_N2_RES_R2_DC": "RES-M1C3-N2-B37877BCBFC3-M1_MC_C3_N2_RES_R2_DC",
+        "M1_MC_C3_N2_RES_R2_SOLVE": "RES-M1C3-N2-B37877BCBFC3-M1_MC_C3_N2_RES_R2_SOLVE"
       }
     }
   }

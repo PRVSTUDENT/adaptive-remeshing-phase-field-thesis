@@ -1,0 +1,60 @@
+#!/bin/bash
+#PBS -N M1_MC_C3_N1_CTRL_DC
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=01:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_312_case3_n1_res_ctrl_same_mesh/pbs_M1_MC_C3_N1_CTRL_DC.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_312_case3_n1_res_ctrl_same_mesh"
+mkdir -p "${RUN_DIR}/attempts"
+cd "${RUN_DIR}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+
+export JOB_NAME="M1_MC_C3_N1_CTRL_DC"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
+command -v ifort
+
+ATTEMPT_ID="n2_dc_${PBS_JOBID:-manual}"
+RES_ID="$(python3 -c 'import json; d=json.load(open("M1_MC_C3_DC_BINDING.json")); v=d.get("reservation_id","").strip(); assert v, "Empty DC reservation_id"; print(v)')"
+if [[ -z "${RES_ID}" ]]; then echo "Missing mandatory DC reservation_id"; exit 71; fi
+if [[ -n "${MC3_N2_DC_RESERVATION_ID:-}" && "${MC3_N2_DC_RESERVATION_ID}" != "${RES_ID}" ]]; then
+    echo "Discrepancy between MC3_N2_DC_RESERVATION_ID and authoritative M1_MC_C3_DC_BINDING.json"
+    exit 72
+fi
+ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
+mkdir -p "${ATTEMPT_DIR}"
+cp -p "${RUN_DIR}/PK_C3_N1_CTRL_INCR_U.inp" "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U.inp"
+cp -p "${RUN_DIR}/f42_mixed_uel_v3_r2_incr_u.for" "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2_incr_u.for"
+
+python3 - <<'PYEOF'
+import hashlib, json
+assert hashlib.sha256(open("PK_C3_N1_CTRL_INCR_U.inp", "rb").read()).hexdigest().upper() == "2FDB438C015BD4F1D76175258779BBF6DDA10F45D1C8B1C87478E76A40C163C1"
+assert hashlib.sha256(open("f42_mixed_uel_v3_r2_incr_u.for", "rb").read()).hexdigest().upper() == "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+PYEOF
+
+MANIFEST_SHA="$(python3 -c 'import hashlib; print(hashlib.sha256(open("M1_MC_C3_N1_CTRL_AUTHORIZATION.json","rb").read()).hexdigest().upper())')"
+
+cd "${ATTEMPT_DIR}"
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog   --work-dir "${ATTEMPT_DIR}"   --stdout-log "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U_DC_stdout.log"   --no-sta-watchdog   --wall-s 3300   --exec-record "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U_DC_exec_record.json"   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${RES_ID}"   -- abaqus job=PK_C3_N1_CTRL_INCR_U_DC input="PK_C3_N1_CTRL_INCR_U.inp" user="f42_mixed_uel_v3_r2_incr_u.for" cpus=1 memory="16 gb" datacheck interactive
+
+python3 "${RUN_DIR}/n2_execution_guard.py" verify-datacheck   --attempt-id "${ATTEMPT_ID}"   --reservation-id "${RES_ID}"   --attempt-dir "${ATTEMPT_DIR}"   --dc-job "PK_C3_N1_CTRL_INCR_U_DC"   --dc-dat "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U_DC.dat"   --dc-msg "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U_DC.msg"   --dc-stdout "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U_DC_stdout.log"   --attempt-inp "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U.inp"   --attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2_incr_u.for"   --manifest-sha256 "${MANIFEST_SHA}"   --exec-record "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U_DC_exec_record.json"   --expected-inp-sha256 "2FDB438C015BD4F1D76175258779BBF6DDA10F45D1C8B1C87478E76A40C163C1"   --expected-uel-sha256 "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"   --pbs-job-id "${PBS_JOBID:-}"   --binding-json "${RUN_DIR}/M1_MC_C3_DC_BINDING.json"   --receipt-out "${RUN_DIR}/N2_DATACHECK_RECEIPT.json"
+
+cp -p "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U_DC.dat" "${RUN_DIR}/PK_C3_N1_CTRL_INCR_U_DC.dat"
+cp -p "${ATTEMPT_DIR}/PK_C3_N1_CTRL_INCR_U_DC.msg" "${RUN_DIR}/PK_C3_N1_CTRL_INCR_U_DC.msg"
+echo "N2_DATACHECK_COMPLETE"

@@ -1688,6 +1688,80 @@ exit 1
                 with self.assertRaisesRegex(RuntimeError, "Missing staged runtime dependency"):
                     pre.check(payload_no_key)
 
+    def test_n2_res_activation_metrics_separates_586_and_1173(self):
+        from scripts.validation import audit_n2_res_streaming as an2
+
+        all_elems = {
+            1: [1, 2, 3, 4],     # already Hold active
+            2: [3, 4, 5, 6],     # newly activated in 586 ONLY
+            3: [5, 6, 7, 8],     # newly activated in BOTH 586 & 1173 (overlap)
+            4: [7, 8, 9, 10],    # newly activated in 1173 ONLY (inherited halo descendant)
+            5: [9, 10, 11, 12],  # inactive
+        }
+        d_field = {1: 1.0, 2: 1.0, 3: 0.9, 4: 0.9, 5: 0.8, 6: 0.8, 7: 0.6, 8: 0.6, 9: 0.2, 10: 0.2, 11: 0.0, 12: 0.0}
+        elem_h = {1: 0.10, 2: 0.12, 3: 0.13, 4: 0.14, 5: 0.25}
+        front = {
+            "connected_elements": [1, 2, 3],
+            "connected_elem_count": 3,
+        }
+        res = an2.extract_n2_res_activation_metrics(
+            front,
+            all_elems,
+            d_field,
+            elem_h,
+            hold_active_set={1},
+            causal_newly_refined_586={2, 3},
+            n1_halo_descendants_1173={3, 4},
+        )
+        self.assertEqual(res["conn_elem_count"], 3)
+        self.assertEqual(res["active_elem_count"], 4)
+        self.assertEqual(res["new_conn_elem_count"], 2)
+        self.assertEqual(res["new_active_elem_count"], 3)
+        self.assertEqual(res["new_conn_in_586_ids"], [2, 3])
+        self.assertEqual(res["new_conn_in_1173_ids"], [3])
+        self.assertEqual(res["new_active_in_1173_ids"], [3, 4])
+        self.assertEqual(res["new_conn_in_overlap_279_count"], 1)
+        self.assertEqual(res["new_conn_in_n2_only_307_count"], 1)
+        self.assertAlmostEqual(res["conn_core_h_max_mm"], 0.13, places=12)
+
+        # Must fail closed if Hold-active element is included ONLY because hold_active_set is empty vs set
+        res_inherited_only = an2.extract_n2_res_activation_metrics(
+            {"connected_elements": [1, 4], "connected_elem_count": 2},
+            {1: [1, 2, 3, 4], 4: [7, 8, 9, 10]},
+            {1: 1.0, 2: 1.0, 3: 0.9, 4: 0.9, 7: 0.6, 8: 0.6, 9: 0.2, 10: 0.2},
+            {1: 0.10, 4: 0.14},
+            hold_active_set={1},
+            causal_newly_refined_586={2, 3},
+            n1_halo_descendants_1173={3, 4},
+        )
+        self.assertEqual(res_inherited_only["new_conn_in_586_count"], 0)
+        self.assertEqual(res_inherited_only["new_conn_in_1173_count"], 1)
+
+    def test_n1_res_ctrl_same_mesh_preparation_identity(self):
+        from pathlib import Path
+        ctrl_dir = (
+            Path(REPO_ROOT)
+            / "models"
+            / "pandey_kumar_mode1"
+            / "312_method_c_case3_n2_n3_hpc"
+            / "n1_res_ctrl_same_mesh"
+        )
+        audit_p = ctrl_dir / "n1_res_ctrl_preparation_audit.json"
+        if not audit_p.is_file():
+            self.skipTest("n1_res_ctrl_preparation_audit.json not present")
+        audit = json.loads(audit_p.read_text(encoding="utf-8"))
+        self.assertEqual(audit["donor_pbs_job_id"], "1427007.mmaster02")
+        self.assertEqual(audit["donor_step_inc"], [2, 800])
+        self.assertEqual(audit["donor_chronological_sequence_index"], 801)
+        self.assertEqual(audit["n_elems"], 12208)
+        self.assertEqual(audit["n_gps"], 39991)
+        self.assertLess(abs(audit["eval_state_rf2_diff_pct"]), 1e-8)
+        self.assertLess(audit["t0_audit"]["max_free_mech_residual_kN"], 1e-9)
+        self.assertEqual(audit["t0_audit"]["mpc_kinematic_err_mm"], 0.0)
+        self.assertFalse(audit["submission_authorized"])
+        man = json.loads((ctrl_dir / "M1_MC_C3_N1_CTRL_AUTHORIZATION.json").read_text(encoding="utf-8"))
+        self.assertEqual([j["id"] for j in man["jobs"]], ["M1_MC_C3_N1_CTRL_DC", "M1_MC_C3_N1_CTRL_SOLVE"])
+
 
 if __name__ == "__main__":
     unittest.main()

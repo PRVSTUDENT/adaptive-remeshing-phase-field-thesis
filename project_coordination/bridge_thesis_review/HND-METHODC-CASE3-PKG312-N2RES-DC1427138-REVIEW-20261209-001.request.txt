@@ -1,0 +1,185 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-N2RES-DC1427138-REVIEW-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-N2RES-DC1427138-REVIEW-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-N2RES-DC1427138-REVIEW-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-N2RES-PREP-20261209-001",
+  "task_id": "METHOD-C-CASE3-N2-RES-DC-RECOVERY-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "indicator_type": "F1852_MEASURED_DRIVER",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "VERIFIED",
+  "numerical_uncertainty": "Offline outer staggered Picard held H=h_recv fixed and stopped at max_stag=300 without meeting dd<1e-10 (converged_flag_dd_lt_1e10=false, final dd_max=4.2584e-5, updated-H_trial max_h_growth=0.2537, r_d_p_plus_lam=5.582e-8 kNmm, d_pdas_shift=4.254e-5). The remaining scientific uncertainty is whether Abaqus live monolithic coupled Newton-Raphson Step-1-Hold (updating H_trial simultaneously) achieves exact Hold convergence within <=5.0% of donor 3.446433 kN ([3.274111, 3.618755] kN) and zero healing <=1e-7, and whether Step-2-Advance RIKS (du2=+0.025 mm, max_arc=0.05, INC=450) propagates the connected crack into newly refined N2_RES halo elements.",
+  "expected_numerical_result": "Execute registered M1_MC_C3_N2_RES_R2_SOLVE (M1_MC_C3_N2_RES_SOLVE replacement under manifest B37877BC..., 1 CPU, 16 GB, 4 h, cumulative 126->127) as a bounded diagnostic live monolithic Hold + RIKS Advance investigation within forecast 8.06-8.93 GiB RAM and 23.9-45.0 min walltime. Combined Advance remains scientifically unacceptable if Step-1-Hold fails any frozen equilibrium, continuity, bound, coverage, or no-healing gate.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Offline outer staggered Picard held H=h_recv fixed and stopped at max_stag=300 without meeting dd<1e-10 (converged_flag_dd_lt_1e10=false, final dd_max=4.2584e-5, updated-H_trial max_h_growth=0.2537, r_d_p_plus_lam=5.582e-8 kNmm, d_pdas_shift=4.254e-5). The remaining scientific uncertainty is whether Abaqus live monolithic coupled Newton-Raphson Step-1-Hold (updating H_trial simultaneously) achieves exact Hold convergence within <=5.0% of donor 3.446433 kN ([3.274111, 3.618755] kN) and zero healing <=1e-7, and whether Step-2-Advance RIKS (du2=+0.025 mm, max_arc=0.05, INC=450) propagates the connected crack into newly refined N2_RES halo elements.",
+    "expected_numerical_result": "Execute registered M1_MC_C3_N2_RES_R2_SOLVE (M1_MC_C3_N2_RES_SOLVE replacement under manifest B37877BC..., 1 CPU, 16 GB, 4 h, cumulative 126->127) as a bounded diagnostic live monolithic Hold + RIKS Advance investigation within forecast 8.06-8.93 GiB RAM and 23.9-45.0 min walltime. Combined Advance remains scientifically unacceptable if Step-1-Hold fails any frozen equilibrium, continuity, bound, coverage, or no-healing gate.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+      "donor_step": "Step-2 Increment 800 (chronological_sequence_index=801, 1427007.mmaster02)",
+      "indicator_frame_range": "Step-1 Inc 1 through Step-2 Inc 800 (chronological_sequence_index 1..801)",
+      "held_out_later_solution": "Pending live N2_RES continuation (unexecuted offline)",
+      "uses_future_frames": false,
+      "remesh_time": 801,
+      "maximum_indicator_time": 801
+    }
+  },
+  "commit_sha": "1ed706c45c6f94e0a8382cc3c7ec4857e1554873",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "validation_report": {
+    "path": "docs/validation/METHOD_C_CASE3_PKG312_1427076_FAIL_1427138_N2_RES_DC_PASS_AND_G01_G05_REPORT.md",
+    "sha256": "3976B9A599C71E43ACDB86B6E7C4A346BE3A0781D90045EBF35AD7AE259FE01D",
+    "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1ed706c45c6f94e0a8382cc3c7ec4857e1554873/docs/validation/METHOD_C_CASE3_PKG312_1427076_FAIL_1427138_N2_RES_DC_PASS_AND_G01_G05_REPORT.md"
+  },
+  "pbs_accounting": {
+    "failed_infrastructure_job": "1427076.mmaster02",
+    "failed_job_cumulative_count": 125,
+    "replacement_datacheck_job": "1427138.mmaster02",
+    "current_cumulative_pbs_submissions": 126,
+    "requested_solve_job_id": "M1_MC_C3_N2_RES_R2_SOLVE",
+    "logical_target_name": "M1_MC_C3_N2_RES_SOLVE",
+    "projected_cumulative_if_approved_and_submitted": 127,
+    "codex_supervisor_package_untouched": true
+  },
+  "item_1_failed_1427076_and_staging_preflight_fix": {
+    "failed_job": "1427076.mmaster02",
+    "exit_status": 1,
+    "cput": "00:00:00",
+    "walltime": "00:00:04",
+    "root_cause": "Pre-Abaqus infrastructure failure before Fortran/Abaqus launch: M1_MC_C3_N2_RES_AUTHORIZATION.json (E036EB8C...) missing in /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_res_adaptive/",
+    "preserved_evidence_dir": "results/validation/evidence_stage_n2_1427076_n2_res_dc_fail/",
+    "qstat_xf_1427076_sha256": "95DC92601C2EC3BF2E305D12B1C7A777D70914ABC809129DF7A25E753A1DF0D9",
+    "repaired_original_remote_staging_verified": true,
+    "preflight_fix_files": {
+      "Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+      "preflight_package49_authorization.py": "2979902788EE45C52B615DE384C3791C085BA22D00B55C1106028ED511271504"
+    },
+    "live_negative_control_verified": "VerifyOnly failed closed before R2 manifest upload with Missing staged runtime dependency (manifest): M1_MC_C3_N2_RES_R2_AUTHORIZATION.json",
+    "tests_passed": "15 passed in 12.82s (test_case3_package312_n2_n3_hpc.py) + 49/49 PS1 research contract + ALL THESIS BRIDGE TESTS PASS"
+  },
+  "item_2_replacement_datacheck_1427138_pass": {
+    "pbs_job_id": "1427138.mmaster02",
+    "job_name": "M1_MC_C3_N2_RES_R2_DC",
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_adaptive/M1_MC_C3_N2_RES_R2_AUTHORIZATION.json",
+    "manifest_sha256": "B37877BCBFC3504788052B0E15A98AB7B68924A40C50D6D997CCE1D7C2E89D00",
+    "immutable_inp_sha256": "A3BB0688F2CC62CC15AF0645BEA8776F9F3E1C5D2FEB80CA94E4631FBD83A69F",
+    "immutable_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "submit_dc_pbs_sha256": "9C3B7DE8F275DF4DE612CEB1C4A53FC06A95BD8AC9462B217E8E45B73AF4A3B1",
+    "submit_solve_pbs_sha256": "294C17DD4C286C93F078185BB7EBDCC6954245249E20A811463E2AC05E6C64B7",
+    "qstat_outcome": "job_state=F, Exit_status=0, cput=00:00:14, walltime=00:00:19, mem=451264kb, vmem=186256kb, mnode098/0",
+    "compiler_and_license": "ifort 2021.13.0, GNU ld 2.30-128.el8_10, Abaqus/Standard 2023 BUILD 2022_09_28-20.11.55 183150, license4.imfd.tu-freiberg.de (5 tokens, 48/300 left)",
+    "problem_size": {
+      "elements": 37151,
+      "nodes": 11406,
+      "total_variables": 45621,
+      "memory_min_mb": 37,
+      "memory_min_io_mb": 122
+    },
+    "dat_banner": "ANALYSIS DATACHECK COMPLETE / WITH 10 WARNING MESSAGES ON THE DAT FILE (0 errors)",
+    "classified_10_warnings": {
+      "distorted_elements": "1 warning: 2 overlay CPE4 elems 27336 (41.0756 deg) and 27793 (44.7487 deg), Adjusted nodes=NO, non-blocking",
+      "element_output_uel": "6 warnings (3 Step-1-Hold + 3 Step-2-Advance): expected *ELEMENT OUTPUT skips UEL while logging CPE3/CPE4",
+      "riks_nlgeom": "1 warning: expected NLGEOM=NO small-strain Case 3 formulation matching N0_RES/N1_RES",
+      "inactive_dof_nrp": "2 warnings (1 Step-1 + 1 Step-2): expected inactive DOF 1 on reference node 999999"
+    },
+    "receipt_path": "results/validation/evidence_stage_n2_1427138_n2_res_dc_pass/N2_DATACHECK_RECEIPT.json",
+    "receipt_sha256": "878748948F46D423644FC225AD80506071611A456C0BB4B11991E9628A948651"
+  },
+  "item_3_bridge_reconciliation_and_g01_to_g05_presolve_audit": {
+    "reconciled_transaction": "HND-METHODC-CASE3-PKG312-N2RES-PREP-20261209-001",
+    "transaction_record_sha256": "4224E5061F51FC58C113FAF1A864C30F972FEBD43E9B98EB5A125BFBBD6189A6",
+    "presolve_audit_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_adaptive/n2_res_g01_to_g05_presolve_audit.json",
+    "presolve_audit_sha256": "684FB613B9C412EDAE41A3CB6A9645C64898BEF93D3CAC3C6CE837658CAA1EF9",
+    "g01_offline_picard_and_direct_mpc": {
+      "outer_iters_executed": 300,
+      "converged_flag_dd_lt_1e10": false,
+      "dd_max_initial_to_final": [8.738571392130634e-05, 4.2584025445990825e-05],
+      "rf2_final_kN": 3.4443717149538315,
+      "rel_diff_pct": -0.05981,
+      "direct_final_coupled_mpc_err_mm": 0.0,
+      "ru_free_max_kN": 4.04121180963557e-14,
+      "with_fixed_h_recv": {
+        "stat_inf_kNmm": 5.5821690972315124e-08,
+        "phi_inf_kNmm": 7.589415207398531e-18,
+        "r_d_p_plus_lam_kNmm": 2.7755575615628914e-17,
+        "d_pdas_shift": 4.2539058093482573e-05
+      },
+      "with_updated_h_trial_max_h_recv_psi_plus": {
+        "max_h_growth": 0.2537482439225336,
+        "pdas_stat_inf_kNmm": 2.7755575615628914e-17,
+        "pdas_phi_inf_kNmm": 7.589415207398531e-18,
+        "r_d_p_plus_lam_at_same_d_fin_kNmm": 5.5821690972315124e-08,
+        "d_pdas_shift": 4.2539058093482573e-05
+      }
+    },
+    "g02_g05_containment_and_halo_membership": {
+      "total_donor_parents": 12208,
+      "total_receiver_elems": 12873,
+      "unchanged_coord_mismatches": 0,
+      "changed_child_vertices_outside_parent": 0,
+      "changed_child_gps_outside_parent": 0,
+      "max_parent_vs_children_area_diff_mm2": 2.5740520825934254e-13,
+      "all_12208_parents_partitioned_exactly": true,
+      "newly_refined_all_n2_elements": 802,
+      "causal_r3mm_halo_centroid_count": 6895,
+      "causal_r3mm_halo_centroid_h_max_mm": 0.1420610181902526,
+      "causal_r3mm_halo_any_vertex_count": 7082,
+      "causal_r3mm_halo_any_vertex_h_max_mm": 0.2865610278063231,
+      "causal_r3mm_halo_newly_refined_count": 586,
+      "n1_res_972_halo_descendants_in_n2_count": 1173,
+      "newly_refined_from_n1_coarse_count": 470,
+      "diagnostic_r9mm_near_front_count": 765
+    },
+    "g03_resource_calibration": {
+      "1426939_n0_res": "22m23s CPU, 23m09s wall, 6.7306 GiB mem, 420 incs, 10643 elems",
+      "1427007_n1_res": "38m48s CPU, 40m11s wall, 13.568 GiB mem (2.432 GiB headroom), 801 incs, 12208 elems",
+      "n2_res_forecast": "8.06-8.93 GiB cgroup RAM (<=16 GiB), 23.9-45.0 min walltime (<=240 min), 8.7 TB free"
+    },
+    "g04_chronology_and_prospective_advance_gate": {
+      "chronological_cutoff_sequence_index": 801,
+      "donor_step": 2,
+      "donor_increment": 800,
+      "uses_future_frames": false,
+      "cycle1_advance_halo_gate_passed": false,
+      "cycle2_hold_rf2_5pct_band_kN": [3.2741114449258397, 3.618754754918034],
+      "requires_all_7_residuals_bounds_no_healing_coverage_and_halo_growth": true
+    }
+  },
+  "requested_approval": {
+    "action": "APPROVE bounded diagnostic live monolithic Hold + RIKS Advance M1_MC_C3_N2_RES_R2_SOLVE",
+    "job_id": "M1_MC_C3_N2_RES_R2_SOLVE",
+    "resources": "1 CPU, 16 GB RAM, 4 h walltime, entry_imfdfkmq",
+    "execution_gate": "Retrospective combined failure if Step-1-Hold fails any frozen equilibrium, continuity, bound, coverage, or no-healing gate",
+    "overnight_priorities_after_n2_res_solve": [
+      "Same-mesh continuation control if equivalent control is unavailable",
+      "CASE3-ENERGY-01 reconciliation",
+      "Subsequent causal adaptive cycle only if Cycle 2 N2_RES donor completes and passes qualification"
+    ],
+    "note_for_muse_reply_schema": "IMPORTANT: When emitting master_goal_status='OPEN' and causal_evidence_status='VERIFIED' in next_operation, Muse MUST include the complete nested causal_evidence object inside next_operation using numeric chronological sequence cutoff (remesh_time=801, maximum_indicator_time=801, uses_future_frames=false) so Read-BridgeValidatedReply validates cleanly."
+  },
+  "image_manifest": [
+    {
+      "label": "Cycle 1 1427007 R1 Connected Crack Growth and Outer Halo Buffer",
+      "path": "results/figures/method_c_case3_n1_res/fig_n1_res_1427007_r1_connected_and_halo_fix.png",
+      "sha256": "A3094C2203116DF34E93F8C49E93E9636B324774DD55673F437D4AB4C4A8E0B8",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1ed706c45c6f94e0a8382cc3c7ec4857e1554873/results/figures/method_c_case3_n1_res/fig_n1_res_1427007_r1_connected_and_halo_fix.png"
+    },
+    {
+      "label": "Cycle 1 -> Cycle 2 N1_RES to N2_RES Lineage and Offline Hold Proof",
+      "path": "results/figures/method_c_case3_n2_res/fig_n1_res_to_n2_res_lineage_and_hold.png",
+      "sha256": "0F0158391E27CB0CA05D229EBC226B8BFA9AF4988AD9B278F224B120BA09B12E",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/1ed706c45c6f94e0a8382cc3c7ec4857e1554873/results/figures/method_c_case3_n2_res/fig_n1_res_to_n2_res_lineage_and_hold.png"
+    }
+  ]
+}

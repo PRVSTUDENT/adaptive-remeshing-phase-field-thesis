@@ -1,0 +1,347 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-N2RES-DC1427138-REVIEW-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-N2RES-DC1427138-REVIEW-20261209-001",
+  "task_id": "METHOD-C-CASE3-N2-RES-DC-RECOVERY-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "reviewed_commit_sha": "1ed706c45c6f94e0a8382cc3c7ec4857e1554873",
+  "decision": "APPROVE",
+  "approval_scope": "IMMEDIATE_SINGLE_N2_RES_R2_LIVE_DIAGNOSTIC_SOLVE",
+  "review_summary": "The replacement N2_RES datacheck has successfully completed. Independent inspection of the committed scheduler record, datacheck receipt, Abaqus DAT output, preparation audit, replacement authorization manifest and solver PBS script supports proceeding with the registered live diagnostic solve. The geometric lineage evidence is substantially strengthened, the chronological donor cutoff is corrected, and the offline Picard nonconvergence is explicitly disclosed. Approve immediate execution of M1_MC_C3_N2_RES_R2_SOLVE under the existing bounded diagnostic framework. Do not spend the remaining pre-shutdown computational window attempting to force offline Picard convergence. The live monolithic Hold is the appropriate next experiment. This approval does not establish that Hold or Advance has already passed.",
+  "evidence": {
+    "FAILED_INFRASTRUCTURE_ATTEMPT_1427076": {
+      "status": "RESOLVED_BY_REPLACEMENT_DATACHECK",
+      "verification": "REPORTED_ONLY_FOR_ORIGINAL_FAILURE_AND_DIRECTLY_VERIFIED_FOR_REPLACEMENT",
+      "failed_job": "1427076.mmaster02",
+      "failed_job_exit_status": 1,
+      "reported_failure_walltime_seconds": 4,
+      "root_cause": "Missing remote authorization manifest before Abaqus execution.",
+      "assessment": "Preserve the failed attempt and its consumed submission count. The successful replacement demonstrates recovery from the staging problem. There is no justification for another datacheck of the unchanged replacement assets."
+    },
+    "REPLACEMENT_DATACHECK_1427138": {
+      "status": "PASS",
+      "verification": "DIRECTLY_VERIFIED_FROM_COMMITTED_SCHEDULER_DAT_AND_RECEIPT",
+      "pbs_job_id": "1427138.mmaster02",
+      "job_name": "M1_MC_C3_N2_RES_R2_DC",
+      "scheduler_state": "F",
+      "exit_status": 0,
+      "cpu_seconds": 14,
+      "walltime_seconds": 19,
+      "scheduler_memory_kib": 451264,
+      "abaqus_datacheck_complete": true,
+      "datacheck_errors": 0,
+      "datacheck_warnings": 10,
+      "total_abaqus_elements": 37151,
+      "physical_elements": 12873,
+      "total_nodes": 11406,
+      "total_variables": 45621,
+      "minimum_estimated_memory_mb": 37,
+      "memory_to_minimize_io_mb": 122,
+      "receipt_passed": true,
+      "license_attribution_passed": true,
+      "license_server": "license4.imfd.tu-freiberg.de",
+      "receipt_sha256": "878748948F46D423644FC225AD80506071611A456C0BB4B11991E9628A948651",
+      "manifest_sha256": "B37877BCBFC3504788052B0E15A98AB7B68924A40C50D6D997CCE1D7C2E89D00",
+      "receipt_reservation_id": "RES-M1C3-N2-B37877BCBFC3-M1_MC_C3_N2_RES_R2_DC",
+      "assessment": "Accept the datacheck as a successful technical prerequisite for the specific replacement solve. The receipt binds the correct input deck, UEL, replacement manifest and authenticated attempt identity."
+    },
+    "DATACHECK_WARNING_CLASSIFICATION": {
+      "status": "ACCEPTED_FOR_BOUNDED_DIAGNOSTIC_EXECUTION",
+      "verification": "DIRECTLY_VERIFIED_FROM_DAT_OUTPUT",
+      "warnings": {
+        "distorted_element_warning": 1,
+        "affected_overlay_element_ids": [
+          27336,
+          27793
+        ],
+        "reported_angles_deg": [
+          41.0756,
+          44.7487
+        ],
+        "unsupported_uel_element_output_warnings": 6,
+        "riks_nlgeom_warning": 1,
+        "inactive_reference_node_dof_warnings": 2
+      },
+      "assessment": "The warning classes are consistent with the previously reviewed formulation and overlay-output design. Preserve the small-strain formulation and monitor distorted-element provenance. Missing UEL field output must continue to be compensated by the authoritative committed-state evidence."
+    },
+    "REV312-N2RES-PREP-G01": {
+      "status": "DIAGNOSTICALLY_RESOLVED_FOR_LIVE_EXECUTION_NOT_OFFLINE_CONVERGENCE_PASS",
+      "verification": "DIRECTLY_VERIFIED_FROM_COMMITTED_PRESOLVE_AUDIT",
+      "offline_outer_iterations": 300,
+      "offline_converged": false,
+      "required_damage_update_tolerance": 1e-10,
+      "final_damage_update": 4.2584025445990825e-05,
+      "final_pdas_damage_shift": 4.2539058093482573e-05,
+      "offline_predicted_rf2_kN": 3.4443717149538315,
+      "offline_relative_force_difference_pct": -0.05981212773727984,
+      "final_free_mechanical_residual_kN": 4.04121180963557e-14,
+      "reported_final_mpc_error_mm": 0.0,
+      "updated_history_maximum_growth": 0.2537482439225336,
+      "reported_updated_history_same_state_residual_kNmm": 5.5821690972315124e-08,
+      "assessment": "The offline fixed-history staggered iteration has not converged. The small reaction-force discrepancy and small reported residual magnitudes justify testing the live coupled formulation, but they do not prove an equilibrium solution. The live monolithic Hold must resolve the coupled displacement, damage, multiplier and history state under the frozen acceptance gates. Do not tighten or relax the physical problem merely to obtain offline convergence."
+    },
+    "REV312-N2RES-PREP-G02": {
+      "status": "ACCEPTED_FOR_LIVE_EXECUTION",
+      "verification": "DIRECTLY_VERIFIED_FROM_COMMITTED_GEOMETRIC_AUDIT_RESULTS",
+      "donor_parents_checked": 12208,
+      "receiver_elements_checked": 12873,
+      "unchanged_coordinate_mismatches": 0,
+      "child_vertices_outside_assigned_parent": 0,
+      "child_gauss_points_outside_assigned_parent": 0,
+      "maximum_parent_child_area_discrepancy_mm2": 2.5740520825934254e-13,
+      "total_domain_area_discrepancy_mm2": 9.094947017729282e-13,
+      "all_donor_parents_partitioned": true,
+      "newly_refined_n2_elements": 802,
+      "newly_refined_causal_halo_elements": 586,
+      "n1_halo_descendants_in_n2": 1173,
+      "newly_refined_from_n1_coarse": 470,
+      "assessment": "The reported geometric containment and area conservation provide materially stronger lineage evidence than centroid assignment alone. The verified membership categories are suitable for prospective crack-growth auditing. Retain the explicit element-ID lists and distinguish genuinely newly refined N2_RES elements from unchanged and inherited refined elements."
+    },
+    "REV312-N2RES-PREP-G03": {
+      "status": "ACCEPTED_WITH_RESOURCE_MONITORING",
+      "verification": "DIRECTLY_VERIFIED_RESOURCE_CALIBRATION_VALUES_WITH_MODEL_ASSUMPTIONS",
+      "n0_res_measured_walltime_minutes": 23.15,
+      "n1_res_measured_walltime_minutes": 40.18333333333333,
+      "n1_res_scheduler_memory_gib": 13.568,
+      "n2_res_estimated_memory_gib": [
+        8.06,
+        8.93
+      ],
+      "n2_res_estimated_walltime_minutes": [
+        23.9,
+        45.0
+      ],
+      "allocated_memory_gib": 16,
+      "allocated_walltime_hours": 4,
+      "maximum_hold_increments": 50,
+      "maximum_advance_increments": 450,
+      "maximum_total_accepted_increments": 500,
+      "watchdog_inactivity_seconds": 7200,
+      "watchdog_walltime_seconds": 14100,
+      "assessment": "The corrected calibration uses authentic scheduler walltimes and distinguishes output volume from memory consumption. The proposed allocation is reasonable for this bounded experiment. However, the page-cache explanation and linear memory forecast remain hypotheses, not guaranteed upper bounds. The measured previous memory consumption and the modest mesh growth support proceeding with monitoring. Do not claim that Abaqus MSG MEMORY PEAK = 0 independently proves solver resident memory below 1 GiB."
+    },
+    "REV312-N2RES-PREP-G04": {
+      "status": "CLOSED_FOR_CAUSAL_PROVENANCE",
+      "verification": "DIRECTLY_VERIFIED_FROM_COMMITTED_PRESOLVE_AUDIT",
+      "donor_job": "1427007.mmaster02",
+      "donor_step": 2,
+      "donor_increment": 800,
+      "chronological_sequence_index": 801,
+      "uses_future_frames": false,
+      "donor_sha256": "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+      "assessment": "The chronological cutoff now correctly uses accepted-increment order rather than nonmonotonic physical displacement. Preserve this distinction in all subsequent RIKS cycles."
+    },
+    "REV312-N2RES-PREP-G05": {
+      "status": "ACCEPTED_FOR_DIAGNOSTIC_EXECUTION_WITH_EXPLICIT_HALO_BOUNDARY_LIMITATION",
+      "verification": "DIRECTLY_VERIFIED_FROM_COMMITTED_PRESOLVE_AUDIT",
+      "length_scale_mm": 0.285,
+      "required_core_characteristic_size_mm": 0.1425,
+      "characteristic_size_definition": "sqrt(element_area)",
+      "causal_halo_radius_mm": 3.0,
+      "centroid_selected_halo_elements": 6895,
+      "centroid_selected_halo_h_max_mm": 0.1420610181902526,
+      "any_vertex_selected_halo_elements": 7082,
+      "any_vertex_selected_halo_h_max_mm": 0.2865610278063231,
+      "assessment": "The centroid-selected region satisfies the prescribed size target. The any-vertex-selected region does not uniformly satisfy h <= l0/2. This distinction must remain explicit. It does not prevent the bounded diagnostic solve because the crack can remain within the adequately resolved region. Monitor the evolving active crack core and remaining resolved-zone buffer at every accepted increment. Do not claim the entire geometric halo is uniformly resolved."
+    }
+  },
+  "gaps": [
+    {
+      "id": "REV312-N2RES-LIVE-G01",
+      "severity": "LIVE_SCIENTIFIC_ACCEPTANCE_REQUIRED",
+      "title": "Monolithic fixed-load equilibrium remains unverified",
+      "required_action": "Execute the approved live diagnostic Hold. Verify physical displacement continuity, reaction force within the frozen 5% band, all seven residual gates, exact committed physical damage bounds, irreversibility, node and GP coverage, and the committed history chronology. If multiple Hold increments are accepted, audit every increment and evaluate force continuity at the completed Hold endpoint."
+    },
+    {
+      "id": "REV312-N2RES-LIVE-G02",
+      "severity": "LIVE_SCIENTIFIC_ACCEPTANCE_REQUIRED",
+      "title": "Newly refined region penetration must not be weakened to inherited-region penetration alone",
+      "assessment": "The presolve audit describes an Advance criterion involving newly refined N2_RES elements and/or N1_RES halo descendants. The registered scientific objective requires genuinely newly refined N2_RES region penetration. An intersection exclusively with unchanged N1_RES halo descendants is insufficient to pass that criterion.",
+      "required_action": "Require positive connected tip advancement beyond the completed Hold state, together with newly activated membership in the frozen 586-element causal newly refined N2_RES set. Exclude elements already damage-active at Hold. Separately report penetration into the 1173 N1_RES halo descendants and the overlap of both categories. Retain the previous minimum connected tip-growth criterion of greater than 0.1 mm. Verify all applicable core resolution and buffer requirements. Do not retrospectively pass the historical Cycle 1 halo gate."
+    },
+    {
+      "id": "REV312-N2RES-LIVE-G03",
+      "severity": "AUDIT_CLARIFICATION_REQUIRED",
+      "title": "Offline residual terminology and convergence interpretation",
+      "assessment": "The presolve artifact includes a nonzero PDAS damage shift of approximately 4.254e-5 while its explanatory prose describes parts of the fixed-history calculation as already converged. The same-state residual and re-solved subproblem residual labels also require careful distinction.",
+      "required_action": "Preserve the nonconverged status and publish the exact residual definitions. Archive the presolve audit source with the evidence; the stated script path was not available at the reviewed commit. This documentation correction may proceed during the live calculation and does not require delaying submission."
+    },
+    {
+      "id": "CASE3-ENERGY-01",
+      "severity": "OPEN",
+      "required_action": "Use the N2_RES accepted-increment data to extend the existing energy accounting. Preserve separately the donor-to-mapped energy discrepancy, mapped-to-Hold relaxation, signed Advance work, cumulative absolute work, elastic energy, fracture energy and numerical energy-balance residual. Compare equivalent physical checkpoints. Prefer analysis of existing authentic data before proposing another solver job."
+    },
+    {
+      "id": "INDEPENDENT-VERIFICATION-LIMIT",
+      "severity": "NOTE",
+      "assessment": "Directly inspected the commit-pinned replacement authorization manifest, presolve audit JSON, datacheck receipt, scheduler record, DAT output, solve PBS script and canonical bridge validation source. The presolve audit Python source returned HTTP 404 at the stated repository path. Binary checkpoint contents, original file-byte SHA-256 recomputation, direct PNG inspection, independent numerical re-execution and live cluster access were not available. The approved experiment remains bounded and subject to the actual execution-controller checks."
+    }
+  ],
+  "execution_authorization": {
+    "status": "APPROVED_EXECUTE_IMMEDIATELY",
+    "authorized_job": "M1_MC_C3_N2_RES_R2_SOLVE",
+    "logical_target_name": "M1_MC_C3_N2_RES_SOLVE",
+    "authorization_manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_adaptive/M1_MC_C3_N2_RES_R2_AUTHORIZATION.json",
+    "authorization_manifest_sha256": "B37877BCBFC3504788052B0E15A98AB7B68924A40C50D6D997CCE1D7C2E89D00",
+    "receiver_inp_sha256": "A3BB0688F2CC62CC15AF0645BEA8776F9F3E1C5D2FEB80CA94E4631FBD83A69F",
+    "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "solve_pbs_sha256": "294C17DD4C286C93F078185BB7EBDCC6954245249E20A811463E2AC05E6C64B7",
+    "presolve_audit_sha256": "684FB613B9C412EDAE41A3CB6A9645C64898BEF93D3CAC3C6CE837658CAA1EF9",
+    "predecessor_datacheck_job": "1427138.mmaster02",
+    "predecessor_receipt_sha256": "878748948F46D423644FC225AD80506071611A456C0BB4B11991E9628A948651",
+    "scientific_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "remote_run_directory": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_res_adaptive_r2",
+    "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 4,
+    "queue": "entry_imfdfkmq",
+    "max_new_submissions": 1,
+    "maximum_simultaneous_jobs_under_this_manifest": 1,
+    "automatic_retry": false,
+    "cumulative_pbs_submissions_before": 126,
+    "expected_cumulative_pbs_submissions_after": 127,
+    "duplicate_datacheck_authorized": false,
+    "original_failed_manifest_reuse_authorized": false,
+    "requirements_before_submission": [
+      "Validate this structured response through the canonical bridge mechanism, including the nested causal_evidence object.",
+      "Create the fresh scientific dependency review using the approved controller schema and bind it to datacheck 1427138 and the exact receipt hash.",
+      "Reconcile current scheduler state and global submission accounting.",
+      "Verify complete remote runtime dependency staging, including the replacement manifest, receipt, scientific review, execution guard, notifications and controller-generated reservation binding.",
+      "Verify immutable execution hashes and the registered resource allocation.",
+      "Submit only the remaining authorized R2 solve operation."
+    ]
+  },
+  "frozen_live_acceptance_criteria": {
+    "hold": {
+      "physical_u2_mm": 0.0467831527177997,
+      "incremental_du2_mm": 0.0,
+      "maximum_displacement_error_mm": 1e-06,
+      "donor_rf2_kN": 3.446433099921937,
+      "minimum_acceptable_rf2_kN": 3.2741114449258397,
+      "maximum_acceptable_rf2_kN": 3.618754754918034,
+      "maximum_absolute_relative_force_difference_pct": 5.0,
+      "exact_committed_damage_bounds": [
+        0.0,
+        1.0
+      ],
+      "maximum_physical_healing_tolerance": 1e-07,
+      "required_node_and_gp_commit_coverage_pct": 100,
+      "duplicate_commit_records_allowed": 0
+    },
+    "residuals": {
+      "free_mechanical_residual_kN_max": 1e-07,
+      "dirichlet_rf_residual_kN_max": 1e-07,
+      "rp_coupling_residual_kN_max": 1e-07,
+      "mpc_kinematic_error_mm_max": 1e-12,
+      "phase_stationarity_residual_kNmm_max": 1e-06,
+      "pdas_projection_residual_kNmm_max": 1e-06,
+      "feasibility_violation_max": 1e-07
+    },
+    "advance": {
+      "procedure": "STATIC_RIKS",
+      "reference_incremental_displacement_mm": 0.025,
+      "initial_arc_increment": 0.02,
+      "maximum_arc_increment": 0.05,
+      "maximum_accepted_increments": 450,
+      "minimum_connected_tip_advance_mm_exclusive": 0.1,
+      "requires_new_activation_in_causal_newly_refined_n2_region": true,
+      "causal_newly_refined_n2_region_element_count": 586,
+      "separate_tracking_of_n1_halo_descendants": true,
+      "n1_halo_descendant_element_count": 1173,
+      "maximum_required_active_core_h_over_l0": 0.5,
+      "minimum_resolved_zone_buffer_mm": 1.0,
+      "all_seven_residual_gates_required_at_each_accepted_increment": true,
+      "exact_committed_bounds_required_at_each_accepted_increment": true,
+      "history_monotonicity_tolerance": 1e-12,
+      "physical_damage_irreversibility_tolerance": 1e-07,
+      "terminal_common_point_no_healing_required": true,
+      "retrospective_scientific_rejection_if_hold_fails": true
+    }
+  },
+  "overnight_execution_directive": {
+    "priority": "CRITICAL_BEFORE_PC_SHUTDOWN",
+    "user_authorization": "The user explicitly permits multiple scientifically justified HPC submissions for Case 3 tonight. Each additional job still requires an individually registered execution scope and applicable scientific review.",
+    "immediate_action": "Submit the approved N2_RES R2 solve without unnecessary further offline optimization or repetitive documentation work.",
+    "parallel_offline_work": [
+      "Prepare the corrected N2_RES chronological audit before the solver completes.",
+      "Validate exact connected-element membership access and authoritative committed-state reconstruction.",
+      "Prepare the energy-accounting postprocessing.",
+      "Determine whether an existing same-mesh control is genuinely equivalent to the N1_RES donor and proposed RIKS schedule.",
+      "Investigate the missing presolve audit source provenance."
+    ],
+    "additional_candidate_jobs": [
+      {
+        "priority": 1,
+        "name": "N1_RES_MATCHED_SAME_MESH_CONTINUATION_CONTROL",
+        "purpose": "Isolate the influence of non-matching remeshing from the intrinsic RIKS continuation and coupled-history evolution.",
+        "preparation_authorized": true,
+        "submission_authorized_by_this_response": false,
+        "condition": "An equivalent control does not already exist. Prepare a distinct registered manifest using the same authenticated donor state, physics and comparable physical continuation schedule, and obtain expedited review."
+      },
+      {
+        "priority": 2,
+        "name": "CASE3_ENERGY_ACCOUNTING_COMPUTE_POSTPROCESSING",
+        "purpose": "Resolve energy-accounting discrepancies using existing authentic output rather than repeating physical solves.",
+        "preparation_authorized": true,
+        "submission_authorized_by_this_response": false,
+        "condition": "Use a registered compute allocation if postprocessing cost warrants it and cluster policy permits. Do not overload login nodes."
+      },
+      {
+        "priority": 3,
+        "name": "N3_RES_CAUSAL_ADAPTIVE_CONTINUATION",
+        "purpose": "Extend the improved Method C demonstration through another physically qualified remesh-and-continue cycle.",
+        "preparation_authorized": "Controller and audit preparation only until a valid N2_RES donor exists.",
+        "submission_authorized_by_this_response": false,
+        "condition": "N2_RES must produce a scientifically admissible committed donor. Prepare the actual new receiver exclusively from that donor, establish the applicable transfer and equilibrium evidence and obtain a fresh registered approval before execution."
+      }
+    ],
+    "shutdown_requirements": [
+      "Confirm the approved solve has actually been accepted by PBS and record its authentic job ID.",
+      "Confirm that all accepted HPC jobs execute independently of the local Windows PC.",
+      "Preserve cluster scratch outputs and committed-state evidence.",
+      "Verify notification configuration and delivery status without falsely reporting successful notifications.",
+      "Record current queue states, resources, cumulative submissions and exact resume conditions.",
+      "Preserve pending bridge transactions when the local PC is shut down.",
+      "Do not automatically submit dependent jobs requiring an independent scientific review while the local PAD bridge is unavailable."
+    ],
+    "assessment": "Use the remaining pre-shutdown time efficiently. Prioritize actual registered job submission over cosmetic report improvements. Do not launch redundant jobs merely to occupy HPC resources."
+  },
+  "workstream_b": {
+    "status": "PRESERVE_SEPARATE_CODEX_QUALIFICATION",
+    "goal_id": "SUPERVISOR_PACKAGE_FINAL_QUALIFICATION_V1",
+    "additional_package_pbs_submissions_authorized_by_this_response": 0,
+    "external_sharing_authorized": false,
+    "email_authorized": false,
+    "instruction": "Preserve Codex ownership and the separate supervisor-package qualification campaign. Do not introduce the experimental N2_RES formulation into the validated package default until its scientific qualification is established."
+  },
+  "master_goal_status": "OPEN",
+  "standing_completed_goal": {
+    "goal_id": "METHOD_C_POST_MEETING_DEC2_V1",
+    "status": "COMPLETE"
+  },
+  "action": "CONTINUE",
+  "instruction": "APPROVED. Submit M1_MC_C3_N2_RES_R2_SOLVE immediately through the registered execution controller after the mandatory receipt-bound scientific review and runtime dependency checks. Preserve all frozen numerical gates. Continue useful offline work during execution and prepare the next independent review without wasting the remaining pre-shutdown time.",
+  "next_instruction_to_antigravity": "Immediately register this independent scientific approval against replacement datacheck 1427138.mmaster02 and receipt SHA-256 878748948F46D423644FC225AD80506071611A456C0BB4B11991E9628A948651. Verify the canonical bridge response, fresh scientific dependency review, remote manifest staging, controller-generated reservation binding and immutable execution assets. Execute exactly one M1_MC_C3_N2_RES_R2_SOLVE through scripts/hpc/Invoke-Mode1Execution.ps1 using replacement manifest B37877BCBFC3504788052B0E15A98AB7B68924A40C50D6D997CCE1D7C2E89D00, 1 CPU, 16 GB, 4 hours and entry_imfdfkmq. Advance cumulative PBS accounting from 126 to 127, subject to reconciliation of separately registered submissions. Do not rerun datacheck, alter physics or retry automatically. While the solve runs, prepare the authoritative N2_RES chronological audit, exact newly activated causal-halo membership checks, history and energy accounting, and an independently useful matched same-mesh control manifest if no equivalent control exists. Archive the missing presolve audit source and correct its convergence terminology without delaying the approved job. If the main solve completes while the PC remains available, immediately retrieve and audit its authentic results, publish the commit-pinned evidence and request the next bounded review. If the completed Hold passes all frozen criteria, evaluate Advance against the genuinely newly refined 586-element causal N2_RES set and track the 1173 N1_RES halo descendants separately. If Hold fails, classify the entire combined Advance as scientifically unacceptable and diagnose the actual failure without blind retries. If both Hold and Advance qualify, prepare the next causal adaptive cycle or final scoped scientific acceptance evidence according to the remaining master criteria. Preserve CASE3-ENERGY-01 OPEN until its evidence is reviewed. Preserve the historical Cycle 1 halo-penetration failure. Before PC shutdown, confirm authentic PBS job IDs, queue states, remote output locations and independence from Windows. The user permits additional individually qualified overnight jobs; prepare and dispatch their evidence promptly through the existing single-consumer PAD bridge. Continue the research loop until independent master-goal completion. Do not interfere with Codex's separate qualification campaign.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The N2_RES replacement datacheck has passed, but the offline staggered iteration remains nonconverged. The next necessary experiment is live monolithic fixed-load Hold equilibrium and subsequent RIKS propagation into genuinely newly refined causal N2_RES elements, with complete committed-state, residual, irreversibility, mesh-resolution and energy evidence.",
+    "expected_numerical_result": "Execute exactly one registered M1_MC_C3_N2_RES_R2_SOLVE using the authenticated replacement datacheck receipt, frozen receiver deck and UEL, 1 CPU, 16 GB and 4 hours. Obtain authentic live Hold and Advance results, including the frozen 5% reaction-force continuity gate, all seven residual gates, exact committed bounds, zero physical healing beyond 1e-7, full commit coverage and connected spatial growth into newly refined causal elements. Cumulative submissions 126 to 127, no automatic retry.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "C7088C943E9270BD20E6F1BB162552AD39FC9E99F887E34625008906CF52C3D6",
+      "donor_step": "Step-2 Increment 800 (chronological_sequence_index=801, 1427007.mmaster02)",
+      "indicator_frame_range": "Step-1 Inc 1 through Step-2 Inc 800 (chronological_sequence_index 1..801)",
+      "held_out_later_solution": "Pending live N2_RES continuation under M1_MC_C3_N2_RES_R2_SOLVE; not available to the N2_RES remeshing indicator",
+      "uses_future_frames": false,
+      "remesh_time": 801,
+      "maximum_indicator_time": 801
+    }
+  }
+}
