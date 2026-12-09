@@ -1475,6 +1475,77 @@ exit 1
             finally:
                 sl.parse_ascii_fil_nodal_u_rf = orig_fil
 
+    def test_r6_g02_strict_validator_rejects_missing_u13_and_duplicate_ids(self):
+        """REV312-R6-G02: _validate_incr_u_inp_strict checks U13 header when tris exist and rejects duplicate/mismatched IDs."""
+        import importlib.util
+        import tempfile
+
+        mod_path = os.path.join(REPO_ROOT, "scripts", "validation", "prepare_case3_r5_incr_u_candidates.py")
+        spec = importlib.util.spec_from_file_location("prep_r5_g02_test", mod_path)
+        prep = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(prep)
+
+        ctrl_inp = os.path.join(
+            PKG312_DIR, "n2_r5_incr_u_candidates", "c3_control_a_same_mesh", "PK_C3_CTRL_A_SAME_MESH_INCR_U.inp"
+        )
+        n2_inp = os.path.join(
+            PKG312_DIR, "n2_r5_incr_u_candidates", "n2_lvl2_existing", "PK_C3_STAGE_N2_LVL2_INCR_U.inp"
+        )
+        # Positive controls on real Control A and N2 decks (N2 contains both U11 quads and U13 tris)
+        v_ctrl = prep._validate_incr_u_inp_strict(ctrl_inp, 4671, 4812)
+        self.assertEqual(v_ctrl["uniform_nsvars"], 34)
+        self.assertEqual(v_ctrl["g02_elem_vs_u5_dbase_max_diff"], 0.0)
+        v_n2 = prep._validate_incr_u_inp_strict(n2_inp, 6360, 6076)
+        self.assertEqual(v_n2["uniform_nsvars"], 34)
+        self.assertEqual(v_n2["g02_elem_vs_u5_dbase_max_diff"], 0.0)
+
+        with open(n2_inp, "r", encoding="utf-8") as fh:
+            n2_text = fh.read()
+        with tempfile.TemporaryDirectory() as td:
+            # 1) Missing/wrong U13 VARIABLES header while U13 elements exist -> reject
+            bad_u13 = os.path.join(td, "bad_u13.inp")
+            old_u13 = "*USER ELEMENT, NODES=3, TYPE=U13, PROPERTIES=8, COORDINATES=2, VARIABLES=34, UNSYMM"
+            self.assertIn(old_u13, n2_text)
+            with open(bad_u13, "w", encoding="utf-8") as fh:
+                fh.write(n2_text.replace(old_u13, old_u13.replace("VARIABLES=34", "VARIABLES=22")))
+            with self.assertRaises(ValueError):
+                prep._validate_incr_u_inp_strict(bad_u13, 6360, 6076)
+
+            # 2) Duplicate *NODE ID -> reject
+            bad_dup_node = os.path.join(td, "bad_dup_node.inp")
+            lines = n2_text.splitlines(True)
+            out_lines = []
+            duped = False
+            in_node = False
+            for ln in lines:
+                out_lines.append(ln)
+                if ln.strip().upper().startswith("*NODE") and not in_node:
+                    in_node = True
+                elif in_node and not duped and ln.strip() and not ln.strip().startswith("*"):
+                    out_lines.append(ln)
+                    duped = True
+            with open(bad_dup_node, "w", encoding="utf-8") as fh:
+                fh.writelines(out_lines)
+            with self.assertRaises(ValueError):
+                prep._validate_incr_u_inp_strict(bad_dup_node, 6360, 6076)
+
+            # 3) Duplicate *ELEMENT physical ID -> reject
+            bad_dup_el = os.path.join(td, "bad_dup_el.inp")
+            out_lines = []
+            duped = False
+            in_el = False
+            for ln in lines:
+                out_lines.append(ln)
+                if ln.strip().upper().startswith("*ELEMENT") and "TYPE=U11" in ln.upper():
+                    in_el = True
+                elif in_el and not duped and ln.strip() and not ln.strip().startswith("*"):
+                    out_lines.append(ln)
+                    duped = True
+            with open(bad_dup_el, "w", encoding="utf-8") as fh:
+                fh.writelines(out_lines)
+            with self.assertRaises(ValueError):
+                prep._validate_incr_u_inp_strict(bad_dup_el, 6360, 6076)
+
 
 if __name__ == "__main__":
     unittest.main()

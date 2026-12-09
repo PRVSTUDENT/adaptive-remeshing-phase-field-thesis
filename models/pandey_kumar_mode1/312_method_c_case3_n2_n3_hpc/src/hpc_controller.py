@@ -945,10 +945,10 @@ def evaluate_hold_and_continuation_results(
                 "sum_abs_inc_gaps_kNmm": float(sum(x["abs_gap_kNmm"] for x in preload_s1_incs)),
             },
             "preload_step2_riks_phase": {
-                "signed_w_ext_kNmm": float(s2_w),
-                "delta_e_elas_kNmm": float(s2_ee_end - s1_ee_end),
-                "delta_e_frac_kNmm": float(s2_ef_end - s1_ef_end),
-                "sum_abs_inc_gaps_kNmm": float(sum(x["abs_gap_kNmm"] for x in preload_s2_incs)),
+                "signed_w_ext_kNmm": float(s2_w) if preload_steps else 0.0,
+                "delta_e_elas_kNmm": float(s2_ee_end - s1_ee_end) if preload_steps else 0.0,
+                "delta_e_frac_kNmm": float(s2_ef_end - s1_ef_end) if preload_steps else 0.0,
+                "sum_abs_inc_gaps_kNmm": float(sum(x["abs_gap_kNmm"] for x in preload_s2_incs)) if preload_steps else 0.0,
             },
             "hold_phase": {
                 "hold_signed_w_ext_kNmm": float(hold_w_ext_signed),

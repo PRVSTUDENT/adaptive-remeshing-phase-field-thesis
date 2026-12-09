@@ -1,0 +1,35 @@
+{
+  "benchmark_id": "Case_1",
+  "name": "Single-Edge Notched Plate Under Mode-I Tension (Pandey & Kumar)",
+  "status": "PRIMARY_COMPLETE_BENCHMARK",
+  "geometry_mm": {
+    "width": 1.0,
+    "height": 1.0,
+    "thickness": 1.0,
+    "notch_length": 0.5,
+    "notch_y": 0.5
+  },
+  "material": {
+    "E_kN_mm2": 210.0,
+    "nu": 0.30,
+    "Gc_kN_mm": 0.0027,
+    "l0_mm": 0.0075,
+    "k_res": 1.0e-7,
+    "stress_state": "plane_strain"
+  },
+  "execution": {
+    "uel_file": "uel/f42_mixed_uel_v1_frozen.for",
+    "cpus": 1,
+    "execution_mode": "serial_reference"
+  },
+  "reference_metrics": {
+    "normal_baseline_job": "1425082",
+    "normal_wall_s": 3997.0,
+    "normal_peak_elements": 30056,
+    "adaptive_method_c_job": "1425061",
+    "adaptive_wall_s": 1044.6,
+    "adaptive_peak_elements": 8548,
+    "wall_speedup": 3.83,
+    "element_reduction_pct": 71.56
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "batch_name": "M1_MC_C3_STAGE_N2_C1_CONSTR_BATCH",
+  "adapter": "mode1-case3-methodc-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n0_resolved_donor",
+  "historical_cumulative_pbs_submissions": 120,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "Virgin geometrically notch-resolved Case 3 donor N0_RES (R_notch=3.0 mm, h/l0<=0.5 around known geometric notch (10,70) mm, frozen Package 304 UEL DF936C9F...): Step-1 *STATIC to u2=0.0480 mm + Step-2 *STATIC, RIKS to u2=0.0535 mm. Must pass all frozen residuals (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), 100% LOP2_COMMIT/GP coverage, exact terminal raw [0,1] bounds at the proactive causal remesh snapshot (buffer>=1.0 mm inside h<=l0/2 zone), and yield an authentic donor NPZ for N0_RES -> N1_RES -> N2_RES adaptive cycles.",
+  "files": {
+    "PK_C3_N0_RES_DONOR.inp": "a3c1d8e3d9c82d42eef9b6aa1ebac929fc01093eef0abf375432342a500c53c7",
+    "f42_mixed_uel_v3_r2.for": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_N0_RES_DC.pbs": "065a4ef53fd1a5264bae2a24f296b3cd34c9610915bd4e33e94eee0856186a81",
+    "submit_M1_MC_C3_N0_RES_SOLVE.pbs": "3f97c1c45a4e1b191b2cde948a3795e2356101b35afcbf84c9fd54dd88b12c72"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_N0_RES_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Case 3 N0_RES notch-resolved virgin donor datacheck (frozen UEL DF936C9F, 1 CPU, 16 GB, 1 h)",
+      "input": "PK_C3_N0_RES_DONOR.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2.for",
+      "pbs": "submit_M1_MC_C3_N0_RES_DC.pbs",
+      "datacheck": "PK_C3_N0_RES_DONOR_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n0_resolved_donor/submit_M1_MC_C3_N0_RES_DC.pbs\"",
+      "command_sha256": "bb69778da75d18480bd6357edf70f6770a91ba68e4126c02e3df18208fe4cb2e"
+    },
+    {
+      "id": "M1_MC_C3_N0_RES_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "Case 3 N0_RES notch-resolved virgin donor solve (Step-1 STATIC + Step-2 RIKS, 1 CPU, 16 GB, 4 h)",
+      "depends_on": [
+        "M1_MC_C3_N0_RES_DC"
+      ],
+      "input": "PK_C3_N0_RES_DONOR.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2.for",
+      "pbs": "submit_M1_MC_C3_N0_RES_SOLVE.pbs",
+      "datacheck": "PK_C3_N0_RES_DONOR_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n0_resolved_donor/submit_M1_MC_C3_N0_RES_SOLVE.pbs\"",
+      "command_sha256": "fc98064297980e99d1bf74dd15352e3b62879124dc689317566fb19694e59eac"
+    }
+  ]
+}

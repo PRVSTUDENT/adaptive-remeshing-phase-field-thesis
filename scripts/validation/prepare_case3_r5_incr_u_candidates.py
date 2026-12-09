@@ -51,7 +51,10 @@ def _validate_incr_u_inp_strict(inp_path, expected_n_phys, expected_n_u5):
     max_len = 0
     step_names = []
     saw_u11 = False
+    saw_u13 = False
     saw_u5 = False
+    has_u11_elems = False
+    has_u13_elems = False
     nodes = {}
     u5 = {}
     u11_13 = {}
@@ -70,6 +73,8 @@ def _validate_incr_u_inp_strict(inp_path, expected_n_phys, expected_n_u5):
             su = st.upper()
             if su.startswith("*USER ELEMENT") and "TYPE=U11" in su:
                 saw_u11 = ("PROPERTIES=8" in su and "VARIABLES=34" in su)
+            elif su.startswith("*USER ELEMENT") and "TYPE=U13" in su:
+                saw_u13 = ("PROPERTIES=8" in su and "VARIABLES=34" in su)
             elif su.startswith("*USER ELEMENT") and "TYPE=U5" in su:
                 saw_u5 = ("PROPERTIES=14" in su and "VARIABLES=34" in su)
             elif su.startswith("*STEP"):
@@ -80,8 +85,12 @@ def _validate_incr_u_inp_strict(inp_path, expected_n_phys, expected_n_u5):
                 cur_eid = None
                 if su.startswith("*NODE") and not any(su.startswith(k) for k in ("*NODE OUTPUT", "*NODE PRINT", "*NODE FILE")):
                     mode = "NODE"
-                elif su.startswith("*ELEMENT") and ("TYPE=U11" in su or "TYPE=U13" in su):
-                    mode = "U11_13"
+                elif su.startswith("*ELEMENT") and "TYPE=U11" in su:
+                    mode = "U11"
+                    has_u11_elems = True
+                elif su.startswith("*ELEMENT") and "TYPE=U13" in su:
+                    mode = "U13"
+                    has_u13_elems = True
                 elif su.startswith("*ELEMENT") and "TYPE=U5" in su:
                     mode = "U5"
                 elif su.startswith("*INITIAL CONDITIONS") and "TYPE=SOLUTION" in su:
@@ -89,14 +98,25 @@ def _validate_incr_u_inp_strict(inp_path, expected_n_phys, expected_n_u5):
                 continue
             parts = [p.strip() for p in st.split(",") if p.strip()]
             if mode == "NODE":
-                nodes[int(parts[0])] = (float(parts[1]), float(parts[2]))
-            elif mode == "U11_13":
-                u11_13[int(parts[0])] = [int(p) for p in parts[1:]]
+                nid_i = int(parts[0])
+                if nid_i in nodes:
+                    raise ValueError("Duplicate *NODE ID %d in %s" % (nid_i, inp_path))
+                nodes[nid_i] = (float(parts[1]), float(parts[2]))
+            elif mode in ("U11", "U13"):
+                eid_i = int(parts[0])
+                if eid_i in u11_13:
+                    raise ValueError("Duplicate physical element ID %d in %s" % (eid_i, inp_path))
+                u11_13[eid_i] = [int(p) for p in parts[1:]]
             elif mode == "U5":
-                u5[int(parts[0])] = int(parts[1])
+                u5_i = int(parts[0])
+                if u5_i in u5:
+                    raise ValueError("Duplicate U5 element ID %d in %s" % (u5_i, inp_path))
+                u5[u5_i] = int(parts[1])
             elif mode == "INIT_SOL":
                 if cur_eid is None or len(init_sol[cur_eid]) >= cur_expected_len:
                     cur_eid = int(parts[0])
+                    if cur_eid in init_sol:
+                        raise ValueError("Duplicate *INITIAL CONDITIONS element ID %d in %s" % (cur_eid, inp_path))
                     cur_expected_len = 34
                     init_sol[cur_eid] = [float(p) for p in parts[1:]]
                     init_sol_lines[cur_eid] = 1
@@ -106,8 +126,14 @@ def _validate_incr_u_inp_strict(inp_path, expected_n_phys, expected_n_u5):
 
     if max_len > 256:
         raise ValueError("Line length > 256 in %s: %d" % (inp_path, max_len))
-    if not (saw_u11 and saw_u5):
-        raise ValueError("Missing uniform VARIABLES=34 INCR_U *USER ELEMENT headers in %s" % inp_path)
+    if (has_u11_elems and not saw_u11) or (has_u13_elems and not saw_u13) or not saw_u5:
+        raise ValueError(
+            "Missing uniform VARIABLES=34 INCR_U *USER ELEMENT headers in %s (u11=%s/%s, u13=%s/%s, u5=%s)"
+            % (inp_path, has_u11_elems, saw_u11, has_u13_elems, saw_u13, saw_u5)
+        )
+    expected_init_ids = set(u11_13.keys()) | set(u5.keys())
+    if set(init_sol.keys()) != expected_init_ids:
+        raise ValueError("Exact *INITIAL CONDITIONS membership mismatch in %s (%d != %d)" % (inp_path, len(init_sol), len(expected_init_ids)))
     if step_names != ["Step-1-Hold", "Step-2-Advance"]:
         raise ValueError("Unexpected steps in %s: %s" % (inp_path, step_names))
     if len(u11_13) != expected_n_phys or len(u5) != expected_n_u5:

@@ -1,0 +1,33 @@
+{
+  "benchmark_id": "Case_3",
+  "name": "Notched Plate With Three Holes (Coupled Constrained PDAS Phase-Field)",
+  "status": "SUPPLEMENTARY_ADVANCED_BENCHMARK",
+  "geometry_mm": {
+    "thickness": 1.0,
+    "initial_notch_tip": [10.0, 70.0]
+  },
+  "material": {
+    "E_kN_mm2": 210.0,
+    "nu": 0.30,
+    "Gc_kN_mm": 0.00228,
+    "l0_mm": 0.285,
+    "k_res": 1.0e-7,
+    "stress_state": "plane_strain"
+  },
+  "execution": {
+    "validated_uel_file": "uel/f42_mixed_uel_v3_r2_constrained.for",
+    "experimental_incr_u_uel_file": "uel/f42_mixed_uel_v3_r2_incr_u.for",
+    "cpus": 1,
+    "execution_mode": "serial_reference_only"
+  },
+  "acceptance_thresholds": {
+    "hold_force_relative_tolerance_pct": 5.0,
+    "mechanical_residual_max_kN": 1.0e-7,
+    "mpc_kinematic_error_max_mm": 1.0e-12,
+    "phase_stationarity_max_kNmm": 1.0e-6,
+    "phase_projection_residual_max_kNmm": 1.0e-6,
+    "damage_feasibility_tolerance": 1.0e-7,
+    "damage_irreversibility_tolerance": 1.0e-7,
+    "gp_history_decrement_tolerance": 1.0e-12
+  }
+}

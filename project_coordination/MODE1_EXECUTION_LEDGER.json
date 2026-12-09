@@ -15409,7 +15409,8 @@
     "95d0e4f374beb14282c9c641bc3d55c0a5ab689dd17a7af98f6bae9fee158c69": {
       "manifest_path": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\312_method_c_case3_n2_n3_hpc\\n2_r5_incr_u_candidates\\c3_control_a_same_mesh\\M1_MC_C3_CTRL_A_AUTHORIZATION.json",
       "attempts": {
-        "M1_MC_C3_CTRL_A_DC": 1
+        "M1_MC_C3_CTRL_A_DC": 1,
+        "M1_MC_C3_CTRL_A_SOLVE": 1
       },
       "audit": [
         {
@@ -15418,6 +15419,13 @@
           "reservation_id": "RES-M1C3-N2-95D0E4F374BE-M1_MC_C3_CTRL_A_DC",
           "at": "2026-12-09T13:13:24.381067+00:00",
           "command_sha256": "0a556d951665d78e678c99b8829d840bcfad648d048a4a38682cc79b49ab9abb"
+        },
+        {
+          "job": "M1_MC_C3_CTRL_A_SOLVE",
+          "event": "SUBMISSION_RESERVED",
+          "reservation_id": "RES-M1C3-N2-95D0E4F374BE-M1_MC_C3_CTRL_A_SOLVE",
+          "at": "2026-12-09T13:23:38.246038+00:00",
+          "command_sha256": "e13437efe71f15514bd3e818868a7aad99f86d6628e5e939589146c4cef6dda1"
         }
       ],
       "preflight": {
@@ -15428,13 +15436,24 @@
             "status": "BOOTSTRAP_READY",
             "job_kind": "DATACHECK_BOOTSTRAP",
             "input_sha256": "7cbe8a3ad8c70e0ee4938ceef1814f0cb92e01e6b3775a73007100b44e9f3c3e",
-            "dat_sha256": null
+            "dat_sha256": "1a6764a87f4b9c36060d5ecf38bce8d99ca05884ae1510007df09450d361efa5"
           },
           "M1_MC_C3_CTRL_A_SOLVE": {
-            "status": "PENDING_PREDECESSOR_DATACHECK",
-            "job_kind": "SOLVE",
+            "status": "PASS",
             "input_sha256": "7cbe8a3ad8c70e0ee4938ceef1814f0cb92e01e6b3775a73007100b44e9f3c3e",
-            "dat_sha256": null
+            "dat_sha256": "1a6764a87f4b9c36060d5ecf38bce8d99ca05884ae1510007df09450d361efa5",
+            "job_kind": "SOLVE",
+            "receipt_sha256": "0B05A698B89ECAE661F383985A64D0773ABA61F40C7BCB7D1EEEA2F7669ED502",
+            "receipt_reservation_id": "RES-M1C3-N2-95D0E4F374BE-M1_MC_C3_CTRL_A_DC",
+            "receipt_pbs_job_id": "1426912.mmaster02",
+            "artifact_hashes": {
+              "dat": "1a6764a87f4b9c36060d5ecf38bce8d99ca05884ae1510007df09450d361efa5",
+              "msg": "d3c7b7e5cbcf20ddfd56ceb1d025691f84da0c8c0bd84a721d62f045230d27d1",
+              "stdout": "8a638a80c55a28af2659f7ec535982ab2c9673e773d71d394fbe9b196b830c42",
+              "exec_record": "915bf91fd7b794fe8a271ff988d756838243886b23649a3cdaee8e113a0d5ece",
+              "inp": "7cbe8a3ad8c70e0ee4938ceef1814f0cb92e01e6b3775a73007100b44e9f3c3e",
+              "uel": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696"
+            }
           }
         },
         "batch_spec_sha256": "c1e1e031ae43a9cf89bb472da857474dea7593711d1dd1a3061db12961b6cf93",
@@ -15444,10 +15463,10 @@
         "submission_queue": "entry_imfdfkmq",
         "queue_access_preflight": "PASS",
         "compiler_environment": "PASS_LOGIN_NODE",
-        "datacheck_verified": "BOOTSTRAP_DC_READY__SOLVE_PENDING",
+        "datacheck_verified": "PASS_BOTH",
         "candidate_manifest_sha256": "95d0e4f374beb14282c9c641bc3d55c0a5ab689dd17a7af98f6bae9fee158c69",
         "authorized_command_sha256": "0a556d951665d78e678c99b8829d840bcfad648d048a4a38682cc79b49ab9abb",
-        "checked_at": "2026-12-09T13:13:20.614952+00:00",
+        "checked_at": "2026-12-09T13:23:34.491670+00:00",
         "config_path": "/home/pr21vyci/.config/adaptive-remeshing/notifications.env",
         "config_mode": "600",
         "file_hashes": {
@@ -15464,9 +15483,10 @@
         "compute_node_delivery": "UNRESOLVED",
         "lifecycle_tests": "PASS"
       },
-      "qualified_at": "2026-12-09T13:13:20.105144+00:00",
+      "qualified_at": "2026-12-09T13:23:33.981716+00:00",
       "reservations": {
-        "M1_MC_C3_CTRL_A_DC": "RES-M1C3-N2-95D0E4F374BE-M1_MC_C3_CTRL_A_DC"
+        "M1_MC_C3_CTRL_A_DC": "RES-M1C3-N2-95D0E4F374BE-M1_MC_C3_CTRL_A_DC",
+        "M1_MC_C3_CTRL_A_SOLVE": "RES-M1C3-N2-95D0E4F374BE-M1_MC_C3_CTRL_A_SOLVE"
       }
     }
   }

@@ -1,0 +1,112 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-DC1426912-REVIEW-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-DC1426912-REVIEW-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-DC1426912-REVIEW-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-R6-20261209-001",
+  "task_id": "METHOD-C-CASE3-CTRL-A-R6-LIVE-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "commit_sha": "cb19de4ceccb8f2930fc9bddfb006541f36e65b5",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "completed_datacheck_evidence": {
+    "pbs_job_id": "1426912.mmaster02",
+    "job_name": "M1_MC_C3_CTRL_A_DC",
+    "reservation_id": "RES-M1C3-N2-95D0E4F374BE-M1_MC_C3_CTRL_A_DC",
+    "unchanged_manifest_sha256": "95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69",
+    "scheduler_state": "F",
+    "exit_status": 0,
+    "exec_host": "mnode098/0",
+    "cput": "00:00:12",
+    "walltime": "00:00:17",
+    "mem": "321864kb",
+    "cumulative_pbs_submissions": 119,
+    "abaqus_banner": "ANALYSIS DATACHECK COMPLETE WITH 11 WARNING MESSAGES ON THE DAT FILE (0 errors)",
+    "compiler_and_license": "ifort 2021.13.0 compiled & linked f42_mixed_uel_v3_r2_incr_u.for (244B5A2C...); official TUBAF FlexNet license4.imfd.tu-freiberg.de verified (corroborating_attribution_pass=true)",
+    "receipt_sha256": "0B05A698B89ECAE661F383985A64D0773ABA61F40C7BCB7D1EEEA2F7669ED502",
+    "byte_exact_hashes": {
+      "dat": "1A6764A87F4B9C36060D5ECF38BCE8D99CA05884AE1510007DF09450D361EFA5",
+      "msg": "D3C7B7E5CBCF20DDFD56CEB1D025691F84DA0C8C0BD84A721D62F045230D27D1",
+      "stdout": "8A638A80C55A28AF2659F7EC535982AB2C9673E773D71D394FBE9B196B830C42",
+      "exec_record": "915BF91FD7B794FE8A271FF988D756838243886B23649A3CDAEE8E113A0D5ECE",
+      "inp": "7CBE8A3AD8C70E0EE4938CEEF1814F0CB92E01E6B3775A73007100B44E9F3C3E",
+      "uel": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    }
+  },
+  "supplementary_r6_verifications": {
+    "REV312_R6_G03_npz_vs_inp_parity": "Candidate NPZ 0207173952D5413C5FA0EDF55C94B5621729909D59BBF6A7F3F5BE701DA559C1 verified directly against serialized INP 7CBE8A3A...: max|du|=0.0, max|d_base|=0.0, max|lb|=0.0, max|lam_base|=0.0, max|h|=8.881784197001252e-16.",
+    "REV312_R6_G04_quadrature_parity": "Single-variable parity test on identical N2 mapped state: Fortran 15-digit literal 0.577350269189626 gives max_h_trial_diff=1.9406698470447736e-12 (worst GP (1633,2), rel 4.31e-13); exact 1/sqrt(3) matching stage_l gives max_h_trial_diff=1.7763568394002505e-15, e_elas_diff=0.0, e_frac_diff=0.0, equivalent_within_1e12=True.",
+    "REV312_R6_G05_warnings": "All 11 nonfatal DAT warnings verified; distorted elements 10782 and 11157 are CPE4 visualization overlays (+2*4671) for donor physical elements 1440 (centroid 0.156,69.029, max_d=1.355e-5) and 1815 (centroid 0.706,69.448, max_d=6.277e-6), far behind crack tip (12.317,69.748) and inherited unchanged from N1 donor."
+  },
+  "artifact_manifest": [
+    {
+      "path": "docs/validation/METHOD_C_CASE3_PKG312_1426912_CTRL_A_DC_PASS_REPORT.md",
+      "sha256": "0195ACA3C1E6FC8B345552FFB0112CEA1127E8C3939F91F1FF9A338FE2954B9C",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cb19de4ceccb8f2930fc9bddfb006541f36e65b5/docs/validation/METHOD_C_CASE3_PKG312_1426912_CTRL_A_DC_PASS_REPORT.md"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/N2_DATACHECK_RECEIPT.json",
+      "sha256": "0B05A698B89ECAE661F383985A64D0773ABA61F40C7BCB7D1EEEA2F7669ED502",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cb19de4ceccb8f2930fc9bddfb006541f36e65b5/results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/N2_DATACHECK_RECEIPT.json"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/PK_C3_CTRL_A_SAME_MESH_INCR_U_DC_dat.txt",
+      "sha256": "1A6764A87F4B9C36060D5ECF38BCE8D99CA05884AE1510007DF09450D361EFA5",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cb19de4ceccb8f2930fc9bddfb006541f36e65b5/results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/PK_C3_CTRL_A_SAME_MESH_INCR_U_DC_dat.txt"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/PK_C3_CTRL_A_SAME_MESH_INCR_U_DC_msg.txt",
+      "sha256": "D3C7B7E5CBCF20DDFD56CEB1D025691F84DA0C8C0BD84A721D62F045230D27D1",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cb19de4ceccb8f2930fc9bddfb006541f36e65b5/results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/PK_C3_CTRL_A_SAME_MESH_INCR_U_DC_msg.txt"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/PK_C3_CTRL_A_SAME_MESH_INCR_U_DC_stdout.txt",
+      "sha256": "8A638A80C55A28AF2659F7EC535982AB2C9673E773D71D394FBE9B196B830C42",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cb19de4ceccb8f2930fc9bddfb006541f36e65b5/results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/PK_C3_CTRL_A_SAME_MESH_INCR_U_DC_stdout.txt"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/qstat_xf_1426912.txt",
+      "sha256": "F2204B1F9074F65399FE959AA2C0BF3F0E257BEE8D757D0DCB87CB7EBAA6BEF3",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/cb19de4ceccb8f2930fc9bddfb006541f36e65b5/results/validation/evidence_stage_n2_1426912_ctrl_a_dc_pass/qstat_xf_1426912.txt"
+    }
+  ],
+  "bounded_execution_request": {
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json",
+    "manifest_sha256": "95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69",
+    "release_dependent_job": "M1_MC_C3_CTRL_A_SOLVE",
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 2,
+    "queue": "entry_imfdfkmq",
+    "max_new_submissions": 1,
+    "expected_cumulative_pbs_submissions": 120,
+    "automatic_retry": false
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Live R6 Control-A datacheck 1426912.mmaster02 passed with 0 errors and verified license/hashes; live Abaqus 2023 Step-1-Hold same-mesh identity (RF2 vs 4.178104 kN, zero unloading/reloading) and trailing RIKS Step-2-Advance continuation remain unverified until M1_MC_C3_CTRL_A_SOLVE executes.",
+    "expected_numerical_result": "Approve predecessor datacheck 1426912.mmaster02 (receipt 0B05A698...) and release the single dependent M1_MC_C3_CTRL_A_SOLVE (1 CPU, 16 GB, 2h, cumulative 119->120) on unchanged manifest 95D0E4F3... via Invoke-Mode1Execution.ps1 to demonstrate live Abaqus INCR_U same-mesh Hold identity and admissible RIKS Advance toward physical u2=0.067535 mm.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+      "donor_step": "Step-2-Riks inc 214 (N1 terminal u2=0.05753526875958086 mm)",
+      "indicator_frame_range": "Step-1 STATIC inc 1-20 + Step-2 RIKS inc 1-214 (causal cutoff inc 234)",
+      "held_out_later_solution": "None of post-cutoff Advance (+0.01 mm to u2=0.06753526875958085 mm) used in marking or transfer.",
+      "uses_future_frames": false,
+      "remesh_time": 0.05753526875958086,
+      "maximum_indicator_time": 0.05753526875958086
+    }
+  },
+  "review_questions": [
+    "Q1: Confirm authentic PASS of predecessor datacheck 1426912.mmaster02 (Exit_status=0, 0 errors, receipt 0B05A698..., byte-exact DAT/MSG/stdout/exec_record hashes, license4 verified) and G03/G04/G05 verifications at commit cb19de4ceccb8f2930fc9bddfb006541f36e65b5.",
+    "Q2: Release the single dependent job M1_MC_C3_CTRL_A_SOLVE (1 CPU, 16 GB, 2h, cumulative 119->120, automatic_retry=false) on unchanged R6 manifest 95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69 via Invoke-Mode1Execution.ps1."
+  ]
+}
