@@ -31,8 +31,8 @@ try{
   if($j.job_kind -eq 'DATACHECK_BOOTSTRAP'){
    $bindObj=@{reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job='PK_C3_STAGE_N2_C1_CONSTR_DC';inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
    $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
-   $bindPy="import base64,pathlib; pathlib.Path('$run/M1_MC_C3_DC_BINDING.json').write_bytes(base64.b64decode('$bindB64'))"
-   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand ('python3 -c "' + $bindPy + '"')
+   $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/M1_MC_C3_DC_BINDING.json $bindB64"
    if($LASTEXITCODE -ne 0){throw 'Case 3 DC reservation binding deploy failed before qsub'}
   }elseif($j.job_kind -eq 'SOLVE'){
    $revPath=Join-Path $repo $batch.dependency_review_path
@@ -41,8 +41,8 @@ try{
    $revObj=Get-Content $revPath -Raw -Encoding UTF8|ConvertFrom-Json
    $bindObj=@{solve_reservation_id=$resId;manifest_sha256=$digest.ToUpper();expected_dc_job='PK_C3_STAGE_N2_C1_CONSTR_DC';expected_dc_pbs_job_id=$revObj.predecessor_pbs_job_id;expected_dc_reservation_id=$revObj.predecessor_reservation_id;expected_dc_receipt_sha256=$revObj.datacheck_receipt_sha256.ToUpper();expected_scientific_review_sha256=$revSha;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
    $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
-   $bindPy="import base64,pathlib; pathlib.Path('$run/M1_MC_C3_SOLVE_BINDING.json').write_bytes(base64.b64decode('$bindB64'))"
-   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand ('python3 -c "' + $bindPy + '"')
+   $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/M1_MC_C3_SOLVE_BINDING.json $bindB64"
    if($LASTEXITCODE -ne 0){throw 'Case 3 SOLVE cryptographic binding deploy failed before qsub'}
   }
  }

@@ -43,14 +43,12 @@ $code64=Compress64 ([IO.File]::ReadAllBytes((Join-Path $repo 'scripts/hpc/prefli
 $data64=Compress64 ([Text.Encoding]::UTF8.GetBytes($payload))
 $preflightScript = '/scratch9/pr21vyci/preflight_package49_authorization.py'
 if($batch.remote_run_dir -match '^/scratchtemp/pr21vyci/'){
-    $syncPy = "import base64,gzip,pathlib; p=pathlib.Path('/scratchtemp/pr21vyci/preflight_package49_authorization.py'); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(gzip.decompress(base64.b64decode('$code64')))"
-    $syncRemote = 'python3 -c "' + $syncPy + '"'
+    $preflightScript = ($batch.remote_run_dir.TrimEnd('/') + '/preflight_package49_authorization.py')
     Push-Location $repo
     try{
-        $syncOut=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $syncRemote
+        $syncOut=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile (Join-Path $repo 'scripts/hpc/preflight_package49_authorization.py') -RemotePath $preflightScript
         if($LASTEXITCODE -ne 0){throw "Technical preflight deploy failed: $syncOut"}
     }finally{Pop-Location}
-    $preflightScript='/scratchtemp/pr21vyci/preflight_package49_authorization.py'
 }
 $remote="python3 $preflightScript $data64"
 Push-Location $repo
