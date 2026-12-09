@@ -1,5 +1,11 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
+## In-progress independent core repair (2026-12-09)
+- Isolated remesher primitives from private repository imports and recorded source hashes; syntax-tree equivalence was checked against source functions.
+- Environment discovery now distinguishes offline readiness from unverified live solver readiness.
+- Adaptive execution fails closed while the sequential controller is incomplete. Conventional execution fails closed because configured decks point to coarse donors, not reference decks.
+- Added isolated import, mesh transition, and fail-closed regression tests. No new solver or adaptive qualification is implied.
+
 ## `0.1.0-rc1` (2026-12-09 — Pre-Freeze Supervisor Review Scaffold)
 - Initialized isolated portable release workspace (`SUPERVISOR_RELEASE_01..02`) free of personal paths, credentials, and controller infrastructure.
 - Documented Case 1 primary benchmark (`1425061` vs `1425082`) and Case 3 supplementary benchmark (`imfd026` N1 donor + `INCR_U` Control A live qualification).

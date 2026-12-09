@@ -31,40 +31,7 @@ import sys
 
 import numpy as np
 
-SRC_DIR = os.path.dirname(os.path.abspath(__file__))
-PKG312_DIR = os.path.abspath(os.path.join(SRC_DIR, ".."))
-REPO_ROOT = os.path.abspath(os.path.join(PKG312_DIR, "..", "..", ".."))
-if REPO_ROOT not in sys.path:
-    sys.path.insert(0, REPO_ROOT)
-
-from scripts.remeshing.generalized_2d_adaptive_framework_damage_envelope_f1849 import (
-    AdvancingDamageEnvelopeBuilder,
-)
-from scripts.remeshing.generalized_2d_adaptive_framework_driver_selection_f1852 import (
-    select_driver,
-)
-
-
-def _load_mod(name, path):
-    if name in sys.modules:
-        return sys.modules[name]
-    spec = importlib.util.spec_from_file_location(name, path)
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[name] = mod
-    spec.loader.exec_module(mod)
-    return mod
-
-
-n3 = _load_mod(
-    "pkg312_pkg307_n3",
-    os.path.join(
-        REPO_ROOT,
-        "models",
-        "pandey_kumar_mode1",
-        "307_method_c_case3_stage_n_full_scale",
-        "stage_n3_orchestrator_hardened.py",
-    ),
-)
+from qualified_primitives import analytical_damage_sizing, select_driver, extract_and_validate_manifold_boundary_loops
 
 
 def element_area(coords):
@@ -226,7 +193,7 @@ def evaluate_f1852_marking(
         h_e = math.sqrt(element_area(pts))
         d_e = max(float(d_by_nid[n]) for n in conn)
         d_e_clamped = max(0.0, min(1.0, d_e))
-        h_tgt = AdvancingDamageEnvelopeBuilder.analytical_damage_sizing(
+        h_tgt = analytical_damage_sizing(
             d_e_clamped,
             l0=l0_mm,
             h_bg=h_bg_mm,
@@ -544,7 +511,7 @@ def refine_mesh_conformal_once(
                 next_eid += 1
 
     # Validate closed 2-regular manifold boundary loops (M3-CONNECTIVITY-03)
-    n3.extract_and_validate_manifold_boundary_loops(new_nodes, new_quads, new_tris)
+    extract_and_validate_manifold_boundary_loops(new_nodes, new_quads, new_tris)
 
     return {
         "nodes": new_nodes,

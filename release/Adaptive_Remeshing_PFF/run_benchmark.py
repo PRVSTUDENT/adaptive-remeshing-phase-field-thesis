@@ -24,14 +24,19 @@ CFG_MAP = {
 
 def check_env(abaqus_cmd):
     sys.path.insert(0, os.path.join(ROOT, "src"))
-    import portable_state_transfer as pst
+    try:
+        import portable_state_transfer as pst
+        core = pst.verify_standalone_imports()
+    except ImportError as exc:
+        core = {"status": "MISSING", "detail": str(exc)}
     report = {
         "python": sys.version.split()[0],
-        "standalone_core": pst.verify_standalone_imports(),
+        "standalone_core": core,
         "packages": {},
         "abaqus": shutil.which(abaqus_cmd),
         "ifort": shutil.which("ifort"),
         "ffmpeg": shutil.which("ffmpeg"),
+        "ifx": shutil.which("ifx"),
     }
     for pkg in ("numpy", "scipy", "matplotlib"):
         try:
@@ -39,8 +44,14 @@ def check_env(abaqus_cmd):
             report["packages"][pkg] = getattr(m, "__version__", "installed")
         except ImportError:
             report["packages"][pkg] = "MISSING"
+    offline_ready = core.get("status") != "MISSING" and all(v != "MISSING" for v in report["packages"].values())
+    report["offline_readiness"] = "PASS" if offline_ready else "FAIL"
+    # PATH detection alone cannot prove Abaqus compiler integration or license access.
+    report["live_solver_readiness"] = "UNVERIFIED" if report["abaqus"] else "UNAVAILABLE"
+    report["live_solver_note"] = ("Executable discovery does not verify Abaqus compiler integration or licensing; "
+                                  "an authentic solver datacheck is required. Compiler PATH discovery may not reflect Abaqus configuration.")
     print(json.dumps(report, indent=2))
-    return 0 if all(v != "MISSING" for v in report["packages"].values()) else 2
+    return 0 if offline_ready else 2
 
 
 def verify_offline(benchmark, out_dir, dpi, fps, strict_complete):
@@ -68,11 +79,22 @@ def run_solver_mode(benchmark, implementation, mode, workdir, cpus, abaqus_cmd, 
         sys.stderr.write(f"ERROR: Abaqus executable '{abaqus_cmd}' not found on PATH. Cannot run {benchmark} ({mode}/{implementation}). Use --mode verify-offline for Abaqus-free verification.\n")
         return 3
 
+    if mode == "adaptive":
+        sys.stderr.write("ERROR: Adaptive workflow is not implemented end-to-end in this package; refusing to run only the initial deck as an adaptive analysis.\n")
+        return 7
+
     impl_key = "conventional" if mode == "conventional" else implementation
     impl_cfg = cfg["implementations"].get(impl_key)
     if not impl_cfg:
         sys.stderr.write(f"ERROR: Implementation '{impl_key}' is not configured for {benchmark}.\n")
         return 4
+
+    if mode == "conventional":
+        conventional_inp = impl_cfg.get("inp")
+        historical_inp = cfg["implementations"].get("historical", {}).get("initial_inp")
+        if conventional_inp and conventional_inp == historical_inp:
+            sys.stderr.write("ERROR: Conventional input points to the historical coarse adaptive donor, not the full-area reference; refusing to mislabel the solve.\n")
+            return 8
 
     uel_rel = uel_override or impl_cfg.get("uel") or impl_cfg.get("uel_virgin")
     if not uel_rel:

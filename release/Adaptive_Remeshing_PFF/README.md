@@ -9,7 +9,7 @@ Portable phase-field fracture adaptive remeshing package prepared for **Prof. St
 | `Case_1` | `Case_1` | `1.0 x 1.0 mm` Mode-I edge-cracked plate | `historical` adaptive + `conventional` reference |
 | `Case_2` | `Case_2` | `1.0 x 1.0 mm` Mode-I plate with off-axis hole | `historical` adaptive + `conventional` reference |
 | `Case_3` | `Case_3` | `65 x 120 mm` notched plate with 3 holes | `historical_successful` (`1425070`, `1425369`/`1425778`), `improved_incremental` (Pkg 304 + R6 `INCR_U` `1426917`), `conventional` |
-| `Case_4` (`Case_4_Seven_Holes`) | `Case_5` | `1.0 x 1.0 mm` plate with **7 circular holes** (`r=0.05 mm`) | `historical` adaptive + `conventional` reference (`1425705`/`1424423`) |
+| `Case_4` (`Case_4_Seven_Holes`) | `Case_5` | `1.0 x 1.0 mm` plate with **7 circular holes** (three `r=0.10 mm`, four `r=0.05 mm`) | `historical` adaptive + `conventional` reference (`1425705`/`1424423`) |
 
 ## Quick Start (Offline Verification — No Abaqus Required)
 

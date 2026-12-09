@@ -1,0 +1,54 @@
+﻿import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.insert(0, ROOT)
+import run_benchmark
+
+class StandaloneCoreRepairTests(unittest.TestCase):
+    def test_remesher_in_clean_interpreter_and_mesh_transition(self):
+        code = '''import sys
+sys.path.insert(0, sys.argv[1])
+import conformal_f1852_remesher as r
+nodes = {1:(0.,0.),2:(1.,0.),3:(1.,1.),4:(0.,1.)}
+quads = {1:(1,2,3,4)}
+d = {1:1.,2:1.,3:1.,4:1.}
+mark = r.evaluate_f1852_marking(nodes, quads, {}, d, l0_mm=.285)
+assert mark["marked_elements"] == [1]
+out = r.refine_mesh_conformal_once(nodes, quads, {}, [1], d)
+assert len(out["quads"]) == 4
+assert all(v >= 0. for v in out["d_by_nid"].values())
+'''
+        with tempfile.TemporaryDirectory() as td:
+            env = dict(os.environ)
+            env.pop('PYTHONPATH', None)
+            p = subprocess.run([sys.executable, '-I', '-c', code, os.path.join(ROOT, 'src')], cwd=td, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+
+    def test_adaptive_does_not_launch_single_solver_as_workflow(self):
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(run_benchmark.shutil, 'which', return_value='abaqus'), mock.patch.object(run_benchmark.subprocess, 'run') as launch:
+            self.assertEqual(run_benchmark.run_solver_mode('Case_1','historical','adaptive',td,1,'abaqus',None),7)
+            launch.assert_not_called()
+
+    def test_conventional_does_not_run_mislabeled_coarse_deck(self):
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(run_benchmark.shutil, 'which', return_value='abaqus'), mock.patch.object(run_benchmark.subprocess, 'run') as launch:
+            for case in ('Case_1', 'Case_2', 'Case_3', 'Case_4'):
+                self.assertEqual(run_benchmark.run_solver_mode(case, 'historical', 'conventional', td, 1, 'abaqus', None), 8)
+            launch.assert_not_called()
+
+    def test_environment_never_claims_live_solver_from_path_detection(self):
+        from io import StringIO
+        with mock.patch.object(run_benchmark.shutil, 'which', return_value='/some/tool'), mock.patch('sys.stdout', new_callable=StringIO) as out:
+            self.assertEqual(run_benchmark.check_env('abaqus'),0)
+        result=json.loads(out.getvalue())
+        self.assertEqual(result['offline_readiness'],'PASS')
+        self.assertEqual(result['live_solver_readiness'],'UNVERIFIED')
+
+if __name__ == '__main__':
+    unittest.main()
+

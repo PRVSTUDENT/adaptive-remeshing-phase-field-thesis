@@ -1,7 +1,7 @@
 {
   "schema": "SUPERVISOR_RELEASE_MANIFEST_V3_HARDENED",
   "package_name": "Adaptive_Remeshing_PFF",
-  "classification": "SUPERVISOR_REVIEW_CANDIDATE",
+  "classification": "QUALIFICATION_IN_PROGRESS_NOT_READY",
   "source_git_revision": "0cc442a0038182cf6a62456500934fb230e7eb62",
   "external_sharing_authorized": false,
   "email_authorized": false,
@@ -27,7 +27,7 @@
     "Case_3": "Internal Case_3 (65x120 mm plate with central hole (36.5,51.0) r=10 mm & 2 pin holes r=5 mm; historical_successful + improved_incremental l0=0.285 mm, conventional 1425066 l0=0.150 mm)",
     "Case_4_Seven_Holes": "Internal Case_5 (1x1 mm plate with 3 holes r=0.10 mm + 4 holes r=0.05 mm, executed l0=0.0080 mm; distinct from 5-hole pilot)"
   },
-  "packaged_artifact_count": 103,
+  "packaged_artifact_count": 108,
   "packaged_artifacts": [
     {
       "release_path": "uel/f42_mixed_uel_historical.for",
@@ -1125,21 +1125,21 @@
       "release_path": "run_benchmark.py",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
       "original_sha256": "32DB8549242D84063527897DEA49662F9B912CD78AF0931A81FA5FBA272ACC14",
-      "release_sha256": "32DB8549242D84063527897DEA49662F9B912CD78AF0931A81FA5FBA272ACC14",
+      "release_sha256": "375F9769D7CC75249345E144C91CD64D1907FE229E57E4A914E4762445351970",
       "role": "cli_runner_v2",
       "implementation_version": "release_v2",
       "job_ids": [],
-      "bytes": 5577
+      "bytes": 7095
     },
     {
       "release_path": "KNOWN_LIMITATIONS.md",
       "source_repo_path": "generated_by_build_supervisor_release_4cases.py",
       "original_sha256": "9BC026A11CB4B39D410AE42DA0CBA7A5F30C79E5E67B98EB2AB251DEA954F6BA",
-      "release_sha256": "9BC026A11CB4B39D410AE42DA0CBA7A5F30C79E5E67B98EB2AB251DEA954F6BA",
+      "release_sha256": "3D79EB06876C9B37AC6424BC55D662F3AD0B1C38083E230C99A868C1BD5E0CD5",
       "role": "documentation",
       "implementation_version": "release_v2",
       "job_ids": [],
-      "bytes": 1845
+      "bytes": 2323
     },
     {
       "release_path": "manuals/Installation_Manual.pdf",
@@ -1230,6 +1230,56 @@
       "implementation_version": "release_v3",
       "job_ids": [],
       "bytes": 3710
+    },
+    {
+      "release_path": "README.md",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/README.md",
+      "original_sha256": null,
+      "role": "independent_qualification_repair",
+      "implementation_version": "in_progress",
+      "job_ids": [],
+      "release_sha256": "96862E21DDB50C49252403F9F8F508474BC53B57107E400A67B82520FE18F9E8",
+      "bytes": 1440
+    },
+    {
+      "release_path": "CHANGELOG.md",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/CHANGELOG.md",
+      "original_sha256": null,
+      "role": "independent_qualification_repair",
+      "implementation_version": "in_progress",
+      "job_ids": [],
+      "release_sha256": "BE2A5D6AFC5106804FE07CE0D08E2B57DD242190F1278F3080843BDE229D6DE3",
+      "bytes": 1244
+    },
+    {
+      "release_path": "src/conformal_f1852_remesher.py",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/src/conformal_f1852_remesher.py",
+      "original_sha256": null,
+      "role": "independent_qualification_repair",
+      "implementation_version": "in_progress",
+      "job_ids": [],
+      "release_sha256": "F56203324E8BEC82293A0B4FAD9FDEE86165006A713B36050DEA7F0693DC8CEB",
+      "bytes": 26777
+    },
+    {
+      "release_path": "src/qualified_primitives.py",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/src/qualified_primitives.py",
+      "original_sha256": null,
+      "role": "independent_qualification_repair",
+      "implementation_version": "in_progress",
+      "job_ids": [],
+      "release_sha256": "3859EE6C4E72B558F02F59813C0867F9A57CDE5A8891FB6F37597BDE0E1702D5",
+      "bytes": 6280
+    },
+    {
+      "release_path": "tests/test_core_repair.py",
+      "source_repo_path": "release/Adaptive_Remeshing_PFF/tests/test_core_repair.py",
+      "original_sha256": null,
+      "role": "independent_qualification_repair",
+      "implementation_version": "in_progress",
+      "job_ids": [],
+      "release_sha256": "A3DD1FB7007DD7F6815E1647043A2E855BAFE5933879DE2A49F041D7BF9ED28A",
+      "bytes": 2646
     }
   ],
   "missing_artifact_checklist": [
@@ -1260,5 +1310,6 @@
     "Technical_Manual.pdf",
     "Benchmark_Manual.pdf"
   ],
-  "clean_directory_outside_repo_test": "PASSED (59 PNGs + 8 H.264 MP4s + standalone_core OK + strict-complete Exit 10 + no-Abaqus Exit 3)"
+  "clean_directory_outside_repo_test": "PASSED (59 PNGs + 8 H.264 MP4s + standalone_core OK + strict-complete Exit 10 + no-Abaqus Exit 3)",
+  "independent_audit_note": "Standalone core repaired in part; adaptive and conventional CLI paths fail closed pending full implementation and scientific qualification."
 }
