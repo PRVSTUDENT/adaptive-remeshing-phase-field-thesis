@@ -734,9 +734,9 @@ def write_n2_hpc_bundle(
 
 set -euo pipefail
 RUN_DIR="{remote_run_dir}"
-if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
 mkdir -p "${{RUN_DIR}}/attempts"
 cd "${{RUN_DIR}}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
 
 export JOB_NAME="{dc_job_id}"
 export NOTIFICATION_CONFIG="${{NOTIFICATION_CONFIG:-${{HOME}}/.config/adaptive-remeshing/notifications.env}}"
@@ -754,8 +754,12 @@ module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
 ATTEMPT_ID="n2_dc_${{PBS_JOBID:-manual}}"
-RES_ID="${{MC3_N2_DC_RESERVATION_ID:-$(python3 -c 'import json; d=json.load(open("M1_MC_C3_DC_BINDING.json")); v=d.get("reservation_id","").strip(); assert v, "Empty DC reservation_id"; print(v)')}}"
+RES_ID="$(python3 -c 'import json; d=json.load(open("M1_MC_C3_DC_BINDING.json")); v=d.get("reservation_id","").strip(); assert v, "Empty DC reservation_id"; print(v)')"
 if [[ -z "${{RES_ID}}" ]]; then echo "Missing mandatory DC reservation_id"; exit 71; fi
+if [[ -n "${{MC3_N2_DC_RESERVATION_ID:-}}" && "${{MC3_N2_DC_RESERVATION_ID}}" != "${{RES_ID}}" ]]; then
+    echo "Discrepancy between MC3_N2_DC_RESERVATION_ID and authoritative M1_MC_C3_DC_BINDING.json"
+    exit 72
+fi
 ATTEMPT_DIR="${{RUN_DIR}}/attempts/${{ATTEMPT_ID}}"
 mkdir -p "${{ATTEMPT_DIR}}"
 cp -p "${{RUN_DIR}}/{inp_name}" "${{ATTEMPT_DIR}}/{inp_name}"
@@ -823,8 +827,9 @@ echo "N2_DATACHECK_COMPLETE"
 
 set -euo pipefail
 RUN_DIR="{remote_run_dir}"
-if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+mkdir -p "${{RUN_DIR}}/attempts"
 cd "${{RUN_DIR}}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
 
 export JOB_NAME="{solve_job_id}"
 export NOTIFICATION_CONFIG="${{NOTIFICATION_CONFIG:-${{HOME}}/.config/adaptive-remeshing/notifications.env}}"
@@ -842,8 +847,16 @@ module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
 ATTEMPT_ID="n2_solve_${{PBS_JOBID:-manual}}"
-SOLVE_RES_ID="${{MC3_N2_SOLVE_RESERVATION_ID:-$(python3 -c 'import json; d=json.load(open("M1_MC_C3_SOLVE_BINDING.json")); v=d.get("solve_reservation_id","").strip(); assert v, "Empty solve_reservation_id"; print(v)')}}"
-DC_RES_ID="${{MC3_N2_DC_RESERVATION_ID:-$(python3 -c 'import json; d=json.load(open("M1_MC_C3_SOLVE_BINDING.json")); v=d.get("expected_dc_reservation_id","").strip(); assert v, "Empty expected_dc_reservation_id"; print(v)')}}"
+SOLVE_RES_ID="$(python3 -c 'import json; d=json.load(open("M1_MC_C3_SOLVE_BINDING.json")); v=d.get("solve_reservation_id","").strip(); assert v, "Empty solve_reservation_id"; print(v)')"
+DC_RES_ID="$(python3 -c 'import json; d=json.load(open("M1_MC_C3_SOLVE_BINDING.json")); v=d.get("expected_dc_reservation_id","").strip(); assert v, "Empty expected_dc_reservation_id"; print(v)')"
+if [[ -n "${{MC3_N2_SOLVE_RESERVATION_ID:-}}" && "${{MC3_N2_SOLVE_RESERVATION_ID}}" != "${{SOLVE_RES_ID}}" ]]; then
+    echo "Discrepancy between MC3_N2_SOLVE_RESERVATION_ID and authoritative M1_MC_C3_SOLVE_BINDING.json"
+    exit 72
+fi
+if [[ -n "${{MC3_N2_DC_RESERVATION_ID:-}}" && "${{MC3_N2_DC_RESERVATION_ID}}" != "${{DC_RES_ID}}" ]]; then
+    echo "Discrepancy between MC3_N2_DC_RESERVATION_ID and authoritative M1_MC_C3_SOLVE_BINDING.json"
+    exit 72
+fi
 ATTEMPT_DIR="${{RUN_DIR}}/attempts/${{ATTEMPT_ID}}"
 mkdir -p "${{ATTEMPT_DIR}}"
 cp -p "${{RUN_DIR}}/{inp_name}" "${{ATTEMPT_DIR}}/{inp_name}"
@@ -857,6 +870,7 @@ python3 "${{RUN_DIR}}/n2_execution_guard.py" verify-solve-precondition \
   --expected-dc-job "{dc_job_stem}" \
   --expected-dc-reservation-id "${{DC_RES_ID}}" \
   --solve-binding-json "${{RUN_DIR}}/M1_MC_C3_SOLVE_BINDING.json" \
+  --scientific-review-json "${{RUN_DIR}}/N2_DC_SCIENTIFIC_REVIEW.json" \
   --expected-manifest-sha256 "${{MANIFEST_SHA}}" \
   --solve-attempt-inp "${{ATTEMPT_DIR}}/{inp_name}" \
   --solve-attempt-uel "${{ATTEMPT_DIR}}/f42_mixed_uel_v3_r2.for" \
@@ -916,7 +930,7 @@ echo "N2_SOLVE_FINISHED"
         "automatic_retry": False,
         "max_submissions": 2,
         "remote_run_dir": remote_run_dir,
-        "historical_cumulative_pbs_submissions": 113,
+        "historical_cumulative_pbs_submissions": 114,
         "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
         "dependency_thresholds": {
             "datacheck_errors": 0,

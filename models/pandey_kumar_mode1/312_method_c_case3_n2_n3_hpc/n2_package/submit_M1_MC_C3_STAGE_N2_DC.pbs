@@ -11,9 +11,9 @@
 
 set -euo pipefail
 RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc"
-if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
 mkdir -p "${RUN_DIR}/attempts"
 cd "${RUN_DIR}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
 
 export JOB_NAME="M1_MC_C3_STAGE_N2_DC"
 export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
@@ -31,8 +31,12 @@ module load python/gcc/11.4.0/3.11.7
 command -v ifort
 
 ATTEMPT_ID="n2_dc_${PBS_JOBID:-manual}"
-RES_ID="${MC3_N2_DC_RESERVATION_ID:-$(python3 -c 'import json; d=json.load(open("M1_MC_C3_DC_BINDING.json")); v=d.get("reservation_id","").strip(); assert v, "Empty DC reservation_id"; print(v)')}"
+RES_ID="$(python3 -c 'import json; d=json.load(open("M1_MC_C3_DC_BINDING.json")); v=d.get("reservation_id","").strip(); assert v, "Empty DC reservation_id"; print(v)')"
 if [[ -z "${RES_ID}" ]]; then echo "Missing mandatory DC reservation_id"; exit 71; fi
+if [[ -n "${MC3_N2_DC_RESERVATION_ID:-}" && "${MC3_N2_DC_RESERVATION_ID}" != "${RES_ID}" ]]; then
+    echo "Discrepancy between MC3_N2_DC_RESERVATION_ID and authoritative M1_MC_C3_DC_BINDING.json"
+    exit 72
+fi
 ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
 mkdir -p "${ATTEMPT_DIR}"
 cp -p "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp"

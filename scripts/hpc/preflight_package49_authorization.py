@@ -186,6 +186,7 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
             require(rcpt.get('passed') is True and rcpt.get('dc_rc') == 0 and rcpt.get('solver_process_exited') is True and rcpt.get('timed_out_reason') is None, 'N2_DATACHECK_RECEIPT failed')
             require(str(rcpt.get('manifest_sha256','')).upper() == payload['manifest_sha256'].upper(), 'DC receipt manifest mismatch')
             require(bool(rcpt.get('reservation_id')), 'DC receipt missing mandatory reservation_id')
+            require(bool(str(rcpt.get('pbs_job_id') or '').strip()), 'DC receipt missing mandatory pbs_job_id')
             require(str(rcpt.get('inp_sha256','')).lower() == facts[job['input']], 'DC receipt input hash mismatch')
             art_hashes = {}
             for ak, pk, hk in (
@@ -219,11 +220,12 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
             datachecks[job['id']].setdefault('additional', {})[extra] = {'status':'PASS', 'input_sha256':facts[inp], 'dat_sha256':hashlib.sha256(extra_data).hexdigest()}
 
     adapter_name = payload.get('batch', {}).get('adapter', 'mode1-qualified-batch-v2')
+    dc_summary_status = 'BOOTSTRAP_DC_READY__SOLVE_PENDING' if any(isinstance(v, dict) and v.get('status') == 'PENDING_PREDECESSOR_DATACHECK' for v in datachecks.values()) else 'PASS_BOTH'
     return dict(active_job_count=active_count, adapter_contract=adapter_name, datachecks=datachecks,
                 batch_spec_sha256=hashlib.sha256(json.dumps(batch,sort_keys=True,separators=(",",":")).encode()).hexdigest(), passed=True, pbs_email_verified=True, telegram_verified=True,
                 submission_queue=queue, queue_access_preflight='PASS',
                 compiler_environment='PASS_LOGIN_NODE',
-                datacheck_verified='PASS_BOTH',
+                datacheck_verified=dc_summary_status,
                 candidate_manifest_sha256=payload['manifest_sha256'],
                 authorized_command_sha256=payload['command_sha256'],
                 checked_at=datetime.now(timezone.utc).isoformat(),

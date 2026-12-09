@@ -213,7 +213,7 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
         self.assertEqual(batch["execution_boundary_classification"], "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE")
         self.assertFalse(batch["automatic_retry"])
         self.assertEqual(batch["max_submissions"], 2)
-        self.assertEqual(batch["historical_cumulative_pbs_submissions"], 113)
+        self.assertEqual(batch["historical_cumulative_pbs_submissions"], 114)
         self.assertEqual(batch["remote_run_dir"], "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc")
         self.assertEqual(batch["jobs"][1]["depends_on"], ["M1_MC_C3_STAGE_N2_DC"])
         self.assertIn("n2_execution_guard.py", files)
@@ -226,11 +226,18 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
             self.assertIn("run-watchdog", pbs_txt)
             self.assertIn("module load gcc/11.4.0 intel/2024.2.0 abaqus/2023", pbs_txt)
             self.assertIn("module load python/gcc/11.4.0/3.11.7", pbs_txt)
+            # R3 Exit-88 fix: cd "${RUN_DIR}" MUST execute BEFORE pwd -P ^/home/ check!
+            cd_pos = pbs_txt.index('cd "${RUN_DIR}"')
+            pwd_pos = pbs_txt.index('if [[ "$(pwd -P)" =~ ^/home/ ]]')
+            self.assertLess(cd_pos, pwd_pos, pbs_name)
+            # R3 REV312-R2-S03: reject env-var override discrepancies with exit 72
+            self.assertIn("exit 72", pbs_txt)
         with open(os.path.join(N2_PKG_DIR, "submit_M1_MC_C3_STAGE_N2_DC.pbs"), "r", encoding="utf-8") as f:
             self.assertIn("verify-datacheck", f.read())
         with open(os.path.join(N2_PKG_DIR, "submit_M1_MC_C3_STAGE_N2_SOLVE.pbs"), "r", encoding="utf-8") as f:
             stxt = f.read()
             self.assertIn("verify-solve-precondition", stxt)
+            self.assertIn("--scientific-review-json", stxt)
             self.assertIn("--inactivity-s 7200", stxt)
 
         # Negative control: attempted duplicate submission blocked in mode1_execution_gate.reserve
@@ -307,26 +314,69 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
                 pbs_job_id="1499001.mmaster02",
             )
             self.assertTrue(ok["passed"], ok["reasons"])
+            # REV312-R2-S02: empty pbs_job_id must fail datacheck receipt generation
+            no_pbs = guard.verify_hpc_datacheck_strict(
+                "att1", "RES_DC_001", td, "PK_N2_DC", dat_p, msg_p, out_p, inp_p, uel_p, man_sha, rec_p, uel_sha, inp_sha,
+                pbs_job_id="",
+            )
+            self.assertFalse(no_pbs["passed"])
+            self.assertTrue(any("pbs_job_id" in r for r in no_pbs["reasons"]))
+
             guard._atomic_write_json(rcpt_p, ok)
             rcpt_sha = guard.compute_sha256(rcpt_p)
+            rev_p = os.path.join(td, "N2_DC_SCIENTIFIC_REVIEW.json")
+            sbnd_p = os.path.join(td, "M1_MC_C3_SOLVE_BINDING.json")
+            with open(rev_p, "w", encoding="utf-8") as rf:
+                json.dump({
+                    "scientific_review": "PASS",
+                    "terminal_exit_status": 0,
+                    "batch_manifest_sha256": man_sha,
+                    "predecessor_reservation_id": "RES_DC_001",
+                    "predecessor_pbs_job_id": "1499001.mmaster02",
+                    "datacheck_receipt_sha256": rcpt_sha,
+                }, rf)
+            rev_sha = guard.compute_sha256(rev_p)
+            with open(sbnd_p, "w", encoding="utf-8") as sbf:
+                json.dump({
+                    "solve_reservation_id": "RES_SOLVE_001",
+                    "manifest_sha256": man_sha,
+                    "expected_dc_reservation_id": "RES_DC_001",
+                    "expected_dc_receipt_sha256": rcpt_sha,
+                    "expected_dc_pbs_job_id": "1499001.mmaster02",
+                    "expected_scientific_review_sha256": rev_sha,
+                }, sbf)
             sol_ok = guard.verify_solve_precondition(
                 rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha,
                 expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="1499001.mmaster02",
+                solve_binding_path=sbnd_p, scientific_review_path=rev_p,
             )
             self.assertTrue(sol_ok["authorized"], sol_ok["reasons"])
+            # REV312-R2-S01: tampered staged scientific review fails SOLVE launch precondition
+            with open(rev_p, "a", encoding="utf-8") as rf:
+                rf.write(" ")
+            self.assertFalse(guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha,
+                solve_binding_path=sbnd_p, scientific_review_path=rev_p,
+            )["authorized"])
 
             # Negative 1: Wrong reservation ID / empty / missing reservation ID (REV312-R1-B02)
             bad_res = guard.verify_solve_precondition(
-                rcpt_p, "PK_N2_DC", "RES_OTHER", man_sha, inp_p, uel_p, inp_sha, uel_sha, expected_dc_receipt_sha256=rcpt_sha
+                rcpt_p, "PK_N2_DC", "RES_OTHER", man_sha, inp_p, uel_p, inp_sha, uel_sha,
+                expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="1499001.mmaster02",
             )
             self.assertFalse(bad_res["authorized"])
             empty_res = guard.verify_solve_precondition(
-                rcpt_p, "PK_N2_DC", "", man_sha, inp_p, uel_p, inp_sha, uel_sha, expected_dc_receipt_sha256=rcpt_sha
+                rcpt_p, "PK_N2_DC", "", man_sha, inp_p, uel_p, inp_sha, uel_sha,
+                expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="1499001.mmaster02",
             )
             self.assertFalse(empty_res["authorized"])
             self.assertTrue(any("expected_dc_reservation_id" in r for r in empty_res["reasons"]))
 
-            # Negative 2: Wrong PBS job ID, wrong receipt SHA, wrong manifest SHA, changed DAT after review
+            # Negative 2: Wrong/empty PBS job ID, wrong receipt SHA, wrong manifest SHA, changed DAT after review
+            self.assertFalse(guard.verify_solve_precondition(
+                rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha,
+                expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="",
+            )["authorized"])
             self.assertFalse(guard.verify_solve_precondition(
                 rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha,
                 expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="1499002.mmaster02",
@@ -336,13 +386,15 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
                 expected_dc_receipt_sha256="F" * 64, expected_dc_pbs_job_id="1499001.mmaster02",
             )["authorized"])
             bad_man = guard.verify_solve_precondition(
-                rcpt_p, "PK_N2_DC", "RES_DC_001", "B" * 64, inp_p, uel_p, inp_sha, uel_sha, expected_dc_receipt_sha256=rcpt_sha
+                rcpt_p, "PK_N2_DC", "RES_DC_001", "B" * 64, inp_p, uel_p, inp_sha, uel_sha,
+                expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="1499001.mmaster02",
             )
             self.assertFalse(bad_man["authorized"])
             with open(dat_p, "a", encoding="utf-8") as df:
                 df.write("TAMPERED_AFTER_REVIEW\n")
             self.assertFalse(guard.verify_solve_precondition(
-                rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha, expected_dc_receipt_sha256=rcpt_sha
+                rcpt_p, "PK_N2_DC", "RES_DC_001", man_sha, inp_p, uel_p, inp_sha, uel_sha,
+                expected_dc_receipt_sha256=rcpt_sha, expected_dc_pbs_job_id="1499001.mmaster02",
             )["authorized"])
             with open(dat_p, "w", encoding="utf-8") as df:
                 df.write("ANALYSIS DATACHECK COMPLETE\n")
@@ -351,7 +403,8 @@ class TestPackage312R1MethodCCase3N2N3(unittest.TestCase):
             old_t = launch_ep - 60.0
             os.utime(dat_p, (old_t, old_t))
             stale = guard.verify_hpc_datacheck_strict(
-                "att1", "RES_DC_001", td, "PK_N2_DC", dat_p, msg_p, out_p, inp_p, uel_p, man_sha, rec_p, uel_sha, inp_sha
+                "att1", "RES_DC_001", td, "PK_N2_DC", dat_p, msg_p, out_p, inp_p, uel_p, man_sha, rec_p, uel_sha, inp_sha,
+                pbs_job_id="1499001.mmaster02",
             )
             self.assertFalse(stale["passed"])
             self.assertTrue(any("stale DAT" in r for r in stale["reasons"]))

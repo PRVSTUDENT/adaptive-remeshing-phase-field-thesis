@@ -346,6 +346,8 @@ def verify_hpc_datacheck_strict(
     reasons = []
     if not str(reservation_id or "").strip():
         reasons.append("Missing/empty mandatory DC reservation_id")
+    if not str(pbs_job_id or "").strip():
+        reasons.append("Missing/empty mandatory DC pbs_job_id")
     if dc_binding_path is not None:
         if not os.path.isfile(dc_binding_path):
             reasons.append("Missing mandatory M1_MC_C3_DC_BINDING.json: %r" % dc_binding_path)
@@ -437,9 +439,11 @@ def verify_solve_precondition(
     expected_dc_receipt_sha256="",
     expected_dc_pbs_job_id="",
     solve_binding_path=None,
+    scientific_review_path=None,
 ):
-    """Reopen and rehash EVERY original DC artifact and verify mandatory reservation/PBS/receipt binding."""
+    """Reopen and rehash EVERY original DC artifact and verify mandatory reservation/PBS/receipt/review binding."""
     reasons = []
+    exp_rev_sha = ""
     if solve_binding_path is not None:
         if not os.path.isfile(solve_binding_path):
             return {"authorized": False, "reasons": ["Missing mandatory M1_MC_C3_SOLVE_BINDING.json: %r" % solve_binding_path]}
@@ -448,9 +452,10 @@ def verify_solve_precondition(
         expected_dc_reservation_id = expected_dc_reservation_id or str(sbnd.get("expected_dc_reservation_id") or "")
         expected_dc_receipt_sha256 = expected_dc_receipt_sha256 or str(sbnd.get("expected_dc_receipt_sha256") or "")
         expected_dc_pbs_job_id = expected_dc_pbs_job_id or str(sbnd.get("expected_dc_pbs_job_id") or "")
+        exp_rev_sha = str(sbnd.get("expected_scientific_review_sha256") or "").strip().upper()
         if not str(sbnd.get("solve_reservation_id") or "").strip():
             reasons.append("SOLVE binding missing mandatory solve_reservation_id")
-        if not str(sbnd.get("expected_scientific_review_sha256") or "").strip():
+        if not exp_rev_sha:
             reasons.append("SOLVE binding missing mandatory expected_scientific_review_sha256")
         if str(sbnd.get("manifest_sha256") or "").upper() != str(expected_manifest_sha256).upper():
             reasons.append("SOLVE binding manifest_sha256 mismatch")
@@ -459,6 +464,30 @@ def verify_solve_precondition(
         reasons.append("Missing/empty mandatory expected_dc_reservation_id")
     if not str(expected_dc_receipt_sha256 or "").strip():
         reasons.append("Missing/empty mandatory expected_dc_receipt_sha256")
+    if not str(expected_dc_pbs_job_id or "").strip():
+        reasons.append("Missing/empty mandatory expected_dc_pbs_job_id")
+
+    if scientific_review_path is not None:
+        if not os.path.isfile(scientific_review_path):
+            reasons.append("Missing staged N2_DC_SCIENTIFIC_REVIEW.json: %r" % scientific_review_path)
+        else:
+            actual_rev_sha = compute_sha256(scientific_review_path)
+            if exp_rev_sha and actual_rev_sha != exp_rev_sha:
+                reasons.append("Scientific review SHA-256 mismatch (%s != %s)" % (actual_rev_sha, exp_rev_sha))
+            with open(scientific_review_path, "r", encoding="utf-8") as rf:
+                rev = json.load(rf)
+            if rev.get("scientific_review") != "PASS" or rev.get("terminal_exit_status") != 0:
+                reasons.append("Staged scientific review has not passed")
+            if str(rev.get("batch_manifest_sha256") or "").upper() != str(expected_manifest_sha256).upper():
+                reasons.append("Staged scientific review manifest mismatch")
+            if str(rev.get("predecessor_reservation_id") or "") != str(expected_dc_reservation_id or ""):
+                reasons.append("Staged scientific review predecessor_reservation_id mismatch")
+            if str(rev.get("predecessor_pbs_job_id") or "") != str(expected_dc_pbs_job_id or ""):
+                reasons.append("Staged scientific review predecessor_pbs_job_id mismatch")
+            if str(rev.get("datacheck_receipt_sha256") or "").upper() != str(expected_dc_receipt_sha256 or "").upper():
+                reasons.append("Staged scientific review datacheck_receipt_sha256 mismatch")
+    elif solve_binding_path is not None:
+        reasons.append("Missing mandatory --scientific-review-json alongside --solve-binding-json")
 
     if not receipt_path or not os.path.isfile(receipt_path):
         return {"authorized": False, "reasons": reasons + ["Missing authenticated N2 datacheck receipt: %r" % receipt_path]}
@@ -480,7 +509,7 @@ def verify_solve_precondition(
         reasons.append("Cross-job DC receipt mismatch (%r != %r)" % (rcpt.get("dc_job"), expected_dc_job))
     if not str(rcpt.get("reservation_id") or "").strip() or rcpt.get("reservation_id") != expected_dc_reservation_id:
         reasons.append("Cross-reservation DC receipt mismatch (%r != %r)" % (rcpt.get("reservation_id"), expected_dc_reservation_id))
-    if str(expected_dc_pbs_job_id or "").strip() and rcpt.get("pbs_job_id") != expected_dc_pbs_job_id:
+    if not str(rcpt.get("pbs_job_id") or "").strip() or rcpt.get("pbs_job_id") != expected_dc_pbs_job_id:
         reasons.append("Cross-PBS-job DC receipt mismatch (%r != %r)" % (rcpt.get("pbs_job_id"), expected_dc_pbs_job_id))
     if str(rcpt.get("manifest_sha256") or "").upper() != str(expected_manifest_sha256).upper():
         reasons.append("DC receipt manifest_sha256 mismatch (%r != %r)" % (rcpt.get("manifest_sha256"), expected_manifest_sha256))
@@ -568,6 +597,7 @@ def main(argv=None):
     vs.add_argument("--expected-dc-receipt-sha256", default="")
     vs.add_argument("--expected-dc-pbs-job-id", default="")
     vs.add_argument("--solve-binding-json", default=None)
+    vs.add_argument("--scientific-review-json", default=None)
     vs.add_argument("--expected-manifest-sha256", required=True)
     vs.add_argument("--solve-attempt-inp", required=True)
     vs.add_argument("--solve-attempt-uel", required=True)
@@ -630,6 +660,7 @@ def main(argv=None):
             expected_dc_receipt_sha256=args.expected_dc_receipt_sha256,
             expected_dc_pbs_job_id=args.expected_dc_pbs_job_id,
             solve_binding_path=args.solve_binding_json,
+            scientific_review_path=args.scientific_review_json,
         )
         print(json.dumps(res, indent=2))
         return 0 if res["authorized"] else 44

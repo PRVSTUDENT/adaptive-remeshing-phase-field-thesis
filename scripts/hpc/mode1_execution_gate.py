@@ -242,8 +242,7 @@ def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
                 require(bool(pred_res) and review.get('predecessor_reservation_id')==pred_res, 'Predecessor reservation_id mismatch with review')
                 require(dc.get('receipt_reservation_id')==pred_res, 'Compute receipt reservation_id does not match predecessor reservation')
                 require(str(review.get('datacheck_receipt_sha256','')).upper()==str(dc.get('receipt_sha256','')).upper(), 'Scientific review not bound to exact N2_DATACHECK_RECEIPT SHA-256')
-                if dc.get('receipt_pbs_job_id'):
-                    require(dc.get('receipt_pbs_job_id')==review.get('predecessor_pbs_job_id'), 'Compute receipt pbs_job_id mismatch')
+                require(bool(str(dc.get('receipt_pbs_job_id') or '').strip()) and dc.get('receipt_pbs_job_id')==review.get('predecessor_pbs_job_id'), 'Compute receipt missing/mismatched pbs_job_id')
         require(batch.get('dependency_thresholds') and batch.get('required_state_checks'),'Scientific gates missing')
         for name,limit in batch['dependency_thresholds'].items():
             value=float(review['metrics'][name]);require(math.isfinite(value) and 0<=value<=limit,'Failed quantitative criterion: '+name)
