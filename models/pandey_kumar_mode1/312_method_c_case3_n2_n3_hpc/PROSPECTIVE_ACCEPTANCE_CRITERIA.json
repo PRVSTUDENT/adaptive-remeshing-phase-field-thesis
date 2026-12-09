@@ -1,0 +1,62 @@
+{
+  "package": "312_method_c_case3_n2_n3_hpc",
+  "schema": "PACKAGE_312_METHOD_C_N2_N3_CRITERIA_V1",
+  "master_goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "target_cluster": "TU_Freiberg_Compute_Cluster_2019 (mlogin01.cluster / mmaster02)",
+  "active_scratch_root": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc",
+  "historical_cumulative_pbs_submissions": 113,
+  "new_hpc_submissions_consumed": 0,
+  "reference_uel": {
+    "path": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+    "sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
+  },
+  "shared_gp_engine": {
+    "path": "scripts/state_transfer/isoparametric_gp_transfer.py",
+    "sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1"
+  },
+  "n1_donor_provenance": {
+    "experiment": "N1_C0_CONSTR_ROTATION_CONTROL_R1",
+    "reservation_id": "RES-IMFD026-N1-SOLVE-20261208-003",
+    "host": "imfd026",
+    "npz_path": "results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz",
+    "npz_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+    "inp_path": "results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR.inp",
+    "inp_sha256": "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2",
+    "scientific_audit_sha256": "025B66006F808CFAE3C9EE698E45262A9008B3178763A30969C24648505F6F93",
+    "chronological_csv_sha256": "B40E021BED9F040F00AAB2C74553D142F44C9B27EDBC569AD6E0C7F00C20C6FE",
+    "terminal_u2_mm": 0.05753526875958086,
+    "terminal_rf2_kN": 4.178104169212716
+  },
+  "n2_acceptance_gates": {
+    "hold_u2_mm": 0.05753526875958086,
+    "donor_rf2_kN": 4.178104169212716,
+    "max_hold_force_discontinuity_pct": 5.0,
+    "max_hold_abs_rf2_diff_kN": 0.2089052084606358,
+    "acceptable_hold_rf2_range_kN": [3.96919896075, 4.38700937767],
+    "target_continuation_delta_u2_mm": 0.01,
+    "target_continuation_u2_mm": 0.06753526875958086,
+    "phase_stationarity_inf_max_kNmm": 1.0e-6,
+    "projection_residual_inf_max_kNmm": 1.0e-6,
+    "mechanical_free_dof_inf_max_kN": 1.0e-7,
+    "mechanical_dirichlet_rf_inf_max_kN": 1.0e-7,
+    "mechanical_rp_coupling_abs_max_kN": 1.0e-7,
+    "mpc_kinematic_error_max_mm": 1.0e-12,
+    "damage_feasibility_tolerance": 1.0e-7,
+    "common_point_healing_max": 1.0e-7,
+    "exact_terminal_raw_damage_bounds": [0.0, 1.0],
+    "require_complete_gp_coverage": true
+  },
+  "n3_campaign_recommendation": {
+    "max_adaptive_cycles_total": 4,
+    "cycles": ["N2 (C1)", "N3 (C2)", "N4 (C3)", "N5 (C4)"],
+    "delta_u2_per_cycle_mm": 0.01,
+    "max_pbs_jobs_n2_only": 2,
+    "max_pbs_jobs_campaign_total": 8,
+    "cpus_per_job": 1,
+    "memory_gb_per_job": 16,
+    "dc_walltime_hours": 1,
+    "solve_walltime_hours": 8,
+    "automatic_retry": false,
+    "stop_on_first_failed_gate": true
+  }
+}

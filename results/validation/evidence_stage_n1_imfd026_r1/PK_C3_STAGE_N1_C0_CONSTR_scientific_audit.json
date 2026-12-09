@@ -1,0 +1,159 @@
+{
+  "schema": "P311_R1_STAGE_N1_SCIENTIFIC_AUDIT_V1",
+  "audited_at_utc": "2026-12-08T17:12:29Z",
+  "scipy_installed_in_python": true,
+  "attempt_dir": "/scratch/pr21vyci/method_c_case3_stage_n/attempts/n1_solve_RES-IMFD026-N1-SOLVE-20261208-003",
+  "job_prefix": "PK_C3_STAGE_N1_C0_CONSTR",
+  "classification": "PASS_N2_ELIGIBLE",
+  "provenance": {
+    "terminal_donor_state_npz": "/disk6101/home/pr21vyci/Master_thesis/Method_C_Case3_Stage_N1_ROTATION_CONTROL_R1_imfd026/results/PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz",
+    "terminal_donor_state_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+    "sta_sha256": "6050B0C0B83025254365DD68F2783141087FC2F9CB1797E11531A39084E10C93",
+    "fil_sha256": "98756937A4BFDD6009474B52354B5B01919B35ADB34AEC0800D492E5FF45F328",
+    "odb_sha256": "F6AC7DE9BB4DCE68AAE0839EA027CFE64A56D8C8E6597D4A338A37F05398B5E1"
+  },
+  "solver_resources_and_timing": {
+    "abq_solve_cpu_s": 407.0,
+    "abq_solve_wall_s": 425.1418333053589,
+    "cpu_source": "MSG final JOB TIME SUMMARY",
+    "wall_source": "exec_record exit_epoch - launch_epoch",
+    "msg_equations": 19233,
+    "msg_memory_mb": null,
+    "msg_total_equil_iters": 950,
+    "accepted_increments_total": 234,
+    "step2_riks_increments": 214,
+    "sta_unsuccessful_attempts_count": 0
+  },
+  "license_corroboration_N0_LICENSE_01": {
+    "corroborating_attribution_pass": true,
+    "msg_header": "TECHNISCHE UNIVERSITAET BERGAKADEMIE FREIBERG under license from Dassault Systemes or its subsidiary.",
+    "flexnet_server": "license4.imfd.tu-freiberg.de",
+    "reasons": []
+  },
+  "rotation_control_echo": {
+    "passed": true,
+    "blocks": [
+      {
+        "CRITERION FOR RESIDUAL MOMENT    FOR A NONLINEAR PROBLEM": 1e-08,
+        "CRITERION FOR ROTATION CORRECTION IN A NONLINEAR PROBLEM": 1e-08,
+        "ALTERNATE CRIT. FOR RESIDUAL MOMENT    FOR A NONLINEAR PROBLEM": 1e-08,
+        "CRITERION FOR ZERO MOMENT    RELATIVE TO TIME AVRG. MOMENT": 1e-08,
+        "CRITERION FOR RESIDUAL MOMENT    WHEN THERE IS ZERO FLUX": 1e-08,
+        "CRITERION FOR ROTATION CORRECTION WHEN THERE IS ZERO FLUX": 1e-08,
+        "CRITERION FOR RESIDUAL MOMENT    FOR A LINEAR INCREMENT": 1e-08
+      },
+      {
+        "CRITERION FOR RESIDUAL MOMENT    FOR A NONLINEAR PROBLEM": 1e-08,
+        "CRITERION FOR ROTATION CORRECTION IN A NONLINEAR PROBLEM": 1e-08,
+        "ALTERNATE CRIT. FOR RESIDUAL MOMENT    FOR A NONLINEAR PROBLEM": 1e-08,
+        "CRITERION FOR ZERO MOMENT    RELATIVE TO TIME AVRG. MOMENT": 1e-08,
+        "CRITERION FOR RESIDUAL MOMENT    WHEN THERE IS ZERO FLUX": 1e-08,
+        "CRITERION FOR ROTATION CORRECTION WHEN THERE IS ZERO FLUX": 1e-08,
+        "CRITERION FOR RESIDUAL MOMENT    FOR A LINEAR INCREMENT": 1e-08
+      }
+    ]
+  },
+  "fil_and_committed_snapshot_verification_P311_AUDIT_04": {
+    "lop2_commit_increments_present": 234,
+    "expected_phase_nodes": 4812,
+    "expected_gauss_points": 18297,
+    "committed_history_verified": true,
+    "snapshot_issues": [],
+    "max_fil_vs_dat_rp_u2_diff_mm": 0.0,
+    "max_fil_vs_dat_rp_rf2_diff_kN": 0.0,
+    "max_fil_vs_snapshot_d_diff": 5.551115123125783e-17,
+    "max_fil_vs_snapshot_lam_diff": 5.421010862427522e-20,
+    "max_audit_vs_snapshot_h_diff": 1.0764722446765518e-12
+  },
+  "odb_extraction_summary": null,
+  "n1_donor_eligibility_N1_ENDPOINT_AND_RAW_BOUNDS": {
+    "n1_endpoint_pass": true,
+    "n1_coupled_pass": true,
+    "exact_raw_0_1_admissible": true,
+    "within_solver_feas_tol": true,
+    "n2_authorized_exact_raw": true,
+    "terminal_u2_mm": 0.05753526875958086,
+    "max_step2_u2_mm": 0.05753526875958086,
+    "max_inc_exhausted": false,
+    "hold_reasons": []
+  },
+  "matched_state_comparison_vs_k2": {
+    "common_u2_00500mm_rf2_N1_kN": 3.927534997076439,
+    "peak_rf2_N1_kN": 4.188984026173773,
+    "k2_baseline": {
+      "accepted_increments_total": 62,
+      "terminal_step": 2,
+      "terminal_increment": 12,
+      "terminal_step_time": 0.0169,
+      "repro_terminal_u2_mm": 0.05611011,
+      "hist_terminal_u2_mm": 0.05611011013388634,
+      "diff_terminal_u2_mm": -1.3388633951505469e-10,
+      "repro_terminal_rf2_kN": 4.2419791,
+      "hist_terminal_rf2_kN": 4.241979122161865,
+      "diff_terminal_rf2_kN": -2.2161865231851152e-08,
+      "repro_peak_rf2_kN": 4.3318216,
+      "hist_peak_rf2_kN": 4.331821441650391,
+      "diff_peak_rf2_kN": 1.5834960898075678e-07,
+      "terminal_energy_kNmm": {
+        "e_elastic_kNmm": 0.11900896,
+        "e_fracture_kNmm": 0.0057432253,
+        "e_total_kNmm": 0.12475218,
+        "total_time": 1.0168555,
+        "step_time": 0.016855477
+      }
+    }
+  },
+  "terminal_summary": {
+    "step": 2,
+    "increment": 214,
+    "sta_step_time": 0.502,
+    "sta_total_time": null,
+    "sta_lpf": 0.502,
+    "fil_lpf": 0.50235125063872,
+    "u2_rp_mm": 0.05753526875958086,
+    "rf2_rp_kN": 4.178104169212716,
+    "w_ext_cum_kNmm": 0.13017138501316197,
+    "e_elas_kNmm": 0.12019417314058958,
+    "e_frac_kNmm": 0.009987123251905951,
+    "e_total_kNmm": 0.13018129639249554,
+    "energy_gap_w_minus_etot_kNmm": -9.911379333565895e-06,
+    "uel_e_total_kNmm": 0.1301813,
+    "max_free_mech_residual_kN": 1.5808968717445637e-14,
+    "max_dirichlet_rf_residual_kN": 3.552713678800501e-15,
+    "rp_coupling_residual_kN": 1.4210854715202004e-14,
+    "mpc_kinematic_err_mm": 0.0,
+    "stationarity_inf_kNmm": 3.92752236982874e-17,
+    "phi_inf_kNmm": 6.071532165918825e-18,
+    "feasibility_violation": 6.071532165918825e-18,
+    "raw_min_d": 2.388599059731184e-26,
+    "raw_max_d": 1.0,
+    "count_d_below_0": 0,
+    "count_d_above_1": 0,
+    "min_dd_vs_prev": -6.071532165918825e-18,
+    "tip_x_mm": 12.3172703,
+    "tip_y_mm": 69.7478256,
+    "count_nodes_d_ge_05": 40,
+    "uel_max_rd": 9.1886134e-18,
+    "uel_max_phi": 6.0715322e-18,
+    "pass": true
+  },
+  "chronological_csv": {
+    "path": "/disk6101/home/pr21vyci/Master_thesis/Method_C_Case3_Stage_N1_ROTATION_CONTROL_R1_imfd026/results/PK_C3_STAGE_N1_C0_CONSTR_chronological_audit.csv",
+    "sha256": "B40E021BED9F040F00AAB2C74553D142F44C9B27EDBC569AD6E0C7F00C20C6FE"
+  },
+  "specimen_figures": {
+    "load_displacement_vs_k2": {
+      "path": "/disk6101/home/pr21vyci/Master_thesis/Method_C_Case3_Stage_N1_ROTATION_CONTROL_R1_imfd026/results/fig_n1_load_displacement_vs_k2.png",
+      "sha256": "D625C37F5D489B92557F0BD2A3441664E9D6BD8872B69D2464892A37A63247E4"
+    },
+    "energy_decomposition": {
+      "path": "/disk6101/home/pr21vyci/Master_thesis/Method_C_Case3_Stage_N1_ROTATION_CONTROL_R1_imfd026/results/fig_n1_energy_decomposition.png",
+      "sha256": "C8C5742E54049A3C225FC32E0DDA359CFC174513BB22B12B7F0563C18E0FC326"
+    },
+    "damage_and_residuals": {
+      "path": "/disk6101/home/pr21vyci/Master_thesis/Method_C_Case3_Stage_N1_ROTATION_CONTROL_R1_imfd026/results/fig_n1_damage_and_residuals.png",
+      "sha256": "D661B4DA9B1127F2B52128A731BDFF9A4EFEE5791EF6447BC0793AF67C77C3E1"
+    }
+  },
+  "stop_before_n2_enforced": true
+}

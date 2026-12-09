@@ -1,0 +1,54 @@
+#!/bin/bash
+#PBS -N M1_MC_C3_STAGE_N2_DC
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=01:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc/pbs_M1_MC_C3_STAGE_N2_DC.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+mkdir -p "${RUN_DIR}/attempts"
+cd "${RUN_DIR}"
+
+export JOB_NAME="M1_MC_C3_STAGE_N2_DC"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 python/gcc/11.4.0/3.11.7 abaqus/2023
+command -v ifort
+
+ATTEMPT_DIR="${RUN_DIR}/attempts/n2_dc_${PBS_JOBID:-manual}"
+mkdir -p "${ATTEMPT_DIR}"
+cp -p "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR.inp"
+cp -p "${RUN_DIR}/f42_mixed_uel_v3_r2.for" "${ATTEMPT_DIR}/f42_mixed_uel_v3_r2.for"
+
+python3 - <<'PYEOF'
+import hashlib
+assert hashlib.sha256(open("PK_C3_STAGE_N2_C1_CONSTR.inp", "rb").read()).hexdigest().upper() == "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690"
+assert hashlib.sha256(open("f42_mixed_uel_v3_r2.for", "rb").read()).hexdigest().upper() == "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
+PYEOF
+
+cd "${ATTEMPT_DIR}"
+abaqus job=PK_C3_STAGE_N2_C1_CONSTR_DC input="PK_C3_STAGE_N2_C1_CONSTR.inp" user="f42_mixed_uel_v3_r2.for" cpus=1 memory="16 gb" datacheck interactive | tee "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log"
+
+grep -q "ANALYSIS DATACHECK COMPLETE" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
+grep -q "TU Bergakademie Freiberg" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg" || true
+if grep -q "\*\*\*ERROR" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat" || grep -q "\*\*\*ERROR" "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"; then
+    echo "DATACHECK_ERROR_FOUND"
+    exit 41
+fi
+cp -p "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat" "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.dat"
+cp -p "${ATTEMPT_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg" "${RUN_DIR}/PK_C3_STAGE_N2_C1_CONSTR_DC.msg"
+echo "N2_DATACHECK_COMPLETE"

@@ -1,0 +1,291 @@
+{
+  "schema": "PACKAGE_312_RECEIVER_TRANSFER_AND_DECK_V1",
+  "job_name": "PK_C3_STAGE_N2_C1_CONSTR",
+  "donor_provenance": {
+    "inp_path": "D:\\Master thesis\\Adaptive remeshing\\results\\validation\\evidence_stage_n1_imfd026_r1\\PK_C3_STAGE_N1_C0_CONSTR.inp",
+    "inp_sha256": "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2",
+    "npz_path": "D:\\Master thesis\\Adaptive remeshing\\results\\validation\\evidence_stage_n1_imfd026_r1\\PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz",
+    "npz_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+    "terminal_step": 2,
+    "terminal_increment": 214,
+    "terminal_u2_mm": 0.05753526875958086,
+    "terminal_rf2_kN": 4.178104169212716,
+    "assembled_e_elas_kNmm": 0.12019417314058958,
+    "assembled_e_frac_kNmm": 0.009987123251905951,
+    "reported_e_elas_kNmm": 0.12019417314058958,
+    "reported_e_frac_kNmm": 0.009987123251905951
+  },
+  "f1852_causal_remeshing": {
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "selected_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+    "signal": {
+      "max_damage": 1.0,
+      "d_core": 0.5,
+      "elements_ge_core": 55,
+      "element_count": 4671,
+      "fraction_ge_core": 0.011774780560907729
+    },
+    "seed_core_elements_ge_05_count": 55,
+    "seed_core_elements_ge_05": [
+      7,
+      38,
+      667,
+      676,
+      947,
+      1209,
+      1210,
+      1211,
+      1290,
+      1291,
+      1357,
+      1479,
+      1480,
+      1486,
+      1487,
+      1488,
+      1490,
+      1495,
+      1776,
+      1792,
+      1805,
+      1809,
+      1810,
+      1975,
+      1976,
+      1977,
+      1989,
+      2128,
+      2133,
+      2263,
+      2264,
+      2268,
+      2274,
+      2413,
+      2513,
+      2537,
+      2538,
+      2546,
+      2629,
+      2654,
+      2752,
+      2763,
+      2764,
+      2873,
+      2882,
+      2964,
+      2981,
+      3067,
+      3079,
+      3165,
+      3249,
+      3328,
+      3491,
+      4594,
+      4635
+    ],
+    "pass1_marked_elements_count": 261,
+    "pass_records": [
+      {
+        "pass_idx": 1,
+        "marked_elements_count": 261,
+        "split_edges_count": 646,
+        "resulting_elements": 6060,
+        "transition_centroid_guards": 133
+      },
+      {
+        "pass_idx": 2,
+        "marked_elements_count": 58,
+        "split_edges_count": 134,
+        "resulting_elements": 6360,
+        "transition_centroid_guards": 30
+      }
+    ],
+    "core_elements_ge_05_receiver_count": 362,
+    "core_h_max_mm": 0.11237914171903375,
+    "core_h_median_mm": 0.07661022366685546,
+    "transition_centroid_guards_total": 163,
+    "transition_centroid_max_g_cross": 0.01803862110750657,
+    "mesh_changed_physically": true,
+    "donor_mesh_audit_M3_MESH_02": {
+      "canonical_mesh_sha256": "406050405F35FC2154BE6B0FC389C349ECB5168FF54C6D0AFB34600BB3366BC9",
+      "canonical_coord_tolerance_mm": 1e-06,
+      "raw_inp_sha256": "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2",
+      "n_quads": 4542,
+      "n_tris": 129,
+      "n_phys_elements": 4671,
+      "min_detj_est": 0.0015864467351462963,
+      "h_over_l0_min": 0.23296075249204187,
+      "h_over_l0_median": 0.8789032702320979,
+      "h_over_l0_max": 12.060777886383224,
+      "qualification_note": "Canonical fingerprint inequality alone does not certify adaptive refinement quality; inspect h/l0, detJ, and element counts jointly."
+    },
+    "receiver_mesh_audit_M3_MESH_02": {
+      "canonical_mesh_sha256": "C4DA2F2E46EE62EFF6DA1EA78BDDD4661D10794385C28DD2CD27FD3AA76D9D53",
+      "canonical_coord_tolerance_mm": 1e-06,
+      "raw_inp_sha256": "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690",
+      "n_quads": 5344,
+      "n_tris": 1016,
+      "n_phys_elements": 6360,
+      "min_detj_est": 0.0007792973637066325,
+      "h_over_l0_min": 0.16240006280143646,
+      "h_over_l0_median": 0.9105534071523689,
+      "h_over_l0_max": 10.437777831124219,
+      "qualification_note": "Canonical fingerprint inequality alone does not certify adaptive refinement quality; inspect h/l0, detJ, and element counts jointly."
+    },
+    "receiver_quality_summary": {
+      "n_quads": 5344,
+      "n_tris": 1016,
+      "n_phys_elements": 6360,
+      "quad_fraction_pct": 84.0251572327044,
+      "min_gp_detj": 0.0007547233742628398,
+      "min_corner_angle_deg": 17.41768718171977,
+      "max_corner_angle_deg": 143.733436240293,
+      "median_aspect_ratio": 1.2976470774078934,
+      "max_aspect_ratio": 3.9282167136453423,
+      "h_min_mm": 0.03272774291652481,
+      "h_median_mm": 0.2515709226028897,
+      "h_max_mm": 2.974766681870402,
+      "h_over_l0_min": 0.11483418567201689,
+      "h_over_l0_median": 0.8827049915890868
+    }
+  },
+  "state_transfer_verification": {
+    "transfer_manifest": {
+      "donor_provenance": {
+        "step": 2,
+        "increment": 214,
+        "state_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+        "actual_u2_mm": 0.05753526875958086,
+        "actual_rf2_kN": 4.178104169212716
+      },
+      "field_initialization_classification_N2_TRANSFER_01": {
+        "mechanical_displacement_u": "AUDITED_DIAGNOSTIC_ONLY; receiver Step-1-Hold solves coupled equilibrium from zero-strain reference under exact donor u2 BC (Abaqus static TYPE=SOLUTION does not inject arbitrary nodal displacement IC).",
+        "nodal_damage_lower_bound_lb": "TRANSFERRED_AUTHENTIC_U3_TO_U5_SVARS1_WITHOUT_CLIPPING (upper bound ub = 1.0).",
+        "gauss_point_history_H": "TRANSFERRED_VIA_QUALIFIED_PKG297_R2_ISOPARAMETRIC_GP_OPERATOR_INTO_U11_U13_SVARS.",
+        "signed_multiplier_lam": "RESET_ALGORITHMIC_VARIABLE_TO_ZERO (recomputed by coupled Step-1-Hold equilibrium; NOT interpolated as physical history)."
+      },
+      "receiver_lb_exact_0_1": true,
+      "gp_transfer_audit": {
+        "operator": "package_local_fail_closed_isoparametric_gp_transfer_r2",
+        "shared_engine_path": "scripts/state_transfer/isoparametric_gp_transfer.py",
+        "shared_engine_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+        "n_quad_gps": 21376,
+        "n_tri_gps": 1016,
+        "n_total_gps": 22392,
+        "quad_fallback_count": 0,
+        "tri_fallback_count": 0,
+        "fallback_total_count": 0,
+        "gp_coverage_pct": 100.0,
+        "extrapolation_count": 3596,
+        "clamped_count": 1287,
+        "negative_prevented_count": 3,
+        "max_extrapolation_distance": 0.316987298114633,
+        "h_min_transferred": 9.71462104855691e-12,
+        "h_max_transferred": 6.565911723496903
+      },
+      "common_point_sampled_audit_L0_COMMONPOINT_01_03": {
+        "audit_scope_qualification": "Finite-sample numerical verification across donor nodes, receiver nodes, donor GPs, receiver GPs, and wake interior quadrature points; NOT an analytical proof of continuous pointwise dominance everywhere.",
+        "area_estimation_qualification": "Quadrature/sampling estimate weighted by element integration-point/sub-cell areas.",
+        "base_audit": {
+          "tolerance": 1e-07,
+          "donor_nodes": {
+            "n_points": 4812,
+            "n_out_of_domain": 0,
+            "min_diff_recv_minus_donor": -4.2480463591232365e-12,
+            "max_diff_recv_minus_donor": 8.05994160302248e-13,
+            "violation_count_below_neg_tol": 0,
+            "max_healing_violation_mag": 4.2480463591232365e-12,
+            "affected_area_mm2": null
+          },
+          "receiver_nodes": {
+            "n_points": 6076,
+            "n_out_of_domain": 0,
+            "min_diff_recv_minus_donor": -1.2811973704174306e-11,
+            "max_diff_recv_minus_donor": 0.018038621107504205,
+            "violation_count_below_neg_tol": 0,
+            "max_healing_violation_mag": 1.2811973704174306e-11,
+            "affected_area_mm2": null
+          },
+          "receiver_gauss_points": {
+            "n_points": 22392,
+            "n_out_of_domain": 0,
+            "min_diff_recv_minus_donor": -7.911005184269015e-12,
+            "max_diff_recv_minus_donor": 0.010617288685318693,
+            "violation_count_below_neg_tol": 0,
+            "max_healing_violation_mag": 7.911005184269015e-12,
+            "affected_area_mm2": 0.0
+          },
+          "wake_interior_samples": {
+            "n_points": 8337,
+            "n_out_of_domain": 0,
+            "min_diff_recv_minus_donor": -2.1093349289458274e-11,
+            "max_diff_recv_minus_donor": 0.011908708589015105,
+            "violation_count_below_neg_tol": 0,
+            "max_healing_violation_mag": 2.1093349289458274e-11,
+            "affected_area_mm2": 0.0
+          },
+          "overall_min_diff_recv_minus_donor": -2.1093349289458274e-11,
+          "overall_violation_count": 0,
+          "overall_max_healing_mag": 2.1093349289458274e-11,
+          "common_point_irreversibility_pass": true
+        },
+        "donor_gauss_points": {
+          "n_points": 18297,
+          "n_out_of_domain": 0,
+          "min_diff_recv_minus_donor": -1.151112538622101e-11,
+          "violation_count_below_neg_tol": 0
+        },
+        "total_unmatched_points": 0,
+        "overall_min_diff_all_sets": -2.1093349289458274e-11,
+        "sampled_irreversibility_pass": true
+      },
+      "n2_transfer_gate_pass": true
+    },
+    "displacement_audit": {
+      "max_conformal_vs_isoparametric_u_diff_mm": 2.0852659876613444e-12,
+      "max_conformal_vs_isoparametric_d_diff": 5.124645152676521e-11,
+      "max_common_point_u1_err_mm": 1.8751666885918894e-13,
+      "max_common_point_u2_err_mm": 2.0857066074242425e-12,
+      "note": "u_mapped verified for displacement transfer continuity; Abaqus Step-1-Hold solves mechanical equilibrium from zero-strain reference under exact donor u2_hold BC."
+    },
+    "mapping_energy_audit_kNmm": {
+      "donor_assembled_e_elas": 0.12019417314058958,
+      "donor_assembled_e_frac": 0.009987123251905951,
+      "mapped_d_e_elas": 0.120042575888989,
+      "mapped_d_e_frac": 0.009986430660609062,
+      "mapped_lb_e_elas": 0.12003270525372967,
+      "mapped_lb_e_frac": 0.010001816050840296,
+      "delta_e_elas_mapping": -0.0001614678868599173,
+      "delta_e_frac_mapping": 1.4692798934344206e-05,
+      "delta_e_total_mapping": -0.00014677508792557137
+    }
+  },
+  "receiver_deck_N0_DECK_01": {
+    "inp_path": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\312_method_c_case3_n2_n3_hpc\\n2_package\\PK_C3_STAGE_N2_C1_CONSTR.inp",
+    "uel_path": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\304_method_c_case3_uel_v3_r2\\f42_mixed_uel_v3_r2.for",
+    "uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "validation": {
+      "strict_deck_valid": true,
+      "inp_sha256": "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690",
+      "n_nodes": 6077,
+      "n_phys": 6360,
+      "n_u5": 6076,
+      "max_dx_mm": 0.0,
+      "max_dy_mm": 0.0,
+      "max_line_len_chars": 183
+    },
+    "hold_u2_mm": 0.05753526875958086,
+    "donor_rf2_kN": 4.178104169212716,
+    "hold_rf2_acceptable_range_kN": [
+      3.96919896075208,
+      4.387009377673352
+    ],
+    "continuation_target_u2_mm": 0.06753526875958085,
+    "rotation_controls": "1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08"
+  },
+  "transferred_state_npz": {
+    "path": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\312_method_c_case3_n2_n3_hpc\\n2_package\\PK_C3_STAGE_N2_C1_CONSTR_transferred_state.npz",
+    "sha256": "7E1AC46BBCDFC494B2C17F8BEC5F5182D93441059FFD1BAE8DF901829716FABF"
+  }
+}
