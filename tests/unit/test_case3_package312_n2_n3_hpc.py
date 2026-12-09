@@ -1762,6 +1762,46 @@ exit 1
         man = json.loads((ctrl_dir / "M1_MC_C3_N1_CTRL_AUTHORIZATION.json").read_text(encoding="utf-8"))
         self.assertEqual([j["id"] for j in man["jobs"]], ["M1_MC_C3_N1_CTRL_DC", "M1_MC_C3_N1_CTRL_SOLVE"])
 
+    def test_n2_res_r3_option1_preparation_and_lb_independence(self):
+        from pathlib import Path
+        r3_dir = (
+            Path(REPO_ROOT)
+            / "models"
+            / "pandey_kumar_mode1"
+            / "312_method_c_case3_n2_n3_hpc"
+            / "n2_res_r3_adaptive"
+        )
+        audit_p = r3_dir / "n2_res_r3_preparation_audit.json"
+        if not audit_p.is_file():
+            self.skipTest("n2_res_r3_preparation_audit.json not present")
+        audit = json.loads(audit_p.read_text(encoding="utf-8"))
+        self.assertEqual(audit["donor_pbs_job_id"], "1427007.mmaster02")
+        self.assertEqual(audit["donor_chronological_sequence_index"], 801)
+        rt = audit["roundtrip_reconstruction_parity"]
+        self.assertLessEqual(rt["max_u_diff_mm"], 1e-14)
+        self.assertLessEqual(rt["max_d_base_diff"], 1e-14)
+        self.assertEqual(rt["max_u5_vs_u11_d_base_diff"], 0.0)
+        self.assertLessEqual(rt["max_lb_diff"], 1e-14)
+        self.assertLessEqual(rt["max_lam_diff"], 1e-14)
+        self.assertLessEqual(rt["max_h_mapped_diff"], 1e-14)
+        lbi = audit["lb_independence_audit"]
+        self.assertGreater(lbi["max_d_eq_minus_lb"], 0.1)
+        self.assertGreater(lbi["nodes_with_d_eq_gt_lb_1e7"], 1000)
+        self.assertGreaterEqual(lbi["min_d_eq_minus_lb"], -1e-12)
+        res = audit["reconstructed_inp_seven_residuals"]
+        self.assertLess(res["max_free_mech_residual_kN"], 1e-12)
+        self.assertLess(res["max_dirichlet_rf_residual_kN"], 1e-12)
+        self.assertLess(res["rp_coupling_residual_kN"], 1e-12)
+        self.assertEqual(res["mpc_kinematic_err_mm"], 0.0)
+        self.assertLess(res["stationarity_inf_kNmm"], 1e-12)
+        self.assertLess(res["phi_inf_kNmm"], 1e-12)
+        self.assertLess(res["feasibility_violation"], 1e-12)
+        self.assertEqual(audit["common_point_no_healing_35236"]["violations_below_neg_1e7"], 0)
+        self.assertEqual(audit["history_temporal_semantics_audit"]["n_gps"], 41334)
+        self.assertFalse(audit["submission_authorized"])
+        man = json.loads((r3_dir / "M1_MC_C3_N2_RES_R3_AUTHORIZATION.json").read_text(encoding="utf-8"))
+        self.assertEqual([j["id"] for j in man["jobs"]], ["M1_MC_C3_N2_RES_R3_DC", "M1_MC_C3_N2_RES_R3_SOLVE"])
+
 
 if __name__ == "__main__":
     unittest.main()

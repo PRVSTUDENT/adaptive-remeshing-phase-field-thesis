@@ -1,0 +1,107 @@
+{
+  "schema": "PKG312_N2_RES_R3_OPTION1_PREP_AUDIT_V1",
+  "donor_pbs_job_id": "1427007.mmaster02",
+  "donor_step_inc": [
+    2,
+    800
+  ],
+  "donor_chronological_sequence_index": 801,
+  "preserved_r2_inp_sha256": "A3BB0688F2CC62CC15AF0645BEA8776F9F3E1C5D2FEB80CA94E4631FBD83A69F",
+  "preserved_r2_npz_sha256": "E1E31B61EA13B5070611814371186DB364DF73AFB2277FA6E66623BDA7FAB1AE",
+  "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+  "damped_eq_checkpoint_npz_sha256": "04F231911EC25424F98FD8B9985F0BF805D24CFA60773623811E981617419F25",
+  "r3_inp_sha256": "36C6A7C96A27519594A72B98269BC923FDB4E179DDC17A7C3DF9CBC485747B59",
+  "r3_transferred_state_npz_sha256": "9958A29BA85D69260AC3D79024BA2185CC0B4ADD9B06A3A5FD7EF2D8837269E2",
+  "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_res_r3_adaptive/M1_MC_C3_N2_RES_R3_AUTHORIZATION.json",
+  "manifest_sha256": "C4B53486FD301CA66007CB1C63574BA4A5371A1379CE7D431D6B4E6E0F1C41D5",
+  "figure_path": "results/figures/method_c_case3_n2_res/fig_n2_res_r3_option1_init_and_independence.png",
+  "figure_sha256": "DCC3FFABF8F4896D9B2EF81C9111B2206491FAFE659751D10FF87BF62F8BD926",
+  "roundtrip_reconstruction_parity": {
+    "max_u_diff_mm": 6.938893903907228e-18,
+    "max_d_base_diff": 5.551115123125783e-17,
+    "max_u5_vs_u11_d_base_diff": 0.0,
+    "max_lb_diff": 5.551115123125783e-17,
+    "max_lam_diff": 5.421010862427522e-20,
+    "max_h_mapped_diff": 5.329070518200751e-15
+  },
+  "lb_independence_audit": {
+    "lb_source": "donor_1427007_guarded_lb_mapped",
+    "d_base_source": "damped_monolithic_equilibrium_it83",
+    "min_d_eq_minus_lb": -7.979727989493313e-17,
+    "max_d_eq_minus_lb": 0.42824832257609,
+    "nodes_with_d_eq_gt_lb_1e7": 7376
+  },
+  "history_temporal_semantics_audit": {
+    "n_gps": 41334,
+    "h_init_source": "preserved_mapped_H_from_donor_without_rejected_iterate_accumulation",
+    "gps_with_psi_plus_gt_h_mapped_at_eq": 6809,
+    "expected_first_accepted_hold_max_h_growth": 6.540664917015789
+  },
+  "reconstructed_inp_seven_residuals": {
+    "max_free_mech_residual_kN": 2.998469528225911e-14,
+    "max_dirichlet_rf_residual_kN": 2.456368441983159e-15,
+    "rp_coupling_residual_kN": 3.9968028886505635e-15,
+    "mpc_kinematic_err_mm": 0.0,
+    "stationarity_inf_kNmm": 9.091712842648758e-17,
+    "phi_inf_kNmm": 7.979727989493313e-17,
+    "feasibility_violation": 7.979727989493313e-17
+  },
+  "common_point_no_healing_35236": {
+    "n_points": 35236,
+    "min_diff_vs_1427007": -4.618527782440651e-13,
+    "max_diff_vs_1427007": 0.42824832257608114,
+    "violations_below_neg_1e7": 0
+  },
+  "connected_front_at_r3_init": {
+    "tip_x_mm": 12.3172703,
+    "tip_y_mm": 69.7478256,
+    "tip_relaxation_from_donor_mm": 0.33827030000000136,
+    "connected_elem_count": 293,
+    "intersection_with_586": 0,
+    "intersection_with_1173": 0
+  },
+  "case3_energy_01_accounting": {
+    "donor_1427007_inc800": {
+      "rf2_kN": 3.446433099921937,
+      "e_el_kNmm": 0.08061750302273815,
+      "e_fr_kNmm": 0.00683914161417294,
+      "e_tot_kNmm": 0.0874566446369111
+    },
+    "mapped_pre_eq": {
+      "rf2_kN": 3.446433099922018,
+      "e_el_kNmm": 0.08061907571715926,
+      "e_fr_kNmm": 0.006839594986808067,
+      "e_tot_kNmm": 0.08745867070396733
+    },
+    "offline_equilibrium_r3_init": {
+      "rf2_kN": 3.403006252607883,
+      "rf2_diff_vs_donor_pct": -1.260051945155628,
+      "e_el_kNmm": 0.07960168060769122,
+      "e_fr_kNmm": 0.007849979960964105,
+      "e_tot_kNmm": 0.08745166056865533,
+      "delta_from_mapped_e_el_kNmm": -0.0010173951094680361,
+      "delta_from_mapped_e_fr_kNmm": 0.0010103849741560384,
+      "delta_from_mapped_e_tot_kNmm": -7.010135311999455e-06
+    }
+  },
+  "deck_validation": {
+    "inp_sha256": "36C6A7C96A27519594A72B98269BC923FDB4E179DDC17A7C3DF9CBC485747B59",
+    "max_line_len": 186,
+    "step_names": [
+      "Step-1-Hold",
+      "Step-2-Advance"
+    ],
+    "uniform_nsvars": 34,
+    "expected_n_phys": 12873,
+    "expected_n_u5": 11405,
+    "u5_coord_check": {
+      "u5_coord_precision_valid": true,
+      "n_u5_checked": 11405,
+      "max_dx_mm": 0.0,
+      "max_dy_mm": 0.0
+    },
+    "g02_elem_vs_u5_dbase_max_diff": 0.0
+  },
+  "submission_authorized": false,
+  "preparation_only": true
+}
