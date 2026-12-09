@@ -1,5 +1,8 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
+## In-progress sampled pre-Hold audit (2026-12-09)
+- Integrated the recorded sampled lower-bound versus donor-damage audit with fail-closed sample coverage checks. Historical Case 3 data pass offline; this is not post-Hold or solver acceptance.
+
 ## In-progress integrated Case 3 checkpoint preparation (2026-12-09)
 - Connected explicit checkpoint hash and cutoff checks, recorded remeshing and history transfer, and guarded candidate deck generation. The historical checkpoint-to-deck result matches byte for byte offline; scientific acceptance and solver stages remain open.
 

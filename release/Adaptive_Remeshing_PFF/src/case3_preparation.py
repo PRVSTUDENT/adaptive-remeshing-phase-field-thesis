@@ -8,6 +8,7 @@ import math
 from case3_donor import load_case3_donor
 from receiver_transfer import prepare_receiver_state
 from case3_deck_candidate import write_candidate
+from case3_common_point import audit_lower_bound_against_donor_damage
 
 
 def prepare_case3_candidate(donor_inp, donor_npz, output, *, uel_path,
@@ -37,7 +38,10 @@ def prepare_case3_candidate(donor_inp, donor_npz, output, *, uel_path,
               slit_y=slit_y,slit_a0=slit_a0,l0_mm=float(props_mat[0]),h_bg_mm=h_bg_mm,
               max_levels=max_levels,bin_size=bin_size,causal_halo_radius_mm=causal_halo_radius_mm,
               halo_h_target_mm=halo_h_target_mm,nsets=mesh['nsets'],equations=mesh['equations'])
-    receiver=prepared['receiver']; sets=receiver['nsets'];rp=sets.get('N_RP',[])
+    receiver=prepared['receiver']
+    sampled_donor=dict(mesh);sampled_donor['d_by_nid']=donor['d_by_nid']
+    no_healing=audit_lower_bound_against_donor_damage(sampled_donor,receiver)
+    sets=receiver['nsets'];rp=sets.get('N_RP',[])
     if len(rp)!=1: raise ValueError('A single reference point is required')
     rp_id=int(rp[0]);uv=receiver['u_by_nid'][rp_id];hold=donor['terminal_u2_mm']
     correction=max(abs(float(uv[0])),abs(float(uv[1])-float(hold)))
@@ -60,7 +64,8 @@ def prepare_case3_candidate(donor_inp, donor_npz, output, *, uel_path,
             'donor_elements':len(mesh['quads'])+len(mesh['tris']),
             'receiver_elements':len(receiver['quads'])+len(receiver['tris']),
             'reference_point_correction_mm':correction,'multiplier_policy':multiplier_policy,
-            'history_audit':prepared['history_audit'],'mesh_quality':receiver['quality_summary'],
+            'history_audit':prepared['history_audit'],'sampled_no_healing':no_healing,
+            'mesh_quality':receiver['quality_summary'],
             'core_h_max_mm':receiver['core_h_max_mm'],'deck':deck,
             'pending':['independent donor provenance and scientific review',
                        'common-point displacement and damage comparison','mapping energy audit',

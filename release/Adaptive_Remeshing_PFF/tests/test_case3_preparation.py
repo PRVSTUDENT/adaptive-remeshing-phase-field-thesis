@@ -3,6 +3,7 @@ import hashlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
@@ -32,6 +33,11 @@ class Case3PreparationTests(unittest.TestCase):
  def test_duplicate_gp_rejected_even_when_hash_matches(self):
     self.arrays['gp_kpts']=np.array([1,2,3,3]);np.savez(self.state,**self.arrays);self.check['expected_npz_sha256']=digest(self.state)
     with self.assertRaises(ValueError):load_case3_donor(str(self.deck),str(self.state),**self.check)
+ def test_failed_sampled_audit_prevents_deck(self):
+    out=self.root/'candidate.inp'
+    with mock.patch('case3_preparation.audit_lower_bound_against_donor_damage',side_effect=ValueError('sampled healing')):
+        with self.assertRaises(ValueError):prepare_case3_candidate(self.deck,self.state,out,**self.check,**self.options)
+    self.assertFalse(out.exists())
  def test_reset_policy_must_be_explicit(self):
     self.options['multiplier_policy']='unknown';out=self.root/'candidate.inp'
     with self.assertRaises(ValueError):prepare_case3_candidate(self.deck,self.state,out,**self.check,**self.options)
