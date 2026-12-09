@@ -1,0 +1,11 @@
+# Supervisor package qualification: Case 3 receiver deck serialization
+
+Goal SUPERVISOR_PACKAGE_FINAL_QUALIFICATION_V1 remains OPEN. Separate qualification branch package commit b6094a3281c226915ecc6f640b4f40035065dd85. No HPC job was submitted; this task has consumed 0/1 authorized PBS submissions.
+
+Ported the recorded Case 3 incremental U receiver-deck writer and topology, U5 mapping, bounds, shape and mesh-reader helpers from their original research sources. All 12 extracted function/class syntax trees matched their sources after normalizing the single standalone module binding; the exact source SHA-256 values are recorded in the packaged module. No UEL or shared research source was altered.
+
+Added a provisional candidate interface requiring the SHA-256-matched incremental UEL, explicit receiver coordinates, displacement, damage, bounds, multipliers, history, physical properties, load controls, nonempty boundary sets and coupling equations. It refuses to overwrite an existing deck and does not claim scientific acceptance. With the archived 1427007 receiver mesh and state as inputs, the isolated package regenerated a byte-for-byte identical receiver deck: SHA256 6E241C5D7BFD7DDC265FBFB63DE752C43F21381B273EAC2B822D4787AE05F74C, 12208 physical elements, 10958 U5 nodes, min GP detJ 0.00044726541098163666. Audit: release/Adaptive_Remeshing_PFF/SUPERVISOR_PACKAGE_CASE3_DECK_AUDIT.json; reproducible with tools/audit_case3_deck.py and hash-verified external historical inputs.
+
+Isolated Windows package tests: 35 passed and 12 subtests passed. The parity comparison uses an archived receiver mesh and state; it does not validate fresh donor provenance, mapping energy, common-point no-healing, live datacheck, Hold, Advance, or four-case qualification. The adaptive CLI remains disabled.
+
+The review bridge still lacks a policy-compatible lane for this software-qualification goal and the distinct Method C task remains marked awaiting its own review. No bridge transaction was modified or sent. Continue transaction-owner reconciliation, independent review, provenance/energy/gate implementation, real adapters and the bounded HPC plan.
