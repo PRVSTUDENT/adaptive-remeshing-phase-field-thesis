@@ -1,5 +1,8 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
+## In-progress integrated Case 3 checkpoint preparation (2026-12-09)
+- Connected explicit checkpoint hash and cutoff checks, recorded remeshing and history transfer, and guarded candidate deck generation. The historical checkpoint-to-deck result matches byte for byte offline; scientific acceptance and solver stages remain open.
+
 ## In-progress Case 3 deck serialization (2026-12-09)
 - Ported the recorded incremental receiver writer and qualified helper functions; offline reconstruction matches the historical input byte for byte. Added a guarded candidate interface. Solver and scientific acceptance remain open.
 

@@ -41,3 +41,5 @@ The archived Case 3 donor-to-receiver mapping can be independently compared with
 `src/receiver_transfer.py` combines the restored causal remesher and guarded history mapping. It was compared offline against the recorded Case 3 receiver; it does not yet verify all internal states, generate a deck, or run Hold and Advance.
 
 `src/case3_deck_candidate.py` can write a provisional Case 3 incremental receiver deck from explicitly supplied states and the matching UEL. Its serializer reproduced the recorded receiver deck byte for byte offline; it does not qualify donor provenance, mapping energy, datacheck, Hold, or Advance.
+
+`src/case3_preparation.py` connects an explicit hash/cutoff-checked Case 3 donor to provisional remeshing, transfer and deck generation. It reproduces the recorded checkpoint-to-deck result offline with the recorded settings; provenance acceptance, common-point and energy audits, datacheck, Hold, and Advance remain required.
