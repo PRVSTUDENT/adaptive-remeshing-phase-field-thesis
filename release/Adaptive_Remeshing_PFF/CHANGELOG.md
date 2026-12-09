@@ -5,6 +5,7 @@
 - Environment discovery now distinguishes offline readiness from unverified live solver readiness.
 - Adaptive execution fails closed while the sequential controller is incomplete. Conventional execution fails closed because configured decks point to coarse donors, not reference decks.
 - Fixed the history-transfer wrapper entrypoint and added same-mesh and refined-mesh constant-field regression checks. Transfer options must be set for each benchmark geometry.
+- Added a test-double-only adaptive sequencing contract. No production benchmark adapter is registered and this is not live numerical qualification.
 - Added isolated import, mesh transition, and fail-closed regression tests. No new solver or adaptive qualification is implied.
 
 ## `0.1.0-rc1` (2026-12-09 — Pre-Freeze Supervisor Review Scaffold)
