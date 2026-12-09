@@ -13,8 +13,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'src'), str(ROOT/'visualization')]
 from generate_mesh_images import parse_inp_mesh
-from conformal_f1852_remesher import generate_f1852_conformal_receiver_mesh
-from portable_state_transfer import canonical_mesh_fingerprint, transfer_gp_history_portable
+from receiver_transfer import prepare_receiver_state
+from portable_state_transfer import canonical_mesh_fingerprint
 
 
 def sha(path):
@@ -35,22 +35,23 @@ def run(donor_inp, donor_npz, receiver_inp, receiver_npz):
         d={int(i):float(v) for i,v in zip(z['phase_nids'],z['d_term'])}
         lb={int(i):float(v) for i,v in zip(z['phase_nids'],z['lb_term'])}
         u={int(i):tuple(map(float,v)) for i,v in zip(z['all_nids'],z['u_term'])}
-        out=generate_f1852_conformal_receiver_mesh(n,q,t,d,donor_u_by_nid=u,donor_lb_by_nid=lb,l0_mm=.285,h_bg_mm=2.,max_levels=3,causal_halo_radius_mm=3.,halo_h_target_mm=.1425)
+        history={(int(e),int(k)):float(h) for e,k,h in zip(z['gp_eids'],z['gp_kpts'],z['h_term'])}
+        prepared=prepare_receiver_state(n,q,t,u,d,lb,history,slit_y=70.,slit_a0=10.,l0_mm=.285,h_bg_mm=2.,max_levels=3,bin_size=.4,causal_halo_radius_mm=3.,halo_h_target_mm=.1425)
+        out=prepared['receiver']
+        actual=prepared['history_audit']
+        mapped=prepared['history']
         if set(out['nodes'])!=set(rn) or out['quads']!=rq or out['tris']!=rt:
             raise ValueError('Receiver node IDs or connectivity differ')
         coord=max(abs(out['nodes'][i][k]-rn[i][k]) for i in rn for k in (0,1))
         du=max(abs(out['u_by_nid'][int(i)][k]-float(ref['u_mapped'][j,k])) for j,i in enumerate(ref['all_nids']) for k in (0,1))
         dd=max(abs(out['d_by_nid'][int(i)]-float(ref['d_mapped'][j])) for j,i in enumerate(ref['phase_nids']))
         dl=max(abs(out['lb_by_nid'][int(i)]-float(ref['lb_mapped'][j])) for j,i in enumerate(ref['phase_nids']))
-        history={(int(e),int(k)):float(h) for e,k,h in zip(z['gp_eids'],z['gp_kpts'],z['h_term'])}
-        actual=transfer_gp_history_portable(n,q,t,history,rn,rq,rt,slit_y=70.,slit_a0=10.,bin_size=.4,limiter_mode='convex_clamp')
-        mapped=actual['transferred_history_dict']
         reference={(int(e),int(k)):float(h) for e,k,h in zip(ref['gp_eids'],ref['gp_kpts'],ref['h_mapped'])}
         if set(mapped)!=set(reference): raise ValueError('History point coverage differs')
         dh=max(abs(mapped[k]-reference[k]) for k in reference)
     # These are comparison tolerances for this offline reproduction, not new scientific acceptance limits.
     if coord>1e-10 or max(du,dd,dl)>1e-12 or dh>1e-12: raise ValueError('Recorded offline reproduction tolerance exceeded')
-    return {'status':'OFFLINE_REPRODUCTION_PASS','source':'historical 1426939 donor / 1427007 receiver preparation','hashes_sha256':dict(zip(['donor_inp','donor_state','receiver_inp','receiver_state'],hashes)), 'donor_elements':len(q)+len(t),'receiver_elements':len(rq)+len(rt),'node_ids_and_connectivity_equal':True,'max_coordinate_diff_mm':coord,'max_u_diff_mm':du,'max_d_diff':dd,'max_lb_diff':dl,'history_points':len(mapped),'max_history_diff':dh,'gp_extrapolation_count':actual['extrapolation_count'],'gp_fallback_count':actual['fallback_total_count'],'gp_coverage_pct':actual['gp_coverage_pct'],'gp_exceptional_mapping_count':actual['exceptional_mapping_count'],'donor_mesh_fingerprint':canonical_mesh_fingerprint(n,q,t),'receiver_generated_fingerprint':canonical_mesh_fingerprint(out['nodes'],out['quads'],out['tris']),'receiver_serialized_fingerprint':canonical_mesh_fingerprint(rn,rq,rt),'fingerprint_note':'Quantized hashes differ at a rounding boundary despite identical node IDs/connectivity and the reported coordinate difference.','elapsed_seconds':time.monotonic()-start,'limitations':['offline data comparison only','no Abaqus, Hold, energy audit or advance performed','full state transfer and four-case qualification remain open','raw shared engine triangle fallback requires wrapper; independent review remains open']}
+    return {'status':'OFFLINE_REPRODUCTION_PASS','source':'historical 1426939 donor / 1427007 receiver preparation','preparation_status':prepared['status'],'hashes_sha256':dict(zip(['donor_inp','donor_state','receiver_inp','receiver_state'],hashes)), 'donor_elements':len(q)+len(t),'receiver_elements':len(rq)+len(rt),'node_ids_and_connectivity_equal':True,'max_coordinate_diff_mm':coord,'max_u_diff_mm':du,'max_d_diff':dd,'max_lb_diff':dl,'history_points':len(mapped),'max_history_diff':dh,'gp_extrapolation_count':actual['extrapolation_count'],'gp_fallback_count':actual['fallback_total_count'],'gp_coverage_pct':actual['gp_coverage_pct'],'gp_exceptional_mapping_count':actual['fallback_total_count'],'donor_mesh_fingerprint':canonical_mesh_fingerprint(n,q,t),'receiver_generated_fingerprint':canonical_mesh_fingerprint(out['nodes'],out['quads'],out['tris']),'receiver_serialized_fingerprint':canonical_mesh_fingerprint(rn,rq,rt),'fingerprint_note':'Quantized hashes differ at a rounding boundary despite identical node IDs/connectivity and the reported coordinate difference.','elapsed_seconds':time.monotonic()-start,'limitations':['offline data comparison only','no Abaqus, Hold, energy audit or advance performed','full state transfer and four-case qualification remain open','raw shared engine triangle fallback requires wrapper; independent review remains open']}
 
 
 def main():

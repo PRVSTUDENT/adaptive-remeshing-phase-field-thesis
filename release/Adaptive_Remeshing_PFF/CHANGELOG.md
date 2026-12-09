@@ -1,5 +1,8 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
+## In-progress integrated receiver preparation (2026-12-09)
+- Combined the restored remesher and guarded GP transfer into a provisional receiver API. Recorded Case 3 receiver fields match offline; scientific acceptance, other internal state, deck and solver stages remain open.
+
 ## In-progress Case 3 mapping parity (2026-12-09)
 - Restored the causal halo from the recorded Package 312 remesher, preserving numerical function syntax trees, and reproduced the historical donor-to-receiver mesh and mapped fields offline.
 - Preserved the disjoint-triangle extrapolation failure and routed the portable API through the recorded Package 297 R2 fail-closed wrapper; offline parity and rejection tests pass. Production transfer remains unqualified pending independent review and live validation.
