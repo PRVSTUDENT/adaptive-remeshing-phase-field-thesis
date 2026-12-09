@@ -1,0 +1,140 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-R2-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-R2-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R2-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-R1-20261209-001",
+  "task_id": "METHOD-C-CASE3-PKG312-R2-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "commit_sha": "577842803c1e00c2ea73723b307acc3eb26aab03",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "execution_accounting": {
+    "new_pbs_submissions_added": 0,
+    "cumulative_pbs_submissions_preserved": 113,
+    "local_abaqus_runs": 0,
+    "ssh_executions_during_r2": 0,
+    "automatic_retry": false,
+    "live_n3_n5_enabled": false
+  },
+  "preserved_frozen_baseline": {
+    "n1_donor_npz": {
+      "path": "results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR_terminal_donor_state.npz",
+      "bytes": 711944,
+      "sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A"
+    },
+    "n1_input_deck": {
+      "path": "results/validation/evidence_stage_n1_imfd026_r1/PK_C3_STAGE_N1_C0_CONSTR.inp",
+      "bytes": 5419732,
+      "sha256": "1401D3587ABFE3E7C139CEC2E0768CABF1A846E1B17BB3C052972F872A87CBA2"
+    },
+    "case3_frozen_uel_v3_r2": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/f42_mixed_uel_v3_r2.for",
+      "bytes": 68471,
+      "sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E"
+    },
+    "shared_gp_engine": {
+      "path": "scripts/state_transfer/isoparametric_gp_transfer.py",
+      "bytes": 27747,
+      "sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1"
+    },
+    "n2_receiver_deck": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/PK_C3_STAGE_N2_C1_CONSTR.inp",
+      "bytes": 7139157,
+      "sha256": "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690"
+    },
+    "n2_transferred_state_npz": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/PK_C3_STAGE_N2_C1_CONSTR_transferred_state.npz",
+      "bytes": 880470,
+      "sha256": "7E1AC46BBCDFC494B2C17F8BEC5F5182D93441059FFD1BAE8DF901829716FABF"
+    }
+  },
+  "r2_blocker_resolutions": {
+    "REV312-R1-B01": "Scoped clean-scratch DATACHECK_BOOTSTRAP to adapter == 'mode1-case3-methodc-v1' only in scripts/hpc/preflight_package49_authorization.py and scripts/hpc/mode1_execution_gate.py; M1_MC_C3_STAGE_N2_DC yields BOOTSTRAP_READY while M1_MC_C3_STAGE_N2_SOLVE remains PENDING_PREDECESSOR_DATACHECK until fresh scratch N2_DATACHECK_RECEIPT.json passes reopening and SHA-256 verification. Legacy adapters unchanged.",
+    "REV312-R1-B02": "Removed empty fallback reservation IDs in n2_execution_guard.py and both PBS scripts; gate.reserve() issues deterministic RES-M1C3-N2-... IDs; Submit-Mode1Batch.ps1 deploys $run/M1_MC_C3_DC_BINDING.json and $run/M1_MC_C3_SOLVE_BINDING.json atomically before qsub; added tampered-reservation/PBS/receipt/DAT negative controls.",
+    "REV312-R1-B03": "dependency_error() cryptographically joins project_coordination/N2_DC_SCIENTIFIC_REVIEW.json (predecessor_reservation_id, predecessor_pbs_job_id, datacheck_receipt_sha256, artifact_hashes) against scratch N2_DATACHECK_RECEIPT.json and MODE1_BATCH_SUBMISSIONS.json; submit_M1_MC_C3_STAGE_N2_SOLVE.pbs re-verifies receipt SHA-256 on compute node before Abaqus launch.",
+    "REV312-R1-B04_B05": "evaluate_hold_and_continuation_results() in hpc_controller.py enforces monotonic (step, inc), rejects step not in (1, 2) and non-finite CSV values, checks constant Hold u2 on every Step-1 increment, verifies symmetric Step-2 endpoint + u2 >= donor_u2, and sets eligible_for_next_donor = False unless independent_donor_review_approved = True. Added 4 new negative controls.",
+    "REV312-R1-B06": "Retained CASE3-ENERGY-01 = OPEN; exposed complete chronological hold_increments and advance_increments arrays with mapping_phase, hold_phase, and advance_phase signed energy audits.",
+    "REV312-R1-B07": "Enforced Case 3 single-job scheduler exclusivity (active_count == 0 in preflight and max_active_limit == 1 in gate.prepare/reserve) for mode1-case3-methodc-v1.",
+    "REV312-R1-B08": "Emitted results/validation/case3_stage_n2_pkg312_r2_machine_evidence.json with all 55 seed IDs, 261 marked IDs, mesh metrics, GP telemetry, L0-COMMONPOINT-01..03, and exact binary/PNG SHA-256 digests and byte counts."
+  },
+  "offline_verification": {
+    "prepare_n2_rc": 0,
+    "pytest_targeted_suites": "35 passed (0 failed, 0 skipped): test_case3_package312_n2_n3_hpc.py (8/8), test_case3_package307_stage_n_offline.py (11/11), test_f1716_manifest_and_gate.py (1/1), test_package148_submission_adapter.py (15/15)",
+    "ps1_contract_suites": "test_agy_policy.ps1 PASS; test_bridge_research_contract.ps1 ALL 49 CHECKS PASS; test_bridge_thesis_review.ps1 ALL THESIS BRIDGE TESTS PASS",
+    "dry_runs": "Invoke-Mode1Execution.ps1 -DryRun Exit 0; Submit-Mode1Batch.ps1 -Job M1_MC_C3_STAGE_N2_DC -DryRun Exit 0",
+    "honestly_preserved_unrelated_historical_failures": [
+      "tests/unit/test_controller_registration_transition.py::test_reviewed_definition_routes_qualification_before_execution",
+      "tests/unit/test_mode1_f1497_package49_execution_and_continuation.py::test_uel_solution_state_initialization_semantics",
+      "tests/unit/test_f1852_driver_selection.py::test_frozen_assets_and_genuine_image_hashes (Package 34 UEL mismatch left untouched)"
+    ]
+  },
+  "artifact_manifest": [
+    {
+      "path": "docs/validation/METHOD_C_CASE3_PKG312_R2_READINESS_REPORT.md",
+      "sha256": "059804FB6FD79A8C00EAF392D54F31817D228811218111F673AD566EC466A06C",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/577842803c1e00c2ea73723b307acc3eb26aab03/docs/validation/METHOD_C_CASE3_PKG312_R2_READINESS_REPORT.md"
+    },
+    {
+      "path": "results/validation/case3_stage_n2_pkg312_r2_machine_evidence.json",
+      "sha256": "68E672B7128C53E44E39D0E1E4C3F69DEB1EE6D32FD44F9BD4B0995CBF0C22CA",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/577842803c1e00c2ea73723b307acc3eb26aab03/results/validation/case3_stage_n2_pkg312_r2_machine_evidence.json"
+    },
+    {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
+      "sha256": "8124FAA4C6D70A1EF7BE5EAAA9ABF5CD3D74C8184B4DA906DF7B9A95629B49E4",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/577842803c1e00c2ea73723b307acc3eb26aab03/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json"
+    }
+  ],
+  "image_manifest": [
+    {
+      "case_id": "Case 3 N1 -> N2 Conformal Mesh Comparison",
+      "state_or_load": "u2 = 0.05753526875958086 mm (mapped lower bound on N2)",
+      "path": "results/figures/method_c_case3_n2/fig_n1_to_n2_mesh_refinement_comparison.png",
+      "bytes": 1915218,
+      "sha256": "759F4445F5FAF041A21CC0594390A98F35E731B8516E247F6A318002B96AB99C",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/577842803c1e00c2ea73723b307acc3eb26aab03/results/figures/method_c_case3_n2/fig_n1_to_n2_mesh_refinement_comparison.png"
+    },
+    {
+      "case_id": "Case 3 N2 Discrete F1852 Pass-1 Marking & GP History Transfer",
+      "state_or_load": "55 seeds, 261 Pass-1 marked (54 seeds + 207 buffer), 22,392 receiver GPs",
+      "path": "results/figures/method_c_case3_n2/fig_n2_f1852_marking_and_gp_transfer.png",
+      "bytes": 1181747,
+      "sha256": "610868AADBE2FF1C70CDE129C744A447538F0540B7D83D1AC61228C47DD2EAF8",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/577842803c1e00c2ea73723b307acc3eb26aab03/results/figures/method_c_case3_n2/fig_n2_f1852_marking_and_gp_transfer.png"
+    }
+  ],
+  "bounded_execution_request": {
+    "requested_job_now": "M1_MC_C3_STAGE_N2_DC (1 CPU, 16 GB, 1h, entry_imfdfkmq, automatic_retry=false, maximum_simultaneous_jobs=1)",
+    "conditional_sequential_job": "M1_MC_C3_STAGE_N2_SOLVE (1 CPU, 16 GB, 8h) unlocked ONLY after independent PASS review N2_DC_SCIENTIFIC_REVIEW.json binds to fresh scratch N2_DATACHECK_RECEIPT.json",
+    "n3_n4_n5_authorized": false
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Package 312 R2 closes REV312-R1-B01..B08 offline; live Compute Cluster 2019 Abaqus 2023 datacheck compilation of f42_mixed_uel_v3_r2.for, fixed-load Hold RF2 continuity at u2 = 0.05753526875958086 mm, and forward spatial crack growth during Advance toward 0.06753526875958086 mm remain untested on cluster compute nodes.",
+    "expected_numerical_result": "Authorize M1_MC_C3_STAGE_N2_DC bootstrap datacheck on mlogin01 via Invoke-Mode1Execution.ps1 (1 CPU, 16 GB, 1h, cumulative 113 -> 114), verifying clean Abaqus/ifort UEL compilation and complete ANALYSIS DATACHECK COMPLETE receipt before requesting M1_MC_C3_STAGE_N2_SOLVE unlock; Hold target remains RF2 in [3.96919896075208, 4.387009377673352] kN.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+      "donor_step": "Step-2 RIKS increment 214 (terminal accepted N1 donor state, total accepted increments = 234)",
+      "indicator_frame_range": "Step-2 increment 214 only (u2 = 0.05753526875958086 mm)",
+      "held_out_later_solution": "None (terminal N1 donor endpoint u2 = 0.05753526875958086 mm; N2 continuation not yet executed)",
+      "uses_future_frames": false,
+      "remesh_time": 0.05753526875958086,
+      "maximum_indicator_time": 0.05753526875958086
+    }
+  },
+  "response_schema_note": "IMPORTANT for transport validator Bridge-ResearchContract.ps1: If next_operation sets causal_evidence_status='VERIFIED', next_operation MUST include the 7-field causal_evidence object (donor_sha256, donor_step, indicator_frame_range, held_out_later_solution, uses_future_frames, remesh_time, maximum_indicator_time); otherwise omit causal_evidence_status='VERIFIED' or use 'PLANNED'.",
+  "review_questions": [
+    "Q1: Verify from commit 577842803c1e00c2ea73723b307acc3eb26aab03 that REV312-R1-B01 through REV312-R1-B08 are resolved offline while preserving N1 donor, UEL DF936C9F, N2 mesh/NPZ/deck, PNGs, and cumulative PBS count 113.",
+    "Q2: Approve bounded execution of M1_MC_C3_STAGE_N2_DC bootstrap datacheck (max_new_submissions = 1 initially for DC, automatic_retry = false, maximum_simultaneous_jobs = 1) through Invoke-Mode1Execution.ps1, keeping M1_MC_C3_STAGE_N2_SOLVE gated on independent review of the returned N2_DATACHECK_RECEIPT.json."
+  ]
+}
