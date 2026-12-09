@@ -277,8 +277,8 @@ def plot_fig2_mesh_marking_transfer():
     ax.set_xlabel("x [mm]"); ax.set_ylabel("y [mm]")
     hp = n1_aud["offline_coupled_pdas_hold_proof"]
     ax.set_title(
-        f"(c) Conformal N1_RES Receiver ({n_r_el:,} elems)\nExtended h<=l0/2 ahead of tip (Hold {hp['rel_diff_pct']:+.2f}%)",
-        fontsize=9.8,
+        f"(c) Conformal N1_RES Receiver ({n_r_el:,} elems)\nMapped lb | OFFLINE HOLD PREDICTION {hp['rel_diff_pct']:+.2f}%",
+        fontsize=9.5,
         fontweight="bold",
     )
 
