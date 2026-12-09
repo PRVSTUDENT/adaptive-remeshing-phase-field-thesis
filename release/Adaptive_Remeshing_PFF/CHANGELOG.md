@@ -1,12 +1,12 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
 ## In-progress conventional reference recovery (2026-12-09)
-- Reconstructed and hash-matched the historical Case 2 and Case 4 RIKS decks and paired UELs; archived them losslessly for standalone staging. Test-double verification only; no new solver execution.
+- Recovered hash-matched historical reference decks for all four cases and paired UELs; archived them losslessly for standalone staging. Case 3 uses the distinct narrow-band 1425269 reference. Test-double verification only; no new solver execution.
 
 ## In-progress independent core repair (2026-12-09)
 - Isolated remesher primitives from private repository imports and recorded source hashes; syntax-tree equivalence was checked against source functions.
 - Environment discovery now distinguishes offline readiness from unverified live solver readiness.
-- Adaptive execution fails closed while the sequential controller is incomplete. Case 1 and Case 3 conventional execution fails closed because configured decks point to coarse donors, not reference decks.
+- Adaptive execution fails closed while the sequential controller is incomplete. The original conventional entries pointed to coarse donors; that issue was subsequently repaired.
 - Fixed the history-transfer wrapper entrypoint and added same-mesh and refined-mesh constant-field regression checks. Transfer options must be set for each benchmark geometry.
 - Updated and rebuilt the four manuals with the current qualification limits and corrected seven-hole sizes.
 - Added structural validation for all four benchmark configurations and package-contained input paths; scientific equivalence remains separately unverified.

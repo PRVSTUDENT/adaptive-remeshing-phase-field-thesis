@@ -69,12 +69,6 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
             self.assertEqual(run_benchmark.run_solver_mode('Case_1','historical','adaptive',td,1,'abaqus',None),7)
             launch.assert_not_called()
 
-    def test_conventional_does_not_run_mislabeled_coarse_deck(self):
-        with tempfile.TemporaryDirectory() as td, mock.patch.object(run_benchmark.shutil, 'which', return_value='abaqus'), mock.patch.object(run_benchmark.subprocess, 'run') as launch:
-            for case in ('Case_1', 'Case_3'):
-                self.assertEqual(run_benchmark.run_solver_mode(case, 'historical', 'conventional', td, 1, 'abaqus', None), 8)
-            launch.assert_not_called()
-
     def test_release_manifest_hashes_match(self):
         import hashlib
         with open(os.path.join(ROOT, 'RELEASE_MANIFEST.json'), encoding='utf-8') as fh:
@@ -101,7 +95,7 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
 
     def test_historical_conventional_deck_and_uel_pairings(self):
         import hashlib
-        for case in ('Case_2', 'Case_4'):
+        for case in ('Case_1', 'Case_2', 'Case_3', 'Case_4'):
             with self.subTest(case=case), tempfile.TemporaryDirectory() as td, mock.patch.object(run_benchmark.shutil, 'which', return_value='abaqus'), mock.patch.object(run_benchmark.subprocess, 'run') as launch:
                 launch.return_value.returncode = 0
                 self.assertEqual(run_benchmark.run_solver_mode(case, 'historical', 'conventional', td, 1, 'abaqus', None), 0)

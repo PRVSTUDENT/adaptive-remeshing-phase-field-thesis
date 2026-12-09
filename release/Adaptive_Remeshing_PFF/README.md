@@ -23,11 +23,13 @@ See `KNOWN_LIMITATIONS.md`, `CHANGELOG.md`, and `RELEASE_MANIFEST.json` for exac
 
 ## Historical conventional inputs
 
-Case 2 and Case 4 ship compressed byte-exact reconstructions of the inputs used in jobs 1425704 and 1425705. The runner checks each uncompressed deck and its paired UEL hash before invoking Abaqus. Case 4 uses the capacity-adjusted UEL required by its 155,054 elements. These commands have only been exercised with a solver test double in this package; an independent live package run is still required. Historical runs took approximately 19.4 and 8.0 hours respectively.
+All four cases ship compressed, byte-exact historical fixed-mesh inputs. The runner verifies the uncompressed input and paired UEL hashes before calling Abaqus. Case 4 requires the capacity-adjusted UEL. Case 3 is the narrow-band reference from job 1425269, using l0=0.285 mm and Gc=0.00228 kN/mm; it is distinct from the full-area reference from job 1425066. These commands have been tested with a subprocess double only; independent live package runs remain unexecuted. Historical full Case 2 and Case 4 runs took approximately 19.4 and 8.0 hours respectively.
 
 ```bash
+python run_benchmark.py --benchmark Case_1 --mode conventional --cpus 1 --workdir ./work_case1_normal
 python run_benchmark.py --benchmark Case_2 --mode conventional --cpus 1 --workdir ./work_case2_normal
+python run_benchmark.py --benchmark Case_3 --mode conventional --cpus 1 --workdir ./work_case3_normal
 python run_benchmark.py --benchmark Case_4 --mode conventional --cpus 1 --workdir ./work_case4_normal
 ```
 
-Case 1 and Case 3 conventional commands remain disabled pending verified reference inputs. Use fresh work directories.
+Use a fresh work directory for each run.
