@@ -1,0 +1,118 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-R6-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-R6-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R6-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-R5-20261209-001",
+  "task_id": "METHOD-C-CASE3-CTRL-A-DC-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "commit_sha": "a2ec19f8f773a8733a88049c207933bd85565b51",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "r5_ctrl_a_dc_1426906_forensics": {
+    "pbs_job_id": "1426906.mmaster02",
+    "job_name": "M1_MC_C3_CTRL_A_DC",
+    "manifest_sha256": "EB9E0D19A7D1AD582387914171412F4C4DB769BACD322DE684C564042A668C72",
+    "scheduler_state": "F",
+    "exit_status": 1,
+    "exec_host": "mnode098/0",
+    "cput_s": 11,
+    "walltime_s": 15,
+    "cumulative_pbs_submissions": 118,
+    "verified_toolchain": "ifort 2021.13.0 compiled and linked f42_mixed_uel_v3_r2_incr_u.for cleanly; FlexNet license4.imfd.tu-freiberg.de checked out 5 tokens (120/300 available).",
+    "root_cause": "Exactly 2406 identical Abaqus pre errors (INVALID INTEGER VALUE on 7 zeros; 0 other errors) because U11/U13 declared VARIABLES=34 (5 lines/element) while U5 declared VARIABLES=22 (3 lines/element) under *INITIAL CONDITIONS, TYPE=SOLUTION; Abaqus read max(VARIABLES)=34 floats per record across every pair of U5 elements (4812/2=2406).",
+    "raw_cluster_dat_sha256": "7CA0C25E96177EB65112C4F2CDA6E5A976E89BAF7F055945C9CFD83A6CAB8353",
+    "preserved_evidence_dir": "results/validation/evidence_stage_n2_1426906_ctrl_a_dc_fail/"
+  },
+  "r6_repair_and_g01_to_g07_closures": {
+    "fix_1426906_and_G02": "Updated f42_mixed_uel_v3_r2_incr_u.for (244B5A2C..., pinned in mode1_execution_gate.py D89774E6...) and state_transfer_and_deck.py (9A5BE63A...) to uniform VARIABLES=34 across U11, U13, and U5 (5 lines/record) with explicit U5 SVARS(7)=D_BASE_0 (keeping SV_NODE_LB_COMMITTED=SVARS(1) distinct). Verified g02_elem_vs_u5_dbase_max_diff==0.0 across all 3 candidates (C3_CONTROL_A INP 7CBE8A3A..., N2_LVL1 217FD157..., N2_LVL2 454F9912...); explicit d_base and lam_base saved in NPZs (reconciling N2 max|d_mapped-lb_mapped|=0.018039 while keeping d_mapped & lb_mapped distinct). Frozen Package 304 UEL DF936C9F... untouched.",
+    "G01_full_physical_reconstruction": "Updated hpc_controller.py (1B9C3F4B...) _load_initial_transferred_state and evaluate_hold_and_continuation_results to load/validate immutable (u_mapped, d_base, lam_base), fail closed on missing/duplicate/incomplete/non-finite baselines, and reconstruct u_total=u_base+du, d_total=d_base+dd, lam_total=lam_base+dlam before every residual, bound, irreversibility, LOP2_COMMIT parity, energy, and crack-front audit; legacy non-INCR_U unchanged.",
+    "G03_manifest_schedule_reconciled": "Fresh R6 manifest M1_MC_C3_CTRL_A_AUTHORIZATION.json (95D0E4F3..., cum=118) accurately declares 2-step INCR_U schedule (Step-1-Hold *STATIC du2=0.0 at physical u2=0.05753526875958086 mm + trailing Step-2-Advance *STATIC, RIKS +0.01 mm -> 0.06753526875958085 mm) and near-precision same-mesh identity + formal <=5% gate.",
+    "G04_G05_G06_G07": "G04: max_h_trial_diff (1.94e-12/1.63e-11) traced to Q4 Gauss literal 0.577350269189626 vs stage_l 1/sqrt(3) (2.7e-16) times peak H~20-77 kN/mm^2; no tolerance relaxed. G05: unified continuous energy ledger in R6 report reconciles T2+T3 (-0.00090676 + -0.00238571 = -0.00329247 kNmm, W_ext=0.0, CASE3-ENERGY-01 OPEN). G06: coarse N1->N2 retained as diagnostic if |dRF2|>5%; causal resolved-donor roadmap documented. G07: exact 1426886 DAT text-mirror SHA-256 361C3E0C47B1BAF080BBDA1BB65D44B9D0D73FA3B19D36CE438457C0848FCCB3 reconciled and n2_package PBS commit provenance explained."
+  },
+  "verification_before_dispatch": {
+    "pytest_targeted": "41 passed in 16.48s (test_case3_package312_n2_n3_hpc.py 12/12 incl. test_r6_g01_incr_u_full_field_reconstruction_and_g02_baseline_parity covering all 6 Muse G01 controls + G02/VARIABLES=22 rejection + Pkg 307 + F1716 + Pkg 148)",
+    "ps1_contract_suites": "test_bridge_thesis_review.ps1 PASS; test_bridge_research_contract.ps1 ALL 49 CHECKS PASS",
+    "live_mlogin01_verify_only": "Invoke-Mode1Execution.ps1 -VerifyOnly on R6 manifest 95D0E4F3... Exit 0: TECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_DC_READY__SOLVE_PENDING; active jobs=0; login notifications verified; compute delivery=UNRESOLVED"
+  },
+  "artifact_manifest": [
+    {
+      "path": "docs/validation/METHOD_C_CASE3_PKG312_1426906_CTRL_A_DC_AND_R6_FIX_REPORT.md",
+      "sha256": "CF36DEB4ADE6DB4CBE1414556A80B0AB4D2BCE331B9127BB592A8F8A893ADB31",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2ec19f8f773a8733a88049c207933bd85565b51/docs/validation/METHOD_C_CASE3_PKG312_1426906_CTRL_A_DC_AND_R6_FIX_REPORT.md"
+    },
+    {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/f42_mixed_uel_v3_r2_incr_u.for",
+      "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2ec19f8f773a8733a88049c207933bd85565b51/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/f42_mixed_uel_v3_r2_incr_u.for"
+    },
+    {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py",
+      "sha256": "1B9C3F4B6EE49AEFDFF1BAE6F90D6C55BEFE7C7A9B611ADC47AD3165499BC3CD",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2ec19f8f773a8733a88049c207933bd85565b51/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py"
+    },
+    {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json",
+      "sha256": "95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2ec19f8f773a8733a88049c207933bd85565b51/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426906_ctrl_a_dc_fail/qstat_xf_1426906.txt",
+      "sha256": "F16C3B1C8D7FCCDFB8CADC7C7811642A311B1F21D005C1B6B62665DE41DCAB3B",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a2ec19f8f773a8733a88049c207933bd85565b51/results/validation/evidence_stage_n2_1426906_ctrl_a_dc_fail/qstat_xf_1426906.txt"
+    }
+  ],
+  "bounded_execution_request": {
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json",
+    "manifest_sha256": "95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69",
+    "jobs_requested": [
+      {
+        "job": "M1_MC_C3_CTRL_A_DC",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 1,
+        "queue": "entry_imfdfkmq",
+        "max_submissions": 1,
+        "cumulative_pbs": "118 -> 119"
+      },
+      {
+        "job": "M1_MC_C3_CTRL_A_SOLVE",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 2,
+        "queue": "entry_imfdfkmq",
+        "max_submissions": 1,
+        "cumulative_pbs": "119 -> 120",
+        "dependency": "Strictly contingent on live M1_MC_C3_CTRL_A_DC Exit 0 (0 errors) + verified N2_DATACHECK_RECEIPT + technical preflight PASS"
+      }
+    ],
+    "automatic_retry": false
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Live 1426906 confirmed ifort compilation of INCR_U UEL and exposed uniform-NSVARS=34 requirement for Abaqus *INITIAL CONDITIONS, TYPE=SOLUTION; live Abaqus 2023 datacheck completion and Step-1-Hold + Step-2-Advance same-mesh identity remain unverified until R6 Control-A executes.",
+    "expected_numerical_result": "Authorize R6 M1_MC_C3_CTRL_A_DC (118->119) and contingent M1_MC_C3_CTRL_A_SOLVE (119->120) on manifest 95D0E4F3... via Invoke-Mode1Execution.ps1 to achieve 0-error datacheck receipt, live same-mesh Hold RF2 identity (~4.178104 kN) with all frozen residuals passed, and clean trailing RIKS Advance toward 0.067535 mm.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "0994689F1FB181345BBB12B29E642E42F67EADB56CA1FB15BB47DE949ED2483A",
+      "donor_step": "Step-2-Riks inc 214 (N1 terminal u2=0.05753526875958086 mm)",
+      "indicator_frame_range": "Step-1 STATIC inc 1-20 + Step-2 RIKS inc 1-214 (causal cutoff inc 234)",
+      "held_out_later_solution": "None of post-cutoff Advance (+0.01 mm to u2=0.06753526875958085 mm) used in marking or transfer.",
+      "uses_future_frames": false,
+      "remesh_time": 0.05753526875958086,
+      "maximum_indicator_time": 0.05753526875958086
+    }
+  },
+  "review_questions": [
+    "Q1: Confirm 1426906.mmaster02 forensics (ifort PASS, 2406 INVALID INTEGER errors from U5 VARIABLES=22 vs U11/U13 VARIABLES=34) and R6 closure of REV312-R5-G01..G07 at commit a2ec19f8f773a8733a88049c207933bd85565b51.",
+    "Q2: Authorize bounded execution of M1_MC_C3_CTRL_A_DC (118->119) and contingent M1_MC_C3_CTRL_A_SOLVE (119->120, only after 0-error DC receipt verification) on R6 manifest 95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69 via Invoke-Mode1Execution.ps1 (automatic_retry=false)."
+  ]
+}

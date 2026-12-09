@@ -1,0 +1,369 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-R6-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R6-20261209-001",
+  "task_id": "METHOD-C-CASE3-CTRL-A-DC-20261209",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "a2ec19f8f773a8733a88049c207933bd85565b51",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "R6 substantially resolves the outstanding R5 implementation defects and introduces a credible correction for the failed Control A datacheck. Independent inspection confirms that the previous incremental UEL compiled and linked successfully using the official university Abaqus environment, but input processing terminated with 2406 fatal errors. The revised deck writer now consistently declares 34 solution-dependent variables for physical and constraint elements, explicitly separates the physical damage baseline from its irreversibility lower bound, and reconstructs total physical displacement, damage and multiplier fields in the evaluator. The authorization manifest now correctly describes the intended two-step incremental formulation. Approve the bounded R6 Control A datacheck and the scientifically justified contingent same-mesh solve, subject to authentic predecessor evidence and the existing qualified execution gate. No further broad infrastructure development is justified before obtaining the numerical result.",
+  "review_questions": {
+    "Q1": {
+      "failed_job_1426906": "CONFIRMED",
+      "compiler_and_linker_success": "CONFIRMED",
+      "fatal_error_count": "CONFIRMED_2406",
+      "uniform_nsvars_root_cause": "STRONGLY_CORROBORATED",
+      "REV312_R5_G01": "RESOLVED_BY_SOURCE_INSPECTION_PENDING_LIVE_VALIDATION",
+      "REV312_R5_G02": "SUBSTANTIALLY_RESOLVED_BY_SOURCE_INSPECTION",
+      "REV312_R5_G03": "RESOLVED",
+      "REV312_R5_G04": "PLAUSIBLE_FLOATING_POINT_EXPLANATION_NOT_INDEPENDENTLY_REPRODUCED",
+      "REV312_R5_G05": "ENERGY_LEDGER_RECONCILED_UNDERLYING_ENERGY_ISSUE_OPEN",
+      "REV312_R5_G06": "SCIENTIFIC_DEVELOPMENT_STRATEGY_ACCEPTED",
+      "REV312_R5_G07": "PROVENANCE_EXPLANATION_REPORTED_PENDING_BYTE_VERIFICATION"
+    },
+    "Q2": {
+      "decision": "APPROVE",
+      "authorized_sequence": [
+        "M1_MC_C3_CTRL_A_DC",
+        "M1_MC_C3_CTRL_A_SOLVE"
+      ],
+      "maximum_total_new_submissions": 2,
+      "maximum_immediately_eligible_submissions": 1,
+      "dependent_solve_authorization": "CONDITIONAL_ON_AUTHENTIC_DATACHECK_AND_EXISTING_SCIENTIFIC_REVIEW_GATE",
+      "additional_refined_mesh_submissions_authorized": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "REV312-R6-V01",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426906_ctrl_a_dc_fail/qstat_xf_1426906.txt",
+      "finding": "Job 1426906.mmaster02 terminated with job_state=F, Exit_status=1, run_count=1, CPU time 11 seconds, walltime 15 seconds and memory usage 234484 KB. This was an input-processing failure rather than a nonlinear fracture convergence failure."
+    },
+    {
+      "id": "REV312-R6-V02",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426906_ctrl_a_dc_fail/PK_C3_CTRL_A_SAME_MESH_INCR_U_DC_stdout.txt",
+      "finding": "The original incremental UEL successfully compiled and linked using Intel Fortran Classic 2021.13.0. Abaqus 2023 checked out five tokens from license4.imfd.tu-freiberg.de before terminating in the input-file processor."
+    },
+    {
+      "id": "REV312-R6-V03",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426906_ctrl_a_dc_fail/PK_C3_CTRL_A_SAME_MESH_INCR_U_DC_dat_tail.txt",
+      "finding": "The preserved DAT tail reports 14154 total elements, 4813 nodes, 19249 variables and 2406 fatal errors. The same-mesh deck contains the intended static Hold followed by the final RIKS Advance."
+    },
+    {
+      "id": "REV312-R6-V04",
+      "classification": "INFERRED",
+      "finding": "The previous mismatch between 34-variable physical elements and 22-variable U5 elements, together with the exact correspondence 4812/2=2406, strongly supports the reported initial-condition record parsing mechanism. The full raw DAT was not available, so the complete error distribution was not independently counted."
+    },
+    {
+      "id": "REV312-R6-V05",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/state_transfer_and_deck.py",
+      "finding": "The R6 deck writer declares VARIABLES=34 for U11, U13 and U5. It serializes every solution-dependent initial-condition record with 34 values across five lines and explicitly places the U5 physical damage baseline in SVARS(7)."
+    },
+    {
+      "id": "REV312-R6-V06",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/f42_mixed_uel_v3_r2_incr_u.for",
+      "finding": "The revised incremental UEL checks NSVARS>=34 for the relevant incremental elements, validates D_BASE_0 from SVARS(7), and initializes physical damage separately from the committed lower bound. The previous implicit substitution of LB_0 for physical damage has been removed."
+    },
+    {
+      "id": "REV312-R6-V07",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py",
+      "finding": "The evaluator now loads the immutable mechanical, damage and multiplier baselines, validates their coverage and finite values, and reconstructs u_total=u_base+du, d_total=d_base+dd and lambda_total=lambda_base+dlambda before physical residual and state audits. It initializes chronological damage comparisons using the physical damage baseline in incremental mode."
+    },
+    {
+      "id": "REV312-R6-V08",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/prepare_case3_r5_incr_u_candidates.py",
+      "finding": "The candidate validator checks five-line, 34-variable initial-condition records and element-local versus U5 damage baseline consistency. The preparation script also stores explicit d_base and lam_base arrays separately from transferred damage and lower-bound arrays."
+    },
+    {
+      "id": "REV312-R6-V09",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/CANDIDATES_MANIFEST.json",
+      "finding": "The stored candidate validation results report zero physical-element versus U5 damage-baseline discrepancy for all three candidate meshes, with 4671, 6060 and 6360 physical elements respectively. These are inspected stored audit results, not independently recomputed results."
+    },
+    {
+      "id": "REV312-R6-V10",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "tests/unit/test_case3_package312_n2_n3_hpc.py",
+      "finding": "The targeted R6 regression test includes nonzero damage and multiplier baseline identity, incremental field reconstruction, physical healing rejection, total damage bound rejection, committed-state parity rejection and the previous U5 VARIABLES=22 failure condition. The test uses synthetic numerical fixtures and does not replace live Abaqus validation."
+    },
+    {
+      "id": "REV312-R6-V11",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json",
+      "finding": "The new manifest correctly specifies zero additional displacement during Step-1-Hold and a final RIKS Step-2-Advance of 0.01 mm. It retains the frozen numerical acceptance thresholds, an explicit predecessor dependency, serial execution and historical cumulative submission count 118."
+    },
+    {
+      "id": "REV312-R6-V12",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/hpc/mode1_execution_gate.py",
+      "finding": "The qualified incremental Case 3 adapter now pins the revised isolated UEL digest 244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696."
+    },
+    {
+      "id": "REV312-R6-V13",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The R6 report consistently distinguishes mapping energy redistribution, fixed-damage mechanical equilibration and coupled fracture equilibration. The reported transition energies reconcile arithmetically without claiming that a negative total-energy change establishes full variational consistency."
+    },
+    {
+      "id": "REV312-R6-V14",
+      "classification": "REPORTED_ONLY",
+      "finding": "41 targeted Python tests passed, both PowerShell contract suites passed, both dry runs passed and live VerifyOnly technical qualification succeeded with zero active jobs."
+    },
+    {
+      "id": "REV312-R6-V15",
+      "classification": "MISSING",
+      "finding": "Successful live R6 datacheck, live incremental same-mesh identity, authentic reconstructed Abaqus field outputs, live rollback consistency, resolved-donor adaptive transitions, closed energy consistency and multicore numerical parity."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "REV312-R6-G01",
+      "severity": "LOW",
+      "classification": "MISSING",
+      "blocking_scope": "COMPLETE_HISTORICAL_FAILURE_REPRODUCTION",
+      "finding": "The complete raw failed DAT could not be retrieved through the repository connector. The archived DAT tail and stdout were available and corroborate the reported failure, but all 2406 INVALID INTEGER VALUE messages were not independently inspected.",
+      "required_action": "Preserve the original cluster DAT and its reported raw digest. Recover it when practical and verify the error distribution. This does not justify delaying the new R6 datacheck."
+    },
+    {
+      "id": "REV312-R6-G02",
+      "severity": "MEDIUM",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "GENERALIZED_DECK_VALIDATOR_ROBUSTNESS",
+      "finding": "The candidate validator explicitly checks U11 and U5 user-element headers but does not independently check the U13 header. Its initial-condition dictionaries also permit replacement of duplicate element identifiers during parsing.",
+      "required_action": "Extend the validator to inspect every present physical element type, including U13, reject duplicate element and initial-condition identifiers, and require exact record membership. Add mixed Q4/T3 negative controls before qualifying subsequent refined candidates. The current writer demonstrably emits uniform declarations, so this is not a blocker for the same-mesh datacheck."
+    },
+    {
+      "id": "REV312-R6-G03",
+      "severity": "MEDIUM",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "SCIENTIFIC_EVIDENCE_INTEGRITY",
+      "finding": "The transferred-state NPZ digest is recorded in CANDIDATES_MANIFEST.json, but the execution authorization manifest binds the input and UEL rather than the offline evaluation NPZ. The evaluator also retains compatibility aliases for damage and multiplier baseline keys.",
+      "required_action": "Before scientific evaluation, verify the exact candidate NPZ digest and compare its displacement, damage, multiplier and history baseline arrays against the serialized input-deck values. For new incremental candidates, require the explicit baseline keys or demonstrate that any compatibility alias is byte-equivalent in meaning. Bind the verified evaluation state to the scientific result without modifying the already-approved execution manifest."
+    },
+    {
+      "id": "REV312-R6-G04",
+      "severity": "MEDIUM",
+      "classification": "INFERRED",
+      "blocking_scope": "STRICT_HISTORY_EQUIVALENCE_CLAIM",
+      "finding": "The proposed explanation for the 1.94e-12 and 1.63e-11 history-trial discrepancies is plausible, but comparing two Gauss-point constants alone does not demonstrate that their difference accounts for the complete observed discrepancy.",
+      "required_action": "Perform a single-variable quadrature-constant parity experiment using identical state arrays and assembly operations. Report the resulting absolute and relative history-trial differences. Preserve the existing history monotonicity tolerance. No new HPC submission is required for this experiment."
+    },
+    {
+      "id": "REV312-R6-G05",
+      "severity": "MEDIUM",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "LIVE_DIAGNOSTIC_INTERPRETATION",
+      "finding": "The previous Control A DAT identifies two distorted elements, 10782 and 11157, and warns that the initial RIKS increment 0.02 exceeds its maximum 0.01. Abaqus indicates it will reduce the initial increment automatically.",
+      "required_action": "Record these warnings, compare them against the preserved donor mesh and distinguish physical elements from visualization overlays. Verify their local quality and relationship to the crack front. Do not regenerate the same-mesh control or change its approved RIKS parameters solely to eliminate nonfatal warnings."
+    },
+    {
+      "id": "CASE3-ENERGY-01",
+      "severity": "HIGH",
+      "classification": "OPEN_SCIENTIFIC_ISSUE",
+      "finding": "The energy ledger is now clearer, but the underlying advancing-step discrete energy inconsistency has not been resolved.",
+      "required_action": "Use the forthcoming same-mesh Hold and Advance to distinguish initialization errors from history-field, degradation, quadrature and path-integration effects. Retain the complete signed and absolute chronological work-energy residuals."
+    },
+    {
+      "id": "CASE3-PARALLEL-01",
+      "severity": "HIGH",
+      "classification": "OPEN_TECHNICAL_ISSUE",
+      "finding": "The candidate still requires qualification of shared mutable Fortran state, baseline storage, output operations and rollback behavior under parallel execution.",
+      "required_action": "Preserve the serial reference. Continue isolated parallel-safety development and serial-versus-parallel numerical comparisons. Increased CPUs remain permitted by the user for qualified testing but are not part of this Control A authorization."
+    }
+  ],
+  "execution_authorization": {
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_r5_incr_u_candidates/c3_control_a_same_mesh/M1_MC_C3_CTRL_A_AUTHORIZATION.json",
+    "manifest_sha256": "95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69",
+    "reviewed_commit_sha": "a2ec19f8f773a8733a88049c207933bd85565b51",
+    "candidate_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "candidate_input_sha256": "7CBE8A3AD8C70E0EE4938CEEF1814F0CB92E01E6B3775A73007100B44E9F3C3E",
+    "candidate_npz_expected_sha256": "0207173952D5413C5FA0EDF55C94B5621729909D59BBF6A7F3F5BE701DA559C1",
+    "historical_cumulative_pbs_submissions": 118,
+    "maximum_total_new_submissions": 2,
+    "maximum_immediately_authorized_new_submissions": 1,
+    "maximum_simultaneous_jobs": 1,
+    "jobs": [
+      {
+        "id": "M1_MC_C3_CTRL_A_DC",
+        "authorization": "APPROVED_CONDITIONALLY_ON_LIVE_TECHNICAL_PREFLIGHT",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 1,
+        "max_submissions": 1,
+        "expected_cumulative_after_authentic_submission": 119
+      },
+      {
+        "id": "M1_MC_C3_CTRL_A_SOLVE",
+        "authorization": "APPROVED_SCIENTIFIC_SCOPE_WITH_MANDATORY_PREDECESSOR_GATE",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 2,
+        "max_submissions": 1,
+        "expected_cumulative_after_authentic_submission": 120,
+        "conditions": [
+          "Authentic successful R6 datacheck with scheduler terminal Exit 0.",
+          "Zero Abaqus datacheck errors and genuine completion evidence.",
+          "Verified original DAT, MSG, stdout, execution record, input and UEL artifact hashes.",
+          "Official university Abaqus license attribution.",
+          "Matching predecessor PBS identifier, reservation, manifest and receipt digest.",
+          "Authenticated independent predecessor scientific-review PASS record under the existing execution policy.",
+          "Exact candidate baseline NPZ verification and input-deck consistency.",
+          "Successful live technical qualification and no duplicate or unresolved reservation."
+        ]
+      }
+    ],
+    "queue": "entry_imfdfkmq",
+    "automatic_retry": false,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "failed_predecessor_job": "1426906.mmaster02",
+    "failed_predecessor_preserved": true,
+    "r5_manifest_replay_authorized": false,
+    "additional_datacheck_retries_authorized": false,
+    "refined_n2_execution_authorized": false,
+    "n3_n4_n5_execution_authorized": false,
+    "multicore_execution_authorized": false,
+    "direct_qsub_authorized": false
+  },
+  "numerical_acceptance_targets": {
+    "same_mesh_physical_elements": 4671,
+    "same_mesh_phase_nodes": 4812,
+    "physical_donor_displacement_mm": 0.05753526875958086,
+    "hold_incremental_displacement_mm": 0.0,
+    "donor_reaction_force_kN": 4.178104169212716,
+    "donor_elastic_energy_kNmm": 0.12019417314058958,
+    "donor_fracture_energy_kNmm": 0.009987123251905951,
+    "same_mesh_identity_expectation": "Reproduce the original physical equilibrium as closely as numerical precision and solver output precision permit. Merely satisfying the operational 5% force gate is insufficient evidence of exact same-mesh identity.",
+    "formal_hold_force_tolerance_percent": 5.0,
+    "formal_hold_force_lower_kN": 3.96919896075208,
+    "formal_hold_force_upper_kN": 4.387009377673352,
+    "hold_displacement_tolerance_mm": 1e-6,
+    "advance_incremental_target_mm": 0.01,
+    "advance_total_target_mm": 0.06753526875958085,
+    "advance_endpoint_tolerance_mm": 0.0001,
+    "mechanical_residual_max_kN": 1e-7,
+    "dirichlet_residual_max_kN": 1e-7,
+    "reference_point_residual_max_kN": 1e-7,
+    "mpc_kinematic_error_max_mm": 1e-12,
+    "phase_stationarity_max_kNmm": 1e-6,
+    "phase_projection_residual_max_kNmm": 1e-6,
+    "damage_feasibility_tolerance": 1e-7,
+    "damage_irreversibility_tolerance": 1e-7,
+    "gp_history_decrement_tolerance": 1e-12,
+    "total_physical_damage_bounds": [
+      0.0,
+      1.0
+    ],
+    "required_live_checks": [
+      "Actual initialization of physical displacement, damage, multiplier and GP history baselines.",
+      "Near-identity mechanical and fracture equilibrium during the same-mesh Hold.",
+      "No artificial unloading or mechanical reloading.",
+      "Complete accepted-increment FIL and LOP2_COMMIT coverage.",
+      "Physical field reconstruction from the corresponding incremental degrees of freedom.",
+      "Independent residual, energy, reaction-force and irreversibility audits.",
+      "Correct trial-state rollback if rejected increments occur.",
+      "Separate assessment of connected forward crack growth during Advance."
+    ],
+    "CASE3_ENERGY_01": "OPEN",
+    "automatic_next_donor_eligibility": false
+  },
+  "scientific_progress_assessment": {
+    "overall_direction": "POSITIVE_AND_SUBSTANTIVE",
+    "resolved_or_substantially_improved": [
+      "HPC execution and predecessor evidence binding.",
+      "Identification of the previous mechanical reloading defect.",
+      "Offline same-mesh equilibrium identity.",
+      "Controlled evidence of coarse-donor mesh-dependent fracture resistance.",
+      "Implementation of genuine incremental mechanical initialization.",
+      "Physical damage and multiplier reconstruction.",
+      "Uniform solution-dependent initial-condition record sizing.",
+      "Explicit separation of physical damage and irreversibility lower bounds.",
+      "Continuous mapping and fixed-load energy accounting."
+    ],
+    "remaining_major_scientific_work": [
+      "Live Abaqus validation of the incremental UEL.",
+      "Generation of an adequately resolved donor from authentic early-loading or virgin states.",
+      "Force-continuous remeshing with the unchanged 5% threshold.",
+      "Repeated accepted adaptive cycles with forward fracture propagation.",
+      "Advancing-step energy consistency.",
+      "Parallel execution qualification and benchmark regression testing."
+    ],
+    "important_distinction": "The recent corrections represent implementation progress and increasingly well-isolated numerical mechanisms. They do not yet establish a completed adaptive remeshing method."
+  },
+  "resolved_donor_development": {
+    "status": "APPROVED_FOR_OFFLINE_PREPARATION",
+    "additional_pbs_submissions": 0,
+    "instruction": "Prepare the resolved-donor candidate in parallel with Control A testing. Use unchanged E, nu, Gc, l0 and residual stiffness, and causal initial-notch and subsequently measured damage-front information. Investigate h_max<=l0/2 as a conservative starting resolution target, not a universal proof of mesh convergence.",
+    "requirements": [
+      "Adequate fracture-process-zone refinement coverage.",
+      "Consistent crack-normal and maximum local element-size measurements.",
+      "Verified mesh quality and transition-element behavior.",
+      "Measured reaction-force and fracture-energy convergence.",
+      "No future crack-path seeding.",
+      "Unchanged material parameters and scientific thresholds.",
+      "Preservation of all historical coarse-donor results."
+    ],
+    "historical_coarse_n1_to_n2_transition": "DIAGNOSTIC_ONLY_IF_THE_REPORTED_APPROXIMATELY_12_PERCENT_FORCE_LOSS_IS_REPRODUCED"
+  },
+  "development_directive": {
+    "code_validation_freeze_target": "2026-12-13",
+    "final_thesis_submission": "2027-01-13",
+    "production_simulations_after_december_13": true,
+    "established_benchmark_ids": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "additional_test_cpu_counts_permitted_by_user": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "priority": "Obtain actual live numerical evidence and maximize scientifically validated code improvements before December 13.",
+    "parallel_qualification_required": true,
+    "preserve_frozen_package304_uel": true,
+    "preserve_historical_method_a_and_method_c_results": true,
+    "preserve_job_1424916": true,
+    "continue_thesis_documentation": true,
+    "avoid_unnecessary_infrastructure_redesign": true,
+    "blanket_submission_authorization": false
+  },
+  "instruction": "Proceed immediately with the R6 same-mesh Control A datacheck. The identified implementation corrections are sufficient to justify this bounded live test. Do not initiate another broad offline revision before obtaining the result. Prepare the resolved-donor methodology and targeted remaining numerical checks concurrently.",
+  "next_instruction_to_antigravity": "Validate the matching R6 structured response and execute exactly one M1_MC_C3_CTRL_A_DC through scripts/hpc/Invoke-Mode1Execution.ps1 using commit a2ec19f8f773a8733a88049c207933bd85565b51 and manifest 95D0E4F374BEB14282C9C641BC3D55C0A5AB689DD17A7AF98F6BAE9FEE158C69, with 1 CPU, 16 GB, 1 hour, entry_imfdfkmq and automatic_retry=false. Preserve failed job 1426906.mmaster02 and reconcile its consumed reservation. Advance cumulative submissions from 118 to 119 only upon authentic scheduler acceptance. Obtain and preserve the original R6 DAT, MSG, stdout, execution record, scheduler completion record, receipt, license evidence and hashes. If datacheck succeeds, satisfy the existing independent predecessor scientific-review gate and execute the single conditionally approved M1_MC_C3_CTRL_A_SOLVE using the unchanged R6 manifest, 1 CPU, 16 GB, 2 hours and cumulative submissions 119 to 120. Do not repeat datacheck after success. No dependent solve may execute before all predecessor conditions pass. Verify the candidate evaluation NPZ against its recorded digest and compare the baseline fields against the actual serialized deck. Evaluate Hold identity using reconstructed total physical displacement, damage and multiplier fields, committed GP histories and all unchanged residual criteria. Distinguish near-identity behavior from merely satisfying the formal 5% force threshold. Evaluate Advance separately and publish authentic numerical evidence, chronological energies, mesh and damage figures, rollback evidence and measured computational resources. While live execution proceeds, use available offline resources to prepare a causally resolved donor, extend mixed-element deck-validation controls and perform the targeted quadrature parity experiment. These supplementary improvements must not modify the approved running package or delay authentic Control A execution. Do not automatically submit refined N2, N3-N5, multicore jobs or additional retries. Following terminal execution, dispatch the independent numerical acceptance review and proceed toward a resolved-donor adaptive sequence only after scientific acceptance. Preserve the December 13 code-validation target and January 13 thesis submission objective.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The previous incremental UEL compiled successfully but failed Abaqus input processing. R6 corrects the inconsistent initial-condition record sizes and substantially resolves physical baseline reconstruction defects. Authentic live compilation of the revised candidate, successful datacheck, same-mesh equilibrium identity and forward propagation remain unverified.",
+    "expected_numerical_result": "Obtain an authentic zero-error R6 Control A datacheck with verified licensing and matching artifact hashes, advancing cumulative PBS submissions from 118 to 119. Subject to the mandatory predecessor scientific-review and technical gates, execute one dependent same-mesh solve, advancing the cumulative count to 120. Recover the donor equilibrium at physical u2=0.05753526875958086 mm and RF2 approximately 4.178104169212716 kN without artificial reloading, then demonstrate scientifically admissible RIKS continuation toward physical u2=0.06753526875958085 mm under all unchanged state, residual and irreversibility thresholds.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "Independent review examined the commit-pinned scheduler record, archived DAT tail, compiler and license stdout, R6 correction report, revised Fortran UEL, deck-generation source, candidate validator, evaluator implementation, targeted regression-test source, candidate manifest, execution manifest and updated UEL qualification constant. The complete raw failed DAT was unavailable at the checked repository path. The exact error distribution, reported test execution results, binary NPZ contents, actual byte hashes and complete donor-frame provenance were not independently reproduced. The quadrature discrepancy explanation remains a hypothesis requiring a controlled numerical test. No live scheduler interaction, Abaqus execution or repository mutation was performed by this reviewer. The bounded approval preserves the existing independent predecessor gate and does not declare Method C scientifically complete.",
+  "completion_status": {
+    "r5_control_a_failure_diagnosis": "STRONGLY_CORROBORATED",
+    "uniform_initial_condition_record_repair": "VERIFIED_BY_SOURCE_INSPECTION",
+    "incremental_physical_field_reconstruction": "SUBSTANTIALLY_RESOLVED",
+    "explicit_damage_baseline": "IMPLEMENTED",
+    "r6_datacheck": "APPROVED",
+    "r6_dependent_solve": "APPROVED_CONDITIONALLY",
+    "live_same_mesh_identity": "PENDING",
+    "resolved_donor_preparation": "PROCEED_OFFLINE",
+    "CASE3_ENERGY_01": "OPEN",
+    "parallel_execution_qualification": "OPEN",
+    "final_code_release": "OPEN",
+    "master_goal": "OPEN"
+  }
+}
