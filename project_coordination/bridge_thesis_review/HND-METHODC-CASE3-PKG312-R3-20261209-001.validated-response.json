@@ -1,0 +1,244 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-R3-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R3-20261209-001",
+  "task_id": "METHOD-C-CASE3-PKG312-R3-20261209",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "94ea202c9703d05c77acccdfa36395b712859da0",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE exactly one bounded Package 312 R3 N2 datacheck submission. Independent inspection of the preserved scheduler record, previous R2 PBS script and corrected R3 scripts corroborates the Exit-88 root-cause diagnosis. The failure occurred before Abaqus execution and does not establish a numerical or constitutive formulation defect. R3 correctly changes the working-directory initialization order. Most remaining R2 solve-binding corrections are implemented, but one concrete scientific-review staging omission remains in Submit-Mode1Batch.ps1. This omission blocks subsequent SOLVE execution, not the initial datacheck. Proceed with the datacheck immediately through the qualified execution pathway.",
+  "review_questions": {
+    "Q1": {
+      "failure_diagnosis": "CONFIRMED",
+      "exit_88_correction": "PASS_STATIC_INSPECTION",
+      "REV312-R2-S01": "PARTIALLY_RESOLVED",
+      "REV312-R2-S02": "SUBSTANTIALLY_RESOLVED",
+      "REV312-R2-S03": "PASS_STATIC_INSPECTION",
+      "explanation": "The preserved scheduler record confirms job 1426843.mmaster02 terminated with Exit_status=88, one second of walltime, zero reported CPU seconds and a private initial job directory beneath /home/pr21vyci. The R2 script checked that directory before changing into scratch. Both R3 PBS scripts now change into RUN_DIR before performing the home-directory prohibition. However, the claim that Submit-Mode1Batch.ps1 uploads the scientific-review document itself is not supported by the inspected R3 source."
+    },
+    "Q2": {
+      "decision": "APPROVE",
+      "authorized_job": "M1_MC_C3_STAGE_N2_DC",
+      "max_new_submissions": 1,
+      "dependent_solve_authorized": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "REV312-R3-V01",
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stage_n2_1426843_dc_fail/qstat_xf_1426843.txt",
+      "finding": "The commit-pinned scheduler record reports job_state=F, Exit_status=88, exec_host=mnode098/0, resources_used.cput=00:00:00, resources_used.walltime=00:00:01, run_count=1 and sandbox=PRIVATE.",
+      "status": "PASS"
+    },
+    {
+      "id": "REV312-R3-V02",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The preserved scheduler jobdir is /home/pr21vyci/pbs.1426843.mmaster02.x8z. The inspected R2 PBS script performed its home-directory check before cd RUN_DIR.",
+      "status": "PASS"
+    },
+    {
+      "id": "REV312-R3-V03",
+      "classification": "INFERRED",
+      "finding": "The exact Exit-88 branch, initial PBS jobdir and one-second scheduler runtime strongly corroborate termination before notification initialization, compiler initialization and Abaqus invocation. No numerical solver result can be inferred from this failed job.",
+      "status": "ROOT_CAUSE_CORROBORATED"
+    },
+    {
+      "id": "REV312-R3-V04",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "Both R3 PBS scripts execute mkdir -p RUN_DIR/attempts and cd RUN_DIR before checking the physical working directory with pwd -P.",
+      "status": "PASS_STATIC_INSPECTION"
+    },
+    {
+      "id": "REV312-R3-V05",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The R3 solve guard accepts scientific_review_path, reopens and hashes the supplied scientific-review document, verifies its PASS status and compares the predecessor reservation, PBS identity, manifest identity and datacheck receipt hash.",
+      "status": "PASS_GUARD_IMPLEMENTATION"
+    },
+    {
+      "id": "REV312-R3-V06",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The dependent execution gate now requires a non-empty compute receipt PBS identifier matching the reviewed predecessor scheduler receipt. The solve guard also rejects absent or mismatched predecessor PBS identities.",
+      "status": "PASS_STATIC_INSPECTION"
+    },
+    {
+      "id": "REV312-R3-V07",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "Submit-Mode1Batch.ps1 publishes DC and SOLVE binding files using temporary-file creation followed by os.replace. Both PBS scripts obtain reservation identifiers from their authoritative binding files and reject inconsistent environment-variable overrides.",
+      "status": "PASS_STATIC_INSPECTION"
+    },
+    {
+      "id": "REV312-R3-V08",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The R3 authorization manifest records historical cumulative PBS count 114 and retains the frozen numerical input and UEL hashes, one-CPU execution, 16 GB memory, one-hour datacheck and eight-hour dependent solve limits.",
+      "status": "PASS_MANIFEST_CONTENT"
+    },
+    {
+      "id": "REV312-R3-V09",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "Invoke-Mode1Execution.ps1 now deploys the updated scratch preflight script through Invoke-GuardedSsh.ps1 -UploadFile and -RemotePath.",
+      "status": "PASS_STATIC_INSPECTION"
+    },
+    {
+      "id": "REV312-R3-V10",
+      "classification": "REPORTED_ONLY",
+      "finding": "35/35 targeted Python regressions, 49/49 PowerShell contract checks, successful dry runs and successful live VerifyOnly technical preflight with zero active jobs.",
+      "status": "REPORTED_PASS"
+    },
+    {
+      "id": "REV312-R3-V11",
+      "classification": "REPORTED_ONLY",
+      "finding": "Bitwise preservation of the original donor, receiver mesh, transferred NPZ, numerical input, shared GP engine, UEL and graphical evidence.",
+      "status": "REPORTED_UNCHANGED"
+    },
+    {
+      "id": "REV312-R3-V12",
+      "classification": "MISSING",
+      "finding": "Authentic successful R3 compute-node compilation, datacheck completion receipt, compute-node notification delivery, corrected Hold and Advance results, resolved energy inconsistency and qualified multicore solver execution."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "REV312-R3-S01",
+      "severity": "HIGH",
+      "classification": "DIRECTLY_VERIFIED",
+      "blocking_scope": "DEPENDENT_N2_SOLVE_ONLY",
+      "artifact": "scripts/hpc/Submit-Mode1Batch.ps1",
+      "finding": "The inspected R3 SOLVE branch reads the local N2_DC_SCIENTIFIC_REVIEW.json, computes its hash and publishes M1_MC_C3_SOLVE_BINDING.json. It does not actually upload or atomically publish N2_DC_SCIENTIFIC_REVIEW.json to the remote RUN_DIR. The R3 SOLVE PBS script nevertheless passes RUN_DIR/N2_DC_SCIENTIFIC_REVIEW.json to verify-solve-precondition. Therefore, a clean remote directory would cause the dependent SOLVE guard to reject the missing scientific-review artifact.",
+      "required_correction": "Before requesting SOLVE approval, implement actual guarded staging of the exact reviewed JSON bytes into the authorized remote RUN_DIR using temporary-file publication and atomic replacement. Verify the staged SHA-256 against the binding and reopen the same artifact before launching Abaqus. Add a complete adapter-level positive control demonstrating that the review file itself, not only its hash, reaches scratch. Include missing-file and tampered-file negative controls.",
+      "datacheck_execution_blocked": false,
+      "avoid_unnecessary_delay": true
+    },
+    {
+      "id": "REV312-R3-S02",
+      "severity": "MEDIUM",
+      "classification": "REPORTED_ONLY",
+      "blocking_scope": "POST_DATACHECK_ACCEPTANCE",
+      "finding": "The latest technical preflight reports compute delivery=UNRESOLVED. Login-node notification checks do not prove compute-node delivery.",
+      "required_correction": "Verify actual compute-node STARTED and terminal notifications from the R3 attempt. Preserve the scheduler and numerical evidence independently of notification transport. Do not duplicate a successfully submitted or completed job merely to reproduce a notification."
+    },
+    {
+      "id": "CASE3-ENERGY-01",
+      "severity": "HIGH",
+      "classification": "REPORTED_ONLY",
+      "blocking_scope": "FINAL_SCIENTIFIC_QUALIFICATION",
+      "status": "OPEN",
+      "required_correction": "Obtain authentic chronological Hold and Advance results and isolate the discrete energy discrepancy. Distinguish transfer-induced energy changes, fixed-load redistribution, degradation interpolation, history-field effects and integration errors. Improved reporting alone does not close this scientific defect."
+    },
+    {
+      "id": "CASE3-PARALLEL-01",
+      "severity": "HIGH",
+      "classification": "DIRECTLY_VERIFIED_PREVIOUS_REVIEW",
+      "blocking_scope": "MULTICORE_SOLVER_EXECUTION",
+      "status": "OPEN",
+      "required_correction": "Preserve the serial reference UEL. In an isolated candidate, qualify COMMON-block access, state ownership, trial/commit rollback, shared output operations and SMP/MPI execution semantics. Demonstrate numerical equivalence before using increased CPU counts for specimen simulations."
+    }
+  ],
+  "execution_authorization": {
+    "authorized_job": "M1_MC_C3_STAGE_N2_DC",
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
+    "manifest_sha256": "30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03",
+    "reviewed_commit_sha": "94ea202c9703d05c77acccdfa36395b712859da0",
+    "max_new_submissions": 1,
+    "historical_cumulative_pbs_submissions": 114,
+    "expected_cumulative_after_authentic_submission": 115,
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 1,
+    "queue": "entry_imfdfkmq",
+    "maximum_simultaneous_jobs": 1,
+    "automatic_retry": false,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "remote_run_directory": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc",
+    "failed_predecessor_job": "1426843.mmaster02",
+    "failed_predecessor_preserved": true,
+    "dependent_solve_authorized": false,
+    "n3_n4_n5_authorized": false,
+    "direct_qsub_authorized": false,
+    "authorization_classification": "FRESH_BOUNDED_R3_EXECUTION_NOT_AUTOMATIC_RETRY",
+    "required_live_conditions": [
+      "Reconcile the terminal R2 job and its consumed reservation without altering its historical record.",
+      "Verify the current R3 manifest and all staged file hashes.",
+      "Confirm no competing active job or unresolved reservation exists.",
+      "Confirm official university Abaqus license and qualified compiler availability.",
+      "Preserve the approved resource configuration and notification pathway.",
+      "Ensure only the DATACHECK_BOOTSTRAP job is ready for submission.",
+      "Preserve all original failure evidence and distinct attempt identities."
+    ]
+  },
+  "numerical_acceptance_targets": {
+    "datacheck_errors": 0,
+    "datacheck_completion_banner": "ANALYSIS DATACHECK COMPLETE",
+    "actual_pbs_terminal_exit_status": 0,
+    "official_license_attribution_required": true,
+    "actual_non_empty_pbs_job_id_required": true,
+    "frozen_input_sha256": "8E745D66EE68EFFC27468205FD56E417A18B08423B249822BFD46BF49C669690",
+    "frozen_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "future_hold_donor_displacement_mm": 0.05753526875958086,
+    "future_hold_donor_rf2_kN": 4.178104169212716,
+    "future_hold_force_tolerance_percent": 5.0,
+    "future_hold_force_lower_kN": 3.96919896075208,
+    "future_hold_force_upper_kN": 4.387009377673352,
+    "future_advance_target_mm": 0.06753526875958086,
+    "future_advance_endpoint_tolerance_mm": 0.0001,
+    "damage_irreversibility_tolerance": 1e-7,
+    "raw_damage_bounds": [
+      0.0,
+      1.0
+    ],
+    "existing_residual_thresholds": "PRESERVE_UNCHANGED",
+    "CASE3_ENERGY_01": "OPEN"
+  },
+  "development_directive": {
+    "code_validation_freeze_target": "2026-12-13",
+    "final_thesis_submission": "2027-01-13",
+    "priority": "Obtain authentic numerical execution and maximize validated code improvements before the December 13 code-freeze target.",
+    "production_simulations_after_december_13": true,
+    "established_benchmark_ids": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "additional_test_cpu_counts_permitted_by_user": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "parallel_execution_conditions": "Verified thread/process safety, serial numerical equivalence, official licensing, available HPC resources and exact registered resource manifests.",
+    "preserve_serial_reference": true,
+    "preserve_historical_method_a_and_method_c_results": true,
+    "preserve_job_1424916": true,
+    "avoid_unnecessary_infrastructure_redesign": true,
+    "blanket_submission_authorization": false
+  },
+  "instruction": "Proceed immediately with the single qualified R3 N2 datacheck. The Exit-88 correction is sufficient for this bounded execution. Do not postpone the datacheck for the remaining dependent-SOLVE staging omission. Correct that omission separately without altering the running package or invalidating its manifest provenance.",
+  "next_instruction_to_antigravity": "Validate this matching structured response and execute exactly one fresh R3 M1_MC_C3_STAGE_N2_DC submission through scripts/hpc/Invoke-Mode1Execution.ps1 using manifest 30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03, commit 94ea202c9703d05c77acccdfa36395b712859da0, 1 CPU, 16 GB, 1 hour, entry_imfdfkmq, maximum_simultaneous_jobs=1 and automatic_retry=false. Reconcile job 1426843.mmaster02 as terminal and consumed, preserve all R2 evidence, confirm live resource availability and exact staged hashes, and advance cumulative submissions from 114 to 115 only after authentic scheduler acceptance. While the datacheck is queued or running, correct REV312-R3-S01 in the submission adapter: the actual N2_DC_SCIENTIFIC_REVIEW.json document must be staged, not merely its SHA-256 in the SOLVE binding. Preserve the current R3 datacheck manifest and receipt identity; do not silently regenerate or change its approved numerical assets. Use targeted adapter tests and complete the correction without delaying the current datacheck. After completion, retrieve the authentic PBS terminal record, DAT, MSG, stdout, execution record, receipt, exact hashes, official license attribution and notification evidence. Verify that Abaqus genuinely executed and completed datacheck successfully, rather than relying solely on scheduler Exit 0. If the result fails, preserve and diagnose the exact failure without automatic resubmission. If it passes, publish a concise commit-pinned handoff requesting the single dependent N2 SOLVE with the corrected scientific-review staging pathway. Continue isolated parallel-safety development and energy-consistency diagnostics using available offline resources. Do not submit the dependent SOLVE, N3-N5 or multicore HPC jobs under this approval. Prioritize numerical testing and substantive scientific improvements toward the December 13 code-freeze target, with final production simulations permitted afterward.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The previous datacheck terminated before Abaqus invocation because PBS initialized the job beneath the home directory. R3 corrects the working-directory sequence, but genuine compute-node Abaqus compilation, datacheck completion and subsequent numerical state-transfer behavior remain unverified.",
+    "expected_numerical_result": "Obtain one successful authentic R3 N2 datacheck with scheduler terminal Exit 0, zero Abaqus datacheck errors, a verified completion banner, official academic license attribution and exact frozen input and UEL hashes. Preserve distinct predecessor identities, dependent SOLVE gating and cumulative submission accounting from 114 to 115.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "Independent verification consisted of authenticated commit-pinned repository inspection of the preserved scheduler record, R3 correction report, authorization manifest, both PBS scripts, submission adapter, execution entrypoint, execution gate, preflight script and compute-side guard. I did not independently access the live scheduler, rerun regressions, execute Abaqus, rehash binary numerical assets, inspect the PNG figures or reconstruct donor-frame provenance. The discrepancy between the report's claimed scientific-review upload and the actual submission adapter was identified by direct source inspection. Approval is limited to the initial R3 datacheck and does not establish numerical acceptance of N2, energy consistency, multicore correctness or completion of Method C.",
+  "completion_status": {
+    "r3_independent_review": "FINISHED",
+    "exit_88_root_cause": "CORROBORATED",
+    "exit_88_correction": "APPROVED_FOR_BOUNDED_LIVE_TEST",
+    "r3_datacheck_execution": "AUTHORIZED_CONDITIONALLY",
+    "dependent_solve_binding": "ONE_TARGETED_CORRECTION_REQUIRED",
+    "n2_numerical_validation": "OPEN",
+    "parallel_execution_qualification": "OPEN",
+    "CASE3_ENERGY_01": "OPEN",
+    "master_goal": "OPEN"
+  }
+}

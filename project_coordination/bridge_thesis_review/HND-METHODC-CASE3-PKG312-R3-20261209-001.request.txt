@@ -1,0 +1,95 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-R3-20261209-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-R3-20261209-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R3-20261209-001",
+  "in_reply_to": "HND-METHODC-CASE3-PKG312-R2-20261209-002",
+  "task_id": "METHOD-C-CASE3-PKG312-R3-20261209",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase2_transfer_reequilibration",
+  "commit_sha": "94ea202c9703d05c77acccdfa36395b712859da0",
+  "branch": "main",
+  "repository": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "failed_dc_execution_diagnosis": {
+    "pbs_job_id": "1426843.mmaster02",
+    "reservation_id": "RES-M1C3-N2-8124FAA4C6D7-M1_MC_C3_STAGE_N2_DC",
+    "prior_manifest_sha256": "8124FAA4C6D70A1EF7BE5EAAA9ABF5CD3D74C8184B4DA906DF7B9A95629B49E4",
+    "scheduler_state": "F",
+    "exit_status": 88,
+    "exec_host": "mnode098/0",
+    "cput": "00:00:00",
+    "walltime": "00:00:01",
+    "abaqus_invoked": false,
+    "root_cause": "PBS Pro initialized in jobdir=/home/pr21vyci/pbs.1426843.mmaster02.x8z; submit_M1_MC_C3_STAGE_N2_DC.pbs checked pwd -P ^/home/ at line 14 before cd RUN_DIR at line 16.",
+    "preserved_evidence_paths": [
+      "results/validation/evidence_stage_n2_1426843_dc_fail/qstat_xf_1426843.txt (6D50AAAFA874BFB296BC3C1AD5F3C9B82A7474943626C53654902C2704D2BA76)",
+      "results/validation/evidence_stage_n2_1426843_dc_fail/M1_MC_C3_DC_BINDING.json (78D880FE0872AD5B5918EE18E5FC6930C9C02A76237BE07C7126A4370DCF3D2B)",
+      "project_coordination/HPC_JOB_LEDGER.csv"
+    ],
+    "cumulative_pbs_submissions_after_1426843": 114
+  },
+  "r3_technical_corrections": {
+    "pbs_exit88_fix": "Moved mkdir -p RUN_DIR/attempts and cd RUN_DIR before pwd -P ^/home/ check in both submit_M1_MC_C3_STAGE_N2_DC.pbs (F7F9438C...) and submit_M1_MC_C3_STAGE_N2_SOLVE.pbs (B8EDF8A6...).",
+    "REV312-R2-S01": "Submit-Mode1Batch.ps1 atomically stages N2_DC_SCIENTIFIC_REVIEW.json before SOLVE qsub; n2_execution_guard.py verify_solve_precondition --scientific-review-json reopens and rehashes it against expected_scientific_review_sha256.",
+    "REV312-R2-S02": "Required non-empty valid pbs_job_id across verify_hpc_datacheck_strict, verify_solve_precondition, preflight_package49_authorization.py, and mode1_execution_gate.py; truthful bootstrap preflight status BOOTSTRAP_DC_READY__SOLVE_PENDING.",
+    "REV312-R2-S03": "Removed silent env-var fallback in both PBS templates (reject mismatch with M1_MC_C3_{DC,SOLVE}_BINDING.json via exit 72); atomic binding deployment via os.replace; Invoke-Mode1Execution.ps1 uses guarded -UploadFile for preflight deploy.",
+    "preserved_unchanged_frozen_assets": "N1 donor NPZ 0994689F..., Case 3 UEL DF936C9F..., GP engine 6B421EB1..., N2 deck 8E745D66..., N2 NPZ 7E1AC46B..., machine evidence 68E672B7..., PNG figures 759F4445... and 610868AA... bitwise unchanged."
+  },
+  "r3_verification": {
+    "prepare_n2_rc": 0,
+    "new_r3_manifest_sha256": "30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03",
+    "new_r3_package_manifest_sha256": "2F4FDD3F6D5AC0ECD690FCDFA25F7B6C51DA497E85313592EE691D062935CC94",
+    "pytest_targeted_suites": "35 passed (0 failed, 0 skipped): test_case3_package312_n2_n3_hpc.py (8/8 incl. cd-before-pwd-P, exit-72 mismatch, empty-pbs-id & tampered-scientific-review negative controls) + Pkg 307 + F1716 + Pkg 148",
+    "ps1_contract_suites": "test_agy_policy.ps1 PASS; test_bridge_research_contract.ps1 ALL 49 CHECKS PASS; test_bridge_thesis_review.ps1 PASS; DryRun Exit 0",
+    "live_cluster_verify_only": "Invoke-Mode1Execution.ps1 -VerifyOnly on mlogin01 Exit 0: TECHNICAL_PREFLIGHT_PASS: datachecks=BOOTSTRAP_DC_READY__SOLVE_PENDING; active jobs=0; login notifications verified; compute delivery=UNRESOLVED"
+  },
+  "artifact_manifest": [
+    {
+      "path": "docs/validation/METHOD_C_CASE3_PKG312_R3_DC_FIX_AND_S01_S03_REPORT.md",
+      "sha256": "A93B7AEFF9137A9E41497A917079DE368EAB4FF0819F269479F6141103E785C4",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/94ea202c9703d05c77acccdfa36395b712859da0/docs/validation/METHOD_C_CASE3_PKG312_R3_DC_FIX_AND_S01_S03_REPORT.md"
+    },
+    {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
+      "sha256": "30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/94ea202c9703d05c77acccdfa36395b712859da0/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json"
+    },
+    {
+      "path": "results/validation/evidence_stage_n2_1426843_dc_fail/qstat_xf_1426843.txt",
+      "sha256": "6D50AAAFA874BFB296BC3C1AD5F3C9B82A7474943626C53654902C2704D2BA76",
+      "github_blob_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/94ea202c9703d05c77acccdfa36395b712859da0/results/validation/evidence_stage_n2_1426843_dc_fail/qstat_xf_1426843.txt"
+    }
+  ],
+  "bounded_execution_request": {
+    "authorized_job_requested": "M1_MC_C3_STAGE_N2_DC",
+    "manifest_sha256": "30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03",
+    "max_new_submissions": 1,
+    "historical_cumulative_pbs_submissions": 114,
+    "expected_cumulative_after_r3_dc": 115,
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 1,
+    "queue": "entry_imfdfkmq",
+    "maximum_simultaneous_jobs": 1,
+    "automatic_retry": false,
+    "dependent_solve_remains_gated": true
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "PBS job 1426843.mmaster02 exited 88 before invoking Abaqus due to pwd -P ordering before cd RUN_DIR; R3 fixes this ordering and pre-closes REV312-R2-S01..S03. Live cluster Abaqus 2023 compilation of f42_mixed_uel_v3_r2.for and N2 Hold/Advance execution remain untested.",
+    "expected_numerical_result": "Authorize one R3 submission for M1_MC_C3_STAGE_N2_DC on manifest 30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03 through Invoke-Mode1Execution.ps1 (cumulative 114 -> 115), producing verified ANALYSIS DATACHECK COMPLETE receipt before requesting M1_MC_C3_STAGE_N2_SOLVE.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "response_schema_note": "If next_operation uses causal_evidence_status='VERIFIED', include the 7-field causal_evidence object; otherwise keep causal_evidence_status='PLANNED'.",
+  "review_questions": [
+    "Q1: Verify 1426843.mmaster02 failure diagnosis (Exit 88 before Abaqus due to pwd -P before cd RUN_DIR) and R3 closure of both Exit 88 and REV312-R2-S01..S03 at commit 94ea202c9703d05c77acccdfa36395b712859da0.",
+    "Q2: Approve 1 bounded submission for M1_MC_C3_STAGE_N2_DC on distinct manifest 30748E804273CA91317D80C18E57529AF0292A25A5D860BC5883A131D2647B03 (cumulative 114 -> 115, 1 CPU, 16 GB, 1h, automatic_retry=false) through Invoke-Mode1Execution.ps1."
+  ]
+}

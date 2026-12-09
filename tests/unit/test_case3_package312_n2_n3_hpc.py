@@ -897,6 +897,142 @@ SYN_N2_3ELEM
             self.assertEqual(st_bad["ready_jobs"], [])
             self.assertEqual(st_bad["blocked_jobs"][0]["job"], "M1_MC_C3_STAGE_N2_SOLVE")
 
+    def test_r3_submit_mode1batch_solve_review_staging_and_negative_controls(self):
+        """REV312-R3-S01: Submit-Mode1Batch.ps1 atomically stages N2_DC_SCIENTIFIC_REVIEW.json itself + missing/tamper controls."""
+        import shutil
+        import subprocess
+
+        guard = _load_mod("test_pkg312_r3_guard", os.path.join(SRC_DIR, "n2_execution_guard.py"))
+        with tempfile.TemporaryDirectory() as td:
+            root = os.path.join(td, "repo")
+            scratch = os.path.join(td, "scratch")
+            os.makedirs(scratch, exist_ok=True)
+            pkg_abs = os.path.join(root, "models", "pandey_kumar_mode1", "312_method_c_case3_n2_n3_hpc", "n2_package")
+            coord = os.path.join(root, "project_coordination")
+            ag = os.path.join(root, ".agents", "scripts")
+            sh_dir = os.path.join(root, "scripts", "hpc")
+            os.makedirs(pkg_abs, exist_ok=True)
+            os.makedirs(coord, exist_ok=True)
+            os.makedirs(ag, exist_ok=True)
+            os.makedirs(sh_dir, exist_ok=True)
+
+            for fn in os.listdir(N2_PKG_DIR):
+                s = os.path.join(N2_PKG_DIR, fn)
+                if os.path.isfile(s):
+                    shutil.copy2(s, os.path.join(pkg_abs, fn))
+                    shutil.copy2(s, os.path.join(scratch, fn))
+            shutil.copy2(os.path.join(REPO_ROOT, "scripts", "hpc", "notify_mode1_submitted.sh"), os.path.join(sh_dir, "notify_mode1_submitted.sh"))
+
+            with open(os.path.join(REPO_ROOT, "scripts", "hpc", "Submit-Mode1Batch.ps1"), "r", encoding="utf-8") as sf:
+                sub_ps1 = sf.read().replace(r"$repo='D:\Master thesis\Adaptive remeshing'", "$repo='%s'" % root.replace("'", "''"))
+            sub_ps1_path = os.path.join(sh_dir, "Submit-Mode1Batch.ps1")
+            with open(sub_ps1_path, "w", encoding="utf-8") as sf:
+                sf.write(sub_ps1)
+
+            man_p = os.path.join(pkg_abs, "M1_MC_C3_STAGE_N2_AUTHORIZATION.json")
+            with open(man_p, "rb") as mf:
+                man_bytes = mf.read()
+            man_key = hashlib.sha256(man_bytes).hexdigest().lower()
+            man_obj = json.loads(man_bytes.decode("utf-8"))
+            files = man_obj["files"]
+
+            # Prepare valid DC receipt + N2_DC_SCIENTIFIC_REVIEW.json
+            dc_res = "RES-M1C3-N2-%s-M1_MC_C3_STAGE_N2_DC" % man_key[:12].upper()
+            dc_dat = os.path.join(scratch, "PK_C3_STAGE_N2_C1_CONSTR_DC.dat")
+            dc_msg = os.path.join(scratch, "PK_C3_STAGE_N2_C1_CONSTR_DC.msg")
+            dc_out = os.path.join(scratch, "PK_C3_STAGE_N2_C1_CONSTR_DC_stdout.log")
+            dc_rec = os.path.join(scratch, "PK_C3_STAGE_N2_C1_CONSTR_DC_exec_record.json")
+            for fp, txt in ((dc_dat, "ANALYSIS DATACHECK COMPLETE\n"), (dc_msg, "For use by TU Bergakademie Freiberg\n"), (dc_out, "Abaqus JOB PK_C3_STAGE_N2_C1_CONSTR_DC COMPLETED\n")):
+                with open(fp, "w", encoding="utf-8") as f:
+                    f.write(txt)
+            with open(dc_rec, "w", encoding="utf-8") as f:
+                json.dump({"reservation_id": dc_res, "returncode": 0, "launch_epoch": time.time() - 5.0, "solver_process_exited": True, "descendants_verified_dead": True, "timed_out_reason": None}, f)
+            rcpt = guard.verify_hpc_datacheck_strict(
+                "n2_dc_1", dc_res, scratch, "PK_C3_STAGE_N2_C1_CONSTR_DC",
+                dc_dat, dc_msg, dc_out, os.path.join(scratch, "PK_C3_STAGE_N2_C1_CONSTR.inp"), os.path.join(scratch, "f42_mixed_uel_v3_r2.for"),
+                man_key.upper(), dc_rec, files["f42_mixed_uel_v3_r2.for"].upper(), files["PK_C3_STAGE_N2_C1_CONSTR.inp"].upper(),
+                pbs_job_id="1426850.mmaster02",
+            )
+            self.assertTrue(rcpt["passed"], rcpt["reasons"])
+            rcpt_p = os.path.join(scratch, "N2_DATACHECK_RECEIPT.json")
+            guard._atomic_write_json(rcpt_p, rcpt)
+            rcpt_sha = guard.compute_sha256(rcpt_p)
+
+            rev_obj = {
+                "scientific_review": "PASS",
+                "batch_manifest_sha256": man_key,
+                "terminal_exit_status": 0,
+                "reviewed_by": "Muse",
+                "evidence_report": "docs/validation/N2_DC.md",
+                "predecessor_pbs_job_id": "1426850.mmaster02",
+                "predecessor_reservation_id": dc_res,
+                "datacheck_receipt_sha256": rcpt_sha,
+            }
+            rev_local = os.path.join(coord, "N2_DC_SCIENTIFIC_REVIEW.json")
+            with open(rev_local, "w", encoding="utf-8") as f:
+                json.dump(rev_obj, f)
+
+            # Shim qsub-safety-gate.ps1 + Invoke-GuardedSsh.ps1 mapping /scratchtemp/... -> local scratch
+            with open(os.path.join(root, ".agents", "qsub-safety-gate.ps1"), "w", encoding="utf-8") as gf:
+                gf.write('Write-Output \'{"decision":"allow","reason":"test"}\'\n')
+            py_exe = sys.executable.replace("'", "''")
+            scratch_fwd = scratch.replace("\\", "/")
+            shim_ssh = """param([string]$RemoteCommand)
+$ErrorActionPreference = 'Stop'
+if ($RemoteCommand -match "sys\\.argv\\.pop\\(1\\)\\)\\)'\\s+(.+)$") {
+    $tail = $Matches[1].Replace('/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_n3_hpc', '%s')
+    $rest = $tail -split ' '
+    $code = "import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))"
+    & '%s' -c $code @rest
+    exit $LASTEXITCODE
+}
+if ($RemoteCommand -like 'qsub *') { Write-Output '1499099.mmaster02'; exit 0 }
+if ($RemoteCommand -like 'bash *notify_mode1_submitted.sh*') { exit 0 }
+exit 1
+""" % (scratch_fwd, py_exe)
+            with open(os.path.join(ag, "Invoke-GuardedSsh.ps1"), "w", encoding="utf-8") as sf:
+                sf.write(shim_ssh)
+
+            proc = subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", sub_ps1_path, "-ManifestPath", man_p, "-Job", "M1_MC_C3_STAGE_N2_SOLVE"],
+                cwd=root, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            staged_rev = os.path.join(scratch, "N2_DC_SCIENTIFIC_REVIEW.json")
+            staged_bnd = os.path.join(scratch, "M1_MC_C3_SOLVE_BINDING.json")
+            self.assertTrue(os.path.isfile(staged_rev), "N2_DC_SCIENTIFIC_REVIEW.json did not reach scratch")
+            self.assertTrue(os.path.isfile(staged_bnd), "M1_MC_C3_SOLVE_BINDING.json did not reach scratch")
+            self.assertEqual(guard.compute_sha256(staged_rev), guard.compute_sha256(rev_local))
+
+            chk_ok = guard.verify_solve_precondition(
+                rcpt_p, "PK_C3_STAGE_N2_C1_CONSTR_DC", dc_res, man_key.upper(),
+                os.path.join(scratch, "PK_C3_STAGE_N2_C1_CONSTR.inp"), os.path.join(scratch, "f42_mixed_uel_v3_r2.for"),
+                files["PK_C3_STAGE_N2_C1_CONSTR.inp"].upper(), files["f42_mixed_uel_v3_r2.for"].upper(),
+                solve_binding_path=staged_bnd, scientific_review_path=staged_rev,
+            )
+            self.assertTrue(chk_ok["authorized"], chk_ok["reasons"])
+
+            # Tampered-file negative control (whitespace or modified JSON preserves valid JSON syntax, caught by SHA-256)
+            with open(staged_rev, "a", encoding="utf-8") as rf:
+                rf.write(" ")
+            chk_tamper = guard.verify_solve_precondition(
+                rcpt_p, "PK_C3_STAGE_N2_C1_CONSTR_DC", dc_res, man_key.upper(),
+                os.path.join(scratch, "PK_C3_STAGE_N2_C1_CONSTR.inp"), os.path.join(scratch, "f42_mixed_uel_v3_r2.for"),
+                files["PK_C3_STAGE_N2_C1_CONSTR.inp"].upper(), files["f42_mixed_uel_v3_r2.for"].upper(),
+                solve_binding_path=staged_bnd, scientific_review_path=staged_rev,
+            )
+            self.assertFalse(chk_tamper["authorized"])
+
+            # Missing-file negative control
+            os.remove(staged_rev)
+            chk_miss = guard.verify_solve_precondition(
+                rcpt_p, "PK_C3_STAGE_N2_C1_CONSTR_DC", dc_res, man_key.upper(),
+                os.path.join(scratch, "PK_C3_STAGE_N2_C1_CONSTR.inp"), os.path.join(scratch, "f42_mixed_uel_v3_r2.for"),
+                files["PK_C3_STAGE_N2_C1_CONSTR.inp"].upper(), files["f42_mixed_uel_v3_r2.for"].upper(),
+                solve_binding_path=staged_bnd, scientific_review_path=staged_rev,
+            )
+            self.assertFalse(chk_miss["authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()
