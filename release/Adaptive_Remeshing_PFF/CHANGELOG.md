@@ -1,5 +1,8 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
+## In-progress Case 3 deck serialization (2026-12-09)
+- Ported the recorded incremental receiver writer and qualified helper functions; offline reconstruction matches the historical input byte for byte. Added a guarded candidate interface. Solver and scientific acceptance remain open.
+
 ## In-progress integrated receiver preparation (2026-12-09)
 - Combined the restored remesher and guarded GP transfer into a provisional receiver API. Recorded Case 3 receiver fields match offline; scientific acceptance, other internal state, deck and solver stages remain open.
 

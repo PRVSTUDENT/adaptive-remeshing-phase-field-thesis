@@ -39,3 +39,5 @@ Work-directory visualization supports explicitly extracted frame manifests and c
 The archived Case 3 donor-to-receiver mapping can be independently compared with externally supplied authentic artifacts using `tools/audit_case3_mapping.py`; see `SUPERVISOR_PACKAGE_CASE3_MAPPING_AUDIT.json`. A previously observed disjoint-triangle history-mapping failure is rejected by the portable fail-closed wrapper; the raw engine and live qualification limitations are documented in `KNOWN_LIMITATIONS.md`.
 
 `src/receiver_transfer.py` combines the restored causal remesher and guarded history mapping. It was compared offline against the recorded Case 3 receiver; it does not yet verify all internal states, generate a deck, or run Hold and Advance.
+
+`src/case3_deck_candidate.py` can write a provisional Case 3 incremental receiver deck from explicitly supplied states and the matching UEL. Its serializer reproduced the recorded receiver deck byte for byte offline; it does not qualify donor provenance, mapping energy, datacheck, Hold, or Advance.
