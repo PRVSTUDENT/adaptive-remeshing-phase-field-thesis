@@ -1,0 +1,130 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-R2-20261209-002",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-R2-20261209-002",
+  "task_id": "METHOD-C-CASE3-PKG312-R2-20261209",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "577842803c1e00c2ea73723b307acc3eb26aab03",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE the bounded N2 bootstrap datacheck only. The identical Package 312 R2 commit was independently inspected during the preceding review. The previous structured approval was not successfully transported, and the replacement handoff now carries a distinct correlation ID. R2 substantially resolves the initial datacheck bootstrap blocker. No additional broad offline development cycle is required before this datacheck. The dependent SOLVE remains gated on authentic datacheck evidence and the remaining solve-specific binding corrections.",
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "Previous independent source inspection of commit 577842803c1e00c2ea73723b307acc3eb26aab03 confirmed the clean-scratch DATACHECK_BOOTSTRAP implementation, dependent SOLVE gating, deterministic reservation mechanism, scheduler exclusivity, execution guard and machine-readable numerical evidence artifact."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The current Case 3 authorization manifest specifies a serial datacheck and a dependent serial solve. The execution adapter does not currently qualify increased CPU counts for this package."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The current Fortran UEL uses shared COMMON-block state arrays and shared output operations. Multicore numerical correctness must be established before increasing solver CPU counts."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "35/35 targeted Python tests, 49/49 PowerShell contract checks, successful dry runs, frozen binary preservation, 6,360 receiver elements, 22,392 transferred Gauss points, zero transfer fallbacks and 59,914 common-point samples with zero healing violations below tolerance."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "Previous transport transaction HND-METHODC-CASE3-PKG312-R2-20261209-001 has been retired and its rejected response archived. The current handoff reports zero new PBS submissions and cumulative count 113."
+    },
+    {
+      "classification": "MISSING",
+      "finding": "Authentic live N2 datacheck completion evidence, corrected N2 Hold and Advance results, independent binary and PNG verification, resolved advancing-step energy consistency and multicore numerical parity."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "REV312-R2-S01",
+      "blocking_scope": "N2_SOLVE_ONLY",
+      "finding": "The compute-side solve guard requires a non-empty expected scientific-review hash but does not independently reopen and hash the scientific-review document.",
+      "required_correction": "Stage and rehash the exact approved scientific-review artifact before SOLVE launch."
+    },
+    {
+      "id": "REV312-R2-S02",
+      "blocking_scope": "N2_SOLVE_ONLY",
+      "finding": "Some predecessor PBS identity checks remain conditional on a non-empty identifier.",
+      "required_correction": "Require an authentic non-empty PBS identifier and exact correspondence between scheduler receipt, datacheck receipt and scientific review before approving SOLVE."
+    },
+    {
+      "id": "REV312-R2-S03",
+      "blocking_scope": "N2_SOLVE_ONLY",
+      "finding": "Binding deployment uses direct write_bytes rather than atomic file replacement, and environment-variable reservation overrides remain possible.",
+      "required_correction": "Implement atomic binding publication and reject discrepancies between effective reservation identifiers and authoritative bindings."
+    },
+    {
+      "id": "CASE3-ENERGY-01",
+      "blocking_scope": "SCIENTIFIC_COMPLETION",
+      "status": "OPEN",
+      "required_correction": "Investigate advancing-step energy discrepancies using authentic chronological numerical evidence. Do not equate improved energy reporting with resolution of the underlying numerical discrepancy."
+    },
+    {
+      "id": "REV312-R2-PARALLEL",
+      "blocking_scope": "MULTICORE_SOLVER_EXECUTION",
+      "required_correction": "Qualify thread-safe and process-safe state handling, rollback, output operations and serial-versus-parallel numerical equivalence in an isolated candidate implementation."
+    }
+  ],
+  "execution_authorization": {
+    "authorized_job": "M1_MC_C3_STAGE_N2_DC",
+    "max_new_submissions": 1,
+    "maximum_simultaneous_jobs": 1,
+    "historical_cumulative_pbs_submissions": 113,
+    "expected_cumulative_after_authentic_submission": 114,
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 1,
+    "queue": "entry_imfdfkmq",
+    "automatic_retry": false,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n2_package/M1_MC_C3_STAGE_N2_AUTHORIZATION.json",
+    "manifest_sha256": "8124FAA4C6D70A1EF7BE5EAAA9ABF5CD3D74C8184B4DA906DF7B9A95629B49E4",
+    "dependent_solve_authorized": false,
+    "n3_n4_n5_authorized": false,
+    "direct_qsub_authorized": false
+  },
+  "numerical_acceptance_targets": {
+    "donor_displacement_mm": 0.05753526875958086,
+    "donor_rf2_kN": 4.178104169212716,
+    "hold_force_tolerance_percent": 5.0,
+    "hold_force_lower_kN": 3.96919896075208,
+    "hold_force_upper_kN": 4.387009377673352,
+    "advance_target_mm": 0.06753526875958086,
+    "advance_endpoint_tolerance_mm": 0.0001,
+    "mapped_healing_tolerance": 1e-7,
+    "raw_damage_bounds": [0.0, 1.0],
+    "existing_residual_thresholds": "PRESERVE",
+    "connected_forward_crack_growth_required": true,
+    "CASE3_ENERGY_01": "OPEN"
+  },
+  "updated_user_directive": {
+    "code_validation_freeze_target": "2026-12-13",
+    "final_thesis_submission": "2027-01-13",
+    "priority": "Maximize substantive numerical improvements, solver robustness and validated code quality before the December 13 code-freeze target.",
+    "production_simulations_after_december_13": true,
+    "established_benchmark_ids": [1, 2, 3, 5],
+    "additional_test_cpu_counts_permitted_by_user": [4, 8, 16, 32, 64],
+    "parallel_execution_conditions": "Official university license, available HPC resources, verified parallel state handling, numerical equivalence and exact qualified resource manifests.",
+    "preserve_serial_reference": true,
+    "preserve_historical_results": true,
+    "continue_thesis_documentation": true,
+    "blanket_submission_authorization": false
+  },
+  "instruction": "Validate this fresh transaction and immediately proceed with the bounded serial N2 datacheck through the qualified execution pathway. Do not repeat the completed R2 readiness development or automatically replay the retired transaction.",
+  "next_instruction_to_antigravity": "Validate the fresh matching HND-METHODC-CASE3-PKG312-R2-20261209-002 transport response against its original packet context. Reconcile the retired predecessor transaction and confirm no duplicate reservation or submission exists. Execute exactly one M1_MC_C3_STAGE_N2_DC datacheck using the unchanged R2 package and registered manifest through scripts/hpc/Invoke-Mode1Execution.ps1, with 1 CPU, 16 GB, 1 hour, entry_imfdfkmq, maximum_simultaneous_jobs=1 and automatic_retry=false. Verify official university licensing, live queue capacity, staged hashes, notification readiness and clean-scratch bootstrap qualification. Update cumulative submissions from 113 to 114 only upon authentic scheduler acceptance. While the datacheck is queued or running, address REV312-R2-S01 through S03 offline without modifying the running package or invalidating predecessor provenance. Begin isolated parallel-safety assessment for the user-authorized increased CPU configurations. After datacheck completion, preserve and publish actual PBS terminal status, DAT, MSG, stdout, execution record, receipt, license attribution and artifact hashes. Request independent SOLVE approval using the authentic datacheck evidence and corrected solve-binding implementation. Do not launch SOLVE or N3-N5 under this approval. Prioritize actual numerical testing, state-transfer correctness, damage irreversibility, energy consistency and solver robustness over additional infrastructure expansion. Preserve all frozen historical assets, existing benchmark results, thresholds and job 1424916. The December 13 objective is now code finalization and validation; full production simulations may continue afterward before the January 13 thesis submission.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The offline bootstrap implementation has been inspected, but authentic cluster-side Abaqus 2023 datacheck compilation and execution remain unverified. Corrected N2 equilibrium, forward propagation and energy consistency remain open.",
+    "expected_numerical_result": "Obtain one authentic successful N2 datacheck with scheduler completion evidence, official university license attribution, zero datacheck errors and matching frozen UEL and input hashes. Preserve the dependent SOLVE gate and exact submission accounting of 113 to 114.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "This replacement approval relies on the preceding independent inspection of the identical commit-pinned R2 implementation and the current replacement handoff. No new live scheduler interaction, Abaqus execution, regression execution, repository mutation, binary rehashing or PNG inspection was performed for this replacement transaction. Transport retirement is reported rather than independently verified. Causal evidence remains PLANNED in the continuation because donor frame provenance was not independently reconstructed. Approval applies only to initial datacheck readiness, not scientific completion or multicore execution.",
+  "status": "FINISHED",
+  "master_goal_completion": false
+}
