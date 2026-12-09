@@ -1,0 +1,137 @@
+{
+  "status": "CANDIDATE_NOT_SCIENTIFICALLY_ACCEPTED",
+  "donor_integrity_status": "HASH_AND_CUTOFF_CHECKED_NOT_SCIENTIFICALLY_ACCEPTED",
+  "donor_inp_sha256": "A3C1D8E3D9C82D42EEF9B6AA1EBAC929FC01093EEF0ABF375432342A500C53C7",
+  "donor_npz_sha256": "137854526C5F06AC115720FD9574DF33B16F85AE42C3D3ABC6CF4E2C0A6A7B1E",
+  "donor_step": 2,
+  "donor_increment": 400,
+  "donor_u2_mm": 0.04573105506952376,
+  "donor_rf2_kN": 3.478050975852821,
+  "donor_elements": 10643,
+  "receiver_elements": 12208,
+  "reference_point_correction_mm": 0.0,
+  "multiplier_policy": "zero_reset_recorded_case3",
+  "history_audit": {
+    "n_total_gps": 39991,
+    "gp_coverage_pct": 100.0,
+    "fallback_total_count": 0,
+    "extrapolation_count": 2859,
+    "max_extrapolation_distance": 0.31698729811134274
+  },
+  "sampled_no_healing": {
+    "status": "OFFLINE_SAMPLED_NO_HEALING_PASS_NOT_SOLVER_ACCEPTANCE",
+    "audit": {
+      "tolerance": 1e-07,
+      "donor_nodes": {
+        "n_points": 9842,
+        "n_out_of_domain": 0,
+        "min_diff_recv_minus_donor": -1.04183883742337e-11,
+        "max_diff_recv_minus_donor": 4.462596958632048e-12,
+        "violation_count_below_neg_tol": 0,
+        "max_healing_violation_mag": 1.04183883742337e-11,
+        "affected_area_mm2": null
+      },
+      "receiver_nodes": {
+        "n_points": 10958,
+        "n_out_of_domain": 0,
+        "min_diff_recv_minus_donor": -4.462596958632048e-12,
+        "max_diff_recv_minus_donor": 0.001595920343728927,
+        "violation_count_below_neg_tol": 0,
+        "max_healing_violation_mag": 4.462596958632048e-12,
+        "affected_area_mm2": null
+      },
+      "receiver_gauss_points": {
+        "n_points": 39991,
+        "n_out_of_domain": 0,
+        "min_diff_recv_minus_donor": -4.644257201036339e-12,
+        "max_diff_recv_minus_donor": 0.0006609734293774412,
+        "violation_count_below_neg_tol": 0,
+        "max_healing_violation_mag": 4.644257201036339e-12,
+        "affected_area_mm2": 0.0
+      },
+      "wake_interior_samples": {
+        "n_points": 15277,
+        "n_out_of_domain": 0,
+        "min_diff_recv_minus_donor": -5.9987015355034146e-12,
+        "max_diff_recv_minus_donor": 4.356626170931577e-12,
+        "violation_count_below_neg_tol": 0,
+        "max_healing_violation_mag": 5.9987015355034146e-12,
+        "affected_area_mm2": 0.0
+      },
+      "overall_min_diff_recv_minus_donor": -1.04183883742337e-11,
+      "overall_violation_count": 0,
+      "overall_max_healing_mag": 1.04183883742337e-11,
+      "common_point_irreversibility_pass": true
+    }
+  },
+  "mapping_energy": {
+    "status": "MEASURED_NOT_SCIENTIFIC_ACCEPTANCE",
+    "issue": "CASE3-ENERGY-01 OPEN",
+    "donor": {
+      "e_elastic_kNmm": 0.07952747035566828,
+      "e_fracture_kNmm": 0.004559940587057231,
+      "e_total_kNmm": 0.08408741094272551
+    },
+    "mapped": {
+      "e_elastic_kNmm": 0.07954451516946401,
+      "e_fracture_kNmm": 0.004561756955605032,
+      "e_total_kNmm": 0.08410627212506903
+    },
+    "difference_kNmm": 1.8861182343524185e-05,
+    "relative_difference_percent": 0.02243044723587828,
+    "note": "No new energy threshold or solver acceptance inferred."
+  },
+  "mesh_quality": {
+    "n_quads": 9261,
+    "n_tris": 2947,
+    "n_phys_elements": 12208,
+    "quad_fraction_pct": 75.86009174311927,
+    "min_gp_detj": 0.0004472654109816388,
+    "min_corner_angle_deg": 12.978768989938155,
+    "max_corner_angle_deg": 143.733436240293,
+    "median_aspect_ratio": 1.2655834229364753,
+    "max_aspect_ratio": 3.9282167136453423,
+    "h_min_mm": 0.026799565703982186,
+    "h_median_mm": 0.09897218793418522,
+    "h_max_mm": 3.4373216976192187,
+    "h_over_l0_min": 0.09403356387362172,
+    "h_over_l0_median": 0.3472708348567903
+  },
+  "core_h_max_mm": 0.1026851703708398,
+  "deck": {
+    "inp_sha256": "6E241C5D7BFD7DDC265FBFB63DE752C43F21381B273EAC2B822D4787AE05F74C",
+    "n_phys": 12208,
+    "n_u5": 10958,
+    "u5_offset": 36624,
+    "topology": {
+      "n_phys_elements": 12208,
+      "n_quads": 9261,
+      "n_tris": 2947,
+      "n_u5_nodes": 10958,
+      "n_non_phase_nodes_excluded": 1,
+      "coincident_coordinate_groups": 0,
+      "min_gp_detj": 0.00044726541098163666,
+      "u5_offset": 36624,
+      "max_element_id": 47582,
+      "topology_valid": true
+    },
+    "status": "CANDIDATE_NOT_SCIENTIFICALLY_ACCEPTED"
+  },
+  "pending": [
+    "independent donor provenance and scientific review",
+    "common-point displacement and damage comparison",
+    "independent interpretation of mapping energy",
+    "boundary-condition and mesh-quality acceptance",
+    "Abaqus datacheck",
+    "fixed-load Hold and reaction-force continuity",
+    "damage irreversibility",
+    "Advance and connected crack propagation"
+  ],
+  "audit_status": "OFFLINE_CHECKPOINT_TO_DECK_BYTE_PARITY_PASS",
+  "expected_receiver_sha256": "6E241C5D7BFD7DDC265FBFB63DE752C43F21381B273EAC2B822D4787AE05F74C",
+  "elapsed_seconds": 25.26249149999785,
+  "limitations": [
+    "offline reproduction using hash-checked historical donor",
+    "no independent donor acceptance, full-domain proof of no-healing, mapping-energy acceptance, Abaqus datacheck, Hold, or Advance"
+  ]
+}

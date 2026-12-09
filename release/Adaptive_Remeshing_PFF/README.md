@@ -42,6 +42,8 @@ The archived Case 3 donor-to-receiver mapping can be independently compared with
 
 `src/case3_deck_candidate.py` can write a provisional Case 3 incremental receiver deck from explicitly supplied states and the matching UEL. Its serializer reproduced the recorded receiver deck byte for byte offline; it does not qualify donor provenance, mapping energy, datacheck, Hold, or Advance.
 
-`src/case3_preparation.py` connects an explicit hash/cutoff-checked Case 3 donor to provisional remeshing, transfer and deck generation. It reproduces the recorded checkpoint-to-deck result offline with the recorded settings; provenance acceptance, common-point and energy audits, datacheck, Hold, and Advance remain required.
+`src/case3_preparation.py` connects an explicit hash/cutoff-checked Case 3 donor to provisional remeshing, transfer and deck generation. It reproduces the recorded checkpoint-to-deck result offline with the recorded settings; independent provenance and mapping-energy acceptance, post-Hold no-healing, datacheck, Hold, and Advance remain required.
 
 The provisional Case 3 preparation also runs the recorded sampled common-point lower-bound versus donor-damage check, requiring complete sample coverage. It is an offline mapping check and does not replace a post-Hold no-healing audit.
+
+The provisional Case 3 preparation reports the recorded elastic and fracture mapping-energy values without applying a new acceptance threshold. `CASE3-ENERGY-01` remains open; see `SUPERVISOR_PACKAGE_CASE3_ENERGY_COMPARISON.json`.

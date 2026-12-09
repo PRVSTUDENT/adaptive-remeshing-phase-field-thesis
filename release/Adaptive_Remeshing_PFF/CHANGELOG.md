@@ -1,5 +1,8 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
+## In-progress Case 3 mapping-energy measurement (2026-12-09)
+- Integrated the recorded Case 3 energy assembly. Historical mapping energies reproduce exactly offline; no new threshold was introduced and CASE3-ENERGY-01 remains open.
+
 ## In-progress sampled pre-Hold audit (2026-12-09)
 - Integrated the recorded sampled lower-bound versus donor-damage audit with fail-closed sample coverage checks. Historical Case 3 data pass offline; this is not post-Hold or solver acceptance.
 

@@ -26,7 +26,7 @@ def run(donor_inp,donor_npz):
     result['audit_status']='OFFLINE_CHECKPOINT_TO_DECK_BYTE_PARITY_PASS'
     result['expected_receiver_sha256']=RECEIVER
     result['elapsed_seconds']=time.monotonic()-start
-    result['limitations']=['offline reproduction using hash-checked historical donor','no independent donor acceptance, full-domain proof of no-healing, mapping energy, Abaqus datacheck, Hold, or Advance']
+    result['limitations']=['offline reproduction using hash-checked historical donor','no independent donor acceptance, full-domain proof of no-healing, mapping-energy acceptance, Abaqus datacheck, Hold, or Advance']
     return result
 
 def main():
