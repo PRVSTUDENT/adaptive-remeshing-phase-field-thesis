@@ -11,6 +11,7 @@ def load_case_reference_bundle(case_dir):
         "cost": None,
         "frame_manifest": None,
         "energy_files": [],
+        "load_displacement_files": [],
         "raw_files": [],
         "missing": [],
     }
@@ -37,6 +38,19 @@ def load_case_reference_bundle(case_dir):
                     for r in csv.DictReader(fh):
                         rows.append({k.strip(): v.strip() for k, v in r.items() if k})
                 out["energy_files"].append({"file": fn, "path": os.path.join(eng_dir, fn), "rows": rows})
+    curve_dir = os.path.join(case_dir, "load_displacement")
+    if os.path.isdir(curve_dir):
+        for fn in sorted(os.listdir(curve_dir)):
+            if fn.endswith(".csv"):
+                with open(os.path.join(curve_dir, fn), "r", encoding="utf-8", newline="") as fh:
+                    rows = list(csv.DictReader(fh))
+                out["load_displacement_files"].append({"file": fn, "rows": rows})
+    # Some authentic chronological energy audits already carry both measured columns.
+    for ef in out["energy_files"]:
+        if ef["rows"] and {"u2_rp_mm", "rf2_rp_kN"}.issubset(ef["rows"][0]):
+            out["load_displacement_files"].append({"file": ef["file"], "rows": ef["rows"]})
+    if not out["load_displacement_files"]:
+        out["missing"].append("load-displacement CSV with u2_rp_mm and rf2_rp_kN not available")
     if not out["energy_files"]:
-        out["missing"].append("energy_balance CSV not present in packaged reference_results (explicitly preserved as unavailable)")
+        out["missing"].append("energy_balance CSV not present in selected source (explicitly preserved as unavailable)")
     return out

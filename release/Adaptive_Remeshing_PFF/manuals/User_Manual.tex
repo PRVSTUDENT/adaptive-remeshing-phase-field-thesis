@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -53,6 +53,11 @@ Use fresh work directories. The recorded full runs took about 19.4 and 8.0 hours
 python visualization/generate_all_visualizations.py --benchmark all --source reference --output-dir ./outputs --dpi 200 --fps 4
 python visualization/generate_all_visualizations.py --benchmark Case_3 --source reference --output-dir ./outputs_c3 --normalize-energy --no-mesh-overlay
 \end{lstlisting}
+For explicitly extracted results, choose one benchmark and provide a work directory:
+\begin{lstlisting}[language=bash]
+python visualization/generate_all_visualizations.py --benchmark Case_3 --source workdir --results-dir ./extracted_results --output-dir ./plots
+\end{lstlisting}
+See \texttt{visualization/WORKDIR\_FORMAT.md} for the manifest and signed chronological load--displacement CSV columns. Missing data are reported; this interface does not yet extract live Abaqus results or establish solver acceptance.
 \section{Diagnostics and Failure Codes}
 \begin{itemize}
   \item Exit 2: Missing Python dependency or invalid CLI arguments.

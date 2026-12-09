@@ -48,3 +48,29 @@ def plot_element_count_evolution(cycle_stats, out_png, title, dpi=180):
     fig.savefig(out_png, dpi=dpi)
     plt.close(fig)
     return out_png
+
+
+def plot_load_displacement(rows, out_png, title, dpi=180):
+    """Plot ordered solver samples without sorting, smoothing or changing signs."""
+    if not rows:
+        raise ValueError("Load-displacement data are empty")
+    u, force = [], []
+    for index, row in enumerate(rows):
+        try:
+            x, y = float(row["u2_rp_mm"]), float(row["rf2_rp_kN"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError("Invalid load-displacement row %d" % (index + 1)) from exc
+        if not (np.isfinite(x) and np.isfinite(y)):
+            raise ValueError("Non-finite load-displacement value at row %d" % (index + 1))
+        u.append(x); force.append(y)
+    fig, ax = plt.subplots(figsize=(6.8, 4.3), dpi=dpi)
+    ax.plot(u, force, linewidth=1.2)
+    ax.set_xlabel("Reference-point displacement u2 (mm)")
+    ax.set_ylabel("Reference-point reaction RF2 (kN; signed)")
+    ax.set_title(title)
+    ax.grid(True, alpha=0.3)
+    fig.tight_layout()
+    os.makedirs(os.path.dirname(out_png), exist_ok=True)
+    fig.savefig(out_png, dpi=dpi)
+    plt.close(fig)
+    return out_png

@@ -1,5 +1,8 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
+## In-progress results visualization (2026-12-09)
+- Added chronological signed load-displacement plots and explicit work-directory validation. Synthetic four-case tests exercise the input format; an archived Case 3 curve was plotted without reordering. No live result extractor or numerical acceptance is implied.
+
 ## In-progress conventional reference recovery (2026-12-09)
 - Recovered hash-matched historical reference decks for all four cases and paired UELs; archived them losslessly for standalone staging. Case 3 uses the distinct narrow-band 1425269 reference. Test-double verification only; no new solver execution.
 

@@ -33,3 +33,5 @@ python run_benchmark.py --benchmark Case_4 --mode conventional --cpus 1 --workdi
 ```
 
 Use a fresh work directory for each run.
+
+Work-directory visualization supports explicitly extracted frame manifests and chronological reaction data; see [WORKDIR_FORMAT.md](visualization/WORKDIR_FORMAT.md). Automatic live Abaqus result extraction is not yet qualified.
