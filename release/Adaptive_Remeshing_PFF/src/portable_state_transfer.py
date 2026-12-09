@@ -31,11 +31,11 @@ def canonical_mesh_fingerprint(nodes, quads, tris, tol=1.0e-6):
     return h.hexdigest().upper()
 
 
-def transfer_gp_history_portable(donor_nodes, donor_quads, donor_tris, donor_h_gp, recv_nodes, recv_quads, recv_tris):
+def transfer_gp_history_portable(donor_nodes, donor_quads, donor_tris, donor_h_gp, recv_nodes, recv_quads, recv_tris, **transfer_options):
     """Standalone wrapper around frozen isoparametric_gp_transfer.py (6B421EB1...)."""
     donor_mesh = {"nodes": donor_nodes, "quads": donor_quads, "tris": donor_tris}
     recv_mesh = {"nodes": recv_nodes, "quads": recv_quads, "tris": recv_tris}
-    return gp_engine.transfer_gp_history_isoparametric(donor_mesh, donor_h_gp, recv_mesh)
+    return gp_engine.transfer_isoparametric_gp_history(donor_mesh, donor_h_gp, recv_mesh, **transfer_options)
 
 
 def verify_standalone_imports():

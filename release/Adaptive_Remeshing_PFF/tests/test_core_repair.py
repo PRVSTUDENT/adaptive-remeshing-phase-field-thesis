@@ -30,6 +30,27 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
             p = subprocess.run([sys.executable, '-I', '-c', code, os.path.join(ROOT, 'src')], cwd=td, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, p.stderr)
 
+    def test_history_transfer_preserves_same_mesh_gp_values(self):
+        sys.path.insert(0, os.path.join(ROOT, 'src'))
+        import portable_state_transfer as transfer
+        nodes = {1:(0.,0.), 2:(1.,0.), 3:(1.,1.), 4:(0.,1.)}
+        quads = {1:(1,2,3,4)}
+        history = {(1,1):1.0, (1,2):2.0, (1,3):3.0, (1,4):4.0}
+        result = transfer.transfer_gp_history_portable(nodes, quads, {}, history, nodes, quads, {}, slit_y=0.5, slit_a0=0.5)
+        self.assertEqual(result['transferred_history_dict'], history)
+
+    def test_history_transfer_to_refined_mesh_preserves_constant_field(self):
+        sys.path.insert(0, os.path.join(ROOT, 'src'))
+        import portable_state_transfer as transfer
+        import conformal_f1852_remesher as remesh
+        nodes = {1:(0.,0.), 2:(1.,0.), 3:(1.,1.), 4:(0.,1.)}
+        quads = {1:(1,2,3,4)}
+        history = {(1,i):2.0 for i in range(1,5)}
+        receiver = remesh.refine_mesh_conformal_once(nodes, quads, {}, [1], {n:1.0 for n in nodes})
+        result = transfer.transfer_gp_history_portable(nodes, quads, {}, history, receiver['nodes'], receiver['quads'], receiver['tris'], bin_size=1.0, slit_y=-10.0, slit_a0=-10.0)
+        self.assertEqual(len(result['transferred_history_dict']), 16)
+        self.assertTrue(all(abs(v - 2.0) < 1e-12 for v in result['transferred_history_dict'].values()))
+
     def test_adaptive_does_not_launch_single_solver_as_workflow(self):
         with tempfile.TemporaryDirectory() as td, mock.patch.object(run_benchmark.shutil, 'which', return_value='abaqus'), mock.patch.object(run_benchmark.subprocess, 'run') as launch:
             self.assertEqual(run_benchmark.run_solver_mode('Case_1','historical','adaptive',td,1,'abaqus',None),7)
