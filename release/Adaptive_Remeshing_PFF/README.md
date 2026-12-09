@@ -35,3 +35,5 @@ python run_benchmark.py --benchmark Case_4 --mode conventional --cpus 1 --workdi
 Use a fresh work directory for each run.
 
 Work-directory visualization supports explicitly extracted frame manifests and chronological reaction data; see [WORKDIR_FORMAT.md](visualization/WORKDIR_FORMAT.md). Automatic live Abaqus result extraction is not yet qualified.
+
+The archived Case 3 donor-to-receiver mapping can be independently compared with externally supplied authentic artifacts using `tools/audit_case3_mapping.py`; see `SUPERVISOR_PACKAGE_CASE3_MAPPING_AUDIT.json`. A previously observed disjoint-triangle history-mapping failure is rejected by the portable fail-closed wrapper; the raw engine and live qualification limitations are documented in `KNOWN_LIMITATIONS.md`.

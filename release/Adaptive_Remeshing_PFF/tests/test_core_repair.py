@@ -37,11 +37,39 @@ assert all(v >= 0. for v in out["d_by_nid"].values())
         with self.assertRaises(ValueError):
             extract_and_validate_manifold_boundary_loops(nodes, {}, {1:(1,2,3), 2:(2,1,4), 3:(1,2,5)})
 
+    def test_causal_halo_marks_only_near_measured_damage(self):
+        sys.path.insert(0, os.path.join(ROOT, 'src'))
+        import conformal_f1852_remesher as remesh
+        nodes={1:(0.,0.),2:(1.,0.),3:(1.,1.),4:(0.,1.),5:(2.,0.),6:(2.,1.),7:(5.,0.),8:(6.,0.),9:(6.,1.),10:(5.,1.)}
+        quads={1:(1,2,3,4),2:(2,5,6,3),3:(7,8,9,10)}
+        damage={i:0. for i in nodes};damage[1]=1.
+        base=remesh.evaluate_f1852_marking(nodes,quads,{},damage,l0_mm=.285)
+        halo=remesh.evaluate_f1852_marking(nodes,quads,{},damage,l0_mm=.285,causal_halo_radius_mm=2.,halo_h_target_mm=.1425)
+        self.assertIn(1,base['marked_elements'])
+        self.assertNotIn(2,base['marked_elements'])
+        self.assertIn(2,halo['halo_marked_elements'])
+        self.assertNotIn(3,halo['marked_elements'])
+
+    def test_disjoint_receiver_triangle_must_not_silently_extrapolate_history(self):
+        """The qualified wrapper must reject a disjoint receiver triangle."""
+        sys.path.insert(0, os.path.join(ROOT, 'src'))
+        import portable_state_transfer as transfer
+        donor={1:(0.,0.),2:(1.,0.),3:(0.,1.)}; recv={11:(10.,10.),12:(11.,10.),13:(10.,11.)}
+        with self.assertRaises(ValueError):
+            transfer.transfer_gp_history_portable(donor,{}, {1:(1,2,3)}, {(1,1):2.}, recv,{}, {2:(11,12,13)},slit_y=-10.,slit_a0=-10.,bin_size=1.)
+
     def test_history_transfer_requires_explicit_slit_geometry(self):
         sys.path.insert(0, os.path.join(ROOT, 'src'))
         import portable_state_transfer as transfer
         with self.assertRaises(TypeError):
             transfer.transfer_gp_history_portable({}, {}, {}, {}, {}, {}, {})
+
+    def test_missing_donor_triangle_history_fails(self):
+        sys.path.insert(0, os.path.join(ROOT, 'src'))
+        import portable_state_transfer as transfer
+        nodes={1:(0.,0.),2:(1.,0.),3:(0.,1.)}; tris={1:(1,2,3)}
+        with self.assertRaises((ValueError, KeyError)):
+            transfer.transfer_gp_history_portable(nodes,{},tris,{},nodes,{},tris,slit_y=-10.,slit_a0=-10.,bin_size=1.)
 
     def test_history_transfer_preserves_same_mesh_gp_values(self):
         sys.path.insert(0, os.path.join(ROOT, 'src'))

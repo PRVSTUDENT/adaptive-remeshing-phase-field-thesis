@@ -1,5 +1,9 @@
 # Changelog (`Adaptive_Remeshing_PFF`)
 
+## In-progress Case 3 mapping parity (2026-12-09)
+- Restored the causal halo from the recorded Package 312 remesher, preserving numerical function syntax trees, and reproduced the historical donor-to-receiver mesh and mapped fields offline.
+- Preserved the disjoint-triangle extrapolation failure and routed the portable API through the recorded Package 297 R2 fail-closed wrapper; offline parity and rejection tests pass. Production transfer remains unqualified pending independent review and live validation.
+
 ## In-progress results visualization (2026-12-09)
 - Added chronological signed load-displacement plots and explicit work-directory validation. Synthetic four-case tests exercise the input format; an archived Case 3 curve was plotted without reordering. No live result extractor or numerical acceptance is implied.
 

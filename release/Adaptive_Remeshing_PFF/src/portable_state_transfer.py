@@ -16,6 +16,7 @@ if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 
 import isoparametric_gp_transfer as gp_engine
+from qualified_history_transfer import transfer_gp_history as qualified_transfer_gp_history
 
 
 def canonical_mesh_fingerprint(nodes, quads, tris, tol=1.0e-6):
@@ -39,9 +40,17 @@ def transfer_gp_history_portable(donor_nodes, donor_quads, donor_tris, donor_h_g
     """
     donor_mesh = {"nodes": donor_nodes, "quads": donor_quads, "tris": donor_tris}
     recv_mesh = {"nodes": recv_nodes, "quads": recv_quads, "tris": recv_tris}
-    return gp_engine.transfer_isoparametric_gp_history(
-        donor_mesh, donor_h_gp, recv_mesh, slit_y=slit_y, slit_a0=slit_a0, **transfer_options
+    if "return_audit" in transfer_options:
+        raise ValueError("The portable wrapper always returns an audit")
+    transferred, audit = qualified_transfer_gp_history(
+        donor_mesh, donor_h_gp, recv_mesh, slit_y=slit_y, slit_a0=slit_a0,
+        return_audit=True, **transfer_options
     )
+    grouped = {eid: [transferred[(eid, gp)] for gp in range(1, 5)] for eid in recv_quads}
+    grouped.update({eid: [transferred[(eid, 1)]] for eid in recv_tris})
+    return {"status": "TRANSFER_COMPLETE", "transferred_history": grouped,
+            "transferred_history_dict": transferred,
+            "exceptional_mapping_count": audit["fallback_total_count"], **audit}
 
 
 def verify_standalone_imports():

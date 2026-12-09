@@ -7,3 +7,5 @@
 
 5. **Adaptive CLI unavailable:** `--mode adaptive` fails closed until an end-to-end adaptive controller is implemented and qualified. The packaged remesher and transfer primitives alone do not constitute a complete workflow.
 6. **Conventional CLI:** all four cases stage hash-matched historical inputs and their recorded UEL pairings; standalone live runs remain unexecuted. Case 3 is the narrow-band 1425269 reference (l0=0.285 mm, Gc=0.00228 kN/mm), distinct from full-area 1425066. Historical Case 2 and 4 full runs consumed about 19.4 and 8.0 hours, respectively.
+
+7. **GP history containment:** the frozen raw shared engine can silently extrapolate a receiver triangle outside the donor domain. The portable API now routes through the previously used Package 297 R2 fail-closed wrapper, which rejects this synthetic case and missing donor history. Case 3 historical mapping parity is verified offline; independent review and live four-case qualification remain open. Direct calls to the raw engine bypass this guard.
