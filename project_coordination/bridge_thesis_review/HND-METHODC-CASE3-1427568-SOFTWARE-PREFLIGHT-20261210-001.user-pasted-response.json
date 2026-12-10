@@ -1,0 +1,83 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-SOFTWARE-PREFLIGHT-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-CONSISTENT-NEWTON-SOFTWARE-PREFLIGHT-20261210",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "d951dc844bd7e80083f5b32b8797825c5bfe1142",
+  "independently_retrieved_main_head": "fb74d06dddd607691d24d7122c51def635b025b6",
+  "decision": "APPROVE",
+  "approval_scope": "PARTIAL_SOFTWARE_PREFLIGHT_ACCEPTANCE_AND_BOUNDED_STAGE_A_B_DIAGNOSTIC_ONLY",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "provenance": "USER_RELAYED_MANUAL_PASTE (not dispatcher-authenticated outer response)",
+  "transport_reconciliation": {
+    "previous_response_valid": false,
+    "previous_response_classification": "OFF_SCOPE_NON_JSON_RESPONSE",
+    "agent_rejection_correct": true,
+    "automatic_replay_authorized": false
+  },
+  "overnight_hpc_campaign": {
+    "user_authorization": "REGISTERED_PENDING_QUALIFICATION",
+    "registration_commit": "fb74d06dddd607691d24d7122c51def635b025b6",
+    "cumulative_pbs_submissions": 138,
+    "user_authorized_additional_submission_cap": 4,
+    "user_authorized_cumulative_cap": 142,
+    "additional_pbs_approved_for_immediate_submission": 0,
+    "qualified_job_ids": [],
+    "actual_jobs_submitted": 0
+  },
+  "next_experiment": {
+    "operation_id": "METHOD-C-CASE3-1427568-STAGE-A-B-JACOBIAN-QUALIFICATION-20261210",
+    "type": "BOUNDED_LOCAL_PHYSICAL_JACOBIAN_DIAGNOSTIC",
+    "authorization": "CONDITIONAL_APPROVE_STAGE_A_AND_STAGE_B_ONLY",
+    "mandatory_pre_execution_corrections": [
+      "Create an explicit Stage A/B-only execution boundary that prevents entry into Stage C, D or production continuation.",
+      "Use the existing per-Gauss-point branch identities and demonstrate derivative consistency on smooth and switching branches. Record the selected generalized or directional derivative and do not silently discard switching evidence.",
+      "Preserve the original derivative tolerances. An inconclusive derivative check must remain inconclusive rather than being promoted to a pass.",
+      "Use a registered attempt-specific output location. Finalize the evidence JSON before calculating its manifest hash.",
+      "Persist assembly and execution counters on every termination path and enforce the walltime limit with a local watchdog.",
+      "Use a targeted synthetic test of the actual callable derivative-classification logic, including equal aggregate counts with different branch memberships and a known nonsmooth switching case.",
+      "Authenticate the unchanged immutable inputs and reconcile the live review transaction and session ownership."
+    ],
+    "execution_limits": {
+      "maximum_pre_execution_correction_batches": 1,
+      "maximum_targeted_test_suite_executions": 2,
+      "maximum_total_test_wall_seconds": 120,
+      "maximum_stage_A_B_physical_attempts": 1,
+      "maximum_stage_A_B_wall_seconds": 600,
+      "maximum_residual_and_jacobian_assembly_calls": 200,
+      "maximum_phase_preflight_iterations": 500,
+      "maximum_stage_C_coupled_newton_iterations": 0,
+      "maximum_coupled_linear_solves": 0,
+      "additional_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138,
+      "automatic_retry": false,
+      "restart_from_diagnostic_arrays": false
+    },
+    "allowed_terminal_classifications": [
+      "STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW",
+      "FAIL_PREDECESSOR_REPRODUCTION",
+      "FAIL_COUPLED_JACOBIAN_VERIFICATION",
+      "JACOBIAN_VERIFICATION_INCONCLUSIVE",
+      "FAIL_EXECUTION_LIMIT",
+      "EXCEPTION"
+    ]
+  },
+  "immutable_hash_clarification": {
+    "authoritative_frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+  },
+  "next_instruction_to_antigravity": "Preserve the rejected bridge response and reconcile this manually relayed independent review. Accept the demonstrated partial software corrections, but do not claim all R01-R10 are resolved. Proceed with one narrowly scoped Stage A/B qualification operation if the PC remains available and ownership is valid. Correct only the mandatory pre-execution derivative-verification and evidence-integrity safeguards. Use the authoritative frozen UEL SHA-256 244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696. Stop before Stage C. Preserve and publish the complete derivative evidence for independent review. Do not submit any overnight PBS jobs until a concrete scientific configuration, exact execution manifest, resource qualification and matching review establish readiness. Preserve the registered four-submission budget without consuming it.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the consistent-history coupled Jacobian satisfies residual equivalence and branch-aware directional derivative verification at the authenticated increment-16 target after the partial software-preflight corrections.",
+    "expected_numerical_result": "One bounded, independently reviewable Stage A/B result establishing either verified coupled tangent readiness or a specific derivative-verification obstruction, with unchanged physical inputs, complete counters and preserved artifact integrity.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "goal_complete": false
+}
