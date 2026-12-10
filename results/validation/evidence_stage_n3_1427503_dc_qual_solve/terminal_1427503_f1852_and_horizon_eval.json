@@ -1,0 +1,106 @@
+{
+  "schema": "CASE3_1427503_TERMINAL_F1852_AND_HORIZON_EVAL_V1",
+  "checkpoint": {
+    "job_id": "1427503.mmaster02",
+    "step": 2,
+    "increment": 11,
+    "physical_u2_mm": 0.045636140991636376,
+    "rf2_kn": 3.0459752899302504,
+    "connected_tip_x_mm": 14.5337866375,
+    "inp_sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504"
+  },
+  "f1852_evaluation": {
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "selected_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+    "hold_elements_ge_0p5": 607,
+    "terminal_elements_ge_0p5": 633,
+    "newly_core_ge_0p5_count": 26,
+    "newly_core_max_h_eq_mm": 0.1118582233653715,
+    "newly_core_max_h_eq_over_l0": 0.39248499426446143,
+    "all_core_max_h_eq_mm": 0.11237914171903375,
+    "all_core_max_h_eq_over_l0": 0.394312777961522,
+    "core_elements_marked_under_f1852": 0,
+    "connected_broken_hold_count": 534,
+    "connected_broken_terminal_count": 552,
+    "newly_connected_broken_count": 18,
+    "newly_connected_broken_max_h_eq_over_l0": 0.39248499426446143,
+    "no_halo_marked_count": 4,
+    "newly_marked_no_halo_from_hold": 4,
+    "causal_3mm_halo_marked_count": 243,
+    "causal_3mm_total_marked_count": 247,
+    "no_halo_marked_details": [
+      {
+        "eid": 8451,
+        "center_mm": [
+          15.49439136875,
+          69.9515512859375
+        ],
+        "h_eq_mm": 0.24199143273320997,
+        "h_eq_over_l0": 0.8490927464323158,
+        "elem_max_d_hold": 0.08130436797934482,
+        "elem_max_d_term": 0.10616725758953231,
+        "elem_mean_d_term": 0.08955458500566905
+      },
+      {
+        "eid": 8481,
+        "center_mm": [
+          15.489275084375,
+          69.6946569328125
+        ],
+        "h_eq_mm": 0.24421729990314006,
+        "h_eq_over_l0": 0.8569028066776845,
+        "elem_max_d_hold": 0.08238483061546088,
+        "elem_max_d_term": 0.10857757876950491,
+        "elem_mean_d_term": 0.09325193410845352
+      },
+      {
+        "eid": 8482,
+        "center_mm": [
+          15.478804928125001,
+          69.4367445484375
+        ],
+        "h_eq_mm": 0.24898138747237958,
+        "h_eq_over_l0": 0.8736189034118582,
+        "elem_max_d_hold": 0.08238483061546088,
+        "elem_max_d_term": 0.10857757876950491,
+        "elem_mean_d_term": 0.09165195560026242
+      },
+      {
+        "eid": 8485,
+        "center_mm": [
+          15.468334771875,
+          69.1788321640625
+        ],
+        "h_eq_mm": 0.25365601322137465,
+        "h_eq_over_l0": 0.8900210990223673,
+        "elem_max_d_hold": 0.07915956889853844,
+        "elem_max_d_term": 0.10210210509733461,
+        "elem_mean_d_term": 0.08508074606806372
+      }
+    ]
+  },
+  "halo_provenance_and_activation": {
+    "original_769_halo_membership_status": "MISSING",
+    "reconstructed_halo_status": "RECONSTRUCTED_NOT_INDEPENDENTLY_AUTHENTICATED",
+    "reconstructed_halo_count": 769,
+    "reconstructed_halo_broken_at_hold": 148,
+    "reconstructed_halo_broken_at_terminal": 148,
+    "reconstructed_halo_newly_broken_elements": [],
+    "newly_connected_broken_in_reconstructed_halo_count": 0,
+    "note": "Original 769-element halo membership remains MISSING. Reconstructed 769-element receiver set (labeled RECONSTRUCTED_NOT_INDEPENDENTLY_AUTHENTICATED) spans parent-refined elements near x<=14.36 mm plus outer halo rings; all 18 newly connected-broken elements in 1427503 reside in pre-existing Cycle-1/Cycle-2 or descendant transition elements already refined in N3_EARLY_R1 (h_eq/l0 <= 0.3925)."
+  },
+  "reference_horizon_reconciliation": {
+    "n1_ctrl_job_id": "1427145.mmaster02",
+    "n1_ctrl_terminal_u2_mm": 0.0724030547177997,
+    "n1_ctrl_terminal_rf2_kN": 3.8682086,
+    "current_1427503_u2_mm": 0.045636140991636376,
+    "proposed_extended_u2_mm": 0.05063614099163637,
+    "remaining_to_n1_ctrl_terminal_mm": 0.026766913726163327,
+    "proposed_segment_within_n1_ctrl_horizon": true
+  },
+  "scientific_decision": {
+    "immediate_cycle4_remesh_indicated": false,
+    "recommended_next_stage": "N3_EARLY_R1_DC_EXTENDED_CONTINUATION",
+    "rationale": "Using the unchanged F1852 element measure h_eq = sqrt(area): 0 of 633 active core (d_max >= 0.5) elements are marked (all core h_eq/l0 <= 0.3943; newly connected broken h_eq/l0 <= 0.3925), and only 4 peripheral transition Q4s at x ~ 15.49 mm (d_max in [0.1059, 0.1095], >0.95 mm ahead of tip) exceed h_tgt. Immediate Cycle-4 remeshing is NOT yet triggered; the next scientifically justified stage is N3_EARLY_R1_DC_EXTENDED_CONTINUATION (+0.005 mm -> U2 = 0.05063614 mm, still bounded inside N1_CTRL horizon U2 = 0.07240305 mm) with chronological F1852 evaluation at every accepted state."
+  }
+}

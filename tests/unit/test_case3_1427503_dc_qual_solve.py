@@ -75,6 +75,8 @@ def test_1427503_reference_parity_and_compact_npz():
     assert abs(cmps["Substep5_Terminal"]["tip_x_diff_mm"]) == 0.0
     assert cmps["Substep4"]["interpolation_is_diagnostic_only"] is True
     assert cmps["Substep4"]["bracket_keys"] == [[2, 9], [2, 10]]
+    assert abs(cmps["Substep4"]["interp_weight"] - (0.8 - 0.775) / (0.8875 - 0.775)) < 1.0e-12
+    assert abs(audit["increments"][-2]["t_step2"] - 0.8875) < 1.0e-10
 
     zp = np.load(EV_DIR / "production_1427503_states_compact.npz")
     z5 = np.load(S45_EV / "substep5_1427382_accepted.npz")
@@ -96,3 +98,8 @@ def test_1427503_figures_and_report_exist():
         assert p.exists()
         assert _sha256_upper(p) == item["sha256"]
     assert REPORT.exists()
+    f1852_eval = json.loads((EV_DIR / "terminal_1427503_f1852_and_horizon_eval.json").read_text(encoding="utf-8"))
+    assert f1852_eval["f1852_evaluation"]["core_elements_marked_under_f1852"] == 0
+    assert f1852_eval["f1852_evaluation"]["all_core_max_h_eq_over_l0"] <= 0.5
+    assert f1852_eval["scientific_decision"]["immediate_cycle4_remesh_indicated"] is False
+    assert f1852_eval["scientific_decision"]["recommended_next_stage"] == "N3_EARLY_R1_DC_EXTENDED_CONTINUATION"

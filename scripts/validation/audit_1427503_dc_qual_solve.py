@@ -58,9 +58,9 @@ EXPECTED_HASHES = {
     "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.fil": (RAW_FIL, "F684571BB8E822800D10D3E5364A1F599735716FB71060F085A37D15446D8714"),
     "uel_rollback_snapshots.csv": (RAW_SNAP, "CF7054D57EC183A216035DF5954B77053F25ABEEF5E3BC67579A658E37F19689"),
     "odb_extracted_1427503.json": (RAW_ODB_JSON, "EA569C3EC49C76D89610522BAE75D84F0BC807492293970DE40B45BB55A1BDE7"),
-    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.sta": (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.sta", "DE9BF2F638A3CB3FF483F1C0DB5B2874B538A4F9C6C5630323BE8B72F4531D56"),
-    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.dat": (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.dat", "19B18F087F02D1D155DBCDB386E5891E5B857872441EA06A3BEB03E1DBF6042F"),
-    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.msg": (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.msg", "4C2ACA7CDB64DE84FDFB5181F7A1EB195E10970162A6420FA2369E02A9BCE50D"),
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.sta": (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_sta.txt", "DE9BF2F638A3CB3FF483F1C0DB5B2874B538A4F9C6C5630323BE8B72F4531D56"),
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.dat": (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_dat.txt", "19B18F087F02D1D155DBCDB386E5891E5B857872441EA06A3BEB03E1DBF6042F"),
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.msg": (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_msg.txt", "4C2ACA7CDB64DE84FDFB5181F7A1EB195E10970162A6420FA2369E02A9BCE50D"),
     "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_exec_record.json": (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_exec_record.json", "D9860AF9A265DC411EBCD6BAA805966A9B01C2E8067E5DA5457BE3062CF9A323"),
     "uel_u5_state_audit.csv": (EV_DIR / "uel_u5_state_audit.csv", "2A0C04EA35372DCFE8F59972B8BDFD9D445ADE3EF1A01604522F13A4764928E1"),
     "uel_commit_rollback_audit.csv": (EV_DIR / "uel_commit_rollback_audit.csv", "EAA43AC001EB0BC0A0BB98102C0F720BDE76B21ED83D308F687F24E90019CC3F"),
@@ -436,11 +436,11 @@ def main():
     exec_rec = json.loads((EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_exec_record.json").read_text(encoding="utf-8"))
     assert exec_rec["returncode"] == 0
     assert exec_rec["unique_accepted_increments_observed"] == 12
-    msg_txt = (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.msg").read_text(encoding="utf-8")
+    msg_txt = (EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_msg.txt").read_text(encoding="utf-8")
     assert "THE ANALYSIS HAS BEEN COMPLETED" in msg_txt
     assert "0  ERROR MESSAGES" in msg_txt
-    sta_rows = parse_sta(EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.sta")
-    dat_rp = parse_dat_rp_outputs(EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.dat")
+    sta_rows = parse_sta(EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_sta.txt")
+    dat_rp = parse_dat_rp_outputs(EV_DIR / "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_dat.txt")
     odb_raw = json.loads(RAW_ODB_JSON.read_text(encoding="utf-8"))
 
     with open(EV_DIR / "uel_commit_rollback_audit.csv", "r", encoding="utf-8") as fh:
@@ -639,7 +639,10 @@ def main():
         av = c45._active_codes(d_full, lam_full, lb_uel_full, pidx)
         counts = c45._active_counts(av)
 
-        t_step2 = 0.0 if f_step == 1 else float(dat_row["step_time"])
+        # Use full-precision normalized time u2_incr_fil / 0.0005 (avoids 3-sig-fig .dat rounding e.g. 0.888 vs exact 0.8875)
+        t_step2 = 0.0 if f_step == 1 else float(u2_incr_fil / 0.0005)
+        t_step2_uel = 0.0 if f_step == 1 else float(uel_e_row["StepTime"])
+        assert abs(t_step2 - t_step2_uel) <= 1.0e-7, (t_step2, t_step2_uel)
         odb_rf2 = float(odb_fr["RF"][1])
         odb_u2 = float(odb_fr["U"][1])
 
