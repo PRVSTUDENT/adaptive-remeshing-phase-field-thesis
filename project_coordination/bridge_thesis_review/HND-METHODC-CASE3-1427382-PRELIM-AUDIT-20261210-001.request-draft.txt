@@ -1,0 +1,56 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427382-PRELIM-AUDIT-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-AUDIT-20261210",
+  "title": "Case 3 1427382 partial scientific outcome and next audit",
+  "commit_sha": "04e0311152b3ec8e2c9d60ff17c2ab02bb811816",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Why does the accepted Riks path reverse from the tensile maximum into negative displacement and force, and are all transferred and committed histories correct?",
+    "expected_numerical_result": "Independently assess the bounded evidence and specify remaining audits and scientific acceptance criteria without approving a solver change or PBS execution.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {
+      "repository_path": "docs/validation/METHOD_C_CASE3_1427382_PRELIMINARY_BRANCH_AUDIT.md",
+      "sha256": "E510A6B35873358189E6BD9884099C8CC6DA4DBC6C9E79226533449A3F0FA2B0",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/04e0311152b3ec8e2c9d60ff17c2ab02bb811816/docs/validation/METHOD_C_CASE3_1427382_PRELIMINARY_BRANCH_AUDIT.md"
+    },
+    {
+      "repository_path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/trajectory_1427382_codex_summary.json",
+      "sha256": "21F0FC4E402C71FC8E6405D3D17BA6A276102CCD22D4D3218F17A4D4B578ED97",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/04e0311152b3ec8e2c9d60ff17c2ab02bb811816/results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/trajectory_1427382_codex_summary.json"
+    },
+    {
+      "repository_path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/selected_fields_1427382_codex_summary.json",
+      "sha256": "CE4C8E37DDA6612855CAFE3BCDEE88608B79DD06076CF399B9EE506E83E3E266",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/04e0311152b3ec8e2c9d60ff17c2ab02bb811816/results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/selected_fields_1427382_codex_summary.json"
+    },
+    {
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_selected_damage_codex.png",
+      "sha256": "526C4967F2DDECF9A7C1B0FE9646A9F9BE5A40BBDC0E5E61E5CDDF11878DB41D",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/04e0311152b3ec8e2c9d60ff17c2ab02bb811816/results/figures/method_c_case3_n3_res/fig_1427382_selected_damage_codex.png"
+    },
+    {
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_trajectory_codex.png",
+      "sha256": "CEC41AE788ED28066953ED0AA3FD12B60677DA5CC3D2A57CC47D18FFBD6B1540",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/04e0311152b3ec8e2c9d60ff17c2ab02bb811816/results/figures/method_c_case3_n3_res/fig_1427382_trajectory_codex.png"
+    }
+  ],
+  "scheduler": {
+    "job_id": "1427382.mmaster02",
+    "exit_status": 0,
+    "termination": "450 increment limit; target tensile horizon not reached",
+    "cumulative_pbs_submissions": 133,
+    "additional_submissions_authorized": 0
+  },
+  "evidence_summary": "Hold RF2 -0.5940803% against donor. ODB confirms physical reversal. At increment 48 connected crack tip advanced 1.248896 mm with 26 new 769-halo activations. Reversed-loading segment is retained, not counted as tensile progress. 451 accepted increments matched 451 unique commit events; 35 rollback and restore records each. Overlay state comparisons sampled only; direct GP history law, seven live Hold residuals, donor-to-Hold no-healing, detailed rollback validation and wake node 1001610 remain unverified. Full-horizon acceptance is not claimed.",
+  "requested_next_operation": "Review the figures and linked numerical evidence, identify scientific errors or missing controls, and specify a bounded zero-new-PBS audit to resolve branch causation and the missing GP, donor, rollback, energy and wake evidence. No change to solver, UEL, thresholds, or resources is authorized.",
+  "resources": "Existing local and read-only cluster analysis only; zero PBS; serial unless separately reviewed.",
+  "response_instruction": "Return exactly one json-fenced JSON response with no surrounding prose, following canonical bridge rules."
+}

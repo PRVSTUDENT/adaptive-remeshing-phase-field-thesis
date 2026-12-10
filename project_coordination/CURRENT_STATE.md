@@ -1,3 +1,7 @@
+## 10 December: bridge dispatch held pending PAD runtime reconciliation
+
+`HND-METHODC-CASE3-1427382-PRELIM-AUDIT-20261210-001` is a validated dry-run draft, NOT PUBLISHED; no request.ready was created. Two PAD.RobotV3 processes (4104 and 10692) were observed under the same designer; whether they are duplicate consumers is unresolved. The Computer Use node_repl helper is unavailable in this session. Reconcile to one appropriate bridge runtime before guarded publication; do not resend any pending transaction. Cumulative PBS 133; goal OPEN.
+
 ## 10 December: 1427382 preliminary branch audit (Codex; master goal OPEN; cumulative PBS 133)
 
 Owner-authorized stale AGY session recovery; original bytes preserved in `project_coordination/sessions/20261210T092255Z_agy_session_before_codex_recovery.json`. Job 1427382 completed Exit 0 at the 450 increment limit; the intended tensile horizon was not reached. Hold force -0.5941% versus donor; ODB confirms positive LPF peak at increment 48 and subsequent reversal through zero total displacement at 183. Connected front +1.248896 mm and 26 new causal halo activations by 48. See `docs/validation/METHOD_C_CASE3_1427382_PRELIMINARY_BRANCH_AUDIT.md` for limits and outstanding GP/history/residual/rollback audits. No new PBS submissions. Independent review pending.
