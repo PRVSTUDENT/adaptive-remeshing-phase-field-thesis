@@ -1,0 +1,60 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-PROJECTION-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-PROJECTION-AUDIT-20261210",
+  "title": "Case 3 original projection audit and unexecuted batch-release proposal",
+  "commit_sha": "083e3f95960fd6b0c0985281da26fe3ee15b3758",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Can a future batch-release diagnostic preserve the original UEL near-equality operator while exposing the distribution of projected violations?",
+    "expected_numerical_result": "Review read-only projection evidence and the unexecuted proposed algorithm before authorizing any numerical solve.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/083e3f95960fd6b0c0985281da26fe3ee15b3758/docs/validation/METHOD_C_CASE3_1427568_PROJECTION_AUDIT.md",
+      "repository_path": "docs/validation/METHOD_C_CASE3_1427568_PROJECTION_AUDIT.md",
+      "sha256": "0A57A9E152A9AA62F262C2B1385AF52A6B6D4BE220D91413241856362909E4CD",
+      "http_status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/083e3f95960fd6b0c0985281da26fe3ee15b3758/docs/validation/METHOD_C_CASE3_1427568_BATCH_RELEASE_PROPOSAL.md",
+      "repository_path": "docs/validation/METHOD_C_CASE3_1427568_BATCH_RELEASE_PROPOSAL.md",
+      "sha256": "88AD31D48FA5441CABCFDAFCEBB89E5C5158F2B61AAE503056DDC3651053080D",
+      "http_status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/083e3f95960fd6b0c0985281da26fe3ee15b3758/results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_projection_audit.json",
+      "repository_path": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_projection_audit.json",
+      "sha256": "6CF3C38E00618ABD6EB78A7AB1A9C44C4DF15C6A14BB5B8E960149735863B3CC",
+      "http_status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/083e3f95960fd6b0c0985281da26fe3ee15b3758/scripts/validation/diagnose_1427568_working_set.py",
+      "repository_path": "scripts/validation/diagnose_1427568_working_set.py",
+      "sha256": "DFDFEAB6326B9561E75D1D7D62D1A2950FE7B4B564672487F6752E1C9B907407",
+      "http_status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/083e3f95960fd6b0c0985281da26fe3ee15b3758/results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_working_set.json",
+      "repository_path": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_working_set.json",
+      "sha256": "2FDC294B0DC85B056A1B8940D3AB8B1684CEEE0DA1E7FC9A9574AC743E65021F",
+      "http_status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/083e3f95960fd6b0c0985281da26fe3ee15b3758/results/figures/method_c_case3_n3_res/fig_1427568_working_set.png",
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427568_working_set.png",
+      "sha256": "37A2CC465CD3F5BE9F12AE92FAE1223D62C455727883CAE657A8FF8768340A37",
+      "http_status": 200
+    }
+  ],
+  "prior_review": "WORKING-SET-20261210-001 returned INSUFFICIENT_EVIDENCE; authorized read-only audit and proposal only.",
+  "results": "Original UEL has 43 near-equality DOFs, diagnostic had 41 exact equality DOFs. Extra nodes 1006732 and 1006877 have widths 3.21965e-15 and 2.33147e-15. The first release was node 1006732, contrary to original equality semantics. At its donor state original phi=0 versus box residual -3.21965e-15. No fresh solve; full initial/final violation distributions and final matrix hash remain MISSING. Cumulative PBS 138.",
+  "request": "Review proposed pseudocode and original UEL equality convention, missing evidence and source. Inspect image if accessible. Decide whether a specific bounded future phase-only experiment is justified, with measurable criteria and limits. Master goal OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response with no surrounding prose and all canonical identities."
+}
