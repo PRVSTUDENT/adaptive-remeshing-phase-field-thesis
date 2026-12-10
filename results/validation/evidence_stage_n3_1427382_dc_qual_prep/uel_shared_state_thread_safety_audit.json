@@ -1,0 +1,411 @@
+{
+  "audit_type": "READ_ONLY_UEL_SHARED_STATE_AND_THREAD_SAFETY_AUDIT",
+  "uel_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/f42_mixed_uel_v3_r2_incr_u.for",
+  "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+  "line_count": 1948,
+  "uel_modified": false,
+  "routines": [
+    {
+      "name": "IS_FINITE_DP",
+      "start_line": 36
+    },
+    {
+      "name": "UEXTERNALDB",
+      "start_line": 47
+    },
+    {
+      "name": "UEL",
+      "start_line": 518
+    },
+    {
+      "name": "UMAT",
+      "start_line": 1765
+    },
+    {
+      "name": "DUMP_V3_SNAPSHOT",
+      "start_line": 1838
+    }
+  ],
+  "common_block_declarations": [
+    {
+      "routine": "UEXTERNALDB",
+      "line": 60,
+      "common_block": "CB_STATE_TRANS",
+      "code": "      COMMON /CB_STATE_TRANS/ SV_PHASE_COMMITTED, SV_PHASE_TRIAL,"
+    },
+    {
+      "routine": "UEXTERNALDB",
+      "line": 90,
+      "common_block": "CB_U5_V3",
+      "code": "      COMMON /CB_U5_V3/ SV_NODE_LB_COMMITTED, SV_NODE_UB_COMMITTED,"
+    },
+    {
+      "routine": "UEXTERNALDB",
+      "line": 110,
+      "common_block": "CB_INCR_U_V3",
+      "code": "      COMMON /CB_INCR_U_V3/ SV_U_BASE, SV_D_BASE,"
+    },
+    {
+      "routine": "UEL",
+      "line": 543,
+      "common_block": "CB_STATE_TRANS",
+      "code": "      COMMON /CB_STATE_TRANS/ SV_PHASE_COMMITTED, SV_PHASE_TRIAL,"
+    },
+    {
+      "routine": "UEL",
+      "line": 573,
+      "common_block": "CB_U5_V3",
+      "code": "      COMMON /CB_U5_V3/ SV_NODE_LB_COMMITTED, SV_NODE_UB_COMMITTED,"
+    },
+    {
+      "routine": "UEL",
+      "line": 593,
+      "common_block": "CB_INCR_U_V3",
+      "code": "      COMMON /CB_INCR_U_V3/ SV_U_BASE, SV_D_BASE,"
+    },
+    {
+      "routine": "UMAT",
+      "line": 1786,
+      "common_block": "CB_STATE_TRANS",
+      "code": "      COMMON /CB_STATE_TRANS/ SV_PHASE_COMMITTED, SV_PHASE_TRIAL,"
+    },
+    {
+      "routine": "DUMP_V3_SNAPSHOT",
+      "line": 1852,
+      "common_block": "CB_STATE_TRANS",
+      "code": "      COMMON /CB_STATE_TRANS/ SV_PHASE_COMMITTED, SV_PHASE_TRIAL,"
+    },
+    {
+      "routine": "DUMP_V3_SNAPSHOT",
+      "line": 1882,
+      "common_block": "CB_U5_V3",
+      "code": "      COMMON /CB_U5_V3/ SV_NODE_LB_COMMITTED, SV_NODE_UB_COMMITTED,"
+    }
+  ],
+  "explicit_omp_or_mutex_directives": [],
+  "explicit_omp_or_mutex_count": 0,
+  "hazard_analysis": {
+    "smp_multithread_safety": "NOT_SMP_SAFE",
+    "mpi_domain_decomposition_safety": "NOT_MPI_SAFE",
+    "serial_execution_safety": "VERIFIED_SERIAL_ONLY",
+    "confirmed_smp_data_races_in_UEL": [
+      {
+        "id": "SMP_RACE_01_VERTEX_SWEEP_R_D",
+        "description": "Combined elements (JTYPE=11/13, line 1570) accumulate nodal phase-field residuals across neighboring elements into shared array SWEEP_R_D(SLOT_A) without atomic/critical locks, and JTYPE=5 (line 1750) reads/updates SWEEP_R_D(PHYSIDX) across threads."
+      },
+      {
+        "id": "SMP_RACE_02_SWEEP_SEQUENCE_RESET",
+        "description": "Lines 711-734 check SV_EL_SWEEP_MARK(PHYSIDX)==SWEEP_SEQ and reset SWEEP_SEQ, SWEEP_EL_CNT=0, and zero SWEEP_R_D/SWEEP_PHI across all N_U5_ACTIVE nodes inside parallel element loops. Concurrent UEL threads race on SWEEP_SEQ, wipe peer threads' partial SWEEP_R_D sums, and corrupt SWEEP_EL_CNT (causing spurious LOP=2 SWEEP_EL_CNT != 25288 aborts)."
+      },
+      {
+        "id": "SMP_RACE_03_GLOBAL_SCALARS_AND_INIT",
+        "description": "Unsynchronized read-modify-write on N_EL_INIT_CNT, N_U5_INIT_CNT, N_EL_ACTIVE, N_U5_ACTIVE, MAX_HT_ATTEMPT, CONSTR_FLAG_GLOBAL, COMMIT_STAT_TOL, COMMIT_FEAS_TOL, SNAPSHOT_FLAG."
+      },
+      {
+        "id": "SMP_RACE_04_ELEMENT_LOCAL_WRITES_VS_UMAT_ORDERING",
+        "description": "Within an SMP team, SV_EL_INIT/SV_PHASE_TRIAL/SV_H_TRIAL/SV_E_* use disjoint element indices (PHYSIDX), provided no two threads process the same JELEM simultaneously and UMAT runs after UEL in the same assembly sweep \u2014 which cannot rely on unsynchronized COMMON blocks without OpenMP barriers/sweep ordering verification."
+      }
+    ],
+    "confirmed_mpi_breakage": "Because CB_STATE_TRANS, CB_U5_V3, and CB_INCR_U_V3 are process-private Fortran COMMON blocks, multi-rank MPI splits elements across OS processes: rank 0 UEXTERNALDB(LOP=2) sees incomplete N_EL_INIT_CNT/SWEEP_EL_CNT < 25288 and calls XIT, while boundary node SWEEP_R_D sums are fragmented.",
+    "counts_by_category": {
+      "overlapping_vertex_accumulation": 11,
+      "global_scalar_counters_and_flags": 101,
+      "shared_sweep_reset_races": 15,
+      "file_io_and_init_races": 69
+    },
+    "sample_sites": {
+      "overlapping_vertex_accumulation": [
+        {
+          "routine": "UEXTERNALDB",
+          "line": 75,
+          "code": "      DOUBLE PRECISION SWEEP_PHI(N_CAPACITY)"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 147,
+          "code": "          SWEEP_PHI(I)             = 0.D0"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 246,
+          "code": "          SWEEP_PHI(I)         = 0.D0"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 331,
+          "code": "            PHI_VAL = SWEEP_PHI(I)"
+        },
+        {
+          "routine": "UEL",
+          "line": 558,
+          "code": "      DOUBLE PRECISION SWEEP_PHI(N_CAPACITY)"
+        },
+        {
+          "routine": "UEL",
+          "line": 717,
+          "code": "              SWEEP_PHI(I) = ZERO"
+        },
+        {
+          "routine": "UEL",
+          "line": 728,
+          "code": "              SWEEP_PHI(I) = ZERO"
+        },
+        {
+          "routine": "UEL",
+          "line": 1570,
+          "code": "            SWEEP_R_D(SLOT_A) = SWEEP_R_D(SLOT_A) + R_D(IA)"
+        },
+        {
+          "routine": "UEL",
+          "line": 1750,
+          "code": "          SWEEP_R_D(PHYSIDX)         = SWEEP_R_D(PHYSIDX) + LAM_CUR"
+        },
+        {
+          "routine": "UEL",
+          "line": 1751,
+          "code": "          SWEEP_PHI(PHYSIDX)         = PHI_VAL"
+        },
+        {
+          "routine": "DUMP_V3_SNAPSHOT",
+          "line": 1867,
+          "code": "      DOUBLE PRECISION SWEEP_PHI(N_CAPACITY)"
+        }
+      ],
+      "global_scalar_counters_and_flags": [
+        {
+          "routine": "UEXTERNALDB",
+          "line": 76,
+          "code": "      DOUBLE PRECISION MAX_HT_ATTEMPT, COMMIT_STAT_TOL, COMMIT_FEAS_TOL"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 84,
+          "code": "      INTEGER N_U5_ACTIVE, N_EL_ACTIVE, CONSTR_FLAG_GLOBAL"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 86,
+          "code": "      INTEGER ROLLBACK_EVENTS, SWEEP_EL_CNT, SWEEP_SEQ"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 87,
+          "code": "      INTEGER N_PHYS_EXPECTED, N_U5_EXPECTED, N_EL_INIT_CNT"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 88,
+          "code": "      INTEGER N_U5_INIT_CNT, SNAPSHOT_FLAG"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 95,
+          "code": "     5                  MAX_HT_ATTEMPT, COMMIT_STAT_TOL,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 96,
+          "code": "     6                  COMMIT_FEAS_TOL,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 100,
+          "code": "     A                  N_U5_ACTIVE, N_EL_ACTIVE, CONSTR_FLAG_GLOBAL,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 102,
+          "code": "     C                  ROLLBACK_EVENTS, SWEEP_EL_CNT, SWEEP_SEQ,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 103,
+          "code": "     D                  N_PHYS_EXPECTED, N_U5_EXPECTED, N_EL_INIT_CNT,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 104,
+          "code": "     E                  N_U5_INIT_CNT, SNAPSHOT_FLAG"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 167,
+          "code": "        N_U5_ACTIVE        = 0"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 168,
+          "code": "        N_EL_ACTIVE        = 0"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 169,
+          "code": "        CONSTR_FLAG_GLOBAL = 0"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 174,
+          "code": "        MAX_HT_ATTEMPT     = 0.D0"
+        }
+      ],
+      "shared_sweep_reset_races": [
+        {
+          "routine": "UEXTERNALDB",
+          "line": 82,
+          "code": "      INTEGER SV_EL_SWEEP_MARK(N_CAPACITY)"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 83,
+          "code": "      INTEGER SV_U5_SWEEP_MARK(N_CAPACITY)"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 99,
+          "code": "     9                  SV_EL_SWEEP_MARK, SV_U5_SWEEP_MARK,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 152,
+          "code": "          SV_EL_SWEEP_MARK(I)      = 0"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 153,
+          "code": "          SV_U5_SWEEP_MARK(I)      = 0"
+        },
+        {
+          "routine": "UEL",
+          "line": 565,
+          "code": "      INTEGER SV_EL_SWEEP_MARK(N_CAPACITY)"
+        },
+        {
+          "routine": "UEL",
+          "line": 566,
+          "code": "      INTEGER SV_U5_SWEEP_MARK(N_CAPACITY)"
+        },
+        {
+          "routine": "UEL",
+          "line": 582,
+          "code": "     9                  SV_EL_SWEEP_MARK, SV_U5_SWEEP_MARK,"
+        },
+        {
+          "routine": "UEL",
+          "line": 712,
+          "code": "          IF (SV_EL_SWEEP_MARK(PHYSIDX) .EQ. SWEEP_SEQ) THEN"
+        },
+        {
+          "routine": "UEL",
+          "line": 720,
+          "code": "          SV_EL_SWEEP_MARK(PHYSIDX) = SWEEP_SEQ"
+        },
+        {
+          "routine": "UEL",
+          "line": 723,
+          "code": "          IF (SV_U5_SWEEP_MARK(PHYSIDX) .EQ. SWEEP_SEQ) THEN"
+        },
+        {
+          "routine": "UEL",
+          "line": 731,
+          "code": "          SV_U5_SWEEP_MARK(PHYSIDX) = SWEEP_SEQ"
+        },
+        {
+          "routine": "DUMP_V3_SNAPSHOT",
+          "line": 1874,
+          "code": "      INTEGER SV_EL_SWEEP_MARK(N_CAPACITY)"
+        },
+        {
+          "routine": "DUMP_V3_SNAPSHOT",
+          "line": 1875,
+          "code": "      INTEGER SV_U5_SWEEP_MARK(N_CAPACITY)"
+        },
+        {
+          "routine": "DUMP_V3_SNAPSHOT",
+          "line": 1891,
+          "code": "     9                  SV_EL_SWEEP_MARK, SV_U5_SWEEP_MARK,"
+        }
+      ],
+      "file_io_and_init_races": [
+        {
+          "routine": "UEXTERNALDB",
+          "line": 77,
+          "code": "      INTEGER SV_U5_INIT(N_CAPACITY)"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 78,
+          "code": "      INTEGER SV_EL_INIT(N_CAPACITY)"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 97,
+          "code": "     7                  SV_U5_INIT, SV_EL_INIT, SV_NODE_BRANCH,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 148,
+          "code": "          SV_U5_INIT(I)            = 0"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 149,
+          "code": "          SV_EL_INIT(I)            = 0"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 190,
+          "code": "        WRITE(105, 10) 'Step,Increment,TotalTime,StepTime,' //"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 204,
+          "code": "              IF (SV_U5_INIT(I) .EQ. 1) THEN"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 219,
+          "code": "              WRITE(107, 10) 'Event,Step,Increment,Attempt,' //"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 223,
+          "code": "            WRITE(107, 30) 'LOP1_ROLLBACK_BEFORE_RESTORE', KSTEP,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 261,
+          "code": "            IF (SV_U5_INIT(I) .EQ. 1) THEN"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 271,
+          "code": "            WRITE(107, 30) 'LOP1_RESTORED_FROM_COMMITTED', KSTEP,"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 316,
+          "code": "            IF (SV_EL_INIT(I) .NE. 1) THEN"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 317,
+          "code": "              WRITE(7,*) 'ERROR: Uninitialized phys elem at LOP=2:', I"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 323,
+          "code": "            IF (SV_U5_INIT(I) .NE. 1) THEN"
+        },
+        {
+          "routine": "UEXTERNALDB",
+          "line": 324,
+          "code": "              WRITE(7,*) 'ERROR: Uninitialized U5 slot at LOP=2:', I"
+        }
+      ]
+    }
+  },
+  "recommendation": {
+    "current_qualification": "Execute Case 3 INCR_U strictly in single-rank serial mode (cpus=1).",
+    "future_multicore_path": "To test 4-core SMP in a future isolated experimental UEL revision (leaving f42_mixed_uel_v3_r2_incr_u.for frozen untouched): (1) move SWEEP_R_D/SWEEP_PHI/MAX_HT_ATTEMPT accumulation out of element loops or wrap with OpenMP reduction/atomic/critical regions (or thread-private buffers reduced before LOP=2), (2) remove SWEEP_SEQ reset inside element UEL by using LOP=1 + attempt-end flags / per-element sweep parity or OpenMP critical on sweep transitions, (3) protect init counters with OpenMP critical, and (4) run duplicate 4-core SMP deterministic repeatability checks against the serial 1-CPU reference."
+  }
+}

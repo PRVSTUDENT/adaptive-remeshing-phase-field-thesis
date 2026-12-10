@@ -84,3 +84,35 @@ def test_uel_audit_energy_reconciliation_f1852_and_plan_only():
     assert plan["cumulative_pbs_submissions"] == 133
     assert plan["requested_prospective_pbs_budget"] == 1
     assert plan["job"]["cpus"] == 1
+
+
+def test_option_a_manifest_and_uel_thread_safety_audit():
+    audit_path = EV_DIR / "uel_shared_state_thread_safety_audit.json"
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert audit["uel_modified"] is False
+    assert audit["uel_sha256"] == "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    assert audit["hazard_analysis"]["smp_multithread_safety"] == "NOT_SMP_SAFE"
+    assert audit["hazard_analysis"]["mpi_domain_decomposition_safety"] == "NOT_MPI_SAFE"
+    assert audit["explicit_omp_or_mutex_count"] == 0
+    assert len(audit["common_block_declarations"]) == 9
+
+    man_path = (
+        REPO_ROOT
+        / "models"
+        / "pandey_kumar_mode1"
+        / "312_method_c_case3_n2_n3_hpc"
+        / "n3_early_r1_dc_qual"
+        / "M1_MC_C3_N3_EARLY_R1_DC_QUAL_AUTHORIZATION.json"
+    )
+    man = json.loads(man_path.read_text(encoding="utf-8"))
+    assert man["adapter"] == "mode1-case3-methodc-incr-u-v1"
+    assert man["max_submissions"] == 2
+    assert len(man["jobs"]) == 2
+    assert man["jobs"][0]["job_kind"] == "DATACHECK_BOOTSTRAP"
+    assert man["jobs"][1]["job_kind"] == "SOLVE"
+    assert man["files"]["PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp"] == (
+        "46c39c5f215718e598e6bdfe7d82a5117dc26bc4ef280ff433d350d9d5383504"
+    )
+    assert man["files"]["f42_mixed_uel_v3_r2_incr_u.for"] == (
+        "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696"
+    )
