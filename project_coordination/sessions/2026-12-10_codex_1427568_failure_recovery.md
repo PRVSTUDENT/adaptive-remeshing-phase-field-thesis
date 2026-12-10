@@ -21,3 +21,5 @@ Correction to my earlier feasibility classification: extended R1 U5 PROPS(11)=1e
 Completed one reviewed feasible-block operation. Physical deck prefix matched; exact production feasibility tolerance is 1e-7, correcting the prior 1e-9 claim. Mechanical solve passed but phase optimizer stopped on objective reduction with KKT 1.00627e-10 > 1e-12. No fallback or candidate; no PBS. Intermediate energy was not captured. Publish and request independent review.
 
 Validated FEASIBLE review accepts configured UEL feasibility 1e-7 and authorizes one bounded KKT-driven quadratic block diagnostic only; no PBS, no production changes and fresh review required.
+
+KKT-driven diagnostic: first implementation hit a zero blocking step; preserved initial trace and source backup then repaired deterministic blocking activation. The corrected phase solve reached the 500-iteration cap at KKT 8.80453e-12 > 1e-12 with two alternating active classifications and tiny ~8.67e-19 updates. No completed outer sweep, physical candidate, production change or PBS. Forced-blocker release is a specific implementation limitation for independent review.
