@@ -1,0 +1,277 @@
+{
+  "schema": "PKG312_N3_RES_ADAPTIVE_PREPARATION_AUDIT_V1",
+  "candidate_gate_status": "BLOCKED_FIXED_U2_HOLD_FORCE_CONTINUITY_AND_LB_CHORD_FAILED",
+  "promotion_stopped": true,
+  "datacheck_release_requested": false,
+  "blocker_explanation": "Primary blocker: frozen-d elastic RF2=3.270666 kN (-0.33%) and serialized 7-residual checks (free_mech=4.66e-14, stat=1.57e-13, phi=1.19e-17, 0% GP fallback) pass, HOWEVER coupled fixed-u2 equilibrium at u2=0.05169618 mm induces +3.0769 mm of unstable crack extension (nodal tip 15.6080 -> 18.6849 mm) and drops RF2 from 3.281599 to 2.780984 kN (-15.26%), violating the frozen +-5.0% Hold force-continuity threshold. Depth sensitivity confirms monotonic refinement-induced softening past the coarse snap-back turning point: ml=1 (13,721 elems): frozen-d -0.27%, coupled -8.85% (tip 17.25 mm); ml=2 (14,805): -0.32%, -11.80% (18.06 mm); ml=4 (16,010): -0.33%, -15.26% (18.68 mm). Secondary blocker: restart_lb_minus_donor_accepted_d has 2/40929 violations < -1e-7 (min=-1.376e-05 at node 1007918 where multi-pass T3 diagonal chord undercuts bilinear Q4 parent 8571), while offline_equilibrated_d_minus_donor_accepted_d passes (0/40929 violations, min=-1.734e-12).",
+  "donor_pbs_job_id": "1427313.mmaster02",
+  "donor_step_inc": [
+    2,
+    212
+  ],
+  "qa09_sequence_namespace": {
+    "cycle2_preserved_remesh_time": 801,
+    "cycle3_local_accepted_sequence_index": 213,
+    "cycle3_global_cumulative_sequence_index": 1014,
+    "derivation": "Cycle 2 donor (1427007) at global seq=801 -> R3 Hold (eq-init same physical u2=0.04678315 mm, 1 local R3 step) + 212 Step-2 Advance increments = 213 local accepted steps (global cumulative 1014 with Hold, 1013 excluding duplicate Hold); Cycle 2 remesh_time=801 remains preserved untouched.",
+    "failed_inc213_excluded": true
+  },
+  "donor_inp_sha256": "36C6A7C96A27519594A72B98269BC923FDB4E179DDC17A7C3DF9CBC485747B59",
+  "donor_npz_sha256": "D8D7FB2580BE10C03CC36AA41DCC43879971B6172CA5749D4E7A66CD68A8FCFC",
+  "donor_qa_audit_sha256": "EADF39A631294C791D4089A26B106C32DA198ACAA2F9EBD0C586CE6A189002CD",
+  "donor_u2_mm": 0.05169618244439439,
+  "donor_rf2_kN": 3.2815992433827383,
+  "hold_acceptance_band_kN": [
+    3.1175192812136014,
+    3.4456792055518752
+  ],
+  "donor_elems": 12873,
+  "receiver_elems": 16010,
+  "added_elems": 3137,
+  "elem_growth_pct": 24.37,
+  "receiver_quads": 10563,
+  "receiver_tris": 5447,
+  "receiver_nodes": 13515,
+  "receiver_phase_nodes": 13514,
+  "causal_halo_3mm_newly_refined_count": 3056,
+  "causal_halo_3mm_h_max_mm": 0.2610785798372054,
+  "causal_halo_3mm_h_over_l0_max": 0.9160651924112471,
+  "mesh_quality": {
+    "canonical_mesh_sha256": "F0AC876D334ED09BDB035C0C0FAA28342D2C6F808A6E4C81C895229FB2E3C1FF",
+    "canonical_coord_tolerance_mm": 1e-06,
+    "raw_inp_sha256": "BF3C7C62AEB5B8BEEFEB39AC7359C9A8EB7A419ED8919238282D5922B160DAC4",
+    "n_quads": 10563,
+    "n_tris": 5447,
+    "n_phys_elements": 16010,
+    "min_detj_est": 0.0005045587555088105,
+    "h_over_l0_min": 0.13298354134835252,
+    "h_over_l0_median": 0.3635366435201553,
+    "h_over_l0_max": 12.060777886383224,
+    "qualification_note": "Canonical fingerprint inequality alone does not certify adaptive refinement quality; inspect h/l0, detJ, and element counts jointly."
+  },
+  "geometric_quality_summary": {
+    "n_quads": 10563,
+    "n_tris": 5447,
+    "n_phys_elements": 16010,
+    "quad_fraction_pct": 65.97751405371643,
+    "min_gp_detj": 0.0004472654109816388,
+    "min_corner_angle_deg": 3.0125565902627662,
+    "max_corner_angle_deg": 167.17528473058897,
+    "median_aspect_ratio": 1.2939110223498629,
+    "max_aspect_ratio": 12.30814256355267,
+    "h_min_mm": 0.026799565703982186,
+    "h_median_mm": 0.09228299705427034,
+    "h_max_mm": 3.4373216976192187,
+    "h_over_l0_min": 0.09403356387362172,
+    "h_over_l0_median": 0.3237999896641065
+  },
+  "pass_records": [
+    {
+      "pass_idx": 1,
+      "marked_elements_count": 174,
+      "halo_marked_elements_count": 97,
+      "split_edges_count": 385,
+      "resulting_elements": 13721,
+      "transition_centroid_guards": 55
+    },
+    {
+      "pass_idx": 2,
+      "marked_elements_count": 275,
+      "halo_marked_elements_count": 256,
+      "split_edges_count": 572,
+      "resulting_elements": 14805,
+      "transition_centroid_guards": 32
+    },
+    {
+      "pass_idx": 3,
+      "marked_elements_count": 194,
+      "halo_marked_elements_count": 181,
+      "split_edges_count": 379,
+      "resulting_elements": 15524,
+      "transition_centroid_guards": 9
+    },
+    {
+      "pass_idx": 4,
+      "marked_elements_count": 102,
+      "halo_marked_elements_count": 102,
+      "split_edges_count": 252,
+      "resulting_elements": 16010,
+      "transition_centroid_guards": 26
+    }
+  ],
+  "gp_history_transfer": {
+    "operator": "package_local_fail_closed_isoparametric_gp_transfer_r2",
+    "shared_engine_path": "scripts/state_transfer/isoparametric_gp_transfer.py",
+    "host_locator_parity_mode": "exact_shared_engine_primitives_and_tie_break",
+    "n_quad_gps": 42252,
+    "n_tri_gps": 5447,
+    "n_total_gps": 47699,
+    "quad_fallback_count": 0,
+    "tri_fallback_count": 0,
+    "fallback_total_count": 0,
+    "gp_coverage_pct": 100.0,
+    "extrapolation_count": 3466,
+    "clamped_count": 1103,
+    "negative_prevented_count": 2,
+    "max_extrapolation_distance": 0.3962341226353887
+  },
+  "frozen_d_elastic_transfer_continuity": {
+    "rf2_kN": 3.270666120551189,
+    "diff_vs_donor_pct": -0.3331644731938477,
+    "ru_free_max_kN": 6.394884621840902e-14
+  },
+  "damped_equilibration": {
+    "method": "staggered_coupled_pdas_then_monolithic_newton_polish",
+    "pre_eq_max_res": 0.06689303581834034,
+    "staggered_iters": 167,
+    "monolithic_polish_iters": 1,
+    "final_max_res": 1.5676652684315506e-13
+  },
+  "refinement_depth_sensitivity_same_donor_212": {
+    "ml1_13721": {
+      "frozen_d_pct": -0.27,
+      "coupled_pct": -8.85,
+      "tip_eq_nodal_mm": 17.2516
+    },
+    "ml2_14805": {
+      "frozen_d_pct": -0.32,
+      "coupled_pct": -11.8,
+      "tip_eq_nodal_mm": 18.0609
+    },
+    "ml4_16010": {
+      "frozen_d_pct": -0.3332,
+      "coupled_pct": -15.2552,
+      "tip_eq_nodal_mm": 18.68486455
+    }
+  },
+  "serialized_roundtrip_and_7res_verification": {
+    "max_u_rt_err_mm": 6.938893903907228e-18,
+    "max_d_rt_err": 5.551115123125783e-17,
+    "max_d_u5_vs_u11": 0.0,
+    "max_lb_rt_err": 5.551115123125783e-17,
+    "max_lam_rt_err": 5.421010862427522e-20,
+    "max_h_rt_err": 4.263256414560601e-14,
+    "lb_independence_max_d_minus_lb": 0.962600431067535,
+    "lb_independence_min_d_minus_lb": -1.1926223897340549e-17,
+    "hold_rf2_kN": 2.78098388785495,
+    "hold_rf2_diff_vs_donor_pct": -15.255225224020469,
+    "hold_within_5pct": false,
+    "max_free_mech_residual_kN": 4.663283648120853e-14,
+    "max_dirichlet_rf_residual_kN": 3.802513859341161e-15,
+    "rp_coupling_residual_kN": 1.1546319456101628e-14,
+    "mpc_kinematic_err_mm": 0.0,
+    "stationarity_inf_kNmm": 1.5677180216435056e-13,
+    "phi_inf_kNmm": 1.1926223897340549e-17,
+    "feasibility_violation": 1.1926223897340549e-17,
+    "expected_hold_activated_h_gps": 3241,
+    "expected_hold_max_dh": 79.04792581316751
+  },
+  "receiver_connected_front_0p5": {
+    "lb_mapped_nodal_tip_x_mm": 15.607995025,
+    "sdv1_elem_avg_elems": 985,
+    "sdv1_elem_avg_tip_x_mm": 18.8517361,
+    "nodal_corner_elems": 1125,
+    "nodal_corner_tip_x_mm": 18.68486455
+  },
+  "common_point_healing_audit": {
+    "sample_count": 40929,
+    "coverage_pct": 100.0,
+    "restart_lb_minus_donor_accepted_d": {
+      "comparison": "receiver_restart_lb - donor_accepted_physical_d",
+      "sample_count": 40929,
+      "min_diff": -1.375669946589858e-05,
+      "max_diff": 0.02720631949542618,
+      "violations_below_neg_1e7": 2,
+      "passes_1e7_no_healing_gate": false,
+      "min_location_xy_mm": [
+        18.5422869,
+        70.56704139375
+      ],
+      "min_sample_tag": [
+        "recv_node",
+        1007918
+      ]
+    },
+    "offline_equilibrated_d_minus_donor_accepted_d": {
+      "comparison": "offline_equilibrated_receiver_d - donor_accepted_physical_d",
+      "sample_count": 40929,
+      "min_diff": -1.7335022306497194e-12,
+      "max_diff": 0.9626004310692117,
+      "violations_below_neg_1e7": 0,
+      "passes_1e7_no_healing_gate": true,
+      "min_location_xy_mm": [
+        12.18595560625,
+        69.8186225875
+      ],
+      "min_sample_tag": [
+        "recv_node",
+        1004556
+      ]
+    },
+    "restart_lb_minus_donor_committed_lb": {
+      "comparison": "receiver_restart_lb - donor_committed_lb",
+      "sample_count": 40929,
+      "min_diff": -1.375669946589858e-05,
+      "max_diff": 0.02720631949542618,
+      "violations_below_neg_1e7": 2,
+      "passes_1e7_no_healing_gate": false,
+      "min_location_xy_mm": [
+        18.5422869,
+        70.56704139375
+      ],
+      "min_sample_tag": [
+        "recv_node",
+        1007918
+      ]
+    },
+    "unguarded_intermediate_d_minus_donor_accepted_d_diagnostic": {
+      "comparison": "unguarded_intermediate_d (not serialized) - donor_accepted_physical_d",
+      "sample_count": 40929,
+      "min_diff": -0.0039953004342310194,
+      "max_diff": 0.004011865326647768,
+      "violations_below_neg_1e7": 240,
+      "passes_1e7_no_healing_gate": false,
+      "min_location_xy_mm": [
+        15.551916864583333,
+        70.12440083645834
+      ],
+      "min_sample_tag": [
+        "recv_t3_ctr",
+        10817
+      ]
+    },
+    "max_abs_u1_diff_mm": 2.114523806224372e-05,
+    "max_abs_u2_diff_mm": 0.00012025755480146033,
+    "healing_gate_1e7_passed": false
+  },
+  "case3_energy_01_prep_chain": {
+    "donor_1427313_inc212": {
+      "e_elastic_kNmm": 0.08482307659765038,
+      "e_fracture_kNmm": 0.018221519196162134,
+      "e_total_kNmm": 0.10304459579381252
+    },
+    "mapped_pre_eq": {
+      "e_elastic_kNmm": 0.08479266812443662,
+      "e_fracture_kNmm": 0.018249278335729625,
+      "e_total_kNmm": 0.10304194646016623
+    },
+    "offline_eq_serialized": {
+      "e_elastic_kNmm": 0.0718831252207261,
+      "e_fracture_kNmm": 0.02778908872452028,
+      "e_total_kNmm": 0.09967221394524638
+    },
+    "delta_mapped_minus_donor_kNmm": -2.649333646284613e-06,
+    "delta_eq_minus_mapped_kNmm": -0.003369732514919857,
+    "delta_eq_minus_donor_kNmm": -0.0033723818485661416
+  },
+  "hashes": {
+    "PK_C3_N3_RES_INCR_U.inp": "BF3C7C62AEB5B8BEEFEB39AC7359C9A8EB7A419ED8919238282D5922B160DAC4",
+    "PK_C3_N3_RES_INCR_U_transferred_state.npz": "FD2039FB03ED8C3A8F4B51D16C4E1A6E43D5A6E15F78D11A3D5FA1EE547730EF",
+    "PK_C3_N3_RES_damped_equilibrium_state.npz": "A0A25EE6BD9E529F2A86BBCEEF12D13158A43AEF099984BC34FB3697E455F571",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "M1_MC_C3_N3_RES_AUTHORIZATION.json": "E2432B9729047C0BDF05EB5D11EB3C1E85F93FB5FC70A48337565F0E307FE79A"
+  },
+  "pbs_submissions_executed": 0,
+  "cumulative_pbs_submissions": 131,
+  "elapsed_s": 147.17
+}

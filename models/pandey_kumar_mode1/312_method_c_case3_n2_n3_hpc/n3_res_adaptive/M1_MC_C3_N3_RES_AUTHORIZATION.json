@@ -1,0 +1,78 @@
+{
+  "batch_name": "M1_MC_C3_N3_RES_BATCH",
+  "adapter": "mode1-case3-methodc-incr-u-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_res_adaptive",
+  "historical_cumulative_pbs_submissions": 131,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "CANDIDATE ONLY (submission_authorized=false; datacheck release requested separately). If released: N3_RES_DC (1 CPU, 16 GB, 1 h) must finish Exit_status=0 with 0 errors and verified receipt N2_DATACHECK_RECEIPT.json; subsequent Solve requires separate scientific review of DC.",
+  "files": {
+    "PK_C3_N3_RES_INCR_U.inp": "bf3c7c62aeb5b8beefeb39ac7359c9a8eb7a419ed8919238282d5922b160dac4",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_N3_RES_DC.pbs": "fb92df5285270bd5f8dd822ab2c4935f4b812daed57ea22fc780e12b4f7e217b",
+    "submit_M1_MC_C3_N3_RES_SOLVE.pbs": "1585594ea93e026e0ae344e24bf5918e99eb1a7ef30c2fb1707e92c3c7c37ede"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_N3_RES_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Case 3 N3_RES causal non-matching INCR_U candidate datacheck (1 CPU, 16 GB, 1 h; awaiting release)",
+      "input": "PK_C3_N3_RES_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N3_RES_DC.pbs",
+      "datacheck": "PK_C3_N3_RES_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n3_res_adaptive/submit_M1_MC_C3_N3_RES_DC.pbs\"",
+      "command_sha256": "b90b4241abf18d1cf0729704a78a9b57e2b5b51a34842fa8600de194374a5208"
+    },
+    {
+      "id": "M1_MC_C3_N3_RES_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "Case 3 N3_RES causal non-matching INCR_U Hold + RIKS Advance solve (1 CPU, 16 GB, 4 h; awaiting DC + review)",
+      "depends_on": [
+        "M1_MC_C3_N3_RES_DC"
+      ],
+      "input": "PK_C3_N3_RES_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N3_RES_SOLVE.pbs",
+      "datacheck": "PK_C3_N3_RES_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n3_res_adaptive/submit_M1_MC_C3_N3_RES_SOLVE.pbs\"",
+      "command_sha256": "3dc5d996df7201b18a0701fb94ccbf39d5fdd580c5b5adc7a46ee9379e50050d"
+    }
+  ],
+  "hypothesis": "Causal F1852 Cycle 3 conformal refinement N2_RES_R3 (12873 elems) -> N3_RES (16010 elems) from authenticated 1427313.mmaster02 Step 2 Inc 212 checkpoint (u2=0.05169618 mm, RF2=3.281599 kN) with damped equilibrium init + independent donor lb_mapped + frozen INCR_U (244B5A2C...) recovers fixed-u2 Hold equilibrium within <=5.0% (offline predicted -15.2552%) and resets the wake PDAS complementarity state cleanly to permit continuation past Inc 212.",
+  "submission_authorized": false,
+  "datacheck_authorized": false,
+  "solve_authorized": false,
+  "promotion_stopped": true,
+  "candidate_gate_status": "BLOCKED_FIXED_U2_HOLD_FORCE_CONTINUITY_AND_LB_CHORD_FAILED",
+  "authorized_scope": "PROMOTION_STOPPED_BY_FROZEN_GATES_ZERO_HPC_REQUESTED"
+}

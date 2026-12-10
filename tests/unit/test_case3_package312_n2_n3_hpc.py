@@ -1866,6 +1866,61 @@ exit 1
         self.assertGreaterEqual(a["max_across_213_accepted_incs"]["min_delta_d_committed"], -1e-9)
         self.assertTrue((ev313 / "n2_res_r3_1427313_trajectory.csv").is_file())
 
+    def test_1427313_qa06_to_qa10_donor212_stall_and_n3_res_stopped_candidate(self):
+        import csv
+        from pathlib import Path
+        ev145 = Path(REPO_ROOT) / "results" / "validation" / "evidence_stage_n2_1427145_n1_ctrl_solve_pass"
+        t145_r2 = ev145 / "n1_ctrl_1427145_trajectory_r2.csv"
+        self.assertTrue(t145_r2.is_file())
+        rows145 = list(csv.DictReader(t145_r2.open("r", encoding="utf-8")))
+        inc172 = [r for r in rows145 if r["step"] == "2" and r["inc"] == "172"]
+        self.assertEqual(len(inc172), 1)
+        self.assertEqual(inc172[0]["chronological_branch"], "RIKS_RELOADING_PAST_HOLD_U2")
+
+        ev313 = Path(REPO_ROOT) / "results" / "validation" / "evidence_stage_n2_1427313_n2_res_r3_solve"
+        qa_p = ev313 / "n2_res_r3_1427313_complete_qa_and_donor212_audit.json"
+        self.assertTrue(qa_p.is_file())
+        qa = json.loads(qa_p.read_text(encoding="utf-8"))
+        qa07 = qa["qa07_hold_evaluator_reconciliation"]
+        self.assertEqual(qa07["convention_a_nodal_corner_max_ge_0p5"]["offline_eq_connected_elems"], 293)
+        self.assertEqual(qa07["convention_a_nodal_corner_max_ge_0p5"]["live_hold_connected_elems"], 293)
+        self.assertEqual(qa07["convention_b_uel_elem_avg_sdv1_ge_0p5"]["offline_eq_elem_avg_connected_elems"], 254)
+        self.assertEqual(qa07["convention_b_uel_elem_avg_sdv1_ge_0p5"]["live_hold_sdv1_connected_elems"], 254)
+        self.assertEqual(qa07["common_35236_no_healing"]["violations_vs_donor1427007_lt_neg_1e7"], 0)
+        self.assertEqual(qa07["common_35236_no_healing"]["violations_vs_offline_eq_lt_neg_1e7"], 0)
+        self.assertEqual(qa["qa08_rollback_counts"]["rollback_count_at_last_accepted_inc_212"], 15)
+        self.assertEqual(qa["qa08_rollback_counts"]["rollback_restore_pairs_in_complete_execution_record"], 19)
+        self.assertEqual(qa["live_hold_history_law"]["activated_h_gp_count"], 6808)
+        self.assertLess(qa["live_hold_history_law"]["max_abs_diff_vs_max_h_mapped_psi_plus"], 1e-12)
+        self.assertEqual(len(qa["causal_halo_60_activated_elements"]), 60)
+        for rec in qa["causal_halo_60_activated_elements"]:
+            self.assertLess(rec["hold_sdv1_dmax"], 0.5)
+            self.assertIsNotNone(rec["parent_n1_eid"])
+        d212 = qa["donor_212_authentication"]
+        self.assertTrue(d212["qualified_for_cycle3_offline_preparation"])
+        self.assertEqual(d212["qa09_sequence_namespace"]["cycle2_preserved_remesh_time"], 801)
+        self.assertEqual(d212["qa09_sequence_namespace"]["cycle3_local_accepted_sequence_index"], 213)
+        self.assertTrue(d212["qa09_sequence_namespace"]["failed_inc213_excluded"])
+        self.assertLess(d212["reconstructed_metrics"]["float64_u_precision_recovery"]["recovered_f64_max_free_mech_kN"], 1e-12)
+        self.assertTrue(qa["inc_213_stall_diagnostic"]["global_inc212_offline_stationarity_at_fixed_u2"]["is_stationary_below_1e9"])
+
+        n3_dir = Path(REPO_ROOT) / "models" / "pandey_kumar_mode1" / "312_method_c_case3_n2_n3_hpc" / "n3_res_adaptive"
+        n3a = json.loads((n3_dir / "n3_res_preparation_audit.json").read_text(encoding="utf-8"))
+        n3m = json.loads((n3_dir / "M1_MC_C3_N3_RES_AUTHORIZATION.json").read_text(encoding="utf-8"))
+        self.assertFalse(n3m["submission_authorized"])
+        self.assertFalse(n3m["datacheck_authorized"])
+        self.assertFalse(n3m["solve_authorized"])
+        self.assertTrue(n3m["promotion_stopped"])
+        self.assertEqual(n3m["historical_cumulative_pbs_submissions"], 131)
+        self.assertEqual(n3a["pbs_submissions_executed"], 0)
+        self.assertTrue(n3a["promotion_stopped"])
+        self.assertFalse(n3a["datacheck_release_requested"])
+        self.assertLess(abs(n3a["frozen_d_elastic_transfer_continuity"]["diff_vs_donor_pct"]), 1.0)
+        self.assertFalse(n3a["serialized_roundtrip_and_7res_verification"]["hold_within_5pct"])
+        self.assertLess(n3a["serialized_roundtrip_and_7res_verification"]["max_free_mech_residual_kN"], 1e-12)
+        self.assertTrue(n3a["common_point_healing_audit"]["offline_equilibrated_d_minus_donor_accepted_d"]["passes_1e7_no_healing_gate"])
+        self.assertFalse(n3a["common_point_healing_audit"]["restart_lb_minus_donor_accepted_d"]["passes_1e7_no_healing_gate"])
+
 
 if __name__ == "__main__":
     unittest.main()

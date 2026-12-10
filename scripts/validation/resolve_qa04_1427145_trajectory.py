@@ -57,6 +57,17 @@ def parse_sta_accepted(sta_path):
     return rows
 
 
+def classify_riks_branch(step, du2, u2_inc):
+    """Classify RIKS chronological branch using actual displacement direction and Hold displacement."""
+    if int(step) == 1:
+        return "STEP1_HOLD"
+    if float(du2) < 0.0:
+        return "RIKS_SNAPBACK_UNLOADING"
+    if float(u2_inc) <= 0.0:
+        return "RIKS_RELOADING_BELOW_HOLD_U2"
+    return "RIKS_RELOADING_PAST_HOLD_U2"
+
+
 def main():
     import numpy as np
     dz = np.load(DONOR_NPZ)
@@ -98,14 +109,7 @@ def main():
         tot_time = float(eb_rows[k]["TotalTime"])
         lpf_exact = (u2_inc / 0.025) if step == 2 else None
 
-        if step == 1:
-            branch = "STEP1_HOLD"
-        elif srec["solver_dlpf_from_sta"] < 0.0:
-            branch = "RIKS_SNAPBACK_UNLOADING"
-        elif inc <= 215 and traj[-1]["u2_inc_mm"] < 0.015 and srec["solver_lpf_from_sta"] < 0.5:
-            branch = "RIKS_RELOADING_BELOW_HOLD_U2"
-        else:
-            branch = "RIKS_RELOADING_FORWARD"
+        branch = classify_riks_branch(step, du2, u2_inc)
 
         traj.append({
             "seq": k + 1,
@@ -134,13 +138,13 @@ def main():
             "min_delta_d_committed": float(u5_rows[k]["MinDeltaDCommitted"]),
         })
 
-    csv_path = os.path.join(EV145, "n1_ctrl_1427145_trajectory.csv")
+    csv_path = os.path.join(EV145, "n1_ctrl_1427145_trajectory_r2.csv")
     with open(csv_path, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(traj[0].keys()))
         w.writeheader()
         w.writerows(traj)
 
-    # Update key_frame_audits cleanly in new r1 audit (preserving original audit file untouched!)
+    # Update key_frame_audits cleanly in r2 audit (preserving original audit and r1 files untouched!)
     corrected_kf = []
     for kf in orig_audit["job_1427145_n1_ctrl_solve"]["key_frame_audits"]:
         rec = next(r for r in traj if r["step"] == kf["step"] and r["inc"] == kf["inc"])
@@ -154,26 +158,28 @@ def main():
         del new_kf["lpf"]
         corrected_kf.append(new_kf)
 
-    r1 = {
-        "schema": "PKG312_1427145_AUDIT_R1_QA04_QA05_V1",
-        "supersedes_for_lpf_semantics": "results/validation/evidence_stage_n2_1427145_n1_ctrl_solve_pass/n1_ctrl_1427145_audit.json",
+    r2 = {
+        "schema": "PKG312_1427145_AUDIT_R2_QA10_BRANCH_FIXED_V1",
+        "supersedes": "results/validation/evidence_stage_n2_1427145_n1_ctrl_solve_pass/n1_ctrl_1427145_audit_r1.json",
         "original_audit_preserved_sha256": sha256_file(os.path.join(EV145, "n1_ctrl_1427145_audit.json")),
-        "qa04_resolution_note": (
-            "Original audit stored ODB frame.frameValue (RIKS arc-length StepTime = 11.363906 at Step 2 Inc 233) "
-            "under key 'lpf'. This r1 audit separates odb_frame_value_steptime / uel_step_time (11.363906) from "
-            "actual Abaqus STA solver_lpf_from_sta (1.02) and exact lpf_exact_from_u2_inc = u2_inc/0.025 (1.02479608)."
+        "r1_audit_preserved_sha256": sha256_file(os.path.join(EV145, "n1_ctrl_1427145_audit_r1.json")),
+        "qa10_resolution_note": (
+            "Corrected RIKS chronological branch labels using actual displacement increment sign du2 and Hold offset "
+            "u2_inc (RIKS_SNAPBACK_UNLOADING, RIKS_RELOADING_BELOW_HOLD_U2, RIKS_RELOADING_PAST_HOLD_U2), so Inc 172 "
+            "(u2_total=0.051765 > 0.046783 mm) is correctly labeled RIKS_RELOADING_PAST_HOLD_U2."
         ),
         "terminal_inc233": traj[-1],
+        "inc172_matched_control": next(r for r in traj if r["step"] == 2 and r["inc"] == 172),
         "step2_cumulative_external_work_kNmm": w_ext_cum,
         "step2_delta_e_total_kNmm": traj[-1]["delta_e_total_since_hold_kNmm"],
         "step2_signed_energy_defect_kNmm": traj[-1]["signed_energy_defect_kNmm"],
         "key_frame_audits": corrected_kf,
         "trajectory_csv_sha256": sha256_file(csv_path),
     }
-    r1_path = os.path.join(EV145, "n1_ctrl_1427145_audit_r1.json")
-    with open(r1_path, "w", encoding="utf-8") as fh:
-        json.dump(r1, fh, indent=2)
-    print("QA04_R1_OK", r1_path, sha256_file(r1_path))
+    r2_path = os.path.join(EV145, "n1_ctrl_1427145_audit_r2.json")
+    with open(r2_path, "w", encoding="utf-8") as fh:
+        json.dump(r2, fh, indent=2)
+    print("QA10_R2_OK", r2_path, sha256_file(r2_path))
     print("Terminal STA LPF:", traj[-1]["solver_lpf_from_sta"], "Exact LPF:", traj[-1]["lpf_exact_from_u2_inc"],
           "UEL StepTime:", traj[-1]["uel_step_time"], "W_ext:", w_ext_cum, "dE_tot:", traj[-1]["delta_e_total_since_hold_kNmm"],
           "Defect:", traj[-1]["signed_energy_defect_kNmm"])
