@@ -1,0 +1,807 @@
+"""One authorized same-target consistent-history semismooth coupled Newton diagnostic,
+Case 3 job 1427568 increment 16. SUCCESSOR of diagnose_1427568_coupled_block.py.
+
+Authorized by matching independent review HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001
+(decision=APPROVE, approval_scope=BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_ONLY, action=DIAGNOSE,
+master_goal_status=OPEN), reviewer-selected next operation
+METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210.
+
+Local / offline only. ZERO additional PBS (cumulative preserved at 138). Exactly one
+attempt under the reviewer's execution limits (100 Newton iterations, 200 coupled linear
+solves, 20/1000 backtracking trials, 2000 residual/Jacobian assembly calls, 500
+phase-preflight iterations, release batch 128, 1800 s wall). No production deck /
+frozen UEL / tolerance / load-target change. Diagnostic arrays are NEVER a physical
+restart checkpoint. No production restart or forward-propagation claim is authorized.
+
+Critical reviewer finding F02 implemented here:
+  gf._assemble_monolithic builds the history activation mask as act = psi_p > hb,
+  where hb is the SUPPLIED history floor. The predecessor coupled-block driver
+  supplied the already-maximized trial history H_trial = max(H15, psi), so act was
+  never true and the displacement-derivative block Kdu assembled to zero. The
+  CONSISTENT coupled tangent is therefore assembled with the IMMUTABLE
+  increment-15 committed history H15 as the floor (include_kdu=True): the residual
+  is unchanged exactly (hist = max(H15, psi) = H_trial) while Kdu carries the
+  active-branch displacement derivative. Stage B verifies the F02 suppression,
+  residual equivalence, and deterministic branch-aware directional finite
+  differences before any Newton step.
+"""
+import os
+os.environ['OPENBLAS_NUM_THREADS'] = '1'; os.environ['OMP_NUM_THREADS'] = '1'
+import hashlib, json, time
+from pathlib import Path
+import numpy as np
+import scipy.sparse.linalg as spla
+from scripts.validation import verify_n3_early_r1_preflight_qa15_to_qa17 as v
+from scripts.validation import generate_1427139_forensics_and_figure as gf
+from scripts.validation import resolve_qa07_to_qa10_and_donor_212 as qa
+
+start_wall = time.monotonic()
+ev = Path('results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve')
+r1 = Path('models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp')
+uel = r1.parent / 'f42_mixed_uel_v3_r2_incr_u.for'
+donor_npz = ev / 'dc_ext_r1_step3_terminal_state_prebound.npz'
+prior = json.loads((ev / 'production_1427568_prebound_scientific_audit.json').read_text())
+batch = json.loads((ev / 'increment16_1427568_batch_release.json').read_text())
+coupled = json.loads((ev / 'increment16_1427568_coupled_block.json').read_text())
+resp_path = Path('project_coordination/bridge_thesis_review/HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json')
+
+# Reviewer immutable_inputs (next_experiment.immutable_inputs)
+IMMUTABLE = {
+    'production_deck_sha256': '49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC',
+    'frozen_uel_sha256': '244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696',
+    'committed_increment15_donor_sha256': '23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0',
+    'donor_increment': 15, 'target_increment': 16,
+    'target_u2_mm': 0.04625080951092959,
+    'phase_upper_bounds': 1.0, 'unit_projection_penalty': 1.0,
+    'near_equality_fixed_dofs': 43, 'near_equality_classification_tolerance': 1e-14,
+    'diagnostic_acceptance_threshold': 1e-12,
+    'production_stationarity_tolerance': 1e-6, 'production_feasibility_tolerance': 1e-7,
+}
+LIM = {
+    'maximum_coupled_newton_iterations': 100,
+    'maximum_total_coupled_linear_solves': 200,
+    'maximum_backtracking_trials_per_iteration': 20,
+    'maximum_total_backtracking_trials': 1000,
+    'maximum_total_residual_and_jacobian_assembly_calls': 2000,
+    'maximum_phase_preflight_iterations': 500,
+    'maximum_phase_release_batch': 128,
+    'maximum_wall_seconds': 1800,
+    'automatic_retry': False, 'production_execution': False,
+    'production_artifact_modification': False, 'load_target_change': False,
+    'tolerance_relaxation': False, 'additional_remeshing': False,
+    'restart_from_diagnostic_arrays': False,
+}
+THR = IMMUTABLE['diagnostic_acceptance_threshold']
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
+
+# ---- Stage A: input authentication (exact byte identity of all immutable inputs) ----
+auth_rows = []
+def auth_check(name, got, want):
+    ok = got == want
+    auth_rows.append({'artifact': name, 'sha256': got, 'expected': want, 'match': ok})
+    if not ok:
+        raise RuntimeError('FAIL_INPUT_AUTHENTICATION: ' + name)
+auth_check('production_deck', sha(r1), IMMUTABLE['production_deck_sha256'])
+auth_check('frozen_uel', sha(uel), IMMUTABLE['frozen_uel_sha256'])
+auth_check('increment15_donor', sha(donor_npz), IMMUTABLE['committed_increment15_donor_sha256'])
+auth_check('matching_review_response_archive', sha(resp_path), 'A7BE0CE424F991E16D65CC6A5766CC9B9629A4BC5210E8A3D92192D24F870E7C')
+assert prior['all_increments_seven_residual_pass'] and prior['all_rollbacks_pass']
+assert batch['status'] == 'PHASE_PASS'
+assert coupled['status'] == 'FAIL_OUTER_SWEEP_LIMIT'
+auth = json.loads((ev / 'increment16_1427568_feasible_blocks.json').read_text())['model_authentication']
+assert auth['r1_sha256'] == IMMUTABLE['production_deck_sha256'] and auth['uel_sha256'] == IMMUTABLE['frozen_uel_sha256']
+assert auth['unit_projection_penalty'] == 1.0 and auth['production_commit_feasibility_tolerance'] == 1e-7
+assert auth['upper_bound_count'] == 11792 and auth['upper_bound_min'] == auth['upper_bound_max'] == 1.0
+
+m = v.sl.parse_case3_mesh_and_sets_from_inp(r1)
+nodes, quads, tris, nsets = m['nodes'], m['quads'], m['tris'], m['nsets']
+mod = v.pr.build_sparse_model(nodes, quads, tris, nsets, v.pr.PROPS_MAT)
+nids, ix, pidx = mod['all_nids'], mod['nid_to_idx'], mod['phase_idx']
+z = np.load(donor_npz)
+assert np.array_equal(nids, z['all_nids']) and np.array_equal(mod['q_eids'], z['q_eids']) and np.array_equal(mod['t_eids'], z['t_eids'])
+u = z['u'].copy(); d = z['d'].copy(); lam = z['lam'].copy(); lb = z['lb'].copy()
+hq0 = z['hq'].copy(); ht0 = z['ht'].copy()          # IMMUTABLE increment-15 committed history
+assert hq0.shape == (len(mod['q_eids']), 4) and ht0.shape == (len(mod['t_eids']),)
+upper = np.ones(len(pidx)); lower = lb[pidx].copy()
+assert np.all(lower <= upper) and np.all(upper == 1.0)
+fixed = np.abs(upper - lower) <= IMMUTABLE['near_equality_classification_tolerance']
+assert int(fixed.sum()) == IMMUTABLE['near_equality_fixed_dofs']
+donor_u = float(z['u2_total_mm']); target = donor_u + 0.005e-8
+assert abs(target - IMMUTABLE['target_u2_mm']) <= 1e-15, (repr(target), IMMUTABLE['target_u2_mm'])
+fixedset = set()
+for s in ('N_LOWER_HOLE', 'N_UPPER_HOLE', 'N_RP'):
+    for n in nsets[s]:
+        fixedset.update((2 * ix[n], 2 * ix[n] + 1))
+free = np.array([k for k in range(2 * len(nids)) if k not in fixedset], dtype=np.int64)
+nf, npd = len(free), len(pidx)
+for n in nsets['N_UPPER_HOLE']:
+    u[ix[n], 1] = target
+u[ix[int(nsets['N_RP'][0])], 1] = target
+donor_d_clip = np.clip(d[pidx], lower, upper)
+donor_lam = lam[pidx].copy()
+assembly_calls = [0]
+linear_solves = [0]
+
+def budget_guard(tag):
+    if time.monotonic() - start_wall >= LIM['maximum_wall_seconds']:
+        raise ExecutionLimit('WALL', tag)
+    if assembly_calls[0] >= LIM['maximum_total_residual_and_jacobian_assembly_calls']:
+        raise ExecutionLimit('ASSEMBLY_BUDGET', tag)
+
+class ExecutionLimit(Exception):
+    def __init__(self, which, tag):
+        super().__init__('execution limit: ' + which + ' at ' + tag)
+        self.which = which
+
+# Consistent coupled assembly: IMMUTABLE H15 floor; original KKT-projection residuals.
+# include_kdu selects the Kdu block only; the residual r_tot is flag-independent.
+def assemble_c(uu, dd, ll, kdu):
+    budget_guard('assemble_c')
+    assembly_calls[0] += 1
+    return gf._assemble_monolithic(mod, uu, dd, ll, lb, hq0, ht0, free, pidx, include_kdu=kdu)
+
+def original(x, g):
+    la = -g; zv = x + la
+    return np.where(fixed, lower - x, np.where(zv < lower, lower - x, np.where(zv > upper, upper - x, la)))
+
+def state_from(xx):
+    uu = u.copy(); uu.ravel()[free] = xx[0:nf]
+    dd = d.copy(); dd[pidx] = xx[nf:nf + npd]
+    ll = lam.copy(); ll[pidx] = xx[nf + npd:nf + 2 * npd]
+    return uu, dd, ll
+
+# Accepted original-projection batch-release working-set phase solver (port of the accepted
+# inner loop; used ONLY for the Stage-A preflight reproduction, budget 500).
+def phase_ws_solve(K, base, g0, iters_budget, wall_deadline, lower_b, upper_b, fixed_b, nodes_p, seen_set, total_budget):
+    x = base.copy(); x[fixed_b] = lower_b[fixed_b]
+    ws = np.zeros(len(x), dtype=np.int8); ws[x == lower_b] = 1; ws[x == upper_b] = 2; ws[fixed_b] = 3
+    g = g0 + K @ (x - base)
+    def objective(xx):
+        q = xx - base; return float(0.5 * q @ (K @ q) + g0 @ q)
+    trace = []; status = 'ITERATION_LIMIT'
+    for it in range(1, iters_budget + 1):
+        if total_budget[0] >= LIM['maximum_phase_preflight_iterations']:
+            status = 'TOTAL_INNER_LIMIT'; break
+        if time.monotonic() >= wall_deadline:
+            status = 'WALL_LIMIT'; break
+        total_budget[0] += 1
+        if np.any(~np.isfinite(x)) or np.any(x < lower_b) or np.any(x > upper_b) or np.any(x[fixed_b] != lower_b[fixed_b]):
+            status = 'FEASIBILITY_OR_NONFINITE'; break
+        q = x - base; g = g0 + K @ q; phi = original(x, g)
+        fr = np.flatnonzero(ws == 0)
+        norm = float(np.max(np.abs(phi)))
+        trace.append({'iteration': it, 'uel_phi_inf': norm,
+                      'restricted_gradient_inf': float(np.max(np.abs(g[fr]))) if len(fr) else 0.0,
+                      'free_count': int(len(fr)), 'objective': objective(x)})
+        if norm < THR:
+            status = 'PHASE_PASS_PENDING_REASSEMBLY'; break
+        key = (hashlib.sha256(ws.tobytes()).digest(), hashlib.sha256(x.tobytes()).digest())
+        if key in seen_set:
+            status = 'RECURRENT_CYCLE'; break
+        seen_set.add(key)
+        if trace[-1]['restricted_gradient_inf'] < 1e-14:
+            bad = np.flatnonzero((((ws == 1) & (g < 0)) | ((ws == 2) & (g > 0))) & (np.abs(phi) >= THR))
+            order = np.lexsort((nodes_p[bad], -np.abs(phi[bad]))); release = bad[order[:LIM['maximum_phase_release_batch']]]
+            if not len(release):
+                status = 'NO_RELEASABLE_VIOLATION'; break
+            ws[release] = 0; continue
+        if not len(fr):
+            status = 'NO_FREE_DOF'; break
+        A = K[fr, :][:, fr].tocsr(); p = np.zeros_like(x); p[fr] = spla.spsolve(A, -g[fr])
+        if np.any(~np.isfinite(p)) or float(g @ p) > 0:
+            status = 'INVALID_DIRECTION'; break
+        ratio = np.full(len(x), np.inf); pos = p > 0; neg = p < 0
+        ratio[pos] = (upper_b[pos] - x[pos]) / p[pos]; ratio[neg] = (lower_b[neg] - x[neg]) / p[neg]
+        alpha = min(1., float(np.min(ratio)))
+        if not np.isfinite(alpha) or alpha < 0:
+            status = 'INVALID_STEP'; break
+        hits = np.flatnonzero((ratio == alpha) & (ratio <= 1)); raw = x + alpha * p; new = np.clip(raw, lower_b, upper_b)
+        cor = new - raw; allow = 4 * np.maximum(np.abs(np.spacing(raw)), np.maximum(np.abs(np.spacing(lower_b)), np.abs(np.spacing(upper_b))))
+        if np.any(np.abs(cor) > allow):
+            status = 'CLIPPING_EXCEEDS_ULP_GUARD'; break
+        new[hits[p[hits] < 0]] = lower_b[hits[p[hits] < 0]]; new[hits[p[hits] > 0]] = upper_b[hits[p[hits] > 0]]
+        step = new - x
+        if float(g @ step + 0.5 * step @ (K @ step)) > float(64 * np.finfo(float).eps * (np.sum(np.abs(g * step)) + 0.5 * np.sum(np.abs(step * (K @ step))) + np.finfo(float).tiny)):
+            status = 'OBJECTIVE_INCREASE'; break
+        ws[hits[p[hits] < 0]] = 1; ws[hits[p[hits] > 0]] = 2
+        if float(np.max(np.abs(step))) == 0 and not len(hits):
+            status = 'ARITHMETIC_STAGNATION'; break
+        x = new
+    return x, g0 + K @ (x - base), status, trace, ws
+
+def ahash(a):
+    a = np.ascontiguousarray(a); return hashlib.sha256(str(a.dtype).encode() + str(a.shape).encode() + a.tobytes()).hexdigest().upper()
+
+def mh(K):
+    h = hashlib.sha256(str(K.shape).encode())
+    for a in (K.indptr, K.indices, K.data):
+        h.update(np.ascontiguousarray(a).tobytes())
+    return h.hexdigest().upper()
+
+def block_stats(J, i0, i1, j0, j1, name, outd):
+    B = J[i0:i1, j0:j1]
+    outd[name] = {'shape': [int(B.shape[0]), int(B.shape[1])], 'nnz': int(B.nnz),
+                  'finite': bool(np.all(np.isfinite(B.data))) if B.nnz else True,
+                  'abs_sum': float(np.sum(np.abs(B.data))) if B.nnz else 0.0}
+
+# deterministic branch/kink/projection signature for branch-preserving FD checks:
+# active/inactive/switching history Gauss counts, per-DOF projection class (0 free /
+# 1 lower / 2 upper / 3 fixed near-equality), and Reppa driving-term kink counts
+# (tr<=0 Gauss points). A central difference is valid only when the signature is
+# identical on both perturbed states and at x0; otherwise one-sided checks apply.
+def full_sig(uu, dd, ll):
+    bc = branch_counts(uu)
+    zv = dd[pidx] + ll[pidx]
+    sig = np.zeros(len(pidx), np.int8); sig[fixed] = 3
+    mfree = ~fixed
+    sig[mfree & (zv < lower)] = 1
+    sig[mfree & (zv > 1.0)] = 2
+    uf = uu.ravel(); kq = 0
+    if len(mod['q_eids']) > 0:
+        qc = mod['q_conn']
+        uc_idx = np.stack([np.stack([2 * qc[:, a], 2 * qc[:, a] + 1], axis=1) for a in range(4)], axis=1).reshape(-1, 8)
+        for g_i, (_, nv, gnx, gny, detj, B) in enumerate(mod['q_data']):
+            st = np.einsum('eij,ej->ei', B, uf[uc_idx])
+            kq += int(np.sum(st[:, 0] + st[:, 1] <= 0.0))
+    kt = 0
+    if mod['t_data'] is not None:
+        tc = mod['t_conn']; Bt = mod['t_data'][4]
+        uc_idx = np.stack([np.stack([2 * tc[:, a], 2 * tc[:, a] + 1], axis=1) for a in range(3)], axis=1).reshape(-1, 6)
+        st = np.einsum('eij,ej->ei', Bt, uf[uc_idx])
+        kt += int(np.sum(st[:, 0] + st[:, 1] <= 0.0))
+    return (tuple(bc.values()), tuple(int(s) for s in sig), kq, kt)
+
+# History branch classification (replicates the assembly psi_p law; deterministic:
+# active when psi > H15 strictly; equality within roundoff is the switching branch).
+def branch_counts(uu):
+    u_flat = uu.ravel(); act_q = act_t = sw_q = sw_t = 0
+    if len(mod['q_eids']) > 0:
+        qc = mod['q_conn']
+        uc_idx = np.stack([np.stack([2 * qc[:, a], 2 * qc[:, a] + 1], axis=1) for a in range(4)], axis=1).reshape(-1, 8)
+        for g_i, (_, nv, gnx, gny, detj, B) in enumerate(mod['q_data']):
+            strain = np.einsum('eij,ej->ei', B, u_flat[uc_idx])
+            tr = strain[:, 0] + strain[:, 1]; e_pos = np.maximum(tr, 0.0); e12 = 0.5 * strain[:, 2]
+            psi_p = 0.5 * gf.C12_0 * e_pos ** 2 + gf.C33_0 * (strain[:, 0] ** 2 + strain[:, 1] ** 2 + 2.0 * e12 ** 2)
+            hb = hq0[:, g_i]
+            act_q += int(np.sum(psi_p > hb))
+            sw_q += int(np.sum((psi_p <= hb) & (psi_p >= hb - 1e-14 * np.maximum(1.0, np.abs(psi_p)))))
+    if mod['t_data'] is not None:
+        tc = mod['t_conn']; nv, gnx, gny, cj, Bt = mod['t_data']
+        uc_idx = np.stack([np.stack([2 * tc[:, a], 2 * tc[:, a] + 1], axis=1) for a in range(3)], axis=1).reshape(-1, 6)
+        strain = np.einsum('eij,ej->ei', Bt, u_flat[uc_idx])
+        tr = strain[:, 0] + strain[:, 1]; e_pos = np.maximum(tr, 0.0); e12 = 0.5 * strain[:, 2]
+        psi_p = 0.5 * gf.C12_0 * e_pos ** 2 + gf.C33_0 * (strain[:, 0] ** 2 + strain[:, 1] ** 2 + 2.0 * e12 ** 2)
+        act_t += int(np.sum(psi_p > ht0))
+        sw_t += int(np.sum((psi_p <= ht0) & (psi_p >= ht0 - 1e-14 * np.maximum(1.0, np.abs(psi_p)))))
+    return {'active_q': act_q, 'active_t': act_t, 'switching_q': sw_q, 'switching_t': sw_t}
+
+out = {
+    'status': 'RUNNING', 'task_id': 'METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210',
+    'goal_id': 'METHOD_C_NORMAL_BASELINE_RESOLUTION_V1',
+    'review_authorization': 'HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001 (APPROVE / BOUNDED_NEGATIVE_RECORD_ONLY / DIAGNOSE / master OPEN)',
+    'predecessor_status_record': 'FAIL_OUTER_SWEEP_LIMIT (accepted bounded negative result)',
+    'execution_scope': 'LOCAL_OFFLINE_ONLY', 'attempts': 1,
+    'additional_pbs_submissions': 0, 'cumulative_pbs_submissions': 138,
+    'immutable_inputs': IMMUTABLE, 'limits': LIM,
+    'input_authentication': auth_rows,
+    'solve_convention': 'A coupled linear solve = one sparse KKT factorization (reused across the backtracking trials of that Newton iteration); preflight phase-solve iterations are billed to the separate 500-iteration phase-preflight budget, not the 200 coupled-linear-solve budget.',
+    'warning': 'Diagnostic arrays are nonphysical, noncommitted and must never be used as a continuation checkpoint. '
+               'No production restart or forward-propagation claim is authorized by the matching review.',
+    'preflight': None, 'jacobian_verification': None, 'newton_trace': [],
+}
+def save():
+    def _san(o):
+        if isinstance(o, dict):
+            return {k: _san(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [_san(v) for v in o]
+        if isinstance(o, float) and not np.isfinite(o):
+            return ('nan' if np.isnan(o) else ('inf' if o > 0 else '-inf'))
+        return o
+    # strict JSON: no NaN/Infinity literals (strict-invalid); nonfinite values stringified
+    (ev / 'increment16_1427568_consistent_coupled_newton.json').write_text(
+        json.dumps(_san(out), indent=2, allow_nan=False) + '\n', encoding='utf-8')
+
+wall_deadline = start_wall + LIM['maximum_wall_seconds']
+nodes_p = np.asarray(nids)[pidx]
+try:
+    # ================= STAGE A: predecessor reproduction (hard gate, F07) =================
+    # Preflight solves are billed to the phase-preflight budget (500 iterations), NOT the
+    # 200 coupled-linear-solve budget, per the documented solve convention.
+    preflight_solves = [0]
+    d[pidx] = np.clip(d[pidx], lower, upper); lam[pidx] = donor_lam.copy()
+    total_budget = [0]
+    r, J, ru, rd, ph = assemble_c(u, d, lam, False)
+    du = spla.spsolve(J[:nf, :nf].tocsr(), -ru[free]); preflight_solves[0] += 1
+    u.ravel()[free] += du
+    r, J, ru, rd, ph = assemble_c(u, d, lam, False)
+    K = J[nf:nf + npd, nf:nf + npd].tocsr(); K.sort_indices()
+    base = d[pidx].copy(); g0 = rd - lam[pidx]
+    ident0 = {'matrix': mh(K), 'base': ahash(base), 'gradient': ahash(g0),
+              'lower': ahash(lower), 'upper': ahash(upper)}
+    accepted = batch['initial_identities']
+    out['preflight'] = {
+        'donor_mechanical_residual_inf_after_solve': float(np.max(np.abs(ru[free]))),
+        'initial_identities': ident0, 'accepted_identities': accepted,
+        'identities_match': ident0 == accepted}
+    if out['preflight']['identities_match'] is False:
+        raise RuntimeError('FAIL_PREDECESSOR_REPRODUCTION: fixed-quadratic identity mismatch vs accepted batch release')
+    if float(np.max(np.abs(ru[free]))) >= THR:
+        raise RuntimeError('FAIL_PREDECESSOR_REPRODUCTION: preflight mechanical residual gate')
+    x_re, g_re, st_re, tr_re, ws_re = phase_ws_solve(K, base, g0, LIM['maximum_phase_preflight_iterations'], wall_deadline,
+                                                     lower, upper, fixed, nodes_p, set(), total_budget)
+    out['preflight']['reproduction_status'] = st_re
+    out['preflight']['reproduction_iterations'] = len(tr_re)
+    out['preflight']['predecessor_expected_iterations'] = 28
+    if st_re == 'PHASE_PASS_PENDING_REASSEMBLY':
+        # F07 hard gate: reassembled predecessor projection AND stationarity strictly < 1e-12
+        d[pidx] = x_re; lam[pidx] = -g_re
+        _, _, _, rd_re, ph_re = assemble_c(u, d, lam, False)
+        out['preflight']['final_original_projection_inf'] = float(np.max(np.abs(ph_re)))
+        out['preflight']['final_stationarity_inf'] = float(np.max(np.abs(rd_re)))
+        out['preflight']['phase_pass'] = bool(np.max(np.abs(ph_re)) < THR and np.max(np.abs(rd_re)) < THR)
+        if not out['preflight']['phase_pass']:
+            raise RuntimeError('FAIL_PREDECESSOR_REPRODUCTION: reassembled predecessor gate')
+    else:
+        out['preflight']['phase_pass'] = False
+        raise RuntimeError('FAIL_PREDECESSOR_REPRODUCTION: ' + st_re)
+    # Historical phase result is a preflight test only: reinitialize from the authenticated donor.
+    d[pidx] = donor_d_clip.copy(); lam[pidx] = donor_lam.copy()
+    r, J, ru, rd, ph = assemble_c(u, d, lam, False)
+    du = spla.spsolve(J[:nf, :nf].tocsr(), -ru[free]); preflight_solves[0] += 1
+    u.ravel()[free] += du
+    out['preflight']['reinitialized_from_donor'] = True
+    out['preflight']['donor_mechanical_equilibration_residual_inf'] = float(np.max(np.abs(assemble_c(u, d, lam, False)[2][free])))
+    out['preflight']['preflight_solves_used'] = preflight_solves[0]
+    save(); print('STAGE_A OK', out['preflight']['reproduction_iterations'], 'iters; donor mech equilibrated', flush=True)
+
+    # ============ STAGE B: consistent history and Jacobian verification (F02) ============
+    F0v, Jf, Ru0, Rd0, phi0 = assemble_c(u, d, lam, True)
+    Jf = Jf.tocsc()
+    js = {}
+    block_stats(Jf, 0, nf, 0, nf, 'Kuu', js)
+    block_stats(Jf, 0, nf, nf, nf + npd, 'Kud', js)
+    block_stats(Jf, nf, nf + npd, 0, nf, 'Kdu', js)
+    block_stats(Jf, nf, nf + npd, nf, nf + npd, 'Kdd_plus_I', js)
+    block_stats(Jf, nf + npd, nf + 2 * npd, nf, nf + npd, 'P_d', js)
+    block_stats(Jf, nf + npd, nf + 2 * npd, nf + npd, nf + 2 * npd, 'P_lambda', js)
+    kv = {'block_stats': js}
+    out['jacobian_verification'] = kv
+    # F02 demonstration: Kdu assembled with the ALREADY-MAXIMIZED trial floor is suppressed
+    hq_t, ht_t = gf._update_h_trial(mod, u, hq0, ht0)
+    assembly_calls[0] += 1
+    _, Jtrial, _, _, _ = gf._assemble_monolithic(mod, u, d, lam, lb, hq_t, ht_t, free, pidx, include_kdu=True)
+    kv['kdu_suppression_demo'] = {
+        'kdu_nnz_H15_floor': int(Jf[nf:nf + npd, 0:nf].nnz),
+        'kdu_nnz_trial_history_floor': int(Jtrial[nf:nf + npd, 0:nf].nnz),
+        'kdu_not_suppressed_at_H15_floor': bool(Jf[nf:nf + npd, 0:nf].nnz > 0)}
+    if not kv['kdu_suppression_demo']['kdu_not_suppressed_at_H15_floor']:
+        raise RuntimeError('FAIL_COUPLED_JACOBIAN_VERIFICATION: Kdu still suppressed at H15 floor')
+    # Residual equivalence: H15-floor residual == explicit trial-history-floor residual
+    rC = gf._assemble_monolithic(mod, u, d, lam, lb, hq_t, ht_t, free, pidx, include_kdu=False)[0]
+    assembly_calls[0] += 1
+    kv['residual_equivalence_H15_floor_vs_explicit_trial'] = float(np.max(np.abs(F0v - rC)))
+    kv['residual_equivalence_pass'] = bool(kv['residual_equivalence_H15_floor_vs_explicit_trial'] <= THR)
+    if not kv['residual_equivalence_pass']:
+        raise RuntimeError('FAIL_COUPLED_JACOBIAN_VERIFICATION: residual equivalence')
+    kv['history_branches_at_x0'] = branch_counts(u)
+    # Deterministic directional finite-difference verification (seeded, branch-aware).
+    # Directions are supported on ONE unknown block (u, d, or lambda) so that the
+    # directional derivative of row r equals exactly J[r, block]*dv: no cross-block
+    # mixing in the comparison. Gate: relative directional error <= 1e-5 for
+    # well-resolved nonzero block tests; near-zero tests judged by absolute error.
+    rng = np.random.default_rng(20261210)
+    x0v = np.concatenate([u.ravel()[free], donor_d_clip, donor_lam])
+    base_sig = full_sig(u, d, lam)
+    dirs = []
+    for i in range(3):
+        du_ = rng.standard_normal(nf)
+        dirs.append({'id': 'u_random_%d' % i, 'col_block': 'col_u',
+                     'vector': np.concatenate([du_ / np.linalg.norm(du_), np.zeros(2 * npd)])})
+        dv_ = rng.standard_normal(npd)
+        dirs.append({'id': 'd_random_%d' % i, 'col_block': 'col_d',
+                     'vector': np.concatenate([np.zeros(nf), dv_ / np.linalg.norm(dv_), np.zeros(npd)])})
+        dl_ = rng.standard_normal(npd)
+        dirs.append({'id': 'lam_random_%d' % i, 'col_block': 'col_lam',
+                     'vector': np.concatenate([np.zeros(nf + npd), dl_ / np.linalg.norm(dl_)])})
+    ddonly = donor_d_clip - x0v[nf:nf + npd]
+    dirs.append({'id': 'phase_only_donor_damage_direction', 'col_block': 'col_d',
+                 'vector': np.concatenate([np.zeros(nf), ddonly / max(float(np.max(np.abs(ddonly))), 1.0), np.zeros(npd)])})
+    ROWS = {'row_u': (0, nf), 'row_d': (nf, nf + npd), 'row_lam': (nf + npd, nf + 2 * npd)}
+    COLBLK = {'col_u': (0, nf), 'col_d': (nf, nf + npd), 'col_lam': (nf + npd, nf + 2 * npd)}
+    RES_SCALE = 1e-3   # scale-aware absolute floor separating well-resolved from near-zero tests
+    kv_fd_pass = True
+    for dr in dirs:
+        dv = dr['vector']
+        c0, c1 = COLBLK[dr['col_block']]
+        per_h = []
+        for h in (1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8):
+            up_, dp_, lp_ = state_from(x0v + h * dv)
+            um_, dm_, lm_ = state_from(x0v - h * dv)
+            stable = bool(full_sig(up_, dp_, lp_) == full_sig(um_, dm_, lm_) == base_sig)
+            Fp = assemble_c(up_, dp_, lp_, False)[0]
+            row = {'h': h, 'branch_stable': stable, 'one_sided': (not stable)}
+            if stable:
+                Fm = assemble_c(um_, dm_, lm_, False)[0]
+                FD = (Fp - Fm) / (2.0 * h)
+            else:
+                FD = (Fp - F0v) / h
+            errs = {}
+            for rname, (r0, r1) in ROWS.items():
+                rv = Jf[r0:r1, c0:c1] @ dv[c0:c1]
+                fe = FD[r0:r1] - rv
+                rel = float(np.max(np.abs(fe))) / max(float(np.max(np.abs(rv))) if len(rv) else 0.0, 1e-300)
+                absm = float(np.max(np.abs(fe)))
+                well = bool(len(rv) and float(np.max(np.abs(rv))) >= RES_SCALE)
+                errs[rname] = {'rel_err': rel, 'abs_err': absm, 'well_resolved': well,
+                                'gate_pass': bool((well and rel <= 1e-5) or (not well and absm <= 1e-9))}
+            row['block_errors'] = errs
+            row['gate_pass'] = bool(all(v['gate_pass'] for v in errs.values()))
+            per_h.append(row)
+        dr['h_study'] = per_h
+        dr['pass_some_h_in_1e_6_to_1e_3'] = bool(any(r['gate_pass'] for r in per_h if 1e-6 <= r['h'] <= 1e-3 and not r['one_sided']))
+        kv_fd_pass = kv_fd_pass and dr['pass_some_h_in_1e_6_to_1e_3']
+    kv['directional_fd'] = [{k: dr[k] for k in ('id', 'col_block', 'pass_some_h_in_1e_6_to_1e_3', 'h_study')} for dr in dirs]
+    kv['directional_fd_pass'] = bool(kv_fd_pass)
+    kv['derivative_gate'] = 'relative directional error <= 1e-5 for well-resolved smooth nonzero block tests; near-zero blocks judged by absolute error <= 1e-9; branch-preserving central differences, one-sided at history/projection switches'
+    if not kv['directional_fd_pass']:
+        raise RuntimeError('FAIL_COUPLED_JACOBIAN_VERIFICATION: directional finite-difference gate')
+    save(); print('STAGE_B OK kdu_nnz(H15)=%d kdu_nnz(trial)=%d equiv=%.3e' % (
+        kv['kdu_suppression_demo']['kdu_nnz_H15_floor'], kv['kdu_suppression_demo']['kdu_nnz_trial_history_floor'],
+        kv['residual_equivalence_H15_floor_vs_explicit_trial']), flush=True)
+
+    # ================= STAGE C: one bounded safeguarded coupled Newton =================
+    x = x0v.copy()
+    seen_states = set()
+    total_trials = 0
+    stagnation = 0
+    newton_status = 'ITERATION_LIMIT'
+    xfin = x.copy()
+    for it in range(1, LIM['maximum_coupled_newton_iterations'] + 1):
+        if time.monotonic() >= wall_deadline:
+            newton_status = 'WALL_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; break
+        if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
+            newton_status = 'LINEAR_SOLVE_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; break
+        uu, dd, ll = state_from(x)
+        F, Jcur = assemble_c(uu, dd, ll, True)
+        Jcur = Jcur.tocsc()
+        if np.any(~np.isfinite(F)):
+            newton_status = 'NONFINITE_STATE'; out['status'] = 'FAIL_FEASIBILITY'; save(); break
+        try:
+            Jf2 = spla.factorized(Jcur); p = Jf2(-F); linear_solves[0] += 1
+        except Exception as se:
+            newton_status = 'SINGULAR_OR_FAILED_LINEAR_SOLVE'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
+            out['newton_trace'].append({'iteration': it, 'event': 'linear_solve_failure', 'detail': repr(se)}); save(); break
+        if np.any(~np.isfinite(p)):
+            newton_status = 'INVALID_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
+        lin_res = float(np.max(np.abs(Jcur @ p + F)))
+        Fnorm = float(np.max(np.abs(F)))
+        m_prev = 0.5 * float(F @ F)
+        dblk = x[nf:nf + npd]; pblk = p[nf:nf + npd]
+        ratios = np.full(npd, np.inf)
+        ratios[pblk > 0] = (upper[pblk > 0] - dblk[pblk > 0]) / pblk[pblk > 0]
+        ratios[pblk < 0] = (lower[pblk < 0] - dblk[pblk < 0]) / pblk[pblk < 0]
+        a_dmax = float(np.min(ratios))
+        if not np.isfinite(a_dmax):
+            a_dmax = 1.0
+        a0 = min(1.0, max(a_dmax, 0.0))
+        act_lo = ((dd[pidx] <= lower + 1e-14) & ~fixed)
+        act_up = ((dd[pidx] >= upper - 1e-14) & ~fixed)
+        sig = (hashlib.sha256(np.round(x, 12).tobytes()).digest(),
+               hashlib.sha256(act_lo.tobytes() + act_up.tobytes()).digest())
+        if sig in seen_states:
+            newton_status = 'RECURRENT_CYCLE'; out['status'] = 'FAIL_RECURRENT_CYCLE'; save(); break
+        # Safeguarded residual merit (m = 0.5*||F||^2, Armijo c=0.1 with the documented
+        # descent surrogate grad_m.p := -||F||^2 for the unsymmetric generalized KKT
+        # tangent; a globalization safeguard, not a physical potential) with feasible
+        # backtracking. ONE KKT factorization per Newton iteration is reused across all
+        # backtracking trials (documented solve convention). A zero blocking step is
+        # resolved against a consistent active set: u advances by its Newton component, d
+        # is held at its feasible value (material bounds exact, no silent clipping),
+        # multipliers are refit at the resolved active set, and a zero-length state step
+        # is recorded but never counted as accepted progress.
+        x_prev = x.copy()
+        alpha = a0
+        trial_rows = []
+        accepted = False
+        Fu0 = float(np.max(np.abs(F[0:nf]))); Fd0 = float(np.max(np.abs(F[nf:nf + npd]))); Fp0 = float(np.max(np.abs(F[nf + npd:])))
+        if a0 == 0.0:
+            uu0, dd0, ll0 = state_from(x_prev)
+            un = uu0.copy(); un.ravel()[free] += p[0:nf]
+            dn = dd0.copy(); dn[pidx] = x_prev[nf:nf + npd]      # d held at feasible value
+            lamv = ll0.copy(); lamv[pidx] = x_prev[nf + npd:nf + 2 * npd]
+            Rd_alone = assemble_c(un, dn, lamv, False)[3] - lamv[pidx]
+            lam_new = np.zeros(npd)
+            at_lb = (~fixed) & (dn[pidx] <= lower + 1e-14)
+            at_ub = (~fixed) & (dn[pidx] >= upper - 1e-14)
+            lam_new[at_lb] = -Rd_alone[at_lb]; lam_new[at_ub] = -Rd_alone[at_ub]
+            lam_new[fixed] = lamv[pidx][fixed]
+            lamv[pidx] = lam_new
+            Fz = assemble_c(un, dn, lamv, False)[0]
+            merit_z = 0.5 * float(Fz @ Fz)
+            if merit_z <= m_prev:
+                x = np.concatenate([un.ravel()[free], x_prev[nf:nf + npd], lam_new])
+                seen_states.add((hashlib.sha256(np.round(x, 12).tobytes()).digest(),
+                                 hashlib.sha256(((x[nf:nf + npd] <= lower + 1e-14) & ~fixed).tobytes() +
+                                                 ((x[nf:nf + npd] >= upper - 1e-14) & ~fixed).tobytes()).digest()))
+                step_inf_z = float(np.max(np.abs(x - x_prev)))
+                out['newton_trace'].append({'iteration': it, 'F_combined_inf': float(np.max(np.abs(Fz))),
+                                             'F_mechanical_inf': float(np.max(np.abs(Fz[0:nf]))),
+                                             'F_phase_stationarity_inf': float(np.max(np.abs(Fz[nf:nf + npd]))),
+                                             'F_projection_inf': float(np.max(np.abs(Fz[nf + npd:]))),
+                                             'linear_solve_residual_inf': lin_res, 'merit_prev': m_prev,
+                                             'accepted': True, 'step_length_final': 0.0, 'step_inf': step_inf_z,
+                                             'zero_step_resolution': 'u_step_plus_multiplier_refit_at_blocked_active_set',
+                                             'trials': trial_rows})
+                save()
+                if step_inf_z < 1e-15 * max(1.0, float(np.max(np.abs(x)))):
+                    stagnation += 1
+                    if stagnation >= 3:
+                        newton_status = 'ARITHMETIC_STAGNATION'; out['status'] = 'FAIL_ARITHMETIC_STAGNATION'; save(); break
+                else:
+                    stagnation = 0
+                if float(np.max(np.abs(Fz[0:nf]))) < THR and float(np.max(np.abs(Fz[nf:nf + npd]))) < THR and float(np.max(np.abs(Fz[nf + npd:]))) < THR:
+                    newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); break
+                if it % 5 == 0:
+                    print('NEWTON', it, 'zero-step resolved merit', merit_z, flush=True)
+            else:
+                # true zero-length step: recorded, NOT counted as progress; stagnation governs
+                out['newton_trace'].append({'iteration': it, 'F_combined_inf': float(np.max(np.abs(Fz))),
+                                             'linear_solve_residual_inf': lin_res, 'merit_prev': m_prev,
+                                             'accepted': False, 'step_length_final': 0.0, 'step_inf': 0.0,
+                                             'zero_step_resolution': 'blocked_zero_step_merit_increased_state_held',
+                                             'trials': trial_rows})
+                save()
+                stagnation += 1
+                if Fu0 < THR and Fd0 < THR and Fp0 < THR:
+                    newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); break
+                if stagnation >= 3:
+                    newton_status = 'ARITHMETIC_STAGNATION'; out['status'] = 'FAIL_ARITHMETIC_STAGNATION'; save(); break
+                continue
+        for tr in range(1, LIM['maximum_backtracking_trials_per_iteration'] + 1):
+            if total_trials >= LIM['maximum_total_backtracking_trials']:
+                newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
+            total_trials += 1
+            xn = x_prev + alpha * p
+            un, dn, ln = state_from(xn)
+            Fe = assemble_c(un, dn, ln, False)[0]
+            clipped = bool(np.any(dn[pidx] < lower - 1e-15) or np.any(dn[pidx] > upper + 1e-15))
+            if clipped:
+                dn[pidx] = np.clip(dn[pidx], lower, upper)
+                Rd_alone = assemble_c(un, dn, ln, False)[3] - ln[pidx]
+                lam_refit = np.where((dn[pidx] <= lower + 1e-14) | (dn[pidx] >= upper - 1e-14), -Rd_alone, np.zeros(npd))
+                lam_refit[fixed] = ln[pidx][fixed]
+                ln[pidx] = lam_refit
+                Fe = assemble_c(un, dn, ln, False)[0]
+            m_new = 0.5 * float(Fe @ Fe)
+            armijo = m_new <= m_prev + 0.1 * alpha * (-(Fnorm ** 2))
+            act_sizes = {'lower_tight': int(np.sum((dn[pidx] <= lower + 1e-14) & ~fixed)),
+                         'upper_tight': int(np.sum((dn[pidx] >= upper - 1e-14) & ~fixed)),
+                         'interior': int(np.sum(((dn[pidx] > lower + 1e-14) & (dn[pidx] < upper - 1e-14)) & ~fixed)),
+                         'fixed': int(fixed.sum())}
+            row = {'trial': tr - 1, 'alpha': alpha, 'merit': m_new, 'armijo_pass': bool(armijo),
+                   'active_sizes': act_sizes,
+                   'signed_damage_move_inf': float(np.max(np.abs(dn[pidx] - x_prev[nf:nf + npd]))),
+                   'signed_damage_move_min': float(np.min(dn[pidx] - x_prev[nf:nf + npd])),
+                   'clipped': clipped}
+            trial_rows.append(row)
+            if armijo:
+                x = np.concatenate([un.ravel()[free], dn[pidx], ln[pidx]])
+                seen_states.add((hashlib.sha256(np.round(x, 12).tobytes()).digest(),
+                                 hashlib.sha256(((x[nf:nf + npd] <= lower + 1e-14) & ~fixed).tobytes() +
+                                                 ((x[nf:nf + npd] >= upper - 1e-14) & ~fixed).tobytes()).digest()))
+                accepted = True; break
+            alpha *= 0.5
+        if not accepted:
+            newton_status = 'BACKTRACKING_EXHAUSTED'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
+        Fx, Jx2, Ru, Rd, Ph = assemble_c(state_from(x)[0], state_from(x)[1], state_from(x)[2], False)
+        Fu, Fd, Fp = float(np.max(np.abs(Ru[free]))), float(np.max(np.abs(Rd))), float(np.max(np.abs(Ph)))
+        step_inf = float(np.max(np.abs(x - x_prev)))
+        xfin = x.copy()
+        out['newton_trace'].append({'iteration': it, 'F_combined_inf': float(np.max(np.abs(Fx))),
+                                    'F_mechanical_inf': Fu, 'F_phase_stationarity_inf': Fd, 'F_projection_inf': Fp,
+                                    'linear_solve_residual_inf': lin_res, 'merit_prev': m_prev,
+                                    'accepted': True, 'step_length_final': alpha, 'step_inf': step_inf,
+                                    'trials': trial_rows})
+        save()
+        if step_inf < 1e-15 * max(1.0, float(np.max(np.abs(x)))):
+            stagnation += 1
+            if stagnation >= 3:
+                newton_status = 'ARITHMETIC_STAGNATION'; out['status'] = 'FAIL_ARITHMETIC_STAGNATION'; save(); break
+        else:
+            stagnation = 0
+        if Fu < THR and Fd < THR and Fp < THR:
+            newton_status = 'CONVERGED'
+            out['status'] = 'COUPLED_RESIDUAL_PASS'
+            break
+        if it % 5 == 0:
+            print('NEWTON', it, 'combined', float(np.max(np.abs(Fx))), 'trials', len(trial_rows), flush=True)
+    else:
+        # no convergence within the Newton iteration limit
+        newton_status = 'NEWTON_ITERATION_LIMIT'
+        out['status'] = 'FAIL_EXECUTION_LIMIT'
+    out['newton_status'] = newton_status
+    out['newton_iterations_used'] = min(len(out['newton_trace']), LIM['maximum_coupled_newton_iterations'])
+    out['coupled_linear_solves_used'] = linear_solves[0]
+    out['backtracking_trials_used'] = total_trials
+    out['assembly_calls_used'] = assembly_calls[0]
+    out['committed_history_immutable'] = bool(np.array_equal(hq0, z['hq']) and np.array_equal(ht0, z['ht']) and np.array_equal(lb, z['lb']))
+    # F04: SIGNED damage / history records against the committed donor (never unsigned max-abs)
+    dfin = xfin[nf:nf + npd]
+    out['signed_damage_change_vs_donor'] = {'min': float(np.min(dfin - donor_d_clip)), 'max': float(np.max(dfin - donor_d_clip))}
+    hfq, hft = gf._update_h_trial(mod, state_from(xfin)[0], hq0, ht0)
+    out['signed_history_change_vs_H15'] = {'min': float(min(np.min(hfq - hq0), np.min(hft - ht0))),
+                                           'max': float(max(np.max(hfq - hq0), np.max(hft - ht0)))}
+    out['phase_lower_violation_max'] = float(np.max(lower - dfin))
+    out['phase_upper_violation_max'] = float(np.max(dfin - upper))
+
+    # ================= STAGE D: candidate scientific audit (residual pass only) =================
+    if out['status'] == 'COUPLED_RESIDUAL_PASS':
+        uu, dd, ll = state_from(xfin)
+        # D1: reassemble the ORIGINAL residual from the final candidate (not the predicted Newton residual)
+        rf_v, _, Ru_f, Rd_f, Ph_f = assemble_c(uu, dd, ll, False)
+        out['candidate_reassembled_residuals'] = {
+            'mechanical_inf': float(np.max(np.abs(Ru_f[free]))),
+            'phase_stationarity_inf': float(np.max(np.abs(Rd_f))),
+            'projection_inf': float(np.max(np.abs(Ph_f))),
+            'combined_inf': float(np.max(np.abs(rf_v)))}
+        if not (out['candidate_reassembled_residuals']['combined_inf'] < THR):
+            out['status'] = 'FAIL_FULL_AUDIT'; out['audit_failure'] = 'reassembled residual gate'
+        # D2: reaction reconstruction at the prescribed-displacement DOFs
+        rf2 = sum(float(Ru_f[2 * ix[n] + 1]) for n in nsets['N_UPPER_HOLE'])
+        out['reaction_force_sum_kN'] = rf2
+        rf = {int(n): (0.0, 0.0) for n in nids}
+        for n in nsets['N_LOWER_HOLE']:
+            rf[int(n)] = (float(Ru_f[2 * ix[n]]), float(Ru_f[2 * ix[n] + 1]))
+        for n in nsets['N_UPPER_HOLE']:
+            rf[int(n)] = (float(Ru_f[2 * ix[n]]), 0.0)
+        rf[int(nsets['N_RP'][0])] = (0.0, rf2)
+        # D3: signed irreversibility against the committed donor (F04)
+        min_dc = out['signed_damage_change_vs_donor']['min']; min_hc = out['signed_history_change_vs_H15']['min']
+        # D4: established seven-residual audit with authenticated geometry (F08: no zero-substitution)
+        hnew = {}
+        for i, e in enumerate(mod['q_eids']):
+            for g in range(1, 5):
+                hnew[(int(e), g)] = float(hfq[i, g - 1])
+        for i, e in enumerate(mod['t_eids']):
+            hnew[(int(e), 1)] = float(hft[i])
+        ud = {n: uu[ix[n]].tolist() for n in nids}
+        dd_map = {n: float(dd[ix[n]]) for n in mod['phase_nids']}
+        ld_map = {n: float(ll[ix[n]]) for n in mod['phase_nids']}
+        lbd = {n: float(lb[ix[n]]) for n in mod['phase_nids']}
+        # committed previous-increment damage per node (raw donor values, as the predecessor audit used)
+        prev = {int(n): float(z['d'][ix[n]]) for n in mod['phase_nids']}
+        ubd = {int(nids[i]): float(upper[j]) for j, i in enumerate(pidx)}
+        a = v.sl.audit_full_geometry_case3_increment(nodes, quads, tris, nsets, v.pr.PROPS_MAT, ud, rf, dd_map, ld_map, hnew, lbd, ubd, d_prev_by_nid=prev, pen_c=1.0)
+        out['seven_residuals'] = qa.compact_7res(a)
+        energy_keys = ('e_elas_kNmm', 'e_frac_kNmm', 'e_total_kNmm')
+        energy_complete = bool(all(('e_elas_kNmm' in a) and ('e_frac_kNmm' in a) and ('e_total_kNmm' in a)
+                                   and np.isfinite(a.get(k, np.nan)) for k in energy_keys))
+        out['physical_elastic_energy_kNmm'] = float(a['e_elas_kNmm']) if 'e_elas_kNmm' in a else None
+        out['physical_fracture_energy_kNmm'] = float(a['e_frac_kNmm']) if 'e_frac_kNmm' in a else None
+        out['energy_evidence_complete'] = energy_complete
+        last_inc = prior['increments'][-1]
+        rf2_recon_prev = last_inc.get('rf2_recon_kN')
+        e_tot_prev = last_inc.get('e_total_audit_kNmm')
+        work_endpoint = (0.5 * (rf2_recon_prev + rf2) * (target - donor_u)) if rf2_recon_prev is not None else None
+        de = (a['e_total_kNmm'] - e_tot_prev) if ('e_total_kNmm' in a and e_tot_prev is not None) else None
+        out['external_work'] = {'endpoint_trapezoidal_estimate_kNmm': (float(work_endpoint) if work_endpoint is not None else None),
+                                 'path_integrated_work': 'NOT_ESTABLISHED (no path-integrated channel; endpoint trapezoid only)',
+                                 'energy_change_vs_donor_kNmm': (float(de) if de is not None else None),
+                                 'energy_defect_kNmm': (float(work_endpoint - de) if (work_endpoint is not None and de is not None) else None),
+                                 'evidence_complete': bool(work_endpoint is not None and de is not None)}
+        out['audit_pass'] = bool(a['pass'])
+        if out['status'] == 'COUPLED_RESIDUAL_PASS':
+            if not a['pass']:
+                out['status'] = 'FAIL_FULL_AUDIT'; out['audit_failure'] = 'seven-residual audit'
+            elif not energy_complete or de is None:
+                out['status'] = 'COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE'   # F08: missing evidence is not a pass
+            elif min_dc < -1e-7 or min_hc < -1e-7:
+                out['status'] = 'FAIL_FULL_AUDIT'; out['audit_failure'] = 'signed irreversibility violation vs committed donor'
+            elif out['phase_lower_violation_max'] > THR or out['phase_upper_violation_max'] > THR:
+                out['status'] = 'FAIL_FULL_AUDIT'; out['audit_failure'] = 'phase bound violation'
+            else:
+                out['status'] = 'COUPLED_PASS_DIAGNOSTIC_PENDING_REVIEW'
+                cand = dict(final_damage=dd.copy(), final_displacement=uu.copy(), final_multiplier=ll.copy(),
+                            phase_lower=lower, phase_upper=upper, donor_damage_clipped=donor_d_clip)
+                np.savez_compressed(ev / 'increment16_1427568_consistent_coupled_newton_DIAGNOSTIC_ONLY.npz',
+                                    **cand, phase_index=np.arange(len(pidx)), final_node=nodes_p,
+                                    newton_iterations=len(out['newton_trace']))
+                out['candidate_arrays'] = {k: ahash(vv) for k, vv in cand.items()}
+    out['physical_candidate_exported'] = out['status'].startswith('COUPLED_PASS')
+    out['forward_crack_propagation_established'] = False
+    out['noncommitted_diagnostic_only'] = True
+
+    # ================= STAGE E: evidence publication =================
+    try:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        fig, ax = plt.subplots(1, 2, figsize=(14, 4.5))
+        its = [t['iteration'] for t in out['newton_trace']]
+        cm = [t['F_combined_inf'] for t in out['newton_trace']]
+        def _series(key):
+            return [t[key] for t in out['newton_trace'] if key in t]
+        me = _series('F_mechanical_inf'); ps = _series('F_phase_stationarity_inf'); pj = _series('F_projection_inf')
+        its_m = [t['iteration'] for t in out['newton_trace'] if 'F_mechanical_inf' in t]
+        ax[0].semilogy(its, cm, '-', label='combined')
+        if its_m:
+            ax[0].semilogy(its_m, me, '--', label='mechanical'); ax[0].semilogy(its_m, ps, '--', label='phase stat')
+            ax[0].semilogy(its_m, pj, '--', label='projection')
+        ax[0].axhline(1e-12, color='r', lw=0.8)
+        ax[0].set_xlabel('coupled Newton iteration'); ax[0].set_ylabel('unscaled residual inf-norm')
+        ax[0].legend(); ax[0].grid(True, which='both', alpha=0.3)
+        # F09: spatial damage field on the authenticated mesh (nodal-averaged per element)
+        nxy = np.array([nodes[n] for n in nids], dtype=float)
+        xlim = (float(nxy[:, 0].min()), float(nxy[:, 0].max())); ylim = (float(nxy[:, 1].min()), float(nxy[:, 1].max()))
+        dfin = xfin[nf:nf + npd]
+        inc = dfin - donor_d_clip
+        c0 = max(float(np.abs(inc).max()), 1e-30)
+        normD = plt.Normalize(0.0, 1.0); normI = plt.Normalize(-c0, c0)
+        pid_of = {int(nids[j]): jj for jj, j in enumerate(pidx)}
+        def elmean(arr):
+            def _f(e, c):
+                idx = np.asarray([pid_of[n] for n in c], dtype=np.int64)
+                return float(np.mean(arr[idx]))
+            return _f
+        ax[1].add_collection(gf._poly_collection_from_mesh(nodes, quads, tris, xlim, ylim, elmean(dfin), cmap='viridis', norm=normD))
+        ax[1].set_xlim(xlim); ax[1].set_ylim(ylim); ax[1].set_aspect('equal')
+        ax[1].set_title('final nodal-averaged damage (spatial)'); ax[1].axis('off')
+        fig2, ax2 = plt.subplots(1, 2, figsize=(14, 4.5))
+        ax2[0].add_collection(gf._poly_collection_from_mesh(nodes, quads, tris, xlim, ylim, elmean(donor_d_clip), cmap='viridis', norm=normD))
+        ax2[0].set_xlim(xlim); ax2[0].set_ylim(ylim); ax2[0].set_aspect('equal')
+        ax2[0].set_title('donor (increment-15) damage'); ax2[0].axis('off')
+        ax2[1].add_collection(gf._poly_collection_from_mesh(nodes, quads, tris, xlim, ylim, elmean(inc), cmap='RdBu_r', norm=normI))
+        ax2[1].set_xlim(xlim); ax2[1].set_ylim(ylim); ax2[1].set_aspect('equal')
+        ax2[1].set_title('signed damage increment (final - donor)'); ax2[1].axis('off')
+        fig.tight_layout(); fig.savefig(ev / 'fig_1427568_consistent_coupled_newton.png', dpi=140)
+        fig2.tight_layout(); fig2.savefig(ev / 'fig_1427568_consistent_coupled_newton_increment.png', dpi=140)
+        plt.close(fig); plt.close(fig2)
+        out['figures'] = ['fig_1427568_consistent_coupled_newton.png', 'fig_1427568_consistent_coupled_newton_increment.png']
+    except Exception as fe:
+        out['figures'] = None; out['figure_error'] = repr(fe)
+    out['cpu_seconds'] = time.process_time()
+    out['elapsed_seconds'] = time.monotonic() - start_wall
+    save()
+    manifest = {
+        'task_id': out['task_id'], 'status': out['status'],
+        'note': 'Commit-pinned: record the repository SHA at the evidence commit alongside this manifest. '
+                'All diagnostic states are DIAGNOSTIC_ONLY, noncommitted, and require independent review before any production continuation.',
+        'immutable_inputs': {'production_deck': IMMUTABLE['production_deck_sha256'], 'frozen_uel': IMMUTABLE['frozen_uel_sha256'],
+                             'increment15_donor': IMMUTABLE['committed_increment15_donor_sha256']},
+        'predecessor_evidence': {'coupled_block_json': sha(ev / 'increment16_1427568_coupled_block.json'),
+                                 'batch_release_json': sha(ev / 'increment16_1427568_batch_release.json')},
+        'review_authorization_archive': sha(resp_path),
+        'artifacts': {},
+    }
+    manifest['artifacts']['diagnostic_script'] = sha('scripts/validation/diagnose_1427568_consistent_coupled_newton.py')
+    manifest['artifacts']['evidence_json'] = sha(ev / 'increment16_1427568_consistent_coupled_newton.json')
+    for f in (out.get('figures') or []):
+        manifest['artifacts'][f] = sha(ev / f)
+    npz = ev / 'increment16_1427568_consistent_coupled_newton_DIAGNOSTIC_ONLY.npz'
+    if npz.exists():
+        manifest['artifacts']['diagnostic_arrays_npz'] = sha(npz)
+    (ev / 'increment16_1427568_consistent_coupled_newton_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    out['manifest'] = str(ev / 'increment16_1427568_consistent_coupled_newton_manifest.json')
+    save()
+except RuntimeError as e:
+    msg = str(e)
+    if msg.startswith('FAIL_PREDECESSOR_REPRODUCTION'):
+        out['status'] = 'FAIL_PREDECESSOR_REPRODUCTION'
+    elif msg.startswith('FAIL_COUPLED_JACOBIAN_VERIFICATION'):
+        out['status'] = 'FAIL_COUPLED_JACOBIAN_VERIFICATION'
+    else:
+        out['status'] = 'EXCEPTION'; out['error'] = msg
+except ExecutionLimit as e:
+    out['status'] = 'FAIL_EXECUTION_LIMIT'; out['execution_limit_which'] = e.which
+except Exception as e:
+    out['status'] = 'EXCEPTION'; out['error'] = repr(e)
+finally:
+    out['elapsed_seconds'] = time.monotonic() - start_wall
+    out['cpu_seconds'] = time.process_time()
+    out['committed_history_immutable_final'] = bool(np.array_equal(hq0, z['hq']) and np.array_equal(ht0, z['ht']))
+    save()
+    print('RESULT', out['status'], '| newton_iters', len(out['newton_trace']), '| solves', out.get('coupled_linear_solves_used', linear_solves[0]),
+          '| assembly_calls', assembly_calls[0], '| trials', out.get('backtracking_trials_used', 0), flush=True)

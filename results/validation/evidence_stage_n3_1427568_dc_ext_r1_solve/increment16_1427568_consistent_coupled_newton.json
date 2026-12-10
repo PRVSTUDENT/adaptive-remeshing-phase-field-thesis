@@ -1,0 +1,166 @@
+{
+  "status": "EXCEPTION",
+  "task_id": "METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "review_authorization": "HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001 (APPROVE / BOUNDED_NEGATIVE_RECORD_ONLY / DIAGNOSE / master OPEN)",
+  "predecessor_status_record": "FAIL_OUTER_SWEEP_LIMIT (accepted bounded negative result)",
+  "execution_scope": "LOCAL_OFFLINE_ONLY",
+  "attempts": 1,
+  "additional_pbs_submissions": 0,
+  "cumulative_pbs_submissions": 138,
+  "immutable_inputs": {
+    "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+    "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "committed_increment15_donor_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+    "donor_increment": 15,
+    "target_increment": 16,
+    "target_u2_mm": 0.04625080951092959,
+    "phase_upper_bounds": 1.0,
+    "unit_projection_penalty": 1.0,
+    "near_equality_fixed_dofs": 43,
+    "near_equality_classification_tolerance": 1e-14,
+    "diagnostic_acceptance_threshold": 1e-12,
+    "production_stationarity_tolerance": 1e-06,
+    "production_feasibility_tolerance": 1e-07
+  },
+  "limits": {
+    "maximum_coupled_newton_iterations": 100,
+    "maximum_total_coupled_linear_solves": 200,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_total_residual_and_jacobian_assembly_calls": 2000,
+    "maximum_phase_preflight_iterations": 500,
+    "maximum_phase_release_batch": 128,
+    "maximum_wall_seconds": 1800,
+    "automatic_retry": false,
+    "production_execution": false,
+    "production_artifact_modification": false,
+    "load_target_change": false,
+    "tolerance_relaxation": false,
+    "additional_remeshing": false,
+    "restart_from_diagnostic_arrays": false
+  },
+  "input_authentication": [
+    {
+      "artifact": "production_deck",
+      "sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "expected": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "match": true
+    },
+    {
+      "artifact": "frozen_uel",
+      "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "expected": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "match": true
+    },
+    {
+      "artifact": "increment15_donor",
+      "sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "expected": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "match": true
+    },
+    {
+      "artifact": "matching_review_response_archive",
+      "sha256": "A7BE0CE424F991E16D65CC6A5766CC9B9629A4BC5210E8A3D92192D24F870E7C",
+      "expected": "A7BE0CE424F991E16D65CC6A5766CC9B9629A4BC5210E8A3D92192D24F870E7C",
+      "match": true
+    }
+  ],
+  "solve_convention": "A coupled linear solve = one sparse KKT factorization (reused across the backtracking trials of that Newton iteration); preflight phase-solve iterations are billed to the separate 500-iteration phase-preflight budget, not the 200 coupled-linear-solve budget.",
+  "warning": "Diagnostic arrays are nonphysical, noncommitted and must never be used as a continuation checkpoint. No production restart or forward-propagation claim is authorized by the matching review.",
+  "preflight": {
+    "donor_mechanical_residual_inf_after_solve": 6.9605779473569385e-15,
+    "initial_identities": {
+      "matrix": "71FE51542D0443147E848DF81FCCD82C53B1A6302E93F0BE9A7D316E9BF7DC84",
+      "base": "D4D08D2558DBFF7CDE0CC84A5DD66097B92B8A4B41E6DF1F110E7608419D26CB",
+      "gradient": "5F0C846035869E4EF1F4B684850647F8C90DA42F702F327BCEBA0F9411816CEB",
+      "lower": "D4D08D2558DBFF7CDE0CC84A5DD66097B92B8A4B41E6DF1F110E7608419D26CB",
+      "upper": "E69FCB7EA2075045C6082F7FEA7EC77BAAD3E76CC5CE039CD2DD9A29C7ABCC5F"
+    },
+    "accepted_identities": {
+      "matrix": "71FE51542D0443147E848DF81FCCD82C53B1A6302E93F0BE9A7D316E9BF7DC84",
+      "base": "D4D08D2558DBFF7CDE0CC84A5DD66097B92B8A4B41E6DF1F110E7608419D26CB",
+      "gradient": "5F0C846035869E4EF1F4B684850647F8C90DA42F702F327BCEBA0F9411816CEB",
+      "lower": "D4D08D2558DBFF7CDE0CC84A5DD66097B92B8A4B41E6DF1F110E7608419D26CB",
+      "upper": "E69FCB7EA2075045C6082F7FEA7EC77BAAD3E76CC5CE039CD2DD9A29C7ABCC5F"
+    },
+    "identities_match": true,
+    "reproduction_status": "PHASE_PASS_PENDING_REASSEMBLY",
+    "reproduction_iterations": 28,
+    "predecessor_expected_iterations": 28,
+    "final_original_projection_inf": 9.82705347832396e-13,
+    "final_stationarity_inf": 8.250627930167007e-18,
+    "phase_pass": true,
+    "reinitialized_from_donor": true,
+    "donor_mechanical_equilibration_residual_inf": 6.003444269486735e-15,
+    "preflight_solves_used": 2
+  },
+  "jacobian_verification": {
+    "block_stats": {
+      "Kuu": {
+        "shape": [
+          23484,
+          23484
+        ],
+        "nnz": 401704,
+        "finite": true,
+        "abs_sum": 32474903.302703165
+      },
+      "Kud": {
+        "shape": [
+          23484,
+          11792
+        ],
+        "nnz": 201200,
+        "finite": true,
+        "abs_sum": 778.7802638053943
+      },
+      "Kdu": {
+        "shape": [
+          11792,
+          23484
+        ],
+        "nnz": 201200,
+        "finite": true,
+        "abs_sum": 137.2016821105612
+      },
+      "Kdd_plus_I": {
+        "shape": [
+          11792,
+          11792
+        ],
+        "nnz": 100924,
+        "finite": true,
+        "abs_sum": 99.76797378119116
+      },
+      "P_d": {
+        "shape": [
+          11792,
+          11792
+        ],
+        "nnz": 1814,
+        "finite": true,
+        "abs_sum": 1814.0
+      },
+      "P_lambda": {
+        "shape": [
+          11792,
+          11792
+        ],
+        "nnz": 9978,
+        "finite": true,
+        "abs_sum": 9978.0
+      }
+    },
+    "kdu_suppression_demo": {
+      "kdu_nnz_H15_floor": 201200,
+      "kdu_nnz_trial_history_floor": 0,
+      "kdu_not_suppressed_at_H15_floor": true
+    }
+  },
+  "newton_trace": [],
+  "error": "KeyError('kdu_not_suppressed_at_H15_floor')",
+  "elapsed_seconds": 6.5344267999971635,
+  "cpu_seconds": 8.234375,
+  "committed_history_immutable_final": true
+}
