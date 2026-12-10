@@ -2,9 +2,9 @@
     "task_id":  "METHOD-C-CASE3-1427568-COUPLED-BLOCK-20261210",
     "title":  "Case 3 job 1427568 increment-16 same-target coupled-block equilibrium diagnostic (Claude takeover)",
     "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "task_status":  "RESUMED_BY_USER",
+    "task_status":  "BLOCKED_BRIDGE_TRANSPORT",
     "master_goal_status":  "OPEN",
-    "status":  "resumed_coupled_block_diagnostic_in_progress",
+    "status":  "coupled_block_complete_review_dispatch_blocked_by_classifier",
     "resumed_from":  {
                         "task_status":  "PAUSED_BY_USER",
                         "status":  "paused_after_phase_only_review",
@@ -258,5 +258,5 @@
                                    "offline_feasibility":  "CONVERGED_SEVEN_RESIDUALS_PASS_PHYSICAL_CONTINUITY_UNASSESSED",
                                    "prior_review_transport":  "OK_ID_MATCHED_GUARDED_BRIDGE_APPROVE_DIAGNOSE_OPEN"
                                },
-    "resume_condition":  "User explicitly resumes; inspect validated BATCH review and execute only its bounded reviewed plan under a new claimed session."
+    "resume_condition":  "Coupled-block diagnostic COMPLETE and evidence committed (1cbf0d77d, pushed to main fdb2a6b3e/382685f3e). Guarded review dispatch HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001 blocked by Claude Code auto-mode classifier (external-system write to C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge + PAD launch). NOT bypassed; no direct ready-file write. Resume: user authorizes/ran the guarded dispatcher (.agents/scripts/dispatch_coupled_block_review_001.ps1, DryRun-validated) OR adds a PowerShell permission rule for it; then read the matching validated response, apply its reviewed continuation, master goal stays OPEN. Bridge state verified clean (no bridge.lock, no pending .ready, single PAD consumer PID 22764 flow ddf92fce).",
 }
