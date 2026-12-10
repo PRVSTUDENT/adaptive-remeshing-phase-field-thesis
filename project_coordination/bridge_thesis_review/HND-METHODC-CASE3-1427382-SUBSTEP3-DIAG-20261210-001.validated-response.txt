@@ -1,0 +1,548 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427382-SUBSTEP3-DIAG-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-SUBSTEP3-DIAG-20261210",
+  "commit_sha": "27eb95fa1300fe48b44bbb4b7f9955fd8ed55a7d",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "approval_scope": "Accept the substep-3 candidate as the third qualified offline numerical equilibrium state and authorize its exclusive use as the starting state for the remaining two bounded offline displacement substeps. This approval does not establish physical stability, production restart readiness, complete increment-size independence, or completion of Case 3.",
+  "review_summary": "The controlled extended-budget diagnostic successfully resolves the immediate third-substep nonlinear convergence blocker. All 40 original Newton corrections were reproduced with identical recorded residuals and accepted damping factors, and just one additional full Newton correction achieved the unchanged convergence tolerance. The candidate passes the existing mechanical and phase-field residual, damage irreversibility, GP history, rollback and continuity-screening checks. The actual damage figures corroborate localized forward crack propagation. Completing substeps 4 and 5 using the same solver and a bounded 60-correction budget is scientifically justified. However, the increasing negative work-energy discrepancy deserves particular attention, and the final five-substep state must be compared against the previously obtained single-step equilibrium at the identical displacement.",
+  "evidence": [
+    {
+      "item": "Commit-pinned evidence inspection",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved and inspected the validation report, provenance JSON, diagnostic JSON, PDAS and GP diagnostics, Python diagnostic implementation, candidate NPZ archive directory and all three requested figures from the specified commit."
+    },
+    {
+      "item": "Starting-state authentication",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The inspected source explicitly checks the SHA256 identities of the previous substep-1 and substep-2 archives, original failed trace, receiver input deck and frozen INCR_U UEL before solving. It also recomputes the starting-state residual, reaction and connected crack-front position.",
+      "reported_verified_starting_state": {
+        "u2_mm": 0.045336140991636374,
+        "rf2_kN": 3.042129867042863,
+        "residual_inf": 6.664075758236465e-15,
+        "connected_tip_x_mm": 14.43252325,
+        "donor_sha256": "02E84E7F858FDCD58388608594F67824A0FFB601BD9DB501002041A42C53C80F"
+      },
+      "qualification": "The source-level verification procedure and recorded results were inspected. The underlying finite-element computation was not independently rerun by this reviewer."
+    },
+    {
+      "item": "Receiver mesh and constitutive identity",
+      "status": "DIRECTLY_VERIFIED",
+      "node_count": 11793,
+      "phase_node_count": 11792,
+      "quadrilateral_element_count": 9638,
+      "triangular_element_count": 3858,
+      "total_physical_element_count": 13496,
+      "physical_gp_count": 42410,
+      "receiver_input_sha256": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47",
+      "active_incr_u_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "props_mat": [
+        0.285,
+        0.00228,
+        210.0,
+        0.3,
+        1e-7
+      ],
+      "finding": "The inspected provenance and implementation retain the existing receiver mesh, material parameters, boundary conditions and constitutive equations. The element and quadrature counts are internally consistent."
+    },
+    {
+      "item": "Original 40-correction trajectory reproducibility",
+      "status": "DIRECTLY_VERIFIED",
+      "replayed_original_corrections": 40,
+      "maximum_absolute_recorded_residual_difference": 0.0,
+      "maximum_relative_recorded_residual_difference": 0.0,
+      "all_accepted_damping_factors_matched": true,
+      "original_final_trial_residual_inf": 3.0056513909693106e-9,
+      "finding": "The recorded replay reproduces the original heavily damped region, subsequent recovery of larger damping factors and full Newton corrections at the previous iteration limit. The inspected source explicitly enforces residual and damping-factor reproducibility checks.",
+      "qualification": "Bit-exact agreement applies to the compared recorded residual values and damping decisions. It must not be generalized to independently established bitwise equality of every intermediate solution vector."
+    },
+    {
+      "item": "Resolution of the third-substep iteration-budget failure",
+      "status": "DIRECTLY_VERIFIED",
+      "additional_accepted_corrections": 1,
+      "total_accepted_newton_corrections": 41,
+      "final_residual_evaluation": 42,
+      "additional_correction_alpha": 1.0,
+      "additional_correction_inf": 1.1854084929757314e-6,
+      "final_coupled_residual_inf": 6.779299344117362e-13,
+      "required_residual_inf_tolerance": 1e-12,
+      "local_walltime_seconds": 102.54230629999802,
+      "finding": "The additional full Newton correction reduces the residual by approximately 4434-fold and satisfies the original convergence criterion without relaxing tolerances or changing the numerical formulation. The immediate third-substep failure is therefore resolved as an iteration-budget limitation for the tested initial state, target and solver.",
+      "qualification": "This finding does not establish that every later increment will converge within 60 corrections."
+    },
+    {
+      "item": "Seven-residual equilibrium audit",
+      "status": "DIRECTLY_VERIFIED",
+      "maximum_free_mechanical_residual_kN": 6.779195260708804e-13,
+      "maximum_dirichlet_reaction_discrepancy_kN": 2.525757381022231e-15,
+      "rp_coupling_residual_kN": 4.440892098500626e-15,
+      "global_force_balance_kN": 4.440892098500626e-16,
+      "phase_stationarity_inf_kNmm": 1.915735094431409e-14,
+      "complementarity_inf_kNmm": 1.734723475976807e-17,
+      "mpc_kinematic_error_mm": 0.0,
+      "audit_pass": true,
+      "finding": "All seven recorded equilibrium and constraint checks pass. These support acceptance as an offline numerical equilibrium of the reconstructed model, subject to the remaining scientific qualifications."
+    },
+    {
+      "item": "Damage irreversibility and feasibility",
+      "status": "DIRECTLY_VERIFIED",
+      "minimum_damage_change": -1.734723475976807e-17,
+      "existing_no_healing_tolerance": 1e-7,
+      "raw_minimum_damage": 2.823041e-24,
+      "raw_maximum_damage": 1.0,
+      "damage_values_below_zero": 0,
+      "damage_values_above_one": 0,
+      "maximum_damage_change": 0.09247486037186681,
+      "maximum_growth_node": 1006263,
+      "maximum_growth_coordinates_mm": [
+        14.2519210375,
+        69.69399452500001
+      ],
+      "predeclared_damage_increment_flag": 0.1,
+      "damage_increment_flag_triggered": false,
+      "finding": "The candidate satisfies the existing no-healing and damage feasibility checks. The maximum damage increase remains below the predeclared continuity-screening flag, although it is approaching that flag and is substantially larger than the preceding substep's increase."
+    },
+    {
+      "item": "GP history monotonicity",
+      "status": "DIRECTLY_VERIFIED",
+      "physical_gp_count": 42410,
+      "activated_gp_count": 2609,
+      "activated_quad_gp_count": 2261,
+      "activated_tri_gp_count": 348,
+      "minimum_history_change": 0.0,
+      "maximum_history_change": 1.6629426251424064,
+      "finding": "The recorded candidate GP histories are nondecreasing. Source inspection confirms that trial history is computed using the preceding committed history without committing rejected Newton trials.",
+      "qualification": "The history calculation employs the existing sparse Python implementation. It does not constitute a new independent constitutive reconstruction of the original live Abaqus history."
+    },
+    {
+      "item": "Rollback and state immutability",
+      "status": "DIRECTLY_VERIFIED",
+      "rollback_checks": 200,
+      "rejected_line_search_trials": 159,
+      "accepted_line_search_trials": 41,
+      "rejected_trial_working_state_mutations": 0,
+      "committed_state_mutations": 0,
+      "committed_snapshot_sha256_before": "5ACE381E4D0A6D49D2C452EFE5B5AB6FFFFFCDA4689E07C4F48BDF1E62E3E2C9",
+      "committed_snapshot_sha256_after": "5ACE381E4D0A6D49D2C452EFE5B5AB6FFFFFCDA4689E07C4F48BDF1E62E3E2C9",
+      "finding": "The inspected source separates committed, working and trial arrays and verifies committed-state immutability during all line-search attempts. Rejected trials additionally verify that the working state remains unchanged. This directly addresses the previously identified rollback implementation gap for the tested offline operation."
+    },
+    {
+      "item": "Connected crack-front propagation",
+      "status": "DIRECTLY_VERIFIED",
+      "hold_connected_tip_x_mm": 14.359099375,
+      "substep_2_connected_tip_x_mm": 14.43252325,
+      "substep_3_connected_tip_x_mm": 14.500032175,
+      "substep_3_front_advance_mm": 0.06750892500000027,
+      "cumulative_hold_to_substep_3_front_advance_mm": 0.1409328,
+      "connected_elements_before": 542,
+      "connected_elements_after": 547,
+      "predeclared_front_advance_flag_mm": 0.1,
+      "front_advance_flag_triggered": false,
+      "finding": "Connected forward crack propagation continues on the existing adaptive mesh. Both predeclared continuity-screening flags remain untriggered.",
+      "qualification": "The front is a connected element-mean damage diagnostic. Its finite spatial resolution and threshold dependence must remain explicit."
+    },
+    {
+      "item": "Mesh and damage figure review",
+      "status": "DIRECTLY_VERIFIED",
+      "inspected_figures": [
+        "results/figures/method_c_case3_n3_res/fig_1427382_substep3_budget_comparison.png",
+        "results/figures/method_c_case3_n3_res/fig_1427382_substep3_budget_state_03.png"
+      ],
+      "finding": "The Hold, substep-2 and substep-3 images use a common coordinate window and damage scale. The existing damaged band intensifies and extends toward its right-hand tip while remaining within the locally refined mesh region shown. The detailed substep-3 figure supports the reported localized damage growth near node 1006263. No obvious disconnected damage nucleus, abrupt gross change in crack direction or artificial mesh alteration is visible in the displayed region.",
+      "qualification": "These local element-mean plots cannot independently establish nodal irreversibility, full-domain connectivity, temporal continuity, stability or original halo membership."
+    },
+    {
+      "item": "Convergence and PDAS figure review",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_substep3_budget_convergence_and_pdas.png",
+      "finding": "The actual convergence plot corroborates the prolonged residual plateau, the previous 40-correction limit and convergence after correction 41. The load-displacement plot shows initial force growth followed by a small force reduction during continued positive prescribed displacement. This is consistent with localized fracture softening rather than displacement reversal."
+    },
+    {
+      "item": "PDAS switching diagnostics",
+      "status": "DIRECTLY_VERIFIED",
+      "starting_active_set": {
+        "fixed": 39,
+        "lower": 1810,
+        "upper": 0,
+        "free": 9943
+      },
+      "candidate_active_set": {
+        "fixed": 39,
+        "lower": 1886,
+        "upper": 2,
+        "free": 9865
+      },
+      "switching_node_count": 100,
+      "switching_directions": {
+        "free_to_lower": 87,
+        "lower_to_free": 11,
+        "free_to_upper": 2
+      },
+      "finding": "The diagnostic records substantial intermediate active-set changes and 100 node classifications differing between the initial and final states under the substep-3 lower bound. Convergence is achieved despite these changes.",
+      "qualification": "Active-set classifications depend on the lower bound used in the classification. Preserve that distinction when comparing populations across accepted increments. These observations do not prove that PDAS switching caused the original live Riks reversal."
+    },
+    {
+      "item": "Force-displacement response",
+      "status": "DIRECTLY_VERIFIED",
+      "substep_2_u2_mm": 0.045336140991636374,
+      "substep_3_u2_mm": 0.04543614099163638,
+      "substep_3_rf2_kN": 3.039035229674233,
+      "rf2_change_kN": -0.0030946373686298045,
+      "incremental_secant_slope_kN_per_mm_approx": -30.94637,
+      "target_rp_displacement_error_mm": 0.0,
+      "target_upper_boundary_displacement_error_mm": 0.0,
+      "finding": "The prescribed displacement advances positively while the tensile reaction decreases slightly. This represents a sampled softening response under displacement control. The reaction remains positive and the boundary conditions are satisfied. Negative incremental stiffness alone is not evidence of an inadmissible equilibrium."
+    },
+    {
+      "item": "Energy accounting",
+      "status": "DIRECTLY_VERIFIED",
+      "substep_3_elastic_energy_change_kNmm": 0.00008180230345046502,
+      "substep_3_fracture_energy_change_kNmm": 0.00022926986563485616,
+      "substep_3_total_energy_change_kNmm": 0.00031107216908531077,
+      "substep_3_signed_rp_work_kNmm": 0.0003040582548358635,
+      "substep_3_energy_defect_kNmm": -0.000007013914249447248,
+      "substep_3_defect_relative_to_work_percent": -2.3067665941954094,
+      "substep_3_defect_relative_to_energy_change_percent": -2.2547546667614933,
+      "cumulative_work_kNmm": 0.0009120252344385658,
+      "cumulative_total_energy_change_kNmm": 0.0009240155071384565,
+      "cumulative_energy_defect_kNmm": -0.00001199027269989069,
+      "cumulative_defect_relative_to_work_percent": -1.3146865072512812,
+      "finding": "The reported energy arithmetic is consistent. Fracture energy accounts for approximately 73.7 percent of the third-substep internal-energy increase. The negative work-energy discrepancy increases in magnitude compared with the preceding substeps.",
+      "qualification": "The discrepancy cannot be dismissed simply because equilibrium residuals are small. Endpoint trapezoidal integration, incomplete work-channel accounting and the possible absence of a common variational potential for the implemented hybrid formulation remain relevant explanations. No universal energy acceptance threshold has been established."
+    },
+    {
+      "item": "Candidate archive structure",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "results/validation/evidence_stage_n3_1427382_substep3_budget_diag/substep3_budget_1427382_candidate.npz",
+      "declared_sha256": "967D57F85ABBC8EC963F46E5FB4708927817217AE502ED6B24C85C80CB5FDD79",
+      "archive_members": [
+        "all_nids.npy",
+        "u.npy",
+        "d.npy",
+        "lam.npy",
+        "hq.npy",
+        "ht.npy"
+      ],
+      "finding": "The retrieved archive contains the expected nodal and Gauss-point state arrays. Its directory structure and array storage sizes are consistent with the reported model dimensions.",
+      "qualification": "The complete numerical arrays were not independently decompressed and recomputed by this reviewer. Authenticate and reconstruct the archive before further offline continuation."
+    },
+    {
+      "item": "Software regression tests and HPC accounting",
+      "status": "REPORTED_ONLY",
+      "reported_tests_passed": 29,
+      "reported_tests_total": 29,
+      "reported_new_pbs_submissions": 0,
+      "reported_cumulative_pbs_submissions": 133,
+      "finding": "The handoff reports passing regression tests and no additional PBS submissions. The test suite and scheduler accounting were not independently executed or queried during this review."
+    }
+  ],
+  "scientific_assessment": {
+    "third_substep_iteration_budget_blocker": "RESOLVED_FOR_TESTED_INCREMENT",
+    "third_substep_offline_numerical_equilibrium": "ACCEPTED",
+    "third_substep_offline_continuation_donor": "ACCEPTED_FOR_SPECIFIED_SUBSTEPS_4_AND_5_ONLY",
+    "physical_path_stability": "NOT_ESTABLISHED",
+    "complete_increment_size_independence": "NOT_ESTABLISHED",
+    "production_abaqus_restart": "NOT_AUTHORIZED",
+    "completed_offline_substeps": 3,
+    "planned_offline_substeps": 5,
+    "completed_fraction_of_local_test_interval_percent": 60,
+    "cumulative_displacement_advance_mm": 0.0003,
+    "remaining_displacement_advance_mm": 0.0002,
+    "cumulative_connected_front_advance_mm": 0.1409328,
+    "important_damage_trend": {
+      "substep_1_maximum_damage_increase": 0.03183245413914704,
+      "substep_2_maximum_damage_increase": 0.04545368382815462,
+      "substep_3_maximum_damage_increase": 0.09247486037186681,
+      "interpretation": "The increasing maximum damage increments indicate accelerating localized damage evolution despite equal prescribed displacement increments. Substep 3 satisfies the existing diagnostic flag, but substeps 4 and 5 must not be assumed to remain below it."
+    },
+    "important_energy_trend": {
+      "substep_1_defect_kNmm": -0.000001960948377829842,
+      "substep_2_defect_kNmm": -0.0000030154100726136534,
+      "substep_3_defect_kNmm": -0.000007013914249447248,
+      "interpretation": "The increasing negative defect warrants complete matched-endpoint energy comparison. It is not independently established as an integration error, physical instability or constitutive inconsistency."
+    },
+    "riks_reversal_root_cause": "UNRESOLVED",
+    "overall_interpretation": "Three sequential positive-displacement equilibria have now been demonstrated offline, including connected crack propagation and the onset of a sampled softening response. This supports continued investigation of displacement-controlled continuation as an alternative to the undesired Riks branch. The current evidence does not establish the complete tensile-loading horizon or the equivalence of the offline solver to a qualified production Abaqus continuation."
+  },
+  "gaps": [
+    {
+      "item": "Independent artifact SHA256 recomputation",
+      "status": "MISSING",
+      "finding": "All requested evidence was retrieved at the pinned commit, but all declared artifact SHA256 digests were not independently recomputed. The canonical rules and policy hashes are echoed as supplied identities."
+    },
+    {
+      "item": "Independent candidate numerical reconstruction",
+      "status": "MISSING",
+      "finding": "The complete NPZ numerical arrays were not independently reconstructed by the reviewer. Candidate authentication and equilibrium reconstruction are mandatory preconditions of the next operation."
+    },
+    {
+      "item": "Complete matched-endpoint branch comparison",
+      "status": "MISSING",
+      "finding": "The sequential path has not yet reached the original single-step target. Force, damage, displacement, history, fracture energy and active-set differences at the identical terminal displacement remain unknown."
+    },
+    {
+      "item": "Work-energy consistency",
+      "status": "MISSING",
+      "finding": "The complete external-work channels, provenance of the Hold energy constants and compatibility of the reported energy functional with the implemented mechanical degradation and history-driven phase-field equation remain incompletely established."
+    },
+    {
+      "item": "Live full-precision history source authentication",
+      "status": "MISSING",
+      "finding": "The previously reported all-state FIL audit remains strong supporting evidence, but independent verification of the original cluster files, parser, complete coverage records and reconstruction implementation remains outstanding."
+    },
+    {
+      "item": "Original immutable halo membership",
+      "status": "MISSING",
+      "finding": "The original 769-element halo membership is still unresolved. The current mesh/damage figures do not resolve this provenance gap."
+    },
+    {
+      "item": "Production solver equivalence",
+      "status": "MISSING",
+      "finding": "The offline damped monolithic solver has not yet been translated into or qualified against a production Abaqus continuation strategy."
+    }
+  ],
+  "next_instruction_to_antigravity": "After guarded validation of this review, execute exactly one bounded sequential offline continuation investigation consisting of substeps 4 and 5 on the unchanged Case 3 N3_EARLY_R1 receiver mesh. Authenticate the accepted substep-3 candidate archive by SHA256, verify node and GP ordering, reconstruct its equilibrium using the preceding substep-2 damage lower bound and committed GP history, and verify its displacement, reaction, damage and energy observables. Then use the accepted substep-3 damage as the immutable lower bound and its accepted GP history as the committed history for substep 4 at U2=0.045536140991636376 mm. Retain the existing damped monolithic formulation, 1e-12 coupled residual tolerance, at most 60 accepted Newton corrections per target and alpha=1 through 1/256 strict residual-decrease backtracking. If substep 4 converges and passes all existing mandatory state audits without either predeclared continuity flag, commit its diagnostic state exactly once and use it to initialize substep 5 at U2=0.045636140991636376 mm under identical rules. If substep 4 fails convergence, a mandatory audit, provenance verification, rollback consistency or a continuity flag, stop and do not attempt substep 5. If both targets pass, compare the sequential endpoint against the original single-step equilibrium at the identical displacement using matched nodal and GP identities, force, displacement, damage, history, crack-front, energy and active-set diagnostics. Preserve complete traces and all existing energy qualifications. Do not execute further targets, any additional increment-sensitivity path, production deck changes, UEL changes, remeshing, production checkpoint promotion or PBS submissions. Publish commit-pinned evidence and request a fresh independent review.",
+  "instruction": "Complete the remaining two offline targets only. The original third-substep convergence obstacle has been resolved, so avoid unnecessary solver redesign or repetition of the superseded four/eight-path experiment. Treat any new convergence or continuity difficulty as fresh evidence requiring review. Preserve all prior records and the master goal OPEN.",
+  "authorized_next_operation": {
+    "type": "BOUNDED_SEQUENTIAL_OFFLINE_SUBSTEPS_4_AND_5_WITH_ENDPOINT_COMPARISON",
+    "starting_state": {
+      "source_job_id": 1427382,
+      "original_checkpoint": "Step-1 Hold increment 1",
+      "offline_checkpoint": "substep3_budget_1427382_candidate.npz",
+      "repository_path": "results/validation/evidence_stage_n3_1427382_substep3_budget_diag/substep3_budget_1427382_candidate.npz",
+      "expected_sha256": "967D57F85ABBC8EC963F46E5FB4708927817217AE502ED6B24C85C80CB5FDD79",
+      "expected_u2_mm": 0.045436140991636376,
+      "expected_rf2_kN": 3.039035229674233,
+      "expected_connected_tip_x_mm": 14.500032175,
+      "expected_total_energy_kNmm": 0.08323259740772827
+    },
+    "substep_4": {
+      "target_u2_mm": 0.045536140991636376,
+      "delta_u2_mm": 0.0001,
+      "maximum_accepted_newton_corrections": 60,
+      "maximum_attempts": 1
+    },
+    "substep_5": {
+      "target_u2_mm": 0.045636140991636376,
+      "delta_u2_mm": 0.0001,
+      "maximum_accepted_newton_corrections": 60,
+      "maximum_attempts": 1,
+      "execution_condition": "Substep 4 passes all mandatory gates and both continuity-screening flags remain untriggered."
+    },
+    "maximum_total_nonlinear_solve_attempts": 2,
+    "maximum_total_accepted_newton_corrections": 120,
+    "maximum_backtracking_halvings": 8,
+    "minimum_line_search_alpha": 0.00390625,
+    "coupled_residual_inf_tolerance": 1e-12,
+    "maximum_walltime_minutes_per_target": 15,
+    "maximum_total_local_walltime_minutes": 30,
+    "local_cpu_count": 1,
+    "new_pbs_budget": 0,
+    "automatic_retries": false,
+    "automatic_cutbacks": false,
+    "alternative_solver_authorized": false,
+    "alternative_target_authorized": false,
+    "additional_increment_sensitivity_paths_authorized": false,
+    "further_displacement_advance_beyond_substep_5_authorized": false,
+    "production_deck_modification_authorized": false,
+    "uel_modification_authorized": false,
+    "mesh_modification_authorized": false,
+    "physical_parameter_modification_authorized": false,
+    "production_checkpoint_promotion_authorized": false
+  },
+  "preflight_requirements": [
+    "Verify the current review identities and guarded bridge receipt before executing either target.",
+    "Authenticate the substep-3 candidate SHA256 and preserve the original archive unchanged.",
+    "Authenticate the preceding substep-2 archive and reconstruct the candidate using the correct preceding lower-bound and GP history state.",
+    "Recompute the candidate's coupled residual, reaction, displacement constraints, damage bounds, GP history consistency and connected crack-front position.",
+    "Verify the exact receiver deck and active INCR_U UEL identities recorded in the latest provenance.",
+    "Preserve the historical frozen UEL assets and protected historical job.",
+    "Create a separate validation script and evidence directory.",
+    "Preserve the original failed five-substep experiment, successful substep-3 replay and superseded four/eight-path authorization as distinct immutable records."
+  ],
+  "mandatory_acceptance_criteria": [
+    "Finite coupled infinity-norm residual strictly below 1e-12 within the authorized correction and walltime budgets.",
+    "All seven existing full-geometry residual checks pass.",
+    "Damage irreversibility satisfies the established no-healing tolerance of 1e-7.",
+    "All damage feasibility bounds and permanent phase-field constraints remain satisfied.",
+    "Accepted GP history is nondecreasing under the unchanged history-update rule.",
+    "Prescribed RP and upper-boundary displacement targets are satisfied.",
+    "The tensile reaction remains positive over this bounded investigation.",
+    "Committed arrays remain immutable throughout rejected trials and failed solves.",
+    "The working state remains unchanged following each rejected line-search trial.",
+    "Accepted damage and GP history are committed exactly once after all applicable gates pass.",
+    "The receiver mesh, frozen UEL and physical parameters remain unchanged."
+  ],
+  "continuity_screening": {
+    "maximum_nodal_damage_increment_flag": 0.1,
+    "connected_front_advance_flag_mm": 0.1,
+    "interpretation": "Retain the existing predeclared screening flags. They are diagnostic review triggers, not universal physical admissibility limits.",
+    "action_if_either_flag_is_triggered": "Preserve the converged state and its complete audits as a separate flagged diagnostic candidate. Do not promote it to an accepted continuation state or advance to another target. Return for independent review.",
+    "prohibited_responses": [
+      "Artificially clipping positive damage growth.",
+      "Changing the constitutive parameters or residual stiffness to suppress crack propagation.",
+      "Introducing physical viscosity solely to satisfy the flags.",
+      "Automatically reducing the displacement increment.",
+      "Relaxing the convergence tolerance.",
+      "Declaring a physical fracture instability solely because a continuity flag is exceeded."
+    ]
+  },
+  "energy_accounting_requirements": {
+    "per_substep": [
+      "Report starting and ending elastic, fracture and total energy.",
+      "Report signed trapezoidal RP work.",
+      "Report absolute work-minus-energy-change discrepancy.",
+      "Normalize the discrepancy against both signed work and internal-energy change.",
+      "Record cumulative work and energy changes from the authenticated Hold state.",
+      "Record the provenance of the starting energy and reaction quantities."
+    ],
+    "matched_endpoint": [
+      "Compare cumulative five-substep work against the original single-step work at the identical terminal displacement.",
+      "Compare total, elastic and fracture energy changes separately.",
+      "Compare absolute and normalized work-energy discrepancies using identical definitions.",
+      "Determine whether the finer displacement partition reduces or increases the energy discrepancy.",
+      "Check all moving prescribed boundary contributions and the RP work representation.",
+      "Assess whether the energy functional being reported is compatible with the implemented mechanical degradation and history-driven phase-field residual."
+    ],
+    "qualification": "These requirements are read-only diagnostics attached to the two authorized solves. They do not authorize a separate numerical campaign, constitutive modification or new stabilization mechanism. Persistent energy discrepancies must be reported rather than concealed or forced to zero."
+  },
+  "endpoint_branch_comparison": {
+    "execution_condition": "Both substeps 4 and 5 complete and pass the existing gates without unresolved continuity flags.",
+    "reference_candidate": {
+      "repository_path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_candidate.npz",
+      "expected_sha256": "2200688FE59C222326CEBB9323231741CDDFC2E1F265B75AE15523CD15FB8390",
+      "u2_mm": 0.045636140991636376,
+      "rf2_kN": 3.046927240896423,
+      "connected_tip_x_mm": 14.5337866375,
+      "elastic_energy_kNmm": 0.06952500057840334,
+      "fracture_energy_kNmm": 0.014319575419786549,
+      "total_energy_kNmm": 0.0838445759981899,
+      "signed_rp_work_since_hold_kNmm": 0.0015209298228279079
+    },
+    "required_comparisons": [
+      "Authenticate both endpoint archives and verify common mesh connectivity, node labels, phase-node identities and physical GP ordering.",
+      "Compare the complete displacement fields using appropriate absolute and normalized norms.",
+      "Compare absolute and relative tensile reaction differences.",
+      "Compare maximum nodal damage difference.",
+      "Compare volume-weighted damage RMS difference over the full domain and a separately identified crack-tip region.",
+      "Compare maximum and volume-weighted GP history differences.",
+      "Compare cumulative damage growth from Hold.",
+      "Compare connected damage-front position, connectivity and connected element membership.",
+      "Compare elastic energy, fracture energy and total energy.",
+      "Compare cumulative signed work and work-energy defects.",
+      "Compare PDAS populations and switching-node identities while accounting for the different committed lower bounds.",
+      "Generate matched-scale damage images and spatial difference maps."
+    ],
+    "previously_proposed_diagnostic_screening_thresholds": {
+      "relative_reaction_difference_percent": 1.0,
+      "maximum_nodal_damage_difference": 0.02,
+      "volume_weighted_damage_rms_difference": 0.005,
+      "relative_total_energy_difference_percent": 1.0,
+      "connected_front_position_difference": "Within one measured local element diameter, using the unchanged connected-front definition."
+    },
+    "threshold_qualification": "Reuse these previously proposed comparison thresholds as diagnostic screens only. They are not established universal physical tolerances and do not replace the existing plus/minus five percent force-continuity criterion applicable to actual remeshing transitions.",
+    "interpretation_rules": [
+      "Close endpoint agreement supports numerical consistency between the tested displacement partitions but does not prove a unique or stable physical branch.",
+      "Endpoint differences may reflect legitimate history-dependent evolution, load-discretization error or different nonlinear equilibrium selections.",
+      "Do not classify differences as solver defects without investigating damage and GP history evolution.",
+      "The earlier single-step endpoint is a comparison state, not an independently established physical ground truth.",
+      "Do not select whichever endpoint is visually smoother or closer to an expected response without the complete numerical evidence."
+    ]
+  },
+  "outcome_classification": {
+    "OUTCOME_A": {
+      "condition": "Substeps 4 and 5 converge, pass all mandatory gates and trigger no continuity flags, with close matched-endpoint agreement.",
+      "interpretation": "The complete local five-substep displacement-controlled interval is numerically demonstrated, and the endpoint comparison supports limited increment-partition consistency.",
+      "required_action": "Publish all evidence and request independent review. Do not proceed to production execution automatically."
+    },
+    "OUTCOME_B": {
+      "condition": "Both substeps converge and pass mandatory gates, but the matched endpoints differ materially or energy discrepancies remain unexplained.",
+      "interpretation": "The five-substep numerical path is obtained, but increment sensitivity, history dependence, energy consistency or branch selection remains unresolved.",
+      "required_action": "Preserve both endpoints and publish their complete comparison. Request independent review."
+    },
+    "OUTCOME_C": {
+      "condition": "Either substep converges but triggers a damage increment or connected-front continuity flag.",
+      "interpretation": "A numerical equilibrium exists, but the magnitude of the localized damage evolution or front advance requires scientific interpretation.",
+      "required_action": "Save a separate flagged diagnostic candidate and stop before additional loading."
+    },
+    "OUTCOME_D": {
+      "condition": "Either substep exhausts its correction or walltime budget, encounters nonfinite corrections or fails line search.",
+      "interpretation": "The existing numerical strategy is insufficient for the affected target under the authorized limits.",
+      "required_action": "Restore and preserve the preceding accepted state, retain the complete failure trace and stop without automatic retry."
+    },
+    "OUTCOME_E": {
+      "condition": "A mandatory residual, feasibility, history, rollback or provenance gate fails.",
+      "interpretation": "The affected state is not qualified for further continuation.",
+      "required_action": "Preserve the failure evidence, prevent checkpoint promotion and return for independent review."
+    }
+  },
+  "required_deliverables": [
+    "Authenticated substep-3 donor and source provenance manifest.",
+    "Independent reconstruction of the substep-3 starting equilibrium.",
+    "Separate bounded continuation source and source SHA256.",
+    "Complete Newton and line-search traces for every attempted target.",
+    "Mechanical, phase stationarity and complementarity residual histories.",
+    "PDAS populations, switching-node identities and GP activation diagnostics.",
+    "Rollback and committed-state immutability audits.",
+    "Accepted substep-4 and substep-5 archives where applicable.",
+    "Separate flagged or failed candidate evidence where applicable.",
+    "Per-substep seven-residual, damage, history and connected-front audits.",
+    "Complete Hold-to-substep-5 force-displacement and energy records if achieved.",
+    "Matched-scale Hold and sequential damage/mesh figures.",
+    "Matched-displacement comparison against the original single-step candidate.",
+    "Full-domain and localized endpoint damage-difference maps.",
+    "Measured walltime, Newton correction counts and exact PBS accounting.",
+    "Commit-pinned evidence manifest and fresh independent review request."
+  ],
+  "resource_accounting": {
+    "reported_cumulative_pbs_submissions_before_operation": 133,
+    "authorized_new_pbs_submissions": 0,
+    "required_cumulative_pbs_submissions_after_operation": 133,
+    "local_cpus_authorized": 1,
+    "maximum_total_local_walltime_minutes": 30,
+    "hpc_execution_authorized": false,
+    "multicore_qualification_authorized": false,
+    "active_receiver_input_sha256": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47",
+    "active_incr_u_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "previously_recorded_case3_base_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "historical_frozen_uel_preserved": "CE8D5EDC",
+    "protected_historical_job": 1424916
+  },
+  "master_acceptance_status": {
+    "live_adaptive_remeshing": "PREVIOUSLY_DEMONSTRATED",
+    "nonmatching_state_transfer": "PREVIOUSLY_DEMONSTRATED",
+    "fixed_load_reequilibration": "PREVIOUSLY_DEMONSTRATED",
+    "offline_single_target_equilibrium": "DEMONSTRATED_WITH_QUALIFICATIONS",
+    "offline_sequential_forward_equilibrium": "THREE_SUBSTEPS_ACCEPTED",
+    "third_substep_iteration_budget_issue": "RESOLVED",
+    "offline_connected_crack_propagation": "PARTIAL_NUMERICAL_DEMONSTRATION",
+    "offline_five_substep_interval": "THREE_OF_FIVE_COMPLETE",
+    "matched_endpoint_branch_comparison": "PENDING",
+    "work_energy_consistency": "UNRESOLVED",
+    "live_gp_history_update": "STRONG_FULL_PRECISION_EVIDENCE",
+    "complete_independent_history_source_authentication": "PENDING",
+    "original_immutable_halo_membership": "UNRESOLVED",
+    "riks_reversal_root_cause": "UNRESOLVED",
+    "physical_path_stability": "UNRESOLVED",
+    "production_displacement_controlled_continuation": "NOT_AUTHORIZED",
+    "complete_tensile_loading_horizon": "NOT_ACHIEVED",
+    "case3_final_acceptance": "PENDING",
+    "master_goal_complete": false
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Can the remaining two positive displacement-controlled substeps converge using the unchanged damped monolithic formulation and extended Newton budget, and does their common terminal equilibrium agree with the previously investigated single-step state without unresolved continuity or energy discrepancies?",
+    "expected_numerical_result": "Complete at most two sequential offline solves from the authenticated accepted substep-3 candidate at U2=0.045536140991636376 mm and U2=0.045636140991636376 mm, each with at most 60 accepted Newton corrections and unchanged scientific gates, then perform a matched-endpoint numerical comparison with the original single-step equilibrium if both targets qualify, consuming zero PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_reviewer_position": "APPROVE. The third-substep numerical convergence issue has been resolved through a controlled and reproducible experiment: the original trajectory required only one additional Newton correction. The candidate is accepted as the third offline numerical state and may initialize the explicitly authorized fourth and fifth substeps. The increasing localized damage increments and negative work-energy discrepancy require continued scrutiny, but the current evidence does not justify stopping all offline investigation or rebuilding Method C. Complete the remaining bounded targets, establish the matched-endpoint comparison and return for independent review. No production modification, HPC submission or master-goal closure is authorized."
+}
