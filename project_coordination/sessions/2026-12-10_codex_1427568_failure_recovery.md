@@ -15,3 +15,7 @@ Validated PREBOUND-REPLAY review authorized one bounded local same-target direct
 The reviewed same-target direction/globalization diagnostic stopped FAIL_NO_DESCENT after 23 corrections, one regularized direction and 152 s. Final residual 1.669675e-9 exceeds 1e-12 and bound violation 1.669675e-9 exceeds the UEL 1e-9 feasibility limit. 421 trial checks preserved committed GP histories and bounds; no candidate or PBS. Full evidence and figure prepared for independent review.
 
 Validated DIRECTION review authorized one bounded feasible coupled-block diagnostic after model and actual upper-bound verification. The prior globalization result remains negative and no PBS is authorized.
+
+Correction to my earlier feasibility classification: extended R1 U5 PROPS(11)=1e-7 overrides the source default 1e-9. The 1.669675e-9 final bound violation is within the configured tolerance, though the strict 1e-12 coupled residual failed. Previous request/response preserved and correction required in next review.
+
+Completed one reviewed feasible-block operation. Physical deck prefix matched; exact production feasibility tolerance is 1e-7, correcting the prior 1e-9 claim. Mechanical solve passed but phase optimizer stopped on objective reduction with KKT 1.00627e-10 > 1e-12. No fallback or candidate; no PBS. Intermediate energy was not captured. Publish and request independent review.
