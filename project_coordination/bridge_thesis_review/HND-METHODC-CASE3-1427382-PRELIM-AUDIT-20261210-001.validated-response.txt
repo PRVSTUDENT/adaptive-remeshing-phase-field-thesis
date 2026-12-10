@@ -1,0 +1,528 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-1427382-PRELIM-AUDIT-20261210-001",
+  "correlation_id": "HND-METHODC-CASE3-1427382-PRELIM-AUDIT-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-AUDIT-20261210",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "reviewed_commit": "04e0311152b3ec8e2c9d60ff17c2ab02bb811816",
+  "review_summary": "APPROVE the preliminary Cycle 3 scientific findings and the requested bounded offline diagnostic continuation. Independently retrieved the commit-pinned preliminary report, numerical summaries, complete 451-state trajectory, scheduler record, execution record and commit/rollback inventory. Visually inspected the two figures supplied in the conversation. The evidence supports successful live fixed-displacement reaction-force continuity and subsequent connected crack propagation into the Cycle 3 refinement region. However, the intended tensile-loading horizon was not achieved. Independent examination of the complete chronological displacement trajectory identifies additional turning points at increments 11, 15, 20 and 38 before the previously identified maximum at increment 48. This is important: the initial continuation contains genuine nonmonotone equilibrium segments accompanied by fracture-energy growth, whereas the sustained reversal after increment 48 becomes predominantly elastic unloading. The exact branch-selection mechanism remains unresolved. Complete the missing scientific audits and perform one bounded offline displacement-controlled feasibility investigation. Do not execute another HPC simulation until the resulting evidence and proposed correction receive separate independent authorization. Cumulative PBS submissions remain 133.",
+  "independent_evidence_review": {
+    "repository_access": "PASS",
+    "evidence": [
+      {
+        "artifact": "METHOD_C_CASE3_1427382_PRELIMINARY_BRANCH_AUDIT.md",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The retrieved report appropriately distinguishes successful technical execution, partial scientific success and failure to achieve the intended tensile-loading horizon."
+      },
+      {
+        "artifact": "trajectory_1427382_codex_summary.json",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Corroborates the live Hold reaction force, physical displacement reversal, energy evolution and aggregate accepted-state residual metrics."
+      },
+      {
+        "artifact": "trajectory_1427382_codex.csv",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Retrieved all 451 chronological accepted-state records. Independently evaluated displacement direction changes and maximum accumulated energy-defect magnitude."
+      },
+      {
+        "artifact": "selected_fields_1427382_codex_summary.json",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Documents connected-front growth and 26 newly connected halo activations by increment 48, increasing to 28 by increment 450."
+      },
+      {
+        "artifact": "qstat_1427382.txt",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Confirms scheduler completion, one execution, Exit_status=0, 30 minutes 27 seconds CPU time and 31 minutes 29 seconds walltime."
+      },
+      {
+        "artifact": "PK_C3_N3_EARLY_R1_INCR_U_exec_record.json",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Confirms returncode=0, solver_process_exited=true, descendants_verified_dead=true, no timeout and 451 observed accepted increments."
+      },
+      {
+        "artifact": "uel_commit_rollback_audit.csv",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Retrieved 521 event records, consistent with 451 commits and 70 rollback-related records. The retrieved initial and terminal records demonstrate rollback activity during both Hold and Advance."
+      },
+      {
+        "artifact": "fig_1427382_selected_damage_codex.png",
+        "status": "DIRECTLY_VERIFIED_VISUAL_CONTENT",
+        "finding": "The corresponding user-supplied image shows crack extension between Hold and increment 48, followed by little visible connected-front movement through increments 183 and 450."
+      },
+      {
+        "artifact": "fig_1427382_trajectory_codex.png",
+        "status": "DIRECTLY_VERIFIED_VISUAL_CONTENT",
+        "finding": "The corresponding user-supplied image shows tensile response followed by nearly linear unloading through the origin into negative reaction and displacement. The elastic-energy and signed-work histories support the interpretation of predominantly elastic unloading and subsequent reverse loading."
+      }
+    ],
+    "limitations": [
+      "The repository PNG binaries were not independently hash-matched to the user-supplied images.",
+      "The original binary ODB and extracted NPZ fields were not independently opened or reconstructed.",
+      "The original complete STA, DAT and MSG files were not present in the inspected repository evidence directory.",
+      "Artifact SHA256 values supplied in the handoff were not independently recomputed.",
+      "The full constitutive history and rollback snapshot audits were not independently executed.",
+      "The current live HPC scheduler was not queried directly; the archived scheduler output was inspected.",
+      "The local PAD runtime, ownership records and single-consumer status were not independently inspected."
+    ]
+  },
+  "job_1427382_outcome": {
+    "pbs_job_id": "1427382.mmaster02",
+    "job_name": "M1_MC_C3_N3_EARLY_R1_SOLVE",
+    "reservation_id": "RES-M1C3-N2-736726C3AE05-M1_MC_C3_N3_EARLY_R1_SOLVE",
+    "job_state": "F",
+    "exit_status": 0,
+    "solver_return_code": 0,
+    "run_count": 1,
+    "submitted_local_time": "2026-12-10T09:40:28+01:00",
+    "finished_local_time": "2026-12-10T10:12:05+01:00",
+    "cpu_seconds": 1827,
+    "walltime_seconds": 1889,
+    "peak_reported_memory_kb": 9633628,
+    "requested_cpus": 1,
+    "requested_memory_gb": 16,
+    "accepted_hold_increments": 1,
+    "accepted_advance_increments": 450,
+    "total_accepted_increments": 451,
+    "technical_execution_status": "PASS",
+    "termination_reason": "INCREMENT_LIMIT_REACHED_REPORTED",
+    "full_tensile_loading_horizon_status": "FAIL",
+    "scientific_outcome": "PARTIAL_SUCCESS_PENDING_COMPLETE_STATE_VALIDATION"
+  },
+  "live_hold_review": {
+    "status": "PASS_REACTION_FORCE_CONTINUITY_PENDING_COMPLETE_STATE_AUDIT",
+    "donor_pbs_job": "1427313.mmaster02",
+    "donor_step": 2,
+    "donor_increment": 124,
+    "donor_local_accepted_sequence": 125,
+    "prescribed_total_u2_mm": 0.045136140991636375,
+    "hold_incremental_u2_mm": 0,
+    "donor_rf2_kN": 3.0549409022805225,
+    "offline_equilibrium_rf2_kN": 3.0367920504152672,
+    "actual_live_hold_rf2_kN": 3.0367921,
+    "reaction_force_error_vs_donor_pct": -0.5940802975310633,
+    "reaction_force_difference_vs_offline_pct": 1.6464742902400076e-6,
+    "registered_force_tolerance_pct": 5,
+    "minimum_acceptable_rf2_kN": 2.902193857166496,
+    "maximum_acceptable_rf2_kN": 3.207687947394549,
+    "reported_hold_total_energy_kNmm": 0.082308582,
+    "offline_equilibrium_total_energy_kNmm": 0.08230858190058984,
+    "finding": "The accepted Hold reaction and recorded total energy agree exceptionally closely with the offline equilibrium prediction.",
+    "qualification": "This strongly corroborates correct equilibrium initialization, but does not replace direct verification of every serialized and committed state field.",
+    "remaining_checks": [
+      "All seven frozen reconstructed residual gates.",
+      "Donor-to-live-Hold common-point damage irreversibility.",
+      "Offline-equilibrium-to-live-Hold damage consistency.",
+      "Pointwise accepted Gauss-point history law.",
+      "Hold attempt and rollback accounting."
+    ]
+  },
+  "connected_crack_propagation_review": {
+    "status": "DEMONSTRATED_PRELIMINARY",
+    "damage_evaluator": "Overlay SDV1 element-corner arithmetic mean",
+    "connected_damage_threshold": 0.5,
+    "hold_connected_tip_x_mm": 14.359099375,
+    "hold_connected_elements": 534,
+    "increment_11_connected_tip_x_mm": 14.743682278125,
+    "increment_11_connected_elements": 570,
+    "increment_11_new_halo_activations": 1,
+    "increment_48_connected_tip_x_mm": 15.607995025,
+    "increment_48_connected_elements": 623,
+    "increment_48_projected_front_growth_mm": 1.24889565,
+    "minimum_registered_growth_mm": 0.1,
+    "reported_causal_halo_elements": 769,
+    "increment_48_new_connected_halo_activations": 26,
+    "increment_48_halo_activation_pct": 3.381014304291287,
+    "activated_halo_h_over_l0_min": 0.17421053421291624,
+    "activated_halo_h_over_l0_max": 0.8736189034118582,
+    "increment_450_connected_tip_x_mm": 15.607995025,
+    "increment_450_connected_elements": 626,
+    "increment_450_new_connected_halo_activations": 28,
+    "finding": "The reported connected growth exceeds the registered 0.1 mm requirement, and the reported halo activation is consistent with the preliminary damage figures.",
+    "qualifications": [
+      "The 1.248896 mm quantity is projected connected-front advance in x, not geometric crack arc length.",
+      "The increment 1 through 48 trajectory is not strictly monotonic in physical displacement.",
+      "The 26 activated halo elements are damaged connected elements, not necessarily fully fractured material.",
+      "The additional two halo activations observed at increment 450 must not be attributed to the intended tensile-loading progression.",
+      "The activated elements are not uniformly resolved below h/l0=0.5.",
+      "The Cycle 3 growth overlaps part of the original Cycle 2 trajectory and must not be added directly to the complete original Cycle 2 growth."
+    ],
+    "required_completion": "Authenticate the exact pre-solve halo membership, parent-child lineage, first accepted activation increment and local resolution of every newly connected element."
+  },
+  "independent_branch_analysis": {
+    "status": "NEW_DIAGNOSTIC_EVIDENCE",
+    "analysis_source": "Complete retrieved trajectory_1427382_codex.csv",
+    "turning_points": [
+      {
+        "step2_increment": 11,
+        "type": "LOCAL_DISPLACEMENT_MAXIMUM",
+        "u2_total_mm": 0.046260306291636376,
+        "rf2_kN": 3.0649766,
+        "fracture_energy_kNmm": 0.014874347
+      },
+      {
+        "step2_increment": 15,
+        "type": "LOCAL_DISPLACEMENT_MINIMUM",
+        "u2_total_mm": 0.04605847229163638,
+        "rf2_kN": 3.0396939,
+        "fracture_energy_kNmm": 0.015158928
+      },
+      {
+        "step2_increment": 20,
+        "type": "LOCAL_DISPLACEMENT_MAXIMUM",
+        "u2_total_mm": 0.04611991133163638,
+        "rf2_kN": 3.028282,
+        "fracture_energy_kNmm": 0.015524766
+      },
+      {
+        "step2_increment": 38,
+        "type": "LOCAL_DISPLACEMENT_MINIMUM",
+        "u2_total_mm": 0.045225572178636375,
+        "rf2_kN": 2.9023908,
+        "fracture_energy_kNmm": 0.01710691
+      },
+      {
+        "step2_increment": 48,
+        "type": "GLOBAL_POSITIVE_DISPLACEMENT_MAXIMUM_BEFORE_SUSTAINED_UNLOADING",
+        "u2_total_mm": 0.048300448691636376,
+        "rf2_kN": 3.0604201,
+        "fracture_energy_kNmm": 0.018010148
+      }
+    ],
+    "critical_transition_48_to_49": {
+      "increment_48_u2_mm": 0.048300448691636376,
+      "increment_49_u2_mm": 0.04740168619163637,
+      "displacement_change_mm": -0.0008987625,
+      "increment_48_rf2_kN": 3.0604201,
+      "increment_49_rf2_kN": 3.0033715,
+      "increment_48_fracture_energy_kNmm": 0.018010148,
+      "increment_49_fracture_energy_kNmm": 0.018013257,
+      "increment_48_uel_step_time": 2.1459375,
+      "increment_49_uel_step_time": 2.1529688,
+      "finding": "A comparatively abrupt displacement reversal occurs between increments 48 and 49 while the fracture-energy increase is very small. This transition deserves targeted inspection of attempted increments, predictor direction and active-set behavior."
+    },
+    "subsequent_unloading": {
+      "first_negative_lpf_increment": 60,
+      "first_negative_total_displacement_increment": 183,
+      "increment_183_total_u2_mm": -0.000043292008363622625,
+      "increment_183_rf2_kN": -0.0027429447,
+      "increment_183_elastic_energy_kNmm": 5.9373884e-8,
+      "fracture_energy_increment_60_kNmm": 0.018014732,
+      "fracture_energy_increment_183_kNmm": 0.018014732,
+      "terminal_increment": 450,
+      "terminal_sta_lpf_rounded": -3.59,
+      "terminal_total_u2_mm": -0.06252016900836363,
+      "terminal_rf2_kN": -3.9269492,
+      "terminal_fracture_energy_kNmm": 0.018803237
+    },
+    "scientific_interpretation": [
+      "The early displacement reversals occur while fracture energy increases. They are compatible with fracture-related nonmonotone equilibrium evolution and cannot be dismissed automatically as numerical errors.",
+      "The sustained branch after increment 48 differs materially from these earlier reversals: fracture energy becomes nearly constant while displacement and reaction decline approximately linearly.",
+      "This evidence strongly supports a transition onto a predominantly elastic unloading branch after the principal early fracture-growth segment.",
+      "The later negative displacement and negative reaction establish reversal of global loading direction, but do not establish that every material point is in compression.",
+      "The observed trajectory does not establish whether the branch transition was caused by a physical bifurcation, a RIKS predictor-direction choice, active-set switching or another numerical mechanism.",
+      "A solver can converge accurately to an equilibrium branch that is inappropriate for the intended loading programme."
+    ],
+    "primary_diagnostic_priority": "Compare the fracture-active turning points around increments 11, 20 and 38 with the sustained unloading transition around increments 48 through 49."
+  },
+  "new_independent_review_findings": [
+    {
+      "id": "REV312-N3LIVE-QA24",
+      "severity": "SCIENTIFIC_INTERPRETATION_CORRECTION",
+      "title": "The first 48 increments are not a strictly monotonic tensile-loading path",
+      "status": "DIRECTLY_VERIFIED",
+      "required_action": "Replace any simple classification of increments 1 through 48 as monotonic tensile loading with a chronological fracture-active positive-displacement segment containing local unloading and reloading turning points. Mark increments 11, 15, 20, 38 and 48 in the force-displacement figure."
+    },
+    {
+      "id": "REV312-N3LIVE-QA25",
+      "severity": "CAUSAL_LINEAGE_VERIFICATION",
+      "title": "The reported 769-element halo is reconstructed in the postprocessing summary",
+      "status": "OPEN",
+      "finding": "The retrieved selected-fields summary defines the halo using new receiver elements whose centroids lie within 3 mm of a serialized lower-bound node with d>=0.5. Matching the registered count of 769 alone does not establish identical membership.",
+      "required_action": "Compare the reconstructed halo element-ID set directly against the immutable pre-solve Cycle 3 lineage artifact. Require exact set agreement or explicitly document differences. Use the original registered causal set for scientific acceptance.",
+      "release_blocking_for_final_halo_acceptance": true
+    },
+    {
+      "id": "REV312-N3LIVE-QA26",
+      "severity": "HOLD_AND_ROLLBACK_RECONCILIATION",
+      "title": "The initial Hold contains recorded rollback activity",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The initial commit/rollback records include LOP1_ROLLBACK_BEFORE_RESTORE and LOP1_RESTORED_FROM_COMMITTED for Step 1 Increment 1 Attempt 2, followed by the accepted Hold commit.",
+      "required_action": "Inspect the authentic STA and MSG to distinguish an actual unsuccessful initial Hold attempt from any implementation-specific attempt-count semantics. Do not describe the Hold as a first-attempt single-iteration success unless confirmed by the original solver records."
+    },
+    {
+      "id": "REV312-N3LIVE-QA27",
+      "severity": "ENERGY_ACCOUNTING_CORRECTION",
+      "title": "The small terminal energy defect must not conceal intermediate deviations",
+      "status": "DIRECTLY_VERIFIED",
+      "maximum_absolute_accumulated_defect_kNmm": 0.00010845214799650935,
+      "required_action": "Report the maximum chronological energy defect and its corresponding increment in addition to the selected increment 48 and terminal values. Retain the signs and normalize against physically appropriate energy changes."
+    },
+    {
+      "id": "REV312-N3LIVE-QA28",
+      "severity": "RESOURCE_AND_PARALLEL_CORRECTNESS",
+      "title": "Additional CPUs remain scientifically unqualified",
+      "status": "OPEN",
+      "finding": "The successful execution used one CPU and approximately 9.63 million KB peak reported memory. The shared UEL, UMAT and UEXTERNALDB state implementation requires explicit thread-safety and numerical-parity evidence before multicore execution.",
+      "required_action": "Perform a bounded source-level parallel-safety assessment. Do not allow this assessment to delay the primary serial numerical correction. Request a separate exact resource authorization if a justified parallel execution configuration is identified."
+    }
+  ],
+  "CASE3_ENERGY_01": {
+    "status": "PRELIMINARY_CHRONOLOGICAL_BALANCE_CORROBORATED",
+    "live_hold": {
+      "elastic_energy_kNmm": 0.068534537,
+      "fracture_energy_kNmm": 0.013774045,
+      "total_energy_kNmm": 0.082308582
+    },
+    "increment_48": {
+      "elastic_energy_kNmm": 0.073909831,
+      "fracture_energy_kNmm": 0.018010148,
+      "total_energy_kNmm": 0.091919979,
+      "internal_energy_change_since_hold_kNmm": 0.009611397,
+      "signed_external_rp_work_kNmm": 0.009504732451569527,
+      "signed_energy_defect_kNmm": -0.00010666454843046708
+    },
+    "increment_183": {
+      "total_energy_kNmm": 0.018014792,
+      "signed_external_rp_work_kNmm": -0.0644015328471482,
+      "signed_energy_defect_kNmm": -0.00010774284714819282
+    },
+    "increment_450": {
+      "elastic_energy_kNmm": 0.12275675,
+      "fracture_energy_kNmm": 0.018803237,
+      "total_energy_kNmm": 0.14155999,
+      "signed_external_rp_work_kNmm": 0.05930145423142057,
+      "signed_energy_defect_kNmm": 0.00005004623142057518
+    },
+    "maximum_absolute_accumulated_defect_kNmm": 0.00010845214799650935,
+    "interpretation": "The nearly constant fracture energy during the long unloading segment and reduction of elastic energy toward zero around increment 183 strongly corroborate predominantly elastic global unloading. The later elastic-energy increase accompanies negative-displacement reverse loading.",
+    "remaining_requirement": "Verify all relevant external work channels, reaction signs, internal energy conventions and any other model-specific dissipation terms. Do not interpret RP work minus recorded elastic-plus-fracture energy as a proven complete thermodynamic balance until those channels are reconciled."
+  },
+  "approved_offline_work": [
+    {
+      "operation_id": "C3-1427382-COMPLETE-STATE-AUDIT",
+      "priority": 1,
+      "decision": "APPROVE",
+      "scope": "Complete the scientifically necessary missing audits using the existing immutable job artifacts and previously qualified reconstruction tools.",
+      "required_inputs": [
+        "Original 1427382 ODB and source SHA256.",
+        "Original STA, DAT and MSG.",
+        "Accepted state and rollback snapshot files.",
+        "Authenticated Increment 124 donor checkpoint.",
+        "Immutable N3_EARLY_R1 serialized input.",
+        "Recovered offline equilibrium checkpoint.",
+        "Original pre-solve Cycle 3 causal lineage."
+      ],
+      "required_checks": [
+        "Reconstruct all seven live Hold residuals using the existing frozen gates.",
+        "Preserve raw ODB-derived values and separately report any float64 mechanical precision recovery.",
+        "Compare live Hold damage against the authenticated donor and offline equilibrium using strict containing-element evaluation.",
+        "Require zero damage violations below -1e-7.",
+        "Verify accepted damage bounds and history evolution.",
+        "Reconstruct pointwise accepted GP history evolution under the actual frozen UEL history-update law.",
+        "Do not substitute overlay SDV2 monotonicity for a physical GP constitutive-law audit.",
+        "Reconcile every accepted STA increment with exactly one committed state.",
+        "Pair all 35 rollback and restore records by step, increment, attempt and rollback identifier.",
+        "Verify rejected trial fields are excluded from accepted history and subsequent transfer.",
+        "Authenticate actual original causal-halo membership and first connected activation.",
+        "Report the count and distribution of the 26 activated halo elements exceeding h/l0=0.5.",
+        "Complete energy-channel accounting and maximum accumulated energy-defect identification."
+      ],
+      "completion_condition": "Publish a complete structured state audit with explicit PASS, FAIL, REPORTED_ONLY or MISSING classifications for every outstanding scientific gate. If any required state is not recoverable, document the precise limitation rather than reconstructing nonexistent evidence.",
+      "execution_limit": "Read-only cluster extraction and local postprocessing. Zero PBS submissions."
+    },
+    {
+      "operation_id": "C3-1427382-TARGETED-BRANCH-DIAGNOSIS",
+      "priority": 2,
+      "decision": "APPROVE",
+      "scope": "Determine the strongest evidence-supported explanation for the sustained unloading transition without reopening the entire solver-development campaign.",
+      "required_checks": [
+        "Inspect original STA and MSG attempt histories around increments 10-16, 19-22, 37-40 and 47-51.",
+        "Prioritize the transition between increments 48 and 49.",
+        "Reconcile attempted and accepted arc-length increments, iteration counts, cutbacks, negative-eigenvalue warnings and convergence diagnostics.",
+        "Compare chronological reaction force, displacement, damage evolution and fracture-energy increments.",
+        "Inspect node 1001610 and the equivalent physical crack-wake region.",
+        "Track local damage, committed lower bound, multiplier, phase-field stationarity and complementarity residuals.",
+        "Determine whether the transition coincides with a change in active-set behavior.",
+        "Compare relevant states with the original R3 trajectory and N1_CTRL.",
+        "Inspect the actual serialized RIKS loading definition and confirm the registered physical displacement mapping.",
+        "Use existing assembled tangent information where available; do not launch an unrestricted eigenvalue investigation."
+      ],
+      "completion_condition": "Produce a ranked diagnosis distinguishing verified loading-definition defects, supported branch-selection hypotheses, possible physical fracture instability and remaining uncertainty.",
+      "qualification": "A mathematically unique bifurcation or snap-back mechanism need not be claimed if the available evidence cannot establish it.",
+      "execution_limit": "Existing artifact analysis and bounded local reconstruction only. Zero PBS submissions."
+    },
+    {
+      "operation_id": "C3-N3-DISPLACEMENT-CONTROL-OFFLINE-FEASIBILITY",
+      "priority": 3,
+      "decision": "APPROVE_CONDITIONAL_ON_STATE_QUALIFICATION",
+      "scope": "Evaluate one least-invasive alternative continuation strategy using existing offline equilibrium tools. This is a feasibility study, not authorization to change or execute a production Abaqus deck.",
+      "selected_strategy": "Monotonic physical displacement-controlled continuation on the existing N3_EARLY_R1 mesh, beginning from its qualified live Hold or equivalent authenticated recovered equilibrium.",
+      "rationale": [
+        "The intended boundary loading programme is tensile displacement advancement.",
+        "The existing receiver already demonstrates strong fixed-displacement equilibrium recovery.",
+        "The sustained RIKS unloading branch contributes little additional forward fracture growth.",
+        "A displacement-controlled alternative may avoid following an irrelevant elastic unloading branch, but its feasibility is not guaranteed in a genuine snap-back regime."
+      ],
+      "required_design": [
+        "Preserve the same N3_EARLY_R1 geometry, donor state, independent lower bound, GP history and frozen governing formulation.",
+        "Start from an authenticated pre-reversal equilibrium state with complete internal-state provenance.",
+        "Prefer the existing verified Hold equilibrium for the first feasibility investigation to avoid importing damage from later unloading states.",
+        "Use the existing qualified staggered and damped monolithic equilibrium recovery tools.",
+        "Select a bounded sequence of small positive physical displacement increments.",
+        "Include the displacement region associated with the first observed nonmonotone turning point and, if feasible, the increment 48 maximum.",
+        "Use previous accepted states as the only source of new history and lower bounds.",
+        "Retain the complete chronological residual and energy history.",
+        "Stop at the first persistent scientifically meaningful equilibrium failure rather than forcing convergence through threshold changes."
+      ],
+      "minimum_evidence_to_report": [
+        "Exact starting checkpoint identity.",
+        "Proposed and achieved physical displacement increments.",
+        "Reaction-force trajectory.",
+        "All applicable frozen residual metrics.",
+        "Damage irreversibility and history consistency.",
+        "Connected crack-front evolution.",
+        "Energy changes.",
+        "Convergence behavior relative to the original RIKS path.",
+        "Computational cost.",
+        "Any discontinuous damage jump or inability to recover a stationary state."
+      ],
+      "maximum_distinct_candidate_strategies": 1,
+      "prohibited": [
+        "Modification of the frozen UEL.",
+        "Changes to the governing fracture energy or constitutive formulation.",
+        "Artificially freezing damage to manufacture a passing coupled equilibrium.",
+        "Forcing a positive RIKS load proportionality factor.",
+        "Importing later reversed-loading damage or history.",
+        "Treating an unstable equilibrium or discontinuous jump as proven quasistatic stability.",
+        "Preparing or submitting an unrestricted collection of solver variants."
+      ],
+      "completion_condition": "Return either a supported displacement-controlled continuation proposal with bounded numerical evidence or a documented failure identifying why this alternative cannot recover an acceptable equilibrium.",
+      "execution_limit": "One bounded offline strategy; zero PBS submissions."
+    },
+    {
+      "operation_id": "C3-PARALLEL-RESOURCE-PREFLIGHT",
+      "priority": 4,
+      "decision": "APPROVE_OFFLINE_ONLY",
+      "scope": "Assess whether multicore Abaqus operation could safely accelerate subsequent scientifically qualified simulations.",
+      "required_checks": [
+        "Inspect COMMON blocks, SAVE variables and global arrays in the frozen UEL, UMAT and UEXTERNALDB.",
+        "Identify shared writes, element-indexed storage and possible races.",
+        "Examine commit and rollback synchronization.",
+        "Distinguish shared-memory threading from MPI execution.",
+        "Inspect compatibility with visualization-overlay state updates.",
+        "Assess actual memory and license implications.",
+        "Report whether additional CPU use can be recommended without changing the frozen UEL."
+      ],
+      "preferred_future_resource_policy": {
+        "maximum_preferred_cpus_if_qualified": 8,
+        "initial_multicore_qualification_preference": 4,
+        "reduced_allocation": 2,
+        "serial_fallback": 1,
+        "mpi_status": "NOT_QUALIFIED",
+        "new_execution_authorization_required": true
+      },
+      "qualification": "Do not interpret the user's preference for more CPUs as permission to bypass parallel correctness or existing job-specific resource authorization.",
+      "execution_limit": "Source inspection and resource assessment only. Zero PBS submissions."
+    }
+  ],
+  "execution_strategy": {
+    "primary_objective": "Complete Case 3 without reopening solved mesh-transfer problems or undertaking unrestricted solver redevelopment.",
+    "recommended_priority": "Complete the necessary state audit, isolate the first sustained unloading transition and assess one displacement-controlled alternative.",
+    "decision_made_by_reviewer": "Selected monotonic displacement-controlled continuation as the first bounded offline alternative because it directly addresses the intended physical loading programme. This is a hypothesis requiring numerical qualification, not an established remedy.",
+    "nonblocking_work": [
+      "Consolidate existing two-cycle and preliminary third-cycle evidence.",
+      "Correct chronological branch labels in the figures.",
+      "Assess multicore compatibility in parallel with local numerical analysis.",
+      "Preserve the earlier-trigger improvement and stopped late-trigger evidence."
+    ],
+    "avoid": [
+      "Another broad remeshing-depth sweep.",
+      "Automatically increasing the maximum number of RIKS increments.",
+      "Blind repetition of the same RIKS strategy.",
+      "Automatic N4 preparation.",
+      "New benchmark campaigns.",
+      "Unnecessary expansion of the scientific acceptance checklist beyond the registered research requirements."
+    ]
+  },
+  "pbs_accounting": {
+    "current_cumulative_submissions": 133,
+    "additional_submissions_approved": 0,
+    "maximum_authorized_cumulative_submissions": 133,
+    "approved_jobs": [],
+    "automatic_retry": false,
+    "direct_qsub_authorized": false,
+    "new_datacheck_authorized": false,
+    "new_live_solve_authorized": false,
+    "multicore_execution_authorized": false,
+    "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "force_continuity_tolerance_pct": 5,
+    "no_healing_tolerance": 1e-7,
+    "codex_supervisor_package": "PRESERVE_UNCHANGED"
+  },
+  "bridge_and_ownership": {
+    "current_handoff_status": "RECEIVED_FOR_INDEPENDENT_REVIEW",
+    "active_research_agent": "CODEX_REPORTED",
+    "single_consumer_status": "NOT_INDEPENDENTLY_VERIFIED",
+    "instruction": "Preserve the authenticated current transaction and existing ownership recovery. Continue the bridge loop after confirming exactly one authorized PAD consumer. Do not replay the current handoff or create a duplicate authorization. Perform approved offline work during any genuine transport interruption. Record the exact blocker and resume condition if the existing runtime cannot be safely reconciled.",
+    "final_stop_condition": "An authenticated independent response containing decision=APPROVE, action=STOP and master_goal_status=COMPLETE."
+  },
+  "next_instruction_to_antigravity": "Codex may continue immediately with the bounded zero-PBS investigation. Complete the missing 1427382 live Hold residual, donor-to-Hold irreversibility, GP history, rollback, causal halo and energy audits using authentic existing artifacts. Independently verified trajectory analysis identifies displacement turning points at increments 11, 15, 20 and 38 before the sustained unloading transition at increments 48->49; inspect these specific STA/MSG and local PDAS states, particularly 48->49 and node 1001610. Verify the exact immutable 769-element halo membership and report the 26 pre-unloading activations with lineage and resolution statistics. Once the starting state is qualified, perform one bounded offline displacement-controlled feasibility investigation on the existing N3_EARLY_R1 mesh using the recovered Hold equilibrium and small positive physical displacement increments. Preserve the frozen UEL, governing physics, independent lower bound, history law and all registered tolerances. Do not change the production deck or submit a job. In parallel, conduct a nonblocking source-level assessment of thread-safe multicore execution, considering the user's preferred 8/4/2/1 CPU fallback only for future independently authorized configurations. Return one commit-pinned structured handoff containing the completed state audit, targeted branch diagnosis, offline continuation results, proposed single next solver configuration, exact resource request and acceptance criteria. Request separate Muse authorization for any subsequent datacheck or live solve. The cumulative PBS count must remain 133. Do not expand the research campaign or automatically prepare N4. Keep master_goal_status=OPEN.",
+  "instruction": "DIAGNOSE the verified RIKS branch reversal, complete the remaining Cycle 3 scientific audits and evaluate one bounded offline displacement-controlled continuation strategy. Zero additional PBS submissions. Continue the independent review loop.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The accepted N3_EARLY_R1 RIKS trajectory contains fracture-active positive-displacement turning points followed by a sustained predominantly elastic unloading and reverse-loading branch. The precise branch-transition mechanism, full committed-state validity and feasibility of displacement-controlled continuation remain unresolved.",
+    "expected_numerical_result": "Complete the missing scientific audits and authenticate the pre-solve causal lineage. Establish an evidence-supported branch diagnosis and evaluate one bounded offline monotonic displacement-controlled alternative from a qualified N3_EARLY_R1 equilibrium, or document its precise failure. Produce a single justified next execution proposal with no new PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED",
+    "research_contract": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_phase3_forward_propagation",
+      "numerical_uncertainty": "Determine whether the earlier-trigger adaptive receiver's sustained unloading branch results from RIKS branch selection, fracture instability, constraint switching or another verified mechanism, while completing all missing committed-state acceptance checks.",
+      "expected_numerical_result": "Produce a complete state-level audit, targeted turning-point diagnosis and bounded offline displacement-controlled feasibility result. Preserve the existing candidate and historical causal cutoff. Submit no additional HPC jobs and request independent review of any subsequent production solver modification.",
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    },
+    "causal_evidence": {
+      "historical_receiver_causal_contract_status": "VERIFIED_IN_PREVIOUS_REVIEWS",
+      "donor_sha256": "264CD1FB46754F7E28B1EF5EE621DA51F25EB188C98FDADFCD0EC23EFDCA63E3",
+      "donor_step": "1427313.mmaster02 Step 2 Increment 124, local accepted sequence 125",
+      "indicator_frame_range": "Accepted 1427313 Step 1 Increment 1 through Step 2 Increment 124",
+      "remesh_time": 125,
+      "maximum_indicator_time": 125,
+      "uses_future_frames": false,
+      "held_out_later_solution": "Original R3 Increment 125 through 212, failed Increment 213, and N1_CTRL remain excluded from original receiver construction. Job 1427382 later accepted fields may be used for diagnostic comparison, but must not be imported into an earlier continuation checkpoint.",
+      "new_operation_status": "PLANNED",
+      "qualification": "The proposed offline continuation requires its own authenticated starting-state identity. No new donor hash or causal cutoff is invented by this review."
+    }
+  },
+  "master_goal_assessment": {
+    "status": "OPEN",
+    "historical_method_c_demonstration": "COMPLETE_UNCHANGED",
+    "first_live_adaptive_transition": "DEMONSTRATED",
+    "second_live_adaptive_transition": "DEMONSTRATED",
+    "third_live_adaptive_transition": "REACTION_FORCE_CONTINUITY_PASS",
+    "third_cycle_forward_crack_propagation": "DEMONSTRATED_PRELIMINARY",
+    "third_cycle_causal_halo_activation": "PRELIMINARY_PASS_PENDING_EXACT_LINEAGE",
+    "third_cycle_full_state_validation": "OPEN",
+    "conservative_lower_bound_transfer": "PASS_CANDIDATE_SPECIFIC_DENSE_VERIFICATION",
+    "third_cycle_technical_execution": "PASS",
+    "third_cycle_intended_tensile_horizon": "FAIL",
+    "sustained_unloading_branch_identification": "DEMONSTRATED",
+    "unique_branch_transition_mechanism": "UNRESOLVED",
+    "displacement_controlled_alternative": "APPROVED_OFFLINE_FEASIBILITY_ONLY",
+    "multicore_qualification": "OPEN",
+    "computational_savings": "NOT_ESTABLISHED",
+    "final_independent_scientific_acceptance": "PENDING",
+    "research_freeze": "2026-12-13",
+    "final_review_conclusion": "The current failure concerns continuation-path selection and completion of the intended tensile-loading programme, not demonstrated loss of the underlying adaptive-remeshing capability. Three live transfers now have strong reaction-force continuity evidence, and the third exhibits substantial connected crack growth before sustained unloading. The existing achievements must be preserved. Focus the remaining research on completing the state audits and testing one justified continuation alternative. Do not spend the remaining research time repeatedly rebuilding successful receivers or expanding the numerical campaign without evidence."
+  }
+}

@@ -27,6 +27,7 @@ new = [eid for eid, c in elems.items() if frozenset(c) not in dsets]
 centers = np.array([np.mean([nodes[n] for n in elems[e]], axis=0) for e in new])
 halo = {e for e, dist in zip(new, tree.query(centers)[0]) if dist <= 3.0}
 assert len(halo) == 769, len(halo)
+(ev/'halo_reconstructed_1427382.json').write_text(json.dumps({'status':'RECONSTRUCTED_NOT_INDEPENDENTLY_AUTHENTICATED','receiver_element_ids':sorted(halo)},indent=2)+'\n',encoding='utf-8')
 offset = 2*len(elems)
 states = {}
 for key, data in blocks.items():
@@ -55,8 +56,8 @@ for key in ['Step-1-Hold_1','Step-2-Advance_11','Step-2-Advance_48','Step-2-Adva
             assert current[name].keys() == previous[name].keys()
             changes[name+'_min_vs_previous_selected'] = min(current[name][p]-previous[name][p] for p in current[name])
     previous=current
-    summary['states'][key]={'connected_tip_x_mm':front['tip_x_mm'],'connected_elements':len(connected), 'new_connected_halo_activations':len(activated), 'new_halo_h_l0_min':min(ratios) if ratios else None,'new_halo_h_l0_max':max(ratios) if ratios else None,'min_element_max_damage_change_vs_hold':min(d[e]-hold[e] for e in elems), 'overlay_pointwise_sampled_changes':changes}
-(ev/'selected_fields_1427382_codex_summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+    summary['states'][key]={'connected_tip_x_mm':front['tip_x_mm'],'connected_elements':len(connected), 'new_connected_halo_activations':len(activated), 'activated_receiver_element_ids':sorted(activated), 'new_halo_h_l0_min':min(ratios) if ratios else None,'new_halo_h_l0_median':float(np.median(ratios)) if ratios else None,'new_halo_h_l0_max':max(ratios) if ratios else None,'new_halo_h_l0_above_0_5_count':sum(x>0.5 for x in ratios),'min_element_max_damage_change_vs_hold':min(d[e]-hold[e] for e in elems), 'overlay_pointwise_sampled_changes':changes}
+(ev/'selected_fields_1427382_codex_summary_r1.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
 fig, axs=plt.subplots(2,2,figsize=(12,7), constrained_layout=True)
 for ax,key in zip(axs.flat,['Step-1-Hold_1','Step-2-Advance_48','Step-2-Advance_183','Step-2-Advance_450']):
     ids=list(elems); polys=[[nodes[n] for n in elems[e]] for e in ids]

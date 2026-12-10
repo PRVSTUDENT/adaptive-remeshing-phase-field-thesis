@@ -1,3 +1,7 @@
+## 10 December: reviewed 1427382 state audit and offline continuation diagnosis
+
+Bridge handoff `HND-METHODC-CASE3-1427382-PRELIM-AUDIT-20261210-001` validated `APPROVE / DIAGNOSE / OPEN`, zero new PBS. Direct live Hold seven-residual audit passes; 451 committed states have no nodal or GP history decreases beyond 1e-7, and all 35 dumped rollback pairs match exactly. Full raw-precision GP history-law and wake/active-set diagnosis are in `docs/validation/METHOD_C_CASE3_1427382_STATE_AND_DISPLACEMENT_DIAGNOSIS.md`, with missing original halo ID-list and output-precision limitations clearly identified. One bounded monotonic displacement-controlled offline attempt stopped at its first +0.0005 mm step after 40 staggered iterations without satisfying the 1e-10 damage-change tolerance; it is not an accepted equilibrium. No second attempt or production change. Next independent scientific review required; master goal OPEN; cumulative PBS 133.
+
 ## 10 December: bridge dispatch held pending PAD runtime reconciliation
 
 `HND-METHODC-CASE3-1427382-PRELIM-AUDIT-20261210-001` is a validated dry-run draft, NOT PUBLISHED; no request.ready was created. Two PAD.RobotV3 processes (4104 and 10692) were observed under the same designer; whether they are duplicate consumers is unresolved. The Computer Use node_repl helper is unavailable in this session. Reconcile to one appropriate bridge runtime before guarded publication; do not resend any pending transaction. Cumulative PBS 133; goal OPEN.

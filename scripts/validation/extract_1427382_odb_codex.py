@@ -6,6 +6,25 @@ from odbAccess import openOdb
 
 path = '/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_adaptive/attempts/n2_solve_1427382.mmaster02/PK_C3_N3_EARLY_R1_INCR_U.odb'
 odb = openOdb(path, readOnly=True)
+if len(sys.argv) > 1 and sys.argv[-1] in ('turn','worst'):
+    result = {}
+    requested = (47,48,49) if sys.argv[-1]=='turn' else (355,356)
+    for frame in odb.steps['Step-2-Advance'].frames:
+        if frame.incrementNumber not in requested: continue
+        result[str(frame.incrementNumber)] = {field:[[int(v.nodeLabel),[float(x) for x in v.data]] for v in frame.fieldOutputs[field].values] for field in ('U','RF')}
+    odb.close()
+    print('JSON_BEGIN'); print(json.dumps(result,separators=(',',':'))); print('JSON_END')
+    sys.exit(0)
+if len(sys.argv) > 1 and sys.argv[-1] == 'hold':
+    frame = next(f for f in odb.steps['Step-1-Hold'].frames if f.incrementNumber == 1)
+    result = {}
+    for field in ('U', 'RF'):
+        result[field] = [[int(v.nodeLabel), [float(x) for x in v.data]] for v in frame.fieldOutputs[field].values]
+    odb.close()
+    print('JSON_BEGIN')
+    print(json.dumps(result, separators=(',', ':')))
+    print('JSON_END')
+    sys.exit(0)
 if len(sys.argv) > 1 and sys.argv[-1] == 'fields':
     blocks = {}
     for step_name, targets in (('Step-1-Hold', (1,)), ('Step-2-Advance', (11, 48, 60, 183, 450))):
