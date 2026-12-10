@@ -1,0 +1,91 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-RERUN-20261210-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-RERUN-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Corrected-run authorization: consistent-history semismooth coupled Newton diagnostic (one-line fix of a deterministic Stage-B KeyError)",
+  "reviewed_commit": "8555279999dbee1351c2f588d2f566e0f1a64ce0",
+  "request_reason": "The single previously authorized attempt of task METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210 terminated with EXCEPTION at Stage B due to a deterministic one-line implementation defect (KeyError from a key read one dict level too shallow). The attempt is treated as consumed. This request seeks independent authorization for exactly one corrected local re-run under the unchanged immutable inputs and limits. No scientific assumption is changed; no re-run has been performed.",
+  "failure_investigation": {
+    "exact_exception": "KeyError('kdu_not_suppressed_at_H15_floor')",
+    "location": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py:380",
+    "root_cause": "The flag kdu_not_suppressed_at_H15_floor is written into the nested dict kv['kdu_suppression_demo'] (lines 376-379) but read as a top-level key of kv at line 380 (one-level key-path typo).",
+    "classification": "deterministic_implementation_defect (not a numerical/scientific failure)",
+    "assembly_calls": 7,
+    "preflight_linear_solves": 2,
+    "coupled_newton_iterations": 0,
+    "coupled_linear_solves": 0,
+    "backtracking_trials": 0,
+    "elapsed_seconds": 6.53,
+    "cpu_seconds": 8.23,
+    "attempt_consumed": true,
+    "physical_candidate_exported": false,
+    "immutable_inputs_unchanged": true
+  },
+  "what_completed_before_exception": {
+    "stage_A_authentication": "4/4 immutable SHA-256 matched (production deck, frozen UEL, increment-15 donor, matching review archive)",
+    "stage_A_predecessor_reproduction": "PHASE_PASS_PENDING_REASSEMBLY, 28 iterations (= expected 28), final projection inf 9.82705347832396e-13, stationarity inf 8.250627930167007e-18, phase_pass true",
+    "stage_B_f02_suppression_demo": "kdu_nnz_H15_floor = 201200, kdu_nnz_trial_history_floor = 0 (empirically confirms reviewer F02: Kdu suppressed under already-maximized trial floor, active under immutable H15 floor)"
+  },
+  "proposed_correction": {
+    "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "before": "if not kv['kdu_not_suppressed_at_H15_floor']:",
+    "after": "if not kv['kdu_suppression_demo']['kdu_not_suppressed_at_H15_floor']:",
+    "scope": "exactly one line; no refactoring; no change to residual definitions, history law, bounds, tolerances or load target",
+    "audit_F01_F10": "all ten reviewer findings' required dispositions are implemented in the script; the sole defect preventing progression was the line-380 typo"
+  },
+  "immutable_inputs": {
+    "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+    "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "committed_increment15_donor_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+    "target_u2_mm": 0.04625080951092959,
+    "diagnostic_acceptance_threshold": 1e-12,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "additional_pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138
+  },
+  "execution_limits": {
+    "attempts": 1,
+    "maximum_wall_seconds": 1800,
+    "maximum_coupled_newton_iterations": 100,
+    "maximum_total_coupled_linear_solves": 200,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_total_residual_and_jacobian_assembly_calls": 2000,
+    "maximum_phase_preflight_iterations": 500,
+    "maximum_phase_release_batch": 128,
+    "automatic_retry": false,
+    "production_execution": false,
+    "restart_from_diagnostic_arrays": false
+  },
+  "evidence_artifacts": [
+    {
+      "repository_path": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_consistent_coupled_newton.json",
+      "sha256": "AC19C405385F296750D820624B508A6D1CD8DDE515AB125DA7B02AF4A25182F0",
+      "description": "immutable failed-output evidence recording status=EXCEPTION and the exact KeyError"
+    },
+    {
+      "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "sha256": "1C899BE7B64DDB838C19014449276579918875D475547211DD2A6C3818123CC2",
+      "description": "diagnostic script with the one-line fix applied (un-run)"
+    },
+    {
+      "repository_path": "project_coordination/sessions/20261210_2120_claude_1427568_consistent_newton_exception.md",
+      "description": "session report: failure investigation, resource accounting, F01-F10 audit, fix"
+    }
+  ],
+  "requested_continuation": "Authorize exactly one corrected local re-run of scripts/validation/diagnose_1427568_consistent_coupled_newton.py under the unchanged immutable inputs and limits. On success or failure, archive the complete bounded evidence and dispatch independent review; no automatic retry, no production restart, no forward-propagation claim.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the one-line corrected consistent-history semismooth coupled Newton diagnostic passes Stage B derivative verification and reaches a simultaneously feasible increment-16 state with every original residual strictly below 1e-12 where 200 alternating block sweeps failed.",
+    "expected_numerical_result": "Either an independently reviewable same-target coupled candidate with every original residual strictly below 1e-12 plus complete seven-residual, signed-irreversibility, reaction, energy and external-work evidence, or one bounded negative result naming the remaining derivative, linear-solve, globalization, feasibility or coupled-equilibrium obstruction.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
