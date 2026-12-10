@@ -73,8 +73,8 @@ def eval_uel_sdv1_d_avg(mod, d_arr):
 
 
 def compact_7res(res_dict):
-    """Strip giant per-GP h_trial and per-node next_lb_by_nid maps while preserving scalar diagnostics."""
-    out = {k: v for k, v in res_dict.items() if k not in ("h_trial", "next_lb_by_nid")}
+    """Strip giant per-GP h_trial, per-node next_lb_by_nid, and branches maps while preserving scalar diagnostics."""
+    out = {k: v for k, v in res_dict.items() if k not in ("h_trial", "next_lb_by_nid", "branches")}
     if "h_trial" in res_dict:
         hv = list(res_dict["h_trial"].values())
         out["h_trial_count"] = len(hv)
@@ -84,6 +84,8 @@ def compact_7res(res_dict):
         nv = list(res_dict["next_lb_by_nid"].values())
         out["next_lb_count"] = len(nv)
         out["next_lb_max"] = float(max(nv))
+    if "branches" in res_dict:
+        out["branch_count"] = len(res_dict["branches"])
     return out
 
 

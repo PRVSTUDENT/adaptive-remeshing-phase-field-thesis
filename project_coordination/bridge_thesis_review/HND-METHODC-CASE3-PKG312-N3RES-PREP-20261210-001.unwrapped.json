@@ -1,0 +1,612 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "handoff_id": "HND-METHODC-CASE3-PKG312-N3RES-PREP-20261210-001",
+  "correlation_id": "HND-METHODC-CASE3-PKG312-N3RES-PREP-20261210-001",
+  "task_id": "METHOD-C-CASE3-C3-DONOR212-DIAG-AND-N3-PREP-20261210",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "reviewed_commit": "b29af2977927cf26cc6a808fc5a9af95f23cf856",
+  "review_summary": "APPROVE the completed Cycle 2 state-level verification, authenticated donor recovery and terminal-stall investigation. APPROVE the decision to stop promotion of the current N3_RES candidate. Both the fixed-displacement reaction-force continuity failure and the independent damage lower-bound transfer failure are genuine blockers under the frozen acceptance criteria. The previous successful Cycle 2 adaptive transfer and causal-halo propagation remain scientifically valid. Authorize a bounded offline corrective investigation consisting of a generalizable T3/Q4 lower-bound transfer correction followed by one earlier-remeshing checkpoint experiment. Do not retry the blocked Increment 212 N3_RES configuration through Abaqus, weaken the thresholds, or artificially unload the specimen to obtain a passing result. Preserve the existing two-cycle achievement for the thesis while investigating the remaining limitation. Zero additional PBS submissions are authorized.",
+  "independent_evidence_review": {
+    "repository_access": "PASS",
+    "evidence": [
+      {
+        "artifact": "METHOD_C_CASE3_PKG312_1427313_QA_DONOR212_AND_N3_RES_PREP_REPORT.md",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Retrieved report corroborates the Cycle 2 audit reconciliation, donor recovery, crack-wake stall diagnosis, refinement-depth sensitivity and stopped N3_RES promotion."
+      },
+      {
+        "artifact": "n2_res_r3_1427313_complete_qa_and_donor212_audit.json",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Retrieved structured audit establishes documented element-by-element reconciliation, seven-residual reconstruction, Gauss-point history verification, local resolution distributions, causal halo activation lineage, energy accounting and donor authentication."
+      },
+      {
+        "artifact": "PK_C3_N2_RES_R3_INCR_U_msg_inc213_excerpt.txt",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Original archived Abaqus excerpts confirm failure of force and moment equilibrium at node 1001610, DOFs 3 and 4, during the unsuccessful terminal increment. Abaqus explicitly reports divergence and excessive increment attempts."
+      },
+      {
+        "artifact": "n3_res_preparation_audit.json",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Retrieved audit confirms the rejected reaction-force continuity, two lower-bound violations, passing serialized residual checks, mesh-quality statistics and refinement-depth sensitivity."
+      },
+      {
+        "artifact": "M1_MC_C3_N3_RES_AUTHORIZATION.json",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Manifest explicitly records submission_authorized=false, datacheck_authorized=false, solve_authorized=false and promotion_stopped=true."
+      },
+      {
+        "artifact": "prepare_case3_n3_res_adaptive.py",
+        "status": "DIRECTLY_VERIFIED_PARTIAL",
+        "finding": "Inspected the preparation implementation for parent-element classification, Gauss-point transfer qualification, lineage serialization and stopped-promotion status."
+      }
+    ],
+    "limitations": [
+      "The underlying binary ODB, donor NPZ and diagnostic PNG were not independently inspected.",
+      "The complete numerical reconstruction and offline equilibrium calculations were not independently rerun.",
+      "Raw SHA256 digests were not independently recomputed for every retrieved artifact.",
+      "The reported unit-test results were not independently executed.",
+      "The current live HPC scheduler and global reservation ledger were not independently queried.",
+      "Independent review confirms the retrieved evidence and numerical consistency, not a separate reproduction of every field-level computation."
+    ]
+  },
+  "cycle_2_final_audit_assessment": {
+    "overall_status": "ACCEPTED_DEMONSTRATED_ADAPTIVE_SEGMENT_WITH_INCOMPLETE_LOADING_HORIZON",
+    "QA06_mesh_resolution": {
+      "status": "RESOLVED_FOR_DOCUMENTED_RESOLUTION_COMPARISON",
+      "r3_newly_damaged_elements": 246,
+      "r3_newly_damaged_elements_h_over_l0_gt_0p5": 4,
+      "r3_newly_damaged_elements_h_over_l0_gt_0p5_pct": 1.626,
+      "control_newly_damaged_elements": 241,
+      "control_newly_damaged_elements_h_over_l0_gt_0p5": 27,
+      "control_newly_damaged_elements_h_over_l0_gt_0p5_pct": 11.203,
+      "causal_halo_activated_elements": 60,
+      "causal_halo_activated_h_over_l0_min": 0.19624249713139483,
+      "causal_halo_activated_h_over_l0_median": 0.34248980366962206,
+      "causal_halo_activated_h_over_l0_max": 0.40976103856829976,
+      "causal_halo_activated_elements_h_over_l0_gt_0p5": 0,
+      "interpretation": "This is particularly valuable evidence for the thesis. All 60 newly activated causal-halo elements satisfy h/l0 below 0.5, while the unrefined control contains a greater proportion of newly damaged elements above this resolution level.",
+      "qualification": "These results establish improved local phase-field resolution, not global mesh convergence or guaranteed computational savings."
+    },
+    "QA07_offline_vs_live_hold": {
+      "status": "RESOLVED",
+      "nodal_corner_max_connected_elements_offline": 293,
+      "nodal_corner_max_connected_elements_live": 293,
+      "element_average_connected_elements_offline": 254,
+      "element_average_connected_elements_live": 254,
+      "maximum_nodal_damage_difference": 2.7844393457598926e-12,
+      "maximum_element_average_damage_difference": 2.929422748820798e-08,
+      "common_sample_points": 35236,
+      "healing_violations": 0,
+      "minimum_live_hold_minus_donor_damage": -4.618527782440651e-13,
+      "finding": "The earlier 293 versus 254 discrepancy was caused by inconsistent damage evaluators, not damage healing.",
+      "required_thesis_terminology": "UEL SDV1 in this implementation represents the arithmetic element-average phase field. Do not describe it as an independently evaluated Gauss-point phase field or nodal maximum. Use identical evaluators when comparing crack-front locations and connected damage sets."
+    },
+    "QA08_rollback_accounting": {
+      "status": "RESOLVED",
+      "rollback_pairs_through_last_accepted_increment": 15,
+      "rollback_pairs_in_complete_execution": 19,
+      "additional_terminal_failed_attempt_rollback_pairs": 4
+    },
+    "QA09_causal_sequence": {
+      "status": "RESOLVED",
+      "historical_cycle_2_cutoff": 801,
+      "cycle_3_donor_local_sequence": 213,
+      "global_sequence_including_duplicate_hold": 1014,
+      "global_sequence_excluding_duplicate_hold": 1013,
+      "canonical_cycle_3_sequence_namespace": "LOCAL_R3_ACCEPTED_SEQUENCE"
+    },
+    "QA10_branch_classification": {
+      "status": "RESOLVED_REPORTED",
+      "corrected_control_increment": 172,
+      "corrected_branch": "RIKS_RELOADING_PAST_HOLD_U2",
+      "qualification": "The correction is corroborated by the retrieved report and physically consistent displacement values. The complete revised r2 trajectory was not independently inspected in this review."
+    },
+    "live_hold_seven_residuals": {
+      "status": "PASS_DOCUMENT_CORROBORATED",
+      "maximum_free_mechanical_residual_kN": 1.164346397075633e-14,
+      "maximum_dirichlet_reaction_residual_kN": 7.445745464629283e-09,
+      "reference_point_coupling_residual_kN": 6.262366536446962e-08,
+      "mpc_kinematic_error_mm": 0,
+      "damage_stationarity_residual_kNmm": 4.153849573335089e-17,
+      "complementarity_residual_kNmm": 6.730727086790012e-16,
+      "feasibility_violation": 6.730727086790012e-16,
+      "force_continuity_error_pct": -1.2600505700493798
+    },
+    "live_hold_history_law": {
+      "status": "PASS_DOCUMENT_CORROBORATED",
+      "total_gauss_points": 41334,
+      "activated_history_gauss_points": 6808,
+      "maximum_history_increase": 6.54066491705165,
+      "maximum_history_law_difference": 1.4210854715202004e-14,
+      "finding": "The documented committed history agrees with the frozen history-update law H_commit=max(H_mapped,psi_plus(u_hold)). The actual activation count differs by only one Gauss point from the previous offline prediction."
+    },
+    "causal_halo_penetration": {
+      "status": "PASS",
+      "immutable_halo_elements": 586,
+      "newly_activated_connected_elements": 60,
+      "activation_increment_range": [
+        124,
+        179
+      ],
+      "connected_front_growth_mm": 2.981117325,
+      "minimum_registered_growth_mm": 0.1,
+      "finding": "The previously reviewed live propagation milestone is now supported by individual element lineage and consistent damage-evaluation conventions."
+    },
+    "full_loading_horizon": {
+      "status": "INCOMPLETE",
+      "exit_status": 1,
+      "last_accepted_increment": 212,
+      "terminal_failed_increment": 213,
+      "terminal_failed_attempt": "6U",
+      "last_accepted_solver_lpf": 0.197,
+      "qualification": "Successful adaptive transfer, equilibrium recovery and causal propagation are accepted milestones. They must not be reported as successful completion of the full prescribed loading programme."
+    }
+  },
+  "donor_212_qualification": {
+    "status": "PASS_DOCUMENT_CORROBORATED",
+    "pbs_job_id": "1427313.mmaster02",
+    "step": 2,
+    "increment": 212,
+    "local_accepted_sequence_index": 213,
+    "donor_sha256": "D8D7FB2580BE10C03CC36AA41DCC43879971B6172CA5749D4E7A66CD68A8FCFC",
+    "source_odb_sha256": "BB8D19DA2B54DBADAEA46501056E14E6B20E45E714D193954EA4375DC40E232C",
+    "total_prescribed_displacement_mm": 0.05169618244439439,
+    "recovered_reaction_force_kN": 3.2815992433827383,
+    "raw_odb_float32_mechanical_residual_kN": 6.033969558371863e-07,
+    "maximum_float64_displacement_recovery_correction_mm": 6.072937861736286e-10,
+    "recovered_free_mechanical_residual_kN": 1.3128387266192476e-14,
+    "recovered_damage_stationarity_residual_kNmm": 7.073760285478906e-11,
+    "recovered_complementarity_residual_kNmm": 9.124621420912862e-11,
+    "interpretation": "The mechanical precision recovery is a defensible reconstruction of an already accepted state, because the correction is extremely small and is computed at fixed committed damage, lower bound, multiplier and history.",
+    "qualification": "Describe this as a reconstructed float64 equilibrium checkpoint derived from an authenticated accepted ODB frame. It is not a bitwise copy of the original solver's internal double-precision displacement state.",
+    "preservation_requirement": "Retain the raw accepted ODB-derived state, corrected state, displacement correction, residual comparison and both source identities. Exclude every unaccepted Increment 213 trial field."
+  },
+  "increment_213_stall_assessment": {
+    "status": "LOCALIZED_AND_STRONGLY_DIAGNOSED",
+    "failing_node": 1001610,
+    "coordinates_mm": [
+      13.714468,
+      69.6358757
+    ],
+    "distance_behind_active_front_mm": 1.6666,
+    "incident_physical_elements": [
+      6768,
+      7529,
+      7558,
+      9773,
+      9774
+    ],
+    "incident_element_h_over_l0_range": [
+      0.1739170817098055,
+      0.26837802241349096
+    ],
+    "distance_from_distorted_boundary_elements_mm": 13.01000093072069,
+    "accepted_damage": 0.9647227747102233,
+    "accepted_lower_bound": 0.9647227747102233,
+    "accepted_multiplier": 9.124621420912862e-11,
+    "accepted_damage_minus_lower_bound": 0,
+    "failed_trial_damage_example": 0.9647205708913051,
+    "dof_3": "Incremental phase field",
+    "dof_4": "PDAS complementarity multiplier",
+    "direct_msg_evidence": {
+      "scaled_residual_force_dof_3": 1.289e-08,
+      "scaled_residual_moment_dof_4": -2.227e-06,
+      "termination": "TOO MANY ATTEMPTS MADE FOR THIS INCREMENT"
+    },
+    "scientific_interpretation": "The accepted state is close to the complementarity switching surface, and rejected trial states violate the committed damage lower bound at the identified crack-wake node. This strongly supports an interaction between PDAS constraint switching and RIKS continuation as the immediate failure mechanism.",
+    "important_correction": "The failing node is already located in a well-refined crack-wake region, not at the advancing crack tip. Additional refinement ahead of the crack cannot be assumed to directly resolve this local constraint difficulty.",
+    "remaining_uncertainty": "The available evidence localizes and explains the observed numerical symptoms. It does not prove a unique mathematical instability mechanism or establish that a specific solver modification would eliminate the stall.",
+    "solver_redevelopment_authorized": false
+  },
+  "n3_res_candidate_review": {
+    "decision": "REJECT_PROMOTION",
+    "candidate_status": "BLOCKED_FIXED_U2_HOLD_FORCE_CONTINUITY_AND_LB_CHORD_FAILED",
+    "promotion_stopped": true,
+    "datacheck_authorized": false,
+    "live_solve_authorized": false,
+    "mesh": {
+      "donor_physical_elements": 12873,
+      "receiver_physical_elements": 16010,
+      "added_physical_elements": 3137,
+      "element_growth_pct": 24.37,
+      "receiver_quadrilaterals": 10563,
+      "receiver_triangles": 5447,
+      "newly_refined_3mm_halo_elements": 3056
+    },
+    "blocker_1": {
+      "id": "REV312-N3RES-FORCE-01",
+      "status": "FAIL",
+      "severity": "PRIMARY_SCIENTIFIC_BLOCKER",
+      "donor_reaction_force_kN": 3.2815992433827383,
+      "minimum_acceptable_force_kN": 3.1175192812136014,
+      "maximum_acceptable_force_kN": 3.4456792055518752,
+      "frozen_damage_receiver_force_kN": 3.270666120551189,
+      "frozen_damage_force_difference_pct": -0.3331644731938477,
+      "coupled_equilibrium_force_kN": 2.78098388785495,
+      "coupled_equilibrium_force_difference_pct": -15.255225224020469,
+      "registered_force_tolerance_pct": 5,
+      "mapped_nodal_tip_x_mm": 15.607995025,
+      "equilibrated_nodal_tip_x_mm": 18.68486455,
+      "offline_crack_relaxation_mm": 3.076869525,
+      "refinement_depth_sensitivity": [
+        {
+          "max_levels": 1,
+          "elements": 13721,
+          "frozen_damage_force_error_pct": -0.27,
+          "coupled_force_error_pct": -8.85,
+          "status": "FAIL"
+        },
+        {
+          "max_levels": 2,
+          "elements": 14805,
+          "frozen_damage_force_error_pct": -0.32,
+          "coupled_force_error_pct": -11.8,
+          "status": "FAIL"
+        },
+        {
+          "max_levels": 4,
+          "elements": 16010,
+          "frozen_damage_force_error_pct": -0.3332,
+          "coupled_force_error_pct": -15.2552,
+          "status": "FAIL"
+        }
+      ],
+      "interpretation": "The mechanical displacement transfer alone produces a small reaction-force change. The dominant discontinuity develops during coupled damage evolution at fixed displacement. The systematic increase in relaxation with refinement depth strongly supports a discretization-sensitive fracture equilibrium or branch-selection problem.",
+      "qualification": "Do not state that this proves a unique physical snap-through or that all numerical solver effects have been excluded. Small residuals establish stationarity, not uniqueness or stability of the equilibrium branch.",
+      "prohibited_workarounds": [
+        "Increasing the force tolerance from 5 percent to accommodate the observed 15.26 percent drop.",
+        "Accepting the frozen-damage elastic equilibrium as a complete coupled equilibrium.",
+        "Silently redefining the reference reaction force.",
+        "Counting the 3.077 mm offline relaxation as live load-driven crack propagation.",
+        "Artificially decreasing the prescribed displacement without defining a separate physical loading experiment."
+      ]
+    },
+    "blocker_2": {
+      "id": "REV312-N3RES-LB-01",
+      "status": "FAIL",
+      "severity": "STATE_TRANSFER_IMPLEMENTATION_BLOCKER",
+      "common_sample_points": 40929,
+      "lower_bound_violations": 2,
+      "minimum_lower_bound_difference": -1.375669946589858e-05,
+      "registered_no_healing_tolerance": 1e-07,
+      "maximum_violation_relative_to_tolerance": 137.5669946589858,
+      "worst_receiver_node": 1007918,
+      "original_donor_q4_parent": 8571,
+      "equilibrated_damage_minimum_difference": -1.7335022306497194e-12,
+      "equilibrated_damage_healing_violations": 0,
+      "interpretation": "Passing the equilibrated damage-field comparison does not repair an independently mapped restart lower bound that falls below the committed donor damage field. The lower-bound invariant must remain valid for subsequent admissible damage evolution.",
+      "required_correction": "Implement a generalizable donor-parent-aware conservative transfer guard for multi-pass Q4-to-T3 transitions. Do not correct only the two currently detected sample points."
+    }
+  },
+  "new_independent_review_findings": [
+    {
+      "id": "REV312-N3RES-QA11",
+      "severity": "NUMERICAL_PROVENANCE_CORRECTION_REQUIRED",
+      "title": "Inconsistent receiver Gauss-point counts",
+      "handoff_reported_gauss_points": 51346,
+      "preparation_audit_quad_gauss_points": 42252,
+      "preparation_audit_triangle_gauss_points": 5447,
+      "preparation_audit_total_gauss_points": 47699,
+      "difference": 3647,
+      "finding": "The preparation audit directly reports 10563 Q4 elements with four integration points each and 5447 T3 elements with one integration point each. This yields 47699 physical integration points, not 51346.",
+      "required_action": "Reconcile whether 51346 refers to a different sampling population or is a report-generation error. Explicitly identify physical integration points, transfer targets, validation samples and storage records. Correct all affected coverage claims before any new release."
+    },
+    {
+      "id": "REV312-N3RES-QA12",
+      "severity": "HISTORY_TRANSFER_QUALITY_REQUIREMENT",
+      "title": "Zero fallback does not imply interpolation-only history transfer",
+      "total_reported_transfer_targets": 47699,
+      "fallback_count": 0,
+      "extrapolation_count": 3466,
+      "clamped_count": 1103,
+      "negative_values_prevented_count": 2,
+      "maximum_reported_extrapolation_distance": 0.3962341226353887,
+      "finding": "The retrieved preparation audit reports substantial extrapolation and clamping despite 100 percent transfer coverage.",
+      "required_action": "Identify the distance convention and units, distinguish extrapolation beyond donor integration-point support from extrapolation outside the physical donor element, and report history-transfer changes by parent element and proximity to the active fracture region. Verify that every physical target belongs to its assigned donor parent.",
+      "qualification": "These counts do not independently prove history corruption, but they prevent interpreting zero fallback as exact conservative history transfer."
+    },
+    {
+      "id": "REV312-N3RES-QA13",
+      "severity": "MESH_QUALITY_REVIEW_REQUIRED",
+      "title": "Positive Jacobians coexist with poor element-shape extrema",
+      "minimum_reported_gp_jacobian": 0.0004472654109816388,
+      "minimum_corner_angle_deg": 3.0125565902627662,
+      "maximum_corner_angle_deg": 167.17528473058897,
+      "maximum_aspect_ratio": 12.30814256355267,
+      "maximum_causal_halo_h_over_l0": 0.9160651924112471,
+      "finding": "The candidate has positive reported integration-point Jacobians but contains very acute and highly stretched elements. Its broader causal halo also contains elements above h/l0=0.5.",
+      "required_action": "Identify the worst-shaped element IDs and physical locations, quantify their relationship to the active crack and transition regions, and check all existing mesh-quality gates. Do not declare the mesh fully qualified solely because its Jacobians are positive."
+    },
+    {
+      "id": "REV312-N3RES-QA14",
+      "severity": "CAUSAL_EXPERIMENT_DESIGN_REQUIREMENT",
+      "title": "An earlier donor experiment must create a separate chronological branch",
+      "finding": "Selecting an earlier accepted checkpoint from the completed R3 run is a retrospective investigation of adaptive-trigger timing.",
+      "required_action": "Define an observable-based earlier-trigger rule before evaluating candidate equilibrium outcomes. Apply that rule in chronological order, retain only states available at the selected checkpoint, and create a separately identified branch.",
+      "prohibited": "Do not merge the earlier donor with damage or history acquired in subsequent original R3 increments. Do not describe retrospective trigger selection as prospective validation."
+    }
+  ],
+  "CASE3_ENERGY_01": {
+    "status": "ENERGY_ACCOUNTING_CHAIN_DOCUMENTED_WITH_RETAINED_MODEL_BALANCE_LIMITATION",
+    "cycle_2": {
+      "donor_total_energy_kNmm": 0.0874566446369111,
+      "mapped_total_energy_kNmm": 0.08745867070396733,
+      "offline_equilibrium_total_energy_kNmm": 0.08745166056865533,
+      "live_hold_total_energy_kNmm": 0.087451661,
+      "last_accepted_total_energy_kNmm": 0.1030446,
+      "advance_external_work_kNmm": 0.015358413394635007,
+      "advance_internal_energy_change_kNmm": 0.015592939,
+      "advance_energy_defect_kNmm": -0.00023452560536499356,
+      "maximum_absolute_accumulated_defect_kNmm": 0.00023452593352491814
+    },
+    "blocked_cycle_3_candidate": {
+      "donor_elastic_energy_kNmm": 0.08482307659765038,
+      "donor_fracture_energy_kNmm": 0.018221519196162134,
+      "donor_total_energy_kNmm": 0.10304459579381252,
+      "mapped_total_energy_kNmm": 0.10304194646016623,
+      "coupled_equilibrium_elastic_energy_kNmm": 0.0718831252207261,
+      "coupled_equilibrium_fracture_energy_kNmm": 0.02778908872452028,
+      "coupled_equilibrium_total_energy_kNmm": 0.09967221394524638,
+      "mapping_energy_change_kNmm": -2.649333646284613e-06,
+      "coupled_relaxation_energy_change_kNmm": -0.003369732514919857,
+      "total_donor_to_equilibrium_energy_change_kNmm": -0.0033723818485661416
+    },
+    "interpretation": "The very small mapping-energy change and substantially larger coupled relaxation-energy change support the conclusion that the primary N3_RES force discontinuity is associated with coupled fracture evolution rather than mechanical interpolation alone.",
+    "qualification": "A decrease in the recorded elastic-plus-fracture energy does not prove global stability, nor does it override the registered reaction-force continuity gate. Retain the distinction between recorded energy components and a complete thermodynamic balance."
+  },
+  "selected_next_research_direction": {
+    "priority": "BOUNDED_OFFLINE_TRANSFER_CORRECTION_AND_EARLIER_REMESH_TRIGGER_EXPERIMENT",
+    "rationale": [
+      "The central Method C adaptive transfer and propagation mechanism is already demonstrated in two live transitions.",
+      "The T3/Q4 lower-bound defect is a concrete implementation issue that can be investigated independently of the nonlinear equilibrium discontinuity.",
+      "The current donor was selected after continuation stagnation and substantial crack propagation. An earlier adaptive intervention may avoid the accumulation of coarse-mesh discretization effects that produces the large equilibrium correction.",
+      "All three tested refinement depths fail at Increment 212, making repeated unmodified refinement-depth experiments at that checkpoint poor use of the remaining research time.",
+      "Artificial unloading would alter the physical loading history and complicate interpretation. It is not the preferred immediate remedy.",
+      "The research freeze on 13 December requires bounded experiments and consolidation of defensible existing results rather than unrestricted solver redevelopment."
+    ],
+    "maximum_new_offline_candidates": 1,
+    "maximum_new_pbs_submissions": 0,
+    "frozen_uel_preserved": true,
+    "existing_thresholds_preserved": true
+  },
+  "approved_offline_operations": [
+    {
+      "operation_id": "C3-LB-CONSERVATIVE-TRANSFER-R1",
+      "priority": 1,
+      "decision": "APPROVE",
+      "inputs": [
+        "Authenticated Increment 212 donor D8D7FB25",
+        "Existing stopped N3_RES mesh",
+        "Original donor Q4 parent interpolation fields",
+        "Multi-pass parent-child geometric lineage",
+        "Existing 40929-point comparison and identified violating elements"
+      ],
+      "required_implementation": [
+        "Trace all descendant vertices and elements to immutable original donor parents rather than repeatedly interpolating already approximated intermediate T3 fields.",
+        "Evaluate the original donor committed damage field at physical receiver locations using the original parent isoparametric representation.",
+        "Construct a conservative receiver lower-bound representation that does not undercut the donor damage field over the receiver domain.",
+        "Recognize that exact matching at triangle vertices is not sufficient to guarantee domination of a bilinear donor field inside a triangle.",
+        "Use an appropriate elementwise bound, conservative constrained projection or verified chord-deficit guard, with consistent shared-node treatment.",
+        "Keep the donor-derived lower bound independent of any recovered equilibrium damage field.",
+        "Preserve 0<=lb<=1 and do not silently substitute the equilibrium damage as the restart lower bound.",
+        "Avoid unnecessary artificial damage inflation and quantify all conservative corrections."
+      ],
+      "required_tests": [
+        "Synthetic bilinear Q4 donor fields containing both signs of the cross term.",
+        "Single-pass Q4-to-T3 transition.",
+        "Repeated multi-pass splitting of transition triangles.",
+        "Interior, edge and vertex no-healing checks.",
+        "Shared-node consistency across adjacent descendants.",
+        "Unchanged-element exactness.",
+        "Constant and linear field reproduction where appropriate.",
+        "Prescribed notch and fully damaged d=1 states.",
+        "Regression against the previously successful N1_RES and N2_RES_R3 transfer cases."
+      ],
+      "completion_gates": {
+        "original_sample_count": 40929,
+        "maximum_violations_below_negative_1e7": 0,
+        "minimum_allowed_sample_difference": -1e-07,
+        "additional_dense_or_certified_elementwise_verification_required": true,
+        "independent_lower_bound_preserved": true,
+        "maximum_lower_bound_correction_reported": true,
+        "affected_area_and_fracture_energy_perturbation_reported": true
+      },
+      "execution_limit": "Offline transfer verification only on the stopped candidate mesh. Do not release that mesh for datacheck or repeat an unrestricted coupled-equilibrium solve campaign.",
+      "new_pbs_submissions": 0
+    },
+    {
+      "operation_id": "C3-EARLIER-CAUSAL-TRIGGER-R1",
+      "priority": 2,
+      "decision": "APPROVE_CONDITIONAL_ON_TRANSFER_CORRECTION",
+      "scope": "Investigate one earlier adaptive-remeshing checkpoint on the existing authenticated R3 accepted trajectory.",
+      "trigger_selection_rule": {
+        "rule_id": "FIRST_CONNECTED_NEW_HALO_ACTIVATION_WITH_MINIMUM_ADVANCE",
+        "selection_method": "Scan accepted R3 states in chronological order using only the current and preceding accepted states. Select the earliest accepted Step 2 increment satisfying all listed trigger conditions.",
+        "conditions": [
+          "Connected-front advance greater than 0.1 mm relative to the accepted R3 Hold.",
+          "At least one previously inactive element of the immutable 586-element causal halo joins the notch-connected damaged component at the registered d>=0.5 threshold.",
+          "The selected state passes existing damage, history, equilibrium and commit checks.",
+          "The checkpoint precedes the observed terminal continuation stagnation."
+        ],
+        "expected_candidate_region": "The earliest documented element threshold activation is around Increment 124. Determine the actual first eligible connected activation from the source data rather than assuming Increment 124 automatically qualifies.",
+        "maximum_selected_checkpoints": 1,
+        "selection_freeze": "Record the trigger rule, selected checkpoint, source identity and cutoff before generating the candidate mesh or evaluating its coupled force continuity."
+      },
+      "causal_requirements": [
+        "Generate a new authenticated donor checkpoint and SHA256.",
+        "Set the new local remesh_time and maximum_indicator_time from the actual selected accepted increment.",
+        "Use only accepted donor fields available through that checkpoint for indicator construction.",
+        "Exclude all later original R3 accepted states from the candidate's state transfer and indicator construction.",
+        "Exclude every failed Increment 213 trial state.",
+        "Exclude the completed same-mesh control trajectory from refinement marking.",
+        "Preserve the original Increment 212 stopped candidate and its evidence.",
+        "Treat this as a retrospective earlier-trigger experiment on a separate adaptive branch."
+      ],
+      "candidate_preparation": {
+        "candidate_name": "N3_EARLY_R1",
+        "maximum_candidate_meshes": 1,
+        "maximum_refinement_levels": 1,
+        "refinement_driver": "Existing F1852 constructed damage envelope",
+        "transfer_guard": "Corrected and regression-qualified donor-parent-aware conservative lower-bound transfer",
+        "loading": "Unchanged physical prescribed displacement at the selected earlier checkpoint",
+        "equilibrium_recovery": "Existing qualified offline coupled recovery procedure",
+        "reason_for_single_refinement_level": "Use one conservative refinement intervention first. The Increment 212 sensitivity results demonstrate that progressively deeper refinement can amplify coupled equilibrium discontinuities."
+      },
+      "acceptance_gates": [
+        "Authenticated accepted donor and separately identified causal cutoff.",
+        "Valid geometric parent-child containment and existing mesh-quality requirements.",
+        "Reconciled physical integration-point population and verified history-transfer provenance.",
+        "Zero lower-bound violations below -1e-7 in the registered common-point audit.",
+        "Independent damage base and restart lower-bound serialization.",
+        "All seven frozen reconstructed residual gates satisfied.",
+        "Damage bounds and history consistency preserved.",
+        "Absolute coupled reaction-force continuity error no greater than 5 percent relative to the new donor.",
+        "Offline relaxation separated from subsequent live crack propagation.",
+        "Complete mapped and equilibrated energy accounting.",
+        "Immutable candidate manifest and source hashes."
+      ],
+      "if_pass": "Publish a new structured handoff requesting exactly one bounded datacheck review. No execution is authorized by this response.",
+      "if_fail": "Stop promotion of N3_EARLY_R1. Preserve the specific failed gates and return a synthesis-oriented review. Do not automatically sweep additional earlier checkpoints, refinement depths or unloading levels.",
+      "new_pbs_submissions": 0
+    },
+    {
+      "operation_id": "C3-SCIENTIFIC-SYNTHESIS",
+      "priority": 3,
+      "decision": "APPROVE",
+      "scope": "Consolidate the already demonstrated Case 3 results independently of the next candidate outcome.",
+      "required_outputs": [
+        "Unified N0_RES to N1_RES to N2_RES_R3 adaptive-cycle timeline.",
+        "Physical reaction-force versus physical displacement trajectories.",
+        "Separate markers for transferred states, offline equilibration, accepted live Hold and subsequent Advance.",
+        "Connected crack-front coordinates versus chronological loading path.",
+        "Consistent element-average and nodal-maximum damage conventions.",
+        "Mesh and damage figures showing the 60 activated causal-halo elements.",
+        "Local h/l0 distributions comparing the adaptive receiver and same-mesh control.",
+        "Physical-element counts and total Abaqus model-element counts.",
+        "Measured CPU, walltime, memory, extraction, transfer and offline recovery costs.",
+        "Cycle 2 energy chain and remaining quantified energy defect.",
+        "Increment 213 crack-wake complementarity failure diagnosis.",
+        "Stopped N3_RES force-continuity and lower-bound failure evidence.",
+        "Refinement-depth sensitivity table.",
+        "Earlier-trigger experiment results when available."
+      ],
+      "required_conclusion": "The two-cycle live adaptive remeshing demonstration is a valid research achievement. Arbitrary repeated remeshing through strongly nonlinear fracture evolution and complete prescribed-horizon continuation are not yet established.",
+      "new_pbs_submissions": 0
+    }
+  ],
+  "approved_jobs": [],
+  "pbs_accounting": {
+    "current_reported_cumulative_submissions": 131,
+    "approved_additional_submissions": 0,
+    "maximum_authorized_cumulative_submissions": 131,
+    "active_jobs_reported": 0,
+    "automatic_retry": false,
+    "direct_qsub_authorized": false,
+    "new_datacheck_authorized": false,
+    "new_live_solve_authorized": false,
+    "codex_supervisor_package": "PRESERVE_UNCHANGED",
+    "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+  },
+  "explicitly_not_approved": [
+    "Promotion or datacheck of the blocked N3_RES Increment 212 candidate.",
+    "Any new PBS submission.",
+    "Modification of the frozen UEL or governing fracture formulation.",
+    "Relaxation of the plus or minus 5 percent reaction-force continuity criterion.",
+    "Relaxation of the 1e-7 irreversibility criterion.",
+    "Point-specific patching of the two lower-bound violations without a generalizable transfer invariant.",
+    "Retrospective replacement of original donor fields with later damage or history.",
+    "Unrestricted searches across donor increments to identify a conveniently passing reaction-force result.",
+    "Artificial unloading or changes to the physical loading history.",
+    "Claiming the blocked N3_RES equilibrium demonstrates live forward propagation.",
+    "Claiming computational efficiency or mesh convergence without the appropriate comparisons.",
+    "Promotion into the standalone Codex supervisor package.",
+    "Closure of the improved master research goal."
+  ],
+  "next_instruction_to_antigravity": "Preserve the stopped Increment 212 N3_RES candidate and all original evidence. Accept the completed Cycle 2 state-level audits and retain its successful live transfer and causal-halo propagation milestone. First implement and regression-test a generalizable donor-parent-aware conservative T3/Q4 lower-bound transfer correction, using the existing stopped mesh to verify zero violations below -1e-7. Reconcile QA11: the retrieved physical GP transfer count is 47699, whereas the handoff reports 51346. Investigate QA12 extrapolation and clamping provenance and QA13 acute and stretched element locations. Once the transfer correction is qualified, perform exactly one earlier-remeshing checkpoint experiment. Freeze the trigger rule before evaluating candidate outcomes: choose the first accepted R3 Advance state with greater than 0.1 mm connected-front growth and first newly connected activation in the immutable 586-element causal halo. Authenticate that checkpoint, assign a new donor hash and chronological cutoff, exclude all later damage and history, and prepare one N3_EARLY_R1 candidate using max_levels=1 and the corrected transfer guard. Recover coupled equilibrium at the selected donor's unchanged physical displacement. Require all seven frozen residual gates, no healing below -1e-7, valid bounds and history, and reaction-force continuity within the unchanged plus or minus 5 percent tolerance. If the candidate passes, publish a separate bounded datacheck release request. If it fails, stop promotion and return the exact blocker with the consolidated two-cycle scientific synthesis; do not automatically sweep other checkpoints or alter the loading path. Complete the thesis-ready Case 3 evidence synthesis alongside this bounded investigation. The cumulative PBS count must remain 131. No additional HPC submissions, retries, UEL changes or supervisor-package modifications are authorized. Keep master_goal_status=OPEN.",
+  "instruction": "CONTINUE with the conservative lower-bound transfer correction, one earlier-trigger offline candidate and consolidation of the demonstrated two-cycle Method C results. Preserve the stopped Increment 212 candidate. Zero additional PBS submissions.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "The Increment 212 N3_RES candidate violates the unchanged coupled force-continuity and independent lower-bound gates. It remains uncertain whether a generalizable conservative transfer correction and an earlier causal remeshing intervention can preserve equilibrium continuity without changing the frozen governing formulation.",
+    "expected_numerical_result": "Correct the multi-pass T3/Q4 lower-bound representation, reconcile GP and mesh-quality audit discrepancies, and prepare exactly one earlier-trigger candidate satisfying the existing force, residual, irreversibility, history and causal provenance requirements, or document its precise failure. Produce a complete two-cycle scientific synthesis with zero additional PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "research_contract": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_phase2_transfer_reequilibration",
+      "numerical_uncertainty": "Determine whether conservative original-parent-based lower-bound transfer and an earlier damage-triggered remeshing checkpoint can prevent the unacceptable coupled equilibrium discontinuity observed in the stopped Increment 212 candidate.",
+      "expected_numerical_result": "Obtain zero sampled lower-bound violations below -1e-7 and a single authenticated earlier-trigger candidate with coupled force difference within plus or minus 5 percent, all seven frozen residual gates and preserved history, or produce a documented stopped-promotion result. Preserve cumulative PBS count 131.",
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "VERIFIED",
+      "causal_evidence": {
+        "donor_sha256": "D8D7FB2580BE10C03CC36AA41DCC43879971B6172CA5749D4E7A66CD68A8FCFC",
+        "donor_step": "Step-2 Increment 212 (local_accepted_sequence_index=213, global=1014 including Hold, 1427313.mmaster02)",
+        "indicator_frame_range": "Accepted 1427313 Step-1 Inc 1 through Step-2 Inc 212 (local_seq 1..213)",
+        "held_out_later_solution": "Failed Increment 213 trial states and the completed N1_CTRL trajectory were excluded from the stopped Cycle 3 receiver construction. For the proposed earlier-trigger branch, every original R3 field after the newly selected cutoff must also be excluded from donor transfer and indicator construction.",
+        "remesh_time": 213,
+        "maximum_indicator_time": 213,
+        "uses_future_frames": false
+      }
+    },
+    "causal_evidence": {
+      "donor_sha256": "D8D7FB2580BE10C03CC36AA41DCC43879971B6172CA5749D4E7A66CD68A8FCFC",
+      "donor_step": "Step-2 Increment 212 (local_accepted_sequence_index=213, global=1014 including Hold, 1427313.mmaster02)",
+      "indicator_frame_range": "Accepted 1427313 Step-1 Inc 1 through Step-2 Inc 212 (local_seq 1..213)",
+      "held_out_later_solution": "Failed Increment 213 trial attempts and N1_CTRL were excluded. Preserve Cycle 2 cutoff 801 and current stopped Cycle 3 cutoff 213 unchanged.",
+      "remesh_time": 213,
+      "maximum_indicator_time": 213,
+      "uses_future_frames": false,
+      "verification_scope": "Established stopped-candidate causal contract corroborated by commit-pinned preparation and donor-authentication audits. Binary donor reconstruction was not independently repeated."
+    },
+    "prospective_earlier_trigger_causal_contract": {
+      "status": "PLANNED",
+      "candidate_name": "N3_EARLY_R1",
+      "source_pbs_job": "1427313.mmaster02",
+      "selected_donor_step": 2,
+      "selected_donor_increment": null,
+      "selected_donor_sha256": null,
+      "selected_local_accepted_sequence_index": null,
+      "remesh_time": null,
+      "maximum_indicator_time": null,
+      "uses_future_frames": false,
+      "selection_rule": "FIRST_CONNECTED_NEW_HALO_ACTIVATION_WITH_MINIMUM_ADVANCE",
+      "required_action": "Authenticate the actual selected donor and establish its new causal contract before generating the receiver. The current Increment 212 donor hash and cutoff are historical evidence and must not be reused as the earlier candidate's identity."
+    }
+  },
+  "master_goal_assessment": {
+    "status": "OPEN",
+    "historical_method_c_demonstration": "COMPLETE_UNCHANGED",
+    "first_live_nonmatching_adaptive_cycle": "DEMONSTRATED",
+    "second_live_nonmatching_adaptive_cycle": "DEMONSTRATED",
+    "same_mesh_control": "PASS",
+    "second_cycle_equilibrium_recovery": "PASS",
+    "second_cycle_live_hold": "PASS",
+    "second_cycle_connected_forward_growth": "PASS",
+    "second_cycle_causal_halo_penetration": "PASS",
+    "second_cycle_local_resolution_improvement": "DEMONSTRATED",
+    "second_cycle_state_level_damage_audit": "PASS_DOCUMENT_CORROBORATED",
+    "second_cycle_history_law_audit": "PASS_DOCUMENT_CORROBORATED",
+    "donor_212_authentication": "PASS_DOCUMENT_CORROBORATED",
+    "terminal_stall_localization": "COMPLETE",
+    "terminal_stall_unique_mechanism": "NOT_PROVEN",
+    "terminal_stall_general_remedy": "NOT_ESTABLISHED",
+    "second_cycle_full_loading_horizon": "INCOMPLETE",
+    "third_cycle_increment_212_candidate": "BLOCKED",
+    "third_cycle_force_continuity": "FAIL",
+    "third_cycle_lower_bound_transfer": "FAIL",
+    "third_cycle_earlier_trigger_experiment": "APPROVED_OFFLINE_CONDITIONALLY",
+    "complete_energy_accounting_chain": "DOCUMENTED_WITH_QUANTIFIED_DEFECT",
+    "computational_savings": "NOT_ESTABLISHED",
+    "research_freeze": "2026-12-13",
+    "research_strategy": "Protect the substantial completed research results. Investigate the two remaining concrete blockers with one bounded corrective branch rather than an unrestricted sequence of trial-and-error simulations.",
+    "final_review_conclusion": "The latest N3_RES failure does not invalidate the already demonstrated Method C workflow. It identifies an important limitation of repeated remeshing near strongly nonlinear fracture states: a mechanically accurate transfer may nevertheless lead to substantial coupled damage relaxation and reaction-force discontinuity. The independent lower-bound defect is a separate correctable transfer issue. Both findings are scientifically valuable. The recommended final corrective direction is conservative lower-bound transfer followed by one earlier causal remeshing intervention. If that experiment succeeds, proceed through the normal guarded datacheck and live-solve reviews. If it fails, preserve the two successful live adaptive transitions as the demonstrated thesis achievement and explicitly document the third-cycle limitation rather than weakening the scientific criteria."
+  }
+}

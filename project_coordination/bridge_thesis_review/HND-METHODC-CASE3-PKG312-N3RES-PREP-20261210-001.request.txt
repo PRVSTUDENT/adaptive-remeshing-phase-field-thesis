@@ -1,0 +1,260 @@
+[BRIDGE_HANDOFF_ID=HND-METHODC-CASE3-PKG312-N3RES-PREP-20261210-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+
+{
+    "CRITICAL_OUTPUT_FORMAT_REQUIREMENT":  "You MUST reply with EXACTLY ONE `json ... ` fenced JSON object and ZERO prose, ZERO headings, ZERO tables, and ZERO citations outside that JSON block. Echo protocol=\u0027INDEPENDENT_STRUCTURED_REVIEW_V1\u0027, handoff_id=\u0027HND-METHODC-CASE3-PKG312-N3RES-PREP-20261210-001\u0027, correlation_id=\u0027HND-METHODC-CASE3-PKG312-N3RES-PREP-20261210-001\u0027, task_id=\u0027METHOD-C-CASE3-C3-DONOR212-DIAG-AND-N3-PREP-20261210\u0027, goal_id=\u0027METHOD_C_NORMAL_BASELINE_RESOLUTION_V1\u0027, canonical_rules_sha256 from BRIDGE_RULES_SHA256, decision, master_goal_status=\u0027OPEN\u0027, next_instruction_to_antigravity, and top-level next_operation containing nested research_contract AND nested causal_evidence.",
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "handoff_id":  "HND-METHODC-CASE3-PKG312-N3RES-PREP-20261210-001",
+    "correlation_id":  "HND-METHODC-CASE3-PKG312-N3RES-PREP-20261210-001",
+    "in_reply_to":  "HND-METHODC-CASE3-PKG312-1427313-R3-SOLVE-OUTCOME-20261209-001",
+    "task_id":  "METHOD-C-CASE3-C3-DONOR212-DIAG-AND-N3-PREP-20261210",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method":  "METHOD_C",
+    "operation":  "method_c_phase2_transfer_reequilibration",
+    "indicator_type":  "F1852_MEASURED_DRIVER",
+    "indicator_role":  "METHOD_C_DRIVER",
+    "causal_evidence_status":  "VERIFIED",
+    "numerical_uncertainty":  "All QA06-QA10 audits, 1427313 live Hold 7-residual \u0026 GP history checks, Donor 212 float64 recovery (max_Ru=1.313e-14 kN), and Inc 213 crack-wake stall localization passed cleanly. When preparing Cycle 3 N3_RES (12873 -\u003e 16010 elems, F1852 max_levels=4), frozen-d elastic continuity is -0.3332% and serialized 7-res \u003c=1.57e-13, BUT coupled fixed-u2 equilibrium at u2=0.05169618 mm induces +3.077 mm unstable crack extension dropping RF2 by -15.2552% (depth sensitivity ml=1: -8.85%, ml=2: -11.80%, ml=4: -15.26%), violating frozen +-5.0%, plus 2/40929 multi-pass T3 chord lb dips (-1.376e-5). It is uncertain what next Cycle 3 or synthesis path Muse authorizes without weakening frozen thresholds.",
+    "expected_numerical_result":  "Review closure of QA06-QA10, Donor 212 qualification, and Inc 213 wake stall diagnostic; concur with stopping promotion of blocked N3_RES candidate (0 PBS spent, cum=131 unchanged); provide concrete next action (e.g., evaluate unloaded/earlier-increment donor, T3 chord guard refinement, or synthesize Case 3 2-cycle achievement while preserving Cycle 3 blocker findings).",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "method":  "METHOD_C",
+                              "operation":  "method_c_phase2_transfer_reequilibration",
+                              "numerical_uncertainty":  "See top-level numerical_uncertainty: Cycle 3 fixed-u2 coupled snap-through (-8.85% to -15.26%) and multi-pass T3 chord lower-bound dip (-1.376e-5 on 2/40929 points) block N3_RES under frozen +-5.0% Hold continuity and 1e-7 no-healing thresholds.",
+                              "expected_numerical_result":  "Confirm QA06-QA10/Donor 212/Inc 213 stall closure, ratify N3_RES stopped-promotion blocker decision (cum=131, 0 PBS requested), and specify bounded next scientific step.",
+                              "indicator_type":  "F1852_MEASURED_DRIVER",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "causal_evidence_status":  "VERIFIED",
+                              "causal_evidence":  {
+                                                      "donor_sha256":  "D8D7FB2580BE10C03CC36AA41DCC43879971B6172CA5749D4E7A66CD68A8FCFC",
+                                                      "donor_step":  "Step-2 Increment 212 (local_accepted_sequence_index=213, global=1014, 1427313.mmaster02; Cycle 2 cutoff 801 preserved untouched)",
+                                                      "indicator_frame_range":  "Accepted 1427313 Step-1 Inc 1 through Step-2 Inc 212 (local_seq 1..213)",
+                                                      "held_out_later_solution":  "Failed Increment 213 trial attempts 1..6U and 1427145 N1_CTRL were completely excluded from Cycle 3 donor extraction and F1852 marking.",
+                                                      "uses_future_frames":  false,
+                                                      "remesh_time":  213,
+                                                      "maximum_indicator_time":  213
+                                                  }
+                          },
+    "commit_sha":  "b29af2977927cf26cc6a808fc5a9af95f23cf856",
+    "branch":  "main",
+    "repository":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "pbs_accounting":  {
+                           "current_cumulative_pbs_submissions":  131,
+                           "new_pbs_submissions_spent":  0,
+                           "requested_new_pbs_submissions":  0,
+                           "active_pbs_jobs_now":  0,
+                           "codex_supervisor_package_untouched":  true,
+                           "frozen_uel_244B5A2C_untouched":  true
+                       },
+    "qa06_to_qa10_and_hold_closure":  {
+                                          "qa07_reconciliation":  "UEL SDV1 SV_PHASE_TRIAL equals element arithmetic mean D_AVG (Fortran line 1322), matching offline_eq vs live Hold element-for-element: 293==293 nodal corner max\u003e=0.5, 254==254 SDV1 D_AVG\u003e=0.5 (max_sdv1_diff=2.929e-8, max|d_hold-d_eq|=2.784e-12, 35236-pt 0 healing)",
+                                          "live_hold_7res":  "max_free_mech=1.164e-14 kN, stat=4.154e-17 kNmm, phi=6.731e-16 kNmm, feas=6.731e-16, MPC=0.0",
+                                          "live_hold_gp_history":  "6808 of 41334 GPs newly activated, max dH=6.5407, max diff vs max(H_mapped, psi+(u_hold))=1.421e-14",
+                                          "causal_60_halo_lineage":  "All 60 elements \u003c0.5 at Hold, parent N1_RES IDs mapped, first activation Step 2 incs 124..179",
+                                          "qa08_rollbacks":  "15 at accepted Inc 212 vs 19 total execution pairs (4 in failed Inc 213 attempts)",
+                                          "qa09_sequence":  "Cycle 2 remesh_time=801 preserved; Cycle 3 local_seq=213, global_seq=1014 (1013 excl duplicate Hold)",
+                                          "qa10_branch_fix":  "n1_ctrl_1427145_trajectory_r2.csv / _audit_r2.json (4EDFFEFF...) classify Inc 172 (u2=0.051765\u003e0.046783) as RIKS_RELOADING_PAST_HOLD_U2"
+                                      },
+    "donor_212_and_inc213_stall":  {
+                                       "donor_npz_sha256":  "D8D7FB2580BE10C03CC36AA41DCC43879971B6172CA5749D4E7A66CD68A8FCFC",
+                                       "odb_f32_to_f64_recovery":  "Raw ODB float32 U caused 6.034e-7 kN residual; linear K_uu solve at fixed (d,lb,lam,H) shifted u by max|du|=6.073e-10 mm -\u003e max_free_mech=1.313e-14 kN, RF2=3.28159924 kN, stat=7.074e-11, phi=9.125e-11, qualified=true",
+                                       "inc213_stall_diagnosis":  "MSG excerpt 734AD993... (full 276BD11D...). Node 1001610 at (13.7145, 69.6359) mm sits 1.667 mm behind tip in crack wake (5 elems in N1_RES 1173, 0 in Cycle-2 586, 13.01 mm from distorted boundary elems 1590/2047). At accepted Inc 212, d=lb=0.964723, lam=+9.125e-11, global Inc 212 stationary; failed Inc 213 attempts 2..5 dipped d_tr~0.964721 and rolled back cleanly -\u003e RIKS/PDAS wake active-set limit at dLPF~8e-7."
+                                   },
+    "n3_res_stopped_candidate":  {
+                                     "candidate_gate_status":  "BLOCKED_FIXED_U2_HOLD_FORCE_CONTINUITY_AND_LB_CHORD_FAILED",
+                                     "promotion_stopped":  true,
+                                     "datacheck_release_requested":  false,
+                                     "submission_authorized":  false,
+                                     "mesh_and_gp":  "12873 -\u003e 16010 elems (+3137/+24.37%), 3056 new 3mm halo elems, 0% GP fallback across 51346 GPs, serialized 7-res \u003c=1.57e-13",
+                                     "miseseri_provenance":  "Donor ODB MISESERI min=max=0.0 on Abaqus 2023 UMAT umatelem; F1852 selects CONSTRUCTED_DAMAGE_ENVELOPE since max_d=1.0\u003e=0.5",
+                                     "blocker_1_fixed_u2_snapthrough":  "Frozen-d elastic continuity RF2=3.270666 kN (-0.3332%). Coupled fixed-u2 Hold equilibrium induces +3.077 mm crack extension (nodal tip 15.608-\u003e18.685 mm) dropping RF2 to 2.780984 kN (-15.2552%), failing +-5.0%. Depth sensitivity: ml=1 (13721): -0.27%/-8.85% (17.25 mm); ml=2 (14805): -0.32%/-11.80% (18.06 mm); ml=4 (16010): -0.33%/-15.26% (18.68 mm).",
+                                     "blocker_2_t3_chord_lb":  "40929 common pts: offline_eq d passes (0 violations, min=-1.734e-12); restart_lb has 2 violations \u003c-1e-7 (min=-1.376e-5 at node 1007918 where multi-pass T3 chord undercuts bilinear Q4 parent 8571)."
+                                 },
+    "image_manifest":  [
+                           {
+                               "state":  "Cycle 2-\u003e3 QA06/QA07/Donor212/Inc213 wake stall \u0026 N3_RES blocked gate",
+                               "path":  "results/figures/method_c_case3_n3_res/fig_n2_res_to_n3_res_causal_prep_and_diag.png",
+                               "url":  "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b29af2977927cf26cc6a808fc5a9af95f23cf856/results/figures/method_c_case3_n3_res/fig_n2_res_to_n3_res_causal_prep_and_diag.png",
+                               "sha256":  "A8CC8FF796B6D042B199AB663F4C4D6D2E9F8E7B5816DFF877866DFD955EF8C5"
+                           }
+                       ],
+    "evidence_urls":  [
+                          "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b29af2977927cf26cc6a808fc5a9af95f23cf856/docs/validation/METHOD_C_CASE3_PKG312_1427313_QA_DONOR212_AND_N3_RES_PREP_REPORT.md",
+                          "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b29af2977927cf26cc6a808fc5a9af95f23cf856/results/validation/evidence_stage_n2_1427313_n2_res_r3_solve/n2_res_r3_1427313_complete_qa_and_donor212_audit.json",
+                          "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b29af2977927cf26cc6a808fc5a9af95f23cf856/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_res_adaptive/n3_res_preparation_audit.json",
+                          "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b29af2977927cf26cc6a808fc5a9af95f23cf856/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_res_adaptive/M1_MC_C3_N3_RES_AUTHORIZATION.json"
+                      ],
+    "local_tests":  "21/21 pytest pass (12.54s); test_bridge_research_contract 49/49 PASS; test_bridge_thesis_review PASS"
+}
+
+BRIDGE_RULES_SHA256: 2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355
+BRIDGE_POLICY_SHA256: D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80
+---------------- BRIDGE CONTROLLER RULES ----------------
+# Current routing clarification — 6 December 2026
+The policy JSON is authoritative for allowed goal identities. Its primary research goal is
+METHOD_C_NORMAL_BASELINE_RESOLUTION_V1; the older complex-model goal below is historical
+campaign context, not an instruction to replace a request's goal. For user-requested
+document reviews matching ^THESIS_[A-Z0-9_]+_V[1-9][0-9]*$ (including
+THESIS_CHAPTER3_METHODA_V1, THESIS_THREE_WAY_REVIEW_V1, and THESIS_FULL_REVIEW_V1), the
+same guarded transport, correlation, freshness and one-response rules apply. This is a
+separate document-review lane: method THESIS_REVIEW, operation thesis_chapter_review,
+thesis_chapter_correction or wait; indicator_type NOT_APPLICABLE, indicator_role
+DOCUMENT_REVIEW, causal_evidence_status MISSING. Numerical uncertainty and expected result
+describe evidence verification, never invented simulations. A review does not authorize
+HPC, change physics or close any research goal. Match goal_id to the request
+research_contract in both reply and continuation. For COMPLETE, set master_goal_status=COMPLETE
+and provide acceptance evidence; otherwise set master_goal_status=OPEN and MUST include BOTH
+non-empty next_instruction_to_antigravity AND top-level next_operation JSON object (with
+goal_id matching the request, method=THESIS_REVIEW, operation=thesis_chapter_correction|
+thesis_chapter_review|wait, numerical_uncertainty >=12 chars, expected_numerical_result >=12
+chars, indicator_type=NOT_APPLICABLE, indicator_role=DOCUMENT_REVIEW,
+causal_evidence_status=MISSING) — even when decision is APPROVE. Omitting next_operation or
+returning it as a bare string fails validation. Any instruction below to complete the
+Method C demo governs Method C research goals only. Old transactions retain the rules and
+hashes under which they were published.
+# Campaign scope update — 25 November 2026
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+The user supplied HND-METHOD-C-COMPLEX-001 and dispatched a sequential campaign
+of three complex models under Method C: Problem 1 (inclined notch + two holes
+in series), Problem 2 (double notch with cracks growing toward each other), and
+Problem 3 (inclined notch + hole under combined tension + shear).
+Local PC only, 0 PBS, cumulative 73 preserved; do not touch job 1424916.
+Existing force/no-healing thresholds (+/-5% gate) and bitwise frozen UEL
+CE8D5EDC remain unchanged. Narrow damage-following band, cKDTree transfer.
+Commit/push each cycle, publish mesh/damage views with pinned manifests.
+Stall checks: 2-hour increment inactivity, 8-hour cycle limit, 4-hour agent
+progress. Preserve evidence and use guarded review dispatch; no automatic retry.
+Independent review required after each problem before proceeding to the next.
+The master goal is achieved when all three problems are independently reviewed
+and approved. Old transactions retain their original rules/hash, unchanged.
+The historical policy below remains applicable where consistent with this
+explicit user scope update; references limiting scope to previous campaigns
+do not govern this active sequential campaign.
+
+Instructions for Method C incremental adaptive remeshing across load steps with state and history transfer on the Mode-I demonstration case, following the 19 Nov 2026 supervisor meeting.
+# Standing research execution and JOB-FIRST / REPORT-AFTER POLICY
+HISTORICAL_CAMPAIGN_GOAL_ID: METHOD_C_COMPLEX_MODELS_V1
+
+## Scope and evidence
+- Primary work: Method C incremental adaptive remeshing and state transfer on the Mode-I
+  demonstration benchmark (1x1 mm plate with edge notch and hole ahead of crack line).
+- One shared remeshing engine (F1852 driver: damage envelope when max damage >= 0.5,
+  else native MISESERI only if its audit gate passes). Keep damage and native
+  stress-error provenance distinct. No manually seeded future crack corridors.
+- Fixed-load state transfer re-equilibration (clearing the C5->C6 blocker) and forward crack
+  propagation under advancing load.
+- Method A F1852 on Cases 1/2/3/5 is sufficient per the user's supervisor report;
+  reuse it unchanged. Do not reopen four-case optimization, the L-panel, new
+  benchmarks, validation beyond this demo or the parked uniform 5% error target.
+- Prioritize the unresolved Package 171 C5->C6 fixed-load re-equilibration; test
+  Gauss-point history smoothing as a hypothesis, not an established cause.
+  Then demonstrate crack growth after transfer and multiple incremental remeshes.
+- Loop: solve -> extract SDV1 damage and MISESERI -> evaluate remeshing -> remesh
+  if indicated -> transfer displacement/damage/history -> re-equilibrate at the
+  same load -> advance load. Never skip transfer merely to meet a deadline.
+- Proposed geometry (requires confirmation): 1x1 mm plate, 0.5 mm notch at y=0.5,
+  hole centre (0.75,0.5) mm, r=0.1 mm. Proposed EDGE_PULL loading: u2=0.005 mm,
+  then 4-6 increments to 0.01 mm. Generated artifacts alone do not confirm a proposal.
+- Meeting outputs are authorized: mesh/damage animations, load-displacement,
+  crack-length/load, element-count/load plots and a short write-up/slides for
+  2 Dec 2026 at 13:00 Europe/Berlin. Research freeze 13 Dec 2026; thesis writing
+  follows the freeze, submission 13 Jan 2027. Dates do not waive scientific gates.
+- Inspect authentic artifacts before claims; label DIRECTLY_VERIFIED, REPORTED_ONLY,
+  INFERRED or MISSING. No fabricated hashes, receipts, or links.
+- Every handoff supplies commit-pinned evidence and verifiable numerical audits:
+  load/increment, donor step/frame/time cutoff and hash, transferred fields,
+  source/input/mesh hashes, force and energy continuity, no-healing checks,
+  mesh quality, element count, walltime and CPU cost. Later fields are held out.
+- The reported C4->C5 job 1419269 result (-1.33% force, +0.16% energy, no healing)
+  is a comparison requiring source verification, not a new acceptance threshold
+  or proof that C5->C6 works. Preserve distinct donor/checkpoint identities.
+- Publish state-specific mesh/damage images and numerical audits before review,
+  with repository paths, verified commit-pinned URLs and artifact/source hashes.
+  Reviewers inspect images and corroborate numerical results. Routine unchanged
+  F1852 reuse requires no new Cases 1/2/3/5 meshes. Missing evidence stays MISSING.
+- Fixed-load equilibration, solver Exit0, generated meshes and passing software
+  tests alone do not prove forward propagation or a completed Method C loop.
+  If blocked, report a partial demonstration and its exact unresolved failure.
+
+## Required request/reply contract
+- Canonical machine scope: .agents/scripts/bridge_research_policy.json.
+- AGY request: UTF-8 plain text, first line [BRIDGE_HANDOFF_ID=HND-<unique-id>],
+  next line protocol, then standalone JSON object with matching protocol,
+  correlation_id, task_id and research_contract; evidence follows unchanged.
+- research_contract fields: goal_id from the request research_contract, method and operation from policy,
+  numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role,
+  causal_evidence_status=PLANNED|MISSING|VERIFIED.
+- ChatGPT: return exactly ONE json-fenced JSON object; no prose, headings, tables,
+  citations outside JSON or trailing Finished. Copy protocol/correlation_id/task_id;
+  echo canonical_rules_sha256 from BRIDGE_RULES_SHA256 and the request research_contract goal_id.
+- Independent decision: APPROVE|REJECT|INSUFFICIENT_EVIDENCE only. Include concise
+  review_summary, evidence/gaps, master_goal_status and one precise
+  next_instruction_to_antigravity. If OPEN, top-level next_operation is MANDATORY and MUST
+  be a JSON object (either flat 8-field research_contract or {"research_contract":{...}})
+  matching request goal_id and policy scope; never omit next_operation or send a bare
+  string, even when decision=APPROVE. Supervisors retain action=DIAGNOSE|CONTINUE|WAIT|STOP
+  and instruction too. Put any Finished inside JSON.
+- ChatGPT emits inner review JSON only; Tampermonkey supplies the outer
+  bridge_handoff_id/status/copied_at/response_chars/response wrapper. Validate both
+  identities and freshness. Transport OK is not scientific APPROVE or signed provenance.
+
+## Single-response completion requirement (Muse / ChatGPT)
+- The bridge copies only the FIRST assistant response. Muse / ChatGPT MUST place
+  the complete review AND the executable continuation directive in that FIRST
+  and ONLY assistant message: exactly one json-fenced JSON object, no surrounding
+  prose. Do not send an acknowledgement, progress message, partial review or
+  separate follow-up response. Finish evidence inspection before responding.
+- Include decision, review_summary, evidence/gaps, master_goal_status,
+  next_instruction_to_antigravity and next_operation together in that same object,
+  preserving the protocol, correlation_id, task_id and canonical rules hash.
+  Never promise to provide the next instruction later or require a second reply.
+- While master_goal_status is OPEN, next_instruction_to_antigravity MUST give a
+  concrete bounded next operation, its inputs, measurable completion check and
+  applicable execution limits, AND top-level next_operation MUST be emitted as an 8-field
+  research_contract JSON object (goal_id, method, operation, numerical_uncertainty,
+  expected_numerical_result, indicator_type, indicator_role, causal_evidence_status).
+  Do NOT close the JSON object after next_instruction_to_antigravity without next_operation.
+  A review decision alone is incomplete; APPROVE does not itself allocate PBS submissions
+  or waive gates.
+- If continuation is genuinely blocked, include the exact blocker and resume
+  condition in the SAME response, with the applicable WAIT/STOP instruction.
+  Do not tell AGY to stand by for another assistant message or a manual paste
+  of instructions omitted from the first response.
+- Before sending, verify the single JSON object contains both the review and
+  the next instruction. Treat missing continuation fields as an incomplete reply;
+  preserve it for owner reconciliation, never infer scientific approval or replay
+  an ambiguous transaction automatically.
+
+## Continuation and execution safety
+- While goal <> achieved (master goal OPEN), repeat the complete bridge loop:
+  AGY -> PAD -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_request.ready
+  -> ChatGPT/Muse -> C:\Users\pruth\OpenClawPAD\ChatGPTBridge\bridge_response.ready
+  -> AGY;
+  send, await matching completed response, validate, apply next operation, repeat.
+  Finished/commit/subtask closeout never means GOAL_COMPLETE. For the Method C demo,
+  completion requires independently reviewed master criteria: fixed-load transfer
+  continuity/no healing under preserved thresholds; forward crack growth after
+  transfer; multiple load increments with multiple remesh/transfer cycles; and
+  authentic mesh/damage/path, response and measured cost evidence. Four historical
+  Method A meshes do not establish Method C completion.
+- Exactly one PAD flow consumer; reuse the visible runtime. Never replay pending
+  requests, responses, locks or ambiguous receipts. Real paste into live composer
+  must arm Tampermonkey; file existence is not proof of send. No extra Enter.
+- Genuine safety/ownership/auth/quota/transport block: preserve transaction and
+  OPEN goal, report exact blocker/resume condition; no blind retries/account rotation.
+- Preserve frozen UEL CE8D5EDC, thresholds, scientific review, registered exact HPC budget,
+  real datacheck/notifications/live resources and once-only accounting. Execute only
+  through scripts/hpc/Invoke-Mode1Execution.ps1. No direct qsub, qdel/qmove, duplicate
+  jobs, blanket batch authorization or administrative human-permit/enrollment loops.
+- Live task/session/history remains in project_coordination/. Technical schema
+  checks never establish numerical acceptance or bypass authenticated controller gates.
+## Rules revision and pending transactions
+- A rules update governs future publications. Preserve every already-published
+  request, embedded rules/hash, packet context, response and lock unchanged.
+  Validate its reply against its original packet context; never silently rehash,
+  rewrite, replay or invent a replacement approval. A stale-policy gate requires
+  explicit reconciliation by the transaction owner, with evidence preserved.
+- This plan does not allocate an unspecified PBS budget. Keep exact named scope,
+  resources, submission cap and consumed count visible before qualified execution.
+Canonical source: .agents/scripts/bridge_rules.txt; deployed copy must match.
+---------------- END BRIDGE CONTROLLER RULES ----------------

@@ -715,3 +715,147 @@ def generate_f1852_conformal_receiver_mesh(
         "transition_centroid_guards_total": len(all_guards),
         "transition_centroid_max_g_cross": float(max((g["g_cross"] for g in all_guards), default=0.0)),
     }
+
+
+def transfer_conservative_parent_lb(
+    donor_nodes,
+    donor_quads,
+    donor_tris,
+    donor_d_by_nid,
+    recv_nodes,
+    recv_quads,
+    recv_tris,
+    eval_fn=None,
+    tol=1.0e-11,
+    return_audit=False,
+):
+    """
+    Donor-parent-aware conservative lower-bound transfer (C3-LB-CONSERVATIVE-TRANSFER-R1).
+
+    Traces all descendant vertices and interior/edge sample points directly to the
+    immutable original donor elements (never chaining intermediate T3 fields),
+    reproduces exact nodal values at original vertices, and lifts mutable descendant
+    vertices symmetrically by the elementwise chord/interior deficit bound so
+    piecewise-linear/bilinear receiver lb dominates donor d everywhere without
+    undercutting bilinear Q4 cross-term diagonals.
+    """
+    if eval_fn is None:
+        sl_mod = _load_mod(
+            "pkg312_stage_l_full_geom",
+            os.path.join(
+                REPO_ROOT,
+                "models",
+                "pandey_kumar_mode1",
+                "306_method_c_case3_full_geom",
+                "stage_l_full_geometry_transfer.py",
+            ),
+        )
+        eval_fn = sl_mod._eval_fe_field_at_points
+
+    r_p_nids = sorted(set(n for dct in (recv_quads, recv_tris) for conn in dct.values() for n in conn))
+    d_p_nids = set(int(n) for dct in (donor_quads, donor_tris) for conn in dct.values() for n in conn)
+    lb = {}
+    new_nids = []
+    for n in r_p_nids:
+        if int(n) in d_p_nids and int(n) in donor_d_by_nid:
+            lb[int(n)] = min(1.0, max(0.0, float(donor_d_by_nid[int(n)])))
+        else:
+            new_nids.append(int(n))
+
+    if new_nids:
+        new_pts = np.array([recv_nodes[n] for n in new_nids], dtype=np.float64)
+        new_vals, ok_n = eval_fn(donor_nodes, donor_quads, donor_tris, donor_d_by_nid, new_pts)
+        if not np.all(ok_n):
+            raise RuntimeError("Conservative parent LB failed point containment on %d receiver nodes" % int(np.sum(~ok_n)))
+        for n, v in zip(new_nids, new_vals):
+            lb[n] = min(1.0, max(0.0, float(v)))
+
+    # Barycentric/reference quadrature templates capturing edges (including near-vertex slope limits) and interiors
+    bary_t3 = []
+    n_grid = 8
+    for i in range(n_grid + 1):
+        for j in range(n_grid + 1 - i):
+            k = n_grid - i - j
+            if (i, j, k) in ((n_grid, 0, 0), (0, n_grid, 0), (0, 0, n_grid)):
+                continue
+            bary_t3.append((i / float(n_grid), j / float(n_grid), k / float(n_grid)))
+    for eps in (1.0e-4, 2.0e-3, 1.0e-2, 2.5e-2, 5.0e-2, 0.1, 0.25):
+        for a in range(3):
+            for b in range(3):
+                if a == b:
+                    continue
+                w = [0.0, 0.0, 0.0]
+                w[a] = 1.0 - eps
+                w[b] = eps
+                bary_t3.append(tuple(w))
+    bary_t3 = np.array(bary_t3, dtype=np.float64)
+
+    bary_q4 = []
+    q_grid = np.linspace(-0.9, 0.9, 7)
+    for u in q_grid:
+        for v in q_grid:
+            bary_q4.append((0.25 * (1.0 - u) * (1.0 - v), 0.25 * (1.0 + u) * (1.0 - v), 0.25 * (1.0 + u) * (1.0 + v), 0.25 * (1.0 - u) * (1.0 + v)))
+    bary_q4 = np.array(bary_q4, dtype=np.float64)
+
+    d_conn_sets = {frozenset(int(x) for x in conn) for dct in (donor_quads, donor_tris) for conn in dct.values()}
+    sample_pts = []
+    elem_slices = []
+    idx0 = 0
+    for dct, bmat in ((recv_tris, bary_t3), (recv_quads, bary_q4)):
+        for eid, conn in sorted(dct.items()):
+            if frozenset(int(x) for x in conn) in d_conn_sets:
+                continue
+            xy = np.array([recv_nodes[int(n)] for n in conn], dtype=np.float64)
+            sample_pts.append(bmat @ xy)
+            elem_slices.append((int(eid), [int(x) for x in conn], bmat, idx0, idx0 + len(bmat)))
+            idx0 += len(bmat)
+
+    lb_before_lift = dict(lb)
+    passes_used = 0
+    if sample_pts:
+        all_spts = np.vstack(sample_pts)
+        d0_svals, ok_s = eval_fn(donor_nodes, donor_quads, donor_tris, donor_d_by_nid, all_spts)
+        if not np.all(ok_s):
+            raise RuntimeError("Conservative parent LB failed containment on %d interior samples" % int(np.sum(~ok_s)))
+        d0_svals = np.clip(d0_svals, 0.0, 1.0)
+
+        for _pass in range(4):
+            node_lift = {}
+            for _eid, conn, bmat, i0, i1 in elem_slices:
+                d_target = d0_svals[i0:i1]
+                d_curr = bmat @ np.array([lb[n] for n in conn], dtype=np.float64)
+                deficits = d_target - d_curr
+                if float(np.max(deficits)) <= tol:
+                    continue
+                is_mut = np.array([(n not in d_p_nids) and (lb[n] < 1.0 - 1.0e-13) for n in conn], dtype=bool)
+                if not np.any(is_mut):
+                    is_mut = np.array([lb[n] < 1.0 - 1.0e-13 for n in conn], dtype=bool)
+                w_mut = bmat @ is_mut.astype(np.float64)
+                mask = (deficits > tol) & (w_mut > 1.0e-4)
+                if np.any(mask):
+                    req = float(np.max(deficits[mask] / w_mut[mask])) + max(1.0e-11, 2.0 * tol)
+                    for idx_n, nid in enumerate(conn):
+                        if is_mut[idx_n] and req > node_lift.get(nid, 0.0):
+                            node_lift[nid] = req
+            if not node_lift:
+                break
+            passes_used += 1
+            for nid, dlt in node_lift.items():
+                lb[nid] = min(1.0, lb[nid] + dlt)
+
+    lifts = [lb[n] - lb_before_lift[n] for n in r_p_nids if (lb[n] - lb_before_lift[n]) > 0.0]
+    audit = {
+        "total_receiver_phase_nodes": len(r_p_nids),
+        "unchanged_donor_nodes": len(r_p_nids) - len(new_nids),
+        "new_descendant_nodes": len(new_nids),
+        "changed_or_refined_elements_checked": len(elem_slices),
+        "lift_passes_used": passes_used,
+        "lifted_nodes_count": len(lifts),
+        "max_lift": float(max(lifts)) if lifts else 0.0,
+        "mean_lift_when_lifted": float(sum(lifts) / len(lifts)) if lifts else 0.0,
+        "sum_lift": float(sum(lifts)),
+        "exact_unchanged_donor_max_diff": float(max((abs(lb[n] - donor_d_by_nid[n]) for n in d_p_nids if n in lb and n in donor_d_by_nid), default=0.0)),
+    }
+    if return_audit:
+        return lb, audit
+    return lb

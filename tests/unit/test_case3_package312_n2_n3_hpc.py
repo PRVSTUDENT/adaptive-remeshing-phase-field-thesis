@@ -1921,6 +1921,108 @@ exit 1
         self.assertTrue(n3a["common_point_healing_audit"]["offline_equilibrated_d_minus_donor_accepted_d"]["passes_1e7_no_healing_gate"])
         self.assertFalse(n3a["common_point_healing_audit"]["restart_lb_minus_donor_accepted_d"]["passes_1e7_no_healing_gate"])
 
+    def test_conservative_parent_lb_synthetic_and_multipass_invariants(self):
+        from pathlib import Path
+        src_dir = str(Path(REPO_ROOT) / "models" / "pandey_kumar_mode1" / "312_method_c_case3_n2_n3_hpc" / "src")
+        if src_dir not in sys.path:
+            sys.path.insert(0, src_dir)
+        import numpy as np
+        import conformal_f1852_remesher as cfr
+        import state_transfer_and_deck as std
+
+        # Build 3x1 quad strip with unchanged Q4, +cross Q4, -cross Q4, constant/linear, and d=1.0 notch
+        nodes = {
+            1: (0.0, 0.0), 2: (1.0, 0.0), 3: (2.0, 0.0), 4: (3.0, 0.0),
+            5: (0.0, 1.0), 6: (1.0, 1.0), 7: (2.0, 1.0), 8: (3.0, 1.0),
+        }
+        quads = {1: (1, 2, 6, 5), 2: (2, 3, 7, 6), 3: (3, 4, 8, 7)}
+        tris = {}
+
+        # Case A: Constant & linear exactness (max_lift == 0.0)
+        d_lin = {n: min(1.0, 0.1 * xy[0] + 0.2 * xy[1]) for n, xy in nodes.items()}
+        r1 = cfr.refine_mesh_conformal_once(nodes, quads, tris, [1, 2], d_lin)
+        lb_lin, aud_lin = cfr.transfer_conservative_parent_lb(
+            nodes, quads, tris, d_lin, r1["nodes"], r1["quads"], r1["tris"],
+            eval_fn=std.sl._eval_fe_field_at_points, return_audit=True,
+        )
+        self.assertEqual(aud_lin["lifted_nodes_count"], 0)
+        self.assertEqual(aud_lin["exact_unchanged_donor_max_diff"], 0.0)
+
+        # Case B: Both signs of bilinear cross-term g + d=1.0 cap + multi-pass T3 splits + interior/edge/vertex check
+        d_cross = {1: 1.0, 2: 0.2, 3: 0.8, 4: 0.0, 5: 0.2, 6: 0.9, 7: 0.1, 8: 0.0}
+        # Pass 1 refines elem 1 (creates Q4+T3 transition in elem 2, leaves elem 3 untouched)
+        p1 = cfr.refine_mesh_conformal_once(nodes, quads, tris, [1], d_cross)
+        # Pass 2 splits a T3 transition child inside elem 2 AND Q4 child inside elem 1
+        t3_targets = sorted(p1["tris"].keys())[:2]
+        p2 = cfr.refine_mesh_conformal_once(p1["nodes"], p1["quads"], p1["tris"], t3_targets, p1["d_by_nid"])
+        # Pass 3 splits newly created descendant T3s again (multi-pass T3 chain!)
+        t3_p2 = sorted(p2["tris"].keys())[-2:]
+        p3 = cfr.refine_mesh_conformal_once(p2["nodes"], p2["quads"], p2["tris"], t3_p2, p2["d_by_nid"])
+
+        lb_p3, aud_p3 = cfr.transfer_conservative_parent_lb(
+            nodes, quads, tris, d_cross, p3["nodes"], p3["quads"], p3["tris"],
+            eval_fn=std.sl._eval_fe_field_at_points, return_audit=True,
+        )
+        self.assertEqual(aud_p3["exact_unchanged_donor_max_diff"], 0.0)
+        # Unchanged element 3 nodes (4, 8) keep exact donor values
+        self.assertEqual(lb_p3[4], d_cross[4])
+        self.assertEqual(lb_p3[8], d_cross[8])
+        # Bounds strictly [0, 1]
+        for v in lb_p3.values():
+            self.assertGreaterEqual(v, 0.0)
+            self.assertLessEqual(v, 1.0)
+        # Check dense interior, edge, and vertex points across every descendant element
+        test_pts = []
+        for dct in (p3["quads"], p3["tris"]):
+            for c in dct.values():
+                xy = np.array([p3["nodes"][n] for n in c], dtype=np.float64)
+                if len(c) == 3:
+                    for i in range(6):
+                        for j in range(6 - i):
+                            w = np.array([i, j, 5 - i - j], dtype=np.float64) / 5.0
+                            test_pts.append(w @ xy)
+                else:
+                    for u in np.linspace(-1.0, 1.0, 5):
+                        for v in np.linspace(-1.0, 1.0, 5):
+                            w = np.array([0.25*(1-u)*(1-v), 0.25*(1+u)*(1-v), 0.25*(1+u)*(1+v), 0.25*(1-u)*(1+v)])
+                            test_pts.append(w @ xy)
+        pts_arr = np.array(test_pts, dtype=np.float64)
+        d0_e, ok0 = std.sl._eval_fe_field_at_points(nodes, quads, tris, d_cross, pts_arr)
+        lb_e, ok1 = std.sl._eval_fe_field_at_points(p3["nodes"], p3["quads"], p3["tris"], lb_p3, pts_arr)
+        self.assertTrue(np.all(ok0) and np.all(ok1))
+        self.assertGreaterEqual(float(np.min(lb_e - d0_e)), -1e-10)
+
+    def test_qa11_13_conservative_lb_r1_and_n3_early_r1_artifacts(self):
+        from pathlib import Path
+        ev313 = Path(REPO_ROOT) / "results" / "validation" / "evidence_stage_n2_1427313_n2_res_r3_solve"
+        qa11 = json.loads((ev313 / "n3_res_qa11_qa12_qa13_reconciliation.json").read_text(encoding="utf-8"))
+        self.assertEqual(qa11["qa11_gp_count_reconciliation"]["physical_gps"], 47699)
+        self.assertEqual(qa11["qa11_gp_count_reconciliation"]["audit_total_gps"], 47699)
+        self.assertLess(qa11["qa12_gp_extrapolation_and_clamping_provenance"]["max_extrapolation_distance"], 0.422650)
+        self.assertFalse(qa11["qa13_mesh_shape_extrema_localization"]["any_worst_shape_inside_3mm_halo"])
+
+        lb_ver = json.loads((ev313 / "n3_res_conservative_lb_r1_verification.json").read_text(encoding="utf-8"))
+        self.assertEqual(lb_ver["sample_count"], 40929)
+        self.assertEqual(lb_ver["before_legacy_violations_lt_neg_1e7"], 2)
+        self.assertEqual(lb_ver["after_conservative_r1_violations_lt_neg_1e7"], 0)
+        self.assertGreaterEqual(lb_ver["after_conservative_r1_min_diff"], -1e-7)
+
+        e_dir = Path(REPO_ROOT) / "models" / "pandey_kumar_mode1" / "312_method_c_case3_n2_n3_hpc" / "n3_early_r1_adaptive"
+        ea = json.loads((e_dir / "n3_early_r1_preparation_audit.json").read_text(encoding="utf-8"))
+        em = json.loads((e_dir / "M1_MC_C3_N3_EARLY_R1_AUTHORIZATION.json").read_text(encoding="utf-8"))
+        self.assertFalse(em["submission_authorized"])
+        self.assertEqual(em["historical_cumulative_pbs_submissions"], 131)
+        self.assertEqual(ea["pbs_submissions_executed"], 0)
+        self.assertEqual(ea["candidate_gate_status"], "READY_FOR_DATACHECK_REVIEW")
+        self.assertEqual(ea["donor_authentication"]["donor_step_inc"], [2, 124])
+        self.assertEqual(ea["donor_authentication"]["odb_halo_hits_in_586"], [12578])
+        self.assertTrue(ea["coupled_equilibration_and_7res"]["hold_within_5pct"])
+        self.assertLess(abs(ea["coupled_equilibration_and_7res"]["hold_rf2_diff_vs_donor_pct"]), 1.0)
+        self.assertLess(ea["coupled_equilibration_and_7res"]["seven_residuals"]["max_free_mech_residual_kN"], 1e-12)
+        self.assertTrue(ea["common_point_healing_audit"]["healing_gate_1e7_passed"])
+        self.assertEqual(ea["common_point_healing_audit"]["restart_lb_minus_donor_accepted_d"]["violations_below_neg_1e7"], 0)
+        self.assertEqual(ea["mesh_and_transfer"]["gp_history_transfer"]["fallback_total_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

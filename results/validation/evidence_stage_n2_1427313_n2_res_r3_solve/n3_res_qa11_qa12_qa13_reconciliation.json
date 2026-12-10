@@ -1,0 +1,183 @@
+{
+  "schema": "PKG312_N3_RES_QA11_QA12_QA13_RECONCILIATION_V1",
+  "qa11_gp_count_reconciliation": {
+    "n_quads": 10563,
+    "n_tris": 5447,
+    "physical_gps": 47699,
+    "audit_total_gps": 47699,
+    "common_point_healing_samples": 40929,
+    "reconciliation_note": "Actual N3_RES physical GPs = 10563*4 + 5447*1 = 47699 (as recorded in n3_res_preparation_audit.json). The 51346 figure in earlier prose was an arithmetic typo and is hereby corrected to 47699."
+  },
+  "qa12_gp_extrapolation_and_clamping_provenance": {
+    "total_targets": 47699,
+    "fallback_count": 0,
+    "extrapolation_count": 3466,
+    "clamped_count": 1103,
+    "negative_prevented_count": 2,
+    "max_extrapolation_distance": 0.3962341226353887,
+    "distance_convention_and_units": "Dimensionless parent isoparametric distance max(max(0, |xi|-q), max(0, |eta|-q)) outside donor Gauss square [-q, q]^2 (q=1/sqrt(3)=0.577350). The corner of [-1, 1]^2 is 1-q = 0.422650; hence max=0.396234 < 0.422650 proves all 3466 targets lie strictly INSIDE their physical donor parent element (0 outside donor boundary, 0 fallbacks)."
+  },
+  "qa13_mesh_shape_extrema_localization": {
+    "worst_5_acute_elems": [
+      {
+        "eid": 10987,
+        "kind": "T3",
+        "min_angle": 3.0125565902627662,
+        "max_angle": 139.69531984584552,
+        "aspect_ratio": 12.30814256355267,
+        "h_over_l0": 0.5799233746843998,
+        "centroid": [
+          18.110114318749996,
+          67.90448825
+        ],
+        "max_lb": 0.0372104429449844,
+        "in_3mm_halo": false,
+        "parent_eid": 182
+      },
+      {
+        "eid": 11320,
+        "kind": "T3",
+        "min_angle": 3.106699026460204,
+        "max_angle": 139.86638426652905,
+        "aspect_ratio": 11.893451849967352,
+        "h_over_l0": 0.5405147590542297,
+        "centroid": [
+          18.293118229166666,
+          68.31879679375
+        ],
+        "max_lb": 0.037181332761635266,
+        "in_3mm_halo": false,
+        "parent_eid": 8566
+      },
+      {
+        "eid": 10988,
+        "kind": "T3",
+        "min_angle": 3.438392012361394,
+        "max_angle": 136.25692783348634,
+        "aspect_ratio": 11.52851772226781,
+        "h_over_l0": 0.5799233746843837,
+        "centroid": [
+          18.099851989583332,
+          67.84835625000001
+        ],
+        "max_lb": 0.03723955312833353,
+        "in_3mm_halo": false,
+        "parent_eid": 182
+      },
+      {
+        "eid": 14773,
+        "kind": "T3",
+        "min_angle": 3.513768467390774,
+        "max_angle": 167.17528473058866,
+        "aspect_ratio": 3.621715358593746,
+        "h_over_l0": 0.3709492546305823,
+        "centroid": [
+          16.18659826875,
+          72.94158404791666
+        ],
+        "max_lb": 0.037488456256689784,
+        "in_3mm_halo": false,
+        "parent_eid": 12443
+      },
+      {
+        "eid": 11319,
+        "kind": "T3",
+        "min_angle": 3.564706282963815,
+        "max_angle": 136.30167798355825,
+        "aspect_ratio": 11.111429168100393,
+        "h_over_l0": 0.5405147590543026,
+        "centroid": [
+          18.3304324875,
+          68.35820261458333
+        ],
+        "max_lb": 0.036396823784220406,
+        "in_3mm_halo": false,
+        "parent_eid": 8566
+      }
+    ],
+    "worst_5_aspect_ratio_elems": [
+      {
+        "eid": 10987,
+        "kind": "T3",
+        "min_angle": 3.0125565902627662,
+        "max_angle": 139.69531984584552,
+        "aspect_ratio": 12.30814256355267,
+        "h_over_l0": 0.5799233746843998,
+        "centroid": [
+          18.110114318749996,
+          67.90448825
+        ],
+        "max_lb": 0.0372104429449844,
+        "in_3mm_halo": false,
+        "parent_eid": 182
+      },
+      {
+        "eid": 11320,
+        "kind": "T3",
+        "min_angle": 3.106699026460204,
+        "max_angle": 139.86638426652905,
+        "aspect_ratio": 11.893451849967352,
+        "h_over_l0": 0.5405147590542297,
+        "centroid": [
+          18.293118229166666,
+          68.31879679375
+        ],
+        "max_lb": 0.037181332761635266,
+        "in_3mm_halo": false,
+        "parent_eid": 8566
+      },
+      {
+        "eid": 10988,
+        "kind": "T3",
+        "min_angle": 3.438392012361394,
+        "max_angle": 136.25692783348634,
+        "aspect_ratio": 11.52851772226781,
+        "h_over_l0": 0.5799233746843837,
+        "centroid": [
+          18.099851989583332,
+          67.84835625000001
+        ],
+        "max_lb": 0.03723955312833353,
+        "in_3mm_halo": false,
+        "parent_eid": 182
+      },
+      {
+        "eid": 11319,
+        "kind": "T3",
+        "min_angle": 3.564706282963815,
+        "max_angle": 136.30167798355825,
+        "aspect_ratio": 11.111429168100393,
+        "h_over_l0": 0.5405147590543026,
+        "centroid": [
+          18.3304324875,
+          68.35820261458333
+        ],
+        "max_lb": 0.036396823784220406,
+        "in_3mm_halo": false,
+        "parent_eid": 8566
+      },
+      {
+        "eid": 10989,
+        "kind": "T3",
+        "min_angle": 3.9306488265093047,
+        "max_angle": 132.32627900697466,
+        "aspect_ratio": 10.785317259151194,
+        "h_over_l0": 0.5799233746843983,
+        "centroid": [
+          18.089589660416667,
+          67.79222425
+        ],
+        "max_lb": 0.037268663311682666,
+        "in_3mm_halo": false,
+        "parent_eid": 182
+      }
+    ],
+    "any_worst_shape_inside_3mm_halo": false,
+    "max_lb_among_worst_5_acute": 0.037488456256689784,
+    "new_3mm_halo_total": 3056,
+    "new_3mm_halo_h_over_l0_gt_0p5_count": 13,
+    "new_3mm_halo_h_over_l0_gt_0p5_max": 0.9160651924120112,
+    "new_3mm_halo_h_over_l0_gt_0p5_max_lb": 0.4017823927941365,
+    "note": "All 5 worst acute/stretched elements (3.01-3.56 deg, AR 3.62-12.31) are outer transition T3s in intact material (d_lb<=0.0375, >2 mm from crack plane y=70). Only 13/3056 (0.43%) outer-perimeter halo elements have h/l0 > 0.5."
+  }
+}
