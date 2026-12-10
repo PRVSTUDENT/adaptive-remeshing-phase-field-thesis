@@ -1,0 +1,306 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427382-DC-OPT-A-REV-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-DC-OPT-A-20261210",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "commit_sha": "9298833e4aa43e358e7ade9eecd7deade8fa8bd0",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED",
+    "numerical_uncertainty": "Whether production Abaqus monotonic displacement control reproduces the accepted offline equilibria with the unchanged frozen INCR_U UEL, including convergence through Substep 3, automatic cutbacks and consistent committed-state evolution.",
+    "expected_numerical_result": "Complete the sanctioned two-job datacheck and production qualification sequence, establish numerical equivalence against the offline reference, and prepare evidence-driven extended continuation with qualified computational acceleration where possible."
+  },
+  "review_summary": {
+    "classification": "OPTION_A_APPROVED_WITH_EXPANDED_OWNER_RESOURCE_FLEXIBILITY_AND_PARALLEL_SAFETY_CONDITIONS",
+    "conclusion": "The staged Option A execution pathway is scientifically justified. The previous controller-admission mismatch has been addressed through the existing two-job adapter without modifying the controller or numerical formulation. The immediate qualification should proceed without further repetition of completed offline investigations.",
+    "owner_scope_update": "The user explicitly permits more than two HPC jobs and additional CPU cores to accelerate simulations and tests. The previous preference for minimizing all subsequent work to two submissions and one CPU is therefore no longer an overarching owner restriction. However, each executable manifest must still have a precise reviewed submission budget, and multicore execution requires demonstrated compatibility with the current UEL.",
+    "important_distinction": "Permission to consume additional computational resources does not establish that the current stateful Fortran UEL is safe under concurrent element execution. The current qualification can proceed immediately in serial while preparation for safe acceleration is performed independently."
+  },
+  "independent_evidence_review": {
+    "repository_access": "SUCCESS",
+    "reviewed_commit": "9298833e4aa43e358e7ade9eecd7deade8fa8bd0",
+    "directly_inspected_artifacts": [
+      {
+        "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_qual/M1_MC_C3_N3_EARLY_R1_DC_QUAL_AUTHORIZATION.json",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "Correct Case 3 adapter, two named jobs, explicit datacheck dependency, frozen input and UEL identities, unchanged acceptance gates, and no automatic retry."
+      },
+      {
+        "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_qual/submit_M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC.pbs",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "One-CPU actual Abaqus datacheck with bounded walltime, notifications, reservation binding and authenticated receipt generation."
+      },
+      {
+        "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_qual/submit_M1_MC_C3_N3_EARLY_R1_DC_QUAL.pbs",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "Production solve requires the matching datacheck receipt and scientific review before execution. It preserves the 7200-second accepted-increment inactivity watchdog."
+      },
+      {
+        "path": "scripts/hpc/mode1_execution_gate.py",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "The current controller limits each batch to one or two named jobs. The Case 3 adapter requires precisely two sequential jobs and currently admits only serial resources under its ordinary resource classification."
+      },
+      {
+        "path": "scripts/hpc/preflight_package49_authorization.py",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "The preflight distinguishes serial resource declarations from SMP declarations and preserves the datacheck dependency checks."
+      },
+      {
+        "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_qual/f42_mixed_uel_v3_r2_incr_u.for",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "Shared mutable Fortran COMMON blocks occur across UEL, UEXTERNALDB and UMAT-related routines. Multicore thread safety cannot be presumed."
+      }
+    ],
+    "verification_limitations": [
+      "The staged artifact contents were retrieved from the pinned GitHub commit, but all seven supplied SHA-256 values were not independently recomputed from their complete original bytes during this review.",
+      "The reported validate_manifest and PowerShell DryRun results were not independently executed in this review environment.",
+      "The live PBS ledger, scratch availability, license availability and cluster resource limits were not directly queried.",
+      "No serial-to-multicore numerical equivalence experiment has yet been established for the frozen INCR_U UEL.",
+      "The actual production displacement-control solution remains unexecuted."
+    ]
+  },
+  "immediate_execution_authorization": {
+    "decision": "APPROVED",
+    "adapter": "mode1-case3-methodc-incr-u-v1",
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "batch_name": "M1_MC_C3_N3_EARLY_R1_DC_QUAL_BATCH",
+    "manifest": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_qual/M1_MC_C3_N3_EARLY_R1_DC_QUAL_AUTHORIZATION.json",
+    "reported_manifest_sha256": "F0670ABF061D1044D239F1CC217716B0651B89514CF8ABF694C4B984DA8A0114",
+    "authorized_write_scope": [
+      "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_qual/**",
+      "project_coordination/**",
+      "scripts/validation/**",
+      "tests/unit/**",
+      "results/validation/**",
+      "results/figures/**",
+      "docs/validation/**"
+    ],
+    "historical_cumulative_pbs_submissions": 133,
+    "maximum_submissions_this_manifest": 2,
+    "maximum_cumulative_after_this_manifest": 135,
+    "jobs": [
+      {
+        "id": "M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC",
+        "job_kind": "DATACHECK_BOOTSTRAP",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 1,
+        "max_submissions": 1,
+        "required_before_solve": true
+      },
+      {
+        "id": "M1_MC_C3_N3_EARLY_R1_DC_QUAL",
+        "job_kind": "SOLVE",
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 4,
+        "maximum_accepted_increment_inactivity_seconds": 7200,
+        "max_submissions": 1,
+        "depends_on": [
+          "M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC",
+          "N2_DATACHECK_RECEIPT.json",
+          "N2_DC_SCIENTIFIC_REVIEW.json"
+        ]
+      }
+    ],
+    "automatic_retry": false,
+    "concurrent_hpc_execution": false,
+    "controller_modification_required_for_this_batch": false,
+    "frozen_input_sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504",
+    "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "preserved_original_deck_sha256": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47",
+    "authorization_conditions": [
+      "Reconcile the current live submission ledger with the recorded cumulative count.",
+      "Verify the complete raw-byte hashes of every staged artifact before admission.",
+      "Preserve the immutable reviewed manifest and register any required runtime authorization metadata through the sanctioned mechanism.",
+      "Verify current session ownership and the approved write scope.",
+      "Confirm there is no duplicate or competing execution.",
+      "Require successful actual Abaqus datacheck, authenticated receipt and independent scientific review before SOLVE.",
+      "Do not bypass execution-controller restrictions."
+    ]
+  },
+  "expanded_computational_resource_strategy": {
+    "owner_permission_for_additional_jobs": true,
+    "owner_permission_for_additional_cpu_cores": true,
+    "general_strategy": "Prioritize scientific completion and elapsed research time instead of minimizing PBS submissions at the expense of progress. Use additional resources when they are justified by a measurable numerical or performance objective.",
+    "local_parallel_tests": {
+      "decision": "APPROVED",
+      "recommended_initial_workers": 4,
+      "recommended_upper_workers": 8,
+      "conditions": [
+        "Determine available physical cores and memory first.",
+        "Parallelize independent pytest cases and read-only evidence extraction where practical.",
+        "Use isolated temporary directories and output paths.",
+        "Do not parallelize tests that share mutable session state, execution ledgers, bridge transactions or identical output files unless isolation is established.",
+        "Use an appropriate pytest-xdist configuration if already available and compatible.",
+        "Avoid BLAS and OpenMP oversubscription when running multiple test workers.",
+        "Do not repeat expensive already accepted nonlinear investigations merely to exercise additional CPUs."
+      ]
+    },
+    "production_abaqus_multicore": {
+      "decision": "NOT_YET_NUMERICALLY_QUALIFIED",
+      "reason": "The frozen INCR_U UEL uses shared mutable COMMON blocks for committed and trial states, damage constraints and reconstructed baseline fields. Thread races or process-local copies could invalidate state transfer, history updates and rollback even when Abaqus reports successful completion.",
+      "direct_source_observations": [
+        "CB_STATE_TRANS is declared at multiple source locations, including lines 60, 543, 1786 and 1852.",
+        "CB_U5_V3 is declared at lines 90, 573 and 1882.",
+        "CB_INCR_U_V3 is declared at lines 110 and 593.",
+        "The inspected source search did not identify explicit THREADPRIVATE or mutex declarations."
+      ],
+      "required_qualification": [
+        "Perform a bounded source-level shared-state and thread-safety audit.",
+        "Identify which arrays are written by element-local calls and which are shared across overlapping element nodes.",
+        "Audit global counters, initialization flags, active-set updates, COMMON-block state, file output, and commit/rollback synchronization.",
+        "Check the supported Abaqus 2023 parallel execution mode for the actual UEL configuration.",
+        "Do not assume MPI domain decomposition is safe for globally indexed COMMON-block state.",
+        "Use the successful serial production qualification as the reference.",
+        "If source inspection supports safe SMP operation, prepare a separately named four-core pilot with identical physical inputs and complete state-level audits.",
+        "Repeat the four-core pilot if required to detect nondeterministic state evolution.",
+        "Escalate to eight cores only if the four-core configuration is reproducible and materially faster.",
+        "If synchronization or UEL modifications are necessary, isolate them in a versioned experimental candidate. Never overwrite the frozen serial UEL.",
+        "Require independently reviewed controller admission for the exact multicore manifest. Do not misclassify Case 3 as another adapter or demonstration merely to obtain higher resource limits."
+      ]
+    },
+    "future_resource_envelope": {
+      "status": "OWNER_PERMITTED_PROSPECTIVE_ENVELOPE_NOT_A_BLANKET_SUBMISSION_AUTHORIZATION",
+      "recommended_additional_named_pbs_jobs": 6,
+      "recommended_first_multicore_pilot_cpus": 4,
+      "recommended_second_multicore_pilot_cpus": 8,
+      "recommended_multicore_memory_gb": 32,
+      "recommended_longer_solve_walltime_hours": 8,
+      "conditions": [
+        "The additional-job count and resource sizes are reviewer-proposed planning limits, not values explicitly specified by the user.",
+        "Every subsequent executable manifest must identify its exact jobs, purpose, input hashes, resource requirements, dependencies and finite submission cap.",
+        "Register actual resource availability and institutional license implications before requesting larger allocations.",
+        "Use the existing sanctioned two-job batches where applicable rather than reopening the controller solely to admit a larger batch.",
+        "Any multicore controller extension must be explicitly scoped, versioned, regression-tested and scientifically reviewed before use.",
+        "Do not consume the entire prospective budget unless justified by actual simulation evidence.",
+        "Keep sequential HPC execution unless independent concurrent jobs are specifically admitted under the reconciled project and cluster policy."
+      ]
+    },
+    "performance_measurement": {
+      "require_serial_reference": true,
+      "metrics": [
+        "Solver wall-clock time",
+        "Total elapsed time including queue delay",
+        "Total CPU time",
+        "Allocated core-hours",
+        "Peak memory",
+        "Accepted increments",
+        "Newton iterations",
+        "Cutbacks",
+        "Output size",
+        "Speedup relative to the serial reference",
+        "Parallel efficiency"
+      ],
+      "speedup_definition": "S_p = T_1 / T_p",
+      "parallel_efficiency_definition": "E_p = S_p / p",
+      "comparison_restriction": "Do not attribute computational savings caused by increased CPU resources to adaptive remeshing. Retain the original one-CPU results for matched-resource Method C versus normal-baseline cost comparisons. Report multicore acceleration separately."
+    }
+  },
+  "preserved_acceptance_gates": {
+    "hold": {
+      "physical_u2_mm": 0.045136140991636375,
+      "reference_rf2_kN": 3.0367920504152033,
+      "reference_total_energy_kNmm": 0.08230858190058982,
+      "maximum_relative_force_error_percent": 0.1,
+      "maximum_relative_energy_error_percent": 0.1
+    },
+    "terminal": {
+      "step2_time": 1.0,
+      "incremental_rp2_mm": 0.0005,
+      "physical_u2_mm": 0.045636140991636376,
+      "reference_rf2_kN": 3.0460389793220974,
+      "reference_total_energy_kNmm": 0.08384576042925543,
+      "reference_connected_tip_x_mm": 14.5337866375,
+      "maximum_relative_force_error_percent": 0.5,
+      "maximum_relative_total_energy_error_percent": 0.5,
+      "maximum_absolute_nodal_damage_difference": 0.02,
+      "maximum_absolute_tip_position_difference_mm": 0.1026,
+      "require_positive_connected_crack_front_advance": true
+    },
+    "state_integrity": {
+      "minimum_committed_damage_minus_previous_lower_bound": -1e-7,
+      "require_history_irreversibility": true,
+      "check_every_accepted_increment": true,
+      "maximum_lop2_commit_gate_rejections": 0,
+      "maximum_rollback_integrity_failures": 0,
+      "require_lossless_committed_state_snapshots": true
+    },
+    "equilibrium": {
+      "require_all_original_seven_residual_checks": true,
+      "maximum_free_mechanical_residual_kN": 1e-10,
+      "maximum_stationarity_residual_kNmm": 1e-7,
+      "maximum_complementarity_residual": 1e-7,
+      "mpc_kinematic_error_mm": 0.0
+    },
+    "intermediate_states": {
+      "preferred_step_times": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "allow_internal_cutbacks": true,
+      "allow_automatic_external_resubmission": false,
+      "instruction": "Compare exact matched accepted physical-displacement states where available. Treat interpolation between accepted states as diagnostic, not as proof of equilibrium."
+    }
+  },
+  "remaining_case3_work": {
+    "priority_1": {
+      "status": "READY_FOR_EXECUTION_SUBJECT_TO_PREFLIGHT",
+      "task": "Complete the existing sanctioned two-job production displacement-control qualification."
+    },
+    "priority_2": {
+      "status": "PENDING",
+      "task": "Review production convergence, especially the difficult third offline-equivalent substep, and establish actual Abaqus endpoint equivalence."
+    },
+    "priority_3": {
+      "status": "PENDING",
+      "task": "Extend production monotonic tensile continuation using accepted causal donor states and bounded forward loading intervals."
+    },
+    "priority_4": {
+      "status": "PENDING",
+      "task": "Perform further F1852-driven adaptive remeshing only when indicated, preserve transferred fields, and re-establish fixed-load equilibrium before advancing."
+    },
+    "priority_5": {
+      "status": "OPTIONAL_ACCELERATION_PREPARATION",
+      "task": "Qualify safe multicore execution without delaying the immediate serial production qualification."
+    },
+    "priority_6": {
+      "status": "PENDING",
+      "task": "Complete the tensile loading horizon, reconcile the normal/reference comparison and publish measured computational-cost and scientific validation evidence."
+    }
+  },
+  "scientific_limitations_to_preserve": [
+    "Successful offline displacement-controlled equilibria do not establish production Abaqus convergence or unrestricted physical path stability.",
+    "The approximately 1.098 percent offline work-energy discrepancy remains scientifically qualified but not uniquely explained.",
+    "The hybrid UEL is not established as the derivative of one common discrete potential.",
+    "The immutable original 769-element halo membership remains missing.",
+    "Finite-sampling no-healing validation does not constitute a universal continuous-domain mathematical certificate.",
+    "The current qualification uses the existing refined mesh and does not by itself establish the next adaptive remeshing cycle.",
+    "Additional CPU cores are not guaranteed to reduce elapsed solve time for this model."
+  ],
+  "next_instruction_to_antigravity": "Proceed immediately with the already staged Option A two-job qualification under commit 9298833e4aa43e358e7ade9eecd7deade8fa8bd0. The independent scientific review APPROVES the revised DATACHECK_BOOTSTRAP plus dependent SOLVE sequence with maximum two PBS submissions for this exact manifest, cumulative 133 to at most 135. Establish authenticated session ownership, verify all staged raw-byte hashes, reconcile the live ledger and execute through scripts/hpc/Invoke-Mode1Execution.ps1. Run the actual datacheck first, obtain the authenticated N2_DATACHECK_RECEIPT.json and required independent N2_DC_SCIENTIFIC_REVIEW.json, then execute the unchanged serial production qualification. Do not delay this immediate execution to redesign the controller or implement multicore UEL changes. The owner has explicitly permitted additional HPC jobs and CPU cores for subsequent work, so do not treat 135 as the final research-wide cumulative submission ceiling. Prepare subsequent bounded named manifests based on accepted numerical evidence instead of stopping solely because the original two-job qualification budget has been consumed. While the qualification is queued or running, where ownership and resources permit, perform independent local regression tests and read-only evidence preparation using four to eight workers with output isolation, and conduct a bounded shared-state/thread-safety audit of the frozen INCR_U UEL. Preserve the frozen numerical formulation. If safe multicore operation is supportable, prepare a separate four-core SMP qualification proposal with matched serial reference, exact resource accounting and complete state, rollback, irreversibility, residual and endpoint parity checks. Consider eight cores only after demonstrated four-core correctness and meaningful speedup. Additional computational resources must accelerate progress without reducing scientific integrity. After the current qualification, publish authenticated evidence and obtain independent review for extended production continuation and subsequent F1852-driven remeshing. Do not repeat completed offline investigations. Stop only on genuine numerical, resource, ownership, scientific or controller-admission blockers, preserving all evidence. Master goal remains OPEN until the full required Case 3 scientific demonstration is accepted.",
+  "instruction": "Execute the existing Option A qualification now. Use additional CPU cores for safe independent local tests and prepare a separately reviewed multicore production pathway without delaying the serial qualification. The owner permits additional named HPC submissions for evidence-driven continuation; preserve exact per-manifest accounting and all scientific safeguards.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the staged production displacement-controlled Abaqus qualification reproduces the five accepted offline equilibria under unchanged physics and state integrity, and whether subsequent computational acceleration can be qualified without introducing concurrency-dependent numerical errors.",
+    "expected_numerical_result": "Successful authenticated datacheck followed by production SOLVE reaching physical U2=0.045636140991636376 mm, satisfying Hold and endpoint parity, all seven residual checks, no-healing, history and rollback gates, with published numerical evidence and a separately documented safe multicore readiness assessment.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_disposition": "APPROVE / CONTINUE / OPEN"
+}
