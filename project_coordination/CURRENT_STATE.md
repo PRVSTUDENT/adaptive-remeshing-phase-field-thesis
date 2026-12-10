@@ -4748,3 +4748,7 @@ The matching KKT review was user-relayed from clipboard (status OK; INSUFFICIENT
 ## 10 December: projection convention audited; proposal pending review
 
 Guarded WORKING-SET review returned INSUFFICIENT_EVIDENCE. Read-only audit identified nodes 1006732 and 1006877 as near-equality DOFs fixed by original UEL but not the diagnostic; the former was the diagnostic's first release. No solver rerun was performed. The batch-release proposal is unexecuted and requires independent review. Full residual distribution and final matrix hash are missing. Cumulative PBS 138; master OPEN.
+
+## 10 December: corrected batch-release phase diagnostic
+
+Guarded PROJECTION review APPROVED exactly one local phase-only experiment. All 43 original UEL near-equality DOFs were fixed. In 28 iterations the original UEL projected KKT residual reached 9.82705348e-13; reassembled phase stationarity was 8.25063e-18, with exact bound feasibility and unchanged input hashes. This is not a coupled equilibrium or physical candidate; independent review pending. Zero PBS, cumulative 138; master OPEN. See docs/validation/METHOD_C_CASE3_1427568_BATCH_RELEASE.md.
