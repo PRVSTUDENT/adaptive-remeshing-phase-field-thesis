@@ -16053,7 +16053,8 @@
     "f0670abf061d1044d239f1cc217716b0651b89514cf8abf694c4b984da8a0114": {
       "manifest_path": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\312_method_c_case3_n2_n3_hpc\\n3_early_r1_dc_qual\\M1_MC_C3_N3_EARLY_R1_DC_QUAL_AUTHORIZATION.json",
       "attempts": {
-        "M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC": 1
+        "M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC": 1,
+        "M1_MC_C3_N3_EARLY_R1_DC_QUAL": 1
       },
       "audit": [
         {
@@ -16062,6 +16063,13 @@
           "reservation_id": "RES-M1C3-N2-F0670ABF061D-M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC",
           "at": "2026-12-10T13:08:43.820100+00:00",
           "command_sha256": "c4ece6dc7a782ce0359917aeedfd6ef5b7790cb237a5043477692d55fd3ab194"
+        },
+        {
+          "job": "M1_MC_C3_N3_EARLY_R1_DC_QUAL",
+          "event": "SUBMISSION_RESERVED",
+          "reservation_id": "RES-M1C3-N2-F0670ABF061D-M1_MC_C3_N3_EARLY_R1_DC_QUAL",
+          "at": "2026-12-10T13:42:01.435792+00:00",
+          "command_sha256": "9f44f95e8c51191cabb864de5db6149476ededd66c41eb991dfe2c4250298adc"
         }
       ],
       "preflight": {
@@ -16072,13 +16080,24 @@
             "status": "BOOTSTRAP_READY",
             "job_kind": "DATACHECK_BOOTSTRAP",
             "input_sha256": "46c39c5f215718e598e6bdfe7d82a5117dc26bc4ef280ff433d350d9d5383504",
-            "dat_sha256": null
+            "dat_sha256": "4d93fa92407f72d2e68a7e8d7ae51c93613676e93fb5b374919da53e71f4c8ac"
           },
           "M1_MC_C3_N3_EARLY_R1_DC_QUAL": {
-            "status": "PENDING_PREDECESSOR_DATACHECK",
-            "job_kind": "SOLVE",
+            "status": "PASS",
             "input_sha256": "46c39c5f215718e598e6bdfe7d82a5117dc26bc4ef280ff433d350d9d5383504",
-            "dat_sha256": null
+            "dat_sha256": "4d93fa92407f72d2e68a7e8d7ae51c93613676e93fb5b374919da53e71f4c8ac",
+            "job_kind": "SOLVE",
+            "receipt_sha256": "0EAFA5403ACAC64D55C51BCAF1087AFE8025928405EE61E82FE19CC33F507612",
+            "receipt_reservation_id": "RES-M1C3-N2-F0670ABF061D-M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC",
+            "receipt_pbs_job_id": "1427495.mmaster02",
+            "artifact_hashes": {
+              "dat": "4d93fa92407f72d2e68a7e8d7ae51c93613676e93fb5b374919da53e71f4c8ac",
+              "msg": "202ea803fa33c34bbe4fc6ecbefe320366ca0808f0f06cb1d8f164a478c92e76",
+              "stdout": "ddaab28188175aead92a3be0219eed35706716807ed014eeee270255bc99a0bc",
+              "exec_record": "5d68ac21b41a181cabca22b171194fc374084c231f83c47eb3199e3b56e85edf",
+              "inp": "46c39c5f215718e598e6bdfe7d82a5117dc26bc4ef280ff433d350d9d5383504",
+              "uel": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696"
+            }
           }
         },
         "batch_spec_sha256": "7e4a1dc574337a52134193d7240d25b4af7d10c9c042e255edcfa34bae406267",
@@ -16088,10 +16107,10 @@
         "submission_queue": "entry_imfdfkmq",
         "queue_access_preflight": "PASS",
         "compiler_environment": "PASS_LOGIN_NODE",
-        "datacheck_verified": "BOOTSTRAP_DC_READY__SOLVE_PENDING",
+        "datacheck_verified": "PASS_BOTH",
         "candidate_manifest_sha256": "f0670abf061d1044d239f1cc217716b0651b89514cf8abf694c4b984da8a0114",
         "authorized_command_sha256": "c4ece6dc7a782ce0359917aeedfd6ef5b7790cb237a5043477692d55fd3ab194",
-        "checked_at": "2026-12-10T13:08:39.316116+00:00",
+        "checked_at": "2026-12-10T13:41:57.075613+00:00",
         "config_path": "/home/pr21vyci/.config/adaptive-remeshing/notifications.env",
         "config_mode": "600",
         "file_hashes": {
@@ -16108,9 +16127,10 @@
         "compute_node_delivery": "UNRESOLVED",
         "lifecycle_tests": "PASS"
       },
-      "qualified_at": "2026-12-10T13:08:39.364234+00:00",
+      "qualified_at": "2026-12-10T13:41:57.194967+00:00",
       "reservations": {
-        "M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC": "RES-M1C3-N2-F0670ABF061D-M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC"
+        "M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC": "RES-M1C3-N2-F0670ABF061D-M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC",
+        "M1_MC_C3_N3_EARLY_R1_DC_QUAL": "RES-M1C3-N2-F0670ABF061D-M1_MC_C3_N3_EARLY_R1_DC_QUAL"
       }
     }
   }
