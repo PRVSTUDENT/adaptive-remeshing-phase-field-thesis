@@ -1,0 +1,56 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427382-DAMPED-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-DAMPED-20261210",
+  "title": "Case 3 one damped monolithic offline equilibrium and finite-step jump",
+  "commit_sha": "4c667734e18c2f521599a4cf42901525022f8e79",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Does the converged offline displacement-controlled equilibrium represent a physically admissible continuation given a 0.217 maximum nodal damage increase, or is a smaller-step continuity investigation required?",
+    "expected_numerical_result": "Independently review the saved state, complete Newton trace, energy and mesh/damage image, and specify a bounded zero-PBS next operation without treating equilibrium alone as proof of stability.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {
+      "repository_path": "docs/validation/METHOD_C_CASE3_1427382_DAMPED_MONOLITHIC_OFFLINE.md",
+      "sha256": "83A348534A019656490516CE6A9AC475439B19276DE89D18E32D95D7D50E3718",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4c667734e18c2f521599a4cf42901525022f8e79/docs/validation/METHOD_C_CASE3_1427382_DAMPED_MONOLITHIC_OFFLINE.md"
+    },
+    {
+      "repository_path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_feasibility.json",
+      "sha256": "30E537C34101C8B35FFC4CC384E58F5DC0CF2C8C6FCBFECDD72C37C7757953B4",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4c667734e18c2f521599a4cf42901525022f8e79/results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_feasibility.json"
+    },
+    {
+      "repository_path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_readback.json",
+      "sha256": "3401B651E0B7427AD4E7ABB1FC3EB5611DE358638BB1431470A6CD8152C54605",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4c667734e18c2f521599a4cf42901525022f8e79/results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_readback.json"
+    },
+    {
+      "repository_path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_candidate.npz",
+      "sha256": "2200688FE59C222326CEBB9323231741CDDFC2E1F265B75AE15523CD15FB8390",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4c667734e18c2f521599a4cf42901525022f8e79/results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_candidate.npz"
+    },
+    {
+      "repository_path": "scripts/validation/feasibility_1427382_damped_monolithic.py",
+      "sha256": "0A6CE73F12BA3FEC0169BDA40C3FBE296289AF01A5657F68C7FE2F6AA480541E",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4c667734e18c2f521599a4cf42901525022f8e79/scripts/validation/feasibility_1427382_damped_monolithic.py"
+    },
+    {
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_damped_candidate.png",
+      "sha256": "F1B85992A6420B492B9CCE9A3E45B629C73503F302EA3709012ACCA40A91C3A2",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4c667734e18c2f521599a4cf42901525022f8e79/results/figures/method_c_case3_n3_res/fig_1427382_damped_candidate.png"
+    }
+  ],
+  "prior_review": "HND-METHODC-CASE3-1427382-STATE-FEAS-20261210-001 APPROVE / OPEN, exactly one offline target authorized.",
+  "results": "From authenticated Hold, target U2=0.045636140991636376 mm, monolithic Newton with alpha=1..1/256 and 40 max iterations converged at iteration 14 residual 6.79e-15. Reconstructed seven-residual checks pass, RF2=3.046927241 kN, min damage change -6.94e-18, GP history readback matches same implementation. Max damage increase 0.217027 at node 1006263, 26 nodes >0.1; connected mean-damage front +0.174687 mm across the finite step. Trapezoidal signed work minus reported energy change -1.50643e-5 kNmm (-0.981% of energy change); no universal threshold or stability claim. No further target, no PBS. Cumulative 133.",
+  "open_issues": "Magnitude of local damage growth, true continuity/stability, energy accounting, original immutable halo list and accepted full-precision GP history remain unsettled. Original ASCII .fil appears to contain D22.15 full precision nodal records and offers a read-only way to improve the prior ODB float32 GP audit.",
+  "request": "Review the figure and source, decide whether the endpoint may be used, select one bounded zero-PBS next operation; if appropriate specify scientifically justified smaller monotonic increments from authenticated Hold and acceptance criteria. Propose read-only .fil precision audit as an independent diagnostic. No production deck alteration or HPC authorization is requested; request a fresh bounded review before either.",
+  "resources": "1 CPU locally or read-only cluster inspection; no PBS; frozen UEL and deck unchanged.",
+  "response_instruction": "Inspect the commit-pinned image and numerical evidence; return exactly one json-fenced JSON response with no surrounding prose and all canonical identities."
+}
