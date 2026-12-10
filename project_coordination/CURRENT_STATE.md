@@ -4722,3 +4722,5 @@ Validated PREBOUND-REPLAY-20261210-001 APPROVE / OPEN accepts corrected bound ch
 ## 10 December: bounded direction/globalization diagnostic did not converge
 
 Validated PREBOUND-REPLAY review authorized one local same-target diagnostic. It reproduced the prior two residuals and all nine earlier trial norms, found an additional strict decrease at alpha 1/1024, then used one LSMR damped direction. After 23 accepted corrections it stopped with no descent, residual 1.669675e-9 and final bound violation 1.669675e-9 > frozen 1e-9 feasibility gate. No candidate and no PBS. See docs/validation/METHOD_C_CASE3_1427568_DIRECTION_GLOBALIZATION.md. Independent review pending; cumulative PBS 138; master goal OPEN.
+
+Validated DIRECTION-20261210-001 APPROVE / OPEN accepted the globalization failure as negative evidence and authorized exactly one feasibility-preserving fully coupled block diagnostic at the same failed displacement target. Authenticate extended R1 physical model and true bounds first; no PBS, production modification, remesh or later target.

@@ -1,0 +1,395 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-DIRECTION-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-DIRECTION-20261210",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "commit_sha": "29cc63356ba673901c612cdf75e39206b888c4c4",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE the completed globalization investigation as credible negative numerical evidence, not as a successful continuation or complete diagnosis of the production failure. Independent retrieval of the commit-pinned source, numerical traces and both PNG figures succeeded through the GitHub connector after direct raw-URL retrieval failed. The evidence demonstrates stagnation of the particular unconstrained monolithic Newton globalization strategy, with complementarity dominating the remaining residual. Critically, 21 of the 23 accepted corrected iterates violate the frozen UEL lower-bound feasibility tolerance. Continuing to extend the same unconstrained backtracking strategy is therefore not the preferred scientific direction. The next operation should attempt an explicitly feasible, iteratively coupled displacement and bound-constrained phase-field solution of the unchanged discrete equations at the identical failed displacement target.",
+  "evidence": {
+    "repository_verification": {
+      "status": "DIRECTLY_VERIFIED",
+      "retrieval_method": "GitHub connector with exact commit reference",
+      "reviewed_commit": "29cc63356ba673901c612cdf75e39206b888c4c4",
+      "artifacts_inspected": [
+        "docs/validation/METHOD_C_CASE3_1427568_DIRECTION_GLOBALIZATION.md",
+        "docs/validation/METHOD_C_CASE3_1427568_PREBOUND_REPLAY.md",
+        "scripts/validation/diagnose_1427568_direction_globalization.py",
+        "scripts/validation/generate_1427139_forensics_and_figure.py",
+        "scripts/validation/verify_n3_early_r1_preflight_qa15_to_qa17.py",
+        "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_direction_globalization.json",
+        "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_offline_replay.json",
+        "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/production_1427568_prebound_scientific_audit.json",
+        "results/figures/method_c_case3_n3_res/fig_1427568_globalization.png",
+        "results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+        ".agents/scripts/bridge_research_policy.json"
+      ],
+      "limitations": [
+        "The supplied artifact SHA-256 values were not independently recomputed from raw file bytes.",
+        "GitHub blob identifiers were retrieved, but these must not be confused with artifact SHA-256 hashes.",
+        "The terminal NPZ was not independently decoded or used to rerun the numerical assembly.",
+        "The live main branch head was not independently checked; this review applies to the explicitly pinned commit."
+      ]
+    },
+    "reproduction": {
+      "status": "DIRECTLY_VERIFIED",
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "increment_u2_mm": 5e-11,
+      "unchanged_displacement_residual_inf": 9.999956073472867e-11,
+      "initial_target_residual_inf": 1.2674652590492774e-8,
+      "first_corrected_residual_inf": 2.0148055116658847e-9,
+      "all_nine_original_second_direction_trials_reproduced_exactly": true,
+      "accepted_corrections": 23,
+      "recorded_outer_residual_evaluations": 24,
+      "line_search_trial_count": 421,
+      "elapsed_seconds": 152.07961610000348,
+      "termination": "FAIL_NO_DESCENT",
+      "strict_convergence_target": 1e-12,
+      "final_residual_inf": 1.669674973842709e-9,
+      "final_residual_to_target_ratio": 1669.674973842709,
+      "relative_residual_reduction_after_first_correction_percent": 17.129719758301354,
+      "candidate_saved": false,
+      "interpretation": "The original replay failure has been reproduced, and extending the search improves the residual only modestly after the first correction. The available correction and runtime budgets were not exhausted. The termination is attributable to failure of the implemented descent search."
+    },
+    "intermediate_feasibility_audit": {
+      "status": "DIRECTLY_VERIFIED_FROM_RECORDED_TRACE",
+      "frozen_lower_bound_feasibility_tolerance": 1e-9,
+      "recorded_evaluations": 24,
+      "evaluations_violating_lower_bound_tolerance": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "infeasible_corrected_iterates": 21,
+      "total_corrected_iterates": 23,
+      "feasible_corrected_evaluations_under_recorded_lower_bound_check": [
+        6,
+        17
+      ],
+      "first_corrected_min_damage_minus_bound": -2.0148055116658847e-9,
+      "evaluation_6": {
+        "residual_inf": 1.6827697584569028e-9,
+        "min_damage_minus_bound": -6.175615574477433e-16,
+        "interpretation": "Lower-bound feasibility was temporarily recovered, but coupled convergence was not established."
+      },
+      "evaluation_17": {
+        "residual_inf": 1.6698248631913832e-9,
+        "min_damage_minus_bound": -8.412307517247086e-10,
+        "interpretation": "The recorded lower-bound violation was within the frozen tolerance, but subsequent residual-decreasing corrections again became infeasible."
+      },
+      "maximum_recorded_damage_excess_above_unit_upper_bound": 1.9984014443252818e-15,
+      "finding": "The line search accepts strict residual decrease without enforcing nodal feasibility. Accepted diagnostic corrections must therefore not be confused with admissible physical increments. Infeasible Newton intermediate iterates are not inherently evidence of an incorrect physical model, but their persistent acceptance is directly relevant to the observed failure of this globalization strategy."
+    },
+    "final_state_audit": {
+      "status": "FAIL",
+      "mechanical_residual_inf_kN": 9.835778025379938e-13,
+      "mechanical_gate_kN": 1e-10,
+      "mechanical_gate_pass": true,
+      "phase_stationarity_residual_inf_kNmm": 1.3930183611451682e-11,
+      "phase_stationarity_gate_kNmm": 1e-7,
+      "phase_stationarity_gate_pass": true,
+      "complementarity_residual_inf": 1.669674973842709e-9,
+      "scientific_complementarity_gate": 1e-7,
+      "scientific_complementarity_gate_pass": true,
+      "minimum_damage_minus_bound": -1.6696749538525069e-9,
+      "frozen_lower_bound_gate_pass": false,
+      "minimum_damage_change": -1.6696749538525069e-9,
+      "general_no_healing_gate": -1e-7,
+      "general_no_healing_gate_pass": true,
+      "strict_offline_convergence_pass": false,
+      "complete_seven_residual_audit": "NOT_EXECUTED_FOR_FAILED_ENDPOINT",
+      "mpc_error": "NOT_INDEPENDENTLY_ESTABLISHED_FOR_FAILED_ENDPOINT",
+      "final_gp_history_law_audit": "NOT_ESTABLISHED",
+      "donor_approval": false,
+      "interpretation": "Passing the broader physical residual thresholds cannot override the stricter frozen UEL feasibility constraint or the required offline convergence threshold. The endpoint remains inadmissible."
+    },
+    "linear_system_and_directional_consistency": {
+      "status": "DIRECTLY_VERIFIED_FROM_SOURCE_AND_TRACE",
+      "second_direction_normalized_backward_error": 1.526748766818938e-16,
+      "maximum_recorded_newton_linear_backward_error": 2.585079188414565e-16,
+      "directional_finite_difference": [
+        {
+          "epsilon": 0.0001,
+          "relative_infinity_error": 529.4854230837483,
+          "projection_branch_changes": 49
+        },
+        {
+          "epsilon": 0.000001,
+          "relative_infinity_error": 3.1934040023799515,
+          "projection_branch_changes": 0
+        },
+        {
+          "epsilon": 1e-8,
+          "relative_infinity_error": 262.8805039718137,
+          "projection_branch_changes": 0
+        }
+      ],
+      "minimum_recorded_residual_decrease": 1.5550060801904735e-18,
+      "conclusions": [
+        "The sparse direct solves have small normwise backward errors for the assembled linear systems.",
+        "Small backward error does not establish small forward error, favorable conditioning, correct scaling or consistency of the assembled generalized Jacobian.",
+        "The largest finite-difference perturbation crosses projection branches and therefore cannot be interpreted as a classical smooth-branch Jacobian test.",
+        "Zero recorded projection-branch changes at the two smaller perturbations do not establish that the GP history-active branches were unchanged.",
+        "The finite-difference denominator is based on the infinity norm of J times the Newton direction, which is already extremely small near the stalled solution.",
+        "Subtracting nearly equal assembled residuals and dividing by very small perturbation factors can amplify cancellation and floating-point assembly errors substantially.",
+        "The existing finite-difference data cannot establish a unique tangent defect or a pure floating-point precision floor.",
+        "The source contains explicit history-max and projection branch choices, including the treatment of equality as an inactive/free projection branch except for fixed damage nodes. Direction-dependent generalized derivative selection at switching points remains relevant."
+      ]
+    },
+    "active_set_and_globalization": {
+      "status": "DIRECTLY_VERIFIED_FROM_SOURCE_AND_TRACE",
+      "phase_node_count": 11792,
+      "projection_switching_margins_below_1e-10": 9048,
+      "fraction_near_projection_switching_percent": 76.73,
+      "first_correction_branch_changes": 550,
+      "first_successful_extended_backtracking_alpha": 0.0009765625,
+      "extended_backtracking_branch_changes": 65,
+      "extended_backtracking_history_active_switches": 16,
+      "alternative_direction": {
+        "method": "LSMR damped least squares",
+        "damping": 0.0001,
+        "maximum_iterations": 100,
+        "iterations_used": 100,
+        "istop": 7,
+        "residual_before": 1.6824639301683277e-9,
+        "residual_after": 1.6824615034494173e-9,
+        "interpretation": "The alternative direction reached its iteration limit. Its accepted full step demonstrates slight residual improvement, not convergence of the regularized linear problem or robustness of regularized globalization."
+      },
+      "important_caveats": [
+        "The switching-margin count includes fixed-bound nodes unless separately excluded.",
+        "The count uses an absolute unscaled margin rather than a direction-dependent distance to the next switching event.",
+        "Offline branch classifications are not established as the actual production Abaqus iteration branches.",
+        "The final stagnation persists through several accepted iterations with zero recorded projection-branch changes, so branch switching alone is not a sufficient explanation."
+      ]
+    },
+    "immutable_state_handling": {
+      "status": "DIRECTLY_VERIFIED_FROM_SOURCE_AND_REPORTED_TRACE",
+      "recorded_immutable_checks": 421,
+      "independently_recounted_line_search_trials": 421,
+      "arrays_checked": [
+        "committed nodal lower bound",
+        "committed quadrilateral Gauss-point history",
+        "committed triangular Gauss-point history"
+      ],
+      "limitation": "The trace field named rejected_trial_immutable_checks counts both accepted and rejected Newton and LSMR line-search trials. It does not explicitly count the finite-difference evaluations. The check is useful evidence of preserved offline donor state but is not a new verification of production UEL rollback behavior."
+    },
+    "visual_review": {
+      "status": "DIRECTLY_VERIFIED",
+      "images_visually_inspected": [
+        {
+          "repository_path": "results/figures/method_c_case3_n3_res/fig_1427568_globalization.png",
+          "git_blob_sha": "50770ed598ae98b85ff6a7c1b1561670eebfe87a",
+          "finding": "The left panel shows rapid initial residual reduction followed by an extended plateau near 1.7e-9, substantially above the 1e-12 target. The right panel confirms that the reproduced second correction initially increases the residual substantially and that sufficiently small damping produces only marginal descent. The displayed curve does not establish a converged state.",
+          "limitation": "The plot does not display feasibility violations or separate mechanical, phase and complementarity residuals. Those conclusions require the numerical trace."
+        },
+        {
+          "repository_path": "results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+          "git_blob_sha": "d421c763389a5c92a13fab9c9505288c818a8763",
+          "finding": "The three committed-state damage contours on the existing mesh show forward extension of the localized damage band between Hold, Step 2 Increment 11 and Step 3 Increment 15. The figure supports genuine previously committed forward propagation.",
+          "limitation": "The figure contains no successful Increment 16 solution, no new adaptive mesh transition and no evidence that the present nonlinear convergence blocker has been resolved."
+        }
+      ]
+    },
+    "previous_production_evidence": {
+      "status": "DIRECTLY_VERIFIED_FROM_PINNED_AUDIT_RECORD",
+      "committed_state_count": 27,
+      "all_corrected_committed_residual_audits_pass": true,
+      "rollback_pairs_passed": 18,
+      "rollback_pairs_recorded": 18,
+      "trigger_activated": false,
+      "quarantined_committed_states": 0,
+      "interpretation": "The previous corrected production audit remains intact. No contradictory evidence justifies reopening the resolved lower-bound chronology or conservative transfer investigations."
+    }
+  },
+  "gaps": [
+    "The diagnostic source parses v.INP_PATH from the earlier N3 preflight module rather than explicitly parsing the exact extended R1 production input deck. The mesh identifiers match the terminal checkpoint, but the complete equivalence of geometry, connectivity, constraints, material parameters and bounds between the two input decks has not been established by this diagnostic.",
+    "The diagnostic hardcodes an upper damage bound of 1 and a unit projection penalty in its offline classification and final audit. Their applicability to every physical phase node must be verified against the actual frozen production artifacts.",
+    "The diagnostic does not publish the previously requested Newton direction norms or meaningful matrix conditioning estimates.",
+    "Direction-dependent projection switching distances and GP history switching distances are not comprehensively recorded.",
+    "Physical coordinate and element-connectivity mapping of the previously identified problematic nodes 1006252 and 3514 is absent from the inspected new numerical evidence.",
+    "The intermediate trace does not contain complete independent MPC, GP history-law and seven-residual audits.",
+    "The terminal failed iterate has not undergone the full physical audit because the source executes that audit only after strict numerical convergence.",
+    "No evidence establishes whether a nearby admissible equilibrium exists at the prescribed displacement target.",
+    "Neither physical instability nor a specific Abaqus UEL tangent defect has been established.",
+    "Full reference-horizon continuation, reference accuracy and matched-resource computational savings remain unresolved.",
+    "Hybrid variational consistency and complete external-work accounting remain unproven."
+  ],
+  "scientific_assessment": {
+    "established_failure_mechanism": "The tested offline Newton directions and infinity-norm globalization fail to obtain a strictly converged admissible state. Persistent lower-bound infeasibility and complementarity-dominated stagnation are directly established.",
+    "strongest_current_hypothesis": "The combination of near-degenerate active-set conditions, an ill-scaled or poorly conditioned coupled direction, and a merit-only unconstrained line search is obstructing convergence to the feasible solution manifold.",
+    "alternative_hypotheses": [
+      "Direction-dependent inconsistency of generalized derivatives near projection or GP history switching surfaces.",
+      "Floating-point cancellation and assembly noise near the strict residual tolerance.",
+      "Poor forward accuracy despite small linear backward error.",
+      "Loss of local stability or absence of a nearby admissible equilibrium under the specified displacement constraint."
+    ],
+    "not_established": [
+      "Failure of conservative state transfer.",
+      "Incorrect committed lower-bound chronology.",
+      "Incorrect committed GP history update.",
+      "Insufficient mesh resolution requiring an immediate additional remesh.",
+      "A proven physical snap-through or snap-back event.",
+      "Nonexistence of a coupled equilibrium.",
+      "Universal failure of monolithic solution algorithms."
+    ],
+    "recommended_scientific_direction": "Use a feasible nonlinear block solution of the same equations before modifying the production formulation. Unlike another unconstrained Newton backtracking investigation, this directly tests whether removing infeasible damage iterates from the solution process enables convergence."
+  },
+  "next_instruction_to_antigravity": "Execute exactly one bounded local operation named REV1427568-FEASIBLE-COUPLED-BLOCK-SOLVE-V1. Use the immutable committed Step 3 Increment 15 checkpoint and precisely the same failed displacement target U2=0.04625080951092959 mm. First authenticate the exact extended R1 production deck, frozen UEL, terminal NPZ and all physical parameters. Resolve the identified earlier-deck versus extended-R1 reconstruction discrepancy by comparing the physical model definitions and explicitly verify the actual nodal upper bounds and unit projection penalty. Then implement a separate offline, feasibility-preserving, fully iterated block solver for the existing discrete equations. At fixed damage solve the free mechanical equilibrium with the original mechanical operator and prescribed displacement/MPC constraints. At that displacement reconstruct trial GP history exclusively as the maximum of the immutable committed history and the current driving energy. With this trial history fixed, solve the original phase-field block as a bound-constrained quadratic problem, using the existing phase-field stiffness and residual, with the exact committed lower and upper bounds. Recover the multiplier using the existing stationarity convention lambda=-R_d and check the original projection complementarity residual. Repeat these two block solves until simultaneous equilibrium of the original coupled system is achieved. A feasible projected initialization from the committed damage is permitted, but every projection must be recorded and followed by full re-equilibration; projection alone is never an accepted solution. Do not accumulate trial history between outer sweeps. Do not advance the committed lower bound. Keep fixed-bound nodes exact. Begin with the original donor state, not the failed unconstrained endpoint. Use at most 200 outer block sweeps, at most eight isolated local workers, and a total two-hour execution ceiling. Use a converged box-constrained phase solver rather than a single staggered pass. Evaluate the original unregularized coupled residual after every complete sweep. Preserve the strict 1e-12 coupled infinity-norm target, all existing scientific acceptance gates and all stricter UEL feasibility requirements. Record actual bound violations, multiplier signs, component residuals, active-set changes, relative iterate changes, phase subproblem KKT residuals, history-law residuals, force, energy and execution costs. Record direction and conditioning information only where needed to explain failure of this new solver; do not initiate another standalone broad tangent investigation. If simultaneous convergence is achieved, perform the complete existing seven-residual audit, exact MPC checks, GP history-law and irreversibility checks, damage feasibility and no-healing checks, and same-target force and energy accounting. Save an explicitly unapproved diagnostic candidate only if every required gate passes. Otherwise save the negative evidence and exact termination reason without a physical candidate. Publish the residual/feasibility trace, block-solver source, and pinned plots; retain the original donor unchanged and submit one independently reviewable handoff. No production modification, PBS submission, remesh, load advancement beyond the specified target, or automatic fallback operation is authorized.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether an admissible equilibrium of the unchanged hybrid coupled equations exists at the exact failed displacement target and can be obtained by a feasibility-preserving iteratively coupled mechanical and bound-constrained phase-field solver rather than unconstrained Newton globalization.",
+    "expected_numerical_result": "Either obtain a fully audited feasible same-target equilibrium satisfying the original coupled residual below 1e-12 and every frozen physical and UEL gate, or produce a bounded negative result distinguishing mechanical solve failure, constrained phase subproblem failure, outer coupled iteration stagnation, or verified numerical precision limitation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "continuation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "action": "DIAGNOSE",
+    "operation_id": "REV1427568-FEASIBLE-COUPLED-BLOCK-SOLVE-V1",
+    "instruction": "Perform one feasibility-preserving, fully iterated offline block solve at the identical failed displacement target, with exact production-model authentication and original-equation acceptance audits. Do not repeat the completed unconstrained globalization diagnostic or reopen resolved transfer investigations.",
+    "execution_limits": {
+      "local_diagnostic_operations_authorized": 1,
+      "maximum_outer_block_sweeps": 200,
+      "maximum_local_workers": 8,
+      "maximum_total_elapsed_seconds": 7200,
+      "maximum_new_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138,
+      "production_solver_runs_authorized": 0,
+      "datachecks_authorized": 0,
+      "production_uel_modifications_authorized": false,
+      "production_input_modifications_authorized": false,
+      "remeshing_authorized": false,
+      "automatic_retry_authorized": false,
+      "subsequent_diagnostic_authorized": false,
+      "maximum_target_u2_mm": 0.04625080951092959
+    },
+    "immutable_inputs": {
+      "donor_checkpoint": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
+      "donor_checkpoint_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "production_input_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "f1852_trigger_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E"
+    },
+    "solver_mathematics": {
+      "mechanical_subproblem": "Solve R_u(u,d)=0 on the original free mechanical degrees of freedom at fixed feasible d and the prescribed target displacement.",
+      "trial_history": "H_trial(u)=max(H_committed,psi_positive(u)), independently at each original integration point.",
+      "phase_subproblem": "At fixed u and H_trial, solve the convex quadratic phase subproblem associated with the existing affine phase residual R_d(d;H_trial), subject to LB_committed <= d <= UB.",
+      "multiplier_recovery": "lambda=-R_d, using the existing residual sign convention.",
+      "original_complementarity": "phi=projection_[LB,UB](d+lambda)-d, with the original unit projection penalty and exact fixed-bound treatment, subject to authentication.",
+      "multiplier_sign_checks": {
+        "lower_active_nonfixed": "lambda <= 0",
+        "upper_active_nonfixed": "lambda >= 0",
+        "interior": "lambda = 0",
+        "fixed_equal_bounds": "Do not impose a one-sided multiplier sign restriction merely because both bounds coincide."
+      },
+      "outer_iteration": "Repeat mechanical equilibrium, history reconstruction and constrained phase equilibrium until the original simultaneous coupled residual converges.",
+      "important_distinction": "This is an offline nonlinear solution strategy for the unchanged discrete equations. It is not a claim that the complete hybrid coupled model possesses a single globally minimized variational potential."
+    },
+    "acceptance_gates": {
+      "strict_original_coupled_residual_inf_less_than": 1e-12,
+      "free_mechanical_residual_inf_max_kN": 1e-10,
+      "phase_stationarity_residual_inf_max_kNmm": 1e-7,
+      "complementarity_residual_inf_max": 1e-7,
+      "mpc_error": 0,
+      "minimum_damage_change": -1e-7,
+      "gp_history_law_discrepancy_max": 1e-12,
+      "frozen_uel_bound_feasibility_tolerance": 1e-9,
+      "frozen_uel_other_commit_requirements": "Preserve and verify exactly",
+      "history_irreversibility_required": true,
+      "immutable_donor_required": true,
+      "original_equations_required": true,
+      "all_seven_residual_checks_required": true,
+      "candidate_automatically_approved": false
+    },
+    "required_outputs": [
+      "Exact production R1 versus preflight model equivalence and provenance audit.",
+      "Verified nodal upper-bound and projection-penalty evidence.",
+      "Separate offline solver source and reproducible execution command.",
+      "Per-sweep original coupled residual and component residuals.",
+      "Mechanical and constrained phase subproblem convergence evidence.",
+      "Lower-bound and upper-bound feasibility at every accepted phase update.",
+      "Multiplier sign and projection complementarity checks.",
+      "Trial-history reconstruction and immutable donor checks.",
+      "Outer iteration contraction or stagnation measurements.",
+      "Physical mapping of nodes dominating any remaining residual, including previously identified nodes 1006252 and 3514 where applicable.",
+      "Block residual and feasibility plots with unchanged acceptance thresholds.",
+      "Complete candidate audit and force/energy measurements if converged.",
+      "Exact negative-result termination classification if not converged.",
+      "Execution time, resources, zero-PBS accounting and commit-pinned artifact hashes."
+    ],
+    "termination_conditions": [
+      "SUCCESS_DIAGNOSTIC_PENDING_REVIEW: all original coupled and physical acceptance gates pass.",
+      "FAIL_PROVENANCE: exact production artifact or physical model equivalence cannot be authenticated.",
+      "FAIL_MECHANICAL_SUBPROBLEM: the original mechanical equilibrium solve cannot be qualified.",
+      "FAIL_CONSTRAINED_PHASE_SUBPROBLEM: the original box-constrained phase problem cannot be solved to the required accuracy.",
+      "FAIL_OUTER_COUPLING_STAGNATION: individually converged feasible subproblems do not produce simultaneous coupled convergence.",
+      "FAIL_NUMERICAL_PRECISION: an independently demonstrated numerical precision limitation prevents meeting the strict threshold; do not use this classification merely because the residual plateaus.",
+      "FAIL_PHYSICAL_AUDIT: numerical convergence is reported but at least one original physical or frozen UEL gate fails.",
+      "FAIL_EXECUTION_LIMIT: the explicitly authorized outer-sweep or elapsed-time limit is reached."
+    ],
+    "causal_constraints": {
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED",
+      "trigger_specification_changed": false,
+      "premature_remesh_permitted": false,
+      "future_state_fields_permitted": false,
+      "manual_crack_corridor_permitted": false,
+      "failed_increment_16_fields_permitted_as_donor": false,
+      "native_miseseri_equivalence_claim_permitted": false
+    },
+    "review_required_before_next_operation": true,
+    "production_continuation_authorized": false
+  },
+  "resource_accounting": {
+    "new_pbs_submissions_verified_in_report": 0,
+    "cumulative_pbs_submissions_reported": 138,
+    "new_pbs_budget": 0,
+    "new_hpc_resource_allocation": null,
+    "local_diagnostic_walltime_seconds": 152.07961610000348,
+    "resource_exhaustion_established": false
+  },
+  "research_priority": {
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "priority": "Obtain a feasible coupled continuation state rather than accumulate further largely redundant unconstrained Newton diagnostics.",
+    "scope_control": "Do not expand this operation into a generalized nonlinear solver development campaign. If the feasible block solve fails, publish its bounded negative evidence and reassess the shortest scientifically defensible route to a production continuation.",
+    "remaining_master_requirements": [
+      "Robust monotonic forward continuation.",
+      "Subsequent chronologically justified adaptive mesh transitions.",
+      "Physical transfer and re-equilibration at every new transition.",
+      "Continuation toward the reference displacement horizon of 0.07240305 mm.",
+      "Reference accuracy and matched-resource computational cost evidence."
+    ],
+    "deadline_policy": "The research deadline motivates focused numerical operations but does not permit relaxation of established scientific acceptance criteria."
+  },
+  "final_disposition": "The completed diagnostic is accepted as negative evidence. The failed endpoint is rejected as a physical continuation state. The lower-bound chronology and previously verified state-transfer findings remain undisturbed. Authorize one materially different feasible coupled local diagnostic, with zero PBS. Preserve the master research goal OPEN."
+}

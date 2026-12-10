@@ -13,3 +13,5 @@ Completed approved pre-bound reconstruction: all 27 checks pass and bound-update
 Validated PREBOUND-REPLAY review authorized one bounded local same-target direction-consistency and globalization diagnostic; corrected bound chronology accepted and no new PBS. Preserve original evidence and request a fresh review after the diagnostic.
 
 The reviewed same-target direction/globalization diagnostic stopped FAIL_NO_DESCENT after 23 corrections, one regularized direction and 152 s. Final residual 1.669675e-9 exceeds 1e-12 and bound violation 1.669675e-9 exceeds the UEL 1e-9 feasibility limit. 421 trial checks preserved committed GP histories and bounds; no candidate or PBS. Full evidence and figure prepared for independent review.
+
+Validated DIRECTION review authorized one bounded feasible coupled-block diagnostic after model and actual upper-bound verification. The prior globalization result remains negative and no PBS is authorized.
