@@ -1,0 +1,277 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-CASE3-1427382-STATE-FEAS-20261210-001",
+
+  "task_id": "METHOD-C-CASE3-1427382-CONTINUATION-20261210",
+
+  "title": "Independent Review of Case 3 1427382 State Audit and Failed Bounded Offline Displacement Test",
+
+  "commit_sha": "d5859acb9a9e98006ef1b90668834875413f9af1",
+
+  "parent_commit_sha": "a217148b8372844261495b2906bce68394585490",
+
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "Bounded offline damped monolithic test at the same first positive target U2=0.045636140991636376 mm from the authenticated 1427382 Hold state: does a coupled equilibrium exist there that the staggered split could not reach, or does the monolithic solve also fail, which would be evidence of no equilibrium at that target rather than a scheme artifact? The staggered trial stalled by slow contraction (dd 0.00464 to 0.00220 over 40 iterations, roughly 2x per 40 iterations, implying about 1000 iterations to reach 1e-10), with tiny subproblem residuals and a frozen crack tip, so it proves nothing about the existence of an equilibrium. The damped monolithic solve is the distinct method that can decide that question without masking instability, because acceptance still requires the full seven-residual checks, no healing below -1e-7, the original GP history law, bounded energy and a complete iteration trace.",
+
+      "expected_numerical_result": "One bounded offline result, zero PBS: either a converged coupled equilibrium at U2=0.045636140991636376 mm satisfying the registered seven-residual checks, no healing below -1e-7, the original GP history law and bounded energy, with the complete iteration trace committed; or an honestly reported failure (nonconvergence within the 40-iteration budget, or a discontinuous jump), with the full trace committed and no stability claim. Either outcome is a result. No further target is attempted in this operation.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "decision": "APPROVE",
+
+  "review_summary": "APPROVE of the audit and diagnosis record and of the proposed bounded offline damped monolithic correction as the next zero-PBS operation, with the algorithm and iteration budget now independently specified in this review. All 13 artifact SHAs match at commit d5859acb; the diff is 44 files confined to the diagnosis, evidence, figures, coordination and audit scripts with a clean boundary (no frozen UEL, deck, controller or PBS files); the chain is properly authorized (the preliminary audit APPROVE/DIAGNOSE/OPEN at 04e03111 authorized exactly the one zero-PBS offline test that was executed, and the PBS ledger confirms cum 133 with zero new jobs). The record is honest about both its passes and its failures: the Hold seven residuals pass, 451 committed states show no damage/history decline past 1e-7, and 35 rollback pairs restore exactly; but the raw float32 history-law reconstruction reaches 7.09e-6 at increment 356, the original 769-ID halo list is MISSING, the raw 48/49 mechanical residuals exceed 1e-7, and the staggered displacement test failed at its first +0.0005 mm step (STOP_NOT_QUALIFIED, dd=0.002195 after 40 iterations). The staggered failure is a slow-contraction stall, not proof that no equilibrium exists at the target, and the proposed damped monolithic solve is the distinct method that can decide that question; its acceptance criteria (full residuals, no healing, original history law, bounded energy, complete trace) prevent damping from masking instability. The RIKS reversal mechanism itself remains undetermined. Master goal stays OPEN.",
+
+  "predecessor_reviews": [
+
+    {
+
+      "handoff_id": "HND-METHODC-CASE3-1427382-PRELIM-AUDIT-20261210-001",
+
+      "decision": "APPROVE",
+
+      "action": "DIAGNOSE",
+
+      "commit_sha": "04e0311152b3ec8e2c9d60ff17c2ab02bb811816",
+
+      "validated_response_sha256": "5CF43C772B3A4E8985EF2504A0AF56110BFB72C27424789585416437A05C5CAD"
+
+    }
+
+  ],
+
+  "evidence": [
+
+    {
+
+      "claim": "Commit d5859acb exists and all 13 artifact SHAs match exactly",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "git cat-file confirms d5859acb9a9e98006ef1b90668834875413f9af1, parent a217148b8372844261495b2906bce68394585490 (origin/main tip), timestamp 2026-12-10 11:05:21 +0100, message 'Audit Case 3 committed histories and bounded displacement continuation'. All 13 handoff artifact SHAs verified by git show + sha256sum: diagnosis MD 66621018..., hold_direct_audit 180B8373..., commit_stream summary 225B052B..., rollback_stream 248276BE..., gp_history_all 42A9D1CE..., turn_history_law 7DF6A9F9..., worst_history_law 00435AE3..., crack_history F78980A9..., halo lineage C883EF33..., displacement feasibility CE62C8C3..., branch_turns BDDBC46D..., branch-turns figure B6AF5AB2..., damage figure 526C4967... (all MATCH). Diff (parent..d5859acb): 44 files, 21,968 insertions, 28 deletions, confined to docs/validation, results/validation/evidence, results/figures, project_coordination and scripts/validation. Boundary grep for f42_mixed_uel, Invoke-Mode1Execution, review_dispatcher, attest_review, operation_definitions, .inp, pbs/submission: NONE."
+
+    },
+
+    {
+
+      "claim": "The executed offline test was authorized by the preliminary audit and the PBS accounting is clean",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The committed preliminary validated-response (HND-METHODC-CASE3-1427382-PRELIM-AUDIT-20261210-001, SHA 5CF43C77..., decision APPROVE, action DIAGNOSE, master OPEN, reviewed commit 04e03111, canonical rules SHA 2ACA5525) authorized 'one bounded offline displacement-control investigation' and forbade another HPC simulation until separate authorization. The TASK_LEDGER in this commit confirms cum 131 -> 132 (1427381 DC) -> 133 (1427382, 'OFFLINE_FIRST_STEP_NOT_QUALIFIED_ZERO_NEW_PBS_CUM_133'). The feasibility JSON records pbs_submissions 0. Zero new jobs in this handoff."
+
+    },
+
+    {
+
+      "claim": "Hold seven residuals pass and Hold matches the offline equilibrium",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "hold_direct_audit_1427382.json (pass true): free mechanical residual 1.6486811915683575e-14 kN, Dirichlet reaction discrepancy 6.957005999064236e-09 kN, RP coupling 1.0543987460920334e-08 kN, global balance 1.4901161193847656e-08 kN, stationarity 4.380176776841438e-17, complementarity 6.175615574477433e-16, MPC error 0.0; 11,792 nodes, 42,410 GPs; Hold vs offline equilibrium max abs damage difference 1.5543122344752192e-15, min -7.771561172376096e-16, zero values below -1e-7; committed history vs max(mapped H, psi-plus(u)) max abs 2.1316282072803006e-14. Donor-to-Hold sampled bound: prior frozen QA15 lower-bound minus donor minimum -2.296292844761183e-08 at 507,824 sampled points, Hold minus lower bound >= -6.18e-16 at all receiver nodes; the report correctly states this is a sampled bound, not a full-domain proof."
+
+    },
+
+    {
+
+      "claim": "Accepted-state irreversibility and rollback exactness hold on the committed states",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "commit_stream_1427382_summary.json: 451 accepted commits, min damage delta -9.306079715967926e-11, min history delta 0.0, 0 damage violations and 0 history drops below -1e-7; wake node 1001610 damage 0.9615677666106579 at increment 48 and 0.9740574036801063 at 49, multiplier 0. The MD records all 35 uniquely keyed before/after rollback pairs (54,202 records each) restoring dumped values exactly in serialized precision, covering dumped node damage, multiplier, bounds and GP history/phase fields only, not arrays the dump does not contain. The MD correctly notes this checks stored monotonicity, not the history update equation by itself."
+
+    },
+
+    {
+
+      "claim": "The raw float32 history-law discrepancies are honestly reported and exceed the 1e-7 threshold",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "worst_history_law_1427382.json increment 356: max abs committed-history-minus-update 7.091050541419008e-06 (raw), raw free mechanical residual 4.719716109671812e-06 kN, pass false; mechanical recovery with max displacement correction 3.79795674076977e-09 mm reduces residual to 4.263256414560601e-14 kN and the history discrepancy to 8.338302848187595e-08. turn_history_law_1427382.json increment 48: raw discrepancy 1.002939370664535e-06, raw residual 2.916290489092359e-07 kN, pass false; recovery correction 4.2083014156757415e-10 mm, recovered residual 4.1522341120980855e-14 kN, recovered discrepancy 1.5576647172110825e-07. The MD retains the raw failures and states the recovered states are diagnostic reconstructions, not original unrounded solver state, and do not validate a tolerance for the entire trajectory. 115 frames exceed 1e-6 in the raw reconstruction."
+
+    },
+
+    {
+
+      "claim": "The staggered displacement test failed by slow contraction, not by divergence",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "displacement_control_offline_feasibility.json: strategy staggered PDAS from the authenticated 1427382 Step-1 Hold increment 1 committed snapshot, unchanged N3_EARLY_R1 mesh, first target U2=0.045636140991636376 mm (+0.0005 mm), cap 40 iterations, tolerance 1e-10, status STOP_NOT_QUALIFIED, 1 of 5 planned targets executed. The 40-entry trace shows dd_max 0.004636752745847739 at iter 0 falling to 0.002195081633072471 at iter 39, while subproblem residuals stay ~3e-14 kN, RF2 drifts slowly 3.0704 to 3.0569 kN, tip_x is frozen at 14.359099375 mm from iter 3 onward and d_ge_05 nodes frozen at 458. The contraction is roughly 2x per 40 iterations, so reaching 1e-10 at that rate would need on the order of 1000 iterations; this is a stall of the staggered split, and it does not establish that no coupled equilibrium exists at the target. No damping or second solver was substituted in this trial, and no following target was executed."
+
+    },
+
+    {
+
+      "claim": "The original 769-ID halo list is MISSING; only a geometric reconstruction exists",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "The MD states the named reconstructed halo has 769 receiver IDs and its reproducible rule matches the pre-solve count, but an independently saved immutable pre-solve 769-ID list has not been found, so exact identity is MISSING. halo_activation_geometric_lineage_1427382.json: donor 1427313 Step 2 increment 124, receiver activation no later than 1427382 Step 2 increment 48, method polygon overlap, explicitly 'geometric ancestry, not a stored refinement-parent identity', with per-element area fractions ~1.0. Reconstruction: first connected activation at advance increment 4, 26 connected newly active by 48, h/l0 median 0.3944, range 0.1742-0.8736, 2/26 exceed 0.5. The preliminary review independently documented 26 by 48 rising to 28 by 450."
+
+    },
+
+    {
+
+      "claim": "Both figures were inspected and corroborate the turning points and the arrested crack",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "fig_1427382_branch_turns_r1.png: left panel shows the complete chronological RF2 vs total reference displacement path from (-0.062 mm, -3.92 kN) to (0.048 mm, 3.06 kN); right panel shows the early positive reversals with turns labelled 11, 15, 20, 38 and 48, matching branch_turns_1427382.json (increment 11 u2 0.046260306 mm, 12 u2 0.046219651 mm; 15 u2 0.046058472 mm; 20 u2 0.046119911 mm; 37 u2 0.045266329 mm; 48 u2 0.048300449 mm, RF2 3.0604201 kN). fig_1427382_selected_damage_codex.png: four SDV1 panels (Step-1-Hold 1, Step-2-Advance 48, 183, 450) show a single clean crack along y=70 mm from the notch at x=10 mm, tip ~14.2 mm at Hold, ~15.5 mm at 48, unchanged at 183 and 450, consistent with the connected advance of 1.249 mm and with crack arrest after the reversal into unloading."
+
+    },
+
+    {
+
+      "claim": "The RIKS reversal observations are recorded but the mechanism is undetermined",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "From the MD and branch_turns_1427382.json: the positive-displacement trajectory is not monotonic before 48 (turns at 11, 15, 20, 38) while fracture energy grows across the early turns; 48 to 49, total U2 0.048300449 to 0.047401686 mm and RF2 3.0604201 to 3.0033715 kN; wake node 1001610 damage 0.961568 to 0.974057 with committed lower bound equal to damage and multiplier zero; active-lower count 1,658 to 1,926; STA records two rejected attempts at 46 while 49 is accepted on its first attempt after eight equilibrium iterations; later sustained unloading approaches zero displacement and continues into the negative branch. At 49 the original MSG repeatedly identifies node 1001610, DOF 3, as having the largest phase-field increment or correction (converged increment ~+0.01249), with eight negative-eigenvalue warnings; negative eigenvalues also occur on both sides of the transition. The MD correctly states these observations support investigating a change of continuation path but do not distinguish physical instability from numerical branch selection, and the wake/active-set interaction is a hypothesis, not a finding."
+
+    },
+
+    {
+
+      "claim": "The signed-work defect and its missing work-channel verification are stated",
+
+      "status": "DIRECTLY_VERIFIED",
+
+      "detail": "MD: maximum absolute accumulated signed-work defect 1.08452e-4 kN mm at increment 323 (signed -1.08452e-4; total internal-energy change +0.018522238 kN mm; about 0.5855% of that change), assuming the recorded RP reaction/displacement captures all external work; independent verification of other work channels remains MISSING. At that state total displacement is negative, so it is not evidence of tensile continuation."
+
+    },
+
+    {
+
+      "claim": "Parallel safety is unqualified and no multicore run is authorized",
+
+      "status": "REPORTED_ONLY",
+
+      "detail": "MD: frozen source SHA-256 244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696 contains shared COMMON state for UEL, UMAT and UEXTERNALDB; source lines near 713-732 and 1570/1750 update shared sweep counters and residual sums; no explicit thread synchronization was identified. The hash is verified present in the committed source_evidence_manifest_1427382_r1.json as uel_sha256 (Package 312 UEL), but the source-reading claim itself was not re-read by this review, so it is a credible race risk, not empirical proof. Shared-memory parity and overlay synchronization remain unqualified, MPI is unqualified, serial run 9,633,628 KB peak and 31:29 wall, license availability and speedup for 2/4/8 CPUs unverified. No multicore run is authorized."
+
+    }
+
+  ],
+
+  "gaps": [
+
+    {
+
+      "gap_id": "GAP-C3-1427382-01",
+
+      "severity": "NOTE",
+
+      "description": "Original immutable 769-ID halo list remains MISSING. The 26 activations by increment 48 (2 with h/l0>0.5) rest on a geometric polygon-overlap reconstruction from donor 1427313 Step 2 increment 124, not on a stored refinement-parent identity. Exact halo identity against the absent list is unproven; count agreement alone is not identity."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C3-1427382-02",
+
+      "severity": "NOTE",
+
+      "description": "All-commit physical GP history law is not fully validated. Raw float32 ODB reconstruction reaches max discrepancy 7.09e-6 at increment 356 with 115 frames above 1e-6, and raw 48/49 mechanical residuals (2.92e-7, 3.55e-7 kN) exceed the registered 1e-7 kN criterion. Mechanically recovered states reduce these to 8.34e-8 and ~4e-14 kN, but recovered displacement is not the original unrounded solver state, so this does not validate a tolerance for the entire trajectory."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C3-1427382-03",
+
+      "severity": "SCIENCE",
+
+      "description": "RIKS reversal mechanism undetermined: physical instability versus numerical branch selection is not distinguished by the evidence. The wake node 1001610 / active-set interaction is a hypothesis, not a finding; negative eigenvalues occur on both sides of the transition and are not by themselves a unique instability diagnosis. The early turns at 11, 15, 20 and 38 with growing fracture energy, and the sustained unloading after 48, remain unexplained."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C3-1427382-04",
+
+      "severity": "NOTE",
+
+      "description": "Work-channel verification MISSING: the accumulated signed-work defect (1.08452e-4 kN mm, 0.5855% of the internal-energy change at increment 323) assumes the recorded RP reaction/displacement captures all external work. Other work channels are unverified."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C3-1427382-05",
+
+      "severity": "NOTE",
+
+      "description": "Parallel safety unqualified: shared COMMON state in the frozen Package 312 UEL (244B5A2C) with no identified thread synchronization is a credible race risk, not empirical proof; shared-memory parity, overlay synchronization and MPI are unqualified. No multicore run is authorized; retain serial execution."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C3-1427382-06",
+
+      "severity": "NOTE",
+
+      "description": "Bridge policy hash rotated between transactions (BD2188A66E539C822DD7DABABCCA5997561378694EF69ADFC60C346A2B385091 to D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80). This review was validated against the handoff's embedded rules and the standing canonical rules hash 2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355, which is unchanged."
+
+    },
+
+    {
+
+      "gap_id": "GAP-C3-1427382-07",
+
+      "severity": "NOTE",
+
+      "description": "Transport: this handoff arrived by manual paste, not through the bridge. The TASK_LEDGER in this commit records the audit task as BLOCKED_BRIDGE_CONSUMER_OWNERSHIP, and the parent commit a217148b records a bridge runtime blocker. GAP-F1640-10 (signed-receipt governance deadlock) stays OPEN; the fresh attested F1642 review path is unaffected by this Case 3 work."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-10",
+
+      "severity": "GOVERNANCE",
+
+      "description": "Carried OPEN: the R1 implementation is approved, but the deadlock is not repaired until the user confirms Tampermonkey v1.6.0 browser installation AND one fresh attested F1642 review passes end-to-end through the repaired bridge and is itself reviewed and approved. No F1642 datacheck or PBS submission until then."
+
+    },
+
+    {
+
+      "gap_id": "GAP-F1640-EXEC-03",
+
+      "severity": "SCIENCE",
+
+      "description": "Carried OPEN: no stationary unpropagated equilibrium on C6 at CP02 held load has been demonstrated (F1640 1426465 NONCONVERGED at Outer 140). F1642 is the discriminating test; its outcome is PLANNED/UNRESOLVED until an authorized run executes."
+
+    }
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Implement one bounded offline damped monolithic correction, zero PBS, and submit the result to Muse for review. Starting state: the authenticated 1427382 Hold committed node/GP state only (Step-1 Hold increment 1, exact committed UEL snapshot); do NOT use the failed staggered trial as an accepted checkpoint. Target: the first positive target only, U2=0.045636140991636376 mm. Algorithm, independently specified in this review: coupled monolithic Newton on the existing formulation, with a bounded line search by step halving, at most 8 halvings per iteration (damping factor no smaller than 1/256), Newton iterations capped at 40 (the same budget as the staggered trial, so the comparison is direct), and the same registered coupled seven-residual acceptance, no healing below -1e-7, original GP history law and bounded energy. Resources: 1 CPU locally, zero PBS submissions, frozen UEL (244B5A2C) and production deck untouched, serial execution only. If it converges satisfying all checks, commit the converged state and the complete iteration trace and STOP: do not proceed to any further target without a fresh review. If it does not converge within the budget, or jumps discontinuously, report that as failure with the full trace committed and do not claim stability. Record the exact line-search algorithm and iteration budget in the implementation report. Submit your results (handoff, verification, final work) directly to Muse via the bridge (bridge_request.ready) for independent review, and do not consider the goal complete until Muse sends 'stop goal completed'. The master goal remains OPEN."
+
+}
