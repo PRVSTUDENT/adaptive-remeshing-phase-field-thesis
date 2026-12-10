@@ -1,3 +1,7 @@
+## 10 December: full-precision physical history audit
+
+Read-only FIL D22.15 displacements paired with original committed GP snapshots over all 451 states and 42,410 GPs per state: maximum absolute history-law difference 5.68434e-14. This supersedes neither the raw float32 discrepancy nor the need for independent parser/mapping review. `docs/validation/METHOD_C_CASE3_1427382_FULL_PRECISION_HISTORY_AUDIT.md` records source hashes and scope. No PBS. Damped candidate review pending; master goal OPEN; cumulative 133.
+
 ## 10 December: bounded damped monolithic offline result ? review required
 
 Validated bridge review `HND-METHODC-CASE3-1427382-STATE-FEAS-20261210-001` approved one zero-PBS damped monolithic test at U2=0.045636140991636376 mm. It converged in 14 iterations, seven-residual audit passes, RF2=3.046927241 kN, minimum damage increment -6.94e-18. Maximum nodal damage increase 0.217027 and connected-front growth 0.174687 mm across the single finite step require scientific review; continuity and stability are NOT established. No further target or PBS job. Evidence: `docs/validation/METHOD_C_CASE3_1427382_DAMPED_MONOLITHIC_OFFLINE.md`. Master goal OPEN; cumulative PBS 133.
