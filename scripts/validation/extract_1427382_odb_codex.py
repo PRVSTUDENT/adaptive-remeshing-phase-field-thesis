@@ -6,6 +6,17 @@ from odbAccess import openOdb
 
 path = '/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_adaptive/attempts/n2_solve_1427382.mmaster02/PK_C3_N3_EARLY_R1_INCR_U.odb'
 odb = openOdb(path, readOnly=True)
+if len(sys.argv) > 1 and sys.argv[-1] == 'historymeta':
+    result = {}
+    for step_name in ('Step-1-Hold','Step-2-Advance'):
+        step=odb.steps[step_name]; regions={}
+        for key in step.historyRegions.keys():
+            region=step.historyRegions[key]
+            regions[key]={name:[[float(t),float(v)] for t,v in region.historyOutputs[name].data] for name in region.historyOutputs.keys()}
+        result[step_name]=regions
+    odb.close()
+    print('JSON_BEGIN'); print(json.dumps(result,separators=(',',':'))); print('JSON_END')
+    sys.exit(0)
 if len(sys.argv) > 1 and sys.argv[-1] in ('turn','worst'):
     result = {}
     requested = (47,48,49) if sys.argv[-1]=='turn' else (355,356)
