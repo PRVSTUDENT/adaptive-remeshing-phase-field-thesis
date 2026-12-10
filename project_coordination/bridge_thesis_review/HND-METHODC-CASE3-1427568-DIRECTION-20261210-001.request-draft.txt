@@ -1,0 +1,59 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-METHODC-CASE3-1427568-DIRECTION-20261210-001",
+    "task_id":  "METHOD-C-CASE3-1427568-DIRECTION-20261210",
+    "title":  "Case 3 failed same-target Newton direction and globalization investigation",
+    "commit_sha":  "29cc63356ba673901c612cdf75e39206b888c4c4",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "expected_numerical_result":  "Independently verify solver traces and physical gates; recommend one bounded scientific next operation, without new PBS or production changes.",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "method":  "METHOD_C",
+                              "indicator_type":  "F1852_MEASURED_DRIVER",
+                              "causal_evidence_status":  "PLANNED",
+                              "operation":  "method_c_phase3_forward_propagation",
+                              "numerical_uncertainty":  "What explains the infeasible nonconvergent same-target state near complementarity switching and which bounded diagnostic can distinguish numerical precision, active-set and tangent effects?"
+                          },
+    "review_artifacts":  [
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/29cc63356ba673901c612cdf75e39206b888c4c4/docs/validation/METHOD_C_CASE3_1427568_DIRECTION_GLOBALIZATION.md",
+                                 "repository_path":  "docs/validation/METHOD_C_CASE3_1427568_DIRECTION_GLOBALIZATION.md",
+                                 "sha256":  "39AF64387C87FC8E35603AB633A9F10FB9A68B30C4A08E7AEF56FADDE431D43C"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/29cc63356ba673901c612cdf75e39206b888c4c4/docs/validation/METHOD_C_CASE3_1427568_PREBOUND_REPLAY.md",
+                                 "repository_path":  "docs/validation/METHOD_C_CASE3_1427568_PREBOUND_REPLAY.md",
+                                 "sha256":  "0561903A75E80B5366751C5E9E8CC5DFBAA629D9DE074D297F7D3AE65BEEFD67"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/29cc63356ba673901c612cdf75e39206b888c4c4/scripts/validation/diagnose_1427568_direction_globalization.py",
+                                 "repository_path":  "scripts/validation/diagnose_1427568_direction_globalization.py",
+                                 "sha256":  "947DCA5F1951969C8FE143146D60FFB5CA7F196FB4444C98B0FFC889DE146582"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/29cc63356ba673901c612cdf75e39206b888c4c4/results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_direction_globalization.json",
+                                 "repository_path":  "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_direction_globalization.json",
+                                 "sha256":  "19219C4C5332AE6FBFB80AC9918D94D96B0961C6569BDDF3EAA705DCCFDFB365"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/29cc63356ba673901c612cdf75e39206b888c4c4/results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/production_1427568_prebound_scientific_audit.json",
+                                 "repository_path":  "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/production_1427568_prebound_scientific_audit.json",
+                                 "sha256":  "193E34C31F5EBEE70A1669938C5A3707382C1EABB471E1F98B7C0BC60CEFA7C3"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/29cc63356ba673901c612cdf75e39206b888c4c4/results/figures/method_c_case3_n3_res/fig_1427568_globalization.png",
+                                 "repository_path":  "results/figures/method_c_case3_n3_res/fig_1427568_globalization.png",
+                                 "sha256":  "EF893B0D77F852C3EC7778139DAE15EA62FC059DF9247287293E51181357E58E"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/29cc63356ba673901c612cdf75e39206b888c4c4/results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+                                 "repository_path":  "results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+                                 "sha256":  "65D8B33F29F3B364640420934A1F9855C74055BB9313BE4D9B5D54BAFD3AFA52"
+                             }
+                         ],
+    "prior_review":  "Validated HND-METHODC-CASE3-1427568-PREBOUND-REPLAY-20261210-001 APPROVE / OPEN authorized this one same-target diagnostic; corrected bound chronology accepted.",
+    "results":  "FAIL_NO_DESCENT after 23 corrections, 152 seconds, 421 immutable-bound/history trial checks. Unchanged-displacement residual 9.999956e-11; reproduces first two old norms 1.267465e-8 and 2.014806e-9 and all nine old trials exactly. Backward error 1.53e-16; directional FD relative errors 529.5, 3.19, 262.9 at eps 1e-4,1e-6,1e-8 with small-scale cancellation possible. 9048 projection margins \u003c1e-10. Alpha 1/1024 reduces norm slightly, 65 branch and 16 history-active switches; after smaller steps and one LSMR damped direction no descent. Final norm 1.669675e-9 vs target 1e-12; bound violation 1.669675e-9 \u003e frozen 1e-9. No candidate and zero PBS, cumulative 138.",
+    "request":  "Inspect pinned plots and detailed traces, audit intermediate and final UEL feasibility, assess finite difference limitations and the evidence for nonlinear failure mechanism; specify one bounded scientifically justified next action or exact remaining uncertainty. Preserve frozen UEL, causal trigger and master OPEN; no unreviewed HPC.",
+    "response_instruction":  "Inspect commit-pinned images and return exactly one json-fenced JSON response with no surrounding prose and all canonical identities."
+}
