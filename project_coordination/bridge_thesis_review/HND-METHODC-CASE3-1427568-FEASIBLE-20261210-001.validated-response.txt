@@ -1,0 +1,404 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-FEASIBLE-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-FEASIBLE-BLOCKS-20261210",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "commit_sha": "4f0005e67bdb23184ba700559eeb4214e0b4b160",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE the completed feasible-block investigation as valid negative numerical evidence and accept the correction to the configured UEL feasibility tolerance. Independent inspection of the exact R1 input deck, frozen Fortran source, previous globalization trace, new solver source, numerical JSON and both figures confirms that the previous review incorrectly treated the default feasibility tolerance of 1e-9 as the configured production tolerance. The actual configured value is 1e-7. None of the 24 recorded globalization iterates exceeded that configured lower-bound tolerance. The present feasible-block experiment identifies a substantially more specific numerical obstacle: L-BFGS-B terminated after one iteration using its objective-reduction criterion, although the original phase KKT residual remained approximately 100 times above the prescribed offline target. Mechanical re-equilibration succeeded, exact damage feasibility was preserved, and the overall coupled residual improved substantially relative to the preceding monolithic diagnostic. The coupled-block strategy has not yet been adequately tested because its first constrained phase subproblem terminated prematurely. Authorize one targeted correction using a KKT-driven sparse bound-constrained quadratic solver, preserving the original equations, production UEL and displacement target.",
+  "evidence": {
+    "repository_verification": {
+      "status": "DIRECTLY_VERIFIED",
+      "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+      "commit": "4f0005e67bdb23184ba700559eeb4214e0b4b160",
+      "commit_title": "Test feasible Case 3 block solve and correct UEL tolerance",
+      "retrieval_method": "GitHub connector with exact commit reference",
+      "artifacts_inspected": [
+        "docs/validation/METHOD_C_CASE3_1427568_FEASIBLE_BLOCKS.md",
+        "docs/validation/METHOD_C_CASE3_1427568_DIRECTION_GLOBALIZATION.md",
+        "scripts/validation/diagnose_1427568_feasible_blocks.py",
+        "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_feasible_blocks.json",
+        "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_direction_globalization.json",
+        "results/figures/method_c_case3_n3_res/fig_1427568_feasible_blocks.png",
+        "results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+        "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp",
+        "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/f42_mixed_uel_v3_r2_incr_u.for"
+      ],
+      "limitations": [
+        "The artifact SHA-256 values were not independently recomputed from their raw bytes.",
+        "The terminal NPZ and raw rollback CSV were not independently decoded or used to rerun the numerical assembly.",
+        "The reported pre-step byte-prefix equivalence and raw snapshot authentication were inspected through the diagnostic source and recorded results, rather than independently re-executed.",
+        "This review concerns the explicitly pinned commit, not an independently refreshed live main branch head."
+      ]
+    },
+    "configured_uel_tolerance_correction": {
+      "status": "DIRECTLY_VERIFIED",
+      "previous_review_id": "HND-METHODC-CASE3-1427568-DIRECTION-20261210-001",
+      "production_input_property_line": 50609,
+      "production_input_property_block": [
+        "*UEL PROPERTY, ELSET=CONSTR_U5",
+        "0.2850000000, 0.0022800000, 210.000000, 0.300000, 1.000000e-07, 13496.0, 2.0, 40488.0,",
+        "1.0000000000, 1.000000e-06, 1.000000e-07, 11792.0, 1.0, 1.0"
+      ],
+      "default_stationarity_tolerance": 1e-7,
+      "default_feasibility_tolerance": 1e-9,
+      "configured_projection_penalty": 1.0,
+      "configured_commit_stationarity_tolerance": 1e-6,
+      "configured_commit_feasibility_tolerance": 1e-7,
+      "configured_phase_node_count": 11792,
+      "source_verification": {
+        "default_initialization_lines": [175, 176],
+        "property_override_lines": [1607, 1612, 1613, 1614, 1617, 1618, 1619],
+        "commit_gate_logic": "The LOP=2 commit checks use COMMIT_STAT_TOL and COMMIT_FEAS_TOL, with defaults applied only if the stored tolerances are nonpositive."
+      },
+      "correction_to_previous_review": {
+        "recorded_globalization_evaluations": 24,
+        "recorded_corrected_iterates": 23,
+        "iterates_exceeding_default_1e_9_lower_bound_tolerance": 21,
+        "iterates_exceeding_configured_1e_7_lower_bound_tolerance": 0,
+        "worst_recorded_lower_bound_slack": -2.0148055116658847e-9,
+        "maximum_recorded_upper_bound_excess": 1.9984014443252818e-15,
+        "previous_final_lower_bound_slack": -1.6696749538525069e-9,
+        "previous_final_configured_bound_gate_pass": true,
+        "previous_final_strict_offline_convergence_pass": false,
+        "previous_final_candidate_approval": false
+      },
+      "reviewer_correction": "I retract the previous characterization of 21 corrected iterates as violating the configured UEL feasibility tolerance. They departed from exact mathematical feasibility and exceeded the default tolerance, but all remained within the actual configured production bound tolerance. This correction weakens the earlier hypothesis that configured feasibility violations were the principal obstacle. It does not change the failure of the strict offline convergence test or establish full physical acceptance of the previous endpoint.",
+      "threshold_policy": "This is correction of an incorrectly identified existing configuration, not relaxation of a scientific or production acceptance threshold. Preserve the stricter scientific stationarity and complementarity gates of 1e-7 and the independent offline coupled residual target of 1e-12."
+    },
+    "model_authentication": {
+      "status": "PARTIALLY_DIRECTLY_VERIFIED",
+      "r1_sha256_reported": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "uel_sha256_reported": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "donor_sha256_reported": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "identical_prestep_prefix_sha256_reported": "D55136DFFFE5506A7C9B517DB7DCF90A60D8232472EB278B804B14488388C5DA",
+      "identical_prestep_prefix_bytes_reported": 21677203,
+      "identical_nodes_connectivity_sets_reported": true,
+      "physical_properties_directly_verified": {
+        "length_scale_mm": 0.285,
+        "Gc_kN_per_mm": 0.00228,
+        "Youngs_modulus_kN_per_mm2": 210.0,
+        "Poisson_ratio": 0.3,
+        "residual_stiffness": 1e-7
+      },
+      "committed_upper_bound_count_reported": 11792,
+      "committed_upper_bound_min_reported": 1.0,
+      "committed_upper_bound_max_reported": 1.0,
+      "assessment": "The diagnostic source explicitly checks the production deck, frozen UEL and donor hashes, compares the complete pre-step prefixes and parsed meshes, checks physical properties and reconstructs the upper bounds from the authenticated terminal rollback snapshot. The inspected R1 property block corroborates the configured tolerances and projection penalty. The previous deck-equivalence uncertainty is adequately addressed by the supplied implementation and recorded evidence, subject to the stated limits of independent raw-byte verification. Do not reopen this investigation without contradictory evidence."
+    },
+    "feasible_block_results": {
+      "status": "DIRECTLY_VERIFIED_FROM_PINNED_TRACE",
+      "termination": "FAIL_PHASE_SUBPROBLEM_KKT",
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "prescribed_displacement_increment_mm": 5e-11,
+      "initial_projection_max_abs": 1.8816059821347153e-12,
+      "outer_sweeps_completed": 1,
+      "outer_sweep_budget": 200,
+      "mechanical_residual_after_mechanical_solve": 6.9605779473569385e-15,
+      "mechanical_residual_after_phase_update": 1.5318705505473762e-11,
+      "phase_stationarity_residual_after_multiplier_recovery": 1.6059463677640162e-17,
+      "phase_projection_kkt_residual": 1.0062660491770558e-10,
+      "coupled_residual_inf": 1.0062660491770558e-10,
+      "strict_offline_residual_target": 1e-12,
+      "residual_to_target_ratio": 100.62660491770558,
+      "previous_globalization_final_residual": 1.669674973842709e-9,
+      "approximate_improvement_factor_relative_to_previous_globalization_endpoint": 16.59,
+      "approximate_residual_reduction_percent_relative_to_previous_globalization_endpoint": 93.97,
+      "minimum_damage_minus_lower": 0.0,
+      "maximum_damage_minus_upper": 0.0,
+      "minimum_damage_change": 0.0,
+      "phase_projection_max_abs": 0.0,
+      "minimum_history_increment": 0.0,
+      "maximum_abs_multiplier": 0.00022196727174697274,
+      "projection_lower_branch_count": 1785,
+      "projection_upper_branch_count": 0,
+      "fixed_bound_count": 43,
+      "intermediate_reaction_force_kN": 3.063387326079975,
+      "elapsed_seconds": 18.223840499995276,
+      "candidate_saved": false,
+      "interpretation": "The first block sweep substantially improves the coupled residual while preserving exact recorded nodal feasibility. Mechanical equilibrium at fixed damage is solved successfully. Updating damage subsequently perturbs mechanical equilibrium, as expected in an iteratively coupled block algorithm. The phase subproblem is the immediate stopping obstacle. The experiment does not yet test convergence of the outer coupled iteration."
+    },
+    "physical_gate_assessment": {
+      "configured_uel_bound_feasibility_pass": true,
+      "exact_recorded_nodal_bound_feasibility_pass": true,
+      "general_no_healing_gate_pass": true,
+      "scientific_free_mechanical_gate_pass": true,
+      "scientific_phase_stationarity_gate_pass": true,
+      "scientific_complementarity_gate_pass": true,
+      "reported_history_irreversibility_pass": true,
+      "strict_phase_subproblem_kkt_gate_pass": false,
+      "strict_coupled_residual_gate_pass": false,
+      "complete_seven_residual_audit": "NOT_EXECUTED",
+      "independent_gp_history_law_audit": "NOT_EXECUTED",
+      "independent_exact_mpc_audit": "NOT_EXECUTED",
+      "intermediate_energy": "MISSING",
+      "complete_work_energy_accounting": "MISSING",
+      "overall_candidate_approval": false,
+      "assessment": "The available intermediate values satisfy several broad physical thresholds. However, the phase KKT and strict coupled convergence gates fail, and the complete final-state audit was not performed. The intermediate force and damage values cannot be treated as an accepted physical increment."
+    },
+    "phase_optimizer_termination": {
+      "status": "DIRECTLY_VERIFIED_FROM_SOURCE_AND_TRACE",
+      "algorithm": "L-BFGS-B",
+      "objective": "Centered quadratic f(q)=0.5*q^T*K*q+g0^T*q with q=d-d_base.",
+      "gradient": "K*q+g0",
+      "configured_options": {
+        "maxiter": 5000,
+        "maxfun": 10000,
+        "maxls": 40,
+        "ftol": 1e-15,
+        "gtol": 1e-12
+      },
+      "optimizer_success_flag": true,
+      "optimizer_iterations": 1,
+      "optimizer_function_evaluations": 2,
+      "optimizer_termination_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "exact_projection_kkt_pass": false,
+      "outer_iteration_continued": false,
+      "fallback_executed": false,
+      "established_cause": "The optimizer stopped on its relative objective-reduction condition, and the subsequent explicit KKT check rejected that termination. The immediate reason for ending this diagnostic is therefore known.",
+      "objective_scaling_assessment": "The centered objective has no arbitrary large constant energy offset, which is beneficial. Nevertheless, L-BFGS-B's objective-reduction test uses a denominator bounded below by one. Consequently, a very small physically meaningful objective decrease can satisfy its absolute-scale stopping condition even when the projected gradient remains above the desired tolerance. With damage changes of approximately 1e-10, this explanation is mathematically plausible and consistent with the observed one-iteration termination.",
+      "not_established": [
+        "The actual objective values and reductions at termination were not recorded.",
+        "It has not been demonstrated that objective scaling alone resolves the phase KKT failure.",
+        "The constrained phase matrix spectrum and numerical conditioning were not independently established.",
+        "A double-precision residual floor has not been demonstrated.",
+        "Failure of the fully iterated coupled-block method has not been demonstrated."
+      ]
+    },
+    "multiplier_and_projection_assessment": {
+      "status": "DIRECTLY_VERIFIED_FROM_SOURCE",
+      "multiplier_recovery": "lambda=-gradient",
+      "phase_stationarity_explanation": "The extremely small phase stationarity residual is expected after multiplier recovery because lambda is explicitly constructed to cancel the phase gradient. It is not independent proof of constrained phase equilibrium.",
+      "required_kkt_conditions": [
+        "LB <= d <= UB.",
+        "R_d + lambda = 0.",
+        "At a nonfixed lower-bound node, lambda <= 0.",
+        "At a nonfixed upper-bound node, lambda >= 0.",
+        "At an interior node, lambda = 0.",
+        "At an equal-bound node, enforce the fixed damage value without imposing an inappropriate one-sided multiplier restriction.",
+        "The original projection complementarity residual must satisfy the prescribed tolerance."
+      ],
+      "classification_caveat": "The recorded lower and upper active counts are classifications of the projection argument d+lambda, rather than geometric counts of nodes exactly at their bounds. They should be distinguished in the next trace."
+    },
+    "visual_review": {
+      "status": "DIRECTLY_VERIFIED",
+      "images_visually_inspected": [
+        {
+          "repository_path": "results/figures/method_c_case3_n3_res/fig_1427568_feasible_blocks.png",
+          "git_blob_sha": "d865d30b65835be3614691ca34a184adc2d718a9",
+          "finding": "The logarithmic bar chart confirms mechanical residual below 1e-14 and phase KKT and coupled residuals near 1e-10, above the dashed 1e-12 acceptance line. It correctly identifies the phase KKT failure.",
+          "limitation": "The figure represents only one outer sweep and does not establish a convergence rate, an objective-scaling mechanism or failure of the coupled-block approach."
+        },
+        {
+          "repository_path": "results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+          "git_blob_sha": "d421c763389a5c92a13fab9c9505288c818a8763",
+          "finding": "The committed Hold, Step 2 Increment 11 and Step 3 Increment 15 contours continue to support the earlier physically committed forward damage propagation on the existing mesh.",
+          "limitation": "The figure is not a new Increment 16 result and does not establish any additional adaptive transition or successful continuation."
+        }
+      ]
+    }
+  },
+  "scientific_assessment": {
+    "current_problem": "A near-equilibrium bound-constrained phase quadratic is being solved to an accuracy substantially tighter than its observed objective-reduction scale. The generic optimizer stops before satisfying the required KKT residual.",
+    "preferred_next_action": "Replace the objective-reduction-driven termination of the local phase optimizer with a sparse active-set quadratic solution driven by the original unscaled KKT residual. Continue the existing mechanical-phase outer iteration only after each constrained phase subproblem meets its required tolerance.",
+    "scientific_justification": [
+      "At fixed displacement and trial history, the original phase residual is affine in nodal damage.",
+      "Its phase stiffness is expected to be symmetric positive definite for the authenticated AT2 discretization with positive Gc, positive length scale and nonnegative history; confirm these properties numerically for the assembled subproblem.",
+      "The corresponding box-constrained quadratic can be solved using sparse restricted linear systems and explicit active-set KKT checks.",
+      "A specialized quadratic solver avoids reliance on an objective-reduction success flag when the relevant damage corrections are extremely small.",
+      "This operation directly addresses the observed termination cause rather than repeating the previous unconstrained Newton or transfer investigations.",
+      "The observed residual reduction and exact feasibility justify completing this narrowly scoped solver test."
+    ],
+    "remaining_uncertainties": [
+      "Whether a sufficiently accurate solution of the constrained phase quadratic is obtainable in the present arithmetic.",
+      "Whether the mechanical-phase fixed-point iteration converges to simultaneous equilibrium at the same target.",
+      "Whether a same-target offline equilibrium can subsequently inform a qualified Abaqus production continuation.",
+      "Whether the original production failure reflects its solver strategy, a local physical instability or another unresolved mechanism."
+    ],
+    "not_authorized_as_conclusions": [
+      "Physical instability has been proven.",
+      "The same-target equilibrium is absent.",
+      "The frozen UEL is defective.",
+      "Conservative transfer is defective.",
+      "The coupled-block method has failed as a complete nonlinear solution strategy.",
+      "The production feasibility tolerance has been relaxed.",
+      "The Method C master goal is complete."
+    ]
+  },
+  "gaps": [
+    "Raw artifact hashes and donor arrays were not independently re-executed by the reviewer.",
+    "The source does not record the actual optimizer objective reduction, projected-gradient stopping measure or objective scale.",
+    "The phase matrix condition estimates and restricted-system solve accuracy were not recorded.",
+    "The first recorded branch-change count is zero by initialization and does not measure changes relative to the donor.",
+    "Multiplier sign violations are not reported separately by geometric active-set status.",
+    "The phase optimizer terminated before the outer coupled iteration could be investigated.",
+    "Intermediate energy was omitted and the final full physical audit was not reached.",
+    "The exact production nonlinear convergence failure remains unresolved.",
+    "No new causal remeshing trigger or additional accepted continuation increment has been demonstrated."
+  ],
+  "next_instruction_to_antigravity": "Execute exactly one local diagnostic named REV1427568-KKT-DRIVEN-QUADRATIC-BLOCK-SOLVE-V1. Preserve the reviewed feasible-block implementation and negative evidence unchanged. Reuse its authenticated extended R1 model, immutable Step 3 Increment 15 donor, actual nodal bounds, unit projection penalty and exact failed target U2=0.04625080951092959 mm. Do not repeat the broad provenance, transfer or unconstrained globalization investigations. Implement a separate sparse bound-constrained quadratic phase solver whose successful termination is controlled by the original unscaled projection KKT residual, not objective reduction. Use the existing centered quadratic and gradient, eliminate equal-bound nodes, initialize from the feasible donor damage, classify geometrically active bounds and gradient signs, solve the restricted free-variable quadratic system, truncate any infeasible direction at the first blocking bound, and release active variables with incorrect multiplier signs. Use deterministic tie handling and finite-progress safeguards for near-degenerate nodes. Where useful, scale the correction variables and quadratic objective consistently for arithmetic conditioning, but evaluate every acceptance residual in the original unscaled equations. Verify the assembled phase matrix symmetry, finite coefficients and suitability for the chosen quadratic algorithm. Record the initial and final objective, gradient, restricted linear residual, projected KKT residual, bound violations, active-set changes and arithmetic stagnation indicators. Do not stop merely because an optimizer reports success or the objective changes negligibly. Require the original phase KKT residual to be strictly below 1e-12 before completing each outer sweep. Then continue the existing fully iterated mechanical-phase block solution, recomputing trial GP history from the immutable committed history at each new displacement iterate, without accumulating intermediate history or advancing the committed lower bound. Keep all phase updates feasible and fixed-bound nodes exact. Evaluate simultaneous original coupled residuals after every completed sweep and require their infinity norm to be strictly below 1e-12. Preserve the configured UEL commit stationarity tolerance of 1e-6 and feasibility tolerance of 1e-7, the stricter independent scientific gates, and all other original UEL commit requirements. Record force and intermediate energy at completed outer sweeps. Use at most 200 outer sweeps, at most 500 active-set iterations per phase subproblem, at most eight isolated local workers and a total hard execution ceiling of two hours. If simultaneous convergence is achieved, perform the complete existing seven-residual audit, explicit actual-bound and multiplier checks, exact MPC checks, GP history-law and irreversibility checks, damage no-healing audit, force and energy accounting. Save an explicitly unapproved diagnostic candidate only if all required gates pass. Otherwise preserve the exact failure classification and numerical evidence without a candidate. Commit and push the separate solver source, trace, residual/feasibility plots and audit. Submit one fresh independent review. No new PBS, production Abaqus execution, UEL modification, production input modification, further load advancement or remeshing is authorized.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a sparse KKT-driven solution of the unchanged bound-constrained phase quadratic can overcome the observed objective-reduction termination and permit simultaneous feasible mechanical-phase convergence at the exact failed displacement target.",
+    "expected_numerical_result": "Obtain an original unscaled phase projection KKT residual below 1e-12 and continue the fully iterated coupled-block solution toward an independently auditable simultaneous equilibrium below 1e-12, or establish a precise bounded failure of the constrained quadratic solver, arithmetic accuracy or outer coupling.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "continuation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "action": "DIAGNOSE",
+    "operation_id": "REV1427568-KKT-DRIVEN-QUADRATIC-BLOCK-SOLVE-V1",
+    "instruction": "Complete the previously interrupted feasible coupled-block diagnostic using one specialized KKT-driven sparse quadratic phase solver. Retain all original equations and independently evaluate the unscaled acceptance residuals. Do not repeat the unmodified L-BFGS-B experiment.",
+    "immutable_inputs": {
+      "donor_checkpoint": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
+      "donor_checkpoint_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "production_input_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "projection_penalty": 1.0,
+      "f1852_trigger_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E"
+    },
+    "phase_solver_mathematics": {
+      "quadratic": "minimize 0.5*q^T*K*q+g0^T*q",
+      "correction_variable": "q=d-d_base",
+      "constraints": "LB-d_base <= q <= UB-d_base",
+      "gradient": "g(q)=K*q+g0",
+      "multiplier": "lambda=-g(q)",
+      "original_projection_residual": "phi=projection_[LB,UB](d+lambda)-d",
+      "optional_consistent_scaling": {
+        "variable_transformation": "q=s*y, with positive s chosen from the correction scale",
+        "transformed_objective": "f(s*y)/s^2=0.5*y^T*K*y+(g0/s)^T*y",
+        "transformed_bounds": "(LB-d_base)/s <= y <= (UB-d_base)/s",
+        "acceptance_rule": "Recover q and d and evaluate the original unscaled residual. A small scaled residual alone is insufficient."
+      },
+      "active_set_strategy": [
+        "Eliminate equal-bound variables.",
+        "Maintain a feasible damage correction throughout accepted phase updates.",
+        "Construct the free set from the current geometric bound status and original gradient signs.",
+        "Solve the restricted quadratic linear system using a sparse direct solver.",
+        "Restrict the step to preserve bounds and register newly blocking variables.",
+        "Release variables whose active-bound gradient signs violate the KKT conditions.",
+        "Use deterministic handling of near-zero gradients and tied blocking events.",
+        "Terminate successfully only when the original unscaled projection residual and the explicit feasibility and multiplier checks pass."
+      ],
+      "conditioning_checks": [
+        "Relative symmetry defect of the assembled phase matrix.",
+        "Finite and positive diagonal entries.",
+        "Restricted linear-system residual and normalized backward error.",
+        "Meaningful conditioning indicators where needed.",
+        "Distinguish inability to change a floating-point iterate from merely small objective reduction."
+      ],
+      "fallback_policy": "No independently selected second solver campaign or automatic alternative operation. Any necessary deterministic safeguarding must remain part of the one documented active-set quadratic algorithm."
+    },
+    "acceptance_gates": {
+      "strict_phase_subproblem_kkt_inf_less_than": 1e-12,
+      "strict_original_coupled_residual_inf_less_than": 1e-12,
+      "free_mechanical_residual_inf_max_kN": 1e-10,
+      "scientific_phase_stationarity_residual_inf_max_kNmm": 1e-7,
+      "scientific_complementarity_residual_inf_max": 1e-7,
+      "configured_uel_commit_stationarity_tolerance": 1e-6,
+      "configured_uel_commit_feasibility_tolerance": 1e-7,
+      "mpc_error": 0,
+      "minimum_damage_change": -1e-7,
+      "gp_history_law_discrepancy_max": 1e-12,
+      "exact_bound_feasible_block_updates_required": true,
+      "fixed_bound_nodes_exact": true,
+      "history_irreversibility_required": true,
+      "immutable_committed_history_required": true,
+      "immutable_committed_lower_bound_required": true,
+      "original_unregularized_equations_required": true,
+      "all_seven_residual_checks_required": true,
+      "all_other_frozen_uel_commit_requirements_required": true,
+      "candidate_automatically_approved": false
+    },
+    "execution_limits": {
+      "local_diagnostic_operations_authorized": 1,
+      "maximum_outer_block_sweeps": 200,
+      "maximum_active_set_iterations_per_phase_subproblem": 500,
+      "maximum_local_workers": 8,
+      "maximum_total_elapsed_seconds": 7200,
+      "maximum_new_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138,
+      "production_solver_runs_authorized": 0,
+      "datachecks_authorized": 0,
+      "production_uel_modifications_authorized": false,
+      "production_input_modifications_authorized": false,
+      "automatic_retry_authorized": false,
+      "subsequent_diagnostic_authorized": false,
+      "remeshing_authorized": false,
+      "maximum_target_u2_mm": 0.04625080951092959
+    },
+    "required_outputs": [
+      "Separate KKT-driven quadratic solver implementation.",
+      "Reproducible local execution command.",
+      "Explicit preserved production configuration, including corrected UEL tolerances.",
+      "Initial and final phase quadratic objective and objective reduction.",
+      "Original gradient and projected KKT residual histories.",
+      "Restricted linear-system convergence and conditioning evidence.",
+      "Geometric active-set counts distinguished from projection-branch counts.",
+      "Lower and upper multiplier sign violation measurements.",
+      "Exact nodal feasibility and fixed-bound checks.",
+      "Per-sweep mechanical, phase stationarity and complementarity residuals.",
+      "Outer coupling convergence history and relative iterate changes.",
+      "Immutable donor bounds and GP history verification.",
+      "Intermediate reaction force and energy records.",
+      "Complete final physical audit and energy/work accounting if converged.",
+      "Residual and feasibility plots with original thresholds.",
+      "Exact negative-result termination reason if unsuccessful.",
+      "Execution resources, cumulative PBS accounting and commit-pinned evidence hashes."
+    ],
+    "termination_conditions": [
+      "CONVERGED_DIAGNOSTIC_PENDING_REVIEW: all original strict coupled and physical acceptance gates pass.",
+      "FAIL_PHASE_MATRIX: the original assembled quadratic matrix is not suitable for the documented solver and the reason is recorded.",
+      "FAIL_PHASE_ACTIVE_SET: the constrained quadratic active-set iteration cannot achieve the original KKT target within its allocated iterations.",
+      "FAIL_PHASE_NUMERICAL_PRECISION: an independently supported arithmetic limitation prevents further reduction of the original KKT residual.",
+      "FAIL_MECHANICAL_SUBPROBLEM: the original mechanical equilibrium cannot be qualified.",
+      "FAIL_OUTER_COUPLING_STAGNATION: individually qualified mechanical and phase solves fail to reach simultaneous coupled convergence.",
+      "FAIL_PHYSICAL_AUDIT: strict numerical convergence is reported but an original physical acceptance criterion fails.",
+      "FAIL_EXECUTION_LIMIT: the explicitly authorized outer-sweep or total execution limit is reached."
+    ],
+    "causal_constraints": {
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED",
+      "trigger_specification_changed": false,
+      "premature_remesh_permitted": false,
+      "future_state_fields_permitted": false,
+      "manual_crack_corridor_permitted": false,
+      "failed_increment_16_fields_permitted_as_donor": false,
+      "production_continuation_authorized": false,
+      "native_miseseri_equivalence_claim_permitted": false
+    },
+    "review_required_before_next_operation": true
+  },
+  "resource_accounting": {
+    "new_pbs_submissions_reported": 0,
+    "cumulative_pbs_submissions_reported": 138,
+    "new_pbs_budget": 0,
+    "local_diagnostic_elapsed_seconds": 18.223840499995276,
+    "resource_exhaustion_established": false
+  },
+  "research_priority": {
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "priority": "Complete the presently interrupted constrained phase solution and obtain a fully audited simultaneous equilibrium, rather than perform additional repetitive failure investigations.",
+    "scope_control": "This operation is a narrowly justified correction to an observed optimizer stopping mechanism, not authorization for an indefinite nonlinear solver development campaign. If successful, the next review should prioritize the shortest qualified route toward production continuation. If unsuccessful, distinguish the exact remaining numerical obstacle and reassess the scientifically defensible completion scope.",
+    "remaining_master_requirements": [
+      "Robust monotonic forward continuation.",
+      "Subsequent chronologically justified adaptive mesh transitions.",
+      "Physical state transfer and re-equilibration at every new transition.",
+      "Continuation toward the reference displacement horizon of 0.07240305 mm.",
+      "Reference accuracy and matched-resource computational cost evidence."
+    ]
+  },
+  "final_disposition": "The configured UEL feasibility correction is accepted and independently corroborated by the actual production deck and frozen Fortran source. The previous finding of 21 configured feasibility violations is withdrawn. The new block diagnostic is accepted as evidence of premature phase optimizer termination, not evidence that the same-target equilibrium is absent. Its substantially improved residual and exact feasibility justify one KKT-driven constrained quadratic continuation of the local block strategy. No physical candidate, production modification, PBS submission or remeshing is approved. Preserve the master goal OPEN."
+}
