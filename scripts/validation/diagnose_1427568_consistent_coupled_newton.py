@@ -469,9 +469,9 @@ try:
             else:
                 FD = (Fp - F0v) / h
             errs = {}
-            for rname, (r0, r1) in ROWS.items():
-                rv = Jf[r0:r1, c0:c1] @ dv[c0:c1]
-                fe = FD[r0:r1] - rv
+            for rname, (r0, re) in ROWS.items():
+                rv = Jf[r0:re, c0:c1] @ dv[c0:c1]
+                fe = FD[r0:re] - rv
                 rel = float(np.max(np.abs(fe))) / max(float(np.max(np.abs(rv))) if len(rv) else 0.0, 1e-300)
                 absm = float(np.max(np.abs(fe)))
                 well = bool(len(rv) and float(np.max(np.abs(rv))) >= RES_SCALE)
