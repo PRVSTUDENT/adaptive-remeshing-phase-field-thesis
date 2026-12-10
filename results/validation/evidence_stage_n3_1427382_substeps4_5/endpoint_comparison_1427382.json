@@ -1,0 +1,103 @@
+{
+  "single_step_archive": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_candidate.npz",
+  "single_step_sha256": "2200688FE59C222326CEBB9323231741CDDFC2E1F265B75AE15523CD15FB8390",
+  "single_step_recomputed_residual_inf": 6.794911855401153e-15,
+  "u2_mm": 0.045636140991636376,
+  "displacement": {
+    "max_abs_diff_mm": 0.000566779293847304,
+    "l2_diff_mm": 0.0014174030872975943,
+    "normalized_l2_diff": 0.00040739315465037875
+  },
+  "reaction": {
+    "five_step_rf2_kN": 3.0460389793220974,
+    "single_step_rf2_kN": 3.046927240896423,
+    "abs_diff_kN": -0.0008882615743255329,
+    "rel_diff_pct": -0.029152700543784608
+  },
+  "damage": {
+    "max_abs_nodal_diff": 0.007707513256811405,
+    "max_abs_nodal_diff_node_id": 1006252,
+    "max_abs_nodal_diff_coords_mm": [
+      14.359099375,
+      69.630817425
+    ],
+    "vol_weighted_rms_diff_full_domain": 4.6192831188067756e-05,
+    "vol_weighted_rms_diff_crack_window_11_17_68_72": 0.0008046728289330399,
+    "cumulative_max_growth_from_hold_5step": 0.22405477332426982,
+    "cumulative_max_growth_from_hold_1step": 0.21702699671737125
+  },
+  "gp_history": {
+    "max_abs_diff": 0.2966284643472481,
+    "vol_weighted_rms_diff_full_domain": 0.0003455850195065715
+  },
+  "connected_front": {
+    "five_step_tip_x_mm": 14.5337866375,
+    "single_step_tip_x_mm": 14.5337866375,
+    "tip_diff_mm": 0.0,
+    "five_step_connected_count": 551,
+    "single_step_connected_count": 550,
+    "common_connected_count": 550,
+    "only_in_5step_count": 1,
+    "only_in_1step_count": 0,
+    "local_tip_elem_max_diameter_mm": 0.20511888085015081,
+    "local_tip_elem_min_diameter_mm": 0.1025594404250757
+  },
+  "energy": {
+    "five_step_e_elas_kNmm": 0.0695047321631816,
+    "single_step_e_elas_kNmm": 0.06952500057840334,
+    "e_elas_diff_kNmm": -2.0268415221735836e-05,
+    "five_step_e_frac_kNmm": 0.01434102826607382,
+    "single_step_e_frac_kNmm": 0.014319575419786549,
+    "e_frac_diff_kNmm": 2.1452846287271093e-05,
+    "five_step_e_total_kNmm": 0.08384576042925543,
+    "single_step_e_total_kNmm": 0.0838445759981899,
+    "e_total_diff_kNmm": 1.184431065531788e-06,
+    "rel_e_total_diff_pct": 0.0014126507903830994,
+    "five_step_cum_rp_work_kNmm": 0.001520483585273221,
+    "single_step_rp_work_kNmm": 0.0015209298228279079,
+    "work_diff_kNmm": -4.462375546869426e-07,
+    "five_step_cum_defect_kNmm": -1.6694943392390506e-05,
+    "single_step_defect_kNmm": -1.5064274772171775e-05,
+    "five_step_cum_defect_vs_work_pct": -1.0980022115392014,
+    "single_step_defect_vs_work_pct": -0.9904648160664207,
+    "five_step_cum_defect_vs_de_pct": -1.0860770613861614,
+    "single_step_defect_vs_de_pct": -0.9807508242192475,
+    "moving_boundary_work_channel_check": {
+      "upper_hole_max_abs_u1_mm": 0.0,
+      "lower_hole_max_abs_u_mm": 0.0,
+      "rp_captures_all_dirichlet_work": true
+    }
+  },
+  "pdas_active_sets": {
+    "note": "5-step terminal active set depends on its own step-4 lower bound d_4; also reported under common Hold lower bound d_0 for like-for-like comparison.",
+    "five_step_under_step4_lb": {
+      "fixed": 42,
+      "lower": 1797,
+      "upper": 0,
+      "free": 9953
+    },
+    "five_step_under_hold_lb": {
+      "fixed": 38,
+      "lower": 1869,
+      "upper": 4,
+      "free": 9881
+    },
+    "single_step_under_hold_lb": {
+      "fixed": 38,
+      "lower": 1868,
+      "upper": 4,
+      "free": 9882
+    },
+    "nodes_differing_under_hold_lb": 83
+  },
+  "diagnostic_screening_thresholds": {
+    "rel_rf2_diff_le_1pct": true,
+    "max_nodal_d_diff_le_0p02": true,
+    "vol_rms_d_full_le_0p005": true,
+    "vol_rms_d_window_le_0p005": true,
+    "rel_total_energy_diff_le_1pct": true,
+    "tip_diff_le_max_local_elem_diam": true,
+    "tip_diff_le_min_local_elem_diam": true
+  },
+  "all_screens_pass": true
+}
