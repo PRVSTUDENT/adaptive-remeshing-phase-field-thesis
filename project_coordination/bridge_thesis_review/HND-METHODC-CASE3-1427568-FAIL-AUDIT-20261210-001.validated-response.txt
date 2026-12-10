@@ -1,0 +1,408 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-FAIL-AUDIT-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-AUDIT-20261210",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "4ae5e1e7c259b64dfbd7f78e351c4ebaf4c0c1c2",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Approve the failed-run forensic findings and one bounded zero-PBS diagnostic, with an important correction to the interpretation of the serialized lower-bound arrays. Direct inspection of the frozen Fortran UEL establishes that LOP2_COMMIT snapshots contain the UPDATED lower bound for the next increment, not the lower bound against which the just-completed increment was solved. Consequently, the reported differences of 0.150223 at Hold and 0.053525 in subsequent increments are not intrinsically evidence of incorrect lower-bound transfer, healing or state corruption. They are consistent with the implemented lower-bound advancement rule. However, the current independent residual reconstruction uses this updated lower bound when auditing the preceding equilibrium problem, which is a temporal bookkeeping mismatch that must be corrected. The production failure itself is characterized by repeated nonlinear damage/multiplier convergence difficulties, cutbacks to the minimum increment and eventual divergence. The exact underlying numerical mechanism remains unresolved. The inspected damage and force-front images substantiate partial fixed-mesh fracture propagation. No frozen F1852 Cycle-4 trigger was detected within the committed Step-3 trajectory. Do not remesh prematurely, authorize a new PBS job or approve the terminal state as a production continuation donor.",
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "qstat_xf_1427568.txt",
+      "finding": "Job 1427568.mmaster02 executed once using one CPU, finished with Exit_status=1, consumed 321 seconds CPU and 330 seconds walltime, and reported peak scheduler memory of 1544724 KB. The requested eight-hour walltime and 16 GB allocation were not exhausted. Resource exhaustion is not the observed termination mechanism."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_msg.txt",
+      "finding": "The MSG reports 28 attempted increments in its analysis summary, 15 automatic cutbacks, 245 equilibrium iterations and equation-solver passes, 72 negative-eigenvalue warnings, zero additional line-search residual evaluations and two termination errors. The final explicit error is TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "production_1427568_scientific_audit.json",
+      "finding": "The audit records 27 UEL-committed states: one Hold, eleven Step-2 increments and fifteen Step-3 increments. FIL record Step 3 Increment 16 is explicitly excluded because it has no corresponding UEL commit. The terminal committed physical displacement is 0.04625080946092959 mm, reconstructed reaction force is 3.0633873227723365 kN, and connected element-mean damage front is x=14.743682278125 mm."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "production_1427568_scientific_audit.json: prefix comparison",
+      "finding": "The committed audit reports zero serialized differences in displacement, nodal damage and quad/triangle GP histories at Hold and Step-2 Increment 11 relative to qualification job 1427503. This supports deterministic reproduction of the qualified prefix, subject to the source-data and residual-audit limitations identified below."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "uel_commit_rollback_audit.csv",
+      "finding": "The committed event log contains 27 LOP2_COMMIT entries, rollback/restoration events and no recorded LOP2_REJECT_COUPLED_GATE entry. The final failed Increment 16 has rollback evidence but no accepted commit. Trial-state excursions outside admissible damage bounds occurred during unsuccessful attempts, including Step-3 Increments 5, 7 and 8. Such trial excursions are not equivalent to committed healing or committed damage-bound violations."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "uel_u5_state_audit.csv",
+      "finding": "The UEL pre-update commit audit reports small accepted-state complementarity and assembled stationarity residuals. Near termination, the active-lower population varies substantially: 1924 at Step-3 Increment 9, 1998 at Increment 10, 2107 at Increment 11, 1934 at Increment 12, 2019 at Increment 13, 1984 at Increment 14 and 2041 at Increment 15. This supports investigation of active-set switching and degeneracy rather than additional mesh refinement without a trigger."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "fig_1427568_damage_comparison.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4ae5e1e7c259b64dfbd7f78e351c4ebaf4c0c1c2/results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+      "finding": "The commit-pinned PNG was retrieved and visually inspected. The three panels show Hold, Step-2 Increment 11 and Step-3 Increment 15 using the same mesh and a common element-mean damage scale from zero to one. The damaged band extends progressively to the right while remaining visibly inside the locally refined region. The image supports incremental fixed-mesh fracture growth but cannot establish pointwise irreversibility, exact mesh-size inequalities or equilibrium."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "fig_1427568_force_front.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4ae5e1e7c259b64dfbd7f78e351c4ebaf4c0c1c2/results/figures/method_c_case3_n3_res/fig_1427568_force_front.png",
+      "finding": "The commit-pinned force-front PNG was retrieved and visually inspected. Step 3 shows increasing prescribed tensile displacement, a generally increasing reaction force, discrete connected-front advancement and a small terminal force reduction. It does not show the sustained displacement reversal previously observed under Riks. The curve terminates substantially before the intended displacement target. Neither the small terminal force reduction nor the negative-eigenvalue warnings establishes a physical loss of stability."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/audit_1427568_dc_ext_r1_solve.py",
+      "finding": "The implementation joins FIL states to unique UEL commit identities and excludes uncommitted FIL records. It uses current committed nodal damage to evaluate F1852 and partitions the chronology using the first Step-3 trigger only. However, the script reconstructs the residual problem using the current LOP2 snapshot's already-updated lower bound. This requires correction before treating the reconstructed seven-residual PASS as an independent audit of the actual pre-update equilibrium equations."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "tests/unit/test_1427568_trigger_scope.py",
+      "finding": "The inspected tests verify that pre-Step-3 trigger flags do not initiate quarantine and that C2 requires membership in the newly connected element set rather than all connected elements. These tests are relevant but do not independently establish numerical correctness of the actual production-state marking results or complete future-quarantine coverage."
+    }
+  ],
+  "quantitative_assessment": {
+    "terminal_status": "PARTIAL_NONLINEAR_CONVERGENCE_FAILURE",
+    "accepted_uel_commits": 27,
+    "accepted_step3_commits": 15,
+    "failed_uncommitted_increment": {
+      "step": 3,
+      "increment": 16
+    },
+    "hold_u2_mm": 0.045136140991636375,
+    "step2_terminal_u2_mm": 0.045636140991636376,
+    "step3_terminal_u2_mm": 0.04625080946092959,
+    "step3_target_u2_mm": 0.050636140991636376,
+    "achieved_step3_displacement_increment_mm": 0.000614668469293213,
+    "requested_step3_displacement_increment_mm": 0.005,
+    "step3_displacement_completion_percent": 12.29336938586426,
+    "remaining_to_step3_target_mm": 0.004385331530706786,
+    "step2_terminal_tip_x_mm": 14.5337866375,
+    "step3_terminal_tip_x_mm": 14.743682278125,
+    "step3_connected_crack_advance_mm": 0.209895640625,
+    "hold_to_terminal_connected_crack_advance_mm": 0.384582903125,
+    "terminal_rf2_kn": 3.0633873227723365,
+    "terminal_internal_energy_kn_mm": 0.08574049906635117,
+    "maximum_reported_free_mechanical_residual_kn": 5.05729971789215e-11,
+    "minimum_reported_consecutive_committed_damage_change": -3.110645074855256e-11,
+    "maximum_reported_gp_history_law_difference": 5.684341886080802e-14,
+    "reported_saved_rollback_pairs": 18,
+    "reported_saved_rollback_pairs_passed": 18,
+    "energy_accountability": {
+      "cumulative_rp_work_kn_mm": 0.0033991152636544775,
+      "cumulative_internal_energy_change_kn_mm": 0.0034319171657613556,
+      "work_minus_energy_change_kn_mm": -0.000032801902106878184,
+      "work_minus_energy_change_mj": -0.032801902106878184,
+      "relative_defect_percent_using_rp_work": -0.965,
+      "interpretation": "Approximately negative 0.965 percent relative to accumulated RP work. This is a useful diagnostic magnitude, not proof of complete energy balance. The assumption that RP work accounts for all external work channels and the variational consistency of the hybrid model remain unverified."
+    }
+  },
+  "lower_bound_review": {
+    "finding_id": "REV1427568-LB-SEMANTICS-01",
+    "classification": "CONFIRMED_TEMPORAL_BOOKKEEPING_MISMATCH_IN_POSTPROCESSING",
+    "production_uel_corruption_established": false,
+    "source": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/f42_mixed_uel_v3_r2_incr_u.for",
+    "source_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "source_evidence": [
+      {
+        "lines": "1639-1687",
+        "finding": "U5 initialization distinguishes LB_0 from the incremental-mode physical damage baseline D_BASE_0. SV_NODE_LB_COMMITTED is initialized from SVARS(1), while SV_NODE_D_COMMITTED is initialized from the physical damage baseline SVARS(7). These are distinct physical quantities and need not be equal initially."
+      },
+      {
+        "lines": "1702-1749",
+        "finding": "The active-set constraint uses LB_CUR=SV_NODE_LB_COMMITTED while reconstructing physical damage and multiplier from the initialized baseline plus incremental Abaqus variables."
+      },
+      {
+        "lines": "325-356",
+        "finding": "The LOP2 coupled commit gate evaluates damage feasibility, assembled phase stationarity and complementarity using the lower bound that existed before accepting the current increment."
+      },
+      {
+        "lines": "412-432",
+        "finding": "After passing the coupled commit gate, the UEL advances the stored lower bound using the accepted damage, capped at the upper bound. The accepted raw damage and multiplier are then committed."
+      },
+      {
+        "lines": "465-471",
+        "finding": "The LOP2_COMMIT snapshot is emitted after the committed lower-bound update."
+      },
+      {
+        "lines": "1919-1921",
+        "finding": "The snapshot emitter writes the committed damage and the already-updated committed lower-bound array as separate fields."
+      }
+    ],
+    "actual_update_rule": "For an accepted increment n, LB_post[n] = min(UB[n], max(LB_pre[n], D_comm[n])). For the following increment, LB_pre[n+1] = LB_post[n], assuming no explicitly authorized change of bounds.",
+    "correct_residual_reconstruction": "For state n, reconstruct the accepted equilibrium using D_comm[n], Lambda_comm[n], U[n], previous committed GP history and LB_pre[n]. At Hold, LB_pre is the transferred conservative initialized lower bound. At later increments, it is the immediately preceding LOP2 snapshot's post-update lower bound.",
+    "incorrect_current_comparison": "The current audit compares LB_post[n] with the previous committed damage and uses LB_post[n] in residual reconstruction for increment n. The expected difference can be of the same magnitude as the accepted damage increase, particularly at Hold where the initialized conservative bound and equilibrated damage differ.",
+    "reported_discrepancies": {
+      "hold_max_abs_difference": 0.15022316833843352,
+      "maximum_later_difference": 0.05352529768784464,
+      "maximum_later_difference_location": "Step-3 Increment 4",
+      "interpretation": "These magnitudes are compatible with expected lower-bound advancement. Their exact pointwise consistency with the update rule still requires the raw-array recurrence audit. They must not be reported as established lower-bound mapping errors."
+    },
+    "additional_audit_issue": {
+      "source": "scripts/validation/audit_1427568_dc_ext_r1_solve.py",
+      "lines": "231-259 and 294-335",
+      "finding": "The audit loads the distinct initialized d_eq and lb_mapped_conservative arrays, but initializes d_prev_full from lb_init. Therefore, the first reported damage change is relative to the mapped lower bound, not necessarily relative to the actual initialized UEL committed physical damage.",
+      "required_correction": "Initialize the previous physical damage from d_init and maintain an independent previous lower-bound array from lb_init. Report damage irreversibility relative to each quantity separately."
+    },
+    "scientific_consequence": "The production UEL's source-level commit gate and existing event logs remain meaningful evidence. Nevertheless, the independently reconstructed phase-field complementarity and feasibility results must be recomputed against the correct temporal bounds before claiming full independent seven-residual validation. The discrepancy does not justify modifying the frozen UEL or weakening damage irreversibility."
+  },
+  "failure_mechanism_review": {
+    "immediate_failure": "Nonlinear equilibrium iteration failure followed by a requested increment reduction below the prescribed minimum Step-3 time increment of 1e-8.",
+    "minimum_physical_displacement_increment_mm": 5e-11,
+    "first_observed_step3_cutback": "Step-3 Increment 1, which subsequently converged.",
+    "onset_of_more_serious_trial_excursions": "Step-3 Increment 5 and subsequent failed attempts, with large trial damage-bound violations documented by the rollback log.",
+    "onset_of_near_stagnation": "Following Step-3 Increment 9 at U2=0.04625080163616763 mm, accepted physical displacement advances only about 7.82e-9 mm through Increment 15.",
+    "final_increment_evidence": {
+      "step": 3,
+      "increment": 16,
+      "initial_time_increment": 1e-8,
+      "observed_problem_dofs": [
+        {
+          "node": 1006171,
+          "dof": 3,
+          "finding": "Repeated large phase-field corrections, including approximately 2.657e-4 during equilibrium iteration 6."
+        },
+        {
+          "node": 1006171,
+          "dof": 4,
+          "finding": "Corresponding large constraint-equation residuals during unsuccessful iterations."
+        },
+        {
+          "node": 1001795,
+          "dof": 2,
+          "finding": "Intermittent mechanical residual concentration coupled to the unsuccessful phase-field updates."
+        },
+        {
+          "node": 1006252,
+          "dof": 3,
+          "finding": "Residual concentration during equilibrium iteration 4."
+        },
+        {
+          "node": 3514,
+          "dof": 4,
+          "finding": "Repeated moment-labelled residuals under the Abaqus rotation-field convergence controls."
+        }
+      ],
+      "interpretation": "DOF 3 and DOF 4 are the phase-field and multiplier-related variables in this formulation, even though Abaqus labels their convergence quantities using displacement and rotation terminology. The MSG shows intermittent force-equilibrium convergence followed by renewed phase-field/multiplier residual growth. This is more specific evidence of a coupled nonlinear convergence difficulty than a general statement that the fracture model became unstable."
+    },
+    "leading_hypotheses": [
+      {
+        "rank": 1,
+        "hypothesis": "PDAS active-set switching or near-degenerate complementarity conditions interacting with the undamped global Newton iterations and strict Abaqus convergence checks.",
+        "status": "INFERRED",
+        "support": "Strong active-lower population fluctuations, recurrent DOF 3 and DOF 4 residual spikes, vanishing accepted displacement increments and zero additional line-search evaluations."
+      },
+      {
+        "rank": 2,
+        "hypothesis": "Ill-conditioning or inconsistency of the coupled tangent near the evolving active-set transition.",
+        "status": "INFERRED",
+        "support": "Large phase-field corrections for extremely small imposed displacement changes and recurring negative-eigenvalue warnings. The actual tangent spectrum, directional consistency and condition estimates have not yet been established."
+      },
+      {
+        "rank": 3,
+        "hypothesis": "A local equilibrium branch transition that is difficult to follow with the existing production Newton strategy.",
+        "status": "UNRESOLVED",
+        "support": "A small terminal reaction-force reduction and progressive cutbacks are compatible with this hypothesis but do not distinguish it from algorithmic active-set oscillation."
+      }
+    ],
+    "physical_instability_proven": false,
+    "state_transfer_corruption_proven": false,
+    "insufficient_mesh_resolution_established_as_failure_cause": false,
+    "hpc_resource_exhaustion_established": false,
+    "recommendation": "Do not blindly reduce the minimum increment further. The analysis is already accepting physical displacement increments of only 5e-11 mm. Additional cutbacks without addressing the nonlinear mechanism are unlikely to provide a useful production strategy."
+  },
+  "f1852_trigger_review": {
+    "decision": "ACCEPT_NO_TRIGGER_FINDING_FOR_OBSERVED_COMMITTED_TRAJECTORY",
+    "status": "SUPPORTED_BY_INSPECTED_CODE_AND_COMMITTED_AUDIT",
+    "frozen_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E",
+    "evaluated_step3_states": 15,
+    "trigger_logic": "C1 OR C2 OR C3",
+    "C1": {
+      "triggered": false,
+      "finding": "No reported intersection between intrinsic damage-core elements and the no-halo marked set within the committed Step-3 states."
+    },
+    "C2": {
+      "triggered": false,
+      "maximum_reported_newly_connected_h_eq_over_l0": 0.39248499426446143,
+      "threshold": 0.5,
+      "finding": "The maximum ratio remains below the frozen threshold. The implementation uses connected membership relative to the Hold front set. This reference-set convention must remain explicit; it is not identical to detecting only membership newly added since the immediately preceding accepted increment. The distinction does not alter the present no-trigger conclusion because the reported maximum connected ratio is itself below 0.50."
+    },
+    "C3": {
+      "triggered": false,
+      "maximum_reported_new_no_halo_mark_count": 10,
+      "threshold_operator": ">",
+      "threshold_count": 25,
+      "finding": "Ten new no-halo marks do not satisfy the frozen prospective scheduling criterion."
+    },
+    "chronology": {
+      "failed_increment_16_excluded": true,
+      "first_trigger_detected": false,
+      "post_trigger_quarantine_count": 0,
+      "future_state_use_detected_in_inspected_code": false,
+      "limitation": "The marking metrics were inspected rather than independently regenerated from the complete raw solver data. The committed no-trigger result is supported, not a universal proof that every future displacement state remains adequately resolved."
+    },
+    "cycle4_remesh_authorized": false,
+    "trigger_threshold_change_authorized": false,
+    "terminal_state_donor_approved": false,
+    "original_769_halo_membership": "MISSING",
+    "native_miseseri_equivalence_claimed": false
+  },
+  "gaps": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "severity": "SCIENTIFIC_AUDIT_CORRECTION_REQUIRED",
+      "finding": "The reconstructed residual audit uses post-commit lower bounds rather than the pre-commit bounds of the solved problem.",
+      "required_action": "Correct the audit's temporal indexing in a separate versioned diagnostic artifact while preserving the original failed-run audit."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "severity": "SCIENTIFIC_AUDIT_CORRECTION_REQUIRED",
+      "finding": "The initial physical damage reference is populated from lb_init rather than d_init.",
+      "required_action": "Distinguish initialized physical damage, mapped lower bound, pre-increment bound, committed damage and post-increment bound throughout the corrected diagnostic."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The raw FIL, rollback snapshot and ODB-derived source hashes and complete array-level comparisons are documented. The bulky raw sources remain outside Git. Their raw-byte SHA-256 identities, full residual reconstruction and every rollback pair were not independently re-executed by this reviewer."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The terminal NPZ identity and contents are described by the committed audit. The binary NPZ itself was not independently decoded during this review. Its existence and reported hash do not constitute donor qualification."
+    },
+    {
+      "status": "MISSING",
+      "finding": "Actual active-set membership changes, local multiplier and slack values, and coupled tangent conditioning at the problematic nodes during the final failed Newton sequence have not yet been reconstructed."
+    },
+    {
+      "status": "MISSING",
+      "finding": "An independent existence test for an admissible equilibrium immediately beyond the failed displacement level is not yet available."
+    }
+  ],
+  "bounded_diagnostic_authorization": {
+    "diagnostic_id": "REV1427568-LB-AWARE-PDAS-FAILURE-REPLAY-V1",
+    "scope": "ONE_LOCAL_ZERO_PBS_DIAGNOSTIC",
+    "scientific_purpose": "Determine whether the apparent lower-bound discrepancy is fully explained by the implemented post-commit update and whether a correctly initialized damped monolithic PDAS solve can cross the immediate failed production increment.",
+    "resource_limits": {
+      "new_pbs_submissions": 0,
+      "cumulative_pbs_before": 138,
+      "cumulative_pbs_after": 138,
+      "local_diagnostic_walltime_limit_hours": 2,
+      "maximum_local_workers": 4,
+      "maximum_local_newton_corrections": 100,
+      "automatic_retry": false,
+      "production_multicore_qualification_required": false,
+      "note": "The local resource limits apply only to this bounded diagnostic. They do not impose a new research-wide resource restriction."
+    },
+    "immutable_inputs": {
+      "production_job": "1427568.mmaster02",
+      "input_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "terminal_state_npz_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "frozen_trigger_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E"
+    },
+    "procedure": [
+      {
+        "stage": 1,
+        "name": "Correct temporal bound reconstruction",
+        "instruction": "Reopen the authenticated raw committed snapshots and initialized state. For all 27 commits, distinguish LB_pre, LB_post, D_previous and D_current. Verify LB_post equals min(UB,max(LB_pre,D_current)) node by node and that each next LB_pre is the previous LB_post. Recompute the seven-residual audit using the actual pre-increment lower bounds. Compare the reconstructed feasibility, stationarity and complementarity quantities with the UEL pre-update commit summaries. Use d_init rather than lb_init for the first physical-damage comparison."
+      },
+      {
+        "stage": 2,
+        "name": "Localize the terminal nonlinear difficulty",
+        "instruction": "Using the same verified mesh and corrected bound chronology, inspect the physical node identities and coordinates corresponding to the problematic MSG nodes, particularly 1006171, 1001795, 1006252 and 3514. Record damage, multiplier, lower and upper slack, projection argument, active branch and neighboring element membership for Step-3 Increments 9 through 15. Distinguish duplicate or constrained node identities from physical mesh nodes."
+      },
+      {
+        "stage": 3,
+        "name": "One bounded local failed-increment replay",
+        "instruction": "Only if the corrected bound recurrence and terminal-state validation pass, use the existing damped monolithic offline solver on the unchanged N3_EARLY_R1 mesh. Initialize displacement, physical damage, multiplier, updated lower bound and GP history from the authenticated Step-3 Increment 15 committed state. First evaluate the residual at unchanged displacement. Then attempt exactly one incremental solve at the failed Increment 16 prescribed displacement using the existing line-search and rollback protections. Derive the target from full-precision production increment information; the nominal increase is 5e-11 mm, giving approximately U2=0.04625080951092959 mm. Do not initialize from the uncommitted FIL state. Stop after convergence, an identified admissibility failure, 100 corrections or the local walltime limit. Do not proceed to further displacement targets under this authorization."
+      }
+    ],
+    "measurable_completion_checks": {
+      "all_27_bound_recurrences_audited": true,
+      "bound_recurrence_tolerance": "Expect exact numerical equality where identical serialized operands are used. Investigate discrepancies beyond 1e-14 rather than clipping or silently replacing values.",
+      "maximum_free_mechanical_residual_kn": 1e-10,
+      "maximum_stationarity_residual_kn_mm": 1e-7,
+      "maximum_complementarity_residual": 1e-7,
+      "maximum_mpc_error": 0,
+      "minimum_committed_damage_change": -1e-7,
+      "maximum_gp_history_law_difference": 1e-12,
+      "history_irreversibility_required": true,
+      "rollback_integrity_required": true,
+      "active_set_diagnostics_required": true,
+      "work_energy_accountability_required": true,
+      "new_production_donor_approval": false
+    },
+    "interpretation_of_possible_outcomes": {
+      "bound_recurrence_pass_and_local_replay_converges": "Supports the interpretation that the lower-bound discrepancy was an audit bookkeeping issue and demonstrates existence of a numerically admissible local continuation state under the offline damped solver. This would motivate a separately reviewed production Newton globalization or convergence-control qualification. It would not yet prove production Abaqus equivalence.",
+      "bound_recurrence_pass_and_local_replay_fails": "The lower-bound bookkeeping explanation is supported, but local continuation remains unresolved. Use the actual residual, active-set and tangent evidence to distinguish poor globalization from tangent or branch difficulties. Do not infer physical instability solely from another nonlinear failure.",
+      "bound_recurrence_fails": "Stop before the local replay. Identify the first violating node, commit and exact bound values, and determine whether the discrepancy originates from initialization, parser mapping, serialization or committed-state evolution.",
+      "terminal_residual_audit_fails_with_correct_pre_bound": "Do not approve the terminal state. Localize the first failed corrected residual check and reconcile it with the original UEL pre-update commit gate."
+    }
+  },
+  "execution_authorization": {
+    "authorization_scope": "LOCAL_DIAGNOSTIC_ONLY",
+    "new_pbs_authorized": 0,
+    "maximum_cumulative_pbs_for_this_review": 138,
+    "production_continuation_authorized": false,
+    "production_restart_authorized": false,
+    "terminal_state_donor_approved": false,
+    "remesh_authorized": false,
+    "uel_modification_authorized": false,
+    "production_input_modification_authorized": false,
+    "acceptance_threshold_relaxation_authorized": false,
+    "f1852_threshold_modification_authorized": false,
+    "automatic_retry_authorized": false
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with REV1427568-LB-AWARE-PDAS-FAILURE-REPLAY-V1 as one bounded local zero-PBS diagnostic. Preserve the original job, audit, frozen UEL and F1852 trigger specification. The key source-level finding is that the LOP2 snapshot lower bound is the updated bound for the NEXT increment. Correct the temporal bookkeeping in the independent audit rather than treating the reported 0.150223 and 0.053525 differences as established physical defects. Reconstruct the correct pre-increment lower bounds and initial physical damage, verify all 27 lower-bound recurrences and recompute the existing seven-residual checks. Inspect the phase-field and multiplier variables at the problematic terminal MSG nodes and the active-set changes through Step-3 Increment 15. If these checks pass, execute one local damped monolithic replay of the failed Increment 16 target from the authenticated last committed state, using the existing offline solver, unchanged constitutive equations and no more than 100 Newton corrections. Record residual histories, branch changes, line-search trials, damage and history irreversibility, rollback integrity, reaction force and energy. Do not submit PBS, remesh, change the frozen UEL, reduce irreversibility constraints or use the uncommitted FIL state. Use at most four isolated local workers and a two-hour total diagnostic limit. Commit and push a corrected bound-chronology audit, per-node failure localization, replay result and concise numerical evidence. Dispatch one independent review identifying whether the next justified production correction is nonlinear globalization, tangent/active-set treatment or another specifically demonstrated mechanism. Cumulative PBS remains exactly 138.",
+  "instruction": "DIAGNOSE. The immediate priority is a correctly time-indexed lower-bound and PDAS failure replay, not another production submission or premature remeshing. Preserve all scientific gates and keep the master goal OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the serialized lower-bound discrepancies are fully explained by the UEL post-commit advancement rule, and whether a correctly initialized damped monolithic PDAS replay can obtain an admissible equilibrium at the immediate failed production Increment 16 displacement.",
+    "expected_numerical_result": "Produce a corrected pre-bound versus post-bound recurrence and seven-residual audit across all 27 committed states, localize the terminal phase-field and multiplier convergence difficulty, and, conditional on successful state validation, perform one bounded offline damped Newton replay of the immediate failed increment. Establish a supported numerical outcome without modifying production physics or submitting any PBS job. Cumulative PBS remains 138.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "continuation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "master_goal_status": "OPEN",
+    "action": "DIAGNOSE",
+    "immediate_stage": "REV1427568-LB-AWARE-PDAS-FAILURE-REPLAY-V1",
+    "next_review_required": true,
+    "on_diagnostic_success": "Prepare the smallest scientifically justified production nonlinear-solver qualification for independent review, prioritizing an appropriate globalization strategy if supported by the replay. Do not automatically submit a job.",
+    "on_diagnostic_failure": "Preserve the first exact failed acceptance condition and propose a targeted corrective operation based on the observed mechanism, without repeating unrelated completed investigations.",
+    "on_future_valid_f1852_trigger": "Only after a valid chronological trigger and independent donor acceptance, prepare the next causal adaptive mesh, conservative state transfer and fixed-displacement re-equilibration.",
+    "remaining_master_objectives": [
+      "Resolve the production nonlinear continuation difficulty.",
+      "Extend monotonic fracture propagation beyond the current partial horizon.",
+      "Perform further causal adaptive cycles when indicated by the frozen F1852 driver.",
+      "Complete the required Case 3 tensile loading horizon.",
+      "Establish reference-response accuracy and measured end-to-end computational cost.",
+      "Publish independently reviewed numerical and visual evidence."
+    ],
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "deadline_waives_scientific_gates": false
+  },
+  "response_contract_validation": {
+    "protocol_identity_preserved": true,
+    "correlation_identity_preserved": true,
+    "task_identity_preserved": true,
+    "canonical_rules_identity_preserved": true,
+    "canonical_policy_identity_preserved": true,
+    "goal_identity_preserved": true,
+    "master_goal_status_present": true,
+    "next_instruction_present": true,
+    "next_operation_object_present": true,
+    "next_operation_all_eight_base_fields_present": true,
+    "causal_evidence_status": "PLANNED",
+    "verified_causal_provenance_object_conditionally_required": false,
+    "execution_authorization_is_bounded": true,
+    "response_format": "SINGLE_JSON_OBJECT",
+    "actual_controller_validation": "REQUIRED_ON_RECEIPT"
+  }
+}
