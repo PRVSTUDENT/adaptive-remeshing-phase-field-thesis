@@ -4736,3 +4736,7 @@ Validated FEASIBLE-20261210-001 APPROVE / OPEN accepted the configured 1e-7 UEL 
 ## 10 December: KKT-driven phase solver hit iteration limit
 
 Validated FEASIBLE review authorized one local KKT-driven block diagnostic. Initial zero-blocking-step implementation failure preserved; deterministic blocking activation was repaired locally and rerun within the same bounded diagnostic. Phase KKT reduced 1.01366e-10 to 8.80453e-12 but stayed above 1e-12 at 500 iterations; final active classifications alternate and update size ~8.67e-19. No completed outer sweep, physical candidate or PBS. Forced-blocker release behavior is an implementation limitation requiring review. See docs/validation/METHOD_C_CASE3_1427568_KKT_BLOCKS.md. Cumulative PBS 138; master OPEN.
+
+## 10 December: KKT review transport blocked
+
+Handoff HND-METHODC-CASE3-1427568-KKT-20261210-001 was published with a validated trigger header via the guarded publisher. The bridge returned matching outer status ERROR / RESPONSE_WATCH_CANCELLED; no independent scientific decision was received. The original request archive and error response remain intact; no resend. User was asked to check Muse for an existing response. Resume by reconciling this same correlation and validating the outer and inner response; do not treat transport ERROR as approval. Master goal OPEN and no further PBS is authorized.
