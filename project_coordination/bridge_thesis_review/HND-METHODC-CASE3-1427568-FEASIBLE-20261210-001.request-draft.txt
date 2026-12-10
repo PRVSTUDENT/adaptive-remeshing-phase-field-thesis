@@ -1,0 +1,60 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+    "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id":  "HND-METHODC-CASE3-1427568-FEASIBLE-20261210-001",
+    "task_id":  "METHOD-C-CASE3-1427568-FEASIBLE-BLOCKS-20261210",
+    "title":  "Case 3 feasible block phase KKT failure and configured tolerance correction",
+    "commit_sha":  "4f0005e67bdb23184ba700559eeb4214e0b4b160",
+    "research_contract":  {
+                              "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                              "expected_numerical_result":  "Independently inspect model authentication, configured tolerance correction and failed phase solve; recommend one bounded next action without unreviewed PBS or production changes.",
+                              "indicator_role":  "METHOD_C_DRIVER",
+                              "method":  "METHOD_C",
+                              "indicator_type":  "F1852_MEASURED_DRIVER",
+                              "causal_evidence_status":  "PLANNED",
+                              "operation":  "method_c_phase3_forward_propagation",
+                              "numerical_uncertainty":  "Can the constrained phase quadratic meet the original KKT tolerance, and was premature termination caused by objective scaling rather than the absence of an equilibrium?"
+                          },
+    "review_artifacts":  [
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4f0005e67bdb23184ba700559eeb4214e0b4b160/docs/validation/METHOD_C_CASE3_1427568_FEASIBLE_BLOCKS.md",
+                                 "repository_path":  "docs/validation/METHOD_C_CASE3_1427568_FEASIBLE_BLOCKS.md",
+                                 "sha256":  "96341594B85EF1EA91039BB0AABA8549CE3C172CFCE4628B93CD740419928E57"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4f0005e67bdb23184ba700559eeb4214e0b4b160/docs/validation/METHOD_C_CASE3_1427568_DIRECTION_GLOBALIZATION.md",
+                                 "repository_path":  "docs/validation/METHOD_C_CASE3_1427568_DIRECTION_GLOBALIZATION.md",
+                                 "sha256":  "25FB1670133944675B845B6A6F9639A2A273830EB5B6B5433EE51B0D7EFE3DA2"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4f0005e67bdb23184ba700559eeb4214e0b4b160/scripts/validation/diagnose_1427568_feasible_blocks.py",
+                                 "repository_path":  "scripts/validation/diagnose_1427568_feasible_blocks.py",
+                                 "sha256":  "8AF6429BF59690663471959BB289719E3A8992D598BF815FB8C57635947C36CD"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4f0005e67bdb23184ba700559eeb4214e0b4b160/results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_feasible_blocks.json",
+                                 "repository_path":  "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_feasible_blocks.json",
+                                 "sha256":  "B8E6A338C7A137C88EF5F9E42F76A420EB409F0CC33DA2559404676BF403FECA"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4f0005e67bdb23184ba700559eeb4214e0b4b160/results/figures/method_c_case3_n3_res/fig_1427568_feasible_blocks.png",
+                                 "repository_path":  "results/figures/method_c_case3_n3_res/fig_1427568_feasible_blocks.png",
+                                 "sha256":  "69D6758A9074999195753B33E7F5AB26DE14446032DFC8537A2FADF5A691166F"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4f0005e67bdb23184ba700559eeb4214e0b4b160/results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+                                 "repository_path":  "results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+                                 "sha256":  "65D8B33F29F3B364640420934A1F9855C74055BB9313BE4D9B5D54BAFD3AFA52"
+                             },
+                             {
+                                 "url":  "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/4f0005e67bdb23184ba700559eeb4214e0b4b160/models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/f42_mixed_uel_v3_r2_incr_u.for",
+                                 "repository_path":  "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/f42_mixed_uel_v3_r2_incr_u.for",
+                                 "sha256":  "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+                             }
+                         ],
+    "prior_review":  "Validated HND-METHODC-CASE3-1427568-DIRECTION-20261210-001 APPROVE / OPEN authorized one feasible coupled-block diagnostic.",
+    "correction":  "The preceding review request incorrectly stated a 1e-9 frozen feasibility limit. The actual R1 U5 PROPS(11)=1e-7 overrides the UEL default 1e-9; therefore the prior final slack -1.669675e-9 was within the configured UEL feasibility limit, although the 1e-12 coupled residual target was not met. Please revise the previous assessment that 21 iterates exceeded the configured limit.",
+    "results":  "R1 input hash 49AF2689, UEL 244B5A2C; pre-step prefix matches earlier deck byte-for-byte; all 11792 actual committed upper bounds=1; PEN_C=1, PROPS(10)=1e-6 and PROPS(11)=1e-7. Initial projection max 1.88161e-12; free mechanical residual 6.96e-15. L-BFGS-B ended after one iteration reporting objective reduction success, but exact projection KKT and coupled norm 1.00627e-10 \u003e 1e-12; stopped FAIL_PHASE_SUBPROBLEM_KKT. No fallback or candidate. Intermediate energy was not recorded. No PBS, cumulative 138.",
+    "request":  "Inspect figure, source and all numerical evidence including actual property overrides and earlier correction; assess feasibility, exact KKT and termination cause, and propose at most one bounded next diagnostic if justified. Do not equate optimizer success with KKT convergence or authorize production changes without fresh review. Master goal OPEN.",
+    "response_instruction":  "Inspect the commit-pinned images and return exactly one json-fenced JSON response with no surrounding prose and all canonical identities."
+}
