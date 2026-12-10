@@ -1,0 +1,60 @@
+{
+  "schema": "CASE3_N3_EARLY_R1_DC_EXT_CHRONOLOGICAL_F1852_TRIGGER_SPEC_V1",
+  "frozen_before_solve_release": true,
+  "mesh_input": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/PK_C3_N3_EARLY_R1_INCR_U_DC_EXT.inp",
+  "mesh_input_sha256": "39B306D02CAC8D144AAAFC5D6AEF9FDC19CF1A418315276037C1DC834BCF705B",
+  "f1852_driver_parameters": {
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "selected_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+    "native_miseseri_equivalence_claimed": false,
+    "l0_mm": 0.285,
+    "h_bg_mm": 2.0,
+    "d_core": 0.5,
+    "d_proc": 0.1,
+    "d_noise": 0.01,
+    "core_factor": 2.5,
+    "process_factor": 1.2,
+    "element_size_measure": "h_eq = sqrt(area)",
+    "causal_halo_radius_mm": 3.0,
+    "halo_h_target_mm": 0.1425
+  },
+  "baseline_hold_reference": {
+    "source_job": "1427503.mmaster02 Step-1 Inc 1",
+    "marked_no_halo_eids": [],
+    "marked_no_halo_count": 0,
+    "core_ge_0p5_eids_count": 607,
+    "marked_3mm_halo_only_count": 233,
+    "marked_3mm_total_count": 233
+  },
+  "baseline_step2_terminal": {
+    "source_job": "1427503.mmaster02 Step-2 Inc 11",
+    "marked_no_halo_eids": [
+      8451,
+      8481,
+      8482,
+      8485
+    ],
+    "marked_no_halo_count": 4,
+    "core_ge_0p5_eids_count": 633,
+    "core_marked_violation_count": 0,
+    "marked_3mm_halo_only_count": 243,
+    "marked_3mm_total_count": 247,
+    "connected_tip_x_mm": 14.5337866375,
+    "fine_core_band_h_eq_le_0p5_max_x_mm": 15.344580663541668
+  },
+  "chronological_trigger_rule": {
+    "evaluation_scope": "Every accepted Step-3-Continue increment in chronological order using causal state through t_k only (no lookahead)",
+    "conditions_evaluated": {
+      "C1_intrinsic_core_violation": "count(seed_core_elements_ge_05 & marked_no_halo) > 0",
+      "C2_connected_front_under_resolved_entry": "any newly connected broken (d_mean >= 0.5) element has h_eq / l0 > 0.50 (e.g., front exits fine <=0.50 band max_x=15.34458 mm)",
+      "C3_prospective_transition_expansion": "count(marked_no_halo - baseline_hold_marked_no_halo) > 25 (prospective operational scheduling threshold, not intrinsic F1852 formula)"
+    },
+    "trigger_logic": "TRIGGER_CYCLE4 = C1 OR C2 OR C3",
+    "safety_precedence": "C3 never overrides an earlier C1 or C2 hit. If C2 triggers after entry into an under-resolved transition element, preserve both the triggered state and the immediately preceding accepted state as candidate causal donors.",
+    "halo_bookkeeping_policy": "Record both authentic frozen N3_EARLY_R1 candidate donor markings (zero lookahead) and separate reconstructable Cycle-3 set counts without ever relabeling missing original 769-element historical IDs."
+  },
+  "historical_gap_preserved": {
+    "original_769_halo_membership": "MISSING"
+  }
+}

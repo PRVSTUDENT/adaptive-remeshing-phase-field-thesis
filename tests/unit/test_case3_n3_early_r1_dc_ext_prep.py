@@ -57,3 +57,51 @@ def test_dc_ext_manifest_admission_and_audit():
     assert audit["manifest_sha256"] == man_sha.upper()
     assert audit["prefix_bytes_exact_match"] is True
     assert audit["pbs_submissions_consumed"] == 0
+
+
+def test_dc_ext_r1_fix_preserves_1427563_and_removes_duplicate_file_format():
+    r1_dir = EXT_DIR / "r1"
+    r1_inp = r1_dir / "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp"
+    r1_man = r1_dir / "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_AUTHORIZATION.json"
+    fail_dir = REPO_ROOT / "results" / "validation" / "evidence_stage_n3_1427563_dc_ext_dc_fail"
+    diag = json.loads((fail_dir / "dc_ext_1427563_failure_diagnosis.json").read_text(encoding="utf-8"))
+    assert diag["pbs_job_id"] == "1427563.mmaster02"
+    assert diag["pbs_metrics"]["exit_status"] == 1
+    assert diag["root_cause"]["defect_type"] == "DUPLICATE_STEP_LEVEL_FILE_FORMAT_ASCII"
+
+    src_bytes = SRC_INP.read_bytes()
+    r1_bytes = r1_inp.read_bytes()
+    assert r1_bytes[: len(src_bytes)] == src_bytes
+    suffix = r1_bytes[len(src_bytes) :].decode("ascii")
+    assert "*FILE FORMAT" not in suffix
+    assert "*NODE FILE, FREQUENCY=1" in suffix
+    assert "N_RP, 2, 2, 5.500000000000000e-03" in suffix
+
+    full_r1_lines = r1_bytes.decode("ascii").splitlines()
+    file_fmt = [ln for ln in full_r1_lines if ln.strip().upper().startswith("*FILE FORMAT")]
+    assert len(file_fmt) == 1
+
+    batch, man_sha, _ = gate.validate_manifest(str(r1_man), root=REPO_ROOT)
+    assert batch["max_submissions"] == 2
+    assert batch["automatic_retry"] is False
+    assert batch["submission_authorized"] is False
+    assert batch["jobs"][0]["id"] == "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC"
+    assert batch["jobs"][1]["id"] == "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1"
+    r1_audit = json.loads((fail_dir / "n3_early_r1_dc_ext_r1_preparation_audit.json").read_text(encoding="utf-8"))
+    assert r1_audit["manifest_sha256"] == man_sha.upper()
+    assert r1_audit["lines_removed_vs_1427563_inp"] == 1
+
+
+def test_dc_ext_prospective_trigger_spec_frozen():
+    spec_path = (
+        REPO_ROOT
+        / "results"
+        / "validation"
+        / "evidence_stage_n3_1427503_dc_qual_solve"
+        / "n3_early_r1_dc_ext_f1852_trigger_spec.json"
+    )
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    assert spec["frozen_before_solve_release"] is True
+    assert spec["chronological_trigger_rule"]["trigger_logic"] == "TRIGGER_CYCLE4 = C1 OR C2 OR C3"
+    assert spec["baseline_step2_terminal"]["source_job"] == "1427503.mmaster02 Step-2 Inc 11"
+    assert spec["baseline_step2_terminal"]["marked_no_halo_count"] == 4

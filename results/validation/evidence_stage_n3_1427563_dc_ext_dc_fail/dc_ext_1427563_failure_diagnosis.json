@@ -1,0 +1,53 @@
+{
+  "schema": "CASE3_1427563_DC_EXT_DC_FAILURE_DIAGNOSIS_V1",
+  "pbs_job_id": "1427563.mmaster02",
+  "pbs_job_name": "M1_MC_C3_N3_EARLY_R1_DC_EXT_DC",
+  "reservation_id": "RES-M1C3-N2-8FC27570F1C3-M1_MC_C3_N3_EARLY_R1_DC_EXT_DC",
+  "attempt_id": "n2_dc_1427563.mmaster02",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext",
+  "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/M1_MC_C3_N3_EARLY_R1_DC_EXT_AUTHORIZATION.json",
+  "manifest_sha256": "8FC27570F1C3F7263F94687D746BE26B887FCCA11DE18E7A18392070DA333AFD",
+  "inp_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/PK_C3_N3_EARLY_R1_INCR_U_DC_EXT.inp",
+  "inp_sha256": "39B306D02CAC8D144AAAFC5D6AEF9FDC19CF1A418315276037C1DC834BCF705B",
+  "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+  "cumulative_pbs_submissions": 136,
+  "pbs_metrics": {
+    "job_state": "F",
+    "exit_status": 1,
+    "exec_host": "mnode099/2",
+    "cput": "00:00:12",
+    "walltime": "00:00:18",
+    "mem_kb": 344772,
+    "vmem_kb": 186260
+  },
+  "compilation_and_license": {
+    "ifort_compiled": true,
+    "abaqus_version": "Abaqus 2023",
+    "flexnet_server": "license4.imfd.tu-freiberg.de",
+    "uel_linked": true
+  },
+  "root_cause": {
+    "stage": "Analysis Input File Processor (pre)",
+    "fatal_error_count": 2,
+    "defect_type": "DUPLICATE_STEP_LEVEL_FILE_FORMAT_ASCII",
+    "first_occurrence_line_in_inp": 177146,
+    "duplicate_occurrence_line_in_inp": 177195,
+    "dat_error_lines": [
+      "***ERROR: THE FORMAT OF THE FILE OUTPUT CANNOT BE CHANGED ONCE IT IS SET (LINE IMAGE: *FILE FORMAT, ASCII)",
+      "***ERROR: ZERO INCREMENT FILE OUTPUT CANNOT BE CHANGED ONCE IT IS SET FOR A GIVEN ANALYSIS (LINE IMAGE: *FILE FORMAT, ASCII)"
+    ],
+    "explanation": "Step-1-Hold (line 177146) already sets *FILE FORMAT, ASCII, and Step-2-Advance (lines 177157-177180) intentionally omits *FILE FORMAT, ASCII while keeping *NODE FILE, FREQUENCY=1. stage_case3_n3_early_r1_dc_ext.py erroneously included *FILE FORMAT, ASCII inside Step-3-Continue (line 177195), causing Abaqus pre to fail with 2 fatal errors."
+  },
+  "model_size_verified": {
+    "elements": 38784,
+    "nodes": 11793,
+    "variables": 47169
+  },
+  "remediation": {
+    "revision": "R1",
+    "preserve_1427563_artifacts": true,
+    "change_description": "Remove only the duplicate *FILE FORMAT, ASCII directive from Step-3-Continue so Step-3-Continue matches Step-2-Advance (*NODE FILE, FREQUENCY=1; U, RF), while preserving the byte-exact 1427503 Step-1-Hold + Step-2-Advance prefix, frozen UEL 244B5A2C..., loading schedule, tolerances, and convergence controls.",
+    "staged_r1_dir": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1",
+    "remote_r1_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext_r1"
+  }
+}
