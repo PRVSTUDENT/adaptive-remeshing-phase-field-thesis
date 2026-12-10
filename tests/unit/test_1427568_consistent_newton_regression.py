@@ -107,5 +107,29 @@ class TestSourceCorrectionsPresent(unittest.TestCase):
         self.assertNotIn('seen_states.add((hashlib.sha256(np.round(x, 12)', src)
 
 
+class TestR04BranchMaskClassification(unittest.TestCase):
+    """Behavioral test of the branch-classification principle (R04): aggregate
+    counts must not mask different Gauss-point branch membership; equality-within-
+    roundoff must classify as switching, not active."""
+
+    def test_equal_counts_different_membership_distinguished(self):
+        def mask_bytes(active, switching):
+            return active.astype(np.uint8).tobytes() + switching.astype(np.uint8).tobytes()
+        a = np.array([True, False, True, False])
+        b = np.array([False, True, True, False])
+        s = np.array([False, False, False, False])
+        self.assertEqual(int(a.sum()), int(b.sum()))            # equal aggregate counts
+        self.assertNotEqual(mask_bytes(a, s), mask_bytes(b, s))  # different membership
+
+    def test_nonsmooth_switching_vs_active(self):
+        psi_p = np.array([1.0, 1.0])
+        hb = np.array([1.0, 2.0])
+        active = psi_p > hb
+        switching = (psi_p <= hb) & (psi_p >= hb - 1e-14 * np.maximum(1.0, np.abs(psi_p)))
+        self.assertFalse(bool(active[0]))       # equality is NOT strict-active
+        self.assertTrue(bool(switching[0]))     # equality-within-roundoff IS switching
+        self.assertFalse(bool(switching[1]))    # below floor -> inactive
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

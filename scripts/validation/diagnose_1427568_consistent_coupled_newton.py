@@ -331,6 +331,18 @@ def save():
         json.dumps(_san(out), indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 wall_deadline = start_wall + LIM['maximum_wall_seconds']
+import threading
+def _hard_watchdog(deadline):
+    while time.monotonic() < deadline:
+        time.sleep(0.5)
+    try:
+        out['status'] = 'FAIL_EXECUTION_LIMIT'; out['execution_limit_which'] = 'WALL_WATCHDOG'
+        save()
+    except Exception:
+        pass
+    import os as _os
+    _os._exit(3)
+threading.Thread(target=_hard_watchdog, args=(wall_deadline,), daemon=True).start()
 nodes_p = np.asarray(nids)[pidx]
 try:
     # ================= STAGE A: predecessor reproduction (hard gate, F07) =================
@@ -844,7 +856,26 @@ finally:
     out['assembly_calls_used'] = assembly_calls[0]
     out['coupled_linear_solves_used'] = linear_solves[0]
     out['preflight_solves_used'] = preflight_solves[0] if 'preflight_solves' in dir() else None
+    out['immutable_inputs_unchanged_final'] = (
+        sha(r1) == IMMUTABLE['production_deck_sha256']
+        and sha(uel) == IMMUTABLE['frozen_uel_sha256']
+        and sha(donor_npz) == IMMUTABLE['committed_increment15_donor_sha256'])
     out['committed_history_immutable_final'] = bool(np.array_equal(hq0, z['hq']) and np.array_equal(ht0, z['ht']))
-    save()
+    manifest_path = ev / 'increment16_1427568_consistent_coupled_newton_r2_manifest.json'
+    out['manifest'] = str(manifest_path)
+    save()   # finalize evidence JSON (includes manifest path) BEFORE hashing
+    try:
+        manifest = {
+            'task_id': out.get('task_id'), 'status': out.get('status'),
+            'evidence_json_sha256': sha(ev / 'increment16_1427568_consistent_coupled_newton_r2.json'),
+            'immutable_inputs_unchanged_final': out.get('immutable_inputs_unchanged_final'),
+            'assembly_calls_used': out.get('assembly_calls_used'),
+            'coupled_linear_solves_used': out.get('coupled_linear_solves_used'),
+            'preflight_solves_used': out.get('preflight_solves_used'),
+            'elapsed_seconds': out.get('elapsed_seconds'), 'cpu_seconds': out.get('cpu_seconds'),
+        }
+        manifest_path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    except Exception:
+        pass
     print('RESULT', out['status'], '| newton_iters', len(out['newton_trace']), '| solves', out.get('coupled_linear_solves_used', linear_solves[0]),
           '| assembly_calls', assembly_calls[0], '| trials', out.get('backtracking_trials_used', 0), flush=True)
