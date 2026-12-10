@@ -90,6 +90,9 @@ def test_dc_ext_r1_fix_preserves_1427563_and_removes_duplicate_file_format():
     r1_audit = json.loads((fail_dir / "n3_early_r1_dc_ext_r1_preparation_audit.json").read_text(encoding="utf-8"))
     assert r1_audit["manifest_sha256"] == man_sha.upper()
     assert r1_audit["lines_removed_vs_1427563_inp"] == 1
+    whole_proof = json.loads((fail_dir / "r1_whole_file_single_deletion_proof.json").read_text(encoding="utf-8"))
+    assert whole_proof["exact_single_substitution_match"] is True
+    assert whole_proof["deleted_bytes"] == 20
 
 
 def test_dc_ext_prospective_trigger_spec_frozen():

@@ -1,0 +1,223 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-N3EARLYR1-DC-EXT-R1-20261210-001",
+  "task_id": "METHOD-C-CASE3-FULL-HORIZON-DC-EXT-20261210",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "a0ad154ebcb41b8148592416233efee6caee3d57",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Independent inspection of the pinned GitHub commit confirms that job 1427563 failed during Abaqus input preprocessing because of the duplicate *FILE FORMAT, ASCII directive. The inspected original and R1 input-deck step definitions differ by the removal of that duplicate directive, while preserving the displacement schedule, output requests and nonlinear controls. The isolated R1 manifest and PBS scripts implement an appropriately bounded technical remediation. Approve immediate execution of the single R1 DATACHECK_BOOTSTRAP through the sanctioned execution controller, subject to mandatory live preflight. The dependent SOLVE remains explicitly unreleased. The failure does not establish a new physical state-transfer, phase-field or nonlinear convergence defect.",
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Pinned GitHub commit",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/a0ad154ebcb41b8148592416233efee6caee3d57",
+      "finding": "The commit is accessible and contains the R1 remediation bundle, preserved failure evidence, prospective F1852 trigger specification, preparation generator and associated regression tests."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_DC_dat.txt",
+      "finding": "The archived Abaqus DAT contains two fatal errors associated with the duplicate *FILE FORMAT, ASCII directive: the file output format cannot be changed after being set, and zero-increment file output cannot be changed after being set for a given analysis."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "qstat_and_pbs_1427563.txt and PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_DC_exec_record.json",
+      "finding": "Archived scheduler and execution records identify job 1427563.mmaster02, Exit_status=1, job_state=F, CPU time 12 seconds, walltime 18 seconds, memory 344772 KB, run_count=1 and zero accepted increments. The execution record confirms that the solver process exited and descendants were verified dead. This was a preprocessing failure, not a failed fracture equilibrium iteration."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Original and R1 input-deck step definitions",
+      "finding": "Direct comparison of the retrieved input-deck tails confirms that Step-1-Hold retains *FILE FORMAT, ASCII, Step-2-Advance omits it, and corrected Step-3-Continue omits it. All three retain *NODE FILE, FREQUENCY=1 and U, RF. The inspected step definitions preserve UNSYMM=YES, displacement and rotation convergence controls, boundary conditions and prescribed loading."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/stage_case3_n3_early_r1_dc_ext_r1.py",
+      "finding": "The preparation generator checks the qualified prefix, predecessor input and frozen UEL hashes before staging. It appends the corrected Step-3 block to the qualified prefix, checks prefix-byte equality and verifies the single remaining file-format directive. The generator does not intentionally modify constitutive physics."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_AUTHORIZATION.json",
+      "finding": "The manifest specifies the sanctioned mode1-case3-methodc-incr-u-v1 adapter, distinct R1 scratch directory, historical cumulative PBS count 136, maximum two submissions, one submission per named job, automatic_retry=false and a DATACHECK_BOOTSTRAP dependency for SOLVE. All submission authorization fields are initially false and require the existing admission mechanism.",
+      "declared_manifest_sha256": "531BA9957FF495E17A2EA4C17106D8497D588170D4E85E7924A90E3B8CCE9F46"
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC.pbs",
+      "finding": "The datacheck script requests 1 CPU, 16 GB and one hour, disables scheduler reruns, checks the input and UEL hashes, requires an authoritative reservation binding, uses an isolated attempt directory and produces an authenticated datacheck receipt through the execution guard. Its internal walltime guard is 3300 seconds."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1.pbs",
+      "finding": "The dependent solve script requests 1 CPU, 16 GB and eight hours, with 7200 seconds of accepted-increment inactivity protection and an internal 28500-second walltime guard. Before invoking Abaqus, it verifies the datacheck receipt, reservation binding, scientific review, manifest identity and expected input and UEL hashes. Inspection of this script does not constitute authorization to execute it."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "n3_early_r1_dc_ext_f1852_trigger_spec.json",
+      "declared_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E",
+      "finding": "The specification establishes prospective chronological evaluation using only the accepted state and earlier information. C1 is an intrinsic core-resolution violation, C2 is connected crack entry into an element with h_eq/l0 greater than 0.50, and C3 is a prospective transition-expansion scheduling threshold. The trigger is C1 OR C2 OR C3, with no later criterion overriding an earlier trigger. Native MISESERI equivalence is explicitly not claimed. Missing historical halo membership remains identified as missing."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "tests/unit/test_case3_n3_early_r1_dc_ext_prep.py",
+      "finding": "The inspected regression tests cover the qualified prefix, frozen UEL identity, corrected file-format occurrence, manifest limits, named job identities and frozen trigger configuration. The test implementations were inspected; their execution was not independently repeated."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": ".agents/scripts/bridge_research_policy.json",
+      "finding": "The pinned policy identifies METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 as the active goal and permits method_c_phase3_forward_propagation. Historical campaign limits must not be substituted for the current Case 3 bounded admission."
+    }
+  ],
+  "gaps": [
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The preparation audit reports full input-prefix byte equality, exactly one removed line, frozen UEL SHA-256 parity and successful manifest validation. Direct inspection corroborates the relevant input-deck tails and generator logic, but the complete approximately 21.68 MB input decks were not independently rehashed or exhaustively byte-differenced during this review.",
+      "required_action": "Before submission, verify that removing precisely the duplicate Step-3 *FILE FORMAT, ASCII line from the predecessor deck produces the exact R1 deck bytes. Reconfirm all staged hashes through the existing execution controller. The generator's line-count assertions alone are not a complete whole-file single-deletion proof."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "Remote 7/7 SHA-256 parity, zero active jobs, successful DryRun and VerifyOnly, 45/45 pytest and bridge-test success are reported in the supplied preparation evidence. Live HPC inspection and independent execution of those tests were not performed by this reviewer.",
+      "required_action": "Refresh mandatory live controller checks immediately before the single authorized submission. Stop on any mismatch or ambiguous reservation."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The frozen F1852 trigger specification references the predecessor extended input hash 39B306D0... rather than R1 hash 49AF2689.... This is expected for an output-directive-only correction but the identity relationship must be explicitly preserved.",
+      "required_action": "Before SOLVE release, record an immutable compatibility audit demonstrating that the predecessor and R1 decks have identical physical mesh, connectivity, material properties, initialization and loading, differing only in the duplicate output-format directive. Retain the original frozen trigger specification and hash unchanged."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The trigger specification defines chronological evaluation but the inspected SOLVE PBS script does not itself demonstrate an online first-trigger termination mechanism.",
+      "required_action": "Before SOLVE release, document whether trigger evaluation is online or chronological post-processing. If post-processing is used, quarantine every accepted state after the first trigger from the accepted adaptive trajectory and from subsequent marking or state-transfer decisions. Preserve the first-trigger state and its immediate predecessor as causal candidate donors."
+    },
+    {
+      "status": "MISSING",
+      "finding": "Original immutable 769-element historical halo membership remains unavailable.",
+      "required_action": "Retain the limitation. Do not relabel reconstructed element memberships as original historical evidence."
+    },
+    {
+      "status": "MISSING",
+      "finding": "Successful R1 datacheck, extended production continuation, Cycle 4 transfer and re-equilibration, full target-horizon completion, matched-reference accuracy and computational savings are not established by this preparation handoff."
+    }
+  ],
+  "scientific_assessment": {
+    "failure_classification": "DETERMINISTIC_INPUT_PREPROCESSOR_DEFECT",
+    "root_cause_supported": true,
+    "new_physics_defect_established": false,
+    "new_state_transfer_defect_established": false,
+    "r1_remediation_technically_appropriate": true,
+    "production_continuation_success_established": false,
+    "prospective_trigger_specification_accepted": true,
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence_scope": "Existing reviewed donor provenance and prospective trigger definition. No future Step-3 solution, actual Cycle 4 trigger or subsequent remesh is represented as verified.",
+    "master_goal_complete": false
+  },
+  "execution_authorization": {
+    "authorization_scope": "EXACT_MANIFEST_DATACHECK_ONLY",
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_AUTHORIZATION.json",
+    "manifest_sha256": "531BA9957FF495E17A2EA4C17106D8497D588170D4E85E7924A90E3B8CCE9F46",
+    "adapter": "mode1-case3-methodc-incr-u-v1",
+    "mandatory_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "remote_run_directory": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext_r1",
+    "authorized_job": {
+      "job_id": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "internal_walltime_guard_seconds": 3300,
+      "maximum_submissions": 1,
+      "automatic_retry": false
+    },
+    "dependent_job": {
+      "job_id": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1",
+      "job_kind": "SOLVE",
+      "status": "HELD_NOT_AUTHORIZED",
+      "planned_cpus": 1,
+      "planned_memory_gb": 16,
+      "planned_walltime_hours": 8,
+      "planned_inactivity_watchdog_seconds": 7200,
+      "release_requires": [
+        "Successful R1 datacheck with scheduler Exit_status=0.",
+        "Zero Abaqus DAT errors and reconciled warnings.",
+        "Authenticated N2_DATACHECK_RECEIPT.json bound to the exact R1 manifest, input, UEL, reservation and PBS job.",
+        "Independent scientific review of the completed R1 datacheck.",
+        "Explicit dependent SOLVE admission through the existing controller.",
+        "Documented frozen-trigger compatibility and chronological first-trigger handling."
+      ]
+    },
+    "cumulative_pbs_before": 136,
+    "cumulative_pbs_after_authorized_datacheck": 137,
+    "maximum_cumulative_pbs_for_this_review": 137,
+    "manifest_conditional_ceiling_after_separate_solve_approval": 138,
+    "research_wide_pbs_ceiling_imposed": false,
+    "additional_jobs_authorized": false,
+    "multicore_execution_authorized": false,
+    "direct_qsub_authorized": false,
+    "controller_bypass_authorized": false
+  },
+  "frozen_configuration": {
+    "r1_input_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+    "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "qualified_prefix_sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504",
+    "prospective_f1852_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E",
+    "physical_u2_step3_initial_mm": 0.045636140991636376,
+    "physical_u2_step3_target_mm": 0.050636140991636376,
+    "step3_displacement_increment_mm": 0.005,
+    "initial_physical_increment_mm": 0.0001,
+    "maximum_physical_increment_mm": 0.0002,
+    "preserve_unsymmetric_tangent": true,
+    "preserve_pdas_constraints": true,
+    "preserve_history_and_rollback": true,
+    "physics_changes_authorized": false
+  },
+  "datacheck_acceptance": {
+    "scheduler_exit_status": 0,
+    "abaqus_dat_errors": 0,
+    "completed_datacheck_banner_required": true,
+    "license_attribution_verified": true,
+    "input_and_uel_hashes_verified": true,
+    "authenticated_receipt_required": true,
+    "warning_reconciliation_required": true,
+    "expected_total_layered_elements": 38784,
+    "expected_nodes": 11793,
+    "expected_variables": 47169,
+    "unexpected_model_size_change_allowed": false,
+    "predecessor_failure_evidence_preserved": true
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with the exact staged R1 DATACHECK_BOOTSTRAP M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC. Preserve job 1427563 and all predecessor forensic evidence. Perform the lightweight exact single-line-deletion byte comparison and mandatory live manifest, staged-hash, reservation, resource and cumulative-accounting checks. Use only the sanctioned admission mechanism and scripts/hpc/Invoke-Mode1Execution.ps1 with manifest SHA-256 531BA9957FF495E17A2EA4C17106D8497D588170D4E85E7924A90E3B8CCE9F46. Submit once using 1 CPU, 16 GB and one hour, advancing cumulative PBS from 136 to 137. Do not submit the dependent SOLVE. On completion, capture authenticated scheduler accounting, DAT, MSG, stdout, execution record, reservation binding, license attribution, warning reconciliation and N2_DATACHECK_RECEIPT.json. Commit and push the evidence and dispatch the independent datacheck review promptly. In parallel where safe, use zero-PBS local analysis to prepare the frozen-trigger compatibility audit and chronological accepted-state extraction so the next SOLVE review is not delayed by avoidable preparation. Do not redesign the controller, reopen resolved state-transfer investigations or repeat the failed predecessor job. If the R1 datacheck fails, preserve the exact failure, keep the master goal OPEN and return a bounded diagnosis without automatic retry.",
+  "instruction": "CONTINUE with the single named R1 DATACHECK_BOOTSTRAP after successful mandatory preflight. Maximum cumulative PBS for this admission is 137. Keep the dependent SOLVE held until authenticated datacheck completion and separate independent scientific approval.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether removing the duplicate Step-3 file-format directive eliminates the deterministic Abaqus preprocessing failure while retaining the exact physical model, frozen incremental UEL and qualified Hold plus Advance prefix.",
+    "expected_numerical_result": "One successful R1 DATACHECK_BOOTSTRAP with Exit_status=0, zero DAT errors, unchanged expected model size, verified frozen hashes, reconciled warnings and authenticated N2_DATACHECK_RECEIPT.json. Exactly one new PBS submission, cumulative 136 to 137. Dependent SOLVE remains held pending independent review.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED"
+  },
+  "continuation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "master_goal_status": "OPEN",
+    "action": "CONTINUE",
+    "immediate_stage": "N3_EARLY_R1_DC_EXT_R1_DATACHECK_BOOTSTRAP",
+    "next_review_required": true,
+    "on_datacheck_pass": "Dispatch independent datacheck review for bounded extended monotonic SOLVE release.",
+    "on_datacheck_failure": "Preserve failure evidence and dispatch a focused diagnosis. No automatic retry.",
+    "after_future_solve_approval": "Reproduce the qualified 1427503 Hold and Step-2 terminal state, then evaluate monotonic Step-3 continuation chronologically under the frozen F1852 trigger specification and all existing physical residual, irreversibility and rollback gates.",
+    "on_first_causal_trigger": "Preserve the triggered state and immediate predecessor, establish the admissible causal donor, and prepare the next adaptive remesh with conservative state transfer and fixed-displacement re-equilibration. Do not use later states for marking or donor selection.",
+    "remaining_master_objectives": [
+      "Qualify extended production displacement-controlled continuation.",
+      "Demonstrate subsequent causal refinement and physical state transfer where indicated.",
+      "Complete the required tensile loading horizon.",
+      "Compare force-displacement response, connected crack evolution, energies and mesh resolution against the appropriate reference.",
+      "Establish measured computational cost and savings using matched computational resources.",
+      "Publish independently reviewed scientific evidence and reproducible final outputs."
+    ],
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "deadline_waives_scientific_gates": false
+  }
+}
