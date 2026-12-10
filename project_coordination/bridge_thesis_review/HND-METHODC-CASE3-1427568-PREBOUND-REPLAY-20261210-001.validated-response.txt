@@ -1,0 +1,460 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-PREBOUND-REPLAY-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-PREBOUND-REPLAY-20261210",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "deb0d2dc06e983d5af718802b9bc66e15e24d43c",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Approve the corrected lower-bound chronology audit and accept the failed offline replay as a scientifically useful diagnostic result. The previously suspected lower-bound corruption is now resolved within the available committed-state evidence: the corrected recurrence agrees to 5.55e-17, and all 27 reconstructed equilibrium checks pass using the appropriate pre-increment bounds. Do not reopen this investigation without contradictory evidence. The remaining problem is concentrated in nonlinear continuation, particularly the complementarity equations and their interaction with active-set transitions. The offline replay stopped because its second Newton direction failed the finite nine-point backtracking search, not because it exhausted 100 Newton corrections or demonstrated the nonexistence of an equilibrium. The inspected source and replay trace identify a specific opportunity to distinguish an inconsistent or poorly conditioned generalized Jacobian from insufficient globalization across nearby switching surfaces. Approve one focused local diagnostic that performs this distinction and attempts an active-set-aware continuation of the same failed displacement target. No new PBS job, production UEL modification, premature remeshing or production donor acceptance is authorized.",
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "docs/validation/METHOD_C_CASE3_1427568_PREBOUND_REPLAY.md",
+      "finding": "The pinned report distinguishes the successful corrected committed-state audit from the unsuccessful offline continuation. It preserves the original failed audit as historical evidence, identifies the exact replay target and explicitly states that no new production checkpoint or PBS submission resulted."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/audit_1427568_dc_ext_r1_solve.py",
+      "finding": "The corrected source initializes previous physical damage from d_init and independently initializes the previous lower bound from lb_init. It constructs pre_lb_full from the previous committed bound, uses this bound in residual reconstruction, and advances the stored bound only after processing the current accepted state. The earlier temporal-indexing defect has been corrected."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Corrected lower-bound recurrence implementation",
+      "finding": "The source explicitly evaluates expected_post_lb = minimum(upper_bound, maximum(pre_lb, committed_damage)). It compares the result with the actual serialized post-commit bound. This agrees with the previously inspected frozen UEL implementation."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "production_1427568_prebound_scientific_audit.json",
+      "finding": "Independent aggregation of the retrieved 27 audit records confirms maximum bound-recurrence discrepancy 5.551115123125783e-17, maximum free-mechanical residual 5.05729971789215e-11 kN, maximum phase stationarity residual 2.7040278249583167e-11 kNmm, maximum complementarity residual 9.999956073472867e-11, minimum consecutive committed damage change -3.110645074855256e-11 and maximum reconstructed GP-history-law discrepancy 5.684341886080802e-14. Every committed record reports seven_residual_pass=true."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Corrected prefix reproduction and chronological scope",
+      "finding": "The retrieved audit preserves zero serialized displacement, damage and quad/triangle GP-history differences at Hold and Step-2 Increment 11 relative to job 1427503. It contains 27 committed states, excludes the uncommitted FIL record (3,16), and retains the 15 accepted Step-3 states."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "increment16_1427568_offline_replay.json",
+      "finding": "The retrieved replay trace contains exactly two residual evaluations, one accepted Newton correction and ten line-search trials. Its terminal status is FAIL_LINE_SEARCH_NO_DECREASE. The first correction reduces the coupled infinity norm from 1.2674652590492774e-8 to 2.0148055116658847e-9. All nine second-correction trials increase that norm. The trace reports 5.3914625 seconds elapsed in the timed replay section."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/diagnose_1427568_lb_replay.py",
+      "finding": "The inspected script initializes the replay from the authenticated terminal-state NPZ, derives the prescribed target from the committed displacement plus the failed minimum increment, applies the existing monolithic residual/Jacobian, uses sparse direct Newton corrections and tests alpha=1,1/2,...,1/256. Acceptance requires strict decrease of the unscaled coupled infinity norm or satisfaction of the 1e-12 convergence tolerance. The script stops immediately when none of these nine factors satisfies the acceptance condition."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "finding": "The retrieved monolithic assembly implements coupled mechanical equilibrium, phase-field stationarity and a projection-based complementarity residual. Its generalized Jacobian selects lower, upper, fixed or free branches from d+lambda relative to the bounds. The history-dependent Kdu block uses the current active history branch. This creates a continuous but piecewise differentiable residual whose directional derivative may change at both complementarity and history-update switching surfaces."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "fig_1427568_replay_residual.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/deb0d2dc06e983d5af718802b9bc66e15e24d43c/results/figures/method_c_case3_n3_res/fig_1427568_replay_residual.png",
+      "finding": "The commit-pinned PNG was retrieved and visually inspected. The left panel shows the first accepted Newton correction decreasing the residual without reaching the strict offline tolerance. The right panel shows all nine second-correction trial norms above the current accepted norm. The trial norms decrease as alpha becomes smaller, with the smallest tested alpha still insufficient for acceptance. The plot supports failure of the tested line search, but does not establish that no smaller step or alternative direction could succeed."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "fig_1427568_damage_comparison.png",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/deb0d2dc06e983d5af718802b9bc66e15e24d43c/results/figures/method_c_case3_n3_res/fig_1427568_damage_comparison.png",
+      "finding": "The commit-pinned PNG was retrieved and visually inspected. It preserves the same-mesh comparison of Hold, Step-2 Increment 11 and Step-3 Increment 15. The crack band advances while remaining within the visibly refined region. The image is consistent with the previously accepted partial propagation result; it is not evidence of a newly converged Increment 16 or Cycle-4 remesh."
+    }
+  ],
+  "corrected_bound_chronology_assessment": {
+    "decision": "PASS",
+    "previous_audit_bookkeeping_defect_resolved": true,
+    "audited_committed_states": 27,
+    "maximum_bound_recurrence_error": 5.551115123125783e-17,
+    "maximum_free_mechanical_residual_kn": 5.05729971789215e-11,
+    "maximum_phase_stationarity_residual_kn_mm": 2.7040278249583167e-11,
+    "maximum_complementarity_residual": 9.999956073472867e-11,
+    "minimum_consecutive_committed_damage_change": -3.110645074855256e-11,
+    "minimum_committed_gp_history_change": -4.440892098500626e-16,
+    "maximum_gp_history_law_difference": 5.684341886080802e-14,
+    "reported_saved_rollback_pairs": 18,
+    "reported_saved_rollback_pairs_passed": 18,
+    "all_27_corrected_seven_residual_checks_pass": true,
+    "hold_and_step2_terminal_reproduction": "EXACT_AS_REPORTED_IN_SERIALIZED_ARRAY_COMPARISONS",
+    "production_lower_bound_corruption_established": false,
+    "production_state_transfer_corruption_established": false,
+    "scientific_conclusion": "The earlier 0.150223 and 0.053525 differences arose from comparing quantities belonging to different stages of the lower-bound update. The corrected recurrence closes this particular suspected defect. Existing lower-bound and state-transfer investigations should not be repeated unless new contradictory evidence arises.",
+    "limitation": "The committed corrected results and implementation were independently inspected. The bulky raw solver arrays were not independently downloaded and the complete 27-state calculation was not re-executed by this reviewer. The checks remain validation of the implemented constitutive and constraint formulation, not independent proof of variational consistency."
+  },
+  "offline_replay_assessment": {
+    "decision": "ACCEPT_FAILURE_DIAGNOSIS",
+    "classification": "FINITE_BACKTRACKING_SEARCH_FAILURE_NEAR_NONSMOOTH_ACTIVE_SET_TRANSITION",
+    "source_state": "1427568.mmaster02 Step-3 Increment 15",
+    "source_state_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+    "source_u2_mm": 0.04625080946092959,
+    "target_u2_mm": 0.04625080951092959,
+    "prescribed_displacement_increment_mm": 5e-11,
+    "accepted_newton_corrections": 1,
+    "residual_evaluations": 2,
+    "strict_offline_residual_tolerance": 1e-12,
+    "initial_residual_inf": 1.2674652590492774e-8,
+    "residual_after_first_correction_inf": 2.0148055116658847e-9,
+    "first_correction_residual_reduction_percent": 84.1037,
+    "second_evaluation_residual_blocks": {
+      "mechanical": 2.6206467551581625e-14,
+      "phase_stationarity": 1.6859314532069046e-10,
+      "complementarity": 2.0148055116658847e-9
+    },
+    "second_correction_trial_results": [
+      {
+        "alpha": 1.0,
+        "residual_inf": 2.0945458482302115e-5
+      },
+      {
+        "alpha": 0.5,
+        "residual_inf": 1.034336832184124e-5
+      },
+      {
+        "alpha": 0.25,
+        "residual_inf": 5.0423232417218244e-6
+      },
+      {
+        "alpha": 0.125,
+        "residual_inf": 2.3918007016066056e-6
+      },
+      {
+        "alpha": 0.0625,
+        "residual_inf": 1.0665394315489962e-6
+      },
+      {
+        "alpha": 0.03125,
+        "residual_inf": 4.1607814449395875e-7
+      },
+      {
+        "alpha": 0.015625,
+        "residual_inf": 1.659824266919685e-7
+      },
+      {
+        "alpha": 0.0078125,
+        "residual_inf": 4.3365322111021953e-8
+      },
+      {
+        "alpha": 0.00390625,
+        "residual_inf": 5.676343950433704e-9
+      }
+    ],
+    "smallest_tested_alpha": 0.00390625,
+    "smallest_trial_to_current_residual_ratio_approximately": 2.8173,
+    "total_trial_integrity_checks": 10,
+    "reported_committed_bound_mutations": 0,
+    "reported_committed_history_mutations": 0,
+    "new_candidate_saved": false,
+    "correction_budget_exhausted": false,
+    "physical_equilibrium_nonexistence_proven": false,
+    "important_distinction": "The second evaluation has already reduced mechanical and phase-stationarity residuals to very small values. Complementarity dominates the remaining unscaled residual. Its value exceeds the strict offline 1e-12 target but is smaller than the existing scientific complementarity threshold of 1e-7. This observation warrants a full diagnostic check of feasibility, MPCs, irreversibility, energy and UEL-specific commit limits at that intermediate iterate. It does not justify silently relaxing the offline tolerance or declaring the iterate converged."
+  },
+  "active_set_assessment": {
+    "initial_classification": {
+      "fixed": 43,
+      "lower": 2041,
+      "upper": 0,
+      "free": 9708
+    },
+    "classification_after_first_correction": {
+      "fixed": 43,
+      "lower": 2021,
+      "upper": 0,
+      "free": 9728
+    },
+    "changed_classifications": 550,
+    "total_classified_nodes": 11792,
+    "changed_classification_percentage_approximately": 4.664,
+    "interpretation": "The net active-lower population changes by only 20, but 550 individual classifications change. This indicates substantial membership exchange hidden by aggregate active-set counts. It supports investigation of near-boundary active-set degeneracy and generalized Newton direction quality. It is not proof that active-set switching alone causes the production failure.",
+    "node_histories": [
+      {
+        "node": 1006171,
+        "terminal_damage": 0.7422344275710575,
+        "terminal_lower_bound": 0.7422344275710575,
+        "terminal_multiplier": 5.936101958250725e-11,
+        "terminal_offline_classification": "FREE",
+        "finding": "The terminal damage equals its bound while the projection argument differs from the switching surface by a very small multiplier. The committed-state history does not show the branch changes that would be required to attribute production oscillation directly to this node."
+      },
+      {
+        "node": 1006179,
+        "terminal_damage": 0.4025111769711545,
+        "terminal_lower_bound": 0.4025111769711545,
+        "terminal_multiplier": -4.8059736426607896e-20,
+        "terminal_offline_classification": "FREE",
+        "finding": "The multiplier magnitude is so small that adding it to the damage rounds to the same floating-point value. This is a concrete example of a nearly degenerate switching classification. The reported history includes two Step-3 branch changes."
+      },
+      {
+        "node": 1005449,
+        "terminal_damage": 0.9961274066815076,
+        "terminal_lower_bound": 0.9961274066815076,
+        "terminal_multiplier": 9.999956073472867e-11,
+        "terminal_offline_classification": "FREE",
+        "finding": "This node exhibits the maximum terminal committed complementarity magnitude and should be included in the targeted directional and projection diagnostics."
+      },
+      {
+        "node": 1001795,
+        "terminal_damage": 0.8604978377388945,
+        "terminal_lower_bound": 0.8604978377388945,
+        "terminal_multiplier": 6.915082961531482e-11,
+        "terminal_offline_classification": "FREE",
+        "finding": "The node is at its damage lower bound with a small positive multiplier and is relevant to the coupled mechanical and phase-field residual interaction."
+      }
+    ],
+    "limitation": "These are reconstructed offline branch labels at committed states, not the complete Abaqus Newton-iteration branch history. Numerical equality to the lower bound and small multipliers indicate proximity to a switching surface, not a proven incorrect branch selection."
+  },
+  "mechanism_assessment": {
+    "resolved": [
+      "Lower-bound chronology bookkeeping discrepancy.",
+      "Corrected committed-state residual reconstruction through Step-3 Increment 15.",
+      "Exclusion of the uncommitted failed Increment 16 FIL state.",
+      "Previously suspected deterministic prefix reproduction failure."
+    ],
+    "leading_hypotheses": [
+      {
+        "rank": 1,
+        "hypothesis": "The second semismooth Newton direction encounters complementarity switching surfaces at damping factors smaller than those covered by the existing nine-point backtracking search.",
+        "status": "INFERRED",
+        "support": "All second-correction trial norms decrease as alpha decreases. The smallest tested trial remains above the current norm. No directional or switching-distance information was recorded, so insufficient backtracking coverage has not been distinguished from a genuinely unsuitable direction."
+      },
+      {
+        "rank": 2,
+        "hypothesis": "Near-degenerate complementarity conditions produce an ill-conditioned or directionally inconsistent generalized Jacobian at the current active-set selection.",
+        "status": "INFERRED",
+        "support": "There are 550 active-set classification changes after one correction, tiny projection switching margins and complementarity-dominated residuals. The sparse Newton linear-solve backward error and one-sided directional Jacobian consistency have not been measured."
+      },
+      {
+        "rank": 3,
+        "hypothesis": "The raw combined infinity norm and strict universal offline tolerance provide insufficient globalization for a mixed-unit residual system.",
+        "status": "INFERRED",
+        "support": "Mechanical, phase-stationarity and complementarity blocks have different physical interpretations and numerical scales. A single unscaled norm governs acceptance despite the mechanical block being nearly equilibrated. This is a plausible algorithmic limitation, not authorization to weaken the established physical acceptance criteria."
+      },
+      {
+        "rank": 4,
+        "hypothesis": "A difficult local equilibrium-branch transition or near-singularity in the coupled phase-field problem contributes to the continuation failure.",
+        "status": "UNRESOLVED",
+        "support": "The production negative-eigenvalue warnings and failure at a very small displacement increment are compatible with this hypothesis, but neither a stability calculation nor a successful alternative continuation has established it."
+      }
+    ],
+    "confirmed_root_cause": "The tested offline Newton correction and finite backtracking strategy cannot reduce the residual at the second evaluation.",
+    "underlying_root_cause_status": "UNRESOLVED",
+    "physical_instability_proven": false,
+    "constitutive_model_defect_proven": false,
+    "insufficient_mesh_resolution_proven": false,
+    "recommendation": "Distinguish direction quality from line-search coverage before changing any production solver configuration. This can be done efficiently with the existing sparse offline model and the same two residual evaluation states."
+  },
+  "f1852_trigger_assessment": {
+    "decision": "RETAIN_NO_TRIGGER_RESULT",
+    "frozen_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E",
+    "accepted_step3_states": 15,
+    "C1_triggered": false,
+    "C2_triggered": false,
+    "C3_triggered": false,
+    "maximum_new_no_halo_mark_count": 10,
+    "C3_threshold": 25,
+    "C3_threshold_operator": ">",
+    "maximum_newly_connected_h_eq_over_l0": 0.39248499426446143,
+    "C2_threshold": 0.5,
+    "terminal_connected_tip_x_mm": 14.743682278125,
+    "step3_connected_crack_advance_mm": 0.209895640625,
+    "new_remeshing_trigger_established": false,
+    "cycle4_remesh_authorized": false,
+    "terminal_state_donor_approved": false,
+    "native_miseseri_equivalence_claimed": false,
+    "original_769_halo_membership": "MISSING",
+    "instruction": "Preserve the frozen C1 OR C2 OR C3 rule. Do not create a new F1852 trigger from unsuccessful Newton trial states or reduce the marking thresholds simply to bypass the nonlinear difficulty."
+  },
+  "gaps": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The replay script applies the failed target displacement before the first residual assembly. It therefore does not separately record the unchanged-displacement residual with the newly committed lower bound and history.",
+      "required_action": "Include this single inexpensive residual evaluation in the next diagnostic. Distinguish the effect of committing updated history and bounds from the effect of adding the 5e-11 mm prescribed displacement."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The replay uses v.INP_PATH, which refers to the earlier n3_early_r1_adaptive input deck, rather than directly parsing the exact R1 production input. It checks matching node and element identifiers, but does not itself establish full equality of coordinates, connectivity, material properties and constraint definitions.",
+      "required_action": "Use the hash-verified R1 production deck directly in the new diagnostic, or perform a complete physical-model equivalence assertion. This is a lightweight input-identity check, not a reason to reopen mesh generation."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The offline assembly hardcodes unit upper bounds and unit projection penalty. Its equivalence to the complete serialized upper-bound and U5 penalty configuration is not explicitly asserted in the replay script.",
+      "required_action": "Confirm the relevant upper-bound and penalty identities from the actual R1 input and committed data before interpreting the directional tests."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The current line search stops at alpha=1/256 and records only the combined trial infinity norm. It does not record trial-level block residuals, active-set crossing distances, direction consistency or sparse linear-solve backward error.",
+      "required_action": "Instrument these quantities at the already identified second-correction failure. Do not simply increase the Newton correction count."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The existing replay's rollback assertions check committed lower-bound and GP-history arrays. They do not explicitly compare all committed physical displacement, damage and multiplier buffers against an immutable donor copy after every rejected trial.",
+      "required_action": "Extend immutable-donor integrity assertions to all committed state arrays while distinguishing accepted offline iterates from the immutable production checkpoint."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The watched node list contains 1006171, 1006179, 1005449 and 1001795. It does not include every previously requested MSG node, and the saved trace does not include node coordinates or neighboring element identities.",
+      "required_action": "Add the inexpensive coordinate and connectivity mapping for these nodes and the previously identified nodes 1006252 and 3514. Do not equate duplicate or constrained node numbering with physical mesh-node identity without verification."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The authenticated raw source-array hashes, full rollback replay and terminal NPZ hash verification are reported and implemented by the supplied scripts. The reviewer inspected their source and committed numerical summaries but did not independently decode the NPZ or rerun the full raw-data audit."
+    },
+    {
+      "status": "MISSING",
+      "finding": "No accepted candidate at the failed Increment 16 target, generalized-Jacobian consistency evidence or supported production globalization correction currently exists."
+    }
+  ],
+  "bounded_diagnostic_authorization": {
+    "diagnostic_id": "REV1427568-SEMISMOOTH-DIRECTION-GLOBALIZATION-V1",
+    "scope": "ONE_FOCUSED_LOCAL_ZERO_PBS_DIAGNOSTIC",
+    "scientific_purpose": "Determine whether the failed second correction is caused by insufficient backtracking across near-degenerate switching surfaces, a defective or poorly conditioned generalized Newton direction, or failure of the existing merit-function strategy. Attempt to obtain one admissible local equilibrium at the already specified failed Increment 16 displacement without changing the physical residual equations.",
+    "resource_limits": {
+      "new_pbs_submissions": 0,
+      "cumulative_pbs_before": 138,
+      "cumulative_pbs_after": 138,
+      "local_walltime_limit_hours": 2,
+      "maximum_isolated_local_workers": 8,
+      "maximum_newton_or_globalized_corrections": 200,
+      "automatic_production_retry": false,
+      "local_parameter_sweep_scope": "Only the existing failed displacement target and its unchanged-displacement control evaluation.",
+      "note": "The correction and resource limits apply only to this diagnostic. Use available local resources efficiently. Do not interpret these limits as a research-wide CPU or PBS ceiling."
+    },
+    "immutable_inputs": {
+      "production_job": "1427568.mmaster02",
+      "production_input_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "production_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "terminal_state_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "corrected_audit_sha256": "193E34C31F5EBEE70A1669938C5A3707382C1EABB471E1F98B7C0BC60CEFA7C3",
+      "previous_replay_sha256": "F5024EC8F8540027FC64D9C80B701E1136C38B23DAE268B9DD9147C046DFC0DF",
+      "frozen_trigger_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E",
+      "source_u2_mm": 0.04625080946092959,
+      "sole_replay_target_u2_mm": 0.04625080951092959
+    },
+    "procedure": [
+      {
+        "stage": 1,
+        "name": "Reproduce the exact failure and isolate the baseline residual",
+        "instruction": "Use the exact R1 production mesh, material and constraint definitions. Verify the immutable terminal state and evaluate the residual first at unchanged displacement with the post-commit bounds and history, then at the failed target. Reproduce the previously recorded first full correction and second residual evaluation within justified floating-point reproducibility tolerances. Preserve the accepted intermediate iterate and its Newton direction in a diagnostic artifact, without designating either a production checkpoint."
+      },
+      {
+        "stage": 2,
+        "name": "Test generalized Newton direction quality",
+        "instruction": "At the initial and second evaluation, record all three residual blocks, their maximum-residual node identities, Newton direction block norms and the normalized sparse linear-solve backward error. At the second evaluation, compare J times the computed Newton direction against one-sided finite-difference residual changes over an appropriate range of perturbation sizes. Also test a small number of deterministic block-specific directions. Identify perturbations crossing complementarity or history-max switching surfaces, and distinguish expected nonsmooth derivative changes from inconsistency inside a fixed smooth branch. Report conditioning indicators or a practical sparse condition estimate without requiring an expensive full eigenvalue decomposition."
+      },
+      {
+        "stage": 3,
+        "name": "Evaluate switching distances and extended backtracking",
+        "instruction": "Compute projection switching margins z-LB and UB-z and the corresponding first positive directional crossing distances for the computed Newton direction. Record damage, multiplier, bounds, slack, branch and local mesh connectivity for the previously implicated MSG nodes and the nodes dominating the new residual. Record the trial-level number of changed branches and history-active switches. From the reproduced second iterate, extend the existing geometric alpha sequence below 1/256, with a practical floor near 2^-30 and earlier termination when floating-point trial updates become indistinguishable. Sample informative switching-distance neighborhoods where numerically resolvable. Determine whether any meaningful residual decrease exists. Do not regard an arbitrarily tiny accepted step with negligible progress as a successful continuation."
+      },
+      {
+        "stage": 4,
+        "name": "One bounded active-set-aware globalization attempt",
+        "instruction": "If the direction tests are consistent and extended backtracking produces useful descent, continue the existing semismooth Newton solve at the same target using the expanded search. If the direction is unsuitable or descent remains ineffective, use one separately identified local diagnostic globalization method, preferably a scaled residual merit-function strategy with an active-set-aware regularized direction or trust-region safeguard. Preserve the original residual equations, damage bounds, GP-history law and physical constraints. Scaling or regularization may affect the solver direction and merit function only; final acceptance must be evaluated using the original unregularized equations. Use fixed, documented residual scales and report unscaled block norms throughout. Avoid repeated uncontrolled solver-parameter sweeps."
+      },
+      {
+        "stage": 5,
+        "name": "Validate and classify the outcome",
+        "instruction": "At the reproduced intermediate iterate and any final candidate, perform the complete physical residual, feasibility, complementarity, MPC, history-law, damage irreversibility and rollback checks. Retain the strict offline convergence target of 1e-12 separately from the established scientific acceptance thresholds. Record force, connected crack-front position and energy changes. If a candidate satisfies physical gates but not strict offline convergence, save it only as a distinct diagnostic candidate and report that distinction explicitly. If a fully converged candidate is obtained, preserve its full-precision state and dispatch independent review before any production continuation. If the diagnostic fails, report the exact failure classification and strongest discriminating evidence."
+      }
+    ],
+    "acceptance_and_reporting": {
+      "strict_offline_residual_inf_target": 1e-12,
+      "maximum_free_mechanical_residual_kn": 1e-10,
+      "maximum_phase_stationarity_residual_kn_mm": 1e-7,
+      "maximum_complementarity_residual": 1e-7,
+      "maximum_mpc_error": 0.0,
+      "minimum_committed_damage_change": -1e-7,
+      "maximum_gp_history_law_difference": 1e-12,
+      "additional_requirements": [
+        "Preserve and explicitly check the exact R1 UEL pre-update feasibility and commit-gate tolerances.",
+        "Check the actual initialized upper bounds and projection penalty.",
+        "Use the original physical residual equations for final acceptance.",
+        "Keep GP history and damage bounds immutable throughout rejected local trial evaluations.",
+        "Verify immutable production displacement, damage and multiplier arrays are also unchanged.",
+        "Do not use the uncommitted production Increment 16 FIL fields.",
+        "Report actual work-energy discrepancy without inventing a new universal tolerance.",
+        "Publish a blockwise residual and line-search diagnostic plot.",
+        "Distinguish diagnostic candidate acceptance from production donor approval."
+      ]
+    },
+    "decision_branches": {
+      "same_direction_extended_backtracking_converges": "Supports inadequate finite backtracking coverage as a sufficient explanation for the earlier offline replay failure. Prepare a corresponding production globalization qualification, subject to independent review.",
+      "generalized_direction_inconsistent_inside_fixed_branch": "Localize the specific residual block and element or constraint contribution. Preserve the frozen production UEL and propose a separately reviewed tangent correction only after evidence identifies the actual inconsistency.",
+      "direction_consistent_but_ill_conditioned": "Report linear-solve backward error, direction amplification and conditioning evidence. Assess whether active-set degeneracy or coupled tangent conditioning is the principal practical obstacle.",
+      "alternative_globalization_converges": "Demonstrates a local admissible continuation state under an alternative numerical algorithm with unchanged equations. It does not establish production Abaqus equivalence. Prioritize translating the successful mechanism into a narrowly scoped production qualification.",
+      "physical_gates_pass_but_strict_offline_target_not_met": "Report the candidate and both sets of tolerances. Do not silently relax the offline criterion, discard the candidate's useful numerical information or promote it to a production state.",
+      "all_bounded_methods_fail": "Preserve the diagnostic evidence and identify the remaining uncertainty. Do not claim physical instability or nonexistence of equilibrium. A further operation requires fresh independent assessment."
+    }
+  },
+  "execution_authorization": {
+    "authorization_scope": "LOCAL_NUMERICAL_DIAGNOSTIC_ONLY",
+    "new_pbs_authorized": 0,
+    "maximum_cumulative_pbs_for_this_review": 138,
+    "production_uel_modification_authorized": false,
+    "production_input_modification_authorized": false,
+    "production_continuation_authorized": false,
+    "production_restart_authorized": false,
+    "terminal_state_donor_approved": false,
+    "cycle4_remesh_authorized": false,
+    "f1852_threshold_modification_authorized": false,
+    "scientific_acceptance_threshold_relaxation_authorized": false,
+    "local_diagnostic_solver_globalization_changes_authorized": true,
+    "physical_residual_equation_changes_authorized": false,
+    "additional_displacement_targets_authorized": false
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with REV1427568-SEMISMOOTH-DIRECTION-GLOBALIZATION-V1. Treat the corrected lower-bound chronology investigation as resolved and do not repeat the complete 27-state audit. Use the exact R1 model and immutable Increment 15 checkpoint to reproduce the first accepted offline correction and the second failed Newton direction at U2=0.04625080951092959 mm. Add the previously omitted unchanged-displacement residual evaluation. Measure sparse linear-solve backward error, one-sided directional Jacobian consistency, projection switching margins, active-set membership changes, history-active switches and blockwise trial residuals. Extend the existing second-correction backtracking below 1/256 to determine whether the same direction has a useful descent interval. If it does, continue the same-target local solve. Otherwise, attempt one documented active-set-aware scaled-merit or regularized-direction globalization using unchanged physical equations. Use up to eight isolated local workers where beneficial, a total diagnostic limit of two hours and at most 200 corrections. The previous replay consumed only approximately 5.4 seconds in its timed solve and failed after one accepted correction, so avoid unnecessary administrative delays or unrelated repeated investigations. Retain the 1e-12 strict offline target, all existing scientific acceptance gates and the exact UEL feasibility limits. Capture intermediate physical-gate results as well as the final result. Do not remesh, change the frozen UEL, modify the production input or submit PBS. Commit and push the focused direction-consistency and globalization evidence, residual plots and any explicitly diagnostic candidate state, then dispatch the next independent review. Cumulative PBS remains 138.",
+  "instruction": "DIAGNOSE AND CONTINUE LOCAL WORK. The lower-bound issue is resolved. Focus exclusively on distinguishing the failed generalized Newton direction from insufficient backtracking and obtaining an admissible same-target local equilibrium. No production authorization is granted.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the failed second semismooth Newton correction arises from insufficient backtracking across switching surfaces, generalized-Jacobian directional inconsistency or conditioning, or the existing unscaled merit-function strategy, and whether an active-set-aware globalization can obtain an admissible equilibrium at the same failed Increment 16 target.",
+    "expected_numerical_result": "Reproduce the two existing replay evaluations, establish direction consistency and linear-solve quality, characterize complementarity switching distances, test extended backtracking and, where necessary, one alternative local globalization strategy. Produce a fully audited same-target diagnostic candidate or a precise evidence-supported failure classification without changing the frozen physical equations or submitting PBS. Cumulative PBS remains 138.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "continuation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "master_goal_status": "OPEN",
+    "action": "DIAGNOSE",
+    "immediate_stage": "REV1427568-SEMISMOOTH-DIRECTION-GLOBALIZATION-V1",
+    "next_review_required": true,
+    "on_success": "Prepare a narrowly scoped production nonlinear globalization qualification based on the mechanism demonstrated by the local diagnostic. Preserve the existing physical equations and state-transfer architecture. Seek independent approval before executing any new production job.",
+    "on_failure": "Use the measured directional consistency, conditioning, switching and residual evidence to select the next specifically justified correction. Do not repeat the resolved lower-bound and state-transfer investigations.",
+    "on_future_production_continuation_success": "Resume monotonic loading and chronological F1852 evaluation until the first scientifically admissible trigger or bounded loading endpoint.",
+    "on_future_valid_f1852_trigger": "Preserve the first triggered state and immediate predecessor, establish admissible causal provenance, and prepare the next adaptive remesh with conservative state transfer and fixed-displacement re-equilibration.",
+    "remaining_master_objectives": [
+      "Resolve the current nonlinear continuation obstruction.",
+      "Demonstrate extended production displacement-controlled fracture propagation.",
+      "Execute further causal adaptive cycles when indicated.",
+      "Complete the required Case 3 tensile loading horizon.",
+      "Establish response accuracy relative to the appropriate reference.",
+      "Measure end-to-end computational cost including replay, remeshing and state-transfer overhead.",
+      "Publish independently reviewed numerical and visual evidence."
+    ],
+    "resource_policy": "This zero-PBS diagnostic scope is not a permanent restriction on computational resources. Subsequent scientifically justified production jobs and qualified multicore execution remain available through their appropriate review and admission procedures.",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "deadline_waives_scientific_gates": false
+  },
+  "response_contract_validation": {
+    "protocol_identity_preserved": true,
+    "correlation_identity_preserved": true,
+    "task_identity_preserved": true,
+    "canonical_rules_identity_preserved": true,
+    "canonical_policy_identity_preserved": true,
+    "goal_identity_preserved": true,
+    "master_goal_status_present": true,
+    "next_instruction_present": true,
+    "next_operation_object_present": true,
+    "next_operation_all_eight_base_fields_present": true,
+    "causal_evidence_status": "PLANNED",
+    "verified_causal_provenance_object_conditionally_required": false,
+    "execution_authorization_is_bounded": true,
+    "commit_pinned_images_inspected": true,
+    "response_format": "SINGLE_JSON_OBJECT",
+    "actual_controller_validation": "REQUIRED_ON_RECEIPT"
+  }
+}

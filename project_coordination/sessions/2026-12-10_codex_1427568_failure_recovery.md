@@ -9,3 +9,5 @@ Correction after initial handoff: LOP2 updates the committed lower bound before 
 Independent review HND-METHODC-CASE3-1427568-FAIL-AUDIT-20261210-001 APPROVE / OPEN independently confirmed lower-bound update timing and found the existing seven-residual audit used post-commit instead of pre-increment bounds. Correct all 27 and inspect node/active-set histories; replay only if correct checks pass. No PBS.
 
 Completed approved pre-bound reconstruction: all 27 checks pass and bound-update recurrence maximum error 5.56e-17. The bounded increment-16 replay failed line search at evaluation 2 after one accepted correction, with residual 2.01481e-9 and all alpha=1..1/256 trials worse. No production modification, candidate, new load or PBS. Full trace and node histories are preserved; return for independent scientific review.
+
+Validated PREBOUND-REPLAY review authorized one bounded local same-target direction-consistency and globalization diagnostic; corrected bound chronology accepted and no new PBS. Preserve original evidence and request a fresh review after the diagnostic.
