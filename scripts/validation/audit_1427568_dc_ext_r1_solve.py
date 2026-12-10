@@ -386,6 +386,7 @@ def main():
             "min_d": float(np.min(snap_buf["d_comm"])),
             "min_d_inc_from_lb": min_dd_lb,
             "min_d_inc_from_previous_commit": min_dd_previous,
+            "lb_vs_current_comm_max_abs_diff": float(np.max(np.abs(snap_buf["lb_comm"] - snap_buf["d_comm"]))),
             "lb_vs_prev_comm_max_diff": lb_diff_max,
             "max_gp_history_law_diff": max_h_law_diff,
             "min_gp_history_inc": min_dh_comm,
