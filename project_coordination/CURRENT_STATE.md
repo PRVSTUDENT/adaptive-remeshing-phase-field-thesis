@@ -4616,3 +4616,7 @@ User-relayed review text matched the pending damped handoff ID; its outer bridge
 ## 10 December: damped handoff retry validated
 
 User-requested guarded retry returned a matching outer receipt and APPROVE / OPEN, archived as `HND-METHODC-CASE3-1427382-DAMPED-20261210-001.validated-response.txt` (SHA256 ACA23C89CCA239286C48AE299BEE559BF096AA5E6BEBF676ECA5F4A1C9D9B87B). This later review suggests 4- and 8-increment paths, but did not see the completed five-substep test, which stopped at step 3. Neither new path was run. A separate review of the actual result and reconciliation of the two instructions is required; no new PBS. Master goal OPEN.
+
+## 10 December: third-substep diagnostic independently reviewed
+
+Guarded handoff HND-METHODC-CASE3-1427382-SUBSTEP-20261210-001 returned APPROVE / OPEN. It authorizes exactly one offline replay of step 3 from authenticated step 2, reproduction of the first 40 corrections and at most 20 additional corrections, unchanged tolerance and physics, complete audits, no step 4/5 and zero PBS. This supersedes neither the master goal nor the requirement for a new review after the diagnostic.

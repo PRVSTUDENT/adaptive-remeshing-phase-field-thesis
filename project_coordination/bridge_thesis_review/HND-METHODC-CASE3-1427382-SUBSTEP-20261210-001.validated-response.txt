@@ -1,0 +1,478 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427382-SUBSTEP-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-SUBSTEP-20261210",
+  "commit_sha": "ef231de6b62dce5d99724896dd4d9ece64a560da",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "approval_scope": "Accept the partial five-substep experiment as qualified numerical evidence, recognize the substantial improvement in live history verification, and authorize exactly one targeted offline diagnostic of the third-substep iteration-budget failure. This approval does not establish physical continuity, production restart readiness, or completion of Case 3.",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "The third-substep failure is considerably more encouraging than its failure classification initially suggests. Independent inspection of the complete Newton trace shows strict residual decrease throughout the attempted solve, a prolonged heavily damped region, and a return to full Newton updates immediately before the prescribed iteration limit. At iteration 40, the accepted full Newton correction reduced the residual from 1.1653162659986532e-5 to 3.0056513909693106e-9. The solve was terminated while displaying substantial late-stage convergence acceleration. This supports a narrowly targeted iteration-budget investigation rather than immediately redesigning the solver, launching both previously proposed increment-sensitivity paths, or submitting another HPC job. The full-precision FIL audit also provides strong evidence that the earlier apparent live history discrepancies were predominantly numerical output-precision effects rather than demonstrated history-update failures.",
+  "evidence": [
+    {
+      "item": "Commit-pinned evidence inspection",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved and inspected the two validation reports, complete five-substep Newton trace, selected-state full-precision residual audit, Python continuation implementation and actual mesh/damage comparison figure from the specified repository commit."
+    },
+    {
+      "item": "Substep 1",
+      "status": "DIRECTLY_VERIFIED",
+      "target_u2_mm": 0.045236140991636376,
+      "newton_iterations": 7,
+      "accepted_newton_updates": 6,
+      "final_residual_inf": 6.116634976294222e-15,
+      "rf2_kN": 3.0402088372980263,
+      "maximum_damage_increase": 0.03183245413914704,
+      "minimum_damage_increase": -1.734723475976807e-18,
+      "connected_front_advance_mm": 0.0,
+      "minimum_history_increase": 0.0,
+      "seven_residual_audit_pass": true,
+      "finding": "The first positive displacement increment converges using full Newton corrections throughout. Damage increases without measurable healing. The threshold-defined connected front remains at its original position, which is compatible with damage accumulation ahead of the existing crack."
+    },
+    {
+      "item": "Substep 2",
+      "status": "DIRECTLY_VERIFIED",
+      "target_u2_mm": 0.045336140991636376,
+      "newton_iterations": 13,
+      "accepted_newton_updates": 12,
+      "final_residual_inf": 6.664075758236465e-15,
+      "rf2_kN": 3.042129867042863,
+      "maximum_damage_increase": 0.04545368382815462,
+      "minimum_damage_increase": -5.898059818321144e-16,
+      "connected_front_advance_mm": 0.07342387499999958,
+      "minimum_history_increase": 0.0,
+      "seven_residual_audit_pass": true,
+      "finding": "The second increment converges following several damped Newton updates. Positive displacement, positive tensile reaction, damage irreversibility, history irreversibility and connected crack-front advancement are supported by the recorded numerical audits."
+    },
+    {
+      "item": "Substep 3 failure classification",
+      "status": "DIRECTLY_VERIFIED",
+      "target_u2_mm": 0.045436140991636376,
+      "iteration_limit": 40,
+      "initial_residual_inf": 0.02535733033367352,
+      "iteration_40_preupdate_residual_inf": 0.000011653162659986532,
+      "iteration_40_accepted_trial_residual_inf": 3.0056513909693106e-9,
+      "required_residual_inf": 1e-12,
+      "remaining_factor_above_tolerance_approx": 3005.65,
+      "failure_type": "FAIL_NEWTON_ITERATION_LIMIT",
+      "finding": "The failure is an iteration-budget exhaustion, not a failed line search, nonfinite Newton correction, residual divergence or demonstrated failure of the physical admissibility constraints. All 40 accepted Newton updates strictly decrease the recorded coupled residual infinity norm."
+    },
+    {
+      "item": "Substep 3 convergence regime",
+      "status": "DIRECTLY_VERIFIED",
+      "observed_phases": [
+        {
+          "iterations": "1-2",
+          "accepted_alpha": 1.0,
+          "interpretation": "Rapid initial residual reduction."
+        },
+        {
+          "iterations": "3-5",
+          "accepted_alpha": 0.125,
+          "interpretation": "Initial globalization region."
+        },
+        {
+          "iterations": "6-30",
+          "accepted_alpha": 0.03125,
+          "interpretation": "Prolonged slow convergence under substantial damping."
+        },
+        {
+          "iterations": "31-34",
+          "accepted_alpha": 0.0625,
+          "interpretation": "Increasing admissible Newton correction."
+        },
+        {
+          "iterations": "35-36",
+          "accepted_alpha": 0.125,
+          "interpretation": "Further recovery of admissible correction size."
+        },
+        {
+          "iterations": "37-38",
+          "accepted_alpha_sequence": [
+            0.25,
+            0.5
+          ],
+          "interpretation": "Transition toward full Newton updates."
+        },
+        {
+          "iterations": "39-40",
+          "accepted_alpha": 1.0,
+          "interpretation": "Full Newton updates restored with substantial late-stage acceleration."
+        }
+      ],
+      "last_update_residual_reduction_factor_approx": 3877.1,
+      "finding": "The final residual reduction is sufficiently strong to justify testing whether a modest increase in the iteration budget permits convergence at the unchanged target.",
+      "qualification": "The trace does not prove that the next Newton correction will converge. Local quadratic convergence is plausible but has not been demonstrated through additional accepted iterations."
+    },
+    {
+      "item": "Iteration-limit implementation",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The source tests convergence at the beginning of each Newton iteration. The final accepted trial at iteration 40 is followed by loop exhaustion, with no subsequent iteration-level convergence check. In this experiment the last trial residual remains above tolerance, so the recorded failure classification is correct.",
+      "qualification": "Future diagnostic code should explicitly evaluate convergence after every accepted update, including the final allowed update, to remove ambiguity between iteration-count conventions."
+    },
+    {
+      "item": "Mesh and damage figure",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_continuity_comparison.png",
+      "finding": "The actual three-panel figure was inspected. Hold, substep 1 and substep 2 use the same local adaptive mesh, coordinate limits and shared damage scale. The existing crack band progressively intensifies and extends toward its right-hand tip. The images are consistent with the reported positive connected-front advancement during substep 2. No obvious disconnected damage nucleus or gross crack-path change is visible within the plotted window.",
+      "qualification": "The figure contains element-mean damage. It cannot establish complete nodal irreversibility, full-domain connectivity, temporal continuity, stability or the damage distribution of the failed third substep."
+    },
+    {
+      "item": "Partial forward propagation",
+      "status": "DIRECTLY_VERIFIED",
+      "total_accepted_displacement_advance_mm": 0.0002,
+      "hold_connected_tip_x_mm": 14.359099375,
+      "substep_2_connected_tip_x_mm": 14.43252325,
+      "total_connected_front_advance_mm": 0.073423875,
+      "fraction_of_planned_displacement_interval_completed_percent": 40.0,
+      "finding": "Two sequential offline equilibrium states have been obtained with positive displacement advance and measurable connected crack growth. This is stronger evidence than the earlier isolated large-step equilibrium, although it remains a partial offline demonstration."
+    },
+    {
+      "item": "Energy accounting",
+      "status": "DIRECTLY_VERIFIED",
+      "substep_1": {
+        "signed_rp_work_kNmm": 0.00030385004438567015,
+        "internal_energy_change_kNmm": 0.0003058109927635,
+        "energy_defect_kNmm": -0.000001960948377829842
+      },
+      "substep_2": {
+        "signed_rp_work_kNmm": 0.00030411693521703207,
+        "internal_energy_change_kNmm": 0.0003071323452896457,
+        "energy_defect_kNmm": -0.0000030154100726136534
+      },
+      "cumulative_work_kNmm": 0.0006079669796027022,
+      "cumulative_internal_energy_change_kNmm": 0.0006129433380531457,
+      "cumulative_energy_defect_kNmm": -0.000004976358450443495,
+      "cumulative_relative_energy_defect_percent_approx": -0.812,
+      "finding": "The recorded work-energy arithmetic is consistent. The second substep has a larger relative discrepancy than the first, so improved energy consistency under load-increment refinement has not yet been established.",
+      "qualification": "The partial two-substep energy discrepancy cannot be directly compared with the earlier complete 0.0005 mm interval as an increment-convergence test because the displacement endpoints differ. The assumption that RP work captures all external work channels and the provenance of the hard-coded Hold energy remain unresolved."
+    },
+    {
+      "item": "Full-precision live GP history audit",
+      "status": "REPORTED_ONLY",
+      "accepted_states": 451,
+      "physical_gp_count_per_state": 42410,
+      "total_gp_state_comparisons": 19126910,
+      "maximum_absolute_history_discrepancy": 5.68434e-14,
+      "previous_float32_odb_discrepancy": 7.09e-6,
+      "maximum_fil_vs_odb_rp_incremental_displacement_difference_mm": 3.722e-9,
+      "maximum_fil_lpf_displacement_consistency_difference_mm": 5.97e-16,
+      "finding": "The retrieved full-precision audit report describes an independent reconstruction of the physical history update for all 451 accepted states, using D22.15 nodal displacements and preceding committed GP histories. The reported agreement is exceptionally strong and supports the explanation that the previous discrepancies arose predominantly from limited ODB displacement precision.",
+      "qualification": "The original cluster FIL and rollback snapshot files, streaming parser, complete per-state audit and independently implemented GP reconstruction were not directly executed or independently authenticated during this review. The all-state result is therefore not classified as fully independently verified."
+    },
+    {
+      "item": "Selected-state full-precision residual audit",
+      "status": "DIRECTLY_VERIFIED",
+      "results": [
+        {
+          "riks_increment": 48,
+          "u2_rp_mm": 0.048300448710972936,
+          "rf2_rp_kN": 3.060420036315918,
+          "max_free_mechanical_residual_kN": 5.876565239201076e-12,
+          "max_history_update_discrepancy": 2.842170943040401e-14,
+          "seven_residual_checks_pass": true
+        },
+        {
+          "riks_increment": 49,
+          "u2_rp_mm": 0.04740168616043936,
+          "rf2_rp_kN": 3.003371477127075,
+          "max_free_mechanical_residual_kN": 1.713126168700896e-14,
+          "max_history_update_discrepancy": 7.993605777301127e-15,
+          "seven_residual_checks_pass": true
+        },
+        {
+          "riks_increment": 356,
+          "u2_rp_mm": -0.06239497449795693,
+          "rf2_rp_kN": -3.920363664627075,
+          "max_free_mechanical_residual_kN": 6.259760505084033e-14,
+          "max_history_update_discrepancy": 2.1316282072803006e-14,
+          "seven_residual_checks_pass": true
+        }
+      ],
+      "finding": "The actual selected-state JSON contains passing reconstructed residual and irreversibility audits for the turning-point states and a later negative-displacement state. The evidence supports the interpretation that the original Riks solver was following equilibrated states on an undesired loading branch, rather than merely returning arbitrary nonequilibrated solutions.",
+      "qualification": "The audited reaction quantities retain float32 ODB precision. These are inspected reconstruction results, not independently repeated calculations."
+    },
+    {
+      "item": "Riks increments 48 to 49",
+      "status": "INFERRED",
+      "displacement_change_mm": -0.000898762550533576,
+      "reaction_change_kN": -0.057048559188843,
+      "elastic_energy_change_kNmm": -0.00272739445595645,
+      "fracture_energy_change_kNmm": 0.00000310903868099,
+      "finding": "The displacement reversal is accompanied by a reduction in tensile reaction, substantial elastic-energy release and comparatively small additional fracture energy. This is consistent with a predominantly elastic unloading transition. The verified numerical records weaken the hypothesis that a gross history-update error is the primary cause of reversal.",
+      "qualification": "The exact causal distinction between physical instability, arc-length branch selection and PDAS switching remains unresolved."
+    },
+    {
+      "item": "PDAS population changes across the original Riks turning point",
+      "status": "DIRECTLY_VERIFIED",
+      "increment_48": {
+        "active_lower": 1569,
+        "active_upper": 0,
+        "active_equality": 59,
+        "active_free": 10164
+      },
+      "increment_49": {
+        "active_lower": 1916,
+        "active_upper": 0,
+        "active_equality": 59,
+        "active_free": 9817
+      },
+      "net_lower_active_population_increase": 347,
+      "finding": "The lower-bound active population increases by 347 while the free population decreases by the same net amount. This establishes a substantial change in active-set populations coincident with the displacement reversal.",
+      "qualification": "Population differences do not establish the identities of switching nodes or prove that PDAS switching caused the reversal."
+    }
+  ],
+  "transport_and_review_reconciliation": {
+    "manual_relay": {
+      "status": "USER_DIRECTED_OFFLINE_OPERATION_WITH_UNVERIFIED_BRIDGE_TRANSPORT",
+      "finding": "The five-substep experiment was directly requested by the user following a manually relayed matching inner review. Its scientific evidence remains interpretable. The absent authenticated outer receipt prevents classifying that manual relay as a successfully validated automated bridge transaction."
+    },
+    "later_validated_review": {
+      "status": "PRESERVE_HISTORICAL_RECEIPT",
+      "reported_response_sha256": "ACA23C89CCA239286C48AE299BEE559BF096AA5E6BEBF676ECA5F4A1C9D9B87B",
+      "finding": "The later validated review proposed four and eight substep paths based on the earlier single-step evidence. It did not incorporate the newly available five-substep failure. Neither proposed path has been executed."
+    },
+    "reconciliation_decision": "Prospectively supersede the unexecuted four/eight-path recommendation with the single targeted iteration-budget diagnostic authorized by this new review. Preserve both historical review records and their distinct provenance. Do not edit, replay, delete or retroactively authenticate either transaction.",
+    "execution_condition": "Validate the current review response through the existing guarded controller before automated execution. If a pending receipt or ownership conflict prevents application of this new instruction, preserve all records and require explicit owner reconciliation. Do not execute both the previous and current recommendations."
+  },
+  "scientific_assessment": {
+    "primary_current_blocker": "Offline nonlinear iteration-budget exhaustion at substep 3.",
+    "secondary_blockers": [
+      "Full displacement-interval completion.",
+      "Physical branch selection and stability.",
+      "Complete work-energy accounting.",
+      "Independent source-level authentication of the all-state full-precision history audit.",
+      "Original immutable halo membership.",
+      "Production Abaqus continuation qualification."
+    ],
+    "most_supported_immediate_hypothesis": "The third substep may possess an accessible equilibrium that the existing damped monolithic algorithm can reach with a modestly extended iteration budget.",
+    "hypothesis_status": "STRONGLY_MOTIVATED_BUT_UNTESTED",
+    "is_history_corruption_demonstrated_as_primary_cause": false,
+    "is_third_substep_converged": false,
+    "is_third_substep_physically_inadmissible": false,
+    "is_continuity_proven": false,
+    "is_stability_proven": false,
+    "is_full_tensile_horizon_achieved": false,
+    "is_production_restart_authorized": false
+  },
+  "gaps": [
+    {
+      "item": "Artifact SHA256 authentication",
+      "status": "MISSING",
+      "finding": "The requested files were retrieved at the pinned commit, but all declared artifact SHA256 digests were not independently recomputed. The canonical rules and policy hashes are echoed as supplied identities."
+    },
+    {
+      "item": "Accepted-state NPZ numerical verification",
+      "status": "MISSING",
+      "finding": "The two accepted NPZ archives were not independently decompressed and numerically reconstructed during this review. Their contents must be authenticated and checked before using substep 2 as the starting state for the next diagnostic."
+    },
+    {
+      "item": "Original full-precision history sources",
+      "status": "MISSING",
+      "finding": "The cluster-side FIL and committed rollback snapshot sources remain outside the directly inspected artifacts. Their reported SHA256 values and the complete reconstruction require independent provenance verification."
+    },
+    {
+      "item": "Failure-state rollback",
+      "status": "INFERRED",
+      "finding": "The inspected script preserves the preceding history arrays and lower bound during Newton trials and stops before saving an accepted archive for the failed third substep. However, the working displacement, damage and multiplier arrays are mutated during accepted Newton trials, and explicit restoration of all working arrays after terminal failure is not demonstrated. The persisted accepted checkpoint must remain the sole continuation source."
+    },
+    {
+      "item": "Full endpoint comparison",
+      "status": "MISSING",
+      "finding": "The five-step path did not reach the original single-step target. No matched-endpoint comparison or complete increment-sensitivity conclusion is available."
+    },
+    {
+      "item": "Original immutable halo list",
+      "status": "MISSING",
+      "finding": "The original 769-element halo membership remains unresolved. It must not be reconstructed retrospectively from later damage and represented as original causal evidence."
+    }
+  ],
+  "next_instruction_to_antigravity": "Perform exactly one targeted zero-PBS offline diagnostic of substep 3, starting exclusively from the authenticated accepted substep-2 archive continuity_1427382_step_02.npz at U2=0.045336140991636376 mm. First verify its declared SHA256, node ordering, mesh identity, GP array ordering, committed displacement, damage, multiplier and history data against the existing evidence. Reconstruct the exact third-substep initial conditions, using substep-2 damage as the lower bound and its accepted GP histories as immutable committed history during Newton trials. Reapply the same target U2=0.045436140991636376 mm, with the same 0.0001 mm displacement increment, constitutive formulation, residual, Jacobian, boundary conditions, PDAS constraints, strict residual-decrease line search and 1e-12 convergence tolerance. The only authorized numerical strategy change is increasing the third-substep budget from 40 to at most 60 accepted Newton corrections, with explicit residual evaluation after the final correction. Reproduce the original first 40 updates to numerical reproducibility tolerance and record the blockwise residuals, active-set changes and accepted damping factors. If the original late-stage convergence behavior is reproduced, permit up to 20 additional corrections within the same solve attempt. If convergence occurs, perform the complete existing seven-residual audit, irreversibility, history, rollback, force, crack-front and energy checks before saving a separate diagnostic candidate. Do not proceed to substeps 4 or 5, run either previous four/eight-substep path, alter the production deck, change the UEL, remesh, promote a production checkpoint or submit any PBS job. Publish the evidence and return for fresh independent review.",
+  "instruction": "Resolve the specific third-substep convergence uncertainty before expanding the continuation investigation. Do not treat the iteration-40 trial as an accepted physical checkpoint. Preserve every original artifact and the historical failed classification. Execute only the newly authorized single-target diagnostic after guarded response validation.",
+  "authorized_next_operation": {
+    "type": "SINGLE_TARGET_EXTENDED_NEWTON_BUDGET_DIAGNOSTIC",
+    "starting_state": {
+      "source_job_id": 1427382,
+      "original_checkpoint": "Step-1 Hold increment 1",
+      "offline_checkpoint": "continuity_1427382_step_02.npz",
+      "repository_path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/continuity_1427382_step_02.npz",
+      "expected_sha256": "02E84E7F858FDCD58388608594F67824A0FFB601BD9DB501002041A42C53C80F",
+      "u2_mm": 0.045336140991636376,
+      "expected_rf2_kN": 3.042129867042863,
+      "expected_connected_tip_x_mm": 14.43252325
+    },
+    "target_u2_mm": 0.045436140991636376,
+    "delta_u2_mm": 0.0001,
+    "maximum_nonlinear_solve_attempts": 1,
+    "maximum_accepted_newton_corrections": 60,
+    "maximum_backtracking_halvings": 8,
+    "minimum_line_search_alpha": 0.00390625,
+    "coupled_residual_inf_tolerance": 1e-12,
+    "maximum_local_walltime_minutes": 15,
+    "local_cpu_count": 1,
+    "new_pbs_budget": 0,
+    "automatic_retries": false,
+    "automatic_cutbacks": false,
+    "alternative_target_authorized": false,
+    "further_displacement_advance_authorized": false,
+    "production_deck_modification_authorized": false,
+    "uel_modification_authorized": false,
+    "mesh_modification_authorized": false,
+    "physical_parameter_modification_authorized": false,
+    "production_checkpoint_promotion_authorized": false
+  },
+  "diagnostic_implementation_requirements": [
+    "Create a separate validation script and separate evidence directory. Never overwrite the original five-substep source, JSON trace, NPZ states or failure status.",
+    "Verify the accepted substep-2 archive SHA256 and all mesh, material, source and starting-state identities before attempting the solve.",
+    "Use the same initial conditions that generated the original third-substep trace. Do not initialize from the earlier single-step candidate, a later Riks state or an unaudited failed Newton iterate.",
+    "Retain the original constitutive equations and PDAS implementation without artificial damage clipping, physical viscosity, stabilization, residual stiffness adjustment or tolerance relaxation.",
+    "Keep committed displacement, damage, multiplier, lower-bound and GP history snapshots separate from mutable working and trial arrays.",
+    "Verify unchanged committed-state hashes after rejected trial corrections and after any failed terminal solve.",
+    "Record mechanical, phase-field stationarity and complementarity residual blocks separately, in addition to the original combined infinity norm.",
+    "Record accepted correction norms, line-search trial counts, damping factors and active-set populations.",
+    "Where practical, record switching-node identities and GP history-activation changes without altering the solver equations.",
+    "Check convergence after each accepted Newton correction, including the last authorized correction.",
+    "Commit GP history and the next lower bound only after convergence and all mandatory state audits pass."
+  ],
+  "reproducibility_gate": {
+    "expected_original_iteration_40_trial_residual": 3.0056513909693106e-9,
+    "expected_original_iteration_40_accepted_alpha": 1.0,
+    "expected_original_heavily_damped_region": "Iterations 6-30 with alpha=1/32.",
+    "expected_original_late_stage_behavior": "Increasing accepted alpha during iterations 31-38 followed by full Newton corrections at iterations 39-40.",
+    "proposed_trace_comparison_rule": "Compare the reproduced residual sequence and accepted damping decisions against the original trace. As a diagnostic screening rule, use absolute residual agreement within 1e-12 or relative agreement within 1e-4 where appropriate. Report any differing line-search decisions and explain the floating-point or implementation source before interpreting the extended-budget result.",
+    "qualification": "The trace-comparison rule is a new reviewer-proposed reproducibility diagnostic, not a replacement for existing physical or numerical acceptance gates.",
+    "stop_condition": "If starting-state authentication fails or the reproduced trajectory materially differs from the original trajectory without an established numerical explanation, stop without launching a second solve."
+  },
+  "candidate_acceptance_criteria": {
+    "mandatory": [
+      "Achieve a finite coupled residual infinity norm strictly below 1e-12 within the authorized correction and walltime budgets.",
+      "Pass all seven existing full-geometry residual checks.",
+      "Preserve the established no-healing tolerance of 1e-7.",
+      "Maintain all existing damage feasibility bounds and permanent phase-field constraints.",
+      "Maintain nondecreasing accepted GP history according to the unchanged physical history rule.",
+      "Verify exact target displacement, unchanged boundary-condition semantics and positive tensile reaction.",
+      "Verify immutable committed data during all rejected trials.",
+      "Report the maximum damage increase, its spatial location, connected-front advancement and changes in the active set.",
+      "Retain the established plus/minus five percent force-continuity criterion for applicable remeshing transitions without incorrectly applying it as a physical force-change cap during forward loading."
+    ],
+    "existing_continuity_flags": {
+      "maximum_nodal_damage_increase_flag": 0.1,
+      "connected_front_advance_flag_mm": 0.1,
+      "interpretation": "Preserve these predeclared diagnostic flags. If either is exceeded, classify the result as a converged candidate with an unresolved continuity flag requiring review. Do not silently override the flag, force the damage below it, or conclude solely from its exceedance that a physical fracture jump is inadmissible."
+    },
+    "energy_requirements": [
+      "Report signed RP work, elastic-energy change, fracture-energy change and total-energy change for the new substep.",
+      "Report cumulative work and energies from the original Hold through substep 3 if the candidate converges.",
+      "Trace the starting energy and reaction to the authenticated accepted substep-2 evidence.",
+      "Identify the normalization used for every reported energy discrepancy.",
+      "Preserve the unresolved external-work-channel and constitutive energy-consistency qualifications.",
+      "Do not introduce a new arbitrary universal energy acceptance threshold."
+    ]
+  },
+  "outcome_classification": {
+    "OUTCOME_A": {
+      "condition": "The reproduced third-substep trajectory converges after extending the Newton budget and passes all existing state audits without continuity flags.",
+      "interpretation": "The original immediate blocker is supported as insufficient nonlinear iteration budget for this specific increment. The partial offline path is extended by one qualified numerical state.",
+      "required_action": "Save a separate diagnostic candidate, document the actual additional iteration count and request fresh review. Do not proceed to substep 4."
+    },
+    "OUTCOME_B": {
+      "condition": "The third-substep solve converges but exceeds a predeclared damage or connected-front continuity flag.",
+      "interpretation": "The algebraic iteration-budget problem may be resolved, but fracture-path admissibility and increment sensitivity remain unresolved.",
+      "required_action": "Preserve the converged candidate and numerical audits separately from accepted continuation checkpoints. Request review without further loading."
+    },
+    "OUTCOME_C": {
+      "condition": "The residual converges but one or more existing mechanical, phase-field, history, feasibility or rollback gates fail.",
+      "interpretation": "The solution is not a qualified numerical continuation candidate.",
+      "required_action": "Preserve the failure evidence, restore the committed diagnostic state and stop."
+    },
+    "OUTCOME_D": {
+      "condition": "The solve exhausts 60 accepted corrections, exceeds the walltime cap, develops nonfinite corrections or encounters a failed line search.",
+      "interpretation": "Increasing the iteration budget alone is insufficient under the tested conditions.",
+      "required_action": "Preserve the complete trace and original accepted substep-2 checkpoint. Stop without further iteration-budget increases or alternative solver attempts."
+    },
+    "OUTCOME_E": {
+      "condition": "The starting-state hashes, model identity or first-40-update reproducibility gate cannot be established.",
+      "interpretation": "The planned controlled comparison is compromised.",
+      "required_action": "Stop and report the exact provenance or reproducibility blocker without executing another attempt."
+    }
+  },
+  "full_precision_history_audit_disposition": {
+    "scientific_status": "STRONG_SUPPORT_PENDING_COMPLETE_INDEPENDENT_SOURCE_AUTHENTICATION",
+    "reported_original_fil_sha256": "BDAAC01C8201142E4D253D135A996B7F0BF5882AD5F26E5C0D36DDEF4651F0F6",
+    "reported_committed_snapshot_sha256": "620A46D51FBFD53F8942CBC4CD5CA67AE4442A9104C2266F84235D825FC1EB1D",
+    "finding": "The selected-state numerical audits materially strengthen confidence in the live history and equilibrium implementation. The full all-state history result should be preserved as important research evidence.",
+    "remaining_authentication_requirements": [
+      "Publish the exact streaming parser and independently implemented GP driving-energy reconstruction source.",
+      "Publish the complete per-state coverage and discrepancy summary.",
+      "Document chronological step/increment matching and exclusion of rejected attempts.",
+      "Document initial-history provenance and whether each subsequent comparison uses the preceding committed history or recursively reconstructed history.",
+      "Verify original cluster source hashes, GP ordering, element types, integration rules and material constants."
+    ],
+    "execution_scope": "No repeat full-history reconstruction campaign is authorized by this response. Preserve the existing audit artifacts and make their provenance available in the next review."
+  },
+  "previous_four_eight_path_recommendation": {
+    "status": "SUPERSEDED_PROSPECTIVELY_NOT_EXECUTED",
+    "reason": "The new third-substep trace identifies a much narrower and less expensive scientific uncertainty. Testing one identical target with a modestly increased iteration budget isolates that uncertainty more cleanly than simultaneously changing the displacement partition and solving twelve additional targets.",
+    "resume_condition": "Reconsider increment-sensitivity paths only after independent review of the targeted third-substep diagnostic. Do not launch them automatically even if the new candidate converges."
+  },
+  "required_deliverables": [
+    "Verified substep-2 starting-state and source provenance manifest.",
+    "Separate bounded diagnostic script and commit-pinned source hash.",
+    "Complete Newton and line-search trace through termination.",
+    "Comparison against the original first 40 Newton corrections.",
+    "Residual-block and PDAS evolution diagnostics.",
+    "Committed-state immutability and rollback audit.",
+    "Full seven-residual numerical audit if convergence is achieved.",
+    "Separate candidate state archive if convergence is achieved.",
+    "Damage increment, connected-front and history-growth diagnostics.",
+    "Matched-scale Hold, substep 2 and candidate mesh/damage figures if available.",
+    "Force-displacement and work-energy records.",
+    "Measured walltime, actual Newton correction count and exact PBS accounting.",
+    "Commit-pinned review manifest identifying the next unresolved scientific question."
+  ],
+  "resource_accounting": {
+    "reported_cumulative_pbs_submissions_before_operation": 133,
+    "authorized_new_pbs_submissions": 0,
+    "required_cumulative_pbs_submissions_after_operation": 133,
+    "local_cpus_authorized": 1,
+    "maximum_local_walltime_minutes": 15,
+    "hpc_execution_authorized": false,
+    "parallel_execution_qualification_authorized": false,
+    "frozen_active_case3_uel_sha256_from_previously_inspected_policy": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "historical_frozen_uel_preserved": "CE8D5EDC",
+    "protected_historical_job": 1424916
+  },
+  "master_acceptance_status": {
+    "live_adaptive_remeshing": "PREVIOUSLY_DEMONSTRATED",
+    "nonmatching_state_transfer": "PREVIOUSLY_DEMONSTRATED",
+    "fixed_load_reequilibration": "PREVIOUSLY_DEMONSTRATED",
+    "offline_single_target_equilibrium": "DEMONSTRATED_WITH_QUALIFICATIONS",
+    "offline_sequential_forward_equilibrium": "TWO_SUBSTEPS_DEMONSTRATED",
+    "offline_connected_crack_propagation": "PARTIAL_NUMERICAL_DEMONSTRATION",
+    "third_substep_convergence": "ITERATION_BUDGET_BLOCKER",
+    "live_gp_history_update": "STRONG_FULL_PRECISION_EVIDENCE",
+    "complete_independent_history_source_authentication": "PENDING",
+    "original_immutable_halo_membership": "UNRESOLVED",
+    "riks_equilibrium_during_reversal": "SUPPORTED_BY_SELECTED_STATE_AUDITS",
+    "riks_reversal_root_cause": "UNRESOLVED",
+    "physical_path_stability": "UNRESOLVED",
+    "production_displacement_controlled_continuation": "NOT_AUTHORIZED",
+    "complete_tensile_loading_horizon": "NOT_ACHIEVED",
+    "case3_final_acceptance": "PENDING",
+    "master_goal_complete": false
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Does the third offline displacement-controlled substep fail solely because the original 40-correction budget terminates during late-stage Newton convergence, or does the unchanged nonlinear problem remain unresolved under a modestly extended budget?",
+    "expected_numerical_result": "Reproduce the original third-substep trajectory from the authenticated accepted substep-2 archive and determine whether the identical target converges within at most 60 accepted Newton corrections, preserving the original residual tolerance, physics, mesh, irreversibility and history constraints, with complete audits and zero PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_reviewer_position": "Do not rebuild Method C. The latest evidence substantially narrows the immediate numerical problem. Two sequential positive-displacement states have passed the existing equilibrium and irreversibility audits, while the third solve was terminated immediately after a residual reduction of approximately 3,877-fold in its final Newton correction. The full-precision live history evidence also weakens the earlier hypothesis of gross history corruption. A single controlled extension of the third-substep Newton budget is now the most scientifically informative and computationally economical next operation. Convergence is plausible but not guaranteed. Neither production continuation nor another HPC submission is authorized. Case 3 and the master goal remain OPEN."
+}
