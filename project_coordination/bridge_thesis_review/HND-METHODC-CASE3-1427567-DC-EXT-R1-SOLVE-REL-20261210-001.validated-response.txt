@@ -1,0 +1,332 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427567-DC-EXT-R1-SOLVE-REL-20261210-001",
+  "task_id": "METHOD-C-CASE3-FULL-HORIZON-DC-EXT-20261210",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit_sha": "3c1421f854ffe41f72979769b93f8a81917941c4",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Independent inspection of the pinned GitHub artifacts supports acceptance of the R1 datacheck 1427567.mmaster02. The deterministic preprocessing defect from 1427563 is resolved. Scheduler accounting, execution records, DAT, MSG, stdout, reservation binding and the datacheck receipt are mutually consistent. All 13 DAT warnings are accounted for, with no newly established blocking defect. The frozen F1852 compatibility audit addresses the previous review requirements concerning physical-model identity and chronological first-trigger handling. APPROVE the dependent serial SOLVE M1_MC_C3_N3_EARLY_R1_DC_EXT_R1, advancing cumulative PBS submissions from 137 to 138 through the existing execution controller. No additional investigation or repetition of the successful datacheck is required before this bounded solve, beyond mandatory controller admission and live resource checks.",
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "qstat_xf_1427567.txt",
+      "finding": "Archived scheduler accounting confirms job 1427567.mmaster02, job_state=F, Exit_status=0, run_count=1, one CPU, 16 GB allocation, 14 seconds CPU time, 19 seconds walltime and 453752 KB memory consumption."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC_dat.txt",
+      "finding": "The DAT contains the ANALYSIS DATACHECK COMPLETE banner and 13 warning messages. No fatal preprocessing errors are present. The reported problem size is 38784 layered elements, 11793 nodes and 47169 variables. These counts match the expected R1 model."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "DAT warning reconciliation",
+      "finding": "The DAT explicitly contains one distortion warning covering elements 28594 and 29051, nine unsupported user-element output warnings and three inactive DOF 1 boundary-condition warnings on node 999999. The warning classification accounts for all 13 warnings. The distorted elements have reported minimum angles of 41.0756 and 44.7487 degrees, respectively, and neither has adjusted nodes. These warnings do not justify withholding the bounded solve."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC_stdout.txt and MSG",
+      "finding": "The stdout confirms Abaqus 2023, Intel Fortran Classic 2021.13.0, successful compilation and linking, completion of preprocessing, completion of datacheck and normal Abaqus job termination. The FlexNet server and MSG institutional license attribution are consistent with the receipt."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "N2_DATACHECK_RECEIPT.json",
+      "declared_sha256": "C67C00627F4F79ED94154E5797EC46B6C3ED203BB7F6F7D0DEC837F49769ABFA",
+      "finding": "The retrieved receipt contains passed=true, dc_rc=0, solver_process_exited=true, no timeout, no failure reasons, corroborating_attribution_pass=true and the exact R1 manifest, input and UEL identities. Its PBS job, reservation and attempt identities are consistent with the corresponding execution and binding records."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "M1_MC_C3_DC_BINDING.json",
+      "finding": "The binding identifies the correct R1 datacheck job, reservation RES-M1C3-N2-531BA9957FF4-M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC, manifest hash 531BA995..., input hash 49AF2689... and frozen UEL hash 244B5A2C...."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC_exec_record.json",
+      "finding": "The execution record confirms returncode=0, solver_process_exited=true, descendants_verified_dead=true, no timeout and the matching reservation and stdout hash. Zero accepted increments are expected for a datacheck and do not constitute a numerical failure."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "n3_early_r1_dc_ext_r1_trigger_compatibility_audit.json",
+      "declared_sha256": "470C2AE40630EE5A57D6804F1D11A4A0D47FF584BF8CE4AC5AAAF06BE99464D9",
+      "finding": "The retrieved audit records preservation of the frozen trigger specification, a byte-identical pre-Step-3 prefix of 21678459 bytes and the sole removal of the duplicate 20-byte file-format directive. The recorded equivalence covers mesh coordinates, connectivity, material properties, initialization, damage lower bounds, loading and nonlinear solver controls. This is consistent with the previously inspected input-deck tails and whole-file deletion proof."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Chronological trigger enforcement protocol",
+      "finding": "The compatibility audit explicitly identifies chronological post-processing rather than online Abaqus termination. It requires preservation of the first triggered state and immediate predecessor, with all subsequent states excluded from the accepted adaptive trajectory, marking, donor selection and state transfer. This is an acceptable causal segmented continuation strategy, provided the documented quarantine is enforced in the actual extraction and remeshing workflow."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_AUTHORIZATION.json",
+      "declared_sha256": "531BA9957FF495E17A2EA4C17106D8497D588170D4E85E7924A90E3B8CCE9F46",
+      "finding": "The manifest retains the sanctioned adapter, two named jobs, one submission per job, automatic_retry=false and the dependency of SOLVE on the R1 datacheck. The approved datacheck has consumed the first submission. Only the single dependent SOLVE remains eligible for admission."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1.pbs",
+      "finding": "The solve script requests one CPU, 16 GB and eight hours, disables scheduler reruns, uses a 7200-second accepted-increment inactivity watchdog and a 28500-second internal walltime guard. Before invoking Abaqus, it validates the datacheck receipt, solve reservation binding, scientific review, manifest identity and expected input and UEL hashes."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+      "finding": "At the reviewed commit, this mutable dependency-review pointer remains bound to earlier qualification job 1427495 and its previous manifest. Updating it through the sanctioned mechanism to bind 1427567 and the R1 receipt is the remaining expected scientific admission operation. Preserve the earlier review record before updating the active pointer."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "n3_early_r1_dc_ext_r1_dc_preflight_proof.json",
+      "finding": "The archived preflight records passed=true, zero active jobs at the time of the datacheck preflight, correct staged file identities, queue access and login-node notification checks. This is historical preflight evidence, not proof of current solve admission or current scheduler availability."
+    }
+  ],
+  "gaps": [
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The reported 34/34 pytest results, complete raw-byte SHA-256 parity of all mirrored artifacts and whole-file single-deletion computations were not independently executed by this reviewer. The committed artifact contents and declared identities were inspected and cross-checked.",
+      "blocking": false,
+      "required_action": "Use the existing controller and execution guard to perform their mandatory live hash, receipt, reservation and resource checks. Do not repeat the successful datacheck merely to regenerate existing evidence."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The identification of distorted elements 28594 and 29051 as unchanged far-field boundary overlay elements is documented in the report. Their spatial positions were not independently reconstructed from the complete mesh during this review.",
+      "blocking": false,
+      "required_action": "Retain the warning classification and assess local mesh quality during the normal production solution review."
+    },
+    {
+      "status": "MISSING",
+      "finding": "Actual Step-3 production convergence, physical residual acceptance, connected fracture advance, first causal trigger location and work-energy accountability are not yet established.",
+      "blocking": false,
+      "required_action": "Resolve these uncertainties through the authorized dependent SOLVE and its independent post-solve audit."
+    },
+    {
+      "status": "MISSING",
+      "finding": "The original immutable 769-element historical halo membership remains unavailable.",
+      "blocking": false,
+      "required_action": "Preserve the limitation and keep reconstructed memberships distinct from authentic historical memberships."
+    },
+    {
+      "status": "MISSING",
+      "finding": "Compute-node notification delivery remains unresolved in the archived preflight, although the login-node notification contract passed.",
+      "blocking": false,
+      "required_action": "Monitor actual lifecycle notifications and retain their delivery evidence without unnecessarily delaying the numerical execution."
+    },
+    {
+      "status": "MISSING",
+      "finding": "A full loading-horizon result and independently measured computational savings are not established. The bounded Step-3 target is an intermediate horizon, not the complete Case 3 reference horizon.",
+      "blocking": false
+    }
+  ],
+  "scientific_assessment": {
+    "datacheck_decision": "PASS",
+    "previous_preprocessor_defect_resolved": true,
+    "fatal_datacheck_errors": 0,
+    "datacheck_warnings": 13,
+    "warnings_reconciled": true,
+    "new_physics_defect_established": false,
+    "new_state_transfer_defect_established": false,
+    "frozen_trigger_compatibility_accepted": true,
+    "chronological_post_processing_protocol_accepted": true,
+    "online_adaptive_stop_implemented": false,
+    "production_step3_convergence_established": false,
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence_scope": "Previously established Cycle-3 donor provenance and the frozen prospective trigger definition. No future Step-3 solution or Cycle-4 donor is represented as verified.",
+    "master_goal_complete": false
+  },
+  "execution_authorization": {
+    "authorization_scope": "EXACT_MANIFEST_DEPENDENT_SOLVE_ONLY",
+    "manifest_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_AUTHORIZATION.json",
+    "manifest_sha256": "531BA9957FF495E17A2EA4C17106D8497D588170D4E85E7924A90E3B8CCE9F46",
+    "adapter": "mode1-case3-methodc-incr-u-v1",
+    "mandatory_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "remote_run_directory": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext_r1",
+    "completed_predecessor": {
+      "job_id": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC",
+      "pbs_job_id": "1427567.mmaster02",
+      "reservation_id": "RES-M1C3-N2-531BA9957FF4-M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC",
+      "datacheck_receipt_sha256": "C67C00627F4F79ED94154E5797EC46B6C3ED203BB7F6F7D0DEC837F49769ABFA",
+      "status": "ACCEPTED",
+      "repeat_authorized": false
+    },
+    "authorized_job": {
+      "job_id": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1",
+      "job_kind": "SOLVE",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 8,
+      "inactivity_watchdog_seconds": 7200,
+      "internal_walltime_guard_seconds": 28500,
+      "maximum_submissions": 1,
+      "automatic_retry": false
+    },
+    "cumulative_pbs_before": 137,
+    "cumulative_pbs_after_authorized_solve": 138,
+    "maximum_cumulative_pbs_for_this_review": 138,
+    "research_wide_pbs_ceiling_imposed": false,
+    "additional_jobs_authorized": false,
+    "multicore_execution_authorized": false,
+    "direct_qsub_authorized": false,
+    "controller_bypass_authorized": false,
+    "manifest_modification_authorized": false,
+    "physics_modification_authorized": false,
+    "dependency_scientific_review_update_authorized": true
+  },
+  "scientific_review_binding": {
+    "target_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+    "scientific_review": "PASS",
+    "batch_manifest_sha256": "531ba9957ff495e17a2ea4c17106d8497d588170d4e85e7924a90e3b8cce9f46",
+    "terminal_exit_status": 0,
+    "reviewed_by": "ChatGPT (HND-METHODC-CASE3-1427567-DC-EXT-R1-SOLVE-REL-20261210-001)",
+    "evidence_report": "docs/validation/METHOD_C_CASE3_1427567_DC_EXT_R1_DC_PASS_REPORT.md",
+    "predecessor_pbs_job_id": "1427567.mmaster02",
+    "predecessor_reservation_id": "RES-M1C3-N2-531BA9957FF4-M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC",
+    "datacheck_receipt_sha256": "C67C00627F4F79ED94154E5797EC46B6C3ED203BB7F6F7D0DEC837F49769ABFA",
+    "metrics": {
+      "datacheck_errors": 0,
+      "uel_sha256_verified": 1
+    },
+    "state_checks": {
+      "datacheck_completed_banner": true,
+      "license_attribution_verified": true,
+      "n2_datacheck_receipt_hashed": true
+    },
+    "evidence_hashes": {
+      "dat": "1c13c987921c1417f1dcc781ace14310dc25c1d5e2fa947d880e140e422eb949",
+      "msg": "bf8711501b52b95e137a9c7d6481709be0bbff1e96234541a6d76d7597adae40",
+      "inp": "49af2689484329082a5e3569782d2814b3a89aa6a6ba73661de39a864a6d7fbc",
+      "uel": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+      "stdout": "511b82be30a528a954f3b01473367528493c59042796f58e5ad7fe00d4b0268d",
+      "exec_record": "065a17b27ad6c52e1f4096a098ef0cd44318b485be5c8794f966d63d09a7da5e"
+    },
+    "binding_instruction": "Populate the actual controller-compatible scientific review record using the authenticated receipt and locally reverified evidence. Compute muse_review_response_sha256 from the actual validated response bytes after receipt; do not use a placeholder, fabricate a response hash or substitute a previous review hash. Preserve the earlier 1427495 review record. Populate the corresponding local evidence paths and stage the updated review through the sanctioned controller."
+  },
+  "frozen_configuration": {
+    "input_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+    "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "qualified_prefix_sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504",
+    "f1852_trigger_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E",
+    "trigger_compatibility_audit_sha256": "470C2AE40630EE5A57D6804F1D11A4A0D47FF584BF8CE4AC5AAAF06BE99464D9",
+    "physical_u2_step3_initial_mm": 0.045636140991636376,
+    "physical_u2_step3_target_mm": 0.050636140991636376,
+    "step3_displacement_increment_mm": 0.005,
+    "initial_physical_increment_mm": 0.0001,
+    "maximum_physical_increment_mm": 0.0002,
+    "reference_horizon_u2_mm": 0.07240305,
+    "preserve_unsymmetric_tangent": true,
+    "preserve_pdas_constraints": true,
+    "preserve_history_and_rollback": true
+  },
+  "production_acceptance_gates": {
+    "qualified_prefix_reproduction": {
+      "reference_job": "1427503.mmaster02",
+      "reference_terminal_state": "Step-2-Advance Increment 11",
+      "reference_terminal_physical_u2_mm": 0.045636140991636376,
+      "reference_terminal_rf2_kn": 3.045975,
+      "reference_terminal_total_energy_kn_mm": 0.08384583,
+      "reference_terminal_tip_x_mm": 14.5337866375,
+      "instruction": "Preserve the manifest's existing replay tolerances. Use full-precision values from the actual qualified 1427503 artifacts rather than rounded report values for numerical comparisons. Verify Hold and Step-2 reproduction before accepting any Step-3 results."
+    },
+    "mechanical_and_fracture_checks": {
+      "maximum_free_mechanical_residual_kn": 1e-10,
+      "maximum_stationarity_residual_kn_mm": 1e-7,
+      "maximum_complementarity_residual": 1e-7,
+      "maximum_mpc_error": 0.0,
+      "minimum_permitted_damage_increment": -1e-7,
+      "history_irreversibility_required": true,
+      "maximum_lop2_commit_gate_rejections": 0,
+      "maximum_rollback_integrity_failures": 0,
+      "all_seven_independent_residual_checks_required": true,
+      "monotonic_physical_displacement_required": true,
+      "full_precision_history_verification_required": true,
+      "connected_crack_evolution_required": true,
+      "work_energy_accountability_required": true
+    },
+    "energy_accountability": {
+      "instruction": "Calculate external work from the actual accepted displacement and reaction-force states. Report elastic energy, fracture energy, total internal energy and the absolute and relative work-energy discrepancy. Distinguish finite-increment quadrature effects, the hybrid constitutive formulation and any unexplained energy defect. Do not claim variational consistency or impose an unsupported new universal energy tolerance."
+    },
+    "valid_outcomes": [
+      "A scientifically admissible first chronological F1852 trigger with a preserved causal state and immediate predecessor, allowing preparation of Cycle 4 after independent review.",
+      "Completion of Step-3 to physical U2=0.050636140991636376 mm with all applicable acceptance gates satisfied and no qualifying F1852 trigger.",
+      "A documented partial result or failure, with the precise first failed acceptance condition and no automatic retry."
+    ]
+  },
+  "causal_trigger_protocol": {
+    "mode": "CHRONOLOGICAL_POST_PROCESSING_WITH_STRICT_FUTURE_QUARANTINE",
+    "trigger_logic": "C1 OR C2 OR C3",
+    "C1": "Intrinsic core-resolution violation: at least one core element with damage at or above 0.5 belongs to the no-halo marked set.",
+    "C2": "A newly connected broken element with mean damage at or above 0.5 has h_eq/l0 greater than 0.50.",
+    "C3": "More than 25 no-halo marked elements beyond the frozen baseline Hold marked set, as the existing prospective operational scheduling criterion.",
+    "evaluation_order": "Evaluate every accepted Step-3 state chronologically. Select the first true trigger without inspecting later states for donor selection.",
+    "candidate_donors": "Preserve the first triggered state s_k and its immediate predecessor s_(k-1). Establish which is admissible under the existing causal resolution and Hold-stability requirements.",
+    "future_state_quarantine": "Exclude every state s_m with m greater than k from the accepted adaptive trajectory and all marking, donor-selection, initialization and history-transfer inputs.",
+    "cost_accounting": "Retain the actual total CPU time, walltime, memory, output volume and solver effort of the complete executed job, including any subsequently quarantined computations. Report useful accepted-prefix cost separately if measurable. Do not claim adaptive savings by deleting real computational overhead.",
+    "native_miseseri_equivalence_claimed": false,
+    "original_769_halo_membership": "MISSING",
+    "trigger_modification_authorized": false
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with the single dependent serial SOLVE M1_MC_C3_N3_EARLY_R1_DC_EXT_R1. Validate this complete bridge response, including the nested next_operation.causal_evidence object, against the original transaction. Preserve the previous scientific review and update project_coordination/N2_DC_SCIENTIFIC_REVIEW.json through the sanctioned mechanism using the actual validated response hash, datacheck job 1427567.mmaster02, authenticated receipt C67C00627F4F79ED94154E5797EC46B6C3ED203BB7F6F7D0DEC837F49769ABFA and manifest 531BA9957FF495E17A2EA4C17106D8497D588170D4E85E7924A90E3B8CCE9F46. Perform mandatory live controller checks, including reservation identity, staged hashes, receipt verification, resource availability and once-only accounting. Submit the exact dependent job using scripts/hpc/Invoke-Mode1Execution.ps1 with one CPU, 16 GB, eight-hour walltime and 7200-second inactivity watchdog. Cumulative PBS advances from 137 to 138. Do not repeat the successful datacheck, change the input or UEL, redesign the controller, or reopen resolved transfer investigations. While the job runs, use safe isolated local workers for extraction, plotting and audit preparation where beneficial. Upon completion or termination, audit the reproduced 1427503 prefix, accepted physical displacement, force-displacement response, seven residual checks, history irreversibility, damage lower bounds, rollback integrity, crack growth and work-energy discrepancy. Apply the frozen chronological F1852 trigger rule and strict future-state quarantine. Publish numerical evidence and state-specific mesh and damage plots, commit and push, and dispatch the independent result review. If the first valid trigger is reached, prioritize preparation of the next causal remesh without waiting for unnecessary additional investigations. No further PBS submission or automatic retry is authorized by this review.",
+  "instruction": "CONTINUE. Accept datacheck 1427567 and bind the scientific dependency review to the exact R1 receipt. Execute the single authorized dependent SOLVE through the existing controller. Maximum cumulative PBS for this manifest is 138. Preserve causal chronology and all physical acceptance gates. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the qualified incremental-displacement UEL can sustain extended monotonic production fracture propagation after reproducing the 1427503 prefix, reach a valid first chronological F1852 trigger or complete the bounded Step-3 horizon, and preserve equilibrium, damage and history irreversibility, rollback integrity and work-energy accountability.",
+    "expected_numerical_result": "Execute the single dependent M1_MC_C3_N3_EARLY_R1_DC_EXT_R1 SOLVE using one CPU, 16 GB, eight-hour walltime and 7200-second watchdog on the unchanged approved manifest. Reproduce the qualified Hold and Step-2 prefix, advance toward physical U2=0.050636140991636376 mm, and obtain either a scientifically admissible first causal F1852 trigger or a fully audited Step-3 completion. Exactly one new PBS submission, cumulative 137 to 138, with no automatic retry.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "VERIFIED",
+    "causal_evidence": {
+      "donor_sha256": "264CD1FB46754F7E28B1EF5EE621DA51F25EB188C98FDADFCD0EC23EFDCA63E3",
+      "donor_step": "1427313.mmaster02 Step-2-Advance Inc 124 (global seq 926)",
+      "indicator_frame_range": "1427313 Step-1 Inc 1 through Step-2 Inc 124",
+      "held_out_later_solution": "1427313 Step-2-Advance Incs 125..212; 1427503 Step-2 Incs 1..11; Step-3-Continue remains to be solved",
+      "uses_future_frames": false,
+      "remesh_time": 124.0,
+      "maximum_indicator_time": 124.0
+    }
+  },
+  "continuation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "master_goal_status": "OPEN",
+    "action": "CONTINUE",
+    "immediate_stage": "N3_EARLY_R1_DC_EXT_R1_PRODUCTION_SOLVE",
+    "next_review_required": true,
+    "on_valid_first_trigger": "Preserve the causal trigger and preceding state, quarantine later states, verify the admissible donor and prepare the next adaptive remesh, conservative displacement-damage-history transfer and fixed-displacement re-equilibration for independent review.",
+    "on_step3_completion_without_trigger": "Audit the completed intermediate horizon and prepare the next bounded monotonic continuation toward the established reference horizon. Do not remesh merely to increase the cycle count.",
+    "on_solver_failure_or_physical_gate_failure": "Preserve the actual failure evidence, determine the first numerical or technical failure mechanism, and propose the smallest scientifically justified corrective operation. No automatic retry.",
+    "remaining_master_objectives": [
+      "Demonstrate extended production displacement-controlled fracture propagation.",
+      "Demonstrate additional causal refinement and physical state transfer where indicated by the frozen F1852 driver.",
+      "Verify fixed-displacement re-equilibration and subsequent connected crack growth.",
+      "Complete the required Case 3 tensile loading horizon.",
+      "Compare force-displacement response, crack evolution, energies and mesh resolution with the appropriate reference.",
+      "Measure end-to-end computational cost, including remeshing, transfer, re-equilibration, replay and quarantined computation overhead.",
+      "Establish a defensible accuracy-versus-cost comparison using matched computational resources.",
+      "Publish independently reviewed numerical results, mesh and damage visualizations and reproducible research artifacts."
+    ],
+    "resource_policy": "The exact current authorization is one serial dependent job. This is not a research-wide computational budget restriction. Future additional jobs or qualified multicore execution may be considered where scientifically useful under their own appropriate admission and validation scope.",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "deadline_waives_scientific_gates": false
+  },
+  "response_contract_validation": {
+    "protocol_identity_preserved": true,
+    "correlation_identity_preserved": true,
+    "task_identity_preserved": true,
+    "canonical_rules_identity_preserved": true,
+    "canonical_policy_identity_preserved": true,
+    "goal_identity_preserved": true,
+    "master_goal_status_present": true,
+    "next_instruction_present": true,
+    "next_operation_object_present": true,
+    "next_operation_all_eight_base_fields_present": true,
+    "verified_causal_evidence_object_present": true,
+    "causal_evidence_all_seven_required_fields_present": true,
+    "causal_provenance_matches_original_request": true,
+    "uses_future_frames_is_boolean_false": true,
+    "maximum_indicator_time_le_remesh_time": true,
+    "execution_authorization_is_bounded": true,
+    "response_format": "SINGLE_JSON_OBJECT",
+    "actual_controller_validation": "REQUIRED_ON_RECEIPT"
+  }
+}
