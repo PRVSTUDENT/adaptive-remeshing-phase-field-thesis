@@ -1,0 +1,62 @@
+{
+  "handoff_id": "HND-METHODC-CASE3-1427382-DC-PREP-20261210-001",
+  "validated_response_path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-1427382-DC-PREP-20261210-001.validated-response.txt",
+  "validated_response_sha256": "6CDB34A02F28290B51452F9AA414F7455713B43CD19CE00CFC28AD95A1EA10F9",
+  "review_decision": "APPROVE / CONTINUE / OPEN",
+  "master_goal_status": "OPEN",
+  "status": "BLOCKED_CONTROLLER_ADMISSION_AND_WRITE_SCOPE_MISMATCH",
+  "pbs_submissions_consumed": 0,
+  "cumulative_pbs_submissions": 133,
+  "raw_byte_preflight_gap_06_verified": {
+    "src_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/PK_C3_N3_EARLY_R1_INCR_U.inp",
+    "src_sha256": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47",
+    "dst_path": "results/validation/evidence_stage_n3_1427382_dc_qual_prep/PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp",
+    "dst_sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504",
+    "raw_crlf_src": false,
+    "raw_crlf_dst": false,
+    "raw_prefix_match_bytes": 21677839,
+    "raw_prefix_sha256": "C70B581FCA61A533F272277C2362BD82E67C95C994EAB0711DA721508767BADD",
+    "line_count_equal": 177180,
+    "raw_changed_lines": [
+      177158,
+      177159,
+      177170
+    ]
+  },
+  "exact_blockers": [
+    {
+      "id": "CTRL_BLOCKER_01_ADAPTER_2JOB_VS_1JOB",
+      "source_files": [
+        "scripts/hpc/mode1_execution_gate.py (lines 59, 111-113, 136-138)",
+        "scripts/hpc/preflight_package49_authorization.py (lines 173-224)",
+        "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-1427382-DC-PREP-20261210-001.validated-response.txt (lines 154-156, 294-295, 315, 323, 457)"
+      ],
+      "description": (
+        "The only controller adapter admitting f42_mixed_uel_v3_r2_incr_u.for (SHA256 244b5a2c...) is "
+        "'mode1-case3-methodc-incr-u-v1', which hard-requires len(jobs)==2 (jobs[0] DATACHECK_BOOTSTRAP + jobs[1] "
+        "SOLVE with N2_DATACHECK_RECEIPT.json and N2_DC_SCIENTIFIC_REVIEW.json). All other adapters reject the "
+        "INCR_U UEL hash or fail closed in preflight_package49_authorization.py unless job['datacheck'] .dat "
+        "already exists on cluster scratch before submission. The review restricts execution to max_submissions=1 "
+        "(1 PBS job with in-allocation Abaqus datacheck before solve) and forbids bypassing admission gates."
+      )
+    },
+    {
+      "id": "CTRL_BLOCKER_02_MANIFEST_PATH_AND_SESSION_WRITE_SCOPE",
+      "source_files": [
+        "scripts/hpc/Invoke-Mode1Execution.ps1 (line 10)",
+        "scripts/hpc/mode1_execution_gate.py (line 57)",
+        "project_coordination/ACTIVE_SESSION.json (lines 9-16)"
+      ],
+      "description": (
+        "Invoke-Mode1Execution.ps1 requires the executable manifest and staged files to reside under "
+        "models/pandey_kumar_mode1/, whereas ACTIVE_SESSION.json allowed_write_scope permits only "
+        "project_coordination/**, scripts/validation/**, results/validation/**, results/figures/**, "
+        "docs/validation/**, and tests/unit/** (excluding both models/pandey_kumar_mode1/** and scripts/hpc/**)."
+      )
+    }
+  ],
+  "resume_options": [
+    "Option A (2-job sanctioned Case-3 adapter): User/review explicitly authorizes standard 2-job mode1-case3-methodc-incr-u-v1 sequence (DATACHECK_BOOTSTRAP + SOLVE, <=2 PBS jobs, cum 133->135) and expands session write scope to models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_qual/**.",
+    "Option B (1-job combined DC+Solve controller extension): User explicitly authorizes modifying scripts/hpc/mode1_execution_gate.py and scripts/hpc/preflight_package49_authorization.py (with unit tests) to admit a sanctioned 1-job combined datacheck-then-solve manifest under mode1-case3-methodc-incr-u-v1, plus staging under models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_qual/** (1 PBS job, cum 133->134)."
+  ]
+}

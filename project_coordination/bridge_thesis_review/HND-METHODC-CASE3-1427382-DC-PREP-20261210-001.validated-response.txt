@@ -1,0 +1,478 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427382-DC-PREP-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-DC-PREP-20261210",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "commit_sha": "eb1105a301a6dc5c93000d3167050b62987b4146",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED",
+    "numerical_uncertainty": "Whether production Abaqus displacement control with unchanged INCR_U UEL and preserved convergence controls reproduces the five accepted offline equilibria, including the difficult Substep 3 and any resulting automatic increment cutbacks.",
+    "expected_numerical_result": "Complete one bounded serial Abaqus qualification analysis and independently establish Hold-state continuity, forward propagation, irreversibility, rollback integrity, residual acceptance and matched-displacement endpoint equivalence."
+  },
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": {
+    "classification": "STAGE_1_PREPARATION_ACCEPTED_SINGLE_PRODUCTION_EQUIVALENCE_QUALIFICATION_AUTHORIZED",
+    "conclusion": "The Stage-1 displacement-control preparation is scientifically justified and sufficiently supported to authorize exactly one bounded Abaqus qualification submission, subject to mandatory execution preflight and existing authenticated controller gates. The five-substep offline continuation establishes a credible numerical reference. Production Abaqus continuation and subsequent adaptive remeshing remain unverified.",
+    "case3_current_status": {
+      "offline_forward_propagation": "ACCEPTED",
+      "production_displacement_control_preparation": "ACCEPTED",
+      "reporting_discrepancies": "RECONCILED",
+      "production_abaqus_equivalence": "PENDING",
+      "production_cutback_and_rollback_behavior": "PENDING",
+      "subsequent_adaptive_remeshing_cycle": "PENDING",
+      "complete_method_c_case3_demonstration": "OPEN"
+    }
+  },
+  "independent_evidence_verification": {
+    "repository_access": "SUCCESS",
+    "retrieval_method": "Commit-pinned authenticated GitHub repository retrieval",
+    "reviewed_commit": "eb1105a301a6dc5c93000d3167050b62987b4146",
+    "sha256_verification_method": "Independently recomputed SHA-256 from retrieved original artifact bytes. Hash implementation checked against the standard SHA-256 test vector for abc.",
+    "artifact_hashes_verified": 8,
+    "additional_frozen_uel_hash_verified": true,
+    "artifacts": [
+      {
+        "path": "docs/validation/METHOD_C_CASE3_1427382_DC_QUAL_PREPARATION.md",
+        "sha256": "256695D5046B4B51CC02CF9FB77D23A4BEE9ABBCF25D69ED1C6F2A7970DF6ACD",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "results/validation/evidence_stage_n3_1427382_dc_qual_prep/dc_qual_provenance_and_diff.json",
+        "sha256": "262142C96F5F5A9B739DEA6B80F9EF60EC1AD7D662387E6381233C14F48B54AA",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "results/validation/evidence_stage_n3_1427382_dc_qual_prep/uel_and_energy_static_audit.json",
+        "sha256": "6C0D134F0D123E51C06027AFD0339706C207F57750A0E92CF142DAF0824F186F",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "results/validation/evidence_stage_n3_1427382_dc_qual_prep/f1852_adaptive_readiness_audit.json",
+        "sha256": "A5F8503D0669BB1C5E342969E2E12ADEC3FF8670FDB2AC78657EE0F93FE3EB10",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "results/validation/evidence_stage_n3_1427382_dc_qual_prep/dc_qual_execution_plan_only.json",
+        "sha256": "E04D0506B54976C768C06FF1DDA922811EFAD9DA266A23AB5ADF8DB043D52FFC",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "scripts/validation/prepare_1427382_dc_qual_candidate.py",
+        "sha256": "E86849239FAB63692E5F4807C35FF56545C8E0239394A78AF1AC631270EDACCB",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "results/figures/method_c_case3_n3_res/fig_1427382_substeps4_5_load_disp_and_energy_r1.png",
+        "sha256": "8A9A6F99248DF531385498399442439B62A193A0F4EE4DE5732FF0249BE67114",
+        "status": "DIRECTLY_VERIFIED_AND_VISUALLY_INSPECTED"
+      },
+      {
+        "path": "results/figures/method_c_case3_n3_res/fig_1427382_substeps4_5_load_disp_and_energy.png",
+        "sha256": "4DA97F13875DFADD872CF22C7AAB139DE7525C3DA4F985F99909370A4A1CDD54",
+        "status": "DIRECTLY_VERIFIED_AND_VISUALLY_INSPECTED"
+      },
+      {
+        "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/f42_mixed_uel_v3_r2_incr_u.for",
+        "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+        "status": "DIRECTLY_VERIFIED"
+      }
+    ]
+  },
+  "requirements_A_G_review": {
+    "A_coordinate_mapping": {
+      "decision": "PASS_STATIC_PREPARATION",
+      "evidence": "Direct inspection of the frozen UEL confirms that INCR_U mode adds the initialized baseline displacement and damage fields to the Abaqus DOFs. The reference-state ladder is consistent with the intended incremental displacement convention.",
+      "hold_physical_u2_mm": 0.045136140991636375,
+      "hold_incremental_rp2_mm": 0.0,
+      "advance_incremental_rp2_mm": 0.0005,
+      "terminal_physical_u2_mm": 0.045636140991636376,
+      "remaining_requirement": "Verify reconstructed physical displacement from production FIL data and initialized baseline fields. Do not compare raw incremental Abaqus U directly with total offline U."
+    },
+    "B_semantic_input_deck_translation": {
+      "decision": "PASS_WITH_EXECUTION_PREFLIGHT",
+      "directly_inspected": "Both original and candidate input decks, lines 177132 through 177180.",
+      "verified_changes": [
+        {
+          "line": 177158,
+          "before": "*STATIC, RIKS",
+          "after": "*STATIC"
+        },
+        {
+          "line": 177159,
+          "before": "0.02, 1.0, 1.0E-08, 0.05, , 999999, 2, 3.000000000000000e-02",
+          "after": "0.2, 1.0, 1.0E-08, 0.2"
+        },
+        {
+          "line": 177170,
+          "before": "N_RP, 2, 2, 3.000000000000000e-02",
+          "after": "N_RP, 2, 2, 5.000000000000000e-04"
+        }
+      ],
+      "assessment": "The inspected differences correctly replace proportional arc-length loading with a bounded monotonic displacement-controlled qualification interval. This is a solver-path qualification, not proof of mathematical equivalence to unrestricted Riks continuation."
+    },
+    "C_frozen_uel_compatibility": {
+      "decision": "PASS_STATIC_COMPATIBILITY",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "findings": [
+        "No constitutive dependence on LPF or PARAMS was identified.",
+        "DTIME does not enter the constitutive equations.",
+        "TIME is used for diagnostics rather than rate-dependent material response.",
+        "INCR_U baseline reconstruction is retained.",
+        "Existing commit and rollback mechanisms must remain unchanged.",
+        "UNSYMM=YES remains necessary for the coupled hybrid formulation."
+      ],
+      "qualification": "Rate-independent constitutive equations do not imply increment-size-independent fracture evolution. Production execution remains necessary."
+    },
+    "D_model_identity_and_provenance": {
+      "decision": "PASS_SUBJECT_TO_FULL_BYTE_PREFLIGHT",
+      "reported_mesh_identity": {
+        "nodes": 11793,
+        "quadrilateral_elements": 9638,
+        "triangular_elements": 3858,
+        "u5_elements": 11792,
+        "mpc_equations": 24
+      },
+      "reported_identical_prefix_lines": 177156,
+      "reported_prefix_sha256": "C70B581FCA61A533F272277C2362BD82E67C95C994EAB0711DA721508767BADD",
+      "limitation": "The complete approximately 21.7 MB original and candidate input decks were not independently rehashed byte-for-byte during this review. Their final step blocks were directly inspected, and the provenance artifact and preparation script were independently authenticated. Full input-deck hashes and byte-level parity must therefore be independently checked by the execution preflight before submission.",
+      "additional_observation": "The preparation script uses text-mode reading before constructing its prefix comparison. The execution preflight must use raw bytes to establish genuine prefix parity and exclude newline normalization effects."
+    },
+    "E_production_execution_and_extraction_plan": {
+      "decision": "PASS_WITH_MANDATORY_CONDITIONS",
+      "assessment": "The single-job serial plan is appropriately bounded and directly addresses the remaining production numerical uncertainty.",
+      "conditions": [
+        "Require an actual successful Abaqus datacheck before launching the solve within the same authorized allocation.",
+        "A static parser check alone is not a substitute for Abaqus datacheck.",
+        "Do not allocate a second PBS submission for datacheck.",
+        "Preserve exact FIL and lossless committed-state snapshot outputs.",
+        "Compare accepted states at matching physical displacement.",
+        "Treat interpolated intermediate results as diagnostic rather than proof of equilibrium equivalence.",
+        "Preserve all existing acceptance thresholds."
+      ]
+    },
+    "F_energy_consistency_and_reporting": {
+      "decision": "PASS_REPORTING_RECONCILIATION",
+      "constitutive_energy_assessment": "The hybrid UEL is not established as the derivative of one common discrete potential. Element-average mechanical degradation, pointwise phase-field interpolation, split versus unsplit energy measures, and frozen history contributions justify the qualified interpretation of the observed work-energy discrepancy.",
+      "five_step_energy_defect_kNmm": -0.000016694943392390506,
+      "five_step_energy_defect_mJ": -0.016694943392390506,
+      "reported_relative_energy_defect_percent": -1.098,
+      "hold_energy_roundoff_difference_kNmm": -2.7755575615628914e-17,
+      "interpretation": "The reported Hold-state numerical roundoff is negligible relative to the measured energy defect and cannot explain the approximately 1.1 percent discrepancy. Broader initial-state definition effects, hybrid formulation effects, history dependence and work quadrature remain possible contributors.",
+      "restriction": "Do not claim strict variational energy consistency or attribute the discrepancy uniquely to irreversible crack evolution."
+    },
+    "G_f1852_adaptive_readiness": {
+      "decision": "PASS_READ_ONLY_READINESS",
+      "evidence_status": "DIRECTLY_VERIFIED_AUDIT_CONTENT",
+      "underlying_marking_recalculation": "NOT_INDEPENDENTLY_EXECUTED",
+      "selected_driver": "DAMAGE_ENVELOPE",
+      "hold_core_element_count": 607,
+      "step5_core_element_count": 633,
+      "new_core_element_count": 26,
+      "newly_marked_without_halo": 4,
+      "newly_marked_without_halo_ids": [
+        8451,
+        8481,
+        8482,
+        8485
+      ],
+      "hold_marked_with_3mm_halo": 233,
+      "step5_marked_with_3mm_halo": 247,
+      "reported_newly_marked_with_3mm_halo": 14,
+      "original_769_halo_membership": "MISSING",
+      "assessment": "The audit supports readiness for a subsequent causal adaptive operation. The nonzero marking count must not be interpreted as proof that no additional refinement is necessary. Keeping the mesh fixed during this short qualification is accepted as an experimental control to isolate solver-path equivalence.",
+      "restriction": "No remeshing, manually seeded corridor, retrospective halo reconstruction or production F1852 causal-success claim is authorized during the qualification analysis."
+    }
+  },
+  "reporting_reconciliations": {
+    "item_1_substep4_rollback_counters": {
+      "decision": "ACCEPTED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/evidence_stage_n3_1427382_substeps4_5/substeps4_5_1427382_continuation.json",
+      "rollback_checks": 22,
+      "rejected_trial_count": 12,
+      "accepted_trial_count": 10,
+      "independent_check": "Counted 22 trial records directly from the original iteration arrays, including 12 explicitly rejected trials."
+    },
+    "item_2_walltime_breakdown": {
+      "decision": "ACCEPTED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "step4_seconds": 17.218817999997555,
+      "step5_seconds": 9.553843499998038,
+      "non_solve_overhead_seconds": 1.635457900007168,
+      "total_seconds": 28.40811940000276,
+      "assessment": "The corrected decomposition is consistent with the original recorded timers."
+    },
+    "item_3_energy_figure_units": {
+      "decision": "ACCEPTED",
+      "evidence_status": "DIRECTLY_VERIFIED_AND_VISUALLY_INSPECTED",
+      "conversion": "1 kN*mm = 1 J = 1000 mJ; therefore 0.001 kN*mm = 1 mJ.",
+      "assessment": "The corrected figure uses mJ consistently in the energy-axis label, legends and title. Direct inspection of the plotting script confirms multiplication of kN*mm values by 1000. Both original and corrected PNG hashes match their supplied manifests.",
+      "original_preserved": true
+    },
+    "item_4_energy_discrepancy_interpretation": {
+      "decision": "ACCEPTED",
+      "assessment": "The revised explanation appropriately distinguishes measured energy disagreement from unproven causal mechanisms. The non-variational hybrid UEL limitation must remain explicit in future reporting."
+    }
+  },
+  "offline_reference_states": [
+    {
+      "state": "Hold",
+      "physical_u2_mm": 0.045136140991636375,
+      "rf2_kN": 3.0367920504152033,
+      "tip_x_mm": 14.359099375,
+      "total_energy_kNmm": 0.08230858190058982
+    },
+    {
+      "state": "Substep 1",
+      "step_time": 0.2,
+      "physical_u2_mm": 0.04523614099163638,
+      "rf2_kN": 3.0402088372980263,
+      "tip_x_mm": 14.359099375,
+      "total_energy_kNmm": 0.08261439289335332
+    },
+    {
+      "state": "Substep 2",
+      "step_time": 0.4,
+      "physical_u2_mm": 0.045336140991636374,
+      "rf2_kN": 3.042129867042863,
+      "tip_x_mm": 14.43252325,
+      "total_energy_kNmm": 0.08292152523864296
+    },
+    {
+      "state": "Substep 3",
+      "step_time": 0.6,
+      "physical_u2_mm": 0.04543614099163638,
+      "rf2_kN": 3.039035229674233,
+      "tip_x_mm": 14.500032175,
+      "total_energy_kNmm": 0.08323259740772827
+    },
+    {
+      "state": "Substep 4",
+      "step_time": 0.8,
+      "physical_u2_mm": 0.04553614099163637,
+      "rf2_kN": 3.0420464038484227,
+      "tip_x_mm": 14.5337866375,
+      "total_energy_kNmm": 0.08353942750713193
+    },
+    {
+      "state": "Substep 5",
+      "step_time": 1.0,
+      "physical_u2_mm": 0.045636140991636376,
+      "rf2_kN": 3.0460389793220974,
+      "tip_x_mm": 14.5337866375,
+      "total_energy_kNmm": 0.08384576042925543
+    }
+  ],
+  "offline_progress_assessment": {
+    "physical_displacement_advance_mm": 0.0005,
+    "connected_crack_front_advance_mm": 0.1746872625,
+    "conclusion": "The offline continuation evidence supports forward crack propagation over the qualification interval. The reaction-force evolution includes a small nonmonotonic response at Substep 3, making this interval particularly useful for testing the production solver.",
+    "production_equivalence_proven": false
+  },
+  "execution_authorization": {
+    "scientific_review_authorized": true,
+    "execution_authorization": "CONDITIONAL_SINGLE_JOB",
+    "authorization_scope": "M1_MC_C3_N3_EARLY_R1_DC_QUAL",
+    "batch_name": "M1_MC_C3_N3_EARLY_R1_DC_QUAL_PROPOSED",
+    "authorized_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "queue": "entry_imfdfkmq",
+    "cpus": 1,
+    "execution_mode": "SERIAL",
+    "maximum_memory_gb": 16,
+    "maximum_walltime_hours": 4,
+    "maximum_increment_inactivity_seconds": 7200,
+    "max_submissions": 1,
+    "authorized_new_pbs_submissions": 1,
+    "pbs_submissions_consumed_by_preparation": 0,
+    "reported_cumulative_pbs_before_submission": 133,
+    "maximum_cumulative_pbs_after_submission": 134,
+    "automatic_retry": false,
+    "parallel_execution": false,
+    "production_deck_modification": false,
+    "uel_modification": false,
+    "convergence_control_modification": false,
+    "additional_remeshing": false,
+    "authorized_input": {
+      "path": "results/validation/evidence_stage_n3_1427382_dc_qual_prep/PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp",
+      "sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504"
+    },
+    "authorized_uel": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/f42_mixed_uel_v3_r2_incr_u.for",
+      "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    },
+    "preserved_original_deck_sha256": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47",
+    "mandatory_preflight": [
+      "Validate correlation identity, active research scope, exact approved execution manifest and authenticated controller admission.",
+      "Reconcile the reported cumulative submission count against the live ledger before consuming the single authorized submission.",
+      "Verify complete raw-byte SHA-256 hashes of the original deck, candidate deck and frozen UEL.",
+      "Recompute raw-byte prefix parity and confirm exactly the three authorized changed lines.",
+      "Confirm no competing or duplicate active job exists for this qualification.",
+      "Confirm requested resources and notification configuration.",
+      "Perform an actual Abaqus datacheck within the single authorized allocation and require successful completion before solving.",
+      "Preserve the historical CE8D5EDC UEL, job 1424916 and all historical evidence untouched.",
+      "Do not bypass any controller rejection or reinterpret this scientific approval as administrative permission."
+    ],
+    "execution_sequence": [
+      "Authenticated execution preflight",
+      "Abaqus datacheck",
+      "Step-1-Hold at incremental RP2 = 0",
+      "Step-2-Advance to incremental RP2 = 0.0005 mm",
+      "Full numerical evidence extraction",
+      "Independent post-execution review"
+    ]
+  },
+  "mandatory_acceptance_gates": {
+    "solver_completion": {
+      "returncode": 0,
+      "step2_terminal_time": 1.0,
+      "abaqus_errors": 0,
+      "lop2_commit_gate_rejections": 0,
+      "rollback_integrity_failures": 0
+    },
+    "hold_parity": {
+      "reference_rf2_kN": 3.0367920504152033,
+      "reference_total_energy_kNmm": 0.08230858190058982,
+      "maximum_relative_force_error_percent": 0.1,
+      "maximum_relative_total_energy_error_percent": 0.1
+    },
+    "irreversibility": {
+      "minimum_committed_damage_minus_previous_lower_bound": -1e-7,
+      "check_every_accepted_increment": true,
+      "require_history_irreversibility": true,
+      "require_complete_lower_bound_and_multiplier_audit": true,
+      "allow_healing_beyond_tolerance": false
+    },
+    "independent_equilibrium_audit": {
+      "maximum_free_mechanical_residual_kN": 1e-10,
+      "mpc_error": 0.0,
+      "maximum_stationarity_residual_kNmm": 1e-7,
+      "maximum_complementarity_residual": 1e-7,
+      "require_all_original_seven_residual_checks": true,
+      "input_source": "Full-precision FIL displacement plus lossless committed damage, multiplier, history and lower-bound snapshots"
+    },
+    "terminal_equivalence": {
+      "physical_u2_mm": 0.045636140991636376,
+      "reference_rf2_kN": 3.0460389793220974,
+      "reference_total_energy_kNmm": 0.08384576042925543,
+      "reference_tip_x_mm": 14.5337866375,
+      "maximum_relative_force_error_percent": 0.5,
+      "maximum_relative_total_energy_error_percent": 0.5,
+      "maximum_absolute_nodal_damage_difference": 0.02,
+      "maximum_absolute_tip_position_difference_mm": 0.1026,
+      "require_positive_connected_crack_front_advance": true
+    },
+    "intermediate_state_handling": {
+      "preferred_step_times": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "allow_internal_automatic_cutbacks": true,
+      "allow_external_automatic_resubmission": false,
+      "instruction": "Compare directly at exact matching accepted displacement states whenever available. Where adaptive time stepping prevents exact matching, record neighboring accepted states, actual displacement differences and interpolation diagnostics. Do not treat interpolated damage/history states as independently equilibrated solutions or claim exact five-state equivalence.",
+      "classification_if_endpoint_passes_but_intermediate_targets_missing": "ENDPOINT_EQUIVALENCE_ACCEPTED_INTERMEDIATE_PATH_EQUIVALENCE_PARTIAL"
+    }
+  },
+  "required_post_execution_evidence": [
+    "Authenticated PBS submission receipt and final accounting",
+    "Actual Abaqus datacheck output",
+    "Complete FIL, ODB, STA, DAT and MSG evidence",
+    "uel_rollback_snapshots.csv",
+    "uel_u5_state_audit.csv",
+    "uel_commit_rollback_audit.csv",
+    "uel_energy_balance.csv",
+    "Full accepted-increment and cutback chronology",
+    "Independent seven-residual audits",
+    "Matched physical-displacement force comparison",
+    "Damage, history, multiplier and lower-bound comparison",
+    "Connected crack-front evolution",
+    "Energy-component and work-energy discrepancy comparison",
+    "Hold and terminal mesh/damage figures",
+    "Walltime, CPU time, memory, increment and iteration counts",
+    "Commit-pinned artifact manifest with recomputed hashes"
+  ],
+  "fail_closed_stop_conditions": [
+    "Any execution identity, hash, budget or controller admission mismatch",
+    "Missing actual datacheck or unsuccessful datacheck",
+    "Unexpected UEL, production deck or convergence-control modification",
+    "Unsuccessful solver termination or failure to reach Step-2 terminal time",
+    "Minimum increment exhaustion or INC=450 exhaustion",
+    "Any commit-gate rejection or verified rollback corruption",
+    "Any irreversible damage or history violation beyond the existing tolerances",
+    "Any failed mandatory independent residual gate",
+    "Maximum resource or inactivity limit reached",
+    "Any terminal-equivalence acceptance-gate failure"
+  ],
+  "remaining_gaps_and_review_limitations": [
+    {
+      "id": "GAP_01",
+      "status": "PENDING",
+      "description": "Production Abaqus displacement-control continuation has not yet been executed."
+    },
+    {
+      "id": "GAP_02",
+      "status": "PENDING",
+      "description": "Substep 3 required substantially more offline damped iterations than typical production increments. Abaqus convergence and cutback behavior must be observed directly. The preserved I_R=12 convergence-control value must not be treated as proof of a universal hard twelve-iteration limit."
+    },
+    {
+      "id": "GAP_03",
+      "status": "MISSING",
+      "description": "Exact historical original 769-element halo membership remains unavailable."
+    },
+    {
+      "id": "GAP_04",
+      "status": "OPEN",
+      "description": "The approximately 1.1 percent work-energy discrepancy is reported and qualified but not causally resolved."
+    },
+    {
+      "id": "GAP_05",
+      "status": "REPORTED_ONLY",
+      "description": "The 36/36 pytest result was reported in the handoff but the suite was not independently rerun during this review."
+    },
+    {
+      "id": "GAP_06",
+      "status": "PREFLIGHT_REQUIRED",
+      "description": "Complete raw-byte identity of both large input decks must be confirmed before execution. This review independently inspected their step blocks rather than their entire contents."
+    },
+    {
+      "id": "GAP_07",
+      "status": "PENDING",
+      "description": "The current qualification uses the existing refined mesh. It does not demonstrate a new remesh-transfer-reequilibration cycle following production forward propagation."
+    },
+    {
+      "id": "GAP_08",
+      "status": "PENDING",
+      "description": "The pinned machine policy includes historical accounting and earlier Case 3 UEL identities. The active execution manifest and current authenticated controller must admit the exact INCR_U qualification scope without modifying historical policy records or bypassing admission gates."
+    },
+    {
+      "id": "GAP_09",
+      "status": "SCOPE_CLARIFICATION",
+      "description": "The reviewed Case 3 coordinates and crack-front positions belong to the actual Package 312 model. Do not identify these results as belonging to the historical proposed 1x1 mm demonstration geometry."
+    }
+  ],
+  "next_instruction_to_antigravity": "Proceed with exactly ONE prospective serial PBS qualification submission M1_MC_C3_N3_EARLY_R1_DC_QUAL through scripts/hpc/Invoke-Mode1Execution.ps1, using the authenticated candidate deck SHA-256 46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504 and unchanged frozen INCR_U UEL SHA-256 244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696. Before submission, independently verify complete raw-byte deck hashes, strict three-line semantic and byte-level parity, active controller admission, live PBS accounting and execution safeguards. Use 1 CPU, at most 16 GB memory, at most 4 hours walltime, 7200-second accepted-increment inactivity protection, maximum one submission and no automatic retry. Perform an actual successful Abaqus datacheck inside the same authorized allocation, then execute Hold followed by monotonic displacement-controlled advancement from incremental RP2=0 to +0.0005 mm. Preserve all original UEL, physics, convergence controls and numerical acceptance thresholds. Extract full-precision production evidence, including rollback/commit snapshots, and compare against the six reference states consisting of Hold plus five offline substeps. Enforce all listed residual, no-healing, Hold and endpoint-equivalence gates. If intermediate target times are missed because of cutbacks, distinguish endpoint equivalence from partial path equivalence. If any mandatory gate fails, preserve all evidence and stop without resubmission. If all applicable gates pass, publish the commit-pinned qualification results and request independent review before any further load advance or remeshing. Do not begin another offline solver investigation, generalized framework development, UEL modification, additional PBS job or retrospective F1852 reconstruction. Master goal remains OPEN.",
+  "instruction": "Execute the single bounded production qualification specified in next_instruction_to_antigravity. Authorization is conditional on successful authenticated preflight and actual in-allocation Abaqus datacheck. No automatic retry or subsequent job is authorized.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether production Abaqus displacement control on the isolated three-line qualification deck reproduces the accepted offline equilibria while preserving initialized physical fields, PDAS constraints, history irreversibility and rollback integrity, particularly through Substep 3.",
+    "expected_numerical_result": "One bounded serial Abaqus qualification job reaching physical U2=0.045636140991636376 mm, with accepted Hold parity, all original seven-residual and irreversibility gates satisfied, endpoint RF2 within 0.5 percent of 3.0460389793220974 kN, total energy within 0.5 percent of 0.08384576042925543 kNmm, maximum nodal damage difference at most 0.02 and crack-front difference at most 0.1026 mm, followed by authenticated evidence publication and independent review.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_disposition": "APPROVE / CONTINUE / OPEN"
+}
