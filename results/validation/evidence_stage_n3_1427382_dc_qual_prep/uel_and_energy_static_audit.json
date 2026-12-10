@@ -1,0 +1,437 @@
+{
+  "uel_audit": {
+    "uel_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/f42_mixed_uel_v3_r2_incr_u.for",
+    "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "uel_modified": false,
+    "compatible_without_modification": true,
+    "common_blocks": [
+      "CB_STATE_TRANS",
+      "CB_U5_V3",
+      "CB_INCR_U_V3"
+    ],
+    "references_by_variable": {
+      "KSTEP": [
+        {
+          "line": 47,
+          "code": "      SUBROUTINE UEXTERNALDB(LOP,LRESTART,TIME,DTIME,KSTEP,KINC)"
+        },
+        {
+          "line": 114,
+          "code": "      INTEGER LOP, LRESTART, KSTEP, KINC, I, KPT, N_EXP_UELS"
+        },
+        {
+          "line": 195,
+          "code": "        IF (KSTEP .EQ. LAST_KSTEP .AND. KINC .EQ. LAST_KINC"
+        },
+        {
+          "line": 223,
+          "code": "            WRITE(107, 30) 'LOP1_ROLLBACK_BEFORE_RESTORE', KSTEP,"
+        },
+        {
+          "line": 233,
+          "code": "          LAST_KSTEP        = KSTEP"
+        },
+        {
+          "line": 271,
+          "code": "            WRITE(107, 30) 'LOP1_RESTORED_FROM_COMMITTED', KSTEP,"
+        },
+        {
+          "line": 383,
+          "code": "            WRITE(107, 30) 'LOP2_REJECT_COUPLED_GATE', KSTEP, KINC,"
+        },
+        {
+          "line": 388,
+          "code": "     1        KSTEP, KINC, ' N_FAIL=', N_FAIL_GATE,"
+        },
+        {
+          "line": 448,
+          "code": "          WRITE(106, 25) KSTEP, KINC, TIME(2), CNT_AL, CNT_AU,"
+        },
+        {
+          "line": 465,
+          "code": "          WRITE(107, 30) 'LOP2_COMMIT', KSTEP, KINC,"
+        },
+        {
+          "line": 491,
+          "code": "        WRITE(105, 20) KSTEP, KINC, TIME(2), TIME(1),"
+        },
+        {
+          "line": 520,
+          "code": "     2     KSTEP,KINC,JELEM,PARAMS,NDLOAD,JDLTYP,ADLMAG,PREDEF,"
+        },
+        {
+          "line": 650,
+          "code": "      IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN"
+        },
+        {
+          "line": 746,
+          "code": "          IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN"
+        },
+        {
+          "line": 1636,
+          "code": "     1        KSTEP, KINC"
+        },
+        {
+          "line": 1769,
+          "code": "     4 CELENT,DFGRD0,DFGRD1,NOEL,NPT,LAYER,KSPT,KSTEP,KINC)"
+        },
+        {
+          "line": 1838,
+          "code": "      SUBROUTINE DUMP_V3_SNAPSHOT(EV_TAG,KSTEP,KINC,ATT_CNT,RB_CNT)"
+        },
+        {
+          "line": 1842,
+          "code": "      INTEGER KSTEP, KINC, ATT_CNT, RB_CNT"
+        },
+        {
+          "line": 1917,
+          "code": "          WRITE(108, 110) TRIM(EV_TAG), KSTEP, KINC, ATT_CNT, RB_CNT,"
+        },
+        {
+          "line": 1935,
+          "code": "            WRITE(108, 110) TRIM(EV_TAG), KSTEP, KINC, ATT_CNT, RB_CNT,"
+        }
+      ],
+      "KINC": [
+        {
+          "line": 47,
+          "code": "      SUBROUTINE UEXTERNALDB(LOP,LRESTART,TIME,DTIME,KSTEP,KINC)"
+        },
+        {
+          "line": 114,
+          "code": "      INTEGER LOP, LRESTART, KSTEP, KINC, I, KPT, N_EXP_UELS"
+        },
+        {
+          "line": 195,
+          "code": "        IF (KSTEP .EQ. LAST_KSTEP .AND. KINC .EQ. LAST_KINC"
+        },
+        {
+          "line": 196,
+          "code": "     1      .AND. KINC .GE. 1) THEN"
+        },
+        {
+          "line": 224,
+          "code": "     1        KINC, ATTEMPT_COUNT_INC, ROLLBACK_EVENTS,"
+        },
+        {
+          "line": 234,
+          "code": "          LAST_KINC         = KINC"
+        },
+        {
+          "line": 256,
+          "code": "     1      .AND. ATTEMPT_COUNT_INC .GT. 1 .AND. KINC .GE. 1) THEN"
+        },
+        {
+          "line": 272,
+          "code": "     1        KINC, ATTEMPT_COUNT_INC, ROLLBACK_EVENTS,"
+        },
+        {
+          "line": 284,
+          "code": "     1      .AND. KINC .GE. 1) THEN"
+        },
+        {
+          "line": 383,
+          "code": "            WRITE(107, 30) 'LOP2_REJECT_COUPLED_GATE', KSTEP, KINC,"
+        },
+        {
+          "line": 388,
+          "code": "     1        KSTEP, KINC, ' N_FAIL=', N_FAIL_GATE,"
+        },
+        {
+          "line": 412,
+          "code": "     1      .AND. KINC .GE. 1) THEN"
+        },
+        {
+          "line": 448,
+          "code": "          WRITE(106, 25) KSTEP, KINC, TIME(2), CNT_AL, CNT_AU,"
+        },
+        {
+          "line": 465,
+          "code": "          WRITE(107, 30) 'LOP2_COMMIT', KSTEP, KINC,"
+        },
+        {
+          "line": 491,
+          "code": "        WRITE(105, 20) KSTEP, KINC, TIME(2), TIME(1),"
+        },
+        {
+          "line": 520,
+          "code": "     2     KSTEP,KINC,JELEM,PARAMS,NDLOAD,JDLTYP,ADLMAG,PREDEF,"
+        },
+        {
+          "line": 650,
+          "code": "      IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN"
+        },
+        {
+          "line": 658,
+          "code": "      IF (KINC .GE. 1 .AND. LFLAGS(3) .EQ. 1) THEN"
+        },
+        {
+          "line": 746,
+          "code": "          IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN"
+        },
+        {
+          "line": 1636,
+          "code": "     1        KSTEP, KINC"
+        },
+        {
+          "line": 1769,
+          "code": "     4 CELENT,DFGRD0,DFGRD1,NOEL,NPT,LAYER,KSPT,KSTEP,KINC)"
+        },
+        {
+          "line": 1838,
+          "code": "      SUBROUTINE DUMP_V3_SNAPSHOT(EV_TAG,KSTEP,KINC,ATT_CNT,RB_CNT)"
+        },
+        {
+          "line": 1842,
+          "code": "      INTEGER KSTEP, KINC, ATT_CNT, RB_CNT"
+        },
+        {
+          "line": 1917,
+          "code": "          WRITE(108, 110) TRIM(EV_TAG), KSTEP, KINC, ATT_CNT, RB_CNT,"
+        },
+        {
+          "line": 1935,
+          "code": "            WRITE(108, 110) TRIM(EV_TAG), KSTEP, KINC, ATT_CNT, RB_CNT,"
+        }
+      ],
+      "TIME": [
+        {
+          "line": 47,
+          "code": "      SUBROUTINE UEXTERNALDB(LOP,LRESTART,TIME,DTIME,KSTEP,KINC)"
+        },
+        {
+          "line": 117,
+          "code": "      DOUBLE PRECISION TIME(2), DTIME"
+        },
+        {
+          "line": 448,
+          "code": "          WRITE(106, 25) KSTEP, KINC, TIME(2), CNT_AL, CNT_AU,"
+        },
+        {
+          "line": 491,
+          "code": "        WRITE(105, 20) KSTEP, KINC, TIME(2), TIME(1),"
+        },
+        {
+          "line": 519,
+          "code": "     1     PROPS,NPROPS,COORDS,MCRD,NNODE,U,DU,V,A,JTYPE,TIME,DTIME,"
+        },
+        {
+          "line": 530,
+          "code": "     3     A(NDOFEL),TIME(2),PARAMS(*),JDLTYP(MDLOAD,*),"
+        },
+        {
+          "line": 1767,
+          "code": "     2 STRAN,DSTRAN,TIME,DTIME,TEMP,DTEMP,PREDEF,DPRED,CMNAME,"
+        },
+        {
+          "line": 1774,
+          "code": "     1 STRAN(NTENS),DSTRAN(NTENS),TIME(2),PREDEF(1),DPRED(1),"
+        }
+      ],
+      "DTIME": [
+        {
+          "line": 47,
+          "code": "      SUBROUTINE UEXTERNALDB(LOP,LRESTART,TIME,DTIME,KSTEP,KINC)"
+        },
+        {
+          "line": 117,
+          "code": "      DOUBLE PRECISION TIME(2), DTIME"
+        },
+        {
+          "line": 519,
+          "code": "     1     PROPS,NPROPS,COORDS,MCRD,NNODE,U,DU,V,A,JTYPE,TIME,DTIME,"
+        },
+        {
+          "line": 1767,
+          "code": "     2 STRAN,DSTRAN,TIME,DTIME,TEMP,DTEMP,PREDEF,DPRED,CMNAME,"
+        }
+      ],
+      "LFLAGS": [
+        {
+          "line": 521,
+          "code": "     3     NPREDF,LFLAGS,MLVARX,DDLMAG,MDLOAD,PNEWDT,JPROPS,NJPROP,"
+        },
+        {
+          "line": 532,
+          "code": "     5     LFLAGS(*),DDLMAG(MDLOAD,*),JPROPS(*)"
+        },
+        {
+          "line": 651,
+          "code": "        IF (LFLAGS(3) .EQ. 1 .OR. LFLAGS(3) .EQ. 2 .OR."
+        },
+        {
+          "line": 652,
+          "code": "     1      LFLAGS(3) .EQ. 4 .OR. LFLAGS(3) .EQ. 5) THEN"
+        },
+        {
+          "line": 658,
+          "code": "      IF (KINC .GE. 1 .AND. LFLAGS(3) .EQ. 1) THEN"
+        }
+      ],
+      "PARAMS_or_LPF": [
+        {
+          "line": 520,
+          "code": "     2     KSTEP,KINC,JELEM,PARAMS,NDLOAD,JDLTYP,ADLMAG,PREDEF,"
+        },
+        {
+          "line": 530,
+          "code": "     3     A(NDOFEL),TIME(2),PARAMS(*),JDLTYP(MDLOAD,*),"
+        }
+      ],
+      "INCR_U_MODE": [
+        {
+          "line": 597,
+          "code": "      INTEGER INCR_U_MODE"
+        },
+        {
+          "line": 692,
+          "code": "        U5_OFFSET = INT(PROPS(8))"
+        },
+        {
+          "line": 1270,
+          "code": "          IF (NPROPS .GE. 8 .AND. PROPS(8) .GT. 0.5D0) THEN"
+        },
+        {
+          "line": 1294,
+          "code": "        INCR_U_MODE = 0"
+        },
+        {
+          "line": 1295,
+          "code": "        IF (NPROPS .GE. 8 .AND. PROPS(8) .GT. 0.5D0) INCR_U_MODE = 1"
+        },
+        {
+          "line": 1300,
+          "code": "          IF (INCR_U_MODE .EQ. 1) THEN"
+        },
+        {
+          "line": 1660,
+          "code": "          IF (NPROPS .GE. 14 .AND. PROPS(14) .GT. 0.5D0) THEN"
+        },
+        {
+          "line": 1662,
+          "code": "              WRITE(7,*) 'ERROR: U5 INCR_U_MODE requires NSVARS>=34:',"
+        },
+        {
+          "line": 1704,
+          "code": "        IF (NPROPS .GE. 14 .AND. PROPS(14) .GT. 0.5D0) THEN"
+        }
+      ],
+      "SNAPSHOT_FLAG": [
+        {
+          "line": 88,
+          "code": "      INTEGER N_U5_INIT_CNT, SNAPSHOT_FLAG"
+        },
+        {
+          "line": 104,
+          "code": "     E                  N_U5_INIT_CNT, SNAPSHOT_FLAG"
+        },
+        {
+          "line": 183,
+          "code": "        SNAPSHOT_FLAG      = 0"
+        },
+        {
+          "line": 227,
+          "code": "            IF (SNAPSHOT_FLAG .EQ. 1) THEN"
+        },
+        {
+          "line": 276,
+          "code": "          IF (SNAPSHOT_FLAG .EQ. 1) THEN"
+        },
+        {
+          "line": 469,
+          "code": "          IF (SNAPSHOT_FLAG .EQ. 1) THEN"
+        },
+        {
+          "line": 571,
+          "code": "      INTEGER N_U5_INIT_CNT, SNAPSHOT_FLAG"
+        },
+        {
+          "line": 587,
+          "code": "     E                  N_U5_INIT_CNT, SNAPSHOT_FLAG"
+        },
+        {
+          "line": 1629,
+          "code": "            SNAPSHOT_FLAG = 1"
+        },
+        {
+          "line": 1838,
+          "code": "      SUBROUTINE DUMP_V3_SNAPSHOT(EV_TAG,KSTEP,KINC,ATT_CNT,RB_CNT)"
+        },
+        {
+          "line": 1880,
+          "code": "      INTEGER N_U5_INIT_CNT, SNAPSHOT_FLAG"
+        },
+        {
+          "line": 1896,
+          "code": "     E                  N_U5_INIT_CNT, SNAPSHOT_FLAG"
+        }
+      ]
+    },
+    "conclusions": {
+      "static_vs_riks_independence": "UEL never inspects PARAMS/LPF or LFLAGS(1). Only LFLAGS(3) in {1,2,4,5} for one-time Step-1 initialization and LFLAGS(3)==1 for mutable equilibrium sweeps are inspected. TIME(1)/TIME(2) appear solely in CSV audit outputs (units 105, 106); DTIME is unused. History, damage, PDAS, residual, and tangent evaluation are strictly rate-independent.",
+      "incr_u_coordinate_semantics": "Both JTYPE=11/13 (PROPS(8)=1) and JTYPE=5 (PROPS(14)=1) evaluate U_LOC = U_BASE + U_ABAQUS, D_LOC = D_BASE + d_ABAQUS, LAM_CUR = LAM_BASE + lam_ABAQUS during every sweep using total Abaqus U relative to the Step-1-Hold equilibrium baseline loaded from *INITIAL CONDITIONS, TYPE=SOLUTION.",
+      "rollback_and_commit_semantics": "UEXTERNALDB(LOP=1) restores all SV_*_TRIAL arrays from SV_*_COMMITTED whenever KSTEP==LAST_KSTEP and KINC==LAST_KINC and KINC>=1 (cutback/retry). UEXTERNALDB(LOP=2) enforces full element+U5 sweep completeness (SWEEP_EL_CNT == 13496 + 11792 = 25288), FEAS_TOL=1e-7, STAT_TOL=1e-6, and then commits SV_PHASE_COMMITTED, SV_H_COMMITTED, SV_NODE_LB_COMMITTED, SV_NODE_D_COMMITTED, and SV_NODE_LAM_COMMITTED. SNAPSHOT_FLAG=1 writes lossless ES24.16E3 snapshots at commit and rollback.",
+      "minor_observation_unit_108": "UEXTERNALDB(LOP=3) closes units 105, 106, 107; unit 108 (uel_rollback_snapshots.csv) relies on OS process exit flush/close, with explicit FLUSH(108) after each DUMP_V3_SNAPSHOT call. This requires no UEL modification for the qualification run.",
+      "time_incrementation_cutback_behavior": "Deck *CONTROLS, PARAMETERS=TIME INCREMENTATION retains 8, 12 (I_0=8, I_R=12), whereas the offline Substep-3 monolithic solver required 41 damped Newton corrections at du2=0.0001 mm. In Abaqus *STATIC (0.2, 1.0, 1.0E-08, 0.2), if an increment at t=0.6 does not converge within I_R=12 iterations, Abaqus automatically rolls back via LOP=1 and cuts dt down toward min_inc=1e-8. No convergence controls were altered in the candidate deck."
+    }
+  },
+  "requirement_F_static_uel_vs_variational_consistency": {
+    "python_vs_fortran_exact_parity": {
+      "quad_rule_and_shape_functions": "4-pt Gauss on Q4 (JTYPE=11), 1-pt centroid on T3 (JTYPE=13)",
+      "elastic_degradation": "Element-mean damage D_AVG = mean(D_LOC), DEG = (1 - D_AVG)**2 + E_K (E_K=1e-7), applied to unsplit isotropic plane-strain STRESS_0.",
+      "driving_energy_pos_m": "Split volumetric-trace + full shear/axial quadratic term at each GP: POS_M = 0.5*lambda*max(e11+e22,0)^2 + mu*(e11^2 + e22^2 + 2*e12^2), with HIST = max(H_committed, POS_M).",
+      "phase_stationarity_R_d": "Assembled at quadrature points with continuous nodal D_pt = N*D_LOC and grad D_pt: R_d(IA) = sum_gp w_gp * [Gc*l0*(grad N_IA . grad D_pt) + (Gc/l0)*D_pt*N_IA + 2*HIST*(D_pt - 1)*N_IA].",
+      "box_kkt_pdas_JTYPE_5": "Z = D_CUR + LAM_CUR/1.0; exact match between Fortran JTYPE=5 and Python."
+    },
+    "why_hybrid_formulation_is_non_variational": [
+      "1. Discretization mismatch in damage: R_u and PSI_E degrade strain energy using piecewise-constant element-mean D_AVG, whereas R_d and PSI_F use pointwise isoparametric D_pt and grad(D_pt). Thus R_u and R_d do not derive from one common discrete energy functional.",
+      "2. Unsplit elastic energy vs split driving force: PSI_E = 0.5 * DEG * (eps : C0 : eps) degrades total strain energy (including negative trace regions), whereas POS_M splits volumetric tension tr(eps)_+ while keeping full mu*||eps||^2.",
+      "3. History freezing and path dependence: At any GP where POS_M <= H_committed, HIST is held fixed at H_committed across the step, and K_DU = 0 while K_UD != 0. Coupled tangent is inherently unsymmetric (K_UD != K_DU^T, requiring UNSYMM=YES).",
+      "4. Initial-state and discrete-work effects: Cumulative defect W_RP - (E_tot - E_tot_Hold) = -1.669e-5 kNmm (-1.098% of W_RP) may reflect hybrid non-variationality, irreversible history freezing/updating, Hold baseline energy provenance differences, and finite increment trapezoidal quadrature."
+    ],
+    "hold_energy_provenance": {
+      "hold_direct_e_elas_kNmm": 0.06853453707491125,
+      "hold_direct_e_frac_kNmm": 0.013774044825678573,
+      "hold_direct_e_total_kNmm": 0.08230858190058982,
+      "prep_audit_offline_eq_e_total_kNmm": 0.08230858190058984,
+      "difference_kNmm": -2.7755575615628914e-17,
+      "note": "Order 2e-17 kNmm floating-point rounding only between NPZ serialization and fresh snapshot integration."
+    },
+    "matched_endpoint_note": {
+      "five_step_cumulative_defect_kNmm": -1.6694943392390506e-05,
+      "single_step_defect_kNmm": -1.5064274772171775e-05,
+      "note": "Refining 1 x 0.0005 mm to 5 x 0.0001 mm changed W_RP by -0.0293% and increased |W_RP - dE_tot| slightly from 1.506e-5 to 1.669e-5 kNmm (-0.990% to -1.098%). Contributors remain open between constitutive history dependence, hybrid non-variationality, initial-state definitions, and load discretization."
+    }
+  },
+  "reporting_discrepancies_reconciled": {
+    "1_substep4_rollback_counters": {
+      "original_json_truth": {
+        "rollback_checks": 22,
+        "rejected_trial_count": 12,
+        "breakdown": "10 accepted Newton trials + 12 rejected line-search trials = 22 rollback checks"
+      },
+      "prior_markdown_erratum": "METHOD_C_CASE3_1427382_SUBSTEPS4_5_AND_ENDPOINT.md L15 misstated 30 / 20",
+      "reconciled": true,
+      "original_artifacts_untouched": true
+    },
+    "2_substep4_5_walltimes": {
+      "substep4_solve_elapsed_seconds": 17.218817999997555,
+      "substep5_solve_elapsed_seconds": 9.553843499998038,
+      "script_total_elapsed_seconds": 28.40811940000276,
+      "non_solve_overhead_seconds": 1.635457900007168,
+      "prior_markdown_erratum": "Reported ~18.37 s / ~10.04 s by mixing script pre/post overhead; sum did not isolate solve timers",
+      "reconciled": true
+    },
+    "3_energy_plot_units": {
+      "conversion_factor": "1 kN * 1 mm = 1000 N * 0.001 m = 1 N*m = 1 J; therefore 1e-3 kN*mm = 1 mJ (millijoule), NOT uJ.",
+      "prior_figure_preserved": "results/figures/method_c_case3_n3_res/fig_1427382_substeps4_5_load_disp_and_energy.png",
+      "corrected_figure_created": "results/figures/method_c_case3_n3_res/fig_1427382_substeps4_5_load_disp_and_energy_r1.png",
+      "reconciled": true
+    },
+    "4_energy_interpretation_wording": {
+      "prior_overstatement": "Attributed ~1% defect predominantly to path-dependent irreversible evolution vs quadrature error.",
+      "corrected_qualified_interpretation": "Refinement did not eliminate the ~1.1% energy discrepancy (-1.669e-5 kNmm vs -1.506e-5 kNmm). Possible contributing mechanisms remain open across (i) hybrid non-variational element-mean/pointwise and split/unsplit UEL formulation, (ii) irreversible history freezing/path dependence, (iii) initial Hold-state energy definition, and (iv) discrete work-quadrature effects.",
+      "reconciled": true
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "plan_status": "PLAN_ONLY_NOT_EXECUTION_AUTHORIZATION",
+  "execution_authorized_now": false,
+  "pbs_submissions_consumed": 0,
+  "cumulative_pbs_submissions": 133,
+  "requested_prospective_pbs_budget": 1,
+  "automatic_retry": false,
+  "batch_name": "M1_MC_C3_N3_EARLY_R1_DC_QUAL_PROPOSED",
+  "job": {
+    "id": "M1_MC_C3_N3_EARLY_R1_DC_QUAL",
+    "job_kind": "DATACHECK_THEN_COMBINED_HOLD_AND_STATIC_DC_QUALIFICATION_SAME_JOB",
+    "scientific_purpose": "Equivalence qualification of production Abaqus *STATIC displacement control (incremental RP2 = 0 -> +0.0005 mm = physical 0.04513614 -> 0.04563614 mm) using unchanged frozen UEL f42_mixed_uel_v3_r2_incr_u.for against the 5 verified offline damped monolithic equilibria.",
+    "execution_mode": "single-rank serial (cpus=1)",
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 4,
+    "queue": "entry_imfdfkmq",
+    "input_deck": "results/validation/evidence_stage_n3_1427382_dc_qual_prep/PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp",
+    "input_deck_sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504",
+    "user_subroutine": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/f42_mixed_uel_v3_r2_incr_u.for",
+    "user_subroutine_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "step_sequence": [
+      "Pre-step: Abaqus datacheck verification (or internal preflight via n2_execution_guard.py) before solver launch",
+      "Step-1-Hold (*STATIC, RP2=0.0 -> physical U2=0.045136140991636 mm, FREQ=1 ASCII FIL/ODB/DAT)",
+      "Step-2-Advance (*STATIC monotonic, 0.2, 1.0, 1e-8, 0.2, RP2=+0.0005 mm -> physical U2=0.045636140991636 mm, FREQ=1 ASCII FIL/ODB/DAT)"
+    ],
+    "two_stage_vs_one_job_note": "If strict two-job N2 datacheck-gating convention (1 DC job + 1 Solve job) is preferred by policy, the prospective plan requires explicit authorization; this document plans the minimal 1-job serial solve after confirming static deck syntax/entity parity (and may run in-job datacheck pre-check prior to interactive solve within the same single PBS allocation if authorized).",
+    "required_pbs_safeguards": [
+      "#PBS -m abe",
+      "#PBS -M pr21vyci@mailserver.tu-freiberg.de",
+      "job_notifications.sh (notification_load_config, notification_install_terminal_trap, notify_start)",
+      "n2_execution_guard.py inactivity watchdog (7200 s accepted-increment heartbeat) + walltime guard",
+      "Exact pre-execution SHA-256 verification of .inp and .for"
+    ]
+  },
+  "expected_outputs_to_extract": [
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.fil (ASCII D22.15 nodal U, RF at every accepted increment)",
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.odb (SDV/U/RF/RM field frames for visualization & cross-check)",
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.sta and .dat and .msg (increment attempts, cutbacks, solver exit=0)",
+    "uel_rollback_snapshots.csv (SNAPSHOT_FLAG=1 lossless ES24.16E3 D_trial/D_comm/LB/UB/LAM/H at commit & LOP=1 rollback)",
+    "uel_u5_state_audit.csv (per-increment PDAS active-set counts, MaxPhiAbs, MaxAssembledRdAbs)",
+    "uel_commit_rollback_audit.csv and uel_energy_balance.csv"
+  ],
+  "comparison_protocol": {
+    "reference_targets_from_offline_five_substeps": [
+      {
+        "state": "Hold (Step 1 end)",
+        "step_name": "Step-1-Hold",
+        "t_step1": 1.0,
+        "t_step2": null,
+        "t_total": 1.0,
+        "abaqus_u2_incr_mm": 0.0,
+        "physical_u2_total_mm": 0.045136140991636375,
+        "reference_rf2_kN": 3.0367920504152033,
+        "reference_tip_x_mm": 14.359099375,
+        "reference_e_elas_kNmm": 0.06853453707491125,
+        "reference_e_frac_kNmm": 0.013774044825678573,
+        "reference_e_total_kNmm": 0.08230858190058982,
+        "source_artifact": "hold_direct_audit_1427382.json"
+      },
+      {
+        "state": "Substep 1",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 0.2,
+        "t_total": 1.2,
+        "abaqus_u2_incr_mm": 0.0001,
+        "physical_u2_total_mm": 0.04523614099163638,
+        "expected_dc_qual_physical_u2_mm": 0.04523614099163638,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.0402088372980263,
+        "reference_tip_x_mm": 14.359099375,
+        "reference_e_elas_kNmm": 0.06876365780401623,
+        "reference_e_frac_kNmm": 0.013850735089337079,
+        "reference_e_total_kNmm": 0.08261439289335332,
+        "source_artifact": "continuity_1427382_five_substeps.json"
+      },
+      {
+        "state": "Substep 2",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 0.4,
+        "t_total": 1.4,
+        "abaqus_u2_incr_mm": 0.0002,
+        "physical_u2_total_mm": 0.045336140991636374,
+        "expected_dc_qual_physical_u2_mm": 0.045336140991636374,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.042129867042863,
+        "reference_tip_x_mm": 14.43252325,
+        "reference_e_elas_kNmm": 0.06895921428356155,
+        "reference_e_frac_kNmm": 0.013962310955081401,
+        "reference_e_total_kNmm": 0.08292152523864296,
+        "source_artifact": "continuity_1427382_five_substeps.json"
+      },
+      {
+        "state": "Substep 3",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 0.6,
+        "t_total": 1.6,
+        "abaqus_u2_incr_mm": 0.0003,
+        "physical_u2_total_mm": 0.04543614099163638,
+        "expected_dc_qual_physical_u2_mm": 0.04543614099163638,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.039035229674233,
+        "reference_tip_x_mm": 14.500032175,
+        "reference_e_elas_kNmm": 0.06904101658701202,
+        "reference_e_frac_kNmm": 0.014191580820716258,
+        "reference_e_total_kNmm": 0.08323259740772827,
+        "source_artifact": "substep3_budget_1427382_diagnostic.json"
+      },
+      {
+        "state": "Substep 4",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 0.8,
+        "t_total": 1.8,
+        "abaqus_u2_incr_mm": 0.0004,
+        "physical_u2_total_mm": 0.04553614099163637,
+        "expected_dc_qual_physical_u2_mm": 0.04553614099163637,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.0420464038484227,
+        "reference_tip_x_mm": 14.5337866375,
+        "reference_e_elas_kNmm": 0.06926152697436963,
+        "reference_e_frac_kNmm": 0.014277900532762306,
+        "reference_e_total_kNmm": 0.08353942750713193,
+        "source_artifact": "substeps4_5_1427382_continuation.json"
+      },
+      {
+        "state": "Substep 5",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 1.0,
+        "t_total": 2.0,
+        "abaqus_u2_incr_mm": 0.0005,
+        "physical_u2_total_mm": 0.045636140991636376,
+        "expected_dc_qual_physical_u2_mm": 0.045636140991636376,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.0460389793220974,
+        "reference_tip_x_mm": 14.5337866375,
+        "reference_e_elas_kNmm": 0.0695047321631816,
+        "reference_e_frac_kNmm": 0.01434102826607382,
+        "reference_e_total_kNmm": 0.08384576042925543,
+        "source_artifact": "substeps4_5_1427382_continuation.json"
+      }
+    ],
+    "time_step_matching_rule": "Exact match where Step-2 accepted increment hits t_step2 in {0.2, 0.4, 0.6, 0.8, 1.0} (incremental RP U2 in {0.0001..0.0005 mm}); if I_R=12 cutbacks split t=0.6 into intermediate times, audit Step-1-Hold (exact), Substeps 1-2 (exact if no cutback), Substep 5 (exact t=1.0 terminal state), plus closest-increment and interpolated RF2/E_elas/E_frac diagnostics across all accepted sub-increments.",
+    "quantitative_equivalence_gates": [
+      "Zero Abaqus errors in .dat/.msg and solver returncode == 0 with Step-2 reaching t_step2 == 1.0",
+      "Zero LOP2 commit-gate rejections and zero working/committed state rollback failures",
+      "No-healing pass: min(d_commit - lb_prev) >= -1e-7 across all accepted increments",
+      "Independent 7-residual audit on full-precision FIL U + snapshot D/LAM/H: max_free_mech <= 1e-10 kN, mpc_err == 0.0, stationarity <= 1e-7 kNmm, phi <= 1e-7",
+      "Hold parity: |RF2_abq - RF2_offline| / RF2_offline <= 0.1%, |E_tot_abq - E_tot_offline| / E_tot_offline <= 0.1%",
+      "Matched endpoint (t_step2=1.0, +0.0005 mm): |RF2_abq - 3.046039| / 3.046039 <= 0.5%, |E_tot_abq - 0.08384576| / 0.08384576 <= 0.5%, max_node|d_abq - d_5step| <= 0.02, |tip_abq - tip_5step| <= 0.1026 mm"
+    ],
+    "fail_closed_stop_conditions": [
+      "Input/UEL SHA-256 mismatch -> abort before solver launch",
+      "Non-zero datacheck error or premature Abaqus error exit -> preserve logs, stop without retry",
+      "Step-2 time increment cut below 1e-8 or INC=450 exhausted -> preserve .sta/.msg/rollback CSV, classify root cause (e.g. I_R=12 limit at Substep 3), stop without retry",
+      "Any healing < -1e-7 or 7-residual failure -> preserve outputs and reject equivalence"
+    ]
+  }
+}

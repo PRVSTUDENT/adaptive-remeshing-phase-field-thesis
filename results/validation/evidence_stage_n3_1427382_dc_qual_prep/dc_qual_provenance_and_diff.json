@@ -1,0 +1,253 @@
+{
+  "handoff_id": "HND-METHODC-CASE3-1427382-SUBSTEPS4-5-20261210-001",
+  "operation": "ZERO_PBS_PRODUCTION_DISPLACEMENT_CONTROL_PREPARATION_AND_EQUIVALENCE_QUALIFICATION",
+  "pbs_submissions_consumed": 0,
+  "cumulative_pbs_submissions": 133,
+  "offline_nonlinear_solves_executed": 0,
+  "abaqus_jobs_executed": 0,
+  "verified_immutable_inputs": {
+    "PK_C3_N3_EARLY_R1_INCR_U.inp": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/PK_C3_N3_EARLY_R1_INCR_U.inp",
+      "sha256": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47",
+      "size_bytes": 21678503
+    },
+    "f42_mixed_uel_v3_r2_incr_u.for": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/f42_mixed_uel_v3_r2_incr_u.for",
+      "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "size_bytes": 72250
+    },
+    "PK_C3_N3_EARLY_R1_damped_equilibrium_state.npz": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/PK_C3_N3_EARLY_R1_damped_equilibrium_state.npz",
+      "sha256": "890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F",
+      "size_bytes": 1681004
+    },
+    "continuity_1427382_step_02.npz": {
+      "path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/continuity_1427382_step_02.npz",
+      "sha256": "02E84E7F858FDCD58388608594F67824A0FFB601BD9DB501002041A42C53C80F",
+      "size_bytes": 623856
+    },
+    "substep3_budget_1427382_candidate.npz": {
+      "path": "results/validation/evidence_stage_n3_1427382_substep3_budget_diag/substep3_budget_1427382_candidate.npz",
+      "sha256": "967D57F85ABBC8EC963F46E5FB4708927817217AE502ED6B24C85C80CB5FDD79",
+      "size_bytes": 623276
+    },
+    "substep4_1427382_accepted.npz": {
+      "path": "results/validation/evidence_stage_n3_1427382_substeps4_5/substep4_1427382_accepted.npz",
+      "sha256": "0259BAD97A4F70DADE56544825B19BE7368C4D065ABA6DCBF5072A9F965C672D",
+      "size_bytes": 623245
+    },
+    "substep5_1427382_accepted.npz": {
+      "path": "results/validation/evidence_stage_n3_1427382_substeps4_5/substep5_1427382_accepted.npz",
+      "sha256": "132E16619A5AB9302C38AC6D34B9B06D7E5462F37F12DD48C46560B45EAA45F7",
+      "size_bytes": 623326
+    },
+    "damped_monolithic_1427382_candidate.npz": {
+      "path": "results/validation/evidence_stage_n3_1427382_n3_early_r1_solve/damped_monolithic_1427382_candidate.npz",
+      "sha256": "2200688FE59C222326CEBB9323231741CDDFC2E1F265B75AE15523CD15FB8390",
+      "size_bytes": 648018
+    },
+    "HND-METHODC-CASE3-1427382-SUBSTEPS4-5-20261210-001.validated-response.txt": {
+      "path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-1427382-SUBSTEPS4-5-20261210-001.validated-response.txt",
+      "sha256": "57530F5CC6999388949FF27AD48A47B7306245C477ADD38C2665AB8C0DF0187B",
+      "size_bytes": 48879
+    }
+  },
+  "candidate_deck": {
+    "path": "results/validation/evidence_stage_n3_1427382_dc_qual_prep/PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp",
+    "sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504",
+    "size_bytes": 21678459,
+    "isolated_nonproduction": true,
+    "production_deck_modified": false
+  },
+  "requirement_A_coordinate_mapping": {
+    "formula": "U_total(X, t) = U_hold(X) + U_abaqus_incremental(X, t)",
+    "hold_physical_u2_mm": 0.045136140991636375,
+    "hold_abaqus_incremental_u2_mm": 0.0,
+    "double_counting_absent": true,
+    "original_riks_stopping_horizon_incr_mm": 0.03,
+    "original_riks_stopping_horizon_total_mm": 0.07513614099163637,
+    "dc_qual_target_horizon_incr_mm": 0.0005,
+    "dc_qual_target_horizon_total_mm": 0.045636140991636376,
+    "boundary_conditions_verified_identical": [
+      "N_LOWER_HOLE: DOFs 1..2 fixed = 0.0",
+      "N_UPPER_HOLE: DOF 1 fixed = 0.0; DOF 2 tied to N_RP DOF 2 via 24 *EQUATION cards",
+      "N_RP (999999): DOF 1 fixed = 0.0; DOF 2 = 0.0 (Step-1-Hold), ramped 0.0 -> 5.0e-4 mm (Step-2-Advance)"
+    ],
+    "reference_state_ladder": [
+      {
+        "state": "Hold (Step 1 end)",
+        "step_name": "Step-1-Hold",
+        "t_step1": 1.0,
+        "t_step2": null,
+        "t_total": 1.0,
+        "abaqus_u2_incr_mm": 0.0,
+        "physical_u2_total_mm": 0.045136140991636375,
+        "reference_rf2_kN": 3.0367920504152033,
+        "reference_tip_x_mm": 14.359099375,
+        "reference_e_elas_kNmm": 0.06853453707491125,
+        "reference_e_frac_kNmm": 0.013774044825678573,
+        "reference_e_total_kNmm": 0.08230858190058982,
+        "source_artifact": "hold_direct_audit_1427382.json"
+      },
+      {
+        "state": "Substep 1",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 0.2,
+        "t_total": 1.2,
+        "abaqus_u2_incr_mm": 0.0001,
+        "physical_u2_total_mm": 0.04523614099163638,
+        "expected_dc_qual_physical_u2_mm": 0.04523614099163638,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.0402088372980263,
+        "reference_tip_x_mm": 14.359099375,
+        "reference_e_elas_kNmm": 0.06876365780401623,
+        "reference_e_frac_kNmm": 0.013850735089337079,
+        "reference_e_total_kNmm": 0.08261439289335332,
+        "source_artifact": "continuity_1427382_five_substeps.json"
+      },
+      {
+        "state": "Substep 2",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 0.4,
+        "t_total": 1.4,
+        "abaqus_u2_incr_mm": 0.0002,
+        "physical_u2_total_mm": 0.045336140991636374,
+        "expected_dc_qual_physical_u2_mm": 0.045336140991636374,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.042129867042863,
+        "reference_tip_x_mm": 14.43252325,
+        "reference_e_elas_kNmm": 0.06895921428356155,
+        "reference_e_frac_kNmm": 0.013962310955081401,
+        "reference_e_total_kNmm": 0.08292152523864296,
+        "source_artifact": "continuity_1427382_five_substeps.json"
+      },
+      {
+        "state": "Substep 3",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 0.6,
+        "t_total": 1.6,
+        "abaqus_u2_incr_mm": 0.0003,
+        "physical_u2_total_mm": 0.04543614099163638,
+        "expected_dc_qual_physical_u2_mm": 0.04543614099163638,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.039035229674233,
+        "reference_tip_x_mm": 14.500032175,
+        "reference_e_elas_kNmm": 0.06904101658701202,
+        "reference_e_frac_kNmm": 0.014191580820716258,
+        "reference_e_total_kNmm": 0.08323259740772827,
+        "source_artifact": "substep3_budget_1427382_diagnostic.json"
+      },
+      {
+        "state": "Substep 4",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 0.8,
+        "t_total": 1.8,
+        "abaqus_u2_incr_mm": 0.0004,
+        "physical_u2_total_mm": 0.04553614099163637,
+        "expected_dc_qual_physical_u2_mm": 0.04553614099163637,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.0420464038484227,
+        "reference_tip_x_mm": 14.5337866375,
+        "reference_e_elas_kNmm": 0.06926152697436963,
+        "reference_e_frac_kNmm": 0.014277900532762306,
+        "reference_e_total_kNmm": 0.08353942750713193,
+        "source_artifact": "substeps4_5_1427382_continuation.json"
+      },
+      {
+        "state": "Substep 5",
+        "step_name": "Step-2-Advance",
+        "t_step1": 1.0,
+        "t_step2": 1.0,
+        "t_total": 2.0,
+        "abaqus_u2_incr_mm": 0.0005,
+        "physical_u2_total_mm": 0.045636140991636376,
+        "expected_dc_qual_physical_u2_mm": 0.045636140991636376,
+        "u2_mapping_ulp_diff_mm": 0.0,
+        "reference_rf2_kN": 3.0460389793220974,
+        "reference_tip_x_mm": 14.5337866375,
+        "reference_e_elas_kNmm": 0.0695047321631816,
+        "reference_e_frac_kNmm": 0.01434102826607382,
+        "reference_e_total_kNmm": 0.08384576042925543,
+        "source_artifact": "substeps4_5_1427382_continuation.json"
+      }
+    ]
+  },
+  "requirement_B_D_semantic_diff_and_identity": {
+    "line_count_src": 177180,
+    "line_count_dst": 177180,
+    "eol_style": "LF",
+    "prefix_lines_preserved_byte_for_byte": 177156,
+    "prefix_sha256_identical": "C70B581FCA61A533F272277C2362BD82E67C95C994EAB0711DA721508767BADD",
+    "changed_line_count": 3,
+    "changed_lines": [
+      {
+        "line_number": 177158,
+        "before": "*STATIC, RIKS",
+        "after": "*STATIC"
+      },
+      {
+        "line_number": 177159,
+        "before": "0.02, 1.0, 1.0E-08, 0.05, , 999999, 2, 3.000000000000000e-02",
+        "after": "0.2, 1.0, 1.0E-08, 0.2"
+      },
+      {
+        "line_number": 177170,
+        "before": "N_RP, 2, 2, 3.000000000000000e-02",
+        "after": "N_RP, 2, 2, 5.000000000000000e-04"
+      }
+    ],
+    "unified_diff_steps": [
+      "--- PK_C3_N3_EARLY_R1_INCR_U.inp (lines 177132-177180)",
+      "+++ PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp (lines 177132-177180)",
+      "@@ -21,25 +21,25 @@",
+      " *ELEMENT OUTPUT, ELSET=umatelem",
+      " S, MISESERI, MISESAVG, EVOL, SDV",
+      " *NODE PRINT, FREQ=1, NSET=N_RP",
+      " U1, U2, RF1, RF2",
+      " *END STEP",
+      " *STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=450, UNSYMM=YES",
+      "-*STATIC, RIKS",
+      "-0.02, 1.0, 1.0E-08, 0.05, , 999999, 2, 3.000000000000000e-02",
+      "+*STATIC",
+      "+0.2, 1.0, 1.0E-08, 0.2",
+      " *CONTROLS, PARAMETERS=TIME INCREMENTATION",
+      " 8, 12",
+      " *CONTROLS, PARAMETERS=FIELD, FIELD=DISPLACEMENT",
+      " 1.0E-08, 1.0E-08",
+      " *CONTROLS, PARAMETERS=FIELD, FIELD=ROTATION",
+      " 1.0E-08, 1.0E-08, , , 1.0E-08, 1.0E-08, 1.0E-08, 1.0E-08",
+      " *BOUNDARY",
+      " N_LOWER_HOLE, 1, 2, 0.0",
+      " N_UPPER_HOLE, 1, 1, 0.0",
+      " N_RP, 1, 1, 0.0",
+      "-N_RP, 2, 2, 3.000000000000000e-02",
+      "+N_RP, 2, 2, 5.000000000000000e-04",
+      " *NODE FILE, FREQUENCY=1",
+      " U, RF",
+      " *OUTPUT, FIELD, FREQUENCY=1",
+      " *NODE OUTPUT",
+      " U, UR, RF, RM",
+      " *ELEMENT OUTPUT, ELSET=umatelem"
+    ],
+    "mesh_parity": {
+      "node_count": 11793,
+      "quad_count": 9638,
+      "tri_count": 3858,
+      "n_lower_hole_count": 26,
+      "n_upper_hole_count": 24,
+      "n_rp_nodes": [
+        999999
+      ],
+      "nodes_identical": true,
+      "quads_identical": true,
+      "tris_identical": true,
+      "nsets_identical": true
+    },
+    "dst_sha256": "46C39C5F215718E598E6BDFE7D82A5117DC26BC4EF280FF433D350D9D5383504",
+    "dst_size_bytes": 21678459
+  }
+}
