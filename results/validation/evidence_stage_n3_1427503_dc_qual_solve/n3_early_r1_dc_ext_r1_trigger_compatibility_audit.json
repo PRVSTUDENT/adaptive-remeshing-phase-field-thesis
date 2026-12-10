@@ -1,0 +1,32 @@
+{
+  "schema": "DC_EXT_R1_FROZEN_TRIGGER_COMPATIBILITY_AUDIT_V1",
+  "frozen_trigger_spec_preserved_path": "results/validation/evidence_stage_n3_1427503_dc_qual_solve/n3_early_r1_dc_ext_f1852_trigger_spec.json",
+  "frozen_trigger_spec_sha256": "D309DE4E59621F027AC7CB56DC20CAA5E12AC81BF2178B8A91645674BCD17A3E",
+  "frozen_trigger_spec_unchanged": true,
+  "predecessor_inp_sha256": "39B306D02CAC8D144AAAFC5D6AEF9FDC19CF1A418315276037C1DC834BCF705B",
+  "r1_inp_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+  "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+  "whole_file_single_deletion_proof_sha256": "5A039D5F2259E05B8A1206878B5EEF7F3621C7D19C9C4546F621DFA4A0413B89",
+  "pre_step3_prefix_byte_offset": 21678459,
+  "pre_step3_prefix_bytes_identical": true,
+  "physical_equivalence_verified": {
+    "mesh_nodes_and_coordinates_identical": true,
+    "element_connectivity_and_types_identical": true,
+    "material_and_uel_properties_identical": true,
+    "initial_conditions_and_lower_bound_identical": true,
+    "boundary_conditions_and_loading_schedule_identical": true,
+    "nonlinear_solver_controls_identical": true,
+    "sole_difference": "Single removal of duplicate `*FILE FORMAT, ASCII` line inside Step-3-Continue (20 bytes)"
+  },
+  "chronological_trigger_enforcement_protocol": {
+    "mode": "CHRONOLOGICAL_POST_PROCESSING_WITH_STRICT_FUTURE_QUARANTINE",
+    "online_stop_in_abaqus": false,
+    "explanation": "The UEL/Abaqus *STATIC Step-3-Continue segment executes monotonically without online F1852 early termination; chronological post-processing scans every accepted state in strictly increasing time/sequence order using ONLY causal state data through t_k (C1 OR C2 OR C3 from D309DE4E...).",
+    "quarantine_rule_on_first_trigger": [
+      "Let s_k be the earliest accepted increment where C1 OR C2 OR C3 evaluates true.",
+      "Preserve both s_k (first-trigger state) and s_{k-1} (immediate predecessor) as candidate causal donors.",
+      "Strictly quarantine every accepted increment s_m for m > k from the accepted adaptive trajectory and from all subsequent marking, donor selection, and state-transfer inputs."
+    ]
+  },
+  "trigger_rule_logic": "TRIGGER_CYCLE4 = C1 OR C2 OR C3"
+}

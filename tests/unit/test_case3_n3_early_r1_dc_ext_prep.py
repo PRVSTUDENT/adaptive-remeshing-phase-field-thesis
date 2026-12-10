@@ -95,6 +95,33 @@ def test_dc_ext_r1_fix_preserves_1427563_and_removes_duplicate_file_format():
     assert whole_proof["deleted_bytes"] == 20
 
 
+def test_dc_ext_r1_datacheck_1427567_pass_and_trigger_compat():
+    pass_dir = REPO_ROOT / "results" / "validation" / "evidence_stage_n3_1427567_dc_ext_r1_dc_pass"
+    receipt = json.loads((pass_dir / "N2_DATACHECK_RECEIPT.json").read_text(encoding="utf-8"))
+    assert receipt["passed"] is True
+    assert receipt["dc_rc"] == 0
+    assert receipt["pbs_job_id"] == "1427567.mmaster02"
+    assert receipt["inp_sha256"] == "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC"
+    assert receipt["uel_sha256"] == "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    assert receipt["license_corroboration"]["corroborating_attribution_pass"] is True
+    assert _sha256_upper(pass_dir / "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC_dat.txt") == receipt["dat_sha256"]
+    assert _sha256_upper(pass_dir / "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC_msg.txt") == receipt["msg_sha256"]
+    assert _sha256_upper(pass_dir / "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC_stdout.txt") == receipt["stdout_sha256"]
+    assert _sha256_upper(pass_dir / "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC_exec_record.json") == receipt["exec_record_sha256"]
+
+    compat_path = (
+        REPO_ROOT
+        / "results"
+        / "validation"
+        / "evidence_stage_n3_1427503_dc_qual_solve"
+        / "n3_early_r1_dc_ext_r1_trigger_compatibility_audit.json"
+    )
+    compat = json.loads(compat_path.read_text(encoding="utf-8"))
+    assert compat["frozen_trigger_spec_unchanged"] is True
+    assert compat["pre_step3_prefix_bytes_identical"] is True
+    assert compat["chronological_trigger_enforcement_protocol"]["online_stop_in_abaqus"] is False
+
+
 def test_dc_ext_prospective_trigger_spec_frozen():
     spec_path = (
         REPO_ROOT
