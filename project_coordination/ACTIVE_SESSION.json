@@ -1,11 +1,11 @@
 ﻿{
-    "active":  false,
-    "agent":  "codex",
-    "session_id":  "2026-12-10_codex_1427568_working_set",
-    "task_id":  "METHOD-C-CASE3-1427568-WORKING-SET-20261210",
+    "active":  true,
+    "agent":  "claude",
+    "session_id":  "2026-12-10_claude_1427568_coupled_block",
+    "task_id":  "METHOD-C-CASE3-1427568-COUPLED-BLOCK-20261210",
     "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "started_at_utc":  "2026-12-10T16:20:54.7508446Z",
-    "starting_commit":  "8d444cdbcdebe943c36d337c3199882bfc725d2f",
+    "started_at_utc":  "2026-12-10T18:05:59Z",
+    "starting_commit":  "fc353ce2e9a97848fc936710a120253e27519838",
     "allowed_write_scope":  [
                                 "project_coordination/**",
                                 "scripts/validation/**",
@@ -14,7 +14,33 @@
                                 "docs/validation/**",
                                 "tests/unit/**"
                             ],
+    "forbidden_paths":  [
+                            "agent_handoff/**",
+                            "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
+                            "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/**",
+                            "preserved failed-job evidence",
+                            "unrelated dirty files"
+                        ],
     "additional_pbs_authorized":  0,
-    "ended_at_utc":  "2026-12-10T16:40:05.5923279Z",
-    "release_reason":  "Explicit user pause; matching bridge review APPROVE phase only and WAIT"
+    "notes":  "Claude Code takeover session. User explicitly resumed the paused Method C research (pause release 2026-12-10T16:40Z by codex). One bounded local same-target coupled-block diagnostic per validated review HND-METHODC-CASE3-1427568-BATCH-20261210-001 future_session_plan. Zero PBS. Pre-existing working tree: 6269 dirty paths (docs/MA_..._BACKUP_20260917_115915/* deletions, .agents/* and MA_Report_2026/* modifications) preserved untouched. Identity registration: claude added to PROTOCOL_VERSION.json supported_agents and AGENT_PROTOCOL.md as minimal compatibility change preserving codex|grok|gemini-antigravity.",
+    "superseded_session":  {
+                                "active":  false,
+                                "agent":  "codex",
+                                "session_id":  "2026-12-10_codex_1427568_working_set",
+                                "task_id":  "METHOD-C-CASE3-1427568-WORKING-SET-20261210",
+                                "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                                "started_at_utc":  "2026-12-10T16:20:54.7508446Z",
+                                "starting_commit":  "8d444cdbcdebe943c36d337c3199882bfc725d2f",
+                                "allowed_write_scope":  [
+                                                        "project_coordination/**",
+                                                        "scripts/validation/**",
+                                                        "results/validation/**",
+                                                        "results/figures/**",
+                                                        "docs/validation/**",
+                                                        "tests/unit/**"
+                                                    ],
+                                "additional_pbs_authorized":  0,
+                                "ended_at_utc":  "2026-12-10T16:40:05.5923279Z",
+                                "release_reason":  "Explicit user pause; matching bridge review APPROVE phase only and WAIT"
+                            }
 }

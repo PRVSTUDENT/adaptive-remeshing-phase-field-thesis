@@ -10,7 +10,7 @@
 ```json
 {
   "active": true,
-  "agent": "codex|grok|gemini-antigravity",
+  "agent": "codex|grok|gemini-antigravity|claude",
   "task_id": "<TASK>",
   "started_at": "<ISO-8601>",
   "base_commit": "<HEAD>",
@@ -103,7 +103,7 @@ Update:
 
 Forbidden inside this folder: `.for`, `.inp`, model copies, ODB, scratch dumps.
 
-## One-time operator exception — 2 November 2026
+## One-time operator exception ï¿½ 2 November 2026
 
 The operator explicitly authorized recovery only of Gemini F1598's orphaned
 `live_monitoring_1419488` claim with claimed_at `2026-11-02T05:16:00.0000000+01:00`.
