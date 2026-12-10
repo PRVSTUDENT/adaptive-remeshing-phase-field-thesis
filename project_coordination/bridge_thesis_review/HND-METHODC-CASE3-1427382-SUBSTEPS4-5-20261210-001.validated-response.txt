@@ -1,0 +1,681 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427382-SUBSTEPS4-5-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-SUBSTEPS4-5-20261210",
+  "commit_sha": "39fcf1ccb53903f38d4bcc1600ff12de7b430136",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "approval_scope": "Accept the complete five-substep offline displacement-controlled interval and its matched-endpoint comparison as qualified numerical evidence. Authorize one bounded zero-PBS production Abaqus displacement-control preparation and equivalence-qualification operation. Do not authorize production execution, modification of the existing production deck, UEL changes, additional offline loading targets or HPC submissions.",
+  "review_summary": "The five-substep offline investigation is successful. All five positive displacement increments have now produced qualified numerical equilibria, with cumulative connected crack-front advancement of 0.1746872625 mm. The sequential endpoint agrees closely with the independently initialized single-step endpoint in reaction force, damage, connected crack-front position and total energy. All previously established endpoint diagnostic screens pass. This materially strengthens the evidence that forward displacement-controlled continuation is numerically feasible after the live remeshing transition. The most valuable next operation is now preparation of an equivalent Abaqus displacement-controlled continuation from the original authenticated live Hold state, rather than extending the offline solver indefinitely on a fixed mesh. The energy discrepancy remains unresolved, and minor numerical-reporting inconsistencies require correction without altering original evidence.",
+  "evidence": [
+    {
+      "item": "Commit-pinned evidence inspection",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved and inspected the validation report, provenance JSON, complete substeps 4-5 continuation traces, PDAS and GP diagnostic structure, matched-endpoint comparison JSON, relevant continuation source sections, actual receiver Abaqus input deck and all four requested figures at the specified commit."
+    },
+    {
+      "item": "Substep-3 starting-state reconstruction",
+      "status": "DIRECTLY_VERIFIED",
+      "recorded_reconstructed_residual_inf": 6.779299344117362e-13,
+      "recorded_gp_history_max_difference": 0.0,
+      "u2_mm": 0.04543614099163638,
+      "rf2_kN": 3.039035229674233,
+      "connected_tip_x_mm": 14.500032175,
+      "finding": "The inspected provenance and implementation support reconstruction of the accepted substep-3 state using the preceding substep-2 damage lower bound and GP history, rather than incorrectly treating its newly committed lower bound as the original equilibrium constraint.",
+      "qualification": "The underlying finite-element calculation was not independently executed by this reviewer."
+    },
+    {
+      "item": "Substep 4",
+      "status": "DIRECTLY_VERIFIED",
+      "target_u2_mm": 0.04553614099163637,
+      "accepted_newton_corrections": 10,
+      "final_residual_inf": 4.637158712572642e-13,
+      "rf2_kN": 3.0420464038484227,
+      "maximum_damage_change": 0.03379737303657693,
+      "minimum_damage_change": -6.938893903907228e-18,
+      "connected_front_advance_mm": 0.033754462500001026,
+      "minimum_gp_history_change": 0.0,
+      "activated_gp_count": 2666,
+      "seven_residual_audit_pass": true,
+      "continuity_flag_triggered": false,
+      "finding": "Substep 4 converges within the authorized budget. Its maximum damage increase is substantially smaller than that of substep 3, while connected crack propagation continues. No meaningful damage healing or GP history reduction is reported."
+    },
+    {
+      "item": "Substep 5",
+      "status": "DIRECTLY_VERIFIED",
+      "target_u2_mm": 0.045636140991636376,
+      "accepted_newton_corrections": 7,
+      "final_residual_inf": 6.321332346459485e-15,
+      "rf2_kN": 3.0460389793220974,
+      "maximum_damage_change": 0.024955178525545962,
+      "minimum_damage_change": -3.469446951953614e-18,
+      "connected_front_advance_mm": 0.0,
+      "minimum_gp_history_change": 0.0,
+      "activated_gp_count": 2709,
+      "seven_residual_audit_pass": true,
+      "continuity_flag_triggered": false,
+      "finding": "The final authorized substep converges rapidly and passes the existing scientific gates. The connected-front x-coordinate remains unchanged while the connected damaged-element population increases from 549 to 551. This is compatible with continued local damage evolution within the spatial resolution of the threshold-based front metric."
+    },
+    {
+      "item": "Five-substep force-displacement trajectory",
+      "status": "DIRECTLY_VERIFIED",
+      "states": [
+        {
+          "state": "Hold",
+          "u2_mm": 0.045136140991636375,
+          "rf2_kN": 3.0367920504152033,
+          "tip_x_mm": 14.359099375
+        },
+        {
+          "state": "Substep 1",
+          "u2_mm": 0.045236140991636376,
+          "rf2_kN": 3.0402088372980263,
+          "tip_x_mm": 14.359099375
+        },
+        {
+          "state": "Substep 2",
+          "u2_mm": 0.045336140991636376,
+          "rf2_kN": 3.042129867042863,
+          "tip_x_mm": 14.43252325
+        },
+        {
+          "state": "Substep 3",
+          "u2_mm": 0.045436140991636376,
+          "rf2_kN": 3.039035229674233,
+          "tip_x_mm": 14.500032175
+        },
+        {
+          "state": "Substep 4",
+          "u2_mm": 0.045536140991636376,
+          "rf2_kN": 3.0420464038484227,
+          "tip_x_mm": 14.5337866375
+        },
+        {
+          "state": "Substep 5",
+          "u2_mm": 0.045636140991636376,
+          "rf2_kN": 3.0460389793220974,
+          "tip_x_mm": 14.5337866375
+        }
+      ],
+      "total_accepted_newton_corrections": 76,
+      "total_displacement_advance_mm": 0.0005,
+      "total_connected_front_advance_mm": 0.1746872625,
+      "finding": "All accepted displacement increments are positive, all reaction forces remain tensile, and the connected-front position is nondecreasing. The local reaction reduction during substep 3 is followed by reaction recovery during substeps 4 and 5. This demonstrates traversal of the previously difficult local softening region without reversing prescribed displacement."
+    },
+    {
+      "item": "Damage increment evolution",
+      "status": "DIRECTLY_VERIFIED",
+      "maximum_damage_increments": [
+        0.03183245413914704,
+        0.04545368382815462,
+        0.09247486037186681,
+        0.03379737303657693,
+        0.024955178525545962
+      ],
+      "largest_individual_damage_increment": 0.09247486037186681,
+      "predeclared_damage_increment_flag": 0.1,
+      "finding": "All five individual increments remain below the predeclared diagnostic flag. The peak damage increment occurs at substep 3 and subsequently decreases. The previously observed single-step maximum damage increase of 0.217027 is therefore resolved into several smaller accepted damage increments.",
+      "qualification": "This supports a resolved sampled numerical evolution over the tested interval, but cannot exclude instability or rapid damage changes at unsampled intermediate displacements."
+    },
+    {
+      "item": "Matched-endpoint reaction comparison",
+      "status": "DIRECTLY_VERIFIED",
+      "five_step_rf2_kN": 3.0460389793220974,
+      "single_step_rf2_kN": 3.046927240896423,
+      "signed_difference_kN": -0.0008882615743255329,
+      "relative_difference_percent": -0.029152700543784608,
+      "diagnostic_screen_percent": 1.0,
+      "screen_pass": true,
+      "finding": "The reaction force difference is approximately 34 times smaller than the previously proposed one-percent endpoint screening threshold."
+    },
+    {
+      "item": "Matched-endpoint displacement comparison",
+      "status": "DIRECTLY_VERIFIED",
+      "maximum_absolute_component_difference_mm": 0.000566779293847304,
+      "l2_difference_mm": 0.0014174030872975943,
+      "normalized_l2_difference": 0.00040739315465037875,
+      "normalized_l2_difference_percent": 0.040739315465037875,
+      "finding": "The global normalized displacement-field difference is small. The maximum local displacement-component difference should also be retained because global normalization can conceal localized differences.",
+      "qualification": "No separate displacement-field acceptance threshold was established. This is a quantitative comparison, not an independently passed displacement acceptance gate."
+    },
+    {
+      "item": "Matched-endpoint phase-field comparison",
+      "status": "DIRECTLY_VERIFIED",
+      "maximum_absolute_nodal_damage_difference": 0.007707513256811405,
+      "maximum_difference_node_id": 1006252,
+      "maximum_difference_coordinates_mm": [
+        14.359099375,
+        69.630817425
+      ],
+      "full_domain_volume_weighted_damage_rms": 0.000046192831188067756,
+      "crack_tip_window_volume_weighted_damage_rms": 0.0008046728289330399,
+      "maximum_damage_difference_screen": 0.02,
+      "volume_weighted_rms_screen": 0.005,
+      "screen_pass": true,
+      "finding": "Both the pointwise maximum difference and the full-domain and crack-tip-localized weighted RMS differences satisfy the proposed diagnostic screens. The spatial differences are concentrated near the evolving crack tip, as expected for slightly different irreversible loading histories."
+    },
+    {
+      "item": "Matched-endpoint GP history comparison",
+      "status": "DIRECTLY_VERIFIED",
+      "maximum_absolute_history_difference": 0.2966284643472481,
+      "full_domain_volume_weighted_history_rms_difference": 0.0003455850195065715,
+      "finding": "The endpoints have similar but nonidentical GP histories. The source maps the single-step GP records by element and integration-point identity before comparison with the sequential state.",
+      "qualification": "The history differences have no independently established acceptance threshold. They are consistent with possible irreversible path dependence, but their magnitude and cause should not be declared physically harmless without context."
+    },
+    {
+      "item": "Matched-endpoint connected-front comparison",
+      "status": "DIRECTLY_VERIFIED",
+      "five_step_tip_x_mm": 14.5337866375,
+      "single_step_tip_x_mm": 14.5337866375,
+      "tip_difference_mm": 0.0,
+      "five_step_connected_element_count": 551,
+      "single_step_connected_element_count": 550,
+      "common_connected_element_count": 550,
+      "elements_only_in_five_step_state": 1,
+      "elements_only_in_single_step_state": 0,
+      "local_tip_minimum_element_diameter_mm": 0.1025594404250757,
+      "local_tip_maximum_element_diameter_mm": 0.20511888085015081,
+      "screen_pass": true,
+      "finding": "The two endpoints have exactly the same reported connected-front x-coordinate and nearly identical connected-element membership. This provides stronger crack-path consistency evidence than comparing reaction force alone."
+    },
+    {
+      "item": "Matched-endpoint PDAS comparison",
+      "status": "DIRECTLY_VERIFIED",
+      "five_step_under_own_step4_lower_bound": {
+        "fixed": 42,
+        "lower": 1797,
+        "upper": 0,
+        "free": 9953
+      },
+      "five_step_under_common_hold_lower_bound": {
+        "fixed": 38,
+        "lower": 1869,
+        "upper": 4,
+        "free": 9881
+      },
+      "single_step_under_common_hold_lower_bound": {
+        "fixed": 38,
+        "lower": 1868,
+        "upper": 4,
+        "free": 9882
+      },
+      "nodes_with_different_classification_under_common_hold_lower_bound": 83,
+      "finding": "The comparison correctly recognizes that PDAS classifications depend on the imposed damage lower bound. Under a common diagnostic lower bound, both endpoints exhibit very similar population counts, although 83 individual classifications differ.",
+      "qualification": "Reclassification under the Hold lower bound is a comparison diagnostic. It does not establish that the five-step terminal state satisfies the single-step KKT problem."
+    },
+    {
+      "item": "Sequential mesh and damage figure",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_substeps4_5_sequential_damage.png",
+      "finding": "The actual four-panel image shows Hold and substeps 3, 4 and 5 with identical coordinate windows and a common element-mean damage scale. The existing damaged band extends and intensifies progressively toward its right-hand tip. The locally refined mesh remains unchanged and no obvious disconnected damage nucleus appears within the displayed region.",
+      "qualification": "This establishes visual consistency at the saved states, not continuous-time stability or global crack topology."
+    },
+    {
+      "item": "Final substep-5 mesh and damage figure",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_substeps4_5_state_05.png",
+      "finding": "The detailed terminal-state image shows a connected damage band concentrated near x=14-14.5 mm and y=69.5-70 mm. The refined mesh extends ahead of the visible crack tip, but coarser elements are present farther ahead.",
+      "qualification": "The image cannot justify indefinite propagation on this unchanged mesh. Future loading must continue to evaluate the existing causal adaptive remeshing driver."
+    },
+    {
+      "item": "Full-domain and localized endpoint difference maps",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_substeps4_5_endpoint_damage_diff.png",
+      "finding": "The full-domain map shows that differences between the five-step and single-step endpoints are overwhelmingly concentrated near the existing crack tip. The localized map shows predominantly slightly increased damage in the sequential endpoint. There is no visually evident domain-wide damage discrepancy or premature activation of an unrelated region.",
+      "qualification": "The actual specimen contains the central hole and two loading holes. This is not the historical proposed 1x1 mm specimen. The difference map does not establish that the crack has reached the central hole."
+    },
+    {
+      "item": "Force-displacement and energy figure",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_substeps4_5_load_disp_and_energy.png",
+      "finding": "The plotted reaction-force evolution and connected-front advancement are consistent with the numerical ledger. Cumulative RP work and reconstructed internal energy remain visually close, while elastic and fracture energy both increase over the interval.",
+      "required_figure_correction": "The energy-axis unit label is dimensionally incorrect. One kN mm equals one joule, so 1e-3 kN mm equals one millijoule, not one microjoule. If the plotted numerical values are multiplied by 1000 from kN mm, label the axis and legend in mJ. The current numerical values can be retained; correct the unit labels in a new revision while preserving the original figure."
+    },
+    {
+      "item": "Work-channel verification",
+      "status": "DIRECTLY_VERIFIED",
+      "upper_hole_maximum_absolute_u1_mm": 0.0,
+      "lower_hole_maximum_absolute_displacement_mm": 0.0,
+      "mpc_kinematic_error_mm": 0.0,
+      "finding": "The inspected receiver deck and endpoint source support RP2 as the representation of the nonzero prescribed mechanical Dirichlet work for this loading configuration.",
+      "qualification": "This resolves the identified moving-boundary displacement concern for the inspected mechanical boundary conditions. It does not by itself establish complete energy consistency of the hybrid constitutive formulation, other possible energy channels or the imported initial state."
+    },
+    {
+      "item": "Matched-endpoint energy comparison",
+      "status": "DIRECTLY_VERIFIED",
+      "five_step_elastic_energy_kNmm": 0.0695047321631816,
+      "single_step_elastic_energy_kNmm": 0.06952500057840334,
+      "elastic_energy_difference_kNmm": -0.000020268415221735836,
+      "five_step_fracture_energy_kNmm": 0.01434102826607382,
+      "single_step_fracture_energy_kNmm": 0.014319575419786549,
+      "fracture_energy_difference_kNmm": 0.000021452846287271093,
+      "five_step_total_energy_kNmm": 0.08384576042925543,
+      "single_step_total_energy_kNmm": 0.0838445759981899,
+      "total_energy_difference_kNmm": 0.000001184431065531788,
+      "relative_total_energy_difference_percent": 0.0014126507903830994,
+      "total_energy_screen_pass": true,
+      "finding": "Total endpoint energy agrees very closely. However, the small total-energy difference partly results from cancellation between a larger negative elastic-energy difference and positive fracture-energy difference. Retain the componentwise comparison."
+    },
+    {
+      "item": "Persistent work-energy discrepancy",
+      "status": "DIRECTLY_VERIFIED",
+      "five_step_cumulative_work_kNmm": 0.001520483585273221,
+      "five_step_cumulative_internal_energy_change_kNmm": 0.0015371785286656114,
+      "five_step_cumulative_energy_defect_kNmm": -0.000016694943392390506,
+      "five_step_defect_relative_to_work_percent": -1.0980022115392014,
+      "five_step_defect_relative_to_energy_change_percent": -1.0860770613861614,
+      "single_step_cumulative_work_kNmm": 0.0015209298228279079,
+      "single_step_cumulative_energy_defect_kNmm": -0.000015064274772171775,
+      "single_step_defect_relative_to_work_percent": -0.9904648160664207,
+      "work_difference_between_partitions_kNmm": -4.462375546869426e-7,
+      "finding": "The five-substep partition does not reduce the absolute work-energy discrepancy. Its magnitude increases by approximately 10.8 percent relative to the single-step discrepancy, despite very close endpoint agreement.",
+      "interpretation": "The results weaken an explanation based solely on endpoint trapezoidal work integration. They do not prove that the entire discrepancy is a physically correct consequence of history-dependent fracture. A formulation-level energy consistency assessment remains necessary."
+    },
+    {
+      "item": "Production Abaqus deck inspection",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/PK_C3_N3_EARLY_R1_INCR_U.inp",
+      "existing_hold_procedure": "*STATIC",
+      "existing_hold_rp2_incremental_displacement_mm": 0.0,
+      "existing_advance_procedure": "*STATIC, RIKS",
+      "existing_advance_rp2_incremental_target_mm": 0.03,
+      "finding": "The actual input deck contains a fixed-displacement Hold step followed by a Riks Advance step. The existing Hold uses zero incremental RP2 displacement, and the Advance step specifies 0.03 mm in the receiver's incremental displacement coordinates. The offline solver instead uses reconstructed total physical displacement.",
+      "importance": "A production displacement-control candidate must preserve the offset between receiver incremental displacement and reconstructed total physical displacement. Directly imposing the offline total displacement as a new receiver incremental boundary condition would be incorrect."
+    },
+    {
+      "item": "Software tests and scheduler accounting",
+      "status": "REPORTED_ONLY",
+      "reported_pytest_pass_count": 33,
+      "reported_pytest_total_count": 33,
+      "reported_new_pbs_submissions": 0,
+      "reported_cumulative_pbs_submissions": 133,
+      "finding": "The handoff reports passing regression tests and unchanged scheduler accounting. Neither the tests nor the live scheduler records were independently executed or queried during this review."
+    }
+  ],
+  "reporting_discrepancies": [
+    {
+      "item": "Substep-4 rollback counter mismatch",
+      "status": "DIRECTLY_VERIFIED",
+      "handoff_and_markdown_report": {
+        "rollback_checks": 30,
+        "rejected_trials": 20
+      },
+      "machine_readable_continuation_json": {
+        "rollback_checks": 22,
+        "rejected_trials": 12,
+        "accepted_corrections": 10
+      },
+      "finding": "The pinned continuation JSON reports 22 checks and 12 rejected trials. Its line-search trial counts sum to 22, corroborating the machine-readable result. The handoff and markdown report instead state 30 checks and 20 rejected trials.",
+      "disposition": "Use the trace-supported machine-readable counters unless separate authenticated additional checks explain the difference. Publish a reconciliation note rather than modifying the original trace. Both records report zero mutations, so this discrepancy does not independently invalidate the equilibrium."
+    },
+    {
+      "item": "Substep walltime reporting",
+      "status": "DIRECTLY_VERIFIED",
+      "markdown_report_seconds": {
+        "step4": 18.37,
+        "step5": 10.04,
+        "total": 28.41
+      },
+      "continuation_json_seconds": {
+        "step4": 17.218817999997555,
+        "step5": 9.553843499998038,
+        "total": 28.40811940000276
+      },
+      "finding": "The individual recorded timings differ between the report and continuation JSON, although the total walltime is consistent. This may reflect different timer scopes or report transcription.",
+      "disposition": "Explicitly distinguish nonlinear-solve time, per-target audit and serialization overhead, and total operation walltime. Use the actual measured timer definitions in future computational-cost reporting."
+    },
+    {
+      "item": "Energy figure units",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The energy plot labels 1e-3 kN mm as microjoules. The correct unit is millijoules.",
+      "disposition": "Correct the figure labels and any associated thesis captions. Preserve the underlying numerical data in kN mm."
+    },
+    {
+      "item": "Energy interpretation overstatement",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The validation report attributes the persistent approximately one-percent discrepancy to path-dependent irreversible/history-frozen evolution rather than trapezoidal integration alone. The comparison supports the latter qualification, but does not uniquely establish the former causal explanation.",
+      "disposition": "Revise the interpretation to state that constitutive history dependence, hybrid formulation energy inconsistency, initial-state energy definitions and load-discretization effects remain possible contributors."
+    }
+  ],
+  "scientific_assessment": {
+    "five_substep_offline_interval": "ACCEPTED",
+    "matched_endpoint_diagnostic_screens": "ALL_PASS",
+    "offline_forward_displacement_controlled_continuation": "DEMONSTRATED_OVER_TESTED_INTERVAL",
+    "local_softening_region_traversal": "DEMONSTRATED_AT_SAMPLED_EQUILIBRIUM_STATES",
+    "connected_forward_crack_propagation": "DEMONSTRATED_OFFLINE",
+    "complete_increment_size_independence": "NOT_ESTABLISHED",
+    "physical_stability_or_uniqueness": "NOT_ESTABLISHED",
+    "exact_riks_reversal_root_cause": "UNRESOLVED",
+    "work_energy_consistency": "UNRESOLVED",
+    "production_abaqus_equivalence": "NOT_YET_ESTABLISHED",
+    "complete_tensile_loading_horizon": "NOT_ACHIEVED",
+    "master_goal_complete": false,
+    "interpretation": "The available evidence now supports moving from exploratory offline solver feasibility toward production qualification. The original Riks continuation was unable to maintain the desired tensile loading direction, whereas the offline displacement-controlled solver has obtained an irreversible forward trajectory over the first 0.0005 mm following the authenticated Hold state. A matched-endpoint comparison strongly supports consistency of the tested one-step and five-step numerical solutions. Nevertheless, the present offline interval spans only approximately 1.67 percent of the intended 0.03 mm receiver incremental advance."
+  },
+  "strategic_next_operation_selection": {
+    "selected_option": "STAGED_PRODUCTION_ABAQUS_DISPLACEMENT_CONTROL_QUALIFICATION",
+    "deferred_option": "EXTENDED_OFFLINE_FIXED_MESH_PROPAGATION_TOWARD_CENTRAL_HOLE",
+    "reasoning": [
+      "The immediate offline numerical feasibility question has been answered sufficiently to justify production translation.",
+      "The offline path provides a concrete five-state reference trajectory for qualification of the Abaqus implementation.",
+      "Extending the offline solver all the way to the central hole before checking production equivalence risks creating a long numerical trajectory that cannot be reproduced by the actual thesis simulation workflow.",
+      "Continued fixed-mesh propagation could also move beyond the currently qualified adaptive refinement region.",
+      "A staged production candidate can isolate the loading-procedure change while preserving the demonstrated remeshing engine, constitutive formulation and transferred-state mechanism.",
+      "The offline solver should remain available as a numerical reference and diagnostic fallback, not be silently substituted for the production Abaqus Method C implementation."
+    ]
+  },
+  "gaps": [
+    {
+      "item": "Independent SHA256 verification",
+      "status": "MISSING",
+      "finding": "The requested files were retrieved from the pinned commit, but all declared artifact SHA256 digests were not independently recomputed by this reviewer. The canonical rules and policy hashes are echoed as supplied identities."
+    },
+    {
+      "item": "Independent terminal archive reconstruction",
+      "status": "MISSING",
+      "finding": "The substep-4 and substep-5 NPZ numerical arrays were not separately downloaded and independently reconstructed during this review. Their provenance and recorded archive identities are supported by the inspected continuation source and JSON evidence."
+    },
+    {
+      "item": "Constitutive energy consistency",
+      "status": "MISSING",
+      "finding": "The implemented mechanical degradation, history-field phase residual and reported internal-energy functional have not been independently demonstrated to arise from one common variational potential. Energy conservation must not be inferred solely from small residuals or close total endpoint energy."
+    },
+    {
+      "item": "Live full-precision history source authentication",
+      "status": "MISSING",
+      "finding": "The previously reported all-state FIL audit remains strong supporting evidence. Independent authentication of the original cluster files, parser and complete per-state reconstruction evidence is outstanding."
+    },
+    {
+      "item": "Original immutable halo membership",
+      "status": "MISSING",
+      "finding": "The original 769-element halo list remains unresolved. It must not be reconstructed from later damage and represented as original causal evidence."
+    },
+    {
+      "item": "Abaqus displacement-control equivalence",
+      "status": "MISSING",
+      "finding": "No live displacement-controlled Abaqus continuation has yet been independently qualified against the accepted offline reference interval."
+    },
+    {
+      "item": "Full loading horizon and adaptive continuation",
+      "status": "MISSING",
+      "finding": "The central hole has not been reached in the accepted offline investigation. Further causal mesh adaptation, additional state transfer and the complete tensile horizon remain to be demonstrated as required by the active research scope."
+    }
+  ],
+  "next_instruction_to_antigravity": "After guarded validation of this review, perform exactly one bounded zero-PBS preparation and static equivalence-qualification operation for an Abaqus displacement-controlled continuation of job 1427382 from the original authenticated live Hold state. Use the existing receiver input deck PK_C3_N3_EARLY_R1_INCR_U.inp and frozen INCR_U UEL without modifying either original artifact. Create a separate nonproduction validation-deck candidate retaining the original mesh, initialization records, material properties, state transfer, permanent damage constraints, MPC equations, Hold procedure and solver tolerances. Replace only the Advance-step loading procedure and associated arc-length-specific controls in the isolated candidate with an appropriate displacement-controlled static procedure. Establish the exact relationship between receiver incremental displacement and offline reconstructed total displacement; the intended qualification interval is receiver RP2=0 to +0.0005 mm, corresponding to the offline total physical displacement interval 0.045136140991636375 to 0.045636140991636376 mm, subject to verified offset semantics. Define five requested comparison targets at receiver incremental RP2=0.0001, 0.0002, 0.0003, 0.0004 and 0.0005 mm. Inspect the UEL state-commit, rollback, increment numbering, time/load dependencies and Riks-specific assumptions to determine whether changing the procedure preserves the actual constitutive and state-management behavior. Produce a complete source/deck semantic diff, expected live initialization checks, proposed output extraction plan, numerical parity criteria, and a specific prospective one-job execution request. Reconcile the identified rollback counters, timing discrepancies, energy-axis units and energy interpretation while preserving original records. Perform no additional offline nonlinear loading solves, Abaqus analysis, cluster datacheck submission, production deck alteration, UEL modification, remeshing or PBS submission. Return the commit-pinned qualification package for fresh independent review before any execution.",
+  "instruction": "Accept the five-substep offline numerical demonstration. Shift the next bounded operation to preparation of a production-equivalent Abaqus displacement-controlled qualification candidate. Use the live Hold state as the intended production starting point and the five accepted offline states as reference solutions. Do not import the final offline endpoint into Abaqus as though it were a qualified native restart state.",
+  "authorized_next_operation": {
+    "type": "ZERO_PBS_PRODUCTION_DISPLACEMENT_CONTROL_PREPARATION_AND_EQUIVALENCE_QUALIFICATION",
+    "source_job_id": 1427382,
+    "starting_checkpoint": {
+      "step": "Step-1 Hold",
+      "increment": 1,
+      "receiver_incremental_rp2_mm": 0.0,
+      "offline_equivalent_total_rp2_mm": 0.045136140991636375,
+      "reference_rf2_kN": 3.0367920504152033
+    },
+    "existing_receiver_deck": {
+      "repository_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/PK_C3_N3_EARLY_R1_INCR_U.inp",
+      "expected_sha256": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47"
+    },
+    "frozen_active_uel": {
+      "repository_path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/f42_mixed_uel_v3_r2_incr_u.for",
+      "expected_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    },
+    "offline_reference_endpoint": {
+      "repository_path": "results/validation/evidence_stage_n3_1427382_substeps4_5/substep5_1427382_accepted.npz",
+      "expected_sha256": "132E16619A5AB9302C38AC6D34B9B06D7E5462F37F12DD48C46560B45EAA45F7",
+      "total_rp2_mm": 0.045636140991636376,
+      "rf2_kN": 3.0460389793220974,
+      "connected_tip_x_mm": 14.5337866375
+    },
+    "prospective_qualification_incremental_targets_mm": [
+      0.0001,
+      0.0002,
+      0.0003,
+      0.0004,
+      0.0005
+    ],
+    "maximum_number_of_isolated_candidate_decks": 1,
+    "maximum_new_offline_nonlinear_solve_attempts": 0,
+    "maximum_abaqus_analysis_attempts": 0,
+    "maximum_new_pbs_submissions": 0,
+    "local_cpu_count": 1,
+    "maximum_local_preparation_walltime_minutes": 60,
+    "isolated_nonproduction_validation_deck_creation_authorized": true,
+    "read_only_source_inspection_authorized": true,
+    "read_only_existing_state_and_scheduler_record_inspection_authorized": true,
+    "static_deck_semantic_validation_authorized": true,
+    "reporting_and_figure_label_correction_authorized": true,
+    "production_deck_modification_authorized": false,
+    "uel_modification_authorized": false,
+    "abaqus_datacheck_execution_authorized": false,
+    "abaqus_analysis_execution_authorized": false,
+    "hpc_submission_authorized": false,
+    "additional_offline_forward_loading_authorized": false,
+    "mesh_modification_authorized": false,
+    "production_checkpoint_promotion_authorized": false
+  },
+  "production_qualification_preparation_requirements": {
+    "A_displacement_coordinate_mapping": [
+      "Derive the physical total displacement from the actual receiver initialization and incremental displacement semantics.",
+      "Verify the original Hold RP2 incremental displacement equals zero.",
+      "Verify the authenticated physical Hold displacement equals 0.045136140991636375 mm.",
+      "Document and test the proposed mapping U_total = U_hold + U_incremental wherever applicable.",
+      "Confirm that neither the transfer initialization nor prescribed boundary displacement is counted twice.",
+      "Confirm that the original intended 0.03 mm receiver advance corresponds to the correct physical total-displacement horizon."
+    ],
+    "B_loading_procedure_translation": [
+      "Preserve the complete original Hold step in the isolated candidate.",
+      "Replace the Riks procedure in the isolated Advance step with the appropriate Abaqus static displacement-controlled procedure.",
+      "Remove only procedure-specific arc-length controls that are inapplicable to ordinary static displacement control.",
+      "Preserve NLGEOM=NO and UNSYMM=YES unless a separately reviewed incompatibility is demonstrated.",
+      "Preserve the existing displacement and rotation convergence-control settings.",
+      "Define a monotonic prescribed RP2 displacement history spanning only the initial 0.0005 mm qualification interval.",
+      "Document the distinction between requested comparison targets and actual Abaqus accepted increments.",
+      "Do not claim that output requests or amplitude breakpoints guarantee solver acceptance exactly at all five targets.",
+      "If automatic cutbacks or alternative step structures are necessary for the prospective execution, specify their exact bounds and consequences for irreversible history in the next review."
+    ],
+    "C_uel_and_state_management_equivalence": [
+      "Inspect the frozen UEL and associated state-management routines for KSTEP, KINC, TIME, DTIME, LFLAGS, LPF and other procedure-dependent logic.",
+      "Verify that changing the Abaqus solution procedure does not alter the physical constitutive equations.",
+      "Verify preservation of the distinction between trial and committed GP history.",
+      "Verify preservation of nodal damage lower bounds and irreversible update timing.",
+      "Verify that rejected iterations and cutbacks cannot commit trial state.",
+      "Verify that the existing incremental displacement reconstruction and initialization logic remain applicable.",
+      "Identify any Riks-specific state assumptions or external file dependencies.",
+      "If any procedure-dependent incompatibility requires UEL modification, stop preparation at the documented blocker and return for review. Do not modify the frozen UEL."
+    ],
+    "D_model_identity": [
+      "Verify original and candidate mesh connectivity and node labels are identical.",
+      "Verify all material properties, element formulations, quadrature rules and state initialization records are unchanged.",
+      "Verify every MPC equation, reference-point coupling and permanent boundary condition is preserved.",
+      "Verify the input-deck diff is restricted to the isolated Advance procedure, associated loading controls and explicitly documented diagnostic output changes.",
+      "Verify the production deck and frozen UEL remain bitwise unchanged."
+    ],
+    "E_output_and_reference_comparison_plan": [
+      "Preserve full-precision ASCII FIL nodal displacement output.",
+      "Preserve or qualify lossless committed GP and nodal state snapshots.",
+      "Request reference-point reaction and displacement output at every accepted increment.",
+      "Retain the complete Abaqus increment and convergence history.",
+      "Retain rejected-attempt and rollback evidence where supported by the existing instrumentation.",
+      "Plan matched-displacement comparisons against all five accepted offline states.",
+      "Distinguish exact matched-displacement comparisons from interpolated force-only comparisons.",
+      "Do not interpolate irreversible damage or GP history and represent the result as an actual committed equilibrium state.",
+      "Preserve mesh/damage figures, connected-front metrics, active-set diagnostics and measured computational cost."
+    ],
+    "F_energy_consistency_static_assessment": [
+      "Inspect the actual frozen UEL mechanical residual and degradation function.",
+      "Inspect the phase-field residual, fracture-energy terms and maximum-history driving law.",
+      "Compare these equations against the reconstructed elastic and fracture energy definitions.",
+      "Determine whether the mechanical and phase residuals are derivatives of a common energy under the implemented history treatment.",
+      "Identify any nonvariational coupling, element-average versus interpolated damage mismatch, or omitted algorithmic energy term.",
+      "Distinguish physical fracture dissipation from the reported fracture-energy functional.",
+      "Do not alter physics or introduce artificial energy corrections to improve agreement.",
+      "Correct the existing energy-figure unit labels from microjoules to millijoules where appropriate."
+    ],
+    "G_adaptive_remeshing_readiness": [
+      "Preserve the existing F1852 measured-driver implementation and its original provenance.",
+      "Identify how the existing causal indicator will be evaluated at future accepted production states.",
+      "Document the measured current crack-front position and local refinement extent.",
+      "Recover the original immutable halo membership only if an authentic pre-event source is available.",
+      "If the original halo list cannot be authenticated, retain its MISSING classification.",
+      "Do not seed a future crack corridor toward the central hole or introduce new mesh-refinement criteria during this operation."
+    ]
+  },
+  "prospective_live_qualification_plan": {
+    "status": "PLAN_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "recommended_initial_live_experiment": "One bounded serial Abaqus continuation qualification over the already demonstrated offline 0.0005 mm interval.",
+    "recommended_new_pbs_budget_for_future_review": 1,
+    "currently_authorized_new_pbs_budget": 0,
+    "recommended_initial_cpu_count": 1,
+    "starting_state_policy": "Reproduce or continue from the authenticated native Hold state using the existing qualified initialization or supported native restart mechanism. Do not use the offline NPZ as an Abaqus restart file.",
+    "prospective_completion_conditions": [
+      "The live Hold reproduces the authenticated receiver starting state and passes the existing transfer-equilibrium checks.",
+      "The live Advance proceeds monotonically in prescribed tensile displacement.",
+      "All accepted physical states pass the existing equilibrium, damage irreversibility, GP history and rollback gates.",
+      "The live terminal displacement reaches the qualified receiver incremental target of +0.0005 mm.",
+      "The final live response is compared with the accepted offline five-substep endpoint at the identical physical displacement.",
+      "The current adaptive refinement region remains adequate under the established causal indicator.",
+      "All numerical differences and failure modes are reported without suppressing valid fracture evolution."
+    ],
+    "prospective_endpoint_diagnostic_screens": {
+      "relative_rf2_difference_percent": 1.0,
+      "maximum_nodal_damage_difference": 0.02,
+      "volume_weighted_damage_rms_difference": 0.005,
+      "relative_total_energy_difference_percent": 1.0,
+      "connected_front_difference": "Within one measured local element diameter, using identical front definitions."
+    },
+    "qualification": "These proposed production-equivalence comparison screens reuse the earlier offline diagnostic values. They are not yet a production authorization or universal physical acceptance criterion. Existing Abaqus residual gates and the applicable remeshing force-continuity tolerance of plus/minus five percent remain unchanged."
+  },
+  "reference_checkpoints_for_prospective_qualification": [
+    {
+      "receiver_incremental_rp2_mm": 0.0,
+      "offline_total_rp2_mm": 0.045136140991636375,
+      "rf2_kN": 3.0367920504152033,
+      "connected_tip_x_mm": 14.359099375
+    },
+    {
+      "receiver_incremental_rp2_mm": 0.0001,
+      "offline_total_rp2_mm": 0.045236140991636376,
+      "rf2_kN": 3.0402088372980263,
+      "connected_tip_x_mm": 14.359099375
+    },
+    {
+      "receiver_incremental_rp2_mm": 0.0002,
+      "offline_total_rp2_mm": 0.045336140991636376,
+      "rf2_kN": 3.042129867042863,
+      "connected_tip_x_mm": 14.43252325
+    },
+    {
+      "receiver_incremental_rp2_mm": 0.0003,
+      "offline_total_rp2_mm": 0.045436140991636376,
+      "rf2_kN": 3.039035229674233,
+      "connected_tip_x_mm": 14.500032175
+    },
+    {
+      "receiver_incremental_rp2_mm": 0.0004,
+      "offline_total_rp2_mm": 0.045536140991636376,
+      "rf2_kN": 3.0420464038484227,
+      "connected_tip_x_mm": 14.5337866375
+    },
+    {
+      "receiver_incremental_rp2_mm": 0.0005,
+      "offline_total_rp2_mm": 0.045636140991636376,
+      "rf2_kN": 3.0460389793220974,
+      "connected_tip_x_mm": 14.5337866375
+    }
+  ],
+  "preparation_completion_criteria": [
+    "One isolated displacement-controlled candidate deck exists with authenticated source and SHA256.",
+    "A complete semantic and textual diff against the original receiver deck is available.",
+    "The production deck and frozen UEL hashes remain unchanged.",
+    "The incremental-versus-total displacement mapping is explicitly derived and verified.",
+    "All procedure-sensitive UEL and state-management dependencies are documented.",
+    "The proposed live comparison interval, output requirements and stop conditions are fully specified.",
+    "The original five-substep reporting discrepancies are reconciled without rewriting original evidence.",
+    "The energy-axis unit correction and qualified energy interpretation are published.",
+    "The static energy-consistency assessment identifies established facts and unresolved assumptions.",
+    "A prospective execution request names the exact candidate deck, UEL, resource requirements, job budget and acceptance criteria.",
+    "Zero new PBS submissions are consumed.",
+    "A fresh guarded independent review is requested before any solver execution."
+  ],
+  "stop_conditions": [
+    "Starting-state provenance or source SHA256 mismatch.",
+    "Unresolved incremental-versus-total displacement mapping.",
+    "Procedure-dependent UEL behavior requiring a frozen-source modification.",
+    "Loss of existing history or irreversible lower-bound initialization.",
+    "Unsupported assumption that an offline NPZ is a native Abaqus restart state.",
+    "Unexplained changes in mesh, materials, boundary conditions or state initialization.",
+    "Inability to specify a bounded prospective production comparison.",
+    "Any requirement to consume a PBS submission or execute Abaqus before independent authorization."
+  ],
+  "required_deliverables": [
+    "Isolated candidate Abaqus input deck and SHA256.",
+    "Original production-deck and UEL preservation manifest.",
+    "Complete deck diff and semantic equivalence audit.",
+    "Incremental and total displacement mapping derivation.",
+    "UEL procedure-dependency and state-commit audit.",
+    "Authenticated offline comparison-state manifest.",
+    "Proposed live output and state extraction specification.",
+    "Exact prospective serial qualification execution plan.",
+    "Prospective numerical acceptance and failure-classification criteria.",
+    "Existing F1852 adaptive-trigger readiness assessment.",
+    "Static constitutive and energy-consistency assessment.",
+    "Rollback-count and computational-timing reconciliation note.",
+    "Corrected energy figure with dimensionally consistent units.",
+    "Commit-pinned evidence manifest and fresh independent review handoff."
+  ],
+  "resource_accounting": {
+    "reported_cumulative_pbs_submissions_before_operation": 133,
+    "authorized_new_pbs_submissions": 0,
+    "required_cumulative_pbs_submissions_after_operation": 133,
+    "local_cpus_authorized": 1,
+    "maximum_local_preparation_walltime_minutes": 60,
+    "hpc_execution_authorized": false,
+    "multicore_qualification_authorized": false,
+    "active_receiver_deck_sha256": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47",
+    "active_incr_u_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "previously_recorded_case3_base_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "historical_frozen_uel_preserved": "CE8D5EDC",
+    "protected_historical_job": 1424916
+  },
+  "master_acceptance_status": {
+    "live_adaptive_remeshing": "PREVIOUSLY_DEMONSTRATED",
+    "nonmatching_state_transfer": "PREVIOUSLY_DEMONSTRATED",
+    "fixed_load_reequilibration": "PREVIOUSLY_DEMONSTRATED",
+    "third_substep_iteration_budget_issue": "RESOLVED",
+    "offline_single_target_equilibrium": "ACCEPTED_NUMERICAL_EVIDENCE",
+    "offline_five_substep_interval": "ACCEPTED",
+    "matched_endpoint_branch_comparison": "DIAGNOSTIC_SCREENS_PASSED",
+    "offline_connected_crack_propagation": "DEMONSTRATED",
+    "offline_local_softening_traversal": "DEMONSTRATED_AT_SAMPLED_STATES",
+    "work_energy_consistency": "UNRESOLVED",
+    "live_gp_history_update": "STRONG_FULL_PRECISION_EVIDENCE",
+    "complete_independent_history_source_authentication": "PENDING",
+    "original_immutable_halo_membership": "UNRESOLVED",
+    "production_displacement_control_preparation": "AUTHORIZED_NEXT",
+    "production_displacement_controlled_execution": "NOT_AUTHORIZED",
+    "production_offline_equivalence": "PENDING",
+    "further_live_adaptive_forward_propagation": "PENDING",
+    "central_hole_reached": false,
+    "complete_tensile_loading_horizon": "NOT_ACHIEVED",
+    "physical_stability_and_uniqueness": "NOT_ESTABLISHED",
+    "case3_final_acceptance": "PENDING",
+    "master_goal_complete": false
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Can the accepted offline monotonic displacement-controlled continuation be translated into an equivalent native Abaqus static displacement-controlled qualification candidate while preserving the authenticated live Hold state, incremental displacement semantics, frozen UEL physics, PDAS irreversibility and committed history behavior?",
+    "expected_numerical_result": "Produce one authenticated isolated Abaqus validation-deck candidate for the receiver incremental RP2 interval from zero to 0.0005 mm, with a complete loading-procedure semantic audit, displacement-coordinate mapping, state-management compatibility assessment, five-state offline comparison references, corrected reporting discrepancies and a bounded prospective execution request, without performing new nonlinear solves or consuming PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_reviewer_position": "APPROVE. The complete five-substep offline interval is accepted as qualified numerical evidence. The immediate offline continuation problem has been overcome, and the one-step versus five-step endpoint agreement is strong. The next critical question is no longer whether the reconstructed offline model can advance at all, but whether the actual Abaqus Method C workflow can reproduce that forward continuation while preserving its live transferred state. Prepare and independently qualify the displacement-controlled production candidate before extending the offline horizon or consuming HPC resources. Preserve the remaining energy and provenance qualifications, correct the identified reporting discrepancies, and keep Case 3 and the master goal OPEN."
+}
