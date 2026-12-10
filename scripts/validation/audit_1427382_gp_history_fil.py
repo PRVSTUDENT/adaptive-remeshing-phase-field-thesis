@@ -1,6 +1,7 @@
 """Stream full-precision ASCII FIL and committed GP history; no solver execution."""
 from __future__ import print_function
 import json
+import sys
 import numpy as np
 root='/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_adaptive/'
 attempt=root+'attempts/n2_solve_1427382.mmaster02/'
@@ -62,6 +63,15 @@ def snapshot_states(path):
             else: raise ValueError('unknown GP')
     if key is not None:
         assert cq==len(qids)*4 and ct==len(tids); yield key,hq,ht
+if len(sys.argv)>1 and sys.argv[-1]=='selected':
+    selected={}
+    for key,u,lpf,count in fil_states(attempt+'PK_C3_N3_EARLY_R1_INCR_U.fil'):
+        if key[0]==2 and key[1] in (47,48,49,355,356):
+            assert count==len(nids)
+            selected[str(key[1])]={'u_inc':u.tolist(),'lpf':lpf}
+        if key[0]==2 and key[1]>=356: break
+    assert len(selected)==5
+    print('JSON_BEGIN'); print(json.dumps({'nids':[int(n) for n in nids],'states':selected},separators=(',',':'))); print('JSON_END'); sys.exit(0)
 rows=[]; snap=snapshot_states(attempt+'uel_rollback_snapshots.csv')
 for key,inc_u,lpf,count in fil_states(attempt+'PK_C3_N3_EARLY_R1_INCR_U.fil'):
     sk,hq,ht=next(snap); assert key==sk, (key,sk); assert count==len(nids), (key,count,len(nids))

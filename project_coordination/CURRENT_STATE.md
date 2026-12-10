@@ -4608,3 +4608,7 @@ Gemini Antigravity executed the comprehensive controller repair:
   - `GAP-MC-08` / `GAP-SL-01`: Incorporated approved Case 5 stopping-logic repair (`0b3eeb4c`, `SEVERANCE_RF_RATIO = 0.20`), noting that the committed summary completion reason is the historical retrospective label.
 - **Verification**: Full Method C test suite: **57/57 tests PASS (100%)**.
 - **Execution Constraints**: Local PC only, 0 PBS submissions, cumulative count strictly 73 preserved, frozen UEL `CE8D5EDC...` bitwise preserved, `MASTER_GOAL_STATUS = OPEN` pending closure review.
+## 10 December: five-substep offline investigation stopped at step 3
+
+User-relayed review text matched the pending damped handoff ID; its outer bridge receipt is missing, so provenance is UNVERIFIED. The user directly requested the bounded offline investigation. Steps 1 and 2 converged and passed the seven-residual checks without crossing the predeclared jump thresholds. Step 3 stopped at the 40-iteration limit, with accepted trial residual 3.00565e-9 above 1e-12; no later target was attempted. Path continuity and single-step endpoint usability remain unresolved. `docs/validation/METHOD_C_CASE3_1427382_SUBSTEP_CONTINUITY.md` contains the evidence. No PBS; total 133; master goal OPEN. The user requested resubmission of the original review; original guarded transaction remains live pending response and owns the bridge lock.
+
