@@ -4744,3 +4744,7 @@ Handoff HND-METHODC-CASE3-1427568-KKT-20261210-001 was published with a validate
 ## 10 December: phase-only working-set diagnostic
 
 The matching KKT review was user-relayed from clipboard (status OK; INSUFFICIENT_EVIDENCE), while the prior transport cancellation is preserved. One local phase-only test stopped at 500 iterations with projected KKT 1.0062645e-11 > 1e-12. Final worst DOF is a lower-bound variable with wrong-sign gradient; no coupled equilibrium or candidate, zero new PBS, cumulative 138. See docs/validation/METHOD_C_CASE3_1427568_WORKING_SET.md. Independent review pending; master OPEN.
+
+## 10 December: projection convention audited; proposal pending review
+
+Guarded WORKING-SET review returned INSUFFICIENT_EVIDENCE. Read-only audit identified nodes 1006732 and 1006877 as near-equality DOFs fixed by original UEL but not the diagnostic; the former was the diagnostic's first release. No solver rerun was performed. The batch-release proposal is unexecuted and requires independent review. Full residual distribution and final matrix hash are missing. Cumulative PBS 138; master OPEN.
