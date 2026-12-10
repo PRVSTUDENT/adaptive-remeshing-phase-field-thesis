@@ -1,0 +1,384 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427382-DAMPED-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427382-DAMPED-20261210",
+  "commit_sha": "4c667734e18c2f521599a4cf42901525022f8e79",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "decision": "APPROVE",
+  "approval_scope": "Approve the completed single-target experiment as evidence of offline numerical feasibility and authorize one bounded displacement-increment sensitivity investigation. Do not approve the candidate as a production continuation checkpoint, a stable equilibrium path, or an Abaqus restart donor.",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "The damped monolithic experiment represents a meaningful numerical breakthrough. Inspection of the commit-pinned source, Newton trace, residual audit, readback report and mesh/damage figure supports the existence of an offline equilibrium at a positive displacement increment beyond Hold. However, the maximum nodal damage increase of 0.217027, the finite crack-front advance and the unresolved energy accounting require displacement-increment sensitivity analysis before physical continuation can be accepted. Neither rejection of the equilibrium as unphysical nor acceptance as a stable continuation is presently justified.",
+  "evidence": [
+    {
+      "item": "Commit-pinned evidence retrieval",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved and inspected the validation report, feasibility JSON, readback JSON, Python solver source, underlying monolithic assembly and history-update functions, mesh/damage PNG, and canonical research policy through the GitHub repository interface at the specified commit. The NPZ binary was also retrieved and its ZIP directory inspected."
+    },
+    {
+      "item": "Starting-state selection",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The solver source initializes nodal damage, nodal lower bounds, multipliers and Gauss-point history from the designated Hold snapshot. It uses the previously established offline-equivalent displacement and checks nodal ordering and damage agreement. The source does not initialize from a later Riks increment or the failed staggered trial.",
+      "qualification": "The provenance of the underlying live Hold snapshot was not independently reconstructed from the original Abaqus binary results during this review."
+    },
+    {
+      "item": "Damped Newton convergence",
+      "status": "DIRECTLY_VERIFIED",
+      "initial_residual_inf": 0.12679137333905052,
+      "final_residual_inf": 6.794911855401153e-15,
+      "convergence_iteration": 14,
+      "accepted_newton_updates": 13,
+      "minimum_accepted_alpha": 0.125,
+      "accepted_alpha_sequence": [
+        1.0,
+        0.5,
+        1.0,
+        0.125,
+        0.125,
+        0.125,
+        0.25,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "finding": "Every recorded accepted update decreases the coupled residual infinity norm. Backtracking is particularly important during iterations 2 and 4 through 8. The result supports residual-based globalization as a useful numerical strategy for this checkpoint. The damping is applied to Newton corrections rather than introduced as physical viscosity."
+    },
+    {
+      "item": "Mechanical and phase-field residual audit",
+      "status": "DIRECTLY_VERIFIED",
+      "max_free_mechanical_residual_kN": 1.1601830607332886e-14,
+      "max_dirichlet_reaction_discrepancy_kN": 2.886579864025407e-15,
+      "rp_coupling_residual_kN": 5.773159728050814e-15,
+      "global_force_balance_kN": 1.3322676295501878e-15,
+      "stationarity_inf_kNmm": 4.164691595059944e-17,
+      "complementarity_inf_kNmm": 6.938893903907228e-18,
+      "mpc_kinematic_error_mm": 0.0,
+      "finding": "All seven reported residual checks pass. These are exceptionally small reconstructed residuals. Nevertheless, they establish algebraic equilibrium of the reconstructed offline model, not an independently proven Abaqus equilibrium or stable fracture evolution."
+    },
+    {
+      "item": "Damage irreversibility",
+      "status": "DIRECTLY_VERIFIED",
+      "minimum_damage_change": -6.938893903907228e-18,
+      "maximum_damage_change": 0.21702699671737125,
+      "nodes_with_damage_growth_above_0p01": 219,
+      "nodes_with_damage_growth_above_0p1": 26,
+      "maximum_growth_node": 1006263,
+      "maximum_growth_coordinates_mm": [
+        14.2519210375,
+        69.69399452500001
+      ],
+      "finding": "The reported minimum damage change is consistent with floating-point roundoff. No meaningful healing is reported. The maximum damage increase is substantial, but irreversibility alone does not impose a universal maximum admissible positive damage increment."
+    },
+    {
+      "item": "Gauss-point history update",
+      "status": "DIRECTLY_VERIFIED",
+      "gp_count": 42410,
+      "reported_minimum_history_growth": 0.0,
+      "reported_readback_error": 0.0,
+      "finding": "The inspected source implements the maximum of committed history and the current strain-energy driving quantity. The accepted candidate history is constructed after convergence. The readback report supports serialization consistency.",
+      "qualification": "The readback employs the same implementation of the history law. It is not an independent constitutive verification."
+    },
+    {
+      "item": "Saved candidate NPZ",
+      "status": "DIRECTLY_VERIFIED",
+      "archive_members": [
+        "all_nids.npy",
+        "u.npy",
+        "d.npy",
+        "lam.npy",
+        "gp_eids.npy",
+        "gp_kpts.npy",
+        "h.npy"
+      ],
+      "finding": "The retrieved archive contains the expected displacement, damage, multiplier and Gauss-point history arrays.",
+      "qualification": "The compressed numerical arrays were not independently decompressed and recomputed in this review. Their numerical contents remain supported by the associated readback report rather than a new independent calculation."
+    },
+    {
+      "item": "Mesh and damage figure",
+      "status": "DIRECTLY_VERIFIED",
+      "repository_path": "results/figures/method_c_case3_n3_res/fig_1427382_damped_candidate.png",
+      "finding": "The actual figure was visually inspected. Both panels display the same local adaptive mesh, identical coordinate limits and a shared damage scale. The candidate shows an extension and intensification of the existing connected damage band near its right-hand tip. The maximum-growth coordinates are consistent with this region. No obvious disconnected damage nucleus or gross change of crack direction is visible within the plotted window.",
+      "qualification": "The image contains element-mean damage rather than complete nodal differences. It cannot establish pointwise irreversibility, full-domain connectivity, temporal continuity, stability or original halo membership."
+    },
+    {
+      "item": "Connected crack-front advance",
+      "status": "DIRECTLY_VERIFIED",
+      "hold_tip_x_mm": 14.359099375,
+      "candidate_tip_x_mm": 14.5337866375,
+      "tip_advance_mm": 0.1746872625,
+      "hold_connected_element_count": 534,
+      "candidate_connected_element_count": 550,
+      "finding": "The reported connected damage-front advancement is positive and consistent with the visual change. This supports preliminary forward propagation on the existing mesh.",
+      "qualification": "A threshold-based, element-mean connected front is a discrete spatial diagnostic and can jump between elements even when the underlying nodal field evolves smoothly."
+    },
+    {
+      "item": "Loading direction",
+      "status": "DIRECTLY_VERIFIED",
+      "hold_u2_mm": 0.045136140991636375,
+      "candidate_u2_mm": 0.045636140991636376,
+      "delta_u2_mm": 0.0005,
+      "hold_rf2_kN": 3.0367920504152033,
+      "candidate_rf2_kN": 3.046927240896423,
+      "reaction_change_percent_approx": 0.33375,
+      "finding": "The candidate advances in the intended positive displacement direction and retains positive tensile reaction. The endpoint demonstrates that a forward displacement-controlled equilibrium can be found after Hold. It does not explain the complete original Riks reversal or prove that the entire tensile-loading horizon is reachable."
+    },
+    {
+      "item": "Energy accounting",
+      "status": "DIRECTLY_VERIFIED",
+      "signed_trapezoidal_work_kNmm": 0.0015209298228279079,
+      "reported_internal_energy_change_kNmm": 0.0015359940976000797,
+      "work_minus_energy_change_kNmm": -0.000015064274772171775,
+      "relative_defect_percent_approx": -0.981,
+      "finding": "The reported arithmetic is consistent. The negative difference means the reconstructed internal-energy increase exceeds the estimated external work by approximately 1.5064e-5 kN mm.",
+      "qualification": "The work estimate uses only endpoint trapezoidal integration of RP force. The Hold energy and reaction are hard-coded in the examined experiment and must be traced to authenticated records. A single finite-step energy defect of approximately one percent is neither sufficient grounds for rejection nor an established acceptance criterion."
+    },
+    {
+      "item": "Constitutive and variational consistency",
+      "status": "INFERRED",
+      "finding": "The underlying assembly uses element-mean nodal damage for mechanical degradation and an interpolated phase field with a maximum-history driving quantity for the fracture residual. Consequently, a common smooth potential and symmetric coupled tangent cannot be assumed without a separate derivation. A conventional total-energy Hessian stability argument may therefore be inappropriate for the implemented equations."
+    },
+    {
+      "item": "Computational feasibility",
+      "status": "DIRECTLY_VERIFIED",
+      "reported_walltime_seconds": 22.8218016,
+      "local_cpu_configuration": 1,
+      "new_pbs_submissions": 0,
+      "finding": "The recorded experiment indicates that a small, bounded local increment-sensitivity investigation is practical without consuming an additional HPC submission."
+    }
+  ],
+  "scientific_interpretation": {
+    "is_numerical_equilibrium_demonstrated": true,
+    "is_physical_continuity_established": false,
+    "is_stability_established": false,
+    "is_damage_jump_proven_unphysical": false,
+    "is_candidate_approved_as_production_donor": false,
+    "is_riks_reversal_mechanism_established": false,
+    "assessment": "Three explanations remain plausible: a steep but continuous damage evolution under displacement control, a genuine fracture instability with an irreversible jump, or increment-dependent selection among admissible nonlinear equilibrium branches. The existing endpoint and Newton convergence trace cannot distinguish them. Newton backtracking improves convergence but does not itself enforce physical stability.",
+    "important_distinction": "A physical fracture jump need not disappear as displacement increments are reduced. The relevant evidence is convergence of its location, magnitude, energy accounting and surrounding equilibrium states. Do not artificially suppress legitimate crack propagation by imposing an arbitrary maximum damage increment."
+  },
+  "gaps": [
+    {
+      "item": "Independent artifact SHA256 verification",
+      "status": "MISSING",
+      "finding": "Commit-pinned files were retrieved, but all six declared artifact SHA256 digests were not independently recomputed. The canonical rules and policy hashes are echoed as supplied identities rather than independently authenticated hashes."
+    },
+    {
+      "item": "Full-precision live Gauss-point history authentication",
+      "status": "MISSING",
+      "finding": "The accepted live history remains insufficiently independently authenticated against original Abaqus output."
+    },
+    {
+      "item": "Original immutable halo membership",
+      "status": "MISSING",
+      "finding": "The original halo element list and its exact relationship to the observed newly damaged elements remain unresolved."
+    },
+    {
+      "item": "Increment-size sensitivity",
+      "status": "MISSING",
+      "finding": "Only one displacement increment of 0.0005 mm has been investigated using the damped monolithic method."
+    },
+    {
+      "item": "Complete external work and energy consistency",
+      "status": "MISSING",
+      "finding": "The complete external-work contribution, source of the Hold energy, compatibility of energy definitions with the frozen constitutive formulation, and evolution of the energy defect under increment refinement have not been independently established."
+    },
+    {
+      "item": "Physical stability and branch selection",
+      "status": "MISSING",
+      "finding": "Neither constrained incremental stability nor the relationship between the offline forward branch and the original Abaqus Riks reversal has been established."
+    },
+    {
+      "item": "Geometry identity",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The current Case 3 figure uses physical coordinates near x=14 mm and y=70 mm and the source applies hole-boundary loading. The historical proposed 1x1 mm specimen must not be substituted for this active Case 3 geometry."
+    }
+  ],
+  "next_instruction_to_antigravity": "Execute exactly one bounded zero-PBS displacement-increment sensitivity investigation on the existing Case 3 N3_EARLY_R1 mesh. Start both independent continuation paths from the authenticated job 1427382 Step-1 Hold increment 1 checkpoint at U2=0.045136140991636375 mm. Path A shall use four equal positive increments of 0.000125 mm. Path B shall use eight equal positive increments of 0.0000625 mm. Both paths terminate at the already investigated target U2=0.045636140991636376 mm. Reuse the qualified damped monolithic residual/Jacobian, constitutive equations, PDAS constraints, mesh, material parameters and boundary conditions. Do not use the previous single-step candidate to initialize either path. For each accepted substep, commit the converged displacement, damage, multiplier and updated GP history exactly once; use accepted damage as the next lower bound and preserve all permanent constraints. During rejected Newton trials and failed solves, keep committed history and lower bounds immutable. Apply the existing residual and no-healing gates at every accepted substep. Save all states, full Newton traces, active-set diagnostics, force, crack-front diagnostics, energies and signed work. Stop each path at its first failed substep without automatic retries or cutbacks. Compare both paths at matched displacement levels and against the original single-step endpoint. Perform no additional forward loading beyond the existing target. Publish the evidence and request a fresh independent review before promoting any checkpoint, altering a production deck or submitting an HPC job.",
+  "instruction": "Continue only with the bounded offline increment-sensitivity investigation specified in next_instruction_to_antigravity. Preserve the active and historical frozen UEL assets, all authenticated checkpoints, the existing F1852 provenance and cumulative PBS accounting. The master goal remains OPEN.",
+  "authorized_next_operation": {
+    "type": "Offline displacement-increment sensitivity investigation",
+    "starting_checkpoint": {
+      "job_id": 1427382,
+      "step": "Step-1 Hold",
+      "increment": 1,
+      "u2_mm": 0.045136140991636375
+    },
+    "common_terminal_u2_mm": 0.045636140991636376,
+    "path_A": {
+      "increment_count": 4,
+      "delta_u2_mm": 0.000125,
+      "targets_u2_mm": [
+        0.045261140991636375,
+        0.045386140991636375,
+        0.045511140991636375,
+        0.045636140991636376
+      ]
+    },
+    "path_B": {
+      "increment_count": 8,
+      "delta_u2_mm": 0.0000625,
+      "targets_u2_mm": [
+        0.045198640991636375,
+        0.045261140991636375,
+        0.045323640991636375,
+        0.045386140991636375,
+        0.045448640991636375,
+        0.045511140991636375,
+        0.045573640991636375,
+        0.045636140991636376
+      ]
+    },
+    "maximum_nonlinear_solve_attempts": 12,
+    "maximum_newton_iterations_per_attempt": 40,
+    "maximum_backtracking_halvings": 8,
+    "minimum_line_search_alpha": 0.00390625,
+    "coupled_residual_inf_tolerance": 1e-12,
+    "maximum_local_walltime_minutes": 30,
+    "local_cpu_count": 1,
+    "new_pbs_budget": 0,
+    "automatic_retries": false,
+    "automatic_cutbacks": false,
+    "production_deck_modification_authorized": false,
+    "uel_modification_authorized": false,
+    "remeshing_authorized": false,
+    "production_checkpoint_promotion_authorized": false
+  },
+  "acceptance_criteria": {
+    "mandatory_existing_gates": [
+      "Authenticate the starting checkpoint and confirm identical starting-state hashes for both paths.",
+      "Pass all seven existing full-geometry residual checks at every accepted substep.",
+      "Maintain the existing damage feasibility bounds and no-healing tolerance of 1e-7.",
+      "Maintain nondecreasing accepted GP history under the existing qualified history rule and tolerances.",
+      "Verify strict positive prescribed displacement increments.",
+      "Verify finite positive tensile reaction for this targeted continuation interval.",
+      "Preserve exact rollback consistency following rejected trials and failed solves.",
+      "Preserve the frozen UEL, mesh connectivity, material properties and permanent phase-field constraints."
+    ],
+    "proposed_diagnostic_thresholds_not_production_gates": {
+      "matched_endpoint_relative_rf_difference_percent": 1.0,
+      "matched_endpoint_nodal_damage_difference_inf": 0.02,
+      "matched_endpoint_volume_weighted_damage_rms_difference": 0.005,
+      "matched_endpoint_relative_internal_energy_difference_percent": 1.0,
+      "crack_front_agreement": "Within one measured local element diameter, with the connected-front threshold held unchanged.",
+      "qualification": "These are reviewer-proposed diagnostic screening thresholds for this limited investigation, not existing project acceptance requirements, universal physical tolerances or replacements for the established plus/minus five percent remeshing force-continuity gate. Report actual discrepancies even when these thresholds are satisfied."
+    },
+    "damage_increment_analysis": [
+      "Record maximum and volume-weighted nodal damage growth for every accepted substep.",
+      "Record counts of nodes with damage growth greater than 0.01 and 0.1.",
+      "Record coordinates and element neighborhoods of maximum damage growth.",
+      "Distinguish total accumulated damage over the interval from the maximum damage change within an individual substep.",
+      "Determine whether the largest individual damage increment decreases under displacement-increment refinement.",
+      "If a large damage jump persists, determine whether its displacement bracket and spatial location converge between the two paths.",
+      "Do not introduce a damage-increment cap, clipping strategy, artificially increased residual stiffness or physical viscosity to manufacture smooth propagation."
+    ],
+    "branch_analysis": [
+      "Record the lower-bound, upper-bound, equality-constrained and free PDAS populations at every accepted substep.",
+      "Where available, record the identities of nodes switching active-set classification and GP history-activation changes.",
+      "Compare reaction-displacement slopes, damage evolution and crack-front movement across both paths.",
+      "Do not classify a negative incremental force-displacement slope by itself as a numerical error.",
+      "If useful diagnostics can be obtained from already assembled matrices, report conditioning or near-singularity indicators without launching an unbounded eigenvalue investigation.",
+      "Do not equate Jacobian nonsingularity, residual reduction or positive reaction with energetic stability."
+    ],
+    "energy_analysis": {
+      "requirements": [
+        "Reconstruct Hold elastic, fracture and total energy from authenticated state data using the same definitions used for each continuation state.",
+        "Verify whether all moving prescribed boundaries are represented by the RP force-displacement work.",
+        "Compute signed cumulative trapezoidal external work over accepted substeps.",
+        "Report elastic-energy change, fracture-energy change and total-energy change separately.",
+        "Report absolute and normalized work-energy discrepancies at every substep and at the common endpoint.",
+        "Compare the energy discrepancy for the original one-step calculation, Path A and Path B.",
+        "Check whether the reconstructed energy definitions are consistent with the implemented mechanical degradation, history field and phase-field residual."
+      ],
+      "expected_behavior_for_smooth_energy_consistent_path": "Reduced quadrature and increment-discretization error under refinement, subject to the actual constitutive formulation.",
+      "failure_interpretation": "If the work-energy discrepancy persists despite increment refinement, distinguish constitutive or energy-definition inconsistency from numerical error and unresolved physical jumps. Do not invent a universal energy threshold or force the discrepancy to zero."
+    },
+    "outcome_classification": {
+      "OUTCOME_A": "Both paths converge, agree at matched displacements, and show decreasing individual damage increments and compatible energy behavior. Evidence supports a resolved forward displacement-controlled continuation over the tested interval, subject to fresh review.",
+      "OUTCOME_B": "Both paths converge but retain a localized damage jump at a converging displacement bracket. Evidence supports investigation of a possible physical fracture instability; do not reject solely because the jump exceeds 0.1 or 0.2.",
+      "OUTCOME_C": "The paths converge to materially different states or show unresolved energy discrepancies. Branch selection or path dependence remains unresolved; no checkpoint promotion.",
+      "OUTCOME_D": "One or both paths fail the existing scientific gates or nonlinear convergence limits. Preserve the last accepted diagnostic state and failure trace, stop the affected path, and return for independent review."
+    }
+  },
+  "read_only_fil_precision_audit": {
+    "status": "PROPOSED_SEPARATE_DIAGNOSTIC",
+    "priority": "Independent state-authentication follow-up",
+    "objective": "Determine whether the original ASCII Abaqus results file can resolve discrepancies introduced by float32 ODB nodal output and improve independent reconstruction of the accepted Hold driving history.",
+    "procedure": [
+      "Locate the original immutable job 1427382 ASCII results file without modifying it.",
+      "Record its exact path, SHA256, size and available provenance.",
+      "Parse Abaqus result-record structure, including step and increment identifiers, rather than searching only for plausible floating-point values.",
+      "Verify whether the relevant nodal displacement records are stored in D22.15 or another sufficiently precise numerical representation.",
+      "Extract only the records belonging to the authenticated Hold increment.",
+      "Match records by original node labels, DOF definitions and coordinate conventions.",
+      "Check boundary displacement, RP displacement, duplicate records, node coverage and missing records.",
+      "Reconstruct GP strain and the appropriate driving-energy quantity independently using the frozen geometry, material constants, shape functions and integration rules.",
+      "Compare reconstructed quantities against the committed history, prior ODB-based reconstruction and lossless committed snapshot.",
+      "Report absolute, relative and spatially resolved discrepancies, identifying whether the additional precision explains the previous audit mismatch."
+    ],
+    "important_limitation": "High-precision nodal displacement at a single increment is not sufficient to recover a historical maximum over all previous increments. Independent reconstruction of the complete history requires the authenticated preceding history or sufficiently complete accepted-increment records. The results file must not be presumed to contain committed UEL GP history merely because it contains high-precision nodal displacements.",
+    "execution_authorization": "Read-only provenance inspection is permitted. A separate numerical history reconstruction campaign is proposed for a fresh bounded review and must not expand the currently authorized 12-solve investigation.",
+    "restrictions": [
+      "No new Abaqus run.",
+      "No PBS submission.",
+      "No modification or regeneration of the original results file.",
+      "No use of later Riks states as causal Hold input.",
+      "No substitution of reconstructed history for authenticated committed history without independent acceptance."
+    ]
+  },
+  "required_deliverables": [
+    "Starting-state provenance manifest and verified artifact SHA256 digests.",
+    "Separate complete Path A and Path B accepted-state archives.",
+    "Machine-readable per-substep residual, PDAS, damage, history, force, crack-front, energy and rollback diagnostics.",
+    "Complete Newton and line-search traces including failed attempts.",
+    "Reaction-displacement comparison for the original one-step experiment, Path A and Path B.",
+    "Maximum individual damage increment versus prescribed displacement.",
+    "Connected crack-front position versus prescribed displacement.",
+    "Cumulative external work, elastic energy, fracture energy and work-energy discrepancy plots.",
+    "Matched-displacement mesh/damage figures with identical coordinate windows and damage scales.",
+    "Full-domain and crack-tip-localized endpoint damage-difference maps.",
+    "Matched-endpoint numerical comparison with all proposed diagnostic discrepancies explicitly reported.",
+    "Measured local walltime, iteration counts and exact PBS accounting.",
+    "Commit-pinned review manifest identifying the next scientific uncertainty."
+  ],
+  "resource_accounting": {
+    "reported_cumulative_pbs_submissions_before_operation": 133,
+    "authorized_new_pbs_submissions": 0,
+    "required_cumulative_pbs_submissions_after_operation": 133,
+    "local_cpus_authorized": 1,
+    "hpc_execution_authorized": false,
+    "parallel_execution_qualification_authorized": false,
+    "active_case3_frozen_uel_sha256_from_policy": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "historical_frozen_uel_preserved": "CE8D5EDC",
+    "protected_historical_job": 1424916
+  },
+  "master_acceptance_status": {
+    "live_adaptive_remeshing": "PREVIOUSLY_DEMONSTRATED",
+    "nonmatching_state_transfer": "PREVIOUSLY_DEMONSTRATED",
+    "fixed_load_reequilibration": "PREVIOUSLY_DEMONSTRATED",
+    "offline_forward_equilibrium": "DEMONSTRATED_WITH_QUALIFICATIONS",
+    "offline_forward_crack_propagation": "PRELIMINARY_PASS",
+    "continuous_or_resolved_discontinuous_loading_path": "UNRESOLVED",
+    "full_precision_live_state_authentication": "UNRESOLVED",
+    "riks_reversal_root_cause": "UNRESOLVED",
+    "production_continuation": "NOT_AUTHORIZED",
+    "complete_tensile_loading_horizon": "NOT_ACHIEVED",
+    "case3_final_acceptance": "PENDING",
+    "master_goal_complete": false
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Does independent displacement-increment refinement from authenticated Hold establish a resolved forward equilibrium path, a reproducible physical damage jump, or unresolved branch-dependent behavior?",
+    "expected_numerical_result": "Obtain two independently initialized offline continuation paths comprising four and eight positive displacement increments over the existing 0.0005 mm interval, with complete residual, irreversibility, history, PDAS, crack-front, matched-state and work-energy diagnostics under a strict zero-PBS budget.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_reviewer_position": "The damped monolithic solver has overcome the immediate offline equilibrium feasibility obstacle. The candidate is accepted as numerical research evidence only. The next investigation must establish increment sensitivity and distinguish legitimate fracture instability from numerical branch selection. Do not rebuild Method C, reopen Method A optimization, alter the constitutive formulation or consume HPC resources at this stage. Complete the bounded offline investigation and return for independent review. Case 3 and the master goal remain OPEN."
+}

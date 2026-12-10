@@ -4612,3 +4612,7 @@ Gemini Antigravity executed the comprehensive controller repair:
 
 User-relayed review text matched the pending damped handoff ID; its outer bridge receipt is missing, so provenance is UNVERIFIED. The user directly requested the bounded offline investigation. Steps 1 and 2 converged and passed the seven-residual checks without crossing the predeclared jump thresholds. Step 3 stopped at the 40-iteration limit, with accepted trial residual 3.00565e-9 above 1e-12; no later target was attempted. Path continuity and single-step endpoint usability remain unresolved. `docs/validation/METHOD_C_CASE3_1427382_SUBSTEP_CONTINUITY.md` contains the evidence. No PBS; total 133; master goal OPEN. The user requested resubmission of the original review; original guarded transaction remains live pending response and owns the bridge lock.
 
+
+## 10 December: damped handoff retry validated
+
+User-requested guarded retry returned a matching outer receipt and APPROVE / OPEN, archived as `HND-METHODC-CASE3-1427382-DAMPED-20261210-001.validated-response.txt` (SHA256 ACA23C89CCA239286C48AE299BEE559BF096AA5E6BEBF676ECA5F4A1C9D9B87B). This later review suggests 4- and 8-increment paths, but did not see the completed five-substep test, which stopped at step 3. Neither new path was run. A separate review of the actual result and reconciliation of the two instructions is required; no new PBS. Master goal OPEN.
