@@ -11,3 +11,5 @@ Independent review HND-METHODC-CASE3-1427568-FAIL-AUDIT-20261210-001 APPROVE / O
 Completed approved pre-bound reconstruction: all 27 checks pass and bound-update recurrence maximum error 5.56e-17. The bounded increment-16 replay failed line search at evaluation 2 after one accepted correction, with residual 2.01481e-9 and all alpha=1..1/256 trials worse. No production modification, candidate, new load or PBS. Full trace and node histories are preserved; return for independent scientific review.
 
 Validated PREBOUND-REPLAY review authorized one bounded local same-target direction-consistency and globalization diagnostic; corrected bound chronology accepted and no new PBS. Preserve original evidence and request a fresh review after the diagnostic.
+
+The reviewed same-target direction/globalization diagnostic stopped FAIL_NO_DESCENT after 23 corrections, one regularized direction and 152 s. Final residual 1.669675e-9 exceeds 1e-12 and bound violation 1.669675e-9 exceeds the UEL 1e-9 feasibility limit. 421 trial checks preserved committed GP histories and bounds; no candidate or PBS. Full evidence and figure prepared for independent review.
