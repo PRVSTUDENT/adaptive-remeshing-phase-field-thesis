@@ -1,0 +1,105 @@
+{
+  "schema": "PKG312_N3_EARLY_R1_DC_1427381_AUDIT_V1",
+  "pbs_job_id": "1427381.mmaster02",
+  "job_id": "M1_MC_C3_N3_EARLY_R1_DC",
+  "reservation_id": "RES-M1C3-N2-736726C3AE05-M1_MC_C3_N3_EARLY_R1_DC",
+  "job_state": "F",
+  "exit_status": 0,
+  "dc_rc": 0,
+  "passed": true,
+  "solver_process_exited": true,
+  "descendants_verified_dead": true,
+  "queue": "normal_imfdfkmq",
+  "exec_host": "mnode099/2",
+  "resources_used": {
+    "ncpus": 1,
+    "mem_kb": 794232,
+    "cpu_seconds": 14,
+    "walltime_seconds": 24,
+    "abaqus_datacheck_cpu_seconds": 0.93,
+    "abaqus_pre_cpu_seconds": 1.4
+  },
+  "cumulative_pbs_submissions_before": 131,
+  "cumulative_pbs_submissions_after": 132,
+  "authenticated_hashes_sha256": {
+    "manifest": "736726C3AE0526DC0FF887B1B2F4D8EBA2A6C6E57DA70D3986B498C235DC351B",
+    "inp": "7BEE448A1ED05F0EB39335A7AEE93FFD5A38E5963B71E98296E6561FFCC9CA47",
+    "uel": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "donor_inc124": "264CD1FB46754F7E28B1EF5EE621DA51F25EB188C98FDADFCD0EC23EFDCA63E3",
+    "datacheck_receipt": "47A34165B2F0BB7962C85468AE1F4228D4A4A8AD516BA50FA2145C4913096E0A",
+    "dc_binding": "5F34108D21277CA6FE62EB1A9A46B4142D6EEECECA9A63679FEFDFD4226BAC93",
+    "dat": "1F15C49D5D2CD24EA50031FF1C4DDA96A1283AFA22515D92874E58E35644E3C3",
+    "msg": "7BBBF8F7F5FFEC88767D51F1AF3A1D624CD1F8D9F68BD2622F58DA4F67BA0D7A",
+    "stdout": "51430AC21554D2EB8AC4351B5C470110C670A225A08646DE101A88793D5B83AB",
+    "exec_record": "0B66C17E82641AF6A5F73FC3289718AA2E8C19604BF4F3822C79BDB3F8DF625D",
+    "pbs_log": "0AEB72235BA085929705FB4F293C1B95624EA965F71C5FFBB31E765A7E72DF10",
+    "qstat_xf": "C38750DAD86EB8FD656855302EF175398F7CDB6684097189854DF8285A5AEB1C"
+  },
+  "dat_reconciliation": {
+    "errors": 0,
+    "datacheck_banner_complete": true,
+    "abaqus_elements_total": 38784,
+    "element_inventory": {
+      "U11": 9638,
+      "U13": 3858,
+      "U5_CONSTR": 11792,
+      "CPE4_umatelem_quad": 9638,
+      "CPE3_umatelem_tri": 3858
+    },
+    "physical_elements": 13496,
+    "svar_count": 34,
+    "abaqus_nodes_total": 11793,
+    "total_variables_dofs": 47169,
+    "total_warnings": 10,
+    "warning_classification": [
+      {
+        "category": "Distorted isoparametric elements (outer CPE4 mirror elements 28594 at 41.0756 deg, 29051 at 44.7487 deg, adjusted=NO)",
+        "count_dat_blocks": 1,
+        "affected_elements": 2,
+        "status": "BENIGN_RECONCILED_MIRROR_ELEMENTS_CHECKED_BY_QA13_AND_MESH_QUALITY"
+      },
+      {
+        "category": "*ELEMENT OUTPUT option not supported for user elements (COMB_QUAD, COMB_TRI, CONSTR_U5 x Steps 1-2)",
+        "count_dat_blocks": 6,
+        "status": "BENIGN_IDENTICAL_TO_1427194"
+      },
+      {
+        "category": "NLGEOM flag warning for Step-2 RIKS (small-strain frozen phase-field formulation)",
+        "count_dat_blocks": 1,
+        "status": "BENIGN_IDENTICAL_TO_1427145_AND_1427194"
+      },
+      {
+        "category": "Degree of freedom 1 inactive on N_RP node 999999 (Steps 1-2)",
+        "count_dat_blocks": 2,
+        "status": "BENIGN_IDENTICAL_TO_1427194"
+      }
+    ],
+    "sum_classified_warning_blocks": 10
+  },
+  "compiler_and_license": {
+    "compiler": "Intel(R) Fortran Intel(R) 64 Compiler Classic 2021.13.0 Build 20240602_000000",
+    "ifort_path": "/cluster/stages/2024.0/software/intel/2024.2/compiler/2024.2/bin/ifort",
+    "abaqus_release": "Abaqus 2023 (BUILD ID: 2022_09_28-20.11.55 183150)",
+    "flexnet_server": "license4.imfd.tu-freiberg.de",
+    "institution": "TECHNISCHE UNIVERSITAET BERGAKADEMIE FREIBERG",
+    "license_site_id": "200000000053187",
+    "corroborating_attribution_pass": true
+  },
+  "notifications": {
+    "pbs_mail_directive": "abe",
+    "login_node_submitted_tested_and_sent": true,
+    "compute_node_trap_executed_cleanly": true,
+    "compute_node_outbound_delivery": "UNRESOLVED"
+  },
+  "proposed_remaining_solve_horizon": {
+    "job_id_locked": "M1_MC_C3_N3_EARLY_R1_SOLVE",
+    "step1_hold_u2_mm": 0.045136140991636375,
+    "step2_riks_reference_delta_u2_mm": 0.030,
+    "u2_total_formula": "0.045136140991636375 + LPF_local * 0.030",
+    "u2_total_at_lpf_local_1p0_mm": 0.07513614099163638,
+    "n2_res_r3_stall_u2_mm": 0.0516961823177997,
+    "lpf_local_matching_n2_res_r3_stall": 0.21866804420544417,
+    "n1_ctrl_terminal_u2_mm": 0.0724030547177997,
+    "lpf_local_matching_n1_ctrl_terminal": 0.9088971242054441
+  }
+}

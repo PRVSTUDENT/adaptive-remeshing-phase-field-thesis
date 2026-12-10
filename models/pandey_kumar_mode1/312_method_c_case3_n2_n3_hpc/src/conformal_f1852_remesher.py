@@ -821,22 +821,26 @@ def transfer_conservative_parent_lb(
 
         for _pass in range(4):
             node_lift = {}
-            for _eid, conn, bmat, i0, i1 in elem_slices:
+            for eid, conn, bmat, i0, i1 in elem_slices:
                 d_target = d0_svals[i0:i1]
                 d_curr = bmat @ np.array([lb[n] for n in conn], dtype=np.float64)
                 deficits = d_target - d_curr
-                if float(np.max(deficits)) <= tol:
+                max_def = float(np.max(deficits))
+                if max_def <= tol:
                     continue
                 is_mut = np.array([(n not in d_p_nids) and (lb[n] < 1.0 - 1.0e-13) for n in conn], dtype=bool)
-                if not np.any(is_mut):
-                    is_mut = np.array([lb[n] < 1.0 - 1.0e-13 for n in conn], dtype=bool)
                 w_mut = bmat @ is_mut.astype(np.float64)
-                mask = (deficits > tol) & (w_mut > 1.0e-4)
-                if np.any(mask):
-                    req = float(np.max(deficits[mask] / w_mut[mask])) + max(1.0e-11, 2.0 * tol)
-                    for idx_n, nid in enumerate(conn):
-                        if is_mut[idx_n] and req > node_lift.get(nid, 0.0):
-                            node_lift[nid] = req
+                mask = (deficits > tol) & (w_mut >= 1.0e-4)
+                if not np.any(is_mut) or not np.any(mask):
+                    raise RuntimeError(
+                        "Conservative parent LB fail-closed: element %d has donor deficit %.3e "
+                        "with no eligible uncapped descendant vertex to lift without mutating original donor nodes."
+                        % (eid, max_def)
+                    )
+                req = float(np.max(deficits[mask] / w_mut[mask])) + max(1.0e-11, 2.0 * tol)
+                for idx_n, nid in enumerate(conn):
+                    if is_mut[idx_n] and req > node_lift.get(nid, 0.0):
+                        node_lift[nid] = req
             if not node_lift:
                 break
             passes_used += 1

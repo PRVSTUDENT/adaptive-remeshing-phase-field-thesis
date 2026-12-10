@@ -2023,6 +2023,55 @@ exit 1
         self.assertEqual(ea["common_point_healing_audit"]["restart_lb_minus_donor_accepted_d"]["violations_below_neg_1e7"], 0)
         self.assertEqual(ea["mesh_and_transfer"]["gp_history_transfer"]["fallback_total_count"], 0)
 
+    def test_conservative_parent_lb_fail_closed_no_mutable_descendant(self):
+        from pathlib import Path
+        src_dir = str(Path(REPO_ROOT) / "models" / "pandey_kumar_mode1" / "312_method_c_case3_n2_n3_hpc" / "src")
+        if src_dir not in sys.path:
+            sys.path.insert(0, src_dir)
+        import conformal_f1852_remesher as cfr
+        import state_transfer_and_deck as std
+
+        nodes = {1: (0.0, 0.0), 2: (1.0, 0.0), 3: (1.0, 1.0), 4: (0.0, 1.0)}
+        quads = {1: (1, 2, 3, 4)}
+        tris = {}
+        d_saddle = {1: 0.9, 2: 0.0, 3: 0.9, 4: 0.0}
+        # Split across 2-4 without adding a center node -> +0.45 deficit on original vertices only
+        recv_tris = {1: (1, 2, 4), 2: (2, 3, 4)}
+        with self.assertRaises(RuntimeError) as ctx:
+            cfr.transfer_conservative_parent_lb(
+                nodes, quads, tris, d_saddle, nodes, {}, recv_tris,
+                eval_fn=std.sl._eval_fe_field_at_points,
+            )
+        self.assertIn("fail-closed", str(ctx.exception))
+
+    def test_n3_early_r1_preflight_qa15_to_qa17_and_dc_1427381_receipt(self):
+        from pathlib import Path
+        ev313 = Path(REPO_ROOT) / "results" / "validation" / "evidence_stage_n2_1427313_n2_res_r3_solve"
+        pref = json.loads((ev313 / "n3_early_r1_preflight_qa15_qa16_qa17_audit.json").read_text(encoding="utf-8"))
+        self.assertTrue(pref["QA15_dense_serialized_lower_bound"]["passed"])
+        self.assertEqual(pref["QA15_dense_serialized_lower_bound"]["violations_below_minus_1e7"], 0)
+        self.assertGreater(pref["QA15_dense_serialized_lower_bound"]["dense_samples_total"], 500000)
+        self.assertTrue(pref["QA16_original_donor_preservation"]["passed"])
+        self.assertFalse(pref["QA16_original_donor_preservation"]["donor_fallback_triggered_on_n3_early_r1"])
+        self.assertEqual(pref["QA16_original_donor_preservation"]["original_nodes_modified_gt_1e13"], [])
+        self.assertTrue(pref["QA17_serialized_deck_roundtrip_and_7res"]["passed"])
+        self.assertLess(pref["QA17_serialized_deck_roundtrip_and_7res"]["roundtrip_field_errors"]["vs_equilibrium_checkpoint"]["h_gp_max_rel_diff"], 1e-14)
+        self.assertEqual(pref["QA19_early_halo_resolution_distribution"]["new_3mm_halo_elements"], 769)
+        self.assertEqual(pref["QA19_early_halo_resolution_distribution"]["elements_exceeding_0p5_count"], 224)
+
+        ev1381 = Path(REPO_ROOT) / "results" / "validation" / "evidence_stage_n3_1427381_n3_early_r1_dc_pass"
+        rec = json.loads((ev1381 / "N2_DATACHECK_RECEIPT.json").read_text(encoding="utf-8"))
+        aud = json.loads((ev1381 / "n3_early_r1_dc_1427381_audit.json").read_text(encoding="utf-8"))
+        self.assertTrue(rec["passed"])
+        self.assertEqual(rec["pbs_job_id"], "1427381.mmaster02")
+        self.assertEqual(rec["dc_rc"], 0)
+        self.assertTrue(rec["license_corroboration"]["corroborating_attribution_pass"])
+        self.assertEqual(aud["exit_status"], 0)
+        self.assertEqual(aud["dat_reconciliation"]["errors"], 0)
+        self.assertEqual(aud["dat_reconciliation"]["total_warnings"], 10)
+        self.assertEqual(aud["dat_reconciliation"]["sum_classified_warning_blocks"], 10)
+        self.assertEqual(aud["cumulative_pbs_submissions_after"], 132)
+
 
 if __name__ == "__main__":
     unittest.main()
