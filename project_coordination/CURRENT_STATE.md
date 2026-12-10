@@ -4740,3 +4740,7 @@ Validated FEASIBLE review authorized one local KKT-driven block diagnostic. Init
 ## 10 December: KKT review transport blocked
 
 Handoff HND-METHODC-CASE3-1427568-KKT-20261210-001 was published with a validated trigger header via the guarded publisher. The bridge returned matching outer status ERROR / RESPONSE_WATCH_CANCELLED; no independent scientific decision was received. The original request archive and error response remain intact; no resend. User was asked to check Muse for an existing response. Resume by reconciling this same correlation and validating the outer and inner response; do not treat transport ERROR as approval. Master goal OPEN and no further PBS is authorized.
+
+## 10 December: phase-only working-set diagnostic
+
+The matching KKT review was user-relayed from clipboard (status OK; INSUFFICIENT_EVIDENCE), while the prior transport cancellation is preserved. One local phase-only test stopped at 500 iterations with projected KKT 1.0062645e-11 > 1e-12. Final worst DOF is a lower-bound variable with wrong-sign gradient; no coupled equilibrium or candidate, zero new PBS, cumulative 138. See docs/validation/METHOD_C_CASE3_1427568_WORKING_SET.md. Independent review pending; master OPEN.
