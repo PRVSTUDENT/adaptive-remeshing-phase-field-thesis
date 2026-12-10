@@ -255,8 +255,9 @@ def main():
     hq_prev = hq_init.copy()
     ht_prev = ht_init.copy()
     d_prev_full = np.zeros(n_all, dtype=np.float64)
-    d_prev_full[pidx] = lb_init
-    lb_prev_full = d_prev_full.copy()
+    d_prev_full[pidx] = d_init
+    lb_prev_full = np.zeros(n_all, dtype=np.float64)
+    lb_prev_full[pidx] = lb_init
 
     prev_u2_total = float(u_base[ix[rp_nid], 1])
     prev_rf2_recon = None
@@ -290,12 +291,17 @@ def main():
         lam_full[pidx] = snap_buf["lam_comm"]
         lb_uel_full = np.zeros(n_all, dtype=np.float64)
         lb_uel_full[pidx] = snap_buf["lb_comm"]
+        # LOP2 writes bounds AFTER updating them. The solved increment used
+        # the previous committed bound, not the current snapshot bound.
+        pre_lb_full = lb_prev_full.copy()
 
         hq_pred, ht_pred = gf._update_h_trial(mod, u_total, hq_prev, ht_prev)
         max_h_law_diff = float(max(np.max(np.abs(snap_buf["hq_comm"] - hq_pred)), np.max(np.abs(snap_buf["ht_comm"] - ht_pred))))
         min_dh_comm = float(min(np.min(snap_buf["hq_comm"] - hq_prev), np.min(snap_buf["ht_comm"] - ht_prev)))
-        lb_diff_max = float(np.max(np.abs(snap_buf["lb_comm"] - lb_prev_full[pidx])))
-        d_minus_lb = snap_buf["d_comm"] - snap_buf["lb_comm"]
+        lb_diff_max = float(np.max(np.abs(snap_buf["lb_comm"] - d_prev_full[pidx])))
+        expected_post_lb = np.minimum(snap_buf["ub_comm"], np.maximum(pre_lb_full[pidx], snap_buf["d_comm"]))
+        post_lb_recurrence_error = float(np.max(np.abs(expected_post_lb - snap_buf["lb_comm"])))
+        d_minus_lb = snap_buf["d_comm"] - pre_lb_full[pidx]
         min_dd_lb = float(np.min(d_minus_lb))
         min_dd_previous = float(np.min(d_full[pidx] - d_prev_full[pidx]))
         if key in ((1, 1), (2, 11)):
@@ -307,7 +313,7 @@ def main():
                 "max_abs_tri_history_difference": float(np.max(np.abs(snap_buf["ht_comm"] - prefix_reference["ht_" + suffix]))),
             }
 
-        _, _, ru_vec, _, _ = gf._assemble_monolithic(mod, u_total, d_full, lam_full, lb_uel_full, hq_prev, ht_prev, free, pidx, include_kdu=False)
+        _, _, ru_vec, _, _ = gf._assemble_monolithic(mod, u_total, d_full, lam_full, pre_lb_full, hq_prev, ht_prev, free, pidx, include_kdu=False)
         rf2_recon = sum(float(ru_vec[2 * ix[n] + 1]) for n in nsets["N_UPPER_HOLE"])
         rf_dict = {int(n): (0.0, 0.0) for n in all_nids}
         for n in nsets["N_LOWER_HOLE"]:
@@ -326,7 +332,7 @@ def main():
         ud = {int(n): u_total[ix[int(n)]].tolist() for n in all_nids}
         dd_dict = {int(n): float(d_full[ix[int(n)]]) for n in phase_nids}
         ld_dict = {int(n): float(lam_full[ix[int(n)]]) for n in phase_nids}
-        lb_dict = {int(n): float(lb_uel_full[ix[int(n)]]) for n in phase_nids}
+        lb_dict = {int(n): float(pre_lb_full[ix[int(n)]]) for n in phase_nids}
         ub_dict = {int(n): float(val) for n, val in zip(phase_nids, snap_buf["ub_comm"])}
         d_prev_dict = {int(n): float(d_prev_full[ix[int(n)]]) for n in phase_nids}
 
@@ -387,6 +393,7 @@ def main():
             "min_d_inc_from_lb": min_dd_lb,
             "min_d_inc_from_previous_commit": min_dd_previous,
             "lb_vs_current_comm_max_abs_diff": float(np.max(np.abs(snap_buf["lb_comm"] - snap_buf["d_comm"]))),
+            "post_lb_recurrence_max_abs_error": post_lb_recurrence_error,
             "lb_vs_prev_comm_max_diff": lb_diff_max,
             "max_gp_history_law_diff": max_h_law_diff,
             "min_gp_history_inc": min_dh_comm,
@@ -409,6 +416,8 @@ def main():
                 and float(res7["stationarity_inf_kNmm"]) <= 1.0e-7
                 and float(res7["phi_inf_kNmm"]) <= 1.0e-7
                 and min_dd_lb >= -1.0e-7
+                and min_dd_previous >= -1.0e-7
+                and post_lb_recurrence_error <= 1.0e-12
                 and min_dh_comm >= -1.0e-14
                 and max_h_law_diff <= 1.0e-12
             ),
@@ -431,7 +440,7 @@ def main():
         hq_prev = snap_buf["hq_comm"].copy()
         ht_prev = snap_buf["ht_comm"].copy()
         d_prev_full = d_full.copy()
-        lb_prev_full = d_full.copy()
+        lb_prev_full = lb_uel_full.copy()
 
     quarantine = chronological_quarantine_partition(inc_records, trigger_evals)
 
@@ -463,11 +472,11 @@ def main():
     exported_donors = {}
     if quarantine["triggered"]:
         k_idx = quarantine["first_trigger_seq_index"]
-        exported_donors["first_trigger"] = export_state_npz(k_idx, "dc_ext_r1_first_trigger_state.npz")
+        exported_donors["first_trigger"] = export_state_npz(k_idx, "dc_ext_r1_first_trigger_state_prebound.npz")
         if k_idx > 0:
-            exported_donors["trigger_predecessor"] = export_state_npz(k_idx - 1, "dc_ext_r1_trigger_predecessor_state.npz")
+            exported_donors["trigger_predecessor"] = export_state_npz(k_idx - 1, "dc_ext_r1_trigger_predecessor_state_prebound.npz")
     elif n_states > 0:
-        exported_donors["terminal_state"] = export_state_npz(n_states - 1, "dc_ext_r1_step3_terminal_state.npz")
+        exported_donors["terminal_state"] = export_state_npz(n_states - 1, "dc_ext_r1_step3_terminal_state_prebound.npz")
 
     audit = {
         "schema": "CASE3_1427568_DC_EXT_R1_SOLVE_AUDIT_V1",
@@ -487,7 +496,7 @@ def main():
         "increments": inc_records,
         "exported_donors": exported_donors,
     }
-    audit_path = EV_DIR / "production_1427568_scientific_audit.json"
+    audit_path = EV_DIR / "production_1427568_prebound_scientific_audit.json"
     audit_path.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
     print("AUDIT_1427568_OK", len(inc_records), "triggered=", quarantine["triggered"])
 
