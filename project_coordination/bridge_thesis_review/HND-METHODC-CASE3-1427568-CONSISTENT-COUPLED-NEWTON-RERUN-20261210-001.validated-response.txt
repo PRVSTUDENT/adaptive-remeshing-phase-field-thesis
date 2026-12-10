@@ -1,0 +1,340 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-RERUN-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "8555279999dbee1351c2f588d2f566e0f1a64ce0",
+  "independently_retrieved_main_head": "64d3c317dda9f24579e83bcdca68a7b27aed50eb",
+  "decision": "REJECT",
+  "approval_scope": "DETERMINISTIC_STAGE_B_KEYERROR_CORRECTION_ACCEPTED_ONLY",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Independent GitHub inspection confirms that the nested-dictionary correction at line 380 is appropriate. The archived failure evidence also supports the reported Stage A reproduction and the Kdu suppression demonstration. However, the assertion that the dictionary typo was the sole remaining implementation defect is incorrect. Direct source inspection reveals another deterministic exception at the first coupled Newton iteration, an erroneous recurrence detector that would terminate ordinary accepted iterations, and additional deficiencies in globalization, derivative verification and evidence accounting. Running the currently corrected script would risk consuming another authorized attempt without meaningfully testing coupled equilibrium. Reject the requested numerical rerun of this exact script. Retain the consistent-history coupled Newton strategy and correct the demonstrated implementation defects through a bounded offline software-verification operation first.",
+  "verified_evidence": {
+    "classification": "DIRECTLY_VERIFIED",
+    "verification_scope": "Independent retrieval and inspection of commit-pinned GitHub source files and recorded JSON evidence; not independent numerical reproduction.",
+    "repository_commit_retrieved": true,
+    "corrected_script_retrieved": true,
+    "failed_output_retrieved": true,
+    "session_report_retrieved": true,
+    "shared_assembler_retrieved": true,
+    "canonical_policy_retrieved": true,
+    "active_task_and_session_retrieved": true,
+    "corrected_dictionary_access": {
+      "line": 380,
+      "expression": "kv['kdu_suppression_demo']['kdu_not_suppressed_at_H15_floor']",
+      "assessment": "CORRECT"
+    },
+    "failed_attempt_record": {
+      "status": "EXCEPTION",
+      "error": "KeyError('kdu_not_suppressed_at_H15_floor')",
+      "attempt_consumed": true,
+      "coupled_newton_trace_entries": 0,
+      "cpu_seconds": 8.234375,
+      "physical_coupled_equilibrium_established": false
+    },
+    "phase_preflight_record": {
+      "identities_match": true,
+      "reproduction_iterations": 28,
+      "original_projection_inf": 9.82705347832396e-13,
+      "stationarity_inf": 8.250627930167007e-18,
+      "initial_mechanical_residual_inf": 6.9605779473569385e-15,
+      "reinitialized_donor_mechanical_residual_inf": 6.003444269486735e-15,
+      "phase_pass": true,
+      "interpretation": "Reproduction of the previously accepted fixed-quadratic phase milestone, not simultaneous coupled equilibrium."
+    },
+    "consistent_history_demonstration": {
+      "kdu_nnz_using_H15_floor": 201200,
+      "kdu_nnz_using_trial_history_floor": 0,
+      "interpretation": "Recorded evidence supports the predicted suppression mechanism when the already-maximized history is supplied as the floor. Nonzero Kdu entries do not independently establish numerical correctness of the tangent."
+    },
+    "pbs_accounting": {
+      "additional_authorized": 0,
+      "cumulative_recorded": 138
+    }
+  },
+  "evidence_urls": [
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/8555279999dbee1351c2f588d2f566e0f1a64ce0",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8555279999dbee1351c2f588d2f566e0f1a64ce0/scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8555279999dbee1351c2f588d2f566e0f1a64ce0/scripts/validation/generate_1427139_forensics_and_figure.py",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8555279999dbee1351c2f588d2f566e0f1a64ce0/results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/increment16_1427568_consistent_coupled_newton.json",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/8555279999dbee1351c2f588d2f566e0f1a64ce0/project_coordination/sessions/20261210_2120_claude_1427568_consistent_newton_exception.md",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/64d3c317dda9f24579e83bcdca68a7b27aed50eb/project_coordination/ACTIVE_TASK.json",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/64d3c317dda9f24579e83bcdca68a7b27aed50eb/project_coordination/ACTIVE_SESSION.json"
+  ],
+  "findings": [
+    {
+      "finding_id": "R01",
+      "severity": "BLOCKING_BEFORE_RERUN",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "Second deterministic exception: incorrect assembler return-value unpacking",
+      "location": "diagnose_1427568_consistent_coupled_newton.py:468",
+      "current_code": "F, Jcur = assemble_c(uu, dd, ll, True)",
+      "verified_assembler_return": "return r_tot, J, R_u, R_d[p_idx] + lp, phi",
+      "required_correction": "F, Jcur, _, _, _ = assemble_c(uu, dd, ll, True)",
+      "consequence": "If Stage B passes, the first Stage C iteration will raise ValueError because five returned values are unpacked into two variables. This exception is deterministic and independent of the physical solution.",
+      "required_test": "Exercise the Stage C assembly interface with a five-return-value mock or small synthetic system. Confirm progression through the first Newton linear solve. Audit all remaining assembler call sites for consistent return-value contracts."
+    },
+    {
+      "finding_id": "R02",
+      "severity": "BLOCKING_BEFORE_RERUN",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "Recurrence detector incorrectly registers newly accepted iterates as previously visited states",
+      "locations": [
+        "diagnose_1427568_consistent_coupled_newton.py:492-495",
+        "diagnose_1427568_consistent_coupled_newton.py:526-528",
+        "diagnose_1427568_consistent_coupled_newton.py:592-594"
+      ],
+      "problem": "An accepted new iterate is inserted into seen_states immediately. At the beginning of the next iteration, the identical state is checked against seen_states and interpreted as a recurrent cycle.",
+      "consequence": "A normally progressing Newton iteration that requires more than one accepted step will generally terminate falsely as FAIL_RECURRENT_CYCLE.",
+      "required_correction": "Register each current iterate once at the beginning of its processing. Do not pre-register its accepted successor. Check convergence before recurrence rejection. Distinguish exact state recurrence from rounded-state similarity and arithmetic stagnation.",
+      "required_test": "Demonstrate that a synthetic coupled system requiring at least three distinct accepted Newton iterations proceeds without false recurrence, while a deliberately repeated nonconverged state is detected."
+    },
+    {
+      "finding_id": "R03",
+      "severity": "BLOCKING_BEFORE_RERUN",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "Zero-blocking-step branch falls through into the ordinary backtracking loop",
+      "locations": [
+        "diagnose_1427568_consistent_coupled_newton.py:510-562",
+        "diagnose_1427568_consistent_coupled_newton.py:563-598"
+      ],
+      "problem": "Following a merit-accepted displacement/multiplier update in the a0 == 0 branch, execution can fall through to ordinary backtracking with alpha still equal to zero and x_prev still representing the old state. The accepted flag also remains false until the ordinary backtracking branch changes it.",
+      "consequence": "The accepted recovery state can be overwritten by its predecessor or incorrectly recorded as an unsuccessful or zero-progress step.",
+      "required_correction": "Make successful zero-blocking recovery and ordinary backtracking mutually exclusive. After verifying a finite, feasible, genuinely changed recovery state with sufficient merit decrease, update the current and final-state records and proceed to the next Newton iteration explicitly. Count recovery evaluations within the execution budgets.",
+      "required_test": "Force a zero-blocking recovery in a small synthetic system. Verify that an accepted recovery persists, that the next assembly uses it, and that unsuccessful recovery cannot masquerade as convergence."
+    },
+    {
+      "finding_id": "R04",
+      "severity": "BLOCKING_BEFORE_RERUN",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "History and constitutive branch verification is based on aggregate counts rather than branch identities",
+      "locations": [
+        "diagnose_1427568_consistent_coupled_newton.py:full_sig",
+        "diagnose_1427568_consistent_coupled_newton.py:branch_counts",
+        "diagnose_1427568_consistent_coupled_newton.py:420-445"
+      ],
+      "problem": "The history signature stores active and switching counts, and the constitutive signature stores aggregate trace-sign counts. Identical counts do not guarantee that the same Gauss points remain on the same branches. Furthermore, the one-sided differences always use the positive perturbation, without verifying that it is consistent with the selected generalized derivative.",
+      "required_correction": "Use deterministic per-Gauss-point history and constitutive branch masks, together with the existing per-DOF projection classification. For smooth directions, verify the same branch identities at the base and perturbed states. For switching directions, compare against the appropriate directional or generalized derivative and explicitly record its selected branch.",
+      "additional_problem": "Line 409 constructs a purported phase-only donor damage direction by subtracting donor_d_clip from the same donor_d_clip values already present in x0v. This is identically zero and cannot verify a derivative.",
+      "required_additional_correction": "Replace the zero direction with a deterministic nonzero phase perturbation appropriate to the tested branch.",
+      "required_test": "Show that equal aggregate branch counts with different Gauss-point membership are distinguished. Test smooth, active, inactive and switching branches using small synthetic residuals with known derivatives. Do not relax the existing derivative error thresholds."
+    },
+    {
+      "finding_id": "R05",
+      "severity": "BLOCKING_BEFORE_RERUN",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "Globalization and feasibility safeguards are incomplete",
+      "locations": [
+        "diagnose_1427568_consistent_coupled_newton.py:479-489",
+        "diagnose_1427568_consistent_coupled_newton.py:569-590"
+      ],
+      "problem": "The residual merit is the squared Euclidean norm, whereas the Armijo expression uses the squared infinity norm as its descent surrogate without checking the actual directional derivative. Material-bound clipping may also occur without an explicit roundoff-only correction guard, and exact feasibility is not a prerequisite for accepting every ordinary trial.",
+      "required_correction": "For the unchanged residual merit m = 0.5 * F.T * F, evaluate the local directional slope F.T * (J * p) when using the selected generalized tangent. Check linear-solve quality and descent before applying the ordinary Newton Armijo test. Treat any modified active-set direction separately. Enforce finite, feasible damage and exact fixed-DOF treatment before accepting a trial. Permit only explicitly logged roundoff-level corrections under a defined ULP guard, or reject the trial. Do not introduce unconditional clipping as a substitute for solving the constrained system.",
+      "required_test": "Synthetic tests must reject non-descent directions, nonfinite trials, substantive bound violations and illegal fixed-DOF movement, while accepting a valid feasible descent step.",
+      "scientific_constraint": "Do not change the original residual definitions, projection penalty, committed bounds or numerical acceptance thresholds."
+    },
+    {
+      "finding_id": "R06",
+      "severity": "BLOCKING_POSITIVE_SCIENTIFIC_CLASSIFICATION",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "External-work completeness can be overstated by the final candidate classification",
+      "locations": [
+        "diagnose_1427568_consistent_coupled_newton.py:679-706"
+      ],
+      "problem": "The script explicitly states that path-integrated work is NOT_ESTABLISHED, but the external-work evidence_complete field can still become true using endpoint data. The final candidate promotion does not require the external_work.evidence_complete flag or even a nonmissing endpoint work estimate.",
+      "required_correction": "Distinguish endpoint trapezoidal work estimates from established path-integrated work. A missing required reaction, physical energy or external-work component must lead to COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE rather than a full positive classification. Retain the residual milestone separately from physical acceptance.",
+      "required_test": "Test missing-energy, missing-reaction, missing-work and complete-evidence cases. Missing values must never become zero or permit a complete-audit label.",
+      "scientific_constraint": "Do not manufacture path-integrated work from the nonlinear Newton iteration trajectory. Numerical iteration is not physical loading history."
+    },
+    {
+      "finding_id": "R07",
+      "severity": "BLOCKING_BEFORE_RERUN",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "Failed evidence would be overwritten and the published evidence manifest can become stale",
+      "locations": [
+        "diagnose_1427568_consistent_coupled_newton.py:save",
+        "diagnose_1427568_consistent_coupled_newton.py:779-788",
+        "diagnose_1427568_consistent_coupled_newton.py:801-805"
+      ],
+      "problem": "The save function writes to the same JSON path holding the preserved EXCEPTION evidence. The manifest hashes the evidence JSON before later save operations alter its contents. The finally block also rewrites that evidence after manifest generation.",
+      "required_correction": "Preserve the existing failed evidence byte-for-byte, with its commit-pinned identity and registered artifact hash. Use a distinct registered attempt-specific output location. Finalize the evidence JSON before hashing it into the manifest. Avoid circular hash dependencies and do not rewrite hashed evidence afterward.",
+      "required_test": "A temporary-directory test must demonstrate that predecessor evidence remains unchanged and that every manifest hash matches the final corresponding artifact."
+    },
+    {
+      "finding_id": "R08",
+      "severity": "BLOCKING_BEFORE_RERUN",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "Resource accounting and exception evidence are incomplete",
+      "locations": [
+        "diagnose_1427568_consistent_coupled_newton.py:373-384",
+        "diagnose_1427568_consistent_coupled_newton.py:626-629",
+        "diagnose_1427568_consistent_coupled_newton.py:723-735",
+        "diagnose_1427568_consistent_coupled_newton.py:789-807"
+      ],
+      "problem": "Some direct assembly calls bypass the centralized budget guard. Exception paths do not consistently persist all numerical counters, traceback, last evaluated state or termination stage. The plotting code also assumes every Newton trace entry contains F_combined_inf, although a linear-solve-failure entry does not.",
+      "required_correction": "Centralize guarded assembly accounting, count attempted linear solves and recovery trials consistently, persist all counters and exception diagnostics regardless of termination path, and make plotting tolerant of incomplete event records without inventing numerical values. Enforce the total wall-time limit with an appropriate local process watchdog.",
+      "required_test": "Exercise forced assembly-budget exhaustion, linear-solve failure, timeout and exception paths using mocks or synthetic systems. Verify correct terminal status, counters, preserved trace and final artifact integrity."
+    },
+    {
+      "finding_id": "R09",
+      "severity": "BLOCKING_BEFORE_EXECUTION_OWNERSHIP",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "Canonical coordination state does not identify the requested successor task",
+      "problem": "At independently retrieved main HEAD 64d3c317dda9f24579e83bcdca68a7b27aed50eb, ACTIVE_TASK.json still identifies METHOD-C-CASE3-1427568-COUPLED-BLOCK-20261210 with BLOCKED_BRIDGE_TRANSPORT. ACTIVE_SESSION.json still identifies Claude and the predecessor coupled-block task.",
+      "required_correction": "Reconcile the existing live transaction and actual owner-authorized session with the successor task. Preserve the previous session identity and transaction history. Register the bounded software correction operation under the applicable protocol before editing. Do not silently assume that changing the underlying model through Claude Code establishes a new authorized session.",
+      "constraint": "No duplicate dispatcher, ambiguous replay, fabricated receipt or unauthorized ownership takeover."
+    },
+    {
+      "finding_id": "R10",
+      "severity": "REQUIRED_BEFORE_POSITIVE_ACCEPTANCE",
+      "classification": "DIRECTLY_VERIFIED",
+      "title": "Signed irreversibility evidence uses clipped donor damage in its primary summary",
+      "locations": [
+        "diagnose_1427568_consistent_coupled_newton.py:633",
+        "diagnose_1427568_consistent_coupled_newton.py:675-677"
+      ],
+      "problem": "The primary signed damage-change summary compares against donor_d_clip rather than raw committed donor damage. The subsequent seven-residual audit does receive raw donor damage, which is useful but does not make the earlier summary equivalent.",
+      "required_correction": "Publish both raw-donor-relative signed damage differences and bound-relative feasibility differences. Report minima, maxima and violation counts separately. Keep the existing raw-donor seven-residual audit. Distinguish nodal and Gauss-point evidence wherever applicable.",
+      "required_test": "A synthetic donor differing slightly from its projected value must produce distinct, correctly labelled raw-donor and bound-relative metrics."
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "classification": "MISSING",
+      "item": "Completed branch-aware directional Jacobian verification."
+    },
+    {
+      "classification": "MISSING",
+      "item": "A successfully executed simultaneous coupled Newton iteration."
+    },
+    {
+      "classification": "MISSING",
+      "item": "Same-target feasible coupled equilibrium with all original residual blocks strictly below 1e-12."
+    },
+    {
+      "classification": "MISSING",
+      "item": "Complete physical energy, reaction, external-work and seven-residual acceptance evidence for increment 16."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "item": "Exact SHA-256 authentication of local immutable binary inputs and the reported failed-run assembly count. The repository records were retrieved, but the numerical execution and all original file-byte hashes were not independently reproduced."
+    },
+    {
+      "classification": "MISSING",
+      "item": "Current local PAD transaction state, validated outer response provenance and actual execution-agent ownership."
+    }
+  ],
+  "scientific_assessment": {
+    "fixed_quadratic_phase_milestone": "PRESERVED_ACCEPTED",
+    "alternating_coupled_experiment": "PRESERVED_BOUNDED_NEGATIVE_RESULT",
+    "stage_b_dictionary_correction": "ACCEPTED",
+    "consistent_history_coupled_newton_strategy": "RETAIN",
+    "current_script_execution_readiness": "REJECTED",
+    "same_target_coupled_equilibrium": "NOT_ESTABLISHED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "method_c_completion": "NOT_ESTABLISHED",
+    "production_uel_change_justified": false,
+    "load_target_change_justified": false,
+    "tolerance_relaxation_justified": false,
+    "additional_pbs_justified": false,
+    "interpretation": "The latest exception must not be interpreted as physical nonexistence of equilibrium. Nor should the additional identified software defects be attributed to the original Abaqus minimum-increment failure. The immediate uncertainty concerns whether the proposed diagnostic implementation can correctly exercise the intended coupled Newton algorithm."
+  },
+  "next_experiment": {
+    "operation_id": "METHOD-C-CASE3-1427568-CONSISTENT-NEWTON-SOFTWARE-PREFLIGHT-20261210",
+    "type": "BOUNDED_OFFLINE_IMPLEMENTATION_CORRECTION_AND_SOFTWARE_VERIFICATION",
+    "purpose": "Remove demonstrated deterministic implementation defects before spending another full numerical attempt.",
+    "authorized_scope": {
+      "canonical_diagnostic_script": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "unit_tests": "tests/unit/",
+      "validation_evidence": "results/validation/",
+      "minimal_documentation": "docs/validation/",
+      "coordination_records": "project_coordination/"
+    },
+    "immutable_inputs": {
+      "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "committed_increment15_donor_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "preserved_exception_evidence_sha256": "AC19C405385F296750D820624B508A6D1CD8DDE515AB125DA7B02AF4A25182F0",
+      "target_u2_mm": 0.04625080951092959,
+      "donor_increment": 15,
+      "target_increment": 16,
+      "diagnostic_acceptance_threshold": 1e-12,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "phase_upper_bound": 1.0,
+      "unit_projection_penalty": 1.0,
+      "near_equality_fixed_dofs": 43
+    },
+    "execution_limits": {
+      "maximum_software_correction_batches": 1,
+      "maximum_targeted_test_suite_executions": 3,
+      "maximum_total_test_execution_wall_seconds": 300,
+      "maximum_full_case3_diagnostic_executions": 0,
+      "maximum_full_case3_coupled_linear_solves": 0,
+      "maximum_full_case3_residual_assembly_calls": 0,
+      "additional_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138,
+      "automatic_numerical_retry": false,
+      "production_execution": false,
+      "production_artifact_modification": false,
+      "load_target_change": false,
+      "tolerance_relaxation": false,
+      "additional_remeshing": false,
+      "restart_from_diagnostic_arrays": false
+    },
+    "required_software_verification": [
+      "Syntax and compilation checks.",
+      "Five-value assembler interface regression test.",
+      "Multi-iteration Newton control-flow regression test.",
+      "True recurrence versus ordinary accepted successor test.",
+      "Zero-blocking recovery state-persistence test.",
+      "Nonzero directional-derivative and branch-identity tests.",
+      "Feasibility, fixed-DOF and merit-descent rejection tests.",
+      "Missing physical audit evidence fail-closed tests.",
+      "Resource-limit and exception-persistence tests.",
+      "Attempt-specific evidence preservation and final manifest hash verification."
+    ],
+    "acceptance_criteria": [
+      "All demonstrated blocking implementation defects have a traceable correction or a precisely documented unresolved blocker.",
+      "All applicable targeted synthetic regression tests pass.",
+      "The ordinary Newton control flow successfully handles at least three distinct accepted iterations in a small synthetic coupled system.",
+      "The original exception evidence remains byte-identical.",
+      "The production deck, frozen UEL, committed donor, projection law, target and thresholds remain unchanged.",
+      "No full Case 3 numerical diagnostic is executed.",
+      "No PBS submission occurs.",
+      "The current task, session ownership and transaction records are reconciled without replay.",
+      "The corrected script, minimal test evidence and exact hashes are committed and pushed for independent review."
+    ],
+    "subsequent_numerical_attempt": {
+      "authorization_status": "NOT_AUTHORIZED_BY_THIS_RESPONSE",
+      "proposed_maximum_attempts_after_independent_approval": 1,
+      "proposed_maximum_wall_seconds": 1800,
+      "proposed_maximum_coupled_newton_iterations": 100,
+      "proposed_maximum_total_coupled_linear_solves": 200,
+      "proposed_maximum_backtracking_trials_per_iteration": 20,
+      "proposed_maximum_total_backtracking_trials": 1000,
+      "proposed_maximum_total_residual_and_jacobian_assembly_calls": 2000,
+      "proposed_maximum_phase_preflight_iterations": 500,
+      "proposed_maximum_phase_release_batch": 128,
+      "proposed_additional_pbs_submissions": 0
+    }
+  },
+  "next_instruction_to_antigravity": "Do not execute the currently corrected full Case 3 diagnostic. Accept the line-380 dictionary correction but withdraw the claim that it is the sole remaining defect. Independently identified source defects R01 and R02 alone establish that another immediate numerical attempt would be premature. First reconcile the matching review transaction and the stale canonical ACTIVE_TASK/ACTIVE_SESSION ownership records under the existing owner-authorized protocol. Then perform one bounded, narrowly scoped correction batch addressing R01-R10 in the canonical diagnostic and targeted synthetic unit tests. Prioritize assembler return-value unpacking, recurrence bookkeeping, zero-step control flow and branch-aware derivative verification. Do not redesign the constitutive formulation, alter the physical target, relax thresholds or reopen unrelated research. Preserve the existing EXCEPTION evidence with its exact hash and use registered attempt-specific future outputs. Execute at most three targeted synthetic test-suite runs with 300 seconds cumulative test execution time; execute zero full Case 3 assemblies, zero full Case 3 numerical attempts and zero PBS submissions. Preserve cumulative PBS accounting at 138. Commit and push only scoped corrections, tests, coordination records and concise verification evidence. Submit one fresh guarded independent review containing the corrected source hash, exact diff, finding-by-finding dispositions, complete targeted test outputs and confirmed unchanged immutable inputs. Request authorization for exactly one full corrected numerical diagnostic under the original limits only after these software gates pass. If any gate fails, preserve the bounded negative software result and report the exact unresolved defect instead of starting the physical diagnostic. Keep the master goal OPEN.",
+  "instruction": "Correct and synthetically verify the independently demonstrated software defects before spending another numerical attempt. Do not rerun the current script, change the physics, submit PBS jobs or replay an existing bridge transaction.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether deterministic interface, recurrence, zero-step recovery, derivative-branch classification and feasibility defects can be eliminated from the consistent-history coupled Newton diagnostic so that a subsequent bounded numerical experiment genuinely tests same-target coupled equilibrium rather than failing prematurely due to software errors.",
+    "expected_numerical_result": "A corrected and commit-pinned diagnostic implementation with passing targeted synthetic regression tests, preserved predecessor evidence, verified output integrity and unchanged physical inputs, establishing software readiness for one separately reviewed same-target coupled equilibrium attempt. No physical convergence claim is permitted from this software-preflight operation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "The review independently inspected the relevant GitHub source and recorded evidence but did not execute the physical model, reproduce binary hashes, inspect the local Windows bridge runtime or establish current local agent ownership. The newly identified defects are source-level findings, not observed outcomes of an additional numerical run. The proposed correction scope is intentionally expanded beyond the requested one-line change because additional blocking defects were independently demonstrated. No repository files were modified by this review.",
+  "stop_condition": "Stop the bounded software-preflight operation after its registered correction and testing scope is exhausted. Preserve evidence and obtain a matching independent review before any full numerical execution. Master completion remains contingent on the original independently reviewed Method C scientific acceptance criteria.",
+  "goal_complete": false
+}

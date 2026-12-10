@@ -232,26 +232,45 @@ def block_stats(J, i0, i1, j0, j1, name, outd):
 # (tr<=0 Gauss points). A central difference is valid only when the signature is
 # identical on both perturbed states and at x0; otherwise one-sided checks apply.
 def full_sig(uu, dd, ll):
-    bc = branch_counts(uu)
+    # Per-Gauss-point branch MASKS (not aggregate counts): history active/switching
+    # masks, constitutive trace-sign masks, and per-DOF projection class, encoded as
+    # deterministic bytes so that identical aggregate counts with different Gauss-point
+    # membership are correctly distinguished (R04).
+    uf = uu.ravel()
+    parts = []
+    if len(mod['q_eids']) > 0:
+        qc = mod['q_conn']
+        uc_idx = np.stack([np.stack([2 * qc[:, a], 2 * qc[:, a] + 1], axis=1) for a in range(4)], axis=1).reshape(-1, 8)
+        for g_i, (_, nv, gnx, gny, detj, B) in enumerate(mod['q_data']):
+            strain = np.einsum('eij,ej->ei', B, uf[uc_idx])
+            tr = strain[:, 0] + strain[:, 1]; e_pos = np.maximum(tr, 0.0); e12 = 0.5 * strain[:, 2]
+            psi_p = 0.5 * gf.C12_0 * e_pos ** 2 + gf.C33_0 * (strain[:, 0] ** 2 + strain[:, 1] ** 2 + 2.0 * e12 ** 2)
+            hb = hq0[:, g_i]
+            act = psi_p > hb
+            sw = (psi_p <= hb) & (psi_p >= hb - 1e-14 * np.maximum(1.0, np.abs(psi_p)))
+            ts = tr <= 0.0
+            parts.append(act.astype(np.uint8).tobytes())
+            parts.append(sw.astype(np.uint8).tobytes())
+            parts.append(ts.astype(np.uint8).tobytes())
+    if mod['t_data'] is not None:
+        tc = mod['t_conn']; nv, gnx, gny, cj, Bt = mod['t_data']
+        uc_idx = np.stack([np.stack([2 * tc[:, a], 2 * tc[:, a] + 1], axis=1) for a in range(3)], axis=1).reshape(-1, 6)
+        strain = np.einsum('eij,ej->ei', Bt, uf[uc_idx])
+        tr = strain[:, 0] + strain[:, 1]; e_pos = np.maximum(tr, 0.0); e12 = 0.5 * strain[:, 2]
+        psi_p = 0.5 * gf.C12_0 * e_pos ** 2 + gf.C33_0 * (strain[:, 0] ** 2 + strain[:, 1] ** 2 + 2.0 * e12 ** 2)
+        act = psi_p > ht0
+        sw = (psi_p <= ht0) & (psi_p >= ht0 - 1e-14 * np.maximum(1.0, np.abs(psi_p)))
+        ts = tr <= 0.0
+        parts.append(act.astype(np.uint8).tobytes())
+        parts.append(sw.astype(np.uint8).tobytes())
+        parts.append(ts.astype(np.uint8).tobytes())
     zv = dd[pidx] + ll[pidx]
     sig = np.zeros(len(pidx), np.int8); sig[fixed] = 3
     mfree = ~fixed
     sig[mfree & (zv < lower)] = 1
     sig[mfree & (zv > 1.0)] = 2
-    uf = uu.ravel(); kq = 0
-    if len(mod['q_eids']) > 0:
-        qc = mod['q_conn']
-        uc_idx = np.stack([np.stack([2 * qc[:, a], 2 * qc[:, a] + 1], axis=1) for a in range(4)], axis=1).reshape(-1, 8)
-        for g_i, (_, nv, gnx, gny, detj, B) in enumerate(mod['q_data']):
-            st = np.einsum('eij,ej->ei', B, uf[uc_idx])
-            kq += int(np.sum(st[:, 0] + st[:, 1] <= 0.0))
-    kt = 0
-    if mod['t_data'] is not None:
-        tc = mod['t_conn']; Bt = mod['t_data'][4]
-        uc_idx = np.stack([np.stack([2 * tc[:, a], 2 * tc[:, a] + 1], axis=1) for a in range(3)], axis=1).reshape(-1, 6)
-        st = np.einsum('eij,ej->ei', Bt, uf[uc_idx])
-        kt += int(np.sum(st[:, 0] + st[:, 1] <= 0.0))
-    return (tuple(bc.values()), tuple(int(s) for s in sig), kq, kt)
+    parts.append(sig.astype(np.uint8).tobytes())
+    return b''.join(parts)
 
 # History branch classification (replicates the assembly psi_p law; deterministic:
 # active when psi > H15 strictly; equality within roundoff is the switching branch).
@@ -301,7 +320,7 @@ def save():
             return ('nan' if np.isnan(o) else ('inf' if o > 0 else '-inf'))
         return o
     # strict JSON: no NaN/Infinity literals (strict-invalid); nonfinite values stringified
-    (ev / 'increment16_1427568_consistent_coupled_newton.json').write_text(
+    (ev / 'increment16_1427568_consistent_coupled_newton_r2.json').write_text(
         json.dumps(_san(out), indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 wall_deadline = start_wall + LIM['maximum_wall_seconds']
@@ -371,6 +390,7 @@ try:
     out['jacobian_verification'] = kv
     # F02 demonstration: Kdu assembled with the ALREADY-MAXIMIZED trial floor is suppressed
     hq_t, ht_t = gf._update_h_trial(mod, u, hq0, ht0)
+    budget_guard('stageB_trial_assembly')
     assembly_calls[0] += 1
     _, Jtrial, _, _, _ = gf._assemble_monolithic(mod, u, d, lam, lb, hq_t, ht_t, free, pidx, include_kdu=True)
     kv['kdu_suppression_demo'] = {
@@ -380,6 +400,7 @@ try:
     if not kv['kdu_suppression_demo']['kdu_not_suppressed_at_H15_floor']:
         raise RuntimeError('FAIL_COUPLED_JACOBIAN_VERIFICATION: Kdu still suppressed at H15 floor')
     # Residual equivalence: H15-floor residual == explicit trial-history-floor residual
+    budget_guard('stageB_residual_equivalence')
     rC = gf._assemble_monolithic(mod, u, d, lam, lb, hq_t, ht_t, free, pidx, include_kdu=False)[0]
     assembly_calls[0] += 1
     kv['residual_equivalence_H15_floor_vs_explicit_trial'] = float(np.max(np.abs(F0v - rC)))
@@ -406,9 +427,9 @@ try:
         dl_ = rng.standard_normal(npd)
         dirs.append({'id': 'lam_random_%d' % i, 'col_block': 'col_lam',
                      'vector': np.concatenate([np.zeros(nf + npd), dl_ / np.linalg.norm(dl_)])})
-    ddonly = donor_d_clip - x0v[nf:nf + npd]
-    dirs.append({'id': 'phase_only_donor_damage_direction', 'col_block': 'col_d',
-                 'vector': np.concatenate([np.zeros(nf), ddonly / max(float(np.max(np.abs(ddonly))), 1.0), np.zeros(npd)])})
+    dphase = np.where(fixed, 0.0, 1.0)
+    dirs.append({'id': 'phase_unit_free_direction', 'col_block': 'col_d',
+                 'vector': np.concatenate([np.zeros(nf), dphase / np.linalg.norm(dphase), np.zeros(npd)])})
     ROWS = {'row_u': (0, nf), 'row_d': (nf, nf + npd), 'row_lam': (nf + npd, nf + 2 * npd)}
     COLBLK = {'col_u': (0, nf), 'col_d': (nf, nf + npd), 'col_lam': (nf + npd, nf + 2 * npd)}
     RES_SCALE = 1e-3   # scale-aware absolute floor separating well-resolved from near-zero tests
@@ -465,7 +486,7 @@ try:
         if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
             newton_status = 'LINEAR_SOLVE_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; break
         uu, dd, ll = state_from(x)
-        F, Jcur = assemble_c(uu, dd, ll, True)
+        F, Jcur, _, _, _ = assemble_c(uu, dd, ll, True)
         Jcur = Jcur.tocsc()
         if np.any(~np.isfinite(F)):
             newton_status = 'NONFINITE_STATE'; out['status'] = 'FAIL_FEASIBILITY'; save(); break
@@ -479,6 +500,9 @@ try:
         lin_res = float(np.max(np.abs(Jcur @ p + F)))
         Fnorm = float(np.max(np.abs(F)))
         m_prev = 0.5 * float(F @ F)
+        slope = float(F @ (Jcur @ p))
+        if not np.isfinite(slope) or slope >= 0.0:
+            newton_status = 'NON_DESCENT_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
         dblk = x[nf:nf + npd]; pblk = p[nf:nf + npd]
         ratios = np.full(npd, np.inf)
         ratios[pblk > 0] = (upper[pblk > 0] - dblk[pblk > 0]) / pblk[pblk > 0]
@@ -493,6 +517,7 @@ try:
                hashlib.sha256(act_lo.tobytes() + act_up.tobytes()).digest())
         if sig in seen_states:
             newton_status = 'RECURRENT_CYCLE'; out['status'] = 'FAIL_RECURRENT_CYCLE'; save(); break
+        seen_states.add(sig)
         # Safeguarded residual merit (m = 0.5*||F||^2, Armijo c=0.1 with the documented
         # descent surrogate grad_m.p := -||F||^2 for the unsymmetric generalized KKT
         # tangent; a globalization safeguard, not a physical potential) with feasible
@@ -523,9 +548,6 @@ try:
             merit_z = 0.5 * float(Fz @ Fz)
             if merit_z <= m_prev:
                 x = np.concatenate([un.ravel()[free], x_prev[nf:nf + npd], lam_new])
-                seen_states.add((hashlib.sha256(np.round(x, 12).tobytes()).digest(),
-                                 hashlib.sha256(((x[nf:nf + npd] <= lower + 1e-14) & ~fixed).tobytes() +
-                                                 ((x[nf:nf + npd] >= upper - 1e-14) & ~fixed).tobytes()).digest()))
                 step_inf_z = float(np.max(np.abs(x - x_prev)))
                 out['newton_trace'].append({'iteration': it, 'F_combined_inf': float(np.max(np.abs(Fz))),
                                              'F_mechanical_inf': float(np.max(np.abs(Fz[0:nf]))),
@@ -546,6 +568,7 @@ try:
                     newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); break
                 if it % 5 == 0:
                     print('NEWTON', it, 'zero-step resolved merit', merit_z, flush=True)
+                continue
             else:
                 # true zero-length step: recorded, NOT counted as progress; stagnation governs
                 out['newton_trace'].append({'iteration': it, 'F_combined_inf': float(np.max(np.abs(Fz))),
@@ -576,7 +599,7 @@ try:
                 ln[pidx] = lam_refit
                 Fe = assemble_c(un, dn, ln, False)[0]
             m_new = 0.5 * float(Fe @ Fe)
-            armijo = m_new <= m_prev + 0.1 * alpha * (-(Fnorm ** 2))
+            armijo = m_new <= m_prev + 0.1 * alpha * slope
             act_sizes = {'lower_tight': int(np.sum((dn[pidx] <= lower + 1e-14) & ~fixed)),
                          'upper_tight': int(np.sum((dn[pidx] >= upper - 1e-14) & ~fixed)),
                          'interior': int(np.sum(((dn[pidx] > lower + 1e-14) & (dn[pidx] < upper - 1e-14)) & ~fixed)),
@@ -589,9 +612,6 @@ try:
             trial_rows.append(row)
             if armijo:
                 x = np.concatenate([un.ravel()[free], dn[pidx], ln[pidx]])
-                seen_states.add((hashlib.sha256(np.round(x, 12).tobytes()).digest(),
-                                 hashlib.sha256(((x[nf:nf + npd] <= lower + 1e-14) & ~fixed).tobytes() +
-                                                 ((x[nf:nf + npd] >= upper - 1e-14) & ~fixed).tobytes()).digest()))
                 accepted = True; break
             alpha *= 0.5
         if not accepted:
@@ -630,7 +650,9 @@ try:
     out['committed_history_immutable'] = bool(np.array_equal(hq0, z['hq']) and np.array_equal(ht0, z['ht']) and np.array_equal(lb, z['lb']))
     # F04: SIGNED damage / history records against the committed donor (never unsigned max-abs)
     dfin = xfin[nf:nf + npd]
-    out['signed_damage_change_vs_donor'] = {'min': float(np.min(dfin - donor_d_clip)), 'max': float(np.max(dfin - donor_d_clip))}
+    raw_donor_d = z['d'][pidx]
+    out['signed_damage_change_vs_raw_donor'] = {'min': float(np.min(dfin - raw_donor_d)), 'max': float(np.max(dfin - raw_donor_d))}
+    out['signed_damage_change_vs_clipped_donor'] = {'min': float(np.min(dfin - donor_d_clip)), 'max': float(np.max(dfin - donor_d_clip))}
     hfq, hft = gf._update_h_trial(mod, state_from(xfin)[0], hq0, ht0)
     out['signed_history_change_vs_H15'] = {'min': float(min(np.min(hfq - hq0), np.min(hft - ht0))),
                                            'max': float(max(np.max(hfq - hq0), np.max(hft - ht0)))}
@@ -659,7 +681,7 @@ try:
             rf[int(n)] = (float(Ru_f[2 * ix[n]]), 0.0)
         rf[int(nsets['N_RP'][0])] = (0.0, rf2)
         # D3: signed irreversibility against the committed donor (F04)
-        min_dc = out['signed_damage_change_vs_donor']['min']; min_hc = out['signed_history_change_vs_H15']['min']
+        min_dc = out['signed_damage_change_vs_raw_donor']['min']; min_hc = out['signed_history_change_vs_H15']['min']
         # D4: established seven-residual audit with authenticated geometry (F08: no zero-substitution)
         hnew = {}
         for i, e in enumerate(mod['q_eids']):
@@ -691,13 +713,16 @@ try:
                                  'path_integrated_work': 'NOT_ESTABLISHED (no path-integrated channel; endpoint trapezoid only)',
                                  'energy_change_vs_donor_kNmm': (float(de) if de is not None else None),
                                  'energy_defect_kNmm': (float(work_endpoint - de) if (work_endpoint is not None and de is not None) else None),
-                                 'evidence_complete': bool(work_endpoint is not None and de is not None)}
+                                 'path_integrated_established': False,
+                                 'evidence_complete': False}
         out['audit_pass'] = bool(a['pass'])
         if out['status'] == 'COUPLED_RESIDUAL_PASS':
             if not a['pass']:
                 out['status'] = 'FAIL_FULL_AUDIT'; out['audit_failure'] = 'seven-residual audit'
             elif not energy_complete or de is None:
                 out['status'] = 'COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE'   # F08: missing evidence is not a pass
+            elif not out['external_work']['evidence_complete']:
+                out['status'] = 'COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE'; out['audit_failure'] = 'external work evidence incomplete (path-integrated work not established)'
             elif min_dc < -1e-7 or min_hc < -1e-7:
                 out['status'] = 'FAIL_FULL_AUDIT'; out['audit_failure'] = 'signed irreversibility violation vs committed donor'
             elif out['phase_lower_violation_max'] > THR or out['phase_upper_violation_max'] > THR:
@@ -706,7 +731,7 @@ try:
                 out['status'] = 'COUPLED_PASS_DIAGNOSTIC_PENDING_REVIEW'
                 cand = dict(final_damage=dd.copy(), final_displacement=uu.copy(), final_multiplier=ll.copy(),
                             phase_lower=lower, phase_upper=upper, donor_damage_clipped=donor_d_clip)
-                np.savez_compressed(ev / 'increment16_1427568_consistent_coupled_newton_DIAGNOSTIC_ONLY.npz',
+                np.savez_compressed(ev / 'increment16_1427568_consistent_coupled_newton_r2_DIAGNOSTIC_ONLY.npz',
                                     **cand, phase_index=np.arange(len(pidx)), final_node=nodes_p,
                                     newton_iterations=len(out['newton_trace']))
                 out['candidate_arrays'] = {k: ahash(vv) for k, vv in cand.items()}
@@ -720,8 +745,8 @@ try:
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(1, 2, figsize=(14, 4.5))
-        its = [t['iteration'] for t in out['newton_trace']]
-        cm = [t['F_combined_inf'] for t in out['newton_trace']]
+        its = [t['iteration'] for t in out['newton_trace'] if 'F_combined_inf' in t]
+        cm = [t['F_combined_inf'] for t in out['newton_trace'] if 'F_combined_inf' in t]
         def _series(key):
             return [t[key] for t in out['newton_trace'] if key in t]
         me = _series('F_mechanical_inf'); ps = _series('F_phase_stationarity_inf'); pj = _series('F_projection_inf')
@@ -777,10 +802,10 @@ try:
         'artifacts': {},
     }
     manifest['artifacts']['diagnostic_script'] = sha('scripts/validation/diagnose_1427568_consistent_coupled_newton.py')
-    manifest['artifacts']['evidence_json'] = sha(ev / 'increment16_1427568_consistent_coupled_newton.json')
+    manifest['artifacts']['evidence_json'] = sha(ev / 'increment16_1427568_consistent_coupled_newton_r2.json')
     for f in (out.get('figures') or []):
         manifest['artifacts'][f] = sha(ev / f)
-    npz = ev / 'increment16_1427568_consistent_coupled_newton_DIAGNOSTIC_ONLY.npz'
+    npz = ev / 'increment16_1427568_consistent_coupled_newton_r2_DIAGNOSTIC_ONLY.npz'
     if npz.exists():
         manifest['artifacts']['diagnostic_arrays_npz'] = sha(npz)
     (ev / 'increment16_1427568_consistent_coupled_newton_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
@@ -798,6 +823,8 @@ except ExecutionLimit as e:
     out['status'] = 'FAIL_EXECUTION_LIMIT'; out['execution_limit_which'] = e.which
 except Exception as e:
     out['status'] = 'EXCEPTION'; out['error'] = repr(e)
+    import traceback
+    out['traceback'] = traceback.format_exc()
 finally:
     out['elapsed_seconds'] = time.monotonic() - start_wall
     out['cpu_seconds'] = time.process_time()
