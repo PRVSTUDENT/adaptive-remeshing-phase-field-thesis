@@ -1,0 +1,60 @@
+{
+  "operation_id": "METHOD-C-CASE3-EXACT-PHYSICAL-RELEASE-BINDING-20261211-013",
+  "authorized_by_review": "HND-METHODC-CASE3-PHYSICAL-STAGEAB-RELEASE-20261211-001",
+  "review_decision": "INSUFFICIENT_EVIDENCE",
+  "review_action": "CONTINUE",
+  "activation_utc": "2026-12-11T17:20:31Z",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+  "limits": {
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_suite_invocations": 1,
+    "maximum_seconds_per_suite": 120,
+    "maximum_cumulative_test_process_seconds": 120,
+    "maximum_concurrent_suites": 1,
+    "maximum_operation_elapsed_seconds": 1200,
+    "physical_stage_ab_attempts": 0,
+    "stage_c_attempts": 0,
+    "abaqus_runs": 0,
+    "pbs_submissions": 0
+  },
+  "consumed": {
+    "implementation_batches": 1,
+    "synthetic_suite_invocations": 1,
+    "test_process_seconds": 3.53,
+    "physical_stage_ab_attempts": 0,
+    "stage_c_attempts": 0,
+    "abaqus_runs": 0,
+    "pbs_submissions": 0
+  },
+  "suite_invocations": [
+    {
+      "suite": "suite_1",
+      "test": "tests/unit/test_mode1_f02b_cleanup_and_manifest_schema.ps1",
+      "exit_code": 0,
+      "checks": "F02B_CLEANUP source correction + containment positive path + complete production manifest schema (8 immutable bindings + Stage A/B-only limits)",
+      "start_utc": "2026-12-11T17:29:03.1212845Z",
+      "finish_utc": "2026-12-11T17:29:06.6470889Z",
+      "elapsed_seconds": 3.53
+    }
+  ],
+  "F02B_CLEANUP_status": "RESOLVED",
+  "F02B_CLEANUP_note": "Assignment failure now terminates the unassigned suspended child on its own native handle, checks the TerminateProcess result, and performs a bounded 5000 ms wait before throwing. ResumeThread return is checked with the decimal sentinel 4294967295 (with signed -1 fallback) because PowerShell parses the hex literal 0xFFFFFFFF as signed -1. started=true is set before assignment so the finally-block cleanup covers a created-but-unassigned child. Owned process/thread handles are retained until cleanup is confirmed.",
+  "residual_limitation_documented": true,
+  "residual_limitation_note": "Suspended creation followed by assignment is not atomic creation-time Job Object association; abrupt wrapper termination between CreateProcess(CREATE_SUSPENDED) and AssignProcessToJobObject can leave a suspended (non-executing) process. Documented in the helper comment and reconciled before any subsequent attempt.",
+  "new_source_hashes": {
+    "scripts/validation/Invoke-BoundedAgyProcess.ps1": "9B9CAF78FEC8110D46F74C624259D54C93D094730904E2D1F32C9E32FE49A5FE",
+    "tests/unit/test_mode1_f02b_cleanup_and_manifest_schema.ps1": "86B4A05734E1F9E7128556B508BB1E7F459507FF2E4308D3901758189A9EE02F"
+  },
+  "release_artifacts": {
+    "release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_001.release-manifest.json",
+    "candidate_definition": "project_coordination/candidate_definitions/method_c_case3_local_stageab_20261211_001.json"
+  },
+  "remaining_physical_release_prerequisites": [
+    "Independent dispatcher-signed Ed25519 APPROVE receipt for the exact executable release (fills review_handoff_id and authorization_expiry_utc).",
+    "Workspace reconciliation: materialize the F02B/F02B_CLEANUP wrapper, candidate definition, manifest, and dispatcher into D:\\Master thesis\\methodc-local-97f8c363f.",
+    "Establish and hash-verify the staged MODE1_INPUT_DIR (D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013) containing all eight immutable inputs.",
+    "Dependency closure: verify numpy/scipy availability and versions in the Python313 interpreter, including native (compiled) dependencies.",
+    "Fresh exclusive output directory and reservation identity establishment at launch."
+  ],
+  "disposition": "COMPLETE_PREPARATION_ONLY_PHYSICAL_EXECUTION_NOT_AUTHORIZED"
+}

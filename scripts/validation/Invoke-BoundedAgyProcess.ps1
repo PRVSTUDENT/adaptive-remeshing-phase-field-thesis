@@ -127,6 +127,8 @@ public static class SuspendedProc {
     public static extern uint WaitForSingleObject(IntPtr h, uint ms);
     [DllImport("kernel32.dll", SetLastError=true)]
     public static extern bool GetExitCodeProcess(IntPtr h, out uint code);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    public static extern bool TerminateProcess(IntPtr hProcess, uint uExitCode);
     [DllImport("kernel32.dll")]
     public static extern bool CloseHandle(IntPtr h);
 }
@@ -211,11 +213,37 @@ function Invoke-BoundedAgyProcess {
     try {
         if ($EnableContainment -and $job -ne [IntPtr]::Zero) {
             # F02B: launch suspended, assign to the Job Object before any code runs, then resume.
+            # Residual limitation (documented): suspended creation followed by assignment is NOT
+            # atomic creation-time Job Object association. Abrupt wrapper termination between
+            # CreateProcess(CREATE_SUSPENDED) and AssignProcessToJobObject can leave a suspended
+            # process behind; it cannot execute the workload, and it is reconciled before any
+            # subsequent attempt, but it is not impossible. No owned process/thread handle is
+            # closed before the corresponding termination and bounded wait have been confirmed.
             $suspended = Start-SuspendedContainedProcess -FilePath $FilePath -ArgumentList $ArgumentList -WorkingDirectory $WorkingDirectory
-            $assigned = [KillOnCloseJob]::AssignProcessToJobObject($job, $suspended.ProcessHandle)
-            if (-not $assigned) { throw 'CONTAINMENT_ASSIGN_FAILED' }
-            [void][SuspendedProc]::ResumeThread($suspended.ThreadHandle)
             $started = $true
+            $assigned = [KillOnCloseJob]::AssignProcessToJobObject($job, $suspended.ProcessHandle)
+            if (-not $assigned) {
+                # F02B_CLEANUP: terminate the unassigned suspended child on its own native handle,
+                # check the terminate result, and wait (bounded) for it to actually exit before
+                # surfacing the assignment failure. CloseHandle is not called until cleanup is
+                # confirmed (the finally block retains the owned handles).
+                $termOk = [SuspendedProc]::TerminateProcess($suspended.ProcessHandle, 1)
+                $termErr = if ($termOk) { 0 } else { [System.Runtime.InteropServices.Marshal]::GetLastWin32Error() }
+                [void][SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 5000)
+                throw ('CONTAINMENT_ASSIGN_FAILED' + $(if ($termOk) { '' } else { ':TERMINATE_ERR_' + $termErr }))
+            }
+            $resumeResult = [SuspendedProc]::ResumeThread($suspended.ThreadHandle)
+            # ResumeThread returns the previous suspend count on success and (DWORD)-1 = 0xFFFFFFFF
+            # on failure. PowerShell parses the hex literal 0xFFFFFFFF as signed Int32 -1, so the
+            # sentinel is expressed as its decimal UInt32 value 4294967295 (with a signed -1 fallback).
+            if ($resumeResult -eq 4294967295 -or $resumeResult -eq -1) {
+                # A suspended thread that cannot be resumed is deterministically terminated on its
+                # own handle and awaited before surfacing the resume failure.
+                $termOk = [SuspendedProc]::TerminateProcess($suspended.ProcessHandle, 1)
+                $termErr = if ($termOk) { 0 } else { [System.Runtime.InteropServices.Marshal]::GetLastWin32Error() }
+                [void][SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 5000)
+                throw ('CONTAINMENT_RESUME_FAILED' + $(if ($termOk) { '' } else { ':TERMINATE_ERR_' + $termErr }))
+            }
             try { $proc = [Diagnostics.Process]::GetProcessById($suspended.ProcessId) } catch { $proc = $null }
             if ($null -ne $proc) { & $OnStarted $proc.Id | Out-Null }
             $pump=[AgyProcessPumpV3]::new(); $pump.StartStreams($suspended.StdoutStream, $suspended.StderrStream, $suspended.StdinStream, $InputText)
