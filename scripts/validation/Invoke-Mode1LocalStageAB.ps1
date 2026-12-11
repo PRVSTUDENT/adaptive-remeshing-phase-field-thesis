@@ -198,7 +198,9 @@ function Invoke-Mode1LocalStageAB {
         [string]$EvidenceManifestPath = 'result_manifest.json',
         [string]$ReservationDirectory = '',
         [string]$AuthorizationExpiryUtc = '',
-        [hashtable]$ManifestBinding = @{}
+        [hashtable]$ManifestBinding = @{},
+        [switch]$RequireManifestBinding,
+        [switch]$EnableContainment
     )
 
     # ---- 0. Parameter / identity syntax validation (deterministic, not fail-closed gate) ----
@@ -211,22 +213,35 @@ function Invoke-Mode1LocalStageAB {
     $base = New-Mode1LocalResult -AttemptId $AttemptId -OperationId $OperationId -SourceCommit $SourceCommit -Stage 'START' -FailureReason ''
 
     # ---- 0a. Manifest binding enforcement (production mode, F01) ----
-    # When a binding is supplied, every execution-critical parameter must equal the authenticated
-    # manifest, so a direct function call cannot silently substitute a different command.
+    # In production mode the binding is mandatory and complete: every execution-critical parameter
+    # must equal the authenticated manifest. A direct call cannot bypass it with an empty or partial
+    # binding, and argument arrays are compared element-by-element.
     function Test-ManifestBinding {
-        param([hashtable]$Binding)
+        param([hashtable]$Binding, [bool]$RequireComplete = $false)
+        if ($RequireComplete -and (-not $Binding -or $Binding.Count -eq 0)) { return 'EMPTY_BINDING' }
         if (-not $Binding -or $Binding.Count -eq 0) { return '' }
+        if ($RequireComplete) {
+            $required = @('attempt_id','operation_id','source_commit','output_directory','file_path','argument_list','workspace','working_directory','python_path','review_handoff_id','environment','timeout_seconds','immutable_bindings','witness_paths','expected_scientific_status','evidence_json_path','evidence_manifest_path','reservation_directory','authorization_expiry_utc')
+            $missing = @()
+            foreach ($k in $required) { if (-not $Binding.ContainsKey($k)) { $missing += $k } }
+            if ($missing.Count -gt 0) { return ('MISSING_FIELD:' + ($missing -join ',')) }
+        }
         $mismatches = @()
+        if ($Binding.ContainsKey('operation_id') -and ([string]$OperationId -cne [string]$Binding['operation_id'])) { $mismatches += 'operation_id' }
         if ($Binding.ContainsKey('file_path') -and ([string]$FilePath -cne [string]$Binding['file_path'])) { $mismatches += 'file_path' }
         if ($Binding.ContainsKey('argument_list')) {
             $boundArgs = @($Binding['argument_list'])
-            if (($ArgumentList.Count -ne $boundArgs.Count) -or (($ArgumentList -join "`n") -cne ($boundArgs -join "`n"))) { $mismatches += 'argument_list' }
+            $eq = ($ArgumentList.Count -eq $boundArgs.Count)
+            if ($eq) { for ($i = 0; $i -lt $ArgumentList.Count; $i++) { if ($ArgumentList[$i] -cne $boundArgs[$i]) { $eq = $false; break } } }
+            if (-not $eq) { $mismatches += 'argument_list' }
         }
         if ($Binding.ContainsKey('working_directory') -and ([string]$WorkingDirectory -cne [string]$Binding['working_directory'])) { $mismatches += 'working_directory' }
         if ($Binding.ContainsKey('source_commit') -and ([string]$SourceCommit -cne [string]$Binding['source_commit'])) { $mismatches += 'source_commit' }
         if ($Binding.ContainsKey('output_directory') -and ([string]$OutputDirectory -cne [string]$Binding['output_directory'])) { $mismatches += 'output_directory' }
         if ($Binding.ContainsKey('attempt_id') -and ([string]$AttemptId -cne [string]$Binding['attempt_id'])) { $mismatches += 'attempt_id' }
         if ($Binding.ContainsKey('workspace') -and ([string]$Workspace -cne [string]$Binding['workspace'])) { $mismatches += 'workspace' }
+        if ($Binding.ContainsKey('python_path') -and ([string]$PythonPath -cne [string]$Binding['python_path'])) { $mismatches += 'python_path' }
+        if ($Binding.ContainsKey('review_handoff_id') -and ([string]$ReviewHandoffId -cne [string]$Binding['review_handoff_id'])) { $mismatches += 'review_handoff_id' }
         if ($Binding.ContainsKey('timeout_seconds') -and ([string]$TimeoutSeconds -cne [string]$Binding['timeout_seconds'])) { $mismatches += 'timeout_seconds' }
         if ($Binding.ContainsKey('expected_scientific_status') -and ([string]$ExpectedScientificStatus -cne [string]$Binding['expected_scientific_status'])) { $mismatches += 'expected_scientific_status' }
         if ($Binding.ContainsKey('evidence_json_path') -and ([string]$EvidenceJsonPath -cne [string]$Binding['evidence_json_path'])) { $mismatches += 'evidence_json_path' }
@@ -244,12 +259,29 @@ function Invoke-Mode1LocalStageAB {
                 if (-not $eq) { $mismatches += 'immutable_bindings' }
             }
         }
-        if ($mismatches.Count -gt 0) { return ($mismatches -join ',') }
+        if ($Binding.ContainsKey('witness_paths')) {
+            $bw = @($Binding['witness_paths']); $aw = @($WitnessPaths)
+            $eq = ($bw.Count -eq $aw.Count)
+            if ($eq) { for ($i = 0; $i -lt $bw.Count; $i++) { if ([string]$bw[$i] -cne [string]$aw[$i]) { $eq = $false; break } } }
+            if (-not $eq) { $mismatches += 'witness_paths' }
+        }
+        if ($Binding.ContainsKey('environment')) {
+            $benv = $Binding['environment']
+            $be = @{}
+            if ($benv -is [System.Collections.IDictionary]) {
+                foreach ($k in @($benv.Keys)) { $be[$k] = [string]$benv[$k] }
+            } else {
+                foreach ($p in @($benv.PSObject.Properties)) { $be[$p.Name] = [string]$p.Value }
+            }
+            if ($be.Count -ne $Environment.Count) { $mismatches += 'environment' }
+            else { foreach ($k in $be.Keys) { if (-not $Environment.ContainsKey($k) -or ([string]$Environment[$k] -cne $be[$k])) { $mismatches += 'environment'; break } } }
+        }
+        if ($mismatches.Count -gt 0) { return ('MISMATCH:' + ($mismatches -join ',')) }
         return ''
     }
-    $bindingMismatch = Test-ManifestBinding -Binding $ManifestBinding
+    $bindingMismatch = Test-ManifestBinding -Binding $ManifestBinding -RequireComplete $RequireManifestBinding
     if ($bindingMismatch) {
-        $base.stage = 'IDENTITY'; $base.failure_reason = ('MANIFEST_BINDING_MISMATCH:' + $bindingMismatch)
+        $base.stage = 'IDENTITY'; $base.failure_reason = ('MANIFEST_BINDING_INVALID:' + $bindingMismatch)
         return $base
     }
 
@@ -443,7 +475,7 @@ function Invoke-Mode1LocalStageAB {
     $launchFailure = ''
     try {
         $childResult = Invoke-BoundedAgyProcess -FilePath $FilePath -ArgumentList $ArgumentList `
-            -WorkingDirectory $WorkingDirectory -TimeoutSeconds $TimeoutSeconds
+            -WorkingDirectory $WorkingDirectory -TimeoutSeconds $TimeoutSeconds -EnableContainment:$EnableContainment
     } catch {
         # Launch/exception interruption: preserve failure evidence, never authenticate.
         $launchFailure = $_.Exception.Message
@@ -488,17 +520,33 @@ function Invoke-Mode1LocalStageAB {
     $manifestPath = Join-Path $OutputDirectory $EvidenceManifestPath
     $evidence = $null; $evidenceError = ''
     $manifestPresent = $false; $manifestHashMatch = $false
-    $evidenceImmutableFinal = $null
+    $evidenceImmutableFinal = $null; $evidenceImmutableFinalMissing = $false; $evidenceImmutableFinalNotBool = $false
+    $evidencePathEmpty = $false; $evidencePathContained = $true
+    $outFullDir = [System.IO.Path]::GetFullPath($outFull).TrimEnd('\') + '\'
 
-    if (-not (Test-Path -LiteralPath $evidencePath)) {
-        $evidenceError = 'EVIDENCE_MISSING'
+    if ([string]::IsNullOrWhiteSpace($EvidenceJsonPath)) {
+        $evidencePathEmpty = $true
     } else {
-        try { $evidence = Get-Content -Raw -LiteralPath $evidencePath | ConvertFrom-Json }
-        catch { $evidenceError = 'EVIDENCE_MALFORMED' }
+        $evidenceFull = [System.IO.Path]::GetFullPath($evidencePath)
+        $evidencePathContained = $evidenceFull.StartsWith($outFullDir, [System.StringComparison]::OrdinalIgnoreCase)
+        if (-not $evidencePathContained) {
+            $evidenceError = ''
+        } elseif (-not (Test-Path -LiteralPath $evidencePath -PathType Leaf)) {
+            $evidenceError = 'EVIDENCE_MISSING'
+        } else {
+            try { $evidence = Get-Content -Raw -LiteralPath $evidencePath | ConvertFrom-Json }
+            catch { $evidenceError = 'EVIDENCE_MALFORMED' }
+        }
     }
     if ($evidence -ne $null) {
         $prop = $evidence.PSObject.Properties['immutable_inputs_unchanged_final']
-        if ($prop) { $evidenceImmutableFinal = [bool]$prop.Value }
+        if ($prop -and $prop.Value -is [bool]) {
+            $evidenceImmutableFinal = $prop.Value
+        } elseif ($prop -and -not ($prop.Value -is [bool])) {
+            $evidenceImmutableFinalNotBool = $true
+        } else {
+            $evidenceImmutableFinalMissing = $true
+        }
     }
     $manifestPathEmpty = $false; $manifestPathContained = $true
     if ([string]::IsNullOrWhiteSpace($EvidenceManifestPath)) {
@@ -542,8 +590,16 @@ function Invoke-Mode1LocalStageAB {
         $failureReason = 'EVIDENCE_MISSING'
     } elseif ($evidenceError -eq 'EVIDENCE_MALFORMED') {
         $failureReason = 'EVIDENCE_MALFORMED'
+    } elseif ($evidencePathEmpty) {
+        $failureReason = 'EVIDENCE_PATH_EMPTY'
+    } elseif (-not $evidencePathContained) {
+        $failureReason = 'EVIDENCE_PATH_OUTSIDE_OUTPUT'
     } elseif ($evidenceStatus -ne $ExpectedScientificStatus) {
         $failureReason = 'EVIDENCE_STATUS_NONPASSING'
+    } elseif ($evidenceImmutableFinalMissing) {
+        $failureReason = 'DIAGNOSTIC_IMMUTABLE_FINAL_MISSING'
+    } elseif ($evidenceImmutableFinalNotBool) {
+        $failureReason = 'DIAGNOSTIC_IMMUTABLE_FINAL_NOT_BOOL'
     } elseif ($null -ne $evidenceImmutableFinal -and -not $evidenceImmutableFinal) {
         $failureReason = 'DIAGNOSTIC_IMMUTABLE_FINAL_FALSE'
     } elseif ($manifestPathEmpty) {
@@ -560,12 +616,16 @@ function Invoke-Mode1LocalStageAB {
         path = $evidencePath
         status = $evidenceStatus
         expected_status = $ExpectedScientificStatus
+        evidence_path_empty = [bool]$evidencePathEmpty
+        evidence_path_contained = [bool]$evidencePathContained
         manifest_path = $manifestPath
         manifest_path_empty = [bool]$manifestPathEmpty
         manifest_path_contained = [bool]$manifestPathContained
         manifest_present = [bool]$manifestPresent
         manifest_hash_match = [bool]$manifestHashMatch
         immutable_inputs_unchanged_final = $evidenceImmutableFinal
+        immutable_inputs_unchanged_final_missing = [bool]$evidenceImmutableFinalMissing
+        immutable_inputs_unchanged_final_not_bool = [bool]$evidenceImmutableFinalNotBool
     }
 
     if ($failureReason -eq '') {
@@ -666,12 +726,15 @@ function Invoke-Mode1LocalStageABFromManifest {
     # F01: build the authenticated binding and pass it through; the core enforces equality.
     $binding = @{
         attempt_id = [string]$m.attempt_id
+        operation_id = [string]$m.operation_id
         source_commit = [string]$m.source_commit
         output_directory = [string]$m.output_directory
         file_path = [string]$m.file_path
         argument_list = @($m.argument_list)
         workspace = $ws
         working_directory = [string]$m.working_directory
+        python_path = $PythonPath
+        review_handoff_id = [string]$m.review_handoff_id
         timeout_seconds = [string]([int]$m.timeout_seconds)
         expected_scientific_status = [string]$m.expected_scientific_status
         evidence_json_path = [string]$m.evidence_json_path
@@ -679,6 +742,7 @@ function Invoke-Mode1LocalStageABFromManifest {
         reservation_directory = [string]$m.reservation_directory
         authorization_expiry_utc = [string]$m.authorization_expiry_utc
         immutable_bindings = $immutable
+        witness_paths = $witness
         environment = $env
     }
 
@@ -702,7 +766,9 @@ function Invoke-Mode1LocalStageABFromManifest {
         -EvidenceManifestPath ([string]$m.evidence_manifest_path) `
         -ReservationDirectory ([string]$m.reservation_directory) `
         -AuthorizationExpiryUtc ([string]$m.authorization_expiry_utc) `
-        -ManifestBinding $binding
+        -ManifestBinding $binding `
+        -RequireManifestBinding `
+        -EnableContainment
 }
 
 # CLI entry (only when invoked as a script with a release manifest; never on dot-source).

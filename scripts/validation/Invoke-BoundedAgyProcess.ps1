@@ -52,6 +52,35 @@ public sealed class AgyProcessPumpV3 {
 }
 '@
 }
+if(-not ('KillOnCloseJob' -as [type])) {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class KillOnCloseJob {
+    [StructLayout(LayoutKind.Sequential)]
+    public struct JOBOBJECT_BASIC_LIMIT_INFORMATION {
+        public long PerProcessUserTimeLimit;
+        public long PerJobUserTimeLimit;
+        public uint LimitFlags;
+        public ulong MinimumWorkingSetSize;
+        public ulong MaximumWorkingSetSize;
+        public uint ActiveProcessLimit;
+        public ulong Affinity;
+        public uint PriorityClass;
+        public uint SchedulingClass;
+    }
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode)]
+    public static extern IntPtr CreateJobObject(IntPtr lpJobAttributes, string lpName);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    public static extern bool SetInformationJobObject(IntPtr hJob, int JobObjectInfoClass, IntPtr lpJobObjectInfo, uint cbJobObjectInfoLength);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    public static extern bool AssignProcessToJobObject(IntPtr hJob, IntPtr hProcess);
+    [DllImport("kernel32.dll")]
+    public static extern bool CloseHandle(IntPtr hObject);
+}
+'@
+}
+
 function Invoke-BoundedAgyProcess {
     [CmdletBinding()]
     param(
@@ -64,7 +93,8 @@ function Invoke-BoundedAgyProcess {
         [scriptblock]$ProgressProbe={ $false },
         [int]$NoProgressSeconds=0, [int]$StatusIntervalSeconds=30,
         [string]$OutputLogPath='', [scriptblock]$OnOutput={param($Chunk)},
-        [int]$InactivityTimeoutSeconds=0
+        [int]$InactivityTimeoutSeconds=0,
+        [switch]$EnableContainment
     )
     $quoted=foreach($arg in $ArgumentList){ '"'+([regex]::Replace(([regex]::Replace($arg,'(\\*)"','$1$1\"')),'(\\+)$','$1$1'))+'"' }
     $info=[Diagnostics.ProcessStartInfo]::new()
@@ -84,8 +114,28 @@ function Invoke-BoundedAgyProcess {
             [IO.File]::WriteAllText(($OutputLogPath+$suffix),'',[Text.UTF8Encoding]::new($false))
         }
     }
+    $job = [IntPtr]::Zero
+    if ($EnableContainment) {
+        $job = [KillOnCloseJob]::CreateJobObject([IntPtr]::Zero, $null)
+        if ($job -eq [IntPtr]::Zero) { throw 'CONTAINMENT_JOB_CREATE_FAILED' }
+        $limit = New-Object 'KillOnCloseJob+JOBOBJECT_BASIC_LIMIT_INFORMATION'
+        $limit.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+        $size = [System.Runtime.InteropServices.Marshal]::SizeOf($limit)
+        $ptr = [System.Runtime.InteropServices.Marshal]::AllocHGlobal($size)
+        try {
+            [System.Runtime.InteropServices.Marshal]::StructureToPtr($limit, $ptr, $false)
+            $ok = [KillOnCloseJob]::SetInformationJobObject($job, 2, $ptr, [uint32]$size)
+        } finally {
+            [System.Runtime.InteropServices.Marshal]::FreeHGlobal($ptr)
+        }
+        if (-not $ok) { [KillOnCloseJob]::CloseHandle($job) | Out-Null; $job = [IntPtr]::Zero; throw 'CONTAINMENT_JOB_CONFIGURE_FAILED' }
+    }
     try {
         [void]$proc.Start(); $started=$true
+        if ($EnableContainment -and $job -ne [IntPtr]::Zero) {
+            $assigned = [KillOnCloseJob]::AssignProcessToJobObject($job, $proc.Handle)
+            if (-not $assigned) { throw 'CONTAINMENT_ASSIGN_FAILED' }
+        }
         & $OnStarted $proc.Id | Out-Null
         $pump=[AgyProcessPumpV3]::new(); $pump.Start($proc,$InputText)
         while($true) {
@@ -146,6 +196,7 @@ function Invoke-BoundedAgyProcess {
             [IO.File]::WriteAllText(($OutputLogPath+'.process.json'),($capture|ConvertTo-Json),[Text.UTF8Encoding]::new($false))
         }
         $proc.Dispose()
+        if ($job -ne [IntPtr]::Zero) { [KillOnCloseJob]::CloseHandle($job) | Out-Null; $job = [IntPtr]::Zero }
     }
     if($failure){throw $failure}
     [pscustomobject]@{ExitCode=$exitCode;NativeExitCode=$nativeExitCode;TimedOut=[bool]$reason;StopReason=$(if($reason){$reason}else{'PROCESS_EXIT'});Stdout=$out.ToString();Stderr=$err.ToString();ReaderError=$(if($pump){[string]$pump.ReadError}else{''});Output=($out.ToString()+"`r`n"+$err.ToString());DurationSeconds=$clock.Elapsed.TotalSeconds}

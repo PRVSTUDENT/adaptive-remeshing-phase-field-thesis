@@ -215,6 +215,26 @@ $ev = @{ status = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW'; immutable_inputs_unc
 exit 0
 '@
 
+Write-Text (Join-Path $binDir 'child_imm_missing.ps1') @'
+$out = $env:MODE1_OUTPUT_DIR
+$ev = @{ status = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW' }
+[System.IO.File]::WriteAllText((Join-Path $out 'result.json'), ($ev | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
+$h = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $out 'result.json')).Hash.ToLower()
+$man = @{ evidence_json_sha256 = $h; status = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW' }
+[System.IO.File]::WriteAllText((Join-Path $out 'result_manifest.json'), ($man | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
+exit 0
+'@
+
+Write-Text (Join-Path $binDir 'child_imm_string.ps1') @'
+$out = $env:MODE1_OUTPUT_DIR
+$ev = @{ status = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW'; immutable_inputs_unchanged_final = 'true' }
+[System.IO.File]::WriteAllText((Join-Path $out 'result.json'), ($ev | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
+$h = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $out 'result.json')).Hash.ToLower()
+$man = @{ evidence_json_sha256 = $h; status = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW' }
+[System.IO.File]::WriteAllText((Join-Path $out 'result_manifest.json'), ($man | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
+exit 0
+'@
+
 # --- immutable input + witness fixtures ----------------------------------------------
 $immA = Join-Path $checkout 'imm_input_a.txt'
 $immB = Join-Path $checkout 'imm_input_b.txt'
@@ -382,7 +402,7 @@ try {
     $badBinding = @{ file_path = (Join-Path $binDir 'child_nonzero.ps1') }
     $r = Invoke-Test -ws $wsValid -attempt ('A11-' + [guid]::NewGuid().ToString('N')) -outDir (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -childName 'child_pass.ps1' -extra @{ ManifestBinding = $badBinding }
     Assert (-not $r.binding_authenticated) '11: mismatched manifest binding must not authenticate'
-    Assert ($r.failure_reason -like 'MANIFEST_BINDING_MISMATCH*') ('11: reason=' + $r.failure_reason)
+    Assert ($r.failure_reason -like 'MANIFEST_BINDING_INVALID*') ('11: reason=' + $r.failure_reason)
     $passCount += 1
 
     # ---- Check 12: mandatory evidence manifest (F03) --------------------------------
@@ -396,7 +416,42 @@ try {
     Assert ($r.failure_reason -eq 'EVIDENCE_MANIFEST_MISSING') ('12c: reason=' + $r.failure_reason)
     $passCount += 3
 
-    Write-Output ("PASS: " + $passCount + " synthetic wrapper checks passed (authorization, expiry, replay, reservation, output-dir, timeout descendant kill, interruption, mutation, malformed/nonpassing evidence, terminal evidence, manifest binding, mandatory evidence manifest)")
+    # ---- Check 13: mandatory complete manifest binding (F01) ------------------------
+    $r = Invoke-Mode1LocalStageAB -AttemptId ('A13A-' + [guid]::NewGuid().ToString('N')) -OperationId $op -SourceCommit $commit -OutputDirectory (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -FilePath $powershell -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $binDir 'child_pass.ps1')) -Workspace $wsValid -WorkingDirectory $binDir -PythonPath $python -RequireManifestBinding
+    Assert ($r.failure_reason -eq 'MANIFEST_BINDING_INVALID:EMPTY_BINDING') ('13a empty binding: reason=' + $r.failure_reason)
+
+    $r = Invoke-Mode1LocalStageAB -AttemptId ('A13B-' + [guid]::NewGuid().ToString('N')) -OperationId $op -SourceCommit $commit -OutputDirectory (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -FilePath $powershell -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $binDir 'child_pass.ps1')) -Workspace $wsValid -WorkingDirectory $binDir -PythonPath $python -RequireManifestBinding -ManifestBinding @{ file_path = $powershell }
+    Assert ($r.failure_reason -like 'MANIFEST_BINDING_INVALID:MISSING_FIELD*') ('13b partial binding: reason=' + $r.failure_reason)
+
+    $a13c = 'A13C-' + [guid]::NewGuid().ToString('N')
+    $o13c = Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))
+    $arg13c = @('-NoProfile','-ExecutionPolicy','Bypass','-File',(Join-Path $binDir 'child_pass.ps1'))
+    $fullBinding = @{
+        attempt_id = $a13c; operation_id = $op; source_commit = $commit
+        output_directory = $o13c; file_path = $powershell; argument_list = $arg13c
+        workspace = $wsValid; working_directory = $binDir; python_path = $python
+        review_handoff_id = ''; environment = @{}; timeout_seconds = '600'
+        immutable_bindings = @(); witness_paths = @()
+        expected_scientific_status = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW'
+        evidence_json_path = 'result.json'; evidence_manifest_path = 'result_manifest.json'
+        reservation_directory = ''; authorization_expiry_utc = ''
+    }
+    $r = Invoke-Mode1LocalStageAB -AttemptId $a13c -OperationId $op -SourceCommit $commit -OutputDirectory $o13c -FilePath $powershell -ArgumentList $arg13c -Workspace $wsValid -WorkingDirectory $binDir -PythonPath $python -RequireManifestBinding -ManifestBinding $fullBinding
+    Assert ($r.binding_authenticated) ('13c complete binding: reason=' + $r.failure_reason)
+    $passCount += 3
+
+    # ---- Check 14: strict evidence validation (F03) ---------------------------------
+    $r = Invoke-Test -ws $wsValid -attempt ('A14A-' + [guid]::NewGuid().ToString('N')) -outDir (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -childName 'child_pass.ps1' -extra @{ EvidenceJsonPath = '..\escape.json' }
+    Assert ($r.failure_reason -eq 'EVIDENCE_PATH_OUTSIDE_OUTPUT') ('14a evidence path outside: reason=' + $r.failure_reason)
+
+    $r = Invoke-Test -ws $wsValid -attempt ('A14B-' + [guid]::NewGuid().ToString('N')) -outDir (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -childName 'child_imm_missing.ps1'
+    Assert ($r.failure_reason -eq 'DIAGNOSTIC_IMMUTABLE_FINAL_MISSING') ('14b immutable missing: reason=' + $r.failure_reason)
+
+    $r = Invoke-Test -ws $wsValid -attempt ('A14C-' + [guid]::NewGuid().ToString('N')) -outDir (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -childName 'child_imm_string.ps1'
+    Assert ($r.failure_reason -eq 'DIAGNOSTIC_IMMUTABLE_FINAL_NOT_BOOL') ('14c immutable non-bool: reason=' + $r.failure_reason)
+    $passCount += 3
+
+    Write-Output ("PASS: " + $passCount + " synthetic wrapper checks passed (authorization, expiry, replay, reservation, output-dir, timeout descendant kill, interruption, mutation, malformed/nonpassing evidence, terminal evidence, manifest binding, mandatory evidence manifest, complete binding, strict evidence validation)")
 }
 finally {
     if (Test-Path -LiteralPath $tmpRoot) { Remove-Item -Recurse -Force -LiteralPath $tmpRoot -ErrorAction SilentlyContinue }

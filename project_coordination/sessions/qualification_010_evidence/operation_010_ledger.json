@@ -1,0 +1,52 @@
+{
+  "operation_id": "METHOD-C-CASE3-FINAL-TARGETED-WRAPPER-CONTAINMENT-20261211-010",
+  "authorized_by_review": "HND-METHODC-CASE3-WRAPPER-CORRECTION-RESULT-20261211-001",
+  "baseline_commit": "6d0a2818d738199b4daa8c99fa9ed231333767ca",
+  "activation_utc": "2026-12-11T15:46:17.275317+00:00",
+  "expiry_utc": "2026-12-11T16:46:17.275317+00:00",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+  "maximum_implementation_batches": 1,
+  "maximum_synthetic_suite_invocations": 3,
+  "maximum_cumulative_test_process_seconds": 360,
+  "maximum_seconds_per_suite": 150,
+  "maximum_concurrent_suites": 1,
+  "maximum_operation_elapsed_seconds": 3600,
+  "findings_to_close": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "suite_invocations": [
+    {
+      "attempt_id": "...-S1",
+      "suite": "suite_1",
+      "exit_code": 0,
+      "elapsed_seconds": 44,
+      "classification": "SYNTHETIC_WRAPPER_SUITE_PASS_PENDING_INDEPENDENT_REVIEW",
+      "stdout": "PASS: 28 synthetic wrapper checks passed"
+    },
+    {
+      "attempt_id": "...-S2",
+      "suite": "suite_2",
+      "exit_code": 1,
+      "classification": "SYNTHETIC_CONTAINMENT_SUITE_FAIL",
+      "reason": "SetInformationJobObject KILL_ON_JOB_CLOSE returns ERROR_INVALID_PARAMETER(87); containment not established; helper fails closed"
+    }
+  ],
+  "physical_authorized": 0,
+  "pbs_authorized": 0,
+  "consumed_suite_invocations": 2,
+  "consumed_test_process_seconds": 78,
+  "remaining_suite_invocations": 1,
+  "remaining_test_process_seconds": 282,
+  "F01_status": "RESOLVED",
+  "F03_status": "RESOLVED",
+  "F02_status": "OPEN_FAIL_CLOSED_NOT_RESOLVED",
+  "f02_error": "SetInformationJobObject(JobObjectBasicLimitInformation, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE=0x2000) -> ERROR_INVALID_PARAMETER(87) in this environment",
+  "new_source_hashes": {
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "466e2fa1c5f57f2df6f75fa1679f93ee4a0135000f212a2b07216b98261f88cf",
+    "scripts/validation/Invoke-BoundedAgyProcess.ps1": "0607213d66b28978b1017e7101780e82f377edbed4855a0d23031ede4afd7b92",
+    "tests/unit/test_mode1_local_stageab.ps1": "004077013799da182df2272937158810f3d1d1336c6b3bb69963088c785ede3e",
+    "tests/unit/test_mode1_abrupt_parent_containment.ps1": "e5baaebc98c47805c3361e0ff5660861f8d46881f4f3321abb9cafe99971d6bf"
+  }
+}

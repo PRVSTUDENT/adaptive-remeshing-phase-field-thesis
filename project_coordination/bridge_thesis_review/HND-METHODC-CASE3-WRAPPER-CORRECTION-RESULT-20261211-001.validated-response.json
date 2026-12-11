@@ -1,0 +1,512 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-WRAPPER-CORRECTION-RESULT-20261211-001",
+  "task_id": "METHOD-C-CASE3-WRAPPER-CORRECTION-RESULT-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "6d0a2818d738199b4daa8c99fa9ed231333767ca",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "approval_scope": "ACCEPT_SYNTHETIC_QUALIFICATION_PROGRESS_AND_ONE_FINAL_TARGETED_WRAPPER_CORRECTION_ONLY",
+  "review_summary": "Independent GitHub inspection corroborates the published operation 009 result: 22 synthetic checks reported passing, recorded exit code zero, empty stderr and 35 seconds of reported test-process consumption. The corrections represent genuine progress. However, the claim that F01 and F03 are completely closed is not supported by the actual source. F01 retains an optional caller-controlled ManifestBinding and does not compare several execution-critical fields. F03 correctly removes the empty-manifest bypass, but result-path containment and mandatory boolean immutable-input confirmation remain incomplete. F02 remains OPEN as correctly reported. Approve one consolidated targeted correction addressing these remaining defects together with abrupt-parent containment. Do not expand this into generalized controller development. The physical Stage A/B diagnostic remains the immediate scientific priority after these prerequisites are satisfied.",
+  "independent_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "reviewed_commit": "6d0a2818d738199b4daa8c99fa9ed231333767ca",
+    "latest_observed_remote_head": "a8f13486652125d618f33d04470e38992d7de6d7",
+    "reviewed_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/6d0a2818d738199b4daa8c99fa9ed231333767ca",
+    "retrieved_artifacts": [
+      {
+        "path": "project_coordination/sessions/2026-12-11_wrapper_release_blocker_correction_009.md",
+        "git_blob_sha": "4d8f6493c0aac8635c4f80ae07d76a0fac799371",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/qualification_009_evidence/operation_009_ledger.json",
+        "git_blob_sha": "e93a502e83616defa0431dd9e018d1c95c6a3ccc",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/qualification_009_evidence/suite_001.stdout.txt",
+        "git_blob_sha": "4f34c6be5f545e839f6785bcb919115a7149c914",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/qualification_009_evidence/suite_001.stderr.txt",
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "status": "DIRECTLY_VERIFIED",
+        "empty": true
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "git_blob_sha": "d4f887d8a5acc4bd55a431d70e30514d2b2ffd72",
+        "reported_sha256": "cfa80dfdb4b504dc1e8e82e094500dbda0d4f05539f083269113bde0c706f5bc",
+        "status": "DIRECTLY_VERIFIED_SOURCE_RETRIEVAL_AND_INSPECTION"
+      },
+      {
+        "path": "tests/unit/test_mode1_local_stageab.ps1",
+        "git_blob_sha": "f1c5fc7675e38b5ac8e21bd767f8f33596001708",
+        "reported_sha256": "3f21c270f713ad574cbea2aac98fb21b4799b5d1c546c08a52f7aa56d376f532",
+        "status": "DIRECTLY_VERIFIED_SOURCE_RETRIEVAL_AND_INSPECTION"
+      },
+      {
+        "path": "scripts/validation/Invoke-BoundedAgyProcess.ps1",
+        "git_blob_sha": "4aaedd3105ad69bc4a35f27186a49b64f7d8453e",
+        "status": "DIRECTLY_VERIFIED_UNCHANGED_GIT_BLOB"
+      },
+      {
+        "path": "scripts/controller/review_dispatcher.py",
+        "git_blob_sha": "6137a6f70d02159b9bbfc5473305a16cce8b48ac",
+        "status": "DIRECTLY_VERIFIED_UNCHANGED_GIT_BLOB"
+      }
+    ],
+    "hash_verification_disclosure": "The corrected source and evidence files were retrieved and inspected at the exact reviewed commit. Git blob identities were independently obtained. The newly reported SHA-256 values were not independently recomputed from raw bytes during this review and must not be represented as independently recomputed.",
+    "local_runtime_observation": false
+  },
+  "operation_009_result": {
+    "operation_id": "METHOD-C-CASE3-WRAPPER-RELEASE-BLOCKER-CORRECTION-20261211-009",
+    "classification": "SYNTHETIC_WRAPPER_SUITE_PASS_ACCEPTED_WITH_INCOMPLETE_PRODUCTION_COVERAGE",
+    "reported_checks_passed": 22,
+    "previous_checks_passed": 18,
+    "new_reported_checks": 4,
+    "recorded_exit_code": 0,
+    "recorded_timeout": false,
+    "reported_test_process_seconds": 35,
+    "recorded_stdout": "PASS: 22 synthetic wrapper checks passed (authorization, expiry, replay, reservation, output-dir, timeout descendant kill, interruption, mutation, malformed/nonpassing evidence, terminal evidence, manifest binding, mandatory evidence manifest)",
+    "stderr_empty": true,
+    "suite_invocations_consumed": 1,
+    "suite_invocations_authorized": 3,
+    "implementation_batches_consumed_reported": 1,
+    "production_wrapper_certified": false,
+    "physical_jacobian_pass": false,
+    "physical_equilibrium_established": false
+  },
+  "operation_009_accounting": {
+    "activation_utc": "2026-12-11T15:32:37.205041+00:00",
+    "expiry_utc": "2026-12-11T16:32:37.205041+00:00",
+    "recorded_suite_finish_utc": "2026-12-11T15:39:11.122937+00:00",
+    "recorded_suite_start_utc": null,
+    "activation_to_suite_finish_seconds": 393.917896,
+    "reported_test_process_seconds": 35,
+    "reported_remaining_test_process_seconds": 265,
+    "unused_suite_invocations": 2,
+    "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+    "accounting_limitation": "The ledger lacks an actual suite process start timestamp, so its reported 35-second duration cannot be independently reconstructed from recorded timestamps. The full activation-to-finish interval includes implementation and other operation activity and must not be substituted for measured process duration.",
+    "disposition": "CLOSED_PRESERVE_RESULT_AND_ACCOUNTING_LIMITATION",
+    "additional_invocations_permitted_under_009": 0,
+    "unused_allowance_carry_forward": false,
+    "rerun_required_for_accounting": false
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed stdout contains the reported 22-check PASS message and the committed stderr is empty."
+    },
+    {
+      "id": "E02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed ledger records one suite invocation, exit code zero, no timeout and 35 seconds of reported test-process duration."
+    },
+    {
+      "id": "E03",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The bounded-process helper and dispatcher retain the same Git blob identities observed before operation 009."
+    },
+    {
+      "id": "E04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The manifest entry point now resolves a manifest from the operation definition and rejects a different caller-supplied manifest path."
+    },
+    {
+      "id": "E05",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The core wrapper now rejects mismatches against supplied ManifestBinding fields, but the binding remains optional and incomplete."
+    },
+    {
+      "id": "E06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The empty evidence-manifest authentication bypass has been removed. The manifest path receives a lexical containment check and result-hash equality is required."
+    },
+    {
+      "id": "E07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The focused suite adds one supplied file_path mismatch case and three evidence-manifest rejection cases. These do not cover the full previously required F01/F03 acceptance matrix."
+    },
+    {
+      "id": "E08",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The existing dispatcher packet includes the manifest hash and verifies signed receipt identities, fingerprints and reviewed_hashes. This existing authentication mechanism should be reused rather than replaced."
+    },
+    {
+      "id": "E09",
+      "status": "REPORTED_ONLY",
+      "finding": "No numerical solver, frozen UEL, immutable input, Abaqus or PBS changes occurred during operation 009; cumulative PBS remains 138/142."
+    }
+  ],
+  "finding_disposition": [
+    {
+      "id": "F01",
+      "status": "PARTIALLY_RESOLVED_NOT_CLOSED",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "accepted_progress": [
+        "Definition-based manifest resolution.",
+        "Alternative manifest-path rejection.",
+        "Manifest-keyed dispatcher state lookup.",
+        "Comparison of several supplied execution parameters."
+      ],
+      "remaining_confirmed_defects": [
+        {
+          "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:213-250",
+          "finding": "Test-ManifestBinding returns success when the binding is empty. The direct-function path can therefore proceed without an authenticated parameter binding."
+        },
+        {
+          "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:220-246",
+          "finding": "Every comparison is conditional on ContainsKey. Partial caller-supplied bindings can omit execution-critical fields."
+        },
+        {
+          "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:667-705",
+          "finding": "The environment is included in the constructed binding but is not compared by Test-ManifestBinding. Witness paths, dispatcher Python executable, review handoff identity and operation identity also lack complete binding checks."
+        },
+        {
+          "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:649-655",
+          "finding": "Existence of a dispatcher state file named using the manifest hash is not itself authentication. The later dispatcher check supplies cryptographic verification, but the exact previously parsed manifest bytes must remain bound to that verification through execution."
+        },
+        {
+          "source": "tests/unit/test_mode1_local_stageab.ps1:381-386",
+          "finding": "The new F01 test supplies only a mismatched file_path binding. It does not exercise a complete authenticated production-style manifest or reject all required substitution classes."
+        }
+      ],
+      "minimal_required_correction": [
+        "Have the production wrapper resolve and authenticate one complete manifest and derive all execution parameters from that same verified manifest snapshot.",
+        "Make full manifest binding mandatory for every production execution entry point.",
+        "Do not trust a caller-provided ManifestBinding as evidence of authentication.",
+        "Reject missing mandatory fields rather than conditionally skipping their verification.",
+        "Bind operation, attempt, source commit, executable identities, exact ordered arguments, workspace, working directory, environment, witnesses, immutable inputs, output and reservation paths, result paths, expiry and execution limits.",
+        "Compare argument arrays element by element rather than concatenating arguments with a delimiter.",
+        "Use the existing dispatcher reviewed_hashes and fingerprint contract to authenticate the exact manifest identity.",
+        "Recheck the authenticated manifest identity and expiry immediately before launch."
+      ],
+      "required_synthetic_evidence": "One complete production-style synthetic manifest acceptance test using isolated disposable keys, plus table-driven negative cases covering missing binding, partial binding, forged binding, alternative manifest and every execution-critical substitution. Verify that rejected cases create no child-launch marker."
+    },
+    {
+      "id": "F02",
+      "status": "OPEN_CORRECTLY_REPORTED",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "Ordinary timeout and launch-exception cleanup are demonstrated for the tested cases. Abrupt termination of an already-running wrapper parent remains unqualified.",
+      "decision": "AUTHORIZE_NARROW_CONTAINMENT_CORRECTION_AND_TARGETED_SYNTHETIC_TEST",
+      "preferred_implementation": "Use a Windows Job Object with JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, or an equivalently verified containment mechanism. Prefer an opt-in containment mode for this physical execution wrapper rather than changing behavior globally for unrelated users of the shared helper.",
+      "implementation_requirements": [
+        "Containment must be established before the owned child can create uncontained descendants.",
+        "Failure to establish containment must prevent production child execution.",
+        "Ensure descendants cannot escape the required containment through the selected process-launch configuration.",
+        "Use non-inherited containment handles where required so termination of the owner closes the controlling handle.",
+        "Preserve ordinary timeout, stdout/stderr capture, exit status and checkpoint behavior.",
+        "Do not weaken existing bounded execution safeguards."
+      ],
+      "targeted_synthetic_test": [
+        "Launch a disposable synthetic wrapper parent under the selected containment implementation.",
+        "Start one harmless child and one harmless descendant.",
+        "Record their process identities and confirm a startup marker.",
+        "Abruptly terminate only the disposable wrapper parent.",
+        "Verify that the owned child and descendant terminate within 15 seconds.",
+        "Verify that the durable attempt reservation cannot be automatically replayed.",
+        "Verify that interruption cannot authenticate PASS."
+      ],
+      "maximum_cleanup_seconds": 15,
+      "alternative_if_not_resolved": "Preserve F02 OPEN and document the exact unresolved containment limitation. Physical release remains prohibited. Do not start an unbounded controller-development campaign."
+    },
+    {
+      "id": "F03",
+      "status": "PARTIALLY_RESOLVED_NOT_CLOSED",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "accepted_progress": [
+        "Empty evidence-manifest paths now fail.",
+        "Evidence-manifest paths outside the lexical authorized output path now fail.",
+        "Missing evidence manifests now fail.",
+        "Result hash mismatch remains nonpassing."
+      ],
+      "remaining_confirmed_defects": [
+        {
+          "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:487-517",
+          "finding": "The manifest path is checked for containment, but the evidence JSON path does not receive the equivalent containment check."
+        },
+        {
+          "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:499-501,547-548",
+          "finding": "Missing immutable_inputs_unchanged_final is not rejected. The field is also converted using a permissive boolean cast rather than requiring an actual JSON boolean true."
+        },
+        {
+          "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:507-510",
+          "finding": "Lexical path containment alone does not establish containment when Windows reparse points or redirected filesystem paths are permitted."
+        },
+        {
+          "source": "tests/unit/test_mode1_local_stageab.ps1:388-397",
+          "finding": "The three new tests do not establish rejection of missing or incorrectly typed immutable-input confirmation or result JSON paths outside the authorized output directory."
+        }
+      ],
+      "minimal_required_correction": [
+        "Require nonempty authenticated result and evidence-manifest paths.",
+        "Validate both paths against the actual authorized output directory.",
+        "Reject path traversal and disallowed reparse-point or redirected-path escapes.",
+        "Require the evidence result to contain immutable_inputs_unchanged_final as an actual JSON boolean true.",
+        "Require the evidence manifest SHA-256 declaration to have the expected format and match the actual result bytes.",
+        "Preserve fail-closed classification for malformed JSON, nonpassing scientific status, nonzero exit and input mutation."
+      ],
+      "required_synthetic_evidence": "A valid fully authenticated result pair and table-driven rejection tests for missing, empty, outside-output, malformed and hash-mismatched evidence, including absent, false and incorrectly typed immutable-input confirmation."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G01",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "F01 remains incomplete despite the reported closure.",
+      "resolution": "Correct the optional and incomplete production binding and test the actual manifest-driven path."
+    },
+    {
+      "id": "G02",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "F02 abrupt-parent containment remains unimplemented.",
+      "resolution": "Implement and qualify the targeted containment mechanism."
+    },
+    {
+      "id": "G03",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "F03 result-path containment and strict immutable-input confirmation remain incomplete.",
+      "resolution": "Finish the narrow evidence-validation correction."
+    },
+    {
+      "id": "G04",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "Signed production dispatcher provenance remains unestablished.",
+      "resolution": "Use the existing authenticated dispatcher release mechanism; do not treat transport validation or synthetic signatures as production authorization."
+    },
+    {
+      "id": "G05",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "Complete physical runtime dependency closure remains unestablished.",
+      "resolution": "Bind the exact numerical checkout, runtime, native and dynamic dependencies, immutable inputs and executable identities in the proposed physical release."
+    },
+    {
+      "id": "G06",
+      "severity": "ACCOUNTING_QUALIFICATION",
+      "finding": "Operation 009 records a finish timestamp but not the actual suite start timestamp.",
+      "resolution": "Preserve the historical ledger and disclose the limitation. Record both actual process timestamps in the next operation."
+    }
+  ],
+  "authorized_next_operation": {
+    "operation_id": "METHOD-C-CASE3-FINAL-TARGETED-WRAPPER-CONTAINMENT-20261211-010",
+    "operation_type": "BOUNDED_OFFLINE_WRAPPER_AND_PROCESS_CONTAINMENT_CORRECTION",
+    "authorized_executor": "claude",
+    "aider_role": "READ_ONLY_AUDITOR",
+    "authorization_status": "APPROVED_OFFLINE_SCOPE_ONLY",
+    "baseline_commit": "6d0a2818d738199b4daa8c99fa9ed231333767ca",
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_suite_invocations": 3,
+    "maximum_cumulative_test_process_seconds": 360,
+    "maximum_seconds_per_suite": 150,
+    "maximum_concurrent_suites": 1,
+    "maximum_operation_elapsed_seconds": 3600,
+    "maximum_physical_stage_ab_attempts": 0,
+    "maximum_stage_c_attempts": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "maximum_numerical_solver_source_changes": 0,
+    "fresh_allowance": true,
+    "carry_forward_from_operation_009": false,
+    "activation_condition": "Validate this matching offline-scope approval through the applicable project mechanism, reconcile exclusive Claude ownership and record a fresh UTC activation and expiry. No signed physical authorization is conveyed by this response.",
+    "allowed_source_paths": [
+      "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "scripts/validation/Invoke-BoundedAgyProcess.ps1",
+      "tests/unit/test_mode1_local_stageab.ps1"
+    ],
+    "conditional_scope": "One focused synthetic containment test file and the existing focused shared-helper regression may be added or minimally adjusted if required. Register their exact paths before editing. Do not create a generalized execution framework.",
+    "dispatcher_scope": "Reuse existing packet, approved_review and verify_receipt authentication contracts. No weakening or redesign of dispatcher signature verification is authorized.",
+    "coordination_and_evidence_paths": [
+      "project_coordination/ACTIVE_SESSION.json",
+      "project_coordination/ACTIVE_TASK.md",
+      "project_coordination/LIVE_PROGRESS.md",
+      "project_coordination/sessions/2026-12-11_final_wrapper_containment_010.md",
+      "project_coordination/sessions/qualification_010_evidence/",
+      "project_coordination/bridge_thesis_review/"
+    ],
+    "implementation_strategy": [
+      "First inspect existing containment utilities for reusable functionality rather than implementing a second framework.",
+      "Correct F01 and F03 as part of the same consolidated implementation batch as F02.",
+      "Use one production-style synthetic manifest fixture and table-driven negative cases rather than separate redundant test frameworks.",
+      "Freeze the final source identities before qualification.",
+      "Do not launch numerical diagnostic code during synthetic tests."
+    ],
+    "suite_allocation": {
+      "suite_1": "Existing wrapper regressions plus complete production-style F01 binding and F03 evidence-validation acceptance matrix.",
+      "suite_2": "Targeted abrupt-parent interruption and descendant-containment test.",
+      "suite_3": "Focused regression of the modified shared bounded-process helper.",
+      "unused_invocations_are_not_mandatory": true,
+      "automatic_retry": false,
+      "additional_repair_after_failed_suite": false
+    },
+    "execution_accounting": {
+      "durable_reservation_before_launch": true,
+      "record_actual_process_start_utc": true,
+      "record_actual_process_finish_utc": true,
+      "record_measured_monotonic_process_duration": true,
+      "record_preparation_and_publication_time_separately": true,
+      "record_exit_code_and_timeout": true,
+      "record_stdout_stderr_and_sha256": true,
+      "record_process_tree_cleanup": true,
+      "charge_failed_and_interrupted_invocations": true,
+      "enforced_suite_timeout_rule": "Minimum of 150 seconds, remaining cumulative test-process budget and remaining elapsed-operation budget.",
+      "expiry_rule": "Close the allowance at completion or when any applicable cap is reached. No automatic renewal."
+    }
+  },
+  "completion_acceptance_matrix": {
+    "F01": {
+      "positive_authenticated_manifest_execution": "REQUIRED",
+      "empty_or_partial_binding_rejected_before_launch": "REQUIRED",
+      "caller_forged_binding_rejected_before_launch": "REQUIRED",
+      "all_execution_critical_substitutions_rejected_before_launch": "REQUIRED",
+      "manifest_identity_preserved_through_launch": "REQUIRED"
+    },
+    "F02": {
+      "abrupt_parent_termination_exercised": "REQUIRED",
+      "child_and_descendant_cleanup_within_15_seconds": "REQUIRED",
+      "interrupted_attempt_not_replayable": "REQUIRED",
+      "ordinary_timeout_and_output_capture_regressions_pass": "REQUIRED"
+    },
+    "F03": {
+      "mandatory_valid_result_and_manifest_accepted": "REQUIRED",
+      "both_artifact_paths_contained": "REQUIRED",
+      "missing_or_invalid_evidence_rejected": "REQUIRED",
+      "strict_json_boolean_immutable_confirmation": "REQUIRED",
+      "actual_evidence_sha256_matches_declared_hash": "REQUIRED"
+    },
+    "overall": "All applicable acceptance rows must be supported by authentic runtime evidence. A larger aggregate PASS count alone is insufficient to establish closure."
+  },
+  "separate_physical_stage_ab_release_conditions": {
+    "status": "NOT_AUTHORIZED_BY_THIS_REVIEW",
+    "required_qualified_numerical_source_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "diagnostic_script": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "required_mode": "RUN_STAGE_AB_ONLY=True",
+    "historical_donor_job": "1427568",
+    "historical_donor_step": "Step-3",
+    "historical_donor_increment": 15,
+    "target_increment": 16,
+    "donor_displacement_mm": 0.04625080946092959,
+    "target_displacement_mm": 0.04625080951092959,
+    "immutable_donor": {
+      "path": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
+      "sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0"
+    },
+    "immutable_deck": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp",
+      "sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC"
+    },
+    "immutable_uel": {
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/f42_mixed_uel_v3_r2_incr_u.for",
+      "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    },
+    "identity_disclosure": "The numerical source and immutable input identities are carried forward from the historical project checkpoint. Their exact local bytes must be reauthenticated for the future physical release.",
+    "preconditions": [
+      "Independent review accepts actual F01-F03 closure evidence.",
+      "A complete production manifest is registered under the existing dispatcher mechanism.",
+      "A matching Ed25519-signed production receipt authenticates the exact operation, source and manifest identity.",
+      "The pinned numerical source checkout and all required immutable inputs match their recorded SHA-256 identities.",
+      "The actual interpreter, environment, native and dynamic dependency closure are authenticated.",
+      "The diagnostic mode is restricted to Stage A/B with zero Stage C coupled solves.",
+      "The committed increment-15 history floor is immutable and later increment information is not introduced.",
+      "Exclusive execution ownership, process containment, unique reservation and output directory are established.",
+      "The expected result schema and immutable-input verification are mandatory.",
+      "A separate matching independent review explicitly authorizes one bounded physical Stage A/B attempt."
+    ],
+    "proposed_future_execution_bounds_not_currently_authorized": {
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_assemblies": 200,
+      "maximum_phase_iterations": 500,
+      "maximum_phase_release_batch": 128,
+      "maximum_stage_c_coupled_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0
+    },
+    "scientific_acceptance": [
+      "Stage A converges under the existing diagnostic acceptance gates.",
+      "Stage B derivative verification passes with branch-compatible directions and preserved analytical-versus-finite-difference criteria.",
+      "The immutable H15 floor is used consistently for history-dependent derivative evaluation.",
+      "All required negative controls and fail-closed aggregate verification conditions are satisfied.",
+      "No diagnostic or production tolerance is relaxed.",
+      "The result is explicitly classified as physical Jacobian verification, not coupled increment-16 equilibrium."
+    ],
+    "subsequent_stage_c_rule": "A physical Stage A/B PASS does not authorize Stage C automatically. Independently resolve the previously identified Stage C solver defects, qualify the corrected coupled solve and obtain its separate release."
+  },
+  "stop_conditions": [
+    "Competing source writer or execution coordinator.",
+    "Unresolved execution reservation or ambiguous bridge transaction.",
+    "Unexpected numerical source, constitutive, immutable-input or threshold mutation.",
+    "Attempt to weaken the existing dispatcher authentication contract.",
+    "Production execution path still accepts an unauthenticated or incomplete manifest binding.",
+    "Containment cannot be established before the relevant child starts.",
+    "Synthetic child or descendant survives the declared cleanup bound.",
+    "Failed assertion, nonzero suite exit, timeout or unresolved interruption.",
+    "Missing actual process accounting or terminal evidence.",
+    "Exhaustion of the single implementation batch or any execution limit.",
+    "Attempt to launch physical Stage A/B, Stage C, Abaqus or PBS under operation 010."
+  ],
+  "scientific_priority": {
+    "current_assessment": "The execution software is improving, but actual numerical convergence remains untested with the corrected coupled Newton implementation.",
+    "priority_after_wrapper_qualification": "Reach the physical Case 3 Stage A/B diagnostic without another unrelated software development campaign.",
+    "method_a": "SUFFICIENT_DO_NOT_REOPEN",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "deadline_policy": "The approaching research freeze increases the importance of narrowly scoped work but does not justify fabricated convergence claims or weakening the existing numerical acceptance gates.",
+    "scope_control": "Do not introduce generalized controller redesign, new benchmark campaigns, additional Method A optimization or speculative constitutive changes."
+  },
+  "preserved_constraints": {
+    "previous_numerical_software_qualification": "PRESERVE_PASSING_EVIDENCE_NO_RERUN",
+    "operation_008_result": "PRESERVE_ACCEPTED_18_CHECK_PASS_WITH_QUALIFICATIONS",
+    "operation_009_result": "PRESERVE_ACCEPTED_22_CHECK_PASS_WITH_INCOMPLETE_COVERAGE",
+    "frozen_uel": "CE8D5EDC_UNCHANGED",
+    "protected_historical_job": "1424916",
+    "immutable_inputs": "PRESERVE_UNCHANGED",
+    "scientific_thresholds": "PRESERVE_UNCHANGED",
+    "historical_dirty_paths": "PRESERVE_APPROXIMATELY_6269_UNRELATED_PATHS",
+    "hpc_sentinel_required_state": "ACTIVE",
+    "cumulative_pbs_consumed_reported": 138,
+    "cumulative_pbs_registered_cap": 142,
+    "additional_pbs_authorized": 0,
+    "physical_stage_ab_authorized": false,
+    "stage_c_authorized": false,
+    "abaqus_authorized": false,
+    "physical_jacobian_verification": "NOT_ESTABLISHED",
+    "increment_16_coupled_equilibrium": "NOT_ESTABLISHED",
+    "forward_crack_propagation_after_transfer": "NOT_ESTABLISHED",
+    "multiple_genuine_adaptive_cycles": "NOT_ESTABLISHED",
+    "path_integrated_external_work": "NOT_ESTABLISHED",
+    "causal_evidence_status": "PLANNED"
+  },
+  "instruction": "Accept the operation 009 synthetic PASS, but do not mark F01 or F03 completely closed. The independently inspected source establishes specific residual defects. Proceed with one consolidated final targeted wrapper correction covering those defects and F02 abrupt-parent containment. Keep the numerical solver unchanged and prioritize a separately authenticated physical Stage A/B diagnostic immediately after the prerequisite evidence is accepted.",
+  "next_instruction_to_antigravity": "Claude shall execute METHOD-C-CASE3-FINAL-TARGETED-WRAPPER-CONTAINMENT-20261211-010 as sole coordinator and writer, with Aider restricted to read-only auditing. Close operation 009 and preserve its 22-check PASS and accounting limitation. Establish a fresh bounded ledger with one consolidated implementation batch, at most three synthetic suite invocations, 360 cumulative test-process seconds, 150 seconds per suite, one concurrent suite and a 3600-second elapsed window. First eliminate the optional and caller-controlled ManifestBinding deficiency, authenticate every execution-critical field through the existing dispatcher contract and qualify the actual manifest-driven production-style path. Complete F03 by requiring contained result and manifest paths plus strict JSON boolean immutable-input confirmation. Implement narrowly scoped kill-on-close process containment for F02 and verify abrupt-parent termination with actual child and descendant cleanup within 15 seconds. Use table-driven regressions and existing infrastructure; avoid generalized redesign. Freeze source identities, record authentic terminal evidence and publish one consolidated review. Do not repeat operation 009, reopen Method A or rerun the previous numerical qualification. Zero physical Stage A/B, zero Stage C, zero Abaqus and zero PBS. Preserve frozen physics, immutable inputs, thresholds, HPC sentinel and cumulative PBS 138/142. Prepare the separate physical Stage A/B release evidence against qualified numerical commit 97f8c363f0bed43d945a3bc27007fbf1c42eaa3c and the immutable increment-15 donor once the prerequisites are satisfied. If any blocker remains after this bounded operation, preserve its exact disposition and stop further implementation without another independently reviewed scope decision.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the remaining concrete production manifest-binding and result-authentication deficiencies can be eliminated together with abrupt-parent process containment in one bounded correction, enabling a separately authenticated physical Jacobian diagnostic without modifying the qualified numerical formulation.",
+    "expected_numerical_result": "Authentic commit-pinned synthetic qualification evidence establishing complete F01 and F03 coverage, verified F02 child and descendant containment, exact bounded execution accounting and zero physical computations or PBS submissions, followed by an informed independent physical Stage A/B release decision.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "reviewer_limitations": {
+    "independent_github_verification_performed": true,
+    "independent_static_source_inspection_performed": true,
+    "new_sha256_values_independently_recomputed": false,
+    "local_live_process_inspection": false,
+    "synthetic_suite_rerun_by_reviewer": false,
+    "physical_computations_performed_by_reviewer": 0,
+    "repository_mutations_performed_by_reviewer": 0,
+    "signed_dispatcher_receipt_generated": false,
+    "scientific_acceptance": "NOT_GRANTED",
+    "reviewer_selected_limits": "The request did not prescribe exact follow-up limits. The reviewer selected one implementation batch, three maximum suites, 360 cumulative test-process seconds, 150 seconds per suite and one 3600-second elapsed window to accommodate the targeted Windows containment test and affected shared-helper regression.",
+    "disclosure": "The 22-check PASS is accepted as evidence of progress, not as proof of complete F01/F03 closure. The newly identified residual defects arise directly from inspection of the published corrected source. No claim is made that the actual coupled numerical problem has converged."
+  },
+  "master_goal_status": "OPEN"
+}
