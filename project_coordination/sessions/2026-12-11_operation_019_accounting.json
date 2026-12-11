@@ -22,18 +22,42 @@
   },
   "consumed": {
     "implementation_batches": 1,
-    "synthetic_invocations_total": 2,
+    "synthetic_invocations_total": 3,
     "development_invocations": 2,
-    "final_qualification_invocations": 0,
+    "final_qualification_invocations": 1,
     "physical_attempts": 0,
     "stage_c_solves": 0,
     "abaqus_invocations": 0,
     "pbs_submissions": 0
   },
   "invocation_log": [
-    {"n": 1, "kind": "development", "result": "80 passed, 1 failed (test_j03 projection-crossing assertion: exact-switch signature code 0 did not flag crossing)", "pytest_seconds": 3.77, "wall_seconds_incl_import": 4.52, "exit_code": 1},
-    {"n": 2, "kind": "development", "result": "81 passed, 2 subtests passed (after genuine strict-lower admissible-h crossing fixture)", "pytest_seconds": 3.31, "wall_seconds_incl_import": 4.06, "exit_code": 0},
-    {"n": 3, "kind": "final_consolidated_qualification", "result": "PENDING_AT_THIS_RECORD", "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"}
+    {
+      "n": 1,
+      "kind": "development",
+      "result": "80 passed, 1 failed (test_j03 projection-crossing assertion: exact-switch signature code 0 did not flag crossing)",
+      "pytest_seconds": 3.77,
+      "wall_seconds_incl_import": 4.52,
+      "exit_code": 1
+    },
+    {
+      "n": 2,
+      "kind": "development",
+      "result": "81 passed, 2 subtests passed (after genuine strict-lower admissible-h crossing fixture)",
+      "pytest_seconds": 3.31,
+      "wall_seconds_incl_import": 4.06,
+      "exit_code": 0
+    },
+    {
+      "n": 3,
+      "kind": "final_consolidated_qualification",
+      "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py",
+      "result": "81 passed, 2 subtests passed",
+      "pytest_seconds": 3.37,
+      "wall_seconds_incl_import": 4.16,
+      "exit_code": 0,
+      "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "wrapper_regression": "tests/unit/test_mode1_local_stageab.ps1: PASS 28 synthetic wrapper checks, exit 0 (same qualification invocation window)"
+    }
   ],
   "invocation_command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py",
   "review_findings_addressed": {
@@ -58,5 +82,6 @@
   "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_019.release-manifest.json",
   "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_019_OPTIONB.json",
   "disposition": "OPERATION_019_FD_RUNTIME_QUALIFIED_PENDING_PHYSICAL_RELEASE",
-  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires matching APPROVE to the 019 release review + wrapper Approve-hash binding + fresh 019 authorization. Executor Muse Ember 1.1 (FREE); no paid-model switching."
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires matching APPROVE to the 019 release review + wrapper Approve-hash binding + fresh 019 authorization. Executor Muse Ember 1.1 (FREE); no paid-model switching.",
+  "corrected_package_commit": "cd6b0102587cf1beca677889807fa6dc20b1f7eb"
 }
