@@ -34,6 +34,7 @@ if PKG312_SRC not in sys.path:
 import state_transfer_and_deck as std  # noqa: E402
 import hpc_controller as hc  # noqa: E402
 from scripts.validation import probe_case3_stage_n2_physics as pr  # noqa: E402
+from scripts.validation import coupled_newton_derivative_verification as cdv  # noqa: E402
 
 sl = std.sl
 
@@ -315,7 +316,6 @@ def branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, du_free=None
             vol_comp.append(ts)
             vol_exact.append(tr == 0.0)
             sig_parts.append(act.astype(np.uint8).tobytes())
-            sig_parts.append(ts.astype(np.uint8).tobytes())
             psi_p_parts.append(psi_p)
             tr_parts.append(tr)
             sp_v = np.stack(
@@ -348,7 +348,6 @@ def branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, du_free=None
         vol_comp.append(ts)
         vol_exact.append(tr == 0.0)
         sig_parts.append(act.astype(np.uint8).tobytes())
-        sig_parts.append(ts.astype(np.uint8).tobytes())
         psi_p_parts.append(psi_p)
         tr_parts.append(tr)
         sp_v = np.stack(
@@ -454,6 +453,39 @@ def build_free_mech_directions(mod, u_vec, h0_q, h0_t, free_u_dofs,
             compatible = unit_v
             compatible_id = cid
             evidence["selected"] = True
+
+    # Margin-aware localized direction (operation 015): when none of the globally dense
+    # candidates preserves the history branch, search deterministic single-free-DOF
+    # directions whose Gauss-point support has sufficiently large history margins. The
+    # volumetric sign is smooth at tr=0 and is no longer part of the branch signature, so
+    # only the history margin gates this construction.
+    if compatible is None:
+        # Reconstruct the history floor (quad-then-triangle) to match base['psi_p'] ordering.
+        floor_parts = []
+        if len(mod['q_eids']) > 0:
+            floor_parts.append(np.asarray(h0_q, dtype=np.float64).ravel())
+        if mod['t_data'] is not None:
+            floor_parts.append(np.asarray(h0_t, dtype=np.float64).ravel())
+        psi_floor = np.concatenate(floor_parts) if floor_parts else np.zeros(0, dtype=np.float64)
+        margin = base['psi_p'] - psi_floor
+        h_max = 1e-2
+        stride = max(1, len(free_u_dofs) // 256)
+        localized = None
+        for k in range(0, len(free_u_dofs), stride):
+            e_k = np.zeros(len(free_u_dofs), dtype=np.float64)
+            e_k[k] = 1.0
+            st = branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, e_k)
+            dpsi = st['dpsi']
+            preserved = bool(np.all(cdv.history_branch_preserved(margin, dpsi, h_max) | (margin == 0.0)))
+            touches_active = bool(np.any(base['hist_active'] & (np.abs(dpsi) > 0.0)))
+            if preserved and touches_active:
+                localized = e_k
+                compatible_id = 'localized_dof_%d' % int(free_u_dofs[k])
+                break
+        if localized is not None:
+            compatible = localized.tolist()
+            candidates.append({'id': compatible_id, 'informative': True, 'margin_safe': True,
+                               'touches_active': True, 'selected': True})
 
     negative_control = None
     negative_control_id = None

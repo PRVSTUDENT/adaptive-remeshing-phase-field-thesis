@@ -1,0 +1,51 @@
+{
+  "operation_id": "METHOD-C-CASE3-BRANCH-AWARE-PHYSICAL-JACOBIAN-20261211-015",
+  "authorized_by_review": "HND-METHODC-CASE3-STAGEAB-RESULT-20261211-001",
+  "review_decision": "APPROVE",
+  "review_action": "DIAGNOSE",
+  "activation_utc": "2026-12-11T19:00:00Z",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+  "limits": {
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_suite_invocations": 1,
+    "maximum_test_process_seconds": 180,
+    "maximum_preparation_elapsed_seconds": 1800,
+    "maximum_physical_attempts_during_preparation": 0,
+    "maximum_stage_c_solves": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false
+  },
+  "consumed": {
+    "implementation_batches": 1,
+    "synthetic_suite_invocations": 1,
+    "physical_attempts": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "synthetic_suite": {
+    "test": "tests/unit/test_operation_015_branch_aware_verification.py",
+    "result": "14 passed",
+    "regression": "tests/unit/test_1427568_consistent_newton_regression.py: 54 passed, 2 subtests passed",
+    "elapsed_seconds": 2.06
+  },
+  "corrections": {
+    "volumetric_branch": "RESOLVED - the volumetric sign ts=(tr<=0) is smooth at tr=0 (e_pos^2=max(tr,0)^2 has a continuous first derivative), so it is removed from the branch signature (full_sig + branch_and_direction_state) and recorded as proximity evidence only.",
+    "history_margin_direction": "RESOLVED - added a margin-aware localized single-free-DOF direction search (cdv.history_branch_preserved) to build_free_mech_directions, gated by history margins so a compatible direction is found when the globally dense candidates cross the history branch.",
+    "projection_branch_directions": "RESOLVED - projection damage/multiplier directions are now constructed on the actual z=d+lambda branch subsets (interior vs bound) via cdv.projection_classify instead of exact-equality masks.",
+    "labels": "RESOLVED - Kdd_plus_I relabeled to Kdd (phase-stationarity derivative wrt damage); coverage gate string updated."
+  },
+  "new_source_hashes": {
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "D47A0CCE833202E42A5EBE84424B5A2FD36711C79524076423A6D6BDFA866593",
+    "scripts/validation/generate_1427139_forensics_and_figure.py": "3EA00D47679F05F9D80B64052EBF42F04DE3B2F03AB7E9E3E128C0959CD65089",
+    "scripts/validation/coupled_newton_derivative_verification.py": "A58FC1C57EE97DB837A8F0460D34A7FB495E61B026D155EA10634F4F558B6803",
+    "tests/unit/test_operation_015_branch_aware_verification.py": "6916D618E0616642D1C56BFDB95B249548D054847E863C13F0D89BF66DAF349C"
+  },
+  "physical_assembly_unchanged": true,
+  "physical_assembly_note": "_assemble_monolithic (residual equations + analytical Jacobian) is UNCHANGED; only the verification portion (branch signature, direction construction, projection branch subsets, labels) was corrected.",
+  "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_015.release-manifest.json",
+  "new_release_manifest_sha256": "9636D2CD2C1B2B0D063616B64BCAEE745829ED66D5310F988DE5E32F76E17DD4",
+  "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_015_OPTIONB.json",
+  "disposition": "COMPLETE_PREPARATION_ONLY_PHYSICAL_EXECUTION_PENDING_INDEPENDENT_REVIEW_AND_FRESH_AUTHORIZATION"
+}

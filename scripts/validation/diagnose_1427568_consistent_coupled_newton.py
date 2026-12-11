@@ -271,9 +271,13 @@ def full_sig(uu, dd, ll):
             act = psi_p > hb
             sw = (psi_p <= hb) & (psi_p >= hb - 1e-14 * np.maximum(1.0, np.abs(psi_p)))
             ts = tr <= 0.0
+            # The volumetric sign ts = (tr <= 0) is NOT a branch for the derivative:
+            # e_pos^2 = max(tr,0)^2 has a continuous first derivative at tr=0
+            # (d(max(tr,0)^2)/dtr = 2*max(tr,0) -> 0 from both sides). It is recorded
+            # as proximity evidence only, never a branch-rejection criterion.
             bparts.append(act.astype(np.uint8).tobytes())
-            bparts.append(ts.astype(np.uint8).tobytes())
             pparts.append(sw.astype(np.uint8).tobytes())
+            pparts.append(ts.astype(np.uint8).tobytes())
     if mod['t_data'] is not None:
         tc = mod['t_conn']; nv, gnx, gny, cj, Bt = mod['t_data']
         uc_idx = np.stack([np.stack([2 * tc[:, a], 2 * tc[:, a] + 1], axis=1) for a in range(3)], axis=1).reshape(-1, 6)
@@ -284,8 +288,8 @@ def full_sig(uu, dd, ll):
         sw = (psi_p <= ht0) & (psi_p >= ht0 - 1e-14 * np.maximum(1.0, np.abs(psi_p)))
         ts = tr <= 0.0
         bparts.append(act.astype(np.uint8).tobytes())
-        bparts.append(ts.astype(np.uint8).tobytes())
         pparts.append(sw.astype(np.uint8).tobytes())
+        pparts.append(ts.astype(np.uint8).tobytes())
     zv = dd[pidx] + ll[pidx]
     sig = np.zeros(len(pidx), np.int8); sig[fixed] = 3
     mfree = ~fixed
@@ -418,7 +422,7 @@ try:
     block_stats(Jf, 0, nf, 0, nf, 'Kuu', js)
     block_stats(Jf, 0, nf, nf, nf + npd, 'Kud', js)
     block_stats(Jf, nf, nf + npd, 0, nf, 'Kdu', js)
-    block_stats(Jf, nf, nf + npd, nf, nf + npd, 'Kdd_plus_I', js)
+    block_stats(Jf, nf, nf + npd, nf, nf + npd, 'Kdd', js)
     block_stats(Jf, nf, nf + npd, nf + npd, nf + 2 * npd, 'multiplier_identity', js)
     block_stats(Jf, nf + npd, nf + 2 * npd, nf, nf + npd, 'P_d', js)
     block_stats(Jf, nf + npd, nf + 2 * npd, nf + npd, nf + 2 * npd, 'P_lambda', js)
@@ -481,15 +485,20 @@ try:
                      'vector': np.concatenate([unit(np.asarray(mech['negative_control'], dtype=float)), np.zeros(2 * npd)])})
     else:
         kv['genuine_negative_control_available'] = False
-    # Deterministic damage / multiplier directions (projection-selected).
-    for i in range(2):
-        dv_ = selected_projection_direction(d_seed + 0.25 * i)
-        dirs.append({'id': 'd_det_%d' % i, 'col_block': 'col_d', 'role': 'mandatory',
-                     'vector': np.concatenate([np.zeros(nf), unit(dv_), np.zeros(npd)])})
-        dl_ = selected_projection_direction(lam_seed - 0.25 * i)
-        dirs.append({'id': 'lam_det_%d' % i, 'col_block': 'col_lam', 'role': 'mandatory',
-                     'vector': np.concatenate([np.zeros(nf + npd), unit(dl_)])})
-    dphase = selected_projection_direction(np.where(fixed, 0.0, 1.0))
+    # Margin-aware projection directions (operation 015): construct directions supported on
+    # the actual projection branch subsets (z=d+lambda), so each perturbation stays within the
+    # selected branch. The d-block derivative P_d is nonzero only on bound rows (strict lower /
+    # strict upper / fixed); the lambda-block derivative P_lambda is nonzero only on interior rows.
+    proj_branch = cdv.projection_classify(zbase, lower, upper, fixed, exact_tol=0.0)
+    interior = (proj_branch == 0)
+    bound = (proj_branch == 1) | (proj_branch == 2) | (proj_branch == 3)
+    d_bound = np.where(bound, 1.0, 0.0)
+    dirs.append({'id': 'd_bound_direction', 'col_block': 'col_d', 'role': 'mandatory',
+                 'vector': np.concatenate([np.zeros(nf), unit(d_bound), np.zeros(npd)])})
+    lam_int = np.where(interior, 1.0, 0.0)
+    dirs.append({'id': 'lam_interior_direction', 'col_block': 'col_lam', 'role': 'mandatory',
+                 'vector': np.concatenate([np.zeros(nf + npd), unit(lam_int)])})
+    dphase = np.where(fixed, 0.0, 1.0)
     dirs.append({'id': 'phase_unit_free_direction', 'col_block': 'col_d', 'role': 'mandatory',
                  'vector': np.concatenate([np.zeros(nf), unit(dphase), np.zeros(npd)])})
     ROWS = {'row_u': (0, nf), 'row_d': (nf, nf + npd), 'row_lam': (nf + npd, nf + 2 * npd)}
@@ -603,7 +612,7 @@ try:
     kv['directional_fd'] = [{k: dr[k] for k in ('id', 'col_block', 'role', 'pass_some_h_in_1e_6_to_1e_3', 'h_study')} for dr in dirs]
     kv['directional_fd_pass'] = bool(kv_fd_pass)
     kv['derivative_gate'] = 'relative directional error <= 1e-5 for well-resolved smooth nonzero block tests; near-zero blocks judged by absolute error <= 1e-9; branch-preserving central differences, one-sided tests accepted only if the projection derivative is analytically authenticated and two distinct h values pass'
-    kv['coverage_gate'] = 'blockwise nonzero coverage required for Kuu/Kud/Kdu/Kdd_plus_I/multiplier_identity/P_d/P_lambda; row_u:col_lam and row_lam:col_u are structurally zero and excluded; near-switch proximity is diagnostic-only and never a rejection criterion'
+    kv['coverage_gate'] = 'blockwise nonzero coverage required for Kuu/Kud/Kdu/Kdd/multiplier_identity/P_d/P_lambda; row_u:col_lam and row_lam:col_u are structurally zero and excluded; near-switch proximity is diagnostic-only and never a rejection criterion'
     kv['directional_fd_inconclusive'] = (not kv['directional_fd_pass'])
     save(); print('STAGE_B OK kdu_nnz(H15)=%d kdu_nnz(trial)=%d equiv=%.3e fd_pass=%s' % (
         kv['kdu_suppression_demo']['kdu_nnz_H15_floor'], kv['kdu_suppression_demo']['kdu_nnz_trial_history_floor'],

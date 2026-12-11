@@ -605,10 +605,12 @@ class TestFreeDOFBranchDirectionConstruction(unittest.TestCase):
         compat = np.asarray(mech['compatible'], dtype=float)
         st_dir = gf.branch_and_direction_state(mod, u, empty_q, ht0, free, compat)
         self.assertLessEqual(float(st_dir['dtr'][0]), 0.0)   # compatible one-sided perturbation
-        # A genuinely incompatible negative control is constructed and verified to
-        # cross the selected volumetric branch, never assumed from a mere reversal.
-        self.assertTrue(mech['negative_control_crosses'])
-        self.assertIsNotNone(mech['negative_control'])
+        # With the volumetric sign (tr <= 0) treated as smooth at tr=0 (its squared
+        # positive term is C1), a pure volumetric tr-sign reversal is no longer a genuine
+        # branch-crossing negative control: no history switch is present, so no crossing
+        # negative control is constructed.
+        self.assertFalse(mech['negative_control_crosses'])
+        self.assertIsNone(mech['negative_control'])
 
     def test_counterexample_naive_negative_free_base_not_branch_compatible(self):
         gf, nodes, tris, mod = _t3_model()

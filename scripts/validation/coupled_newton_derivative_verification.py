@@ -50,6 +50,23 @@ def history_directional_derivative(active_mask, exact_switch_mask, dpsi_directio
     return out
 
 
+def history_branch_preserved(margin, dpsi, h):
+    """Return a bool mask: the history branch H(u)=max(H15, psi_plus(u)) is preserved
+    under a positive step h for each Gauss point.
+
+    ``margin = psi_p - H15`` is positive for active points, negative for inactive points
+    and zero for exact switches. A step h preserves the strict branch when
+    ``sign(margin) == sign(margin + h*dpsi)``; exact switches (margin == 0) are excluded
+    here and must be handled through the exact-switch directional derivative.
+    """
+    margin = np.asarray(margin, dtype=np.float64)
+    dpsi = np.asarray(dpsi, dtype=np.float64)
+    perturbed = margin + h * np.asarray(dpsi, dtype=np.float64)
+    active_preserved = (margin > 0.0) & (perturbed > 0.0)
+    inactive_preserved = (margin < 0.0) & (perturbed < 0.0)
+    return active_preserved | inactive_preserved
+
+
 def projection_classify(z, lower, upper, fixed, exact_tol=0.0):
     """Return integer branch codes per DOF.
 
