@@ -208,6 +208,13 @@ $man = @{ evidence_json_sha256 = $h; status = 'STAGE_A_B_JACOBIAN_PASS_PENDING_R
 exit 0
 '@
 
+Write-Text (Join-Path $binDir 'child_no_manifest.ps1') @'
+$out = $env:MODE1_OUTPUT_DIR
+$ev = @{ status = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW'; immutable_inputs_unchanged_final = $true }
+[System.IO.File]::WriteAllText((Join-Path $out 'result.json'), ($ev | ConvertTo-Json), [System.Text.UTF8Encoding]::new($false))
+exit 0
+'@
+
 # --- immutable input + witness fixtures ----------------------------------------------
 $immA = Join-Path $checkout 'imm_input_a.txt'
 $immB = Join-Path $checkout 'imm_input_b.txt'
@@ -371,7 +378,25 @@ try {
     Assert ($r.scientific_status -eq 'JACOBIAN_VERIFICATION_INCONCLUSIVE') '9: status recorded faithfully'
     $passCount += 1
 
-    Write-Output ("PASS: " + $passCount + " synthetic wrapper checks passed (authorization, expiry, replay, reservation, output-dir, timeout descendant kill, interruption, mutation, malformed/nonpassing evidence, terminal evidence)")
+    # ---- Check 11: manifest binding enforcement (F01) -------------------------------
+    $badBinding = @{ file_path = (Join-Path $binDir 'child_nonzero.ps1') }
+    $r = Invoke-Test -ws $wsValid -attempt ('A11-' + [guid]::NewGuid().ToString('N')) -outDir (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -childName 'child_pass.ps1' -extra @{ ManifestBinding = $badBinding }
+    Assert (-not $r.binding_authenticated) '11: mismatched manifest binding must not authenticate'
+    Assert ($r.failure_reason -like 'MANIFEST_BINDING_MISMATCH*') ('11: reason=' + $r.failure_reason)
+    $passCount += 1
+
+    # ---- Check 12: mandatory evidence manifest (F03) --------------------------------
+    $r = Invoke-Test -ws $wsValid -attempt ('A12A-' + [guid]::NewGuid().ToString('N')) -outDir (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -childName 'child_pass.ps1' -extra @{ EvidenceManifestPath = '' }
+    Assert ($r.failure_reason -eq 'EVIDENCE_MANIFEST_PATH_EMPTY') ('12a: reason=' + $r.failure_reason)
+
+    $r = Invoke-Test -ws $wsValid -attempt ('A12B-' + [guid]::NewGuid().ToString('N')) -outDir (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -childName 'child_pass.ps1' -extra @{ EvidenceManifestPath = '..\escape_manifest.json' }
+    Assert ($r.failure_reason -eq 'EVIDENCE_MANIFEST_OUTSIDE_OUTPUT') ('12b: reason=' + $r.failure_reason)
+
+    $r = Invoke-Test -ws $wsValid -attempt ('A12C-' + [guid]::NewGuid().ToString('N')) -outDir (Join-Path $tmpRoot ('out-' + [guid]::NewGuid().ToString('N'))) -childName 'child_no_manifest.ps1'
+    Assert ($r.failure_reason -eq 'EVIDENCE_MANIFEST_MISSING') ('12c: reason=' + $r.failure_reason)
+    $passCount += 3
+
+    Write-Output ("PASS: " + $passCount + " synthetic wrapper checks passed (authorization, expiry, replay, reservation, output-dir, timeout descendant kill, interruption, mutation, malformed/nonpassing evidence, terminal evidence, manifest binding, mandatory evidence manifest)")
 }
 finally {
     if (Test-Path -LiteralPath $tmpRoot) { Remove-Item -Recurse -Force -LiteralPath $tmpRoot -ErrorAction SilentlyContinue }

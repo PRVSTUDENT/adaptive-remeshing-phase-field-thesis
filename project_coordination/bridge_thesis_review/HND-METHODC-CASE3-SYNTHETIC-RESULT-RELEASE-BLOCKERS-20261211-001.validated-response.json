@@ -1,0 +1,448 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-SYNTHETIC-RESULT-RELEASE-BLOCKERS-20261211-001",
+  "task_id": "METHOD-C-CASE3-SYNTHETIC-RESULT-REVIEW-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "e453521ddd374582805bcc032e5d7d5d46f0c580",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "approval_scope": "SYNTHETIC_RESULT_ACCEPTANCE_AND_BOUNDED_OFFLINE_WRAPPER_CORRECTION_ONLY",
+  "review_summary": "Independent GitHub inspection corroborates the published operation 008 synthetic PASS: 18 checks reported passing, recorded exit code zero, matching stdout and stderr SHA-256 hashes, and a terminal reservation. Accept this as a meaningful synthetic software qualification milestone, subject to the accounting and provenance qualifications below. The result does not establish production execution safety or physical Jacobian correctness. F01 and F03 are confirmed source-level defects requiring correction. F02 remains an incomplete interruption-containment guarantee. Approve one consolidated wrapper-only correction and focused synthetic verification operation addressing these findings. Do not reopen the passing numerical software qualification. No physical computation is authorized. The next scientific priority remains the actual Case 3 Stage A/B diagnostic, followed by increment-16 coupled equilibrium.",
+  "independent_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "reviewed_evidence_commit": "e453521ddd374582805bcc032e5d7d5d46f0c580",
+    "latest_observed_remote_head": "3584ce7122399d27ea7a1279bfc036004e38049d",
+    "latest_observed_commit_changes": [
+      "project_coordination/LIVE_PROGRESS.md",
+      "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-WRAPPER-QUALIFICATION-RENEWAL-20261211-001.duplicate-utf16le-response.json"
+    ],
+    "qualified_wrapper_source_commit": "f1859672257199ed09c990f586050878d713b28e",
+    "evidence_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/e453521ddd374582805bcc032e5d7d5d46f0c580",
+    "latest_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/3584ce7122399d27ea7a1279bfc036004e38049d",
+    "independently_retrieved_artifacts": [
+      {
+        "path": "project_coordination/sessions/2026-12-11_qualification_008_result.md",
+        "git_blob_sha": "5c4ebf7437b4e637efa1044af12585f9be1d9cc4",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/qualification_008_evidence/operation_008_ledger.json",
+        "git_blob_sha": "320f5cd840c08229214469ed7b86b99c4d8e060d",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/qualification_008_evidence/reservation_INV-001.json",
+        "git_blob_sha": "97761fddb19a83a311aa5f00b5ede6979b0d9f7f",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/qualification_008_evidence/invocation_001.stdout.txt",
+        "git_blob_sha": "45f2a382c444ab8bbfef751604e3da2cc7821cef",
+        "status": "DIRECTLY_VERIFIED",
+        "independently_computed_sha256": "d51bf4fbabe61a58c86dcc4836a528f169b93748aeae4e46c12b30de0707a4d2",
+        "hash_match": true
+      },
+      {
+        "path": "project_coordination/sessions/qualification_008_evidence/invocation_001.stderr.txt",
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "status": "DIRECTLY_VERIFIED",
+        "independently_computed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hash_match": true,
+        "empty": true
+      },
+      {
+        "path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-WRAPPER-QUALIFICATION-RENEWAL-20261211-001.validated-response.json",
+        "git_blob_sha": "5aca0336f34a8f0e975c2b763b86995963b55284",
+        "status": "DIRECTLY_VERIFIED",
+        "decision": "APPROVE",
+        "signed_dispatcher_provenance": false
+      }
+    ]
+  },
+  "operation_008_result": {
+    "operation_id": "METHOD-C-CASE3-LOCAL-WRAPPER-SYNTHETIC-QUALIFICATION-20261211-008",
+    "attempt_id": "METHOD-C-CASE3-LOCAL-WRAPPER-SYNTHETIC-QUALIFICATION-20261211-008-INV-001",
+    "result_classification": "SYNTHETIC_WRAPPER_SUITE_PASS_ACCEPTED_WITH_ACCOUNTING_AND_PROVENANCE_QUALIFICATIONS",
+    "test_path": "tests/unit/test_mode1_local_stageab.ps1",
+    "reported_checks_passed": 18,
+    "recorded_exit_code": 0,
+    "recorded_timeout": false,
+    "stdout_hash_verified": true,
+    "stderr_hash_verified": true,
+    "terminal_reservation_verified": true,
+    "recorded_terminal_verdict": "PASS_EXIT_0",
+    "stdout": "PASS: 18 synthetic wrapper checks passed (authorization, expiry, replay, reservation, output-dir, timeout descendant kill, interruption, mutation, malformed/nonpassing evidence, terminal evidence)",
+    "source_hashes_before_and_after_match_in_ledger": true,
+    "source_hash_runtime_observation": "REPORTED_ONLY",
+    "source_repository_identity": "DIRECTLY_VERIFIED",
+    "physical_jacobian_pass": false,
+    "production_wrapper_certified": false,
+    "independent_reviewer_reran_suite": false
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed stdout contains the exact reported 18-check PASS message. Independent SHA-256 calculation matches the requested value."
+    },
+    {
+      "id": "E02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The committed stderr is empty and its SHA-256 matches the expected empty-file hash."
+    },
+    {
+      "id": "E03",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The ledger records one suite invocation, exit code zero, no timeout, 28 seconds of reported test-process consumption and four unchanged source hashes."
+    },
+    {
+      "id": "E04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The invocation reservation records the matching attempt identity, reviewed source commit, TERMINAL state and PASS_EXIT_0 verdict."
+    },
+    {
+      "id": "E05",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The qualification report explicitly preserves F01-F03, signed production dispatcher provenance and complete production runtime closure as unresolved."
+    },
+    {
+      "id": "E06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The activation ledger identifies its provenance as VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED. This is not a cryptographically authenticated production execution receipt."
+    },
+    {
+      "id": "E07",
+      "status": "REPORTED_ONLY",
+      "finding": "Zero physical Stage A/B, Stage C, Abaqus and PBS executions; preserved HPC sentinel and cumulative PBS 138/142."
+    },
+    {
+      "id": "E08",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The latest observed remote commit preserves a duplicate UTF-16LE response artifact. This must not be interpreted as another authorization or consumed execution allowance."
+    }
+  ],
+  "operation_008_accounting_reconciliation": {
+    "activation_utc": "2026-12-11T15:22:44.121735+00:00",
+    "expiry_utc": "2026-12-11T15:52:44.121735+00:00",
+    "recorded_invocation_start_utc": "2026-12-11T15:22:44.121735+00:00",
+    "recorded_invocation_finish_utc": "2026-12-11T15:23:39.321936+00:00",
+    "reported_test_process_seconds": 28,
+    "timestamp_interval_seconds": 55.200201,
+    "timing_difference_seconds": 27.200201,
+    "timing_disposition": "The recorded start-to-finish interval is approximately 55.2 seconds, not 28 seconds. The difference may represent preparation, authorization or evidence-capture overhead, but the inspected ledger does not establish that distinction. Preserve both measurements and label the difference unresolved unless the original process timing evidence is available. Both reported durations remain below the authorized 120-second per-suite and 180-second cumulative limits.",
+    "authorization_provenance_disposition": "The prior review required authenticated activation through the applicable mechanism. The archived response and ledger establish matching transport validation but do not establish an independent signed dispatcher receipt. Accept the observed synthetic result without retrospectively certifying that stronger provenance condition.",
+    "suite_invocations_authorized": 2,
+    "suite_invocations_consumed": 1,
+    "suite_invocations_unused": 1,
+    "reported_remaining_test_process_seconds": 152,
+    "conservative_consumption_upper_bound_from_recorded_interval_seconds": 55.200201,
+    "additional_invocations_permitted_under_008": 0,
+    "closure_status": "CLOSED_PRESERVE_PASS_AND_ACCOUNTING_QUALIFICATIONS",
+    "unused_allowance_carry_forward": false,
+    "rerun_required_to_reconcile": false,
+    "historical_records_must_not_be_overwritten": true
+  },
+  "physical_release_blocker_disposition": [
+    {
+      "id": "F01",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "status": "CONFIRMED_OPEN",
+      "finding": "Authentication of a dispatcher operation and declared commit does not establish equality between the authenticated manifest and the execution-critical values actually supplied to the wrapper.",
+      "required_correction": [
+        "Resolve the exact manifest referenced by the authenticated registered operation definition.",
+        "Verify that its raw-byte SHA-256 identity is covered by the authenticated dispatcher packet and receipt.",
+        "Reject an alternative caller-supplied manifest or any execution-critical field that differs from the authenticated manifest.",
+        "Derive production executable, arguments, working directory, environment, attempt identity, output and reservation paths, source identity, immutable inputs, expiry and execution limits from that authenticated manifest.",
+        "Eliminate production-path caller overrides that can change these values after authorization.",
+        "Ensure every production entry point enforces the same checks. A directly callable helper must not provide a weaker production path.",
+        "Validate exact source and execution-critical file identities before launching the child.",
+        "Recheck expiry and applicable budgets immediately before child launch."
+      ],
+      "negative_tests_required": [
+        "Different manifest with the same operation and source commit.",
+        "Modified executable path.",
+        "Modified argument list.",
+        "Modified working directory or workspace.",
+        "Modified execution environment.",
+        "Modified attempt identity or output and reservation paths.",
+        "Modified expiry or timeout.",
+        "Modified immutable input binding.",
+        "Missing mandatory execution-critical field.",
+        "Direct-function invocation attempting to bypass authenticated production manifest binding."
+      ],
+      "acceptance_condition": "Every attempted substitution is rejected before the affected child launches. One valid fully bound synthetic manifest succeeds. Tests use disposable synthetic keys and isolated temporary workspaces only."
+    },
+    {
+      "id": "F02",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "status": "CONFIRMED_OPEN",
+      "finding": "Operation 008 establishes the tested launch-exception and ordinary timeout behavior but not containment after abrupt termination of the wrapper parent.",
+      "preferred_resolution": "Use a bounded independently supervised process-containment mechanism that remains effective when the wrapper parent terminates unexpectedly. On Windows, an appropriately managed Job Object with kill-on-close semantics is a candidate; an equivalent verified process-tree containment mechanism is acceptable.",
+      "targeted_synthetic_test": [
+        "Launch a disposable synthetic wrapper parent and a harmless child that creates a harmless descendant.",
+        "Capture verified process identities and wait for an explicit startup marker.",
+        "Abruptly terminate only the disposable synthetic wrapper parent.",
+        "Verify that the owned child and descendant terminate within the declared cleanup bound.",
+        "Verify that the attempt reservation remains recoverable and is not eligible for automatic replay.",
+        "Verify that interruption cannot authenticate a successful result."
+      ],
+      "maximum_targeted_cleanup_seconds": 15,
+      "alternative_disposition": "If robust abrupt-parent containment cannot be implemented and qualified within the bounded correction operation, document the exact unresolved production requirement, preserve F02 as OPEN and prohibit physical release. Documentation alone does not close F02.",
+      "prohibited_shortcuts": [
+        "Treating a launch exception as equivalent to abrupt parent termination.",
+        "Claiming that a finally block necessarily executes after forced parent termination.",
+        "Killing unrelated processes.",
+        "Repeating the already passing ordinary-timeout test as sole evidence for abrupt-parent containment."
+      ]
+    },
+    {
+      "id": "F03",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "status": "CONFIRMED_OPEN",
+      "finding": "An empty EvidenceManifestPath currently disables evidence-manifest authentication.",
+      "required_correction": [
+        "Require nonempty authenticated result and evidence-manifest paths in the production manifest.",
+        "Require both artifacts to remain within the authorized output location.",
+        "Remove the production branch that treats an empty evidence-manifest path as successful authentication.",
+        "Require a valid SHA-256 field in the evidence manifest.",
+        "Independently recompute the actual result JSON SHA-256 and compare it with the manifest declaration.",
+        "Require the expected scientific status and mandatory immutable-input confirmation without relying on permissive caller defaults.",
+        "Ensure that missing, empty, malformed, mismatched or substituted evidence cannot authenticate PASS."
+      ],
+      "negative_tests_required": [
+        "Missing evidence-manifest path.",
+        "Empty evidence-manifest path.",
+        "Missing manifest file.",
+        "Malformed manifest JSON.",
+        "Missing or malformed SHA-256.",
+        "Result SHA-256 mismatch.",
+        "Evidence path outside the authorized output directory.",
+        "Missing or false mandatory immutable-input confirmation.",
+        "Exit zero with nonpassing scientific status."
+      ],
+      "acceptance_condition": "Every invalid evidence case remains nonpassing. A valid synthetic result and matching mandatory manifest authenticate successfully."
+    }
+  ],
+  "authorized_next_operation": {
+    "operation_id": "METHOD-C-CASE3-WRAPPER-RELEASE-BLOCKER-CORRECTION-20261211-009",
+    "operation_type": "BOUNDED_OFFLINE_WRAPPER_CORRECTION_AND_SYNTHETIC_QUALIFICATION",
+    "authorized_executor": "claude",
+    "aider_role": "READ_ONLY_AUDITOR",
+    "authorization_status": "APPROVED_OFFLINE_SCOPE_ONLY",
+    "baseline_wrapper_commit": "f1859672257199ed09c990f586050878d713b28e",
+    "baseline_evidence_commit": "e453521ddd374582805bcc032e5d7d5d46f0c580",
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_suite_invocations": 3,
+    "maximum_cumulative_test_process_seconds": 300,
+    "maximum_seconds_per_suite": 120,
+    "maximum_concurrent_suites": 1,
+    "maximum_operation_elapsed_seconds": 3600,
+    "maximum_physical_stage_ab_attempts": 0,
+    "maximum_stage_c_attempts": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "maximum_numerical_solver_source_changes": 0,
+    "fresh_allowance": true,
+    "carry_forward_from_operation_008": false,
+    "activation_condition": "Record matching validated approval, exclusive Claude ownership, exact permitted scope, UTC activation and UTC expiry. Apply the project's applicable authorization mechanism for offline synthetic work. Do not fabricate signed dispatcher provenance or represent this response as a physical release.",
+    "scope": {
+      "primary_source_files": [
+        "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "tests/unit/test_mode1_local_stageab.ps1"
+      ],
+      "conditional_helper_file": "scripts/validation/Invoke-BoundedAgyProcess.ps1",
+      "conditional_helper_change_rule": "Modify the existing bounded-process helper only if required for F02 or mandatory containment correctness. Because it is shared infrastructure, any change requires a focused regression of its affected behavior.",
+      "dispatcher_rule": "Reuse the existing dispatcher authentication contract. Do not redesign, weaken or bypass signature verification. If the existing dispatcher cannot expose the required authenticated manifest identity through its current contract, document the exact missing capability and preserve the blocker rather than creating a parallel trust mechanism.",
+      "coordination_and_evidence_paths": [
+        "project_coordination/ACTIVE_SESSION.json",
+        "project_coordination/ACTIVE_TASK.md",
+        "project_coordination/LIVE_PROGRESS.md",
+        "project_coordination/sessions/2026-12-11_wrapper_release_blocker_correction_009.md",
+        "project_coordination/sessions/qualification_009_evidence/",
+        "project_coordination/bridge_thesis_review/"
+      ],
+      "forbidden_changes": [
+        "Numerical solver residuals or Jacobian assembly.",
+        "Phase-field constitutive equations.",
+        "History update formulation.",
+        "Damage irreversibility thresholds.",
+        "Material parameters.",
+        "Frozen UEL CE8D5EDC.",
+        "Immutable donor NPZ or Abaqus input deck.",
+        "Historical failed-job evidence.",
+        "Existing physical diagnostic acceptance thresholds.",
+        "HPC sentinel or scheduler authorization configuration.",
+        "Unrelated historical dirty paths."
+      ]
+    },
+    "execution_plan": [
+      {
+        "step": 1,
+        "action": "Close operation 008 without another invocation. Preserve its PASS and reconcile the reported 28-second process duration against the recorded 55.200201-second timestamp interval without rerunning the test."
+      },
+      {
+        "step": 2,
+        "action": "Reconcile exclusive Claude ownership, live Windows and WSL processes, pending reservations and bridge transactions. Establish the fresh operation 009 ledger."
+      },
+      {
+        "step": 3,
+        "action": "Implement one consolidated wrapper correction addressing F01 and F03, with the narrowest feasible F02 containment correction. Add targeted synthetic substitution and evidence-authentication regressions."
+      },
+      {
+        "step": 4,
+        "action": "Review the complete diff, verify protected numerical files remain unchanged, and freeze the corrected source identity before running tests."
+      },
+      {
+        "step": 5,
+        "action": "Run the consolidated focused wrapper suite, including existing regression coverage and new F01/F03 tests."
+      },
+      {
+        "step": 6,
+        "action": "Run the targeted abrupt-parent-termination synthetic test if F02 containment is implemented. If the shared helper changed, run its focused regression within the same three-suite total cap."
+      },
+      {
+        "step": 7,
+        "action": "Publish genuine test results, per-finding dispositions, exact accounting and source hashes. Request one consolidated independent review of F01-F03 closure and readiness for the separate physical Stage A/B release."
+      }
+    ],
+    "suite_allocation": {
+      "suite_1": "Existing wrapper regressions plus new F01 and F03 acceptance and rejection tests.",
+      "suite_2": "Targeted abrupt-parent interruption and process-containment verification, if implemented.",
+      "suite_3": "Focused bounded-process helper regression only if shared helper behavior changed, or another explicitly justified unchanged-source verification.",
+      "unused_invocations_are_not_mandatory": true,
+      "automatic_retry": false,
+      "additional_repair_after_failed_suite": false
+    },
+    "accounting_rule": "Reserve every suite invocation before launch. Record actual process start and termination separately from preparation and evidence-publication timestamps. Charge failed, timed-out and interrupted invocations. Enforce the minimum of the per-suite cap, remaining cumulative test-process allowance and remaining operation elapsed allowance. Count cleanup within the elapsed operation window. Do not renew or reuse expired allowances."
+  },
+  "gaps": [
+    {
+      "id": "G01",
+      "severity": "ACCOUNTING_QUALIFICATION",
+      "finding": "Operation 008 reports 28 test-process seconds while the recorded invocation timestamp interval is 55.200201 seconds.",
+      "resolution": "Preserve the distinction and reconcile using original timing records if available. No additional operation 008 run."
+    },
+    {
+      "id": "G02",
+      "severity": "PROVENANCE_QUALIFICATION",
+      "finding": "Operation 008 used a matching validated bridge response without independently established signed dispatcher provenance.",
+      "resolution": "Preserve the observed synthetic result without upgrading transport validation to production authentication."
+    },
+    {
+      "id": "G03",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "F01 authenticated manifest-to-executed-parameter binding remains unestablished.",
+      "resolution": "Correct and qualify under operation 009."
+    },
+    {
+      "id": "G04",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "F02 abrupt-parent termination containment remains unestablished.",
+      "resolution": "Qualify targeted containment or explicitly preserve the unresolved requirement."
+    },
+    {
+      "id": "G05",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "F03 mandatory production evidence-manifest authentication is not yet enforced.",
+      "resolution": "Correct and qualify under operation 009."
+    },
+    {
+      "id": "G06",
+      "severity": "BLOCKING_FOR_PHYSICAL_RELEASE",
+      "finding": "Complete physical runtime dependency closure and signed production dispatcher provenance remain unestablished.",
+      "resolution": "Address these through the existing authenticated physical-release process. Do not use this wrapper correction as a reason to reopen unrelated numerical qualification."
+    }
+  ],
+  "completion_evidence_required": [
+    "A narrowly scoped commit containing the corrected wrapper and focused tests.",
+    "Before-and-after source identities and a protected-numerical-file unchanged audit.",
+    "A manifest-binding field matrix identifying every execution-critical field and its authenticated source.",
+    "Valid synthetic manifest acceptance and explicit negative-substitution results for F01.",
+    "Mandatory evidence-manifest acceptance and rejection results for F03.",
+    "Actual abrupt-parent process-containment evidence for F02, or explicit OPEN disposition if unresolved.",
+    "Actual suite stdout, stderr, exit codes, process timing and cleanup evidence.",
+    "Separate reservation and accounting records for every launched suite.",
+    "A final ledger showing the exact consumed and unused allowance.",
+    "Commit-pinned evidence publication and exact SHA-256 values.",
+    "Explicit zero physical Stage A/B, Stage C, Abaqus and PBS classification."
+  ],
+  "stop_conditions": [
+    "Competing writer or execution coordinator.",
+    "Unresolved prior bridge transaction or execution reservation.",
+    "Source mismatch or protected numerical file mutation.",
+    "Attempt to weaken dispatcher signature verification.",
+    "Attempt to use a production key or physical model in synthetic testing.",
+    "Any failed assertion, nonzero suite exit, timeout or unresolved process interruption.",
+    "Any surviving owned child or descendant after the declared cleanup bound.",
+    "Any missing or ambiguous execution accounting.",
+    "Exhaustion of the single implementation batch or any test allowance.",
+    "Any request to launch physical Stage A/B, Stage C, Abaqus or PBS under operation 009."
+  ],
+  "scientific_priority_after_operation_009": {
+    "first": "Independent review of wrapper correction and actual qualification evidence.",
+    "second": "Separate authenticated release of the bounded physical Case 3 Stage A/B diagnostic against the existing qualified numerical source and immutable increment-15 donor.",
+    "third": "If physical Stage A/B passes, resolve the separately identified Stage C solver defects and qualify the coupled increment-16 solve under its own release.",
+    "fourth": "Demonstrate forward crack propagation and repeated genuine adaptive remesh-transfer-continuation cycles.",
+    "priority_constraint": "Avoid further generalized controller development, speculative solver redesign, new benchmarks or additional Method A optimization. Operation 009 is a narrowly scoped prerequisite to numerical execution, not a new research objective.",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13"
+  },
+  "preserved_research_constraints": {
+    "master_goal_status": "OPEN",
+    "method_a": "SUFFICIENT_DO_NOT_REOPEN",
+    "previous_numerical_software_qualification": "PRESERVE_PASSING_EVIDENCE",
+    "operation_008_synthetic_result": "PRESERVE_ACCEPTED_PASS_WITH_QUALIFICATIONS",
+    "qualified_numerical_source_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "frozen_uel": "CE8D5EDC_UNCHANGED",
+    "protected_job": "1424916",
+    "donor_state_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+    "immutable_inputs": "PRESERVE_UNCHANGED",
+    "scientific_thresholds": "PRESERVE_UNCHANGED",
+    "historical_dirty_paths": "PRESERVE_APPROXIMATELY_6269_UNRELATED_PATHS",
+    "hpc_sentinel_required_state": "ACTIVE",
+    "cumulative_pbs_consumed_reported": 138,
+    "cumulative_pbs_registered_cap": 142,
+    "additional_pbs_authorized": 0,
+    "additional_pbs_submitted": 0,
+    "physical_stage_ab_authorized": false,
+    "stage_c_authorized": false,
+    "abaqus_authorized": false,
+    "physical_jacobian_verification": "NOT_ESTABLISHED",
+    "increment_16_coupled_equilibrium": "NOT_ESTABLISHED",
+    "forward_crack_propagation_after_transfer": "NOT_ESTABLISHED",
+    "multiple_genuine_adaptive_cycles": "NOT_ESTABLISHED",
+    "path_integrated_external_work": "NOT_ESTABLISHED",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "instruction": "Accept the independently corroborated operation 008 synthetic PASS and close its unused allowance. Proceed immediately with the single consolidated offline wrapper correction operation 009. Correct F01 and F03 and qualify abrupt-parent containment for F02 where feasible within the bounded scope. Do not repeat operation 008 or the previous numerical qualification. Preserve all physical-release gates and return one consolidated evidence review.",
+  "next_instruction_to_antigravity": "Claude shall execute METHOD-C-CASE3-WRAPPER-RELEASE-BLOCKER-CORRECTION-20261211-009 as sole coordinator and writer, with Aider restricted to read-only auditing. Close operation 008, preserve its 18-check PASS, distinguish the reported 28-second process duration from the 55.200201-second recorded timestamp interval, and retire the unused second invocation. Establish a fresh validated operation 009 ledger with one consolidated implementation batch, at most three synthetic suite invocations, 300 cumulative test-process seconds, 120 seconds per suite, one concurrent suite and a 3600-second elapsed window. Correct F01 by binding every production execution-critical parameter to the exact authenticated manifest, rejecting substitutions before launch. Correct F03 by requiring authenticated evidence-manifest paths and mandatory result-hash verification. Address F02 through narrowly scoped process containment and a targeted abrupt-parent termination test; if unresolved within the allowance, preserve F02 OPEN and explicitly prohibit physical release. Freeze corrected source identities before testing, capture actual terminal evidence, and publish one consolidated commit-pinned review request. Do not launch physical Stage A/B, Stage C, Abaqus or PBS. Do not modify the numerical solver, constitutive formulation, immutable inputs, thresholds or frozen UEL. Preserve the HPC sentinel and cumulative PBS 138/142. No automatic retries or new implementation batches after a failure. The objective of this correction is to reach the separately authenticated physical Stage A/B diagnostic without another unrelated software development campaign.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a single narrowly scoped offline wrapper correction can establish exact authenticated production manifest binding, mandatory result-evidence authentication and robust abrupt-parent interruption containment without changing the already qualified numerical solver.",
+    "expected_numerical_result": "A commit-pinned corrected wrapper with authentic focused synthetic qualification evidence closing F01 and F03, resolving or explicitly preserving F02, fully reconciled bounded execution accounting and zero physical computations or PBS submissions, enabling an informed separate physical Stage A/B release review.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "reviewer_limitations": {
+    "independent_github_verification_performed": true,
+    "independent_stdout_sha256_verification_performed": true,
+    "independent_stderr_sha256_verification_performed": true,
+    "local_live_process_inspection": false,
+    "individual_temporary_fixture_artifacts_inspected": false,
+    "synthetic_suite_rerun_by_reviewer": false,
+    "physical_computations_performed_by_reviewer": 0,
+    "repository_mutations_performed_by_reviewer": 0,
+    "signed_dispatcher_receipt_generated": false,
+    "scientific_acceptance": "NOT_GRANTED",
+    "disclosure": "The published synthetic PASS is corroborated by committed output, hashes, reservation and accounting records. Those records do not independently establish every live execution precondition or cryptographic production provenance. The reviewer selected one implementation batch, three maximum suite invocations, 300 cumulative test-process seconds and a 3600-second elapsed window as the new bounded correction allowance because the request did not prescribe exact correction limits. These limits apply exclusively to offline wrapper correction and synthetic qualification."
+  },
+  "master_goal_status": "OPEN"
+}

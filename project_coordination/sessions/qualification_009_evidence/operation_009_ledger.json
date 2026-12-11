@@ -1,0 +1,45 @@
+{
+  "operation_id": "METHOD-C-CASE3-WRAPPER-RELEASE-BLOCKER-CORRECTION-20261211-009",
+  "authorized_by_review": "HND-METHODC-CASE3-SYNTHETIC-RESULT-RELEASE-BLOCKERS-20261211-001",
+  "baseline_wrapper_commit": "f1859672257199ed09c990f586050878d713b28e",
+  "activation_utc": "2026-12-11T15:32:37.205041+00:00",
+  "expiry_utc": "2026-12-11T16:32:37.205041+00:00",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+  "maximum_implementation_batches": 1,
+  "maximum_synthetic_suite_invocations": 3,
+  "maximum_cumulative_test_process_seconds": 300,
+  "maximum_seconds_per_suite": 120,
+  "maximum_concurrent_suites": 1,
+  "maximum_operation_elapsed_seconds": 3600,
+  "findings_to_close": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "suite_invocations": [
+    {
+      "attempt_id": "METHOD-C-CASE3-WRAPPER-RELEASE-BLOCKER-CORRECTION-20261211-009-S1",
+      "test_path": "tests/unit/test_mode1_local_stageab.ps1",
+      "finished_at_utc": "2026-12-11T15:39:11.122937+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 35,
+      "timeout": false,
+      "stdout_tail": "PASS: 22 synthetic wrapper checks passed (authorization, expiry, replay, reservation, output-dir, timeout descendant kill, interruption, mutation, malformed/nonpassing evidence, terminal evidence, manifest binding, mandatory evidence manifest)",
+      "stdout_sha256": "013f8205c40742d0713e74cc5378bce1417e18a8790c1807a8a43521a6678ba2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "SYNTHETIC_WRAPPER_SUITE_PASS_PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "physical_authorized": 0,
+  "pbs_authorized": 0,
+  "consumed_suite_invocations": 1,
+  "consumed_test_process_seconds": 35,
+  "remaining_suite_invocations": 2,
+  "remaining_test_process_seconds": 265,
+  "new_source_hashes": {
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "cfa80dfdb4b504dc1e8e82e094500dbda0d4f05539f083269113bde0c706f5bc",
+    "tests/unit/test_mode1_local_stageab.ps1": "3f21c270f713ad574cbea2aac98fb21b4799b5d1c546c08a52f7aa56d376f532",
+    "scripts/validation/Invoke-BoundedAgyProcess.ps1": "23eb7118aa93e969e4a1b74e324212fafcbae317d41c0d6d4bb9ef1ff0158761",
+    "scripts/controller/review_dispatcher.py": "05e54e4b77959fdd4900a267e22785474ec4fd2a0446034cee712afc60453f66"
+  }
+}
