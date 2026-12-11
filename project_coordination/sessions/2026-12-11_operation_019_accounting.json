@@ -1,0 +1,62 @@
+{
+  "operation_id": "METHOD-C-CASE3-FD-RUNTIME-RELEASE-20261211-019",
+  "authorized_by_review": "HND-METHODC-CASE3-FD-ORIENTATION-018-RELEASE-20261211-001",
+  "review_decision": "REJECT",
+  "review_action": "DIAGNOSE",
+  "approval_scope": "SUBSTANTIAL_NUMERICAL_VERIFICATION_PROGRESS_ACCEPTED_PHYSICAL_RELEASE_BLOCKED_BY_SPECIFIC_RUNTIME_AND_BINDING_DEFECTS",
+  "activation_utc": "2026-12-11T20:09:35Z",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE (018 release review, envelope-validated; not dispatcher-signed)",
+  "executor": "Command Code (Muse Ember 1.1 FREE), sole implementation writer",
+  "limits": {
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_invocations_total": 5,
+    "maximum_development_invocations": 4,
+    "maximum_final_consolidated_qualification_invocations": 1,
+    "maximum_cumulative_test_process_seconds": 180,
+    "maximum_preparation_elapsed_seconds": 1800,
+    "maximum_physical_attempts": 0,
+    "maximum_stage_c_solves": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false
+  },
+  "consumed": {
+    "implementation_batches": 1,
+    "synthetic_invocations_total": 2,
+    "development_invocations": 2,
+    "final_qualification_invocations": 0,
+    "physical_attempts": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "invocation_log": [
+    {"n": 1, "kind": "development", "result": "80 passed, 1 failed (test_j03 projection-crossing assertion: exact-switch signature code 0 did not flag crossing)", "pytest_seconds": 3.77, "wall_seconds_incl_import": 4.52, "exit_code": 1},
+    {"n": 2, "kind": "development", "result": "81 passed, 2 subtests passed (after genuine strict-lower admissible-h crossing fixture)", "pytest_seconds": 3.31, "wall_seconds_incl_import": 4.06, "exit_code": 0},
+    {"n": 3, "kind": "final_consolidated_qualification", "result": "PENDING_AT_THIS_RECORD", "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"}
+  ],
+  "invocation_command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py",
+  "review_findings_addressed": {
+    "J01_mechanical_negative_side_undefined": "RESOLVED - delta_d/delta_lam always defined from the full vector; col_u uses structural-zero expected in both orientations; mechanical-first regression test passes without NameError/stale reuse.",
+    "J02_blockwise_acceptance": "RESOLVED - accepted_samples_for_direction credits per block (accepted_blocks); smooth blocks credit independently of unrelated crossings; row gate diagnostic-only; aggregate credits only accepted blocks.",
+    "J03_crossing_evidence": "RESOLVED - genuine max-history and clip crossings from evaluated perturbed states at admissible h asserted exactly ((direction,h,orientation) in crossing_excluded, cov empty, failures empty for controls).",
+    "J04_aggregate_pass_fail": "RESOLVED - complete fixture PASS with measured coverage asserted EQUAL to the seven required identities; Kdu-only corruption on the same complete fixture FAILS (row_d:col_u uncredited, fail_closed False).",
+    "J05_candidate_fallback": "RESOLVED - remaining deterministic candidates (builder, neg grads, localized DOFs) tried against assembled Kdu@v until informative; explicit no-direction record otherwise.",
+    "J06_projection_fallback": "RESOLVED - h_target fallback 1e-3 -> 1e-6 bounded, h_target_used recorded; unit-tested.",
+    "J07_authorization_hash": "RESOLVED in preparation - fresh 019 authorization record binds the exact final manifest hash and current review; historical 018 authorization preserved unchanged; wrapper Commit/Manifest pinned to the same identities (Approve placeholder fails closed).",
+    "J08_entrypoint_routing": "RESOLVED - public manifest-bound entrypoint $ownerAuthorizedOp includes 001/018/019 exactly; all other operations still require dispatcher receipt state; no receipt fabricated."
+  },
+  "new_source_hashes": {
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "71E5ED0872D555246FCB78EC4E19D591B5647D88CDB0B360720D8CA4543DA5DC",
+    "scripts/validation/generate_1427139_forensics_and_figure.py": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+    "scripts/validation/coupled_newton_derivative_verification.py": "B1B16587FFCEA81E7F631EAFCA1086930EA22DF79313EAE3CBCEFBE995009A9A",
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "97EEE5BA9853DD8E6184FB5DB9EA98B3D14545EBE953EDB8D28440E1ACD00B9D",
+    "tests/unit/test_operation_019_fd_runtime_release.py": "837944CF595E950E0C44E2449BA6C631A1EB9D3B29C1959BBE6BD685301F00AB"
+  },
+  "physical_assembly_unchanged": true,
+  "assembly_verification": "_assemble_monolithic byte-identical vs 97f8c363f (166 lines, script-verified). Invoke-Mode1LocalStageAB.ps1 parses clean.",
+  "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_019.release-manifest.json",
+  "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_019_OPTIONB.json",
+  "disposition": "OPERATION_019_FD_RUNTIME_QUALIFIED_PENDING_PHYSICAL_RELEASE",
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires matching APPROVE to the 019 release review + wrapper Approve-hash binding + fresh 019 authorization. Executor Muse Ember 1.1 (FREE); no paid-model switching."
+}

@@ -483,19 +483,48 @@ try:
     mech = gf.build_free_mech_directions(mod, u, hq0, ht0, free)
     kv['free_mech_direction_construction'] = mech
     kv['free_mech_direction_available'] = bool(mech['compatible'] is not None)
+    # Operation 019 (J05): if the builder's selected direction is Kdu-uninformative
+    # against the ASSEMBLED Jacobian, fall through the remaining deterministic
+    # candidates (neg_psi_grad_full / neg_tr_grad_full / localized single-DOFs)
+    # rather than discarding the whole mechanical direction. Selection requires
+    # BOTH actual branch compatibility (builder evidence) AND informative
+    # assembled Kdu@v. Record explicitly when no informative direction exists.
+    _mech_candidates = []
     if mech['compatible'] is not None:
-        _mv = unit(np.asarray(mech['compatible'], dtype=float))
-        # Operation 018 (H07): the mandatory mechanical direction must be
-        # informative against the ACTUAL assembled Jacobian (nonzero Kdu product),
-        # not merely touchactive history energies in the builder's local screen.
-        _kdu_prod = Jf[nf:nf + npd, 0:nf] @ _mv
-        kv['free_mech_kdu_product_max'] = float(np.max(np.abs(_kdu_prod))) if npd else 0.0
-        kv['free_mech_kdu_informative'] = bool(kv['free_mech_kdu_product_max'] > 1e-9)
-        if kv['free_mech_kdu_informative']:
-            dirs.append({'id': 'u_free_branch_compatible', 'col_block': 'col_u', 'role': 'mandatory',
-                         'vector': np.concatenate([_mv, np.zeros(2 * npd)])})
-        # If not informative, no mandatory mechanical direction is registered and
-        # the fail-closed aggregate cannot pass on Kuu/Kdu coverage.
+        _mech_candidates.append(('builder_compatible', unit(np.asarray(mech['compatible'], dtype=float))))
+    _fb = gf.branch_and_direction_state(mod, u, hq0, ht0, free, None)
+    _mech_candidates.append(('neg_psi_grad_full', unit(-_fb['grad_psi_free'])))
+    _mech_candidates.append(('neg_tr_grad_full', unit(-_fb['grad_tr_free'])))
+    _mech_selected = None
+    _mech_tried = []
+    for _cid, _cv in _mech_candidates:
+        if _cv is None or not np.any(np.abs(_cv) > 0.0):
+            continue
+        _kdu = Jf[nf:nf + npd, 0:nf] @ _cv
+        _kmax = float(np.max(np.abs(_kdu))) if npd else 0.0
+        _mech_tried.append({'id': _cid, 'kdu_product_max': _kmax})
+        if _kmax > 1e-9:
+            _mech_selected = (_cid, _cv, _kmax)
+            break
+    if _mech_selected is None:
+        # Deterministic localized single-DOF fallback on the free set.
+        _stride = max(1, len(free) // 256)
+        for _k in range(0, len(free), _stride):
+            _ek = np.zeros(len(free)); _ek[_k % len(free)] = 1.0
+            _kdu = Jf[nf:nf + npd, 0:nf] @ _ek
+            _kmax = float(np.max(np.abs(_kdu))) if npd else 0.0
+            _mech_tried.append({'id': 'localized_dof_%d' % int(free[_k % len(free)]), 'kdu_product_max': _kmax})
+            if _kmax > 1e-9:
+                _mech_selected = ('localized_dof_%d' % int(free[_k % len(free)]), _ek, _kmax)
+                break
+    kv['free_mech_candidate_trials'] = _mech_tried
+    kv['free_mech_kdu_product_max'] = float(_mech_selected[2]) if _mech_selected else 0.0
+    kv['free_mech_kdu_informative'] = bool(_mech_selected is not None)
+    if _mech_selected is not None:
+        dirs.append({'id': 'u_free_branch_compatible', 'col_block': 'col_u', 'role': 'mandatory',
+                     'vector': np.concatenate([_mech_selected[1], np.zeros(2 * npd)])})
+    # If still none: explicitly recorded; the fail-closed aggregate cannot pass
+    # on Kuu/Kdu coverage (no silent substitution).
     if mech['negative_control'] is not None and mech.get('negative_control_crosses'):
         kv['genuine_negative_control_available'] = True
         dirs.append({'id': 'u_switch_crossing_negative_control', 'col_block': 'col_u', 'role': 'negative_control',
@@ -510,15 +539,25 @@ try:
     # on interior rows; exact-switch rows are excluded from smooth central tests.
     # Empty / uninformative subsets are recorded explicitly and never made mandatory.
     proj_branch = cdv.projection_classify(zbase, lower, upper, fixed, exact_tol=0.0)
-    _pd_dir, _pd_h, _pd_sup = cdv.build_projection_direction(proj_branch, zbase, lower, upper, fixed, 'd')
-    _pl_dir, _pl_h, _pl_sup = cdv.build_projection_direction(proj_branch, zbase, lower, upper, fixed, 'lam')
+    # Operation 019 (J06): bounded fallback across the registered admissible h
+    # values -- try h_target 1e-3, then 1e-4, 1e-5, 1e-6 before declaring the
+    # subset unavailable. Actual signature verification downstream is unchanged.
+    def _build_proj_with_fallback(comp):
+        for _ht in (1e-3, 1e-4, 1e-5, 1e-6):
+            _d, _h, _s = cdv.build_projection_direction(
+                proj_branch, zbase, lower, upper, fixed, comp, h_target=_ht)
+            if _d is not None:
+                return _d, _h, _s, _ht
+        return None, 0.0, np.zeros(len(zbase), dtype=bool), None
+    _pd_dir, _pd_h, _pd_sup, _pd_ht = _build_proj_with_fallback('d')
+    _pl_dir, _pl_h, _pl_sup, _pl_ht = _build_proj_with_fallback('lam')
     kv['projection_direction_construction'] = {
         'd_bound': {'available': bool(_pd_dir is not None),
                     'support_count': int(np.sum(_pd_sup)) if _pd_dir is not None else 0,
-                    'admissible_step_base': float(_pd_h)},
+                    'admissible_step_base': float(_pd_h), 'h_target_used': _pd_ht},
         'lam_interior': {'available': bool(_pl_dir is not None),
                          'support_count': int(np.sum(_pl_sup)) if _pl_dir is not None else 0,
-                         'admissible_step_base': float(_pl_h)}}
+                         'admissible_step_base': float(_pl_h), 'h_target_used': _pl_ht}}
     if _pd_dir is not None:
         dirs.append({'id': 'd_bound_direction', 'col_block': 'col_d', 'role': 'mandatory',
                      'vector': np.concatenate([np.zeros(nf), _pd_dir, np.zeros(npd)])})
@@ -564,13 +603,15 @@ try:
         # projection branch classification at x0 for this direction (used for row_lam)
         z0 = x0v[nf:nf + npd] + x0v[nf + npd:nf + 2 * npd]
         proj_branch = cdv.projection_classify(z0, lower, upper, fixed, exact_tol=0.0)
+        # Operation 019 (J01): delta_d/delta_lam are ALWAYS defined (zero outside
+        # their block). Operation 018 left them undefined for col_u, so a mechanical
+        # one-sided row_lam comparison raised NameError (or reused stale values).
+        # For col_u the projection derivative w.r.t. u is the structural zero.
+        delta_d = dv[nf:nf + npd].copy()
+        delta_lam = dv[nf + npd:nf + 2 * npd].copy()
         if dr['col_block'] == 'col_d':
-            delta_d = dv[nf:nf + npd]
-            delta_lam = np.zeros(npd)
             analytic_proj = cdv.projection_directional_derivative(proj_branch, delta_d, delta_lam, 'd')
         elif dr['col_block'] == 'col_lam':
-            delta_d = np.zeros(npd)
-            delta_lam = dv[nf + npd:nf + 2 * npd]
             analytic_proj = cdv.projection_directional_derivative(proj_branch, delta_d, delta_lam, 'lam')
         else:
             analytic_proj = np.zeros(npd)
@@ -647,9 +688,13 @@ try:
                     _hok, _pok = False, False
                 rel_ok = bool(cdv.relevant_branch_ok((rname, dr['col_block']), _hok, _pok))
                 analytic_errors = None
-                # H01: orientation-correct analytic projection comparison.
+                # H01/J01: orientation-correct analytic projection comparison.
+                # For col_u the projection derivative w.r.t. u is the structural
+                # zero in BOTH orientations (never a d/lam directional derivative).
                 if one_sided and (rname == 'row_lam'):
-                    if interval_class == 'one_sided_plus':
+                    if dr['col_block'] == 'col_u':
+                        expected = np.zeros(npd)
+                    elif interval_class == 'one_sided_plus':
                         expected = analytic_proj
                     else:
                         expected = cdv.negative_side_projection_expected(
@@ -676,10 +721,10 @@ try:
                                 'gate_pass': gate,
                                 'fd_vs_analytic': (one_sided and rname == 'row_lam')}
             row['block_errors'] = errs
-            # H02/H05: a sample passes only if every block gate passes AND every
-            # block's relevant-branch requirement holds for the evaluated
-            # interval. Crossing secants never pass. Direction acceptance below
-            # additionally requires the accepted-sample rule (shared helper).
+            # Operation 019 (J02): row-level gate_pass is DIAGNOSTIC ONLY (all
+            # blocks). Acceptance/coverage are per-block via the shared
+            # accepted-sample rule below, so smooth blocks credit independently
+            # even when an unrelated nonsmooth block crosses in the same row.
             row['gate_pass'] = bool((not crossing_secant)
                                     and all(v['gate_pass'] and v.get('relevant_branch_ok', True)
                                             for v in errs.values()))
@@ -709,7 +754,10 @@ try:
         kv_fd_pass = kv_fd_pass and dr['pass_some_h_in_1e_6_to_1e_3']
         if dr['pass_some_h_in_1e_6_to_1e_3']:
             for row in _accepted:
+                _credited = row.get('accepted_blocks')
                 for rname, evidence in row['block_errors'].items():
+                    if _credited is not None and rname not in _credited:
+                        continue  # J02: credit only blocks accepted for this row
                     if not evidence.get('gate_pass', False):
                         continue
                     if not evidence.get('relevant_branch_ok', True):
@@ -786,7 +834,9 @@ try:
     negative_controls_authenticated = [f for f in _agg_fail]
     kv['negative_controls_authenticated'] = negative_controls_authenticated
     kv['negative_control_fail_closed'] = bool(not negative_controls_authenticated)
-    coverage_complete = bool(set(required_coverage) <= {k for k, v in coverage.items() if v})
+    # Operation 019 (J04): EXACT measured equality with the seven required
+    # identities (no subset/superset tolerance).
+    coverage_complete = bool({k for k, v in coverage.items() if v} == set(required_coverage))
     kv['coverage_complete'] = coverage_complete
     # Fail-closed aggregate acceptance: a branch-compatible free-DOF direction must
     # exist, every required block must be covered, and no declared incompatible
