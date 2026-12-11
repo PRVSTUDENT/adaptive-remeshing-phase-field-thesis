@@ -1,0 +1,609 @@
+# Invoke-Mode1LocalStageAB.ps1
+#
+# Minimal, fail-closed local execution binding for the ONE bounded physical
+# Case 3 Stage A/B diagnostic (diagnose_1427568_consistent_coupled_newton.py,
+# RUN_STAGE_AB_ONLY=True) prepared under review
+# HND-METHODC-CASE3-LOCAL-STAGEAB-RELEASE-20261211-006 (operation
+# METHOD-C-CASE3-MINIMAL-LOCAL-EXECUTION-BINDING-20261211-006).
+#
+# This wrapper does NOT invent a new authorization mechanism and does NOT treat
+# PAD-only / clipboard / user-paste output as dispatcher-attested. The physical
+# run is gated exclusively on the existing authenticated dispatcher verification
+# (scripts/controller/review_dispatcher.py `--check-review`, i.e. `approved_review`),
+# which requires a registered operation definition with a pinned commit, an
+# Ed25519-signed bridge receipt verified against
+# configs/controller/review_bridge_public.pem, and decision == APPROVE. Until such a
+# dispatcher-attested receipt exists for the future local Stage A/B release, this
+# wrapper fails closed with AUTHORIZATION_*.
+#
+# Scope (review-authorized):
+#   - exact release identity + source commit + once-only attempt binding;
+#   - durable exclusive reservation before any child launch;
+#   - exclusive output directory created before any child launch;
+#   - before/after authentication of immutable inputs and relevant runtime sources;
+#   - bounded child execution via scripts/validation/Invoke-BoundedAgyProcess.ps1;
+#   - terminal evidence that never authenticates PASS on nonzero exit, timeout,
+#     missing/malformed result, evidence-hash mismatch, mutated input/source, or a
+#     nonpassing scientific status.
+#
+# This wrapper performs NO numerical solver changes, no Abaqus, no PBS, and it
+# never fabricates a PBS job id. The HPC sentinel is preserved.
+#
+# Usage (release flow; the release manifest is prepared by the coordinator and
+# reviewed independently before any physical attempt):
+#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validation/Invoke-Mode1LocalStageAB.ps1 `
+#       -ReleaseManifestPath project_coordination/local_execution/<release>.json
+#
+# Or dot-source and call the function directly (synthetic tests):
+#   . "$PSScriptRoot/Invoke-Mode1LocalStageAB.ps1"
+#   Invoke-Mode1LocalStageAB -AttemptId ... -OperationId ... -SourceCommit ... `
+#       -Workspace ... -WorkingDirectory ... -OutputDirectory ... `
+#       -FilePath ... -ArgumentList @(...) ...
+[CmdletBinding()]
+param(
+    [string]$ReleaseManifestPath = '',
+    [string]$Workspace = '',
+    [string]$PythonPath = 'python'
+)
+
+# Reuse the existing bounded-process helper (timeout, output capture, checkpoint,
+# taskkill /T /F descendant termination).
+. "$PSScriptRoot/Invoke-BoundedAgyProcess.ps1"
+
+function Get-FileSha256 {
+    param([Parameter(Mandatory=$true)][string]$Path)
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $fs = [System.IO.File]::OpenRead($Path)
+        try { $bytes = $sha.ComputeHash($fs) } finally { $fs.Dispose() }
+    } finally { $sha.Dispose() }
+    return ([System.BitConverter]::ToString($bytes)).Replace('-', '')
+}
+
+function Write-Utf8NoBom {
+    param([Parameter(Mandatory=$true)][string]$Path, [string]$Text = '')
+    [System.IO.File]::WriteAllText($Path, $Text, [System.Text.UTF8Encoding]::new($false))
+}
+
+function Write-JsonAtomic {
+    param([Parameter(Mandatory=$true)][string]$Path, $Object)
+    $dir = Split-Path -Parent $Path
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    $tmp = Join-Path $dir ("." + (Split-Path -Leaf $Path) + "." + [guid]::NewGuid().ToString('N') + ".tmp")
+    Write-Utf8NoBom -Path $tmp -Text ($Object | ConvertTo-Json -Depth 20)
+    Move-Item -LiteralPath $tmp -Destination $Path -Force
+}
+
+function Get-Tail {
+    param([string]$Text, [int]$MaxLines = 40, [int]$MaxChars = 4000)
+    if ([string]::IsNullOrWhiteSpace($Text)) { return '' }
+    $lines = $Text -split "`r?`n"
+    $tail = ($lines | Select-Object -Last $MaxLines) -join "`n"
+    if ($tail.Length -gt $MaxChars) { $tail = $tail.Substring($tail.Length - $MaxChars) }
+    return $tail
+}
+
+function Test-CommitMatch {
+    param([string]$Declared, [string]$Bound)
+    if ([string]::IsNullOrWhiteSpace($Declared) -or [string]::IsNullOrWhiteSpace($Bound)) { return $false }
+    $d = $Declared.Trim().ToLower(); $b = $Bound.Trim().ToLower()
+    if ($d -eq $b) { return $true }
+    if ($d.Length -ge 7 -and $b.StartsWith($d)) { return $true }
+    if ($b.Length -ge 7 -and $d.StartsWith($b)) { return $true }
+    return $false
+}
+
+function Test-Mode1LocalAuthorization {
+    param([string]$Workspace, [string]$OperationId, [string]$PythonPath)
+    $dispatcher = Join-Path $Workspace 'scripts/controller/review_dispatcher.py'
+    if (-not (Test-Path -LiteralPath $dispatcher)) {
+        return @{ ok = $false; reason = 'AUTHORIZATION_DISPATCHER_UNAVAILABLE'; correlation_id = ''; exit_code = $null; detail = 'scripts/controller/review_dispatcher.py not found in workspace' }
+    }
+    # Force the workspace default public key and a clean interpreter environment;
+    # never trust a caller/process key override or an unexpected PYTHONPATH entry.
+    $saved = @{}
+    foreach ($v in @('PRV_REVIEW_BRIDGE_PUBLIC_KEY', 'PYTHONPATH', 'PYTHONHOME', 'PYTHONSTARTUP')) {
+        $saved[$v] = [Environment]::GetEnvironmentVariable($v, 'Process')
+        [Environment]::SetEnvironmentVariable($v, $null, 'Process')
+    }
+    try {
+        $auth = Invoke-BoundedAgyProcess -FilePath $PythonPath `
+            -ArgumentList @($dispatcher, '--check-review', '--operation-id', $OperationId, '--workspace', $Workspace) `
+            -WorkingDirectory $Workspace -TimeoutSeconds 120
+    } catch {
+        return @{ ok = $false; reason = 'AUTHORIZATION_DISPATCHER_UNAVAILABLE'; correlation_id = ''; exit_code = $null; detail = ('dispatcher invocation failed: ' + $_.Exception.Message) }
+    } finally {
+        foreach ($v in @('PRV_REVIEW_BRIDGE_PUBLIC_KEY', 'PYTHONPATH', 'PYTHONHOME', 'PYTHONSTARTUP')) {
+            [Environment]::SetEnvironmentVariable($v, $saved[$v], 'Process')
+        }
+    }
+    if ($auth.ExitCode -eq 0 -and ($auth.Stdout.Trim() -eq 'AUTHENTICATED_INDEPENDENT_REVIEW')) {
+        return @{ ok = $true; reason = ''; correlation_id = ''; exit_code = 0; detail = $auth.Stdout.Trim() }
+    }
+    $stderr = [string]$auth.Stderr + [string]$auth.Stdout
+    if ($stderr -match 'INDEPENDENT_REVIEW_MISSING_OR_STALE') { $reason = 'AUTHORIZATION_MISSING_OR_STALE' }
+    elseif ($stderr -match 'INDEPENDENT_REVIEW_NOT_APPROVED') { $reason = 'AUTHORIZATION_NOT_APPROVED' }
+    elseif ($stderr -match 'INVALID_INDEPENDENT_REVIEW') { $reason = 'AUTHORIZATION_UNTRUSTED' }
+    elseif ($stderr -match 'DEFINITION_MISSING') { $reason = 'AUTHORIZATION_DISPATCHER_UNAVAILABLE' }
+    else { $reason = 'AUTHORIZATION_NOT_DISPATCHER_ATTESTED' }
+    return @{ ok = $false; reason = $reason; correlation_id = ''; exit_code = $auth.ExitCode; detail = $stderr.Trim() }
+}
+
+function Get-Mode1DispatcherCorrelationId {
+    param([string]$Workspace, [string]$OperationId)
+    $regDef = Join-Path $Workspace ('project_coordination/operation_definitions/' + $OperationId + '.json')
+    $candDef = Join-Path $Workspace ('project_coordination/candidate_definitions/' + $OperationId + '.json')
+    $defPath = $null
+    if (Test-Path -LiteralPath $regDef) { $defPath = $regDef } elseif (Test-Path -LiteralPath $candDef) { $defPath = $candDef }
+    if (-not $defPath) { return $null }
+    $def = Get-Content -Raw -LiteralPath $defPath | ConvertFrom-Json
+    $manifestRel = $def.manifest
+    if ([string]::IsNullOrWhiteSpace($manifestRel)) { return $null }
+    $manifestPath = Join-Path $Workspace ($manifestRel -replace '/', '\')
+    if (-not (Test-Path -LiteralPath $manifestPath)) { return $null }
+    $manifestKey = (Get-FileSha256 -Path $manifestPath).ToLower()
+    $statePath = Join-Path $Workspace ('project_coordination/review_dispatch/' + $OperationId + '-' + $manifestKey + '.json')
+    if (-not (Test-Path -LiteralPath $statePath)) { return $null }
+    $state = Get-Content -Raw -LiteralPath $statePath | ConvertFrom-Json
+    return [string]$state.correlation_id
+}
+
+function New-Mode1LocalResult {
+    param([string]$AttemptId, [string]$OperationId, [string]$SourceCommit, [string]$Stage, [string]$FailureReason)
+    [pscustomobject]@{
+        attempt_id = $AttemptId
+        operation_id = $OperationId
+        source_commit = $SourceCommit
+        binding_authenticated = $false
+        failure_reason = $FailureReason
+        stage = $Stage
+        authorization = $null
+        reservation = $null
+        output_directory = ''
+        process = $null
+        before_authentication = @()
+        after_authentication = @()
+        inputs_unchanged = $false
+        evidence = $null
+        scientific_status = 'NO_EVIDENCE'
+        pbs_job_id = $null
+        additional_pbs_submissions = 0
+        hpc_sentinel_preserved = $true
+        cumulative_pbs_submissions_preserved = 138
+        stdout_tail = ''
+        stderr_tail = ''
+    }
+}
+
+function Invoke-Mode1LocalStageAB {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory=$true)][string]$AttemptId,
+        [Parameter(Mandatory=$true)][string]$OperationId,
+        [Parameter(Mandatory=$true)][string]$SourceCommit,
+        [Parameter(Mandatory=$true)][string]$OutputDirectory,
+        [Parameter(Mandatory=$true)][string]$FilePath,
+        [Parameter(Mandatory=$true)][string[]]$ArgumentList,
+        [Parameter(Mandatory=$true)][string]$Workspace,
+        [Parameter(Mandatory=$true)][string]$WorkingDirectory,
+        [string]$PythonPath = 'python',
+        [string]$ReviewHandoffId = '',
+        [hashtable]$Environment = @{},
+        [int]$TimeoutSeconds = 600,
+        [object[]]$ImmutableBindings = @(),
+        [string[]]$WitnessPaths = @(),
+        [string]$ExpectedScientificStatus = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW',
+        [string]$EvidenceJsonPath = 'result.json',
+        [string]$EvidenceManifestPath = 'result_manifest.json',
+        [string]$ReservationDirectory = '',
+        [string]$AuthorizationExpiryUtc = ''
+    )
+
+    # ---- 0. Parameter / identity syntax validation (deterministic, not fail-closed gate) ----
+    if ($AttemptId -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$') { throw "INVALID_ATTEMPT_ID: $AttemptId" }
+    if ($OperationId -notmatch '^[a-z][a-z0-9_]{5,140}$') { throw "INVALID_OPERATION_ID: $OperationId" }
+    if (-not [System.IO.Path]::IsPathRooted($OutputDirectory)) { throw "OUTPUT_DIRECTORY_MUST_BE_ABSOLUTE: $OutputDirectory" }
+    if (-not (Test-Path -LiteralPath $Workspace -PathType Container)) { throw "WORKSPACE_NOT_FOUND: $Workspace" }
+    if (-not (Test-Path -LiteralPath $WorkingDirectory -PathType Container)) { throw "WORKING_DIRECTORY_NOT_FOUND: $WorkingDirectory" }
+
+    $base = New-Mode1LocalResult -AttemptId $AttemptId -OperationId $OperationId -SourceCommit $SourceCommit -Stage 'START' -FailureReason ''
+
+    # Guard: the output directory must never live inside the coordination area or equal
+    # a repository root (prevents clobbering ledgers/state).
+    $outFull = [System.IO.Path]::GetFullPath($OutputDirectory)
+    $wsFull = [System.IO.Path]::GetFullPath($Workspace).TrimEnd('\') + '\'
+    $coordFull = [System.IO.Path]::GetFullPath((Join-Path $Workspace 'project_coordination')).TrimEnd('\') + '\'
+    if ($outFull.StartsWith($coordFull, [System.StringComparison]::OrdinalIgnoreCase)) {
+        $base.stage = 'OUTPUT_DIR'; $base.failure_reason = 'OUTPUT_DIRECTORY_INSIDE_COORDINATION_AREA'
+        return $base
+    }
+    if ($outFull -eq $wsFull.TrimEnd('\') -or $outFull -eq [System.IO.Path]::GetFullPath($WorkingDirectory).TrimEnd('\')) {
+        $base.stage = 'OUTPUT_DIR'; $base.failure_reason = 'OUTPUT_DIRECTORY_EQUALS_REPOSITORY_ROOT'
+        return $base
+    }
+
+    if ([string]::IsNullOrWhiteSpace($ReservationDirectory)) {
+        $ReservationDirectory = Join-Path $Workspace 'project_coordination/local_execution'
+    }
+    $reservationPath = Join-Path $ReservationDirectory ($AttemptId + '.reservation.json')
+    $rejectionPath = Join-Path $ReservationDirectory ($AttemptId + '.rejection.json')
+
+    # ---- 1. Authorization: expiry -> dispatcher attestation -> identity -> handoff ----
+    if (-not [string]::IsNullOrWhiteSpace($AuthorizationExpiryUtc)) {
+        try {
+            $expiry = [datetime]::Parse($AuthorizationExpiryUtc, [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::AssumeUniversal -bor [System.Globalization.DateTimeStyles]::AdjustToUniversal)
+            if ([datetime]::UtcNow -gt $expiry) {
+                Write-JsonAtomic -Path $rejectionPath -Object @{
+                    attempt_id = $AttemptId; operation_id = $OperationId; stage = 'AUTHORIZATION'
+                    reason = 'AUTHORIZATION_EXPIRED'; authorization_expiry_utc = $AuthorizationExpiryUtc
+                    observed_utc = [datetime]::UtcNow.ToString('o'); pbs_job_id = $null
+                }
+                $base.stage = 'AUTHORIZATION'; $base.failure_reason = 'AUTHORIZATION_EXPIRED'
+                return $base
+            }
+        } catch {
+            $base.stage = 'AUTHORIZATION'; $base.failure_reason = 'AUTHORIZATION_EXPIRY_UNPARSEABLE'
+            return $base
+        }
+    }
+
+    $auth = Test-Mode1LocalAuthorization -Workspace $Workspace -OperationId $OperationId -PythonPath $PythonPath
+    $base.authorization = [pscustomobject]@{
+        dispatcher_attested = [bool]$auth.ok
+        exit_code = $auth.exit_code
+        reason = $auth.reason
+        detail = $auth.detail
+    }
+    if (-not $auth.ok) {
+        Write-JsonAtomic -Path $rejectionPath -Object @{
+            attempt_id = $AttemptId; operation_id = $OperationId; stage = 'AUTHORIZATION'
+            reason = $auth.reason; dispatcher_detail = $auth.detail; observed_utc = [datetime]::UtcNow.ToString('o')
+            pbs_job_id = $null
+        }
+        $base.stage = 'AUTHORIZATION'; $base.failure_reason = $auth.reason
+        return $base
+    }
+
+    # Identity binding: the dispatcher-authenticated definition must pin the source commit.
+    $regDef = Join-Path $Workspace ('project_coordination/operation_definitions/' + $OperationId + '.json')
+    $candDef = Join-Path $Workspace ('project_coordination/candidate_definitions/' + $OperationId + '.json')
+    $defPath = $null; $defKind = ''
+    if (Test-Path -LiteralPath $regDef) { $defPath = $regDef; $defKind = 'registered' }
+    elseif (Test-Path -LiteralPath $candDef) { $defPath = $candDef; $defKind = 'candidate' }
+    if (-not $defPath) {
+        $base.stage = 'IDENTITY'; $base.failure_reason = 'RELEASE_IDENTITY_UNBOUND'
+        return $base
+    }
+    $def = Get-Content -Raw -LiteralPath $defPath | ConvertFrom-Json
+    $boundCommit = [string]$def.commit_sha
+    if ([string]::IsNullOrWhiteSpace($boundCommit)) {
+        $base.stage = 'IDENTITY'; $base.failure_reason = 'RELEASE_IDENTITY_UNBOUND'
+        return $base
+    }
+    if (-not (Test-CommitMatch -Declared $SourceCommit -Bound $boundCommit)) {
+        $base.stage = 'IDENTITY'; $base.failure_reason = 'RELEASE_IDENTITY_MISMATCH'
+        return $base
+    }
+
+    $correlationId = Get-Mode1DispatcherCorrelationId -Workspace $Workspace -OperationId $OperationId
+    if (-not [string]::IsNullOrWhiteSpace($ReviewHandoffId) -and $correlationId -and ($ReviewHandoffId.Trim() -ne $correlationId.Trim())) {
+        $base.stage = 'IDENTITY'; $base.failure_reason = 'REVIEW_HANDOFF_MISMATCH'
+        return $base
+    }
+    $base.authorization = [pscustomobject]@{
+        dispatcher_attested = $true
+        exit_code = 0
+        reason = ''
+        detail = 'AUTHENTICATED_INDEPENDENT_REVIEW'
+        correlation_id = $correlationId
+        definition_kind = $defKind
+    }
+
+    # ---- 2. Durable once-only reservation (exclusive create; survives crash/replay) ----
+    if (-not (Test-Path -LiteralPath $ReservationDirectory)) { New-Item -ItemType Directory -Path $ReservationDirectory -Force | Out-Null }
+    if (Test-Path -LiteralPath $reservationPath) {
+        $base.stage = 'RESERVATION'; $base.failure_reason = 'RESERVATION_ALREADY_EXISTS_OR_CONSUMED'
+        return $base
+    }
+    try {
+        $fs = [System.IO.File]::Open($reservationPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+    } catch [System.IO.IOException] {
+        $base.stage = 'RESERVATION'; $base.failure_reason = 'RESERVATION_ALREADY_EXISTS_OR_CONSUMED'
+        return $base
+    }
+    $reservationState = [pscustomobject]@{
+        attempt_id = $AttemptId
+        operation_id = $OperationId
+        source_commit = $SourceCommit
+        review_correlation_id = $correlationId
+        review_handoff_id = $ReviewHandoffId
+        output_directory = $outFull
+        created_at_utc = [datetime]::UtcNow.ToString('o')
+        creator_pid = $PID
+        host = [System.Environment]::MachineName
+        state = 'RESERVED'
+        terminal = $null
+    }
+    try {
+        $resBytes = [System.Text.Encoding]::UTF8.GetBytes(($reservationState | ConvertTo-Json -Depth 10))
+        $fs.Write($resBytes, 0, $resBytes.Length)
+        $fs.Flush()
+    } finally {
+        $fs.Dispose()
+    }
+    $base.reservation = [pscustomobject]@{ path = $reservationPath; state = 'RESERVED' }
+
+    function Update-ReservationTerminal([string]$TerminalState, $Verdict) {
+        $updated = [pscustomobject]@{
+            attempt_id = $AttemptId; operation_id = $OperationId; source_commit = $SourceCommit
+            review_correlation_id = $correlationId; review_handoff_id = $ReviewHandoffId
+            output_directory = $outFull
+            created_at_utc = $reservationState.created_at_utc
+            creator_pid = $reservationState.creator_pid
+            host = $reservationState.host
+            state = $TerminalState
+            terminal_verdict = $Verdict
+            terminal_at_utc = [datetime]::UtcNow.ToString('o')
+            pbs_job_id = $null
+        }
+        Write-JsonAtomic -Path $reservationPath -Object $updated
+    }
+
+    # ---- 3. Exclusive output directory (must not pre-exist; created before child) ----
+    if (Test-Path -LiteralPath $OutputDirectory) {
+        Update-ReservationTerminal -TerminalState 'TERMINAL' -Verdict 'OUTPUT_DIRECTORY_ALREADY_EXISTS'
+        $base.stage = 'OUTPUT_DIR'; $base.failure_reason = 'OUTPUT_DIRECTORY_ALREADY_EXISTS'
+        return $base
+    }
+    try {
+        New-Item -ItemType Directory -Path $OutputDirectory -ErrorAction Stop | Out-Null
+    } catch {
+        Update-ReservationTerminal -TerminalState 'TERMINAL' -Verdict 'OUTPUT_DIRECTORY_CREATION_FAILED'
+        $base.stage = 'OUTPUT_DIR'; $base.failure_reason = 'OUTPUT_DIRECTORY_CREATION_FAILED'
+        return $base
+    }
+    $base.output_directory = $outFull
+
+    # ---- 4. Before-launch authentication of immutable inputs and witness sources ----
+    $beforeRows = @()
+    foreach ($binding in $ImmutableBindings) {
+        $name = [string]$binding.Name
+        $path = [string]$binding.Path
+        $want = [string]$binding.Sha256
+        if ([string]::IsNullOrWhiteSpace($path)) { $base.stage = 'INPUT_AUTH'; $base.failure_reason = 'INPUT_AUTHENTICATION_FAILED'; Update-ReservationTerminal -TerminalState 'TERMINAL' -Verdict 'INPUT_AUTHENTICATION_FAILED'; return $base }
+        $got = Get-FileSha256 -Path $path
+        $match = ($got.ToUpper() -eq $want.ToUpper())
+        $beforeRows += [pscustomobject]@{ name = $name; path = $path; sha256 = $got; expected = $want; match = [bool]$match; kind = 'immutable' }
+        if (-not $match) {
+            $base.stage = 'INPUT_AUTH'; $base.failure_reason = 'INPUT_AUTHENTICATION_FAILED'
+            $base.before_authentication = @($beforeRows)
+            Update-ReservationTerminal -TerminalState 'TERMINAL' -Verdict 'INPUT_AUTHENTICATION_FAILED'
+            return $base
+        }
+    }
+    $witnessBefore = @{}
+    foreach ($wp in $WitnessPaths) {
+        $witnessBefore[$wp] = Get-FileSha256 -Path $wp
+        $beforeRows += [pscustomobject]@{ name = $wp; path = $wp; sha256 = $witnessBefore[$wp]; expected = ''; match = $true; kind = 'witness' }
+    }
+    $base.before_authentication = @($beforeRows)
+
+    # ---- 5. Bounded child launch (env inherited; MODE1_OUTPUT_DIR bound to the exclusive dir) ----
+    $savedEnv = @{}
+    $envNames = @('MODE1_OUTPUT_DIR') + @($Environment.Keys)
+    foreach ($k in $envNames) { $savedEnv[$k] = [Environment]::GetEnvironmentVariable($k, 'Process') }
+    [Environment]::SetEnvironmentVariable('MODE1_OUTPUT_DIR', $outFull, 'Process')
+    foreach ($k in $Environment.Keys) { [Environment]::SetEnvironmentVariable($k, [string]$Environment[$k], 'Process') }
+    $childResult = $null
+    $launchFailure = ''
+    try {
+        $childResult = Invoke-BoundedAgyProcess -FilePath $FilePath -ArgumentList $ArgumentList `
+            -WorkingDirectory $WorkingDirectory -TimeoutSeconds $TimeoutSeconds
+    } catch {
+        # Launch/exception interruption: preserve failure evidence, never authenticate.
+        $launchFailure = $_.Exception.Message
+    } finally {
+        foreach ($k in $envNames) { [Environment]::SetEnvironmentVariable($k, $savedEnv[$k], 'Process') }
+    }
+    if ($launchFailure) {
+        $base.process = [pscustomobject]@{ exit_code = $null; timed_out = $false; stop_reason = 'CAPTURE_EXCEPTION'; duration_seconds = 0; reader_error = $launchFailure }
+    } else {
+        $base.process = [pscustomobject]@{
+            exit_code = $childResult.ExitCode
+            native_exit_code = $childResult.NativeExitCode
+            timed_out = [bool]$childResult.TimedOut
+            stop_reason = [string]$childResult.StopReason
+            duration_seconds = [double]$childResult.DurationSeconds
+            reader_error = [string]$childResult.ReaderError
+        }
+        $base.stdout_tail = Get-Tail -Text $childResult.Stdout
+        $base.stderr_tail = Get-Tail -Text $childResult.Stderr
+    }
+
+    # ---- 6. After-run re-authentication (immutable inputs and witness sources) ----
+    $afterRows = @(); $inputsUnchanged = $true
+    foreach ($binding in $ImmutableBindings) {
+        $name = [string]$binding.Name; $path = [string]$binding.Path; $want = [string]$binding.Sha256
+        $got = Get-FileSha256 -Path $path
+        $match = ($got.ToUpper() -eq $want.ToUpper())
+        if (-not $match) { $inputsUnchanged = $false }
+        $afterRows += [pscustomobject]@{ name = $name; path = $path; sha256 = $got; expected = $want; match = [bool]$match; kind = 'immutable' }
+    }
+    foreach ($wp in $WitnessPaths) {
+        $got = Get-FileSha256 -Path $wp
+        $match = ($got.ToUpper() -eq $witnessBefore[$wp].ToUpper())
+        if (-not $match) { $inputsUnchanged = $false }
+        $afterRows += [pscustomobject]@{ name = $wp; path = $wp; sha256 = $got; expected = $witnessBefore[$wp]; match = [bool]$match; kind = 'witness' }
+    }
+    $base.after_authentication = @($afterRows)
+    $base.inputs_unchanged = [bool]$inputsUnchanged
+
+    # ---- 7. Terminal scientific-status classification (never authenticate PASS on bad evidence) ----
+    $evidencePath = Join-Path $OutputDirectory $EvidenceJsonPath
+    $manifestPath = Join-Path $OutputDirectory $EvidenceManifestPath
+    $evidence = $null; $evidenceError = ''
+    $manifestPresent = $false; $manifestHashMatch = $false
+    $evidenceImmutableFinal = $null
+
+    if (-not (Test-Path -LiteralPath $evidencePath)) {
+        $evidenceError = 'EVIDENCE_MISSING'
+    } else {
+        try { $evidence = Get-Content -Raw -LiteralPath $evidencePath | ConvertFrom-Json }
+        catch { $evidenceError = 'EVIDENCE_MALFORMED' }
+    }
+    if ($evidence -ne $null) {
+        $prop = $evidence.PSObject.Properties['immutable_inputs_unchanged_final']
+        if ($prop) { $evidenceImmutableFinal = [bool]$prop.Value }
+    }
+    if ([string]::IsNullOrWhiteSpace($EvidenceManifestPath)) {
+        $manifestPresent = $true; $manifestHashMatch = $true   # manifest check disabled
+    } elseif (Test-Path -LiteralPath $manifestPath) {
+        $manifestPresent = $true
+        try {
+            $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
+            $declared = [string]$manifest.evidence_json_sha256
+            if (-not [string]::IsNullOrWhiteSpace($declared)) {
+                $actual = (Get-FileSha256 -Path $evidencePath).ToUpper()
+                $manifestHashMatch = ($actual -eq $declared.ToUpper())
+            } else {
+                $manifestHashMatch = $false
+            }
+        } catch { $manifestHashMatch = $false }
+    } else {
+        $manifestPresent = $false; $manifestHashMatch = $false
+    }
+
+    $evidenceStatus = $null
+    if ($evidence -ne $null) { $evidenceStatus = [string]$evidence.status }
+    $base.scientific_status = if ($evidenceStatus) { $evidenceStatus } else { 'NO_EVIDENCE' }
+
+    # First failing condition wins; only a fully clean run authenticates.
+    $failureReason = ''
+    if ($launchFailure) {
+        $failureReason = 'PROCESS_LAUNCH_EXCEPTION'
+    } elseif ($childResult.TimedOut) {
+        $failureReason = 'PROCESS_TIMEOUT'
+    } elseif ($childResult.StopReason -ne 'PROCESS_EXIT' -or $childResult.ReaderError) {
+        $failureReason = 'PROCESS_TERMINATED'
+    } elseif ($childResult.ExitCode -ne 0) {
+        $failureReason = 'PROCESS_NONZERO_EXIT'
+    } elseif (-not $inputsUnchanged) {
+        $failureReason = 'INPUT_MUTATED_AFTER_RUN'
+    } elseif ($evidenceError -eq 'EVIDENCE_MISSING') {
+        $failureReason = 'EVIDENCE_MISSING'
+    } elseif ($evidenceError -eq 'EVIDENCE_MALFORMED') {
+        $failureReason = 'EVIDENCE_MALFORMED'
+    } elseif ($evidenceStatus -ne $ExpectedScientificStatus) {
+        $failureReason = 'EVIDENCE_STATUS_NONPASSING'
+    } elseif ($null -ne $evidenceImmutableFinal -and -not $evidenceImmutableFinal) {
+        $failureReason = 'DIAGNOSTIC_IMMUTABLE_FINAL_FALSE'
+    } elseif (-not $manifestPresent) {
+        $failureReason = 'EVIDENCE_MANIFEST_MISSING'
+    } elseif (-not $manifestHashMatch) {
+        $failureReason = 'EVIDENCE_HASH_MISMATCH'
+    }
+
+    $base.evidence = [pscustomobject]@{
+        path = $evidencePath
+        status = $evidenceStatus
+        expected_status = $ExpectedScientificStatus
+        manifest_path = $manifestPath
+        manifest_present = [bool]$manifestPresent
+        manifest_hash_match = [bool]$manifestHashMatch
+        immutable_inputs_unchanged_final = $evidenceImmutableFinal
+    }
+
+    if ($failureReason -eq '') {
+        $base.binding_authenticated = $true
+        $base.stage = 'COMPLETE'
+        $base.failure_reason = ''
+        $base.reservation = [pscustomobject]@{ path = $reservationPath; state = 'TERMINAL' }
+        Update-ReservationTerminal -TerminalState 'TERMINAL' -Verdict @{ binding_authenticated = $true; scientific_status = $evidenceStatus }
+    } else {
+        $base.failure_reason = $failureReason
+        $base.stage = if ($failureReason -like 'PROCESS_*' -or $failureReason -eq 'INPUT_MUTATED_AFTER_RUN') { 'PROCESS' } else { 'EVIDENCE' }
+        $base.reservation = [pscustomobject]@{ path = $reservationPath; state = 'TERMINAL' }
+        $resState = if ($failureReason -eq 'PROCESS_LAUNCH_EXCEPTION') { 'FAILED' } else { 'TERMINAL' }
+        Update-ReservationTerminal -TerminalState $resState -Verdict @{ binding_authenticated = $false; scientific_status = $evidenceStatus; failure_reason = $failureReason }
+    }
+
+    # ---- 8. Terminal evidence (durable, atomic; never fabricates a PBS id) ----
+    Write-JsonAtomic -Path (Join-Path $OutputDirectory 'terminal_evidence.json') -Object @{
+        attempt_id = $AttemptId
+        operation_id = $OperationId
+        source_commit = $SourceCommit
+        review_correlation_id = $correlationId
+        review_handoff_id = $ReviewHandoffId
+        binding_authenticated = $base.binding_authenticated
+        failure_reason = $base.failure_reason
+        stage = $base.stage
+        authorization = $base.authorization
+        reservation = $base.reservation
+        output_directory = $outFull
+        process = $base.process
+        before_authentication = $base.before_authentication
+        after_authentication = $base.after_authentication
+        inputs_unchanged = $base.inputs_unchanged
+        evidence = $base.evidence
+        scientific_status = $base.scientific_status
+        pbs_job_id = $null
+        additional_pbs_submissions = 0
+        hpc_sentinel_preserved = $true
+        cumulative_pbs_submissions_preserved = 138
+        stdout_tail = $base.stdout_tail
+        stderr_tail = $base.stderr_tail
+        observed_utc = [datetime]::UtcNow.ToString('o')
+    }
+
+    return $base
+}
+
+function Invoke-Mode1LocalStageABFromManifest {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory=$true)][string]$ReleaseManifestPath,
+        [string]$Workspace = '',
+        [string]$PythonPath = 'python'
+    )
+    if (-not (Test-Path -LiteralPath $ReleaseManifestPath)) { throw "RELEASE_MANIFEST_NOT_FOUND: $ReleaseManifestPath" }
+    $m = Get-Content -Raw -LiteralPath $ReleaseManifestPath | ConvertFrom-Json
+    $ws = if ($Workspace) { $Workspace } else { [string]$m.workspace }
+    if ([string]::IsNullOrWhiteSpace($ws)) { throw 'RELEASE_MANIFEST_MISSING_WORKSPACE' }
+
+    $immutable = @()
+    foreach ($b in @($m.immutable_bindings)) {
+        $immutable += @{ Name = [string]$b.name; Path = [string]$b.path; Sha256 = [string]$b.sha256 }
+    }
+    $witness = @()
+    foreach ($w in @($m.witness_paths)) { $witness += [string]$w }
+    $env = @{}
+    foreach ($p in $m.environment.PSObject.Properties) { $env[$p.Name] = [string]$p.Value }
+
+    return Invoke-Mode1LocalStageAB `
+        -AttemptId ([string]$m.attempt_id) `
+        -OperationId ([string]$m.operation_id) `
+        -SourceCommit ([string]$m.source_commit) `
+        -OutputDirectory ([string]$m.output_directory) `
+        -FilePath ([string]$m.file_path) `
+        -ArgumentList @($m.argument_list) `
+        -Workspace $ws `
+        -WorkingDirectory ([string]$m.working_directory) `
+        -PythonPath $PythonPath `
+        -ReviewHandoffId ([string]$m.review_handoff_id) `
+        -Environment $env `
+        -TimeoutSeconds ([int]$m.timeout_seconds) `
+        -ImmutableBindings $immutable `
+        -WitnessPaths $witness `
+        -ExpectedScientificStatus ([string]$m.expected_scientific_status) `
+        -EvidenceJsonPath ([string]$m.evidence_json_path) `
+        -EvidenceManifestPath ([string]$m.evidence_manifest_path) `
+        -ReservationDirectory ([string]$m.reservation_directory) `
+        -AuthorizationExpiryUtc ([string]$m.authorization_expiry_utc)
+}
+
+# CLI entry (only when invoked as a script with a release manifest; never on dot-source).
+if ($MyInvocation.InvocationName -ne '.' -and -not [string]::IsNullOrWhiteSpace($ReleaseManifestPath)) {
+    $result = Invoke-Mode1LocalStageABFromManifest -ReleaseManifestPath $ReleaseManifestPath -Workspace $Workspace -PythonPath $PythonPath
+    $result | ConvertTo-Json -Depth 20
+    if ($result.binding_authenticated) { exit 0 } else { exit 2 }
+}

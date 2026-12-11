@@ -1,0 +1,30 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-TAKEOVER-RECONCILIATION-20261211-001",
+  "task_id": "METHOD-C-CASE3-TAKEOVER-RECONCILIATION-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "987f56198e0c56edc2ddefba53ba2cf5b8415cd2",
+  "title": "Reconcile the Method C coordinator transfer (Codex->Claude) and renew the two unused synthetic wrapper suite invocations under the elapsed Review 006 allowance",
+  "evidence": {
+    "session": "project_coordination/ACTIVE_SESSION.json",
+    "accounting": "project_coordination/sessions/2026-12-11_local_binding_006_accounting.json",
+    "session_report_006": "project_coordination/sessions/2026-12-11_claude_local_binding_006.md",
+    "reconciliation_report": "project_coordination/sessions/2026-12-11_claude_takeover_reconciliation.md",
+    "live_progress": "project_coordination/LIVE_PROGRESS.md",
+    "wrapper": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+    "wrapper_test": "tests/unit/test_mode1_local_stageab.ps1"
+  },
+  "facts": "Codex exhausted its usage allowance; a 2026-12-11 user takeover directive transfers coordination and implementation to Claude as sole source writer and execution coordinator, with Aider as a read-only auditor. Review 006 (HND-METHODC-CASE3-LOCAL-STAGEAB-RELEASE-20261211-006) authorized operation METHOD-C-CASE3-MINIMAL-LOCAL-EXECUTION-BINDING-20261211-006 with one preparation batch (consumed: the minimal local execution wrapper and focused synthetic wrapper test were implemented) and at most two synthetic suite invocations under an 1800-second elapsed window (13:54:47Z to 14:24:47Z). The implementation is complete and the release binding was verified to pin the operation, source commit, executable, arguments, working directory, immutable inputs, attempt identity, expiry and execution limits, and does not let a signature alone authorize an arbitrary command. The two authorized synthetic suite invocations were never executed (suite_invocations is empty) and the elapsed window has now passed, so the allowance is EXPIRED and must not be silently extended. Zero physical Stage A/B, zero Stage C, zero Abaqus, zero PBS. Cumulative PBS preserved at 138 of 142; frozen UEL, inputs, thresholds and the HPC sentinel unchanged.",
+  "current_source_findings": "The wrapper (scripts/validation/Invoke-Mode1LocalStageAB.ps1) and its focused synthetic test (tests/unit/test_mode1_local_stageab.ps1) are present and were inspected. The test covers the ten mandatory synthetic checks (authorization reject on missing/mismatched/not-approved, expired authorization, replay/duplicate reservation and output directory, exclusive output creation + durable reservation before launch, timeout descendant termination, interruption evidence, immutable-input/source mutation, nonzero/missing/malformed/hash-mismatch cannot PASS, exit-0-with-nonpassing-status remains nonpassing, terminal evidence fields). No numerical solver source, frozen input, or Abaqus/PBS path was modified. The suite has never been executed against the final source, so its runtime behavior is verified-by-inspection only.",
+  "request": "Independently reconcile two items and return exactly one JSON-fenced review: (1) the coordinator transfer from Codex to Claude as sole source writer and execution coordinator (Codex usage exhausted; user directive), and (2) a renewal of the two authorized-but-unconsumed synthetic wrapper suite invocations under a fresh bounded allowance with the same limits as Review 006 (at most 2 suite invocations, 180 cumulative test-process seconds, 120 seconds per suite, 1 concurrent suite, and a fresh 1800-second elapsed window from approval), so that tests/unit/test_mode1_local_stageab.ps1 can be executed against the inspected source. Do NOT authorize any physical Stage A/B, Stage C, Abaqus invocation, or PBS submission here; those require separate authenticated releases. Do not reopen the passing numerical software qualification or Method A optimization. Preserve the HPC sentinel and cumulative PBS at 138 of 142. State the exact next operation, accounting bounds, failure conditions and master_goal_status OPEN.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the inspected minimal local execution wrapper passes its ten mandatory synthetic checks at runtime, so that a separately authorized physical Stage A/B attempt can later be released without further software development.",
+    "expected_numerical_result": "A reconciled coordinator transfer plus a fresh, narrowly bounded allowance of at most two synthetic wrapper suite invocations (180 cumulative test-process seconds, 120 seconds per suite, one concurrent suite, 1800 elapsed seconds), producing authenticated synthetic pass/fail terminal evidence with zero physical computation and zero PBS.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

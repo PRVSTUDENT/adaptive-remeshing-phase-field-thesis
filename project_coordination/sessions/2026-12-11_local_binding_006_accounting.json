@@ -1,0 +1,46 @@
+{
+    "operation_id": "METHOD-C-CASE3-MINIMAL-LOCAL-EXECUTION-BINDING-20261211-006",
+    "review_id": "HND-METHODC-CASE3-LOCAL-STAGEAB-RELEASE-20261211-006",
+    "operation_started_utc": "2026-12-11T13:54:47.0597043Z",
+    "operation_expiry_utc": "2026-12-11T14:24:47Z",
+    "max_operation_seconds": 1800,
+    "max_suite_invocations": 2,
+    "max_cumulative_test_process_seconds": 180,
+    "max_single_test_seconds": 120,
+    "max_concurrent_test_suites": 1,
+    "repair_batches_authorized": 1,
+    "repair_batches_consumed": 1,
+    "suite_invocations": [],
+    "test_process_wall_seconds": 0,
+    "physical_computations_authorized": 0,
+    "pbs_submissions_authorized": 0,
+    "implementation": {
+        "owner": "claude",
+        "coordinator": "codex",
+        "files": [
+            "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+            "tests/unit/test_mode1_local_stageab.ps1"
+        ],
+        "note": "Implemented the minimal local execution wrapper and the focused synthetic wrapper test suite only. No numerical solver source, no frozen input, no Abaqus/PBS action. Zero suites executed by the implementing agent; suite invocations are reserved for the sole writer on the final inspected source. Physical local Stage A/B remains NOT_AUTHORIZED_BY_REVIEW_006 (dispatcher_attested=false); the wrapper fails closed until a dispatcher-attested signed receipt exists.",
+        "implemented_in_operation_window_utc": "2026-12-11 13:54:47Z - 14:24:47Z",
+        "suite_invocations_executed_by_implementer": 0
+    },
+    "status": "EXPIRED_ELAPSED_IMPLEMENTED_NO_SUITE_RUN",
+    "reconciliation_20261211": {
+        "recorded_at_utc": "2026-12-11T14:53:29Z",
+        "reconciled_by": "claude",
+        "takeover_directive": "Codex usage allowance exhausted; Claude takes over coordination and implementation as sole source writer and execution coordinator. Aider performs a read-only mathematical and software audit.",
+        "coordinator_transfer": "PENDING_INDEPENDENT_REVIEW",
+        "review_006_allowance_status": "EXPIRED_ELAPSED",
+        "operation_window_utc": "2026-12-11T13:54:47Z - 2026-12-11T14:24:47Z",
+        "suite_invocations_authorized": 2,
+        "suite_invocations_consumed": 0,
+        "suite_invocations_unused": 2,
+        "silent_extension_applied": false,
+        "renewal_requested": true,
+        "renewal_review_correlation_id": "HND-METHODC-CASE3-TAKEOVER-RECONCILIATION-20261211-001",
+        "pbs_submissions": 0,
+        "cumulative_pbs_submissions_preserved": 138,
+        "physical_executions": 0
+    }
+}
