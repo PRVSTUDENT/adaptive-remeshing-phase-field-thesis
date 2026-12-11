@@ -97,18 +97,34 @@ class TestLauncher(unittest.TestCase):
         # An OS interruption of the parent must be distinguishable from a successful
         # terminal diagnostic, and the child process group must be reaped.
         os.environ['SYNTHETIC_CASE']='timeout'
-        real_wait=subprocess.Popen.wait;calls={'n':0}
-        def wait_raise_once(self,*a,**k):
-            calls['n']+=1
-            if calls['n']==1:
+        real_wait=subprocess.Popen.wait; observed={}
+        def wait_raise_once(child,*a,**k):
+            args = child.args if isinstance(child.args, (list, tuple)) else []
+            if ('scripts.validation.diagnose_1427568_consistent_coupled_newton' in args
+                    and not observed):
+                attempt = self.run/'attempt_123.test'
+                marker = attempt/'descendant.pid'
+                deadline = time.monotonic() + 5
+                while not marker.exists() and child.poll() is None and time.monotonic() < deadline:
+                    time.sleep(.02)
+                self.assertTrue(marker.exists(), 'diagnostic child did not create its descendant')
+                self.assertIsNone(child.poll())
+                observed.update(child=child, descendant=int(marker.read_text()))
                 raise KeyboardInterrupt
-            return real_wait(self,*a,**k)
+            return real_wait(child,*a,**k)
         with mock.patch.object(subprocess.Popen,'wait',wait_raise_once):
             with self.assertRaises(KeyboardInterrupt):
                 launcher.main()
         result=self.result()
+        self.assertTrue(observed, 'interruption did not reach the diagnostic child')
         self.assertEqual(result['status'],'INTERRUPTED')
         self.assertEqual(result['reason'],'PARENT_OS_INTERRUPTION')
+        self.assertNotEqual(result.get('diagnostic_status'),'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW')
+        self.assertIsNotNone(observed['child'].returncode)
+        proc=Path('/proc')/str(observed['descendant'])/'stat'
+        deadline=time.monotonic()+3
+        while proc.exists() and proc.read_text().split()[2] != 'Z' and time.monotonic()<deadline: time.sleep(.05)
+        self.assertTrue(not proc.exists() or proc.read_text().split()[2]=='Z')
 
 
 class TestReviewBinding(unittest.TestCase):

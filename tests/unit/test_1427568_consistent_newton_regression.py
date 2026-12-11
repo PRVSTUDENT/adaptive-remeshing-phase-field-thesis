@@ -540,9 +540,10 @@ class TestFreeDOFBranchDirectionConstruction(unittest.TestCase):
         free = np.array([k for k in range(2 * n) if k != 0], dtype=np.int64)
         u = np.zeros((n, 2)); u[0, 0] = 0.02
         u[1, 1] = 0.01; u[2, 0] = 0.005
-        empty_q = np.zeros((0, 4)); empty_t = np.zeros(0)
-        st = gf.branch_and_direction_state(mod, u, empty_q, empty_t, free, None)
-        ht0 = st['psi_p'].copy()   # exact equality -> inactive history derivative selected
+        empty_q = np.zeros((0, 4)); provisional_t = np.zeros(len(mod['t_eids']))
+        provisional = gf.branch_and_direction_state(mod, u, empty_q, provisional_t, free, None)
+        ht0 = provisional['psi_p'].copy()   # exact equality -> inactive history derivative selected
+        st = gf.branch_and_direction_state(mod, u, empty_q, ht0, free, None)
         mech = gf.build_free_mech_directions(mod, u, empty_q, ht0, free)
         self.assertEqual(mech['base_counts']['hist_exact_switch'], 1)
         self.assertIsNotNone(mech['compatible'])
@@ -554,9 +555,19 @@ class TestFreeDOFBranchDirectionConstruction(unittest.TestCase):
         # The selected direction preserves the actual signature at a positive step
         # while a negative step (branch crossing) is not assumed stable.
         du_full = np.zeros(2 * n); du_full[free] = compat
-        plus = gf.history_volumetric_signature(
-            mod, (u.ravel() + 1e-6 * du_full).reshape(u.shape), empty_q, ht0, free)
-        self.assertEqual(plus, st['signature'])
+        self.assertEqual(du_full[0], 0.0)
+        pidx = mod['phase_idx']; d = np.full(n, .3); lam = np.zeros(n); lb = np.zeros(n)
+        def assemble(uu):
+            return gf._assemble_monolithic(mod, uu, d, lam, lb, empty_q, ht0, free, pidx)
+        f, jac, _, _, _ = assemble(u)
+        selected = jac @ np.r_[compat, np.zeros(2 * len(pidx))]
+        for h in (1e-6, 2e-6):
+            perturbed = (u.ravel() + h * du_full).reshape(u.shape)
+            self.assertEqual(perturbed.ravel()[0], u.ravel()[0])
+            self.assertEqual(gf.history_volumetric_signature(
+                mod, perturbed, empty_q, ht0, free), st['signature'])
+            fd = (assemble(perturbed)[0] - f) / h
+            np.testing.assert_allclose(fd, selected, atol=1e-9, rtol=1e-5)
 
     def test_q4_strict_active_inactive_and_nonzero_prescribed(self):
         gf, nodes, quads, mod = _q4_model()

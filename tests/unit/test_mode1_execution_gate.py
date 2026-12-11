@@ -267,7 +267,7 @@ class PythonAdapterManifestTests(unittest.TestCase):
 
     def test_sentinel_entrypoint_denied(self):
         with tempfile.TemporaryDirectory() as td:
-            root = Path(td.name); manifest, fixture = self._manifest(root)
+            root = Path(td); manifest, fixture = self._manifest(root)
             def mutate(batch, d):
                 (d/'entry.py').write_bytes(b'PLACEHOLDER_ENTRYPOINT_SENTINEL = True\n')
                 batch['files']['entry.py'] = engine.digest((d/'entry.py').read_bytes())
@@ -277,7 +277,7 @@ class PythonAdapterManifestTests(unittest.TestCase):
 
     def test_immutable_input_hash_mismatch_denied(self):
         with tempfile.TemporaryDirectory() as td:
-            root = Path(td.name); manifest, fixture = self._manifest(root)
+            root = Path(td); manifest, fixture = self._manifest(root)
             def mutate(batch, d):
                 batch['immutable_inputs'] = {'imm.npz': 'f' * 64}
             self._rewrite(manifest, mutate)
@@ -286,7 +286,7 @@ class PythonAdapterManifestTests(unittest.TestCase):
 
     def test_absent_pinned_checkout_commit_denied(self):
         with tempfile.TemporaryDirectory() as td:
-            root = Path(td.name); manifest, fixture = self._manifest(root)
+            root = Path(td); manifest, fixture = self._manifest(root)
             def mutate(batch, d):
                 batch['runtime_execution_model'] = 'pinned-git-checkout'
                 batch['pinned_checkout_commit'] = ''
@@ -296,7 +296,7 @@ class PythonAdapterManifestTests(unittest.TestCase):
 
     def test_missing_runtime_dependency_denied(self):
         with tempfile.TemporaryDirectory() as td:
-            root = Path(td.name); manifest, fixture = self._manifest(root)
+            root = Path(td); manifest, fixture = self._manifest(root)
             def mutate(batch, d):
                 batch['runtime_source_hashes'] = {'missing_runtime_mod.py': 'a' * 64}
             self._rewrite(manifest, mutate)
