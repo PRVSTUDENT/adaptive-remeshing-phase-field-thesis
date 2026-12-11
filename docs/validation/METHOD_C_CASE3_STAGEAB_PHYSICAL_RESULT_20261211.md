@@ -28,17 +28,22 @@
 
 ## Interpretation: branch-crossing artifact, not an analytical defect
 
-The recorded directional errors separate cleanly:
-- Smooth (central) directions show relative errors `1e-12 … 1e-6` (machine/near-machine precision),
-  consistent with a correct analytic tangent on smooth branches.
-- One-sided (branch-unstable) directions show large relative errors (`~18%–51%` for col_u Kdu;
-  `~100%` for col_d P_d), consistent with crossing a piecewise projection branch — the one-sided
-  finite difference is not the analytic directional derivative of the nonsmooth projection law.
+Every one of the 42 recorded direction-step evaluations is marked branch-unstable (one-sided);
+no central-difference evaluation was recorded. Within these globally branch-unstable one-sided
+tests, particular smooth residual block products agree closely with finite differences
+(representative relative errors `1e-12 … 1e-6`, e.g. Kuu `1.7e-9`, Kud `2.1e-6`, Kdd `1.3e-9`,
+multiplier identity `8.4e-14` at h=1e-5). These support the correctness of the indicated smooth
+block products but do not authenticate the complete selected generalized Jacobian. The one-sided
+(branch-unstable) directions that cross a piecewise projection or history branch show large
+relative errors (`~18.6%` for the Kdu negative-control direction across h=1e-2..1e-8; `~100%` for
+the projection P_d rows), consistent with a finite-step branch crossing — the one-sided finite
+difference is not the analytic directional derivative of the nonsmooth projection law.
 
-This reproduces the previously identified verification-design limitation (the FD acceptance
-criterion requires `not one_sided`, so an all-one-sided direction set cannot pass) and is consistent
-with the earlier independent source inspection finding that the Kdu/P_d one-sided errors are a
-branch-crossing artifact, not proof of analytic incorrectness.
+This reproduces the previously identified verification-design limitation and is consistent with the
+earlier independent source inspection finding that the Kdu/P_d one-sided errors are a branch-crossing
+artifact, not proof of analytic incorrectness. Note: the block previously labeled Kdd_plus_I is the
+phase-stationarity derivative with respect to damage (Kdd); the multiplier identity is a separate
+block.
 
 ## Evidence
 

@@ -1,0 +1,525 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-STAGEAB-RESULT-20261211-001",
+  "task_id": "METHOD-C-CASE3-PHYSICAL-STAGEAB-RELEASE-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit_sha": "20ddd98d6a1f80d16782d0d877677a4c2eafbd2a",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "approval_scope": "ACCEPT_PHYSICAL_BOUNDED_NEGATIVE_RESULT_AND_APPROVE_TARGETED_DERIVATIVE_VERIFICATION_CORRECTION",
+  "review_summary": "This is meaningful physical numerical progress. The first actual physical Stage A/B diagnostic has successfully reproduced the accepted constrained phase solution and demonstrated the importance of assembling Kdu against the immutable increment-15 history floor. All four submitted artifact hashes and both canonical policy hashes were independently recomputed and matched. The remaining failure is now localized to derivative verification rather than execution infrastructure. Independent source and numerical evidence inspection supports finite-step branch crossing as the leading explanation for the large Kdu and projection-row discrepancies. However, the available evidence does not establish that the complete analytical Jacobian is correct. The result remains JACOBIAN_VERIFICATION_INCONCLUSIVE, not PASS. Proceed immediately with one targeted correction of the Stage B verification design, preserving the physical formulation and all existing numerical tolerances. Stage C is not yet authorized.",
+  "duplicate_request_reconciliation": {
+    "classification": "DIRECTLY_VERIFIED",
+    "uploaded_request_count": 2,
+    "byte_identical": true,
+    "bytes_per_request": 20111,
+    "sha256": "C735D8076B6CA24E77818306E8456FEDC15379E27F2D4AF713A726E1B6931FED",
+    "disposition": "One independent review transaction. Do not duplicate execution authorization."
+  },
+  "evidence_authentication": {
+    "classification": "DIRECTLY_VERIFIED",
+    "method": "Retrieved commit-pinned raw repository bytes through GitHub, decoded the base64 contents and independently recomputed SHA-256 using an implementation checked against the standard abc test vector.",
+    "artifact_hashes": {
+      "results/validation/stageab_20261211_013/increment16_1427568_consistent_coupled_newton_r3.json": "2726B93A549D6F19CCB95E5C2732D02333245EC065B3E084B79AB030A867D635",
+      "results/validation/stageab_20261211_013/increment16_1427568_consistent_coupled_newton_r3_manifest.json": "89D4CE6B04FD4CA53F0351A1654F697DCE8D9F31EFF4D541005C2A75ED55EC17",
+      "results/validation/stageab_20261211_013/terminal_evidence.json": "E9330B41532F9552D0203D089D4338C6AB13F8900BE50AFFDD554BE297F3A320",
+      "docs/validation/METHOD_C_CASE3_STAGEAB_PHYSICAL_RESULT_20261211.md": "28FD302AA973FCAF5CBD04AB61920A7C18E855A871498D8FA0831AF592579A43"
+    },
+    "submitted_artifact_hashes_matched": 4,
+    "canonical_rules_hash_matched": true,
+    "canonical_policy_hash_matched": true,
+    "evidence_manifest_matches_primary_result": true,
+    "primary_result_bytes": 931989,
+    "additional_source_inspected": [
+      "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "scripts/validation/coupled_newton_derivative_verification.py"
+    ],
+    "primary_evidence_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/20ddd98d6a1f80d16782d0d877677a4c2eafbd2a/results/validation/stageab_20261211_013/increment16_1427568_consistent_coupled_newton_r3.json"
+  },
+  "physical_results_accepted": {
+    "classification": "DIRECTLY_VERIFIED_FROM_COMMITTED_NUMERICAL_AND_TERMINAL_EVIDENCE",
+    "operation_id": "method_c_case3_local_stageab_20261211_001",
+    "scientific_status": "JACOBIAN_VERIFICATION_INCONCLUSIVE",
+    "execution_provenance": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+    "cryptographically_authenticated_review": false,
+    "physical_attempts": 1,
+    "process_exit_code": 0,
+    "native_exit_code": 0,
+    "wrapper_wall_seconds": 18.067510199999997,
+    "diagnostic_elapsed_seconds": 15.386905500000012,
+    "diagnostic_cpu_seconds": 16.28125,
+    "assembly_calls": 50,
+    "preflight_mechanical_solves": 2,
+    "coupled_newton_iterations": 0,
+    "stage_c_linear_solves": 0,
+    "stage_c_executed": false,
+    "timed_out": false,
+    "terminal_reservation_state": "TERMINAL",
+    "wrapper_binding_authenticated": false,
+    "wrapper_failure_reason": "EVIDENCE_STATUS_NONPASSING",
+    "immutable_input_records_before_and_after": 8,
+    "all_recorded_input_hashes_match": true,
+    "committed_history_immutable_final": true,
+    "additional_pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138,
+    "interpretation": "The original physical attempt is consumed. Its successful process exit does not establish scientific PASS. The wrapper correctly classified the terminal scientific status as nonpassing."
+  },
+  "stage_a_independent_assessment": {
+    "status": "PASS_ACCEPTED",
+    "predecessor_matrix_and_state_identities_match": true,
+    "phase_reproduction_status": "PHASE_PASS_PENDING_REASSEMBLY",
+    "expected_phase_iterations": 28,
+    "actual_phase_iterations": 28,
+    "projection_residual_inf": 9.82705347832396e-13,
+    "phase_stationarity_inf": 8.250627930167007e-18,
+    "mechanical_residual_inf_after_initial_equilibration": 6.9605779473569385e-15,
+    "mechanical_residual_inf_after_donor_reinitialization": 6.003444269486735e-15,
+    "acceptance_threshold": 1e-12,
+    "finding": "The predecessor fixed-quadratic phase solution was reproduced on the actual physical model. Both phase reproduction residuals satisfy the preserved diagnostic threshold. This is a genuine successful prerequisite for the coupled experiment, but it is not simultaneous coupled equilibrium."
+  },
+  "stage_b_independent_assessment": {
+    "status": "PARTIAL_PHYSICAL_VERIFICATION_ACCEPTED",
+    "mechanical_free_dofs": 23484,
+    "phase_dofs": 11792,
+    "fixed_near_equality_phase_dofs": 43,
+    "history_active_quad_integration_points": 2291,
+    "history_active_triangle_integration_points": 326,
+    "history_active_total": 2617,
+    "exact_history_switches_at_verification_base": 0,
+    "exact_volumetric_switches_at_verification_base": 0,
+    "kdu_stored_entries_immutable_H15_floor": 201200,
+    "kdu_stored_entries_trial_history_floor": 0,
+    "kdu_absolute_entry_sum": 137.2016821105612,
+    "residual_equivalence_inf": 0.0,
+    "residual_equivalence_pass": true,
+    "history_floor_correction": "CONFIRMED_STRUCTURAL_AND_RESIDUAL_EFFECT",
+    "full_analytical_tangent_correctness": "NOT_ESTABLISHED",
+    "free_mechanical_compatible_direction_available": false,
+    "genuine_branch_crossing_negative_control_available": true,
+    "negative_controls_authenticated": [],
+    "required_nonzero_block_coverage_complete": false,
+    "actual_nonzero_coverage_record": {},
+    "directional_fd_pass": false,
+    "directional_fd_inconclusive": true,
+    "direction_count": 6,
+    "perturbation_sizes_per_direction": 7,
+    "total_direction_step_records": 42,
+    "branch_stable_central_difference_records": 0,
+    "branch_unstable_one_sided_records": 42
+  },
+  "numerical_findings": [
+    {
+      "id": "N01_PHYSICAL_HISTORY_FLOOR_CORRECTION",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "ACCEPTED",
+      "finding": "The physical Kdu block contains 201200 stored sparse entries and a strictly positive absolute-entry sum when assembled using the immutable H15 floor, whereas using the already-maximized trial-history floor suppresses its assembly. Both history-floor formulations produce identical residuals at the verification state.",
+      "interpretation": "The earlier history-floor suppression mechanism has been reproduced physically and corrected structurally. Sparse nnz alone does not count mathematically nonzero entries because explicitly stored zeros may be present; the positive absolute-entry sum additionally establishes that the corrected block is numerically nonzero. Its complete derivative accuracy still requires verification."
+    },
+    {
+      "id": "N02_REPORT_CENTRAL_DIFFERENCE_CLASSIFICATION",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "REPORT_CORRECTION_REQUIRED",
+      "finding": "The submitted report describes small errors in smooth central directions. However, every one of the 42 recorded direction-step evaluations is marked branch_stable=false and one_sided=true. No central-difference evaluation was recorded.",
+      "required_correction": "Describe these results as small errors in particular smooth residual blocks evaluated within globally branch-unstable one-sided tests. Do not describe them as successfully authenticated central-difference directions.",
+      "impact": "This reporting correction does not invalidate Stage A or the structural history-floor demonstration. It prevents overstating the Stage B evidence."
+    },
+    {
+      "id": "N03_MECHANICAL_AND_DAMAGE_BLOCK_PARTIAL_EVIDENCE",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "SUPPORTIVE_NOT_FULLY_QUALIFIED",
+      "finding": "Several individual smooth block products agree closely with finite differences, even though no complete direction passes the aggregate branch gate.",
+      "representative_results": {
+        "Kuu_negative_control_direction_h_1e-5_relative_error": 1.7249244575042121e-9,
+        "Kud_d_det_0_h_1e-5_relative_error": 2.0672726820708076e-6,
+        "Kdd_d_det_0_h_1e-5_relative_error": 1.2574717810831178e-9,
+        "multiplier_identity_lam_det_0_h_1e-5_relative_error": 8.353364135178071e-14
+      },
+      "interpretation": "These results support the correctness of the indicated smooth block products. They do not authenticate the complete selected generalized Jacobian or satisfy the existing mandatory block-coverage gate."
+    },
+    {
+      "id": "N04_KDU_FINITE_STEP_HISTORY_BRANCH_CROSSING",
+      "classification": "DIRECTLY_VERIFIED_EVIDENCE_WITH_INFERRED_CAUSE",
+      "status": "LEADING_EXPLANATION_NOT_FINAL_PROOF",
+      "finding": "No compatible positive free-mechanical direction was constructed. All three attempted positive direction candidates failed the actual perturbed-signature test. The only displacement direction subsequently evaluated was deliberately designated a branch-crossing negative control.",
+      "negative_control_relative_errors": {
+        "h_1e-2": 0.5099434073025252,
+        "h_1e-3": 0.18633799092659092,
+        "h_1e-5": 0.18596515892189297,
+        "h_1e-6": 0.1859495639264436,
+        "h_1e-8": 0.18460523109323063
+      },
+      "interpretation": "These Kdu discrepancies cannot authenticate or reject the base selected Jacobian because the perturbation genuinely changes the history branch signature. The approximately 18.6 percent discrepancy persisting across several h values is consistent with very small positive history margins and continued finite-step crossing. It is not proof of an analytical tangent defect, but neither does it rule one out.",
+      "important_distinction": "The base state has zero exact history switches. Therefore the exact directional derivative of H at this state uses the existing strict active mask for every direction. A finite-step branch crossing must not be relabeled as an exact mathematical switch or used to arbitrarily change the base derivative."
+    },
+    {
+      "id": "N05_PROJECTION_VERIFICATION_ALREADY_HAS_EXACT_DIRECTIONAL_HELPER",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "TARGETED_CORRECTION_REQUIRED",
+      "finding": "The source already implements projection_directional_derivative and evaluates finite differences against it in the projection residual row. Nevertheless, the approximately 99 to 100 percent projection discrepancies persist against both the selected Jacobian product and the analytical directional helper.",
+      "representative_results": {
+        "d_det_0_h_1e-5_selected_relative_error": 0.9998285542321442,
+        "d_det_0_h_1e-5_directional_helper_relative_error": 0.9998285542321442,
+        "lam_det_0_h_1e-5_selected_relative_error": 0.9984465458672099,
+        "phase_unit_free_direction_h_1e-5_selected_relative_error": 0.9999999999999998
+      },
+      "interpretation": "Simply adding the exact directional projection formula is insufficient because it already exists. The unresolved issue is the distinction between an infinitesimal directional derivative and a finite secant that crosses one or more strictly positive branch margins.",
+      "required_correction": "Construct informative perturbations using the actual z=d+lambda margins to both bounds. Verify the base derivative only on appropriate branch-preserving or exact-switch direction-compatible intervals. Independently verify finite-crossing secants against the exact piecewise projection law and retain them as negative controls for the base selected Jacobian."
+    },
+    {
+      "id": "N06_EXISTING_ONE_SIDED_ACCEPTANCE_ALREADY_SUPPORTED",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "REPORT_CORRECTION_REQUIRED",
+      "finding": "The current diagnostic source does not categorically reject all one-sided tests. It already calls two_h_one_sided_acceptance and allows appropriately authenticated one-sided directions when at least two distinct admissible step sizes pass.",
+      "actual_failure": "Every evaluated positive perturbation has plus_matches_selected_branches=false. Therefore neither the existing central acceptance route nor the existing authenticated one-sided acceptance route can succeed.",
+      "required_correction": "Improve direction construction and branch-specific verification rather than merely removing a supposed unconditional one-sided rejection."
+    },
+    {
+      "id": "N07_SELECTED_JACOBIAN_BLOCK_LABEL",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "NONBLOCKING_REPORTING_CORRECTION",
+      "finding": "The reported block Kdd_plus_I is the derivative of the phase stationarity residual with respect to damage. The identity derivative with respect to lambda is a separate block. The displayed assembler does not add that multiplier identity to the damage-damage block.",
+      "required_correction": "Label the block Kdd or phase_stationarity_wrt_damage, retaining the existing numerical matrix unchanged."
+    }
+  ],
+  "mathematical_specification_for_next_operation": {
+    "residual_convention": {
+      "unknown_vector": "x=(u_free,d,lambda)",
+      "mechanical_residual": "F_u=R_u(u,d)",
+      "phase_stationarity_residual": "F_d=R_d_raw(u,d;H15)+lambda",
+      "projection_residual": "F_lambda=clip(d+lambda,lower,upper)-d",
+      "fixed_near_equality_residual": "F_lambda_fixed=lower-d",
+      "generalized_jacobian": "[[Kuu,Kud,0],[Kdu,Kdd,I],[0,P_d,P_lambda]]",
+      "matrix_symmetry": "UNSYMMETRIC",
+      "physics_changes_authorized": false
+    },
+    "history_directional_derivative": {
+      "history_law": "H(u)=max(H15,psi_plus(u))",
+      "strict_active_branch": "DH[u;v]=Dpsi_plus[u;v] if psi_plus(u)>H15",
+      "strict_inactive_branch": "DH[u;v]=0 if psi_plus(u)<H15",
+      "exact_switch": "DH[u;v]=max(0,Dpsi_plus[u;v]) if psi_plus(u)==H15",
+      "base_selected_derivative": "The current assembler selects the inactive derivative at exact equality.",
+      "physical_Kdu_directional_contribution": "Sum over integration points of 2*w_g*N_a*(d_g-1)*DH[u;v], with d fixed for the displacement direction.",
+      "required_checks": [
+        "Use the immutable H15 history at every perturbation.",
+        "Record psi_plus-H15 margins, their signs and the corresponding directional driving-energy changes.",
+        "Distinguish strictly positive or negative margins from exact equality.",
+        "Do not replace an active base derivative by a different branch merely because the finite perturbation crosses.",
+        "For independent finite-step crossing diagnosis, compute the exact history secant using the independently evaluated strain-energy law and its max with H15, then integrate its contribution to the raw phase residual.",
+        "A finite-step history secant can explain crossing discrepancies but cannot by itself authenticate the infinitesimal Kdu derivative."
+      ]
+    },
+    "projection_directional_derivative": {
+      "definitions": "z=d+lambda; delta_z=delta_d+delta_lambda",
+      "strict_interior": "Dphi=delta_lambda",
+      "strict_lower_branch": "Dphi=-delta_d",
+      "strict_upper_branch": "Dphi=-delta_d",
+      "exact_lower_switch": "Dphi=max(0,delta_z)-delta_d",
+      "exact_upper_switch": "Dphi=min(0,delta_z)-delta_d",
+      "fixed_near_equality_rows": "Dphi=-delta_d",
+      "exact_finite_step_secant": "S_h=[clip(z+h*delta_z,lower,upper)-clip(z,lower,upper)]/h-delta_d; fixed rows use -delta_d",
+      "selected_generalized_derivative": "Interior derivative at exact nonfixed bound equality, matching the existing assembler.",
+      "required_checks": [
+        "Verify exact base classifications using z, not damage proximity.",
+        "Record lower and upper branch margins and exact switching counts.",
+        "For strictly interior rows, choose directions and h values that remain within both bounds.",
+        "For strictly active rows, use inward or outward perturbations as appropriate without crossing the selected boundary.",
+        "At exact lower equality, a positive direction compatible with the selected interior derivative requires delta_z>=0.",
+        "At exact upper equality, a positive direction compatible with the selected interior derivative requires delta_z<=0.",
+        "Compare selected matrix products, exact infinitesimal directional derivatives and finite-step secants as separate quantities.",
+        "Use an independently implemented projection-law reference, not the assembler output itself as the expected answer.",
+        "For finite-difference verification, do not silently clip trial damage or overwrite trial multipliers in a way that changes the tested residual map."
+      ]
+    },
+    "direction_construction_strategy": [
+      "Do not repeat the same six globally dense directions and seven h values without modification.",
+      "Start with deterministic directions restricted to actual free mechanical DOFs, preserving all prescribed displacement DOFs exactly.",
+      "Use physical branch margins to identify informative localized free-mechanical directions whose affected integration points have sufficiently large margins.",
+      "Use the element connectivity and strain-displacement matrices to identify the integration-point support of candidate directions.",
+      "Consider constrained direction construction using linearized margin inequalities, followed by authentication of the actual nonlinear perturbed signatures.",
+      "Retain a nonzero, numerically well-resolved Kdu product when choosing mechanical directions; a direction that leaves Kdu identically zero cannot establish Kdu coverage.",
+      "Construct separate damage and multiplier directions supported on strict lower, strict upper, interior, fixed and exact-switch projection subsets as present.",
+      "For projection directions, use available branch margins to limit support and perturbation amplitude while preserving the original admissible h interval.",
+      "Record direction normalization, actual state perturbation norms and relevant floating-point resolution. Do not artificially shrink directions to obtain trivial zero products.",
+      "Predeclare the required coverage plan before evaluating acceptance errors.",
+      "Use a bounded, deterministic search for informative directions. If the required compatible directions cannot be established, retain INCONCLUSIVE rather than manufacturing PASS."
+    ],
+    "blockwise_verification_strategy": {
+      "purpose": "Avoid treating an unrelated nonsmooth projection-row crossing as evidence against a smooth mechanical or phase residual block.",
+      "required_nonzero_blocks": [
+        "row_u:col_u",
+        "row_u:col_d",
+        "row_d:col_u",
+        "row_d:col_d",
+        "row_d:col_lam",
+        "row_lam:col_d",
+        "row_lam:col_lam"
+      ],
+      "structurally_zero_blocks_to_check": [
+        "row_u:col_lam",
+        "row_lam:col_u"
+      ],
+      "rules": [
+        "For smooth blocks, classify only branch changes mathematically relevant to that block, while preserving the complete original branch-signature record.",
+        "Kuu and Kud do not depend on the projection branch.",
+        "Kdd and the phase multiplier identity can be tested independently of projection-row changes when displacement and history are fixed.",
+        "Kdu requires correct history-branch differentiation and independent verification of active and inactive integration-point contributions.",
+        "The squared positive volumetric term is differentiable at zero trace; its sign change should not automatically be interpreted as a discontinuity in the first derivative of the driving energy.",
+        "Retain at least one authenticated informative free-mechanical direction and complete required nonzero block coverage.",
+        "If globally branch-compatible directions remain unavailable, report the exact reason and any independently verified local block results. Do not unilaterally substitute partial local coverage for the existing complete physical acceptance requirement."
+      ]
+    },
+    "negative_controls": {
+      "mandatory": true,
+      "requirements": [
+        "Retain the previously observed genuine displacement-history crossing as a negative control.",
+        "Construct at least one genuine projection lower-bound or upper-bound crossing control.",
+        "Authenticate crossing by actual changed branch indices and margins, not only a direction label.",
+        "Show that the independent exact finite-step secant explains the crossing behavior within the applicable unchanged numerical tolerance.",
+        "A crossing control must not contribute positive coverage for the base selected Jacobian.",
+        "A negative control that unexpectedly authenticates the selected Jacobian requires explicit investigation rather than silent removal.",
+        "Include synthetic deliberately incorrect derivative controls, such as a suppressed Kdu active contribution or an incorrect projection diagonal, to confirm that the revised verifier detects genuine analytical errors."
+      ]
+    }
+  },
+  "preserved_acceptance_thresholds": {
+    "diagnostic_residual": "STRICTLY_BELOW_1e-12",
+    "production_stationarity": 1e-6,
+    "production_feasibility": 1e-7,
+    "finite_difference_relative_error": 1e-5,
+    "finite_difference_near_zero_absolute_error": 1e-9,
+    "finite_difference_h_min": 1e-6,
+    "finite_difference_h_max": 0.001,
+    "existing_well_resolved_product_threshold": 0.001,
+    "existing_nonzero_coverage_product_threshold": 1e-9,
+    "one_sided_minimum_distinct_passing_h": 2,
+    "one_sided_minimum_h_separation_factor": 2,
+    "phase_upper_bound": 1.0,
+    "projection_penalty": 1.0,
+    "near_equality_fixed_dofs": 43,
+    "near_equality_classification_tolerance": 1e-14,
+    "threshold_relaxation_authorized": false
+  },
+  "next_instruction_to_antigravity": "CLAUDE: Stop infrastructure development and preserve the completed physical Stage A/B attempt and its terminal reservation unchanged. Implement one targeted numerical-verification correction, designated METHOD-C-CASE3-BRANCH-AWARE-PHYSICAL-JACOBIAN-20261211-015. Limit changes to Stage B direction construction, branch-specific verification, derivative-evidence recording and directly related pure verification tests. The exact projection directional derivative and two-h one-sided acceptance already exist; do not waste time reimplementing them as if absent. Correct the actual failure: all evaluated perturbations crossed selected branches, no compatible positive mechanical direction was constructed, and no positive nonzero block coverage was obtained. Use the mathematical specification in this review to generate informative margin-aware directions and independently separate infinitesimal derivatives from finite crossing secants. Preserve every physical residual equation, analytical solver matrix, UEL, donor, load target, material parameter and numerical threshold. Run at most one consolidated lightweight synthetic verification suite. Publish the exact minimal diff, qualification results, intended physical direction-coverage plan, new operation identity and immutable execution manifest for the separate bounded physical follow-up. Scientific approval is granted for this targeted experiment design, not for modifying the previous consumed execution authorization. The earlier Option B owner authorization was operation-specific and does not automatically transfer to operation 015. Use a fresh applicable owner authorization or an existing genuinely authenticated permitted route for the newly reviewed package. Do not rebuild the signing infrastructure, fabricate a receipt or reuse the previous reservation. Once the corrected exact package is reviewed and validly released, execute one bounded physical Stage A/B follow-up, using the same increment-15 donor and increment-16 target. AIDER: Remain read-only. Immediately audit the margin-aware direction strategy, exact projection derivative, finite-history secant, and preservation of nonzero block coverage. In parallel, prepare the Stage C reduced-space PDAS and consistent-history Newton corrections, especially zero-step blocking, fixed multiplier reconstruction, sparse indexing and globalization. No Stage C execution, Abaqus, PBS or independent bridge dispatch.",
+  "instruction": "Accept the first physical bounded negative result. Perform one focused branch-aware numerical-verification correction rather than another infrastructure cycle. The next physical run must resolve the actual Kdu and projection derivative uncertainty under unchanged acceptance thresholds.",
+  "next_experiment": {
+    "operation_id": "METHOD-C-CASE3-BRANCH-AWARE-PHYSICAL-JACOBIAN-20261211-015",
+    "exclusive_owner": "claude",
+    "authorization_type": "BOUNDED_NUMERICAL_VERIFICATION_PREPARATION",
+    "purpose": "Establish a physically meaningful verification of the selected coupled generalized Jacobian without confusing finite-step branch crossings with analytical derivative defects.",
+    "base_evidence_commit": "20ddd98d6a1f80d16782d0d877677a4c2eafbd2a",
+    "qualified_numerical_base_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "permitted_source_scope": [
+      "Stage B verification portion of scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "Pure verification helpers in scripts/validation/coupled_newton_derivative_verification.py",
+      "Verification-only direction construction helpers in scripts/validation/generate_1427139_forensics_and_figure.py",
+      "Directly relevant synthetic regression tests",
+      "Operation-specific evidence, manifest and accounting records"
+    ],
+    "prohibited_source_scope": [
+      "Physical residual assembly modifications",
+      "Physical analytical Jacobian modifications without separate evidence and review",
+      "Production UEL changes",
+      "Stage C execution enablement",
+      "Material parameter changes",
+      "Damage irreversibility relaxation",
+      "History-floor relaxation",
+      "Acceptance threshold relaxation",
+      "Generalized wrapper or dispatcher development",
+      "HPC sentinel modifications"
+    ],
+    "preparation_limits": {
+      "maximum_implementation_batches": 1,
+      "maximum_synthetic_suite_invocations": 1,
+      "maximum_test_process_seconds": 180,
+      "maximum_cumulative_test_process_seconds": 180,
+      "maximum_concurrent_suites": 1,
+      "maximum_preparation_elapsed_seconds": 1800,
+      "maximum_physical_attempts_during_preparation": 0,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "prospective_physical_followup": {
+      "scientific_design_approved": true,
+      "exact_corrected_source_review_required": true,
+      "fresh_applicable_execution_authorization_required": true,
+      "physical_execution_authorized_by_this_preparation_decision": false,
+      "new_unique_attempt_identity_required": true,
+      "previous_attempt_reuse_permitted": false,
+      "execution_platform": "LOCAL_ISOLATED_WORKSPACE",
+      "run_stage_ab_only": true,
+      "maximum_physical_attempts_after_release": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_residual_and_jacobian_assembly_calls": 200,
+      "maximum_phase_preflight_iterations": 500,
+      "maximum_phase_release_batch": 128,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "immutable_physical_inputs": {
+      "donor_job": 1427568,
+      "donor_step": 3,
+      "donor_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "donor_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "input_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "all_eight_registered_input_hashes_preserved": true
+    },
+    "synthetic_qualification_requirements": [
+      "History max-law tests at strict active, strict inactive, exact-switch and near-but-not-exact-switch states.",
+      "Projection-law tests on interior, strict lower, strict upper, fixed, exact lower and exact upper branches.",
+      "A near-bound case where finite h crosses a positive margin and the infinitesimal derivative intentionally differs from the exact finite-step secant.",
+      "A correctly classified branch-preserving central difference.",
+      "An authenticated direction-compatible one-sided derivative with two distinct passing admissible h values.",
+      "Rejection of empty, zero, nonfinite and uninformative mandatory directions.",
+      "Rejection of falsely authenticated branch-crossing controls.",
+      "Rejection of deliberate wrong analytical derivatives.",
+      "Complete required block-coverage enforcement.",
+      "No physical model import or physical assembly during synthetic qualification."
+    ],
+    "physical_completion_requirements": [
+      "Reproduce the accepted Stage A phase identities and residual gates.",
+      "Preserve the immutable H15 floor and reproduce the accepted residual-equivalence demonstration.",
+      "Construct informative authenticated mechanical, damage and multiplier directions.",
+      "Record actual branch margins and affected branch indices at every accepted or rejected h.",
+      "Establish all seven required nonzero Jacobian block products under unchanged numerical acceptance criteria.",
+      "Check the two structurally zero block products.",
+      "Explain genuine finite-step crossing discrepancies using independently calculated secants.",
+      "Retain negative controls without treating their mismatches as proof of analytical defect.",
+      "Distinguish analytical derivative failures from incompatible directions, truncation error and floating-point limitations.",
+      "Preserve all eight immutable input hashes before and after execution.",
+      "Produce STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW only when every required criterion is genuinely satisfied."
+    ],
+    "required_publication": [
+      "Exact minimal source diff against the previous qualified diagnostic.",
+      "New source and execution manifest hashes.",
+      "Actual synthetic stdout, stderr, exit status and accounting.",
+      "Predeclared physical block-coverage and direction-construction plan.",
+      "Full physical verification evidence after separately authorized execution.",
+      "Per-direction normalization and perturbation magnitudes.",
+      "History and projection branch-margin statistics.",
+      "Selected Jacobian products and independent analytical derivatives.",
+      "Finite-step crossing secants and discrepancy attribution.",
+      "Passing and failing h values with explicit classifications.",
+      "Final block-coverage table and negative-control evidence.",
+      "Actual assembly count, phase iteration count, CPU time and wall time.",
+      "Exact terminal failure reason if complete verification is not achieved."
+    ],
+    "stop_conditions": [
+      "Any modification outside the permitted verification scope.",
+      "Any immutable input mismatch.",
+      "Any synthetic qualification failure.",
+      "Any attempt to relax an existing numerical tolerance.",
+      "Any uninformative or unauthenticated required positive direction.",
+      "Any exhausted or expired execution allowance.",
+      "Any unavailable applicable execution authorization.",
+      "Any ambiguous process ownership, reservation or containment failure."
+    ],
+    "on_stop": "Preserve the authentic evidence and consumed allowance. Do not automatically retry, modify acceptance criteria or launch Stage C."
+  },
+  "stage_c_preparation": {
+    "priority": "HIGH",
+    "execution_authorized": false,
+    "independent_source_findings": [
+      {
+        "id": "C01_ZERO_STEP_BLOCKING",
+        "finding": "The current Stage C implementation computes the feasible damage step from the minimum ratio across the entire damage block. A single bound-blocking component can reduce this global step to zero. This requires a consistent active-set or reduced-space correction rather than indiscriminately freezing all damage."
+      },
+      {
+        "id": "C02_ACTIVE_SET_SIGNATURE",
+        "finding": "The Stage C recurrence signature currently constructs lower and upper activity from damage proximity. This differs from the generalized projection Jacobian's z=d+lambda branch definition. Prepare a consistent branch-based signature."
+      },
+      {
+        "id": "C03_LINEAR_SOLVE_QUALITY",
+        "finding": "The inspected Stage C code computes lin_res=norm_inf(J*p+F) and checks descent. A reviewed explicit linear residual acceptance requirement should precede nonlinear globalization."
+      },
+      {
+        "id": "C04_FIXED_MULTIPLIERS",
+        "finding": "For prescribed damage rows, reconstruct lambda_fixed=-R_d_raw_fixed at the current displacement and damage state so phase stationarity remains consistent."
+      }
+    ],
+    "recommended_reduced_space_system": {
+      "active_set": "A=lower-active union upper-active union fixed damage indices, determined consistently with the projection law",
+      "inactive_set": "I=remaining free damage indices",
+      "active_damage_increment": "delta_d_A=d_bound_A-d_A",
+      "inactive_multiplier_increment": "delta_lambda_I=-lambda_I",
+      "reduced_matrix": "[[Kuu,Kud[:,I]],[Kdu[I,:],Kdd[I,I]]]",
+      "mechanical_rhs": "-R_u-Kud[:,A]*delta_d_A",
+      "phase_rhs": "-R_d_raw[I]-Kdd[I,A]*delta_d_A",
+      "active_multiplier_increment": "-F_d[A]-Kdu[A,:]*delta_u-Kdd[A,I]*delta_d_I-Kdd[A,A]*delta_d_A",
+      "sparse_indexing_requirement": "Use Cartesian sparse submatrix extraction such as Kdd[I,:][:,I], not paired advanced indexing.",
+      "globalization": "Maintain consistent damage feasibility, multiplier reconstruction and actual nonlinear residual decrease. Recompute history from immutable H15 for each trial. Never accumulate rejected trial history.",
+      "acceptance": "Simultaneous mechanical equilibrium, phase stationarity, projection complementarity and irreversibility under preserved thresholds."
+    },
+    "disposition": "Prepare the mathematics and minimal candidate changes in parallel with Stage B verification, but do not integrate unreviewed Stage C changes into the Stage B qualification package. No coupled-equilibrium solve is authorized yet."
+  },
+  "research_priority": {
+    "immediate": "Complete physical Jacobian verification",
+    "following": "Resolve increment-16 coupled equilibrium",
+    "then": "Demonstrate actual forward crack propagation and repeated measured-F1852 adaptive remeshing",
+    "deferred": [
+      "Generalized cryptographic bridge infrastructure",
+      "Additional benchmarks",
+      "Coarsening",
+      "Performance optimization",
+      "Method A reopening",
+      "Generalized remeshing framework expansion"
+    ],
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13"
+  },
+  "review_limitations": [
+    "All four submitted result artifact hashes and both policy hashes were independently verified.",
+    "The uploaded duplicate request files were independently compared byte-for-byte.",
+    "The physical computation itself was not independently rerun during this review.",
+    "The eight actual local staged input files were not directly accessible; their matching before-and-after authentication records were independently inspected.",
+    "The archived terminal record identifies owner-authorized provenance, not cryptographic dispatcher attestation.",
+    "The actual local owner-authorization transaction, complete process history and environment cannot be independently reconstructed solely from the four submitted result artifacts.",
+    "Finite-step branch crossing is the leading supported explanation for the discrepancies, but complete analytical Jacobian correctness remains unestablished.",
+    "No successful central-difference direction appears in the submitted physical record.",
+    "The revised experiment design has been prescribed but has not yet been implemented, tested or physically executed.",
+    "The new preparation limits and verification strategy are reviewer-specified prospective decisions, not measurements or claims of completed work."
+  ],
+  "pbs_accounting": {
+    "cumulative_consumed": 138,
+    "registered_ceiling": 142,
+    "remaining_registered_capacity": 4,
+    "additional_pbs_submissions_authorized": 0,
+    "additional_abaqus_invocations_authorized": 0,
+    "disposition": "Preserve all existing HPC accounting and sentinel protections."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the selected physical coupled Jacobian is analytically correct once finite-step history and projection branch crossings are separated from true infinitesimal derivative errors using informative margin-aware directions, independent secant references and complete nonzero block coverage.",
+    "expected_numerical_result": "Implement and synthetically qualify one targeted branch-aware Stage B verification correction without changing numerical physics or acceptance thresholds. Obtain a separately reviewed and validly authorized single physical follow-up yielding STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW or a precise bounded derivative-verification failure that distinguishes analytical inconsistency from incompatible perturbations and numerical resolution limitations.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "master_goal_acceptance_status": {
+    "method_a_existing_scope": "PRESERVE_UNCHANGED",
+    "physical_stage_a_predecessor_reproduction": "PASS_ACCEPTED",
+    "physical_history_floor_correction_structural_effect": "CONFIRMED",
+    "physical_residual_equivalence": "PASS_ACCEPTED",
+    "physical_stage_b_jacobian_verification": "INCONCLUSIVE",
+    "increment16_coupled_equilibrium": "NOT_ESTABLISHED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "repeated_measured_f1852_adaptive_cycles": "NOT_ESTABLISHED",
+    "path_integrated_external_work": "NOT_ESTABLISHED",
+    "infrastructure_expansion_requested": false,
+    "master_goal_complete": false,
+    "final_disposition": "REAL_PHYSICAL_PROGRESS_ACCEPTED_TARGETED_NUMERICAL_VERIFICATION_CORRECTION_REQUIRED"
+  }
+}
