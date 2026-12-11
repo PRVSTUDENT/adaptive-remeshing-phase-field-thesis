@@ -1,0 +1,93 @@
+{
+  "batch_name": "MODE1_PYTHON_COUPLED_NEWTON",
+  "max_submissions": 1,
+  "hours_valid": 24,
+  "automatic_retry": false,
+  "adapter": "mode1-python-coupled-newton-v1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "PYTHON_COUPLED_NEWTON",
+  "hypothesis": "Branch-preserving consistent-history coupled-Newton tangent verification on a frozen Case 3 increment-15 donor; deterministic Stage A/B only.",
+  "python_entrypoint": "run_coupled_newton.py",
+  "immutable_inputs": {
+    "dc_ext_r1_step3_terminal_state_prebound.npz": "23bf5b62656ec4ce794f3688585594edfd61643fc930e6c5147cb7397ab3d3d0",
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp": "49af2689484329082a5e3569782d2814b3a89aa6a6ba73661de39a864a6d7fbc",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "production_1427568_prebound_scientific_audit.json": "193e34c31f5ebee70a1669938c5a3707382c1eabb471e1f98b7c0bc60cefa7c3",
+    "increment16_1427568_batch_release.json": "80de4dfa77bd78bbb88531463b06f6b6543474ac6e53193ddc9417584b17af40",
+    "increment16_1427568_coupled_block.json": "0b6ee7e19a4544e2840f453db678a4c0697afe3779a63c28580c587973c8e6da",
+    "increment16_1427568_feasible_blocks.json": "b8e6a338c7a137c88ef5f9e42f76a420eb409f0cc33da2559404676bf403feca",
+    "HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json": "a7be0ce424f991e16d65cc6a5766cc9b9629a4bc5210e8a3d92192d24f870e7c"
+  },
+  "runtime_source_hashes": {
+    "models/pandey_kumar_mode1/297_method_c_case3_stage_c_c48_c49_tri_gp_fix_r2/case3_stage_c_orchestrator_patched_r2.py": "a92b4aa85fe6e491774586fbf6c2854b91ddc8c1f67ff20af5481484b0ed5fa5",
+    "models/pandey_kumar_mode1/307_method_c_case3_stage_n_full_scale/stage_n3_orchestrator_hardened.py": "20ece3641865f4d9e1435f466f652b85e78f72b71df9b95bac799135517b4f8d",
+    "models/pandey_kumar_mode1/307_method_c_case3_stage_n_full_scale/stage_n_preflight_and_transfer.py": "01ea33093888ac5b5779435209bc4eb0f02c128af9816b4f85a744c0934b393e",
+    "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/__init__.py": "37f6396c19400571249c0aae913067d79313f501e3cb876a4e53bf31facc3cd4",
+    "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/conformal_f1852_remesher.py": "f03440763e14637d9af43d0c54b1c4c1ac2153f66dd63b5be980c5af193f59cb",
+    "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/hpc_controller.py": "3af896d4c27913f4befc5a8ab7d8f242951f428b1be504c1e28b2420509d9192",
+    "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/src/state_transfer_and_deck.py": "b83338fec1f48c323735e3a7cae6d51893ca84a2c273f33a2496b54b85fd684a",
+    "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/remeshing/__init__.py": "24f30a109693100f7bc966aa5ea637d2f975a54775a3ec1211504205f2d5facc",
+    "scripts/remeshing/generalized_2d_adaptive_framework_damage_envelope_f1849.py": "694e7ababd739e6f5cbca5597cb39ada500116895b8c4a21ca470b64f9247096",
+    "scripts/remeshing/generalized_2d_adaptive_framework_driver_selection_f1852.py": "42217dab0b8c3b7eff9c8bf46fd75b7e99f06e436d9841846df36c46e618a30a",
+    "scripts/remeshing/generalized_2d_adaptive_framework_f1846.py": "22c58ed7631ee12e8e0837c0cb2e742ce9a55438b5226b0b9830a6def880d8d2",
+    "scripts/state_transfer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/state_transfer/isoparametric_gp_transfer.py": "6b421eb1892d3f62dcf1a579304bbb574f0a5977283f61d8c5c0a6fc8bb9f0a1",
+    "scripts/validation/analyze_1427313_r3_solve.py": "18b9542a4889dd1d0bb570b23b6272aa316d2684818222e12e00e52d1c84ff2f",
+    "scripts/validation/prepare_case3_n2_res_adaptive.py": "1c37c5055ca0d86b549b65de50a6736e133472135ba9fd10d54823a79993bd8e",
+    "scripts/validation/prepare_case3_n2_res_r3_adaptive.py": "5314c0c03695081c1069a334efde70c16fc8bfc9e1235293f8c66002bca3174f",
+    "scripts/validation/prepare_case3_r5_incr_u_candidates.py": "d5735e7f819c13dad171c83568beb0da8df6c164441823ac5ac142eca96c02a7",
+    "scripts/validation/probe_case3_stage_n2_physics.py": "eecaaf83ab33760f7645c600c9116348b6ddecc2df85641135127c08361c7923",
+    "scripts/validation/resolve_qa04_1427145_trajectory.py": "0aba169493a603e3f724c7ce79a0780a50d0d6f6d67b707bc3ca004a7ac494c2",
+    "scripts/validation/resolve_qa07_to_qa10_and_donor_212.py": "288457f07462da0411cd485e4acf002a8b55daa07d7db879759487437242d230",
+    "scripts/validation/verify_n3_early_r1_preflight_qa15_to_qa17.py": "0d073c6538a6814824d1e8402122bbbdaf4c543466156ebefe8cf08000227b81"
+  },
+  "runtime_root": "/scratch9/pr21vyci/runs/mode1_python_coupled_newton/runtime",
+  "files": {
+    "run_coupled_newton.py": "abb54945c72e05590e2022ad14be5d288e3439ef2de738ab232b59355923cbd2",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_python_coupled_newton.pbs": "a25d55d39cd5b308f120a8c036c097d87e23a5b307499e4a0e346cbdfd94f668",
+    "dc_ext_r1_step3_terminal_state_prebound.npz": "23bf5b62656ec4ce794f3688585594edfd61643fc930e6c5147cb7397ab3d3d0",
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp": "49af2689484329082a5e3569782d2814b3a89aa6a6ba73661de39a864a6d7fbc",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "production_1427568_prebound_scientific_audit.json": "193e34c31f5ebee70a1669938c5a3707382c1eabb471e1f98b7c0bc60cefa7c3",
+    "increment16_1427568_batch_release.json": "80de4dfa77bd78bbb88531463b06f6b6543474ac6e53193ddc9417584b17af40",
+    "increment16_1427568_coupled_block.json": "0b6ee7e19a4544e2840f453db678a4c0697afe3779a63c28580c587973c8e6da",
+    "increment16_1427568_feasible_blocks.json": "b8e6a338c7a137c88ef5f9e42f76a420eb409f0cc33da2559404676bf403feca",
+    "HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json": "a7be0ce424f991e16d65cc6a5766cc9b9629a4bc5210e8a3d92192d24f870e7c"
+  },
+  "remote_run_dir": "/scratch9/pr21vyci/runs/mode1_python_coupled_newton",
+  "jobs": [
+    {
+      "id": "python_coupled_newton",
+      "pbs": "submit_python_coupled_newton.pbs",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratch9/pr21vyci/runs/mode1_python_coupled_newton/submit_python_coupled_newton.pbs\"",
+      "command_sha256": "3291c9180a203a1cd0a507f004c70ae918814c6efb963bbd63d0fee294b56624",
+      "max_submissions": 1,
+      "depends_on": [],
+      "purpose": "Standalone Python coupled-Newton HPC experiment (4 h walltime ceiling)",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "input": "run_coupled_newton.py",
+      "dependency_files": [
+        "run_coupled_newton.py",
+        "dc_ext_r1_step3_terminal_state_prebound.npz",
+        "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp",
+        "f42_mixed_uel_v3_r2_incr_u.for",
+        "production_1427568_prebound_scientific_audit.json",
+        "increment16_1427568_batch_release.json",
+        "increment16_1427568_coupled_block.json",
+        "increment16_1427568_feasible_blocks.json",
+        "HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json"
+      ]
+    }
+  ],
+  "acceptance": {
+    "python_coupled_newton": "Branch-aware directional derivative verification passes; residual equivalence; deterministic iteration/assembly limits respected; no production restart claim."
+  },
+  "execution_policy": "Single named Python job. 4 h walltime is a scheduler ceiling, not authorization to lift the solver iteration/assembly/backtracking caps.",
+  "staging_notes": "PENDING AIDER FREEZE: the entrypoint and the two Aider-owned solver modules (diagnostic + assembler) are placeholders until Aider completes; the manifest is therefore rejected by the placeholder-entrypoint gate until they are replaced."
+}

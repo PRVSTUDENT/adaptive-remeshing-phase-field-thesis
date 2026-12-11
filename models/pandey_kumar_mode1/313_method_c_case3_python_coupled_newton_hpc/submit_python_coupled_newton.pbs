@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -N py_coupled_newton
+#PBS -q entry_imfdfkmq
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+#PBS -r n
+#
+# Standalone Python coupled-Newton HPC experiment (adapter mode1-python-coupled-newton-v1).
+# Single-rank serial, 1 CPU, 16 GB, 4 h walltime ceiling. The 4 h allocation is a
+# scheduler ceiling, NOT authorization for 4 h of unrestricted numerical iterations;
+# the solver's own iteration/assembly/backtracking limits remain in force.
+
+set -u
+RUN_DIR="/scratch9/pr21vyci/runs/mode1_python_coupled_newton"
+cd "${RUN_DIR}"
+
+# shellcheck disable=SC1091
+source "${RUN_DIR}/job_notifications.sh" 2>/dev/null || true
+
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+
+if ! type module >/dev/null 2>&1; then
+  source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge >/dev/null 2>&1
+module load python/gcc/11.4.0/3.11.7
+
+notification_load_config
+notification_install_terminal_trap
+notify_start
+
+export PYTHONPATH="${RUN_DIR}/runtime:${PYTHONPATH:-}"
+python3 "${RUN_DIR}/run_coupled_newton.py"
+rc=$?
+exit $rc

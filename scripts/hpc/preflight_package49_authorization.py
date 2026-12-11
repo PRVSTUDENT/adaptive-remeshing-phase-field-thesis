@@ -29,7 +29,7 @@ def run_shell(body, expected_status=0):
 
 def check(payload):
     global RUN
-    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1'):
+    if payload.get('batch', {}).get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1'):
         target=payload['batch'].get('remote_run_dir','')
         require(re.fullmatch(r'/scratch(?:9|temp)/pr21vyci/runs/mode1_[a-z0-9_/]+',target) and '..' not in target, 'Unsafe Mode-I scratch path')
         RUN=Path(target)
@@ -38,6 +38,7 @@ def check(payload):
     require(active.returncode==0,'Cannot verify live scheduler capacity')
     active_count=len(re.findall(r'\bjob_state\s*=\s*[Q R H T W E S B]\b',active.stdout))
     is_case3_mc = payload.get('batch', {}).get('adapter') in ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')
+    is_python_cn = payload.get('batch', {}).get('adapter') == 'mode1-python-coupled-newton-v1'
     if is_case3_mc:
         require(active_count == 0, 'Case 3 single-job scheduler exclusivity violated: active PBS job present')
     else:
@@ -91,13 +92,23 @@ def check(payload):
             select_directive = '#PBS -l select=1:ncpus=1:mem='+str(job['memory_gb'])+'gb'
         else:
             select_directive = '#PBS -l select=1:ncpus='+str(cpus)+':mpiprocs=1:ompthreads='+str(cpus)+':mem='+str(job['memory_gb'])+'gb'
-        directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
-                      '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
-                      select_directive,
-                      '#PBS -l walltime='+str(job['walltime_hours']).zfill(2)+':00:00',
-                      '#PBS -r n', 'cd "${RUN_DIR}"', 'notification_load_config', 'command -v ifort',
-                      'module load gcc/11.4.0 intel/2024.2.0 abaqus/2023',
-                      'notification_install_terminal_trap', 'notify_start']
+        if is_python_cn:
+            directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
+                          '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
+                          select_directive,
+                          '#PBS -l walltime='+str(job['walltime_hours']).zfill(2)+':00:00',
+                          '#PBS -r n', 'cd "${RUN_DIR}"', 'notification_load_config',
+                          'module load python/gcc/11.4.0/3.11.7',
+                          'export OPENBLAS_NUM_THREADS=1', 'export OMP_NUM_THREADS=1',
+                          'notification_install_terminal_trap', 'notify_start']
+        else:
+            directives = ['#PBS -q entry_imfdfkmq', '#PBS -m abe',
+                          '#PBS -M pr21vyci@mailserver.tu-freiberg.de',
+                          select_directive,
+                          '#PBS -l walltime='+str(job['walltime_hours']).zfill(2)+':00:00',
+                          '#PBS -r n', 'cd "${RUN_DIR}"', 'notification_load_config', 'command -v ifort',
+                          'module load gcc/11.4.0 intel/2024.2.0 abaqus/2023',
+                          'notification_install_terminal_trap', 'notify_start']
         for directive in directives:
             require(directive in text, 'Batch PBS contract missing: ' + job['pbs'])
         require(subprocess.call(['bash', '-n', str(pbs_path)]) == 0,
@@ -117,8 +128,20 @@ def check(payload):
             'Notification configuration must exist with mode 600')
     require(shutil.which('sendmail'), 'sendmail unavailable; email acceptance unverified')
 
+    python_env = None
     prefix = 'export NOTIFICATION_CONFIG=' + str(cfg) + '\nsource ' + str(helper) + '\n'
-    run_shell('''if ! type module >/dev/null 2>&1; then
+    if is_python_cn:
+        python_env_out = run_shell('''if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load python/gcc/11.4.0/3.11.7
+python3 -c 'import numpy, scipy, matplotlib; print("PYOK", numpy.__version__, scipy.__version__, matplotlib.__version__)'
+''')
+        require('PYOK' in python_env_out, 'Python environment verification failed (numpy/scipy/matplotlib unavailable)')
+        python_env = {'versions': python_env_out.strip().split()[-3:], 'raw': python_env_out.strip()}
+    else:
+        run_shell('''if ! type module >/dev/null 2>&1; then
     source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
 fi
 module purge
@@ -171,6 +194,12 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
     # Bind actual checked datacheck artifacts to the unchanged candidate inputs.
     datachecks={}
     for job in batch['jobs']:
+        if is_python_cn:
+            require(job['input'] in facts, 'Unbound Python entrypoint input')
+            datachecks[job['id']] = {'status':'PYTHON_ENV_PASS', 'input_sha256':facts[job['input']],
+                                     'dependency_hashes':{d: facts[d] for d in job.get('dependency_files',[]) if d in facts},
+                                     'python_env': python_env or {}}
+            continue
         require(Path(job['datacheck']).name == job['datacheck'], 'Unsafe datacheck filename')
         dat_file=RUN/job['datacheck']
         if is_case3_mc and job.get('job_kind') == 'DATACHECK_BOOTSTRAP':
@@ -235,11 +264,15 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
             datachecks[job['id']].setdefault('additional', {})[extra] = {'status':'PASS', 'input_sha256':facts[inp], 'dat_sha256':hashlib.sha256(extra_data).hexdigest()}
 
     adapter_name = payload.get('batch', {}).get('adapter', 'mode1-qualified-batch-v2')
-    dc_summary_status = 'BOOTSTRAP_DC_READY__SOLVE_PENDING' if any(isinstance(v, dict) and v.get('status') == 'PENDING_PREDECESSOR_DATACHECK' for v in datachecks.values()) else 'PASS_BOTH'
+    if is_python_cn:
+        dc_summary_status = 'PYTHON_ENV_PASS'
+    else:
+        dc_summary_status = 'BOOTSTRAP_DC_READY__SOLVE_PENDING' if any(isinstance(v, dict) and v.get('status') == 'PENDING_PREDECESSOR_DATACHECK' for v in datachecks.values()) else 'PASS_BOTH'
     return dict(active_job_count=active_count, adapter_contract=adapter_name, datachecks=datachecks,
                 batch_spec_sha256=hashlib.sha256(json.dumps(batch,sort_keys=True,separators=(",",":")).encode()).hexdigest(), passed=True, pbs_email_verified=True, telegram_verified=True,
                 submission_queue=queue, queue_access_preflight='PASS',
                 compiler_environment='PASS_LOGIN_NODE',
+                python_environment=python_env or {},
                 datacheck_verified=dc_summary_status,
                 candidate_manifest_sha256=payload['manifest_sha256'],
                 authorized_command_sha256=payload['command_sha256'],

@@ -56,8 +56,8 @@ def validate_manifest(path, root=ROOT):
     path=Path(path).resolve()
     require(path.is_relative_to((root/'models/pandey_kumar_mode1').resolve()), 'Manifest outside Mode-I models')
     batch=load(path)
-    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1') and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
-    require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT'), 'Outside active scientific stages')
+    require(batch.get('adapter') in ('mode1-qualified-batch-v2', 'mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-experimental-offset-v1', 'mode1-continuum-preanalysis-v1', 'mode1-uel-trace-v1', 'mode1-pdas-iterative-v1', 'mode1-experimental-irrev-v1', 'mode1-experimental-12dof-v1', 'mode1-experimental-staggered-v1', 'mode1-five-hole-amor-v1', 'mode1-five-hole-amor-v2', 'mode1-five-hole-staggered-v1', 'five-hole-qualified-batch-v1', 'mode1-python-coupled-newton-v1') and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Qualified manifest required')
+    require(batch.get('technical_stage') in ('C1-0','C1-1','C1-2','CASE3_METHOD_C_N2','MODE1_BASELINE','EXPERIMENTAL_OFFSET','CONTINUUM_PREANALYSIS','UEL_TRACE','EXPERIMENTAL_IRREVERSIBLE','STAGGERED_SOLVER','FIVE_HOLE_AMOR','FIVE_HOLE_ADAPTED','FIVE_HOLE_CAUSAL_PILOT','PYTHON_COUPLED_NEWTON'), 'Outside active scientific stages')
     require(batch.get('automatic_retry') is False, 'Blind automatic retries disallowed')
     jobs=batch['jobs']
     require(1 <= len(jobs)==batch['max_submissions'] <= 2, 'Batch must contain 1-2 named jobs')
@@ -79,6 +79,7 @@ def validate_manifest(path, root=ROOT):
     is_trace = batch.get('adapter') == 'mode1-uel-trace-v1'
     is_case3_method_c = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     is_case3_incr_u = (batch.get('adapter') == 'mode1-case3-methodc-incr-u-v1')
+    is_python_cn = (batch.get('adapter') == 'mode1-python-coupled-newton-v1')
     is_method_c_demo = (batch.get('batch_name', '').startswith('MODE1_METHOD_C') or 'demo' in str(path).lower())
     if is_trace:
         require(batch.get('diagnostic_kind')=='NONINVASIVE_HISTORY_CALL_TRACE' and batch.get('hypothesis'), 'Reviewed trace hypothesis required')
@@ -113,6 +114,29 @@ def validate_manifest(path, root=ROOT):
         require(files.get('f42_mixed_uel_v3_r2_incr_u.for')==CASE3_INCR_U_CANDIDATE_UEL and files.get('job_notifications.sh'), 'Pinned isolated Case 3 INCR_U UEL and notifications required')
     elif is_case3_method_c:
         require(files.get('f42_mixed_uel_v3_r2.for')==CASE3_COUPLED_UEL and files.get('job_notifications.sh'), 'Frozen Case 3 UEL and notifications required')
+    elif is_python_cn:
+        require(batch.get('hypothesis'), 'Scientific hypothesis required for standalone Python coupled Newton')
+        require(files.get('job_notifications.sh'), 'Notifications required for standalone Python coupled Newton')
+        entry = batch.get('python_entrypoint')
+        require(entry and entry.endswith('.py') and entry in files, 'Python entrypoint must be a staged .py file')
+        require(b'PLACEHOLDER_ENTRYPOINT_SENTINEL' not in (path.parent / entry).read_bytes(),
+                'Placeholder entrypoint is not a final execution artifact')
+        imm = batch.get('immutable_inputs') or {}
+        require(isinstance(imm, dict) and imm, 'Immutable inputs required for standalone Python coupled Newton')
+        for name, expected in imm.items():
+            require(name == Path(name).name and name in files and re.fullmatch(r'[0-9a-f]{64}', expected)
+                    and files[name] == expected, 'Immutable input missing or hash mismatch: ' + name)
+        runtime = batch.get('runtime_source_hashes') or {}
+        require(isinstance(runtime, dict) and runtime, 'Runtime dependency source-hashes required')
+        require(batch.get('runtime_root'), 'Python runtime root required')
+        for rel, expected in runtime.items():
+            require(not Path(rel).is_absolute() and '..' not in Path(rel).parts and rel.endswith('.py')
+                    and re.fullmatch(r'[0-9a-f]{64}', expected), 'Unsafe Python runtime source: ' + rel)
+            require((root / rel).is_file() and digest((root / rel).read_bytes()) == expected,
+                    'Runtime dependency missing or hash mismatch: ' + rel)
+        for job in jobs:
+            require(job.get('input') == entry and job['input'].endswith('.py'), 'Python job input must equal the staged entrypoint')
+            require(job.get('dependency_files') and set(job['dependency_files']) <= set(files), 'Python dependency files must be a subset of the staged files')
     else:
         require(files.get('f42_mixed_uel.for')==FROZEN_UEL and files.get('job_notifications.sh'), 'Frozen UEL and notifications required')
     require(batch.get('acceptance'),'Scientific acceptance criteria required')
@@ -197,7 +221,10 @@ def prepare(request,root=ROOT):
     is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     for job in batch['jobs']:
         dc=proof.get('datachecks',{}).get(job['id'],{})
-        if is_c3mc and job.get('job_kind')=='DATACHECK_BOOTSTRAP':
+        if batch.get('adapter')=='mode1-python-coupled-newton-v1':
+            require(dc.get('status')=='PYTHON_ENV_PASS' and dc.get('input_sha256')==files[job['input']], 'Python environment verification required')
+            require(all(dc.get('dependency_hashes',{}).get(d)==files[d] for d in job.get('dependency_files',[])), 'Python dependency source-hash mismatch')
+        elif is_c3mc and job.get('job_kind')=='DATACHECK_BOOTSTRAP':
             require(dc.get('status') in ('BOOTSTRAP_READY','PASS') and dc.get('input_sha256')==files[job['input']], 'Bootstrap datacheck input mismatch')
         elif is_c3mc and dc.get('status')=='PENDING_PREDECESSOR_DATACHECK' and job.get('depends_on'):
             require(dc.get('input_sha256')==files[job['input']], 'Pending solve input mismatch')
