@@ -1,0 +1,183 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-022-CORRECTION-RELEASE-20261211-001",
+  "task_id": "METHOD-C-CASE3-021-OWNER-CORRECTION-20261211-022",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "action": "STOP",
+  "master_goal_status": "OPEN",
+  "review_classification": "SUBSTANTIAL_CORRECTION_ACCEPTED_PHYSICAL_RELEASE_WITHHELD_PENDING_PRODUCTION_REGRESSION_AND_SAMPLE_SPECIFIC_EVIDENCE",
+  "review_summary": "Independent repository inspection confirms that Operation 022 corrects the definite M01 execution-order defect and the M02 aggregate crossing-accounting defect. M03 is substantially improved, but production input informativeness is evaluated globally by column rather than individually for the accepted direction supplying structural-zero evidence. M04 remains incomplete against the explicit owner authorization: the new regression checks source ordering and shared helpers, but does not execute the actual diagnostic entrypoint with mocked physical dependencies. The physical assembly remains unchanged. No new defect in the fracture formulation has been established. The exact-operation definition resolves on the requested branch. The package is materially improved, but the remaining qualification requirements do not support unconditional physical release.",
+  "reviewed_commits": {
+    "numerical_package": "740dc654be7f0272aa987734f44593277b5c4d35",
+    "release_metadata": "e5bbec5d36b7a923c3eb5d7d04555be52475773a",
+    "numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "branch": "agy/gap-f1640-10-r1-implementation"
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved the Operation 022 numerical commit diff and independently inspected the changed diagnostic, derivative-verification helper and regression test through the GitHub repository.",
+      "result": "PASS"
+    },
+    {
+      "id": "E02",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved generate_1427139_forensics_and_figure.py at both the numerical base and corrected package commits. Extracted and compared the complete _assemble_monolithic function text. The extracted function texts are exactly identical, with 8029 characters compared. The surrounding complete files have different Git blob identities because of historical changes outside the extracted function.",
+      "base_git_blob": "3390b17c36c0431460477ed40fb7dd06d6362dac",
+      "corrected_git_blob": "d66cce4a75519397af9a8365cea3e7daaa16ac6f",
+      "result": "PASS"
+    },
+    {
+      "id": "E03",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The Operation 022 commit diff contains no modification to generate_1427139_forensics_and_figure.py. The inspected numerical changes concern diagnostic execution order, FD coverage aggregation and structural-zero evidence handling rather than physical residual or analytical tangent assembly.",
+      "result": "PASS"
+    },
+    {
+      "id": "E04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "Retrieved project_coordination/operation_definitions/method_c_case3_local_stageab_20261211_022.json directly using branch agy/gap-f1640-10-r1-implementation. Its operation identity, manifest path, source commit, corrected package commit and review handoff identity resolve consistently.",
+      "git_blob": "bf550600acf8e24ef0b18a5f667e7efea9abe4e0",
+      "result": "PASS"
+    },
+    {
+      "id": "E05",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The pinned release manifest and Option B authorization record contain matching operation, review and corrected package identities. The wrapper routes operation 022 to its dedicated authorization record and retains Approve = TO_BE_PINNED_AT_COMMIT. The inspected authorization path rejects missing approval archives and approval-hash mismatches.",
+      "result": "PASS_PENDING_APPROVAL"
+    },
+    {
+      "id": "E06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The published accounting document records two development invocations and one final qualification invocation, including the first failed development run. The final invocation records 94 passed, 2 subtests passed and 28 synthetic wrapper checks passed. These accounting records were inspected directly, but the executions themselves were not independently reproduced.",
+      "result": "REPORTED_QUALIFICATION_PASS"
+    },
+    {
+      "id": "E07",
+      "status": "REPORTED_ONLY",
+      "finding": "The eight immutable local inputs are reported preserved. Their Windows-local contents were not accessible to this reviewer for independent rehashing. The registered hashes and paths are present in the inspected manifest.",
+      "result": "PREFLIGHT_VERIFICATION_REQUIRED"
+    },
+    {
+      "id": "E08",
+      "status": "REPORTED_ONLY",
+      "finding": "Zero physical attempts, zero Stage C solves, zero Abaqus invocations and zero PBS submissions are recorded for Operation 022. Cumulative PBS remains 138/142.",
+      "result": "CONSISTENT_WITH_REPORTED_ACCOUNTING"
+    }
+  ],
+  "prior_findings_disposition": {
+    "M01": {
+      "status": "RESOLVED_BY_SOURCE_INSPECTION",
+      "severity": "CLOSED",
+      "finding": "The construction of _agg_in and assignment through cdv.complete_fd_acceptance now precede kv['complete_fd_acceptance'] assignment and the first _complete.get read. The specific production use-before-assignment defect identified in Operation 021 is corrected.",
+      "qualification_limit": "The new source-order assertion checks textual ordering rather than executing the production path. This remaining regression limitation is tracked under M04, not as a second M01 defect."
+    },
+    "M02": {
+      "status": "RESOLVED",
+      "severity": "CLOSED",
+      "finding": "aggregate_fd_coverage now tests accepted_blocks membership before classifying a crossing block as a credited failure. The new regression explicitly requires row_u:col_u coverage, no row_d:col_u coverage, failures == [] and retained row_d crossing-exclusion evidence. A deliberately credited crossing remains a failure.",
+      "scientific_assessment": "The correction preserves the intended distinction between a crossing interval excluded from evidence and a crossing interval improperly credited as evidence."
+    },
+    "M03": {
+      "status": "SUBSTANTIALLY_RESOLVED_WITH_REMAINING_EVIDENCE_BINDING_GAP",
+      "severity": "RELEASE_BLOCKING_QUALIFICATION_GAP",
+      "finding": "Missing sparse_absent flags now evaluate False. The unconditional _col_ok = True assumption is removed. Vector-based and sibling-evidence-based informativeness checks are introduced. Missing and nonfinite structural-zero product norms are excluded.",
+      "remaining_issue": "The production diagnostic constructs input_informative using any(...) across mandatory directions belonging to a given column. complete_fd_acceptance subsequently applies that column-global Boolean to each accepted row. Therefore a nonzero direction A can supply informativeness for a different direction B whose structural-zero response is being credited. Additionally, np.any(vector_slice != 0.0) is not itself a finite-vector check, because NaN != 0.0 evaluates True.",
+      "counterexample": {
+        "direction_A": "Mandatory col_lam direction with nonzero input, supplying other required coverage but no accepted structural-zero evidence.",
+        "direction_B": "Mandatory col_lam direction with zero input and a nominally accepted row_u response having analytic_product_max = 0 and fd_block_max = 0.",
+        "current_logic": "Direction A makes input_informative['dRu_dlambda'] True globally. Direction B can then inherit that True value despite its own uninformative input.",
+        "required_logic": "The accepted structural-zero sample must demonstrate informativeness of its own perturbation direction, with finite components in the relevant input block.",
+        "verification_status": "SOURCE_DERIVED_COUNTEREXAMPLE_NOT_INDEPENDENTLY_EXECUTED"
+      },
+      "scientific_assessment": "This is an evidence-attribution weakness in the verification infrastructure, not proof of an incorrect physical Jacobian. Whether the current production direction generator can produce the counterexample has not been established."
+    },
+    "M04": {
+      "status": "PARTIALLY_RESOLVED",
+      "severity": "RELEASE_BLOCKING_QUALIFICATION_GAP",
+      "finding": "The five new tests provide useful targeted coverage of execution ordering, crossing aggregation, missing sparse flags, uninformative flags and synthetic fixture corruption.",
+      "remaining_issue": "None of the five tests invokes the actual diagnose_1427568_consistent_coupled_newton.py diagnostic entrypoint or executes its Stage B finalization using mocked physical dependencies. The M01 regression reads source text. The M04 regression invokes complete_fd_acceptance directly using _full_fixture. The test module itself describes its coverage as mocked-entrypoint-style checks at the shared-helper level.",
+      "acceptance_basis": "The explicit Operation 022 authorization required a focused mocked-entrypoint regression exercising the actual diagnostic execution path. A helper-level fixture and textual ordering assertion do not fulfill that particular requirement.",
+      "scientific_assessment": "The original runtime error has been corrected by inspection. The outstanding requirement is evidence that the production integration actually executes through the intended Stage A/B termination boundary."
+    }
+  },
+  "release_gate_assessment": {
+    "physical_assembly_preservation": "PASS",
+    "M01_runtime_ordering": "PASS",
+    "M02_crossing_accounting": "PASS",
+    "M03_explicit_sparse_flags": "PASS",
+    "M03_sample_specific_input_informativeness": "NOT_FULLY_QUALIFIED",
+    "M04_actual_mocked_diagnostic_entrypoint": "NOT_DEMONSTRATED",
+    "reported_python_qualification": "94_PASS_2_SUBTESTS",
+    "reported_wrapper_qualification": "28_PASS",
+    "exact_operation_definition_resolution": "PASS",
+    "wrapper_operation_routing": "PASS",
+    "approval_hash_binding": "UNBOUND_AS_REQUIRED",
+    "independent_artifact_sha256_recomputation": "NOT_COMPLETED",
+    "independent_local_immutable_input_rehashing": "NOT_AVAILABLE",
+    "fresh_owner_physical_execution_permission": "NOT_ESTABLISHED_BY_THIS_REVIEW",
+    "physical_stage_ab_release": "WITHHELD"
+  },
+  "physical_attempt_disposition": {
+    "operation_id": "method_c_case3_local_stageab_20261211_022",
+    "authorized_by_this_review": false,
+    "maximum_attempts_authorized_now": 0,
+    "preserved_proposed_attempt_limits": {
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_assemblies": 200,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "donor": {
+      "job_id": 1427568,
+      "step": 3,
+      "last_converged_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959
+    },
+    "cumulative_pbs_submissions": 138,
+    "cumulative_pbs_limit": 142,
+    "approval_placeholder": "MUST_REMAIN_UNBOUND",
+    "stage_c_authorized": false
+  },
+  "scientific_interpretation": {
+    "fracture_physics_defect_established": false,
+    "physical_assembly_change_established": false,
+    "physical_jacobian_correctness_established": false,
+    "stage_ab_physical_result_available": false,
+    "forward_propagation_demonstrated_by_operation_022": false,
+    "method_c_master_goal_complete": false,
+    "conclusion": "The remaining blocker is substantially narrower than the Operation 021 blocker. The definite diagnostic runtime error is removed, and the erroneous excluded-crossing failure is corrected. The unchanged fracture assembly should remain frozen. No additional constitutive development, tolerance adjustment, remeshing redesign or generalized solver development is justified by this review."
+  },
+  "review_limitations": [
+    "Repository source files, commit differences, operation metadata and accounting records were inspected directly.",
+    "The complete extracted physical assembly function was compared against the numerical base.",
+    "The full reported SHA-256 manifest was not independently recomputed from all raw artifact bytes.",
+    "The reported Python and PowerShell qualifications were not independently executed in the project owner's Windows environment.",
+    "The M03 counterexample is derived from the inspected source logic; it is not presented as an observed physical-run failure.",
+    "The physical release decision applies the previously authorized M01-M04 qualification scope without introducing new physical acceptance tolerances.",
+    "The requested branch definition was retrieved successfully, but the exact current branch HEAD SHA was not independently established beyond that successful branch-relative retrieval."
+  ],
+  "next_instruction_to_antigravity": "STOP at the project-owner decision boundary. Preserve the completed Operation 022 implementation, all three synthetic qualification records, wrapper regression evidence, immutable inputs, operation definition, release manifest and this independent review. Do not bind this REJECT response as an APPROVE. Do not launch the physical Stage A/B attempt. Do not automatically create Operation 023, perform additional implementation changes, consume another physical attempt, invoke Abaqus, execute Stage C or submit PBS jobs. Present the owner with the accepted M01 and M02 corrections, the substantial M03 improvement, the remaining sample-specific informativeness gap and the actual-entrypoint regression gap under M04. Resume only following genuine explicit owner authorization. If the owner elects to complete these two outstanding portions of the original qualification scope, restrict any subsequent authorized work to associating structural-zero informativeness with the same accepted direction, rejecting nonfinite direction inputs, and exercising the existing diagnostic execution path through its Stage A/B termination using mocked physical dependencies. Require the existing baseline fixture to PASS and the deliberately uninformative or nonfinite evidence fixture to FAIL without changing any scientific threshold. Require the mocked production execution to reach the intended StageABBoundary, publish the expected diagnostic status, and demonstrate zero Stage C execution. Preserve the numerical assembly and all physical inputs. These are resume conditions, not authorization for a new implementation batch. Given the research freeze, the owner may alternatively elect to document the current partial demonstration and its exact qualification limitations rather than extend the correction campaign. Keep the master goal OPEN and preserve cumulative PBS accounting at 138/142.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "wait",
+    "numerical_uncertainty": "Whether the owner elects to complete the remaining sample-specific structural-zero evidence binding and actual diagnostic entrypoint qualification before releasing the single bounded physical Stage A/B experiment.",
+    "expected_numerical_result": "Owner-reconciled disposition of the outstanding M03 and M04 qualification requirements, preserving the accepted corrections, unchanged physical assembly, immutable inputs, all numerical tolerances and zero newly consumed physical attempts. No autonomous implementation or physical execution during this STOP.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "final_disposition": "OPERATION_022_SUBSTANTIAL_PROGRESS_ACCEPTED_NO_PHYSICAL_RELEASE_NO_AUTOMATIC_OPERATION_023_MASTER_GOAL_OPEN"
+}
