@@ -415,13 +415,15 @@ def aggregate_fd_coverage(direction_results, required_blocks):
         for r in acc:
             credited = r.get('accepted_blocks')
             for bname, ev in r.get('block_errors', {}).items():
-                # L02: per-block exclusion -- a crossing block never credits,
-                # other accepted blocks in the same row still do.
+                # Operation 022 (M02): membership FIRST. A block not presented
+                # as accepted (excluded crossing) is never a credited-crossing
+                # failure -- it belongs only in crossing_excluded. Only a
+                # crossing block actually credited would be a failure.
+                if credited is not None and bname not in credited:
+                    continue
                 if _block_class(r, bname) == 'crossing_secant':
                     failures.append((dr.get('id'), r.get('h'), bname))
                     continue
-                if credited is not None and bname not in credited:
-                    continue  # credit only blocks accepted for this row
                 if not ev.get('gate_pass', False):
                     continue
                 if not ev.get('relevant_branch_ok', True):
@@ -457,19 +459,60 @@ def select_block_quotient(Fp_blk, Fm_blk, F0_blk, h, block, plus_hist_ok,
     return (Fp_blk - F0_blk) / h, cls
 
 
+def _direction_informative(direction_result, row_name, row=None):
+    """Operation 022 (M03): measured input informativeness for a zero block.
+
+    dRu/dlambda needs a nonzero lambda-column direction; dP/du needs a nonzero
+    u-column direction. Sources, in order: (1) the direction vector when the
+    caller carries one (production dirs); (2) the accepted sample's own
+    measured evidence -- a credited block with positive analytic_product_max
+    in the relevant input column proves an informative perturbation was
+    actually applied (synthetic fixture rows carry no vector but do carry
+    accepted per-block evidence). Otherwise False (fail closed).
+    """
+    vec = direction_result.get('vector', None)
+    if vec is not None:
+        try:
+            v = np.asarray(vec, dtype=np.float64).ravel()
+        except Exception:
+            return False
+        if v.size == 0 or not np.all(np.isfinite(v)):
+            return False
+        return bool(np.max(np.abs(v)) > 0.0)
+    if row is not None:
+        ev = row.get('block_errors', {}).get(row_name, {})
+        am = ev.get('analytic_product_max', None)
+        # The zero block's own analytic product is ~0 by definition, so
+        # informativeness must come from its SIBLING blocks in the same
+        # accepted row: any credited sibling with a positive product proves
+        # the input perturbation was nonzero and informative.
+        cred = row.get('accepted_blocks') or []
+        for sib in cred:
+            if sib == row_name:
+                continue
+            sev = row.get('block_errors', {}).get(sib, {})
+            sam = sev.get('analytic_product_max', None)
+            if sam is not None and np.isfinite(sam) and float(sam) > 0.0:
+                return True
+    return False
+
+
 def complete_fd_acceptance(direction_results, required_blocks,
                            zero_blocks=('dRu_dlambda', 'dP_du'),
-                           sparse_absent=None):
-    """Operation 021 (L04): the ONE complete acceptance function.
+                           sparse_absent=None, input_informative=None):
+    """Operation 021 (L04) + 022 (M03): the ONE complete acceptance function.
 
     Combines measured seven-block coverage (exact equality) with explicit
     structural-zero verification from accepted samples, returning a
     machine-readable outcome dict. Used identically by the production
     diagnostic and the synthetic qualification fixture: baseline must PASS;
     every corruption (nonzero block, either zero, missing/nonfinite evidence)
-    must FAIL.
+    must FAIL. Operation 022 (M03): sparse-absence and input-informativeness
+    evidence must be EXPLICIT -- a missing flag evaluates False (fail closed),
+    never affirmative by default.
     """
     sparse_absent = sparse_absent or {}
+    input_informative = input_informative or {}
     coverage, failures, crossing = aggregate_fd_coverage(direction_results,
                                                           required_blocks)
     covered = {k for k, v in coverage.items() if v}
@@ -493,8 +536,13 @@ def complete_fd_acceptance(direction_results, required_blocks,
                 ev = r.get('block_errors', {}).get(rname, {})
                 am = ev.get('analytic_product_max', None)
                 fm = ev.get('fd_block_max', None)
-                _col_ok = True  # mandatory directions are informative by construction
-                _sa = bool(sparse_absent.get(blk, True))
+                # Operation 022 (M03): explicit evidence only. Missing sparse
+                # flag -> False; informativeness from the caller's measured
+                # flags (production) or derived from the direction vector
+                # (fixture rows carry 'vector' when available).
+                _col_ok = bool(input_informative.get(
+                    blk, _direction_informative(dr, rname, r)))
+                _sa = bool(sparse_absent.get(blk, False))
                 if am is None or fm is None or not np.isfinite(am) or not np.isfinite(fm):
                     zero_ok.setdefault(blk, False)
                     continue

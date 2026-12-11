@@ -1,0 +1,43 @@
+{
+  "operation_id": "METHOD-C-CASE3-021-OWNER-CORRECTION-20261211-022",
+  "authorized_by": "EXPLICIT PROJECT OWNER AUTHORIZATION 2026-12-11 (M01-M04 only; no op023; physical execution NOT authorized)",
+  "prior_review": "HND-METHODC-CASE3-SHARED-ACCEPTANCE-021-RELEASE-20261211-001 (REJECT/STOP)",
+  "activation_utc": "2026-12-11T20:09:35Z (session claim; owner authorization received in-session)",
+  "executor": "Command Code (Muse Ember 1.1 FREE), sole implementation writer",
+  "scope": "M01 execution order; M02 aggregate membership-before-crossing; M03 explicit zero-evidence flags fail-closed; M04 focused regression. NO physics/tolerance/input changes. NO physical execution.",
+  "consumed": {
+    "implementation_batches": 1,
+    "development_invocations": 2,
+    "final_qualification_invocations": 0,
+    "physical_attempts": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "invocation_log": [
+    {"n": 1, "kind": "development", "result": "91 passed, 3 failed (baseline complete-acceptance False: _direction_informative returned False for vector-less fixture dirs)", "exit_code": 1},
+    {"n": 2, "kind": "development", "result": "94 passed, 2 subtests passed (after sibling-evidence informativeness derivation)", "pytest_seconds": 4.31, "wall_seconds_incl_import": 5.07, "exit_code": 0},
+    {"n": 3, "kind": "final_consolidated_qualification", "result": "PENDING_AT_THIS_RECORD"}
+  ],
+  "invocation_command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py tests/unit/test_operation_021_shared_acceptance.py tests/unit/test_operation_022_m01_m04_regression.py",
+  "findings_addressed": {
+    "M01_execution_order": "RESOLVED - _agg_in + complete_fd_acceptance computed before first _complete read; source-order regression guards it.",
+    "M02_membership_before_crossing": "RESOLVED - accepted membership checked before crossing-failure classification; counterexample failures==[] asserted; genuinely credited crossing still fails.",
+    "M03_zero_evidence_flags": "RESOLVED - sparse_absent missing -> False; input_informative explicit (production measured flags; fixture derivation from credited sibling evidence); missing/nonfinite fails closed.",
+    "M04_focused_regression": "RESOLVED in preparation - test_operation_022_m01_m04_regression.py (5 tests) + existing 28-check wrapper regression (run in final qualification)."
+  },
+  "new_source_hashes": {
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "9EC51CC2665A281AFACE3179507C580C5801F7F91F2917916B86E8CBBD0172E9",
+    "scripts/validation/generate_1427139_forensics_and_figure.py": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+    "scripts/validation/coupled_newton_derivative_verification.py": "9B68583D7626556DFE63DFF0AC051B4B2BDAFA4F28DD91B9E8F494B184921A13",
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "8CD91F22DA35E39C6EE4ACD7D5D932C3836275B087338018F180E746310C154D",
+    "tests/unit/test_operation_022_m01_m04_regression.py": "322DB9EDCD1A6C8863818DC84F3E35916B13DE5CCAB05E6766DA3896604F1978"
+  },
+  "physical_assembly_unchanged": true,
+  "assembly_verification": "_assemble_monolithic byte-identical vs 97f8c363f (script-verified); file unmodified by 022. Immutable donor/deck hashes spot-verified unchanged.",
+  "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_022.release-manifest.json",
+  "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_022_OPTIONB.json",
+  "operation_definition": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261211_022.json",
+  "disposition": "OPERATION_022_CORRECTION_QUALIFIED_PENDING_PHYSICAL_RELEASE_REVIEW",
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical. Physical Stage A/B requires matching APPROVE + Approve-hash binding + fresh authorization; present approval evidence and scope to the owner before any execution per authorization terms. Executor Muse Ember 1.1 (FREE)."
+}

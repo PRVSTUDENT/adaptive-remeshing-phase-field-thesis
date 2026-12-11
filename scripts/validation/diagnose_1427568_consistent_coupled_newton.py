@@ -807,6 +807,21 @@ try:
                             'analytic_product_max': float(_ev.get('analytic_product_max', 0.0)),
                             'fd_block_max': float(_ev.get('fd_block_max', 0.0))}
     _sz = kv['structural_zero_blocks']
+    # Operation 022 (M01): _complete is computed BEFORE its first use below.
+    # (Operation 021 read _complete at the former line 810 before assigning it
+    # at line 830 -- a definite NameError on the production path.)
+    _agg_in = [{'id': _d['id'], 'role': _d['role'], 'col_block': _d['col_block'],
+                'per_h': _d.get('h_study', [])} for _d in dirs]
+    _complete = cdv.complete_fd_acceptance(
+        _agg_in, required_coverage,
+        sparse_absent={'dRu_dlambda': bool(kv['structural_zero_blocks']['dRu_dlambda']['sparse_absent']),
+                       'dP_du': bool(kv['structural_zero_blocks']['dP_du']['sparse_absent'])},
+        input_informative={
+            'dRu_dlambda': any(_d['col_block'] == 'col_lam' and np.any(_d['vector'][nf + npd:nf + 2 * npd] != 0.0)
+                               for _d in dirs if _d['role'] == 'mandatory'),
+            'dP_du': any(_d['col_block'] == 'col_u' and np.any(_d['vector'][0:nf] != 0.0)
+                         for _d in dirs if _d['role'] == 'mandatory')})
+    kv['complete_fd_acceptance'] = _complete
     _sz_complete = bool(_complete.get('zeros_complete'))
     # (The detailed per-block zero evidence above is retained in
     # kv['structural_zero_blocks'] for diagnostics; the gate uses the shared
@@ -823,15 +838,6 @@ try:
     # gate merely because a compatible small-h interval exists on the same
     # direction. Recompute measured coverage through the shared aggregate and
     # require exact equality with the seven required identities.
-    _agg_in = [{'id': _d['id'], 'role': _d['role'], 'col_block': _d['col_block'],
-                'per_h': _d.get('h_study', [])} for _d in dirs]
-    # Operation 021 (L04): the ONE complete acceptance function (shared with
-    # the synthetic qualification fixture).
-    _complete = cdv.complete_fd_acceptance(
-        _agg_in, required_coverage,
-        sparse_absent={'dRu_dlambda': bool(kv['structural_zero_blocks']['dRu_dlambda']['sparse_absent']),
-                       'dP_du': bool(kv['structural_zero_blocks']['dP_du']['sparse_absent'])})
-    kv['complete_fd_acceptance'] = _complete
     _agg_cov, _agg_fail, _agg_cross = cdv.aggregate_fd_coverage(_agg_in, required_coverage)
     kv['aggregate_measured_coverage'] = _agg_cov
     kv['aggregate_credited_crossing_failures'] = [list(f) for f in _agg_fail]
