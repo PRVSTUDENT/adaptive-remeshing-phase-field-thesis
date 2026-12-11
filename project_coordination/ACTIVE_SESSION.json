@@ -1,5 +1,5 @@
 {
-  "active": true,
+  "active": false,
   "agent": "claude",
   "session_id": "2026-12-11_claude_method_c_final_synthetic_qualification",
   "task_id": "METHOD-C-CASE3-PINNED-NEWTON-FINAL-SYNTHETIC-QUALIFICATION-20261211",
@@ -67,8 +67,8 @@
     "no_pbs_submitted": true,
     "resume_condition": "Aider commits its derivative-verification corrections (final SHA) -> pin HPC checkout (detached worktree) -> authenticate dynamic deps + non-Git inputs -> dispatch guarded review -> matching decision=APPROVE with explicit Stage A/B re-authorization -> Invoke-Mode1Execution.ps1. No submission before authorization."
   },
-  "ended_at_utc": "2026-12-11T06:51:01.688800+00:00",
-  "release_reason": "Guarded bridge timed out without response; original request pending and preserved, review required before further tests or execution.",
+  "ended_at_utc": "2026-12-11T12:17:50.602912+00:00",
+  "release_reason": "Software-qualification gaps G01-G07 closed and committed (1c69c583b, pushed). G08-G10 remain remote/blocked; physical Stage A/B requires a separate execution-release review. Session released for bridge dispatch of that review.",
   "software_suite_invocations_consumed": 6,
   "software_suite_wall_seconds": 28.29,
   "pending_review": {
@@ -85,5 +85,29 @@
     "transport": "LIVE_PAD_BRIDGE_OK_ID_MATCHED",
     "physical_stage_ab_reauthorized": false,
     "additional_pbs_authorized": 0
-  }
+  },
+  "checkpoint_20261211_software_qualification": {
+    "commit": "1c69c583b",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "gaps_closed": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07"
+    ],
+    "gaps_remaining": [
+      "G08",
+      "G09",
+      "G10"
+    ],
+    "tests": "87 passed, 6 Linux-only skips, 14 subtests passed",
+    "physical_stage_ab_reauthorized": false,
+    "additional_pbs_authorized": 0,
+    "cumulative_pbs_submissions": 138,
+    "placeholder_sentinel_active": true
+  },
+  "resume_condition": "Prepare + dispatch one consolidated execution-release review request (final commit 1c69c583b, proposed manifest, immutable inputs, test results, Stage A/B limits) via guarded bridge; then, on matching APPROVE with explicit Stage A/B re-authorization, execute through Invoke-Mode1Execution.ps1. G08-G10 (remote preflight identity, pinned runtime, PAD provenance) must be reconciled before/with that dispatch."
 }
