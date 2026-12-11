@@ -507,8 +507,14 @@ def build_free_mech_directions(mod, u_vec, h0_q, h0_t, free_u_dofs,
                 if np.any(base['hist_exact_switch']) and not bool(
                         np.all(dpsi[base['hist_exact_switch']] <= 0.0)):
                     continue
-                # Cheap first-order screening at the largest admissible step only.
-                if not bool(np.all(cdv.history_branch_preserved(margin, dpsi, max(h_values)))):
+                # Operation 017 (G03): the strict-margin screen applies ONLY to
+                # nonzero margins. history_branch_preserved returns False at every
+                # exact switch (margin == 0), so np.all(...) over the full vector
+                # rejected EVERY candidate whenever any exact switch existed --
+                # including candidates satisfying the exact-switch gate above.
+                strict = margin != 0.0
+                if np.any(strict) and not bool(np.all(
+                        cdv.history_branch_preserved(margin[strict], dpsi[strict], max(h_values)))):
                     continue
                 # Actual perturbed-state authentication at admissible h values.
                 if any(_sig_at(h * cand) == base['signature'] for h in h_values):

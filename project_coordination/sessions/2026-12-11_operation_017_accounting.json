@@ -1,0 +1,59 @@
+{
+  "operation_id": "METHOD-C-CASE3-FD-GATE-CORRECTION-20261211-017",
+  "authorized_by_review": "HND-METHODC-CASE3-BRANCH-AWARE-016-RELEASE-20261211-001",
+  "review_decision": "REJECT",
+  "review_action": "DIAGNOSE",
+  "approval_scope": "PARTIAL_NUMERICAL_CORRECTIONS_ACCEPTED_PHYSICAL_RELEASE_BLOCKED",
+  "activation_utc": "2026-12-11T19:44:00Z",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE (016 release review, envelope-validated; not dispatcher-signed)",
+  "executor": "Command Code (Muse Ember 1.1 FREE), sole implementation writer",
+  "limits": {
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_suite_invocations_total": 6,
+    "maximum_development_test_invocations": 5,
+    "maximum_final_consolidated_qualification_invocations": 1,
+    "maximum_cumulative_test_process_seconds": 180,
+    "maximum_preparation_elapsed_seconds": 1800,
+    "maximum_physical_attempts_during_preparation": 0,
+    "maximum_stage_c_solves": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false
+  },
+  "consumed": {
+    "implementation_batches": 1,
+    "synthetic_suite_invocations_total": 1,
+    "development_invocations": 1,
+    "final_qualification_invocations": 0,
+    "physical_attempts": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "invocation_log": [
+    {"n": 1, "kind": "development", "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py", "result": "69 passed, 2 subtests passed", "pytest_seconds": 2.63, "wall_seconds_incl_import": 3.41, "exit_code": 0, "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"}
+  ],
+  "review_findings_addressed": {
+    "G01_structural_zero_impossible": "RESOLVED - cdv.structural_zero_pass requires informative input + sparse absence + analytic product <= tol + FD response <= tol; diagnostic uses it with stored evidence. Unit-tested pass/fail.",
+    "G02_one_sided_unreachable": "RESOLVED - cdv.classify_fd_interval per actual endpoints; central/one_sided_plus/one_sided_minus/crossing_secant; orientation-aware one-sided FD and analytic projection comparison; two_h rule reachable (unit-tested).",
+    "G03_exact_switch_fallback": "RESOLVED - strict-margin screen restricted to margin != 0; exact-switch gate separate; actual-signature authentication. Nonvacuous test with exact switch present passes (localized_dof selected).",
+    "G04_projection_support": "RESOLVED - componentwise margin filtering + normalized admissible step; near-bound component no longer discards subset (unit-tested).",
+    "G05_negative_control_interval": "RESOLVED - projection crossing control added alongside history control; all controls evaluated per sampled interval; crossing secants never pass/contribute.",
+    "G06_blockwise_verification": "RESOLVED (shared-gate level) - acceptance via shared helpers classify_fd_interval/block_gate_pass/structural_zero_pass used by diagnostic and tests; block errors recorded per block with analytic_product_max/fd_block_max.",
+    "G07_gate_tests": "RESOLVED - test_operation_017_fd_gate.py exercises the shared gate: correct PASS (7 nonzero + 2 zeros), corrupted FAIL, wrong-zero FAIL, one-sided PASS, crossing exclusion, exact-switch fallback nonvacuous.",
+    "G08_release_binding": "RESOLVED in preparation - 017 manifest binds corrected runtime hashes + explicit MODE1_OUTPUT_DIR + numerical-base vs corrected-package identities separately; fresh authorization references exact manifest hash.",
+    "G09_accounting": "PRESERVED - operation 016 ledger kept as-is (5 total vs 1 authorized, PRESERVE_NONCOMPLIANCE_WITHOUT_RETROACTIVE_ALLOWANCE). Operation 017 explicitly budgets 6 total invocations; every run logged above."
+  },
+  "new_source_hashes": {
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "B30A50F3A3848FE434F9BA321605C2845E232AAC522E03C5C334CFC35280279D",
+    "scripts/validation/generate_1427139_forensics_and_figure.py": "DCDB54B3DBDF871AD6D485020BF253A258032D2F8C132E4EE4ED65B6945190AF",
+    "scripts/validation/coupled_newton_derivative_verification.py": "10AB056707AB865B89732EAE882356DECF7812B1E1C50573963261046EC908F2",
+    "tests/unit/test_operation_017_fd_gate.py": "3DBB3DA08886559D73C549AAF588C7D5E19E21DAAB6986A96F7BF0D68BB149D7"
+  },
+  "physical_assembly_unchanged": true,
+  "assembly_verification": "_assemble_monolithic function text byte-identical between numerical base 97f8c363f and operation 017 working tree (166 lines, script-verified).",
+  "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_017.release-manifest.json",
+  "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_017_OPTIONB.json",
+  "disposition": "OPERATION_017_FD_GATE_QUALIFIED_PENDING_PHYSICAL_RELEASE",
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires fresh APPROVE + operation-017 authorization through Invoke-Mode1LocalStageAB.ps1. Executor Muse Ember 1.1 (FREE) per override; no paid-model switching."
+}

@@ -184,36 +184,97 @@ def build_projection_direction(branch, z, lower, upper, fixed, component,
     empty = np.zeros(len(z), dtype=bool)
     if not np.any(support):
         return None, 0.0, empty
-    # Admissible scaled step: |h * delta| < dist componentwise on the support.
-    finite = np.isfinite(dist[support])
-    if not np.any(finite):
-        h_base = np.inf
-    else:
-        h_base = float(np.min(dist[support][finite]))
-    if not (h_base > h_target):
+    # Operation 017 (G04): filter INDIVIDUAL components by their actual margin
+    # (dist > h_target); one near-bound component no longer discards the whole
+    # subset. The admissible step is then computed on the NORMALIZED direction:
+    # h_adm = min over supported finite-dist components of dist/|delta_norm|.
+    keep = support & (dist > h_target)
+    if not np.any(keep):
         return None, 0.0, empty
-    raw = np.where(support, 1.0, 0.0)
+    raw = np.where(keep, 1.0, 0.0)
     direction = raw / float(np.linalg.norm(raw))
-    return direction, h_base, support
+    nz = np.abs(direction) > 0.0
+    finite = nz & np.isfinite(dist)
+    if np.any(finite):
+        h_adm = float(np.min(dist[finite] / np.abs(direction[finite])))
+    else:
+        h_adm = float('inf')
+    return direction, h_adm, keep
+
+
+def classify_fd_interval(plus_ok, minus_ok):
+    """Operation 017 (G02): classify a sampled FD interval by its ACTUAL endpoints.
+
+    ``plus_ok``/``minus_ok`` state whether the +h / -h perturbed state matches the
+    selected-branch signature at the base state. Returns:
+      'central'          -- both endpoints branch-compatible (2h central difference);
+      'one_sided_plus'   -- only + endpoint compatible ((F(x+hv)-F(x))/h);
+      'one_sided_minus'  -- only - endpoint compatible ((F(x)-F(x-hv))/h);
+      'crossing_secant'  -- neither endpoint compatible (never authenticates).
+    """
+    if plus_ok and minus_ok:
+        return 'central'
+    if plus_ok:
+        return 'one_sided_plus'
+    if minus_ok:
+        return 'one_sided_minus'
+    return 'crossing_secant'
+
+
+def block_gate_pass(rel_err, abs_err, analytic_max, res_scale=1e-3,
+                    rel_tol=1e-5, abs_tol=1e-9):
+    """Operation 017 shared block-acceptance rule (used by the physical diagnostic
+    AND the synthetic gate tests, so tests exercise the real production gate).
+
+    Well-resolved nonzero blocks (|Jv|_inf >= res_scale) are judged relatively;
+    near-zero blocks absolutely. Returns (gate_pass, well_resolved).
+    """
+    well = bool(analytic_max >= res_scale)
+    if well:
+        return bool(rel_err <= rel_tol and np.isfinite(rel_err)), well
+    return bool(abs_err <= abs_tol and np.isfinite(abs_err)), well
+
+
+def structural_zero_pass(analytic_prod_max, fd_block_max, input_informative,
+                         sparse_absent, abs_tol=1e-9):
+    """Operation 017 (G01): a structural-zero block is verified by an INFORMATIVE
+    input perturbation with vanishing analytical AND numerical output -- never by
+    requiring the (zero) analytical product to be 'well-resolved'. The operation
+    016 gate required ``well_resolved`` (max|Jv| >= 1e-3) for a block whose product
+    is identically zero, making a correct block unable to pass.
+    """
+    return bool(input_informative and sparse_absent
+                and analytic_prod_max <= abs_tol
+                and np.isfinite(fd_block_max) and fd_block_max <= abs_tol)
 
 
 def two_h_one_sided_acceptance(per_h_rows, row_name=None, min_h=1e-6, max_h=1e-3):
-    """Conservative acceptance rule for one-sided finite differences.
+    """Conservative acceptance rule for one-sided finite differences (op 017 G02).
 
-    Returns True only when at least two different h values in [min_h, max_h]
-    produce a passing gate for a one-sided row.  This is deliberately stricter
-    than the old unconditional rejection; it does not replace analytical branch
-    authentication, but it prevents accepting a single noisy one-sided estimate.
+    Operation 016's rule was unreachable: it required ``branch_stable == False``
+    (both endpoints compatible) AND ``gate_pass``, while the diagnostic set
+    ``gate_pass`` only when stable. Here a row is a viable one-sided sample iff
+    its ACTUAL sampled interval is classified ``one_sided_plus``/``one_sided_minus``
+    by :func:`classify_fd_interval` (or carries the legacy compatible flags) AND
+    its block gates pass. Returns True only when at least two admissible h values
+    separated by a factor >= 2 pass -- preventing acceptance of a single noisy
+    one-sided estimate.
     """
-    viable = [r for r in per_h_rows
-              if (not r.get('branch_stable', False))
-              and r.get('one_sided', False)
+    viable = []
+    for r in per_h_rows:
+        if not r.get('gate_pass', False):
+            continue
+        if not (min_h <= r.get('h', -1.0) <= max_h):
+            continue
+        cls = r.get('classification', '')
+        if cls in ('one_sided_plus', 'one_sided_minus'):
+            viable.append(r)
+        elif (r.get('one_sided', False) and not r.get('branch_stable', False)
               and r.get('plus_matches_selected_branches') is True
-              and r.get('gate_pass', False)
-              and min_h <= r.get('h', -1.0) <= max_h]
+              and not r.get('crossing_secant', False)):
+            viable.append(r)
     if len(viable) < 2:
         return False
-    # Ensure the two accepted h values are separated by at least a factor of 2.
     hs = sorted({v['h'] for v in viable})
     return any(hs[i] >= 2.0 * hs[i - 1] for i in range(1, len(hs)))
 

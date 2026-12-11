@@ -512,6 +512,29 @@ try:
     if np.any(dphase):
         dirs.append({'id': 'phase_unit_free_direction', 'col_block': 'col_d', 'role': 'mandatory',
                      'vector': np.concatenate([np.zeros(nf), unit(dphase), np.zeros(npd)])})
+    # Operation 017 (G05): explicit projection crossing negative control (in addition
+    # to the genuine history crossing control above). A positive damage direction
+    # supported ONLY on strict-lower rows pushes z across the lower bound into the
+    # interior at sufficiently large h: verified by actually classifying the
+    # perturbed projection branches. Evaluated per sampled interval downstream;
+    # crossing samples never authenticate and never contribute coverage.
+    _sl = (proj_branch == 1)
+    kv['projection_negative_control_available'] = bool(np.any(_sl))
+    if np.any(_sl):
+        _pc = np.where(_sl, 1.0, 0.0)
+        _pc = _pc / float(np.linalg.norm(_pc))
+        _crosses = False
+        for _hv in (1e-2, 1e-3):
+            _up, _dp2, _lp2 = state_from(x0v + _hv * np.concatenate([np.zeros(nf), _pc, np.zeros(npd)]))
+            _bs, _ = full_sig(_up, _dp2, _lp2)
+            if _bs != base_sig:
+                _crosses = True
+                break
+        kv['projection_negative_control_crosses'] = bool(_crosses)
+        if _crosses:
+            dirs.append({'id': 'd_projection_crossing_negative_control', 'col_block': 'col_d',
+                         'role': 'negative_control',
+                         'vector': np.concatenate([np.zeros(nf), _pc, np.zeros(npd)])})
     ROWS = {'row_u': (0, nf), 'row_d': (nf, nf + npd), 'row_lam': (nf + npd, nf + 2 * npd)}
     COLBLK = {'col_u': (0, nf), 'col_d': (nf, nf + npd), 'col_lam': (nf + npd, nf + 2 * npd)}
     RES_SCALE = 1e-3
@@ -540,62 +563,74 @@ try:
             plus_sig, plus_prox = full_sig(up_, dp_, lp_)
             minus_sig, minus_prox = full_sig(um_, dm_, lm_)
             plus_compatible = bool(plus_sig == base_sig)
-            stable = bool(plus_compatible and minus_sig == base_sig)
-            # F05: crossing classification is PER (direction, orientation, h). A secant
-            # that crosses a branch at this h is a crossing secant and can never
-            # authenticate the selected Jacobian; the same direction may still be
-            # branch-preserving at a smaller h.
-            crossing_secant = bool(not stable)
+            minus_compatible = bool(minus_sig == base_sig)
+            # Operation 017 (G02/G05): classify the ACTUAL sampled interval by its
+            # endpoints via the shared helper. A crossing secant (neither endpoint
+            # on the selected branch) never passes and never contributes coverage;
+            # a one-sided interval uses only its compatible endpoint.
+            interval_class = cdv.classify_fd_interval(plus_compatible, minus_compatible)
+            crossing_secant = bool(interval_class == 'crossing_secant')
+            stable = bool(interval_class == 'central')
+            one_sided = bool(interval_class in ('one_sided_plus', 'one_sided_minus'))
             Fp = assemble_c(up_, dp_, lp_, False)[0]
-            row = {'h': h, 'branch_stable': stable, 'one_sided': (not stable),
+            if interval_class == 'one_sided_minus':
+                Fm = assemble_c(um_, dm_, lm_, False)[0]
+            row = {'h': h, 'branch_stable': stable, 'one_sided': one_sided,
                    'plus_matches_selected_branches': plus_compatible,
+                   'minus_matches_selected_branches': minus_compatible,
                    'crossing_secant': crossing_secant,
-                   'orientation': 'positive',
-                   'classification': ('central_branch_preserving' if stable else 'crossing_secant'),
+                   'orientation': ('positive' if one_sided else 'central'),
+                   'classification': interval_class,
                    'base_signature_sha256': hashlib.sha256(base_sig).hexdigest(),
                    'plus_signature_sha256': hashlib.sha256(plus_sig).hexdigest(),
                    'minus_signature_sha256': hashlib.sha256(minus_sig).hexdigest(),
                    'proximity_only_mismatch': bool(plus_compatible and (plus_prox != base_prox or minus_prox != base_prox))}
-            if stable:
-                Fm = assemble_c(um_, dm_, lm_, False)[0]
-                FD = (Fp - Fm) / (2.0 * h)
+            if interval_class == 'central':
+                Fm2 = assemble_c(um_, dm_, lm_, False)[0]
+                FD = (Fp - Fm2) / (2.0 * h)
+            elif interval_class == 'one_sided_plus':
+                FD = (Fp - F0v) / h
+            elif interval_class == 'one_sided_minus':
+                FD = (F0v - Fm) / h
             else:
                 FD = (Fp - F0v) / h
             errs = {}
             for rname, (r0, re) in ROWS.items():
                 rv = Jf[r0:re, c0:c1] @ dv[c0:c1]
                 fe = FD[r0:re] - rv
-                rel = float(np.max(np.abs(fe))) / max(float(np.max(np.abs(rv))) if len(rv) else 0.0, 1e-300)
+                amax = float(np.max(np.abs(rv))) if len(rv) else 0.0
+                rel = float(np.max(np.abs(fe))) / max(amax, 1e-300)
                 absm = float(np.max(np.abs(fe)))
-                well = bool(len(rv) and float(np.max(np.abs(rv))) >= RES_SCALE)
+                gate, well = cdv.block_gate_pass(rel, absm, amax, res_scale=RES_SCALE)
                 analytic_errors = None
-                # For one-sided projection row, also compare FD to analytic projection derivative.
-                if (not stable) and (rname == 'row_lam'):
-                    expected = analytic_proj
+                # For a one-sided projection row, also compare FD to the analytic
+                # projection directional derivative (orientation-aware, op 017 G02).
+                if one_sided and (rname == 'row_lam'):
+                    expected = analytic_proj if interval_class == 'one_sided_plus' else -analytic_proj
                     fe_an = FD[r0:re] - expected
                     rel_an = float(np.max(np.abs(fe_an))) / max(float(np.max(np.abs(expected))) if len(expected) else 0.0, 1e-300)
                     abs_an = float(np.max(np.abs(fe_an)))
-                    well_an = bool(len(expected) and float(np.max(np.abs(expected))) >= RES_SCALE)
+                    gate_an, _well_an = cdv.block_gate_pass(rel_an, abs_an,
+                                                            float(np.max(np.abs(expected))) if len(expected) else 0.0,
+                                                            res_scale=RES_SCALE)
                     analytic_errors = {'rel_err': rel_an, 'abs_err': abs_an}
-                    gate_proj = bool((well_an and rel_an <= 1e-5) or (not well_an and abs_an <= 1e-9))
-                    gate = bool(((well and rel <= 1e-5) or (not well and absm <= 1e-9)) and gate_proj)
-                else:
-                    gate = bool((well and rel <= 1e-5) or (not well and absm <= 1e-9))
+                    gate = bool(gate and gate_an)
                 gate = bool(gate and np.isfinite(rel) and np.isfinite(absm))
                 errs[rname] = {'rel_err': rel, 'abs_err': absm, 'well_resolved': well,
+                                'analytic_product_max': amax,
+                                'fd_block_max': float(np.max(np.abs(FD[r0:re]))) if (re - r0) else 0.0,
                                 'selected_jacobian_product_sha256': hashlib.sha256(np.asarray(rv, dtype='<f8').tobytes()).hexdigest(),
                                 'selected_jacobian_product_min': float(np.min(rv)) if len(rv) else 0.0,
                                 'selected_jacobian_product_max': float(np.max(rv)) if len(rv) else 0.0,
                                 'selected_jacobian_product_sample': np.asarray(rv[:8], dtype=float).tolist(),
                                 'analytic_projection_errors': analytic_errors,
                                 'gate_pass': gate,
-                                'fd_vs_analytic': (not stable and rname == 'row_lam')}
+                                'fd_vs_analytic': (one_sided and rname == 'row_lam')}
             row['block_errors'] = errs
-            # F05: a crossing secant (branch changed between perturbed and base states)
-            # can never pass the positive gate, whatever its numerical error; among
-            # non-crossing samples the positive one-sided route additionally requires
-            # cdv.two_h_one_sided_acceptance (two separated h) below.
-            row['gate_pass'] = bool(stable and all(v['gate_pass'] for v in errs.values()))
+            # G02/G05: crossing secants never pass; central samples pass directly;
+            # one-sided samples pass per-h here but direction acceptance below
+            # additionally requires two_h_one_sided_acceptance (op 017 fix).
+            row['gate_pass'] = bool((not crossing_secant) and all(v['gate_pass'] for v in errs.values()))
             per_h.append(row)
         # Corrected acceptance: stable-pass OR branch-authenticated one-sided pass.
         stable_pass = any(r['gate_pass'] for r in per_h if r['branch_stable'] and 1e-6 <= r['h'] <= 1e-3)
@@ -641,11 +676,29 @@ try:
                 continue
             for _rname in ('row_u', 'row_lam'):
                 _ev = _row['block_errors'].get(_rname, {})
-                if _ev.get('well_resolved') and _ev.get('abs_err', 1.0) <= 1e-9:
-                    if _dr['col_block'] == 'col_lam' and _rname == 'row_u':
-                        kv['structural_zero_blocks']['dRu_dlambda']['fd_zero_evidence'] = True
-                    if _dr['col_block'] == 'col_u' and _rname == 'row_lam':
-                        kv['structural_zero_blocks']['dP_du']['fd_zero_evidence'] = True
+                # Operation 017 (G01): a structural-zero block is verified by an
+                # INFORMATIVE input direction with vanishing analytical product AND
+                # vanishing FD response -- never by requiring the zero product to be
+                # 'well-resolved' (max|Jv| >= 1e-3), which made a correct zero block
+                # unable to pass. Input informativeness: the direction has nonzero
+                # support in the relevant input column block.
+                _colvec = _dr['vector'][_c0:_c1]
+                _informative = bool(len(_colvec) and float(np.max(np.abs(_colvec))) > 0.0)
+                _szblk = ('dRu_dlambda' if (_dr['col_block'] == 'col_lam' and _rname == 'row_u')
+                          else ('dP_du' if (_dr['col_block'] == 'col_u' and _rname == 'row_lam') else None))
+                if _szblk is not None and _ev:
+                    _pass = cdv.structural_zero_pass(
+                        float(_ev.get('analytic_product_max', 0.0)),
+                        float(_ev.get('fd_block_max', 0.0)),
+                        _informative,
+                        bool(kv['structural_zero_blocks'][_szblk]['sparse_absent']))
+                    if _pass:
+                        kv['structural_zero_blocks'][_szblk]['fd_zero_evidence'] = True
+                        kv['structural_zero_blocks'][_szblk]['evidence'] = {
+                            'direction_id': _dr['id'], 'h': _row.get('h'),
+                            'classification': _row.get('classification'),
+                            'analytic_product_max': float(_ev.get('analytic_product_max', 0.0)),
+                            'fd_block_max': float(_ev.get('fd_block_max', 0.0))}
     _sz = kv['structural_zero_blocks']
     _sz_complete = bool(_sz['dRu_dlambda'].get('sparse_absent') and _sz['dRu_dlambda'].get('fd_zero_evidence')
                         and _sz['dP_du'].get('sparse_absent') and _sz['dP_du'].get('fd_zero_evidence'))
