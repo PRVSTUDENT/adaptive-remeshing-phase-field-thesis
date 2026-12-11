@@ -248,6 +248,127 @@ def structural_zero_pass(analytic_prod_max, fd_block_max, input_informative,
                 and np.isfinite(fd_block_max) and fd_block_max <= abs_tol)
 
 
+def negative_side_projection_expected(branch, delta_d, delta_lam, variable):
+    """Operation 018 (H01): expected value of the NEGATIVE-side projection quotient.
+
+    The negative-side finite difference is ``FDminus = (P(x)-P(x-h*v))/h``. Its
+    limit is ``-DP(x;-v)`` -- the negative of the directional derivative along the
+    NEGATED perturbation -- NOT ``-DP(x;v)``. At a smooth point
+    ``DP(x;-v) = -DP(x;v)``, so ``FDminus -> +DP(x;v)``. Operation 017 compared
+    against ``-projection_directional_derivative(branch, v)``, which is wrong
+    (e.g. interior row, delta_lambda=1: quotient +1 vs expected -1).
+    """
+    return -projection_directional_derivative(
+        branch, -np.asarray(delta_d, dtype=np.float64),
+        -np.asarray(delta_lam, dtype=np.float64), variable)
+
+
+def relevant_branch_ok(block, hist_compatible, proj_compatible):
+    """Operation 018 (H04): residual-specific branch relevance.
+
+    ``block`` is a ``(row_name, col_name)`` pair. Smooth blocks (Kuu, Kud, Kdd,
+    multiplier identity, structural zeros) need no nonsmooth branch compatibility
+    under their corresponding single-column perturbations. Kdu needs history
+    compatibility; the projection blocks need projection compatibility.
+    """
+    row, col = block
+    key = row + ':' + col
+    if key == 'row_d:col_u':           # Kdu: history-max derivative
+        return bool(hist_compatible)
+    if row == 'row_lam':               # P_d, P_lambda: projection derivative
+        return bool(proj_compatible)
+    return True
+
+
+def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
+    """Operation 018 (H05): the ACTUAL accepted samples of one direction.
+
+    Central samples: admissible h, branch-classified 'central', all block gates
+    pass AND every block's relevant-branch requirement holds. One-sided samples:
+    admissible h, classified one-sided, all block gates pass, relevant branches
+    hold, AND at least two separated h in the same orientation pass (the
+    two-h rule). Returns the list of accepted rows (may mix central + one-sided
+    only if both routes independently accept; coverage is taken from these rows
+    only -- never from arbitrary passing samples).
+    """
+    def _adm(r):
+        return min_h <= r.get('h', -1.0) <= max_h
+
+    def _block_ok(r):
+        if not r.get('gate_pass', False):
+            return False
+        for bname, ev in r.get('block_errors', {}).items():
+            if not ev.get('gate_pass', False):
+                return False
+            if not ev.get('relevant_branch_ok', True):
+                return False
+        return True
+
+    accepted = []
+    for r in per_h_rows:
+        if not _adm(r):
+            continue
+        if r.get('classification') == 'central' and _block_ok(r):
+            accepted.append(r)
+    # One-sided route: same-orientation separated pairs.
+    for orient in ('one_sided_plus', 'one_sided_minus'):
+        cands = [r for r in per_h_rows if _adm(r) and r.get('classification') == orient and _block_ok(r)]
+        if len(cands) >= 2:
+            hs = sorted({r['h'] for r in cands})
+            if any(hs[i] >= 2.0 * hs[i - 1] for i in range(1, len(hs))):
+                accepted.extend(cands)
+    return accepted
+
+
+def aggregate_fd_coverage(direction_results, required_blocks):
+    """Operation 018 (H06): measured coverage from accepted samples only.
+
+    ``direction_results`` is an iterable of dicts with keys:
+      ``role`` ('mandatory'/'negative_control'), ``col_block``, ``per_h`` (rows
+      with classifications/block_errors), ``evidence_rows`` (optional accepted
+      rows precomputed by the caller).
+    Returns ``(coverage_dict, negative_control_failures, crossing_excluded)``:
+      coverage_dict -- {block_key: True} for informative accepted samples only;
+      negative_control_failures -- list of (direction_id, h, orientation) for
+        crossing intervals that were nevertheless credited (must be empty);
+      crossing_excluded -- list of (direction_id, h, orientation) actually
+        observed crossing intervals that were excluded from coverage.
+    Control directions NEVER contribute positive coverage (declared design).
+    """
+    coverage = {}
+    failures = []
+    crossing_excluded = []
+    for dr in direction_results:
+        per_h = dr.get('per_h', [])
+        for r in per_h:
+            if r.get('crossing_secant'):
+                crossing_excluded.append((dr.get('id'), r.get('h'), r.get('classification')))
+        if dr.get('role') == 'negative_control':
+            # A control direction passing at some compatible h is NOT an
+            # authenticated crossing (H02): only flag if a crossing interval
+            # itself was credited, which accepted_samples_for_direction excludes
+            # by construction. Record nothing as failure here.
+            continue
+        acc = dr.get('evidence_rows')
+        if acc is None:
+            acc = accepted_samples_for_direction(per_h)
+        for r in acc:
+            if r.get('crossing_secant'):
+                failures.append((dr.get('id'), r.get('h'), r.get('classification')))
+                continue
+            for bname, ev in r.get('block_errors', {}).items():
+                if not ev.get('gate_pass', False):
+                    continue
+                if not ev.get('relevant_branch_ok', True):
+                    continue
+                amax = float(ev.get('analytic_product_max', 0.0))
+                if amax > 1e-9:
+                    coverage[bname + ':' + dr['col_block']] = True
+    for f in failures:
+        coverage.pop('__failure__', None)
+    return coverage, failures, crossing_excluded
+
+
 def two_h_one_sided_acceptance(per_h_rows, row_name=None, min_h=1e-6, max_h=1e-3):
     """Conservative acceptance rule for one-sided finite differences (op 017 G02).
 

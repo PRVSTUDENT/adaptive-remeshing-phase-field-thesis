@@ -95,23 +95,43 @@ function Test-CommitMatch {
 }
 
 function Test-OwnerAuthorizedStageAB {
-    param([string]$Workspace)
+    param([string]$Workspace, [string]$OperationId = 'method_c_case3_local_stageab_20261211_001')
     # Operation-specific owner-authorized alternative provenance route (Option B, 2026-12-11).
-    # This verifies ONLY the single Stage A/B operation against the explicit project-owner
+    # This verifies ONLY the bound Stage A/B operation against the explicit project-owner
     # authorization, the archived independent scientific APPROVE, and the exact immutable-package
     # hashes. It is NOT cryptographically authenticated review, does NOT emit
     # AUTHENTICATED_INDEPENDENT_REVIEW, and cannot be reused for any other operation / Stage C /
-    # Abaqus / PBS (the binding is hardcoded and the provenance label is distinct). The existing
-    # dispatcher remains unchanged for every other operation.
-    $bound = @{
+    # Abaqus / PBS (the binding is hardcoded per operation and the provenance label is distinct).
+    # The existing dispatcher remains unchanged for every other operation.
+    # Operation 018 (H09): exact-operation binding added for
+    # method_c_case3_local_stageab_20261211_018 alongside the preserved 001 binding;
+    # falls through to the dispatcher for every other operation. Placeholders below
+    # MUST be replaced with the actual immutable identities of the 018 package
+    # (manifest SHA-256 of the pinned manifest commit, corrected source commit, and
+    # the SHA-256 of the matching APPROVE response file) before release; the check
+    # fails closed (hash mismatch) until then. No owner consent is inferred.
+    $bound001 = @{
         Operation = 'method_c_case3_local_stageab_20261211_001'
         Review    = 'HND-METHODC-CASE3-PHYSICAL-STAGEAB-FINAL-RELEASE-20261211-001'
         Commit    = '6093542b289badaaacda1624f668e5f8e0a9b43d'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = '3F158317752CD2A930E3165DD28457E2F82385BF54E803C3A1C1F0593B6B1820'
         Approve   = 'DCA9D8C0639CACE448B8525428C57AB89748303227F0A4C67F4DCF56D518A51B'
+        OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_OPTIONB.json'
+        CommitField = 'reviewed_package_commit'
     }
-    $ownerAuthPath = Join-Path $Workspace 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_OPTIONB.json'
+    $bound018 = @{
+        Operation = 'method_c_case3_local_stageab_20261211_018'
+        Review    = 'HND-METHODC-CASE3-FD-ORIENTATION-018-RELEASE-20261211-001'
+        Commit    = 'TO_BE_PINNED_AT_COMMIT'
+        Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
+        Manifest  = 'TO_BE_PINNED_AT_COMMIT'
+        Approve   = 'TO_BE_PINNED_AT_COMMIT'
+        OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_018_OPTIONB.json'
+        CommitField = 'corrected_package_commit'
+    }
+    if ($OperationId -eq $bound018.Operation) { $bound = $bound018 } else { $bound = $bound001 }
+    $ownerAuthPath = Join-Path $Workspace ($bound.OwnerAuth -replace '/', '\')
     if (-not (Test-Path -LiteralPath $ownerAuthPath)) {
         return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_MISSING'; correlation_id = $bound.Review; exit_code = $null; detail = 'owner authorization document not found' }
     }
@@ -119,10 +139,11 @@ function Test-OwnerAuthorizedStageAB {
         return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_MALFORMED'; correlation_id = $bound.Review; exit_code = $null; detail = 'owner authorization document malformed' }
     }
     $oaBind = $oa.exclusive_binding
+    $boundCommit = [string]($oaBind.PSObject.Properties[$bound.CommitField].Value)
     if ($null -eq $oaBind -or
         [string]$oaBind.operation_id -ne $bound.Operation -or
         [string]$oaBind.review_id -ne $bound.Review -or
-        [string]$oaBind.reviewed_package_commit -ne $bound.Commit -or
+        $boundCommit -ne $bound.Commit -or
         [string]$oaBind.qualified_numerical_source_commit -ne $bound.Source -or
         [string]$oaBind.release_manifest_sha256 -ne $bound.Manifest) {
         return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_BINDING_MISMATCH'; correlation_id = $bound.Review; exit_code = $null; detail = 'owner authorization binding does not match the hardcoded operation/package identity' }
@@ -130,7 +151,7 @@ function Test-OwnerAuthorizedStageAB {
     if ($oa.is_cryptographically_authenticated_review -or [string]$oa.provenance_label -ne 'OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW') {
         return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_PROVENANCE_MISLABELED'; correlation_id = $bound.Review; exit_code = $null; detail = 'owner authorization must not be labeled cryptographically authenticated' }
     }
-    $approvePath = Join-Path $Workspace 'project_coordination/bridge_thesis_review/HND-METHODC-CASE3-PHYSICAL-STAGEAB-FINAL-RELEASE-20261211-001.validated-response.txt'
+    $approvePath = Join-Path $Workspace ('project_coordination/bridge_thesis_review/' + $bound.Review + '.validated-response.txt')
     if (-not (Test-Path -LiteralPath $approvePath)) {
         return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_APPROVE_MISSING'; correlation_id = $bound.Review; exit_code = $null; detail = 'archived independent APPROVE response not found' }
     }
@@ -138,7 +159,7 @@ function Test-OwnerAuthorizedStageAB {
     if ($approveSha -ne $bound.Approve) {
         return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_APPROVE_HASH_MISMATCH'; correlation_id = $bound.Review; exit_code = $null; detail = 'archived APPROVE response SHA-256 does not match the bound identity' }
     }
-    $manifestPath = Join-Path $Workspace 'project_coordination/local_execution/method_c_case3_local_stageab_20261211_001.release-manifest.json'
+    $manifestPath = Join-Path $Workspace ('project_coordination/local_execution/' + $bound.Operation + '.release-manifest.json')
     if (-not (Test-Path -LiteralPath $manifestPath)) {
         return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_MANIFEST_MISSING'; correlation_id = $bound.Review; exit_code = $null; detail = 'release manifest not found' }
     }
@@ -154,8 +175,8 @@ function Test-Mode1LocalAuthorization {
     # Operation-specific owner-authorized alternative provenance route (Option B, 2026-12-11).
     # Applies ONLY to the single Stage A/B operation; every other operation uses the unchanged
     # dispatcher --check-review path below.
-    if ($OperationId -eq 'method_c_case3_local_stageab_20261211_001') {
-        return Test-OwnerAuthorizedStageAB -Workspace $Workspace
+    if ($OperationId -eq 'method_c_case3_local_stageab_20261211_001' -or $OperationId -eq 'method_c_case3_local_stageab_20261211_018') {
+        return Test-OwnerAuthorizedStageAB -Workspace $Workspace -OperationId $OperationId
     }
     $dispatcher = Join-Path $Workspace 'scripts/controller/review_dispatcher.py'
     if (-not (Test-Path -LiteralPath $dispatcher)) {

@@ -1,0 +1,61 @@
+{
+  "operation_id": "METHOD-C-CASE3-FD-ORIENTATION-AGGREGATE-20261211-018",
+  "authorized_by_review": "HND-METHODC-CASE3-FD-GATE-017-RELEASE-20261211-001",
+  "review_decision": "REJECT",
+  "review_action": "DIAGNOSE",
+  "approval_scope": "SUBSTANTIAL_VERIFICATION_PROGRESS_ACCEPTED_TARGETED_REMAINING_CORRECTIONS_REQUIRED",
+  "activation_utc": "2026-12-11T20:00:17Z",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE (017 release review, envelope-validated; not dispatcher-signed)",
+  "executor": "Command Code (Muse Ember 1.1 FREE), sole implementation writer",
+  "limits": {
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_suite_invocations_total": 5,
+    "maximum_development_test_invocations": 4,
+    "maximum_final_consolidated_qualification_invocations": 1,
+    "maximum_cumulative_test_process_seconds": 180,
+    "maximum_preparation_elapsed_seconds": 1800,
+    "maximum_physical_attempts_during_preparation": 0,
+    "maximum_stage_c_solves": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false
+  },
+  "consumed": {
+    "implementation_batches": 1,
+    "synthetic_suite_invocations_total": 1,
+    "development_invocations": 1,
+    "final_qualification_invocations": 0,
+    "physical_attempts": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "invocation_log": [
+    {"n": 1, "kind": "development", "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py", "result": "76 passed, 2 subtests passed", "pytest_seconds": 3.00, "wall_seconds_incl_import": 3.72, "exit_code": 0, "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"}
+  ],
+  "review_findings_addressed": {
+    "H01_negative_orientation": "RESOLVED - cdv.negative_side_projection_expected = -DP(x;-v); diagnostic uses it for one_sided_minus; orientation metadata 'negative'; smooth-interior (+) and exact-bound regression tests pass.",
+    "H02_negative_control_aggregate": "RESOLVED - control validity per sampled interval; compatible intervals never fail the gate; only credited crossings would (shared aggregate structurally excludes them and reports failures=[]).",
+    "H03_crossing_evidence": "RESOLVED - positive/negative interval crossing flags recorded per row and retained (kv negative_control_crossing_evidence) even when the opposite interval is compatible; Fm evaluated for controls.",
+    "H04_blockwise_relevance": "RESOLVED - full_sig split into history/projection parts; cdv.relevant_branch_ok gates Kdu on history, projection blocks on projection, smooth blocks always; per-block relevant_branch_ok recorded and required for acceptance/coverage.",
+    "H05_accepted_samples_only": "RESOLVED - coverage and structural-zero evidence only from cdv.accepted_samples_for_direction (central, or same-orientation separated one-sided pairs); controls excluded; explicit finite fd_block_max stored, never defaulted.",
+    "H06_shared_aggregate": "RESOLVED - cdv.aggregate_fd_coverage shared by diagnostic and tests; measured coverage asserted EQUAL to the seven required identities; deliberate Kdu corruption fails the same aggregate (row_d:col_u not credited).",
+    "H07_screening": "RESOLVED - builder screen tries all registered h ascending; diagnostic requires informative assembled Kdu@v (>1e-9) before registering the mandatory mechanical direction; projection filtering already componentwise (017).",
+    "H08_manifest_schema": "RESOLVED - 018 manifest populates wrapper-required source_commit (= corrected_package_commit) alongside numerical_base_commit provenance; all wrapper-required fields present.",
+    "H09_optionb_binding": "RESOLVED in preparation - Invoke-Mode1LocalStageAB.ps1 gains an exact-operation 018 Option B binding (placeholders fail closed until pinned with actual manifest/commit/APPROVE hashes); operation 001 binding preserved verbatim; dispatcher route unchanged for all other operations. No owner consent inferred.",
+    "H10_final_qualification": "PENDING - final consolidated qualification (invocation 2 of 5 budget) to be run after this record; development run above is not relabeled."
+  },
+  "new_source_hashes": {
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "D7A062E236C00F331D5A54B6B69BC2B1EDA97408F44CA1B75407B56FA5512AD9",
+    "scripts/validation/generate_1427139_forensics_and_figure.py": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+    "scripts/validation/coupled_newton_derivative_verification.py": "7F544959275C874756C1317C27ACB1A65A19A828E0776589729D8DAB56558AE9",
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "8996E6E7AE9E607D16FC63D4788C6EDEB5899BA8BBCCFA6E88CB44DF90A0CD34",
+    "tests/unit/test_operation_018_fd_orientation_aggregate.py": "B848E13C1C6C401FD56D517DC288E77F7F7BE713C4B964CFA1279A21076355F3"
+  },
+  "physical_assembly_unchanged": true,
+  "assembly_verification": "_assemble_monolithic byte-identical vs numerical base 97f8c363f (script-verified). Invoke-Mode1LocalStageAB.ps1 parses clean (PowerShell parser, 0 errors).",
+  "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_018.release-manifest.json",
+  "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_018_OPTIONB.json",
+  "disposition": "OPERATION_018_NUMERICAL_VERIFICATION_QUALIFIED_PENDING_PHYSICAL_RELEASE",
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires matching APPROVE to the 018 release review + pinned Option B binding identities in the wrapper + fresh operation-018 authorization. Executor Muse Ember 1.1 (FREE); no paid-model switching."
+}

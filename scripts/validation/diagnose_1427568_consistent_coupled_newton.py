@@ -455,6 +455,13 @@ try:
     # never contribute positive coverage.
     x0v = np.concatenate([u.ravel()[free], donor_d_clip, donor_lam])
     base_sig, base_prox = full_sig(u, d, lam)
+    # Operation 018 (H04): residual-specific branch signatures. The history part
+    # gates only Kdu; the projection part gates only the projection blocks.
+    # full_sig concatenates [history bytes (quad gp-by-gp, then tri), projection
+    # bytes (npd)] -- split at the projection tail.
+    _nhist = len(base_sig) - npd
+    base_hist_sig = base_sig[:_nhist]
+    base_proj_sig = base_sig[_nhist:]
     zbase = donor_d_clip + donor_lam
     at_lower = (~fixed) & (zbase == lower)
     at_upper = (~fixed) & (zbase == upper)
@@ -477,8 +484,18 @@ try:
     kv['free_mech_direction_construction'] = mech
     kv['free_mech_direction_available'] = bool(mech['compatible'] is not None)
     if mech['compatible'] is not None:
-        dirs.append({'id': 'u_free_branch_compatible', 'col_block': 'col_u', 'role': 'mandatory',
-                     'vector': np.concatenate([unit(np.asarray(mech['compatible'], dtype=float)), np.zeros(2 * npd)])})
+        _mv = unit(np.asarray(mech['compatible'], dtype=float))
+        # Operation 018 (H07): the mandatory mechanical direction must be
+        # informative against the ACTUAL assembled Jacobian (nonzero Kdu product),
+        # not merely touchactive history energies in the builder's local screen.
+        _kdu_prod = Jf[nf:nf + npd, 0:nf] @ _mv
+        kv['free_mech_kdu_product_max'] = float(np.max(np.abs(_kdu_prod))) if npd else 0.0
+        kv['free_mech_kdu_informative'] = bool(kv['free_mech_kdu_product_max'] > 1e-9)
+        if kv['free_mech_kdu_informative']:
+            dirs.append({'id': 'u_free_branch_compatible', 'col_block': 'col_u', 'role': 'mandatory',
+                         'vector': np.concatenate([_mv, np.zeros(2 * npd)])})
+        # If not informative, no mandatory mechanical direction is registered and
+        # the fail-closed aggregate cannot pass on Kuu/Kdu coverage.
     if mech['negative_control'] is not None and mech.get('negative_control_crosses'):
         kv['genuine_negative_control_available'] = True
         dirs.append({'id': 'u_switch_crossing_negative_control', 'col_block': 'col_u', 'role': 'negative_control',
@@ -562,32 +579,47 @@ try:
             um_, dm_, lm_ = state_from(x0v - h * dv)
             plus_sig, plus_prox = full_sig(up_, dp_, lp_)
             minus_sig, minus_prox = full_sig(um_, dm_, lm_)
+            # Operation 018 (H04): residual-specific endpoint compatibility --
+            # history part gates Kdu only; projection part gates projection blocks.
+            plus_hist_ok = bool(plus_sig[:_nhist] == base_hist_sig)
+            minus_hist_ok = bool(minus_sig[:_nhist] == base_hist_sig)
+            plus_proj_ok = bool(plus_sig[_nhist:] == base_proj_sig)
+            minus_proj_ok = bool(minus_sig[_nhist:] == base_proj_sig)
             plus_compatible = bool(plus_sig == base_sig)
             minus_compatible = bool(minus_sig == base_sig)
-            # Operation 017 (G02/G05): classify the ACTUAL sampled interval by its
-            # endpoints via the shared helper. A crossing secant (neither endpoint
-            # on the selected branch) never passes and never contributes coverage;
-            # a one-sided interval uses only its compatible endpoint.
+            # Operation 018 (H01/H03): evaluate BOTH one-sided intervals explicitly
+            # so a crossing orientation is retained as tested evidence even when
+            # the opposite interval is compatible. Global classification still
+            # drives the recorded FD interval; per-block relevance below uses the
+            # endpoint-specific flags.
             interval_class = cdv.classify_fd_interval(plus_compatible, minus_compatible)
             crossing_secant = bool(interval_class == 'crossing_secant')
             stable = bool(interval_class == 'central')
             one_sided = bool(interval_class in ('one_sided_plus', 'one_sided_minus'))
             Fp = assemble_c(up_, dp_, lp_, False)[0]
-            if interval_class == 'one_sided_minus':
-                Fm = assemble_c(um_, dm_, lm_, False)[0]
+            Fm_needed = bool(interval_class in ('central', 'one_sided_minus')
+                             or dr['role'] == 'negative_control')
+            Fm = assemble_c(um_, dm_, lm_, False)[0] if Fm_needed else None
+            # Crossing-orientation evidence (H03): the positive interval crosses
+            # iff the + endpoint is relevant-incompatible while the - endpoint is
+            # compatible (one_sided_minus), and vice versa. Record both.
             row = {'h': h, 'branch_stable': stable, 'one_sided': one_sided,
                    'plus_matches_selected_branches': plus_compatible,
                    'minus_matches_selected_branches': minus_compatible,
+                   'plus_hist_ok': plus_hist_ok, 'minus_hist_ok': minus_hist_ok,
+                   'plus_proj_ok': plus_proj_ok, 'minus_proj_ok': minus_proj_ok,
+                   'positive_interval_crosses': bool(plus_compatible is False),
+                   'negative_interval_crosses': bool(minus_compatible is False),
                    'crossing_secant': crossing_secant,
-                   'orientation': ('positive' if one_sided else 'central'),
+                   'orientation': ('negative' if interval_class == 'one_sided_minus'
+                                   else ('positive' if interval_class == 'one_sided_plus' else 'central')),
                    'classification': interval_class,
                    'base_signature_sha256': hashlib.sha256(base_sig).hexdigest(),
                    'plus_signature_sha256': hashlib.sha256(plus_sig).hexdigest(),
                    'minus_signature_sha256': hashlib.sha256(minus_sig).hexdigest(),
                    'proximity_only_mismatch': bool(plus_compatible and (plus_prox != base_prox or minus_prox != base_prox))}
             if interval_class == 'central':
-                Fm2 = assemble_c(um_, dm_, lm_, False)[0]
-                FD = (Fp - Fm2) / (2.0 * h)
+                FD = (Fp - Fm) / (2.0 * h)
             elif interval_class == 'one_sided_plus':
                 FD = (Fp - F0v) / h
             elif interval_class == 'one_sided_minus':
@@ -602,11 +634,27 @@ try:
                 rel = float(np.max(np.abs(fe))) / max(amax, 1e-300)
                 absm = float(np.max(np.abs(fe)))
                 gate, well = cdv.block_gate_pass(rel, absm, amax, res_scale=RES_SCALE)
+                # H04: relevant-branch requirement for THIS block under the
+                # evaluated interval. Central: both endpoints. One-sided: only
+                # the evaluated endpoint.
+                if interval_class == 'central':
+                    _hok, _pok = (plus_hist_ok and minus_hist_ok), (plus_proj_ok and minus_proj_ok)
+                elif interval_class == 'one_sided_plus':
+                    _hok, _pok = plus_hist_ok, plus_proj_ok
+                elif interval_class == 'one_sided_minus':
+                    _hok, _pok = minus_hist_ok, minus_proj_ok
+                else:
+                    _hok, _pok = False, False
+                rel_ok = bool(cdv.relevant_branch_ok((rname, dr['col_block']), _hok, _pok))
                 analytic_errors = None
-                # For a one-sided projection row, also compare FD to the analytic
-                # projection directional derivative (orientation-aware, op 017 G02).
+                # H01: orientation-correct analytic projection comparison.
                 if one_sided and (rname == 'row_lam'):
-                    expected = analytic_proj if interval_class == 'one_sided_plus' else -analytic_proj
+                    if interval_class == 'one_sided_plus':
+                        expected = analytic_proj
+                    else:
+                        expected = cdv.negative_side_projection_expected(
+                            proj_branch, delta_d, delta_lam,
+                            'd' if dr['col_block'] == 'col_d' else 'lam')
                     fe_an = FD[r0:re] - expected
                     rel_an = float(np.max(np.abs(fe_an))) / max(float(np.max(np.abs(expected))) if len(expected) else 0.0, 1e-300)
                     abs_an = float(np.max(np.abs(fe_an)))
@@ -617,6 +665,7 @@ try:
                     gate = bool(gate and gate_an)
                 gate = bool(gate and np.isfinite(rel) and np.isfinite(absm))
                 errs[rname] = {'rel_err': rel, 'abs_err': absm, 'well_resolved': well,
+                                'relevant_branch_ok': rel_ok,
                                 'analytic_product_max': amax,
                                 'fd_block_max': float(np.max(np.abs(FD[r0:re]))) if (re - r0) else 0.0,
                                 'selected_jacobian_product_sha256': hashlib.sha256(np.asarray(rv, dtype='<f8').tobytes()).hexdigest(),
@@ -627,36 +676,46 @@ try:
                                 'gate_pass': gate,
                                 'fd_vs_analytic': (one_sided and rname == 'row_lam')}
             row['block_errors'] = errs
-            # G02/G05: crossing secants never pass; central samples pass directly;
-            # one-sided samples pass per-h here but direction acceptance below
-            # additionally requires two_h_one_sided_acceptance (op 017 fix).
-            row['gate_pass'] = bool((not crossing_secant) and all(v['gate_pass'] for v in errs.values()))
+            # H02/H05: a sample passes only if every block gate passes AND every
+            # block's relevant-branch requirement holds for the evaluated
+            # interval. Crossing secants never pass. Direction acceptance below
+            # additionally requires the accepted-sample rule (shared helper).
+            row['gate_pass'] = bool((not crossing_secant)
+                                    and all(v['gate_pass'] and v.get('relevant_branch_ok', True)
+                                            for v in errs.values()))
             per_h.append(row)
-        # Corrected acceptance: stable-pass OR branch-authenticated one-sided pass.
-        stable_pass = any(r['gate_pass'] for r in per_h if r['branch_stable'] and 1e-6 <= r['h'] <= 1e-3)
-        one_sided_pass = cdv.two_h_one_sided_acceptance(per_h)
+        # Operation 018 (H02/H05/H06): direction acceptance and coverage come from
+        # the SHARED accepted-sample rule -- central passes, or same-orientation
+        # one-sided pairs -- never from arbitrary passing samples. Negative
+        # controls are evaluated per sampled interval: a compatible small-h
+        # interval on a control direction is NOT an authenticated crossing and
+        # does not fail the gate; only credited crossing intervals would (the
+        # shared aggregate structurally excludes them and reports this).
+        _accepted = cdv.accepted_samples_for_direction(per_h)
+        stable_pass = any(r.get('classification') == 'central' for r in _accepted)
+        one_sided_pass = any(r.get('classification') in ('one_sided_plus', 'one_sided_minus') for r in _accepted)
         dr['h_study'] = per_h
-        dr['pass_some_h_in_1e_6_to_1e_3'] = bool(stable_pass or one_sided_pass)
+        dr['accepted_samples'] = [{'h': r['h'], 'classification': r['classification']} for r in _accepted]
+        dr['pass_some_h_in_1e_6_to_1e_3'] = bool(_accepted)
         if dr['role'] == 'negative_control':
-            # Deliberately incompatible direction: it must not authenticate the
-            # selected Jacobian and must never contribute positive coverage.
-            if dr['pass_some_h_in_1e_6_to_1e_3']:
-                kv.setdefault('negative_controls_authenticated', []).append(dr['id'])
+            # H03: retain the actual crossing intervals as evidence; they are
+            # excluded from positive coverage by construction (controls never
+            # contribute coverage) and do NOT fail the aggregate merely because
+            # a compatible interval exists elsewhere on the same direction.
+            _cross = [(r['h'], r['classification']) for r in per_h
+                      if r.get('positive_interval_crosses') or r.get('negative_interval_crosses')]
+            kv.setdefault('negative_control_crossing_evidence', {})[dr['id']] = _cross
             continue
         kv_fd_pass = kv_fd_pass and dr['pass_some_h_in_1e_6_to_1e_3']
         if dr['pass_some_h_in_1e_6_to_1e_3']:
-            # F06: coverage is authenticated at BLOCK level from the actual accepted
-            # sample (stable central sample, or a one-sided pair accepted by
-            # cdv.two_h_one_sided_acceptance) -- never accumulated from arbitrary
-            # individual passing samples along a direction that passed another route.
-            _acc = [r for r in per_h if r['gate_pass'] and 1e-6 <= r['h'] <= 1e-3]
-            if not _acc:
-                _acc = [r for r in per_h if not r.get('crossing_secant', False) and r.get('plus_matches_selected_branches', False)
-                        and 1e-6 <= r['h'] <= 1e-3 and all(v['gate_pass'] for v in r['block_errors'].values())]
-            for row in _acc:
+            for row in _accepted:
                 for rname, evidence in row['block_errors'].items():
+                    if not evidence.get('gate_pass', False):
+                        continue
+                    if not evidence.get('relevant_branch_ok', True):
+                        continue
                     key = rname + ':' + dr['col_block']
-                    coverage[key] = coverage.get(key, False) or max(abs(evidence['selected_jacobian_product_min']), abs(evidence['selected_jacobian_product_max'])) > 1e-9
+                    coverage[key] = coverage.get(key, False) or float(evidence.get('analytic_product_max', 0.0)) > 1e-9
     required_coverage = ['row_u:col_u', 'row_u:col_d', 'row_d:col_u', 'row_d:col_d', 'row_d:col_lam', 'row_lam:col_d', 'row_lam:col_lam']
     # F06: the two structural zero blocks are verified explicitly -- sparse-structure
     # absence (assembled Jf) AND numerical directional response ~ 0 for every accepted
@@ -670,8 +729,11 @@ try:
             'sparse_nnz': int(Jf[nf + npd:nf + 2 * npd, 0:nf].nnz),
             'sparse_absent': bool(Jf[nf + npd:nf + 2 * npd, 0:nf].nnz == 0)}}
     for _dr in dirs:
+        if _dr['role'] == 'negative_control':
+            continue  # H05: structural-zero evidence only from mandatory accepted samples
         _c0, _c1 = COLBLK[_dr['col_block']]
-        for _row in _dr.get('h_study', []):
+        _acc_rows = cdv.accepted_samples_for_direction(_dr.get('h_study', []))
+        for _row in _acc_rows:
             if _row.get('crossing_secant', False):
                 continue
             for _rname in ('row_u', 'row_lam'):
@@ -707,9 +769,24 @@ try:
     kv['nonzero_selected_block_coverage'] = coverage
     kv['required_nonzero_selected_block_coverage'] = required_coverage
     kv['mandatory_directions'] = [dr['id'] for dr in dirs if dr['role'] == 'mandatory']
-    negative_controls_authenticated = list(kv['negative_controls_authenticated'])
+    # Operation 018 (H02/H06): negative-control failure is credited-crossing only.
+    # The shared aggregate structurally excludes crossing secants and control
+    # directions from positive coverage; crossing intervals are retained as
+    # evidence (kv['negative_control_crossing_evidence']) rather than failing the
+    # gate merely because a compatible small-h interval exists on the same
+    # direction. Recompute measured coverage through the shared aggregate and
+    # require exact equality with the seven required identities.
+    _agg_in = [{'id': _d['id'], 'role': _d['role'], 'col_block': _d['col_block'],
+                'per_h': _d.get('h_study', [])} for _d in dirs]
+    _agg_cov, _agg_fail, _agg_cross = cdv.aggregate_fd_coverage(_agg_in, required_coverage)
+    kv['aggregate_measured_coverage'] = _agg_cov
+    kv['aggregate_credited_crossing_failures'] = [list(f) for f in _agg_fail]
+    kv['aggregate_crossing_excluded'] = [list(c) for c in _agg_cross]
+    coverage = _agg_cov
+    negative_controls_authenticated = [f for f in _agg_fail]
+    kv['negative_controls_authenticated'] = negative_controls_authenticated
     kv['negative_control_fail_closed'] = bool(not negative_controls_authenticated)
-    coverage_complete = bool(all(coverage.get(key, False) for key in required_coverage))
+    coverage_complete = bool(set(required_coverage) <= {k for k, v in coverage.items() if v})
     kv['coverage_complete'] = coverage_complete
     # Fail-closed aggregate acceptance: a branch-compatible free-DOF direction must
     # exist, every required block must be covered, and no declared incompatible
