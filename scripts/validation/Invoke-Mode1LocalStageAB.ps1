@@ -714,6 +714,23 @@ function Invoke-Mode1LocalStageABFromManifest {
 
     $m = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
 
+    # F01B: the authenticated manifest is the binding authority for workspace and interpreter.
+    # A caller-supplied workspace or interpreter override that differs from the manifest is
+    # rejected before dispatcher invocation or reservation, so the manifest's declared identity
+    # cannot be silently substituted by caller-controlled values.
+    $manifestWorkspace = [string]$m.workspace
+    if ([string]::IsNullOrWhiteSpace($manifestWorkspace)) { throw 'RELEASE_MANIFEST_WORKSPACE_UNBOUND' }
+    if ([System.IO.Path]::GetFullPath($manifestWorkspace) -cne [System.IO.Path]::GetFullPath($ws)) {
+        throw 'RELEASE_MANIFEST_WORKSPACE_MISMATCH'
+    }
+    $manifestPython = [string]$m.python_path
+    if ([string]::IsNullOrWhiteSpace($manifestPython)) { $manifestPython = 'python' }
+    if ($PythonPath -ne 'python' -and [System.IO.Path]::GetFullPath($PythonPath) -cne [System.IO.Path]::GetFullPath($manifestPython)) {
+        throw 'RELEASE_MANIFEST_PYTHON_MISMATCH'
+    }
+    $ws = $manifestWorkspace
+    $PythonPath = $manifestPython
+
     $immutable = @()
     foreach ($b in @($m.immutable_bindings)) {
         $immutable += @{ Name = [string]$b.name; Path = [string]$b.path; Sha256 = [string]$b.sha256 }

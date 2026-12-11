@@ -11,8 +11,8 @@
   "scope": "ONE bounded physical Case 3 increment-16 Stage A/B derivative-verification diagnostic (RUN_STAGE_AB_ONLY=True) via the qualified numerical source and immutable increment-15 donor. Zero Stage C coupled solves, zero Abaqus, zero PBS. No production restart or forward-propagation claim.",
   "physical_acceptance": "UNVERIFIED",
   "operation_mode": "READ_ONLY_SCIENTIFIC_EVALUATION",
-  "scientific_hypothesis": "The corrected and verified local execution binding (F02B suspended creation + assignment + resume, with F02B_CLEANUP termination/wait on assignment or resume failure) can now be released for the single physical Case 3 Stage A/B derivative verification at increment 16, producing the first physical Jacobian evidence without further infrastructure development.",
-  "source_differences": "Numerical source pinned at commit 97f8c363f (diagnose_1427568_consistent_coupled_newton.py and its imported modules verify_n3_early_r1_preflight_qa15_to_qa17, generate_1427139_forensics_and_figure, resolve_qa07_to_qa10_and_donor_212, coupled_newton_derivative_verification). Execution wrapper Invoke-Mode1LocalStageAB.ps1 and bounded-process helper Invoke-BoundedAgyProcess.ps1 are the F02B/F02B_CLEANUP versions prepared under operations 006/012/013 (post-97f8c363f). No numerical formulation, material parameter, tolerance, or load-target change.",
+  "scientific_hypothesis": "The corrected and verified local execution binding (F02B suspended creation + assignment + resume with explicit termination-completion classification; F01A immutable-manifest lifecycle; F01B manifest-authority interpreter/workspace binding; F01C staged-input authentication; F01D controlled dependency closure) can now be independently authenticated for the single physical Case 3 Stage A/B derivative verification at increment 16.",
+  "source_differences": "Numerical source pinned at commit 97f8c363f (diagnose_1427568_consistent_coupled_newton.py and its imported modules). Execution wrapper Invoke-Mode1LocalStageAB.ps1 and bounded-process helper Invoke-BoundedAgyProcess.ps1 are the F02B/F02B_CLEANUP/F01A/F01B corrected versions prepared under operations 006/012/013/014 (post-97f8c363f). No numerical formulation, material parameter, tolerance, or load-target change.",
   "evidence_sources": {
     "scripts/controller/review_dispatcher.py": "05E54E4B77959FDD4900A267E22785474EC4FD2A0446034CEE712AFC60453F66"
   },
@@ -23,18 +23,16 @@
     "pbs_submissions": 0
   },
   "preparation_script": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
-  "execution_prerequisites": [
-    "Dispatcher-signed Ed25519 APPROVE receipt matching this exact operation, manifest fingerprint, pinned commit and current source hashes (populates review_handoff_id and authorization_expiry_utc).",
-    "Clean isolated checkout reconciliation: the workspace (D:\\Master thesis\\methodc-local-97f8c363f) must contain the current F02B/F02B_CLEANUP wrapper, this operation definition, the release manifest, the dispatcher, and all eight immutable inputs (either fully materialized or staged under MODE1_INPUT_DIR).",
-    "Fresh before-launch SHA-256 verification of all eight immutable inputs and runtime sources.",
-    "Exact interpreter identity C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe and full dependency closure (numpy/scipy native dependencies) authenticated, not merely compared with caller-supplied values.",
-    "No conflicting execution owner or previous live attempt."
-  ],
+  "corrections_014": {
+    "F01A": "review_handoff_id and authorization_expiry_utc are pre-reserved in the final immutable manifest so its raw-byte SHA-256 and dispatcher packet fingerprint are stable across the review-to-launch lifecycle; no post-approval manifest mutation.",
+    "F01B": "Invoke-Mode1LocalStageABFromManifest now uses the authenticated manifest workspace and python_path as the binding authority and rejects differing caller overrides before dispatcher invocation or reservation.",
+    "F01C": "immutable_bindings point to the staged MODE1_INPUT_DIR files actually consumed by the diagnostic (all 8 files hash-verified); environment.MODE1_INPUT_DIR is bound to the staged directory.",
+    "F02B": "assignment/resume failure branches classify the native WaitForSingleObject result (WAIT_OBJECT_0 confirmed vs TIMEOUT/FAILED) and the finally block classifies its final wait, preserving a distinct containment-cleanup failure with process identity when termination is not confirmed.",
+    "F01D": "dependency closure verified (Python 3.13.5, numpy 2.3.1, scipy 1.16.2); environment binds PYTHONPATH to workspace + dependency layer; no physical model imported."
+  },
   "remaining_prerequisites": [
-    "Independent dispatcher-signed APPROVE receipt for the exact executable release (fills review_handoff_id and authorization_expiry_utc).",
-    "Workspace reconciliation: materialize the wrapper (Invoke-Mode1LocalStageAB.ps1 + F02B/F02B_CLEANUP Invoke-BoundedAgyProcess.ps1), this definition, the manifest, and the dispatcher into D:\\Master thesis\\methodc-local-97f8c363f.",
-    "Establish and hash-verify the staged MODE1_INPUT_DIR (D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013) containing all eight immutable inputs.",
-    "Dependency closure: verify numpy/scipy availability and versions in the Python313 interpreter, including native (compiled) dependencies.",
+    "Independent dispatcher-signed Ed25519 APPROVE receipt matching this exact operation, manifest fingerprint, pinned commit and current source hashes.",
+    "Workspace reconciliation: materialize the corrected wrapper (Invoke-Mode1LocalStageAB.ps1 + F02B/F02B_CLEANUP Invoke-BoundedAgyProcess.ps1), this candidate definition, the manifest, and the dispatcher into D:\\Master thesis\\methodc-local-97f8c363f (the staged inputs are already materialized and hash-verified).",
     "Fresh exclusive output directory and reservation identity establishment at launch."
   ]
 }

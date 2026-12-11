@@ -1,0 +1,65 @@
+{
+  "operation_id": "METHOD-C-CASE3-FINAL-EXECUTABLE-BINDING-CORRECTION-20261211-014",
+  "authorized_by_review": "HND-METHODC-CASE3-PHYSICAL-STAGEAB-EXEC-RELEASE-20261211-001",
+  "review_decision": "REJECT",
+  "review_action": "CONTINUE",
+  "activation_utc": "2026-12-11T17:40:00Z",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+  "limits": {
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_suite_invocations": 1,
+    "maximum_seconds_per_suite": 180,
+    "maximum_cumulative_test_process_seconds": 180,
+    "maximum_concurrent_suites": 1,
+    "maximum_operation_elapsed_seconds": 1800,
+    "maximum_physical_stage_ab_attempts": 0,
+    "maximum_stage_c_attempts": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false
+  },
+  "consumed": {
+    "implementation_batches": 1,
+    "synthetic_suite_invocations": 1,
+    "test_process_seconds": 3.78,
+    "physical_stage_ab_attempts": 0,
+    "stage_c_attempts": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "suite_invocations": [
+    {
+      "suite": "suite_1",
+      "test": "tests/unit/test_mode1_f02b_cleanup_and_manifest_schema.ps1",
+      "exit_code": 0,
+      "checks": "F02B wait-result classification + F01A immutable manifest + F01B manifest authority + F01C staged inputs + F01D dependency closure + containment positive path + 8 immutable bindings + Stage A/B-only limits",
+      "start_utc": "2026-12-11T17:44:57.8317516Z",
+      "finish_utc": "2026-12-11T17:45:01.6158735Z",
+      "elapsed_seconds": 3.78
+    }
+  ],
+  "corrections": {
+    "F01A": "RESOLVED - review_handoff_id and authorization_expiry_utc pre-reserved in the final immutable manifest (correlation HND-METHODC-CASE3-PHYSICAL-STAGEAB-FINAL-RELEASE-20261211-001, expiry 2026-12-13T23:59:59Z); no post-approval manifest mutation.",
+    "F01B": "RESOLVED - Invoke-Mode1LocalStageABFromManifest uses manifest workspace/python_path as binding authority and rejects differing caller overrides (RELEASE_MANIFEST_WORKSPACE_MISMATCH / RELEASE_MANIFEST_PYTHON_MISMATCH).",
+    "F01C": "RESOLVED - staged MODE1_INPUT_DIR established at D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013 with all 8 immutable inputs hash-verified; immutable_bindings point to staged absolute paths.",
+    "F02B": "RESOLVED - assignment/resume failure branches classify WaitForSingleObject (WAIT_OBJECT_0=0 confirmed, 258 TIMEOUT, else FAILED) and surface a distinct CONTAINMENT_CLEANUP_INCOMPLETE failure with PID when termination is not confirmed; finally block classifies its 2000 ms wait.",
+    "F01D": "RESOLVED - dependency closure verified (Python 3.13.5, numpy 2.3.1, scipy 1.16.2, scipy.sparse.linalg); environment binds PYTHONPATH to workspace + dependency layer; no physical model imported."
+  },
+  "new_source_hashes": {
+    "scripts/validation/Invoke-BoundedAgyProcess.ps1": "EDE457C12454C4E9652CA3A0DB2EF0B681D9C491F555AF490376F84E58A6C6C9",
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "FA580949A75DA4BA91BCE9E1B1370D4E88E36C6F7C6D201E054D283BE38A5338",
+    "tests/unit/test_mode1_f02b_cleanup_and_manifest_schema.ps1": "71EAC995D888C00EE2D6D6797B9F381E6B8863C612D2DDC45C19B346971C4722",
+    "project_coordination/local_execution/method_c_case3_local_stageab_20261211_001.release-manifest.json": "3F158317752CD2A930E3165DD28457E2F82385BF54E803C3A1C1F0593B6B1820",
+    "project_coordination/candidate_definitions/method_c_case3_local_stageab_20261211_001.json": "72F18DC91FD2AFF21AF5DED7D890A035315C96E2A028212B9A243CE7297419C4"
+  },
+  "staged_inputs": {
+    "directory": "D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013",
+    "all_eight_hash_verified": true
+  },
+  "remaining_physical_release_prerequisites": [
+    "Independent dispatcher-signed Ed25519 APPROVE receipt matching the final immutable manifest fingerprint, pinned commit and current source hashes.",
+    "Workspace reconciliation: materialize the corrected wrapper, candidate definition, manifest and dispatcher into D:\\Master thesis\\methodc-local-97f8c363f (staged inputs already materialized).",
+    "Fresh exclusive output directory and reservation identity establishment at launch."
+  ],
+  "disposition": "COMPLETE_PREPARATION_ONLY_PHYSICAL_EXECUTION_NOT_AUTHORIZED"
+}

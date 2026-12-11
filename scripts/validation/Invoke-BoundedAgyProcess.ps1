@@ -225,12 +225,18 @@ function Invoke-BoundedAgyProcess {
             if (-not $assigned) {
                 # F02B_CLEANUP: terminate the unassigned suspended child on its own native handle,
                 # check the terminate result, and wait (bounded) for it to actually exit before
-                # surfacing the assignment failure. CloseHandle is not called until cleanup is
-                # confirmed (the finally block retains the owned handles).
+                # surfacing the assignment failure. WAIT_OBJECT_0 (0) confirms termination; a
+                # timeout (258) or failed wait is surfaced as a distinct containment-cleanup
+                # failure carrying the owned process identity. CloseHandle is not called until
+                # cleanup is confirmed (the finally block retains the owned handles).
                 $termOk = [SuspendedProc]::TerminateProcess($suspended.ProcessHandle, 1)
                 $termErr = if ($termOk) { 0 } else { [System.Runtime.InteropServices.Marshal]::GetLastWin32Error() }
-                [void][SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 5000)
-                throw ('CONTAINMENT_ASSIGN_FAILED' + $(if ($termOk) { '' } else { ':TERMINATE_ERR_' + $termErr }))
+                $waitResult = [SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 5000)
+                $waitClass = if ($waitResult -eq 0) { 'CONFIRMED' } elseif ($waitResult -eq 258) { 'TIMEOUT' } else { 'FAILED' }
+                if ($waitClass -ne 'CONFIRMED') {
+                    throw ('CONTAINMENT_ASSIGN_FAILED:TERMINATE_ERR_' + $termErr + ':CLEANUP_' + $waitClass + ':PID_' + $suspended.ProcessId)
+                }
+                throw 'CONTAINMENT_ASSIGN_FAILED'
             }
             $resumeResult = [SuspendedProc]::ResumeThread($suspended.ThreadHandle)
             # ResumeThread returns the previous suspend count on success and (DWORD)-1 = 0xFFFFFFFF
@@ -241,8 +247,12 @@ function Invoke-BoundedAgyProcess {
                 # own handle and awaited before surfacing the resume failure.
                 $termOk = [SuspendedProc]::TerminateProcess($suspended.ProcessHandle, 1)
                 $termErr = if ($termOk) { 0 } else { [System.Runtime.InteropServices.Marshal]::GetLastWin32Error() }
-                [void][SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 5000)
-                throw ('CONTAINMENT_RESUME_FAILED' + $(if ($termOk) { '' } else { ':TERMINATE_ERR_' + $termErr }))
+                $waitResult = [SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 5000)
+                $waitClass = if ($waitResult -eq 0) { 'CONFIRMED' } elseif ($waitResult -eq 258) { 'TIMEOUT' } else { 'FAILED' }
+                if ($waitClass -ne 'CONFIRMED') {
+                    throw ('CONTAINMENT_RESUME_FAILED:CLEANUP_' + $waitClass + ':PID_' + $suspended.ProcessId)
+                }
+                throw 'CONTAINMENT_RESUME_FAILED'
             }
             try { $proc = [Diagnostics.Process]::GetProcessById($suspended.ProcessId) } catch { $proc = $null }
             if ($null -ne $proc) { & $OnStarted $proc.Id | Out-Null }
@@ -289,7 +299,13 @@ function Invoke-BoundedAgyProcess {
             $killer=Start-Process -FilePath "$env:SystemRoot/System32/taskkill.exe" -ArgumentList @('/PID',$procPid,'/T','/F') -WindowStyle Hidden -PassThru
             if(-not $killer.WaitForExit(5000)){$killer.Kill()}
             $killer.Dispose()
-            if ($suspended) { [void][SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 2000) }
+            if ($suspended) {
+                $finalWait = [SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 2000)
+                if ($finalWait -ne 0 -and -not $failure) {
+                    $finalClass = if ($finalWait -eq 258) { 'TIMEOUT' } else { 'FAILED_' + $finalWait }
+                    $failure = 'CONTAINMENT_CLEANUP_INCOMPLETE:WAIT_' + $finalClass + ':PID_' + $procPid
+                }
+            }
             elseif ($null -ne $proc) { if(-not $proc.WaitForExit(2000)){$failure='Cannot terminate owned CLI process'} }
         }
         # Drain bytes queued before termination, including incomplete JSON lines.
