@@ -1,0 +1,14 @@
+# Method C synthetic allowance and HPC identity reconciliation
+
+Goal remains OPEN. Eight of eight suites under the final synthetic qualification allowance were consumed; exact evidence is in `2026-12-11_final_synthetic_transcript_accounting.json`. No ninth suite or physical computation was launched in the coordinator session. Linux watchdog tests against final source remain unexecuted.
+
+
+## Coordinator correction after transcript reconstruction (2026-12-11)
+
+The allowance table and conclusion above are superseded: the exact prior Claude transcript shows **eight executed pytest suites**, including one failed suite, under the eight-suite allowance. Zero suite executions remain. The `12:04:21` compound command failed during `py_compile` before reaching pytest and is not counted. A separate baseline pytest invocation at `11:55:15Z`, before the recorded `11:57Z` review validation and ownership start, is preserved separately; its authorization at execution is unconfirmed. Recorded pytest durations are not independently measured process wall times; exact wall accounting is incomplete. See `project_coordination/sessions/2026-12-11_final_synthetic_transcript_accounting.json`. No further synthetic suite is authorized under that exhausted allowance.
+
+Claude was stopped by the coordinator after this reconstruction to prevent another suite launch. Its own guard rejected the proposed SSH command, but Codex subsequently used the user-specified SSH profile through the repository wrapper: connectivity succeeded; `/scratch9/pr21vyci/preflight_package49_authorization.py` SHA-256 `d0be2dd58a3986e481e37255a436e114ab425ed48b4e07c04763638345f1b57f` differs from the local SHA-256 `fe4ffdc25685862fd65b11afcd2c737c7d1f7544171bef830dfca7ff279265cf`. The shared HPC checkout was at `b2bc66a003285bc51daab14e0e19dbf6a397f316`; the pre-existing `case3-newton-0e1d1d0c` staging directory was not a Git checkout. The current manifest lacks detached pinned-checkout fields. Default login Python is 3.6.8; the job requests a Python 3.11.7 module whose actual environment and dependencies remain unverified. No remote files were changed.
+
+Aider read-only audit of commit a9b01392e found no guarantee that negative-base free-DOF scaling preserves all selected branches or that its positive counterpart is incompatible. Its linearized margin suggestion requires verification against actual perturbed nonlinear branch signatures. Aider did not produce the full Stage C/PDAS report within its bounded runs; no execution decision relies on its analysis.
+
+Next: seek one consolidated bounded review of accounting, free-DOF branch verification, remaining Linux watchdog tests and pinned-runtime/preflight authentication. Request no physical Stage A/B re-authorization until the package is complete. No new PBS jobs; recorded cumulative count 138 of cap 142.

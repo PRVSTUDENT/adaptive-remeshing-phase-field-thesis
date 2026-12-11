@@ -1,0 +1,101 @@
+{
+  "source_transcript_sha256": "8c07845e79daad606f9ad84425606c0afb2fa8e0ee5806b54bafe4bc6181a78f",
+  "source_session": "ab7bde9b-fcc7-4173-b46c-881dbcefb61c.jsonl",
+  "allowance_id": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+  "suite_limit": 8,
+  "consumed": 8,
+  "remaining": 0,
+  "note": "Result timestamps and pytest-reported runtimes are available; wall-clock per suite, source hashes and exit status are not independently established. Pipelines ended with tail and can mask pytest exit codes. Failed suite counts. Earlier baseline was pre-validation and is separately preserved; no retroactive authorization inferred.",
+  "records": [
+    {
+      "started_utc": "2026-12-11T11:55:15.327Z",
+      "result_utc": "2026-12-11T11:55:23.575Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -m pytest tests/unit/test_mode1_execution_gate.py -x -q 2>&1 | tail -40",
+      "tool_use_id": "call_01_zuF3HgJ5pps1yxLisBkz3091",
+      "tool_error": false,
+      "output": "...............F\r\n================================== FAILURES ===================================\r\n_______________ ExecutionGateTests.test_memory_expansion_denied _______________\r\n\r\nself = <test_mode1_execution_gate.ExecutionGateTests testMethod=test_memory_expansion_denied>\r\n\r\n    def test_memory_expansion_denied(self):\r\n     self.batch['jobs'][0]['memory_gb']=32;self.refresh()\r\n>    with self.assertRaises(ValueError):self.prepare()\r\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE    AssertionError: ValueError not raised\r\n\r\ntests\\unit\\test_mode1_execution_gate.py:61: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED tests/unit/test_mode1_execution_gate.py::ExecutionGateTests::test_memory_expansion_denied\r\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!\r\n1 failed, 15 passed in 2.87s",
+      "disposition": "HISTORICAL_PRE_REVIEW_VALIDATION_AUTHORIZATION_UNCONFIRMED"
+    },
+    {
+      "started_utc": "2026-12-11T11:58:40.887Z",
+      "result_utc": "2026-12-11T11:58:47.615Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -m pytest tests/unit/test_mode1_execution_gate.py -q 2>&1 | tail -30",
+      "tool_use_id": "call_00_cLWi7DU6Jo5FYe4RGfU98032",
+      "tool_error": false,
+      "output": "...............................                                          [100%]\r\n31 passed in 3.68s",
+      "disposition": "CONSUMED_NEW_ALLOWANCE"
+    },
+    {
+      "started_utc": "2026-12-11T11:59:27.412Z",
+      "result_utc": "2026-12-11T11:59:30.955Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -m pytest tests/unit/test_mode1_python_newton_safety.py -q 2>&1 | tail -25",
+      "tool_use_id": "call_00_ET_hVToN7AkDL5k6u2QtVsi5581",
+      "tool_error": false,
+      "output": "ssss..                                                         [100%]\r\n2 passed, 4 skipped, 10 subtests passed in 0.89s",
+      "disposition": "CONSUMED_NEW_ALLOWANCE"
+    },
+    {
+      "started_utc": "2026-12-11T12:04:21.642Z",
+      "result_utc": "2026-12-11T12:04:23.912Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -m py_compile scripts/validation/diagnose_1427568_consistent_coupled_newton.py && echo \"COMPILE OK\" && grep -n \"full_sig\" scripts/validation/diagnose_1427568_consistent_coupled_newton.py && echo \"--- regression ---\" && python -m pytest tests/unit/test_1427568_consistent_newton_regression.py -q 2>&1 | tail -20",
+      "tool_use_id": "call_00_fxLaJpYuGM1RHoar7opB3660",
+      "tool_error": true,
+      "output": "Exit code 1\n[WinError 5] Access is denied: 'scripts/validation\\\\__pycache__\\\\diagnose_1427568_consistent_coupled_newton.cpython-313.pyc.1911626711232' -> 'scripts/validation\\\\__pycache__\\\\diagnose_1427568_consistent_coupled_newton.cpython-313.pyc'",
+      "disposition": "NOT_LAUNCHED_PYCOMPILE_FAILED"
+    },
+    {
+      "started_utc": "2026-12-11T12:04:40.800Z",
+      "result_utc": "2026-12-11T12:04:47.458Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -m pytest tests/unit/test_1427568_consistent_newton_regression.py -q 2>&1 | tail -25",
+      "tool_use_id": "call_00_mVFCVYBbQsYaisad6BWX8979",
+      "tool_error": false,
+      "output": "............................                                           [100%]\r\n28 passed, 2 subtests passed in 3.20s",
+      "disposition": "CONSUMED_NEW_ALLOWANCE"
+    },
+    {
+      "started_utc": "2026-12-11T12:11:18.153Z",
+      "result_utc": "2026-12-11T12:11:24.620Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -m pytest tests/unit/test_1427568_consistent_newton_regression.py -q 2>&1 | tail -40",
+      "tool_use_id": "call_00_ET_4lI1XsZYoCe5Ga4pfYKz4444",
+      "tool_error": false,
+      "output": ".............................F.                                        [100%]\r\n================================== FAILURES ===================================\r\n____ TestBlockwiseAssembler.test_mixed_state_clamped_free_active_inactive _____\r\n\r\nself = <test_1427568_consistent_newton_regression.TestBlockwiseAssembler testMethod=test_mixed_state_clamped_free_active_inactive>\r\n\r\n    def test_mixed_state_clamped_free_active_inactive(self):\r\n        nodes, _, _ = self.Q4\r\n        n = len(nodes); xy = np.array([nodes[i] for i in sorted(nodes)])\r\n        u = .001 * xy\r\n        d = np.array([0.3, 1.0, 0.3, 1.0])       # nodes 2,4 clamped at upper; 1,3 free\r\n        lam = np.zeros(n); lb = np.array([0.0, 1.0, 0.0, 1.0])\r\n        hq = np.array([[0.0, 1e6, 0.0, 1e6]])    # Gauss points 0,2 active; 1,3 inactive\r\n        ht = np.zeros(0)\r\n        assemble, nf, npd = self._setup(u, d, lam, lb, hq, ht)\r\n        f, jac, _, _, _ = assemble(u, d, lam)\r\n        jac = jac.tocsr()\r\n        results = _blockwise_fd(assemble, jac, u, d, lam, nf, npd)\r\n        # P_d (row_lam:col_d) is -I on the clamped rows -> nonzero coverage now.\r\n        nonzero = {'row_u:col_u', 'row_u:col_d', 'row_d:col_u', 'row_d:col_d',\r\n                   'row_d:col_lam', 'row_lam:col_d', 'row_lam:col_lam'}\r\n        self._assert_blocks(results, nonzero)\r\n        # P_d has nonzero entries on the clamped rows (structural evidence).\r\n>       self.assertGreater(jac[2 * n + n:2 * n + 2 * n, n:n + n].nnz, 0)\r\nE       AssertionError: 0 not greater than 0\r\n\r\ntests\\unit\\test_1427568_consistent_newton_regression.py:442: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED tests/unit/test_1427568_consistent_newton_regression.py::TestBlockwiseAssembler::test_mixed_state_clamped_free_active_inactive\r\n1 failed, 30 passed, 2 subtests passed in 3.06s",
+      "disposition": "CONSUMED_NEW_ALLOWANCE"
+    },
+    {
+      "started_utc": "2026-12-11T12:11:43.405Z",
+      "result_utc": "2026-12-11T12:11:49.355Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -m pytest tests/unit/test_1427568_consistent_newton_regression.py -q 2>&1 | tail -15",
+      "tool_use_id": "call_00_ET_RCt5oaxmqQk7awglS59q0785",
+      "tool_error": false,
+      "output": "...............................                                        [100%]\r\n31 passed, 2 subtests passed in 2.60s",
+      "disposition": "CONSUMED_NEW_ALLOWANCE"
+    },
+    {
+      "started_utc": "2026-12-11T12:11:55.028Z",
+      "result_utc": "2026-12-11T12:12:09.260Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -B -c \"import ast; ast.parse(open('scripts/validation/diagnose_1427568_consistent_coupled_newton.py',encoding='utf-8-sig').read()); print('diagnose SYNTAX OK')\" && python -m pytest tests/unit/test_mode1_execution_gate.py tests/unit/test_mode1_python_newton_safety.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_review_dispatcher.py -q 2>&1 | tail -25",
+      "tool_use_id": "call_00_pVnt3BLe956byQByRlEm7825",
+      "tool_error": false,
+      "output": "diagnose SYNTAX OK\r\n...............................ssss......................... [ 65%]\r\n...............................                                          [100%]\r\n87 passed, 4 skipped, 12 subtests passed in 10.68s",
+      "disposition": "CONSUMED_NEW_ALLOWANCE"
+    },
+    {
+      "started_utc": "2026-12-11T12:15:06.069Z",
+      "result_utc": "2026-12-11T12:15:10.159Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -B -c \"import ast; ast.parse(open('models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/run_coupled_newton.py',encoding='utf-8-sig').read()); print('launcher SYNTAX OK')\" && python -m pytest tests/unit/test_mode1_python_newton_safety.py -q 2>&1 | tail -20",
+      "tool_use_id": "call_00_ylWPDnf6eLrsz2GbIHBE5985",
+      "tool_error": false,
+      "output": "launcher SYNTAX OK\r\nssssss..                                                       [100%]\r\n2 passed, 6 skipped, 10 subtests passed in 0.72s",
+      "disposition": "CONSUMED_NEW_ALLOWANCE"
+    },
+    {
+      "started_utc": "2026-12-11T12:15:54.897Z",
+      "result_utc": "2026-12-11T12:16:06.310Z",
+      "command": "cd \"D:/Master thesis/Adaptive remeshing\" && python -m pytest tests/unit/test_mode1_execution_gate.py tests/unit/test_mode1_python_newton_safety.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_review_dispatcher.py -q 2>&1 | tail -20",
+      "tool_use_id": "call_00_ET_3kgyp0fjLYz2N8shrcSd8554",
+      "tool_error": false,
+      "output": "...............................ssssss....................... [ 64%]\r\n.................................                                      [100%]\r\n87 passed, 6 skipped, 14 subtests passed in 8.81s",
+      "disposition": "CONSUMED_NEW_ALLOWANCE"
+    }
+  ]
+}

@@ -1,24 +1,14 @@
 {
-  "active": false,
-  "agent": "claude",
-  "session_id": "2026-12-11_claude_method_c_final_synthetic_qualification",
-  "task_id": "METHOD-C-CASE3-PINNED-NEWTON-FINAL-SYNTHETIC-QUALIFICATION-20261211",
+  "active": true,
+  "agent": "codex",
+  "session_id": "2026-12-11_codex_reconcile_test_exhaustion",
+  "task_id": "METHOD-C-CASE3-ALLOWANCE-RECONCILIATION-20261211",
   "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-  "started_at_utc": "2026-12-11T11:57:13.285687+00:00",
-  "starting_commit": "edf46ebf94f323593a50d1d95f859f1162ee3cf4",
+  "started_at_utc": "2026-12-11T12:33:52.126136+00:00",
+  "starting_commit": "a9b01392e5305fd34ea7cd77cad425c0b05ce561",
   "allowed_write_scope": [
     "project_coordination/**",
-    "scripts/validation/coupled_newton_derivative_verification.py",
-    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
-    "scripts/validation/generate_1427139_forensics_and_figure.py",
-    "tests/unit/test_1427568_consistent_newton_regression.py",
-    "tests/unit/test_mode1_execution_gate.py",
-    "tests/unit/test_mode1_python_newton_safety.py",
-    "tests/unit/test_review_dispatcher.py",
-    "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/",
-    "scripts/hpc/mode1_execution_gate.py",
-    "scripts/hpc/preflight_package49_authorization.py",
-    "scripts/hpc/Invoke-Mode1Execution.ps1"
+    "docs/validation/PYTHON_COUPLED_NEWTON_HPC_REVIEW_DRAFT.md"
   ],
   "forbidden_paths": [
     "agent_handoff/**",
@@ -68,9 +58,28 @@
     "resume_condition": "Aider commits its derivative-verification corrections (final SHA) -> pin HPC checkout (detached worktree) -> authenticate dynamic deps + non-Git inputs -> dispatch guarded review -> matching decision=APPROVE with explicit Stage A/B re-authorization -> Invoke-Mode1Execution.ps1. No submission before authorization."
   },
   "ended_at_utc": "2026-12-11T12:17:50.602912+00:00",
-  "release_reason": "Software-qualification gaps G01-G07 closed and committed (1c69c583b, pushed). G08-G10 remain remote/blocked; physical Stage A/B requires a separate execution-release review. Session released for bridge dispatch of that review.",
+  "release_reason": "",
   "software_suite_invocations_consumed": 6,
   "software_suite_wall_seconds": 28.29,
+  "software_suite_accounting_note": "software_suite_invocations_consumed=6 / software_suite_wall_seconds=28.29 record the CLOSED previous 6-suite consolidated allowance (disposition CLOSED_PRESERVED per review HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002 test_accounting). They do NOT carry over to the new additive 8-suite allowance; reset_historical_counters=false and new_allowance_is_additive=true.",
+  "new_allowance_20261211_accounting": {
+    "operation_id": "METHOD-C-CASE3-PINNED-NEWTON-FINAL-SYNTHETIC-QUALIFICATION-20261211",
+    "authorized_by_review": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+    "review_validated_at_utc": "2026-12-11T11:57:00Z",
+    "maximum_test_suite_executions": 8,
+    "maximum_cumulative_test_wall_seconds": 900,
+    "maximum_wall_seconds_per_suite": 180,
+    "maximum_total_operation_wall_seconds": 5400,
+    "additive_and_fresh": true,
+    "consumed_suite_executions_min_documented": 1,
+    "consumed_suite_executions_exact": 8,
+    "consumed_test_wall_seconds_reconciled": null,
+    "reconciliation_note": "Recovered eight completed pytest invocations between 11:58:40 and 12:15:54 UTC from Claude transcript ab7bde9b-fcc7-4173-b46c-881dbcefb61c.jsonl. Failed suite counts. A failed py_compile command short-circuited before pytest and is not counted. Earlier 11:55:15 baseline is preserved as an additional historical invocation before review validation; authorization at that time not established. Total elapsed wall not reconstructed; pytest-reported runtimes are lower bounds only.",
+    "calendar_expiry_if_applicable_utc": "2026-12-11T13:27:00Z",
+    "reconciled_at_utc": "2026-12-11T12:40:14Z",
+    "reconciled_by": "claude",
+    "remaining_suite_executions": 0
+  },
   "pending_review": {
     "correlation_id": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
     "request_sha256": "e830aeb4620661f7c118da61de37e1247d01e54e74bf81eb39efcd3528438d1d",
@@ -109,5 +118,12 @@
     "cumulative_pbs_submissions": 138,
     "placeholder_sentinel_active": true
   },
-  "resume_condition": "Prepare + dispatch one consolidated execution-release review request (final commit 1c69c583b, proposed manifest, immutable inputs, test results, Stage A/B limits) via guarded bridge; then, on matching APPROVE with explicit Stage A/B re-authorization, execute through Invoke-Mode1Execution.ps1. G08-G10 (remote preflight identity, pinned runtime, PAD provenance) must be reconciled before/with that dispatch."
+  "resume_condition": "Prepare + dispatch one consolidated execution-release review request (final commit 1c69c583b, proposed manifest, immutable inputs, test results, Stage A/B limits) via guarded bridge; then, on matching APPROVE with explicit Stage A/B re-authorization, execute through Invoke-Mode1Execution.ps1. G08-G10 (remote preflight identity, pinned runtime, PAD provenance) must be reconciled before/with that dispatch.",
+  "lease": {
+    "coordinator": "codex",
+    "owner": "codex",
+    "purpose": "Reconcile exhausted software-test allowance and preserve reviewable evidence; no new tests or physical execution",
+    "exclusive_writer": true,
+    "predecessor": "claude PID 19152 terminated by coordinator to prevent exceeding newly reconstructed suite cap"
+  }
 }
