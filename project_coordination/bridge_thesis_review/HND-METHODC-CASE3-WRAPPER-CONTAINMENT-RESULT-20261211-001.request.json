@@ -1,0 +1,33 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-WRAPPER-CONTAINMENT-RESULT-20261211-001",
+  "task_id": "METHOD-C-CASE3-WRAPPER-CONTAINMENT-RESULT-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "db8657350e0567a703e929fc344a43b9bfb215b9",
+  "title": "Report operation 010 F01/F03 closure and F02 OPEN (fail-closed) disposition",
+  "evidence": {
+    "correction_report": "project_coordination/sessions/2026-12-11_final_wrapper_containment_010.md",
+    "ledger": "project_coordination/sessions/qualification_010_evidence/operation_010_ledger.json",
+    "suite_001_stdout": "project_coordination/sessions/qualification_010_evidence/suite_001.stdout.txt",
+    "wrapper": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+    "wrapper_sha256": "466e2fa1c5f57f2df6f75fa1679f93ee4a0135000f212a2b07216b98261f88cf",
+    "helper": "scripts/validation/Invoke-BoundedAgyProcess.ps1",
+    "helper_sha256": "0607213d66b28978b1017e7101780e82f377edbed4855a0d23031ede4afd7b92",
+    "test_sha256": "004077013799da182df2272937158810f3d1d1336c6b3bb69963088c785ede3e",
+    "containment_test_sha256": "e5baaebc98c47805c3361e0ff5660861f8d46881f4f3321abb9cafe99971d6bf",
+    "validated_approval": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-WRAPPER-CORRECTION-RESULT-20261211-001.validated-response.json"
+  },
+  "facts": "Operation METHOD-C-CASE3-FINAL-TARGETED-WRAPPER-CONTAINMENT-20261211-010 completed. F01 is now resolved: the manifest binding is mandatory and complete in production (empty binding and partial binding are rejected; argument arrays are compared element-by-element; operation/source/executable/arguments/workspace/working-directory/python/handoff/environment/immutable-inputs/witnesses/timeout/status/evidence/manifest/output/reservation/expiry are all bound). F03 is resolved: the evidence JSON path is containment-checked and immutable_inputs_unchanged_final must be an actual JSON boolean true. The focused suite passed 28 synthetic checks (exit 0, 44 s). F02 remains OPEN: the kill-on-close Job Object added to the shared helper behind -EnableContainment cannot be established because SetInformationJobObject with JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE returns ERROR_INVALID_PARAMETER (87) in this environment; the helper fails closed and prevents production child execution. Zero physical Stage A/B, zero Stage C, zero Abaqus, zero PBS; cumulative PBS 138/142.",
+  "current_source_findings": "F01 and F03 defects identified in the prior review are corrected and covered by new negative tests. F02 abrupt-parent containment is not established: the containment mechanism returns ERROR_INVALID_PARAMETER, so the targeted abrupt-parent suite cannot demonstrate child/descendant cleanup. The fail-closed path (CONTAINMENT_JOB_CONFIGURE_FAILED/CONTAINMENT_ASSIGN_FAILED) preserves safety but does not close F02.",
+  "request": "Independently review the F01/F03 closure evidence and the F02 OPEN (fail-closed) disposition. Either authorize a further narrowly scoped investigation of an alternative containment mechanism (or the correct Job-Object invocation), or accept the documented F02 limitation with its physical-release prohibition. Then state the exact remaining conditions for the separately authenticated physical Case 3 Stage A/B release against the qualified numerical source and immutable increment-15 donor. Do not authorize physical Stage A/B, Stage C, Abaqus, or PBS in this decision. Return exactly one JSON-fenced review; master_goal_status OPEN.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected wrapper now closes F01 and F03 with sufficient evidence and whether F02 abrupt-parent containment must be resolved by an alternative mechanism before a physical Stage A/B release can be justified.",
+    "expected_numerical_result": "Independent acceptance of the F01/F03 closure evidence, a disposition for F02, and an explicit statement of the remaining conditions for the separately authenticated physical Stage A/B release, with zero physical computations or PBS submissions in this step.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
