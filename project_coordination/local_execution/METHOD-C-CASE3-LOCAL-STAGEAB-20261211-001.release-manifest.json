@@ -1,0 +1,56 @@
+{
+  "operation_id": "METHOD-C-CASE3-LOCAL-STAGEAB-20261211-001",
+  "attempt_id": "METHOD-C-CASE3-LOCAL-STAGEAB-20261211-001",
+  "source_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+  "diagnostic_script": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+  "required_mode": "RUN_STAGE_AB_ONLY=True",
+  "donor": {
+    "job_id": 1427568,
+    "step": 3,
+    "last_converged_increment": 15,
+    "target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "target_u2_mm": 0.04625080951092959,
+    "path": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
+    "sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0"
+  },
+  "immutable_inputs": [
+    {
+      "name": "donor_state",
+      "path": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
+      "sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0"
+    },
+    {
+      "name": "input_deck",
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp",
+      "sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC"
+    },
+    {
+      "name": "uel",
+      "path": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/f42_mixed_uel_v3_r2_incr_u.for",
+      "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    }
+  ],
+  "limits": {
+    "maximum_attempts": 1,
+    "maximum_wall_seconds": 600,
+    "maximum_assemblies": 200,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_stage_c_solves": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0
+  },
+  "expected_scientific_status": "STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW",
+  "preserved_tolerances": {
+    "diagnostic_residual_gate": "STRICTLY_BELOW_1e-12",
+    "production_stationarity_tolerance": 1e-06,
+    "production_feasibility_tolerance": 1e-07,
+    "finite_difference_relative_tolerance": 1e-05,
+    "finite_difference_near_zero_absolute_tolerance": 1e-09,
+    "finite_difference_h_min": 1e-06,
+    "finite_difference_h_max": 0.001
+  },
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "note": "Release manifest prepared under operation 012; physical execution requires a separately authenticated dispatcher-signed release. Not authorized by any review to date."
+}

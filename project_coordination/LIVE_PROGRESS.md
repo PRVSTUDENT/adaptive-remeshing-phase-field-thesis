@@ -1,17 +1,17 @@
-# Live progress — Method C (last updated 2026-12-11 ~17:4x UTC+01:00)
+# Live progress — Method C (last updated 2026-12-11 ~18:1x UTC+01:00)
 
-- **Current operation:** `METHOD-C-CASE3-NATIVE-CONTAINMENT-CORRECTION-20261211-011` — F01/F03/F02A
-  resolved; F02B residual startup race documented; 3 suites PASS.
+- **Current operation:** `METHOD-C-CASE3-MINIMAL-PHYSICAL-READINESS-20261211-012` — F02B closed
+  (CREATE_SUSPENDED containment), release manifest prepared; awaiting physical Stage A/B release.
 - **Current process / ownership:** claude (sole coordinator + writer, ACCEPTED); Aider = read-only
   auditor; ChatGPT = independent reviewer.
-- **Last completed action:** Fixed the Job Object to use JOBOBJECT_EXTENDED_LIMIT_INFORMATION
-  (class 9) — kill-on-close now works (suite 2 PASS); added helper regression (suite 3 PASS);
-  re-verified 28-check wrapper suite (suite 1 PASS).
-- **Next action:** Request a consolidated review of F01/F03/F02A closure + F02B residual, then the
-  separately authenticated physical Stage A/B release.
-- **Current blocker:** Physical Stage A/B/C NOT authorized (F02B residual race + signed dispatcher
-  provenance + runtime dependency closure remain for physical release).
-- **Allowance (011):** 3 suites consumed. No physical/PBS.
+- **Last completed action:** Closed F02B via suspended launch + assign + resume (3 suites PASS);
+  reconciled the prior policy-hash discrepancy; prepared the physical Stage A/B release manifest.
+- **Next action:** Request the separately authenticated physical Stage A/B release; on its
+  dispatcher-signed APPROVE, run one bounded Stage A/B diagnostic (increment 15→16, 600 s, 200
+  assemblies, 500 phase iterations, zero Stage C, zero PBS).
+- **Current blocker:** Physical Stage A/B NOT authorized — requires a dispatcher-signed release +
+  pinned interpreter/dependency closure + immutable input verification.
+- **Allowance (012):** 3 suites consumed. No physical/PBS yet.
 - **Latest relevant commit:** on `agy/gap-f1640-10-r1-implementation`; qualified numerical source
   `97f8c363f`.
 - **Actual numerical results:** synthetic-only PASS; zero physical computations; cumulative PBS

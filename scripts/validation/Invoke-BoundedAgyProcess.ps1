@@ -48,6 +48,23 @@ public sealed class AgyProcessPumpV3 {
         output.IsBackground = true; error.IsBackground = true; input.IsBackground = true;
         output.Start(); error.Start(); input.Start();
     }
+    public void StartStreams(Stream outS, Stream errS, Stream inS, string text) {
+        output = new Thread(() => Read(outS, Out, false));
+        error = new Thread(() => Read(errS, Err, true));
+        input = new Thread(() => {
+            try {
+                if(!string.IsNullOrEmpty(text)) {
+                    byte[] utf8Bytes = new UTF8Encoding(false, false).GetBytes(text + "\n");
+                    inS.Write(utf8Bytes, 0, utf8Bytes.Length);
+                    inS.Flush();
+                }
+                inS.Close();
+            } catch(Exception ex) { InputError = ex; }
+            finally { InputDone = true; }
+        });
+        output.IsBackground = true; error.IsBackground = true; input.IsBackground = true;
+        output.Start(); error.Start(); input.Start();
+    }
     public void Join() { output.Join(1000); error.Join(1000); input.Join(1000); }
 }
 '@
@@ -67,6 +84,81 @@ public static class KillOnCloseJob {
     public static extern bool CloseHandle(IntPtr hObject);
 }
 '@
+}
+
+if(-not ('SuspendedProc' -as [type])) {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class SuspendedProc {
+    [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
+    public struct STARTUPINFO {
+        public int cb;
+        public string lpReserved;
+        public string lpDesktop;
+        public string lpTitle;
+        public int dwX;
+        public int dwY;
+        public int dwXSize;
+        public int dwYSize;
+        public int dwXCountChars;
+        public int dwYCountChars;
+        public int dwFillAttribute;
+        public int dwFlags;
+        public short wShowWindow;
+        public short cbReserved2;
+        public IntPtr lpReserved2;
+        public IntPtr hStdInput;
+        public IntPtr hStdOutput;
+        public IntPtr hStdError;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    public struct PROCESS_INFORMATION {
+        public IntPtr hProcess;
+        public IntPtr hThread;
+        public int dwProcessId;
+        public int dwThreadId;
+    }
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+    public static extern bool CreateProcess(string app, string cmdline, IntPtr pa, IntPtr ta, bool inherit, uint flags, IntPtr env, string cwd, ref STARTUPINFO si, out PROCESS_INFORMATION pi);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    public static extern uint ResumeThread(IntPtr hThread);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    public static extern uint WaitForSingleObject(IntPtr h, uint ms);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    public static extern bool GetExitCodeProcess(IntPtr h, out uint code);
+    [DllImport("kernel32.dll")]
+    public static extern bool CloseHandle(IntPtr h);
+}
+'@
+}
+
+function Start-SuspendedContainedProcess {
+    param([string]$FilePath, [string[]]$ArgumentList, [string]$WorkingDirectory)
+    $quoted = foreach($arg in $ArgumentList){ '"'+([regex]::Replace(([regex]::Replace($arg,'(\\*)"','$1$1\"')),'(\\+)$','$1$1'))+'"' }
+    $cmdline = '"' + $FilePath + '"'
+    if ($quoted) { $cmdline += ' ' + ($quoted -join ' ') }
+    $outPipe = New-Object System.IO.Pipes.AnonymousPipeServerStream([System.IO.Pipes.PipeDirection]::In, [System.IO.HandleInheritability]::Inheritable)
+    $errPipe = New-Object System.IO.Pipes.AnonymousPipeServerStream([System.IO.Pipes.PipeDirection]::In, [System.IO.HandleInheritability]::Inheritable)
+    $inPipe = New-Object System.IO.Pipes.AnonymousPipeServerStream([System.IO.Pipes.PipeDirection]::Out, [System.IO.HandleInheritability]::Inheritable)
+    $si = New-Object 'SuspendedProc+STARTUPINFO'
+    $si.cb = [System.Runtime.InteropServices.Marshal]::SizeOf($si)
+    $si.dwFlags = 0x100  # STARTF_USESTDHANDLES
+    $si.hStdOutput = $outPipe.ClientSafePipeHandle.DangerousGetHandle()
+    $si.hStdError = $errPipe.ClientSafePipeHandle.DangerousGetHandle()
+    $si.hStdInput = $inPipe.ClientSafePipeHandle.DangerousGetHandle()
+    $pi = New-Object 'SuspendedProc+PROCESS_INFORMATION'
+    $flags = 0x4 -bor 0x08000000  # CREATE_SUSPENDED | CREATE_NO_WINDOW
+    $ok = [SuspendedProc]::CreateProcess($FilePath, $cmdline, [IntPtr]::Zero, [IntPtr]::Zero, $true, $flags, [IntPtr]::Zero, $WorkingDirectory, [ref]$si, [ref]$pi)
+    if (-not $ok) {
+        $outPipe.Dispose(); $errPipe.Dispose(); $inPipe.Dispose()
+        throw ('CREATE_PROCESS_FAILED: ' + [System.Runtime.InteropServices.Marshal]::GetLastWin32Error())
+    }
+    $outPipe.ClientSafePipeHandle.Dispose(); $errPipe.ClientSafePipeHandle.Dispose(); $inPipe.ClientSafePipeHandle.Dispose()
+    [pscustomobject]@{
+        ProcessHandle = $pi.hProcess; ThreadHandle = $pi.hThread; ProcessId = $pi.dwProcessId
+        StdoutStream = $outPipe; StderrStream = $errPipe; StdinStream = $inPipe
+    }
 }
 
 function Invoke-BoundedAgyProcess {
@@ -117,13 +209,21 @@ function Invoke-BoundedAgyProcess {
         if (-not $ok) { [KillOnCloseJob]::CloseHandle($job) | Out-Null; $job = [IntPtr]::Zero; throw 'CONTAINMENT_JOB_CONFIGURE_FAILED' }
     }
     try {
-        [void]$proc.Start(); $started=$true
         if ($EnableContainment -and $job -ne [IntPtr]::Zero) {
-            $assigned = [KillOnCloseJob]::AssignProcessToJobObject($job, $proc.Handle)
+            # F02B: launch suspended, assign to the Job Object before any code runs, then resume.
+            $suspended = Start-SuspendedContainedProcess -FilePath $FilePath -ArgumentList $ArgumentList -WorkingDirectory $WorkingDirectory
+            $assigned = [KillOnCloseJob]::AssignProcessToJobObject($job, $suspended.ProcessHandle)
             if (-not $assigned) { throw 'CONTAINMENT_ASSIGN_FAILED' }
+            [void][SuspendedProc]::ResumeThread($suspended.ThreadHandle)
+            $started = $true
+            try { $proc = [Diagnostics.Process]::GetProcessById($suspended.ProcessId) } catch { $proc = $null }
+            if ($null -ne $proc) { & $OnStarted $proc.Id | Out-Null }
+            $pump=[AgyProcessPumpV3]::new(); $pump.StartStreams($suspended.StdoutStream, $suspended.StderrStream, $suspended.StdinStream, $InputText)
+        } else {
+            [void]$proc.Start(); $started=$true
+            & $OnStarted $proc.Id | Out-Null
+            $pump=[AgyProcessPumpV3]::new(); $pump.Start($proc,$InputText)
         }
-        & $OnStarted $proc.Id | Out-Null
-        $pump=[AgyProcessPumpV3]::new(); $pump.Start($proc,$InputText)
         while($true) {
             foreach($queue in @($pump.Out,$pump.Err)) {
                 $chunk=$null
@@ -146,7 +246,8 @@ function Invoke-BoundedAgyProcess {
                 Write-Host ('[PROGRESS] elapsed={0:N0}s; idle={1:N0}s; captured={2} chars; PID={3}' -f $clock.Elapsed.TotalSeconds,$idleSec,($out.Length+$err.Length),$proc.Id)
                 $nextStatus=$clock.Elapsed.TotalSeconds+$StatusIntervalSeconds
             }
-            if($proc.HasExited -and $pump.OutDone -and $pump.ErrDone -and $pump.Out.IsEmpty -and $pump.Err.IsEmpty){break}
+            $procExited = if ($suspended) { ([SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 0) -eq 0) } elseif ($null -ne $proc) { $proc.HasExited } else { $true }
+            if($procExited -and $pump.OutDone -and $pump.ErrDone -and $pump.Out.IsEmpty -and $pump.Err.IsEmpty){break}
             if($clock.Elapsed.TotalSeconds -ge $TimeoutSeconds){$reason='WORK_DEADLINE';break}
             if($NoProgressSeconds -gt 0 -and ($clock.Elapsed.TotalSeconds-$lastProgress) -ge $NoProgressSeconds){$reason='NO_DURABLE_PROGRESS';break}
             if($InactivityTimeoutSeconds -gt 0 -and ($clock.Elapsed.TotalSeconds-$lastActivity) -ge $InactivityTimeoutSeconds){$reason='STALLED_OUTPUT';break}
@@ -154,11 +255,14 @@ function Invoke-BoundedAgyProcess {
         }
     } catch { $failure=$_ }
     finally {
-        if($started -and -not $proc.HasExited) {
-            $killer=Start-Process -FilePath "$env:SystemRoot/System32/taskkill.exe" -ArgumentList @('/PID',$proc.Id,'/T','/F') -WindowStyle Hidden -PassThru
+        $procExited = if ($suspended) { ([SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 0) -eq 0) } elseif ($null -ne $proc) { $proc.HasExited } else { $true }
+        $procPid = if ($suspended) { $suspended.ProcessId } elseif ($null -ne $proc) { $proc.Id } else { 0 }
+        if($started -and -not $procExited -and $procPid -gt 0) {
+            $killer=Start-Process -FilePath "$env:SystemRoot/System32/taskkill.exe" -ArgumentList @('/PID',$procPid,'/T','/F') -WindowStyle Hidden -PassThru
             if(-not $killer.WaitForExit(5000)){$killer.Kill()}
             $killer.Dispose()
-            if(-not $proc.WaitForExit(2000)){$failure='Cannot terminate owned CLI process'}
+            if ($suspended) { [void][SuspendedProc]::WaitForSingleObject($suspended.ProcessHandle, 2000) }
+            elseif ($null -ne $proc) { if(-not $proc.WaitForExit(2000)){$failure='Cannot terminate owned CLI process'} }
         }
         # Drain bytes queued before termination, including incomplete JSON lines.
         if($null -ne $pump){
@@ -173,15 +277,27 @@ function Invoke-BoundedAgyProcess {
                 }
             }
         }
-        $nativeExitCode=if($started -and $proc.HasExited){$proc.ExitCode}else{$null}
-        $exitCode=if($reason){124}elseif($failure){1}elseif($started){$proc.ExitCode}else{1}
+        if ($suspended) {
+            $exitCodeRaw = [uint32]0
+            [void][SuspendedProc]::GetExitCodeProcess($suspended.ProcessHandle, [ref]$exitCodeRaw)
+            $nativeExitCode = [int]$exitCodeRaw
+            $exitCode = if($reason){124}elseif($failure){1}elseif($started){[int]$exitCodeRaw}else{1}
+        } else {
+            $nativeExitCode=if($started -and $proc.HasExited){$proc.ExitCode}else{$null}
+            $exitCode=if($reason){124}elseif($failure){1}elseif($started){$proc.ExitCode}else{1}
+        }
         if($OutputLogPath){
             [IO.File]::WriteAllText(($OutputLogPath+'.stdout.txt'),$out.ToString(),[Text.UTF8Encoding]::new($false))
             [IO.File]::WriteAllText(($OutputLogPath+'.stderr.txt'),$err.ToString(),[Text.UTF8Encoding]::new($false))
             $capture=@{exit_code=$exitCode;native_exit_code=$nativeExitCode;stop_reason=$(if($reason){$reason}elseif($failure){'CAPTURE_EXCEPTION'}else{'PROCESS_EXIT'});failure=[string]$failure;stdout_chars=$out.Length;stderr_chars=$err.Length;reader_error=$(if($pump){[string]$pump.ReadError}else{''});input_error=$(if($pump){[string]$pump.InputError}else{''});readers_completed=$(if($pump){$pump.OutDone -and $pump.ErrDone}else{$false})}
             [IO.File]::WriteAllText(($OutputLogPath+'.process.json'),($capture|ConvertTo-Json),[Text.UTF8Encoding]::new($false))
         }
-        $proc.Dispose()
+        if ($null -ne $proc) { $proc.Dispose() }
+        if ($suspended) {
+            [SuspendedProc]::CloseHandle($suspended.ProcessHandle) | Out-Null
+            [SuspendedProc]::CloseHandle($suspended.ThreadHandle) | Out-Null
+            $suspended.StdoutStream.Dispose(); $suspended.StderrStream.Dispose(); $suspended.StdinStream.Dispose()
+        }
         if ($job -ne [IntPtr]::Zero) { [KillOnCloseJob]::CloseHandle($job) | Out-Null; $job = [IntPtr]::Zero }
     }
     if($failure){throw $failure}

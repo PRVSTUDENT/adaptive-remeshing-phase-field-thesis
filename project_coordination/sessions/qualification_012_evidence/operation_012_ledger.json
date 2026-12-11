@@ -1,0 +1,35 @@
+{
+  "operation_id": "METHOD-C-CASE3-MINIMAL-PHYSICAL-READINESS-20261211-012",
+  "authorized_by_review": "HND-METHODC-CASE3-NATIVE-CONTAINMENT-RESULT-20261211-001",
+  "activation_utc": "2026-12-11T16:43:39.917089+00:00",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+  "suite_invocations": [
+    {
+      "suite": "suite_1",
+      "test": "tests/unit/test_mode1_local_stageab.ps1",
+      "exit_code": 0,
+      "checks": 28
+    },
+    {
+      "suite": "suite_2",
+      "test": "tests/unit/test_mode1_abrupt_parent_containment.ps1",
+      "exit_code": 0
+    },
+    {
+      "suite": "suite_3",
+      "test": "tests/unit/test_mode1_bounded_process_helper.ps1",
+      "exit_code": 0
+    }
+  ],
+  "consumed_suite_invocations": 3,
+  "F02B_status": "RESOLVED_CREATE_SUSPENDED",
+  "F02B_note": "child launched via CreateProcess with CREATE_SUSPENDED, assigned to the Job Object, then ResumeThread \u2014 no executable code runs before containment",
+  "authorization_record_reconciliation": "previous review policy-hash discrepancy recorded; correct policy sha D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "new_source_hashes": {
+    "scripts/validation/Invoke-BoundedAgyProcess.ps1": "cf7978b3cc3111734b132a202548faa1c412c84fa7c55c0b5098f56ab3a28876",
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "466e2fa1c5f57f2df6f75fa1679f93ee4a0135000f212a2b07216b98261f88cf",
+    "tests/unit/test_mode1_local_stageab.ps1": "004077013799da182df2272937158810f3d1d1336c6b3bb69963088c785ede3e",
+    "tests/unit/test_mode1_abrupt_parent_containment.ps1": "e5baaebc98c47805c3361e0ff5660861f8d46881f4f3321abb9cafe99971d6bf",
+    "tests/unit/test_mode1_bounded_process_helper.ps1": "e028b2632492b0f15d6704fadeeb6a5c5992ec10bb314ac8c56c16b452985b4f"
+  }
+}
