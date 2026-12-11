@@ -1,0 +1,48 @@
+{
+  "operation_id": "METHOD-C-CASE3-LOCAL-WRAPPER-SYNTHETIC-QUALIFICATION-20261211-008",
+  "authorized_by_review": "HND-METHODC-CASE3-WRAPPER-QUALIFICATION-RENEWAL-20261211-001",
+  "authorized_source_commit": "f1859672257199ed09c990f586050878d713b28e",
+  "activation_utc": "2026-12-11T15:22:44.121735+00:00",
+  "expiry_utc": "2026-12-11T15:52:44.121735+00:00",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+  "maximum_suite_invocations": 2,
+  "maximum_cumulative_test_process_seconds": 180,
+  "maximum_seconds_per_suite": 120,
+  "maximum_concurrent_suites": 1,
+  "maximum_operation_elapsed_seconds": 1800,
+  "source_hashes": {
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "3a9875b3982bb26e61097a0434f0105ac8d95a773d8f091be08bf227ad6b98be",
+    "tests/unit/test_mode1_local_stageab.ps1": "dcefaca8a12ae49e4fa0b8439bf0cc310ffb6280a1d4279bf21e4995d8b57435",
+    "scripts/validation/Invoke-BoundedAgyProcess.ps1": "23eb7118aa93e969e4a1b74e324212fafcbae317d41c0d6d4bb9ef1ff0158761",
+    "scripts/controller/review_dispatcher.py": "05e54e4b77959fdd4900a267e22785474ec4fd2a0446034cee712afc60453f66"
+  },
+  "suite_invocations": [
+    {
+      "attempt_id": "METHOD-C-CASE3-LOCAL-WRAPPER-SYNTHETIC-QUALIFICATION-20261211-008-INV-001",
+      "test_path": "tests/unit/test_mode1_local_stageab.ps1",
+      "powershell_exe": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "python_exe": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "started_at_utc": "2026-12-11T15:22:44.121735+00:00",
+      "finished_at_utc": "2026-12-11T15:23:39.321936+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 28,
+      "timeout": false,
+      "stdout_tail": "PASS: 18 synthetic wrapper checks passed (authorization, expiry, replay, reservation, output-dir, timeout descendant kill, interruption, mutation, malformed/nonpassing evidence, terminal evidence)",
+      "stdout_sha256": "d51bf4fbabe61a58c86dcc4836a528f169b93748aeae4e46c12b30de0707a4d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "SYNTHETIC_WRAPPER_SUITE_PASS_PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "consumed_suite_invocations": 1,
+  "consumed_test_process_seconds": 28,
+  "remaining_suite_invocations": 1,
+  "remaining_test_process_seconds": 152,
+  "post_run_source_hashes": {
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "3a9875b3982bb26e61097a0434f0105ac8d95a773d8f091be08bf227ad6b98be",
+    "tests/unit/test_mode1_local_stageab.ps1": "dcefaca8a12ae49e4fa0b8439bf0cc310ffb6280a1d4279bf21e4995d8b57435",
+    "scripts/validation/Invoke-BoundedAgyProcess.ps1": "23eb7118aa93e969e4a1b74e324212fafcbae317d41c0d6d4bb9ef1ff0158761",
+    "scripts/controller/review_dispatcher.py": "05e54e4b77959fdd4900a267e22785474ec4fd2a0446034cee712afc60453f66"
+  },
+  "source_unchanged_after_run": true,
+  "second_invocation_policy": "NOT_CONSUMED; second is a maximum, not mandatory"
+}
