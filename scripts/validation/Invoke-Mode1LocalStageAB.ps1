@@ -125,7 +125,7 @@ function Test-OwnerAuthorizedStageAB {
         Review    = 'HND-METHODC-CASE3-FD-ORIENTATION-018-RELEASE-20261211-001'
         Commit    = '09d6b2eb52c635a3cb34358e5f180b4c67ff9952'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
-        Manifest  = 'TO_BE_PINNED_AT_COMMIT'
+        Manifest  = '0D43FEF09446E1AECE9297BA22D351873CC79E583AC6F43B624163546C0F6A74'
         Approve   = 'TO_BE_PINNED_AT_COMMIT'
         OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_018_OPTIONB.json'
         CommitField = 'corrected_package_commit'
