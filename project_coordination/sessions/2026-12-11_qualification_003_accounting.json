@@ -1,17 +1,162 @@
 {
-  "operation_id": "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
-  "review_id": "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
-  "operation_started_utc": "2026-12-11T13:07:45.779100+00:00",
-  "max_operation_seconds": 5400,
-  "max_suite_invocations": 6,
-  "max_cumulative_test_process_seconds": 600,
-  "max_single_test_seconds": 180,
-  "max_concurrent_test_suites": 1,
-  "repair_batches_authorized": 1,
-  "repair_batches_consumed": 0,
-  "suite_invocations": [],
-  "test_process_wall_seconds": 0.0,
-  "physical_computations_authorized": 0,
-  "pbs_submissions_authorized": 0,
-  "status": "OPEN_NO_SUITE_STARTED"
+    "max_concurrent_test_suites":  1,
+    "max_cumulative_test_process_seconds":  600,
+    "max_operation_seconds":  5400,
+    "max_single_test_seconds":  180,
+    "max_suite_invocations":  6,
+    "operation_id":  "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
+    "operation_started_utc":  "2026-12-11T13:07:45.779100+00:00",
+    "pbs_submissions_authorized":  0,
+    "physical_computations_authorized":  0,
+    "repair_batch":  {
+                         "changed_files":  [
+                                               "scripts/validation/coupled_newton_derivative_verification.py",
+                                               "scripts/validation/generate_1427139_forensics_and_figure.py",
+                                               "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+                                               "tests/unit/test_1427568_consistent_newton_regression.py",
+                                               "scripts/hpc/mode1_execution_gate.py",
+                                               "tests/unit/test_mode1_python_newton_safety.py",
+                                               "tests/unit/test_mode1_execution_gate.py",
+                                               "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/qualification_runner.py"
+                                           ],
+                         "consumed_utc":  "2026-12-11T14:20:00+00:00",
+                         "immutable_preserved":  [
+                                                     "H15 history floor (hq0/ht0 unchanged)",
+                                                     "original residuals, thresholds and sentinel unchanged",
+                                                     "frozen UEL / INP / donor hashes unchanged",
+                                                     "no tolerance relaxation"
+                                                 ],
+                         "note":  "All six suite invocations remain reserved for the final committed source after Codex handoff. No test suite, solver, Abaqus or PBS execution occurred during the repair batch.",
+                         "scope":  "R01-R03 branch-verification/negative-control/actual-assembler repairs, R05 authorization-binding provenance gap, R06 durable qualification runner",
+                         "suites_launched":  0,
+                         "timestamp_correction":  "Agent-recorded consumed_utc is in the future relative to 2026-12-11T13:31Z; retained as originally recorded and not an authenticated event time."
+                     },
+    "repair_batches_authorized":  1,
+    "repair_batches_consumed":  1,
+    "review_id":  "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
+    "status":  "FAILED_QUALIFICATION_REVIEW_REQUIRED",
+    "suite_invocations":  [
+                              {
+                                  "command":  [
+                                                  "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                                                  "-m",
+                                                  "pytest",
+                                                  "-v",
+                                                  "tests/unit/test_mode1_execution_gate.py",
+                                                  "tests/unit/test_mode1_python_newton_safety.py",
+                                                  "tests/unit/test_1427568_consistent_newton_regression.py",
+                                                  "tests/unit/test_review_dispatcher.py"
+                                              ],
+                                  "cwd":  "D:\\Master thesis\\Adaptive remeshing",
+                                  "dependency_versions":  {
+                                                              "matplotlib":  "3.10.9",
+                                                              "numpy":  "2.3.1",
+                                                              "pytest":  "9.1.1",
+                                                              "scipy":  "1.16.2"
+                                                          },
+                                  "elapsed_seconds":  13.610918,
+                                  "ended_utc":  "2026-12-11T13:33:39.180583+00:00",
+                                  "git_commit":  "c3148cd85d941ebf559054a79573fb5c4820cee2",
+                                  "interpreter":  {
+                                                      "executable":  "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                                                      "version":  "Python 3.13.5"
+                                                  },
+                                  "operation_id":  "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
+                                  "pytest_summary":  {
+                                                         "errors":  0,
+                                                         "failed":  0,
+                                                         "passed":  95,
+                                                         "skipped":  6
+                                                     },
+                                  "remaining_after":  {
+                                                          "remaining_operation_seconds":  3846.595753,
+                                                          "remaining_suite_invocations":  5,
+                                                          "remaining_test_wall_seconds":  586.389082
+                                                      },
+                                  "returncode":  1,
+                                  "review_id":  "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
+                                  "sequence":  1,
+                                  "source_sha256":  {
+                                                        "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/qualification_runner.py":  "84df810442300a5e89f0de943a2cd9efafb9c630bc67afaaf383e870708cd234",
+                                                        "scripts/hpc/mode1_execution_gate.py":  "e1c3338bf82257ef5b344f1894827fc0f02f2944b99e2d0fa12b107f3d0d7219",
+                                                        "scripts/validation/coupled_newton_derivative_verification.py":  "e7694783c9384bec5db203ccd36213d82b8e602c4c8ce7f94c91b5b4755c12f2",
+                                                        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py":  "11365d80c603be7fb530c2dffac903a7f55e1910112b28ccb284d9e8e138713d",
+                                                        "scripts/validation/generate_1427139_forensics_and_figure.py":  "d5c1d0f567648421da0799c9e643df25a47c8a9586c6e60efa85dad96ea8fbd6",
+                                                        "tests/unit/test_1427568_consistent_newton_regression.py":  "1a1cd2751f784b0d6cd68c66d9b98276cdf9a5b2b6ec58f20478c4b4afdf85dd",
+                                                        "tests/unit/test_mode1_execution_gate.py":  "f8bf2b0ad1b2387ae1618b19b8bc76554a78b306ef5e6adf773977f4823a1404",
+                                                        "tests/unit/test_mode1_python_newton_safety.py":  "a02605fa832d0ce070f826eca24e79443b9f701d340d9c70e15d92ca04916671",
+                                                        "tests/unit/test_review_dispatcher.py":  "4ca78e92d4e2ef19303cc3a1c5d610e953af07e3403002138ab0c3f9fa12123b"
+                                                    },
+                                  "started_utc":  "2026-12-11T13:33:25.565771+00:00",
+                                  "status":  "COMPLETED_ACCOUNTED",
+                                  "stderr_path":  "project_coordination/sessions/qualification_003_evidence\\invocation_01_stderr.txt",
+                                  "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                                  "stdout_path":  "project_coordination/sessions/qualification_003_evidence\\invocation_01_stdout.txt",
+                                  "stdout_sha256":  "3a4afd1677ea3cd2dd2bcafcfd7ea08e13df6c32d15072c10e8a116d8ba40a61",
+                                  "termination":  "FAILED",
+                                  "verified_counts":  {
+                                                          "passed":  95,
+                                                          "failed":  5,
+                                                          "skipped":  6,
+                                                          "subtests_passed":  18
+                                                      }
+                              },
+                              {
+                                  "command":  [
+                                                  "C:\\Windows\\System32\\wsl.exe",
+                                                  "-d",
+                                                  "Ubuntu",
+                                                  "--exec",
+                                                  "/usr/bin/python3",
+                                                  "-m",
+                                                  "unittest",
+                                                  "-v",
+                                                  "tests.unit.test_mode1_python_newton_safety.TestLauncher"
+                                              ],
+                                  "cwd":  "D:\\Master thesis\\Adaptive remeshing",
+                                  "dependency_versions":  {
+                                                              "matplotlib":  "3.10.9",
+                                                              "numpy":  "2.3.1",
+                                                              "pytest":  "9.1.1",
+                                                              "scipy":  "1.16.2"
+                                                          },
+                                  "elapsed_seconds":  3.170624,
+                                  "ended_utc":  "2026-12-11T13:34:10.259179+00:00",
+                                  "git_commit":  "c3148cd85d941ebf559054a79573fb5c4820cee2",
+                                  "interpreter":  {
+                                                      "executable":  "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                                                      "version":  "Python 3.13.5"
+                                                  },
+                                  "operation_id":  "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
+                                  "pytest_summary":  null,
+                                  "remaining_after":  {
+                                                          "remaining_operation_seconds":  3815.5156509999997,
+                                                          "remaining_suite_invocations":  4,
+                                                          "remaining_test_wall_seconds":  583.218458
+                                                      },
+                                  "returncode":  1,
+                                  "review_id":  "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
+                                  "sequence":  2,
+                                  "source_sha256":  {
+                                                        "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/qualification_runner.py":  "84df810442300a5e89f0de943a2cd9efafb9c630bc67afaaf383e870708cd234",
+                                                        "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/run_coupled_newton.py":  "7b34d2730035cb3308b1875921ca8897074582b04d8e03ea508a70574e4d6c57",
+                                                        "scripts/hpc/mode1_execution_gate.py":  "e1c3338bf82257ef5b344f1894827fc0f02f2944b99e2d0fa12b107f3d0d7219",
+                                                        "tests/unit/test_mode1_python_newton_safety.py":  "a02605fa832d0ce070f826eca24e79443b9f701d340d9c70e15d92ca04916671"
+                                                    },
+                                  "started_utc":  "2026-12-11T13:34:07.084376+00:00",
+                                  "status":  "COMPLETED_ACCOUNTED",
+                                  "stderr_path":  "project_coordination/sessions/qualification_003_evidence\\invocation_02_stderr.txt",
+                                  "stderr_sha256":  "ef3ac6a8f3d13d069343248dad792a231906ee2752b7037adb0d682583edbf88",
+                                  "stdout_path":  "project_coordination/sessions/qualification_003_evidence\\invocation_02_stdout.txt",
+                                  "stdout_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                                  "termination":  "FAILED",
+                                  "verified_counts":  {
+                                                          "passed":  5,
+                                                          "errors":  1,
+                                                          "skipped":  0
+                                                      }
+                              }
+                          ],
+    "test_process_wall_seconds":  16.781542,
+    "failure_disposition":  "Two suites consumed; production repair batch consumed; no automatic follow-up repair batch or physical execution. Independent review required."
 }

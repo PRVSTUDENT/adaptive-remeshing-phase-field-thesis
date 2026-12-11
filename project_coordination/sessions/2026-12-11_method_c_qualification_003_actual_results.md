@@ -1,0 +1,11 @@
+# Method C qualification 003: actual results
+
+Source commit c3148cd85: one consolidated synthetic repair batch. No physical Case 3 assembly, Stage A/B or Stage C attempt, Abaqus or PBS submission occurred. Historical PBS count 138 of cap 142. The execution sentinel remains active; physical release is not authorized.
+
+Two of six suites were consumed, actual process wall 16.781542 s. Full exact commands, start/end timestamps, exit codes, source hashes and artifacts are in 2026-12-11_qualification_003_accounting.json. Suite 1 used Windows Python 3.13 and reported 95 passed, 5 failed, 6 Linux-only skips and 18 subtests passed; process exit 1. Four adapter test fixtures use td.name even though TemporaryDirectory context manager yields a string. One T3 restricted-free-DOF test compares the perturbed signature at the exact history floor against an earlier signature computed using an empty T3 floor, making the comparison inconsistent. These are source-observed explanations of failures, not proof the underlying implementation is correct.
+
+Suite 2 ran the six Linux TestLauncher watchdog tests using WSL /usr/bin/python3; five passed and the parent-interruption test errored because the attempt terminal launcher_manifest.json was missing. Process exit 1. This is a genuine evidence-preservation failure or a fixture timing defect requiring diagnosis; do not infer which without evidence.
+
+Qualification FAILED. Do not execute physical Stage A/B or automatically repair/retry under the exhausted single repair-batch scope. Request one successor review of these concrete results and a narrow allowance to address and retest them. After successful synthetic qualification, request separate explicit authorization of one local Stage A/B attempt with unchanged 600 s/200 assemblies/500 phase iterations/batch 128/zero Stage C and zero PBS. Preserve frozen UEL, H15 and all residuals and thresholds.
+
+The 004 interim ChatGPT response arrived with a matching outer bridge identity but was prose rather than required structured JSON; the guarded parser rejected it. It is not approval. The rejected exact response remains preserved for bridge reconciliation; do not fabricate provenance.

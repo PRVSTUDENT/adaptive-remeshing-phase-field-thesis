@@ -1,0 +1,29 @@
+test_input_mutation_rejected (tests.unit.test_mode1_python_newton_safety.TestLauncher.test_input_mutation_rejected) ... ok
+test_nonzero_missing_and_malformed_rejected (tests.unit.test_mode1_python_newton_safety.TestLauncher.test_nonzero_missing_and_malformed_rejected) ... ok
+test_parent_interruption_reaps_child_and_distinct_status (tests.unit.test_mode1_python_newton_safety.TestLauncher.test_parent_interruption_reaps_child_and_distinct_status) ... ERROR
+test_runtime_source_mutation_rejected (tests.unit.test_mode1_python_newton_safety.TestLauncher.test_runtime_source_mutation_rejected) ... ok
+test_success_and_final_hashes (tests.unit.test_mode1_python_newton_safety.TestLauncher.test_success_and_final_hashes) ... ok
+test_timeout_kills_descendant_group (tests.unit.test_mode1_python_newton_safety.TestLauncher.test_timeout_kills_descendant_group) ... ok
+
+======================================================================
+ERROR: test_parent_interruption_reaps_child_and_distinct_status (tests.unit.test_mode1_python_newton_safety.TestLauncher.test_parent_interruption_reaps_child_and_distinct_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/Master thesis/Adaptive remeshing/tests/unit/test_mode1_python_newton_safety.py", line 109, in test_parent_interruption_reaps_child_and_distinct_status
+    result=self.result()
+           ^^^^^^^^^^^^^
+  File "/mnt/d/Master thesis/Adaptive remeshing/tests/unit/test_mode1_python_newton_safety.py", line 64, in result
+    return json.loads((self.run/'attempt_123.test/launcher_manifest.json').read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpjcaawsot/run/attempt_123.test/launcher_manifest.json'
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.489s
+
+FAILED (errors=1)

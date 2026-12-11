@@ -1,131 +1,131 @@
 {
-  "active": true,
-  "agent": "claude",
-  "session_id": "2026-12-11_claude_qualification_003",
-  "task_id": "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
-  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-  "started_at_utc": "2026-12-11T13:07:45.779100+00:00",
-  "starting_commit": "f7de7d2cf",
-  "allowed_write_scope": [
-    "project_coordination/**",
-    "scripts/validation/coupled_newton_derivative_verification.py",
-    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
-    "scripts/validation/generate_1427139_forensics_and_figure.py",
-    "tests/unit/test_1427568_consistent_newton_regression.py",
-    "tests/unit/test_mode1_execution_gate.py",
-    "tests/unit/test_mode1_python_newton_safety.py",
-    "tests/unit/test_review_dispatcher.py",
-    "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/**",
-    "scripts/hpc/mode1_execution_gate.py",
-    "scripts/hpc/preflight_package49_authorization.py",
-    "scripts/hpc/Invoke-Mode1Execution.ps1"
-  ],
-  "forbidden_paths": [
-    "agent_handoff/**",
-    "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
-    "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/**",
-    "preserved failed-job evidence",
-    "unrelated dirty files"
-  ],
-  "additional_pbs_authorized": 0,
-  "notes": "Claude Code takeover session. User explicitly resumed the paused Method C research (pause release 2026-12-10T16:40Z by codex). One bounded local same-target coupled-block diagnostic per validated review HND-METHODC-CASE3-1427568-BATCH-20261210-001 future_session_plan. Zero PBS. Pre-existing working tree: 6269 dirty paths (docs/MA_..._BACKUP_20260917_115915/* deletions, .agents/* and MA_Report_2026/* modifications) preserved untouched. Identity registration: claude added to PROTOCOL_VERSION.json supported_agents and AGENT_PROTOCOL.md as minimal compatibility change preserving codex|grok|gemini-antigravity. UPDATE 2026-12-10T19:45Z: coupled-block diagnostic complete (FAIL_OUTER_SWEEP_LIMIT, bounded negative result, commits 1cbf0d77d/fdb2a6b3e/382685f3e pushed to main); guarded review dispatch HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001 preserved unpublished (DryRun-validated) after the auto-mode classifier blocked the external bridge write; session kept active by claude so the same session resumes when the user authorizes the dispatcher run. UPDATE 2026-12-10T20:30Z: guarded PAD dispatcher (Option B user-approved narrow permission rule) published the request at 20:13 (archive request_20261210_201311_...-001.txt); the matching review response (APPROVE / BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_ONLY / DIAGNOSE, master goal OPEN) arrived by user paste, was envelope-validated (correlation/task/goal match; canonical rules/policy SHA-256 2ACA5525.../D7276CA4... recomputed and matched against the live bridge files; reviewed commit 1cbf0d77d is an ancestor of origin/main) and archived at project_coordination/bridge_thesis_review/HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json (sha256 a7be0ce4...70e7c). Reviewer authorized ONE bounded local same-target consistent-history semismooth coupled Newton diagnostic (new task METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210) with critical finding F02 (Kdu is suppressed when the already-maximized trial history is passed as floor; build the tangent with immutable H15 as floor). Predecessor report overstatements corrected per F03/F04 without overwriting the immutable evidence JSON/PNG. The still-polling dispatcher instance is a duplicate consumer of the same handoff: per the no-duplicate-dispatch rule it must not be re-armed; its validated_response.txt save (if it later completes) is redundant with the user-paste archive. UPDATE 2026-12-10T21:35:00Z: review HND-METHODC-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-RERUN-20261210-001 returned REJECT (line-380 fix accepted; R01-R10 defects identified). Proceeding with authorized bounded offline software-correction preflight (0 full Case 3, 0 PBS, cum 138). Session continues under registered identity \"claude\" (Claude Code harness; underlying model reported as deepseek-v4-pro). UPDATE 2026-12-10T22:05:00Z: USER DIRECTIVE received (overnight Case 3 HPC campaign): max 4 additional PBS submissions, cumulative cap 142 (from 138), walltime <=12h, CPU 8/16/32/64, parallel scientifically-distinct qualified experiments. Numerical strategies: (1) corrected consistent-history semismooth coupled Newton, (2) reduced-space primal-dual active-set coupled Newton, (3) trust-region/safeguarded coupled Newton globalization, (4) Abaqus continuation if prerequisites met. RECORDED AS PENDING: scientific review gate NOT passed (software-preflight review HND-METHODC-CASE3-1427568-SOFTWARE-PREFLIGHT-20261210-001 returned malformed/off-scope prose and was REJECTED; no valid APPROVE authorizes any numerical run), strategies 2-4 are unimplemented, and no qualified HPC manifest exists. ZERO submissions made; ZERO job IDs. Budget expansion registered as user-authorized but SUBJECT to the review + qualification gates. No submission until a matching validated independent review authorizes specific qualified experiments through Invoke-Mode1Execution.ps1. UPDATE 2026-12-10T23:05:00Z: independent source inspection of commit 315d74405 identified a verification-design defect at line 484: the FD acceptance criterion explicitly excludes every one-sided finite-difference result (requires not one_sided). Since all ten directions are branch-unstable (one-sided), the gate cannot pass. Kdu/P_d one-sided rel_err (~78%%/~110%%) is a branch-crossing artifact, NOT proof of analytic incorrectness. Retracted. Next: verify Kdu with branch-preserving directions + direction-consistent history derivatives; verify P_d with the exact directional derivative of the piecewise projection law. The 1 authorized Stage A/B attempt is consumed; a corrected-verification run requires re-authorization. 2026-12-11 user explicitly transferred ownership from AGY and Aider; no matching writer process found. Existing uncommitted changes preserved. 2026-12-11 explicit four-hour Method C execution directive; exclusive Codex writer; Stage A/B consumed and review required. 2026-12-11 manual packet copied to clipboard; review pending; duplicate PAD consumers unresolved; no new PBS; test accounting discrepancy recorded in session report. User-relayed independent review allows one consolidated synthetic qualification operation; zero physical runs and zero PBS. Preserve sentinel.\n2026-12-11T07:5xZ CLAUDE TAKEOVER: validated live-PAD review APPROVE (HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002, scope=TARGETED_FINAL_SOFTWARE_QUALIFICATION_AND_PINNED_RUNTIME_PREPARATION_ONLY). Envelope/correlation/canonical-hash/commit checks all passed; raw sha 69BD1123...78A0043. Authorized operation METHOD-C-CASE3-PINNED-NEWTON-FINAL-SYNTHETIC-QUALIFICATION-20261211: <=1 repair batch, <=8 test-suite runs, <=900s cumulative test wall, <=180s/suite, 0 full-Case3, 0 Stage A/B, 0 PBS. Gaps G01-G10 to close. Physical Stage A/B NOT reauthorized; placeholder sentinel stays active.",
-  "superseded_session": {
-    "active": false,
-    "agent": "codex",
-    "session_id": "2026-12-10_codex_1427568_working_set",
-    "task_id": "METHOD-C-CASE3-1427568-WORKING-SET-20261210",
-    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "started_at_utc": "2026-12-10T16:20:54.7508446Z",
-    "starting_commit": "8d444cdbcdebe943c36d337c3199882bfc725d2f",
-    "allowed_write_scope": [
-      "project_coordination/**",
-      "scripts/validation/**",
-      "results/validation/**",
-      "results/figures/**",
-      "docs/validation/**",
-      "tests/unit/**"
-    ],
-    "additional_pbs_authorized": 0,
-    "ended_at_utc": "2026-12-10T16:40:05.5923279Z",
-    "release_reason": "Explicit user pause; matching bridge review APPROVE phase only and WAIT"
-  },
-  "registered_hpc_budget_additional": 4,
-  "registered_hpc_budget_cumulative_cap": 142,
-  "qualified_pbs_submissions": 0,
-  "cumulative_pbs_submissions": 138,
-  "max_new_pbs_submissions": 0,
-  "checkpoint_20261211_0700": {
-    "execution_model": "pinned-git-checkout",
-    "adapter_commit": "8b0d899dc",
-    "aider_pending_uncommitted": [
-      "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
-      "tests/unit/test_1427568_consistent_newton_regression.py"
-    ],
-    "aider_assembler_unchanged": "scripts/validation/generate_1427139_forensics_and_figure.py",
-    "frozen_physics_verified_in_aider_diff": true,
-    "immutable_input_hashes_verified": true,
-    "no_pbs_submitted": true,
-    "resume_condition": "Aider commits its derivative-verification corrections (final SHA) -> pin HPC checkout (detached worktree) -> authenticate dynamic deps + non-Git inputs -> dispatch guarded review -> matching decision=APPROVE with explicit Stage A/B re-authorization -> Invoke-Mode1Execution.ps1. No submission before authorization."
-  },
-  "ended_at_utc": "2026-12-11T12:56:04.934512+00:00",
-  "release_reason": "",
-  "software_suite_invocations_consumed": 6,
-  "software_suite_wall_seconds": 28.29,
-  "software_suite_accounting_note": "software_suite_invocations_consumed=6 / software_suite_wall_seconds=28.29 record the CLOSED previous 6-suite consolidated allowance (disposition CLOSED_PRESERVED per review HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002 test_accounting). They do NOT carry over to the new additive 8-suite allowance; reset_historical_counters=false and new_allowance_is_additive=true.",
-  "new_allowance_20261211_accounting": {
-    "operation_id": "METHOD-C-CASE3-PINNED-NEWTON-FINAL-SYNTHETIC-QUALIFICATION-20261211",
-    "authorized_by_review": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
-    "review_validated_at_utc": "2026-12-11T11:57:00Z",
-    "maximum_test_suite_executions": 8,
-    "maximum_cumulative_test_wall_seconds": 900,
-    "maximum_wall_seconds_per_suite": 180,
-    "maximum_total_operation_wall_seconds": 5400,
-    "additive_and_fresh": true,
-    "consumed_suite_executions_min_documented": 1,
-    "consumed_suite_executions_exact": 8,
-    "consumed_test_wall_seconds_reconciled": null,
-    "reconciliation_note": "Recovered eight completed pytest invocations between 11:58:40 and 12:15:54 UTC from Claude transcript ab7bde9b-fcc7-4173-b46c-881dbcefb61c.jsonl. Failed suite counts. A failed py_compile command short-circuited before pytest and is not counted. Earlier 11:55:15 baseline is preserved as an additional historical invocation before review validation; authorization at that time not established. Total elapsed wall not reconstructed; pytest-reported runtimes are lower bounds only.",
-    "calendar_expiry_if_applicable_utc": "2026-12-11T13:27:00Z",
-    "reconciled_at_utc": "2026-12-11T12:40:14Z",
-    "reconciled_by": "claude",
-    "remaining_suite_executions": 0
-  },
-  "pending_review": {
-    "correlation_id": "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
-    "status": "MATCHED_APPROVE_SOFTWARE_ONLY_NOT_DISPATCHER_ATTESTED",
-    "reviewed_commit": "c436f128b9afbaf6d5b754857dead285ccca8273"
-  },
-  "checkpoint_20261211_software_qualification": {
-    "commit": "1c69c583b",
-    "branch": "agy/gap-f1640-10-r1-implementation",
-    "gaps_closed": [
-      "G01",
-      "G02",
-      "G03",
-      "G04",
-      "G05",
-      "G06",
-      "G07"
-    ],
-    "gaps_remaining": [
-      "G08",
-      "G09",
-      "G10"
-    ],
-    "tests": "87 passed, 6 Linux-only skips, 14 subtests passed",
-    "physical_stage_ab_reauthorized": false,
-    "additional_pbs_authorized": 0,
-    "cumulative_pbs_submissions": 138,
-    "placeholder_sentinel_active": true
-  },
-  "resume_condition": "Prepare + dispatch one consolidated execution-release review request (final commit 1c69c583b, proposed manifest, immutable inputs, test results, Stage A/B limits) via guarded bridge; then, on matching APPROVE with explicit Stage A/B re-authorization, execute through Invoke-Mode1Execution.ps1. G08-G10 (remote preflight identity, pinned runtime, PAD provenance) must be reconciled before/with that dispatch.",
-  "lease": {
-    "coordinator": "codex",
-    "owner": "claude",
-    "purpose": "One bounded synthetic branch-verification repair batch and qualified test operation, reviewed 003; no physical execution or PBS",
-    "exclusive_writer": true,
-    "allowance_ledger": "project_coordination/sessions/2026-12-11_qualification_003_accounting.json",
-    "review_id": "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
-    "operation_started_utc": "2026-12-11T13:07:45.779100+00:00"
-  }
+    "active":  true,
+    "agent":  "codex",
+    "session_id":  "2026-12-11_claude_qualification_003",
+    "task_id":  "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
+    "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "started_at_utc":  "2026-12-11T13:07:45.779100+00:00",
+    "starting_commit":  "f7de7d2cf",
+    "allowed_write_scope":  [
+                                "project_coordination/**",
+                                "scripts/validation/coupled_newton_derivative_verification.py",
+                                "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+                                "scripts/validation/generate_1427139_forensics_and_figure.py",
+                                "tests/unit/test_1427568_consistent_newton_regression.py",
+                                "tests/unit/test_mode1_execution_gate.py",
+                                "tests/unit/test_mode1_python_newton_safety.py",
+                                "tests/unit/test_review_dispatcher.py",
+                                "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/**",
+                                "scripts/hpc/mode1_execution_gate.py",
+                                "scripts/hpc/preflight_package49_authorization.py",
+                                "scripts/hpc/Invoke-Mode1Execution.ps1"
+                            ],
+    "forbidden_paths":  [
+                            "agent_handoff/**",
+                            "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
+                            "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_dc_ext/r1/**",
+                            "preserved failed-job evidence",
+                            "unrelated dirty files"
+                        ],
+    "additional_pbs_authorized":  0,
+    "notes":  "Claude Code takeover session. User explicitly resumed the paused Method C research (pause release 2026-12-10T16:40Z by codex). One bounded local same-target coupled-block diagnostic per validated review HND-METHODC-CASE3-1427568-BATCH-20261210-001 future_session_plan. Zero PBS. Pre-existing working tree: 6269 dirty paths (docs/MA_..._BACKUP_20260917_115915/* deletions, .agents/* and MA_Report_2026/* modifications) preserved untouched. Identity registration: claude added to PROTOCOL_VERSION.json supported_agents and AGENT_PROTOCOL.md as minimal compatibility change preserving codex|grok|gemini-antigravity. UPDATE 2026-12-10T19:45Z: coupled-block diagnostic complete (FAIL_OUTER_SWEEP_LIMIT, bounded negative result, commits 1cbf0d77d/fdb2a6b3e/382685f3e pushed to main); guarded review dispatch HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001 preserved unpublished (DryRun-validated) after the auto-mode classifier blocked the external bridge write; session kept active by claude so the same session resumes when the user authorizes the dispatcher run. UPDATE 2026-12-10T20:30Z: guarded PAD dispatcher (Option B user-approved narrow permission rule) published the request at 20:13 (archive request_20261210_201311_...-001.txt); the matching review response (APPROVE / BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_ONLY / DIAGNOSE, master goal OPEN) arrived by user paste, was envelope-validated (correlation/task/goal match; canonical rules/policy SHA-256 2ACA5525.../D7276CA4... recomputed and matched against the live bridge files; reviewed commit 1cbf0d77d is an ancestor of origin/main) and archived at project_coordination/bridge_thesis_review/HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json (sha256 a7be0ce4...70e7c). Reviewer authorized ONE bounded local same-target consistent-history semismooth coupled Newton diagnostic (new task METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210) with critical finding F02 (Kdu is suppressed when the already-maximized trial history is passed as floor; build the tangent with immutable H15 as floor). Predecessor report overstatements corrected per F03/F04 without overwriting the immutable evidence JSON/PNG. The still-polling dispatcher instance is a duplicate consumer of the same handoff: per the no-duplicate-dispatch rule it must not be re-armed; its validated_response.txt save (if it later completes) is redundant with the user-paste archive. UPDATE 2026-12-10T21:35:00Z: review HND-METHODC-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-RERUN-20261210-001 returned REJECT (line-380 fix accepted; R01-R10 defects identified). Proceeding with authorized bounded offline software-correction preflight (0 full Case 3, 0 PBS, cum 138). Session continues under registered identity \"claude\" (Claude Code harness; underlying model reported as deepseek-v4-pro). UPDATE 2026-12-10T22:05:00Z: USER DIRECTIVE received (overnight Case 3 HPC campaign): max 4 additional PBS submissions, cumulative cap 142 (from 138), walltime \u003c=12h, CPU 8/16/32/64, parallel scientifically-distinct qualified experiments. Numerical strategies: (1) corrected consistent-history semismooth coupled Newton, (2) reduced-space primal-dual active-set coupled Newton, (3) trust-region/safeguarded coupled Newton globalization, (4) Abaqus continuation if prerequisites met. RECORDED AS PENDING: scientific review gate NOT passed (software-preflight review HND-METHODC-CASE3-1427568-SOFTWARE-PREFLIGHT-20261210-001 returned malformed/off-scope prose and was REJECTED; no valid APPROVE authorizes any numerical run), strategies 2-4 are unimplemented, and no qualified HPC manifest exists. ZERO submissions made; ZERO job IDs. Budget expansion registered as user-authorized but SUBJECT to the review + qualification gates. No submission until a matching validated independent review authorizes specific qualified experiments through Invoke-Mode1Execution.ps1. UPDATE 2026-12-10T23:05:00Z: independent source inspection of commit 315d74405 identified a verification-design defect at line 484: the FD acceptance criterion explicitly excludes every one-sided finite-difference result (requires not one_sided). Since all ten directions are branch-unstable (one-sided), the gate cannot pass. Kdu/P_d one-sided rel_err (~78%%/~110%%) is a branch-crossing artifact, NOT proof of analytic incorrectness. Retracted. Next: verify Kdu with branch-preserving directions + direction-consistent history derivatives; verify P_d with the exact directional derivative of the piecewise projection law. The 1 authorized Stage A/B attempt is consumed; a corrected-verification run requires re-authorization. 2026-12-11 user explicitly transferred ownership from AGY and Aider; no matching writer process found. Existing uncommitted changes preserved. 2026-12-11 explicit four-hour Method C execution directive; exclusive Codex writer; Stage A/B consumed and review required. 2026-12-11 manual packet copied to clipboard; review pending; duplicate PAD consumers unresolved; no new PBS; test accounting discrepancy recorded in session report. User-relayed independent review allows one consolidated synthetic qualification operation; zero physical runs and zero PBS. Preserve sentinel.\n2026-12-11T07:5xZ CLAUDE TAKEOVER: validated live-PAD review APPROVE (HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002, scope=TARGETED_FINAL_SOFTWARE_QUALIFICATION_AND_PINNED_RUNTIME_PREPARATION_ONLY). Envelope/correlation/canonical-hash/commit checks all passed; raw sha 69BD1123...78A0043. Authorized operation METHOD-C-CASE3-PINNED-NEWTON-FINAL-SYNTHETIC-QUALIFICATION-20261211: \u003c=1 repair batch, \u003c=8 test-suite runs, \u003c=900s cumulative test wall, \u003c=180s/suite, 0 full-Case3, 0 Stage A/B, 0 PBS. Gaps G01-G10 to close. Physical Stage A/B NOT reauthorized; placeholder sentinel stays active. 2026-12-11T14:2xZ CONSOLIDATED QUALIFICATION 003 REPAIR BATCH (claude sole implementation owner; review HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003 APPROVE): implemented R01-R03 (free-DOF branch-compatible directions via gf.build_free_mech_directions + genuine crossing negative controls + fail_closed_fd_pass aggregate; actual-assembler Q4/T3 restricted-free-map regressions with nonzero prescribed BCs), R05 require_python_review provenance binding (status REVIEWED / reviewer / HND correlation), R06 durable qualification_runner.py (313 dir). Zero suites executed; all six suite invocations reserved for Codex final-committed-source run. repair_batches_consumed=1 recorded in sessions/2026-12-11_qualification_003_accounting.json. Active lease intact; stop for controlled Codex handoff. Controlled handoff to Codex after Claude process 3028 exited 0 on 2026-12-11T13:30Z; source inspection and remaining work continue within the same repair operation, zero suites launched.",
+    "superseded_session":  {
+                               "active":  false,
+                               "agent":  "codex",
+                               "session_id":  "2026-12-10_codex_1427568_working_set",
+                               "task_id":  "METHOD-C-CASE3-1427568-WORKING-SET-20261210",
+                               "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                               "started_at_utc":  "2026-12-10T16:20:54.7508446Z",
+                               "starting_commit":  "8d444cdbcdebe943c36d337c3199882bfc725d2f",
+                               "allowed_write_scope":  [
+                                                           "project_coordination/**",
+                                                           "scripts/validation/**",
+                                                           "results/validation/**",
+                                                           "results/figures/**",
+                                                           "docs/validation/**",
+                                                           "tests/unit/**"
+                                                       ],
+                               "additional_pbs_authorized":  0,
+                               "ended_at_utc":  "2026-12-10T16:40:05.5923279Z",
+                               "release_reason":  "Explicit user pause; matching bridge review APPROVE phase only and WAIT"
+                           },
+    "registered_hpc_budget_additional":  4,
+    "registered_hpc_budget_cumulative_cap":  142,
+    "qualified_pbs_submissions":  0,
+    "cumulative_pbs_submissions":  138,
+    "max_new_pbs_submissions":  0,
+    "checkpoint_20261211_0700":  {
+                                     "execution_model":  "pinned-git-checkout",
+                                     "adapter_commit":  "8b0d899dc",
+                                     "aider_pending_uncommitted":  [
+                                                                       "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+                                                                       "tests/unit/test_1427568_consistent_newton_regression.py"
+                                                                   ],
+                                     "aider_assembler_unchanged":  "scripts/validation/generate_1427139_forensics_and_figure.py",
+                                     "frozen_physics_verified_in_aider_diff":  true,
+                                     "immutable_input_hashes_verified":  true,
+                                     "no_pbs_submitted":  true,
+                                     "resume_condition":  "Aider commits its derivative-verification corrections (final SHA) -\u003e pin HPC checkout (detached worktree) -\u003e authenticate dynamic deps + non-Git inputs -\u003e dispatch guarded review -\u003e matching decision=APPROVE with explicit Stage A/B re-authorization -\u003e Invoke-Mode1Execution.ps1. No submission before authorization."
+                                 },
+    "ended_at_utc":  "2026-12-11T12:56:04.934512+00:00",
+    "release_reason":  "",
+    "software_suite_invocations_consumed":  6,
+    "software_suite_wall_seconds":  28.29,
+    "software_suite_accounting_note":  "software_suite_invocations_consumed=6 / software_suite_wall_seconds=28.29 record the CLOSED previous 6-suite consolidated allowance (disposition CLOSED_PRESERVED per review HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002 test_accounting). They do NOT carry over to the new additive 8-suite allowance; reset_historical_counters=false and new_allowance_is_additive=true.",
+    "new_allowance_20261211_accounting":  {
+                                              "operation_id":  "METHOD-C-CASE3-PINNED-NEWTON-FINAL-SYNTHETIC-QUALIFICATION-20261211",
+                                              "authorized_by_review":  "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+                                              "review_validated_at_utc":  "2026-12-11T11:57:00Z",
+                                              "maximum_test_suite_executions":  8,
+                                              "maximum_cumulative_test_wall_seconds":  900,
+                                              "maximum_wall_seconds_per_suite":  180,
+                                              "maximum_total_operation_wall_seconds":  5400,
+                                              "additive_and_fresh":  true,
+                                              "consumed_suite_executions_min_documented":  1,
+                                              "consumed_suite_executions_exact":  8,
+                                              "consumed_test_wall_seconds_reconciled":  null,
+                                              "reconciliation_note":  "Recovered eight completed pytest invocations between 11:58:40 and 12:15:54 UTC from Claude transcript ab7bde9b-fcc7-4173-b46c-881dbcefb61c.jsonl. Failed suite counts. A failed py_compile command short-circuited before pytest and is not counted. Earlier 11:55:15 baseline is preserved as an additional historical invocation before review validation; authorization at that time not established. Total elapsed wall not reconstructed; pytest-reported runtimes are lower bounds only.",
+                                              "calendar_expiry_if_applicable_utc":  "2026-12-11T13:27:00Z",
+                                              "reconciled_at_utc":  "2026-12-11T12:40:14Z",
+                                              "reconciled_by":  "claude",
+                                              "remaining_suite_executions":  0
+                                          },
+    "pending_review":  {
+                           "correlation_id":  "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
+                           "status":  "MATCHED_APPROVE_SOFTWARE_ONLY_NOT_DISPATCHER_ATTESTED",
+                           "reviewed_commit":  "c436f128b9afbaf6d5b754857dead285ccca8273"
+                       },
+    "checkpoint_20261211_software_qualification":  {
+                                                       "commit":  "1c69c583b",
+                                                       "branch":  "agy/gap-f1640-10-r1-implementation",
+                                                       "gaps_closed":  [
+                                                                           "G01",
+                                                                           "G02",
+                                                                           "G03",
+                                                                           "G04",
+                                                                           "G05",
+                                                                           "G06",
+                                                                           "G07"
+                                                                       ],
+                                                       "gaps_remaining":  [
+                                                                              "G08",
+                                                                              "G09",
+                                                                              "G10"
+                                                                          ],
+                                                       "tests":  "87 passed, 6 Linux-only skips, 14 subtests passed",
+                                                       "physical_stage_ab_reauthorized":  false,
+                                                       "additional_pbs_authorized":  0,
+                                                       "cumulative_pbs_submissions":  138,
+                                                       "placeholder_sentinel_active":  true
+                                                   },
+    "resume_condition":  "Prepare + dispatch one consolidated execution-release review request (final commit 1c69c583b, proposed manifest, immutable inputs, test results, Stage A/B limits) via guarded bridge; then, on matching APPROVE with explicit Stage A/B re-authorization, execute through Invoke-Mode1Execution.ps1. G08-G10 (remote preflight identity, pinned runtime, PAD provenance) must be reconciled before/with that dispatch.",
+    "lease":  {
+                  "coordinator":  "codex",
+                  "owner":  "codex",
+                  "purpose":  "One bounded synthetic branch-verification repair batch and qualified test operation, reviewed 003; no physical execution or PBS",
+                  "exclusive_writer":  true,
+                  "allowance_ledger":  "project_coordination/sessions/2026-12-11_qualification_003_accounting.json",
+                  "review_id":  "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
+                  "operation_started_utc":  "2026-12-11T13:07:45.779100+00:00"
+              }
 }
