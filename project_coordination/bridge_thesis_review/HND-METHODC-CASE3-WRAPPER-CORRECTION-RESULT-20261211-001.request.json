@@ -1,0 +1,31 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-WRAPPER-CORRECTION-RESULT-20261211-001",
+  "task_id": "METHOD-C-CASE3-WRAPPER-CORRECTION-RESULT-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "6d0a2818d738199b4daa8c99fa9ed231333767ca",
+  "title": "Report operation 009 F01/F03 closure, F02 OPEN disposition, and Stage A/B readiness",
+  "evidence": {
+    "correction_report": "project_coordination/sessions/2026-12-11_wrapper_release_blocker_correction_009.md",
+    "ledger": "project_coordination/sessions/qualification_009_evidence/operation_009_ledger.json",
+    "stdout": "project_coordination/sessions/qualification_009_evidence/suite_001.stdout.txt",
+    "stderr": "project_coordination/sessions/qualification_009_evidence/suite_001.stderr.txt",
+    "wrapper": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+    "wrapper_sha256": "cfa80dfdb4b504dc1e8e82e094500dbda0d4f05539f083269113bde0c706f5bc",
+    "test_sha256": "3f21c270f713ad574cbea2aac98fb21b4799b5d1c546c08a52f7aa56d376f532",
+    "validated_approval": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-SYNTHETIC-RESULT-RELEASE-BLOCKERS-20261211-001.validated-response.json"
+  },
+  "facts": "Operation METHOD-C-CASE3-WRAPPER-RELEASE-BLOCKER-CORRECTION-20261211-009 completed under the APPROVE released by HND-METHODC-CASE3-SYNTHETIC-RESULT-RELEASE-BLOCKERS-20261211-001. F01 is closed: the manifest entry point now resolves the manifest from the authenticated operation definition, rejects a differing caller-supplied manifest, verifies the manifest raw-byte SHA-256 against the authenticated dispatcher manifest key, and enforces a ManifestBinding so every execution-critical parameter must equal the authenticated manifest. F03 is closed: an empty evidence-manifest path no longer disables the check; the manifest must be non-empty, reside within the authorized output directory, and carry a valid recomputed evidence SHA-256. The focused suite passed 22 synthetic checks (18 prior + 1 F01 negative + 3 F03 negatives), exit 0 in 35 seconds. One of three suite invocations was consumed (35 of 300 cumulative test-process seconds); suites 2 and 3 were not consumed. The shared helper scripts/validation/Invoke-BoundedAgyProcess.ps1 and dispatcher scripts/controller/review_dispatcher.py are byte-unchanged; the numerical solver, frozen UEL, immutable inputs and thresholds are unchanged. F02 remains OPEN: abrupt-parent containment was not implemented because it requires a kill-on-close Job Object in the shared helper, which exceeds the single-implementation-batch scope.",
+  "current_source_findings": "F02 is preserved as an unresolved physical-release requirement: the wrapper still relies on the shared bounded-process helper for ordinary timeout/launch-exception cleanup, and containment after abrupt termination of the wrapper parent is not established. Physical release must remain prohibited until F02 is resolved or explicitly accepted as a documented limitation by independent review.",
+  "request": "Independently review the F01/F03 closure evidence and the F02 OPEN disposition. Either authorize a narrowly scoped follow-up to implement and qualify kill-on-close abrupt-parent containment in the shared bounded-process helper (with a targeted abrupt-parent test), or accept the documented F02 limitation and its physical-release prohibition. Then state the exact conditions for the separately authenticated physical Case 3 Stage A/B release against the qualified numerical source and immutable increment-15 donor. Do not authorize physical Stage A/B, Stage C, Abaqus, or PBS in this decision. Return exactly one JSON-fenced review; master_goal_status OPEN.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected wrapper closes F01 and F03 with sufficient evidence and whether F02 must be resolved by a further bounded containment change before a physical Stage A/B release can be justified.",
+    "expected_numerical_result": "Independent acceptance of the F01/F03 correction evidence, a disposition for F02, and an explicit statement of the remaining conditions for the separately authenticated physical Stage A/B release, with zero physical computations or PBS submissions in this step.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
