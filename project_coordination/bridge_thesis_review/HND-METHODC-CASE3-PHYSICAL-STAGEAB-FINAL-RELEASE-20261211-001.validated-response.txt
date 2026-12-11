@@ -1,0 +1,335 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PHYSICAL-STAGEAB-FINAL-RELEASE-20261211-001",
+  "task_id": "METHOD-C-CASE3-PHYSICAL-STAGEAB-RELEASE-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit_sha": "6093542b289badaaacda1624f668e5f8e0a9b43d",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "APPROVE the exact bounded physical Case 3 increment-16 Stage A/B scientific diagnostic and its reviewed immutable executable package, subject to successful authenticated dispatcher release and the mandatory local prelaunch checks specified below. All six submitted artifact SHA-256 values, all seven declared runtime-source SHA-256 values, the dispatcher SHA-256 and both canonical policy hashes have now been independently recomputed from commit-pinned repository bytes and match exactly. Operation 014 materially addresses the previously identified execution-binding defects. Residual exceptional-path cleanup and dependency-provenance limitations remain documented, but do not justify another generalized wrapper-development campaign for this single bounded experiment provided the fail-closed, exclusive ownership and no-retry conditions are enforced. The immediate priority is now physical Jacobian verification, followed by increment-16 coupled equilibrium. This approval is not itself a cryptographically signed dispatcher receipt.",
+  "duplicate_request_reconciliation": {
+    "classification": "DIRECTLY_VERIFIED",
+    "uploaded_request_count": 2,
+    "byte_identical": true,
+    "bytes_per_request": 21795,
+    "sha256": "9127F8FE86BA865741B296E402A31DA77E4464350549F78A12472E14017F3A6D",
+    "disposition": "One review decision and one prospective physical attempt for the shared correlation identity. No duplicate execution allowance."
+  },
+  "evidence_authentication": {
+    "classification": "DIRECTLY_VERIFIED",
+    "method": "Retrieved commit-pinned repository file contents in base64 encoding, decoded the raw bytes and independently recomputed SHA-256. The SHA-256 implementation was checked against the standard abc test vector before computing artifact hashes.",
+    "reviewed_artifact_hashes": {
+      "project_coordination/local_execution/method_c_case3_local_stageab_20261211_001.release-manifest.json": "3F158317752CD2A930E3165DD28457E2F82385BF54E803C3A1C1F0593B6B1820",
+      "project_coordination/candidate_definitions/method_c_case3_local_stageab_20261211_001.json": "72F18DC91FD2AFF21AF5DED7D890A035315C96E2A028212B9A243CE7297419C4",
+      "scripts/validation/Invoke-BoundedAgyProcess.ps1": "EDE457C12454C4E9652CA3A0DB2EF0B681D9C491F555AF490376F84E58A6C6C9",
+      "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "FA580949A75DA4BA91BCE9E1B1370D4E88E36C6F7C6D201E054D283BE38A5338",
+      "tests/unit/test_mode1_f02b_cleanup_and_manifest_schema.ps1": "71EAC995D888C00EE2D6D6797B9F381E6B8863C612D2DDC45C19B346971C4722",
+      "project_coordination/sessions/2026-12-11_operation_014_accounting.json": "8363DAD6399E5B184C4100DFFD2F4CE5A1DB9A0EE7F25C53796BFB38AD570C2D"
+    },
+    "additional_verified_hashes": {
+      "scripts/controller/review_dispatcher.py": "05E54E4B77959FDD4900A267E22785474EC4FD2A0446034CEE712AFC60453F66",
+      ".agents/scripts/bridge_rules.txt": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+      ".agents/scripts/bridge_research_policy.json": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+      "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "11365D80C603BE7FB530C2DFFAC903A7F55E1910112B28CCB284D9E8E138713D",
+      "scripts/validation/verify_n3_early_r1_preflight_qa15_to_qa17.py": "0D073C6538A6814824D1E8402122BBBDAF4C543466156EBEFE8CF08000227B81",
+      "scripts/validation/generate_1427139_forensics_and_figure.py": "D5C1D0F567648421DA0799C9E643DF25A47C8A9586C6E60EFA85DAD96EA8FBD6",
+      "scripts/validation/resolve_qa07_to_qa10_and_donor_212.py": "288457F07462DA0411CD485E4ACF002A8B55DAA07D7DB879759487437242D230",
+      "scripts/validation/coupled_newton_derivative_verification.py": "E7694783C9384BEC5DB203CCD36213D82B8E602C4C8CE7F94C91B5B4755C12F2"
+    },
+    "artifact_hashes_matched": 6,
+    "runtime_source_hashes_matched": 7,
+    "dispatcher_hash_matched": true,
+    "canonical_rules_hash_matched": true,
+    "canonical_policy_hash_matched": true,
+    "total_distinct_repository_files_hash_verified": 14,
+    "commit_comparison": {
+      "base": "a0cbedcff42b1d5b428ad308618b727b6bf8eb72",
+      "head": "6093542b289badaaacda1624f668e5f8e0a9b43d",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "numerical_solver_source_changed_in_comparison": false,
+      "frozen_uel_changed_in_comparison": false,
+      "production_input_deck_changed_in_comparison": false,
+      "dispatcher_source_changed_in_comparison": false
+    }
+  },
+  "operation_014_findings": [
+    {
+      "id": "F01A_POST_APPROVAL_MANIFEST_MUTATION",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "CORRECTED_IN_MANIFEST",
+      "finding": "The manifest contains the intended review correlation identity and an explicit authorization expiry before authentication. The previous post-approval mutation requirement is removed.",
+      "remaining_condition": "The genuine dispatcher state and signed receipt must use the exact same correlation identity. The unchanged dispatcher otherwise generates a fresh UUID-based correlation when no existing state or response supplies one. Merely declaring the desired identity in the manifest does not prove that the authentic dispatcher has reserved it. Verify the actual transaction before launching; never edit the approved manifest or fabricate state to reconcile a mismatch."
+    },
+    {
+      "id": "F01B_INTERPRETER_AND_WORKSPACE_BINDING",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "CORRECTED_FOR_REVIEWED_INVOCATION",
+      "finding": "The manifest entry point now extracts workspace and interpreter identity from the manifest, compares differing overrides and uses the resulting manifest-derived values. Both file_path and python_path specify the same absolute Python313 executable.",
+      "remaining_condition": "Use the reviewed manifest entry point exclusively and authenticate the actual local interpreter and workspace. Do not invoke the internal core function as an alternative execution route."
+    },
+    {
+      "id": "F01C_ACTUAL_INPUT_PATH_BINDING",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "CORRECTED_IN_MANIFEST",
+      "finding": "All eight immutable bindings now use absolute paths inside the same MODE1_INPUT_DIR consumed by the numerical diagnostic. The expected hashes agree with the previously submitted eight immutable identities.",
+      "remaining_condition": "Recompute all eight local staged-file hashes before and after the diagnostic. The remote manifest declarations have been independently inspected, but the actual Windows staged files remain locally reported evidence."
+    },
+    {
+      "id": "F02B_CLEANUP_COMPLETION",
+      "classification": "DIRECTLY_VERIFIED",
+      "status": "MATERIALLY_IMPROVED_WITH_RESIDUAL_LIMITATION",
+      "finding": "The assignment and resume failure paths now distinguish WAIT_OBJECT_0 from TIMEOUT and FAILED. Failure messages identify the affected PID when cleanup is unconfirmed. The final native wait is also inspected.",
+      "residual_limitation": "The implementation still closes native handles unconditionally in its final cleanup section. Furthermore, the final wait failure only replaces the failure record when no prior failure is present. Therefore a universal guarantee of termination confirmation before handle release is not established. The synthetic suite checks source patterns and a normal contained launch rather than dynamically inducing every exceptional native failure path.",
+      "disposition": "Accept the documented residual limitation for this one bounded diagnostic, with strict fail-closed accounting. Any ambiguous termination, timeout, assignment failure, resume failure or cleanup uncertainty is a terminal failed attempt. Reconcile the process identity and descendants before considering any subsequent operation. No automatic retry or second attempt is authorized. This is a limited experimental acceptance, not generalized containment certification."
+    },
+    {
+      "id": "F01D_RUNTIME_ENVIRONMENT_AND_IMPORT_CLOSURE",
+      "classification": "PARTLY_VERIFIED",
+      "status": "SUFFICIENT_CONFIGURATION_PROGRESS_LOCAL_PREFLIGHT_REQUIRED",
+      "finding": "The manifest now binds PYTHONPATH to the isolated workspace and existing dependency layer and records Python 3.13.5, NumPy 2.3.1 and SciPy 1.16.2. The reported read-only import check is relevant to the intended computation.",
+      "residual_limitation": "Full interpreter, imported-module and native-library byte identity has not been independently established. A PYTHONPATH declaration and successful basic imports alone do not prove complete lazy-import or native dependency closure.",
+      "disposition": "Authenticate the existing local environment and previously qualified dependency inventory during immediate preflight. Do not initiate another dependency-development or package-installation campaign. If the exact environment cannot be established, stop before physical execution."
+    }
+  ],
+  "operation_014_accounting": {
+    "classification": "COMMITTED_RECORD_DIRECTLY_VERIFIED_EXECUTION_REPORTED_ONLY",
+    "operation_id": "METHOD-C-CASE3-FINAL-EXECUTABLE-BINDING-CORRECTION-20261211-014",
+    "implementation_batches_reported": 1,
+    "synthetic_suite_invocations_reported": 1,
+    "synthetic_suite_exit_code_reported": 0,
+    "synthetic_suite_process_seconds_reported": 3.78,
+    "maximum_authorized_test_process_seconds": 180,
+    "recorded_test_start_utc": "2026-12-11T17:44:57.8317516Z",
+    "recorded_test_finish_utc": "2026-12-11T17:45:01.6158735Z",
+    "physical_stage_ab_attempts_reported": 0,
+    "stage_c_attempts_reported": 0,
+    "abaqus_invocations_reported": 0,
+    "pbs_submissions_reported": 0,
+    "finding": "The committed accounting record is consistent with the previously assigned preparation limits. Original process stdout, stderr and complete local execution evidence were not independently retrieved or replayed. Do not describe the reported synthetic result as an independently rerun test.",
+    "disposition": "Preserve operation 014 as consumed preparation. No additional synthetic suite or implementation batch is allocated by this review."
+  },
+  "release_authorization": {
+    "scientific_decision": "APPROVE_SINGLE_BOUNDED_PHYSICAL_STAGE_AB_DIAGNOSTIC",
+    "operation_id": "method_c_case3_local_stageab_20261211_001",
+    "attempt_id": "method_c_case3_local_stageab_20261211_001",
+    "review_handoff_id": "HND-METHODC-CASE3-PHYSICAL-STAGEAB-FINAL-RELEASE-20261211-001",
+    "release_package_commit": "6093542b289badaaacda1624f668e5f8e0a9b43d",
+    "qualified_numerical_source_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "release_manifest_sha256": "3F158317752CD2A930E3165DD28457E2F82385BF54E803C3A1C1F0593B6B1820",
+    "candidate_definition_sha256": "72F18DC91FD2AFF21AF5DED7D890A035315C96E2A028212B9A243CE7297419C4",
+    "authorization_expiry_utc": "2026-12-13T23:59:59Z",
+    "research_freeze": "2026-12-13",
+    "dispatcher_signature_supplied_by_chatgpt": false,
+    "dispatcher_signed_receipt_required": true,
+    "dispatcher_packet_fingerprint": "MUST_BE_AUTHENTICALLY_COMPUTED_AND_VERIFIED_BY_EXISTING_DISPATCHER",
+    "physical_launch_permitted": "ONLY_AFTER_ALL_MANDATORY_PRELAUNCH_GATES_PASS",
+    "scope": "One local physical Stage A/B derivative-verification diagnostic at the exact specified increment-16 target. No Stage C, Abaqus, PBS or production continuation."
+  },
+  "mandatory_prelaunch_gates": [
+    {
+      "gate": "G01_EXCLUSIVE_OWNERSHIP",
+      "requirement": "Claude remains the sole implementation owner and execution coordinator. Confirm no conflicting local computation, unresolved suspended process, previous attempt or duplicate bridge transaction."
+    },
+    {
+      "gate": "G02_EXACT_WORKSPACE",
+      "requirement": "Materialize only the reviewed wrapper, helper, candidate definition, immutable manifest, dispatcher and authentic existing public key into the isolated workspace. Preserve the qualified numerical source. Do not broadly copy or stage unrelated repository files."
+    },
+    {
+      "gate": "G03_AUTHENTIC_DISPATCHER_RECEIPT",
+      "requirement": "Use the existing authenticated receipt producer. Obtain a genuine Ed25519-signed APPROVE receipt that matches the actual operation, correlation identity, recomputed dispatcher packet fingerprint and reviewed source hashes. The local dispatcher --check-review must return exit 0 and AUTHENTICATED_INDEPENDENT_REVIEW. Confirm that the dispatcher correlation also matches the manifest review_handoff_id. No receipt fabrication, manual trust bypass, unsigned substitutes, copied historical approvals or post-approval manifest mutation."
+    },
+    {
+      "gate": "G04_LOCAL_IMMUTABLE_BYTES",
+      "requirement": "Independently verify all eight actual staged input hashes and all declared runtime-source hashes against the reviewed manifest. Check that the manifest itself retains SHA-256 3F158317752CD2A930E3165DD28457E2F82385BF54E803C3A1C1F0593B6B1820."
+    },
+    {
+      "gate": "G05_INTERPRETER_AND_DEPENDENCIES",
+      "requirement": "Confirm the declared Python313 executable, actual module origins, existing qualified dependency layer and compatible native numerical libraries. Exclude unexpected user-site or ambient import substitutions. Verify availability of the dispatcher's required cryptographic dependency as well as numerical dependencies. No physical diagnostic import during preliminary dependency inspection."
+    },
+    {
+      "gate": "G06_ONCE_ONLY_RESERVATION",
+      "requirement": "Confirm a fresh output directory and unused exclusive attempt reservation. Any pre-existing or ambiguous reservation must be reconciled, not deleted or reset. Establish the fresh output through the reviewed wrapper."
+    },
+    {
+      "gate": "G07_EXPIRY_AND_SCOPE",
+      "requirement": "Verify authorization freshness, respect the December 13 research freeze, confirm RUN_STAGE_AB_ONLY=True, and preserve all limits, physics, numerical parameters and acceptance thresholds."
+    }
+  ],
+  "next_instruction_to_antigravity": "CLAUDE: Proceed directly toward the one approved physical Stage A/B diagnostic. Do not create another generalized infrastructure-development operation. Complete the enumerated local prelaunch gates using the existing authenticated dispatcher, isolated workspace and qualified dependency layer. Reconcile the identical handoff uploads as one transaction. If a valid dispatcher-signed APPROVE is produced for the exact immutable manifest and all gates pass, invoke the reviewed Invoke-Mode1LocalStageAB.ps1 manifest entry point exactly once with the approved operation identity, authenticated isolated workspace and specified interpreter. Run the unchanged numerical diagnostic with RUN_STAGE_AB_ONLY=True, maximum 600 seconds, 200 assemblies, 500 phase iterations and phase batch 128. Preserve all output, failures, immutable input checks and once-only accounting. If the genuine receipt cannot be produced, the correlation identity does not match, local hashes differ, the environment cannot be authenticated, containment is uncertain or the reservation is already consumed, stop before physical launch or terminate the existing attempt as appropriate. Do not bypass the gate or initiate an automatic retry. On completion, publish the genuine Stage A/B result immediately for independent review. AIDER: Continue the read-only mathematical preparation of Stage C, focusing on consistent-history tangent correctness, the projection branch signature based on z=d+lambda, fixed multiplier reconstruction, reduced-space PDAS and globalization. Prepare concrete implementable corrections and their mathematical justification without modifying files, launching jobs or dispatching the bridge. Neither agent is authorized to run Stage C under this approval.",
+  "instruction": "MOVE TO PHYSICAL STAGE A/B NOW, subject to authentic dispatcher authorization and successful local preflight. No further speculative wrapper-development cycle is requested. The next scientific result must concern the actual physical model rather than another synthetic-only qualification.",
+  "next_experiment": {
+    "operation_id": "method_c_case3_local_stageab_20261211_001",
+    "exclusive_owner": "claude",
+    "authorization_type": "SINGLE_BOUNDED_PHYSICAL_DIAGNOSTIC_SUBJECT_TO_AUTHENTICATED_RELEASE",
+    "execution_platform": "LOCAL_WINDOWS_ISOLATED_WORKSPACE",
+    "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+    "working_directory": "D:\\Master thesis\\methodc-local-97f8c363f",
+    "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "launcher": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+    "diagnostic_script": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_001.release-manifest.json",
+    "mode": "RUN_STAGE_AB_ONLY=True",
+    "donor": {
+      "job_id": 1427568,
+      "step": 3,
+      "last_converged_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "donor_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "input_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+    },
+    "limits": {
+      "maximum_physical_stage_ab_attempts": 1,
+      "maximum_concurrent_physical_attempts": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_total_residual_and_jacobian_assembly_calls": 200,
+      "maximum_phase_preflight_iterations": 500,
+      "maximum_phase_release_batch": 128,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "additional_implementation_batches": 0,
+      "additional_synthetic_suite_invocations": 0,
+      "automatic_retry": false,
+      "production_execution": false,
+      "production_artifact_modification": false,
+      "load_target_change": false,
+      "tolerance_relaxation": false,
+      "additional_remeshing": false,
+      "restart_from_diagnostic_arrays": false
+    },
+    "preserved_numerical_parameters": {
+      "phase_upper_bound": 1.0,
+      "unit_projection_penalty": 1.0,
+      "near_equality_fixed_dofs": 43,
+      "near_equality_classification_tolerance": 1e-14,
+      "diagnostic_residual_gate": "STRICTLY_BELOW_1e-12",
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "finite_difference_relative_tolerance": 1e-5,
+      "finite_difference_near_zero_absolute_tolerance": 1e-9,
+      "finite_difference_h_min": 1e-6,
+      "finite_difference_h_max": 0.001
+    },
+    "scientific_acceptance": [
+      "Authenticate the exact increment-15 donor, production deck, frozen UEL and all five registered supporting inputs.",
+      "Reproduce the predecessor constrained phase-field result under the existing acceptance thresholds.",
+      "Demonstrate residual equivalence between the qualified formulations.",
+      "Verify the required physical Jacobian blocks and projection-related derivatives.",
+      "Demonstrate that Kdu is suppressed when the immutable H15 floor is active and correctly differentiated when the current driving-energy branch is active.",
+      "Use branch-compatible finite differences and the existing coverage requirements rather than treating nonsmooth branch crossing as automatic analytical tangent failure.",
+      "Retain genuine branch-crossing negative controls and explain any skipped or inadmissible perturbations.",
+      "Preserve the immutable H15 history without accumulating rejected trial histories.",
+      "Respect every existing residual, derivative, feasibility, stationarity and execution limit.",
+      "Produce STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW only if the existing physical acceptance requirements are genuinely satisfied."
+    ],
+    "required_output_evidence": {
+      "primary_result": "increment16_1427568_consistent_coupled_newton_r3.json",
+      "evidence_manifest": "increment16_1427568_consistent_coupled_newton_r3_manifest.json",
+      "additional_records": [
+        "Authentic dispatcher-signed receipt and verified correlation identity",
+        "Exact release manifest fingerprint and local raw-byte SHA-256",
+        "Wrapper terminal execution record",
+        "Actual stdout and stderr",
+        "Native process exit and containment disposition",
+        "Exclusive reservation and attempt accounting",
+        "Before-and-after hashes for the eight immutable staged files",
+        "Local interpreter and dependency provenance",
+        "Actual physical assembly count",
+        "Actual phase iteration count",
+        "Actual wall time and available CPU time",
+        "Physical Jacobian block coverage",
+        "Branch-compatible finite-difference errors",
+        "Negative-control results",
+        "Residual equivalence and phase reproduction results",
+        "Exact terminal failure reason if any acceptance condition is unmet"
+      ]
+    },
+    "terminal_decision_tree": {
+      "STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW": "Publish exact numerical evidence and request immediate independent scientific review for Stage C. Do not start Stage C automatically.",
+      "PHASE_REPRODUCTION_FAILURE": "Preserve the exact predecessor mismatch and stop. Identify the first inconsistent residual, bound or history quantity.",
+      "JACOBIAN_VERIFICATION_FAILURE": "Preserve failing block, branch classification, direction, perturbation size, analytical derivative, finite-difference derivative and error. Distinguish an analytical defect from a branch-crossing artifact before proposing a correction.",
+      "BUDGET_OR_TIMEOUT_FAILURE": "Preserve all partial numerical evidence and accounting. No additional attempt under this approval.",
+      "AUTHENTICATION_OR_ENVIRONMENT_FAILURE": "Stop without physical launch. Report the exact failed prelaunch gate and preserve the transaction.",
+      "CONTAINMENT_OR_CLEANUP_FAILURE": "Treat the attempt as terminal and potentially unresolved until process identity and descendants are reconciled. No restart or second launch.",
+      "UNCLASSIFIED_FAILURE": "Preserve complete exception, traceback, process disposition and available evidence. Do not convert an unclassified failure into PASS."
+    }
+  },
+  "stage_c_scientific_preparation": {
+    "execution_authorized": false,
+    "priority": "HIGH",
+    "purpose": "Avoid further delay between a successful Stage A/B review and the actual increment-16 coupled equilibrium experiment.",
+    "mathematical_tasks": [
+      "Derive the exact coupled residual and generalized Jacobian using the immutable H15 floor.",
+      "Verify the sign convention of the phase multiplier in raw_phase_residual + lambda = 0 and the projection equation.",
+      "Reconstruct lambda_fixed = -raw_phase_residual_fixed where damage degrees of freedom are prescribed.",
+      "Classify projection branches using z=d+lambda rather than damage proximity alone.",
+      "Derive a consistent switching convention at exact and near-active bounds.",
+      "Check reduced-space PDAS elimination and active-degree prescribed increments.",
+      "Check sparse Cartesian indexing of the reduced mechanical-damage block matrix.",
+      "Specify a linear-system residual acceptance criterion and consistent nonlinear globalization.",
+      "Avoid zero-step locking of genuinely free damage degrees of freedom.",
+      "Require simultaneous mechanical equilibrium, phase stationarity, feasibility and complementarity rather than accepting separate block solutions."
+    ],
+    "preferred_next_solver": "Qualified consistent-history coupled Newton, if the physical Jacobian passes.",
+    "fallback": "Reduced-space primal-dual active-set method, subject to separate reviewed implementation and release.",
+    "prohibited_shortcuts": [
+      "History or irreversibility relaxation",
+      "Material parameter changes",
+      "Artificially reduced physical acceptance requirements",
+      "Unreviewed load-target changes",
+      "Accepting phase-only convergence as coupled equilibrium",
+      "Using diagnostic arrays as an unverified production restart"
+    ]
+  },
+  "review_limitations": [
+    "The independent review authenticated repository artifact bytes and inspected source code. It did not execute the physical numerical model.",
+    "The two uploaded requests were independently compared byte-for-byte; they represent one transaction.",
+    "The actual eight staged Windows input files, installed interpreter, full dependency inventory, live processes and reservation state were not directly accessible.",
+    "The reported operation 014 synthetic PASS was not independently rerun. Its source primarily validates source patterns, manifest declarations and the positive containment path.",
+    "A universal native process cleanup guarantee is not established. The approval explicitly accepts the remaining bounded experimental limitation only under terminal failure accounting and no-retry conditions.",
+    "The actual authenticated dispatcher correlation reservation and packet fingerprint were not independently retrieved. They remain mandatory launch-time gates.",
+    "No Ed25519 signing key is available to this reviewer. This JSON expresses the independent APPROVE decision but is not a signed receipt. Only the genuine existing authenticated receipt producer may supply that receipt.",
+    "The candidate remains a read-only scientific evaluation definition and must not be promoted into an HPC submission operation.",
+    "No new numerical or scientific acceptance is claimed merely because the execution package is approved."
+  ],
+  "pbs_accounting": {
+    "historically_reported_consumed": 138,
+    "registered_ceiling": 142,
+    "historically_reported_remaining": 4,
+    "additional_pbs_submissions_authorized": 0,
+    "additional_abaqus_invocations_authorized": 0,
+    "disposition": "Preserve the existing HPC sentinel and submission accounting. Do not use any remaining PBS allowance for this local diagnostic."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the qualified consistent-history coupled residual and generalized Jacobian satisfy the preserved physical derivative-verification requirements on the actual Case 3 increment-15 donor state and exact increment-16 displacement target, including the immutable history-floor and projection branches.",
+    "expected_numerical_result": "After genuine dispatcher authorization and successful local preflight, execute exactly one bounded physical Stage A/B diagnostic and obtain STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW or an authentic bounded terminal failure with complete physical Jacobian, residual, branch, immutable-input and execution-accounting evidence. Use the resulting evidence to determine the next Stage C coupled-equilibrium experiment without expanding infrastructure scope.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "master_goal_acceptance_status": {
+    "execution_package_independent_review": "APPROVED_WITH_MANDATORY_AUTHENTICATED_PRELAUNCH_GATES",
+    "dispatcher_signed_release": "NOT_INDEPENDENTLY_ESTABLISHED",
+    "method_a_existing_scope": "PRESERVE_UNCHANGED",
+    "physical_stage_ab_jacobian_verification": "NOT_ESTABLISHED",
+    "increment16_coupled_equilibrium": "NOT_ESTABLISHED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "repeated_measured_f1852_adaptive_cycles": "NOT_ESTABLISHED",
+    "path_integrated_external_work": "NOT_ESTABLISHED",
+    "research_priority": "EXECUTE_PHYSICAL_STAGE_AB_THEN_RESOLVE_INCREMENT16_COUPLED_EQUILIBRIUM",
+    "infrastructure_expansion_requested": false,
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "master_goal_complete": false
+  }
+}
