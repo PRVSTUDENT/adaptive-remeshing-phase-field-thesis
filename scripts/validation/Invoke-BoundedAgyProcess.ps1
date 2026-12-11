@@ -57,22 +57,10 @@ if(-not ('KillOnCloseJob' -as [type])) {
 using System;
 using System.Runtime.InteropServices;
 public static class KillOnCloseJob {
-    [StructLayout(LayoutKind.Sequential)]
-    public struct JOBOBJECT_BASIC_LIMIT_INFORMATION {
-        public long PerProcessUserTimeLimit;
-        public long PerJobUserTimeLimit;
-        public uint LimitFlags;
-        public ulong MinimumWorkingSetSize;
-        public ulong MaximumWorkingSetSize;
-        public uint ActiveProcessLimit;
-        public ulong Affinity;
-        public uint PriorityClass;
-        public uint SchedulingClass;
-    }
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode)]
     public static extern IntPtr CreateJobObject(IntPtr lpJobAttributes, string lpName);
     [DllImport("kernel32.dll", SetLastError=true)]
-    public static extern bool SetInformationJobObject(IntPtr hJob, int JobObjectInfoClass, IntPtr lpJobObjectInfo, uint cbJobObjectInfoLength);
+    public static extern bool SetInformationJobObject(IntPtr hJob, int JobObjectInfoClass, byte[] lpJobObjectInfo, uint cbJobObjectInfoLength);
     [DllImport("kernel32.dll", SetLastError=true)]
     public static extern bool AssignProcessToJobObject(IntPtr hJob, IntPtr hProcess);
     [DllImport("kernel32.dll")]
@@ -118,16 +106,14 @@ function Invoke-BoundedAgyProcess {
     if ($EnableContainment) {
         $job = [KillOnCloseJob]::CreateJobObject([IntPtr]::Zero, $null)
         if ($job -eq [IntPtr]::Zero) { throw 'CONTAINMENT_JOB_CREATE_FAILED' }
-        $limit = New-Object 'KillOnCloseJob+JOBOBJECT_BASIC_LIMIT_INFORMATION'
-        $limit.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
-        $size = [System.Runtime.InteropServices.Marshal]::SizeOf($limit)
-        $ptr = [System.Runtime.InteropServices.Marshal]::AllocHGlobal($size)
-        try {
-            [System.Runtime.InteropServices.Marshal]::StructureToPtr($limit, $ptr, $false)
-            $ok = [KillOnCloseJob]::SetInformationJobObject($job, 2, $ptr, [uint32]$size)
-        } finally {
-            [System.Runtime.InteropServices.Marshal]::FreeHGlobal($ptr)
-        }
+        # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE requires JOBOBJECT_EXTENDED_LIMIT_INFORMATION with
+        # JobObjectExtendedLimitInformation (info class 9). The extended structure is
+        # BasicLimitInformation(64) + IO_COUNTERS(48) + ProcessMemoryLimit + JobMemoryLimit +
+        # PeakProcessMemoryUsed + PeakJobMemoryUsed (4*8) = 144 bytes; LimitFlags(0x2000) sits in
+        # BasicLimitInformation.LimitFlags at byte offset 16.
+        $limit = New-Object byte[] 144
+        [System.BitConverter]::GetBytes([uint32]0x2000).CopyTo($limit, 16)
+        $ok = [KillOnCloseJob]::SetInformationJobObject($job, 9, $limit, [uint32]144)
         if (-not $ok) { [KillOnCloseJob]::CloseHandle($job) | Out-Null; $job = [IntPtr]::Zero; throw 'CONTAINMENT_JOB_CONFIGURE_FAILED' }
     }
     try {

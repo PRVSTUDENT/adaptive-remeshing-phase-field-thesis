@@ -1,0 +1,41 @@
+{
+  "operation_id": "METHOD-C-CASE3-NATIVE-CONTAINMENT-CORRECTION-20261211-011",
+  "authorized_by_review": "HND-METHODC-CASE3-WRAPPER-CONTAINMENT-RESULT-20261211-001",
+  "baseline_commit": "db8657350e0567a703e929fc344a43b9bfb215b9",
+  "activation_utc": "2026-12-11T16:23:19.952516+00:00",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+  "suite_invocations": [
+    {
+      "suite": "suite_1",
+      "test": "tests/unit/test_mode1_local_stageab.ps1",
+      "exit_code": 0,
+      "classification": "SYNTHETIC_WRAPPER_SUITE_PASS_PENDING_INDEPENDENT_REVIEW",
+      "checks": 28
+    },
+    {
+      "suite": "suite_2",
+      "test": "tests/unit/test_mode1_abrupt_parent_containment.ps1",
+      "exit_code": 0,
+      "classification": "CONTAINMENT_SUITE_PASS"
+    },
+    {
+      "suite": "suite_3",
+      "test": "tests/unit/test_mode1_bounded_process_helper.ps1",
+      "exit_code": 0,
+      "classification": "HELPER_REGRESSION_PASS"
+    }
+  ],
+  "consumed_suite_invocations": 3,
+  "F01_status": "RESOLVED",
+  "F03_status": "RESOLVED",
+  "F02A_status": "RESOLVED_EXTENDED_LIMIT_INFO_CLASS_9",
+  "F02B_status": "OPEN_RESIDUAL_STARTUP_RACE",
+  "F02B_note": "Process.Start precedes AssignProcessToJobObject; creation-time association (STARTUPINFOEX + PROC_THREAD_ATTRIBUTE_JOB_LIST) not implemented; assignment is immediate-after-start; physical release should treat this as a residual containment limitation",
+  "new_source_hashes": {
+    "scripts/validation/Invoke-BoundedAgyProcess.ps1": "29b0616f133b790e4ed25a0bdd6a6410abc50547a0aef94bd1eefbe7aa6803c0",
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "466e2fa1c5f57f2df6f75fa1679f93ee4a0135000f212a2b07216b98261f88cf",
+    "tests/unit/test_mode1_local_stageab.ps1": "004077013799da182df2272937158810f3d1d1336c6b3bb69963088c785ede3e",
+    "tests/unit/test_mode1_abrupt_parent_containment.ps1": "e5baaebc98c47805c3361e0ff5660861f8d46881f4f3321abb9cafe99971d6bf",
+    "tests/unit/test_mode1_bounded_process_helper.ps1": "e028b2632492b0f15d6704fadeeb6a5c5992ec10bb314ac8c56c16b452985b4f"
+  }
+}

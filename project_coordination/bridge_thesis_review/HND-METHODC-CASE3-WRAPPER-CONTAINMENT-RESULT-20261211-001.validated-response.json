@@ -1,0 +1,349 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-WRAPPER-CONTAINMENT-RESULT-20261211-001",
+  "task_id": "METHOD-C-CASE3-WRAPPER-CONTAINMENT-RESULT-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "db8657350e0567a703e929fc344a43b9bfb215b9",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "approval_scope": "ACCEPT_OPERATION_010_SYNTHETIC_PROGRESS_AND_AUTHORIZE_ONE_BOUNDED_NATIVE_CONTAINMENT_CORRECTION_ONLY",
+  "review_summary": "Independent retrieval of the commit-pinned correction report, accounting ledger, wrapper source, process helper, test source and synthetic suite output corroborates meaningful implementation progress. The original F01 mandatory-binding deficiencies and F03 strict-boolean and lexical path-containment deficiencies have substantially been corrected. However, complete production authentication is not yet demonstrated. F02 remains OPEN. Importantly, independent source inspection and Microsoft Win32 documentation identify a concrete API misuse that explains the reported ERROR_INVALID_PARAMETER (87): JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE requires JOBOBJECT_EXTENDED_LIMIT_INFORMATION, whereas the implementation supplies JOBOBJECT_BASIC_LIMIT_INFORMATION and information class 2. A second confirmed defect is that the helper starts an executable before assigning it to the Job Object, leaving an uncontrolled startup interval. These are specific implementation defects, not evidence that Windows Job Objects are unsuitable or that an alternative operating system is necessary. Authorize one narrowly bounded correction targeting these defects and their synthetic verification. Physical execution remains prohibited.",
+  "independent_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "reviewed_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/db8657350e0567a703e929fc344a43b9bfb215b9",
+    "retrieved_artifacts": [
+      {
+        "path": "project_coordination/sessions/2026-12-11_final_wrapper_containment_010.md",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/qualification_010_evidence/operation_010_ledger.json",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/qualification_010_evidence/suite_001.stdout.txt",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "git_blob_sha": "8e40e1eab3591a9fdcc4022ffa44db034c1d2c05",
+        "status": "DIRECTLY_VERIFIED_SOURCE_RETRIEVAL_AND_INSPECTION"
+      },
+      {
+        "path": "scripts/validation/Invoke-BoundedAgyProcess.ps1",
+        "git_blob_sha": "828eb66b8b09067ee653fa82dd3919b8f897597c",
+        "status": "DIRECTLY_VERIFIED_SOURCE_RETRIEVAL_AND_INSPECTION"
+      },
+      {
+        "path": "tests/unit/test_mode1_local_stageab.ps1",
+        "status": "DIRECTLY_VERIFIED_PARTIAL_SOURCE_INSPECTION"
+      },
+      {
+        "path": "tests/unit/test_mode1_abrupt_parent_containment.ps1",
+        "status": "DIRECTLY_VERIFIED_SOURCE_RETRIEVAL_AND_INSPECTION"
+      },
+      {
+        "path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-WRAPPER-CORRECTION-RESULT-20261211-001.validated-response.json",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": ".agents/scripts/bridge_research_policy.json",
+        "status": "DIRECTLY_VERIFIED_CONTENT"
+      }
+    ],
+    "external_technical_references": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information",
+        "finding": "The documentation explicitly requires JOBOBJECT_EXTENDED_LIMIT_INFORMATION when using JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE."
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject",
+        "finding": "The information class and supplied native structure must correspond."
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject",
+        "finding": "Assignment imposes the Job Object restrictions on the associated process; suspended creation is available."
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+        "finding": "Kill-on-close terminates associated processes when the last Job Object handle closes."
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/windows/desktop/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute",
+        "finding": "PROC_THREAD_ATTRIBUTE_JOB_LIST supports process association with Job Objects during process creation."
+      }
+    ],
+    "limitations": [
+      "The reviewed commit was retrieved directly. The latest branch HEAD was not independently reconciled in this review.",
+      "Reported source SHA-256 values were not independently recomputed from raw file bytes.",
+      "The complete wrapper regression test body, dispatcher implementation and all operation 010 raw process logs were not independently inspected.",
+      "The Windows tests were not independently executed by this reviewer.",
+      "The operation 010 ledger does not provide complete per-suite start and finish timestamps permitting reconstruction of reported process consumption.",
+      "No local process inspection, ownership verification, physical computation or repository modification was performed by this reviewer."
+    ]
+  },
+  "operation_010_result": {
+    "operation_id": "METHOD-C-CASE3-FINAL-TARGETED-WRAPPER-CONTAINMENT-20261211-010",
+    "classification": "PARTIAL_SYNTHETIC_QUALIFICATION_ACCEPTED_PRODUCTION_RELEASE_BLOCKED",
+    "suite_001": {
+      "reported_checks_passed": 28,
+      "exit_code": 0,
+      "reported_elapsed_seconds": 44,
+      "classification": "ACCEPTED_COMMITTED_SYNTHETIC_PASS_EVIDENCE"
+    },
+    "suite_002": {
+      "exit_code": 1,
+      "classification": "CONTAINMENT_QUALIFICATION_FAILED",
+      "reported_error": "ERROR_INVALID_PARAMETER_87",
+      "abrupt_parent_cleanup_demonstrated": false
+    },
+    "accounting": {
+      "activation_utc": "2026-12-11T15:46:17.275317+00:00",
+      "expiry_utc": "2026-12-11T16:46:17.275317+00:00",
+      "activation_provenance": "VALIDATED_BRIDGE_RESPONSE_NOT_DISPATCHER_SIGNED",
+      "consumed_suite_invocations": 2,
+      "authorized_suite_invocations": 3,
+      "reported_consumed_test_process_seconds": 78,
+      "reported_unused_test_process_seconds": 282,
+      "unused_suite_invocations": 1,
+      "disposition": "CLOSED_PRESERVE_RESULTS_NO_ALLOWANCE_CARRY_FORWARD",
+      "additional_invocations_permitted_under_010": 0
+    },
+    "physical_jacobian_pass": false,
+    "physical_coupled_equilibrium_established": false,
+    "production_wrapper_certified": false
+  },
+  "finding_dispositions": {
+    "F01": {
+      "status": "ORIGINAL_DEFICIENCIES_CORRECTED_PRODUCTION_BINDING_NOT_FULLY_CERTIFIED",
+      "accepted_corrections": [
+        "Mandatory nonempty binding is enforced by the production manifest entry point.",
+        "Missing required binding fields are rejected.",
+        "Ordered arguments are compared element-by-element.",
+        "A differing caller-supplied manifest path is rejected.",
+        "The manifest hash participates in dispatcher state selection."
+      ],
+      "remaining_conditions": [
+        "The production binding currently derives python_path from the caller-supplied PythonPath and workspace from the selected workspace rather than independently extracting both from authenticated manifest values.",
+        "The core function still exposes optional RequireManifestBinding and EnableContainment switches. The production dispatcher must make an uncontained or incompletely bound physical invocation unreachable through the authorized execution path.",
+        "Manifest contents, trusted dispatcher verifier, interpreter identity, trust root and exact receipt must be tied to the same authenticated operation without substitution between verification and launch."
+      ],
+      "source_locations": [
+        "Invoke-Mode1LocalStageAB.ps1:219-284",
+        "Invoke-Mode1LocalStageAB.ps1:315-373",
+        "Invoke-Mode1LocalStageAB.ps1:677-771"
+      ]
+    },
+    "F02": {
+      "status": "OPEN_CONFIRMED_NATIVE_API_MISUSE_AND_STARTUP_RACE",
+      "priority": "IMMEDIATE",
+      "confirmed_findings": [
+        {
+          "id": "F02A",
+          "source": "scripts/validation/Invoke-BoundedAgyProcess.ps1:60-71,121-131",
+          "finding": "The code constructs JOBOBJECT_BASIC_LIMIT_INFORMATION, sets LimitFlags to 0x2000 and calls SetInformationJobObject with class 2. Microsoft explicitly requires the extended limit information structure for this flag.",
+          "required_correction": "Use JobObjectExtendedLimitInformation, information class 9, with a correctly marshalled JOBOBJECT_EXTENDED_LIMIT_INFORMATION containing BasicLimitInformation, IO_COUNTERS and the four SIZE_T memory fields. Use architecture-appropriate pointer-sized native types and verify structure layout."
+        },
+        {
+          "id": "F02B",
+          "source": "scripts/validation/Invoke-BoundedAgyProcess.ps1:133-137",
+          "finding": "Process.Start executes before AssignProcessToJobObject. Correcting the information class alone does not eliminate the interval during which executable code can run and spawn descendants outside containment.",
+          "required_correction": "Prefer creation-time Job Object association through STARTUPINFOEX and PROC_THREAD_ATTRIBUTE_JOB_LIST on the supported Windows host. Do not retain an executable-before-assignment production path."
+        },
+        {
+          "id": "F02C",
+          "source": "tests/unit/test_mode1_abrupt_parent_containment.ps1",
+          "finding": "The current test kills the wrapper only after the child and descendant have started. It does not exercise interruption during process creation or prove that assignment failure prevents workload execution.",
+          "required_correction": "Add targeted launch-boundary, configuration-failure and association-failure negative controls using harmless synthetic processes."
+        }
+      ],
+      "fail_closed_disposition": "The presently observed configuration failure occurs before Process.Start and therefore prevents that attempted child launch. The broader assertion that all containment-assignment failures prevent child execution is not supported because Process.Start precedes assignment. Preserve the observed failure without generalizing it into a containment guarantee.",
+      "root_cause_classification": "DOCUMENTED_API_CONTRACT_VIOLATION_CONFIRMED_RUNTIME_FIX_NOT_YET_TESTED"
+    },
+    "F03": {
+      "status": "ORIGINAL_BOOLEAN_AND_LEXICAL_PATH_DEFICIENCIES_CORRECTED",
+      "accepted_corrections": [
+        "Evidence JSON lexical path traversal outside the authorized output directory is rejected.",
+        "Evidence manifest lexical path containment remains mandatory.",
+        "immutable_inputs_unchanged_final must exist and have actual Boolean type.",
+        "A false immutable-input confirmation is nonpassing."
+      ],
+      "remaining_conditions": [
+        "GetFullPath plus prefix comparison establishes lexical containment but does not independently establish filesystem containment through Windows junctions or symbolic links.",
+        "The physical release must use a trusted newly created output directory and reject unexpected reparse-point traversal in evidence paths.",
+        "A passing wrapper status must not replace independent inspection of the scientific diagnostic contents."
+      ],
+      "source_location": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:519-575"
+    }
+  },
+  "authorized_next_preparation_operation": {
+    "operation_id": "METHOD-C-CASE3-NATIVE-CONTAINMENT-CORRECTION-20261211-011",
+    "baseline_commit": "db8657350e0567a703e929fc344a43b9bfb215b9",
+    "purpose": "Correct and qualify the specific Windows native containment defects without changing the numerical model or broadening controller infrastructure.",
+    "allowed_files": [
+      "scripts/validation/Invoke-BoundedAgyProcess.ps1",
+      "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "tests/unit/test_mode1_abrupt_parent_containment.ps1",
+      "tests/unit/test_mode1_local_stageab.ps1",
+      "project_coordination/sessions/2026-12-11_native_containment_correction_011.md",
+      "project_coordination/sessions/qualification_011_evidence/"
+    ],
+    "limits": {
+      "maximum_implementation_batches": 1,
+      "maximum_synthetic_suite_invocations": 3,
+      "maximum_seconds_per_suite": 150,
+      "maximum_cumulative_test_process_seconds": 360,
+      "maximum_concurrent_suites": 1,
+      "maximum_operation_elapsed_seconds": 3600,
+      "physical_stage_ab_attempts": 0,
+      "stage_c_attempts": 0,
+      "abaqus_runs": 0,
+      "pbs_submissions": 0
+    },
+    "activation_conditions": [
+      "Reconcile current remote and local source identity.",
+      "Verify exclusive implementation ownership and absence of conflicting active writers.",
+      "Close operation 010 accounting without reusing its remaining allowance.",
+      "Validate the current review transaction against its original correlation, rules and policy context.",
+      "Record a fresh explicit activation UTC and expiry UTC before modifications or tests.",
+      "Preserve unrelated historical dirty paths and all previous failed evidence."
+    ],
+    "implementation_requirements": [
+      "Correct the Job Object information class and extended native structure before considering any alternative containment technology.",
+      "Capture Win32 last-error information immediately at the failing native call.",
+      "Query the configured Job Object and verify that kill-on-close is actually enabled.",
+      "Use a non-inheritable Job Object handle and do not enable breakaway or silent breakaway.",
+      "Eliminate the start-before-assignment race using creation-time Job Object association.",
+      "If creation-time association cannot be supported on the actual host, fail closed and report the limitation instead of launching the physical solver with weaker containment.",
+      "Preserve existing process I/O capture, timeout handling, normal exit accounting and existing callers that do not request containment.",
+      "Make only narrowly necessary production binding and evidence-path corrections identified under F01 and F03.",
+      "Do not change the dispatcher trust model, numerical algorithm, numerical tolerances or research scope."
+    ],
+    "authorized_suites": [
+      {
+        "suite_id": "011-S1",
+        "purpose": "Native containment qualification using disposable synthetic child and descendant processes.",
+        "required_checks": [
+          "Correct extended structure configuration succeeds on the actual Windows host.",
+          "Configured kill-on-close flag is confirmed by native query.",
+          "Actual child membership is confirmed.",
+          "Abrupt termination of only the wrapper parent terminates both child and descendant within 15 seconds.",
+          "Launch-boundary interruption does not permit an uncontrolled workload.",
+          "Injected configuration and creation-association failures prevent execution of the synthetic workload marker.",
+          "No owned synthetic process remains after cleanup."
+        ]
+      },
+      {
+        "suite_id": "011-S2",
+        "purpose": "Complete existing wrapper regression suite plus targeted production binding negative controls.",
+        "required_checks": [
+          "All existing 28 synthetic checks remain passing.",
+          "Substituted interpreter or workspace identity is rejected.",
+          "The production invocation cannot disable required containment or mandatory binding.",
+          "Lexical path traversal and unexpected reparse-point traversal are rejected.",
+          "Timeout, normal completion, interruption, replay protection and strict evidence authentication remain passing."
+        ]
+      },
+      {
+        "suite_id": "011-S3",
+        "purpose": "Focused regression for existing bounded-process helper behavior without containment and with containment.",
+        "required_checks": [
+          "Existing noncontainment callers retain expected behavior.",
+          "Standard output and standard error capture remain correct.",
+          "Argument boundaries and exit codes remain correct.",
+          "Timeout and cleanup remain bounded.",
+          "No physical model or Abaqus executable is invoked."
+        ]
+      }
+    ],
+    "completion_rule": "All three suites must pass within the fresh allowance, with commit-pinned raw evidence and source identities. Any failure consumes its invocation. Preserve failure evidence, stop the operation and report the exact unresolved defect. No automatic retries, additional implementation batches or alternative containment campaigns are authorized."
+  },
+  "remaining_physical_stage_ab_release_conditions": {
+    "release_status": "NOT_AUTHORIZED",
+    "qualified_numerical_source": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "required_donor": {
+      "job_id": 1427568,
+      "step": 3,
+      "last_converged_increment": 15,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_increment": 16,
+      "target_u2_mm": 0.04625080951092959,
+      "path": "results/validation/evidence_stage_n3_1427568_dc_ext_r1_solve/dc_ext_r1_step3_terminal_state_prebound.npz",
+      "sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "verification_status": "HISTORICAL_REGISTERED_IDENTITY_REQUIRES_FRESH_PRELAUNCH_VERIFICATION"
+    },
+    "mandatory_release_gates": [
+      "Independent acceptance of operation 011 and closure of F02, including the startup race rather than only the reported error 87.",
+      "Exact authenticated production binding of the wrapper, helper, interpreter, workspace, ordered arguments, environment, manifest, execution limits and output paths.",
+      "Fresh signed dispatcher receipt for one specifically named physical Stage A/B attempt. A validated bridge response alone is insufficient.",
+      "Verified dispatcher public-key identity and trusted verifier source.",
+      "Clean isolated checkout of the exact qualified numerical source, without incorporating unrelated working-tree modifications.",
+      "Verified hashes for all registered immutable inputs, including the increment-15 donor, input deck and UEL.",
+      "Pinned interpreter and dependency closure, including dynamically loaded and native numerical dependencies.",
+      "No unintended user-site imports or unregistered runtime source substitutions.",
+      "Exclusive execution ownership, durable once-only reservation and a new contained output directory.",
+      "Stage A/B-only execution enforced by the exact authenticated invocation; Stage C and coupled Newton solve count must remain zero.",
+      "Independent review of the proposed physical release manifest and its evidence acceptance predicates."
+    ],
+    "prospective_physical_limits_not_granted_by_this_review": {
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_assemblies": 200,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_stage_c_solves": 0,
+      "abaqus_runs": 0,
+      "pbs_submissions": 0
+    },
+    "scientific_acceptance_for_later_review": [
+      "Preserve the immutable increment-15 committed history floor.",
+      "Recompute trial history without accumulating rejected trial states.",
+      "Demonstrate the physical Stage A/B derivative verification using admissible branch-compatible perturbations and genuine branch-crossing negative controls.",
+      "Preserve diagnostic residual gate strictly below 1e-12.",
+      "Preserve production stationarity tolerance 1e-6 and feasibility tolerance 1e-7.",
+      "Preserve finite-difference relative tolerance 1e-5, near-zero absolute tolerance 1e-9 and admissible perturbation range 1e-6 through 1e-3.",
+      "Publish actual derivative errors, active-set and history-branch counts, iteration and assembly accounting, elapsed time, exit classification and immutable-input verification.",
+      "Do not interpret a Stage A/B pass as coupled equilibrium, successful forward crack propagation or completion of Method C.",
+      "Require separate Stage C source review, qualification and physical authorization before any coupled Newton execution."
+    ]
+  },
+  "protected_assets_and_scope": {
+    "numerical_source_modifications_authorized": false,
+    "frozen_uel_modifications_authorized": false,
+    "historical_job_1424916_modifications_authorized": false,
+    "method_a_reopening_authorized": false,
+    "threshold_relaxation_authorized": false,
+    "new_benchmarks_authorized": false,
+    "hpc_sentinel_required": true,
+    "reported_cumulative_pbs_submissions": 138,
+    "registered_cumulative_pbs_cap": 142,
+    "new_pbs_authorization": 0,
+    "path_integrated_external_work": "NOT_ESTABLISHED",
+    "physical_coupled_equilibrium": "NOT_ESTABLISHED",
+    "forward_crack_propagation_after_transfer": "NOT_ESTABLISHED",
+    "multiple_genuine_adaptive_cycles": "NOT_ESTABLISHED"
+  },
+  "research_priority": {
+    "primary": "Resolve Case 3 increment-16 physical derivative verification and coupled equilibrium.",
+    "secondary": "Demonstrate forward crack propagation after state and history transfer, followed by multiple genuine adaptive cycles.",
+    "scope_control": "The containment wrapper is an enabling prerequisite, not a separate research objective. Do not develop generalized execution infrastructure or indefinitely repeat wrapper correction campaigns.",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13"
+  },
+  "master_goal_status": "OPEN",
+  "instruction": "Execute only the newly bounded operation 011 after its explicit activation conditions are satisfied. Correct the documented native API misuse and creation-time containment defect, qualify the exact production path with harmless synthetic processes, preserve all failures and return one consolidated commit-pinned evidence handoff. No physical computation is authorized.",
+  "next_instruction_to_antigravity": "Assign the reconciled exclusive implementation owner operation METHOD-C-CASE3-NATIVE-CONTAINMENT-CORRECTION-20261211-011 against reviewed baseline db8657350e0567a703e929fc344a43b9bfb215b9. First reconcile ownership, actual source identity and operation 010 closure. Correct the confirmed Job Object API misuse using JobObjectExtendedLimitInformation (9) and JOBOBJECT_EXTENDED_LIMIT_INFORMATION with architecture-correct native structure fields. Correct the independent Process.Start-before-assignment race using supported creation-time Job Object association. Preserve existing helper behavior and complete only the narrowly necessary authentication and evidence-path checks identified in this review. Execute at most three synthetic suites, one concurrently, each bounded to 150 seconds, with a cumulative test-process limit of 360 seconds and an operation elapsed limit of 3600 seconds. Record actual UTC start and finish timestamps, native errors, process membership, child and descendant termination evidence, raw stdout/stderr, exit codes, source SHA-256 values and once-only accounting. Commit and publish only explicitly authorized relevant files. If any gate fails, preserve evidence and stop without automatic retry. If all gates pass, submit one independent review handoff containing the exact corrected commit, complete synthetic evidence and proposed separately authenticated physical Stage A/B release manifest. Do not execute physical Stage A/B, Stage C, Abaqus or PBS. Preserve cumulative PBS 138/142 and keep the master goal OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether correcting the documented Windows Job Object structure and information-class mismatch, together with creation-time process containment, establishes a reliable bounded execution prerequisite for physical Case 3 Stage A/B derivative verification.",
+    "expected_numerical_result": "No new physical numerical result is authorized. Expected preparation result is independently reviewable native containment and wrapper regression PASS evidence, with zero uncontrolled synthetic processes, preserved immutable numerical source and donor identities, and readiness for a separate authenticated physical Stage A/B release decision.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
