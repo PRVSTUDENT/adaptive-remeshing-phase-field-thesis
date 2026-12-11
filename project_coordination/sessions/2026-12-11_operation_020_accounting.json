@@ -22,17 +22,36 @@
   },
   "consumed": {
     "implementation_batches": 1,
-    "synthetic_invocations_total": 1,
+    "synthetic_invocations_total": 2,
     "development_invocations": 1,
-    "final_qualification_invocations": 0,
+    "final_qualification_invocations": 1,
     "physical_attempts": 0,
     "stage_c_solves": 0,
     "abaqus_invocations": 0,
     "pbs_submissions": 0
   },
   "invocation_log": [
-    {"n": 1, "kind": "development", "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py", "result": "86 passed, 2 subtests passed", "pytest_seconds": 3.66, "wall_seconds_incl_import": 4.42, "exit_code": 0, "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"},
-    {"n": 2, "kind": "final_consolidated_qualification", "result": "PENDING_AT_THIS_RECORD"}
+    {
+      "n": 1,
+      "kind": "development",
+      "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py",
+      "result": "86 passed, 2 subtests passed",
+      "pytest_seconds": 3.66,
+      "wall_seconds_incl_import": 4.42,
+      "exit_code": 0,
+      "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+    },
+    {
+      "n": 2,
+      "kind": "final_consolidated_qualification",
+      "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py",
+      "result": "86 passed, 2 subtests passed",
+      "pytest_seconds": 3.55,
+      "wall_seconds_incl_import": 4.33,
+      "exit_code": 0,
+      "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "wrapper_regression": "tests/unit/test_mode1_local_stageab.ps1: PASS 28 synthetic wrapper checks, exit 0"
+    }
   ],
   "early_measurement": "Before any 020 change, the 019 _full_fixture measured coverage was computed directly: all seven REQUIRED identities covered, failures []. The K01 defect was the conditional test, not the verifier; the test is now unconditional.",
   "review_findings_addressed": {
@@ -41,7 +60,7 @@
     "K03_zero_evidence_rules": "RESOLVED - specific block must be in accepted_blocks; missing/nonfinite/negative norms fail closed (continue, no zero-default).",
     "K04_fallback_compatibility": "RESOLVED - candidates require informative assembled Kdu@v AND actual history compatibility at an admissible h; availability flag from final selection.",
     "K05_operation_definition": "RESOLVED - project_coordination/operation_definitions/method_c_case3_local_stageab_20261211_020.json published binding manifest path + commit identities (pinned at commit).",
-    "K06_entrypoint_regression": "RESOLVED in preparation - wrapper routing includes 020; existing 28-check wrapper regression passes; Approve placeholder fails closed until the matching APPROVE hash is bound (decision validated at binding time, REJECT cannot be pinned as APPROVE). Fresh 020 authorization binds exact manifest hash."
+    "K06_entrypoint_regression": "COMPLETED - wrapper regression 28 checks PASS in the final qualification window; Approve placeholder fails closed until the matching APPROVE hash is bound post-review (REJECT cannot be pinned as APPROVE)."
   },
   "new_source_hashes": {
     "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "FEEBC6C00A5F8C180ED0D47C9A60013D709EA120F061496AA4710BC792FFD3AC",
@@ -57,5 +76,6 @@
   "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_020_OPTIONB.json",
   "operation_definition": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261211_020.json",
   "disposition": "OPERATION_020_FINAL_QUALIFIED_PENDING_PHYSICAL_RELEASE",
-  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires matching APPROVE to the 020 release review + wrapper Approve-hash binding + fresh 020 authorization. Executor Muse Ember 1.1 (FREE); no paid-model switching."
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires matching APPROVE to the 020 release review + wrapper Approve-hash binding + fresh 020 authorization. Executor Muse Ember 1.1 (FREE); no paid-model switching.",
+  "corrected_package_commit": "6b5da4ab96f2813feb5e334b8f4be9ae73e8ae12"
 }
