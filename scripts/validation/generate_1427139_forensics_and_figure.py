@@ -261,6 +261,242 @@ def _update_h_trial(mod, u_vec, h0_q, h0_t):
     return hq_new, ht_new
 
 
+def branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, du_free=None):
+    """Base branch masks, signature and (optionally) free-DOF direction derivatives.
+
+    Uses exactly the same classification conventions as ``_assemble_monolithic``:
+      * history branch ``act = psi_p > floor`` (exact equality selects the inactive
+        history derivative, so ``psi_p == floor`` is the inactive exact switch);
+      * volumetric branch ``ts = tr <= 0.0`` (``tr == 0.0`` is the exact switch).
+
+    Returns a dict with (concatenated quad-then-triangle) 1-D bool masks:
+      ``hist_active``, ``hist_exact_switch``, ``vol_compression``,
+      ``vol_exact_switch``, a byte ``signature`` (history+volumetric), and the
+      assembled psi/tr gradients restricted to ``free_u_dofs``. When ``du_free``
+      is provided it also returns the per-Gauss-point ``dpsi``/``dtr`` directional
+      derivatives and the full ``du_full`` perturbation (zero on prescribed DOFs).
+    """
+    n_tot = int(mod["n_tot"])
+    u_flat = np.asarray(u_vec, dtype=np.float64).ravel()
+    free_u_dofs = np.asarray(free_u_dofs, dtype=np.int64)
+    du_full = None
+    if du_free is not None:
+        du_full = np.zeros(2 * n_tot, dtype=np.float64)
+        du_full[free_u_dofs] = np.asarray(du_free, dtype=np.float64)
+
+    hist_active = []
+    hist_exact = []
+    vol_comp = []
+    vol_exact = []
+    sig_parts = []
+    psi_p_parts = []
+    tr_parts = []
+    dpsi_parts = []
+    dtr_parts = []
+    grad_psi_acc = np.zeros(2 * n_tot, dtype=np.float64)
+    grad_tr_acc = np.zeros(2 * n_tot, dtype=np.float64)
+
+    if len(mod["q_eids"]) > 0:
+        qc = mod["q_conn"]
+        for g_i, (_, nv, gnx, gny, detj, B) in enumerate(mod["q_data"]):
+            uc_idx = np.stack([np.stack([2 * qc[:, a], 2 * qc[:, a] + 1], axis=1)
+                               for a in range(4)], axis=1).reshape(-1, 8)
+            u_el = u_flat[uc_idx]
+            strain = np.einsum("eij,ej->ei", B, u_el)
+            tr = strain[:, 0] + strain[:, 1]
+            e_pos = np.maximum(tr, 0.0)
+            e12 = 0.5 * strain[:, 2]
+            psi_p = 0.5 * C12_0 * e_pos ** 2 + C33_0 * (strain[:, 0] ** 2 + strain[:, 1] ** 2 + 2.0 * e12 ** 2)
+            hb = h0_q[:, g_i]
+            act = psi_p > hb
+            ts = tr <= 0.0
+            hist_active.append(act)
+            hist_exact.append(psi_p == hb)
+            vol_comp.append(ts)
+            vol_exact.append(tr == 0.0)
+            sig_parts.append(act.astype(np.uint8).tobytes())
+            sig_parts.append(ts.astype(np.uint8).tobytes())
+            psi_p_parts.append(psi_p)
+            tr_parts.append(tr)
+            sp_v = np.stack(
+                [C12_0 * e_pos + 2.0 * C33_0 * strain[:, 0],
+                 C12_0 * e_pos + 2.0 * C33_0 * strain[:, 1],
+                 C33_0 * strain[:, 2]], axis=1)
+            g_psi_el = np.einsum("eji,ej->ei", B, sp_v)
+            g_tr_el = B[:, 0, :] + B[:, 1, :]
+            np.add.at(grad_psi_acc, uc_idx, g_psi_el)
+            np.add.at(grad_tr_acc, uc_idx, g_tr_el)
+            if du_full is not None:
+                du_el = du_full[uc_idx]
+                dpsi_parts.append(np.einsum("ei,ei->e", g_psi_el, du_el))
+                dtr_parts.append(np.einsum("ei,ei->e", g_tr_el, du_el))
+    if mod["t_data"] is not None:
+        tc = mod["t_conn"]
+        nv, gnx, gny, cj, Bt = mod["t_data"]
+        uc_idx = np.stack([np.stack([2 * tc[:, a], 2 * tc[:, a] + 1], axis=1)
+                           for a in range(3)], axis=1).reshape(-1, 6)
+        u_el = u_flat[uc_idx]
+        strain = np.einsum("eij,ej->ei", Bt, u_el)
+        tr = strain[:, 0] + strain[:, 1]
+        e_pos = np.maximum(tr, 0.0)
+        e12 = 0.5 * strain[:, 2]
+        psi_p = 0.5 * C12_0 * e_pos ** 2 + C33_0 * (strain[:, 0] ** 2 + strain[:, 1] ** 2 + 2.0 * e12 ** 2)
+        act = psi_p > h0_t
+        ts = tr <= 0.0
+        hist_active.append(act)
+        hist_exact.append(psi_p == h0_t)
+        vol_comp.append(ts)
+        vol_exact.append(tr == 0.0)
+        sig_parts.append(act.astype(np.uint8).tobytes())
+        sig_parts.append(ts.astype(np.uint8).tobytes())
+        psi_p_parts.append(psi_p)
+        tr_parts.append(tr)
+        sp_v = np.stack(
+            [C12_0 * e_pos + 2.0 * C33_0 * strain[:, 0],
+             C12_0 * e_pos + 2.0 * C33_0 * strain[:, 1],
+             C33_0 * strain[:, 2]], axis=1)
+        g_psi_el = np.einsum("eji,ej->ei", Bt, sp_v)
+        g_tr_el = Bt[:, 0, :] + Bt[:, 1, :]
+        np.add.at(grad_psi_acc, uc_idx, g_psi_el)
+        np.add.at(grad_tr_acc, uc_idx, g_tr_el)
+        if du_full is not None:
+            du_el = du_full[uc_idx]
+            dpsi_parts.append(np.einsum("ei,ei->e", g_psi_el, du_el))
+            dtr_parts.append(np.einsum("ei,ei->e", g_tr_el, du_el))
+
+    out = {
+        "hist_active": np.concatenate(hist_active) if hist_active else np.zeros(0, dtype=bool),
+        "hist_exact_switch": np.concatenate(hist_exact) if hist_exact else np.zeros(0, dtype=bool),
+        "vol_compression": np.concatenate(vol_comp) if vol_comp else np.zeros(0, dtype=bool),
+        "vol_exact_switch": np.concatenate(vol_exact) if vol_exact else np.zeros(0, dtype=bool),
+        "signature": b"".join(sig_parts),
+        "psi_p": np.concatenate(psi_p_parts) if psi_p_parts else np.zeros(0, dtype=np.float64),
+        "tr": np.concatenate(tr_parts) if tr_parts else np.zeros(0, dtype=np.float64),
+        "grad_psi_free": grad_psi_acc[free_u_dofs],
+        "grad_tr_free": grad_tr_acc[free_u_dofs],
+    }
+    if du_free is not None:
+        out["dpsi"] = np.concatenate(dpsi_parts) if dpsi_parts else np.zeros(0, dtype=np.float64)
+        out["dtr"] = np.concatenate(dtr_parts) if dtr_parts else np.zeros(0, dtype=np.float64)
+        out["du_full"] = du_full
+    return out
+
+
+def history_volumetric_signature(mod, u_vec, h0_q, h0_t, free_u_dofs):
+    """Bytes of the history + volumetric branch signature at ``u_vec``."""
+    return branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, None)["signature"]
+
+
+def build_free_mech_directions(mod, u_vec, h0_q, h0_t, free_u_dofs,
+                               h_values=(1e-3, 1e-4, 1e-5, 1e-6)):
+    """Deterministic free-DOF branch-compatible direction + genuine incompatible control.
+
+    Candidate compatible directions live in the actual free mechanical DOF space and
+    are extended to the complete displacement vector with exactly zero perturbation on
+    prescribed DOFs. A candidate is accepted only when it is informative (nonzero and
+    finite), satisfies the first-order branch inequalities (``Dpsi_plus <= 0`` at exact
+    history equality and ``Dtr_plus <= 0`` at exact volumetric switches) and its actual
+    perturbed history/volumetric signature matches the base signature. Genuine
+    incompatible controls are directions verified to actually cross the selected
+    branch (signature differs at a small positive step); a smooth-state direction is
+    never misclassified as incompatible.
+
+    Returns ``compatible``/``negative_control`` as unit vectors over ``free_u_dofs``
+    (or ``None`` when none can be established), plus per-candidate evidence.
+    """
+    free_u_dofs = np.asarray(free_u_dofs, dtype=np.int64)
+    u_arr = np.asarray(u_vec, dtype=np.float64)
+    base = branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, None)
+    u_free = u_arr.ravel()[free_u_dofs]
+
+    def _unit(v):
+        v = np.asarray(v, dtype=np.float64)
+        if v.size == 0 or not np.all(np.isfinite(v)):
+            return None
+        n = float(np.linalg.norm(v))
+        return (v / n) if n > 0.0 else None
+
+    def _sig_at(step_vector):
+        du_full = np.zeros(2 * int(mod["n_tot"]), dtype=np.float64)
+        du_full[free_u_dofs] = step_vector
+        return branch_and_direction_state(
+            mod, (u_arr.ravel() + du_full).reshape(u_arr.shape),
+            h0_q, h0_t, free_u_dofs, None)["signature"]
+
+    candidate_specs = [
+        ("neg_free_base", -u_free),
+        ("neg_psi_grad", -base["grad_psi_free"]),
+        ("neg_tr_grad", -base["grad_tr_free"]),
+    ]
+    cross_specs = [
+        ("cross_psi_grad", base["grad_psi_free"]),
+        ("cross_tr_grad", base["grad_tr_free"]),
+    ]
+
+    compatible = None
+    compatible_id = None
+    candidates = []
+    for cid, raw in candidate_specs:
+        unit_v = _unit(raw)
+        if unit_v is None:
+            candidates.append({"id": cid, "informative": False})
+            continue
+        st = branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, unit_v)
+        fo = _first_order_ok(st, base)
+        plus_matches = [_sig_at(h * unit_v) == base["signature"] for h in h_values]
+        minus_matches = [_sig_at(-h * unit_v) == base["signature"] for h in h_values]
+        evidence = {"id": cid, "informative": True,
+                    "first_order_compatible": fo,
+                    "actual_plus_matches": any(plus_matches),
+                    "actual_stable": any(p and m for p, m in zip(plus_matches, minus_matches))}
+        candidates.append(evidence)
+        if compatible is None and fo and any(plus_matches):
+            compatible = unit_v
+            compatible_id = cid
+            evidence["selected"] = True
+
+    negative_control = None
+    negative_control_id = None
+    negative_control_crosses = False
+    cross_evidence = []
+    for cid, raw in cross_specs:
+        unit_v = _unit(raw)
+        if unit_v is None:
+            cross_evidence.append({"id": cid, "informative": False})
+            continue
+        crosses = any(_sig_at(h * unit_v) != base["signature"] for h in h_values)
+        cross_evidence.append({"id": cid, "informative": True, "crosses_branch": crosses})
+        if negative_control is None and crosses:
+            negative_control = unit_v
+            negative_control_id = cid
+            negative_control_crosses = True
+
+    return {
+        "compatible": compatible.tolist() if compatible is not None else None,
+        "compatible_id": compatible_id,
+        "negative_control": negative_control.tolist() if negative_control is not None else None,
+        "negative_control_id": negative_control_id,
+        "negative_control_crosses": negative_control_crosses,
+        "candidates": candidates,
+        "negative_control_candidates": cross_evidence,
+        "base_counts": {
+            "hist_active": int(np.sum(base["hist_active"])),
+            "hist_exact_switch": int(np.sum(base["hist_exact_switch"])),
+            "vol_exact_switch": int(np.sum(base["vol_exact_switch"])),
+            "free_dofs": int(len(free_u_dofs)),
+        },
+    }
+
+
+def _first_order_ok(st, base):
+    """First-order branch preservation (necessary, not sufficient; exact inequalities)."""
+    ok_hist = bool(np.all(st["dpsi"][base["hist_exact_switch"]] <= 0.0)) \
+        if np.any(base["hist_exact_switch"]) else True
+    ok_vol = bool(np.all(st["dtr"][base["vol_exact_switch"]] <= 0.0)) \
+        if np.any(base["vol_exact_switch"]) else True
+    return bool(ok_hist and ok_vol)
+
+
 def _poly_collection_from_mesh(nodes, quads, tris, xlim, ylim, field_fn, cmap=None, norm=None, edge_lw=0.15):
     polys = []
     vals = []

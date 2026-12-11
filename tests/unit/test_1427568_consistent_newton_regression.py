@@ -20,6 +20,9 @@ from scripts.validation.coupled_newton_derivative_verification import (
     projection_classify,
     projection_directional_derivative,
     two_h_one_sided_acceptance,
+    is_uninformative_direction,
+    first_order_compatible,
+    fail_closed_fd_pass,
 )
 
 SCRIPT = pathlib.Path('scripts/validation/diagnose_1427568_consistent_coupled_newton.py')
@@ -470,6 +473,193 @@ class TestBlockwiseAssembler(unittest.TestCase):
             rel_err = abs_err / exact_max if exact_max > 0 else 0.0
             self.assertTrue((rel_err <= 1e-5) or (abs_err <= 1e-9),
                             '%s Kdu: abs=%.3e rel=%.3e exmax=%.3e' % (name, abs_err, rel_err, exact_max))
+
+
+def _q4_model():
+    from scripts.validation import generate_1427139_forensics_and_figure as gf
+    nodes = {1: (0., 0.), 2: (1., 0.), 3: (1., 1.), 4: (0., 1.)}
+    quads = {1: (1, 2, 3, 4)}
+    mod = gf.pr.build_sparse_model(nodes, quads, {},
+        {'N_RP': [1], 'N_LOWER_HOLE': [], 'N_UPPER_HOLE': []})
+    return gf, nodes, quads, mod
+
+
+def _t3_model():
+    from scripts.validation import generate_1427139_forensics_and_figure as gf
+    nodes = {1: (1., 0.), 2: (0., 1.), 3: (0., 0.)}
+    tris = {1: (1, 2, 3)}
+    mod = gf.pr.build_sparse_model(nodes, {}, tris,
+        {'N_RP': [1], 'N_LOWER_HOLE': [], 'N_UPPER_HOLE': []})
+    return gf, nodes, tris, mod
+
+
+class TestFirstOrderAndUninformative(unittest.TestCase):
+    def test_is_uninformative_direction(self):
+        self.assertTrue(is_uninformative_direction(np.zeros(3)))
+        self.assertTrue(is_uninformative_direction(np.array([np.nan, 1.0])))
+        self.assertTrue(is_uninformative_direction(np.array([np.inf])))
+        self.assertTrue(is_uninformative_direction(np.array([])))
+        self.assertFalse(is_uninformative_direction(np.array([1.0, 0.0])))
+
+    def test_first_order_compatible(self):
+        # -1 <= 0 at the history switch; +0.5 at a non-switch is ignored.
+        self.assertTrue(first_order_compatible(
+            np.array([-1.0, 0.5]), np.array([True, False]),
+            np.array([1.0, -1.0]), np.array([False, True])))
+        # Positive dpsi at an exact inactive history switch -> incompatible.
+        self.assertFalse(first_order_compatible(
+            np.array([0.5]), np.array([True]),
+            np.zeros(1), np.zeros(1, bool)))
+        # Positive dtr at an exact volumetric switch -> incompatible.
+        self.assertFalse(first_order_compatible(
+            np.zeros(1), np.zeros(1, bool),
+            np.array([0.5]), np.array([True])))
+        # Nonfinite directional derivative is rejected, not silently accepted.
+        self.assertFalse(first_order_compatible(
+            np.array([np.nan]), np.array([True]),
+            np.zeros(1), np.zeros(1, bool)))
+
+
+class TestFailClosedAggregate(unittest.TestCase):
+    def test_acceptance_requires_free_direction_coverage_and_no_negative_auth(self):
+        self.assertTrue(fail_closed_fd_pass(True, True, []))
+        # No branch-compatible free-DOF direction -> fail (R01 failure condition).
+        self.assertFalse(fail_closed_fd_pass(False, True, []))
+        # Incomplete required block coverage -> fail.
+        self.assertFalse(fail_closed_fd_pass(True, False, []))
+        # A declared incompatible negative control that unexpectedly authenticated
+        # the selected Jacobian is an explicit fail-closed condition (R02).
+        self.assertFalse(fail_closed_fd_pass(True, True, ['u_switch_crossing_negative_control']))
+
+
+class TestFreeDOFBranchDirectionConstruction(unittest.TestCase):
+    def test_t3_restricted_free_map_exact_history_switch(self):
+        gf, nodes, tris, mod = _t3_model()
+        n = len(mod['all_nids'])
+        # Node-1 x (DOF 0) prescribed to a nonzero value; all other DOFs free.
+        free = np.array([k for k in range(2 * n) if k != 0], dtype=np.int64)
+        u = np.zeros((n, 2)); u[0, 0] = 0.02
+        u[1, 1] = 0.01; u[2, 0] = 0.005
+        empty_q = np.zeros((0, 4)); empty_t = np.zeros(0)
+        st = gf.branch_and_direction_state(mod, u, empty_q, empty_t, free, None)
+        ht0 = st['psi_p'].copy()   # exact equality -> inactive history derivative selected
+        mech = gf.build_free_mech_directions(mod, u, empty_q, ht0, free)
+        self.assertEqual(mech['base_counts']['hist_exact_switch'], 1)
+        self.assertIsNotNone(mech['compatible'])
+        compat = np.asarray(mech['compatible'], dtype=float)
+        self.assertFalse(is_uninformative_direction(compat))
+        st_dir = gf.branch_and_direction_state(mod, u, empty_q, ht0, free, compat)
+        self.assertTrue(first_order_compatible(
+            st_dir['dpsi'], st['hist_exact_switch'], st_dir['dtr'], st['vol_exact_switch']))
+        # The selected direction preserves the actual signature at a positive step
+        # while a negative step (branch crossing) is not assumed stable.
+        du_full = np.zeros(2 * n); du_full[free] = compat
+        plus = gf.history_volumetric_signature(
+            mod, (u.ravel() + 1e-6 * du_full).reshape(u.shape), empty_q, ht0, free)
+        self.assertEqual(plus, st['signature'])
+
+    def test_q4_strict_active_inactive_and_nonzero_prescribed(self):
+        gf, nodes, quads, mod = _q4_model()
+        n = len(mod['all_nids'])
+        free = np.array([k for k in range(2 * n) if k != 0], dtype=np.int64)
+        u = np.zeros((n, 2)); u[0, 0] = 0.03          # prescribed, nonzero
+        u[1, 0] = 0.01; u[2, 0] = 0.02; u[2, 1] = 0.02; u[3, 1] = 0.01
+        empty_q = np.zeros((1, 4)); empty_t = np.zeros(0)
+        st = gf.branch_and_direction_state(mod, u, empty_q, empty_t, free, None)
+        psi = st['psi_p']
+        hq0 = np.zeros((1, 4))
+        hq0[0, 0:2] = psi[0:2] - 1e-3   # strictly active (psi > floor)
+        hq0[0, 2:4] = psi[2:4] + 1e-3   # strictly inactive (psi < floor)
+        st2 = gf.branch_and_direction_state(mod, u, hq0, empty_t, free, None)
+        self.assertEqual(st2['hist_active'].tolist(), [True, True, False, False])
+        self.assertFalse(np.any(st2['hist_exact_switch']))
+        mech = gf.build_free_mech_directions(mod, u, hq0, empty_t, free)
+        self.assertIsNotNone(mech['compatible'])
+
+    def test_t3_volumetric_switch_compatible_one_sided_and_negative_control(self):
+        gf, nodes, tris, mod = _t3_model()
+        n = len(mod['all_nids'])
+        free = np.array([k for k in range(2 * n) if k != 0], dtype=np.int64)
+        u = np.zeros((n, 2))
+        u[0, 0] = 0.02   # prescribed, nonzero
+        u[2, 0] = 0.02   # free; tr = ux1 - ux3 = 0 exactly (pure-shear-like state)
+        empty_q = np.zeros((0, 4)); empty_t = np.zeros(0)
+        st = gf.branch_and_direction_state(mod, u, empty_q, empty_t, free, None)
+        self.assertEqual(float(st['tr'][0]), 0.0)
+        ht0 = st['psi_p'] + 1.0   # history strictly inactive; only volumetric switch present
+        mech = gf.build_free_mech_directions(mod, u, empty_q, ht0, free)
+        self.assertEqual(mech['base_counts']['vol_exact_switch'], 1)
+        self.assertEqual(mech['base_counts']['hist_exact_switch'], 0)
+        self.assertIsNotNone(mech['compatible'])
+        compat = np.asarray(mech['compatible'], dtype=float)
+        st_dir = gf.branch_and_direction_state(mod, u, empty_q, ht0, free, compat)
+        self.assertLessEqual(float(st_dir['dtr'][0]), 0.0)   # compatible one-sided perturbation
+        # A genuinely incompatible negative control is constructed and verified to
+        # cross the selected volumetric branch, never assumed from a mere reversal.
+        self.assertTrue(mech['negative_control_crosses'])
+        self.assertIsNotNone(mech['negative_control'])
+
+    def test_counterexample_naive_negative_free_base_not_branch_compatible(self):
+        gf, nodes, tris, mod = _t3_model()
+        n = len(mod['all_nids'])
+        free = np.array([k for k in range(2 * n) if k != 0], dtype=np.int64)
+        u = np.zeros((n, 2))
+        u[0, 0] = 0.02; u[2, 0] = 0.02   # tr == 0 exactly
+        empty_q = np.zeros((0, 4)); empty_t = np.zeros(0)
+        st = gf.branch_and_direction_state(mod, u, empty_q, empty_t, free, None)
+        ht0 = st['psi_p'] + 1.0
+        mech = gf.build_free_mech_directions(mod, u, empty_q, ht0, free)
+        neg_base = [c for c in mech['candidates'] if c['id'] == 'neg_free_base'][0]
+        # The naive free-DOF negative scaling is informative but NOT branch
+        # compatible at the volumetric switch (dtr > 0), so it must be rejected.
+        self.assertTrue(neg_base['informative'])
+        self.assertFalse(neg_base['first_order_compatible'])
+        self.assertIsNotNone(mech['compatible'])
+        self.assertNotEqual(mech['compatible_id'], 'neg_free_base')
+
+    def test_uninformative_candidate_rejected_and_gradient_selected(self):
+        gf, nodes, tris, mod = _t3_model()
+        n = len(mod['all_nids'])
+        free = np.array([k for k in range(2 * n) if k != 0], dtype=np.int64)
+        u = np.zeros((n, 2)); u[0, 0] = 0.02   # only the prescribed DOF is nonzero
+        empty_q = np.zeros((0, 4)); empty_t = np.zeros(0)
+        st = gf.branch_and_direction_state(mod, u, empty_q, empty_t, free, None)
+        ht0 = st['psi_p'].copy()   # exact history switch
+        mech = gf.build_free_mech_directions(mod, u, empty_q, ht0, free)
+        neg_base = [c for c in mech['candidates'] if c['id'] == 'neg_free_base'][0]
+        self.assertFalse(neg_base['informative'])   # zero vector must be rejected
+        self.assertIsNotNone(mech['compatible'])
+        self.assertNotEqual(mech['compatible_id'], 'neg_free_base')
+
+
+class TestProjectionSwitchRestrictedFreeMap(unittest.TestCase):
+    def test_projection_switches_and_fixed_damage_restricted_free_map(self):
+        from scripts.validation import generate_1427139_forensics_and_figure as gf
+        nodes = {1: (0., 0.), 2: (1., 0.), 3: (1., 1.), 4: (0., 1.)}
+        model = gf.pr.build_sparse_model(nodes, {1: (1, 2, 3, 4)}, {},
+                                         {'N_RP': [1], 'N_LOWER_HOLE': [], 'N_UPPER_HOLE': []})
+        pidx = model['phase_idx']; npd = len(pidx)
+        free = np.array([k for k in range(2 * 4) if k != 0], dtype=np.int64)
+        nf = len(free)
+        u = np.zeros((4, 2)); u[0, 0] = 0.005          # nonzero prescribed DOF 0
+        d = np.array([0., 1., 0.2, 1.])                 # node 3 lower-bound, node 4 upper-fixed
+        lam = np.array([0., 0., -0.3, 0.])
+        lb = np.array([0., 0., 0., 1.])                 # node 4 fixed at upper bound (lb==1)
+        hq = np.zeros((1, 4)); ht = np.zeros(0)
+        def assemble(dd):
+            return gf._assemble_monolithic(model, u, dd, lam, lb, hq, ht, free, pidx)
+        f, jac, _, _, _ = assemble(d)
+        jac = jac.tocsr()
+        Pd = jac[nf + npd:nf + 2 * npd, nf:nf + npd]
+        Pl = jac[nf + npd:nf + 2 * npd, nf + npd:nf + 2 * npd]
+        # Exact lower-bound branch (node 3) and exact upper-fixed branch (node 4)
+        # through the actual assembler with a restricted mechanical free map.
+        np.testing.assert_array_equal(Pd.diagonal(), [0., 0., -1., -1.])
+        np.testing.assert_array_equal(Pl.diagonal(), [1., 1., 0., 0.])
+        direction = np.array([1., -1., 0.5, 0.5])
+        h = 1e-7
+        fd = (assemble(d + h * direction)[0][nf + npd:nf + 2 * npd] - f[nf + npd:nf + 2 * npd]) / h
+        np.testing.assert_allclose(fd, Pd @ direction, atol=1e-8, rtol=0.)
 
 
 if __name__ == '__main__':

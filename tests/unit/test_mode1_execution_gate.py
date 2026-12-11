@@ -218,4 +218,90 @@ class ExecutionGateTests(unittest.TestCase):
   engine.reserve(self.batch['jobs'][0]['command'],self.root)
   self.assertEqual(engine.status(self.key,self.root)['attempts']['equil_test'],1)
 
+class PythonAdapterManifestTests(unittest.TestCase):
+    """Isolated synthetic fixtures for the standalone-Python-coupled-Newton manifest
+    negatives required by the authorization-binding review (sentinel, immutable
+    input, pinned checkout and runtime dependency). No scheduler, network, git
+    history or live authorization path is touched."""
+    def _manifest(self, root):
+        fixture = root/'models/pandey_kumar_mode1/fixture'
+        fixture.mkdir(parents=True, exist_ok=True)
+        run = '/scratch9/pr21vyci/runs/mode1_test'
+        payloads = {
+            'entry.py': b'# final entrypoint\nprint("ok")\n',
+            'job_notifications.sh': b'# notifications fixture\n',
+            'imm.npz': b'immutable npz fixture bytes',
+            'submit_test.pbs': b'#PBS -q entry_imfdfkmq\n',
+            'depfile.py': b'# staged dependency fixture\n',
+        }
+        for name, content in payloads.items():
+            (fixture/name).write_bytes(content)
+        runtime_mod = root/'runtime_mod.py'
+        runtime_mod.write_bytes(b'# runtime dependency fixture\n')
+        files = {name: engine.digest(content) for name, content in payloads.items()}
+        expected_cmd = ('powershell -NoProfile -ExecutionPolicy Bypass -File '
+                        '.\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand '
+                        '"qsub -q entry_imfdfkmq ' + run + '/submit_test.pbs"')
+        jobs = [{'id': 'py_cn_job', 'max_submissions': 1, 'purpose': 'synthetic qualification',
+                 'input': 'entry.py', 'cpus': 1, 'memory_gb': 16, 'walltime_hours': 4,
+                 'execution': 'single-rank serial', 'queue': 'entry_imfdfkmq',
+                 'pbs': 'submit_test.pbs', 'command': expected_cmd,
+                 'command_sha256': engine.digest(engine.canonical(expected_cmd).encode()),
+                 'dependency_files': ['depfile.py']}]
+        batch = {'adapter': 'mode1-python-coupled-newton-v1', 'scientific_scope': 'MODE1',
+                 'technical_stage': 'PYTHON_COUPLED_NEWTON', 'automatic_retry': False,
+                 'batch_name': 'PYTHON_CN_FIXTURE', 'max_submissions': 1, 'jobs': jobs,
+                 'remote_run_dir': run, 'files': files, 'hypothesis': 'synthetic qualification hypothesis',
+                 'python_entrypoint': 'entry.py', 'immutable_inputs': {'imm.npz': files['imm.npz']},
+                 'runtime_source_hashes': {'runtime_mod.py': engine.digest(runtime_mod.read_bytes())},
+                 'runtime_root': str(fixture/'runtime'), 'acceptance': 'synthetic acceptance'}
+        manifest = fixture/'batch.json'
+        manifest.write_text(json.dumps(batch))
+        return manifest, fixture
+
+    def _rewrite(self, manifest, mutate):
+        batch = json.loads(manifest.read_text(encoding='utf-8'))
+        mutate(batch, manifest.parent)
+        manifest.write_text(json.dumps(batch))
+        return manifest
+
+    def test_sentinel_entrypoint_denied(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td.name); manifest, fixture = self._manifest(root)
+            def mutate(batch, d):
+                (d/'entry.py').write_bytes(b'PLACEHOLDER_ENTRYPOINT_SENTINEL = True\n')
+                batch['files']['entry.py'] = engine.digest((d/'entry.py').read_bytes())
+            self._rewrite(manifest, mutate)
+            with self.assertRaisesRegex(ValueError, 'Placeholder entrypoint'):
+                engine.validate_manifest(manifest, root)
+
+    def test_immutable_input_hash_mismatch_denied(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td.name); manifest, fixture = self._manifest(root)
+            def mutate(batch, d):
+                batch['immutable_inputs'] = {'imm.npz': 'f' * 64}
+            self._rewrite(manifest, mutate)
+            with self.assertRaisesRegex(ValueError, 'Immutable input missing or hash mismatch'):
+                engine.validate_manifest(manifest, root)
+
+    def test_absent_pinned_checkout_commit_denied(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td.name); manifest, fixture = self._manifest(root)
+            def mutate(batch, d):
+                batch['runtime_execution_model'] = 'pinned-git-checkout'
+                batch['pinned_checkout_commit'] = ''
+            self._rewrite(manifest, mutate)
+            with self.assertRaisesRegex(ValueError, 'Full immutable checkout commit required'):
+                engine.validate_manifest(manifest, root)
+
+    def test_missing_runtime_dependency_denied(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td.name); manifest, fixture = self._manifest(root)
+            def mutate(batch, d):
+                batch['runtime_source_hashes'] = {'missing_runtime_mod.py': 'a' * 64}
+            self._rewrite(manifest, mutate)
+            with self.assertRaisesRegex(ValueError, 'Runtime dependency missing or hash mismatch'):
+                engine.validate_manifest(manifest, root)
+
+
 if __name__=='__main__':unittest.main()

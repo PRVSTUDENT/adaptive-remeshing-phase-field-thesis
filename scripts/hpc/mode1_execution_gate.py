@@ -244,6 +244,20 @@ def require_python_review(batch, key, root=ROOT):
     spec.loader.exec_module(module)
     state = module.approved_review(root, operation)
     decision = state['review']['decision']
+    # Dispatcher-verified provenance is required, not just a decision dict: the
+    # review must be in the verified REVIEWED state, carry the authenticated
+    # reviewer identity and a well-formed correlation id bound to the manifest.
+    require(state.get('status') == 'REVIEWED',
+            'Review provenance must be in verified REVIEWED state')
+    require(decision.get('reviewer') == 'ChatGPT-independent-review',
+            'Authenticated reviewer identity required')
+    corr = str(decision.get('correlation_id') or '')
+    require(bool(corr) and re.fullmatch(r'HND-[A-Za-z0-9_-]+', corr),
+            'Review correlation id missing or malformed')
+    declared = batch.get('review_correlation_id')
+    if declared:
+        require(str(declared) == corr,
+                'Review correlation id does not match manifest declaration')
     require(decision.get('approval_scope') == 'STAGE_A_B_REEXECUTION_ONLY'
             and decision.get('reauthorizes_consumed_attempt') is True
             and decision.get('goal_id') == 'METHOD_C_NORMAL_BASELINE_RESOLUTION_V1'

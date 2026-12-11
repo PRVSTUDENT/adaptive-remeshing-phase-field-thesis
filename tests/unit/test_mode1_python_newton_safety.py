@@ -136,14 +136,17 @@ class TestReviewBinding(unittest.TestCase):
                 'maximum_stage_c_iterations':0,'maximum_coupled_newton_solves':0}
             resources={'cpus':1,'memory_gb':16,'walltime_hours':4,'execution':'single-rank serial'}
             batch={'independent_review_operation':'case3_stage_ab_test','review_task_id':'task',
+                'review_correlation_id':'HND-TEST-0001',
                 'pinned_checkout_commit':'a'*40,'immutable_inputs':{'input':'b'*64},
                 'stage_ab_limits':limits,'jobs':[resources.copy()]}
             decision={'approval_scope':'STAGE_A_B_REEXECUTION_ONLY','reauthorizes_consumed_attempt':True,
                 'goal_id':'METHOD_C_NORMAL_BASELINE_RESOLUTION_V1','task_id':'task',
+                'reviewer':'ChatGPT-independent-review','correlation_id':'HND-TEST-0001',
                 'reviewed_commit':'a'*40,'manifest_sha256':'c'*64,'execution_limits':limits,
                 'resources':resources,'immutable_inputs':batch['immutable_inputs']}
-            def run(d, b=batch):
-                script.write_text('def approved_review(root, operation):\n    return '+repr({'review':{'decision':d}})+'\n')
+            def run(d, b=batch, status='REVIEWED'):
+                script.write_text('def approved_review(root, operation):\n    return '
+                                  +repr({'status':status,'review':{'decision':d}})+'\n')
                 # Avoid bytecode timestamp reuse when the fixture changes rapidly.
                 import shutil
                 shutil.rmtree(script.parent/'__pycache__',ignore_errors=True)
@@ -155,6 +158,14 @@ class TestReviewBinding(unittest.TestCase):
                                 ('goal_id','WRONG_GOAL'),('task_id','wrong_task')]:
                 bad=copy.deepcopy(decision);bad[field]=value
                 with self.subTest(field=field), self.assertRaises(ValueError):run(bad)
+            # Provenance binding: a reviewer label alone, an unverified state, or a
+            # mismatched/missing correlation id cannot authorize the adapter.
+            for field,value in [('reviewer','SomeOtherReviewer'),('correlation_id','HND-WRONG-0001')]:
+                bad=copy.deepcopy(decision);bad[field]=value
+                with self.subTest(field=field), self.assertRaises(ValueError):run(bad)
+            with self.subTest(field='status'), self.assertRaises(ValueError):run(decision,status='PREPARED')
+            bad_batch=copy.deepcopy(batch);bad_batch['review_correlation_id']='HND-WRONG-0001'
+            with self.subTest(field='declared_correlation'), self.assertRaises(ValueError):run(decision,bad_batch)
             # Explicit Python-adapter rejection of resources outside the exact
             # reviewed allocation (1 CPU / 16 GB / 4 h / single-rank serial).
             for field,value in [('cpus',8),('memory_gb',32),('walltime_hours',8),('execution','shared-memory SMP')]:

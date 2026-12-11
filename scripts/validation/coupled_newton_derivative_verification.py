@@ -138,3 +138,51 @@ def two_h_one_sided_acceptance(per_h_rows, row_name=None, min_h=1e-6, max_h=1e-3
     # Ensure the two accepted h values are separated by at least a factor of 2.
     hs = sorted({v['h'] for v in viable})
     return any(hs[i] >= 2.0 * hs[i - 1] for i in range(1, len(hs)))
+
+
+def is_uninformative_direction(vec):
+    """True when a candidate direction is empty, nonfinite or zero-norm.
+
+    R01 requires rejecting zero, nonfinite or otherwise uninformative mandatory
+    directions rather than silently accepting a degenerate one.
+    """
+    v = np.asarray(vec, dtype=np.float64)
+    if v.size == 0 or not np.all(np.isfinite(v)):
+        return True
+    return float(np.linalg.norm(v)) <= 0.0
+
+
+def first_order_compatible(dpsi_direction, exact_inactive_history_switch,
+                           dtr_direction, exact_volumetric_switch):
+    """First-order branch-preservation check (necessary, not sufficient).
+
+    At exact history equality (``psi_p == floor``) the inactive history branch is
+    selected, so a compatible positive direction must satisfy ``Dpsi_plus <= 0``
+    there. At an exact volumetric switch (``tr == 0``, compression selected) it
+    must satisfy ``Dtr_plus <= 0``. The exact inequalities are never relaxed; this
+    is a first-order screen, and actual perturbed signatures remain the decisive
+    compatibility test.
+    """
+    dpsi = np.asarray(dpsi_direction, dtype=np.float64)
+    dtr = np.asarray(dtr_direction, dtype=np.float64)
+    hist_sw = np.asarray(exact_inactive_history_switch, dtype=bool)
+    vol_sw = np.asarray(exact_volumetric_switch, dtype=bool)
+    if not np.all(np.isfinite(dpsi)) or not np.all(np.isfinite(dtr)):
+        return False
+    ok_hist = bool(np.all(dpsi[hist_sw] <= 0.0)) if np.any(hist_sw) else True
+    ok_vol = bool(np.all(dtr[vol_sw] <= 0.0)) if np.any(vol_sw) else True
+    return bool(ok_hist and ok_vol)
+
+
+def fail_closed_fd_pass(free_direction_available, coverage_complete,
+                        negative_controls_authenticated):
+    """Fail-closed aggregate directional-FD acceptance (R01/R02).
+
+    A positive result requires (a) a nonzero branch-compatible free-DOF direction,
+    (b) complete required selected-block coverage, and (c) no declared incompatible
+    negative control having authenticated the selected Jacobian. Unexpected
+    negative-control authentication always fails the gate; it is never silently
+    dropped from the acceptance expression.
+    """
+    return bool(free_direction_available and coverage_complete
+                and not negative_controls_authenticated)

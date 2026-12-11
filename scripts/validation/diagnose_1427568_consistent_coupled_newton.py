@@ -463,18 +463,24 @@ try:
     def unit(v):
         n = float(np.linalg.norm(v))
         return (v / n) if n > 0 else v
-    uf0 = u.ravel()[free].copy()
     d_seed = np.linspace(-1.0, 1.0, npd)
     lam_seed = np.linspace(1.0, -1.0, npd)
     dirs = []
-    # Displacement directions: the negative-base direction is branch-compatible for
-    # the selected (predominantly inactive) history and preserves the volumetric
-    # split by scaling; the positive-base direction is its branch-crossing negative
-    # control. Both are verified against the actual branch signature, not assumed.
-    dirs.append({'id': 'u_neg_base', 'col_block': 'col_u', 'role': 'mandatory',
-                 'vector': np.concatenate([unit(-uf0), np.zeros(2 * npd)])})
-    dirs.append({'id': 'u_pos_base', 'col_block': 'col_u', 'role': 'negative_control',
-                 'vector': np.concatenate([unit(uf0), np.zeros(2 * npd)])})
+    # R01/R02: deterministic free-DOF branch-compatible displacement direction and a
+    # genuinely branch-crossing negative control, both verified against the actual
+    # selected history/volumetric signature instead of assumed from negating uf0.
+    mech = gf.build_free_mech_directions(mod, u, hq0, ht0, free)
+    kv['free_mech_direction_construction'] = mech
+    kv['free_mech_direction_available'] = bool(mech['compatible'] is not None)
+    if mech['compatible'] is not None:
+        dirs.append({'id': 'u_free_branch_compatible', 'col_block': 'col_u', 'role': 'mandatory',
+                     'vector': np.concatenate([unit(np.asarray(mech['compatible'], dtype=float)), np.zeros(2 * npd)])})
+    if mech['negative_control'] is not None and mech.get('negative_control_crosses'):
+        kv['genuine_negative_control_available'] = True
+        dirs.append({'id': 'u_switch_crossing_negative_control', 'col_block': 'col_u', 'role': 'negative_control',
+                     'vector': np.concatenate([unit(np.asarray(mech['negative_control'], dtype=float)), np.zeros(2 * npd)])})
+    else:
+        kv['genuine_negative_control_available'] = False
     # Deterministic damage / multiplier directions (projection-selected).
     for i in range(2):
         dv_ = selected_projection_direction(d_seed + 0.25 * i)
@@ -583,7 +589,17 @@ try:
     kv['nonzero_selected_block_coverage'] = coverage
     kv['required_nonzero_selected_block_coverage'] = required_coverage
     kv['mandatory_directions'] = [dr['id'] for dr in dirs if dr['role'] == 'mandatory']
-    kv_fd_pass = bool(kv_fd_pass and all(coverage.get(key, False) for key in required_coverage))
+    negative_controls_authenticated = list(kv['negative_controls_authenticated'])
+    kv['negative_control_fail_closed'] = bool(not negative_controls_authenticated)
+    coverage_complete = bool(all(coverage.get(key, False) for key in required_coverage))
+    kv['coverage_complete'] = coverage_complete
+    # Fail-closed aggregate acceptance: a branch-compatible free-DOF direction must
+    # exist, every required block must be covered, and no declared incompatible
+    # negative control may have authenticated the selected Jacobian.
+    kv_fd_pass = bool(kv_fd_pass and cdv.fail_closed_fd_pass(
+        kv.get('free_mech_direction_available', False),
+        coverage_complete,
+        negative_controls_authenticated))
     kv['directional_fd'] = [{k: dr[k] for k in ('id', 'col_block', 'role', 'pass_some_h_in_1e_6_to_1e_3', 'h_study')} for dr in dirs]
     kv['directional_fd_pass'] = bool(kv_fd_pass)
     kv['derivative_gate'] = 'relative directional error <= 1e-5 for well-resolved smooth nonzero block tests; near-zero blocks judged by absolute error <= 1e-9; branch-preserving central differences, one-sided tests accepted only if the projection derivative is analytically authenticated and two distinct h values pass'
