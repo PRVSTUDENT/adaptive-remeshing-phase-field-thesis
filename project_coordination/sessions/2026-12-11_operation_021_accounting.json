@@ -22,18 +22,42 @@
   },
   "consumed": {
     "implementation_batches": 1,
-    "synthetic_invocations_total": 2,
+    "synthetic_invocations_total": 3,
     "development_invocations": 2,
-    "final_qualification_invocations": 0,
+    "final_qualification_invocations": 1,
     "physical_attempts": 0,
     "stage_c_solves": 0,
     "abaqus_invocations": 0,
     "pbs_submissions": 0
   },
   "invocation_log": [
-    {"n": 1, "kind": "development", "result": "88 passed, 1 failed (test_l02 genuine-fixture crossing-evidence assertion: row_d is one_sided_minus with zero product, not a crossing_secant credit)", "pytest_seconds": 4.91, "wall_seconds_incl_import": 5.79, "exit_code": 1},
-    {"n": 2, "kind": "development", "result": "89 passed, 2 subtests passed", "pytest_seconds": 3.94, "wall_seconds_incl_import": 4.70, "exit_code": 0},
-    {"n": 3, "kind": "final_consolidated_qualification", "result": "PENDING_AT_THIS_RECORD"}
+    {
+      "n": 1,
+      "kind": "development",
+      "result": "88 passed, 1 failed (test_l02 genuine-fixture crossing-evidence assertion: row_d is one_sided_minus with zero product, not a crossing_secant credit)",
+      "pytest_seconds": 4.91,
+      "wall_seconds_incl_import": 5.79,
+      "exit_code": 1
+    },
+    {
+      "n": 2,
+      "kind": "development",
+      "result": "89 passed, 2 subtests passed",
+      "pytest_seconds": 3.94,
+      "wall_seconds_incl_import": 4.7,
+      "exit_code": 0
+    },
+    {
+      "n": 3,
+      "kind": "final_consolidated_qualification",
+      "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py tests/unit/test_operation_021_shared_acceptance.py",
+      "result": "89 passed, 2 subtests passed",
+      "pytest_seconds": 3.94,
+      "wall_seconds_incl_import": 4.71,
+      "exit_code": 0,
+      "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "wrapper_regression": "tests/unit/test_mode1_local_stageab.ps1: PASS 28 synthetic wrapper checks, exit 0"
+    }
   ],
   "invocation_command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py tests/unit/test_operation_021_shared_acceptance.py",
   "counterexample_before_fix": "Explicit review counterexample reproduced pre-fix: accepted_samples_for_direction returned 0 rows and aggregate coverage {} for a globally-crossing row with row_u block_classification=central.",
@@ -60,5 +84,6 @@
   "operation_definition": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261211_021.json",
   "disposition": "OPERATION_021_SHARED_ACCEPTANCE_QUALIFIED_PENDING_PHYSICAL_RELEASE",
   "stop_condition_honored": "Per the 020 review: if this tightly scoped integration cannot be qualified within limits, STOP and preserve partial state; do NOT auto-create operation 022. This operation stays within limits (2 of 5 invocations, 1 batch).",
-  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Executor Muse Ember 1.1 (FREE); no paid-model switching."
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Executor Muse Ember 1.1 (FREE); no paid-model switching.",
+  "corrected_package_commit": "5f77474a007bbe9b8b75cc9190ba2bebc8093263"
 }
