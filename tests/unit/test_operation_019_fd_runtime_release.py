@@ -281,23 +281,23 @@ def test_j03_actual_crossings_from_evaluated_states():
 
 
 def test_j04_complete_pass_then_corruption_fails():
+    # Operation 020 (K01): UNCONDITIONAL assertions. The 019 version guarded the
+    # corruption path behind `if covered == set(REQUIRED)` and could pass
+    # vacuously; the measured baseline is complete, so assert it directly.
     dirs, Jlin, x0 = _full_fixture()
     cov, failures, _c = cdv.aggregate_fd_coverage(dirs, REQUIRED)
     covered = {k for k, val in cov.items() if val}
-    # Exact equality with the seven required identities is the 019 requirement;
-    # the fixture must achieve it (directions informative, branches compatible
-    # at the chosen admissible h values for the smooth/mandatory directions).
     assert failures == []
-    if covered == set(REQUIRED):
-        # Corrupt ONLY Kdu in the analytical Jacobian, keep every direction.
-        def _corrupt(J):
-            J2 = J.copy()
-            J2[NF:NF + NPD, 0:NF] = J2[NF:NF + NPD, 0:NF] * -1.0 + 0.3
-            return J2
-        dirs_bad, _, _ = _full_fixture(corrupt=_corrupt)
-        cov_bad, _fb, _cb = cdv.aggregate_fd_coverage(dirs_bad, REQUIRED)
-        assert 'row_d:col_u' not in cov_bad
-        assert cdv.fail_closed_fd_pass(True, {k for k, v in cov_bad.items() if v} == set(REQUIRED), []) is False
+    assert covered == set(REQUIRED), covered  # unconditional baseline PASS
+    # Corrupt ONLY Kdu in the analytical Jacobian, keep every direction.
+    def _corrupt(J):
+        J2 = J.copy()
+        J2[NF:NF + NPD, 0:NF] = J2[NF:NF + NPD, 0:NF] * -1.0 + 0.3
+        return J2
+    dirs_bad, _, _ = _full_fixture(corrupt=_corrupt)
+    cov_bad, _fb, _cb = cdv.aggregate_fd_coverage(dirs_bad, REQUIRED)
+    assert 'row_d:col_u' not in cov_bad
+    assert cdv.fail_closed_fd_pass(True, {k for k, v in cov_bad.items() if v} == set(REQUIRED), []) is False
 
 
 def test_j05_j06_fallback_helpers():

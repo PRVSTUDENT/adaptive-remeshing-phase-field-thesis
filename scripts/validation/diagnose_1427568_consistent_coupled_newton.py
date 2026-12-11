@@ -482,17 +482,23 @@ try:
     # selected history/volumetric signature instead of assumed from negating uf0.
     mech = gf.build_free_mech_directions(mod, u, hq0, ht0, free)
     kv['free_mech_direction_construction'] = mech
-    kv['free_mech_direction_available'] = bool(mech['compatible'] is not None)
-    # Operation 019 (J05): if the builder's selected direction is Kdu-uninformative
-    # against the ASSEMBLED Jacobian, fall through the remaining deterministic
-    # candidates (neg_psi_grad_full / neg_tr_grad_full / localized single-DOFs)
-    # rather than discarding the whole mechanical direction. Selection requires
-    # BOTH actual branch compatibility (builder evidence) AND informative
-    # assembled Kdu@v. Record explicitly when no informative direction exists.
+    # Operation 020 (K04): fallback candidates must satisfy BOTH informative
+    # assembled Kdu@v AND actual history compatibility at an admissible h
+    # (verified against the base history signature). The availability flag is
+    # set from the FINALLY selected candidate, not the builder's first choice.
+    _fb = gf.branch_and_direction_state(mod, u, hq0, ht0, free, None)
+    _base_hist = _fb['signature']
+    def _hist_compatible(_cv):
+        _du = np.zeros(2 * int(mod['n_tot'])); _du[free] = _cv
+        for _hv in (1e-3, 1e-4, 1e-5, 1e-6):
+            _st = gf.branch_and_direction_state(
+                mod, (u.ravel() + _hv * _du).reshape(u.shape), hq0, ht0, free, None)
+            if _st['signature'] == _base_hist:
+                return True
+        return False
     _mech_candidates = []
     if mech['compatible'] is not None:
         _mech_candidates.append(('builder_compatible', unit(np.asarray(mech['compatible'], dtype=float))))
-    _fb = gf.branch_and_direction_state(mod, u, hq0, ht0, free, None)
     _mech_candidates.append(('neg_psi_grad_full', unit(-_fb['grad_psi_free'])))
     _mech_candidates.append(('neg_tr_grad_full', unit(-_fb['grad_tr_free'])))
     _mech_selected = None
@@ -502,21 +508,24 @@ try:
             continue
         _kdu = Jf[nf:nf + npd, 0:nf] @ _cv
         _kmax = float(np.max(np.abs(_kdu))) if npd else 0.0
-        _mech_tried.append({'id': _cid, 'kdu_product_max': _kmax})
-        if _kmax > 1e-9:
+        _hcomp = _hist_compatible(_cv) if _kmax > 1e-9 else False
+        _mech_tried.append({'id': _cid, 'kdu_product_max': _kmax, 'history_compatible': bool(_hcomp)})
+        if _kmax > 1e-9 and _hcomp:
             _mech_selected = (_cid, _cv, _kmax)
             break
     if _mech_selected is None:
-        # Deterministic localized single-DOF fallback on the free set.
         _stride = max(1, len(free) // 256)
         for _k in range(0, len(free), _stride):
             _ek = np.zeros(len(free)); _ek[_k % len(free)] = 1.0
             _kdu = Jf[nf:nf + npd, 0:nf] @ _ek
             _kmax = float(np.max(np.abs(_kdu))) if npd else 0.0
-            _mech_tried.append({'id': 'localized_dof_%d' % int(free[_k % len(free)]), 'kdu_product_max': _kmax})
-            if _kmax > 1e-9:
+            _hcomp = _hist_compatible(_ek) if _kmax > 1e-9 else False
+            _mech_tried.append({'id': 'localized_dof_%d' % int(free[_k % len(free)]),
+                                'kdu_product_max': _kmax, 'history_compatible': bool(_hcomp)})
+            if _kmax > 1e-9 and _hcomp:
                 _mech_selected = ('localized_dof_%d' % int(free[_k % len(free)]), _ek, _kmax)
                 break
+    kv['free_mech_direction_available'] = bool(_mech_selected is not None)
     kv['free_mech_candidate_trials'] = _mech_tried
     kv['free_mech_kdu_product_max'] = float(_mech_selected[2]) if _mech_selected else 0.0
     kv['free_mech_kdu_informative'] = bool(_mech_selected is not None)
@@ -637,13 +646,12 @@ try:
             crossing_secant = bool(interval_class == 'crossing_secant')
             stable = bool(interval_class == 'central')
             one_sided = bool(interval_class in ('one_sided_plus', 'one_sided_minus'))
+            # Operation 020 (K02): Fp/Fm evaluated ONCE per h and reused; each
+            # residual block selects its own quotient from ITS relevant endpoint
+            # compatibility only (smooth blocks are central even when history
+            # AND projection both cross at the endpoints).
             Fp = assemble_c(up_, dp_, lp_, False)[0]
-            Fm_needed = bool(interval_class in ('central', 'one_sided_minus')
-                             or dr['role'] == 'negative_control')
-            Fm = assemble_c(um_, dm_, lm_, False)[0] if Fm_needed else None
-            # Crossing-orientation evidence (H03): the positive interval crosses
-            # iff the + endpoint is relevant-incompatible while the - endpoint is
-            # compatible (one_sided_minus), and vice versa. Record both.
+            Fm = assemble_c(um_, dm_, lm_, False)[0]
             row = {'h': h, 'branch_stable': stable, 'one_sided': one_sided,
                    'plus_matches_selected_branches': plus_compatible,
                    'minus_matches_selected_branches': minus_compatible,
@@ -659,48 +667,47 @@ try:
                    'plus_signature_sha256': hashlib.sha256(plus_sig).hexdigest(),
                    'minus_signature_sha256': hashlib.sha256(minus_sig).hexdigest(),
                    'proximity_only_mismatch': bool(plus_compatible and (plus_prox != base_prox or minus_prox != base_prox))}
-            if interval_class == 'central':
-                FD = (Fp - Fm) / (2.0 * h)
-            elif interval_class == 'one_sided_plus':
-                FD = (Fp - F0v) / h
-            elif interval_class == 'one_sided_minus':
-                FD = (F0v - Fm) / h
-            else:
-                FD = (Fp - F0v) / h
             errs = {}
             for rname, (r0, re) in ROWS.items():
                 rv = Jf[r0:re, c0:c1] @ dv[c0:c1]
-                fe = FD[r0:re] - rv
+                # Per-block quotient selection (K02): relevant endpoints for THIS
+                # block. Smooth blocks: always True -> central whenever both
+                # endpoints exist (they always do); fall back to the compatible
+                # one-sided quotient only if a relevant endpoint is incompatible
+                # (never for smooth blocks). Kdu: history endpoints. Projection
+                # blocks: projection endpoints.
+                _p_rel = bool(cdv.relevant_branch_ok(
+                    (rname, dr['col_block']), plus_hist_ok, plus_proj_ok))
+                _m_rel = bool(cdv.relevant_branch_ok(
+                    (rname, dr['col_block']), minus_hist_ok, minus_proj_ok))
+                _bcls = cdv.classify_fd_interval(_p_rel, _m_rel)
+                if _bcls == 'central':
+                    FD_b = (Fp[r0:re] - Fm[r0:re]) / (2.0 * h)
+                elif _bcls == 'one_sided_plus':
+                    FD_b = (Fp[r0:re] - F0v[r0:re]) / h
+                elif _bcls == 'one_sided_minus':
+                    FD_b = (F0v[r0:re] - Fm[r0:re]) / h
+                else:
+                    FD_b = (Fp[r0:re] - F0v[r0:re]) / h
+                fe = FD_b - rv
                 amax = float(np.max(np.abs(rv))) if len(rv) else 0.0
                 rel = float(np.max(np.abs(fe))) / max(amax, 1e-300)
                 absm = float(np.max(np.abs(fe)))
                 gate, well = cdv.block_gate_pass(rel, absm, amax, res_scale=RES_SCALE)
-                # H04: relevant-branch requirement for THIS block under the
-                # evaluated interval. Central: both endpoints. One-sided: only
-                # the evaluated endpoint.
-                if interval_class == 'central':
-                    _hok, _pok = (plus_hist_ok and minus_hist_ok), (plus_proj_ok and minus_proj_ok)
-                elif interval_class == 'one_sided_plus':
-                    _hok, _pok = plus_hist_ok, plus_proj_ok
-                elif interval_class == 'one_sided_minus':
-                    _hok, _pok = minus_hist_ok, minus_proj_ok
-                else:
-                    _hok, _pok = False, False
-                rel_ok = bool(cdv.relevant_branch_ok((rname, dr['col_block']), _hok, _pok))
+                rel_ok = bool(_bcls != 'crossing_secant')
                 analytic_errors = None
-                # H01/J01: orientation-correct analytic projection comparison.
-                # For col_u the projection derivative w.r.t. u is the structural
-                # zero in BOTH orientations (never a d/lam directional derivative).
-                if one_sided and (rname == 'row_lam'):
+                # H01/J01/K02: orientation-correct analytic projection comparison
+                # for the block's OWN selected quotient orientation.
+                if (rname == 'row_lam') and _bcls in ('one_sided_plus', 'one_sided_minus'):
                     if dr['col_block'] == 'col_u':
                         expected = np.zeros(npd)
-                    elif interval_class == 'one_sided_plus':
+                    elif _bcls == 'one_sided_plus':
                         expected = analytic_proj
                     else:
                         expected = cdv.negative_side_projection_expected(
                             proj_branch, delta_d, delta_lam,
                             'd' if dr['col_block'] == 'col_d' else 'lam')
-                    fe_an = FD[r0:re] - expected
+                    fe_an = FD_b - expected
                     rel_an = float(np.max(np.abs(fe_an))) / max(float(np.max(np.abs(expected))) if len(expected) else 0.0, 1e-300)
                     abs_an = float(np.max(np.abs(fe_an)))
                     gate_an, _well_an = cdv.block_gate_pass(rel_an, abs_an,
@@ -711,8 +718,9 @@ try:
                 gate = bool(gate and np.isfinite(rel) and np.isfinite(absm))
                 errs[rname] = {'rel_err': rel, 'abs_err': absm, 'well_resolved': well,
                                 'relevant_branch_ok': rel_ok,
+                                'block_classification': _bcls,
                                 'analytic_product_max': amax,
-                                'fd_block_max': float(np.max(np.abs(FD[r0:re]))) if (re - r0) else 0.0,
+                                'fd_block_max': float(np.max(np.abs(FD_b))) if (re - r0) else 0.0,
                                 'selected_jacobian_product_sha256': hashlib.sha256(np.asarray(rv, dtype='<f8').tobytes()).hexdigest(),
                                 'selected_jacobian_product_min': float(np.min(rv)) if len(rv) else 0.0,
                                 'selected_jacobian_product_max': float(np.max(rv)) if len(rv) else 0.0,
@@ -784,22 +792,25 @@ try:
         for _row in _acc_rows:
             if _row.get('crossing_secant', False):
                 continue
+            # Operation 020 (K03): require the SPECIFIC structural-zero block in
+            # this row's accepted_blocks, and fail CLOSED on missing/nonfinite
+            # norms (never default missing evidence to zero).
+            _cred = _row.get('accepted_blocks') or []
             for _rname in ('row_u', 'row_lam'):
+                if _rname not in _cred:
+                    continue
                 _ev = _row['block_errors'].get(_rname, {})
-                # Operation 017 (G01): a structural-zero block is verified by an
-                # INFORMATIVE input direction with vanishing analytical product AND
-                # vanishing FD response -- never by requiring the zero product to be
-                # 'well-resolved' (max|Jv| >= 1e-3), which made a correct zero block
-                # unable to pass. Input informativeness: the direction has nonzero
-                # support in the relevant input column block.
                 _colvec = _dr['vector'][_c0:_c1]
                 _informative = bool(len(_colvec) and float(np.max(np.abs(_colvec))) > 0.0)
                 _szblk = ('dRu_dlambda' if (_dr['col_block'] == 'col_lam' and _rname == 'row_u')
                           else ('dP_du' if (_dr['col_block'] == 'col_u' and _rname == 'row_lam') else None))
                 if _szblk is not None and _ev:
+                    _am = _ev.get('analytic_product_max', None)
+                    _fm = _ev.get('fd_block_max', None)
+                    if _am is None or _fm is None or not np.isfinite(_am) or not np.isfinite(_fm) or _am < 0 or _fm < 0:
+                        continue  # K03: missing/invalid evidence fails closed
                     _pass = cdv.structural_zero_pass(
-                        float(_ev.get('analytic_product_max', 0.0)),
-                        float(_ev.get('fd_block_max', 0.0)),
+                        float(_am), float(_fm),
                         _informative,
                         bool(kv['structural_zero_blocks'][_szblk]['sparse_absent']))
                     if _pass:
