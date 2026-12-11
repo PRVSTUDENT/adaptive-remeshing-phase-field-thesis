@@ -1,0 +1,30 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+  "task_id": "METHOD-C-CASE3-PINNED-NEWTON-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14",
+  "title": "Review bounded synthetic qualification failures and next operation",
+  "evidence_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/project_coordination/sessions/2026-12-11_codex_consolidated_software.md",
+  "source_review": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/docs/validation/PYTHON_COUPLED_NEWTON_HPC_REVIEW_DRAFT.md",
+  "test_evidence": [
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/results/validation/pinned_newton_software_qualification_20261211/suite01.json",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/results/validation/pinned_newton_software_qualification_20261211/suite02.json",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/results/validation/pinned_newton_software_qualification_20261211/suite03.json",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/results/validation/pinned_newton_software_qualification_20261211/suite04.json",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/results/validation/pinned_newton_software_qualification_20261211/suite05.json",
+    "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/results/validation/pinned_newton_software_qualification_20261211/suite06.json"
+  ],
+  "summary": "All six synthetic invocations consumed, 28.290 s total. Latest suite 78 passed, two failed, four skipped, eight subtests passed. The two failures are existing Abaqus adapter fixture resource expansion checks; the legacy Method C demo classification permits 16 CPUs and 32 GB. New Python review binding enforces the requested 1 CPU, 16 GB and four hours. Launcher sentinel remains active. Synthetic watchdog tests passed on Linux but all required failure paths and runtime source mutation are not yet established. Physical Stage A/B attempt remains consumed; no physical assemblies or PBS submissions occurred; cumulative PBS 138, cap 142. Remote preflight identity and full interpreter/dependency closure not authenticated. Prior user-relayed software approval is not dispatcher-attested. Two PAD V3 robot runtimes exist; their flow identities are ambiguous. The user explicitly requested use of PAD despite potential duplicate paste. Do not infer dispatcher provenance from this request alone.",
+  "request": "Review exact code and evidence, identify whether failures require a gate repair or fixture correction consistent with unchanged Abaqus behavior and frozen scientific controls. Specify a narrow additional bounded synthetic test and repair allowance if justified. Review missing actual assembler/history branch cases, watchdog failure paths, stale/mismatched/replay authorization, pinned dependency closure and deployment identity. Do not approve physical execution until all required gates pass. Explicitly identify whether any physical Stage A/B re-authorization is given. Supply a next operation and keep master goal OPEN.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether solver-selected generalized Jacobian verification and execution safety gates can be qualified without changing immutable physics.",
+    "expected_numerical_result": "Reviewable next bounded synthetic correction and qualification scope; no production numerical execution under this request.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

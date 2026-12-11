@@ -1,22 +1,13 @@
 {
   "active": false,
   "agent": "codex",
-  "session_id": "2026-12-11_codex_consolidated_software",
-  "task_id": "METHOD-C-CASE3-PINNED-NEWTON-CONSOLIDATED-SOFTWARE-QUALIFICATION-20261211",
+  "session_id": "2026-12-11_codex_method_c_review",
+  "task_id": "METHOD-C-CASE3-PINNED-NEWTON-20261211",
   "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-  "started_at_utc": "2026-12-11T06:37:32.9299958Z",
-  "starting_commit": "9335a81ebd9dbd272fe5b0608cec9ef53bd5c818",
+  "started_at_utc": "2026-12-11T06:48:55.327221+00:00",
+  "starting_commit": "bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14",
   "allowed_write_scope": [
-    "project_coordination/**",
-    "scripts/validation/**",
-    "results/validation/**",
-    "results/figures/**",
-    "docs/validation/**",
-    "tests/unit/**",
-    "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/**",
-    "scripts/hpc/mode1_execution_gate.py",
-    "scripts/hpc/preflight_package49_authorization.py",
-    "scripts/hpc/Invoke-Mode1Execution.ps1"
+    "project_coordination/**"
   ],
   "forbidden_paths": [
     "agent_handoff/**",
@@ -65,8 +56,14 @@
     "no_pbs_submitted": true,
     "resume_condition": "Aider commits its derivative-verification corrections (final SHA) -> pin HPC checkout (detached worktree) -> authenticate dynamic deps + non-Git inputs -> dispatch guarded review -> matching decision=APPROVE with explicit Stage A/B re-authorization -> Invoke-Mode1Execution.ps1. No submission before authorization."
   },
-  "ended_at_utc": "2026-12-11T06:47:53.009479+00:00",
-  "release_reason": "Bounded software allowance exhausted; qualification failed; zero physical executions or PBS. See session report.",
+  "ended_at_utc": "2026-12-11T06:51:01.688800+00:00",
+  "release_reason": "Guarded bridge timed out without response; original request pending and preserved, review required before further tests or execution.",
   "software_suite_invocations_consumed": 6,
-  "software_suite_wall_seconds": 28.29
+  "software_suite_wall_seconds": 28.29,
+  "pending_review": {
+    "correlation_id": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+    "request_sha256": "e830aeb4620661f7c118da61de37e1247d01e54e74bf81eb39efcd3528438d1d",
+    "status": "PUBLISHED_NO_RECEIPT",
+    "reviewed_commit": "bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14"
+  }
 }
