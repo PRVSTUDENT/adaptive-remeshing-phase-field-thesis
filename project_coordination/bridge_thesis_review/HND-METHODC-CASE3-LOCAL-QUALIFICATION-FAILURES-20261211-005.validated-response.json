@@ -1,0 +1,375 @@
+{
+    "bridge_handoff_id":  "HND-METHODC-CASE3-LOCAL-QUALIFICATION-FAILURES-20261211-005",
+    "status":  "OK",
+    "copied_at":  "2026-12-11T13:39:41.473Z",
+    "raw_sha256":  "ade3ca23fa75ec0512079f7f330d29c2d9c9b3fd3a061ea26dcf77950fc812bb",
+    "transport":  "MATCHED_PAD_BRIDGE",
+    "dispatcher_attested":  false,
+    "resolved_reviewed_commit":  "88634f48a430d7b35f4f9801ec3c366467100320",
+    "review":  {
+                   "protocol":  "INDEPENDENT_STRUCTURED_REVIEW_V1",
+                   "correlation_id":  "HND-METHODC-CASE3-LOCAL-QUALIFICATION-FAILURES-20261211-005",
+                   "task_id":  "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
+                   "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                   "reviewed_commit":  "88634f48a",
+                   "source_commit":  "c3148cd85d941ebf559054a79573fb5c4820cee2",
+                   "canonical_rules_sha256":  "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+                   "canonical_policy_sha256":  "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+                   "decision":  "APPROVE",
+                   "action":  "DIAGNOSE",
+                   "approval_scope":  "TARGETED_TEST_FIXTURE_CORRECTION_AND_FINAL_LOCAL_SYNTHETIC_QUALIFICATION_ONLY",
+                   "master_goal_status":  "OPEN",
+                   "scientific_acceptance":  false,
+                   "physical_execution_authorized":  false,
+                   "dispatcher_attestation":  "NOT_ESTABLISHED_BY_THIS_RESPONSE",
+                   "review_summary":  "Independent inspection of the committed test outputs, accounting ledger, regression source, branch-verification helper, watchdog launcher and qualification runner identifies specific and narrowly repairable defects. Four Windows failures arise before reaching the intended adapter validation because TemporaryDirectory returns a string. The fifth Windows failure compares inconsistent T3 history-floor configurations. The Linux interruption failure has a strong source-supported explanation: the global Popen.wait mock intercepts preliminary Git subprocesses before the diagnostic child and attempt directory are established. These failures do not establish that the coupled numerical solver is defective, but neither do they qualify it. Correct these specific defects in one bounded batch, execute two consolidated regression suites, and proceed directly to the independent release review for the actual local Case 3 Stage A/B numerical experiment. Do not make completion of unrelated HPC deployment work a prerequisite for the local numerical diagnostic.",
+                   "evidence":  [
+                                    {
+                                        "id":  "E01",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "project_coordination/sessions/qualification_003_evidence/invocation_01_stdout.txt",
+                                        "finding":  "The actual Windows test output reports 106 collected tests, 95 passed, five failed, six skipped and 18 subtests passed. The qualification ledger records process exit code 1 and process elapsed time 13.610918 seconds."
+                                    },
+                                    {
+                                        "id":  "E02",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "tests/unit/test_mode1_execution_gate.py",
+                                        "finding":  "All four failing PythonAdapterManifestTests use Path(td.name) inside with tempfile.TemporaryDirectory() as td. The context manager yields the directory path as a string, so the AttributeError occurs before the intended manifest-validation assertion."
+                                    },
+                                    {
+                                        "id":  "E03",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "tests/unit/test_1427568_consistent_newton_regression.py",
+                                        "finding":  "The failing T3 test constructs st using empty_t, derives ht0 from the calculated psi_p, constructs the selected direction using ht0, and compares the perturbed signature computed with ht0 against the original st signature computed with empty_t. These are inconsistent baseline configurations."
+                                    },
+                                    {
+                                        "id":  "E04",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "scripts/validation/generate_1427139_forensics_and_figure.py",
+                                        "finding":  "The branch helper computes T3 history activity from psi_p \u003e h0_t and appends the resulting history mask to the volumetric mask. Passing an empty T3 floor for a model containing a triangle produces an invalid baseline history-mask configuration. This explains the observed one-byte versus two-byte signature comparison."
+                                    },
+                                    {
+                                        "id":  "E05",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "project_coordination/sessions/qualification_003_evidence/invocation_02_stderr.txt",
+                                        "finding":  "Five of the six Linux watchdog tests passed. The parent-interruption test errored because launcher_manifest.json was absent. The process exited with code 1 after 3.170624 seconds according to the accounting ledger."
+                                    },
+                                    {
+                                        "id":  "E06",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "tests/unit/test_mode1_python_newton_safety.py",
+                                        "finding":  "The interruption test globally patches subprocess.Popen.wait and raises KeyboardInterrupt on the first invocation. It does not restrict this injected interruption to the diagnostic child process."
+                                    },
+                                    {
+                                        "id":  "E07",
+                                        "status":  "DIRECTLY_VERIFIED_SOURCE_SUPPORTED_INFERENCE",
+                                        "source":  "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/run_coupled_newton.py",
+                                        "finding":  "The launcher executes multiple Git subprocesses through subprocess.run before creating the attempt directory and starting the actual diagnostic child. The globally patched first wait can therefore interrupt preliminary authentication instead of the intended diagnostic child. This is the leading explanation for the missing terminal manifest. It must be confirmed by correcting the fixture and observing the actual execution outcome."
+                                    },
+                                    {
+                                        "id":  "E08",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "tests/unit/test_mode1_python_newton_safety.py",
+                                        "finding":  "The current parent-interruption test asserts terminal status and reason but does not independently assert that the actual diagnostic child and any spawned descendant are no longer running. The corrected fixture must establish both terminal evidence and child cleanup."
+                                    },
+                                    {
+                                        "id":  "E09",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "project_coordination/sessions/2026-12-11_qualification_003_accounting.json",
+                                        "finding":  "The recorded Windows pytest summary parser incorrectly reports zero failures despite the actual output containing five failures. The separately recorded verified_counts and process exit code correctly establish failure. The original ledger must remain preserved."
+                                    },
+                                    {
+                                        "id":  "E10",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/qualification_runner.py",
+                                        "finding":  "The summary parser assumes a fixed ordering of pytest summary fields. The interpreter_identity and dependency_versions functions describe the Python process hosting the accounting runner, not necessarily the actual interpreter executing a WSL child command."
+                                    },
+                                    {
+                                        "id":  "E11",
+                                        "status":  "DIRECTLY_VERIFIED",
+                                        "source":  "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003.validated-response.json",
+                                        "finding":  "Review 003 was archived with dispatcher_attested=false and a software-only approval scope. It does not authorize physical Stage A/B or Stage C execution."
+                                    },
+                                    {
+                                        "id":  "E12",
+                                        "status":  "DIRECTLY_VERIFIED_ARTIFACT_REPORTED_EVENT",
+                                        "source":  "project_coordination/sessions/2026-12-11_method_c_qualification_003_actual_results.md",
+                                        "finding":  "The coordinator reports zero physical attempts, Abaqus invocations and PBS submissions. The cumulative PBS count remains 138 of 142. Review 004 returned prose and was rejected by the structured parser; it is not an execution approval."
+                                    }
+                                ],
+                   "test_accounting":  {
+                                           "historical_allowances":  {
+                                                                         "previous_six_suite_allowance":  "CLOSED_PRESERVED",
+                                                                         "review_002_eight_suite_allowance":  "CLOSED_EXHAUSTED",
+                                                                         "preserve_all_unconfirmed_historical_invocations":  true,
+                                                                         "retroactive_authorization_granted":  false
+                                                                     },
+                                           "review_003_disposition":  {
+                                                                          "operation_id":  "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
+                                                                          "repair_batches_authorized":  1,
+                                                                          "repair_batches_consumed":  1,
+                                                                          "suite_invocations_authorized":  6,
+                                                                          "suite_invocations_consumed":  2,
+                                                                          "suite_invocations_unconsumed_at_failure":  4,
+                                                                          "failed_suite_invocations":  2,
+                                                                          "actual_test_process_wall_seconds_consumed":  16.781542,
+                                                                          "original_remaining_test_wall_seconds":  583.218458,
+                                                                          "status":  "CLOSED_FAILED_SUPERSEDED_FOR_TARGETED_REPAIR",
+                                                                          "unused_allowance_independently_reusable":  false,
+                                                                          "historical_records_reset":  false,
+                                                                          "timestamp_anomaly":  "The repair-batch consumed_utc field is recorded as 2026-12-11T14:20:00Z even though the recorded qualification processes occurred earlier. Preserve the original value and record a separate correction or uncertainty annotation. Do not manufacture an authenticated replacement timestamp."
+                                                                      },
+                                           "successor_allowance":  {
+                                                                       "operation_id":  "METHOD-C-CASE3-TARGETED-LOCAL-QUALIFICATION-20261211-005",
+                                                                       "maximum_additional_repair_batches":  1,
+                                                                       "maximum_sequential_suite_invocations":  3,
+                                                                       "maximum_cumulative_test_process_wall_seconds":  360,
+                                                                       "maximum_single_suite_process_wall_seconds":  180,
+                                                                       "maximum_total_operation_elapsed_seconds":  2700,
+                                                                       "maximum_concurrent_test_suites":  1,
+                                                                       "initial_consumed_suite_invocations":  0,
+                                                                       "initial_consumed_test_wall_seconds":  0,
+                                                                       "historical_accounting_reset":  false,
+                                                                       "allowance_relationship":  "This successor replaces the four unused review 003 suite slots with a smaller explicitly authorized maximum of three additional invocations. It is not an independent parallel allowance.",
+                                                                       "combined_review_003_and_005_maximum_suite_invocations":  5,
+                                                                       "combined_review_003_and_005_maximum_test_process_wall_seconds":  376.781542,
+                                                                       "start_condition":  "Matching validated review 005, verified exclusive implementation ownership and durable successor ledger established.",
+                                                                       "expiration_rule":  "2700 elapsed seconds after registered validated operation start, without automatic clock reset or extension.",
+                                                                       "counting_rule":  "Every launched suite consumes one invocation, including failed, interrupted or timed-out suites. Reserve before launch. Capture unmasked process exit status and monotonic elapsed time. Stop if termination or accounting is ambiguous."
+                                                                   }
+                                       },
+                   "required_repairs":  [
+                                            {
+                                                "id":  "R01",
+                                                "subject":  "Four TemporaryDirectory fixture defects",
+                                                "scope":  "tests/unit/test_mode1_execution_gate.py",
+                                                "instruction":  "Replace Path(td.name) with Path(td) in the four affected TemporaryDirectory context-manager tests. Verify the corrected fixtures reach their intended validation assertions. If another fixture construction error appears, diagnose it without changing production authorization policy or weakening the expected rejection condition.",
+                                                "acceptance":  "All four tests execute their intended manifest-validation paths and reject the specific invalid sentinel, immutable-input hash, pinned-commit and runtime-dependency configurations."
+                                            },
+                                            {
+                                                "id":  "R02",
+                                                "subject":  "T3 exact-history-switch fixture",
+                                                "scope":  "tests/unit/test_1427568_consistent_newton_regression.py",
+                                                "instruction":  "Initialize a correctly shaped provisional T3 history floor when calculating psi_p. Construct the exact history floor ht0 from that result. Recompute the baseline state and baseline signature using the same ht0 subsequently supplied to the selected-direction construction and perturbed-state evaluations.",
+                                                "acceptance":  [
+                                                                   "Base and perturbed signatures use the identical immutable history floor.",
+                                                                   "The exact history equality selects the inactive history derivative.",
+                                                                   "The first-order compatibility check uses the recomputed exact-switch mask rather than the earlier provisional mask.",
+                                                                   "The prescribed nonzero displacement remains unchanged.",
+                                                                   "Actual selected-branch compatibility is demonstrated at admissible perturbation sizes.",
+                                                                   "The actual assembled Jacobian directional derivative is checked using the unchanged finite-difference tolerances and required one-sided acceptance rules."
+                                                               ],
+                                                "prohibition":  "Do not fix the test by comparing signature lengths only, removing the equality assertion, changing branch inequalities or weakening derivative tolerances."
+                                            },
+                                            {
+                                                "id":  "R03",
+                                                "subject":  "Linux parent-interruption fixture and watchdog evidence",
+                                                "scope":  "tests/unit/test_mode1_python_newton_safety.py and, only if demonstrated necessary, run_coupled_newton.py",
+                                                "instruction":  "Correct the interruption fixture so preliminary Git authentication subprocesses are not intercepted. Inject the interruption only after identifying the actual synthetic diagnostic child and establishing the attempt directory. Prefer a deterministic child-start synchronization signal over an arbitrary sleep or the globally first Popen.wait invocation.",
+                                                "acceptance":  [
+                                                                   "The actual synthetic diagnostic child is launched before the interruption.",
+                                                                   "The interruption is injected into the intended diagnostic wait path.",
+                                                                   "The launcher preserves a terminal launcher_manifest.json.",
+                                                                   "Terminal status is INTERRUPTED.",
+                                                                   "Terminal reason is PARENT_OS_INTERRUPTION.",
+                                                                   "The actual child and any spawned descendants are confirmed terminated and the direct child reaped.",
+                                                                   "The interrupted execution cannot be classified as a scientific PASS.",
+                                                                   "Existing timeout, input-mutation, source-mutation, malformed-output and normal-success tests remain unchanged in meaning."
+                                                               ],
+                                                "conditional_production_repair":  "If source inspection or the corrected deterministic fixture establishes a genuine watchdog defect, one minimal repair within this consolidated batch is permitted. Preserve process-group termination and evidence authentication. Do not redesign the launcher or add unrelated execution features.",
+                                                "important_distinction":  "The observed missing manifest is not evidence that the actual diagnostic-child interruption handler was reached. Do not label it a proven production watchdog defect until the intended path is exercised."
+                                            },
+                                            {
+                                                "id":  "R04",
+                                                "subject":  "Accurate qualification evidence",
+                                                "scope":  "Qualification accounting and evidence metadata only",
+                                                "instruction":  "Preserve the historical incorrect parsed summary alongside verified_counts. For successor runs, record actual summary counts from complete raw output and the underlying exit code. Record the actual target interpreter, especially WSL /usr/bin/python3, rather than misidentifying the Windows accounting interpreter as the Linux test interpreter. A narrowly scoped summary-parser correction is permitted if necessary, but do not undertake a broader qualification-runner redesign.",
+                                                "acceptance":  "Every new invocation has its exact source commit, actual target interpreter identity, relevant source hashes, exact command, stdout/stderr evidence, verified counts, process exit code and elapsed time recorded. The next qualification decision must not rely on the faulty historical summary parser."
+                                            }
+                                        ],
+                   "authorized_regression_sequence":  [
+                                                          {
+                                                              "suite":  1,
+                                                              "name":  "CONSOLIDATED_FINAL_SOURCE_WINDOWS_REGRESSION",
+                                                              "scope":  [
+                                                                            "tests/unit/test_mode1_execution_gate.py",
+                                                                            "tests/unit/test_mode1_python_newton_safety.py",
+                                                                            "tests/unit/test_1427568_consistent_newton_regression.py",
+                                                                            "tests/unit/test_review_dispatcher.py"
+                                                                        ],
+                                                              "acceptance":  "Process exit 0, zero failures, zero errors and zero unexplained skips. The six platform-specific Linux watchdog skips are acceptable in this Windows invocation only. All newly corrected fixture assertions must execute."
+                                                          },
+                                                          {
+                                                              "suite":  2,
+                                                              "name":  "FINAL_SOURCE_WSL_WATCHDOG_REGRESSION",
+                                                              "scope":  "All six TestLauncher tests from tests.unit.test_mode1_python_newton_safety",
+                                                              "acceptance":  "Six executed, six passed, zero failures, zero errors, zero skips, process exit 0. Demonstrate actual parent-interruption child cleanup and authenticated terminal evidence."
+                                                          },
+                                                          {
+                                                              "suite":  3,
+                                                              "name":  "RESERVED_TARGETED_CONFIRMATION",
+                                                              "scope":  "Use only if a specific evidence or cross-platform confirmation remains necessary after the first two suites.",
+                                                              "acceptance":  "Explicitly documented purpose, unchanged final source and remaining allowance sufficient. Do not consume this invocation routinely."
+                                                          }
+                                                      ],
+                   "qualification_rules":  {
+                                               "preferred_number_of_new_suite_invocations":  2,
+                                               "maximum_number_of_new_suite_invocations":  3,
+                                               "commit_final_source_before_tests":  true,
+                                               "require_exact_source_identity_across_mandatory_tests":  true,
+                                               "maximum_repair_batches":  1,
+                                               "automatic_additional_repair_batches_authorized":  false,
+                                               "automatic_retry_authorized":  false,
+                                               "mandatory_failure_disposition":  "Preserve the failed evidence and identify the specific remaining defect. Do not continue into a physical diagnostic.",
+                                               "avoid_redundant_testing":  "Do not repeat passing suites on identical source merely to consume allowance. Do not reopen unrelated historical test suites."
+                                           },
+                   "local_physical_validation_priority":  {
+                                                              "preferred_next_execution_environment":  "LOCAL_WINDOWS_OR_WSL",
+                                                              "reason":  "The immediate research question is whether the corrected consistent coupled Newton formulation resolves the actual Case 3 increment-16 state. Completing HPC deployment infrastructure is not necessary to answer that question if an independently authorized, authenticated and bounded local execution path is available.",
+                                                              "hpc_preparation_required_before_local_diagnostic":  false,
+                                                              "hpc_blockers_preserved":  true,
+                                                              "instruction":  "After both mandatory consolidated qualification suites pass, immediately prepare a concise exact-commit execution-release review for ONE LOCAL physical Stage A/B attempt. Include the registered local execution mechanism, exact command, actual interpreter, authenticated dependency resolution, all eight immutable input hashes, output directory, process watchdog, attempt identity and once-only accounting. Do not require completion of remote preflight deployment or remote pinned-checkout preparation for the local-only release.",
+                                                              "proposed_local_stage_ab_limits":  {
+                                                                                                     "maximum_attempts":  1,
+                                                                                                     "maximum_wall_seconds":  600,
+                                                                                                     "maximum_assembly_calls":  200,
+                                                                                                     "maximum_phase_preflight_iterations":  500,
+                                                                                                     "phase_release_batch_size":  128,
+                                                                                                     "maximum_stage_c_iterations":  0,
+                                                                                                     "maximum_coupled_newton_solves":  0,
+                                                                                                     "maximum_pbs_submissions":  0
+                                                                                                 },
+                                                              "release_status":  "NOT_AUTHORIZED_BY_THIS_REVIEW",
+                                                              "local_execution_safeguard":  "The later local release must authenticate its own execution path. Do not invent a PBS job identity, bypass the existing sentinel, or treat synthetic fixture execution as production authorization.",
+                                                              "next_scientific_gate":  "If the separately authorized physical Stage A/B diagnostic passes, immediately request the bounded Stage C coupled Newton experiment. Do not begin another infrastructure development cycle."
+                                                          },
+                   "frozen_physics":  {
+                                          "preserve_frozen_uel":  true,
+                                          "preserve_frozen_input_deck":  true,
+                                          "preserve_frozen_donor":  true,
+                                          "preserve_original_boundary_conditions":  true,
+                                          "preserve_original_governing_equations":  true,
+                                          "preserve_original_residual_blocks":  true,
+                                          "preserve_unsymmetric_tangent":  true,
+                                          "preserve_H15_history_floor":  true,
+                                          "preserve_damage_bounds":  true,
+                                          "preserve_projection_conventions":  true,
+                                          "preserve_sentinel":  true,
+                                          "frozen_uel_sha256":  "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+                                          "frozen_input_deck_sha256":  "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+                                          "frozen_donor_sha256":  "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+                                          "diagnostic_residual_threshold":  1E-12,
+                                          "diagnostic_residual_comparison":  "STRICTLY_BELOW",
+                                          "production_stationarity_tolerance":  1E-06,
+                                          "production_feasibility_tolerance":  1E-07,
+                                          "finite_difference_relative_tolerance":  1E-05,
+                                          "finite_difference_near_zero_absolute_tolerance":  1E-09,
+                                          "finite_difference_acceptance_h_min":  1E-06,
+                                          "finite_difference_acceptance_h_max":  0.001,
+                                          "allow_PDAS_implementation":  false,
+                                          "allow_new_solver_strategy":  false,
+                                          "allow_tolerance_relaxation":  false,
+                                          "allow_constitutive_parameter_changes":  false
+                                      },
+                   "execution_limits":  {
+                                            "maximum_production_case3_assemblies":  0,
+                                            "maximum_physical_stage_a_attempts":  0,
+                                            "maximum_physical_stage_b_attempts":  0,
+                                            "maximum_stage_c_attempts":  0,
+                                            "maximum_production_coupled_linear_solves":  0,
+                                            "maximum_abaqus_invocations":  0,
+                                            "maximum_new_pbs_submissions":  0,
+                                            "cumulative_pbs_submissions_preserved":  138,
+                                            "registered_global_pbs_cap":  142,
+                                            "qualified_new_pbs_submissions":  0,
+                                            "previous_stage_ab_attempt_reauthorized":  false,
+                                            "production_entrypoint_sentinel_removal_authorized":  false
+                                        },
+                   "ownership_and_transport":  {
+                                                   "require_verified_exclusive_implementation_lease":  true,
+                                                   "implementation_owner":  "CLAUDE_OR_ONE_EXPLICITLY_REASSIGNED_REGISTERED_OWNER",
+                                                   "coordination_owner":  "CODEX_AGY",
+                                                   "aider_role":  "READ_ONLY_ANALYSIS_ONLY",
+                                                   "permit_concurrent_production_source_writers":  false,
+                                                   "preserve_unrelated_dirty_paths":  true,
+                                                   "preserve_historical_review_transactions":  true,
+                                                   "review_004_disposition":  "REJECTED_STRUCTURAL_RESPONSE_NOT_APPROVAL",
+                                                   "review_004_reported_raw_sha256":  "666B17AAE332D26038606357618EC6CA9FAA8CAED2C3AA904B0A2470EEA7AFC5",
+                                                   "pad_consumer_status":  "UNRESOLVED",
+                                                   "instruction":  "Preserve the rejected review 004 response exactly. Reconcile ownership before any implementation changes. Use one verified bridge consumer for subsequent dispatch. Do not fabricate dispatcher attestation or replay an ambiguous transaction."
+                                               },
+                   "gaps":  [
+                                {
+                                    "id":  "G01",
+                                    "status":  "OPEN",
+                                    "finding":  "Four adapter rejection tests have not executed their intended assertions because of fixture errors."
+                                },
+                                {
+                                    "id":  "G02",
+                                    "status":  "OPEN",
+                                    "finding":  "The T3 exact-history-switch regression has an inconsistent baseline floor and has not passed against the corrected final source."
+                                },
+                                {
+                                    "id":  "G03",
+                                    "status":  "OPEN",
+                                    "finding":  "The actual diagnostic-child parent-interruption path has not been successfully qualified."
+                                },
+                                {
+                                    "id":  "G04",
+                                    "status":  "OPEN",
+                                    "finding":  "Historical summary parsing and actual WSL interpreter metadata require explicit reconciliation."
+                                },
+                                {
+                                    "id":  "G05",
+                                    "status":  "OPEN",
+                                    "finding":  "A separately authenticated exact-commit local physical Stage A/B execution release remains necessary."
+                                },
+                                {
+                                    "id":  "G08",
+                                    "status":  "DEFERRED_FOR_LOCAL_EXECUTION",
+                                    "finding":  "Remote preflight identity mismatch remains unresolved. It must be resolved before HPC execution, but is not intrinsically required for an independently qualified local diagnostic."
+                                },
+                                {
+                                    "id":  "G09",
+                                    "status":  "DEFERRED_FOR_LOCAL_EXECUTION",
+                                    "finding":  "Remote pinned runtime and dynamic dependency closure remain incomplete. The local execution environment must independently establish its own dependency identity."
+                                },
+                                {
+                                    "id":  "G10",
+                                    "status":  "REPORTED_REMOTE_INPUT_STAGING_COMPLETE",
+                                    "finding":  "Eight remote immutable inputs previously matched at inspection. Their identities must be reverified before any eventual HPC execution."
+                                },
+                                {
+                                    "id":  "G11",
+                                    "status":  "OPEN",
+                                    "finding":  "Dispatcher-attested physical execution provenance and exclusive bridge-consumer identity remain unresolved."
+                                },
+                                {
+                                    "id":  "G12",
+                                    "status":  "OPEN",
+                                    "finding":  "No physical Jacobian PASS, increment-16 coupled equilibrium, forward crack propagation or multiple genuine adaptive cycles have been established."
+                                }
+                            ],
+                   "review_limitations":  [
+                                              "The committed Windows and Linux test outputs, accounting ledger, relevant source files and previous archived approval were independently retrieved and inspected.",
+                                              "No new tests were independently executed by the reviewer.",
+                                              "The preliminary Git subprocess interception is a strong source-supported explanation of the interruption-test failure, not an experimentally reproduced root cause.",
+                                              "The corrected fixture behavior and production numerical solver remain unverified until the authorized tests and later physical diagnostic execute.",
+                                              "The supplied canonical rules and policy hashes are echoed rather than independently recomputed.",
+                                              "Live agent ownership, scheduler state and local runtime identities require fresh guarded verification.",
+                                              "The narrower successor allowance and local-first execution strategy are review decisions intended to minimize further delay without weakening scientific acceptance."
+                                          ],
+                   "instruction":  "Perform one narrowly scoped corrective batch addressing the four TemporaryDirectory fixture failures, the inconsistent T3 history-floor fixture, and the incorrectly targeted parent-interruption test. Correct qualification evidence metadata without introducing new infrastructure. Commit the final source and run the consolidated Windows regression plus all six Linux watchdog tests. If both pass, immediately submit the exact-commit local Stage A/B execution-release review. Do not execute physical Case 3 under this approval.",
+                   "next_instruction_to_antigravity":  "Codex/AGY shall close review 003 as FAILED with two consumed suites, 16.781542 consumed test seconds and one consumed repair batch. Register successor operation METHOD-C-CASE3-TARGETED-LOCAL-QUALIFICATION-20261211-005 with one additional targeted repair batch, maximum three sequential synthetic-suite invocations, 360 cumulative test seconds, 180 seconds per suite and 2700 elapsed operation seconds. The preferred completion requires only two suites. Verify exclusive source ownership and immediately correct Path(td.name) to Path(td) in the four affected adapter fixtures. Correct the T3 fixture to calculate and compare baseline and perturbed signatures using the same correctly shaped immutable exact history floor. Correct the parent-interruption fixture so it targets the actual diagnostic child rather than a preliminary Git subprocess; verify terminal evidence and actual process cleanup. Preserve the original failed evidence and correct the successor accounting metadata. Commit the final source, execute the consolidated Windows suite and all six WSL watchdog tests sequentially, and publish their actual results. If they pass, stop software development and immediately request the separate exact-commit release for ONE LOCAL Case 3 Stage A/B numerical diagnostic, with 600 seconds, 200 assemblies, 500 phase iterations, batch 128, zero Stage C, zero coupled solves and zero PBS. Do not delay this local release solely for remote HPC infrastructure preparation. If the physical Stage A/B subsequently passes under its own authorization, prioritize the Stage C coupled Newton experiment. No PDAS, new solver strategy, additional benchmark or unrelated infrastructure development is permitted. Preserve frozen UEL, INP, donor, H15, thresholds, sentinel and historical accounting. If a mandatory test fails or the new allowance expires, preserve the precise defect and return for independent review without automatic repair or retry. This review authorizes zero physical computations and zero PBS submissions; cumulative PBS remains 138 of 142. Master goal remains OPEN.",
+                   "next_operation":  {
+                                          "goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+                                          "method":  "METHOD_C",
+                                          "operation":  "method_c_phase3_forward_propagation",
+                                          "numerical_uncertainty":  "Whether the observed fixture defects and incorrectly targeted interruption injection can be corrected so that final-source branch verification, adapter rejection and actual diagnostic-child watchdog behavior qualify without modifying the physical equations.",
+                                          "expected_numerical_result":  "Two consolidated passing synthetic regression results against one exact final source commit, including all six Linux watchdog tests, followed immediately by a separate local Case 3 Stage A/B execution-release review. Zero physical computations and zero PBS submissions under this operation.",
+                                          "indicator_type":  "F1852_MEASURED_DRIVER",
+                                          "indicator_role":  "METHOD_C_DRIVER",
+                                          "causal_evidence_status":  "PLANNED"
+                                      }
+               }
+}
