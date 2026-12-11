@@ -1,0 +1,29 @@
+{
+  "suite": 6,
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/unit/test_1427568_consistent_newton_regression.py",
+    "tests/unit/test_mode1_execution_gate.py",
+    "tests/unit/test_review_dispatcher.py",
+    "tests/unit/test_mode1_python_newton_safety.py"
+  ],
+  "started_utc": "2026-12-11T06:46:42.424084+00:00",
+  "source_sha256": {
+    "tests/unit/test_1427568_consistent_newton_regression.py": "c55a1ced1141105e619370fcb6f0e71eaffa192a45b46b9e27e01fb6986edfc7",
+    "tests/unit/test_mode1_execution_gate.py": "7605ef3449b19476fa0b80a038e9ebec244e3a8b82dd82424599b46e73ddcd11",
+    "tests/unit/test_review_dispatcher.py": "4ca78e92d4e2ef19303cc3a1c5d610e953af07e3403002138ab0c3f9fa12123b",
+    "tests/unit/test_mode1_python_newton_safety.py": "eef3b43149140fc9f70d30e00dae1fe4c9af1613b1c93f90d524079f59a8f373",
+    "scripts/hpc/mode1_execution_gate.py": "c6a0ec3a58e78dbdf06abefca82dd8222c189cef1875c27608da2abe5ccd71d0",
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "acbcaf6bae4fdf61c322398953a5b361bffec83031b6976b25e12b902788ad1b",
+    "scripts/validation/coupled_newton_derivative_verification.py": "cc10f082915b9ae78ec39a15c80b47618827f8235e064d3b93655aebe017a09d"
+  },
+  "status": "COMPLETED",
+  "exit_code": 1,
+  "stdout": "...........................................F..F....................... [ 83%]\r\n........ssss..                                                     [100%]\r\n================================== FAILURES ===================================\r\n_______________ ExecutionGateTests.test_memory_expansion_denied _______________\r\n\r\nself = <test_mode1_execution_gate.ExecutionGateTests testMethod=test_memory_expansion_denied>\r\n\r\n    def test_memory_expansion_denied(self):\r\n     self.batch['jobs'][0]['memory_gb']=32;self.refresh()\r\n>    with self.assertRaises(ValueError):self.prepare()\r\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE    AssertionError: ValueError not raised\r\n\r\ntests\\unit\\test_mode1_execution_gate.py:61: AssertionError\r\n____________ ExecutionGateTests.test_mpi_resource_expansion_denied ____________\r\n\r\nself = <test_mode1_execution_gate.ExecutionGateTests testMethod=test_mpi_resource_expansion_denied>\r\n\r\n    def test_mpi_resource_expansion_denied(self):\r\n     self.batch['jobs'][0]['cpus']=16;self.refresh()\r\n>    with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()\r\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE    AssertionError: ValueError not raised\r\n\r\ntests\\unit\\test_mode1_execution_gate.py:58: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED tests/unit/test_mode1_execution_gate.py::ExecutionGateTests::test_memory_expansion_denied\r\nFAILED tests/unit/test_mode1_execution_gate.py::ExecutionGateTests::test_mpi_resource_expansion_denied\r\n2 failed, 78 passed, 4 skipped, 8 subtests passed in 6.17s\r\n",
+  "stderr": "",
+  "elapsed_seconds": 6.97,
+  "ended_utc": "2026-12-11T06:46:49.398609+00:00"
+}

@@ -43,6 +43,26 @@ def command(*args, cwd=None):
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.strip()
 
 
+def authenticate_diagnostic_evidence(attempt):
+    evidence = attempt / 'increment16_1427568_consistent_coupled_newton_r3.json'
+    manifest = attempt / 'increment16_1427568_consistent_coupled_newton_r3_manifest.json'
+    result = json.loads(evidence.read_text(encoding='utf-8'))
+    proof = json.loads(manifest.read_text(encoding='utf-8'))
+    if (proof.get('evidence_json_sha256', '').lower() != sha(evidence)
+            or result.get('status') != 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW'
+            or result.get('stage_c_executed') is not False
+            or result.get('coupled_linear_solves_used') != 0
+            or type(result.get('assembly_calls_used')) is not int
+            or not 0 <= result['assembly_calls_used'] <= 200
+            or result.get('immutable_inputs_unchanged_final') is not True
+            or result.get('committed_history_immutable_final') is not True
+            or (result.get('preflight') or {}).get('phase_pass') is not True
+            or (result.get('jacobian_verification') or {}).get('directional_fd_pass') is not True
+            or (result.get('jacobian_verification') or {}).get('residual_equivalence_pass') is not True):
+        raise ValueError('Missing, inconsistent or non-passing Stage A/B evidence')
+    return result['status']
+
+
 def main():
     run_dir = Path(os.environ['RUN_DIR']).resolve(strict=True)
     manifest_path = run_dir / 'METHOD_C_PYTHON_COUPLED_NEWTON_AUTHORIZATION.json'
@@ -103,16 +123,13 @@ def main():
             try:
                 result['child_returncode'] = child.wait(timeout=LIMIT_SECONDS)
                 result['status'] = 'CHILD_FINISHED'
-                evidence = attempt / 'increment16_1427568_consistent_coupled_newton_r3.json'
-                if evidence.is_file():
-                    result['diagnostic_status'] = json.loads(evidence.read_text(encoding='utf-8')).get('status')
-                else:
-                    result['status'] = 'MISSING_DIAGNOSTIC_EVIDENCE'
+                result['diagnostic_status'] = authenticate_diagnostic_evidence(attempt)
             except subprocess.TimeoutExpired:
                 os.killpg(child.pid, signal.SIGKILL)
                 child.wait()
                 result.update(status='FAIL_EXECUTION_LIMIT', reason='PROCESS_WATCHDOG')
     except Exception as exc:
+        result['status'] = 'FAIL_CHILD_OR_EVIDENCE'
         result['error'] = repr(exc)
     finally:
         result['elapsed_seconds'] = time.monotonic() - started

@@ -129,6 +129,20 @@ class TestProjectionDerivativeCallable(unittest.TestCase):
         self.assertEqual(b[0], 4)
         self.assertEqual(b[1], 4)
 
+    def test_near_switches_are_not_exact_or_mutated(self):
+        z = np.array([np.nextafter(0., -np.inf), np.nextafter(0., np.inf),
+                      np.nextafter(1., -np.inf), np.nextafter(1., np.inf)])
+        lower = np.zeros(4); upper = np.ones(4)
+        saved = upper.copy()
+        self.assertEqual(projection_classify(z, lower, upper, np.zeros(4, bool), exact_tol=1e-12).tolist(), [1, 0, 0, 2])
+        np.testing.assert_array_equal(upper, saved)
+
+    def test_invalid_projection_input_rejected(self):
+        with self.assertRaises(ValueError):
+            projection_classify(np.array([np.nan]), np.zeros(1), np.ones(1), np.zeros(1, bool))
+        with self.assertRaises(ValueError):
+            projection_directional_derivative(np.array([0]), np.array([np.inf]), np.zeros(1), 'd')
+
     def test_projection_derivatives_interior_lower_upper_fixed(self):
         branch = np.array([0, 1, 2, 3], dtype=np.int8)
         d_dir = np.array([1.0, 1.0, 1.0, 1.0])
@@ -224,6 +238,65 @@ class TestHistoryDerivativeCallable(unittest.TestCase):
 
 
 class TestActualAssemblerProjectionJacobian(unittest.TestCase):
+    def test_smooth_q4_and_t3_coupled_blocks_and_history_floor(self):
+        from scripts.validation import generate_1427139_forensics_and_figure as gf
+        geometries = [
+            ({1: (0., 0.), 2: (1., 0.), 3: (1., 1.), 4: (0., 1.)}, {1: (1, 2, 3, 4)}, {}),
+            ({1: (1., 0.), 2: (0., 1.), 3: (0., 0.)}, {}, {1: (1, 2, 3)}),
+        ]
+        for nodes, quads, tris in geometries:
+            model = gf.pr.build_sparse_model(nodes, quads, tris,
+                {'N_RP': [1], 'N_LOWER_HOLE': [], 'N_UPPER_HOLE': []})
+            n = len(nodes); pidx = model['phase_idx']; free = np.arange(2 * n)
+            xy = np.array([nodes[i] for i in sorted(nodes)])
+            u = .001 * xy; d = np.linspace(.2, .4, n); lam = np.zeros(n); lb = np.zeros(n)
+            hq = np.zeros((len(quads), 4)); ht = np.zeros(len(tris))
+            def assemble(uu, dd, ll, floor_q=hq, floor_t=ht):
+                return gf._assemble_monolithic(model, uu, dd, ll, lb, floor_q, floor_t, free, pidx)
+            f, jac, _, _, _ = assemble(u, d, lam)
+            self.assertGreater(jac[2*n:3*n, :2*n].nnz, 0)
+            for block in range(3):
+                du = np.zeros_like(u); dd = np.zeros(n); dl = np.zeros(n)
+                if block == 0: du[0, 0] = 1.
+                if block == 1: dd[0] = 1.
+                if block == 2: dl[0] = 1.
+                vec = np.r_[du.ravel(), dd, dl]
+                step = 1e-7
+                fd = (assemble(u + step*du, d + step*dd, lam + step*dl)[0] -
+                      assemble(u - step*du, d - step*dd, lam - step*dl)[0]) / (2*step)
+                exact = jac @ vec
+                self.assertLessEqual(np.max(np.abs(fd-exact)), 1e-5 * max(np.max(np.abs(exact)), 1e-4))
+            tq, tt = gf._update_h_trial(model, u, hq, ht)
+            trial_f, trial_j, _, _, _ = assemble(u, d, lam, tq, tt)
+            np.testing.assert_allclose(f, trial_f, atol=1e-12, rtol=0.)
+            self.assertEqual(trial_j[2*n:3*n, :2*n].nnz, 0)
+
+    def test_actual_history_switch_selected_inactive_q4_and_t3(self):
+        from scripts.validation import generate_1427139_forensics_and_figure as gf
+        geometries = [
+            ({1: (0., 0.), 2: (1., 0.), 3: (1., 1.), 4: (0., 1.)}, {1: (1, 2, 3, 4)}, {}),
+            ({1: (1., 0.), 2: (0., 1.), 3: (0., 0.)}, {}, {1: (1, 2, 3)}),
+        ]
+        for nodes, quads, tris in geometries:
+            with self.subTest(element='Q4' if quads else 'T3'):
+                model = gf.pr.build_sparse_model(nodes, quads, tris,
+                    {'N_RP': [1], 'N_LOWER_HOLE': [], 'N_UPPER_HOLE': []})
+                n=len(nodes); free=np.arange(2*n); pidx=model['phase_idx']
+                xy=np.array([nodes[i] for i in sorted(nodes)])
+                u=.001*xy; d=np.full(n,.3); lam=np.zeros(n); lb=np.zeros(n)
+                zeroq=np.zeros((len(quads),4)); zerot=np.zeros(len(tris))
+                floorq,floort=gf._update_h_trial(model,u,zeroq,zerot)
+                def assemble(uu):
+                    return gf._assemble_monolithic(model,uu,d,lam,lb,floorq,floort,free,pidx)
+                f,jac,_,_,_=assemble(u)
+                self.assertEqual(jac[2*n:3*n,:2*n].nnz,0)
+                h=1e-6
+                compatible=(assemble(u-h*u)[0]-f)/h
+                crossing=(assemble(u+h*u)[0]-f)/h
+                selected=jac @ np.r_[(-u).ravel(),np.zeros(2*n)]
+                np.testing.assert_allclose(compatible[2*n:3*n],selected[2*n:3*n],atol=1e-9,rtol=0.)
+                self.assertGreater(np.max(np.abs(crossing[2*n:3*n])),1e-9)
+
     def test_selected_switch_jacobian_and_opposite_direction(self):
         # A single Q4 exercises the real assembler without a Case 3 solve.
         from scripts.validation import generate_1427139_forensics_and_figure as gf
@@ -254,7 +327,13 @@ class TestActualAssemblerProjectionJacobian(unittest.TestCase):
 
 class TestTwoHOneSidedAcceptance(unittest.TestCase):
     def _row(self, h, branch_stable, one_sided, gate_pass):
-        return {'h': h, 'branch_stable': branch_stable, 'one_sided': one_sided, 'gate_pass': gate_pass}
+        return {'h': h, 'branch_stable': branch_stable, 'one_sided': one_sided, 'gate_pass': gate_pass,
+                'plus_matches_selected_branches': True}
+
+    def test_incompatible_branches_rejected(self):
+        rows = [self._row(1e-3, False, True, True), self._row(1e-4, False, True, True)]
+        rows[0]['plus_matches_selected_branches'] = False
+        self.assertFalse(two_h_one_sided_acceptance(rows))
 
     def test_two_distinct_h_pass_accepted(self):
         rows = [self._row(1e-3, False, True, True),

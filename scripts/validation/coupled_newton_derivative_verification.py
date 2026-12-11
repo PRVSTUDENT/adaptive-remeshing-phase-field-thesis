@@ -50,7 +50,7 @@ def history_directional_derivative(active_mask, exact_switch_mask, dpsi_directio
     return out
 
 
-def projection_classify(z, lower, upper, fixed, exact_tol=1e-12):
+def projection_classify(z, lower, upper, fixed, exact_tol=0.0):
     """Return integer branch codes per DOF.
 
     0 = interior / free
@@ -60,19 +60,24 @@ def projection_classify(z, lower, upper, fixed, exact_tol=1e-12):
     4 = exact lower switching point (z == lower)
     5 = exact upper switching point (z == upper)
 
-    Exact switch detection uses exact_tol relative to local scales, independent
-    of the switching-tolerance band used for active/inactive history masks.
+    Exact switches use mathematical equality. A nonzero tolerance cannot
+    redefine a nearby point as an exact switch; it is retained for API compatibility.
     """
     z = np.asarray(z, dtype=np.float64)
     lower = np.asarray(lower, dtype=np.float64)
     upper = np.asarray(upper, dtype=np.float64)
     fixed = np.asarray(fixed, dtype=bool)
+    if (z.ndim != 1 or lower.shape != z.shape or upper.shape != z.shape
+            or fixed.shape != z.shape or not np.all(np.isfinite(z))
+            or not np.all(np.isfinite(lower)) or not np.all(np.isfinite(upper))
+            or np.any(lower > upper)):
+        raise ValueError('invalid projection bounds or state')
 
     branch = np.zeros(len(z), dtype=np.int8)
     branch[fixed] = 3
 
-    low_exact = np.abs(z - lower) <= exact_tol * np.maximum(1.0, np.abs(z), np.abs(lower))
-    up_exact = np.abs(z - upper) <= exact_tol * np.maximum(1.0, np.abs(z), np.abs(upper))
+    low_exact = z == lower
+    up_exact = z == upper
     branch[(~fixed) & low_exact] = 4
     branch[(~fixed) & up_exact] = 5
 
@@ -94,6 +99,10 @@ def projection_directional_derivative(branch, delta_d, delta_lam, variable):
     delta_d = np.asarray(delta_d, dtype=np.float64)
     delta_lam = np.asarray(delta_lam, dtype=np.float64)
     branch = np.asarray(branch, dtype=np.int8)
+    if (branch.ndim != 1 or delta_d.shape != branch.shape or delta_lam.shape != branch.shape
+            or not np.all(np.isfinite(delta_d)) or not np.all(np.isfinite(delta_lam))
+            or np.any((branch < 0) | (branch > 5))):
+        raise ValueError('invalid projection direction or branch')
     if variable not in ('d', 'lam', 'both'):
         raise ValueError("variable must be 'd', 'lam' or 'both'")
     if (variable == 'd' and np.any(delta_lam)) or (variable == 'lam' and np.any(delta_d)):
@@ -121,6 +130,7 @@ def two_h_one_sided_acceptance(per_h_rows, row_name=None, min_h=1e-6, max_h=1e-3
     viable = [r for r in per_h_rows
               if (not r.get('branch_stable', False))
               and r.get('one_sided', False)
+              and r.get('plus_matches_selected_branches') is True
               and r.get('gate_pass', False)
               and min_h <= r.get('h', -1.0) <= max_h]
     if len(viable) < 2:

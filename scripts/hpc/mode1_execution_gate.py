@@ -231,8 +231,46 @@ def receipts(root,key):
     return load(path).get(key,{}) if path.is_file() else {}
 
 
+def require_python_review(batch, key, root=ROOT):
+    """Require dispatcher-verified provenance and exact Stage A/B binding."""
+    operation = batch.get('independent_review_operation', '')
+    require(re.fullmatch(r'[a-z][a-z0-9_]{5,140}', operation) is not None,
+            'Python Stage A/B review operation required')
+    import importlib.util
+    path = root / 'scripts/controller/review_dispatcher.py'
+    require(path.is_file(), 'Authenticated review dispatcher missing')
+    spec = importlib.util.spec_from_file_location('mode1_review_dispatcher', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    state = module.approved_review(root, operation)
+    decision = state['review']['decision']
+    require(decision.get('approval_scope') == 'STAGE_A_B_REEXECUTION_ONLY'
+            and decision.get('reauthorizes_consumed_attempt') is True
+            and decision.get('goal_id') == 'METHOD_C_NORMAL_BASELINE_RESOLUTION_V1'
+            and decision.get('task_id') == batch.get('review_task_id')
+            and decision.get('reviewed_commit') == batch.get('pinned_checkout_commit')
+            and str(decision.get('manifest_sha256', '')).lower() == key.lower(),
+            'Review does not explicitly authorize this consumed Stage A/B attempt')
+    limits = {'maximum_wall_seconds': 600, 'maximum_assembly_calls': 200,
+              'maximum_phase_preflight_iterations': 500, 'phase_release_batch_size': 128,
+              'maximum_stage_c_iterations': 0, 'maximum_coupled_newton_solves': 0}
+    require(decision.get('execution_limits') == limits and batch.get('stage_ab_limits') == limits,
+            'Review Stage A/B limits mismatch')
+    job = batch['jobs'][0]
+    resources = {'cpus': job['cpus'], 'memory_gb': job['memory_gb'],
+                 'walltime_hours': job['walltime_hours'], 'execution': job['execution']}
+    require(len(batch['jobs']) == 1 and resources == {'cpus': 1, 'memory_gb': 16,
+            'walltime_hours': 4, 'execution': 'single-rank serial'}
+            and decision.get('resources') == resources,
+            'Review resource binding mismatch')
+    require(decision.get('immutable_inputs') == batch.get('immutable_inputs'),
+            'Review immutable input binding mismatch')
+
+
 def prepare(request,root=ROOT):
     batch,key,files=validate_manifest(request['manifest_path'],root)
+    if batch.get('adapter') == 'mode1-python-coupled-newton-v1':
+        require_python_review(batch, key, root)
     proof=request['preflight']
     require(all(proof.get(k) is True for k in ('passed','pbs_email_verified','telegram_verified')),'Actual notification preflight failed')
     require(proof.get('candidate_manifest_sha256')==key and proof.get('file_hashes')==files,'Preflight is not bound to current manifest/files')
@@ -274,6 +312,11 @@ def prepare(request,root=ROOT):
 
 
 def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
+    if batch.get('adapter') == 'mode1-python-coupled-newton-v1':
+        try:
+            require_python_review(batch, key, root)
+        except Exception as error:
+            return 'Python Stage A/B independent review invalid: ' + str(error)
     if not job.get('depends_on'):return None
     try:
         is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)

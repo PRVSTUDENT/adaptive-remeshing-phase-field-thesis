@@ -1,4 +1,4 @@
-"""One authorized same-target consistent-history semismooth coupled Newton diagnostic,
+﻿"""One authorized same-target consistent-history semismooth coupled Newton diagnostic,
 Case 3 job 1427568 increment 16. SUCCESSOR of diagnose_1427568_coupled_block.py.
 
 Authorized by matching independent review HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001
@@ -439,24 +439,34 @@ try:
     rng = np.random.default_rng(20261210)
     x0v = np.concatenate([u.ravel()[free], donor_d_clip, donor_lam])
     base_sig = full_sig(u, d, lam)
+    zbase = donor_d_clip + donor_lam
+    at_lower = (~fixed) & (zbase == lower)
+    at_upper = (~fixed) & (zbase == upper)
+    def selected_projection_direction(v):
+        # The assembler selects the interior Jacobian at exact switches.
+        v = v.copy()
+        v[at_lower] = np.abs(v[at_lower])
+        v[at_upper] = -np.abs(v[at_upper])
+        return v
     dirs = []
     for i in range(3):
         du_ = rng.standard_normal(nf)
         dirs.append({'id': 'u_random_%d' % i, 'col_block': 'col_u',
                      'vector': np.concatenate([du_ / np.linalg.norm(du_), np.zeros(2 * npd)])})
-        dv_ = rng.standard_normal(npd)
+        dv_ = selected_projection_direction(rng.standard_normal(npd))
         dirs.append({'id': 'd_random_%d' % i, 'col_block': 'col_d',
                      'vector': np.concatenate([np.zeros(nf), dv_ / np.linalg.norm(dv_), np.zeros(npd)])})
-        dl_ = rng.standard_normal(npd)
+        dl_ = selected_projection_direction(rng.standard_normal(npd))
         dirs.append({'id': 'lam_random_%d' % i, 'col_block': 'col_lam',
                      'vector': np.concatenate([np.zeros(nf + npd), dl_ / np.linalg.norm(dl_)])})
-    dphase = np.where(fixed, 0.0, 1.0)
+    dphase = selected_projection_direction(np.where(fixed, 0.0, 1.0))
     dirs.append({'id': 'phase_unit_free_direction', 'col_block': 'col_d',
                  'vector': np.concatenate([np.zeros(nf), dphase / np.linalg.norm(dphase), np.zeros(npd)])})
     ROWS = {'row_u': (0, nf), 'row_d': (nf, nf + npd), 'row_lam': (nf + npd, nf + 2 * npd)}
     COLBLK = {'col_u': (0, nf), 'col_d': (nf, nf + npd), 'col_lam': (nf + npd, nf + 2 * npd)}
     RES_SCALE = 1e-3
     kv_fd_pass = True
+    coverage = {}
     for dr in dirs:
         dv = dr['vector']
         c0, c1 = COLBLK[dr['col_block']]
@@ -477,9 +487,17 @@ try:
         for h in (1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8):
             up_, dp_, lp_ = state_from(x0v + h * dv)
             um_, dm_, lm_ = state_from(x0v - h * dv)
-            stable = bool(full_sig(up_, dp_, lp_) == full_sig(um_, dm_, lm_) == base_sig)
+            plus_sig = full_sig(up_, dp_, lp_)
+            minus_sig = full_sig(um_, dm_, lm_)
+            plus_compatible = bool(plus_sig == base_sig)
+            stable = bool(plus_compatible and minus_sig == base_sig)
             Fp = assemble_c(up_, dp_, lp_, False)[0]
-            row = {'h': h, 'branch_stable': stable, 'one_sided': (not stable)}
+            row = {'h': h, 'branch_stable': stable, 'one_sided': (not stable),
+                   'plus_matches_selected_branches': plus_compatible,
+                   'orientation': 'positive',
+                   'base_signature_sha256': hashlib.sha256(base_sig).hexdigest(),
+                   'plus_signature_sha256': hashlib.sha256(plus_sig).hexdigest(),
+                   'minus_signature_sha256': hashlib.sha256(minus_sig).hexdigest()}
             if stable:
                 Fm = assemble_c(um_, dm_, lm_, False)[0]
                 FD = (Fp - Fm) / (2.0 * h)
@@ -492,6 +510,7 @@ try:
                 rel = float(np.max(np.abs(fe))) / max(float(np.max(np.abs(rv))) if len(rv) else 0.0, 1e-300)
                 absm = float(np.max(np.abs(fe)))
                 well = bool(len(rv) and float(np.max(np.abs(rv))) >= RES_SCALE)
+                analytic_errors = None
                 # For one-sided projection row, also compare FD to analytic projection derivative.
                 if (not stable) and (rname == 'row_lam'):
                     expected = analytic_proj
@@ -499,15 +518,22 @@ try:
                     rel_an = float(np.max(np.abs(fe_an))) / max(float(np.max(np.abs(expected))) if len(expected) else 0.0, 1e-300)
                     abs_an = float(np.max(np.abs(fe_an)))
                     well_an = bool(len(expected) and float(np.max(np.abs(expected))) >= RES_SCALE)
+                    analytic_errors = {'rel_err': rel_an, 'abs_err': abs_an}
                     gate_proj = bool((well_an and rel_an <= 1e-5) or (not well_an and abs_an <= 1e-9))
                     gate = bool(((well and rel <= 1e-5) or (not well and absm <= 1e-9)) and gate_proj)
                 else:
                     gate = bool((well and rel <= 1e-5) or (not well and absm <= 1e-9))
+                gate = bool(gate and np.isfinite(rel) and np.isfinite(absm))
                 errs[rname] = {'rel_err': rel, 'abs_err': absm, 'well_resolved': well,
+                                'selected_jacobian_product_sha256': hashlib.sha256(np.asarray(rv, dtype='<f8').tobytes()).hexdigest(),
+                                'selected_jacobian_product_min': float(np.min(rv)) if len(rv) else 0.0,
+                                'selected_jacobian_product_max': float(np.max(rv)) if len(rv) else 0.0,
+                                'selected_jacobian_product_sample': np.asarray(rv[:8], dtype=float).tolist(),
+                                'analytic_projection_errors': analytic_errors,
                                 'gate_pass': gate,
                                 'fd_vs_analytic': (not stable and rname == 'row_lam')}
             row['block_errors'] = errs
-            row['gate_pass'] = bool(all(v['gate_pass'] for v in errs.values()))
+            row['gate_pass'] = bool(plus_compatible and all(v['gate_pass'] for v in errs.values()))
             per_h.append(row)
         # Corrected acceptance: stable-pass OR branch-authenticated one-sided pass.
         stable_pass = any(r['gate_pass'] for r in per_h if r['branch_stable'] and 1e-6 <= r['h'] <= 1e-3)
@@ -515,6 +541,16 @@ try:
         dr['h_study'] = per_h
         dr['pass_some_h_in_1e_6_to_1e_3'] = bool(stable_pass or one_sided_pass)
         kv_fd_pass = kv_fd_pass and dr['pass_some_h_in_1e_6_to_1e_3']
+        if dr['pass_some_h_in_1e_6_to_1e_3']:
+            for row in per_h:
+                if row['gate_pass'] and 1e-6 <= row['h'] <= 1e-3:
+                    for rname, evidence in row['block_errors'].items():
+                        key = rname + ':' + dr['col_block']
+                        coverage[key] = coverage.get(key, False) or max(abs(evidence['selected_jacobian_product_min']), abs(evidence['selected_jacobian_product_max'])) > 1e-9
+    required_coverage = ['row_u:col_u', 'row_u:col_d', 'row_d:col_u', 'row_d:col_d', 'row_lam:col_lam']
+    kv['nonzero_selected_block_coverage'] = coverage
+    kv['required_nonzero_selected_block_coverage'] = required_coverage
+    kv_fd_pass = bool(kv_fd_pass and all(coverage.get(key, False) for key in required_coverage))
     kv['directional_fd'] = [{k: dr[k] for k in ('id', 'col_block', 'pass_some_h_in_1e_6_to_1e_3', 'h_study')} for dr in dirs]
     kv['directional_fd_pass'] = bool(kv_fd_pass)
     kv['derivative_gate'] = 'relative directional error <= 1e-5 for well-resolved smooth nonzero block tests; near-zero blocks judged by absolute error <= 1e-9; branch-preserving central differences, one-sided tests accepted only if the projection derivative is analytically authenticated and two distinct h values pass'
