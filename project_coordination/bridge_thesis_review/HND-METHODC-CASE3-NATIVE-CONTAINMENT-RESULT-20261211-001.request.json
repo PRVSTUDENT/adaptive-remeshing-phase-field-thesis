@@ -1,0 +1,32 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-NATIVE-CONTAINMENT-RESULT-20261211-001",
+  "task_id": "METHOD-C-CASE3-NATIVE-CONTAINMENT-RESULT-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "61d1658b2aa2d8a7626160996c03e214507b799c",
+  "title": "Report operation 011 F01/F03/F02A closure, F02B residual race, and Stage A/B readiness",
+  "evidence": {
+    "correction_report": "project_coordination/sessions/2026-12-11_native_containment_correction_011.md",
+    "ledger": "project_coordination/sessions/qualification_011_evidence/operation_011_ledger.json",
+    "suite_001_stdout": "project_coordination/sessions/qualification_011_evidence/suite_001.stdout.txt",
+    "suite_002_stdout": "project_coordination/sessions/qualification_011_evidence/suite_002.stdout.txt",
+    "suite_003_stdout": "project_coordination/sessions/qualification_011_evidence/suite_003.stdout.txt",
+    "helper": "scripts/validation/Invoke-BoundedAgyProcess.ps1",
+    "helper_sha256": "29b0616f133b790e4ed25a0bdd6a6410abc50547a0aef94bd1eefbe7aa6803c0",
+    "wrapper_sha256": "466e2fa1c5f57f2df6f75fa1679f93ee4a0135000f212a2b07216b98261f88cf",
+    "validated_approval": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-WRAPPER-CONTAINMENT-RESULT-20261211-001.validated-response.json"
+  },
+  "facts": "Operation METHOD-C-CASE3-NATIVE-CONTAINMENT-CORRECTION-20261211-011 completed. F02A is resolved: the Job Object now supplies JOBOBJECT_EXTENDED_LIMIT_INFORMATION with JobObjectExtendedLimitInformation (class 9) and the 0x2000 flag in BasicLimitInformation.LimitFlags, so JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE is configured; the abrupt-parent suite now passes (child and descendant terminate within 15 s of wrapper-parent kill). F01 (mandatory complete manifest binding) and F03 (strict evidence authentication) are unchanged and pass the 28-check wrapper suite. A helper regression suite (non-containment stdout/stderr/exit/timeout plus containment basic) also passes. F02B remains a residual: Process.Start precedes AssignProcessToJobObject (creation-time association via STARTUPINFOEX not implemented), recorded as a physical-release containment limitation with fail-closed behavior. Zero physical Stage A/B, zero Stage C, zero Abaqus, zero PBS; cumulative PBS 138/142.",
+  "current_source_findings": "F02A is fixed and verified. F02B is a documented residual race: the helper assigns the process to the Job Object immediately after start rather than at creation time, so a fast-spawning child could in principle create a descendant outside containment during the small startup interval. This is recorded honestly and the fail-closed path prevents execution when containment cannot be established.",
+  "request": "Independently review the F01/F03/F02A closure evidence and the F02B residual. State whether the wrapper prerequisites are now sufficient to proceed to a separately authenticated physical Case 3 Stage A/B release, or whether the F02B startup race must first be closed via creation-time association. Then provide the exact release conditions and any remaining gates. Do not authorize physical Stage A/B, Stage C, Abaqus, or PBS in this decision. Return exactly one JSON-fenced review; master_goal_status OPEN.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected native containment and production wrapper binding now satisfy the prerequisites for a separately authenticated physical Stage A/B release, or whether the F02B startup race must be closed first.",
+    "expected_numerical_result": "Independent acceptance of F01/F03/F02A closure, a disposition for F02B, and the explicit remaining conditions for a separately authenticated physical Stage A/B release, with zero physical computations or PBS submissions in this step.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
