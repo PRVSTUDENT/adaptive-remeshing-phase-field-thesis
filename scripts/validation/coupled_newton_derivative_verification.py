@@ -136,6 +136,67 @@ def projection_directional_derivative(branch, delta_d, delta_lam, variable):
     return out
 
 
+def build_projection_direction(branch, z, lower, upper, fixed, component,
+                               h_target=1e-3):
+    """Margin-aware projection test direction supported on one branch subset.
+
+    Operation 016 (F04): direction support, signs and an admissible step are
+    derived from the ACTUAL ``z = d + lambda`` distances to the projection
+    bounds, so that a normalized perturbation at ``h_target`` stays on the
+    selected branch on every supported DOF. (A unit vector of ones normalized
+    over a large subset can still cross a bound; normalization alone gives no
+    branch-preservation guarantee.)
+
+    ``component`` is ``'d'`` or ``'lam'``. The returned direction is unit-norm
+    over the supported subset and is guaranteed ``h_target``-branch-compatible
+    componentwise BEFORE normalization; callers must still verify the actual
+    signatures after normalization (the diagnostic does).
+
+    * ``'d'`` on bound rows (strict lower / strict upper / fixed): the selected
+      derivative is ``P_d = -1`` there, so the direction is informative; strict
+      rows are admitted only with distance ``> h_target`` to the adjacent
+      switching bound (``dz = delta_d``); fixed rows (``P_d = -1`` identically)
+      are always admitted.
+    * ``'lam'`` on interior rows: the selected derivative is ``P_lambda = 1``
+      there, informative; rows are admitted only with distance ``> h_target``
+      to BOTH bounds (``dz = delta_lam``).
+
+    Returns ``(direction, h_admissible_base, support_mask)`` where
+    ``h_admissible_base`` is the largest step (base-units before unit
+    normalization) that keeps every supported component on its branch, or
+    ``(None, 0.0, support_mask)`` when the subset is empty or uninformative.
+    """
+    z = np.asarray(z, dtype=np.float64)
+    lower = np.asarray(lower, dtype=np.float64)
+    upper = np.asarray(upper, dtype=np.float64)
+    fixed = np.asarray(fixed, dtype=bool)
+    branch = np.asarray(branch, dtype=np.int8)
+    if component == 'd':
+        dist = np.where(branch == 1, lower - z,        # strict lower: distance up to the switch
+                        np.where(branch == 2, z - upper,  # strict upper: distance down to the switch
+                                 np.inf))                 # fixed: derivative -1 identically
+        support = (branch == 1) | (branch == 2) | (branch == 3)
+    elif component == 'lam':
+        dist = np.minimum(z - lower, upper - z)  # interior distance to the nearest bound
+        support = branch == 0
+    else:
+        raise ValueError("component must be 'd' or 'lam'")
+    empty = np.zeros(len(z), dtype=bool)
+    if not np.any(support):
+        return None, 0.0, empty
+    # Admissible scaled step: |h * delta| < dist componentwise on the support.
+    finite = np.isfinite(dist[support])
+    if not np.any(finite):
+        h_base = np.inf
+    else:
+        h_base = float(np.min(dist[support][finite]))
+    if not (h_base > h_target):
+        return None, 0.0, empty
+    raw = np.where(support, 1.0, 0.0)
+    direction = raw / float(np.linalg.norm(raw))
+    return direction, h_base, support
+
+
 def two_h_one_sided_acceptance(per_h_rows, row_name=None, min_h=1e-6, max_h=1e-3):
     """Conservative acceptance rule for one-sided finite differences.
 
@@ -171,24 +232,24 @@ def is_uninformative_direction(vec):
 
 def first_order_compatible(dpsi_direction, exact_inactive_history_switch,
                            dtr_direction, exact_volumetric_switch):
-    """First-order branch-preservation check (necessary, not sufficient).
+    """First-order history-branch-preservation check (necessary, not sufficient).
 
     At exact history equality (``psi_p == floor``) the inactive history branch is
-    selected, so a compatible positive direction must satisfy ``Dpsi_plus <= 0``
-    there. At an exact volumetric switch (``tr == 0``, compression selected) it
-    must satisfy ``Dtr_plus <= 0``. The exact inequalities are never relaxed; this
-    is a first-order screen, and actual perturbed signatures remain the decisive
-    compatibility test.
+    selected by the assembly (``act = psi_p > floor``), so a compatible positive
+    direction must satisfy ``Dpsi_plus <= 0`` there. The volumetric strain trace
+    is deliberately NOT gated (operation 016 F07): ``max(tr,0)**2`` is C1 at
+    ``tr=0`` and the implemented mechanical stress uses the full elastic tensor,
+    so an exact volumetric switch is proximity evidence, never a rejection;
+    ``dtr_direction``/``exact_volumetric_switch`` are retained in the signature
+    for call-site compatibility and diagnostics. This remains a first-order
+    screen; actual perturbed signatures are the decisive compatibility test.
     """
     dpsi = np.asarray(dpsi_direction, dtype=np.float64)
-    dtr = np.asarray(dtr_direction, dtype=np.float64)
     hist_sw = np.asarray(exact_inactive_history_switch, dtype=bool)
-    vol_sw = np.asarray(exact_volumetric_switch, dtype=bool)
-    if not np.all(np.isfinite(dpsi)) or not np.all(np.isfinite(dtr)):
+    if not np.all(np.isfinite(dpsi)):
         return False
     ok_hist = bool(np.all(dpsi[hist_sw] <= 0.0)) if np.any(hist_sw) else True
-    ok_vol = bool(np.all(dtr[vol_sw] <= 0.0)) if np.any(vol_sw) else True
-    return bool(ok_hist and ok_vol)
+    return bool(ok_hist)
 
 
 def fail_closed_fd_pass(free_direction_available, coverage_complete,

@@ -485,22 +485,33 @@ try:
                      'vector': np.concatenate([unit(np.asarray(mech['negative_control'], dtype=float)), np.zeros(2 * npd)])})
     else:
         kv['genuine_negative_control_available'] = False
-    # Margin-aware projection directions (operation 015): construct directions supported on
-    # the actual projection branch subsets (z=d+lambda), so each perturbation stays within the
-    # selected branch. The d-block derivative P_d is nonzero only on bound rows (strict lower /
-    # strict upper / fixed); the lambda-block derivative P_lambda is nonzero only on interior rows.
+    # Margin-aware projection directions (operations 015->016 F04): support, signs and
+    # admissible steps are derived from the ACTUAL z=d+lambda distances to the bounds
+    # (cdv.build_projection_direction), so a normalized perturbation at the registered
+    # steps stays on the selected branch componentwise. The d-block derivative P_d is
+    # nonzero only on bound rows (strict lower / strict upper / fixed) and P_lambda only
+    # on interior rows; exact-switch rows are excluded from smooth central tests.
+    # Empty / uninformative subsets are recorded explicitly and never made mandatory.
     proj_branch = cdv.projection_classify(zbase, lower, upper, fixed, exact_tol=0.0)
-    interior = (proj_branch == 0)
-    bound = (proj_branch == 1) | (proj_branch == 2) | (proj_branch == 3)
-    d_bound = np.where(bound, 1.0, 0.0)
-    dirs.append({'id': 'd_bound_direction', 'col_block': 'col_d', 'role': 'mandatory',
-                 'vector': np.concatenate([np.zeros(nf), unit(d_bound), np.zeros(npd)])})
-    lam_int = np.where(interior, 1.0, 0.0)
-    dirs.append({'id': 'lam_interior_direction', 'col_block': 'col_lam', 'role': 'mandatory',
-                 'vector': np.concatenate([np.zeros(nf + npd), unit(lam_int)])})
+    _pd_dir, _pd_h, _pd_sup = cdv.build_projection_direction(proj_branch, zbase, lower, upper, fixed, 'd')
+    _pl_dir, _pl_h, _pl_sup = cdv.build_projection_direction(proj_branch, zbase, lower, upper, fixed, 'lam')
+    kv['projection_direction_construction'] = {
+        'd_bound': {'available': bool(_pd_dir is not None),
+                    'support_count': int(np.sum(_pd_sup)) if _pd_dir is not None else 0,
+                    'admissible_step_base': float(_pd_h)},
+        'lam_interior': {'available': bool(_pl_dir is not None),
+                         'support_count': int(np.sum(_pl_sup)) if _pl_dir is not None else 0,
+                         'admissible_step_base': float(_pl_h)}}
+    if _pd_dir is not None:
+        dirs.append({'id': 'd_bound_direction', 'col_block': 'col_d', 'role': 'mandatory',
+                     'vector': np.concatenate([np.zeros(nf), _pd_dir, np.zeros(npd)])})
+    if _pl_dir is not None:
+        dirs.append({'id': 'lam_interior_direction', 'col_block': 'col_lam', 'role': 'mandatory',
+                     'vector': np.concatenate([np.zeros(nf + npd), _pl_dir])})
     dphase = np.where(fixed, 0.0, 1.0)
-    dirs.append({'id': 'phase_unit_free_direction', 'col_block': 'col_d', 'role': 'mandatory',
-                 'vector': np.concatenate([np.zeros(nf), unit(dphase), np.zeros(npd)])})
+    if np.any(dphase):
+        dirs.append({'id': 'phase_unit_free_direction', 'col_block': 'col_d', 'role': 'mandatory',
+                     'vector': np.concatenate([np.zeros(nf), unit(dphase), np.zeros(npd)])})
     ROWS = {'row_u': (0, nf), 'row_d': (nf, nf + npd), 'row_lam': (nf + npd, nf + 2 * npd)}
     COLBLK = {'col_u': (0, nf), 'col_d': (nf, nf + npd), 'col_lam': (nf + npd, nf + 2 * npd)}
     RES_SCALE = 1e-3
@@ -530,10 +541,17 @@ try:
             minus_sig, minus_prox = full_sig(um_, dm_, lm_)
             plus_compatible = bool(plus_sig == base_sig)
             stable = bool(plus_compatible and minus_sig == base_sig)
+            # F05: crossing classification is PER (direction, orientation, h). A secant
+            # that crosses a branch at this h is a crossing secant and can never
+            # authenticate the selected Jacobian; the same direction may still be
+            # branch-preserving at a smaller h.
+            crossing_secant = bool(not stable)
             Fp = assemble_c(up_, dp_, lp_, False)[0]
             row = {'h': h, 'branch_stable': stable, 'one_sided': (not stable),
                    'plus_matches_selected_branches': plus_compatible,
+                   'crossing_secant': crossing_secant,
                    'orientation': 'positive',
+                   'classification': ('central_branch_preserving' if stable else 'crossing_secant'),
                    'base_signature_sha256': hashlib.sha256(base_sig).hexdigest(),
                    'plus_signature_sha256': hashlib.sha256(plus_sig).hexdigest(),
                    'minus_signature_sha256': hashlib.sha256(minus_sig).hexdigest(),
@@ -573,7 +591,11 @@ try:
                                 'gate_pass': gate,
                                 'fd_vs_analytic': (not stable and rname == 'row_lam')}
             row['block_errors'] = errs
-            row['gate_pass'] = bool(plus_compatible and all(v['gate_pass'] for v in errs.values()))
+            # F05: a crossing secant (branch changed between perturbed and base states)
+            # can never pass the positive gate, whatever its numerical error; among
+            # non-crossing samples the positive one-sided route additionally requires
+            # cdv.two_h_one_sided_acceptance (two separated h) below.
+            row['gate_pass'] = bool(stable and all(v['gate_pass'] for v in errs.values()))
             per_h.append(row)
         # Corrected acceptance: stable-pass OR branch-authenticated one-sided pass.
         stable_pass = any(r['gate_pass'] for r in per_h if r['branch_stable'] and 1e-6 <= r['h'] <= 1e-3)
@@ -588,12 +610,46 @@ try:
             continue
         kv_fd_pass = kv_fd_pass and dr['pass_some_h_in_1e_6_to_1e_3']
         if dr['pass_some_h_in_1e_6_to_1e_3']:
-            for row in per_h:
-                if row['gate_pass'] and 1e-6 <= row['h'] <= 1e-3:
-                    for rname, evidence in row['block_errors'].items():
-                        key = rname + ':' + dr['col_block']
-                        coverage[key] = coverage.get(key, False) or max(abs(evidence['selected_jacobian_product_min']), abs(evidence['selected_jacobian_product_max'])) > 1e-9
+            # F06: coverage is authenticated at BLOCK level from the actual accepted
+            # sample (stable central sample, or a one-sided pair accepted by
+            # cdv.two_h_one_sided_acceptance) -- never accumulated from arbitrary
+            # individual passing samples along a direction that passed another route.
+            _acc = [r for r in per_h if r['gate_pass'] and 1e-6 <= r['h'] <= 1e-3]
+            if not _acc:
+                _acc = [r for r in per_h if not r.get('crossing_secant', False) and r.get('plus_matches_selected_branches', False)
+                        and 1e-6 <= r['h'] <= 1e-3 and all(v['gate_pass'] for v in r['block_errors'].values())]
+            for row in _acc:
+                for rname, evidence in row['block_errors'].items():
+                    key = rname + ':' + dr['col_block']
+                    coverage[key] = coverage.get(key, False) or max(abs(evidence['selected_jacobian_product_min']), abs(evidence['selected_jacobian_product_max'])) > 1e-9
     required_coverage = ['row_u:col_u', 'row_u:col_d', 'row_d:col_u', 'row_d:col_d', 'row_d:col_lam', 'row_lam:col_d', 'row_lam:col_lam']
+    # F06: the two structural zero blocks are verified explicitly -- sparse-structure
+    # absence (assembled Jf) AND numerical directional response ~ 0 for every accepted
+    # (non-crossing) FD sample. The coverage gate below now requires BOTH kinds of
+    # evidence instead of silently excluding the zero blocks.
+    kv['structural_zero_blocks'] = {
+        'dRu_dlambda': {
+            'sparse_nnz': int(Jf[0:nf, nf + npd:nf + 2 * npd].nnz),
+            'sparse_absent': bool(Jf[0:nf, nf + npd:nf + 2 * npd].nnz == 0)},
+        'dP_du': {
+            'sparse_nnz': int(Jf[nf + npd:nf + 2 * npd, 0:nf].nnz),
+            'sparse_absent': bool(Jf[nf + npd:nf + 2 * npd, 0:nf].nnz == 0)}}
+    for _dr in dirs:
+        _c0, _c1 = COLBLK[_dr['col_block']]
+        for _row in _dr.get('h_study', []):
+            if _row.get('crossing_secant', False):
+                continue
+            for _rname in ('row_u', 'row_lam'):
+                _ev = _row['block_errors'].get(_rname, {})
+                if _ev.get('well_resolved') and _ev.get('abs_err', 1.0) <= 1e-9:
+                    if _dr['col_block'] == 'col_lam' and _rname == 'row_u':
+                        kv['structural_zero_blocks']['dRu_dlambda']['fd_zero_evidence'] = True
+                    if _dr['col_block'] == 'col_u' and _rname == 'row_lam':
+                        kv['structural_zero_blocks']['dP_du']['fd_zero_evidence'] = True
+    _sz = kv['structural_zero_blocks']
+    _sz_complete = bool(_sz['dRu_dlambda'].get('sparse_absent') and _sz['dRu_dlambda'].get('fd_zero_evidence')
+                        and _sz['dP_du'].get('sparse_absent') and _sz['dP_du'].get('fd_zero_evidence'))
+    kv['structural_zero_coverage_complete'] = _sz_complete
     kv.setdefault('negative_controls_authenticated', [])
     kv['nonzero_selected_block_coverage'] = coverage
     kv['required_nonzero_selected_block_coverage'] = required_coverage
@@ -607,12 +663,12 @@ try:
     # negative control may have authenticated the selected Jacobian.
     kv_fd_pass = bool(kv_fd_pass and cdv.fail_closed_fd_pass(
         kv.get('free_mech_direction_available', False),
-        coverage_complete,
+        bool(coverage_complete and _sz_complete),
         negative_controls_authenticated))
     kv['directional_fd'] = [{k: dr[k] for k in ('id', 'col_block', 'role', 'pass_some_h_in_1e_6_to_1e_3', 'h_study')} for dr in dirs]
     kv['directional_fd_pass'] = bool(kv_fd_pass)
     kv['derivative_gate'] = 'relative directional error <= 1e-5 for well-resolved smooth nonzero block tests; near-zero blocks judged by absolute error <= 1e-9; branch-preserving central differences, one-sided tests accepted only if the projection derivative is analytically authenticated and two distinct h values pass'
-    kv['coverage_gate'] = 'blockwise nonzero coverage required for Kuu/Kud/Kdu/Kdd/multiplier_identity/P_d/P_lambda; row_u:col_lam and row_lam:col_u are structurally zero and excluded; near-switch proximity is diagnostic-only and never a rejection criterion'
+    kv['coverage_gate'] = 'blockwise nonzero coverage required for Kuu/Kud/Kdu/Kdd/multiplier_identity/P_d/P_lambda from accepted samples; structural-zero blocks dRu/dlambda and dP/du verified explicitly (sparse absence + FD zero response); crossing secants never contribute positive coverage; near-switch proximity is diagnostic-only'
     kv['directional_fd_inconclusive'] = (not kv['directional_fd_pass'])
     save(); print('STAGE_B OK kdu_nnz(H15)=%d kdu_nnz(trial)=%d equiv=%.3e fd_pass=%s' % (
         kv['kdu_suppression_demo']['kdu_nnz_H15_floor'], kv['kdu_suppression_demo']['kdu_nnz_trial_history_floor'],

@@ -270,17 +270,33 @@ def branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, du_free=None
         history derivative, so ``psi_p == floor`` is the inactive exact switch);
       * volumetric branch ``ts = tr <= 0.0`` (``tr == 0.0`` is the exact switch).
 
-    Returns a dict with (concatenated quad-then-triangle) 1-D bool masks:
+    Returns a dict with (concatenated quad-then-triangle, quadrature-major for
+    Q4) 1-D bool masks:
       ``hist_active``, ``hist_exact_switch``, ``vol_compression``,
-      ``vol_exact_switch``, a byte ``signature`` (history+volumetric), and the
-      assembled psi/tr gradients restricted to ``free_u_dofs``. When ``du_free``
-      is provided it also returns the per-Gauss-point ``dpsi``/``dtr`` directional
-      derivatives and the full ``du_full`` perturbation (zero on prescribed DOFs).
+      ``vol_exact_switch``, a byte ``signature`` (history only; the volumetric
+      sign is proximity evidence because ``max(tr,0)**2`` is C1 at ``tr=0``),
+      ``floor``/``margin`` (operation 016 F01: the immutable history floor and
+      psi_p-floor in the same quadrature-major order as ``psi_p``/``dpsi``), and
+    the assembled psi/tr gradients restricted to ``free_u_dofs``. When
+    ``du_free`` is provided it also returns the per-Gauss-point ``dpsi``/``dtr``
+    directional derivatives and the full ``du_full`` perturbation (zero on
+    prescribed DOFs).
     """
     n_tot = int(mod["n_tot"])
     u_flat = np.asarray(u_vec, dtype=np.float64).ravel()
     free_u_dofs = np.asarray(free_u_dofs, dtype=np.int64)
     du_full = None
+    # Operation 016 (F01): the Gauss-point history floor in the exact same
+    # quadrature-major order as psi_p/dpsi below -- for each of the 4 Q4 Gauss
+    # points (mod['q_data'] iteration order) all elements, then the T3 floor.
+    # The previous element-major h0_q.ravel() paired energy values with unrelated
+    # integration-point history floors.
+    floor_parts = []
+    if len(mod["q_eids"]) > 0:
+        h0_q_arr = np.asarray(h0_q, dtype=np.float64)
+        floor_parts.append(np.concatenate([h0_q_arr[:, g_i] for g_i in range(h0_q_arr.shape[1])]))
+    if mod["t_data"] is not None:
+        floor_parts.append(np.asarray(h0_t, dtype=np.float64).ravel())
     if du_free is not None:
         du_full = np.zeros(2 * n_tot, dtype=np.float64)
         du_full[free_u_dofs] = np.asarray(du_free, dtype=np.float64)
@@ -370,6 +386,11 @@ def branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, du_free=None
         "vol_exact_switch": np.concatenate(vol_exact) if vol_exact else np.zeros(0, dtype=bool),
         "signature": b"".join(sig_parts),
         "psi_p": np.concatenate(psi_p_parts) if psi_p_parts else np.zeros(0, dtype=np.float64),
+        # Operation 016 (F01): history floor (H15) in the same quadrature-major
+        # order as psi_p, plus margin = psi_p - floor for margin-aware checks.
+        "floor": np.concatenate(floor_parts) if floor_parts else np.zeros(0, dtype=np.float64),
+        "margin": (np.concatenate(psi_p_parts) - np.concatenate(floor_parts))
+                  if (psi_p_parts and floor_parts) else np.zeros(0, dtype=np.float64),
         "tr": np.concatenate(tr_parts) if tr_parts else np.zeros(0, dtype=np.float64),
         "grad_psi_free": grad_psi_acc[free_u_dofs],
         "grad_tr_free": grad_tr_acc[free_u_dofs],
@@ -454,37 +475,53 @@ def build_free_mech_directions(mod, u_vec, h0_q, h0_t, free_u_dofs,
             compatible_id = cid
             evidence["selected"] = True
 
-    # Margin-aware localized direction (operation 015): when none of the globally dense
-    # candidates preserves the history branch, search deterministic single-free-DOF
-    # directions whose Gauss-point support has sufficiently large history margins. The
-    # volumetric sign is smooth at tr=0 and is no longer part of the branch signature, so
-    # only the history margin gates this construction.
+    # Margin-aware localized direction (operations 015->016 F01, F02, F03): when none of
+    # the globally dense candidates preserves the history branch, search deterministic
+    # single-free-DOF directions in BOTH orientations. A candidate is selected ONLY when
+    # (a) its directional derivative has a nonzero product with the ACTIVE history mask
+    #     (informative Kdu: dpsi != 0 on at least one strictly active Gauss point), since
+    #     Kdu has support only where the history branch is active;
+    # (b) at exact history switches the selected (inactive) analytical derivative is
+    #     respected: dpsi <= 0 on the exact-switch mask for the tested orientation;
+    # (c) the ACTUAL perturbed-state signature at some registered h matches the base
+    #     signature. The first-order margin screen is a cheap filter only, never proof
+    #     of finite-step branch preservation. `compatible` stays a NumPy array and is
+    #     serialized exactly once at the return boundary (F02).
     if compatible is None:
-        # Reconstruct the history floor (quad-then-triangle) to match base['psi_p'] ordering.
-        floor_parts = []
-        if len(mod['q_eids']) > 0:
-            floor_parts.append(np.asarray(h0_q, dtype=np.float64).ravel())
-        if mod['t_data'] is not None:
-            floor_parts.append(np.asarray(h0_t, dtype=np.float64).ravel())
-        psi_floor = np.concatenate(floor_parts) if floor_parts else np.zeros(0, dtype=np.float64)
-        margin = base['psi_p'] - psi_floor
-        h_max = 1e-2
+        margin = base['margin']  # F01: quadrature-major floor from branch_and_direction_state
         stride = max(1, len(free_u_dofs) // 256)
         localized = None
         for k in range(0, len(free_u_dofs), stride):
             e_k = np.zeros(len(free_u_dofs), dtype=np.float64)
             e_k[k] = 1.0
-            st = branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, e_k)
-            dpsi = st['dpsi']
-            preserved = bool(np.all(cdv.history_branch_preserved(margin, dpsi, h_max) | (margin == 0.0)))
-            touches_active = bool(np.any(base['hist_active'] & (np.abs(dpsi) > 0.0)))
-            if preserved and touches_active:
-                localized = e_k
-                compatible_id = 'localized_dof_%d' % int(free_u_dofs[k])
+            for sign in (1.0, -1.0):
+                cand = sign * e_k
+                st = branch_and_direction_state(mod, u_vec, h0_q, h0_t, free_u_dofs, cand)
+                dpsi = st['dpsi']
+                informative = bool(np.any(base['hist_active'] & (np.abs(dpsi) > 0.0)))
+                if not informative:
+                    continue
+                # Exact-switch gate (F03): the analytical Kdu uses strict psi_p > floor
+                # activation, i.e. derivative 0 at equality; a compatible positive
+                # direction must not raise psi_plus there (dpsi <= 0).
+                if np.any(base['hist_exact_switch']) and not bool(
+                        np.all(dpsi[base['hist_exact_switch']] <= 0.0)):
+                    continue
+                # Cheap first-order screening at the largest admissible step only.
+                if not bool(np.all(cdv.history_branch_preserved(margin, dpsi, max(h_values)))):
+                    continue
+                # Actual perturbed-state authentication at admissible h values.
+                if any(_sig_at(h * cand) == base['signature'] for h in h_values):
+                    localized = cand
+                    compatible_id = 'localized_dof_%d_%s' % (
+                        int(free_u_dofs[k]), 'plus' if sign > 0.0 else 'minus')
+                    break
+            if localized is not None:
                 break
         if localized is not None:
-            compatible = localized.tolist()
+            compatible = localized  # stays ndarray; serialized once at return (F02)
             candidates.append({'id': compatible_id, 'informative': True, 'margin_safe': True,
+                               'actual_branch_authenticated': True,
                                'touches_active': True, 'selected': True})
 
     negative_control = None
@@ -521,12 +558,19 @@ def build_free_mech_directions(mod, u_vec, h0_q, h0_t, free_u_dofs,
 
 
 def _first_order_ok(st, base):
-    """First-order branch preservation (necessary, not sufficient; exact inequalities)."""
+    """First-order history-branch preservation (necessary, not sufficient).
+
+    Only the history exact-switch inequality is enforced: at ``psi_p == floor``
+    the assembled (inactive) derivative is zero, so a compatible positive
+    direction must satisfy ``dpsi <= 0`` there. The volumetric strain trace is
+    NOT gated (operation 016 F07): ``max(tr,0)**2`` is C1 at ``tr=0`` and the
+    implemented mechanical stress uses the full elastic tensor, so a volumetric
+    sign change is proximity evidence, never a branch rejection. The ``dtr``
+    field remains recorded for diagnostics.
+    """
     ok_hist = bool(np.all(st["dpsi"][base["hist_exact_switch"]] <= 0.0)) \
         if np.any(base["hist_exact_switch"]) else True
-    ok_vol = bool(np.all(st["dtr"][base["vol_exact_switch"]] <= 0.0)) \
-        if np.any(base["vol_exact_switch"]) else True
-    return bool(ok_hist and ok_vol)
+    return bool(ok_hist)
 
 
 def _poly_collection_from_mesh(nodes, quads, tris, xlim, ylim, field_fn, cmap=None, norm=None, edge_lw=0.15):

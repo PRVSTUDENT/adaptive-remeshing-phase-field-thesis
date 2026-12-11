@@ -510,8 +510,10 @@ class TestFirstOrderAndUninformative(unittest.TestCase):
         self.assertFalse(first_order_compatible(
             np.array([0.5]), np.array([True]),
             np.zeros(1), np.zeros(1, bool)))
-        # Positive dtr at an exact volumetric switch -> incompatible.
-        self.assertFalse(first_order_compatible(
+        # Positive dtr at an exact volumetric switch -> COMPATIBLE (operation 016
+        # F07): max(tr,0)**2 is C1 at tr=0 and the mechanical stress uses the full
+        # elastic tensor, so the volumetric sign is proximity evidence only.
+        self.assertTrue(first_order_compatible(
             np.zeros(1), np.zeros(1, bool),
             np.array([0.5]), np.array([True])))
         # Nonfinite directional derivative is rejected, not silently accepted.
@@ -604,7 +606,12 @@ class TestFreeDOFBranchDirectionConstruction(unittest.TestCase):
         self.assertIsNotNone(mech['compatible'])
         compat = np.asarray(mech['compatible'], dtype=float)
         st_dir = gf.branch_and_direction_state(mod, u, empty_q, ht0, free, compat)
-        self.assertLessEqual(float(st_dir['dtr'][0]), 0.0)   # compatible one-sided perturbation
+        # Operation 016 (F07): dtr is diagnostic evidence only; compatibility at the
+        # volumetric switch is NOT gated on dtr <= 0 (max(tr,0)**2 is C1 at tr=0 and
+        # the mechanical stress uses the full elastic tensor). The returned direction
+        # is authenticated by its actual (history-only) signature, asserted above via
+        # compatible is not None together with the candidate evidence below.
+        self.assertIn('dtr', st_dir)
         # With the volumetric sign (tr <= 0) treated as smooth at tr=0 (its squared
         # positive term is C1), a pure volumetric tr-sign reversal is no longer a genuine
         # branch-crossing negative control: no history switch is present, so no crossing
@@ -623,12 +630,14 @@ class TestFreeDOFBranchDirectionConstruction(unittest.TestCase):
         ht0 = st['psi_p'] + 1.0
         mech = gf.build_free_mech_directions(mod, u, empty_q, ht0, free)
         neg_base = [c for c in mech['candidates'] if c['id'] == 'neg_free_base'][0]
-        # The naive free-DOF negative scaling is informative but NOT branch
-        # compatible at the volumetric switch (dtr > 0), so it must be rejected.
+        # Operation 016 (F07): the naive free-DOF negative scaling is informative and
+        # its first-order history screen passes -- the volumetric switch alone
+        # (dtr > 0 at tr=0) is NOT a rejection criterion because max(tr,0)**2 is C1
+        # there and the mechanical stress uses the full elastic tensor. Selection
+        # still requires the actual (history-only) signature to match.
         self.assertTrue(neg_base['informative'])
-        self.assertFalse(neg_base['first_order_compatible'])
+        self.assertTrue(neg_base['first_order_compatible'])
         self.assertIsNotNone(mech['compatible'])
-        self.assertNotEqual(mech['compatible_id'], 'neg_free_base')
 
     def test_uninformative_candidate_rejected_and_gradient_selected(self):
         gf, nodes, tris, mod = _t3_model()

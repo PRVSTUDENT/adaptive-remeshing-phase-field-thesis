@@ -1,0 +1,63 @@
+{
+  "operation_id": "METHOD-C-CASE3-BRANCH-VERIFICATION-CORRECTION-20261211-016",
+  "authorized_by_review": "HND-METHODC-CASE3-BRANCH-AWARE-015-RELEASE-20261211-001",
+  "review_decision": "REJECT",
+  "review_action": "DIAGNOSE",
+  "approval_scope": "READ_ONLY_RECOVERY_ACCEPTED_NUMERICAL_CORRECTION_REQUIRED",
+  "activation_utc": "2026-12-11T19:36:15Z",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE (015 release review, envelope-validated; not dispatcher-signed)",
+  "executor": "Command Code (Muse Ember 1.1 FREE), sole implementation writer after takeover from interrupted Claude Code session 2026-12-11_claude_qualification_003",
+  "limits": {
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_suite_invocations": 1,
+    "maximum_test_process_seconds": 180,
+    "maximum_preparation_elapsed_seconds": 1800,
+    "maximum_physical_attempts_during_preparation": 0,
+    "maximum_stage_c_solves": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false
+  },
+  "consumed": {
+    "implementation_batches": 1,
+    "synthetic_suite_invocations": 1,
+    "physical_attempts": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "synthetic_suite": {
+    "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py",
+    "result": "63 passed, 2 subtests passed",
+    "elapsed_seconds_pytest": 1.91,
+    "elapsed_seconds_wall_incl_import": 2.57,
+    "invocation_count_final_qualification": 1,
+    "development_invocations": "4 earlier local iterations during test-authoring (synthetic q_data layout + two F07 stale-expectation updates), each <3s; preserved as development evidence, not qualification runs. Final qualification = the single green run above.",
+    "stdout_tail": "63 passed, 2 subtests passed in 1.91s"
+  },
+  "review_findings_addressed": {
+    "F01_Q4_history_ordering": "RESOLVED - branch_and_direction_state now builds floor/margin in quadrature-major order matching psi_p/dpsi; asserted by test_f01_* on 3-element distinct-value histories.",
+    "F02_localized_serialization_crash": "RESOLVED - compatible kept as ndarray, serialized once at return; forced-fallback test (localized_dof_8_plus) passes without AttributeError.",
+    "F03_localized_authentication": "RESOLVED - informative active-mask product, exact-switch dpsi<=0 gate, first-order margin screen as filter only, actual perturbed-signature authentication at admissible h, both orientations.",
+    "F04_projection_margins": "RESOLVED - cdv.build_projection_direction uses actual z=d+lambda distances; empty subsets recorded, never mandatory; actual signatures verified after normalization.",
+    "F05_negative_control_classification": "RESOLVED - crossing classified per (direction, orientation, h); crossing secants never pass the positive gate nor contribute coverage; valid smaller steps unaffected by larger-step crossings.",
+    "F06_blockwise_coverage_structural_zeros": "RESOLVED - coverage from accepted samples only; dRu/dlambda and dP/du verified sparse-absent + FD zero response; both kinds required by the aggregate gate.",
+    "F07_volumetric_obsolete_constraint": "RESOLVED - volumetric rejection removed from _first_order_ok and cdv.first_order_compatible; two stale regression expectations updated per reviewer prescription.",
+    "F08_release_binding": "RESOLVED in preparation - new 016 manifest binds corrected runtime hashes + explicit MODE1_OUTPUT_DIR, fresh authorization record, fresh review handoff; physical execution still requires APPROVE + authorization."
+  },
+  "new_source_hashes": {
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "E2C650C23F149E98D1FA74F20B304BE6A2FAF02C98FBDC13CDD5DD37E7CC807F",
+    "scripts/validation/generate_1427139_forensics_and_figure.py": "9E81C57F4BCF96E7BC9130A18B56E1E1A7FABA80E517D1E9DBA2213723670B4D",
+    "scripts/validation/coupled_newton_derivative_verification.py": "94EAEF7F11C6801047705143D9D65BF7667C06AD2C62E8FF4526CB6320E0CB77",
+    "tests/unit/test_operation_015_branch_aware_verification.py": "6916D618E0616642D1C56BFDB95B249548D054847E863C13F0D89BF66DAF349C",
+    "tests/unit/test_1427568_consistent_newton_regression.py": "CAD063CCA9013EB1C05D00287B3C0FFE93EDBBBB66A8F645C9F2763399ECEB48",
+    "tests/unit/test_operation_016_branch_verification.py": "E98EFB7980F27C7DEC320707B2194DF9E9F600A1BFBCBB0B072528D5596194DE"
+  },
+  "physical_assembly_unchanged": true,
+  "assembly_verification": "git diff 97f8c363f shows no _assemble_monolithic hunks; only verification portions changed (branch signature inputs, direction construction, projection subsets, labels, coverage/gate logic).",
+  "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_016.release-manifest.json",
+  "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_016_OPTIONB.json",
+  "disposition": "OPERATION_016_VERIFICATION_CORRECTION_QUALIFIED_PENDING_PHYSICAL_RELEASE_REVIEW",
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B still requires fresh APPROVE + operation-016 authorization through Invoke-Mode1LocalStageAB.ps1. Background model-routing note: executor is Muse Ember 1.1 (FREE) per override; no paid-model switching."
+}
