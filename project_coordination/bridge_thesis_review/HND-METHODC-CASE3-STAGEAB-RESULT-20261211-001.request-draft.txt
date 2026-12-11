@@ -1,0 +1,39 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-STAGEAB-RESULT-20261211-001",
+  "task_id": "METHOD-C-CASE3-PHYSICAL-STAGEAB-RELEASE-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Physical Case 3 Stage A/B result: JACOBIAN_VERIFICATION_INCONCLUSIVE (branch-crossing artifact), request for interpretation and next operation",
+  "commit_sha": "20ddd98d6a1f80d16782d0d877677a4c2eafbd2a",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the physical Case 3 increment-16 coupled Jacobian is correct on its smooth branches, given that the Stage A predecessor reproduction and the F02 history-floor correction were confirmed on the physical model but the directional finite-difference verification is inconclusive because every evaluated direction is branch-unstable (one-sided).",
+    "expected_numerical_result": "Either an independent determination that the inconclusive directional finite-difference result is a branch-crossing artifact (consistent with a correct analytic tangent on smooth branches) or an identified analytical defect, together with the next separately reviewed numerical operation (e.g., a corrected Stage B derivative-verification criterion with branch-preserving directions and the exact directional derivative of the piecewise projection law).",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PARTIALLY_ESTABLISHED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/20ddd98d6a1f80d16782d0d877677a4c2eafbd2a/results/validation/stageab_20261211_013/increment16_1427568_consistent_coupled_newton_r3.json", "repository_path": "results/validation/stageab_20261211_013/increment16_1427568_consistent_coupled_newton_r3.json", "sha256": "2726B93A549D6F19CCB95E5C2732D02333245EC065B3E084B79AB030A867D635"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/20ddd98d6a1f80d16782d0d877677a4c2eafbd2a/results/validation/stageab_20261211_013/increment16_1427568_consistent_coupled_newton_r3_manifest.json", "repository_path": "results/validation/stageab_20261211_013/increment16_1427568_consistent_coupled_newton_r3_manifest.json", "sha256": "89D4CE6B04FD4CA53F0351A1654F697DCE8D9F31EFF4D541005C2A75ED55EC17"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/20ddd98d6a1f80d16782d0d877677a4c2eafbd2a/results/validation/stageab_20261211_013/terminal_evidence.json", "repository_path": "results/validation/stageab_20261211_013/terminal_evidence.json", "sha256": "E9330B41532F9552D0203D089D4338C6AB13F8900BE50AFFDD554BE297F3A320"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/20ddd98d6a1f80d16782d0d877677a4c2eafbd2a/docs/validation/METHOD_C_CASE3_STAGEAB_PHYSICAL_RESULT_20261211.md", "repository_path": "docs/validation/METHOD_C_CASE3_STAGEAB_PHYSICAL_RESULT_20261211.md", "sha256": "28FD302AA973FCAF5CBD04AB61920A7C18E855A871498D8FA0831AF592579A43"}
+  ],
+  "authorization": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW (Option B). One physical Stage A/B diagnostic was executed under explicit project-owner authorization combined with the archived independent scientific APPROVE (HND-METHODC-CASE3-PHYSICAL-STAGEAB-FINAL-RELEASE-20261211-001) and exact immutable-package hash verification. Not cryptographically authenticated review. No Ed25519 signature fabricated; the dispatcher was not weakened.",
+  "results": "One bounded physical Stage A/B diagnostic executed (18.07 s, 50 residual/Jacobian assembly calls, 0 Newton iterations, 0 Stage C linear solves, zero Abaqus, zero PBS). Stage A predecessor reproduction PASSED (28 phase iterations, donor mechanical state equilibrated). The F02 history-floor correction was CONFIRMED on the physical model: Kdu has 201200 nonzeros with the immutable increment-15 H15 floor versus 0 nonzeros with the trial-history floor, and the residual equivalence H15-floor vs explicit trial history is exactly 0.0. Directional finite-difference verification returned INCONCLUSIVE: directional_fd_pass=false, coverage_complete=false, negative_controls_authenticated=[], all evaluated directions one-sided (branch-unstable). The recorded errors separate cleanly: smooth (central) directions show relative errors 1e-12 to 1e-6, while one-sided directions show ~18%-51% (col_u Kdu) and ~100% (col_d P_d). This is consistent with the previously identified branch-crossing artifact (the one-sided finite difference is not the analytic directional derivative of the nonsmooth piecewise projection law), not with an analytic tangent defect. All 8 immutable inputs authenticated before and after (inputs unchanged). Terminal scientific status: JACOBIAN_VERIFICATION_INCONCLUSIVE.",
+  "request": "Independently interpret the physical Stage A/B result. Determine whether the inconclusive directional finite-difference result is a branch-crossing artifact (consistent with a correct analytic tangent on smooth branches) or an analytical defect, and prescribe the next separately reviewed numerical operation. A corrected Stage B derivative-verification criterion is proposed: branch-preserving directions with direction-consistent history derivatives, and the exact directional derivative of the piecewise projection law for P_d, while preserving genuine branch-crossing negative controls. Stage C must not be executed without a separate review and a Stage A/B PASS. Master goal OPEN.",
+  "evidence_manifest": {
+    "commit": "20ddd98d6a1f80d16782d0d877677a4c2eafbd2a",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "input_auth": "8 immutable inputs authenticated before and after; inputs_unchanged=true; immutable_inputs_unchanged_final=true",
+    "limits_honored": "1 physical attempt, 18.07 s (<600 s), 50 assembly calls (<200), 0 Stage C, 0 Abaqus, 0 PBS, cumulative PBS 138/142",
+    "classification": "First physical Jacobian evidence (inconclusive on the branch-crossing FD gate); Stage A reproduction + F02 correction DIRECTLY_VERIFIED on the physical model"
+  },
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, next_instruction_to_antigravity, and a top-level next_operation research_contract object (goal_id, method, operation, numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role, causal_evidence_status) when master_goal_status is OPEN."
+}
