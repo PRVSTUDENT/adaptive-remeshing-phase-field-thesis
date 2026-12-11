@@ -14,6 +14,7 @@ import math
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import uuid
@@ -128,12 +129,33 @@ def validate_manifest(path, root=ROOT):
                     and files[name] == expected, 'Immutable input missing or hash mismatch: ' + name)
         runtime = batch.get('runtime_source_hashes') or {}
         require(isinstance(runtime, dict) and runtime, 'Runtime dependency source-hashes required')
-        require(batch.get('runtime_root'), 'Python runtime root required')
+        if batch.get('runtime_execution_model') == 'pinned-git-checkout':
+            require(re.fullmatch(r'[0-9a-f]{40}', batch.get('pinned_checkout_commit', '')),
+                    'Full immutable checkout commit required')
+            require(re.fullmatch(r'/home/pr21vyci/projects/adaptive-remeshing-worktrees/[a-z0-9_-]+',
+                                 batch.get('pinned_checkout_path', '')),
+                    'Unsafe isolated checkout path')
+            require(batch.get('runtime_root') == batch['pinned_checkout_path'],
+                    'Runtime root must equal isolated checkout')
+            ancestor = subprocess.run(['git', 'merge-base', '--is-ancestor',
+                                       batch['pinned_checkout_commit'], 'HEAD'],
+                                      cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                      timeout=30)
+            require(ancestor.returncode == 0, 'Pinned commit is not an ancestor of the active checkout')
+        else:
+            require(not batch.get('runtime_execution_model'), 'Unknown Python runtime model')
+            require(batch.get('runtime_root'), 'Python runtime root required')
         for rel, expected in runtime.items():
             require(not Path(rel).is_absolute() and '..' not in Path(rel).parts and rel.endswith('.py')
                     and re.fullmatch(r'[0-9a-f]{64}', expected), 'Unsafe Python runtime source: ' + rel)
             require((root / rel).is_file() and digest((root / rel).read_bytes()) == expected,
                     'Runtime dependency missing or hash mismatch: ' + rel)
+            if batch.get('runtime_execution_model') == 'pinned-git-checkout':
+                blob = subprocess.run(['git', 'show', batch['pinned_checkout_commit'] + ':' + rel],
+                                      cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                      timeout=30)
+                require(blob.returncode == 0 and digest(blob.stdout) == expected,
+                        'Runtime dependency differs from pinned commit: ' + rel)
         for job in jobs:
             require(job.get('input') == entry and job['input'].endswith('.py'), 'Python job input must equal the staged entrypoint')
             require(job.get('dependency_files') and set(job['dependency_files']) <= set(files), 'Python dependency files must be a subset of the staged files')

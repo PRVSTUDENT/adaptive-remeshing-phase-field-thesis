@@ -1,5 +1,69 @@
 # Consolidated independent review — DRAFT (NOT published)
 
+## 11 December Codex checkpoint — unqualified candidate
+
+The source below is **uncommitted and not qualified**. The previously consumed
+Stage A/B attempt has not been re-authorized. This checkpoint supersedes any
+older readiness implication in this draft; it is not an execution manifest.
+
+- Projection helper now returns signed directional values, with exact lower
+  switch `max(0, dd + dl) - dd` and upper switch `min(0, dd + dl) - dd`.
+  The diagnostic continues to compare the finite difference against the actual
+  assembled Jacobian as well as the projection directional value. The missing
+  `h_study` assignment has been supplied. H15 and Stage C code remain present.
+- One observed targeted pytest run returned **17 passed, 1 failed in 0.74 s**:
+  the test classified `z == upper` as an upper-bound point rather than a switch.
+  Its input was changed to `z > upper`, but the corrected suite has **not**
+  been rerun. An earlier pytest invocation in this session emitted no output;
+  its completion and test consumption are unverified. The prior 9-test run is
+  recorded in `METHOD_C_CASE3_1427568_SOFTWARE_PREFLIGHT_DISPOSITION.md`.
+  Subsequent session transcripts show both runs in the separate two-run review
+  allowance were used (9 passed at 21:27:34 UTC and 11 passed at 21:27:58 UTC,
+  10 December). Codex performed today's two invocations without a confirmed
+  remaining allowance: this is an accounting error, not authorization for any
+  further test or numerical run. Request independent reconciliation and a
+  bounded new software-test allowance before running the corrected suite.
+- Python syntax parsing and `git diff --check` passed; these do not establish
+  numerical correctness. A new small-Q4 actual-assembler test and near-history
+  switch test are written but unexecuted.
+- All eight named immutable inputs match the existing local candidate manifest;
+  original INP `49AF2689…`, UEL `244B5A2C…`, donor `23BF5B62…`. This does not
+  establish remote staging or the complete dynamic dependency closure.
+- The parent launcher is a candidate with a separate child-process watchdog,
+  per-job attempt directory, before/after hashes and terminal record. Its
+  sentinel remains active; watchdog, failure paths and pinned-checkout adapter
+  integration are **not verified**. A candidate adapter change checks the
+  detached checkout and commit while retaining the existing staged-runtime
+  branch; regression tests and third-party Python dependency authentication
+  remain outstanding. The proposed scratch package directory is absent on HPC.
+- Guarded read-only SSH reached the cluster; the existing project checkout was
+  at `b2bc66a003285bc51daab14e0e19dbf6a397f316`, not the intended source commit.
+  No detached checkout was created. No PBS job was submitted.
+- The requested DeepSeek read-only analysis returned `ECONNREFUSED`; no findings
+  were obtained. Two PAD.RobotV3 processes exist under the same bridge designer;
+  whether both consume the bridge is unresolved. The computer-use node_repl
+  helper is unavailable, so no publication or duplicate dispatch was attempted.
+
+Candidate working-tree SHA-256 values, not yet commit-pinned:
+
+| Artifact | SHA-256 |
+|---|---|
+| `scripts/validation/coupled_newton_derivative_verification.py` | `326C05C38CD59A580A228352CA43FA3BF621745970415D7073D6909BC4D5983C` |
+| `scripts/validation/diagnose_1427568_consistent_coupled_newton.py` | `CFAB958F0BE2200680A7FFBB7D7BFC63376815AB6E669CA9C1E5C74235DD48DC` |
+| `tests/unit/test_1427568_consistent_newton_regression.py` | `4DF665C3BDE12965FC94E39D7D477A78182C3F3A51A5489A4752B2DFE266AD7F` |
+| `models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/run_coupled_newton.py` | `56D0822FB8247F6851AE0C42351BA352D3C8664E9AF4F5B3CF4C6C1F7540A792` |
+| `models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/submit_python_coupled_newton.pbs` | `859A51C19C6F0B442A5C4EFC864292B81A55167F1103E46CB76E7F5220C1FC07` |
+| `scripts/hpc/mode1_execution_gate.py` | `21E3DC34174F6E22F5808D85CFC44375A8ECE4835AAC1A37D9AAC68183851728` |
+| `scripts/hpc/preflight_package49_authorization.py` | `FE4FFDC25685862FD65B11AFCD2C737C7D1F7544171BEF830DFCA7FF279265CF` |
+
+Proposed allocation remains one CPU, 16 GB, four hours, single rank, with
+OpenBLAS/OMP threads each set to one. The proposed Stage A/B limits are 600 s,
+200 assemblies, 500 phase-preflight iterations, batch 128, zero Stage C
+iterations and zero coupled Newton solves. The exact final controller command,
+reviewed manifest, runtime commit and watchdog evidence are **MISSING**.
+Independent review must explicitly re-authorize the consumed Stage A/B attempt
+after the corrected callable tests and execution package pass their gates.
+
 Status: **DRAFT / NOT SENT**. Finalized and dispatched through the guarded bridge publisher
 only after Aider's branch-aware derivative-verification repair is committed (final SHA) and the
 consumed Stage A/B attempt is explicitly re-authorized. No numerical execution is authorized here.

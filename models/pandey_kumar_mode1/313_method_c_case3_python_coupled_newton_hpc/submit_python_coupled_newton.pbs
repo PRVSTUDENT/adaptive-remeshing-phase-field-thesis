@@ -13,12 +13,12 @@
 # scheduler ceiling, NOT authorization for 4 h of unrestricted numerical iterations;
 # the solver's own iteration/assembly/backtracking limits remain in force.
 
-set -u
-RUN_DIR="/scratch9/pr21vyci/runs/mode1_python_coupled_newton"
+set -eu
+export RUN_DIR="/scratch9/pr21vyci/runs/mode1_python_coupled_newton"
 cd "${RUN_DIR}"
 
 # shellcheck disable=SC1091
-source "${RUN_DIR}/job_notifications.sh" 2>/dev/null || true
+source "${RUN_DIR}/job_notifications.sh"
 
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1

@@ -75,10 +75,36 @@ def check(payload):
     batch = payload.get('batch')
     require(batch is not None, 'Batch specification required')
     if batch.get('runtime_source_hashes'):
-        require(batch.get('runtime_root') == str(RUN / 'runtime'), 'Runtime must be isolated within exact package')
+        if batch.get('runtime_execution_model') == 'pinned-git-checkout':
+            path = batch.get('pinned_checkout_path', '')
+            commit = batch.get('pinned_checkout_commit', '')
+            require(re.fullmatch(r'/home/pr21vyci/projects/adaptive-remeshing-worktrees/[a-z0-9_-]+', path),
+                    'Unsafe isolated checkout path')
+            require(re.fullmatch(r'[0-9a-f]{40}', commit), 'Full pinned commit required')
+            checkout = Path(path).resolve(strict=True)
+            require(str(checkout) == path and batch.get('runtime_root') == path,
+                    'Checkout path must be canonical and equal runtime root')
+            def git(*args):
+                return subprocess.run(['git', *args], cwd=checkout, stdout=subprocess.PIPE,
+                                      stderr=subprocess.PIPE, universal_newlines=True, timeout=30)
+            rev = git('rev-parse', '--verify', 'HEAD')
+            top = git('rev-parse', '--show-toplevel')
+            detached = git('symbolic-ref', '-q', 'HEAD')
+            status = git('status', '--porcelain', '--ignored', '--untracked-files=all')
+            require(rev.returncode == 0 and rev.stdout.strip() == commit and
+                    top.returncode == 0 and top.stdout.strip() == path and
+                    detached.returncode == 1 and status.returncode == 0 and not status.stdout.strip(),
+                    'Pinned checkout must be exact, detached and clean including ignored files')
+            runtime_root = checkout
+            facts['pinned_checkout_commit'] = commit
+        else:
+            require(not batch.get('runtime_execution_model'), 'Unknown Python runtime model')
+            require(batch.get('runtime_root') == str(RUN / 'runtime'), 'Runtime must be isolated within exact package')
+            runtime_root = RUN / 'runtime'
         for name, expected in batch['runtime_source_hashes'].items():
             require(not Path(name).is_absolute() and '..' not in Path(name).parts, 'Unsafe runtime dependency')
-            source = RUN / 'runtime' / name
+            source = (runtime_root / name).resolve(strict=True)
+            require(runtime_root.resolve() in source.parents, 'Runtime dependency escapes its root')
             require(source.is_file() and hashlib.sha256(source.read_bytes()).hexdigest().upper() == expected.upper(), 'Staged runtime dependency changed: '+name)
     require((batch['batch_name'].startswith('MODE1_') or batch['batch_name'].startswith('M1_') or batch['batch_name'].startswith('FIVE_HOLE_')) and batch.get('scientific_scope') in ('MODE1', 'FIVE_HOLE'), 'Outside registered scientific scope (MODE1, FIVE_HOLE)')
     require(1 <= len(batch['jobs']) == batch['max_submissions'] <= 2, 'Invalid batch size')

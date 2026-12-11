@@ -1,0 +1,130 @@
+"""Pure verification helpers for coupled Newton derivative qualification.
+
+These functions are intentionally independent of the heavy Case 3 assembler so
+unit tests can import them without running the full diagnostic script.
+
+The module provides:
+  * exact projection branch classification (including switch points)
+  * analytical directional projection derivatives
+  * history max() branch masks and directional derivative evaluation
+  * a small two-h acceptance helper for one-sided finite differences
+"""
+
+from __future__ import division, print_function
+
+import numpy as np
+
+
+def history_branch_masks(psi_p, hb, exact_tol=1e-12, switching_tol=1e-14):
+    """Return (active, switching, exact_switch, inactive).
+
+    active        : psi_p > hb
+    switching     : psi_p <= hb and psi_p >= hb - switching_tol*max(1,abs(psi_p))
+    exact_switch  : psi_p == hb (nearby values are not exact switches)
+    inactive      : not active and not exact_switch
+
+    exact_tol is retained for compatibility; it cannot turn a nearby point into
+    a mathematical equality for the purpose of a directional derivative.
+    """
+    psi_p = np.asarray(psi_p, dtype=np.float64)
+    hb = np.asarray(hb, dtype=np.float64)
+    active = psi_p > hb
+    switching = (psi_p <= hb) & (psi_p >= hb - switching_tol * np.maximum(1.0, np.abs(psi_p)))
+    exact_switch = psi_p == hb
+    inactive = (~active) & (~exact_switch)
+    return active, switching, exact_switch, inactive
+
+
+def history_directional_derivative(active_mask, exact_switch_mask, dpsi_direction):
+    """Evaluate the mathematically consistent directional derivative of
+    H(u)=max(H15, psi_plus(u)) for a known direction dpsi_direction on psi_plus.
+
+    active mask          -> derivative = dpsi_direction
+    inactive mask        -> derivative = 0
+    exact switching mask -> derivative = max(0, dpsi_direction)
+    """
+    out = np.zeros_like(np.asarray(active_mask, dtype=np.float64))
+    dpsi = np.asarray(dpsi_direction, dtype=np.float64)
+    out[active_mask] = dpsi[active_mask]
+    out[exact_switch_mask] = np.maximum(0.0, dpsi[exact_switch_mask])
+    return out
+
+
+def projection_classify(z, lower, upper, fixed, exact_tol=1e-12):
+    """Return integer branch codes per DOF.
+
+    0 = interior / free
+    1 = lower-bound branch
+    2 = upper-bound branch
+    3 = fixed near-equality DOF
+    4 = exact lower switching point (z == lower)
+    5 = exact upper switching point (z == upper)
+
+    Exact switch detection uses exact_tol relative to local scales, independent
+    of the switching-tolerance band used for active/inactive history masks.
+    """
+    z = np.asarray(z, dtype=np.float64)
+    lower = np.asarray(lower, dtype=np.float64)
+    upper = np.asarray(upper, dtype=np.float64)
+    fixed = np.asarray(fixed, dtype=bool)
+
+    branch = np.zeros(len(z), dtype=np.int8)
+    branch[fixed] = 3
+
+    low_exact = np.abs(z - lower) <= exact_tol * np.maximum(1.0, np.abs(z), np.abs(lower))
+    up_exact = np.abs(z - upper) <= exact_tol * np.maximum(1.0, np.abs(z), np.abs(upper))
+    branch[(~fixed) & low_exact] = 4
+    branch[(~fixed) & up_exact] = 5
+
+    not_fixed = ~fixed
+    lower_branch = (z < lower) & not_fixed & (~low_exact)
+    upper_branch = (z > upper) & not_fixed & (~up_exact)
+    branch[lower_branch] = 1
+    branch[upper_branch] = 2
+    return branch
+
+
+def projection_directional_derivative(branch, delta_d, delta_lam, variable):
+    """Signed directional derivative of clip(d+lambda, lower, upper)-d.
+
+    Fixed near-equality rows use the solver's lower-d residual. `variable`
+    specifies the perturbed block ('d', 'lam', or 'both'); a block-specific
+    direction requires the other component to be zero.
+    """
+    delta_d = np.asarray(delta_d, dtype=np.float64)
+    delta_lam = np.asarray(delta_lam, dtype=np.float64)
+    branch = np.asarray(branch, dtype=np.int8)
+    if variable not in ('d', 'lam', 'both'):
+        raise ValueError("variable must be 'd', 'lam' or 'both'")
+    if (variable == 'd' and np.any(delta_lam)) or (variable == 'lam' and np.any(delta_d)):
+        raise ValueError('direction must belong to selected block')
+    dz = delta_d + delta_lam
+    out = np.zeros_like(dz)
+    out[branch == 0] = delta_lam[branch == 0]
+    bound = (branch == 1) | (branch == 2) | (branch == 3)
+    out[bound] = -delta_d[bound]
+    low = branch == 4
+    out[low] = np.maximum(0.0, dz[low]) - delta_d[low]
+    up = branch == 5
+    out[up] = np.minimum(0.0, dz[up]) - delta_d[up]
+    return out
+
+
+def two_h_one_sided_acceptance(per_h_rows, row_name=None, min_h=1e-6, max_h=1e-3):
+    """Conservative acceptance rule for one-sided finite differences.
+
+    Returns True only when at least two different h values in [min_h, max_h]
+    produce a passing gate for a one-sided row.  This is deliberately stricter
+    than the old unconditional rejection; it does not replace analytical branch
+    authentication, but it prevents accepting a single noisy one-sided estimate.
+    """
+    viable = [r for r in per_h_rows
+              if (not r.get('branch_stable', False))
+              and r.get('one_sided', False)
+              and r.get('gate_pass', False)
+              and min_h <= r.get('h', -1.0) <= max_h]
+    if len(viable) < 2:
+        return False
+    # Ensure the two accepted h values are separated by at least a factor of 2.
+    hs = sorted({v['h'] for v in viable})
+    return any(hs[i] >= 2.0 * hs[i - 1] for i in range(1, len(hs)))

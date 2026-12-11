@@ -1,36 +1,154 @@
-"""Standalone Python coupled-Newton HPC entrypoint (adapter mode1-python-coupled-newton-v1).
+"""Pinned-checkout Stage A/B launcher; preparation only until qualified.
 
-This is the thin remote entrypoint. It is intentionally a STUB at preparation time:
-Aider owns the diagnostic/assembler, and the final self-contained package (the
-transitive closure of the coupled-Newton solver, staged under ${RUN_DIR}/runtime and
-covered by the manifest's ``runtime_source_hashes``) is frozen only after Aider's
-branch-aware derivative-verification repair completes and is re-authorized.
-
-Contract the frozen entrypoint must honour (enforced by the guarded adapter):
-  * run single-rank, with OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1 (set by the PBS);
-  * read immutable inputs (donor .npz, production .inp, frozen UEL .for, evidence JSONs)
-    from ${RUN_DIR} by their staged basenames;
-  * import the solver tree from ${RUN_DIR}/runtime via PYTHONPATH;
-  * respect the pre-declared numerical iteration/assembly/backtracking limits and the
-    4 h walltime ceiling (the ceiling is NOT authorization to lift the iteration caps);
-  * exit non-zero on any gate failure so the terminal trap reports FAILED.
-
-The SHA-256 of this file is one of the immutable-input hashes bound in the manifest.
+The independent parent enforces the wall limit even when the child is in native
+code. It records terminal evidence on timeout and does not promote state arrays.
 """
+import hashlib
+import json
 import os
+from pathlib import Path
+import re
+import signal
+import subprocess
 import sys
+import time
 
-# The guarded adapter rejects any entrypoint that still carries this sentinel: it marks a
-# preparation-time stub, not the frozen solver entrypoint. Removed only at freeze.
+# The controller must continue to reject this candidate until its adapter,
+# independent watchdog, input closure and review have all been qualified.
 PLACEHOLDER_ENTRYPOINT_SENTINEL = True
 
+LIMIT_SECONDS = 600
+INPUT_NAMES = (
+    'dc_ext_r1_step3_terminal_state_prebound.npz',
+    'PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp',
+    'f42_mixed_uel_v3_r2_incr_u.for',
+    'production_1427568_prebound_scientific_audit.json',
+    'increment16_1427568_batch_release.json',
+    'increment16_1427568_coupled_block.json',
+    'increment16_1427568_feasible_blocks.json',
+    'HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json',
+)
 
-def main() -> int:
-    run_dir = os.environ.get('RUN_DIR') or os.path.dirname(os.path.abspath(__file__))
-    sys.path.insert(0, os.path.join(run_dir, 'runtime'))
-    # Placeholder: the frozen solver entrypoint is injected here after Aider completes.
-    raise SystemExit(2)
+
+def sha(path):
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def command(*args, cwd=None):
+    return subprocess.run(args, cwd=cwd, check=True, text=True,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.strip()
+
+
+def main():
+    run_dir = Path(os.environ['RUN_DIR']).resolve(strict=True)
+    manifest_path = run_dir / 'METHOD_C_PYTHON_COUPLED_NEWTON_AUTHORIZATION.json'
+    config = json.loads(manifest_path.read_text(encoding='utf-8'))
+    checkout = Path(config['pinned_checkout_path']).resolve(strict=True)
+    commit = config['pinned_checkout_commit']
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise RuntimeError('Expected immutable full Git commit')
+    if command('git', 'rev-parse', '--verify', 'HEAD', cwd=checkout) != commit:
+        raise RuntimeError('Pinned checkout commit mismatch')
+    detached = subprocess.run(['git', 'symbolic-ref', '-q', 'HEAD'], cwd=checkout,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if detached.returncode != 1:
+        raise RuntimeError('Pinned checkout must be detached')
+    if command('git', 'status', '--porcelain', '--ignored', '--untracked-files=all', cwd=checkout):
+        raise RuntimeError('Pinned checkout contains changed, untracked or ignored paths')
+    expected = config['immutable_inputs']
+    if set(expected) != set(INPUT_NAMES):
+        raise RuntimeError('Expected exactly eight named immutable inputs')
+    def authenticate_inputs():
+        actual = {name: sha(run_dir / name) for name in INPUT_NAMES}
+        if actual != expected:
+            raise RuntimeError('Immutable input hash mismatch')
+        return actual
+    before = authenticate_inputs()
+    def authenticate_sources():
+        actual = {}
+        for rel, digest in config['runtime_source_hashes'].items():
+            path = Path(rel)
+            source = (checkout / path).resolve(strict=True)
+            if (path.is_absolute() or '..' in path.parts or checkout not in source.parents
+                    or sha(source) != digest):
+                raise RuntimeError('Runtime source authentication failed: ' + rel)
+            actual[rel] = digest
+        return actual
+    sources_before = authenticate_sources()
+
+    attempt_id = os.environ.get('PBS_JOBID', '')
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+', attempt_id):
+        raise RuntimeError('A scheduler-provided attempt identity is required')
+    attempt = run_dir / ('attempt_' + attempt_id)
+    attempt.mkdir(mode=0o700, exist_ok=False)
+    started = time.monotonic()
+    env = os.environ.copy()
+    env.update(MODE1_INPUT_DIR=str(run_dir), MODE1_OUTPUT_DIR=str(attempt),
+               OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1',
+               PYTHONDONTWRITEBYTECODE='1', PYTHONPATH=str(checkout))
+    result = {'checkout_commit': commit, 'input_hashes_before': before,
+              'runtime_source_hashes_before': sources_before,
+              'attempt_id': attempt_id, 'wall_limit_seconds': LIMIT_SECONDS,
+              'status': 'LAUNCH_FAILED'}
+    try:
+        with (attempt / 'child_output.txt').open('xb') as log:
+            child = subprocess.Popen([sys.executable, '-m',
+                                      'scripts.validation.diagnose_1427568_consistent_coupled_newton'],
+                                     cwd=checkout, env=env, stdout=log,
+                                     stderr=subprocess.STDOUT, start_new_session=True)
+            try:
+                result['child_returncode'] = child.wait(timeout=LIMIT_SECONDS)
+                result['status'] = 'CHILD_FINISHED'
+                evidence = attempt / 'increment16_1427568_consistent_coupled_newton_r3.json'
+                if evidence.is_file():
+                    result['diagnostic_status'] = json.loads(evidence.read_text(encoding='utf-8')).get('status')
+                else:
+                    result['status'] = 'MISSING_DIAGNOSTIC_EVIDENCE'
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.wait()
+                result.update(status='FAIL_EXECUTION_LIMIT', reason='PROCESS_WATCHDOG')
+    except Exception as exc:
+        result['error'] = repr(exc)
+    finally:
+        result['elapsed_seconds'] = time.monotonic() - started
+        try:
+            result['input_hashes_after'] = authenticate_inputs()
+            result['runtime_source_hashes_after'] = authenticate_sources()
+            if (command('git', 'rev-parse', '--verify', 'HEAD', cwd=checkout) != commit
+                    or command('git', 'status', '--porcelain', '--ignored', '--untracked-files=all', cwd=checkout)):
+                raise RuntimeError('Pinned checkout changed during execution')
+        except Exception as exc:
+            result['status'] = 'FAIL_INPUT_AUTHENTICATION'
+            result['input_authentication_error'] = repr(exc)
+        result['artifacts'] = {p.name: sha(p) for p in attempt.iterdir() if p.is_file()}
+        tmp = attempt / 'launcher_manifest.json.tmp'
+        tmp.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+        tmp.replace(attempt / 'launcher_manifest.json')
+    return 0 if (result['status'] == 'CHILD_FINISHED'
+                 and result.get('child_returncode') == 0
+                 and result.get('diagnostic_status') == 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW') else 1
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        # Preserve early authentication failures even before the attempt
+        # directory can safely be created; never overwrite an earlier receipt.
+        job_id = os.environ.get('PBS_JOBID', '')
+        run = os.environ.get('RUN_DIR', '')
+        if run and re.fullmatch(r'[A-Za-z0-9_.-]+', job_id):
+            try:
+                target = Path(run) / ('startup_failure_' + job_id + '.json')
+                with target.open('x', encoding='utf-8') as stream:
+                    json.dump({'status': 'FAIL_STARTUP', 'error': repr(exc),
+                               'attempt_id': job_id}, stream, indent=2)
+            except Exception as evidence_error:
+                print('STARTUP_EVIDENCE_ERROR', repr(evidence_error), file=sys.stderr)
+        print('STARTUP_FAILURE', repr(exc), file=sys.stderr)
+        sys.exit(1)

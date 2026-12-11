@@ -5,11 +5,22 @@ These exercise the corrected logic patterns on small synthetic systems. They run
 ZERO full Case 3 assemblies, solves or numerical attempts (per the authorized
 software-preflight limits). The full diagnostic script is not imported (it runs the
 whole diagnostic at module import).
+
+Actual callable verification helpers are imported from
+scripts.validation.coupled_newton_derivative_verification, not replicated here.
 """
 import pathlib
 import unittest
 
 import numpy as np
+
+from scripts.validation.coupled_newton_derivative_verification import (
+    history_branch_masks,
+    history_directional_derivative,
+    projection_classify,
+    projection_directional_derivative,
+    two_h_one_sided_acceptance,
+)
 
 SCRIPT = pathlib.Path('scripts/validation/diagnose_1427568_consistent_coupled_newton.py')
 
@@ -42,7 +53,6 @@ class TestR01AssemblerInterface(unittest.TestCase):
         self.assertEqual(J.shape, (1, 1))
 
     def test_two_value_unpack_raises(self):
-        # the pre-correction pattern must fail (documents the defect R01 corrected)
         with self.assertRaises(ValueError):
             F, Jcur = assembler_five_value()
 
@@ -88,47 +98,177 @@ class TestR05DescentGuard(unittest.TestCase):
 
 
 class TestSourceCorrectionsPresent(unittest.TestCase):
-    """Static regression guards tying the test suite to the canonical script."""
-
     def test_corrected_patterns_present(self):
         src = SCRIPT.read_text(encoding='utf-8')
-        self.assertIn('F, Jcur, _, _, _ = assemble_c(uu, dd, ll, True)', src)   # R01
-        self.assertIn('seen_states.add(sig)', src)                               # R02
-        self.assertIn('zero-step resolved merit', src)                           # R03
-        self.assertIn('alpha * slope', src)                                      # R05
-        self.assertIn('signed_damage_change_vs_raw_donor', src)                  # R10
-        self.assertIn('consistent_coupled_newton_r2.json', src)                  # R07
-        self.assertIn('path_integrated_established', src)                        # R06
-        self.assertIn("ts = tr <= 0.0", src)                                     # R04
-
-    def test_no_successor_pre_registration_remains(self):
-        src = SCRIPT.read_text(encoding='utf-8')
-        # the two pre-registration add-call sites must be gone (R02)
+        for text in ('F, Jcur, _, _, _ = assemble_c(uu, dd, ll, True)',
+                     'seen_states.add(sig)', 'zero-step resolved merit', 'alpha * slope',
+                     'signed_damage_change_vs_raw_donor', 'path_integrated_established',
+                     'ts = tr <= 0.0'):
+            self.assertIn(text, src)
         self.assertNotIn('seen_states.add((hashlib.sha256(np.round(x, 12)', src)
 
 
-class TestR04BranchMaskClassification(unittest.TestCase):
-    """Behavioral test of the branch-classification principle (R04): aggregate
-    counts must not mask different Gauss-point branch membership; equality-within-
-    roundoff must classify as switching, not active."""
+class TestProjectionDerivativeCallable(unittest.TestCase):
+    def test_branch_classification(self):
+        z = np.array([0.2, 0.0, 1.1, 0.5])
+        lower = np.array([0.1, 0.1, 0.1, 0.4])
+        upper = np.array([1.0, 1.0, 1.0, 0.6])
+        fixed = np.array([False, False, False, True])
+        b = projection_classify(z, lower, upper, fixed)
+        self.assertEqual(b[0], 0)  # interior/free
+        self.assertEqual(b[1], 1)  # lower-bound
+        self.assertEqual(b[2], 2)  # upper-bound
+        self.assertEqual(b[3], 3)  # fixed
 
-    def test_equal_counts_different_membership_distinguished(self):
-        def mask_bytes(active, switching):
-            return active.astype(np.uint8).tobytes() + switching.astype(np.uint8).tobytes()
-        a = np.array([True, False, True, False])
-        b = np.array([False, True, True, False])
-        s = np.array([False, False, False, False])
-        self.assertEqual(int(a.sum()), int(b.sum()))            # equal aggregate counts
-        self.assertNotEqual(mask_bytes(a, s), mask_bytes(b, s))  # different membership
+    def test_switch_points_distinguished(self):
+        z = np.array([0.5, 0.5])
+        lower = np.array([0.5, 0.5])
+        upper = np.array([1.0, 1.0])
+        fixed = np.array([False, False])
+        b = projection_classify(z, lower, upper, fixed, exact_tol=1e-12)
+        self.assertEqual(b[0], 4)
+        self.assertEqual(b[1], 4)
 
-    def test_nonsmooth_switching_vs_active(self):
-        psi_p = np.array([1.0, 1.0])
-        hb = np.array([1.0, 2.0])
-        active = psi_p > hb
-        switching = (psi_p <= hb) & (psi_p >= hb - 1e-14 * np.maximum(1.0, np.abs(psi_p)))
-        self.assertFalse(bool(active[0]))       # equality is NOT strict-active
-        self.assertTrue(bool(switching[0]))     # equality-within-roundoff IS switching
-        self.assertFalse(bool(switching[1]))    # below floor -> inactive
+    def test_projection_derivatives_interior_lower_upper_fixed(self):
+        branch = np.array([0, 1, 2, 3], dtype=np.int8)
+        d_dir = np.array([1.0, 1.0, 1.0, 1.0])
+        lam_dir = np.array([1.0, 1.0, 1.0, 1.0])
+        pd = projection_directional_derivative(branch, d_dir, np.zeros(4), 'd')
+        pl = projection_directional_derivative(branch, np.zeros(4), lam_dir, 'lam')
+        np.testing.assert_allclose(pd, [0.0, -1.0, -1.0, -1.0])
+        np.testing.assert_allclose(pl, [1.0, 0.0, 0.0, 0.0])
+
+    def test_projection_lower_switch_directional(self):
+        branch = np.array([4])
+        d_pos = np.array([1.0]); d_neg = np.array([-1.0])
+        lam_pos = np.array([1.0]); lam_neg = np.array([-1.0])
+        self.assertEqual(projection_directional_derivative(branch, d_pos, np.zeros(1), 'd')[0], 0.0)
+        self.assertEqual(projection_directional_derivative(branch, d_neg, np.zeros(1), 'd')[0], 1.0)
+        self.assertEqual(projection_directional_derivative(branch, np.zeros(1), lam_pos, 'lam')[0], 1.0)
+        self.assertEqual(projection_directional_derivative(branch, np.zeros(1), lam_neg, 'lam')[0], 0.0)
+
+    def test_directional_values_match_one_sided_finite_difference(self):
+        # Includes both switches, each side, smooth branches and fixed rows.
+        cases = [(0.5, 0.0, False), (0.0, -0.2, False),
+                 (1.0, 0.2, False), (0.0, 0.0, False),
+                 (1.0, 0.0, False), (0.5, 0.0, True)]
+        h = 1e-7
+        for d, lam, fixed in cases:
+            lo, hi = (0.5, 0.5) if fixed else (0.0, 1.0)
+            b = projection_classify(np.array([d + lam]), np.array([lo]),
+                                    np.array([hi]), np.array([fixed]), exact_tol=0)
+            def residual(dd, ll):
+                return lo - dd if fixed else np.clip(dd + ll, lo, hi) - dd
+            for variable in ('d', 'lam'):
+                for direction in (-2.0, 1.5):
+                    dd = direction if variable == 'd' else 0.0
+                    dl = direction if variable == 'lam' else 0.0
+                    actual = (residual(d + h * dd, lam + h * dl) - residual(d, lam)) / h
+                    expected = projection_directional_derivative(b, np.array([dd]), np.array([dl]), variable)[0]
+                    self.assertAlmostEqual(actual, expected, places=8)
+
+    def test_projection_upper_switch_directional(self):
+        branch = np.array([5])
+        d_pos = np.array([1.0]); d_neg = np.array([-1.0])
+        lam_pos = np.array([1.0]); lam_neg = np.array([-1.0])
+        self.assertEqual(projection_directional_derivative(branch, d_pos, np.zeros(1), 'd')[0], -1.0)
+        self.assertEqual(projection_directional_derivative(branch, d_neg, np.zeros(1), 'd')[0], 0.0)
+        self.assertEqual(projection_directional_derivative(branch, np.zeros(1), lam_pos, 'lam')[0], 0.0)
+        self.assertEqual(projection_directional_derivative(branch, np.zeros(1), lam_neg, 'lam')[0], -1.0)
+
+    def test_mixed_direction_at_both_switches(self):
+        branch = np.array([4, 4, 5, 5])
+        dd = np.array([2., -2., 2., -2.])
+        dl = np.array([-3., 3., -3., 3.])
+        np.testing.assert_array_equal(
+            projection_directional_derivative(branch, dd, dl, 'both'),
+            [-2., 3., -3., 2.])
+
+
+class TestHistoryDerivativeCallable(unittest.TestCase):
+    def test_equal_counts_do_not_hide_different_membership(self):
+        floor = np.ones(4)
+        a = history_branch_masks(np.array([2., 0., 2., 0.]), floor)[0]
+        b = history_branch_masks(np.array([0., 2., 2., 0.]), floor)[0]
+        self.assertEqual(int(a.sum()), int(b.sum()))
+        self.assertNotEqual(a.tobytes(), b.tobytes())
+
+    def test_near_floor_is_not_exact_switch(self):
+        hb = np.ones(2)
+        psi = np.array([np.nextafter(1.0, np.inf), np.nextafter(1.0, -np.inf)])
+        active, _, exact, inactive = history_branch_masks(psi, hb)
+        self.assertEqual(active.tolist(), [True, False])
+        self.assertEqual(exact.tolist(), [False, False])
+        self.assertEqual(inactive.tolist(), [False, True])
+        np.testing.assert_array_equal(history_directional_derivative(active, exact, [-2., 2.]), [-2., 0.])
+
+    def test_active_inactive_exact_switch(self):
+        psi = np.array([1.2, 0.8, 1.0])
+        hb = np.array([1.0, 1.0, 1.0])
+        active, switching, exact, inactive = history_branch_masks(psi, hb, exact_tol=1e-12, switching_tol=1e-12)
+        self.assertTrue(active[0])
+        self.assertTrue(inactive[1])
+        self.assertTrue(exact[2])
+        dpsi = np.array([2.0, 3.0, -4.0])
+        hd = history_directional_derivative(active, exact, dpsi)
+        self.assertEqual(hd[0], 2.0)
+        self.assertEqual(hd[1], 0.0)
+        self.assertEqual(hd[2], 0.0)  # max(0, -4) = 0
+
+    def test_exact_switch_positive_derivative_uses_max_zero(self):
+        active = np.array([False])
+        exact = np.array([True])
+        dpsi = np.array([5.0])
+        hd = history_directional_derivative(active, exact, dpsi)
+        self.assertEqual(hd[0], 5.0)
+
+
+class TestActualAssemblerProjectionJacobian(unittest.TestCase):
+    def test_selected_switch_jacobian_and_opposite_direction(self):
+        # A single Q4 exercises the real assembler without a Case 3 solve.
+        from scripts.validation import generate_1427139_forensics_and_figure as gf
+        nodes = {1: (0., 0.), 2: (1., 0.), 3: (1., 1.), 4: (0., 1.)}
+        model = gf.pr.build_sparse_model(nodes, {1: (1, 2, 3, 4)}, {},
+                                         {'N_RP': [1], 'N_LOWER_HOLE': [], 'N_UPPER_HOLE': []})
+        pidx = model['phase_idx']
+        u = np.zeros((4, 2)); d = np.array([0., 1., .2, 1.])
+        lam = np.array([0., 0., -.3, 0.]); lb = np.array([0., 0., 0., 1.])
+        free = np.arange(8); hq = np.zeros((1, 4)); ht = np.zeros(0)
+        def assemble(dd):
+            return gf._assemble_monolithic(model, u, dd, lam, lb, hq, ht, free, pidx)
+        f, jac, _, _, _ = assemble(d)
+        # At exact switches the real assembler selects its free branch.
+        np.testing.assert_array_equal(jac[12:16, 8:12].diagonal(), [0., 0., -1., -1.])
+        np.testing.assert_array_equal(jac[12:16, 12:16].diagonal(), [1., 1., 0., 0.])
+        direction = np.array([1., -1., .5, .5])
+        h = 1e-7
+        fd = (assemble(d + h * direction)[0][12:16] - f[12:16]) / h
+        selected = jac[12:16, 8:12] @ direction
+        np.testing.assert_allclose(fd, selected, atol=1e-8, rtol=0.)
+        # A direction entering the clamped branch has another valid directional
+        # derivative but must not authenticate the selected free Jacobian.
+        other = np.array([-1., 1., 0., 0.])
+        fd_other = (assemble(d + h * other)[0][12:16] - f[12:16]) / h
+        self.assertGreater(np.max(np.abs(fd_other - jac[12:16, 8:12] @ other)), .5)
+
+
+class TestTwoHOneSidedAcceptance(unittest.TestCase):
+    def _row(self, h, branch_stable, one_sided, gate_pass):
+        return {'h': h, 'branch_stable': branch_stable, 'one_sided': one_sided, 'gate_pass': gate_pass}
+
+    def test_two_distinct_h_pass_accepted(self):
+        rows = [self._row(1e-3, False, True, True),
+                self._row(1e-4, False, True, True)]
+        self.assertTrue(two_h_one_sided_acceptance(rows))
+
+    def test_single_h_rejected(self):
+        rows = [self._row(1e-3, False, True, True)]
+        self.assertFalse(two_h_one_sided_acceptance(rows))
+
+    def test_two_h_too_close_rejected(self):
+        rows = [self._row(1e-3, False, True, True),
+                self._row(9e-4, False, True, True)]
+        self.assertFalse(two_h_one_sided_acceptance(rows))
 
 
 if __name__ == '__main__':
