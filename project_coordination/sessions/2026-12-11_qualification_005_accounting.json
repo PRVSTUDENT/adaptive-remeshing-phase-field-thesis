@@ -11,9 +11,14 @@
     "repair_batch_source_commit":  "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
     "repair_batches_authorized":  1,
     "repair_batches_consumed":  1,
+    "review005_remaining":  {
+                                "additional_repair_batches":  0,
+                                "suite_invocations":  0,
+                                "test_process_wall_seconds":  338.50559
+                            },
     "review_id":  "HND-METHODC-CASE3-LOCAL-QUALIFICATION-FAILURES-20261211-005",
     "runner_limit_note":  "Existing runner constants reflect review 003; coordinator independently enforces stricter review 005 limits: max 3 suites, 360 cumulative seconds, 180 per suite and 2700 total seconds. Ignore runner remaining_after fields computed against review 003.",
-    "status":  "SYNTHETIC_QUALIFICATION_PASS_PENDING_LOCAL_RELEASE_REVIEW",
+    "status":  "OPEN",
     "suite_invocations":  [
                               {
                                   "command":  [
@@ -72,14 +77,14 @@
                                   "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
                                   "stdout_path":  "project_coordination/sessions/qualification_005_evidence\\invocation_01_stdout.txt",
                                   "stdout_sha256":  "d8de304a4fbf4c97970ff7d62e4e0f7fdce5555d233f9cd28105636f55f90a04",
+                                  "target_interpreter":  "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe 3.13.5",
                                   "termination":  "COMPLETED",
                                   "verified_counts":  {
-                                                          "passed":  100,
                                                           "failed":  0,
+                                                          "passed":  100,
                                                           "skipped":  6,
                                                           "subtests_passed":  18
-                                                      },
-                                  "target_interpreter":  "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe 3.13.5"
+                                                      }
                               },
                               {
                                   "command":  [
@@ -129,20 +134,68 @@
                                   "stderr_sha256":  "4e9552537c296fdf934deca6e07831fee717965c29f58ff34a3788f56d89a940",
                                   "stdout_path":  "project_coordination/sessions/qualification_005_evidence\\invocation_02_stdout.txt",
                                   "stdout_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                                  "target_interpreter":  "WSL Ubuntu /usr/bin/python3 3.12.3",
                                   "termination":  "COMPLETED",
                                   "verified_counts":  {
-                                                          "passed":  6,
-                                                          "failed":  0,
                                                           "errors":  0,
+                                                          "failed":  0,
+                                                          "passed":  6,
                                                           "skipped":  0
+                                                      }
+                              },
+                              {
+                                  "command":  [
+                                                  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                                                  "-NoProfile",
+                                                  "-ExecutionPolicy",
+                                                  "Bypass",
+                                                  "-File",
+                                                  "tests/unit/test_agy_watchdog.ps1"
+                                              ],
+                                  "cwd":  "D:\\Master thesis\\Adaptive remeshing",
+                                  "dependency_versions":  {
+                                                              "matplotlib":  "3.10.9",
+                                                              "numpy":  "2.3.1",
+                                                              "pytest":  "9.1.1",
+                                                              "scipy":  "1.16.2"
+                                                          },
+                                  "elapsed_seconds":  5.887816,
+                                  "ended_utc":  "2026-12-11T13:47:36.220469+00:00",
+                                  "git_commit":  "646a616d5262db0b329264fe255c1354e1f9119f",
+                                  "interpreter":  {
+                                                      "executable":  "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                                                      "version":  "Python 3.13.5"
+                                                  },
+                                  "operation_id":  "METHOD-C-CASE3-TARGETED-LOCAL-QUALIFICATION-20261211-005",
+                                  "pytest_summary":  null,
+                                  "remaining_after":  {
+                                                          "remaining_operation_seconds":  5001.207725,
+                                                          "remaining_suite_invocations":  3,
+                                                          "remaining_test_wall_seconds":  578.50559
                                                       },
-                                  "target_interpreter":  "WSL Ubuntu /usr/bin/python3 3.12.3"
+                                  "returncode":  0,
+                                  "review_id":  "HND-METHODC-CASE3-LOCAL-QUALIFICATION-FAILURES-20261211-005",
+                                  "sequence":  3,
+                                  "source_sha256":  {
+                                                        "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/qualification_runner.py":  "84df810442300a5e89f0de943a2cd9efafb9c630bc67afaaf383e870708cd234",
+                                                        "scripts/validation/Invoke-BoundedAgyProcess.ps1":  "23eb7118aa93e969e4a1b74e324212fafcbae317d41c0d6d4bb9ef1ff0158761",
+                                                        "tests/unit/test_agy_watchdog.ps1":  "7cbdb7b5af2cc36c5517f6abe8230ea30d1064e30ba7ca3061fa9ef7bcb922e8"
+                                                    },
+                                  "started_utc":  "2026-12-11T13:47:30.328564+00:00",
+                                  "status":  "COMPLETED_ACCOUNTED",
+                                  "stderr_path":  "project_coordination/sessions/qualification_005_evidence\\invocation_03_stderr.txt",
+                                  "stderr_sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                                  "stdout_path":  "project_coordination/sessions/qualification_005_evidence\\invocation_03_stdout.txt",
+                                  "stdout_sha256":  "16cc52903a6ab74709c9c89584ab614fa73d850824af1732dffad8a0440d06a9",
+                                  "termination":  "COMPLETED",
+                                  "verified_counts":  {
+                                                          "suite":  "existing Windows watchdog bounded timeout/output",
+                                                          "passed":  1,
+                                                          "failed":  0
+                                                      },
+                                  "target_interpreter":  "Windows PowerShell 5.1.26100.10147"
                               }
                           ],
-    "test_process_wall_seconds":  15.606594,
-    "review005_remaining":  {
-                                "suite_invocations":  1,
-                                "test_process_wall_seconds":  344.393406,
-                                "additional_repair_batches":  0
-                            }
+    "test_process_wall_seconds":  21.49441,
+    "third_suite_justification":  "Targeted confirmation of existing Windows process watchdog proposed for the local physical diagnostic; mandatory WSL tests exercised a different POSIX launcher."
 }
