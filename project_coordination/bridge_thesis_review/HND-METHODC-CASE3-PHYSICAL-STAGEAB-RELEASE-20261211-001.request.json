@@ -1,0 +1,32 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PHYSICAL-STAGEAB-RELEASE-20261211-001",
+  "task_id": "METHOD-C-CASE3-PHYSICAL-STAGEAB-RELEASE-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "403382fb185d776db66d6bc2aa764c2540af2bfb",
+  "title": "Request the separately authenticated physical Case 3 Stage A/B release after operation 012 readiness",
+  "evidence": {
+    "readiness_report": "project_coordination/sessions/2026-12-11_minimal_physical_readiness_012.md",
+    "ledger": "project_coordination/sessions/qualification_012_evidence/operation_012_ledger.json",
+    "release_manifest": "project_coordination/local_execution/METHOD-C-CASE3-LOCAL-STAGEAB-20261211-001.release-manifest.json",
+    "helper": "scripts/validation/Invoke-BoundedAgyProcess.ps1",
+    "helper_sha256": "cf7978b3cc3111734b132a202548faa1c412c84fa7c55c0b5098f56ab3a28876",
+    "wrapper_sha256": "466e2fa1c5f57f2df6f75fa1679f93ee4a0135000f212a2b07216b98261f88cf",
+    "suite_001_stdout": "project_coordination/sessions/qualification_012_evidence/suite_001.stdout.txt",
+    "suite_002_stdout": "project_coordination/sessions/qualification_012_evidence/suite_002.stdout.txt",
+    "suite_003_stdout": "project_coordination/sessions/qualification_012_evidence/suite_003.stdout.txt"
+  },
+  "facts": "Operation METHOD-C-CASE3-MINIMAL-PHYSICAL-READINESS-20261211-012 completed. F02B is closed: the helper launches the child via CreateProcess with CREATE_SUSPENDED, assigns it to the kill-on-close Job Object before any code runs, then resumes. All three synthetic suites pass (28 wrapper checks, abrupt-parent containment, helper regression). The prior review policy-hash discrepancy is recorded (correct policy sha D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80). The physical Stage A/B release manifest is prepared against numerical commit 97f8c363f and the immutable increment-15 donor (job 1427568). The requested operation is one bounded physical Stage A/B derivative-verification diagnostic: increment 15 to 16, maximum 600 s, 200 assemblies, 500 phase iterations, batch 128, zero Stage C coupled solves, zero Abaqus, zero PBS. No physical computation has been executed to date.",
+  "current_source_findings": "Wrapper binding (F01), strict evidence authentication (F03), Job Object configuration (F02A), and creation-time containment (F02B) are all resolved and covered by passing synthetic tests. The remaining prerequisites for physical execution are: a dispatcher-signed release receipt for the exact operation, pinned interpreter and dependency closure, and fresh prelaunch verification of the immutable donor/deck/UEL hashes.",
+  "request": "Independently authorize ONE bounded physical Case 3 Stage A/B derivative-verification attempt via the existing qualified numerical source and immutable increment-15 donor, under the limits in the release manifest (1 attempt, 600 s, 200 assemblies, 500 phase iterations, batch 128, zero Stage C, zero Abaqus, zero PBS). State the exact authenticated release conditions and any remaining gates before the physical launch. Do not authorize Stage C, Abaqus, or PBS. Return exactly one JSON-fenced review; master_goal_status OPEN.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected and verified local execution path can now be released for the single physical Case 3 Stage A/B derivative verification at increment 16, establishing the first physical Jacobian evidence without further infrastructure development.",
+    "expected_numerical_result": "One authenticated, bounded physical Stage A/B diagnostic producing STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW (or a terminal fail/timeout/interruption classification) with zero Stage C solves, zero Abaqus, and zero PBS, against the qualified numerical source and immutable increment-15 donor.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
