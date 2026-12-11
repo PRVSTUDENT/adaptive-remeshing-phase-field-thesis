@@ -48,19 +48,58 @@ def authenticate_diagnostic_evidence(attempt):
     manifest = attempt / 'increment16_1427568_consistent_coupled_newton_r3_manifest.json'
     result = json.loads(evidence.read_text(encoding='utf-8'))
     proof = json.loads(manifest.read_text(encoding='utf-8'))
-    if (proof.get('evidence_json_sha256', '').lower() != sha(evidence)
-            or result.get('status') != 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW'
-            or result.get('stage_c_executed') is not False
-            or result.get('coupled_linear_solves_used') != 0
-            or type(result.get('assembly_calls_used')) is not int
-            or not 0 <= result['assembly_calls_used'] <= 200
-            or result.get('immutable_inputs_unchanged_final') is not True
-            or result.get('committed_history_immutable_final') is not True
-            or (result.get('preflight') or {}).get('phase_pass') is not True
-            or (result.get('jacobian_verification') or {}).get('directional_fd_pass') is not True
-            or (result.get('jacobian_verification') or {}).get('residual_equivalence_pass') is not True):
-        raise ValueError('Missing, inconsistent or non-passing Stage A/B evidence')
+    jv = result.get('jacobian_verification') or {}
+    pf = result.get('preflight') or {}
+    if proof.get('evidence_json_sha256', '').lower() != sha(evidence):
+        raise ValueError('Evidence/manifest hash disagreement')
+    mandatory = {
+        'status': 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW',
+        'stage_c_executed': False,
+        'coupled_linear_solves_used': 0,
+        'immutable_inputs_unchanged_final': True,
+        'committed_history_immutable_final': True,
+    }
+    for key, expected in mandatory.items():
+        if result.get(key) != expected:
+            raise ValueError('Missing or inconsistent mandatory field: ' + key)
+    assembly = result.get('assembly_calls_used')
+    if type(assembly) is not int or not 0 <= assembly <= 200:
+        raise ValueError('Assembly accounting out of bounds')
+    # Phase-preflight accounting within the 500-iteration budget.
+    preflight_solves = pf.get('preflight_solves_used')
+    if type(preflight_solves) is not int or not 0 <= preflight_solves <= 500:
+        raise ValueError('Phase-preflight accounting out of bounds')
+    # Predecessor reproduction: fixed-quadratic identity match and phase pass.
+    if pf.get('identities_match') is not True or pf.get('phase_pass') is not True:
+        raise ValueError('Predecessor reproduction not established')
+    if jv.get('directional_fd_pass') is not True or jv.get('residual_equivalence_pass') is not True:
+        raise ValueError('Jacobian directional or residual-equivalence gate not passed')
+    # Complete Jacobian block coverage gate: every required block must be nonzero.
+    coverage = jv.get('nonzero_selected_block_coverage') or {}
+    required_coverage = jv.get('required_nonzero_selected_block_coverage') or []
+    if required_coverage and not all(coverage.get(k) for k in required_coverage):
+        raise ValueError('Jacobian block coverage gate not satisfied')
     return result['status']
+
+
+def _terminate_child_group(child):
+    """Terminate and reap the child process group on parent interruption.
+
+    A live process group is signalled first with SIGTERM and, if it does not exit
+    promptly, with SIGKILL; the direct child is always reaped so no zombie remains.
+    """
+    try:
+        os.killpg(child.pid, signal.SIGTERM)
+    except (ProcessLookupError, PermissionError):
+        return
+    try:
+        child.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+        child.wait()
 
 
 def main():
@@ -128,6 +167,13 @@ def main():
                 os.killpg(child.pid, signal.SIGKILL)
                 child.wait()
                 result.update(status='FAIL_EXECUTION_LIMIT', reason='PROCESS_WATCHDOG')
+            except KeyboardInterrupt:
+                # OS interruption of the parent is distinct from a successful
+                # terminal diagnostic: terminate and reap the child group and
+                # record an explicit INTERRUPTED status before re-raising.
+                _terminate_child_group(child)
+                result.update(status='INTERRUPTED', reason='PARENT_OS_INTERRUPTION')
+                raise
     except Exception as exc:
         result['status'] = 'FAIL_CHILD_OR_EVIDENCE'
         result['error'] = repr(exc)

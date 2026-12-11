@@ -1,0 +1,405 @@
+{
+  "bridge_handoff_id": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+  "status": "OK",
+  "copied_at": "2026-12-11T06:54:12.199Z",
+  "response_chars": 32755,
+  "transport": "LIVE_PAD_BRIDGE_OK_ID_MATCHED",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+  "task_id": "METHOD-C-CASE3-PINNED-NEWTON-20261211",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256_verified": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256_verified": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "approval_scope": "TARGETED_FINAL_SOFTWARE_QUALIFICATION_AND_PINNED_RUNTIME_PREPARATION_ONLY",
+  "master_goal_status": "OPEN",
+  "raw_response_sha256": "69BD112328AEB6B84AE3DB64A194AA56788E59FE7C65DD6A7F46E346E78A0043",
+  "raw_archive_path": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/archive/original_bytes_20261211_065412_HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002.json",
+  "validated_at_utc": "2026-12-11T11:57:00.610220+00:00",
+  "inner_review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+    "task_id": "METHOD-C-CASE3-PINNED-NEWTON-20261211",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+    "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+    "reviewed_commit": "bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14",
+    "decision": "APPROVE",
+    "action": "DIAGNOSE",
+    "approval_scope": "TARGETED_FINAL_SOFTWARE_QUALIFICATION_AND_PINNED_RUNTIME_PREPARATION_ONLY",
+    "review_summary": "Substantial software progress is independently confirmed. All six archived suite records were retrieved. The two remaining failing tests are attributable to a pre-existing inconsistency between the legacy Method C fixture and its historical resource-policy expectations, not a newly introduced Python-adapter regression. This is established by comparison with the pre-adapter commit f6b08fffb8954f17ac28cc75cdb095ba76432bd0. Correct the fixture expectations without changing the historical Abaqus production resource policy. Mathematical qualification has advanced materially, including actual Q4/T3 assembly, history switching, signed projection derivatives and selected-Jacobian comparison. Nevertheless, several targeted qualification and deployment gaps remain. Approve one additional bounded software-qualification operation focused exclusively on removing these remaining blockers. No physical Stage A/B re-authorization or PBS submission authorization is granted.",
+    "review_provenance": {
+      "transport": "USER_SUPPLIED_REVIEW_PACKET",
+      "dispatcher_attested": false,
+      "reviewed_commit_independently_retrieved": true,
+      "all_six_test_evidence_records_independently_retrieved": true,
+      "pre_adapter_source_independently_compared": true,
+      "tests_independently_executed": false,
+      "canonical_hashes": "Echoed from the supplied packet; deployed byte identities remain subject to controller verification.",
+      "restriction": "Archive this response under its actual provenance. User permission to use PAD does not authenticate either PAD runtime, a completed transaction or a signed review receipt."
+    },
+    "evidence": [
+      {
+        "id": "E01",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Retrieved all six test records. The recorded outcomes are 26 passed; 27 passed; five Linux unittest tests passed; 48 passed and two failed; 77 passed, two failed and four skipped; and finally 78 passed, two failed, four skipped and eight subtests passed. The archived reports establish recorded test outcomes, not independent test execution by this reviewer.",
+        "source_directory": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/tree/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/results/validation/pinned_newton_software_qualification_20261211"
+      },
+      {
+        "id": "E02",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The failing tests are ExecutionGateTests.test_mpi_resource_expansion_denied and ExecutionGateTests.test_memory_expansion_denied. Their mutations are respectively 16 CPUs and 32 GB. Both fail because the expected ValueError is not raised."
+      },
+      {
+        "id": "E03",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The fixture loads the historical Package 49 METHOD_C_STAGE_C1_1_AUTHORIZATION.json manifest. Its batch_name is MODE1_METHOD_C_STAGE_C1_1, adapter mode1-qualified-batch-v2 and technical_stage C1-1. Consequently it enters the Method C demo resource classification.",
+        "source": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/models/pandey_kumar_mode1/49_method_c_stage_c1_1_nonmatching_transfer/METHOD_C_STAGE_C1_1_AUTHORIZATION.json"
+      },
+      {
+        "id": "E04",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "At both the reviewed commit and the pre-adapter commit f6b08fffb8954f17ac28cc75cdb095ba76432bd0, is_method_c_demo permits CPUs in (1, 8, 16), memory up to 48 GB and walltime up to 72 hours. The same two failing test mutations also exist in the pre-adapter test source. The inconsistency therefore predates the new Python adapter. The historical tests have not been independently executed at the old commit.",
+        "sources": [
+          "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f6b08fffb8954f17ac28cc75cdb095ba76432bd0/scripts/hpc/mode1_execution_gate.py",
+          "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/f6b08fffb8954f17ac28cc75cdb095ba76432bd0/tests/unit/test_mode1_execution_gate.py"
+        ]
+      },
+      {
+        "id": "E05",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The projection helper now uses exact equality for mathematical switch classification and validates array shapes, finite values and bound ordering. The signed lower and upper switching formulas are correct. One-sided acceptance explicitly requires plus_matches_selected_branches."
+      },
+      {
+        "id": "E06",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The regression suite now calls the actual assembler on artificial Q4 and T3 models. It includes smooth coupled-block comparisons, residual equivalence, Kdu suppression with maximized trial history and exact history-switch tests with compatible and incompatible perturbations. A real Q4 projection-switch test distinguishes the selected free Jacobian from the alternate clamped directional derivative.",
+        "source": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/tests/unit/test_1427568_consistent_newton_regression.py"
+      },
+      {
+        "id": "E07",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "Stage B now constrains damage and multiplier perturbation signs at exact projection switches, records base/positive/negative branch signatures, compares against the assembled Jacobian and requires nonzero coupling-block coverage. These are substantive corrections. Physical branch coverage remains unestablished."
+      },
+      {
+        "id": "E08",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The Linux suite records successful tests for normal child execution, duplicate attempt rejection, missing or malformed evidence rejection, nonzero child exit, immutable-input mutation and watchdog termination of a descendant process group. Four launcher tests are skipped in the later Windows integration runs; their Linux results must be retained separately."
+      },
+      {
+        "id": "E09",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "require_python_review invokes the existing approved_review implementation, which recomputes the review packet and verifies archived receipt provenance. The Python-specific binding additionally checks explicit consumed-attempt re-authorization, goal, task, reviewed commit, manifest digest, immutable inputs, Stage A/B limits and exact 1 CPU/16 GB/four-hour resources. This is a meaningful fail-closed improvement.",
+        "sources": [
+          "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/scripts/hpc/mode1_execution_gate.py",
+          "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bdc681fbf9d8dc77d0690108a74a1e7b0cbf3c14/scripts/controller/review_dispatcher.py"
+        ]
+      },
+      {
+        "id": "E10",
+        "status": "DIRECTLY_VERIFIED",
+        "finding": "The launcher now validates the diagnostic evidence hash and several scientific result predicates before returning success. The placeholder rejection sentinel remains active."
+      },
+      {
+        "id": "E11",
+        "status": "REPORTED_ONLY",
+        "finding": "Zero production Case 3 assemblies, Stage C iterations, coupled solves, Abaqus executions and PBS submissions occurred during this software operation. Cumulative PBS submissions remain 138."
+      },
+      {
+        "id": "E12",
+        "status": "MISSING",
+        "finding": "No authenticated final remote runtime checkout, complete dynamic dependency closure, exact deployed remote preflight identity, final executable manifest or independently approved Stage A/B release exists in the retrieved evidence."
+      }
+    ],
+    "disposition_of_previous_findings": {
+      "signed_projection_derivative": "SOFTWARE_CORRECTION_ACCEPTED",
+      "exact_projection_switch_classification": "SOFTWARE_CORRECTION_ACCEPTED",
+      "immutable_history_floor": "SOURCE_PRESERVATION_ACCEPTED",
+      "actual_Q4_T3_assembler_tests": "PARTIAL_SYNTHETIC_QUALIFICATION_ACCEPTED",
+      "selected_projection_jacobian_directions": "SOURCE_IMPROVEMENT_ACCEPTED",
+      "selected_displacement_history_jacobian_directions": "REQUIRES_TARGETED_COMPLETION",
+      "independent_watchdog": "PARTIAL_LINUX_SYNTHETIC_QUALIFICATION_ACCEPTED",
+      "python_review_binding": "PARTIAL_SOFTWARE_QUALIFICATION_ACCEPTED",
+      "legacy_abaqus_resource_failures": "PRE_EXISTING_FIXTURE_POLICY_INCONSISTENCY",
+      "remote_execution_release": "NOT_QUALIFIED",
+      "physical_stage_ab": "NOT_AUTHORIZED",
+      "stage_c": "NOT_AUTHORIZED"
+    },
+    "gaps": [
+      {
+        "id": "G01",
+        "severity": "TARGETED_FIXTURE_CORRECTION",
+        "finding": "The two legacy resource tests assert rejection of values that fall inside the established Method C demo policy.",
+        "required_correction": "Do not narrow or expand the existing Abaqus production resource gate to make these tests pass. Correct the historical demo negative fixtures to exceed their actual permitted bounds, for example 17 CPUs and 49 GB. Add or retain separate non-demo fixture tests proving the generic one-CPU and 16-GB limits. Add explicit positive legacy-demo coverage and explicit Python-adapter rejection of resources outside its exact reviewed allocation. Preserve all original failed test records. Document this as fixture-policy reconciliation, not suppression of regression failures.",
+        "production_gate_change_authorized": false
+      },
+      {
+        "id": "G02",
+        "severity": "BLOCKING_BEFORE_PHYSICAL_QUALIFICATION",
+        "finding": "Stage B now constructs branch-compatible projection directions, but displacement directions remain seeded random vectors. A direction crossing any selected history or volumetric-split branch is rejected. Requiring every such random direction to pass can therefore reproduce the previous structural qualification bottleneck.",
+        "required_correction": "Construct deterministic displacement directions compatible with the selected history and volumetric-split tangent at the current base state. At exact history equality with the inactive selected branch, enforce Dpsi_plus <= 0. Respect the free mechanical DOF map and prescribed boundary conditions. Do not assume that simply negating the complete displacement vector is compatible after restricting it to free DOFs. A direction-selection procedure based on local directional inequalities is acceptable if needed. Verify it first on small synthetic mixed active/inactive models. Do not execute it on the production Case 3 model under this software-only approval."
+      },
+      {
+        "id": "G03",
+        "severity": "BLOCKING_BEFORE_PHYSICAL_QUALIFICATION",
+        "finding": "The full branch signature combines actual assembler branch membership with an additional near-history-switch diagnostic flag. Equality of this complete signature is a conservative sufficient condition, but its diagnostic proximity component can reject perturbations that preserve the selected generalized derivative.",
+        "required_correction": "Separate selected mathematical branch identity from diagnostic near-switch proximity. Retain both in evidence, but establish compatibility using the actual selected constitutive, history and projection branches. Confirm exact-switch orientation and analytical derivative consistency. A failed proximity match alone must not be described as proof of an incorrect Jacobian. Preserve INCONCLUSIVE where meaningful compatible coverage cannot be established."
+      },
+      {
+        "id": "G04",
+        "severity": "BLOCKING_BEFORE_PHYSICAL_QUALIFICATION",
+        "finding": "The nonzero coverage list contains Kuu, Kud, Kdu, Kdd and P_lambda, but does not explicitly require P_d or the phase-equation multiplier block when those blocks are applicable and nonzero. Also, the smooth actual-assembler test compares complete concatenated residual vectors, allowing a large mechanical block to dominate the error scale of a smaller coupling block.",
+        "required_correction": "Apply the established relative 1e-5 and absolute near-zero 1e-9 checks blockwise in the actual callable assembler tests. Include explicit coverage of P_d, P_lambda and the phase-equation multiplier identity block, alongside Kuu, Kud, Kdu and Kdd. For structurally zero or inapplicable blocks, provide explicit structural-zero evidence rather than demanding artificial nonzero values. Include a mixed-state test with clamped and free phase rows and both strict active and strict inactive history states. Exercise the volumetric split at tr=0 and on both sides using appropriate selected-branch directions."
+      },
+      {
+        "id": "G05",
+        "severity": "BLOCKING_BEFORE_PHYSICAL_QUALIFICATION",
+        "finding": "The current qualification gate combines every generated direction through a global AND condition. An incompatible exploratory direction can therefore veto otherwise meaningful verified coverage even when the incompatibility is expected from the piecewise equations.",
+        "required_correction": "Predeclare mandatory qualification directions and separate intentionally incompatible negative-control directions. Mandatory compatible directions must satisfy all applicable numerical tolerances. Negative controls must be shown not to authenticate the selected Jacobian; they must never contribute positive coverage. Record incompatible or unavailable mandatory directions and return INCONCLUSIVE if sufficient coverage is missing. Do not silently drop unexplained finite-difference failures. Preserve the 200-assembly future physical budget."
+      },
+      {
+        "id": "G06",
+        "severity": "BLOCKING_BEFORE_EXECUTION_RELEASE",
+        "finding": "The launcher evidence authenticator checks several important predicates, but does not currently enforce every terminal counter and completion identity needed to distinguish a complete Stage A/B result from incomplete evidence. The watchdog tests also do not yet establish runtime-source mutation rejection and parent interruption handling.",
+        "required_correction": "Require valid attempt identity, consistent terminal diagnostic and manifest status, final hash agreement, actual phase-preflight accounting within 500 iterations, assembly accounting within 200, zero Stage C and coupled Newton activity, immutable history and inputs, predecessor reproduction and the complete Jacobian coverage gate. Do not accept missing mandatory fields. Test runtime-source mutation, failed child launch, interrupted parent waiting and evidence finalization failures with harmless fixtures. Ensure a live child process group is terminated and the direct child reaped if parent waiting fails. Distinguish an operating-system interruption from a successful terminal diagnostic. Do not promise durable evidence where the operating system prevents all writes."
+      },
+      {
+        "id": "G07",
+        "severity": "BLOCKING_BEFORE_EXECUTION_RELEASE",
+        "finding": "The new exact-binding tests use a synthetic replacement approved_review implementation. These tests are valuable for field validation but do not by themselves establish real dispatcher receipt freshness, signature authentication or replay resistance for the Python operation.",
+        "required_correction": "Exercise the actual dispatcher receipt-verification and once-only reservation path using isolated synthetic keys and fixtures. Demonstrate rejection of stale, mismatched and replayed authorization; software-only approval; changed manifest or runtime commit; changed inputs; wrong operation identity; and expanded CPU, memory, walltime or execution mode. Confirm that prepare, dependency_error and reserve cannot produce a second physical authorization from one reviewed attempt. Do not use real credentials or submit scheduler jobs."
+      },
+      {
+        "id": "G08",
+        "severity": "BLOCKING_BEFORE_EXECUTION_RELEASE",
+        "finding": "The remote scratch9 preflight deployment identity remains unresolved. The older review draft describes a controller that deploys the current local preflight script only for scratchtemp paths. A remote pre-existing script cannot be assumed identical.",
+        "required_correction": "Select one exact supported deployment path and authenticate the reviewed controller and remote preflight bytes. Prefer an existing supported deployment mechanism over additional custom infrastructure. Any indispensable deployment correction must be additive, synthetic-tested and preserve the existing Abaqus execution behavior. Do not proceed to live execution preflight while the placeholder sentinel is active."
+      },
+      {
+        "id": "G09",
+        "severity": "BLOCKING_BEFORE_EXECUTION_RELEASE",
+        "finding": "The complete pinned runtime closure and interpreter identity are still unestablished. Earlier guarded fetch timed out and the requested object was subsequently reported absent.",
+        "required_correction": "Reconcile the previous fetch outcome with read-only remote checks. If no operation is still pending, prepare the exact reviewed detached checkout through the established guarded mechanism and an explicitly registered staging operation. Do not blindly replay a timed-out operation. Authenticate the interpreter executable, Python/module versions, loaded third-party package locations, dynamic orchestrator sources and non-Git data dependencies. Pin only the final candidate source. Do not modify the existing shared HPC checkout or execute the production diagnostic."
+      },
+      {
+        "id": "G10",
+        "severity": "BLOCKING_BEFORE_EXECUTION_RELEASE",
+        "finding": "The two PAD runtime identities remain ambiguous. The present user-supplied packet does not establish dispatcher-attested provenance.",
+        "required_correction": "Reconcile existing runtime and transaction identities before any automated publication. Use exactly one verified consumer. Do not restart, replay or duplicate ambiguous requests. If verified automated transport is unavailable, preserve manual scientific review evidence under its real provenance and report the remaining execution-authentication blocker. Do not alter the execution controller to treat pasted JSON as a signed dispatcher receipt."
+      }
+    ],
+    "test_accounting": {
+      "previous_consolidated_allowance": {
+        "maximum_suite_executions": 6,
+        "consumed_suite_executions": 6,
+        "recorded_total_wall_seconds": 28.29,
+        "remaining_suite_executions": 0,
+        "disposition": "CLOSED_PRESERVED"
+      },
+      "earlier_unconfirmed_invocations_preserved": true,
+      "physical_stage_ab_attempts_remaining": 0,
+      "new_allowance_is_additive": true,
+      "reset_historical_counters": false
+    },
+    "authorized_operation": {
+      "operation_id": "METHOD-C-CASE3-PINNED-NEWTON-FINAL-SYNTHETIC-QUALIFICATION-20261211",
+      "maximum_repair_batches": 1,
+      "maximum_test_suite_executions": 8,
+      "maximum_cumulative_test_wall_seconds": 900,
+      "maximum_wall_seconds_per_suite": 180,
+      "maximum_total_software_operation_wall_seconds": 5400,
+      "maximum_parallel_test_suite_executions": 1,
+      "maximum_full_case3_residual_assemblies": 0,
+      "maximum_full_case3_jacobian_assemblies": 0,
+      "maximum_full_case3_mechanical_solves": 0,
+      "maximum_full_case3_phase_solves": 0,
+      "maximum_physical_stage_ab_attempts": 0,
+      "maximum_stage_c_iterations": 0,
+      "maximum_coupled_newton_solves": 0,
+      "maximum_abaqus_executions": 0,
+      "maximum_new_pbs_submissions": 0,
+      "execution_owner": "One registered exclusive write owner, preferably Codex after ownership reconciliation.",
+      "scope": "Targeted completion of remaining software qualification gaps G01-G10. Do not reopen already accepted mathematical corrections without a concrete regression finding. Multiple routine edits within this single repair batch are permitted. Separate review requests between permitted test invocations are unnecessary.",
+      "allowed_write_scope": [
+        "scripts/validation/coupled_newton_derivative_verification.py",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "scripts/validation/generate_1427139_forensics_and_figure.py only for necessary import-safe testability and derivative-verification instrumentation",
+        "tests/unit/test_1427568_consistent_newton_regression.py",
+        "tests/unit/test_mode1_execution_gate.py for fixture-policy reconciliation and additive regression coverage",
+        "tests/unit/test_mode1_python_newton_safety.py",
+        "tests/unit/test_review_dispatcher.py for additive synthetic authorization coverage",
+        "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/",
+        "scripts/hpc/mode1_execution_gate.py for Python-specific fail-closed corrections only",
+        "scripts/hpc/preflight_package49_authorization.py for indispensable additive Python-runtime verification only",
+        "scripts/hpc/Invoke-Mode1Execution.ps1 for indispensable additive deployment corrections only",
+        "Applicable coordination records, review drafts and new attempt-specific synthetic evidence"
+      ],
+      "forbidden_changes": [
+        "Frozen production UEL, INP and donor state",
+        "Original physical residual definitions and material parameters",
+        "Immutable H15 floor",
+        "Physical or diagnostic tolerance relaxation",
+        "Historical Abaqus resource-policy modification to satisfy incorrect fixtures",
+        "Removing or bypassing the placeholder rejection sentinel",
+        "Removing or weakening dispatcher authentication",
+        "Broad unrelated controller refactoring",
+        "Modification of shared HPC checkout",
+        "Historical evidence alteration",
+        "Counter reset",
+        "Concurrent agent write ownership",
+        "Method A optimization or unrelated benchmark work"
+      ]
+    },
+    "recommended_test_execution_order": [
+      {
+        "suite": 1,
+        "scope": "Legacy fixture-policy reconciliation and exact Python-resource regression tests",
+        "completion": "Both historical fixture failures resolved without changing existing Abaqus production resource behavior. Positive and negative cases cover the correct policy branches."
+      },
+      {
+        "suite": 2,
+        "scope": "Selected-Jacobian verification and deterministic compatible direction generation",
+        "completion": "Actual synthetic Q4/T3 tests establish blockwise accuracy, strict active/inactive and exact-switch history behavior, projection orientations, multiplier identity, volumetric split and appropriate incompatible-direction rejection."
+      },
+      {
+        "suite": 3,
+        "scope": "Linux watchdog and terminal-evidence qualification",
+        "completion": "All applicable watchdog tests execute rather than skip, including runtime-source mutation, malformed terminal counters, interruption, failed launch, descendant termination and final artifact integrity."
+      },
+      {
+        "suite": 4,
+        "scope": "Actual dispatcher and Python-adapter authorization integration",
+        "completion": "Missing, stale, mismatched, replayed and software-only review evidence is rejected. Exact operation and manifest binding and once-only reservation behavior pass."
+      },
+      {
+        "suite": 5,
+        "scope": "Remote preflight deployment and runtime-authentication synthetic tests",
+        "completion": "Wrong script identity, wrong checkout, incomplete runtime closure and altered inputs fail closed without contacting the real scheduler."
+      },
+      {
+        "suite": 6,
+        "scope": "Consolidated integration regression against final candidate source",
+        "completion": "All required relevant tests pass. Platform-specific skips are matched to successful execution of the same final test source under the supported Linux environment."
+      },
+      {
+        "suite": 7,
+        "scope": "Reserved targeted correction",
+        "completion": "Use only if necessary to resolve a defect identified within this qualification batch."
+      },
+      {
+        "suite": 8,
+        "scope": "Reserved final regression",
+        "completion": "Use only if the final candidate changes after the consolidated integration regression. No unnecessary invocation."
+      }
+    ],
+    "immutable_constraints": {
+      "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "committed_increment15_donor_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "preserve_all_eight_registered_input_hashes": true,
+      "preserve_original_residual_definitions": true,
+      "preserve_immutable_H15": true,
+      "preserve_unsymmetric_tangent": true,
+      "diagnostic_residual_threshold": 1e-12,
+      "production_stationarity_tolerance": 1e-06,
+      "production_feasibility_tolerance": 1e-07,
+      "finite_difference_relative_tolerance": 1e-05,
+      "finite_difference_absolute_near_zero_tolerance": 1e-09,
+      "finite_difference_admissible_h_interval": [
+        1e-06,
+        0.001
+      ],
+      "historical_frozen_uel_CE8D5EDC_untouched": true,
+      "historical_job_1424916_untouched": true
+    },
+    "physical_execution_release": {
+      "stage_ab_reauthorized": false,
+      "stage_c_authorized": false,
+      "additional_pbs_authorized": 0,
+      "placeholder_sentinel_removal_authorized": false,
+      "future_stage_ab_proposed_limits": {
+        "maximum_attempts": 1,
+        "maximum_wall_seconds": 600,
+        "maximum_assembly_calls": 200,
+        "maximum_phase_preflight_iterations": 500,
+        "phase_release_batch_size": 128,
+        "maximum_stage_c_iterations": 0,
+        "maximum_coupled_newton_solves": 0
+      },
+      "future_proposed_resources": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 4,
+        "execution": "single-rank serial",
+        "openblas_num_threads": 1,
+        "omp_num_threads": 1
+      },
+      "cumulative_pbs_submissions": 138,
+      "registered_additional_budget": 4,
+      "registered_cumulative_cap": 142,
+      "qualified_new_pbs_submissions": 0
+    },
+    "execution_priority": {
+      "priority_1": "Correct the two legacy fixture expectations immediately; do not treat them as new solver defects.",
+      "priority_2": "Finish the narrow mathematical and callable verification gaps, with particular emphasis on producing compatible displacement directions rather than repeating an inevitably inconclusive random-direction gate.",
+      "priority_3": "Complete Linux watchdog and real authorization failure-path tests.",
+      "priority_4": "Finalize the pinned runtime and exact remote preflight identity without additional unrelated infrastructure development.",
+      "priority_5": "Submit the final commit-pinned execution-release review immediately upon qualification.",
+      "deferred_until_stage_ab_pass": [
+        "Stage C globalization redesign",
+        "Reduced-space alternative solver implementation",
+        "Trust-region solver implementation",
+        "Abaqus production continuation",
+        "Generalized adaptive framework expansion"
+      ],
+      "secondary_agent_policy": "DeepSeek may perform independent read-only analysis if its connection is functional. Do not block the critical path while repairing secondary-agent connectivity."
+    },
+    "completion_gate": {
+      "required": [
+        "Legacy test fixture reconciliation explicitly documented with comparison to pre-adapter source.",
+        "All mandatory synthetic mathematical and actual-assembler qualification tests pass.",
+        "Final selected-Jacobian acceptance logic distinguishes compatible mandatory directions and incompatible negative controls.",
+        "Complete Linux watchdog and evidence-integrity qualification passes against final source.",
+        "Actual dispatcher and Python authorization binding regression tests pass.",
+        "Existing Abaqus production policy and behavior remain preserved.",
+        "All immutable inputs and thresholds remain unchanged.",
+        "Exact deployed remote preflight and pinned runtime identities established or explicitly recorded as remaining blockers.",
+        "All new suite invocations and cumulative wall time recorded.",
+        "Placeholder rejection sentinel remains active.",
+        "No production physical execution and no PBS submission.",
+        "Final candidate and evidence selectively committed and pushed."
+      ],
+      "successful_disposition": "FINAL_SOFTWARE_QUALIFICATION_PASS_PENDING_SEPARATE_STAGE_AB_EXECUTION_RELEASE",
+      "failure_disposition": "Preserve exact failures, consumed allowances and source identities. Do not automatically retry after the new bounded allowance is exhausted. Distinguish numerical verification deficiencies from transport or deployment blockers.",
+      "scientific_acceptance": false
+    },
+    "instruction": "Proceed immediately with the approved targeted final software qualification. The existing Abaqus test failures do not justify rewriting the legacy gate. Correct their fixture-policy mismatch, complete the specific remaining tests and use the fresh additive allowance of up to eight sequential suite invocations and 900 cumulative test seconds. The complete bounded operation has a 5400-second wall limit. Routine corrections within this defined batch do not require individual review dispatches. Keep the sentinel active and do not execute the physical diagnostic. Preserve the previously accepted software achievements and do not reopen completed work without evidence of a concrete regression.",
+    "next_instruction_to_antigravity": "Assign the operation to Codex under verified exclusive write ownership. First reconcile the Package 49 resource fixtures using the independently verified pre-adapter policy, then complete G02-G07 through focused callable tests. Run the Linux watchdog tests against the final source rather than relying on Windows skips. Reconcile G08-G10 and prepare the final pinned runtime through the existing guarded staging mechanism without launching production computations. Selectively commit and push the completed candidate and evidence. Immediately prepare one consolidated execution-release request containing the exact source commit, final proposed manifest, immutable inputs, actual test results, runtime and preflight hashes, verified review transport and precise Stage A/B limits. Request explicit re-authorization of exactly one consumed Stage A/B attempt and one corresponding qualified HPC submission. No such re-authorization is given by the present response. Do not fabricate provenance or launch a placeholder. Prioritize obtaining the first genuine physical diagnostic result over expanding solver alternatives or infrastructure.",
+    "master_goal_status": "OPEN",
+    "master_goal_evidence": {
+      "fixed_quadratic_phase_milestone": "ESTABLISHED_PREVIOUSLY",
+      "signed_projection_software_correction": "ESTABLISHED_IN_REVIEWED_SOURCE",
+      "actual_assembler_synthetic_qualification": "PARTIALLY_ESTABLISHED",
+      "linux_watchdog_synthetic_qualification": "PARTIALLY_ESTABLISHED",
+      "physical_jacobian_qualification": "NOT_ESTABLISHED",
+      "simultaneous_coupled_equilibrium": "NOT_ESTABLISHED",
+      "forward_crack_propagation_after_transfer": "NOT_ESTABLISHED",
+      "multiple_physically_accepted_adaptive_remeshing_cycles": "NOT_ESTABLISHED",
+      "path_integrated_external_work": "NOT_ESTABLISHED",
+      "new_hpc_jobs": 0,
+      "method_c_completion": false
+    },
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_phase3_forward_propagation",
+      "numerical_uncertainty": "Whether deterministic selected-branch-compatible derivative verification, corrected legacy resource fixtures, complete Linux watchdog qualification and authenticated pinned runtime preparation can remove the remaining execution-release blockers without changing immutable physics.",
+      "expected_numerical_result": "A final commit-pinned software qualification package with passing applicable synthetic tests, reconciled historical resource fixtures, verified selected-Jacobian coverage, authenticated runtime preparation and zero production computations, suitable for immediate separate review of one bounded Stage A/B HPC diagnostic.",
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  }
+}

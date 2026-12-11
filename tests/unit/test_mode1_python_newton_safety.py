@@ -27,8 +27,10 @@ if case=='nonzero':sys.exit(7)
 if case=='missing':sys.exit(0)
 if case=='malformed':(out/'increment16_1427568_consistent_coupled_newton_r3.json').write_text('{');sys.exit(0)
 if case=='mutate':(pathlib.Path(os.environ['MODE1_INPUT_DIR'])/'increment16_1427568_coupled_block.json').write_text('changed')
+if case=='mutate_source':(pathlib.Path(os.environ.get('PYTHONPATH',''))/'tampered_runtime.py').write_text('changed')
 e=out/'increment16_1427568_consistent_coupled_newton_r3.json'
-d={'status':'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW','stage_c_executed':False,'coupled_linear_solves_used':0,'assembly_calls_used':2,'immutable_inputs_unchanged_final':True,'committed_history_immutable_final':True,'preflight':{'phase_pass':True},'jacobian_verification':{'directional_fd_pass':True,'residual_equivalence_pass':True}}
+req=['row_u:col_u','row_u:col_d','row_d:col_u','row_d:col_d','row_d:col_lam','row_lam:col_d','row_lam:col_lam']
+d={'status':'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW','stage_c_executed':False,'coupled_linear_solves_used':0,'assembly_calls_used':2,'immutable_inputs_unchanged_final':True,'committed_history_immutable_final':True,'preflight':{'phase_pass':True,'identities_match':True,'preflight_solves_used':0},'jacobian_verification':{'directional_fd_pass':True,'residual_equivalence_pass':True,'nonzero_selected_block_coverage':{k:True for k in req},'required_nonzero_selected_block_coverage':req}}
 e.write_text(json.dumps(d)); m=out/'increment16_1427568_consistent_coupled_newton_r3_manifest.json';m.write_text(json.dumps({'evidence_json_sha256':hashlib.sha256(e.read_bytes()).hexdigest()}))
 '''
 
@@ -87,6 +89,27 @@ class TestLauncher(unittest.TestCase):
         while proc.exists() and proc.read_text().split()[2] != 'Z' and time.monotonic()<deadline: time.sleep(.05)
         self.assertTrue(not proc.exists() or proc.read_text().split()[2]=='Z')
 
+    def test_runtime_source_mutation_rejected(self):
+        os.environ['SYNTHETIC_CASE']='mutate_source';self.assertEqual(launcher.main(),1)
+        self.assertEqual(self.result()['status'],'FAIL_INPUT_AUTHENTICATION')
+
+    def test_parent_interruption_reaps_child_and_distinct_status(self):
+        # An OS interruption of the parent must be distinguishable from a successful
+        # terminal diagnostic, and the child process group must be reaped.
+        os.environ['SYNTHETIC_CASE']='timeout'
+        real_wait=subprocess.Popen.wait;calls={'n':0}
+        def wait_raise_once(self,*a,**k):
+            calls['n']+=1
+            if calls['n']==1:
+                raise KeyboardInterrupt
+            return real_wait(self,*a,**k)
+        with mock.patch.object(subprocess.Popen,'wait',wait_raise_once):
+            with self.assertRaises(KeyboardInterrupt):
+                launcher.main()
+        result=self.result()
+        self.assertEqual(result['status'],'INTERRUPTED')
+        self.assertEqual(result['reason'],'PARENT_OS_INTERRUPTION')
+
 
 class TestReviewBinding(unittest.TestCase):
     def test_missing_and_mismatched_review_fail_closed(self):
@@ -128,12 +151,16 @@ class TestReviewBinding(unittest.TestCase):
             run(decision)
             for field,value in [('approval_scope','SOFTWARE_ONLY'),('reauthorizes_consumed_attempt',False),
                                 ('reviewed_commit','d'*40),('manifest_sha256','d'*64),
-                                ('immutable_inputs',{}),('execution_limits',{})]:
+                                ('immutable_inputs',{}),('execution_limits',{}),
+                                ('goal_id','WRONG_GOAL'),('task_id','wrong_task')]:
                 bad=copy.deepcopy(decision);bad[field]=value
                 with self.subTest(field=field), self.assertRaises(ValueError):run(bad)
-            bad_batch=copy.deepcopy(batch);bad_batch['jobs'][0]['cpus']=8
-            bad_decision=copy.deepcopy(decision);bad_decision['resources']['cpus']=8
-            with self.assertRaises(ValueError):run(bad_decision,bad_batch)
+            # Explicit Python-adapter rejection of resources outside the exact
+            # reviewed allocation (1 CPU / 16 GB / 4 h / single-rank serial).
+            for field,value in [('cpus',8),('memory_gb',32),('walltime_hours',8),('execution','shared-memory SMP')]:
+                bad_batch=copy.deepcopy(batch);bad_batch['jobs'][0][field]=value
+                bad_decision=copy.deepcopy(decision);bad_decision['resources'][field]=value
+                with self.subTest(field=field), self.assertRaises(ValueError):run(bad_decision,bad_batch)
 
 
 if __name__ == '__main__': unittest.main()

@@ -54,11 +54,44 @@ class ExecutionGateTests(unittest.TestCase):
   self.prepare();(self.path.parent/self.batch['jobs'][0]['input']).write_text('tampered')
   with self.assertRaisesRegex(ValueError,'hash mismatch'):engine.reserve(self.batch['jobs'][0]['command'],self.root)
  def test_mpi_resource_expansion_denied(self):
-  self.batch['jobs'][0]['cpus']=16;self.refresh()
+  # Fixture-policy reconciliation: the Method C demo ceiling is 16 CPUs (SMP), so
+  # 17 is the first value that exceeds the demo policy, not 16.
+  self.batch['jobs'][0]['cpus']=17;self.refresh()
   with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()
  def test_memory_expansion_denied(self):
-  self.batch['jobs'][0]['memory_gb']=32;self.refresh()
-  with self.assertRaises(ValueError):self.prepare()
+  # Fixture-policy reconciliation: the Method C demo memory ceiling is 48 GB, so
+  # 49 is the first value that exceeds the demo policy, not 32.
+  self.batch['jobs'][0]['memory_gb']=49;self.refresh()
+  with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()
+ def test_demo_resource_maximum_allowed(self):
+  # Positive legacy-demo coverage: 16 CPUs / 48 GB / 72 h SMP is the permitted demo ceiling.
+  self.batch['jobs'][0]['cpus']=16
+  self.batch['jobs'][0]['memory_gb']=48
+  self.batch['jobs'][0]['walltime_hours']=72
+  self.batch['jobs'][0]['execution']='16-cpu shared-memory SMP'
+  self.refresh()
+  self.prepare()
+  engine.reserve(self.batch['jobs'][0]['command'],self.root)
+  self.assertEqual(engine.status(self.key,self.root)['attempts']['equil_test'],1)
+ def _nondemo(self):
+  # Drop the MODE1_METHOD_C prefix so the generic one-CPU / 16 GB production policy applies.
+  self.batch['batch_name']='MODE1_BASELINE_SERIAL'
+  self.refresh()
+ def test_nondemo_cpu_expansion_denied(self):
+  self._nondemo()
+  self.batch['jobs'][0]['cpus']=2;self.refresh()
+  with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()
+ def test_nondemo_memory_expansion_denied(self):
+  self._nondemo()
+  self.batch['jobs'][0]['memory_gb']=17;self.refresh()
+  with self.assertRaisesRegex(ValueError,'Resource'):self.prepare()
+ def test_nondemo_serial_limits_allowed(self):
+  self._nondemo()
+  self.batch['jobs'][0]['cpus']=1;self.batch['jobs'][0]['memory_gb']=16
+  self.refresh()
+  self.prepare()
+  engine.reserve(self.batch['jobs'][0]['command'],self.root)
+  self.assertEqual(engine.status(self.key,self.root)['attempts']['equil_test'],1)
  def test_wrong_scope_denied(self):
   self.batch['scientific_scope']='MODE2';self.refresh()
   with self.assertRaises(ValueError):self.prepare()

@@ -244,14 +244,22 @@ def block_stats(J, i0, i1, j0, j1, name, outd):
                   'finite': bool(np.all(np.isfinite(B.data))) if B.nnz else True,
                   'abs_sum': float(np.sum(np.abs(B.data))) if B.nnz else 0.0}
 
-# deterministic branch/kink/projection signature for branch-preserving FD checks:
-# active/inactive/switching history Gauss counts, per-DOF projection class (0 free /
-# 1 lower / 2 upper / 3 fixed near-equality), and Reppa driving-term kink counts
-# (tr<=0 Gauss points). A central difference is valid only when the signature is
-# identical on both perturbed states and at x0; otherwise one-sided checks apply.
+# deterministic branch/projection signature for branch-preserving FD checks.
+# G03: the signature separates the MATHEMATICAL branch identity from the
+# near-switch proximity diagnostic.
+#   branch signature (used for central-difference compatibility):
+#     - active/inactive history Gauss flags (psi_p > floor)
+#     - volumetric-split kink flags (tr <= 0)
+#     - per-DOF projection class (0 free / 1 lower / 2 upper / 3 fixed)
+#   proximity signature (evidence only, never a rejection criterion):
+#     - near-switch flags (psi_p within switching_tol of the floor but inactive)
+# A central difference is valid only when the BRANCH signature is identical on
+# both perturbed states and at x0; a proximity mismatch alone is not a Jacobian
+# error and must not be described as one.
 def full_sig(uu, dd, ll):
     uf = uu.ravel()
-    parts = []
+    bparts = []
+    pparts = []
     if len(mod['q_eids']) > 0:
         qc = mod['q_conn']
         uc_idx = np.stack([np.stack([2 * qc[:, a], 2 * qc[:, a] + 1], axis=1) for a in range(4)], axis=1).reshape(-1, 8)
@@ -263,9 +271,9 @@ def full_sig(uu, dd, ll):
             act = psi_p > hb
             sw = (psi_p <= hb) & (psi_p >= hb - 1e-14 * np.maximum(1.0, np.abs(psi_p)))
             ts = tr <= 0.0
-            parts.append(act.astype(np.uint8).tobytes())
-            parts.append(sw.astype(np.uint8).tobytes())
-            parts.append(ts.astype(np.uint8).tobytes())
+            bparts.append(act.astype(np.uint8).tobytes())
+            bparts.append(ts.astype(np.uint8).tobytes())
+            pparts.append(sw.astype(np.uint8).tobytes())
     if mod['t_data'] is not None:
         tc = mod['t_conn']; nv, gnx, gny, cj, Bt = mod['t_data']
         uc_idx = np.stack([np.stack([2 * tc[:, a], 2 * tc[:, a] + 1], axis=1) for a in range(3)], axis=1).reshape(-1, 6)
@@ -275,16 +283,16 @@ def full_sig(uu, dd, ll):
         act = psi_p > ht0
         sw = (psi_p <= ht0) & (psi_p >= ht0 - 1e-14 * np.maximum(1.0, np.abs(psi_p)))
         ts = tr <= 0.0
-        parts.append(act.astype(np.uint8).tobytes())
-        parts.append(sw.astype(np.uint8).tobytes())
-        parts.append(ts.astype(np.uint8).tobytes())
+        bparts.append(act.astype(np.uint8).tobytes())
+        bparts.append(ts.astype(np.uint8).tobytes())
+        pparts.append(sw.astype(np.uint8).tobytes())
     zv = dd[pidx] + ll[pidx]
     sig = np.zeros(len(pidx), np.int8); sig[fixed] = 3
     mfree = ~fixed
     sig[mfree & (zv < lower)] = 1
     sig[mfree & (zv > 1.0)] = 2
-    parts.append(sig.astype(np.uint8).tobytes())
-    return b''.join(parts)
+    bparts.append(sig.astype(np.uint8).tobytes())
+    return b''.join(bparts), b''.join(pparts)
 
 # History branch classification (replicates the assembly psi_p law; deterministic:
 # active when psi > H15 strictly; equality within roundoff is the switching branch).
@@ -411,6 +419,7 @@ try:
     block_stats(Jf, 0, nf, nf, nf + npd, 'Kud', js)
     block_stats(Jf, nf, nf + npd, 0, nf, 'Kdu', js)
     block_stats(Jf, nf, nf + npd, nf, nf + npd, 'Kdd_plus_I', js)
+    block_stats(Jf, nf, nf + npd, nf + npd, nf + 2 * npd, 'multiplier_identity', js)
     block_stats(Jf, nf + npd, nf + 2 * npd, nf, nf + npd, 'P_d', js)
     block_stats(Jf, nf + npd, nf + 2 * npd, nf + npd, nf + 2 * npd, 'P_lambda', js)
     kv = {'block_stats': js}
@@ -435,10 +444,13 @@ try:
     if not kv['residual_equivalence_pass']:
         raise RuntimeError('FAIL_COUPLED_JACOBIAN_VERIFICATION: residual equivalence')
     kv['history_branches_at_x0'] = branch_counts(u)
-    # Deterministic directional finite-difference verification (seeded, branch-aware).
-    rng = np.random.default_rng(20261210)
+    # Deterministic directional finite-difference verification (G02/G05).
+    # No random seeding. Every direction is deterministic and predeclared as either
+    # a mandatory compatible direction or a deliberately incompatible negative
+    # control. Negative controls must not authenticate the selected Jacobian and
+    # never contribute positive coverage.
     x0v = np.concatenate([u.ravel()[free], donor_d_clip, donor_lam])
-    base_sig = full_sig(u, d, lam)
+    base_sig, base_prox = full_sig(u, d, lam)
     zbase = donor_d_clip + donor_lam
     at_lower = (~fixed) & (zbase == lower)
     at_upper = (~fixed) & (zbase == upper)
@@ -448,20 +460,32 @@ try:
         v[at_lower] = np.abs(v[at_lower])
         v[at_upper] = -np.abs(v[at_upper])
         return v
+    def unit(v):
+        n = float(np.linalg.norm(v))
+        return (v / n) if n > 0 else v
+    uf0 = u.ravel()[free].copy()
+    d_seed = np.linspace(-1.0, 1.0, npd)
+    lam_seed = np.linspace(1.0, -1.0, npd)
     dirs = []
-    for i in range(3):
-        du_ = rng.standard_normal(nf)
-        dirs.append({'id': 'u_random_%d' % i, 'col_block': 'col_u',
-                     'vector': np.concatenate([du_ / np.linalg.norm(du_), np.zeros(2 * npd)])})
-        dv_ = selected_projection_direction(rng.standard_normal(npd))
-        dirs.append({'id': 'd_random_%d' % i, 'col_block': 'col_d',
-                     'vector': np.concatenate([np.zeros(nf), dv_ / np.linalg.norm(dv_), np.zeros(npd)])})
-        dl_ = selected_projection_direction(rng.standard_normal(npd))
-        dirs.append({'id': 'lam_random_%d' % i, 'col_block': 'col_lam',
-                     'vector': np.concatenate([np.zeros(nf + npd), dl_ / np.linalg.norm(dl_)])})
+    # Displacement directions: the negative-base direction is branch-compatible for
+    # the selected (predominantly inactive) history and preserves the volumetric
+    # split by scaling; the positive-base direction is its branch-crossing negative
+    # control. Both are verified against the actual branch signature, not assumed.
+    dirs.append({'id': 'u_neg_base', 'col_block': 'col_u', 'role': 'mandatory',
+                 'vector': np.concatenate([unit(-uf0), np.zeros(2 * npd)])})
+    dirs.append({'id': 'u_pos_base', 'col_block': 'col_u', 'role': 'negative_control',
+                 'vector': np.concatenate([unit(uf0), np.zeros(2 * npd)])})
+    # Deterministic damage / multiplier directions (projection-selected).
+    for i in range(2):
+        dv_ = selected_projection_direction(d_seed + 0.25 * i)
+        dirs.append({'id': 'd_det_%d' % i, 'col_block': 'col_d', 'role': 'mandatory',
+                     'vector': np.concatenate([np.zeros(nf), unit(dv_), np.zeros(npd)])})
+        dl_ = selected_projection_direction(lam_seed - 0.25 * i)
+        dirs.append({'id': 'lam_det_%d' % i, 'col_block': 'col_lam', 'role': 'mandatory',
+                     'vector': np.concatenate([np.zeros(nf + npd), unit(dl_)])})
     dphase = selected_projection_direction(np.where(fixed, 0.0, 1.0))
-    dirs.append({'id': 'phase_unit_free_direction', 'col_block': 'col_d',
-                 'vector': np.concatenate([np.zeros(nf), dphase / np.linalg.norm(dphase), np.zeros(npd)])})
+    dirs.append({'id': 'phase_unit_free_direction', 'col_block': 'col_d', 'role': 'mandatory',
+                 'vector': np.concatenate([np.zeros(nf), unit(dphase), np.zeros(npd)])})
     ROWS = {'row_u': (0, nf), 'row_d': (nf, nf + npd), 'row_lam': (nf + npd, nf + 2 * npd)}
     COLBLK = {'col_u': (0, nf), 'col_d': (nf, nf + npd), 'col_lam': (nf + npd, nf + 2 * npd)}
     RES_SCALE = 1e-3
@@ -487,8 +511,8 @@ try:
         for h in (1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8):
             up_, dp_, lp_ = state_from(x0v + h * dv)
             um_, dm_, lm_ = state_from(x0v - h * dv)
-            plus_sig = full_sig(up_, dp_, lp_)
-            minus_sig = full_sig(um_, dm_, lm_)
+            plus_sig, plus_prox = full_sig(up_, dp_, lp_)
+            minus_sig, minus_prox = full_sig(um_, dm_, lm_)
             plus_compatible = bool(plus_sig == base_sig)
             stable = bool(plus_compatible and minus_sig == base_sig)
             Fp = assemble_c(up_, dp_, lp_, False)[0]
@@ -497,7 +521,8 @@ try:
                    'orientation': 'positive',
                    'base_signature_sha256': hashlib.sha256(base_sig).hexdigest(),
                    'plus_signature_sha256': hashlib.sha256(plus_sig).hexdigest(),
-                   'minus_signature_sha256': hashlib.sha256(minus_sig).hexdigest()}
+                   'minus_signature_sha256': hashlib.sha256(minus_sig).hexdigest(),
+                   'proximity_only_mismatch': bool(plus_compatible and (plus_prox != base_prox or minus_prox != base_prox))}
             if stable:
                 Fm = assemble_c(um_, dm_, lm_, False)[0]
                 FD = (Fp - Fm) / (2.0 * h)
@@ -540,6 +565,12 @@ try:
         one_sided_pass = cdv.two_h_one_sided_acceptance(per_h)
         dr['h_study'] = per_h
         dr['pass_some_h_in_1e_6_to_1e_3'] = bool(stable_pass or one_sided_pass)
+        if dr['role'] == 'negative_control':
+            # Deliberately incompatible direction: it must not authenticate the
+            # selected Jacobian and must never contribute positive coverage.
+            if dr['pass_some_h_in_1e_6_to_1e_3']:
+                kv.setdefault('negative_controls_authenticated', []).append(dr['id'])
+            continue
         kv_fd_pass = kv_fd_pass and dr['pass_some_h_in_1e_6_to_1e_3']
         if dr['pass_some_h_in_1e_6_to_1e_3']:
             for row in per_h:
@@ -547,13 +578,16 @@ try:
                     for rname, evidence in row['block_errors'].items():
                         key = rname + ':' + dr['col_block']
                         coverage[key] = coverage.get(key, False) or max(abs(evidence['selected_jacobian_product_min']), abs(evidence['selected_jacobian_product_max'])) > 1e-9
-    required_coverage = ['row_u:col_u', 'row_u:col_d', 'row_d:col_u', 'row_d:col_d', 'row_lam:col_lam']
+    required_coverage = ['row_u:col_u', 'row_u:col_d', 'row_d:col_u', 'row_d:col_d', 'row_d:col_lam', 'row_lam:col_d', 'row_lam:col_lam']
+    kv.setdefault('negative_controls_authenticated', [])
     kv['nonzero_selected_block_coverage'] = coverage
     kv['required_nonzero_selected_block_coverage'] = required_coverage
+    kv['mandatory_directions'] = [dr['id'] for dr in dirs if dr['role'] == 'mandatory']
     kv_fd_pass = bool(kv_fd_pass and all(coverage.get(key, False) for key in required_coverage))
-    kv['directional_fd'] = [{k: dr[k] for k in ('id', 'col_block', 'pass_some_h_in_1e_6_to_1e_3', 'h_study')} for dr in dirs]
+    kv['directional_fd'] = [{k: dr[k] for k in ('id', 'col_block', 'role', 'pass_some_h_in_1e_6_to_1e_3', 'h_study')} for dr in dirs]
     kv['directional_fd_pass'] = bool(kv_fd_pass)
     kv['derivative_gate'] = 'relative directional error <= 1e-5 for well-resolved smooth nonzero block tests; near-zero blocks judged by absolute error <= 1e-9; branch-preserving central differences, one-sided tests accepted only if the projection derivative is analytically authenticated and two distinct h values pass'
+    kv['coverage_gate'] = 'blockwise nonzero coverage required for Kuu/Kud/Kdu/Kdd_plus_I/multiplier_identity/P_d/P_lambda; row_u:col_lam and row_lam:col_u are structurally zero and excluded; near-switch proximity is diagnostic-only and never a rejection criterion'
     kv['directional_fd_inconclusive'] = (not kv['directional_fd_pass'])
     save(); print('STAGE_B OK kdu_nnz(H15)=%d kdu_nnz(trial)=%d equiv=%.3e fd_pass=%s' % (
         kv['kdu_suppression_demo']['kdu_nnz_H15_floor'], kv['kdu_suppression_demo']['kdu_nnz_trial_history_floor'],

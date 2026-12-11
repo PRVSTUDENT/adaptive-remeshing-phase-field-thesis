@@ -350,5 +350,127 @@ class TestTwoHOneSidedAcceptance(unittest.TestCase):
         self.assertFalse(two_h_one_sided_acceptance(rows))
 
 
+def _blockwise_fd(assemble, jac, u, d, lam, nf, npd, h=1e-6):
+    """Per-(row,col)-block finite-difference errors (G04: blockwise, not concatenated).
+
+    Returns a dict mapping a block name to (abs_err, rel_err, exact_max).
+    Blocks that are structurally zero must show abs_err ~ 0; nonzero blocks are
+    judged with the relative 1e-5 / absolute 1e-9 gate.
+    """
+    x0 = np.concatenate([u.ravel(), d, lam])
+    blocks = {
+        'row_u:col_u': (slice(0, nf), slice(0, nf)),
+        'row_u:col_d': (slice(0, nf), slice(nf, nf + npd)),
+        'row_u:col_lam': (slice(0, nf), slice(nf + npd, nf + 2 * npd)),
+        'row_d:col_u': (slice(nf, nf + npd), slice(0, nf)),
+        'row_d:col_d': (slice(nf, nf + npd), slice(nf, nf + npd)),
+        'row_d:col_lam': (slice(nf, nf + npd), slice(nf + npd, nf + 2 * npd)),
+        'row_lam:col_u': (slice(nf + npd, nf + 2 * npd), slice(0, nf)),
+        'row_lam:col_d': (slice(nf + npd, nf + 2 * npd), slice(nf, nf + npd)),
+        'row_lam:col_lam': (slice(nf + npd, nf + 2 * npd), slice(nf + npd, nf + 2 * npd)),
+    }
+    out = {}
+    for name, (rs, cs) in blocks.items():
+        e = np.zeros(nf + 2 * npd); e[cs] = 1.0
+        xp = x0 + h * e; xm = x0 - h * e
+        fp = assemble(xp[:nf].reshape(u.shape), xp[nf:nf + npd], xp[nf + npd:])[0]
+        fm = assemble(xm[:nf].reshape(u.shape), xm[nf:nf + npd], xm[nf + npd:])[0]
+        fd = (fp[rs] - fm[rs]) / (2.0 * h)
+        exact = jac[rs, cs] @ e[cs]
+        abs_err = float(np.max(np.abs(fd - exact)))
+        exact_max = float(np.max(np.abs(exact))) if exact.size else 0.0
+        rel_err = abs_err / exact_max if exact_max > 0 else 0.0
+        out[name] = (abs_err, rel_err, exact_max)
+    return out
+
+
+class TestBlockwiseAssembler(unittest.TestCase):
+    Q4 = ({1: (0., 0.), 2: (1., 0.), 3: (1., 1.), 4: (0., 1.)}, {1: (1, 2, 3, 4)}, {})
+
+    def _setup(self, u, d, lam, lb, hq, ht):
+        from scripts.validation import generate_1427139_forensics_and_figure as gf
+        nodes, quads, tris = self.Q4
+        model = gf.pr.build_sparse_model(nodes, quads, tris,
+            {'N_RP': [1], 'N_LOWER_HOLE': [], 'N_UPPER_HOLE': []})
+        n = len(model['phase_idx']); nf = 2 * n; free = np.arange(nf); pidx = model['phase_idx']
+        def assemble(uu, dd, ll):
+            return gf._assemble_monolithic(model, uu, dd, ll, lb, hq, ht, free, pidx)
+        return assemble, nf, n
+
+    def _assert_blocks(self, results, nonzero_blocks):
+        # Structural-zero blocks must be near-zero in absolute error; nonzero blocks
+        # must satisfy the relative 1e-5 / absolute 1e-9 gate.
+        for name, (abs_err, rel_err, exact_max) in results.items():
+            if name in nonzero_blocks:
+                self.assertTrue((rel_err <= 1e-5) or (abs_err <= 1e-9),
+                                '%s: abs=%.3e rel=%.3e exmax=%.3e' % (name, abs_err, rel_err, exact_max))
+            else:
+                self.assertLessEqual(abs_err, 1e-9, '%s expected structural zero' % name)
+
+    def test_blockwise_smooth_all_free_all_active(self):
+        nodes, _, _ = self.Q4
+        n = len(nodes); xy = np.array([nodes[i] for i in sorted(nodes)])
+        u = .001 * xy; d = np.linspace(.2, .4, n); lam = np.zeros(n); lb = np.zeros(n)
+        hq = np.zeros((1, 4)); ht = np.zeros(0)
+        assemble, nf, npd = self._setup(u, d, lam, lb, hq, ht)
+        f, jac, _, _, _ = assemble(u, d, lam)
+        jac = jac.tocsr()
+        results = _blockwise_fd(assemble, jac, u, d, lam, nf, npd)
+        # All phase DOFs free -> P_d (row_lam:col_d) is structurally zero here;
+        # P_lambda (row_lam:col_lam) and multiplier_identity (row_d:col_lam) are +I.
+        nonzero = {'row_u:col_u', 'row_u:col_d', 'row_d:col_u', 'row_d:col_d',
+                   'row_d:col_lam', 'row_lam:col_lam'}
+        self._assert_blocks(results, nonzero)
+
+    def test_mixed_state_clamped_free_active_inactive(self):
+        nodes, _, _ = self.Q4
+        n = len(nodes); xy = np.array([nodes[i] for i in sorted(nodes)])
+        u = .001 * xy
+        d = np.array([0.3, 1.0, 0.3, 1.0])       # nodes 2,4 clamped at upper; 1,3 free
+        lam = np.zeros(n); lb = np.array([0.0, 1.0, 0.0, 1.0])
+        hq = np.array([[0.0, 1e6, 0.0, 1e6]])    # Gauss points 0,2 active; 1,3 inactive
+        ht = np.zeros(0)
+        assemble, nf, npd = self._setup(u, d, lam, lb, hq, ht)
+        f, jac, _, _, _ = assemble(u, d, lam)
+        jac = jac.tocsr()
+        results = _blockwise_fd(assemble, jac, u, d, lam, nf, npd)
+        # P_d (row_lam:col_d) is -I on the clamped rows -> nonzero coverage now.
+        nonzero = {'row_u:col_u', 'row_u:col_d', 'row_d:col_u', 'row_d:col_d',
+                   'row_d:col_lam', 'row_lam:col_d', 'row_lam:col_lam'}
+        self._assert_blocks(results, nonzero)
+        # P_d has nonzero entries on the clamped rows (structural evidence).
+        self.assertGreater(jac[nf + npd:nf + 2 * npd, nf:nf + npd].nnz, 0)
+
+    def test_volumetric_split_three_states(self):
+        nodes, _, _ = self.Q4
+        n = len(nodes)
+        # tr>0 (expansion), tr=0 (pure shear), tr<0 (compression), each with the
+        # branch-preserving displacement direction du = -u.
+        states = [
+            ('tr_pos', np.array([[0., 0.], [.01, 0.], [.01, .01], [0., .01]])),
+            ('tr_zero', np.array([[0., 0.], [0., 0.], [.01, 0.], [.01, 0.]])),
+            ('tr_neg', np.array([[0., 0.], [-.01, 0.], [-.01, -.01], [0., -.01]])),
+        ]
+        for name, u in states:
+            d = np.full(n, .3); lam = np.zeros(n); lb = np.zeros(n)
+            hq = np.zeros((1, 4)); ht = np.zeros(0)
+            assemble, nf, npd = self._setup(u, d, lam, lb, hq, ht)
+            f, jac, _, _, _ = assemble(u, d, lam)
+            jac = jac.tocsr()
+            # Branch-preserving displacement direction du = -u (keeps tr sign and
+            # the active history branch).
+            du = -u.ravel(); dn = np.linalg.norm(du); du = du / dn
+            h = 1e-6
+            fp = assemble(u + h * du.reshape(u.shape), d, lam)[0]
+            fm = assemble(u - h * du.reshape(u.shape), d, lam)[0]
+            fd = (fp[nf:nf + npd] - fm[nf:nf + npd]) / (2.0 * h)
+            exact = jac[nf:nf + npd, 0:nf] @ du
+            abs_err = float(np.max(np.abs(fd - exact)))
+            exact_max = float(np.max(np.abs(exact)))
+            rel_err = abs_err / exact_max if exact_max > 0 else 0.0
+            self.assertTrue((rel_err <= 1e-5) or (abs_err <= 1e-9),
+                            '%s Kdu: abs=%.3e rel=%.3e exmax=%.3e' % (name, abs_err, rel_err, exact_max))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
