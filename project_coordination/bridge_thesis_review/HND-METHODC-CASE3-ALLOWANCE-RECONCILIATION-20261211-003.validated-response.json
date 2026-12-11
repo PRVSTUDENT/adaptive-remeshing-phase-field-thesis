@@ -1,0 +1,537 @@
+{
+  "bridge_handoff_id": "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
+  "status": "OK",
+  "copied_at": "2026-12-11T13:03:49.817Z",
+  "raw_sha256": "e7558beab547bd2fc286597924ae44f593863b59b52496e23e61d6d12d02b78b",
+  "transport": "MATCHED_PAD_BRIDGE",
+  "dispatcher_attested": false,
+  "review": {
+    "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+    "correlation_id": "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
+    "task_id": "METHOD-C-CASE3-ALLOWANCE-RECONCILIATION-20261211",
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "reviewed_commit": "c436f128b9afbaf6d5b754857dead285ccca8273",
+    "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+    "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+    "decision": "APPROVE",
+    "action": "DIAGNOSE",
+    "approval_scope": "CONSOLIDATED_BRANCH_VERIFICATION_SOFTWARE_QUALIFICATION_AND_ISOLATED_PINNED_RUNTIME_PREPARATION_ONLY",
+    "review_summary": "The reconstructed accounting establishes that all eight synthetic-suite invocations under review 002 have been consumed. The previous remaining-allowance estimate is superseded. Independent retrieval of the commit-pinned accounting, coordinator report, Claude inspection, remote identity audit, policy, diagnostic source and regression tests confirms concrete unresolved software and deployment defects. A single additional bounded repair and qualification operation is justified. This approval does not establish physical Jacobian correctness, coupled equilibrium, forward crack propagation or readiness for PBS submission.",
+    "master_goal_status": "OPEN",
+    "scientific_acceptance": false,
+    "physical_execution_authorized": false,
+    "dispatcher_attestation": "NOT_ESTABLISHED_BY_THIS_RESPONSE",
+    "evidence": [
+      {
+        "id": "E01",
+        "status": "DIRECTLY_VERIFIED",
+        "source": "project_coordination/sessions/2026-12-11_final_synthetic_transcript_accounting.json",
+        "finding": "The retrieved accounting contains eight records classified CONSUMED_NEW_ALLOWANCE, one historical pre-validation pytest invocation and one compound command that terminated before pytest. Exactly one of the eight consumed suites reported a test failure."
+      },
+      {
+        "id": "E02",
+        "status": "DIRECTLY_VERIFIED",
+        "source": "project_coordination/sessions/2026-12-11_final_synthetic_transcript_accounting.json",
+        "finding": "The final recorded combined suite reports 87 passed, six skipped and 14 subtests passed. The eight consumed suites contain pytest-reported durations totaling 33.64 seconds. These durations are not independently authenticated process wall times. The tail pipelines do not establish the underlying pytest exit codes."
+      },
+      {
+        "id": "E03",
+        "status": "DIRECTLY_VERIFIED",
+        "source": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "finding": "The mandatory u_neg_base direction uses unit(-uf0), where uf0 contains only free mechanical DOFs. Scaling only those DOFs while prescribed displacements remain unchanged does not generally scale the complete strain field. Selected history and volumetric branch preservation is therefore not guaranteed."
+      },
+      {
+        "id": "E04",
+        "status": "DIRECTLY_VERIFIED",
+        "source": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "finding": "The u_pos_base negative control is the opposite of u_neg_base. In a smooth state, both directions can authenticate through central differences because they evaluate the same two perturbed states in reversed order. The current final directional_fd_pass expression does not require negative_controls_authenticated to be empty."
+      },
+      {
+        "id": "E05",
+        "status": "DIRECTLY_VERIFIED",
+        "source": "tests/unit/test_1427568_consistent_newton_regression.py",
+        "finding": "The existing test_actual_history_switch_selected_inactive_q4_and_t3 regression uses free=np.arange(2*n). It does not exercise a restricted mechanical DOF map containing nonzero prescribed displacements."
+      },
+      {
+        "id": "E06",
+        "status": "DIRECTLY_VERIFIED_ARTIFACT_REPORTED_REMOTE_OBSERVATION",
+        "source": "project_coordination/sessions/2026-12-11_hpc_readonly_identity_audit.json",
+        "finding": "The retrieved audit records a remote/local preflight SHA-256 mismatch, an unpinned shared HPC checkout, a previous staging directory that is not a Git repository, absent pin fields, eight absent remote inputs and three explicitly omitted runtime dependencies. The audit was retrieved independently, but its SSH observations were not independently repeated."
+      },
+      {
+        "id": "E07",
+        "status": "DIRECTLY_VERIFIED",
+        "source": "project_coordination/sessions/2026-12-11_codex_reconcile_test_exhaustion.md",
+        "finding": "The coordinator explicitly supersedes the earlier allowance estimate, preserves cumulative PBS accounting and reports that no ninth suite or physical computation was launched during reconciliation."
+      },
+      {
+        "id": "E08",
+        "status": "DIRECTLY_VERIFIED",
+        "source": ".agents/scripts/bridge_research_policy.json",
+        "finding": "The requested goal and method_c_phase3_forward_propagation operation are within the retrieved canonical policy."
+      },
+      {
+        "id": "E09",
+        "status": "DIRECTLY_VERIFIED",
+        "source": "docs/validation/PYTHON_COUPLED_NEWTON_HPC_REVIEW_DRAFT.md",
+        "finding": "The proposed runtime has dynamic import dependencies through the Method C orchestrator lineage. The historical draft contains unresolved and superseded readiness statements and must not be used as an execution manifest."
+      }
+    ],
+    "test_accounting": {
+      "historical_consolidated_allowance": {
+        "authorized_suites": 6,
+        "consumed_suites": 6,
+        "remaining_suites": 0,
+        "historical_recorded_seconds": 28.29,
+        "disposition": "CLOSED_PRESERVED"
+      },
+      "review_002_allowance": {
+        "correlation_id": "HND-METHODC-CASE3-PINNED-NEWTON-QUALIFICATION-20261211-002",
+        "authorized_suites": 8,
+        "consumed_suites": 8,
+        "remaining_suites": 0,
+        "failed_suites": 1,
+        "pytest_reported_cumulative_seconds": 33.64,
+        "authenticated_process_wall_seconds": null,
+        "wall_accounting_status": "INCOMPLETE",
+        "per_invocation_source_identity_status": "INCOMPLETE",
+        "per_invocation_exit_status": "NOT_AUTHENTICATED",
+        "disposition": "CLOSED_EXHAUSTED"
+      },
+      "historical_exceptions": {
+        "pre_validation_pytest_invocations_in_recovered_transcript": 1,
+        "pre_validation_invocation_authorization": "UNCONFIRMED_AT_EXECUTION",
+        "pycompile_failure_before_pytest": 1,
+        "pycompile_failure_counts_as_launched_pytest_suite": false,
+        "retroactive_authorization_granted": false,
+        "preserve_other_previously_recorded_unconfirmed_invocations": true
+      },
+      "new_allowance": {
+        "operation_id": "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
+        "new_allowance_is_additive": true,
+        "reset_historical_counters": false,
+        "maximum_repair_batches": 1,
+        "maximum_sequential_suite_invocations": 6,
+        "maximum_cumulative_test_process_wall_seconds": 600,
+        "maximum_single_suite_process_wall_seconds": 180,
+        "maximum_total_operation_elapsed_seconds": 5400,
+        "maximum_concurrent_test_suites": 1,
+        "consumed_suites_at_authorization": 0,
+        "consumed_test_wall_seconds_at_authorization": 0,
+        "remaining_suites_at_authorization": 6,
+        "start_condition": "Validated matching review, registered exclusive implementation ownership, authenticated execution scope and initialized durable accounting ledger.",
+        "expiration_rule": "5400 elapsed seconds from validated operation start, including interruptions, preparation, remote staging and testing. No automatic extension or clock reset.",
+        "counting_rule": "Reserve and durably record a suite invocation before launching its process. Failed, timed-out, interrupted and ambiguously completed launched invocations consume allowance. An invocation may be excluded only when trustworthy evidence establishes that the test process never started. Do not retry an ambiguous invocation.",
+        "walltime_rule": "Measure actual process elapsed time using a monotonic clock. Enforce the lesser of the per-suite limit, remaining cumulative allowance and remaining operation allowance. Missing termination or elapsed-time evidence blocks subsequent test launches until reconciled."
+      }
+    },
+    "required_repairs": [
+      {
+        "id": "R01",
+        "priority": "MANDATORY",
+        "subject": "Free-DOF-compatible mechanical verification directions",
+        "instruction": "Replace the assumption that negative scaling of the free displacement vector necessarily preserves the selected branches. Construct deterministic candidate directions in the actual free mechanical DOF space. Extend them to the complete displacement vector with exactly zero perturbation on prescribed DOFs. Preserve the prescribed base displacement values.",
+        "mathematical_requirements": [
+          "At exact H15 history equality where the inactive branch is selected, require Dpsi_plus[v] <= 0 as a first-order compatibility condition.",
+          "Respect the selected volumetric branch at exact volumetric-strain switches.",
+          "Do not treat first-order compatibility as sufficient for exact nonlinear branch membership.",
+          "Evaluate actual perturbed history, volumetric and projection branch signatures using the same classification conventions as the assembled selected Jacobian.",
+          "Reject zero, nonfinite or otherwise uninformative mandatory directions.",
+          "Preserve immutable H15 as the history floor. Do not substitute already maximized trial history.",
+          "Do not perturb or solve for prescribed mechanical DOFs."
+        ],
+        "failure_condition": "If a nonzero informative branch-compatible direction cannot be established within the bounded procedure, report JACOBIAN_VERIFICATION_INCONCLUSIVE. Do not weaken branch inequalities or derivative thresholds."
+      },
+      {
+        "id": "R02",
+        "priority": "MANDATORY",
+        "subject": "Genuine incompatible negative controls",
+        "instruction": "Remove the assumption that reversing a mandatory displacement direction automatically creates a valid negative control. Construct explicit switch-crossing synthetic controls whose incompatibility is verified against the actual selected-branch signature.",
+        "acceptance_requirements": [
+          "Exercise history, volumetric and projection switch incompatibility where applicable.",
+          "Demonstrate that actual branch mismatch prevents authentication even when numerical derivative errors alone satisfy a tolerance.",
+          "Require evidence that each declared incompatible control genuinely enters a nonselected branch.",
+          "Ensure negative controls never contribute positive selected-block coverage.",
+          "Make unexpected negative-control authentication an explicit fail-closed condition in the final verification result.",
+          "Do not classify an ordinary smooth-state direction as a deliberately incompatible negative control."
+        ],
+        "failure_condition": "A declared negative control that is not demonstrably incompatible, authenticates the selected Jacobian, or is silently excluded from the final acceptance expression prevents qualification."
+      },
+      {
+        "id": "R03",
+        "priority": "MANDATORY",
+        "subject": "Actual-assembler Q4 and T3 regression coverage",
+        "instruction": "Add synthetic regressions using the actual finite-element assembler and production branch-verification helper for both Q4 and T3 elements.",
+        "required_cases": [
+          "Restricted free mechanical DOF maps with at least one nonzero prescribed displacement.",
+          "Exact history equality selecting the inactive history derivative.",
+          "Strict active and inactive history states.",
+          "Exact volumetric-split switches and compatible one-sided perturbations.",
+          "A counterexample demonstrating that naive free-DOF negative scaling is not universally branch-compatible.",
+          "Exact lower and upper projection switches.",
+          "Fixed damage at its registered lower bound, including a fixed value not equal to one where supported by the model.",
+          "Mixed selected active and inactive integration-point history branches.",
+          "Zero or uninformative candidate direction rejection.",
+          "Genuine incompatible negative controls.",
+          "Final acceptance rejection when a negative control unexpectedly authenticates."
+        ],
+        "acceptance_requirements": [
+          "Verify actual assembled Jacobian products rather than a duplicated simplified surrogate.",
+          "Preserve the unsymmetric coupled tangent.",
+          "Retain required nonzero block coverage.",
+          "Preserve analytic projection derivative authentication.",
+          "Preserve the existing two-distinct-step one-sided acceptance requirement.",
+          "Use branch-preserving central differences only when both perturbed signatures match the selected base signature."
+        ]
+      },
+      {
+        "id": "R04",
+        "priority": "MANDATORY",
+        "subject": "Final Linux watchdog qualification",
+        "instruction": "Execute all six previously skipped TestLauncher tests against the final exact committed source in an authenticated POSIX environment. A guarded local WSL environment is acceptable if its runtime identity is recorded; HPC scheduling is not permitted.",
+        "required_tests": [
+          "test_success_and_final_hashes",
+          "test_nonzero_missing_and_malformed_rejected",
+          "test_input_mutation_rejected",
+          "test_timeout_kills_descendant_group",
+          "test_runtime_source_mutation_rejected",
+          "test_parent_interruption_reaps_child_and_distinct_status"
+        ],
+        "acceptance_requirements": [
+          "Six executed and six passed.",
+          "Zero skips among the six mandatory tests.",
+          "Actual child-process exit codes captured.",
+          "Process-group timeout and descendant cleanup verified.",
+          "Input and runtime-source mutation rejection verified.",
+          "Parent interruption produces a distinct terminal status and reaps children.",
+          "Per-test evidence and terminal artifacts preserved."
+        ]
+      },
+      {
+        "id": "R05",
+        "priority": "MANDATORY",
+        "subject": "Authorization binding and adapter regressions",
+        "instruction": "Qualify the existing authorization-binding and execution-gate corrections using isolated synthetic fixtures. Verify the candidate adapter cannot progress on transport success, a reviewer label, an unrelated approval or an exhausted authorization.",
+        "required_negative_tests": [
+          "Missing authorization.",
+          "Mismatched correlation ID, task ID, goal ID or reviewed commit.",
+          "Mismatched manifest or immutable-input hash.",
+          "Wrong operation or resource scope.",
+          "Stale, replayed or consumed authorization.",
+          "Missing authenticated provenance where required by the dispatcher.",
+          "Sentinel entrypoint.",
+          "Incorrect or absent pinned checkout.",
+          "Missing or mutated runtime dependency.",
+          "Missing or mutated immutable input."
+        ],
+        "preservation_requirements": [
+          "Do not weaken the existing dispatcher.",
+          "Do not manufacture dispatcher-attested approval.",
+          "Do not modify historical Package 49 production resource policy to satisfy a test.",
+          "Verify existing Abaqus adapter regressions, frozen UEL validation and datacheck requirements remain intact.",
+          "Keep all synthetic authorization fixtures isolated from live authorization paths."
+        ]
+      },
+      {
+        "id": "R06",
+        "priority": "MANDATORY",
+        "subject": "Complete execution accounting",
+        "instruction": "Implement or use a durable qualification runner that records each invocation before execution and captures unmasked process termination evidence.",
+        "required_record_fields": [
+          "Operation and allowance identifiers",
+          "Sequential invocation number",
+          "Exact command and working directory",
+          "UTC start and end timestamps",
+          "Monotonic process elapsed seconds",
+          "Underlying process exit code",
+          "Termination classification",
+          "Complete stdout and stderr artifact paths and hashes",
+          "Git commit and relevant source SHA-256 values",
+          "Interpreter executable, version and dependency versions",
+          "Test collection and executed test identities",
+          "Passed, failed, skipped and subtest counts",
+          "Remaining suite and elapsed-time allowance"
+        ],
+        "failure_condition": "Missing accounting, masked exit status, ambiguous termination or source identity mismatch prevents qualification and further suite launches."
+      }
+    ],
+    "authorized_synthetic_suite_plan": {
+      "rule": "Maximum six sequential invocations, including all failed or interrupted launched suites. This plan is a ceiling, not a requirement to consume all six.",
+      "suggested_sequence": [
+        {
+          "suite": 1,
+          "scope": "Actual-assembler derivative, fixed-DOF Q4/T3, projection and negative-control regressions."
+        },
+        {
+          "suite": 2,
+          "scope": "Authorization-binding, review-dispatcher and once-only execution-gate regressions."
+        },
+        {
+          "suite": 3,
+          "scope": "Existing Python adapter and historical Abaqus adapter regression tests."
+        },
+        {
+          "suite": 4,
+          "scope": "All six Linux-only watchdog and launcher tests."
+        },
+        {
+          "suite": 5,
+          "scope": "Consolidated final-source regression suite, preferably on the authenticated POSIX environment."
+        },
+        {
+          "suite": 6,
+          "scope": "Reserved final-source confirmation or cross-platform regression only when a specific documented qualification gap remains and all allowance limits permit."
+        }
+      ],
+      "final_source_requirement": "All mandatory qualification results must correspond to the same final committed implementation. Earlier results from superseded source cannot establish final-source qualification.",
+      "repair_batch_rule": "One consolidated implementation repair batch is authorized. A failing qualification suite does not automatically authorize another implementation repair batch. Preserve its evidence and return for independent review if further production-source correction is required."
+    },
+    "runtime_preparation_authorization": {
+      "authorized": true,
+      "scope": "GUARDED_AUTHENTICATION_AND_ISOLATED_NONEXECUTABLE_RUNTIME_PREPARATION",
+      "remote_observation_status": "REPORTED_ONLY_PENDING_FRESH_GUARDED_VERIFICATION",
+      "requirements": [
+        {
+          "id": "G08",
+          "subject": "Remote preflight identity",
+          "observed_remote_sha256": "d0be2dd58a3986e481e37255a436e114ab425ed48b4e07c04763638345f1b57f",
+          "observed_local_sha256": "fe4ffdc25685862fd65b11afcd2c737c7d1f7544171bef830dfca7ff279265cf",
+          "status": "UNRESOLVED",
+          "instruction": "Reverify both hashes and determine the exact preflight file that the guarded controller would invoke for the selected scratch9 destination. Prepare an isolated copy of the final reviewed preflight through the existing guarded staging mechanism if supported. Do not overwrite a shared preflight or execute an unauthenticated remote preflight. If isolated deployment is unsupported, report the deployment blocker."
+        },
+        {
+          "id": "G09",
+          "subject": "Detached exact-commit runtime and dependency closure",
+          "status": "UNRESOLVED",
+          "instruction": "After completing the repair batch, commit and publish the exact source. Prepare an isolated detached checkout of that commit using an existing permitted guarded mechanism. Verify HEAD, detached status, clean source identity, actual launcher path and runtime resolution. Do not update, reset, clean or switch the shared HPC checkout.",
+          "minimum_explicit_dependencies": [
+            "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+            "scripts/validation/generate_1427139_forensics_and_figure.py",
+            "scripts/validation/coupled_newton_derivative_verification.py"
+          ],
+          "additional_requirements": [
+            "Trace static and dynamic import dependencies through the 307/297/306/305 orchestrator lineage.",
+            "Record actual resolved dependency paths and complete SHA-256 values.",
+            "Authenticate non-Git inputs separately.",
+            "Check for unintended imports from shared or mutable source directories.",
+            "Verify the requested Python 3.11.7 module environment and actual NumPy, SciPy and Matplotlib versions.",
+            "Do not assume the previous 22-entry manifest establishes dependency closure.",
+            "Do not import modules with potentially physical-execution-producing side effects merely to discover dependencies."
+          ]
+        },
+        {
+          "id": "G10",
+          "subject": "Eight registered immutable inputs and manifest completeness",
+          "status": "UNRESOLVED",
+          "instruction": "Recover the authoritative list of all eight immutable inputs from the registered manifest. Stage exact canonical files into the isolated candidate runtime directory only through permitted guarded staging. Verify each complete SHA-256, byte size, source identity and resolved destination path.",
+          "acceptance_requirements": [
+            "Eight of eight registered inputs present and matching.",
+            "No substituted, regenerated or silently corrected frozen input.",
+            "Final manifest contains exact pinned checkout commit and resolved checkout path.",
+            "Final manifest covers authenticated runtime dependencies and interpreter environment.",
+            "Review-specific manifest identity is immutable once published."
+          ]
+        }
+      ],
+      "permitted_remote_actions": [
+        "Guarded read-only SSH identity and environment inspection.",
+        "Read-only scheduler status inspection.",
+        "Read-only repository and Git object identity inspection.",
+        "Guarded preparation of a new isolated detached exact-commit runtime.",
+        "Guarded staging of exact immutable files into an isolated nonexecuting candidate directory.",
+        "Synthetic-only software qualification in an authenticated permitted environment."
+      ],
+      "remote_prohibitions": [
+        "No direct SSH bypass of the existing guard.",
+        "No blind retry of the previously ambiguous fetch.",
+        "No modification of the shared HPC checkout.",
+        "No mutation of existing production run directories.",
+        "No replacement of shared preflight infrastructure without separate authorization.",
+        "No execution of production Case 3 assemblies.",
+        "No scheduler submission or cancellation.",
+        "No production solver launch.",
+        "No disabling or replacing the active sentinel."
+      ],
+      "fallback_rule": "If guarded isolated preparation cannot be performed within existing permissions, preserve the exact blocker and prepare a local authenticated runtime manifest for review. Do not improvise a bypass."
+    },
+    "frozen_physics_and_numerical_contract": {
+      "preserve_original_governing_equations": true,
+      "preserve_original_boundary_conditions": true,
+      "preserve_unsymmetric_tangent": true,
+      "preserve_immutable_H15_history_floor": true,
+      "preserve_original_damage_bounds": true,
+      "preserve_existing_projection_convention": true,
+      "preserve_previously_accepted_corrections": true,
+      "preserve_sentinel": true,
+      "preserve_historical_uel_CE8D5EDC": true,
+      "preserve_job_1424916": true,
+      "active_frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "frozen_input_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "frozen_donor_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "diagnostic_residual_block_threshold": 1e-12,
+      "diagnostic_residual_comparison": "STRICTLY_BELOW",
+      "production_stationarity_tolerance": 1e-06,
+      "production_feasibility_tolerance": 1e-07,
+      "finite_difference_relative_tolerance": 1e-05,
+      "finite_difference_near_zero_absolute_tolerance": 1e-09,
+      "finite_difference_acceptance_h_min": 1e-06,
+      "finite_difference_acceptance_h_max": 0.001,
+      "allow_tolerance_relaxation": false,
+      "allow_constitutive_parameter_changes": false,
+      "allow_stage_c_algorithm_replacement": false,
+      "allow_PDAS_implementation": false,
+      "allow_physical_restart_from_diagnostic_arrays": false
+    },
+    "execution_limits": {
+      "maximum_production_case3_assemblies": 0,
+      "maximum_physical_stage_a_attempts": 0,
+      "maximum_physical_stage_b_attempts": 0,
+      "maximum_stage_c_attempts": 0,
+      "maximum_production_coupled_newton_iterations": 0,
+      "maximum_production_coupled_linear_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_new_pbs_submissions": 0,
+      "cumulative_pbs_submissions_preserved": 138,
+      "registered_global_pbs_cap": 142,
+      "qualified_new_pbs_submissions": 0,
+      "unused_registered_pbs_capacity_is_execution_authority": false,
+      "previous_stage_ab_attempt_reauthorized": false,
+      "automatic_retries_authorized": false,
+      "production_entrypoint_sentinel_removal_authorized": false
+    },
+    "ownership_and_transport": {
+      "implementation_owner": "CLAUDE_UNDER_VERIFIED_EXCLUSIVE_REGISTERED_LEASE",
+      "coordination_owner": "CODEX_AGY",
+      "aider_role": "READ_ONLY_ANALYSIS_ONLY",
+      "require_live_lease_reverification": true,
+      "permit_concurrent_production_source_writers": false,
+      "require_preservation_of_unrelated_dirty_paths": true,
+      "permit_broad_staging_or_destructive_git_operations": false,
+      "previous_review_002_provenance": "ARCHIVED_MATCHING_TRANSPORT_RESPONSE_WITHOUT_ESTABLISHED_DISPATCHER_ATTESTATION",
+      "pad_consumer_status": "UNRESOLVED_REPORTED_TWO_ROBOT_PROCESSES",
+      "instruction": "Preserve the original review transactions and archived bytes. Identify the actual bridge consumer before any new live dispatch. Do not replay ambiguous transactions, manufacture receipts or reinterpret this inner review response as dispatcher-attested physical execution authorization."
+    },
+    "qualification_completion_gates": {
+      "all_required": true,
+      "criteria": [
+        "Historical allowance accounting is durably closed without resetting or retroactively authorizing historical invocations.",
+        "One exclusive implementation owner completes the bounded repair batch.",
+        "Final implementation is commit-pinned and all relevant source identities are recorded.",
+        "Actual-assembler Q4 and T3 fixed-DOF branch-compatible regressions pass.",
+        "Declared incompatible negative controls are demonstrably incompatible and cannot authenticate the selected Jacobian.",
+        "Unexpected negative-control authentication fails the final verification gate.",
+        "All six mandatory Linux watchdog tests execute and pass against final source.",
+        "Authorization-binding, dispatcher and existing adapter regressions pass.",
+        "Mandatory qualification tests have no unexplained failures or skips.",
+        "Every suite has authenticated exit status, elapsed-time accounting and source identity.",
+        "Remote preflight identity is reconciled or explicitly classified as a remaining deployment blocker.",
+        "Isolated exact-commit runtime and transitive dependency closure are authenticated.",
+        "Eight registered immutable inputs are authenticated at their actual intended runtime paths.",
+        "Sentinel and frozen physics remain unchanged.",
+        "Zero production physical assemblies, Abaqus invocations and PBS submissions occur.",
+        "A consolidated independent execution-release review package is prepared with all evidence and remaining gaps."
+      ]
+    },
+    "failure_conditions": [
+      "Any execution allowance is exhausted or expires before mandatory qualification is complete.",
+      "A test invocation lacks trustworthy accounting or termination evidence.",
+      "Exclusive implementation ownership cannot be established.",
+      "A further implementation repair batch becomes necessary.",
+      "A mandatory branch-compatible verification direction cannot be constructed.",
+      "Exact nonlinear branch signatures contradict the selected Jacobian branch.",
+      "A genuine incompatible negative control authenticates the selected Jacobian.",
+      "Required selected-block coverage or unchanged derivative tolerances are not satisfied.",
+      "A mandatory Linux watchdog test fails or remains skipped.",
+      "Authorization-binding or existing adapter regression fails.",
+      "Frozen source or immutable input identity changes unexpectedly.",
+      "Remote runtime identity or dependency closure cannot be authenticated.",
+      "Guarded staging or SSH permission is unavailable.",
+      "The active sentinel is removed or bypassed.",
+      "A production physical computation or PBS submission is attempted.",
+      "Review provenance is ambiguous or duplicate bridge consumption cannot be excluded."
+    ],
+    "failure_disposition": {
+      "master_goal_status": "OPEN",
+      "stop_affected_operation": true,
+      "preserve_all_evidence": true,
+      "automatic_retry": false,
+      "physical_execution_authorized": false,
+      "instruction": "Report the exact failure, consumed allowance, final source commit and remaining requirements. Request a successor independent review rather than silently extending this scope."
+    },
+    "gaps": [
+      {
+        "id": "G01",
+        "status": "PARTIALLY_RECONCILED",
+        "finding": "Historical invocation count is reconciled, but independent process-level elapsed times and underlying exit codes remain unavailable."
+      },
+      {
+        "id": "G02",
+        "status": "OPEN",
+        "finding": "Restricted free-DOF branch-compatible mechanical derivative verification is not qualified."
+      },
+      {
+        "id": "G03",
+        "status": "OPEN",
+        "finding": "Genuine incompatible negative-control construction and fail-closed aggregate enforcement are missing."
+      },
+      {
+        "id": "G04",
+        "status": "OPEN",
+        "finding": "Six final-source Linux watchdog tests have not been independently demonstrated to pass."
+      },
+      {
+        "id": "G05",
+        "status": "OPEN",
+        "finding": "Final authorization-binding and nonregression evidence must be established against the repaired source."
+      },
+      {
+        "id": "G08",
+        "status": "OPEN",
+        "finding": "Remote preflight identity mismatch remains unresolved."
+      },
+      {
+        "id": "G09",
+        "status": "OPEN",
+        "finding": "Pinned runtime, complete dynamic dependency closure and actual loaded Python environment remain unauthenticated."
+      },
+      {
+        "id": "G10",
+        "status": "OPEN",
+        "finding": "Eight absent remote immutable inputs and incomplete runtime manifest prevent execution readiness."
+      },
+      {
+        "id": "G11",
+        "status": "OPEN",
+        "finding": "Live bridge-consumer identity and dispatcher-attested physical execution provenance are not established."
+      },
+      {
+        "id": "G12",
+        "status": "OPEN",
+        "finding": "No new physical Jacobian PASS, increment-16 coupled equilibrium, forward crack propagation or multiple genuine adaptive cycles have been established."
+      }
+    ],
+    "review_limitations": [
+      "The review independently retrieved and inspected commit-pinned GitHub artifacts and relevant source excerpts.",
+      "The original raw Claude execution transcript was not independently retrieved; historical accounting conclusions rely on the committed transcript reconstruction.",
+      "No tests were independently executed by the reviewer.",
+      "No remote SSH inspection was independently repeated by the reviewer.",
+      "Reported remote observations, current scheduler state and local agent ownership require fresh guarded verification by the coordinator.",
+      "The supplied canonical rules and policy hashes are echoed from the request; this response does not constitute a fresh byte-level hash attestation.",
+      "The complete authorization-binding implementation has not received exhaustive independent source verification in this review.",
+      "The fresh additive allowance and isolated runtime-preparation scope are approved as bounded corrective work, not as evidence that the implementation is already qualified.",
+      "The proposed Stage C reduced-space PDAS strategy remains outside this authorization."
+    ],
+    "instruction": "Close review 002 as exhausted with zero remaining suite invocations. Register exactly one fresh additive six-suite qualification allowance under operation METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003. After validating ownership, repair only the specified branch-verification, negative-control, qualification-accounting and authorization-binding defects. Execute bounded synthetic tests, authenticate the isolated pinned runtime and all eight immutable inputs, preserve the sentinel and frozen physical model, and produce one consolidated successor review. Do not execute physical Stage A/B, Stage C, Abaqus or PBS.",
+    "next_instruction_to_antigravity": "Codex/AGY shall reconcile and close the exhausted eight-suite allowance before starting the new operation. Verify exclusive implementation ownership and register METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003 with one repair batch, at most six sequential synthetic-suite launches, 600 cumulative process-wall seconds, 180 seconds per suite and 5400 total elapsed seconds. Assign Claude the exclusive implementation role and keep Aider read-only. Starting from reviewed commit c436f128b9afbaf6d5b754857dead285ccca8273 or an explicitly reconciled descendant, correct free-DOF branch verification, genuine incompatible negative controls and fail-closed aggregate acceptance; add actual-assembler Q4/T3 regressions with nonzero prescribed displacements; establish complete execution accounting and authorization-binding regressions. Commit the final repaired source before final-source qualification. Execute all six Linux watchdog tests and the mandatory synthetic regressions within the same allowance. In parallel only with nonconflicting read-only analysis, authenticate remote preflight identity, prepare the isolated detached exact-commit runtime through permitted guards, verify transitive dependency closure and stage and authenticate all eight registered immutable inputs without touching the shared checkout. Preserve the exact frozen UEL, INP, donor, H15 history floor, physical thresholds, active sentinel, historical transactions and unrelated dirty paths. Publish a consolidated evidence package containing final commit, source hashes, every suite record, watchdog evidence, authorization-binding results, pinned runtime manifest, eight-input hash audit, preflight deployment identity and remaining provenance gaps. Once all required preparation checks pass, request a separate independent execution-release review for a specifically bounded Stage A/B attempt. If any gate fails or the allowance is exhausted, stop the affected operation, preserve evidence and submit an incomplete qualification review instead. Zero production Case 3 assemblies, zero physical Stage A/B/C attempts, zero Abaqus invocations and zero PBS submissions are authorized. Cumulative PBS remains 138 of 142. Do not remove the sentinel or initiate forward propagation under this approval. Master goal remains OPEN.",
+    "next_operation": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_phase3_forward_propagation",
+      "numerical_uncertainty": "Whether the final selected-branch Jacobian verification can authenticate informative free-DOF perturbations under prescribed boundary conditions, reject genuinely incompatible controls, and establish qualified watchdog, authorization-binding and pinned-runtime behavior without modifying the physical equations.",
+      "expected_numerical_result": "One commit-pinned, fully accounted synthetic qualification and isolated runtime-preparation package demonstrating the mandatory fixed-DOF Q4/T3 derivative regressions, incompatible-control rejection, six passing Linux watchdog tests, authorization-binding nonregression, authenticated preflight and dependency closure, and eight verified immutable inputs, with zero production Case 3 assemblies and zero PBS submissions. Any unresolved gate must be explicitly reported for independent review.",
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  }
+}

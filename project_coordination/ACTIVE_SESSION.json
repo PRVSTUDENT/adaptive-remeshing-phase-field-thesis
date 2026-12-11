@@ -1,13 +1,24 @@
 {
   "active": true,
-  "agent": "codex",
-  "session_id": "2026-12-11_codex_dispatch_003",
-  "task_id": "METHOD-C-CASE3-ALLOWANCE-RECONCILIATION-20261211",
+  "agent": "claude",
+  "session_id": "2026-12-11_claude_qualification_003",
+  "task_id": "METHOD-C-CASE3-CONSOLIDATED-QUALIFICATION-20261211-003",
   "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-  "started_at_utc": "2026-12-11T12:58:52.718720+00:00",
-  "starting_commit": "c436f128b9afbaf6d5b754857dead285ccca8273",
+  "started_at_utc": "2026-12-11T13:07:45.779100+00:00",
+  "starting_commit": "f7de7d2cf",
   "allowed_write_scope": [
-    "project_coordination/**"
+    "project_coordination/**",
+    "scripts/validation/coupled_newton_derivative_verification.py",
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "scripts/validation/generate_1427139_forensics_and_figure.py",
+    "tests/unit/test_1427568_consistent_newton_regression.py",
+    "tests/unit/test_mode1_execution_gate.py",
+    "tests/unit/test_mode1_python_newton_safety.py",
+    "tests/unit/test_review_dispatcher.py",
+    "models/pandey_kumar_mode1/313_method_c_case3_python_coupled_newton_hpc/**",
+    "scripts/hpc/mode1_execution_gate.py",
+    "scripts/hpc/preflight_package49_authorization.py",
+    "scripts/hpc/Invoke-Mode1Execution.ps1"
   ],
   "forbidden_paths": [
     "agent_handoff/**",
@@ -81,9 +92,8 @@
   },
   "pending_review": {
     "correlation_id": "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
-    "status": "MANUAL_RELAY_PREPARED_NOT_SENT_BY_CODEX",
-    "request": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003.manual-relay.txt",
-    "reviewed_commit": "fa3af7b2fd93ef57f9692b8584580f84cb27c139"
+    "status": "MATCHED_APPROVE_SOFTWARE_ONLY_NOT_DISPATCHER_ATTESTED",
+    "reviewed_commit": "c436f128b9afbaf6d5b754857dead285ccca8273"
   },
   "checkpoint_20261211_software_qualification": {
     "commit": "1c69c583b",
@@ -111,8 +121,11 @@
   "resume_condition": "Prepare + dispatch one consolidated execution-release review request (final commit 1c69c583b, proposed manifest, immutable inputs, test results, Stage A/B limits) via guarded bridge; then, on matching APPROVE with explicit Stage A/B re-authorization, execute through Invoke-Mode1Execution.ps1. G08-G10 (remote preflight identity, pinned runtime, PAD provenance) must be reconciled before/with that dispatch.",
   "lease": {
     "coordinator": "codex",
-    "owner": "codex",
-    "purpose": "Publish single guarded review request 003 with supplementary remote evidence; no test or numerical execution",
-    "exclusive_writer": true
+    "owner": "claude",
+    "purpose": "One bounded synthetic branch-verification repair batch and qualified test operation, reviewed 003; no physical execution or PBS",
+    "exclusive_writer": true,
+    "allowance_ledger": "project_coordination/sessions/2026-12-11_qualification_003_accounting.json",
+    "review_id": "HND-METHODC-CASE3-ALLOWANCE-RECONCILIATION-20261211-003",
+    "operation_started_utc": "2026-12-11T13:07:45.779100+00:00"
   }
 }
