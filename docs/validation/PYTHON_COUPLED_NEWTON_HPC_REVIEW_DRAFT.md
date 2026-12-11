@@ -38,7 +38,23 @@ older readiness implication in this draft; it is not an execution manifest.
   remain outstanding. The proposed scratch package directory is absent on HPC.
 - Guarded read-only SSH reached the cluster; the existing project checkout was
   at `b2bc66a003285bc51daab14e0e19dbf6a397f316`, not the intended source commit.
-  No detached checkout was created. No PBS job was submitted.
+  A guarded fetch of the candidate timed out at 60 seconds; subsequent read-only
+  `git cat-file -t` reported that candidate object absent. Do not blindly retry
+  an ambiguous fetch. No detached checkout was created. No PBS job was submitted.
+- **Review binding unresolved:** `mode1_execution_gate.prepare()` checks the
+  Python environment and dependency hashes, while `dependency_error()` returns
+  immediately for a job with no predecessor. The candidate Python job has no
+  predecessor, so these checks alone do not authenticate the independent
+  Stage A/B re-authorization. The sentinel remains in place. Before any
+  submission, explicitly bind the final experiment and once-only scope to a
+  verified, matching review through the existing review dispatcher or a
+  separately reviewed fail-closed equivalent. A transport `OK` or a reviewer
+  label is insufficient.
+- **Preflight deployment unresolved:** the controller uploads the local
+  preflight script to a job directory only for `/scratchtemp/...`; the current
+  candidate points at `/scratch9/...` and would use the pre-existing remote
+  script. Do not infer the remote script is the reviewed revision. Reconcile
+  the exact deployment and hash before technical preflight.
 - The requested DeepSeek read-only analysis returned `ECONNREFUSED`; no findings
   were obtained. Two PAD.RobotV3 processes exist under the same bridge designer;
   whether both consume the bridge is unresolved. The computer-use node_repl
