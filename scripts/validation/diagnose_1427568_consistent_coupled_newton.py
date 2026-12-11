@@ -670,25 +670,11 @@ try:
             errs = {}
             for rname, (r0, re) in ROWS.items():
                 rv = Jf[r0:re, c0:c1] @ dv[c0:c1]
-                # Per-block quotient selection (K02): relevant endpoints for THIS
-                # block. Smooth blocks: always True -> central whenever both
-                # endpoints exist (they always do); fall back to the compatible
-                # one-sided quotient only if a relevant endpoint is incompatible
-                # (never for smooth blocks). Kdu: history endpoints. Projection
-                # blocks: projection endpoints.
-                _p_rel = bool(cdv.relevant_branch_ok(
-                    (rname, dr['col_block']), plus_hist_ok, plus_proj_ok))
-                _m_rel = bool(cdv.relevant_branch_ok(
-                    (rname, dr['col_block']), minus_hist_ok, minus_proj_ok))
-                _bcls = cdv.classify_fd_interval(_p_rel, _m_rel)
-                if _bcls == 'central':
-                    FD_b = (Fp[r0:re] - Fm[r0:re]) / (2.0 * h)
-                elif _bcls == 'one_sided_plus':
-                    FD_b = (Fp[r0:re] - F0v[r0:re]) / h
-                elif _bcls == 'one_sided_minus':
-                    FD_b = (F0v[r0:re] - Fm[r0:re]) / h
-                else:
-                    FD_b = (Fp[r0:re] - F0v[r0:re]) / h
+                # Operation 021 (L03): per-block quotient selection via the
+                # SHARED helper (identical to the synthetic fixture path).
+                FD_b, _bcls = cdv.select_block_quotient(
+                    Fp[r0:re], Fm[r0:re], F0v[r0:re], h, (rname, dr['col_block']),
+                    plus_hist_ok, plus_proj_ok, minus_hist_ok, minus_proj_ok)
                 fe = FD_b - rv
                 amax = float(np.max(np.abs(rv))) if len(rv) else 0.0
                 rel = float(np.max(np.abs(fe))) / max(amax, 1e-300)
@@ -821,8 +807,10 @@ try:
                             'analytic_product_max': float(_ev.get('analytic_product_max', 0.0)),
                             'fd_block_max': float(_ev.get('fd_block_max', 0.0))}
     _sz = kv['structural_zero_blocks']
-    _sz_complete = bool(_sz['dRu_dlambda'].get('sparse_absent') and _sz['dRu_dlambda'].get('fd_zero_evidence')
-                        and _sz['dP_du'].get('sparse_absent') and _sz['dP_du'].get('fd_zero_evidence'))
+    _sz_complete = bool(_complete.get('zeros_complete'))
+    # (The detailed per-block zero evidence above is retained in
+    # kv['structural_zero_blocks'] for diagnostics; the gate uses the shared
+    # complete acceptance outcome.)
     kv['structural_zero_coverage_complete'] = _sz_complete
     kv.setdefault('negative_controls_authenticated', [])
     kv['nonzero_selected_block_coverage'] = coverage
@@ -837,6 +825,13 @@ try:
     # require exact equality with the seven required identities.
     _agg_in = [{'id': _d['id'], 'role': _d['role'], 'col_block': _d['col_block'],
                 'per_h': _d.get('h_study', [])} for _d in dirs]
+    # Operation 021 (L04): the ONE complete acceptance function (shared with
+    # the synthetic qualification fixture).
+    _complete = cdv.complete_fd_acceptance(
+        _agg_in, required_coverage,
+        sparse_absent={'dRu_dlambda': bool(kv['structural_zero_blocks']['dRu_dlambda']['sparse_absent']),
+                       'dP_du': bool(kv['structural_zero_blocks']['dP_du']['sparse_absent'])})
+    kv['complete_fd_acceptance'] = _complete
     _agg_cov, _agg_fail, _agg_cross = cdv.aggregate_fd_coverage(_agg_in, required_coverage)
     kv['aggregate_measured_coverage'] = _agg_cov
     kv['aggregate_credited_crossing_failures'] = [list(f) for f in _agg_fail]
@@ -847,7 +842,7 @@ try:
     kv['negative_control_fail_closed'] = bool(not negative_controls_authenticated)
     # Operation 019 (J04): EXACT measured equality with the seven required
     # identities (no subset/superset tolerance).
-    coverage_complete = bool({k for k, v in coverage.items() if v} == set(required_coverage))
+    coverage_complete = bool(_complete.get('nonzero_exact'))
     kv['coverage_complete'] = coverage_complete
     # Fail-closed aggregate acceptance: a branch-compatible free-DOF direction must
     # exist, every required block must be covered, and no declared incompatible

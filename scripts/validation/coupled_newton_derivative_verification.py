@@ -280,18 +280,32 @@ def relevant_branch_ok(block, hist_compatible, proj_compatible):
     return True
 
 
-def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
-    """Operation 018 (H05) + 019 (J02): the ACTUAL accepted samples of one direction.
+def _block_class(row, bname):
+    """Effective classification of ONE block in a row (op 021 L01).
 
-    Operation 019 (J02): acceptance is RESIDUAL-BLOCK-specific. A row is returned
-    for a block only when THAT block's gate passes and its relevant-branch
-    requirement holds for the evaluated interval; smooth blocks (Kuu, Kud, Kdd,
-    multiplier identity, structural zeros) therefore credit independently even
-    when an unrelated nonsmooth block crosses in the same row. The returned rows
-    carry ``accepted_blocks`` (the credited block names for that row) and keep
-    the row-level ``gate_pass`` for diagnostics. Central route: one admissible
-    central sample per block. One-sided route: per block, at least two separated
-    admissible h in the SAME orientation with passing gates/relevance (J02/J04).
+    Prefers the block's own ``block_classification`` (emitted by the production
+    per-block quotient selection); falls back to the row-global
+    ``classification`` only for historical fixtures without per-block data.
+    """
+    ev = row.get('block_errors', {}).get(bname) or {}
+    bc = ev.get('block_classification', None)
+    if bc is not None:
+        return bc
+    return row.get('classification', 'crossing_secant')
+
+
+def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
+    """Operation 018 (H05) + 019 (J02) + 021 (L01): ACTUAL accepted samples.
+
+    Acceptance is RESIDUAL-BLOCK-specific using each block's OWN
+    ``block_classification`` (falling back to the row-global classification
+    only for legacy rows). A block credits only when its gate passes, its
+    relevant-branch requirement holds, and its numerical evidence is finite.
+    Central route: one admissible sample whose BLOCK classification is
+    'central'. One-sided route: per block, at least two separated admissible
+    h whose BLOCK classification is the same one-sided orientation. The
+    row-global ``crossing_secant`` flag never suppresses a block whose own
+    classification is non-crossing (L01/L02); it remains diagnostic metadata.
     """
     def _adm(r):
         return min_h <= r.get('h', -1.0) <= max_h
@@ -300,9 +314,16 @@ def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
         ev = r.get('block_errors', {}).get(bname)
         if ev is None:
             return False
-        return bool(ev.get('gate_pass', False) and ev.get('relevant_branch_ok', True))
+        if not (ev.get('gate_pass', False) and ev.get('relevant_branch_ok', True)):
+            return False
+        am = ev.get('analytic_product_max', None)
+        fm = ev.get('fd_block_max', None)
+        if am is None or fm is None:
+            return False  # missing evidence never passes (K03/L04)
+        if not (np.isfinite(am) and np.isfinite(fm)) or am < 0 or fm < 0:
+            return False
+        return True
 
-    # Collect block names present in any row.
     block_names = []
     for r in per_h_rows:
         for b in r.get('block_errors', {}):
@@ -310,38 +331,42 @@ def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
                 block_names.append(b)
 
     accepted = []
-    # Central route (per block).
+    def _credit(r, blocks):
+        for a in accepted:
+            if a.get('_src') is r:
+                for b in blocks:
+                    if b not in a['accepted_blocks']:
+                        a['accepted_blocks'].append(b)
+                return
+        rr = dict(r)
+        rr['_src'] = r
+        rr['accepted_blocks'] = list(blocks)
+        accepted.append(rr)
+
+    # Central route (per block classification).
     for r in per_h_rows:
-        if not _adm(r) or r.get('classification') != 'central':
+        if not _adm(r):
             continue
-        credited = [b for b in block_names if _block_passes(r, b)]
+        credited = [b for b in block_names
+                    if _block_class(r, b) == 'central' and _block_passes(r, b)]
         if credited:
-            rr = dict(r)
-            rr['accepted_blocks'] = credited
-            accepted.append(rr)
-    # One-sided route (per block, same orientation, separated pair).
+            _credit(r, credited)
+    # One-sided route (per block classification, same orientation, separated).
     for orient in ('one_sided_plus', 'one_sided_minus'):
-        cands = [r for r in per_h_rows if _adm(r) and r.get('classification') == orient]
+        cands = [r for r in per_h_rows if _adm(r)]
         if len(cands) < 2:
             continue
         for b in block_names:
-            good = [r for r in cands if _block_passes(r, b)]
+            good = [r for r in cands if _block_class(r, b) == orient and _block_passes(r, b)]
             if len(good) < 2:
                 continue
             hs = sorted({r['h'] for r in good})
             if not any(hs[i] >= 2.0 * hs[i - 1] for i in range(1, len(hs))):
                 continue
             for r in good:
-                # Merge into accepted (same row may credit different blocks via
-                # different orientations -- keep separate evidence rows).
-                rr = dict(r)
-                existing = [a for a in accepted if a is r]
-                if existing:
-                    if b not in existing[0].setdefault('accepted_blocks', []):
-                        existing[0]['accepted_blocks'].append(b)
-                else:
-                    rr['accepted_blocks'] = [b]
-                    accepted.append(rr)
+                _credit(r, [b])
+    for a in accepted:
+        a.pop('_src', None)
     return accepted
 
 
@@ -365,42 +390,125 @@ def aggregate_fd_coverage(direction_results, required_blocks):
     crossing_excluded = []
     for dr in direction_results:
         per_h = dr.get('per_h', [])
-        # Operation 019 (J03): record EVERY crossing orientation actually
-        # evaluated -- a one-sided interval whose opposite endpoint crosses is a
-        # crossing of that opposite orientation, excluded from credit for the
-        # crossed orientation while the compatible orientation stays eligible.
+        # Operation 019 (J03) + 021 (L02): record EVERY evaluated crossing with
+        # direction, h, orientation AND relevant block. Crossing exclusion is
+        # per-block (the block whose own classification is crossing_secant);
+        # the row-global crossing_secant flag is diagnostic metadata only and
+        # never discards other blocks' accepted evidence.
         for r in per_h:
             if r.get('positive_interval_crosses'):
-                crossing_excluded.append((dr.get('id'), r.get('h'), 'positive_interval'))
+                crossing_excluded.append((dr.get('id'), r.get('h'), 'positive_interval', None))
             if r.get('negative_interval_crosses'):
-                crossing_excluded.append((dr.get('id'), r.get('h'), 'negative_interval'))
-            if r.get('crossing_secant'):
-                crossing_excluded.append((dr.get('id'), r.get('h'), r.get('classification')))
+                crossing_excluded.append((dr.get('id'), r.get('h'), 'negative_interval', None))
+            for _bname in r.get('block_errors', {}):
+                if _block_class(r, _bname) == 'crossing_secant':
+                    crossing_excluded.append(
+                        (dr.get('id'), r.get('h'), 'crossing_secant', _bname))
         if dr.get('role') == 'negative_control':
-            # A control direction passing at some compatible h is NOT an
-            # authenticated crossing (H02): only flag if a crossing interval
-            # itself was credited, which accepted_samples_for_direction excludes
-            # by construction. Controls never contribute positive coverage.
+            # Controls never contribute positive coverage (declared design);
+            # a compatible interval on a control direction is not an
+            # authenticated crossing (H02/L02).
             continue
         acc = dr.get('evidence_rows')
         if acc is None:
             acc = accepted_samples_for_direction(per_h)
         for r in acc:
-            if r.get('crossing_secant'):
-                failures.append((dr.get('id'), r.get('h'), r.get('classification')))
-                continue
             credited = r.get('accepted_blocks')
             for bname, ev in r.get('block_errors', {}).items():
+                # L02: per-block exclusion -- a crossing block never credits,
+                # other accepted blocks in the same row still do.
+                if _block_class(r, bname) == 'crossing_secant':
+                    failures.append((dr.get('id'), r.get('h'), bname))
+                    continue
                 if credited is not None and bname not in credited:
-                    continue  # J02: credit only blocks accepted for this row
+                    continue  # credit only blocks accepted for this row
                 if not ev.get('gate_pass', False):
                     continue
                 if not ev.get('relevant_branch_ok', True):
                     continue
-                amax = float(ev.get('analytic_product_max', 0.0))
-                if amax > 1e-9:
+                amax = ev.get('analytic_product_max', None)
+                fm = ev.get('fd_block_max', None)
+                if amax is None or fm is None:
+                    continue
+                if not (np.isfinite(amax) and np.isfinite(fm)):
+                    continue  # nonfinite evidence never credited (L04)
+                if float(amax) > 1e-9:
                     coverage[bname + ':' + dr['col_block']] = True
     return coverage, failures, crossing_excluded
+
+
+def select_block_quotient(Fp_blk, Fm_blk, F0_blk, h, block, plus_hist_ok,
+                          plus_proj_ok, minus_hist_ok, minus_proj_ok):
+    """Operation 021 (L03): per-block FD quotient selection (shared).
+
+    Returns ``(FD_block, block_classification)`` choosing central / one-sided
+    from THIS block's relevant endpoint compatibilities only. Used identically
+    by the production diagnostic and the synthetic nonlinear fixture.
+    """
+    _p = relevant_branch_ok(block, plus_hist_ok, plus_proj_ok)
+    _m = relevant_branch_ok(block, minus_hist_ok, minus_proj_ok)
+    cls = classify_fd_interval(_p, _m)
+    if cls == 'central':
+        return (Fp_blk - Fm_blk) / (2.0 * h), cls
+    if cls == 'one_sided_plus':
+        return (Fp_blk - F0_blk) / h, cls
+    if cls == 'one_sided_minus':
+        return (F0_blk - Fm_blk) / h, cls
+    return (Fp_blk - F0_blk) / h, cls
+
+
+def complete_fd_acceptance(direction_results, required_blocks,
+                           zero_blocks=('dRu_dlambda', 'dP_du'),
+                           sparse_absent=None):
+    """Operation 021 (L04): the ONE complete acceptance function.
+
+    Combines measured seven-block coverage (exact equality) with explicit
+    structural-zero verification from accepted samples, returning a
+    machine-readable outcome dict. Used identically by the production
+    diagnostic and the synthetic qualification fixture: baseline must PASS;
+    every corruption (nonzero block, either zero, missing/nonfinite evidence)
+    must FAIL.
+    """
+    sparse_absent = sparse_absent or {}
+    coverage, failures, crossing = aggregate_fd_coverage(direction_results,
+                                                          required_blocks)
+    covered = {k for k, v in coverage.items() if v}
+    nonzero_ok = bool(covered == set(required_blocks))
+    # Structural zeros from accepted mandatory samples, block-specific (K03).
+    zero_ok = {}
+    for dr in direction_results:
+        if dr.get('role') == 'negative_control':
+            continue
+        acc = dr.get('evidence_rows') or accepted_samples_for_direction(dr.get('per_h', []))
+        for r in acc:
+            cred = r.get('accepted_blocks') or []
+            for rname in ('row_u', 'row_lam'):
+                if rname not in cred:
+                    continue
+                blk = ('dRu_dlambda' if (dr.get('col_block') == 'col_lam' and rname == 'row_u')
+                       else ('dP_du' if (dr.get('col_block') == 'col_u' and rname == 'row_lam')
+                             else None))
+                if blk is None:
+                    continue
+                ev = r.get('block_errors', {}).get(rname, {})
+                am = ev.get('analytic_product_max', None)
+                fm = ev.get('fd_block_max', None)
+                _col_ok = True  # mandatory directions are informative by construction
+                _sa = bool(sparse_absent.get(blk, True))
+                if am is None or fm is None or not np.isfinite(am) or not np.isfinite(fm):
+                    zero_ok.setdefault(blk, False)
+                    continue
+                if structural_zero_pass(float(am), float(fm), _col_ok, _sa):
+                    zero_ok[blk] = True
+                else:
+                    zero_ok.setdefault(blk, False)
+    zeros_complete = bool(all(zero_ok.get(z) for z in zero_blocks))
+    overall = bool(nonzero_ok and zeros_complete and not failures)
+    return {'pass': overall, 'nonzero_coverage': sorted(covered),
+            'nonzero_exact': nonzero_ok, 'zero_blocks': dict(zero_ok),
+            'zeros_complete': zeros_complete,
+            'credited_crossing_failures': [list(f) for f in failures],
+            'crossing_excluded': [list(c) for c in crossing]}
 
 
 def two_h_one_sided_acceptance(per_h_rows, row_name=None, min_h=1e-6, max_h=1e-3):

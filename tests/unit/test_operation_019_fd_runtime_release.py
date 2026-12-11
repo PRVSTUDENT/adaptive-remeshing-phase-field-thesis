@@ -147,37 +147,28 @@ def _run_direction(Jlin, x0, v, col_block, hs=(1e-3, 1e-4), corrupt_J=None):
         pok, mok = bool(sp == base_sig), bool(sm == base_sig)
         cls = cdv.classify_fd_interval(pok, mok)
         Fp = _fixture_residual(Jlin, xp); Fm = _fixture_residual(Jlin, xm)
-        if cls == 'central':
-            FD = (Fp - Fm) / (2 * h)
-        elif cls == 'one_sided_plus':
-            FD = (Fp - F0) / h
-        else:
-            FD = (F0 - Fm) / h
         errs = {}
         for rname, (r0, r1) in ROWS.items():
             rv = Jan0[r0:r1, c0:c1] @ v[c0:c1]
-            fe = FD[r0:r1] - rv
+            # Operation 021 (L03): SHARED per-block quotient -- identical to
+            # the production diagnostic path.
+            FD_b, bcls = cdv.select_block_quotient(
+                Fp[r0:r1], Fm[r0:r1], F0[r0:r1], h, (rname, col_block),
+                pok_h, pok_p, mok_h, mok_p)
+            fe = FD_b - rv
             amax = float(np.max(np.abs(rv))) if len(rv) else 0.0
             rel = float(np.max(np.abs(fe))) / max(amax, 1e-300)
             ok, _w = cdv.block_gate_pass(rel, float(np.max(np.abs(fe))), amax)
-            if cls == 'central':
-                hok, pok_ = (pok_h and mok_h), (pok_p and mok_p)
-            elif cls == 'one_sided_plus':
-                hok, pok_ = pok_h, pok_p
-            elif cls == 'one_sided_minus':
-                hok, pok_ = mok_h, mok_p
-            else:
-                hok = pok_ = False
-            relok = bool(cdv.relevant_branch_ok((rname, col_block), hok, pok_))
-            if cls in ('one_sided_plus', 'one_sided_minus') and rname == 'row_lam':
+            relok = bool(bcls != 'crossing_secant')
+            if bcls in ('one_sided_plus', 'one_sided_minus') and rname == 'row_lam':
                 if col_block == 'col_u':
                     exp = np.zeros(NPD)
-                elif cls == 'one_sided_plus':
+                elif bcls == 'one_sided_plus':
                     exp = aproj
                 else:
                     exp = cdv.negative_side_projection_expected(branch0, dd, dl,
                                                                   'd' if col_block == 'col_d' else 'lam')
-                fea = FD[r0:r1] - exp
+                fea = FD_b - exp
                 amax_e = float(np.max(np.abs(exp))) if len(exp) else 0.0
                 rela = float(np.max(np.abs(fea))) / max(amax_e, 1e-300)
                 oka, _wa = cdv.block_gate_pass(rela, float(np.max(np.abs(fea))), amax_e)
@@ -185,8 +176,9 @@ def _run_direction(Jlin, x0, v, col_block, hs=(1e-3, 1e-4), corrupt_J=None):
             errs[rname] = {'rel_err': rel, 'abs_err': float(np.max(np.abs(fe))),
                            'gate_pass': bool(ok and np.isfinite(rel)),
                            'relevant_branch_ok': relok,
+                           'block_classification': bcls,
                            'analytic_product_max': amax,
-                           'fd_block_max': float(np.max(np.abs(FD[r0:r1])))}
+                           'fd_block_max': float(np.max(np.abs(FD_b)))}
         per_h.append({'h': h, 'classification': cls,
                       'crossing_secant': cls == 'crossing_secant',
                       'positive_interval_crosses': not pok,

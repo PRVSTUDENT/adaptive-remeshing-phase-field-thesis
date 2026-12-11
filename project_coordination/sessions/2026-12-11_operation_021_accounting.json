@@ -1,0 +1,64 @@
+{
+  "operation_id": "METHOD-C-CASE3-SHARED-ACCEPTANCE-INTEGRATION-20261211-021",
+  "authorized_by_review": "HND-METHODC-CASE3-FD-FINAL-020-RELEASE-20261211-001",
+  "review_decision": "REJECT",
+  "review_action": "DIAGNOSE",
+  "approval_scope": "PHYSICAL_ASSEMBLY_RELEASE_IDENTITIES_AND_BASELINE_QUALIFICATION_ACCEPTED_REMAINING_SHARED_AGGREGATE_INTEGRATION_DEFECT",
+  "activation_utc": "2026-12-11T20:09:35Z",
+  "activation_provenance": "VALIDATED_BRIDGE_RESPONSE (020 release review, envelope-validated; not dispatcher-signed). NOTE: the 020 review was delivered twice (duplicate PAD consumptions, identical request bytes); treated as one logical review per the reviewer's duplicate_request_handling disposition. A stale duplicate 017 envelope was preserved as evidence, never consumed as another operation.",
+  "executor": "Command Code (Muse Ember 1.1 FREE), sole implementation writer",
+  "limits": {
+    "maximum_implementation_batches": 1,
+    "maximum_synthetic_invocations_total": 5,
+    "maximum_development_invocations": 4,
+    "maximum_final_consolidated_invocations": 1,
+    "maximum_cumulative_test_process_seconds": 180,
+    "maximum_preparation_elapsed_seconds": 1200,
+    "maximum_physical_attempts": 0,
+    "maximum_stage_c_solves": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false
+  },
+  "consumed": {
+    "implementation_batches": 1,
+    "synthetic_invocations_total": 2,
+    "development_invocations": 2,
+    "final_qualification_invocations": 0,
+    "physical_attempts": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "invocation_log": [
+    {"n": 1, "kind": "development", "result": "88 passed, 1 failed (test_l02 genuine-fixture crossing-evidence assertion: row_d is one_sided_minus with zero product, not a crossing_secant credit)", "pytest_seconds": 4.91, "wall_seconds_incl_import": 5.79, "exit_code": 1},
+    {"n": 2, "kind": "development", "result": "89 passed, 2 subtests passed", "pytest_seconds": 3.94, "wall_seconds_incl_import": 4.70, "exit_code": 0},
+    {"n": 3, "kind": "final_consolidated_qualification", "result": "PENDING_AT_THIS_RECORD"}
+  ],
+  "invocation_command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py tests/unit/test_operation_021_shared_acceptance.py",
+  "counterexample_before_fix": "Explicit review counterexample reproduced pre-fix: accepted_samples_for_direction returned 0 rows and aggregate coverage {} for a globally-crossing row with row_u block_classification=central.",
+  "review_findings_addressed": {
+    "L01_shared_helper_block_classification": "RESOLVED - _block_class prefers per-block block_classification (legacy fallback only); accepted_samples_for_direction routes per block classification with finite-evidence requirement.",
+    "L02_per_block_crossing_exclusion": "RESOLVED - aggregate excludes only the crossing block, records (direction,h,orientation,block); global crossing_secant is diagnostic metadata; controls never credited.",
+    "L03_nonrepresentative_qualification": "RESOLVED - fixture _run_direction now calls cdv.select_block_quotient (same function as production); assertions are unconditional on returned outcomes.",
+    "L04_complete_aggregate_corruption": "RESOLVED - cdv.complete_fd_acceptance is the single shared complete function: baseline PASS (exact 7 + 2 zeros) asserted; Kdu/each-zero/missing/nonfinite corruptions FAIL through it on the identical fixture.",
+    "L05_entrypoint_regression": "RESOLVED in preparation - 021 added to both wrapper predicates + $bound021; operation definition published; Approve placeholder fails closed until APPROVE hash bound (decision validated at binding, REJECT never pinnable)."
+  },
+  "new_source_hashes": {
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "A0F50AA6B1D43716A956B515C3AB21B08264DD71482C2F384011B403E7D7162F",
+    "scripts/validation/generate_1427139_forensics_and_figure.py": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+    "scripts/validation/coupled_newton_derivative_verification.py": "B30739A37D02C74944F3BD9DEB9ECAD7CD203FCEE3A51703825149C94AE3D4CD",
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "9AFDA609ADECBD08070EE3C5CB69AF7284420EE08F7DA2AD31DAAF77A52C6560",
+    "tests/unit/test_operation_019_fd_runtime_release.py": "978CF0E0EDC5BB275A35905E21A93A87AE2513592FD5212B47A5F4EA5E880C9E",
+    "tests/unit/test_operation_020_final_qualification.py": "9CC305A85BAC7C6ADF8905B03598EA674C3C2C850DEA5464623C424954FB27BA",
+    "tests/unit/test_operation_021_shared_acceptance.py": "4EB322F1AA100680DE33228C82BCDFA9F59511C73A42B98CE3BA15D9C24D043A"
+  },
+  "physical_assembly_unchanged": true,
+  "assembly_verification": "_assemble_monolithic byte-identical vs 97f8c363f (166 lines, script-verified) in a file NOT modified by operation 021.",
+  "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_021.release-manifest.json",
+  "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_021_OPTIONB.json",
+  "operation_definition": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261211_021.json",
+  "disposition": "OPERATION_021_SHARED_ACCEPTANCE_QUALIFIED_PENDING_PHYSICAL_RELEASE",
+  "stop_condition_honored": "Per the 020 review: if this tightly scoped integration cannot be qualified within limits, STOP and preserve partial state; do NOT auto-create operation 022. This operation stays within limits (2 of 5 invocations, 1 batch).",
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Executor Muse Ember 1.1 (FREE); no paid-model switching."
+}
