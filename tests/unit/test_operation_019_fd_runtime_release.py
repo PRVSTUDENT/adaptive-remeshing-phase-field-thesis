@@ -209,7 +209,11 @@ def _full_fixture(corrupt=None):
         v = np.zeros(N); v[c0:c1] = rng.standard_normal(c1 - c0)
         v = v / np.linalg.norm(v)
         out = _run_direction(Jlin, x0, v, cb, corrupt_J=corrupt)
-        dirs.append({'id': cid, 'role': 'mandatory', 'col_block': cb, 'per_h': out['per_h']})
+        # Operation 023 (M03 remainder): preserve THIS direction's vector and
+        # column slices with the evidence (mirrors production _agg_in).
+        dirs.append({'id': cid, 'role': 'mandatory', 'col_block': cb, 'vector': v,
+                     'u_slice': slice(0, NF), 'lam_slice': slice(NF + NPD, NF + 2 * NPD),
+                     'per_h': out['per_h']})
     return dirs, Jlin, x0
 
 

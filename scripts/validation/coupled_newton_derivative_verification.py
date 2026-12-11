@@ -460,41 +460,43 @@ def select_block_quotient(Fp_blk, Fm_blk, F0_blk, h, block, plus_hist_ok,
 
 
 def _direction_informative(direction_result, row_name, row=None):
-    """Operation 022 (M03): measured input informativeness for a zero block.
+    """Operation 023 (M03 remainder): SAMPLE-SPECIFIC input informativeness.
 
-    dRu/dlambda needs a nonzero lambda-column direction; dP/du needs a nonzero
-    u-column direction. Sources, in order: (1) the direction vector when the
-    caller carries one (production dirs); (2) the accepted sample's own
-    measured evidence -- a credited block with positive analytic_product_max
-    in the relevant input column proves an informative perturbation was
-    actually applied (synthetic fixture rows carry no vector but do carry
-    accepted per-block evidence). Otherwise False (fail closed).
+    The perturbation direction preserved with THIS accepted sample is the only
+    admissible evidence: dRu/dlambda requires a nonempty, finite, nonzero
+    lambda-column slice of that sample's own direction; dP/du requires the
+    u-column slice. Another direction in the same column can never supply
+    informativeness. Missing/zero/nonfinite direction evidence fails closed.
+    The direction is read from the row's preserved ``vector`` (production dirs
+    and updated fixtures carry it per direction result; per-row ``vector``
+    overrides when present).
     """
-    vec = direction_result.get('vector', None)
-    if vec is not None:
-        try:
-            v = np.asarray(vec, dtype=np.float64).ravel()
-        except Exception:
-            return False
-        if v.size == 0 or not np.all(np.isfinite(v)):
-            return False
-        return bool(np.max(np.abs(v)) > 0.0)
-    if row is not None:
-        ev = row.get('block_errors', {}).get(row_name, {})
-        am = ev.get('analytic_product_max', None)
-        # The zero block's own analytic product is ~0 by definition, so
-        # informativeness must come from its SIBLING blocks in the same
-        # accepted row: any credited sibling with a positive product proves
-        # the input perturbation was nonzero and informative.
-        cred = row.get('accepted_blocks') or []
-        for sib in cred:
-            if sib == row_name:
-                continue
-            sev = row.get('block_errors', {}).get(sib, {})
-            sam = sev.get('analytic_product_max', None)
-            if sam is not None and np.isfinite(sam) and float(sam) > 0.0:
-                return True
-    return False
+    vec = None
+    if row is not None and row.get('vector', None) is not None:
+        vec = row.get('vector')
+    elif direction_result is not None:
+        vec = direction_result.get('vector', None)
+    if vec is None:
+        return False
+    try:
+        v = np.asarray(vec, dtype=np.float64).ravel()
+    except Exception:
+        return False
+    if v.size == 0 or not np.all(np.isfinite(v)):
+        return False
+    cb = (direction_result or {}).get('col_block', '')
+    # Relevant input-column slice of THIS sample's direction.
+    if row_name == 'row_u' and cb == 'col_lam':
+        # lambda block: last third-sized segment when length is divisible by 3
+        # segments is unknown here; use the caller-provided slice if present.
+        sl = (direction_result or {}).get('lam_slice', None)
+        seg = v[sl] if sl is not None else v
+        return bool(seg.size > 0 and np.all(np.isfinite(seg)) and float(np.max(np.abs(seg))) > 0.0)
+    if row_name == 'row_lam' and cb == 'col_u':
+        sl = (direction_result or {}).get('u_slice', None)
+        seg = v[sl] if sl is not None else v
+        return bool(seg.size > 0 and np.all(np.isfinite(seg)) and float(np.max(np.abs(seg))) > 0.0)
+    return bool(np.max(np.abs(v)) > 0.0)
 
 
 def complete_fd_acceptance(direction_results, required_blocks,
@@ -536,12 +538,12 @@ def complete_fd_acceptance(direction_results, required_blocks,
                 ev = r.get('block_errors', {}).get(rname, {})
                 am = ev.get('analytic_product_max', None)
                 fm = ev.get('fd_block_max', None)
-                # Operation 022 (M03): explicit evidence only. Missing sparse
-                # flag -> False; informativeness from the caller's measured
-                # flags (production) or derived from the direction vector
-                # (fixture rows carry 'vector' when available).
-                _col_ok = bool(input_informative.get(
-                    blk, _direction_informative(dr, rname, r)))
+                # Operation 023 (M03 remainder): SAMPLE-SPECIFIC informativeness
+                # from THIS sample's preserved direction. A global caller flag
+                # may only RESTRICT (explicit False), never supply evidence.
+                _sample_ok = _direction_informative(dr, rname, r)
+                _global_ok = bool(input_informative.get(blk, True))
+                _col_ok = bool(_sample_ok and _global_ok)
                 _sa = bool(sparse_absent.get(blk, False))
                 if am is None or fm is None or not np.isfinite(am) or not np.isfinite(fm):
                     zero_ok.setdefault(blk, False)
