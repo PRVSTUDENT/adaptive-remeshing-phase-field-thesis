@@ -94,8 +94,69 @@ function Test-CommitMatch {
     return $false
 }
 
+function Test-OwnerAuthorizedStageAB {
+    param([string]$Workspace)
+    # Operation-specific owner-authorized alternative provenance route (Option B, 2026-12-11).
+    # This verifies ONLY the single Stage A/B operation against the explicit project-owner
+    # authorization, the archived independent scientific APPROVE, and the exact immutable-package
+    # hashes. It is NOT cryptographically authenticated review, does NOT emit
+    # AUTHENTICATED_INDEPENDENT_REVIEW, and cannot be reused for any other operation / Stage C /
+    # Abaqus / PBS (the binding is hardcoded and the provenance label is distinct). The existing
+    # dispatcher remains unchanged for every other operation.
+    $bound = @{
+        Operation = 'method_c_case3_local_stageab_20261211_001'
+        Review    = 'HND-METHODC-CASE3-PHYSICAL-STAGEAB-FINAL-RELEASE-20261211-001'
+        Commit    = '6093542b289badaaacda1624f668e5f8e0a9b43d'
+        Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
+        Manifest  = '3F158317752CD2A930E3165DD28457E2F82385BF54E803C3A1C1F0593B6B1820'
+        Approve   = 'DCA9D8C0639CACE448B8525428C57AB89748303227F0A4C67F4DCF56D518A51B'
+    }
+    $ownerAuthPath = Join-Path $Workspace 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_OPTIONB.json'
+    if (-not (Test-Path -LiteralPath $ownerAuthPath)) {
+        return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_MISSING'; correlation_id = $bound.Review; exit_code = $null; detail = 'owner authorization document not found' }
+    }
+    try { $oa = Get-Content -Raw -LiteralPath $ownerAuthPath | ConvertFrom-Json } catch {
+        return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_MALFORMED'; correlation_id = $bound.Review; exit_code = $null; detail = 'owner authorization document malformed' }
+    }
+    $oaBind = $oa.exclusive_binding
+    if ($null -eq $oaBind -or
+        [string]$oaBind.operation_id -ne $bound.Operation -or
+        [string]$oaBind.review_id -ne $bound.Review -or
+        [string]$oaBind.reviewed_package_commit -ne $bound.Commit -or
+        [string]$oaBind.qualified_numerical_source_commit -ne $bound.Source -or
+        [string]$oaBind.release_manifest_sha256 -ne $bound.Manifest) {
+        return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_BINDING_MISMATCH'; correlation_id = $bound.Review; exit_code = $null; detail = 'owner authorization binding does not match the hardcoded operation/package identity' }
+    }
+    if ($oa.is_cryptographically_authenticated_review -or [string]$oa.provenance_label -ne 'OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW') {
+        return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_PROVENANCE_MISLABELED'; correlation_id = $bound.Review; exit_code = $null; detail = 'owner authorization must not be labeled cryptographically authenticated' }
+    }
+    $approvePath = Join-Path $Workspace 'project_coordination/bridge_thesis_review/HND-METHODC-CASE3-PHYSICAL-STAGEAB-FINAL-RELEASE-20261211-001.validated-response.txt'
+    if (-not (Test-Path -LiteralPath $approvePath)) {
+        return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_APPROVE_MISSING'; correlation_id = $bound.Review; exit_code = $null; detail = 'archived independent APPROVE response not found' }
+    }
+    $approveSha = (Get-FileSha256 -Path $approvePath).ToUpper()
+    if ($approveSha -ne $bound.Approve) {
+        return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_APPROVE_HASH_MISMATCH'; correlation_id = $bound.Review; exit_code = $null; detail = 'archived APPROVE response SHA-256 does not match the bound identity' }
+    }
+    $manifestPath = Join-Path $Workspace 'project_coordination/local_execution/method_c_case3_local_stageab_20261211_001.release-manifest.json'
+    if (-not (Test-Path -LiteralPath $manifestPath)) {
+        return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_MANIFEST_MISSING'; correlation_id = $bound.Review; exit_code = $null; detail = 'release manifest not found' }
+    }
+    $manifestSha = (Get-FileSha256 -Path $manifestPath).ToUpper()
+    if ($manifestSha -ne $bound.Manifest) {
+        return @{ ok = $false; reason = 'OWNER_AUTHORIZATION_MANIFEST_HASH_MISMATCH'; correlation_id = $bound.Review; exit_code = $null; detail = 'release manifest SHA-256 does not match the immutable binding' }
+    }
+    return @{ ok = $true; reason = 'OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW'; correlation_id = $bound.Review; exit_code = 0; detail = 'Owner-authorized alternative provenance (Option B): explicit owner authorization + archived independent scientific APPROVE + exact immutable-package hashes verified; NOT cryptographically authenticated review.' }
+}
+
 function Test-Mode1LocalAuthorization {
     param([string]$Workspace, [string]$OperationId, [string]$PythonPath)
+    # Operation-specific owner-authorized alternative provenance route (Option B, 2026-12-11).
+    # Applies ONLY to the single Stage A/B operation; every other operation uses the unchanged
+    # dispatcher --check-review path below.
+    if ($OperationId -eq 'method_c_case3_local_stageab_20261211_001') {
+        return Test-OwnerAuthorizedStageAB -Workspace $Workspace
+    }
     $dispatcher = Join-Path $Workspace 'scripts/controller/review_dispatcher.py'
     if (-not (Test-Path -LiteralPath $dispatcher)) {
         return @{ ok = $false; reason = 'AUTHORIZATION_DISPATCHER_UNAVAILABLE'; correlation_id = ''; exit_code = $null; detail = 'scripts/controller/review_dispatcher.py not found in workspace' }
@@ -325,8 +386,10 @@ function Invoke-Mode1LocalStageAB {
     }
 
     $auth = Test-Mode1LocalAuthorization -Workspace $Workspace -OperationId $OperationId -PythonPath $PythonPath
+    $ownerAuthorized = ($auth.reason -eq 'OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW')
     $base.authorization = [pscustomobject]@{
-        dispatcher_attested = [bool]$auth.ok
+        dispatcher_attested = [bool]($auth.ok -and -not $ownerAuthorized)
+        owner_authorized = [bool]$ownerAuthorized
         exit_code = $auth.exit_code
         reason = $auth.reason
         detail = $auth.detail
@@ -363,15 +426,19 @@ function Invoke-Mode1LocalStageAB {
     }
 
     $correlationId = Get-Mode1DispatcherCorrelationId -Workspace $Workspace -OperationId $OperationId
+    if ($ownerAuthorized -and [string]::IsNullOrWhiteSpace($correlationId)) {
+        $correlationId = [string]$auth.correlation_id
+    }
     if (-not [string]::IsNullOrWhiteSpace($ReviewHandoffId) -and $correlationId -and ($ReviewHandoffId.Trim() -ne $correlationId.Trim())) {
         $base.stage = 'IDENTITY'; $base.failure_reason = 'REVIEW_HANDOFF_MISMATCH'
         return $base
     }
     $base.authorization = [pscustomobject]@{
-        dispatcher_attested = $true
+        dispatcher_attested = [bool](-not $ownerAuthorized)
+        owner_authorized = [bool]$ownerAuthorized
         exit_code = 0
-        reason = ''
-        detail = 'AUTHENTICATED_INDEPENDENT_REVIEW'
+        reason = $(if ($ownerAuthorized) { 'OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW' } else { '' })
+        detail = $(if ($ownerAuthorized) { 'OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW' } else { 'AUTHENTICATED_INDEPENDENT_REVIEW' })
         correlation_id = $correlationId
         definition_kind = $defKind
     }
@@ -707,10 +774,14 @@ function Invoke-Mode1LocalStageABFromManifest {
     }
 
     # F01: verify the manifest raw-byte SHA-256 equals the authenticated dispatcher manifest key
-    # (the receipt state file is keyed by that hash).
+    # (the receipt state file is keyed by that hash). The single owner-authorized Stage A/B
+    # operation (Option B, 2026-12-11) uses the alternative provenance route (verified in the core
+    # authorization phase) and has no dispatcher receipt state; every other operation still requires
+    # the authenticated dispatcher state.
     $manifestKey = (Get-FileSha256 -Path $manifestPath).ToLower()
     $statePath = Join-Path $ws ('project_coordination/review_dispatch/' + $OperationId + '-' + $manifestKey + '.json')
-    if (-not (Test-Path -LiteralPath $statePath)) { throw 'RELEASE_MANIFEST_NOT_AUTHENTICATED' }
+    $ownerAuthorizedOp = ($OperationId -eq 'method_c_case3_local_stageab_20261211_001')
+    if (-not $ownerAuthorizedOp -and -not (Test-Path -LiteralPath $statePath)) { throw 'RELEASE_MANIFEST_NOT_AUTHENTICATED' }
 
     $m = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
 
