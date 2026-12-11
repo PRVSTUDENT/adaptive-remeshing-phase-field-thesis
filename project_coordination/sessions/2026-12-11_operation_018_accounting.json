@@ -22,16 +22,35 @@
   },
   "consumed": {
     "implementation_batches": 1,
-    "synthetic_suite_invocations_total": 1,
+    "synthetic_suite_invocations_total": 2,
     "development_invocations": 1,
-    "final_qualification_invocations": 0,
+    "final_qualification_invocations": 1,
     "physical_attempts": 0,
     "stage_c_solves": 0,
     "abaqus_invocations": 0,
     "pbs_submissions": 0
   },
   "invocation_log": [
-    {"n": 1, "kind": "development", "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py", "result": "76 passed, 2 subtests passed", "pytest_seconds": 3.00, "wall_seconds_incl_import": 3.72, "exit_code": 0, "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"}
+    {
+      "n": 1,
+      "kind": "development",
+      "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py",
+      "result": "76 passed, 2 subtests passed",
+      "pytest_seconds": 3.0,
+      "wall_seconds_incl_import": 3.72,
+      "exit_code": 0,
+      "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+    },
+    {
+      "n": 2,
+      "kind": "final_consolidated_qualification",
+      "command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py",
+      "result": "76 passed, 2 subtests passed",
+      "pytest_seconds": 2.93,
+      "wall_seconds_incl_import": 3.75,
+      "exit_code": 0,
+      "interpreter": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+    }
   ],
   "review_findings_addressed": {
     "H01_negative_orientation": "RESOLVED - cdv.negative_side_projection_expected = -DP(x;-v); diagnostic uses it for one_sided_minus; orientation metadata 'negative'; smooth-interior (+) and exact-bound regression tests pass.",
@@ -43,7 +62,7 @@
     "H07_screening": "RESOLVED - builder screen tries all registered h ascending; diagnostic requires informative assembled Kdu@v (>1e-9) before registering the mandatory mechanical direction; projection filtering already componentwise (017).",
     "H08_manifest_schema": "RESOLVED - 018 manifest populates wrapper-required source_commit (= corrected_package_commit) alongside numerical_base_commit provenance; all wrapper-required fields present.",
     "H09_optionb_binding": "RESOLVED in preparation - Invoke-Mode1LocalStageAB.ps1 gains an exact-operation 018 Option B binding (placeholders fail closed until pinned with actual manifest/commit/APPROVE hashes); operation 001 binding preserved verbatim; dispatcher route unchanged for all other operations. No owner consent inferred.",
-    "H10_final_qualification": "PENDING - final consolidated qualification (invocation 2 of 5 budget) to be run after this record; development run above is not relabeled."
+    "H10_final_qualification": "COMPLETED - invocation 2 of 5 (final consolidated): 76 passed, 2 subtests, exit 0. Development run (invocation 1) preserved separately, not relabeled."
   },
   "new_source_hashes": {
     "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "D7A062E236C00F331D5A54B6B69BC2B1EDA97408F44CA1B75407B56FA5512AD9",
@@ -57,5 +76,6 @@
   "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_018.release-manifest.json",
   "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_018_OPTIONB.json",
   "disposition": "OPERATION_018_NUMERICAL_VERIFICATION_QUALIFIED_PENDING_PHYSICAL_RELEASE",
-  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires matching APPROVE to the 018 release review + pinned Option B binding identities in the wrapper + fresh operation-018 authorization. Executor Muse Ember 1.1 (FREE); no paid-model switching."
+  "notes": "Cumulative PBS preserved at 138/142. 0 physical during preparation. Physical Stage A/B requires matching APPROVE to the 018 release review + pinned Option B binding identities in the wrapper + fresh operation-018 authorization. Executor Muse Ember 1.1 (FREE); no paid-model switching.",
+  "corrected_package_commit": "09d6b2eb52c635a3cb34358e5f180b4c67ff9952"
 }

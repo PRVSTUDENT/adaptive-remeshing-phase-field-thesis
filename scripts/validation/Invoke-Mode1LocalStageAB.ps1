@@ -123,7 +123,7 @@ function Test-OwnerAuthorizedStageAB {
     $bound018 = @{
         Operation = 'method_c_case3_local_stageab_20261211_018'
         Review    = 'HND-METHODC-CASE3-FD-ORIENTATION-018-RELEASE-20261211-001'
-        Commit    = 'TO_BE_PINNED_AT_COMMIT'
+        Commit    = '09d6b2eb52c635a3cb34358e5f180b4c67ff9952'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = 'TO_BE_PINNED_AT_COMMIT'
         Approve   = 'TO_BE_PINNED_AT_COMMIT'
