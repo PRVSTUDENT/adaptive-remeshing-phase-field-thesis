@@ -351,13 +351,16 @@ def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
                     if _block_class(r, b) == 'central' and _block_passes(r, b)]
         if credited:
             _credit(r, credited)
-    # One-sided route (per block classification, same orientation, separated).
+    # One-sided route (per block classification, same orientation family,
+    # separated). Operation 025: *_2nd second-order stencils belong to their
+    # orientation family and must participate in a separated admissible pair.
     for orient in ('one_sided_plus', 'one_sided_minus'):
+        _family = (orient, orient + '_2nd')
         cands = [r for r in per_h_rows if _adm(r)]
         if len(cands) < 2:
             continue
         for b in block_names:
-            good = [r for r in cands if _block_class(r, b) == orient and _block_passes(r, b)]
+            good = [r for r in cands if _block_class(r, b) in _family and _block_passes(r, b)]
             if len(good) < 2:
                 continue
             hs = sorted({r['h'] for r in good})
@@ -440,12 +443,21 @@ def aggregate_fd_coverage(direction_results, required_blocks):
 
 
 def select_block_quotient(Fp_blk, Fm_blk, F0_blk, h, block, plus_hist_ok,
-                          plus_proj_ok, minus_hist_ok, minus_proj_ok):
-    """Operation 021 (L03): per-block FD quotient selection (shared).
+                          plus_proj_ok, minus_hist_ok, minus_proj_ok,
+                          Fp2_blk=None, Fm2_blk=None):
+    """Operation 021 (L03) + 025 (R25_KDU): per-block FD quotient selection.
 
     Returns ``(FD_block, block_classification)`` choosing central / one-sided
-    from THIS block's relevant endpoint compatibilities only. Used identically
-    by the production diagnostic and the synthetic nonlinear fixture.
+    from THIS block's relevant endpoint compatibilities only. Operation 025:
+    for the history-dependent Kdu block (row_d:col_u) under a one-sided
+    classification, when the second same-side endpoint residual
+    (``Fp2_blk`` at +2h / ``Fm2_blk`` at -2h) is supplied, the second-order
+    one-sided stencil is used:
+      D_plus_2(h)  = [-3F(x) + 4F(x+hv) - F(x+2hv)] / (2h)
+      D_minus_2(h) = [3F(x) - 4F(x-hv) + F(x-2hv)] / (2h)
+    which cancels the O(h) curvature term of the quadratic history energy on
+    a fixed branch segment. Callers must authenticate BOTH same-side
+    endpoints against the selected history branch before supplying them.
     """
     _p = relevant_branch_ok(block, plus_hist_ok, plus_proj_ok)
     _m = relevant_branch_ok(block, minus_hist_ok, minus_proj_ok)
@@ -453,8 +465,12 @@ def select_block_quotient(Fp_blk, Fm_blk, F0_blk, h, block, plus_hist_ok,
     if cls == 'central':
         return (Fp_blk - Fm_blk) / (2.0 * h), cls
     if cls == 'one_sided_plus':
+        if block == ('row_d', 'col_u') and Fp2_blk is not None:
+            return (-3.0 * F0_blk + 4.0 * Fp_blk - Fp2_blk) / (2.0 * h), 'one_sided_plus_2nd'
         return (Fp_blk - F0_blk) / h, cls
     if cls == 'one_sided_minus':
+        if block == ('row_d', 'col_u') and Fm2_blk is not None:
+            return (3.0 * F0_blk - 4.0 * Fm_blk + Fm2_blk) / (2.0 * h), 'one_sided_minus_2nd'
         return (F0_blk - Fm_blk) / h, cls
     return (Fp_blk - F0_blk) / h, cls
 
@@ -559,6 +575,87 @@ def complete_fd_acceptance(direction_results, required_blocks,
             'zeros_complete': zeros_complete,
             'credited_crossing_failures': [list(f) for f in failures],
             'crossing_excluded': [list(c) for c in crossing]}
+
+
+def build_selected_multiplier_direction(branch, z, lower, upper, fixed,
+                                        h_target=1e-3):
+    """Operation 025 (R25_LAMBDA): informative pure-multiplier direction from
+    the SELECTED free projection derivative.
+
+    The production assembler selects P_lambda=1 on every nonfixed DOF with
+    lower <= z <= upper (including exact switches), and 0 on strict-bound or
+    fixed rows. This constructor follows that selected derivative:
+      * strict-interior rows: sign toward the LARGER interior margin;
+      * exact-lower rows (z==lower): +1 (toward interior);
+      * exact-upper rows (z==upper): -1 (toward interior).
+    A component is admitted only if the normalized perturbation at h_target
+    in its chosen sign stays on the selected branch (strict interior: does
+    not cross the bound in that direction; exact switches: moves inward).
+    Returns ``(direction, support_mask, signs)`` or ``(None, empty, signs)``
+    when no informative support exists. The identity block (row_d:col_lam)
+    and structural zero (dRu/dlambda) verify against the SAME direction;
+    P_lambda authenticates only the one-sided selected-branch quotient.
+    """
+    z = np.asarray(z, dtype=np.float64)
+    lower = np.asarray(lower, dtype=np.float64)
+    upper = np.asarray(upper, dtype=np.float64)
+    fixed = np.asarray(fixed, dtype=bool)
+    branch = np.asarray(branch, dtype=np.int8)
+    n = len(z)
+    signs = np.zeros(n)
+    admissible = np.zeros(n, dtype=bool)
+    # Exact switches: inward signs (always admissible for small h).
+    ex_lo = (branch == 4)
+    ex_up = (branch == 5)
+    signs[ex_lo] = 1.0
+    signs[ex_up] = -1.0
+    admissible[ex_lo | ex_up] = True
+    # Strict interior: sign toward larger margin; admissible if the
+    # normalized step (unknown until support known) fits -- screened here
+    # with the unnormalized unit step as a necessary condition, then the
+    # caller verifies actual endpoint classifications.
+    interior = (branch == 0)
+    if np.any(interior):
+        d_lo = z - lower
+        d_up = upper - z
+        toward_up = d_up >= d_lo
+        signs[interior] = np.where(toward_up[interior], 1.0, -1.0)
+        # distance in the chosen direction
+        dist = np.where(toward_up, d_up, d_lo)
+        admissible[interior] = dist[interior] > 0.0
+    support = admissible & (signs != 0.0) & (~fixed)
+    # Selected P_lambda is 1 exactly on nonfixed selected-free rows; bound
+    # rows (1,2) and fixed (3) carry derivative 0 -> never support.
+    support &= (branch == 0) | (branch == 4) | (branch == 5)
+    if not np.any(support):
+        return None, np.zeros(n, dtype=bool), signs
+    raw = np.where(support, signs, 0.0)
+    direction = raw / float(np.linalg.norm(raw))
+    # Final normalized admissibility at h_target for strict-interior rows:
+    # h*|delta| must not cross the bound in the chosen direction.
+    keep = support.copy()
+    inter_idx = np.flatnonzero(interior & support)
+    if len(inter_idx):
+        d_lo = z - lower; d_up = upper - z
+        dist = np.where(signs > 0, d_up, d_lo)
+        ok = h_target * np.abs(direction[inter_idx]) < dist[inter_idx]
+        keep[inter_idx[~ok]] = False
+    if not np.any(keep):
+        return None, np.zeros(n, dtype=bool), signs
+    direction = np.where(keep, direction, 0.0)
+    direction = direction / float(np.linalg.norm(direction))
+    return direction, keep, signs
+
+
+def build_pure_multiplier_direction(n):
+    """Operation 025 (R25_LAMBDA fallback): informative pure multiplier
+    direction for the smooth identity / structural-zero blocks when no
+    projection-sensitive direction is attainable. Unit vector on the first
+    DOF is NOT used (could be bound/fixed); caller selects support. This
+    helper returns the all-ones normalized direction over all DOFs, to be
+    masked by the caller to selected-free rows."""
+    v = np.ones(int(n))
+    return v / float(np.linalg.norm(v))
 
 
 def two_h_one_sided_acceptance(per_h_rows, row_name=None, min_h=1e-6, max_h=1e-3):

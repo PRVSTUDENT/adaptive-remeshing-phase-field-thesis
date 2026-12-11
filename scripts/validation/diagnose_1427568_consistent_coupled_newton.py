@@ -560,6 +560,42 @@ try:
         return None, 0.0, np.zeros(len(zbase), dtype=bool), None
     _pd_dir, _pd_h, _pd_sup, _pd_ht = _build_proj_with_fallback('d')
     _pl_dir, _pl_h, _pl_sup, _pl_ht = _build_proj_with_fallback('lam')
+    # Operation 025 (R25_LAMBDA): when the strict-interior constructor yields
+    # nothing (the recovered-run failure), fall back to the SELECTED-branch
+    # multiplier direction (exact switches inward, strict interior toward
+    # larger margin). Publish the actual branch distribution as evidence.
+    kv['projection_branch_counts'] = {
+        'strict_interior': int(np.sum(proj_branch == 0)),
+        'strict_lower': int(np.sum(proj_branch == 1)),
+        'strict_upper': int(np.sum(proj_branch == 2)),
+        'fixed': int(np.sum(proj_branch == 3)),
+        'exact_lower': int(np.sum(proj_branch == 4)),
+        'exact_upper': int(np.sum(proj_branch == 5))}
+    if _pl_dir is None:
+        _sel_dir, _sel_sup, _sel_signs = cdv.build_selected_multiplier_direction(
+            proj_branch, zbase, lower, upper, fixed, h_target=1e-6)
+        kv['selected_multiplier_direction'] = {
+            'available': bool(_sel_dir is not None),
+            'support_count': int(np.sum(_sel_sup)) if _sel_dir is not None else 0}
+        if _sel_dir is not None:
+            _pl_dir, _pl_sup, _pl_ht = _sel_dir, _sel_sup, 1e-6
+    # Smooth identity/zero fallback: if STILL nothing projection-sensitive is
+    # attainable, register a pure multiplier direction over selected-free rows
+    # for row_d:col_lam + dRu_dlambda ONLY (never credits P_lambda: its
+    # relevant-branch flag stays False on bound rows by construction of the
+    # per-block relevance check in the FD loop... verified by actual
+    # endpoint signatures downstream).
+    if _pl_dir is None:
+        _free_sel = (proj_branch == 0) | (proj_branch == 4) | (proj_branch == 5)
+        if np.any(_free_sel):
+            _pure = np.where(_free_sel, 1.0, 0.0)
+            _pure = _pure / float(np.linalg.norm(_pure))
+            dirs.append({'id': 'lam_pure_identity_direction', 'col_block': 'col_lam',
+                         'role': 'mandatory',
+                         'vector': np.concatenate([np.zeros(nf + npd), _pure])})
+            kv['selected_multiplier_direction'] = {
+                'available': True, 'support_count': int(np.sum(_free_sel)),
+                'pure_identity_fallback': True}
     kv['projection_direction_construction'] = {
         'd_bound': {'available': bool(_pd_dir is not None),
                     'support_count': int(np.sum(_pd_sup)) if _pd_dir is not None else 0,
@@ -652,6 +688,21 @@ try:
             # AND projection both cross at the endpoints).
             Fp = assemble_c(up_, dp_, lp_, False)[0]
             Fm = assemble_c(um_, dm_, lm_, False)[0]
+            # Operation 025 (R25_KDU): second same-side endpoints for the
+            # history-dependent Kdu block, each authenticated against the
+            # selected history branch before use. Only evaluated when the
+            # corresponding first endpoint is history-compatible.
+            Fp2 = Fm2 = None
+            if plus_hist_ok and dr['col_block'] == 'col_u':
+                up2_, dp2_, lp2_ = state_from(x0v + 2.0 * h * dv)
+                s2p, _ = full_sig(up2_, dp2_, lp2_)
+                if s2p[:_nhist] == base_hist_sig:
+                    Fp2 = assemble_c(up2_, dp2_, lp2_, False)[0]
+            if minus_hist_ok and dr['col_block'] == 'col_u':
+                um2_, dm2_, lm2_ = state_from(x0v - 2.0 * h * dv)
+                s2m, _ = full_sig(um2_, dm2_, lm2_)
+                if s2m[:_nhist] == base_hist_sig:
+                    Fm2 = assemble_c(um2_, dm2_, lm2_, False)[0]
             row = {'h': h, 'branch_stable': stable, 'one_sided': one_sided,
                    'plus_matches_selected_branches': plus_compatible,
                    'minus_matches_selected_branches': minus_compatible,
@@ -674,7 +725,9 @@ try:
                 # SHARED helper (identical to the synthetic fixture path).
                 FD_b, _bcls = cdv.select_block_quotient(
                     Fp[r0:re], Fm[r0:re], F0v[r0:re], h, (rname, dr['col_block']),
-                    plus_hist_ok, plus_proj_ok, minus_hist_ok, minus_proj_ok)
+                    plus_hist_ok, plus_proj_ok, minus_hist_ok, minus_proj_ok,
+                    Fp2_blk=(Fp2[r0:re] if Fp2 is not None else None),
+                    Fm2_blk=(Fm2[r0:re] if Fm2 is not None else None))
                 fe = FD_b - rv
                 amax = float(np.max(np.abs(rv))) if len(rv) else 0.0
                 rel = float(np.max(np.abs(fe))) / max(amax, 1e-300)

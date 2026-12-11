@@ -1,0 +1,31 @@
+{
+  "operation_id": "METHOD-C-CASE3-TARGETED-KDU-LAMBDA-VERIFICATION-PREPARATION-20261211-025",
+  "authorized_by_review": "HND-METHODC-CASE3-STAGEAB-EVIDENCE-024-REVIEW-20261211-001 (APPROVE decision B; prescribes op025)",
+  "standing_authorization": "Project-owner standing continuation authorization 2026-12-11 (routine bounded corrections via validated ChatGPT responses; zero new physical executions in this operation)",
+  "executor": "Command Code (Muse Ember 1.1 FREE), sole implementation writer",
+  "scope": "R25_KDU second-order one-sided stencil for history-dependent Kdu; R25_LAMBDA selected-branch multiplier directions + pure identity fallback; guard op023 real-entrypoint test out of nonphysical suites. Physics/tolerances/inputs frozen. Zero physical executions.",
+  "consumed": {"implementation_batches": 1, "development_invocations": 1, "final_qualification_invocations": 0, "physical_executions": 0, "stage_c_solves": 0, "abaqus_invocations": 0, "pbs_submissions": 0},
+  "invocation_log": [
+    {"n": 1, "kind": "development", "result": "107 passed, 1 skipped (guarded real-entrypoint), 2 subtests passed", "pytest_seconds": 5.94, "wall_seconds_incl_import": 6.82, "exit_code": 0},
+    {"n": 2, "kind": "final_consolidated_qualification", "result": "PENDING_AT_THIS_RECORD"}
+  ],
+  "invocation_command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py tests/unit/test_operation_021_shared_acceptance.py tests/unit/test_operation_022_m01_m04_regression.py tests/unit/test_operation_023_m03_m04_regression.py tests/unit/test_operation_025_kdu_lambda_verification.py",
+  "requirement_mapping": [
+    {"requirement": "R25_KDU second-order one-sided stencil, branch-authenticated endpoints, two separated admissible steps, tolerances unchanged", "file_function": "scripts/validation/coupled_newton_derivative_verification.py::select_block_quotient (one_sided_*_2nd); diagnose_...::Fp2/Fm2 history-authenticated endpoints", "test": "test_operation_025_kdu_lambda_verification.py::test_kdu_second_order_passes_where_first_order_fails, test_kdu_negative_side_orientation_and_corruption, test_kdu_crossing_endpoint_prevents_credit, test_kdu_two_separated_steps_and_uninformative", "result": "PASS in dev invocation 1"},
+    {"requirement": "R25_LAMBDA selected-branch multiplier directions (exact inward, strict-interior larger-margin, pure identity fallback), branch counts published", "file_function": "coupled_newton_derivative_verification.py::build_selected_multiplier_direction/build_pure_multiplier_direction; diagnose_...::projection_branch_counts + fallback registration", "test": "test_lambda_exact_lower_inward_and_exact_upper_inward, test_lambda_strict_interior_toward_larger_margin, test_lambda_pure_identity_and_zero_blocks, test_lambda_outward_crossing_rejected", "result": "PASS in dev invocation 1"},
+    {"requirement": "Exclude/guard op023 real-entrypoint test from nonphysical qualification", "file_function": "tests/unit/test_operation_023_m03_m04_regression.py::test_m04_real_diagnostic_entrypoint_with_mocks (ALLOW_REAL_DIAGNOSTIC_ENTRYPOINT=1 opt-in)", "test": "observed SKIPPED in dev invocation 1", "result": "PASS (1 skipped)"}
+  ],
+  "new_source_hashes": {
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "1775DC399E4535D713C2ADE9B20E1ED0FD1F93EEE51A2F780FF66AE5E35B5F05",
+    "scripts/validation/generate_1427139_forensics_and_figure.py": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+    "scripts/validation/coupled_newton_derivative_verification.py": "75BB568555BA3615A8F565BF4ED965A9BFB4B342074BEF5ACA2B164CD0CA8F92",
+    "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "74809352B370E75B5CC2BB1A529BB48CC3BA623822DC420133AEB9C62B3CE113",
+    "tests/unit/test_operation_025_kdu_lambda_verification.py": "1E738C484A9C51B047F668C6B8617CB7119799AAF4B60FCF069457917D2450E1"
+  },
+  "physical_assembly_unchanged": true,
+  "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_025.release-manifest.json",
+  "new_owner_authorization": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_025_OPTIONB.json",
+  "operation_definition": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261211_025.json",
+  "disposition": "OPERATION_025_TARGETED_PREPARATION_QUALIFIED_PENDING_RELEASE_REVIEW",
+  "notes": "Cumulative PBS preserved at 138/142. Confirmed prior real-input executions: 2 (op023 inv1+inv3, reconciled separately); this operation: 0. Executor Muse Ember 1.1 (FREE)."
+}

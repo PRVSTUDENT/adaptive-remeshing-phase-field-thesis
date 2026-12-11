@@ -113,6 +113,13 @@ def test_m03_case5_corrupted_fixtures_fail():
 
 
 def test_m04_real_diagnostic_entrypoint_with_mocks(tmp_path):
+    # Operation 025 guard: this test executes the REAL diagnostic on REAL
+    # inputs (see the op023 evidence-recovery record). It must NEVER run as
+    # part of a nonphysical qualification suite. Opt-in only.
+    import os as _os
+    if _os.environ.get('ALLOW_REAL_DIAGNOSTIC_ENTRYPOINT') != '1':
+        import pytest
+        pytest.skip('real-input diagnostic entrypoint excluded from nonphysical suites (opt-in via ALLOW_REAL_DIAGNOSTIC_ENTRYPOINT=1)')
     """Execute the actual production diagnostic module with mocked expensive
     dependencies (tiny synthetic MODE1_INPUT_DIR). Asserts the Stage B
     finalization path completes (M01 ordering), complete acceptance is
