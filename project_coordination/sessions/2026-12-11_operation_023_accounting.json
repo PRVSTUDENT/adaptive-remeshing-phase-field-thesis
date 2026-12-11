@@ -4,14 +4,59 @@
   "prior_review": "HND-METHODC-CASE3-022-CORRECTION-RELEASE-20261211-001 (REJECT/STOP; M01/M02 accepted resolved)",
   "executor": "Command Code (Muse Ember 1.1 FREE), sole implementation writer",
   "requirement_mapping": [
-    {"requirement": "M03 sample-specific informativeness (preserved vector, relevant slice, nonempty/finite/nonzero, no cross-direction lending)", "file_function": "scripts/validation/coupled_newton_derivative_verification.py::_direction_informative + complete_fd_acceptance sample loop; scripts/validation/diagnose_1427568_consistent_coupled_newton.py::_agg_in construction (vector + u_slice/lam_slice preserved, global flag removed)", "test": "tests/unit/test_operation_023_m03_m04_regression.py::test_m03_case1_valid_informative_passes, test_m03_case2_cross_direction_lending_fails, test_m03_case3_nonfinite_direction_fails, test_m03_case4_complete_valid_fixture_passes, test_m03_case5_corrupted_fixtures_fail", "result": "PASS (dev invocation 1: 100 passed incl. all 5 cases)"},
-    {"requirement": "M04 actual diagnostic entrypoint with mocked dependencies; Stage B finalization executed; complete acceptance consumed; status published; StageABBoundary; zero Stage C/Abaqus/PBS", "file_function": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py (real module executed as subprocess)", "test": "tests/unit/test_operation_023_m03_m04_regression.py::test_m04_real_diagnostic_entrypoint_with_mocks", "result": "PASS (staged authenticated inputs via MODE1_INPUT_DIR/MODE1_OUTPUT_DIR; evidence JSON asserted: stage_c_executed False, status published, complete_fd_acceptance present, exit 0)"},
-    {"requirement": "Physics frozen: _assemble_monolithic unchanged; no tolerance/input changes", "file_function": "scripts/validation/generate_1427139_forensics_and_figure.py (unmodified by 023)", "test": "script-verified byte-identical function text vs 97f8c363f; immutable donor/deck hashes unchanged", "result": "PASS"}
+    {
+      "requirement": "M03 sample-specific informativeness (preserved vector, relevant slice, nonempty/finite/nonzero, no cross-direction lending)",
+      "file_function": "scripts/validation/coupled_newton_derivative_verification.py::_direction_informative + complete_fd_acceptance sample loop; scripts/validation/diagnose_1427568_consistent_coupled_newton.py::_agg_in construction (vector + u_slice/lam_slice preserved, global flag removed)",
+      "test": "tests/unit/test_operation_023_m03_m04_regression.py::test_m03_case1_valid_informative_passes, test_m03_case2_cross_direction_lending_fails, test_m03_case3_nonfinite_direction_fails, test_m03_case4_complete_valid_fixture_passes, test_m03_case5_corrupted_fixtures_fail",
+      "result": "PASS (dev invocation 1: 100 passed incl. all 5 cases)"
+    },
+    {
+      "requirement": "M04 actual diagnostic entrypoint with mocked dependencies; Stage B finalization executed; complete acceptance consumed; status published; StageABBoundary; zero Stage C/Abaqus/PBS",
+      "file_function": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py (real module executed as subprocess)",
+      "test": "tests/unit/test_operation_023_m03_m04_regression.py::test_m04_real_diagnostic_entrypoint_with_mocks",
+      "result": "PASS (staged authenticated inputs via MODE1_INPUT_DIR/MODE1_OUTPUT_DIR; evidence JSON asserted: stage_c_executed False, status published, complete_fd_acceptance present, exit 0)"
+    },
+    {
+      "requirement": "Physics frozen: _assemble_monolithic unchanged; no tolerance/input changes",
+      "file_function": "scripts/validation/generate_1427139_forensics_and_figure.py (unmodified by 023)",
+      "test": "script-verified byte-identical function text vs 97f8c363f; immutable donor/deck hashes unchanged",
+      "result": "PASS"
+    }
   ],
-  "consumed": {"implementation_batches": 1, "development_invocations": 1, "final_qualification_invocations": 0, "physical_attempts": 0, "stage_c_solves": 0, "abaqus_invocations": 0, "pbs_submissions": 0},
+  "consumed": {
+    "implementation_batches": 1,
+    "development_invocations": 1,
+    "final_qualification_invocations": 1,
+    "physical_attempts": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0,
+    "synthetic_invocations_total": 3
+  },
   "invocation_log": [
-    {"n": 1, "kind": "development", "result": "100 passed, 2 subtests passed (incl. M04 real-entrypoint subprocess execution ~35s)", "pytest_seconds": 39.87, "wall_seconds_incl_import": 40.67, "exit_code": 0},
-    {"n": 2, "kind": "final_consolidated_qualification", "result": "PENDING_AT_THIS_RECORD"}
+    {
+      "n": 1,
+      "kind": "development",
+      "result": "100 passed, 2 subtests passed (incl. M04 real-entrypoint subprocess execution)",
+      "pytest_seconds": 39.87,
+      "wall_seconds_incl_import": 40.67,
+      "exit_code": 0
+    },
+    {
+      "n": 2,
+      "kind": "final_qualification_attempt_1",
+      "result": "99 passed, 1 failed (OSError WinError 6 handle invalid in M04 subprocess capture under load; wrapper regression 28 PASS same window)",
+      "exit_code": 1
+    },
+    {
+      "n": 3,
+      "kind": "final_consolidated_qualification",
+      "result": "100 passed, 2 subtests passed (explicit PIPE/DEVNULL subprocess capture)",
+      "pytest_seconds": 35.4,
+      "wall_seconds_incl_import": 36.18,
+      "exit_code": 0,
+      "wrapper_regression": "28 synthetic wrapper checks PASS (invocation 2 window)"
+    }
   ],
   "invocation_command": "python -m pytest -q tests/unit/test_operation_015_branch_aware_verification.py tests/unit/test_1427568_consistent_newton_regression.py tests/unit/test_operation_016_branch_verification.py tests/unit/test_operation_017_fd_gate.py tests/unit/test_operation_018_fd_orientation_aggregate.py tests/unit/test_operation_019_fd_runtime_release.py tests/unit/test_operation_020_final_qualification.py tests/unit/test_operation_021_shared_acceptance.py tests/unit/test_operation_022_m01_m04_regression.py tests/unit/test_operation_023_m03_m04_regression.py",
   "new_source_hashes": {
@@ -20,7 +65,7 @@
     "scripts/validation/coupled_newton_derivative_verification.py": "E5BBDA1F5BA3D64A8F36886C6C48219A65A260CDC6A54BA6215C7CD40681BEAB",
     "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "1BB0211FEF73D9EA6B590C4D5858A91E397EB36D4EE9EEDC8EE6E1380DF3FDC7",
     "tests/unit/test_operation_019_fd_runtime_release.py": "7763FD6C2652210DB7108440B45E154D2489D523C4CD797595AEB6B079A6137A",
-    "tests/unit/test_operation_023_m03_m04_regression.py": "534063D12A077A224D1D5FF6204592409B84A133BC7BBA35C2037158A6DE195E"
+    "tests/unit/test_operation_023_m03_m04_regression.py": "10D40AB936210C6F1931A0C800494E7AB3825A15FE66EA320091C6799A568DDF"
   },
   "physical_assembly_unchanged": true,
   "new_release_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261211_023.release-manifest.json",

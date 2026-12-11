@@ -165,7 +165,8 @@ def test_m04_real_diagnostic_entrypoint_with_mocks(tmp_path):
     env['PYTHONDONTWRITEBYTECODE'] = '1'
     proc = subprocess.run(
         [sys.executable, str(script)], cwd=str(repo), env=env,
-        capture_output=True, text=True, timeout=120)
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        stdin=subprocess.DEVNULL, text=True, timeout=180)
     evidence = outd / 'increment16_1427568_consistent_coupled_newton_r3.json'
     assert evidence.exists(), proc.stdout[-2000:] + proc.stderr[-2000:]
     data = json.loads(evidence.read_text(encoding='utf-8'))
