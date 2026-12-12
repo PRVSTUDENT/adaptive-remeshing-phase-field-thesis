@@ -1,18 +1,19 @@
 {
-    "active": false,
-    "agent": null,
-    "session_id": null,
-    "task_id": null,
+    "active": true,
+    "agent": "command-code",
+    "session_id": "41e0ab7a-3f8d-4d67-918a-af9480d05337",
+    "task_id": "METHOD-C-CASE3-1427568-CONSISTENT-NEWTON-SOFTWARE-PREFLIGHT-20261210",
     "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
-    "ended_at_utc": "2026-12-12T18:12:00Z",
-    "release_reason": "Op053 RELEASE6 executed: Decision A APPROVE 630B2367; single qualification invocation FAIL (34 passed/1 failed, test assertion completed==0 vs actual 1); physical attempt NOT executed per prerequisites/no-retry. Master OPEN; PBS 138/142; synthetic 14.",
-    "starting_commit": "9bbabd531f85f1a101c6f801e2ac319da5f672fd",
+    "started_at_utc": "2026-12-12T18:15:00Z",
+    "starting_commit": "5f1dee56fe7ed2ab85ed514605c32980d1c1da21",
+    "allowed_write_scope": [
+        "project_coordination/**",
+        "scripts/validation/Invoke-CommandCodeWatchdog.ps1",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py"
+    ],
+    "notes": "Owner-authorized (goahead 2026-12-12 19:14) watchdog start after WD-R01..R06 fail-closed correction. Claim binds watchdog ownership check to this session transcript 41e0ab7a. Prior released claim (op053r6 closeout) archived at project_coordination/sessions/20261212T191500Z_released_before_watchdog_claim.json. PBS 138/142; master OPEN; no physical execution authorized by this claim.",
     "master_goal_status": "OPEN",
     "cumulative_pbs_submissions": 138,
     "pbs_cap": 142,
-    "prior_session_preserved": {
-        "session_id": "2026-12-12_commandcode_op053r5_prep",
-        "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
-        "archive": "project_coordination/sessions/2026-12-12_commandcode_op053r6_execution.md"
-    }
+    "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free"
 }
