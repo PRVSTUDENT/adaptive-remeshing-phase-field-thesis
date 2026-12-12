@@ -35,3 +35,13 @@ Hard limits honored: PBS 138/142, no Abaqus/HPC/SSH, no direct
 bridge_request.ready writes, no pending-transaction overwrite, no duplicate
 spawns. Master goal OPEN; awaiting Muse's "stop goal completed" — explicitly
 NOT received (decision was REJECT).
+
+Addendum (19:17, second review): re-review handoff2
+(HND-METHODC-CASE3-WATCHDOG-FIX-HANDOFF2-20261212-1830) returned
+**REJECT / OPEN / WAIT** (WD2-01..WD2-08; WD-R05 resolved for accessibility).
+Disposition: unattended recovery SUSPENDED and DEFERRED until owner reopens
+after the scientific priority; consent creation NOT authorized by that
+decision. Per its read-only reconciliation instruction: live watchdog
+`s2kss9yr` stopped (19:17), zero further dispatches/launches authorized,
+Op053 RELEASE6 separate approval explicitly preserved (not revoked/expanded),
+PBS 138/142, master OPEN. Validated response archived alongside the draft.

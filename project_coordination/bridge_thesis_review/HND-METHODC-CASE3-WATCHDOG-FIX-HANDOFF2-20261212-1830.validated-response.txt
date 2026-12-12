@@ -1,0 +1,257 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-WATCHDOG-FIX-HANDOFF2-20261212-1830",
+  "task_id": "METHOD-C-CASE3-1427568-CONSISTENT-NEWTON-SOFTWARE-PREFLIGHT-20261210",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "de142b7f09a873a1613dfc5d50709c39f5dcd536",
+  "reviewed_evidence_commit": "b3335d8d955dee7abc9443be2c6daa6da2a2ae16",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "WAIT",
+  "review_summary": "Independent inspection confirms substantial improvements in watchdog safety and evidence accessibility. All six referenced runtime logs are now accessible at the evidence commit. The corrected DryRun logs support WAIT_AMBIGUOUS, WAIT_NO_CONSENT and STALE_ONLY behavior with zero recorded launches. However, the implementation still does not establish exclusive repository writer ownership, durable once-only recovery authorization or complete fail-closed behavior under process-enumeration failure and changing task context. Unattended recovery remains rejected. Given the December 13 research freeze and the separately approved Operation 053 RELEASE6 numerical experiment, further watchdog development should be deferred. This rejection applies exclusively to unattended watchdog recovery and does not revoke or delay the separate RELEASE6 Decision A approval.",
+  "decision_separation": {
+    "A": {
+      "status": "REJECT",
+      "scope": "Unattended watchdog dispatch and autonomous Command Code recovery",
+      "autonomous_dispatch_authorized": false,
+      "autonomous_relaunch_authorized": false,
+      "additional_watchdog_development_authorized": false,
+      "additional_qualification_invocations_authorized": 0,
+      "additional_physical_attempts_authorized": 0,
+      "additional_pbs_submissions_authorized": 0
+    },
+    "B": {
+      "status": "NOT_REQUESTED",
+      "scientific_acceptance": false,
+      "reason": "Watchdog software and transport evidence do not establish numerical equilibrium, crack propagation or adaptive remeshing success."
+    },
+    "C": {
+      "status": "OPEN",
+      "completion_accepted": false,
+      "reason": "Method C master scientific acceptance criteria remain unfulfilled."
+    }
+  },
+  "evidence": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "source_inspection": {
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/Invoke-CommandCodeWatchdog.ps1",
+      "git_blob_sha": "857093c4c1184d03b948dd944c08a701178c7cfa",
+      "source_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/de142b7f09a873a1613dfc5d50709c39f5dcd536/scripts/validation/Invoke-CommandCodeWatchdog.ps1",
+      "source_blob_identical_at_evidence_commit": true
+    },
+    "evidence_manifest": {
+      "status": "DIRECTLY_VERIFIED",
+      "path": "project_coordination/watchdog_evidence/MANIFEST.md",
+      "git_blob_sha": "ac9a32287ef39a5d323d69b830f8a736780fdff3",
+      "declared_log_hashes_present": true,
+      "independent_raw_byte_sha256_recomputation": false
+    },
+    "session_note": {
+      "status": "DIRECTLY_VERIFIED_DOCUMENT",
+      "path": "project_coordination/sessions/2026-12-12_commandcode_watchdog_fix.md",
+      "git_blob_sha": "c915867fd3baf73fccd79fc680352b131a36a9e4",
+      "reported_suspension_local_time": "2026-12-12 18:17",
+      "reported_suspended_task": "s1bdgt5g",
+      "live_process_termination_independently_verified": false
+    },
+    "runtime_logs": [
+      {
+        "path": "project_coordination/watchdog_evidence/dryrun_healthy_20261212_180558.log",
+        "status": "DIRECTLY_VERIFIED_LOG_CONTENT",
+        "implementation": "PRE_CORRECTION",
+        "observed": "Healthy DryRun, recorded zero restarts."
+      },
+      {
+        "path": "project_coordination/watchdog_evidence/dryrun_dead_20261212_180636.log",
+        "status": "DIRECTLY_VERIFIED_LOG_CONTENT",
+        "implementation": "PRE_CORRECTION",
+        "observed": "One simulated WOULD publication and WOULD restart. This is historical evidence of superseded behavior, not qualification of the corrected recovery gate."
+      },
+      {
+        "path": "project_coordination/watchdog_evidence/watchdog_live_20261212_180749.log",
+        "status": "DIRECTLY_VERIFIED_LOG_CONTENT",
+        "implementation": "PRE_CORRECTION",
+        "observed": "Recorded first HEALTHY observation at 18:07:52 for transcript 41e0ab7a-3f8d-4d67-918a-af9480d05337. The log does not independently establish a correct process-to-session binding or subsequent suspension."
+      },
+      {
+        "path": "project_coordination/watchdog_evidence/watchdog_20261212_182245.log",
+        "status": "DIRECTLY_VERIFIED_LOG_CONTENT",
+        "implementation": "CORRECTED",
+        "observed": "WAIT_AMBIGUOUS with three live cmdc processes and an ACTIVE_SESSION claim mismatch. Recorded zero launches."
+      },
+      {
+        "path": "project_coordination/watchdog_evidence/watchdog_20261212_182250.log",
+        "status": "DIRECTLY_VERIFIED_LOG_CONTENT",
+        "implementation": "CORRECTED",
+        "observed": "Simulated DEAD_CLEAR with owner consent absent. WAIT_NO_CONSENT and recorded zero launches."
+      },
+      {
+        "path": "project_coordination/watchdog_evidence/watchdog_20261212_182254.log",
+        "status": "DIRECTLY_VERIFIED_LOG_CONTENT",
+        "implementation": "CORRECTED",
+        "observed": "Simulated STALE_ONLY with three live processes. Recorded zero review dispatches and launches."
+      }
+    ],
+    "accounting": {
+      "status": "DIRECTLY_VERIFIED_REPOSITORY_RECORD",
+      "path": "project_coordination/ACTIVE_TASK.json",
+      "pbs_consumed": 138,
+      "pbs_cap": 142,
+      "pbs_arithmetic_remaining": 4,
+      "additional_pbs_authorized": 0,
+      "master_goal_status": "OPEN"
+    }
+  },
+  "previous_findings_reconciliation": [
+    {
+      "id": "WD-R01",
+      "status": "PARTIALLY_RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "Generic command-line flags no longer constitute repository ownership evidence. However, a matching transcript and ACTIVE_SESSION claim are combined with the existence of any live cmdc process, without proving that the process owns that session."
+    },
+    {
+      "id": "WD-R02",
+      "status": "PARTIALLY_RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "Missing consent, pending bridge transactions, missing decisions and explicit WAIT/STOP actions now suppress recovery. Durable once-only permission, positive confirmation of an OPEN decision and reliable completion termination remain incomplete."
+    },
+    {
+      "id": "WD-R03",
+      "status": "PARTIALLY_RESOLVED",
+      "basis": "DIRECTLY_VERIFIED_SOURCE_REPORTED_ONLY_ROUNDTRIP",
+      "detail": "Reviewer content is no longer interpolated directly into executable PowerShell source. The reported byte-exact artifact round-trip is documented, but actual native-process argument delivery and artifact immutability remain unverified."
+    },
+    {
+      "id": "WD-R04",
+      "status": "PARTIALLY_RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "Task context is refreshed before review and launch, but final revalidation compares only task_id rather than the complete authorized task context."
+    },
+    {
+      "id": "WD-R05",
+      "status": "RESOLVED_FOR_EVIDENCE_ACCESSIBILITY",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "All six previously cited runtime logs and the session note are now accessible at commit-pinned repository locations. Runtime claims that appear only in the narrative manifest remain REPORTED_ONLY."
+    },
+    {
+      "id": "WD-R06",
+      "status": "SUBSTANTIALLY_RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "The model check now requires exit status zero and matching model-line or leading-token content. The corrected logs record successful checks. The Model parameter remains configurable, so an explicit permitted-model restriction would still be required for unattended operation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "WD2-01",
+      "severity": "CRITICAL",
+      "blocking": true,
+      "status": "DIRECTLY_VERIFIED",
+      "location": "scripts/validation/Invoke-CommandCodeWatchdog.ps1:158-200",
+      "title": "Repository process ownership and reliable absence remain unestablished",
+      "detail": "Get-Ownership does not associate an actual process ID or process creation identity with the claimed repository transcript. An unrelated live Command Code process combined with a fresh matching transcript and stale ACTIVE_SESSION claim can still produce HEALTHY. More importantly, Get-CimInstance uses ErrorAction SilentlyContinue; process-enumeration failure can be indistinguishable from an empty process list, potentially producing DEAD_CLEAR without reliable evidence that no writer exists.",
+      "future_acceptance_condition": "Process-enumeration failure must produce WAIT, not DEAD_CLEAR. Repository writer ownership and absence must be established through reliable process/session identity evidence and a writer-exclusivity mechanism."
+    },
+    {
+      "id": "WD2-02",
+      "severity": "CRITICAL",
+      "blocking": true,
+      "status": "DIRECTLY_VERIFIED",
+      "location": "scripts/validation/Invoke-CommandCodeWatchdog.ps1:107-117, 337-418",
+      "title": "Once-only recovery permission is not durably consumed",
+      "detail": "The consent file checks allow_relaunch and expiry but does not bind permission to an exact task, goal, approved recovery identity, source package or maximum restart count. The reviewArmed variable is in memory and is reset after HEALTHY. Restarting the watchdog also recreates it as true. Consequently, a still-valid consent file can permit additional recovery episodes without a durable once-only reservation.",
+      "future_acceptance_condition": "Any unattended recovery permission must be exact-scope, expiring and durably consumed once. A watchdog restart or later HEALTHY observation must not silently restore consumed authority."
+    },
+    {
+      "id": "WD2-03",
+      "severity": "CRITICAL",
+      "blocking": true,
+      "status": "DIRECTLY_VERIFIED",
+      "location": "scripts/validation/Invoke-CommandCodeWatchdog.ps1:258-262, 387-421",
+      "title": "Completion does not reliably terminate the monitoring loop",
+      "detail": "The validated COMPLETE branch saves GOAL_COMPLETE and executes break inside the switch. In PowerShell, that exits the switch rather than necessarily terminating the surrounding while loop. The later outer-loop condition checks whether own.State equals GOAL_COMPLETE, but Get-Ownership does not return that state and the COMPLETE branch does not assign it. The watchdog can therefore continue monitoring after a completion decision.",
+      "future_acceptance_condition": "A valid terminal completion decision must deterministically exit the outer monitoring loop and prevent every subsequent review or launch."
+    },
+    {
+      "id": "WD2-04",
+      "severity": "MAJOR",
+      "blocking": true,
+      "status": "DIRECTLY_VERIFIED",
+      "location": "scripts/validation/Invoke-CommandCodeWatchdog.ps1:403-418",
+      "title": "Final context revalidation remains incomplete",
+      "detail": "The final gate checks DEAD_CLEAR, matching task_id, bridge idleness and consent. It does not positively compare the current goal, operation, master goal status, authorization identity or numerical accounting against the reviewed context. It also lacks a writer lock shared by every eligible Command Code launcher. A process could appear between the ownership observation and Start-Process.",
+      "future_acceptance_condition": "Revalidate the complete authorized context and acquire a shared exclusive writer reservation before launch. Any mismatch or concurrent writer must suppress recovery."
+    },
+    {
+      "id": "WD2-05",
+      "severity": "MAJOR",
+      "blocking": true,
+      "status": "DIRECTLY_VERIFIED",
+      "location": "scripts/validation/Invoke-CommandCodeWatchdog.ps1:271-289",
+      "title": "Opaque artifact storage does not prove exact native argument delivery",
+      "detail": "The fixed launcher is an improvement over dynamically generated executable commands. Nevertheless, WriteAllText permits artifact replacement, Start-Process ArgumentList contains paths with spaces without independently demonstrated argument-boundary preservation, and the launcher includes the entire reviewer instruction in a native cmdc argument. The supplied 90-character file round-trip does not verify end-to-end launcher argument delivery.",
+      "future_acceptance_condition": "Use a uniquely created, hash-bound instruction artifact and a verified launcher argument contract. Demonstrate end-to-end delivery through a harmless argument-capture test, including spaces, quotes, Unicode and multiline content."
+    },
+    {
+      "id": "WD2-06",
+      "severity": "MAJOR",
+      "blocking": true,
+      "status": "MISSING",
+      "title": "Required recovery-gate regression matrix remains incomplete",
+      "detail": "The corrected logs demonstrate only ambiguous ownership, missing consent and stale-session handling. No independently accessible corrected test output establishes rejection of invalid replies, WAIT/STOP decisions, changed task context, process appearance during review, enumeration failure, repeated dead checks across watchdog restart or consumed restart permission. The recorded zero-launch outcomes do not exercise all critical recovery branches.",
+      "future_acceptance_condition": "Before any future unattended recovery approval, publish a complete deterministic synthetic test matrix exercising the identified unsafe cases, with zero actual launches and zero unauthorized transport mutations."
+    },
+    {
+      "id": "WD2-07",
+      "severity": "MINOR",
+      "blocking": false,
+      "status": "DIRECTLY_VERIFIED",
+      "title": "Runtime evidence classification",
+      "detail": "The log artifacts are now accessible and their recorded observations are corroborated. The claimed watchdog suspension, unchanged state mtime, hostile instruction round-trip, mutex test and live transport preservation are documented narratively but were not independently observed in the Windows environment."
+    },
+    {
+      "id": "WD2-08",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "blocking": false,
+      "status": "UNRESOLVED",
+      "title": "Method C convergence remains a separate scientific question",
+      "detail": "Neither watchdog implementation changes nor its DryRun evidence establish physical equilibrium or crack growth. Operation 053 RELEASE6 has received a separate Decision A approval for one qualification and one contingent local experiment. Its terminal evidence must undergo independent scientific review."
+    }
+  ],
+  "watchdog_disposition": {
+    "unattended_recovery": "SUSPENDED",
+    "suspension_runtime_status": "REPORTED_ONLY",
+    "further_development_priority": "DEFER_UNTIL_AFTER_CURRENT_SCIENTIFIC_EXECUTION",
+    "new_owner_consent_creation_authorized": false,
+    "automatic_relaunch_authorized": false,
+    "automatic_review_dispatch_authorized": false,
+    "manual_owner_controlled_scientific_workflow_allowed": true,
+    "separate_operation_053_release6_approval_revoked": false,
+    "separate_operation_053_release6_approval_expanded": false
+  },
+  "review_limitations": {
+    "independent_commit_pinned_source_inspection": true,
+    "independent_commit_pinned_log_inspection": true,
+    "independent_repository_accounting_inspection": true,
+    "independent_raw_byte_sha256_recomputation": false,
+    "independent_windows_runtime_execution": false,
+    "live_process_inspection": false,
+    "live_bridge_status_inspection": false,
+    "repository_modified_by_reviewer": false,
+    "numerical_solver_executed_by_reviewer": false
+  },
+  "next_instruction_to_antigravity": "KEEP UNATTENDED WATCHDOG RECOVERY SUSPENDED. Do not start another watchdog correction cycle during the current research window. The single remaining recovery-development requirement is a complete, durable, fail-closed recovery gate satisfying WD2-01 through WD2-06; defer its implementation until explicitly reopened by the owner after the present scientific priority is resolved. For this transaction, perform only a read-only suspension and accounting reconciliation of at most 120 seconds. Verify that watchdog dispatch and relaunch remain disabled without terminating the active numerical worker, modifying pending bridge artifacts or creating a new consent file. Preserve both watchdog commits and all six accessible evidence logs. Record the watchdog lane as DEFERRED_REJECTED, with zero launches, zero new review publications, zero qualification invocations, zero physical experiments and zero PBS submissions authorized by this watchdog decision. Do not interpret this WAIT as an instruction to suspend the separately approved Operation 053 RELEASE6 scientific workflow. That workflow may proceed exclusively under its own existing Decision A, owner authorization and controller gates: exactly one qualification within 300 seconds followed conditionally by one local numerical attempt within 1800 seconds, with no automatic retries and zero Abaqus or PBS submissions. If that scientific operation is already running, do not duplicate or interrupt it. Preserve its terminal evidence and submit the separately required Decision B review through the guarded mechanism. Respect the December 13 research freeze. No further watchdog re-review is required during this research window unless explicitly requested by the owner. Preserve Method A results, frozen UEL CE8D5EDC, job 1424916, immutable donor/history evidence, numerical thresholds and cumulative PBS accounting 138/142. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "wait",
+    "numerical_uncertainty": "Whether exclusive writer ownership and durable once-only authorization can eventually support unattended recovery without interfering with the separately approved numerical execution lane.",
+    "expected_numerical_result": "Read-only confirmation of continued watchdog suspension, preservation of committed watchdog evidence and unchanged PBS accounting at 138/142, with no additional watchdog development or execution before the current scientific operation terminates.",
+    "indicator_type": "SYNTHETIC_TEST",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "final_status": "WATCHDOG_RECOVERY_REJECTED_AND_DEFERRED_OP053_RELEASE6_SEPARATE_APPROVAL_PRESERVED_MASTER_GOAL_OPEN"
+}
