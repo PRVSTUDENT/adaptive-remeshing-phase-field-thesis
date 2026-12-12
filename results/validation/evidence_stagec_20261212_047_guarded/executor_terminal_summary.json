@@ -1,0 +1,19 @@
+{
+  "operation_id": "method_c_case3_local_stagec_20261212_047",
+  "release": "OP047-OWNERREVISED (RELEASE7 numerical package 19c89cd26)",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "review_id": "HND-METHODC-CASE3-047-OWNERREVISED-DECISIONA-20261212-001",
+  "review_decision": "APPROVE (decision A, revised narrow qualification scope)",
+  "review_response_sha256": "A9BB16D360072ED3C906412607628D7B2231277C76C7C4B39914D79AE22F2444",
+  "qualification": "1 invocation consumed: 29 passed in 3.81s (cumulative synthetic=9)",
+  "scientific_status": "FAIL_IDENTITY_MISMATCH",
+  "root_cause": "Executor reconciliation error: manifest/wrapper were updated to the OWNERREVISED identity, but the diagnostic's _expected_review47 literal still required RELEASE7, so the fail-closed entry gate rejected the authenticated RELEASE5/OWNERREVISED environment before Stage C. Wrapper authorization itself passed (auth_ok=True prelaunch). No numerical/physical conclusion can be drawn from this attempt.",
+  "stage_ab": "Executed inside attempt before identity gate (122 assemblies recorded in snapshot counters)",
+  "accepted_updates": 0,
+  "attempts_consumed": 1,
+  "reservation_state": "TERMINAL (consumed; not reusable)",
+  "additional_pbs_submissions": 0,
+  "cumulative_pbs_submissions": 138,
+  "evidence_json_sha256": "3259CDFA4A957EFB7ECFAE6D0BE3DC9F86C72C95A98D7BB4234CE64AD59A9EAA",
+  "proposed_correction": "One-literal successor: _expected_review47 := OWNERREVISED identity (diagnostic only), fresh bindings + fresh Decision A + new distinct reservation path. No solver redesign. Requires new owner authorization for a second physical attempt since the first was consumed by this integration defect."
+}
