@@ -1,0 +1,203 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-049-FORWARD-PREDICTOR-RELEASE1-20261212-001",
+  "task_id": "METHOD-C-CASE3-049-HISTORICAL-EVIDENCE-AND-FORWARD-PREDICTOR-PREPARATION",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": {
+    "overall": "The numerical direction of Operation 049 is appropriate and should be preserved. Independent inspection of the actual GitHub files at commit da237b54bb60b9af13b3ed5fd3096d28fdddb7a3 confirms that the mechanical predictor and shared 100-correction allowance have been implemented. However, RELEASE1 contains a deterministic execution-routing defect and incorrect termination reporting. These must be corrected before consuming another qualification invocation or physical attempt.",
+    "numerical_progress": "Operation 048 historical experimental acceptance remains valid. Operation 049 provides useful additional historical postprocessing and a scientifically justified forward-continuation strategy. Neither meaningful forward equilibrium nor general applicability across adaptive remeshing cycles has yet been established.",
+    "release_assessment": "The rejection concerns implementation readiness, not rejection of the proposed numerical strategy. A narrow RELEASE2 correction is required; another solver redesign is not justified."
+  },
+  "decision_separation": {
+    "A": {
+      "status": "REJECT",
+      "qualification_authorized": false,
+      "physical_attempt_authorized": false,
+      "reason": "Deterministic wrapper routing defect and misleading numerical termination reporting."
+    },
+    "B": {
+      "status": "NOT_REQUESTED",
+      "previous_Op048_acceptance_preserved": true
+    },
+    "C": {
+      "status": "NOT_REQUESTED",
+      "master_goal_status": "OPEN"
+    }
+  },
+  "findings": [
+    {
+      "id": "OP049-R1-01",
+      "severity": "CRITICAL",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "lines": "1038-1039",
+      "finding": "Operation 049 is missing from the second PowerShell owner-authorized operation routing list, $ownerAuthorizedOp. The first routing list at line 409 includes Operation 049, but the second list terminates at Operation 048.",
+      "consequence": "Operation 049 can terminate with RELEASE_MANIFEST_NOT_AUTHENTICATED when the expected alternative-provenance route has no dispatcher receipt. This repeats the same category of deterministic routing defect previously encountered in Operation 048 RELEASE1.",
+      "required_correction": "Register the exact Operation 049 identity in both routing lists. Verify the actual production wrapper paths, not merely a separately implemented identity helper. Preserve fail-closed authorization and do not fabricate a dispatcher receipt."
+    },
+    {
+      "id": "OP049-R1-02",
+      "severity": "MAJOR",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "lines": "1595-1601",
+      "finding": "The code assigns termination_mechanism = EXPERIMENTAL_TOLERANCE_MET before checking whether the experimental tolerance actually passes.",
+      "consequence": "An accepted merit-decreasing correction that remains unconverged can incorrectly be reported as meeting the experimental tolerance. Subsequent unsuccessful termination may retain this misleading classification.",
+      "required_correction": "Assign EXPERIMENTAL_TOLERANCE_MET only after the residual predicate actually passes. Distinguish provisional residual passage, failed repeatability, failed physical audit and final accepted equilibrium."
+    },
+    {
+      "id": "OP049-R1-03",
+      "severity": "MAJOR",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "lines": "1490-1601",
+      "finding": "The shared correction counter is implemented, but exact exhaustion of the 100-iteration loop can occur through normal loop completion without executing the SHARED_OUTER_LIMIT branch. Several other break paths likewise do not assign an explicit terminal mechanism.",
+      "required_correction": "Record an unambiguous termination mechanism for every exit path, including natural loop exhaustion, linear-solve limit, cumulative subproblem limit, trust-region failure, non-descent direction, failed backtracking, wall-time limit, repeatability failure and physical-audit failure. Preserve the final actual nonlinear residual blocks."
+    },
+    {
+      "id": "OP049-R1-04",
+      "severity": "MAJOR",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "lines": "1430-1463",
+      "finding": "The fixed-damage mechanical predictor is present and preserves damage and multiplier during displacement correction. However, it introduces a separate hardcoded 50-iteration loop, with an LSMR fallback capped at 200 iterations. Predictor exhaustion or insufficient mechanical equilibration is not explicitly classified.",
+      "required_correction": "Register the predictor-specific allowance within the existing execution limits, account for its assemblies and mechanical solves, and record its actual terminal status. Verify whether mechanical equilibrium is achieved and whether the predictor improves the initial residual. Do not silently characterize an unconverged predictor as mechanically equilibrated."
+    },
+    {
+      "id": "OP049-R1-05",
+      "severity": "MAJOR",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "lines": "333-343,385-391",
+      "finding": "The Operation 049 approval hash remains TO_BE_PINNED_AT_COMMIT.",
+      "interpretation": "This is an expected pending-authorization placeholder before approval, but it is not an executable authorization binding.",
+      "required_correction": "Following a genuine future Decision A approval, archive the exact validated response and bind its actual SHA-256. Perform the read-only prelaunch identity and hash checks before qualification or physical execution as applicable. Never substitute a placeholder, fabricated signature or previous approval."
+    },
+    {
+      "id": "OP049-R1-06",
+      "severity": "MINOR",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_049_OPTIONB.json",
+      "finding": "The exclusive binding correctly identifies Operation 049, but the final scope field incorrectly names OP047.",
+      "required_correction": "Reconcile the stale descriptive scope through the project owner. Preserve the original authorization record and correctly bind any successor release."
+    },
+    {
+      "id": "OP049-R1-07",
+      "severity": "MINOR",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The experimental identity predicate, driver token map, Stage C entry identity and manifest correctly include Operation 049. These corrections should be retained unchanged except for necessary successor-release identity updates.",
+      "files": [
+        "scripts/validation/reduced_space_pdas_newton.py",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "project_coordination/local_execution/method_c_case3_local_stagec_20261212_049.release-manifest.json"
+      ]
+    },
+    {
+      "id": "OP049-R1-08",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "verification": "DIRECTLY_VERIFIED_COMMITTED_RECORD_REPORTED_ONLY_UNDERLYING_ARRAYS",
+      "file": "results/validation/evidence_stagec_20261212_049_guarded/historical_snapshot_postprocessing.json",
+      "finding": "The committed historical postprocessing record reports excellent donor-relative force and energy continuity and no damage or history reduction. The underlying numerical arrays and donor references were not independently reconstructed during this review.",
+      "reported_results": {
+        "snapshot_hash_match": true,
+        "reaction_force_kN": 3.0633873260802567,
+        "donor_reaction_force_kN": 3.0633873227723365,
+        "reaction_force_relative_difference_percent": 1.0798243289124973e-7,
+        "total_energy_kNmm": 0.08574049921952069,
+        "donor_total_energy_kNmm": 0.08574049906635117,
+        "total_energy_relative_difference_percent": 1.7864313877691235e-7,
+        "minimum_damage_change": 0.0,
+        "maximum_damage_change": 1.8816059821347153e-12,
+        "negative_damage_change_count": 0,
+        "negative_quadrilateral_history_change_count": 0,
+        "negative_triangular_history_change_count": 0
+      },
+      "remaining_gaps": [
+        "Authenticated crack geometry and crack-growth metrics remain missing.",
+        "Candidate-specific mesh and damage figures have not been independently inspected.",
+        "Complete external-work and energy-balance evidence remains unavailable.",
+        "Endpoint energy continuity is not equivalent to a complete energy-balance verification."
+      ]
+    },
+    {
+      "id": "OP049-R1-09",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "finding": "The mechanical predictor and increased correction allowance constitute a justified numerical hypothesis, not a demonstrated solution. Operation 048 established experimental convergence only at the historical Step 3 increment 16 state.",
+      "required_evidence": "Demonstrate convergence at the meaningful forward target, followed by authenticated crack propagation and reuse of the same solver at subsequent adaptive remeshing steps. Do not introduce individual step-specific tolerance relaxations or numerical patches without scientific justification."
+    }
+  ],
+  "preserved_numerical_configuration": {
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04635080946092959,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_tolerance": 1e-12,
+    "intermediate_tolerance": 1e-11,
+    "experimental_tolerance": 1e-10,
+    "required_passing_repeatability_evaluations": 3,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_assemblies": 2000,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "maximum_physical_wall_seconds": 1800,
+    "maximum_qualification_wall_seconds": 300,
+    "trf_max_iter": 10,
+    "lsmr_maxiter": 100,
+    "lsmr_tolerance": 1e-6,
+    "trf_tolerance": 1e-8,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_seconds_per_subproblem": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "automatic_cutbacks": false,
+    "automatic_retry": false,
+    "committed_H15_immutable": true,
+    "experimental_snapshot_production_restart_allowed": false
+  },
+  "resource_accounting": {
+    "PBS_consumed": 138,
+    "PBS_campaign_limit": 142,
+    "PBS_newly_authorized": 0,
+    "Abaqus_newly_authorized": 0,
+    "cumulative_synthetic_invocations_reported": 10,
+    "new_qualification_invocations_authorized_by_this_decision": 0,
+    "new_physical_attempts_authorized_by_this_decision": 0,
+    "executions_performed_by_reviewer": 0
+  },
+  "research_priority": {
+    "first": "Achieve meaningful forward coupled equilibrium at the isolated experimental 1e-10 tolerance.",
+    "second": "Demonstrate actual crack propagation using authenticated damage-field and crack-geometry evidence.",
+    "third": "Reuse the same numerical solver across subsequent adaptive remeshing cycles, with independent convergence checks at every increment.",
+    "fourth": "Verify reaction-force continuity, energy consistency, damage irreversibility and history preservation.",
+    "fifth": "Establish authentic computational savings relative to the reference simulation.",
+    "scope_restrictions": "Preserve Method A F1852 results unchanged. No generalized infrastructure campaign, unrelated benchmarks, manually seeded crack corridors or additional tolerance relaxation."
+  },
+  "review_limitations": {
+    "repository_commit_inspected": "da237b54bb60b9af13b3ed5fd3096d28fdddb7a3",
+    "inspection_method": "Independent read-only retrieval and static inspection of committed GitHub source files, manifest, owner authorization and historical postprocessing record.",
+    "raw_byte_sha256_independently_recomputed": false,
+    "qualification_independently_executed": false,
+    "physical_simulation_independently_executed": false,
+    "historical_snapshot_arrays_independently_decoded": false,
+    "local_workstation_prelaunch_verified": false,
+    "repository_modified_by_reviewer": false,
+    "bridge_invoked_by_reviewer": false,
+    "decision_basis": "Directly observed deterministic source-code defects are sufficient to reject RELEASE1 readiness without executing the numerical experiment."
+  },
+  "next_instruction_to_antigravity": "Prepare a narrow Operation 049 RELEASE2 correction, subject to the existing owner-authorized preparation scope. Do not consume a qualification invocation or physical attempt. Correct both actual PowerShell routing lists, the unconditional EXPERIMENTAL_TOLERANCE_MET assignment, natural-loop exhaustion reporting and all incomplete terminal classifications. Explicitly register and account for the mechanical predictor allowance, preserve its before-and-after residuals, and persist accepted-correction residual evidence durably. Reconcile stale owner-authorization scope metadata and prepare the successor identity bindings. Preserve the numerical formulation, fixed displacement targets, strict and experimental tolerances, immutable inputs, H15 history floor, physical acceptance gates and all existing resource maxima. Complete these narrowly scoped corrections in one preparation operation, with a maximum preparation allowance of 1800 seconds, zero equilibrium solves, zero physical assemblies, zero synthetic qualification invocations, zero Abaqus and zero PBS. Publish a consolidated commit-pinned RELEASE2 handoff with the actual production wrapper routing checks, driver control-flow evidence, manifest hashes and owner bindings. Request fresh Decision A. Following a genuine approval and authenticated prelaunch checks, the intended next experiment remains exactly one qualification invocation and one contingent guarded physical attempt. Do not reopen solver architecture development. Prioritize forward numerical convergence before the December 15 research freeze.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the mechanically equilibrated predictor and shared 100-correction allowance can achieve meaningful forward equilibrium at the unchanged experimental 1e-10 threshold after eliminating deterministic release defects.",
+    "expected_numerical_result": "Preparation-only RELEASE2 with consistent actual-artifact identities, complete terminal classifications, registered predictor accounting and preserved numerical gates, followed by a fresh Decision A request. No numerical experiment is authorized by this rejection.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
