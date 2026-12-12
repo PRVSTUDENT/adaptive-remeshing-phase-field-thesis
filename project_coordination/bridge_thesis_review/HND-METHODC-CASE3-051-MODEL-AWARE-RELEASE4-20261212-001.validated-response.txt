@@ -1,0 +1,393 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE4-20261212-001",
+  "task_id": "METHOD-C-CASE3-051-MODEL-AWARE-GLOBALIZATION",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "4bf1be04683e9d9ad3ab482c2ce0a2d4ded2605f",
+  "reviewed_numerical_package": "1a544604673581bba710bff1f3322f5d98fd2245",
+  "release_manifest_sha256": "8E12312795321CF301CCCC202DBD22391C3949A2F99303B9904EC2BFF4460583",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "Independent inspection of the actual RELEASE4 commit confirms that the substantive driver evidence defects identified in RELEASE3 have been corrected. Completed nonfinite residual evaluations are now counted correctly, the feasible-alpha field uses the correct validator key, accepted merit and residual norms are persisted before subsequent reassembly, callback exceptions are distinguished from normal backtracking exhaustion, pre-correction residual blocks are recorded, and best predicted model reduction is available for rejected searches. The numerical model-aware initialization remains unchanged. Approve exactly one complete qualification invocation followed, only on qualification PASS and successful execution authentication, by exactly one bounded local Stage C physical experiment. A remaining manufactured-test documentation limitation is nonblocking for experiment permission and does not establish exact-Newton qualification. Do not initiate another preparation release solely for this limitation. The immediate priority is obtaining actual nonlinear numerical evidence.",
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "APPROVE",
+      "qualification_invocations_authorized": 1,
+      "maximum_qualification_wall_seconds": 300,
+      "physical_attempts_conditionally_authorized": 1,
+      "maximum_physical_wall_seconds": 1800,
+      "physical_attempt_condition": "Complete qualification PASS, genuine matching approval binding, valid owner authorization, runtime authentication, read-only prelaunch PASS and unused reservation.",
+      "maximum_Abaqus_invocations": 0,
+      "maximum_PBS_submissions": 0,
+      "automatic_retry": false
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "NOT_REQUESTED",
+      "reason": "Operation 051 qualification and physical numerical results have not yet been produced."
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "reason": "Meaningful forward coupled equilibrium, authenticated crack propagation and multiple adaptive remesh-transfer-continuation cycles remain unestablished."
+    }
+  },
+  "independently_inspected_artifacts": [
+    {
+      "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "1314-1325, 1580-1685"
+    },
+    {
+      "path": "scripts/validation/reduced_space_pdas_newton.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "289-465, 500-705"
+    },
+    {
+      "path": "tests/unit/test_operation_038_trust_region.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "306-335, 370-440"
+    },
+    {
+      "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "verification": "DIRECTLY_VERIFIED_EXACT_SUCCESSOR_BINDING",
+      "relevant_lines": "354-365"
+    },
+    {
+      "path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_051.release-manifest.json",
+      "verification": "DIRECTLY_VERIFIED_CONTENT"
+    },
+    {
+      "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_051_OPTIONB.json",
+      "verification": "DIRECTLY_VERIFIED_DOCUMENT_CONTENT"
+    },
+    {
+      "path": "project_coordination/operation_definitions/method_c_case3_local_stagec_20261212_051.json",
+      "verification": "DIRECTLY_VERIFIED"
+    }
+  ],
+  "commit_comparison": {
+    "base": "ab3caced06f258b2707578846c64963b95254c03",
+    "head": "4bf1be04683e9d9ad3ab482c2ce0a2d4ded2605f",
+    "ahead_by": 3,
+    "behind_by": 0,
+    "changed_files": 8,
+    "verification": "DIRECTLY_VERIFIED",
+    "observations": {
+      "diagnostic_driver": {
+        "additions": 26,
+        "deletions": 9
+      },
+      "qualification_test_file": {
+        "additions": 16,
+        "deletions": 0
+      },
+      "production_wrapper": {
+        "additions": 3,
+        "deletions": 3
+      },
+      "shared_solver_helper_modified": false
+    },
+    "interpretation": "The changes are appropriately localized. The shared numerical solver helper remains unchanged relative to RELEASE3."
+  },
+  "findings": [
+    {
+      "id": "OP051-R4-01",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The nonlinear_evaluated counter now includes every completed residual callback, including nonfinite returns. The separate finite_nonlinear_evaluated and nonfinite counters correctly partition completed evaluations.",
+      "required_execution_audit": "Verify nonlinear_evaluated == finite_nonlinear_evaluated + nonfinite in the actual terminal evidence."
+    },
+    {
+      "id": "OP051-R4-02",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The driver now reads feasible_amax from the validator rather than the nonexistent feasible_max_alpha key. Finite bounds and the explicit infinity representation are retained."
+    },
+    {
+      "id": "OP051-R4-03",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "Accepted merit, accepted residual infinity norm, accepted residual L2 norm and actual merit reduction are assigned from the returned accepted residual before append_progress and save. These fields are persisted before the subsequent audit assembly.",
+      "interpretation": "A later audit assembly failure no longer necessarily destroys the accepted trial's core numerical evidence. An accepted trial must still remain distinct from an accepted load state."
+    },
+    {
+      "id": "OP051-R4-04",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The explicit _ls_exc47 flag separates exceptional line-search termination from ordinary backtracking exhaustion. next_untested_alpha is null following an exception. callback_exception and accepted outcome counts are present, and the original once-only attempted-candidate charging remains.",
+      "required_execution_audit": "Verify attempted_candidates == infeasible + model_invalid + callback_exception + nonfinite + armijo_rejected + accepted. Do not count the auxiliary non-additive exception record as another candidate sequence."
+    },
+    {
+      "id": "OP051-R4-05",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The pre-correction residual blocks are recorded using the existing _rJ assembly and _c47 classification. No additional physical assembly is introduced for this instrumentation."
+    },
+    {
+      "id": "OP051-R4-06",
+      "severity": "MINOR",
+      "status": "RESOLVED_FOR_FINITE_MODEL_BOUND",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The driver calculates the best predicted quadratic-model merit reduction over feasible model-admissible attempted candidates, including searches without an accepted update. The accepted-candidate prediction remains separately recorded.",
+      "limitation": "The predicted reduction remains unavailable for the exceptional infinite-model-bound representation. This is nonblocking for the finite narrow-interval uncertainty motivating Operation 051.",
+      "restriction": "Never interpret predicted reduction as observed nonlinear merit reduction."
+    },
+    {
+      "id": "OP051-R4-07",
+      "severity": "MAJOR",
+      "status": "TARGETED_ACCOUNTING_REGRESSIONS_PREPARED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The callback-exception regression now verifies preservation of the second attempted candidate, its alpha and incomplete callback flags. The nonfinite regression verifies reconciliation between candidate rows and the bookkeeping count.",
+      "qualification_status": "NOT_EXECUTED",
+      "disposition": "Include these tests in the complete authorized qualification suite. No skipped or expected-failure substitution is permitted."
+    },
+    {
+      "id": "OP051-R4-08",
+      "severity": "MINOR",
+      "status": "NONBLOCKING_TEST_COVERAGE_LIMITATION",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The exact-Newton regression still computes _Jp without asserting Jp=-F. Its new bound assertion checks bound=2*minimizer, which is an algebraic identity of the validator rather than proof that the bound equals 2. The test does, however, retain the explicit accepted alpha==1 requirement.",
+      "reviewer_judgment": "This does not fully establish the previously requested exact manufactured Newton fixture. Nevertheless, the remaining limitation is nonblocking for bounded experiment permission because the actual helper's full-step behavior is explicitly tested, its numerical implementation has been inspected, and the complete qualification remains a mandatory execution gate.",
+      "analytical_source_check": "For an exact feasible Newton direction satisfying Jp=-F with F nonzero, s=-||F||^2 and q=||F||^2. The selected-model bound is therefore 2 and its minimizer is 1. If feasible_amax is at least 1, the implemented initialization selects alpha=1. This is an analytical consequence of the inspected source, not a separately executed regression.",
+      "disposition": "Preserve the current test source for this exact reviewed package. Do not claim that the fixture independently establishes an exact Newton direction. If qualification fails, stop and publish the genuine failure instead of weakening the assertion."
+    },
+    {
+      "id": "OP051-R4-09",
+      "severity": "MAJOR",
+      "status": "NUMERICAL_INTERVENTION_PRESERVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The shared helper remains unchanged. Model-aware alpha initialization, strict model-decrease eligibility, feasible-step checks and actual-residual Armijo acceptance remain present.",
+      "disposition": "Proceed with the isolated numerical experiment. No variable scaling, alternative residual weighting, solver replacement or tolerance relaxation is authorized."
+    },
+    {
+      "id": "OP051-R4-10",
+      "severity": "MAJOR",
+      "status": "SUCCESSOR_IDENTITY_BINDINGS_VERIFIED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The actual driver, wrapper binding, operation definition, release manifest and owner authorization document consistently identify RELEASE4 and corrected numerical package 1a544604673581bba710bff1f3322f5d98fd2245. The declared manifest hash agrees across the inspected binding records.",
+      "limitation": "Raw file SHA-256 values and the live workstation state have not been independently recomputed or inspected by the reviewer.",
+      "required_action": "Perform the genuine local byte-level authentication checks before qualification and physical execution."
+    },
+    {
+      "id": "OP051-R4-11",
+      "severity": "MINOR",
+      "status": "NONBLOCKING_DESCRIPTIVE_METADATA",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The manifest increment_policy_note still references RELEASE3 diagnostic scope. The actual configured targets and no-cutback policy are consistent with RELEASE4.",
+      "disposition": "Document this limitation. Do not modify the reviewed immutable manifest solely to correct the stale descriptive text."
+    },
+    {
+      "id": "OP051-R4-12",
+      "severity": "CRITICAL",
+      "status": "MANDATORY_EXECUTION_AUTHENTICATION_GATE",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The wrapper approval field remains TO_BE_PINNED_AT_COMMIT, as expected before the independent decision.",
+      "required_action": "Archive this genuine matching APPROVE response and complete the established exact-operation approval binding procedure. Authenticate the resulting execution wrapper and unchanged numerical package. Preserve the owner-authorized independent-review provenance label without falsely claiming cryptographically authenticated review.",
+      "restriction": "No execution may occur while the approval placeholder remains unresolved or any mandatory authentication check fails."
+    },
+    {
+      "id": "OP051-R4-13",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "COUPLED_DIRECTION_QUALITY_UNRESOLVED",
+      "verification": "PRIOR_REVIEWED_NUMERICAL_EVIDENCE",
+      "finding": "Operation 050 achieved forward mechanical equilibrium but produced an inexact coupled direction with maximum predicted absolute merit reduction of approximately 7.62e-16. Model-aware initialization makes admissible candidates accessible; it does not improve the direction itself.",
+      "disposition": "Obtain actual nonlinear evidence now. Do not mistake accepted microscopic corrections, decreasing merit or successful software qualification for meaningful forward coupled convergence."
+    },
+    {
+      "id": "OP051-R4-14",
+      "severity": "MAJOR",
+      "status": "TRANSPORT_RECONCILIATION_REPORTED",
+      "verification": "REPORTED_ONLY",
+      "finding": "The handoff reports that the PAD transport hold has been reconciled, with no pending transaction, lock or duplicate submission.",
+      "required_action": "Confirm the live transport state before consuming this approval. Both pasted copies represent the same correlation identity and must not allocate separate execution permissions."
+    }
+  ],
+  "authorized_execution_configuration": {
+    "operation_id": "method_c_case3_local_stagec_20261212_051",
+    "release": "RELEASE4",
+    "donor_job": 1427568,
+    "step": 3,
+    "donor_increment": 15,
+    "historical_target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04635080946092959,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_tolerance": 1e-12,
+    "intermediate_tolerance": 1e-11,
+    "experimental_tolerance": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "required_passing_repeatability_evaluations": 3,
+    "maximum_attempted_load_states": 2,
+    "maximum_qualification_invocations": 1,
+    "maximum_qualification_wall_seconds": 300,
+    "maximum_physical_attempts": 1,
+    "maximum_physical_wall_seconds": 1800,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_mechanical_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_trials_per_line_search": 20,
+    "maximum_stage_c_solves": 1,
+    "trf_max_iter": 10,
+    "coupled_lsmr_maxiter": 100,
+    "coupled_lsmr_tolerance": 1e-6,
+    "trf_tolerance": 1e-8,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_seconds_per_subproblem": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "authorization_expiry_utc": "2026-12-15T23:59:59Z",
+    "automatic_cutbacks": false,
+    "automatic_retry": false,
+    "additional_tolerance_relaxation": false,
+    "global_strict_threshold_replacement": false,
+    "committed_H15_immutable": true,
+    "experimental_snapshot_production_restart_allowed": false,
+    "maximum_Abaqus_invocations": 0,
+    "maximum_PBS_submissions": 0
+  },
+  "execution_sequence": [
+    {
+      "stage": 1,
+      "name": "APPROVAL_BINDING_AND_PREQUALIFICATION",
+      "required_checks": [
+        "Archive this exact independent APPROVE response.",
+        "Validate correlation, goal, task, rules and policy identities.",
+        "Bind the genuine archived response hash through the registered owner-authorized route.",
+        "Verify exact numerical package, six runtime source files, nine immutable inputs, interpreter, wrapper and import-resolution paths.",
+        "Confirm no competing request, execution or consumed reservation.",
+        "Preserve every rejected predecessor release and Operation 050 evidence."
+      ],
+      "on_failure": "STOP_WITH_EXACT_BLOCKER"
+    },
+    {
+      "stage": 2,
+      "name": "SINGLE_COMPLETE_QUALIFICATION",
+      "maximum_invocations": 1,
+      "maximum_wall_seconds": 300,
+      "required_result": "Complete existing suite including all Operation 051 regressions passes without skipped mandatory tests or substituted acceptance assertions.",
+      "on_pass": "PROCEED_TO_GUARDED_PHYSICAL_PRELAUNCH",
+      "on_failure": "STOP_PRESERVE_FULL_QUALIFICATION_OUTPUT_AND_REQUEST_REVIEW",
+      "automatic_retry": false
+    },
+    {
+      "stage": 3,
+      "name": "PHYSICAL_PRELAUNCH",
+      "required_checks": [
+        "Qualification result is genuine and bound to the exact reviewed numerical package.",
+        "Owner authorization and approval remain valid.",
+        "Read-only prelaunch PASS with zero launched child processes and zero newly created physical reservations.",
+        "All six runtime sources and nine immutable inputs match their required hashes.",
+        "Interpreter, wrapper and actual import-resolution paths are authenticated.",
+        "Operation-specific physical reservation remains unused.",
+        "No conflicting output or duplicate process exists."
+      ],
+      "on_failure": "STOP_WITHOUT_PHYSICAL_EXECUTION"
+    },
+    {
+      "stage": 4,
+      "name": "SINGLE_LOCAL_STAGE_C_PHYSICAL_EXPERIMENT",
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 1800,
+      "execution_route": "Registered guarded local Stage A/B wrapper with the exact Operation 051 RELEASE4 manifest.",
+      "scientific_priority": "Actual forward coupled convergence or a precisely characterized numerical failure.",
+      "on_terminal_result": "PRESERVE_AND_PUBLISH_EVIDENCE_THEN_REQUEST_DECISION_B",
+      "automatic_retry": false
+    }
+  ],
+  "required_terminal_evidence": {
+    "qualification": [
+      "Exact qualification command and execution identity.",
+      "Complete test output, exit code, elapsed time and pass/fail/skip counts.",
+      "Actual synthetic invocation accounting."
+    ],
+    "numerical": [
+      "Historical load-state repeatability and strict versus experimental classifications.",
+      "Forward mechanical predictor before-and-after residual blocks.",
+      "Actual forward prescribed displacement.",
+      "Initial and final coupled residual infinity and L2 norms.",
+      "All accepted and rejected coupled corrections.",
+      "Feasible maximum alpha, selected-model bound, model minimizer and actual first and last trial alphas.",
+      "Best predicted model reduction and observed nonlinear merit reduction.",
+      "Completed, nonfinite, exceptional, rejected and accepted candidate counts with reconciliation.",
+      "Exact termination mechanism.",
+      "Shared outer, subproblem, operator, assembly and walltime budgets.",
+      "Force, energy, irreversibility and existing Stage D audit outcomes where available.",
+      "Three passing final repeatability evaluations before any experimental forward-state acceptance.",
+      "Authenticated crack geometry evidence before claiming crack propagation."
+    ],
+    "provenance": [
+      "Genuine approval archive and exact binding.",
+      "Observed-versus-expected hashes for six runtime sources and nine immutable inputs before qualification, before physical launch and after terminal execution.",
+      "Actual import-resolution evidence.",
+      "Reservation and execution records.",
+      "Commit-pinned terminal evidence manifest and artifact paths."
+    ],
+    "failure_policy": "Publish genuine available partial evidence on failure. Mark unavailable evidence MISSING. Never manufacture numerical outcomes or retrospectively invent missing authentication records."
+  },
+  "resource_accounting": {
+    "PBS_consumed_before_Op051": 138,
+    "PBS_campaign_limit": 142,
+    "PBS_arithmetic_remaining": 4,
+    "PBS_newly_authorized": 0,
+    "Abaqus_newly_authorized": 0,
+    "cumulative_synthetic_invocations_before_Op051_reported": 11,
+    "Op051_RELEASE4_qualification_invocations_authorized": 1,
+    "Op051_RELEASE4_physical_attempts_conditionally_authorized": 1,
+    "expected_cumulative_synthetic_invocations_after_single_qualification": 12,
+    "Op050_consumed_physical_attempts_preserved": 1,
+    "executions_performed_by_reviewer": 0
+  },
+  "review_limitations": {
+    "commit_pinned_solver_source_inspected": true,
+    "commit_pinned_driver_source_inspected": true,
+    "commit_pinned_test_source_inspected": true,
+    "exact_wrapper_successor_binding_inspected": true,
+    "manifest_content_inspected": true,
+    "owner_authorization_document_inspected": true,
+    "operation_definition_inspected": true,
+    "commit_comparison_inspected": true,
+    "qualification_independently_executed": false,
+    "physical_simulation_independently_executed": false,
+    "raw_byte_sha256_independently_recomputed": false,
+    "workstation_runtime_files_independently_accessed": false,
+    "reported_read_only_prelaunch_independently_reproduced": false,
+    "human_owner_identity_independently_authenticated": false,
+    "live_PAD_and_rollover_state_independently_verified": false,
+    "repository_modified_by_reviewer": false,
+    "nonblocking_deviations": [
+      "The full-step regression does not independently establish Jp=-F despite its exact-Newton description.",
+      "The manifest retains a stale descriptive RELEASE3 reference.",
+      "Predicted reduction remains unavailable for the infinite-bound representation."
+    ],
+    "reviewer_judgment": "The remaining limitations do not justify another preparation cycle before this bounded experiment. They are explicitly retained for subsequent evidence interpretation. This approval does not waive numerical acceptance criteria, qualification requirements, owner authorization or execution authentication."
+  },
+  "next_instruction_to_antigravity": "PROCEED WITH OPERATION 051 RELEASE4. Decision A is APPROVE for exactly one complete qualification invocation of at most 300 seconds and exactly one contingent guarded local Stage C physical attempt of at most 1800 seconds. First archive and bind this genuine approval, authenticate the exact reviewed package and runtime files, confirm the owner authorization and reconcile the live bridge state. Execute the complete qualification once. If it passes, immediately perform the registered read-only physical prelaunch checks and, provided every mandatory gate passes, launch the single authorized local experiment. Do not prepare RELEASE5 solely for the disclosed nonblocking test-description or metadata limitations. Do not alter the numerical package, tolerances, solver, predictor, load targets, immutable inputs or execution budgets after this approval. On any qualification or authentication failure, stop without launching the physical experiment and publish the exact blocker. On physical termination, whether successful or unsuccessful, preserve and publish the complete available evidence and request independent Decision B. If actual nonlinear progress is negligible despite admissible Armijo trials, quantify the direction-quality limitation for the next numerical decision. No automatic retry, Abaqus invocation, PBS submission, Method A modification or new benchmark is authorized. Prioritize numerical convergence and a scientifically defensible Method C result. The master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected model-aware globalization produces meaningful actual nonlinear coupled convergence from the mechanically equilibrated forward predictor despite the poor inexact direction quality observed in Operation 050.",
+    "expected_numerical_result": "Execute exactly one qualified and authenticated Operation 051 RELEASE4 local experiment after complete qualification PASS. Reproduce historical experimental equilibrium and forward mechanical equilibrium, evaluate model-admissible nonlinear trials, and either achieve meaningful forward coupled equilibrium under preserved acceptance criteria or document the precise bounded numerical failure. Publish terminal evidence for independent Decision B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
