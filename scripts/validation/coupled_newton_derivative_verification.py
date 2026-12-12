@@ -331,15 +331,28 @@ def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
                 if not (_sp.get('second_evaluated', False)
                         and _sp.get('second_compatible', False)):
                     return False
-        # Operation 027 closure (R27_INTERVAL_CREDIT): on the physical path
+        # Operation 027 closure (R27_INTERVAL_CREDIT) + final reconciliation
+        # (R27_INTERVAL_CREDIT_COMPLETENESS): on the targeted mechanical path
         # (provenance present), a Kdu sample earns positive coverage ONLY
-        # inside its authenticated branch-consistent stencil interval.
-        # Unrelated smooth blocks are unaffected.
+        # with EXPLICIT true interval qualification matching the credited
+        # orientation (central / +2nd / -2nd). First-order Kdu quotients and
+        # missing/None qualification earn no targeted coverage. Legacy rows
+        # WITHOUT provenance (historical fixtures) are unaffected.
         if bname == 'row_d':
             _prov_all = r.get('endpoint_provenance', None)
             if _prov_all is not None:
                 _iq = _prov_all.get('interval_qualified', None)
-                if _iq is not None and not _iq:
+                _iqp = _prov_all.get('plus', {}) or {}
+                _iqm = _prov_all.get('minus', {}) or {}
+                if _bcls_r == 'central':
+                    _need = bool(_iq)
+                elif _bcls_r == 'one_sided_plus_2nd':
+                    _need = bool(_iq and _iqp.get('interval_clean', False))
+                elif _bcls_r == 'one_sided_minus_2nd':
+                    _need = bool(_iq and _iqm.get('interval_clean', False))
+                else:
+                    _need = False  # first-order / crossing: no targeted credit
+                if not _need:
                     return False
         am = ev.get('analytic_product_max', None)
         fm = ev.get('fd_block_max', None)
@@ -670,20 +683,37 @@ def interval_branch_clean_piecewise(margin0, a_s, b_s, r, q, c12, t_lo, t_hi):
             and np.all(np.isfinite(q))):
         return False
     pos_r = np.maximum(r, 0.0)
-    # Volumetric term coefficient handling per segment:
-    #   segment tr>=0: 0.5*c*((r+tq)^2 - r^2) = c*r*q*t + 0.5*c*q^2*t^2
-    #   segment tr<=0: 0.5*c*(0 - pos(r)^2) is constant... careful: for r>0
-    #     the frozen -pos(r)^2 term remains; for r<=0 it is 0.
-    # Quadratic coefficients (A2, A1, A0) of m(t) on each side of t_v:
-    #   pos side (r+tq>=0): (b_s + 0.5*c*q^2, a_s + c*r*q, m0)
-    #   neg side (r+tq<=0): (b_s,           a_s,           m0 - 0.5*c*pos_r^2)
-    #     [strain part a_s,b_s already excludes the volumetric contribution
-    #      via exact_margin_coefficients; the neg segment keeps -0.5*c*pos(r)^2]
-    A2p, A1p, A0p = b_s + 0.5 * c12 * q * q, a_s + c12 * r * q, m0
+    # Volumetric term coefficient handling per segment (R27_POSITIVE_SEGMENT_
+    # CONSTANT corrected): m(t) = m0 + a_s*t + b_s*t^2
+    #   + 0.5*c*(pos(r+tq)^2 - pos_r^2).
+    #   pos side (r+tq>=0): 0.5*c*((r+tq)^2 - pos_r^2)
+    #     -> A2p = b_s + 0.5*c*q^2, A1p = a_s + c*r*q,
+    #        A0p = m0 + 0.5*c*(r^2 - pos_r^2)   [== m0 when r>=0; differs when r<0]
+    #   neg side (r+tq<=0): 0.5*c*(0 - pos_r^2) (constant)
+    #     -> A2n = b_s, A1n = a_s, A0n = m0 - 0.5*c*pos_r^2
+    A2p = b_s + 0.5 * c12 * q * q
+    A1p = a_s + c12 * r * q
+    A0p = m0 + 0.5 * c12 * (r * r - pos_r * pos_r)
     A2n, A1n, A0n = b_s, a_s, m0 - 0.5 * c12 * pos_r * pos_r
     with np.errstate(divide='ignore', invalid='ignore'):
         tv = np.where(q != 0.0, -r / np.where(q == 0.0, np.nan, q), np.nan)
     inside = np.isfinite(tv) & (tv > lo) & (tv < hi)
+    # R27_PARTITION_BOUNDARY_ROOT: an interior volumetric partition point is
+    # EXCLUDED from both subinterval root checks, so authenticate the exact
+    # margin there explicitly. A zero (or base-sign-opposing) margin at any
+    # interior partition point rejects the interval (touch contract).
+    def _m_at(t_arr):
+        t_arr = np.asarray(t_arr, dtype=float)
+        return (m0 + a_s * t_arr + b_s * t_arr * t_arr
+                + 0.5 * c12 * (np.maximum(r + t_arr * q, 0.0) ** 2 - pos_r * pos_r))
+    if np.any(inside):
+        _tol = 1e-9 * np.maximum(1.0, np.abs(m0))
+        _mv = np.where(inside, _m_at(np.where(inside, tv, 0.0)), np.nan)
+        _base_pos = m0 > 0.0
+        _bad_touch = inside & np.isfinite(_mv) & (
+            (np.abs(_mv) <= _tol) | (_mv * np.where(_base_pos, 1.0, -1.0) <= 0.0))
+        if bool(np.any(_bad_touch)):
+            return False
     # Segment partition points per GP differ; check conservatively per GP by
     # evaluating root-interior masks on the two candidate subintervals
     # [lo, tv] (side determined by sign) and [tv, hi]. A GP with tv outside

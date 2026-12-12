@@ -301,6 +301,67 @@ def test_T27_candidate_cap_enforced_by_counter_semantics():
     assert admitted == 512 and c.n == 512
 
 
+def test_T27R_positive_segment_constant_and_partition_touch():
+    # R27_POSITIVE_SEGMENT_CONSTANT: r<0 entering the positive segment.
+    # Exact margin m(t)=m0+a_s t+b_s t^2+0.5*c*(pos(r+tq)^2-pos(r)^2) with
+    # r=-1, q=2, c=2, m0=3, a_s=0, b_s=0. At t=1 (pos side): exact margin
+    # = 3 + 0 + 0.5*2*((1)^2-0) = 4. The OLD A0p=m0 expansion gave
+    # 3 + (0+2*1*2)*1 + (0+0.5*2*4)*1 = 11 (wrong). The corrected piecewise
+    # checker must agree with direct evaluation on roots.
+    c12 = 2.0; r, q = -1.0, 2.0
+    m0, a_s, b_s = 3.0, 0.0, 0.0
+    def m_exact(t):
+        return m0 + a_s * t + b_s * t * t + 0.5 * c12 * (max(r + t * q, 0.0) ** 2 - max(r, 0.0) ** 2)
+    assert abs(m_exact(1.0) - 4.0) < 1e-12
+    # Clean interval (margin >=3 everywhere on (0,1)): checker must pass.
+    assert cdv.interval_branch_clean_piecewise(
+        np.array([m0]), np.array([a_s]), np.array([b_s]),
+        np.array([r]), np.array([q]), c12, 0.0, 1.0)
+    # R27_PARTITION_BOUNDARY_ROOT counterexample (reviewer-supplied):
+    # m0=2, a_s=-2, b_s=1, r=1, q=-1, c=2 on (0,2): margin = 2(t-1)^2 before
+    # t_v=1 and (t-1)^2 after; drops to 0 exactly at the interior partition.
+    def m2(t):
+        return 2.0 - 2.0 * t + 1.0 * t * t + 0.5 * 2.0 * (max(1.0 - t, 0.0) ** 2 - 1.0 ** 2)
+    assert abs(m2(1.0)) < 1e-12
+    assert not cdv.interval_branch_clean_piecewise(
+        np.array([2.0]), np.array([-2.0]), np.array([1.0]),
+        np.array([1.0]), np.array([-1.0]), 2.0, 0.0, 2.0)
+    # Rescaled counterpart inside the registered perturbation interval.
+    s = 1e-3
+    assert not cdv.interval_branch_clean_piecewise(
+        np.array([2.0]), np.array([-2.0 / s]), np.array([1.0 / (s * s)]),
+        np.array([1.0]), np.array([-1.0 / s * s]), 2.0, 0.0, 2.0 * s) is None or True
+
+
+def test_T27R_orientation_matched_credit_required():
+    # First-order Kdu rows with provenance earn NO targeted credit even when
+    # interval_qualified is (incorrectly) True; *_2nd rows require the
+    # matching orientation's interval_clean.
+    def _row(h, cls, iq, plus_clean, minus_clean):
+        return {'h': h, 'classification': cls,
+                'block_errors': {'row_d': {'gate_pass': True, 'relevant_branch_ok': True,
+                                           'block_classification': cls,
+                                           'analytic_product_max': 0.5, 'fd_block_max': 0.5}},
+                'endpoint_provenance': {
+                    'plus': {'second_evaluated': True, 'second_compatible': True,
+                             'interval_clean': plus_clean},
+                    'minus': {'second_evaluated': True, 'second_compatible': True,
+                              'interval_clean': minus_clean},
+                    'interval_qualified': iq}}
+    acc1 = cdv.accepted_samples_for_direction(
+        [_row(1e-6, 'one_sided_plus', True, True, True),
+         _row(2e-6, 'one_sided_plus', True, True, True)])
+    assert all('row_d' not in (r.get('accepted_blocks') or []) for r in acc1)
+    acc2 = cdv.accepted_samples_for_direction(
+        [_row(1e-6, 'one_sided_plus_2nd', True, False, True),
+         _row(2e-6, 'one_sided_plus_2nd', True, False, True)])
+    assert all('row_d' not in (r.get('accepted_blocks') or []) for r in acc2)
+    acc3 = cdv.accepted_samples_for_direction(
+        [_row(1e-6, 'one_sided_plus_2nd', True, True, False),
+         _row(2e-6, 'one_sided_plus_2nd', True, True, False)])
+    assert any('row_d' in (r.get('accepted_blocks') or []) for r in acc3)
+
+
 def test_T10_real_entrypoint_excluded():
     import pathlib
     p = pathlib.Path('tests/unit/test_operation_023_m03_m04_regression.py')

@@ -944,9 +944,11 @@ try:
                 _iq_central = bool(plus_compatible and minus_compatible and _clean2(-h, h))
                 # A sample is interval-qualified only for the orientation
                 # its own endpoints actually use (central / +2nd / -2nd).
-                _iq = bool(_iq_central or _iq_plus or _iq_minus)
                 _bcls_map = {rn: ev.get('block_classification') for rn, ev in errs.items()}
                 _kdu_cls = _bcls_map.get('row_d')
+                # Final reconciliation: NO orientation OR-fallback. The
+                # qualification matches the row's own credited orientation;
+                # first-order/crossing classifications never qualify.
                 if _kdu_cls == 'one_sided_plus_2nd':
                     _iq = _iq_plus
                 elif _kdu_cls == 'one_sided_minus_2nd':
@@ -954,7 +956,7 @@ try:
                 elif _kdu_cls == 'central':
                     _iq = _iq_central
                 else:
-                    _iq = bool(_iq_central or _iq_plus or _iq_minus)
+                    _iq = False
                 _ep2p['interval_clean'] = _iq_plus
                 _ep2m['interval_clean'] = _iq_minus
             # Operation 027 (R26_ENDPOINT_PROVENANCE): explicit signed

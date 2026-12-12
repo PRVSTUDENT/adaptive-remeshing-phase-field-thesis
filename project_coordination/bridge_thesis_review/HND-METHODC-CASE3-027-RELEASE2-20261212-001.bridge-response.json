@@ -1,0 +1,243 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-027-RELEASE2-20261212-001",
+  "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "approval_scope": "NONE",
+  "review_summary": "Independent GitHub retrieval succeeded for the Op027 numerical sources, synthetic test source, release manifest, owner authorization, accounting record and successor wrapper. The closure contains meaningful improvements, particularly the branch-subtracted reconstruction of the strain-quadratic coefficients and orientation-specific interval provenance. However, direct source inspection establishes three material release blockers: the positive volumetric segment uses an incorrect constant coefficient for initially compressive states; roots at interior volumetric partition boundaries can escape authentication; and the successor wrapper does not route operation 027 through its registered Option B authorization function. Additionally, all three release identity records still reference the rejected round-1 correlation rather than this fresh round-2 correlation. The requested physical experiment is scientifically useful, but executing this package could produce invalid interval authentication or fail its authorization route. No additional physical attempt is approved.",
+  "decision_separation": {
+    "A": {
+      "experiment_permission": "REJECTED",
+      "authorized_physical_attempts": 0,
+      "reason": "Directly verified mathematical and execution-routing defects remain."
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED",
+      "status": "No new physical result accepted. Previously accepted historical evidence remains unchanged."
+    },
+    "C": {
+      "method_c_completion": "NOT_ESTABLISHED",
+      "status": "OPEN",
+      "reason": "Complete sampled Jacobian verification, coupled Newton convergence, forward crack propagation and multiple accepted incremental remeshing cycles have not been established by this package."
+    }
+  },
+  "evidence_inspection": {
+    "numerical_source_commit": "b958754261b498be3936500429d3a6c858e45cba",
+    "release_pinning_commit": "33b90083d36aa15335738d59a22ca9dc8e751611",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "directly_inspected_artifacts": [
+      {
+        "path": "scripts/validation/coupled_newton_derivative_verification.py",
+        "commit": "b958754261b498be3936500429d3a6c858e45cba",
+        "git_blob_sha": "bda5b1e4c13091d653bc574a0ee65f0e02cfc7c7",
+        "status": "DIRECTLY_VERIFIED_SOURCE"
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "b958754261b498be3936500429d3a6c858e45cba",
+        "git_blob_sha": "5e458a620a3ec3466c124b4eba118974715628c0",
+        "status": "DIRECTLY_VERIFIED_SOURCE"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "commit": "b958754261b498be3936500429d3a6c858e45cba",
+        "git_blob_sha": "79fc169fe1177f3025b418cc90a4e8253531ba1f",
+        "status": "DIRECTLY_VERIFIED_SOURCE"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "commit": "33b90083d36aa15335738d59a22ca9dc8e751611",
+        "git_blob_sha": "34e36a246dbd280b566817b1914a812eeb877b60",
+        "status": "DIRECTLY_VERIFIED_SUCCESSOR_WRAPPER"
+      },
+      {
+        "path": "tests/unit/test_operation_027_stencil_aware_kdu.py",
+        "commit": "b958754261b498be3936500429d3a6c858e45cba",
+        "git_blob_sha": "6554e14155db4e43cf108a5f562efd9e276708ad",
+        "status": "DIRECTLY_VERIFIED_TEST_SOURCE"
+      },
+      {
+        "path": "project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json",
+        "commit": "33b90083d36aa15335738d59a22ca9dc8e751611",
+        "git_blob_sha": "5670a87e3b107b3b6d7c8380a516b2d6de09e870",
+        "status": "DIRECTLY_VERIFIED_MANIFEST_CONTENT"
+      },
+      {
+        "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_027_OPTIONB.json",
+        "commit": "33b90083d36aa15335738d59a22ca9dc8e751611",
+        "git_blob_sha": "1c2d4fc35ce79a8443334b478571a11a5ee43927",
+        "status": "DIRECTLY_VERIFIED_AUTHORIZATION_DOCUMENT_CONTENT"
+      },
+      {
+        "path": "project_coordination/sessions/2026-12-12_operation_027_accounting.json",
+        "commit": "33b90083d36aa15335738d59a22ca9dc8e751611",
+        "git_blob_sha": "16a18232a00e832f3b2cda33936049c38476a2fd",
+        "status": "DIRECTLY_VERIFIED_ACCOUNTING_CONTENT"
+      }
+    ],
+    "verification_limitations": [
+      "GitHub blob identifiers are Git object hashes, not independently recomputed SHA-256 file hashes.",
+      "Advertised SHA-256 values were not independently recomputed during this review.",
+      "The actual Windows-local immutable input bytes, execution ledger and process records were not accessible.",
+      "The reported 19 passing synthetic tests were not independently executed or corroborated by the retrieved accounting record.",
+      "The current branch accounting file was retrieved and remains identical to the pinned accounting file; the complete current remote HEAD was not independently established.",
+      "No repository modifications, synthetic test executions, physical calculations, Abaqus invocations or PBS submissions were performed by this reviewer."
+    ]
+  },
+  "findings": [
+    {
+      "id": "R27_POSITIVE_SEGMENT_CONSTANT",
+      "severity": "MAJOR",
+      "status": "OPEN_BLOCKING",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/coupled_newton_derivative_verification.py:675-683",
+      "finding": "The reconstructed piecewise margin is mathematically correct, but its expansion on the positive volumetric segment is not. The implementation assigns A0p = m0 regardless of the initial volumetric strain r.",
+      "derivation": {
+        "registered_margin": "m(t)=m0+a_s*t+b_s*t^2+0.5*c12*(max(r+t*q,0)^2-max(r,0)^2)",
+        "correct_positive_quadratic": {
+          "A2p": "b_s+0.5*c12*q^2",
+          "A1p": "a_s+c12*r*q",
+          "A0p": "m0+0.5*c12*(r^2-max(r,0)^2)"
+        },
+        "correct_negative_quadratic": {
+          "A2n": "b_s",
+          "A1n": "a_s",
+          "A0n": "m0-0.5*c12*max(r,0)^2"
+        },
+        "implemented_positive_constant": "m0",
+        "consequence": "When r<0 and a stencil enters the positive volumetric segment, the implemented polynomial differs from the exact margin by -0.5*c12*r^2. Consequently, its roots are not the physical history-margin roots."
+      },
+      "required_correction": "Replace A0p with m0 + 0.5*c12*(r*r-pos_r*pos_r). Preserve the existing correct A0n and branch-subtracted a_s and b_s formulas.",
+      "required_regression": "Exercise a stencil that actually crosses from initially negative volumetric strain into the positive segment. Include both a genuinely clean history interval and an interval containing history roots. Verify segment coefficients against direct evaluation of the registered margin."
+    },
+    {
+      "id": "R27_PARTITION_BOUNDARY_ROOT",
+      "severity": "MAJOR",
+      "status": "OPEN_BLOCKING",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/coupled_newton_derivative_verification.py:635-721",
+      "finding": "The interval is partitioned at t_v=-r/q, but the root checker excludes both endpoints of each subinterval. Therefore, a history-margin root located exactly at an interior volumetric partition boundary can be excluded from both root checks. The docstring additionally claims subinterval sign verification, which is not implemented in the inspected function.",
+      "analytical_counterexample": {
+        "m0": 2.0,
+        "a_s": -2.0,
+        "b_s": 1.0,
+        "r": 1.0,
+        "q": -1.0,
+        "c12": 2.0,
+        "interval": [
+          0.0,
+          2.0
+        ],
+        "partition": 1.0,
+        "margin_before_partition": "2*(t-1)^2",
+        "margin_after_partition": "(t-1)^2",
+        "endpoint_margins": [
+          2.0,
+          1.0
+        ],
+        "interior_partition_margin": 0.0,
+        "expected_interval_clean": false,
+        "current_result_by_source_analysis": true,
+        "verification_method": "Analytical counterexample and direct source inspection; not an executed regression."
+      },
+      "required_correction": "Explicitly authenticate the exact margin at every interior volumetric partition point. Reject a zero-margin touch there under the existing touch-rejection contract. Distinguish the original stencil endpoints from internal partition boundaries. Treat numerically ambiguous root or sign evaluations conservatively rather than granting positive coverage.",
+      "required_regression": "Include the supplied counterexample and a rescaled counterpart within the registered perturbation interval. Confirm that compatible outer endpoint signatures cannot conceal an interior equality touch."
+    },
+    {
+      "id": "R27_WRAPPER_AUTHORIZATION_ROUTE",
+      "severity": "CRITICAL",
+      "status": "OPEN_BLOCKING",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1 at release-pinning commit 33b90083d36aa15335738d59a22ca9dc8e751611",
+      "finding": "Although bound027 exists and its numerical commit and manifest hash are pinned in the successor wrapper, Test-Mode1LocalAuthorization omits method_c_case3_local_stageab_20261212_027 from the operation-specific Option B allowlist. That allowlist terminates with operation 025.",
+      "consequence": "Operation 027 falls through to the ordinary dispatcher path instead of invoking Test-OwnerAuthorizedStageAB. Registering bound027 inside the latter function does not make that authorization route reachable.",
+      "required_correction": "Add the exact operation 027 identifier to the existing narrowly scoped Option B routing allowlist. Preserve the ordinary dispatcher for every other operation.",
+      "required_regression": "Use a genuinely mocked wrapper-routing test to exercise Test-Mode1LocalAuthorization with the exact operation 027 identifier and demonstrate selection of Test-OwnerAuthorizedStageAB. Verify rejection of incorrect authorization identities and preservation of the default dispatcher path. Do not execute the real numerical child process."
+    },
+    {
+      "id": "R27_FRESH_REVIEW_IDENTITY",
+      "severity": "CRITICAL",
+      "status": "OPEN_BLOCKING",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The successor wrapper bound027.Review, release manifest review_id and owner authorization exclusive_binding.review_id all identify HND-METHODC-CASE3-027-RELEASE-20261212-001, which is the rejected round-1 transaction. The current request is HND-METHODC-CASE3-027-RELEASE2-20261212-001.",
+      "consequence": "The wrapper constructs the archived approval filename using the stale round-1 identity. Binding a fresh response hash to that identity would violate the preserved transaction and correlation contract.",
+      "required_correction": "Preserve both historical transactions without modification. For any newly authorized release, create consistent fresh bindings across the wrapper, release manifest, owner authorization and archived-response identity. Recompute the applicable hashes from the exact finalized bytes. Do not substitute this response or a future response into an earlier transaction."
+    },
+    {
+      "id": "R27_INTERVAL_CREDIT_COMPLETENESS",
+      "severity": "MAJOR",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/coupled_newton_derivative_verification.py:338-343 and scripts/validation/diagnose_1427568_consistent_coupled_newton.py:931-964",
+      "finding": "The production diagnostic now generates orientation-specific interval qualification and the shared acceptance function rejects explicit interval_qualified=False. This is a material improvement. However, absent or None interval qualification remains permissive in the shared rule, and the fallback diagnostic branch combines orientation qualifications using logical OR for classifications other than central and the two second-order orientations.",
+      "required_correction": "For the targeted Op027 mechanical Kdu verification path, require explicit true interval qualification corresponding to the actual credited central or second-order orientation. Do not grant targeted Kdu coverage to a first-order quotient or missing interval provenance. Preserve backward compatibility for unrelated historical fixtures through an explicitly scoped requirement rather than weakening the new production gate."
+    },
+    {
+      "id": "R27_SYNTHETIC_ACCOUNTING_RECONCILIATION",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED_RECORD_DISCREPANCY",
+      "source": "project_coordination/sessions/2026-12-12_operation_027_accounting.json",
+      "finding": "The retrieved accounting record states invocations_consumed=2, reports 15 passing tests for invocation 2, and retains status RELEASE_CLOSURE_IMPLEMENTED_PENDING_FINAL_SYNTHETIC_INVOCATION_AND_COMMIT. The handoff instead reports invocation 3 consumed and 19 passing tests in 1.07 seconds. The discrepancy also exists in the retrieved current-branch accounting file.",
+      "interpretation": "This does not establish that invocation 3 failed or never occurred. It establishes that the retrieved durable accounting record does not corroborate the handoff claim.",
+      "required_correction": "Recover and publish the existing invocation-3 output and reconcile the accounting record without rerunning that invocation. Conservatively treat all three previously allocated synthetic invocations as consumed until reconciliation."
+    },
+    {
+      "id": "R27_CANDIDATE_BOUND_REGRESSION",
+      "severity": "MINOR",
+      "status": "LIMITED_EVIDENCE",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "tests/unit/test_operation_027_stencil_aware_kdu.py:285-301",
+      "finding": "The candidate-cap regression constructs a local synthetic counter class. It demonstrates counter semantics but does not independently establish that every actual production candidate route invokes the shared cap.",
+      "required_correction": "Prefer a production-path synthetic regression if included in a newly authorized qualification batch. Do not launch an additional qualification campaign solely for this minor finding."
+    },
+    {
+      "id": "R27_REAL_STATE_STENCIL_EXISTENCE",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "UNRESOLVED",
+      "evidence_status": "MISSING",
+      "finding": "It remains unknown whether the unchanged increment-16 physical diagnostic state admits an informative, branch-compatible, sufficiently wide second-order mechanical stencil under the registered perturbation bounds.",
+      "interpretation": "Failure to identify such a direction within 512 candidates would establish a bounded negative search result, not mathematical nonexistence of a suitable direction and not an analytical Kdu defect."
+    }
+  ],
+  "accepted_implementation_progress": {
+    "exact_strain_coefficient_reconstruction": "Mathematical formulation accepted in principle; the previous contamination by the volumetric contribution to the t=1 derivative difference is addressed.",
+    "orientation_specific_provenance": "Directly observed in the production diagnostic.",
+    "explicit_false_interval_credit_rejection": "Directly observed in the shared acceptance function.",
+    "release_metadata": "Numerical commit and manifest hash are populated in the successor wrapper, although routing and fresh review identity remain incorrect.",
+    "reported_eight_of_nine_coverage": "Historical reported result, not independently reverified during this Decision A review.",
+    "physical_formulation_change": "None requested or justified."
+  },
+  "execution_accounting": {
+    "reported_synthetic_invocations_consumed": 3,
+    "directly_documented_synthetic_invocations_consumed": 2,
+    "conservative_consumed_count_for_budget_enforcement": 3,
+    "remaining_authorized_synthetic_invocations": 0,
+    "reported_op027_real_input_executions": 0,
+    "newly_authorized_real_input_executions": 0,
+    "newly_authorized_stage_c_solves": 0,
+    "newly_authorized_abaqus_invocations": 0,
+    "newly_authorized_pbs_submissions": 0,
+    "reported_cumulative_pbs_submissions": 138,
+    "registered_pbs_cap": 142,
+    "numerically_remaining_pbs_allocation": 4,
+    "remaining_pbs_allocation_authorized_by_this_response": 0,
+    "automatic_retry": false
+  },
+  "next_instruction_to_antigravity": "Perform one bounded source-only correction batch named METHOD-C-CASE3-OP027-FINAL-RELEASE-RECONCILIATION-20261212. Start from numerical commit b958754261b498be3936500429d3a6c858e45cba and release metadata commit 33b90083d36aa15335738d59a22ca9dc8e751611. Correct the positive volumetric polynomial constant, explicitly authenticate internal partition-boundary equality touches, enforce targeted orientation-specific Kdu interval credit, and repair the actual operation-027 Option B wrapper routing. Recover the existing invocation-3 test output and reconcile the accounting discrepancy without another test invocation. Prepare narrowly scoped synthetic regressions for the two mathematical defects and actual mocked authorization routing. Prepare consistent release bindings for a new unique review transaction while preserving both previous rejected responses and all historical metadata. Completion requires an inspectable commit-pinned diff, mathematically correct segment coefficients, explicit internal-boundary rejection, reachable guarded authorization routing, reconciled accounting and internally consistent fresh release identities. No new synthetic qualification invocation is authorized because the reported 3/3 allocation is exhausted. Obtain an explicit bounded qualification allocation under the applicable governance before running the prepared regressions. Do not perform another real-input calculation, Stage C solve, Abaqus invocation, PBS submission or automatic retry. Do not modify the physical residual, analytical tangent, immutable inputs, load target, UEL, F1852 driver, irreversibility conditions or numerical acceptance tolerances. Do not reopen Method A or begin generalized infrastructure development. Given the 13 December research freeze, prioritize this finite correction and evidence reconciliation; if qualification and guarded release cannot be established within the remaining research window, preserve the partial Method C demonstration and document the unresolved Kdu verification limitation instead of launching unqualified calculations. This response is a rejection and must never be bound as an APPROVE receipt.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the final targeted Kdu verification package can correctly authenticate piecewise history-margin intervals, including interior volumetric partition boundaries, while preserving the original numerical formulation and establishing an executable fresh guarded release binding.",
+    "expected_numerical_result": "One bounded source-only correction and accounting reconciliation batch with exact positive-segment coefficients, conservative rejection of interior equality touches, explicit orientation-specific Kdu coverage gating, prepared synthetic counterexample regressions and corrected operation-specific authorization routing. Publish commit-pinned evidence without any additional synthetic or physical execution under the exhausted allocation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

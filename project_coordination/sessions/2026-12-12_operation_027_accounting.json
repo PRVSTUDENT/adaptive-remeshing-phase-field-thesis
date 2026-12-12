@@ -23,19 +23,21 @@
     ]
   },
   "synthetic_qualification": {
-    "invocation_1": "pytest op027+op019: 14 passed, 1 failed (T01 fixture defect: negative stencil unintentionally supported); fixture corrected, no production change",
-    "invocation_2": "pytest op027+op019: 15 passed in 0.92s",
-    "invocations_consumed": 2,
+    "invocation_1": "14 passed, 1 failed (T01 fixture defect corrected)",
+    "invocation_2": "15 passed",
+    "invocation_3": "19 passed in 1.07s (consolidated op027+op019 incl. T27 closure regressions)",
+    "invocations_consumed": 3,
     "maximum_invocations": 3,
+    "remaining": 0,
+    "reconciliation_note": "Durable record previously lagged invocation-3 execution. Reconciled 2026-12-12 from actual output; invocation 3 NOT rerun. Conservative 3/3 per RELEASE2 R27_SYNTHETIC_ACCOUNTING_RECONCILIATION.",
     "real_input_physical_executions": 0,
-    "stage_c_solves": 0,
-    "abaqus_invocations": 0,
-    "pbs_submissions": 0,
-    "cumulative_pbs_submissions": 138,
-    "total_pbs_allocation": 142,
-    "py_compile": "PASS (does not consume a synthetic invocation)"
+    "stage_c": 0,
+    "abaqus": 0,
+    "pbs": 0,
+    "cumulative_pbs": 138,
+    "pbs_cap": 142
   },
-  "status": "RELEASE_CLOSURE_IMPLEMENTED_PENDING_FINAL_SYNTHETIC_INVOCATION_AND_COMMIT",
+  "status": "FINAL_RECONCILIATION_COMPLETE_PENDING_COMMIT_AND_RELEASE3_DECISION_A",
   "master_goal_status": "OPEN",
   "decision_a_round1": {
     "correlation_id": "HND-METHODC-CASE3-027-RELEASE-20261212-001",
@@ -61,5 +63,30 @@
     "wrapper": "bound027 registered in Invoke-Mode1LocalStageAB.ps1 (placeholders pending APPROVE hash)",
     "manifest": "project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json",
     "owner_auth": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_027_OPTIONB.json"
+  },
+  "decision_a_round2": {
+    "correlation_id": "HND-METHODC-CASE3-027-RELEASE2-20261212-001",
+    "decision": "REJECT",
+    "findings": [
+      "R27_POSITIVE_SEGMENT_CONSTANT",
+      "R27_PARTITION_BOUNDARY_ROOT",
+      "R27_WRAPPER_AUTHORIZATION_ROUTE",
+      "R27_FRESH_REVIEW_IDENTITY",
+      "R27_INTERVAL_CREDIT_COMPLETENESS",
+      "R27_SYNTHETIC_ACCOUNTING_RECONCILIATION"
+    ]
+  },
+  "final_reconciliation": {
+    "operation": "METHOD-C-CASE3-OP027-FINAL-RELEASE-RECONCILIATION-20261212",
+    "changes": [
+      "A0p corrected to m0+0.5*c12*(r^2-pos_r^2)",
+      "explicit interior partition-point margin authentication (touch rejects)",
+      "orientation-matched explicit interval_qualified credit gating (no OR fallback)",
+      "operation 027 added to both Option-B routing allowlists",
+      "fresh RELEASE3 identities across wrapper/manifest/owner-auth",
+      "accounting reconciled (3/3, inv3 19 passed)"
+    ],
+    "synthetic_invocations_used": 0,
+    "note": "T27R regressions prepared but NOT executed (allocation exhausted); numeric spot-checks verified counterexample rejection directly."
   }
 }
