@@ -1,0 +1,510 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-047-OWNERREVISED-EVIDENCE-20261212-001",
+  "task_id": "METHOD-C-CASE3-047-ISOLATED-TOLERANCE-CONTINUATION-EXECUTABLE-RELEASE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "APPROVE Decision B for the bounded integration-failure record only. Independent GitHub inspection confirms that Operation 047 terminated with FAIL_IDENTITY_MISMATCH before entering the experimental Stage C continuation. The direct cause is a deterministic mismatch between the diagnostic driver's hardcoded RELEASE7 review identity and the OWNERREVISED identity supplied by the reconciled execution manifest. Stage A/B executed successfully, with 122 recorded assemblies, but no coupled Stage C direction, experimental tolerance evaluation, accepted update or forward continuation occurred. This is an execution-integration failure, not a numerical convergence failure. The reported narrow qualification passed 29 tests in 3.81 seconds, but its identity regression supplied an independent hardcoded expected identity and therefore could not detect the actual driver-to-manifest mismatch. The consumed Operation 047 reservation must remain TERMINAL. Recommend one narrowly scoped successor preparation addressing the identity inconsistency and all associated operation-specific bindings, without numerical solver modifications. A new physical attempt requires fresh explicit owner authorization and fresh Decision A. No additional numerical execution is authorized by this Decision B.",
+  "reviewed_commits": {
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "corrected_numerical_package": "19c89cd2614e6ea2e8df98d9b0bc5de615b35719",
+    "release_metadata_commit": "047661509b68f75722830187c46bdd3c70dc782a",
+    "owner_disposition_commit": "e61d956de1d5b72bb9e80b4bc81072d9e6a59b22",
+    "physical_failure_evidence_commit": "a022020451d3261807ae9459b9214eb34e5ed436",
+    "independently_verified_branch_head": "a022020451d3261807ae9459b9214eb34e5ed436",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "branch_comparison": "IDENTICAL_TO_REQUEST_COMMIT",
+    "owner_disposition_to_evidence_comparison": {
+      "runtime_python_source_changes": 0,
+      "qualification_test_source_changes": 0,
+      "release_manifest_changes": true,
+      "execution_wrapper_changes": true,
+      "fresh_owner_authorization_added": true,
+      "qualification_result_added": true,
+      "terminal_failure_evidence_added": true
+    }
+  },
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "NOT_REQUESTED",
+      "additional_authorized_physical_attempts": 0,
+      "additional_authorized_synthetic_invocations": 0,
+      "additional_authorized_abaqus_invocations": 0,
+      "additional_authorized_pbs_submissions": 0,
+      "reason": "The previous authorization was consumed by Operation 047. Acceptance of its failure record does not restore or extend that authorization."
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "APPROVE",
+      "acceptance_scope": "BOUNDED_EXECUTION_INTEGRATION_FAILURE_RECORD_ONLY",
+      "accepted_failure_status": "FAIL_IDENTITY_MISMATCH",
+      "accepted_failure_classification": "DETERMINISTIC_EXECUTABLE_IDENTITY_CONFIGURATION_MISMATCH",
+      "numerical_convergence_established": false,
+      "numerical_nonconvergence_established": false,
+      "experimental_tolerance_acceptance_established": false,
+      "forward_propagation_established": false,
+      "production_restart_accepted": false
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "status": "OPEN",
+      "reason": "Operation 047 did not enter the experimental continuation. Physically accepted forward crack propagation and multiple incremental remeshing cycles remain unestablished."
+    }
+  },
+  "findings": [
+    {
+      "id": "R47EVID-01",
+      "severity": "CRITICAL",
+      "status": "ROOT_CAUSE_DIRECTLY_VERIFIED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "source_lines": "1310-1320",
+      "actual_driver_expected_identity": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE7-20261212-001",
+      "actual_manifest_supplied_identity": "HND-METHODC-CASE3-047-OWNERREVISED-DECISIONA-20261212-001",
+      "actual_manifest_release_token": "OP047_AUTHENTICATED_RELEASE",
+      "actual_manifest_experimental_flag": "1",
+      "finding": "The driver's _expected_review47 literal remained bound to RELEASE7 while the reconciled execution manifest supplied OWNERREVISED. The shared production predicate correctly rejects unequal identities.",
+      "verified_predicate_artifact": "scripts/validation/reduced_space_pdas_newton.py",
+      "verified_predicate_function": "op047_identity_mismatch",
+      "mechanism": "The identity predicate returns True because review_id != expected_review. The driver sets stage_c_executed=False, assigns FAIL_IDENTITY_MISMATCH and raises StageABBoundary.",
+      "assessment": "The fail-closed safety mechanism worked correctly. The configuration supplied to it was inconsistent. Do not weaken the identity predicate or permit arbitrary review identifiers."
+    },
+    {
+      "id": "R47EVID-02",
+      "severity": "MAJOR",
+      "status": "BOUNDED_FAILURE_RECORD_ACCEPTED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "artifact": "results/validation/evidence_stagec_20261212_047_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+      "verified_git_blob_sha": "1e0f1ae1208818e9664d1793b5e70bdb2faea6f7",
+      "declared_evidence_sha256": "3259CDFA4A957EFB7ECFAE6D0BE3DC9F86C72C95A98D7BB4234CE64AD59A9EAA",
+      "verified_record_contents": {
+        "status": "FAIL_IDENTITY_MISMATCH",
+        "stage_c_executed": false,
+        "attempts": 1,
+        "newton_trace_length": 0,
+        "stage_c_progress_length": 0,
+        "assembly_calls_used": 122,
+        "coupled_linear_solves_used": 0,
+        "preflight_solves_used": 2,
+        "elapsed_seconds": 59.00567030000093,
+        "cpu_seconds": 59.484375,
+        "immutable_inputs_unchanged_final": true,
+        "committed_history_immutable_final": true,
+        "additional_pbs_submissions": 0,
+        "cumulative_pbs_submissions": 138
+      },
+      "assessment": "Accept the record as evidence of a bounded integration failure. The reported assemblies belong to preflight and derivative qualification, not a completed experimental tolerance-continuation attempt."
+    },
+    {
+      "id": "R47EVID-03",
+      "severity": "MAJOR",
+      "status": "STAGE_AB_REPRODUCTION_PRESERVED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "verified_measurements": {
+        "phase_reproduction_iterations": 28,
+        "donor_mechanical_residual_inf_after_solve": 6.9605779473569385e-15,
+        "phase_projection_residual_inf": 9.82705347832396e-13,
+        "phase_stationarity_inf": 8.250627930167007e-18,
+        "reinitialized_donor_mechanical_residual_inf": 6.003444269486735e-15,
+        "Kdu_nnz_using_H15_floor": 201200,
+        "Kdu_nnz_using_trial_history_floor": 0,
+        "residual_equivalence_difference": 0,
+        "finite_difference_pass_reported": true
+      },
+      "assessment": "The previously established Stage A/B behavior was reproduced according to the committed evidence. There is no new basis for modifying the mechanics, phase residual, Jacobian or history-floor formulation."
+    },
+    {
+      "id": "R47EVID-04",
+      "severity": "MAJOR",
+      "status": "QUALIFICATION_LIMITATION_MATERIALIZED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "qualification_result_artifact": "project_coordination/bridge_thesis_review/OP047_QUALIFICATION_RESULT_20261212.json",
+      "qualification_result_git_blob_sha": "79f06a232f3358de781c73706911f959f0d97af8",
+      "qualification_record": {
+        "reported_tests_passed": 29,
+        "reported_elapsed_seconds": 3.81,
+        "reported_exit_code": 0,
+        "invocations_consumed": 1,
+        "cumulative_synthetic_invocations": 9,
+        "reported_physical_assemblies": 0,
+        "additional_abaqus_invocations": 0,
+        "additional_pbs_submissions": 0
+      },
+      "test_artifact": "tests/unit/test_operation_047_integration.py",
+      "test_function": "test_exact_release7_identity_accepted_others_rejected",
+      "finding": "The qualification test defines its own EXPECTED47 RELEASE7 literal and passes that same value into the production predicate as both the actual and expected identity. It does not obtain the actual supplied identity from the final execution manifest or independently extract the expected identity from the executable driver.",
+      "assessment": "The reported 29-test passage is compatible with the observed execution failure. The previous narrow qualification remains a valid reported result for its limited scope, but it does not qualify the reconciled manifest-to-driver identity relationship.",
+      "required_successor_check": "Compare the actual expected identity in the successor executable against the actual environment identity in the final successor manifest. Do not repeat the self-consistent-literal testing mistake."
+    },
+    {
+      "id": "R47EVID-05",
+      "severity": "MAJOR",
+      "status": "AUTHORIZATION_AND_TERMINAL_VERDICT_DISTINGUISHED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/evidence_stagec_20261212_047_guarded/terminal_evidence.json",
+      "verified_record_contents": {
+        "authorization_owner_authorized": true,
+        "authorization_exit_code": 0,
+        "authorization_dispatcher_attested": false,
+        "authorization_reason": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+        "process_exit_code": 0,
+        "native_exit_code": 0,
+        "process_timed_out": false,
+        "process_duration_seconds": 61.6056532,
+        "terminal_scientific_status": "FAIL_IDENTITY_MISMATCH",
+        "terminal_binding_authenticated": false,
+        "terminal_failure_reason": "EVIDENCE_STATUS_NONPASSING",
+        "before_authentication_immutable_count": 9,
+        "after_authentication_immutable_count": 9,
+        "all_recorded_before_after_immutable_matches": true
+      },
+      "assessment": "The owner-authorization subrecord indicates successful authorization, but the terminal binding_authenticated field is false. Do not describe the complete terminal result as authenticated success. The process Exit0 indicates orderly process termination, not scientific acceptance. The executor's broader prelaunch authentication claim is distinct from the final failed evidence verdict.",
+      "remaining_gap": "The complete separate prelaunch receipt containing the reported six runtime-module checks was not independently inspected in this review."
+    },
+    {
+      "id": "R47EVID-06",
+      "severity": "CRITICAL",
+      "status": "OP047_RESERVATION_CONSUMED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "artifact": "results/validation/evidence_stagec_20261212_047_guarded/method_c_case3_local_stagec_20261212_047.reservation.json",
+      "verified_record_contents": {
+        "attempt_id": "method_c_case3_local_stagec_20261212_047",
+        "operation_id": "method_c_case3_local_stagec_20261212_047",
+        "state": "TERMINAL",
+        "created_at_utc": "2026-12-12T14:07:08.1800008Z",
+        "terminal_at_utc": "2026-12-12T14:08:10.1616924Z",
+        "terminal_scientific_status": "FAIL_IDENTITY_MISMATCH",
+        "terminal_failure_reason": "EVIDENCE_STATUS_NONPASSING",
+        "pbs_job_id": null
+      },
+      "assessment": "The physical-input execution allocation was consumed even though experimental Stage C did not execute. Do not delete, reset, reopen or reuse this reservation. A successor must have a distinct operation and attempt identity, output directory and reservation."
+    },
+    {
+      "id": "R47EVID-07",
+      "severity": "MAJOR",
+      "status": "SUCCESSOR_IDENTITY_CORRECTION_REQUIRED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Changing only _expected_review47 to OWNERREVISED would resolve the observed mismatch if all other identities remained identical, but a genuinely new authorized operation requires additional operation-specific metadata and provenance reconciliation.",
+      "additional_directly_verified_source_locations": {
+        "artifact": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "lines_1353_to_1357": "The experimental output provenance contains hardcoded Operation 047 operation_id and attempt_id values."
+      },
+      "assessment": "A literal-only correction to the expected review identity must not produce a new attempt whose snapshots or terminal evidence still claim the consumed Operation 047 identity. Preserve the numerical algorithm, but reconcile every relevant operation-specific provenance field.",
+      "recommended_identity_architecture": [
+        "Use one explicit, independently pinned runtime release identity.",
+        "Keep the fresh Decision A authorization identity separate if necessary.",
+        "Verify their exact relationship through the guarded operation-specific binding.",
+        "Compare actual driver, helper, manifest, owner authorization, operation definition and wrapper identities before execution.",
+        "Use new operation and attempt identifiers consistently in all emitted evidence.",
+        "Never derive the trusted expected identity solely from the untrusted incoming identity that it is supposed to verify."
+      ]
+    },
+    {
+      "id": "R47EVID-08",
+      "severity": "MINOR",
+      "status": "FAILURE_EVIDENCE_PROVENANCE_LIMITATION",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The main diagnostic JSON retains the historical task_id and historical review_authorization fields associated with the earlier December 10 diagnostic rather than fully describing the new Operation 047 OWNERREVISED execution.",
+      "assessment": "The actual operation and current review identities can be resolved from the terminal evidence and reservation records. Preserve the original diagnostic JSON unchanged. Document the historical fields as inherited metadata rather than treating them as current execution authorization. Ensure successor evidence includes unambiguous current provenance."
+    },
+    {
+      "id": "R47EVID-09",
+      "severity": "MINOR",
+      "status": "ACCOUNTING_RECONCILIATION_REQUIRED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The earlier QUALIFICATION_ACCOUNTING_20261212_OP047.json remains a preparation-stage record reporting zero Operation 047 attempts, whereas the newer qualification result, terminal evidence and reservation establish one reported qualification invocation and one consumed physical-input attempt.",
+      "required_current_accounting": {
+        "cumulative_synthetic_invocations": 9,
+        "op047_qualification_invocations_consumed": 1,
+        "op047_physical_attempts_consumed": 1,
+        "op047_experimental_stage_c_executions": 0,
+        "pbs_consumed": 138,
+        "pbs_cap": 142,
+        "new_pbs_authorized": 0
+      },
+      "assessment": "Retain the original preparation accounting as historical evidence and publish a separate current reconciliation. The two earlier nonlaunch routing failures are reported only; their zero-consumption status was not independently verified from individual rejection receipts."
+    },
+    {
+      "id": "R47EVID-10",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "EXPERIMENTAL_HYPOTHESIS_REMAINS_UNTESTED",
+      "evidence_status": "INFERRED",
+      "finding": "Operation 047 provides no new numerical evidence about whether the isolated experimental 1e-10 threshold permits physically acceptable historical or forward continuation.",
+      "unestablished_results": [
+        "Three passing experimental residual repeatability evaluations.",
+        "Historical-target experimental acceptance.",
+        "Forward-target experimental acceptance.",
+        "Experimental reaction-force consistency.",
+        "Experimental elastic and fracture-energy consistency.",
+        "Candidate-specific damage and history irreversibility.",
+        "Authenticated forward crack extension.",
+        "Complete adaptive remeshing continuation."
+      ],
+      "assessment": "Do not interpret the identity failure as evidence against tolerance relaxation, the bounded Gauss-Newton algorithm, state-transfer consistency or the feasibility of Method C. The original scientific question remains unanswered."
+    }
+  ],
+  "successor_disposition": {
+    "recommendation": "PREPARE_ONE_IDENTITY_ONLY_SUCCESSOR",
+    "suggested_operation_id": "method_c_case3_local_stagec_20261212_048",
+    "suggested_task_id": "METHOD-C-CASE3-048-IDENTITY-CORRECTED-TOLERANCE-CONTINUATION",
+    "suggested_scope": "Minimal executable identity and provenance correction to the previously reviewed numerical package. No change to numerical equations, solver algorithms, acceptance mathematics or physical inputs.",
+    "preparation_permission": true,
+    "physical_execution_permission": false,
+    "fresh_owner_authorization_required": true,
+    "fresh_decision_A_required": true,
+    "automatic_retry": false,
+    "rationale": "The single most recent failure is completely explained by a deterministic identity mismatch. Another numerical solver development campaign is unjustified. A carefully authenticated successor remains scientifically worthwhile, provided its actual identity configuration is validated before consuming a new execution allocation."
+  },
+  "preserved_experimental_contract": {
+    "job_id": 1427568,
+    "step": 3,
+    "committed_increment": 15,
+    "historical_target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_endpoint_u2_mm": 0.04635080946092959,
+    "historical_special_increment_mm": 5e-11,
+    "historical_to_forward_increment_mm": 9.999995e-5,
+    "strict_threshold": 1e-12,
+    "intermediate_threshold": 1e-11,
+    "experimental_threshold": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "repeatability_evaluations": 3,
+    "repeatability_rule": "ALL_REPEATS_MUST_PASS_1e-10_NO_ADAPTIVE_INCREASE",
+    "maximum_attempted_load_states": 2,
+    "historical_acceptance_required_before_forward": true,
+    "adaptive_tolerance_increase": false,
+    "internal_load_cutbacks": false,
+    "global_threshold_replacement": false,
+    "immutable_input_count": 9,
+    "committed_history_H15_immutable": true,
+    "external_work_evidence_complete": false,
+    "experimental_state_production_restart_permitted": false,
+    "solver_configuration": {
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "maximum_operator_evaluations_per_subproblem": 4000,
+      "maximum_subproblem_seconds": 120,
+      "maximum_cumulative_subproblem_seconds": 1200,
+      "internal_soft_deadline_seconds": 1680
+    }
+  },
+  "execution_budget": {
+    "current_consumed_local_physical_attempts": {
+      "op038": 1,
+      "op040": 1,
+      "op042": 1,
+      "op047": 1
+    },
+    "current_cumulative_synthetic_invocations": 9,
+    "maximum_additional_preparation_operations": 1,
+    "maximum_preparation_wall_seconds": 1800,
+    "maximum_additional_synthetic_invocations_authorized_now": 0,
+    "maximum_additional_physical_attempts_authorized_now": 0,
+    "maximum_additional_physical_assemblies_authorized_now": 0,
+    "maximum_additional_abaqus_invocations_authorized_now": 0,
+    "maximum_additional_pbs_submissions_authorized_now": 0,
+    "cumulative_pbs_submissions": 138,
+    "pbs_submission_cap": 142,
+    "remaining_pbs_capacity": 4,
+    "remaining_pbs_capacity_authorized": 0,
+    "automatic_retry": false
+  },
+  "independent_review_limitations": {
+    "github_commit_pinned_artifact_inspection": "DIRECTLY_VERIFIED",
+    "github_branch_comparison": "DIRECTLY_VERIFIED",
+    "main_diagnostic_evidence_inspection": "DIRECTLY_VERIFIED",
+    "terminal_evidence_inspection": "DIRECTLY_VERIFIED",
+    "terminal_reservation_inspection": "DIRECTLY_VERIFIED",
+    "evidence_manifest_inspection": "DIRECTLY_VERIFIED",
+    "actual_driver_identity_source_inspection": "DIRECTLY_VERIFIED",
+    "shared_identity_predicate_inspection": "DIRECTLY_VERIFIED",
+    "qualification_identity_test_source_inspection": "DIRECTLY_VERIFIED",
+    "qualification_result_record_inspection": "DIRECTLY_VERIFIED",
+    "raw_byte_evidence_sha256_recomputation": "NOT_PERFORMED",
+    "full_qualification_stdout_inspection": "NOT_PERFORMED",
+    "separate_prelaunch_receipt_inspection": "NOT_PERFORMED",
+    "earlier_nonlaunch_rejection_receipts": "NOT_INSPECTED",
+    "windows_local_immutable_input_bytes": "NOT_ACCESSIBLE",
+    "qualification_execution": "NOT_INDEPENDENTLY_EXECUTED",
+    "physical_execution": "NOT_INDEPENDENTLY_EXECUTED",
+    "reviewer_repository_modifications": 0,
+    "reviewer_bridge_invocations": 0,
+    "reviewer_abaqus_invocations": 0,
+    "reviewer_pbs_submissions": 0,
+    "reviewer_decision": "Approve the committed bounded negative record based on mutually consistent terminal evidence and a directly verified deterministic source-level cause. Recommend one identity-only successor rather than reopening the numerical algorithm. The suggested Operation 048 identifier is a reviewer-proposed new identity, not an already registered or authorized execution."
+  },
+  "next_instruction_to_antigravity": {
+    "action": "DIAGNOSE",
+    "instruction": "Preserve Operation 047 as a consumed, terminal integration-failure record. Prepare one narrowly scoped Operation 048 successor that resolves the actual executable identity mismatch and associated provenance bindings. Do not run any additional numerical experiment under this Decision B. The successor must be ready for a fresh, concise Decision A after explicit owner authorization.",
+    "operation_name": "METHOD-C-CASE3-048-IDENTITY-CORRECTED-TOLERANCE-CONTINUATION-PREPARATION",
+    "maximum_preparation_operations": 1,
+    "maximum_preparation_wall_seconds": 1800,
+    "preparation_inputs": [
+      "Corrected numerical package 19c89cd2614e6ea2e8df98d9b0bc5de615b35719.",
+      "Owner disposition commit e61d956de1d5b72bb9e80b4bc81072d9e6a59b22.",
+      "Operation 047 failure evidence commit a022020451d3261807ae9459b9214eb34e5ed436.",
+      "This matching independent Decision B.",
+      "Existing immutable physical inputs and experimental configuration.",
+      "Previously accepted narrow qualification limitations."
+    ],
+    "required_preparation_steps": [
+      {
+        "step": 1,
+        "name": "Close and preserve Operation 047",
+        "requirements": [
+          "Keep the original reservation TERMINAL.",
+          "Preserve all original failure artifacts and historical review archives.",
+          "Publish current accounting showing one consumed Operation 047 qualification invocation and one consumed physical-input execution.",
+          "Classify the failure as executable identity mismatch rather than numerical convergence failure."
+        ],
+        "completion_check": "The consumed attempt is immutable and current accounting reflects nine cumulative synthetic invocations and unchanged PBS usage of 138/142."
+      },
+      {
+        "step": 2,
+        "name": "Correct the executable identity configuration",
+        "requirements": [
+          "Prepare a minimal source correction to the stale _expected_review47 binding.",
+          "Preserve the exact fail-closed production identity predicate.",
+          "Use a fixed, independently trusted runtime release identity rather than accepting arbitrary incoming identifiers.",
+          "If runtime release identity and authorization review identity differ, explicitly bind both through the successor authorization mechanism.",
+          "Correct operation-specific evidence provenance fields that otherwise retain the consumed Operation 047 identifiers.",
+          "Assign a distinct successor operation ID, attempt ID, output directory and reservation.",
+          "Preserve the numerical functions, Jacobian assembly, solver implementation, tolerance settings and physical acceptance criteria."
+        ],
+        "completion_check": "A concise source diff demonstrates that all changes concern identity, authorization or evidence provenance and that the numerical algorithm is unchanged."
+      },
+      {
+        "step": 3,
+        "name": "Perform complete static identity-chain reconciliation",
+        "requirements": [
+          "Extract the actual trusted expected review identity from the final executable source.",
+          "Read the actual MODE1_REVIEW_HANDOFF_ID from the final successor manifest.",
+          "Compare the actual executable identity, release token and experimental flag with the final manifest environment.",
+          "Verify the wrapper operation routing list and authenticated-release routing list contain the actual successor operation.",
+          "Verify the operation definition, manifest, owner authorization and evidence identifiers agree.",
+          "Verify the final expected terminal scientific status is EXPERIMENTAL_FORWARD_TARGET_REACHED.",
+          "Verify that an earlier rejected or consumed review identity cannot authorize the successor.",
+          "Verify all final runtime source hashes against the actual successor source files.",
+          "Verify the nine immutable input bindings remain unchanged.",
+          "Publish a compact machine-readable identity reconciliation table with expected values, actual values and equality results."
+        ],
+        "important": "Do not merely compare two values generated from the same hardcoded test constant. Inspect the actual final driver and actual final manifest. Do not execute physical assembly or the full diagnostic to discover another avoidable identity mismatch.",
+        "maximum_synthetic_invocations": 0,
+        "maximum_physical_assemblies": 0,
+        "completion_check": "Every static identity and routing relationship passes against the actual final release artifacts. Any remaining discrepancy prevents release readiness."
+      },
+      {
+        "step": 4,
+        "name": "Prepare targeted identity qualification",
+        "requirements": [
+          "Preserve the historical 29-test qualification result.",
+          "Prepare a minimal manifest-to-driver regression that obtains actual values from the successor release artifacts.",
+          "Ensure the regression would reject the exact RELEASE7 versus OWNERREVISED mismatch that consumed Operation 047.",
+          "Include checks for missing, stale and incorrect operation-specific identities.",
+          "Do not redesign or expand unrelated numerical tests.",
+          "Do not execute the prepared regression under this Decision B."
+        ],
+        "completion_check": "The proposed targeted qualification has an independently inspectable connection to the real executable and final manifest, rather than replicated identity literals."
+      },
+      {
+        "step": 5,
+        "name": "Obtain explicit owner disposition for one successor attempt",
+        "requirements": [
+          "Explain that Operation 047 consumed its authorized physical-input execution without entering experimental Stage C.",
+          "Request a fresh authorization for exactly one distinct successor physical attempt.",
+          "Request separate authorization for at most one narrowly targeted synthetic qualification invocation, if required.",
+          "Preserve the owner's accepted narrow integration-coverage limitations unless the owner explicitly revises them.",
+          "Preserve all physical acceptance and evidence requirements.",
+          "Do not treat this Decision B as authorization for either invocation."
+        ],
+        "completion_check": "A fresh owner record explicitly identifies the successor, its exact package, its limits and its permitted qualification scope."
+      },
+      {
+        "step": 6,
+        "name": "Publish one consolidated successor Decision A request",
+        "requirements": [
+          "Commit the minimal successor implementation and final metadata.",
+          "Publish the actual final static identity-chain reconciliation.",
+          "Provide exact commit-pinned source and manifest links.",
+          "Provide a complete numerical-source diff proving that the solver remains unchanged.",
+          "Provide fresh owner authorization and updated resource accounting.",
+          "Provide the registered targeted qualification command and its limits.",
+          "Describe the distinct new reservation and evidence output paths.",
+          "Request one fresh independent Decision A."
+        ],
+        "completion_check": "The independent reviewer can inspect the complete actual executable identity chain from a single consolidated release package without additional speculative correction rounds."
+      }
+    ],
+    "prospective_successor_execution_limits_if_freshly_authorized": {
+      "maximum_targeted_qualification_invocations": 1,
+      "maximum_qualification_wall_seconds": 300,
+      "maximum_physical_attempts": 1,
+      "maximum_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_outer_iterations": 100,
+      "maximum_subproblems": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_trials": 1000,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_stage_c_solves": 1,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false,
+      "authorization_status": "PROSPECTIVE_ONLY_NOT_AUTHORIZED_BY_THIS_RESPONSE"
+    },
+    "mandatory_prelaunch_order_for_future_successor": [
+      "Fresh explicit owner authorization.",
+      "Fresh independent Decision A.",
+      "Authenticate exact source, manifest, owner and approval identities.",
+      "Complete the separately authorized targeted qualification successfully.",
+      "Verify the actual final identity chain again after approval binding.",
+      "Verify no existing live process or consumed successor reservation.",
+      "Only then consume the new physical attempt reservation and launch through the guarded execution path."
+    ],
+    "prohibited_actions": [
+      "Resetting or reusing the consumed Operation 047 reservation.",
+      "Executing Operation 048 under the previous Operation 047 authorization.",
+      "Weakening or bypassing the identity predicate.",
+      "Accepting arbitrary review identifiers.",
+      "Copying new approval evidence into a historical rejected review archive.",
+      "Changing the numerical solver to address this administrative identity failure.",
+      "Global tolerance relaxation.",
+      "Increasing numerical execution budgets.",
+      "Changing the registered forward displacement.",
+      "Running additional synthetic tests without authorization.",
+      "Performing any new physical-input execution under this Decision B.",
+      "Abaqus invocation or PBS submission.",
+      "Reopening Method A or unrelated benchmarks."
+    ],
+    "stop_conditions": [
+      "Fresh owner authorization for the additional physical attempt is declined or unavailable.",
+      "The actual final executable identity chain cannot be reconciled without weakening safeguards.",
+      "The proposed successor would require substantial numerical redesign rather than the bounded identity correction.",
+      "The registered research freeze is reached before the required authorization and evidence gates can be completed."
+    ],
+    "research_priority": "Correct the deterministic executable configuration defect once. Obtain real experimental continuation evidence instead of spending the remaining research period repeatedly qualifying unchanged numerical algorithms. If the single successor cannot be prepared and authorized within the research window, preserve the defensible partial Method C record and leave the master goal OPEN."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The previously authorized isolated experimental tolerance-continuation hypothesis remains untested because Operation 047 failed at the executable identity gate before any experimental Stage C evaluation. The remaining immediate uncertainty is whether a minimal successor can establish a fully consistent executable identity chain without modifying the numerical algorithm.",
+    "expected_numerical_result": "One bounded successor preparation operation, maximum 1800 seconds, producing a minimal identity/provenance correction, actual static manifest-to-driver and wrapper consistency evidence, a distinct unused successor reservation definition, and fresh owner authorization for subsequent Decision A. Zero additional synthetic invocations, physical assemblies, physical attempts, Abaqus invocations or PBS submissions during preparation. Preserve the unchanged numerical experiment for separately authorized execution.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "final_disposition": "APPROVE Decision B for the bounded Operation 047 integration-failure record only. The independently verified failure mechanism is the stale RELEASE7 driver identity conflicting with the OWNERREVISED manifest identity. The numerical solver has neither succeeded nor failed in the proposed experimental continuation because Stage C never executed. Preserve the consumed attempt and the reported 29-test qualification result. Prepare one minimal identity-corrected successor with actual executable identity-chain verification, fresh owner authorization and fresh Decision A. No additional numerical execution is authorized now. PBS remains 138/142. Master goal OPEN."
+}
