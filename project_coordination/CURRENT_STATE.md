@@ -1,3 +1,21 @@
+## 12 December: MASTER GOAL REOPENED by project owner (Op038 preparation; master goal OPEN; PBS 138/142)
+
+Explicit owner directive supersedes the prior STOP disposition solely for future
+research continuation and revises the research freeze to 15 December 2026
+(thesis submission 13 January 2027). All historical decisions, negative
+results, immutable artifacts and accounting are preserved. Op037 remains a
+valid bounded negative finding: Stage A/B 9/9 reproduced inside the attempt,
+bidirectional correction operated (44,192 activation / 37,903 release events),
+21 inner factorizations exhausted, 0 accepted steps/trials,
+FAIL_FEASIBLE_NEWTON_DIRECTION. Immediate successor:
+METHOD-C-CASE3-GLOBALIZED-NEWTON-CONVERGENCE-20261212-038. Priority is a
+positive feasible direction-consistent coupled Newton step and simultaneous
+1e-12 convergence; synthetic success alone is not completion. No physical
+execution is authorized by this reopening checkpoint; fresh Decision A and
+prelaunch authentication remain mandatory. Remaining PBS capacity (4) stays
+protected. Starting checkpoint 4342026557bc53326758bbc7f33f00a802798f5a;
+Op037 evidence commit cb42ad6b411374f7f47ce4edab18ab03be400736.
+
 ## 12 December: Op037 STOP / FREEZE_PARTIAL_METHOD_C (master goal OPEN; PBS 138/142)
 
 Decision B (HND-METHODC-CASE3-037-EVIDENCE-038-REVIEW-20261212-001) APPROVED
