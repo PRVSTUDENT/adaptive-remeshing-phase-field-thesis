@@ -377,7 +377,7 @@ function Test-OwnerAuthorizedStageAB {
         Commit    = 'ff6ecd9ca789bc9bd42100a285b8e5fcc9662b7a'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = '5ACB0514756D85FA5A79BA3D957C16E799CBD88BE414462C7A011D726FE39DED'
-        Approve   = 'C4980DEFCF6054E896F41DA0B9F761DACACC84BE0D6418AB46A79CF4643AAFCB'
+        Approve   = '303DC088BF116501921B5CE7CD9039EC2146E7668B5E2339F5CD885D66A6A321'
         OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-12_STAGEC_053_RELEASE9_OPTIONB.json'
         CommitField = 'corrected_package_commit'
     }
