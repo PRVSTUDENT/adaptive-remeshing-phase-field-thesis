@@ -577,7 +577,8 @@ def deadline_expired(deadline, now=None):
 
 
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
-                      delta_tr, max_solves=25, deadline=None, progress_cb=None):
+                      delta_tr, max_solves=25, deadline=None, progress_cb=None,
+                      column_scaling=False):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -643,17 +644,24 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     # No regularization rows: negligible-mu rows were diagnosed to wreck
     # TRF convergence on scaled systems (Op038-R1 offline evidence); the
     # trust radius is enforced hard by the QP bounds instead.
-    # Op052: objective-preserving positive diagonal column scaling.
+    # Op052: objective-preserving positive diagonal column scaling, ONLY
+    # when explicitly enabled by the authenticated Op052 caller (R1-02).
     # D_j = 1/||A_:j||_2 (safeguarded); solve min_y ||A D y - b|| with
-    # bounds/D, recover p_free = D*y. Same minimizer/objective; only the
-    # coordinates seen by TRF/LSMR change. Fixed elimination already done.
+    # bounds/D, recover p_free = D*y. Disabled path is exactly Op051.
     _col_n = np.sqrt(np.asarray(J_free.multiply(J_free).sum(axis=0)).ravel())
-    _med = float(np.median(_col_n[_col_n > 0])) if np.any(_col_n > 0) else 1.0
-    _safe = np.where((_col_n > 0) & np.isfinite(_col_n), _col_n, _med if _med > 0 else 1.0)
-    _D = 1.0 / _safe
-    _D = np.clip(_D, 1e-12, 1e12)
-    _D = np.where(np.isfinite(_D) & (_D > 0), _D, 1.0)
+    _fin_pos = (_col_n > 0) & np.isfinite(_col_n)
+    _med = float(np.median(_col_n[_fin_pos])) if np.any(_fin_pos) else 1.0
+    _D = np.ones(len(keep_cols))
+    _clip_lo = _clip_hi = 0
+    if column_scaling:
+        _safe = np.where(_fin_pos, _col_n, _med if _med > 0 else 1.0)
+        _Draw = 1.0 / _safe
+        _clip_lo = int(np.sum(_Draw < 1e-12)); _clip_hi = int(np.sum(_Draw > 1e12))
+        _D = np.clip(_Draw, 1e-12, 1e12)
+        _D = np.where(np.isfinite(_D) & (_D > 0), _D, 1.0)
     A_aug = J_free @ sparse.diags(_D)
+    if column_scaling and A_aug.nnz and not np.all(np.isfinite(A_aug.data)):
+        raise ValueError('nonfinite scaled Jacobian entries')
     b_aug = rhs_base
     lb = np.full(len(keep_cols), -np.inf); ub = np.full(len(keep_cols), np.inf)
     lb[nf:nf + len(free_d)] = lo_b / _D[nf:nf + len(free_d)]; ub[nf:nf + len(free_d)] = hi_b / _D[nf:nf + len(free_d)]
@@ -717,12 +725,24 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             'solver_config': _cfg,
             'model_residual_inf': float(np.max(np.abs(J @ p + F))) if F.size else 0.0,
             'column_scaling': {
+                'enabled': bool(column_scaling),
                 'col_norm_min': float(np.min(_col_n)) if _col_n.size else 0.0,
                 'col_norm_max': float(np.max(_col_n)) if _col_n.size else 0.0,
                 'col_norm_median': (float(np.median(_col_n)) if _col_n.size else 0.0),
                 'scale_min': float(np.min(_D)) if _D.size else 1.0,
                 'scale_max': float(np.max(_D)) if _D.size else 1.0,
-                'safeguarded_count': int(np.sum(~((_col_n > 0) & np.isfinite(_col_n))))},
+                'zero_column_count': int(np.sum(_col_n == 0)),
+                'nonfinite_norm_count': int(np.sum(~np.isfinite(_col_n))),
+                'clip_low_count': int(_clip_lo), 'clip_high_count': int(_clip_hi),
+                'safeguarded_count': int(np.sum(~_fin_pos)),
+                'block_col_norm_median': {
+                    'mechanical': (float(np.median(_col_n[:nf])) if nf else 0.0),
+                    'phase': (float(np.median(_col_n[nf:nf + len(free_d)])) if len(free_d) else 0.0),
+                    'multiplier': (float(np.median(_col_n[nf + len(free_d):])) if _col_n.size > nf + len(free_d) else 0.0)},
+                'transformed_col_norm_median': (float(np.median(_D * _col_n)) if _col_n.size else 0.0),
+                'physical_u_inf': (float(np.max(np.abs(p[:nf]))) if nf else 0.0),
+                'physical_lam_inf': (float(np.max(np.abs(p[nf + npd:]))) if npd else 0.0),
+                'inner_solver_info': ('available' if hasattr(res, 'unbounded_sol') or hasattr(res, 'niter') else 'unavailable')},
             'model_backward_error_eta': float(full_backward_error(J, p, F)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0}
     return p, diag

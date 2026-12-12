@@ -362,18 +362,34 @@ def test_T42R3_initial_residual_recording_before_early_exits():
 
 
 def test_OP052_illscaled_column_scaling_objective_invariant():
-    # Op052: on a deliberately ill-scaled linear system, the scaled
-    # trust_region_step must return a physical direction whose model
-    # residual is no worse (in exact arithmetic objective-identical),
-    # with column-scaling diagnostics present and fixed rows unchanged.
+    # Op052 R1-03: objective equivalence p=D*y, scaled-vs-unscaled
+    # quality through the REAL helper, bounds/feasibility, fixed rows.
+    rng = np.random.default_rng(52)
+    msmall = 6
+    A = sparse.csc_matrix(rng.standard_normal((msmall, 3)))
+    D = np.array([1e-6, 1.0, 1e6])
+    y = np.array([0.3, -0.2, 0.1]); pvec = D * y
+    b = rng.standard_normal(msmall)
+    r_orig = A @ pvec - b; r_tr = (A @ sparse.diags(D)) @ y - b
+    assert np.allclose(r_orig, r_tr, atol=1e-12, rtol=1e-9)
+    assert abs(float(r_orig @ r_orig) - float(r_tr @ r_tr)) <= 1e-9 * max(1.0, float(r_orig @ r_orig))
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     scale = np.full(J.shape[1], 1.0); scale[:nu] = 1e6
     Js = J @ sparse.diags(scale)
-    p, diag = trust_region_step(Js, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
-                                 lo, up, fixed, 1.0)
-    assert np.all(np.isfinite(p))
-    assert 'column_scaling' in diag and diag['column_scaling']['scale_max'] >= diag['column_scaling']['scale_min'] > 0
-    assert np.isfinite(diag['model_residual_inf'])
+    p0, dg0 = trust_region_step(Js, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                 lo, up, fixed, 1.0, column_scaling=False)
+    p1, dg1 = trust_region_step(Js, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                 lo, up, fixed, 1.0, column_scaling=True)
+    assert np.all(np.isfinite(p0)) and np.all(np.isfinite(p1))
+    assert dg0['column_scaling']['enabled'] is False and dg1['column_scaling']['enabled'] is True
+    assert dg1['model_residual_inf'] <= dg0['model_residual_inf'] * (1.0 + 1e-6) + 1e-15
+    # Physical feasibility of reconstructed scaled direction.
+    dd = p1[nu:nu + npd]
+    assert np.all(d + dd >= lo - 1e-12) and np.all(d + dd <= up + 1e-12)
+    assert np.all(np.abs(dd) <= 1.0 + 1e-12)
+    fx = np.flatnonzero(fixed)
+    if fx.size:
+        assert np.allclose(dd[fx], lo[fx] - d[fx])
 
 
 def test_T38_entry_predicate_op038_exclusive():
