@@ -442,14 +442,21 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
                          'merit': None, 'accepted': False})
                 alpha *= 0.5
                 continue
+        _row = {'trial': tr, 'alpha': alpha, 'feasible': True,
+                'model_valid': True, 'callback_attempted': True,
+                'callback_completed': False, 'residual_finite': False,
+                'merit': None, 'accepted': False}
+        _record(_row)
         F_new = np.asarray(residual_fn(x_t), dtype=float)
+        _row['callback_completed'] = True
         if not np.all(np.isfinite(F_new)):
-            _record({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': None, 'accepted': False})
+            _row['residual_finite'] = False
             alpha *= 0.5
             continue
+        _row['residual_finite'] = True
         m_new = 0.5 * float(F_new @ F_new)
         ok = bool(m_new <= m0 + 0.1 * alpha * slope and m_new < m0)
-        _record({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': m_new, 'accepted': ok})
+        _row['merit'] = m_new; _row['accepted'] = ok
         if ok:
             _record({'attempted_candidates': int(attempted[0])})
             return True, alpha, F_new, m_new, rows

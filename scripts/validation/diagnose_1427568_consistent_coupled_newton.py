@@ -1316,7 +1316,7 @@ try:
         'OP048_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE2-20261212-001',
         'OP049_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-049-FORWARD-PREDICTOR-RELEASE2-20261212-001',
         'OP050_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-050-FORWARD-PREDICTOR-RELEASE1-20261212-001',
-        'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE2-20261212-001'}
+        'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE3-20261212-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,
@@ -1620,9 +1620,19 @@ try:
                         'candidate_classes': {
                             'infeasible': int(sum(1 for r in _cand47 if r.get('feasible') is False)),
                             'model_invalid': int(sum(1 for r in _cand47 if r.get('model_valid') is False)),
-                            'nonlinear_evaluated': int(sum(1 for r in _cand47 if r.get('merit') is not None)),
-                            'armijo_rejected': int(sum(1 for r in _cand47 if r.get('merit') is not None and not r.get('accepted')))}})
+                            'callback_attempted': int(sum(1 for r in _cand47 if r.get('callback_attempted'))),
+                            'callback_completed': int(sum(1 for r in _cand47 if r.get('callback_completed'))),
+                            'nonfinite': int(sum(1 for r in _cand47 if r.get('callback_completed') and not r.get('residual_finite'))),
+                            'nonlinear_evaluated': int(sum(1 for r in _cand47 if r.get('callback_completed') and r.get('residual_finite'))),
+                            'armijo_rejected': int(sum(1 for r in _cand47 if r.get('callback_completed') and r.get('residual_finite') and not r.get('accepted')))},
+                        'feasible_max_alpha': (float(_vd47.get('feasible_max_alpha')) if isinstance(_vd47.get('feasible_max_alpha'), (int, float)) else None),
+                        'next_untested_alpha': float(_alp47) if not _acc47 else None,
+                        'predicted_model_reduction_at_accepted': None})
                     if _acc47:
+                        _s47 = float(_vd47['selected_model_slope']); _q47 = (-2.0 * _s47 / _mb47) if (np.isfinite(_mb47) and _mb47 > 0) else None
+                        _state47['correction_trace'][-1]['predicted_model_reduction_at_accepted'] = (
+                            -(float(_alp47) * _s47 + 0.5 * float(_alp47) ** 2 * _q47) if _q47 is not None else None)
+                        _state47['correction_trace'][-1]['accepted_residual_l2'] = float(np.linalg.norm(_Fa47)) if '_Fa47' in dir() and _Fa47 is not None else None
                         append_progress({'event': 'experimental_correction_accepted', 'load_state': _lname,
                                          'iteration': _cit, 'accepted_alpha': float(_alp47)})
                         save()

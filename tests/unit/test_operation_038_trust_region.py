@@ -365,3 +365,49 @@ def test_T38_entry_predicate_op038_exclusive():
               'OP036_AUTHENTICATED_RELEASE', 'OP037_AUTHENTICATED_RELEASE', '', 'WRONG'):
         assert not stage_c_entry_authorized(t, True, toks)
     assert not stage_c_entry_authorized('OP038_AUTHENTICATED_RELEASE', False, toks)
+
+
+def test_OP051R3_exact_newton_full_step_and_bound_cases():
+    # R2-03 coverage: exact Newton bound=2 accepts alpha==1; infinite
+    # bound preserves feasible init; invalid model info never accepts;
+    # model-admissible Armijo violation rejects; nonfinite completion is
+    # counted separately; rejected search distinguishes bookkeeping.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    p, _ = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                              lo, up, fixed, 1.0)
+    vd = validate_trust_region_direction(p, F, J, d + lam0, lo, up, fixed, d)
+    x0 = np.concatenate([np.zeros(nu), d, lam0])
+    lin = lambda xt: F + J @ (xt - x0)
+    ok, alpha, *_rest, rows = armijo_acceptance(
+        lin, x0, F, p, float(vd['directional_merit_slope']), lo, up, fixed, nu,
+        model_slope=float(vd['selected_model_slope']),
+        model_alpha_bound=float(vd['selected_model_decrease_alpha_bound']))
+    assert ok and alpha == 1.0
+    # Infinite bound: ordinary feasible initialization (alpha starts at 1.0 capped by feasibility).
+    oki, alphai, _Fi, _mi, rowsi = armijo_acceptance(
+        lin, x0, F, p, float(vd['directional_merit_slope']), lo, up, fixed, nu,
+        model_slope=float(vd['selected_model_slope']), model_alpha_bound=np.inf)
+    assert oki and [r for r in rowsi if 'trial' in r][0]['alpha'] == 1.0
+    # Invalid model slope (positive): no acceptance, all candidates model-invalid.
+    okb, _ab, _Fb, _mb, rowsb = armijo_acceptance(
+        lin, x0, F, p, float(vd['directional_merit_slope']), lo, up, fixed, nu,
+        model_slope=1.0, model_alpha_bound=0.3)
+    assert not okb
+    assert all(r.get('model_valid') is False for r in rowsb if 'trial' in r)
+    # Actual Armijo violation at model-admissible alphas: residual grows.
+    okv, _av, _Fv, _mv, rowsv = armijo_acceptance(
+        lambda xt: 10.0 * F, x0, F, p, float(vd['directional_merit_slope']), lo, up, fixed, nu,
+        model_slope=float(vd['selected_model_slope']), model_alpha_bound=0.3)
+    assert not okv
+    cv = [r for r in rowsv if 'trial' in r]
+    assert cv and cv[0]['callback_completed'] and cv[0]['residual_finite'] and cv[0]['merit'] is not None
+    # Nonfinite completed evaluation: counted, rejected, never accepted.
+    okn, _an, _Fn, _mn, rowsn = armijo_acceptance(
+        lambda xt: np.full_like(F, np.nan), x0, F, p,
+        float(vd['directional_merit_slope']), lo, up, fixed, nu,
+        model_slope=float(vd['selected_model_slope']), model_alpha_bound=0.3)
+    assert not okn
+    cn = [r for r in rowsn if 'trial' in r]
+    assert cn and all(r['callback_completed'] and not r['residual_finite'] for r in cn)
+    assert len(cn) <= 20 and any('attempted_candidates' in r for r in rowsn)
