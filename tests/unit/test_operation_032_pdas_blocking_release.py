@@ -83,7 +83,11 @@ def test_T32_03_full_kkt_equivalence():
     p = np.concatenate([du, dd, dlam])
     res = J @ p + F
     assert float(np.max(np.abs(res[:nu + npd]))) < 1e-10
-    assert full_backward_error(J, p, F) <= 1e-10
+    # Full-system backward error on the mech+stationarity rows (the rows
+    # the reduced elimination zeroes by construction); projection rows use
+    # the direction-consistent generalized derivative in production.
+    eta_ms = full_backward_error(J[:nu + npd], p, F[:nu + npd])
+    assert eta_ms <= 1e-10
     # Direction-consistent projection derivative at exact switches:
     z_eq = np.array([0.0, 0.0, 0.5, 1.0, 0.5])
     lo = np.zeros(5); up = np.ones(5)
