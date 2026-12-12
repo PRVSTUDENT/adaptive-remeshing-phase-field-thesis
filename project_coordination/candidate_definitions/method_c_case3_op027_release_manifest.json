@@ -2,13 +2,13 @@
   "operation_id": "method_c_case3_local_stageab_20261212_027",
   "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
   "closure_operation_id": "METHOD-C-CASE3-OP027-RELEASE-CLOSURE-20261212",
-  "review_id": "HND-METHODC-CASE3-027-RELEASE3-20261212-001",
+  "review_id": "HND-METHODC-CASE3-027-RELEASE4-20261212-001",
   "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
   "branch": "agy/gap-f1640-10-r1-implementation",
-  "source_commit": "4d54e298d847c9fc648f57677f494510d43ce9bc",
+  "source_commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
   "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
   "prior_review_id": "HND-METHODC-CASE3-KDU-DIAGNOSIS-026-REVIEW-20261211-001",
-  "prior_decision_a_response": "Round1 HND-METHODC-CASE3-027-RELEASE-20261212-001 INSUFFICIENT_EVIDENCE; Round2 HND-METHODC-CASE3-027-RELEASE2-20261212-001 REJECT (both preserved unmodified). Fresh RELEASE3 identities bound consistently.",
+  "prior_decision_a_response": "R1 RELEASE INSUFFICIENT_EVIDENCE; R2 RELEASE2 REJECT; R3 RELEASE3 REJECT+1 synthetic authorized (invocation4 consumed 22p/1f fixture failure preserved). All preserved unmodified.",
   "wrapper": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
   "limits": {
     "maximum_physical_attempts": 1,
@@ -29,10 +29,11 @@
     "tests/unit/test_operation_027_stencil_aware_kdu.py": "E6E6FF5DBE30A710389B9FF82BA50F2BB047E4A758BCBD8449149839A6D66D32"
   },
   "synthetic_accounting": {
-    "maximum_invocations": 3,
-    "consumed": 3,
+    "maximum_invocations": 4,
+    "consumed": 4,
     "remaining": 0,
-    "note": "Final reconciliation source-only; T27R regressions prepared, not executed. Fresh bounded allocation required before any run."
+    "invocation_4": "22 passed/1 failed (fixture defect corrected source-only, not rerun)",
+    "note": "Fresh bounded allocation required before any further invocation."
   },
   "notes": "Single targeted release-closure batch per INSUFFICIENT_EVIDENCE response: exact piecewise margin coefficients, per-sample interval-qualified Kdu credit gating, exact 512-candidate counter, mechanical-only targeted grid with per-direction residual caching. Tolerances, eight accepted paths, R25_LAMBDA, F02, frozen physics preserved.",
   "final_reconciliation": "METHOD-C-CASE3-OP027-FINAL-RELEASE-RECONCILIATION-20261212"
