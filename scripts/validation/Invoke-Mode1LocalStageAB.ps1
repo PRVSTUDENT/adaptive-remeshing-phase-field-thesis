@@ -373,12 +373,12 @@ function Test-OwnerAuthorizedStageAB {
     }
                 $bound053 = @{
         Operation = 'method_c_case3_local_stagec_20261212_053'
-        Review    = 'HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001'
-        Commit    = '5faeeac887b107ea03e3a6697001aaa8f4c08fda'
+        Review    = 'HND-METHODC-CASE3-053-RELEASE9-HALFINCREMENT-DECISIONA-20261212-001'
+        Commit    = '3179f8bee55f7315f9ffa03ff6d3ee4fd93a90ce'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
-        Manifest  = '4B55CE107C708FFD1395584CFFA4EF67ADED23D383CAE67A5A8A7D301548F5FC'
-        Approve   = 'B2AE2E36CF1869A00627BA0B8751DE8FF3EEB4122E010F6262C8F891BF489873'
-        OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-12_STAGEC_053_RELEASE8_OPTIONB.json'
+        Manifest  = '73E74D38170233563A1E08F083E2EA93D135A73EE4ACB1A527DB7B0855C5AB5B'
+        Approve   = '33C3F1FA506F7B231D69474BFE698379E316C7C89EF1BA35025935EF30C727C4'
+        OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-12_STAGEC_053_RELEASE9_OPTIONB.json'
         CommitField = 'corrected_package_commit'
     }
     if ($OperationId -eq $bound053.Operation) { $bound = $bound053 }
