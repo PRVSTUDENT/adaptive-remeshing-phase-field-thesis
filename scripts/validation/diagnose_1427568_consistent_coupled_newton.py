@@ -1271,7 +1271,7 @@ try:
         exact_switch_consistency, stage_c_entry_authorized, correct_active_set,
         reconstruct_prescribed_increments, initial_active_membership,
         feasible_step_is_valid, active_set_digest, changed_rows_digest,
-        trust_region_step, validate_trust_region_direction)
+        trust_region_step, validate_trust_region_direction, armijo_acceptance)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
 
@@ -1353,6 +1353,53 @@ try:
         _resolved = True
         _z_tr = x[nf:nf + npd] + x[nf + npd:nf + 2 * npd]
         _z = _z_tr
+        # Op038-R3: shared actual-residual Armijo acceptance on the TR path.
+        # The legacy exact-Newton guard below is bypassed ONLY for this
+        # validated Gauss-Newton direction class (slope/feasibility already
+        # verified by validate_trust_region_direction); the fallback path
+        # keeps the exact-Newton guard unchanged.
+        def _resid_cb(_xt):
+            _u, _d, _l = state_from(_xt)
+            return assemble_c(_u, _d, _l, False)[0]
+        try:
+            _acc, _alpha_acc, _F_acc, _m_acc, _trial_rows = armijo_acceptance(
+                _resid_cb, x, F, _p_tr, float(_vdiag['directional_merit_slope']),
+                lower, upper, fixed, nf,
+                max_trials=int(LIM['maximum_backtracking_trials_per_iteration']))
+        except Exception as _ae:
+            newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+            out['newton_trace'].append({'iteration': it, 'event': 'armijo_acceptance_failure',
+                                        'detail': repr(_ae), 'factorization_attempt': int(linear_solves[0])}); save(); break
+        total_trials += len(_trial_rows)
+        if total_trials > LIM['maximum_total_backtracking_trials']:
+            newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
+        if not _acc:
+            newton_status = 'BACKTRACKING_EXHAUSTED'; out['status'] = 'FAIL_BACKTRACKING'
+            out['newton_trace'].append({'iteration': it, 'event': 'armijo_exhausted',
+                                        'trials': _trial_rows,
+                                        'factorization_attempt': int(linear_solves[0])}); save(); break
+        _x_prev_tr = x.copy()
+        x = x + _alpha_acc * _p_tr
+        xfin = x.copy()
+        _Fx_tr, _Jx_tr, _Ru_tr, _Rd_tr, _Ph_tr = assemble_c(state_from(x)[0], state_from(x)[1], state_from(x)[2], False)
+        _Fu_tr = float(np.max(np.abs(_Ru_tr[free]))); _Fd_tr = float(np.max(np.abs(_Rd_tr))); _Fp_tr = float(np.max(np.abs(_Ph_tr)))
+        out['newton_trace'].append({'iteration': it, 'event': 'accepted_step',
+                                    'F_combined_inf': float(np.max(np.abs(_Fx_tr))),
+                                    'F_mechanical_inf': _Fu_tr, 'F_phase_stationarity_inf': _Fd_tr,
+                                    'F_projection_inf': _Fp_tr,
+                                    'direction_class': 'GAUSS_NEWTON_FEASIBLE_DESCENT',
+                                    'directional_merit_slope': float(_vdiag['directional_merit_slope']),
+                                    'directional_residual_inf': float(_vdiag['directional_residual_inf']),
+                                    'model_backward_error_eta': float(_tr_diag.get('model_backward_error_eta', np.inf)),
+                                    'step_length_final': float(_alpha_acc),
+                                    'step_inf': float(np.max(np.abs(x - _x_prev_tr))),
+                                    'merit_prev': 0.5 * float(F @ F), 'merit_new': float(_m_acc),
+                                    'trials': _trial_rows,
+                                    'factorization_attempt': int(linear_solves[0])})
+        save()
+        if _Fu_tr < THR and _Fd_tr < THR and _Fp_tr < THR:
+            newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; break
+        continue
         # Operation 031/032 legacy fallback below executes only when the
         # trust-region primary did not resolve (never on the TR path).
         # inner active-set correction loop (R31A-01). Exact-switch rows may
