@@ -1,0 +1,37 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-AUDIT55-DECISIONB-20261212-001",
+  "task_id": "METHOD_C_CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_AUDIT_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "title": "Decision B: Task55 all-adaptive-steps convergence audit + next operation",
+  "commit_sha": "622a6fd696d6397e20451045c4e45dbcb933b422",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether Case3 forward convergence failure is local to donor/increment or systematic across adaptive steps, and its earliest blocker stage.",
+    "expected_numerical_result": "Independent acceptance/rejection of audit classifications; prior-authorize next bounded operation only.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/622a6fd696d6397e20451045c4e45dbcb933b422/project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_AUDIT.md", "repository_path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_AUDIT.md", "sha256": "4F96109C0105599EB3FF7F9DBE04ED8813A87D9039983BEC3782E68DB6A5A73C"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/622a6fd696d6397e20451045c4e45dbcb933b422/project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_MATRIX.csv", "repository_path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_MATRIX.csv", "sha256": "88367343A24A6C7329FA9276EA1974BE90B72170644709F15360B1D105DED0C2"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/622a6fd696d6397e20451045c4e45dbcb933b422/project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_METRICS.json", "repository_path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_METRICS.json", "sha256": "0671C37ABDAC1F0DA2A63BB07079B931FFFFD48F57726742B725D63D7620A688"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/622a6fd696d6397e20451045c4e45dbcb933b422/project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_ROOT_CAUSE_ANALYSIS.md", "repository_path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_ROOT_CAUSE_ANALYSIS.md", "sha256": "4580C613D87BEBC346A2F5488FAD249553455461572D14139C62B9BBEAD19123"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/622a6fd696d6397e20451045c4e45dbcb933b422/project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_NEXT_OPERATION_PLAN.json", "repository_path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_NEXT_OPERATION_PLAN.json", "sha256": "F27AF691007C25B246BA5907093FDFEB3D32123FF51BA085A0796CEF70AE75A1"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/622a6fd696d6397e20451045c4e45dbcb933b422/project_coordination/case3_convergence_audit_V1/figures/fig_combined_residual_vs_iteration.png", "repository_path": "project_coordination/case3_convergence_audit_V1/figures/fig_combined_residual_vs_iteration.png", "sha256": "70B4E952CE15A05A5181AAB30FA44C8B6A0FB4EB98B7F0532BDDBD0FB46EF32F"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/622a6fd696d6397e20451045c4e45dbcb933b422/project_coordination/case3_convergence_audit_V1/figures/fig_alpha_vs_iteration_op053.png", "repository_path": "project_coordination/case3_convergence_audit_V1/figures/fig_alpha_vs_iteration_op053.png", "sha256": "CD9F4083A86C8793A66A94B092B98FA559991E35E92F8A421FABB1C732A3C17B"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/622a6fd696d6397e20451045c4e45dbcb933b422/project_coordination/case3_convergence_audit_V1/figures/fig_cost_and_reduction.png", "repository_path": "project_coordination/case3_convergence_audit_V1/figures/fig_cost_and_reduction.png", "sha256": "3EA59CB5AA565C22BD5EB0322B4EFA0FB09B8DF9616FD8D6424EB94913A7A55C"}
+  ],
+  "prior_review": "RELEASE9 Decision A conditionally APPROVED (half-increment, prerequisites outstanding, NOT executed). RELEASE8 Decision B INSUFFICIENT_EVIDENCE preserved. PBS 138/142.",
+  "results": "Read-only audit (zero solver/Abaqus/PBS/qualification): ONE lineage S0 donor fixed-mesh -> S1 transfer/Jacobian lane -> S2 coupled-Newton campaign (R1-R8 sub-attempts) -> S2-R9 approved-unrun -> S3+ never attempted. Donor PASS (7-residual max mech 5.06e-11). Transfer PARTIAL. Fixed-load historical experimental PASS 1e-10 (ops048-053), strict none. Forward FAIL every attempt incl fixed-mesh Abaqus inc16; op053R8 100 accepted (24P+76C), combined pre-corr 1.94e-6->8.14e-7, projection plateau ~8.1e-7. Forward passes 0; checkpoints 0. Earliest blocker = Stage D phase/projection plateau, NOT introduced by transfer. RELEASE9 NOT prepared/executed (R9A-03/04/06 outstanding). Request Decision B on audit + next authorized operation selection. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision B: accept/reject/insufficient for Task55 audit classifications; select next authorized operation (RELEASE9 prerequisite completion vs alternatives). (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
