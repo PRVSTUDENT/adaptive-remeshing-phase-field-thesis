@@ -341,6 +341,53 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
     }
 
 
+def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
+                      nf, max_trials=20):
+    """Operation 038-R2 shared actual-residual Armijo acceptance.
+
+    residual_fn(x_trial) -> reassembled residual vector. Backtracks
+    alpha from the feasible step length; accepts only a positive feasible
+    trial with finite state and strict merit reduction satisfying Armijo
+    with the TRUE directional slope. Returns (accepted, alpha, F_new,
+    merit_new, trial_rows). Used identically by production and tests."""
+    x = np.asarray(x, dtype=float); F = np.asarray(F, dtype=float)
+    p = np.asarray(p, dtype=float)
+    if not (np.all(np.isfinite(p)) and np.isfinite(slope)):
+        raise ValueError('nonfinite direction or slope')
+    npd = len(lower_d)
+    d_cur = x[nf:nf + npd]
+    dd = p[nf:nf + npd]
+    amax, blk = feasible_step_length(d_cur, dd,
+                                     np.asarray(lower_d, dtype=float),
+                                     np.asarray(upper_d, dtype=float))
+    if not (amax > 0.0 or amax == np.inf):
+        raise ValueError('non-positive feasible step')
+    alpha = 1.0 if amax == np.inf else min(1.0, float(amax))
+    m0 = 0.5 * float(F @ F)
+    rows = []
+    for tr in range(int(max_trials)):
+        x_t = x + alpha * p
+        feas = bool(np.all(np.isfinite(x_t))
+                    and np.all(x_t[nf:nf + npd] >= np.asarray(lower_d) - 1e-15)
+                    and np.all(x_t[nf:nf + npd] <= np.asarray(upper_d) + 1e-15))
+        if not feas:
+            rows.append({'trial': tr, 'alpha': alpha, 'feasible': False, 'merit': None, 'accepted': False})
+            alpha *= 0.5
+            continue
+        F_new = np.asarray(residual_fn(x_t), dtype=float)
+        if not np.all(np.isfinite(F_new)):
+            rows.append({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': None, 'accepted': False})
+            alpha *= 0.5
+            continue
+        m_new = 0.5 * float(F_new @ F_new)
+        ok = bool(m_new <= m0 + 0.1 * alpha * slope and m_new < m0)
+        rows.append({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': m_new, 'accepted': ok})
+        if ok:
+            return True, alpha, F_new, m_new, rows
+        alpha *= 0.5
+    return False, alpha, F, m0, rows
+
+
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25):
     """Operation 038: single-level trust-region Gauss-Newton step.
