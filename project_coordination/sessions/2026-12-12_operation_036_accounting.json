@@ -1,0 +1,19 @@
+{
+  "operation_id": "METHOD-C-CASE3-BIDIRECTIONAL-EXACT-SWITCH-PDAS-20261212-036",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "prescribing_review": "HND-METHODC-CASE3-034-EVIDENCE-035-REVIEW-20261212-001 (APPROVE decision B bounded negative; bidirectional correction prescribed)",
+  "implementation": {
+    "helper": "scripts/validation/reduced_space_pdas_newton.py (correct_active_set simultaneous release+activate; reconstruct_prescribed_increments complete-membership)",
+    "diagnostic": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py (inner loop uses shared helpers; per-factorization digests; finite-step policy; OP036-exclusive token)",
+    "tests": "tests/unit/test_operation_036_bidirectional_pdas.py (T36-01..10 + T36R strict-retention/mandatory-release)"
+  },
+  "synthetic_qualification": {
+    "invocation_1": "35 passed in 2.52s at 89d04e5f0 (REJECTED release: strict-active reconstruction defect found by reviewer)",
+    "invocation_2_final": "37 passed in 2.54s at c77344376 (op036+033+032+031+030+029)",
+    "invocations_consumed": 2, "maximum_invocations": 2,
+    "real_input_executions": 0, "stage_c_solves": 0, "abaqus": 0, "pbs": 0,
+    "cumulative_pbs": 138, "pbs_cap": 142
+  },
+  "status": "FINAL_INTEGRATION_COMPLETE_PENDING_DECISION_A",
+  "master_goal_status": "OPEN"
+}
