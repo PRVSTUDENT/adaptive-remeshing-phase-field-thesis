@@ -1,0 +1,21 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-RELEASE7-DECISIONA-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "title": "Decision A RELEASE7: correct deadline expectation to completed==1 (test-only)",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "commit_sha": "5faeeac887b107ea03e3a6697001aaa8f4c08fda",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (muse-ember-1.1 free), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether correcting the RELEASE6 deadline-test expectation from completed==0 to completed==1 (one counted _J_op.matvec(p) primary product before the final check) makes the qualification suite a valid gate for one contingent local physical attempt.",
+    "expected_numerical_result": "Fresh Decision A bound to this correlation: one qualification invocation (300s) then, only if fully passing, one local physical attempt (1800s); otherwise zero physical execution. PBS 138/142 unchanged either way.",
+    "indicator_type": "SYNTHETIC_TEST",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "request": "DECISION A RELEASE7 (model used: muse-ember-1.1 (free), id meta/muse-ember-1.1:free). Prior RELEASE6 Decision A APPROVE 630B2367 was consumed: qualification 34 passed/1 failed solely on test_OP053R4_fallback_budget_and_deadline_fail_closed counter_snapshot completed==0 (got 1); physical NOT executed per prerequisites/no-retry (evidence 2468d70a6, closeout b299e7963). Root cause verified in source: accepted helper completes counted _J_op.matvec(p) (_Jp_once) before final deadline check, so completed==1 is correct. RELEASE7 commit 5faeeac887b107ea03e3a6697001aaa8f4c08fda changes ONLY that assertion (+ comment), keeping primary_called and post-primary message assertions; helper/driver byte-identical. Local verification: deadline tests 2 passed; full test_operation_038_trust_region.py 23 passed. The T42R2 expired-at-entry completed==0 assertion is a different case and remains correct (verified: actual 0). Request: exactly one fresh qualification invocation + contingent physical only if qualification fully passes; no automatic retries; zero PBS/Abaqus. Reply bound to this correlation with decision/action/master status and structured next_operation."
+}
