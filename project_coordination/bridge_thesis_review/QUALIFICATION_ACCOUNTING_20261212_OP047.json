@@ -1,12 +1,12 @@
 {
   "record_type": "OP047_QUALIFICATION_PLAN_AND_ACCOUNTING",
-  "numerical_package_commit": "ea2330de97829a3123158a15acac72af794c291b",
-  "test_sources_prepared": ["tests/unit/test_operation_047_tolerance_gate.py"],
+  "numerical_package_commit": "e4cab0b1cfd362e1fc24aaa03c4d4fcce2331d0b",
+  "test_sources_prepared": ["tests/unit/test_operation_047_tolerance_gate.py", "tests/unit/test_operation_038_trust_region.py"],
   "invocations_executed_under_preparation": 0,
   "registered_qualification_command_if_authorized": "\"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_038_trust_region.py -q",
   "cumulative_synthetic_invocations_after_op042r3": 8,
   "op047_additional_invocations_authorized_by_preparation": 0,
   "physical_attempts": {"op038": 1, "op040": 1, "op042": 1, "op047": 0},
   "pbs": {"consumed": 138, "cap": 142, "new": 0},
-  "note": "Per R46 sequence 7: test execution is not permitted under preparation-only scope; exact commands registered here for a separately authorized qualification invocation before any physical Decision A execution."
+  "note": "RELEASE2 tests import the ACTUAL production helpers (R47-08) incl. corrected projection expectation 0.1, distinct-magnitude block indexing, and two-target reconstruction. Execution still requires separate explicit authorization (max 1 invocation/300s per R47 proposal); none executed here."
 }
