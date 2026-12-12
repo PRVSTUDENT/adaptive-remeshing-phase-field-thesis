@@ -342,6 +342,10 @@ def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
         # marker (historical fixtures) are unaffected.
         if bname == 'row_d' and r.get('target_block') == 'row_d:col_u':
             _prov_all = r.get('endpoint_provenance', None)
+            # R27S_MISSING_PROVENANCE_FAIL_CLOSED: an explicitly targeted Kdu
+            # sample WITHOUT provenance earns no credit (fail closed).
+            if _prov_all is None:
+                return False
             if _prov_all is not None:
                 _iq = _prov_all.get('interval_qualified', None)
                 _iqp = _prov_all.get('plus', {}) or {}

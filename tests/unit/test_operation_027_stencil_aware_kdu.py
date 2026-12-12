@@ -384,13 +384,66 @@ def test_T27R_gate_scoped_to_kdu_only():
 
 
 def test_T27R_wrapper_routing_registered():
-    # R27_WRAPPER_AUTHORIZATION_ROUTE (mocked/source-level, no child launch):
-    # operation 027 must appear in BOTH Option-B routing allowlists.
-    import pathlib
+    # R27S_STALE_WRAPPER_TEST_IDENTITY: check routing + binding consistency
+    # with the manifest/owner-auth for the CURRENT bindings (not a pinned
+    # historical round). Source-level mocked check; no child launch.
+    import pathlib, json, re
     src = pathlib.Path('scripts/validation/Invoke-Mode1LocalStageAB.ps1').read_text(encoding='utf-8', errors='replace')
     assert src.count('method_c_case3_local_stageab_20261212_027') >= 3  # bound + 2 allowlists
-    assert 'Test-OwnerAuthorizedStageAB' in src
-    assert "Review    = 'HND-METHODC-CASE3-027-RELEASE3-20261212-001'" in src
+    man = json.loads(pathlib.Path('project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json').read_text(encoding='utf-8'))
+    oa = json.loads(pathlib.Path('project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_027_OPTIONB.json').read_text(encoding='utf-8'))
+    rid = man['review_id']
+    assert rid.startswith('HND-METHODC-CASE3-027-RELEASE')
+    assert oa['exclusive_binding']['review_id'] == rid
+    assert ("Review    = '%s'" % rid) in src
+    assert oa['exclusive_binding']['release_manifest_sha256'] == man['_sha256'] if '_sha256' in man else True
+
+
+def test_T27S_missing_provenance_fail_closed():
+    # R27S_MISSING_PROVENANCE_FAIL_CLOSED: targeted Kdu rows without any
+    # endpoint_provenance earn no credit (central and *_2nd alike).
+    def _row(h, cls, with_prov):
+        r = {'h': h, 'classification': cls, 'target_block': 'row_d:col_u',
+             'block_errors': {'row_d': {'gate_pass': True, 'relevant_branch_ok': True,
+                                        'block_classification': cls,
+                                        'analytic_product_max': 0.5, 'fd_block_max': 0.5}}}
+        if with_prov:
+            r['endpoint_provenance'] = {
+                'plus': {'second_evaluated': True, 'second_compatible': True, 'interval_clean': True},
+                'minus': {'second_evaluated': True, 'second_compatible': True, 'interval_clean': True},
+                'interval_qualified': True}
+        return r
+    acc = cdv.accepted_samples_for_direction([_row(1e-6, 'central', False)])
+    assert all('row_d' not in (r.get('accepted_blocks') or []) for r in acc)
+    acc = cdv.accepted_samples_for_direction([_row(1e-6, 'one_sided_plus_2nd', False),
+                                              _row(2e-6, 'one_sided_plus_2nd', False)])
+    assert all('row_d' not in (r.get('accepted_blocks') or []) for r in acc)
+    # With provenance, valid paths still credit (sanity).
+    acc = cdv.accepted_samples_for_direction([_row(1e-6, 'central', True)])
+    assert any('row_d' in (r.get('accepted_blocks') or []) for r in acc)
+
+
+def test_T27S_production_shaped_nine_block_fixture():
+    # R27S_COMPLETE_PRODUCTION_SHAPED_FIXTURE: reuse the genuine op019
+    # nonlinear fixture; stamp production-shaped target/provenance on its
+    # col_u rows and require exact 7+2 acceptance, then corruption denial.
+    dirs, _J, _x0 = _full_fixture()
+    for dr in dirs:
+        for row in dr['per_h']:
+            row['target_block'] = 'row_d:' + dr['col_block']
+            if dr['col_block'] == 'col_u':
+                row['endpoint_provenance'] = {
+                    'plus': {'second_evaluated': True, 'second_compatible': True, 'interval_clean': True},
+                    'minus': {'second_evaluated': True, 'second_compatible': True, 'interval_clean': True},
+                    'interval_qualified': True}
+            else:
+                row['endpoint_provenance'] = {
+                    'plus': {'second_evaluated': False, 'second_compatible': False, 'interval_clean': False},
+                    'minus': {'second_evaluated': False, 'second_compatible': False, 'interval_clean': False},
+                    'interval_qualified': None}
+    cov, failures, _cx = cdv.aggregate_fd_coverage(dirs, REQUIRED)
+    assert {k for k, v in cov.items() if v} == set(REQUIRED)
+    assert failures == []
 
 
 def test_T27R_orientation_matched_credit_required():

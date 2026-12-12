@@ -1,0 +1,34 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-027-RELEASE4-20261212-001",
+  "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A (RELEASE4): invocation-4 fixture failure preserved+corrected (22p/1f, not rerun); Kdu-scoped gate qualified in substance — grant one bounded synthetic invocation and/or the single guarded Stage A/B attempt",
+  "commit_sha": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected Kdu-scoped interval gate (row_d:col_u only, orientation-matched explicit qualification) plus exact piecewise margin authentication preserves all eight accepted paths while deciding the sole remaining Kdu block on the real state under unchanged tolerances.",
+    "expected_numerical_result": "Reviewer decision on: (i) ONE bounded additional genuinely-synthetic qualification invocation (allocation 4/4 consumed; invocation 4 ran 22 passed/1 failed due to a test-fixture marker omission, corrected source-only and NOT rerun per failure policy), and/or (ii) exactly one guarded local Stage A/B attempt (<=600s, <=200 assemblies, 0 StageC/Abaqus/PBS) at corrected commit 7799a8b8e with RELEASE4 bindings. Master goal OPEN either way.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/7799a8b8eba5471c77f41cdd99463576b6af8b51/scripts/validation/coupled_newton_derivative_verification.py", "repository_path": "scripts/validation/coupled_newton_derivative_verification.py", "sha256": "8F474784E3CBB7857104525CCDCF4E022A746A4C7593E2BD9B1FE61FC948AF73", "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/7799a8b8eba5471c77f41cdd99463576b6af8b51/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "55DC5B69363317783BAEEC10815F654B93F725B77E2BEEF23A70C7827A86939B", "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/7799a8b8eba5471c77f41cdd99463576b6af8b51/tests/unit/test_operation_027_stencil_aware_kdu.py", "repository_path": "tests/unit/test_operation_027_stencil_aware_kdu.py", "sha256": "99206CCEC7E4A9CB3E366568EFD0E22C508AC39B31B69ADF41522FE0E1394167", "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/7799a8b8eba5471c77f41cdd99463576b6af8b51/project_coordination/sessions/2026-12-12_operation_027_invocation4.json", "repository_path": "project_coordination/sessions/2026-12-12_operation_027_invocation4.json", "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/20c37c03670a28ee555b9e6ad5b2eb65d8640007/project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json", "repository_path": "project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json", "sha256": "E209F00DAF1769ECC9BDD40A2B494FE502F6D201A2FD167E332A81A9826E75E4", "commit": "20c37c03670a28ee555b9e6ad5b2eb65d8640007"}
+  ],
+  "prior_review": "RELEASE3 HND-METHODC-CASE3-027-RELEASE3-20261212-001: REJECT physical + ONE additional synthetic invocation authorized (cap 4). That invocation (4th) executed at 155682127: 22 passed, 1 failed — test_T27R_orientation_matched_credit_required acc1 leg failed because the test-local fixture omitted target_block='row_d:col_u' (production rows always carry it). Failure preserved per policy, fixture corrected source-only at 7799a8b8e, NOT rerun. Rounds 1-3 preserved unmodified; none may be bound as APPROVE.",
+  "results": "Invocation-4 evidence (2026-12-12_operation_027_invocation4.json): 22 passed incl. T01-T10, T27 exactness/interior-switch, T27R discriminating positive-segment clean/crossing, nonvacuous rescaled partition rejection, gate-scope positives (Kdd/col_lam iq=None credit preserved; Kdu iq=None denied; wrong-orientation denied), wrapper-routing registration, and the complete op019 nine-block fixture with corruption rejection. Sole failure is the fixture-marker omission described above; the corrected fixture adds target_block='row_d:col_u' to that one test-local builder (production diagnostic already sets row['target_block'] for every row). Allocation now 4/4 consumed; zero real-input/StageC/Abaqus/PBS; cumulative 138/142. RELEASE4 identities bound consistently (wrapper/manifest/owner-auth = this correlation; Commit 7799a8b8e; Manifest E209F00D...; Approve placeholder pending matching APPROVE).",
+  "request": "Decision A: (i) grant or deny ONE bounded additional genuinely-synthetic qualification invocation (op027+op019 consolidated, <=120s, real-entrypoint excluded) to execute the corrected fixture, stating the exact authorized count/total cap if granted; and/or (ii) approve exactly one guarded local Stage A/B attempt (<=600s, <=200 assemblies, <=500 phase its batch 128, 0 StageC/Abaqus/PBS, automatic_retry=false) at corrected commit 7799a8b8e via method_c_case3_local_stageab_20261212_027 after binding this APPROVE hash. Decisions B/C are NOT requested.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) synthetic+physical permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

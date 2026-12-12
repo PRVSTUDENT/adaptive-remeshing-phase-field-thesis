@@ -1,0 +1,306 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-027-RELEASE4-20261212-001",
+  "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "approval_scope": "ONE_FINAL_BOUNDED_SYNTHETIC_QUALIFICATION_INVOCATION_ONLY",
+  "review_summary": "Independent GitHub inspection confirms that the principal RELEASE3 production regression has been corrected: the interval-credit requirement now distinguishes Kdu from Kdd and the multiplier-identity block, and production samples carry the corresponding target_block identity. The invocation-4 failure explanation is consistent with the inspected source. GitHub commit comparison independently establishes that the subsequent correction modified only one line of the synthetic test source, together with accounting and session records; neither numerical production module was changed. The mathematical interval corrections have also progressed substantially. Nevertheless, three concrete release issues remain: explicitly targeted Kdu samples can bypass interval authentication when endpoint_provenance is entirely absent; the RELEASE4 manifest retains stale RELEASE3 file hashes that contradict the current handoff hashes; and the wrapper-registration regression hardcodes RELEASE3, making it incompatible with the successor RELEASE4 wrapper. The consolidated suite has not yet achieved a complete passing qualification. Authorize exactly one final bounded synthetic qualification invocation after these specific corrections. Do not spend further time developing generalized verification infrastructure. Physical execution remains unauthorized until the corrected qualification evidence and consistent executable release package are presented.",
+  "decision_separation": {
+    "A": {
+      "synthetic_qualification_permission": "APPROVED_WITH_BOUNDED_PRECONDITIONS",
+      "additional_authorized_synthetic_invocations": 1,
+      "previous_synthetic_invocations_consumed": 4,
+      "revised_operation_027_total_synthetic_allocation": 5,
+      "physical_experiment_permission": "NOT_APPROVED",
+      "authorized_real_input_attempts": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "automatic_retry": false,
+      "physical_approval_hash_binding_permitted": false
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED",
+      "status": "No new physical numerical evidence accepted. Historical accepted diagnostic evidence remains unchanged."
+    },
+    "C": {
+      "method_c_completion": "NOT_ESTABLISHED",
+      "status": "OPEN",
+      "reason": "The real-state Kdu verification, coupled Newton convergence, accepted forward propagation and multiple incremental remeshing cycles remain unestablished."
+    }
+  },
+  "evidence_inspection": {
+    "invocation_4_tested_commit": "15568212769902bcfe8db8fbdbf0ca430a6cd980",
+    "corrected_numerical_source_commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
+    "release_pinning_commit": "20c37c03670a28ee555b9e6ad5b2eb65d8640007",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "directly_inspected_artifacts": [
+      {
+        "path": "scripts/validation/coupled_newton_derivative_verification.py",
+        "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
+        "git_blob_sha": "87358714410abb30d140bffb29bad6c4bdfacc74"
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
+        "git_blob_sha": "307a498d91187a6a74aec81d8d46aea3c7282658"
+      },
+      {
+        "path": "tests/unit/test_operation_027_stencil_aware_kdu.py",
+        "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
+        "git_blob_sha": "463edaee68a5a6fa7feb25f93fe9fad3b18ed42c"
+      },
+      {
+        "path": "tests/unit/test_operation_019_fd_runtime_release.py",
+        "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
+        "git_blob_sha": "3b55825af4b0e7dbe8d6197e2e714082b4a972b9"
+      },
+      {
+        "path": "project_coordination/sessions/2026-12-12_operation_027_invocation4.json",
+        "commit": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
+        "git_blob_sha": "f5dfcbbbe99d6e73b7afb80056e3bd6b1ccbbefe"
+      },
+      {
+        "path": "project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json",
+        "commit": "20c37c03670a28ee555b9e6ad5b2eb65d8640007",
+        "git_blob_sha": "46aa322f7588ac112579631dc049781aec1c40e0"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "commit": "20c37c03670a28ee555b9e6ad5b2eb65d8640007",
+        "git_blob_sha": "d81c7d77e35d845559d163ab4fd961bc5cebae3b"
+      },
+      {
+        "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_027_OPTIONB.json",
+        "commit": "20c37c03670a28ee555b9e6ad5b2eb65d8640007",
+        "git_blob_sha": "c473adb33fa6af4e438fdea1fea36aed461c8a02"
+      }
+    ],
+    "independent_commit_comparison": {
+      "base": "15568212769902bcfe8db8fbdbf0ca430a6cd980",
+      "head": "7799a8b8eba5471c77f41cdd99463576b6af8b51",
+      "commits_ahead": 1,
+      "changed_files": [
+        "project_coordination/ACTIVE_SESSION.json",
+        "project_coordination/sessions/2026-12-12_operation_027_accounting.json",
+        "project_coordination/sessions/2026-12-12_operation_027_invocation4.json",
+        "tests/unit/test_operation_027_stencil_aware_kdu.py"
+      ],
+      "test_source_changes": {
+        "additions": 1,
+        "deletions": 1
+      },
+      "numerical_production_modules_changed": false,
+      "interpretation": "The post-invocation correction is genuinely limited to the reported fixture marker and associated documentation."
+    },
+    "verification_limitations": [
+      "Advertised SHA-256 values were not independently recomputed. Git blob hashes identify retrieved repository objects but are not file SHA-256 hashes.",
+      "Invocation-4 results were inspected through the durable JSON record, not independently reproduced from raw pytest output.",
+      "The actual Windows-local immutable input bytes, execution ledger and runtime authorization state remain inaccessible.",
+      "Complete current remote HEAD was not independently established.",
+      "No repository writes, test executions, physical calculations or job submissions were performed by this reviewer."
+    ]
+  },
+  "findings": [
+    {
+      "id": "R27R_KDU_GATE_SCOPE_REGRESSION",
+      "severity": "CRITICAL",
+      "status": "RESOLVED_SOURCE_LEVEL",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "sources": [
+        "scripts/validation/coupled_newton_derivative_verification.py:343-358",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py:964-969"
+      ],
+      "finding": "The shared interval-credit gate now requires bname=='row_d' and target_block=='row_d:col_u'. Production explicitly constructs target_block from the direction column identity. Nonmechanical row_d:col_d and row_d:col_lam samples are no longer incorrectly subjected to the mechanical interval requirement.",
+      "qualification_evidence": "The invocation-4 accounting record reports passing Kdd and multiplier-identity preservation regressions.",
+      "disposition": "Do not reopen or redesign the column-specific scope mechanism."
+    },
+    {
+      "id": "R27R_INVOCATION4_FIXTURE_FAILURE",
+      "severity": "MAJOR",
+      "status": "CORRECTED_PENDING_EXECUTION",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_AND_ACCOUNTING",
+      "finding": "Invocation 4 is recorded as 22 passed and 1 failed, exit code 1, pytest elapsed 1.03 seconds and wall elapsed 1.95 seconds. The failure occurred in the first-order rejection leg of test_T27R_orientation_matched_credit_required because the fixture omitted the explicit Kdu marker. The corrected test-local builder now contains target_block='row_d:col_u'. Independent commit comparison verifies that the numerical production modules were unchanged by this post-test correction.",
+      "interpretation": "The reported failure explanation is credible and supported by the source. It is not evidence that the physical analytical Kdu tangent is wrong.",
+      "remaining_requirement": "Execute the corrected consolidated synthetic suite once. Do not relabel invocation 4 as passing."
+    },
+    {
+      "id": "R27S_MISSING_PROVENANCE_FAIL_CLOSED",
+      "severity": "MAJOR",
+      "status": "OPEN_BLOCKING",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/coupled_newton_derivative_verification.py:343-358",
+      "finding": "The explicitly targeted Kdu branch retrieves endpoint_provenance and only applies its interval checks when that object is not None. If the targeted sample has no endpoint_provenance object, the whole interval-authentication branch is skipped and the sample can continue toward positive credit.",
+      "consequence": "A production-shaped sample explicitly marked row_d:col_u can receive coverage without any interval authentication. The normal production generator currently supplies provenance, so this is not evidence that an actual physical sample has bypassed the gate. It is nevertheless a direct violation of the previously required fail-closed targeted acceptance contract.",
+      "minimal_required_correction": "Inside the existing explicit Kdu target condition, immediately return False when endpoint_provenance is absent or None. Otherwise apply the existing orientation-specific checks unchanged. Require explicit second-endpoint evaluated/compatible evidence for the selected second-order orientation. Preserve legacy unmarked fixtures and nonmechanical block paths.",
+      "required_regression": "A sample with target_block='row_d:col_u', otherwise passing finite block evidence and central classification, must receive no Kdu credit when endpoint_provenance is missing entirely. Repeat for two separated second-order samples. Preserve the existing valid central and second-order positive paths.",
+      "scope": "A small fail-closed correction only. Do not redesign the acceptance architecture."
+    },
+    {
+      "id": "R27S_STALE_RELEASE_MANIFEST_FILE_HASHES",
+      "severity": "CRITICAL",
+      "status": "OPEN_BLOCKING_PHYSICAL_RELEASE",
+      "evidence_status": "DIRECTLY_VERIFIED_RECORD_CONTRADICTION",
+      "source": "project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json at 20c37c03670a28ee555b9e6ad5b2eb65d8640007",
+      "finding": "The manifest identifies corrected source commit 7799a8b8e and fresh RELEASE4 correlation, but its files dictionary retains three RELEASE3 SHA-256 values that disagree with the current RELEASE4 handoff.",
+      "hash_discrepancies": [
+        {
+          "path": "scripts/validation/coupled_newton_derivative_verification.py",
+          "manifest_sha256": "39A36B9A87BD52E044A75F86BA73CAB08BEAC6A6D00E69B89D4B25C5DFE6B1DA",
+          "release4_handoff_sha256": "8F474784E3CBB7857104525CCDCF4E022A746A4C7593E2BD9B1FE61FC948AF73"
+        },
+        {
+          "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+          "manifest_sha256": "A81CC9E6857E0798B909D36CF8C6437FD97172A7DA12CE461FDE8D017B146E30",
+          "release4_handoff_sha256": "55DC5B69363317783BAEEC10815F654B93F725B77E2BEEF23A70C7827A86939B"
+        },
+        {
+          "path": "tests/unit/test_operation_027_stencil_aware_kdu.py",
+          "manifest_sha256": "E6E6FF5DBE30A710389B9FF82BA50F2BB047E4A758BCBD8449149839A6D66D32",
+          "release4_handoff_sha256": "99206CCEC7E4A9CB3E366568EFD0E22C508AC39B31B69ADF41522FE0E1394167"
+        }
+      ],
+      "interpretation": "This proves inconsistency between the published records, not independent correctness of either advertised hash set.",
+      "required_correction": "Generate the next release manifest from actual finalized file bytes instead of copying historical hashes. Verify the SHA-256 of every declared numerical source and test artifact against its precise pinned commit. Clearly distinguish the frozen numerical package from the later authorization-binding wrapper revision. Authenticate the actual executable runtime wrapper under the existing supported mechanism and avoid circular self-hashing or stale wrapper identities. Ensure the actual runtime manifest, candidate manifest and authorization bindings agree where required. Preserve all prior manifests and transactions.",
+      "prohibition": "Do not weaken the hash gate or replace actual hash verification with matching text fields."
+    },
+    {
+      "id": "R27S_STALE_WRAPPER_TEST_IDENTITY",
+      "severity": "MAJOR",
+      "status": "OPEN_QUALIFICATION_GAP",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "tests/unit/test_operation_027_stencil_aware_kdu.py:386-393",
+      "finding": "The wrapper-registration regression explicitly requires the RELEASE3 review identity. The numerical source commit still contains a RELEASE3 wrapper, whereas the successor release-pinning commit contains RELEASE4. Running the unchanged test against the successor wrapper would fail for a historical correlation string rather than for a routing defect.",
+      "required_correction": "Make the registration regression check the exact operation-027 routing and consistency with the applicable manifest and owner-authorization identities, rather than permanently hardcoding RELEASE3. Where a synthetic fixture supplies a review identity, use that fixture's expected value. Keep the comparison nonvacuous.",
+      "reason": "Qualification should remain valid across legitimate fresh review bindings without concealing authorization inconsistencies."
+    },
+    {
+      "id": "R27S_WRAPPER_RUNTIME_QUALIFICATION",
+      "severity": "MAJOR",
+      "status": "PARTIAL_EVIDENCE",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "Both operation-specific Option B allowlists remain correctly populated. However, the test named test_T27R_wrapper_routing_registered reads the PowerShell source and checks string occurrence counts. It does not invoke the mocked production authorization function.",
+      "required_disposition": "Retain the source-level evidence and label it accurately. Include a bounded mocked authorization-routing check that exercises the actual function without a numerical child launch, as already requested in RELEASE3. Reuse existing wrapper-test machinery where available; do not build a new verification framework.",
+      "qualification_checks": [
+        "Exact operation 027 selects the intended owner-authorized route.",
+        "An unrelated operation retains its existing default dispatcher route.",
+        "An incorrect authorization identity fails closed."
+      ]
+    },
+    {
+      "id": "R27S_COMPLETE_PRODUCTION_SHAPED_FIXTURE",
+      "severity": "MAJOR",
+      "status": "PARTIAL_EVIDENCE",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The inspected gate-scope regression separately establishes positive nonmechanical row_d samples and negative targeted Kdu samples. However, the preserved Op019 full fixture constructs per_h records without endpoint_provenance or target_block. It therefore does not exercise complete aggregate acceptance using the new production-shaped interval contract.",
+      "required_correction": "Reuse the existing genuine nonlinear Op019 fixture and its evaluated residuals. Add the appropriate production-shaped target identity and independently derived interval provenance to the applicable synthetic rows. Run those rows through the existing aggregate and structural-zero acceptance functions. Demonstrate exact coverage of all seven required nonzero block identities and both structural zeros, followed by corrupted-Kdu rejection.",
+      "scope": "Extend the existing fixture narrowly. Do not introduce additional physical models, test frameworks or manufactured passing numerical errors."
+    },
+    {
+      "id": "R27_POSITIVE_SEGMENT_CONSTANT",
+      "severity": "MAJOR",
+      "status": "RESOLVED_IN_SUBSTANCE",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_AND_REPORTED_QUALIFICATION",
+      "finding": "The corrected A0p coefficient remains present. Invocation 4 reports passing discriminating clean and crossing regressions.",
+      "disposition": "Preserve the correction. No further mathematical reformulation is requested."
+    },
+    {
+      "id": "R27_PARTITION_BOUNDARY_ROOT",
+      "severity": "MAJOR",
+      "status": "RESOLVED_IN_SUBSTANCE",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_AND_REPORTED_QUALIFICATION",
+      "finding": "Interior partition-touch rejection is retained, and the invocation-4 record reports that the corrected nonvacuous rescaled counterexample passed.",
+      "disposition": "Preserve the implementation and regression."
+    },
+    {
+      "id": "R27R_NONFINITE_INTERVAL_AUTHENTICATION",
+      "severity": "MINOR",
+      "status": "CORRECTION_OBSERVED",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The current implementation explicitly rejects nonfinite evaluated interior partition margins.",
+      "disposition": "Retain conservative interval authentication. No separate qualification campaign is justified."
+    },
+    {
+      "id": "R27_REAL_STATE_STENCIL_EXISTENCE",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "UNRESOLVED",
+      "evidence_status": "MISSING",
+      "finding": "The remaining research question is whether the unchanged increment-16 state admits an informative and sufficiently wide branch-compatible mechanical direction under the registered perturbation interval and unchanged finite-difference tolerances.",
+      "interpretation": "This is now the primary scientific objective. Once the bounded qualification and release integrity requirements are satisfied, prioritize the actual Stage A/B experiment rather than further speculative software development."
+    }
+  ],
+  "synthetic_qualification_authorization": {
+    "authorization_status": "APPROVED",
+    "operation_name": "METHOD-C-CASE3-OP027-FINAL-SYNTHETIC-QUALIFICATION-20261212",
+    "maximum_additional_invocations": 1,
+    "maximum_total_invocations_for_operation_027": 5,
+    "consumed_before_this_authorization": 4,
+    "remaining_after_this_authorization": 1,
+    "maximum_source_correction_batches": 1,
+    "maximum_wall_seconds_for_additional_invocation": 120,
+    "qualification_command": "python -m pytest tests/unit/test_operation_027_stencil_aware_kdu.py tests/unit/test_operation_019_fd_runtime_release.py -q",
+    "preconditions": [
+      "Preserve the invocation-4 failure record and the already-corrected fixture marker.",
+      "Close the missing targeted endpoint_provenance bypass using the minimal correction.",
+      "Replace the stale hardcoded RELEASE3 wrapper-test identity with an appropriate exact binding-consistency check.",
+      "Include the complete production-shaped aggregate fixture using existing synthetic nonlinear residual evaluations.",
+      "Include the previously requested narrowly mocked wrapper authorization-routing check.",
+      "Confirm that every selected test and import is genuinely synthetic and cannot launch the real numerical diagnostic.",
+      "Record the exact qualification commit, command and revised allocation before starting.",
+      "Do not perform intermediate pytest invocations or unrestricted test discovery."
+    ],
+    "completion_requirements": [
+      "Every selected synthetic test passes with exit code 0.",
+      "All seven nonzero block identities and both structural zeros are accepted by the complete production-shaped synthetic fixture.",
+      "Missing targeted provenance, first-order targeted Kdu, wrong-orientation authentication and corrupted analytical Kdu remain rejected.",
+      "Valid nonmechanical row_d coverage remains unaffected.",
+      "The previously passing polynomial and partition-touch regressions remain passing.",
+      "The actual mocked wrapper authorization route behaves as prescribed without launching any numerical child process.",
+      "Publish the complete test output, exit code, elapsed time, tested commit, exact file hashes and updated accounting.",
+      "Publish internally consistent release metadata with hashes derived from finalized bytes before requesting physical execution."
+    ],
+    "excluded_execution": [
+      "Historical real-input Operation 023 M04 regression",
+      "Unrestricted pytest discovery",
+      "Physical Stage A/B",
+      "Stage C",
+      "Abaqus",
+      "PBS",
+      "Automatic retry"
+    ],
+    "failure_policy": "The single additional allocation is consumed whether the invocation passes, fails, times out or is interrupted. Preserve its actual output. This is the final synthetic allocation authorized by this response. No sixth invocation or further speculative correction campaign is authorized."
+  },
+  "execution_accounting": {
+    "synthetic_invocations_consumed": 4,
+    "previous_synthetic_cap": 4,
+    "additional_synthetic_invocations_authorized": 1,
+    "revised_synthetic_cap": 5,
+    "remaining_synthetic_invocations": 1,
+    "reported_operation_027_real_input_executions": 0,
+    "newly_authorized_real_input_executions": 0,
+    "newly_authorized_stage_c_solves": 0,
+    "newly_authorized_abaqus_invocations": 0,
+    "newly_authorized_pbs_submissions": 0,
+    "reported_cumulative_pbs_submissions": 138,
+    "registered_pbs_cap": 142,
+    "numerically_remaining_pbs_allocation": 4,
+    "physical_execution_authorized_by_this_response": false,
+    "automatic_retry": false
+  },
+  "next_instruction_to_antigravity": "Perform one final bounded qualification closure starting from numerical commit 7799a8b8eba5471c77f41cdd99463576b6af8b51 and metadata commit 20c37c03670a28ee555b9e6ad5b2eb65d8640007. The main numerical verification design is now sufficiently mature; do not reopen the piecewise history formulation, candidate-ranking strategy or previously corrected block-scope mechanism. Close only the explicitly identified missing-provenance bypass and qualification gaps. Preserve the corrected invocation-4 fixture marker. Repair the stale review-identity test, complete the production-shaped aggregate fixture using existing evaluated synthetic residuals, and exercise the existing mocked wrapper routing. Before consuming the final synthetic allocation, inspect all affected assertions and exact file identities so that another avoidable fixture or metadata error does not consume the remaining opportunity. Run exactly one consolidated synthetic qualification invocation, maximum 120 seconds. Revised accounting is four consumed out of five authorized before this invocation. Generate the next physical-release manifest from actual finalized bytes; the present RELEASE4 manifest contains contradictory RELEASE3 source hashes and cannot be accepted for physical execution. If all qualification checks pass, publish the authentic test output and internally consistent release package, then submit one fresh unique Decision A physical-release request for the single guarded Stage A/B experiment with limits of 600 seconds, 200 assemblies, 500 phase iterations, batch size 128, zero Stage C, Abaqus or PBS and no automatic retry. This RELEASE4 response is not a physical APPROVE receipt and must never be bound as one. Preserve all historical transactions, frozen physics, analytical tangent, immutable inputs, load target, UEL, F1852 driver, irreversibility conditions and registered tolerances. The scientific priority remains obtaining measured Kdu evidence, not perfecting verification infrastructure indefinitely. If invocation 5 fails or the guarded release cannot be established within the 13 December research freeze, stop this correction campaign, preserve the defensible partial Method C evidence and explicitly document the unresolved limitation. Do not reopen Method A or launch unqualified calculations to meet the deadline.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the final Kdu-specific verification package rejects missing or invalid targeted provenance, preserves complete nine-block synthetic acceptance and satisfies consistent guarded release binding without additional changes to the physical formulation.",
+    "expected_numerical_result": "One final bounded correction and synthetic qualification batch, exactly one additional authorized synthetic invocation, complete passing production-shaped acceptance and corruption rejection, accurately qualified wrapper routing, authentic execution accounting and consistent SHA-256 release metadata. No new physical execution is authorized by this decision.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
