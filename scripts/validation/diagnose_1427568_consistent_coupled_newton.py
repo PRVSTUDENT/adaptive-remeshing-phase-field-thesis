@@ -1374,6 +1374,7 @@ try:
     # never reset between experimental states or branches.
     total_trials = 0
     total_trials47 = [0]
+    exp_outer47 = [0]
     # ---- Operation 047 RELEASE3: experimental branch BEFORE strict loop ----
     # R47R2-05/06: after strict Stage A/B, evaluate the experimental
     # criterion first; invoke qualified Gauss-Newton only if needed.
@@ -1421,6 +1422,40 @@ try:
             _u_full = _recon47(_u_t, _exp_x[0:nf], free, _ltarget, _upper_idx47, _rp_idx47)
             _state47['actual_rp_u2_mm'] = float(_u_full[_rp_idx47, 1])
             _d_full = _d_t.copy(); _l_full = _l_t.copy()
+            # Op049: fixed-damage mechanical re-equilibration predictor at
+            # forward load (existing qualified mechanical component logic:
+            # Newton on free mechanical DOFs only, damage/multiplier held).
+            if _lname == 'forward_target':
+                _pred47 = {'before': None, 'after': None, 'iterations': 0}
+                _r_pre47 = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
+                                           _exp_hq, _exp_ht, False)
+                _pred47['before'] = _c47(_r_pre47[0], _r_pre47[2], _r_pre47[3], _r_pre47[4], free)
+                for _pit in range(50):
+                    _rJ47 = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
+                                            _exp_hq, _exp_ht, True)
+                    _Ru47 = np.asarray(_rJ47[2])[free]
+                    _pred47['iterations'] = _pit + 1
+                    if float(np.max(np.abs(_Ru47))) < 1e-12:
+                        break
+                    _Kuu47 = _rJ47[1][0:nf, 0:nf]
+                    try:
+                        _du47 = spla.spsolve(_Kuu47.tocsc(), -_Ru47)
+                    except Exception:
+                        _du47 = spla.lsmr(_Kuu47, -_Ru47, maxiter=200)[0]
+                    if not np.all(np.isfinite(_du47)):
+                        _pred47['failure'] = 'nonfinite mechanical predictor step'
+                        break
+                    _u_full.ravel()[free] = _u_full.ravel()[free] + _du47
+                    _u_full = _recon47(_u_full, _u_full.ravel()[free], free,
+                                       _ltarget, _upper_idx47, _rp_idx47)
+                _r_post47 = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
+                                            _exp_hq, _exp_ht, False)
+                _pred47['after'] = _c47(_r_post47[0], _r_post47[2], _r_post47[3], _r_post47[4], free)
+                _state47['mechanical_predictor'] = _pred47
+                append_progress({'event': 'forward_mechanical_predictor',
+                                 'before': _pred47['before'], 'after': _pred47['after'],
+                                 'iterations': _pred47['iterations']})
+                save()
             _state47['shapes'] = {'u': list(_u_full.shape), 'd': list(_d_full.shape),
                                   'lam': list(_l_full.shape)}
             _exp_pass47 = False
@@ -1445,7 +1480,14 @@ try:
                 # trust_region_step/validator/Armijo mathematics unchanged.
                 _corr_pass47 = False
                 _state47['correction_trace'] = []
-                for _cit in range(1, 21):
+                # Op049: shared outer-iteration allowance (registered 100
+                # across BOTH load states); no hidden 20-cap.
+                for _cit in range(1, int(LIM['maximum_coupled_newton_iterations']) + 1):
+                    if exp_outer47[0] >= int(LIM['maximum_coupled_newton_iterations']):
+                        _state47['correction_trace'].append({'iteration': _cit, 'event': 'shared_outer_limit'})
+                        _state47['termination_mechanism'] = 'SHARED_OUTER_LIMIT'
+                        break
+                    exp_outer47[0] += 1
                     # R47R3-05: fixed-row classification recomputed from
                     # CURRENT experimental bounds each iteration.
                     _fixed47 = np.abs(upper - _exp_lb_red) <= IMMUTABLE['near_equality_classification_tolerance']
@@ -1547,6 +1589,8 @@ try:
                     _r5 = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
                                           _exp_hq, _exp_ht, False)
                     _c5 = _c47(_r5[0], _r5[2], _r5[3], _r5[4], free)
+                    _state47['correction_trace'][-1]['residuals_after'] = _c5
+                    _state47['termination_mechanism'] = 'EXPERIMENTAL_TOLERANCE_MET'
                     if _p47(_c5, EXP_THR):
                         _corr_pass47 = True
                         break
