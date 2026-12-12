@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-R10KB-20261212-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision B: RELEASE10K qualification failure (exact grid merit)",
+  "commit_sha": "ba6054fdb81a3f29a89dbfacb2ebc9bbbde11071",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether exact scan should include the model-minimizer candidate (grid completeness) vs test-expectation correction.",
+    "expected_numerical_result": "Acceptance of bounded failure accounting + ruling on corrected exact-search successor (include minimizer).",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/ba6054fdb81a3f29a89dbfacb2ebc9bbbde11071/project_coordination/parallel_orchestration_prep/OP053_RELEASE10K_QUALIFICATION_RESULT_20261212.json", "repository_path": "project_coordination/parallel_orchestration_prep/OP053_RELEASE10K_QUALIFICATION_RESULT_20261212.json"}
+  ],
+  "prior_review": "RELEASE10J Decision B APPROVE ACC4AF69 directed exact line search successor (bounded scan, Armijo preserved) + synthetic tests + ONE qualification, physical iff PASS.",
+  "results": "Fresh qualification consumed once: 40 passed, 1 failed. Exact scan accepted a feasible Armijo direction but merit 7.205804 > backtracking minimizer-start 7.205116: coarse 20-point grid (0.05hi..hi) missed alpha*=0.5*bound. Test asserted exact<=backtracking merit. Physical correctly NOT run; zero assemblies/Abaqus/PBS. Proposed correction (for ruling): include model-minimizer alpha as an explicit scan candidate so exact merit <= backtracking merit by construction. Request Decision B on failure accounting + successor scope. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision B: accept/reject/insufficient for R10K failure record; rule successor grid correction. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
