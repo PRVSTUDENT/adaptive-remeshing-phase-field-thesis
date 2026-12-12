@@ -1,0 +1,287 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE4-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "19cf0ce988905f407f3f0616ac4401b93a6ae227",
+  "corrected_package_commit": "36ffe5a64df265714f0d64b3d1eb95317026ecb5",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "RELEASE4 resolves the previous critical driver identity mismatch, corrects the stale manifest note, retains the counted returned-direction Jacobian product and moves the unconditional deadline check immediately before return. Independent inspection of the actual committed source nevertheless identifies four localized defects: an additional uncounted Jacobian multiplication through full_backward_error, a nondeterministic late-deadline qualification test, incorrect rejection of an infinite positive feasible-step length, and safeguard failure flags that do not consistently terminate direction processing. The mathematical Cauchy-fallback hypothesis remains accepted for bounded experimental investigation. No redesign of the numerical method is requested. RELEASE4 is rejected for Decision A only; no qualification or physical attempt is authorized.",
+  "decision_separation": {
+    "A": {
+      "status": "REJECT",
+      "scope": "Operation 053 RELEASE4 qualification and contingent local experiment",
+      "qualification_attempts_authorized": 0,
+      "physical_attempts_authorized": 0,
+      "additional_pbs_submissions_authorized": 0
+    },
+    "B": {
+      "status": "NOT_REQUESTED",
+      "scientific_acceptance": false,
+      "reason": "No new physical numerical evidence was produced or submitted."
+    },
+    "C": {
+      "status": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "completion_accepted": false,
+      "reason": "Meaningful forward coupled equilibrium and multiple adaptive remesh-transfer-continuation cycles remain unestablished."
+    }
+  },
+  "evidence": {
+    "source_inspection": {
+      "status": "DIRECTLY_VERIFIED",
+      "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+      "commit": "19cf0ce988905f407f3f0616ac4401b93a6ae227",
+      "artifacts_inspected": [
+        {
+          "path": "scripts/validation/reduced_space_pdas_newton.py",
+          "declared_sha256": "48CED4EBAEBA3A3C69012E008DECEB84297A1BDF012C4E141B882627AFAA0349"
+        },
+        {
+          "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+          "declared_sha256": "36624682B56C1A4AF08A14228CF0CCAAE3D374A94F8B3C7F30A29D36B526A2BC"
+        },
+        {
+          "path": "tests/unit/test_operation_038_trust_region.py",
+          "declared_sha256": "8A029747F8F87BA4410F1FF7CD324A06AAF812A89435AB3351708F7416015783"
+        },
+        {
+          "path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_053.release-manifest.json",
+          "declared_sha256": "D0FC1FE280BF8BE4C6138329457A8F42F8DADFC975A0A5128009CC0ADDA36174"
+        },
+        {
+          "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1"
+        },
+        {
+          "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_053_OPTIONB.json"
+        }
+      ]
+    },
+    "identity_reconciliation": {
+      "status": "DIRECTLY_VERIFIED",
+      "driver_line": 1321,
+      "driver_review_id": "HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE4-20261212-001",
+      "manifest_review_id_matches": true,
+      "wrapper_review_id_matches": true,
+      "owner_authorization_review_id_matches": true,
+      "wrapper_manifest_hash_declaration_matches": true,
+      "owner_authorization_manifest_hash_declaration_matches": true,
+      "owner_authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-053-OPTIONB-019",
+      "authorization_expiry_utc": "2026-12-15T23:59:59Z",
+      "cryptographically_authenticated_review": false,
+      "qualification_result_identity": "PENDING_SEPARATE_AUTHORIZED_INVOCATION_R7"
+    },
+    "prelaunch_verification": {
+      "status": "REPORTED_ONLY",
+      "reported_checks_passed": 15,
+      "reported_checks_total": 15,
+      "reported_launches": 0,
+      "independent_runtime_reproduction": false
+    },
+    "accounting": {
+      "status": "REPORTED_ONLY_FOR_CURRENT_OPERATION",
+      "pbs_consumed": 138,
+      "pbs_cap": 142,
+      "pbs_arithmetic_remaining": 4,
+      "additional_pbs_authorized": 0,
+      "previous_synthetic_invocations": 13,
+      "qualification_invocations_authorized_by_this_review": 0,
+      "physical_attempts_authorized_by_this_review": 0
+    }
+  },
+  "previous_findings_reconciliation": [
+    {
+      "id": "R3-01",
+      "status": "RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "The actual driver token mapping at line 1321 now selects the exact RELEASE4 handoff identity. The inspected manifest, wrapper and owner authorization agree."
+    },
+    {
+      "id": "R3-03",
+      "status": "PARTIALLY_RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "The returned-direction model residual correctly reuses _Jp_returned. However, the subsequent full_backward_error call performs another uncounted multiplication."
+    },
+    {
+      "id": "R3-04",
+      "status": "RESOLVED_FOR_DEADLINE_PLACEMENT",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "The unconditional final deadline check now occurs immediately before return. Helper-reported elapsed time still starts after setup, whereas the inspected driver charges inclusive helper-call elapsed time separately."
+    },
+    {
+      "id": "R3-05",
+      "status": "PARTIALLY_RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "Projection argument size and finiteness checks are present. The positive feasible-step condition incorrectly excludes positive infinity, and failure flags do not consistently enforce fail-closed termination."
+    },
+    {
+      "id": "R3-07",
+      "status": "PARTIALLY_RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "The operator-budget exception test now checks the counter snapshot. The late-deadline regression does not deterministically cause expiry after primary solve."
+    },
+    {
+      "id": "R3-11",
+      "status": "RESOLVED",
+      "basis": "DIRECTLY_VERIFIED",
+      "detail": "The manifest increment_policy_note correctly identifies RELEASE4."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R4-01",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED",
+      "blocking": true,
+      "title": "Final backward-error diagnostic still performs an uncounted Jacobian multiplication",
+      "location": "scripts/validation/reduced_space_pdas_newton.py:165-173, 838",
+      "observed_code": "model_backward_error_eta = float(full_backward_error(J, p, F))",
+      "supporting_code": "r_inf = float(np.max(np.abs(Jfull @ p + F)))",
+      "detail": "Although model_residual_inf now correctly reuses _Jp_returned, full_backward_error independently recomputes J @ p outside the shared counted operator. Consequently, recorded operator evaluations do not capture all final direction-diagnostic Jacobian products. Moving counter capture later does not correct an operation that never enters the counter.",
+      "required_correction": "Compute the final backward error using the residual norm already available from _Jp_returned + F and the existing denominator formula. Preserve the same mathematical backward-error definition. Do not execute another Jacobian-vector multiplication for this diagnostic. Leave unrelated historical callers unchanged.",
+      "acceptance_check": "Returned model residual and backward error agree with their direct reference formulas, while no additional direction-diagnostic Jacobian multiplication occurs outside the shared counted operator."
+    },
+    {
+      "id": "R4-02",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED",
+      "blocking": true,
+      "title": "Late-deadline qualification regression is nondeterministic",
+      "location": "tests/unit/test_operation_038_trust_region.py:412-448, 468-479",
+      "observed_code": "with pytest.raises(SubproblemWorkLimitExceeded): _op053_fallback_call(monkeypatch, deadline=_t.monotonic() + 0.3)",
+      "detail": "The manufactured primary solver returns immediately. Neither the mocked solver nor the fixture deliberately advances time beyond the supplied 0.3-second deadline. A normal fast execution can complete successfully before expiry, causing the qualification test to fail. A slow execution could pass for incidental timing reasons without demonstrating the intended post-primary deadline boundary.",
+      "required_correction": "Use deterministic mocked time or an explicit controlled expiry injected at the primary-solver return boundary. Establish that helper entry occurred before expiry, the primary solver was invoked, and subsequent processing terminates with SubproblemWorkLimitExceeded. Preserve the separate expired-entry test and budget-exhaustion test.",
+      "acceptance_check": "The late-expiry regression proves the specified execution sequence independently of machine speed and verifies the exception counter snapshot. Do not run qualification during RELEASE5 preparation."
+    },
+    {
+      "id": "R4-03",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED",
+      "blocking": true,
+      "title": "Positive infinite feasible-step length is incorrectly treated as infeasible",
+      "location": "scripts/validation/reduced_space_pdas_newton.py:760-762, 981-995",
+      "observed_code": "if not (np.isfinite(_amax0) and _amax0 > 0): _sg['failure'] = 'NO_FEASIBLE_STEP'",
+      "detail": "The existing feasible_step_length function returns positive infinity when the damage direction is zero or when no finite damage-bound blocker exists. Positive infinity denotes unrestricted feasibility, not absence of a feasible step. The production validate_trust_region_direction function explicitly accepts that case. RELEASE4 introduces an inconsistent safeguard eligibility condition that can suppress a valid fallback.",
+      "required_correction": "Accept positive finite feasible-step lengths and positive infinity, consistently with the existing production validator. Reject NaN, zero, negative values and negative infinity.",
+      "acceptance_check": "A manufactured finite primary direction with zero damage increment and positive infinite feasible-step length is not rejected solely because its feasible-step bound is infinite."
+    },
+    {
+      "id": "R4-04",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED",
+      "blocking": true,
+      "title": "Invalid safeguard prerequisites do not consistently terminate direction processing",
+      "location": "scripts/validation/reduced_space_pdas_newton.py:749-767, 815-852; scripts/validation/diagnose_1427568_consistent_coupled_newton.py:1558-1590",
+      "detail": "The helper assigns INVALID_SAFEGUARD_Z, NONFINITE_PRIMARY_SLOPE or NO_FEASIBLE_STEP to a diagnostic field but can still return the original primary direction. The inspected experimental driver does not explicitly reject the returned safeguard failure classification before invoking ordinary direction validation. In particular, the existing projection derivative does not independently reject every nonfinite projection argument. Suppressing fallback is not equivalent to failing closed on invalid prerequisites.",
+      "required_correction": "When safeguard processing is enabled, invalid projection arguments, nonfinite primary slopes or genuinely nonpositive feasible-step bounds must terminate direction processing through an explicit classified failure. Retain the existing downstream physical direction validation and Armijo gates. Preserve diagnostics on failure through the existing exception or driver evidence mechanism.",
+      "acceptance_check": "Missing, incorrectly sized and nonfinite safeguard_z inputs cannot produce a direction eligible for nonlinear candidate evaluation. Valid primary descent directions remain unaffected."
+    },
+    {
+      "id": "R4-05",
+      "severity": "MINOR",
+      "status": "DIRECTLY_VERIFIED",
+      "blocking": false,
+      "title": "Helper elapsed-time scope excludes setup",
+      "location": "scripts/validation/reduced_space_pdas_newton.py:590-695; scripts/validation/diagnose_1427568_consistent_coupled_newton.py:1543-1561",
+      "detail": "The helper's _t0 is initialized after matrix conversion, fixed-variable elimination and scaling setup. The caller separately charges elapsed time across the entire helper invocation, so the cumulative subproblem budget remains inclusive at the caller level.",
+      "required_correction": "If editing the local timing block, move the helper timer to entry or label the reported duration as solver-and-safeguard elapsed time. Do not initiate a timing infrastructure redesign."
+    },
+    {
+      "id": "R4-06",
+      "severity": "MINOR",
+      "status": "REPORTED_ONLY",
+      "blocking": false,
+      "title": "Declared hashes and runtime prelaunch results are not independently reproduced",
+      "detail": "The pinned repository contents and matching hash declarations were inspected. Raw-byte SHA-256 values, live workspace staging and the reported 15/15 read-only prelaunch result were not independently reproduced.",
+      "required_correction": "Retain exact runtime hash verification and fresh owner-controlled prelaunch reconciliation before any subsequently authorized execution."
+    },
+    {
+      "id": "R4-07",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "UNRESOLVED",
+      "blocking": false,
+      "title": "Cauchy fallback may restore descent without achieving coupled convergence",
+      "detail": "The mathematical construction remains reasonable: one projected-gradient direction in the same transformed box, followed by a bounded Cauchy minimizer and reconstruction into physical coordinates. The manufactured successful-fallback test is present and unconditional. Nevertheless, selected-model descent does not guarantee true piecewise directional descent, useful residual reduction or meaningful crack propagation. These remain experimental questions."
+    }
+  ],
+  "preserved_numerical_contract": {
+    "donor_job": 1427568,
+    "donor_step": 3,
+    "donor_increment": 15,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04635080946092959,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_residual_threshold": 1e-12,
+    "intermediate_residual_threshold": 1e-11,
+    "isolated_experimental_threshold": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "repeatability_evaluations": 3,
+    "audit_time_residual_pass_required": true,
+    "physical_audit_required": true,
+    "committed_H15_immutable": true,
+    "rollback_on_rejection": true,
+    "automatic_cutbacks": false,
+    "automatic_retries": false,
+    "global_tolerance_relaxation": false,
+    "external_work_evidence_complete": false,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "trf_max_iter": 10,
+    "trf_tol": 1e-8,
+    "lsmr_maxiter": 100,
+    "lsmr_tol": 1e-6,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_subproblem_seconds": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "physical_attempt_wall_limit_seconds": 1800,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0
+  },
+  "continuation_scope": {
+    "successor": "Operation 053 RELEASE5",
+    "preparation_wall_limit_seconds": 900,
+    "qualification_invocations": 0,
+    "physical_attempts": 0,
+    "numerical_assemblies": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0,
+    "owner_reconciliation_required": true,
+    "fresh_decision_A_required": true,
+    "optional_development_permitted": false
+  },
+  "review_limitations": {
+    "independent_commit_pinned_source_inspection": true,
+    "independent_test_execution": false,
+    "independent_physical_solver_execution": false,
+    "raw_byte_sha256_recomputation": false,
+    "live_workspace_inspection": false,
+    "live_bridge_status_verification": false,
+    "repository_modified_by_reviewer": false
+  },
+  "next_instruction_to_antigravity": "Prepare exactly one localized RELEASE5 correction of Operation 053 under owner-controlled reconciliation, limited to 900 seconds of offline preparation. Address only R4-01 through R4-04: reuse the already counted residual for backward-error calculation; replace the machine-speed-dependent deadline regression with deterministic post-primary expiry; accept positive infinity as a valid feasible-step bound; and explicitly reject invalid safeguard prerequisites before nonlinear candidate evaluation. R4-05 may be corrected within the same local timing edit but must not expand the scope. Preserve the existing successful transformed-coordinate fallback regression and strengthen the corresponding local assertions without developing new solver algorithms. Rebind the actual driver, wrapper, manifest, operation definition and owner authorization to one fresh RELEASE5 identity and exact numerical package. Preserve all nine immutable inputs, H15, donor job 1427568, frozen UEL CE8D5EDC, job 1424916, Method A results, Op051 globalization, Op052 scaling, the successful forward mechanical predictor, numerical thresholds and all existing execution budgets. Perform static inspection and permitted read-only hash/prelaunch reconciliation only. Zero qualification invocations, zero physical experiments, zero numerical assemblies, zero Abaqus invocations and zero PBS submissions are authorized during preparation. Publish the corrected commit-pinned source and manifest with explicit reconciliation of each blocking finding. Request a fresh independent Decision A for exactly one qualification invocation of at most 300 seconds and one contingent local experiment of at most 1800 seconds, subject to all qualification tests passing and authenticated controller gates. Do not replay RELEASE4, reuse consumed permissions, relax tolerances or restart from rejected iterates. Keep the separately rejected unattended watchdog recovery lane suspended pending owner reconciliation; it must not initiate numerical execution or delay legitimate owner-controlled scientific review. Given the December 13 research freeze, avoid optional infrastructure development. If the remaining defects cannot be corrected within the bounded preparation scope, preserve all accepted partial numerical findings and record Method C as incomplete rather than bypassing scientific gates.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a correctly counted and fail-closed projected-gradient Cauchy fallback can restore a valid coupled descent direction following the Operation 052 third-direction failure without altering the physical residual objective or acceptance criteria.",
+    "expected_numerical_result": "A minimally corrected RELEASE5 package with deterministic deadline regression, consistent feasible-step eligibility, complete direction-diagnostic operator accounting and explicit prerequisite rejection, ready for fresh Decision A review. No qualification or physical numerical result is claimed during preparation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": "RELEASE4_REJECTED_LOCALIZED_RELEASE5_CORRECTION_ONLY_MASTER_GOAL_OPEN"
+}
