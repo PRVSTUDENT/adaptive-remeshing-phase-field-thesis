@@ -282,10 +282,10 @@ function Test-OwnerAuthorizedStageAB {
     }
         $bound038 = @{
         Operation = 'method_c_case3_local_stagec_20261212_038'
-        Review    = 'HND-METHODC-CASE3-038-RELEASE-20261212-001'
-        Commit    = '036b34da167d46030fb2fc61c25e4ef0924a50d0'
+        Review    = 'HND-METHODC-CASE3-038-RELEASE2-20261212-001'
+        Commit    = '8660784f921168cafbeb1fc7f27ce21ba18c4581'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
-        Manifest  = 'C8114C3C8D55DB9BEBABF7EE79BA579063381A4165861351EE3B5AAF83AA7746'
+        Manifest  = '4000B8B1546C442F7BE53874AE649221499F4428C684EC5717FFD08DBB477F79'
         Approve   = 'TO_BE_PINNED_AT_COMMIT'
         OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_038_OPTIONB.json'
         CommitField = 'corrected_package_commit'
