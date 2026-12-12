@@ -1,0 +1,740 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-040-EVIDENCE-041-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-039-DURABLE-GUARDED-EXECUTION-20261212-040",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "APPROVE Decision B for the bounded Operation 040 wall-limit execution record only. Unlike Operation 038, the renewed durable background execution reached its registered physical process deadline and produced an authentic published wrapper terminal record. The process returned exit code 124 with WORK_DEADLINE after 1800.4029644 seconds. All eight immutable input bindings match in the recorded before-and-after authentication. The reservation is TERMINAL and the attempt is consumed. Stage A and Stage B results are preserved, but the diagnostic snapshot remains RUNNING with an empty Newton trace and no terminal numerical manifest. Independent source inspection identifies an important unresolved computational bottleneck: the large sparse constrained least-squares subproblem permits up to approximately 1990 TRF iterations, has no explicit separate LSMR iteration cap, and writes no durable initial Stage C or subproblem-entry evidence before invoking the solver. These defects were previously documented as nonblocking for a single physical experiment; the measured wall-limit result now makes them the principal research priority. Do not repeat the unchanged solver. Do not freeze the research campaign yet. Prepare one narrowly scoped successor implementing bounded inexact Gauss-Newton subproblem work and durable numerical observability, while preserving the original residual, physical equations, true directional descent requirements and strict final equilibrium threshold. The objective is to obtain a usable physical direction or a precisely identified numerical failure within a small fraction of the existing wall budget.",
+  "reviewed_commits": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "operation_037_negative_evidence": "cb42ad6b411374f7f47ce4edab18ab03be400736",
+    "operation_038_numerical_reference": "d6997b4d8c7b86829184f3b35be531252c079eee",
+    "operation_038_interruption_evidence": "c605c6a1af652972b26b08c5866cd257bf81e668",
+    "operation_040_release_package": "fe97b5bdd9af46a8f05b79922d29e93f4394eba3",
+    "operation_040_approval_binding_commit_reported": "d58c0646cde8798a7ca1cf20e534fefa8155ecef",
+    "operation_040_terminal_evidence_commit": "9525644c3e49a2a6943059163379b64eaf6ddc66",
+    "independently_verified_branch_head": "9525644c3e49a2a6943059163379b64eaf6ddc66",
+    "branch_comparison": "IDENTICAL",
+    "terminal_evidence_commit_ahead_of_release_package": 2,
+    "numerical_python_source_changes_since_release_package": 0
+  },
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "NOT_REQUESTED",
+      "previous_authorization": "HND-METHODC-CASE3-040-RELEASE-20261212-001",
+      "previous_authorization_status": "CONSUMED_BY_GUARDED_WALL_LIMIT_EXECUTION",
+      "operation_038_remaining_attempts": 0,
+      "operation_040_remaining_attempts": 0,
+      "new_physical_attempts_authorized": 0,
+      "new_synthetic_invocations_authorized": 0,
+      "new_abaqus_invocations_authorized": 0,
+      "new_pbs_submissions_authorized": 0,
+      "automatic_retry": false
+    },
+    "B": {
+      "subject": "Evidence acceptance",
+      "decision": "APPROVE",
+      "acceptance_scope": "BOUNDED_WALL_LIMIT_EXECUTION_RECORD_ONLY",
+      "stage_a_component_reproduction_evidence": "PRESERVED",
+      "stage_b_nine_block_derivative_evidence": "PRESERVED",
+      "stage_c_terminal_numerical_result": "MISSING",
+      "physical_coupled_equilibrium_established": false,
+      "inability_to_generate_feasible_gauss_newton_direction_established": false,
+      "physical_runtime_limit_established_in_published_wrapper_record": true,
+      "accepted_physical_continuation_candidate": false
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "status": "OPEN",
+      "research_campaign_status": "ACTIVE",
+      "research_freeze": "2026-12-15",
+      "research_timezone": "Europe/Berlin",
+      "thesis_submission": "2027-01-13",
+      "completion_criteria_satisfied": false
+    }
+  },
+  "independent_evidence_verification": {
+    "evidence_status": "DIRECTLY_VERIFIED",
+    "method": "Retrieved complete commit-pinned evidence files, inspected the raw diagnostic snapshot, wrapper terminal evidence, terminal reservation, executor summary, owner authorization reconciliation and archived Decision A response. Compared repository commits, inspected the production direction-generation control flow and constrained least-squares implementation, and independently recomputed SHA-256 using an implementation verified against the standard abc test vector.",
+    "evidence_directory": "results/validation/evidence_stagec_20261212_040_guarded/",
+    "artifacts": [
+      {
+        "path": "results/validation/evidence_stagec_20261212_040_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+        "sha256": "53F9531BBDA6EB41899328AFF66FE75DA49A9F938D05A17F01BB416A49FDDD72",
+        "advertised_digest_match": true,
+        "git_blob": "3eaa0ef31cce08e7b04b6bccfc5079e2a6c239ec",
+        "character_count": 1462303,
+        "raw_status": "RUNNING",
+        "newton_trace_length": 0
+      },
+      {
+        "path": "results/validation/evidence_stagec_20261212_040_guarded/executor_terminal_summary.json",
+        "independently_computed_sha256": "603116A3E6573D87FEB354EBC788D24EAE47E4D2F7EE6F64D0F1FA44E2381D34"
+      },
+      {
+        "path": "results/validation/evidence_stagec_20261212_040_guarded/terminal_evidence.json",
+        "independently_computed_sha256": "3D07D460583AA8AF2595AFECA79D85F5DFCA74BDC919F10A31830B5839BF2DD9"
+      },
+      {
+        "path": "results/validation/evidence_stagec_20261212_040_guarded/method_c_case3_local_stagec_20261212_040.reservation.json",
+        "independently_computed_sha256": "F908DE6DDAA50A59523482FC459695A3FA40037E5FC9E65EC1066EF66300C44D",
+        "reservation_state": "TERMINAL",
+        "terminal_failure_reason": "PROCESS_TIMEOUT"
+      },
+      {
+        "path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-040-RELEASE-20261212-001.validated-response.txt",
+        "sha256": "42DC41DCD4CE20B004A377FB7008653F35D91C1DF349805628E6796CF12B71BD",
+        "wrapper_binding_match": true,
+        "archived_decision": "APPROVE"
+      },
+      {
+        "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_040_RECONCILIATION_20261212.json",
+        "independently_computed_sha256": "823914EBDEEF7AED236F7DEF766864E409EDC794B53EA13F35DDBB267D50D4AA",
+        "reconciliation_recorded_at_utc": "2026-12-12T09:51:45Z",
+        "chronological_order_consistent_with_successor_launch": true
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_040.release-manifest.json",
+        "sha256": "1A6C786257AB9D84A07A3464539225FD470C4D377BE9D6B97DB5BAE049FCFFF1",
+        "approved_manifest_digest_match": true
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "sha256": "A94D176876E35C4239E67D454CE39692C62CD183DEB52AD90D5DBD70973DF007",
+        "approved_runtime_digest_match": true
+      },
+      {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "sha256": "253945267A6FD1B9EE25E50EC77B603D63337AE690E6BB7F4FA5AD9A6027E5F7",
+        "approved_runtime_digest_match": true
+      },
+      {
+        "path": ".agents/scripts/bridge_rules.txt",
+        "sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+        "match": true
+      },
+      {
+        "path": ".agents/scripts/bridge_research_policy.json",
+        "sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+        "match": true
+      }
+    ],
+    "provenance": {
+      "owner_authorized": true,
+      "dispatcher_attested": false,
+      "binding_authenticated": false,
+      "authorization_reason": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+      "definition_kind": "registered",
+      "interpretation": "The wrapper recorded an owner-authorized operation and a nonpassing terminal result. The false terminal binding_authenticated value must remain unchanged. It does not erase the independently verified archived Decision A digest or the recorded owner authorization route."
+    }
+  },
+  "execution_result": {
+    "accepted_classification": "BOUNDED_GUARDED_PROCESS_WALL_LIMIT",
+    "wrapper_failure_reason": "PROCESS_TIMEOUT",
+    "wrapper_failure_stage": "PROCESS",
+    "process_exit_code": 124,
+    "native_exit_code": 1,
+    "timed_out": true,
+    "process_stop_reason": "WORK_DEADLINE",
+    "registered_wall_limit_seconds": 1800,
+    "recorded_process_duration_seconds": 1800.4029644,
+    "recorded_duration_above_nominal_limit_seconds": 0.4029644,
+    "duration_interpretation": "The wrapper record indicates termination at its registered deadline with approximately 0.4 seconds of additional recorded process duration. This does not establish an additional numerical-work allowance or an intentional extension of the wall budget.",
+    "reservation_created_at_utc": "2026-12-12T09:53:31.2281676Z",
+    "reservation_terminal_at_utc": "2026-12-12T10:23:31.9393988Z",
+    "terminal_evidence_observed_at_utc": "2026-12-12T10:23:31.9698467Z",
+    "reported_background_task_id": "s19nf81tz",
+    "reported_initial_shell_parse_failure": {
+      "task_id": "s18xjrkpt",
+      "reported_physical_attempt_consumption": 0,
+      "evidence_status": "REPORTED_ONLY"
+    },
+    "stdout_tail": "STAGE_A OK 28 iters; donor mech equilibrated\nSTAGE_B OK kdu_nnz(H15)=201200 kdu_nnz(trial)=0 equiv=0.000e+00 fd_pass=True\n",
+    "stderr_tail": "",
+    "diagnostic_snapshot_status": "RUNNING",
+    "diagnostic_terminal_manifest_present": false,
+    "terminal_cpu_seconds": "MISSING",
+    "terminal_assembly_count": "MISSING",
+    "terminal_direction_subproblem_count": "MISSING",
+    "terminal_backtracking_count": "MISSING",
+    "actual_accepted_update_count": "MISSING",
+    "scientific_convergence_status": "UNDETERMINED",
+    "assessment": "The durable execution correction succeeded in delivering the full guarded process lifetime and terminal wrapper evidence. The computational strategy did not deliver a durable Stage C result within that lifetime. These are distinct conclusions."
+  },
+  "immutable_input_verification": {
+    "before_authentication_rows": 8,
+    "after_authentication_rows": 8,
+    "before_authentication_matches": 8,
+    "after_authentication_matches": 8,
+    "recorded_hash_changes": 0,
+    "wrapper_inputs_unchanged": true,
+    "hpc_sentinel_preserved": true,
+    "diagnostic_internal_final_immutability_check": "MISSING",
+    "committed_history_array_final_immutability_check": "MISSING",
+    "assessment": "All eight before-and-after digest records were directly inspected and match their respective expected hashes. This supports preservation of the immutable input files in the published execution record. The diagnostic's internal final array-level immutability audit was not completed and must not be inferred from the wrapper input checks."
+  },
+  "preserved_numerical_evidence": {
+    "physical_identity": {
+      "historical_abaqus_job": 1427568,
+      "case": 3,
+      "step": 3,
+      "committed_donor_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "load_increment_mm": 5e-11
+    },
+    "stage_a": {
+      "reproduction_iterations": 28,
+      "expected_iterations": 28,
+      "preflight_identities_match": true,
+      "donor_mechanical_residual_inf_after_solve": 6.9605779473569385e-15,
+      "final_original_projection_inf": 9.82705347832396e-13,
+      "final_phase_stationarity_inf": 8.250627930167007e-18,
+      "donor_mechanical_equilibration_residual_inf": 6.003444269486735e-15,
+      "preflight_solves_used": 2,
+      "phase_pass": true,
+      "raw_reproduction_status": "PHASE_PASS_PENDING_REASSEMBLY"
+    },
+    "stage_b": {
+      "directional_fd_pass": true,
+      "coverage_complete": true,
+      "structural_zero_coverage_complete": true,
+      "nonzero_blocks_covered": 7,
+      "structural_zero_blocks_covered": 2,
+      "total_required_blocks_covered": 9,
+      "credited_crossing_failures": 0,
+      "free_mechanical_dofs": 23484,
+      "phase_dofs": 11792,
+      "full_coupled_unknown_count": 47068,
+      "fixed_damage_dofs": 43,
+      "least_squares_unknown_count_after_fixed_damage_elimination": 47025,
+      "Kuu_nonzero_entries": 401704,
+      "Kud_nonzero_entries": 201200,
+      "Kdu_nonzero_entries": 201200,
+      "Kdd_nonzero_entries": 100924,
+      "Kdu_nnz_committed_H15_floor": 201200,
+      "Kdu_nnz_trial_history_floor": 0,
+      "residual_equivalence_difference": 0,
+      "free_mechanical_candidates_screened": 22,
+      "selected_direction_route": "positive_2nd",
+      "selected_fd_base_steps": [
+        1e-6,
+        2e-6
+      ],
+      "selected_Kdu_product_max": 0.15970526384751,
+      "projection_branch_counts": {
+        "strict_interior": 1296,
+        "strict_lower": 1771,
+        "strict_upper": 0,
+        "fixed": 43,
+        "exact_lower": 8682,
+        "exact_upper": 0
+      }
+    },
+    "snapshot_identity_limitation": {
+      "operation_038_snapshot_sha256": "53F9531BBDA6EB41899328AFF66FE75DA49A9F938D05A17F01BB416A49FDDD72",
+      "operation_040_snapshot_sha256": "53F9531BBDA6EB41899328AFF66FE75DA49A9F938D05A17F01BB416A49FDDD72",
+      "snapshots_byte_identical": true,
+      "assessment": "The identical snapshot contents are consistent with deterministic reproduction of Stage A and Stage B. However, the snapshot contains legacy embedded identities and no unique run timestamp or operation-specific Stage C entry record. Therefore, its bytes alone cannot establish that it was independently generated during Operation 040. The distinct Operation 040 wrapper receipt, output path, reservation and captured Stage A/B stdout provide corroborating execution evidence. Do not describe the identical digest as an independent numerical replication certificate by itself."
+    },
+    "stage_c": {
+      "recorded_newton_trace_entries": 0,
+      "recorded_accepted_step_events": 0,
+      "actual_accepted_step_count": "MISSING",
+      "durable_stage_c_entry_record": "MISSING",
+      "current_run_initial_coupled_residuals": "MISSING",
+      "subproblem_start_time": "MISSING",
+      "subproblem_return_status": "MISSING",
+      "subproblem_internal_iterations": "MISSING",
+      "matrix_vector_product_count": "MISSING",
+      "directional_merit_slope": "MISSING",
+      "feasible_step_length": "MISSING",
+      "actual_armijo_residual_reduction": "MISSING",
+      "final_reassembled_residual": "MISSING",
+      "candidate_scientific_audit": "MISSING"
+    }
+  },
+  "numerical_root_cause_assessment": {
+    "directly_verified_source_findings": {
+      "helper": "scripts/validation/reduced_space_pdas_newton.py",
+      "solver_call": "lsq_linear(A_aug, b_aug, bounds=(lb, ub), method='trf', max_iter=max_solves * 10, tol=1e-10, verbose=0)",
+      "explicit_lsmr_maxiter": false,
+      "explicit_subproblem_wall_deadline": false,
+      "inner_progress_callback": false,
+      "first_outer_attempt_precharged": true,
+      "maximum_first_call_trf_iterations": 1990,
+      "fixed_damage_increments_eliminated_by_substitution": true,
+      "uniform_scaling": "Both J and F are divided by ||F||_inf.",
+      "physical_diagnostic_initial_residual_recorded_before_direction_generation": false,
+      "physical_diagnostic_subproblem_entry_saved_before_solver_call": false,
+      "physical_diagnostic_subproblem_progress_saved_during_solver_call": false
+    },
+    "mathematical_interpretation": [
+      "The first bounded least-squares problem has 47025 unknowns after fixed damage elimination.",
+      "A cap on outer constrained least-squares calls does not adequately control their internal computational work.",
+      "Each TRF iteration can require an iterative sparse least-squares solve. Consequently, a nominal allowance of 1990 TRF iterations may represent a very large number of matrix-vector products.",
+      "Uniform scaling of J and F by the same nonzero scalar preserves the least-squares minimizer and does not improve the matrix condition number.",
+      "The very tight internal optimization tolerance is not equivalent to the original physical equilibrium acceptance threshold.",
+      "A feasible inexact Gauss-Newton direction may be adequate for globalization even when the internal least-squares optimization has not converged to its requested tolerance.",
+      "Any such inexact direction must still satisfy finite-state checks, prescribed fixed increments, bounds, positive feasible step length, negative true directional merit slope and actual-residual Armijo acceptance."
+    ],
+    "leading_hypothesis": "The large sparse TRF/LSMR computation is consuming the available process budget before a direction is returned and durably recorded.",
+    "leading_hypothesis_evidence_status": "INFERRED",
+    "important_limitation": "The exact execution location at timeout cannot be reconstructed from the empty Newton trace. The source and measured timeout make the constrained least-squares subproblem a strong candidate bottleneck, but do not prove that the process spent the entire remaining time inside its first TRF or LSMR call.",
+    "recommended_scientific_strategy": "Bound the existing Gauss-Newton subproblem work independently of the outer iteration budget, record progress prospectively, and permit a rigorously validated inexact descent direction where appropriate. Preserve the existing nonlinear residual and globalization. Do not introduce another general solver framework before measuring this correction."
+  },
+  "findings": [
+    {
+      "id": "R40B-01",
+      "severity": "CRITICAL",
+      "status": "EXECUTION_ORCHESTRATION_CORRECTION_SUCCESSFUL_IN_RECORDED_ATTEMPT",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The renewed guarded execution reached the registered 1800-second physical process deadline and produced a terminal wrapper record.",
+      "disposition": "Preserve the durable background execution approach. The previous 600-second interactive lifetime problem is not the primary remaining blocker."
+    },
+    {
+      "id": "R40B-02",
+      "severity": "CRITICAL",
+      "status": "INTERNAL_NUMERICAL_WORK_CONTROL_REQUIRED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The constrained least-squares solver's internal work remains inadequately controlled relative to the physical execution budget.",
+      "impact": "One direction-generation attempt may monopolize essentially the entire physical process lifetime without producing an accepted update or usable numerical diagnosis.",
+      "required_correction": "Introduce explicit independent TRF, LSMR, sparse operator evaluation and subproblem wall-time limits. Do not derive internal TRF iterations from the remaining outer solve count."
+    },
+    {
+      "id": "R40B-03",
+      "severity": "CRITICAL",
+      "status": "NUMERICAL_OBSERVABILITY_REQUIRED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The physical diagnostic does not durably record the first Stage C residual or subproblem-entry event before the potentially expensive solver call.",
+      "impact": "Two physical attempts have now terminated without preserving a Stage C direction outcome.",
+      "required_correction": "Persist Stage C entry, initial residuals, numerical-work configuration, subproblem entry and bounded progress records before and during the expensive solver call."
+    },
+    {
+      "id": "R40B-04",
+      "severity": "MAJOR",
+      "status": "INEXACT_DIRECTION_ACCEPTANCE_REVIEW_REQUIRED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The helper rejects every returned direction when the least-squares optimizer reports success=false, even if a finite bounded candidate exists.",
+      "assessment": "A bounded internal optimizer termination is not necessarily equivalent to failure to produce a useful nonlinear descent direction. Nevertheless, an unsuccessful solver result must never be accepted without explicit independent direction-quality checks.",
+      "required_correction": "Distinguish a valid approximate candidate returned at an iteration limit from numerical breakdown, nonfinite output or unavailable candidate. Admit only independently validated inexact descent candidates. Preserve the original physical root criterion."
+    },
+    {
+      "id": "R40B-05",
+      "severity": "MAJOR",
+      "status": "SOFT_DEADLINE_AND_TERMINAL_EVIDENCE_REQUIRED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The physical diagnostic's watchdog and the external wrapper operate at approximately the same nominal 1800-second deadline.",
+      "assessment": "The external wrapper can terminate the child before its final evidence and manifest are written. The current record demonstrates this outcome, although the exact thread scheduling and termination sequence are unknown.",
+      "required_correction": "Introduce an earlier internal work deadline with sufficient reserved time for controlled termination and terminal evidence publication. Preserve the existing external hard limit."
+    },
+    {
+      "id": "R40B-06",
+      "severity": "MAJOR",
+      "status": "SNAPSHOT_PROVENANCE_LIMITATION",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The Operation 038 and Operation 040 raw diagnostic snapshots have the same SHA-256 and Git blob identity.",
+      "disposition": "Preserve both records. Require a unique operation-specific identity, launch timestamp and runtime source digest in the next diagnostic's raw evidence. Do not alter the previous snapshots or invent a distinction between identical bytes."
+    },
+    {
+      "id": "R40B-07",
+      "severity": "MAJOR",
+      "status": "ATTEMPT_CONSUMED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Operation 040 has a TERMINAL reservation recording PROCESS_TIMEOUT.",
+      "disposition": "The single Operation 040 authorization is fully consumed. Preserve the terminal reservation. No relaunch or retry under the same authorization is permitted."
+    },
+    {
+      "id": "R40B-08",
+      "severity": "MINOR",
+      "status": "LEGACY_ACCOUNTING_LABELS_REMAIN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The raw evidence still describes a coupled linear solve as a sparse KKT factorization, even though the active numerical path uses iterative constrained least squares.",
+      "required_correction": "Distinguish nonlinear outer iterations, accepted updates, constrained least-squares calls, TRF iterations, LSMR work and sparse operator evaluations."
+    },
+    {
+      "id": "R40B-09",
+      "severity": "MAJOR",
+      "status": "IMMUTABLE_INPUT_FILE_PRESERVATION_RECORDED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "All eight recorded immutable input bindings match before and after the guarded execution.",
+      "disposition": "Preserve the successful wrapper-level authentication evidence. Do not claim that the missing internal diagnostic history-array audit also passed."
+    },
+    {
+      "id": "R40B-10",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "INFERRED",
+      "finding": "Physical Gauss-Newton feasibility and convergence remain unknown despite two initiated physical experiments.",
+      "assessment": "Operation 038 was prematurely interrupted by the executor. Operation 040 exhausted the guarded wall budget without a durable Stage C direction result. The evidence now establishes a computational efficiency and observability limitation, not nonexistence of a coupled equilibrium solution."
+    }
+  ],
+  "priority_decision": {
+    "freeze_now": false,
+    "research_priority": "FIRST_COMPUTATIONALLY_BOUNDED_PHYSICAL_GAUSS_NEWTON_DIRECTION",
+    "previous_primary_blocker": "EXECUTOR_INTERACTIVE_TIMEOUT",
+    "previous_primary_blocker_status": "RESOLVED_IN_OPERATION_040_EXECUTION",
+    "current_primary_blocker": "UNCONTROLLED_INTERNAL_CONSTRAINED_LEAST_SQUARES_WORK_AND_MISSING_STAGE_C_PROGRESS_EVIDENCE",
+    "recommended_strategy": "BOUNDED_INEXACT_GAUSS_NEWTON_WITH_DURABLE_PROGRESS",
+    "new_general_nonlinear_framework_required": false,
+    "increased_physical_wall_budget_recommended": false,
+    "unchanged_physical_retry_recommended": false,
+    "additional_stage_a_b_development_required": false,
+    "rationale": "The remaining research time should be spent making the existing direction generator computationally useful at physical scale. Repeating the current implementation for another 1800 seconds would provide limited new information. A bounded inexact direction strategy can directly test whether an approximate least-squares solution is sufficient for genuine nonlinear descent."
+  },
+  "next_instruction_to_antigravity": {
+    "instruction_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-AND-NUMERICAL-OBSERVABILITY",
+    "action": "DIAGNOSE",
+    "priority": "CRITICAL",
+    "execution_mode": "MINIMAL_NUMERICAL_SUCCESSOR_PREPARATION",
+    "proposed_task_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-20261212",
+    "proposed_operation_id": "method_c_case3_local_stagec_20261212_042",
+    "proposed_release_handoff_id": "HND-METHODC-CASE3-042-RELEASE-20261212-001",
+    "numbering_note": "Operation 041 denotes the present evidence-review transaction. Operation 042 is the proposed distinct successor, subject to the canonical registry.",
+    "primary_instruction": "Implement one focused correction to the existing Gauss-Newton direction generator: explicit bounded internal work, valid inexact-direction handling and durable Stage C progress. Do not undertake a third unchanged physical execution. Do not replace the physical residual, Jacobian assembly or actual-residual Armijo strategy. Once the minimal correction is qualified and independently approved, prioritize one new physical experiment.",
+    "mandatory_changes": [
+      {
+        "step": 1,
+        "file": "scripts/validation/reduced_space_pdas_newton.py",
+        "instruction": "Decouple the TRF iteration limit from the remaining outer subproblem-attempt budget. Supply explicit finite max_iter and lsmr_maxiter parameters. Verify the installed SciPy version and the actual supported parameter behavior, including the initial unconstrained LSMR solve. Record the solver configuration used."
+      },
+      {
+        "step": 2,
+        "file": "scripts/validation/reduced_space_pdas_newton.py",
+        "instruction": "Implement a minimal counted sparse operator interface covering forward and transpose matrix-vector evaluations. Check the subproblem deadline and operator-evaluation allowance before each expensive operation. Preserve the same sparse Jacobian model and fixed damage elimination. Do not form dense matrices or explicit normal equations."
+      },
+      {
+        "step": 3,
+        "file": "scripts/validation/reduced_space_pdas_newton.py",
+        "instruction": "Separate successful constrained optimizer termination, iteration-limited candidate return, explicit work-limit termination, numerical breakdown and nonfinite output. Preserve every available returned solver diagnostic. An optimizer iteration-limit return may provide an inexact candidate, but only the independent quality gates below determine whether it can proceed to physical globalization."
+      },
+      {
+        "step": 4,
+        "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "instruction": "Persist an operation-specific Stage C entry record immediately after the entry gate. Assemble and save the original mechanical, phase-stationarity, projection and combined residual norms before invoking the first direction solve. Save Jacobian dimensions, nonzero count, branch counts, scaling information, outer iteration and available remaining budgets."
+      },
+      {
+        "step": 5,
+        "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "instruction": "Save a SUBPROBLEM_ENTERED event before every constrained least-squares invocation. Record elapsed time and counted sparse operator work periodically while the subproblem is active. Save SUBPROBLEM_RETURNED or SUBPROBLEM_LIMIT with actual measured work and available candidate information."
+      },
+      {
+        "step": 6,
+        "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "instruction": "Introduce an internal soft deadline earlier than the external 1800-second process deadline. Do not start a new subproblem if insufficient time remains for its bounded work and evidence handling. Preserve the external hard watchdog and process containment."
+      },
+      {
+        "step": 7,
+        "file": "scripts/validation/reduced_space_pdas_newton.py",
+        "instruction": "Preserve the existing exact directional projection derivative and validate every returned candidate independently. Explicitly require finite negative directional slope and prescribed fixed-row preservation in the shared acceptance contract. Do not treat a least-squares optimizer success flag, cost, optimality value or normalized model backward error as physical equilibrium."
+      },
+      {
+        "step": 8,
+        "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "instruction": "Make line-search trial accounting prospective and exception-safe. Preserve failed trials and classify ExecutionLimit separately from numerical direction failure. Keep the existing per-iteration and total trial caps."
+      },
+      {
+        "step": 9,
+        "instruction": "Use atomic evidence publication or a compact append-only progress journal so that an interrupted write cannot destroy the last valid record. Include the exact current operation ID, review ID, attempt ID, runtime source digest and actual launch timestamp. Avoid rewriting the entire 1.46 MB Stage A/B snapshot for every sparse matrix-vector product."
+      },
+      {
+        "step": 10,
+        "instruction": "Correct stale method descriptions and work-accounting fields. Describe the strategy as bound-constrained inexact Gauss-Newton least squares with a damage-increment cap and true directional Armijo globalization. Do not claim a fully implemented recursive multilevel trust-region algorithm."
+      }
+    ],
+    "proposed_internal_work_configuration": {
+      "status": "REVIEWER_PROPOSED_INITIAL_CONFIGURATION_NOT_MEASURED_OPTIMUM",
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_optimizer_tol": 1e-8,
+      "maximum_combined_forward_and_transpose_operator_evaluations_per_subproblem": 4000,
+      "maximum_subproblem_wall_seconds": 120,
+      "maximum_cumulative_subproblem_wall_seconds": 1200,
+      "internal_soft_work_deadline_seconds_from_diagnostic_start": 1680,
+      "external_guarded_process_wall_seconds": 1800,
+      "minimum_reserved_terminal_handling_seconds": 120,
+      "maximum_progress_reporting_interval_seconds_during_cooperative_solver_work": 10,
+      "progress_operator_evaluation_interval": 50,
+      "configuration_rationale": "These conservative initial caps are intended to prevent one sparse least-squares solve from monopolizing the entire physical execution. The internal optimizer tolerances govern approximate direction generation only. They are not relaxed physical residual tolerances.",
+      "configuration_verification": "Validate the exact selected values and actual SciPy behavior in the successor qualification. If an installed solver API does not expose a requested limit, provide an equivalent counted-operator bound or fail closed. Do not silently substitute an unbounded implementation.",
+      "termination_rule": "If a hard subproblem work limit is reached before any candidate is returned, preserve the measured limit event and stop the current attempt with a specific bounded subproblem-work failure. Do not invent a partial candidate or silently restart with a larger allowance.",
+      "limitation": "Cooperative operator deadline checks cannot guarantee interruption of every native library operation. The existing external process containment remains the final hard enforcement mechanism."
+    },
+    "inexact_direction_acceptance_contract": {
+      "direction_class": "GAUSS_NEWTON_INEXACT_FEASIBLE_DESCENT",
+      "eligible_solver_outcomes": [
+        "Successful constrained optimizer termination with a finite returned candidate.",
+        "Explicit iteration-limit termination with an actual finite returned candidate and independently verified direction quality."
+      ],
+      "ineligible_solver_outcomes": [
+        "Numerical breakdown.",
+        "Nonfinite candidate.",
+        "Missing candidate.",
+        "Infeasible candidate.",
+        "Explicit work-limit exception without a returned candidate.",
+        "Unverified or invalid direction."
+      ],
+      "required_direction_quality_checks": [
+        "Evaluate the original unscaled F and J.",
+        "Verify finite candidate entries and original residual entries.",
+        "Verify prescribed fixed damage increments.",
+        "Verify damage-increment bounds and the retained damage-increment cap.",
+        "Compute a strictly positive feasible maximum step length.",
+        "Evaluate the true directional derivative of the nonsmooth projection residual.",
+        "Require F^T DF[p] to be finite and strictly negative.",
+        "Require a demonstrable model decrease for an admissible positive step, using the original model and clearly distinguishing the selected linearization from the true directional projection derivative.",
+        "Record selected-model residual norms and genuine normalized backward error as diagnostics.",
+        "Record the returned constrained optimizer status, optimality and termination reason."
+      ],
+      "actual_acceptance_rule": "An inexact direction is only a trial direction. Update the physical diagnostic state only when the shared actual-residual Armijo evaluation confirms a finite, feasible, positive changed state with strict measured merit reduction and the original sufficient-decrease condition.",
+      "root_acceptance_rule": "The original independently reassembled coupled residual must remain strictly below 1e-12. Neither the internal optimizer tolerance nor any inexact-direction criterion replaces this physical root gate.",
+      "exact_newton_rule": "Preserve the exact-Newton backward-error gate for directions actually classified as exact Newton. Do not apply it indiscriminately to an approximate Gauss-Newton direction.",
+      "prohibition": "Do not merely remove the optimizer success check without introducing explicit admissible termination classes and independent direction validation."
+    },
+    "mandatory_durable_progress_fields": [
+      "Current operation ID, task ID, review ID and attempt ID.",
+      "Actual runtime package commit and numerical algorithm reference.",
+      "Diagnostic source SHA-256.",
+      "Actual launch timestamp.",
+      "Stage C entry timestamp and gate result.",
+      "Initial original residual block norms.",
+      "Initial combined residual infinity norm.",
+      "Jacobian dimensions and nonzero count.",
+      "Projection branch counts.",
+      "Actual residual scaling factor.",
+      "Outer iteration identifier.",
+      "Accepted-update count.",
+      "Subproblem identifier and configured numerical-work limits.",
+      "Subproblem start timestamp.",
+      "Counted forward and transpose sparse operator evaluations.",
+      "Available internal TRF and LSMR iteration diagnostics.",
+      "Subproblem elapsed walltime and available CPU time.",
+      "Actual returned solver status and termination reason.",
+      "Available returned candidate quality.",
+      "True directional merit slope.",
+      "Maximum feasible step length.",
+      "Attempted and accepted Armijo trial records.",
+      "Remaining outer, assembly, trial and wall-time allowances.",
+      "Terminal outcome and last completed numerical phase."
+    ],
+    "minimum_targeted_qualification": {
+      "purpose": "Verify the bounded inexact-direction path and observability, not redesign or broadly requalify the complete physical solver.",
+      "proposed_additional_synthetic_invocations": 1,
+      "additional_invocation_authorized_by_this_review": false,
+      "authorization_condition": "Obtain applicable explicit owner authorization for the additional targeted qualification invocation. Do not interpret Decision B as numerical execution permission.",
+      "proposed_wall_limit_seconds": 120,
+      "physical_input_access_permitted": false,
+      "physical_assemblies_permitted": 0,
+      "abaqus_invocations_permitted": 0,
+      "pbs_submissions_permitted": 0,
+      "automatic_retry": false,
+      "required_cases": [
+        {
+          "id": "T42-01",
+          "requirement": "The production direction call uses explicit TRF and LSMR limits rather than max_solves multiplied by ten. The qualification measures the actual configured limits."
+        },
+        {
+          "id": "T42-02",
+          "requirement": "A deterministic self-consistent coupled projection problem near physical residual magnitude exercises an iteration-limited but valid inexact candidate. The same production validation and actual-residual Armijo path accepts a genuinely positive feasible update."
+        },
+        {
+          "id": "T42-03",
+          "requirement": "An iteration-limited non-descent or infeasible candidate is rejected. A nonfinite or missing candidate is rejected."
+        },
+        {
+          "id": "T42-04",
+          "requirement": "An intentionally small operator-evaluation allowance or subproblem deadline terminates the subproblem with a specific recorded work-limit outcome and preserved numerical-work accounting."
+        },
+        {
+          "id": "T42-05",
+          "requirement": "Stage C entry and SUBPROBLEM_ENTERED evidence are durably available before the expensive solver call. The controlled failure path preserves valid progress evidence and terminal classification."
+        },
+        {
+          "id": "T42-06",
+          "requirement": "Reuse the existing manufactured-root acceptance regression and demonstrate strict actual-residual reduction without weakening the final 1e-12 root acceptance gate."
+        }
+      ],
+      "qualification_scope": "One focused invocation covering directly affected tests and the bounded-work cases. Reuse earlier qualification evidence for unaffected functionality.",
+      "previous_synthetic_invocations_consumed": 4,
+      "proposed_cumulative_count_after_authorized_new_qualification": 5
+    },
+    "immutable_reference_inputs": {
+      "historical_abaqus_job": 1427568,
+      "case": 3,
+      "step": 3,
+      "committed_donor_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "load_increment_mm": 5e-11,
+      "donor_state_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "diagnostic_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "committed_history_floor": "H15_IMMUTABLE",
+      "immutable_input_bindings_required": 8
+    },
+    "preserved_scientific_gates": {
+      "stage_a_predecessor_reproduction_required": true,
+      "all_nine_jacobian_blocks_required": true,
+      "diagnostic_combined_residual_strictly_below": 1e-12,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "finite_difference_relative_tolerance": 1e-5,
+      "finite_difference_near_zero_absolute_tolerance": 1e-9,
+      "finite_difference_h_min": 1e-6,
+      "finite_difference_h_max": 0.001,
+      "minimum_passing_step_separation_factor": 2,
+      "exact_newton_backward_error_threshold": 1e-10,
+      "negative_true_directional_merit_slope_required": true,
+      "positive_feasible_step_required": true,
+      "strict_actual_merit_reduction_required": true,
+      "fixed_damage_row_preservation_required": true,
+      "history_irreversibility_required": true,
+      "independent_final_residual_reassembly_required": true,
+      "physical_tolerance_relaxation": false
+    },
+    "future_physical_attempt_limits_subject_to_fresh_owner_authorization_and_decision_a": {
+      "maximum_new_physical_attempts": 1,
+      "maximum_stage_c_solves": 1,
+      "maximum_external_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_outer_nonlinear_iterations": 100,
+      "maximum_direction_subproblem_attempts": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_phase_preflight_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false,
+      "durable_background_execution_required": true,
+      "additional_internal_work_limits_required": true
+    },
+    "current_authorized_preparation_scope": {
+      "source_inspection": true,
+      "minimal_source_correction_preparation": true,
+      "static_verification": true,
+      "new_physical_attempts": 0,
+      "new_physical_assemblies": 0,
+      "new_synthetic_invocations_without_separate_authorization": 0,
+      "new_abaqus_invocations": 0,
+      "new_pbs_submissions": 0
+    },
+    "release_completion_requirements": [
+      "Preserve the Operation 038 and Operation 040 evidence and reservations unchanged.",
+      "Publish the focused bounded-inexact Gauss-Newton numerical correction.",
+      "Publish exact internal TRF, LSMR, operator-evaluation and wall-time limits.",
+      "Demonstrate that valid inexact candidates can reach the original actual-residual acceptance path.",
+      "Demonstrate controlled failure with durable progress evidence.",
+      "Preserve the original physical root threshold and all nine Jacobian verification requirements.",
+      "Reconcile the cumulative qualification and physical-attempt accounting.",
+      "Create a distinct successor operation identity and isolated reservation/output paths.",
+      "Obtain genuine fresh operation-specific owner authorization.",
+      "Publish a fresh commit-pinned Decision A request.",
+      "Do not execute the renewed physical diagnostic before that release is approved."
+    ],
+    "scope_exclusions": [
+      "Do not rerun Operation 040 unchanged.",
+      "Do not merely increase the 1800-second physical wall budget.",
+      "Do not begin a new multilevel trust-region implementation.",
+      "Do not introduce a new full nonlinear optimization framework.",
+      "Do not form dense normal equations.",
+      "Do not undertake another Stage A/B development campaign.",
+      "Do not modify the UEL, constitutive equations or material parameters.",
+      "Do not change the immutable increment-16 displacement target.",
+      "Do not alter the committed H15 floor.",
+      "Do not relax physical acceptance thresholds.",
+      "Do not restart from unaccepted diagnostic arrays.",
+      "Do not reopen Method A optimization or unrelated benchmark work."
+    ],
+    "research_schedule": {
+      "research_freeze": "2026-12-15",
+      "timezone": "Europe/Berlin",
+      "thesis_submission": "2027-01-13",
+      "immediate_milestone": "BOUNDED_DIRECTION_GENERATOR_WITH_DURABLE_PROGRESS",
+      "next_physical_milestone": "RETURN_FIRST_VALID_PHYSICAL_DIRECTION_OR_PRECISE_BOUNDED_SUBPROBLEM_FAILURE",
+      "following_milestone": "FIRST_POSITIVE_FEASIBLE_ACCEPTED_PHYSICAL_COUPLED_UPDATE",
+      "subsequent_milestone": "SIMULTANEOUS_COUPLED_RESIDUAL_CONVERGENCE_BELOW_1E-12",
+      "priority_instruction": "Continue the research campaign. Concentrate the next correction on the demonstrated computational limitation. If the bounded successor cannot return a useful direction, preserve the actual measured numerical obstruction and reassess the method from that evidence rather than automatically increasing iteration allowances."
+    },
+    "terminal_instruction": "Prepare Operation 042 immediately as a focused bounded-inexact Gauss-Newton and observability correction. The background execution infrastructure has now demonstrated its usefulness. The principal remaining issue is numerical work inside direction generation. Do not perform another unchanged physical retry or spend the remaining research period on additional generalized infrastructure. Obtain the necessary targeted qualification authorization, publish the corrected numerical package, and return for fresh Decision A."
+  },
+  "resource_accounting": {
+    "pbs_submission_cap": 142,
+    "cumulative_pbs_submissions": 138,
+    "remaining_arithmetic_pbs_capacity": 4,
+    "remaining_pbs_capacity_authorized_for_use": 0,
+    "operation_038_physical_attempts_consumed": 1,
+    "operation_038_disposition": "EXECUTOR_INTERRUPTED_CONSUMED_NONREPLAYABLE",
+    "operation_040_physical_attempts_consumed": 1,
+    "operation_040_disposition": "TERMINAL_PROCESS_TIMEOUT_CONSUMED",
+    "combined_operation_038_and_040_physical_attempts_consumed": 2,
+    "operation_038_synthetic_invocations_consumed": 4,
+    "operation_040_additional_synthetic_invocations_reported": 0,
+    "operation_040_additional_abaqus_invocations_reported": 0,
+    "operation_040_additional_pbs_submissions": 0,
+    "new_physical_attempts_authorized_by_this_response": 0,
+    "new_synthetic_invocations_authorized_by_this_response": 0,
+    "new_abaqus_invocations_authorized": 0,
+    "new_pbs_submissions_authorized": 0,
+    "automatic_retries_authorized": false
+  },
+  "scientific_claims_permitted": [
+    "The guarded Operation 040 process reached its registered execution deadline and returned a terminal PROCESS_TIMEOUT record.",
+    "The recorded process duration was approximately 1800.40 seconds.",
+    "The published wrapper evidence corroborates successful Stage A and Stage B execution.",
+    "The preserved diagnostic snapshot records 28 preflight iterations and all nine required Jacobian verification blocks.",
+    "All eight recorded immutable input bindings match before and after execution.",
+    "No durable Stage C direction or accepted-update result was preserved.",
+    "The current implementation has insufficiently controlled internal least-squares work and inadequate Stage C progress persistence.",
+    "Physical coupled convergence remains unresolved."
+  ],
+  "scientific_claims_not_permitted": [
+    "The Gauss-Newton method has been proven incapable of producing a feasible physical direction.",
+    "The first LSMR solve is definitively responsible for the complete elapsed runtime.",
+    "Exactly one constrained least-squares invocation occurred.",
+    "Exactly zero actual physical updates occurred.",
+    "The solver exhausted 1990 TRF iterations.",
+    "The solver exhausted its registered assembly or outer nonlinear iteration allowance.",
+    "The internal diagnostic final history-array audit passed.",
+    "A production restart checkpoint has been established.",
+    "Forward crack propagation has been demonstrated.",
+    "Method C is complete."
+  ],
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether explicitly bounded internal sparse least-squares work and independently validated inexact Gauss-Newton directions can produce a positive feasible physical coupled update within the registered execution budget, while preserving the original nonsmooth directional merit and physical equilibrium acceptance gates.",
+    "expected_numerical_result": "Prepare one focused Operation 042 numerical successor implementing independent TRF and LSMR limits, counted sparse operator work, bounded subproblem walltime, an earlier internal work deadline, independently validated inexact-direction acceptance and durable Stage C progress. Preserve both consumed physical attempts and four consumed synthetic invocations. Obtain applicable authorization for at most one targeted qualification invocation, publish exact numerical and runtime identities, and submit a fresh commit-pinned Decision A request. No physical execution, Abaqus invocation or PBS submission is authorized by this Decision B. The subsequent approved physical diagnostic must return a measured usable direction or an explicit bounded subproblem failure rather than another uninformative wall-limit snapshot.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "reviewer_limitations_and_disclosures": [
+    "Both uploaded request copies were byte-identical and were treated as one review transaction.",
+    "The advertised diagnostic snapshot SHA-256 was independently recomputed and matches exactly.",
+    "The terminal wrapper record, terminal reservation, archived approval response, authorization reconciliation and relevant source files were directly inspected.",
+    "The exact terminal process duration and exit status are directly verified as contents of the published wrapper evidence, not independently observed live process measurements.",
+    "The owner authorization reconciliation record was inspected, but the independent reviewer did not observe the external owner confirmation transaction.",
+    "The two physical diagnostic snapshots are byte-identical. Their separate execution provenance depends partly on the respective wrapper records and executor-reported execution history.",
+    "The actual location of the numerical process at termination is unknown. The first large constrained least-squares subproblem is a leading hypothesis, not a directly measured root cause.",
+    "The actual internal TRF and LSMR iterations, accepted-update count and terminal CPU cost are missing.",
+    "The proposed TRF, LSMR, operator-evaluation, subproblem-time and optimizer-tolerance parameters are reviewer-selected initial experimental controls. They have not been established as optimal or validated on this physical discretization.",
+    "The proposed inexact-direction strategy changes internal numerical direction-generation requirements, not the physical residual or equilibrium acceptance threshold.",
+    "The installed SciPy version and actual Windows runtime behavior must be verified by the executor before the successor numerical release.",
+    "No repository writes, bridge invocations, numerical test executions, physical simulations or job submissions were performed by this reviewer."
+  ],
+  "final_disposition": "APPROVE Decision B for the bounded Operation 040 wall-limit record only. Durable background execution is no longer the primary blocker. The existing Gauss-Newton implementation failed to deliver a durable Stage C result within its registered 1800-second process lifetime. Its internal constrained least-squares work and numerical observability must now be corrected. Continue with one narrowly scoped bounded-inexact Gauss-Newton successor, rather than repeating the unchanged solver or increasing the wall budget. Preserve the physical equations, immutable inputs and strict 1e-12 equilibrium gate. Operation 038 and Operation 040 are both consumed. Fresh authorization and Decision A remain mandatory before another physical attempt. PBS accounting remains 138/142. Research remains active until 15 December 2026. Master goal OPEN. Finished."
+}
