@@ -1,0 +1,32 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-038-RELEASE5-20261212-001",
+  "task_id": "METHOD-C-CASE3-GLOBALIZED-NEWTON-CONVERGENCE-20261212-038",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A (Op038 RELEASE5): prospective trial-budget fix only — approve the single guarded Stage C attempt",
+  "commit_sha": "d6997b4d8c7b86829184f3b35be531252c079eee",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's MASTER GOAL REOPENING directive (2026-12-12, freeze 2026-12-15).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the production-wired Gauss-Newton direction with shared actual-residual Armijo acceptance (now prospectively budget-capped) produces accepted coupled updates toward simultaneous 1e-12 convergence at increment 16.",
+    "expected_numerical_result": "Exactly one guarded Stage C attempt (<=1800s, <=2000 assemblies, <=100 its, <=200 subproblem attempts, <=1000 total trials enforced prospectively, 0 Abaqus/PBS): COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE or faithfully measured bounded failure, then decision-B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/d6997b4d8c7b86829184f3b35be531252c079eee/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "12E375FB0328D39A8BE709636E13225F46BEC8B248981794FC644CCC579BA68D", "commit": "d6997b4d8c7b86829184f3b35be531252c079eee"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cf83541a7d9c1646b8cd807097f4c100deb2c583/project_coordination/local_execution/method_c_case3_local_stagec_20261212_038.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_038.release-manifest.json", "sha256": "C901521B65D54612C31F497FCDD4B7A99862FDAD63FFE449E1DC8175DA52E101", "commit": "cf83541a7d9c1646b8cd807097f4c100deb2c583"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cf83541a7d9c1646b8cd807097f4c100deb2c583/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "2CDCFE40274BB20272AE24D19252FBD12F8DF06B5A8D78D8E180F4997BAF79CF", "commit": "cf83541a7d9c1646b8cd807097f4c100deb2c583"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-038-RELEASE4-20261212-001 (REJECT solely for retrospective total-trial check; numerical integration accepted). This RELEASE5 changes only that control flow. Preserved unmodified.",
+  "results": "Single control-flow correction at d6997b4d8 (git-show verified): remaining trial allowance computed BEFORE armijo_acceptance; _allowed_trials = min(per-iteration cap, remaining total); zero remaining fails closed before any trial; post-hoc check retained as defensive assertion only. No numerical algorithm, tolerance, or physics change; py_compile PASS; no new synthetic invocation consumed for this control-flow-only fix (cumulative op038 invocations remain 4: 51p/56p/59p/59p at their respective commits). Binding RELEASE5 consistent (runtime C901521B..., expiry 2026-12-15; Approve placeholder unbound).",
+  "request": "Decision A ONLY: approve exactly one bounded real-input guarded local Stage C coupled-equilibrium attempt on the unchanged increment-16 target at corrected commit d6997b4d8 via Invoke-Mode1LocalStageABFromManifest (operation method_c_case3_local_stagec_20261212_038), limits <=1800s, <=2000 assemblies, <=100 iterations, <=200 subproblem attempts, <=20 trials/it, <=1000 total trials prospectively enforced, <=500 phase its batch 128, <=512 candidates, 0 Abaqus, 0 PBS, automatic_retry=false, after binding this APPROVE hash and mandatory prelaunch authentication. Decisions B/C NOT requested.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
