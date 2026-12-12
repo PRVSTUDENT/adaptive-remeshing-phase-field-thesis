@@ -1,0 +1,19 @@
+{
+  "record_type": "OP053_RELEASE10D_QUALIFICATION_RESULT",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "numerical_package_commit": "4084def36384d02ce37b39a433022c702425f051",
+  "bindings_commit": "396f2662c",
+  "decision_b_reject_sha256": "D29AB076F39E46E0F486E78EF88BEF3757B4236306E72BB72DFAA756AA28AAC6",
+  "command": "python -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+  "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+  "result": "1 failed, 36 passed in 2.10s",
+  "failed_test": "test_OP053R10_pdas_direction_descent_and_equivalence",
+  "failure_detail": "Projection-residual assertion failed: max|F[nu+npd:]+proj| = 44.89 (indices 0,1 = 44.89/18.97; indices 2,3,4 = 0). Mechanical+stationarity assertion r[:nu+npd] PASSED. Indices 0,1 are exact switches kept inactive by strict membership: PDAS solves inactive stationarity with dlam=-lambda, giving true directional projection derivative != -F_proj on those rows (inactive projection residual is the complementarity gap, not a solved equation). Whether this indicates helper inconsistency vs test over-assertion (projection rows for inactive switches need not vanish) requires reviewer adjudication; no code changed after run.",
+  "exit_code": 1,
+  "invocations_consumed": 1,
+  "recorded_at_utc": "2026-12-12T20:35:00Z",
+  "conditions": "Amended successor fresh qualification per Decision B D29AB076. Physical NOT executed (FAIL gate). Zero assemblies/Abaqus/PBS.",
+  "physical_attempt_executed": false,
+  "abaqus": 0,
+  "pbs": 0
+}
