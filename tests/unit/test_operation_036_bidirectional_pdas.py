@@ -7,7 +7,8 @@ from scipy import sparse
 
 from scripts.validation.reduced_space_pdas_newton import (
     reduced_kkt_solve_full, correct_active_set, feasible_step_length,
-    directional_projection_deriv, full_backward_error, stage_c_entry_authorized)
+    directional_projection_deriv, full_backward_error, stage_c_entry_authorized,
+    reconstruct_prescribed_increments, exact_switch_consistency)
 
 
 def _blocks(seed=111):
@@ -111,6 +112,57 @@ def test_T36_09_finite_step_policy():
     assert np.isinf(amax) and amax > 0  # +inf sentinel only
     amax2, blk2 = feasible_step_length(np.array([0.0, 0.5]), np.array([-1.0, 0.0]), lo, up)
     assert amax2 == 0.0 and blk2 == 0
+
+
+def test_T36R_strict_active_increments_retained():
+    # R36A-02/T36R-01..03: strict lower/upper rows RETAIN nonzero prescribed
+    # increments after an unrelated exact-switch change (production helper).
+    lo = np.zeros(6); up = np.ones(6)
+    d = np.array([0.3, 0.7, 0.5, 0.5, 0.5, 0.5])
+    lam = np.array([-0.5, 0.5, 0.0, 0.0, 0.0, 0.0])   # z: -0.2 strict-lo, 1.2 strict-up, .5,.5,.5,.5
+    z = d + lam
+    fixed = np.zeros(6, bool)
+    act = np.array([0, 1])  # strict lower + strict upper active
+    dd_A, mask = reconstruct_prescribed_increments(d, z, lo, up, fixed, act)
+    assert np.allclose(dd_A[0], -0.3) and np.allclose(dd_A[1], 0.3)  # bound-restoration increments retained
+    # Unrelated exact-switch change elsewhere leaves them untouched:
+    dd2 = np.zeros(6); dd2[4] = -0.4            # row4 exact switch (z=0.5? make exact)
+    z2 = z.copy(); z2[4] = 0.0
+    new_idx, diag = correct_active_set(dd2, np.zeros(6), z2, lo, up, fixed, act)
+    dd_A2, _ = reconstruct_prescribed_increments(d, z2, lo, up, fixed, new_idx)
+    assert np.allclose(dd_A2[0], -0.3) and np.allclose(dd_A2[1], 0.3)
+
+
+def test_T36R_mandatory_release_then_feasible():
+    # Deterministic coupled fixture (seed 139, offline-verified): row0 starts
+    # active+inconsistent -> release REQUIRED -> recompute consistent+feasible.
+    # The old add-only strategy cannot release and fails this fixture.
+    Kuu, Kud, Kdu, Kdd, nu, npd = _blocks(139)
+    lo = np.zeros(npd); up = np.ones(npd)
+    d = np.full(npd, 0.5); d[0] = 0.0
+    lam = np.zeros(npd); z = d + lam
+    rng = np.random.default_rng(1139)
+    Ru = rng.standard_normal(nu); Rd = rng.standard_normal(npd)
+    act = np.array([0]); seen = set(); released = False; resolved = False
+    for _it in range(21):
+        sig = tuple(int(v) for v in act)
+        assert sig not in seen, 'active-set cycle in fixture'
+        seen.add(sig)
+        dd_A = np.zeros(npd)
+        if act.size:
+            dd_A[act] = np.where(z[act] == up[act], up[act], lo[act]) - d[act]
+        du, dd, dlam, _ = reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd, lam, act, dd_A)
+        ok, _bad = exact_switch_consistency(dd, dlam, z, lo, up, np.zeros(npd, bool), act)
+        amax, _blk = feasible_step_length(d, dd, lo, up)
+        if ok and (amax > 0 or np.isinf(amax)):
+            resolved = True
+            break
+        act, diag = correct_active_set(dd, dlam, z, lo, up, np.zeros(npd, bool), act)
+        if diag['release_count'] > 0:
+            released = True
+        assert diag['changed']
+    assert released, 'fixture must exercise an actual release'
+    assert resolved, 'corrected path must reach consistent feasible direction'
 
 
 def test_T36_10_entry_predicate_exclusive():
