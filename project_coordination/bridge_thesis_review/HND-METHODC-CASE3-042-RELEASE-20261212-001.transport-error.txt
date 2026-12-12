@@ -1,0 +1,17 @@
+Operation 042 Decision A transport record (2026-12-12).
+
+Transaction HND-METHODC-CASE3-042-RELEASE-20261212-001 was dispatched once
+through the guarded bridge wrapper (DryRun OK, 19269 chars). The wrapper
+watcher exited with code 1 and an empty log before a ChatGPT response was
+captured. The PAD archive contains the transaction with status=ERROR,
+error=RESPONSE_WATCH_CANCELLED, response_chars=0 (copied_at
+2026-12-12T10:42:31.613Z).
+
+This is NOT an approval. No response was fabricated, no binding hash was
+pinned, and no physical Op042 attempt was launched. The ERROR envelope was
+consumed (bridge_response.ready removed after recording; archive preserved).
+
+Blocker/resume condition: one fresh guarded dispatch of the same request
+content under a new distinct correlation ID after confirming PAD/composer
+readiness and uninterrupted watcher lifetime. The numerical package
+(53aaeca92) and release package (984fdb94c) are unchanged by this blocker.
