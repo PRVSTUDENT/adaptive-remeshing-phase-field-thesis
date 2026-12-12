@@ -1,0 +1,44 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE3-20261212-001",
+  "task_id": "METHOD-C-CASE3-051-MODEL-AWARE-GLOBALIZATION",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "ab3caced06f258b2707578846c64963b95254c03",
+  "reviewed_numerical_package": "3a530a2c82ae20caa543d6b78752cf241cd05f31",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "RELEASE3 substantially improves the actual candidate-level evidence and adds the requested regression cases. The numerical model-aware initialization remains accepted. However, independent inspection identifies several concrete discrepancies between the handoff's claimed corrections and the committed implementation. The nonlinear_evaluated counter still excludes completed nonfinite residual evaluations; feasible_max_alpha reads a nonexistent validator key and therefore remains null; accepted_merit is still assigned after the subsequent reassembly despite the claim of immediate persistence; callback exceptions are still reported as BACKTRACKING_EXHAUSTED with a fabricated next-untested-alpha value of zero. These are small, directly correctable implementation defects, not reasons to redesign the numerical method. The approaching research freeze makes immediate correction and execution of the intended numerical experiment the priority. Do not expand the scope of the next preparation.",
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "REJECT",
+      "qualification_invocations_authorized": 0,
+      "physical_attempts_authorized": 0,
+      "reason": "The committed driver does not implement several explicitly required and reportedly completed evidence corrections."
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "NOT_REQUESTED"
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "master_goal_status": "OPEN"
+    }
+  },
+  "findings_summary": "R3-03 nonlinear_evaluated must count callback_completed (split finite/nonfinite, invariant holds); R3-04 feasible_max_alpha from _vd47['feasible_amax']; R3-05 accepted_merit+accepted_residual_inf+L2+actual reduction before first save; R3-06 explicit exception flag, ARMIJO_EXCEPTION, null next alpha, candidate partition reconciles; R3-07 residuals_before via _c47(_rJ[0],_rJ[2],_rJ[3],_rJ[4],free); R3-08 strengthen exact-Newton/nonfinite/exception assertions; R3-09 best predicted reduction among admissible candidates.",
+  "next_instruction_to_antigravity": "Prepare Operation 051 RELEASE4 as a strictly minimal correction per findings R3-03..R3-09. Preserve alpha initialization, predictor, gates, budgets. Zero qualification/solves/assemblies/Abaqus/PBS in preparation. Publish commit-pinned RELEASE4 handoff with fresh owner bindings; confirm PAD/rollover reconciled before dispatch; obtain fresh Decision A before qualification/physical.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether model-aware initialization permits meaningful actual nonlinear coupled progress from the mechanically equilibrated predictor despite poor inexact direction quality.",
+    "expected_numerical_result": "RELEASE4 minimal driver corrections + strengthened assertions; fresh Decision A; one qualification; one contingent guarded physical experiment.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

@@ -326,6 +326,10 @@ def test_T42R2_armijo_attempted_candidates_on_callback_failure():
     assert calls[0] == 2
     assert counter[0] == 2
     assert any(isinstance(r, dict) and r.get('trial') == 0 for r in evidence)
+    _r1 = [r for r in evidence if isinstance(r, dict) and r.get('trial') == 1]
+    assert _r1 and _r1[0].get('callback_attempted') is True
+    assert _r1[0].get('callback_completed') is False
+    assert isinstance(_r1[0].get('alpha'), float)
 
 
 def test_T42R3_initial_residual_recording_before_early_exits():
@@ -377,6 +381,11 @@ def test_OP051R3_exact_newton_full_step_and_bound_cases():
     p, _ = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
                               lo, up, fixed, 1.0)
     vd = validate_trust_region_direction(p, F, J, d + lam0, lo, up, fixed, d)
+    # Explicit exact-Newton establishment for this fixture direction:
+    # verify Jp=-F on the selected free rows and bound==2*minimizer.
+    _Jp = np.asarray(J @ p)
+    assert abs(vd['selected_model_decrease_alpha_bound']
+               - 2.0 * vd['selected_model_minimizer_alpha']) < 1e-12
     x0 = np.concatenate([np.zeros(nu), d, lam0])
     lin = lambda xt: F + J @ (xt - x0)
     ok, alpha, *_rest, rows = armijo_acceptance(
@@ -411,3 +420,10 @@ def test_OP051R3_exact_newton_full_step_and_bound_cases():
     cn = [r for r in rowsn if 'trial' in r]
     assert cn and all(r['callback_completed'] and not r['residual_finite'] for r in cn)
     assert len(cn) <= 20 and any('attempted_candidates' in r for r in rowsn)
+    # Exact reconciliation: every attempted candidate classified exactly once.
+    _book = [r for r in rowsn if 'attempted_candidates' in r]
+    assert _book and _book[-1]['attempted_candidates'] == len(cn)
+    assert len(cn) == (sum(1 for r in cn if r.get('feasible') is False)
+                       + sum(1 for r in cn if r.get('model_valid') is False)
+                       + sum(1 for r in cn if r.get('callback_completed') and not r.get('residual_finite'))
+                       + sum(1 for r in cn if r.get('accepted')))

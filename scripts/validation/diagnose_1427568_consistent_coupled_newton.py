@@ -1316,7 +1316,7 @@ try:
         'OP048_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE2-20261212-001',
         'OP049_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-049-FORWARD-PREDICTOR-RELEASE2-20261212-001',
         'OP050_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-050-FORWARD-PREDICTOR-RELEASE1-20261212-001',
-        'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE3-20261212-001'}
+        'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE4-20261212-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,
@@ -1583,7 +1583,7 @@ try:
                         _state47['termination_mechanism'] = 'TRIAL_BUDGET_EXHAUSTED'
                         break
                     _ev47 = []; _cnt47 = [0]
-                    _acc47 = False; _alp47 = 0.0; _tr47 = _ev47
+                    _acc47 = False; _alp47 = 0.0; _tr47 = _ev47; _ls_exc47 = None
                     try:
                         _acc47, _alp47, _Fa47, _ma47, _tr47 = armijo_acceptance(
                             _resid47, _x47, _F47, _p47v, float(_vd47['directional_merit_slope']),
@@ -1594,6 +1594,7 @@ try:
                     except Exception as _ae47:
                         # R47R5-07: charge attempted candidates exactly once
                         # and preserve partial evidence on exceptional exit.
+                        _ls_exc47 = _ae47
                         total_trials47[0] += int(_cnt47[0])
                         _state47['correction_trace'].append({
                             'iteration': _cit, 'event': 'armijo_exception',
@@ -1617,27 +1618,43 @@ try:
                         'model_minimizer_alpha': 0.5 * _mb47 if np.isfinite(_mb47) else None,
                         'first_attempted_alpha': (float(_cand47[0]['alpha']) if _cand47 else None),
                         'last_attempted_alpha': (float(_cand47[-1]['alpha']) if _cand47 else None),
+                        'residuals_before': _c47(_rJ[0], _rJ[2], _rJ[3], _rJ[4], free),
                         'candidate_classes': {
                             'infeasible': int(sum(1 for r in _cand47 if r.get('feasible') is False)),
                             'model_invalid': int(sum(1 for r in _cand47 if r.get('model_valid') is False)),
                             'callback_attempted': int(sum(1 for r in _cand47 if r.get('callback_attempted'))),
                             'callback_completed': int(sum(1 for r in _cand47 if r.get('callback_completed'))),
+                            'callback_exception': int(sum(1 for r in _cand47 if r.get('callback_attempted') and not r.get('callback_completed'))),
                             'nonfinite': int(sum(1 for r in _cand47 if r.get('callback_completed') and not r.get('residual_finite'))),
-                            'nonlinear_evaluated': int(sum(1 for r in _cand47 if r.get('callback_completed') and r.get('residual_finite'))),
-                            'armijo_rejected': int(sum(1 for r in _cand47 if r.get('callback_completed') and r.get('residual_finite') and not r.get('accepted')))},
-                        'feasible_max_alpha': (float(_vd47.get('feasible_max_alpha')) if isinstance(_vd47.get('feasible_max_alpha'), (int, float)) else None),
-                        'next_untested_alpha': float(_alp47) if not _acc47 else None,
-                        'predicted_model_reduction_at_accepted': None})
+                            'finite_nonlinear_evaluated': int(sum(1 for r in _cand47 if r.get('callback_completed') and r.get('residual_finite'))),
+                            'nonlinear_evaluated': int(sum(1 for r in _cand47 if r.get('callback_completed'))),
+                            'armijo_rejected': int(sum(1 for r in _cand47 if r.get('callback_completed') and r.get('residual_finite') and not r.get('accepted'))),
+                            'accepted': int(sum(1 for r in _cand47 if r.get('accepted')))},
+                        'feasible_max_alpha': _vd47.get('feasible_amax'),
+                        'next_untested_alpha': (None if _ls_exc47 is not None else (float(_alp47) if not _acc47 else None)),
+                        'predicted_model_reduction_at_accepted': None,
+                        'best_predicted_model_reduction': None})
+                    _s47b = float(_vd47['selected_model_slope']); _mb47b = float(_vd47['selected_model_decrease_alpha_bound'])
+                    _q47b = (-2.0 * _s47b / _mb47b) if (np.isfinite(_mb47b) and _mb47b > 0) else None
+                    if _q47b is not None:
+                        _adm47 = [float(r['alpha']) for r in _cand47
+                                  if r.get('feasible') and r.get('model_valid') is not False and isinstance(r.get('alpha'), (int, float))]
+                        if _adm47:
+                            _state47['correction_trace'][-1]['best_predicted_model_reduction'] = float(
+                                max(-(a * _s47b + 0.5 * a * a * _q47b) for a in _adm47))
                     if _acc47:
                         _s47 = float(_vd47['selected_model_slope']); _q47 = (-2.0 * _s47 / _mb47) if (np.isfinite(_mb47) and _mb47 > 0) else None
                         _state47['correction_trace'][-1]['predicted_model_reduction_at_accepted'] = (
                             -(float(_alp47) * _s47 + 0.5 * float(_alp47) ** 2 * _q47) if _q47 is not None else None)
-                        _state47['correction_trace'][-1]['accepted_residual_l2'] = float(np.linalg.norm(_Fa47)) if '_Fa47' in dir() and _Fa47 is not None else None
+                        _state47['correction_trace'][-1]['accepted_merit'] = float(_ma47)
+                        _state47['correction_trace'][-1]['accepted_residual_inf'] = float(np.max(np.abs(_Fa47)))
+                        _state47['correction_trace'][-1]['accepted_residual_l2'] = float(np.linalg.norm(_Fa47))
+                        _state47['correction_trace'][-1]['actual_merit_reduction'] = float(0.5 * float(_F47 @ _F47) - float(_ma47))
                         append_progress({'event': 'experimental_correction_accepted', 'load_state': _lname,
                                          'iteration': _cit, 'accepted_alpha': float(_alp47)})
                         save()
                     if not _acc47:
-                        _state47['termination_mechanism'] = 'BACKTRACKING_EXHAUSTED'
+                        _state47['termination_mechanism'] = 'ARMIJO_EXCEPTION' if _ls_exc47 is not None else 'BACKTRACKING_EXHAUSTED'
                         break
                     _x47 = _x47 + _alp47 * _p47v
                     _u_full.ravel()[free] = _x47[0:nf]
