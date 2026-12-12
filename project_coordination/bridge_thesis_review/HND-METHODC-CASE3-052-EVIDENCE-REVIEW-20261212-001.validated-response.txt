@@ -1,0 +1,641 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-052-EVIDENCE-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-052-COLUMN-SCALED-DIRECTION",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "12f1192d5ae322143360a0d0aaf5859c5253f5f0",
+  "executed_numerical_package": "7c2bcf4b53f14ea6fc82c2a5f3e3776075567b5f",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE Operation 052 as a scientifically useful bounded partial result with unsuccessful forward coupled convergence. Independent inspection confirms that objective-preserving column scaling substantially accelerated the initial nonlinear residual reduction: two accepted corrections reduced the combined infinity norm by 32.3027%, exceeding the 28.6111% reduction achieved by Operation 051 after 100 corrections. The first scaled direction also substantially improved the original-coordinate linearized model residual. However, the third scaled TRF/LSMR direction had a positive selected-model directional slope and was correctly rejected before nonlinear trial evaluation. Neither a smaller positive step nor additional backtracking can repair a direction with positive selected-model slope. The next intervention should therefore safeguard direction generation, not modify globalization or relax physical acceptance. Preserve column scaling and introduce one bounded, feasible projected-gradient/Cauchy fallback for a finite scaled direction that fails the descent test. The fallback must independently satisfy the unchanged selected-model and true directional descent requirements, followed by the existing actual-residual Armijo test. The exact cause of the third-direction failure remains unresolved because its solver diagnostics were not retained. Prepare Operation 053 as a focused successor, without reopening the physical formulation or execution infrastructure.",
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "NOT_REQUESTED",
+      "new_qualification_invocations_authorized": 0,
+      "new_physical_attempts_authorized": 0,
+      "new_Abaqus_invocations_authorized": 0,
+      "new_PBS_submissions_authorized": 0
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "APPROVE",
+      "acceptance_scope": "BOUNDED_PARTIAL_NUMERICAL_RESULT_WITH_DESCENT_VALIDATION_FAILURE",
+      "historical_experimental_equilibrium": "ACCEPTED",
+      "forward_mechanical_predictor": "ACCEPTED_AS_INTERMEDIATE_RESULT",
+      "column_scaling_initial_effectiveness": "EMPIRICALLY_SUPPORTED_FOR_TESTED_CASE",
+      "column_scaling_robust_convergence": "NOT_ESTABLISHED",
+      "forward_coupled_equilibrium": "NOT_ACCEPTED",
+      "production_restart": "NOT_AUTHORIZED",
+      "crack_propagation": "NOT_ESTABLISHED"
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "reason": "The meaningful forward coupled equilibrium, physical acceptance, authenticated crack propagation and repeated adaptive remesh-transfer-continuation requirements remain unsatisfied."
+    }
+  },
+  "independently_inspected_artifacts": [
+    {
+      "path": "results/validation/evidence_stagec_20261212_052_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+      "verification": "DIRECTLY_VERIFIED_COMMITTED_CONTENT",
+      "declared_sha256": "BAB8E43C215CD9D57EE0CDC824816599E8DC29051F6237EE1C72E3E8DE027408"
+    },
+    {
+      "path": "results/validation/evidence_stagec_20261212_052_guarded/terminal_evidence.json",
+      "verification": "DIRECTLY_VERIFIED_COMMITTED_CONTENT"
+    },
+    {
+      "path": "results/validation/evidence_stagec_20261212_052_guarded/reservation_TERMINAL.json",
+      "verification": "DIRECTLY_VERIFIED_COMMITTED_CONTENT"
+    },
+    {
+      "path": "project_coordination/bridge_thesis_review/OP052_QUALIFICATION_RESULT_20261212.json",
+      "verification": "DIRECTLY_VERIFIED_COMMITTED_SUMMARY"
+    },
+    {
+      "path": "scripts/validation/reduced_space_pdas_newton.py",
+      "relevant_lines": "289-373, 640-748",
+      "verification": "DIRECTLY_VERIFIED"
+    },
+    {
+      "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "relevant_lines": "1521-1590",
+      "verification": "DIRECTLY_VERIFIED"
+    }
+  ],
+  "commit_comparison": {
+    "base": "902305541c166d9857e48f79e6e01abbe14b1a0d",
+    "head": "12f1192d5ae322143360a0d0aaf5859c5253f5f0",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "changed_files": 6,
+    "numerical_solver_modified_after_approval": false,
+    "diagnostic_driver_modified_after_approval": false,
+    "qualification_tests_modified_after_approval": false,
+    "wrapper_additions": 1,
+    "wrapper_deletions": 1,
+    "verification": "DIRECTLY_VERIFIED"
+  },
+  "findings": [
+    {
+      "id": "OP052-B-01",
+      "severity": "MAJOR",
+      "status": "QUALIFICATION_RECORDED_PASS",
+      "verification": "DIRECTLY_VERIFIED_COMMITTED_RECORD",
+      "tests_passed": 32,
+      "elapsed_seconds": 2.07,
+      "exit_code": 0,
+      "qualification_invocations_consumed": 1,
+      "cumulative_synthetic_invocations": 13,
+      "finding": "The qualification summary reports that the complete registered suite, including the new column-scaling comparison, passed for the exact approved numerical package.",
+      "limitation": "The original complete pytest output was not independently inspected. Previously disclosed gaps in scaled fixed-variable, zero-column and exact-Newton regression coverage remain.",
+      "disposition": "Preserve the consumed qualification. Do not rerun Operation 052."
+    },
+    {
+      "id": "OP052-B-02",
+      "severity": "MAJOR",
+      "status": "HISTORICAL_EXPERIMENTAL_EQUILIBRIUM_REPRODUCED",
+      "verification": "DIRECTLY_VERIFIED_NUMERICAL_RECORD",
+      "historical_target_u2_mm": 0.04625080951092959,
+      "residuals": {
+        "mechanical_inf": 6.003444269486735e-15,
+        "phase_stationarity_inf": 1.830975343364839e-12,
+        "projection_inf": 9.999956073472867e-11,
+        "combined_inf": 9.999956073472867e-11
+      },
+      "repeatability_evaluations_passed": 3,
+      "strict_1e-12_pass": false,
+      "intermediate_1e-11_pass": false,
+      "experimental_1e-10_pass": true,
+      "audit_time_residual_pass": true,
+      "physical_audit_pass": true,
+      "reaction_force_kN": 3.0633873260802567,
+      "elastic_energy_kNmm": 0.07084207183836691,
+      "fracture_energy_kNmm": 0.014898427381153784,
+      "total_energy_kNmm": 0.08574049921952069,
+      "minimum_damage_change_vs_reference": 0,
+      "maximum_damage_change_vs_reference": 1.8816059821347153e-12,
+      "feasibility_violation": 0,
+      "external_work_evidence_complete": false,
+      "recorded_snapshot_sha256": "9901DA271F0616262D29C338021B6EFA2416EC0CB80BA51E8CD2BFE272949EBC",
+      "finding": "The historical experimental equilibrium and its physical audit are reproduced in the committed record.",
+      "limitation": "Matching recorded snapshot hashes support reproducibility but the raw NPZ bytes were not independently inspected. Endpoint energy consistency is not a complete external-work energy balance."
+    },
+    {
+      "id": "OP052-B-03",
+      "severity": "MAJOR",
+      "status": "FORWARD_MECHANICAL_PREDICTOR_REPRODUCED",
+      "verification": "DIRECTLY_VERIFIED_NUMERICAL_RECORD",
+      "forward_target_u2_mm": 0.04635080946092959,
+      "predictor_iterations": 2,
+      "before": {
+        "mechanical_inf": 0.025349300175965477,
+        "phase_stationarity_inf": 1.524315327823703e-5,
+        "projection_inf": 9.999956073472867e-11,
+        "combined_inf": 0.025349300175965477
+      },
+      "after": {
+        "mechanical_inf": 6.7307270867900115e-15,
+        "phase_stationarity_inf": 1.9394332621341173e-6,
+        "projection_inf": 9.999956073472867e-11,
+        "combined_inf": 1.9394332621341173e-6
+      },
+      "finding": "The initial forward state agrees with Operation 051. This establishes a suitable matched starting point for comparison of the two direction-generation interventions.",
+      "disposition": "Preserve the mechanical predictor unchanged."
+    },
+    {
+      "id": "OP052-B-04",
+      "severity": "MAJOR",
+      "status": "JACOBIAN_COLUMN_DISPARITY_DIRECTLY_OBSERVED",
+      "verification": "DIRECTLY_VERIFIED_AND_RECOMPUTED",
+      "first_scaled_subproblem": {
+        "minimum_column_norm": 267.55204232949495,
+        "maximum_column_norm": 1020068831.4794236,
+        "maximum_to_minimum_column_norm_ratio": 3812599.681908581,
+        "mechanical_column_norm_median": 287719844.0167037,
+        "phase_column_norm_median": 1541.5243588827475,
+        "multiplier_column_norm_median": 729189.0832154338,
+        "mechanical_to_phase_median_ratio": 186646.316912718,
+        "minimum_scale_factor": 9.803260026577642e-10,
+        "maximum_scale_factor": 0.003737590605899703,
+        "transformed_column_norm_median": 1,
+        "zero_column_count": 0,
+        "nonfinite_norm_count": 0,
+        "clipped_column_count": 0
+      },
+      "finding": "The original normalized Jacobian columns exhibit substantial magnitude disparity. Positive diagonal scaling was enabled and produced a transformed median column norm of one without recorded clipping or safeguards in either accepted correction.",
+      "interpretation": "This directly establishes substantial column-norm imbalance, but not the full matrix condition number or proof that column disparity is the sole source of convergence difficulty."
+    },
+    {
+      "id": "OP052-B-05",
+      "severity": "MAJOR",
+      "status": "INITIAL_SCALED_DIRECTION_QUALITY_SUBSTANTIALLY_IMPROVED",
+      "verification": "DIRECTLY_VERIFIED_COMPARATIVE_NUMERICAL_RECORD",
+      "first_direction_comparison": {
+        "Op051_original_coordinate_model_residual_inf": 0.02497615796595487,
+        "Op052_original_coordinate_model_residual_inf": 2.428759501010239e-6,
+        "Op051_model_backward_error": 0.00023023787424842466,
+        "Op052_model_backward_error": 1.522190512689018e-6,
+        "Op051_accepted_alpha": 3.7229051663910964e-8,
+        "Op052_accepted_alpha": 0.3520429004667796,
+        "Op051_actual_merit_reduction": 1.1291419594432919e-15,
+        "Op052_actual_merit_reduction": 2.0215963359203722e-11,
+        "Op051_operator_evaluations": 2264,
+        "Op052_operator_evaluations": 2304
+      },
+      "finding": "At nearly identical first-subproblem operator work, column scaling produced a much smaller original-coordinate linearized residual and a substantially more effective admissible nonlinear correction.",
+      "interpretation": "Positive evidence supports column scaling for improving initial direction quality in this tested configuration. Scaled and unscaled solver-coordinate optimality values must not be directly compared.",
+      "disposition": "Retain the Operation 052 scaling intervention."
+    },
+    {
+      "id": "OP052-B-06",
+      "severity": "MAJOR",
+      "status": "TWO_EFFECTIVE_NONLINEAR_CORRECTIONS_VERIFIED",
+      "verification": "DIRECTLY_VERIFIED_AND_RECOMPUTED",
+      "corrections": [
+        {
+          "iteration": 1,
+          "solver_status": 0,
+          "inexact": true,
+          "operator_evaluations": 2304,
+          "selected_model_slope": -1.0272236157325163e-10,
+          "true_directional_slope": -1.0272236157325163e-10,
+          "accepted_alpha": 0.3520429004667796,
+          "model_alpha_bound": 0.7040858009335592,
+          "predicted_merit_reduction": 1.808133905552238e-11,
+          "actual_merit_reduction": 2.0215963359203722e-11,
+          "combined_inf_after": 1.4827638702066257e-6,
+          "combined_inf_reduction_percent": 23.546538096648963
+        },
+        {
+          "iteration": 2,
+          "solver_status": 0,
+          "inexact": true,
+          "operator_evaluations": 2304,
+          "selected_model_slope": -2.08583065554352e-11,
+          "true_directional_slope": -2.08583065554352e-11,
+          "accepted_alpha": 0.19264642756817013,
+          "model_alpha_bound": 0.38529285513634026,
+          "predicted_merit_reduction": 2.009139121513167e-12,
+          "actual_merit_reduction": 2.0215275070474717e-12,
+          "combined_inf_after": 1.312943048863086e-6,
+          "combined_inf_reduction_percent": 11.452991589272731
+        }
+      ],
+      "candidate_accounting": {
+        "attempted_candidates": 2,
+        "completed_nonlinear_evaluations": 2,
+        "accepted": 2,
+        "infeasible": 0,
+        "model_invalid": 0,
+        "callback_exception": 0,
+        "nonfinite": 0,
+        "armijo_rejected": 0,
+        "candidate_partition_reconciled": true
+      },
+      "finding": "Both accepted corrections used the intended model-aware initialization, satisfied recorded strict merit reduction and the Armijo inequality, and required exactly one nonlinear candidate evaluation each.",
+      "restriction": "The third rejected direction is a direction-validation failure, not a third Armijo candidate."
+    },
+    {
+      "id": "OP052-B-07",
+      "severity": "MAJOR",
+      "status": "INITIAL_CONVERGENCE_ACCELERATION_ESTABLISHED",
+      "verification": "DIRECTLY_VERIFIED_AND_RECOMPUTED",
+      "comparison": {
+        "initial_combined_inf": 1.9394332621341173e-6,
+        "Op051_combined_inf_after_two_corrections": 1.9285552896779783e-6,
+        "Op051_reduction_after_two_corrections_percent": 0.5608840824029682,
+        "Op051_combined_inf_after_100_corrections": 1.3845405410578306e-6,
+        "Op051_reduction_after_100_corrections_percent": 28.61107581839103,
+        "Op052_combined_inf_after_two_corrections": 1.312943048863086e-6,
+        "Op052_reduction_after_two_corrections_percent": 32.30274665814758,
+        "Op052_initial_merit": 6.643224625968777e-11,
+        "Op052_merit_after_two_corrections": 4.419475539343658e-11,
+        "Op052_merit_reduction_percent": 33.47394092218929,
+        "Op052_residual_below_Op051_final_percent": 5.171209514749342,
+        "Op052_final_recorded_residual_to_experimental_threshold": 13129.43048863086
+      },
+      "finding": "Operation 052 achieves a lower combined residual after two accepted corrections than Operation 051 achieves after 100. However, Operation 051 achieved a lower final merit, and Operation 052 stopped prematurely.",
+      "interpretation": "Initial convergence acceleration is established. Overall convergence superiority, robustness and attainment of equilibrium are not established."
+    },
+    {
+      "id": "OP052-B-08",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "RESIDUAL_BLOCK_BALANCE_REMAINS_UNRESOLVED",
+      "verification": "DIRECTLY_VERIFIED_NUMERICAL_RECORD",
+      "after_predictor": {
+        "mechanical_inf": 6.7307270867900115e-15,
+        "phase_stationarity_inf": 1.9394332621341173e-6,
+        "projection_inf": 9.999956073472867e-11
+      },
+      "after_two_scaled_corrections": {
+        "mechanical_inf": 1.1686429568823556e-6,
+        "phase_stationarity_inf": 1.312943048863086e-6,
+        "projection_inf": 3.139210473423563e-7
+      },
+      "finding": "The phase residual decreases substantially, but mechanical equilibrium deteriorates and the projection residual increases. The mechanical residual becomes nearly as large as the phase residual.",
+      "interpretation": "The second corrected state is not close to coupled equilibrium. The evidence does not justify describing it as a near-stationary physical state.",
+      "restriction": "Do not introduce residual weighting or separately relaxed block tolerances merely to suppress this observation."
+    },
+    {
+      "id": "OP052-B-09",
+      "severity": "MAJOR",
+      "status": "THIRD_DIRECTION_SELECTED_MODEL_ASCENT",
+      "verification": "DIRECTLY_VERIFIED_TRACE_AND_ANALYTICAL_CHECK",
+      "iteration": 3,
+      "recorded_event": "validation_failure",
+      "recorded_exception": "ValueError('selected-model ascent direction (slope=8.78825e-12)')",
+      "recorded_selected_model_slope": 8.78825e-12,
+      "slope_precision": "Limited to the rounded exception text.",
+      "nonlinear_trials_for_third_direction": 0,
+      "mathematical_explanation": {
+        "model": "m(alpha)=0.5*||F+alpha*J*p||_2^2",
+        "merit_difference": "m(alpha)-m(0)=alpha*s+0.5*alpha^2*q",
+        "s": "F^T*J*p",
+        "q": "||J*p||_2^2 >= 0",
+        "consequence": "For s>0, every positive alpha increases the selected quadratic model merit."
+      },
+      "finding": "The existing selected-model descent validator correctly rejects the third direction. Backtracking cannot produce a positive model-decreasing step from this particular direction.",
+      "disposition": "Preserve the descent validator. Do not remove the positive-slope rejection, use a negative step to evade feasibility, or consume additional backtracking trials on the same invalid direction."
+    },
+    {
+      "id": "OP052-B-10",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "EXACT_CAUSE_OF_THIRD_DIRECTION_FAILURE_UNRESOLVED",
+      "verification": "DIRECTLY_VERIFIED_EVIDENCE_GAP",
+      "finding": "The driver records the third validation exception but discards the returned third-subproblem diagnostics. Consequently, the third solver status, inner LSMR termination, model residual, direction norms, scaling factors, exact true directional slope and operator work cannot be established from its correction row.",
+      "possible_mechanisms": [
+        "Insufficient accuracy of the bounded TRF/LSMR subproblem solution.",
+        "A direction returned by an iteration-limited solver that fails to improve on the feasible zero-step reference.",
+        "Interaction between transformed-coordinate termination, active damage constraints and Jacobian structure.",
+        "Selected-model versus nonsmooth directional derivative mismatch."
+      ],
+      "analytical_reference": "When zero is feasible and fixed increments are zero, an exact bounded least-squares minimizer cannot have a positive selected-model directional slope. This implication does not by itself identify why the actual approximate direction failed.",
+      "disposition": "Treat inner-solver inexactness as a plausible mechanism, not a proven exclusive cause."
+    },
+    {
+      "id": "OP052-B-11",
+      "severity": "MAJOR",
+      "status": "VALIDATION_FAILURE_EVIDENCE_GAP_CONFIRMED",
+      "verification": "DIRECTLY_VERIFIED_SOURCE",
+      "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "relevant_lines": "1542-1570",
+      "finding": "The exception handler appends iteration, event and exception detail, then breaks without attaching _td47 or assigning termination_mechanism.",
+      "required_minimal_correction": [
+        "Persist existing solver diagnostics before direction validation.",
+        "Record selected-model slope, true directional slope, original-coordinate model residual and feasibility diagnostics where computable.",
+        "Record explicit termination or fallback-trigger classification for every validation failure.",
+        "Retain initial residual blocks, attempted direction identity and actual consumed work.",
+        "Persist available numerical LSMR termination information rather than only an availability flag."
+      ],
+      "restriction": "Do not fabricate missing third-direction fields for Operation 052. Correct the successor evidence path prospectively."
+    },
+    {
+      "id": "OP052-B-12",
+      "severity": "MAJOR",
+      "status": "BOUNDED_EXECUTION_AND_ROLLBACK_CONFIRMED",
+      "verification": "DIRECTLY_VERIFIED_COMMITTED_RECORDS",
+      "consumption": {
+        "coupled_subproblems": 3,
+        "accepted_corrections": 2,
+        "backtracking_trials": 2,
+        "assembly_calls": 140,
+        "operator_evaluations_first_two_subproblems": 4608,
+        "operator_evaluations_third_subproblem": null,
+        "diagnostic_wall_seconds": 73.62751530000241,
+        "diagnostic_cpu_seconds": 74.078125,
+        "wrapper_wall_seconds": 75.143165,
+        "physical_attempts": 1,
+        "additional_PBS_submissions": 0
+      },
+      "forward_accepted": false,
+      "forward_rolled_back": true,
+      "recorded_termination_mechanism": null,
+      "inferred_termination_mechanism": "SELECTED_MODEL_ASCENT_DIRECTION_VALIDATION_FAILURE",
+      "finding": "The experiment terminated well before the shared outer-iteration and total walltime limits. The primary observed stop was direction validation failure, not natural budget exhaustion.",
+      "restriction": "The inferred termination label must remain distinguishable from an actually persisted runtime termination field."
+    },
+    {
+      "id": "OP052-B-13",
+      "severity": "MAJOR",
+      "status": "TERMINAL_NONPASSING_AND_PROVENANCE_LIMITATIONS",
+      "verification": "DIRECTLY_VERIFIED_COMMITTED_TERMINAL_RECORDS",
+      "process_exit_code": 0,
+      "wrapper_failure_reason": "EVIDENCE_STATUS_NONPASSING",
+      "scientific_status": "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS",
+      "expected_status": "EXPERIMENTAL_FORWARD_TARGET_REACHED",
+      "reservation_state": "TERMINAL",
+      "binding_authenticated": false,
+      "dispatcher_attested": false,
+      "owner_authorized": true,
+      "verified_record_contents": [
+        "Nine immutable-input records are marked matching before execution.",
+        "Nine immutable-input records are marked matching after execution.",
+        "The terminal record reports local numerical manifest presence and hash agreement.",
+        "The diagnostic record identifies the exact Operation 052 RELEASE2 Stage C entry."
+      ],
+      "reported_only": [
+        "All six runtime-source hashes matched before and after execution.",
+        "Complete prequalification authentication and actual import-resolution checks."
+      ],
+      "not_independently_inspected": [
+        "Original numerical evidence manifest.",
+        "Complete original pytest output.",
+        "Complete per-file runtime-source hash records.",
+        "Raw snapshot and evidence-file bytes."
+      ],
+      "disposition": "Accept the bounded numerical record with the stated provenance limitations. Publish genuine already-existing supporting artifacts if available. Do not rerun the consumed experiment solely to repair documentation."
+    },
+    {
+      "id": "OP052-B-14",
+      "severity": "CRITICAL",
+      "status": "FORWARD_STATE_NOT_ACCEPTED",
+      "verification": "DIRECTLY_VERIFIED",
+      "committed_H15_immutable": true,
+      "immutable_inputs_unchanged_final": true,
+      "physical_candidate_exported": false,
+      "forward_crack_propagation_established": false,
+      "finding": "The forward state did not reach the experimental threshold, final repeatability or physical audit acceptance. It was rejected and rolled back.",
+      "disposition": "Do not restart production, advance committed damage/history, initiate a new remeshing cycle or claim crack propagation using the rejected forward iterate."
+    }
+  ],
+  "scientific_conclusion": {
+    "established": [
+      "Reproducible historical experimental equilibrium.",
+      "Reproducible forward mechanical predictor.",
+      "Effective model-aware globalization in the tested cases.",
+      "Substantial Jacobian-column magnitude disparity.",
+      "Improved initial direction quality through objective-preserving column scaling.",
+      "Substantially accelerated initial coupled residual reduction."
+    ],
+    "not_established": [
+      "Reliable descent directions throughout the nonlinear solve.",
+      "Meaningful forward coupled equilibrium.",
+      "Complete forward physical acceptance.",
+      "Authenticated crack growth.",
+      "Multiple adaptive remesh-transfer-continuation cycles."
+    ],
+    "current_primary_blocker": "The scaled approximate bounded least-squares solver can return a finite direction with positive selected-model directional slope.",
+    "next_hypothesis": "A bounded feasible Cauchy/projected-gradient descent safeguard can prevent premature termination on an invalid approximate scaled Gauss-Newton direction while preserving the original residual objective and all physical acceptance gates.",
+    "column_scaling_causal_evidence_status": "VERIFIED_FOR_INITIAL_IMPROVEMENT_IN_TESTED_CASE",
+    "descent_safeguard_causal_evidence_status": "PLANNED"
+  },
+  "required_successor_preparation": {
+    "proposed_operation_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+    "base_numerical_package": "7c2bcf4b53f14ea6fc82c2a5f3e3776075567b5f",
+    "maximum_preparation_seconds": 1800,
+    "maximum_new_qualification_invocations": 0,
+    "maximum_new_physical_attempts": 0,
+    "maximum_new_physical_assemblies": 0,
+    "maximum_new_equilibrium_solves": 0,
+    "maximum_Abaqus_invocations": 0,
+    "maximum_PBS_submissions": 0,
+    "numerical_intervention": {
+      "primary_direction": "Preserve the existing Operation 052 column-scaled bounded TRF/LSMR direction.",
+      "trigger": "The primary direction is finite but fails selected-model or true directional descent validation.",
+      "nontrigger_failures": "Nonfinite input, invalid physical feasibility, corrupted bindings, exhausted budgets and work-limit exceptions must remain fail-closed rather than automatically triggering recovery.",
+      "fallback_type": "One bounded projected-gradient/Cauchy candidate from the same existing sparse scaled least-squares system.",
+      "maximum_fallback_candidates_per_outer_iteration": 1,
+      "scaled_system": "B=A*D with the existing fixed-variable elimination, uniform residual normalization and transformed bounds.",
+      "zero_reference_precondition": "Verify that zero belongs to the transformed feasible increment box and all eliminated fixed increments are zero within the existing fixed-variable consistency tolerance. Otherwise stop with an explicit unsupported-reference classification; do not silently alter prescribed increments.",
+      "gradient": "g=B^T*(B*y0-b), with y0=0.",
+      "projected_direction": "Construct a feasible projected-gradient direction from y0 using the existing transformed lower and upper bounds. Select a finite positive gradient normalization or step parameter that avoids overflow without changing the objective.",
+      "cauchy_step": "For a feasible projected direction v, compute s_c=g^T*v and q_c=||B*v||_2^2. If s_c<0 and q_c>0, use beta=min(1,-s_c/q_c), with the original transformed feasibility box preserved.",
+      "physical_reconstruction": "Recover the physical free-variable direction p=D*(beta*v), restore eliminated fixed increments, and apply the existing physical-coordinate validator.",
+      "mathematical_property": "For a nonzero Euclidean projected-gradient direction from a feasible reference, the selected smooth quadratic model has a negative directional slope under exact arithmetic. This does not guarantee negative true nonsmooth directional slope.",
+      "mandatory_acceptance": [
+        "Finite physical direction.",
+        "Original damage bounds and trust-radius compliance.",
+        "Fixed-variable preservation.",
+        "Strictly negative selected-model directional slope.",
+        "Strictly negative true directional merit slope.",
+        "Existing strict model-decrease interval.",
+        "Existing actual nonlinear Armijo inequality and strict merit reduction."
+      ],
+      "on_fallback_failure": "Terminate with the exact fallback failure classification and preserve evidence. Do not recursively generate fallback candidates or retry the operation.",
+      "on_fallback_acceptance": "Continue the normal nonlinear loop. Attempt the ordinary scaled Gauss-Newton direction again at the next outer iteration, subject to all remaining budgets.",
+      "work_accounting": "Charge every additional fallback matrix-vector and transpose evaluation to the existing counted work budget. Include fallback setup and validation time in the applicable subproblem and cumulative deadlines. Do not reset counters or extend deadlines.",
+      "isolation": "Explicitly enable the safeguard only for the authenticated Operation 053 experimental coupled path."
+    },
+    "required_diagnostics": [
+      "Persist primary direction diagnostics even when validation rejects the direction.",
+      "Distinguish primary selected-model ascent from true nonsmooth nondescent.",
+      "Record precise primary and fallback selected-model slopes and true slopes.",
+      "Record transformed projected-gradient norm and whether the zero reference is feasible.",
+      "Record fallback physical direction norms and feasible maximum alpha.",
+      "Record predicted model reduction and observed nonlinear merit reduction separately.",
+      "Retain original-coordinate model residual and normalized backward error.",
+      "Record available LSMR termination status, iteration count and residual/condition estimates from the solver result when present.",
+      "Mark unavailable inner-solver details explicitly rather than inventing them.",
+      "Preserve all existing candidate reconciliation and residual-block diagnostics.",
+      "Record separate primary and fallback operator evaluations and aggregate consumption.",
+      "Assign an explicit terminal mechanism on every failure path."
+    ],
+    "required_qualification_preparation": [
+      "Preserve the existing complete qualification suite.",
+      "Add a deterministic manufactured positive-slope primary direction and verify that it cannot reach Armijo evaluation.",
+      "Exercise the actual production fallback implementation on a small bounded least-squares system with a feasible zero reference.",
+      "Verify negative selected-model slope, strict predicted reduction and physical-coordinate feasibility.",
+      "Exercise a genuinely active damage bound and a genuinely fixed damage variable.",
+      "Verify safe termination when the projected gradient is zero.",
+      "Verify rejection when the fallback selected-model direction is admissible but the true nonsmooth directional slope is not negative.",
+      "Verify that a genuine work-limit exception does not trigger unbudgeted fallback work.",
+      "Verify that the default disabled safeguard leaves the preceding numerical path unchanged.",
+      "Verify that only one fallback candidate is available per outer iteration."
+    ],
+    "completion_checks": [
+      "The successful Operation 052 column scaling remains unchanged.",
+      "Only one additional direction-generation safeguard is introduced.",
+      "The original least-squares objective and physical equations remain unchanged.",
+      "No selected-model or true descent acceptance condition is weakened.",
+      "Fallback work is included in existing work counters and deadlines.",
+      "No extra physical assembly is required solely for fallback construction.",
+      "The actual production implementation and prepared tests are published together at an exact pinned commit.",
+      "Fresh owner authorization and exact successor manifest bindings are supplied.",
+      "Genuine zero-launch read-only verification is preserved.",
+      "Fresh independent Decision A is requested before qualification and execution."
+    ],
+    "prohibited_scope_expansion": [
+      "Changing residual block weights.",
+      "Increasing TRF, LSMR, operator or outer-iteration limits.",
+      "Relaxing descent or Armijo acceptance.",
+      "Changing the experimental residual threshold.",
+      "Changing the forward load increment.",
+      "Adding another preconditioner simultaneously.",
+      "Introducing a new constitutive model or changing the frozen UEL.",
+      "Adding automatic cutbacks or operation retries.",
+      "Restarting from a rejected Operation 052 iterate.",
+      "New adaptive remeshing cycles before valid forward equilibrium.",
+      "Method A modifications.",
+      "New benchmarks.",
+      "Generalized wrapper or transport redesign."
+    ]
+  },
+  "preserved_numerical_configuration": {
+    "donor_job": 1427568,
+    "step": 3,
+    "donor_increment": 15,
+    "historical_target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04635080946092959,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_tolerance": 1e-12,
+    "intermediate_tolerance": 1e-11,
+    "experimental_tolerance": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "required_passing_repeatability_evaluations": 3,
+    "maximum_attempted_load_states": 2,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_mechanical_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_trials_per_line_search": 20,
+    "maximum_stage_c_solves": 1,
+    "trf_max_iter": 10,
+    "coupled_lsmr_maxiter": 100,
+    "coupled_lsmr_tolerance": 1e-6,
+    "trf_tolerance": 1e-8,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_seconds_per_subproblem": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "column_scaling_enabled": true,
+    "column_scale_minimum": 1e-12,
+    "column_scale_maximum": 1e12,
+    "automatic_cutbacks": false,
+    "automatic_retry": false,
+    "additional_tolerance_relaxation": false,
+    "global_strict_threshold_replacement": false,
+    "committed_H15_immutable": true,
+    "experimental_snapshot_production_restart_allowed": false,
+    "maximum_Abaqus_invocations": 0,
+    "maximum_PBS_submissions": 0
+  },
+  "prospective_Op053_execution": {
+    "authorization_status": "PROPOSED_ONLY_NOT_AUTHORIZED_BY_THIS_DECISION_B",
+    "qualification_invocations": 1,
+    "maximum_qualification_wall_seconds": 300,
+    "contingent_physical_attempts": 1,
+    "maximum_physical_wall_seconds": 1800,
+    "primary_comparison": "Reproduce the first two effective scaled corrections and determine whether the third-direction failure can be overcome by the bounded descent safeguard.",
+    "success_hierarchy": [
+      "Reproduce historical experimental equilibrium and forward mechanical predictor.",
+      "Reproduce the beneficial initial scaled correction behavior.",
+      "Demonstrate a valid fallback direction when the primary direction fails descent validation.",
+      "Demonstrate actual nonlinear merit decrease beyond the Operation 052 failure point.",
+      "Drive all three coupled residual blocks toward the unchanged threshold.",
+      "Achieve three passing repeatability evaluations and physical audit acceptance at the meaningful forward displacement.",
+      "If equilibrium remains unattained, preserve a precise comparative negative result and rollback."
+    ],
+    "interpretation_warning": "A projected-gradient fallback is a descent safeguard, not a guarantee of fast convergence. Its effectiveness must be measured. Repeated very small fallback corrections would indicate that a stronger direction-generation intervention may be required."
+  },
+  "resource_accounting": {
+    "PBS_consumed": 138,
+    "PBS_campaign_limit": 142,
+    "PBS_arithmetic_remaining": 4,
+    "PBS_newly_authorized": 0,
+    "Abaqus_newly_authorized": 0,
+    "cumulative_synthetic_invocations": 13,
+    "Op051_qualification_invocations_consumed": 1,
+    "Op051_physical_attempts_consumed": 1,
+    "Op052_qualification_invocations_consumed": 1,
+    "Op052_physical_attempts_consumed": 1,
+    "Op052_remaining_authorized_attempts": 0,
+    "Op053_qualification_invocations_authorized": 0,
+    "Op053_physical_attempts_authorized": 0,
+    "executions_performed_by_reviewer": 0
+  },
+  "research_priority": {
+    "current_date": "2026-12-12",
+    "registered_research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "priority": "HIGH",
+    "instruction": "Consolidate Operation 053 into one focused preparation release. Preserve the established numerical progress instead of restarting solver development. Prioritize a valid forward equilibrium experiment before the research freeze.",
+    "fallback": "If further authorized experimentation cannot be completed before the research freeze, preserve Operations 050-052 as a coherent comparative numerical investigation: inaccessible descent interval, corrected globalization with slow convergence, and improved initial convergence through column scaling followed by direction-validation failure. Report Method C as partial rather than complete."
+  },
+  "review_limitations": {
+    "committed_numerical_record_inspected": true,
+    "both_accepted_correction_records_inspected": true,
+    "third_direction_failure_record_inspected": true,
+    "comparative_reduction_metrics_recomputed": true,
+    "column_norm_ratios_recomputed": true,
+    "relevant_solver_and_driver_source_inspected": true,
+    "qualification_summary_inspected": true,
+    "terminal_wrapper_record_inspected": true,
+    "terminal_reservation_record_inspected": true,
+    "commit_comparison_inspected": true,
+    "complete_third_subproblem_diagnostics_available": false,
+    "complete_original_qualification_stdout_inspected": false,
+    "complete_runtime_source_hash_records_inspected": false,
+    "raw_byte_sha256_independently_recomputed": false,
+    "raw_snapshot_independently_inspected": false,
+    "local_numerical_manifest_independently_inspected": false,
+    "physical_simulation_independently_reexecuted": false,
+    "human_owner_identity_independently_authenticated": false,
+    "repository_modified_by_reviewer": false,
+    "reviewer_decision": "I select a bounded projected-gradient/Cauchy descent safeguard as the next intervention because the observed failure is now a positive model slope rather than inaccessible backtracking or merely slow residual reduction. This is a new numerical recommendation, not an already demonstrated fix. A stronger inner-solver method may ultimately be necessary, but changing both the inner solver and adding a fallback simultaneously would confound this controlled comparison.",
+    "decision_basis": "Approval applies only to the bounded partial numerical result, the verified initial column-scaling benefit and the correct rejection of an invalid third direction. It does not establish successful forward convergence or authorize further execution."
+  },
+  "next_instruction_to_antigravity": "Close Operation 052 as TERMINAL with Decision B APPROVE for the bounded partial numerical result and selected-model ascent failure. Preserve its consumed qualification, terminal reservation, original evidence and rejected forward-state rollback. Immediately prepare Operation 053 SCALED-DESCENT-SAFEGUARD, subject to owner-controlled preparation authority. Retain the successful Operation 052 objective-preserving column scaling, mechanical predictor and model-aware globalization. Introduce one operation-isolated feasible projected-gradient/Cauchy fallback only when a finite primary scaled direction fails the selected-model or true directional descent test. Construct the fallback from the same existing sparse transformed least-squares system and transformed bounds, verify the feasible zero-reference assumption, reconstruct the physical direction, and require every unchanged feasibility, selected-model, true-slope and actual nonlinear Armijo acceptance condition. Charge all fallback work to existing counters and deadlines. Do not add a second TRF/LSMR solve, increase work limits or create recursive fallback attempts. Persist the primary direction diagnostics before validation so the next failure cannot lose the solver status, exact slopes, residual blocks or work evidence. Assign explicit termination mechanisms and retain available actual LSMR information. Prepare compact deterministic regressions exercising a rejected ascent direction, successful feasible fallback, fixed and active damage bounds, zero projected gradient, true-slope rejection and budget enforcement. Consolidate the preparation into one exact commit-pinned RELEASE1 within 1800 seconds, with zero qualification invocations, physical assemblies, equilibrium solves, physical attempts, Abaqus invocations or PBS submissions. Obtain fresh owner authorization and Decision A for one qualification of at most 300 seconds followed conditionally by one guarded local physical attempt of at most 1800 seconds. Preserve all physical equations, thresholds, immutable inputs, load targets, H15 and execution limits. Compare against Operations 051 and 052, prioritizing meaningful forward coupled equilibrium rather than accepted internal correction counts. Do not claim crack propagation or Method C completion before their independent scientific gates are satisfied. The master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a single bounded feasible projected-gradient/Cauchy safeguard can overcome the selected-model ascent failure of the approximate column-scaled Gauss-Newton direction while retaining the demonstrated initial convergence acceleration and unchanged physical acceptance criteria.",
+    "expected_numerical_result": "Prepare Operation 053 with operation-isolated scaled descent safeguarding, preserved work accounting, complete failed-direction diagnostics and deterministic qualification coverage. Obtain fresh Decision A before one qualification and one contingent local experiment. Demonstrate valid nonlinear progress beyond the Operation 052 third-direction failure, preferably attaining meaningful forward coupled equilibrium, or preserve a precisely classified comparative negative result.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
