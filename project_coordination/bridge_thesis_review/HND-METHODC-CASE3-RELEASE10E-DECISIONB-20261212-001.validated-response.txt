@@ -1,0 +1,257 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-CASE3-RELEASE10E-DECISIONB-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "APPROVE the bounded identity-stop accounting and authorize one identity-aligned successor physical attempt. Verified: correction-loop code commit cb735b81 implements the adjudicated bounded exact-switch correction with cycle detection, consistency and feasible-trial gating, and fail-closed diagnostics; the fixture test now asserts final active set [1,2,3], prescribed dd[1], inactive dlam=-lambda on [0,4], exact-switch consistency, feasible trial damage and negative validator slopes. Qualification PASS 37/37 in 1.83s is recorded at 0d07f526. The _r10e physical reservation was consumed and stopped at FAIL_IDENTITY_MISMATCH before any assembly because the driver expected the PHASE4R2 Decision A handoff while the rebound manifest carried the RELEASE10D Decision B handoff; zero assemblies, Abaqus and PBS, PDAS numerics unexercised physically. The b001fd82 driver diff is identity-only, one line aligning the OP053 expected handoff to RELEASE10D. Successor ruling: align driver and manifest together to THIS Decision B correlation as the authorizing review, fresh attempt identity, qualification reuse permitted only because qualified code/test hashes are unchanged and the driver diff is identity-only, mandatory offline identity preflight before reservation consumption, then exactly one local historical-plus-forward physical attempt. Qualification matrix gaps (dedicated fixed-PDAS case, H15 PDAS-branch immutability, cycle fail-closed test) remain declared limitations; they do not block this bounded experiment because validator, safeguard, feasibility and physical audit remain authoritative, but PDAS is not production-qualified and no result may be claimed beyond candidate status pending review.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "pdas_physically_exercised": false,
+
+    "forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_IDENTITY_ALIGNED_SUCCESSOR_ONLY",
+
+      "identity_only_driver_manifest_alignment_authorized": true,
+
+      "authorizing_correlation_for_successor": "HND-METHODC-CASE3-RELEASE10E-DECISIONB-20261212-001",
+
+      "qualification_reuse_authorized": true,
+
+      "qualification_reuse_condition": "Qualified code and test file hashes identical to cb735b81 qualification state; driver diff identity-only; py_compile and offline identity preflight PASS before reservation consumption. Any numerical code change voids reuse and requires a new Decision A/B ruling.",
+
+      "fresh_qualification_executions_authorized": 0,
+
+      "conditional_local_physical_attempts_authorized": 1,
+
+      "physical_wall_seconds_max": 1800,
+
+      "physical_assembly_calls_max": 2000,
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "automatic_retry_authorized": false,
+
+      "once_only_accounting": true
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "release10e_results_accepted": false,
+
+      "pdas_direction_production_qualified": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "OP053_RELEASE10E_TERMINAL_RECORD_20261212.json",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "b001fd82b2f18e1bcec58b61c1d2b992140362e1",
+
+      "parent_commit": "0d07f52652d0ac761e83cf615a2b73bd552105af",
+
+      "sha256_recomputed": "EBF21D89C05601EE43C41595177962CA8491D84FA6BA8C68A154D95AFD168B7E",
+
+      "observations": {
+
+        "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+
+        "qualification": "37 passed in 1.83s, exit_code 0, code cb735b81a, bindings 74bdb19bb, record 0d07f5265",
+
+        "physical_attempt_id": "method_c_case3_local_stagec_20261212_053_r10e",
+
+        "scientific_status": "FAIL_IDENTITY_MISMATCH",
+
+        "reservation_state": "TERMINAL, consumed",
+
+        "assemblies": 0,
+
+        "abaqus": 0,
+
+        "pbs": 0
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Correction-loop implementation cb735b81",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "loop": "Strict-membership start, exact_switch_consistency check, correct_active_set, resolve, maximum 20 corrections, visited-set cycle detection.",
+
+        "applied_gate": "Applied only if finite, consistent, feasible trial damage and no cycle; otherwise applied=False with PDAS_CYCLE, PDAS_INCONSISTENT, PDAS_INFEASIBLE or NONFINITE_PDAS_DIRECTION reason.",
+
+        "diagnostics": "active_idx, active_count, corrections, cycle_detected, consistent, feasible_trial, reduced_residual_inf.",
+
+        "test": "Final active set [1,2,3], dd[1] prescribed at upper bound, inactive dlam=-lambda on [0,4], consistency with [1,2,3], feasible trial, validator slopes negative, true projection residual asserted approximately zero."
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Identity mismatch and alignment diff",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "manifest_at_74bdb19b": "attempt _r10e, review_handoff_id and MODE1_REVIEW_HANDOFF_ID = HND-METHODC-CASE3-RELEASE10D-DECISIONB-20261212-001, timeout 1800s",
+
+        "driver_before_b001fd82": "OP053 expected HND-METHODC-CASE3-PHASE4R2-DECISIONA-20261212-001",
+
+        "driver_after_b001fd82": "OP053 expected HND-METHODC-CASE3-RELEASE10D-DECISIONB-20261212-001; diff is one identity line plus terminal record, no numerical change."
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_MANDATORY_PREFLIGHT",
+
+      "title": "Identity rebinding consumed a physical reservation without exercising numerics",
+
+      "finding": "Manifest identity was rebound to the authorizing Decision B but the driver expected-identity table was not, so the identity predicate stopped the attempt before assemblies. The stop was fail-closed and correct; the oversight wasted the single contingent attempt.",
+
+      "required_action": "Successor must align driver expected handoff, manifest review_handoff_id and MODE1_REVIEW_HANDOFF_ID all to HND-METHODC-CASE3-RELEASE10E-DECISIONB-20261212-001, then run an offline identity preflight that prints and compares token, expected handoff, manifest handoff, attempt identity and bound hashes BEFORE consuming the reservation. Any mismatch stops without consuming the attempt and returns for ruling."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_LIMITATION",
+
+      "title": "Qualification matrix still incomplete despite PASS",
+
+      "finding": "The 37/37 PASS covers the corrected fixture and existing regression tests, but no dedicated fixed-PDAS, H15 PDAS-branch immutability or correction-cycle fail-closed tests were added. PDAS is therefore experiment-ready under validator/audit authority, not production-qualified.",
+
+      "required_action": "Carry these gaps explicitly in the successor handoff. Physical audit must report H15/history preservation, no healing, feasibility, active-set corrections, cycle/fallback counts and validator behaviour so the missing synthetic coverage is compensated by measured evidence for this attempt only."
+
+    },
+
+    {
+
+      "id": "F03",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "Forward stagnation still physically untested",
+
+      "finding": "RELEASE9 remains the latest physical result. No forward equilibrium, checkpoint, crack propagation or repeated remeshing cycle is established.",
+
+      "required_action": "Treat the successor attempt as a bounded experiment. Historical and forward residuals, classifications and candidate status must remain separate pending independent review."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "With driver and manifest identity aligned to the authorizing Decision B and offline identity preflight passing before reservation consumption, does the corrected PDAS direction break RELEASE9 phase/projection stagnation at the unchanged forward target in one bounded local attempt?",
+
+      "expected_numerical_result": "Exactly one local historical-plus-forward physical attempt at historical U2=0.04625080951092959 mm and forward U2=0.04630080946092959 mm, maximum 1800 seconds and 2000 assembly calls, zero PBS and zero Abaqus, with historical and forward residuals, active-set correction/fallback diagnostics, feasibility, H15/history, no-healing, energy and rollback audit reported separately. Any gate failure stops with no retry.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — RELEASE10 IDENTITY-ALIGNED PHYSICAL SUCCESSOR, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, authorizing correlation HND-METHODC-CASE3-RELEASE10E-DECISIONB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. Accepted facts only: qualification PASS 37/37 at cb735b81/0d07f526; _r10e reservation consumed at identity gate with 0 assemblies/Abaqus/PBS; PDAS numerics physically unexercised; cumulative PBS 138. Authorized work, in order: (1) Identity-only alignment: set driver OP053 expected handoff, manifest review_handoff_id and MODE1_REVIEW_HANDOFF_ID all to HND-METHODC-CASE3-RELEASE10E-DECISIONB-20261212-001. No numerical code, test, physics, donor, target, threshold, validator, line-search, Armijo or safeguard change. Any numerical change voids qualification reuse: STOP and return for ruling. (2) Fresh unique attempt/reservation identity; do not reuse _r10, _r10c, _r10d or _r10e. Bind hashes in a new manifest recording this authorizing correlation; verify all 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical target U2=0.04625080951092959 mm, forward target U2=0.04630080946092959 mm, thresholds strict 1e-12, intermediate 1e-11, experimental coupled 1e-10, production stationarity 1e-6, feasibility 1e-7, physical audit/history/no-healing/rollback required, no threshold relaxation. (3) Offline preflight BEFORE consuming the reservation: py_compile changed files; verify qualified code/test hashes unchanged from cb735b81 state; print and compare release token, driver expected handoff, manifest handoffs, attempt identity and bound hashes. If any mismatch, STOP without consuming the attempt and submit the preflight record for ruling. Do not run pytest; qualification reuse is authorized only under the unchanged-hash condition. (4) Only if preflight and every prelaunch gate PASS, run exactly ONE local historical-plus-forward physical attempt, maximum 1800 seconds and 2000 assembly calls, serial only. Zero PBS, zero Abaqus, no HPC, no second attempt, no automatic retry, no A1/A2 repeat, no blind increment halving, no thesis/Method A/other-case work, no next increment/remesh/restart/production use even if the attempt appears to pass. Record exact start/end times with clock source, commands, elapsed time, assembly calls, files changed and hashes, commit/parent SHA, preflight output, historical and forward residuals separately, active-set histories/corrections, cycle/fallback counts and reasons, feasibility, H15/history preservation, no-healing, energy, rollback, and every missing item labelled DIRECTLY_VERIFIED, REPORTED_ONLY, INFERRED or MISSING, including the declared matrix gaps. Submit the handoff, verification and final work directly to Muse via bridge_request.ready for independent review; do not consider the operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait for the independent review decision."
+
+}
