@@ -1,0 +1,18 @@
+{
+  "record": "PHASE4_SUCCESSOR_PROPOSAL",
+  "basis": "A1/A2 offline bottleneck analysis of archived R8/R9 traces (zero new solves)",
+  "findings": {
+    "R8_full": "phase first 1.94e-6 (dominates 29/100 iters), projection rises 1e-10 -> 8.14e-7 (dominates 71/100); mech predictor 6.7e-15 then drifts to 9.7e-8; fallback 76/100 in 25 runs",
+    "R9_half": "phase first 9.67e-7 -> 4.16e-7 joint with projection 1e-10 -> 4.16e-7; fallback 67/100",
+    "interpretation": "Initial bottleneck = phase stationarity; late bottleneck = joint phase/projection stagnation with mechanical drift. Halving increment halves the plateau level but does not change its character or reach 1e-10."
+  },
+  "proposed_successor": {
+    "id": "OP053-RELEASE10",
+    "hypothesis": "A reduced-space primal-dual active-set coupled direction (preserving governing equations, H15 floor, scaling, Cauchy safeguard as fallback, unchanged validator/Armijo/thresholds) breaks the joint phase/projection stagnation that TRF/LSMR GN steps cannot.",
+    "scope": "Local diagnostic first (zero PBS): implement behind OP053-style token gate, synthetic qualification, ONE historical+forward attempt at half target 0.04630080946092959; HPC migration only after local evidence (concurrent variants if qualified).",
+    "budgets": "preparation <=1800s offline; qualification 1x300s; physical 1x1800s; assemblies<=2000; frozen UEL/thresholds/targets unchanged",
+    "submission_path": "Decision A via PAD before any qualification/physical execution"
+  },
+  "hpc_note": "A1/A2 trivial offline analyses run locally (reviewer F05: HPC overhead unjustified). HPC reserved for qualified concurrent successor variants / BLAS scaling pilot B1 under reconciled gate (Phase1 done, commit 7048f5cfb).",
+  "accounting": {"pbs": "138/142 recorded (cap removed by B0758A7F; per-operation bounds retained)", "master": "OPEN", "deadline": "2026-12-15"}
+}
