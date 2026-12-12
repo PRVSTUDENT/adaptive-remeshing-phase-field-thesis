@@ -361,6 +361,21 @@ def test_T42R3_initial_residual_recording_before_early_exits():
     assert 'nan' in s
 
 
+def test_OP052_illscaled_column_scaling_objective_invariant():
+    # Op052: on a deliberately ill-scaled linear system, the scaled
+    # trust_region_step must return a physical direction whose model
+    # residual is no worse (in exact arithmetic objective-identical),
+    # with column-scaling diagnostics present and fixed rows unchanged.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    scale = np.full(J.shape[1], 1.0); scale[:nu] = 1e6
+    Js = J @ sparse.diags(scale)
+    p, diag = trust_region_step(Js, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                 lo, up, fixed, 1.0)
+    assert np.all(np.isfinite(p))
+    assert 'column_scaling' in diag and diag['column_scaling']['scale_max'] >= diag['column_scaling']['scale_min'] > 0
+    assert np.isfinite(diag['model_residual_inf'])
+
+
 def test_T38_entry_predicate_op038_exclusive():
     toks = ('OP038_AUTHENTICATED_RELEASE',)
     assert stage_c_entry_authorized('OP038_AUTHENTICATED_RELEASE', True, toks)

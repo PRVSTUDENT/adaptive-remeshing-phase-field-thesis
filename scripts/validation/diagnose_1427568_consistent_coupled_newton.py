@@ -88,7 +88,7 @@ THR = IMMUTABLE['diagnostic_acceptance_threshold']
 # is Stage A/B-only. Stage C runs ONLY when the wrapper-provided token
 # matches this operation's authenticated release.
 STAGE_C_RELEASE_TOKEN = os.environ.get('MODE1_STAGE_C_RELEASE_031', '')
-STAGE_C_ACCEPTED_TOKENS = ('OP042_AUTHENTICATED_RELEASE', 'OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE', 'OP049_AUTHENTICATED_RELEASE', 'OP050_AUTHENTICATED_RELEASE', 'OP051_AUTHENTICATED_RELEASE')
+STAGE_C_ACCEPTED_TOKENS = ('OP042_AUTHENTICATED_RELEASE', 'OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE', 'OP049_AUTHENTICATED_RELEASE', 'OP050_AUTHENTICATED_RELEASE', 'OP051_AUTHENTICATED_RELEASE', 'OP052_AUTHENTICATED_RELEASE')
 # Operation 047 (R46): isolated experimental tolerance continuation.
 # Global THR (1e-12) and all Stage A/B/production-audit semantics are
 # UNCHANGED. The experimental 1e-10 classification is a separate,
@@ -97,7 +97,7 @@ STAGE_C_ACCEPTED_TOKENS = ('OP042_AUTHENTICATED_RELEASE', 'OP047_AUTHENTICATED_R
 # strict audit outcome always recorded separately.
 # R47-11: experimental path requires BOTH the exact Op047 token AND the
 # experimental flag (fail closed on any mismatch).
-EXP_TOL_ENABLED = bool(STAGE_C_RELEASE_TOKEN in ('OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE', 'OP049_AUTHENTICATED_RELEASE', 'OP050_AUTHENTICATED_RELEASE', 'OP051_AUTHENTICATED_RELEASE')
+EXP_TOL_ENABLED = bool(STAGE_C_RELEASE_TOKEN in ('OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE', 'OP049_AUTHENTICATED_RELEASE', 'OP050_AUTHENTICATED_RELEASE', 'OP051_AUTHENTICATED_RELEASE', 'OP052_AUTHENTICATED_RELEASE')
                        and os.environ.get('MODE1_EXPERIMENTAL_TOLERANCE', '') == '1')
 EXP_THR = 1e-10
 EXP_THR_INTERMEDIATE = 1e-11
@@ -1316,7 +1316,8 @@ try:
         'OP048_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE2-20261212-001',
         'OP049_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-049-FORWARD-PREDICTOR-RELEASE2-20261212-001',
         'OP050_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-050-FORWARD-PREDICTOR-RELEASE1-20261212-001',
-        'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE4-20261212-001'}
+        'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE4-20261212-001',
+        'OP052_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE1-20261212-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,
@@ -1357,7 +1358,9 @@ try:
     # hardcoded historical/cancelled correlation.
     _entry42 = {
         'event': 'stage_c_entry',
-        'operation_id': ('method_c_case3_local_stagec_20261212_051'
+        'operation_id': ('method_c_case3_local_stagec_20261212_052'
+                         if STAGE_C_RELEASE_TOKEN == 'OP052_AUTHENTICATED_RELEASE'
+                         else 'method_c_case3_local_stagec_20261212_051'
                          if STAGE_C_RELEASE_TOKEN == 'OP051_AUTHENTICATED_RELEASE'
                          else 'method_c_case3_local_stagec_20261212_050'
                          if STAGE_C_RELEASE_TOKEN == 'OP050_AUTHENTICATED_RELEASE'
@@ -1368,7 +1371,9 @@ try:
                          else 'method_c_case3_local_stagec_20261212_047' if EXP_TOL_ENABLED
                          else 'method_c_case3_local_stagec_20261212_042'),
         'review_id': os.environ.get('MODE1_REVIEW_HANDOFF_ID', ''),
-        'attempt_id': ('method_c_case3_local_stagec_20261212_051'
+        'attempt_id': ('method_c_case3_local_stagec_20261212_052'
+                       if STAGE_C_RELEASE_TOKEN == 'OP052_AUTHENTICATED_RELEASE'
+                       else 'method_c_case3_local_stagec_20261212_051'
                        if STAGE_C_RELEASE_TOKEN == 'OP051_AUTHENTICATED_RELEASE'
                        else 'method_c_case3_local_stagec_20261212_050'
                        if STAGE_C_RELEASE_TOKEN == 'OP050_AUTHENTICATED_RELEASE'

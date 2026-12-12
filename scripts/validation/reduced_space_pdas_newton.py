@@ -643,10 +643,20 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     # No regularization rows: negligible-mu rows were diagnosed to wreck
     # TRF convergence on scaled systems (Op038-R1 offline evidence); the
     # trust radius is enforced hard by the QP bounds instead.
-    A_aug = J_free
+    # Op052: objective-preserving positive diagonal column scaling.
+    # D_j = 1/||A_:j||_2 (safeguarded); solve min_y ||A D y - b|| with
+    # bounds/D, recover p_free = D*y. Same minimizer/objective; only the
+    # coordinates seen by TRF/LSMR change. Fixed elimination already done.
+    _col_n = np.sqrt(np.asarray(J_free.multiply(J_free).sum(axis=0)).ravel())
+    _med = float(np.median(_col_n[_col_n > 0])) if np.any(_col_n > 0) else 1.0
+    _safe = np.where((_col_n > 0) & np.isfinite(_col_n), _col_n, _med if _med > 0 else 1.0)
+    _D = 1.0 / _safe
+    _D = np.clip(_D, 1e-12, 1e12)
+    _D = np.where(np.isfinite(_D) & (_D > 0), _D, 1.0)
+    A_aug = J_free @ sparse.diags(_D)
     b_aug = rhs_base
     lb = np.full(len(keep_cols), -np.inf); ub = np.full(len(keep_cols), np.inf)
-    lb[nf:nf + len(free_d)] = lo_b; ub[nf:nf + len(free_d)] = hi_b
+    lb[nf:nf + len(free_d)] = lo_b / _D[nf:nf + len(free_d)]; ub[nf:nf + len(free_d)] = hi_b / _D[nf:nf + len(free_d)]
     # Operation 042 bounded inexact Gauss-Newton subproblem (Decision B
     # 041): explicit independent TRF/LSMR limits, NOT derived from the
     # remaining outer solve-count budget. Operator evaluations are counted
@@ -692,7 +702,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             raise ValueError('least-squares solver breakdown (status %d): %s'
                              % (_status, getattr(res, 'message', '')))
     p = p_fixed_vec.copy()
-    p[keep_cols] = res.x
+    p[keep_cols] = _D * np.asarray(res.x)  # Op052: recover physical p_free = D*y
     p[nf:nf + npd][fx] = dd_fix_full[fx]
     diag = {'status': int(res.status), 'cost': float(res.cost),
             'delta_tr': float(delta_tr),
@@ -706,6 +716,13 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             'inexact': bool(_inexact),
             'solver_config': _cfg,
             'model_residual_inf': float(np.max(np.abs(J @ p + F))) if F.size else 0.0,
+            'column_scaling': {
+                'col_norm_min': float(np.min(_col_n)) if _col_n.size else 0.0,
+                'col_norm_max': float(np.max(_col_n)) if _col_n.size else 0.0,
+                'col_norm_median': (float(np.median(_col_n)) if _col_n.size else 0.0),
+                'scale_min': float(np.min(_D)) if _D.size else 1.0,
+                'scale_max': float(np.max(_D)) if _D.size else 1.0,
+                'safeguarded_count': int(np.sum(~((_col_n > 0) & np.isfinite(_col_n))))},
             'model_backward_error_eta': float(full_backward_error(J, p, F)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0}
     return p, diag
@@ -827,7 +844,7 @@ def op047_identity_mismatch(token, exp_flag, review_id, expected_review):
     function used by the diagnostic driver. Fail closed on token/flag
     mismatch or any review identity other than the exact successor ID
     (empty and stale identities rejected)."""
-    _exp_tokens = ('OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE', 'OP049_AUTHENTICATED_RELEASE', 'OP050_AUTHENTICATED_RELEASE', 'OP051_AUTHENTICATED_RELEASE')
+    _exp_tokens = ('OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE', 'OP049_AUTHENTICATED_RELEASE', 'OP050_AUTHENTICATED_RELEASE', 'OP051_AUTHENTICATED_RELEASE', 'OP052_AUTHENTICATED_RELEASE')
     if token in _exp_tokens and exp_flag != '1':
         return True
     if exp_flag == '1' and token not in _exp_tokens:
