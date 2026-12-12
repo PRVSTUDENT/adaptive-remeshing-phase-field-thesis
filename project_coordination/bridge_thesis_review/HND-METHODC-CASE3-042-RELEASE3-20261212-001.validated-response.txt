@@ -1,0 +1,335 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-042-RELEASE3-20261212-001",
+  "task_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-AND-NUMERICAL-OBSERVABILITY",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "reviewed_commit": "c38e0061ed44d60e7c7b0e4796d2226da48ea160",
+  "review_summary": "All four supplied artifact hashes independently match. The corrected package, manifest, registered operation definition, wrapper and owner authorization are consistently bound. Initial residual persistence, RELEASE3 provenance and cooperative deadline checks are substantially corrected. However, the newly introduced selected-model acceptance gate can reject an otherwise mathematically valid full Gauss-Newton step, including an exact Newton direction. The current line search terminates instead of backtracking when this occurs. Additionally, the claimed forced-inexact regression does not actually force an inexact solver return, and interrupted Armijo candidate accounting remains incomplete. The selected-model gate is a material numerical defect that could waste the only authorized physical experiment. Make a minimal correction to the existing acceptance mechanism, not another solver or infrastructure redesign.",
+  "decision_separation": {
+    "A": {
+      "experiment_permission": "REJECT",
+      "physical_attempts_authorized": 0,
+      "reason": "The current selected-model step acceptance mechanism can prematurely terminate a valid descent iteration."
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED",
+      "status": "NOT_ESTABLISHED",
+      "reason": "No physical Operation 042 result has been produced."
+    },
+    "C": {
+      "completion": "NOT_REQUESTED",
+      "status": "OPEN",
+      "reason": "Simultaneous physical convergence, production continuation, forward crack propagation and repeated adaptive remeshing remain unresolved."
+    }
+  },
+  "evidence_verification": {
+    "inspection_method": "Direct commit-pinned GitHub repository retrieval, source inspection and independent SHA-256 computation on decoded repository file bytes.",
+    "sha256_self_test": "PASS_STANDARD_ABC_TEST_VECTOR",
+    "artifact_hashes": [
+      {
+        "repository_path": "scripts/validation/reduced_space_pdas_newton.py",
+        "computed_sha256": "0BB1D4A432B7FBBF28C524BC35B3A64C6D476A7E2FA4B39AD01CC2F01DCE4C05",
+        "status": "DIRECTLY_VERIFIED_MATCH"
+      },
+      {
+        "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "computed_sha256": "68CB66A82823B433B62BCCE088DD3F880D5440BB5B6F7B9296AE3D5BB2C9D8D5",
+        "status": "DIRECTLY_VERIFIED_MATCH"
+      },
+      {
+        "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "computed_sha256": "41BD502218832AF2BAE3AD1366DEE241C2D026295834FF67CD15EA024719D6CE",
+        "status": "DIRECTLY_VERIFIED_MATCH"
+      },
+      {
+        "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_042.release-manifest.json",
+        "computed_sha256": "8EC20BB257ECCD71B25DAC36EB9A3A64261360A694F0262E52E9C326CC5499C6",
+        "status": "DIRECTLY_VERIFIED_MATCH"
+      }
+    ],
+    "binding_verification": {
+      "corrected_numerical_package": "d9249632b3f692d58cb954980e5fb363b899ef88",
+      "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+      "manifest_source_commit": "MATCH",
+      "manifest_corrected_package_commit": "MATCH",
+      "registered_operation_definition": "DIRECTLY_VERIFIED_MATCH",
+      "wrapper_corrected_package_binding": "MATCH",
+      "wrapper_manifest_hash_binding": "MATCH",
+      "owner_authorization_package_binding": "MATCH",
+      "owner_authorization_review_binding": "MATCH",
+      "manifest_environment_review_identity": "MATCH",
+      "approval_response_hash": "TO_BE_PINNED_AFTER_VALID_APPROVAL",
+      "owner_authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-042-R2-OPTIONB-003",
+      "owner_authorization_document": "DIRECTLY_INSPECTED",
+      "cryptographically_authenticated_review": false,
+      "live_prelaunch_authentication": "NOT_PERFORMED"
+    },
+    "verified_improvements": [
+      "Selected-model slope is now required to be finite and strictly negative.",
+      "The production path separately checks the true nonsmooth directional merit slope.",
+      "Actual nonlinear residual Armijo acceptance remains implemented.",
+      "Initial residual blocks and Jacobian metadata are persisted before convergence and nonfinite-state early exits.",
+      "The active Stage C review identity is obtained from the manifest-provided environment rather than the cancelled historical correlation.",
+      "The active-path description identifies bounded Gauss-Newton.",
+      "Prospective cumulative subproblem allowance is preserved.",
+      "Cooperative deadline checks exist before helper invocation, at helper entry and immediately after lsq_linear returns.",
+      "Late solver returns are classified as subproblem work-limit failures.",
+      "Atomic evidence snapshot publication remains implemented.",
+      "The original physical residual threshold remains strictly below 1e-12.",
+      "The registered operation definition and owner authorization have now been independently inspected."
+    ],
+    "reported_only": [
+      "Fifteen focused qualification tests passed.",
+      "Two intermediate qualification failures were disclosed.",
+      "Cumulative synthetic invocation accounting equals seven.",
+      "Operation 042 has consumed zero physical attempts.",
+      "The local reservation remains unused.",
+      "PBS accounting remains 138 of 142 consumed."
+    ],
+    "verification_limitations": [
+      "The qualification tests were inspected but not independently executed.",
+      "The qualification accounting artifact was not independently inspected.",
+      "The local execution workstation and immutable physical input files were not directly accessible.",
+      "Repository authorization documents establish recorded authorization bindings, not independently authenticated human identity or live execution permission.",
+      "The numerical counterexamples below are analytical deductions from inspected source, not physical simulation results."
+    ]
+  },
+  "findings": [
+    {
+      "id": "R42A3-01",
+      "severity": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED_AND_ANALYTICALLY_DEMONSTRATED",
+      "title": "Selected-model acceptance interval can reject an exact Gauss-Newton solution",
+      "sources": [
+        {
+          "path": "scripts/validation/reduced_space_pdas_newton.py",
+          "approximate_lines": "337-355"
+        },
+        {
+          "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+          "approximate_lines": "1611-1622"
+        }
+      ],
+      "observation": "The helper computes model_alpha_bound = -model_slope / ||Jp||_2^2. The production path requires the Armijo-accepted alpha to be strictly smaller than this bound.",
+      "mathematical_analysis": {
+        "model_merit": "m(alpha) = 0.5 * ||F + alpha * Jp||_2^2",
+        "merit_difference": "m(alpha) - m(0) = alpha * F^T Jp + 0.5 * alpha^2 * ||Jp||_2^2",
+        "strict_decrease_condition": "For s = F^T Jp < 0 and q = ||Jp||_2^2 > 0, strict model decrease holds for 0 < alpha < -2*s/q.",
+        "model_minimizing_step": "alpha_star = -s/q",
+        "current_implementation": "The implemented bound is alpha_star, the minimizing step of the quadratic model, not the upper endpoint of its strict decrease interval.",
+        "exact_direction_counterexample": {
+          "assumption": "F != 0 and Jp = -F",
+          "model_slope": "-||F||_2^2",
+          "model_curvature": "||F||_2^2",
+          "implemented_bound": 1.0,
+          "actual_strict_decrease_interval": "0 < alpha < 2",
+          "full_step_alpha": 1.0,
+          "model_merit_after_full_step": 0.0,
+          "current_production_result": "REJECT because alpha < 1 is false",
+          "correct_numerical_result": "The full step satisfies strict selected-model decrease and should remain eligible for actual-residual Armijo acceptance."
+        }
+      },
+      "impact": "The new gate can terminate the physical diagnostic precisely when the solver obtains an excellent direction. It creates a false numerical failure unrelated to the original physical convergence problem.",
+      "required_correction": "Use the mathematically correct strict-decrease interval, or directly evaluate selected-model merit decrease for each candidate alpha using the existing Jp. Integrate the model-decrease condition into the existing Armijo backtracking loop. If a candidate alpha does not satisfy the model condition, reduce alpha and continue within the existing trial budget rather than terminating a potentially useful direction.",
+      "required_regression": [
+        "Exact linear root with Jp = -F must permit alpha = 1 when true directional descent, feasibility and actual-residual Armijo also pass.",
+        "A model-increasing trial must be rejected or backtracked without accepting the state.",
+        "A valid smaller trial must remain eligible after a larger trial fails selected-model decrease.",
+        "Keep all physical thresholds and the current nonlinear solver unchanged."
+      ]
+    },
+    {
+      "id": "R42A3-02",
+      "severity": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Forced-inexact regression does not force an inexact solver return",
+      "source": "tests/unit/test_operation_038_trust_region.py",
+      "approximate_lines": "173-196",
+      "observation": "The test named test_T42R2_forced_inexact_candidate_and_model_gate describes monkeypatching the solver configuration but does not implement such monkeypatching. The variable saw_inexact is assigned but never asserted. The final assertion permits statuses 0, 1, 2, 3 and 4.",
+      "impact": "The test can pass with a normally converged subproblem and therefore does not establish that the iteration-limited candidate path behaves correctly.",
+      "required_correction": "Use a deterministic manufactured iteration-limit return through a controlled mock of lsq_linear or a demonstrably iteration-limited fixture. Explicitly assert status == 0, success == false and diagnostics.inexact == true, then exercise the shared feasibility, true directional descent, selected-model decrease and actual-residual Armijo acceptance path.",
+      "additional_required_check": "The selected-model ascent rejection test currently reverses a valid direction and accepts any ValueError. Verify a feasible candidate with a negative true directional slope but a nonnegative selected-model slope, and assert rejection specifically by the selected-model gate rather than an unrelated feasibility exception."
+    },
+    {
+      "id": "R42A3-03",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Interrupted Armijo candidate accounting remains incomplete",
+      "sources": [
+        {
+          "path": "scripts/validation/reduced_space_pdas_newton.py",
+          "approximate_lines": "390-421"
+        },
+        {
+          "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+          "approximate_lines": "1575-1605"
+        },
+        {
+          "path": "tests/unit/test_operation_038_trust_region.py",
+          "approximate_lines": "225-246"
+        }
+      ],
+      "observation": "The helper retains attempted_candidates and partial trial rows only in local variables until normal return. If the residual callback raises, those values are lost. The production exception handler retains only the assembly callback counter and an initially empty trial-row list. The qualification test checks two callback invocations but does not test a preceding candidate rejected before callback invocation.",
+      "impact": "An interrupted line search can still underreport attempted candidates and omit previously completed trial evidence. The hard per-call trial bound remains enforced, so this is an observability defect rather than an unbounded execution path.",
+      "required_correction": "Pass a caller-owned mutable trial counter and evidence list, or attach a complete progress snapshot to the propagated exception. Distinguish attempted candidates from residual assembly calls. Preserve the existing exception classification and trial caps.",
+      "scope_limit": "Do not develop a new logging framework."
+    },
+    {
+      "id": "R42A3-04",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Initial-state persistence regression is not established by the inspected test source",
+      "observation": "The corrected production source now saves initial residual evidence before both early exits. However, the inspected focused test file does not establish the requested initially converged and nonfinite initial-state persistence regressions.",
+      "required_correction": "Include a small targeted regression or identify an existing commit-pinned test that exercises these two paths. No additional physical attempt is needed."
+    },
+    {
+      "id": "R42A3-05",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Cooperative deadline semantics and invocation accounting",
+      "observation": "The newly added deadline checks materially improve the previous implementation. The caller nevertheless increments linear_solves before publishing entry evidence and checking whether the allowance has expired. Thus an expired-before-invocation path can be counted as an attempted solve even when the helper was never called.",
+      "required_correction": "Label precharged attempts distinctly from actual helper invocations, or move invocation charging to the immediate pre-call boundary. Prefer a greater-than-or-equal deadline predicate. Preserve the external hard watchdog and avoid additional process architecture."
+    },
+    {
+      "id": "R42A3-06",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "evidence_status": "MISSING_PHYSICAL_RESULT",
+      "title": "Bounded physical Gauss-Newton direction remains untested",
+      "observation": "The physical system contains approximately 47068 coupled unknowns. Software qualification does not establish that the bounded TRF and LSMR configuration will return a useful direction within the registered computational allowance.",
+      "required_evidence": "Physical initial residual blocks, actual subproblem duration, operator counts, returned solver status, feasibility, true directional slope, selected-model decrease, accepted step length and reassembled terminal residual."
+    },
+    {
+      "id": "R42A3-07",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "evidence_status": "HISTORICAL_RESIDUAL_REPORTED_ONLY",
+      "title": "Separate convergence-tolerance sensitivity remains scientifically relevant",
+      "observation": "The historical initial combined residual of approximately 9.999956e-11 would satisfy a 1e-10 absolute residual criterion. This does not demonstrate that such a tolerance is adequate for subsequent physical crack propagation.",
+      "required_action": "Preserve the current strict 1e-12 criterion for Operation 042. If this bounded experiment fails, prioritize consideration of an explicitly authorized, separately registered tolerance-sensitivity investigation before another prolonged nonlinear solver development campaign.",
+      "authorization_status": "NO_THRESHOLD_CHANGE_AUTHORIZED"
+    }
+  ],
+  "preserved_numerical_contract": {
+    "job_id": 1427568,
+    "case": 3,
+    "step": 3,
+    "donor_increment": 15,
+    "target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "target_u2_mm": 0.04625080951092959,
+    "prescribed_displacement_increment_mm": 5e-11,
+    "history_floor": "IMMUTABLE_COMMITTED_H15",
+    "diagnostic_residual_gate": "STRICTLY_BELOW_1e-12",
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "trf_max_iter": 10,
+    "lsmr_maxiter": 100,
+    "lsmr_tol": 1e-6,
+    "trf_tol": 1e-8,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_cooperative_subproblem_seconds": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "internal_soft_deadline_seconds": 1680,
+    "external_hard_deadline_seconds": 1800,
+    "constitutive_equations_changed": false,
+    "material_parameters_changed": false,
+    "uel_changes_authorized": false,
+    "physical_threshold_changes_authorized": false
+  },
+  "resource_accounting": {
+    "pbs_budget_total": 142,
+    "pbs_consumed_reported": 138,
+    "pbs_remaining_arithmetic": 4,
+    "pbs_authorized": 0,
+    "abaqus_invocations_authorized": 0,
+    "physical_attempts_authorized_by_this_response": 0,
+    "operation_038_physical_attempts_reported": 1,
+    "operation_040_physical_attempts_reported": 1,
+    "operation_042_physical_attempts_reported": 0,
+    "automatic_retry_authorized": false
+  },
+  "next_instruction_to_antigravity": {
+    "operation_id": "METHOD-C-CASE3-042-R3-MINIMAL-MODEL-DECREASE-CORRECTION",
+    "implementation_owner": "Command Code",
+    "priority": "IMMEDIATE",
+    "objective": "Remove the artificial selected-model acceptance failure and complete the explicitly requested deterministic inexact regression so that the next physical attempt tests the actual numerical uncertainty rather than an avoidable acceptance-gate defect.",
+    "required_actions": [
+      "Preserve RELEASE3, its reviewed commit and this independent rejection.",
+      "Correct the selected-model decrease interval using the analytical derivation in R42A3-01.",
+      "Integrate model-decrease validation into the existing bounded Armijo backtracking mechanism.",
+      "Add the exact full-step regression and deterministic forced-inexact candidate regression.",
+      "Preserve attempted candidate counts and partial trial evidence on callback interruption.",
+      "Complete the small initial-state and deadline accounting checks identified above.",
+      "Run one consolidated focused qualification invocation covering the corrected numerical acceptance mechanism.",
+      "Record actual test results and invocation accounting without treating a passing synthetic test as physical convergence.",
+      "Update only the affected numerical helper, diagnostic integration, focused tests and necessary release bindings.",
+      "Publish commit-pinned source, tests, qualification accounting, registered definition, manifest and applicable fresh owner authorization.",
+      "Request a fresh Decision A using the suggested RELEASE4 correlation."
+    ],
+    "suggested_next_review_id": "HND-METHODC-CASE3-042-RELEASE4-20261212-001",
+    "completion_check": {
+      "mathematically_correct_model_decrease_condition": true,
+      "exact_full_step_accepted_when_all_gates_pass": true,
+      "model_invalid_trial_backtracks_within_existing_budget": true,
+      "forced_iteration_limit_status_zero_asserted": true,
+      "inexact_candidate_classification_asserted": true,
+      "true_descent_but_model_ascent_regression_present": true,
+      "interrupted_trial_candidate_accounting_preserved": true,
+      "initial_state_evidence_persistence_verified": true,
+      "cooperative_deadline_accounting_consistent": true,
+      "strict_physical_threshold_preserved": true,
+      "fresh_release_bindings_consistent": true,
+      "fresh_decision_a_required": true
+    },
+    "current_execution_limits": {
+      "scope": "MINIMAL_SOURCE_CORRECTION_AND_FOCUSED_SYNTHETIC_QUALIFICATION_ONLY",
+      "planned_consolidated_qualification_invocations": 1,
+      "physical_attempts": 0,
+      "abaqus_invocations": 0,
+      "pbs_submissions": 0,
+      "automatic_retry": false,
+      "new_solver_framework": false,
+      "unrelated_infrastructure_development": false,
+      "physical_tolerance_relaxation": false
+    },
+    "prospective_physical_experiment_after_fresh_approval": {
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_outer_iterations": 100,
+      "maximum_subproblems": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_mechanical_candidates": 512,
+      "maximum_stage_c_solves": 1,
+      "abaqus_invocations": 0,
+      "pbs_submissions": 0,
+      "automatic_retry": false,
+      "authorization_status": "NOT_AUTHORIZED_BY_CURRENT_RESPONSE"
+    },
+    "research_priority": "The principal remaining correction is mathematical and localized. Do not spend another extended cycle redesigning the solver, adding infrastructure or reopening previously accepted Method A work. The research campaign now needs physical numerical evidence. Once the material acceptance defect is closed, proceed promptly through the existing guarded execution mechanism.",
+    "post_experiment_strategy": {
+      "if_strict_convergence_achieved": "Independently audit the converged candidate before proposing production continuation.",
+      "if_positive_update_but_no_convergence": "Inspect measured residual reduction, direction quality and computational cost before selecting the next numerical action.",
+      "if_work_limit_or_direction_failure": "Preserve terminal evidence and propose a separately authorized tolerance-sensitivity experiment at 1e-12, 1e-11 and 1e-10, or another evidence-driven narrow intervention. Do not automatically retry.",
+      "if_initial_state_meets_relaxed_tolerance": "Record this as a tolerance classification, not demonstrated coupled correction or crack propagation."
+    },
+    "deadline_policy": "Respect the research freeze of 15 December 2026 and thesis submission of 13 January 2027. Do not allow avoidable software qualification work to consume the remaining research period. Preserve scientifically defensible partial results if full Method C validation remains unresolved."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the existing bounded inexact Gauss-Newton solver, with a mathematically correct selected-model decrease condition integrated into Armijo backtracking, can generate a feasible physical direction and achieve simultaneous coupled residual reduction without artificial step rejection.",
+    "expected_numerical_result": "Produce a minimal corrected release demonstrating exact full-step acceptance, deterministic inexact-candidate qualification and preserved execution accounting. Following fresh independent approval and applicable owner authorization, execute exactly one guarded physical diagnostic at unchanged increment-16 and report strict convergence, a positive feasible coupled update, or a precise durable numerical or work-limit failure.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

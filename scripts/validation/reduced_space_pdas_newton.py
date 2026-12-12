@@ -332,12 +332,14 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
         raise ValueError('nonfinite directional merit slope')
     eta_model = full_backward_error(sparse.csc_matrix(J_model), p, F)
     # Selected-model (assembler branch) decrease GATE, kept distinct from
-    # the TRUE nonsmooth directional slope above (R42A-06/R42A2-01). The
-    # linear model merit 0.5||F + alpha*Jp||^2 decreases for alpha in
-    # (0, alpha_bound) iff the selected-model slope is negative. Fail
-    # closed unless that slope is finite and strictly negative with a
-    # positive decrease interval; the caller additionally verifies the
-    # accepted Armijo step lies within the certified interval.
+    # the TRUE nonsmooth directional slope above (R42A-06/R42A2-01).
+    # R42A3-01 correction: for m(a)=0.5||F+a*Jp||^2, s=F^T Jp, q=||Jp||^2,
+    # m(a)-m(0)=a*s+0.5*a^2*q, so STRICT decrease holds iff
+    # 0 < a < -2s/q (when s<0, q>0). The model minimizer is a*=-s/q.
+    # (The RELEASE3 code mistakenly used a* as the upper endpoint, which
+    # rejects the exact full step Jp=-F, a=1.) Fail closed unless the
+    # selected-model slope is finite and strictly negative; per-trial
+    # model decrease is enforced inside armijo_acceptance backtracking.
     Jp_model = sparse.csc_matrix(J_model) @ p
     model_slope = float(F @ Jp_model)
     _jp2 = float(Jp_model @ Jp_model)
@@ -346,11 +348,14 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
     if model_slope >= 0.0:
         raise ValueError('selected-model ascent direction (slope=%g)' % model_slope)
     if model_slope < 0.0 and _jp2 > 0.0:
-        model_alpha_bound = float(-model_slope / _jp2)
+        model_alpha_bound = float(-2.0 * model_slope / _jp2)
+        model_alpha_star = float(-model_slope / _jp2)
     elif _jp2 == 0.0:
         model_alpha_bound = float('inf')
+        model_alpha_star = float('inf')
     else:
         model_alpha_bound = 0.0
+        model_alpha_star = 0.0
     if not (model_alpha_bound > 0.0):
         raise ValueError('empty selected-model decrease interval')
     return {
@@ -359,6 +364,7 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
         'selected_model_slope': model_slope,
         'selected_model_merit0': 0.5 * float(F @ F),
         'selected_model_decrease_alpha_bound': model_alpha_bound,
+        'selected_model_minimizer_alpha': model_alpha_star,
         'model_backward_error_eta': float(eta_model),
         'feasible_amax': float(amax) if np.isfinite(amax) else 'inf',
         'blocker_idx': int(blk),
@@ -367,13 +373,21 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
 
 
 def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
-                      nf, max_trials=20):
+                      nf, max_trials=20, model_slope=None, model_alpha_bound=None,
+                      trial_evidence=None, attempted_counter=None):
     """Operation 038-R2 shared actual-residual Armijo acceptance.
 
     residual_fn(x_trial) -> reassembled residual vector. Backtracks
     alpha from the feasible step length; accepts only a positive feasible
     trial with finite state and strict merit reduction satisfying Armijo
-    with the TRUE directional slope. Returns (accepted, alpha, F_new,
+    with the TRUE directional slope. R42A3-01: when model_slope /
+    model_alpha_bound are supplied, each trial must ALSO lie inside the
+    strict selected-model decrease interval (0, bound); a model-invalid
+    trial is rejected and alpha backtracks within the same budget
+    (never terminates a potentially useful direction). R42A3-03:
+    caller-owned `trial_evidence` (list) and `attempted_counter`
+    (1-element list) are updated live so partial evidence survives a
+    residual-callback exception. Returns (accepted, alpha, F_new,
     merit_new, trial_rows). Used identically by production and tests."""
     x = np.asarray(x, dtype=float); F = np.asarray(F, dtype=float)
     p = np.asarray(p, dtype=float)
@@ -389,12 +403,13 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
         raise ValueError('non-positive feasible step')
     alpha = 1.0 if amax == np.inf else min(1.0, float(amax))
     m0 = 0.5 * float(F @ F)
-    rows = []
-    # R42A2-05: attempted candidates are counted for EVERY loop trial,
-    # including infeasible rejects before any residual callback. The
-    # count is attached to the helper result rows and, on exception,
-    # the caller-side callback counter preserves assembly attempts.
-    attempted = [0]
+    rows = trial_evidence if trial_evidence is not None else []
+    # R42A2-05/R42A3-03: attempted candidates counted for EVERY trial
+    # incl. infeasible rejects; caller-owned counter/evidence updated
+    # live so interruption preserves partial accounting.
+    attempted = attempted_counter if attempted_counter is not None else [0]
+    def _record(row):
+        rows.append(row)
     for tr in range(int(max_trials)):
         attempted[0] += 1
         x_t = x + alpha * p
@@ -402,22 +417,37 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
                     and np.all(x_t[nf:nf + npd] >= np.asarray(lower_d) - 1e-15)
                     and np.all(x_t[nf:nf + npd] <= np.asarray(upper_d) + 1e-15))
         if not feas:
-            rows.append({'trial': tr, 'alpha': alpha, 'feasible': False, 'merit': None, 'accepted': False})
+            _record({'trial': tr, 'alpha': alpha, 'feasible': False, 'merit': None, 'accepted': False})
             alpha *= 0.5
             continue
+        # R42A3-01: selected-model strict-decrease interval per trial.
+        if model_alpha_bound is not None:
+            if not (model_slope is not None and np.isfinite(model_slope)
+                    and float(model_slope) < 0.0):
+                _record({'trial': tr, 'alpha': alpha, 'feasible': True,
+                         'model_valid': False, 'merit': None, 'accepted': False})
+                alpha *= 0.5
+                continue
+            if not (0.0 < alpha < float(model_alpha_bound)):
+                _record({'trial': tr, 'alpha': alpha, 'feasible': True,
+                         'model_valid': False,
+                         'model_alpha_bound': float(model_alpha_bound),
+                         'merit': None, 'accepted': False})
+                alpha *= 0.5
+                continue
         F_new = np.asarray(residual_fn(x_t), dtype=float)
         if not np.all(np.isfinite(F_new)):
-            rows.append({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': None, 'accepted': False})
+            _record({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': None, 'accepted': False})
             alpha *= 0.5
             continue
         m_new = 0.5 * float(F_new @ F_new)
         ok = bool(m_new <= m0 + 0.1 * alpha * slope and m_new < m0)
-        rows.append({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': m_new, 'accepted': ok})
+        _record({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': m_new, 'accepted': ok})
         if ok:
-            rows.append({'attempted_candidates': int(attempted[0])})
+            _record({'attempted_candidates': int(attempted[0])})
             return True, alpha, F_new, m_new, rows
         alpha *= 0.5
-    rows.append({'attempted_candidates': int(attempted[0])})
+    _record({'attempted_candidates': int(attempted[0])})
     return False, alpha, F, m0, rows
 
 
@@ -529,7 +559,7 @@ def deadline_expired(deadline, now=None):
     if deadline is None:
         return False
     import time as _t
-    return float(_t.monotonic() if now is None else now) > float(deadline)
+    return float(_t.monotonic() if now is None else now) >= float(deadline)
 
 
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,

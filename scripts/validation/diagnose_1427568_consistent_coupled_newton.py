@@ -1401,10 +1401,13 @@ try:
             out['newton_trace'].append({'iteration': it, 'event': 'cumulative_subproblem_limit',
                                         'factorization_attempt': int(linear_solves[0])})
             save(); break
-        linear_solves[0] += 1
+        # R42A3-05: charge the actual helper invocation only at the
+        # immediate pre-call boundary below; this entry record labels
+        # the reserved (not yet invoked) attempt distinctly.
         _entry_rec = {
             'event': 'subproblem_entry', 'iteration': it,
-            'solve_attempt': int(linear_solves[0]),
+            'solve_attempt_reserved': int(linear_solves[0] + 1),
+            'helper_invocations_so_far': int(linear_solves[0]),
             'combined_residual_inf': float(np.max(np.abs(F))) if F.size else 0.0,
             'mechanical_inf': float(np.max(np.abs(F[0:nf]))) if nf else 0.0,
             'phase_stationarity_inf': float(np.max(np.abs(F[nf:nf + npd]))) if npd else 0.0,
@@ -1439,6 +1442,7 @@ try:
                                         'factorization_attempt': int(linear_solves[0])})
             save(); break
         _sub_start42 = time.monotonic()
+        linear_solves[0] += 1  # actual helper invocation charged here
         _p_tr = None; _tr_diag = None; _se = None
         try:
             _p_tr, _tr_diag = trust_region_step(
@@ -1573,13 +1577,17 @@ try:
             newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
         _allowed_trials = min(int(LIM['maximum_backtracking_trials_per_iteration']), _remaining_trials)
         _trial_rows = []
+        _attempted_cands42 = [0]
         try:
             _acc, _alpha_acc, _F_acc, _m_acc, _trial_rows = armijo_acceptance(
                 _resid_cb, x, F, _p_tr, float(_vdiag['directional_merit_slope']),
                 lower, upper, fixed, nf,
-                max_trials=_allowed_trials)
+                max_trials=_allowed_trials,
+                model_slope=_mslope, model_alpha_bound=_mbound,
+                trial_evidence=_trial_rows, attempted_counter=_attempted_cands42)
         except Exception as _ae:
-            total_trials += int(_trial_attempts42[0])
+            # R42A3-03: caller-owned evidence/counter survive interruption.
+            total_trials += max(int(_trial_attempts42[0]), int(_attempted_cands42[0]))
             # assemble_c raises ExecutionLimit('WALL'/'ASSEMBLY_BUDGET')
             # on the registered wall/assembly budgets (see budget_guard).
             if type(_ae).__name__ == 'ExecutionLimit' or 'ExecutionLimit' in repr(_ae) or 'ASSEMBLY_BUDGET' in repr(_ae):
@@ -1595,7 +1603,7 @@ try:
                                         'attempted_trials': int(_trial_attempts42[0]),
                                         'trials': _trial_rows,
                                         'factorization_attempt': int(linear_solves[0])}); save(); break
-        _attempted_cands = int(_trial_attempts42[0])
+        _attempted_cands = max(int(_trial_attempts42[0]), int(_attempted_cands42[0]))
         for _r in _trial_rows:
             if isinstance(_r, dict) and 'attempted_candidates' in _r:
                 _attempted_cands = max(_attempted_cands, int(_r['attempted_candidates']))
@@ -1609,16 +1617,8 @@ try:
                                         'trials': _trial_rows,
                                         'attempted_trials': int(_trial_attempts42[0]),
                                         'factorization_attempt': int(linear_solves[0])}); save(); break
-        # R42A2-01: the accepted step must lie inside the certified
-        # selected-model decrease interval (when finite).
-        if _acc and not (0.0 < float(_alpha_acc) and float(_alpha_acc) < _mbound):
-            newton_status = 'FAIL_SELECTED_MODEL_DESCENT'; out['status'] = 'FAIL_SELECTED_MODEL_DESCENT'
-            out['newton_trace'].append({'iteration': it, 'event': 'accepted_step_outside_model_interval',
-                                        'alpha': float(_alpha_acc),
-                                        'selected_model_decrease_alpha_bound': _mbound,
-                                        'trials': _trial_rows,
-                                        'attempted_trials': int(_trial_attempts42[0]),
-                                        'factorization_attempt': int(linear_solves[0])}); save(); break
+        # R42A3-01: model-decrease interval is enforced per-trial inside
+        # armijo_acceptance (backtracking, never post-hoc termination).
         _x_prev_tr = x.copy()
         x = x + _alpha_acc * _p_tr
         xfin = x.copy()
