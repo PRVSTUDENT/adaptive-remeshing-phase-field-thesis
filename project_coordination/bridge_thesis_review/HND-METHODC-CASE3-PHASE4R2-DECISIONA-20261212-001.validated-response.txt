@@ -1,0 +1,403 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PHASE4R2-DECISIONA-20261212-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": {
+    "overall_assessment": "APPROVE RELEASE10 preparation, implementation and one dedicated local qualification execution, followed by one conditional local physical attempt only if all qualification and authenticated prelaunch gates pass.",
+    "previous_blocker_resolution": "The missing proposal identified during Phase4 R1 has been resolved. Both the successor proposal and RELEASE9 terminal record were independently retrieved at commit cb3ca68c3, independently resolved to full commit cb3ca68c35e37f72fdb1e4c10eb3dc1013432e17.",
+    "scientific_rationale": "RELEASE8 and RELEASE9 exhibit persistent coupled phase-stationarity and projection stagnation despite increment halving. A reduced-space primal-dual active-set direction is a justified numerical successor because it can explicitly incorporate active constraints into the coupled correction rather than repeatedly relying on projected Gauss-Newton and Cauchy directions.",
+    "scope": "Approval covers a new experimental direction algorithm, not a change to the physical model, governing equations, acceptance thresholds or Method C remeshing strategy.",
+    "priority": "Proceed directly with RELEASE10. Do not spend another operation repeating inexpensive A1/A2 offline diagnostics or attempting additional blind increment reductions.",
+    "qualification_condition": "The proposal is sufficiently specific for bounded implementation authorization but remains a high-level specification. Mathematical equivalence, active-set sign conventions, nonsmooth derivative treatment and direction safeguards must be established during preparation and qualification.",
+    "scientific_acceptance": "NOT_REQUESTED",
+    "master_completion": "NOT_REQUESTED",
+    "review_limitations": "The commit-pinned proposal and terminal record were inspected. The supplied proposal SHA256 was not independently recomputed from raw repository bytes. Complete RELEASE8/RELEASE9 iteration arrays and underlying numerical artifacts were not reconstructed during this review. A1/A2 conclusions are corroborated at the summary-record level, not independently reproduced."
+  },
+  "decision_separation": {
+    "(A)": {
+      "category": "Experiment permission",
+      "status": "APPROVE",
+      "release10_preparation_authorized": true,
+      "release10_implementation_authorized": true,
+      "dedicated_local_qualification_authorized": true,
+      "qualification_executions_authorized": 1,
+      "conditional_local_physical_execution_authorized": true,
+      "physical_attempts_authorized": 1,
+      "physical_execution_condition": "Dedicated qualification PASS, verified immutable inputs, authenticated release identity, unchanged numerical validator and all prelaunch checks PASS.",
+      "additional_pbs_submissions_authorized": 0,
+      "additional_abaqus_invocations_authorized": 0,
+      "automatic_retry_authorized": false
+    },
+    "(B)": {
+      "category": "Scientific acceptance",
+      "status": "NOT_REQUESTED",
+      "release10_results_accepted": false,
+      "forward_equilibrium_established": false,
+      "forward_crack_propagation_established": false
+    },
+    "(C)": {
+      "category": "Master goal completion",
+      "status": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "completion_authorized": false
+    }
+  },
+  "evidence": [
+    {
+      "artifact": "PHASE4_SUCCESSOR_PROPOSAL_20261212.json",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "commit": "cb3ca68c35e37f72fdb1e4c10eb3dc1013432e17",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cb3ca68c3/project_coordination/bridge_thesis_review/PHASE4_SUCCESSOR_PROPOSAL_20261212.json",
+      "reported_sha256": "34B8905C70EE8CCABC3E9D2B6990654889B725280706AE6B54ED78F04248A6C7",
+      "sha256_independently_recomputed": false,
+      "observations": {
+        "successor": "OP053-RELEASE10",
+        "algorithm": "Reduced-space primal-dual active-set coupled direction",
+        "execution_strategy": "LOCAL_FIRST",
+        "preparation_budget_seconds": 1800,
+        "qualification_executions": 1,
+        "qualification_budget_seconds": 300,
+        "physical_attempts": 1,
+        "physical_budget_seconds": 1800,
+        "assembly_call_limit": 2000,
+        "forward_target_u2_mm": 0.04630080946092959,
+        "additional_pbs": 0,
+        "master_goal_status": "OPEN"
+      }
+    },
+    {
+      "artifact": "OP053_RELEASE9_TERMINAL_RECORD_20261212.json",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "commit": "cb3ca68c35e37f72fdb1e4c10eb3dc1013432e17",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cb3ca68c3/project_coordination/bridge_thesis_review/OP053_RELEASE9_TERMINAL_RECORD_20261212.json",
+      "observations": {
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r9",
+        "reservation_state": "TERMINAL",
+        "process_exit_code": 2,
+        "historical_experimental_pass": true,
+        "forward_experimental_pass": false,
+        "strict_pass": false,
+        "forward_termination": "SHARED_OUTER_NATURAL_EXHAUSTION",
+        "forward_trace_entries": 100,
+        "forward_cauchy_fallback_directions": 67,
+        "forward_combined_pre_first": 9.666910947511095e-7,
+        "forward_combined_pre_last": 4.1644363494457466e-7,
+        "forward_last_mechanical_pre": 4.790673934981782e-8,
+        "forward_last_phase_stationarity_pre": 4.1618736525495146e-7,
+        "forward_last_projection_pre": 4.1644363494457466e-7,
+        "assembly_calls": 433,
+        "elapsed_seconds": 436.96,
+        "last_recorded_pre_correction_residual_to_experimental_gate_ratio": 4164.436349445746,
+        "forward_crack_propagation_established": false
+      },
+      "limitation": "The reported last pre-correction residual is not necessarily the exact terminal post-correction residual. Do not conflate these quantities."
+    },
+    {
+      "artifact": "A1/A2 offline bottleneck analysis",
+      "verification_status": "REPORTED_ONLY",
+      "observations": {
+        "release8_initial_phase_residual": 1.94e-6,
+        "release8_phase_dominant_iterations": 29,
+        "release8_projection_dominant_iterations": 71,
+        "release8_late_projection_residual": 8.14e-7,
+        "release8_cauchy_fallback_directions": 76,
+        "release9_late_joint_phase_projection_residual": 4.16e-7,
+        "release9_cauchy_fallback_directions": 67
+      },
+      "interpretation": "The proposal provides a credible basis for testing a coupled active-set direction. It does not establish active-set churn, poor conditioning or incorrect multiplier identification as proven root causes."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "title": "Commit-pinned proposal accessibility",
+      "finding": "The previous HTTP 404 blocker has been resolved by the corrected immutable commit reference. The repository commit metadata also confirms that the successor proposal was introduced at this commit.",
+      "required_action": "Use the independently resolved full commit SHA for subsequent RELEASE10 provenance. Preserve the previous R1 transaction unchanged."
+    },
+    {
+      "id": "F02",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "title": "Reduced-space PDAS is a justified numerical hypothesis",
+      "finding": "The late joint phase/projection residual plateau and frequent Cauchy fallback provide sufficient motivation to test a different coupled correction strategy. They do not prove that PDAS will converge or that the current failure is exclusively caused by active constraints.",
+      "required_action": "Evaluate PDAS against identical Case 3 donor data and the same RELEASE9 half-increment target."
+    },
+    {
+      "id": "F03",
+      "severity": "MAJOR",
+      "status": "MANDATORY_IMPLEMENTATION_CONDITION",
+      "title": "Preserve the exact constrained nonlinear problem",
+      "finding": "Reduced-space elimination must preserve the existing mathematical solution set. Incorrect active-set classification or replacement of phase-stationarity residuals with a different complementarity problem could produce apparently converged but mathematically inequivalent states.",
+      "required_action": "Document the existing residual equations, admissible set, active/free partition, lower/upper multiplier signs, fixed degrees of freedom, projection derivatives and reduced coupled Jacobian. Recover eliminated increments consistently and evaluate the original complete residual after each accepted correction."
+    },
+    {
+      "id": "F04",
+      "severity": "MAJOR",
+      "status": "MANDATORY_IMPLEMENTATION_CONDITION",
+      "title": "Preserve H15 and displacement-phase coupling",
+      "finding": "The historical H15-floor correction restored previously suppressed displacement-to-phase coupling. A reduced-space implementation must not accidentally remove physically required Kdu or Kud coupling through active-set masking, frozen history treatment or an inconsistent tangent.",
+      "required_action": "Preserve the immutable H15 floor and the existing trial-history semantics. Verify relevant off-diagonal Jacobian blocks and directional derivatives on stable active-set fixtures. Treat nonsmooth switching points separately."
+    },
+    {
+      "id": "F05",
+      "severity": "MAJOR",
+      "status": "MANDATORY_QUALIFICATION_CONDITION",
+      "title": "Dedicated qualification required",
+      "finding": "RELEASE10 introduces a new direction algorithm. RELEASE7 qualification and RELEASE9 qualification reuse do not qualify this change.",
+      "required_action": "Run one dedicated qualification execution containing relevant regression tests and the manufactured PDAS test matrix specified below. Require all applicable tests to pass. Preserve the qualification receipt, output hashes, elapsed time and tested release identity."
+    },
+    {
+      "id": "F06",
+      "severity": "MAJOR",
+      "status": "MANDATORY_IMPLEMENTATION_CONDITION",
+      "title": "Globalization and residual verification remain unchanged",
+      "finding": "A reduced-space Newton direction is not automatically a descent direction for the existing merit function, particularly near unstable fracture or nonsmooth active-set transitions.",
+      "required_action": "Apply the unchanged feasible model-aware line search and true-slope Armijo acceptance. Reject nonfinite, infeasible or non-descent directions and invoke the existing bounded projected-gradient/Cauchy safeguard where applicable. Do not accept reduced-system convergence in place of full-system validation."
+    },
+    {
+      "id": "F07",
+      "severity": "MAJOR",
+      "status": "MANDATORY_PHYSICAL_EXECUTION_CONDITION",
+      "title": "Immutable comparison and unique release identity",
+      "finding": "RELEASE10 must isolate the numerical effect of the new direction algorithm. Changes to donor state, target increment, residual scaling or validator would confound comparison with RELEASE9.",
+      "required_action": "Verify all nine immutable input bindings, donor NPZ SHA256, base NPZ SHA256 and source/input manifest identities. Register a unique RELEASE10 attempt and reservation. Do not reuse the consumed RELEASE9 attempt identity."
+    },
+    {
+      "id": "F08",
+      "severity": "MINOR",
+      "status": "ACKNOWLEDGED",
+      "title": "Obsolete cumulative PBS cap metadata",
+      "finding": "The proposal and terminal record retain historical references to 138/142. Canonical policy version 21 removes the cumulative project cap.",
+      "required_action": "Keep historical records unchanged. Use cumulative PBS accounting of 138 with no fixed cumulative cap for current planning. This particular operation authorizes zero additional PBS submissions."
+    },
+    {
+      "id": "F09",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "title": "Forward equilibrium and fracture evolution are distinct",
+      "finding": "Meeting the experimental residual threshold would establish a candidate forward experimental equilibrium only after unchanged independent validation. It would not by itself establish strict convergence, production restart suitability, meaningful crack extension or repeated adaptive remeshing.",
+      "required_action": "Retain separate numerical, physical, restart and adaptive-cycle acceptance classifications."
+    }
+  ],
+  "approved_operation": {
+    "operation_id": "OP053-RELEASE10",
+    "operation_name": "Reduced-space PDAS coupled-direction implementation and bounded qualification",
+    "executor": "Command Code",
+    "execution_environment": "LOCAL_FIRST",
+    "scope": [
+      "Implement the reduced-space PDAS coupled direction behind an explicit RELEASE10 token gate.",
+      "Preserve existing behavior when the RELEASE10 token is absent.",
+      "Preserve governing equations, physical parameters, admissible bounds, H15 history semantics and residual/Jacobian formulations.",
+      "Preserve existing Op052 positive diagonal column scaling.",
+      "Preserve the existing feasible model-aware line search, true-slope Armijo rule and independent validator.",
+      "Use the existing bounded projected-gradient/Cauchy fallback only as a safeguard.",
+      "Perform one dedicated qualification execution.",
+      "If qualification and authenticated prelaunch gates pass, execute one historical-plus-forward local physical attempt."
+    ],
+    "execution_limits": {
+      "preparation_wall_seconds_max": 1800,
+      "qualification_executions_max": 1,
+      "qualification_wall_seconds_max": 300,
+      "physical_attempts_max": 1,
+      "physical_wall_seconds_max": 1800,
+      "physical_assembly_calls_max": 2000,
+      "additional_pbs_submissions_max": 0,
+      "additional_abaqus_invocations_max": 0,
+      "automatic_retries": false,
+      "once_only_accounting": true,
+      "deadline": "2026-12-15"
+    },
+    "protected_assets": {
+      "frozen_uel_identity": "CE8D5EDC",
+      "protected_job": 1424916,
+      "immutable_donor_job": 1427568,
+      "immutable_donor_step": 3,
+      "immutable_donor_increment": 15,
+      "immutable_donor_u2_mm": 0.04625080946092959,
+      "immutable_donor_npz_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "immutable_base_npz_sha256": "890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F",
+      "required_immutable_input_bindings": 9,
+      "preserve_method_a_results": true,
+      "preserve_release9_terminal_evidence": true
+    },
+    "unchanged_targets": {
+      "historical_target_u2_mm": 0.04625080951092959,
+      "forward_target_u2_mm": 0.04630080946092959,
+      "forward_increment_from_donor_mm": 0.00005
+    },
+    "unchanged_acceptance_thresholds": {
+      "strict_reference": 1e-12,
+      "intermediate": 1e-11,
+      "experimental_coupled": 1e-10,
+      "production_stationarity": 1e-6,
+      "feasibility": 1e-7,
+      "identical_state_repeat_evaluations": 3,
+      "physical_audit_required": true,
+      "history_preservation_required": true,
+      "no_healing_required": true,
+      "rollback_required": true,
+      "threshold_relaxation_authorized": false
+    }
+  },
+  "mathematical_implementation_requirements": {
+    "active_set_definition": "Derive active/free identification directly from the existing projection and stationarity formulation. For conventional box-constrained stationarity with residual defined as the objective gradient, lower-bound active variables require nonnegative gradient and upper-bound active variables require nonpositive gradient. Translate these signs to the actual registered residual convention rather than assuming it.",
+    "reduced_system": "Partition the full coupled unknown vector into unconstrained mechanical variables, free phase variables, active phase variables and prescribed variables. Compute active increments consistently with their bound equations and include their coupling contributions in the reduced right-hand side.",
+    "jacobian": "Retain all necessary coupled Jacobian contributions. If the reduced residual system is rectangular or nonsymmetric, select a mathematically appropriate linear solution strategy. Do not assume symmetry or positive definiteness without verification.",
+    "projection": "Use a consistent generalized derivative or active-set treatment at projection transitions. Verify the resulting candidate against the original full residual and admissibility equations.",
+    "history": "Keep the donor H15 floor immutable throughout nonlinear trial evaluations. Rejected trial directions must not permanently update history.",
+    "globalization": "A PDAS direction must satisfy the registered feasibility and true-slope merit-function acceptance conditions. A successful reduced linear solve alone is insufficient.",
+    "conditioning": "Record reduced-system dimension, active/free counts, linear-solve status, achieved linear residual and available conditioning diagnostics. Handle singular, ill-conditioned or non-descent directions through bounded failure handling and the existing safeguard.",
+    "fallback": "Record why PDAS was rejected whenever the Cauchy safeguard is used. Do not silently classify fallback directions as successful PDAS corrections."
+  },
+  "qualification_matrix": [
+    {
+      "test": "Existing applicable solver and controller regression tests",
+      "pass_condition": "All applicable existing tests pass without modification of historical expected numerical values."
+    },
+    {
+      "test": "Manufactured lower-bound active system",
+      "pass_condition": "Correct bound identification, multiplier sign, reduced correction and feasibility."
+    },
+    {
+      "test": "Manufactured upper-bound active system",
+      "pass_condition": "Correct upper-bound identification and complementarity behavior."
+    },
+    {
+      "test": "Interior and mixed active/free systems",
+      "pass_condition": "Consistent coupled corrections and correct treatment of prescribed degrees of freedom."
+    },
+    {
+      "test": "Dense coupled reference equivalence",
+      "pass_condition": "Reduced-space direction agrees with the mathematically equivalent dense reference system on a small manufactured fixture within a documented numerical comparison tolerance."
+    },
+    {
+      "test": "Coupled Jacobian consistency",
+      "pass_condition": "Directional derivative agreement on differentiable active-set regimes with explicit verification of relevant displacement-phase coupling."
+    },
+    {
+      "test": "Active-set switching and degenerate complementarity",
+      "pass_condition": "Correct finite behavior near switching boundaries, with no silent feasibility or residual-equivalence violations."
+    },
+    {
+      "test": "Full-residual descent",
+      "pass_condition": "PDAS produces a valid descent direction on suitable manufactured active-set systems and is correctly rejected when it does not."
+    },
+    {
+      "test": "History and bound preservation",
+      "pass_condition": "H15 remains immutable, accepted candidates satisfy existing feasibility conditions, and rejected trials leave no persistent state mutation."
+    },
+    {
+      "test": "Fallback and failure handling",
+      "pass_condition": "Invalid PDAS directions invoke the existing bounded safeguard or terminate fail-closed."
+    },
+    {
+      "test": "Token and identity isolation",
+      "pass_condition": "Default solver behavior remains unchanged without the RELEASE10 token, and mismatched release identities cannot launch execution."
+    },
+    {
+      "test": "Budget and deadline enforcement",
+      "pass_condition": "Iteration, assembly-call, walltime, deadline and once-only execution protections fail closed."
+    }
+  ],
+  "conditional_physical_execution": {
+    "authorization": "GRANTED_CONDITIONALLY",
+    "preconditions": [
+      "Complete the mathematical specification and implementation within the preparation budget.",
+      "Commit and preserve the RELEASE10 implementation and qualification specification.",
+      "Dedicated qualification returns PASS within its authorized single execution.",
+      "Verify the immutable input hashes and all nine bindings.",
+      "Confirm the unchanged validator, thresholds, target loads, H15 and protected assets.",
+      "Register a unique authenticated RELEASE10 release and attempt identity.",
+      "All existing prelaunch controller checks PASS."
+    ],
+    "execution_sequence": [
+      "Start from the immutable registered donor.",
+      "Evaluate the unchanged historical target and complete its existing numerical and physical audits.",
+      "Proceed to the RELEASE9 half-increment forward target only if the historical stage passes its required gate.",
+      "Use the RELEASE10 PDAS direction with unchanged globalization and safeguards.",
+      "Perform the three identical-state repeat evaluations and independent physical audit for any candidate passing the experimental convergence threshold.",
+      "Archive the terminal outcome regardless of success or failure."
+    ],
+    "numerical_success_condition": "The forward state reaches U2=0.04630080946092959 mm, satisfies the original experimental coupled residual threshold of 1e-10, passes repeatability and unchanged physical acceptance checks, and is independently validated.",
+    "classification_requirements": {
+      "experimental_pass": "Report separately from strict convergence and production restart acceptance.",
+      "strict_pass": "Claim only if the unchanged 1e-12 reference criterion and associated validation pass.",
+      "residual_improvement_without_convergence": "Diagnostic improvement only; not successful forward equilibrium.",
+      "qualification_failure": "Terminate without physical execution and preserve evidence.",
+      "budget_exhaustion": "Terminate fail-closed; do not extend the budget or automatically retry.",
+      "physical_nonpass": "Archive as negative numerical evidence without generating an accepted continuation checkpoint."
+    }
+  },
+  "required_terminal_evidence": [
+    "Full RELEASE10 implementation commit and exact source SHA256 identities.",
+    "Authenticated release manifest, input bindings and unique attempt identity.",
+    "Dedicated qualification output, test counts, individual results and output SHA256.",
+    "Historical-target numerical and physical audit.",
+    "Forward-target initial, accepted-iteration and exact terminal post-correction residuals.",
+    "Mechanical, phase-stationarity, projection and combined residual histories.",
+    "Active/free set cardinalities and switching statistics.",
+    "Lower/upper complementarity diagnostics and feasibility violations.",
+    "Reduced linear-system dimensions, solver status and achieved linear residuals.",
+    "PDAS direction count, accepted PDAS directions, rejected directions and Cauchy fallback counts.",
+    "Predicted and actual merit reduction, true-slope values and accepted step lengths.",
+    "Assembly-call totals, iteration counts, elapsed walltime, CPU time and measured memory where available.",
+    "Three identical-state repeatability evaluations for any passing candidate.",
+    "No-healing, history preservation, force, energy and other existing physical audit results.",
+    "Explicit experimental, intermediate, strict and restart acceptance classifications.",
+    "Direct RELEASE9 versus RELEASE10 comparison at identical donor and forward target.",
+    "Explicit checkpoint status and evidence of crack advancement, if any.",
+    "Terminal controller status, reservation status and once-only accounting.",
+    "Commit-pinned evidence URLs and actual artifact SHA256 digests."
+  ],
+  "hpc_strategy": {
+    "current_operation_additional_pbs": 0,
+    "cumulative_pbs_accounting": 138,
+    "cumulative_pbs_cap": null,
+    "local_first_justification": "The previous local physical attempt required approximately 437 seconds. A single bounded local experiment is appropriate for determining whether the changed direction algorithm improves convergence before allocating cluster resources.",
+    "conditional_future_strategy": "If RELEASE10 demonstrates useful convergence behavior, prioritize qualified concurrent independent HPC variants and Python-only scalability testing where measured performance supports multicore allocation.",
+    "future_hpc_variants_authorized_by_this_decision": false,
+    "abaqus_uel_execution": "SERIAL_ONLY",
+    "prohibited": [
+      "Unsafe Abaqus SMP or MPI execution.",
+      "Duplicate reservations or repeated terminal attempts.",
+      "Direct scheduler bypass.",
+      "Speculative HPC submissions without a defined numerical hypothesis.",
+      "Reintroducing the removed cumulative project cap."
+    ]
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with OP053-RELEASE10 under this bounded Decision A approval. Command Code remains the sole implementation writer. Within the 1800-second preparation budget, implement the reduced-space PDAS coupled direction behind the explicit release token, establish its mathematical equivalence to the existing constrained system, preserve all protected assets and numerical acceptance conditions, and prepare the dedicated qualification matrix. Commit and bind the actual implementation. Execute exactly one dedicated local qualification with a 300-second limit. If and only if qualification PASS and every authenticated prelaunch condition passes, execute one uniquely registered local historical-plus-forward physical attempt at U2=0.04630080946092959 mm, with a maximum of 2000 assembly calls and 1800 seconds walltime. This conditional physical attempt is authorized by the present Decision A and does not require another redundant Decision A solely to reconfirm a documented qualification PASS, provided existing controller authentication requirements are satisfied and the approved scope remains unchanged. Allocate zero PBS submissions and zero Abaqus invocations. Preserve the historical target, immutable donor, all nine input bindings, H15, original residual definitions, thresholds, scaling, validator, Armijo rule and bounded Cauchy safeguard. Record exact post-correction residuals and active-set diagnostics. Do not introduce any tolerance relaxation, uncontrolled history modification, artificial crack seeding or automatic numerical retry. Archive and push complete terminal evidence, then dispatch a fresh Decision B for independent assessment of RELEASE10 results. If any gate fails, terminate the affected stage, preserve the evidence and dispatch the precise blocker with a scientifically justified successor proposal. Keep the master goal OPEN. Do not terminate the research campaign merely because RELEASE10 preparation, qualification or execution finishes.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a mathematically equivalent reduced-space PDAS coupled direction can overcome the persistent joint phase-stationarity and projection residual plateau observed in RELEASE8 and RELEASE9 while preserving the original constrained equations, donor history, feasibility and independent numerical and physical acceptance criteria.",
+    "expected_numerical_result": "A committed and independently auditable RELEASE10 implementation, one dedicated qualification PASS, and one conditional bounded local attempt targeting U2=0.04630080946092959 mm. Determine whether the original full coupled residual reaches 1e-10 with unchanged repeatability and physical validation, or obtain definitive terminal evidence explaining the remaining numerical blocker.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "master_goal_completion_assessment": {
+    "release10_proposal_accessibility": "RESOLVED",
+    "release10_preparation": "AUTHORIZED",
+    "release10_qualification": "AUTHORIZED_NOT_EXECUTED",
+    "release10_physical_attempt": "CONDITIONALLY_AUTHORIZED_NOT_EXECUTED",
+    "historical_experimental_equilibrium": "PREVIOUSLY_RECORDED_PASS",
+    "exact_fixed_load_production_transfer_validation": "INCOMPLETE",
+    "meaningful_forward_equilibrium": "NOT_ESTABLISHED",
+    "validated_forward_restart_checkpoint": "NOT_ESTABLISHED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "measured_f1852_causal_refinement_evidence": "NOT_ESTABLISHED_BY_RELEASE10",
+    "multiple_successful_adaptive_cycles": "NOT_ESTABLISHED",
+    "scientific_acceptance": "NOT_REQUESTED",
+    "master_goal_status": "OPEN",
+    "continue_research": true
+  }
+}
