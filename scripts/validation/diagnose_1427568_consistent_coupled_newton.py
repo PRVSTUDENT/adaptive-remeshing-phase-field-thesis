@@ -878,11 +878,13 @@ try:
             _sel_steps = set()
             if dr['id'] == 'u_free_branch_compatible':
                 _sel_steps = set(float(s) for s in kv.get('free_mech_selected_base_steps', []))
-            # Op029 exception fix (recorded; attempt consumed, no retry):
-            # the stored mechanical vector block IS the free-space vector
-            # (length len(free)); dv[0:nf][free] is out of bounds whenever a
-            # prescribed DOF exists (len(free)<nf, max global id == nf-1...
-            # truncated slice). Use the free-space block directly.
+            # Op030 correction (R30-03 comment): nf == len(free) by
+            # definition; dv[:nf] is ALREADY the reduced-space mechanical
+            # block. Applying global `free` indices to it (dv[0:nf][free])
+            # double-restricts and indexes out of bounds (global id 23484
+            # in a length-23484 reduced vector). Pass the reduced block
+            # directly; _exact_coeffs performs the single reduced->global
+            # expansion (_du[free] = _cv).
             _mech_coeffs = _exact_coeffs(dv[0:len(free)]) if dr['id'] == 'u_free_branch_compatible' else None
         else:
             _h_grid = (1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8)

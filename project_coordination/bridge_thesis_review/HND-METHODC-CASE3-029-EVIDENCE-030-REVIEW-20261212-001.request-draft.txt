@@ -1,0 +1,32 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-029-EVIDENCE-030-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-INFORMATIVE-BALANCED-KDU-DIRECTION-PREPARATION-20261212-029",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision B: guarded op029 Stage A/B measured result (EXCEPTION after successful screening of eligible Kdu directions) — accept record and prescribe next operation",
+  "commit_sha": "558d26ab2613027ecc4dbcb939938c55dcafd372",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the measured op029 outcome (eligible stencil-aware directions found within 22 evaluations, then an IndexError in diagnostic coefficient extraction before any FD quotient) should be accepted as a bounded record, and what single next bounded operation (presumably the one-line extraction fix plus a fresh decision-A for one guarded attempt) is scientifically justified without modifying physics or tolerances.",
+    "expected_numerical_result": "Decision B on the op029 measured record plus exactly one prescribed next bounded operation. Decision A for any new attempt is NOT requested here; decision C NOT requested. Master goal OPEN.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/558d26ab2613027ecc4dbcb939938c55dcafd372/results/validation/evidence_stageab_20261212_029_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "repository_path": "results/validation/evidence_stageab_20261212_029_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "sha256": "36E3BE6687CE3C11CD55273EB8F88928889C4B400630EAC9E001E10E777CE17F", "commit": "558d26ab2613027ecc4dbcb939938c55dcafd372"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/558d26ab2613027ecc4dbcb939938c55dcafd372/results/validation/evidence_stageab_20261212_029_guarded/terminal_evidence.json", "repository_path": "results/validation/evidence_stageab_20261212_029_guarded/terminal_evidence.json", "commit": "558d26ab2613027ecc4dbcb939938c55dcafd372"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/558d26ab2613027ecc4dbcb939938c55dcafd372/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "0AF1DE9AD756D9F386DC1544F97E8FED1897AD27B7C0825557752C6D1D3D1C6D", "commit": "558d26ab2613027ecc4dbcb939938c55dcafd372"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-029-RELEASE3-20261212-001 (APPROVE decision A only; response delivered as owner-pasted clipboard envelope, validated (outer OK/matching correlation), archived byte-exact; validated-response SHA-256 E400B332... bound into wrapper at 1a9ea811b).",
+  "results": "Single guarded attempt consumed (reservation TERMINAL, exit 0, 20.5 s, 8 assemblies, 0 solves, 0 Stage C/PBS, inputs unchanged before/after). Stage A PASS (28 iters). Screening SUCCEEDED: 22 candidates evaluated (seed 3, localized 19), 64 informative columns; eligible localized_dof_8105_plus (positive_2nd, base_steps [1e-6,2e-6]) and _minus (negative_2nd); selected product max 0.1597. The attempt then raised IndexError at h-study entry: _exact_coeffs(dv[0:nf][free]) — the stored mechanical vector is free-space length (23484 < nf); slicing dv[0:nf] truncates and global free ids (max 23484) index out of bounds. Latent since the op027 closure introduced the line; first exercised now that a direction was selected (op027 selected none). No FD quotient computed; no Kdu coverage claimed. Executor fix recorded (dv[0:len(free)]) at 558d26ab2, py_compile PASS, NOT rerun (attempt consumed, no retry). Requesting determination: accept as bounded record (screening success + diagnostic extraction defect, physics untouched) and prescribe the next single bounded operation.",
+  "request": "Decision B plus consultation: (1) accept/reject the op029 measured record (EXCEPTION with successful screening) as a bounded diagnostic record, including interpretation limits; (2) confirm the one-line extraction fix addresses the defect without physics/tolerance changes; (3) classify findings; (4) specify exactly one next bounded operation (scope, synthetic needs, execution limits) toward obtaining the actual Kdu FD evidence. Distinguish (A) not requested, (B) acceptance, (C) completion. Master goal OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
