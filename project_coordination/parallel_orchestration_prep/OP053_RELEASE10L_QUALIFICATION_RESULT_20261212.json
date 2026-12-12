@@ -1,0 +1,19 @@
+{
+  "record_type": "OP053_RELEASE10L_QUALIFICATION_RESULT",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "numerical_package_commit": "4e097fc4d0cc9d4dd4e811a5f1f325f73ab46e92",
+  "bindings_commit": "5c9095677",
+  "decision_b_approve_sha256": "2095E01F3C36F9636A0A5EB8F28F1C376049446A96DCE3FDEC1E8544D82A022D",
+  "command": "python -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+  "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+  "result": "1 failed, 40 passed in 2.13s",
+  "failed_test": "test_OP053R10_exact_line_search_selects_best_feasible",
+  "failure_detail": "Identical merit values to R10K: exact 7.2058041749896935 > backtracking 7.2051163034855366. Despite adding minimizer/start/endpoint candidates, candidate list capped at n_scan=20 keeps grid points first (_cands=_seen[:20] truncates appended extras when grid already has 20 unique points), so 0.5*bound minimizer is dropped before evaluation. Implementation defect in candidate prioritization; test expectation correct per Decision B. No code changed after run.",
+  "exit_code": 1,
+  "invocations_consumed": 1,
+  "recorded_at_utc": "2026-12-12T21:22:00Z",
+  "conditions": "Corrected exact-search fresh qualification per Decision B 2095E01F. Physical NOT executed (FAIL gate). Zero assemblies/Abaqus/PBS.",
+  "physical_attempt_executed": false,
+  "abaqus": 0,
+  "pbs": 0
+}
