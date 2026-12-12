@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-034-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-STAGEC-EXECUTABLE-ENTRY-CLOSURE-20261212-034",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A (Op034 Stage C): minimal executable closure implemented; single synthetic invocation consumed by harness BOM defect (corrected, not rerun) — grant one bounded invocation and/or approve the guarded Stage C attempt",
+  "commit_sha": "a90d1096cad78112fedb92f9367d7e7449255850",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected executable entry path (import-before-use, OP034-exclusive token, finite guards, convergence pre-check, AUDIT_INCOMPLETE terminal expectation) admits the Stage C reduced-space Newton on the real increment-16 state to simultaneous equilibrium under unchanged thresholds.",
+    "expected_numerical_result": "Reviewer decision on: (i) ONE bounded additional genuinely-synthetic qualification invocation to execute the corrected AST harness (prior single invocation consumed: 30 passed, T34-01/02 failed on harness BOM parse, corrected utf-8-sig source-only, NOT rerun), and/or (ii) exactly one guarded Stage C attempt (<=1800s, <=2000 assemblies, <=100 its, <=200 solve attempts, 0 Abaqus/PBS) at corrected commit a90d1096c with fresh binding. Master goal OPEN.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/a90d1096cad78112fedb92f9367d7e7449255850/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "3718909200030CD87561A2D62C2AE2AEA1623E0F471A6DE7594C92DDB3B44B28", "commit": "a90d1096cad78112fedb92f9367d7e7449255850"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/a90d1096cad78112fedb92f9367d7e7449255850/tests/unit/test_operation_034_stagec_executable_entry.py", "repository_path": "tests/unit/test_operation_034_stagec_executable_entry.py", "sha256": "0C167E7553C930565FB03A773B4C754B0D06C22864608E95247A5E2E2CB0E1AE", "commit": "a90d1096cad78112fedb92f9367d7e7449255850"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/c9cab1c419ef1049877227defa75b460847d710b/project_coordination/local_execution/method_c_case3_local_stagec_20261212_034.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_034.release-manifest.json", "sha256": "E2E33825FD4A2EEF28DC5FFCB6C087D666FCB3696D09F0DBEA926CC628F4B809", "commit": "c9cab1c419ef1049877227defa75b460847d710b"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/a90d1096cad78112fedb92f9367d7e7449255850/project_coordination/sessions/2026-12-12_operation_034_accounting.json", "repository_path": "project_coordination/sessions/2026-12-12_operation_034_accounting.json", "commit": "a90d1096cad78112fedb92f9367d7e7449255850"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-033-RELEASE-20261212-001 (REJECT: entry NameError, non-exclusive tokens, intermediate expected status) prescribing exactly this minimal op034 with 1 synthetic invocation. Op033 accounting now published (2026-12-12_operation_033_accounting.json) without rerunning consumed tests.",
+  "results": "Op034 minimal closure: import of stage_c_entry_authorized moved BEFORE first use (aliased _entry_pred, shared predicate); STAGE_C_ACCEPTED_TOKENS restricted to OP034 only (OP031/032/033 rejected; diagnostic+manifest aligned and verified by assertion); explicit finite guards on Jsel data/lin_res/etas; convergence pre-check before factorization; expected status COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE (actual Stage D terminal; also corrected in preserved op033 manifest record). Single authorized invocation executed: 30 passed, T34-01/T34-02 failed ONLY because the AST harness read the diagnostic with utf-8 (BOM U+FEFF SyntaxError) before executing the fragment — production entry code not exercised by those two cases. Harness corrected to utf-8-sig source-only; NOT rerun (failure policy). Zero real-input/StageC/Abaqus/PBS; 138/142. Fresh binding consistent (definition/runtime E2E33825.../owner-auth/bound034; Approve placeholder unbound; py_compile PASS on corrected harness).",
+  "request": "Decision A: (i) grant or deny ONE bounded additional genuinely-synthetic qualification invocation (prescribed op034 command, <=120s) to execute the corrected harness, stating exact authorized count if granted; and/or (ii) approve exactly one guarded Stage C attempt (<=1800s, <=2000 assemblies, <=100 its, <=200 solve attempts, <=20 trials/it, <=1000 trials, 0 Abaqus/PBS, automatic_retry=false) at corrected commit a90d1096c after binding this APPROVE hash and prelaunch authentication. Decisions B/C NOT requested.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) synthetic+physical permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

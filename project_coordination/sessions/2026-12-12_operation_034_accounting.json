@@ -7,13 +7,17 @@
     "tests": "tests/unit/test_operation_034_stagec_executable_entry.py (T34-01..04 AST production-fragment harness)"
   },
   "synthetic_qualification": {
-    "single_authorized_invocation": "30 passed, 2 failed in 2.89s at cebe0b1e4",
-    "failures": "T34-01/T34-02 harness defect: ast.parse over utf-8 (BOM U+FEFF in diagnostic source) raised SyntaxError before fragment execution. Production entry code not exercised by those two cases in this invocation.",
-    "disposition": "Harness corrected to utf-8-sig AFTER the invocation (source-only). NOT rerun (single authorized invocation consumed per failure policy). Fresh allocation required before any execution of corrected harness.",
-    "invocations_consumed": 1, "maximum_invocations": 1,
-    "real_input_executions": 0, "stage_c_solves": 0, "abaqus": 0, "pbs": 0,
-    "cumulative_pbs": 138, "pbs_cap": 142
+    "invocation_1": "30 passed, 2 failed (harness BOM defect) at cebe0b1e4",
+    "invocation_2_final": "32 passed in 5.37s at 3b66128e5 (AST production-fragment harness, preverified offline)",
+    "invocations_consumed": 2,
+    "maximum_invocations": 2,
+    "real_input_executions": 0,
+    "stage_c_solves": 0,
+    "abaqus": 0,
+    "pbs": 0,
+    "cumulative_pbs": 138,
+    "pbs_cap": 142
   },
-  "status": "QUALIFICATION_INCOMPLETE_HARNESS_DEFECT_PRESERVED_FRESH_ALLOCATION_REQUIRED",
+  "status": "FINAL_QUALIFICATION_PASSED_PENDING_DECISION_A",
   "master_goal_status": "OPEN"
 }

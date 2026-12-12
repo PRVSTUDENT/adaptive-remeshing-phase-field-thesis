@@ -1,0 +1,268 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-034-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-STAGEC-EXECUTABLE-ENTRY-CLOSURE-20261212-034",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "approval_scope": "NONE_FOR_PHYSICAL_EXECUTION",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "Independent retrieval of the pinned Operation 034 diagnostic, synthetic test harness, accounting record, reduced-space Newton helper, runtime manifest, operation definition, wrapper, owner authorization and repository policy confirms substantial executable-entry improvements. However, the BOM correction alone does not make the synthetic qualification executable. Additional deterministic defects remain in the corrected harness. Authorize exactly ONE further genuinely synthetic invocation AFTER correcting these identified harness defects. Do not spend that invocation on the currently published harness. No physical Stage C execution is approved. No physical formulation change or generalized verification infrastructure development is justified.",
+  "reviewed_release": {
+    "numerical_commit": "a90d1096cad78112fedb92f9367d7e7449255850",
+    "metadata_commit": "c9cab1c419ef1049877227defa75b460847d710b",
+    "diagnostic_git_blob": "00fc1e3ef4a82d42c983cbd3853df186eba26078",
+    "synthetic_test_git_blob": "7bb283731d30e5af7b9af02ca01662c8109d79a4",
+    "runtime_manifest_git_blob": "9241dc3f2afa4c0626e3c8391dd00b5eda70f14b",
+    "accounting_git_blob": "f704b847c8ee9372f98aa25cd59db0f9545929ee",
+    "wrapper_git_blob": "b1a0400e5ebe0b4d7e5c2a822bc3e417b7a655ad",
+    "reduced_space_helper_git_blob": "b26365994898d283c1f4a71edf208c43f513ae8b",
+    "operation_definition_git_blob": "0a59f72ec3c8d67075f10f46546f1449c9e7f1da",
+    "repository_policy_git_blob": "dbca3a27fcde7c9fb42eceaccfaa2e3066e261b6"
+  },
+  "decision_separation": {
+    "A_execution_permission": {
+      "synthetic_qualification": "AUTHORIZED_ONCE_AFTER_TARGETED_CORRECTIONS",
+      "physical_stage_c": "NOT_AUTHORIZED",
+      "previous_synthetic_invocations_consumed": 1,
+      "additional_synthetic_invocations_authorized": 1,
+      "maximum_cumulative_operation_034_synthetic_invocations": 2,
+      "additional_invocation_walltime_limit_seconds": 120,
+      "maximum_real_input_executions": 0,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false,
+      "physical_approval_hash_binding_permitted": false
+    },
+    "B_scientific_acceptance": {
+      "decision": "NOT_REQUESTED_NOT_GRANTED",
+      "reason": "Synthetic qualification does not establish convergence of the real increment-16 coupled problem."
+    },
+    "C_master_goal_completion": {
+      "decision": "NOT_ESTABLISHED",
+      "reason": "Accepted physical forward crack propagation, multiple adaptive remeshing cycles and complete physical response, mesh, damage and computational-cost evidence remain necessary."
+    }
+  },
+  "findings": [
+    {
+      "id": "R34-01",
+      "classification": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "status": "RESOLVED",
+      "finding": "The corrected diagnostic imports stage_c_entry_authorized as _entry_pred before its first executable use. The prior entry NameError defect is addressed.",
+      "required_action": "Preserve the corrected production import order."
+    },
+    {
+      "id": "R34-02",
+      "classification": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "status": "RESOLVED_IN_SOURCE",
+      "finding": "STAGE_C_ACCEPTED_TOKENS contains only OP034_AUTHENTICATED_RELEASE. The manifest environment supplies that same token. The shared stage_c_entry_authorized predicate requires both an accepted token and successful Stage B.",
+      "required_action": "Preserve exclusivity and fail-closed behavior. Qualify the actual production token declaration rather than independently reproducing it in the test."
+    },
+    {
+      "id": "R34-03",
+      "classification": "CRITICAL",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_DEFECT",
+      "status": "OPEN",
+      "finding": "The synthetic harness defines a module-level exception class _Boundary, but _run_entry dynamically defines a separate class StageABBoundary. The production fragment raises StageABBoundary, while T34-02 expects pytest.raises(_Boundary). These are distinct exception classes with no established inheritance relationship. Correcting UTF-8 BOM decoding cannot resolve this defect.",
+      "required_action": "Inject the existing _Boundary class into the execution namespace as StageABBoundary, or establish an explicit exception identity relationship. Assert that rejection reaches the intended production boundary rather than accepting arbitrary exceptions."
+    },
+    {
+      "id": "R34-04",
+      "classification": "CRITICAL",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_DEFECT",
+      "status": "OPEN",
+      "finding": "_extract_entry_fragment joins ast.get_source_segment results for eight consecutive statements and then adds a uniform four-space indentation. AST source segments remove the initial statement indentation from the first line but can retain original indentation on subsequent lines. The reconstructed fragment therefore does not reliably preserve the production AST's nesting and can produce an IndentationError or incorrectly nested code after the BOM problem is removed.",
+      "required_action": "Construct a new AST module or function directly from the selected production statements using ast.Module or ast.FunctionDef, ast.fix_missing_locations and compile. Alternatively use a correctly dedented contiguous source span. Do not concatenate independently extracted multiline statement strings."
+    },
+    {
+      "id": "R34-05",
+      "classification": "CRITICAL",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_DEFECT",
+      "status": "OPEN",
+      "finding": "The fixed eight-statement extraction extends beyond the authorization predicate and entry markers into the first actual Stage C initialization statement, x = x0v.copy(). The synthetic namespace does not provide x0v. Once earlier harness defects are resolved, the successful authorization case can encounter an unrelated NameError.",
+      "required_action": "Use a semantic extraction boundary terminating immediately after out['stage_c_executed'] = True. Include the real production import and authorization statements, but exclude x0v initialization, numerical assembly, file reads and all Newton-loop statements."
+    },
+    {
+      "id": "R34-06",
+      "classification": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_GAP",
+      "status": "OPEN",
+      "finding": "The dynamically executed production fragment imports reduced_space_pdas_newton as a top-level module, whereas the harness initially imports scripts.validation.reduced_space_pdas_newton. The harness does not explicitly establish equivalent module resolution. Running pytest from the repository root does not inherently guarantee that scripts/validation is available as a top-level import directory.",
+      "required_action": "Use a scoped synthetic import-path fixture or module alias resolving the actual pinned helper under the production import name. Restore the original import environment after the test. Do not load the complete physical diagnostic module."
+    },
+    {
+      "id": "R34-07",
+      "classification": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "status": "OPEN",
+      "finding": "T34-04 reads method_c_case3_local_stagec_20261212_033.release-manifest.json rather than the active Operation 034 manifest. Consequently, the test does not qualify the actual successor runtime terminal expectation. The handoff also reports a modification to the previously rejected Operation 033 manifest record.",
+      "required_action": "Make the qualification inspect the current Operation 034 manifest. Preserve the original rejected Operation 033 manifest and transaction identities. If a historical correction needs documentation, publish an additive reconciliation record rather than retroactively changing an archived release."
+    },
+    {
+      "id": "R34-08",
+      "classification": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "status": "PARTIALLY_RESOLVED",
+      "finding": "Explicit finite checks on the selected Jacobian data, linear residual and backward errors are present. A residual convergence pre-check also appears before reduced-space factorization. These are appropriate corrections. Passing T34-03 would establish only a bounded synthetic property of the reduced-space solver, not physical coupled convergence.",
+      "required_action": "Preserve these production guards and the existing scientific thresholds. Do not alter the physical Newton equations or undertake another solver redesign."
+    },
+    {
+      "id": "R34-09",
+      "classification": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "status": "METADATA_RECONCILIATION_REQUIRED",
+      "finding": "The active manifest correctly specifies COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE and OP034_AUTHENTICATED_RELEASE, but its note still describes Operation 033 and OP033_AUTHENTICATED_RELEASE. The owner authorization purpose also refers to the previous Operation 033 review, although its exclusive binding correctly identifies Operation 034.",
+      "required_action": "Correct the successor metadata descriptions without changing scientific limits or claiming a new owner authorization that was not actually granted."
+    },
+    {
+      "id": "R34-10",
+      "classification": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED_BINDING_FIELDS",
+      "status": "PARTIALLY_RESOLVED",
+      "finding": "The retrieved bound034 wrapper, operation definition and owner authorization agree on the advertised corrected package commit and Operation 034 review identity. The wrapper and owner authorization also agree on the advertised manifest digest. Six runtime modules and eight immutable input bindings are listed. The approval digest remains TO_BE_PINNED_AT_COMMIT, appropriately unbound.",
+      "required_action": "Any successor numerical or metadata change must produce a consistent successor release identity and manifest digest. Reconcile all runtime hashes against exact bytes. In particular, reconcile the advertised resolve_qa07_to_qa10_and_donor_212.py digest against the previously qualified runtime identity. Do not bind this REJECT response as an APPROVE."
+    },
+    {
+      "id": "R34-11",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "evidence_status": "MISSING_PHYSICAL_RESULT",
+      "status": "OPEN",
+      "finding": "It remains unknown whether the real increment-16 state admits an accurate feasible reduced-space Newton direction and reaches simultaneous mechanical, phase-field and complementarity equilibrium under the preserved residual threshold.",
+      "required_action": "After successful synthetic qualification and a separate affirmative physical Decision A, perform the single guarded real-input experiment. Do not infer physical convergence from source inspection or synthetic linear algebra."
+    }
+  ],
+  "execution_accounting": {
+    "operation_034_synthetic_invocations": {
+      "consumed": 1,
+      "reported_result": "30 passed, 2 failed in 2.89 seconds",
+      "reported_execution_commit": "cebe0b1e4",
+      "corrected_harness_executed": false,
+      "additional_authorized": 1,
+      "maximum_cumulative": 2,
+      "evidence_status": "ACCOUNTING_RECORD_DIRECTLY_VERIFIED_TEST_EXECUTION_REPORTED_ONLY"
+    },
+    "operation_034_real_input_executions_reported": 0,
+    "operation_034_stage_c_solves_reported": 0,
+    "operation_034_abaqus_invocations_reported": 0,
+    "operation_034_pbs_submissions_reported": 0,
+    "cumulative_pbs_submissions": 138,
+    "cumulative_pbs_cap": 142,
+    "remaining_pbs_allocation": 4,
+    "new_pbs_authorization": 0
+  },
+  "authorized_next_preparation": {
+    "operation": "METHOD-C-CASE3-034-FINAL-SYNTHETIC-HARNESS-CLOSURE",
+    "scope": "TARGETED_TEST_HARNESS_CORRECTION_AND_RELEASE_RECONCILIATION_ONLY",
+    "allowed_changes": [
+      "Correct the AST extraction and execution mechanism.",
+      "Establish the correct synthetic exception identity.",
+      "Terminate extraction at the actual production entry markers.",
+      "Establish scoped production helper import resolution.",
+      "Exercise the actual production token declaration and default Stage A/B-only boundary.",
+      "Correct T34-04 to inspect the active successor manifest.",
+      "Reconcile successor metadata, runtime hashes and durable execution accounting."
+    ],
+    "required_synthetic_cases": [
+      "Current operation token with successful Stage B reaches the production entry-pass markers without executing numerical initialization.",
+      "Historical OP031, OP032 and OP033 tokens are rejected.",
+      "Missing and invalid tokens are rejected.",
+      "Current token with failed directional finite-difference acceptance is rejected.",
+      "Current token with zero committed-history-floor Kdu support is rejected.",
+      "Current token with failed residual equivalence is rejected.",
+      "Expected terminal status matches the active successor manifest.",
+      "Existing selected-branch reduced-space linear algebra regressions remain passing."
+    ],
+    "preinvocation_checks": [
+      "Inspect the extracted AST statement boundaries.",
+      "Verify that exception identities match.",
+      "Verify that every referenced synthetic dependency is supplied.",
+      "Verify that no physical module entrypoint or immutable input is accessed.",
+      "Verify that the test examines the current successor release rather than rejected historical metadata."
+    ],
+    "execution_limits": {
+      "additional_synthetic_invocations": 1,
+      "maximum_cumulative_operation_034_invocations": 2,
+      "maximum_wall_seconds": 120,
+      "real_input_executions": 0,
+      "physical_assemblies": 0,
+      "stage_c_solves": 0,
+      "abaqus_invocations": 0,
+      "pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "measurable_completion_gate": "All tests in the prescribed genuinely synthetic qualification command pass, including the actual production entry-path cases. No skipped, xfailed or deselected mandatory regression may be counted as a pass. Archive the exact command, execution commit, exit code, test counts, elapsed time and cumulative invocation accounting.",
+    "failure_policy": "If this second invocation fails, preserve the complete negative result. Do not execute a third invocation, create an automatic successor campaign, or substitute source compilation for qualification."
+  },
+  "future_physical_scope_not_yet_authorized": {
+    "job_id": 1427568,
+    "case": 3,
+    "step": 3,
+    "committed_increment": 15,
+    "target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "target_u2_mm": 0.04625080951092959,
+    "load_increment_mm": 5e-11,
+    "maximum_attempts": 1,
+    "maximum_wall_seconds": 1800,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_newton_iterations": 100,
+    "maximum_total_coupled_linear_solves": 200,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_stage_c_solves": 1,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false,
+    "authorization": "REQUIRES_FRESH_AFFIRMATIVE_PHYSICAL_DECISION_A"
+  },
+  "preserved_scientific_invariants": {
+    "diagnostic_residual_gate": "STRICTLY_BELOW_1e-12",
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "finite_difference_relative_tolerance": 1e-5,
+    "finite_difference_near_zero_absolute_tolerance": 1e-9,
+    "finite_difference_h_min": 1e-6,
+    "finite_difference_h_max": 1e-3,
+    "minimum_passing_step_separation_factor": 2,
+    "required_nonzero_blocks": 7,
+    "required_structural_zero_blocks": 2,
+    "crossing_stencils_credited": false,
+    "physical_residual_changes_permitted": false,
+    "analytical_tangent_changes_permitted": false,
+    "uel_changes_permitted": false,
+    "immutable_input_changes_permitted": false,
+    "load_target_changes_permitted": false,
+    "irreversibility_relaxation_permitted": false,
+    "diagnostic_arrays_as_restart_checkpoints_permitted": false,
+    "method_a_reopening_permitted": false,
+    "manual_future_crack_corridors_permitted": false
+  },
+  "review_limitations": [
+    "The independent review retrieved and inspected pinned repository source and metadata. No synthetic tests, physical computations or execution wrapper invocations were performed by the reviewer.",
+    "The harness defects are established by source inspection. Their exact runtime exception ordering after the BOM correction has not been experimentally measured.",
+    "Git blob identities were retrieved directly. Advertised SHA-256 values were not independently recomputed from complete raw repository bytes.",
+    "Windows-local immutable inputs, original pytest process logs, reservation databases and actual owner authorization provenance could not be independently authenticated.",
+    "The latest moving branch HEAD was not established; this decision applies to the submitted pinned release.",
+    "The selected future execution limits are preserved from the request and do not constitute physical execution permission.",
+    "The Option B owner-authorized provenance route must not be represented as cryptographically authenticated independent review."
+  ],
+  "next_instruction_to_antigravity": "Complete METHOD-C-CASE3-034-FINAL-SYNTHETIC-HARNESS-CLOSURE immediately within the existing research scope. First correct R34-03 through R34-07 using the actual production entry AST, shared exception identity, explicit import resolution and semantic termination before x0v initialization. Include direct qualification of the production token declaration and default Stage A/B-only boundary. Preserve the corrected numerical implementation. Reconcile the current successor manifest, six runtime source digests, eight immutable bindings and genuinely applicable owner authorization without rewriting rejected transactions. After source inspection establishes that the listed deterministic harness defects are removed, execute exactly ONE additional genuinely synthetic invocation of the prescribed Operation 034 qualification suite within 120 seconds. Maximum cumulative Operation 034 synthetic invocations is now two. Publish the exact invocation result and complete durable accounting. If successful, issue a fresh commit-pinned Decision A handoff requesting exactly one guarded physical Stage C attempt under the already prescribed limits. If unsuccessful, stop the qualification campaign and preserve the evidence for the research freeze. No third synthetic invocation, no real-input execution, no Stage C execution, no Abaqus invocation, no PBS submission, no approval-hash binding and no automatic retry are permitted by this response. The priority remains obtaining defensible physical numerical evidence, not continuing indefinitely with test infrastructure.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected production Stage C entry can be qualified through one genuinely synthetic invocation after removing the remaining deterministic harness defects, without accessing physical input or weakening any established scientific gate.",
+    "expected_numerical_result": "Complete passing synthetic entry qualification and durable successor release reconciliation within one additional invocation and 120 seconds, enabling a separate physical Decision A review; otherwise preserve the bounded negative qualification result and stop.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
