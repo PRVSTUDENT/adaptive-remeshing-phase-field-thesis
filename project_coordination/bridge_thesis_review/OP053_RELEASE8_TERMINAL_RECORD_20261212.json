@@ -1,0 +1,86 @@
+{
+  "record": "OP053_RELEASE8_TERMINAL_RECORD",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision_a": {
+    "correlation_id": "HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001",
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "master_goal_status": "OPEN",
+    "archive_sha256": "B2AE2E36CF1869A00627BA0B8751DE8FF3EEB4122E010F6262C8F891BF489873",
+    "qualification_repetitions": 0,
+    "physical_attempts_authorized": 1
+  },
+  "binding_reconciliation": {
+    "commit": "97610d7c5300a8364dc2ea1721821f27f6ed8515",
+    "manifest_sha256": "4B55CE107C708FFD1395584CFFA4EF67ADED23D383CAE67A5A8A7D301548F5FC",
+    "driver_sha256": "63E63CBAF55D35A92C4F8ABF020B2E1304BCAC110485CBF321F4EB6946ED67A3",
+    "identity_matrix": "10/10 true",
+    "prelaunch": "PASS_READ_ONLY (15/15 hashes, reservations 0, children 0)"
+  },
+  "qualification_reuse": {
+    "release7_result": "35/35 PASS, exit 0, 1.45s",
+    "output_sha256": "DF3D2D9E686BC0491F8488E2C06963B16890B43260097973759AFCFB0DD384A2",
+    "pytest_repetitions": 0
+  },
+  "physical_attempt": {
+    "executed": true,
+    "controller_task": "s72ypoi0",
+    "process_exit_code": 0,
+    "duration_seconds": 468.26,
+    "scientific_status": "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS",
+    "controller_failure_reason": "EVIDENCE_STATUS_NONPASSING (evidence status HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS != expected EXPERIMENTAL_FORWARD_TARGET_REACHED)",
+    "reservation_state": "TERMINAL",
+    "newton_status": "EXPERIMENTAL_PRECHECK_RECORDED",
+    "assembly_calls_used": 433,
+    "coupled_linear_solves_used": 100,
+    "backtracking_trials_used": 100,
+    "elapsed_seconds": 464.68,
+    "cpu_seconds": 460.03,
+    "forward_crack_propagation_established": false,
+    "committed_history_immutable": true,
+    "committed_history_immutable_final": true,
+    "signed_damage_change_vs_raw_donor": {"min": 0.0, "max": 1.88e-12},
+    "signed_history_change_vs_H15": {"min": 0.0, "max": 1.49e-07},
+    "phase_violations": {"lower_max": 0.0, "upper_max": 0.0},
+    "load_states": [
+      {
+        "target_u2_mm": 0.04625080951092959,
+        "role": "historical",
+        "experimental_pass_1e-10": true,
+        "strict_pass_1e-12": false
+      },
+      {
+        "target_u2_mm": 0.04635080946092959,
+        "role": "forward",
+        "termination_mechanism": "SHARED_OUTER_NATURAL_EXHAUSTION",
+        "correction_applied": false,
+        "experimental_pass_1e-10": false,
+        "strict_pass_1e-12": false
+      }
+    ],
+    "interpretation": "Historical experimental equilibrium reproduced and physical audit passed; forward target NOT reached (shared outer exhaustion, no accepted correction at forward state). No forward crack propagation established. H15 immutable; no healing beyond roundoff-scale signed changes."
+  },
+  "evidence_files": {
+    "terminal_evidence": "stagec_20261212_053/terminal_evidence.json",
+    "diagnostic_json": "stagec_20261212_053/increment16_1427568_consistent_coupled_newton_r3.json",
+    "manifest": "stagec_20261212_053/increment16_1427568_consistent_coupled_newton_r3_manifest.json",
+    "journal": "stagec_20261212_053/stage_c_progress_journal.jsonl",
+    "figures": [
+      "stagec_20261212_053/fig_1427568_consistent_coupled_newton_r3.png",
+      "stagec_20261212_053/fig_1427568_consistent_coupled_newton_increment_r3.png"
+    ]
+  },
+  "accounting": {
+    "pbs_cumulative": 138,
+    "pbs_cap": 142,
+    "additional_pbs": 0,
+    "abaqus_invocations": 0,
+    "master_goal_status": "OPEN"
+  },
+  "watchdog": {
+    "mode": "monitor (read-only)",
+    "task": "s4uk0xuk",
+    "pid": 19704,
+    "relaunch_authorized": false
+  }
+}
