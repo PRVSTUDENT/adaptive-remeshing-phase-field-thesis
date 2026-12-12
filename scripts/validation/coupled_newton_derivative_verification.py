@@ -760,6 +760,45 @@ def interval_branch_clean_piecewise(margin0, a_s, b_s, r, q, c12, t_lo, t_hi):
     return not bad
 
 
+def kdu_column_strengths(kdu_sparse):
+    """Operation 029 correction (R29_REDUCED_COLUMN_INDEX +
+    R29_SIGNED_COLUMN_MAXIMUM): maximum ABSOLUTE magnitude per column of a
+    sparse Kdu block, in REDUCED column coordinates (the matrix columns are
+    already reduced free-DOF positions). Direct CSC indptr/data traversal;
+    empty columns and explicit zeros yield 0.0; nonfinite entries yield
+    nan (fail-closed upstream). Returns a 1-D float array."""
+    csc = kdu_sparse.tocsc()
+    out = np.zeros(csc.shape[1], dtype=float)
+    indptr = np.asarray(csc.indptr); data = np.asarray(csc.data, dtype=float)
+    for j in range(csc.shape[1]):
+        seg = data[indptr[j]:indptr[j + 1]]
+        if seg.size:
+            out[j] = float(np.max(np.abs(seg))) if np.all(np.isfinite(seg)) else float('nan')
+    return out
+
+
+def margin_aware_direction(grad_psi_free, margin0, strength, free_dofs):
+    """Operation 029 correction (R29_MARGIN_AWARE_CONSTRUCTION): one
+    genuinely history-margin-informed distributed candidate.
+
+    Weights each free DOF by its Kdu column strength, then suppresses DOFs
+    whose directional history sensitivity is large relative to the local
+    margin scale: w_i = strength_i / (1 + |dpsi_i| / (median|margin|+eps)).
+    DOFs that most threaten the limiting history margins are down-weighted;
+    the result is unit-normalized. Deterministic; screening downstream
+    remains exact."""
+    g = np.asarray(grad_psi_free, dtype=float)
+    s = np.asarray(strength, dtype=float)
+    m = np.asarray(margin0, dtype=float)
+    scale = float(np.median(np.abs(m))) if m.size else 0.0
+    if not np.isfinite(scale) or scale <= 0:
+        scale = float(np.max(np.abs(m))) if m.size and np.any(np.isfinite(m)) else 1.0
+    w = np.where(np.isfinite(s) & np.isfinite(g), s, 0.0) / (
+        1.0 + np.abs(np.where(np.isfinite(g), g, 0.0)) / (scale + 1e-300))
+    n = float(np.linalg.norm(w))
+    return (w / n) if n > 0 else w
+
+
 def rank_mechanical_candidates(candidates):
     """Operation 027 (M04): deterministic ranking of qualified candidates.
 

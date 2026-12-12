@@ -98,6 +98,42 @@ def test_T29_distributed_succeeds_where_singles_fail():
     assert qd['eligible'] and not qs['eligible']
 
 
+def test_T29R_sparse_ranking_production_path():
+    # R29_REDUCED_COLUMN_INDEX + R29_SIGNED_COLUMN_MAXIMUM: exercise the
+    # ACTUAL production helper cdv.kdu_column_strengths on a SciPy CSC
+    # matrix with noncontiguous reduced positions, all-negative and
+    # mixed-sign columns, empty columns and explicit stored zeros.
+    from scipy import sparse
+    # Columns (reduced positions 0..5): col0 all-negative strong, col1
+    # mixed-sign strongest negative, col2 zero, col3 empty, col4 explicit
+    # zeros only, col5 weak positive.
+    rows = [0, 1, 0, 1, 0, 2]
+    cols = [0, 0, 1, 1, 5, 5]
+    data = [-3.0, -1.0, 0.25, -2.0, 0.5, 0.0]
+    M = sparse.csc_matrix((data, (rows, cols)), shape=(4, 6))
+    got = cdv.kdu_column_strengths(M)
+    expect = np.array([3.0, 2.0, 0.0, 0.0, 0.0, 0.5])
+    assert np.allclose(got, expect)
+    # Reduced-position semantics: strengths index reduced columns directly;
+    # a global-id lookup (free[_pos] >> ncols) would be out of bounds --
+    # production must use _pos. Global ids are only external labels.
+    free_global = np.array([101, 7071, 3, 11077, 8, 99999])
+    order = [int(p) for p in np.argsort(-got)]
+    assert order[0] == 0 and order[1] == 1  # strongest first, both signs handled
+    assert free_global[order[0]] == 101
+
+
+def test_T29R_margin_aware_direction_suppresses_threatening_dofs():
+    # R29_MARGIN_AWARE_CONSTRUCTION: DOFs with large directional history
+    # sensitivity relative to margin scale are down-weighted.
+    grad = np.array([10.0, 0.01, 0.01])     # DOF0 threatens margins strongly
+    strength = np.array([1.0, 1.0, 1.0])
+    margin = np.array([0.001, 1.0, 1.0])
+    w = cdv.margin_aware_direction(grad, margin, strength, np.arange(3))
+    assert w[0] < w[1] and w[0] < w[2]
+    assert abs(float(np.linalg.norm(w)) - 1.0) < 1e-12
+
+
 def test_T29_rejection_diagnostics_shape():
     # qualify helper + stencil steps provide the fields production records.
     plus, minus = cdv.stencil_compatible_steps(lambda t: abs(t) <= 1.5e-6)

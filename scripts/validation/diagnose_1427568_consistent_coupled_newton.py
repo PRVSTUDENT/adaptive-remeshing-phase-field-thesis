@@ -528,6 +528,8 @@ try:
                 _cache[_t] = bool(_st['signature'] == _base_hist)
             return _cache[_t]
         _plus_raw, _minus_raw = cdv.stencil_compatible_steps(_compat)
+        _central_raw = tuple(h for h in cdv.TARGETED_H_GRID
+                             if _compat(h) and _compat(-h))
         # Operation 027 closure: drop any base step whose same-side segment
         # contains an interior history switch under the EXACT piecewise
         # margin (volumetric transitions split the interval; endpoint
@@ -537,9 +539,8 @@ try:
                 _m0, _a_s, _b_s, _r, _q, _C12, t_lo, t_hi)
         _plus = [h for h in _plus_raw if _clean(0.0, 2.0 * h)]
         _minus = [h for h in _minus_raw if _clean(-2.0 * h, 0.0)]
-        _central = tuple(h for h in cdv.TARGETED_H_GRID
-                         if _compat(h) and _compat(-h) and _clean(-h, h))
-        return _plus, _minus, _central
+        _central = tuple(h for h in _central_raw if _clean(-h, h))
+        return _plus, _minus, _central, (_plus_raw, _minus_raw, _central_raw)
     _mech_candidates = []
     if mech['compatible'] is not None:
         _mech_candidates.append(('builder_compatible', unit(np.asarray(mech['compatible'], dtype=float))))
@@ -570,7 +571,7 @@ try:
             _mech_tried.append({'id': _cid, 'family': _family, 'kdu_product_max': _kmax,
                                 'eligible': False, 'rejection_reason': 'uninformative'})
             return True
-        _plus, _minus, _central = _stencil_info(_cv)
+        _plus, _minus, _central, _raw = _stencil_info(_cv)
         _q = cdv.qualify_mechanical_candidate(_kmax, _plus, _minus, _central)
         _rej = None if _q['eligible'] else (
             'no_separated_stencil_pair' if (_plus or _minus or _central)
@@ -580,6 +581,10 @@ try:
                             'base_steps': list(_q['base_steps']),
                             'plus_steps': list(_plus), 'minus_steps': list(_minus),
                             'central_steps': list(_central),
+                            'raw_plus_steps': list(_raw[0]), 'raw_minus_steps': list(_raw[1]),
+                            'raw_central_steps': list(_raw[2]),
+                            'support_count': int(np.count_nonzero(np.abs(_cv) > 0.0)),
+                            'direction_norm': float(np.linalg.norm(_cv)),
                             'rejection_reason': _rej,
                             'interval_width': float(_q['interval_width'])})
         if _q['eligible']:
@@ -593,21 +598,45 @@ try:
     # max |Kdu[:, free_pos]| per free DOF from the assembled sparse block,
     # no per-unit-vector matvecs.
     _Kdu_blk = Jf[nf:nf + npd, 0:nf]
+    # R29 correction: REDUCED column positions + ABSOLUTE magnitudes via the
+    # shared production helper (cdv.kdu_column_strengths). _Kdu_blk columns
+    # are already reduced free-DOF coordinates; free[_pos] is only the
+    # external global DOF identifier.
     try:
         from scipy import sparse as _sp
-        _Kdu_csc = _Kdu_blk.tocsc() if _sp.issparse(_Kdu_blk) else None
+        _Kdu_mat = _Kdu_blk.tocsc() if _sp.issparse(_Kdu_blk) else _sp.csc_matrix(np.asarray(_Kdu_blk))
+        _colstr = cdv.kdu_column_strengths(_Kdu_mat)
     except Exception:
-        _Kdu_csc = None
-    def _col_strength(_pos):
-        if _Kdu_csc is not None:
-            _col = _Kdu_csc[:, int(free[_pos])]
-            return float(_col.max()) if _col.nnz else 0.0
-        _ek = np.zeros(len(free)); _ek[_pos] = 1.0
-        _kk = _Kdu_blk @ _ek
-        return float(np.max(np.abs(_kk))) if npd else 0.0
-    _strength = sorted((( _col_strength(_p), _p) for _p in range(len(free))),
+        _colstr = np.zeros(len(free))
+    _strength = sorted(((float(_colstr[_p]), _p) for _p in range(len(free))
+                        if np.isfinite(_colstr[_p])),
                        key=lambda t: (-t[0], t[1]))
-    _informative = [(s, p) for (s, p) in _strength if s > 1e-9][:64]
+    _informative = [(s, p) for (s, p) in _strength if s > 1e-9]
+    # R29_MEASURED_DOF_PRIORITY: explicitly include measured informative
+    # DOFs 7071/11077 (global ids) at the head of the localized ranking.
+    _measured_pos = []
+    for _mid in (7071, 11077):
+        _hit = np.nonzero(np.asarray(free) == _mid)[0]
+        if _hit.size and float(_colstr[int(_hit[0])]) > 1e-9:
+            _measured_pos.append((float(_colstr[int(_hit[0])]), int(_hit[0])))
+    _seen_pos = set(p for (_s, p) in _measured_pos)
+    _informative = _measured_pos + [(s, p) for (s, p) in _informative if p not in _seen_pos]
+    _informative = _informative[:64]
+    # R29_RESERVE_REPEATS_LOCALIZED: normalized-direction identity set for
+    # duplicate suppression across families (reserve must be distinct).
+    _seen_dirs = set()
+    def _dir_key(_cv):
+        return hashlib.sha256(np.asarray(_cv, dtype='<f8').tobytes()).hexdigest()
+    _consider_orig = _consider
+    def _consider(_cid, _cv, _family='seed'):
+        if _cv is not None and np.any(np.abs(_cv) > 0.0):
+            _k = _dir_key(unit(np.asarray(_cv, dtype=float)))
+            if _k in _seen_dirs:
+                _mech_tried.append({'id': _cid, 'family': _family, 'kdu_product_max': 0.0,
+                                    'eligible': False, 'rejection_reason': 'duplicate_direction'})
+                return True
+            _seen_dirs.add(_k)
+        return _consider_orig(_cid, _cv, _family)
     for _cid, _cv in _mech_candidates:
         _consider(_cid, _cv, 'seed')
     if not _mech_eligible:
@@ -664,6 +693,19 @@ try:
             _consider('margin_strength_weighted', unit(_wfull), 'margin')
         if np.any(_wfull) and not _mech_eligible:
             _consider('margin_strength_weighted_neg', unit(-_wfull), 'margin')
+        if not _mech_eligible:
+            # R29_MARGIN_AWARE_CONSTRUCTION: genuinely margin-informed
+            # direction (strength down-weighted by directional history
+            # sensitivity relative to the margin scale; shared helper).
+            _bdir_m = gf.branch_and_direction_state(mod, u, hq0, ht0, free, None)
+            _str_full = np.zeros(len(free))
+            for _s2, _p2 in _strength:
+                _str_full[_p2] = _s2
+            _mv = cdv.margin_aware_direction(
+                np.asarray(_fb.get('grad_psi_free'), dtype=float),
+                np.asarray(_bdir_m['margin'], dtype=float), _str_full, free)
+            if np.any(np.abs(_mv) > 0.0):
+                _consider('margin_aware_suppressed', unit(np.asarray(_mv, dtype=float)), 'margin')
     if not _mech_eligible:
         # Reserve family: remaining informative localized columns (both signs).
         for _s, _pos in _informative:

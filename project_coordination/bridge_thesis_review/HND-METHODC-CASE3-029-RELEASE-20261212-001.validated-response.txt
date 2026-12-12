@@ -1,0 +1,317 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-029-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-INFORMATIVE-BALANCED-KDU-DIRECTION-PREPARATION-20261212-029",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "approval_scope": "NONE",
+  "review_summary": "REJECT Decision A for the current Operation 029 executable package. Independent inspection confirms that the original candidate-family starvation mechanism has been corrected through explicit family allocations. The frozen physical assembly and derivative-verification helper modules are unchanged. However, the newly introduced sparse column-ranking implementation contains two directly verified production defects: it indexes an already reduced Kdu matrix using global mechanical DOF identifiers, and computes signed column maxima rather than maximum absolute column magnitudes. The first defect can cause incorrect ranking or an out-of-bounds exception before the candidate search begins. The second can incorrectly discard informative negative-valued columns. Neither defect is exercised by the reported synthetic tests because those tests reproduce simplified ranking logic rather than invoke the production sparse-ranking implementation. Additional directly verified deficiencies concern reserve-family duplication, the absence of actual branch-margin information in the purported margin-aware candidate construction, and insufficient candidate rejection diagnostics. These are targeted diagnostic-search defects, not evidence of an incorrect physical formulation. Correct them within the remaining Operation 029 synthetic qualification allocation and resubmit the release. Do not execute the real-input diagnostic using the current package.",
+  "decision_separation": {
+    "A": {
+      "physical_experiment_permission": "REJECTED",
+      "authorized_real_input_attempts": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "physical_approval_hash_binding_permitted": false,
+      "automatic_retry": false,
+      "reason": "Directly verified reduced-coordinate indexing and signed-magnitude ranking defects invalidate the proposed candidate-search preparation."
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED",
+      "status": "No Operation 029 real-input numerical result exists for scientific acceptance. The accepted Operation 027 bounded negative record remains unchanged."
+    },
+    "C": {
+      "method_c_completion": "NOT_ESTABLISHED",
+      "status": "OPEN",
+      "reason": "Complete real-state Kdu verification, coupled Newton convergence, accepted forward propagation and multiple incremental remesh-transfer-continuation cycles remain unestablished."
+    }
+  },
+  "evidence_inspection": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "reviewed_numerical_commit": "b142c27bb0bf1d2059c9696d5e3ed6b47ab67725",
+    "reviewed_release_metadata_commit": "3e65a38e55512c81cefc6305b18d5ae01ba3a6a8",
+    "previous_qualified_numerical_commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+    "directly_inspected_artifacts": [
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "b142c27bb0bf1d2059c9696d5e3ed6b47ab67725",
+        "advertised_sha256": "EC5AF026E604397CBF3FE97B49B824A7AE6D0DA393FD109A68D0D2B1C2C929EC",
+        "inspection": "Production sparse ranking, reduced-coordinate indexing, candidate construction, family allocation, candidate diagnostics and Stage A/B routing inspected.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "tests/unit/test_operation_029_balanced_kdu_search.py",
+        "commit": "b142c27bb0bf1d2059c9696d5e3ed6b47ab67725",
+        "advertised_sha256": "11B1FDBFEB03D09D297E9BC51E7BE9304F28BBB07CA80B2560A2CAFC96312E3A",
+        "inspection": "All five newly added synthetic test functions inspected. They primarily reproduce simplified candidate-selection logic or call lower-level verification helpers rather than exercise the actual production candidate-search implementation.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261212_029.json",
+        "commit": "3e65a38e55512c81cefc6305b18d5ae01ba3a6a8",
+        "advertised_sha256": "6F4CEF23E911B0751C799E76FCE4FAF110DC67DBEB7F2D9EC6E3A2468D2C86DF",
+        "inspection": "Exact operation definition exists and identifies the supplied corrected numerical package.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stageab_20261212_029.release-manifest.json",
+        "commit": "3e65a38e55512c81cefc6305b18d5ae01ba3a6a8",
+        "advertised_sha256": "4CBF7FB8765ED034DC037EFE7C0A8286437BD25B888E6DF569E0B724523FC205",
+        "inspection": "Executable argument list, pinned workspace, eight immutable bindings, donor state, target load and registered execution limits inspected.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "commit": "3e65a38e55512c81cefc6305b18d5ae01ba3a6a8",
+        "advertised_sha256": "F245CD0EDD7E14E45472793D8A9F20F813AE1B77CB98DE665F5E645CE703FB2D",
+        "inspection": "Operation-specific bound029 registration and both operation allowlists inspected. Approval remains TO_BE_PINNED_AT_COMMIT.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_029_OPTIONB.json",
+        "commit": "3e65a38e55512c81cefc6305b18d5ae01ba3a6a8",
+        "inspection": "Operation-specific owner authorization, exclusive binding, expiry and provenance label inspected. It is not a cryptographically authenticated independent review.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/2026-12-12_operation_029_accounting.json",
+        "commit": "b142c27bb0bf1d2059c9696d5e3ed6b47ab67725",
+        "inspection": "Preparation and qualification accounting retrieved.",
+        "evidence_status": "DIRECTLY_VERIFIED_RECORD_REPORTED_EXECUTION"
+      }
+    ],
+    "unchanged_scientific_modules": [
+      {
+        "path": "scripts/validation/generate_1427139_forensics_and_figure.py",
+        "comparison": "Complete retrieved source contents are identical between Operation 027 numerical commit ef558b15 and Operation 029 numerical commit b142c27b.",
+        "git_blob_sha": "d66cce4a75519397af9a8365cea3e7daaa16ac6f",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "scripts/validation/coupled_newton_derivative_verification.py",
+        "comparison": "Complete retrieved source contents are identical between the two numerical commits.",
+        "git_blob_sha": "350f592eb1e59c2727eb96dea3948a23dd14996d",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      }
+    ],
+    "release_commit_comparison": {
+      "numerical_commit": "b142c27bb0bf1d2059c9696d5e3ed6b47ab67725",
+      "metadata_commit": "3e65a38e55512c81cefc6305b18d5ae01ba3a6a8",
+      "commits_ahead": 1,
+      "commits_behind": 0,
+      "changed_files": 4,
+      "numerical_python_sources_changed": false,
+      "synthetic_test_sources_changed": false
+    }
+  },
+  "findings": [
+    {
+      "id": "R29_FAMILY_STARVATION",
+      "severity": "MAJOR",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The production implementation now establishes explicit seed/localized/combination/margin/reserve limits of 3/128/128/128/125. Their sum is 512. The localized family cannot consume the complete global allocation.",
+      "qualification_limit": "The actual production implementation still lacks the prescribed executable synthetic reachability regression."
+    },
+    {
+      "id": "R29_REDUCED_COLUMN_INDEX",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "location": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py, _col_strength",
+      "observed_code": "_col = _Kdu_csc[:, int(free[_pos])]",
+      "finding": "The matrix _Kdu_blk is extracted as Jf[nf:nf + npd, 0:nf]. Its mechanical columns are already indexed in reduced free-DOF coordinates. The loop variable _pos is a reduced column position. The expression free[_pos] instead supplies the corresponding global mechanical DOF identifier. These are not interchangeable when constrained DOFs have been removed.",
+      "consequence": "A valid reduced position can select the wrong column or request a column index outside the reduced matrix dimensions. This can invalidate the entire ranking or terminate Stage B before candidate evaluation.",
+      "required_correction": "Use the reduced position _pos when indexing _Kdu_csc. Use free[_pos] only for external DOF identifiers, diagnostics and mapping reduced perturbations back to full displacement vectors.",
+      "required_regression": "Exercise the actual production sparse-ranking function with noncontiguous global free DOF identifiers, including an identifier greater than or equal to the reduced matrix column count. Verify correct reduced-column ranking without an indexing exception."
+    },
+    {
+      "id": "R29_SIGNED_COLUMN_MAXIMUM",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "location": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py, _col_strength",
+      "observed_code": "return float(_col.max()) if _col.nnz else 0.0",
+      "finding": "The implementation claims to calculate max(abs(Kdu[:, pos])) but the actual sparse path computes the signed maximum. For columns dominated by negative entries, implicit sparse zeros or smaller positive entries can conceal the strongest derivative magnitude.",
+      "consequence": "Informative mechanical DOFs can be discarded or ranked incorrectly. The proposed correction to the measured Operation 027 noninformative-budget problem is therefore not reliably implemented.",
+      "required_correction": "Compute the maximum absolute magnitude of each finite sparse column. A direct CSC indptr/data traversal is sufficient and avoids repeated sparse slicing or per-unit-vector matrix products.",
+      "required_regression": "Use an actual SciPy sparse matrix containing all-negative informative columns, mixed-sign columns whose strongest entry is negative, empty columns, explicit stored zeros and noncontiguous global DOF identifiers. Compare production results against an independent dense maximum-absolute-value reference."
+    },
+    {
+      "id": "R29_PRODUCTION_REGRESSION_MISSING",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "location": "tests/unit/test_operation_029_balanced_kdu_search.py",
+      "finding": "The five new tests do not invoke the production candidate-search implementation. test_T29_family_budgets_sum_and_enforce creates its own local consider function. test_T29_column_strength_ranking_sparse uses a dense NumPy matrix and independently calculates correct absolute column strengths. test_T29_combination_constructions recreates candidate generation. test_T29_distributed_succeeds_where_singles_fail calls lower-level helpers using independently supplied synthetic margin coefficients and then supplies a successful stencil list directly.",
+      "consequence": "The tests can pass while production contains both critical reduced-coordinate indexing and incorrect signed-column-strength behavior. The claimed 30 passing tests do not establish qualification of the newly introduced production search.",
+      "required_correction": "Expose the actual diagnostic-only candidate-search implementation as an import-safe callable used by both the production Stage B path and synthetic tests. Do not reproduce production logic separately inside the test module.",
+      "qualification_requirement": "A single integrated synthetic fixture must demonstrate that actual production localized candidates fail branch compatibility while a generated distributed candidate succeeds using the same direction-dependent branch and residual evaluator. Do not inject a precomputed successful stencil as a substitute for testing candidate construction and authentication."
+    },
+    {
+      "id": "R29_RESERVE_REPEATS_LOCALIZED",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The reserve family loops over the same truncated _informative list used by the localized family. Both construct identical signed unit vectors. Different localized_dof and reserve_dof identifier prefixes conceal the fact that the physical perturbations are duplicates.",
+      "consequence": "If localized candidates fail, up to 125 reserve evaluations can repeat previously rejected directions without adding meaningful search coverage.",
+      "required_correction": "Maintain an independently inspectable set of evaluated normalized direction identities. Use reserve candidates from previously unevaluated informative columns or genuinely distinct distributed supports. Do not count renamed duplicates as new search directions.",
+      "required_regression": "Exhaust the localized family and verify that reserve candidates are physically distinct from all previously evaluated normalized perturbations. Assert duplicate identifier rejection separately."
+    },
+    {
+      "id": "R29_MEASURED_DOF_PRIORITY",
+      "severity": "MINOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The source truncates its informative ranking to the strongest 64 columns but does not explicitly insert measured DOFs 7071 and 11077. Their inclusion is therefore not guaranteed merely because they exist in the current free-DOF set.",
+      "required_correction": "Explicitly include applicable informative measured DOFs 7071 and 11077 in the localized allocation. Authenticate their global-to-reduced mapping and preserve the family cap."
+    },
+    {
+      "id": "R29_MARGIN_AWARE_CONSTRUCTION",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The family named margin constructs only an equal-weight informative-support vector and positive/negative column-strength-weighted vectors. It does not use history-margin magnitudes, directional strain information or limiting integration-point constraints to construct these perturbations.",
+      "interpretation": "These are distributed heuristic candidates with exact downstream screening, not demonstrated margin-aware candidate construction.",
+      "required_correction": "Implement at least one genuinely margin-informed distributed candidate using the existing directional history-margin information. A bounded deterministic redistribution or projection away from limiting integration-point directional sensitivities is sufficient. Retain the original branch-authentication checks.",
+      "scope_limit": "Do not introduce a new generalized optimization framework or alter the physical residual."
+    },
+    {
+      "id": "R29_REJECTION_DIAGNOSTICS",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The new per-candidate records provide clean plus/minus/central steps, product magnitude and a broad rejection reason. However, _stencil_info discards the raw endpoint-compatible step lists before returning. The records lack limiting integration-point margin information, direction-support and normalization diagnostics, and separate generated/informative/compatible/eligible family accounting.",
+      "consequence": "Another unsuccessful real-input attempt would still be unable to distinguish endpoint incompatibility, interior crossing, insufficient separated steps and ineffective direction construction with the precision required by the preceding review.",
+      "required_correction": "Publish both raw endpoint-compatible and exact-clean stencil lists, explicit rejection categories, compact limiting-margin diagnostics, direction support and normalization, and per-family outcome counts. Avoid unnecessarily large repeated full-field arrays."
+    },
+    {
+      "id": "R29_FROZEN_FORMULATION",
+      "severity": "MAJOR",
+      "status": "RESOLVED_FOR_REVIEWED_COMPARISON",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The complete retrieved physical assembly module and derivative-verification helper module are unchanged from the preceding qualified numerical package. The current blockers arise from newly introduced diagnostic candidate selection, not from an observed change to the physical formulation."
+    },
+    {
+      "id": "R29_REAL_STATE_FEASIBILITY",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "MISSING",
+      "finding": "Whether genuinely informative distributed mechanical perturbations can provide accepted Kdu samples at the real increment-16 state remains unknown. No real-input Operation 029 execution has been reported or independently observed."
+    }
+  ],
+  "execution_accounting": {
+    "operation_029_synthetic_qualification_invocations_reported": 1,
+    "operation_029_synthetic_qualification_tests_reported_passed": 30,
+    "reported_synthetic_wall_seconds": 1.28,
+    "maximum_previously_authorized_synthetic_invocations": 3,
+    "remaining_synthetic_invocations": 2,
+    "reported_new_real_input_attempts": 0,
+    "reported_new_stage_c_solves": 0,
+    "reported_new_abaqus_invocations": 0,
+    "reported_new_pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138,
+    "pbs_submission_limit": 142,
+    "remaining_pbs_allocation_not_authorized": 4,
+    "new_physical_execution_authorized_by_this_review": false,
+    "accounting_evidence_status": "REPORTED_ONLY_FOR_EXECUTION_EVENTS; DIRECTLY_VERIFIED_ACCOUNTING_RECORD"
+  },
+  "next_instruction_to_antigravity": {
+    "operation_id": "METHOD-C-CASE3-029-TARGETED-SPARSE-RANKING-CORRECTION",
+    "operation_type": "CORRECTION_WITHIN_EXISTING_OPERATION_029_PREPARATION",
+    "instruction": "Do not bind an approval hash or launch the currently proposed real-input package. Correct R29_REDUCED_COLUMN_INDEX and R29_SIGNED_COLUMN_MAXIMUM first, then close the directly identified production-search qualification deficiencies in one targeted correction batch. This is completion of the already prescribed Operation 029 preparation, not authorization for another independent research campaign.",
+    "implementation_requirements": [
+      "Use reduced matrix column positions for all sparse Kdu accesses.",
+      "Compute finite maximum absolute column strengths using the actual sparse matrix representation.",
+      "Preserve the 512-candidate global cap and existing family-specific allocations.",
+      "Explicitly include applicable informative measured DOFs 7071 and 11077 with correct global-to-reduced mapping.",
+      "Prevent duplicate normalized candidate directions from consuming the reserve allocation.",
+      "Construct at least one genuinely history-margin-informed distributed candidate.",
+      "Expose the actual production search through an import-safe callable so qualification exercises production code.",
+      "Add compact candidate-specific raw and clean stencil diagnostics, limiting branch-margin information and exact per-family outcome accounting.",
+      "Preserve the frozen physical assembly, existing derivative-verification formulas, negative controls and nine-block acceptance gate."
+    ],
+    "minimum_production_path_regressions": [
+      "Actual sparse production ranking with noncontiguous free-DOF identifiers and reduced matrix indexing.",
+      "All-negative and mixed-sign informative columns, zero columns and independent absolute-magnitude ranking comparison.",
+      "Failed seed/localized families followed by successful production-generated distributed candidate.",
+      "Actual direction-dependent endpoint and interior-interval authentication for the successful distributed candidate.",
+      "Reserve-family uniqueness and exact global/per-family budget enforcement.",
+      "Duplicate candidate identifier rejection.",
+      "Preserved rejection of crossing intervals, corrupted derivatives and incomplete block coverage.",
+      "Unchanged complete-acceptance positive fixture."
+    ],
+    "execution_limits": {
+      "maximum_additional_targeted_correction_batches": 1,
+      "maximum_additional_synthetic_qualification_invocations": 2,
+      "maximum_cumulative_operation_029_synthetic_invocations": 3,
+      "maximum_mechanical_candidates": 512,
+      "authorized_real_input_attempts": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "automatic_retry": false,
+      "physical_formulation_changes_allowed": false,
+      "acceptance_threshold_changes_allowed": false
+    },
+    "preserved_acceptance_thresholds": {
+      "diagnostic_residual_strictly_less_than": 1e-12,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "finite_difference_relative_error_maximum": 1e-5,
+      "finite_difference_near_zero_absolute_error_maximum": 1e-9,
+      "RES_SCALE": 0.001,
+      "accepted_h_minimum": 1e-6,
+      "accepted_h_maximum": 0.001,
+      "minimum_same_side_step_separation_factor": 2,
+      "required_nonzero_blocks": 7,
+      "required_structural_zero_blocks": 2
+    },
+    "required_delivery": {
+      "numerical_package": "One corrected commit-pinned Operation 029 numerical package.",
+      "qualification": "Actual production-path synthetic regression results and invocation accounting, without real-input execution.",
+      "release_metadata": "Successor operation definition, runtime manifest, owner authorization and wrapper binding consistent with the corrected package and fresh review identity.",
+      "runtime_authentication": "Publish hashes for all five scientific runtime Python modules, including the two previously qualified imported helper modules. Preserve all eight immutable input bindings.",
+      "review": "Request a fresh Decision A release review after the targeted defects are closed. Preserve the present rejected transaction and its original artifact identities unchanged."
+    },
+    "future_physical_scope_not_yet_authorized": {
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_assemblies": 200,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0
+    },
+    "stop_condition": "If the corrected production search cannot be qualified within the remaining two synthetic invocations, stop and publish the exact unresolved failure. Do not consume a physical attempt merely to discover a deterministic sparse-indexing or ranking defect.",
+    "research_priority": "The research freeze is imminent. Restrict changes to the measured and directly inspected defects. The most immediate corrections are small: reduced-column indexing and absolute sparse-column magnitude. Avoid another expansive infrastructure campaign."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected production sparse-ranking and balanced candidate-search implementation can reliably construct and authenticate informative distributed mechanical directions without reduced-coordinate indexing errors, signed-magnitude ranking errors or duplicate candidate consumption.",
+    "expected_numerical_result": "One targeted corrected Operation 029 preparation package with passing actual production-path synthetic regressions, correct sparse absolute-column ranking, authenticated distributed candidate construction, unchanged physical assembly and complete acceptance requirements. At most two additional synthetic invocations and zero real-input attempts, Stage C solves, Abaqus invocations or PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": [
+    "All five requested release artifacts, the operation-specific owner authorization and the qualification accounting record were retrieved from their commit-pinned repository locations.",
+    "The complete physical assembly and derivative-verification helper source contents were independently compared against the Operation 027 numerical package.",
+    "The advertised SHA-256 values were not independently recomputed during this review. Their correctness is not asserted from retrieval alone.",
+    "The reported 30 passing tests were not independently rerun. Inspection establishes that the newly added tests fail to exercise the defective production sparse-ranking path.",
+    "The exact real-input free-DOF index distribution was not independently reconstructed. The reduced-coordinate indexing defect is directly established from source semantics; an actual runtime exception has not been observed.",
+    "Windows-local runtime files, immutable input bytes and process logs were not independently accessible.",
+    "No repository writes, test invocations, numerical simulations, physical executions or job submissions were performed by this reviewer."
+  ],
+  "final_disposition": "REJECT Decision A for Operation 029 at b142c27bb. The original family-starvation defect is corrected, but the new sparse-ranking implementation is demonstrably defective. In particular, _Kdu_csc[:, int(free[_pos])] must use reduced column position _pos, and signed _col.max() must be replaced with maximum absolute column magnitude. Correct and qualify the actual production path within the existing remaining preparation budget. No physical approval hash may be bound. No additional real-input attempt is authorized. Master goal remains OPEN."
+}
