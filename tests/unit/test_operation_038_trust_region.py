@@ -526,13 +526,18 @@ def test_OP053R10_pdas_direction_descent_and_equivalence():
     _proj = directional_projection_deriv(_dd, _dl, d + lam0, lo, up, fixed)
     assert F[nu + npd:].shape == _proj.shape == (npd,)
     assert np.max(np.abs(F[nu + npd:] + _proj)) <= _tol
-    # Strict membership: active phase indices [2,3] only (z2=-0.4<lo, z3=1.2>up);
-    # exact switches 0,1 (z==bounds) inactive. Negative control vs blanket activation.
-    assert dg_on['pdas_direction']['active_count'] == 2
+    # Corrected final active set [1,2,3] after bounded exact-switch correction
+    # (Decision B AAB1A745): strict [2,3] start, exact switch 1 activated,
+    # index 0 stays inactive. dd[2],dd[3] prescribed; dd[1] prescribed (upper).
+    assert dg_on['pdas_direction']['applied'] is True
+    assert dg_on['pdas_direction']['active_count'] == 3
+    assert dg_on['pdas_direction']['active_idx'] == [1, 2, 3]
     assert np.allclose(_dd[2], lo[2] - d[2]) and np.allclose(_dd[3], up[3] - d[3])
-    assert np.allclose(_dl[[0, 1, 4]], -lam0[[0, 1, 4]])  # inactive: dlam=-lambda
-    _cons, _bad = exact_switch_consistency(_dd, _dl, d + lam0, lo, up, fixed, np.array([2, 3]))
+    assert np.allclose(_dd[1], up[1] - d[1])
+    assert np.allclose(_dl[[0, 4]], -lam0[[0, 4]])  # inactive: dlam=-lambda
+    _cons, _bad = exact_switch_consistency(_dd, _dl, d + lam0, lo, up, fixed, np.array([1, 2, 3]))
     assert _cons
+    assert np.all(d + _dd >= lo - 1e-12) and np.all(d + _dd <= up + 1e-12)
     vd = validate_trust_region_direction(p_on, F, J, d + lam0, lo, up, fixed, d)
     assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
 

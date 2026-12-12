@@ -749,16 +749,46 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
         _act_lo = np.asarray(_z0 < lower, dtype=bool) & ~fx
         _act_up = np.asarray(_z0 > upper, dtype=bool) & ~fx
         _act_idx = np.flatnonzero(_act_lo | _act_up | fx)
-        _ddA = prescribed_damage_increments(d, lower, upper, _act_lo, _act_up, fx)
-        _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
+        # RELEASE10 correction loop (Decision B AAB1A745 F01/F02): bounded
+        # direction-consistent exact-switch correction, cycle-detected.
+        _hist = [tuple(int(v) for v in _act_idx)]
+        _visited = {tuple(int(v) for v in _act_idx)}
+        _corr = 0; _cyc = False
+        _du = _ddf = _dlamf = _rd = None
+        for _it in range(21):
+            _m_lo = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 <= lower) & ~fx
+            _m_up = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 >= upper) & ~fx
+            _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
+            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
+            _cons, _bad = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
+            if _cons:
+                break
+            if _it >= 20:
+                break
+            _new_idx, _cd = correct_active_set(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
+            _key = tuple(int(v) for v in _new_idx)
+            _corr += 1
+            if _key in _visited:
+                _cyc = True
+                break
+            _visited.add(_key); _hist.append(_key); _act_idx = _new_idx
         _pp = np.zeros(J.shape[1])
         _pp[:nf] = _du; _pp[nf:nf + npd] = _ddf; _pp[nf + npd:nf + 2 * npd] = _dlamf
-        if np.all(np.isfinite(_pp)):
+        _cons_f, _bad_f = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
+        _feas_trial = bool(np.all(d + _ddf >= lower - 1e-12) and np.all(d + _ddf <= upper + 1e-12))
+        if np.all(np.isfinite(_pp)) and _cons_f and _feas_trial and not _cyc:
             p = _pp
             _pdas_diag.update({'applied': True, 'active_count': int(_act_idx.size),
+                               'active_idx': [int(v) for v in _act_idx],
+                               'corrections': int(_corr), 'cycle_detected': False,
+                               'consistent': True, 'feasible_trial': True,
                                'reduced_residual_inf': float(_rd['reduced_residual_inf'])})
         else:
-            _pdas_diag.update({'applied': False, 'failure': 'NONFINITE_PDAS_DIRECTION'})
+            _pdas_diag.update({'applied': False,
+                               'failure': ('PDAS_CYCLE' if _cyc else ('PDAS_INCONSISTENT' if not _cons_f else ('PDAS_INFEASIBLE' if not _feas_trial else 'NONFINITE_PDAS_DIRECTION'))),
+                               'active_count': int(_act_idx.size), 'corrections': int(_corr),
+                               'cycle_detected': bool(_cyc), 'consistent': bool(_cons_f),
+                               'feasible_trial': bool(_feas_trial)})
     # Op053 descent safeguard: if the finite primary direction fails the
     # selected-model descent test (ascent/nonfinite slope), build ONE
     # bounded feasible projected-gradient/Cauchy candidate from the same
