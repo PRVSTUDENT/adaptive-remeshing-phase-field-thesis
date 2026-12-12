@@ -726,6 +726,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     _Jp_once = np.asarray(_J_op.matvec(p)).ravel()
     _prim = {'model_residual_inf': float(np.max(np.abs(_Jp_once + F))) if F.size else 0.0,
              'p_d_inf': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0}
+    _Jp_returned = _Jp_once  # RELEASE4 (R3-03): retained counted product for diag
     if descent_safeguard:
         _dd0 = p[nf:nf + npd]
         _feas0 = bool(np.all(np.isfinite(p)) and np.all(np.isfinite(F))
@@ -751,6 +752,14 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             # trigger only on finite feasible nondescent.
             if (not np.isfinite(_ms)) or (_ts is not None and not np.isfinite(_ts)):
                 _sg['failure'] = 'NONFINITE_PRIMARY_SLOPE'
+            # RELEASE4 (R3-05): valid projection argument + positive feasible
+            # step required before recovery eligibility.
+            if not _zok:
+                _sg['failure'] = 'INVALID_SAFEGUARD_Z'
+            else:
+                _amax0, _blk0 = feasible_step_length(d, _dd0, lower, upper)
+                if not (np.isfinite(_amax0) and _amax0 > 0):
+                    _sg['failure'] = 'NO_FEASIBLE_STEP'
             _descent_fail = (_sg.get('failure') is None
                              and (_ms >= 0.0 or (_ts is not None and _ts >= 0.0)))
             if _descent_fail:
@@ -786,7 +795,8 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                                 _pf = p_fixed_vec.copy()
                                 _pf[keep_cols] = _D * (_beta * _v)
                                 _pf[nf:nf + npd][fx] = dd_fix_full[fx]
-                                _fs = float(F @ np.asarray(_J_op.matvec(_pf)).ravel())
+                                _Jpf = np.asarray(_J_op.matvec(_pf)).ravel()
+                                _fs = float(F @ _Jpf)
                                 if not (np.all(np.isfinite(_pf)) and np.isfinite(_fs) and _fs < 0):
                                     _sg['failure'] = 'FALLBACK_NOT_DESCENT'
                                 else:
@@ -795,27 +805,17 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                                     _sg['fallback_predicted_reduction_normalized'] = float(-(_beta * _sc + 0.5 * _beta * _beta * _qc))
                                     _sg['fallback_physical_d_inf'] = float(np.max(np.abs(_pf[nf:nf + npd]))) if npd else 0.0
                                     _sg['returned_direction_source'] = 'CAUCHY_FALLBACK'
+                                    _Jp_returned = _Jpf
                                     p = _pf
                     _sg['operator_evals_after_fallback'] = int(_counter['evals'])
-    # RELEASE3 (R2-03): ONE unconditional final deadline check on every
-    # return path, immediately before diag/return; elapsed inclusive.
-    if deadline_expired(deadline):
-        raise SubproblemWorkLimitExceeded(
-            'candidate returned after cooperative deadline (final check, %gs elapsed)'
-            % (_time.monotonic() - _t0), _counter_snapshot(_counter))
     _sg['primary'] = _prim
     diag = {'status': int(res.status), 'cost': float(res.cost),
             'delta_tr': float(delta_tr),
             'optimality': float(getattr(res, 'optimality', np.nan)),
             'trf_niter': int(getattr(res, 'niter', -1)),
-            'operator_evals': int(_counter['evals']),
-            'operator_attempted': int(_counter.get('attempted', 0)),
-            'operator_forward_completed': int(_counter.get('forward_completed', 0)),
-            'operator_transpose_completed': int(_counter.get('transpose_completed', 0)),
-            'subproblem_seconds': float(_time.monotonic() - _t0),
             'inexact': bool(_inexact),
             'solver_config': _cfg,
-            'model_residual_inf': float(np.max(np.abs(np.asarray(_J_op.matvec(p)).ravel() + F))) if F.size else 0.0,
+            'model_residual_inf': float(np.max(np.abs(_Jp_returned + F))) if F.size else 0.0,
             'column_scaling': {
                 'enabled': bool(column_scaling),
                 'col_norm_min': float(np.min(_col_n)) if _col_n.size else 0.0,
@@ -838,6 +838,17 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             'model_backward_error_eta': float(full_backward_error(J, p, F)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0,
             'descent_safeguard': _sg}
+    # RELEASE4 (R3-03/R3-04): counters + elapsed captured AFTER all counted
+    # work; unconditional deadline check is the final statement before return.
+    diag['operator_evals'] = int(_counter['evals'])
+    diag['operator_attempted'] = int(_counter.get('attempted', 0))
+    diag['operator_forward_completed'] = int(_counter.get('forward_completed', 0))
+    diag['operator_transpose_completed'] = int(_counter.get('transpose_completed', 0))
+    diag['subproblem_seconds'] = float(_time.monotonic() - _t0)
+    if deadline_expired(deadline):
+        raise SubproblemWorkLimitExceeded(
+            'candidate returned after cooperative deadline (final check, %gs elapsed)'
+            % diag['subproblem_seconds'], _counter_snapshot(_counter))
     return p, diag
 
 

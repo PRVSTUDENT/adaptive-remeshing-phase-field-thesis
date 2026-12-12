@@ -398,8 +398,10 @@ def test_OP053_safeguard_not_triggered_on_descent_and_disabled_by_default():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     p0, dg0 = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
                                  lo, up, fixed, 1.0)
+    _lam = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
     p1, dg1 = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
-                                 lo, up, fixed, 1.0, descent_safeguard=True)
+                                 lo, up, fixed, 1.0, descent_safeguard=True,
+                                 safeguard_z=d + _lam)
     assert dg0['descent_safeguard']['enabled'] is False
     assert dg1['descent_safeguard']['enabled'] is True
     if float(F @ (J @ p0)) < 0:
@@ -463,10 +465,15 @@ def test_OP053R3_fallback_triggered_on_manufactured_ascent(monkeypatch):
     assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
 
 
-def test_OP053R3_fallback_budget_and_deadline_fail_closed(monkeypatch):
+def test_OP053R4_fallback_budget_and_deadline_fail_closed(monkeypatch):
     import time as _t
-    with pytest.raises(SubproblemWorkLimitExceeded):
+    with pytest.raises(SubproblemWorkLimitExceeded) as _ei:
         _op053_fallback_call(monkeypatch, max_evals=1)
+    _snap = _ei.value.counter_snapshot
+    assert _snap['completed'] <= 1 and _snap['max_evals'] == 1
+    # Late expiry: deadline in near future expiring after primary returns.
+    with pytest.raises(SubproblemWorkLimitExceeded):
+        _op053_fallback_call(monkeypatch, deadline=_t.monotonic() + 0.3)
     with pytest.raises(SubproblemWorkLimitExceeded):
         _op053_fallback_call(monkeypatch, deadline=_t.monotonic() - 1.0)
 
