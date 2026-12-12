@@ -1,0 +1,102 @@
+"""Operation 031: reduced-space primal-dual active-set Newton helpers.
+
+Pure linear-algebra helpers shared by the production Stage C path in
+diagnose_1427568_consistent_coupled_newton.py and the synthetic
+qualification tests. No physical assembly lives here; callers supply the
+assembled blocks/residuals from the accepted Stage B implementation.
+
+Reduced system:
+  unknowns [delta_u, delta_d_I]; prescribed delta_d_A (active+fixed),
+  delta_lambda_I = -lambda_I.
+  [[Kuu, Kud[:,I]], [Kdu[I,:], Kdd[I,I]]] [du, dd_I]^T
+    = [-Ru - Kud[:,A] dd_A, -Rd_raw_I - Kdd[I,A] dd_A]
+  delta_lambda_A = -S_A - Kdu[A,:] du - Kdd[A,I] dd_I - Kdd[A,A] dd_A
+Sparse submatrices use genuine Cartesian slicing, never paired advanced
+indexing.
+"""
+import numpy as np
+from scipy import sparse
+from scipy.sparse.linalg import factorized
+
+
+def _cartesian(mat, rows, cols):
+    m = mat.tocsr() if sparse.issparse(mat) else sparse.csr_matrix(np.asarray(mat))
+    if len(rows) == 0 or len(cols) == 0:
+        return sparse.csr_matrix((len(rows), len(cols)), dtype=float)
+    return m[np.asarray(rows)][:, np.asarray(cols)]
+
+
+def prescribed_damage_increments(d, lower, upper, active_lower, active_upper, fixed):
+    d = np.asarray(d, dtype=float)
+    dd = np.zeros_like(d)
+    lo = np.asarray(active_lower, dtype=bool); up = np.asarray(active_upper, dtype=bool)
+    fx = np.asarray(fixed, dtype=bool)
+    dd[lo] = lower[lo] - d[lo]
+    dd[up] = upper[up] - d[up]
+    dd[fx] = lower[fx] - d[fx]
+    return dd
+
+
+def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A_full):
+    """One reduced-space PDAS Newton step with explicit active set.
+
+    Returns (du, dd_full, dlam_full, diagnostics)."""
+    Kuu_s = sparse.csr_matrix(Kuu); Kud_s = sparse.csr_matrix(Kud)
+    Kdu_s = sparse.csr_matrix(Kdu); Kdd_s = sparse.csr_matrix(Kdd)
+    Ru = np.asarray(Ru, dtype=float); Rd_raw = np.asarray(Rd_raw, dtype=float)
+    lam = np.asarray(lam, dtype=float); dd_A_full = np.asarray(dd_A_full, dtype=float)
+    npd = Kdd_s.shape[0]
+    A_idx = np.asarray(active_idx, dtype=int)
+    I_idx = np.setdiff1d(np.arange(npd), A_idx)
+    dd_A = dd_A_full[A_idx] if A_idx.size else np.zeros(0)
+    Kud_I = _cartesian(Kud_s, np.arange(Kud_s.shape[0]), I_idx)
+    Kdu_I = _cartesian(Kdu_s, I_idx, np.arange(Kdu_s.shape[1]))
+    Kdd_II = _cartesian(Kdd_s, I_idx, I_idx)
+    nu = Kuu_s.shape[0]
+    top = sparse.hstack([Kuu_s, Kud_I], format='csc') if I_idx.size else Kuu_s.tocsc()
+    if I_idx.size:
+        bot = sparse.hstack([Kdu_I, Kdd_II], format='csc')
+        M = sparse.vstack([top, bot], format='csc')
+    else:
+        M = top
+    rhs_u = -Ru - (Kud_s[:, A_idx] @ dd_A if A_idx.size else 0.0)
+    rhs_dI = -Rd_raw[I_idx] - (Kdd_s[I_idx][:, A_idx] @ dd_A if A_idx.size else 0.0)
+    rhs = np.concatenate([rhs_u, rhs_dI])
+    sol = factorized(M)(rhs)
+    du = sol[:nu]
+    dd_I = sol[nu:] if I_idx.size else np.zeros(0)
+    dd_full = np.zeros(npd); dd_full[A_idx] = dd_A; dd_full[I_idx] = dd_I
+    S = Rd_raw + lam
+    dlam = np.zeros(npd)
+    if I_idx.size:
+        dlam[I_idx] = -lam[I_idx]
+    if A_idx.size:
+        dlam[A_idx] = (-S[A_idx] - Kdu_s[A_idx] @ du
+                       - (Kdd_s[A_idx][:, I_idx] @ dd_I if I_idx.size else 0.0)
+                       - Kdd_s[A_idx][:, A_idx] @ dd_A)
+    red_res = M @ sol - rhs
+    m_inf = float(sparse.linalg.norm(M, ord=np.inf)) if M.nnz else 0.0
+    p_inf = float(np.max(np.abs(sol))) if sol.size else 0.0
+    b_inf = float(np.max(np.abs(rhs))) if rhs.size else 0.0
+    den = m_inf * p_inf + b_inf
+    r_inf = float(np.max(np.abs(red_res))) if np.size(red_res) else 0.0
+    eta = (r_inf / den) if den > 0 else r_inf
+    diag = {'reduced_residual_inf': r_inf, 'backward_error_eta': float(eta),
+            'inactive_idx': I_idx, 'active_idx': A_idx}
+    return du, dd_full, dlam, diag
+
+
+def feasible_step_length(d, dd, lower, upper):
+    """Maximum alpha>=0 with lower <= d+alpha*dd <= upper (per-row ratios).
+
+    Returns (alpha_max, blocker_idx) with blocker -1 when alpha_max>=1 or
+    unbounded; alpha_max==0 identifies a zero-distance blocker at blocker_idx."""
+    d = np.asarray(d, dtype=float); dd = np.asarray(dd, dtype=float)
+    ratios = np.full(d.shape, np.inf)
+    pos = dd > 0
+    neg = dd < 0
+    ratios[pos] = (upper[pos] - d[pos]) / dd[pos]
+    ratios[neg] = (lower[neg] - d[neg]) / dd[neg]
+    j = int(np.argmin(ratios)) if ratios.size else -1
+    amax = float(ratios[j]) if j >= 0 else np.inf
+    return amax, j

@@ -1,0 +1,759 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-030-EVIDENCE-031-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-REDUCED-COORDINATE-FD-EXTRACTION-CLOSURE-20261212-030",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "approval_scope": "PHYSICAL_STAGE_A_B_COMPLETE_SAMPLED_JACOBIAN_VERIFICATION_ACCEPTED",
+  "review_summary": "Operation 030 establishes the previously unresolved physical Stage A/B sampled Jacobian verification milestone. Independent inspection of the committed numerical evidence confirms genuine second-order one-sided Kdu finite-difference agreement at h=1e-6 and h=2e-6, with relative errors 4.650860849264525e-12 and 2.713422160590674e-12 respectively, substantially below the unchanged 1e-5 tolerance. All seven required nonzero blocks and both structural-zero blocks have satisfactory sampled evidence. History-switching and projection-switching controls are present, and incompatible crossing intervals are excluded from accepted coverage. The numerical result, result manifest, terminal evidence, diagnostic source and canonical policy identities have been independently inspected and hashed. The physical Jacobian verification bottleneck is closed for the sampled increment-16 state. Stop further Jacobian-verifier development. The next scientific priority is obtaining simultaneous nonlinear coupled equilibrium at the unchanged increment-16 load target. Independent inspection of the existing dormant Stage C implementation identifies concrete shortcomings in bound-blocking treatment, multiplier reconstruction, acceptance safeguards and Stage B gating. Prepare one narrowly scoped Stage C reduced-space active-set Newton release, preserving the now-accepted physical residual and Jacobian assembly. No Stage C physical execution is authorized by this Decision B response.",
+  "decision_separation": {
+    "A_experiment_permission": {
+      "status": "NOT_REQUESTED_NOT_GRANTED",
+      "reason": "Operation 030 consumed its single authorized Stage A/B attempt. A fresh operation-specific Decision A is required before executing Stage C."
+    },
+    "B_scientific_acceptance": {
+      "status": "APPROVED",
+      "accepted_milestone": "PHYSICAL_STAGE_A_B_SAMPLED_JACOBIAN_VERIFICATION_PASS",
+      "scope": "The sampled real increment-16 state reconstructed from the authenticated increment-15 donor, using the unchanged material parameters, load target, immutable H15 floor and registered residual formulation.",
+      "accepted_evidence": [
+        "Stage A predecessor phase reproduction.",
+        "Physical nonzero Kdu assembly using the immutable committed history floor.",
+        "Residual equivalence between immutable-floor evaluation and explicitly maximized trial-history evaluation.",
+        "Informative branch-compatible mechanical direction availability.",
+        "Actual second-order one-sided Kdu finite-difference agreement at two separated admissible base steps.",
+        "Complete sampled coverage of the seven required nonzero Jacobian blocks.",
+        "Explicit sparse absence and zero finite-difference response for both structural-zero blocks.",
+        "Genuine history and projection crossing controls excluded from incompatible derivative coverage."
+      ],
+      "interpretation_limits": [
+        "This is sampled directional verification, not exhaustive verification of every Jacobian column.",
+        "This is verification at a particular reconstructed physical state, not proof of derivative correctness at every possible subsequent Newton iterate.",
+        "The result does not establish Jacobian nonsingularity or acceptable conditioning.",
+        "The result does not establish global convergence of the nonlinear coupled solver.",
+        "The result does not establish increment-16 coupled equilibrium."
+      ]
+    },
+    "C_completion": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "Simultaneous increment-16 coupled equilibrium, physical continuation acceptance, forward crack growth, repeated measured-F1852 remeshing cycles and complete path-integrated work evidence remain outstanding."
+    }
+  },
+  "independent_evidence_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "observed_remote_head": "81c11406d73d12be6eccc8091ef75b15db4cfcad",
+    "executed_numerical_source_commit": "ada0c96293c7bfe9bb38554dea939ee77e922638",
+    "release_metadata_commit": "15184082aec4e54f46ca57ab9f6654cc0ae5dd8c",
+    "reported_approve_binding_commit": "c92f9ab1ccb0bedecec3f18417ac7fabd78f4311",
+    "raw_byte_sha256_verification": {
+      "status": "DIRECTLY_VERIFIED",
+      "declared_hashes_checked": 4,
+      "declared_hashes_matched": 4,
+      "declared_hashes_mismatched": 0,
+      "artifacts": {
+        "results/validation/evidence_stageab_20261212_030_guarded/increment16_1427568_consistent_coupled_newton_r3.json": "A71D73BC43BE3E5B710329750BD7C1796D2A0AE0171F5D03BBD087EA51FD1A6D",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "63CC1ED4E6379B78896D139A37D54F3E6581481E868002FF9E82A71DC8066431",
+        ".agents/scripts/bridge_rules.txt": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+        ".agents/scripts/bridge_research_policy.json": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80"
+      },
+      "additional_independently_computed_hashes": {
+        "results/validation/evidence_stageab_20261212_030_guarded/terminal_evidence.json": "F8030A1627383C566388393FD4BAC5298195614F2AD845E4BB84882F28ED257F",
+        "results/validation/evidence_stageab_20261212_030_guarded/increment16_1427568_consistent_coupled_newton_r3_manifest.json": "94FF1E97D01D27DE3BDC5851FA3AAB6604ADDC29BDCF18FE6357C1798B13575D"
+      },
+      "numerical_result_manifest_binding": "MATCH",
+      "terminal_summary_numerical_result_binding": "MATCH"
+    },
+    "review_method": [
+      "Retrieved the complete committed numerical result JSON and inspected the detailed directional FD records rather than relying solely on the terminal summary.",
+      "Inspected the actual accepted Kdu endpoint provenance, branch classifications, analytical directional-product magnitudes and measured errors.",
+      "Corroborated the remaining six nonzero blocks and two structural-zero blocks from their measured records.",
+      "Inspected the shared complete_fd_acceptance implementation and its invocation in the physical diagnostic.",
+      "Inspected the dormant Stage C nonlinear solver implementation, original projection branch selection and Stage D candidate audit."
+    ],
+    "execution_provenance_limitations": {
+      "repository_artifact_bytes": "DIRECTLY_VERIFIED",
+      "numerical_measurements_recorded_in_artifacts": "DIRECTLY_INSPECTED",
+      "independent_physical_rerun": false,
+      "independent_reassembly_of_full_residual_arrays": false,
+      "independent_synthetic_execution_in_this_review": false,
+      "local_runtime_authentication": "REPORTED_BY_COMMITTED_TERMINAL_RECORD",
+      "binding_authenticated": true,
+      "dispatcher_attested": false,
+      "authorization_route": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+      "all_eight_local_input_checks": "REPORTED_ONLY",
+      "actual_terminal_reservation_file": "NOT_INDEPENDENTLY_RETRIEVED",
+      "complete_raw_wrapper_outcome_and_logs": "NOT_INDEPENDENTLY_RETRIEVED",
+      "archived_approve_response_bytes": "NOT_INDEPENDENTLY_REHASHED_IN_THIS_REVIEW",
+      "interpretation": "The numerical result is internally consistent and supported by detailed measured records. Repository-byte authentication must not be conflated with independently observing the Windows process or cryptographically attesting its execution."
+    }
+  },
+  "accepted_measured_results": {
+    "original_scientific_status": "STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW",
+    "reviewed_scientific_status": "PHYSICAL_STAGE_A_B_SAMPLED_JACOBIAN_VERIFICATION_PASS",
+    "stage_a": {
+      "status": "PASS",
+      "phase_reproduction_iterations": 28,
+      "predecessor_expected_iterations": 28,
+      "predecessor_identities_match": true,
+      "original_projection_residual_inf": 9.82705347832396e-13,
+      "phase_stationarity_residual_inf": 8.250627930167007e-18,
+      "initial_mechanical_equilibration_residual_inf": 6.9605779473569385e-15,
+      "reinitialized_donor_mechanical_residual_inf": 6.003444269486735e-15,
+      "preflight_mechanical_solves": 2,
+      "interpretation": "Predecessor reproduction passes the diagnostic threshold. The phase and mechanical preflight residuals do not constitute a simultaneous nonlinear equilibrium result."
+    },
+    "history_floor_verification": {
+      "status": "PASS",
+      "kdu_shape": [
+        11792,
+        23484
+      ],
+      "kdu_nnz_using_H15_floor": 201200,
+      "kdu_nnz_using_maximized_trial_floor": 0,
+      "kdu_absolute_entry_sum_using_H15_floor": 137.2016821105612,
+      "residual_equivalence_inf": 0.0,
+      "active_history_quadrature_points": 2291,
+      "active_history_triangle_points": 326,
+      "committed_history_immutable_final": true,
+      "interpretation": "The historical suppression of Kdu is reproduced and corrected by supplying the immutable committed H15 floor. The residual remains unchanged in the measured comparison."
+    },
+    "mechanical_direction_screening": {
+      "status": "PASS",
+      "candidates_evaluated": 22,
+      "family_counts": {
+        "seed": 3,
+        "localized": 19,
+        "combination": 0,
+        "margin": 0,
+        "reserve": 0
+      },
+      "selected_candidate": "localized_dof_8105_plus",
+      "selected_direction_role": "u_free_branch_compatible",
+      "selected_route": "positive_2nd",
+      "direction_norm": 1.0,
+      "support_count": 1,
+      "analytical_kdu_product_inf": 0.15970526384751,
+      "informative_threshold": 1e-9,
+      "selected_base_steps": [
+        1e-6,
+        2e-6
+      ],
+      "interpretation": "The successful operation-029 mechanical direction screening was reproduced and progressed into actual residual evaluation. Additional direction-search development is not justified for the present milestone."
+    },
+    "physical_kdu_finite_difference_verification": {
+      "status": "PASS",
+      "method": "Positive second-order one-sided directional finite difference",
+      "formula": "Q_plus(h) = [-3 F(x) + 4 F(x + h v) - F(x + 2 h v)] / (2 h)",
+      "analytical_kdu_product_inf": 0.15970526384751,
+      "relative_error_tolerance": 1e-5,
+      "base_history_signature_sha256": "1fe5b14db98235d4a9f4d6bd4422d7a45b0348cc7f9265b935d722b1c8aed8a9",
+      "samples": [
+        {
+          "h": 1e-6,
+          "second_endpoint_distance": 2e-6,
+          "fd_product_inf": 0.15970526384676723,
+          "absolute_error_inf": 7.427669590498454e-13,
+          "relative_error": 4.650860849264525e-12,
+          "first_order_absolute_error_diagnostic": 8.655356022430061e-5,
+          "first_endpoint_history_compatible": true,
+          "second_endpoint_history_compatible": true,
+          "second_endpoint_evaluated": true,
+          "complete_positive_interval_clean": true,
+          "negative_orientation_compatible": false,
+          "gate_pass": true
+        },
+        {
+          "h": 2e-6,
+          "second_endpoint_distance": 4e-6,
+          "fd_product_inf": 0.15970526384707665,
+          "absolute_error_inf": 4.3334780208681423e-13,
+          "relative_error": 2.713422160590674e-12,
+          "first_order_absolute_error_diagnostic": 0.00017310712119136817,
+          "first_endpoint_history_compatible": true,
+          "second_endpoint_history_compatible": true,
+          "second_endpoint_evaluated": true,
+          "complete_positive_interval_clean": true,
+          "negative_orientation_compatible": false,
+          "gate_pass": true
+        }
+      ],
+      "scientific_interpretation": "Both selected admissible positive stencils satisfy the branch-preservation and measured derivative-agreement requirements. The larger first-order diagnostic errors are consistent with the importance of second-order treatment; they are not grounds for rejecting the accepted second-order quotients. The two measured relative errors are more than six orders of magnitude below the registered relative tolerance."
+    },
+    "seven_nonzero_blocks": {
+      "status": "COMPLETE_SAMPLED_COVERAGE",
+      "required_count": 7,
+      "accepted_count": 7,
+      "representative_samples": [
+        {
+          "block": "Kuu",
+          "identity": "row_u:col_u",
+          "direction": "u_free_branch_compatible",
+          "h": 1e-6,
+          "method": "central",
+          "relative_error": 1.3568885366364e-12,
+          "pass": true
+        },
+        {
+          "block": "Kud",
+          "identity": "row_u:col_d",
+          "direction": "d_bound_direction",
+          "h": 0.001,
+          "method": "central",
+          "relative_error": 6.350779361058447e-13,
+          "pass": true
+        },
+        {
+          "block": "Kdu",
+          "identity": "row_d:col_u",
+          "direction": "u_free_branch_compatible",
+          "h": 1e-6,
+          "method": "one_sided_plus_2nd",
+          "relative_error": 4.650860849264525e-12,
+          "pass": true
+        },
+        {
+          "block": "Kdd",
+          "identity": "row_d:col_d",
+          "direction": "d_bound_direction",
+          "h": 0.001,
+          "method": "central",
+          "relative_error": 9.478784428356224e-13,
+          "pass": true
+        },
+        {
+          "block": "multiplier_identity",
+          "identity": "row_d:col_lam",
+          "direction": "lam_interior_direction",
+          "h": 0.001,
+          "method": "central",
+          "relative_error": 0.0,
+          "pass": true
+        },
+        {
+          "block": "P_d",
+          "identity": "row_lam:col_d",
+          "direction": "d_bound_direction",
+          "h": 0.001,
+          "method": "central",
+          "relative_error": 2.9375684602104906e-13,
+          "pass": true
+        },
+        {
+          "block": "P_lambda",
+          "identity": "row_lam:col_lam",
+          "direction": "lam_interior_direction",
+          "h": 0.001,
+          "method": "one_sided_plus",
+          "relative_error": 1.732814229489496e-16,
+          "additional_compatible_h": 0.0001,
+          "additional_relative_error": 3.465628458978992e-16,
+          "pass": true
+        }
+      ]
+    },
+    "two_structural_zero_blocks": {
+      "status": "COMPLETE",
+      "required_count": 2,
+      "accepted_count": 2,
+      "dRu_dlambda": {
+        "sparse_nnz": 0,
+        "analytical_product_inf": 0.0,
+        "fd_product_inf": 0.0,
+        "direction": "lam_interior_direction",
+        "h": 1e-6,
+        "pass": true
+      },
+      "dP_du": {
+        "sparse_nnz": 0,
+        "analytical_product_inf": 0.0,
+        "fd_product_inf": 0.0,
+        "direction": "u_free_branch_compatible",
+        "h": 1e-6,
+        "pass": true
+      }
+    },
+    "negative_controls": {
+      "status": "ACCEPTED",
+      "history_crossing_control": {
+        "direction": "u_switch_crossing_negative_control",
+        "representative_h": 0.001,
+        "positive_history_compatible": false,
+        "negative_history_compatible": false,
+        "kdu_classification": "crossing_secant",
+        "relative_error": 0.18633799092659092,
+        "kdu_gate_pass": false,
+        "positive_coverage_credit": false
+      },
+      "projection_crossing_control": {
+        "direction": "d_projection_crossing_negative_control",
+        "representative_h": 0.001,
+        "positive_projection_compatible": false,
+        "negative_projection_compatible": true,
+        "classification": "one_sided_minus",
+        "interpretation": "The positive crossing is genuine and recorded. A valid comparison on the opposite orientation does not erase the positive crossing, and the negative-control direction is excluded from mandatory positive coverage."
+      },
+      "credited_crossing_failures": [],
+      "interpretation": "Only branch relevance appropriate to the corresponding residual block is required. A history crossing does not invalidate a mechanically smooth Kuu comparison, and a projection crossing does not invalidate a smooth Kdd comparison."
+    },
+    "aggregate_acceptance": {
+      "complete_fd_acceptance_pass": true,
+      "nonzero_exact": true,
+      "structural_zeros_complete": true,
+      "directional_fd_pass": true,
+      "directional_fd_inconclusive": false,
+      "accepted_sampled_block_count": 9,
+      "required_sampled_block_count": 9
+    },
+    "execution_cost": {
+      "wrapper_wall_seconds": 56.94001,
+      "diagnostic_elapsed_seconds": 55.44144309999683,
+      "diagnostic_cpu_seconds": 56.046875,
+      "assembly_calls": 122,
+      "assembly_cap": 200,
+      "coupled_newton_linear_solves": 0,
+      "coupled_newton_iterations": 0,
+      "preflight_mechanical_solves": 2,
+      "stage_c_executed": false,
+      "physical_attempts_consumed": 1,
+      "process_exit_code": 0,
+      "additional_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138,
+      "registered_pbs_cap": 142
+    }
+  },
+  "findings": [
+    {
+      "id": "R31-01",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "title": "Physical Kdu finite-difference verification bottleneck",
+      "evidence_class": "DIRECTLY_VERIFIED_FROM_COMMITTED_MEASUREMENTS",
+      "finding": "Two accepted second-order one-sided physical FD measurements agree with the analytical Kdu product at relative errors of approximately 4.65e-12 and 2.71e-12.",
+      "disposition": "Close the current Kdu verifier-development objective. Preserve the accepted Stage B implementation."
+    },
+    {
+      "id": "R31-02",
+      "severity": "MAJOR",
+      "status": "RESOLVED_FOR_SAMPLED_STATE",
+      "title": "Complete physical Jacobian block coverage",
+      "finding": "All seven nonzero and both structural-zero blocks have acceptable measured sampled evidence.",
+      "disposition": "Accept Stage A/B for the registered reconstructed state. Do not describe the result as exhaustive full-matrix verification."
+    },
+    {
+      "id": "R31-03",
+      "severity": "CRITICAL",
+      "status": "STAGE_C_PREPARATION_REQUIRED",
+      "title": "Dormant Stage C lacks an explicit successful Stage B entry gate",
+      "evidence_class": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The current code terminates at the Stage A/B boundary when RUN_STAGE_AB_ONLY is true. When that flag is false, execution proceeds into Stage C without an explicit immediate rejection on failed directional_fd_pass. Simply changing the flag would therefore be insufficient.",
+      "required_correction": "Require an authenticated Stage C release and explicit successful Stage A, history-floor verification and complete Stage B acceptance before the first coupled Newton iteration. Any failed gate must terminate before Stage C."
+    },
+    {
+      "id": "R31-04",
+      "severity": "MAJOR",
+      "status": "STAGE_C_PREPARATION_REQUIRED",
+      "title": "Zero-blocking fallback does not solve a consistent reduced active-set system",
+      "evidence_class": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The dormant solver first computes an unrestricted coupled direction and then globally bounds its step by the smallest damage blocking ratio. When that ratio is zero, it holds all damage fixed, advances displacement using the original coupled direction and refits selected multipliers. This is not equivalent to resolving the Newton system under the actual blocking constraints. The retained displacement direction may depend on phase increments that are subsequently discarded.",
+      "required_correction": "Use a mathematically consistent reduced-space primal-dual active-set Newton direction, including the mechanical and phase RHS contributions from prescribed active-damage increments. Recompute the direction when zero-distance blockers require active-set resolution."
+    },
+    {
+      "id": "R31-05",
+      "severity": "MAJOR",
+      "status": "STAGE_C_PREPARATION_REQUIRED",
+      "title": "Incorrect or incomplete fixed-row multiplier reconstruction",
+      "evidence_class": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The dormant zero-step resolution preserves old fixed-row multipliers. Its clipped-trial path also preserves fixed multipliers rather than reconstructing them consistently with the phase stationarity equation. For fixed damage rows, the multiplier is unconstrained in sign but must still satisfy lambda=-Rd_raw.",
+      "required_correction": "Reconstruct active and fixed multipliers from the full linearized stationarity relation when forming the Newton direction. At accepted nonlinear states, explicitly verify phase stationarity, including fixed rows."
+    },
+    {
+      "id": "R31-06",
+      "severity": "MAJOR",
+      "status": "STAGE_C_PREPARATION_REQUIRED",
+      "title": "Linear residual is logged but not enforced",
+      "evidence_class": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The dormant Stage C code calculates lin_res but does not apply an explicit linear-solve quality acceptance gate before globalization.",
+      "required_correction": "Authenticate the reduced linear solution and reconstructed full linearized KKT residual. Reject nonfinite or inadequately solved directions. Record actual linear residuals and normalized backward-error diagnostics."
+    },
+    {
+      "id": "R31-07",
+      "severity": "MAJOR",
+      "status": "STAGE_C_PREPARATION_REQUIRED",
+      "title": "Clipped trials and terminal accepted-state tracking",
+      "evidence_class": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The dormant code permits damage clipping followed by multiplier refitting during line search. That changes the actual trial direction while using an Armijo model based on the original direction. Also, the zero-step accepted branch does not update xfin consistently on every accepted nonconverged step.",
+      "required_correction": "Use explicitly feasible trial construction without silent clipping, and evaluate the merit of the actual trial. Update the recorded accepted state immediately after every accepted step. Preserve the last accepted state on every termination route."
+    },
+    {
+      "id": "R31-08",
+      "severity": "MAJOR",
+      "status": "PRESERVE_SCIENTIFIC_LIMITATION",
+      "title": "Path-integrated external work remains unavailable",
+      "evidence_class": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "Stage D explicitly records an endpoint trapezoidal estimate and path_integrated_established=false. Its existing full physical acceptance path cannot honestly establish energy-work continuity with the currently available evidence.",
+      "required_action": "Keep the work-evidence limitation explicit. A successfully converged increment-16 residual may be accepted later as a bounded equilibrium diagnostic without being promoted to a complete physical continuation checkpoint. Do not expand operation 031 into a path-integrated-work infrastructure project."
+    },
+    {
+      "id": "R31-09",
+      "severity": "MINOR",
+      "status": "RETAIN_AS_PROVENANCE_LIMITATION",
+      "title": "Incomplete independently retrieved execution records",
+      "finding": "The numerical result and its manifest are authenticated, and the terminal summary reports binding_authenticated=true. The complete raw local wrapper, reservation and prelaunch records have not been independently retrieved.",
+      "required_action": "Preserve and publish the existing raw records where available. Do not repeat the successful operation 030 to reconstruct missing administrative evidence."
+    },
+    {
+      "id": "R31-10",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "title": "Existence and numerical attainability of increment-16 coupled equilibrium",
+      "finding": "Correct sampled Jacobian behavior does not prove that the same-target nonlinear equilibrium is attainable by the safeguarded coupled solver. The previous alternating-block failure remains relevant.",
+      "required_action": "Proceed to the narrowly scoped coupled-equilibrium experiment after Stage C preparation and independent release."
+    }
+  ],
+  "next_instruction_to_antigravity": {
+    "instruction": "PREPARE_OPERATION_031_REDUCED_SPACE_ACTIVE_SET_COUPLED_NEWTON",
+    "operation_id": "METHOD-C-CASE3-REDUCED-SPACE-PDAS-COUPLED-NEWTON-PREPARATION-20261212-031",
+    "executor": "Command Code",
+    "model": "Muse Ember 1.1 FREE",
+    "starting_commit": "81c11406d73d12be6eccc8091ef75b15db4cfcad",
+    "priority": "OBTAIN_INCREMENT_16_SIMULTANEOUS_COUPLED_EQUILIBRIUM",
+    "preparation_authorized": true,
+    "physical_execution_authorized": false,
+    "research_strategy": {
+      "primary_solver": "Reduced-space primal-dual active-set semismooth Newton with safeguarded feasible globalization.",
+      "rationale": "The verified residual and Jacobian blocks are sufficient for constructing the exact reduced Newton system on a selected projection branch. Eliminating constrained damage increments and inactive multipliers avoids the defective unrestricted-direction zero-blocking workaround.",
+      "secondary_solver": "NONE_AUTHORIZED",
+      "avoid": [
+        "Further candidate-direction search development.",
+        "Repeating independent Jacobian-verifier preparation campaigns.",
+        "Switching back to the previously failed alternating coupled-block method.",
+        "Unnecessary generalized solver infrastructure.",
+        "Additional benchmark cases or remeshing before the increment-16 blocker is resolved."
+      ]
+    },
+    "preserve_accepted_stage_ab": {
+      "accepted_evidence_commit": "81c11406d73d12be6eccc8091ef75b15db4cfcad",
+      "accepted_evidence_sha256": "A71D73BC43BE3E5B710329750BD7C1796D2A0AE0171F5D03BBD087EA51FD1A6D",
+      "accepted_source_commit": "ada0c96293c7bfe9bb38554dea939ee77e922638",
+      "accepted_derivative_verifier_sha256": "ACB562182C92EEA0775BBF5D056EA625D77A2BFFD588EC39A56CC1F5132FE729",
+      "accepted_assembly_module_sha256": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+      "requirement": "Preserve the accepted Stage A/B code, direction search, physical residual assembly, analytical Jacobian blocks and FD acceptance thresholds. No separate physical Stage A/B attempt is authorized. The eventual Stage C run may reproduce Stage A/B once within its own single guarded execution to authenticate its starting state."
+    },
+    "mathematical_specification": {
+      "unknowns": {
+        "u": "Reduced free mechanical displacement vector, dimension 23484.",
+        "d": "Phase-field damage vector, dimension 11792.",
+        "lambda": "Phase multiplier vector, dimension 11792."
+      },
+      "residuals": {
+        "mechanical": "Ru(u,d)=0",
+        "phase_stationarity": "S(u,d,lambda)=Rd_raw(u,d;H15)+lambda=0",
+        "projection": "P(d,lambda)=clip(d+lambda,L,U)-d=0",
+        "fixed_rows": "P_i=L_i-d_i for the registered near-equality fixed rows",
+        "history": "H(u)=max(H15,psi_plus(u)); H15 remains immutable throughout the diagnostic."
+      },
+      "branch_classification": {
+        "z": "d+lambda",
+        "F": "abs(U-L)<=1e-14",
+        "A_L": "Nonfixed rows with z<L",
+        "A_U": "Nonfixed rows with z>U",
+        "I": "All remaining nonfixed rows",
+        "A": "Union of A_L, A_U and F",
+        "exact_switch_rule": "Use the existing analytical Jacobian convention as the baseline at exact switches. Any additional blocking-induced active-set adjustment must be explicit, mathematically consistent and tested; do not silently change the original residual."
+      },
+      "bound_multiplier_signs_at_equilibrium": {
+        "lower_active": "lambda<=0",
+        "upper_active": "lambda>=0",
+        "interior": "lambda=0",
+        "fixed": "No sign restriction; stationarity remains mandatory."
+      },
+      "prescribed_increments": {
+        "lower_active": "delta_d_A=L_A-d_A",
+        "upper_active": "delta_d_A=U_A-d_A",
+        "fixed": "delta_d_F=L_F-d_F",
+        "inactive_multiplier": "delta_lambda_I=-lambda_I"
+      },
+      "reduced_newton_system": {
+        "matrix": "[[Kuu, Kud[:,I]], [Kdu[I,:], Kdd[I,I]]]",
+        "unknown_vector": "[delta_u, delta_d_I]",
+        "mechanical_rhs": "-Ru-Kud[:,A]*delta_d_A",
+        "inactive_phase_rhs": "-S_I-delta_lambda_I-Kdd[I,A]*delta_d_A",
+        "equivalent_inactive_phase_rhs": "-Rd_raw_I-Kdd[I,A]*delta_d_A",
+        "active_multiplier_reconstruction": "delta_lambda_A=-S_A-Kdu[A,:]*delta_u-Kdd[A,I]*delta_d_I-Kdd[A,A]*delta_d_A",
+        "fixed_multiplier_reconstruction": "Use the same stationarity-based reconstruction for fixed rows, not their previously stored multiplier values.",
+        "sparse_indexing_requirement": "Use genuine sparse Cartesian row/column slicing. Never use paired advanced indexing when a submatrix is required.",
+        "degenerate_cases": [
+          "Empty active set.",
+          "Empty inactive set.",
+          "Fixed rows only.",
+          "Noncontiguous active and inactive row indices."
+        ]
+      },
+      "linear_acceptance": {
+        "requirements": [
+          "All assembled residual entries, matrix entries and direction entries used by the solve must be finite.",
+          "Record the reduced-system residual and the full reconstructed selected-branch linearized residual.",
+          "For the ordinary selected-branch elimination, compare against J*p+F.",
+          "If an exact-switch or blocking-induced generalized branch is selected, explicitly identify the corresponding generalized Jacobian and verify its reconstructed linearized residual.",
+          "Do not use a residual check against an inconsistent matrix or stale active set."
+        ],
+        "normalized_backward_error": "eta=||M*p-b||_inf/(||M||_inf*||p||_inf+||b||_inf), with explicit zero-denominator handling.",
+        "prospective_algorithmic_guard": "eta<=1e-10 for both the reduced solve and reconstructed selected-branch system.",
+        "note": "The backward-error guard is a reviewer-selected new linear algebra safeguard, not a relaxation or replacement of any existing physical or nonlinear residual threshold."
+      },
+      "globalization": {
+        "merit": "m(x)=0.5*||F(x)||_2^2 using the existing complete nonlinear residual.",
+        "descent": "Use the actual directional merit slope for the selected generalized branch. Verify a finite negative slope before line search unless the nonlinear convergence gate is already satisfied.",
+        "armijo_constant": 0.1,
+        "backtracking_factor": 0.5,
+        "feasible_step": "Compute the maximum feasible phase step from the current accepted state and actual coupled direction.",
+        "zero_blocking": "If a zero-distance blocker prevents movement, identify its bound row and resolve the reduced active-set system. Do not retain a mechanical Newton component computed using subsequently discarded damage increments.",
+        "exact_switch_handling": "Handle blocking-induced changes through explicitly recorded active-set resolution consistent with the projection generalized derivative. Do not promote arbitrary interior rows into an active branch without mathematical justification.",
+        "trial_state": "Form the actual displacement, damage and multiplier trial from one consistent direction. Reject infeasible or nonfinite trials. No silent damage clipping and no unaccounted post-direction multiplier refit.",
+        "history_rollback": "Evaluate all trials against the immutable committed H15 floor. Rejected trials cannot modify the accepted state or committed history.",
+        "acceptance": "An accepted step requires finite and feasible state values, valid merit reduction and preservation of the accepted-state history policy.",
+        "terminal_tracking": "Update and save the last accepted state after every accepted step, including active-set resolution steps. Retain the same state on all failure and limit routes."
+      },
+      "convergence": {
+        "required_same_state_residuals": [
+          "Mechanical residual infinity norm strictly below 1e-12.",
+          "Phase stationarity residual infinity norm strictly below 1e-12.",
+          "Projection residual infinity norm strictly below 1e-12.",
+          "Combined residual infinity norm strictly below 1e-12."
+        ],
+        "additional_checks": [
+          "Reassemble all residuals independently at the final accepted candidate.",
+          "Verify finite values and original phase bounds.",
+          "Verify fixed-row equality and stationarity.",
+          "Verify lower-active, upper-active and inactive multiplier complementarity.",
+          "Verify displacement boundary conditions.",
+          "Verify irreversible damage relative to the committed lower bound and donor under existing registered thresholds.",
+          "Verify committed H15 and all immutable inputs remain unchanged."
+        ],
+        "not_convergence": [
+          "Exit code zero.",
+          "A small displacement or damage increment alone.",
+          "One converged residual block with another unconverged block.",
+          "A repeated active-set signature alone.",
+          "A merit decrease without passing all nonlinear residual gates.",
+          "A linear residual PASS."
+        ]
+      }
+    },
+    "implementation_scope": {
+      "permitted_files": [
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py: Stage C entry guard and narrowly scoped solver replacement.",
+        "One small shared pure reduced-space Newton helper module if needed for production-path testing.",
+        "tests/unit/test_operation_031_reduced_space_pdas_newton.py",
+        "Minimal operation 031 accounting, release manifest, operation definition and operation-specific authorization records.",
+        "Minimal operation-specific guarded-wrapper changes required to support the new Stage C release without weakening existing Stage A/B authorization."
+      ],
+      "preserve_unchanged": [
+        "Physical residual assembly _assemble_monolithic.",
+        "Analytical Kuu, Kud, Kdu, Kdd and projection block formulation.",
+        "Accepted Stage B candidate screening and finite-difference verification.",
+        "Original history max formulation.",
+        "Frozen UEL and production input deck.",
+        "Material parameters.",
+        "Load target.",
+        "Irreversibility constraints and scientific acceptance thresholds."
+      ],
+      "stage_mode_requirement": "Make Stage C execution explicitly operation-specific and fail closed by default. Existing Stage A/B operations must remain incapable of entering Stage C. Do not globally disable RUN_STAGE_AB_ONLY without an authenticated and tested replacement mode guard.",
+      "stage_d_requirement": "Retain the original scientific audit where applicable, but separate coupled-residual convergence from full continuation acceptance. Preserve the endpoint-work limitation and do not fabricate path-integrated work."
+    },
+    "targeted_synthetic_qualification": {
+      "test_file": "tests/unit/test_operation_031_reduced_space_pdas_newton.py",
+      "required_cases": [
+        {
+          "id": "T31-01",
+          "purpose": "Reduced-space elimination equivalence",
+          "requirements": [
+            "Use a small nonsymmetric coupled KKT fixture with nonzero Kud, Kdu and Kdd couplings.",
+            "Include lower-active, upper-active, inactive and fixed phase rows.",
+            "Include nonzero prescribed active-damage increments.",
+            "Compare the reconstructed reduced-space solution against the full selected-branch KKT solution.",
+            "Check both reduced and full linearized residuals."
+          ]
+        },
+        {
+          "id": "T31-02",
+          "purpose": "Detect omitted coupling terms and incorrect sparse indexing",
+          "requirements": [
+            "Use noncontiguous active and inactive indices.",
+            "Confirm that omitting Kud[:,A]*delta_d_A or Kdd[I,A]*delta_d_A changes the solution and fails the full residual check.",
+            "Exercise empty active and inactive subsets."
+          ]
+        },
+        {
+          "id": "T31-03",
+          "purpose": "Fixed and active multiplier reconstruction",
+          "requirements": [
+            "Use nonzero fixed-row phase residuals and deliberately stale initial multipliers.",
+            "Verify the reconstructed multiplier increments satisfy the full linearized phase stationarity rows.",
+            "Check lower and upper multiplier signs at a converged synthetic state."
+          ]
+        },
+        {
+          "id": "T31-04",
+          "purpose": "Zero-blocking resolution and feasible globalization",
+          "requirements": [
+            "Exercise an outward phase direction at an existing bound.",
+            "Verify that the blocking row is explicitly identified.",
+            "Verify that the consistent active-set direction is recomputed rather than reusing the unrestricted mechanical direction.",
+            "Reject infeasible and nonfinite trials.",
+            "Verify the accepted trial uses its actual merit and that rejected trials leave accepted arrays unchanged."
+          ]
+        },
+        {
+          "id": "T31-05",
+          "purpose": "Nonlinear convergence and fail-closed acceptance",
+          "requirements": [
+            "Exercise a small genuinely coupled nonlinear residual with a known constrained solution.",
+            "Verify simultaneous mechanical, phase and projection convergence.",
+            "Ensure an individually converged residual block cannot produce overall convergence.",
+            "Reject singular or inaccurate linear solves."
+          ]
+        },
+        {
+          "id": "T31-06",
+          "purpose": "Stage C authorization and terminal-state safeguards",
+          "requirements": [
+            "Failed Stage A prevents Stage C entry.",
+            "Failed Stage B prevents Stage C entry.",
+            "Stage A/B-only mode prevents Stage C entry.",
+            "An absent or mismatching Stage C release prevents Stage C entry.",
+            "Every accepted state updates terminal-state tracking.",
+            "Failure and limit termination preserve the last accepted state."
+          ]
+        }
+      ],
+      "production_path_requirement": "Exercise the actual production reduced-system construction, multiplier reconstruction, blocking and acceptance helpers. Tests that only reproduce equivalent formulas in an unrelated fixture do not qualify the implementation.",
+      "qualification_command": "python -m pytest -q tests/unit/test_operation_031_reduced_space_pdas_newton.py tests/unit/test_operation_030_reduced_coordinate_fd_extraction.py tests/unit/test_operation_029_balanced_kdu_search.py",
+      "maximum_implementation_batches": 1,
+      "maximum_synthetic_invocations": 2,
+      "maximum_development_invocations": 1,
+      "maximum_final_consolidated_invocations": 1,
+      "maximum_concurrent_synthetic_suites": 1,
+      "maximum_cumulative_test_process_wall_seconds": 180,
+      "maximum_preparation_elapsed_seconds": 1800,
+      "automatic_retry": false,
+      "completion_condition": "Final consolidated qualification passes at the exact proposed numerical source commit, with actual output, invocation accounting, runtime and source hashes published. No further development-only operation is implied if qualification fails."
+    },
+    "preparation_execution_limits": {
+      "maximum_real_input_executions": 0,
+      "maximum_physical_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false,
+      "cumulative_pbs_submissions": 138,
+      "registered_pbs_cap": 142
+    },
+    "prospective_stage_c_experiment_not_yet_authorized": {
+      "operation_id": "method_c_case3_local_stagec_20261212_031",
+      "attempt_id": "method_c_case3_local_stagec_20261212_031",
+      "execution_environment": "Existing isolated local Windows numerical workspace and authenticated dependency layer.",
+      "donor_job": 1427568,
+      "donor_step": 3,
+      "donor_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "immutable_inputs": "Same eight registered immutable inputs used by operation 030.",
+      "starting_state": "Reproduce the accepted Stage A/B reconstructed state from immutable donor inputs. Do not use any unreviewed diagnostic state as an Abaqus restart checkpoint.",
+      "maximum_physical_attempts": 1,
+      "maximum_concurrent_physical_processes": 1,
+      "maximum_total_wall_seconds": 1800,
+      "maximum_coupled_newton_iterations": 100,
+      "maximum_total_coupled_linear_solves": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_total_residual_and_jacobian_assemblies": 2000,
+      "maximum_phase_preflight_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_stage_ab_reproductions_inside_attempt": 1,
+      "maximum_stage_c_nonlinear_attempts": 1,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false,
+      "accounting_requirement": "Count every actual numerical assembly, linear factorization or coupled solve, including active-set recomputations and failed solve attempts. Charge all line-search evaluations against their registered budgets. Stage A/B reproduction and Stage C must share the total attempt time and assembly limits.",
+      "authorization_condition": "Fresh Decision A after review of the exact Stage C numerical source, targeted synthetic qualification, runtime manifest, operation-specific consent and guarded execution mode."
+    },
+    "preserved_scientific_thresholds": {
+      "diagnostic_residual": "STRICTLY_BELOW_1e-12",
+      "production_stationarity": 1e-6,
+      "production_feasibility": 1e-7,
+      "finite_difference_relative_error": 1e-5,
+      "finite_difference_near_zero_absolute_error": 1e-9,
+      "minimum_admissible_h": 1e-6,
+      "maximum_admissible_h": 0.001,
+      "near_equality_fixed_classification_tolerance": 1e-14,
+      "phase_upper_bound": 1.0,
+      "projection_penalty": 1.0
+    },
+    "required_prospective_stage_c_outcomes": {
+      "success": "COUPLED_RESIDUAL_PASS_PENDING_INDEPENDENT_REVIEW or existing equivalent residual-convergence status, supported by same-state reassembled residuals and feasibility/complementarity evidence.",
+      "audit_incomplete": "If coupled residuals converge but path-integrated work remains unavailable, retain COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE or an equivalent explicit bounded diagnostic status. This is meaningful equilibrium progress, not authorization for physical continuation.",
+      "failure": "Record the exact measured failure mechanism, last accepted state, residual trajectory, active-set history, linear-solve diagnostics and resource usage.",
+      "candidate_arrays": "Diagnostic-only, noncommitted, explicitly prohibited as automatic Abaqus restart checkpoints.",
+      "forbidden_claims": [
+        "Physical continuation acceptance based solely on residual convergence.",
+        "Path-integrated work established from endpoint trapezoidal work.",
+        "Forward crack propagation established without actual forward load advancement.",
+        "Repeated adaptive remeshing established from the present diagnostic."
+      ]
+    },
+    "completion_and_release_sequence": [
+      "Archive this Decision B and record operation 030 as scientifically accepted sampled Stage A/B verification, while preserving its original pending-review result bytes and consumed reservation.",
+      "Close the existing Jacobian-verification development workstream. Preserve the accepted numerical assembly and Stage B implementation.",
+      "Implement only the scoped Stage C reduced-space active-set Newton correction and explicit Stage C entry gate.",
+      "Use the mathematical specification above. If useful, obtain one read-only mathematical inspection from the existing Aider auditor without granting it implementation or execution ownership.",
+      "Perform the bounded targeted synthetic qualification. Preserve all test invocations and actual results.",
+      "Prepare the exact prospective Stage C runtime manifest with a fresh operation and attempt identity, fresh output and reservation identities, the complete runtime-source inventory and eight unchanged immutable input bindings.",
+      "Register the prospective Stage C limits explicitly and ensure the wrapper cannot invoke Stage C under a historical Stage A/B authorization.",
+      "Bind the future Stage C authorization to this accepted Decision B milestone and the fresh applicable Decision A, without reusing operation 030 consent or approval hashes.",
+      "Commit and push only the scoped numerical correction, tests and minimal release records. Preserve all unrelated dirty paths.",
+      "Submit exactly one fresh Decision A handoff requesting the single bounded local Stage C coupled-equilibrium experiment.",
+      "Do not execute the real-input Stage C experiment during preparation."
+    ],
+    "stop_conditions": [
+      "A correction would require changing the accepted physical residual or analytical Jacobian formulation.",
+      "The reduced-space solver fails its full selected-branch residual equivalence tests.",
+      "The final consolidated qualification fails.",
+      "The Stage C mode cannot be made fail closed without weakening historical operation gates.",
+      "Preparation reaches its registered execution limits.",
+      "The executor or model quota prevents the authorized preparation.",
+      "Operation-specific authorization cannot be established."
+    ]
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a consistent reduced-space primal-dual active-set Newton solve using the now-verified physical Jacobian can overcome phase-bound blocking and attain simultaneous nonlinear mechanical, phase stationarity and projection equilibrium at the unchanged increment-16 target.",
+    "expected_numerical_result": "One bounded operation 031 Stage C preparation batch with a qualified production-path reduced-space Newton implementation, correct active and fixed multiplier reconstruction, feasible globalization, full residual acceptance and an authenticated prospective release package requesting one guarded local coupled-equilibrium experiment.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "research_milestone_status": {
+    "method_a_baseline": "PRESERVE_PREVIOUS_ACCEPTED_SCOPE",
+    "method_c_mesh_generation": "PREVIOUSLY_DEMONSTRATED",
+    "method_c_state_transfer": "PREVIOUSLY_DEMONSTRATED",
+    "specific_fixed_load_reequilibration": "PREVIOUSLY_DEMONSTRATED",
+    "increment_16_predecessor_reproduction": "PASS",
+    "immutable_history_floor_Kdu_correction": "PASS",
+    "informative_mechanical_direction_availability": "PASS",
+    "physical_Kdu_finite_difference_verification": "PASS",
+    "complete_sampled_nine_block_Jacobian_verification": "PASS",
+    "increment_16_simultaneous_coupled_equilibrium": "NEXT_PRIMARY_MILESTONE",
+    "full_physical_continuation_audit": "NOT_ESTABLISHED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "repeated_measured_F1852_adaptive_remeshing": "NOT_ESTABLISHED",
+    "master_goal": "OPEN"
+  },
+  "final_reviewer_position": "APPROVE Decision B. Operation 030 represents a substantial scientific milestone: the physical sampled Jacobian verification has succeeded, including the previously unresolved Kdu block. Do not reopen that verification campaign. The current research bottleneck has moved from derivative verification to nonlinear constrained coupled equilibrium. Proceed with the single targeted operation 031 preparation, focusing on mathematically consistent active-set elimination and globalization. The prospective Stage C budget is explicitly proposed by this review but requires a separate Decision A before use. Preserve the December 13 research freeze, all physical acceptance gates and the remaining PBS budget. No Stage C physical solve, Abaqus invocation, PBS submission or Method C completion is authorized by this response."
+}

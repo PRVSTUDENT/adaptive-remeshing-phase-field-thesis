@@ -83,10 +83,19 @@ LIM = {
     'restart_from_diagnostic_arrays': False,
 }
 THR = IMMUTABLE['diagnostic_acceptance_threshold']
-RUN_STAGE_AB_ONLY = True   # reviewer-authorized Stage A/B-only boundary (no Stage C/D/E)
+# Operation 031 (R31-03): fail-closed Stage C mode. Default (absent the
+# authenticated release environment set by the guarded wrapper manifest)
+# is Stage A/B-only. Stage C runs ONLY when the wrapper-provided token
+# matches this operation's authenticated release.
+STAGE_C_RELEASE_TOKEN = os.environ.get('MODE1_STAGE_C_RELEASE_031', '')
+STAGE_C_AUTHORIZED = bool(STAGE_C_RELEASE_TOKEN == 'OP031_AUTHENTICATED_RELEASE')
+RUN_STAGE_AB_ONLY = not STAGE_C_AUTHORIZED
 if RUN_STAGE_AB_ONLY:
     LIM['maximum_wall_seconds'] = 600
     LIM['maximum_total_residual_and_jacobian_assembly_calls'] = 200
+else:
+    LIM['maximum_wall_seconds'] = 1800
+    LIM['maximum_total_residual_and_jacobian_assembly_calls'] = 2000
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
@@ -1240,8 +1249,23 @@ try:
         out['status'] = ('STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW' if kv['directional_fd_pass']
                          else 'JACOBIAN_VERIFICATION_INCONCLUSIVE')
         raise StageABBoundary()
+    # Operation 031 (R31-03): explicit Stage C entry gate -- authenticated
+    # release token AND successful Stage A + history-floor + complete
+    # Stage B acceptance are ALL required before the first coupled iteration.
+    if not STAGE_C_AUTHORIZED:
+        out['stage_c_executed'] = False
+        out['status'] = 'FAIL_STAGE_C_NOT_AUTHORIZED'
+        raise StageABBoundary()
+    if not (kv.get('directional_fd_pass') and kv['kdu_suppression_demo']['kdu_nnz_H15_floor'] > 0
+            and kv.get('residual_equivalence_pass', False)):
+        out['stage_c_executed'] = False
+        out['status'] = 'FAIL_STAGE_B_ENTRY_GATE'
+        raise StageABBoundary()
+    from reduced_space_pdas_newton import (reduced_kkt_solve_full,
+        prescribed_damage_increments, feasible_step_length)
+    out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
 
-    # ================= STAGE C: one bounded safeguarded coupled Newton =================
+    # ================= STAGE C: reduced-space PDAS coupled Newton (op031) =================
     x = x0v.copy()
     seen_states = set()
     total_trials = 0
@@ -1258,24 +1282,42 @@ try:
         Jcur = Jcur.tocsc()
         if np.any(~np.isfinite(F)):
             newton_status = 'NONFINITE_STATE'; out['status'] = 'FAIL_FEASIBILITY'; save(); break
+        # Operation 031: reduced-space PDAS direction (consistent active-set
+        # elimination; NO unrestricted solve + zero-blocking workaround).
+        _z = x[nf:nf + npd] + x[nf + npd:nf + 2 * npd]
+        _branch = cdv.projection_classify(_z, lower, upper, fixed, exact_tol=0.0)
+        _act_lo = (_branch == 1); _act_up = (_branch == 2)
+        _act_idx = np.flatnonzero(_act_lo | _act_up | fixed)
+        _dd_A = prescribed_damage_increments(x[nf:nf + npd], lower, upper, _act_lo, _act_up, fixed)
+        _Rd_raw = F[nf:nf + npd] - x[nf + npd:nf + 2 * npd]
+        _Kuu = Jcur[0:nf, 0:nf]; _Kud = Jcur[0:nf, nf:nf + npd]
+        _Kdu = Jcur[nf:nf + npd, 0:nf]; _Kdd = Jcur[nf:nf + npd, nf:nf + npd]
         try:
-            Jf2 = spla.factorized(Jcur); p = Jf2(-F); linear_solves[0] += 1
+            _du_r, _dd_r, _dlam_r, _diag = reduced_kkt_solve_full(
+                _Kuu, _Kud, _Kdu, _Kdd, F[0:nf], _Rd_raw, x[nf + npd:nf + 2 * npd],
+                _act_idx, _dd_A)
+            linear_solves[0] += 1
         except Exception as se:
             newton_status = 'SINGULAR_OR_FAILED_LINEAR_SOLVE'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
             out['newton_trace'].append({'iteration': it, 'event': 'linear_solve_failure', 'detail': repr(se)}); save(); break
-        if np.any(~np.isfinite(p)):
+        p = np.concatenate([_du_r, _dd_r, _dlam_r])
+        if np.any(~np.isfinite(p)) or not np.isfinite(_diag['backward_error_eta']):
             newton_status = 'INVALID_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
+        # Full linearized residual J*p+F on the selected branch (guard R31-06):
         lin_res = float(np.max(np.abs(Jcur @ p + F)))
+        _eta = float(_diag['backward_error_eta'])
+        if lin_res >= 1e-8 * max(1.0, float(np.max(np.abs(F)))) or _eta > 1e-10:
+            newton_status = 'INACCURATE_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
+            out['newton_trace'].append({'iteration': it, 'event': 'linear_guard_reject',
+                                        'lin_res': lin_res, 'eta': _eta}); save(); break
         Fnorm = float(np.max(np.abs(F)))
         m_prev = 0.5 * float(F @ F)
         slope = float(F @ (Jcur @ p))
-        if not np.isfinite(slope) or slope >= 0.0:
+        _converged_now = bool(Fnorm < THR)
+        if not np.isfinite(slope) or (slope >= 0.0 and not _converged_now):
             newton_status = 'NON_DESCENT_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
-        dblk = x[nf:nf + npd]; pblk = p[nf:nf + npd]
-        ratios = np.full(npd, np.inf)
-        ratios[pblk > 0] = (upper[pblk > 0] - dblk[pblk > 0]) / pblk[pblk > 0]
-        ratios[pblk < 0] = (lower[pblk < 0] - dblk[pblk < 0]) / pblk[pblk < 0]
-        a_dmax = float(np.min(ratios))
+        dblk = x[nf:nf + npd]; pblk = _dd_r
+        a_dmax, _blocker = feasible_step_length(dblk, pblk, lower, upper)
         if not np.isfinite(a_dmax):
             a_dmax = 1.0
         a0 = min(1.0, max(a_dmax, 0.0))
@@ -1295,77 +1337,47 @@ try:
         # is held at its feasible value (material bounds exact, no silent clipping),
         # multipliers are refit at the resolved active set, and a zero-length state step
         # is recorded but never counted as accepted progress.
+        # Operation 031 globalization: feasible Armijo backtracking on the
+        # ACTUAL reduced direction. No clipping, no post-direction refit.
+        # Zero-blocking (a0==0) is resolved at the NEXT iteration by the
+        # recomputed active set (blocker row recorded), never by reusing a
+        # mechanical component computed with discarded damage increments.
         x_prev = x.copy()
         alpha = a0
         trial_rows = []
         accepted = False
-        Fu0 = float(np.max(np.abs(F[0:nf]))); Fd0 = float(np.max(np.abs(F[nf:nf + npd]))); Fp0 = float(np.max(np.abs(F[nf + npd:])))
-        if a0 == 0.0:
-            uu0, dd0, ll0 = state_from(x_prev)
-            un = uu0.copy(); un.ravel()[free] += p[0:nf]
-            dn = dd0.copy(); dn[pidx] = x_prev[nf:nf + npd]      # d held at feasible value
-            lamv = ll0.copy(); lamv[pidx] = x_prev[nf + npd:nf + 2 * npd]
-            Rd_alone = assemble_c(un, dn, lamv, False)[3] - lamv[pidx]
-            lam_new = np.zeros(npd)
-            at_lb = (~fixed) & (dn[pidx] <= lower + 1e-14)
-            at_ub = (~fixed) & (dn[pidx] >= upper - 1e-14)
-            lam_new[at_lb] = -Rd_alone[at_lb]; lam_new[at_ub] = -Rd_alone[at_ub]
-            lam_new[fixed] = lamv[pidx][fixed]
-            lamv[pidx] = lam_new
-            Fz = assemble_c(un, dn, lamv, False)[0]
-            merit_z = 0.5 * float(Fz @ Fz)
-            if merit_z <= m_prev:
-                x = np.concatenate([un.ravel()[free], x_prev[nf:nf + npd], lam_new])
-                step_inf_z = float(np.max(np.abs(x - x_prev)))
-                out['newton_trace'].append({'iteration': it, 'F_combined_inf': float(np.max(np.abs(Fz))),
-                                             'F_mechanical_inf': float(np.max(np.abs(Fz[0:nf]))),
-                                             'F_phase_stationarity_inf': float(np.max(np.abs(Fz[nf:nf + npd]))),
-                                             'F_projection_inf': float(np.max(np.abs(Fz[nf + npd:]))),
-                                             'linear_solve_residual_inf': lin_res, 'merit_prev': m_prev,
-                                             'accepted': True, 'step_length_final': 0.0, 'step_inf': step_inf_z,
-                                             'zero_step_resolution': 'u_step_plus_multiplier_refit_at_blocked_active_set',
-                                             'trials': trial_rows})
-                save()
-                if step_inf_z < 1e-15 * max(1.0, float(np.max(np.abs(x)))):
-                    stagnation += 1
-                    if stagnation >= 3:
-                        newton_status = 'ARITHMETIC_STAGNATION'; out['status'] = 'FAIL_ARITHMETIC_STAGNATION'; save(); break
-                else:
-                    stagnation = 0
-                if float(np.max(np.abs(Fz[0:nf]))) < THR and float(np.max(np.abs(Fz[nf:nf + npd]))) < THR and float(np.max(np.abs(Fz[nf + npd:]))) < THR:
-                    newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); break
-                if it % 5 == 0:
-                    print('NEWTON', it, 'zero-step resolved merit', merit_z, flush=True)
-                continue
-            else:
-                # true zero-length step: recorded, NOT counted as progress; stagnation governs
-                out['newton_trace'].append({'iteration': it, 'F_combined_inf': float(np.max(np.abs(Fz))),
-                                             'linear_solve_residual_inf': lin_res, 'merit_prev': m_prev,
-                                             'accepted': False, 'step_length_final': 0.0, 'step_inf': 0.0,
-                                             'zero_step_resolution': 'blocked_zero_step_merit_increased_state_held',
-                                             'trials': trial_rows})
-                save()
-                stagnation += 1
-                if Fu0 < THR and Fd0 < THR and Fp0 < THR:
-                    newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); break
-                if stagnation >= 3:
-                    newton_status = 'ARITHMETIC_STAGNATION'; out['status'] = 'FAIL_ARITHMETIC_STAGNATION'; save(); break
-                continue
+        if a0 == 0.0 and not _converged_now:
+            out['newton_trace'].append({'iteration': it, 'event': 'zero_blocking',
+                                        'blocker_idx': int(_blocker) if _blocker is not None else -1,
+                                        'linear_solve_residual_inf': lin_res,
+                                        'backward_error_eta': _eta, 'merit_prev': m_prev,
+                                        'accepted': False, 'step_length_final': 0.0,
+                                        'trials': trial_rows})
+            save()
+            stagnation += 1
+            if stagnation >= 3:
+                newton_status = 'ARITHMETIC_STAGNATION'; out['status'] = 'FAIL_ARITHMETIC_STAGNATION'; save(); break
+            continue
         for tr in range(1, LIM['maximum_backtracking_trials_per_iteration'] + 1):
             if total_trials >= LIM['maximum_total_backtracking_trials']:
                 newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
             total_trials += 1
             xn = x_prev + alpha * p
             un, dn, ln = state_from(xn)
+            dn_ph = dn[pidx]
+            feasible = bool(np.all(dn_ph >= lower - 1e-15) and np.all(dn_ph <= upper + 1e-15)
+                            and np.all(np.isfinite(xn)))
+            if not feasible:
+                trial_rows.append({'trial': tr - 1, 'alpha': alpha, 'merit': None,
+                                   'armijo_pass': False, 'feasible': False, 'clipped': False})
+                alpha *= 0.5
+                continue
             Fe = assemble_c(un, dn, ln, False)[0]
-            clipped = bool(np.any(dn[pidx] < lower - 1e-15) or np.any(dn[pidx] > upper + 1e-15))
-            if clipped:
-                dn[pidx] = np.clip(dn[pidx], lower, upper)
-                Rd_alone = assemble_c(un, dn, ln, False)[3] - ln[pidx]
-                lam_refit = np.where((dn[pidx] <= lower + 1e-14) | (dn[pidx] >= upper - 1e-14), -Rd_alone, np.zeros(npd))
-                lam_refit[fixed] = ln[pidx][fixed]
-                ln[pidx] = lam_refit
-                Fe = assemble_c(un, dn, ln, False)[0]
+            if not np.all(np.isfinite(Fe)):
+                trial_rows.append({'trial': tr - 1, 'alpha': alpha, 'merit': None,
+                                   'armijo_pass': False, 'feasible': True, 'clipped': False})
+                alpha *= 0.5
+                continue
             m_new = 0.5 * float(Fe @ Fe)
             armijo = m_new <= m_prev + 0.1 * alpha * slope
             act_sizes = {'lower_tight': int(np.sum((dn[pidx] <= lower + 1e-14) & ~fixed)),
@@ -1373,13 +1385,14 @@ try:
                          'interior': int(np.sum(((dn[pidx] > lower + 1e-14) & (dn[pidx] < upper - 1e-14)) & ~fixed)),
                          'fixed': int(fixed.sum())}
             row = {'trial': tr - 1, 'alpha': alpha, 'merit': m_new, 'armijo_pass': bool(armijo),
+                   'feasible': True,
                    'active_sizes': act_sizes,
                    'signed_damage_move_inf': float(np.max(np.abs(dn[pidx] - x_prev[nf:nf + npd]))),
                    'signed_damage_move_min': float(np.min(dn[pidx] - x_prev[nf:nf + npd])),
-                   'clipped': clipped}
+                   'clipped': False}
             trial_rows.append(row)
             if armijo:
-                x = np.concatenate([un.ravel()[free], dn[pidx], ln[pidx]])
+                x = xn.copy()
                 accepted = True; break
             alpha *= 0.5
         if not accepted:
@@ -1390,7 +1403,9 @@ try:
         xfin = x.copy()
         out['newton_trace'].append({'iteration': it, 'F_combined_inf': float(np.max(np.abs(Fx))),
                                     'F_mechanical_inf': Fu, 'F_phase_stationarity_inf': Fd, 'F_projection_inf': Fp,
-                                    'linear_solve_residual_inf': lin_res, 'merit_prev': m_prev,
+                                    'linear_solve_residual_inf': lin_res, 'backward_error_eta': _eta,
+                                    'blocker_idx': int(_blocker) if _blocker is not None else -1,
+                                    'merit_prev': m_prev,
                                     'accepted': True, 'step_length_final': alpha, 'step_inf': step_inf,
                                     'trials': trial_rows})
         save()
