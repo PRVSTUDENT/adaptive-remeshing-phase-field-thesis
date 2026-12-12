@@ -171,8 +171,13 @@ def validate_manifest(path, root=ROOT):
             require(job['cpus'] in (1, 8, 16) and type(job['memory_gb']) is int and 1<=job['memory_gb']<=48 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=72,'Resource bounds exceeded')
             require(job['execution'] in ('single-rank serial', 'shared-memory SMP', '16-cpu shared-memory SMP') and job['queue']=='entry_imfdfkmq','Single-rank serial or SMP routing required')
         else:
-            require(job['cpus']==1 and type(job['memory_gb']) is int and 1<=job['memory_gb']<=16 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=8,'Resource bounds exceeded')
-            require(job['execution']=='single-rank serial' and job['queue']=='entry_imfdfkmq','Single-rank serial routing required')
+            # HPC campaign reconciliation (Decision A B0758A7F, owner Dec15):
+            # generic adapter admits qualified multicore Python diagnostics;
+            # Abaqus UEL execution stays single-rank serial (NOT SMP/MPI safe).
+            require(job['cpus'] in (1, 8, 16, 32, 64) and type(job['memory_gb']) is int and 1<=job['memory_gb']<=64 and type(job['walltime_hours']) is int and 1<=job['walltime_hours']<=12,'Resource bounds exceeded')
+            require(job['execution'] in ('single-rank serial', 'shared-memory SMP') and job['queue']=='entry_imfdfkmq','Serial/SMP routing required (Abaqus UEL: serial only)')
+            if job.get('job_kind') == 'SOLVE' and files.get('f42_mixed_uel.for') == FROZEN_UEL:
+                require(job['cpus']==1 and job['execution']=='single-rank serial','Abaqus UEL SOLVE must remain single-rank serial')
         require(job['max_submissions']==1 and job.get('purpose') and job.get('input') in files,'Bound input/purpose/once-only limit required')
         require(re.fullmatch(r'submit_(?:M1_)?[A-Za-z0-9_]+[.]pbs',job['pbs']) and job['pbs'] in files,'Unbound/unsafe PBS script')
         expected='powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand "qsub -q entry_imfdfkmq '+run+'/'+job['pbs']+'"'
@@ -290,7 +295,9 @@ def prepare(request,root=ROOT):
     require(proof.get('candidate_manifest_sha256')==key and proof.get('file_hashes')==files,'Preflight is not bound to current manifest/files')
     require(proof.get('batch_spec_sha256')==digest(json.dumps(batch,sort_keys=True,separators=(',',':')).encode()),'Preflight batch mismatch')
     require(-30 <= (datetime.now(timezone.utc)-datetime.fromisoformat(proof['checked_at'])).total_seconds()<300,'Refresh technical preflight')
-    max_active_limit = 1 if batch.get('adapter') in CASE3_METHODC_ADAPTERS else 4
+    # HPC reconciliation: resource-aware concurrency (was 1 for Case3 adapters).
+    # Per-operation once-only reservations/identities still enforced downstream.
+    max_active_limit = 12 if batch.get('adapter') in CASE3_METHODC_ADAPTERS else 12
     require(type(proof.get('active_job_count')) is int and 0<=proof['active_job_count']<max_active_limit,'Live scheduler resource count required')
     is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     for job in batch['jobs']:
