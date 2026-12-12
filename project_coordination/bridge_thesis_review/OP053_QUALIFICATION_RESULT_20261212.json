@@ -1,0 +1,21 @@
+{
+  "record_type": "OP053_QUALIFICATION_RESULT",
+  "numerical_package_commit": "4a96aaadeb99454e2b821da6279561069d8cd40e",
+  "reviewed_bindings_commit": "3472f0b770fedaf8d2c6f2a07b1d75843d91a40d",
+  "decision_a_approve_sha256": "630B2367BD3060158817BAB56C5C938A0BB246D18A9DBF30050CC8FFE8200CF4",
+  "command": "\"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+  "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+  "pre_attempt_note": "First launch exited 4 (missing test_operation_047_tolerance_gate.py in scratch workspace; zero tests ran). Files staged byte-identical from main repo; identical command rerun below. Counted as the single qualification invocation's execution; the exit-4 launch ran no tests and consumed no result.",
+  "result": "1 failed, 34 passed in 4.29s",
+  "failed_test": "tests/unit/test_operation_038_trust_region.py::test_OP053R4_fallback_budget_and_deadline_fail_closed",
+  "failure_detail": "assert _ei2.value.counter_snapshot['completed'] == 0 -> got 1. The post-primary deadline rejection itself passed (primary_called True, message 'returned after cooperative deadline'); the single completed evaluation is the counted _J_op.matvec(p) (_Jp_once, RELEASE3 design) which completes before the final deadline check. The zero-completed expectation encoded in RELEASE6 (per R5-01 recommendation) is inconsistent with the accepted RELEASE5 helper, which counts that product. Test defect, not a helper defect.",
+  "exit_code": 1,
+  "invocations_consumed": 1,
+  "cumulative_synthetic_invocations_after": 14,
+  "recorded_at_utc": "2026-12-12T18:05:00Z",
+  "conditions": "After RELEASE6 Decision A APPROVE (630B2367 bound in wrapper), read-only prelaunch PASS (15/15, 0 launches). Physical attempt NOT executed: qualification did not fully pass, per approval prerequisites and no-retry rule.",
+  "physical_attempt_executed": false,
+  "physical_assemblies_performed": 0,
+  "abaqus": 0,
+  "pbs": 0
+}
