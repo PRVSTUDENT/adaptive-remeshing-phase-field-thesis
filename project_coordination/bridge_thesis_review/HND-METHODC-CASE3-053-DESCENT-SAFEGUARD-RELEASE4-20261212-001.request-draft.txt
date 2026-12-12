@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE4-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "title": "Decision A RELEASE4: Op053 descent safeguard (identity + final-work corrections)",
+  "commit_sha": "19cf0ce988905f407f3f0616ac4401b93a6ae227",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether one feasible Cauchy fallback (correctly budgeted) restores descent when scaled GN fails validation (Op052 iter3 slope +8.79e-12) and enables forward convergence.",
+    "expected_numerical_result": "One qualification then contingent durable attempt iff approved; Decision A only.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/19cf0ce988905f407f3f0616ac4401b93a6ae227/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "48CED4EBAEBA3A3C69012E008DECEB84297A1BDF012C4E141B882627AFAA0349"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/19cf0ce988905f407f3f0616ac4401b93a6ae227/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "36624682B56C1A4AF08A14228CF0CCAAE3D374A94F8B3C7F30A29D36B526A2BC"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/19cf0ce988905f407f3f0616ac4401b93a6ae227/tests/unit/test_operation_038_trust_region.py", "repository_path": "tests/unit/test_operation_038_trust_region.py", "sha256": "8A029747F8F87BA4410F1FF7CD324A06AAF812A89435AB3351708F7416015783"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/19cf0ce988905f407f3f0616ac4401b93a6ae227/project_coordination/local_execution/method_c_case3_local_stagec_20261212_053.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_053.release-manifest.json", "sha256": "D0FC1FE280BF8BE4C6138329457A8F42F8DADFC975A0A5128009CC0ADDA36174"}
+  ],
+  "prior_review": "RELEASE3 REJECT (98E7F5CE): driver identity mismatch (CRITICAL), counters/deadline final-work, safeguard_z gate, work-limit test strength, stale manifest note. PBS 138/142; synthetic=13.",
+  "results": "RELEASE4 fixes at 36ffe5a64, bindings 19cf0ce98 (manifest D0FC1FE2): (R3-01) driver _expected_by_token47 OP053 -> RELEASE4 correlation ID; verified committed line 1321 matches manifest MODE1_REVIEW_HANDOFF_ID, wrapper, opdef, owner auth. (R3-03) _Jp_returned retains _Jp_once (PRIMARY) or counted _Jpf (CAUCHY_FALLBACK); diag model_residual_inf reuses it (no extra matvec); counters/elapsed assigned after all counted work. (R3-04) unconditional deadline check is final statement before return p, diag. (R3-05) invalid safeguard_z -> INVALID_SAFEGUARD_Z; feasible_step_length>0 required else NO_FEASIBLE_STEP; non-trigger regression now passes safeguard_z=d+lambda. (R3-07) budget test asserts counter snapshot completed<=max; added near-future deadline (monotonic+0.3s) late-expiry case. (R3-11) manifest increment_policy_note RELEASE1->RELEASE4. Predictor/globalization/scaling/thresholds/targets/budgets unchanged. Canonical staged; read-only prelaunch PASS (15/15, 0 launches); zero qualification invocations executed during prep (py_compile static only). Request Decision A for one qualification (300s) + contingent attempt (1800s).",
+  "request": "Decision A: approve/reject/insufficient for Op053 RELEASE4. (B) NOT_REQUESTED (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
