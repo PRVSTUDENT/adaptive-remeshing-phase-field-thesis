@@ -591,6 +591,25 @@ def test_OP053R10_no_feasible_step_triggers_alternative(monkeypatch):
     assert np.all(d + dd >= lo - 1e-12) and np.all(d + dd <= up + 1e-12)
 
 
+def test_OP053R10_sparse_direct_matches_factorized():
+    # Sparse-direct reduced solve must match the factorized solve on the
+    # identical reduced system (same active set path), both validator-descent.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    kw = dict(column_scaling=True, descent_safeguard=True, safeguard_z=d + lam0,
+              pdas_direction=True, pdas_lam=lam0)
+    p_fac, dg_fac = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                      lo, up, fixed, 5.0, **kw)
+    p_sd, dg_sd = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                    lo, up, fixed, 5.0, pdas_sparse_direct=True, **kw)
+    assert dg_fac['pdas_direction']['applied'] is True
+    assert dg_sd['pdas_direction']['applied'] is True
+    assert np.allclose(p_fac, p_sd, atol=1e-10, rtol=1e-8)
+    for p in (p_fac, p_sd):
+        vd = validate_trust_region_direction(p, F, J, d + lam0, lo, up, fixed, d)
+        assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
+
+
 def test_OP053R10_pdas_rejects_invalid_inputs():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     with pytest.raises(ValueError):

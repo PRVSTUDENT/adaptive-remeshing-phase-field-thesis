@@ -1556,6 +1556,7 @@ try:
                             column_scaling=(STAGE_C_RELEASE_TOKEN in ('OP052_AUTHENTICATED_RELEASE', 'OP053_AUTHENTICATED_RELEASE')),
                             descent_safeguard=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_direction=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
+                            pdas_sparse_direct=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_lam=(_l_full[pidx] if STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE' else None),
                             safeguard_z=(_d_full[pidx] + _l_full[pidx]))
                     except Exception as _ex47:

@@ -39,7 +39,8 @@ def prescribed_damage_increments(d, lower, upper, active_lower, active_upper, fi
     return dd
 
 
-def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A_full):
+def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A_full,
+                           sparse_direct=False):
     """One reduced-space PDAS Newton step with explicit active set.
 
     Returns (du, dd_full, dlam_full, diagnostics)."""
@@ -64,7 +65,14 @@ def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A
     rhs_u = -Ru - (Kud_s[:, A_idx] @ dd_A if A_idx.size else 0.0)
     rhs_dI = -Rd_raw[I_idx] - (Kdd_s[I_idx][:, A_idx] @ dd_A if A_idx.size else 0.0)
     rhs = np.concatenate([rhs_u, rhs_dI])
-    sol = factorized(M)(rhs)
+    if sparse_direct:
+        # RELEASE10 sparse-direct variant (Decision B 0323323A): exact sparse
+        # LU via spsolve on the identical reduced system; isolates linear
+        # solver accuracy from nonlinear/active-set behaviour.
+        from scipy.sparse.linalg import spsolve as _spsolve
+        sol = _spsolve(M.tocsc(), rhs)
+    else:
+        sol = factorized(M)(rhs)
     du = sol[:nu]
     dd_I = sol[nu:] if I_idx.size else np.zeros(0)
     dd_full = np.zeros(npd); dd_full[A_idx] = dd_A; dd_full[I_idx] = dd_I
@@ -590,7 +598,7 @@ def deadline_expired(deadline, now=None):
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None,
                       column_scaling=False, descent_safeguard=False, safeguard_z=None,
-                      pdas_direction=False, pdas_lam=None):
+                      pdas_direction=False, pdas_lam=None, pdas_sparse_direct=False):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -759,7 +767,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             _m_lo = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 <= lower) & ~fx
             _m_up = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 >= upper) & ~fx
             _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
-            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
+            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct))
             _cons, _bad = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
             if _cons:
                 break
@@ -796,7 +804,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             _m_up = _m_up | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial > upper))
             _m_lo = _m_lo & ~fx; _m_up = _m_up & ~fx
             _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
-            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
+            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct))
             _cons2, _bad2 = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
             if not _cons2:
                 _new_idx2, _cd2 = correct_active_set(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
@@ -813,7 +821,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 _m_lo = (_m_lo | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial < lower))) & ~fx
                 _m_up = (_m_up | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial > upper))) & ~fx
                 _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
-                _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
+                _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct))
         _pp = np.zeros(J.shape[1])
         _pp[:nf] = _du; _pp[nf:nf + npd] = _ddf; _pp[nf + npd:nf + 2 * npd] = _dlamf
         _cons_f, _bad_f = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
