@@ -1,0 +1,20 @@
+{
+  "record_type": "OP053_RELEASE10_QUALIFICATION_RESULT",
+  "numerical_package_commit": "92e32defdcc2274393fd94b9bdfbfc192763472f",
+  "bindings_commit": "43e079eaf",
+  "decision_a_approve_sha256": "D7DA24DA240A45E854FFF005909BE17CA183436C7D5E50154F0D362AFB89D0C0",
+  "command": "python -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+  "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+  "result": "1 failed, 36 passed in 2.09s",
+  "failed_test": "test_OP053R10_pdas_direction_descent_and_equivalence",
+  "failure_detail": "Dense-equivalence assertion max|Jp+F| <= 1e-8*max(1,|F|) failed: got 3.52 (active phase rows indices 8,9 residual 2.50/3.52; all other rows ~1e-16). Root cause: reduced_kkt_solve_full prescribes active dd and solves active multiplier from stationarity - active rows realize d+dd at bound with nonzero stationarity residual balanced by multiplier, so Jp+F on active rows equals -dlam_A contribution, not zero. The correct PDAS equivalence check is: inactive rows Jp+F ~ 0 AND active dd at prescribed bound (verified by validator next). Test expectation defect; validator/descent assertions were not reached. No helper-code change made after this run.",
+  "exit_code": 1,
+  "invocations_consumed": 1,
+  "recorded_at_utc": "2026-12-12T20:20:00Z",
+  "conditions": "After RELEASE10 Decision A APPROVE (D7DA24DA bound), prelaunch PASS (15/15). Physical attempt NOT executed (qualification did not fully PASS; contingent gate + no-retry).",
+  "physical_attempt_executed": false,
+  "physical_assemblies_performed": 0,
+  "abaqus": 0,
+  "pbs": 0,
+  "accounting_note": "Cumulative PBS recorded 138 (cap NONE per policy v21/B0758A7F; any pbs_cap=142 fields in older records are stale descriptive metadata)."
+}
