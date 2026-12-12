@@ -1,0 +1,207 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-R10LB-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "APPROVE RELEASE10L bounded qualification-failure accounting and authorize prioritized-candidate correction. Verified commit 01d4309a, qualification consumed once with 40 passed and 1 failed, identical merits to R10K exact 7.2058041749896935 greater than backtracking 7.2051163034855366, cause candidate list capped grid-first truncating appended minimizer/start/endpoint extras before evaluation, physical correctly not executed, zero assemblies/Abaqus/PBS. Proposed extras-first ordering is correct: minimizer, backtracking start and feasible endpoints guaranteed evaluated within cap, grid and local refinement fill remaining evaluations, diagnostics assert candidate inclusion. Then one fresh qualification and one contingent physical attempt. Test weakening not authorized.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "m1_forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_PRIORITIZED_CANDIDATE_CORRECTION",
+
+      "failure_accounting_accepted": true,
+
+      "extras_first_ordering_authorized": true,
+
+      "test_weakening_authorized": false,
+
+      "fresh_dedicated_qualification_executions_authorized": 1,
+
+      "qualification_wall_seconds_max": 300,
+
+      "conditional_local_physical_attempts_authorized": 1,
+
+      "physical_wall_seconds_max": 1800,
+
+      "physical_assembly_calls_max": 2000,
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "hpc_execution_authorized": false,
+
+      "automatic_retry_authorized": false,
+
+      "once_only_accounting": true
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "release10l_results_accepted": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "OP053_RELEASE10L_QUALIFICATION_RESULT_20261212.json",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "01d4309ab9b50a24a37a05c502ad206b47668fd6",
+
+      "parent_commit": "5c9095677a39e67ba946f5d26e0b973e7693852f",
+
+      "observations": {
+
+        "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+
+        "numerical_package_commit": "4e097fc4d0cc9d4dd4e811a5f1f325f73ab46e92",
+
+        "result": "1 failed, 40 passed in 2.13s",
+
+        "failed_test": "test_OP053R10_exact_line_search_selects_best_feasible",
+
+        "exact_merit": 7.2058041749896935,
+
+        "backtracking_merit": 7.2051163034855366,
+
+        "cause": "Candidate cap keeps grid first and truncates appended extras",
+
+        "exit_code": 1,
+
+        "invocations_consumed": 1,
+
+        "physical_attempt_executed": false,
+
+        "abaqus": 0,
+
+        "pbs": 0
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_MANDATORY_CORRECTION",
+
+      "title": "Guaranteed candidates truncated by evaluation cap",
+
+      "finding": "Minimizer/start/endpoint candidates were appended after a full grid and removed by slicing to cap, so the correction never evaluated the candidates it was directed to include. Identical merits confirm no effective change.",
+
+      "required_action": "Extras-first candidate construction with deduplication, grid/refinement filling remaining cap, diagnostics listing evaluated alphas and asserting minimizer/start/endpoints present. Exact merit <= backtracking merit by construction under identical evaluation."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "Exact line search physical efficacy untested",
+
+      "finding": "No physical attempt ran. M1, checkpoint and repeated remeshing remain unestablished.",
+
+      "required_action": "Bounded qualification and contingent physical attempt only; plateau persistence returns for block-preconditioned/concurrent ruling."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "Does prioritized exact line search guaranteeing minimizer/start/endpoint evaluation overcome tiny-alpha globalization limitation and reach combined residual <=1e-10 at the unchanged forward target?",
+
+      "expected_numerical_result": "Synthetic candidate-inclusion and exact merit <= backtracking merit PASS, one fresh qualification PASS, then one contingent local historical-plus-forward attempt maximum 1800 seconds and 2000 assemblies, zero PBS/Abaqus, reporting alpha/merit distribution, counts, residuals and audit.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — PRIORITIZED EXACT LINE SEARCH CORRECTION, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, authorizing correlation HND-PREP-PARALLEL-ORCH-R10LB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. Accepted facts: qualification 40 passed 1 failed identical merits exact 7.2058041749896935 > backtracking 7.2051163034855366, extras truncated by grid-first cap, physical correctly not run, 0 assemblies/Abaqus/PBS. Authorized work: (1) Extras-first candidate construction only: minimizer, backtracking start and feasible endpoints guaranteed evaluated within cap, deduplicated, grid/local refinement fills remaining evaluations, diagnostics list evaluated alphas and assert extras present. Preserve registered merit, Armijo, feasibility, H15 rollback, validator and audit. Test weakening prohibited. (2) Synthetic tests candidate inclusion, exact<=backtracking merit, endpoint optimum, Armijo rejection, history rollback, token isolation, fail-closed infeasible direction. Static py_compile/audit only before qualification; no pytest pre-run. (3) Bind hashes in new manifest recording this authorizing correlation, fresh unique attempt identity, driver/manifest identity alignment to this correlation, offline identity preflight before reservation consumption, 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical U2=0.04625080951092959 mm, forward U2=0.04630080946092959 mm, combined gate <=1e-10, thresholds unchanged, audit/history/no-healing/rollback required. Pin artifacts to commits actually containing them. (4) Exactly ONE fresh qualification maximum 300 seconds; FAIL stops, no physical attempt or retry. (5) Only if qualification, preflight and all gates PASS, exactly ONE local historical-plus-forward physical attempt maximum 1800 seconds and 2000 assemblies, serial only. Zero PBS/Abaqus/HPC, no second attempt, no automatic retry, no merge, no M2-M7, no next increment/remesh/restart/production use. Record times with clock source, commands, elapsed, assemblies, commit/parent, files/hashes, qualification receipt, evaluated alphas, alpha/merit distribution, PDAS/Cauchy counts, historical/forward residuals separately, feasibility, H15/history, no-healing, energy, rollback and missing items. Submit directly to Muse via bridge_request.ready; do not consider operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait."
+
+}
