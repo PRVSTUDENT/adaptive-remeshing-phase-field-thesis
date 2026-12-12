@@ -1,0 +1,394 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-AUDIT55-DECISIONB-20261212-001",
+  "task_id": "METHOD_C_CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_AUDIT_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE Task55 as a bounded convergence inventory and diagnostic audit, subject to the scientific qualifications and reporting corrections below. Independent GitHub inspection of commit 622a6fd696d6397e20451045c4e45dbcb933b422 confirms the existence and contents of the five principal audit documents. The archived RELEASE8 terminal record, corrected trace analysis and job 1427568 production audit corroborate the principal finding: meaningful forward coupled equilibrium remains unresolved on the investigated lineage. The evidence supports selecting the previously conditionally approved RELEASE9 half-increment experiment as the next bounded operation. This approval does not establish convergence across future adaptive remeshing steps, complete Method C or provide fresh physical execution authorization.",
+  "decision_separation": {
+    "A": {
+      "experiment_permission": "PREVIOUS_CONDITIONAL_APPROVAL_PRESERVED",
+      "new_physical_execution_authorization": false,
+      "new_pbs_authorization": 0,
+      "new_abaqus_authorization": 0,
+      "qualification_repetitions_authorized": 0,
+      "permitted_next_activity": "Complete the outstanding RELEASE9 preparation prerequisites within its previously approved scope and limits.",
+      "physical_execution_condition": "The original RELEASE9 Decision A must remain applicable, all mandatory prerequisites must pass, and fresh explicit owner authorization must be obtained before launching its single physical experiment."
+    },
+    "B": {
+      "scientific_acceptance": "APPROVED_BOUNDED_AUDIT_WITH_QUALIFICATIONS",
+      "task55_audit_deliverable": "ACCEPTED",
+      "historical_experimental_equilibrium": "PASS",
+      "strict_coupled_equilibrium": "NOT_ESTABLISHED",
+      "meaningful_forward_equilibrium": "NOT_ESTABLISHED",
+      "production_continuation_checkpoint": "NOT_ESTABLISHED",
+      "complete_state_transfer_validation": "PARTIAL",
+      "adaptive_crack_propagation": "NOT_ESTABLISHED",
+      "release8_forward_result": "NONPASSING",
+      "release9_physical_result": "NO_EVIDENCE"
+    },
+    "C": {
+      "master_completion": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "stop_authorized_for_goal_completion": false,
+      "reason": "No accepted forward equilibrium, validated continuation checkpoint or repeated successful F1852-driven adaptive remeshing cycle has been demonstrated."
+    }
+  },
+  "evidence_inspection": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "inspected_commit": "622a6fd696d6397e20451045c4e45dbcb933b422",
+    "directly_inspected_audit_artifacts": [
+      {
+        "path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_AUDIT.md",
+        "git_blob_sha": "a6ab9b045c81be92dd395fc396d4e83f38df91f8"
+      },
+      {
+        "path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_MATRIX.csv",
+        "git_blob_sha": "8243e87d5282db3a4e49064ed70cd2371555cd26"
+      },
+      {
+        "path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_METRICS.json"
+      },
+      {
+        "path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_ROOT_CAUSE_ANALYSIS.md",
+        "git_blob_sha": "65c24c3581eacdb6bd679f82527ef1c0628736cf"
+      },
+      {
+        "path": "project_coordination/case3_convergence_audit_V1/CASE3_ALL_ADAPTIVE_STEPS_NEXT_OPERATION_PLAN.json",
+        "git_blob_sha": "2c71f28d1e1c1bce6daba6f2b673412fa6461898"
+      }
+    ],
+    "directly_inspected_corroborating_artifacts": [
+      "project_coordination/bridge_thesis_review/OP053_RELEASE8_TERMINAL_RECORD_20261212.json",
+      "project_coordination/bridge_thesis_review/OP053_RELEASE8_TRACE_ANALYSIS_20261212.json",
+      "docs/validation/METHOD_C_CASE3_1427568_DC_EXT_R1_SOLVE_AUDIT.md",
+      ".agents/scripts/bridge_research_policy.json"
+    ],
+    "verification_limitations": [
+      "The supplied artifact SHA-256 values were not independently recomputed from raw file bytes. Git blob identities are not equivalent to SHA-256 verification.",
+      "The three PNG figures were not independently visually inspected.",
+      "The underlying full RELEASE8 raw diagnostic JSON, progress journal and all original local solver artifacts were not independently retrieved.",
+      "The Windows workspace, live processes, reservation state, watchdog status and current owner authorization cannot be independently inspected through this review.",
+      "The reported audit closeout commit 16a2ccf85 and the subsequent live branch HEAD were not independently inspected.",
+      "The canonical rules and policy hashes are echoed as transaction identities, not represented as independently recomputed signatures."
+    ]
+  },
+  "verified_numerical_evidence": {
+    "donor": {
+      "job_id": 1427568,
+      "step": 3,
+      "increment": 15,
+      "u2_mm": 0.04625080946092959,
+      "committed_states_reported_in_production_audit": 27,
+      "maximum_reconstructed_free_mechanical_residual_kN": 5.06e-11,
+      "minimum_committed_damage_increment": -3.12e-11,
+      "rollback_pairs_passed": 18,
+      "rollback_pairs_tested": 18,
+      "classification": "DONOR_AUDIT_PASS",
+      "qualification": "Reconstruction uses the project's constitutive implementation and is not independent constitutive validation."
+    },
+    "historical_equilibrium": {
+      "target_u2_mm": 0.04625080951092959,
+      "increment_from_donor_mm": 5e-11,
+      "mechanical_inf": 6.003444269486735e-15,
+      "phase_stationarity_inf": 1.830975343364839e-12,
+      "projection_inf": 9.999956073472867e-11,
+      "combined_inf": 9.999956073472867e-11,
+      "experimental_threshold": 1e-10,
+      "experimental_pass": true,
+      "intermediate_pass": false,
+      "strict_pass": false,
+      "classification": "HISTORICAL_EXPERIMENTAL_EQUILIBRIUM"
+    },
+    "release8_forward": {
+      "target_u2_mm": 0.04635080946092959,
+      "donor_relative_increment_mm": 0.0001,
+      "mechanical_predictor_iterations": 2,
+      "mechanical_predictor_final_residual": 6.7307270867900115e-15,
+      "initial_combined_pre_correction": 1.9394332621341173e-6,
+      "last_combined_pre_correction": 8.136685186941621e-7,
+      "combined_pre_correction_reduction_percent_approximate": 58.05,
+      "last_recorded_mechanical_inf_approximate": 9.69e-8,
+      "last_recorded_phase_stationarity_inf_approximate": 8.13e-7,
+      "last_recorded_projection_inf_approximate": 8.14e-7,
+      "last_recorded_combined_to_experimental_threshold_ratio_approximate": 8137,
+      "accepted_corrections_reported": 100,
+      "primary_directions": 24,
+      "cauchy_fallback_directions": 76,
+      "assembly_calls": 433,
+      "coupled_linear_solves": 100,
+      "backtracking_trials": 100,
+      "diagnostic_elapsed_seconds": 464.68,
+      "diagnostic_cpu_seconds": 460.03,
+      "controller_duration_seconds": 468.26,
+      "termination": "SHARED_OUTER_NATURAL_EXHAUSTION",
+      "classification": "FORWARD_EQUILIBRIUM_NONPASSING",
+      "exact_terminal_post_correction_residual": null,
+      "production_restart_accepted": false,
+      "forward_crack_propagation_established": false
+    },
+    "fixed_mesh_forward_failure": {
+      "job_id": 1427568,
+      "failed_increment": 16,
+      "exit_code": 1,
+      "cutbacks": 15,
+      "termination": "TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED",
+      "interpretation": "Forward convergence difficulty also occurs without an additional remesh or transfer. This excludes transfer as a necessary condition for failure, but does not prove that the local coupled diagnostic and Abaqus production failures have identical numerical causes."
+    }
+  },
+  "findings": [
+    {
+      "id": "AUD55-F01",
+      "severity": "MAJOR",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The audit contains one investigated remesh-transfer lineage, not multiple independently completed adaptive remeshing cycles. S1 and S2 are stages of the same lineage; solver releases and diagnostic attempts are not additional adaptive remeshing steps.",
+      "required_disposition": "Preserve the distinction between adaptive cycle count, mesh identity, load increment count and nonlinear solver attempt count."
+    },
+    {
+      "id": "AUD55-F02",
+      "severity": "MAJOR",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The root-cause report overstates the conclusion that transfer is not the cause. Fixed-mesh failure establishes that transfer is not necessary for forward failure. Transfer-induced errors or interactions with mesh changes remain possible because a separate mapping-only force, energy and field-error budget is missing.",
+      "required_disposition": "Replace categorical causal exclusion with the narrower evidence-supported conclusion. Retain transfer validation as PARTIAL."
+    },
+    {
+      "id": "AUD55-F03",
+      "severity": "MAJOR",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The convergence matrix classifies S2 and S2-R9 transfer as PASS, while the audit narrative explicitly identifies missing mapping-only force and energy continuity evidence.",
+      "required_disposition": "Classify complete transfer validation as PARTIAL in both rows. Record successful bounds and history checks as separate subcriteria."
+    },
+    {
+      "id": "AUD55-F04",
+      "severity": "MAJOR",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The statement that projection_inf dominates every forward trace with block data is contradicted by the metrics JSON. After the fixed-damage mechanical predictor, initial phase stationarity is approximately 1.939e-6 while projection_inf is approximately 1.0e-10. Projection and phase stationarity dominate the late RELEASE8 trajectory, not necessarily every iteration or every attempt.",
+      "required_disposition": "Correct the root-cause report to identify initial phase-stationarity dominance and late phase/projection stagnation separately."
+    },
+    {
+      "id": "AUD55-F05",
+      "severity": "MAJOR",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The historical experimental equilibrium occurs at donor displacement plus 5e-11 mm. This is a near-fixed-load historical micro-increment, not an exactly unchanged prescribed displacement.",
+      "required_disposition": "Use the precise historical experimental equilibrium classification. Do not extrapolate it to complete production fixed-load transfer validation."
+    },
+    {
+      "id": "AUD55-F06",
+      "severity": "MAJOR",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The phrase forward FAIL every attempt combines numerical failures with identity failures, incomplete RUNNING records and qualification-only records. Operations 038 and 040 lack terminal classifications; operation 047 records an identity mismatch and 122 assemblies; operation 049 is a Stage-A/B Jacobian qualification record.",
+      "required_disposition": "State that no investigated attempt produced accepted meaningful forward equilibrium. Separate NUMERICAL_FAIL, IDENTITY_BLOCKED, INCOMPLETE_RECORD, QUALIFICATION_ONLY and NOT_TESTED. Do not classify missing terminal evidence as a demonstrated numerical failure."
+    },
+    {
+      "id": "AUD55-F07",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "classification": "PARTIALLY_VERIFIED",
+      "finding": "The convergence difficulty is repeated across investigated solver variants and occurs on both the fixed and receiver meshes. However, the available evidence does not establish that all future adaptive steps will fail or that the two solver environments share an identical root cause.",
+      "required_disposition": "Restrict the systematic-failure conclusion to the investigated donor lineage and existing forward attempts."
+    },
+    {
+      "id": "AUD55-F08",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "classification": "INFERRED",
+      "finding": "The 76 percent Cauchy fallback dependence and small accepted line-search factors indicate inefficient nonlinear progress. Active-set churn, poor conditioning, weak coupled directions, history-branch nonsmoothness and proximity to physical instability remain possible mechanisms.",
+      "required_disposition": "Preserve these as testable hypotheses. Do not change material parameters, irreversibility conditions or governing equations to suppress the observed difficulty."
+    },
+    {
+      "id": "AUD55-F09",
+      "severity": "MINOR",
+      "classification": "DIRECTLY_VERIFIED",
+      "finding": "The audit correctly distinguishes RELEASE8 pre-correction residuals from unavailable exact terminal post-correction residuals. The same discipline must be applied to operation 052, whose extracted final recorded pre-correction residual is approximately 1.48276e-6, distinct from the previously reported post-correction value of approximately 1.31294e-6.",
+      "required_disposition": "Preserve both values with their respective evaluation-point identities and source references; do not combine them in an unlabeled convergence comparison."
+    },
+    {
+      "id": "AUD55-F10",
+      "severity": "MAJOR",
+      "classification": "MISSING",
+      "finding": "The full raw RELEASE8 trace, journal, complete artifact hash reconciliation and visual figure verification remain outstanding. The audit package is useful but does not independently establish every reported raw-data claim.",
+      "required_disposition": "Complete RELEASE9 prerequisite R9A-03 using authentic archived RELEASE8 artifacts. Publish missing data rather than reconstructing unavailable numerical records."
+    },
+    {
+      "id": "AUD55-F11",
+      "severity": "CRITICAL",
+      "classification": "REPORTED_ONLY",
+      "finding": "RELEASE9 remains reported as conditionally approved but unprepared and unexecuted. Current local process state, transaction freshness, unused reservation and fresh owner authorization are not independently established.",
+      "required_disposition": "No physical launch until all original RELEASE9 Decision A conditions are satisfied and the current operation identity is reconciled."
+    }
+  ],
+  "scientific_determination": {
+    "investigated_adaptive_lineages": 1,
+    "historical_experimental_equilibrium": "ESTABLISHED_ON_INVESTIGATED_LINEAGE",
+    "complete_exact_fixed_load_transfer_validation": "NOT_ESTABLISHED",
+    "accepted_meaningful_forward_equilibria": 0,
+    "accepted_forward_continuation_checkpoints": 0,
+    "completed_repeated_adaptive_cycles": 0,
+    "future_adaptive_steps": "NOT_TESTED",
+    "earliest_active_numerical_blocker": "Stage D forward coupled equilibrium, with phase-stationarity and projection residuals dominating the late RELEASE8 trajectory.",
+    "outstanding_earlier_validation_gap": "Complete mapping-only transfer error and exact fixed-load continuity validation remain incomplete.",
+    "root_cause": "NOT_FULLY_ESTABLISHED",
+    "next_selected_experiment": "RELEASE9 single half-increment experiment",
+    "selection_rationale": "Changing only the registered forward displacement increment provides a bounded controlled comparison against RELEASE8 while preserving the established numerical framework. A positive result could establish the next forward equilibrium milestone. A negative result would constrain the increment-sensitivity hypothesis without automatically establishing a new root cause."
+  },
+  "next_instruction_to_antigravity": {
+    "operation_id": "METHOD-C-CASE3-053-RELEASE9-PREPARE-AND-GATED-CONTINUE",
+    "priority": "IMMEDIATE",
+    "instruction": "Do not stop Command Code after completion of Task55. Mark the audit subtask completed with the scientific qualifications above, maintain the parent master research task IN_PROGRESS and immediately continue the canonical bridge-controlled research loop. Select the previously conditionally approved RELEASE9 operation rather than opening another broad convergence study. Complete its outstanding preparation prerequisites within the registered 600-second preparation limit. Physical execution remains gated by the original Decision A, current identity checks and fresh explicit owner authorization.",
+    "ordered_actions": [
+      "Persist this validated Decision B response with its exact correlation identity and actual archive hash. Do not invent a hash or replay the transaction.",
+      "Keep METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 OPEN. Create or resume the RELEASE9 preparation subtask under the persistent parent research task.",
+      "Append a concise Task55 scientific erratum addressing AUD55-F01 through AUD55-F09. Preserve the original immutable audit evidence and commit. Avoid a new lengthy reporting exercise.",
+      "Inspect the live repository, local workspace, active Command Code processes, existing controller children, reservations and bridge transaction state. Confirm RELEASE9 has not already executed and no duplicate operation is active.",
+      "Retrieve and reconcile the original RELEASE9 Decision A archive HND-METHODC-CASE3-053-RELEASE9-HALFINCREMENT-DECISIONA-20261212-001. Validate its original transaction context and remaining applicability.",
+      "Complete R9A-03 by publishing the authentic full RELEASE8 diagnostic JSON, progress journal, available numerical evidence, figures and exact artifact hashes. Preserve unavailable values as MISSING.",
+      "Complete R9A-04 by changing only the registered forward target scalar from 0.04635080946092959 mm to 0.04630080946092959 mm, together with necessary release identity and reporting bindings.",
+      "Preserve the scaled TRF/LSMR primary direction, feasible model-aware line search, bounded Cauchy fallback, committed H15 floor, residual/Jacobian assembly and existing qualification tests without modification.",
+      "Reconcile every driver, wrapper, operation definition, release manifest, review response and immutable input binding. Confirm the corrected RELEASE9 identity is exercised by all applicable downstream controller checks, not merely the read-only prelaunch file-hash checks.",
+      "Complete R9A-06 by obtaining fresh explicit owner authorization bound to the exact RELEASE9 Decision A and reconciled physical release identity. Do not treat this Task55 Decision B as that authorization.",
+      "Verify an unused unique reservation, absence of duplicate children, valid resource limits, applicable research-freeze restrictions and all mandatory launch predicates.",
+      "Only if every original RELEASE9 execution prerequisite is satisfied, execute the single previously conditionally approved physical half-increment experiment. Otherwise enter a guarded WAIT state with the exact outstanding prerequisite and resume condition.",
+      "Archive all physical results, including the complete nonlinear trace, exact termination mechanism, final post-correction residual evaluation where available, repeatability audits, physical audit, rollback evidence, timing and accounting.",
+      "Publish the resulting commit-pinned evidence and submit a fresh RELEASE9 Decision B handoff to ChatGPT/Muse through the canonical PAD bridge.",
+      "Continue the master loop according to the validated successor instruction. Do not terminate solely because the RELEASE9 subtask is completed."
+    ],
+    "registered_physical_inputs": {
+      "immutable_donor_job": 1427568,
+      "donor_step": 3,
+      "donor_increment": 15,
+      "donor_u2_mm": 0.04625080946092959,
+      "historical_target_u2_mm": 0.04625080951092959,
+      "release8_forward_target_u2_mm": 0.04635080946092959,
+      "release9_forward_target_u2_mm": 0.04630080946092959,
+      "release9_donor_relative_increment_mm": 0.00005,
+      "release9_historical_relative_increment_mm": 0.00004999995,
+      "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+      "input_directory": "inputs_stageab_20261211_013",
+      "immutable_donor_npz_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "inherited_base_npz_sha256": "890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F",
+      "numerical_base_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+      "qualified_release7_commit": "5faeeac887b107ea03e3a6697001aaa8f4c08fda",
+      "additional_requirement": "Reconcile all nine immutable input bindings against the original registered manifest. The two hashes reproduced here do not replace the complete binding set."
+    },
+    "execution_limits": {
+      "preparation_wall_limit_seconds": 600,
+      "physical_attempts_maximum": 1,
+      "physical_wall_limit_seconds": 1800,
+      "soft_deadline_seconds": 1680,
+      "qualification_repetitions": 0,
+      "abaqus_invocations": 0,
+      "pbs_submissions": 0,
+      "shared_outer_iterations": 100,
+      "predictor_iterations": 50,
+      "assembly_calls_maximum": 2000,
+      "phase_iterations_maximum": 500,
+      "batch_size": 128,
+      "mechanical_candidates_maximum": 512,
+      "coupled_subproblems_maximum": 200,
+      "total_backtracks_maximum": 1000,
+      "backtracks_per_iteration_maximum": 20,
+      "trf_iterations": 10,
+      "trf_tolerance": 1e-8,
+      "lsmr_iterations": 100,
+      "lsmr_tolerance": 1e-6,
+      "operator_evaluations_per_subproblem_maximum": 4000,
+      "subproblem_wall_limit_seconds": 120,
+      "cumulative_subproblem_wall_limit_seconds": 1200,
+      "binding_note": "These limits preserve the previously registered RELEASE9 scope. Reconcile against its archived Decision A before execution. Any discrepancy requires explicit reconciliation and cannot be resolved by silently choosing a larger limit."
+    },
+    "acceptance_criteria": {
+      "experimental_coupled_threshold": 1e-10,
+      "intermediate_classification_threshold": 1e-11,
+      "strict_reference_threshold": 1e-12,
+      "production_stationarity_threshold": 1e-6,
+      "production_feasibility_threshold": 1e-7,
+      "identical_state_repeatability_evaluations": 3,
+      "audit_time_residual_pass_required": true,
+      "physical_audit_pass_required": true,
+      "committed_history_preservation_required": true,
+      "damage_irreversibility_required": true,
+      "unconverged_state_rollback_required": true,
+      "complete_external_work_balance": "REPORT_AVAILABLE_EVIDENCE_AND_UNRESOLVED_GAPS",
+      "automatic_tolerance_ladder_allowed": false,
+      "global_tolerance_relaxation_allowed": false,
+      "experimental_pass_equivalent_to_strict_pass": false,
+      "experimental_pass_equivalent_to_restart_acceptance": false
+    },
+    "measurable_completion_check": {
+      "preparation_success": "All original RELEASE9 prerequisites are demonstrably satisfied, including publication of authentic RELEASE8 evidence, exact scalar target change, complete identity reconciliation, fresh owner authorization and unused reservation.",
+      "physical_success": "The registered meaningful forward target reaches experimental coupled equilibrium at 1e-10, passes all three identical-state repeatability evaluations, audit-time residual checks and existing physical audit requirements.",
+      "physical_failure": "A bounded nonpassing terminal result with exact failure classification, authentic complete numerical evidence and preserved rollback state.",
+      "subtask_completion": "The applicable preparation or physical result is archived and submitted for independent review. Subtask completion does not close the master goal."
+    },
+    "conditional_successors": {
+      "if_forward_equilibrium_passes": "Submit Decision B before accepting the state. After independent acceptance, prepare a separately reviewed genuine continuation checkpoint validation operation. Demonstrate actual crack evolution rather than equating a displacement increment or small damage change with crack propagation. Subsequently exercise F1852 on an accepted physical state, transfer u/d/H, re-equilibrate at the same displacement and advance loading.",
+      "if_forward_equilibrium_fails": "Do not automatically repeat RELEASE9, halve the increment again or increase iteration limits. Submit the full evidence for Decision B. Prioritize a bounded phase/projection bottleneck analysis using the existing traces and identify one evidence-supported numerical successor.",
+      "if_owner_authorization_missing": "Enter guarded WAIT with master goal OPEN, persist the exact pending prerequisite and resume only upon valid explicit owner authorization. Do not repeatedly dispatch duplicate authorization requests.",
+      "if_identity_or_transport_gate_fails": "Preserve the transaction and evidence, diagnose the exact discrepancy and obtain required reconciliation before continuing. No automatic replay.",
+      "if_research_freeze_reached": "Preserve verified partial results, document the unresolved blocker and respect the registered research freeze. Do not extend the freeze on the basis of a watchdog deadline or mark the master goal complete."
+    },
+    "persistent_bridge_loop": {
+      "enabled": true,
+      "master_goal_condition": "WHILE master_goal_status == OPEN",
+      "request_path": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_request.ready",
+      "response_path": "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_response.ready",
+      "sequence": [
+        "AGY/Codex/Command Code prepares the next bounded evidence-backed operation.",
+        "PAD dispatches one uniquely identified canonical bridge request.",
+        "ChatGPT/Muse independently reviews and returns one matching structured response.",
+        "PAD returns the validated response to AGY/Codex/Command Code.",
+        "AGY/Codex/Command Code executes only the permitted scope and applicable execution limits.",
+        "Archive results, close the intermediate subtask and submit the result for independent review.",
+        "Apply the next validated continuation directive while the master goal remains OPEN."
+      ],
+      "transaction_requirements": [
+        "Exactly one active bridge consumer.",
+        "Unique correlation and operation identities.",
+        "Validate response freshness and original canonical transaction bindings.",
+        "Persist pending and completed operation states.",
+        "No stale-response consumption.",
+        "No duplicate reservations or physical launches.",
+        "No blind watchdog relaunch that repeats a completed operation.",
+        "A watchdog restart resumes the last verified transaction state."
+      ],
+      "intermediate_task_completion_is_stop_condition": false,
+      "master_completion_requires_independent_decision_c": true,
+      "normal_completion_stop_condition": "A validated independent Decision C explicitly returns master_goal_status COMPLETE with acceptance evidence and action STOP.",
+      "other_permitted_stop_or_hold_conditions": [
+        "Explicit owner stop.",
+        "Research freeze or registered execution limit.",
+        "Unresolved authorization, safety, identity, quota or transport blocker."
+      ],
+      "final_completion_handoff": "When all master criteria appear satisfied, publish a comprehensive final evidence package and send it through AGY/Codex -> PAD -> bridge_request.ready -> ChatGPT/Muse -> bridge_response.ready -> PAD -> AGY/Codex. Only a validated Decision C confirming COMPLETE permits marking the parent research task completed on scientific grounds."
+    }
+  },
+  "accounting": {
+    "pbs_cumulative_reported": 138,
+    "pbs_cap": 142,
+    "arithmetic_remaining": 4,
+    "newly_authorized_pbs_submissions": 0,
+    "newly_authorized_abaqus_invocations": 0,
+    "newly_authorized_qualification_repetitions": 0,
+    "newly_authorized_physical_attempts": 0,
+    "previous_conditional_release9_physical_attempt_cap": 1,
+    "protected_uel": "CE8D5EDC",
+    "protected_job": 1424916,
+    "method_a_results": "PRESERVE_UNCHANGED",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13"
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether halving the donor-relative forward displacement increment from 1e-4 mm to 5e-5 mm permits coupled phase-stationarity and projection convergence under the unchanged RELEASE8 numerical framework and registered experimental acceptance threshold.",
+    "expected_numerical_result": "Complete all outstanding RELEASE9 preparation and authorization prerequisites, then conditionally perform exactly one previously approved bounded half-increment experiment. Establish independently reviewable experimental forward equilibrium or an authentic precisely classified nonpassing result with preserved rollback and complete numerical evidence.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_directive": "CONTINUE THE MASTER RESEARCH LOOP. Task55 audit completion is accepted within the stated limitations. Method C is not complete. Proceed immediately with RELEASE9 prerequisite reconciliation and the previously approved gated successor workflow. Preserve every scientific and execution gate. Do not stop because an intermediate task has been marked completed."
+}
