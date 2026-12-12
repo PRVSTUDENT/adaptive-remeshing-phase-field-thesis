@@ -345,6 +345,19 @@ out = {
     'warning': 'Diagnostic arrays are nonphysical, noncommitted and must never be used as a continuation checkpoint. '
                'No production restart or forward-propagation claim is authorized by the matching review.',
     'preflight': None, 'jacobian_verification': None, 'newton_trace': [],
+    # Operation 042 bounded-inexact config + durable progress journal
+    # (Decision B 041): explicit subproblem limits recorded before any
+    # expensive solver call; progress events appended and saved at Stage C
+    # entry, before each subproblem, and every 50 counted operator evals.
+    'bounded_solver_config': {
+        'trf_max_iter': 10, 'lsmr_maxiter': 100, 'lsmr_tol': 1e-6,
+        'trf_tol': 1e-8, 'max_operator_evals_per_subproblem': 4000,
+        'max_subproblem_wall_seconds': 120,
+        'max_cumulative_subproblem_wall_seconds': 1200,
+        'internal_soft_deadline_seconds_from_start': 1680,
+        'external_wall_seconds': 1800,
+        'progress_operator_interval': 50},
+    'stage_c_progress': [],
 }
 EVIDENCE_PATH = out_dir / 'increment16_1427568_consistent_coupled_newton_r3.json'
 MANIFEST_PATH = out_dir / 'increment16_1427568_consistent_coupled_newton_r3_manifest.json'
@@ -1274,6 +1287,17 @@ try:
         trust_region_step, validate_trust_region_direction, armijo_acceptance)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
+    # Operation 042: durable Stage C entry record BEFORE any direction
+    # subproblem (Decision B 041 observability). Internal soft deadline
+    # 1680s from diagnostic start reserves terminal handling before the
+    # external 1800s hard watchdog.
+    _cfg42 = out['bounded_solver_config']
+    _soft_deadline = start_wall + float(_cfg42['internal_soft_deadline_seconds_from_start'])
+    _cum_subproblem_s = [0.0]
+    out.setdefault('stage_c_progress', []).append({
+        'event': 'stage_c_entry',
+        'elapsed_seconds': float(time.monotonic() - start_wall)})
+    save()
 
     # ================= STAGE C: reduced-space PDAS coupled Newton (op031) =================
     x = x0v.copy()
@@ -1285,6 +1309,12 @@ try:
     for it in range(1, LIM['maximum_coupled_newton_iterations'] + 1):
         if time.monotonic() >= wall_deadline:
             newton_status = 'WALL_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; break
+        if time.monotonic() >= _soft_deadline:
+            newton_status = 'INTERNAL_SOFT_DEADLINE'; out['status'] = 'FAIL_EXECUTION_LIMIT'
+            out.setdefault('stage_c_progress', []).append({
+                'event': 'internal_soft_deadline', 'iteration': it,
+                'elapsed_seconds': float(time.monotonic() - start_wall)})
+            save(); break
         if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
             newton_status = 'LINEAR_SOLVE_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; break
         uu, dd, ll = state_from(x)
@@ -1302,13 +1332,55 @@ try:
         if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
             newton_status = 'LINEAR_SOLVE_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; break
         linear_solves[0] += 1
+        # Operation 042: per-subproblem deadline (<=120s, bounded by the
+        # internal soft deadline) + durable progress recording BEFORE and
+        # DURING the solver call. Cumulative subproblem time capped at
+        # 1200s. Progress saves are throttled to every 50 counted evals
+        # by the helper callback contract.
+        _sub_deadline = min(time.monotonic() + float(_cfg42['max_subproblem_wall_seconds']),
+                            _soft_deadline)
+        out.setdefault('stage_c_progress', []).append({
+            'event': 'subproblem_entry', 'iteration': it,
+            'solve_attempt': int(linear_solves[0]),
+            'combined_residual_inf': float(np.max(np.abs(F))) if F.size else 0.0,
+            'elapsed_seconds': float(time.monotonic() - start_wall)})
+        save()
+        def _prog42(_n, _it=it):
+            if _n == 0:
+                return
+            out.setdefault('stage_c_progress', []).append({
+                'event': 'subproblem_progress', 'iteration': _it,
+                'operator_evals': int(_n),
+                'elapsed_seconds': float(time.monotonic() - start_wall)})
+            try:
+                save()
+            except Exception:
+                pass
         try:
             _p_tr, _tr_diag = trust_region_step(
                 Jcur, F, x[nf:nf + npd],
                 np.full(npd, -np.inf), np.full(npd, np.inf),
                 lower, upper, fixed, _delta_tr,
-                max_solves=max(1, LIM['maximum_total_coupled_linear_solves'] - linear_solves[0]))
+                max_solves=max(1, LIM['maximum_total_coupled_linear_solves'] - linear_solves[0]),
+                deadline=_sub_deadline, progress_cb=_prog42)
+            _cum_subproblem_s[0] += float(_tr_diag.get('subproblem_seconds', 0.0))
         except Exception as _se:
+            # Operation 042: distinguished bounded-work failure (no
+            # candidate returned) vs numerical breakdown.
+            try:
+                from reduced_space_pdas_newton import SubproblemWorkLimitExceeded as _SWLE
+            except Exception:
+                _SWLE = ()
+            if _SWLE and isinstance(_se, _SWLE):
+                newton_status = 'SUBPROBLEM_WORK_LIMIT'; out['status'] = 'FAIL_SUBPROBLEM_WORK_LIMIT'
+                out.setdefault('stage_c_progress', []).append({
+                    'event': 'subproblem_work_limit', 'iteration': it,
+                    'detail': repr(_se),
+                    'elapsed_seconds': float(time.monotonic() - start_wall)})
+                out['newton_trace'].append({'iteration': it, 'event': 'subproblem_work_limit',
+                                            'detail': repr(_se),
+                                            'factorization_attempt': int(linear_solves[0])})
+                save(); break
             newton_status = 'SINGULAR_OR_FAILED_LINEAR_SOLVE'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
             out['newton_trace'].append({'iteration': it, 'event': 'trust_region_failure', 'detail': repr(_se),
                                         'factorization_attempt': int(linear_solves[0])}); save(); break
@@ -1340,8 +1412,21 @@ try:
             'mechanical_inf': float(np.max(np.abs(F[0:nf]))) if nf else 0.0,
             'phase_stationarity_inf': float(np.max(np.abs(F[nf:nf + npd]))) if npd else 0.0,
             'projection_inf': float(np.max(np.abs(F[nf + npd:]))) if npd else 0.0})
+        if _cum_subproblem_s[0] > float(_cfg42['max_cumulative_subproblem_wall_seconds']):
+            newton_status = 'CUMULATIVE_SUBPROBLEM_LIMIT'
+            out['status'] = 'FAIL_SUBPROBLEM_WORK_LIMIT'
+            out.setdefault('stage_c_progress', []).append({
+                'event': 'cumulative_subproblem_limit', 'iteration': it,
+                'cumulative_subproblem_seconds': float(_cum_subproblem_s[0])})
+            out['newton_trace'].append({'iteration': it, 'event': 'cumulative_subproblem_limit',
+                                        'factorization_attempt': int(linear_solves[0])})
+            save(); break
         out['newton_trace'].append({'iteration': it, 'event': 'trust_region_direction',
                                     'delta_tr': _delta_tr, 'tr_status': _tr_diag.get('status'),
+                                    'tr_inexact': _tr_diag.get('inexact'),
+                                    'tr_niter': _tr_diag.get('trf_niter'),
+                                    'operator_evals': _tr_diag.get('operator_evals'),
+                                    'subproblem_seconds': _tr_diag.get('subproblem_seconds'),
                                     'tr_optimality': _tr_diag.get('optimality'),
                                     'model_residual_inf': _tr_diag.get('model_residual_inf'),
                                     'model_backward_error_eta': _tr_diag.get('model_backward_error_eta'),
