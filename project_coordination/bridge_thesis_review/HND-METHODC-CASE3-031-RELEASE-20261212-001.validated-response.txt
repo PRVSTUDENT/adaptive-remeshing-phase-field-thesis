@@ -1,0 +1,312 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-031-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-REDUCED-SPACE-PDAS-COUPLED-NEWTON-PREPARATION-20261212-031",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "approval_scope": "REDUCED_SPACE_ELIMINATION_ACCEPTED_STAGE_C_EXECUTION_NOT_AUTHORIZED",
+  "review_summary": "Independent repository inspection confirms all five submitted SHA-256 hashes. The reduced-space Newton elimination, active-damage coupling contributions, sparse Cartesian indexing and stationarity-based multiplier reconstruction are mathematically correct. However, the production zero-blocking resolution is not implemented as claimed: the code records a blocker and continues without changing the state or active-set classification. The next iteration therefore recomputes the same direction and encounters the recurrent-state termination condition. This is precisely the bound-blocking mechanism that operation 031 was intended to resolve. The submitted synthetic tests do not exercise this production failure path. Additional release-blocking issues concern the Stage C expected terminal status, contradictory owner authorization wording and incomplete enforcement of the prescribed full-system backward-error safeguard. Reject the current physical release, preserve the successful Stage A/B milestone, and perform one focused correction batch. No redesign of the verified physical Jacobian or reduced-space elimination is necessary.",
+  "decision_separation": {
+    "A_experiment_permission": {
+      "status": "REJECTED",
+      "reason": "The current Stage C implementation contains a deterministic zero-blocking recurrence defect and inconsistent release metadata. Launching the physical experiment before correcting these defects would risk consuming the single authorized attempt without resolving the intended numerical uncertainty."
+    },
+    "B_scientific_acceptance": {
+      "status": "NOT_REQUESTED",
+      "preserved_previous_acceptance": "PHYSICAL_STAGE_A_B_COMPLETE_SAMPLED_JACOBIAN_VERIFICATION_ACCEPTED",
+      "previous_review": "HND-METHODC-CASE3-030-EVIDENCE-031-REVIEW-20261212-001",
+      "new_stage_c_scientific_acceptance": "NOT_ESTABLISHED"
+    },
+    "C_completion": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "Increment-16 simultaneous nonlinear coupled equilibrium, physical continuation acceptance, forward crack propagation and repeated adaptive remeshing remain outstanding."
+    }
+  },
+  "independent_evidence_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "observed_remote_head": "ef80e04757b1a10e35b9fe535eec53256235b3a3",
+    "numerical_commit": "dd9c9eaeced2a458d0459b97de5a6ee77cdc026a",
+    "release_metadata_commit": "be4be48310dc54cae64ea80d5479d01822c3a7cd",
+    "raw_byte_sha256_verification": {
+      "status": "DIRECTLY_VERIFIED",
+      "checked": 5,
+      "matched": 5,
+      "mismatched": 0,
+      "artifacts": {
+        "scripts/validation/reduced_space_pdas_newton.py": "8A4560A8DFD21530AC9BDCC8A60511F2229CE708980D60D462F76CE8761B79A9",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "11535889E8A55FB170D016A95F0F58DCFBFB5A2BC89905C6FCE5A4D847A03930",
+        "tests/unit/test_operation_031_reduced_space_pdas_newton.py": "2FC31AC51BEB84E4995D50A90A4162A3E428623C4DD76F396A0308C3EE4427B0",
+        "project_coordination/local_execution/method_c_case3_local_stagec_20261212_031.release-manifest.json": "F57F44D6C35FC8EAF207077AD7714B035B87E6AB6AE1E02B76405E23C968C33B",
+        "scripts/validation/Invoke-Mode1LocalStageAB.ps1": "A45B667862381AD594B765D45A2171B2187314CA0B686ED1DFAA0FA5A92DCCFC"
+      }
+    },
+    "additional_artifacts_inspected": [
+      "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_031_OPTIONB.json",
+      "project_coordination/sessions/2026-12-12_operation_031_accounting.json",
+      "scripts/validation/coupled_newton_derivative_verification.py"
+    ],
+    "synthetic_qualification": {
+      "accounting_record": "DIRECTLY_VERIFIED",
+      "test_source": "DIRECTLY_VERIFIED",
+      "execution_results": "REPORTED_ONLY",
+      "development_invocation": "17 passed in 1.61 seconds",
+      "final_invocation": "17 passed in 1.46 seconds",
+      "invocations_consumed": 2,
+      "maximum_invocations": 2,
+      "additional_invocations_authorized_under_operation_031": 0,
+      "reported_real_input_executions": 0,
+      "reported_stage_c_solves": 0,
+      "reported_additional_pbs_submissions": 0
+    },
+    "review_limitations": {
+      "independent_test_execution_performed": false,
+      "independent_physical_execution_performed": false,
+      "local_windows_runtime_authenticated": false,
+      "canonical_policy_hashes": "ECHOED_FROM_CURRENT_REQUEST_AND_PREVIOUSLY_VERIFIED_IN_OPERATION_030_REVIEW",
+      "zero_blocking_defect": "DIRECTLY_VERIFIED_FROM_CONTROL_FLOW_AND_MATHEMATICAL_REASONING; ACTUAL_OCCURRENCE_ON_THE_REAL_STATE_REMAINS_UNMEASURED",
+      "owner_consent": "REPORTED_IN_COMMITTED_AUTHORIZATION_RECORD_NOT_INDEPENDENTLY_AUTHENTICATED"
+    }
+  },
+  "accepted_implementation_components": {
+    "reduced_space_elimination": {
+      "status": "MATHEMATICALLY_CORRECT",
+      "matrix": "[[Kuu, Kud[:,I]], [Kdu[I,:], Kdd[I,I]]]",
+      "mechanical_rhs": "-Ru-Kud[:,A]*delta_d_A",
+      "inactive_phase_rhs": "-Rd_raw_I-Kdd[I,A]*delta_d_A",
+      "inactive_multiplier_increment": "-lambda_I",
+      "active_multiplier_increment": "-S_A-Kdu[A,:]*delta_u-Kdd[A,I]*delta_d_I-Kdd[A,A]*delta_d_A"
+    },
+    "fixed_multiplier_reconstruction": "CORRECT_IN_REDUCED_LINEAR_SYSTEM",
+    "sparse_cartesian_indexing": "CORRECT",
+    "empty_active_inactive_handling": "IMPLEMENTED",
+    "stage_b_entry_guard": "SUBSTANTIAL_PROGRESS_ACCEPTED",
+    "trial_damage_clipping_removed": true,
+    "post_direction_multiplier_refitting_removed": true,
+    "ordinary_feasible_trial_construction": "IMPLEMENTED",
+    "accepted_stage_ab_milestone": "PRESERVED",
+    "disposition": "Retain these components. Do not rewrite the reduced-space solver helper or reopen the physical Jacobian verification campaign unnecessarily."
+  },
+  "findings": [
+    {
+      "id": "R31A-01",
+      "severity": "CRITICAL",
+      "status": "RELEASE_BLOCKING",
+      "title": "Zero-blocking resolution does not change the active set",
+      "source": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py, Stage C, approximately lines 1288-1360",
+      "finding": "The code constructs the active set from z=d+lambda, solves the reduced system, computes the feasible step and inserts a state signature into seen_states. When a0 is zero, it records the blocker, increments stagnation and continues. It changes neither x nor a persistent active-set override. Consequently, the next iteration reconstructs the same active set at the same state and ordinarily the same Newton direction. The existing recurrent-state check then terminates the solve.",
+      "required_correction": "Resolve blocking constraints inside a bounded active-set correction loop before ordinary state-recurrence checking. Persist and explicitly apply mathematically admissible branch adjustments. Recompute the complete coupled direction, including displacement, damage and multipliers, after each adjustment. If no valid feasible direction can be constructed, terminate with a precise blocking failure rather than repeating an unchanged calculation."
+    },
+    {
+      "id": "R31A-02",
+      "severity": "MAJOR",
+      "status": "RELEASE_BLOCKING",
+      "title": "Exact-switch globalization needs a direction-consistent derivative",
+      "finding": "The existing projection assembly selects the inactive derivative at exact switches. Operation 030 recorded 8682 exact-lower projection points. The Stage C slope F dot (Jcur times p) represents the actual directional merit slope only when the selected generalized derivative is compatible with the trial direction. It is not automatically valid for every direction leaving an exact switch.",
+      "required_correction": "At exact projection switches, evaluate the actual one-sided directional derivative or select a direction-consistent generalized branch. For lower equality use DP=max(delta_d+delta_lambda,0)-delta_d. For upper equality use DP=min(delta_d+delta_lambda,0)-delta_d. Fixed rows use DP=-delta_d. Preserve the existing history-floor formulation and account for directional history derivatives at any encountered history switch. Use the resulting actual directional residual derivative for merit-slope verification."
+    },
+    {
+      "id": "R31A-03",
+      "severity": "MAJOR",
+      "status": "RELEASE_BLOCKING",
+      "title": "Full-system backward-error safeguard is incomplete",
+      "finding": "The helper calculates normalized backward error for the reduced matrix. The production loop checks an absolute full-system residual against 1e-8 times max(1, norm(F)), but does not calculate the required full-system normalized backward error. For a small nonlinear residual, the absolute guard can permit a linear residual substantially larger than the nonlinear residual.",
+      "required_correction": "Compute and enforce finite reduced and full selected-branch backward errors at most 1e-10. Explicitly check finite matrix entries, residuals, direction and linear residual norms. Record the full linearized residual relative to the nonlinear residual as an additional diagnostic. Charge failed factorization attempts to the solve budget."
+    },
+    {
+      "id": "R31A-04",
+      "severity": "MAJOR",
+      "status": "RELEASE_BLOCKING",
+      "title": "Synthetic tests do not qualify the actual blocking-resolution path",
+      "finding": "T31-04 tests only feasible_step_length and identifies two zero-distance blockers. It never invokes a production active-set correction loop. T31-05 is a linear algebra fixture despite its nonlinear-convergence description. T31-06 checks source strings rather than executing the Stage C entry guard. T31-01 checks mechanical and stationarity equations but does not compare the reconstructed solution to an independently solved complete KKT system with consistent projection residuals.",
+      "required_correction": "Qualify the actual production helpers for blocker resolution, full selected-branch reconstruction, nonlinear globalization and fail-closed entry. A passing test that merely identifies a blocker does not demonstrate that the solver resolves it."
+    },
+    {
+      "id": "R31A-05",
+      "severity": "MAJOR",
+      "status": "RELEASE_BLOCKING",
+      "title": "Incorrect Stage C expected terminal status",
+      "source": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_031.release-manifest.json",
+      "finding": "The Stage C runtime manifest declares expected_scientific_status=STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW. That is the successful Stage A/B boundary status, not a Stage C equilibrium outcome.",
+      "required_correction": "Register the correct Stage C terminal outcome and preserve explicit distinctions among residual convergence, audit-incomplete convergence and numerical failure. An A/B-only termination must never qualify as successful Stage C execution."
+    },
+    {
+      "id": "R31A-06",
+      "severity": "MAJOR",
+      "status": "RELEASE_BLOCKING",
+      "title": "Contradictory owner authorization scope",
+      "source": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_031_OPTIONB.json",
+      "finding": "The exclusive binding and physical limits identify Stage C operation 031, but the scope field still authorizes a Stage A/B diagnostic, and an explicit prohibition includes Stage C. These fields contradict the requested experiment.",
+      "required_correction": "Reconcile the authorization with genuine owner consent. The corrected record must authorize exactly one named local Stage C operation and prohibit any additional Stage C operation, Abaqus invocation or PBS submission. Do not infer consent solely from an edited JSON description."
+    },
+    {
+      "id": "R31A-07",
+      "severity": "MAJOR",
+      "status": "CORRECTION_REQUIRED",
+      "title": "Accepted-state and execution accounting safeguards",
+      "finding": "An accepted line-search trial assigns x before the subsequent reassembly, while xfin is updated only after that reassembly. An exception or execution-limit termination between these steps can prevent reliable publication of the latest accepted state. The trace-derived iteration count also need not equal actual attempted iterations.",
+      "required_correction": "Immediately update the authoritative accepted-state identity upon acceptance, before another budgeted assembly. Preserve the last accepted state on exceptions and limits. Track attempted iterations, factorization attempts, active-set resolutions and backtracking evaluations explicitly. Set stage_c_executed=true upon actual entry."
+    },
+    {
+      "id": "R31A-08",
+      "severity": "MINOR",
+      "status": "PRESERVE_ACCEPTED_PROGRESS",
+      "title": "Correct reduced-space elimination",
+      "finding": "The actual reduced-space helper correctly includes both active-damage RHS contributions and reconstructs active and fixed multipliers through the phase stationarity equation.",
+      "required_action": "Preserve the accepted elimination formulas and sparse indexing. Limit subsequent changes to demonstrated defects."
+    },
+    {
+      "id": "R31A-09",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "title": "Physical coupled equilibrium",
+      "finding": "No real-input Stage C result is available. The observed implementation defects are not evidence that the increment-16 equilibrium does not exist.",
+      "required_action": "Obtain a properly qualified bounded physical result after correcting the release-blocking defects."
+    }
+  ],
+  "next_instruction_to_antigravity": {
+    "instruction": "PREPARE_OPERATION_032_TARGETED_PDAS_BLOCKING_AND_RELEASE_CLOSURE",
+    "operation_id": "METHOD-C-CASE3-PDAS-BLOCKING-RELEASE-CLOSURE-20261212-032",
+    "executor": "Command Code",
+    "model": "Muse Ember 1.1 FREE",
+    "starting_commit": "ef80e04757b1a10e35b9fe535eec53256235b3a3",
+    "priority": "CLOSE_THE_ACTUAL_ZERO_BLOCKING_DEFECT_AND_PROCEED_TO_PHYSICAL_COUPLED_EQUILIBRIUM",
+    "preparation_authorized": true,
+    "physical_execution_authorized": false,
+    "numerical_correction": {
+      "step_1": "Keep the existing verified residual, analytical Jacobian and reduced-space elimination unchanged.",
+      "step_2": "Implement a bounded inner active-set correction loop operating at the same accepted nonlinear state.",
+      "step_3": "Identify all zero-distance outward damage blockers. At an exact projection switch, allow an alternative active generalized derivative only when mathematically admissible and direction-consistent.",
+      "step_4": "Rebuild the reduced system after a valid branch adjustment and reconstruct all multiplier increments. Verify the adjusted complete selected-branch linearized residual.",
+      "step_5": "Do not arbitrarily relabel a strictly interior projection branch as active. If such a row blocks feasibility and no consistent feasible Newton direction is available, return a documented FAIL_FEASIBLE_NEWTON_DIRECTION rather than inventing derivative equivalence.",
+      "step_6": "Use actual direction-consistent residual derivatives for globalization. Reject nonfinite or non-descent directions, unless the original simultaneous nonlinear convergence gate has already passed.",
+      "step_7": "Apply the full normalized linear backward-error guard, preserve accepted-state rollback, and eliminate unchanged-state recomputation.",
+      "maximum_active_set_resolutions_per_iteration": 20,
+      "active_set_resolution_accounting": "Every factorization attempt consumes the registered total coupled-linear-solve budget. Detect repeated active-set signatures inside the correction loop. Do not reset the solve counter during resolution."
+    },
+    "targeted_synthetic_qualification": {
+      "test_file": "tests/unit/test_operation_032_pdas_blocking_release.py",
+      "required_cases": [
+        {
+          "id": "T32-01",
+          "requirement": "Exercise a coupled constrained fixture where the initial inactive-branch Newton direction is blocked at an exact lower bound. Invoke the actual production correction loop, demonstrate an admissible active-set change, a recomputed coupled direction and a valid feasible result. Include the upper-bound counterpart."
+        },
+        {
+          "id": "T32-02",
+          "requirement": "Exercise a strictly interior projection branch whose direction is blocked at a damage bound. Verify that an invalid generalized branch is not invented and that an unresolved blocker produces the precise terminal status without an unchanged-state loop."
+        },
+        {
+          "id": "T32-03",
+          "requirement": "Independently solve the complete selected-branch synthetic KKT system and compare all components with the reduced-space reconstruction. Include nonzero active-damage increments, noncontiguous indices, fixed rows and both coupling RHS contributions. Check projection rows as well as mechanical and stationarity rows."
+        },
+        {
+          "id": "T32-04",
+          "requirement": "Exercise the actual production feasible globalization helper on a genuinely nonlinear coupled constrained residual with a known solution. Verify directional merit slope, rejected-trial rollback and simultaneous residual convergence. Include a corrupted or nonfinite linear direction that must fail."
+        },
+        {
+          "id": "T32-05",
+          "requirement": "Exercise the actual Stage C entry predicate, not source-string presence. Missing release, failed Stage A/B or wrong operation mode must prevent entry. Exercise accepted-state preservation when a subsequent assembly fails or reaches a resource limit."
+        }
+      ],
+      "production_path_requirement": "Tests must invoke the helpers actually called by the production diagnostic. Do not substitute independently reproduced formulas for the production control-flow test.",
+      "qualification_command": "python -m pytest -q tests/unit/test_operation_032_pdas_blocking_release.py tests/unit/test_operation_031_reduced_space_pdas_newton.py tests/unit/test_operation_030_reduced_coordinate_fd_extraction.py tests/unit/test_operation_029_balanced_kdu_search.py",
+      "maximum_implementation_batches": 1,
+      "maximum_synthetic_invocations": 2,
+      "maximum_development_invocations": 1,
+      "maximum_final_consolidated_invocations": 1,
+      "maximum_concurrent_synthetic_suites": 1,
+      "maximum_cumulative_test_process_wall_seconds": 180,
+      "maximum_preparation_elapsed_seconds": 1800,
+      "automatic_retry": false
+    },
+    "permitted_files": [
+      "scripts/validation/reduced_space_pdas_newton.py",
+      "scripts/validation/diagnose_1427568_consistent_coupled_newton.py: Stage C control flow, safeguards and terminal accounting only",
+      "tests/unit/test_operation_032_pdas_blocking_release.py",
+      "Existing operation-031 tests only where necessary to correct demonstrated test deficiencies",
+      "Minimal operation-032 release manifest, operation definition, owner authorization and accounting records",
+      "Minimal exact-operation guarded-wrapper binding"
+    ],
+    "preparation_limits": {
+      "maximum_real_input_executions": 0,
+      "maximum_physical_stage_c_attempts": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138,
+      "registered_pbs_cap": 142
+    },
+    "prospective_physical_release_not_yet_authorized": {
+      "operation_id": "method_c_case3_local_stagec_20261212_032",
+      "donor_job": 1427568,
+      "donor_step": 3,
+      "donor_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "maximum_attempts": 1,
+      "maximum_concurrent_physical_processes": 1,
+      "maximum_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_coupled_newton_iterations": 100,
+      "maximum_total_coupled_linear_solves": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_phase_preflight_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_stage_ab_reproductions_inside_attempt": 1,
+      "maximum_stage_c_nonlinear_attempts": 1,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "preserved_scientific_thresholds": {
+      "all_simultaneous_nonlinear_residuals": "STRICTLY_BELOW_1e-12",
+      "production_stationarity": 1e-6,
+      "production_feasibility": 1e-7,
+      "finite_difference_relative_error": 1e-5,
+      "finite_difference_near_zero_absolute_error": 1e-9,
+      "minimum_admissible_h": 1e-6,
+      "maximum_admissible_h": 0.001,
+      "near_equality_fixed_classification_tolerance": 1e-14,
+      "phase_upper_bound": 1.0,
+      "projection_penalty": 1.0,
+      "reduced_linear_backward_error_maximum": 1e-10,
+      "full_linear_backward_error_maximum": 1e-10
+    },
+    "release_sequence": [
+      "Preserve operation 031 as preparation complete but physical release rejected. Both synthetic invocations remain consumed.",
+      "Implement the targeted numerical corrections without changing Stage A/B or the physical assembly.",
+      "Run the bounded consolidated synthetic qualification and preserve actual output, walltime and invocation accounting.",
+      "Prepare a fresh operation-032 release identity, source commit, complete runtime inventory, immutable inputs and new reservation identity.",
+      "Correct the Stage C terminal-status expectation and reconcile genuine operation-specific owner authorization.",
+      "Keep the future APPROVE response hash unbound until an authentic matching review exists.",
+      "Commit and push only the scoped changes. Preserve unrelated dirty paths.",
+      "Submit exactly one commit-pinned Decision A handoff for operation 032.",
+      "Do not execute the real-input Stage C experiment during preparation."
+    ],
+    "stop_conditions": [
+      "The correction requires changing the verified physical residual or analytical Jacobian formulation.",
+      "The production blocking-resolution regression fails.",
+      "The final consolidated qualification fails.",
+      "The preparation budget is exhausted.",
+      "Genuine operation-specific owner authorization cannot be established.",
+      "Executor or model availability prevents authorized continuation."
+    ]
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a genuinely implemented direction-consistent active-set blocking resolution can produce feasible coupled Newton directions without unchanged-state recurrence, while preserving the verified physical Jacobian and all nonlinear acceptance thresholds.",
+    "expected_numerical_result": "One bounded operation 032 correction batch demonstrating actual production-path blocker resolution, complete linearized KKT equivalence, nonlinear feasible globalization and consistent Stage C release metadata, followed by a fresh Decision A request for exactly one guarded physical coupled-equilibrium attempt.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_reviewer_position": "REJECT Decision A for the current operation 031 package. The reduced-space mathematical elimination is correct and should be retained. The principal defect is localized to the active-set control flow: detecting a blocker and repeating the unchanged state is not blocker resolution. Correct that specific defect and the associated release inconsistencies in one focused batch. Do not restart the successful Jacobian-verification campaign. The next scientific objective remains increment-16 simultaneous coupled equilibrium. No physical Stage C execution, Abaqus invocation or PBS submission is authorized by this response."
+}

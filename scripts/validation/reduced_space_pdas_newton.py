@@ -86,6 +86,52 @@ def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A
     return du, dd_full, dlam, diag
 
 
+def exact_switch_active_move(z, d, lam, lower, upper, fixed):
+    """Operation 032 (R31A-01/02): admissible active-set adjustments at
+    EXACT projection switches only.
+
+    At a lower exact switch (z == L): the generalized derivative may use
+    the active branch (DP = -dd, i.e. delta_d prescribed to reach L) when
+    the unconstrained direction would move outward (dd + dlam < 0 giving
+    pos part 0). At an upper exact switch analogously. Returns the set of
+    row indices to ADD to the active set (prescribed dd to the bound).
+    Strictly interior rows are never relabeled.
+    """
+    z = np.asarray(z, dtype=float); d = np.asarray(d, dtype=float)
+    lam = np.asarray(lam, dtype=float)
+    lower = np.asarray(lower, dtype=float); upper = np.asarray(upper, dtype=float)
+    fixed = np.asarray(fixed, dtype=bool)
+    at_lower = (~fixed) & (z == lower)
+    at_upper = (~fixed) & (z == upper)
+    return at_lower, at_upper
+
+
+def directional_projection_deriv(dd, dlam, z, lower, upper, fixed):
+    """Direction-consistent projection derivative at exact switches:
+    interior: DP = dlam; lower exact: max(dd+dlam,0)-dd; upper exact:
+    min(dd+dlam,0)-dd; fixed: DP = -dd."""
+    dd = np.asarray(dd, dtype=float); dlam = np.asarray(dlam, dtype=float)
+    z = np.asarray(z, dtype=float)
+    out = dlam.copy()
+    lo = (z == lower) & (~fixed)
+    up = (z == upper) & (~fixed)
+    fx = np.asarray(fixed, dtype=bool)
+    out[lo] = np.maximum(dd[lo] + dlam[lo], 0.0) - dd[lo]
+    out[up] = np.minimum(dd[up] + dlam[up], 0.0) - dd[up]
+    out[fx] = -dd[fx]
+    return out
+
+
+def full_backward_error(Jfull, p, F):
+    """eta = ||Jp+F||_inf / (||J||_inf||p||_inf + ||F||_inf), zero-safe."""
+    r_inf = float(np.max(np.abs(Jfull @ p + F))) if np.size(F) else 0.0
+    m_inf = float(sparse.linalg.norm(Jfull, ord=np.inf)) if sparse.issparse(Jfull) and Jfull.nnz else 0.0
+    p_inf = float(np.max(np.abs(p))) if np.size(p) else 0.0
+    f_inf = float(np.max(np.abs(F))) if np.size(F) else 0.0
+    den = m_inf * p_inf + f_inf
+    return (r_inf / den) if den > 0 else r_inf
+
+
 def feasible_step_length(d, dd, lower, upper):
     """Maximum alpha>=0 with lower <= d+alpha*dd <= upper (per-row ratios).
 

@@ -1262,8 +1262,10 @@ try:
         out['status'] = 'FAIL_STAGE_B_ENTRY_GATE'
         raise StageABBoundary()
     from reduced_space_pdas_newton import (reduced_kkt_solve_full,
-        prescribed_damage_increments, feasible_step_length)
+        prescribed_damage_increments, feasible_step_length,
+        exact_switch_active_move, directional_projection_deriv, full_backward_error)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
+    out['stage_c_executed'] = True
 
     # ================= STAGE C: reduced-space PDAS coupled Newton (op031) =================
     x = x0v.copy()
@@ -1282,8 +1284,10 @@ try:
         Jcur = Jcur.tocsc()
         if np.any(~np.isfinite(F)):
             newton_status = 'NONFINITE_STATE'; out['status'] = 'FAIL_FEASIBILITY'; save(); break
-        # Operation 031: reduced-space PDAS direction (consistent active-set
-        # elimination; NO unrestricted solve + zero-blocking workaround).
+        # Operation 031/032: reduced-space PDAS direction with bounded
+        # inner active-set correction loop (R31A-01). Exact-switch rows may
+        # move to the active branch (direction-consistent generalized
+        # derivative); strictly interior blockers fail closed.
         _z = x[nf:nf + npd] + x[nf + npd:nf + 2 * npd]
         _branch = cdv.projection_classify(_z, lower, upper, fixed, exact_tol=0.0)
         _act_lo = (_branch == 1); _act_up = (_branch == 2)
@@ -1292,27 +1296,66 @@ try:
         _Rd_raw = F[nf:nf + npd] - x[nf + npd:nf + 2 * npd]
         _Kuu = Jcur[0:nf, 0:nf]; _Kud = Jcur[0:nf, nf:nf + npd]
         _Kdu = Jcur[nf:nf + npd, 0:nf]; _Kdd = Jcur[nf:nf + npd, nf:nf + npd]
-        try:
-            _du_r, _dd_r, _dlam_r, _diag = reduced_kkt_solve_full(
-                _Kuu, _Kud, _Kdu, _Kdd, F[0:nf], _Rd_raw, x[nf + npd:nf + 2 * npd],
-                _act_idx, _dd_A)
-            linear_solves[0] += 1
-        except Exception as se:
-            newton_status = 'SINGULAR_OR_FAILED_LINEAR_SOLVE'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
-            out['newton_trace'].append({'iteration': it, 'event': 'linear_solve_failure', 'detail': repr(se)}); save(); break
-        p = np.concatenate([_du_r, _dd_r, _dlam_r])
-        if np.any(~np.isfinite(p)) or not np.isfinite(_diag['backward_error_eta']):
-            newton_status = 'INVALID_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
-        # Full linearized residual J*p+F on the selected branch (guard R31-06):
+        _seen_act = set()
+        p = None; lin_res = None; _eta = None; _diag = None
+        _resolved = False
+        for _corr in range(21):
+            _sig_act = hashlib.sha256(_act_idx.tobytes()).digest()
+            if _sig_act in _seen_act:
+                newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+                out['newton_trace'].append({'iteration': it, 'event': 'active_set_cycle', 'corr': _corr}); save(); break
+            _seen_act.add(_sig_act)
+            if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
+                newton_status = 'LINEAR_SOLVE_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; save(); break
+            try:
+                _du_r, _dd_r, _dlam_r, _diag = reduced_kkt_solve_full(
+                    _Kuu, _Kud, _Kdu, _Kdd, F[0:nf], _Rd_raw, x[nf + npd:nf + 2 * npd],
+                    _act_idx, _dd_A)
+                linear_solves[0] += 1
+            except Exception as se:
+                newton_status = 'SINGULAR_OR_FAILED_LINEAR_SOLVE'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
+                out['newton_trace'].append({'iteration': it, 'event': 'linear_solve_failure', 'detail': repr(se)}); save(); break
+            p = np.concatenate([_du_r, _dd_r, _dlam_r])
+            if np.any(~np.isfinite(p)) or not np.isfinite(_diag['backward_error_eta']):
+                newton_status = 'INVALID_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
+            _amax_c, _blk_c = feasible_step_length(x[nf:nf + npd], _dd_r, lower, upper)
+            if _amax_c > 0.0 or not np.isfinite(_amax_c):
+                _resolved = True
+                break
+            # Zero-blocking at _blk_c: admissible only at an exact switch.
+            _at_lo_sw, _at_up_sw = exact_switch_active_move(_z, x[nf:nf + npd], x[nf + npd:nf + 2 * npd], lower, upper, fixed)
+            if _blk_c is not None and _blk_c >= 0 and (_at_lo_sw[_blk_c] or _at_up_sw[_blk_c]):
+                if _blk_c in _act_idx:
+                    newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; save(); break
+                _act_idx = np.sort(np.append(_act_idx, _blk_c))
+                if _at_lo_sw[_blk_c]:
+                    _dd_A = _dd_A.copy(); _dd_A[_blk_c] = lower[_blk_c] - x[nf + _blk_c]
+                else:
+                    _dd_A = _dd_A.copy(); _dd_A[_blk_c] = upper[_blk_c] - x[nf + _blk_c]
+                continue
+            newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+            out['newton_trace'].append({'iteration': it, 'event': 'interior_blocker_unresolved',
+                                        'blocker_idx': int(_blk_c) if _blk_c is not None else -1, 'corr': _corr}); save(); break
+        if p is None or not _resolved:
+            if newton_status in ('ITERATION_LIMIT',):
+                newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+            save(); break
+        # Full linearized residual + FULL backward error guard (R31A-03):
         lin_res = float(np.max(np.abs(Jcur @ p + F)))
-        _eta = float(_diag['backward_error_eta'])
+        _eta_red = float(_diag['backward_error_eta'])
+        _eta_full = float(full_backward_error(Jcur, p, F))
+        _eta = max(_eta_red, _eta_full)
         if lin_res >= 1e-8 * max(1.0, float(np.max(np.abs(F)))) or _eta > 1e-10:
             newton_status = 'INACCURATE_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
             out['newton_trace'].append({'iteration': it, 'event': 'linear_guard_reject',
-                                        'lin_res': lin_res, 'eta': _eta}); save(); break
+                                        'lin_res': lin_res, 'eta_reduced': _eta_red, 'eta_full': _eta_full}); save(); break
         Fnorm = float(np.max(np.abs(F)))
         m_prev = 0.5 * float(F @ F)
-        slope = float(F @ (Jcur @ p))
+        # Direction-consistent slope (R31A-02): projection rows use the
+        # one-sided directional derivative at exact switches.
+        _Jp = Jcur @ p
+        _Jp[nf + npd:] = directional_projection_deriv(_dd_r, _dlam_r, _z, lower, upper, fixed)
+        slope = float(F @ _Jp)
         _converged_now = bool(Fnorm < THR)
         if not np.isfinite(slope) or (slope >= 0.0 and not _converged_now):
             newton_status = 'NON_DESCENT_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
@@ -1347,17 +1390,16 @@ try:
         trial_rows = []
         accepted = False
         if a0 == 0.0 and not _converged_now:
-            out['newton_trace'].append({'iteration': it, 'event': 'zero_blocking',
+            # Unreachable after inner correction loop resolution (a0>0 by
+            # construction); retained fail-closed guard only.
+            newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+            out['newton_trace'].append({'iteration': it, 'event': 'zero_blocking_unresolved',
                                         'blocker_idx': int(_blocker) if _blocker is not None else -1,
                                         'linear_solve_residual_inf': lin_res,
                                         'backward_error_eta': _eta, 'merit_prev': m_prev,
                                         'accepted': False, 'step_length_final': 0.0,
                                         'trials': trial_rows})
-            save()
-            stagnation += 1
-            if stagnation >= 3:
-                newton_status = 'ARITHMETIC_STAGNATION'; out['status'] = 'FAIL_ARITHMETIC_STAGNATION'; save(); break
-            continue
+            save(); break
         for tr in range(1, LIM['maximum_backtracking_trials_per_iteration'] + 1):
             if total_trials >= LIM['maximum_total_backtracking_trials']:
                 newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
@@ -1393,6 +1435,7 @@ try:
             trial_rows.append(row)
             if armijo:
                 x = xn.copy()
+                xfin = x.copy()  # R31A-07: authoritative accepted state NOW
                 accepted = True; break
             alpha *= 0.5
         if not accepted:
