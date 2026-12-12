@@ -1,0 +1,511 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-RELEASE9-HALFINCREMENT-DECISIONA-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "eed71b925ea977f3bcf0b0a65bf03807701a0d88",
+  "additional_evidence_commit": "3debc28c58e572a4465d3cdea9ead5730ba9e871",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE ONE CONDITIONAL HALF-INCREMENT PHYSICAL EXPERIMENT. The independently retrieved RELEASE8 trace analysis records 100 accepted nonlinear corrections, including 24 primary directions and 76 Cauchy fallback directions. This corrects the previous erroneous interpretation of correction_applied=false. The safeguard has reportedly prevented the early direction-rejection termination observed in Op052, allowing the entire 100-iteration allowance to be used. The recorded combined residual decreases by approximately 58% and merit by approximately 72% between the first and last pre-correction states. However, the projection and phase-stationarity residuals remain approximately 8.1e-7, far above the experimental 1e-10 gate. The solver is therefore making useful progress but has not established forward convergence. A single smaller forward increment is a scientifically reasonable continuation experiment and is preferable to another extensive solver-development cycle. Preserve the user's explicit demonstration-first strategy: complete Case 3 adaptive remeshing at the existing experimental tolerance before investigating stricter convergence or optimization. Approval is conditional on publishing the required evidence, fresh owner authorization, exact target-only source changes, qualification provenance and complete controller identity reconciliation.",
+  "decision_separation": {
+    "A": {
+      "status": "APPROVE",
+      "scope": "RELEASE9_SINGLE_HALF_INCREMENT_PHYSICAL_EXPERIMENT",
+      "physical_attempts_conditionally_authorized": 1,
+      "physical_attempt_wall_limit_seconds": 1800,
+      "qualification_invocations_authorized": 0,
+      "qualification_reuse_approved": true,
+      "qualification_reuse_scope": "Existing unchanged numerical helper and software test coverage; not a claim that the new physical target has already been tested.",
+      "physical_launch_currently_ready": false,
+      "numerical_algorithm_changes_authorized": 0,
+      "forward_target_parameter_changes_authorized": 1,
+      "additional_abaqus_invocations_authorized": 0,
+      "additional_pbs_submissions_authorized": 0,
+      "automatic_retry_authorized": false,
+      "automatic_cutback_authorized": false,
+      "additional_decision_a_required_after_permitted_preparation": false
+    },
+    "B": {
+      "status": "NOT_REQUESTED",
+      "previous_release8_partial_acceptance_preserved": true,
+      "reported_descent_safeguard_benefit": "SUPPORTED_BY_ARCHIVED_TRACE_SUMMARY",
+      "forward_equilibrium_accepted": false,
+      "release9_scientific_acceptance": false,
+      "reason": "The proposed smaller load increment has not yet been executed. RELEASE8 demonstrates reported iterative descent, not accepted forward equilibrium."
+    },
+    "C": {
+      "status": "NOT_REQUESTED",
+      "completion_accepted": false,
+      "master_goal_status": "OPEN",
+      "reason": "The complete Case 3 adaptive remeshing demonstration remains outstanding."
+    }
+  },
+  "evidence": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "trace_analysis": {
+      "status": "DIRECTLY_VERIFIED_REPOSITORY_SUMMARY_RUNTIME_REPORTED_ONLY",
+      "commit": "3debc28c58e572a4465d3cdea9ead5730ba9e871",
+      "path": "project_coordination/bridge_thesis_review/OP053_RELEASE8_TRACE_ANALYSIS_20261212.json",
+      "git_blob_sha": "f7aac7ec2c732ce70b6ae3a758936aa719563462",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3debc28c58e572a4465d3cdea9ead5730ba9e871/project_coordination/bridge_thesis_review/OP053_RELEASE8_TRACE_ANALYSIS_20261212.json",
+      "trace_entries": 100,
+      "accepted_entries": 100,
+      "primary_directions": 24,
+      "cauchy_fallback_directions": 76,
+      "safeguard_triggered": 76,
+      "alpha_min": 4.97e-7,
+      "alpha_max": 1.0,
+      "alpha_median": "NOT_REPORTED",
+      "first_pre_correction_merit": 6.643e-11,
+      "last_pre_correction_merit": 1.876e-11,
+      "first_pre_correction_combined_inf": 1.939e-6,
+      "last_pre_correction_combined_inf": 8.137e-7,
+      "first_pre_correction_l2": 1.153e-5,
+      "last_pre_correction_l2": 6.125e-6,
+      "last_pre_correction_block_residuals": {
+        "mechanical_inf": 9.69e-8,
+        "phase_stationarity_inf": 8.13e-7,
+        "projection_inf": 8.14e-7,
+        "combined_inf": 8.14e-7
+      },
+      "mechanical_predictor": {
+        "iterations": 2,
+        "initial_mechanical_inf": 0.0253,
+        "final_mechanical_inf": 6.7e-15
+      },
+      "last20_behavior": "Reported slow merit decrease, alternating full and very small accepted step lengths, projection residual remaining approximately 8.1e-7.",
+      "new_executions_during_analysis_reported": 0
+    },
+    "derived_metrics": {
+      "status": "CALCULATED_FROM_REPORTED_ROUNDED_SUMMARY_VALUES",
+      "combined_residual_reduction_percent_approximate": 58.04,
+      "merit_reduction_percent_approximate": 71.76,
+      "l2_residual_reduction_percent_approximate": 46.88,
+      "accepted_correction_percent": 100,
+      "fallback_direction_percent": 76,
+      "last_reported_combined_residual_to_experimental_gate_ratio_approximate": 8137,
+      "important_distinction": "The supplied initial_inf_last and initial_merit_last values describe the state before the final correction. They must not be relabeled as the exact post-correction terminal residual or merit."
+    },
+    "source_inspection": {
+      "status": "DIRECTLY_VERIFIED",
+      "commit": "3debc28c58e572a4465d3cdea9ead5730ba9e871",
+      "driver": {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "git_blob_sha": "a5ae7d4cbe5c46849322106cce0d05a03b7feb25",
+        "forward_target_definition_line": 104,
+        "current_forward_target_definition": "EXP_FORWARD_TARGET = 0.04635080946092959",
+        "required_forward_target_definition": "EXP_FORWARD_TARGET = 0.04630080946092959",
+        "target_reporting_line": 1414,
+        "target_execution_line": 1433,
+        "review_identity_line": 1321,
+        "current_review_identity": "HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/3debc28c58e572a4465d3cdea9ead5730ba9e871/scripts/validation/diagnose_1427568_consistent_coupled_newton.py"
+      },
+      "qualification_tests": [
+        {
+          "path": "tests/unit/test_operation_047_tolerance_gate.py",
+          "git_blob_sha": "0c69d1c65da62eaa2bbbccda51d3998254f6d343",
+          "observed_test": "test_two_distinct_targets_reconstruct_different_prescribed_dofs",
+          "relevance": "Exercises the actual load reconstruction helper with different supplied targets, verifies prescribed DOFs, unchanged free DOFs and fail-closed overlap detection."
+        },
+        {
+          "path": "tests/unit/test_operation_047_integration.py",
+          "git_blob_sha": "3926f64264815f10294e2c84c113b65e1c0530cc",
+          "observed_test": "test_two_targets_disjoint_and_checked",
+          "relevance": "Exercises target-dependent reconstruction using the actual helper. The test target literals are fixtures, not a binding of the production driver to only that physical target."
+        },
+        {
+          "path": "tests/unit/test_operation_038_trust_region.py",
+          "git_blob_sha": "20132a46e652a8e387358a77eb5f198d70cb8c67",
+          "relevance": "Existing trust-region and descent safeguard qualification remains applicable to the unchanged numerical helper."
+        }
+      ],
+      "qualification_reuse_rationale": "Changing only the driver forward-target scalar does not change the qualified generic reconstruction mathematics, residual classification or descent safeguard. Preserve all qualification fixtures unchanged. Independently inspect the actual target reconstruction and all affected runtime bindings before launch."
+    },
+    "existing_owner_authorization": {
+      "status": "DIRECTLY_VERIFIED_RELEASE8_DOCUMENT",
+      "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-12_STAGEC_053_RELEASE8_OPTIONB.json",
+      "git_blob_sha": "160816471cdd31f077d2605488962b77429bbf97",
+      "authorization_id": "OWNER-AUTH-2026-12-12-STAGEC-053-RELEASE8-020",
+      "authorized_target_u2_mm": 0.04635080946092959,
+      "bound_review": "HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001",
+      "reuse_for_release9_permitted": false,
+      "fresh_release9_authorization_verified": false
+    }
+  },
+  "scientific_comparison": {
+    "operation_051": {
+      "reported_combined_residual_reduction_percent": 28.61,
+      "reported_accepted_corrections": 100,
+      "reported_assembly_calls": 433,
+      "reported_elapsed_seconds": 215.51,
+      "forward_equilibrium_accepted": false
+    },
+    "operation_052": {
+      "reported_combined_residual_reduction_percent": 32.30,
+      "reported_terminal_combined_residual": 1.312943048863086e-6,
+      "reported_accepted_corrections": 2,
+      "reported_assembly_calls": 140,
+      "reported_elapsed_seconds": 73.63,
+      "termination": "Third direction failed selected-model descent validation.",
+      "forward_equilibrium_accepted": false
+    },
+    "operation_053_release8": {
+      "reported_combined_residual_reduction_percent_approximate": 58.04,
+      "reported_last_pre_correction_combined_residual": 8.137e-7,
+      "reported_accepted_corrections": 100,
+      "reported_fallback_directions": 76,
+      "reported_assembly_calls": 433,
+      "reported_elapsed_seconds": 464.68,
+      "termination": "SHARED_OUTER_NATURAL_EXHAUSTION",
+      "forward_equilibrium_accepted": false
+    },
+    "interpretation": "The reported Op053 trajectory improves the residual reduction and avoids Op052's early direction rejection, but does not demonstrate convergence and incurs substantially greater runtime than Op051. Exact like-for-like terminal comparisons require the final post-correction residual and merit values. Prioritize a smaller meaningful forward increment rather than optimizing this cost now."
+  },
+  "findings": [
+    {
+      "id": "R9A-01",
+      "severity": "MAJOR",
+      "status": "RESOLVED_IN_ARCHIVED_TRACE_SUMMARY",
+      "title": "Correction of the RELEASE8 terminal interpretation",
+      "detail": "The trace summary now reports 100 accepted individual corrections. The final correction_applied=false flag signifies unsuccessful final convergence, not absence of accepted nonlinear steps.",
+      "blocking": false,
+      "required_action": "Preserve the original terminal record and append-only correction."
+    },
+    {
+      "id": "R9A-02",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "SUPPORTED_SUCCESSOR_HYPOTHESIS",
+      "title": "Smaller load increment may permit coupled equilibrium",
+      "detail": "The archived summary reports sustained nonlinear descent but slow late-stage convergence. Halving the donor-relative forward increment is a reasonable bounded experiment. However, a smaller increment is not guaranteed to overcome the approximately four-order-of-magnitude residual gap.",
+      "blocking": false,
+      "required_action": "Test exactly one half-sized increment under unchanged acceptance criteria and work limits."
+    },
+    {
+      "id": "R9A-03",
+      "severity": "MAJOR",
+      "status": "EVIDENCE_PUBLICATION_INCOMPLETE",
+      "title": "Full numerical trace remains independently unverified",
+      "detail": "The newly retrieved analysis is an executor-generated summary. It does not contain the complete correction trace, exact final post-correction residual, minimum achieved residual, median alpha, requested intermediate iteration samples or detailed operator accounting.",
+      "blocking_before_launch": true,
+      "required_action": "Publish the already existing RELEASE8 raw diagnostic JSON, journal, terminal evidence, manifest and available figures at commit-pinned paths. Include exact artifact hashes and extract the missing metrics. Do not execute a solver or qualification to obtain data that already exists. If a metric was never recorded, label it MISSING."
+    },
+    {
+      "id": "R9A-04",
+      "severity": "CRITICAL",
+      "status": "TARGET_BINDING_REQUIRED",
+      "title": "The executable driver still uses the original full increment",
+      "detail": "Independent source inspection establishes that EXP_FORWARD_TARGET is currently 0.04635080946092959. Updating only the manifest or experiment description would not alter the actual executed target.",
+      "blocking_before_launch": true,
+      "required_action": "Change the actual EXP_FORWARD_TARGET scalar to 0.04630080946092959. Update its explanatory comment, reporting metadata, manifest, owner authorization and runtime source hashes consistently. Preserve the historical target. Verify that every applicable execution binding uses the correct new target."
+    },
+    {
+      "id": "R9A-05",
+      "severity": "MAJOR",
+      "status": "CONDITIONAL_QUALIFICATION_REUSE_ACCEPTED",
+      "title": "Existing qualification remains relevant to a target-only change",
+      "detail": "The inspected reconstruction tests exercise generic target-dependent helper functions. Their historical numerical fixtures do not need modification merely because the next experiment uses a different prescribed displacement.",
+      "blocking": false,
+      "required_action": "Reuse RELEASE7 qualification 35/35. Preserve all tests and numerical helpers byte-for-byte. Permit only the reviewed target scalar and necessary identity metadata changes. Do not rerun pytest."
+    },
+    {
+      "id": "R9A-06",
+      "severity": "CRITICAL",
+      "status": "FRESH_OWNER_AND_IDENTITY_BINDING_REQUIRED",
+      "title": "Current authorization and executable identity remain RELEASE8",
+      "detail": "The inspected RELEASE8 owner authorization covers one attempt at the original full increment and prohibits reuse. The RELEASE9 handoff does not yet provide a fresh bound owner document or final executable release package.",
+      "blocking_before_launch": true,
+      "required_action": "Obtain explicit fresh owner authorization for the half-increment experiment and bind this exact RELEASE9 Decision A. Complete all existing controller identity predicates before launching."
+    },
+    {
+      "id": "R9A-07",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "UNRESOLVED_PROJECTION_AND_PHASE_STATIONARITY",
+      "title": "The remaining bottleneck is coupled phase-field equilibrium",
+      "detail": "The mechanical predictor achieves very small residual, but subsequent coupled iterations show nonzero mechanical residual together with phase stationarity and projection residuals near 8.1e-7. The underlying cause of their slow convergence is not established by the available summary.",
+      "blocking": false,
+      "required_action": "Record all residual components and their evolution during the half-increment attempt. Do not assume that mechanical predictor convergence proves fully coupled mechanical equilibrium."
+    }
+  ],
+  "authorized_preparation_scope": {
+    "maximum_wall_seconds": 600,
+    "maximum_new_qualification_invocations": 0,
+    "maximum_physical_attempts_during_preparation": 0,
+    "maximum_assemblies_during_preparation": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "numerical_algorithm_changes": 0,
+    "permitted_changes": [
+      "Change EXP_FORWARD_TARGET to exactly 0.04630080946092959.",
+      "Update the associated explanatory comment and forward-increment reporting fields.",
+      "Bind the exact RELEASE9 correlation in the existing driver and wrapper.",
+      "Update manifest, operation definition and all required runtime hashes.",
+      "Archive this approval and compute its actual archive SHA-256.",
+      "Record fresh operation-specific owner authorization.",
+      "Establish a unique attempt identity, isolated output directory and unused reservation.",
+      "Publish existing RELEASE8 evidence and qualification provenance.",
+      "Perform existing read-only prelaunch and controller identity checks."
+    ],
+    "forbidden_changes": [
+      "Numerical helper modifications.",
+      "Residual or Jacobian assembly modifications.",
+      "Material or constitutive model modifications.",
+      "Damage projection formulation modifications.",
+      "Predictor, scaling, globalization or safeguard modifications.",
+      "Qualification test changes.",
+      "Additional tolerance relaxation.",
+      "Increased solver iteration or work budgets.",
+      "Automatic retries or cutbacks.",
+      "Controller bypasses.",
+      "Optional watchdog or infrastructure development."
+    ]
+  },
+  "authorized_numerical_contract": {
+    "operation": "Operation 053 RELEASE9 half-increment continuation",
+    "qualification_source": "RELEASE7_35_OF_35_RECORDED_PASS",
+    "maximum_new_qualification_invocations": 0,
+    "maximum_new_physical_attempts": 1,
+    "donor_job": 1427568,
+    "donor_step": 3,
+    "donor_increment": 15,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "previous_forward_target_u2_mm": 0.04635080946092959,
+    "new_forward_target_u2_mm": 0.04630080946092959,
+    "new_forward_increment_from_donor_mm": 0.00005,
+    "new_forward_increment_from_historical_state_mm": 0.00004999995,
+    "historical_special_increment_mm": 5e-11,
+    "strict_residual_threshold": 1e-12,
+    "intermediate_residual_threshold": 1e-11,
+    "active_experimental_threshold": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "repeatability_evaluations": 3,
+    "all_repeatability_evaluations_must_pass": true,
+    "audit_time_residual_pass_required": true,
+    "physical_audit_required": true,
+    "historical_acceptance_required_before_forward": true,
+    "committed_H15_immutable": true,
+    "rollback_on_rejection": true,
+    "maximum_attempted_load_states": 2,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "trf_max_iter": 10,
+    "trf_tol": 1e-8,
+    "lsmr_maxiter": 100,
+    "lsmr_tol": 1e-6,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_subproblem_seconds": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "physical_attempt_wall_limit_seconds": 1800,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_cutbacks": false,
+    "automatic_retries": false,
+    "global_tolerance_relaxation": false,
+    "strict_first_tolerance_ladder": false,
+    "external_work_evidence_complete": false
+  },
+  "mandatory_prelaunch_checks": [
+    "Publish the existing full RELEASE8 evidence and corrected terminal interpretation.",
+    "Verify the exact RELEASE9 numerical source diff. Only the approved target scalar and identity/reporting metadata may change.",
+    "Verify the actual executable forward target is exactly 0.04630080946092959 mm.",
+    "Verify the historical target remains exactly 0.04625080951092959 mm.",
+    "Preserve the qualified numerical helper and all three qualification test files unchanged.",
+    "Preserve and verify full qualification provenance and all nine immutable donor input hashes.",
+    "Obtain fresh explicit owner authorization for exactly one RELEASE9 half-increment attempt with zero qualification repetitions.",
+    "Archive this exact approval and bind its actual SHA-256.",
+    "Verify matching operation-definition, manifest, wrapper, driver, owner authorization and review identities.",
+    "Distinguish the frozen numerical base, qualified package and new target-only runtime source identity accurately.",
+    "Verify the actual controller commit and review handoff predicates, not only ReadOnlyPrelaunch.",
+    "Verify a unique unused attempt reservation, isolated output location and exclusive execution ownership.",
+    "Complete all existing read-only prelaunch hash checks successfully.",
+    "Verify the December 13 research freeze and applicable execution limits."
+  ],
+  "scientific_acceptance_conditions": {
+    "historical_state": [
+      "Historical experimental equilibrium reproduced.",
+      "All three repeatability evaluations below the experimental threshold.",
+      "Audit-time residual gate passed.",
+      "Existing physical audit passed.",
+      "Committed H15 preserved."
+    ],
+    "forward_state": [
+      "Exact half-increment endpoint reached.",
+      "Mechanical, phase stationarity, projection and combined residuals satisfy the applicable experimental 1e-10 acceptance criterion.",
+      "All three final repeatability evaluations pass.",
+      "Audit-time residual gate passes.",
+      "Existing physical audit passes.",
+      "Damage irreversibility and phase-bound requirements pass.",
+      "Committed history remains preserved.",
+      "Reaction force, elastic energy, fracture energy and total energy recorded.",
+      "Incomplete external-work evidence explicitly disclosed.",
+      "Experimental acceptance remains distinct from strict production convergence."
+    ],
+    "on_success": "Publish the accepted experimental state and request independent Decision B. Prioritize validating its suitability for one genuine continuation and subsequent adaptive remeshing cycle. Do not immediately optimize stricter convergence.",
+    "on_failure": "Preserve all accepted individual correction evidence, distinguish final state rejection, roll back and terminate. Do not launch an automatic retry, further halving or another numerical release."
+  },
+  "required_terminal_evidence": {
+    "residual_trajectory": [
+      "Initial forward predictor residuals.",
+      "Pre-correction and post-correction residuals for every available iteration.",
+      "Mechanical, phase stationarity, projection and combined residuals.",
+      "Exact minimum achieved residual.",
+      "Exact final candidate residual before rollback.",
+      "Residual reductions compared with RELEASE8.",
+      "First, second, third, tenth, twenty-fifth, fiftieth and final available iteration values.",
+      "Last-20-iteration convergence behavior."
+    ],
+    "direction_and_globalization": [
+      "Attempted and accepted individual correction counts.",
+      "Primary direction count.",
+      "Fallback trigger count.",
+      "Successfully constructed fallback count.",
+      "Accepted fallback nonlinear trial count.",
+      "Selected-model and true directional slopes.",
+      "Accepted alpha minimum, median and maximum.",
+      "Initial, minimum and final merit.",
+      "Actual merit reductions.",
+      "Exact termination mechanism."
+    ],
+    "physical": [
+      "Accepted displacement and actual prescribed DOF verification.",
+      "Reaction force.",
+      "Elastic, fracture and total energy.",
+      "Repeatability results.",
+      "Audit-time residual.",
+      "No-healing audit.",
+      "Phase-bound feasibility.",
+      "Committed-history preservation.",
+      "Actual damage and crack geometry differences.",
+      "Rollback status."
+    ],
+    "computational": [
+      "Assembly count.",
+      "Nonlinear iteration count.",
+      "Coupled subproblem count.",
+      "Actual operator evaluations.",
+      "Backtracking trials.",
+      "Primary and fallback computational cost.",
+      "CPU time and walltime.",
+      "Comparison with Operations 051, 052 and 053 RELEASE8."
+    ],
+    "publication": [
+      "Commit-pinned complete diagnostic JSON.",
+      "Progress journal.",
+      "Terminal controller evidence.",
+      "Final manifest.",
+      "Artifact and source hashes.",
+      "Authentic available figures.",
+      "Explicit experimental versus strict classification."
+    ]
+  },
+  "master_research_priority": {
+    "strategy": "DEMONSTRATION_FIRST_OPTIMIZATION_SECOND",
+    "active_case": "Existing registered normal-baseline Case 3",
+    "active_tolerance": 1e-10,
+    "classification": "EXPERIMENTAL",
+    "phase_I": [
+      {
+        "milestone": "Historical coupled equilibrium",
+        "status": "EXPERIMENTAL_PASS_RECORDED"
+      },
+      {
+        "milestone": "Meaningful forward coupled equilibrium",
+        "status": "ACTIVE_HALF_INCREMENT_EXPERIMENT"
+      },
+      {
+        "milestone": "Validate genuine continuation checkpoint",
+        "status": "NEXT_AFTER_ACCEPTED_FORWARD_EQUILIBRIUM"
+      },
+      {
+        "milestone": "Demonstrate actual crack propagation",
+        "status": "PENDING"
+      },
+      {
+        "milestone": "Perform F1852-driven adaptive remeshing",
+        "status": "PENDING"
+      },
+      {
+        "milestone": "Transfer displacement, damage and history",
+        "status": "PENDING"
+      },
+      {
+        "milestone": "Re-equilibrate at the same displacement",
+        "status": "PENDING"
+      },
+      {
+        "milestone": "Advance loading and repeat adaptive remeshing",
+        "status": "PENDING"
+      },
+      {
+        "milestone": "Complete registered Case 3 fracture simulation",
+        "status": "PENDING"
+      }
+    ],
+    "phase_II_deferred": [
+      "Investigate stricter convergence at 1e-11 and 1e-12.",
+      "Optimize nonlinear iteration count and computational cost.",
+      "Improve adaptive increment selection.",
+      "Investigate state-transfer accuracy improvements.",
+      "Generalize to additional fracture benchmarks."
+    ],
+    "important_limitation": "A successful half-increment experiment establishes one advancing experimental equilibrium state only. It does not complete Case 3 or automatically authorize subsequent adaptive remeshing operations."
+  },
+  "accounting": {
+    "release8_physical_attempt_consumed": true,
+    "release8_new_qualification_invocations": 0,
+    "release9_qualification_invocations_authorized": 0,
+    "release9_physical_attempts_conditionally_authorized": 1,
+    "release9_physical_attempts_immediately_authorized_without_prerequisites": 0,
+    "release9_automatic_retry_authorized": false,
+    "pbs_consumed_reported": 138,
+    "pbs_cap": 142,
+    "pbs_arithmetic_remaining": 4,
+    "additional_pbs_authorized": 0,
+    "additional_abaqus_invocations_authorized": 0
+  },
+  "review_limitations": {
+    "independent_commit_pinned_trace_summary_inspection": true,
+    "independent_current_driver_source_inspection": true,
+    "independent_qualification_test_source_inspection": true,
+    "independent_existing_owner_authorization_inspection": true,
+    "independent_full_raw_correction_trace_inspection": false,
+    "independent_exact_post_correction_terminal_residual_verification": false,
+    "independent_release9_final_source_diff_inspection": false,
+    "independent_fresh_release9_owner_authorization_verification": false,
+    "independent_windows_runtime_inspection": false,
+    "independent_physical_solver_execution": false,
+    "independent_qualification_execution": false,
+    "raw_byte_sha256_recomputation": false,
+    "repository_modified_by_reviewer": false,
+    "canonical_hashes": "Echoed from the supplied transaction.",
+    "reviewer_selected_numerical_decision": "The half-increment target was previously proposed by the independent reviewer and is now requested by the executor. Its effectiveness remains an experimental hypothesis.",
+    "evidence_qualification": "The available archived summary supports a conditional continuation experiment. It does not independently establish every reported runtime metric or demonstrate eventual convergence."
+  },
+  "next_instruction_to_antigravity": "PROCEED WITH THE SINGLE CONDITIONAL RELEASE9 HALF-INCREMENT EXPERIMENT. Maintain the user's explicit priority: complete the full Case 3 Method C adaptive remeshing demonstration at the existing experimental 1e-10 tolerance before stricter convergence or efficiency improvements. RELEASE8 is reported to have accepted 100/100 corrections, including 76 Cauchy fallback directions. Preserve that improvement. Do not introduce another numerical algorithm. Within 600 seconds, publish the existing complete RELEASE8 diagnostic evidence, including the exact final post-correction residual and merit, rather than mislabeling the last pre-correction values. Recover missing metrics from the existing trace without running another solver. Change the actual EXP_FORWARD_TARGET scalar at driver line 104 from 0.04635080946092959 to 0.04630080946092959 mm, representing a 5e-5 mm increment from committed donor job 1427568 Step 3 increment 15. Preserve the historical target 0.04625080951092959 mm. Update all associated target metadata, hashes and controller bindings consistently. Preserve the numerical helper and all qualification tests byte-for-byte. Reuse the existing RELEASE7 35/35 qualification; zero pytest repetitions. Obtain fresh explicit owner authorization for this exact RELEASE9 half-increment scope. Archive this Decision A and calculate its actual hash. Bind the driver, wrapper, manifest, operation definition, owner authorization and unique reservation to HND-METHODC-CASE3-053-RELEASE9-HALFINCREMENT-DECISIONA-20261212-001. Verify the complete source diff and actual controller identity predicates. Do not rely solely on ReadOnlyPrelaunch. Once every mandatory prerequisite passes, execute exactly ONE guarded local Stage C experiment within 1800 seconds, without another Decision A for the expressly permitted target-only and identity changes. Preserve all numerical algorithms, work limits, immutable donor inputs, H15 and physical acceptance criteria. Reproduce historical experimental equilibrium, then attempt the half-increment forward state. Record complete residual trajectories, fallback effectiveness, physical audits, repeatability, accepted load and computational costs. If the experiment succeeds, immediately prioritize validated continuation checkpoint preparation and the first genuine adaptive remesh-transfer-fixed-load-re-equilibration cycle, subject to independent review and applicable authorization. Do not spend subsequent work attempting 1e-12 convergence merely because the experimental 1e-10 result is not strict. Demonstrate actual crack propagation and repeat the validated adaptive sequence toward the registered Case 3 endpoint. If this experiment fails, preserve all evidence, roll back and submit a fresh Decision B identifying the exact remaining numerical bottleneck. Do not automatically halve again, increase iteration limits or launch another experiment. Preserve Method A Cases 1/2/3/5, frozen UEL CE8D5EDC and job 1424916. Respect the December 13 research freeze. No additional Abaqus invocations or PBS submissions; cumulative PBS remains 138/142.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether reducing the donor-relative forward displacement increment from 1e-4 mm to 5e-5 mm allows the existing qualified scaled Gauss-Newton and Cauchy safeguard solver to overcome the reported projection and phase-stationarity residual plateau and establish physically audited experimental coupled equilibrium.",
+    "expected_numerical_result": "After completing mandatory evidence publication, target-only preparation and fresh owner authorization within 600 seconds, perform exactly one bounded local Stage C experiment within 1800 seconds using the existing qualification and unchanged numerical algorithms. Reproduce historical equilibrium and attempt U2=0.04630080946092959 mm at experimental 1e-10 acceptance, with complete terminal evidence, zero qualification repetitions and zero Abaqus or PBS invocations. On accepted forward equilibrium prioritize validated continuation and the complete Case 3 adaptive remeshing demonstration before stricter convergence optimization.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": "RELEASE9_DECISION_A_CONDITIONALLY_APPROVED_ONE_HALF_INCREMENT_PHYSICAL_ATTEMPT_ZERO_QUALIFICATION_REPETITIONS_UNCHANGED_SOLVER_EXPERIMENTAL_1E10_CASE3_DEMONSTRATION_FIRST_MASTER_GOAL_OPEN"
+}
