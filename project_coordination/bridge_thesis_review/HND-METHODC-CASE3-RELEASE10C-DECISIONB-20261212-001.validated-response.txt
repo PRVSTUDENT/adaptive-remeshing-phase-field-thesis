@@ -1,0 +1,317 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-CASE3-RELEASE10C-DECISIONB-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "REJECT",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "REJECT the R10c record as an accurate root-cause account and REJECT the proposed fixed-test successor as stated, while accepting the bounded failure accounting facts: the corrected-strict-membership qualification was consumed once, 36 passed and 1 failed, the physical attempt was correctly NOT executed, and zero assemblies, Abaqus invocations and PBS submissions occurred. The unexecuted slice fix at 59a9d264 is itself wrong: with nu=3 and npd=5 the total size is 13, mechanical plus stationarity rows are r[:nu+npd]=r[:8], and the projection block is F[nu+npd:]=F[8:] of length 5; the committed fix sets _nf=nu+npd=8 and then slices F[_nf+npd:]=F[13:], an empty array that will broadcast-fail against the length-5 projection derivative. The test also mislabels r[:2*npd]=r[:10] as mechanical plus stationarity although it includes projection rows 8 and 9, asserts active_count==0 although strict membership gives active phase indices 2 and 3 (count 2), asserts dlam=-lambda for all phase rows although that holds only for inactive indices 0, 1 and 4, and calls exact_switch_consistency with an empty active set instead of the actual active set. The record claim that active_count passed before the crash is contradicted by assertion order: the broadcast assertion precedes the active_count assertion, so active_count, exact-switch consistency and validator descent were not reached. A fresh qualification must not be consumed on this test. The authorized successor is an amended bounded correction of the test indexing and assertions, completion or explicit mapping of the PDAS qualification matrix, a non-executing static index/shape audit, then exactly one fresh dedicated qualification and one contingent local physical attempt only if every gate passes.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "pdas_direction_qualified": false,
+
+    "forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_AMENDED_SUCCESSOR_ONLY",
+
+      "proposed_fixed_test_successor_as_stated_authorized": false,
+
+      "test_indexing_and_assertion_correction_authorized": true,
+
+      "qualification_matrix_completion_or_mapping_authorized": true,
+
+      "fresh_dedicated_qualification_executions_authorized": 1,
+
+      "qualification_wall_seconds_max": 300,
+
+      "conditional_local_physical_attempts_authorized": 1,
+
+      "physical_wall_seconds_max": 1800,
+
+      "physical_assembly_calls_max": 2000,
+
+      "physical_execution_condition": "Fresh qualification PASS, corrected code/test hashes bound in a new manifest, all 9 immutable input bindings verified, unique new attempt/reservation identity, unchanged validator/targets/thresholds, authenticated release identity and all prelaunch checks PASS.",
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "automatic_retry_authorized": false,
+
+      "once_only_accounting": true
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "release10c_results_accepted": false,
+
+      "pdas_direction_qualified": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "OP053_RELEASE10C_QUALIFICATION_RESULT_20261212.json",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "59a9d264ebfaadba7d3d9d8705f130ee9cb44ed6",
+
+      "parent_commit": "483a245d7ffbff02a8311e73b1db239d72bb6f7a",
+
+      "sha256_recomputed": "E6F38FF59FC3398EF553D291804B5FF0BCB01A3428EAFFF30D52601C4AB0D58C",
+
+      "observations": {
+
+        "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+
+        "numerical_package_commit": "f07a36fdad02568f1e318a9fa2d43ebf61b08a83",
+
+        "bindings_commit": "483a245d7",
+
+        "decision_b_approve_sha256": "0EC8EF8712DAF4699D1F6DF86FAAAF0EF49492D570D2E4018294212CFEE8175C",
+
+        "result": "1 failed, 36 passed in 2.13s",
+
+        "failed_test": "test_OP053R10_pdas_direction_descent_and_equivalence",
+
+        "exit_code": 1,
+
+        "invocations_consumed": 1,
+
+        "physical_attempt_executed": false,
+
+        "abaqus": 0,
+
+        "pbs": 0
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Corrected successor diff at f07a36fd",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "helper_change": "PDAS active classification changed from z<=lower/z>=upper to strict z<lower/z>upper, with exact switches starting inactive, matching production initial_active_membership semantics. This part of the correction is correct.",
+
+        "test_change": "Added full-system assertions, but with incorrect block indexing: r[:2*npd] and F[2*npd:] instead of r[:nu+npd] and F[nu+npd:].",
+
+        "files_changed": "scripts/validation/reduced_space_pdas_newton.py and tests/unit/test_operation_038_trust_region.py only."
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Unexecuted slice fix at 59a9d264",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "fixture_dimensions": "nu=3, npd=5, total=13; layout [du(3), dd(5), dlam(5)], F=[Ru(3), Rd+lambda(5), Fp(5)].",
+
+        "correct_blocks": "Mechanical plus stationarity rows are 0:8 (r[:nu+npd]); projection rows are 8:13 (F[nu+npd:], length 5).",
+
+        "committed_fix": "_nf=nu+npd=8 followed by F[_nf+npd:]=F[13:], length 0, which cannot broadcast against the length-5 directional projection derivative. The fix does not fix the test.",
+
+        "other_test_defects": "r[:2*npd]=r[:10] includes projection rows 8 and 9; active_count==0 is false under strict membership because phase indices 2 and 3 are strict active (count 2); allclose(dlam,-lambda) is false for active indices 2 and 3 and should be asserted only on inactive indices 0, 1 and 4; exact_switch_consistency is called with an empty active set instead of the actual active set [2,3].",
+
+        "assertion_order": "The broadcast assertion precedes active_count, exact-switch consistency and validator-descent assertions. Therefore active_count did not pass before the crash, contrary to the record, and validator descent remains unreached and unproven."
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Bindings at 483a245d",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r10c",
+
+        "manifest_review_handoff_id": "HND-METHODC-CASE3-PHASE4R2-DECISIONA-20261212-001, not the Decision B correlation that authorized the corrected successor; successor bindings must record the current authorizing correlation.",
+
+        "timeout_seconds": 1800
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_MANDATORY_CORRECTION",
+
+      "title": "Committed slice fix is still wrong and must not consume another qualification",
+
+      "finding": "F[_nf+npd:] with _nf=nu+npd is F[13:], empty. The correct projection slice is F[nu+npd:]. Running the proposed successor as stated would predictably fail again on a test defect and waste the single authorized qualification.",
+
+      "required_action": "Correct all block indexing explicitly from nu and npd: du=p[:nu], dd=p[nu:nu+npd], dlam=p[nu+npd:nu+2*npd], mechanical/stationarity residual r[:nu+npd], projection residual F[nu+npd:]+directional_projection_deriv(...). Add shape assertions for every block before numerical assertions so any future indexing error is unambiguous."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_MANDATORY_CORRECTION",
+
+      "title": "Active-set assertions contradict strict membership",
+
+      "finding": "Strict membership on the fixture gives active phase indices [2,3], active_count 2, prescribed dd[2]=lower-d[2] and dd[3]=upper-d[3], inactive dlam=-lambda only on indices [0,1,4], and active multipliers solved from stationarity. The test asserts active_count==0 and dlam=-lambda everywhere, so it would fail even after the slice is corrected.",
+
+      "required_action": "Assert active_count==2, exact active indices if diagnostics expose them, prescribed active dd at bounds, inactive dlam=-lambda on [0,1,4] only, active multiplier sign/complementarity under the registered convention, and exact_switch_consistency with the actual active set [2,3]. Keep the negative control that exact-switch indices 0 and 1 are not prescribed active."
+
+    },
+
+    {
+
+      "id": "F03",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN",
+
+      "title": "Qualification matrix still incomplete or unmapped",
+
+      "finding": "The R10c qualification again ran the same three test files and 37 tests. No PDAS matrix completion or test-by-test mapping was supplied, contrary to the prior Decision B requirement. Validator descent has now been unreached in two consecutive qualifications.",
+
+      "required_action": "Before the fresh qualification, add PDAS-specific manufactured tests or map existing tests by name to every matrix item: strict lower, strict upper, interior/mixed, exact lower/upper switches with both direction signs, fixed rows, dense free-variable equivalence, coupled Jacobian derivatives including Kdu/Kud, descent acceptance and rejection/fallback, H15/history immutability, token-off/token-on isolation, invalid inputs, singular/ill-conditioned handling. Unmapped items count as missing. The validator-descent assertions must be reached and reported explicitly."
+
+    },
+
+    {
+
+      "id": "F04",
+
+      "severity": "MINOR",
+
+      "status": "OPEN",
+
+      "title": "Record accuracy and provenance defects",
+
+      "finding": "The record incorrectly states active_count passed before the broadcast crash and describes the wrong slice as the correction. Its recorded_at_utc 2026-12-12T20:28:00Z is about eleven minutes after the result commit timestamp 2026-12-12 21:17:28 +0100 (20:17:28Z). The bindings manifest also retains the Decision A handoff identity rather than the authorizing Decision B correlation.",
+
+      "required_action": "Preserve the original record unchanged. In the successor handoff, correct the assertion-order account, state exact qualification start/end times with clock source, and bind the current authorizing correlation identity in the manifest."
+
+    },
+
+    {
+
+      "id": "F05",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "PDAS qualification and forward propagation remain unproven",
+
+      "finding": "Strict-membership helper behavior showed mechanical/stationarity equivalence before the test crash, but full-system projection equivalence, exact-switch consistency and validator descent have not yet passed in a completed qualification. No physical attempt ran. RELEASE9 stagnation remains the latest physical result; no forward equilibrium, checkpoint, crack propagation or adaptive remeshing cycle is established.",
+
+      "required_action": "Treat the amended successor as an experiment only. Even a passing forward result is a candidate pending independent validation, with experimental, strict, production, restart and remeshing classifications kept separate."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "After correcting the PDAS qualification test block indexing and active-set assertions and completing or mapping the full PDAS qualification matrix, does the strict-membership reduced-space PDAS direction pass full-system synthetic qualification including validator descent and, contingently, break RELEASE9 phase/projection stagnation at the unchanged forward target?",
+
+      "expected_numerical_result": "One fresh dedicated qualification result with shape-checked full-system assertions and test-by-test matrix evidence; if and only if it passes and all prelaunch gates pass, one local historical-plus-forward physical attempt at historical U2=0.04625080951092959 mm and forward U2=0.04630080946092959 mm, reported with exact residuals and separate classifications. Zero PBS and zero Abaqus. Failure at any gate stops the operation with no retry.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — RELEASE10 AMENDED TEST-CORRECTION SUCCESSOR, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, correlation HND-METHODC-CASE3-RELEASE10C-DECISIONB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. Accepted facts only: R10c qualification consumed once, 36 passed and 1 failed, physical attempt correctly not executed, 0 assemblies/Abaqus/PBS, cumulative PBS 138. The committed slice fix F[_nf+npd:] is wrong and must not be run as a qualification. Authorized work, in order: (1) Correct the PDAS test only, plus diagnostics if needed, without changing equations, helper strict-membership behavior, H15/history semantics, bounds, scaling, line search, Armijo, safeguard, validator, donor, targets or thresholds. Use explicit block indexing from nu and npd with shape assertions first: du=p[:nu], dd=p[nu:nu+npd], dlam=p[nu+npd:nu+2*npd], mechanical/stationarity residual r[:nu+npd], projection residual F[nu+npd:]+directional_projection_deriv(dd,dlam,z,lower,upper,fixed). On the fixture assert active_count==2 with strict active phase indices [2,3], prescribed dd[2]=lower[2]-d[2] and dd[3]=upper[3]-d[3], inactive dlam=-lambda only on indices [0,1,4], active multiplier sign/complementarity under the registered convention, exact_switch_consistency with actual active set [2,3], exact-switch indices 0 and 1 not prescribed active, feasible bounds, and validator selected-model and directional merit slopes both negative. (2) Complete the PDAS qualification matrix with added manufactured tests or an explicit test-name mapping for strict lower, strict upper, interior/mixed, exact switches both signs, fixed rows, dense free-variable equivalence, Jacobian coupling Kdu/Kud, descent acceptance and rejection/fallback, H15 immutability, token-off/token-on isolation, invalid inputs, and singular/ill-conditioned handling; unmapped items count as missing. (3) Before consuming the qualification, perform only non-executing static checks: python -m py_compile on changed test/helper files and a written index/shape audit table for nu, npd, total size and every slice. Do not run pytest, a single test, or any qualification-like execution before the single authorized qualification. (4) Bind corrected code/test hashes in a new manifest recording this Decision B correlation as the authorizing identity, with a unique new attempt/reservation identity; do not reuse consumed _r10 or _r10c qualification invocations. Verify all 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical target U2=0.04625080951092959 mm, forward target U2=0.04630080946092959 mm, thresholds strict 1e-12, intermediate 1e-11, experimental coupled 1e-10, production stationarity 1e-6, feasibility 1e-7, with physical audit, history preservation, no healing and rollback required and no threshold relaxation. (5) Run exactly ONE fresh dedicated local qualification, maximum 300 seconds. If any test fails, STOP: no physical attempt, no retry, no test weakening, no threshold change. (6) Only if qualification PASS and every prelaunch gate PASS, run exactly ONE local historical-plus-forward physical attempt, maximum 1800 seconds and 2000 assembly calls, serial only. Zero PBS, zero Abaqus, no HPC, no second qualification, no second physical attempt, no automatic retry, no A1/A2 repeat, no blind increment halving, no thesis/Method A/other-case work, no next increment/remesh/restart/production use even if the attempt appears to pass. Record exact start/end times with clock source, commands, elapsed times, files changed and hashes, commit/parent SHA, static index/shape audit, qualification test-by-test matrix evidence and receipt, active/free counts, reduced dimensions, linear residuals/conditioning, PDAS accept/reject and Cauchy fallback counts with reasons, assembly calls, historical and forward residuals separately, and every missing item labelled DIRECTLY_VERIFIED, REPORTED_ONLY, INFERRED or MISSING. Submit the handoff, verification and final work directly to Muse via bridge_request.ready for independent review; do not consider the operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait for the independent review decision."
+
+}
