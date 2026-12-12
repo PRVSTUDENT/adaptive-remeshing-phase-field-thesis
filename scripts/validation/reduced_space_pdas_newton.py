@@ -854,96 +854,99 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       and np.all(d + _dd0 >= lower - 1e-12) and np.all(d + _dd0 <= upper + 1e-12)
                       and np.all(np.abs(_dd0) <= delta_tr + 1e-12)
                       and (not np.any(fx) or np.allclose(_dd0[fx], lower[fx] - d[fx], rtol=0.0, atol=1e-14)))
-        if _feas0:
-            _Jp0 = _Jp_once
-            _ms = float(F @ _Jp0)
-            _ts = None
-            _zok = (safeguard_z is not None
-                    and np.asarray(safeguard_z, dtype=float).shape == (npd,)
-                    and np.all(np.isfinite(np.asarray(safeguard_z, dtype=float))))
-            if _zok and np.isfinite(_ms):
-                _Jpt = _Jp0.copy()
-                _zarr = np.asarray(safeguard_z, dtype=float)
-                _Jpt[nf + npd:nf + 2 * npd] = directional_projection_deriv(
-                    _dd0, p[nf + npd:nf + 2 * npd], _zarr, lower, upper, fx)
-                _ts = float(F @ _Jpt)
-            _sg['primary_selected_model_slope'] = _ms
-            _sg['primary_true_slope'] = _ts
-            # RELEASE3 (R2-04): nonfinite slopes fail closed WITHOUT fallback;
-            # trigger only on finite feasible nondescent.
-            if (not np.isfinite(_ms)) or (_ts is not None and not np.isfinite(_ts)):
-                _sg['failure'] = 'NONFINITE_PRIMARY_SLOPE'
-            # RELEASE4 (R3-05): valid projection argument + positive feasible
-            # step required before recovery eligibility.
-            # RELEASE5 (R4-03): +inf amax is unrestricted feasibility (valid),
-            # consistent with validate_trust_region_direction.
-            if not _zok:
-                _sg['failure'] = 'INVALID_SAFEGUARD_Z'
+        # RELEASE10 correction (Decision B CE0EDD2E F01/F02): evaluate slopes
+        # and feasible-step eligibility OUTSIDE the _feas0 gate. Previously an
+        # infeasible primary skipped classification/alternative construction
+        # entirely and was returned unchanged. An infeasible primary now
+        # triggers bounded alternative evaluation; the final return gate
+        # below guarantees feasible-or-fail-closed.
+        _Jp0 = _Jp_once
+        _ms = float(F @ _Jp0) if np.all(np.isfinite(F)) and np.all(np.isfinite(_Jp0)) else float('nan')
+        _ts = None
+        _zok = (safeguard_z is not None
+                and np.asarray(safeguard_z, dtype=float).shape == (npd,)
+                and np.all(np.isfinite(np.asarray(safeguard_z, dtype=float))))
+        if _zok and np.isfinite(_ms):
+            _Jpt = _Jp0.copy()
+            _zarr = np.asarray(safeguard_z, dtype=float)
+            _Jpt[nf + npd:nf + 2 * npd] = directional_projection_deriv(
+                _dd0, p[nf + npd:nf + 2 * npd], _zarr, lower, upper, fx)
+            _ts = float(F @ _Jpt)
+        _sg['primary_selected_model_slope'] = _ms
+        _sg['primary_true_slope'] = _ts
+        _sg['primary_feasible'] = bool(_feas0)
+        _amax0, _blk0 = feasible_step_length(d, _dd0, lower, upper)
+        _sg['primary_alpha_max'] = float(_amax0) if _amax0 == _amax0 else float('nan')
+        _sg['primary_blocker_idx'] = int(_blk0)
+        # RELEASE3 (R2-04): nonfinite slopes fail closed WITHOUT fallback;
+        # trigger only on finite feasible nondescent.
+        if (not np.isfinite(_ms)) or (_ts is not None and not np.isfinite(_ts)):
+            _sg['failure'] = 'NONFINITE_PRIMARY_SLOPE'
+        elif not _zok:
+            _sg['failure'] = 'INVALID_SAFEGUARD_Z'
+        elif not (_amax0 > 0):  # accepts finite>0 and +inf; rejects NaN/0/neg
+            _sg['failure'] = 'NO_FEASIBLE_STEP'
+        elif not _feas0:
+            _sg['failure'] = 'NO_FEASIBLE_STEP'
+            _sg['primary_infeasible'] = True
+        # RELEASE5 (R4-04): invalid prerequisites fail closed; no direction
+        # eligible for candidate evaluation is returned.
+        # RELEASE10 correction (Decision B B77727A1 F02): NO_FEASIBLE_STEP
+        # on the primary marks THAT candidate ineligible and triggers
+        # bounded alternative (Cauchy safeguard) evaluation below instead
+        # of aborting the whole iteration; raise only if no alternative
+        # produces a feasible descent direction.
+        if _sg.get('failure') in ('NONFINITE_PRIMARY_SLOPE', 'INVALID_SAFEGUARD_Z'):
+            raise ValueError('descent safeguard prerequisite failure: %s' % _sg['failure'])
+        _descent_fail = ((_sg.get('failure') == 'NO_FEASIBLE_STEP')
+                         or (_sg.get('failure') is None
+                             and (_ms >= 0.0 or (_ts is not None and _ts >= 0.0))))
+        if _descent_fail:
+            _sg['triggered'] = True
+            _sg['operator_evals_before_fallback'] = int(_counter['evals'])
+            if deadline_expired(deadline):
+                raise SubproblemWorkLimitExceeded('fallback deadline expired before construction',
+                                                  _counter_snapshot(_counter))
+            if np.any(lb > 0) or np.any(ub < 0) or np.any(np.abs(dd_fix_full[fx]) > 0):
+                _sg['failure'] = 'UNSUPPORTED_ZERO_REFERENCE'
+                _sg['zero_reference_feasible'] = False
             else:
-                _amax0, _blk0 = feasible_step_length(d, _dd0, lower, upper)
-                if not (_amax0 > 0):  # accepts finite>0 and +inf; rejects NaN/0/neg
-                    _sg['failure'] = 'NO_FEASIBLE_STEP'
-            # RELEASE5 (R4-04): invalid prerequisites fail closed; no direction
-            # eligible for candidate evaluation is returned.
-            # RELEASE10 correction (Decision B B77727A1 F02): NO_FEASIBLE_STEP
-            # on the primary marks THAT candidate ineligible and triggers
-            # bounded alternative (Cauchy safeguard) evaluation below instead
-            # of aborting the whole iteration; raise only if no alternative
-            # produces a feasible descent direction.
-            if _amax0 is not None and not (_amax0 > 0):
-                _sg['blocker_idx'] = int(_blk0) if '_blk0' in dir() else -1
-                _sg['alpha_max'] = float(_amax0) if _amax0 == _amax0 else float('nan')
-            if _sg.get('failure') in ('NONFINITE_PRIMARY_SLOPE', 'INVALID_SAFEGUARD_Z'):
-                raise ValueError('descent safeguard prerequisite failure: %s' % _sg['failure'])
-            _descent_fail = ((_sg.get('failure') == 'NO_FEASIBLE_STEP')
-                             or (_sg.get('failure') is None
-                                 and (_ms >= 0.0 or (_ts is not None and _ts >= 0.0))))
-            if _descent_fail:
-                _sg['triggered'] = True
-                _sg['operator_evals_before_fallback'] = int(_counter['evals'])
-                if deadline_expired(deadline):
-                    raise SubproblemWorkLimitExceeded('fallback deadline expired before construction',
-                                                      _counter_snapshot(_counter))
-                if np.any(lb > 0) or np.any(ub < 0) or np.any(np.abs(dd_fix_full[fx]) > 0):
-                    _sg['failure'] = 'UNSUPPORTED_ZERO_REFERENCE'
-                    _sg['zero_reference_feasible'] = False
+                _sg['zero_reference_feasible'] = True
+                _g = -np.asarray(_A_op.rmatvec(b_aug)).ravel()
+                _gn = float(np.linalg.norm(_g))
+                _sg['raw_gradient_norm'] = _gn
+                if not (np.isfinite(_gn) and _gn > 0):
+                    _sg['failure'] = 'NONFINITE_GRADIENT' if not np.isfinite(_gn) else 'ZERO_PROJECTED_GRADIENT'
+                    _sg['projected_gradient_norm'] = 0.0
                 else:
-                    _sg['zero_reference_feasible'] = True
-                    _g = -np.asarray(_A_op.rmatvec(b_aug)).ravel()
-                    _gn = float(np.linalg.norm(_g))
-                    _sg['raw_gradient_norm'] = _gn
-                    if not (np.isfinite(_gn) and _gn > 0):
-                        _sg['failure'] = 'NONFINITE_GRADIENT' if not np.isfinite(_gn) else 'ZERO_PROJECTED_GRADIENT'
-                        _sg['projected_gradient_norm'] = 0.0
+                    _v = np.minimum(np.maximum(-_g / _gn, lb), ub)
+                    _sg['projected_gradient_norm'] = float(np.linalg.norm(_v))
+                    if float(np.linalg.norm(_v)) == 0.0:
+                        _sg['failure'] = 'ZERO_PROJECTED_GRADIENT'
                     else:
-                        _v = np.minimum(np.maximum(-_g / _gn, lb), ub)
-                        _sg['projected_gradient_norm'] = float(np.linalg.norm(_v))
-                        if float(np.linalg.norm(_v)) == 0.0:
-                            _sg['failure'] = 'ZERO_PROJECTED_GRADIENT'
+                        _sc = float(_g @ _v)
+                        _Bv = np.asarray(_A_op.matvec(_v)).ravel()
+                        _qc = float(_Bv @ _Bv)
+                        if not (_sc < 0 and _qc > 0 and np.isfinite(_sc) and np.isfinite(_qc)):
+                            _sg['failure'] = 'CAUCHY_NOT_DESCENT'
                         else:
-                            _sc = float(_g @ _v)
-                            _Bv = np.asarray(_A_op.matvec(_v)).ravel()
-                            _qc = float(_Bv @ _Bv)
-                            if not (_sc < 0 and _qc > 0 and np.isfinite(_sc) and np.isfinite(_qc)):
-                                _sg['failure'] = 'CAUCHY_NOT_DESCENT'
+                            _beta = min(1.0, -_sc / _qc)
+                            _pf = p_fixed_vec.copy()
+                            _pf[keep_cols] = _D * (_beta * _v)
+                            _pf[nf:nf + npd][fx] = dd_fix_full[fx]
+                            _Jpf = np.asarray(_J_op.matvec(_pf)).ravel()
+                            _fs = float(F @ _Jpf)
+                            if not (np.all(np.isfinite(_pf)) and np.isfinite(_fs) and _fs < 0):
+                                _sg['failure'] = 'FALLBACK_NOT_DESCENT'
                             else:
-                                _beta = min(1.0, -_sc / _qc)
-                                _pf = p_fixed_vec.copy()
-                                _pf[keep_cols] = _D * (_beta * _v)
-                                _pf[nf:nf + npd][fx] = dd_fix_full[fx]
-                                _Jpf = np.asarray(_J_op.matvec(_pf)).ravel()
-                                _fs = float(F @ _Jpf)
-                                if not (np.all(np.isfinite(_pf)) and np.isfinite(_fs) and _fs < 0):
-                                    _sg['failure'] = 'FALLBACK_NOT_DESCENT'
-                                else:
-                                    _sg['fallback_beta'] = float(_beta)
-                                    _sg['fallback_selected_model_slope'] = _fs
-                                    _sg['fallback_predicted_reduction_normalized'] = float(-(_beta * _sc + 0.5 * _beta * _beta * _qc))
-                                    _sg['fallback_physical_d_inf'] = float(np.max(np.abs(_pf[nf:nf + npd]))) if npd else 0.0
-                                    _sg['returned_direction_source'] = 'CAUCHY_FALLBACK'
-                                    _Jp_returned = _Jpf
-                                    p = _pf
-                    _sg['operator_evals_after_fallback'] = int(_counter['evals'])
+                                _sg['fallback_beta'] = float(_beta)
+                                _sg['fallback_selected_model_slope'] = _fs
+                                _sg['fallback_predicted_reduction_normalized'] = float(-(_beta * _sc + 0.5 * _beta * _beta * _qc))
+                                _sg['fallback_physical_d_inf'] = float(np.max(np.abs(_pf[nf:nf + npd]))) if npd else 0.0
+                                _sg['returned_direction_source'] = 'CAUCHY_FALLBACK'
+                                _Jp_returned = _Jpf
+                                p = _pf
+                _sg['operator_evals_after_fallback'] = int(_counter['evals'])
     _sg['primary'] = _prim
     diag = {'status': int(res.status), 'cost': float(res.cost),
             'delta_tr': float(delta_tr),
@@ -974,6 +977,21 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             'model_backward_error_eta': float(_backward_error_from_residual(J, p, F, _Jp_returned)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0,
             'descent_safeguard': _sg, 'pdas_direction': _pdas_diag}
+    # RELEASE10 return contract (Decision B CE0EDD2E F01): never return an
+    # infeasible primary. If the safeguarded path produced no feasible
+    # alternative, fail closed with a classified error instead.
+    if descent_safeguard:
+        _ddr = p[nf:nf + npd]
+        _amax_r, _blk_r = feasible_step_length(d, _ddr, lower, upper)
+        _feas_r = bool(np.all(np.isfinite(p))
+                       and np.all(d + _ddr >= lower - 1e-12) and np.all(d + _ddr <= upper + 1e-12)
+                       and (_amax_r > 0 or _amax_r == np.inf))
+        diag['return_feasible'] = _feas_r
+        diag['return_alpha_max'] = float(_amax_r) if _amax_r == _amax_r else float('nan')
+        diag['return_blocker_idx'] = int(_blk_r)
+        if _sg.get('returned_direction_source') == 'PRIMARY' and not _feas_r:
+            raise ValueError('NO_FEASIBLE_ALTERNATIVE: primary infeasible (blocker=%d alpha_max=%r); safeguard failure=%s'
+                             % (int(_blk_r), float(_amax_r) if _amax_r == _amax_r else float('nan'), _sg.get('failure')))
     # RELEASE4 (R3-03/R3-04): counters + elapsed captured AFTER all counted
     # work; unconditional deadline check is the final statement before return.
     diag['operator_evals'] = int(_counter['evals'])
