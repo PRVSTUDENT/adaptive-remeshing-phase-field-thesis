@@ -1,0 +1,34 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-032-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-PDAS-BLOCKING-RELEASE-CLOSURE-20261212-032",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A (Op032 Stage C): bounded active-set blocking resolution + consistent binding (22 passed) — approve the single guarded Stage C attempt",
+  "commit_sha": "2ac7642b84b3dd62ea20202b932c040cb1052634",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the direction-consistent bounded active-set correction (exact-switch admissible moves only, interior blockers fail closed) plus reduced/full eta guards attains simultaneous increment-16 equilibrium under the verified Jacobian.",
+    "expected_numerical_result": "Exactly one guarded Stage C attempt (<=1800s, <=2000 assemblies, <=100 its, <=200 solves incl. correction factorizations, <=1000 trials, 0 Abaqus/PBS): COUPLED_RESIDUAL_PASS / AUDIT_INCOMPLETE / measured failure with full trace, then decision-B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/2ac7642b84b3dd62ea20202b932c040cb1052634/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "F50C1405CC86B4D3B7C1DED5A445803D5B287CAE72A48941C0D5CC05A9F5A4C2", "commit": "2ac7642b84b3dd62ea20202b932c040cb1052634"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/2ac7642b84b3dd62ea20202b932c040cb1052634/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "AE759A141688DF28E88223DCC23179301C4238F90368537E0DBEB67D8F45A04E", "commit": "2ac7642b84b3dd62ea20202b932c040cb1052634"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/2ac7642b84b3dd62ea20202b932c040cb1052634/tests/unit/test_operation_032_pdas_blocking_release.py", "repository_path": "tests/unit/test_operation_032_pdas_blocking_release.py", "sha256": "23D99C597C8B40C0BC208F37CAA716ED56BC47C482CC2D8E1B27325BB8F568E2", "commit": "2ac7642b84b3dd62ea20202b932c040cb1052634"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/3010908f4e6268ffb6f5b70d6d4742c8c7493e05/project_coordination/local_execution/method_c_case3_local_stagec_20261212_032.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_032.release-manifest.json", "sha256": "BB91FE862D1F993AE060CC65D1523A87AE8066E37B12CA2EF96CA2770EC3D2C5", "commit": "3010908f4e6268ffb6f5b70d6d4742c8c7493e05"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/3010908f4e6268ffb6f5b70d6d4742c8c7493e05/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "891CDC98BBDFB54E07C4661DDB56BCF43FC7E32DBD00977C681768B3456C7AD8", "commit": "3010908f4e6268ffb6f5b70d6d4742c8c7493e05"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-031-RELEASE-20261212-001 (REJECT: elimination correct; zero-blocking recurrence, exact-switch slope, full eta, expected status, owner scope) prescribing exactly this op032. Preserved unmodified.",
+  "results": "Op032 at 2ac7642b8: bounded inner correction loop (<=20 resolutions/iteration, each factorization charged to the 200-solve budget, active-set cycle detection) operating at the accepted state; exact-switch rows may join the active set (direction-consistent generalized derivative via directional_projection_deriv for slope); strictly interior blockers terminate FAIL_FEASIBLE_NEWTON_DIRECTION (no relabeling, no unchanged-state loop). Full-system eta (reduced + full Jp+F backward error <=1e-10) enforced; xfin updated immediately on acceptance; stage_c_executed set on entry. Expected status corrected to COUPLED_RESIDUAL_PASS_PENDING_INDEPENDENT_REVIEW; owner-auth scope reconciled to exactly one named Stage C operation (Stage C no longer prohibited). Synthetic: inv1 21p/1f (test eta-scope corrected to production semantics), inv2 final 22 passed (1.89s) at 2ac7642b8; 2/2 consumed; zero real-input/StageC/Abaqus/PBS; 138/142. Binding audit: definition/runtime/owner-auth/wrapper bound032 all agree (commit 2ac7642b8, runtime BB91FE86..., RELEASE identity); Approve placeholder unbound.",
+  "request": "Decision A ONLY: approve exactly one bounded real-input guarded local Stage C coupled-equilibrium attempt on the unchanged increment-16 target at corrected commit 2ac7642b8 via Invoke-Mode1LocalStageABFromManifest (operation method_c_case3_local_stagec_20261212_032), limits <=1800s, <=2000 assemblies, <=100 iterations, <=200 solves, <=20 trials/it, <=1000 trials, <=500 phase its batch 128, <=512 candidates, 0 Abaqus, 0 PBS, automatic_retry=false, after binding this APPROVE hash and mandatory prelaunch authentication. Decisions B/C NOT requested.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

@@ -107,19 +107,57 @@ def exact_switch_active_move(z, d, lam, lower, upper, fixed):
 
 
 def directional_projection_deriv(dd, dlam, z, lower, upper, fixed):
-    """Direction-consistent projection derivative at exact switches:
-    interior: DP = dlam; lower exact: max(dd+dlam,0)-dd; upper exact:
-    min(dd+dlam,0)-dd; fixed: DP = -dd."""
+    """Direction-consistent projection derivative (all six branch classes):
+    strict lower/active: -dd; strict upper/active: -dd; strict interior:
+    dlam; exact lower: max(dd+dlam,0)-dd; exact upper:
+    min(dd+dlam,0)-dd; fixed: -dd (fixed takes precedence)."""
     dd = np.asarray(dd, dtype=float); dlam = np.asarray(dlam, dtype=float)
-    z = np.asarray(z, dtype=float)
+    z = np.asarray(z, dtype=float); lower = np.asarray(lower, dtype=float)
+    upper = np.asarray(upper, dtype=float); fx = np.asarray(fixed, dtype=bool)
     out = dlam.copy()
-    lo = (z == lower) & (~fixed)
-    up = (z == upper) & (~fixed)
-    fx = np.asarray(fixed, dtype=bool)
+    strict_lo = (z < lower) & (~fx)
+    strict_up = (z > upper) & (~fx)
+    lo = (z == lower) & (~fx)
+    up = (z == upper) & (~fx)
+    out[strict_lo] = -dd[strict_lo]
+    out[strict_up] = -dd[strict_up]
     out[lo] = np.maximum(dd[lo] + dlam[lo], 0.0) - dd[lo]
     out[up] = np.minimum(dd[up] + dlam[up], 0.0) - dd[up]
     out[fx] = -dd[fx]
     return out
+
+
+def stage_c_entry_authorized(token, stage_b_pass, accepted_tokens):
+    """Shared fail-closed Stage C entry predicate (production + tests):
+    authorized iff token is in accepted_tokens AND Stage B passed."""
+    return bool(token in set(accepted_tokens) and stage_b_pass)
+
+
+def exact_switch_consistency(dd, dlam, z, lower, upper, fixed, active_idx):
+    """Verify every exact-switch row's selected branch against the
+    recomputed direction: selected-active lower requires dd+dlam<=0;
+    selected-active upper requires dd+dlam>=0; inactive selections the
+    opposite inequalities (equality permits either). Returns
+    (consistent: bool, offending_idx list)."""
+    dd = np.asarray(dd, dtype=float); dlam = np.asarray(dlam, dtype=float)
+    z = np.asarray(z, dtype=float); fx = np.asarray(fixed, dtype=bool)
+    act = np.zeros(z.shape, dtype=bool); act[np.asarray(active_idx, dtype=int)] = True
+    s = dd + dlam
+    bad = []
+    for i in range(z.size):
+        if fx[i]:
+            continue
+        if z[i] == lower[i]:
+            if act[i] and s[i] > 0:
+                bad.append(i)
+            elif (not act[i]) and s[i] < 0:
+                bad.append(i)
+        elif z[i] == upper[i]:
+            if act[i] and s[i] < 0:
+                bad.append(i)
+            elif (not act[i]) and s[i] > 0:
+                bad.append(i)
+    return (len(bad) == 0), bad
 
 
 def full_backward_error(Jfull, p, F):

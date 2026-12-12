@@ -88,7 +88,8 @@ THR = IMMUTABLE['diagnostic_acceptance_threshold']
 # is Stage A/B-only. Stage C runs ONLY when the wrapper-provided token
 # matches this operation's authenticated release.
 STAGE_C_RELEASE_TOKEN = os.environ.get('MODE1_STAGE_C_RELEASE_031', '')
-STAGE_C_AUTHORIZED = bool(STAGE_C_RELEASE_TOKEN in ('OP031_AUTHENTICATED_RELEASE', 'OP032_AUTHENTICATED_RELEASE'))
+STAGE_C_ACCEPTED_TOKENS = ('OP031_AUTHENTICATED_RELEASE', 'OP032_AUTHENTICATED_RELEASE', 'OP033_AUTHENTICATED_RELEASE')
+STAGE_C_AUTHORIZED = bool(STAGE_C_RELEASE_TOKEN in STAGE_C_ACCEPTED_TOKENS)
 RUN_STAGE_AB_ONLY = not STAGE_C_AUTHORIZED
 if RUN_STAGE_AB_ONLY:
     LIM['maximum_wall_seconds'] = 600
@@ -1252,18 +1253,20 @@ try:
     # Operation 031 (R31-03): explicit Stage C entry gate -- authenticated
     # release token AND successful Stage A + history-floor + complete
     # Stage B acceptance are ALL required before the first coupled iteration.
-    if not STAGE_C_AUTHORIZED:
+    _stage_b_ok = bool(kv.get('directional_fd_pass') and kv['kdu_suppression_demo']['kdu_nnz_H15_floor'] > 0
+            and kv.get('residual_equivalence_pass', False))
+    if not stage_c_entry_authorized(STAGE_C_RELEASE_TOKEN, _stage_b_ok, STAGE_C_ACCEPTED_TOKENS):
         out['stage_c_executed'] = False
         out['status'] = 'FAIL_STAGE_C_NOT_AUTHORIZED'
         raise StageABBoundary()
-    if not (kv.get('directional_fd_pass') and kv['kdu_suppression_demo']['kdu_nnz_H15_floor'] > 0
-            and kv.get('residual_equivalence_pass', False)):
+    if not _stage_b_ok:
         out['stage_c_executed'] = False
         out['status'] = 'FAIL_STAGE_B_ENTRY_GATE'
         raise StageABBoundary()
     from reduced_space_pdas_newton import (reduced_kkt_solve_full,
         prescribed_damage_increments, feasible_step_length,
-        exact_switch_active_move, directional_projection_deriv, full_backward_error)
+        exact_switch_active_move, directional_projection_deriv, full_backward_error,
+        exact_switch_consistency, stage_c_entry_authorized)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
 
@@ -1307,11 +1310,14 @@ try:
             _seen_act.add(_sig_act)
             if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
                 newton_status = 'LINEAR_SOLVE_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; save(); break
+            linear_solves[0] += 1  # R32A-08: charge attempt BEFORE invocation
+            _cons_ok, _cons_bad = (True, [])
             try:
                 _du_r, _dd_r, _dlam_r, _diag = reduced_kkt_solve_full(
                     _Kuu, _Kud, _Kdu, _Kdd, F[0:nf], _Rd_raw, x[nf + npd:nf + 2 * npd],
                     _act_idx, _dd_A)
-                linear_solves[0] += 1
+                _cons_ok, _cons_bad = exact_switch_consistency(
+                    _dd_r, _dlam_r, _z, lower, upper, fixed, _act_idx)
             except Exception as se:
                 newton_status = 'SINGULAR_OR_FAILED_LINEAR_SOLVE'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
                 out['newton_trace'].append({'iteration': it, 'event': 'linear_solve_failure', 'detail': repr(se)}); save(); break
@@ -1319,6 +1325,23 @@ try:
             if np.any(~np.isfinite(p)) or not np.isfinite(_diag['backward_error_eta']):
                 newton_status = 'INVALID_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
             _amax_c, _blk_c = feasible_step_length(x[nf:nf + npd], _dd_r, lower, upper)
+            if not _cons_ok:
+                # R32A-05: flip inconsistent exact-switch rows (admissible
+                # branch adjustment) and recompute; interior rows untouched.
+                _flip = [i for i in _cons_bad if _z[i] == lower[i] or _z[i] == upper[i]]
+                if _flip and not set(_flip).issubset(set(int(v) for v in _act_idx)):
+                    _act_idx = np.sort(np.unique(np.concatenate([_act_idx, np.array(_flip, dtype=int)])))
+                    _dd_A = _dd_A.copy()
+                    for _fi in _flip:
+                        _dd_A[_fi] = (lower[_fi] - x[nf + _fi]) if _z[_fi] == lower[_fi] else (upper[_fi] - x[nf + _fi])
+                    continue
+                if _flip:
+                    # inconsistent but already active: other branch not
+                    # admissible simultaneously -> fail closed precisely.
+                    newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+                    out['newton_trace'].append({'iteration': it, 'event': 'exact_switch_inconsistent',
+                                                'rows': [int(v) for v in _cons_bad], 'corr': _corr}); save(); break
+                newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; save(); break
             if _amax_c > 0.0 or not np.isfinite(_amax_c):
                 _resolved = True
                 break
@@ -1340,10 +1363,20 @@ try:
             if newton_status in ('ITERATION_LIMIT',):
                 newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
             save(); break
-        # Full linearized residual + FULL backward error guard (R31A-03):
-        lin_res = float(np.max(np.abs(Jcur @ p + F)))
+        # Full linearized residual + FULL backward error guard (R31A-03)
+        # on the SELECTED-branch Jacobian (R32A-03): projection rows for
+        # the final corrected active set (active/fixed: Pd=-1, Pl=0;
+        # inactive: Pd=0, Pl=1). Physical F unchanged.
+        _Jsel = Jcur.tolil()
+        _pd_row = np.where(np.isin(np.arange(npd), _act_idx), -1.0, 0.0)
+        _pl_row = np.where(np.isin(np.arange(npd), _act_idx), 0.0, 1.0)
+        for _ri in range(npd):
+            _Jsel[nf + npd + _ri, nf + _ri] = _pd_row[_ri]
+            _Jsel[nf + npd + _ri, nf + npd + _ri] = _pl_row[_ri]
+        _Jsel = _Jsel.tocsc()
+        lin_res = float(np.max(np.abs(_Jsel @ p + F)))
         _eta_red = float(_diag['backward_error_eta'])
-        _eta_full = float(full_backward_error(Jcur, p, F))
+        _eta_full = float(full_backward_error(_Jsel, p, F))
         _eta = max(_eta_red, _eta_full)
         if lin_res >= 1e-8 * max(1.0, float(np.max(np.abs(F)))) or _eta > 1e-10:
             newton_status = 'INACCURATE_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
@@ -1352,8 +1385,9 @@ try:
         Fnorm = float(np.max(np.abs(F)))
         m_prev = 0.5 * float(F @ F)
         # Direction-consistent slope (R31A-02): projection rows use the
-        # one-sided directional derivative at exact switches.
-        _Jp = Jcur @ p
+        # one-sided directional derivative at exact switches (all six
+        # branch classes via the corrected production helper).
+        _Jp = _Jsel @ p
         _Jp[nf + npd:] = directional_projection_deriv(_dd_r, _dlam_r, _z, lower, upper, fixed)
         slope = float(F @ _Jp)
         _converged_now = bool(Fnorm < THR)

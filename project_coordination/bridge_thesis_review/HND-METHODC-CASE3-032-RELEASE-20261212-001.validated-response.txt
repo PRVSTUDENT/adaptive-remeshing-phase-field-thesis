@@ -1,0 +1,375 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-032-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-PDAS-BLOCKING-RELEASE-CLOSURE-20261212-032",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "approval_scope": "PRESERVE_STAGE_AB_ACCEPTANCE_AND_REDUCED_SPACE_ELIMINATION_STAGE_C_RELEASE_REJECTED",
+  "review_summary": "Operation 032 cannot be released. Independent repository inspection identifies an exact numerical-source SHA-256 mismatch and a deterministic Stage C activation-token mismatch. The manifest supplies OP032_AUTHENTICATED_RELEASE, but the committed diagnostic accepts only OP031_AUTHENTICATED_RELEASE. Therefore, the pinned package would remain in Stage A/B-only mode even if its authorization were otherwise successful. Furthermore, the newly implemented blocking-correction loop reconstructs the Newton direction using an adjusted active set but subsequently checks it against the original unadjusted Jacobian. The projection directional-derivative helper also returns incorrect derivatives for strictly active lower and upper branches. These are concrete implementation defects, not speculative concerns. The reported 22 passing synthetic tests do not establish production-path closure. Preserve the successful physical Stage A/B verification and correct reduced-space elimination. Authorize one narrowly targeted correction batch only.",
+  "decision_separation": {
+    "A_experiment_permission": {
+      "status": "REJECTED",
+      "reason": "The exact pinned package fails source authentication, cannot activate Stage C with the registered environment, and contains inconsistent adjusted-branch linear residual and merit-slope calculations."
+    },
+    "B_scientific_acceptance": {
+      "status": "NOT_REQUESTED",
+      "preserved_previous_acceptance": "PHYSICAL_STAGE_A_B_COMPLETE_SAMPLED_JACOBIAN_VERIFICATION_ACCEPTED",
+      "previous_review": "HND-METHODC-CASE3-030-EVIDENCE-031-REVIEW-20261212-001",
+      "new_stage_c_acceptance": "NOT_ESTABLISHED"
+    },
+    "C_completion": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "Simultaneous increment-16 coupled equilibrium, physical continuation acceptance, forward crack growth and repeated measured-indicator remeshing remain unresolved."
+    }
+  },
+  "independent_evidence_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "observed_remote_head": "9d111433b8a528c0172d403d6a64131525dade27",
+    "submitted_numerical_commit": "2ac7642b84b3dd62ea20202b932c040cb1052634",
+    "submitted_release_metadata_commit": "3010908f4e6268ffb6f5b70d6d4742c8c7493e05",
+    "raw_byte_sha256_verification": {
+      "status": "DIRECTLY_VERIFIED",
+      "checked": 7,
+      "matched": 6,
+      "mismatched": 1,
+      "artifacts": {
+        "scripts/validation/reduced_space_pdas_newton.py": {
+          "actual": "F50C1405CC86B4D3B7C1DED5A445803D5B287CAE72A48941C0D5CC05A9F5A4C2",
+          "match": true
+        },
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": {
+          "declared": "AE759A141688DF28E88223DCC23179301C4238F90368537E0DBEB67D8F45A04E",
+          "actual": "76526DCE85FD2C35AAA033C397AF07C872CFA4422216A122CD6AE7A6676A659D",
+          "match": false
+        },
+        "tests/unit/test_operation_032_pdas_blocking_release.py": {
+          "actual": "23D99C597C8B40C0BC208F37CAA716ED56BC47C482CC2D8E1B27325BB8F568E2",
+          "match": true
+        },
+        "project_coordination/local_execution/method_c_case3_local_stagec_20261212_032.release-manifest.json": {
+          "actual": "BB91FE862D1F993AE060CC65D1523A87AE8066E37B12CA2EF96CA2770EC3D2C5",
+          "match": true
+        },
+        "scripts/validation/Invoke-Mode1LocalStageAB.ps1": {
+          "actual": "891CDC98BBDFB54E07C4661DDB56BCF43FC7E32DBD00977C681768B3456C7AD8",
+          "match": true
+        },
+        ".agents/scripts/bridge_rules.txt": {
+          "actual": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+          "match": true
+        },
+        ".agents/scripts/bridge_research_policy.json": {
+          "actual": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+          "match": true
+        }
+      }
+    },
+    "additional_artifacts_inspected": [
+      "project_coordination/operation_definitions/method_c_case3_local_stagec_20261212_032.json",
+      "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_032_OPTIONB.json",
+      "project_coordination/sessions/2026-12-12_operation_032_accounting.json"
+    ],
+    "synthetic_qualification": {
+      "accounting_record": "DIRECTLY_VERIFIED",
+      "test_source": "DIRECTLY_VERIFIED",
+      "execution_results": "REPORTED_ONLY",
+      "development_invocation": "21 passed, 1 failed",
+      "final_invocation": "22 passed in 1.89 seconds",
+      "invocations_consumed": 2,
+      "maximum_invocations": 2,
+      "additional_invocations_authorized_under_operation_032": 0,
+      "reported_real_input_executions": 0,
+      "reported_stage_c_solves": 0,
+      "reported_additional_pbs_submissions": 0,
+      "qualification_exact_source_binding": "NOT_ESTABLISHED_DUE_TO_SOURCE_HASH_MISMATCH"
+    },
+    "limitations": [
+      "No independent execution of the physical diagnostic or synthetic pytest suite was performed.",
+      "The actual Windows workspace and genuine owner consent were not independently authenticated.",
+      "The mathematical defects below were identified by inspecting the exact pinned implementation.",
+      "Their occurrence during a physical Newton solve has not yet been measured.",
+      "No explanation for the numerical-source hash mismatch is established. Do not assume it is merely a line-ending difference."
+    ]
+  },
+  "accepted_progress": {
+    "physical_stage_ab_sampled_jacobian_verification": "PASS_PRESERVED",
+    "reduced_space_elimination": "MATHEMATICALLY_CORRECT_PRESERVED",
+    "active_damage_rhs_contributions": "CORRECT",
+    "active_and_fixed_multiplier_reconstruction": "CORRECT",
+    "sparse_cartesian_indexing": "CORRECT",
+    "bounded_inner_active_set_correction_loop": "IMPLEMENTED_BUT_INCOMPLETE",
+    "unchanged_state_outer_retry_removed": true,
+    "immediate_accepted_state_update": "IMPLEMENTED_IN_MEMORY",
+    "stage_c_executed_flag": "IMPLEMENTED",
+    "owner_scope_primary_stage_c_description": "CORRECTED",
+    "further_stage_ab_verifier_development_required": false
+  },
+  "findings": [
+    {
+      "id": "R32A-01",
+      "severity": "CRITICAL",
+      "status": "RELEASE_BLOCKING",
+      "title": "Exact numerical-source SHA-256 mismatch",
+      "finding": "The committed diagnostic at 2ac7642b84b3dd62ea20202b932c040cb1052634 hashes to 76526DCE85FD2C35AAA033C397AF07C872CFA4422216A122CD6AE7A6676A659D. Both the handoff and runtime manifest declare AE759A141688DF28E88223DCC23179301C4238F90368537E0DBEB67D8F45A04E.",
+      "required_correction": "Identify the exact intended numerical bytes, commit them, retrieve the committed raw bytes and independently verify the SHA-256 before building the successor manifest. Bind qualification to that exact source. Do not merely substitute a different hash without resolving the source discrepancy."
+    },
+    {
+      "id": "R32A-02",
+      "severity": "CRITICAL",
+      "status": "RELEASE_BLOCKING",
+      "title": "Stage C activation token mismatch",
+      "source": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py, lines 90-92, and operation-032 runtime manifest",
+      "observed_code": "STAGE_C_AUTHORIZED = bool(STAGE_C_RELEASE_TOKEN == 'OP031_AUTHENTICATED_RELEASE')",
+      "manifest_environment": {
+        "MODE1_STAGE_C_RELEASE_031": "OP032_AUTHENTICATED_RELEASE"
+      },
+      "finding": "The accounting claims that the diagnostic accepts both OP031 and OP032 release tokens. The pinned source does not. With the registered manifest environment, STAGE_C_AUTHORIZED evaluates false and RUN_STAGE_AB_ONLY evaluates true.",
+      "consequence": "The requested Stage C operation would never enter Stage C. It would instead consume time and potentially its single reservation reproducing an already accepted Stage A/B diagnostic.",
+      "required_correction": "Bind the successor operation to one consistent exact activation identity. Test the actual production mode predicate with the exact successor manifest environment. Missing, stale, rejected-operation and incorrect tokens must fail closed. Do not activate the rejected operation-031 release."
+    },
+    {
+      "id": "R32A-03",
+      "severity": "CRITICAL",
+      "status": "RELEASE_BLOCKING",
+      "title": "Adjusted active-set solve checked against unadjusted Jacobian",
+      "finding": "The inner correction loop adds exact-switch blockers to _act_idx and recomputes the reduced Newton solution. However, the subsequent full residual and backward-error guards still evaluate Jcur @ p + F using the original projection rows.",
+      "mathematical_explanation": "At an exact lower switch initially classified as inactive, the original projection Jacobian row requires delta_lambda=0. When the correction selects the active generalized derivative, that row instead requires delta_d=0 at the current bound. A nonzero reconstructed active multiplier increment is legitimate and will generally violate the original inactive Jacobian row.",
+      "required_correction": "Construct J_selected from the accepted physical blocks and the final selected projection branch. For selected active/fixed rows use P_d=-1 and P_lambda=0. For inactive rows use P_d=0 and P_lambda=1. Evaluate the complete selected-branch linearized residual and normalized backward error using J_selected, not Jcur. Preserve the original physical residual F unchanged.",
+      "mandatory_regression": "A valid blocking-resolution fixture must deliberately produce a nonzero reconstructed multiplier increment. It must pass J_selected*p+F while demonstrating that the old unadjusted Jcur check rejects the same valid direction."
+    },
+    {
+      "id": "R32A-04",
+      "severity": "CRITICAL",
+      "status": "RELEASE_BLOCKING",
+      "title": "Incorrect directional projection derivative on strict active branches",
+      "source": "scripts/validation/reduced_space_pdas_newton.py, directional_projection_deriv",
+      "finding": "The helper initializes every output row with delta_lambda and replaces only exact-switch and fixed rows. Consequently, strict lower-active and strict upper-active rows incorrectly retain delta_lambda instead of minus delta_d.",
+      "correct_directional_derivative": {
+        "strict_lower_z_below_L": "-delta_d",
+        "strict_upper_z_above_U": "-delta_d",
+        "strict_interior": "delta_lambda",
+        "exact_lower_z_equals_L": "max(delta_d+delta_lambda,0)-delta_d",
+        "exact_upper_z_equals_U": "min(delta_d+delta_lambda,0)-delta_d",
+        "fixed": "-delta_d"
+      },
+      "required_correction": "Implement all six cases explicitly, with fixed-row precedence. Verify the actual helper against direct one-sided finite differences of the original projection residual. Include strict-active cases with delta_d different from minus delta_lambda."
+    },
+    {
+      "id": "R32A-05",
+      "severity": "MAJOR",
+      "status": "RELEASE_BLOCKING",
+      "title": "Exact-switch branch admissibility is not fully checked",
+      "finding": "The helper exact_switch_active_move identifies exact lower and upper projection switches, but it does not inspect the recomputed direction. The correction loop accepts a direction when its damage step is feasible without confirming that every selected exact-switch derivative agrees with the sign of delta_d+delta_lambda.",
+      "required_correction": "After each recomputed direction, verify direction consistency for all exact-switch rows, not just the original blocker. A selected active lower-switch derivative requires delta_d+delta_lambda at most zero. A selected active upper-switch derivative requires delta_d+delta_lambda at least zero. The opposite inequalities apply to inactive selections. Equality permits either derivative because their directional products coincide. Resolve admissible inconsistent branches inside the same bounded loop or terminate precisely if no valid direction is found."
+    },
+    {
+      "id": "R32A-06",
+      "severity": "MAJOR",
+      "status": "RELEASE_BLOCKING",
+      "title": "Synthetic qualification again does not exercise the production correction loop",
+      "finding": "T32-01 conditionally reproduces a simplified active-set correction inside the test and permits the test to pass without exercising blocking. T32-03 deliberately checks only mechanical and stationarity rows for full backward error. T32-04 checks blocker detection and a generic NumPy finite predicate. T32-05 checks source-string presence. These tests do not qualify the actual adjusted-branch linear guard, nonlinear globalization or executable release predicate.",
+      "additional_evidence": "The accounting explicitly reports that the first T32-03 failure was addressed by changing the assertion scope to mechanical and stationarity rows. The prescribed complete KKT equivalence test was therefore not satisfied.",
+      "required_correction": "Extract the smallest necessary production helpers and exercise those helpers directly. Do not duplicate the correction algorithm in test code. Restore full KKT testing with consistent projection residuals."
+    },
+    {
+      "id": "R32A-07",
+      "severity": "MAJOR",
+      "status": "RELEASE_BLOCKING",
+      "title": "Expected success status does not exist in the production diagnostic",
+      "finding": "The runtime manifest expects COUPLED_RESIDUAL_PASS_PENDING_INDEPENDENT_REVIEW. The actual diagnostic emits COUPLED_RESIDUAL_PASS, COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE or COUPLED_PASS_DIAGNOSTIC_PENDING_REVIEW. The expected manifest literal is not assigned by the committed diagnostic.",
+      "additional_context": "Stage D explicitly marks path-integrated work as unavailable, so a valid residual convergence result can legitimately terminate as COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE.",
+      "required_correction": "Align the exact wrapper status expectation with an actual supported Stage C terminal status. Preserve audit-incomplete convergence as a distinct measured outcome pending Decision B. Never classify Stage A/B-only termination or exit code zero as successful Stage C execution."
+    },
+    {
+      "id": "R32A-08",
+      "severity": "MAJOR",
+      "status": "CORRECTION_REQUIRED",
+      "title": "Incomplete finite guards and solve accounting",
+      "finding": "The inner loop increments linear_solves only after successful return from the factorization helper. Failed factorization attempts are not charged. Full backward error and linear residual finite checks are not explicit before acceptance. Successful correction factorizations are counted but the individual correction sequence is not adequately preserved in the numerical trace.",
+      "required_correction": "Charge each attempted factorization before invocation. Explicitly reject nonfinite matrix entries, residuals, directions, directional products and reduced/full error measures. Record actual attempted Newton iterations, selected branch adjustments, factorization attempts, failure details and backtracking counts."
+    },
+    {
+      "id": "R32A-09",
+      "severity": "MINOR",
+      "status": "CORRECTION_REQUIRED",
+      "title": "Stale owner authorization purpose",
+      "finding": "The operation-032 owner authorization now has the correct exclusive binding, Stage C scope and prohibition list. Its purpose field still describes operation 031.",
+      "required_correction": "Reconcile the purpose field with genuine successor-operation-specific owner consent. Preserve the old authorization record unchanged."
+    },
+    {
+      "id": "R32A-10",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "title": "Physical coupled equilibrium remains untested",
+      "finding": "The present evidence establishes implementation defects but does not establish that the physical increment-16 equilibrium is unattainable. No physical Stage C attempt has yet been reported.",
+      "required_action": "Resolve the identified defects and proceed to a single guarded physical experiment without reopening the accepted Stage A/B campaign."
+    }
+  ],
+  "next_instruction_to_antigravity": {
+    "instruction": "PREPARE_OPERATION_033_EXACT_STAGE_C_BINDING_AND_SELECTED_BRANCH_CLOSURE",
+    "operation_id": "METHOD-C-CASE3-STAGEC-SELECTED-BRANCH-BINDING-CLOSURE-20261212-033",
+    "executor": "Command Code",
+    "model": "Muse Ember 1.1 FREE",
+    "starting_commit": "9d111433b8a528c0172d403d6a64131525dade27",
+    "priority": "STOP_REPEATED_INCOMPLETE_QUALIFICATION_AND_RELEASE_ONE_EXECUTABLE_STAGE_C_PACKAGE",
+    "preparation_authorized": true,
+    "physical_execution_authorized": false,
+    "implementation_requirements": [
+      "Preserve the accepted physical residual and Jacobian assembly, Stage A/B verification, immutable H15 floor, reduced-space elimination, material parameters and target load.",
+      "Move the existing inner correction logic into a small callable production helper if necessary. The diagnostic and synthetic tests must invoke the same helper.",
+      "Correct directional_projection_deriv for strict lower, strict upper, interior, exact lower, exact upper and fixed branches.",
+      "Construct the complete selected-branch Jacobian corresponding to the actual corrected active set. Use it consistently for full linearized residual and backward-error verification.",
+      "Check exact-switch directional consistency after each recomputed coupled direction. Include the direction-consistent history contribution at encountered history switches.",
+      "Retain the existing maximum of 20 active-set resolutions per Newton iteration, explicit cycle detection and 200 total factorization-attempt cap.",
+      "Do not invent an alternative generalized derivative at strictly interior projection rows. Return a precise measured failure if no feasible admissible direction exists.",
+      "Apply the actual directional merit slope, finite feasible trials and Armijo globalization without clipping or multiplier refitting.",
+      "Charge failed and successful factorization attempts before invocation. Preserve last accepted state identities and actual attempted-iteration accounting.",
+      "Check simultaneous nonlinear convergence before attempting an unnecessary additional linear solve.",
+      "Use an executable operation-specific Stage C entry predicate shared by production and tests. Authenticate the exact successor manifest and prevent previous rejected operation identities from enabling Stage C.",
+      "Align supported actual terminal status, wrapper interpretation and owner authorization with the successor operation.",
+      "Verify the final committed raw bytes against the complete six-module runtime source inventory and eight immutable input bindings."
+    ],
+    "mandatory_production_path_tests": [
+      {
+        "id": "T33-01",
+        "requirement": "Evaluate the actual production entry predicate with the exact successor manifest environment. Verify authorized entry and rejection of missing, incorrect and historical rejected release tokens. Verify failed Stage A/B prevents entry."
+      },
+      {
+        "id": "T33-02",
+        "requirement": "Run the actual production active-set correction helper on deterministic lower and upper exact-switch blocking fixtures. The initial direction must genuinely block; a conditional test that permits an unblocked initial direction is insufficient. Verify actual recomputation and a feasible direction."
+      },
+      {
+        "id": "T33-03",
+        "requirement": "For a corrected active set with a nonzero reconstructed multiplier increment, verify complete J_selected*p+F residual and full backward error. Independently solve the complete selected-branch KKT system and compare all components. Confirm the original unadjusted Jacobian fails the corresponding comparison."
+      },
+      {
+        "id": "T33-04",
+        "requirement": "Compare the production projection directional derivative against actual one-sided projection residual differences for all six branch classes. Explicitly include strict-active rows and both signs of exact-switch directional motion."
+      },
+      {
+        "id": "T33-05",
+        "requirement": "Exercise an incompatible recomputed exact-switch direction and verify that the production correction helper resolves it or returns a precise bounded failure. Exercise a strict-interior blocker without relabeling it."
+      },
+      {
+        "id": "T33-06",
+        "requirement": "Exercise the actual production globalization and accepted-state tracking with a genuinely coupled nonlinear synthetic residual, rejected trials, finite checks, a failed factorization and a post-acceptance assembly failure. Verify correct accounting and preservation of the accepted state."
+      }
+    ],
+    "qualification": {
+      "test_file": "tests/unit/test_operation_033_stagec_selected_branch_binding.py",
+      "command": "python -m pytest -q tests/unit/test_operation_033_stagec_selected_branch_binding.py tests/unit/test_operation_032_pdas_blocking_release.py tests/unit/test_operation_031_reduced_space_pdas_newton.py tests/unit/test_operation_030_reduced_coordinate_fd_extraction.py tests/unit/test_operation_029_balanced_kdu_search.py",
+      "maximum_implementation_batches": 1,
+      "maximum_synthetic_invocations": 2,
+      "maximum_development_invocations": 1,
+      "maximum_final_consolidated_invocations": 1,
+      "maximum_concurrent_synthetic_suites": 1,
+      "maximum_cumulative_test_process_wall_seconds": 180,
+      "maximum_preparation_elapsed_seconds": 1800,
+      "automatic_retry": false,
+      "completion_gate": "The final consolidated qualification must pass at the exact proposed committed numerical source. Every mandatory production-path case must actually exercise its stated condition. Do not weaken assertions, change their scope or replace production-path tests with source-string checks to obtain a passing count."
+    },
+    "permitted_files": [
+      "scripts/validation/reduced_space_pdas_newton.py",
+      "scripts/validation/diagnose_1427568_consistent_coupled_newton.py: Stage C entry, selected-branch correction, globalization and accounting only",
+      "tests/unit/test_operation_033_stagec_selected_branch_binding.py",
+      "Existing operation-031/032 tests only where necessary to correct demonstrated test deficiencies",
+      "Minimal successor operation definition, release manifest, owner authorization and accounting records",
+      "Minimal exact-operation guarded-wrapper changes"
+    ],
+    "preparation_limits": {
+      "maximum_real_input_executions": 0,
+      "maximum_physical_stage_c_attempts": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138,
+      "registered_pbs_cap": 142
+    },
+    "prospective_physical_experiment_not_yet_authorized": {
+      "operation_id": "method_c_case3_local_stagec_20261212_033",
+      "attempt_id": "method_c_case3_local_stagec_20261212_033",
+      "entrypoint": "Invoke-Mode1LocalStageABFromManifest",
+      "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+      "input_directory": "D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013",
+      "output_directory": "D:\\Master thesis\\methodc-local-97f8c363f\\results\\validation\\stagec_20261212_033",
+      "donor_job": 1427568,
+      "donor_step": 3,
+      "donor_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "maximum_physical_attempts": 1,
+      "maximum_concurrent_physical_processes": 1,
+      "maximum_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_coupled_newton_iterations": 100,
+      "maximum_active_set_resolutions_per_iteration": 20,
+      "maximum_total_coupled_linear_solve_attempts": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_phase_preflight_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_stage_ab_reproductions_inside_attempt": 1,
+      "maximum_stage_c_nonlinear_attempts": 1,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false,
+      "authorization_condition": "Fresh matching Decision A and genuine exact-operation-specific owner authorization are mandatory before any physical invocation."
+    },
+    "preserved_scientific_thresholds": {
+      "simultaneous_nonlinear_residuals": "STRICTLY_BELOW_1e-12",
+      "production_stationarity": 1e-6,
+      "production_feasibility": 1e-7,
+      "finite_difference_relative_error": 1e-5,
+      "finite_difference_near_zero_absolute_error": 1e-9,
+      "minimum_admissible_h": 1e-6,
+      "maximum_admissible_h": 0.001,
+      "near_equality_fixed_classification_tolerance": 1e-14,
+      "phase_upper_bound": 1.0,
+      "projection_penalty": 1.0,
+      "reduced_linear_backward_error_maximum": 1e-10,
+      "full_selected_branch_linear_backward_error_maximum": 1e-10
+    },
+    "release_sequence": [
+      "Archive this REJECT response. Preserve operation 032, both consumed synthetic invocations and all existing committed records.",
+      "Perform one read-only mathematical inspection with the existing Aider auditor if useful. Keep Command Code as sole implementation writer.",
+      "Implement only the demonstrated corrections in one focused batch.",
+      "Execute the bounded synthetic qualification and preserve actual output, invocation accounting and runtime.",
+      "Commit the final numerical source before creating its release metadata.",
+      "Retrieve or inspect the committed raw numerical bytes and recompute every required SHA-256. Do not use a hash calculated from different uncommitted workspace contents.",
+      "Compare the actual committed source activation predicate with the exact proposed manifest environment.",
+      "Compare the actual diagnostic terminal status literals with the wrapper's expected outcome.",
+      "Verify complete source and input inventories, correct operation identity, genuine owner authorization, fresh unused reservation and fail-closed wrapper binding.",
+      "Leave the future APPROVE response hash unbound until a genuine matching Decision A exists.",
+      "Commit and push only scoped paths. Preserve unrelated dirty files and the frozen UEL.",
+      "Submit exactly one new commit-pinned Decision A handoff for operation 033.",
+      "Do not execute the real-input Stage C experiment during preparation."
+    ],
+    "stop_conditions": [
+      "Any numerical-source hash mismatch remains.",
+      "The exact proposed release environment fails the production mode predicate.",
+      "The actual production blocking-resolution regression does not pass.",
+      "Any required full selected-branch linearized residual or backward-error check fails.",
+      "Final consolidated qualification fails or does not exercise the required production paths.",
+      "The correction requires modifying the accepted physical residual or analytical Jacobian formulation.",
+      "Genuine operation-specific owner authorization cannot be established.",
+      "Preparation reaches its registered limits or executor availability prevents continuation."
+    ]
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the existing reduced-space PDAS correction can produce a feasible direction that satisfies the actual selected generalized Jacobian, correct directional merit slope and exact Stage C execution binding.",
+    "expected_numerical_result": "One bounded operation 033 correction batch producing an exactly authenticated numerical source, passing production-path selected-branch and blocking-resolution tests, consistent runtime activation and terminal status bindings, followed by a fresh Decision A request for one guarded physical coupled-equilibrium attempt.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_reviewer_position": "REJECT the exact operation-032 release. The source hash mismatch and activation-token mismatch alone are decisive release blockers. The adjusted active-set Jacobian inconsistency and incorrect strict-active projection derivatives are additional substantive defects. Do not spend the physical attempt on a package that cannot enter Stage C as registered. Retain the successful operation-030 physical Jacobian evidence and the correct reduced-space elimination. Focus exclusively on making the existing solver executable and mathematically consistent. No further Jacobian-verification campaign, physical Stage C execution, Abaqus invocation or PBS submission is authorized by this response."
+}
