@@ -1,0 +1,32 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-20261212-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Preparation review: parallel orchestration state machine (separate branch, no execution)",
+  "commit_sha": "c0548d87d04336d24230782822165336d45c3528",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), preparation writer only.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "N/A preparation: whether dual 1e-10 gate orchestration + rollback semantics are correctly specified before any M2-M4 execution.",
+    "expected_numerical_result": "Review of preparation artifacts only; zero execution authorized by this scope.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/c0548d87d04336d24230782822165336d45c3528/project_coordination/parallel_orchestration_prep/cycle_orchestration.py", "repository_path": "project_coordination/parallel_orchestration_prep/cycle_orchestration.py", "sha256": "28FF690DCEE65DBF26B1CCE736F051D5DA124B2470471653F960238F4F230274"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/c0548d87d04336d24230782822165336d45c3528/project_coordination/parallel_orchestration_prep/PREPARATION_RECORD.md", "repository_path": "project_coordination/parallel_orchestration_prep/PREPARATION_RECORD.md", "sha256": "8E749A095F6102F9B750F9E975199453DD04144F02F98BB62AD308CE49289CBC"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/c0548d87d04336d24230782822165336d45c3528/tests/unit/test_parallel_orchestration_prep.py", "repository_path": "tests/unit/test_parallel_orchestration_prep.py", "sha256": "E2B75FE5CD98EED3C6D438816E5EC8261421D4110C09798F322B0348ED486903"}
+  ],
+  "prior_review": "Active RELEASE10E Decision B APPROVE C4980DEF (identity-aligned successor executed separately; see record). This prep does not modify it.",
+  "results": "Separate worktree/branch prep only (parent a8730e305). Dual-gate (R_combined<=1e-10 pre-remesh + post-reequilibration) state machine with rollback/diagnose/review fail transitions and no invalid-commit path; per-cycle record schema; 6 mock tests PASS 0.39s (pass cycle, fwd-gate rollback, reequil rollback, audit rollback, hash-mismatch stop, 3-cycle sequence); M2 checklist; M3-M4 plan; PDAS contingency order; HPC concurrency (proposed only). Read-only active-attempt facts: _r10f TERMINAL HISTORICAL PASS / forward SHARED_OUTER_NATURAL_EXHAUSTION 100 trace, Cauchy 67, PDAS applied 0. Zero PBS/Abaqus/HPC/assemblies/qualification consumption. Request preparation review only; no M2-M7 execution, no merge. (C) NOT_REQUESTED/OPEN.",
+  "request": "Review preparation artifacts; rule on orchestration specification adequacy. No execution authorized. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
