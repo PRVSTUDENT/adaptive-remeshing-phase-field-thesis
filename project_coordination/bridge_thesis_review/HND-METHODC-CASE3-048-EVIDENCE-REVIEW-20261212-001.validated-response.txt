@@ -1,0 +1,674 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-048-EVIDENCE-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-048-IDENTITY-CORRECTED-TOLERANCE-CONTINUATION",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "APPROVE Decision B for the genuine bounded partial experimental result. Operation 048 represents substantive numerical progress beyond the previous identity and solver failures. Experimental Stage C actually executed, the historical target passed all three repeatability evaluations at 1e-10, the candidate passed audit-time residual reassembly and the recorded seven-residual physical audit, and the historical experimental state was accepted and exported. Both the main evidence JSON and the accepted historical NPZ snapshot have been independently retrieved from GitHub and their raw-byte SHA-256 digests recomputed successfully. The meaningful forward target was not accepted. However, the forward solver did NOT fail because of backtracking exhaustion, a non-descent direction or exhaustion of the registered global computational budget. All 20 attempted Gauss-Newton correction iterations accepted nonlinear merit-decreasing updates. The actual stopping mechanism was the experimental driver's hardcoded 20-correction loop limit at line 1448. The forward initialization also imposed the new prescribed displacement without first re-equilibrating the free mechanical degrees of freedom, producing a mechanical residual of approximately 0.02535. These are concrete and actionable findings. Do not freeze the research solely because Operation 048 did not reach its forward target. Immediately complete the missing historical-snapshot postprocessing and prepare one narrowly scoped forward-continuation improvement based on a mechanically equilibrated predictor and the existing registered numerical-work limits. No further generalized solver development is justified. No additional physical execution is authorized by this Decision B; a new distinct experiment requires fresh explicit owner authorization and Decision A.",
+  "reviewed_commits": {
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "previous_corrected_numerical_package": "19c89cd2614e6ea2e8df98d9b0bc5de615b35719",
+    "operation_047_terminal_failure": "a022020451d3261807ae9459b9214eb34e5ed436",
+    "operation_048_release2_numerical_package": "f0d9bf9371a3861472457e7a44ddf3ee1279e368",
+    "operation_048_release2_metadata": "56ad13a106e4b2c2c7200fca1f8a399e5d88dccb",
+    "operation_048_physical_evidence": "8a9fd5616641c7018f6033456cc768a8f134b10a",
+    "independently_verified_branch_head": "8a9fd5616641c7018f6033456cc768a8f134b10a",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "branch_comparison": "IDENTICAL_TO_REQUEST_COMMIT",
+    "release2_metadata_to_evidence_comparison": {
+      "commits_ahead": 2,
+      "runtime_python_source_changes": 0,
+      "qualification_test_source_changes": 0,
+      "execution_wrapper_changes_present": true,
+      "physical_evidence_added": true,
+      "historical_experimental_snapshot_added": true
+    }
+  },
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "NOT_REQUESTED",
+      "additional_authorized_physical_attempts": 0,
+      "additional_authorized_synthetic_invocations": 0,
+      "additional_authorized_abaqus_invocations": 0,
+      "additional_authorized_pbs_submissions": 0,
+      "reason": "The Operation 048 allocation has been consumed. This evidence acceptance does not restore its reservation or authorize another physical execution."
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "APPROVE",
+      "acceptance_scope": "BOUNDED_PARTIAL_EXPERIMENTAL_RESULT",
+      "accepted_terminal_status": "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS",
+      "historical_experimental_residual_acceptance": "VERIFIED_FROM_AUTHENTIC_EXECUTION_RECORD",
+      "historical_recorded_physical_audit": "PASS",
+      "historical_snapshot_raw_byte_authentication": "PASS",
+      "independent_snapshot_field_postprocessing": "PENDING",
+      "historical_strict_1e-12_acceptance": false,
+      "forward_experimental_acceptance": false,
+      "forward_nonlinear_merit_reduction": true,
+      "forward_solver_backtracking_exhaustion": false,
+      "forward_crack_propagation_established": false,
+      "production_restart_accepted": false,
+      "full_energy_balance_established": false,
+      "complete_remeshing_cycle_established": false
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "status": "OPEN",
+      "reason": "The accepted historical experimental state is a significant partial result, but meaningful forward-load equilibrium, independently verified crack extension and multiple incremental remeshing cycles remain unestablished."
+    }
+  },
+  "findings": [
+    {
+      "id": "R48EVID-01",
+      "severity": "MAJOR",
+      "status": "AUTHENTIC_PHYSICAL_EVIDENCE_INDEPENDENTLY_VERIFIED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "main_evidence": {
+        "path": "results/validation/evidence_stagec_20261212_048_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+        "git_blob_sha": "17f292d8d834f170c2318758ea370e6e4339df5e",
+        "raw_byte_count": 1504493,
+        "declared_sha256": "8FF38F793454C560FA95BD69703AAE96320C078C2E6C2CE67ACD7371F7C0002E",
+        "independently_recomputed_sha256": "8FF38F793454C560FA95BD69703AAE96320C078C2E6C2CE67ACD7371F7C0002E",
+        "hash_match": true
+      },
+      "historical_snapshot": {
+        "path": "results/validation/evidence_stagec_20261212_048_guarded/experimental_historical_increment16_DIAGNOSTIC_ONLY.npz",
+        "git_blob_sha": "6bbde4770e6b115be64bfb8202d0485188a232dc",
+        "raw_byte_count": 832198,
+        "declared_sha256": "9901DA271F0616262D29C338021B6EFA2416EC0CB80BA51E8CD2BFE272949EBC",
+        "independently_recomputed_sha256": "9901DA271F0616262D29C338021B6EFA2416EC0CB80BA51E8CD2BFE272949EBC",
+        "hash_match": true,
+        "verified_archive_members": [
+          "load_state.npy",
+          "target_u2_mm.npy",
+          "displacement.npy",
+          "damage.npy",
+          "multiplier.npy",
+          "candidate_history_q.npy",
+          "candidate_history_t.npy",
+          "lower_bounds_full.npy",
+          "upper_bounds_reduced.npy",
+          "previous_damage_full.npy"
+        ]
+      },
+      "assessment": "Both primary artifacts are genuinely published and match the declared hashes. The NPZ contains the expected state-field archive members. Its compressed numerical arrays have not yet been independently decoded and scientifically postprocessed. Byte authentication and scientific field validation remain distinct."
+    },
+    {
+      "id": "R48EVID-02",
+      "severity": "MAJOR",
+      "status": "EXPERIMENTAL_STAGE_C_ENTRY_ESTABLISHED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "artifact": "results/validation/evidence_stagec_20261212_048_guarded/stage_c_progress_journal.jsonl",
+      "verified_git_blob_sha": "e82429731be4f0a67904e1d32a2b8c439121c7af",
+      "verified_entry": {
+        "operation_id": "method_c_case3_local_stagec_20261212_048",
+        "review_id": "HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE2-20261212-001",
+        "release_token": "OP048_AUTHENTICATED_RELEASE",
+        "launch_elapsed_seconds": 55.36412230000133
+      },
+      "assessment": "The previous deterministic identity blocker has actually been passed. Unlike Operation 047, Operation 048 reached the experimental physical calculations. The historical and forward load-state evaluations are present in the committed journal."
+    },
+    {
+      "id": "R48EVID-03",
+      "severity": "MAJOR",
+      "status": "HISTORICAL_EXPERIMENTAL_TOLERANCE_ACCEPTANCE_ESTABLISHED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "historical_target_u2_mm": 0.04625080951092959,
+      "repeatability_evaluations_completed": 3,
+      "repeatability_evaluations_passed_at_1e-10": 3,
+      "identical_residuals_across_all_three_evaluations": {
+        "mechanical_inf": 6.003444269486735e-15,
+        "phase_stationarity_inf": 1.830975343364839e-12,
+        "projection_inf": 9.999956073472867e-11,
+        "combined_inf": 9.999956073472867e-11
+      },
+      "tolerance_classification": {
+        "1e-12": false,
+        "1e-11": false,
+        "1e-10": true
+      },
+      "margin_below_experimental_threshold": 4.3926527133e-16,
+      "audit_time_reassembly_pass": true,
+      "historical_state_accepted": true,
+      "historical_Gauss_Newton_corrections_required": 0,
+      "assessment": "The earlier retrospective tolerance classification is now demonstrated through actual registered repeated evaluations and candidate reassembly. The initial hypothesis that 1e-10 can accept the historical near-equilibrium state is supported. This does not establish that the same threshold is sufficient for meaningful forward continuation."
+    },
+    {
+      "id": "R48EVID-04",
+      "severity": "MAJOR",
+      "status": "HISTORICAL_RECORDED_PHYSICAL_AUDIT_PASSED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "verified_recorded_values": {
+        "reaction_force_kN": 3.0633873260802567,
+        "sum_upper_reaction_force_kN": 3.0633873260802553,
+        "maximum_free_mechanical_residual_kN": 1.2712053631958042e-14,
+        "maximum_dirichlet_reaction_residual_kN": 2.789435349370706e-15,
+        "rp_coupling_residual_kN": 1.3322676295501878e-15,
+        "mpc_kinematic_error_mm": 0,
+        "global_force_balance_kN": 1.3322676295501878e-15,
+        "phase_stationarity_inf_kNmm": 1.830977115331295e-12,
+        "projection_inf_kNmm": 9.999956073472867e-11,
+        "feasibility_violation": 0,
+        "minimum_damage": 2.823041192304355e-24,
+        "maximum_damage": 1,
+        "nodes_below_zero_damage": 0,
+        "nodes_above_unit_damage": 0,
+        "minimum_damage_change_vs_raw_donor": 0,
+        "maximum_damage_change_vs_raw_donor": 1.8816059821347153e-12,
+        "elastic_energy_kNmm": 0.07084207183836691,
+        "fracture_energy_kNmm": 0.014898427381153784,
+        "total_energy_kNmm": 0.08574049921952069,
+        "history_integration_point_count": 42410,
+        "audit_pass": true,
+        "external_work_evidence_complete": false
+      },
+      "assessment": "This is substantial recorded physical evidence: equilibrium, admissible damage, nonnegative damage evolution, reaction force and endpoint energies are available for the historical experimental candidate. However, absolute force and energy values alone do not independently establish continuity relative to the authentic donor. Complete donor-relative comparisons and independent snapshot reconstruction before claiming full transfer consistency."
+    },
+    {
+      "id": "R48EVID-05",
+      "severity": "MAJOR",
+      "status": "PROJECTION_RESIDUAL_ORIGIN_CLARIFIED",
+      "evidence_status": "DIRECTLY_VERIFIED_WITH_INFERENCE",
+      "verified_projection_decomposition": {
+        "raw_donor": 9.999956418482725e-11,
+        "clipped_donor_copied_lambda": 9.999956418482725e-11,
+        "historical_reequilibrated_state": 9.999956073472867e-11,
+        "forward_initial_predictor": 9.999956073472867e-11
+      },
+      "assessment": "The approximately 1e-10 complementarity discrepancy already exists in the donor initialization. It is not created by the tiny historical displacement increment. The evidence supports interpreting the strict historical residual failure primarily as an inherited projection-residual limitation. Avoid attributing it to physical crack-growth instability."
+    },
+    {
+      "id": "R48EVID-06",
+      "severity": "MAJOR",
+      "status": "FORWARD_INITIALIZATION_PRODUCES_LARGE_MECHANICAL_IMBALANCE",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "forward_target_u2_mm": 0.04635080946092959,
+      "historical_to_forward_increment_mm": 9.999995e-5,
+      "forward_initial_residuals": {
+        "mechanical_inf": 0.025349300175965477,
+        "phase_stationarity_inf": 1.524315327823703e-5,
+        "projection_inf": 9.999956073472867e-11,
+        "combined_inf": 0.025349300175965477
+      },
+      "source_artifact": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "source_lines": "1418-1429",
+      "source_behavior": "The driver scatters the previously accepted reduced state, imposes the new prescribed displacement and immediately assembles the coupled residual. It does not first solve the free mechanical equilibrium problem at the new load with damage held fixed.",
+      "assessment": "The dominant initial forward residual is mechanical rather than projection. This is consistent with the boundary-displacement jump applied to the preceding displacement field. A mechanically equilibrated predictor at the new target is a justified next hypothesis because the existing mechanical component solver has already demonstrated near-machine-precision equilibrium on this benchmark.",
+      "important_limitation": "It is not yet demonstrated that mechanical re-equilibration alone resolves the coupled forward problem. The phase and complementarity residuals must still be independently evaluated, and a coupled solve may remain necessary."
+    },
+    {
+      "id": "R48EVID-07",
+      "severity": "MAJOR",
+      "status": "FORWARD_GAUSS_NEWTON_ACTUAL_NONLINEAR_PROGRESS_ESTABLISHED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "verified_forward_correction_statistics": {
+        "coupled_correction_iterations": 20,
+        "accepted_nonlinear_correction_updates": 20,
+        "rejected_final_load_states": 1,
+        "accepted_forward_load_states": 0,
+        "total_backtracking_candidates": 27,
+        "first_iteration_candidates": 8,
+        "first_iteration_model_invalid_candidates": 7,
+        "first_iteration_accepted_alpha": 0.0078125,
+        "first_iteration_model_decrease_upper_endpoint": 0.014370957749451872,
+        "subsequent_accepted_full_steps": 19,
+        "first_accepted_actual_merit": 0.003922552523566645,
+        "second_accepted_actual_merit": 0.00003507545110131895,
+        "last_accepted_actual_merit": 0.0000016362549119288683,
+        "last_directional_slope": -1.0030163288480971e-7,
+        "last_selected_model_residual_inf": 0.00012574969662654592,
+        "last_subproblem_status": 3,
+        "last_subproblem_operator_evaluations": 204,
+        "total_recorded_operator_evaluations": 6140
+      },
+      "derived_interpretation": {
+        "merit_reduction_between_first_and_last_accepted_corrections_percent_approx": 99.9583,
+        "last_accepted_residual_l2_norm_approx": 0.001809,
+        "residual_inf_lower_bound_from_47068_components_approx": 8.34e-6,
+        "experimental_threshold": 1e-10
+      },
+      "assessment": "Unlike Operation 042, the bounded Gauss-Newton algorithm generated useful forward directions and accepted actual nonlinear residual reductions. All 20 corrections were accepted by the line search. The final candidate nevertheless remained substantially outside the experimental tolerance. The approximate lower bound on its infinity norm follows from the actual unscaled merit definition m=0.5*F^T*F and the established coupled residual dimension; it is not a measured final infinity norm.",
+      "required_reporting_correction": "Distinguish 20 internally accepted nonlinear solver updates from zero accepted forward load states. Saying that there were no accepted forward updates is misleading unless explicitly referring to accepted load-state commits."
+    },
+    {
+      "id": "R48EVID-08",
+      "severity": "CRITICAL",
+      "status": "ACTUAL_FORWARD_STOPPING_MECHANISM_IDENTIFIED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source_artifact": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "source_lines": "1442-1568",
+      "actual_correction_loop": "for _cit in range(1, 21):",
+      "registered_outer_iteration_budget": 100,
+      "actual_local_correction_iteration_cap": 20,
+      "observed_corrections": 20,
+      "observed_termination_classification": "LOCAL_EXPERIMENTAL_CORRECTION_ITERATION_CAP_REACHED_WITHOUT_TOLERANCE_ACCEPTANCE",
+      "not_observed": [
+        "Backtracking exhaustion.",
+        "A rejected nonlinear correction at the twentieth iteration.",
+        "Non-descent terminal direction.",
+        "Exhaustion of the registered 200-subproblem budget.",
+        "Exhaustion of the registered 2000-assembly budget.",
+        "Exhaustion of the registered 1000-trial budget.",
+        "Exhaustion of the 1800-second physical wall-clock allowance."
+      ],
+      "assessment": "The executor's general statement that bounded corrections failed is correct but insufficiently precise. The experiment stopped because the experimental branch has a separate hardcoded 20-iteration limit, despite the larger registered global numerical-work limits. This is not a demonstrated mathematical dead end.",
+      "important_limitation": "Simply increasing the number of correction iterations is not guaranteed to establish convergence. The merit reduction becomes much slower after the first few iterations. A better initial predictor and correct shared-budget enforcement are preferable to an unstructured increase in iterations."
+    },
+    {
+      "id": "R48EVID-09",
+      "severity": "MAJOR",
+      "status": "FINAL_FORWARD_RESIDUAL_BLOCK_EVIDENCE_INCOMPLETE",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source_lines": "1547-1565",
+      "finding": "The driver recomputes the corrected candidate residual classifications after each accepted update, but does not publish those complete blockwise classifications in the correction trace. Final three-evaluation repeatability is performed only if the correction already meets the experimental threshold.",
+      "verified_forward_evidence": {
+        "initial_three_repeatability_evaluations": "ALL_FAILED",
+        "final_candidate_three_repeatability_evaluations": "NOT_REACHED",
+        "forward_physical_audit": "NOT_REACHED",
+        "forward_candidate_accepted": false,
+        "forward_state_rolled_back": true
+      },
+      "assessment": "Do not describe the result as a failed final repeatability test or a failed forward physical audit. The correction loop exhausted its local iteration cap without reaching the prerequisite residual threshold, so those later gates were not executed.",
+      "required_successor_evidence": [
+        "Record the complete mechanical, phase, projection and combined residual norms after every accepted correction.",
+        "Record the precise terminal correction-loop exit reason.",
+        "Record the final candidate classification before rollback.",
+        "Keep final repeatability and physical audit as separate conditional stages."
+      ]
+    },
+    {
+      "id": "R48EVID-10",
+      "severity": "MAJOR",
+      "status": "FORWARD_ROLLBACK_AND_HISTORICAL_SNAPSHOT_PRESERVED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "verified_properties": {
+        "historical_snapshot_exists": true,
+        "forward_state_accepted": false,
+        "forward_state_rolled_back": true,
+        "committed_history_H15_immutable_final": true,
+        "immutable_inputs_unchanged_final": true,
+        "forward_crack_propagation_established": false
+      },
+      "assessment": "The accepted historical state remains available as a diagnostic-only artifact. The failed forward candidate was not committed. Do not export it as a valid restart, accepted load state or crack-growth result. Preserve the existing prohibition on production restart from experimental arrays."
+    },
+    {
+      "id": "R48EVID-11",
+      "severity": "MAJOR",
+      "status": "SNAPSHOT_POSTPROCESSING_REQUIRED_FOR_COMPLETE_HISTORICAL_SCIENTIFIC_ACCEPTANCE",
+      "evidence_status": "DIRECTLY_VERIFIED_ARTIFACT_AND_SOURCE_INSPECTION",
+      "finding": "The historical NPZ snapshot is independently byte-authenticated, but no independently reconstructed candidate-specific mesh/damage visualization, donor-relative reaction and energy comparison or history-increment analysis was included in the evidence commit.",
+      "snapshot_lifecycle_caution": "The source at lines 1638-1655 advances experimental lower bounds before writing lower_bounds_full into the snapshot. The saved candidate_history arrays are the candidate-updated history. These are not necessarily identical to the incoming history floors and bounds used in every pre-acceptance residual assembly.",
+      "required_postprocessing": [
+        "Use the authenticated historical NPZ, authentic donor fields and original physical model.",
+        "Recover the actual pre-acceptance history floors and damage bounds where required for exact residual reproduction.",
+        "Do not silently substitute post-acceptance bounds for the original incoming bounds.",
+        "Reconstruct candidate-specific force and energy quantities with exact provenance.",
+        "Calculate damage and history changes relative to the authentic preceding donor.",
+        "Generate candidate-specific mesh and damage visualizations.",
+        "Compare crack-tip and connected damaged-region metrics at the historical load state.",
+        "Label unrecoverable provenance or missing quantities explicitly."
+      ],
+      "assessment": "Approve the bounded execution record now, including the recorded historical acceptance, but retain the outstanding independent field-validation requirements. Do not claim that snapshot byte authentication alone establishes all physical fields or complete transfer consistency."
+    },
+    {
+      "id": "R48EVID-12",
+      "severity": "MINOR",
+      "status": "EXECUTION_ACCOUNTING_AND_TERMINAL_STATUS_RECONCILED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "verified_statistics": {
+        "qualification_result": "29 passed in 1.89s",
+        "qualification_invocations_consumed": 1,
+        "cumulative_synthetic_invocations": 10,
+        "physical_attempts_consumed": 1,
+        "physical_elapsed_seconds": 89.06188829999883,
+        "physical_cpu_seconds": 89.390625,
+        "wrapper_process_duration_seconds": 90.545997,
+        "total_assembly_calls": 189,
+        "total_coupled_subproblems": 20,
+        "total_backtracking_candidates": 27,
+        "preflight_solves": 2,
+        "main_newton_iterations_used_field": 0,
+        "actual_experimental_correction_iterations": 20,
+        "additional_pbs_submissions": 0,
+        "cumulative_pbs_submissions": 138,
+        "pbs_submission_cap": 142
+      },
+      "resource_utilization_relative_to_registered_physical_limits_percent": {
+        "walltime_approx": 4.95,
+        "assemblies": 9.45,
+        "subproblems": 10,
+        "backtracking_candidates": 2.7
+      },
+      "assessment": "The zero-valued common Newton iteration count refers to the strict trace accounting and does not represent zero experimental corrections. Preserve the original evidence but report 20 actual experimental corrections in supplementary accounting. The limited resource use confirms that the forward attempt terminated before exhausting its global work budget."
+    },
+    {
+      "id": "R48EVID-13",
+      "severity": "MAJOR",
+      "status": "PARTIAL_SCIENTIFIC_RESULT_DISTINCT_FROM_WRAPPER_SUCCESS",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "terminal_wrapper_record": {
+        "scientific_status": "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS",
+        "expected_scientific_status": "EXPERIMENTAL_FORWARD_TARGET_REACHED",
+        "binding_authenticated": false,
+        "failure_reason": "EVIDENCE_STATUS_NONPASSING",
+        "process_exit_code": 0,
+        "process_timed_out": false,
+        "owner_authorized": true,
+        "dispatcher_attested": false,
+        "reservation_state": "TERMINAL"
+      },
+      "assessment": "The registered overall success criterion required forward acceptance. The wrapper correctly reports a nonpassing overall result because only the historical state was accepted. This does not invalidate the independently authenticated partial scientific evidence. Do not rewrite the wrapper verdict into full success."
+    },
+    {
+      "id": "R48EVID-14",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "NEXT_HYPOTHESIS_SUPPORTED_BY_MEASURED_FORWARD_BEHAVIOR",
+      "evidence_status": "INFERRED",
+      "finding": "A mechanically equilibrated forward predictor may substantially reduce the dominant initial mechanical imbalance and avoid using the coupled least-squares solver to resolve a displacement-field initialization error. Subsequent phase/history consistency and coupled equilibrium remain genuine scientific questions.",
+      "assessment": "Reuse the qualified component solvers and corrected bounded Gauss-Newton implementation. Do not replace the residual formulation, introduce a new active-set algorithm, relax the tolerance further or launch another generalized trust-region development campaign."
+    }
+  ],
+  "scientific_progress_assessment": {
+    "previous_state": "Historical tolerance acceptance was retrospective and the intended forward experimental continuation had not executed.",
+    "current_state": "Historical experimental acceptance is demonstrated by actual repeated evaluations, audit-time reassembly and a recorded physical audit. The corresponding historical snapshot is independently byte-authenticated. The forward solver also demonstrates useful nonlinear merit reduction, although the forward load state remains unaccepted.",
+    "established": [
+      "Successful executable Stage C entry.",
+      "Actual historical 1e-10 experimental acceptance.",
+      "Recorded historical seven-residual physical audit passage.",
+      "Published and independently byte-authenticated historical state.",
+      "Twenty accepted nonlinear forward correction updates.",
+      "Correct rollback following rejected forward load state."
+    ],
+    "not_established": [
+      "Strict historical convergence at 1e-12.",
+      "Independent donor-relative force and energy continuity from decoded snapshot arrays.",
+      "Accepted meaningful forward load state.",
+      "Forward crack propagation.",
+      "Full incremental adaptive remeshing and state-transfer cycle.",
+      "Multiple accepted adaptive remeshing cycles."
+    ],
+    "recommended_campaign_disposition": "CONTINUE_ONE_TARGETED_PREPARATION_OPERATION",
+    "freeze_recommendation": "Do not freeze immediately solely because of the present result. Complete the scientifically valuable historical evidence and prepare one targeted forward-initialization improvement. If meaningful continuation cannot be established within the remaining research window, freeze with Method C OPEN and report the authenticated partial result."
+  },
+  "next_instruction_to_antigravity": {
+    "action": "DIAGNOSE",
+    "instruction": "Do not stop merely because Decision B has completed. Preserve Operation 048 and immediately undertake one bounded Operation 049 preparation addressing the actual measured forward-load limitation. First complete the missing historical snapshot evidence, then prepare a mechanically equilibrated forward predictor using the existing qualified mechanical component solver and the unchanged coupled correction algorithm. Correct the hidden local 20-correction cap so that any future experiment uses an explicitly declared shared iteration budget within the existing registered global limits. No additional physical solve or qualification invocation is authorized at this stage.",
+    "operation_name": "METHOD-C-CASE3-049-HISTORICAL-EVIDENCE-AND-FORWARD-PREDICTOR-PREPARATION",
+    "suggested_operation_id": "method_c_case3_local_stagec_20261212_049",
+    "maximum_preparation_operations": 1,
+    "maximum_preparation_wall_seconds": 1800,
+    "inputs": [
+      "Operation 048 evidence commit 8a9fd5616641c7018f6033456cc768a8f134b10a.",
+      "Operation 048 qualified numerical package f0d9bf9371a3861472457e7a44ddf3ee1279e368.",
+      "Authenticated historical snapshot SHA-256 9901DA271F0616262D29C338021B6EFA2416EC0CB80BA51E8CD2BFE272949EBC.",
+      "Authenticated main evidence SHA-256 8FF38F793454C560FA95BD69703AAE96320C078C2E6C2CE67ACD7371F7C0002E.",
+      "Authentic original donor state and existing immutable physical inputs.",
+      "Existing qualified mechanical component solver.",
+      "Existing physical audit implementation.",
+      "This matching independent Decision B."
+    ],
+    "execution_sequence": [
+      {
+        "step": 1,
+        "name": "Preserve and reconcile Operation 048",
+        "requirements": [
+          "Preserve the TERMINAL reservation and original evidence.",
+          "Record 20 accepted nonlinear correction updates but zero accepted forward load states.",
+          "Record 20-correction local iteration-cap exhaustion as the actual forward stopping mechanism.",
+          "Record that final forward repeatability and forward physical audit were not reached.",
+          "Record the qualification and physical execution allocations as consumed.",
+          "Preserve cumulative synthetic invocations at 10 and PBS usage at 138/142."
+        ],
+        "completion_check": "A concise supplementary scientific interpretation record accurately describes the measured result without rewriting the original evidence."
+      },
+      {
+        "step": 2,
+        "name": "Complete authenticated historical candidate postprocessing",
+        "requirements": [
+          "Decode the authentic historical NPZ fields.",
+          "Recompute and verify the snapshot SHA-256.",
+          "Compare displacement, damage, multiplier and history with the authentic original donor.",
+          "Report minimum and maximum damage increments, negative-increment counts and damage feasibility.",
+          "Report minimum and maximum history increments and negative-increment counts relative to H15.",
+          "Authenticate the donor reaction-force and energy reference quantities.",
+          "Use existing recorded historical force and energy audit values for donor-relative comparisons where provenance permits.",
+          "Calculate the reaction-force and total-energy percentage differences.",
+          "Generate historical candidate-specific mesh and damage figures.",
+          "Measure historical crack-tip and connected damaged-region quantities.",
+          "Publish a supplementary snapshot evidence manifest.",
+          "Distinguish incoming residual-audit bounds from post-acceptance saved bounds."
+        ],
+        "permitted_execution": "Deterministic offline array decoding, hash verification, comparison and visualization using already available recorded results and immutable input data.",
+        "maximum_new_equilibrium_solves": 0,
+        "maximum_new_coupled_assemblies": 0,
+        "completion_check": "The historical experimental candidate has authenticated field-level evidence and thesis-ready figures, or each remaining unavailable quantity is explicitly classified MISSING.",
+        "limitation": "If independent force or energy reconstruction requires a new physical assembly beyond deterministic postprocessing, register that requirement for later explicit authorization rather than performing it under this Decision B."
+      },
+      {
+        "step": 3,
+        "name": "Prepare a mechanically equilibrated forward predictor",
+        "requirements": [
+          "Reuse the existing qualified fixed-damage mechanical equilibrium solver.",
+          "Preserve the original historical and forward target displacements.",
+          "Reproduce the historical experimental acceptance from the original authenticated donor during any future authorized execution.",
+          "At the forward target, retain the accepted historical damage and multiplier as the initial phase-state predictor.",
+          "Impose the exact new prescribed displacement.",
+          "Solve for free mechanical degrees of freedom while holding damage fixed.",
+          "Verify exact boundary and coupling constraints.",
+          "Evaluate the full coupled residual using the correct experimental history floors and damage bounds.",
+          "Report residual classifications before and after the mechanical predictor.",
+          "If the complete coupled residual still fails, use the existing bounded Gauss-Newton correction algorithm.",
+          "Do not accept a mechanically equilibrated state unless its phase and projection conditions also pass.",
+          "Do not advance committed history or damage lower bounds during an unaccepted predictor."
+        ],
+        "scientific_hypothesis": "Removing the avoidable mechanical initialization imbalance may improve coupled forward convergence without changing constitutive equations or convergence thresholds.",
+        "maximum_execution_during_preparation": 0,
+        "completion_check": "A minimal source-level implementation plan or patch demonstrates the mechanically equilibrated predictor and its exact relationship to the existing residual, history and acceptance gates."
+      },
+      {
+        "step": 4,
+        "name": "Reconcile local correction limits with the existing global budget",
+        "requirements": [
+          "Identify and remove the undocumented hardcoded experimental 20-correction ceiling from the proposed successor.",
+          "Replace it with an explicitly declared, prospectively bounded correction allowance within the existing registered global maximum of 100 outer iterations.",
+          "Maintain one shared outer-iteration counter across both load states.",
+          "Maintain shared assembly, subproblem, backtracking and wall-clock counters.",
+          "Do not enlarge the existing registered global computational budgets.",
+          "Count additional mechanical-predictor work prospectively within the declared shared resource limits.",
+          "Record complete residual blocks and classifications after every accepted nonlinear correction.",
+          "Record a specific terminal correction-loop exit reason and final candidate residual classification.",
+          "Preserve final three-evaluation repeatability, audit-time reassembly and physical audit."
+        ],
+        "assessment": "This addresses the actual stopping mechanism and an evidence-publication gap. It is not permission to increase solver budgets indefinitely. The proposed correction must preserve the already established numerical acceptance mathematics.",
+        "completion_check": "The proposed successor has no hidden 20-iteration termination condition conflicting with the registered shared iteration budget."
+      },
+      {
+        "step": 5,
+        "name": "Prepare one consolidated successor release and identity verification",
+        "requirements": [
+          "Use a distinct Operation 049 operation ID, attempt ID, output directory and reservation.",
+          "Preserve consumed Operations 047 and 048.",
+          "Use a single explicit trusted runtime identity mapping.",
+          "Verify the actual shared identity predicate accepts the exact proposed successor token.",
+          "Verify the actual diagnostic token map and manifest environment agree.",
+          "Verify both actual wrapper operation-routing lists.",
+          "Verify the actual operation definition and expected terminal scientific status.",
+          "Verify all affected source hashes and immutable input bindings.",
+          "Prepare an actual-artifact identity regression rather than another test using only duplicated constants.",
+          "Do not modify unrelated numerical algorithms.",
+          "Do not execute the prepared tests or physical diagnostic under this Decision B."
+        ],
+        "completion_check": "The successor package is internally consistent and avoids the exact identity failures previously encountered in Operations 047 and 048."
+      },
+      {
+        "step": 6,
+        "name": "Present one concise owner authorization and Decision A package",
+        "requirements": [
+          "Explain the authentic historical experimental success.",
+          "Explain that all 20 forward nonlinear updates were accepted but the final load state remained outside tolerance.",
+          "Identify the hardcoded local iteration cap and mechanically unbalanced forward predictor.",
+          "Provide the historical postprocessing results.",
+          "Provide the minimal successor diff and exact identity-chain checks.",
+          "Request explicit owner authorization for exactly one new targeted qualification invocation and one new guarded physical attempt.",
+          "Do not request permission for generalized solver development.",
+          "After genuine owner authorization, dispatch one matching fresh Decision A review."
+        ],
+        "completion_check": "The owner and independent reviewer can decide on one concrete forward-continuation experiment based on measured Operation 048 evidence, without another speculative infrastructure-development campaign."
+      }
+    ],
+    "prospective_successor_experimental_contract": {
+      "authorization_status": "PROPOSED_ONLY_NOT_AUTHORIZED_FOR_EXECUTION_BY_THIS_RESPONSE",
+      "job_id": 1427568,
+      "step": 3,
+      "committed_increment": 15,
+      "historical_target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "historical_target_u2_mm": 0.04625080951092959,
+      "forward_endpoint_u2_mm": 0.04635080946092959,
+      "historical_to_forward_increment_mm": 9.999995e-5,
+      "strict_threshold": 1e-12,
+      "intermediate_threshold": 1e-11,
+      "experimental_threshold": 1e-10,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "historical_acceptance_required_before_forward": true,
+      "forward_mechanically_equilibrated_predictor": true,
+      "maximum_attempted_load_states": 2,
+      "repeatability_evaluations": 3,
+      "repeatability_rule": "ALL_REPEATS_MUST_PASS_1e-10_NO_ADAPTIVE_INCREASE",
+      "internal_load_cutbacks": false,
+      "global_threshold_replacement": false,
+      "adaptive_tolerance_increase": false,
+      "committed_history_H15_immutable": true,
+      "production_restart_from_experimental_arrays": false,
+      "external_work_evidence_complete": false
+    },
+    "prospective_successor_limits_if_freshly_authorized": {
+      "maximum_qualification_invocations": 1,
+      "maximum_qualification_wall_seconds": 300,
+      "maximum_physical_attempts": 1,
+      "maximum_physical_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_shared_outer_iterations": 100,
+      "maximum_subproblems": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_stage_c_solves": 1,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "maximum_operator_evaluations_per_subproblem": 4000,
+      "maximum_subproblem_seconds": 120,
+      "maximum_cumulative_subproblem_seconds": 1200,
+      "internal_soft_deadline_seconds": 1680,
+      "automatic_retry": false
+    },
+    "currently_authorized_preparation_limits": {
+      "maximum_preparation_operations": 1,
+      "maximum_preparation_wall_seconds": 1800,
+      "maximum_additional_synthetic_invocations": 0,
+      "maximum_additional_physical_attempts": 0,
+      "maximum_additional_physical_assemblies": 0,
+      "maximum_additional_equilibrium_solves": 0,
+      "maximum_additional_abaqus_invocations": 0,
+      "maximum_additional_pbs_submissions": 0
+    },
+    "prohibited_actions": [
+      "Reopening or resetting the consumed Operation 048 reservation.",
+      "Executing Operation 049 under Operation 048 authorization.",
+      "Treating 20 accepted nonlinear corrections as an accepted forward load state.",
+      "Treating the local 20-iteration cap as exhaustion of the registered global computational budget.",
+      "Claiming final repeatability failure when the repeatability stage was not reached.",
+      "Claiming forward physical audit failure when no forward physical audit was performed.",
+      "Reporting the model residual of the last direction as the measured final nonlinear residual infinity norm.",
+      "Using strict starting-state xfin figures as authenticated experimental endpoint evidence.",
+      "Using experimental arrays as production restart data.",
+      "Increasing experimental tolerance beyond 1e-10.",
+      "Changing the prescribed forward target.",
+      "Increasing global numerical execution budgets.",
+      "Redesigning the qualified Gauss-Newton solver without demonstrated necessity.",
+      "Skipping phase or projection acceptance after mechanical predictor convergence.",
+      "Fabricating force, energy, history, crack-extension or authentication evidence.",
+      "Submitting Abaqus or PBS jobs.",
+      "Reopening Method A or unrelated benchmarks."
+    ],
+    "stop_conditions": [
+      "The historical evidence cannot be authenticated or reconciled without compromising scientific provenance.",
+      "The proposed predictor cannot be implemented using the existing qualified numerical components within the bounded preparation scope.",
+      "The actual successor executable identity chain cannot be reconciled.",
+      "Fresh owner authorization for the additional physical attempt is declined or unavailable after preparation.",
+      "The registered research freeze is reached before the required evidence and authorization gates can be completed."
+    ],
+    "research_priority": "Operation 048 provides the first genuine experimental historical acceptance in this tolerance-continuation campaign and demonstrates useful forward nonlinear correction behavior. Preserve this achievement. Focus the next bounded preparation on obtaining a better forward initial state and removing the documented local iteration-cap inconsistency, not on further speculative numerical solver development. Complete the historical physical evidence for the thesis regardless of whether forward continuation ultimately succeeds."
+  },
+  "resource_accounting": {
+    "consumed_local_physical_attempts": {
+      "op038": 1,
+      "op040": 1,
+      "op042": 1,
+      "op047": 1,
+      "op048": 1
+    },
+    "op048_reservation_state": "TERMINAL",
+    "cumulative_synthetic_invocations": 10,
+    "cumulative_pbs_submissions": 138,
+    "pbs_submission_cap": 142,
+    "remaining_arithmetic_pbs_capacity": 4,
+    "remaining_pbs_capacity_authorized": 0,
+    "additional_physical_attempts_authorized_now": 0,
+    "additional_synthetic_invocations_authorized_now": 0
+  },
+  "independent_review_limitations": {
+    "github_commit_pinned_evidence_inspection": "DIRECTLY_VERIFIED",
+    "current_branch_identity": "DIRECTLY_VERIFIED",
+    "main_evidence_raw_byte_sha256_recomputation": "DIRECTLY_VERIFIED_MATCH",
+    "historical_snapshot_raw_byte_sha256_recomputation": "DIRECTLY_VERIFIED_MATCH",
+    "historical_snapshot_archive_member_inspection": "DIRECTLY_VERIFIED",
+    "historical_snapshot_numerical_array_decoding": "NOT_PERFORMED",
+    "historical_snapshot_independent_force_energy_reconstruction": "NOT_PERFORMED",
+    "historical_snapshot_candidate_specific_visualization_inspection": "MISSING",
+    "donor_relative_force_energy_continuity_verification": "MISSING",
+    "progress_journal_inspection": "DIRECTLY_VERIFIED",
+    "terminal_evidence_inspection": "DIRECTLY_VERIFIED",
+    "reservation_inspection": "DIRECTLY_VERIFIED",
+    "qualification_result_record_inspection": "DIRECTLY_VERIFIED",
+    "actual_correction_loop_source_inspection": "DIRECTLY_VERIFIED",
+    "actual_forward_initialization_source_inspection": "DIRECTLY_VERIFIED",
+    "actual_armijo_merit_definition_inspection": "DIRECTLY_VERIFIED",
+    "final_forward_residual_inf_exact_value": "MISSING",
+    "final_forward_residual_lower_bound": "ANALYTICALLY_INFERRED_FROM_RECORDED_MERIT",
+    "mechanically_equilibrated_predictor_effectiveness": "UNTESTED_HYPOTHESIS",
+    "separate_complete_local_prelaunch_receipt_inspection": "NOT_PERFORMED",
+    "windows_local_immutable_input_bytes": "NOT_ACCESSIBLE",
+    "qualification_execution": "NOT_INDEPENDENTLY_EXECUTED",
+    "physical_execution": "NOT_INDEPENDENTLY_EXECUTED",
+    "reviewer_repository_modifications": 0,
+    "reviewer_bridge_invocations": 0,
+    "reviewer_abaqus_invocations": 0,
+    "reviewer_pbs_submissions": 0,
+    "reviewer_scope_decision": "Approve the authentic bounded partial experimental record while withholding full historical field-validation acceptance and all forward-propagation claims. The proposed mechanically equilibrated predictor and shared-budget correction are reviewer-recommended next hypotheses, not established solutions or already authorized physical executions."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the dominant forward mechanical initialization imbalance can be reduced using the already qualified fixed-damage mechanical solver, allowing the unchanged bounded coupled Gauss-Newton corrections to attain the registered experimental tolerance at the meaningful forward displacement. Operation 048 demonstrated historical acceptance and twenty accepted forward nonlinear updates but terminated at its hardcoded local correction limit.",
+    "expected_numerical_result": "One bounded Operation 049 preparation within 1800 seconds, completing authenticated historical snapshot postprocessing and preparing a minimal mechanically equilibrated forward predictor with explicit shared correction-budget accounting and complete residual reporting. Produce a distinct successor package and request fresh owner authorization and Decision A for exactly one future qualification invocation and one guarded physical attempt. Zero new equilibrium solves, physical assemblies, synthetic invocations, Abaqus invocations or PBS submissions during this preparation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "final_disposition": "APPROVE Decision B for Operation 048 as a genuine bounded partial experimental success. The historical target passed the isolated 1e-10 convergence criterion and recorded physical audit. The accepted historical snapshot and primary evidence have independently verified raw-byte SHA-256 digests. The forward target remains unaccepted, but the numerical solver produced 20 accepted nonlinear merit-decreasing updates and reduced actual merit by approximately 99.9583 percent between its first and last accepted corrections. The actual stopping mechanism was the hardcoded local 20-correction limit, not global budget exhaustion or a terminal rejected direction. The initial forward residual is dominated by mechanical imbalance from the prescribed-displacement predictor. Continue immediately with one bounded historical-evidence and forward-predictor preparation. Preserve the existing numerical formulation, tolerances, physical inputs and global budgets. Obtain fresh explicit authorization before any additional physical attempt. Do not freeze merely because Operation 048 did not achieve full forward acceptance. Preserve this meaningful scientific progress, avoid another generalized solver-development campaign, and retain Method C OPEN. PBS remains 138/142."
+}
