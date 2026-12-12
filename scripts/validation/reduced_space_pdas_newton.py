@@ -331,9 +331,25 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
     if not np.isfinite(slope):
         raise ValueError('nonfinite directional merit slope')
     eta_model = full_backward_error(sparse.csc_matrix(J_model), p, F)
+    # Selected-model (assembler branch) decrease diagnostics, kept distinct
+    # from the TRUE nonsmooth directional slope above (R42A-06). The linear
+    # model merit 0.5||F + alpha*Jp||^2 decreases for alpha in
+    # (0, alpha_bound) iff the selected-model slope is negative.
+    Jp_model = sparse.csc_matrix(J_model) @ p
+    model_slope = float(F @ Jp_model)
+    _jp2 = float(Jp_model @ Jp_model)
+    if model_slope < 0.0 and _jp2 > 0.0:
+        model_alpha_bound = float(-model_slope / _jp2)
+    elif _jp2 == 0.0:
+        model_alpha_bound = float('inf')
+    else:
+        model_alpha_bound = 0.0
     return {
         'directional_residual_inf': float(np.max(np.abs(r_dir))) if r_dir.size else 0.0,
         'directional_merit_slope': slope,
+        'selected_model_slope': model_slope,
+        'selected_model_merit0': 0.5 * float(F @ F),
+        'selected_model_decrease_alpha_bound': model_alpha_bound,
         'model_backward_error_eta': float(eta_model),
         'feasible_amax': float(amax) if np.isfinite(amax) else 'inf',
         'blocker_idx': int(blk),
@@ -390,41 +406,72 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
 
 class SubproblemWorkLimitExceeded(RuntimeError):
     """Operation 042: bounded subproblem work limit reached before any
-    candidate was returned. Distinct from a numerical-direction failure."""
+    candidate was returned. Distinct from a numerical-direction failure.
+    Carries the final counter snapshot (attempted/completed forward and
+    transpose evaluations) so partial work is never lost (R42A-07)."""
+
+    def __init__(self, message, counter_snapshot=None):
+        super().__init__(message)
+        self.counter_snapshot = dict(counter_snapshot or {})
+
+
+def _counter_snapshot(counter):
+    return {
+        'attempted': int(counter.get('attempted', 0)),
+        'completed': int(counter.get('completed', 0)),
+        'forward_completed': int(counter.get('forward_completed', 0)),
+        'transpose_completed': int(counter.get('transpose_completed', 0)),
+        'max_evals': int(counter.get('max_evals', 0)),
+    }
 
 
 def _counted_operator(A_sparse, counter, deadline, progress_cb=None,
                       progress_interval=50):
-    """Wrap a sparse matrix as a counting LinearOperator. Each _matvec /
-    _rmatvec increments counter['evals'] (combined fwd+transpose); when the
-    configured maximum or the cooperative deadline is exceeded, raise
-    SubproblemWorkLimitExceeded. progress_cb(count) fires every
-    `progress_interval` evaluations for durable logging."""
+    """Wrap a sparse matrix as a counting LinearOperator (R42A-07).
+
+    The allowance is checked PROSPECTIVELY: an evaluation that would
+    exceed max_evals (or pass the cooperative deadline) is counted as
+    attempted but never executed. Completed forward/transpose counts are
+    kept separately; `evals` remains their completed sum for backward
+    compatibility. progress_cb(completed_total) fires every
+    `progress_interval` completed evaluations for durable logging."""
     from scipy.sparse.linalg import LinearOperator
 
-    def _check():
-        counter['evals'] += 1
-        n = counter['evals']
-        if n > counter['max_evals']:
+    def _guard(kind):
+        counter['attempted'] = int(counter.get('attempted', 0)) + 1
+        if int(counter.get('completed', 0)) >= int(counter['max_evals']):
             raise SubproblemWorkLimitExceeded(
-                'operator evaluation budget exceeded (%d > %d)'
-                % (n, counter['max_evals']))
+                'operator evaluation budget exhausted (%d completed >= %d)'
+                % (int(counter.get('completed', 0)), int(counter['max_evals'])),
+                _counter_snapshot(counter))
         if deadline is not None:
             import time as _t
             if _t.monotonic() > deadline:
                 raise SubproblemWorkLimitExceeded(
-                    'subproblem wall deadline exceeded')
+                    'subproblem wall deadline exceeded',
+                    _counter_snapshot(counter))
+
+    def _complete(kind):
+        counter['completed'] = int(counter.get('completed', 0)) + 1
+        counter['evals'] = counter['completed']
+        key = 'forward_completed' if kind == 'fwd' else 'transpose_completed'
+        counter[key] = int(counter.get(key, 0)) + 1
+        n = counter['completed']
         if progress_cb is not None and n % int(progress_interval) == 0:
             progress_cb(n)
         return n
 
     def _mv(x):
-        _check()
-        return A_sparse @ x
+        _guard('fwd')
+        y = A_sparse @ x
+        _complete('fwd')
+        return y
 
     def _rmv(x):
-        _check()
-        return A_sparse.T @ x
+        _guard('trn')
+        y = A_sparse.T @ x
+        _complete('trn')
+        return y
 
     return LinearOperator(shape=A_sparse.shape, matvec=_mv, rmatvec=_rmv)
 
@@ -438,19 +485,41 @@ _BOUNDED_SOLVER_CONFIG = {
 }
 
 
+def prospective_subproblem_allowance(cumulative_seconds, max_cumulative_seconds,
+                                     max_subproblem_seconds, now, soft_deadline):
+    """Operation 042-R1 (R42A-02): prospective cumulative subproblem budget.
+
+    Returns (remaining_seconds, deadline). If the cumulative allowance is
+    exhausted (remaining <= 0) the caller must terminate BEFORE invoking
+    the helper (deadline is None). Otherwise the deadline is the minimum
+    of the per-call allowance, the remaining cumulative allowance, and
+    the internal soft deadline. Caller-side complete elapsed time
+    (including setup and failure paths) is charged once in `finally`."""
+    remaining = float(max_cumulative_seconds) - float(cumulative_seconds)
+    if remaining <= 0.0:
+        return 0.0, None
+    deadline = min(float(now) + float(max_subproblem_seconds),
+                   float(now) + remaining,
+                   float(soft_deadline))
+    return remaining, deadline
+
+
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None):
-    """Operation 038: single-level trust-region Gauss-Newton step.
+    """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
     ||p_d||_inf <= delta_tr and fixed-row increments prescribed, via
-    scipy.optimize.lsq_linear on the augmented least-squares system
-    [J; sqrt(mu) I_d] p ~= [-F; 0] with J as assembled (assembler-selected
-    branch rows). This replaces branch-switching iteration: bounds are
-    enforced by the QP solver, not by membership toggling, so the
-    exact-switch oscillation of Op037 cannot occur. Returns
-    (p, diagnostics) or raises on failure. `max_solves` bounds the
-    iterative-refinement factorizations charged by the caller."""
+    scipy.optimize.lsq_linear (TRF, LSMR inner solver) on the scaled
+    assembled system J p ~= -F (assembler-selected branch rows; NO
+    regularization rows). Bounds are enforced by the QP solver directly,
+    not by membership toggling, so the exact-switch oscillation of Op037
+    cannot occur. Internal TRF/LSMR work is bounded explicitly
+    (_BOUNDED_SOLVER_CONFIG) and independent of `max_solves`, which only
+    records the caller's outer subproblem-attempt accounting. An
+    iteration-limit return with a finite candidate is classified inexact
+    and must still pass true-directional validation + actual-residual
+    Armijo acceptance in the caller. Returns (p, diagnostics) or raises."""
     from scipy.optimize import lsq_linear
 
     if not (np.all(np.isfinite(np.asarray(F, dtype=float)))
@@ -544,6 +613,9 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             'optimality': float(getattr(res, 'optimality', np.nan)),
             'trf_niter': int(getattr(res, 'niter', -1)),
             'operator_evals': int(_counter['evals']),
+            'operator_attempted': int(_counter.get('attempted', 0)),
+            'operator_forward_completed': int(_counter.get('forward_completed', 0)),
+            'operator_transpose_completed': int(_counter.get('transpose_completed', 0)),
             'subproblem_seconds': float(_elapsed),
             'inexact': bool(_inexact),
             'solver_config': _cfg,

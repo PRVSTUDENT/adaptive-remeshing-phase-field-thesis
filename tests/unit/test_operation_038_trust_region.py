@@ -9,6 +9,7 @@ from scipy import sparse
 from scripts.validation.reduced_space_pdas_newton import (
     trust_region_step, feasible_step_length, feasible_step_is_valid,
     stage_c_entry_authorized, validate_trust_region_direction,
+    armijo_acceptance, prospective_subproblem_allowance,
     SubproblemWorkLimitExceeded, _BOUNDED_SOLVER_CONFIG)
 
 
@@ -100,6 +101,73 @@ def test_T42_expired_deadline_is_work_limit_not_breakdown():
     with pytest.raises(SubproblemWorkLimitExceeded):
         trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
                           lo, up, fixed, 1.0, deadline=_t.monotonic() - 1.0)
+
+
+def test_T42R_prospective_cumulative_allowance_boundaries():
+    # Exhausted: no helper invocation (deadline None, remaining 0).
+    rem, dl = prospective_subproblem_allowance(1200.0, 1200.0, 120.0, 1000.0, 5000.0)
+    assert rem == 0.0 and dl is None
+    # One second remains: cooperative allowance capped at 1s.
+    rem, dl = prospective_subproblem_allowance(1199.0, 1200.0, 120.0, 1000.0, 5000.0)
+    assert rem == 1.0 and dl == 1001.0
+    # Ordinary remaining allowance: per-call 120s cap applies.
+    rem, dl = prospective_subproblem_allowance(1000.0, 1200.0, 120.0, 1000.0, 5000.0)
+    assert rem == 200.0 and dl == 1120.0
+    # Soft deadline binds when earliest.
+    rem, dl = prospective_subproblem_allowance(0.0, 1200.0, 120.0, 1000.0, 1050.0)
+    assert dl == 1050.0
+
+
+def test_T42R_operator_counters_prospective_and_split():
+    from scripts.validation.reduced_space_pdas_newton import _counted_operator
+    A = sparse.csc_matrix(np.eye(3))
+    counter = {'evals': 0, 'attempted': 0, 'completed': 0,
+               'forward_completed': 0, 'transpose_completed': 0, 'max_evals': 2}
+    op = _counted_operator(A, counter, None)
+    y = op.matvec(np.ones(3))
+    assert np.allclose(y, np.ones(3))
+    assert counter['completed'] >= 1
+    assert counter['forward_completed'] + counter['transpose_completed'] == counter['completed']
+    with pytest.raises(SubproblemWorkLimitExceeded) as ei:
+        op.matvec(np.ones(3))
+    snap = ei.value.counter_snapshot
+    assert snap['completed'] == counter['max_evals']
+    assert snap['attempted'] >= snap['completed']
+    assert snap['forward_completed'] + snap['transpose_completed'] == snap['completed']
+    assert counter['evals'] == counter['completed'] <= counter['max_evals']
+
+
+def test_T42R_candidate_true_slope_model_decrease_and_armijo():
+    # Manufactured linear root: F(x)=J(x-x*) exactly, so the bounded
+    # Gauss-Newton candidate (converged or inexact) must have strictly
+    # negative TRUE slope, a positive selected-model decrease bound, and
+    # a positive feasible Armijo-accepted actual-residual update.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    p, diag = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                 lo, up, fixed, 1.0)
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    z0 = d + lam0
+    vd = validate_trust_region_direction(p, F, J, z0, lo, up, fixed, d)
+    assert vd['directional_merit_slope'] < 0.0
+    assert vd['selected_model_slope'] < 0.0
+    assert vd['selected_model_decrease_alpha_bound'] > 0.0
+    assert diag['operator_forward_completed'] >= 0
+    assert diag['operator_forward_completed'] + diag['operator_transpose_completed'] == diag['operator_evals']
+    x0 = np.concatenate([np.zeros(nu), d, lam0])
+    def resid(xt):
+        return F + J @ (xt - x0)
+    ok, alpha, Fnew, mnew, rows = armijo_acceptance(
+        resid, x0, F, p, float(vd['directional_merit_slope']), lo, up, fixed, nu)
+    assert ok and alpha > 0.0 and mnew < 0.5 * float(F @ F)
+
+
+def test_T42R_invalid_candidate_rejected_before_update():
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    z0 = d + lam0
+    pbad = np.zeros_like(F); pbad[nu] = 5.0  # damage increment out of bounds
+    with pytest.raises(ValueError):
+        validate_trust_region_direction(pbad, F, J, z0, lo, up, fixed, d)
 
 
 def test_T38_entry_predicate_op038_exclusive():

@@ -341,7 +341,7 @@ out = {
     'additional_pbs_submissions': 0, 'cumulative_pbs_submissions': 138,
     'immutable_inputs': IMMUTABLE, 'limits': LIM,
     'input_authentication': auth_rows,
-    'solve_convention': 'A coupled linear solve = one sparse KKT factorization (reused across the backtracking trials of that Newton iteration); preflight phase-solve iterations are billed to the separate 500-iteration phase-preflight budget, not the 200 coupled-linear-solve budget.',
+    'solve_convention': 'One constrained least-squares direction call (bounded TRF/LSMR subproblem) is charged once per outer iteration and reused across that iteration backtracking trials; TRF iterations, counted operator evaluations and accepted outer updates are recorded separately. Preflight phase-solve iterations are billed to the separate 500-iteration phase-preflight budget, not the 200 direction-subproblem budget.',
     'warning': 'Diagnostic arrays are nonphysical, noncommitted and must never be used as a continuation checkpoint. '
                'No production restart or forward-propagation claim is authorized by the matching review.',
     'preflight': None, 'jacobian_verification': None, 'newton_trace': [],
@@ -363,17 +363,40 @@ EVIDENCE_PATH = out_dir / 'increment16_1427568_consistent_coupled_newton_r3.json
 MANIFEST_PATH = out_dir / 'increment16_1427568_consistent_coupled_newton_r3_manifest.json'
 write_lock = __import__('threading').RLock()
 
+PROGRESS_JOURNAL_PATH = out_dir / 'stage_c_progress_journal.jsonl'
+
+def _san(o):
+    if isinstance(o, dict):
+        return {k: _san(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_san(v) for v in o]
+    if isinstance(o, float) and not np.isfinite(o):
+        return ('nan' if np.isnan(o) else ('inf' if o > 0 else '-inf'))
+    return o
+
 def save():
-    def _san(o):
-        if isinstance(o, dict):
-            return {k: _san(v) for k, v in o.items()}
-        if isinstance(o, (list, tuple)):
-            return [_san(v) for v in o]
-        if isinstance(o, float) and not np.isfinite(o):
-            return ('nan' if np.isnan(o) else ('inf' if o > 0 else '-inf'))
-        return o
+    # Operation 042-R1 (R42A-03): atomic full-snapshot publication via a
+    # temporary sibling + os.replace, so an interrupted write can never
+    # destroy the last valid evidence snapshot.
+    import os as _os
     with write_lock:
-        EVIDENCE_PATH.write_text(json.dumps(_san(out), indent=2, allow_nan=False) + '\n', encoding='utf-8')
+        _payload = json.dumps(_san(out), indent=2, allow_nan=False) + '\n'
+        _tmp = EVIDENCE_PATH.with_suffix(EVIDENCE_PATH.suffix + '.tmp')
+        _tmp.write_text(_payload, encoding='utf-8')
+        _os.replace(str(_tmp), str(EVIDENCE_PATH))
+
+def append_progress(record):
+    # Compact append-only progress journal for frequent callbacks instead
+    # of rewriting the full Stage A/B snapshot. Errors are recorded in
+    # the journal/out rather than silently swallowed (R42A-03).
+    try:
+        with write_lock:
+            with open(PROGRESS_JOURNAL_PATH, 'a', encoding='utf-8') as _f:
+                _f.write(json.dumps(_san(record), allow_nan=False) + '\n')
+    except Exception as _je:
+        out.setdefault('progress_journal_errors', []).append({
+            'record_event': str(record.get('event', '?')),
+            'error': repr(_je)})
 
 wall_deadline = start_wall + LIM['maximum_wall_seconds']
 import threading
@@ -1284,7 +1307,8 @@ try:
         exact_switch_consistency, stage_c_entry_authorized, correct_active_set,
         reconstruct_prescribed_increments, initial_active_membership,
         feasible_step_is_valid, active_set_digest, changed_rows_digest,
-        trust_region_step, validate_trust_region_direction, armijo_acceptance)
+        trust_region_step, validate_trust_region_direction, armijo_acceptance,
+        prospective_subproblem_allowance)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
     # Operation 042: durable Stage C entry record BEFORE any direction
@@ -1294,9 +1318,15 @@ try:
     _cfg42 = out['bounded_solver_config']
     _soft_deadline = start_wall + float(_cfg42['internal_soft_deadline_seconds_from_start'])
     _cum_subproblem_s = [0.0]
-    out.setdefault('stage_c_progress', []).append({
+    _entry42 = {
         'event': 'stage_c_entry',
-        'elapsed_seconds': float(time.monotonic() - start_wall)})
+        'operation_id': 'method_c_case3_local_stagec_20261212_042',
+        'review_id': 'HND-METHODC-CASE3-042-RELEASE-20261212-001',
+        'attempt_id': 'method_c_case3_local_stagec_20261212_042',
+        'release_token': STAGE_C_RELEASE_TOKEN,
+        'launch_elapsed_seconds': float(time.monotonic() - start_wall)}
+    out.setdefault('stage_c_progress', []).append(_entry42)
+    append_progress(_entry42)
     save()
 
     # ================= STAGE C: reduced-space PDAS coupled Newton (op031) =================
@@ -1325,37 +1355,72 @@ try:
         # Op034 (R33A-07): convergence pre-check BEFORE any factorization.
         if float(np.max(np.abs(F))) < THR:
             newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); break
+        # Operation 042-R1 (R42A-04): record ALL initial residual blocks
+        # immediately after assembly, BEFORE direction generation.
+        out.setdefault('stage_c_initial_residuals', []).append({
+            'iteration': it,
+            'combined_inf': float(np.max(np.abs(F))) if F.size else 0.0,
+            'mechanical_inf': float(np.max(np.abs(F[0:nf]))) if nf else 0.0,
+            'phase_stationarity_inf': float(np.max(np.abs(F[nf:nf + npd]))) if npd else 0.0,
+            'projection_inf': float(np.max(np.abs(F[nf + npd:]))) if npd else 0.0,
+            'jacobian_shape': [int(Jcur.shape[0]), int(Jcur.shape[1])],
+            'jacobian_nnz': int(Jcur.nnz),
+            'residual_scale_inf': float(np.max(np.abs(F))) if F.size else 0.0})
         # Operation 038: trust-region Gauss-Newton direction (primary).
         # Bounds are enforced by the QP subproblem directly; no membership
         # switching iteration is performed. Each TR solve is pre-charged.
         _delta_tr = float(out.get('trust_region_delta', 0.05))
         if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
             newton_status = 'LINEAR_SOLVE_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; break
+        # Operation 042-R1 (R42A-02): PROSPECTIVE cumulative allowance.
+        # Remaining = 1200 - already-charged caller-side seconds. If
+        # exhausted, terminate BEFORE invoking the helper. The deadline
+        # is min(per-call 120s, remaining cumulative, soft deadline).
+        _now42 = time.monotonic()
+        _remaining42, _sub_deadline = prospective_subproblem_allowance(
+            _cum_subproblem_s[0],
+            float(_cfg42['max_cumulative_subproblem_wall_seconds']),
+            float(_cfg42['max_subproblem_wall_seconds']),
+            _now42, _soft_deadline)
+        if _sub_deadline is None:
+            newton_status = 'CUMULATIVE_SUBPROBLEM_LIMIT'
+            out['status'] = 'FAIL_SUBPROBLEM_WORK_LIMIT'
+            _rec = {'event': 'cumulative_subproblem_limit', 'iteration': it,
+                    'cumulative_subproblem_seconds': float(_cum_subproblem_s[0]),
+                    'remaining_seconds': 0.0,
+                    'elapsed_seconds': float(_now42 - start_wall)}
+            out.setdefault('stage_c_progress', []).append(_rec)
+            append_progress(_rec)
+            out['newton_trace'].append({'iteration': it, 'event': 'cumulative_subproblem_limit',
+                                        'factorization_attempt': int(linear_solves[0])})
+            save(); break
         linear_solves[0] += 1
-        # Operation 042: per-subproblem deadline (<=120s, bounded by the
-        # internal soft deadline) + durable progress recording BEFORE and
-        # DURING the solver call. Cumulative subproblem time capped at
-        # 1200s. Progress saves are throttled to every 50 counted evals
-        # by the helper callback contract.
-        _sub_deadline = min(time.monotonic() + float(_cfg42['max_subproblem_wall_seconds']),
-                            _soft_deadline)
-        out.setdefault('stage_c_progress', []).append({
+        _entry_rec = {
             'event': 'subproblem_entry', 'iteration': it,
             'solve_attempt': int(linear_solves[0]),
             'combined_residual_inf': float(np.max(np.abs(F))) if F.size else 0.0,
-            'elapsed_seconds': float(time.monotonic() - start_wall)})
+            'mechanical_inf': float(np.max(np.abs(F[0:nf]))) if nf else 0.0,
+            'phase_stationarity_inf': float(np.max(np.abs(F[nf:nf + npd]))) if npd else 0.0,
+            'projection_inf': float(np.max(np.abs(F[nf + npd:]))) if npd else 0.0,
+            'jacobian_shape': [int(Jcur.shape[0]), int(Jcur.shape[1])],
+            'jacobian_nnz': int(Jcur.nnz),
+            'residual_scale_inf': float(np.max(np.abs(F))) if F.size else 0.0,
+            'remaining_cumulative_seconds': float(_remaining42),
+            'subproblem_deadline_in_seconds': float(_sub_deadline - _now42),
+            'elapsed_seconds': float(_now42 - start_wall)}
+        out.setdefault('stage_c_progress', []).append(_entry_rec)
+        append_progress(_entry_rec)
         save()
         def _prog42(_n, _it=it):
             if _n == 0:
                 return
-            out.setdefault('stage_c_progress', []).append({
-                'event': 'subproblem_progress', 'iteration': _it,
-                'operator_evals': int(_n),
-                'elapsed_seconds': float(time.monotonic() - start_wall)})
-            try:
-                save()
-            except Exception:
-                pass
+            _rec = {'event': 'subproblem_progress', 'iteration': _it,
+                    'operator_evals_completed': int(_n),
+                    'elapsed_seconds': float(time.monotonic() - start_wall)}
+            out.setdefault('stage_c_progress', []).append(_rec)
+            append_progress(_rec)
+        _sub_start42 = time.monotonic()
+        _p_tr = None; _tr_diag = None; _se = None
         try:
             _p_tr, _tr_diag = trust_region_step(
                 Jcur, F, x[nf:nf + npd],
@@ -1363,8 +1428,17 @@ try:
                 lower, upper, fixed, _delta_tr,
                 max_solves=max(1, LIM['maximum_total_coupled_linear_solves'] - linear_solves[0]),
                 deadline=_sub_deadline, progress_cb=_prog42)
-            _cum_subproblem_s[0] += float(_tr_diag.get('subproblem_seconds', 0.0))
-        except Exception as _se:
+        except Exception as _exc:
+            _se = _exc
+        finally:
+            # Caller-side COMPLETE invocation time (setup + solve +
+            # failure paths), charged exactly once (R42A-02/R42A-08).
+            _elapsed42 = float(time.monotonic() - _sub_start42)
+            _cum_subproblem_s[0] += _elapsed42
+            if _tr_diag is not None:
+                _tr_diag['caller_elapsed_seconds'] = _elapsed42
+                _tr_diag['cumulative_subproblem_seconds'] = float(_cum_subproblem_s[0])
+        if _se is not None:
             # Operation 042: distinguished bounded-work failure (no
             # candidate returned) vs numerical breakdown.
             try:
@@ -1373,12 +1447,19 @@ try:
                 _SWLE = ()
             if _SWLE and isinstance(_se, _SWLE):
                 newton_status = 'SUBPROBLEM_WORK_LIMIT'; out['status'] = 'FAIL_SUBPROBLEM_WORK_LIMIT'
-                out.setdefault('stage_c_progress', []).append({
-                    'event': 'subproblem_work_limit', 'iteration': it,
-                    'detail': repr(_se),
-                    'elapsed_seconds': float(time.monotonic() - start_wall)})
+                _snap = getattr(_se, 'counter_snapshot', {}) or {}
+                _rec = {'event': 'subproblem_work_limit', 'iteration': it,
+                        'detail': repr(_se),
+                        'counter_snapshot': _snap,
+                        'caller_elapsed_seconds': float(_elapsed42),
+                        'cumulative_subproblem_seconds': float(_cum_subproblem_s[0]),
+                        'elapsed_seconds': float(time.monotonic() - start_wall)}
+                out.setdefault('stage_c_progress', []).append(_rec)
+                append_progress(_rec)
                 out['newton_trace'].append({'iteration': it, 'event': 'subproblem_work_limit',
                                             'detail': repr(_se),
+                                            'counter_snapshot': _snap,
+                                            'caller_elapsed_seconds': float(_elapsed42),
                                             'factorization_attempt': int(linear_solves[0])})
                 save(); break
             newton_status = 'SINGULAR_OR_FAILED_LINEAR_SOLVE'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
@@ -1406,18 +1487,16 @@ try:
                                         'factorization_attempt': int(linear_solves[0])}); save(); break
         _act_idx = initial_active_membership(
             x[nf:nf + npd] + x[nf + npd:nf + 2 * npd], lower, upper, fixed)
-        out.setdefault('stage_c_initial_residuals', []).append({
-            'iteration': it,
-            'combined_inf': float(np.max(np.abs(F))) if F.size else 0.0,
-            'mechanical_inf': float(np.max(np.abs(F[0:nf]))) if nf else 0.0,
-            'phase_stationarity_inf': float(np.max(np.abs(F[nf:nf + npd]))) if npd else 0.0,
-            'projection_inf': float(np.max(np.abs(F[nf + npd:]))) if npd else 0.0})
+        # Defensive invariant only (R42A-02): prospective enforcement
+        # already prevents invocation with insufficient allowance; this
+        # guards against accounting drift.
         if _cum_subproblem_s[0] > float(_cfg42['max_cumulative_subproblem_wall_seconds']):
             newton_status = 'CUMULATIVE_SUBPROBLEM_LIMIT'
             out['status'] = 'FAIL_SUBPROBLEM_WORK_LIMIT'
-            out.setdefault('stage_c_progress', []).append({
-                'event': 'cumulative_subproblem_limit', 'iteration': it,
-                'cumulative_subproblem_seconds': float(_cum_subproblem_s[0])})
+            _rec = {'event': 'cumulative_subproblem_limit', 'iteration': it,
+                    'cumulative_subproblem_seconds': float(_cum_subproblem_s[0])}
+            out.setdefault('stage_c_progress', []).append(_rec)
+            append_progress(_rec)
             out['newton_trace'].append({'iteration': it, 'event': 'cumulative_subproblem_limit',
                                         'factorization_attempt': int(linear_solves[0])})
             save(); break
@@ -1426,7 +1505,14 @@ try:
                                     'tr_inexact': _tr_diag.get('inexact'),
                                     'tr_niter': _tr_diag.get('trf_niter'),
                                     'operator_evals': _tr_diag.get('operator_evals'),
+                                    'operator_attempted': _tr_diag.get('operator_attempted'),
+                                    'operator_forward_completed': _tr_diag.get('operator_forward_completed'),
+                                    'operator_transpose_completed': _tr_diag.get('operator_transpose_completed'),
                                     'subproblem_seconds': _tr_diag.get('subproblem_seconds'),
+                                    'caller_elapsed_seconds': _tr_diag.get('caller_elapsed_seconds'),
+                                    'cumulative_subproblem_seconds': _tr_diag.get('cumulative_subproblem_seconds'),
+                                    'selected_model_slope': _vdiag.get('selected_model_slope'),
+                                    'selected_model_decrease_alpha_bound': _vdiag.get('selected_model_decrease_alpha_bound'),
                                     'tr_optimality': _tr_diag.get('optimality'),
                                     'model_residual_inf': _tr_diag.get('model_residual_inf'),
                                     'model_backward_error_eta': _tr_diag.get('model_backward_error_eta'),
@@ -1443,23 +1529,43 @@ try:
         # validated Gauss-Newton direction class (slope/feasibility already
         # verified by validate_trust_region_direction); the fallback path
         # keeps the exact-Newton guard unchanged.
+        # Operation 042-R1 (R42A-09): charge each attempted Armijo trial
+        # prospectively inside the residual callback, so a callback
+        # exception cannot erase trial accounting. Execution-limit
+        # exceptions are classified separately from direction failure.
+        _trial_attempts42 = [0]
         def _resid_cb(_xt):
+            _trial_attempts42[0] += 1
             _u, _d, _l = state_from(_xt)
             return assemble_c(_u, _d, _l, False)[0]
         _remaining_trials = int(LIM['maximum_total_backtracking_trials']) - int(total_trials)
         if _remaining_trials <= 0:
             newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
         _allowed_trials = min(int(LIM['maximum_backtracking_trials_per_iteration']), _remaining_trials)
+        _trial_rows = []
         try:
             _acc, _alpha_acc, _F_acc, _m_acc, _trial_rows = armijo_acceptance(
                 _resid_cb, x, F, _p_tr, float(_vdiag['directional_merit_slope']),
                 lower, upper, fixed, nf,
                 max_trials=_allowed_trials)
         except Exception as _ae:
+            total_trials += int(_trial_attempts42[0])
+            # assemble_c raises ExecutionLimit('WALL'/'ASSEMBLY_BUDGET')
+            # on the registered wall/assembly budgets (see budget_guard).
+            if type(_ae).__name__ == 'ExecutionLimit' or 'ExecutionLimit' in repr(_ae) or 'ASSEMBLY_BUDGET' in repr(_ae):
+                newton_status = 'FAIL_EXECUTION_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'
+                out['newton_trace'].append({'iteration': it, 'event': 'armijo_execution_limit',
+                                            'detail': repr(_ae),
+                                            'attempted_trials': int(_trial_attempts42[0]),
+                                            'trials': _trial_rows,
+                                            'factorization_attempt': int(linear_solves[0])}); save(); break
             newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
             out['newton_trace'].append({'iteration': it, 'event': 'armijo_acceptance_failure',
-                                        'detail': repr(_ae), 'factorization_attempt': int(linear_solves[0])}); save(); break
-        total_trials += len(_trial_rows)
+                                        'detail': repr(_ae),
+                                        'attempted_trials': int(_trial_attempts42[0]),
+                                        'trials': _trial_rows,
+                                        'factorization_attempt': int(linear_solves[0])}); save(); break
+        total_trials += max(len(_trial_rows), int(_trial_attempts42[0]))
         if total_trials > LIM['maximum_total_backtracking_trials']:
             # Defensive only: _allowed_trials prospectively prevents exceedance.
             newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
