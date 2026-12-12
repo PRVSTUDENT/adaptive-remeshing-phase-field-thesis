@@ -1,0 +1,51 @@
+{
+  "operation_id": "method_c_case3_local_stageab_20261212_029",
+  "task_id": "METHOD-C-CASE3-INFORMATIVE-BALANCED-KDU-DIRECTION-PREPARATION-20261212-029",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "review_id": "HND-METHODC-CASE3-029-RELEASE3-20261212-001",
+  "review_decision": "APPROVE (decision A only)",
+  "review_response_sha256": "E400B33237A0CA70F9D3F2C4E559273DFA5698B00702F9980EC3909C8573F715",
+  "review_route": "owner-pasted clipboard envelope validated (outer status OK, inner APPROVE, matching correlation/task/goal/canonical hashes); envelope preserved byte-exact in bridge_thesis_review",
+  "numerical_source_commit": "80b51a31fb3e2f2ee3186640f67d358bd4563da8",
+  "release_metadata_commit": "00ec24216bf426596a534c8709059008a3182c60",
+  "approve_binding_commit": "1a9ea811b25077934594bc17ae8afaa2d8c059f4",
+  "runtime_manifest_sha256": "A73E321263914F07F168A13DA1CAA237FC474A2302C018EED0D7FE935AF20EAE",
+  "authorization_route": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+  "dispatcher_attested": false,
+  "binding_authenticated": false,
+  "process_exit_code": 0,
+  "process_duration_seconds": 20.5021757,
+  "stdout_tail": "STAGE_A OK 28 iters; donor mech equilibrated | RESULT EXCEPTION | newton_iters 0 | solves 0 | assembly_calls 8 | trials 0",
+  "scientific_status": "EXCEPTION",
+  "stage_A": "PASS (28 predecessor reproduction iterations)",
+  "exception": {
+    "error": "IndexError('index 23484 is out of bounds for axis 0 with size 23484')",
+    "location": "diagnose_1427568_consistent_coupled_newton.py line 881: _mech_coeffs = _exact_coeffs(dv[0:nf][free])",
+    "cause": "The stored mechanical direction vector is free-space length (len(free)=23484 < nf); slicing dv[0:nf] truncates to 23484 and indexing with global free-DOF ids (max 23484) is out of bounds. Latent since the op027 closure introduced this line; never exercised because op027 selected no mechanical direction. Correct extraction is the free-space block dv[0:len(free)] itself.",
+    "timing": "After successful stencil-aware screening (22 candidates evaluated; eligible directions found) and before the h-study residual assemblies for the mechanical direction (assembly_calls=8, all preflight/stage-A).",
+    "disposition": "Executor implementation defect in diagnostic coefficient extraction only. Physical formulation, analytical Jacobian and residual assembly untouched (8 assemblies completed normally including Stage A reproduction)."
+  },
+  "screening_outcome": {
+    "free_mech_direction_available": true,
+    "candidates_screened": 22,
+    "family_counts": {"seed": 3, "localized": 19, "combination": 0, "margin": 0, "reserve": 0},
+    "informative_columns": 64,
+    "eligible": [
+      {"id": "localized_dof_8105_plus", "family": "localized", "route": "positive_2nd", "base_steps": [1e-06, 2e-06]},
+      {"id": "localized_dof_8105_minus", "family": "localized", "route": "negative_2nd"}
+    ],
+    "selected_route": "positive_2nd",
+    "selected_base_steps": [1e-06, 2e-06],
+    "selected_kdu_product_max": 0.15970526384751,
+    "interpretation": "The balanced informative-ranked search found stencil-eligible directions within 22 evaluations (vs 0/512 in op027). No FD quotient was computed because of the downstream extraction exception, so no Kdu coverage is claimed for this attempt."
+  },
+  "assembly_calls": 8,
+  "coupled_newton_solves": 0,
+  "stage_c_executed": false,
+  "immutable_inputs_unchanged": true,
+  "attempts_consumed": 1,
+  "additional_pbs_submissions": 0,
+  "cumulative_pbs_submissions": 138,
+  "evidence_json_sha256": "36E3BE6687CE3C11CD55273EB8F88928889C4B400630EAC9E001E10E777CE17F",
+  "retry": "NONE (single authorized attempt consumed; no automatic retry)"
+}
