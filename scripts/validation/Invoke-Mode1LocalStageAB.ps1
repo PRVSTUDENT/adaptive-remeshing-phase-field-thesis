@@ -44,7 +44,8 @@ param(
     [string]$ReleaseManifestPath = '',
     [string]$OperationId = '',
     [string]$Workspace = '',
-    [string]$PythonPath = 'python'
+    [string]$PythonPath = 'python',
+    [switch]$ReadOnlyPrelaunch
 )
 
 # Reuse the existing bounded-process helper (timeout, output capture, checkpoint,
@@ -506,6 +507,7 @@ function Invoke-Mode1LocalStageAB {
         [int]$TimeoutSeconds = 600,
         [object[]]$ImmutableBindings = @(),
         [string[]]$WitnessPaths = @(),
+        [hashtable]$RuntimeSourceHashes = @{},
         [string]$ExpectedScientificStatus = 'STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW',
         [string]$EvidenceJsonPath = 'result.json',
         [string]$EvidenceManifestPath = 'result_manifest.json',
@@ -694,6 +696,35 @@ function Invoke-Mode1LocalStageAB {
         correlation_id = $correlationId
         definition_kind = $defKind
     }
+
+    # ---- 1b. Pinned runtime-source authentication BEFORE reservation (Op049-B-02) ----
+    # Every manifest-declared runtime source hash is enforced against the actual
+    # bytes resolved inside the bound workspace. Mismatch fails closed with NO
+    # reservation created and NO child launched (prevents stale-source execution).
+    if ($RequireManifestBinding -and $RuntimeSourceHashes.Count -eq 0) {
+        $base.stage = 'RUNTIME_SOURCE_AUTH'; $base.failure_reason = 'RUNTIME_SOURCE_HASHES_UNBOUND'
+        return $base
+    }
+    $runtimeSourceRows = @()
+    foreach ($rel in @($RuntimeSourceHashes.Keys | Sort-Object)) {
+        $want = ([string]$RuntimeSourceHashes[$rel]).ToUpper()
+        $full = [System.IO.Path]::GetFullPath((Join-Path $Workspace $rel))
+        if (-not (Test-Path -LiteralPath $full -PathType Leaf)) {
+            $runtimeSourceRows += [pscustomobject]@{ name = $rel; path = $full; sha256 = ''; expected = $want; match = $false; kind = 'runtime_source' }
+            $base.stage = 'RUNTIME_SOURCE_AUTH'; $base.failure_reason = 'RUNTIME_SOURCE_AUTHENTICATION_FAILED'
+            $base.before_authentication = @($runtimeSourceRows)
+            return $base
+        }
+        $got = (Get-FileSha256 -Path $full).ToUpper()
+        $match = ($got -eq $want)
+        $runtimeSourceRows += [pscustomobject]@{ name = $rel; path = $full; sha256 = $got; expected = $want; match = [bool]$match; kind = 'runtime_source' }
+        if (-not $match) {
+            $base.stage = 'RUNTIME_SOURCE_AUTH'; $base.failure_reason = 'RUNTIME_SOURCE_AUTHENTICATION_FAILED'
+            $base.before_authentication = @($runtimeSourceRows)
+            return $base
+        }
+    }
+    if ($runtimeSourceRows.Count -gt 0) { $base.before_authentication = @(@($base.before_authentication) + @($runtimeSourceRows)) }
 
     # ---- 2. Durable once-only reservation (exclusive create; survives crash/replay) ----
     if (-not (Test-Path -LiteralPath $ReservationDirectory)) { New-Item -ItemType Directory -Path $ReservationDirectory -Force | Out-Null }
@@ -998,7 +1029,8 @@ function Invoke-Mode1LocalStageABFromManifest {
         [string]$OperationId = '',
         [string]$Workspace = '',
         [string]$PythonPath = 'python',
-        [string]$ReleaseManifestPath = ''
+        [string]$ReleaseManifestPath = '',
+        [switch]$ReadOnlyPrelaunch
     )
     $ws = if ($Workspace) { $Workspace } else { (Split-Path -Parent (Split-Path $PSScriptRoot -Parent)) }
     if ([string]::IsNullOrWhiteSpace($ws)) { throw 'RELEASE_MANIFEST_MISSING_WORKSPACE' }
@@ -1063,6 +1095,8 @@ function Invoke-Mode1LocalStageABFromManifest {
     }
     $witness = @()
     foreach ($w in @($m.witness_paths)) { $witness += [string]$w }
+    $runtimeHashes = @{}
+    if ($m.runtime_source_hashes) { foreach ($p in @($m.runtime_source_hashes.PSObject.Properties)) { $runtimeHashes[[string]$p.Name] = [string]$p.Value } }
     $env = @{}
     foreach ($p in $m.environment.PSObject.Properties) { $env[$p.Name] = [string]$p.Value }
 
@@ -1086,7 +1120,39 @@ function Invoke-Mode1LocalStageABFromManifest {
         authorization_expiry_utc = [string]$m.authorization_expiry_utc
         immutable_bindings = $immutable
         witness_paths = $witness
+        runtime_source_hashes = $runtimeHashes
         environment = $env
+    }
+
+    if ($ReadOnlyPrelaunch) {
+        # Genuinely read-only: authenticate pinned runtime sources + immutable
+        # inputs + identity routing; NEVER reserve, NEVER launch the child.
+        $rows = @(); $ok = $true
+        if ($runtimeHashes.Count -eq 0) { $ok = $false; $rows += [pscustomobject]@{ name = '<runtime_source_hashes>'; sha256 = ''; expected = 'NONEMPTY_REQUIRED'; match = $false; kind = 'runtime_source' } }
+        foreach ($rel in @($runtimeHashes.Keys | Sort-Object)) {
+            $want = ([string]$runtimeHashes[$rel]).ToUpper()
+            $full = [System.IO.Path]::GetFullPath((Join-Path $ws $rel))
+            $got = if (Test-Path -LiteralPath $full -PathType Leaf) { (Get-FileSha256 -Path $full).ToUpper() } else { '' }
+            $mm2 = ($got -eq $want); if (-not $mm2) { $ok = $false }
+            $rows += [pscustomobject]@{ name = $rel; path = $full; sha256 = $got; expected = $want; match = [bool]$mm2; kind = 'runtime_source' }
+        }
+        foreach ($b in $immutable) {
+            $got = if (Test-Path -LiteralPath ([string]$b.Path) -PathType Leaf) { (Get-FileSha256 -Path ([string]$b.Path)).ToUpper() } else { '' }
+            $mm2 = ($got -eq ([string]$b.Sha256).ToUpper()); if (-not $mm2) { $ok = $false }
+            $rows += [pscustomobject]@{ name = [string]$b.Name; path = [string]$b.Path; sha256 = $got; expected = ([string]$b.Sha256).ToUpper(); match = [bool]$mm2; kind = 'immutable' }
+        }
+        $pyFull = if (Test-Path -LiteralPath $PythonPath -PathType Leaf) { [System.IO.Path]::GetFullPath($PythonPath) } else { '' }
+        if (-not $pyFull) { $ok = $false }
+        return [pscustomobject]@{
+            mode = 'READ_ONLY_PRELAUNCH'; ok = [bool]$ok
+            operation_id = [string]$m.operation_id; review_handoff_id = [string]$m.review_handoff_id
+            source_commit = [string]$m.source_commit
+            python_path_resolved = $pyFull
+            script_path_resolved = [System.IO.Path]::GetFullPath((Join-Path $ws ([string]$m.argument_list[0])))
+            working_directory = [string]$m.working_directory
+            reservations_created = 0; child_processes_launched = 0; scientific_status = $(if ($ok) { 'PRELAUNCH_PASS_READ_ONLY' } else { 'PRELAUNCH_FAIL_READ_ONLY' })
+            authentication = @($rows)
+        }
     }
 
     return Invoke-Mode1LocalStageAB `
@@ -1104,6 +1170,7 @@ function Invoke-Mode1LocalStageABFromManifest {
         -TimeoutSeconds ([int]$m.timeout_seconds) `
         -ImmutableBindings $immutable `
         -WitnessPaths $witness `
+        -RuntimeSourceHashes $runtimeHashes `
         -ExpectedScientificStatus ([string]$m.expected_scientific_status) `
         -EvidenceJsonPath ([string]$m.evidence_json_path) `
         -EvidenceManifestPath ([string]$m.evidence_manifest_path) `
@@ -1116,7 +1183,8 @@ function Invoke-Mode1LocalStageABFromManifest {
 
 # CLI entry (only when invoked as a script with a release manifest; never on dot-source).
 if ($MyInvocation.InvocationName -ne '.' -and -not [string]::IsNullOrWhiteSpace($OperationId)) {
-    $result = Invoke-Mode1LocalStageABFromManifest -OperationId $OperationId -ReleaseManifestPath $ReleaseManifestPath -Workspace $Workspace -PythonPath $PythonPath
+    $result = Invoke-Mode1LocalStageABFromManifest -OperationId $OperationId -ReleaseManifestPath $ReleaseManifestPath -Workspace $Workspace -PythonPath $PythonPath -ReadOnlyPrelaunch:$ReadOnlyPrelaunch
     $result | ConvertTo-Json -Depth 20
+    if ($ReadOnlyPrelaunch) { if ($result.ok) { exit 0 } else { exit 2 } }
     if ($result.binding_authenticated) { exit 0 } else { exit 2 }
 }
