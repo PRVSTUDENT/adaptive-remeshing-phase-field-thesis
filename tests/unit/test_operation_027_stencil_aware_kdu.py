@@ -398,7 +398,7 @@ def test_T27R_orientation_matched_credit_required():
     # interval_qualified is (incorrectly) True; *_2nd rows require the
     # matching orientation's interval_clean.
     def _row(h, cls, iq, plus_clean, minus_clean):
-        return {'h': h, 'classification': cls,
+        return {'h': h, 'classification': cls, 'target_block': 'row_d:col_u',
                 'block_errors': {'row_d': {'gate_pass': True, 'relevant_branch_ok': True,
                                            'block_classification': cls,
                                            'analytic_product_max': 0.5, 'fd_block_max': 0.5}},

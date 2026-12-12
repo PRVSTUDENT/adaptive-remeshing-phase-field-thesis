@@ -1,0 +1,32 @@
+{
+  "invocation": 4,
+  "authorized_by_review": "HND-METHODC-CASE3-027-RELEASE3-20261212-001",
+  "authorization_scope": "ONE_ADDITIONAL_BOUNDED_SYNTHETIC_QUALIFICATION_INVOCATION_ONLY (revised cap 4, consumed before 3)",
+  "corrected_package_commit": "15568212769902bcfe8db8fbdbf0ca430a6cd980",
+  "command": "python -m pytest tests/unit/test_operation_027_stencil_aware_kdu.py tests/unit/test_operation_019_fd_runtime_release.py -q",
+  "result": "22 passed, 1 failed in 1.03s (pytest-reported); wall elapsed 1.95s incl. interpreter startup; limit 120s honored",
+  "exit_code": 1,
+  "failure": {
+    "test": "test_T27R_orientation_matched_credit_required (acc1 first-order leg)",
+    "cause": "FIXTURE DEFECT, not production: the test-local _row omitted target_block='row_d:col_u', so the Kdu-scoped gate correctly did not apply and the first-order fixture row credited. Production Kdu rows always carry the marker (diagnostic sets row['target_block']).",
+    "disposition": "Fixture corrected source-only AFTER the invocation (marker added). NOT rerun: allocation 4/4 consumed whether pass/fail per RELEASE3 failure_policy. Correction requires a fresh bounded allocation before execution."
+  },
+  "passed_evidence": [
+    "T01-T10 original op027 set",
+    "T27 volumetric-transition exactness + piecewise interior switch",
+    "T27R positive-segment discriminating clean/crossing (reviewer cases)",
+    "T27R rescaled partition-touch (nonvacuous)",
+    "T27R gate-scope: Kdd/col_lam iq=None credit preserved; Kdu iq=None denied; wrong-orientation denied",
+    "T27R wrapper-routing registration (source-level)",
+    "complete op019 nine-block fixture (T09) incl. corruption rejection"
+  ],
+  "accounting": {
+    "invocations_consumed": 4,
+    "revised_cap": 4,
+    "remaining": 0,
+    "real_input_executions": 0,
+    "stage_c": 0, "abaqus": 0, "pbs": 0,
+    "cumulative_pbs": 138, "pbs_cap": 142
+  },
+  "status": "INVOCATION_4_CONSUMED_WITH_FIXTURE_FAILURE_PRESERVED; fresh allocation required"
+}
