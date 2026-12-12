@@ -1,0 +1,42 @@
+{
+  "record": "CASE3_ALL_ADAPTIVE_STEPS_NEXT_OPERATION_PLAN",
+  "audit_task": "METHOD_C_CASE3_ALL_ADAPTIVE_STEPS_CONVERGENCE_AUDIT_V1",
+  "authorization_status": "PLAN_ONLY_NOT_AUTHORIZED_BY_THIS_AUDIT",
+  "master_goal_status": "OPEN",
+  "pbs_cumulative": 138,
+  "pbs_cap": 142,
+  "priority_1_earliest_blocker": {
+    "operation": "RELEASE9 single half-increment forward experiment (already Decision-A conditionally approved; prerequisites outstanding)",
+    "target_u2_mm": 0.04630080946092959,
+    "increment_from_donor_mm": 0.00005,
+    "experimental_threshold": 1e-10,
+    "qualification_invocations": 0,
+    "physical_attempts": 1,
+    "wall_limit_seconds": 1800,
+    "prerequisites_outstanding": [
+      "Publish full RELEASE8 raw diagnostic JSON/journal/hashes (R9A-03)",
+      "Change EXP_FORWARD_TARGET scalar 0.04635080946092959 -> 0.04630080946092959 (R9A-04)",
+      "Fresh owner authorization bound to RELEASE9 Decision A (R9A-06)",
+      "Driver/wrapper/manifest/opdef identity reconciliation + read-only prelaunch PASS + unused reservation"
+    ],
+    "success_measurement": "Forward experimental pass at 1e-10 (3 repeats + audit) OR precisely classified bounded failure with full residual trajectory.",
+    "expected_benefit": "Directly tests whether halved increment escapes the ~8e-7 projection plateau; cheapest decisive Stage-D experiment."
+  },
+  "priority_2_if_half_increment_fails": {
+    "operation": "Offline phase/projection bottleneck diagnosis on existing traces (no new solves): active-set cardinality series, alpha-vs-active-set correlation, per-block residual decomposition",
+    "requires_new_decision_a": false,
+    "physical_attempts": 0
+  },
+  "priority_3_contingent_on_forward_pass": {
+    "operation": "Validate continuation checkpoint suitability, then first genuine F1852-driven remesh-transfer-fixed-load-reequilibration cycle",
+    "requires_fresh_review_and_owner_authorization": true
+  },
+  "explicitly_not_authorized": [
+    "RELEASE9 execution under this audit",
+    "Automatic retries or repeated halving",
+    "Tolerance relaxation or laddering",
+    "New Abaqus/PBS jobs",
+    "Solver redesign before the half-increment evidence exists"
+  ],
+  "early_blocker_statement": "Stage D forward coupled equilibrium (phase-stationarity/projection plateau ~8e-7), present on fixed and remeshed meshes alike; transfer and fixed-load re-equilibration are not the blocker."
+}
