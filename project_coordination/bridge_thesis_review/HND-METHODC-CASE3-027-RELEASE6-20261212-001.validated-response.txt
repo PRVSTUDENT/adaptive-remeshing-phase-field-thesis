@@ -1,0 +1,384 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-027-RELEASE6-20261212-001",
+  "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "approval_scope": "EXACTLY_ONE_GUARDED_LOCAL_REAL_INPUT_STAGE_AB_DIAGNOSTIC",
+  "review_summary": "APPROVE Decision A for exactly one bounded local Stage A/B diagnostic, subject to the existing authorization gates and explicit pre-execution identity checks specified below. Independent GitHub retrieval confirms that the previously missing exact operation definition and executable runtime manifest are now present. The operation definition, runtime manifest, owner authorization and successor wrapper consistently identify RELEASE6 and the frozen numerical package. Unlike previous reviews, the reviewer independently recomputed SHA-256 hashes directly from retrieved repository bytes and confirmed every advertised RELEASE6 artifact hash. The two additional imported scientific helper modules also match their historical qualified Operation 025 hashes. Independent commit comparison confirms that no numerical production module or synthetic test was changed between the qualified numerical commit and the RELEASE6 metadata commit. The diagnostic source explicitly sets RUN_STAGE_AB_ONLY=True, limits the walltime to 600 seconds and residual/Jacobian assembly calls to 200, and terminates before Stage C. A minor spelling error remains in a descriptive runtime_source_hashes key, and the wrapper does not itself consume that dictionary for source-byte authentication. These are addressed by explicit local pre-execution verification of the correctly named scientific source files against the independently verified hashes below, without modifying the approved runtime manifest or launching another qualification campaign. The previous executable-release blocker is closed sufficiently for this narrowly bounded experiment. Proceed toward measured physical evidence rather than further speculative numerical development.",
+  "decision_separation": {
+    "A": {
+      "physical_experiment_permission": "APPROVED",
+      "authorized_real_input_attempts": 1,
+      "operation_id": "method_c_case3_local_stageab_20261212_027",
+      "numerical_source_commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+      "release_metadata_commit": "fcc438102fdc6d9ed0d94d801943ba7bd41300f8",
+      "authorized_additional_synthetic_invocations": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "automatic_retry": false,
+      "physical_approval_hash_binding_permitted": true,
+      "pre_execution_identity_checks_required": true
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED",
+      "status": "No new physical numerical evidence accepted. A separate Decision B review must assess the measured diagnostic result."
+    },
+    "C": {
+      "method_c_completion": "NOT_ESTABLISHED",
+      "status": "OPEN",
+      "reason": "The real-state Kdu derivative verification, coupled Newton convergence, accepted forward propagation and multiple incremental remeshing cycles have not yet been established."
+    }
+  },
+  "evidence_inspection": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "qualified_numerical_source_commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+    "release_metadata_commit": "fcc438102fdc6d9ed0d94d801943ba7bd41300f8",
+    "hash_verification_method": "Retrieved exact repository file bytes through GitHub base64 retrieval, decoded the bytes and independently computed SHA-256 using a digest implementation checked against the standard SHA-256 test vector for abc. No numerical simulation or pytest execution was performed.",
+    "independently_verified_sha256": [
+      {
+        "path": "scripts/validation/coupled_newton_derivative_verification.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "sha256": "20831E1D974E8020BE6724B2113AF4D929A3F9D491175C6CB3D9606B5301B558",
+        "match": true
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "sha256": "55DC5B69363317783BAEEC10815F654B93F725B77E2BEEF23A70C7827A86939B",
+        "match": true
+      },
+      {
+        "path": "scripts/validation/generate_1427139_forensics_and_figure.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "sha256": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+        "match": true
+      },
+      {
+        "path": "scripts/validation/verify_n3_early_r1_preflight_qa15_to_qa17.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "sha256": "0D073C6538A6814824D1E8402122BBBDAF4C543466156EBEFE8CF08000227B81",
+        "match": true,
+        "comparison": "Matches the historical qualified Operation 025 runtime source hash."
+      },
+      {
+        "path": "scripts/validation/resolve_qa07_to_qa10_and_donor_212.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "sha256": "288457F07462DA0411CD485E4C002A8B55DAA07D7DB879759487437242D230",
+        "match": true,
+        "comparison": "Matches the historical qualified Operation 025 runtime source hash."
+      },
+      {
+        "path": "tests/unit/test_operation_027_stencil_aware_kdu.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "sha256": "70924BF94965E4A57E5AD574B60C5D3C35F9D8ACD8C3247F83691C67A5D5465A",
+        "match": true
+      },
+      {
+        "path": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261212_027.json",
+        "commit": "fcc438102fdc6d9ed0d94d801943ba7bd41300f8",
+        "sha256": "25ADE95B7EF32D531F8F769DA6078F242D3AC14FB399E4F1308B219C5C5951AC",
+        "git_blob_sha": "1f5838fb34ac069fd5ad3ed2667a6c5e8e110c62",
+        "match": true
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stageab_20261212_027.release-manifest.json",
+        "commit": "fcc438102fdc6d9ed0d94d801943ba7bd41300f8",
+        "sha256": "3C82C61D5D911DAEC0CE17B7187B6E62D9ED5A72C31AE6BB9FAF032846012796",
+        "git_blob_sha": "ee80250de5a347b8b9bdb2267ec89e327b2a4323",
+        "match": true
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "commit": "fcc438102fdc6d9ed0d94d801943ba7bd41300f8",
+        "sha256": "1CFC17F055950151A8EBA070BBCA5318076234DA36A842EF94C374AA798F898B",
+        "git_blob_sha": "71b723a61eca1c0286a673c09035a9e59c2d53a8",
+        "match": true,
+        "revision": "Pre-APPROVE binding wrapper"
+      },
+      {
+        "path": "project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json",
+        "commit": "fcc438102fdc6d9ed0d94d801943ba7bd41300f8",
+        "sha256": "307666C908C2CEBBD54F13ACF988804F325B5DB236F49779B1107F0461C6D781",
+        "git_blob_sha": "8658b8bf107a263edc231690e7dea48d8ba25fe7",
+        "match": true
+      }
+    ],
+    "owner_authorization": {
+      "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_027_OPTIONB.json",
+      "commit": "fcc438102fdc6d9ed0d94d801943ba7bd41300f8",
+      "git_blob_sha": "320419f0d517b29d86824292a37fc818cc6de538",
+      "authorization_id": "OWNER-AUTH-2026-12-11-STAGEAB-027-OPTIONB-001",
+      "provenance_label": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+      "is_cryptographically_authenticated_review": false,
+      "authorization_expiry_utc": "2026-12-13T23:59:59Z",
+      "exclusive_binding_consistent": true
+    },
+    "independent_commit_comparison": {
+      "base": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+      "head": "fcc438102fdc6d9ed0d94d801943ba7bd41300f8",
+      "commits_ahead": 3,
+      "commits_behind": 0,
+      "numerical_production_modules_changed": false,
+      "synthetic_test_sources_changed": false,
+      "changes": "Release metadata, operation definition, runtime manifest, owner authorization, session accounting, archived RELEASE5 review and operation-specific wrapper binding."
+    },
+    "verification_limitations": [
+      "Repository file hashes are independently verified in this review, but Windows-local file bytes remain inaccessible to the reviewer.",
+      "The executor's reported verification of all eight immutable input files must be corroborated by the existing wrapper authentication and documented local pre-execution checks.",
+      "The 25 passing synthetic tests remain a reported result corroborated by the previously inspected durable invocation-5 record, not an independently rerun test result.",
+      "Actual mocked PowerShell authorization-function execution was not demonstrated by the earlier source-level registration regression.",
+      "Complete current branch HEAD beyond the supplied pinned metadata commit was not independently established.",
+      "No repository writes, test executions, physical calculations, reservation creation or job submissions were performed by this reviewer."
+    ]
+  },
+  "findings": [
+    {
+      "id": "R27T_EXECUTABLE_OPERATION_DEFINITION",
+      "severity": "CRITICAL",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The exact operation-definition path required by Invoke-Mode1LocalStageABFromManifest now exists. It identifies operation 027, points to the correct executable runtime manifest and pins both commit_sha and source_commit to ef558b15de3373e46faa6612e5fa32941ba88f8f.",
+      "disposition": "The previous RELEASE_IDENTITY_UNBOUND packaging blocker is closed at repository source level."
+    },
+    {
+      "id": "R27T_CANDIDATE_SUMMARY_RUNTIME_MANIFEST_MISMATCH",
+      "severity": "CRITICAL",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The candidate summary and executable runtime manifest are now separate artifacts with independently verified distinct SHA-256 identities. The wrapper bound027.Manifest and owner authorization both bind the actual runtime manifest SHA-256 3C82C61D5D911DAEC0CE17B7187B6E62D9ED5A72C31AE6BB9FAF032846012796.",
+      "disposition": "Preserve the exact reviewed runtime manifest bytes. Do not substitute the candidate summary."
+    },
+    {
+      "id": "R27T_ACTUAL_EXECUTION_LIMITS_NOT_INSPECTABLE",
+      "severity": "MAJOR",
+      "status": "RESOLVED_SOURCE_LEVEL",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The executable runtime manifest now contains the workspace, Python313 interpreter, numerical child argument, input and output environment, timeout, reservation identity, eight immutable bindings, evidence destinations and authorization expiry. The actual diagnostic source explicitly enforces Stage A/B-only execution and sets its walltime and assembly budgets to 600 seconds and 200 calls, with phase-preflight limit 500 and batch size 128.",
+      "sources": [
+        "project_coordination/local_execution/method_c_case3_local_stageab_20261212_027.release-manifest.json",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py:60-89",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py:141-160",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py:1105-1125"
+      ],
+      "disposition": "The intended bounded execution is inspectable. No extension into Stage C is authorized."
+    },
+    {
+      "id": "R27U_RUNTIME_SOURCE_PATH_TYPO",
+      "severity": "MINOR",
+      "status": "ACCEPTED_WITH_EXPLICIT_PRE_EXECUTION_CHECK",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The runtime manifest's descriptive runtime_source_hashes dictionary spells the derivative module as scripts/validation/couple_newton_derivative_verification.py, omitting the letter d from coupled. The diagnostic imports the correctly named coupled_newton_derivative_verification.py, and the separate candidate manifest contains that correct path. The independently computed hash of the correctly named source matches the intended registered hash.",
+      "disposition": "Treat this as a descriptive metadata spelling error, not a numerical source defect. Preserve the approved runtime manifest bytes and explicitly verify the correctly named source file using SHA-256 20831E1D974E8020BE6724B2113AF4D929A3F9D491175C6CB3D9606B5301B558. Record this clarification in the execution evidence. Do not rename the source, change the numerical algorithm, or silently edit the authenticated manifest.",
+      "blocking_condition": "If the actual local source cannot be authenticated at its correct path, do not launch the physical attempt."
+    },
+    {
+      "id": "R27U_LOCAL_RUNTIME_SOURCE_AUTHENTICATION",
+      "severity": "MAJOR",
+      "status": "PRE_EXECUTION_CONDITION",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The wrapper authenticates entries from immutable_bindings and compares witness_paths before and after execution. It does not directly consume the descriptive runtime_source_hashes dictionary. The reviewed runtime manifest contains eight immutable input bindings and an empty witness_paths list.",
+      "required_disposition": "Before invoking the guarded wrapper, independently hash all five scientific runtime source modules listed in this response, using their actual correctly named local paths. Confirm equality with the verified repository hashes. Preserve the same source identities after execution and publish the before/after hashes. These are read-only identity checks, not another synthetic qualification invocation.",
+      "additional_requirement": "Confirm the approved interpreter and dependency paths resolve to the intended local environment and that imports cannot select unintended copies of the scientific modules.",
+      "prohibition": "Do not replace, disable or bypass any existing wrapper authentication or reservation gate."
+    },
+    {
+      "id": "R27T_WRAPPER_REVISION_HASH_DISTINCTION",
+      "severity": "MINOR",
+      "status": "RESOLVED_WITH_EXPECTED_SUCCESSOR_BINDING",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The RELEASE6 pre-approval wrapper bytes independently match the advertised SHA-256. The candidate summary retains the earlier numerical-package wrapper hash, while the actual successor wrapper has its own verified identity. Binding this approval necessarily produces another wrapper revision.",
+      "permitted_change": "Replace only bound027.Approve='TO_BE_PINNED_AT_COMMIT' with the actual SHA-256 of this matching archived validated APPROVE response.",
+      "required_disposition": "Record the resulting wrapper hash and successor commit. Confirm that no other wrapper logic, numerical source, manifest or owner-authorization binding was altered. Preserve all earlier wrapper revisions and review transactions."
+    },
+    {
+      "id": "R27S_SYNTHETIC_QUALIFICATION",
+      "severity": "MAJOR",
+      "status": "ACCEPTED_FOR_BOUNDED_EXPERIMENT",
+      "evidence_status": "DIRECTLY_VERIFIED_ACCOUNTING_RECORD_AND_REPORTED_EXECUTION",
+      "finding": "Invocation 5 reported 25 passed in 0.86 seconds, exit 0, at the exact frozen numerical commit. Independent comparison confirms that the numerical modules and test sources have not changed in the RELEASE6 metadata reconciliation.",
+      "disposition": "No further numerical correction or synthetic qualification campaign is authorized. The synthetic allocation remains exhausted at 5/5."
+    },
+    {
+      "id": "R27_REAL_STATE_STENCIL_EXISTENCE",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "AUTHORIZED_FOR_BOUNDED_PHYSICAL_DIAGNOSIS",
+      "evidence_status": "MISSING_UNTIL_EXECUTION",
+      "finding": "It remains unknown whether the actual increment-16 state admits an informative mechanical direction with sufficiently wide authenticated history-compatible central or same-side second-order Kdu stencils.",
+      "scientific_interpretation": "The approved experiment addresses this uncertainty. A passing result requires all registered gates, not simply the existence of a candidate direction. A failure to find an eligible direction within 512 candidate evaluations establishes a bounded negative search outcome, not mathematical nonexistence of such directions or proof that the analytical Kdu tangent is wrong."
+    }
+  ],
+  "approved_experiment": {
+    "operation_id": "method_c_case3_local_stageab_20261212_027",
+    "attempt_id": "method_c_case3_local_stageab_20261212_027",
+    "review_handoff_id": "HND-METHODC-CASE3-027-RELEASE6-20261212-001",
+    "entrypoint": "Invoke-Mode1LocalStageABFromManifest",
+    "wrapper": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+    "runtime_manifest": "project_coordination/local_execution/method_c_case3_local_stageab_20261212_027.release-manifest.json",
+    "runtime_manifest_sha256": "3C82C61D5D911DAEC0CE17B7187B6E62D9ED5A72C31AE6BB9FAF032846012796",
+    "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+    "working_directory": "D:\\Master thesis\\methodc-local-97f8c363f",
+    "python_path": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "child_argument": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "input_directory": "D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013",
+    "output_directory": "D:\\Master thesis\\methodc-local-97f8c363f\\results\\validation\\stageab_20261212_027",
+    "reservation_directory": "D:\\Master thesis\\methodc-local-97f8c363f\\project_coordination\\local_execution",
+    "authorization_expiry_utc": "2026-12-13T23:59:59Z",
+    "execution_mode": "RUN_STAGE_AB_ONLY=True",
+    "donor": {
+      "abaqus_job_id": 1427568,
+      "case": 3,
+      "step": 3,
+      "last_converged_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "prescribed_displacement_increment_mm": 5e-11
+    },
+    "immutable_bindings": {
+      "donor_state": {
+        "file": "dc_ext_r1_step3_terminal_state_prebound.npz",
+        "sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0"
+      },
+      "input_deck": {
+        "file": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp",
+        "sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC"
+      },
+      "uel": {
+        "file": "f42_mixed_uel_v3_r2_incr_u.for",
+        "sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696"
+      },
+      "production_scientific_audit": {
+        "file": "production_1427568_prebound_scientific_audit.json",
+        "sha256": "193E34C31F5EBEE70A1669938C5A3707382C1EABB471E1F98B7C0BC60CEFA7C3"
+      },
+      "batch_release": {
+        "file": "increment16_1427568_batch_release.json",
+        "sha256": "80DE4DFA77BD78BBB88531463B06F6B6543474AC6E53193DDC9417584B17AF40"
+      },
+      "coupled_block": {
+        "file": "increment16_1427568_coupled_block.json",
+        "sha256": "0B6EE7E19A4544E2840F453DB678A4C0697AFE3779A63C28580C587973C8E6DA"
+      },
+      "feasible_blocks": {
+        "file": "increment16_1427568_feasible_blocks.json",
+        "sha256": "B8E6A338C7A137C88EF5F9E42F76A420EB409F0CC33DA2559404676BF403FECA"
+      },
+      "matching_review_response_archive": {
+        "file": "HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json",
+        "sha256": "A7BE0CE424F991E16D65CC6A5766CC9B9629A4BC5210E8A3D92192D24F870E7C"
+      }
+    },
+    "limits": {
+      "maximum_physical_attempts": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_total_residual_and_jacobian_assembly_calls": 200,
+      "maximum_phase_preflight_iterations": 500,
+      "maximum_phase_release_batch": 128,
+      "maximum_candidate_evaluations": 512,
+      "maximum_coupled_newton_solves": 0,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "additional_synthetic_invocations": 0,
+      "automatic_retry": false
+    },
+    "preserved_acceptance_gates": {
+      "diagnostic_residual_strict_upper_bound": 1e-12,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "finite_difference_relative_tolerance": 1e-5,
+      "finite_difference_near_zero_absolute_tolerance": 1e-9,
+      "res_scale": 0.001,
+      "minimum_admissible_base_h": 1e-6,
+      "maximum_admissible_base_h": 0.001,
+      "minimum_same_side_step_separation_factor": 2,
+      "required_nonzero_block_coverage": [
+        "row_u:col_u",
+        "row_u:col_d",
+        "row_d:col_u",
+        "row_d:col_d",
+        "row_d:col_lam",
+        "row_lam:col_d",
+        "row_lam:col_lam"
+      ],
+      "required_independently_authenticated_structural_zeros": [
+        "row_u:col_lam",
+        "row_lam:col_u"
+      ],
+      "required_total_block_coverage": 9,
+      "crossing_secant_positive_credit_permitted": false,
+      "targeted_first_order_kdu_credit_permitted": false,
+      "missing_targeted_interval_provenance_credit_permitted": false
+    },
+    "pre_execution_conditions": [
+      "Validate the matching RELEASE6 bridge response against its original protocol, correlation, task, goal and canonical rule identities.",
+      "Archive this exact validated APPROVE response and compute its actual SHA-256. Do not invent a hash or reuse any earlier rejected response.",
+      "Populate only bound027.Approve with that actual hash and preserve the verified runtime manifest bytes.",
+      "Record the successor wrapper commit and hash and confirm that the approval-binding change is limited to the intended placeholder replacement.",
+      "Verify the local operation definition, runtime manifest, candidate summary and owner authorization against the reviewed package identities.",
+      "Verify all five scientific runtime source files against the exact independently computed SHA-256 values in this response, using the correct derivative-module filename.",
+      "Verify all eight immutable inputs at the exact approved paths.",
+      "Confirm the approved interpreter, intended dependency paths, authorization expiry, unused reservation identity and exclusive output destination.",
+      "Invoke only the existing manifest-based guarded entrypoint. All existing authentication, containment, reservation and execution limits remain mandatory."
+    ],
+    "failure_policy": "If a pre-execution identity check or authorization gate fails, do not launch the numerical child. Preserve the actual blocker and do not bypass the guard. If the physical attempt is consumed, whether it passes, fails, times out or is interrupted, no second attempt or automatic retry is authorized."
+  },
+  "required_decision_b_evidence": {
+    "primary_result_file": "increment16_1427568_consistent_coupled_newton_r3.json",
+    "result_manifest_file": "increment16_1427568_consistent_coupled_newton_r3_manifest.json",
+    "required_artifacts": [
+      "Complete guarded execution result and terminal reservation record",
+      "Exact command, interpreter, working directory and environment identities",
+      "Process exit code, walltime, termination reason and bounded execution counters",
+      "Before and after immutable input and scientific runtime source SHA-256 checks",
+      "Stage A predecessor reproduction and authenticated donor/load identity",
+      "Stage B F02 suppression and residual-equivalence evidence",
+      "Actual mechanical candidate count, ranking outcome and selected direction identity",
+      "Complete sampled h grid, directional analytical products, finite-difference errors and per-block acceptance",
+      "First and second endpoint evaluations, signed distances, history signatures and interval qualification for the actual credited orientation",
+      "Explicit seven-block nonzero coverage and two structural-zero results",
+      "Negative-control and crossing-credit audit",
+      "Stage C not executed, committed state unchanged and no restart from diagnostic arrays",
+      "Evidence SHA-256 values, source commit, release commit and updated execution accounting"
+    ],
+    "positive_outcome": "STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW, supported by complete nine-block acceptance and all unchanged scientific and execution gates.",
+    "negative_outcome": "JACOBIAN_VERIFICATION_INCONCLUSIVE or another authentic bounded diagnostic failure, with the exact missing coverage, candidate-search result or execution-limit cause preserved.",
+    "interpretation": "Neither outcome authorizes Stage C. A passing Stage A/B result is evidence for a subsequent independent scientific review, not proof of Method C completion."
+  },
+  "execution_accounting": {
+    "synthetic_invocations_consumed": 5,
+    "synthetic_invocations_authorized": 5,
+    "remaining_synthetic_invocations": 0,
+    "additional_synthetic_invocations_authorized": 0,
+    "reported_operation_027_real_input_executions_before_approval": 0,
+    "newly_authorized_real_input_executions": 1,
+    "maximum_total_operation_027_real_input_executions": 1,
+    "newly_authorized_stage_c_solves": 0,
+    "newly_authorized_abaqus_invocations": 0,
+    "newly_authorized_pbs_submissions": 0,
+    "reported_cumulative_pbs_submissions": 138,
+    "registered_pbs_cap": 142,
+    "numerically_remaining_pbs_allocation": 4,
+    "pbs_allocation_authorized_by_this_response": 0,
+    "automatic_retry": false
+  },
+  "next_instruction_to_antigravity": "Proceed with the single approved guarded physical Stage A/B diagnostic under RELEASE6. The numerical preparation and executable release-binding review are sufficiently complete. Do not initiate another correction or synthetic qualification campaign. Archive and validate this matching APPROVE response, compute its actual SHA-256 and replace only the bound027.Approve placeholder. Preserve the approved runtime manifest SHA-256 3C82C61D5D911DAEC0CE17B7187B6E62D9ED5A72C31AE6BB9FAF032846012796 and record the resulting wrapper commit and hash. Perform the explicitly required read-only local identity checks before reservation or numerical child launch, including the five scientific source hashes and eight immutable input hashes. The descriptive runtime_source_hashes key missing the letter d is resolved for this approval by verifying the correctly named coupled_newton_derivative_verification.py against its independently verified hash; no manifest modification or new review round is required solely for that spelling error. If any actual identity differs, stop before launch and preserve the mismatch. Otherwise invoke exactly once through Invoke-Mode1LocalStageABFromManifest for method_c_case3_local_stageab_20261212_027, using the approved runtime manifest and the unchanged increment-15 donor to increment-16 target. Enforce 600 seconds, 200 residual/Jacobian assemblies, 500 phase-preflight iterations, batch size 128, at most 512 candidate evaluations, Stage A/B only, zero Stage C, Abaqus and PBS, and no automatic retry. Obtain the actual physical Kdu verification evidence and publish the complete commit-pinned result, source/input authentication, execution accounting and required Decision B artifacts regardless of whether the scientific outcome is positive or negative. Preserve all committed physical states and frozen numerical formulation. Submit the measured evidence for one fresh Decision B review. Do not proceed directly to Stage C or forward propagation on the basis of this Decision A approval. The immediate priority is now physical evidence. No additional numerical preparation, test reruns or generalized infrastructure development is authorized.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the unchanged real increment-16 diagnostic state admits an informative mechanical direction with authenticated history-compatible central or separated same-side second-order Kdu stencils that satisfy the original finite-difference tolerances while preserving all previously accepted Jacobian block paths.",
+    "expected_numerical_result": "Exactly one guarded local Stage A/B attempt using the independently verified frozen numerical package and executable RELEASE6 runtime manifest. Obtain authentic complete nine-block verification or a bounded negative diagnostic with explicit endpoint provenance, candidate-search evidence, unchanged immutable inputs, measured execution counters and no Stage C execution. Publish commit-pinned evidence for Decision B without retry.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
