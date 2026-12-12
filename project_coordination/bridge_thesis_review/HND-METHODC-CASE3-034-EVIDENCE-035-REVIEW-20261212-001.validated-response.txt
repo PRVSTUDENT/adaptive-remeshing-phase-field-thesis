@@ -1,0 +1,545 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-034-EVIDENCE-035-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-STAGEC-EXECUTABLE-ENTRY-CLOSURE-20261212-034",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "approval_scope": "BOUNDED_NEGATIVE_PHYSICAL_DIAGNOSTIC_RECORD_ONLY",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "ACCEPT the Operation 034 measured negative diagnostic record. This experiment establishes significant scientific progress: Stage A reproduced the predecessor reconstruction, Stage B achieved complete nine-block Jacobian acceptance, and the guarded execution successfully entered Stage C. The remaining observed failure occurs inside the first reduced-space Newton direction construction, before globalization or any accepted coupled state update. Independent source inspection identifies a concrete algorithmic restriction: the exact-switch correction loop can add rows to the active set but cannot release previously activated rows when their recomputed directional projection inequalities demand the inactive branch. The final recorded failure contains exactly 4645 distinct inconsistent phase-row indices at correction index 5. The evidence does not establish that no feasible Newton direction exists, nor does it demonstrate a defective physical residual or analytical tangent. Prescribe one targeted bidirectional active-set correction operation, retaining the validated physical formulation and scientific gates. No new physical attempt is authorized by this Decision B.",
+  "decision_separation": {
+    "A_experiment_permission": {
+      "decision": "NOT_REQUESTED_NOT_GRANTED",
+      "previous_operation_034_physical_authorization": "CONSUMED",
+      "new_real_input_attempts_authorized": 0,
+      "new_stage_c_solves_authorized": 0,
+      "new_abaqus_invocations_authorized": 0,
+      "new_pbs_submissions_authorized": 0,
+      "preparation_permission": "ONE_TARGETED_NUMERICAL_ALGORITHM_CORRECTION_WITH_BOUNDED_SYNTHETIC_QUALIFICATION_ONLY"
+    },
+    "B_scientific_acceptance": {
+      "decision": "APPROVE_BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_ONLY",
+      "stage_a": "ACCEPTED_REPRODUCTION",
+      "stage_b": "ACCEPTED_COMPLETE_MEASURED_JACOBIAN_COVERAGE",
+      "stage_c_entry": "SUCCESSFULLY_EXECUTED",
+      "stage_c_equilibrium": "NOT_ACHIEVED",
+      "stage_d_physical_acceptance": "NOT_ESTABLISHED",
+      "physical_restart_permission": false
+    },
+    "C_master_goal_completion": {
+      "decision": "NOT_ESTABLISHED",
+      "reason": "No coupled Newton state update was accepted. Forward crack propagation, physically accepted restart continuity, multiple adaptive remeshing cycles and complete physical response, mesh, damage and computational-cost evidence remain outstanding."
+    }
+  },
+  "independent_artifact_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "evidence_commit": "f3ec952aa52eb0db14dfccd7e9883722a17bc29d",
+    "qualified_numerical_commit": "3b66128e55d221e8988ba4dfe54fbd32e5a37ce7",
+    "release_rebind_commit": "9f095942af0a99a5b3fcd18458195b6b6ab0ba7e",
+    "evidence_directory": "results/validation/evidence_stagec_20261212_034_guarded/",
+    "verified_artifacts": [
+      {
+        "path": "results/validation/evidence_stagec_20261212_034_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+        "git_blob": "099555a9ba6d67e1481682cca557d50695c82652",
+        "bytes": 1533872,
+        "independently_recomputed_sha256": "FF2BAB846991C98AD2BA4990ACD62142F4ECD0C08463EA92B20A80983722F6DA",
+        "advertised_hash_matches": true
+      },
+      {
+        "path": "results/validation/evidence_stagec_20261212_034_guarded/terminal_evidence.json",
+        "git_blob": "660807810a196fdd7e58d1b7cc94ccbbd0aa310c",
+        "content_inspected": true
+      },
+      {
+        "path": "results/validation/evidence_stagec_20261212_034_guarded/increment16_1427568_consistent_coupled_newton_r3_manifest.json",
+        "git_blob": "de901fac8ae9b8016f06210b50c991597a17cb65",
+        "content_inspected": true
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_034.release-manifest.json",
+        "git_blob": "94b6e0d547e6cb82355ef857d86f3b1f415a6f83",
+        "independently_recomputed_sha256": "6D43400E9225871CCB5BF6AF9104E584C239DCEF976CCD949E66B1C4B9DA79DA",
+        "advertised_hash_matches": true
+      },
+      {
+        "path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-034-RELEASE2-20261212-001.validated-response.txt",
+        "git_blob": "ec36a5724f0efe81ebd545eb4c4225c6213fae69",
+        "independently_recomputed_sha256": "6519D69D160B65027A3E8968E5F9530BC3F95D3DC7A9D9B229ABBCA83DECABF8",
+        "advertised_hash_matches": true
+      }
+    ],
+    "inspected_numerical_source": {
+      "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": {
+        "git_blob": "00fc1e3ef4a82d42c983cbd3853df186eba26078",
+        "same_blob_as_approved_release": true
+      },
+      "scripts/validation/reduced_space_pdas_newton.py": {
+        "git_blob": "b26365994898d283c1f4a71edf208c43f513ae8b",
+        "same_blob_as_approved_release": true
+      }
+    },
+    "hash_verification_method": "SHA-256 independently computed over retrieved base64-decoded repository file bytes, with the hash implementation checked against the standard abc test vector.",
+    "provenance": {
+      "authorization_route": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+      "dispatcher_attested": false,
+      "binding_authenticated": false,
+      "local_prelaunch_hash_verification": "REPORTED_IN_TERMINAL_EVIDENCE",
+      "cryptographically_authenticated_review_claim_permitted": false
+    }
+  },
+  "measured_results": {
+    "physical_target": {
+      "job_id": 1427568,
+      "case": 3,
+      "step": 3,
+      "committed_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "load_increment_mm": 5e-11
+    },
+    "execution": {
+      "process_exit_code": 0,
+      "scientific_status": "FAIL_FEASIBLE_NEWTON_DIRECTION",
+      "wrapper_failure_reason": "EVIDENCE_STATUS_NONPASSING",
+      "process_duration_seconds": 63.441286,
+      "diagnostic_elapsed_seconds": 61.834167799999705,
+      "cpu_seconds": 62.234375,
+      "assembly_calls": 123,
+      "preflight_solves": 2,
+      "coupled_linear_solve_attempts": 6,
+      "coupled_newton_iterations_entered": 1,
+      "backtracking_trials": 0,
+      "accepted_coupled_newton_steps": 0,
+      "attempts_consumed": 1,
+      "physical_candidate_exported": false,
+      "forward_crack_propagation_established": false
+    },
+    "stage_a": {
+      "reproduction_status": "PHASE_PASS_PENDING_REASSEMBLY",
+      "identities_match": true,
+      "predecessor_iterations_expected": 28,
+      "predecessor_iterations_measured": 28,
+      "donor_mechanical_residual_inf_after_solve": 6.9605779473569385e-15,
+      "final_original_projection_inf": 9.82705347832396e-13,
+      "final_stationarity_inf": 8.250627930167007e-18,
+      "donor_mechanical_equilibration_residual_inf": 6.003444269486735e-15,
+      "phase_pass": true,
+      "interpretation": "These are component-specific preflight residuals in their native scaling. They must not be presented as a simultaneous coupled equilibrium residual."
+    },
+    "stage_b": {
+      "directional_fd_pass": true,
+      "complete_fd_acceptance": true,
+      "required_nonzero_blocks_accepted": 7,
+      "required_structural_zero_blocks_accepted": 2,
+      "total_required_blocks_accepted": 9,
+      "credited_crossing_failures": 0,
+      "crossing_exclusion_records": 105,
+      "mechanical_free_dofs": 23484,
+      "phase_dofs": 11792,
+      "Kdu_nnz_committed_H15_floor": 201200,
+      "Kdu_nnz_already_maximized_trial_floor": 0,
+      "residual_equivalence": 0.0,
+      "selected_mechanical_direction": "localized_dof_11077_plus",
+      "selected_route": "positive_2nd",
+      "selected_base_steps": [
+        1e-6,
+        2e-6
+      ],
+      "selected_Kdu_product_max": 0.15970526384751,
+      "history_active_quadrature_points": {
+        "quadrilateral": 2291,
+        "triangular": 326,
+        "total": 2617
+      },
+      "history_switches_at_base": {
+        "quadrilateral": 0,
+        "triangular": 0
+      },
+      "projection_branch_counts": {
+        "strict_interior": 1296,
+        "strict_lower": 1771,
+        "strict_upper": 0,
+        "fixed": 43,
+        "exact_lower": 8682,
+        "exact_upper": 0
+      },
+      "interpretation": "The consistent-history tangent and the selected directional finite-difference verification have cleared the established Stage B gate for this measured base state. This is not a proof of every generalized Jacobian or every future nonlinear iterate."
+    },
+    "stage_c": {
+      "entry_gate": "PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED",
+      "executed": true,
+      "terminal_event": "exact_switch_inconsistent",
+      "terminal_outer_iteration": 1,
+      "terminal_correction_index_zero_based": 5,
+      "terminal_inconsistent_rows_count": 4645,
+      "terminal_unique_inconsistent_rows_count": 4645,
+      "terminal_row_index_range": [
+        119,
+        11790
+      ],
+      "stored_newton_trace_records": 1,
+      "accepted_step": false,
+      "globalization_reached": false,
+      "initial_full_coupled_residual_norm": "NOT_RECORDED_IN_RETRIEVED_TRACE",
+      "per_factorization_active_set_cardinalities": "NOT_RECORDED",
+      "per_factorization_addition_counts": "NOT_RECORDED",
+      "per_factorization_release_counts": "RELEASE_NOT_IMPLEMENTED",
+      "interpretation": "The exact terminal inconsistent-row set is verified. The reported approximately 5000 rows activated across preceding factorizations is not independently recoverable as a cumulative count from the available one-record trace."
+    },
+    "final_state_diagnostics": {
+      "signed_damage_change_vs_raw_donor": {
+        "min": 0.0,
+        "max": 1.8816059821347153e-12
+      },
+      "signed_damage_change_vs_clipped_donor": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "signed_history_change_vs_H15": {
+        "min": 0.0,
+        "max": 1.490317345087533e-7
+      },
+      "phase_lower_violation_max": 0.0,
+      "phase_upper_violation_max": 0.0,
+      "immutable_inputs_unchanged_final": true,
+      "committed_history_immutable_final": true,
+      "physical_energy_acceptance": "NOT_ESTABLISHED",
+      "external_work_acceptance": "NOT_ESTABLISHED",
+      "physical_restart_candidate": false
+    }
+  },
+  "findings": [
+    {
+      "id": "R35-01",
+      "classification": "MAJOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The historical Stage A/B executable and Jacobian-verification blockers have been cleared for the actual increment-16 diagnostic. All nine required blocks are accepted, and the Stage C entry markers are present in the measured evidence.",
+      "required_action": "Preserve Stage A/B source and acceptance logic. Do not reopen derivative-direction preparation or modify the validated physical assembly."
+    },
+    {
+      "id": "R35-02",
+      "classification": "CRITICAL",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_AND_TERMINAL_RECORD",
+      "finding": "The exact-switch correction loop in diagnose_1427568_consistent_coupled_newton.py uses an active-set union operation at approximately lines 1336-1342. It never removes previously activated exact-switch rows. If every newly inconsistent row already belongs to the active set, it terminates with FAIL_FEASIBLE_NEWTON_DIRECTION at approximately lines 1343-1348. This is the actual recorded terminal event.",
+      "scientific_interpretation": "The measured failure demonstrates exhaustion of the implemented monotone add-only correction strategy, not nonexistence of a feasible solution to the directional complementarity problem.",
+      "required_action": "Implement mathematically consistent bidirectional exact-switch active-set correction, permitting both activation and release."
+    },
+    {
+      "id": "R35-03",
+      "classification": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The final inconsistent set contains 4645 unique phase indices. The current trace does not contain the five preceding correction histories, signed switch-direction margins or active-set membership snapshots. Consequently, the complete sequence of additions and the magnitude of the final inconsistency cannot be reconstructed independently.",
+      "required_action": "Record compact per-factorization correction diagnostics in the successor. Do not launch another physical experiment merely to reconstruct the missing historical trace."
+    },
+    {
+      "id": "R35-04",
+      "classification": "MAJOR",
+      "status": "RESOLVED_FOR_CURRENT_EVIDENCE",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The six charged coupled factorization attempts, one entered Newton iteration and zero backtracking trials are consistent with a failure in the inner active-set correction loop. There is no evidence that the actual Armijo line search failed.",
+      "required_action": "Do not modify Armijo parameters, backtracking acceptance, load stepping or residual tolerances in response to this failure."
+    },
+    {
+      "id": "R35-05",
+      "classification": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The current exact-switch consistency helper already defines the correct directional inequalities for active and inactive lower and upper switches. The missing capability is the inverse active-to-inactive transition, rather than a need to change the directional derivative itself.",
+      "required_action": "Reuse the existing mathematically correct projection derivative and consistency definitions. Change active-set update logic only."
+    },
+    {
+      "id": "R35-06",
+      "classification": "MINOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The inner correction loop treats any nonfinite maximum feasible step as potentially unbounded. Positive infinity is a legitimate unbounded-step sentinel, but NaN and negative infinity are not.",
+      "required_action": "Distinguish positive infinity from invalid nonfinite values in the successor's feasible-step check. Fail closed on NaN, negative infinity and negative step limits."
+    },
+    {
+      "id": "R35-07",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "NOT_ESTABLISHED",
+      "finding": "A bidirectional exact-switch active-set solver may remove the observed restriction, but it may also encounter cycling, singular reduced systems, an infeasible direction or failure of residual descent. The coupled phase-field Jacobian need not satisfy assumptions guaranteeing finite active-set convergence.",
+      "required_action": "Test the targeted algorithmic hypothesis without promising convergence. Preserve cycle detection and bounded failure termination."
+    },
+    {
+      "id": "R35-08",
+      "classification": "MAJOR",
+      "status": "NOT_ACCEPTED_AS_PHYSICAL_SUCCESS",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Zero recorded bound violations and nonnegative diagnostic damage/history changes do not establish an accepted increment-16 physical state. No coupled Newton update was accepted, no physical candidate was exported, and complete physical energy/work acceptance was not established.",
+      "required_action": "Retain the diagnostic-only designation. Never use these arrays as restart checkpoints."
+    }
+  ],
+  "prescribed_next_operation": {
+    "operation_id": "METHOD-C-CASE3-BIDIRECTIONAL-EXACT-SWITCH-PDAS-20261212-036",
+    "scope": "ONE_TARGETED_ACTIVE_SET_ALGORITHM_CORRECTION",
+    "objective": "Remove the directly observed add-only active-set restriction and qualify the actual bidirectional correction path without changing the validated physical problem.",
+    "causal_evidence_status": "PLANNED",
+    "input_reference": {
+      "accepted_negative_evidence_commit": "f3ec952aa52eb0db14dfccd7e9883722a17bc29d",
+      "accepted_negative_evidence_sha256": "FF2BAB846991C98AD2BA4990ACD62142F4ECD0C08463EA92B20A80983722F6DA",
+      "qualified_runtime_commit": "3b66128e55d221e8988ba4dfe54fbd32e5a37ce7",
+      "physical_inputs": "PRESERVE_ALL_EIGHT_IMMUTABLE_BINDINGS"
+    },
+    "mathematical_requirements": {
+      "unknown_direction": "p = (delta_u, delta_d, delta_lambda)",
+      "projection_residual": "P(d,lambda) = clip(d + lambda, L, U) - d",
+      "projection_argument": "z = d + lambda",
+      "directional_projection_argument": "s = delta_d + delta_lambda",
+      "exact_lower_switch": {
+        "condition": "z_i = L_i, L_i < U_i, not fixed",
+        "directional_derivative": "DP_i[p] = max(s_i,0) - delta_d_i",
+        "active_branch_consistency": "s_i <= 0",
+        "inactive_branch_consistency": "s_i >= 0",
+        "activation_rule": "If inactive and s_i < 0, activate row i.",
+        "release_rule": "If active and s_i > 0, release row i."
+      },
+      "exact_upper_switch": {
+        "condition": "z_i = U_i, L_i < U_i, not fixed",
+        "directional_derivative": "DP_i[p] = min(s_i,0) - delta_d_i",
+        "active_branch_consistency": "s_i >= 0",
+        "inactive_branch_consistency": "s_i <= 0",
+        "activation_rule": "If inactive and s_i > 0, activate row i.",
+        "release_rule": "If active and s_i < 0, release row i."
+      },
+      "equality_case": "When s_i = 0, either directional branch is mathematically admissible. Retain the current consistent branch deterministically to avoid gratuitous switching.",
+      "strict_branch_requirements": [
+        "Strict lower projection rows retain their lower-active classification within the current linearization.",
+        "Strict upper projection rows retain their upper-active classification within the current linearization.",
+        "Strict interior projection rows retain their inactive classification within the current linearization.",
+        "Fixed damage rows remain fixed and cannot be released.",
+        "Do not reinterpret near-switch rows as exact switches by introducing a new classification tolerance."
+      ],
+      "simultaneous_update": "A_next = (A_current minus R) union B, where R is the set of direction-inconsistent active exact-switch rows requiring release and B is the set of direction-inconsistent inactive exact-switch rows requiring activation.",
+      "prescribed_increment_reconstruction": [
+        "Reconstruct delta_d_A from the updated active-set membership and the corresponding lower, upper or fixed bounds.",
+        "A lower-active row uses delta_d_i = L_i - d_i.",
+        "An upper-active row uses delta_d_i = U_i - d_i.",
+        "A fixed row uses its existing prescribed fixed increment.",
+        "Released rows become genuine reduced-system unknowns.",
+        "Inactive multiplier increments remain delta_lambda_I = -lambda_I.",
+        "Recompute the complete coupled direction after every membership change. Never retain a displacement direction from an inconsistent previous reduced solve."
+      ],
+      "direction_problem": "Solve the selected coupled linearized system with the original residual and physical tangent blocks, while enforcing the exact directional projection inequalities and feasible damage step.",
+      "branch_cycle_policy": "Maintain deterministic hashes of every solved active-set membership within the current outer iteration. Detect repeated memberships before factorization. A repeated membership may terminate explicitly as a bounded active-set cycle. Do not introduce multiple alternative solver strategies or an unbounded pivot search in this operation.",
+      "zero_step_policy": "If a direction has zero feasible step, identify the blocking damage rows and their exact projection classifications. Permit only mathematically admissible exact-switch branch correction followed by a full recomputation. If no admissible correction exists, terminate with a precise diagnostic failure. Never accept a zero-length step as progress.",
+      "finite_step_policy": "Only positive finite alpha_max or positive infinity can admit a positive feasible step. NaN, negative infinity and negative alpha_max are invalid.",
+      "linear_acceptance": {
+        "selected_full_jacobian_residual": "norm_inf(J_selected p + F) < 1e-8 * max(1, norm_inf(F))",
+        "maximum_reduced_backward_error": 1e-10,
+        "maximum_full_backward_error": 1e-10,
+        "all_direction_and_jacobian_values_finite": true,
+        "all_exact_switch_rows_direction_consistent": true,
+        "positive_feasible_step_required": true
+      },
+      "globalization": "Preserve the actual directional derivative of the residual merit, m = 0.5 * F^T F. For a nonconverged state, require a finite negative directional slope F^T DF[p] before the existing feasible Armijo line search. No damage clipping, multiplier refit after direction acceptance, or silent projection of an inadmissible coupled step.",
+      "outer_iteration": "After an accepted nonlinear state update, reassemble the original physical residual and tangent using the immutable committed H15 floor, reconstruct the projection classifications and repeat the existing convergence checks."
+    },
+    "permitted_source_changes": [
+      "scripts/validation/reduced_space_pdas_newton.py: targeted bidirectional active-set update and compact correction diagnostics.",
+      "scripts/validation/diagnose_1427568_consistent_coupled_newton.py: integrate the shared bidirectional correction helper into the existing Stage C inner loop.",
+      "Add one focused synthetic regression file exercising the actual production correction path.",
+      "Update only the necessary successor operation identity, runtime inventory, authorization metadata and execution accounting."
+    ],
+    "prohibited_changes": [
+      "Physical residual equations.",
+      "Analytical physical tangent blocks.",
+      "Consistent-history assembly and committed H15 floor.",
+      "Stage A reconstruction or Stage B finite-difference acceptance.",
+      "Frozen UEL, mesh, material properties, donor state or target displacement.",
+      "Damage irreversibility and phase bounds.",
+      "Diagnostic convergence tolerance.",
+      "Armijo acceptance parameters.",
+      "Load stepping.",
+      "Method A regression cases.",
+      "Generalized solver redesign or unrelated verification infrastructure."
+    ],
+    "required_synthetic_qualification": [
+      {
+        "id": "T36-01",
+        "requirement": "Actual production correction path activates an inconsistent inactive exact-lower row and recomputes the complete direction."
+      },
+      {
+        "id": "T36-02",
+        "requirement": "Actual production correction path releases an inconsistent previously activated exact-lower row and recomputes the complete direction."
+      },
+      {
+        "id": "T36-03",
+        "requirement": "Corresponding activation and release cases at exact-upper switches."
+      },
+      {
+        "id": "T36-04",
+        "requirement": "Mixed correction containing simultaneous activation and release, with both membership changes retained."
+      },
+      {
+        "id": "T36-05",
+        "requirement": "A genuinely coupled deterministic synthetic system in which the old add-only algorithm fails after activation but the corrected algorithm requires release and obtains a branch-consistent feasible direction. Exercise the shared production solve path, not duplicated test-only arithmetic."
+      },
+      {
+        "id": "T36-06",
+        "requirement": "Fixed and strict projection branches remain unchanged during exact-switch correction."
+      },
+      {
+        "id": "T36-07",
+        "requirement": "Exact directional equality retains the current branch; repeated active-set membership terminates without an extra uncharged factorization."
+      },
+      {
+        "id": "T36-08",
+        "requirement": "The corrected selected Jacobian satisfies the full linear residual and backward-error guards after a release, including reconstructed multiplier increments."
+      },
+      {
+        "id": "T36-09",
+        "requirement": "Positive infinity is accepted only as an unbounded-step sentinel, while NaN, negative infinity, negative step length and unresolved zero blocking fail closed."
+      },
+      {
+        "id": "T36-10",
+        "requirement": "Solve-attempt charging, inner correction limits, unchanged Stage B entry gate and operation-specific token exclusivity remain effective."
+      }
+    ],
+    "synthetic_execution_limits": {
+      "maximum_additional_synthetic_invocations_for_operation_036": 1,
+      "maximum_wall_seconds": 120,
+      "maximum_synthetic_linear_factorizations": 200,
+      "maximum_factorizations_per_synthetic_outer_iteration": 21,
+      "real_input_executions": 0,
+      "physical_assemblies": 0,
+      "physical_stage_c_solves": 0,
+      "abaqus_invocations": 0,
+      "pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "qualification_completion_gate": "The single focused qualification invocation passes all mandatory T36 cases and the relevant existing reduced-space and executable-entry regressions. Publish the exact command, execution commit, exit code, test counts, factorization accounting, elapsed time and measured comparison against the add-only failure example. No skipped or xfailed mandatory case may count as accepted qualification.",
+    "qualification_failure_policy": "Preserve any failed qualification result. Do not execute a second invocation automatically or initiate another open-ended preparation campaign."
+  },
+  "required_successor_diagnostics": {
+    "per_outer_iteration": [
+      "Initial total coupled residual infinity norm.",
+      "Mechanical, phase stationarity and projection residual block infinity norms.",
+      "Current projection class cardinalities.",
+      "Number of factorization attempts consumed."
+    ],
+    "per_inner_factorization": [
+      "Correction index and deterministic active-set hash.",
+      "Active-set cardinality before the solve.",
+      "Counts of strict-active, fixed and exact-switch-active rows.",
+      "Number of inconsistent active rows requiring release.",
+      "Number of inconsistent inactive rows requiring activation.",
+      "Number of lower and upper switch corrections.",
+      "Activation and release row indices or verifiable compact row-set records.",
+      "Largest signed directional inequality violation in each offending category.",
+      "Reduced backward error.",
+      "Maximum feasible step and blocking row information.",
+      "Active-set cardinality after correction.",
+      "Explicit cycle, budget, inconsistency or success reason."
+    ],
+    "accepted_direction": [
+      "Selected full Jacobian residual infinity norm.",
+      "Reduced and full backward errors.",
+      "Exact directional projection consistency.",
+      "Feasible positive step limit.",
+      "Actual residual-merit directional slope.",
+      "Existing Armijo backtracking trace."
+    ],
+    "terminal_record": [
+      "All attempted and accepted coupled steps.",
+      "Exact termination reason.",
+      "Final physical audit availability.",
+      "Immutable input and committed history postchecks.",
+      "Explicit diagnostic-only designation.",
+      "Complete resource accounting."
+    ]
+  },
+  "future_physical_experiment_not_authorized": {
+    "scope": "Exactly one successor guarded increment-16 local diagnostic, only after successful synthetic qualification and a separate affirmative Decision A.",
+    "maximum_real_input_attempts": 1,
+    "maximum_wall_seconds": 1800,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_newton_iterations": 100,
+    "maximum_total_coupled_linear_solves": 200,
+    "maximum_inner_factorizations_per_outer_iteration": 21,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_stage_c_solves": 1,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false,
+    "expected_terminal_status": "COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE_OR_FAITHFULLY_MEASURED_BOUNDED_FAILURE",
+    "authorization": "FRESH_DECISION_A_REQUIRED"
+  },
+  "preserved_scientific_invariants": {
+    "diagnostic_residual_gate": "STRICTLY_BELOW_1e-12",
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "finite_difference_relative_tolerance": 1e-5,
+    "finite_difference_near_zero_absolute_tolerance": 1e-9,
+    "finite_difference_h_min": 1e-6,
+    "finite_difference_h_max": 1e-3,
+    "minimum_passing_step_separation_factor": 2,
+    "required_nonzero_jacobian_blocks": 7,
+    "required_structural_zero_blocks": 2,
+    "crossing_stencils_credited": false,
+    "committed_history_floor_required": true,
+    "physical_residual_changes_permitted": false,
+    "physical_analytical_tangent_changes_permitted": false,
+    "uel_changes_permitted": false,
+    "immutable_input_changes_permitted": false,
+    "load_target_changes_permitted": false,
+    "irreversibility_relaxation_permitted": false,
+    "diagnostic_arrays_as_restart_checkpoints_permitted": false,
+    "method_a_reopening_permitted": false,
+    "manual_future_crack_corridors_permitted": false
+  },
+  "execution_accounting": {
+    "operation_034_synthetic_invocations_consumed": 2,
+    "operation_034_synthetic_invocations_remaining": 0,
+    "operation_034_real_input_attempts_consumed": 1,
+    "operation_034_real_input_attempts_remaining": 0,
+    "operation_034_stage_c_solves_consumed": 1,
+    "operation_034_coupled_factorizations_consumed": 6,
+    "operation_034_additional_abaqus_invocations": 0,
+    "operation_034_additional_pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138,
+    "cumulative_pbs_cap": 142,
+    "remaining_pbs_allocation_not_authorized": 4,
+    "new_pbs_authorization": 0,
+    "operation_036_synthetic_invocations_newly_authorized": 1,
+    "operation_036_real_input_attempts_newly_authorized": 0
+  },
+  "review_limitations": [
+    "The two uploaded handoff copies were inspected and found byte-identical. They represent one review transaction, not two.",
+    "The reviewer retrieved and parsed the pinned evidence JSON, terminal evidence, diagnostic manifest, rebound runtime manifest and relevant numerical source.",
+    "The evidence JSON, rebound runtime manifest and archived Decision A response SHA-256 digests were independently recomputed and matched the reported values.",
+    "The source-level add-only active-set restriction is directly verified. The proposed bidirectional correction is an algorithmic hypothesis for resolving the measured blocker, not an experimentally demonstrated cure.",
+    "The exact 4645 terminal inconsistent rows were independently counted and checked for uniqueness. The cumulative approximately 5000 earlier activations were not independently established.",
+    "The available Newton trace has only one terminal event. Individual preceding active-set updates, complete residual norms and switch-direction margins are missing.",
+    "The original Windows process logs, reservation database, local runtime bytes and immutable physical input files were not directly accessible to the reviewer.",
+    "The two generated figure filenames were present in the evidence record, but their actual images were not inspected. No visual crack-propagation acceptance is granted.",
+    "The latest moving branch HEAD was not established in this review. The decision applies to evidence commit f3ec952aa52eb0db14dfccd7e9883722a17bc29d.",
+    "No physical calculation, synthetic test execution, Abaqus invocation, PBS submission or repository modification was performed by the reviewer.",
+    "The successor synthetic budget and retention of the 21-factorization inner cap are explicit bounded reviewer-selected preparation decisions."
+  ],
+  "next_instruction_to_antigravity": "ACCEPT AND ARCHIVE Operation 034 as a bounded negative physical diagnostic. Stage A/B are now established for this measured increment-16 base state. Do not spend further effort redesigning the derivative verification, history-floor assembly, execution infrastructure or line search. Begin exactly one targeted operation, METHOD-C-CASE3-BIDIRECTIONAL-EXACT-SWITCH-PDAS-20261212-036. Replace the monotone active-set union with mathematically correct simultaneous activation and release of direction-inconsistent exact projection switches, as specified above. Preserve fixed and strict branches, recompute the entire coupled direction after every membership change, retain the existing finite, backward-error, feasibility and merit-descent guards, and record compact diagnostics for every charged factorization. Retain a maximum of 21 inner factorizations per outer Newton iteration and explicit cycle detection. Prepare deterministic synthetic regression evidence that specifically demonstrates the missing release capability and exercises the actual shared production correction path. Inspect the tests and executable boundaries before consuming the single authorized synthetic invocation. Run exactly one focused genuinely synthetic qualification command within 120 seconds and 200 synthetic factorizations. Archive its actual result and accounting. If successful, publish one complete commit-pinned successor release and request a fresh Decision A for the single guarded physical diagnostic under the preserved limits. If unsuccessful, preserve the bounded negative qualification result and stop without automatic retry. No real-input experiment, Stage C physical solve, Abaqus invocation, PBS submission or restart is authorized by this Decision B. Given the research freeze on 13 December 2026, do not expand this targeted correction into another generalized solver-development campaign. If the remaining bounded operation cannot establish equilibrium, retain the achieved Stage A/B validation and measured Stage C limitation as defensible partial research evidence.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether permitting mathematically consistent active-to-inactive releases alongside inactive-to-active moves at exact projection switches removes the directly observed add-only correction restriction and produces a feasible branch-consistent coupled Newton direction without changing the validated physical formulation.",
+    "expected_numerical_result": "One targeted bidirectional exact-switch PDAS implementation with actual production-path synthetic regression demonstrating necessary row release, full selected-system linear consistency, feasible positive step construction and bounded cycle handling; exactly one synthetic qualification invocation, followed by a fresh physical Decision A review if successful.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

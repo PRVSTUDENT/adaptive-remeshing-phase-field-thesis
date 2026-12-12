@@ -170,6 +170,48 @@ def full_backward_error(Jfull, p, F):
     return (r_inf / den) if den > 0 else r_inf
 
 
+def correct_active_set(dd, dlam, z, lower, upper, fixed, active_idx):
+    """Operation 036: simultaneous bidirectional exact-switch correction.
+
+    A_next = (A_current - R) union B where R = inconsistent ACTIVE
+    exact-switch rows requiring release, B = inconsistent INACTIVE
+    exact-switch rows requiring activation. Equality (s==0) retains the
+    current branch. Fixed and strict rows never change. Returns
+    (new_active_idx, release_idx, activate_idx, diagnostics)."""
+    dd = np.asarray(dd, dtype=float); dlam = np.asarray(dlam, dtype=float)
+    z = np.asarray(z, dtype=float); lower = np.asarray(lower, dtype=float)
+    upper = np.asarray(upper, dtype=float); fx = np.asarray(fixed, dtype=bool)
+    act = np.zeros(z.shape, dtype=bool)
+    act[np.asarray(active_idx, dtype=int)] = True
+    s = dd + dlam
+    release, activate = [], []
+    max_viol_lo = max_viol_up = 0.0
+    for i in range(z.size):
+        if fx[i]:
+            continue
+        if z[i] == lower[i]:
+            if act[i] and s[i] > 0:
+                release.append(i); max_viol_lo = max(max_viol_lo, float(s[i]))
+            elif (not act[i]) and s[i] < 0:
+                activate.append(i); max_viol_lo = max(max_viol_lo, float(-s[i]))
+        elif z[i] == upper[i]:
+            if act[i] and s[i] < 0:
+                release.append(i); max_viol_up = max(max_viol_up, float(-s[i]))
+            elif (not act[i]) and s[i] > 0:
+                activate.append(i); max_viol_up = max(max_viol_up, float(s[i]))
+    keep = act.copy()
+    keep[release] = False
+    keep[activate] = True
+    new_idx = np.flatnonzero(keep)
+    diag = {'release_count': len(release), 'activate_count': len(activate),
+            'release_idx': [int(v) for v in release],
+            'activate_idx': [int(v) for v in activate],
+            'max_violation_lower': float(max_viol_lo),
+            'max_violation_upper': float(max_viol_up),
+            'changed': bool(release or activate)}
+    return new_idx, diag
+
+
 def feasible_step_length(d, dd, lower, upper):
     """Maximum alpha>=0 with lower <= d+alpha*dd <= upper (per-row ratios).
 

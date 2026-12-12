@@ -1,0 +1,31 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-034-EVIDENCE-035-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-STAGEC-EXECUTABLE-ENTRY-CLOSURE-20261212-034",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision B: guarded op034 Stage C measured result (FAIL_FEASIBLE_NEWTON_DIRECTION at iteration 1 after add-only correction exhausted) — accept record and prescribe next operation",
+  "commit_sha": "f3ec952aa52eb0db14dfccd7e9883722a17bc29d",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the measured Stage C failure (add-only exact-switch correction flipping ~5000 rows over 6 factorizations at iteration 1, then fail-closed) reflects a genuine active-set strategy limitation requiring row-release moves, and what the single next bounded operation toward increment-16 equilibrium is.",
+    "expected_numerical_result": "Decision B on the op034 measured record plus exactly one prescribed next bounded operation. Decision A for any new attempt is NOT requested here; decision C NOT requested. Master goal OPEN.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/f3ec952aa52eb0db14dfccd7e9883722a17bc29d/results/validation/evidence_stagec_20261212_034_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "repository_path": "results/validation/evidence_stagec_20261212_034_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "sha256": "FF2BAB846991C98AD2BA4990ACD62142F4ECD0C08463EA92B20A80983722F6DA", "commit": "f3ec952aa52eb0db14dfccd7e9883722a17bc29d"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/f3ec952aa52eb0db14dfccd7e9883722a17bc29d/results/validation/evidence_stagec_20261212_034_guarded/terminal_evidence.json", "repository_path": "results/validation/evidence_stagec_20261212_034_guarded/terminal_evidence.json", "commit": "f3ec952aa52eb0db14dfccd7e9883722a17bc29d"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-034-RELEASE2-20261212-001 (APPROVE decision A only for exactly one guarded Stage C attempt, RELEASE2 binding completed at 9f095942a, APPROVE sha256 6519D69D...).",
+  "results": "Single guarded Stage C attempt consumed (reservation TERMINAL, exit 0, 63.4 s, 123 assemblies, 6 charged solve attempts, 0 backtracking trials, 0 Abaqus/PBS, inputs unchanged). Entry gate PASS; Stage A/B reproduced inside attempt (fd_pass=True, complete 9/9). Stage C iteration 1: initial reduced direction blocked; inner correction loop flipped inconsistent exact-switch rows into the active set across successive factorizations (trace rows listed in evidence JSON, ~5000 phase rows), then terminated FAIL_FEASIBLE_NEWTON_DIRECTION on a further inconsistent set (add-only strategy: already-active inconsistent rows cannot be released within the loop per R33A-05 accepted limitation). No accepted step; xfin remains entry state; H15 immutable preserved. Status FAIL_FEASIBLE_NEWTON_DIRECTION (wrapper EVIDENCE_STATUS_NONPASSING vs expected AUDIT_INCOMPLETE). Executor requests determination: accept as bounded negative diagnostic (entry+Stage B reproduction success; active-set strategy exhaustion measured) and prescribe the next single bounded operation (e.g., release-capable correction moves) or state the blocker.",
+  "request": "Decision B plus consultation: (1) accept/reject the op034 measured record including interpretation limits; (2) classify findings; (3) specify exactly one next bounded operation with precise mathematical requirements and limits toward increment-16 equilibrium. Distinguish (A) not requested, (B) acceptance, (C) completion. Master goal OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

@@ -88,7 +88,7 @@ THR = IMMUTABLE['diagnostic_acceptance_threshold']
 # is Stage A/B-only. Stage C runs ONLY when the wrapper-provided token
 # matches this operation's authenticated release.
 STAGE_C_RELEASE_TOKEN = os.environ.get('MODE1_STAGE_C_RELEASE_031', '')
-STAGE_C_ACCEPTED_TOKENS = ('OP034_AUTHENTICATED_RELEASE',)
+STAGE_C_ACCEPTED_TOKENS = ('OP036_AUTHENTICATED_RELEASE',)
 STAGE_C_AUTHORIZED = bool(STAGE_C_RELEASE_TOKEN in STAGE_C_ACCEPTED_TOKENS)
 RUN_STAGE_AB_ONLY = not STAGE_C_AUTHORIZED
 if RUN_STAGE_AB_ONLY:
@@ -1268,7 +1268,7 @@ try:
     from reduced_space_pdas_newton import (reduced_kkt_solve_full,
         prescribed_damage_increments, feasible_step_length,
         exact_switch_active_move, directional_projection_deriv, full_backward_error,
-        exact_switch_consistency, stage_c_entry_authorized)
+        exact_switch_consistency, stage_c_entry_authorized, correct_active_set)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
 
@@ -1330,24 +1330,36 @@ try:
             if np.any(~np.isfinite(p)) or not np.isfinite(_diag['backward_error_eta']):
                 newton_status = 'INVALID_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
             _amax_c, _blk_c = feasible_step_length(x[nf:nf + npd], _dd_r, lower, upper)
-            if not _cons_ok:
-                # R32A-05: flip inconsistent exact-switch rows (admissible
-                # branch adjustment) and recompute; interior rows untouched.
-                _flip = [i for i in _cons_bad if _z[i] == lower[i] or _z[i] == upper[i]]
-                if _flip and not set(_flip).issubset(set(int(v) for v in _act_idx)):
-                    _act_idx = np.sort(np.unique(np.concatenate([_act_idx, np.array(_flip, dtype=int)])))
-                    _dd_A = _dd_A.copy()
-                    for _fi in _flip:
-                        _dd_A[_fi] = (lower[_fi] - x[nf + _fi]) if _z[_fi] == lower[_fi] else (upper[_fi] - x[nf + _fi])
-                    continue
-                if _flip:
-                    # inconsistent but already active: other branch not
-                    # admissible simultaneously -> fail closed precisely.
-                    newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
-                    out['newton_trace'].append({'iteration': it, 'event': 'exact_switch_inconsistent',
-                                                'rows': [int(v) for v in _cons_bad], 'corr': _corr}); save(); break
-                newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; save(); break
-            if _amax_c > 0.0 or not np.isfinite(_amax_c):
+            # Finite-step policy (R35-06): only positive finite or +inf admit
+            # a positive step; NaN/-inf/negative fail closed.
+            if np.isnan(_amax_c) or _amax_c == -np.inf or _amax_c < 0.0:
+                newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+                out['newton_trace'].append({'iteration': it, 'event': 'invalid_feasible_step',
+                                            'amax': float(_amax_c), 'corr': _corr}); save(); break
+            # Op036 bidirectional correction (simultaneous release+activate)
+            # with per-factorization diagnostics:
+            _new_act, _cdiag = correct_active_set(_dd_r, _dlam_r, _z, lower, upper, fixed, _act_idx)
+            out['newton_trace'].append({'iteration': it, 'event': 'correction',
+                                        'corr': _corr, 'active_before': int(len(_act_idx)),
+                                        'active_after': int(len(_new_act)),
+                                        'release_count': _cdiag['release_count'],
+                                        'activate_count': _cdiag['activate_count'],
+                                        'release_idx': _cdiag['release_idx'][:50],
+                                        'activate_idx': _cdiag['activate_idx'][:50],
+                                        'max_violation_lower': _cdiag['max_violation_lower'],
+                                        'max_violation_upper': _cdiag['max_violation_upper'],
+                                        'amax': float(_amax_c) if np.isfinite(_amax_c) else 'inf',
+                                        'blocker_idx': int(_blk_c) if _blk_c is not None else -1,
+                                        'eta_reduced': float(_diag['backward_error_eta'])})
+            if _cdiag['changed']:
+                _act_idx = _new_act
+                _dd_A = prescribed_damage_increments(x[nf:nf + npd], lower, upper,
+                                                     (_z == lower) & (~fixed) & np.isin(np.arange(npd), _act_idx),
+                                                     (_z == upper) & (~fixed) & np.isin(np.arange(npd), _act_idx),
+                                                     fixed)
+                _dd_A = np.where(np.isin(np.arange(npd), _act_idx), _dd_A, 0.0)
+                continue
+            if _amax_c > 0.0 or _amax_c == np.inf:
                 _resolved = True
                 break
             # Zero-blocking at _blk_c: admissible only at an exact switch.
