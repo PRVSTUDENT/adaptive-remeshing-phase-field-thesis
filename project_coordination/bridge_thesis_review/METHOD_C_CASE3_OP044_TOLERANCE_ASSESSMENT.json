@@ -1,0 +1,92 @@
+{
+  "record_type": "OP044_OFFLINE_TOLERANCE_AND_PHYSICAL_CONSISTENCY_ASSESSMENT",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "operation_id": "METHOD-C-CASE3-044-OFFLINE-TOLERANCE-AND-PHYSICAL-CONSISTENCY-ASSESSMENT",
+  "physical_evidence_commit": "466a24bfc65db37215f9154da8cc0f0cc457e8cf",
+  "physical_evidence_sha256": "2FDF8B37ED9DCBA264FB52C52508A55F246FEE6EEAAEA4B3F400CD1B421E3730",
+  "decision_b_review": "HND-METHODC-CASE3-042-EVIDENCE-043-REVIEW-20261212-001 APPROVE (bounded negative record only)",
+  "execution_limits_observed": {"new_physical_solves": 0, "new_physical_residual_assembly_runs": 0, "new_coupled_subproblem_invocations": 0, "new_synthetic_qualification_invocations": 0, "abaqus_invocations": 0, "pbs_submissions": 0, "physical_threshold_modified": false},
+  "corrected_failure_classification": {
+    "status": "FAIL_BACKTRACKING",
+    "refined_mechanism": "SELECTED_MODEL_DECREASE_INTERVAL_NOT_REACHED",
+    "executor_interpretation_corrected": "The 20 trials were rejected by the selected-model gate BEFORE any actual nonlinear residual evaluation (0 residual callbacks, 0 trial merits). Actual-residual Armijo failure was NOT demonstrated. My executor summary wording claiming Armijo actual-residual failure is superseded by this addendum; the original evidence is preserved unchanged.",
+    "accepted_updates": 0,
+    "actual_outer_direction_iterations_observed": 1,
+    "coupled_subproblem_invocations": 1,
+    "zero_distance_blocker_note": "Recorded newton_iterations_used=2 is a reporting artifact (trace-length-derived); observed direction iterations = 1. Preserved, not rewritten (R43B-05)."
+  },
+  "analytical_direction_quality": {
+    "s_model_slope": -5.889258561784368e-14,
+    "s_true_slope": -5.889258561784368e-14,
+    "q_inferred": 1.0995605789407723,
+    "strict_decrease_upper_endpoint": 1.0712022010570084e-13,
+    "model_minimizing_alpha": 5.356011005285042e-14,
+    "smallest_attempted_alpha": 1.9073486328125e-6,
+    "ratio_smallest_trial_to_interval": 17805682.5,
+    "first_model_eligible_halving_index": 44,
+    "max_predicted_absolute_model_merit_decrease": 1.5771466834943117e-27,
+    "upper_bound_relative_model_merit_reduction": 3.1543210786018486e-7,
+    "upper_bound_damage_update_inf_model_eligible": 2.678006403691778e-15,
+    "solver_seconds": 3.874846799997613,
+    "operator_evals_completed": 2264,
+    "model_residual_inf": 0.024975819699418325,
+    "interpretation_DEMONSTRATED": "The bounded TRF/LSMR returned quickly (3.87s << 120s cap) but with poor model quality: model residual 2.5e-2 vs physical residual 1e-10, scaled optimality 2.83e17, tr_status=0 inexact. A negative slope alone does not establish a useful correction. Cause (scaling/conditioning/inner iterations/initialization) is NOT isolated — hypothesis only.",
+    "prohibited_successor": "Do not merely raise backtracking trials 20->45; predicted gain (~3e-7 relative) cannot justify another physical attempt on this direction."
+  },
+  "componentwise_tolerance_classification": {
+    "initial_state": {"combined_inf": 9.999956073472867e-11, "mechanical_inf": 6.003444269486735e-15, "phase_stationarity_inf": 1.830975343364839e-12, "projection_inf": 9.999956073472867e-11, "dominant_block": "PROJECTION_COMPLEMENTARITY"},
+    "thresholds": [
+      {"threshold": 1e-12, "combined": "FAIL (100.0x)", "mechanical": "PASS", "phase": "FAIL", "projection": "FAIL"},
+      {"threshold": 1e-11, "combined": "FAIL (10.0x)", "mechanical": "PASS", "phase": "PASS", "projection": "FAIL"},
+      {"threshold": 1e-10, "combined": "PASS (0.9999956x, margin 4.39e-16)", "mechanical": "PASS", "phase": "PASS", "projection": "PASS"}
+    ],
+    "interpretation": "DEMONSTRATED: at the recorded 1e-10 absolute criterion the initial state passes all blocks, but with only 4.4e-16 absolute margin (0.00044% relative) — within plausible assembly/roundoff variation. This retrospective classification is NOT an accepted relaxed experiment and does not establish adequacy over subsequent meaningful load increments (displacement increment is only 5e-11 mm)."
+  },
+  "residual_units_and_scaling_assessment": {
+    "projection_residual": "Unit-penalty complementarity residual clip(z,lo,hi)-d; dimensionless penalty form. Its 9.999956e-11 magnitude essentially equals the imposed displacement increment effect transmitted through the donor/trial state construction, not a stress-scale quantity.",
+    "mechanical_residual": "Free-DOF equilibrium residual (force units of the assembled monolithic system); 6.0e-15 is at roundoff level relative to the donor solve.",
+    "phase_stationarity_residual": "Phase-field stationarity block; 1.83e-12 sits between the 1e-12 and 1e-11 lines.",
+    "scaling_concern_HYPOTHESIS": "A single absolute infinity-norm threshold mixes blocks with different units/scales. Blockwise thresholds are scientifically preferable to one global absolute number; this is a modeling judgment, not demonstrated fact.",
+    "solver_scaling_note": "The direction subproblem solves the ||F||_inf-scaled system; its poor model residual (2.5e-2 scaled) indicates the inexact solve, not the tolerance, is the immediate direction-quality limitation."
+  },
+  "projection_and_complementarity_interpretation": {
+    "demonstrated": "Stage B verified all nine Jacobian blocks including the exact piecewise directional projection derivative (fd_pass, 9/9), with H15-immutable residual equivalence exactly 0.0. Projection residual at the initial state is 9.999956e-11, i.e. the donor state (increment 15) evaluated at increment-16 kinematics leaves a complementarity gap of that size.",
+    "interpretation": "The discrepancy is consistent with a nearly-converged state perturbed by a 5e-11 mm displacement increment: it is not evidence of a meaningful physical inconsistency (no damage jump is implied at this scale), nor proof the state is an adequate increment-16 equilibrium under a relaxed gate. Distinguishing these requires the prospective experiment below with meaningful forward loading."
+  },
+  "irreversibility_and_history_consistency": {
+    "committed_H15_immutable_final": true,
+    "damage_bounds_violations_recorded": 0,
+    "note": "No state update was accepted, so irreversibility evidence is limited to unchanged H15 floor and zero bound violations in the single direction attempt. No healing occurred (no update applied)."
+  },
+  "force_and_energy_reference_evidence": {
+    "reaction_force_increment16_candidate": "MISSING",
+    "elastic_energy_increment16_candidate": "MISSING",
+    "fracture_energy_increment16_candidate": "MISSING",
+    "donor_reference_quantities": "MISSING_FROM_REVIEWED_EVIDENCE (not independently extracted in this offline assessment; no new assemblies permitted)",
+    "interpretation": "Force/energy consistency at a relaxed tolerance CANNOT be established from the current evidence. Any prospective experiment must record RF and energy audits against authenticated donor references."
+  },
+  "prospective_relaxed_tolerance_acceptance_criteria": {
+    "strict_baseline_preserved": "1e-12 remains the registered baseline; 1e-10 is evaluated only as a separately authorized alternative, never silently substituted.",
+    "required_before_claiming_practical_success": [
+      "Explicit owner authorization of the alternative tolerance + fresh Decision A for the exact registered experiment",
+      "Blockwise (mechanical/phase/projection) residual reporting at 1e-12/1e-11/1e-10 with repeatability margin analysis",
+      "Damage bounds + irreversibility + H15 floor preserved",
+      "RF and elastic/fracture energy consistency vs authenticated donor references (currently MISSING — must be produced)",
+      "Meaningful forward loading beyond the 5e-11 mm increment (accepting the unchanged initial state alone is NOT practical success)",
+      "Separate Decision B before accepting any resulting state; no production restart from diagnostic arrays"
+    ]
+  },
+  "bounded_physical_experiment_proposal": {
+    "status": "PROPOSED_NOT_AUTHORIZED",
+    "design": "One durable guarded local diagnostic identical in physics/inputs to Op042-R3 except: (a) blockwise tolerance classification recorded at 1e-12/1e-11/1e-10 without changing solver gates mid-run; (b) Armijo model-interval starting alpha capped inside the certified interval ONLY as a recorded sensitivity branch is NOT proposed (predicted gain negligible per R43B-02). Instead the proposal is a tolerance-sensitivity run: accept/report the initial state under each candidate threshold, then apply a MEANINGFUL forward displacement increment (separately reviewed magnitude, e.g. next registered increment) and require an accepted positive feasible coupled update with RF/energy audits. Exact forward magnitude and thresholds require fresh owner authorization + Decision A registration before any execution.",
+    "limits_if_authorized": {"physical_attempts": 1, "wall_seconds": 1800, "assemblies": 2000, "outer_iterations": 100, "subproblems": 200, "total_trials": 1000, "abaqus": 0, "pbs": 0, "auto_retry": false},
+    "freeze_fallback": "If the forward magnitude / RF-energy reference evidence cannot be registered defensibly, recommend RESEARCH FREEZE with Method C OPEN, preserving: Method A evidence, Stage A/B derivative verification, bounded-direction generation demonstration, model-gate exhaustion failure analysis, and this tolerance classification as partial outcomes."
+  },
+  "remaining_scientific_uncertainty": [
+    "Inexact direction quality cause not isolated (scaling vs conditioning vs inner-iteration budget).",
+    "Adequacy of any relaxed absolute threshold over meaningful load increments untested.",
+    "Force/energy consistency at increment 16 MISSING.",
+    "Forward crack propagation and repeated adaptive remeshing cycles remain undemonstrated; master goal OPEN."
+  ],
+  "disposition": "Op042 closed as accepted bounded negative result (Decision B). Strict 1e-12 baseline preserved FAILED. Exactly one bounded tolerant-sensitivity successor proposed above, unauthorized pending fresh owner authorization + Decision A; otherwise freeze recommendation stands. PBS 138/142 preserved; zero new physical attempts consumed by this assessment."
+}

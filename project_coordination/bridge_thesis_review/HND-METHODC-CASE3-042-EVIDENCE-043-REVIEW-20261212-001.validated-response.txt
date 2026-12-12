@@ -1,0 +1,486 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-042-EVIDENCE-043-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-AND-NUMERICAL-OBSERVABILITY",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "reviewed_commit": "466a24bfc65db37215f9154da8cc0f0cc457e8cf",
+  "review_summary": "APPROVE Decision B exclusively as a verified bounded negative numerical result. Operation 042 successfully returned a finite feasible inexact Gauss-Newton direction within 3.875 seconds, but independent inspection reveals a materially different failure mechanism from the executor's interpretation. All 20 trial steps were rejected by the selected-model decrease gate BEFORE any actual nonlinear residual evaluation. Therefore, actual-residual Armijo failure has NOT been demonstrated. The certified model-decrease interval is extraordinarily small, with an upper endpoint of approximately 1.0712e-13, whereas the smallest attempted step was approximately 1.9073e-6. The direction is mathematically descending but practically ineffective for the registered line search. The initial physical residual is independently confirmed to satisfy a 1e-10 absolute criterion, although it fails the existing strict 1e-12 criterion. Given the remaining research period, the single recommended successor is a bounded offline convergence-tolerance and physical-consistency assessment, followed by preparation of a separately authorized tolerance-sensitivity experiment if justified. Do not spend another physical attempt merely increasing the Armijo backtracking limit. No additional physical execution or threshold modification is authorized by this Decision B.",
+  "decision_separation": {
+    "A": {
+      "experiment_permission": "NOT_REQUESTED",
+      "additional_physical_attempts_authorized": 0,
+      "pbs_submissions_authorized": 0,
+      "tolerance_change_authorized": false
+    },
+    "B": {
+      "scientific_acceptance": "APPROVE",
+      "accepted_classification": "BOUNDED_NEGATIVE_RECORD_ONLY",
+      "accepted_result": "FAIL_BACKTRACKING",
+      "refined_failure_mechanism": "SELECTED_MODEL_DECREASE_INTERVAL_NOT_REACHED",
+      "actual_nonlinear_armijo_failure_established": false,
+      "simultaneous_coupled_convergence_established": false,
+      "physical_candidate_accepted": false,
+      "production_continuation_authorized": false
+    },
+    "C": {
+      "completion": "NOT_REQUESTED",
+      "status": "OPEN",
+      "reason": "No accepted coupled update, strict simultaneous equilibrium, forward crack propagation or completed incremental adaptive remeshing sequence has been demonstrated by Operation 042."
+    }
+  },
+  "evidence_verification": {
+    "inspection_method": "Direct commit-pinned GitHub retrieval of the complete physical evidence JSON, executor summary, progress journal, evidence manifest, terminal launcher evidence, reservation record and canonical research policy. Independently recomputed the main evidence SHA-256 from decoded repository file bytes.",
+    "sha256_self_test": "PASS_STANDARD_ABC_TEST_VECTOR",
+    "main_evidence": {
+      "repository_path": "results/validation/evidence_stagec_20261212_042_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+      "declared_sha256": "2FDF8B37ED9DCBA264FB52C52508A55F246FEE6EEAAEA4B3F400CD1B421E3730",
+      "computed_sha256": "2FDF8B37ED9DCBA264FB52C52508A55F246FEE6EEAAEA4B3F400CD1B421E3730",
+      "status": "DIRECTLY_VERIFIED_MATCH"
+    },
+    "additional_artifacts_inspected": [
+      {
+        "filename": "executor_terminal_summary.json",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "Numerical execution summary is substantially consistent with the physical evidence, except for its interpretation of actual-residual Armijo failure."
+      },
+      {
+        "filename": "stage_c_progress_journal.jsonl",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "Contains 47 records: one Stage C entry, one subproblem entry and 45 operator progress records at intervals of 50 completed evaluations."
+      },
+      {
+        "filename": "increment16_1427568_consistent_coupled_newton_r3_manifest.json",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "Main evidence hash, terminal status, assembly count and timing agree with the physical evidence JSON."
+      },
+      {
+        "filename": "method_c_case3_local_stagec_20261212_042.reservation.json",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "Reservation is TERMINAL and the physical attempt is consumed. Scientific status is FAIL_BACKTRACKING."
+      },
+      {
+        "filename": "terminal_evidence.json",
+        "status": "DIRECTLY_INSPECTED",
+        "finding": "Owner-authorized independent-review provenance, process exit, nonpassing scientific status, matching evidence manifest and eight matching immutable-input records before and after execution are recorded."
+      }
+    ],
+    "execution_provenance": {
+      "operation_id": "method_c_case3_local_stagec_20261212_042",
+      "release": "OP042-R3-RELEASE4",
+      "numerical_package_commit": "1662fc8f878635a33764fb23c51bd908e8954fee",
+      "approved_release_commit": "5af41ef7df2aa10b5b32cae30b4495734bccbcf4",
+      "review_correlation_id": "HND-METHODC-CASE3-042-RELEASE4-20261212-001",
+      "provenance_label": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+      "owner_authorized_recorded": true,
+      "dispatcher_attested": false,
+      "cryptographically_authenticated_review": false,
+      "process_exit_code": 0,
+      "native_exit_code": 0,
+      "timed_out": false,
+      "terminal_binding_authenticated": false,
+      "terminal_failure_reason": "EVIDENCE_STATUS_NONPASSING",
+      "interpretation": "The terminal record documents a completed but scientifically unsuccessful diagnostic. Process exit zero and owner-authorized launch provenance must not be confused with a passing scientific evidence gate."
+    }
+  },
+  "verified_physical_results": {
+    "historical_job": 1427568,
+    "case": 3,
+    "step": 3,
+    "donor_increment": 15,
+    "target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "target_u2_mm": 0.04625080951092959,
+    "nominal_displacement_increment_mm": 5e-11,
+    "stage_a": {
+      "status": "PASS_COMPONENT_PREFLIGHT",
+      "phase_reproduction_iterations": 28,
+      "expected_reproduction_iterations": 28,
+      "donor_mechanical_residual_inf_after_solve": 6.9605779473569385e-15,
+      "phase_original_projection_residual_inf": 9.82705347832396e-13,
+      "phase_stationarity_inf": 8.250627930167007e-18,
+      "preflight_solves": 2,
+      "interpretation": "The individual component preflight passes do not establish simultaneous equilibrium after coupled state construction."
+    },
+    "stage_b": {
+      "status": "PASS_RECORDED_COVERAGE_AND_DIRECTIONAL_FD",
+      "directional_fd_pass": true,
+      "coverage_complete": true,
+      "structural_zero_coverage_complete": true,
+      "negative_control_fail_closed": true,
+      "residual_equivalence_pass": true,
+      "residual_equivalence_H15_floor_vs_explicit_trial": 0.0,
+      "interpretation": "The registered derivative qualification passed. This does not independently verify every physical direction or every possible nonsmooth switching configuration."
+    },
+    "stage_c_initial_state": {
+      "finite": true,
+      "combined_residual_inf": 9.999956073472867e-11,
+      "mechanical_residual_inf": 6.003444269486735e-15,
+      "phase_stationarity_residual_inf": 1.830975343364839e-12,
+      "projection_residual_inf": 9.999956073472867e-11,
+      "dominant_residual_block": "PROJECTION_COMPLEMENTARITY",
+      "jacobian_shape": [
+        47068,
+        47068
+      ],
+      "jacobian_nnz": 928612,
+      "strict_residual_threshold": 1e-12,
+      "strict_initial_residual_gate": "FAIL"
+    },
+    "first_direction": {
+      "solver": "BOUNDED_TRF_LSMR_GAUSS_NEWTON",
+      "solver_status": 0,
+      "inexact": true,
+      "trf_iteration_count_recorded": -1,
+      "completed_operator_evaluations": 2264,
+      "attempted_operator_evaluations": 2264,
+      "forward_completed": 1142,
+      "transpose_completed": 1122,
+      "solver_subproblem_seconds": 3.708816799990018,
+      "complete_caller_subproblem_seconds": 3.874846799997613,
+      "cumulative_subproblem_seconds": 3.874846799997613,
+      "true_directional_merit_slope": -5.889258561784368e-14,
+      "selected_model_slope": -5.889258561784368e-14,
+      "selected_model_decrease_alpha_bound": 1.0712022010570084e-13,
+      "model_residual_inf": 0.024975819699418325,
+      "directional_residual_inf": 0.024975819699418325,
+      "model_backward_error_eta": 0.00023023476179900198,
+      "scaled_solver_optimality": 2.8347855117065725e17,
+      "feasible_alpha_max": 2.0000000130999185,
+      "damage_direction_inf_norm": 0.025000008411570254,
+      "interpretation": "A finite feasible descending direction exists, but its useful step interval is extremely small. The result does not establish that the bounded least-squares subproblem was solved accurately."
+    },
+    "line_search": {
+      "attempted_candidate_steps": 20,
+      "feasible_candidate_steps": 20,
+      "selected_model_invalid_steps": 20,
+      "actual_nonlinear_residual_callback_invocations": 0,
+      "actual_nonlinear_trial_merits_computed": 0,
+      "accepted_updates": 0,
+      "initial_trial_alpha": 1.0,
+      "smallest_attempted_alpha": 1.9073486328125e-6,
+      "terminal_status": "FAIL_BACKTRACKING",
+      "newton_status": "BACKTRACKING_EXHAUSTED",
+      "refined_classification": "MODEL_GATE_EXHAUSTION_BEFORE_ACTUAL_RESIDUAL_EVALUATION"
+    },
+    "terminal_execution": {
+      "physical_attempts_consumed": 1,
+      "coupled_subproblem_invocations": 1,
+      "assembly_calls": 123,
+      "reported_newton_iterations_used": 2,
+      "actual_outer_direction_iterations_observed": 1,
+      "accepted_coupled_updates": 0,
+      "diagnostic_elapsed_seconds": 65.01913020000211,
+      "diagnostic_cpu_seconds": 64.84375,
+      "launcher_process_duration_seconds": 66.6382815,
+      "physical_candidate_exported": false,
+      "forward_crack_propagation_established": false,
+      "committed_history_immutable_final": true,
+      "immutable_inputs_unchanged_final": true,
+      "phase_lower_violation_max_recorded": 0,
+      "phase_upper_violation_max_recorded": 0,
+      "additional_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138
+    }
+  },
+  "findings": [
+    {
+      "id": "R43B-01",
+      "severity": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "The executor's actual-residual Armijo failure interpretation is incorrect",
+      "observation": "The complete newton_trace contains twenty trial rows. Every row has model_valid=false, merit=null and accepted=false. The armijo_exhausted event records attempted_trials=0, while the caller-owned candidate counter records twenty attempts.",
+      "correct_interpretation": "All candidates were rejected by the selected-model interval check before actual residual assembly. No trial nonlinear merit was evaluated.",
+      "prohibited_claims": [
+        "Twenty actual nonlinear residual evaluations failed to decrease the merit.",
+        "The actual-residual Armijo condition was experimentally disproved for this direction.",
+        "The physical nonlinear residual increased along every tested direction."
+      ],
+      "required_disposition": "Preserve the original evidence unchanged. Publish a corrected interpretation in a separate Decision B addendum and use MODEL_GATE_EXHAUSTION_BEFORE_ACTUAL_RESIDUAL_EVALUATION as the refined failure description."
+    },
+    {
+      "id": "R43B-02",
+      "severity": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED_AND_ANALYTICALLY_DERIVED",
+      "title": "The computed direction has an exceptionally small useful step interval",
+      "mathematical_analysis": {
+        "selected_model_merit": "m(alpha) = 0.5 * ||F + alpha*Jp||_2^2",
+        "merit_difference": "m(alpha)-m(0) = alpha*s + 0.5*alpha^2*q",
+        "s": -5.889258561784368e-14,
+        "q_inferred_from_recorded_slope_and_bound": 1.0995605789407723,
+        "strict_decrease_upper_endpoint": 1.0712022010570084e-13,
+        "model_minimizing_alpha": 5.356011005285042e-14,
+        "smallest_attempted_alpha": 1.9073486328125e-6,
+        "smallest_trial_to_valid_interval_ratio": 17805682.539957672,
+        "first_model_eligible_halving_index_from_alpha_one": 44,
+        "minimum_candidate_trials_to_reach_interval": 45,
+        "maximum_predicted_absolute_model_merit_decrease": 1.5771466834943117e-27,
+        "upper_bound_on_relative_model_merit_reduction": 3.1543210786018486e-7,
+        "upper_bound_on_damage_update_inf_for_model_eligible_step": 2.678006403691778e-15
+      },
+      "interpretation": "Although both merit slopes are strictly negative, the quadratic model predicts at most approximately 0.0000315 percent relative merit reduction. Any model-eligible damage update along this direction is smaller than approximately 2.68e-15. The direction is therefore practically ineffective for resolving a residual discrepancy of the observed magnitude.",
+      "research_disposition": "Do not simply increase the backtracking limit from 20 to 45 or more. Starting the line search inside the certified interval would make actual-residual evaluation possible, but the predicted improvement is too small to justify another full physical attempt without stronger numerical evidence."
+    },
+    {
+      "id": "R43B-03",
+      "severity": "MAJOR",
+      "evidence_status": "DIRECTLY_VERIFIED_AND_INFERRED",
+      "title": "Inexact subproblem direction quality, rather than elapsed time, is now the primary solver concern",
+      "observation": "The bounded solver returned in approximately 3.875 seconds, well below its 120-second cooperative allowance, but the model residual is approximately 2.50e-2 while the initial physical residual is approximately 1e-10. The solver returned status zero and recorded very large scaled optimality.",
+      "interpretation": "The inexact candidate does not adequately approximate the solution of the selected-model least-squares problem. A negative slope alone is insufficient to establish a useful correction.",
+      "scientific_uncertainty": "The evidence does not yet isolate the cause among column scaling, block conditioning, insufficient inner iterations, variable scaling, bound-constrained solver initialization or other numerical effects.",
+      "required_disposition": "Record poor direction quality as the demonstrated concern. Do not claim that ill-conditioning or a particular scaling defect has been conclusively identified."
+    },
+    {
+      "id": "R43B-04",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "evidence_status": "DIRECTLY_VERIFIED_INITIAL_RESIDUAL_AND_DERIVED_TOLERANCE_CLASSIFICATION",
+      "title": "The initial physical state satisfies a 1e-10 residual criterion",
+      "tolerance_comparison": [
+        {
+          "threshold": 1e-12,
+          "combined_residual_over_threshold": 99.99956073472867,
+          "combined_gate": "FAIL",
+          "mechanical_gate": "PASS",
+          "phase_stationarity_gate": "FAIL",
+          "projection_gate": "FAIL"
+        },
+        {
+          "threshold": 1e-11,
+          "combined_residual_over_threshold": 9.999956073472867,
+          "combined_gate": "FAIL",
+          "mechanical_gate": "PASS",
+          "phase_stationarity_gate": "PASS",
+          "projection_gate": "FAIL"
+        },
+        {
+          "threshold": 1e-10,
+          "combined_residual_over_threshold": 0.9999956073472867,
+          "combined_gate": "PASS",
+          "mechanical_gate": "PASS",
+          "phase_stationarity_gate": "PASS",
+          "projection_gate": "PASS"
+        }
+      ],
+      "margin_below_1e_10": 4.3926527133e-16,
+      "interpretation": "The owner's previous question concerning a 1e-10 threshold now has direct support from the current physical evidence. The initial assembled coupled residual would satisfy that alternative threshold without requiring the failed direction calculation.",
+      "limitations": [
+        "This is a retrospective classification of an existing residual, not an accepted relaxed-tolerance physical experiment.",
+        "The margin below 1e-10 is extremely small and may be sensitive to floating-point or assembly variations.",
+        "The mechanical, phase-field stationarity and projection residuals represent different equations and require appropriate scale and unit interpretation.",
+        "The imposed displacement increment is only 5e-11 mm, so accepting this initial state does not establish meaningful crack advancement.",
+        "No evidence establishes that a relaxed criterion remains adequate over subsequent meaningful load increments."
+      ],
+      "required_disposition": "Prioritize a controlled tolerance-sensitivity assessment while preserving the original strict baseline and all production scientific gates."
+    },
+    {
+      "id": "R43B-05",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Terminal iteration accounting requires clearer interpretation",
+      "observation": "The main evidence records newton_iterations_used=2, but the newton_trace contains one direction iteration and no accepted update. The trial summary records twenty attempted candidates and zero residual callback attempts.",
+      "required_disposition": "Report one observed direction-generation iteration, one coupled subproblem invocation, twenty candidate trials, zero nonlinear trial assemblies and zero accepted updates. Preserve the original recorded iteration counter and identify its apparent reporting inconsistency rather than rewriting the evidence."
+    },
+    {
+      "id": "R43B-06",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "TRF iteration count is unavailable in the recorded result",
+      "observation": "The subproblem diagnostic records tr_niter=-1.",
+      "required_disposition": "Treat the actual internal TRF iteration count as unavailable. Do not substitute the configured maximum of ten as the measured iteration count."
+    },
+    {
+      "id": "R43B-07",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Launch provenance and terminal scientific acceptance are distinct",
+      "observation": "The terminal artifact records owner_authorized=true and dispatcher_attested=false, alongside binding_authenticated=false and EVIDENCE_STATUS_NONPASSING.",
+      "interpretation": "This is consistent with the recorded owner-authorized alternative provenance and a failed expected scientific status. It is not evidence of a cryptographically authenticated successful physical result.",
+      "required_disposition": "Preserve these distinctions in the thesis evidence register and all subsequent review packets."
+    },
+    {
+      "id": "R43B-08",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "evidence_status": "MISSING",
+      "title": "Physical continuation remains unvalidated",
+      "observation": "The diagnostic records no accepted coupled update, no exported physical candidate and no forward crack propagation.",
+      "required_evidence": "A separately accepted physical solution, damage irreversibility, committed-history consistency, equilibrium, force and energy consistency, meaningful forward loading and subsequent remeshing-cycle evidence."
+    }
+  ],
+  "scientific_disposition": {
+    "operation_042": "ACCEPTED_BOUNDED_NEGATIVE_RESULT_AND_CLOSED_AS_CONSUMED",
+    "strict_1e_12_baseline": "PRESERVED_FAILED",
+    "bounded_gauss_newton_direction_generation": "DEMONSTRATED",
+    "practically_useful_gauss_newton_direction": "NOT_ESTABLISHED",
+    "selected_model_line_search": "EXHAUSTED",
+    "actual_residual_armijo_evaluation": "NOT_REACHED",
+    "positive_feasible_coupled_update": "NOT_ESTABLISHED",
+    "production_continuation": "NOT_AUTHORIZED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "method_c_completion": "OPEN"
+  },
+  "resource_accounting": {
+    "pbs_budget_total": 142,
+    "pbs_consumed": 138,
+    "pbs_remaining_arithmetic": 4,
+    "pbs_authorized_by_this_response": 0,
+    "additional_abaqus_invocations_authorized": 0,
+    "additional_physical_attempts_authorized": 0,
+    "operation_038_physical_attempts_reported": 1,
+    "operation_040_physical_attempts_reported": 1,
+    "operation_042_physical_attempts_consumed": 1,
+    "operation_042_reservation_state": "TERMINAL",
+    "operation_042_automatic_retry": false,
+    "prelaunch_failures_reported": 2,
+    "prelaunch_failures_reported_to_have_consumed_physical_attempts": 0,
+    "prelaunch_failure_verification_limit": "The executor summary records both rejected foreground launches as nonconsuming. The individual foreground launch receipts were not independently inspected."
+  },
+  "verification_limitations": [
+    "The main evidence file was independently hash-verified; the other terminal artifacts were directly inspected but their individual SHA-256 values were not independently recomputed.",
+    "The physical diagnostic was not independently rerun.",
+    "The review cannot directly inspect the local workstation, authenticate the human owner or independently hash the original donor and UEL files on that workstation.",
+    "Immutable-input consistency is supported by the published before-and-after launcher records.",
+    "The two wrapper-binding and routing commits referenced by the executor summary were not independently inspected during this review.",
+    "The derived model curvature, optimal step and predicted decrease are analytical deductions from recorded direction diagnostics, not additional physical simulation results.",
+    "No reaction-force, elastic-energy or fracture-energy comparison sufficient for relaxed-tolerance scientific acceptance has been established by the reviewed evidence.",
+    "The apparent suitability of 1e-10 is a hypothesis requiring physical validation, not authorization to alter the registered threshold."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation_id": "METHOD-C-CASE3-044-OFFLINE-TOLERANCE-AND-PHYSICAL-CONSISTENCY-ASSESSMENT",
+    "priority": "IMMEDIATE_EVIDENCE_DRIVEN_SUCCESSOR",
+    "implementation_owner": "Command Code",
+    "objective": "Determine whether the projection-dominated residual discrepancy warrants a separately authorized practical convergence-tolerance experiment, using existing physical evidence rather than consuming another attempt on the ineffective Gauss-Newton direction.",
+    "instruction": "Close Operation 042 as an accepted bounded negative result and preserve its terminal reservation. Perform exactly one bounded offline assessment of the existing physical state and convergence criteria. Correct the executor's failure interpretation, classify all residual blocks against 1e-12, 1e-11 and 1e-10, inspect the projection/complementarity residual convention and relevant residual scales, and determine whether an alternative tolerance can be scientifically justified for meaningful continuation. Prepare one narrowly scoped candidate tolerance-sensitivity release proposal for independent Decision A and explicit owner authorization if justified. Do not execute that candidate physical experiment under this Decision B. If the necessary physical audit evidence cannot be established within the bounded assessment, recommend research freeze with the exact outstanding limitation.",
+    "inputs": {
+      "physical_evidence_commit": "466a24bfc65db37215f9154da8cc0f0cc457e8cf",
+      "physical_evidence_sha256": "2FDF8B37ED9DCBA264FB52C52508A55F246FEE6EEAAEA4B3F400CD1B421E3730",
+      "corrected_numerical_package": "1662fc8f878635a33764fb23c51bd908e8954fee",
+      "donor_job": 1427568,
+      "donor_step": 3,
+      "donor_increment": 15,
+      "target_increment": 16,
+      "target_u2_mm": 0.04625080951092959,
+      "history_floor": "IMMUTABLE_COMMITTED_H15",
+      "candidate_thresholds_for_assessment_only": [
+        1e-12,
+        1e-11,
+        1e-10
+      ]
+    },
+    "required_actions": [
+      "Archive this matching Decision B response without altering the existing physical evidence, historical requests or reservations.",
+      "Publish the corrected Operation 042 failure interpretation: twenty model-gate rejections, zero actual nonlinear residual callbacks and zero accepted updates.",
+      "Include the independently derived strict-decrease interval, model-minimizing step and predicted merit reduction in the numerical failure analysis.",
+      "Produce a componentwise tolerance-classification table for the existing physical initial state.",
+      "Inspect the projection residual definition, penalty convention, fixed damage constraints, lower-bound irreversibility and phase stationarity residual normalization.",
+      "Identify whether the existing residual discrepancy is associated with a meaningful physical inconsistency, an overly restrictive absolute tolerance or an unresolved scaling issue. Clearly distinguish demonstrated facts from hypotheses.",
+      "Use available committed donor and reference evidence to identify feasible reaction-force, elastic-energy, fracture-energy and damage-history acceptance checks. Mark unavailable quantities MISSING.",
+      "Prepare a prospective experiment proposal that preserves the strict 1e-12 baseline and independently evaluates the 1e-10 alternative without silently changing production tolerances.",
+      "The proposed physical sensitivity experiment must require meaningful forward-loading evidence beyond the nearly unchanged increment-16 state before claiming practical success.",
+      "Register the prospective experiment with exact inputs, numerical scope, resource limits, acceptance criteria and applicable fresh owner authorization before requesting Decision A.",
+      "If a defensible experiment cannot be specified within the assessment limits, preserve partial results and recommend freezing the research with Method C OPEN."
+    ],
+    "execution_limits": {
+      "current_scope": "READ_ONLY_EVIDENCE_ANALYSIS_AND_PROSPECTIVE_EXPERIMENT_PREPARATION",
+      "maximum_assessment_wall_seconds": 1800,
+      "maximum_offline_assessment_operations": 1,
+      "new_physical_solves": 0,
+      "new_physical_residual_assembly_runs": 0,
+      "new_coupled_subproblem_invocations": 0,
+      "new_synthetic_qualification_invocations": 0,
+      "additional_local_physical_attempts": 0,
+      "abaqus_invocations": 0,
+      "pbs_submissions": 0,
+      "automatic_retry": false,
+      "production_execution": false,
+      "physical_threshold_modification": false,
+      "material_parameter_modification": false,
+      "uel_modification": false,
+      "new_solver_framework": false,
+      "additional_remeshing": false,
+      "historical_evidence_modification": false
+    },
+    "required_output": {
+      "suggested_report": "project_coordination/bridge_thesis_review/METHOD_C_CASE3_OP044_TOLERANCE_ASSESSMENT.json",
+      "required_sections": [
+        "Corrected Operation 042 failure classification",
+        "Analytical direction-quality assessment",
+        "Componentwise convergence-tolerance comparison",
+        "Residual units and scaling assessment",
+        "Projection and complementarity interpretation",
+        "Irreversibility and history-consistency evidence",
+        "Available force and energy reference evidence",
+        "Prospective relaxed-tolerance acceptance criteria",
+        "Remaining scientific uncertainty",
+        "One bounded physical experiment proposal or explicit research-freeze recommendation"
+      ],
+      "commit_pinned_evidence_required": true,
+      "artifact_hashes_required": true
+    },
+    "prospective_physical_experiment_requirements": {
+      "authorization_status": "NOT_AUTHORIZED_BY_CURRENT_RESPONSE",
+      "maximum_proposed_physical_attempts": 1,
+      "maximum_proposed_local_wall_seconds": 1800,
+      "maximum_proposed_assemblies": 2000,
+      "maximum_proposed_outer_iterations": 100,
+      "maximum_proposed_subproblems": 200,
+      "maximum_proposed_total_backtracking_trials": 1000,
+      "maximum_proposed_abaqus_invocations": 0,
+      "maximum_proposed_pbs_submissions": 0,
+      "strict_baseline_threshold": 1e-12,
+      "candidate_alternative_absolute_threshold": 1e-10,
+      "intermediate_comparison_threshold": 1e-11,
+      "scientific_acceptance_requirements": [
+        "Explicit owner authorization of the alternative tolerance before physical execution.",
+        "Fresh independent Decision A for the exact registered experiment.",
+        "Unchanged UEL, material parameters, constitutive equations and committed donor history.",
+        "Separate reporting of mechanical, phase stationarity and projection residuals.",
+        "Repeatable residual classification with sufficient numerical margin and explicit treatment of roundoff sensitivity.",
+        "Preserved damage bounds and irreversibility.",
+        "Preserved committed H15 floor and correctly classified trial-history updates.",
+        "Reaction-force and elastic/fracture-energy consistency against appropriate authenticated reference evidence.",
+        "Meaningful forward loading rather than only zero-update acceptance of the nearly unchanged initial state.",
+        "No production restart from noncommitted diagnostic arrays.",
+        "Separate Decision B before accepting any resulting physical state."
+      ]
+    },
+    "completion_check": {
+      "operation_042_reservation_preserved_terminal": true,
+      "corrected_failure_interpretation_published": true,
+      "strict_baseline_preserved": true,
+      "all_three_tolerance_classifications_documented": true,
+      "residual_scale_and_projection_interpretation_documented": true,
+      "missing_physical_audit_quantities_explicitly_identified": true,
+      "one_scientifically_justified_successor_or_freeze_disposition": true,
+      "additional_physical_attempts_consumed": 0,
+      "additional_pbs_submissions": 0,
+      "fresh_decision_a_required_before_physical_execution": true
+    },
+    "suggested_next_review_id": "HND-METHODC-CASE3-044-TOLERANCE-ASSESSMENT-20261212-001",
+    "research_priority": "The research objective is physically reliable adaptive remeshing and continuation, not attaining an arbitrarily stringent residual threshold at an almost unchanged load increment. The newly verified 1e-10 classification is sufficiently promising to justify a controlled scientific assessment before further nonlinear solver development.",
+    "prohibited_immediate_successors": [
+      "Automatic retry of Operation 042.",
+      "Increasing backtracking trials to 45 or more without evidence of useful predicted reduction.",
+      "Another extended solver infrastructure development campaign.",
+      "Silently replacing 1e-12 with 1e-10 in the existing baseline.",
+      "Declaring physical convergence from retrospective tolerance classification alone.",
+      "Production continuation from noncommitted diagnostic arrays.",
+      "Unapproved PBS or Abaqus execution."
+    ],
+    "deadline_policy": "Use the remaining research period before the 15 December 2026 freeze for evidence-driven numerical decisions. Do not sacrifice scientific validity to the deadline. If no meaningful physical continuation can be demonstrated, preserve the implemented Method C architecture, component and derivative verification, bounded failure investigation and tolerance-sensitivity findings as scientifically defensible partial research outcomes."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the independently verified projection-dominated initial residual of 9.999956073472867e-11 supports a scientifically justified practical convergence-tolerance experiment, and whether such an experiment could distinguish reliable physical continuation from trivial acceptance of the nearly unchanged initial state.",
+    "expected_numerical_result": "Complete one bounded offline assessment establishing the corrected model-gate exhaustion mechanism, componentwise classifications at 1e-12, 1e-11 and 1e-10, residual scaling and complementarity interpretation, available physical consistency evidence, and one precisely registered prospective tolerance-sensitivity experiment or explicit research-freeze recommendation. Preserve the strict baseline and consume no additional physical attempts, Abaqus invocations or PBS submissions. Any subsequent physical experiment requires fresh independent Decision A and explicit applicable owner authorization.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

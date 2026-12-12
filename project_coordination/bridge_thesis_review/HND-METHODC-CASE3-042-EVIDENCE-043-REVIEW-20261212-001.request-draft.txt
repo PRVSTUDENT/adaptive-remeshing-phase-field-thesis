@@ -1,0 +1,32 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-042-EVIDENCE-043-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-AND-NUMERICAL-OBSERVABILITY",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "title": "Decision B: op042-R3 physical result FAIL_BACKTRACKING (inexact feasible descent, 20 Armijo trials exhausted, 0 accepted updates)",
+  "commit_sha": "466a24bfc65db37215f9154da8cc0f0cc457e8cf",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether this bounded failure record (inexact feasible descent direction exists, true+model slopes strictly negative, yet no Armijo-accepted actual-residual reduction in 20 trials) should be accepted, and what single scientifically justified successor is warranted before the 15 Dec freeze.",
+    "expected_numerical_result": "Decision B on the physical record plus explicit disposition. No convergence claim. Master OPEN.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/466a24bfc65db37215f9154da8cc0f0cc457e8cf/results/validation/evidence_stagec_20261212_042_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "repository_path": "results/validation/evidence_stagec_20261212_042_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "sha256": "2FDF8B37ED9DCBA264FB52C52508A55F246FEE6EEAAEA4B3F400CD1B421E3730"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/466a24bfc65db37215f9154da8cc0f0cc457e8cf/results/validation/evidence_stagec_20261212_042_guarded/executor_terminal_summary.json", "repository_path": "results/validation/evidence_stagec_20261212_042_guarded/executor_terminal_summary.json"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/466a24bfc65db37215f9154da8cc0f0cc457e8cf/results/validation/evidence_stagec_20261212_042_guarded/stage_c_progress_journal.jsonl", "repository_path": "results/validation/evidence_stagec_20261212_042_guarded/stage_c_progress_journal.jsonl"}
+  ],
+  "prior_review": "RELEASE4 APPROVE Decision A (7242C2B3 bound at a779e83c1; wrapper routing completion b4de53efe, no numerical change). Prior consumed: Op038 interrupted, Op040 wall-limit (Decision B accepted). PBS 138/142.",
+  "results": "Single durable guarded attempt consumed (reservation TERMINAL). Stage A/B reproduced. Initial residuals: combined 9.999956e-11 (projection-dominated), mechanical 6.0e-15, phase 1.83e-12; Jacobian 47068x47068 nnz=928612. First bounded subproblem returned status=0 INEXACT finite feasible candidate quickly (47 progress events, 1 solve, 120s cap not approached); selected-model slope == true directional slope = -5.889e-14 (strictly negative). All 20 Armijo trials failed actual-residual acceptance; 0 accepted updates; assemblies=123; status FAIL_BACKTRACKING / BACKTRACKING_EXHAUSTED. No convergence, no accepted candidate, strict 1e-12 unmet (initial combined already <1e-10 but >=1e-12 gate). Inputs unchanged; 0 PBS/Abaqus. Two pre-routing launches consumed nothing (verified no reservation). Executor requests Decision B acceptance/classification of this bounded failure and explicit successor-or-freeze disposition.",
+  "request": "Decision B plus consultation: (1) accept/reject the op042-R3 bounded failure record with interpretation limits; (2) classify findings; (3) specify exactly one next bounded operation or freeze disposition. (A) NOT_REQUESTED (B) acceptance requested (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
