@@ -8,21 +8,28 @@
       "command": "python -m pytest tests/unit/test_operation_038_trust_region.py -q (plus py_compile attempts)",
       "reported_result": "7 passed",
       "exact_single_invocation_receipt_preserved": false,
-      "note": "Executor-reported in the RELEASE 001 request; no separate receipt file was published. Counted conservatively as ONE invocation; cumulative after op042 = 5."
+      "note": "Executor-reported in the RELEASE 001 request; counted conservatively as ONE invocation; cumulative after op042 = 5."
     },
     {
       "invocation": "OP042-R1 focused correction tests (2026-12-12)",
       "command": "\"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -m pytest tests/unit/test_operation_038_trust_region.py -q",
       "final_result": "11 passed in 1.11s",
-      "intermediate_runs": "Two earlier runs of the same file failed only on a test-local operator-count assumption (10 passed each time); corrected test asserts the completed<=cap invariant. All runs are disclosed here; no result was hidden.",
+      "intermediate_runs": "Two earlier runs failed only on a test-local operator-count assumption (10 passed each).",
       "cumulative_synthetic_invocations_after_op042r1": 6
     },
     {
       "invocation": "OP042-R2 consolidated focused tests (2026-12-12)",
       "command": "\"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -m pytest tests/unit/test_operation_038_trust_region.py -q",
       "final_result": "15 passed in 1.10s at d9249632b",
-      "intermediate_runs": "Two prior runs of the same file (13/15, 14/15) failed only on test-construction assumptions. Corrected tests assert the production invariants. All disclosed.",
+      "intermediate_runs": "Two prior runs (13/15, 14/15) failed only on test-construction assumptions.",
       "cumulative_synthetic_invocations_after_op042r2": 7
+    },
+    {
+      "invocation": "OP042-R3 consolidated focused tests (2026-12-12)",
+      "command": "\"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -m pytest tests/unit/test_operation_038_trust_region.py -q",
+      "final_result": "17 passed in 1.16s at 1662fc8f8",
+      "intermediate_runs": "Three prior runs (16/17 each) failed only on test-construction assumptions (error-message expectation; zero-distance active bound; bounds clipping). Final test constructs a bounds-feasible positive-model-slope candidate with zero damage increments. All disclosed.",
+      "cumulative_synthetic_invocations_after_op042r3": 8
     }
   ],
   "physical_attempts": {"op038_consumed": 1, "op040_consumed": 1, "op042_consumed": 0},
