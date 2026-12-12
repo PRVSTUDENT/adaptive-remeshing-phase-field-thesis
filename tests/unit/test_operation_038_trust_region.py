@@ -496,6 +496,37 @@ def test_OP053R4_fallback_budget_and_deadline_fail_closed(monkeypatch):
         _op053_fallback_call(monkeypatch, deadline=_t.monotonic() - 1.0)
 
 
+def test_OP053R10_pdas_direction_descent_and_equivalence():
+    # RELEASE10 dedicated qualification: PDAS direction on the fixture must
+    # be finite, feasible, validator-accepted with negative slopes, and must
+    # satisfy the same full Jacobian system (dense equivalence residual).
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    p_off, dg_off = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                      lo, up, fixed, 1.0, descent_safeguard=True,
+                                      safeguard_z=d + lam0)
+    assert dg_off['pdas_direction']['enabled'] is False
+    p_on, dg_on = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                    lo, up, fixed, 1.0, descent_safeguard=True,
+                                    safeguard_z=d + lam0, pdas_direction=True, pdas_lam=lam0)
+    assert dg_on['pdas_direction']['enabled'] is True
+    assert dg_on['pdas_direction']['applied'] is True
+    assert np.all(np.isfinite(p_on))
+    # Dense equivalence: full system residual Jp + F small relative to F.
+    r = np.asarray(J @ p_on).ravel() + F
+    assert np.max(np.abs(r)) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
+    vd = validate_trust_region_direction(p_on, F, J, d + lam0, lo, up, fixed, d)
+    assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
+
+
+def test_OP053R10_pdas_rejects_invalid_inputs():
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    with pytest.raises(ValueError):
+        trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                          lo, up, fixed, 1.0, pdas_direction=True,
+                          safeguard_z=d, pdas_lam=np.full(npd, np.nan))
+
+
 def test_T38_entry_predicate_op038_exclusive():
     toks = ('OP038_AUTHENTICATED_RELEASE',)
     assert stage_c_entry_authorized('OP038_AUTHENTICATED_RELEASE', True, toks)

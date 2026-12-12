@@ -589,7 +589,8 @@ def deadline_expired(deadline, now=None):
 
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None,
-                      column_scaling=False, descent_safeguard=False, safeguard_z=None):
+                      column_scaling=False, descent_safeguard=False, safeguard_z=None,
+                      pdas_direction=False, pdas_lam=None):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -725,6 +726,36 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     p = p_fixed_vec.copy()
     p[keep_cols] = _D * np.asarray(res.x)  # Op052: recover physical p_free = D*y
     p[nf:nf + npd][fx] = dd_fix_full[fx]
+    # RELEASE10 (Decision A D7DA24DA): reduced-space PDAS coupled direction.
+    # Same J/F/equations; active set from safeguard_z projection; replaces the
+    # TRF primary ONLY when explicitly enabled. Downstream validator/Armijo
+    # and the Cauchy safeguard remain unchanged and authoritative.
+    _pdas_diag = {'enabled': bool(pdas_direction)}
+    if pdas_direction:
+        if pdas_lam is None or safeguard_z is None:
+            raise ValueError('PDAS requires pdas_lam and safeguard_z')
+        _lam0 = np.asarray(pdas_lam, dtype=float)
+        _z0 = np.asarray(safeguard_z, dtype=float)
+        if _lam0.shape != (npd,) or _z0.shape != (npd,) or not (np.all(np.isfinite(_lam0)) and np.all(np.isfinite(_z0))):
+            raise ValueError('PDAS invalid lambda/projection input')
+        _Jc = sparse.csc_matrix(J)
+        _Kuu = _Jc[:nf, :nf]; _Kud = _Jc[:nf, nf:nf + npd]
+        _Kdu = _Jc[nf:nf + npd, :nf]; _Kdd = _Jc[nf:nf + npd, nf:nf + npd]
+        _Ru = np.asarray(F[:nf], dtype=float)
+        _Rd_raw = np.asarray(F[nf:nf + npd], dtype=float) - _lam0
+        _act_lo = np.asarray(_z0 <= lower, dtype=bool) & ~fx
+        _act_up = np.asarray(_z0 >= upper, dtype=bool) & ~fx
+        _act_idx = np.flatnonzero(_act_lo | _act_up | fx)
+        _ddA = prescribed_damage_increments(d, lower, upper, _act_lo, _act_up, fx)
+        _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
+        _pp = np.zeros(J.shape[1])
+        _pp[:nf] = _du; _pp[nf:nf + npd] = _ddf; _pp[nf + npd:nf + 2 * npd] = _dlamf
+        if np.all(np.isfinite(_pp)):
+            p = _pp
+            _pdas_diag.update({'applied': True, 'active_count': int(_act_idx.size),
+                               'reduced_residual_inf': float(_rd['reduced_residual_inf'])})
+        else:
+            _pdas_diag.update({'applied': False, 'failure': 'NONFINITE_PDAS_DIRECTION'})
     # Op053 descent safeguard: if the finite primary direction fails the
     # selected-model descent test (ascent/nonfinite slope), build ONE
     # bounded feasible projected-gradient/Cauchy candidate from the same
@@ -856,7 +887,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 'inner_solver_info': ('available' if hasattr(res, 'unbounded_sol') or hasattr(res, 'niter') else 'unavailable')},
             'model_backward_error_eta': float(_backward_error_from_residual(J, p, F, _Jp_returned)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0,
-            'descent_safeguard': _sg}
+            'descent_safeguard': _sg, 'pdas_direction': _pdas_diag}
     # RELEASE4 (R3-03/R3-04): counters + elapsed captured AFTER all counted
     # work; unconditional deadline check is the final statement before return.
     diag['operator_evals'] = int(_counter['evals'])
