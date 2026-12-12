@@ -27,7 +27,7 @@
     "invocation_2": "15 passed",
     "invocation_3": "19 passed in 1.07s (consolidated op027+op019 incl. T27 closure regressions)",
     "invocations_consumed": 3,
-    "maximum_invocations": 3,
+    "maximum_invocations": 4,
     "remaining": 0,
     "reconciliation_note": "Durable record previously lagged invocation-3 execution. Reconciled 2026-12-12 from actual output; invocation 3 NOT rerun. Conservative 3/3 per RELEASE2 R27_SYNTHETIC_ACCOUNTING_RECONCILIATION.",
     "real_input_physical_executions": 0,
@@ -37,7 +37,7 @@
     "cumulative_pbs": 138,
     "pbs_cap": 142
   },
-  "status": "FINAL_RECONCILIATION_COMPLETE_PENDING_COMMIT_AND_RELEASE3_DECISION_A",
+  "status": "QUALIFICATION_CLOSURE_IMPLEMENTED_PENDING_INVOCATION_4",
   "master_goal_status": "OPEN",
   "decision_a_round1": {
     "correlation_id": "HND-METHODC-CASE3-027-RELEASE-20261212-001",
@@ -88,5 +88,23 @@
     ],
     "synthetic_invocations_used": 0,
     "note": "T27R regressions prepared but NOT executed (allocation exhausted); numeric spot-checks verified counterexample rejection directly."
+  },
+  "decision_a_round3": {
+    "correlation_id": "HND-METHODC-CASE3-027-RELEASE3-20261212-001",
+    "decision": "REJECT",
+    "approval_scope": "ONE_ADDITIONAL_BOUNDED_SYNTHETIC_QUALIFICATION_INVOCATION_ONLY",
+    "additional_authorized": 1,
+    "revised_total_cap": 4
+  },
+  "qualification_closure": {
+    "operation": "METHOD-C-CASE3-OP027-QUALIFICATION-CLOSURE-20261212",
+    "changes": [
+      "interval gate scoped to row_d:col_u via target_block marker",
+      "nonfinite partition-margin fail-closed guard",
+      "fixtures completed (interval_clean + marker); nonvacuous rescaled assertion",
+      "discriminating positive-segment clean/crossing regressions",
+      "gate-scope + wrapper-routing regressions"
+    ],
+    "invocation_4": "PENDING (the single RELEASE3-authorized invocation, <=120s, op027+op019 only)"
   }
 }

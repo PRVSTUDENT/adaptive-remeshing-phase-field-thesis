@@ -158,16 +158,20 @@ def _prov_row(h, cls, second_ok):
           'analytic_product_max': 0.5, 'fd_block_max': 0.5}
     side = 'plus' if 'plus' in cls else 'minus'
     prov = {'plus': {'second_evaluated': True, 'second_compatible': True,
-                     'second_rejection_reason': None},
+                     'second_rejection_reason': None, 'interval_clean': True},
             'minus': {'second_evaluated': False, 'second_compatible': False,
-                      'second_rejection_reason': 'first_endpoint_incompatible'}}
+                      'second_rejection_reason': 'first_endpoint_incompatible',
+                      'interval_clean': False},
+            'interval_qualified': bool(second_ok)}
     if side == 'plus':
         prov['plus'] = {'first_distance': h, 'second_distance': 2 * h,
                         'second_evaluated': True,
                         'second_compatible': bool(second_ok),
                         'second_rejection_reason':
-                            None if second_ok else 'second_endpoint_history_incompatible'}
-    return {'h': h, 'classification': cls, 'block_errors': {'row_d': dict(ev)},
+                            None if second_ok else 'second_endpoint_history_incompatible',
+                        'interval_clean': bool(second_ok)}
+    return {'h': h, 'classification': cls, 'target_block': 'row_d:col_u',
+            'block_errors': {'row_d': dict(ev)},
             'endpoint_provenance': prov}
 
 
@@ -264,7 +268,7 @@ def test_T27_unqualified_sample_no_kdu_credit():
     # Two separated *_2nd samples with authenticated second endpoints but
     # interval_qualified=False: row_d earns NO credit; smooth row_u does.
     def _row(h, iq):
-        return {'h': h, 'classification': 'one_sided_plus',
+        return {'h': h, 'classification': 'one_sided_plus', 'target_block': 'row_d:col_u',
                 'block_errors': {
                     'row_d': {'gate_pass': True, 'relevant_branch_ok': True,
                               'block_classification': 'one_sided_plus_2nd',
@@ -274,7 +278,9 @@ def test_T27_unqualified_sample_no_kdu_credit():
                               'analytic_product_max': 0.5, 'fd_block_max': 0.5}},
                 'endpoint_provenance': {
                     'plus': {'second_evaluated': True, 'second_compatible': True,
-                             'second_rejection_reason': None},
+                             'second_rejection_reason': None, 'interval_clean': True},
+                    'minus': {'second_evaluated': False, 'second_compatible': False,
+                              'interval_clean': False},
                     'interval_qualified': iq}}
     acc = cdv.accepted_samples_for_direction([_row(1e-6, False), _row(2e-6, False)])
     assert all('row_d' not in (r.get('accepted_blocks') or []) for r in acc)
@@ -326,11 +332,65 @@ def test_T27R_positive_segment_constant_and_partition_touch():
     assert not cdv.interval_branch_clean_piecewise(
         np.array([2.0]), np.array([-2.0]), np.array([1.0]),
         np.array([1.0]), np.array([-1.0]), 2.0, 0.0, 2.0)
-    # Rescaled counterpart inside the registered perturbation interval.
+    # Rescaled counterpart (nonvacuous, R27R): t=s*z, s=1e-3, interval
+    # (0, 2s); partition at t=s rejects.
     s = 1e-3
     assert not cdv.interval_branch_clean_piecewise(
         np.array([2.0]), np.array([-2.0 / s]), np.array([1.0 / (s * s)]),
-        np.array([1.0]), np.array([-1.0 / s * s]), 2.0, 0.0, 2.0 * s) is None or True
+        np.array([1.0]), np.array([-1.0 / s]), 2.0, 0.0, 2.0 * s)
+    # R27R discriminating positive-segment cases (reviewer-supplied):
+    # clean case the OLD constant (A0p=m0) falsely roots at t~0.8536.
+    assert cdv.interval_branch_clean_piecewise(
+        np.array([0.5]), np.array([0.0]), np.array([0.0]),
+        np.array([-1.0]), np.array([2.0]), 2.0, 0.0, 1.0)
+    # genuine crossing case: margin dips below zero -> not clean.
+    assert not cdv.interval_branch_clean_piecewise(
+        np.array([1.0]), np.array([-1.9]), np.array([0.0]),
+        np.array([-1.0]), np.array([2.0]), 2.0, 0.0, 1.5)
+
+
+def test_T27R_gate_scoped_to_kdu_only():
+    # R27R_KDU_GATE_SCOPE_REGRESSION: interval gate applies ONLY to
+    # row_d:col_u. Production-shaped nonmechanical row_d samples
+    # (col_d / col_lam, interval_qualified=None) keep existing credit;
+    # targeted Kdu samples without explicit qualification earn none.
+    def _row(h, cls, target, iq, plus_clean=True, minus_clean=False):
+        return {'h': h, 'classification': cls, 'target_block': target,
+                'block_errors': {'row_d': {'gate_pass': True, 'relevant_branch_ok': True,
+                                           'block_classification': cls,
+                                           'analytic_product_max': 0.5, 'fd_block_max': 0.5}},
+                'endpoint_provenance': {
+                    'plus': {'second_evaluated': True, 'second_compatible': True,
+                             'interval_clean': plus_clean},
+                    'minus': {'second_evaluated': True, 'second_compatible': True,
+                              'interval_clean': minus_clean},
+                    'interval_qualified': iq}}
+    # Kdd-shaped (col_d): central, provenance present, iq=None -> credits.
+    acc = cdv.accepted_samples_for_direction([_row(1e-6, 'central', 'row_d:col_d', None)])
+    assert any('row_d' in (r.get('accepted_blocks') or []) for r in acc)
+    # Multiplier-identity-shaped (col_lam): central, iq=None -> credits.
+    acc = cdv.accepted_samples_for_direction([_row(1e-6, 'central', 'row_d:col_lam', None)])
+    assert any('row_d' in (r.get('accepted_blocks') or []) for r in acc)
+    # Kdu central with iq=True -> credits; iq=None/False -> no credit.
+    acc = cdv.accepted_samples_for_direction([_row(1e-6, 'central', 'row_d:col_u', True)])
+    assert any('row_d' in (r.get('accepted_blocks') or []) for r in acc)
+    acc = cdv.accepted_samples_for_direction([_row(1e-6, 'central', 'row_d:col_u', None)])
+    assert all('row_d' not in (r.get('accepted_blocks') or []) for r in acc)
+    # Kdu *_2nd authenticated only for the opposite orientation -> no credit.
+    acc = cdv.accepted_samples_for_direction([
+        _row(1e-6, 'one_sided_plus_2nd', 'row_d:col_u', True, plus_clean=False, minus_clean=True),
+        _row(2e-6, 'one_sided_plus_2nd', 'row_d:col_u', True, plus_clean=False, minus_clean=True)])
+    assert all('row_d' not in (r.get('accepted_blocks') or []) for r in acc)
+
+
+def test_T27R_wrapper_routing_registered():
+    # R27_WRAPPER_AUTHORIZATION_ROUTE (mocked/source-level, no child launch):
+    # operation 027 must appear in BOTH Option-B routing allowlists.
+    import pathlib
+    src = pathlib.Path('scripts/validation/Invoke-Mode1LocalStageAB.ps1').read_text(encoding='utf-8', errors='replace')
+    assert src.count('method_c_case3_local_stageab_20261212_027') >= 3  # bound + 2 allowlists
+    assert 'Test-OwnerAuthorizedStageAB' in src
+    assert "Review    = 'HND-METHODC-CASE3-027-RELEASE3-20261212-001'" in src
 
 
 def test_T27R_orientation_matched_credit_required():

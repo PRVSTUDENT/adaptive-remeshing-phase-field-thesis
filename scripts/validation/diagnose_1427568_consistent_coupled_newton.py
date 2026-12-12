@@ -964,6 +964,9 @@ try:
             row['endpoint_provenance'] = {'plus': _ep2p, 'minus': _ep2m,
                                           'interval_qualified': _iq,
                                           'selected_base_steps': sorted(_sel_steps)}
+            # Qualification closure: explicit targeted-block marker so the
+            # shared interval gate scopes to row_d:col_u only (R27R scope).
+            row['target_block'] = 'row_d:' + dr['col_block']
             # Operation 019 (J02): row-level gate_pass is DIAGNOSTIC ONLY (all
             # blocks). Acceptance/coverage are per-block via the shared
             # accepted-sample rule below, so smooth blocks credit independently

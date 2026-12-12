@@ -331,14 +331,16 @@ def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
                 if not (_sp.get('second_evaluated', False)
                         and _sp.get('second_compatible', False)):
                     return False
-        # Operation 027 closure (R27_INTERVAL_CREDIT) + final reconciliation
-        # (R27_INTERVAL_CREDIT_COMPLETENESS): on the targeted mechanical path
-        # (provenance present), a Kdu sample earns positive coverage ONLY
-        # with EXPLICIT true interval qualification matching the credited
-        # orientation (central / +2nd / -2nd). First-order Kdu quotients and
-        # missing/None qualification earn no targeted coverage. Legacy rows
-        # WITHOUT provenance (historical fixtures) are unaffected.
-        if bname == 'row_d':
+        # Operation 027 qualification closure (R27R_KDU_GATE_SCOPE_REGRESSION):
+        # the strengthened interval-authentication requirement applies to
+        # row_d:col_u (Kdu) ONLY, identified by the explicit production
+        # column marker. Kdd / row_d:col_lam evidence keeps its existing
+        # rules. On the targeted mechanical path (marker present, provenance
+        # present), Kdu earns coverage ONLY with explicit true interval
+        # qualification matching the credited orientation; first-order and
+        # missing/None qualification earn none. Legacy rows without the
+        # marker (historical fixtures) are unaffected.
+        if bname == 'row_d' and r.get('target_block') == 'row_d:col_u':
             _prov_all = r.get('endpoint_provenance', None)
             if _prov_all is not None:
                 _iq = _prov_all.get('interval_qualified', None)
@@ -710,6 +712,10 @@ def interval_branch_clean_piecewise(margin0, a_s, b_s, r, q, c12, t_lo, t_hi):
         _tol = 1e-9 * np.maximum(1.0, np.abs(m0))
         _mv = np.where(inside, _m_at(np.where(inside, tv, 0.0)), np.nan)
         _base_pos = m0 > 0.0
+        # R27R_NONFINITE_INTERVAL_AUTHENTICATION: a nonfinite partition-point
+        # margin is inconclusive -> unqualified interval (fail closed).
+        if bool(np.any(inside & ~np.isfinite(_mv))):
+            return False
         _bad_touch = inside & np.isfinite(_mv) & (
             (np.abs(_mv) <= _tol) | (_mv * np.where(_base_pos, 1.0, -1.0) <= 0.0))
         if bool(np.any(_bad_touch)):
