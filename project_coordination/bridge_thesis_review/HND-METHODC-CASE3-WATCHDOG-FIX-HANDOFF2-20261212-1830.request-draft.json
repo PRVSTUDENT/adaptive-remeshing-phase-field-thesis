@@ -1,0 +1,19 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-WATCHDOG-FIX-HANDOFF2-20261212-1830",
+  "task_id": "METHOD-C-CASE3-1427568-CONSISTENT-NEWTON-SOFTWARE-PREFLIGHT-20261210",
+  "title": "Consistent coupled Newton diagnostic: bounded offline software correction and synthetic verification (R01-R10) after independent review REJECT",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "commit_sha": "de142b7f09a873a1613dfc5d50709c39f5dcd536",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the WD-R01..R06 fail-closed corrections and the commit-pinned evidence logs at b3335d8d9 support safe unattended recovery, with zero launches/publications in synthetic tests and PBS unchanged at 138/142.",
+    "expected_numerical_result": "Matching validated decision bound to this handoff: APPROVE only if ownership binding, recovery gate, opaque delivery, fresh-context revalidation, evidence accessibility and exact model check are independently corroborated; otherwise REJECT with the single required correction.",
+    "indicator_type": "SYNTHETIC_TEST",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "request": "RE-REVIEW HANDOFF (model used: muse-ember-1.1 (free), id meta/muse-ember-1.1:free, max effort). Prior decision on 6d9576e1 was REJECT (WD-R01..R06); its next_instruction demanded owner-controlled suspension first, which was executed (live watchdog s1bdgt5g stopped 18:17, no bridge files touched). Correction commits: de142b7f09a873a1613dfc5d50709c39f5dcd536 (fail-closed rewrite + manifest) and b3335d8d9 (force-added evidence logs past *.log ignore). Evidence: project_coordination/watchdog_evidence/MANIFEST.md with SHA-256 per log; session note project_coordination/sessions/2026-12-12_commandcode_watchdog_fix.md. WD-R01: ownership now requires fresh repo transcript (header cwd) + live cmdc + ACTIVE_SESSION claim; flags never count; live test WAIT_AMBIGUOUS on claim mismatch. WD-R02: relaunch gated on owner consent file + one validated OPEN decision + DEAD_CLEAR + idle bridge + pre-launch revalidation; no-consent synthetic test WAIT_NO_CONSENT. WD-R03: instruction persisted to opaque artifact, fixed launcher, hostile round-trip byte-exact (90 chars). WD-R04: context refreshed before review and before launch. WD-R05: logs committed and hash-listed. WD-R06: exit-0 + exact-line model check. Zero launches, zero publications in tests; bridge was owned by a concurrent Op053 transaction throughout and undisturbed; state mtime unchanged. Unattended operation remains SUSPENDED pending owner consent + your decision. Please reply bound to this correlation; COMPLETE only with acceptance evidence, otherwise OPEN with next_instruction and structured next_operation."
+}

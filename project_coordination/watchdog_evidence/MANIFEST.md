@@ -26,6 +26,18 @@ Additional correction verification (same session, terminal-visible):
   unchanged (18:07:52) across DryRuns. Zero launches, zero publications.
 - Mutex: holder test printed "Another watchdog instance is already running; exiting."
 
+Owner-requested live test (2026-12-12 19:11, main terminal = Op053 session
+541dff02 idle-at-prompt, transcript 19:04, process alive):
+
+| File | SHA-256 | Proves |
+|---|---|---|
+| `watchdog_20261212_191158_T1_live.log` | CB9FFEB70F532026F7DA1800601923F1A2522A069FB18C32D7121BA74F429A66 | Live: WAIT_AMBIGUOUS (ACTIVE_SESSION released), zero dispatch/launch |
+| `watchdog_20261212_191203_T2_simdead.log` | AD489C09D97C5B47F5C3D1B6C0BE3B8C906938E5B06CEA73A7DA35AEFD862656 | Sim-dead+consent: DEAD_CLEAR, one WOULD publish, pre-launch gate_ok=True, exactly one WOULD launch |
+| `watchdog_20261212_191207_T3_simstale.log` | E99C3D267A032D80999F20D9B95289B4537E6639E091B7050FF353BFC5729F55 | Sim-stale: STALE_ONLY, no review, no launch |
+
+Post-test: bridge fully idle (no request/lock/response), state mtime
+unchanged (18:07:52), cmdc procs still 3 (no real launch), task OPEN 138/142.
+
 Accounting: PBS cumulative 138/142 (from ACTIVE_TASK.json); zero submissions;
 no Abaqus/HPC/SSH. Unattended dispatch/relaunch SUSPENDED (live watchdog
 stopped 18:17) pending owner consent file + fresh review.
