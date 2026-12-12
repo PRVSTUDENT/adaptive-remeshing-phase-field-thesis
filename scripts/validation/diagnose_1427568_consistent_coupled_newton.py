@@ -88,7 +88,7 @@ THR = IMMUTABLE['diagnostic_acceptance_threshold']
 # is Stage A/B-only. Stage C runs ONLY when the wrapper-provided token
 # matches this operation's authenticated release.
 STAGE_C_RELEASE_TOKEN = os.environ.get('MODE1_STAGE_C_RELEASE_031', '')
-STAGE_C_ACCEPTED_TOKENS = ('OP038_AUTHENTICATED_RELEASE',)
+STAGE_C_ACCEPTED_TOKENS = ('OP040_AUTHENTICATED_RELEASE',)
 STAGE_C_AUTHORIZED = bool(STAGE_C_RELEASE_TOKEN in STAGE_C_ACCEPTED_TOKENS)
 RUN_STAGE_AB_ONLY = not STAGE_C_AUTHORIZED
 if RUN_STAGE_AB_ONLY:

@@ -1,0 +1,570 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-038-EVIDENCE-039-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-GLOBALIZED-NEWTON-CONVERGENCE-20261212-038",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE Decision B solely for the preserved executor-interruption record. Independent repository inspection confirms that the published diagnostic snapshot remains RUNNING, its Newton trace is empty, the reservation remains RESERVED with no terminal disposition, and the snapshot SHA-256 exactly matches the advertised evidence digest. Importantly, the preserved snapshot contains useful current-attempt numerical evidence: Stage A reproduced the expected 28 iterations and Stage B recorded passing derivative and coverage checks for all nine required Jacobian blocks. However, no terminal Stage C numerical result exists. The reported executor tool timeout of 600 seconds interrupted an experiment authorized for 1800 seconds. This is an execution-orchestration failure, not an established Gauss-Newton convergence failure. The original Operation 038 authorization must be treated as consumed. Preserve its reservation and evidence unchanged. Prepare a distinct successor operation using the same numerical algorithm, immutable physical inputs, displacement target and acceptance thresholds, with durable background execution that is independent of the interactive tool timeout. Obtain fresh operation-specific owner authorization and fresh Decision A before launching it. Do not spend the remaining research period redesigning a solver whose physical convergence behavior has not yet been measured to completion.",
+  "reviewed_commits": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "operation_037_negative_evidence": "cb42ad6b411374f7f47ce4edab18ab03be400736",
+    "operation_038_approved_numerical_package": "d6997b4d8c7b86829184f3b35be531252c079eee",
+    "operation_038_release5_metadata": "cf83541a7d9c1646b8cd807097f4c100deb2c583",
+    "operation_038_approval_binding_commit_reported_prefix": "8bf3a546a",
+    "operation_038_interruption_evidence": "c605c6a1af652972b26b08c5866cd257bf81e668",
+    "independently_verified_branch_head": "c605c6a1af652972b26b08c5866cd257bf81e668",
+    "branch_comparison": "IDENTICAL",
+    "evidence_commit_ahead_of_release5_metadata": 2,
+    "numerical_python_source_changes_since_release5_metadata": 0,
+    "changes_since_release5_metadata": {
+      "approval_dispatch_script_added": 1,
+      "approval_request_archive_added": 1,
+      "approval_response_archive_added": 1,
+      "interruption_evidence_files_added": 3,
+      "wrapper_approval_binding_lines_modified": 1
+    }
+  },
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "NOT_REQUESTED",
+      "previous_authorization": "HND-METHODC-CASE3-038-RELEASE5-20261212-001",
+      "previous_authorization_status": "CONSUMED_BY_INTERRUPTED_EXECUTION",
+      "remaining_attempts_under_operation_038": 0,
+      "new_physical_attempts_authorized": 0,
+      "new_synthetic_invocations_authorized": 0,
+      "new_abaqus_invocations_authorized": 0,
+      "new_pbs_submissions_authorized": 0,
+      "automatic_retry": false
+    },
+    "B": {
+      "subject": "Evidence acceptance",
+      "decision": "APPROVE",
+      "acceptance_scope": "PRESERVED_EXECUTOR_INTERRUPTION_RECORD_ONLY",
+      "stage_a_component_reproduction_evidence": "DIRECTLY_VERIFIED_IN_PUBLISHED_SNAPSHOT",
+      "stage_b_nine_block_derivative_evidence": "DIRECTLY_VERIFIED_IN_PUBLISHED_SNAPSHOT",
+      "stage_c_terminal_scientific_result": "MISSING",
+      "physical_coupled_equilibrium_established": false,
+      "physical_gauss_newton_failure_established": false,
+      "accepted_physical_continuation_candidate": false
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "status": "OPEN",
+      "research_campaign_status": "REOPENED",
+      "research_freeze": "2026-12-15",
+      "research_timezone": "Europe/Berlin",
+      "thesis_submission": "2027-01-13",
+      "completion_criteria_satisfied": false
+    }
+  },
+  "independent_evidence_verification": {
+    "evidence_status": "DIRECTLY_VERIFIED",
+    "method": "Retrieved complete commit-pinned evidence files through the GitHub repository interface, parsed the raw diagnostic snapshot, inspected the interruption summary and reservation, verified the archived Decision A response and wrapper binding, compared repository commits, and independently recomputed SHA-256 using an implementation verified against the standard abc test vector.",
+    "evidence_directory": "results/validation/evidence_stagec_20261212_038_guarded/",
+    "artifacts": [
+      {
+        "path": "results/validation/evidence_stagec_20261212_038_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+        "git_blob": "3eaa0ef31cce08e7b04b6bccfc5079e2a6c239ec",
+        "sha256": "53F9531BBDA6EB41899328AFF66FE75DA49A9F938D05A17F01BB416A49FDDD72",
+        "advertised_digest_match": true,
+        "character_count": 1462303,
+        "raw_status": "RUNNING",
+        "newton_trace_length": 0
+      },
+      {
+        "path": "results/validation/evidence_stagec_20261212_038_guarded/executor_interruption_summary.json",
+        "independently_computed_sha256": "F85F63737F26D0826B65D448EB9CF1AA6DBF30F7FFA04B4A28BE5FF3A4044623",
+        "recorded_outcome": "INTERRUPTED_BY_EXECUTOR_TOOL_TIMEOUT"
+      },
+      {
+        "path": "results/validation/evidence_stagec_20261212_038_guarded/method_c_case3_local_stagec_20261212_038.reservation.json",
+        "independently_computed_sha256": "B59650E4C1E5A372615EBDD929E331E48A32F5FDA7CF55D7CF471E5489E572CB",
+        "raw_state": "RESERVED",
+        "terminal": null
+      },
+      {
+        "path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-038-RELEASE5-20261212-001.validated-response.txt",
+        "independently_computed_sha256": "C0D0B3E313A44C1E8C27F0AD406D0EC72E3DD8D17970A2FC2A394F9096D974FA",
+        "wrapper_binding_match": true,
+        "archived_decision": "APPROVE"
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_038.release-manifest.json",
+        "sha256": "C901521B65D54612C31F497FCDD4B7A99862FDAD63FFE449E1DC8175DA52E101",
+        "previously_approved_manifest_digest_match": true
+      },
+      {
+        "path": ".agents/scripts/bridge_rules.txt",
+        "sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+        "match": true
+      },
+      {
+        "path": ".agents/scripts/bridge_research_policy.json",
+        "sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+        "match": true
+      }
+    ],
+    "approval_binding_assessment": {
+      "archived_approval_digest_matches_wrapper": true,
+      "manifest_digest_matches_wrapper": true,
+      "reservation_operation_identity_matches": true,
+      "reservation_review_identity_matches": true,
+      "reservation_numerical_commit_matches": true,
+      "authorization_route": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+      "cryptographically_authenticated_dispatcher_review_established": false,
+      "terminal_binding_authenticated_value": "MISSING"
+    }
+  },
+  "interruption_classification": {
+    "accepted_classification": "EXECUTOR_INTERRUPTED_NONTERMINAL_PHYSICAL_ATTEMPT",
+    "executor_reported_cause": "FOREGROUND_TOOL_TIMEOUT",
+    "authorized_physical_wall_seconds": 1800,
+    "executor_reported_tool_timeout_seconds": 600,
+    "executor_reported_last_alive_observation_seconds": 571,
+    "executor_reported_output_characters": 124,
+    "reservation_created_at_utc": "2026-12-12T09:26:03.2922960Z",
+    "executor_reported_last_snapshot_write_local": "2026-12-12T10:26:59+01:00",
+    "executor_reported_process_tree_terminated": true,
+    "executor_reported_no_surviving_python_process": true,
+    "live_process_verification_by_independent_reviewer": false,
+    "terminal_python_exit_code": "MISSING",
+    "terminal_wrapper_result": "MISSING",
+    "actual_terminal_cpu_seconds": "MISSING",
+    "actual_terminal_assembly_count": "MISSING",
+    "actual_terminal_subproblem_count": "MISSING",
+    "actual_terminal_backtracking_count": "MISSING",
+    "scientific_convergence_status": "UNDETERMINED",
+    "scientific_failure_status": "UNDETERMINED",
+    "assessment": "The preserved repository artifacts corroborate an interrupted nonterminal execution. The specific 600-second termination mechanism, live-process observations and subsequent absence of Python processes remain executor-reported facts. The preserved evidence does not establish that the nonlinear solver exhausted its approved numerical or wall-time budget."
+  },
+  "preserved_current_attempt_numerical_evidence": {
+    "evidence_status": "DIRECTLY_VERIFIED_IN_PUBLISHED_NONTERMINAL_SNAPSHOT",
+    "important_distinction": "The snapshot is nonterminal, but it is not devoid of useful numerical results. It contains completed preflight and Jacobian verification records. These can be preserved as measured component-level and derivative evidence without inferring a Stage C result.",
+    "physical_identity": {
+      "historical_abaqus_job": 1427568,
+      "case": 3,
+      "step": 3,
+      "committed_donor_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "load_increment_mm": 5e-11
+    },
+    "stage_a": {
+      "preflight_identities_match": true,
+      "reproduction_iterations": 28,
+      "predecessor_expected_iterations": 28,
+      "donor_mechanical_residual_inf_after_solve": 6.9605779473569385e-15,
+      "final_original_projection_inf": 9.82705347832396e-13,
+      "final_stationarity_inf": 8.250627930167007e-18,
+      "donor_mechanical_equilibration_residual_inf": 6.003444269486735e-15,
+      "preflight_solves_used": 2,
+      "phase_pass": true,
+      "raw_reproduction_status": "PHASE_PASS_PENDING_REASSEMBLY",
+      "assessment": "The component-level reproduction results agree with the historical accepted preflight results. They are not a simultaneous coupled equilibrium result."
+    },
+    "stage_b": {
+      "directional_fd_pass": true,
+      "coverage_complete": true,
+      "directional_fd_inconclusive": false,
+      "structural_zero_coverage_complete": true,
+      "required_nonzero_blocks_covered": 7,
+      "structural_zero_blocks_covered": 2,
+      "total_required_blocks_covered": 9,
+      "credited_crossing_failures": 0,
+      "free_mechanical_dofs": 23484,
+      "phase_dofs": 11792,
+      "Kdu_nnz_with_committed_H15_floor": 201200,
+      "Kdu_nnz_with_trial_history_floor": 0,
+      "residual_equivalence_difference": 0,
+      "residual_equivalence_pass": true,
+      "free_mechanical_candidates_screened": 22,
+      "selected_direction_route": "positive_2nd",
+      "selected_fd_base_steps": [
+        1e-6,
+        2e-6
+      ],
+      "selected_Kdu_product_max": 0.15970526384751,
+      "projection_branch_counts": {
+        "strict_interior": 1296,
+        "strict_lower": 1771,
+        "strict_upper": 0,
+        "fixed": 43,
+        "exact_lower": 8682,
+        "exact_upper": 0
+      },
+      "assessment": "The current-attempt snapshot reproduces the established nine-block derivative coverage, including the committed-H15 Kdu restoration and exact-lower complementarity degeneracy."
+    },
+    "stage_c": {
+      "raw_status": "RUNNING",
+      "recorded_newton_trace_entries": 0,
+      "recorded_accepted_step_events": 0,
+      "actual_accepted_step_count": "MISSING",
+      "stage_c_entry_gate_record": "MISSING",
+      "initial_coupled_residuals": "MISSING",
+      "gauss_newton_subproblem_termination": "MISSING",
+      "directional_merit_slope": "MISSING",
+      "feasible_step_length": "MISSING",
+      "actual_armijo_residual_reduction": "MISSING",
+      "final_reassembled_coupled_residual": "MISSING",
+      "physical_candidate_audit": "MISSING",
+      "assessment": "An empty persisted Newton trace does not establish that no Stage C computations occurred after the last snapshot write. It establishes only that no Stage C result was durably recorded in the preserved evidence. Do not claim zero actual subproblem attempts, zero actual accepted updates, numerical stagnation or Gauss-Newton failure."
+    }
+  },
+  "findings": [
+    {
+      "id": "R38B-01",
+      "severity": "CRITICAL",
+      "status": "EXECUTION_ORCHESTRATION_FAILURE",
+      "evidence_status": "REPORTED_ONLY_WITH_CORROBORATING_PRESERVED_ARTIFACTS",
+      "finding": "The executor reportedly launched an 1800-second-budget physical diagnostic through a foreground tool invocation capped at 600 seconds.",
+      "impact": "The interactive tool lifetime was shorter than the authorized experiment lifetime, preventing the experiment from reaching its normal guarded terminal disposition.",
+      "required_correction": "The next physical attempt must use a supported durable background execution mechanism, with the guarded wrapper retaining ownership of the physical child process, timeout enforcement, containment and terminal evidence publication. Interactive status checks must not determine or shorten the physical process lifetime."
+    },
+    {
+      "id": "R38B-02",
+      "severity": "CRITICAL",
+      "status": "ORIGINAL_AUTHORIZATION_CONSUMED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The original Operation 038 exclusive reservation remains RESERVED with terminal=null.",
+      "impact": "The interrupted execution cannot be treated as an unused authorization merely because no scientific result was produced.",
+      "required_disposition": "Permanently preserve the original reservation as historical evidence. Reconcile its consumed/interrupted disposition in a separate append-only record. Do not delete, recycle, overwrite or release the original reservation for another attempt."
+    },
+    {
+      "id": "R38B-03",
+      "severity": "MAJOR",
+      "status": "PARTIAL_NUMERICAL_EVIDENCE_PRESERVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Stage A and Stage B numerical records exist in the nonterminal snapshot.",
+      "impact": "The interrupted execution still contributes current-attempt component reproduction and derivative verification evidence.",
+      "disposition": "Preserve the 28-iteration preflight reproduction and nine-block Jacobian results. Do not characterize the entire run as producing no numerical information. The missing result concerns Stage C coupled convergence and its subsequent physical audit."
+    },
+    {
+      "id": "R38B-04",
+      "severity": "MAJOR",
+      "status": "POST_EXECUTION_AUTHENTICATION_MISSING",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The normal terminal immutable-input verification and wrapper terminal receipt are absent.",
+      "evidence": "The snapshot contains four matching input-authentication rows. The interruption summary reports that all prelaunch bindings matched but that normal post-authentication could not execute.",
+      "required_correction": "Perform a new read-only reconciliation of all eight immutable input bindings and all six runtime source digests. Record the actual results and their timestamp. Such a reconciliation establishes their state at reconciliation time; it must not be falsely represented as the missing original terminal authentication."
+    },
+    {
+      "id": "R38B-05",
+      "severity": "MAJOR",
+      "status": "NO_SCIENTIFIC_STAGE_C_DISPOSITION",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The diagnostic snapshot contains no durable Stage C direction or accepted-step trace.",
+      "impact": "The current result cannot support either a successful physical convergence claim or a bounded numerical failure claim for the new Gauss-Newton method.",
+      "disposition": "Classify the result as executor interruption, not FAIL_FEASIBLE_NEWTON_DIRECTION, FAIL_COUPLED_LINEAR_SOLVE or FAIL_BACKTRACKING."
+    },
+    {
+      "id": "R38B-06",
+      "severity": "MAJOR",
+      "status": "EXECUTION_TELEMETRY_INCOMPLETE",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Actual physical subproblem attempts, backtracking counts, terminal CPU cost and process exit status were not durably captured.",
+      "required_correction": "The successor execution must preserve persistent stdout/stderr, launch identity, elapsed-time observations and the guarded wrapper terminal result. Where available, retain the last durable numerical snapshot even if execution is interrupted again. Missing internal solver work must remain MISSING rather than reconstructed."
+    },
+    {
+      "id": "R38B-07",
+      "severity": "MAJOR",
+      "status": "PREVIOUS_NONBLOCKING_LIMITATIONS_PRESERVED",
+      "finding": "The previously documented RELEASE5 limitations remain open.",
+      "limitations": [
+        "Exception-safe trial accounting is incomplete.",
+        "Separate internal LSMR iteration limits and fully qualified constrained-optimality acceptance are absent.",
+        "The legacy nonlinear iteration count may overstate actual outer iterations.",
+        "Initial Stage C residual recording occurs after direction generation.",
+        "The standalone Armijo helper relies partly on production prevalidation."
+      ],
+      "disposition": "Preserve these limitations in the successor contract. They do not justify a numerical redesign based on this interruption record. Their previously accepted experiment-specific interpretation does not constitute full software qualification."
+    },
+    {
+      "id": "R38B-08",
+      "severity": "MINOR",
+      "status": "LEGACY_EMBEDDED_IDENTITIES",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The raw diagnostic snapshot retains the historical task and review authorization strings from the December 10 diagnostic.",
+      "disposition": "Preserve the raw strings unchanged. Use the verified reservation, current archived approval and interruption summary to establish Operation 038 transaction identity. Ensure successor metadata identifies its own operation unambiguously."
+    },
+    {
+      "id": "R38B-09",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "INFERRED",
+      "finding": "The reason for the substantial elapsed time before a durable Stage C result remains unknown.",
+      "assessment": "The preserved evidence does not identify whether the constrained least-squares subproblem was still running, whether another numerical phase was active, or whether progress was delayed by some other execution factor. Runtime difficulty is plausible but unmeasured.",
+      "required_action": "Obtain a properly managed bounded physical execution before attributing the interruption to numerical conditioning, active-set degeneracy or an inherently unsuccessful Gauss-Newton strategy."
+    }
+  ],
+  "reservation_and_accounting_disposition": {
+    "original_operation_id": "method_c_case3_local_stagec_20261212_038",
+    "original_attempts_authorized": 1,
+    "original_attempts_consumed": 1,
+    "original_attempts_remaining": 0,
+    "raw_reservation_state": "RESERVED",
+    "independent_disposition": "CONSUMED_INTERRUPTED_NONREPLAYABLE",
+    "raw_reservation_mutation_authorized": false,
+    "reservation_deletion_authorized": false,
+    "same_operation_relaunch_authorized": false,
+    "automatic_retry_authorized": false,
+    "new_operation_required": true,
+    "fresh_owner_authorization_required": true,
+    "fresh_decision_a_required": true,
+    "pbs_submission_cap": 142,
+    "cumulative_pbs_submissions": 138,
+    "remaining_arithmetic_pbs_capacity": 4,
+    "pbs_capacity_authorized_for_use": 0,
+    "operation_038_synthetic_invocations_consumed": 4,
+    "additional_synthetic_invocations_authorized": 0,
+    "operation_038_additional_pbs_submissions": 0,
+    "operation_038_additional_abaqus_invocations_reported": 0
+  },
+  "recommended_successor": {
+    "proposal_status": "PREPARATION_ONLY_NOT_EXECUTION_AUTHORIZATION",
+    "proposed_task_id": "METHOD-C-CASE3-039-DURABLE-GUARDED-EXECUTION-20261212-040",
+    "proposed_operation_id": "method_c_case3_local_stagec_20261212_040",
+    "proposed_release_handoff_id": "HND-METHODC-CASE3-040-RELEASE-20261212-001",
+    "numbering_note": "Operation 039 is associated with the present evidence-review transaction. Operation 040 is proposed as the distinct renewed physical execution identity, subject to the canonical operation registry.",
+    "numerical_strategy": "UNCHANGED_RELEASE5_BOUND_CONSTRAINED_GAUSS_NEWTON_WITH_DIRECTIONAL_ARMIJO",
+    "reference_numerical_commit": "d6997b4d8c7b86829184f3b35be531252c079eee",
+    "numerical_algorithm_changes_required": false,
+    "new_physical_inputs_required": false,
+    "new_broad_synthetic_campaign_required": false,
+    "reason_for_renewed_attempt": "Obtain the physical numerical result that the original authorized execution failed to deliver because of premature executor interruption.",
+    "proposed_additional_physical_attempts": 1,
+    "additional_physical_attempts_authorized_by_this_response": 0,
+    "approval_condition": "A distinct operation-specific owner authorization and a fresh independent Decision A must explicitly permit the additional attempt. The original authorization does not transfer."
+  },
+  "next_instruction_to_antigravity": {
+    "instruction_id": "METHOD-C-CASE3-040-RECONCILE-INTERRUPTION-AND-PREPARE-DURABLE-EXECUTION",
+    "action": "CONTINUE",
+    "priority": "CRITICAL",
+    "execution_mode": "INTERRUPTION_RECONCILIATION_AND_NEW_RELEASE_PREPARATION_ONLY",
+    "primary_instruction": "Immediately preserve and reconcile the interrupted Operation 038 execution, then prepare a distinct, durable, guarded successor release. Do not relaunch Operation 038. Do not modify the existing Gauss-Newton numerical strategy merely because the executor interrupted the previous attempt. The remaining research priority is obtaining genuine physical coupled convergence evidence before the revised research freeze.",
+    "mandatory_steps": [
+      {
+        "step": 1,
+        "instruction": "Archive this Decision B response using the exact current correlation identity. Preserve evidence commit c605c6a1af652972b26b08c5866cd257bf81e668 and its three interruption artifacts unchanged."
+      },
+      {
+        "step": 2,
+        "instruction": "Publish a separate reservation-reconciliation record identifying the original Operation 038 as consumed, interrupted and nonreplayable. Preserve the original RESERVED state and terminal=null in the raw reservation. Do not manufacture a terminal wrapper receipt."
+      },
+      {
+        "step": 3,
+        "instruction": "Verify that the original wrapper and its child process tree no longer exist. Check the original launch identity and applicable process ownership rather than relying solely on a generic Python process-name search. Preserve actual process-reconciliation evidence. If the original process may still be alive, stop successor launch preparation at that gate until its status is established."
+      },
+      {
+        "step": 4,
+        "instruction": "Recompute all eight immutable input digests and all six approved runtime source digests in the actual Windows workspace. Record current matching results and distinguish them from the missing original post-execution authentication."
+      },
+      {
+        "step": 5,
+        "instruction": "Prepare a distinct successor operation with its own operation ID, review ID, attempt ID, owner authorization, runtime manifest, release token binding, output directory and exclusive reservation. Preserve the original Operation 038 records. Any successor source changes must be restricted to necessary release identity, execution supervision or narrowly scoped observability changes, not alterations to the numerical equations or direction strategy."
+      },
+      {
+        "step": 6,
+        "instruction": "Register the durable background execution procedure using the supported executor/runtime mechanism. The physical diagnostic must still run through Invoke-Mode1LocalStageABFromManifest and the existing guarded execution wrapper. The interactive tool may initiate and inspect the background task, but its 600-second timeout must not terminate the physical process."
+      },
+      {
+        "step": 7,
+        "instruction": "Demonstrate from documented runtime behavior and directly inspectable launch configuration that the background process is independently supervised, its process lifetime supports the full approved 1800-second physical wall budget, and its terminal cleanup and evidence writing remain available after the initiating interactive call returns."
+      },
+      {
+        "step": 8,
+        "instruction": "Establish persistent stdout/stderr capture, unambiguous process identity, status observation, an execution receipt and terminal evidence paths. Polling must be read-only and must never launch a replacement attempt."
+      },
+      {
+        "step": 9,
+        "instruction": "Obtain explicit owner authorization for exactly one additional distinct local physical attempt, acknowledging that Operation 038 has already consumed its allowance. Bind this authorization to the exact successor operation, numerical package, runtime manifest, execution method and limits."
+      },
+      {
+        "step": 10,
+        "instruction": "Publish the minimum necessary release-preparation commit and submit a fresh commit-pinned Decision A request. Include the reservation reconciliation, immutable input checks, proposed background-launch contract and exact execution limits. No physical execution is authorized until that new Decision A is approved and its mandatory prelaunch conditions are satisfied."
+      }
+    ],
+    "durable_execution_requirements": {
+      "foreground_execution_under_600_second_tool_timeout": "PROHIBITED",
+      "supported_background_execution": "MANDATORY",
+      "physical_child_entrypoint": "Invoke-Mode1LocalStageABFromManifest",
+      "physical_wall_limit_seconds": 1800,
+      "interactive_poll_timeout_must_not_kill_physical_process": true,
+      "guarded_wrapper_retains_process_ownership": true,
+      "durable_process_identity_required": true,
+      "persistent_stdout_stderr_required": true,
+      "terminal_evidence_publication_required": true,
+      "exclusive_once_only_reservation_required": true,
+      "no_parallel_attempts": true,
+      "no_automatic_retry": true,
+      "supervisor_lifetime_requirement": "The background supervisor must support the full physical wall budget and the necessary bounded startup and terminal-evidence handling. This does not extend the physical solver's registered 1800-second limit.",
+      "failure_policy": "If the executor cannot provide a supported background lifetime and reliable supervision, report that exact execution blocker. Do not substitute an unguarded detached process or bypass the existing timeout and ownership safeguards."
+    },
+    "minimum_transport_qualification": {
+      "purpose": "Verify that the executor can sustain the approved physical experiment without repeating the foreground timeout error.",
+      "required_evidence": [
+        "Documented supported background execution mechanism.",
+        "Exact proposed guarded launch configuration.",
+        "Persistent output and status locations.",
+        "Process ownership and terminal cleanup behavior.",
+        "Evidence that interactive status-check termination does not terminate the independently supervised physical task.",
+        "An explicit full-duration wall-budget configuration."
+      ],
+      "numerical_test_suite_required": false,
+      "existing_synthetic_evidence_to_reuse": "51, 56, 59 and 59 reported passing tests from the four previously consumed Operation 038 qualification invocations.",
+      "additional_numerical_invocations_authorized": 0,
+      "additional_physical_assemblies_authorized": 0,
+      "additional_abaqus_invocations_authorized": 0,
+      "additional_pbs_submissions_authorized": 0,
+      "optional_nonphysical_transport_check": "If necessary, propose one explicitly bounded and separately authorized harmless transport-only verification using no physical inputs or numerical solver. Prefer existing runtime capability evidence and static inspection over a new broad qualification campaign."
+    },
+    "immutable_reference_inputs": {
+      "historical_abaqus_job": 1427568,
+      "case": 3,
+      "step": 3,
+      "committed_donor_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "load_increment_mm": 5e-11,
+      "donor_state_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "diagnostic_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "committed_history_floor": "H15_IMMUTABLE",
+      "immutable_input_bindings_required": 8
+    },
+    "preserved_scientific_gates": {
+      "stage_a_predecessor_reproduction_required": true,
+      "all_nine_jacobian_blocks_required": true,
+      "diagnostic_combined_residual_strictly_below": 1e-12,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "finite_difference_relative_tolerance": 1e-5,
+      "finite_difference_near_zero_absolute_tolerance": 1e-9,
+      "finite_difference_h_min": 1e-6,
+      "finite_difference_h_max": 0.001,
+      "minimum_passing_step_separation_factor": 2,
+      "exact_newton_backward_error_threshold": 1e-10,
+      "exact_newton_backward_error_scope": "EXACT_NEWTON_DIRECTIONS_ONLY",
+      "negative_true_directional_merit_slope_required": true,
+      "positive_feasible_step_required": true,
+      "strict_actual_merit_reduction_required": true,
+      "fixed_damage_row_preservation_required": true,
+      "history_irreversibility_required": true,
+      "independent_final_residual_reassembly_required": true,
+      "tolerance_relaxation": false
+    },
+    "proposed_successor_physical_limits_subject_to_fresh_authorization_and_decision_a": {
+      "maximum_new_physical_attempts": 1,
+      "maximum_stage_c_solves": 1,
+      "maximum_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_outer_nonlinear_iterations": 100,
+      "maximum_direction_subproblem_attempts": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_phase_preflight_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_additional_synthetic_invocations": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "current_preparation_execution_limits": {
+      "physical_attempts": 0,
+      "physical_assemblies": 0,
+      "numerical_solver_invocations": 0,
+      "synthetic_qualification_invocations": 0,
+      "abaqus_invocations": 0,
+      "pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "successor_release_completion_check": [
+      "Original interruption record archived and unchanged.",
+      "Original reservation disposition recorded as consumed and nonreplayable.",
+      "Original process-tree reconciliation completed.",
+      "Eight immutable input identities and six numerical runtime identities verified.",
+      "Distinct successor identity registered with isolated output and reservation paths.",
+      "Supported durable background supervision established.",
+      "Fresh explicit owner authorization recorded.",
+      "Exact successor manifest and source digests published.",
+      "Fresh independent Decision A request submitted."
+    ],
+    "scientific_scope_exclusions": [
+      "No new nonlinear solver framework.",
+      "No speculative scaling change based on the interrupted result.",
+      "No relaxation of equilibrium or derivative tolerances.",
+      "No change to the increment-16 displacement target.",
+      "No alteration of the committed history floor.",
+      "No UEL or constitutive equation modifications.",
+      "No restart from the interrupted diagnostic state.",
+      "No reuse of Operation 038 authorization.",
+      "No new remeshing experiments.",
+      "No Method A optimization.",
+      "No production continuation or forward-propagation jobs."
+    ],
+    "research_schedule": {
+      "research_freeze": "2026-12-15",
+      "timezone": "Europe/Berlin",
+      "thesis_submission": "2027-01-13",
+      "immediate_milestone": "DURABLE_SUCCESSOR_EXECUTION_RELEASE",
+      "next_physical_milestone": "FIRST_ACCEPTED_POSITIVE_FEASIBLE_COUPLED_UPDATE",
+      "subsequent_milestone": "SIMULTANEOUS_COUPLED_RESIDUAL_CONVERGENCE_BELOW_1E-12",
+      "priority_instruction": "Resolve the specific executor lifetime problem without initiating another extended numerical-development campaign. The previous physical experiment was interrupted after a reported 600 seconds, so there is no scientific justification for discarding the approved numerical method at this point.",
+      "expiry_instruction": "Respect the earlier applicable cutoff between the newly registered authorization expiry and the owner-defined local research freeze."
+    },
+    "terminal_instruction": "Complete the interruption reconciliation and immediately prepare the distinct durable execution release. Obtain fresh operation-specific owner authorization and return for fresh Decision A. Do not launch any physical diagnostic under this Decision B response. The renewed attempt must use the existing numerical strategy and a supported background execution lifetime that accommodates the full registered physical wall budget."
+  },
+  "scientific_claims_permitted": [
+    "The Operation 038 guarded execution was initiated under its previously approved operation-specific release.",
+    "The preserved nonterminal snapshot records successful 28-iteration component-level preflight reproduction.",
+    "The preserved snapshot records passing coverage and directional derivative verification for all nine required Jacobian blocks.",
+    "The executor reported premature termination caused by its 600-second foreground tool timeout.",
+    "No terminal Stage C scientific result was preserved.",
+    "The original Operation 038 attempt is consumed."
+  ],
+  "scientific_claims_not_permitted": [
+    "The Gauss-Newton strategy failed to converge on the physical problem.",
+    "The Gauss-Newton strategy converged on the physical problem.",
+    "The solver exhausted its authorized 1800-second physical wall budget.",
+    "No Stage C computation occurred.",
+    "Exactly zero physical subproblem attempts or accepted updates occurred.",
+    "The final physical residual satisfied the diagnostic acceptance threshold.",
+    "The original immutable inputs passed normal terminal authentication.",
+    "A valid production continuation checkpoint was established.",
+    "Forward crack propagation or repeated adaptive remeshing was completed.",
+    "The original physical authorization remains unused."
+  ],
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the existing production-integrated Gauss-Newton feasible-descent strategy can achieve accepted physical coupled updates and simultaneous convergence when evaluated through a correctly supervised guarded execution that is not prematurely terminated by the executor's interactive tool timeout.",
+    "expected_numerical_result": "Preserve and reconcile the interrupted Operation 038 attempt as consumed and nonreplayable. Prepare a distinct successor operation using the unchanged RELEASE5 numerical strategy, immutable physical inputs, increment-16 displacement target and acceptance gates. Establish supported durable background execution with the full registered 1800-second physical wall budget and persistent terminal evidence. Obtain fresh explicit operation-specific owner authorization and submit a fresh commit-pinned Decision A request. Zero physical attempts, numerical solver invocations, synthetic qualifications, Abaqus invocations and PBS submissions during this preparation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "reviewer_limitations_and_disclosures": [
+    "The main diagnostic snapshot SHA-256 was independently recomputed and exactly matches the advertised digest.",
+    "The interruption summary, preserved reservation, archived Decision A response, runtime manifest and canonical policy artifacts were directly inspected.",
+    "The archived Decision A approval digest independently matches the wrapper's committed approval binding.",
+    "Current-attempt Stage A and Stage B results were directly verified in the published snapshot, but the physical computation itself was not independently rerun.",
+    "The executor-reported foreground timeout, process-tree termination, absence of surviving Python processes and local file timestamps were not independently observed on the Windows host.",
+    "The full original terminal immutable-input authentication is missing. The executor's assertion that no input writes occurred remains reported evidence.",
+    "The exact terminal physical assembly, subproblem, backtracking, accepted-update and CPU counts remain unknown.",
+    "The proposed Operation 040 identity is a reviewer-selected successor identifier subject to the canonical registry.",
+    "Recommending another separately authorized attempt is a scientific judgment based on the executor interruption, not evidence that the solver will converge.",
+    "No repository writes, bridge invocations, local process actions, numerical computations or job submissions were performed by this reviewer."
+  ],
+  "final_disposition": "APPROVE Decision B for the preserved executor-interruption record only. Operation 038 produced useful Stage A and Stage B numerical evidence but no durable Stage C scientific result. Its single physical authorization is consumed. The interruption does not establish Gauss-Newton failure and does not justify another solver redesign. Preserve the original reservation, reconcile process termination and immutable inputs, and immediately prepare a distinct successor with supported durable background execution. Fresh explicit owner authorization and fresh Decision A are mandatory before any renewed physical attempt. PBS accounting remains 138/142. No new physical execution is authorized by this response. Research remains active until 15 December 2026. Master goal OPEN. Finished."
+}

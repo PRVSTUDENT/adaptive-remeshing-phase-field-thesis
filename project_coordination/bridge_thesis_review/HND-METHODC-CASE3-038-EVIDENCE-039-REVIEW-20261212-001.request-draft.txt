@@ -1,0 +1,32 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-038-EVIDENCE-039-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-GLOBALIZED-NEWTON-CONVERGENCE-20261212-038",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision B: op038 guarded attempt interrupted by executor tool timeout (no scientific result) — accept interruption record and prescribe disposition",
+  "commit_sha": "c605c6a1af652972b26b08c5866cd257bf81e668",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's MASTER GOAL REOPENING directive (2026-12-12, freeze 2026-12-15).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the preserved interruption record (RUNNING snapshot, RESERVED reservation, no terminal evidence) is acceptable as executor-interrupted evidence with no scientific claim, and what fresh authorization (new operation identity + background execution) is required before any renewed physical attempt.",
+    "expected_numerical_result": "Decision B on the interrupted-attempt record plus explicit disposition. Decision A for any new attempt is NOT requested here; decision C NOT requested. Master goal OPEN.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/c605c6a1af652972b26b08c5866cd257bf81e668/results/validation/evidence_stagec_20261212_038_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "repository_path": "results/validation/evidence_stagec_20261212_038_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "sha256": "53F9531BBDA6EB41899328AFF66FE75DA49A9F938D05A17F01BB416A49FDDD72", "commit": "c605c6a1af652972b26b08c5866cd257bf81e668"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/c605c6a1af652972b26b08c5866cd257bf81e668/results/validation/evidence_stagec_20261212_038_guarded/executor_interruption_summary.json", "repository_path": "results/validation/evidence_stagec_20261212_038_guarded/executor_interruption_summary.json", "commit": "c605c6a1af652972b26b08c5866cd257bf81e668"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/c605c6a1af652972b26b08c5866cd257bf81e668/results/validation/evidence_stagec_20261212_038_guarded/method_c_case3_local_stagec_20261212_038.reservation.json", "repository_path": "results/validation/evidence_stagec_20261212_038_guarded/method_c_case3_local_stagec_20261212_038.reservation.json", "commit": "c605c6a1af652972b26b08c5866cd257bf81e668"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-038-RELEASE5-20261212-001 (APPROVE decision A only for exactly one guarded attempt; APPROVE sha256 C0D0B3E3... bound at 8bf3a546a; prelaunch authentication passed in pinned workspace: 6 runtime + runtime manifest + APPROVE + 8 inputs MATCH, imports resolve, reservation absent).",
+  "results": "Executor error owned: the single guarded attempt was launched in the FOREGROUND under a 600s tool timeout despite the 1800s authorized wall budget. Wrapper progress showed the process alive at 571s (124 chars captured, through Stage B output); at 600s the tool terminated the process tree. No Python process survives (verified). Preserved evidence JSON is the initial snapshot (status RUNNING, newton_trace empty, last write 10:26:59 local, SHA-256 53F9531B...); reservation file preserved byte-exact in state RESERVED (created 09:26:03Z, never terminally released) and is treated as consumed/ambiguous under once-only policy. NO relaunch performed. No scientific PASS/FAIL claim is made from this attempt; Stage C behavior of the TR strategy on the physical state remains unmeasured. Inputs were read-only; 0 PBS/Abaqus. Executor requests: accept interruption record as bounded executor-error evidence (not scientific acceptance of any result), and prescribe fresh authorization requirements (new operation identity, mandatory background execution with adequate timeout, reservation reconciliation) before any renewed attempt.",
+  "request": "Decision B plus consultation: (1) accept/reject the interruption record as preserved executor-error evidence with no scientific claim; (2) classify findings including reservation/accounting disposition; (3) specify exactly what fresh authorization and safeguards a renewed physical attempt requires, or state the blocker. Distinguish (A) not requested, (B) acceptance, (C) completion. Master goal OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
