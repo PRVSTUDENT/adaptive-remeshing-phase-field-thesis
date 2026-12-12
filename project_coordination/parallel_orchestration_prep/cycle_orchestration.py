@@ -80,11 +80,23 @@ class CycleRecord:
 
 
 def _gate_ok(res: Residuals | None, audits: dict) -> bool:
-    return bool(res is not None and res.passes()
+    # Hardened per prep-review F02: force/energy continuity and checkpoint
+    # hash verification are REQUIRED audit flags before COMMIT; non-finite
+    # or negative residuals fail closed.
+    if res is None:
+        return False
+    import math
+    vals = (res.r_u, res.r_d, res.r_proj)
+    if any((not isinstance(v, (int, float))) or (not math.isfinite(v)) or v < 0 for v in vals):
+        return False
+    return bool(res.passes()
                 and audits.get("feasible", False)
                 and audits.get("h15_preserved", False)
                 and audits.get("no_healing", False)
-                and audits.get("repeatability_pass", False))
+                and audits.get("repeatability_pass", False)
+                and audits.get("force_continuity_pass", False)
+                and audits.get("energy_continuity_pass", False)
+                and audits.get("checkpoint_hash_verified", False))
 
 
 class CycleOrchestrator:

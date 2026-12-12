@@ -6,7 +6,8 @@ from project_coordination.parallel_orchestration_prep.cycle_orchestration import
     CycleOrchestrator, CycleRecord, Residuals, State)
 
 PASS_AUDIT = {"feasible": True, "h15_preserved": True, "no_healing": True,
-              "repeatability_pass": True}
+              "repeatability_pass": True, "force_continuity_pass": True,
+              "energy_continuity_pass": True, "checkpoint_hash_verified": True}
 GOOD = Residuals(1e-12, 2e-12, 3e-12)
 BAD = Residuals(1e-12, 5e-7, 4e-7)
 
@@ -62,6 +63,17 @@ def test_checkpoint_hash_mismatch_stops():
     def boom(r):
         raise RuntimeError("checkpoint hash mismatch")
     orch.audit = boom
+    orch.run_cycle(rec)
+    assert rec.committed is False
+    assert orch.state is State.REVIEW
+
+
+def test_missing_force_energy_hash_flags_rollback():
+    orch, rec = _orch()
+    def _solve(r):
+        return GOOD, {"feasible": True, "h15_preserved": True, "no_healing": True,
+                      "repeatability_pass": True}  # force/energy/hash MISSING
+    orch.solve_forward = _solve
     orch.run_cycle(rec)
     assert rec.committed is False
     assert orch.state is State.REVIEW
