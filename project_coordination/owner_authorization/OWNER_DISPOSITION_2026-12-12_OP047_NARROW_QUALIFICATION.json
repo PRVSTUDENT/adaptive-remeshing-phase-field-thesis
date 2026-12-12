@@ -1,0 +1,34 @@
+{
+  "record_type": "PROJECT_OWNER_DISPOSITION_RECONCILIATION",
+  "selected_option": "AUTHORIZE_NARROW_BOUNDED_EXPERIMENTAL_QUALIFICATION",
+  "recorded_at_utc": "2026-12-12T13:55:06Z",
+  "source_review": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE7-20261212-001 (REJECT/STOP, preserved closeout 091f4a773)",
+  "accepted_limitations": [
+    "Registered helper-based qualification does not exercise every production continuation/rollback path.",
+    "Common xfin-derived metrics/figures do not represent accepted experimental endpoint states.",
+    "Experimental snapshots must be independently authenticated and postprocessed before Decision B."
+  ],
+  "accepted_for": "Experiment permission only, NOT final scientific acceptance.",
+  "separate_authorizations": {
+    "synthetic_qualification": "Exactly ONE registered invocation, max 300s, authenticated RELEASE7 runtime/test sources; stop on failure without retry.",
+    "physical_experiment": "Exactly ONE guarded Op047 attempt after successful qualification + fresh Decision A + prelaunch authentication; limits 1800s/2000 assemblies/100 outer/200 subproblems/1000 trials; 0 Abaqus/PBS; no auto-retry."
+  },
+  "preserved_identities": {
+    "numerical_package": "19c89cd2614e6ea2e8df98d9b0bc5de615b35719",
+    "release_metadata": "047661509b68f75722830187c46bdd3c70dc782a",
+    "closeout": "091f4a773aadcab625585cacb2e5c1d416012564"
+  },
+  "targets_and_thresholds": {
+    "historical_U2_mm": 0.04625080951092959,
+    "forward_U2_mm": 0.04635080946092959,
+    "strict": 1e-12, "intermediate": 1e-11, "experimental": 1e-10
+  },
+  "resource_accounting": {"pbs_consumed": 138, "pbs_cap": 142, "new_pbs_authorized": 0},
+  "prohibitions": [
+    "No solver redesign or automatic RELEASE8 campaign.",
+    "No replay of RELEASE1-7 rejected/consumed transactions.",
+    "No threshold change beyond the separately authorized experimental gate.",
+    "No production restart from diagnostic arrays."
+  ],
+  "master_goal_status": "OPEN"
+}
