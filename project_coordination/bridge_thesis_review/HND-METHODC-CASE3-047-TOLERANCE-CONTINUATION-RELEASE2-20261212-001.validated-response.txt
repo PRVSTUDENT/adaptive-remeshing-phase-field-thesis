@@ -1,0 +1,680 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE2-20261212-001",
+  "task_id": "METHOD-C-CASE3-047-ISOLATED-TOLERANCE-CONTINUATION-EXECUTABLE-RELEASE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "approval_scope": "NONE_FOR_RELEASE2_PHYSICAL_EXECUTION",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": {
+    "overall": "REJECT RELEASE2 for physical execution. Several RELEASE1 defects have been corrected, but independent GitHub source inspection establishes that the submitted claim of R47-01..14 closure is not supported by the actual executable implementation.",
+    "verified_improvements": [
+      "Correct residual-block classification using the five-value assembler return contract.",
+      "Load-aware prescribed-displacement reconstruction passed directly to the experimental assembler.",
+      "Experimental history arrays supplied to subsequent experimental assemblies.",
+      "Sequential prerequisite gating.",
+      "Experimental evidence attached to the output before the load-state loop.",
+      "Inherited base-state artifact added to the release manifest.",
+      "Corrected analytical projection-test expectation of 0.1.",
+      "Improved separation of strict and experimental residual classification.",
+      "Expanded machine-readable experimental manifest."
+    ],
+    "principal_new_defects": [
+      "The experimental lower-bound recurrence uses np.minimum instead of the required monotonic np.maximum update.",
+      "Reduced phase-field damage and multiplier vectors are passed directly into an assembler requiring full-node arrays.",
+      "The experimental branch still executes only after the strict nonlinear loop.",
+      "There is still no actual nonlinear correction for the experimental forward target.",
+      "There is still no experimental physical audit before accepting a load state.",
+      "The rewritten prescribed-load qualification test contains overlapping free and prescribed DOFs and would fail its final assertion.",
+      "Required qualification tests remain unexecuted."
+    ],
+    "recommended_direction": "Complete the missing executable continuation mechanism rather than repeatedly correcting residual-classification wrappers. Reuse the qualified Gauss-Newton machinery through an explicit load-aware state context. Run focused qualification before requesting another physical Decision A.",
+    "physical_execution_authorized": false,
+    "physical_reservation_consumption_permitted": false
+  },
+  "decision_separation": {
+    "A": {
+      "decision": "REJECT",
+      "scope": "Physical execution of Op047 RELEASE2 at commit 54437f7cb5fc47642b3e2e9f86153efb68cb6a06.",
+      "reason": "Directly verified implementation defects remain in the physical-state representation, irreversibility recurrence, nonlinear continuation, physical acceptance and qualification."
+    },
+    "B": {
+      "decision": "NOT_REQUESTED",
+      "scientific_result_accepted": false
+    },
+    "C": {
+      "decision": "NOT_REQUESTED",
+      "master_goal_status": "OPEN"
+    }
+  },
+  "repository_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "reviewed_release_commit": "54437f7cb5fc47642b3e2e9f86153efb68cb6a06",
+    "declared_corrected_package_commit": "e4cab0b1cfd362e1fc24aaa03c4d4fcce2331d0b",
+    "release_commit_retrieved": true,
+    "inspected_artifacts": [
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "git_blob_sha": "fa000e96c976a0af3e8f2b6c5411604aac1c83c5",
+        "status": "DIRECTLY_VERIFIED",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/54437f7cb5fc47642b3e2e9f86153efb68cb6a06/scripts/validation/diagnose_1427568_consistent_coupled_newton.py"
+      },
+      {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "git_blob_sha": "64409a67ccfe6027cefbdce48bdadff29fd14058",
+        "status": "DIRECTLY_VERIFIED_RELEVANT_HELPERS"
+      },
+      {
+        "path": "scripts/validation/generate_1427139_forensics_and_figure.py",
+        "status": "DIRECTLY_VERIFIED_ASSEMBLER_ARRAY_AND_RETURN_CONTRACT"
+      },
+      {
+        "path": "scripts/validation/audit_1427568_dc_ext_r1_solve.py",
+        "status": "DIRECTLY_VERIFIED_PRODUCTION_LOWER_BOUND_RECURRENCE"
+      },
+      {
+        "path": "tests/unit/test_operation_047_tolerance_gate.py",
+        "git_blob_sha": "e504bf52422bee454a1aa87d521c165d08cbdd46",
+        "status": "DIRECTLY_VERIFIED_SOURCE_ONLY_NOT_EXECUTED"
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_047.release-manifest.json",
+        "git_blob_sha": "73ddef9e958b59fc53ef32ee8332cc125912850b",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/bridge_thesis_review/QUALIFICATION_ACCOUNTING_20261212_OP047.json",
+        "git_blob_sha": "a9b9bfd9acf5e08edff0cbc12eb59189a6f219d0",
+        "status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_047_OPTIONB.json",
+        "git_blob_sha": "57a5b69ee6d159b2395844bee6470ae18370f9a8",
+        "status": "DIRECTLY_VERIFIED_DOCUMENT_CONTENT"
+      }
+    ],
+    "verification_limitations": [
+      "The review inspected source files at the supplied release commit.",
+      "The corrected package commit was identified from the manifest but was not separately retrieved and compared.",
+      "Raw-byte SHA-256 values were not independently recomputed.",
+      "The latest live branch HEAD was not independently established.",
+      "The PowerShell wrapper was not independently re-audited in this turn.",
+      "The original local input arrays, actual reservation and runtime workspace were not directly accessible.",
+      "The owner authorization document was inspected, but the human identity and original authorization event were not independently authenticated.",
+      "No physical solves, residual assemblies, synthetic qualification invocations, Abaqus executions or PBS submissions were performed by the reviewer.",
+      "Identified test failures are analytical deductions from the actual test source, not claimed pytest execution results."
+    ]
+  },
+  "findings": [
+    {
+      "id": "R47R2-01",
+      "severity": "MAJOR",
+      "status": "CORRECTED_IN_SOURCE_PENDING_INTEGRATION_QUALIFICATION",
+      "title": "The original forward prescribed-displacement reconstruction defect has been corrected",
+      "evidence": {
+        "driver_lines": "1967-1968, 1978-1980",
+        "helper_lines": "740-757",
+        "reconstruction": "_u_full = _recon47(u, _exp_x[0:nf], free, None, _ltarget, _upper_idx47, _rp_idx47)",
+        "assembly": "gf._assemble_monolithic(mod, _u_full, ...)"
+      },
+      "conclusion": "The reconstructed full displacement array is now supplied directly to the experimental assembler. This addresses the specific RELEASE1 defect in which prescribed displacement changes were discarded.",
+      "remaining_requirement": "Qualify the actual integrated assembly path and verify all prescribed displacement DOFs at each residual and Jacobian evaluation."
+    },
+    {
+      "id": "R47R2-02",
+      "severity": "MAJOR",
+      "status": "CORRECTED_IN_SOURCE_PENDING_QUALIFICATION",
+      "title": "Residual-block classification now uses the correct return contract",
+      "evidence": {
+        "driver_line_1981": "_c3 = _classify47(_r3[0], _r3[2], _r3[3], _r3[4], free)",
+        "helper_mechanical": "max(abs(Ru[free]))",
+        "helper_phase": "max(abs(Rd_plus_lam))",
+        "helper_projection": "max(abs(phi))",
+        "helper_combined": "max(abs(F))"
+      },
+      "conclusion": "The RELEASE1 residual indexing defect is corrected in the inspected source. The actual projection residual is included, and constrained reactions are excluded from the mechanical residual norm.",
+      "remaining_requirement": "Qualify using a synthetic combined residual constructed according to the actual assembler contract, not one containing constrained reaction entries."
+    },
+    {
+      "id": "R47R2-03",
+      "severity": "CRITICAL",
+      "status": "DIRECTLY_VERIFIED_NEW_DEFECT",
+      "title": "Experimental lower-bound update reverses the required damage irreversibility recurrence",
+      "source": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "incorrect_lines_1998_1999": "_exp_lb_full[pidx] = np.minimum(_exp_lb_full[pidx], np.clip(_d_full, lower, upper))",
+      "authenticated_production_reference": {
+        "source": "scripts/validation/audit_1427568_dc_ext_r1_solve.py",
+        "line_302": "expected_post_lb = np.minimum(snap_buf['ub_comm'], np.maximum(pre_lb_full[pidx], snap_buf['d_comm']))",
+        "line_303": "post_lb_recurrence_error = float(np.max(np.abs(expected_post_lb - snap_buf['lb_comm'])))"
+      },
+      "mathematical_requirement": "L_next = min(U, max(L_previous, d_accepted))",
+      "counterexample": {
+        "previous_lower_bound": 0.4,
+        "accepted_damage": 0.7,
+        "upper_bound": 1.0,
+        "release2_result": 0.4,
+        "required_result": 0.7
+      },
+      "consequence": "Even when damage increases during an accepted experimental state, RELEASE2 does not advance the lower bound to protect that newly accumulated damage. A later load state can therefore violate damage irreversibility relative to the preceding accepted experimental state.",
+      "mandatory_correction": "Use the authenticated production recurrence with the current experimental lower bound and accepted damage. Do not use the initial donor lower bound as the evolving recurrence input.",
+      "required_invariant": "Every accepted experimental state satisfies L_next >= L_previous, L_next <= U and the authenticated accepted-damage recurrence.",
+      "qualification_requirement": "Test two sequential accepted states with strictly increasing damage, followed by a rejected state. Verify the actual assembler receives the updated bound, and rollback preserves the last accepted bound exactly."
+    },
+    {
+      "id": "R47R2-04",
+      "severity": "CRITICAL",
+      "status": "DIRECTLY_VERIFIED_NEW_DEFECT",
+      "title": "Reduced damage and multiplier vectors are passed to a full-node assembler",
+      "driver_evidence": {
+        "line_1969": "_d_full = _exp_x[nf:nf + npd].copy(); _l_full = _exp_x[nf + npd:nf + 2 * npd].copy()",
+        "lines_1978_1980": "_r3 = gf._assemble_monolithic(mod, _u_full, _d_full, _l_full, _exp_lb_full, _exp_hq, _exp_ht, free, pidx, include_kdu=False)"
+      },
+      "assembler_evidence": {
+        "source": "scripts/validation/generate_1427139_forensics_and_figure.py",
+        "line_73": "n_tot = len(mod['all_nids'])",
+        "line_85": "d_el = np.mean(d_vec[qc], axis=1)",
+        "line_215": "dp = d_vec[p_idx]",
+        "line_216": "lp = lam_vec[p_idx]",
+        "line_217": "lbp = lb_arr[p_idx]"
+      },
+      "original_correct_state_reconstruction": [
+        "dd = d.copy(); dd[pidx] = xx[nf:nf + npd]",
+        "ll = lam.copy(); ll[pidx] = xx[nf + npd:nf + 2 * npd]"
+      ],
+      "consequence": "The experimental vectors named _d_full and _l_full are actually reduced phase vectors. The assembler indexes these vectors using global node connectivity and phase-node indices. Unless the reduced and full indexing happen to coincide, this can produce incorrect field associations or out-of-range indexing.",
+      "verification_limitation": "The exact runtime exception was not established because the full local mesh-index arrays were not inspected and the release was not executed. The interface mismatch itself is directly established.",
+      "mandatory_correction": "Construct full-node damage and multiplier arrays from the current experimental state templates and scatter reduced phase values through pidx before assembly. Keep full and reduced representations explicitly distinguished.",
+      "required_shape_checks": [
+        "u_full.shape == (n_total_nodes, 2)",
+        "d_full.shape == (n_total_nodes,)",
+        "lambda_full.shape == (n_total_nodes,)",
+        "lower_bound_full.shape == (n_total_nodes,)",
+        "len(reduced_damage) == len(pidx)",
+        "Full and reduced phase mappings are verified before every state transition."
+      ],
+      "qualification_requirement": "Use a synthetic mesh-index arrangement with noncontiguous phase indices and at least one non-phase node. Demonstrate that reconstruction and assembly preserve the actual global-node mapping."
+    },
+    {
+      "id": "R47R2-05",
+      "severity": "CRITICAL",
+      "status": "NOT_CORRECTED_FROM_RELEASE1",
+      "title": "The experimental convergence gate still executes after the strict nonlinear loop",
+      "evidence": {
+        "line_1921": "out['newton_status'] = newton_status",
+        "line_1922": "Operation 047 isolated experimental tolerance continuation",
+        "line_1926": "if EXP_TOL_ENABLED:"
+      },
+      "consequence": "The workflow first repeats the original strict Stage C nonlinear correction path and only afterward checks whether the experimental initial state was already acceptable at 1e-10. This can unnecessarily consume time, residual assemblies and numerical subproblems before the intended experiment begins.",
+      "mandatory_correction": "Branch into the isolated experimental continuation workflow immediately after successful strict Stage A/B qualification. Perform the experimental initial-state residual check before computing any unnecessary strict Stage C direction.",
+      "preservation_requirement": "Report strict classification at the same state and retain the original strict execution path unchanged for nonexperimental releases.",
+      "clarification": "Preserving the strict baseline does not require rerunning the previously exhausted strict correction procedure within the new experimental attempt."
+    },
+    {
+      "id": "R47R2-06",
+      "severity": "CRITICAL",
+      "status": "NOT_CORRECTED_FROM_RELEASE1",
+      "title": "There is still no nonlinear continuation solve at the experimental forward target",
+      "actual_experimental_workflow": [
+        "Reconstruct a prescribed-load state.",
+        "Evaluate its residual three times.",
+        "Apply experimental residual classification.",
+        "Accept or reject the unchanged candidate."
+      ],
+      "missing_operations": [
+        "Forward-load mechanical re-equilibration.",
+        "Experimental Gauss-Newton correction.",
+        "Experimental Jacobian evaluation with consistent evolving history.",
+        "Nonlinear correction acceptance at the new load.",
+        "State update after an accepted correction."
+      ],
+      "consequence": "RELEASE2 can classify an uncorrected state at the larger load, but cannot solve it when the initial residual exceeds 1e-10. This is not an executable nonlinear continuation experiment.",
+      "mandatory_correction": "Connect the actual experimental load context to the qualified bounded Gauss-Newton correction machinery. Parameterize the state reconstruction, current history, current bounds and stopping criterion without changing the qualified direction and nonlinear acceptance mathematics.",
+      "required_execution_sequence": [
+        "Reconstruct the full candidate at the actual requested load.",
+        "Evaluate all residual blocks.",
+        "If the experimental criterion passes, proceed directly to repeatability and physical audit.",
+        "Otherwise assemble the consistent Jacobian and request a qualified bounded correction.",
+        "Enforce feasible step, negative true nonsmooth directional slope, selected-model decrease and actual nonlinear Armijo acceptance.",
+        "Repeat within shared limits until convergence or a recorded bounded failure."
+      ],
+      "qualification_requirement": "A test of the actual continuation function must show that a nonconverged forward state invokes the correction interface and accepts a demonstrably improved state. A separate test must prove that an already converged state requests no numerical direction."
+    },
+    {
+      "id": "R47R2-07",
+      "severity": "CRITICAL",
+      "status": "NOT_CORRECTED_FROM_RELEASE1",
+      "title": "Experimental physical acceptance remains based exclusively on residual classification",
+      "evidence": {
+        "lines_1986_1988": "Experimental acceptance is derived from repeatability residual passes and equality of recorded RP displacement.",
+        "lines_1993_2005": "The experimental history and bounds are advanced immediately following _exp_pass.",
+        "line_2036": "The original Stage D audit remains conditional on out['status'] == 'COUPLED_RESIDUAL_PASS'."
+      },
+      "consequence": "The experimental branch does not execute the required physical audit before accepting a load state. Preserving the original strict Stage D code does not constitute implementing an experimental physical audit.",
+      "missing_evidence": [
+        "Candidate reaction-force reconstruction.",
+        "Candidate elastic energy.",
+        "Candidate fracture energy.",
+        "Candidate total energy.",
+        "Incremental work and energy defect.",
+        "Independent seven-residual audit.",
+        "Signed damage irreversibility versus preceding accepted state.",
+        "Current lower-bound and upper-bound feasibility.",
+        "History-law consistency.",
+        "Full boundary-condition audit.",
+        "Crack-front and connected-broken-region metrics."
+      ],
+      "mandatory_correction": "Invoke an actual isolated physical-audit function on each converged experimental candidate before advancing experimental history or damage bounds.",
+      "required_status_distinctions": [
+        "EXPERIMENTAL_RESIDUAL_PASS",
+        "EXPERIMENTAL_PHYSICAL_AUDIT_PASS",
+        "EXPERIMENTAL_PHYSICAL_AUDIT_INCOMPLETE",
+        "EXPERIMENTAL_PHYSICAL_AUDIT_FAIL",
+        "EXPERIMENTAL_FORWARD_TARGET_REACHED",
+        "FORWARD_CRACK_PROPAGATION_DEMONSTRATED"
+      ],
+      "energy_requirement": "Use authenticated existing criteria or a separately reviewed prospective experimental criterion. Do not falsely assert exact path-integrated work. An unresolved energy-evidence requirement remains AUDIT_INCOMPLETE.",
+      "prohibition": "Residual acceptance alone must not trigger advancement of a physically accepted continuation checkpoint."
+    },
+    {
+      "id": "R47R2-08",
+      "severity": "CRITICAL",
+      "status": "DIRECTLY_VERIFIED_ANALYTICAL_TEST_FAILURE",
+      "title": "The rewritten prescribed-load test includes a prescribed displacement DOF in the free set",
+      "source": "tests/unit/test_operation_047_tolerance_gate.py",
+      "test_inputs": {
+        "free_flat_indices": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "upper_node_indices": [
+          1,
+          2
+        ],
+        "rp_index": 4
+      },
+      "analytical_conflict": {
+        "upper_node_1_vertical_flat_index": 3,
+        "index_3_is_in_free": true,
+        "first_target_mm": 0.04625080951092959,
+        "second_target_mm": 0.04635080946092959,
+        "difference_mm": 0.00009999995
+      },
+      "failing_assertion": "assert np.allclose(u_a.ravel()[free], u_b.ravel()[free])",
+      "reason": "The prescribed upper-node vertical displacement at flat index 3 changes between the two load targets, but index 3 is included in free. Therefore the selected free blocks are not identical.",
+      "mandatory_correction": "Use a physically consistent free index set disjoint from all prescribed DOFs. Add an explicit validation test requiring rejection of overlapping free and prescribed indices.",
+      "additional_requirement": "The reconstructed state helper should enforce the disjointness invariant rather than silently overwrite an index incorrectly classified as free.",
+      "verification_limitation": "The failure is analytically established from the inspected source. The test was not executed."
+    },
+    {
+      "id": "R47R2-09",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED_TEST_FIXTURE_DEFECT",
+      "title": "The residual classifier test does not reproduce the actual combined-residual contract",
+      "source": "tests/unit/test_operation_047_tolerance_gate.py",
+      "test_combined_residual": [
+        1e-13,
+        2e-13,
+        9.0,
+        8.0,
+        3e-13,
+        5e-12,
+        7e-11
+      ],
+      "actual_assembler_contract": "F = concatenate([Ru[free], Rd_plus_lambda, phi])",
+      "issue": "The test includes constrained reaction entries 9.0 and 8.0 in F, although the actual assembler excludes those entries from its combined residual.",
+      "mandatory_correction": {
+        "correct_synthetic_combined_residual": [
+          1e-13,
+          2e-13,
+          3e-13,
+          5e-12,
+          7e-11
+        ],
+        "correct_expected_combined_inf": 7e-11,
+        "correct_expected_mechanical_inf": 3e-13,
+        "correct_expected_phase_stationarity_inf": 5e-12,
+        "correct_expected_projection_inf": 7e-11,
+        "expected_experimental_pass": true,
+        "expected_strict_pass": false
+      },
+      "conclusion": "This fixture must be corrected to qualify the actual physical residual structure rather than an inconsistent synthetic residual vector."
+    },
+    {
+      "id": "R47R2-10",
+      "severity": "CRITICAL",
+      "status": "QUALIFICATION_GATE_NOT_SATISFIED",
+      "title": "The prior mandatory qualification requirement has not been met",
+      "direct_evidence": {
+        "qualification_invocations_executed": 0,
+        "manifest_qualification_result_identity": "PENDING_SEPARATE_AUTHORIZED_INVOCATION",
+        "historical_cumulative_synthetic_invocations": 8
+      },
+      "conclusion": "RELEASE2 requests physical Decision A while explicitly recording that its required qualification has not occurred.",
+      "mandatory_correction": "Obtain explicit owner authorization for one focused synthetic qualification invocation, correct the identified source and fixture defects, and execute the actual implementation qualification before seeking physical Decision A.",
+      "required_test_scope": [
+        "Actual load-aware full-state reconstruction.",
+        "Noncontiguous full-node to phase-node mapping.",
+        "Disjoint prescribed and free displacement indices.",
+        "Correct combined residual and block classification.",
+        "Experimental early acceptance before direction computation.",
+        "Actual nonlinear correction through the qualified interface.",
+        "Monotonic lower-bound advancement.",
+        "Evolving experimental history passed into subsequent assemblies.",
+        "Complete rollback after rejection.",
+        "Physical-audit acceptance gating.",
+        "Energy-evidence incompleteness.",
+        "Historical-state prerequisite gating.",
+        "Shared execution-budget enforcement.",
+        "Fail-closed experimental authorization.",
+        "Durable evidence under controlled termination.",
+        "Preserved Op038 trust-region regression tests."
+      ],
+      "qualification_limits_proposed": {
+        "invocations": 1,
+        "wall_seconds": 300,
+        "physical_assemblies": 0,
+        "abaqus": 0,
+        "pbs": 0,
+        "automatic_retry": false
+      },
+      "authorization_note": "These are prospective reviewer-recommended qualification limits, not new owner authorization."
+    },
+    {
+      "id": "R47R2-11",
+      "severity": "MAJOR",
+      "status": "PARTIALLY_CORRECTED",
+      "title": "Direct experimental assemblies do not use the existing complete budget guard",
+      "evidence": {
+        "line_1973": "if assembly_calls[0] >= LIM['maximum_total_residual_and_jacobian_assembly_calls']:",
+        "line_1977": "assembly_calls[0] += 1",
+        "line_1978": "_r3 = gf._assemble_monolithic(...)"
+      },
+      "issue": "The experimental branch checks the assembly-count limit directly but bypasses the existing assemble_c budget_guard pathway, which also enforces elapsed wall-time checks.",
+      "mandatory_correction": "Route all experimental physical assemblies through a common guarded assembly interface that receives the explicit experimental context and enforces the registered shared resource limits.",
+      "required_accounting": "Every residual, Jacobian, repeatability, physical-audit and correction evaluation must be included in the applicable budget. Preserve the existing soft and hard execution deadlines.",
+      "limitation": "The external process timeout may independently constrain elapsed execution time. This finding concerns the missing internal common guard in the inspected experimental path."
+    },
+    {
+      "id": "R47R2-12",
+      "severity": "MAJOR",
+      "status": "PARTIALLY_CORRECTED",
+      "title": "Experimental evidence is attached earlier but remains incomplete during individual repeat evaluations",
+      "verified_improvement": "out['experimental_tolerance_continuation'] = _exp is now executed before the load-state loop.",
+      "remaining_issue": "The current repeat evaluations accumulate in a local _reps list. The corresponding state record is appended to the durable experimental structure only after the repeatability loop and acceptance handling finish.",
+      "consequence": "An interruption or exception during a repeat evaluation can still omit detailed partial evidence for the current load state.",
+      "mandatory_correction": "Attach the current load-state record before beginning its evaluations. Persist actual displacement, evaluation index, residuals, state hashes, counters and terminal status at each completed evaluation or controlled failure.",
+      "additional_requirement": "Record all three projection provenance states, including the mechanically re-equilibrated initial state. RELEASE2 currently records only raw donor and clipped donor projection decomposition."
+    },
+    {
+      "id": "R47R2-13",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED_CONFIGURATION_INCONSISTENCY",
+      "title": "The registered minimum load increment does not match the two-state continuation schedule",
+      "manifest_configuration": {
+        "maximum_attempted_load_states": 2,
+        "minimum_load_increment_mm": 0.0001,
+        "internal_cutback_policy": "NONE_SINGLE_STEP_PER_STATE_ROLLBACK_ON_REJECT"
+      },
+      "registered_loads": {
+        "donor_mm": 0.04625080946092959,
+        "historical_target_mm": 0.04625080951092959,
+        "forward_endpoint_mm": 0.04635080946092959
+      },
+      "actual_increment_definitions": {
+        "donor_to_historical_target_mm": 5e-11,
+        "historical_target_to_forward_endpoint_mm": 0.00009999995,
+        "donor_to_forward_endpoint_mm": 0.0001
+      },
+      "issue": "Both actual sequential increments are smaller than the declared minimum of 0.0001 mm. In addition, the minimum is not enforced by the inspected experimental loop.",
+      "mandatory_correction": "Register the historical diagnostic increment as an explicit special first state. Define a consistent subsequent increment policy and machine-enforce it.",
+      "scientific_recommendation": "A no-cutback two-state experiment may be acceptable as a deliberately bounded diagnostic if the actual nonlinear correction and physical audits are implemented. It must not be presented as a robust adaptive load-continuation strategy.",
+      "scope_control": "Do not introduce a large cutback campaign merely to satisfy the manifest. Preserve the single physical attempt and exact prospective endpoint."
+    },
+    {
+      "id": "R47R2-14",
+      "severity": "MAJOR",
+      "status": "PARTIALLY_CORRECTED",
+      "title": "The physical acceptance criteria remain descriptive rather than executable",
+      "manifest_evidence": {
+        "physical_audit": "EXISTING_STAGE_D_SEPARATED_STRICT_PRESERVED_EXPERIMENTAL_NEVER_RELABELLED",
+        "external_work_evidence_complete": false,
+        "crack_growth_criterion": "AUTHENTICATED_GEOMETRY_METRICS_TIP_AND_CONNECTED_BROKEN_DIFF"
+      },
+      "issue": "These strings describe intended scientific safeguards but do not provide concrete executable experimental physical acceptance checks, measurable crack-growth thresholds or energy-evidence criteria.",
+      "mandatory_correction": "Bind exact applicable criteria, source provenance and runtime enforcement. Where a physical criterion remains missing, explicitly classify it as unavailable and restrict the experiment to diagnostic conclusions.",
+      "important_distinction": "A named crack-front metric is not a predeclared criterion for meaningful crack advance."
+    },
+    {
+      "id": "R47R2-15",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED_AUTHORIZATION_DOCUMENT",
+      "title": "RELEASE2 owner authorization cannot automatically authorize RELEASE3",
+      "authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-047-R2-OPTIONB-006",
+      "reported_authorization_time_utc": "2026-12-12T13:08:42Z",
+      "bound_review_id": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE2-20261212-001",
+      "bound_corrected_package_commit": "e4cab0b1cfd362e1fc24aaa03c4d4fcce2331d0b",
+      "bound_release_manifest_sha256": "FF597743D2CA6E0BE50D22CD29E8ABECEF60A8CDCE179644609BEB07B31CFD0D",
+      "conclusion": "The authorization document is exclusive to the rejected RELEASE2 package. Preserve it unchanged and obtain the applicable fresh binding for any corrected successor.",
+      "prohibition": "Do not replay RELEASE1 or RELEASE2, reuse their decisions, or treat physical owner authorization as synthetic qualification authorization."
+    },
+    {
+      "id": "R47R2-16",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "title": "The underlying experimental numerical hypothesis remains untested",
+      "preserved_values": {
+        "strict_threshold": 1e-12,
+        "intermediate_threshold": 1e-11,
+        "experimental_threshold": 1e-10,
+        "historical_projection_residual": 9.999956073472867e-11,
+        "historical_mechanical_residual": 6.003444269486735e-15,
+        "historical_phase_stationarity": 1.830975343364839e-12,
+        "prospective_forward_target_mm": 0.04635080946092959
+      },
+      "conclusion": "Correcting the software implementation remains necessary before a physical experiment can test the practical tolerance hypothesis. No additional tolerance relaxation is justified.",
+      "research_priority": "Actual physical continuation rather than repeated preparation-only release claims."
+    }
+  ],
+  "prior_R47_findings_reconciliation": {
+    "R47-01": "SOURCE_CORRECTED_PENDING_INTEGRATION_TEST",
+    "R47-02": "SOURCE_CORRECTED_PENDING_QUALIFICATION",
+    "R47-03": "OPEN_NO_EXPERIMENTAL_NONLINEAR_SOLVER",
+    "R47-04": "PARTIAL_HISTORY_CONNECTED_BUT_BOUND_RECURRENCE_INCORRECT",
+    "R47-05": "OPEN_NO_EXPERIMENTAL_PHYSICAL_AUDIT",
+    "R47-06": "PREREQUISITE_GATING_CORRECTED_LOAD_POLICY_INCONSISTENT",
+    "R47-07": "PROJECTION_EXPECTATION_CORRECTED",
+    "R47-08": "PARTIAL_REAL_HELPERS_IMPORTED_BUT_TEST_DEFECTS_AND_MISSING_INTEGRATION_COVERAGE",
+    "R47-09": "INHERITED_BASE_BINDING_ADDED_PRELAUNCH_AUTHENTICATION_PENDING",
+    "R47-10": "MANIFEST_EXPANDED_BUT_EXECUTABLE_ACCEPTANCE_CRITERIA_INCOMPLETE",
+    "R47-11": "TOKEN_FLAG_CONJUNCTION_REPORTED_AND_PARTIALLY_CORROBORATED_FULL_GATE_QUALIFICATION_PENDING",
+    "R47-12": "PARTIAL_DURABLE_STRUCTURE_IMPROVED_PER_REPEAT_DURABILITY_MISSING",
+    "R47-13": "RELEASE2_AUTHORIZATION_DOCUMENT_PRESENT_NEW_SUCCESSOR_REQUIRES_NEW_BINDING",
+    "R47-14": "SCIENTIFIC_HYPOTHESIS_REMAINS_OPEN"
+  },
+  "next_experiment": {
+    "operation_id": "METHOD-C-CASE3-047-ISOLATED-TOLERANCE-CONTINUATION-EXECUTABLE-RELEASE3",
+    "suggested_handoff_id": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE3-20261212-001",
+    "operation_type": "NARROW_IMPLEMENTATION_COMPLETION_AND_FOCUSED_QUALIFICATION",
+    "physical_execution_authorized": false,
+    "rejected_releases_preserved": true,
+    "priority": "COMPLETE_THE_ACTUAL_CONTINUATION_SOLVER_AND_QUALIFY_BEFORE_REVIEW",
+    "maximum_proposed_correction_limits": {
+      "correction_operations": 1,
+      "wall_seconds": 1800,
+      "physical_solves": 0,
+      "physical_residual_assemblies": 0,
+      "physical_numerical_subproblems": 0,
+      "synthetic_qualification_invocations_without_separate_authorization": 0,
+      "abaqus_executions": 0,
+      "pbs_submissions": 0
+    },
+    "implementation_requirements": [
+      {
+        "sequence": 1,
+        "task": "Correct physical-state representation and irreversibility.",
+        "completion_check": "Full-node displacement, damage, multiplier and bound arrays satisfy the assembler contract. Noncontiguous phase indexing is tested. Lower bounds advance using min(U,max(L_previous,d_accepted))."
+      },
+      {
+        "sequence": 2,
+        "task": "Connect the actual experimental path to the qualified bounded nonlinear correction implementation.",
+        "completion_check": "After strict Stage A/B, a converged experimental initial state bypasses direction computation, while a nonconverged state invokes the actual correction interface at the correct load, history and bounds. Do not leave the experimental branch as a post-strict-loop residual evaluator."
+      },
+      {
+        "sequence": 3,
+        "task": "Implement actual experimental physical-audit acceptance.",
+        "completion_check": "The experimental candidate is audited before accepted history and bounds advance. Residual acceptance, physical acceptance, energy-evidence completeness and crack growth are distinct outputs."
+      },
+      {
+        "sequence": 4,
+        "task": "Correct the continuation and rollback state machine.",
+        "completion_check": "Historical-state failure blocks forward continuation. Accepted state transitions update all physical fields consistently. Rejected states restore the complete previous experimental checkpoint. The registered increment policy is consistent with the exact two target values."
+      },
+      {
+        "sequence": 5,
+        "task": "Use common guarded resource accounting and durable evidence.",
+        "completion_check": "Every relevant evaluation consumes the applicable shared budget and records its actual state identity, load, residual blocks, audit result and terminal disposition. Partial completed evidence survives controlled failure."
+      },
+      {
+        "sequence": 6,
+        "task": "Correct and complete actual implementation qualification.",
+        "completion_check": "Correct the overlapping free/prescribed DOF test and combined-residual fixture. Test the actual integrated experimental continuation path with deterministic mock assemblies and corrections. Do not submit physical Decision A while qualification remains pending."
+      },
+      {
+        "sequence": 7,
+        "task": "Execute the separately owner-authorized focused qualification.",
+        "completion_check": "One bounded invocation, maximum 300 seconds, produces authentic passing test evidence and complete invocation accounting. No physical assembly, Abaqus or PBS execution."
+      },
+      {
+        "sequence": 8,
+        "task": "Bind RELEASE3.",
+        "completion_check": "Commit-pinned source, manifest, operation definition, complete runtime limits, actual qualification evidence, immutable artifacts, fresh owner authorization and unique unconsumed reservation are reconciled."
+      }
+    ],
+    "proposed_qualification_command": "\"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_038_trust_region.py -q",
+    "qualification_execution_condition": "Explicit owner authorization and corrected test sources bound to the exact numerical package. No automatic retry.",
+    "preserved_bindings": {
+      "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+      "qualified_corrected_Gauss_Newton_package": "1662fc8f878635a33764fb23c51bd908e8954fee",
+      "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "donor_state_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "inherited_base_state_sha256": "890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F",
+      "diagnostic_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "donor_audit_sha256": "193E34C31F5EBEE70A1669938C5A3707382C1EABB471E1F98B7C0BC60CEFA7C3",
+      "strict_threshold": 1e-12,
+      "intermediate_threshold": 1e-11,
+      "experimental_threshold": 1e-10,
+      "repeatability_evaluations": 3,
+      "donor_displacement_mm": 0.04625080946092959,
+      "historical_diagnostic_target_mm": 0.04625080951092959,
+      "prospective_forward_target_mm": 0.04635080946092959,
+      "donor_reaction_force_kN": 3.0633873227723365,
+      "donor_elastic_energy_kNmm": 0.07084207168519756,
+      "donor_fracture_energy_kNmm": 0.01489842738115362,
+      "donor_total_energy_kNmm": 0.08574049906635117,
+      "production_H15": "IMMUTABLE",
+      "production_restart_from_experimental_arrays": false
+    },
+    "prospective_physical_limits_NOT_AUTHORIZED": {
+      "physical_attempts": 1,
+      "wall_seconds": 1800,
+      "assemblies": 2000,
+      "outer_iterations": 100,
+      "subproblems": 200,
+      "total_trials": 1000,
+      "per_iteration_trials": 20,
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "operator_evals_per_subproblem": 4000,
+      "subproblem_seconds": 120,
+      "cumulative_subproblem_seconds": 1200,
+      "soft_deadline_seconds": 1680,
+      "shared_budget_across_load_states": true,
+      "abaqus": 0,
+      "pbs": 0,
+      "automatic_retry": false
+    },
+    "fallback_if_full_continuation_cannot_be_implemented": {
+      "recommended_scope": "Separately reviewed historical-target tolerance-sensitivity diagnostic only.",
+      "description": "If the full forward continuation cannot be implemented and qualified within the bounded correction scope, do not misrepresent another residual evaluator as a continuation solver. A smaller experiment limited to the historical increment-16 target, repeatability, correct full-state reconstruction and physical audit may be proposed under fresh owner authorization and independent Decision A.",
+      "limitations": "Such a restricted diagnostic could test the practical tolerance hypothesis but would not demonstrate meaningful forward crack propagation or complete Method C.",
+      "automatic_scope_change": false,
+      "physical_execution_authorized": false
+    },
+    "required_handoff_evidence": [
+      "Actual corrected executable implementation.",
+      "Source-based closure matrix for every remaining critical finding.",
+      "Passing focused qualification output.",
+      "Exact qualification authorization and consumption record.",
+      "Complete runtime configuration and physical acceptance criteria.",
+      "Fresh owner authorization binding RELEASE3.",
+      "Unconsumed physical reservation evidence.",
+      "Fresh independent Decision A request."
+    ],
+    "stop_conditions": [
+      "Required owner authorization is unavailable.",
+      "The actual continuation implementation cannot be completed within the correction budget.",
+      "Qualification fails or remains unexecuted.",
+      "Physical acceptance requires an unjustified relaxation of existing criteria.",
+      "An immutable input or authorization binding fails.",
+      "The applicable owner-confirmed research freeze is reached."
+    ]
+  },
+  "resource_accounting": {
+    "pbs_consumed_reported": 138,
+    "pbs_cap": 142,
+    "pbs_remaining_arithmetic": 4,
+    "pbs_remaining_authorized": 0,
+    "historical_synthetic_invocations_reported": 8,
+    "op047_synthetic_invocations_reported": 0,
+    "op047_physical_attempts_reported": 0,
+    "new_physical_attempts_authorized_by_this_review": 0,
+    "new_synthetic_invocations_authorized_by_this_review": 0,
+    "new_abaqus_invocations_authorized": 0,
+    "new_pbs_submissions_authorized": 0,
+    "operation_042": "CONSUMED_TERMINAL_NEGATIVE_RECORD",
+    "operation_046": "APPROVED_MAPPING_AND_PROSPECTIVE_TARGET_PREPARATION",
+    "operation_047_RELEASE1": "REJECTED_BEFORE_EXECUTION",
+    "operation_047_RELEASE2": "REJECTED_BEFORE_EXECUTION",
+    "operation_047_RELEASE3": "ACTUAL_IMPLEMENTATION_COMPLETION_AND_QUALIFICATION_REQUIRED"
+  },
+  "next_instruction_to_antigravity": "Command Code (Muse Ember 1.1): DO NOT EXECUTE RELEASE2 OR CONSUME THE PHYSICAL RESERVATION. Preserve RELEASE1 and RELEASE2 evidence and decisions. Independent inspection confirms useful corrections to load reconstruction and residual indexing, but the claimed R47-01..14 closure is false as a description of the current implementation. Correct these mandatory defects in priority order: (1) driver lines 1998-1999 incorrectly use np.minimum for the evolving lower bound. The authenticated production recurrence is L_next=min(U,max(L_previous,d_accepted)); (2) line 1969 creates reduced phase arrays and passes them as full-node arrays into gf._assemble_monolithic. Reconstruct full-node damage and multiplier fields through pidx; (3) the experimental branch still starts AFTER the strict nonlinear loop and contains no actual nonlinear correction. Branch after strict Stage A/B, evaluate the experimental criterion first, and reuse the qualified Gauss-Newton correction machinery when necessary; (4) implement actual experimental physical audits before accepting a state and advancing history/bounds; (5) fix the qualification test whose free set contains prescribed flat DOF index 3, and correct the inconsistent combined-residual fixture; (6) use common guarded assembly accounting, complete rollback, consistent registered increments and durable per-evaluation evidence. Do not submit another physical Decision A request without authentic passing qualification evidence. After confirming applicable owner permission, perform one bounded offline correction operation, maximum 1800 seconds, zero physical solves/assemblies/subproblems, zero unauthorized synthetic invocations, zero Abaqus and zero PBS. Obtain separate explicit owner authorization for one focused synthetic qualification invocation, maximum proposed 300 seconds. Preserve cumulative invocation accounting and publish real test output. Obtain fresh owner authorization binding RELEASE3 and submit HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE3-20261212-001. Retain the approved prospective endpoint 0.04635080946092959 mm, experimental threshold 1e-10 and strict threshold 1e-12. Do not reopen mapping, Method A, unrelated models or generalized solver development. If actual forward continuation cannot be implemented within the bounded scope, propose a smaller explicitly diagnostic historical-target experiment instead of falsely claiming continuation readiness. Continue the existing Command Code -> PAD -> C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_request.ready -> ChatGPT/Muse -> C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_response.ready -> Command Code loop only within valid authorization and deadlines. Do not replay rejected transactions. If the required gates cannot be cleared before the applicable research freeze, preserve the validated partial results and stop with Method C OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether completing the actual nonlinear continuation path, correcting full-node phase-field representation and monotonic damage bounds, implementing experimental physical audits and qualifying the integrated workflow can produce a valid isolated-tolerance physical experiment without compromising the strict baseline.",
+    "expected_numerical_result": "One corrected and genuinely executable Op047 RELEASE3 package with actual nonlinear correction, full-state reconstruction, authenticated irreversible state evolution, physical-audit gating, shared resource accounting, durable evidence, passing separately authorized qualification and fresh owner authorization. Zero physical execution before a new independent Decision A.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_disposition": {
+    "decision_A_RELEASE2": "REJECT",
+    "physical_execution": "NOT_AUTHORIZED",
+    "load_reconstruction": "SOURCE_CORRECTED_PENDING_INTEGRATION_QUALIFICATION",
+    "residual_classification": "SOURCE_CORRECTED_PENDING_QUALIFICATION",
+    "full_node_phase_state": "CRITICAL_INTERFACE_DEFECT",
+    "damage_irreversibility_recurrence": "CRITICAL_INCORRECT_MINIMUM_UPDATE",
+    "experimental_nonlinear_continuation": "STILL_NOT_IMPLEMENTED",
+    "experimental_physical_audit": "STILL_MISSING",
+    "qualification": "NOT_EXECUTED_ADDITIONAL_ANALYTICAL_TEST_FAILURE_IDENTIFIED",
+    "prospective_forward_target": "PRESERVED",
+    "experimental_threshold": "PRESERVED",
+    "next_action": "COMPLETE_ACTUAL_IMPLEMENTATION_AND_QUALIFY_RELEASE3",
+    "master_goal": "OPEN",
+    "stop_goal_completed": false,
+    "continue_guarded_review_loop": true,
+    "research_priority": "OBTAIN_VALID_PHYSICAL_EVIDENCE_RATHER_THAN_REPEATED_UNQUALIFIED_RELEASE_SUBMISSIONS"
+  }
+}

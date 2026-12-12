@@ -765,6 +765,49 @@ def projection_residual_inf(d, lam, lower, upper):
     return float(np.max(np.abs(np.clip(d + lam, lower, upper) - d)))
 
 
+def scatter_full_state(u_template, d_template, lam_template, x, nf, npd, pidx):
+    """Scatter reduced (free-u, phase-d, phase-lambda) state into
+    FULL-node arrays (R47R2-04). Returns (u_full, d_full, lam_full)
+    with shapes (n,2), (n,), (n,). Shape-checked fail-closed."""
+    u_full = np.array(u_template, dtype=float, copy=True)
+    d_full = np.array(d_template, dtype=float, copy=True)
+    lam_full = np.array(lam_template, dtype=float, copy=True)
+    x = np.asarray(x, dtype=float)
+    if u_full.ndim != 2 or u_full.shape[1] != 2:
+        raise ValueError('u_template must have shape (n,2)')
+    n = u_full.shape[0]
+    if d_full.shape != (n,) or lam_full.shape != (n,):
+        raise ValueError('d/lambda templates must be full-node (n,)')
+    pidx = np.asarray(pidx)
+    if len(pidx) != npd or x.size != nf + 2 * npd:
+        raise ValueError('reduced state size mismatch')
+    d_full[pidx] = x[nf:nf + npd]
+    lam_full[pidx] = x[nf + npd:nf + 2 * npd]
+    return u_full, d_full, lam_full
+
+
+def advance_lower_bound(L_prev_reduced, d_accepted_reduced, upper_reduced):
+    """Authenticated production recurrence (R47R2-03):
+    L_next = min(U, max(L_previous, d_accepted)) on REDUCED phase
+    vectors. Monotonic: L_next >= L_previous and L_next <= U."""
+    L_prev = np.asarray(L_prev_reduced, dtype=float)
+    d_acc = np.asarray(d_accepted_reduced, dtype=float)
+    U = np.asarray(upper_reduced, dtype=float)
+    return np.minimum(U, np.maximum(L_prev, d_acc))
+
+
+def reconstruct_load_state_checked(u_template, x_free_d, free, target_u2,
+                                   upper_nodes_idx, rp_idx):
+    """Load-aware reconstruction with disjointness enforcement
+    (R47R2-08): prescribed vertical DOFs must NOT be in `free`."""
+    free = np.asarray(free)
+    prescribed_flat = [2 * int(n) + 1 for n in list(upper_nodes_idx) + [int(rp_idx)]]
+    if np.intersect1d(free, np.asarray(prescribed_flat)).size:
+        raise ValueError('prescribed DOF overlap with free set')
+    return reconstruct_load_state(u_template, x_free_d, free, None,
+                                  target_u2, upper_nodes_idx, rp_idx)
+
+
 def feasible_step_length(d, dd, lower, upper):
     """Maximum alpha>=0 with lower <= d+alpha*dd <= upper (per-row ratios).
 
