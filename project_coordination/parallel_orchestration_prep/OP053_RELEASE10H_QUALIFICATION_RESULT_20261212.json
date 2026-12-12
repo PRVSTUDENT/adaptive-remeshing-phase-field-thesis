@@ -1,0 +1,19 @@
+{
+  "record_type": "OP053_RELEASE10H_QUALIFICATION_RESULT",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "numerical_package_commit": "ef1be7467ce34b09c238ba6544608ccf04b32ce3",
+  "bindings_commit": "c1586adff",
+  "decision_b_approve_sha256": "B77727A19EE274BA722BD31098FF9F3F3150AA8E0496B7106635E3EA739A9395",
+  "command": "python -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+  "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+  "result": "1 failed, 38 passed in 2.11s",
+  "failed_test": "test_OP053R10_no_feasible_step_triggers_alternative",
+  "failure_detail": "Returned direction trial damage infeasible (d+dd[0] = -0.01026 < 0). The NO_FEASIBLE_STEP alternative trigger did not replace the primary with a feasible Cauchy candidate in this fixture (safeguard fallback construction requires triggered descent-fail path + feasible zero-reference; primary returned unchanged). Helper correction incomplete for this manufactured case; downstream validator would reject such a direction physically, but the test correctly refuses to pass it. No code changed after run.",
+  "exit_code": 1,
+  "invocations_consumed": 1,
+  "recorded_at_utc": "2026-12-12T21:00:00Z",
+  "conditions": "Correction-successor fresh qualification per Decision B B77727A1. Physical NOT executed (FAIL gate). Zero assemblies/Abaqus/PBS.",
+  "physical_attempt_executed": false,
+  "abaqus": 0,
+  "pbs": 0
+}
