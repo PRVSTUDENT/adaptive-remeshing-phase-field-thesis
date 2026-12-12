@@ -1,0 +1,454 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-047-OWNERREVISED-DECISIONA-20261212-001",
+  "task_id": "METHOD-C-CASE3-047-ISOLATED-TOLERANCE-CONTINUATION-EXECUTABLE-RELEASE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE the owner-selected narrow bounded experimental qualification and contingent single physical Operation 047 attempt, subject to mandatory prelaunch authentication. The owner disposition has been independently retrieved from GitHub and explicitly accepts the previously identified qualification and evidence-publication limitations for experiment permission only. The numerical implementation remains unchanged. The previous RELEASE7 rejection is preserved and is not retrospectively converted into approval. Two administrative discrepancies require attention: the request references the closeout commit rather than the subsequent owner-disposition commit, and the unchanged execution wrapper still binds authorization to the previous rejected RELEASE7 correlation identity. The first discrepancy has been independently resolved through repository inspection. The second requires an explicit operation-specific authorization reconciliation before physical launch. Neither discrepancy warrants another numerical solver redesign or RELEASE8 development campaign. Proceed with the one authorized qualification invocation after authenticating its sources. Physical execution remains conditional on successful qualification and genuine fresh-approval binding.",
+  "reviewed_commits": {
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "corrected_numerical_package": "19c89cd2614e6ea2e8df98d9b0bc5de615b35719",
+    "release_metadata_commit": "047661509b68f75722830187c46bdd3c70dc782a",
+    "request_declared_commit": "091f4a773aadcab625585cacb2e5c1d416012564",
+    "independently_verified_owner_disposition_commit": "e61d956de1d5b72bb9e80b4bc81072d9e6a59b22",
+    "independently_observed_branch_head": "e61d956de1d5b72bb9e80b4bc81072d9e6a59b22",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "closeout_to_owner_disposition_comparison": {
+      "ahead_by": 1,
+      "behind_by": 0,
+      "changed_files": [
+        "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-047-OWNERREVISED-DECISIONA-20261212-001.request-draft.txt",
+        "project_coordination/owner_authorization/OWNER_DISPOSITION_2026-12-12_OP047_NARROW_QUALIFICATION.json"
+      ],
+      "numerical_source_changes": 0,
+      "qualification_source_changes": 0
+    },
+    "numerical_package_to_current_head_comparison": {
+      "ahead_by": 3,
+      "behind_by": 0,
+      "runtime_python_source_changes": 0,
+      "qualification_source_changes": 0,
+      "execution_wrapper_metadata_changes_present": true
+    }
+  },
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "APPROVE",
+      "qualification_permission": {
+        "decision": "APPROVE",
+        "maximum_invocations": 1,
+        "maximum_wall_seconds": 300,
+        "physical_inputs_permitted": false,
+        "automatic_retry": false,
+        "scope": "Registered helper-based qualification under explicitly narrowed owner-approved coverage."
+      },
+      "physical_experiment_permission": {
+        "decision": "APPROVE",
+        "status": "CONDITIONAL_PRELAUNCH_GATES_NOT_YET_SATISFIED",
+        "maximum_physical_attempts": 1,
+        "maximum_wall_seconds": 1800,
+        "mandatory_conditions": [
+          "Successful completion of the single registered qualification invocation.",
+          "Authenticate the owner disposition at commit e61d956de1d5b72bb9e80b4bc81072d9e6a59b22.",
+          "Archive this genuine fresh APPROVE response under its actual correlation identity.",
+          "Explicitly reconcile the old RELEASE7 runtime identity and the new independent approval identity without overwriting the historical rejection.",
+          "Authenticate the numerical package, runtime modules, qualification sources, release manifest and all nine immutable physical inputs.",
+          "Verify unexpired owner authorization, unused exclusive reservation and absence of an existing live execution.",
+          "Execute only through the durable guarded local execution path."
+        ]
+      },
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "reason": "The owner has prospectively narrowed the prephysical qualification requirement while retaining numerical acceptance, physical audit, evidence integrity and resource restrictions. A single measured physical diagnostic is scientifically justified. Approval does not waive the executable authorization gates."
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "NOT_REQUESTED",
+      "status": "NO_NEW_PHYSICAL_EVIDENCE_ACCEPTED",
+      "reason": "Neither qualification nor the proposed experimental physical continuation has been independently observed to execute."
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "status": "OPEN",
+      "reason": "Physically accepted forward crack propagation and multiple adaptive remeshing/state-transfer cycles remain unestablished."
+    }
+  },
+  "findings": [
+    {
+      "id": "R47OWNER-01",
+      "severity": "MAJOR",
+      "status": "OWNER_SCOPE_REVISION_VERIFIED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "project_coordination/owner_authorization/OWNER_DISPOSITION_2026-12-12_OP047_NARROW_QUALIFICATION.json",
+      "verified_commit": "e61d956de1d5b72bb9e80b4bc81072d9e6a59b22",
+      "verified_git_blob_sha": "2e85457c6c663ebd5262ff838aa1c959e8abe5f6",
+      "recorded_at_utc": "2026-12-12T13:55:06Z",
+      "selected_option": "AUTHORIZE_NARROW_BOUNDED_EXPERIMENTAL_QUALIFICATION",
+      "verified_accepted_limitations": [
+        "Registered helper-based qualification does not exercise every production continuation and rollback path.",
+        "Common xfin-derived metrics and figures do not represent accepted experimental endpoint states.",
+        "Experimental snapshots require independent authentication and postprocessing before Decision B."
+      ],
+      "assessment": "The documented owner disposition explicitly satisfies the substantive scope-narrowing requirements of option 2 in the previous independent review. This is a prospective experiment-permission change, not scientific acceptance or retrospective qualification."
+    },
+    {
+      "id": "R47OWNER-02",
+      "severity": "MINOR",
+      "status": "RESOLVED_REPOSITORY_REFERENCE_DISCREPANCY",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The owner-disposition artifact is absent at the request-declared closeout commit 091f4a773aadcab625585cacb2e5c1d416012564.",
+      "observed_retrieval_result": "GitHub returned HTTP 404 for that artifact at the declared commit.",
+      "resolution": "The artifact was retrieved at the actual subsequent branch-head commit e61d956de1d5b72bb9e80b4bc81072d9e6a59b22. A direct commit comparison confirms that only the owner-disposition record and fresh review request were added.",
+      "verified_pinned_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e61d956de1d5b72bb9e80b4bc81072d9e6a59b22/project_coordination/owner_authorization/OWNER_DISPOSITION_2026-12-12_OP047_NARROW_QUALIFICATION.json",
+      "assessment": "Correct the evidence reference in the new reconciliation record. Preserve the already-published request unchanged. No numerical changes are required."
+    },
+    {
+      "id": "R47OWNER-03",
+      "severity": "CRITICAL",
+      "status": "MANDATORY_PRELAUNCH_AUTHORIZATION_RECONCILIATION",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "finding": "The unchanged execution wrapper cannot directly authenticate this fresh approval using its existing RELEASE7 authorization binding.",
+      "verified_wrapper_source_locations": {
+        "lines_313_to_322": "Operation 047 hardcodes the historical RELEASE7 review identity and TO_BE_PINNED_AT_COMMIT approval digest.",
+        "lines_350_to_358": "The owner authorization review identity must match the hardcoded operation binding.",
+        "lines_363_to_369": "The approval archive filename is constructed from the historical bound review identity and its SHA-256 must match the hardcoded approval digest.",
+        "lines_658_to_665": "The execution correlation identity must match the supplied ReviewHandoffId."
+      },
+      "historical_runtime_review_identity": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE7-20261212-001",
+      "fresh_independent_approval_identity": "HND-METHODC-CASE3-047-OWNERREVISED-DECISIONA-20261212-001",
+      "historical_approval_archive_status": "REJECT",
+      "current_approval_binding_placeholder": "TO_BE_PINNED_AT_COMMIT",
+      "consequence": "A physical launch without proper reconciliation must fail authorization. Substituting the old rejected archive, overwriting its contents or merely copying the new approval into the old filename would invalidate provenance.",
+      "required_resolution": [
+        "Preserve the original RELEASE7 rejection and original owner authorization unchanged.",
+        "Create a separate operation-specific authorization reconciliation that explicitly binds the old immutable numerical/runtime release identity to this fresh approval identity.",
+        "Archive this response using its actual correlation_id and calculate its genuine SHA-256 from the final archived bytes.",
+        "Use an explicitly owner-authorized, operation-specific wrapper binding that verifies the fresh approval archive, its actual decision and correlation identity, the owner disposition, the original runtime identity and the unchanged manifest digest.",
+        "Preserve the distinction between historical runtime release identity and current experiment-authorization identity.",
+        "Do not change the Python numerical implementation, experimental thresholds, test sources, physical inputs or numerical package commit.",
+        "Demonstrate the correct binding through read-only source and prelaunch authentication checks before any reservation is consumed.",
+        "If the operation-specific reconciliation cannot be established without bypassing existing safeguards, stop before physical launch."
+      ],
+      "assessment": "This is an administrative execution blocker, not a mathematical defect or reason to restart the RELEASE correction campaign. The current Decision A provides scientific experiment permission but does not make the unchanged wrapper executable automatically."
+    },
+    {
+      "id": "R47OWNER-04",
+      "severity": "MAJOR",
+      "status": "NUMERICAL_PACKAGE_PRESERVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The current branch remains a descendant of the corrected RELEASE7 numerical package, and the repository comparison shows no changes to the runtime Python modules or registered qualification test sources.",
+      "verified_package_commit": "19c89cd2614e6ea2e8df98d9b0bc5de615b35719",
+      "assessment": "Retain the existing bounded Gauss-Newton algorithm. No fresh solver redesign, alternative active-set implementation, threshold escalation or RELEASE8 numerical package is requested."
+    },
+    {
+      "id": "R47OWNER-05",
+      "severity": "MAJOR",
+      "status": "QUALIFICATION_LIMITATION_PROSPECTIVELY_ACCEPTED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The previous mandatory full production-path integration coverage has been explicitly narrowed by the owner for this one experiment.",
+      "registered_qualification_sources": [
+        "tests/unit/test_operation_047_tolerance_gate.py",
+        "tests/unit/test_operation_047_integration.py",
+        "tests/unit/test_operation_038_trust_region.py"
+      ],
+      "remaining_unqualified_paths": [
+        "Actual corrected-candidate continuation and final repeatability control flow.",
+        "Actual experimental rollback following audit rejection.",
+        "Actual geometry-audit input provenance through the executable driver.",
+        "Actual historical-before-forward production control flow.",
+        "Actual terminal and accepted-state snapshot publication.",
+        "Actual exceptional Armijo accounting through the experimental driver."
+      ],
+      "assessment": "A successful qualification invocation may establish passage of the registered narrow qualification only. It must not be reported as complete end-to-end integration qualification. No additional synthetic test campaign is authorized."
+    },
+    {
+      "id": "R47OWNER-06",
+      "severity": "MAJOR",
+      "status": "DECISION_B_EVIDENCE_REQUIREMENT_PRESERVED",
+      "evidence_status": "DIRECTLY_VERIFIED_PREVIOUS_REVIEW",
+      "finding": "The common terminal xfin-derived metrics and figures remain unsuitable as evidence of accepted experimental endpoint states.",
+      "required_postprocessing": [
+        "Locate each actual accepted-state experimental snapshot.",
+        "Verify each snapshot SHA-256 against its original publication record.",
+        "Build a supplementary snapshot evidence manifest without rewriting the original terminal evidence.",
+        "Recover candidate-specific displacement, damage, multiplier and history fields.",
+        "Calculate damage irreversibility relative to the authentic preceding state.",
+        "Calculate history changes relative to the preceding experimental state and immutable H15.",
+        "Reconstruct candidate-specific reaction forces and elastic/fracture energy quantities using the existing qualified audit method.",
+        "Generate experimental-state mesh/damage visualizations using authenticated arrays.",
+        "Measure crack-tip and connected damaged-region evolution at matched load states.",
+        "Keep original strict starting-state metrics separate."
+      ],
+      "assessment": "These requirements are deferred to evidence qualification before Decision B, not waived. If exact historical audit provenance cannot be reconstructed, label the corresponding evidence MISSING rather than assume equivalence."
+    },
+    {
+      "id": "R47OWNER-07",
+      "severity": "MINOR",
+      "status": "RESOURCE_ACCOUNTING_PRESERVED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "artifact": "project_coordination/bridge_thesis_review/QUALIFICATION_ACCOUNTING_20261212_OP047.json",
+      "verified_record_contents": {
+        "cumulative_synthetic_invocations_before_op047": 8,
+        "op047_qualification_invocations_executed": 0,
+        "op047_physical_attempts": 0,
+        "pbs_consumed": 138,
+        "pbs_cap": 142
+      },
+      "assessment": "The qualification opportunity and physical attempt remain reported unused. Independently verify the local live process and reservation state before execution."
+    },
+    {
+      "id": "R47OWNER-08",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "PHYSICAL_HYPOTHESIS_UNTESTED",
+      "evidence_status": "INFERRED",
+      "finding": "The isolated 1e-10 tolerance may permit acceptance of the historical near-equilibrium state, but it does not establish convergence at the meaningful forward displacement target.",
+      "historical_context": {
+        "operation_042_initial_combined_residual_inf": 9.999956073472867e-11,
+        "margin_below_experimental_threshold": 4.3926527133e-16,
+        "strict_threshold_pass": false,
+        "experimental_threshold_retrospective_pass": true
+      },
+      "assessment": "The extremely small margin makes the registered three-evaluation repeatability requirement important. Do not increase the tolerance if repeatability fails. A historical acceptance alone is a partial experimental result. Reaching the forward displacement alone does not demonstrate crack propagation."
+    }
+  ],
+  "preserved_experimental_contract": {
+    "operation_id": "method_c_case3_local_stagec_20261212_047",
+    "job_id": 1427568,
+    "step": 3,
+    "committed_increment": 15,
+    "historical_target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_endpoint_u2_mm": 0.04635080946092959,
+    "historical_special_increment_mm": 5e-11,
+    "historical_to_forward_increment_mm": 9.999995e-5,
+    "strict_threshold": 1e-12,
+    "intermediate_threshold": 1e-11,
+    "experimental_threshold": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "repeatability_evaluations": 3,
+    "repeatability_rule": "ALL_REPEATS_MUST_PASS_1e-10_NO_ADAPTIVE_INCREASE",
+    "maximum_attempted_load_states": 2,
+    "historical_acceptance_required_before_forward": true,
+    "adaptive_tolerance_increase": false,
+    "internal_load_cutbacks": false,
+    "global_threshold_replacement": false,
+    "immutable_input_count": 9,
+    "committed_history_H15_immutable": true,
+    "external_work_evidence_complete": false,
+    "experimental_state_production_restart_permitted": false,
+    "declared_manifest_sha256": "26AEBC26205C2ECABB537460AF4526ACB667F4C7B62A196947E0A665EBF3A5F9",
+    "verified_manifest_git_blob_sha": "ec836f0a20aabb709be1b27d4c4b96ccd15a56ff",
+    "diagnostic_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "solver_configuration": {
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "maximum_operator_evaluations_per_subproblem": 4000,
+      "maximum_subproblem_seconds": 120,
+      "maximum_cumulative_subproblem_seconds": 1200,
+      "internal_soft_deadline_seconds": 1680
+    }
+  },
+  "execution_budget": {
+    "maximum_additional_qualification_invocations": 1,
+    "maximum_qualification_wall_seconds": 300,
+    "maximum_physical_attempts": 1,
+    "maximum_physical_wall_seconds": 1800,
+    "maximum_assemblies": 2000,
+    "maximum_coupled_newton_iterations": 100,
+    "maximum_total_coupled_linear_solve_attempts": 200,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_stage_c_solves": 1,
+    "shared_physical_budget_across_load_states": true,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138,
+    "pbs_submission_cap": 142,
+    "remaining_pbs_capacity": 4,
+    "remaining_pbs_capacity_authorized": 0,
+    "automatic_retry": false
+  },
+  "independent_review_limitations": {
+    "current_owner_disposition_inspection": "DIRECTLY_VERIFIED",
+    "owner_disposition_commit_identity": "DIRECTLY_VERIFIED",
+    "repository_comparisons": "DIRECTLY_VERIFIED",
+    "release_manifest_inspection": "DIRECTLY_VERIFIED",
+    "historical_rejection_archive_inspection": "DIRECTLY_VERIFIED",
+    "execution_wrapper_authorization_source_inspection": "DIRECTLY_VERIFIED",
+    "original_owner_authorization_inspection": "DIRECTLY_VERIFIED",
+    "qualification_accounting_inspection": "DIRECTLY_VERIFIED",
+    "current_policy_inspection": "DIRECTLY_VERIFIED",
+    "canonical_rules_and_policy_raw_byte_digest_recomputation": "NOT_PERFORMED",
+    "complete_runtime_and_manifest_raw_byte_sha256_recomputation": "NOT_PERFORMED",
+    "qualification_source_reinspection": "RELIED_ON_PREVIOUS_REVIEW_AND_VERIFIED_UNCHANGED_SOURCE_COMPARISON",
+    "windows_local_immutable_input_bytes": "NOT_ACCESSIBLE",
+    "live_process_state": "NOT_ACCESSIBLE",
+    "live_reservation_state": "REPORTED_ONLY",
+    "owner_human_identity_cryptographic_authentication": "NOT_PERFORMED",
+    "qualification_execution": "NOT_PERFORMED",
+    "physical_execution": "NOT_PERFORMED",
+    "reviewer_repository_modifications": 0,
+    "reviewer_pbs_submissions": 0,
+    "reviewer_bridge_invocations": 0,
+    "reviewer_scope_decision": "Accept the explicitly revised qualification scope for experiment permission while requiring a genuine operation-specific authorization reconciliation. This additional binding requirement follows from a directly observed executable authorization mismatch, not a newly introduced numerical qualification standard."
+  },
+  "next_instruction_to_antigravity": {
+    "action": "CONTINUE",
+    "instruction": "Proceed with the single owner-authorized narrow qualification invocation and, only after it succeeds and all prelaunch authentication requirements are satisfied, execute exactly one durable guarded physical Operation 047 attempt. Do not initiate another numerical release-correction campaign. The historical RELEASE7 rejection must remain intact. This fresh APPROVE must be independently bound to the unchanged numerical release using its genuine new correlation identity.",
+    "operation_name": "OP047_NARROW_QUALIFICATION_AND_CONDITIONAL_PHYSICAL_EXECUTION",
+    "execution_sequence": [
+      {
+        "sequence": 1,
+        "name": "Authenticate and preserve review identities",
+        "execution_type": "Administrative read-only verification and operation-specific authorization reconciliation",
+        "requirements": [
+          "Use owner-disposition commit e61d956de1d5b72bb9e80b4bc81072d9e6a59b22.",
+          "Archive this matching response under HND-METHODC-CASE3-047-OWNERREVISED-DECISIONA-20261212-001.",
+          "Verify all canonical protocol identities and actual APPROVE decision.",
+          "Calculate the genuine archived approval SHA-256.",
+          "Preserve the historical rejected RELEASE7 response without modification.",
+          "Authenticate the three registered test sources against corrected package commit 19c89cd2614e6ea2e8df98d9b0bc5de615b35719."
+        ],
+        "maximum_numerical_executions": 0,
+        "completion_check": "Owner disposition, fresh review archive, qualification sources and unchanged numerical package have unambiguous authenticated identities."
+      },
+      {
+        "sequence": 2,
+        "name": "Run registered narrow qualification exactly once",
+        "working_directory": "D:\\Master thesis\\methodc-local-97f8c363f",
+        "registered_command": "\"C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+        "maximum_invocations": 1,
+        "maximum_wall_seconds": 300,
+        "physical_inputs_permitted": false,
+        "physical_assemblies_permitted": 0,
+        "automatic_retry": false,
+        "required_evidence": [
+          "Exact command and authenticated source identities.",
+          "Start and end timestamps.",
+          "Observed elapsed wall time.",
+          "Actual exit code.",
+          "Complete pytest output and collected/passed/failed/skipped counts.",
+          "Updated cumulative synthetic invocation accounting.",
+          "Explicit statement of the remaining integration coverage limitations."
+        ],
+        "completion_check": "The single invocation completes successfully within its registered limit with all required tests passing and no unexplained omissions.",
+        "on_failure": "STOP. Preserve the failed qualification evidence, consume the invocation exactly once and do not start the physical experiment."
+      },
+      {
+        "sequence": 3,
+        "name": "Reconcile and authenticate physical launch",
+        "execution_type": "Operation-specific authorization and prelaunch checks",
+        "requirements": [
+          "Resolve the directly verified historical-review versus fresh-approval identity mismatch described in R47OWNER-03.",
+          "Keep the numerical/runtime release identity and fresh approval identity distinct and explicitly linked.",
+          "Preserve the historical wrapper version and rejected review archive.",
+          "Any authorization-layer adjustment must be explicitly operation-specific, owner-authorized, auditable and limited to binding this genuine fresh approval.",
+          "Do not modify the global dispatcher, weaken verification or fabricate cryptographic provenance.",
+          "Authenticate all six declared runtime source hashes.",
+          "Authenticate the release manifest using its declared SHA-256.",
+          "Authenticate all nine immutable input files.",
+          "Verify imported runtime module locations and versions.",
+          "Verify successful qualification evidence and source identity.",
+          "Verify matching unexpired owner authorization.",
+          "Verify absence of an existing reservation, physical attempt or live competing process.",
+          "Verify the original experimental configuration and all execution limits."
+        ],
+        "maximum_numerical_executions": 0,
+        "completion_check": "A genuine guarded prelaunch authentication record confirms all conditions and the fresh approval is bound without misrepresenting the old rejection.",
+        "on_failure": "STOP before consuming the physical reservation. Report the exact failed gate. No fallback launch, manual Python invocation or automatic retry."
+      },
+      {
+        "sequence": 4,
+        "name": "Execute the guarded physical Operation 047 diagnostic",
+        "execution_type": "Exactly one durable local physical attempt",
+        "maximum_attempts": 1,
+        "maximum_wall_seconds": 1800,
+        "maximum_assemblies": 2000,
+        "maximum_outer_iterations": 100,
+        "maximum_subproblems": 200,
+        "maximum_total_trials": 1000,
+        "target_sequence_mm": [
+          0.04625080951092959,
+          0.04635080946092959
+        ],
+        "requirements": [
+          "Use only the authenticated RELEASE7 numerical package.",
+          "Preserve the original donor and committed history H15.",
+          "Reconstruct each actual prescribed displacement state.",
+          "Report strict, intermediate and experimental tolerance classifications separately.",
+          "Require all three registered repeatability evaluations to pass for each accepted experimental candidate.",
+          "Require actual audit-time residual acceptance and the existing physical geometry audit.",
+          "Preserve actual nonlinear residual acceptance for every solver update.",
+          "Advance to the forward target only after historical experimental acceptance.",
+          "Preserve damage and history irreversibility.",
+          "Publish authenticated accepted-state snapshots.",
+          "Keep all accepted experimental states isolated from production restart data.",
+          "Record actual work, timing and terminal failure information."
+        ],
+        "completion_check": "One bounded physical attempt terminates with complete durable evidence of historical and forward acceptance, historical-only acceptance, or a precise bounded numerical failure.",
+        "on_failure": "Preserve the bounded negative result and terminate the reservation. Do not rerun with increased tolerances, additional backtracking, increased solver budgets or alternative load targets."
+      },
+      {
+        "sequence": 5,
+        "name": "Prepare actual experimental evidence for Decision B",
+        "execution_type": "Evidence consolidation and deterministic snapshot postprocessing",
+        "requirements": [
+          "Publish original terminal evidence and progress journal unchanged.",
+          "Publish actual accepted-state snapshot identities and supplementary artifact manifest.",
+          "Complete candidate-specific damage, history, force, energy and geometry postprocessing from authenticated snapshots.",
+          "Distinguish strict starting-state figures from experimental endpoint figures.",
+          "Account for incomplete external-work evidence.",
+          "Report measured crack extension only when supported by authenticated geometry.",
+          "Preserve failures and partial results.",
+          "Dispatch one matching Decision B evidence review when the experiment and evidence consolidation have terminated."
+        ],
+        "maximum_additional_physical_attempts": 0,
+        "maximum_additional_synthetic_invocations": 0,
+        "maximum_additional_abaqus_invocations": 0,
+        "maximum_additional_pbs_submissions": 0,
+        "completion_check": "Independent Decision B receives authentic candidate-specific evidence or a precisely documented negative record with missing evidence explicitly identified."
+      }
+    ],
+    "prohibited_actions": [
+      "Rewriting the previous RELEASE7 REJECT response.",
+      "Saving this fresh approval under a false historical correlation identity.",
+      "Treating a placeholder digest as authenticated approval.",
+      "Bypassing the guarded local execution wrapper.",
+      "Automatic RELEASE8 numerical development.",
+      "Additional qualification invocations.",
+      "Additional physical attempts or automatic retry.",
+      "Tolerance increases beyond 1e-10.",
+      "Internal load cutbacks or alternative forward targets.",
+      "Abaqus invocation or PBS submission.",
+      "Production restart from experimental arrays.",
+      "Claiming crack propagation solely from target displacement attainment.",
+      "Reopening Method A or unrelated benchmarks."
+    ],
+    "research_priority": "Obtain actual measured physical evidence from the single authorized tolerance-continuation experiment. Resolve only the necessary authorization binding and perform the registered qualification. Do not allow further speculative infrastructure or numerical development to displace the remaining scientific objective."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the unchanged RELEASE7 isolated experimental threshold of 1e-10 permits repeatable, physically audited acceptance at the historical target and meaningful forward displacement, while preserving damage and history irreversibility and the strict reference baseline.",
+    "expected_numerical_result": "Exactly one registered narrow qualification invocation within 300 seconds, followed only after successful qualification and genuine operation-specific authorization reconciliation by exactly one guarded physical Operation 047 attempt within the shared 1800-second and numerical-work limits. Produce authenticated accepted-state evidence or a precise bounded negative result for Decision B, with zero Abaqus and PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_disposition": "APPROVE Decision A under the explicitly revised owner-selected narrow qualification scope. Execute the single registered qualification invocation after source authentication. Approve exactly one contingent physical attempt, but do not launch until the directly verified fresh-approval identity mismatch has been reconciled through the guarded operation-specific authorization mechanism. Preserve RELEASE7 numerical sources, historical rejection, strict thresholds, all immutable physical inputs and PBS accounting. No additional numerical release campaign is required. Decision B remains NOT_REQUESTED. Decision C remains NOT_REQUESTED. Master goal OPEN."
+}

@@ -1,0 +1,53 @@
+{
+  "authorization_type": "PROJECT_OWNER_PROSPECTIVE_POLICY_AMENDMENT_OPTION_B",
+  "authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-047-OWNERREVISED-OPTIONB-012",
+  "authorized_by": "project owner (explicit revised-scope authorization; OWNER_DISPOSITION_2026-12-12_OP047_NARROW_QUALIFICATION)",
+  "authorized_at_utc": "2026-12-12T14:05:23Z",
+  "purpose": "Fresh authorization for exactly ONE local physical Stage C attempt (operation 047) under owner-selected AUTHORIZE_NARROW_BOUNDED_EXPERIMENTAL_QUALIFICATION: RELEASE7 numerical package unchanged, fresh OWNERREVISED Decision A APPROVE bound, qualification passed 29/29 (cumulative synthetic=9).",
+  "provenance_label": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+  "is_cryptographically_authenticated_review": false,
+  "explicit_prohibitions": [
+    "Do not fabricate an Ed25519 signature or receipt.",
+    "Do not falsely report AUTHENTICATED_INDEPENDENT_REVIEW.",
+    "Do not globally disable or weaken the existing dispatcher.",
+    "Do not use this authorization for any other operation, Abaqus or PBS.",
+    "Do not reuse the previous consumed reservation or authorization.",
+    "No additional Stage C operation beyond this single named operation.",
+    "No automatic retry or second physical attempt.",
+    "No generalized infrastructure-development campaign."
+  ],
+  "exclusive_binding": {
+    "operation_id": "method_c_case3_local_stagec_20261212_047",
+    "review_id": "HND-METHODC-CASE3-047-OWNERREVISED-DECISIONA-20261212-001",
+    "prior_review_id": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE7-20261212-001",
+    "qualified_numerical_source_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "corrected_package_commit": "19c89cd2614e6ea2e8df98d9b0bc5de615b35719",
+    "release_manifest_sha256": "8BF0D866F7A5CDBD111CA4CD585BB4E68F06837295AB0F4072837A556F4D262A",
+    "runtime_manifest_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_047.release-manifest.json",
+    "authorization_expiry_utc": "2026-12-15T23:59:59Z"
+  },
+  "physical_experiment_limits": {
+    "maximum_physical_attempts": 1,
+    "mode": "RUN_STAGE_AB_ONLY=False+STAGE_C_RELEASE_TOKEN",
+    "maximum_wall_seconds": 1800,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_coupled_newton_iterations": 100,
+    "maximum_total_coupled_linear_solves": 200,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_mechanical_candidates": 512,
+    "maximum_stage_c_solves": 1,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_retry": false
+  },
+  "preserved_invariants": [
+    "Production baseline tolerances (strict 1e-12, stationarity 1e-6, feasibility 1e-7) unchanged; 1e-10 is an separately-authorized experimental classification only.",
+    "Frozen UEL, residual/Jacobian assembly, material parameters unchanged; H15 committed floor immutable.",
+    "9 immutable inputs preserved incl. inherited base state 890D1B11....",
+    "Cumulative PBS accounting preserved at 138/142."
+  ],
+  "scope": "EXACTLY_ONE_LOCAL_PHYSICAL_STAGE_C_ATTEMPT_OP047_AFTER_FRESH_DECISION_A"
+}
