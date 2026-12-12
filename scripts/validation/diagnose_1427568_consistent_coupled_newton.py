@@ -1615,7 +1615,8 @@ try:
                             _exp_lb_red, upper, _fixed47, nf, max_trials=_allowed47,
                             model_slope=float(_vd47['selected_model_slope']),
                             model_alpha_bound=float(_vd47['selected_model_decrease_alpha_bound']),
-                            trial_evidence=_ev47, attempted_counter=_cnt47)
+                            trial_evidence=_ev47, attempted_counter=_cnt47,
+                            exact_line_search=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'))
                     except Exception as _ae47:
                         # R47R5-07: charge attempted candidates exactly once
                         # and preserve partial evidence on exceptional exit.

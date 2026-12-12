@@ -393,7 +393,7 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
 
 def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
                       nf, max_trials=20, model_slope=None, model_alpha_bound=None,
-                      trial_evidence=None, attempted_counter=None):
+                      trial_evidence=None, attempted_counter=None, exact_line_search=False):
     """Operation 038-R2 shared actual-residual Armijo acceptance.
 
     residual_fn(x_trial) -> reassembled residual vector. Backtracks
@@ -434,6 +434,46 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
     # incl. infeasible rejects; caller-owned counter/evidence updated
     # live so interruption preserves partial accounting.
     attempted = attempted_counter if attempted_counter is not None else [0]
+    if exact_line_search:
+        # RELEASE10 exact line search (Decision B ACC4AF69): bounded scan of
+        # the feasible interval (0, min(amax, model_bound)) minimizing the
+        # registered merit m=0.5||F||^2, then Armijo acceptance on the best
+        # feasible candidate. Default backtracking path below is unchanged.
+        hi = float(amax) if np.isfinite(amax) else 1.0
+        if model_alpha_bound is not None and np.isfinite(model_alpha_bound) and float(model_alpha_bound) > 0:
+            hi = min(hi, float(model_alpha_bound))
+        hi = min(hi, 1.0) if np.isfinite(amax) else hi
+        best = None
+        n_scan = min(int(max_trials), 20)
+        for _si in range(n_scan):
+            attempted[0] += 1
+            a_c = hi * (0.05 + 0.95 * _si / max(1, n_scan - 1)) if n_scan > 1 else hi
+            a_c = min(a_c, hi)
+            x_t = x + a_c * p
+            row = {'trial': _si, 'alpha': float(a_c), 'exact_scan': True, 'accepted': False}
+            rows.append(row)
+            if not (np.all(np.isfinite(x_t))
+                    and np.all(x_t[nf:nf + npd] >= np.asarray(lower_d) - 1e-15)
+                    and np.all(x_t[nf:nf + npd] <= np.asarray(upper_d) + 1e-15)):
+                row['feasible'] = False
+                continue
+            row['feasible'] = True
+            F_c = np.asarray(residual_fn(x_t), dtype=float)
+            if not np.all(np.isfinite(F_c)):
+                row['residual_finite'] = False
+                continue
+            row['residual_finite'] = True
+            m_c = 0.5 * float(F_c @ F_c)
+            row['merit'] = m_c
+            if best is None or m_c < best[0]:
+                best = (m_c, float(a_c), F_c)
+        if best is not None:
+            m_b, a_b, F_b = best
+            ok = bool(m_b <= m0 + 0.1 * a_b * slope and m_b < m0)
+            rows.append({'attempted_candidates': int(attempted[0]), 'exact_selected_alpha': a_b, 'accepted': ok})
+            return ok, a_b, F_b, m_b, rows
+        rows.append({'attempted_candidates': int(attempted[0]), 'exact_selected_alpha': None, 'accepted': False})
+        return False, 0.0, F, m0, rows
     def _record(row):
         rows.append(row)
     for tr in range(int(max_trials)):

@@ -610,6 +610,35 @@ def test_OP053R10_sparse_direct_matches_factorized():
         assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
 
 
+def test_OP053R10_exact_line_search_selects_best_feasible():
+    # Exact search over feasible interval must not do worse than the
+    # model-minimizer start, must respect bounds/model bound, and must
+    # still pass Armijo with the true slope (Decision B ACC4AF69).
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    p, _dg = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                               lo, up, fixed, 5.0, descent_safeguard=True,
+                               safeguard_z=d + lam0, pdas_direction=True, pdas_lam=lam0)
+    vd = validate_trust_region_direction(p, F, J, d + lam0, lo, up, fixed, d)
+    x0 = np.concatenate([np.zeros(nu), d, lam0])
+    def _resid(xt):
+        return np.asarray(J @ (xt - x0)).ravel() + F
+    ok_b, a_b, _Fb, m_b, _rb = armijo_acceptance(
+        _resid, x0, F, p, float(vd['directional_merit_slope']), lo, up, fixed, nu,
+        max_trials=20, model_slope=float(vd['selected_model_slope']),
+        model_alpha_bound=float(vd['selected_model_decrease_alpha_bound']))
+    ok_e, a_e, _Fe, m_e, rows_e = armijo_acceptance(
+        _resid, x0, F, p, float(vd['directional_merit_slope']), lo, up, fixed, nu,
+        max_trials=20, model_slope=float(vd['selected_model_slope']),
+        model_alpha_bound=float(vd['selected_model_decrease_alpha_bound']),
+        exact_line_search=True)
+    assert ok_e is True
+    assert m_e <= m_b + 1e-18
+    assert 0.0 < a_e <= float(vd['selected_model_decrease_alpha_bound'])
+    xt = x0 + a_e * p
+    assert np.all(xt[nu:nu + npd] >= lo - 1e-12) and np.all(xt[nu:nu + npd] <= up + 1e-12)
+
+
 def test_OP053R10_pdas_rejects_invalid_inputs():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     with pytest.raises(ValueError):
