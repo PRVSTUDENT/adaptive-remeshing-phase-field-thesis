@@ -1,0 +1,357 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-036-RELEASE3-20261212-001",
+  "task_id": "METHOD-C-CASE3-BIDIRECTIONAL-EXACT-SWITCH-PDAS-20261212-036",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "STOP",
+  "review_summary": "RELEASE3 successfully resolves the principal source-publication discrepancy identified in RELEASE2. The complete-membership reconstruction helper is now present in the published source, production invokes it after ordinary bidirectional membership corrections, and the release metadata consistently identifies RELEASE3. However, the previously prescribed final numerical qualification remains incomplete. The mandatory-release regression is unchanged and does not begin with production active membership or demonstrate activation followed by necessary release. Additionally, the reconstruction helper contains an ineffective fixed-membership assertion, the zero-blocking correction bypasses the shared reconstruction helper, and complete correction accounting remains incomplete. The reported 37 passing tests do not establish the required integration closure. Both authorized synthetic invocations have been consumed. Physical execution is therefore not approved under the existing Operation 036 qualification contract.",
+  "reviewed_commits": {
+    "corrected_numerical_package": "403d2845d2e368620367365c75b7c2f736db0a4a",
+    "release_metadata_commit": "fbc1c5116bc9500d03ba01f65b1784f786819735",
+    "independently_verified_branch_head": "fbc1c5116bc9500d03ba01f65b1784f786819735",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "branch_comparison": "IDENTICAL_TO_RELEASE_METADATA_COMMIT",
+    "metadata_commit_ahead_of_corrected_package": 1,
+    "metadata_commit_behind_corrected_package": 0,
+    "numerical_changes_since_release2_metadata_commit": {
+      "base": "1cf92a318222e43ac2d23bdcd5355341cdfe9f73",
+      "head": "403d2845d2e368620367365c75b7c2f736db0a4a",
+      "changed_files": [
+        {
+          "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+          "additions": 11,
+          "deletions": 6
+        },
+        {
+          "path": "scripts/validation/reduced_space_pdas_newton.py",
+          "additions": 23,
+          "deletions": 0
+        }
+      ],
+      "test_module_changed": false
+    }
+  },
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "REJECT",
+      "authorized_physical_attempts": 0,
+      "authorized_additional_synthetic_invocations": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "NOT_REQUESTED",
+      "status": "NO_NEW_PHYSICAL_EVIDENCE",
+      "previous_operation_034_negative_evidence": "PRESERVED"
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "status": "OPEN",
+      "reason": "No accepted increment-16 coupled equilibrium, subsequent forward crack propagation or completed multiple-remeshing demonstration has been established."
+    }
+  },
+  "findings": [
+    {
+      "id": "R36R3-01",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The missing published reconstruction helper identified during RELEASE2 is now present.",
+      "artifact": "scripts/validation/reduced_space_pdas_newton.py",
+      "commit": "403d2845d2e368620367365c75b7c2f736db0a4a",
+      "git_blob_sha": "1a858e48de6cb2c920961c491874f62480a30028",
+      "verified_implementation": [
+        "reconstruct_prescribed_increments is defined.",
+        "The lower active mask uses complete membership intersected with z <= lower.",
+        "The upper active mask uses complete membership intersected with z >= upper.",
+        "Fixed rows are handled separately.",
+        "Strict-active bound-restoration increments are no longer discarded during ordinary membership corrections."
+      ],
+      "assessment": "The central reconstruction defect in RELEASE2 is materially corrected for valid active memberships. The earlier rejection must remain archived, but its missing-helper finding does not apply to the newly published commit."
+    },
+    {
+      "id": "R36R3-02",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "RELEASE3 metadata identities are internally reconciled.",
+      "verified_artifacts": [
+        "project_coordination/local_execution/method_c_case3_local_stagec_20261212_036.release-manifest.json",
+        "project_coordination/operation_definitions/method_c_case3_local_stagec_20261212_036.json",
+        "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_036_OPTIONB.json",
+        "scripts/validation/Invoke-Mode1LocalStageAB.ps1"
+      ],
+      "verified_bindings": {
+        "operation_id": "method_c_case3_local_stagec_20261212_036",
+        "review_id": "HND-METHODC-CASE3-036-RELEASE3-20261212-001",
+        "corrected_package_commit": "403d2845d2e368620367365c75b7c2f736db0a4a",
+        "declared_manifest_sha256": "3F8E5BBB1556D1403B43841A749A266E8A722A8142E83AD5AA0932DF8BB911D1",
+        "release_token": "OP036_AUTHENTICATED_RELEASE",
+        "approval_binding": "TO_BE_PINNED_AT_COMMIT"
+      },
+      "runtime_digest_declarations": {
+        "helper": "8AAFECA30B85B50B0D403592488C5D5A572500B852C5E93E6A194BC121B49C06",
+        "diagnostic": "FCC4F13BD0E92C658BDD1267F7D546F8934D5DB8088EF05B496F3D2904A9323B"
+      },
+      "limitation": "Declared hashes agree across the inspected records. Independent raw-byte SHA-256 recomputation of the entire runtime package was not completed."
+    },
+    {
+      "id": "R36R3-03",
+      "severity": "CRITICAL",
+      "status": "UNRESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "tests/unit/test_operation_036_bidirectional_pdas.py",
+      "git_blob_sha": "d6120155c031da7ed719de0225696b1a3dbd6e22",
+      "finding": "The mandatory-release regression still fails to establish the explicitly prescribed production-initialization correction sequence.",
+      "source_observations": [
+        "test_T36R_mandatory_release_then_feasible initializes d[0] = 0 and lambda[0] = 0, placing row zero at an exact lower projection switch.",
+        "It manually initializes act = np.array([0]).",
+        "The production initialization instead selects strictly active and fixed rows from projection classification.",
+        "The regression therefore begins with a manually imposed active membership rather than the production initial membership.",
+        "It requires a release but does not require an initial activation followed by a necessary release.",
+        "It manually constructs prescribed increments rather than invoking reconstruct_prescribed_increments in the coupled correction loop.",
+        "The selected-system residual, reduced backward error, full backward error, finite direction and negative directional merit slope are not jointly asserted for the final direction in this mandatory-release sequence.",
+        "The separately named test_T36_08_selected_branch_residual_after_release does not perform an actual release sequence."
+      ],
+      "positive_observation": "The fixture is stronger than the original optional-release regression because it requires release, consistency and positive feasibility.",
+      "assessment": "This is useful helper-level evidence, but it does not meet the previously specified integration acceptance criterion. Correcting Git publication does not resolve this independent qualification deficiency."
+    },
+    {
+      "id": "R36R3-04",
+      "severity": "MAJOR",
+      "status": "UNRESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/reduced_space_pdas_newton.py",
+      "finding": "The reconstruction helper does not enforce the membership assertions claimed in its documentation.",
+      "source_excerpt": "assert np.all(fx <= act_mask) or True",
+      "analysis": [
+        "The expression is unconditionally true and cannot reject missing fixed membership.",
+        "The covered-mask assertion establishes that active rows are covered by at least one prescribed category.",
+        "It does not independently establish that every active row belongs to exactly one category.",
+        "It does not enforce that all strictly active rows remain in the supplied active membership."
+      ],
+      "consequence": "The mathematical reconstruction is correct for valid memberships supplied by the existing caller, but the advertised fail-closed invariant checks are incomplete.",
+      "qualification": "No physical failure caused by this assertion has been demonstrated. This is a verified defensive-invariant defect, not proof that the corrected solver necessarily fails on the physical state."
+    },
+    {
+      "id": "R36R3-05",
+      "severity": "MAJOR",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "git_blob_sha": "ae30f169a333fc4d74127db65b88d2b3ddba4370",
+      "finding": "Production reconstruction is corrected in the ordinary bidirectional membership-change path, but the shared reconstruction policy is not implemented after every membership change.",
+      "verified_positive_path": "After _cdiag['changed'], production calls reconstruct_prescribed_increments using the complete updated _act_idx.",
+      "remaining_path": "The zero-blocking branch appends _blk_c to _act_idx and modifies only the corresponding _dd_A entry manually.",
+      "assessment": "The zero-blocking implementation may preserve valid earlier increments because it copies the existing vector. However, it bypasses the explicitly required shared complete-membership reconstruction and its invariant checks. Equivalence of this separate path has not been established by the required regression."
+    },
+    {
+      "id": "R36R3-06",
+      "severity": "MAJOR",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "finding": "Correction trace hashing is improved but does not fully implement the advertised per-factorization audit contract.",
+      "verified_positive_observations": [
+        "Ordinary membership-changing corrections record active_set_sha256.",
+        "Ordinary membership-changing corrections record changed_rows_sha256.",
+        "The changed-row digest includes the complete release and activation arrays rather than only their first 50 entries.",
+        "Active-set cycle detection remains present.",
+        "Coupled factorization attempts are charged before invocation."
+      ],
+      "remaining_gaps": [
+        "The hashes are added only when _cdiag['changed'] is true.",
+        "The terminal unchanged-membership factorization does not receive equivalent membership hashes.",
+        "The separate zero-blocking membership change does not receive the same complete audit record.",
+        "Complete initial coupled residual block norms are not recorded in the inspected Stage C initialization path.",
+        "The complete membership-change and terminal-correction record requested by the previous review is therefore not established."
+      ],
+      "assessment": "This deficiency affects independent diagnosis of a bounded physical failure. It does not by itself establish an incorrect physical residual."
+    },
+    {
+      "id": "R36R3-07",
+      "severity": "MAJOR",
+      "status": "UNRESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "tests/unit/test_operation_036_bidirectional_pdas.py",
+      "finding": "The regression suite does not establish all previously prescribed execution and membership guards.",
+      "remaining_gaps": [
+        "The strict/fixed preservation test supplies only fixed membership, omitting the strictly active rows from its initial active set.",
+        "The strict-active increment retention regression verifies lower and upper prescribed values but is not a full coupled correction sequence.",
+        "The finite-step policy test verifies positive infinity and zero blocking but does not exercise production rejection of NaN, negative infinity and negative feasible-step lengths.",
+        "The retrieved Operation 036 regression module does not independently demonstrate the required production factorization-limit accounting and terminal cycle handling through a complete coupled integration fixture."
+      ],
+      "assessment": "The relevant production guards are substantially present, but implementation inspection and synthetic integration qualification are separate forms of evidence."
+    },
+    {
+      "id": "R36R3-08",
+      "severity": "MAJOR",
+      "status": "UNRESOLVED",
+      "evidence_status": "REPORTED_ONLY",
+      "artifact": "project_coordination/sessions/2026-12-12_operation_036_accounting.json",
+      "git_blob_sha": "d14d6cd5379030e65e6c67255765fe24bf025965",
+      "finding": "The existing accounting record has not reconciled the final qualified working-tree identity with the newly published numerical commit.",
+      "recorded_final_invocation": "37 passed in 2.54s at c77344376",
+      "newly_published_corrected_commit": "403d2845d2e368620367365c75b7c2f736db0a4a",
+      "executor_explanation": "The corrected runtime edits were present in the working tree but absent from the previously published commit.",
+      "assessment": "This explanation is consistent with the observed Git history. However, it does not independently establish byte-for-byte identity between the complete runtime used during the final test invocation and the newly published runtime.",
+      "required_distinction": "The existence of the corrected published source is DIRECTLY_VERIFIED. The claim that precisely these bytes produced the 37 passing tests remains REPORTED_ONLY."
+    },
+    {
+      "id": "R36R3-09",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "INFERRED",
+      "finding": "Bidirectional exact-switch PDAS remains a scientifically reasonable candidate for resolving the observed add-only active-set failure.",
+      "verified_positive_properties": [
+        "Inconsistent active exact-switch rows can be released.",
+        "Inconsistent inactive exact-switch rows can be activated.",
+        "Lower and upper switching signs are implemented consistently with the directional projection derivative.",
+        "Equality retains the selected branch.",
+        "The selected-system backward-error guard remains present.",
+        "A direction-consistent residual merit slope is calculated and non-descent directions are rejected.",
+        "The existing Stage A/B entry gate and operation-specific token are preserved."
+      ],
+      "unresolved_physical_question": "Whether these corrections produce a feasible and accurate coupled direction, and ultimately equilibrium at the physical increment-16 state, remains unknown.",
+      "assessment": "The current rejection is not a finding that the bidirectional algorithm is mathematically invalid. It reflects the unmet qualification conditions and exhausted authorized test budget."
+    }
+  ],
+  "preserved_physical_target": {
+    "job_id": 1427568,
+    "case": 3,
+    "step": 3,
+    "committed_increment": 15,
+    "target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "target_u2_mm": 0.04625080951092959,
+    "load_increment_mm": 5e-11,
+    "immutable_input_count": 8,
+    "diagnostic_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "diagnostic_residual_gate": "STRICTLY_BELOW_1e-12",
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "finite_difference_relative_tolerance": 1e-5,
+    "finite_difference_near_zero_absolute_tolerance": 1e-9,
+    "finite_difference_h_min": 1e-6,
+    "finite_difference_h_max": 0.001
+  },
+  "qualification_summary": {
+    "published_source_integrity": "MATERIALLY_IMPROVED",
+    "release_identity_reconciliation": "PASS_DECLARED_BINDINGS",
+    "ordinary_strict_active_reconstruction": "PASS_SOURCE_INSPECTION_FOR_VALID_MEMBERSHIP",
+    "bidirectional_switching_helper": "PASS_SOURCE_INSPECTION",
+    "production_initialization_mandatory_release_regression": "FAIL_REQUIRED_COVERAGE",
+    "complete_membership_invariant_enforcement": "INCOMPLETE",
+    "zero_blocking_shared_reconstruction": "INCOMPLETE",
+    "complete_per_factorization_audit": "INCOMPLETE",
+    "qualified_worktree_byte_identity": "NOT_INDEPENDENTLY_ESTABLISHED",
+    "reported_final_test_result": "37_PASSED_IN_2.54_SECONDS",
+    "overall_operation_036_qualification": "NOT_ACCEPTED",
+    "physical_execution_permission": "NONE"
+  },
+  "independent_review_limitations": {
+    "github_commit_pinned_source_inspection": "DIRECTLY_VERIFIED",
+    "github_commit_comparisons": "DIRECTLY_VERIFIED",
+    "metadata_and_accounting_inspection": "DIRECTLY_VERIFIED",
+    "independent_raw_byte_sha256_recomputation": "NOT_COMPLETED",
+    "windows_local_workspace_bytes": "NOT_ACCESSIBLE",
+    "actual_synthetic_invocation_output_and_source_snapshot": "NOT_INDEPENDENTLY_INSPECTED",
+    "synthetic_execution_performed_by_reviewer": false,
+    "physical_execution_performed_by_reviewer": false,
+    "repository_modifications_performed_by_reviewer": false,
+    "bridge_operations_performed_by_reviewer": false,
+    "reviewer_decision": "Apply the established final qualification requirements without relaxing them because of the research deadline. Recognize the genuine publication correction while retaining the independently observed numerical coverage deficiencies."
+  },
+  "execution_budget": {
+    "operation_036_synthetic_invocations_consumed": 2,
+    "operation_036_synthetic_invocation_cap": 2,
+    "operation_036_synthetic_invocations_remaining": 0,
+    "operation_036_physical_attempts_reported_consumed": 0,
+    "operation_036_physical_attempts_authorized": 0,
+    "cumulative_pbs_submissions": 138,
+    "pbs_submission_cap": 142,
+    "remaining_pbs_capacity": 4,
+    "remaining_pbs_capacity_authorized": 0,
+    "automatic_retry": false
+  },
+  "next_instruction_to_antigravity": {
+    "action": "STOP",
+    "instruction": "Close the Operation 036 qualification campaign as unsuccessful under its existing authorization. Preserve the corrected RELEASE3 numerical package and all historical review transactions. Do not start another synthetic invocation, real-input diagnostic, Abaqus analysis, PBS submission or automated correction-release loop. The RELEASE2 publication blocker is resolved; do not spend further effort repeating that reconciliation. Escalate the remaining numerical qualification decision to the project owner in one concise report.",
+    "owner_decision_required": {
+      "reason": "The final authorized synthetic invocation has been consumed, but the specifically required production-initialization coupled regression has not been established.",
+      "option_1": {
+        "name": "FREEZE_PARTIAL_METHOD_C",
+        "description": "Preserve accepted Stage A/B verification, Operation 034 bounded negative physical evidence and the corrected but incompletely qualified bidirectional implementation. Document the unresolved coupled equilibrium and forward-propagation limitations accurately in the thesis.",
+        "additional_numerical_execution": 0
+      },
+      "option_2": {
+        "name": "EXPLICITLY_AUTHORIZED_FINAL_SUCCESSOR",
+        "description": "Only if the project owner explicitly allocates a new bounded successor operation, finish the outstanding numerical integration qualification and then request fresh Decision A for the single physical diagnostic.",
+        "current_authorization": "NONE",
+        "proposed_scope_if_newly_authorized": [
+          "Preserve the now-correct ordinary strict-active reconstruction.",
+          "Replace the ineffective fixed-membership assertion with genuine complete-membership invariants.",
+          "Use the same reconstruction helper after zero-blocking membership changes.",
+          "Construct one deterministic coupled regression beginning from the actual production initial membership, requiring activation followed by necessary release.",
+          "Demonstrate historical add-only failure and corrected positive feasible step within the same fixture.",
+          "Verify finite direction, complete selected-system residual, reduced and full backward errors and negative directional merit slope within that fixture.",
+          "Verify strict/fixed membership preservation, invalid-step rejection, cycle termination and factorization accounting.",
+          "Publish one complete qualification record binding the exact tested source bytes to the successor commit.",
+          "Do not introduce a new solver architecture, alter the physical formulation or reopen Method A."
+        ],
+        "proposed_limits_not_currently_authorized": {
+          "maximum_targeted_correction_packages": 1,
+          "maximum_synthetic_invocations": 1,
+          "maximum_synthetic_wall_seconds": 120,
+          "maximum_synthetic_factorizations": 200,
+          "maximum_inner_factorizations_per_iteration": 21,
+          "maximum_physical_input_executions_before_fresh_decision_a": 0,
+          "maximum_abaqus_invocations": 0,
+          "maximum_pbs_submissions": 0,
+          "automatic_retry": false
+        }
+      }
+    },
+    "currently_permitted_closeout": {
+      "maximum_closeout_passes": 1,
+      "maximum_synthetic_invocations": 0,
+      "maximum_physical_input_executions": 0,
+      "maximum_physical_assemblies": 0,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "numerical_source_modifications_authorized": false
+    },
+    "required_closeout_contents": [
+      "State explicitly that RELEASE3 corrected the missing published helper and stale release metadata.",
+      "State explicitly that the mandatory production-initialization coupled regression remains unfulfilled.",
+      "Preserve the reported 37-pass result as reported synthetic evidence, not as independently accepted full qualification.",
+      "Record cumulative synthetic consumption as 2/2 and PBS consumption as 138/142.",
+      "Preserve the unchanged physical target and all immutable inputs.",
+      "Request one explicit project-owner disposition between research freeze and a newly authorized final successor.",
+      "Do not automatically dispatch RELEASE4."
+    ],
+    "resume_condition": "A new numerical operation may be considered only under an explicit project-owner decision that addresses the exhausted Operation 036 qualification budget. The present rejection cannot be converted into physical permission by metadata changes, approval-hash binding or reinterpretation of earlier reviews.",
+    "research_priority": "Avoid further release-publication and verification-infrastructure cycles. If the owner elects to continue, restrict the work to the remaining numerical qualification gap and one bounded physical diagnostic. Otherwise freeze the partial Method C evidence and prioritize the thesis.",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13"
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "wait",
+    "numerical_uncertainty": "Whether the corrected bidirectional PDAS integration can satisfy the previously prescribed production-initialization activation-and-release regression and subsequently resolve physical increment-16 coupled equilibrium.",
+    "expected_numerical_result": "No additional numerical execution under Operation 036. Preserve the corrected published implementation, accepted prior evidence and exhausted qualification accounting. Obtain explicit project-owner disposition for either a frozen partial demonstration or a separately authorized bounded final successor.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "final_disposition": "RELEASE3 source-publication correction acknowledged and independently verified. Decision A rejected because numerical integration qualification remains incomplete. Operation 036 synthetic budget exhausted at 2/2. No physical execution permission. No automatic RELEASE4. Preserve Method A unchanged. Master goal OPEN."
+}

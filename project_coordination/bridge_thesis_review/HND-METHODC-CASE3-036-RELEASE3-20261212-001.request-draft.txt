@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-036-RELEASE3-20261212-001",
+  "task_id": "METHOD-C-CASE3-BIDIRECTIONAL-EXACT-SWITCH-PDAS-20261212-036",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A (Op036 RELEASE3): missing helper now committed at 403d2845d (git-show verified); strict-active reconstruction complete — approve the single guarded Stage C attempt",
+  "commit_sha": "403d2845d2e368620367365c75b7c2f736db0a4a",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether simultaneous activation+release with complete-membership prescribed increments produces a feasible branch-consistent coupled direction toward increment-16 equilibrium under unchanged thresholds.",
+    "expected_numerical_result": "Exactly one guarded Stage C attempt (<=1800s, <=2000 assemblies, <=100 its, <=200 solve attempts, 0 Abaqus/PBS): COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE or faithfully measured bounded failure, then decision-B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/403d2845d2e368620367365c75b7c2f736db0a4a/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "8AAFECA30B85B50B0D403592488C5D5A572500B852C5E93E6A194BC121B49C06", "commit": "403d2845d2e368620367365c75b7c2f736db0a4a"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/403d2845d2e368620367365c75b7c2f736db0a4a/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "FCC4F13BD0E92C658BDD1267F7D546F8934D5DB8088EF05B496F3D2904A9323B", "commit": "403d2845d2e368620367365c75b7c2f736db0a4a"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/fbc1c5116bc9500d03ba01f65b1784f786819735/project_coordination/local_execution/method_c_case3_local_stagec_20261212_036.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_036.release-manifest.json", "sha256": "3F8E5BBB1556D1403B43841A749A266E8A722A8142E83AD5AA0932DF8BB911D1", "commit": "fbc1c5116bc9500d03ba01f65b1784f786819735"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/fbc1c5116bc9500d03ba01f65b1784f786819735/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "176794296B4C888628EAAA477D7E08275AC753A96B93EAA829C3646DB946C662", "commit": "fbc1c5116bc9500d03ba01f65b1784f786819735"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-036-RELEASE2-20261212-001 (STOP: helper absent from pinned commits — executor error confirmed: edits were uncommitted in worktree). This RELEASE3 corrects the commit integrity failure; numerical code identical to the offline-preverified/qualified worktree state (37 passed).",
+  "results": "Root cause owned: reconstruct_prescribed_increments + diagnostic integration edits existed only in the working tree; RELEASE2 pinned commits predated them. Now committed at 403d2845d and verified via git show at HEAD (helper def present, diagnostic call site present). No numerical change since the qualified state (37 passed, 2/2 invocations consumed; offline pre-verification only since). RELEASE3 binding refreshed consistently (definition/runtime 3F8E5BBB.../owner-auth/bound036 -> commit 403d2845d, runtime-source hashes recomputed from actual bytes incl. diagnose FCC4F13B.../helper 8AAFECA3...); Approve placeholder unbound. Zero real-input/StageC/Abaqus/PBS in preparation; 138/142.",
+  "request": "Decision A ONLY: approve exactly one bounded real-input guarded local Stage C coupled-equilibrium attempt on the unchanged increment-16 target at corrected commit 403d2845d via Invoke-Mode1LocalStageABFromManifest (operation method_c_case3_local_stagec_20261212_036), limits <=1800s, <=2000 assemblies, <=100 iterations, <=200 solve attempts, <=20 corrections/it, <=20 trials/it, <=1000 trials, <=500 phase its batch 128, <=512 candidates, 0 Abaqus, 0 PBS, automatic_retry=false, after binding this APPROVE hash and mandatory prelaunch authentication (including git-show/commit verification of all six runtime modules). Decisions B/C NOT requested.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
