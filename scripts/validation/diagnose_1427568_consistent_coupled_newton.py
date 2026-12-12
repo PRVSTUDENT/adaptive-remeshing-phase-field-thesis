@@ -88,7 +88,7 @@ THR = IMMUTABLE['diagnostic_acceptance_threshold']
 # is Stage A/B-only. Stage C runs ONLY when the wrapper-provided token
 # matches this operation's authenticated release.
 STAGE_C_RELEASE_TOKEN = os.environ.get('MODE1_STAGE_C_RELEASE_031', '')
-STAGE_C_ACCEPTED_TOKENS = ('OP036_AUTHENTICATED_RELEASE',)
+STAGE_C_ACCEPTED_TOKENS = ('OP037_AUTHENTICATED_RELEASE',)
 STAGE_C_AUTHORIZED = bool(STAGE_C_RELEASE_TOKEN in STAGE_C_ACCEPTED_TOKENS)
 RUN_STAGE_AB_ONLY = not STAGE_C_AUTHORIZED
 if RUN_STAGE_AB_ONLY:
@@ -1269,7 +1269,8 @@ try:
         prescribed_damage_increments, feasible_step_length,
         exact_switch_active_move, directional_projection_deriv, full_backward_error,
         exact_switch_consistency, stage_c_entry_authorized, correct_active_set,
-        reconstruct_prescribed_increments)
+        reconstruct_prescribed_increments, initial_active_membership,
+        feasible_step_is_valid, active_set_digest, changed_rows_digest)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
 
@@ -1299,9 +1300,23 @@ try:
         # derivative); strictly interior blockers fail closed.
         _z = x[nf:nf + npd] + x[nf + npd:nf + 2 * npd]
         _branch = cdv.projection_classify(_z, lower, upper, fixed, exact_tol=0.0)
-        _act_lo = (_branch == 1); _act_up = (_branch == 2)
-        _act_idx = np.flatnonzero(_act_lo | _act_up | fixed)
-        _dd_A = prescribed_damage_increments(x[nf:nf + npd], lower, upper, _act_lo, _act_up, fixed)
+        _act_idx = initial_active_membership(_z, lower, upper, fixed)
+        _classifier_idx = np.flatnonzero((_branch == 1) | (_branch == 2) | (_branch == 3))
+        if not np.array_equal(_act_idx, _classifier_idx):
+            newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+            out['newton_trace'].append({'iteration': it, 'event': 'initial_membership_mismatch',
+                                        'helper_sha256': active_set_digest(_act_idx),
+                                        'classifier_sha256': active_set_digest(_classifier_idx)}); save(); break
+        out.setdefault('stage_c_initial_residuals', []).append({
+            'iteration': it,
+            'combined_inf': float(np.max(np.abs(F))) if F.size else 0.0,
+            'mechanical_inf': float(np.max(np.abs(F[0:nf]))) if nf else 0.0,
+            'phase_stationarity_inf': float(np.max(np.abs(F[nf:nf + npd]))) if npd else 0.0,
+            'projection_inf': float(np.max(np.abs(F[nf + npd:]))) if npd else 0.0,
+            'branch_counts': {str(int(v)): int(np.sum(_branch == v)) for v in range(6)},
+            'initial_active_sha256': active_set_digest(_act_idx)})
+        _dd_A, _act_mask = reconstruct_prescribed_increments(
+            x[nf:nf + npd], _z, lower, upper, fixed, _act_idx)
         _Rd_raw = F[nf:nf + npd] - x[nf + npd:nf + 2 * npd]
         _Kuu = Jcur[0:nf, 0:nf]; _Kud = Jcur[0:nf, nf:nf + npd]
         _Kdu = Jcur[nf:nf + npd, 0:nf]; _Kdd = Jcur[nf:nf + npd, nf:nf + npd]
@@ -1331,52 +1346,64 @@ try:
             if np.any(~np.isfinite(p)) or not np.isfinite(_diag['backward_error_eta']):
                 newton_status = 'INVALID_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
             _amax_c, _blk_c = feasible_step_length(x[nf:nf + npd], _dd_r, lower, upper)
-            # Finite-step policy (R35-06): only positive finite or +inf admit
-            # a positive step; NaN/-inf/negative fail closed.
-            if np.isnan(_amax_c) or _amax_c == -np.inf or _amax_c < 0.0:
+            # Finite-step policy: only positive finite or +inf admit a step.
+            if not feasible_step_is_valid(_amax_c) and _amax_c != 0.0:
                 newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
                 out['newton_trace'].append({'iteration': it, 'event': 'invalid_feasible_step',
-                                            'amax': float(_amax_c), 'corr': _corr}); save(); break
+                                            'corr': _corr, 'amax': ('nan' if np.isnan(_amax_c) else float(_amax_c)),
+                                            'blocker_idx': int(_blk_c) if _blk_c is not None else -1,
+                                            'active_set_sha256': active_set_digest(_act_idx),
+                                            'changed_rows_sha256': changed_rows_digest([], []),
+                                            'factorization_attempt': int(linear_solves[0])}); save(); break
             # Op036 bidirectional correction (simultaneous release+activate)
-            # with per-factorization diagnostics:
+            # with complete per-factorization diagnostics on every attempt:
             _new_act, _cdiag = correct_active_set(_dd_r, _dlam_r, _z, lower, upper, fixed, _act_idx)
-            out['newton_trace'].append({'iteration': it, 'event': 'correction',
-                                        'corr': _corr, 'active_before': int(len(_act_idx)),
-                                        'active_after': int(len(_new_act)),
-                                        'release_count': _cdiag['release_count'],
-                                        'activate_count': _cdiag['activate_count'],
-                                        'release_idx': _cdiag['release_idx'][:50],
-                                        'activate_idx': _cdiag['activate_idx'][:50],
-                                        'max_violation_lower': _cdiag['max_violation_lower'],
-                                        'max_violation_upper': _cdiag['max_violation_upper'],
-                                        'amax': float(_amax_c) if np.isfinite(_amax_c) else 'inf',
-                                        'blocker_idx': int(_blk_c) if _blk_c is not None else -1,
-                                        'eta_reduced': float(_diag['backward_error_eta'])})
+            _corr_record = {'iteration': it, 'event': 'correction',
+                            'corr': _corr, 'factorization_attempt': int(linear_solves[0]),
+                            'active_before': int(len(_act_idx)),
+                            'active_after': int(len(_new_act)),
+                            'active_before_sha256': active_set_digest(_act_idx),
+                            'active_after_sha256': active_set_digest(_new_act),
+                            'changed_rows_sha256': changed_rows_digest(
+                                _cdiag['release_idx'], _cdiag['activate_idx']),
+                            'release_count': _cdiag['release_count'],
+                            'activate_count': _cdiag['activate_count'],
+                            'release_idx': _cdiag['release_idx'][:50],
+                            'activate_idx': _cdiag['activate_idx'][:50],
+                            'max_violation_lower': _cdiag['max_violation_lower'],
+                            'max_violation_upper': _cdiag['max_violation_upper'],
+                            'amax': float(_amax_c) if np.isfinite(_amax_c) else 'inf',
+                            'blocker_idx': int(_blk_c) if _blk_c is not None else -1,
+                            'eta_reduced': float(_diag['backward_error_eta']),
+                            'exact_switch_consistent_before': bool(_cons_ok)}
+            out['newton_trace'].append(_corr_record)
             if _cdiag['changed']:
                 _act_idx = _new_act
-                # R36A-02: reconstruct from COMPLETE updated membership
-                # (strict-active + exact-switch-active + fixed), shared helper.
                 _dd_A, _act_mask = reconstruct_prescribed_increments(
                     x[nf:nf + npd], _z, lower, upper, fixed, _act_idx)
-                out['newton_trace'][-1]['active_set_sha256'] = hashlib.sha256(
-                    np.asarray(_act_idx, dtype='<i8').tobytes()).hexdigest()
-                out['newton_trace'][-1]['changed_rows_sha256'] = hashlib.sha256(
-                    (np.array(_cdiag['release_idx'], dtype='<i8').tobytes()
-                     + np.array(_cdiag['activate_idx'], dtype='<i8').tobytes())).hexdigest()
                 continue
-            if _amax_c > 0.0 or _amax_c == np.inf:
+            if feasible_step_is_valid(_amax_c):
                 _resolved = True
+                _corr_record['terminal_reason'] = 'consistent_positive_step'
                 break
             # Zero-blocking at _blk_c: admissible only at an exact switch.
+            # Use the SAME complete-membership reconstruction as every other
+            # membership change; never patch a single prescribed increment.
             _at_lo_sw, _at_up_sw = exact_switch_active_move(_z, x[nf:nf + npd], x[nf + npd:nf + 2 * npd], lower, upper, fixed)
             if _blk_c is not None and _blk_c >= 0 and (_at_lo_sw[_blk_c] or _at_up_sw[_blk_c]):
                 if _blk_c in _act_idx:
+                    _corr_record['terminal_reason'] = 'zero_blocker_already_active'
                     newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; save(); break
+                _act_before_zero = _act_idx.copy()
                 _act_idx = np.sort(np.append(_act_idx, _blk_c))
-                if _at_lo_sw[_blk_c]:
-                    _dd_A = _dd_A.copy(); _dd_A[_blk_c] = lower[_blk_c] - x[nf + _blk_c]
-                else:
-                    _dd_A = _dd_A.copy(); _dd_A[_blk_c] = upper[_blk_c] - x[nf + _blk_c]
+                _dd_A, _act_mask = reconstruct_prescribed_increments(
+                    x[nf:nf + npd], _z, lower, upper, fixed, _act_idx)
+                _corr_record.update({
+                    'zero_blocking_activation_idx': int(_blk_c),
+                    'zero_blocking_active_before_sha256': active_set_digest(_act_before_zero),
+                    'zero_blocking_active_after_sha256': active_set_digest(_act_idx),
+                    'zero_blocking_changed_rows_sha256': changed_rows_digest([], [_blk_c]),
+                    'terminal_reason': 'zero_blocking_exact_switch_activation'})
                 continue
             newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
             out['newton_trace'].append({'iteration': it, 'event': 'interior_blocker_unresolved',

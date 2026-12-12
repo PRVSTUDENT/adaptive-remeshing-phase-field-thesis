@@ -14,6 +14,8 @@ Reduced system:
 Sparse submatrices use genuine Cartesian slicing, never paired advanced
 indexing.
 """
+import hashlib
+
 import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import factorized
@@ -217,22 +219,71 @@ def reconstruct_prescribed_increments(d, z, lower, upper, fixed, active_idx):
     for EVERY retained active row -- strict-active (z<lower / z>upper),
     exact-switch-active (z==bound) and fixed rows -- using the complete
     updated membership, never exact-switch masks alone. Returns
-    (dd_A_full, active_mask). Asserts every active row falls in exactly
-    one prescribed category and strict/fixed rows remain active."""
+    (dd_A_full, active_mask). Enforces fail-closed membership invariants:
+    every active row has exactly one prescribed category, every fixed and
+    strictly active row is present, and no strict-interior row is active."""
     d = np.asarray(d, dtype=float); z = np.asarray(z, dtype=float)
     lower = np.asarray(lower, dtype=float); upper = np.asarray(upper, dtype=float)
     fx = np.asarray(fixed, dtype=bool)
+    if z.ndim != 1 or d.shape != z.shape or lower.shape != z.shape or upper.shape != z.shape or fx.shape != z.shape:
+        raise ValueError('invalid reconstruction shapes')
+    if not (np.all(np.isfinite(d)) and np.all(np.isfinite(z))
+            and np.all(np.isfinite(lower)) and np.all(np.isfinite(upper))
+            and np.all(lower <= upper)):
+        raise ValueError('nonfinite or invalid reconstruction bounds/state')
+    act_idx = np.asarray(active_idx, dtype=int)
+    if act_idx.ndim != 1 or np.any(act_idx < 0) or np.any(act_idx >= z.size):
+        raise ValueError('invalid active indices')
+    if len(np.unique(act_idx)) != len(act_idx):
+        raise ValueError('duplicate active indices')
     act_mask = np.zeros(z.shape, dtype=bool)
-    act_mask[np.asarray(active_idx, dtype=int)] = True
+    act_mask[act_idx] = True
     active_lower = act_mask & (~fx) & (z <= lower)
     active_upper = act_mask & (~fx) & (z >= upper)
+    strict_lower = (~fx) & (z < lower)
+    strict_upper = (~fx) & (z > upper)
+    strict_interior = (~fx) & (z > lower) & (z < upper)
+    if np.any(strict_lower & ~act_mask):
+        raise ValueError('strict lower-active row omitted from membership')
+    if np.any(strict_upper & ~act_mask):
+        raise ValueError('strict upper-active row omitted from membership')
+    if np.any(fx & ~act_mask):
+        raise ValueError('fixed row omitted from membership')
+    if np.any(strict_interior & act_mask):
+        raise ValueError('strict interior row illegally active')
+    category_count = active_lower.astype(int) + active_upper.astype(int) + fx.astype(int)
+    if np.any(act_mask & (category_count != 1)):
+        raise ValueError('active row without exactly one prescribed category')
     dd = prescribed_damage_increments(d, lower, upper, active_lower, active_upper, fx)
-    # Every active row classified exactly once (lower/upper/fixed disjoint
-    # by construction for valid z regimes; assert for safety):
-    covered = active_lower | active_upper | fx
-    assert np.all(act_mask <= covered), 'active row without prescribed category'
-    assert np.all(fx <= act_mask) or True  # fixed retained by caller membership
+    if not np.all(np.isfinite(dd)):
+        raise ValueError('nonfinite prescribed damage increments')
     return dd, act_mask
+
+
+def active_set_digest(active_idx):
+    """Deterministic full-membership digest for one correction record."""
+    idx = np.asarray(active_idx, dtype='<i8')
+    return hashlib.sha256(idx.tobytes()).hexdigest()
+
+
+def changed_rows_digest(release_idx, activate_idx):
+    """Deterministic digest over the complete changed-row sets."""
+    rel = np.asarray(release_idx, dtype='<i8')
+    act = np.asarray(activate_idx, dtype='<i8')
+    return hashlib.sha256(rel.tobytes() + b'|' + act.tobytes()).hexdigest()
+
+
+def initial_active_membership(z, lower, upper, fixed):
+    """Production Stage C initialization membership: strict projection
+    branches (codes 1/2) plus fixed rows; exact switches start inactive."""
+    z = np.asarray(z, dtype=float); lower = np.asarray(lower, dtype=float)
+    upper = np.asarray(upper, dtype=float); fx = np.asarray(fixed, dtype=bool)
+    return np.flatnonzero(fx | ((~fx) & ((z < lower) | (z > upper))))
+
+
+def feasible_step_is_valid(amax):
+    """Finite-step policy: only positive finite values or +inf are valid."""
+    return bool(np.isfinite(amax) and amax > 0.0 or amax == np.inf)
 
 
 def feasible_step_length(d, dd, lower, upper):
