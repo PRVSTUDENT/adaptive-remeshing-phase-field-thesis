@@ -1,0 +1,35 @@
+{
+  "record_type": "OP044_INTERPRETATION_ADDENDUM",
+  "supersedes_interpretations_in": "METHOD_C_CASE3_OP044_TOLERANCE_ASSESSMENT.json (original preserved unchanged)",
+  "decision_b_review": "HND-METHODC-CASE3-044-TOLERANCE-ASSESSMENT-20261212-001 APPROVE with corrections",
+  "corrections": [
+    {
+      "id": "R44B-01",
+      "correction": "model_residual_inf=0.024975819699418325 is UNSCALED (computed from original J,F in trust_region_step diagnostics). The scaled quantities are the internal TRF/LSMR solve variables and scaled optimality (2.8347855117065725e17). Ratio to initial unscaled residual ≈2.4976e8. The full inexact direction is therefore a very poor correction despite negative local slopes."
+    },
+    {
+      "id": "R44B-02",
+      "correction": "Withdrawn: the claim that the projection residual essentially equals the displacement-increment effect. P(d,lambda)=clip(d+lambda,L,U)-d has zero displacement derivative at fixed d/lambda/bounds; Stage C reconstructs clipped donor damage + copied donor multipliers + mechanically re-equilibrated displacement. Any displacement influence is indirect via coupled d/lambda evolution. The donor-inherited complementarity hypothesis requires the donor-vs-initial projection comparison in the successor.",
+      "successor_requirement": "Record projection residual separately for (a) raw donor d/lambda, (b) clipped donor d + copied lambda, (c) mechanically re-equilibrated initial state, at the same evaluated state."
+    },
+    {
+      "id": "R44B-07",
+      "clarification": "Zero accepted Stage C updates does not imply reconstructed fields equal raw donor: damage change vs raw donor max +1.8816059821347153e-12 (clipping), vs clipped donor exactly 0; trial-history change vs H15 max +1.490317345087533e-7; committed H15 immutable=true. Distinguish clipping / trial reconstruction / committed preservation / accepted updates."
+    }
+  ],
+  "donor_reference_authentication": {
+    "source": "Bound immutable input production_1427568_prebound_scientific_audit.json (sha256 193E34C31F5EBEE70A1669938C5A3707382C1EABB471E1F98B7C0BC60CEFA7C3), increments[-1] = donor increment 15",
+    "rf2_recon_kN": 3.0633873227723365,
+    "rf2_dat_kN": 3.0633873,
+    "rf2_odb_kN": 3.063387393951416,
+    "e_total_audit_kNmm": 0.08574049906635117,
+    "u2_total_mm": 0.04625080946092959,
+    "note": "Endpoint trapezoidal work in the existing diagnostic is an endpoint estimate, NOT a fully established path-integrated work measurement (R44B-04)."
+  },
+  "exact_forward_target_status": {
+    "increment16_target_u2_mm": 0.04625080951092959,
+    "increment17_target_registered_in_searched_evidence": false,
+    "disposition": "STOP CONDITION (R44B next_instruction): no exact meaningful forward displacement target is authenticated in the searched repository evidence. It must be registered from the authenticated loading schedule with explicit owner authorization before any Op045 release can be approved. No target is invented here."
+  },
+  "successor_disposition": "Prepare Op045 tolerance-sensitivity release ONLY with: isolated experimental 1e-10 gate (global THR untouched), donor projection decomposition, repeatability protocol (no adaptive increase), existing Stage D force/energy audit vs references above, exact registered forward target, fresh owner authorization + Decision A. Until the forward target is authenticated, the defensible disposition is FREEZE with Method C OPEN after archiving this addendum."
+}
