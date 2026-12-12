@@ -409,7 +409,7 @@ def test_OP053_safeguard_not_triggered_on_descent_and_disabled_by_default():
         assert np.allclose(p0, p1)
 
 
-def _op053_fallback_call(monkeypatch, max_evals=None, deadline=None):
+def _op053_fallback_call(monkeypatch, max_evals=None, deadline=None, on_primary_return=None):
     # RELEASE3 (R2-06): transformed-coordinate manufactured ascent.
     # The helper computes D internally from J_free column norms; mirror it
     # here so the mocked lsq_linear returns y_bad = p_bad/D (transformed),
@@ -436,6 +436,8 @@ def _op053_fallback_call(monkeypatch, max_evals=None, deadline=None):
     def _fake(*a, **k):
         r = _R(); r.x = y_bad.copy(); r.status = 0; r.success = True
         r.cost = 0.5 * float(F @ F); r.optimality = 0.0; r.niter = 0
+        if on_primary_return is not None:
+            on_primary_return()
         return r
     monkeypatch.setattr(_so, 'lsq_linear', _fake)
     if max_evals is not None:
@@ -471,20 +473,21 @@ def test_OP053R4_fallback_budget_and_deadline_fail_closed(monkeypatch):
         _op053_fallback_call(monkeypatch, max_evals=1)
     _snap = _ei.value.counter_snapshot
     assert _snap['completed'] <= 1 and _snap['max_evals'] == 1
-    # Late expiry (R4-02, deterministic): fake solver advances the helper's
-    # monotonic clocks past the deadline at its return boundary.
-    import scripts.validation.reduced_space_pdas_newton as _M2
-    _real_mono = _t.monotonic
-    _state = {'n': 0}
-    def _fake_mono():
-        _state['n'] += 1
-        return _real_mono() + (100.0 if _state['n'] > 40 else 0.0)
-    monkeypatch.setattr(_t, 'monotonic', _fake_mono)
+    # Late expiry (R5-01, deterministic callback-controlled clock):
+    # entry at 1000 < deadline 1010; mock solver jumps clock to 1100 just
+    # before returning, so the post-primary final check must reject.
+    _clock = {'now': 1000.0}
+    _called = {'primary': False}
+    def _advance():
+        assert _clock['now'] < 1010.0
+        _called['primary'] = True
+        _clock['now'] = 1100.0
+    monkeypatch.setattr(_t, 'monotonic', lambda: _clock['now'])
     with pytest.raises(SubproblemWorkLimitExceeded) as _ei2:
-        _op053_fallback_call(monkeypatch, deadline=_real_mono() + 10.0)
-    assert _ei2.value.counter_snapshot['completed'] >= 0
-    monkeypatch.setattr(_t, 'monotonic', _real_mono)
-    _M2.time.monotonic = _real_mono
+        _op053_fallback_call(monkeypatch, deadline=1010.0, on_primary_return=_advance)
+    assert _called['primary'] is True
+    assert 'returned after cooperative deadline' in str(_ei2.value)
+    assert _ei2.value.counter_snapshot['completed'] == 0
     with pytest.raises(SubproblemWorkLimitExceeded):
         _op053_fallback_call(monkeypatch, deadline=_t.monotonic() - 1.0)
 
