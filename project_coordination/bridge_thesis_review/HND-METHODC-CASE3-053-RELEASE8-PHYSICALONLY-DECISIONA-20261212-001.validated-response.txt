@@ -1,0 +1,500 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "8305dee6a815229101c1391d2e4387685238d07b",
+  "additional_evidence_commit": "b330e2951927be0b1b3fd5ff5a8efb98848138e3",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE ONE CONDITIONAL PHYSICAL-ONLY RELEASE8 EXPERIMENT WITH ZERO QUALIFICATION REPETITIONS. Independent GitHub inspection confirms that the RELEASE7 qualification output has now been archived, recording 35 passed in 1.45 seconds. The repository comparison establishes that no numerical implementation or qualification tests changed after the RELEASE7 terminal record. The previously identified operation-definition commit mismatch is corrected. Reusing the existing qualification is scientifically reasonable provided exact runtime provenance is established. However, the actual controller, driver, manifest and owner authorization still identify RELEASE7 rather than RELEASE8. The general owner goahead reported in the handoff does not independently establish a fresh operation-specific authorization. This approval therefore permits minimal identity-only preparation and exactly one contingent physical experiment after all mandatory authorization, provenance, accounting and controller checks pass. No additional independent Decision A is necessary for the expressly permitted identity-only reconciliation. Do not execute under the currently inspected RELEASE7 bindings.",
+  "decision_separation": {
+    "A": {
+      "status": "APPROVE",
+      "scope": "CONDITIONAL_RELEASE8_PHYSICAL_ONLY_SUCCESSOR",
+      "qualification_result_reuse_approved": true,
+      "qualification_result_reuse_conditions": [
+        "Preserve the existing RELEASE7 qualification output.",
+        "Verify exact full SHA-256 values for the executed qualification test files and numerical source files.",
+        "Demonstrate that RELEASE8 changes only execution identity, authorization and reservation metadata.",
+        "Verify that the corrected deterministic deadline regression remains unchanged.",
+        "Do not repeat pytest."
+      ],
+      "qualification_invocations_authorized": 0,
+      "physical_attempts_conditionally_authorized": 1,
+      "physical_attempt_wall_limit_seconds": 1800,
+      "physical_launch_currently_ready": false,
+      "additional_abaqus_invocations_authorized": 0,
+      "additional_pbs_submissions_authorized": 0,
+      "automatic_retry_authorized": false,
+      "mandatory_prerequisites": [
+        "Obtain or recover explicit owner authorization for the physical-only RELEASE8 successor.",
+        "Bind the new owner authorization to this exact Decision A correlation.",
+        "Archive this approval and compute its actual archive SHA-256.",
+        "Reconcile the existing driver, wrapper, manifest, operation definition and authorization identities to RELEASE8.",
+        "Establish a unique successor transaction and unconsumed reservation without replaying RELEASE7.",
+        "Publish exact qualification provenance and launch accounting.",
+        "Verify the controller's actual authorization and identity predicates through read-only inspection.",
+        "Complete the existing read-only prelaunch checks successfully.",
+        "Verify exclusive execution ownership and absence of conflicting active physical processes.",
+        "Respect the registered December 13 research freeze."
+      ],
+      "additional_decision_a_required_after_permitted_binding_preparation": false,
+      "condition_failure_policy": "STOP_WITHOUT_LAUNCH"
+    },
+    "B": {
+      "status": "NOT_REQUESTED",
+      "scientific_acceptance": false,
+      "qualification_classification": "RECORDED_PASS_CORROBORATED_BY_ARCHIVED_OUTPUT",
+      "physical_scientific_status": "NO_EVIDENCE",
+      "reason": "The existing qualification supports software readiness only. No physical Op053 experiment has yet evaluated the descent safeguard on the actual coupled fracture problem."
+    },
+    "C": {
+      "status": "NOT_REQUESTED",
+      "completion_accepted": false,
+      "master_goal_status": "OPEN",
+      "reason": "Meaningful forward coupled equilibrium, verified crack growth after transfer and multiple incremental adaptive remeshing cycles remain outstanding."
+    }
+  },
+  "evidence": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "inspection_method": "Independent read-only GitHub connector inspection of commit-pinned files, source code and commit comparisons.",
+    "qualification_output": {
+      "status": "DIRECTLY_VERIFIED_ARCHIVED_OUTPUT",
+      "commit": "b330e2951927be0b1b3fd5ff5a8efb98848138e3",
+      "path": "project_coordination/bridge_thesis_review/OP053_RELEASE7_QUALIFICATION_OUTPUT_20261212.txt",
+      "git_blob_sha": "4ff287bf737039f7d18f85ab2ce521e56bf4629d",
+      "observed_summary": "35 passed in 1.45s",
+      "observed_progress": "100%",
+      "reported_exit_code": 0,
+      "reported_failures": 0,
+      "reported_skips": 0,
+      "sha256_prefix_reported": "DF3D2D9E",
+      "sha256_independently_recomputed": false,
+      "independent_pytest_execution": false,
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b330e2951927be0b1b3fd5ff5a8efb98848138e3/project_coordination/bridge_thesis_review/OP053_RELEASE7_QUALIFICATION_OUTPUT_20261212.txt"
+    },
+    "release8_request": {
+      "status": "DIRECTLY_VERIFIED_REPOSITORY_REQUEST",
+      "commit": "b330e2951927be0b1b3fd5ff5a8efb98848138e3",
+      "path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001.request-draft.json",
+      "git_blob_sha": "f4a1ed5b010b4c74b0371109d152f1d7314700ce",
+      "request_identity_matches": true
+    },
+    "post_terminal_commit_comparison": {
+      "status": "DIRECTLY_VERIFIED",
+      "base": "8305dee6a815229101c1391d2e4387685238d07b",
+      "head": "b330e2951927be0b1b3fd5ff5a8efb98848138e3",
+      "commits_ahead": 2,
+      "commits_behind": 0,
+      "changed_files": 4,
+      "numerical_source_files_changed": 0,
+      "qualification_test_files_changed": 0,
+      "changed_paths": [
+        "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-053-RELEASE7-DECISIONB-20261212-001.request-draft.json",
+        "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-053-RELEASE7-DECISIONB-20261212-001.validated-response.txt",
+        "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001.request-draft.json",
+        "project_coordination/bridge_thesis_review/OP053_RELEASE7_QUALIFICATION_OUTPUT_20261212.txt"
+      ],
+      "interpretation": "Only evidence and review records were added. There is no post-terminal numerical change requiring a new qualification on this basis."
+    },
+    "verified_source_blobs": [
+      {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "git_blob_sha": "e0f7627b2fb6744463fcc8a6d7d441cb6755f57a",
+        "matches_previously_reviewed_release6_helper": true,
+        "declared_sha256": "3E9A304A5355A9A908D03B5B30F0B258B64C47311A5F0743D271754CEBBE9FD1"
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "git_blob_sha": "91af20c8b0dbc909118a74c885c8fa45b0490f38",
+        "declared_sha256": "5F5A6B499BAF273DC4034B87C15CA7C6C6F51C14FF2CBCA6AFA0FAA3E2C1A6D1",
+        "current_review_identity_line": 1321,
+        "current_review_identity": "HND-METHODC-CASE3-053-RELEASE7-DECISIONA-20261212-001"
+      },
+      {
+        "path": "tests/unit/test_operation_047_tolerance_gate.py",
+        "git_blob_sha": "0c69d1c65da62eaa2bbbccda51d3998254f6d343",
+        "reported_sha256_prefix": "AE689F4A"
+      },
+      {
+        "path": "tests/unit/test_operation_047_integration.py",
+        "git_blob_sha": "3926f64264815f10294e2c84c113b65e1c0530cc",
+        "reported_sha256_prefix": "BCC0A265"
+      },
+      {
+        "path": "tests/unit/test_operation_038_trust_region.py",
+        "git_blob_sha": "20132a46e652a8e387358a77eb5f198d70cb8c67",
+        "reported_sha256_prefix": "63418299",
+        "verified_deadline_assertion_line": 494,
+        "verified_deadline_assertion": "assert _ei2.value.counter_snapshot['completed'] == 1",
+        "verified_budget_assertion_line": 475,
+        "verified_budget_assertion": "assert _snap['completed'] <= 1 and _snap['max_evals'] == 1"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "git_blob_sha": "f5a5cf39f69c64e136a2e8169e482879368b5482",
+        "current_bound053_review_identity_line": 376,
+        "current_bound053_review_identity": "HND-METHODC-CASE3-053-RELEASE7-DECISIONA-20261212-001"
+      }
+    ],
+    "operation_definition": {
+      "status": "DIRECTLY_VERIFIED",
+      "commit": "8305dee6a815229101c1391d2e4387685238d07b",
+      "path": "project_coordination/operation_definitions/method_c_case3_local_stagec_20261212_053.json",
+      "git_blob_sha": "8b73cd3b062323e8bfe283018853d576ac9a3333",
+      "commit_sha": "5faeeac887b107ea03e3a6697001aaa8f4c08fda",
+      "source_commit": "5faeeac887b107ea03e3a6697001aaa8f4c08fda",
+      "commit_pin_matches_existing_release7_manifest": true,
+      "review_handoff_id": "HND-METHODC-CASE3-053-RELEASE7-DECISIONA-20261212-001",
+      "release8_identity_bound": false
+    },
+    "existing_controller_binding": {
+      "status": "DIRECTLY_VERIFIED_SOURCE",
+      "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "bound053": {
+        "operation": "method_c_case3_local_stagec_20261212_053",
+        "review": "HND-METHODC-CASE3-053-RELEASE7-DECISIONA-20261212-001",
+        "commit": "5faeeac887b107ea03e3a6697001aaa8f4c08fda",
+        "source": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+        "manifest_sha256": "DC2317F3EA58A2DBEF2A9E949DD6A2C1CCDB3A34AA2949AFD2C06D198912BB17",
+        "approval_sha256": "D84196977E3E3B9E04883A8C9B8F3274348CFE0CB07287A62BB5720A08A45CB3",
+        "commit_field": "corrected_package_commit"
+      },
+      "actual_identity_checks": {
+        "operation_definition_lookup_lines": "705-714",
+        "definition_commit_check_lines": "715-724",
+        "review_handoff_check_lines": "726-733",
+        "read_only_prelaunch_branch_lines": "1171-1198",
+        "important_distinction": "ReadOnlyPrelaunch verifies runtime source and immutable input hashes and returns without invoking the downstream core identity gate. Therefore ReadOnlyPrelaunch PASS alone cannot prove that Test-CommitMatch or the review handoff comparison will pass."
+      }
+    },
+    "owner_authorization": {
+      "status": "DIRECTLY_VERIFIED_EXISTING_RELEASE7_DOCUMENT",
+      "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_053_OPTIONB.json",
+      "git_blob_sha": "9a3d29c18cfee9e132589462b353c05157326aff",
+      "authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-053-OPTIONB-019",
+      "bound_review": "HND-METHODC-CASE3-053-RELEASE7-DECISIONA-20261212-001",
+      "reported_release8_owner_goahead": "REPORTED_ONLY",
+      "fresh_release8_specific_authorization_verified": false,
+      "previous_authorization_reuse_allowed": false,
+      "cryptographically_authenticated_review": false,
+      "required_new_provenance_label": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW"
+    }
+  },
+  "findings": [
+    {
+      "id": "R8A-01",
+      "severity": "MAJOR",
+      "status": "RESOLVED_FOR_CONDITIONAL_QUALIFICATION_REUSE",
+      "title": "Qualification output is now available",
+      "detail": "The archived output independently corroborates the recorded 35-test pass. Repository comparison shows no subsequent changes to numerical source or qualification tests. Repetition of the qualification solely because execution metadata must be rebound is not scientifically justified.",
+      "blocking": false,
+      "required_action": "Preserve the existing output and verify its full hash and exact executed source/test bindings before physical execution."
+    },
+    {
+      "id": "R8A-02",
+      "severity": "CRITICAL",
+      "status": "MANDATORY_PRELAUNCH_RECONCILIATION",
+      "title": "Current execution artifacts still bind RELEASE7",
+      "detail": "The corrected operation definition has the appropriate RELEASE7 package pin, but the driver at line 1321, wrapper bound053 at line 376, existing manifest and owner authorization remain tied to the previous RELEASE7 handoff. The new RELEASE8 request does not itself change these artifacts.",
+      "blocking_before_launch": true,
+      "required_action": "Perform identity-only reconciliation to HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001. Preserve the existing numerical package and original historical records."
+    },
+    {
+      "id": "R8A-03",
+      "severity": "CRITICAL",
+      "status": "OWNER_AUTHORIZATION_REQUIRED_BEFORE_LAUNCH",
+      "title": "Fresh physical-only owner permission is not independently established",
+      "detail": "The inspected owner authorization expressly prohibits reuse of the previous authorization and another physical attempt. The reported general instruction to continue the thesis cannot substitute for an explicit new operation-specific authorization.",
+      "blocking_before_launch": true,
+      "required_action": "Recover or obtain an explicit owner-controlled authorization covering exactly one RELEASE8 physical-only attempt, zero qualification repetitions and the unchanged numerical contract. Bind the new authorization to this approval. This review does not itself impersonate or replace the owner."
+    },
+    {
+      "id": "R8A-04",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED_CONTROLLER_LIMITATION",
+      "title": "Prevent another misleading prelaunch PASS",
+      "detail": "Independent source inspection confirms that the read-only prelaunch branch returns before the downstream operation-definition commit and review handoff identity comparisons. The earlier mismatch was therefore not excluded by the successful file-hash checks.",
+      "blocking_before_launch": true,
+      "required_action": "Perform an explicit read-only cross-artifact identity comparison using the actual existing controller predicates. Do not rewrite or weaken the controller."
+    },
+    {
+      "id": "R8A-05",
+      "severity": "MAJOR",
+      "status": "EXECUTED_PROVENANCE_REQUIRES_FULL_HASHES",
+      "title": "Hash prefixes are insufficient for exact runtime provenance",
+      "detail": "The request supplies several truncated qualification SHA-256 values. Git blob identities are independently established for the inspected files, but these do not substitute for the full runtime file SHA-256 values.",
+      "blocking_before_launch": true,
+      "required_action": "Publish full 64-character hashes for the existing executed qualification files and runtime sources. Verify the canonical workspace against them. Document any permitted driver identity-only difference explicitly. Do not represent a newly computed current-file hash as a historical executed-file hash without evidence."
+    },
+    {
+      "id": "R8A-06",
+      "severity": "MAJOR",
+      "status": "ACCOUNTING_RECONCILIATION_REQUIRED",
+      "title": "Preserve once-only execution accounting",
+      "detail": "The supplied handoff does not provide a complete reconciled ledger distinguishing prior process launches, test case counts, qualification invocations, controller attempts and actual physical experiments.",
+      "blocking_before_launch": true,
+      "required_action": "Append a concise exact ledger from available existing records. Preserve consumed RELEASE7 qualification permission and its failed controller attempt. Record any genuinely unavailable historical detail as missing rather than inventing counts. Resolve any ambiguity affecting the new execution allowance."
+    },
+    {
+      "id": "R8A-07",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "UNRESOLVED",
+      "title": "Actual physical effectiveness of the Cauchy safeguard remains untested",
+      "detail": "The RELEASE7 controller rejection occurred before numerical assembly. The scientific question remains whether one feasible projected-gradient fallback can restore descent and overcome the Op052 third-direction failure.",
+      "blocking": false,
+      "required_action": "Execute the single contingent experiment under the preserved numerical configuration after all mandatory prerequisites pass. Do not introduce further numerical methods before obtaining its terminal result."
+    }
+  ],
+  "authorized_preparation_scope": {
+    "maximum_wall_seconds": 600,
+    "maximum_qualification_invocations": 0,
+    "maximum_physical_attempts_during_preparation": 0,
+    "maximum_assemblies_during_preparation": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "numerical_algorithm_changes": 0,
+    "qualification_test_changes": 0,
+    "permitted_changes": [
+      "Bind the driver review identity literal to the exact RELEASE8 correlation.",
+      "Reconcile existing wrapper release-binding metadata.",
+      "Create or reconcile the RELEASE8 release manifest and operation definition.",
+      "Archive this approval and bind its actual SHA-256.",
+      "Record fresh explicit owner authorization.",
+      "Bind the existing passing qualification evidence and full provenance.",
+      "Establish a new unique attempt identity, isolated output location and nonconflicting reservation using the existing supported execution mechanism.",
+      "Append launch accounting and read-only identity verification evidence."
+    ],
+    "forbidden_changes": [
+      "Changes to residual or Jacobian assembly.",
+      "Changes to the numerical descent safeguard.",
+      "Changes to scaling, globalization or predictor algorithms.",
+      "Changes to physical acceptance criteria.",
+      "Changes to test assertions.",
+      "Changes that bypass or weaken authorization or identity predicates.",
+      "Generalized controller development.",
+      "Watchdog development or watchdog-initiated execution.",
+      "Replay or relabeling of consumed RELEASE7 authorization."
+    ]
+  },
+  "mandatory_prelaunch_identity_matrix": {
+    "expected_review_handoff_id": "HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001",
+    "preserved_qualified_package_commit": "5faeeac887b107ea03e3a6697001aaa8f4c08fda",
+    "preserved_numerical_base_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "required_checks": [
+      {
+        "check": "DEFINITION_COMMIT_MATCH",
+        "condition": "Registered operation-definition commit_sha and source_commit agree with the manifest source_commit and the applicable corrected package pin, consistent with the controller Test-CommitMatch predicate."
+      },
+      {
+        "check": "WRAPPER_PACKAGE_MATCH",
+        "condition": "Existing wrapper bound053 Commit and Source fields agree with their respective manifest package and numerical base identities. Do not conflate these two identities."
+      },
+      {
+        "check": "REVIEW_IDENTITY_MATCH",
+        "condition": "Driver token mapping, wrapper Review, operation definition, manifest review_handoff_id, MODE1_REVIEW_HANDOFF_ID, fresh owner authorization and archived Decision A identify this exact RELEASE8 correlation."
+      },
+      {
+        "check": "APPROVAL_ARCHIVE_MATCH",
+        "condition": "The actual archived RELEASE8 response hash agrees with the wrapper approval binding. Do not reuse the RELEASE7 archive hash."
+      },
+      {
+        "check": "MANIFEST_HASH_MATCH",
+        "condition": "The actual final manifest SHA-256 agrees with the wrapper and fresh owner authorization bindings."
+      },
+      {
+        "check": "QUALIFICATION_REUSE_MATCH",
+        "condition": "The existing 35/35 qualification result applies to unchanged numerical code and tests. The only permitted driver difference is the exact review identity binding."
+      },
+      {
+        "check": "IMMUTABLE_INPUT_MATCH",
+        "condition": "All nine immutable input hashes and required runtime source hashes pass verification in the canonical workspace."
+      },
+      {
+        "check": "RESERVATION_UNIQUE",
+        "condition": "The new physical attempt has an unused, nonconflicting execution identity and reservation. Previous reservations, responses and terminal records remain preserved."
+      },
+      {
+        "check": "OWNER_SCOPE_VALID",
+        "condition": "Fresh explicit owner authorization covers exactly one physical-only RELEASE8 experiment, zero pytest repetitions, unchanged numerical limits and valid expiry."
+      },
+      {
+        "check": "EXCLUSIVE_OWNERSHIP",
+        "condition": "No conflicting physical process, reservation owner or bridge consumer can initiate a duplicate experiment."
+      }
+    ],
+    "completion_rule": "ALL_CHECKS_MUST_PASS_BEFORE_LAUNCH",
+    "read_only_prelaunch_alone_sufficient": false,
+    "automatic_repair_after_launch_failure": false
+  },
+  "authorized_numerical_contract": {
+    "operation": "Operation 053 RELEASE8 physical-only successor",
+    "qualification_source": "RELEASE7_RECORDED_PASS_35_OF_35",
+    "maximum_new_qualification_invocations": 0,
+    "maximum_new_physical_attempts": 1,
+    "donor_job": 1427568,
+    "donor_step": 3,
+    "donor_increment": 15,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04635080946092959,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_residual_threshold": 1e-12,
+    "intermediate_residual_threshold": 1e-11,
+    "isolated_experimental_threshold": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "repeatability_evaluations": 3,
+    "all_repeatability_evaluations_must_pass": true,
+    "audit_time_residual_pass_required": true,
+    "physical_audit_required": true,
+    "historical_acceptance_required_before_forward": true,
+    "committed_H15_immutable": true,
+    "rollback_on_rejection": true,
+    "maximum_attempted_load_states": 2,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "trf_max_iter": 10,
+    "trf_tol": 1e-8,
+    "lsmr_maxiter": 100,
+    "lsmr_tol": 1e-6,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_subproblem_seconds": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "physical_attempt_wall_limit_seconds": 1800,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_cutbacks": false,
+    "automatic_retries": false,
+    "global_tolerance_relaxation": false,
+    "external_work_evidence_complete": false,
+    "preserved_numerical_components": [
+      "Successful fixed-damage forward mechanical predictor.",
+      "Operation 051 model-aware globalization.",
+      "Operation 052 objective-preserving positive diagonal column scaling.",
+      "Operation 053 bounded feasible projected-gradient Cauchy fallback.",
+      "Shared work accounting and deadline checks.",
+      "Primary and fallback selected-model and true directional descent requirements.",
+      "Actual nonlinear Armijo acceptance and physical validation."
+    ]
+  },
+  "scientific_acceptance_conditions": {
+    "historical_state": [
+      "Reproduce the historical experimental equilibrium.",
+      "Pass all three repeatability evaluations.",
+      "Pass the audit-time residual gate.",
+      "Pass the existing physical audit.",
+      "Preserve committed H15."
+    ],
+    "forward_state": [
+      "Reach the exact prescribed forward displacement endpoint.",
+      "Achieve coupled mechanical, phase, projection and combined residual acceptance under the unchanged applicable classification.",
+      "Pass all repeatability evaluations and audit-time residual checks.",
+      "Pass the preserved physical audit and irreversibility requirements.",
+      "Record reaction force, elastic energy, fracture energy and total energy.",
+      "Report incomplete external-work evidence explicitly.",
+      "Never classify an experimental 1e-10 passage as strict 1e-12 production convergence."
+    ],
+    "crack_propagation": [
+      "Report actual authenticated damage-field and crack geometry differences.",
+      "Do not infer crack growth merely from increasing prescribed displacement.",
+      "Do not claim completed adaptive remeshing from a single successful forward equilibrium."
+    ],
+    "rejection_policy": "Preserve rejected numerical evidence, roll back to the protected committed state and terminate without automatic retry or cutback."
+  },
+  "required_terminal_evidence": {
+    "execution": [
+      "Exact RELEASE8 correlation and attempt identities.",
+      "Fresh owner authorization and actual approval archive hash.",
+      "Final manifest and operation-definition identities.",
+      "Complete read-only identity matrix.",
+      "Reused RELEASE7 qualification provenance.",
+      "Controller launch and terminal return status.",
+      "Once-only reservation and process accounting."
+    ],
+    "numerical": [
+      "Historical residuals and three repeatability evaluations.",
+      "Historical audit-time residual and physical audit.",
+      "Forward predictor convergence.",
+      "Primary selected-model slopes and true directional slopes.",
+      "Fallback trigger reasons, projected-gradient information and feasibility bounds.",
+      "Fallback direction slopes and returned direction source.",
+      "Number of eligible safeguard triggers and successful fallbacks.",
+      "Actual nonlinear candidate residuals and merit changes.",
+      "Line-search acceptance and rejection reasons.",
+      "Terminal mechanical, phase, projection and combined residuals.",
+      "Exact termination mechanism.",
+      "Assembly, iteration, operator evaluation and walltime accounting.",
+      "Comparison with Operations 051 and 052."
+    ],
+    "physical": [
+      "Accepted load and displacement, if any.",
+      "Reaction force.",
+      "Elastic energy.",
+      "Fracture energy.",
+      "Total energy.",
+      "Damage irreversibility checks.",
+      "Committed-history preservation.",
+      "Rollback status.",
+      "Authentic crack geometry differences when available.",
+      "Explicit distinction between experimental and production acceptance."
+    ]
+  },
+  "accounting": {
+    "pbs_consumed_reported": 138,
+    "pbs_cap": 142,
+    "pbs_arithmetic_remaining": 4,
+    "additional_pbs_authorized": 0,
+    "release7_qualification_consumed": true,
+    "release7_qualification_passed_recorded": 35,
+    "release7_controller_attempt_consumed_for_review_purposes": true,
+    "release7_actual_physical_experiments_reported": 0,
+    "release8_new_qualification_invocations_authorized": 0,
+    "release8_physical_attempts_conditionally_authorized": 1,
+    "release8_physical_attempts_immediately_authorized_without_prerequisites": 0,
+    "release8_automatic_retry_authorized": false,
+    "cumulative_synthetic_invocations": "RECONCILE_EXISTING_LEDGER_WITHOUT_NEW_QUALIFICATION_EXECUTION"
+  },
+  "review_limitations": {
+    "independent_commit_pinned_source_inspection": true,
+    "independent_git_blob_inspection": true,
+    "independent_post_terminal_commit_comparison": true,
+    "independent_archived_qualification_output_inspection": true,
+    "independent_controller_identity_predicate_inspection": true,
+    "independent_existing_owner_authorization_document_inspection": true,
+    "independent_release8_owner_authorization_verification": false,
+    "independent_full_runtime_hash_recomputation": false,
+    "independent_windows_workspace_inspection": false,
+    "independent_qualification_execution": false,
+    "independent_physical_solver_execution": false,
+    "independent_live_bridge_verification": false,
+    "repository_modified_by_reviewer": false,
+    "canonical_hashes": "Echoed from the supplied transaction.",
+    "review_decision_rationale": "Conditional scientific permission is granted because the archived qualification output and unchanged numerical implementation support qualification reuse. Current execution readiness is not granted because the inspected artifacts still contain RELEASE7 identities and the fresh owner-specific authorization has not been independently established. The expressly permitted identity-only reconciliation can satisfy these prerequisites without another numerical development or qualification cycle."
+  },
+  "next_instruction_to_antigravity": "PROCEED WITH THE SINGLE CONDITIONAL RELEASE8 PHYSICAL-ONLY EXPERIMENT. Do not create another numerical release, repeat qualification or develop additional infrastructure. Within 600 seconds, complete the mandatory minimal binding preparation. Recover or obtain explicit fresh owner authorization for exactly one RELEASE8 physical-only attempt. A general instruction to continue the thesis does not replace that authorization. Archive this exact Decision A response and calculate its actual hash. Bind the existing driver identity literal, wrapper bound053 metadata, manifest, operation definition, owner authorization and qualification reuse record to HND-METHODC-CASE3-053-RELEASE8-PHYSICALONLY-DECISIONA-20261212-001. Preserve all historical RELEASE7 records and never reuse its consumed permission. Publish full qualification provenance and reconcile launch accounting. Preserve the numerical helper and qualification tests unchanged. Establish a unique physical attempt identity and unused reservation through the existing guarded execution mechanism. Explicitly verify the actual controller predicates at Invoke-Mode1LocalStageAB.ps1 lines 705-733; the ReadOnlyPrelaunch branch at lines 1171-1198 does not independently exercise those downstream identity checks. Complete all ten checks in the mandatory_prelaunch_identity_matrix and the existing file-hash prelaunch checks. If every prerequisite passes, execute exactly ONE local physical Stage C experiment within 1800 seconds, without another Decision A or pytest invocation. This approval is conditional and does not permit launching under stale RELEASE7 bindings. Preserve donor job 1427568 Step 3 increment 15, the nine immutable inputs, H15, all residual thresholds, solver budgets and rollback rules. Reproduce historical experimental equilibrium before advancing to U2=0.04635080946092959 mm. Preserve the successful mechanical predictor, Op051 globalization, Op052 column scaling and Op053 bounded Cauchy fallback. Obtain actual numerical and physical evidence instead of further administrative development. Publish the complete terminal result and submit one fresh Decision B for scientific assessment. If any mandatory prerequisite cannot be established, or if the controller or solver rejects the attempt, stop and preserve the evidence without retry. If substantive numerical changes become necessary, this approval no longer applies. Respect the December 13 research freeze. Preserve Method A results, frozen UEL CE8D5EDC and job 1424916. Zero qualification repetitions, zero Abaqus invocations and zero PBS submissions; cumulative PBS remains 138/142.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the existing qualified objective-preserving scaled Gauss-Newton method with one bounded feasible Cauchy safeguard can overcome the Op052 third-direction failure and achieve meaningful forward coupled equilibrium under unchanged acceptance criteria.",
+    "expected_numerical_result": "Complete mandatory identity-only preparation within 600 seconds and, conditional on fresh explicit owner authorization and all provenance and controller checks passing, execute exactly one local Stage C physical experiment within 1800 seconds from immutable donor job 1427568 to the prescribed forward endpoint 0.04635080946092959 mm. Reuse the existing 35/35 qualification with zero pytest repetitions and publish complete terminal scientific evidence for Decision B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": "RELEASE8_DECISION_A_CONDITIONALLY_APPROVED_ONE_PHYSICAL_ONLY_ATTEMPT_ZERO_QUALIFICATION_REPETITIONS_FRESH_OWNER_AUTHORIZATION_AND_EXACT_IDENTITY_BINDINGS_MANDATORY_BEFORE_LAUNCH_MASTER_GOAL_OPEN"
+}
