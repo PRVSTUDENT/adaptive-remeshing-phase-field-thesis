@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE2-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "title": "Decision A RELEASE2: Op053 descent safeguard (counted ops, deadline, feasible/true-slope trigger)",
+  "commit_sha": "9c5fdd0cf4902d7954767a67187bdd495501e234",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether one feasible Cauchy fallback (correctly budgeted) restores descent when scaled GN fails validation (Op052 iter3 slope +8.79e-12) and enables forward convergence.",
+    "expected_numerical_result": "One qualification then contingent durable attempt iff approved; Decision A only.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9c5fdd0cf4902d7954767a67187bdd495501e234/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "CDBC69B1956F4CE51CEF5D0C3F89A1F8BAEFAD6DD4A945A59B044DBC519C8429"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9c5fdd0cf4902d7954767a67187bdd495501e234/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "184BD46C12BFF76566A40969BDE9BC717875EAEEE6D6849BC27B484E310B3E70"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9c5fdd0cf4902d7954767a67187bdd495501e234/tests/unit/test_operation_038_trust_region.py", "repository_path": "tests/unit/test_operation_038_trust_region.py"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9c5fdd0cf4902d7954767a67187bdd495501e234/project_coordination/local_execution/method_c_case3_local_stagec_20261212_053.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_053.release-manifest.json", "sha256": "C7E33B33AA2E3C526090CEF711AE90470C31E03779AAF2BDABE39A04CA663BDC"}
+  ],
+  "prior_review": "RELEASE1 REJECT (Cauchy formulation accepted in principle; CRITICAL uncounted fallback ops + missing post-fallback deadline; MAJOR trigger/evidence/qualification gaps). PBS 138/142; synthetic=13.",
+  "results": "RELEASE2 fixes at aaecadccd, bindings 9c5fdd0cf (manifest C7E33B33): (R1-02) fallback gradient/curvature now via counted _A_op.rmatvec/matvec sharing the 4000-eval prospective allowance; physical slopes reuse counted products; primary consumption recorded before fallback. (R1-03) deadline check before fallback + final check after construction; helper elapsed inclusive of safeguard. (R1-04) trigger only for finite feasible primary (reconstructed physical direction finite, bounds/trust/fixed verified with existing tolerance). (R1-05) driver passes actual safeguard_z=d+lambda; true directional slope via existing projection derivative; fallback allowed for selected OR true nondescent; unused _z removed. (R1-06/07/08) raw_gradient_norm separated; projected-direction norm after clipping; zero-projected-gradient classified; zero_reference_feasible recorded; primary/fallback diagnostics separated with returned_direction_source PRIMARY|CAUCHY_FALLBACK; validation-failure trace carries separated diagnostics + residual blocks. (R1-09) test_OP053R2_fallback_triggered_on_manufactured_ascent: controlled lsq_linear ascent via real counted operator + scaling, asserts fallback slope<0 and predicted reduction>0. Predictor/globalization/scaling/thresholds/targets/budgets unchanged. Canonical staged; read-only prelaunch PASS (6/6 runtime, 9/9 immutable, 0 launches); zero qualification/physical consumed. Fresh owner auth 2026-12-12T16:36:32Z. Request Decision A for one qualification (300s) + contingent attempt (1800s).",
+  "request": "Decision A: approve/reject/insufficient for Op053 RELEASE2. (B) NOT_REQUESTED (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
