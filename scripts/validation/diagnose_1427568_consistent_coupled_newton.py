@@ -1308,7 +1308,7 @@ try:
         reconstruct_prescribed_increments, initial_active_membership,
         feasible_step_is_valid, active_set_digest, changed_rows_digest,
         trust_region_step, validate_trust_region_direction, armijo_acceptance,
-        prospective_subproblem_allowance)
+        prospective_subproblem_allowance, deadline_expired)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
     # Operation 042: durable Stage C entry record BEFORE any direction
@@ -1318,18 +1318,22 @@ try:
     _cfg42 = out['bounded_solver_config']
     _soft_deadline = start_wall + float(_cfg42['internal_soft_deadline_seconds_from_start'])
     _cum_subproblem_s = [0.0]
+    # R42A2-02: provenance from the authenticated runtime binding (env
+    # token set by the guarded wrapper from the active manifest), never a
+    # hardcoded historical/cancelled correlation.
     _entry42 = {
         'event': 'stage_c_entry',
         'operation_id': 'method_c_case3_local_stagec_20261212_042',
-        'review_id': 'HND-METHODC-CASE3-042-RELEASE-20261212-001',
+        'review_id': os.environ.get('MODE1_REVIEW_HANDOFF_ID', ''),
         'attempt_id': 'method_c_case3_local_stagec_20261212_042',
         'release_token': STAGE_C_RELEASE_TOKEN,
+        'accepted_release_tokens': list(STAGE_C_ACCEPTED_TOKENS),
         'launch_elapsed_seconds': float(time.monotonic() - start_wall)}
     out.setdefault('stage_c_progress', []).append(_entry42)
     append_progress(_entry42)
     save()
 
-    # ================= STAGE C: reduced-space PDAS coupled Newton (op031) =================
+    # ================= STAGE C: bounded Gauss-Newton coupled Newton (active path) =================
     x = x0v.copy()
     seen_states = set()
     total_trials = 0
@@ -1350,15 +1354,12 @@ try:
         uu, dd, ll = state_from(x)
         F, Jcur, _, _, _ = assemble_c(uu, dd, ll, True)
         Jcur = Jcur.tocsc()
-        if np.any(~np.isfinite(F)):
-            newton_status = 'NONFINITE_STATE'; out['status'] = 'FAIL_FEASIBILITY'; save(); break
-        # Op034 (R33A-07): convergence pre-check BEFORE any factorization.
-        if float(np.max(np.abs(F))) < THR:
-            newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); break
-        # Operation 042-R1 (R42A-04): record ALL initial residual blocks
-        # immediately after assembly, BEFORE direction generation.
+        # R42A2-03: record ALL initial residual blocks immediately after
+        # assembly, BEFORE either early-termination check, and persist.
+        _finite42 = bool(np.all(np.isfinite(F)))
         out.setdefault('stage_c_initial_residuals', []).append({
             'iteration': it,
+            'finite': _finite42,
             'combined_inf': float(np.max(np.abs(F))) if F.size else 0.0,
             'mechanical_inf': float(np.max(np.abs(F[0:nf]))) if nf else 0.0,
             'phase_stationarity_inf': float(np.max(np.abs(F[nf:nf + npd]))) if npd else 0.0,
@@ -1366,6 +1367,12 @@ try:
             'jacobian_shape': [int(Jcur.shape[0]), int(Jcur.shape[1])],
             'jacobian_nnz': int(Jcur.nnz),
             'residual_scale_inf': float(np.max(np.abs(F))) if F.size else 0.0})
+        save()
+        if not _finite42:
+            newton_status = 'NONFINITE_STATE'; out['status'] = 'FAIL_FEASIBILITY'; save(); break
+        # Op034 (R33A-07): convergence pre-check BEFORE any factorization.
+        if float(np.max(np.abs(F))) < THR:
+            newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); save(); break
         # Operation 038: trust-region Gauss-Newton direction (primary).
         # Bounds are enforced by the QP subproblem directly; no membership
         # switching iteration is performed. Each TR solve is pre-charged.
@@ -1419,6 +1426,18 @@ try:
                     'elapsed_seconds': float(time.monotonic() - start_wall)}
             out.setdefault('stage_c_progress', []).append(_rec)
             append_progress(_rec)
+        # R42A2-04: immediate pre-invocation recheck (entry publication
+        # above may itself have consumed the allowance).
+        if deadline_expired(_sub_deadline):
+            newton_status = 'SUBPROBLEM_WORK_LIMIT'; out['status'] = 'FAIL_SUBPROBLEM_WORK_LIMIT'
+            _rec = {'event': 'subproblem_expired_before_invocation', 'iteration': it,
+                    'cumulative_subproblem_seconds': float(_cum_subproblem_s[0]),
+                    'elapsed_seconds': float(time.monotonic() - start_wall)}
+            out.setdefault('stage_c_progress', []).append(_rec)
+            append_progress(_rec)
+            out['newton_trace'].append({'iteration': it, 'event': 'subproblem_expired_before_invocation',
+                                        'factorization_attempt': int(linear_solves[0])})
+            save(); break
         _sub_start42 = time.monotonic()
         _p_tr = None; _tr_diag = None; _se = None
         try:
@@ -1484,6 +1503,17 @@ try:
             newton_status = 'NON_DESCENT_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
             out['newton_trace'].append({'iteration': it, 'event': 'trust_region_nondescent',
                                         'slope': _vdiag['directional_merit_slope'],
+                                        'factorization_attempt': int(linear_solves[0])}); save(); break
+        # R42A2-01: enforce selected-model decrease BEFORE Armijo (the
+        # validator already fails closed; this production gate makes the
+        # contract explicit and records the rejection event).
+        _mslope = float(_vdiag.get('selected_model_slope', np.nan))
+        _mbound = float(_vdiag.get('selected_model_decrease_alpha_bound', 0.0))
+        if not (np.isfinite(_mslope) and _mslope < 0.0 and _mbound > 0.0):
+            newton_status = 'FAIL_SELECTED_MODEL_DESCENT'; out['status'] = 'FAIL_SELECTED_MODEL_DESCENT'
+            out['newton_trace'].append({'iteration': it, 'event': 'selected_model_nondescent',
+                                        'selected_model_slope': _mslope,
+                                        'selected_model_decrease_alpha_bound': _mbound,
                                         'factorization_attempt': int(linear_solves[0])}); save(); break
         _act_idx = initial_active_membership(
             x[nf:nf + npd] + x[nf + npd:nf + 2 * npd], lower, upper, fixed)
@@ -1565,7 +1595,11 @@ try:
                                         'attempted_trials': int(_trial_attempts42[0]),
                                         'trials': _trial_rows,
                                         'factorization_attempt': int(linear_solves[0])}); save(); break
-        total_trials += max(len(_trial_rows), int(_trial_attempts42[0]))
+        _attempted_cands = int(_trial_attempts42[0])
+        for _r in _trial_rows:
+            if isinstance(_r, dict) and 'attempted_candidates' in _r:
+                _attempted_cands = max(_attempted_cands, int(_r['attempted_candidates']))
+        total_trials += _attempted_cands
         if total_trials > LIM['maximum_total_backtracking_trials']:
             # Defensive only: _allowed_trials prospectively prevents exceedance.
             newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
@@ -1573,6 +1607,17 @@ try:
             newton_status = 'BACKTRACKING_EXHAUSTED'; out['status'] = 'FAIL_BACKTRACKING'
             out['newton_trace'].append({'iteration': it, 'event': 'armijo_exhausted',
                                         'trials': _trial_rows,
+                                        'attempted_trials': int(_trial_attempts42[0]),
+                                        'factorization_attempt': int(linear_solves[0])}); save(); break
+        # R42A2-01: the accepted step must lie inside the certified
+        # selected-model decrease interval (when finite).
+        if _acc and not (0.0 < float(_alpha_acc) and float(_alpha_acc) < _mbound):
+            newton_status = 'FAIL_SELECTED_MODEL_DESCENT'; out['status'] = 'FAIL_SELECTED_MODEL_DESCENT'
+            out['newton_trace'].append({'iteration': it, 'event': 'accepted_step_outside_model_interval',
+                                        'alpha': float(_alpha_acc),
+                                        'selected_model_decrease_alpha_bound': _mbound,
+                                        'trials': _trial_rows,
+                                        'attempted_trials': int(_trial_attempts42[0]),
                                         'factorization_attempt': int(linear_solves[0])}); save(); break
         _x_prev_tr = x.copy()
         x = x + _alpha_acc * _p_tr

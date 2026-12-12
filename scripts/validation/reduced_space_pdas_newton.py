@@ -331,19 +331,28 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
     if not np.isfinite(slope):
         raise ValueError('nonfinite directional merit slope')
     eta_model = full_backward_error(sparse.csc_matrix(J_model), p, F)
-    # Selected-model (assembler branch) decrease diagnostics, kept distinct
-    # from the TRUE nonsmooth directional slope above (R42A-06). The linear
-    # model merit 0.5||F + alpha*Jp||^2 decreases for alpha in
-    # (0, alpha_bound) iff the selected-model slope is negative.
+    # Selected-model (assembler branch) decrease GATE, kept distinct from
+    # the TRUE nonsmooth directional slope above (R42A-06/R42A2-01). The
+    # linear model merit 0.5||F + alpha*Jp||^2 decreases for alpha in
+    # (0, alpha_bound) iff the selected-model slope is negative. Fail
+    # closed unless that slope is finite and strictly negative with a
+    # positive decrease interval; the caller additionally verifies the
+    # accepted Armijo step lies within the certified interval.
     Jp_model = sparse.csc_matrix(J_model) @ p
     model_slope = float(F @ Jp_model)
     _jp2 = float(Jp_model @ Jp_model)
+    if not np.isfinite(model_slope):
+        raise ValueError('nonfinite selected-model slope')
+    if model_slope >= 0.0:
+        raise ValueError('selected-model ascent direction (slope=%g)' % model_slope)
     if model_slope < 0.0 and _jp2 > 0.0:
         model_alpha_bound = float(-model_slope / _jp2)
     elif _jp2 == 0.0:
         model_alpha_bound = float('inf')
     else:
         model_alpha_bound = 0.0
+    if not (model_alpha_bound > 0.0):
+        raise ValueError('empty selected-model decrease interval')
     return {
         'directional_residual_inf': float(np.max(np.abs(r_dir))) if r_dir.size else 0.0,
         'directional_merit_slope': slope,
@@ -381,7 +390,13 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
     alpha = 1.0 if amax == np.inf else min(1.0, float(amax))
     m0 = 0.5 * float(F @ F)
     rows = []
+    # R42A2-05: attempted candidates are counted for EVERY loop trial,
+    # including infeasible rejects before any residual callback. The
+    # count is attached to the helper result rows and, on exception,
+    # the caller-side callback counter preserves assembly attempts.
+    attempted = [0]
     for tr in range(int(max_trials)):
+        attempted[0] += 1
         x_t = x + alpha * p
         feas = bool(np.all(np.isfinite(x_t))
                     and np.all(x_t[nf:nf + npd] >= np.asarray(lower_d) - 1e-15)
@@ -399,8 +414,10 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
         ok = bool(m_new <= m0 + 0.1 * alpha * slope and m_new < m0)
         rows.append({'trial': tr, 'alpha': alpha, 'feasible': True, 'merit': m_new, 'accepted': ok})
         if ok:
+            rows.append({'attempted_candidates': int(attempted[0])})
             return True, alpha, F_new, m_new, rows
         alpha *= 0.5
+    rows.append({'attempted_candidates': int(attempted[0])})
     return False, alpha, F, m0, rows
 
 
@@ -504,6 +521,17 @@ def prospective_subproblem_allowance(cumulative_seconds, max_cumulative_seconds,
     return remaining, deadline
 
 
+def deadline_expired(deadline, now=None):
+    """Operation 042-R2 (R42A2-04): cooperative deadline predicate shared
+    by caller (immediately before invocation), helper entry, and the
+    post-return late-candidate rejection. None means no cooperative
+    deadline; the external hard watchdog remains the final enforcement."""
+    if deadline is None:
+        return False
+    import time as _t
+    return float(_t.monotonic() if now is None else now) > float(deadline)
+
+
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
@@ -522,6 +550,13 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     Armijo acceptance in the caller. Returns (p, diagnostics) or raises."""
     from scipy.optimize import lsq_linear
 
+    # R42A2-04: helper-entry cooperative deadline check BEFORE setup.
+    if deadline_expired(deadline):
+        raise SubproblemWorkLimitExceeded(
+            'subproblem wall deadline already expired at helper entry',
+            {'attempted': 0, 'completed': 0, 'forward_completed': 0,
+             'transpose_completed': 0,
+             'max_evals': int(_BOUNDED_SOLVER_CONFIG['max_operator_evals'])})
     if not (np.all(np.isfinite(np.asarray(F, dtype=float)))
             and np.all(np.isfinite(np.asarray(d, dtype=float)))
             and np.isfinite(delta_tr) and delta_tr > 0):
@@ -590,6 +625,13 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                      max_iter=int(_cfg['trf_max_iter']),
                      tol=float(_cfg['trf_tol']), verbose=0)
     _elapsed = _time.monotonic() - _t0
+    # R42A2-04: reject a candidate returned after the cooperative
+    # deadline (native work that could not be interrupted is classified
+    # as a work limit, never silently accepted). Snapshot preserved.
+    if deadline_expired(deadline):
+        raise SubproblemWorkLimitExceeded(
+            'candidate returned after cooperative deadline (%gs elapsed)'
+            % _elapsed, _counter_snapshot(_counter))
     if not np.all(np.isfinite(res.x)):
         raise ValueError('nonfinite least-squares direction')
     # An iteration-limit termination with a finite bounded candidate is a

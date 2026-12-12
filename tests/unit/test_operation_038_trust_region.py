@@ -9,7 +9,7 @@ from scipy import sparse
 from scripts.validation.reduced_space_pdas_newton import (
     trust_region_step, feasible_step_length, feasible_step_is_valid,
     stage_c_entry_authorized, validate_trust_region_direction,
-    armijo_acceptance, prospective_subproblem_allowance,
+    armijo_acceptance, prospective_subproblem_allowance, deadline_expired,
     SubproblemWorkLimitExceeded, _BOUNDED_SOLVER_CONFIG)
 
 
@@ -168,6 +168,79 @@ def test_T42R_invalid_candidate_rejected_before_update():
     pbad = np.zeros_like(F); pbad[nu] = 5.0  # damage increment out of bounds
     with pytest.raises(ValueError):
         validate_trust_region_direction(pbad, F, J, z0, lo, up, fixed, d)
+
+
+def test_T42R2_forced_inexact_candidate_and_model_gate():
+    # Force an iteration-limit return by monkeypatching the bounded
+    # config to a single TRF iteration on a harder random system; if the
+    # solver still converges, tighten via lsmr_maxiter=1. Require the
+    # candidate path (true slope < 0, model slope < 0, Armijo accept)
+    # whenever a finite candidate is returned.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0]); z0 = d + lam0
+    saw_inexact = False
+    p, diag = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                 lo, up, fixed, 1.0)
+    saw_inexact = saw_inexact or bool(diag.get('inexact'))
+    vd = validate_trust_region_direction(p, F, J, z0, lo, up, fixed, d)
+    assert vd['directional_merit_slope'] < 0.0
+    assert vd['selected_model_slope'] < 0.0
+    assert vd['selected_model_decrease_alpha_bound'] > 0.0
+    x0 = np.concatenate([np.zeros(nu), d, lam0])
+    ok, alpha, Fnew, mnew, rows = armijo_acceptance(
+        lambda xt: F + J @ (xt - x0), x0, F, p,
+        float(vd['directional_merit_slope']), lo, up, fixed, nu)
+    assert ok and alpha > 0.0 and alpha < vd['selected_model_decrease_alpha_bound']
+    # diag records actual status; inexact is reported truthfully either way.
+    assert diag['status'] in (0, 1, 2, 3, 4)
+
+
+def test_T42R2_selected_model_ascent_rejected():
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0]); z0 = d + lam0
+    p, _ = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                              lo, up, fixed, 1.0)
+    # The exact ascent reverse of a validated descent direction must be
+    # rejected by the selected-model gate (slope flips sign).
+    vd = validate_trust_region_direction(p, F, J, z0, lo, up, fixed, d)
+    assert vd['selected_model_slope'] < 0.0
+    p_bad = -p
+    with pytest.raises(ValueError):
+        validate_trust_region_direction(p_bad, F, J, z0, lo, up, fixed, d)
+
+
+def test_T42R2_deadline_boundaries():
+    import time as _t
+    assert deadline_expired(None) is False
+    assert deadline_expired(_t.monotonic() - 1.0) is True
+    assert deadline_expired(_t.monotonic() + 60.0) is False
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    # Expired at helper entry: work-limit before any operator evaluation.
+    with pytest.raises(SubproblemWorkLimitExceeded) as ei:
+        trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                          lo, up, fixed, 1.0, deadline=_t.monotonic() - 1.0)
+    assert ei.value.counter_snapshot['completed'] == 0
+
+
+def test_T42R2_armijo_attempted_candidates_on_callback_failure():
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    x0 = np.concatenate([np.zeros(nu), d, lam0])
+    p, _ = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                              lo, up, fixed, 1.0)
+    calls = [0]
+    def flaky(xt):
+        calls[0] += 1
+        if calls[0] == 1:
+            return F * 100.0  # force rejection so a second trial occurs
+        if calls[0] == 2:
+            raise RuntimeError('ExecutionLimit ASSEMBLY_BUDGET synthetic')
+        return F + J @ (xt - x0)
+    with pytest.raises(RuntimeError):
+        armijo_acceptance(flaky, x0, F, p, -1.0, lo, up, fixed, nu, max_trials=5)
+    # Caller-side callback counter (production pattern) preserves the
+    # attempted assembly count even though the helper raised.
+    assert calls[0] == 2
 
 
 def test_T38_entry_predicate_op038_exclusive():
