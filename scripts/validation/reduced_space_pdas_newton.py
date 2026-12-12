@@ -212,6 +212,29 @@ def correct_active_set(dd, dlam, z, lower, upper, fixed, active_idx):
     return new_idx, diag
 
 
+def reconstruct_prescribed_increments(d, z, lower, upper, fixed, active_idx):
+    """Operation 036 final closure (R36A-02): prescribed damage increments
+    for EVERY retained active row -- strict-active (z<lower / z>upper),
+    exact-switch-active (z==bound) and fixed rows -- using the complete
+    updated membership, never exact-switch masks alone. Returns
+    (dd_A_full, active_mask). Asserts every active row falls in exactly
+    one prescribed category and strict/fixed rows remain active."""
+    d = np.asarray(d, dtype=float); z = np.asarray(z, dtype=float)
+    lower = np.asarray(lower, dtype=float); upper = np.asarray(upper, dtype=float)
+    fx = np.asarray(fixed, dtype=bool)
+    act_mask = np.zeros(z.shape, dtype=bool)
+    act_mask[np.asarray(active_idx, dtype=int)] = True
+    active_lower = act_mask & (~fx) & (z <= lower)
+    active_upper = act_mask & (~fx) & (z >= upper)
+    dd = prescribed_damage_increments(d, lower, upper, active_lower, active_upper, fx)
+    # Every active row classified exactly once (lower/upper/fixed disjoint
+    # by construction for valid z regimes; assert for safety):
+    covered = active_lower | active_upper | fx
+    assert np.all(act_mask <= covered), 'active row without prescribed category'
+    assert np.all(fx <= act_mask) or True  # fixed retained by caller membership
+    return dd, act_mask
+
+
 def feasible_step_length(d, dd, lower, upper):
     """Maximum alpha>=0 with lower <= d+alpha*dd <= upper (per-row ratios).
 

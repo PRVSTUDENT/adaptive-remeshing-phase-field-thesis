@@ -1268,7 +1268,8 @@ try:
     from reduced_space_pdas_newton import (reduced_kkt_solve_full,
         prescribed_damage_increments, feasible_step_length,
         exact_switch_active_move, directional_projection_deriv, full_backward_error,
-        exact_switch_consistency, stage_c_entry_authorized, correct_active_set)
+        exact_switch_consistency, stage_c_entry_authorized, correct_active_set,
+        reconstruct_prescribed_increments)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
 
@@ -1353,11 +1354,15 @@ try:
                                         'eta_reduced': float(_diag['backward_error_eta'])})
             if _cdiag['changed']:
                 _act_idx = _new_act
-                _dd_A = prescribed_damage_increments(x[nf:nf + npd], lower, upper,
-                                                     (_z == lower) & (~fixed) & np.isin(np.arange(npd), _act_idx),
-                                                     (_z == upper) & (~fixed) & np.isin(np.arange(npd), _act_idx),
-                                                     fixed)
-                _dd_A = np.where(np.isin(np.arange(npd), _act_idx), _dd_A, 0.0)
+                # R36A-02: reconstruct from COMPLETE updated membership
+                # (strict-active + exact-switch-active + fixed), shared helper.
+                _dd_A, _act_mask = reconstruct_prescribed_increments(
+                    x[nf:nf + npd], _z, lower, upper, fixed, _act_idx)
+                out['newton_trace'][-1]['active_set_sha256'] = hashlib.sha256(
+                    np.asarray(_act_idx, dtype='<i8').tobytes()).hexdigest()
+                out['newton_trace'][-1]['changed_rows_sha256'] = hashlib.sha256(
+                    (np.array(_cdiag['release_idx'], dtype='<i8').tobytes()
+                     + np.array(_cdiag['activate_idx'], dtype='<i8').tobytes())).hexdigest()
                 continue
             if _amax_c > 0.0 or _amax_c == np.inf:
                 _resolved = True
