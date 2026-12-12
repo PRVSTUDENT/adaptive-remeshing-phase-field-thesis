@@ -1307,11 +1307,13 @@ try:
     from reduced_space_pdas_newton import stage_c_entry_authorized as _entry_pred
     # R47R4-08: fail closed on inconsistent token/flag/review combinations.
     _exp_flag47 = os.environ.get('MODE1_EXPERIMENTAL_TOLERANCE', '')
+    # R47R5-01: exact successor identity (no empty/stale acceptance).
+    _expected_review47 = 'HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE6-20261212-001'
     _identity_mismatch47 = bool(
         (STAGE_C_RELEASE_TOKEN == 'OP047_AUTHENTICATED_RELEASE' and _exp_flag47 != '1')
         or (_exp_flag47 == '1' and STAGE_C_RELEASE_TOKEN != 'OP047_AUTHENTICATED_RELEASE')
         or (STAGE_C_RELEASE_TOKEN == 'OP047_AUTHENTICATED_RELEASE'
-            and os.environ.get('MODE1_REVIEW_HANDOFF_ID', '') not in ('', 'HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE4-20261212-001')))
+            and os.environ.get('MODE1_REVIEW_HANDOFF_ID', '') != _expected_review47))
     if _identity_mismatch47:
         out['stage_c_executed'] = False
         out['status'] = 'FAIL_IDENTITY_MISMATCH'
@@ -1504,13 +1506,25 @@ try:
                         _state47['correction_trace'].append({'iteration': _cit, 'event': 'trial_budget_exhausted'})
                         break
                     _ev47 = []; _cnt47 = [0]
-                    _acc47, _alp47, _Fa47, _ma47, _tr47 = armijo_acceptance(
-                        _resid47, _x47, _F47, _p47v, float(_vd47['directional_merit_slope']),
-                        _exp_lb_red, upper, _fixed47, nf, max_trials=_allowed47,
-                        model_slope=float(_vd47['selected_model_slope']),
-                        model_alpha_bound=float(_vd47['selected_model_decrease_alpha_bound']),
-                        trial_evidence=_ev47, attempted_counter=_cnt47)
-                    total_trials47[0] += int(_cnt47[0])
+                    _acc47 = False; _alp47 = 0.0; _tr47 = _ev47
+                    try:
+                        _acc47, _alp47, _Fa47, _ma47, _tr47 = armijo_acceptance(
+                            _resid47, _x47, _F47, _p47v, float(_vd47['directional_merit_slope']),
+                            _exp_lb_red, upper, _fixed47, nf, max_trials=_allowed47,
+                            model_slope=float(_vd47['selected_model_slope']),
+                            model_alpha_bound=float(_vd47['selected_model_decrease_alpha_bound']),
+                            trial_evidence=_ev47, attempted_counter=_cnt47)
+                    except Exception as _ae47:
+                        # R47R5-07: charge attempted candidates exactly once
+                        # and preserve partial evidence on exceptional exit.
+                        total_trials47[0] += int(_cnt47[0])
+                        _state47['correction_trace'].append({
+                            'iteration': _cit, 'event': 'armijo_exception',
+                            'detail': repr(_ae47), 'trials': list(_ev47),
+                            'attempted_candidates': int(_cnt47[0])})
+                        _acc47 = False
+                    else:
+                        total_trials47[0] += int(_cnt47[0])
                     _state47['correction_trace'].append({
                         'iteration': _cit, 'accepted': bool(_acc47), 'alpha': float(_alp47),
                         'tr_diag': _td47, 'directional_slope': float(_vd47['directional_merit_slope']),
@@ -1558,10 +1572,11 @@ try:
                 # R47R4-03/04: candidate-updated history (temporary, floor
                 # preserved) + authentic PREVIOUS damage reference.
                 _cand_hq47, _cand_ht47 = gf._update_h_trial(mod, _u_full, _exp_hq, _exp_ht)
-                _prev_d_full47 = d.copy() if _lname == 'historical_increment16' else _snap[4][nf:nf + npd].copy()
-                _prev_full47 = d.copy()
+                # R47R5-04: authentic RAW donor field is z['d'] (working
+                # `d` was clipped); forward reference = preceding accepted.
+                _prev_full47 = z['d'].copy()
                 if _lname != 'historical_increment16':
-                    _prev_full47[pidx] = _prev_d_full47
+                    _prev_full47[pidx] = _snap[4][nf:nf + npd].copy()
                 _state47['previous_damage_reference'] = (
                     'raw_donor_increment15' if _lname == 'historical_increment16'
                     else 'preceding_accepted_experimental_state')
@@ -1620,6 +1635,17 @@ try:
                 _exp_x[0:nf] = _u_full.ravel()[free]
                 _exp_x[nf:nf + npd] = _d_full[pidx]; _exp_x[nf + npd:nf + 2 * npd] = _l_full[pidx]
                 _state47['accepted'] = True
+                # R47R5-08: durable diagnostic-only snapshot of the actual
+                # accepted experimental state (never a production restart).
+                _snap47 = {'load_state': _lname, 'target_u2_mm': _ltarget,
+                           'displacement': _u_full.copy(), 'damage': _d_full.copy(),
+                           'multiplier': _l_full.copy(),
+                           'candidate_history_q': _cand_hq47, 'candidate_history_t': _cand_ht47,
+                           'lower_bounds_full': _exp_lb_full.copy()}
+                _snap_path47 = out_dir / ('experimental_%s_DIAGNOSTIC_ONLY.npz' % _lname)
+                np.savez_compressed(_snap_path47, **_snap47)
+                _state47['diagnostic_snapshot'] = str(_snap_path47.name)
+                _state47['snapshot_sha256'] = sha(_snap_path47)
                 _prev_ok47 = True
             else:
                 _exp_hq, _exp_ht, _exp_lb_red, _exp_lb_full, _exp_x = _snap
@@ -1635,6 +1661,15 @@ try:
         out['experimental_precheck_status'] = (
             'EXPERIMENTAL_FORWARD_TARGET_REACHED' if (_prev_ok47 and len(_exp['load_states']) == 2
             and _exp['load_states'][-1].get('accepted')) else 'EXPERIMENTAL_PRECHECK_RECORDED')
+        # R47R5-03: explicit wrapper-facing experimental terminal status.
+        if _prev_ok47 and len(_exp['load_states']) == 2 and _exp['load_states'][-1].get('accepted'):
+            out['status'] = 'EXPERIMENTAL_FORWARD_TARGET_REACHED'
+        elif _exp['load_states'] and _exp['load_states'][0].get('accepted'):
+            out['status'] = 'HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS'
+        elif _exp['load_states'] and not _exp['load_states'][0].get('accepted'):
+            out['status'] = 'BOUNDED_NUMERICAL_FAILURE'
+        else:
+            out['status'] = 'EXPERIMENTAL_PRECHECK_RECORDED'
 
     # ================= STAGE C: bounded Gauss-Newton coupled Newton (active path) =================
     # R47R3-03: mutually exclusive with the experimental branch above.
