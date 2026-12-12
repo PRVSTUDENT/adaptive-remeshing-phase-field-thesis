@@ -286,6 +286,61 @@ def feasible_step_is_valid(amax):
     return bool(np.isfinite(amax) and amax > 0.0 or amax == np.inf)
 
 
+def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
+    """Operation 038-R1 shared production acceptance for a Gauss-Newton
+    candidate direction. Computes the TRUE directional residual using the
+    exact piecewise directional projection derivative (never the smooth
+    assembler branch rows alone), genuine normalized backward errors for
+    the model system, feasible-step/fixed/bound checks, and the actual
+    directional merit slope. Returns a diagnostics dict; raises
+    ValueError on any fail-closed violation. This is the same helper the
+    production diagnostic and the synthetic regressions call."""
+    p = np.asarray(p, dtype=float); F = np.asarray(F, dtype=float)
+    z = np.asarray(z, dtype=float); lower = np.asarray(lower, dtype=float)
+    upper = np.asarray(upper, dtype=float); fx = np.asarray(fixed, dtype=bool)
+    d = np.asarray(d, dtype=float)
+    if not (np.all(np.isfinite(p)) and np.all(np.isfinite(F))):
+        raise ValueError('nonfinite direction or residual')
+    n = p.size
+    if n % 3 != 0:
+        # Layout is [u_free, d_phase, lambda]; infer blocks from z length.
+        npd = len(z); nf = n - 2 * npd
+    else:
+        npd = len(z); nf = n - 2 * npd
+    if nf < 0:
+        raise ValueError('invalid direction layout')
+    du = p[0:nf]; dd = p[nf:nf + npd]; dlam = p[nf + npd:nf + 2 * npd]
+    # Fixed increments preserved:
+    if np.any(fx):
+        expected = lower[fx] - d[fx]
+        if not np.allclose(dd[fx], expected, rtol=0.0, atol=1e-14):
+            raise ValueError('fixed damage increments not preserved')
+    # Damage bounds on the trial state:
+    trial_d = d + dd
+    if np.any(trial_d < lower - 1e-12) or np.any(trial_d > upper + 1e-12):
+        raise ValueError('damage trial out of bounds')
+    amax, blk = feasible_step_length(d, dd, lower, upper)
+    if not (amax > 0.0 or amax == np.inf):
+        raise ValueError('non-positive feasible step length')
+    # True directional residual: model rows from J except projection rows,
+    # which use the exact piecewise directional derivative.
+    Jp = sparse.csc_matrix(J_model) @ p
+    Jp[nf + npd:nf + 2 * npd] = directional_projection_deriv(dd, dlam, z, lower, upper, fx)
+    r_dir = F + Jp
+    slope = float(F @ Jp)
+    if not np.isfinite(slope):
+        raise ValueError('nonfinite directional merit slope')
+    eta_model = full_backward_error(sparse.csc_matrix(J_model), p, F)
+    return {
+        'directional_residual_inf': float(np.max(np.abs(r_dir))) if r_dir.size else 0.0,
+        'directional_merit_slope': slope,
+        'model_backward_error_eta': float(eta_model),
+        'feasible_amax': float(amax) if np.isfinite(amax) else 'inf',
+        'blocker_idx': int(blk),
+        'finite': True,
+    }
+
+
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25):
     """Operation 038: single-level trust-region Gauss-Newton step.
@@ -314,6 +369,14 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     fx = np.asarray(fixed, dtype=bool)
     nf = J.shape[1] - 2 * len(d)
     npd = len(d)
+    # Scale-aware solve (R38A-04): at the physical residual scale (~1e-10)
+    # absolute solver tolerances are meaningless. Solve the mathematically
+    # equivalent scaled system J_s = J/s, F_s = F/s with s = ||F||_inf so
+    # solver tolerances act relative to the physical residual. The returned
+    # direction is the unscaled solution; the final convergence test remains
+    # on the original unscaled residual.
+    _fscale = float(np.max(np.abs(F))) if F.size else 0.0
+    _s = _fscale if _fscale > 0 else 1.0
     # Eliminate fixed damage increments by substitution (lsq_linear
     # rejects lb==ub pinned variables): solve for free increments only with
     #   J_free p_free = -F - J_fixed dd_fix.
@@ -323,30 +386,36 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     free_d = np.flatnonzero(~fx)
     keep_cols = np.concatenate([np.arange(nf), nf + free_d, nf + npd + np.arange(npd)])
     p_fixed_vec = np.zeros(J.shape[1]); p_fixed_vec[nf:nf + npd] = dd_fix_full
-    rhs_base = -F - J @ p_fixed_vec
-    J_free = J[:, keep_cols]
+    J_s = J / _s
+    rhs_base = (-F - J @ p_fixed_vec) / _s
+    J_free = J_s[:, keep_cols]
     lo_b = np.maximum(np.asarray(dd_bounds_lo, dtype=float)[free_d], (lower - d)[free_d])
     hi_b = np.minimum(np.asarray(dd_bounds_hi, dtype=float)[free_d], (upper - d)[free_d])
     lo_b = np.maximum(lo_b, -delta_tr)
     hi_b = np.minimum(hi_b, delta_tr)
     if np.any(lo_b >= hi_b):
         raise ValueError('empty trust-region damage bounds after fixed elimination')
-    mu = 1e-12
-    reg_rows = sparse.lil_matrix((len(free_d), len(keep_cols)))
-    for j, i in enumerate(free_d):
-        reg_rows[j, nf + j] = np.sqrt(mu)
-    A_aug = sparse.vstack([J_free, reg_rows.tocsc()], format='csc')
-    b_aug = np.concatenate([rhs_base, np.zeros(len(free_d))])
+    # No regularization rows: negligible-mu rows were diagnosed to wreck
+    # TRF convergence on scaled systems (Op038-R1 offline evidence); the
+    # trust radius is enforced hard by the QP bounds instead.
+    A_aug = J_free
+    b_aug = rhs_base
     lb = np.full(len(keep_cols), -np.inf); ub = np.full(len(keep_cols), np.inf)
     lb[nf:nf + len(free_d)] = lo_b; ub[nf:nf + len(free_d)] = hi_b
     res = lsq_linear(A_aug, b_aug, bounds=(lb, ub), method='trf',
-                     max_iter=max_solves * 10, tol=1e-12, verbose=0)
+                     max_iter=max_solves * 10, tol=1e-10, verbose=0)
+    if not np.all(np.isfinite(res.x)):
+        raise ValueError('nonfinite least-squares direction')
+    if not getattr(res, 'success', False):
+        raise ValueError('least-squares solver terminated unsuccessfully: %s' % getattr(res, 'message', ''))
     p = p_fixed_vec.copy()
     p[keep_cols] = res.x
     p[nf:nf + npd][fx] = dd_fix_full[fx]
     diag = {'status': int(res.status), 'cost': float(res.cost),
             'delta_tr': float(delta_tr),
+            'optimality': float(getattr(res, 'optimality', np.nan)),
             'model_residual_inf': float(np.max(np.abs(J @ p + F))) if F.size else 0.0,
+            'model_backward_error_eta': float(full_backward_error(J, p, F)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0}
     return p, diag
 

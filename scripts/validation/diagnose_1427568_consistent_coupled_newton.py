@@ -1271,7 +1271,7 @@ try:
         exact_switch_consistency, stage_c_entry_authorized, correct_active_set,
         reconstruct_prescribed_increments, initial_active_membership,
         feasible_step_is_valid, active_set_digest, changed_rows_digest,
-        trust_region_step)
+        trust_region_step, validate_trust_region_direction)
     out['stage_c_entry_gate'] = 'PASS_STAGE_AB_AND_RELEASE_AUTHENTICATED'
     out['stage_c_executed'] = True
 
@@ -1314,12 +1314,40 @@ try:
                                         'factorization_attempt': int(linear_solves[0])}); save(); break
         _du_r = _p_tr[0:nf]; _dd_r = _p_tr[nf:nf + npd]; _dlam_r = _p_tr[nf + npd:nf + 2 * npd]
         p = _p_tr
-        _diag = {'backward_error_eta': float(_tr_diag.get('model_residual_inf', np.inf))}
+        _diag = {'backward_error_eta': float(_tr_diag.get('model_backward_error_eta', np.inf))}
+        # R38A-01/02: TRUE directional validation (piecewise projection
+        # derivative), genuine backward error kept separate from the
+        # absolute model residual. Fail-closed on any violation.
+        try:
+            _vdiag = validate_trust_region_direction(
+                _p_tr, F, Jcur, x[nf:nf + npd] + x[nf + npd:nf + 2 * npd],
+                lower, upper, fixed, x[nf:nf + npd])
+        except Exception as _ve:
+            newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+            out['newton_trace'].append({'iteration': it, 'event': 'trust_region_validation_failure',
+                                        'detail': repr(_ve), 'factorization_attempt': int(linear_solves[0])}); save(); break
+        if (not np.isfinite(_vdiag['directional_merit_slope'])
+                or (_vdiag['directional_merit_slope'] >= 0.0 and float(np.max(np.abs(F))) >= THR)):
+            newton_status = 'NON_DESCENT_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
+            out['newton_trace'].append({'iteration': it, 'event': 'trust_region_nondescent',
+                                        'slope': _vdiag['directional_merit_slope'],
+                                        'factorization_attempt': int(linear_solves[0])}); save(); break
         _act_idx = initial_active_membership(
             x[nf:nf + npd] + x[nf + npd:nf + 2 * npd], lower, upper, fixed)
+        out.setdefault('stage_c_initial_residuals', []).append({
+            'iteration': it,
+            'combined_inf': float(np.max(np.abs(F))) if F.size else 0.0,
+            'mechanical_inf': float(np.max(np.abs(F[0:nf]))) if nf else 0.0,
+            'phase_stationarity_inf': float(np.max(np.abs(F[nf:nf + npd]))) if npd else 0.0,
+            'projection_inf': float(np.max(np.abs(F[nf + npd:]))) if npd else 0.0})
         out['newton_trace'].append({'iteration': it, 'event': 'trust_region_direction',
                                     'delta_tr': _delta_tr, 'tr_status': _tr_diag.get('status'),
+                                    'tr_optimality': _tr_diag.get('optimality'),
                                     'model_residual_inf': _tr_diag.get('model_residual_inf'),
+                                    'model_backward_error_eta': _tr_diag.get('model_backward_error_eta'),
+                                    'directional_residual_inf': _vdiag.get('directional_residual_inf'),
+                                    'directional_merit_slope': _vdiag.get('directional_merit_slope'),
+                                    'feasible_amax': _vdiag.get('feasible_amax'),
                                     'p_d_inf_norm': _tr_diag.get('p_d_inf_norm'),
                                     'factorization_attempt': int(linear_solves[0])})
         _resolved = True
@@ -1479,9 +1507,12 @@ try:
             newton_status = 'NON_DESCENT_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'; save(); break
         dblk = x[nf:nf + npd]; pblk = _dd_r
         a_dmax, _blocker = feasible_step_length(dblk, pblk, lower, upper)
-        if not np.isfinite(a_dmax):
-            a_dmax = 1.0
-        a0 = min(1.0, max(a_dmax, 0.0))
+        if not feasible_step_is_valid(a_dmax):
+            newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
+            out['newton_trace'].append({'iteration': it, 'event': 'invalid_feasible_step_final',
+                                        'amax': ('nan' if np.isnan(a_dmax) else float(a_dmax)),
+                                        'blocker_idx': int(_blocker) if _blocker is not None else -1}); save(); break
+        a0 = min(1.0, float(a_dmax)) if np.isfinite(a_dmax) else 1.0
         act_lo = ((dd[pidx] <= lower + 1e-14) & ~fixed)
         act_up = ((dd[pidx] >= upper - 1e-14) & ~fixed)
         sig = (hashlib.sha256(np.round(x, 12).tobytes()).digest(),
