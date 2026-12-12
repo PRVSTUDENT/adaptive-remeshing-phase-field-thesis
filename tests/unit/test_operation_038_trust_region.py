@@ -633,6 +633,10 @@ def test_OP053R10_exact_line_search_selects_best_feasible():
         model_alpha_bound=float(vd['selected_model_decrease_alpha_bound']),
         exact_line_search=True)
     assert ok_e is True
+    # Prioritized candidates must actually be evaluated (Decision B 009154D4):
+    _alphas_eval = [r['alpha'] for r in rows_e if isinstance(r, dict) and 'alpha' in r]
+    _minimizer = 0.5 * float(vd['selected_model_decrease_alpha_bound'])
+    assert any(abs(a - _minimizer) <= max(1e-12, 1e-9 * _minimizer) for a in _alphas_eval)
     assert m_e <= m_b + 1e-18
     assert 0.0 < a_e <= float(vd['selected_model_decrease_alpha_bound'])
     xt = x0 + a_e * p

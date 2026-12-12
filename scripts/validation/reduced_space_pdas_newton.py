@@ -444,21 +444,23 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
             hi = min(hi, float(model_alpha_bound))
         hi = min(hi, 1.0) if np.isfinite(amax) else hi
         best = None
-        # Corrected candidates (Decision B 2095E01F F01): grid + explicit
-        # model-minimizer (0.5*bound), backtracking start (alpha), feasible
-        # endpoint hi; deduplicated, capped at max_trials evaluations.
+        # Prioritized candidates (Decision B 009154D4 F01): extras FIRST
+        # (model-minimizer 0.5*bound, backtracking start alpha, feasible
+        # endpoint hi) guaranteed evaluated within cap; grid fills remainder.
+        # (R10L defect was grid-first + cap truncation dropping extras.)
         n_scan = min(int(max_trials), 20)
-        _cands = [hi * (0.05 + 0.95 * _si / max(1, n_scan - 1)) if n_scan > 1 else hi
-                  for _si in range(n_scan)]
-        _extra = [float(alpha), float(hi)]
+        _extra = []
         if model_alpha_bound is not None and np.isfinite(model_alpha_bound) and float(model_alpha_bound) > 0:
             _extra.append(0.5 * float(model_alpha_bound))
+        _extra += [float(alpha), float(hi)]
+        _grid = [hi * (0.05 + 0.95 * _si / max(1, n_scan - 1)) if n_scan > 1 else hi
+                 for _si in range(n_scan)]
         _seen = []
-        for _a in _cands + _extra:
+        for _a in _extra + _grid:
             _a = float(min(max(_a, 0.0), hi))
             if _a > 0 and all(abs(_a - _s) > 1e-15 for _s in _seen):
                 _seen.append(_a)
-        _cands = _seen[:n_scan] if len(_seen) > n_scan else _seen
+        _cands = _seen[:n_scan]
         for _si, a_c in enumerate(_cands):
             attempted[0] += 1
             a_c = min(a_c, hi)
