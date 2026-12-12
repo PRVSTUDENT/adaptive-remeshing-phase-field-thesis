@@ -772,6 +772,39 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 _cyc = True
                 break
             _visited.add(_key); _hist.append(_key); _act_idx = _new_idx
+        # RELEASE10 feasibility extension (Decision B 303DC088): activate
+        # free bound-violators at the violated bound and resolve (no clipping).
+        _bact = 0; _viol0 = 0; _vmax0 = 0.0
+        for _bit in range(20):
+            _trial = d + _ddf
+            _viol_mask = (~np.isin(np.arange(npd), np.array(_act_idx, dtype=int))) & ((_trial < lower) | (_trial > upper))
+            _viol0 = int(np.sum(_viol_mask))
+            if _viol0 == 0:
+                break
+            _vmax0 = float(max(np.max(lower[_viol_mask] - _trial[_viol_mask]) if np.any(_trial[_viol_mask] < lower[_viol_mask]) else 0.0,
+                               np.max(_trial[_viol_mask] - upper[_viol_mask]) if np.any(_trial[_viol_mask] > upper[_viol_mask]) else 0.0))
+            _new_act = np.union1d(_act_idx, np.flatnonzero(_viol_mask))
+            _key2 = tuple(int(v) for v in _new_act)
+            if _key2 in _visited:
+                _cyc = True
+                break
+            _visited.add(_key2); _hist.append(_key2); _act_idx = _new_act; _bact += 1
+            _m_lo = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 <= lower) & ~fx
+            _m_up = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 >= upper) & ~fx
+            # bound-activated rows prescribe via trial side, not z side:
+            _m_lo = _m_lo | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial < lower))
+            _m_up = _m_up | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial > upper))
+            _m_lo = _m_lo & ~fx; _m_up = _m_up & ~fx
+            _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
+            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
+            _cons2, _bad2 = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
+            if not _cons2:
+                _new_idx2, _cd2 = correct_active_set(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
+                _key3 = tuple(int(v) for v in _new_idx2)
+                if _key3 in _visited:
+                    _cyc = True
+                    break
+                _visited.add(_key3); _hist.append(_key3); _act_idx = _new_idx2; _corr += 1
         _pp = np.zeros(J.shape[1])
         _pp[:nf] = _du; _pp[nf:nf + npd] = _ddf; _pp[nf + npd:nf + 2 * npd] = _dlamf
         _cons_f, _bad_f = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
@@ -782,6 +815,8 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                                'active_idx': [int(v) for v in _act_idx],
                                'corrections': int(_corr), 'cycle_detected': False,
                                'consistent': True, 'feasible_trial': True,
+                               'bound_activations': int(_bact), 'initial_violations': int(_viol0),
+                               'max_violation': float(_vmax0),
                                'reduced_residual_inf': float(_rd['reduced_residual_inf'])})
         else:
             _pdas_diag.update({'applied': False,

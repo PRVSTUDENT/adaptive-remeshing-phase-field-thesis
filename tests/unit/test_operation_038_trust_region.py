@@ -542,6 +542,27 @@ def test_OP053R10_pdas_direction_descent_and_equivalence():
     assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
 
 
+def test_OP053R10_pdas_infeasible_direction_becomes_feasible():
+    # Feasibility-extension repro (Decision B 303DC088): a fixture variant
+    # whose unconstrained PDAS step violates bounds must, after bound-active
+    # extension + resolve, yield a feasible consistent validator-passing
+    # direction (or fail closed applied=False) — never an infeasible applied.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    # Steepen phase forcing so free dd overshoots bounds.
+    F2 = F.copy(); F2[nu:nu + npd] = F2[nu:nu + npd] * 8.0
+    p_on, dg_on = trust_region_step(J, F2, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                    lo, up, fixed, 5.0, descent_safeguard=True,
+                                    safeguard_z=d + lam0, pdas_direction=True, pdas_lam=lam0)
+    pd = dg_on['pdas_direction']
+    assert np.all(np.isfinite(p_on))
+    if pd['applied']:
+        dd = p_on[nu:nu + npd]
+        assert np.all(d + dd >= lo - 1e-12) and np.all(d + dd <= up + 1e-12)
+        vd = validate_trust_region_direction(p_on, F2, J, d + lam0, lo, up, fixed, d)
+        assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
+
+
 def test_OP053R10_pdas_rejects_invalid_inputs():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     with pytest.raises(ValueError):
