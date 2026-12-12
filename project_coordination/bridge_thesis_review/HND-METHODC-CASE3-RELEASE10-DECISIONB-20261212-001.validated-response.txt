@@ -1,0 +1,355 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-METHODC-CASE3-RELEASE10-DECISIONB-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "APPROVE the bounded failure accounting: one dedicated qualification was consumed, 36 passed and 1 failed, the contingent physical attempt was correctly NOT executed, and zero assemblies, Abaqus invocations and PBS submissions occurred. Do NOT approve the stated root cause or the proposed test-only successor with the helper unchanged. Independent code inspection shows the failure is not merely a wrong dense-equivalence expectation: the RELEASE10 integration blanket-activates exact projection switches (z <= lower or z >= upper), whereas production initial_active_membership activates only strict branches (z < lower or z > upper) plus fixed rows and exact switches start inactive. In the fixture, phase indices 0 and 1 are exact switches (z=0 and z=1, lambda=0) but were prescribed active; global rows 8 and 9 are their projection rows, not stationarity rows, and exact-switch consistency fails at index 0 (active lower requires dd+dlam <= 0, but dd=0 and dlam=2.50). Correcting only the test to inactive-rows-zero plus active-dd-at-bound would mask this active-set inconsistency. The authorized successor is therefore an amended bounded correction: fix PDAS active classification to production strict-membership semantics with direction-consistent exact-switch handling, strengthen the equivalence test to the full KKT/projection system including validator descent, then exactly one fresh dedicated qualification and one contingent local physical attempt only if every gate passes.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_AMENDED_SUCCESSOR_ONLY",
+
+      "test_expectation_only_fix_authorized": false,
+
+      "helper_unchanged_successor_authorized": false,
+
+      "pdas_active_classification_correction_authorized": true,
+
+      "qualification_test_strengthening_authorized": true,
+
+      "fresh_dedicated_qualification_executions_authorized": 1,
+
+      "qualification_wall_seconds_max": 300,
+
+      "conditional_local_physical_attempts_authorized": 1,
+
+      "physical_wall_seconds_max": 1800,
+
+      "physical_assembly_calls_max": 2000,
+
+      "physical_execution_condition": "Fresh qualification PASS, corrected code/test hashes bound in a new manifest, all 9 immutable input bindings verified, unique new attempt/reservation identity, unchanged validator/targets/thresholds, authenticated release identity and all prelaunch checks PASS.",
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "automatic_retry_authorized": false,
+
+      "once_only_accounting": true
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "release10_results_accepted": false,
+
+      "pdas_direction_qualified": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "OP053_RELEASE10_QUALIFICATION_RESULT_20261212.json",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "1e3fff25bd8c207534cf96c508c605a9396d3f78",
+
+      "parent_commit": "43e079eafed163ab6be24cb5da554ade4e945a8e",
+
+      "sha256_recomputed": "1910FEC141D5C94BC5AEEF8DB264140381DCF8F5C0383D5DBEF7AF4E2C03940D",
+
+      "observations": {
+
+        "numerical_package_commit": "92e32defdcc2274393fd94b9bdfbfc192763472f",
+
+        "bindings_commit": "43e079eaf",
+
+        "decision_a_approve_sha256": "D7DA24DA240A45E854FFF005909BE17CA183436C7D5E50154F0D362AFB89D0C0",
+
+        "command": "python -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+
+        "result": "1 failed, 36 passed in 2.09s",
+
+        "failed_test": "test_OP053R10_pdas_direction_descent_and_equivalence",
+
+        "exit_code": 1,
+
+        "invocations_consumed": 1,
+
+        "physical_attempt_executed": false,
+
+        "physical_assemblies_performed": 0,
+
+        "abaqus": 0,
+
+        "pbs": 0,
+
+        "cumulative_pbs_recorded": 138
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Commit chain and proposal identity",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "proposal_commit": "cb3ca68c35e37f72fdb1e4c10eb3dc1013432e17",
+
+        "proposal_is_ancestor_of_result": true,
+
+        "proposal_sha256_recomputed": "34B8905C70EE8CCABC3E9D2B6990654889B725280706AE6B54ED78F04248A6C7",
+
+        "implementation_commit": "92e32defdcc2274393fd94b9bdfbfc192763472f",
+
+        "bindings_commit": "43e079eafed163ab6be24cb5da554ade4e945a8e",
+
+        "result_commit": "1e3fff25bd8c207534cf96c508c605a9396d3f78",
+
+        "branch": "REPORTED_ONLY: agy/gap-f1640-10-r1-implementation was stated in the handoff; the fetched commit was verified by SHA."
+
+      }
+
+    },
+
+    {
+
+      "artifact": "RELEASE10 implementation diff at 92e32def",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "token_gate": "pdas_direction enabled only for OP053_AUTHENTICATED_RELEASE with the Phase4 R2 Decision A handoff identity; pdas_lam and safeguard_z=d+lambda are passed only under that token.",
+
+        "active_classification_in_code": "_act_lo = (z0 <= lower) and _act_up = (z0 >= upper), excluding fixed rows; active indices are their union plus fixed rows.",
+
+        "production_membership": "initial_active_membership activates fixed rows and strict branches only, (z < lower) or (z > upper); its docstring states exact switches start inactive.",
+
+        "fixture": "nu=3, npd=5, d=[0,1,0.5,0.3,0.7], lambda=[0,0,-0.9,0.9,0], z=d+lambda=[0,1,-0.4,1.2,0.7], lower=0, upper=1. Strict active phase indices are 2 and 3; indices 0 and 1 are exact switches.",
+
+        "row_mapping": "Global rows 8 and 9 are projection rows for phase indices 0 and 1. They are not stationarity rows. The helper solves active multipliers so stationarity rows are balanced; the nonzero values 2.50 and 3.52 appear through the projection rows because the fixture Jacobian treats exact switches as inactive (Pl=1) while PDAS prescribed them active.",
+
+        "exact_switch_consistency": "Index 0 is selected active at the lower exact switch but dd+dlam=0+2.50>0, violating the registered selected-active lower condition dd+dlam<=0. Index 1 satisfies the upper condition. Therefore at least one exact-switch selection is direction-inconsistent.",
+
+        "validator_descent": "Not reached because the dense-equivalence assertion failed first; descent remains unproven for this fixture."
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Bindings manifest at 43e079ea",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r10",
+
+        "review_handoff_id": "HND-METHODC-CASE3-PHASE4R2-DECISIONA-20261212-001",
+
+        "donor_npz_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+
+        "uel_sha256_in_manifest": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+
+        "timeout_seconds": 1800,
+
+        "prelaunch_15_of_15": "REPORTED_ONLY from the qualification record; the underlying prelaunch receipt was not among the review artifacts."
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_MANDATORY_CORRECTION",
+
+      "title": "Root cause is active-set inconsistency at exact switches, not only a test-expectation defect",
+
+      "finding": "The dense-equivalence assertion is indeed too blunt for prescribed active rows, but the specific nonzero rows expose a real classification mismatch: RELEASE10 blanket-activates z==lower and z==upper, contradicting production strict-membership semantics and exact-switch consistency at fixture index 0. A test-only correction with the helper unchanged would weaken qualification and could carry a wrong active set into the physical attempt.",
+
+      "required_action": "Change PDAS classification to production semantics: strict z<lower or z>upper plus fixed rows; exact switches start inactive. Then either apply the existing direction-consistent exact-switch correction (exact_switch_consistency/correct_active_set) with a bounded iteration count, or leave exact switches inactive for validator/Armijo/safeguard handling. Document the chosen rule and prove it with exact-switch tests of both signs. Do not blanket-activate exact switches."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_MANDATORY_QUALIFICATION_CONDITION",
+
+      "title": "Corrected equivalence must test the full KKT/projection system, not a weakened subset",
+
+      "finding": "Inactive-rows-zero plus active-dd-at-bound is necessary but not sufficient. It omits projection-row consistency, multiplier sign/complementarity, exact-switch branch consistency and validator descent, which were not reached in the failed run.",
+
+      "required_action": "The strengthened test must assert: mechanical and stationarity rows of Jp+F approximately zero; true directional projection residual using directional_projection_deriv approximately zero on strict, inactive and consistently selected exact-switch rows; strict active dd prescribed to the bound; inactive dlam=-lambda; active multiplier sign and complementarity under the registered convention; exact_switch_consistency PASS; feasible trial bounds; and validate_trust_region_direction selected-model and directional merit slopes both negative. Include a negative control proving blanket exact-switch activation on this fixture is detected as inconsistent."
+
+    },
+
+    {
+
+      "id": "F03",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN",
+
+      "title": "PDAS-specific qualification coverage was too narrow",
+
+      "finding": "The consumed qualification ran 37 tests across three files, but RELEASE10 added only one PDAS fixture test and one invalid-input test. That does not by itself demonstrate the full Decision A qualification matrix for the new direction algorithm.",
+
+      "required_action": "For the fresh qualification, either add PDAS-specific manufactured tests or map existing tests by name to every matrix item: strict lower, strict upper, interior/mixed, exact lower/upper switches with both direction signs, fixed rows, dense free-variable reference equivalence, coupled Jacobian directional derivatives including Kdu/Kud, descent acceptance and rejection/fallback, H15/history immutability, token-off/token-on isolation, invalid inputs, singular/ill-conditioned handling. Unmapped matrix items count as missing, not passed."
+
+    },
+
+    {
+
+      "id": "F04",
+
+      "severity": "MINOR",
+
+      "status": "OPEN",
+
+      "title": "PDAS branch bypasses Op052 column scaling and trust-region radius in the direction solve",
+
+      "finding": "The PDAS branch replaces the scaled TRF primary with an unscaled reduced solve and does not itself enforce delta_tr or dd bounds; downstream validator/Armijo and Cauchy safeguard remain authoritative, but Decision A required preserving Op052 scaling and recording direction safeguards.",
+
+      "required_action": "Either apply the existing column scaling consistently inside the reduced solve or document and test why the unscaled exact reduced solve preserves the registered problem, including conditioning diagnostics. Record PDAS norm, feasibility, descent status, fallback use and fallback reason in diagnostics. A finite PDAS vector alone must not be labelled applied-successful without validator/descent status."
+
+    },
+
+    {
+
+      "id": "F05",
+
+      "severity": "MINOR",
+
+      "status": "ACKNOWLEDGED",
+
+      "title": "Qualification record timestamp inconsistency",
+
+      "finding": "The record states recorded_at_utc 2026-12-12T20:20:00Z while the result commit timestamp is 2026-12-12 21:13:10 +0100 (20:13:10Z), about seven minutes earlier. This does not change the failure accounting but weakens provenance precision.",
+
+      "required_action": "Preserve the original record unchanged. In the successor handoff, state the corrected clock source and exact qualification start/end times; do not rewrite history."
+
+    },
+
+    {
+
+      "id": "F06",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "Whether PDAS breaks phase/projection stagnation remains untested",
+
+      "finding": "No physical attempt ran, validator descent was not reached, and no forward equilibrium, checkpoint, crack propagation or adaptive remeshing cycle has been established. RELEASE9 stagnation remains the latest physical result.",
+
+      "required_action": "Treat the fresh qualification and contingent physical attempt as an experiment only. Even a passing forward result is a candidate pending independent validation, with experimental, strict, production, restart and remeshing classifications kept separate."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "After correcting PDAS exact-switch active classification to production strict-membership semantics and strengthening qualification to the full KKT/projection system, does the reduced-space PDAS direction pass dedicated qualification and, contingently, break RELEASE9 phase/projection stagnation at the unchanged forward target without changing equations, donor, thresholds or validator?",
+
+      "expected_numerical_result": "One fresh dedicated qualification result with test-by-test matrix evidence; if and only if it passes and all prelaunch gates pass, one local historical-plus-forward physical attempt at historical U2=0.04625080951092959 mm and forward U2=0.04630080946092959 mm, reported with exact residuals and separate experimental/strict/production/restart classifications. Zero PBS and zero Abaqus. Failure at any gate stops the operation with no retry.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — RELEASE10 CORRECTED SUCCESSOR, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, correlation HND-METHODC-CASE3-RELEASE10-DECISIONB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. The consumed RELEASE10 qualification (36 passed, 1 failed, no physical attempt, 0 assemblies/Abaqus/PBS, cumulative PBS 138) is accepted as failure accounting only; PDAS is not qualified and no forward equilibrium or checkpoint is established. A test-expectation-only fix with the helper unchanged is NOT authorized. Authorized work, in order: (1) Correct only the PDAS branch active classification and diagnostics: strict active membership z<lower or z>upper plus fixed rows, exact switches start inactive, followed by either bounded direction-consistent exact-switch correction using exact_switch_consistency/correct_active_set or documented inactive handling through the unchanged validator/Armijo/safeguard. Do not blanket-activate z==lower or z==upper. Preserve equations, H15 floor/history semantics, bounds, Op052 scaling or document/test its consistent treatment, feasible model-aware line search, true-slope Armijo, Cauchy safeguard, validator, donor, targets and thresholds. Token-off behavior must remain unchanged. (2) Strengthen qualification tests to the full system: mechanical/stationarity Jp+F approximately zero; true directional projection residual approximately zero; strict active dd at bound; inactive dlam=-lambda; multiplier sign/complementarity; exact_switch_consistency PASS; feasible bounds; validator selected-model and directional merit slopes negative; negative control detecting blanket exact-switch activation on the fixture; plus the full PDAS matrix (strict lower/upper, interior/mixed, exact switches both signs, fixed, dense free-variable equivalence, Jacobian coupling Kdu/Kud, descent rejection/fallback, H15 immutability, token isolation, invalid inputs, singular/ill-conditioned handling), with existing tests counted only when mapped by name. (3) Bind the corrected code/test hashes in a new manifest with a unique new attempt/reservation identity; do not reuse the consumed _r10 qualification invocation. Verify all 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical target U2=0.04625080951092959 mm, forward target U2=0.04630080946092959 mm, thresholds strict 1e-12, intermediate 1e-11, experimental coupled 1e-10, production stationarity 1e-6, feasibility 1e-7, with physical audit, history preservation, no healing and rollback required and no threshold relaxation. (4) Run exactly ONE fresh dedicated local qualification, maximum 300 seconds. If any test fails, STOP: no physical attempt, no retry, no test weakening, no threshold change. (5) Only if qualification PASS and every prelaunch gate PASS, run exactly ONE local historical-plus-forward physical attempt, maximum 1800 seconds and 2000 assembly calls, serial only. Zero PBS, zero Abaqus, no HPC, no second qualification, no second physical attempt, no automatic retry, no A1/A2 repeat, no blind increment halving, no thesis/Method A/other-case work, no next increment/remesh/restart/production use even if the attempt appears to pass. Record exact start/end times with clock source, commands, elapsed times, files changed and hashes, commit/parent SHA, qualification test-by-test evidence and receipt, active/free counts, reduced dimensions, linear residuals/conditioning, PDAS accept/reject and Cauchy fallback counts with reasons, assembly calls, historical and forward residuals separately, and every missing item labelled DIRECTLY_VERIFIED, REPORTED_ONLY, INFERRED or MISSING. Submit the handoff, verification and final work directly to Muse via bridge_request.ready for independent review; do not consider the operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait for the independent review decision."
+
+}
