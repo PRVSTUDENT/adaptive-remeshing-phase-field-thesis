@@ -1,0 +1,337 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-027-RELEASE5-20261212-001",
+  "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "approval_scope": "NUMERICAL_PREPARATION_ACCEPTED_IN_SUBSTANCE_EXECUTABLE_RELEASE_NOT_ESTABLISHED",
+  "review_summary": "The numerical preparation has reached a sufficiently mature state for the intended bounded physical diagnostic. Independent GitHub inspection confirms the missing-provenance correction, preserved Kdu-specific applicability, corrected review-identity regression and reconciled invocation-5 record reporting 25 passed, exit code 0. No further numerical implementation or synthetic qualification campaign is justified. However, the supplied candidate release manifest is not the executable runtime manifest required by the actual PowerShell entrypoint. Both exact operation-definition paths and the required runtime-manifest path returned GitHub 404 at the release-pinning commit. The runtime-manifest path also returned 404 when retrieved from the active branch. The wrapper currently binds its runtime-manifest authentication to the advertised hash of the candidate summary, which lacks the execution-critical fields required by the wrapper. Consequently, copying the supplied candidate summary into the runtime location would not produce an executable guarded release, while constructing a different runtime manifest would invalidate its existing bound hash. This is now principally an execution-package binding blocker, not a reason to reopen the numerical verification method. Resolve only that blocker and provide the actual executable release package. No additional synthetic invocation or physical execution is authorized by this response.",
+  "decision_separation": {
+    "A": {
+      "numerical_preparation": "ACCEPTED_IN_SUBSTANCE_FOR_THE_INTENDED_BOUNDED_DIAGNOSTIC",
+      "physical_experiment_permission": "NOT_APPROVED",
+      "blocking_condition": "Actual executable runtime manifest and exact operation-definition binding are unavailable for independent inspection and are not established by the supplied candidate summary.",
+      "authorized_real_input_attempts": 0,
+      "authorized_additional_synthetic_invocations": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "automatic_retry": false,
+      "physical_approval_hash_binding_permitted": false
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED",
+      "status": "No new physical numerical evidence accepted. Historical accepted diagnostic evidence remains unchanged."
+    },
+    "C": {
+      "method_c_completion": "NOT_ESTABLISHED",
+      "status": "OPEN",
+      "reason": "Passing synthetic verification does not establish real-state Kdu correctness, coupled Newton convergence, forward crack propagation or multiple accepted incremental remeshing cycles."
+    }
+  },
+  "evidence_inspection": {
+    "numerical_source_commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+    "release_pinning_commit": "762f9e414897467252bfbdfbf9537b075ccc82aa",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "directly_inspected_artifacts": [
+      {
+        "path": "scripts/validation/coupled_newton_derivative_verification.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "git_blob_sha": "350f592eb1e59c2727eb96dea3948a23dd14996d"
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "git_blob_sha": "307a498d91187a6a74aec81d8d46aea3c7282658"
+      },
+      {
+        "path": "tests/unit/test_operation_027_stencil_aware_kdu.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "git_blob_sha": "52de2621a04b2a49d8c4967bb7bac98d6343de8e"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "git_blob_sha": "9dc71f0c63dc77b33105d203c723be7c0abada54"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "commit": "762f9e414897467252bfbdfbf9537b075ccc82aa",
+        "git_blob_sha": "c99e401c2b7b0c7028db74748bed361d81ea426c"
+      },
+      {
+        "path": "project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json",
+        "commit": "762f9e414897467252bfbdfbf9537b075ccc82aa",
+        "git_blob_sha": "163eca741c66d23756d6f10f781a8e333c52c6e1"
+      },
+      {
+        "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_027_OPTIONB.json",
+        "commit": "762f9e414897467252bfbdfbf9537b075ccc82aa",
+        "git_blob_sha": "afed1f2c203f3ceeeaaa58ad0b229da0ead2f432"
+      },
+      {
+        "path": "project_coordination/sessions/2026-12-12_operation_027_invocation5.json",
+        "commit": "762f9e414897467252bfbdfbf9537b075ccc82aa",
+        "git_blob_sha": "a6e83040472f57289f2dc0ff9fdc1ff887e581cd"
+      }
+    ],
+    "unsuccessful_exact_path_retrievals": [
+      {
+        "path": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261212_027.json",
+        "commit": "762f9e414897467252bfbdfbf9537b075ccc82aa",
+        "result": "GITHUB_404_NOT_FOUND"
+      },
+      {
+        "path": "project_coordination/candidate_definitions/method_c_case3_local_stageab_20261212_027.json",
+        "commit": "762f9e414897467252bfbdfbf9537b075ccc82aa",
+        "result": "GITHUB_404_NOT_FOUND"
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stageab_20261212_027.release-manifest.json",
+        "commit": "762f9e414897467252bfbdfbf9537b075ccc82aa",
+        "result": "GITHUB_404_NOT_FOUND"
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stageab_20261212_027.release-manifest.json",
+        "ref": "agy/gap-f1640-10-r1-implementation",
+        "result": "GITHUB_404_NOT_FOUND"
+      }
+    ],
+    "verification_limitations": [
+      "GitHub 404 establishes that the exact requested artifact could not be retrieved from the inspected repository reference. It does not establish that the artifact is absent from the executor's Windows-local filesystem.",
+      "Advertised SHA-256 values were not independently recomputed. Git blob hashes are not equivalent to file SHA-256 hashes.",
+      "The invocation-5 result is corroborated by the retrieved durable accounting document, but the original raw pytest output was not independently retrieved or reproduced.",
+      "Windows-local immutable input bytes, reservation state, interpreter identity and execution environment remain inaccessible to this reviewer.",
+      "The actual mocked PowerShell authorization-function execution has not been demonstrated by the supplied qualification source.",
+      "No repository writes, test executions, physical calculations or job submissions were performed by this reviewer."
+    ]
+  },
+  "findings": [
+    {
+      "id": "R27S_MISSING_PROVENANCE_FAIL_CLOSED",
+      "severity": "MAJOR",
+      "status": "RESOLVED_SOURCE_LEVEL",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/coupled_newton_derivative_verification.py:343-348",
+      "finding": "Explicitly targeted Kdu samples now immediately return False when endpoint_provenance is absent or None. The previous bypass is closed.",
+      "qualification_evidence": "The new test_T27S_missing_provenance_fail_closed exercises both central and separated second-order missing-provenance rejection.",
+      "disposition": "Preserve the implementation. No further correction requested."
+    },
+    {
+      "id": "R27R_KDU_GATE_SCOPE_REGRESSION",
+      "severity": "CRITICAL",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_AND_REPORTED_QUALIFICATION",
+      "finding": "The strengthened interval gate remains restricted to row_d:col_u. The diagnostic continues to attach target_block from the actual direction column identity. Nonmechanical Kdd and multiplier-identity paths are not subjected to the mechanical interval requirement.",
+      "disposition": "Do not reopen the accepted block-scope mechanism."
+    },
+    {
+      "id": "R27S_STALE_RELEASE_MANIFEST_FILE_HASHES",
+      "severity": "CRITICAL",
+      "status": "RESOLVED_FOR_NUMERICAL_SOURCE_HASH_RECORDS",
+      "evidence_status": "DIRECTLY_VERIFIED_RECORD_CONSISTENCY",
+      "finding": "The shared derivative module, diagnostic and synthetic test hashes in the supplied candidate manifest now agree with their RELEASE5 handoff values.",
+      "limitation": "Record agreement is not an independent raw-byte hash computation. Runtime wrapper identity must additionally distinguish the numerical-package revision, successor authorization revision and eventual approval-hash binding."
+    },
+    {
+      "id": "R27T_INVOCATION5_QUALIFICATION",
+      "severity": "MAJOR",
+      "status": "ACCEPTED_AS_RECONCILED_REPORTED_QUALIFICATION",
+      "evidence_status": "DIRECTLY_VERIFIED_ACCOUNTING_RECORD",
+      "finding": "The invocation-5 record identifies the authorized command, exact tested commit, exit code 0, 25 passing tests, pytest elapsed 0.86 seconds and wall elapsed 1.7 seconds. The record reports zero physical attempts, Stage C, Abaqus or PBS executions.",
+      "accounting": {
+        "synthetic_invocations_consumed": 5,
+        "synthetic_invocations_authorized": 5,
+        "remaining_synthetic_invocations": 0,
+        "reported_cumulative_pbs": 138,
+        "registered_pbs_cap": 142
+      },
+      "disposition": "Accept the reported passing qualification as sufficient numerical preparation evidence for proceeding toward the bounded diagnostic. Do not authorize invocation 6."
+    },
+    {
+      "id": "R27T_EXECUTABLE_OPERATION_DEFINITION",
+      "severity": "CRITICAL",
+      "status": "OPEN_BLOCKING_PHYSICAL_RELEASE",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_AND_FAILED_ARTIFACT_RETRIEVAL",
+      "source": "scripts/validation/Invoke-Mode1LocalStageAB.ps1:845-866 and 500-522",
+      "finding": "The actual CLI resolves an operation definition using the exact OperationId filename in operation_definitions or candidate_definitions. Both exact files returned GitHub 404 at the release-pinning commit. The supplied method_c_case3_op027_release_manifest.json is not either of those operation definitions.",
+      "required_operation_id": "method_c_case3_local_stageab_20261212_027",
+      "required_definition_fields": [
+        "commit_sha",
+        "manifest"
+      ],
+      "consequence": "Without the applicable definition, the reviewed wrapper entrypoint throws RELEASE_IDENTITY_UNBOUND before starting the numerical diagnostic. A definition that does not contain its required manifest field instead produces RELEASE_MANIFEST_UNBOUND.",
+      "required_correction": "Recover the already-prepared exact operation definition if it exists locally, or prepare the minimal operation-specific definition using the existing established schema. Publish an inspectable commit-pinned copy. Do not modify the general wrapper authorization design."
+    },
+    {
+      "id": "R27T_CANDIDATE_SUMMARY_RUNTIME_MANIFEST_MISMATCH",
+      "severity": "CRITICAL",
+      "status": "OPEN_BLOCKING_PHYSICAL_RELEASE",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_AND_MANIFEST_CONTENT",
+      "sources": [
+        "scripts/validation/Invoke-Mode1LocalStageAB.ps1:239-245",
+        "scripts/validation/Invoke-Mode1LocalStageAB.ps1:889-959",
+        "project_coordination/candidate_definitions/method_c_case3_op027_release_manifest.json"
+      ],
+      "finding": "The bound027.Manifest value is D1545314BAE86C55D45A3396A6C625934BF8F38970416F037EE8505BCC0F4727, identified in the handoff as the hash of the candidate summary manifest. Test-OwnerAuthorizedStageAB instead computes the raw-byte hash of project_coordination/local_execution/method_c_case3_local_stageab_20261212_027.release-manifest.json. The latter artifact could not be retrieved at the pinned release commit or active branch.",
+      "candidate_summary_fields_observed": [
+        "operation_id",
+        "task_id",
+        "review_id",
+        "source_commit",
+        "limits",
+        "files",
+        "synthetic_accounting"
+      ],
+      "execution_critical_fields_missing_from_candidate_summary": [
+        "attempt_id",
+        "workspace",
+        "working_directory",
+        "python_path",
+        "file_path",
+        "argument_list",
+        "output_directory",
+        "review_handoff_id",
+        "environment",
+        "timeout_seconds",
+        "immutable_bindings",
+        "witness_paths",
+        "expected_scientific_status",
+        "evidence_json_path",
+        "evidence_manifest_path",
+        "reservation_directory",
+        "authorization_expiry_utc"
+      ],
+      "deterministic_failure_chain": [
+        "If the supplied candidate summary is copied byte-for-byte into the runtime-manifest location, it still lacks the required executable workspace binding.",
+        "The reviewed entrypoint rejects a missing workspace field with RELEASE_MANIFEST_WORKSPACE_UNBOUND.",
+        "If a proper executable manifest is generated with the required fields, its bytes differ from the candidate summary.",
+        "The existing bound manifest hash cannot authenticate that different runtime manifest.",
+        "The candidate-summary hash therefore cannot be treated as an established executable runtime-manifest binding."
+      ],
+      "required_correction": "Publish the actual executable runtime manifest using the existing schema, with the exact immutable input and numerical source identities, execution environment, unique reservation, exclusive output directory, evidence destinations and authorized limits. Compute its actual SHA-256 and bind that runtime-manifest identity consistently into the operation definition, owner authorization and bound027 entry for a fresh physical-release transaction. Retain the candidate summary separately with its own distinct hash.",
+      "prohibitions": [
+        "Do not copy the candidate summary into the executable manifest location and claim it is ready.",
+        "Do not weaken the existing manifest authentication or workspace binding.",
+        "Do not launch the numerical child process directly to circumvent this issue.",
+        "Do not reserve or consume a physical attempt merely to discover this deterministic packaging error."
+      ]
+    },
+    {
+      "id": "R27T_ACTUAL_EXECUTION_LIMITS_NOT_INSPECTABLE",
+      "severity": "MAJOR",
+      "status": "OPEN_BLOCKING_PHYSICAL_RELEASE",
+      "evidence_status": "MISSING_RUNTIME_ARTIFACT",
+      "finding": "The summary and owner-authorization document specify the intended limits, but the actual executable manifest must establish the concrete child command, environment variables, timeout, immutable bindings and reservation identity enforcing those limits.",
+      "required_execution_limits": {
+        "maximum_physical_attempts": 1,
+        "maximum_wall_seconds": 600,
+        "maximum_assemblies": 200,
+        "maximum_phase_iterations": 500,
+        "phase_batch_size": 128,
+        "maximum_stage_c_solves": 0,
+        "maximum_abaqus_invocations": 0,
+        "maximum_pbs_submissions": 0,
+        "automatic_retry": false
+      },
+      "required_correction": "Expose the actual runtime values and their mapping to the existing diagnostic controls. Reuse the previously qualified Stage A/B execution schema. No new execution mechanism is requested."
+    },
+    {
+      "id": "R27S_STALE_WRAPPER_TEST_IDENTITY",
+      "severity": "MAJOR",
+      "status": "RESOLVED_SOURCE_LEVEL",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The regression now reads the applicable candidate manifest and owner authorization instead of permanently requiring the RELEASE3 identity.",
+      "disposition": "Preserve this correction."
+    },
+    {
+      "id": "R27S_WRAPPER_RUNTIME_QUALIFICATION",
+      "severity": "MINOR",
+      "status": "RESIDUAL_LIMITATION",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE",
+      "finding": "The wrapper regression remains a source-level registration and binding-consistency check rather than an actual mocked invocation of Test-Mode1LocalAuthorization.",
+      "disposition": "Label the evidence accurately. Do not launch another qualification campaign for this limitation. Resolve the actual executable release binding through direct artifact inspection."
+    },
+    {
+      "id": "R27S_COMPLETE_PRODUCTION_SHAPED_FIXTURE",
+      "severity": "MINOR",
+      "status": "ACCEPTED_WITH_LIMITATION",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE",
+      "source": "tests/unit/test_operation_027_stencil_aware_kdu.py:426-446",
+      "finding": "The new aggregate fixture reuses genuine nonlinear Op019 residual evaluations and stamps production-shaped target markers and endpoint provenance. It establishes aggregate acceptance under the expected provenance structure. However, its positive mechanical provenance flags are assigned directly rather than independently reconstructed from evaluated second endpoints, and the new function itself does not execute the corruption case described in its comment. Corruption rejection remains covered by separate existing regressions.",
+      "interpretation": "The 25-test result is useful qualification evidence, but it does not establish an end-to-end authentication of the physical stencil.",
+      "disposition": "Do not reopen the synthetic fixture campaign. The remaining substantive uncertainty should be resolved through measured physical diagnostic evidence."
+    },
+    {
+      "id": "R27T_WRAPPER_REVISION_HASH_DISTINCTION",
+      "severity": "MINOR",
+      "status": "REQUIRES_METADATA_CLARIFICATION",
+      "evidence_status": "DIRECTLY_VERIFIED_RECORD_DIFFERENCE",
+      "finding": "The candidate manifest lists wrapper SHA-256 D5F64A9BEF41AF39A80353EAB763BA0DA3175EB85B5997341268E0D17019AE00, while the handoff advertises successor wrapper SHA-256 8AFA253D0D05ED5EB5A7EFE02A7FAD030270011A5E4751CB8C1446E3D3E824A1. Independent retrieval confirms that the numerical-package and successor wrapper Git blob identities differ.",
+      "interpretation": "A later authorization-binding revision is expected to change wrapper bytes. This difference is not by itself evidence of corruption.",
+      "required_disposition": "Explicitly identify which wrapper revision each hash describes and authenticate the eventual executable wrapper using the existing supported mechanism. Do not introduce circular self-hashing or reopen the numerical source package."
+    },
+    {
+      "id": "R27_REAL_STATE_STENCIL_EXISTENCE",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "UNRESOLVED",
+      "evidence_status": "MISSING",
+      "finding": "Whether an informative mechanical direction exists on the unchanged increment-16 state with adequate authenticated central or same-side second-order stencil width remains the primary unresolved scientific question.",
+      "disposition": "Once the executable release binding is established, prioritize the single bounded physical Stage A/B diagnostic. Do not perform further speculative numerical corrections.",
+      "interpretation": "A negative search over at most 512 candidates establishes only a bounded negative search result. It does not prove that no admissible direction exists or that the analytical Kdu tangent is incorrect."
+    }
+  ],
+  "preserved_numerical_contract": {
+    "diagnostic_job": 1427568,
+    "case": 3,
+    "step": 3,
+    "committed_increment": 15,
+    "target_increment": 16,
+    "remaining_target_block": "row_d:col_u",
+    "historically_reported_accepted_blocks": 8,
+    "required_complete_blocks": 9,
+    "relative_fd_tolerance": 0.00001,
+    "absolute_fd_tolerance": 0.000000001,
+    "res_scale": 0.001,
+    "minimum_admissible_h": 0.000001,
+    "maximum_admissible_h": 0.001,
+    "minimum_same_side_step_separation_factor": 2,
+    "maximum_candidate_evaluations": 512,
+    "diagnostic_residual_strict_upper_bound": 0.000000000001,
+    "physical_formulation_changes_authorized": false,
+    "analytical_tangent_changes_authorized": false,
+    "immutable_input_changes_authorized": false,
+    "acceptance_tolerance_changes_authorized": false
+  },
+  "execution_accounting": {
+    "synthetic_invocations_consumed": 5,
+    "synthetic_invocations_authorized": 5,
+    "remaining_synthetic_invocations": 0,
+    "additional_synthetic_invocations_authorized": 0,
+    "reported_operation_027_real_input_executions": 0,
+    "newly_authorized_real_input_executions": 0,
+    "newly_authorized_stage_c_solves": 0,
+    "newly_authorized_abaqus_invocations": 0,
+    "newly_authorized_pbs_submissions": 0,
+    "reported_cumulative_pbs_submissions": 138,
+    "registered_pbs_cap": 142,
+    "numerically_remaining_pbs_allocation": 4,
+    "physical_execution_authorized_by_this_response": false,
+    "automatic_retry": false
+  },
+  "next_instruction_to_antigravity": "Perform one final metadata-only executable-release reconciliation named METHOD-C-CASE3-OP027-EXECUTABLE-RELEASE-BINDING-20261212. Freeze the numerical source and synthetic tests at ef558b15de3373e46faa6612e5fa32941ba88f8f. Accept invocation 5 as the completed numerical qualification; the allocation remains exhausted at 5/5. Do not change the derivative algorithm, diagnostic, candidate search, physical formulation, analytical tangent or tests, and do not run any additional pytest invocation. Inspect the existing operation-027 local release artifacts. Recover or minimally prepare the exact operation definition required by Invoke-Mode1LocalStageABFromManifest and the actual project_coordination/local_execution/method_c_case3_local_stageab_20261212_027.release-manifest.json using the established runtime schema. The currently published candidate summary is not the executable manifest and must remain distinct. Populate and authenticate all actual execution-critical fields, including workspace, interpreter, child arguments, environment controls, timeout, eight immutable inputs, qualified numerical source identities, reservation and evidence destinations. Confirm that the resulting runtime manifest enforces one attempt, 600 seconds, 200 assemblies, 500 phase iterations, batch size 128, Stage A/B only and zero Stage C, Abaqus or PBS. Compute its actual raw-byte SHA-256 and reconcile the fresh operation definition, owner authorization and operation-specific wrapper binding against that exact runtime artifact. Publish inspectable commit-pinned copies, clearly distinguish candidate-summary and runtime-manifest hashes, and preserve the original RELEASE1 through RELEASE5 transactions. Submit one fresh Decision A physical-release request containing these actual executable artifacts, not another numerical qualification report. No additional synthetic invocation, numerical child launch, physical attempt reservation, Stage C solve, Abaqus invocation or PBS submission is authorized by this response. The RELEASE5 response must not be bound as APPROVE. This reconciliation is limited to one metadata-only batch; no generalized infrastructure work is authorized. If the exact executable release cannot be established within the 13 December research freeze, stop this campaign and preserve the scientifically defensible partial Method C demonstration, including the accepted historical results, the completed synthetic qualification and unresolved real-state Kdu verification. The remaining research priority is measured physical evidence, not further software development.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the already-qualified frozen numerical package can be bound to the actual existing guarded Stage A/B runtime entrypoint using an inspectable executable manifest with the exact immutable inputs, execution limits and once-only reservation required for the unresolved real-state Kdu diagnostic.",
+    "expected_numerical_result": "One metadata-only release reconciliation with a complete commit-pinned executable operation definition, actual runtime manifest, independently inspectable execution controls, consistent operation-specific authorization bindings and distinct raw-byte hashes. Preserve the completed 25-test qualification and exhausted 5/5 synthetic allocation. No additional synthetic or physical execution is authorized until a valid fresh physical-release decision.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
