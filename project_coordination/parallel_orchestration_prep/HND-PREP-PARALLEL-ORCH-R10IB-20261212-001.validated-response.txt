@@ -1,0 +1,265 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-R10IB-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "APPROVE RELEASE10I terminal accounting. This is the first physical application of PDAS directions: qualification PASS 39/39, historical PASS, forward SHARED_OUTER_NATURAL_EXHAUSTION with trace 100, PDAS applied 99/100, Cauchy fallback 28, assemblies 436, elapsed 817.6 s, combined pre-residual 9.666910947511095e-7 to 3.7327431440031056e-7, last blocks mechanical 3.432294469974921e-8, phase stationarity 3.5550134387622803e-7, projection 3.7327431440031056e-7. Improvement over RELEASE9 plateau 4.16e-7 is modest and still about 3733x above the 1e-10 gate; no forward equilibrium or checkpoint, reservation TERMINAL, zero Abaqus/PBS. PDAS application is therefore necessary progress but not sufficient convergence. Next operation: offline plateau diagnosis from the _r10i trace, then sparse-direct reduced-system variant as the first scientifically distinct successor, synthetic qualification and one contingent physical attempt. Exact-line-search and block-preconditioned variants are to be prepared in parallel as distinct alternatives for subsequent concurrent qualification if sparse-direct does not break the plateau. No blind iteration-count increase, increment halving or threshold relaxation.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "m1_forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false,
+
+    "pdas_first_physical_application": true
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_PLATEAU_DIAGNOSIS_AND_SPARSE_DIRECT_SUCCESSOR",
+
+      "offline_plateau_diagnosis_authorized": true,
+
+      "sparse_direct_reduced_solve_variant_authorized": true,
+
+      "exact_line_search_variant_preparation_authorized": true,
+
+      "block_preconditioned_variant_preparation_authorized": true,
+
+      "fresh_dedicated_qualification_executions_authorized": 1,
+
+      "qualification_wall_seconds_max": 300,
+
+      "conditional_local_physical_attempts_authorized": 1,
+
+      "physical_wall_seconds_max": 1800,
+
+      "physical_assembly_calls_max": 2000,
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "hpc_execution_authorized": false,
+
+      "automatic_retry_authorized": false,
+
+      "once_only_accounting": true
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "release10i_results_accepted": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "OP053_RELEASE10I_TERMINAL_RECORD_20261212.json",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "50057ca6",
+
+      "observations": {
+
+        "qualification": "39 passed in 1.74s, exit_code 0",
+
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r10i",
+
+        "historical": "PASS experimental audit",
+
+        "forward_termination": "SHARED_OUTER_NATURAL_EXHAUSTION",
+
+        "trace_entries": 100,
+
+        "pdas_applied_entries": 99,
+
+        "cauchy_fallback_entries": 28,
+
+        "assembly_calls_used": 436,
+
+        "elapsed_seconds": 817.6,
+
+        "combined_pre_first": 9.666910947511095e-07,
+
+        "combined_pre_last": 3.7327431440031056e-07,
+
+        "forward_experimental_pass_1e-10": false,
+
+        "checkpoint_established": false,
+
+        "abaqus": 0,
+
+        "pbs": 0
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Commit identity note",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "handoff_commit_sha": "fdd0c179a",
+
+        "fdd0c179_role": "Bindings commit for _r10i",
+
+        "terminal_record_commit": "50057ca6 draft commit containing terminal record; successor handoffs must pin artifacts to commits actually containing them"
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "CRITICAL",
+
+      "status": "OPEN",
+
+      "title": "Applied PDAS directions plateau at joint phase/projection residual about 3.7e-7",
+
+      "finding": "PDAS applied 99/100 and Cauchy fallback fell from 67 to 28, yet combined residual improved only from RELEASE9 4.16e-7 to 3.73e-7 over 100 outer iterations. Direction application is solved; convergence rate is not. Increasing iteration count without mechanism evidence is not authorized.",
+
+      "required_action": "Offline trace diagnosis: per-iteration combined/block residuals, accepted alpha, backtracks, Armijo slope, active-set size and churn, bound activations, corrections, Cauchy triggers, linear-solve residual/conditioning indicators, damage increment norms and blocker locations. Determine whether plateau is line-search damping, active-set cycling, linear-solve accuracy, coupling or globalization limited, labelled by evidence."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_SUCCESSOR_SELECTED",
+
+      "title": "Sparse-direct reduced solve is the first distinct alternative",
+
+      "finding": "Iterative linear-solve accuracy or conditioning may limit PDAS direction quality on the physical system while synthetic fixtures pass. Sparse-direct comparison on identical states isolates linear algebra without changing nonlinear equations.",
+
+      "required_action": "Implement token-gated sparse-direct reduced-system solve preserving PDAS active-set, feasibility, validator, Armijo and safeguard semantics; compare direction, reduced residual, slope, alpha and cost against current solver on synthetic and archived-state fixtures; qualify once and contingently test physically once."
+
+    },
+
+    {
+
+      "id": "F03",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_PREPARATION",
+
+      "title": "Exact line search and block preconditioning prepared as parallel alternatives",
+
+      "finding": "If sparse-direct does not break the plateau, sequential RELEASE iterations waste the remaining time before 15 Dec freeze. Distinct globalization and coupling alternatives should be ready for concurrent qualification.",
+
+      "required_action": "Prepare exact-line-search and block-preconditioned/Schur variant specifications, qualification matrices, budgets and concurrency independence statements without executing them in this scope. Energy minimization must not replace registered H15 equations."
+
+    },
+
+    {
+
+      "id": "F04",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "M1 remains unestablished",
+
+      "finding": "Forward combined residual remains about 3733x above 1e-10. No checkpoint, crack propagation or repeated remeshing claim is supported.",
+
+      "required_action": "Keep master OPEN, dual 1e-10 gate unchanged, no tolerance tightening or sensitivity campaign until M1-M4 succeed."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "Is the 3.7e-7 joint phase/projection plateau caused by linear-solve accuracy/conditioning, line-search damping, active-set churn or coupling, and does a sparse-direct reduced-system PDAS direction break it to combined residual <=1e-10 at the unchanged forward target?",
+
+      "expected_numerical_result": "Offline plateau diagnosis with per-iteration evidence, sparse-direct synthetic/archived-state comparison, one fresh qualification PASS, then one contingent local historical-plus-forward attempt maximum 1800 seconds and 2000 assemblies, zero PBS/Abaqus, reporting PDAS applied count, alpha/backtracks, active churn, linear residuals, block residuals and audit.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — PLATEAU DIAGNOSIS AND SPARSE-DIRECT PDAS SUCCESSOR, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, authorizing correlation HND-PREP-PARALLEL-ORCH-R10IB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. Accepted facts: qualification PASS 39/39; _r10i historical PASS; forward exhaustion trace 100, PDAS applied 99/100 first physical application, Cauchy 28, assemblies 436, elapsed 817.6 s, combined 9.67e-7 to 3.73e-7, last mech 3.43e-8 phase 3.56e-7 proj 3.73e-7, no equilibrium/checkpoint, 0 Abaqus/PBS. Authorized work: (1) Offline plateau diagnosis from _r10i trace: per-iteration residuals, accepted alpha, backtracks, slopes, active size/churn, bound activations, corrections, Cauchy triggers, linear-solve residuals/conditioning indicators, increment norms, blocker locations; classify limiting mechanism with DIRECTLY_VERIFIED, REPORTED_ONLY, INFERRED or MISSING labels. No iteration-count increase or increment-halving proposal without mechanism evidence. (2) Implement token-gated sparse-direct reduced-system solve variant preserving PDAS active-set/feasibility/validator/Armijo/safeguard semantics and registered equations; compare against current linear solver on identical synthetic/archived states for direction difference, reduced residual, slope, alpha_max, memory and cost. Prepare exact-line-search and block-preconditioned/Schur variant specifications and qualification plans in parallel without executing them. (3) Synthetic qualification coverage for sparse-direct equivalence, singular/ill-conditioned handling, feasible-or-fail-closed return, token isolation and fallback. Static py_compile/audit only before qualification; no pytest pre-run. (4) Bind hashes in new manifest recording this authorizing correlation, fresh unique attempt identity, driver/manifest identity alignment to this correlation, offline identity preflight before reservation consumption, 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical U2=0.04625080951092959 mm, forward U2=0.04630080946092959 mm, combined gate <=1e-10, thresholds unchanged, audit/history/no-healing/rollback required. Pin artifacts to commits actually containing them. (5) Exactly ONE fresh qualification maximum 300 seconds; FAIL stops, no physical attempt or retry. (6) Only if qualification, preflight and all gates PASS, exactly ONE local historical-plus-forward physical attempt maximum 1800 seconds and 2000 assemblies, serial only. Zero PBS/Abaqus/HPC, no second attempt, no automatic retry, no merge, no M2-M7, no next increment/remesh/restart/production use. Record times with clock source, commands, elapsed, assemblies, commit/parent, files/hashes, plateau diagnosis, solver comparison, qualification receipt, PDAS/Cauchy counts, alpha/backtracks, active churn, linear residuals, historical/forward residuals separately, feasibility, H15/history, no-healing, energy, rollback and missing items. Submit directly to Muse via bridge_request.ready; do not consider operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait."
+
+}
