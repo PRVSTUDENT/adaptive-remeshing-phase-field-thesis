@@ -1,0 +1,19 @@
+{
+  "record_type": "OP053_RELEASE10C_QUALIFICATION_RESULT",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "numerical_package_commit": "f07a36fdad02568f1e318a9fa2d43ebf61b08a83",
+  "bindings_commit": "483a245d7",
+  "decision_b_approve_sha256": "0EC8EF8712DAF4699D1F6DF86FAAAF0EF49492D570D2E4018294212CFEE8175C",
+  "command": "python -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+  "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+  "result": "1 failed, 36 passed in 2.13s",
+  "failed_test": "test_OP053R10_pdas_direction_descent_and_equivalence",
+  "failure_detail": "ValueError broadcast (3,) vs (5,) at projection-residual assertion: test used F[2*npd:] (nu=3 rows) instead of projection block F[nf+npd:] with nf=nu+npd=8. Mechanical+stationarity assertion (rows :2*npd) PASSED before the broadcast error, as did applied/finite/active_count. Pure test-indexing defect introduced in the corrected successor; helper strict-membership behavior not implicated. Validator descent assertions not reached.",
+  "exit_code": 1,
+  "invocations_consumed": 1,
+  "recorded_at_utc": "2026-12-12T20:28:00Z",
+  "conditions": "Fresh dedicated qualification per Decision B successor instruction. Physical attempt NOT executed (qualification FAIL gate). Zero assemblies/Abaqus/PBS.",
+  "physical_attempt_executed": false,
+  "abaqus": 0,
+  "pbs": 0
+}

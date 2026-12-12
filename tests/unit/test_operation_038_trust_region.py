@@ -520,7 +520,8 @@ def test_OP053R10_pdas_direction_descent_and_equivalence():
     assert np.max(np.abs(r[:2 * npd])) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
     _dd = p_on[nu:nu + npd]; _dl = p_on[nu + npd:nu + 2 * npd]
     _proj = directional_projection_deriv(_dd, _dl, d + lam0, lo, up, fixed)
-    assert np.max(np.abs(F[2 * npd:] + _proj)) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
+    _nf = nu + npd
+    assert np.max(np.abs(F[_nf + npd:] + _proj)) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
     # Exact-switch indices 0,1 (z at bounds, lambda 0) must NOT be prescribed
     # active: negative control against blanket activation (F01).
     assert dg_on['pdas_direction']['active_count'] == 0
