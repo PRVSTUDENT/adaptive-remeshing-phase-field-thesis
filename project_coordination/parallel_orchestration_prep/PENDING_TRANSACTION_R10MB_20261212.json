@@ -1,0 +1,17 @@
+{
+  "record": "PENDING_BRIDGE_TRANSACTION_R10MB",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-R10MB-20261212-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "master_goal_status": "OPEN",
+  "dispatch": {
+    "publisher_task": "s11s1ne4h",
+    "published_at_local": "2026-12-12 23:05:12 +01:00 (archive request_20261212_230512)",
+    "outcome": "publisher timeout exit 1 after ~40 min; bridge_request.ready still present, lock released, NO bridge_response.ready",
+    " preserved": "request file left untouched for reconciliation; no resend, no overwrite"
+  },
+  "resume_condition": "On next session: check bridge_response.ready for matching handoff; if present validate outer+inner JSON (status OK, correlation match) then archive as validated-response; if absent, diagnose PAD/ChatGPT state (WAITING/SENT indicator, duplicate RobotV3 consumers) before any redispatch decision. Do NOT duplicate dispatch blindly.",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "head_at_dispatch": "f14f1504b (draft commit); terminal record in same commit chain"
+}
