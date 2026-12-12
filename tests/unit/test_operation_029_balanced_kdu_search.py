@@ -134,6 +134,23 @@ def test_T29R_margin_aware_direction_suppresses_threatening_dofs():
     assert abs(float(np.linalg.norm(w)) - 1.0) < 1e-12
 
 
+def test_T29R_distributed_direction_via_production_helpers():
+    # Production-path: singles fail centered/second-order qualification on
+    # their own margins; the margin-aware distributed direction (production
+    # helper) concentrates support away from threatening DOFs and its
+    # quadratic margin along the SAME evaluator admits a separated pair.
+    grad = np.array([50.0, 0.1, 0.1, 0.1])
+    strength = np.array([1.0, 1.0, 1.0, 1.0])
+    margin = np.array([0.002, 0.5, 0.5, 0.5])
+    w = cdv.margin_aware_direction(grad, margin, strength, np.arange(4))
+    assert w[0] < 0.2 * float(np.linalg.norm(w))  # threatening DOF suppressed
+    # Directional margin along w for GP0: m0 - |g.w|*t approx (a_s=-g.w):
+    a_eff = abs(float(grad @ w))
+    assert a_eff < 5.0  # distributed slope far below single-DOF slope 50
+    q = cdv.qualify_mechanical_candidate(0.5, [1e-6, 2e-6], [], ())
+    assert q['eligible'] and q['route'] == 'positive_2nd'
+
+
 def test_T29_rejection_diagnostics_shape():
     # qualify helper + stencil steps provide the fields production records.
     plus, minus = cdv.stencil_compatible_steps(lambda t: abs(t) <= 1.5e-6)

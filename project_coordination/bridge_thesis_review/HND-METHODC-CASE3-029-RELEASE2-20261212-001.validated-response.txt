@@ -1,0 +1,389 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-029-RELEASE2-20261212-001",
+  "task_id": "METHOD-C-CASE3-INFORMATIVE-BALANCED-KDU-DIRECTION-PREPARATION-20261212-029",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "approval_scope": "NONE",
+  "review_summary": "REJECT Decision A for Operation 029 RELEASE2 because the executable authorization binding remains pinned to the previously rejected RELEASE1 package. Independent retrieval of the wrapper at metadata commit 213ccb136 confirms that bound029 still references RELEASE-20261212-001, numerical commit b142c27bb and manifest hash 4CBF7FB8. The retrieved owner authorization retains the same obsolete identities. Only the operation definition and runtime manifest were updated in the successor metadata commit. Consequently, the advertised RELEASE2 executable binding is not internally consistent and cannot be approved. The two principal numerical defects from RELEASE1, reduced-coordinate indexing and signed sparse-column maxima, are now corrected in the actual production helper. Measured DOF prioritization and raw stencil diagnostics are also improved. Do not reopen these resolved numerical findings. The remaining work is narrowly restricted to executable identity reconciliation, genuinely distinct reserve candidates and the previously required production-path qualification. Preserve the final remaining synthetic invocation. No physical execution is authorized.",
+  "decision_separation": {
+    "A": {
+      "physical_experiment_permission": "REJECTED",
+      "authorized_real_input_attempts": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "physical_approval_hash_binding_permitted": false,
+      "automatic_retry": false,
+      "reason": "The executable wrapper and owner authorization refer to RELEASE1 rather than the requested RELEASE2 package."
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED",
+      "status": "No Operation 029 real-input result is available for scientific acceptance. The Operation 027 bounded negative record remains accepted."
+    },
+    "C": {
+      "method_c_completion": "NOT_ESTABLISHED",
+      "status": "OPEN",
+      "reason": "Complete real-state Kdu derivative verification, coupled Newton convergence, accepted forward propagation and multiple incremental remesh-transfer-continuation cycles remain unestablished."
+    }
+  },
+  "evidence_inspection": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "corrected_numerical_commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a",
+    "release_metadata_commit": "213ccb136ca93825bc1e529d98d019ba55964a34",
+    "previous_rejected_numerical_commit": "b142c27bb0bf1d2059c9696d5e3ed6b47ab67725",
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "directly_inspected_artifacts": [
+      {
+        "path": "scripts/validation/coupled_newton_derivative_verification.py",
+        "commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a",
+        "advertised_sha256": "ACB562182C92EEA0775BBF5D056EA625D77A2BFFD588EC39A56CC1F5132FE729",
+        "inspection": "Retrieved production kdu_column_strengths and margin_aware_direction implementations.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a",
+        "advertised_sha256": "05C84257C7D0374ACD5F5C1A578F8A6249796CA8337D063748F365D72C478A81",
+        "inspection": "Retrieved corrected production candidate search, sparse-ranking integration, measured DOF prioritization, deduplication, stencil diagnostics and reserve-family construction.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "tests/unit/test_operation_029_balanced_kdu_search.py",
+        "commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a",
+        "advertised_sha256": "5AF7399C4DEDD502DC3A6C972289253BE215A7445C6A5BCECDCE732CCD69B3EB",
+        "inspection": "Seven synthetic test functions inspected, including the two new actual production-helper tests.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/local_execution/method_c_case3_local_stageab_20261212_029.release-manifest.json",
+        "commit": "213ccb136ca93825bc1e529d98d019ba55964a34",
+        "advertised_sha256": "1248AF0FDA7EE4EF1DC1227DD6879DDAA0B7562834881681AADC52B69B16737C",
+        "inspection": "Corrected numerical commit, RELEASE2 identity, eight immutable bindings and execution limits are present.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "commit": "213ccb136ca93825bc1e529d98d019ba55964a34",
+        "advertised_sha256": "F04C819B1A8D6B7125DBA3205B8F34E2983D5DD05CA3973AA60380B4340B69A2",
+        "retrieved_git_blob_sha": "dfa0cbbff128cc8d5713cac907b99b53ec8b5359",
+        "inspection": "Retrieved twice. Both inspections show that bound029 retains RELEASE1 identities.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/operation_definitions/method_c_case3_local_stageab_20261212_029.json",
+        "commit": "213ccb136ca93825bc1e529d98d019ba55964a34",
+        "inspection": "Operation definition correctly references RELEASE2 and corrected numerical commit 1e5fbb196.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_029_OPTIONB.json",
+        "commit": "213ccb136ca93825bc1e529d98d019ba55964a34",
+        "inspection": "Exclusive authorization binding still refers to RELEASE1, b142c27bb and the previous runtime manifest hash.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "project_coordination/sessions/2026-12-12_operation_029_accounting.json",
+        "commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a",
+        "inspection": "Retrieved accounting record still documents invocation 1 with 30 passed tests. Invocation 2 with 32 passed is reported in the submitted request but is not corroborated by this particular accounting artifact.",
+        "evidence_status": "DIRECTLY_VERIFIED_RECORD"
+      }
+    ],
+    "independent_commit_comparison": {
+      "base": "1e5fbb19699e052ff08a844bf002fe3a871c811a",
+      "head": "213ccb136ca93825bc1e529d98d019ba55964a34",
+      "commits_ahead": 1,
+      "commits_behind": 0,
+      "changed_files": [
+        "project_coordination/local_execution/method_c_case3_local_stageab_20261212_029.release-manifest.json",
+        "project_coordination/operation_definitions/method_c_case3_local_stageab_20261212_029.json"
+      ],
+      "wrapper_modified_in_metadata_commit": false,
+      "owner_authorization_modified_in_metadata_commit": false,
+      "numerical_sources_modified_in_metadata_commit": false,
+      "conclusion": "The metadata commit does not establish the claimed complete RELEASE2 binding."
+    }
+  },
+  "findings": [
+    {
+      "id": "R29R_WRAPPER_STALE_RELEASE_BINDING",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "observed_wrapper_binding": {
+        "operation": "method_c_case3_local_stageab_20261212_029",
+        "review": "HND-METHODC-CASE3-029-RELEASE-20261212-001",
+        "commit": "b142c27bb0bf1d2059c9696d5e3ed6b47ab67725",
+        "source": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+        "manifest_sha256": "4CBF7FB8765ED034DC037EFE7C0A8286437BD25B888E6DF569E0B724523FC205",
+        "approve": "TO_BE_PINNED_AT_COMMIT"
+      },
+      "requested_release_binding": {
+        "review": "HND-METHODC-CASE3-029-RELEASE2-20261212-001",
+        "commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a",
+        "manifest_sha256": "1248AF0FDA7EE4EF1DC1227DD6879DDAA0B7562834881681AADC52B69B16737C"
+      },
+      "finding": "The actual committed wrapper does not match the proposed release identity. Binding an approval hash alone cannot correct this mismatch.",
+      "required_correction": "Create a consistent successor release binding using a fresh review identity, final corrected package commit and final runtime manifest digest. Preserve the historical rejected RELEASE1 and RELEASE2 transaction artifacts. Do not bypass identity validation."
+    },
+    {
+      "id": "R29R_OWNER_AUTHORIZATION_STALE_BINDING",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The owner authorization exclusive_binding retains RELEASE1 review ID, b142c27bb corrected_package_commit and 4CBF7FB8 manifest digest.",
+      "required_correction": "Obtain or publish the applicable genuinely authorized successor binding under the established owner-authorization route. Ensure the exact exclusive_binding agrees with the successor wrapper and runtime manifest. Do not fabricate authorization or cryptographic authentication."
+    },
+    {
+      "id": "R29_REDUCED_COLUMN_INDEX",
+      "severity": "CRITICAL",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The production diagnostic now passes the reduced Kdu block to cdv.kdu_column_strengths. The helper traverses CSC columns by their reduced positions. The previous incorrect use of free[_pos] as a matrix column index is removed.",
+      "qualification": "The new synthetic test calls the actual production helper with a SciPy CSC matrix and verifies the reduced-coordinate result.",
+      "instruction": "Preserve this correction. No further redesign is requested."
+    },
+    {
+      "id": "R29_SIGNED_COLUMN_MAXIMUM",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The production helper computes np.max(np.abs(seg)) for finite CSC column entries. Empty columns yield zero and columns containing nonfinite entries yield NaN. The diagnostic filters nonfinite strengths before ranking.",
+      "qualification": "The newly added synthetic helper test includes all-negative and mixed-sign informative columns.",
+      "instruction": "Preserve this correction."
+    },
+    {
+      "id": "R29_MEASURED_DOF_PRIORITY",
+      "severity": "MINOR",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Global DOF identifiers 7071 and 11077 are explicitly mapped to reduced positions and prioritized when their corresponding column strengths exceed 1e-9."
+    },
+    {
+      "id": "R29_FAMILY_STARVATION",
+      "severity": "MAJOR",
+      "status": "RESOLVED_IN_SOURCE",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The production candidate-family allocations remain 3/128/128/128/125, summing to the unchanged hard cap of 512. Localized candidates cannot consume the complete global allocation."
+    },
+    {
+      "id": "R29_RESERVE_REPEATS_LOCALIZED",
+      "severity": "MAJOR",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "A normalized-direction SHA-256 deduplication set now prevents repeated vectors from reaching the expensive candidate-screening function. However, the reserve family still iterates the identical truncated 64-column _informative list and generates the same signed unit directions as the localized family.",
+      "consequence": "After an unsuccessful localized search, the reserve family is effectively nonproductive. Duplicate screening costs are reduced, but the reserved search opportunity does not generate distinct informative directions. Duplicate trial records also remain outside the screened-candidate counter.",
+      "required_correction": "Retain the complete informative ranking separately from the prioritized localized subset. Generate reserve directions from previously unevaluated informative columns. Distinguish generated, duplicate-rejected and actually evaluated counts, and preserve the original cap."
+    },
+    {
+      "id": "R29_MARGIN_AWARE_CONSTRUCTION",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The new production helper weights column strength by the inverse of one plus absolute directional-gradient magnitude divided by a global median absolute history margin. This is genuinely margin-dependent, but it does not explicitly identify the limiting integration-point margins or their individual directional sensitivities.",
+      "interpretation": "The implementation is a margin-scaled heuristic rather than a demonstrated local branch-margin optimization. Exact downstream branch authentication remains the authoritative gate.",
+      "disposition": "Retain the current heuristic for the bounded experiment if the remaining qualification requirements pass. Do not initiate another optimization framework or claim that this heuristic guarantees branch compatibility."
+    },
+    {
+      "id": "R29_REJECTION_DIAGNOSTICS",
+      "severity": "MINOR",
+      "status": "SUBSTANTIALLY_IMPROVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Candidate records now preserve raw endpoint-compatible steps, exact-clean steps, support count, direction norm, eligibility route and rejection reason. However, limiting integration-point margin data and complete family outcome counts remain absent.",
+      "required_correction": "Add compact limiting-margin diagnostics from the already available branch data, and derive per-family generated, duplicate, informative, compatible and eligible counts from the existing trial records. Do not perform additional residual assemblies solely for logging."
+    },
+    {
+      "id": "R29_PRODUCTION_REGRESSION_MISSING",
+      "severity": "MAJOR",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The new sparse-ranking and margin-weighting tests invoke actual production helpers. This is a material improvement. Nevertheless, the family-budget test still constructs a separate local consider function, the combination test independently recreates candidate generation, and the distributed-success test supplies independently chosen margin coefficients and successful step lists. No integrated synthetic test exercises the actual production candidate-search path from failed localized candidates through a generated distributed candidate and its authenticated stencil.",
+      "required_correction": "Use the final remaining synthetic invocation to qualify the actual candidate-search implementation, including reachable distributed search and distinct reserve directions. A shared import-safe callable or exact production-path synthetic harness is acceptable. Do not add a generalized verification framework."
+    },
+    {
+      "id": "R29R_RUNTIME_SOURCE_AUTHENTICATION",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The RELEASE2 runtime manifest still lists only three scientific runtime source hashes. The previously requested five-module inventory remains incomplete.",
+      "missing_runtime_modules": [
+        "scripts/validation/verify_n3_early_r1_preflight_qa15_to_qa17.py",
+        "scripts/validation/resolve_qa07_to_qa10_and_donor_212.py"
+      ],
+      "required_correction": "Include the complete five-module source inventory in the final release package and authenticate all runtime bytes against the corresponding reviewed commit before execution."
+    },
+    {
+      "id": "R29R_QUALIFICATION_ACCOUNTING",
+      "severity": "MINOR",
+      "status": "OPEN",
+      "evidence_status": "REPORTED_ONLY_FOR_INVOCATION_2",
+      "finding": "The request reports invocation 2 with 32 passed tests in 1.67 seconds. The retrieved canonical Operation 029 accounting file still records only invocation 1.",
+      "required_correction": "Publish or identify the durable invocation-2 result and update the cumulative accounting. Conservatively treat invocation 2 as consumed; do not recover an additional invocation from missing accounting evidence."
+    },
+    {
+      "id": "R29R_REAL_STATE_KDU_FEASIBILITY",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "MISSING",
+      "finding": "The corrected ranking has not yet been tested on the authenticated real increment-16 state. Synthetic helper success cannot establish real-state Kdu coverage."
+    }
+  ],
+  "execution_accounting": {
+    "operation_029_synthetic_invocation_1_reported_tests_passed": 30,
+    "operation_029_synthetic_invocation_2_reported_tests_passed": 32,
+    "operation_029_synthetic_invocation_2_reported_wall_seconds": 1.67,
+    "cumulative_synthetic_invocations_to_account": 2,
+    "maximum_registered_synthetic_invocations": 3,
+    "remaining_synthetic_invocations": 1,
+    "reported_operation_029_real_input_attempts": 0,
+    "reported_additional_stage_c_solves": 0,
+    "reported_additional_abaqus_invocations": 0,
+    "reported_additional_pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138,
+    "pbs_submission_limit": 142,
+    "remaining_pbs_allocation_not_authorized": 4,
+    "new_physical_execution_authorized": false
+  },
+  "next_instruction_to_antigravity": {
+    "operation_id": "METHOD-C-CASE3-029-FINAL-RELEASE-RECONCILIATION",
+    "operation_type": "COMPLETE_EXISTING_TARGETED_CORRECTION_ONLY",
+    "instruction": "Complete the outstanding requirements of the existing Operation 029 correction. Do not initiate another numerical development campaign. The immediate release blocker is the stale committed wrapper and owner authorization, not the previously resolved sparse-ranking defects. Correct the remaining reserve construction and production-path qualification deficiencies, use the final remaining synthetic invocation once, and publish one internally consistent successor release package.",
+    "ordered_actions": [
+      {
+        "order": 1,
+        "action": "Preserve the rejected RELEASE1 and RELEASE2 requests, responses, package identities and approval placeholders. Do not bind either rejected response."
+      },
+      {
+        "order": 2,
+        "action": "Preserve the corrected reduced-coordinate absolute CSC ranking, measured DOF priority, family allocations, exact branch authentication and complete derivative acceptance contract."
+      },
+      {
+        "order": 3,
+        "action": "Make the reserve family evaluate genuinely distinct informative columns outside the localized subset. Retain the existing deduplication safeguard and add exact outcome accounting."
+      },
+      {
+        "order": 4,
+        "action": "Complete compact limiting-margin diagnostics and one actual production-path synthetic regression demonstrating failed localized search followed by reachable distributed search and distinct reserve candidates."
+      },
+      {
+        "order": 5,
+        "action": "Execute at most one final synthetic qualification invocation, using exclusively synthetic fixtures. Include all previously required relevant sparse-ranking, branch-crossing, corruption-rejection and complete-acceptance regressions. Do not invoke the historical real-input M04 integration test."
+      },
+      {
+        "order": 6,
+        "action": "Commit the final numerical package and publish durable invocation accounting documenting all three consumed synthetic invocations, their outcomes and zero real-input execution during preparation."
+      },
+      {
+        "order": 7,
+        "action": "Publish the final executable runtime manifest with all five scientific runtime module hashes and all eight unchanged immutable input bindings."
+      },
+      {
+        "order": 8,
+        "action": "Reconcile the successor operation definition, applicable owner authorization and bound029 wrapper registration against the same fresh review identity, final numerical package commit and final runtime manifest digest. Keep the new approval placeholder unbound."
+      },
+      {
+        "order": 9,
+        "action": "Perform nonexecuting repository and pinned-workspace identity checks. Confirm the committed artifacts actually contain the successor binding rather than merely reporting that they were updated."
+      },
+      {
+        "order": 10,
+        "action": "Request one fresh Decision A review using the complete final commit-pinned package. Include the operation definition, owner authorization and wrapper artifacts explicitly, rather than only the runtime manifest."
+      }
+    ],
+    "mandatory_release_consistency_checks": [
+      "Request correlation_id equals operation-definition review_handoff_id.",
+      "Request correlation_id equals runtime-manifest review_handoff_id.",
+      "Request correlation_id equals owner-authorization exclusive_binding.review_id.",
+      "Request correlation_id equals wrapper bound029.Review.",
+      "Final corrected numerical commit equals operation-definition commit_sha and source_commit.",
+      "Final corrected numerical commit equals runtime-manifest corrected_package_commit and applicable source_commit.",
+      "Final corrected numerical commit equals owner-authorization corrected_package_commit and wrapper bound029.Commit.",
+      "Actual runtime-manifest SHA-256 equals owner-authorization release_manifest_sha256 and wrapper bound029.Manifest.",
+      "The historical numerical-base identity remains distinct from the corrected-package identity according to the established authorization schema.",
+      "Wrapper approval placeholder remains unbound pending the matching fresh APPROVE.",
+      "All five scientific runtime sources are explicitly hash-bound.",
+      "All eight immutable input bindings remain unchanged.",
+      "The exact operation remains registered in both required wrapper allowlists.",
+      "No consumed historical reservation or authorization is reused."
+    ],
+    "completion_checks": [
+      "The final actual production-path synthetic qualification passes.",
+      "The reserve family can contribute previously unevaluated informative directions.",
+      "The maximum evaluated mechanical candidate count remains 512.",
+      "No crossing stencil can contribute positive derivative coverage.",
+      "Complete seven-nonzero-plus-two-structural-zero acceptance remains unchanged.",
+      "All successor release identities are internally consistent in committed source and metadata.",
+      "The original physical formulation, donor, load target, UEL and acceptance tolerances remain unchanged.",
+      "No real-input diagnostic, Stage C, Abaqus or PBS execution occurs during preparation."
+    ],
+    "execution_limits": {
+      "new_independent_preparation_campaigns": 0,
+      "maximum_additional_synthetic_qualification_invocations": 1,
+      "maximum_cumulative_operation_029_synthetic_invocations": 3,
+      "maximum_mechanical_candidates": 512,
+      "authorized_real_input_attempts": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "automatic_retry": false,
+      "physical_formulation_changes_allowed": false,
+      "acceptance_threshold_changes_allowed": false
+    },
+    "preserved_acceptance_thresholds": {
+      "diagnostic_residual_strictly_less_than": 1e-12,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "fd_relative_error_maximum": 1e-5,
+      "fd_absolute_error_maximum_near_zero": 1e-9,
+      "RES_SCALE": 0.001,
+      "accepted_h_minimum": 1e-6,
+      "accepted_h_maximum": 0.001,
+      "minimum_same_side_step_separation_factor": 2,
+      "required_nonzero_blocks": 7,
+      "required_structural_zero_blocks": 2
+    },
+    "future_physical_scope_not_yet_authorized": {
+      "operation_id": "method_c_case3_local_stageab_20261212_029",
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_assemblies": 200,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false
+    },
+    "stop_condition": "If the final remaining synthetic invocation fails, preserve its evidence and stop the Operation 029 preparation campaign. Do not authorize a fourth invocation, another preparation campaign, a physical diagnostic or a tolerance change automatically. If only release metadata remains inconsistent, reconcile it without rerunning numerical qualification.",
+    "research_priority": "The research freeze is 13 December 2026. Preserve the genuinely resolved sparse-ranking corrections and avoid repetitive redesign. Finish only the existing outstanding qualification and executable identity requirements. If those requirements cannot be satisfied within the registered limits, document the scientifically defensible partial Method C demonstration and its unresolved Kdu verification limitation."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected balanced mechanical candidate search can be fully qualified on the actual production path and released through a consistently bound executable manifest without repeating previously evaluated reserve directions or reusing rejected release identities.",
+    "expected_numerical_result": "One final internally consistent Operation 029 release package, with corrected sparse ranking preserved, distinct reserve candidates, production-path synthetic qualification, complete runtime-source authentication and exact execution accounting. At most one remaining synthetic invocation and zero real-input attempts, Stage C solves, Abaqus invocations or PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": [
+    "All five requested artifacts, the operation definition, owner authorization and canonical accounting record were retrieved from their supplied commit-pinned repository locations.",
+    "The wrapper was retrieved twice and consistently contained the obsolete RELEASE1 binding.",
+    "Independent commit comparison confirms that the successor metadata commit changed only the operation definition and runtime manifest.",
+    "Advertised SHA-256 values were not independently recomputed during this review. A digest mismatch is not asserted solely from repository retrieval.",
+    "The 32 reported passing tests were not independently rerun. Actual production-helper coverage was inspected directly.",
+    "The invocation-2 execution result remains reported rather than independently reproduced.",
+    "The complete frozen physical assembly was not independently re-compared byte-for-byte in this review. No physical formulation change was established by the inspected candidate-search changes.",
+    "Windows-local runtime files, original execution logs, immutable input bytes and reservation state were not independently accessible.",
+    "The complete current remote branch HEAD beyond the supplied pinned commits was not established.",
+    "No repository writes, test invocations, numerical simulations, physical attempts or HPC submissions were performed by this reviewer."
+  ],
+  "final_disposition": "REJECT RELEASE2. The principal numerical sparse-ranking defects are resolved and must not be reopened. The decisive release blocker is the directly verified stale wrapper and owner authorization: both still identify the rejected RELEASE1 package. Complete the remaining narrow qualification requirements within the final available synthetic invocation, reconcile the executable release metadata and request a fresh review. No physical execution or approval-hash binding is authorized. Master goal remains OPEN."
+}

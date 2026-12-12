@@ -540,7 +540,8 @@ try:
         _plus = [h for h in _plus_raw if _clean(0.0, 2.0 * h)]
         _minus = [h for h in _minus_raw if _clean(-2.0 * h, 0.0)]
         _central = tuple(h for h in _central_raw if _clean(-h, h))
-        return _plus, _minus, _central, (_plus_raw, _minus_raw, _central_raw)
+        _lim = float(np.min(np.abs(_m0))) if np.size(_m0) else 0.0
+        return _plus, _minus, _central, (_plus_raw, _minus_raw, _central_raw), _lim
     _mech_candidates = []
     if mech['compatible'] is not None:
         _mech_candidates.append(('builder_compatible', unit(np.asarray(mech['compatible'], dtype=float))))
@@ -571,7 +572,7 @@ try:
             _mech_tried.append({'id': _cid, 'family': _family, 'kdu_product_max': _kmax,
                                 'eligible': False, 'rejection_reason': 'uninformative'})
             return True
-        _plus, _minus, _central, _raw = _stencil_info(_cv)
+        _plus, _minus, _central, _raw, _lim_margin = _stencil_info(_cv)
         _q = cdv.qualify_mechanical_candidate(_kmax, _plus, _minus, _central)
         _rej = None if _q['eligible'] else (
             'no_separated_stencil_pair' if (_plus or _minus or _central)
@@ -584,6 +585,7 @@ try:
                             'raw_plus_steps': list(_raw[0]), 'raw_minus_steps': list(_raw[1]),
                             'raw_central_steps': list(_raw[2]),
                             'support_count': int(np.count_nonzero(np.abs(_cv) > 0.0)),
+                            'limiting_margin_min_abs': _lim_margin,
                             'direction_norm': float(np.linalg.norm(_cv)),
                             'rejection_reason': _rej,
                             'interval_width': float(_q['interval_width'])})
@@ -707,8 +709,12 @@ try:
             if np.any(np.abs(_mv) > 0.0):
                 _consider('margin_aware_suppressed', unit(np.asarray(_mv, dtype=float)), 'margin')
     if not _mech_eligible:
-        # Reserve family: remaining informative localized columns (both signs).
-        for _s, _pos in _informative:
+        # Reserve family (R29R): previously UNEVALUATED informative columns
+        # beyond the localized subset (dedup additionally guards identity).
+        _loc_positions = set(p for (_s, p) in _informative[:64])
+        _reserve_cols = [(s, p) for (s, p) in _strength
+                         if s > 1e-9 and p not in _loc_positions][:64]
+        for _s, _pos in _reserve_cols:
             for _sgn in (1.0, -1.0):
                 _ek = np.zeros(len(free)); _ek[_pos] = _sgn
                 if not _consider('reserve_dof_%d_%s' % (int(free[_pos]),

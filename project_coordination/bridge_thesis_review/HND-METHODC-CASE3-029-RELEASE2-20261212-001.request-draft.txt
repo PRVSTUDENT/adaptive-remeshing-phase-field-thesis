@@ -1,0 +1,34 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-029-RELEASE2-20261212-001",
+  "task_id": "METHOD-C-CASE3-INFORMATIVE-BALANCED-KDU-DIRECTION-PREPARATION-20261212-029",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A (Op029 RELEASE2, after targeted correction): reduced-pos abs sparse ranking fixed in production helpers (32 passed) — approve the single guarded Stage A/B attempt",
+  "commit_sha": "1e5fbb19699e052ff08a844bf002fe3a871c811a",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected production sparse ranking (reduced positions, absolute magnitudes) plus balanced family allocation yields an informative branch-compatible mechanical direction for Kdu verification on the real increment-16 state within the unchanged 512-candidate cap and tolerances.",
+    "expected_numerical_result": "Exactly one guarded local Stage A/B attempt via the executable runtime manifest (<=600s, <=200 assemblies, 0 StageC/Abaqus/PBS): authenticated Kdu pass/fail with per-family accounting and rejection diagnostics, then decision-B review.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/1e5fbb19699e052ff08a844bf002fe3a871c811a/scripts/validation/coupled_newton_derivative_verification.py", "repository_path": "scripts/validation/coupled_newton_derivative_verification.py", "sha256": "ACB562182C92EEA0775BBF5D056EA625D77A2BFFD588EC39A56CC1F5132FE729", "commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/1e5fbb19699e052ff08a844bf002fe3a871c811a/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "05C84257C7D0374ACD5F5C1A578F8A6249796CA8337D063748F365D72C478A81", "commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/1e5fbb19699e052ff08a844bf002fe3a871c811a/tests/unit/test_operation_029_balanced_kdu_search.py", "repository_path": "tests/unit/test_operation_029_balanced_kdu_search.py", "sha256": "5AF7399C4DEDD502DC3A6C972289253BE215A7445C6A5BCECDCE732CCD69B3EB", "commit": "1e5fbb19699e052ff08a844bf002fe3a871c811a"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/213ccb136ca93825bc1e529d98d019ba55964a34/project_coordination/local_execution/method_c_case3_local_stageab_20261212_029.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stageab_20261212_029.release-manifest.json", "sha256": "1248AF0FDA7EE4EF1DC1227DD6879DDAA0B7562834881681AADC52B69B16737C", "commit": "213ccb136ca93825bc1e529d98d019ba55964a34"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/213ccb136ca93825bc1e529d98d019ba55964a34/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "F04C819B1A8D6B7125DBA3205B8F34E2983D5DD05CA3973AA60380B4340B69A2", "commit": "213ccb136ca93825bc1e529d98d019ba55964a34"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-029-RELEASE-20261212-001 returned REJECT (R29_REDUCED_COLUMN_INDEX, R29_SIGNED_COLUMN_MAXIMUM, reserve duplication, margin-aware construction, diagnostics) prescribing one targeted correction batch within remaining 2 synthetic invocations. That transaction is preserved unmodified and must not be bound.",
+  "results": "Targeted correction at 1e5fbb196: (1) cdv.kdu_column_strengths computes max-abs per REDUCED column via direct CSC indptr/data traversal (empty/explicit-zero -> 0, nonfinite -> nan fail-closed); diagnostic uses it (no global-id indexing, no signed max). (2) Measured DOFs 7071/11077 explicitly prioritized with correct global->reduced mapping. (3) Normalized-direction dedup set prevents reserve duplication (duplicate_direction rejections recorded). (4) cdv.margin_aware_direction builds a genuinely margin-informed candidate (strength down-weighted by directional history sensitivity vs margin scale) evaluated in the margin family. (5) Per-candidate diagnostics now include raw + clean step lists, support_count, direction_norm, family, rejection_reason; kv family_counts + informative_columns. Family budgets (3/128/128/128/125=512), exact piecewise authentication, tolerances and frozen physics preserved. Synthetic invocation 2: 32 passed in 1.67s (op029 production-path sparse/margin tests + op027 + op019); invocations consumed 2/3; zero real-input/StageC/Abaqus/PBS; cumulative 138/142. Fresh RELEASE2 binding (213ccb136): definition + runtime manifest 1248AF0F... + owner-auth + bound029 routing consistent; Approve placeholder pending.",
+  "request": "Decision A ONLY: approve exactly one bounded real-input guarded local Stage A/B attempt on the unchanged increment-16 state at corrected commit 1e5fbb196 via Invoke-Mode1LocalStageABFromManifest (operation method_c_case3_local_stageab_20261212_029), limits <=600s, <=200 assemblies, <=500 phase its batch 128, <=512 candidates, 0 Stage C/Abaqus/PBS, automatic_retry=false, after binding this APPROVE hash. Decisions B/C NOT requested.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
