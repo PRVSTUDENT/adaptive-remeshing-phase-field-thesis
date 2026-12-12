@@ -3,8 +3,8 @@
   "descriptive_operation_id": "METHOD-C-CASE3-052-COLUMN-SCALED-DIRECTION",
   "attempt_id": "method_c_case3_local_stagec_20261212_052",
   "numerical_base_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
-  "corrected_package_commit": "6642d4237d2cd8cea8c2312b9041926f2d49e064",
-  "source_commit": "6642d4237d2cd8cea8c2312b9041926f2d49e064",
+  "corrected_package_commit": "7c2bcf4b53f14ea6fc82c2a5f3e3776075567b5f",
+  "source_commit": "7c2bcf4b53f14ea6fc82c2a5f3e3776075567b5f",
   "file_path": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
   "argument_list": [
     "scripts/validation/diagnose_1427568_consistent_coupled_newton.py"
@@ -12,13 +12,13 @@
   "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
   "working_directory": "D:\\Master thesis\\methodc-local-97f8c363f",
   "python_path": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
-  "review_handoff_id": "HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE1-20261212-001",
+  "review_handoff_id": "HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE2-20261212-001",
   "environment": {
     "MODE1_INPUT_DIR": "D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013",
     "MODE1_OUTPUT_DIR": "D:\\Master thesis\\methodc-local-97f8c363f\\results\\validation\\stagec_20261212_052",
     "PYTHONPATH": "D:\\Master thesis\\methodc-local-97f8c363f;D:\\Master thesis\\methodc-local-deps-20261211-006",
     "MODE1_STAGE_C_RELEASE_031": "OP052_AUTHENTICATED_RELEASE",
-    "MODE1_REVIEW_HANDOFF_ID": "HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE1-20261212-001",
+    "MODE1_REVIEW_HANDOFF_ID": "HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE2-20261212-001",
     "MODE1_EXPERIMENTAL_TOLERANCE": "1"
   },
   "timeout_seconds": 1800,
@@ -78,11 +78,11 @@
   "expected_scientific_status": "EXPERIMENTAL_FORWARD_TARGET_REACHED",
   "runtime_source_hashes": {
     "scripts/validation/coupled_newton_derivative_verification.py": "ACB562182C92EEA0775BBF5D056EA625D77A2BFFD588EC39A56CC1F5132FE729",
-    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "D1C2913500CB554069FE7F75A9D42F1F413E61BC9269A2D19F7E64530C0CD80F",
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "B74237E9235022BE1549775DFD9DACD8CD258DDFF982462175A1DD19DC257CA4",
     "scripts/validation/generate_1427139_forensics_and_figure.py": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
     "scripts/validation/verify_n3_early_r1_preflight_qa15_to_qa17.py": "0D073C6538A6814824D1E8402122BBBDAF4C543466156EBEFE8CF08000227B81",
     "scripts/validation/resolve_qa07_to_qa10_and_donor_212.py": "288457F07462DA0411CD485E4ACF002A8B55DAA07D7DB879759487437242D230",
-    "scripts/validation/reduced_space_pdas_newton.py": "DBDAD8DE16F9AF08253EB122B889E873C57B13794C6CE6643A17EA8ADCADEBA3"
+    "scripts/validation/reduced_space_pdas_newton.py": "0834471D3E43E68272314DA93D1CBFD95A3F5D63B239E490E08EAA755A851014"
   },
   "donor": {
     "job_id": 1427568,
@@ -117,7 +117,7 @@
     "finite_difference_h_max": 0.001
   },
   "status": "CORRECTED_PENDING_AUTHORIZATION",
-  "note": "Operation 052 RELEASE1: Op051 predictor+model-aware globalization preserved; bounded LSQ solved in scaled coordinates p=D*y, D=reciprocal safeguarded column norms (objective unchanged), bounds transformed, physical direction recovered before validation.",
+  "note": "Operation 052 RELEASE2: column scaling explicitly gated (column_scaling=True only on authenticated Op052 experimental path; all other paths unscaled Op051 behavior); objective-preserving D; complete block/clip diagnostics.",
   "experimental_configuration": {
     "strict_threshold": 1e-12,
     "intermediate_threshold": 1e-11,
@@ -150,7 +150,7 @@
     "qualification_result_identity": "PENDING_SEPARATE_AUTHORIZED_INVOCATION_R7",
     "historical_special_increment_mm": 5e-11,
     "historical_to_forward_increment_mm": 9.999995e-05,
-    "increment_policy_note": "First state is the historical diagnostic increment (special); forward step is the registered 0.0001mm-class advance. No cutbacks in RELEASE3 diagnostic scope.",
+    "increment_policy_note": "Operation 052 RELEASE2 diagnostic scope: historical+forward states, no cutbacks.",
     "physical_acceptance_criteria": "SEPARATED: strict Stage D unchanged; experimental audit records RF/energies with external_work.evidence_complete=False honestly; residual pass alone never advances state without audit record."
   }
 }
