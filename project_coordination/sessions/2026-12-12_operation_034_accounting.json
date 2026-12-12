@@ -1,0 +1,19 @@
+{
+  "operation_id": "METHOD-C-CASE3-STAGEC-EXECUTABLE-ENTRY-CLOSURE-20261212-034",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "prescribing_review": "HND-METHODC-CASE3-033-RELEASE-20261212-001 (REJECT: entry NameError, token exclusivity, terminal status)",
+  "implementation": {
+    "diagnostic": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py (import before use; OP034-only token; finite guards; convergence pre-check)",
+    "tests": "tests/unit/test_operation_034_stagec_executable_entry.py (T34-01..04 AST production-fragment harness)"
+  },
+  "synthetic_qualification": {
+    "single_authorized_invocation": "30 passed, 2 failed in 2.89s at cebe0b1e4",
+    "failures": "T34-01/T34-02 harness defect: ast.parse over utf-8 (BOM U+FEFF in diagnostic source) raised SyntaxError before fragment execution. Production entry code not exercised by those two cases in this invocation.",
+    "disposition": "Harness corrected to utf-8-sig AFTER the invocation (source-only). NOT rerun (single authorized invocation consumed per failure policy). Fresh allocation required before any execution of corrected harness.",
+    "invocations_consumed": 1, "maximum_invocations": 1,
+    "real_input_executions": 0, "stage_c_solves": 0, "abaqus": 0, "pbs": 0,
+    "cumulative_pbs": 138, "pbs_cap": 142
+  },
+  "status": "QUALIFICATION_INCOMPLETE_HARNESS_DEFECT_PRESERVED_FRESH_ALLOCATION_REQUIRED",
+  "master_goal_status": "OPEN"
+}

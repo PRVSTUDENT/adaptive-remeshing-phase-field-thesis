@@ -11,7 +11,7 @@ import pytest
 
 
 def _extract_entry_fragment():
-    src = pathlib.Path('scripts/validation/diagnose_1427568_consistent_coupled_newton.py').read_text(encoding='utf-8')
+    src = pathlib.Path('scripts/validation/diagnose_1427568_consistent_coupled_newton.py').read_text(encoding='utf-8-sig')
     tree = ast.parse(src)
     # Find the Try node containing the Stage B print, then take statements
     # from the _entry_pred import through the entry gate ifs.
