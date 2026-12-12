@@ -444,10 +444,23 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
             hi = min(hi, float(model_alpha_bound))
         hi = min(hi, 1.0) if np.isfinite(amax) else hi
         best = None
+        # Corrected candidates (Decision B 2095E01F F01): grid + explicit
+        # model-minimizer (0.5*bound), backtracking start (alpha), feasible
+        # endpoint hi; deduplicated, capped at max_trials evaluations.
         n_scan = min(int(max_trials), 20)
-        for _si in range(n_scan):
+        _cands = [hi * (0.05 + 0.95 * _si / max(1, n_scan - 1)) if n_scan > 1 else hi
+                  for _si in range(n_scan)]
+        _extra = [float(alpha), float(hi)]
+        if model_alpha_bound is not None and np.isfinite(model_alpha_bound) and float(model_alpha_bound) > 0:
+            _extra.append(0.5 * float(model_alpha_bound))
+        _seen = []
+        for _a in _cands + _extra:
+            _a = float(min(max(_a, 0.0), hi))
+            if _a > 0 and all(abs(_a - _s) > 1e-15 for _s in _seen):
+                _seen.append(_a)
+        _cands = _seen[:n_scan] if len(_seen) > n_scan else _seen
+        for _si, a_c in enumerate(_cands):
             attempted[0] += 1
-            a_c = hi * (0.05 + 0.95 * _si / max(1, n_scan - 1)) if n_scan > 1 else hi
             a_c = min(a_c, hi)
             x_t = x + a_c * p
             row = {'trial': _si, 'alpha': float(a_c), 'exact_scan': True, 'accepted': False}
@@ -467,6 +480,33 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
             row['merit'] = m_c
             if best is None or m_c < best[0]:
                 best = (m_c, float(a_c), F_c)
+        # Bounded local refinement around the best candidate (within cap).
+        if best is not None and int(attempted[0]) < n_scan:
+            for _frac in (0.9, 1.1):
+                if int(attempted[0]) >= n_scan:
+                    break
+                a_c = float(min(max(best[1] * _frac, 0.0), hi))
+                if a_c <= 0:
+                    continue
+                attempted[0] += 1
+                x_t = x + a_c * p
+                row = {'trial': len(rows), 'alpha': a_c, 'exact_scan': True, 'refine': True, 'accepted': False}
+                rows.append(row)
+                if not (np.all(np.isfinite(x_t))
+                        and np.all(x_t[nf:nf + npd] >= np.asarray(lower_d) - 1e-15)
+                        and np.all(x_t[nf:nf + npd] <= np.asarray(upper_d) + 1e-15)):
+                    row['feasible'] = False
+                    continue
+                row['feasible'] = True
+                F_c = np.asarray(residual_fn(x_t), dtype=float)
+                if not np.all(np.isfinite(F_c)):
+                    row['residual_finite'] = False
+                    continue
+                row['residual_finite'] = True
+                m_c = 0.5 * float(F_c @ F_c)
+                row['merit'] = m_c
+                if m_c < best[0]:
+                    best = (m_c, float(a_c), F_c)
         if best is not None:
             m_b, a_b, F_b = best
             ok = bool(m_b <= m0 + 0.1 * a_b * slope and m_b < m0)
