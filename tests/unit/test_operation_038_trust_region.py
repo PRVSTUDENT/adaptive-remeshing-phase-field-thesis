@@ -516,17 +516,22 @@ def test_OP053R10_pdas_direction_descent_and_equivalence():
     # rows Jp+F ~ 0; projection rows via true directional derivative ~ 0.
     from scripts.validation.reduced_space_pdas_newton import (
         directional_projection_deriv, exact_switch_consistency)
+    # Explicit block indexing (Decision B F01/F02): du=p[:nu] (3),
+    # dd=p[nu:nu+npd] (5), dlam=p[nu+npd:nu+2*npd] (5); total 13.
+    # Mechanical+stationarity rows r[:nu+npd]=r[:8]; projection F[nu+npd:]=F[8:] (5).
     r = np.asarray(J @ p_on).ravel() + F
-    assert np.max(np.abs(r[:2 * npd])) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
+    _tol = 1e-8 * max(1.0, float(np.max(np.abs(F))))
+    assert np.max(np.abs(r[:nu + npd])) <= _tol
     _dd = p_on[nu:nu + npd]; _dl = p_on[nu + npd:nu + 2 * npd]
     _proj = directional_projection_deriv(_dd, _dl, d + lam0, lo, up, fixed)
-    _nf = nu + npd
-    assert np.max(np.abs(F[_nf + npd:] + _proj)) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
-    # Exact-switch indices 0,1 (z at bounds, lambda 0) must NOT be prescribed
-    # active: negative control against blanket activation (F01).
-    assert dg_on['pdas_direction']['active_count'] == 0
-    assert np.allclose(_dl, -lam0)  # inactive: dlam = -lambda
-    _cons, _bad = exact_switch_consistency(_dd, _dl, d + lam0, lo, up, fixed, np.array([], dtype=int))
+    assert F[nu + npd:].shape == _proj.shape == (npd,)
+    assert np.max(np.abs(F[nu + npd:] + _proj)) <= _tol
+    # Strict membership: active phase indices [2,3] only (z2=-0.4<lo, z3=1.2>up);
+    # exact switches 0,1 (z==bounds) inactive. Negative control vs blanket activation.
+    assert dg_on['pdas_direction']['active_count'] == 2
+    assert np.allclose(_dd[2], lo[2] - d[2]) and np.allclose(_dd[3], up[3] - d[3])
+    assert np.allclose(_dl[[0, 1, 4]], -lam0[[0, 1, 4]])  # inactive: dlam=-lambda
+    _cons, _bad = exact_switch_consistency(_dd, _dl, d + lam0, lo, up, fixed, np.array([2, 3]))
     assert _cons
     vd = validate_trust_region_direction(p_on, F, J, d + lam0, lo, up, fixed, d)
     assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
