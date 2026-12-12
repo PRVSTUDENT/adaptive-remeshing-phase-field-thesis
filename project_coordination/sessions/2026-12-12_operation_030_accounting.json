@@ -1,0 +1,20 @@
+{
+  "operation_id": "METHOD-C-CASE3-REDUCED-COORDINATE-FD-EXTRACTION-CLOSURE-20261212-030",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "prescribing_review": "HND-METHODC-CASE3-029-EVIDENCE-030-REVIEW-20261212-001 (APPROVE decision B, BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_ONLY_WITH_POSITIVE_DIRECTION_SCREENING_EVIDENCE)",
+  "predecessor_outcome": "Op029 attempt consumed: EXCEPTION after successful screening (22 evals; localized_dof_8105 positive_2nd [1e-6,2e-6], product 0.1597). No FD quotient; no coverage claimed.",
+  "dimension_correction_R30_03": "nf == len(free) by definition (source: nf, npd = len(free), len(pidx)). The defect was reduced-to-global index-space confusion: dv[:nf] is already the reduced mechanical block; applying global free ids (max 23484) to the length-23484 reduced vector is out of bounds. Earlier executor explanation (len(free)<nf) was incorrect and is superseded by this record; the corrected expression dv[0:len(free)] is unchanged.",
+  "implementation": {
+    "diagnostic": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py (comment correction only; executable fix retained from 558d26ab2)",
+    "tests": "tests/unit/test_operation_030_reduced_coordinate_fd_extraction.py (T30-01 historical-expression IndexError + corrected return; T30-02 expansion/no-double-restriction; T30-03 candidate-to-hstudy setup both orientations/steps)"
+  },
+  "synthetic_qualification": {
+    "invocation": "python -m pytest -q tests/unit/test_operation_030_reduced_coordinate_fd_extraction.py tests/unit/test_operation_029_balanced_kdu_search.py",
+    "result": "11 passed in 1.02s, wall 1.96s, exit 0",
+    "invocations_consumed": 1, "maximum_invocations": 1,
+    "real_input_executions": 0, "stage_c": 0, "abaqus": 0, "pbs": 0,
+    "cumulative_pbs": 138, "pbs_cap": 142
+  },
+  "status": "PREPARATION_COMPLETE_PENDING_COMMIT_AND_DECISION_A",
+  "master_goal_status": "OPEN"
+}
