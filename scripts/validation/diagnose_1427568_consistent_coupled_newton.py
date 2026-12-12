@@ -494,20 +494,32 @@ try:
     # whose same-side endpoints (h and 2h) ALL preserve the base history
     # signature on the targeted factor-two grid. Screening uses branch-state
     # evaluation only (no residual assembly per candidate).
-    def _stencil_info(_cv):
+    _C12 = float(gf.C12_0)
+    def _exact_coeffs(_cv):
+        # Operation 027 closure (R27_QUADRATIC_MARGIN_MODEL): exact
+        # piecewise margin coefficients. a_s/b_s are the globally-quadratic
+        # strain part; the volumetric part stays piecewise and is handled
+        # exactly by interval_branch_clean_piecewise. g1 at t=1 is used ONLY
+        # through the branch-subtracted formula, never as a raw difference.
         _du = np.zeros(2 * int(mod['n_tot'])); _du[free] = _cv
-        _bdir = gf.branch_and_direction_state(mod, u, hq0, ht0, free, _cv)
-        _m0 = np.asarray(_bdir['margin'], dtype=float)
-        _act0 = np.asarray(_bdir['hist_active'], dtype=bool)
-        # Quadratic directional derivative of psi+ along the direction on the
-        # base volumetric segment: d2psi = d(psi)/dt at t=1 minus at t=0
-        # (psi is quadratic in t while the volumetric branch is fixed; the
-        # endpoint signature checks below remain authoritative).
+        _b0 = gf.branch_and_direction_state(mod, u, hq0, ht0, free, _cv)
         _b1 = gf.branch_and_direction_state(
             mod, (u.ravel() + _du).reshape(u.shape), hq0, ht0, free, _cv)
-        _a, _b = cdv.margin_coefficients(
-            _m0, np.asarray(_bdir.get('dpsi'), dtype=float),
-            np.asarray(_b1.get('dpsi'), dtype=float) - np.asarray(_bdir.get('dpsi'), dtype=float))
+        _a_s, _b_s = cdv.exact_margin_coefficients(
+            np.asarray(_b0['margin'], dtype=float),
+            np.asarray(_b0.get('dpsi'), dtype=float),
+            np.asarray(_b1.get('dpsi'), dtype=float),
+            np.asarray(_b0['tr'], dtype=float),
+            np.asarray(_b0.get('dtr'), dtype=float), _C12)
+        return (_a_s, _b_s, np.asarray(_b0['margin'], dtype=float),
+                np.asarray(_b0['tr'], dtype=float),
+                np.asarray(_b0.get('dtr'), dtype=float),
+                np.asarray(_b0['hist_active'], dtype=bool))
+    def _stencil_info(_cv):
+        _du = np.zeros(2 * int(mod['n_tot'])); _du[free] = _cv
+        _m0 = np.asarray(gf.branch_and_direction_state(mod, u, hq0, ht0, free, None)['margin'], dtype=float)
+        _a_s, _b_s, _m0c, _r, _q, _act0 = _exact_coeffs(_cv)
+        _m0 = _m0c
         _cache = {}
         def _compat(_t):
             if _t not in _cache:
@@ -516,16 +528,17 @@ try:
                 _cache[_t] = bool(_st['signature'] == _base_hist)
             return _cache[_t]
         _plus_raw, _minus_raw = cdv.stencil_compatible_steps(_compat)
-        # Operation 027 (M02 interval_authentication): drop any base step
-        # whose same-side segment [0, 2h] contains an interior history-margin
-        # root (branch switch between the authenticated endpoints).
-        _plus = [h for h in _plus_raw
-                 if cdv.interval_branch_clean(_m0, _a, _b, 0.0, 2.0 * h, _act0)]
-        _minus = [h for h in _minus_raw
-                  if cdv.interval_branch_clean(_m0, _a, _b, -2.0 * h, 0.0, _act0)]
+        # Operation 027 closure: drop any base step whose same-side segment
+        # contains an interior history switch under the EXACT piecewise
+        # margin (volumetric transitions split the interval; endpoint
+        # signature checks remain mandatory and authoritative).
+        def _clean(t_lo, t_hi):
+            return cdv.interval_branch_clean_piecewise(
+                _m0, _a_s, _b_s, _r, _q, _C12, t_lo, t_hi)
+        _plus = [h for h in _plus_raw if _clean(0.0, 2.0 * h)]
+        _minus = [h for h in _minus_raw if _clean(-2.0 * h, 0.0)]
         _central = tuple(h for h in cdv.TARGETED_H_GRID
-                         if _compat(h) and _compat(-h)
-                         and cdv.interval_branch_clean(_m0, _a, _b, -h, h, _act0))
+                         if _compat(h) and _compat(-h) and _clean(-h, h))
         return _plus, _minus, _central
     _mech_candidates = []
     if mech['compatible'] is not None:
@@ -534,14 +547,20 @@ try:
     _mech_candidates.append(('neg_tr_grad_full', unit(-_fb['grad_tr_free'])))
     _mech_tried = []
     _mech_eligible = []
+    _n_cand = [0]  # Operation 027 closure (R27_CANDIDATE_BOUND): ONE exact
+    # counter, checked immediately before every candidate evaluation.
     def _consider(_cid, _cv):
+        if _n_cand[0] >= 512:
+            return False
+        _n_cand[0] += 1
         if _cv is None or not np.any(np.abs(_cv) > 0.0):
-            return
+            _mech_tried.append({'id': _cid, 'kdu_product_max': 0.0, 'eligible': False})
+            return True
         _kdu = Jf[nf:nf + npd, 0:nf] @ _cv
         _kmax = float(np.max(np.abs(_kdu))) if npd else 0.0
         if not (_kmax > 1e-9):
             _mech_tried.append({'id': _cid, 'kdu_product_max': _kmax, 'eligible': False})
-            return
+            return True
         _plus, _minus, _central = _stencil_info(_cv)
         _q = cdv.qualify_mechanical_candidate(_kmax, _plus, _minus, _central)
         _mech_tried.append({'id': _cid, 'kdu_product_max': _kmax,
@@ -554,30 +573,28 @@ try:
                                    'route': _q['route'],
                                    'base_steps': tuple(_q['base_steps']),
                                    'interval_width': float(_q['interval_width'])})
+        return True
     for _cid, _cv in _mech_candidates:
         _consider(_cid, _cv)
     if not _mech_eligible:
         _stride = max(1, len(free) // 256)
-        _nloc = 0
         for _k in range(0, len(free), _stride):
-            if _nloc >= 509:  # bounded total search (<=512 candidates)
-                break
             for _sgn in (1.0, -1.0):
-                if _nloc >= 512:
-                    break
                 _ek = np.zeros(len(free)); _ek[_k % len(free)] = _sgn
-                _consider('localized_dof_%d_%s' % (int(free[_k % len(free)]),
-                            'plus' if _sgn > 0 else 'minus'), _ek)
-                _nloc += 1
-            if _mech_eligible:
+                if not _consider('localized_dof_%d_%s' % (int(free[_k % len(free)]),
+                            'plus' if _sgn > 0 else 'minus'), _ek):
+                    break
+            if _mech_eligible or _n_cand[0] >= 512:
                 break
     if not _mech_eligible:
         # Operation 027 (M04): deterministic combinations of the strongest
         # informative localized DOFs (distributed strain perturbation can
         # improve actual branch margins where single-DOF directions fail).
-        # Bounded by the same 512-candidate total; no residual assembly.
+        # Same exact 512-candidate total; no residual assembly.
         _strength = []  # (kmax, free_position, sign)
         for _pos in range(len(free)):
+            if _n_cand[0] >= 512:
+                break
             _ek = np.zeros(len(free)); _ek[_pos] = 1.0
             _kk = Jf[nf:nf + npd, 0:nf] @ _ek
             _km = float(np.max(np.abs(_kk))) if npd else 0.0
@@ -585,20 +602,18 @@ try:
                 _strength.append((_km, _pos, 1.0))
         _strength.sort(key=lambda t: (-t[0], t[1]))
         _top = _strength[:16]
-        _ncombo = 0
         for _w in (2, 3, 4, 8):
-            if _ncombo >= (512 - len(_mech_tried)):
-                break
             if len(_top) < _w:
                 break
             _cv = np.zeros(len(free))
             for _km, _pos, _sgn in _top[:_w]:
                 _cv[_pos] = _sgn
             _cv = unit(_cv)
-            _consider('combo_top%d_equal' % _w, _cv)
-            _ncombo += 1
+            if not _consider('combo_top%d_equal' % _w, _cv):
+                break
             if _mech_eligible:
                 break
+    kv['free_mech_candidates_screened'] = int(_n_cand[0])
     _mech_selected = None
     if _mech_eligible:
         # Operation 027 (M04): shared deterministic ranking (central first,
@@ -743,10 +758,29 @@ try:
             analytic_proj = cdv.projection_directional_derivative(proj_branch, delta_d, delta_lam, 'lam')
         else:
             analytic_proj = np.zeros(npd)
-        # Operation 027 (M03): targeted factor-two grid + out-of-range
-        # diagnostic-only steps (1e-2 above, 1e-7/1e-8 below) retained as
-        # evidence; acceptance remains restricted to [1e-6, 1e-3].
-        for h in (1e-2,) + cdv.TARGETED_H_GRID[::-1] + (1e-7, 1e-8):
+        # Operation 027 closure (R27_ASSEMBLY_EFFICIENCY): the enlarged
+        # targeted grid applies ONLY to the mechanical (Kdu-targeted)
+        # direction; resolved blocks keep the operation-025 sampling path.
+        # Out-of-range diagnostics are retained on the mechanical path only.
+        if dr['col_block'] == 'col_u':
+            _h_grid = (1e-2,) + cdv.TARGETED_H_GRID[::-1] + (1e-7, 1e-8)
+            _sel_steps = set()
+            if dr['id'] == 'u_free_branch_compatible':
+                _sel_steps = set(float(s) for s in kv.get('free_mech_selected_base_steps', []))
+            _mech_coeffs = _exact_coeffs(dv[0:nf][free]) if dr['id'] == 'u_free_branch_compatible' else None
+        else:
+            _h_grid = (1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8)
+            _sel_steps = set()
+            _mech_coeffs = None
+        _res_cache = {}
+        def _assemble_cached(_u, _d, _l):
+            _key = (hashlib.sha256(np.asarray(_u, dtype='<f8').tobytes()).hexdigest(),
+                    hashlib.sha256(np.asarray(_d, dtype='<f8').tobytes()).hexdigest(),
+                    hashlib.sha256(np.asarray(_l, dtype='<f8').tobytes()).hexdigest())
+            if _key not in _res_cache:
+                _res_cache[_key] = assemble_c(_u, _d, _l, False)[0]
+            return _res_cache[_key]
+        for h in _h_grid:
             up_, dp_, lp_ = state_from(x0v + h * dv)
             um_, dm_, lm_ = state_from(x0v - h * dv)
             plus_sig, plus_prox = full_sig(up_, dp_, lp_)
@@ -772,8 +806,8 @@ try:
             # residual block selects its own quotient from ITS relevant endpoint
             # compatibility only (smooth blocks are central even when history
             # AND projection both cross at the endpoints).
-            Fp = assemble_c(up_, dp_, lp_, False)[0]
-            Fm = assemble_c(um_, dm_, lm_, False)[0]
+            Fp = _assemble_cached(up_, dp_, lp_)
+            Fm = _assemble_cached(um_, dm_, lm_)
             # Operation 025 (R25_KDU): second same-side endpoints for the
             # history-dependent Kdu block, each authenticated against the
             # selected history branch before use. Only evaluated when the
@@ -796,7 +830,7 @@ try:
                 _ep2p['second_history_sha256'] = hashlib.sha256(s2p[:_nhist]).hexdigest()
                 _ep2p['second_projection_sha256'] = hashlib.sha256(s2p[_nhist:]).hexdigest()
                 if s2p[:_nhist] == base_hist_sig:
-                    Fp2 = assemble_c(up2_, dp2_, lp2_, False)[0]
+                    Fp2 = _assemble_cached(up2_, dp2_, lp2_)
                     _ep2p['second_compatible'] = True
                     _ep2p['second_rejection_reason'] = None
                 else:
@@ -813,7 +847,7 @@ try:
                 _ep2m['second_history_sha256'] = hashlib.sha256(s2m[:_nhist]).hexdigest()
                 _ep2m['second_projection_sha256'] = hashlib.sha256(s2m[_nhist:]).hexdigest()
                 if s2m[:_nhist] == base_hist_sig:
-                    Fm2 = assemble_c(um2_, dm2_, lm2_, False)[0]
+                    Fm2 = _assemble_cached(um2_, dm2_, lm2_)
                     _ep2m['second_compatible'] = True
                     _ep2m['second_rejection_reason'] = None
                 else:
@@ -893,9 +927,41 @@ try:
                                 'gate_pass': gate,
                                 'fd_vs_analytic': (one_sided and rname == 'row_lam')}
             row['block_errors'] = errs
+            # Operation 027 closure (R27_INTERVAL_CREDIT): per-sample
+            # authenticated-interval qualification for the mechanical
+            # direction. Only samples inside the authenticated stencil
+            # interval (exact piecewise margin, endpoint signatures agree)
+            # may receive positive Kdu coverage (enforced in the shared
+            # accepted-sample rule). Non-mechanical rows carry None.
+            _iq = None
+            if _mech_coeffs is not None:
+                _a_s2, _b_s2, _m02, _r2, _q2, _act02 = _mech_coeffs
+                def _clean2(t_lo, t_hi):
+                    return cdv.interval_branch_clean_piecewise(
+                        _m02, _a_s2, _b_s2, _r2, _q2, _C12, t_lo, t_hi)
+                _iq_plus = bool(_ep2p['second_compatible'] and _clean2(0.0, 2.0 * h))
+                _iq_minus = bool(_ep2m['second_compatible'] and _clean2(-2.0 * h, 0.0))
+                _iq_central = bool(plus_compatible and minus_compatible and _clean2(-h, h))
+                # A sample is interval-qualified only for the orientation
+                # its own endpoints actually use (central / +2nd / -2nd).
+                _iq = bool(_iq_central or _iq_plus or _iq_minus)
+                _bcls_map = {rn: ev.get('block_classification') for rn, ev in errs.items()}
+                _kdu_cls = _bcls_map.get('row_d')
+                if _kdu_cls == 'one_sided_plus_2nd':
+                    _iq = _iq_plus
+                elif _kdu_cls == 'one_sided_minus_2nd':
+                    _iq = _iq_minus
+                elif _kdu_cls == 'central':
+                    _iq = _iq_central
+                else:
+                    _iq = bool(_iq_central or _iq_plus or _iq_minus)
+                _ep2p['interval_clean'] = _iq_plus
+                _ep2m['interval_clean'] = _iq_minus
             # Operation 027 (R26_ENDPOINT_PROVENANCE): explicit signed
             # first/second endpoint authentication per sampled h.
-            row['endpoint_provenance'] = {'plus': _ep2p, 'minus': _ep2m}
+            row['endpoint_provenance'] = {'plus': _ep2p, 'minus': _ep2m,
+                                          'interval_qualified': _iq,
+                                          'selected_base_steps': sorted(_sel_steps)}
             # Operation 019 (J02): row-level gate_pass is DIAGNOSTIC ONLY (all
             # blocks). Acceptance/coverage are per-block via the shared
             # accepted-sample rule below, so smooth blocks credit independently

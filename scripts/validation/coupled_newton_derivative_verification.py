@@ -331,6 +331,16 @@ def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
                 if not (_sp.get('second_evaluated', False)
                         and _sp.get('second_compatible', False)):
                     return False
+        # Operation 027 closure (R27_INTERVAL_CREDIT): on the physical path
+        # (provenance present), a Kdu sample earns positive coverage ONLY
+        # inside its authenticated branch-consistent stencil interval.
+        # Unrelated smooth blocks are unaffected.
+        if bname == 'row_d':
+            _prov_all = r.get('endpoint_provenance', None)
+            if _prov_all is not None:
+                _iq = _prov_all.get('interval_qualified', None)
+                if _iq is not None and not _iq:
+                    return False
         am = ev.get('analytic_product_max', None)
         fm = ev.get('fd_block_max', None)
         if am is None or fm is None:
@@ -600,6 +610,114 @@ def interval_branch_clean(margin0, a, b, t_lo, t_hi, active0):
     for r in (r1, r2):
         interior |= np.isfinite(r) & (r > lo + eps) & (r < hi - eps)
     return not bool(np.any(interior))
+
+
+def exact_margin_coefficients(margin0, dpsi0, dpsi1, r, q, c12):
+    """Operation 027 closure (R27_QUADRATIC_MARGIN_MODEL): exact branch-
+    consistent quadratic strain coefficients of the history margin.
+
+    With ``psi+ = strain_quadratic + 0.5*c12*pos(tr)^2``, ``g0 = dpsi(u)[v]``,
+    ``g1 = dpsi(u+v)[v]``, ``r = tr(u)`` and ``q = dtr[v]``:
+      ``a_s = g0 - c12*pos(r)*q``
+      ``b_s = 0.5*(g1 - g0 - c12*(pos(r+q)-pos(r))*q)``
+    so that exactly
+      ``m(t) = m0 + a_s*t + b_s*t^2 + 0.5*c12*(pos(r+t*q)^2 - pos(r)^2)``
+    on every volumetric segment. The t=1 derivative difference NEVER
+    contaminates b_s with a volumetric branch transition.
+    """
+    r = np.asarray(r, dtype=float); q = np.asarray(q, dtype=float)
+    g0 = np.asarray(dpsi0, dtype=float); g1 = np.asarray(dpsi1, dtype=float)
+    pos_r = np.maximum(r, 0.0)
+    pos_rq = np.maximum(r + q, 0.0)
+    a_s = g0 - c12 * pos_r * q
+    b_s = 0.5 * (g1 - g0 - c12 * (pos_rq - pos_r) * q)
+    return a_s, b_s
+
+
+def _quad_roots_interior(m0, a, b, lo, hi):
+    """Boolean mask: does b*t^2+a*t+m0 have a root strictly inside (lo,hi)?"""
+    eps = 1e-12 * (hi - lo)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        disc = a * a - 4.0 * b * m0
+        sq = np.sqrt(np.where(disc >= 0.0, disc, np.nan))
+        qq = -0.5 * (a + np.copysign(sq, np.where(a == 0.0, 1.0, a)))
+        r1 = np.where(b != 0.0, qq / np.where(b == 0.0, np.nan, b),
+                      np.where(a != 0.0, -m0 / np.where(a == 0.0, np.nan, a), np.nan))
+        r2 = np.where(qq != 0.0, m0 / np.where(qq == 0.0, np.nan, qq), np.nan)
+    interior = np.zeros(np.shape(m0), dtype=bool)
+    for rr in (r1, r2):
+        interior |= np.isfinite(rr) & (rr > lo + eps) & (rr < hi - eps)
+    return interior
+
+
+def interval_branch_clean_piecewise(margin0, a_s, b_s, r, q, c12, t_lo, t_hi):
+    """Operation 027 closure: True iff NO history switch (m(t) crossing or
+    touching 0, assembler convention active iff m>0) lies strictly inside
+    (t_lo, t_hi) for any GP, using the EXACT piecewise margin
+    ``m(t)=m0+a_s*t+b_s*t^2+0.5*c12*(pos(r+t*q)^2-pos(r)^2)``.
+    The interval is split at every volumetric transition t_v=-r/q; on each
+    subinterval m is a plain quadratic (roots checked exactly). Also
+    verifies m(t) keeps the base sign on every subinterval sample point
+    (endpoints are the caller's signature checks)."""
+    m0 = np.asarray(margin0, dtype=float)
+    a_s = np.asarray(a_s, dtype=float); b_s = np.asarray(b_s, dtype=float)
+    r = np.asarray(r, dtype=float); q = np.asarray(q, dtype=float)
+    lo = float(min(t_lo, t_hi)); hi = float(max(t_lo, t_hi))
+    if not (hi > lo):
+        return True
+    if not (np.all(np.isfinite(m0)) and np.all(np.isfinite(a_s))
+            and np.all(np.isfinite(b_s)) and np.all(np.isfinite(r))
+            and np.all(np.isfinite(q))):
+        return False
+    pos_r = np.maximum(r, 0.0)
+    # Volumetric term coefficient handling per segment:
+    #   segment tr>=0: 0.5*c*((r+tq)^2 - r^2) = c*r*q*t + 0.5*c*q^2*t^2
+    #   segment tr<=0: 0.5*c*(0 - pos(r)^2) is constant... careful: for r>0
+    #     the frozen -pos(r)^2 term remains; for r<=0 it is 0.
+    # Quadratic coefficients (A2, A1, A0) of m(t) on each side of t_v:
+    #   pos side (r+tq>=0): (b_s + 0.5*c*q^2, a_s + c*r*q, m0)
+    #   neg side (r+tq<=0): (b_s,           a_s,           m0 - 0.5*c*pos_r^2)
+    #     [strain part a_s,b_s already excludes the volumetric contribution
+    #      via exact_margin_coefficients; the neg segment keeps -0.5*c*pos(r)^2]
+    A2p, A1p, A0p = b_s + 0.5 * c12 * q * q, a_s + c12 * r * q, m0
+    A2n, A1n, A0n = b_s, a_s, m0 - 0.5 * c12 * pos_r * pos_r
+    with np.errstate(divide='ignore', invalid='ignore'):
+        tv = np.where(q != 0.0, -r / np.where(q == 0.0, np.nan, q), np.nan)
+    inside = np.isfinite(tv) & (tv > lo) & (tv < hi)
+    # Segment partition points per GP differ; check conservatively per GP by
+    # evaluating root-interior masks on the two candidate subintervals
+    # [lo, tv] (side determined by sign) and [tv, hi]. A GP with tv outside
+    # (lo,hi) lies wholly on ONE side: side = sign of r + t*q anywhere inside.
+    if np.all(inside == False):  # noqa: E712 - vectorized fast path
+        tmid = 0.5 * (lo + hi)
+        is_pos = (r + tmid * q) >= 0.0
+        A2 = np.where(is_pos, A2p, A2n); A1 = np.where(is_pos, A1p, A1n)
+        A0 = np.where(is_pos, A0p, A0n)
+        return not bool(np.any(_quad_roots_interior(A0, A1, A2, lo, hi)))
+    bad = False
+    for idx in np.ndindex(m0.shape):
+        lo_i, hi_i, tv_i = lo, hi, float(tv[idx])
+        if not (np.isfinite(tv_i) and lo_i < tv_i < hi_i):
+            tmid = 0.5 * (lo_i + hi_i)
+            is_pos = (float(r[idx]) + tmid * float(q[idx])) >= 0.0
+            segs = [(lo_i, hi_i, is_pos)]
+        else:
+            # side before tv: sign of r+tq just below tv; after tv: opposite.
+            before_pos = float(q[idx]) < 0.0  # r+tq>=0 for t<tv iff q<0 (r=-tv*q)
+            segs = [(lo_i, tv_i, before_pos), (tv_i, hi_i, not before_pos)]
+        for (s_lo, s_hi, is_pos) in segs:
+            if is_pos:
+                A2, A1, A0 = float(A2p[idx]), float(A1p[idx]), float(A0p[idx])
+            else:
+                A2, A1, A0 = float(A2n[idx]), float(A1n[idx]), float(A0n[idx])
+            hit = _quad_roots_interior(np.array([A0]), np.array([A1]),
+                                       np.array([A2]), s_lo, s_hi)
+            if bool(np.any(hit)):
+                bad = True
+                break
+        if bad:
+            break
+    return not bad
 
 
 def rank_mechanical_candidates(candidates):

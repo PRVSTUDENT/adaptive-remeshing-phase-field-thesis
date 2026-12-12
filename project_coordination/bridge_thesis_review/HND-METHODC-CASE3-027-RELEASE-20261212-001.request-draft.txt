@@ -1,0 +1,40 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-027-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A release: op027 stencil-aware Kdu preparation complete (synthetic 15 passed) — approve the single guarded local Stage A/B attempt?",
+  "commit_sha": "0b5d67a39b5352a460aaa69448011aa0d132764c",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether stencil-aware mechanical-direction qualification (complete central or factor-two-separated same-side second-order stencils on the targeted grid 1e-6..1e-3, exact quadratic interior-switch screening, authenticated first+second endpoints with explicit provenance) supplies an informative branch-authenticated Kdu stencil on the real diagnostic state, so the unchanged derivative tolerances decide the sole remaining block row_d:col_u (8/9 already accepted under op025/026) without modifying the analytical tangent or physical formulation.",
+    "expected_numerical_result": "One guarded local Stage A/B attempt (<=600 s, <=200 assemblies, 0 Stage C/Abaqus/PBS) on the unchanged increment-16 state: either an informative authenticated second-order Kdu stencil passes/fails the unchanged gates (rel <=1e-5 well-resolved, abs <=1e-9 near-zero, RES_SCALE 1e-3), completing or refuting 9/9 sampled Jacobian coverage with full endpoint provenance, or no qualified direction exists within the bounded 512-candidate search (recorded as a bounded negative result, nonexistence not claimed).",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/0b5d67a39b5352a460aaa69448011aa0d132764c/scripts/validation/coupled_newton_derivative_verification.py", "repository_path": "scripts/validation/coupled_newton_derivative_verification.py", "sha256": "8F284C90ECEB8467", "commit": "0b5d67a39b5352a460aaa69448011aa0d132764c"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/0b5d67a39b5352a460aaa69448011aa0d132764c/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "7783C64D9C505CA0", "commit": "0b5d67a39b5352a460aaa69448011aa0d132764c"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/0b5d67a39b5352a460aaa69448011aa0d132764c/tests/unit/test_operation_027_stencil_aware_kdu.py", "repository_path": "tests/unit/test_operation_027_stencil_aware_kdu.py", "sha256": "70B0125504111DE4", "commit": "0b5d67a39b5352a460aaa69448011aa0d132764c"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/0b5d67a39b5352a460aaa69448011aa0d132764c/project_coordination/sessions/2026-12-12_operation_027_accounting.json", "repository_path": "project_coordination/sessions/2026-12-12_operation_027_accounting.json", "commit": "0b5d67a39b5352a460aaa69448011aa0d132764c"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-KDU-DIAGNOSIS-026-REVIEW-20261211-001 (APPROVE decision B, DIAGNOSE; prescribed exactly this op027 preparation with M01-M06 + T01-T10 and anticipated follow-up limits <=600 s / <=200 assemblies / 0 Stage C/Abaqus/PBS, authorized_by_this_response=false).",
+  "results": "Op027 preparation complete in one targeted batch at commit 0b5d67a39 (recovered interrupted session, completed in place; 0 synthetic invocations had been consumed before resume). Implemented: targeted factor-two grid + stencil_compatible_steps + qualify_mechanical_candidate; exact quadratic interior-switch screen (margin_coefficients/interval_branch_clean) wired into candidate screening with endpoint signature checks authoritative; deterministic rank_mechanical_candidates (central > widest interval > strongest product) with builder/gradient/localized +/-, and strongest-DOF combination candidates under the <=512 total bound (branch-state only, no per-candidate assembly); difference-first second-order quotients with diagnostic first-order quotient recorded; per-h endpoint provenance (signed distances, second evaluated/compatible flags, base/first/second history SHA-256, second projection SHA-256, explicit rejection reasons); *_2nd credit guard in accepted_samples_for_direction. Preserved: R25_LAMBDA, all eight accepted verification paths, complete nine-block gate, unchanged tolerances, physical assembly/analytical Jacobian/immutable donor. Synthetic qualification (genuinely synthetic only): invocation 1 = 14 passed + 1 failed (T01 fixture admitted an unintended negative stencil; fixture corrected, zero production change); invocation 2 = 15 passed in 0.92 s (test_operation_027 + test_operation_019). 2/3 invocations consumed; 0 real-input executions, 0 Stage C, 0 Abaqus, 0 PBS; cumulative 138/142.",
+  "request": "Decision A ONLY: approve (or reject/insufficient-evidence) exactly one bounded real-input guarded local Stage A/B diagnostic attempt on the unchanged increment-16 diagnostic state at commit 0b5d67a39, limits <=600 s wall, <=200 assemblies, <=500 phase iterations (batch 128), 0 Stage C solves, 0 Abaqus invocations, 0 PBS submissions, automatic_retry=false, executed once through scripts/validation/Invoke-Mode1LocalStageAB.ps1 under the owner standing authorization. This request does NOT seek (B) scientific acceptance of the not-yet-measured outcome (a separate decision-B review will follow execution) or (C) Method C completion. If APPROVE, please bind the exact reviewed commit and this correlation_id so the local wrapper can authenticate the single attempt.",
+  "evidence_manifest": {
+    "numerical_source_commit": "0b5d67a39b5352a460aaa69448011aa0d132764c",
+    "accounting": "project_coordination/sessions/2026-12-12_operation_027_accounting.json",
+    "synthetic_tests": "15 passed (op027 T01-T10 + op019 fixture), invocations 2/3 consumed",
+    "proposed_execution": "single guarded local Stage A/B via Invoke-Mode1LocalStageAB.ps1; <=600 s; <=200 assemblies; 0 Stage C/Abaqus/PBS; automatic_retry=false",
+    "limits_honored": "preparation: 0 real-input, 0 Stage C/Abaqus/PBS; cumulative PBS 138/142 preserved"
+  },
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, next_instruction_to_antigravity, and a top-level next_operation research_contract object (goal_id, method, operation, numerical_uncertainty, expected_numerical_result, indicator_type, indicator_role, causal_evidence_status) when master_goal_status is OPEN. Classify findings CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY. This request seeks decision (A) only."
+}

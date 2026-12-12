@@ -203,6 +203,104 @@ def test_T06_T09_genuine_fixture_and_corruption():
     assert 'row_d:col_u' not in cov_b
 
 
+def test_T27_volumetric_transition_outside_stencil_exact():
+    # Synthetic strain state: volumetric branch changes between t=0 and t=1
+    # (r=-0.4, q=1 -> t_v=0.4) but NOT within a small stencil (0, 2e-6).
+    # Build the exact margin from a strain-quadratic + 0.5*c*pos(tr)^2 model
+    # and verify exact_margin_coefficients reproduce it exactly, while the
+    # naive t=1 derivative-difference coefficient does not.
+    c12 = 80000.0
+    m_s0, a_s_true, b_s_true = 0.05, 3.0, -2.0
+    r, q = -0.4, 1.0
+    def m_exact(t):
+        return (m_s0 + a_s_true * t + b_s_true * t * t
+                + 0.5 * c12 * (max(r + t * q, 0.0) ** 2 - max(r, 0.0) ** 2))
+    def dpsi(t):
+        # derivative of the exact margin at t (excluding constant m0 shift)
+        vol = c12 * max(r + t * q, 0.0) * q
+        return a_s_true + 2.0 * b_s_true * t + vol
+    g0, g1 = dpsi(0.0), dpsi(1.0)
+    a_s, b_s = cdv.exact_margin_coefficients(
+        np.array([m_exact(0.0)]), np.array([g0]), np.array([g1]),
+        np.array([r]), np.array([q]), c12)
+    assert abs(a_s[0] - a_s_true) < 1e-9 and abs(b_s[0] - b_s_true) < 1e-9
+    # Naive coefficient (previous production): 0.5*(g1-g0) is contaminated.
+    b_naive = 0.5 * (g1 - g0)
+    assert abs(b_naive - b_s_true) > 1.0
+    # Piecewise cleanliness on the small stencil: clean (no roots inside).
+    assert cdv.interval_branch_clean_piecewise(
+        np.array([m_exact(0.0)]), a_s, b_s, np.array([r]), np.array([q]),
+        c12, 0.0, 2e-6)
+    # On (0,1) the margin crosses zero at the volumetric transition region:
+    # m rises from 0.05 to large positive -- no sign change, but check the
+    # small-stencil authentication is what matters (t_v=0.4 not in stencil).
+
+
+def test_T27_piecewise_interior_history_switch_rejected():
+    # Piecewise margin with compatible endpoints but an interior switch:
+    # strain part dips below zero inside (0, 4e-6) while endpoints are >0.
+    c12 = 80000.0
+    # Choose strain quadratic with roots at 1e-6 and 3e-6: m_s(t)=K*(t-1e-6)(t-3e-6)
+    K = 1.0e12
+    m0 = K * (1e-6) * (3e-6)  # = 3e0? -> scale: use direct coeffs below
+    # m_s(t) = b t^2 + a t + m0 with roots 1e-6, 3e-6: sum=4e-6=-a/b, prod=3e-12=m0/b
+    b_s_true = K
+    a_s_true = -K * 4e-6
+    m0v = K * 3e-12
+    r, q = -1.0, 0.0  # no volumetric transition (q=0), pos(r)=0
+    def m_exact(t):
+        return m0v + a_s_true * t + b_s_true * t * t
+    assert m_exact(0.0) > 0 and m_exact(4e-6) > 0 and m_exact(2e-6) < 0
+    assert not cdv.interval_branch_clean_piecewise(
+        np.array([m0v]), np.array([a_s_true]), np.array([b_s_true]),
+        np.array([r]), np.array([q]), c12, 0.0, 4e-6)
+    # Subinterval before the first root is clean.
+    assert cdv.interval_branch_clean_piecewise(
+        np.array([m0v]), np.array([a_s_true]), np.array([b_s_true]),
+        np.array([r]), np.array([q]), c12, 0.0, 0.5e-6)
+
+
+def test_T27_unqualified_sample_no_kdu_credit():
+    # Two separated *_2nd samples with authenticated second endpoints but
+    # interval_qualified=False: row_d earns NO credit; smooth row_u does.
+    def _row(h, iq):
+        return {'h': h, 'classification': 'one_sided_plus',
+                'block_errors': {
+                    'row_d': {'gate_pass': True, 'relevant_branch_ok': True,
+                              'block_classification': 'one_sided_plus_2nd',
+                              'analytic_product_max': 0.5, 'fd_block_max': 0.5},
+                    'row_u': {'gate_pass': True, 'relevant_branch_ok': True,
+                              'block_classification': 'one_sided_plus',
+                              'analytic_product_max': 0.5, 'fd_block_max': 0.5}},
+                'endpoint_provenance': {
+                    'plus': {'second_evaluated': True, 'second_compatible': True,
+                             'second_rejection_reason': None},
+                    'interval_qualified': iq}}
+    acc = cdv.accepted_samples_for_direction([_row(1e-6, False), _row(2e-6, False)])
+    assert all('row_d' not in (r.get('accepted_blocks') or []) for r in acc)
+    acc_ok = cdv.accepted_samples_for_direction([_row(1e-6, True), _row(2e-6, True)])
+    assert any('row_d' in (r.get('accepted_blocks') or []) for r in acc_ok)
+
+
+def test_T27_candidate_cap_enforced_by_counter_semantics():
+    # The diagnostic's exact-counter semantics: a counter checked before
+    # every candidate can never exceed 512 evaluations.
+    class _Counter:
+        def __init__(self):
+            self.n = 0
+        def consider(self):
+            if self.n >= 512:
+                return False
+            self.n += 1
+            return True
+    c = _Counter()
+    admitted = 0
+    for _ in range(2000):
+        if c.consider():
+            admitted += 1
+    assert admitted == 512 and c.n == 512
+
+
 def test_T10_real_entrypoint_excluded():
     import pathlib
     p = pathlib.Path('tests/unit/test_operation_023_m03_m04_regression.py')

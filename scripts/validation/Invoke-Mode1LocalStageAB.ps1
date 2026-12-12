@@ -190,7 +190,18 @@ function Test-OwnerAuthorizedStageAB {
         OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_025_OPTIONB.json'
         CommitField = 'corrected_package_commit'
     }
-    if ($OperationId -eq $bound025.Operation) { $bound = $bound025 }
+    $bound027 = @{
+        Operation = 'method_c_case3_local_stageab_20261212_027'
+        Review    = 'HND-METHODC-CASE3-027-RELEASE-20261212-001'
+        Commit    = 'TO_BE_PINNED_AT_COMMIT'
+        Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
+        Manifest  = 'TO_BE_PINNED_AT_COMMIT'
+        Approve   = 'TO_BE_PINNED_AT_COMMIT'
+        OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEAB_027_OPTIONB.json'
+        CommitField = 'corrected_package_commit'
+    }
+    if ($OperationId -eq $bound027.Operation) { $bound = $bound027 }
+    elseif ($OperationId -eq $bound025.Operation) { $bound = $bound025 }
     elseif ($OperationId -eq $bound023.Operation) { $bound = $bound023 }
     elseif ($OperationId -eq $bound022.Operation) { $bound = $bound022 }
     elseif ($OperationId -eq $bound021.Operation) { $bound = $bound021 }
