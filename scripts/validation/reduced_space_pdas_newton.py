@@ -578,7 +578,7 @@ def deadline_expired(deadline, now=None):
 
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None,
-                      column_scaling=False):
+                      column_scaling=False, descent_safeguard=False):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -712,6 +712,46 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     p = p_fixed_vec.copy()
     p[keep_cols] = _D * np.asarray(res.x)  # Op052: recover physical p_free = D*y
     p[nf:nf + npd][fx] = dd_fix_full[fx]
+    # Op053 descent safeguard: if the finite primary direction fails the
+    # selected-model descent test (ascent/nonfinite slope), build ONE
+    # bounded feasible projected-gradient/Cauchy candidate from the same
+    # scaled system and return it for the caller's unchanged validation.
+    _sg = {'enabled': bool(descent_safeguard), 'triggered': False}
+    if descent_safeguard:
+        _z = d + p[nf:nf + npd] + p[nf + npd:nf + 2 * npd]
+        _ms = float(F @ (J @ p))
+        if (not np.isfinite(_ms)) or _ms >= 0.0:
+            _sg['triggered'] = True
+            _sg['primary_selected_model_slope'] = _ms
+            if np.any(lb > 0) or np.any(ub < 0) or np.any(np.abs(dd_fix_full[fx]) > 0):
+                _sg['failure'] = 'UNSUPPORTED_ZERO_REFERENCE'
+            else:
+                _B = A_aug
+                _g = -np.asarray(_B.T @ b_aug).ravel()  # grad of 0.5||By-b||^2 at y0=0
+                _gn = float(np.linalg.norm(_g))
+                _sg['zero_feasible'] = True
+                _sg['projected_gradient_norm'] = _gn
+                if not (np.isfinite(_gn) and _gn > 0):
+                    _sg['failure'] = 'ZERO_PROJECTED_GRADIENT'
+                else:
+                    _v = -_g / _gn
+                    _v = np.minimum(np.maximum(_v, lb), ub)
+                    _sc = float(_g @ _v)
+                    _Bv = np.asarray(_B @ _v).ravel()
+                    _qc = float(_Bv @ _Bv)
+                    if not (_sc < 0 and _qc > 0 and np.isfinite(_sc) and np.isfinite(_qc)):
+                        _sg['failure'] = 'CAUCHY_NOT_DESCENT'
+                    else:
+                        _beta = min(1.0, -_sc / _qc)
+                        _pf = p_fixed_vec.copy()
+                        _pf[keep_cols] = _D * (_beta * _v)
+                        _pf[nf:nf + npd][fx] = dd_fix_full[fx]
+                        if np.all(np.isfinite(_pf)):
+                            _sg['fallback_beta'] = float(_beta)
+                            _sg['fallback_selected_model_slope'] = float(F @ (J @ _pf))
+                            p = _pf
+                        else:
+                            _sg['failure'] = 'NONFINITE_FALLBACK'
     diag = {'status': int(res.status), 'cost': float(res.cost),
             'delta_tr': float(delta_tr),
             'optimality': float(getattr(res, 'optimality', np.nan)),
@@ -744,7 +784,8 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 'physical_lam_inf': (float(np.max(np.abs(p[nf + npd:]))) if npd else 0.0),
                 'inner_solver_info': ('available' if hasattr(res, 'unbounded_sol') or hasattr(res, 'niter') else 'unavailable')},
             'model_backward_error_eta': float(full_backward_error(J, p, F)),
-            'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0}
+            'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0,
+            'descent_safeguard': _sg}
     return p, diag
 
 
@@ -864,7 +905,7 @@ def op047_identity_mismatch(token, exp_flag, review_id, expected_review):
     function used by the diagnostic driver. Fail closed on token/flag
     mismatch or any review identity other than the exact successor ID
     (empty and stale identities rejected)."""
-    _exp_tokens = ('OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE', 'OP049_AUTHENTICATED_RELEASE', 'OP050_AUTHENTICATED_RELEASE', 'OP051_AUTHENTICATED_RELEASE', 'OP052_AUTHENTICATED_RELEASE')
+    _exp_tokens = ('OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE', 'OP049_AUTHENTICATED_RELEASE', 'OP050_AUTHENTICATED_RELEASE', 'OP051_AUTHENTICATED_RELEASE', 'OP052_AUTHENTICATED_RELEASE', 'OP053_AUTHENTICATED_RELEASE')
     if token in _exp_tokens and exp_flag != '1':
         return True
     if exp_flag == '1' and token not in _exp_tokens:

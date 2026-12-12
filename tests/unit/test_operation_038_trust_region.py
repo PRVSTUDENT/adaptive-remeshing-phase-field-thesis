@@ -392,6 +392,21 @@ def test_OP052_illscaled_column_scaling_objective_invariant():
         assert np.allclose(dd[fx], lo[fx] - d[fx])
 
 
+def test_OP053_safeguard_not_triggered_on_descent_and_disabled_by_default():
+    # Op053: with safeguard disabled (default) behavior is Op052; with it
+    # enabled on a normal descent direction it must NOT trigger/replace.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    p0, dg0 = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                 lo, up, fixed, 1.0)
+    p1, dg1 = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                 lo, up, fixed, 1.0, descent_safeguard=True)
+    assert dg0['descent_safeguard']['enabled'] is False
+    assert dg1['descent_safeguard']['enabled'] is True
+    if float(F @ (J @ p0)) < 0:
+        assert dg1['descent_safeguard']['triggered'] is False
+        assert np.allclose(p0, p1)
+
+
 def test_T38_entry_predicate_op038_exclusive():
     toks = ('OP038_AUTHENTICATED_RELEASE',)
     assert stage_c_entry_authorized('OP038_AUTHENTICATED_RELEASE', True, toks)
