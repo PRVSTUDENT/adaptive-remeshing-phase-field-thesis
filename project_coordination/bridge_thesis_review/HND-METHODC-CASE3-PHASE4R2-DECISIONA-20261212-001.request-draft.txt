@@ -1,0 +1,31 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PHASE4R2-DECISIONA-20261212-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision A R2: RELEASE10 PDAS successor (proposal retrievable at cb3ca68c3)",
+  "commit_sha": "cb3ca68c3",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a reduced-space primal-dual active-set coupled direction breaks the joint phase/projection stagnation (~4-8e-7) that TRF/LSMR GN + Cauchy fallback cannot.",
+    "expected_numerical_result": "Decision A scope ruling; implementation+dedicated qualification only if approved; physical contingent on qualification PASS. Zero PBS/Abaqus/qualification in prep.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cb3ca68c3/project_coordination/bridge_thesis_review/PHASE4_SUCCESSOR_PROPOSAL_20261212.json", "repository_path": "project_coordination/bridge_thesis_review/PHASE4_SUCCESSOR_PROPOSAL_20261212.json", "sha256": "34B8905C70EE8CCABC3E9D2B6990654889B725280706AE6B54ED78F04248A6C7"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cb3ca68c3/project_coordination/bridge_thesis_review/OP053_RELEASE9_TERMINAL_RECORD_20261212.json", "repository_path": "project_coordination/bridge_thesis_review/OP053_RELEASE9_TERMINAL_RECORD_20261212.json"}
+  ],
+  "prior_review": "Phase4 R1 INSUFFICIENT_EVIDENCE 2625BAF5 (proposal 404 at stale pin 7048f5cfb; PDAS endorsed, F05 dedicated qualification required, F07 cap field stale). R2 corrects pin only: proposal+draft committed cb3ca68c3, raw retrieval HTTP200 len1898 verified by executor.",
+  "results": "RELEASE10 spec: reduced-space PDAS coupled direction behind token gate; governing residual/Jacobian, admissible bounds, H15 history floor, BCs, Op052 scaling, Cauchy safeguard (fallback only), downstream validator + true-slope Armijo, thresholds (strict1e-12/intermediate1e-11/experimental1e-10, stationarity1e-6, feasibility1e-7), 3x repeatability + physical audit ALL unchanged. Dedicated synthetic qualification (NEW algorithm, no reuse): PDAS direction descent on manufactured active-set systems, equivalence to dense coupled solve on small fixture, bound preservation, budget/deadline fail-closed. Then ONE local physical attempt (historical + half forward 0.04630080946092959), assemblies<=2000, wall<=1800s, zero PBS/Abaqus. A1/A2 evidence: R8 phase dominates 29/100 then projection 71/100 (1e-10->8.14e-7); R9 joint 4.16e-7; fallback 76/67. PBS accounting 138 recorded (cap NONE per policy v21; terminal-record pbs_cap field is stale descriptive metadata, correction noted). Request Decision A for RELEASE10 prep+qualification, physical contingent on PASS. (B) NOT_REQUESTED (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision A: approve/reject/insufficient for RELEASE10 PDAS preparation+dedicated qualification (physical contingent on PASS). (B) NOT_REQUESTED (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
