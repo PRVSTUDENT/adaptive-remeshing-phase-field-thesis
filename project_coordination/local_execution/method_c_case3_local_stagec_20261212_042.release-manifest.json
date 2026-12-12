@@ -1,10 +1,10 @@
 {
   "operation_id": "method_c_case3_local_stagec_20261212_042",
-  "descriptive_operation_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-AND-NUMERICAL-OBSERVABILITY-R1",
+  "descriptive_operation_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-AND-NUMERICAL-OBSERVABILITY-R2",
   "attempt_id": "method_c_case3_local_stagec_20261212_042",
   "numerical_base_commit": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
-  "corrected_package_commit": "c27e395b8b06df55cd77dba0eba10c869d60eb88",
-  "source_commit": "c27e395b8b06df55cd77dba0eba10c869d60eb88",
+  "corrected_package_commit": "d9249632b3f692d58cb954980e5fb363b899ef88",
+  "source_commit": "d9249632b3f692d58cb954980e5fb363b899ef88",
   "file_path": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
   "argument_list": [
     "scripts/validation/diagnose_1427568_consistent_coupled_newton.py"
@@ -12,12 +12,13 @@
   "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
   "working_directory": "D:\\Master thesis\\methodc-local-97f8c363f",
   "python_path": "C:\\Users\\pruth\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
-  "review_handoff_id": "HND-METHODC-CASE3-042-RELEASE2-20261212-001",
+  "review_handoff_id": "HND-METHODC-CASE3-042-RELEASE3-20261212-001",
   "environment": {
     "MODE1_INPUT_DIR": "D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013",
     "MODE1_OUTPUT_DIR": "D:\\Master thesis\\methodc-local-97f8c363f\\results\\validation\\stagec_20261212_042",
     "PYTHONPATH": "D:\\Master thesis\\methodc-local-97f8c363f;D:\\Master thesis\\methodc-local-deps-20261211-006",
-    "MODE1_STAGE_C_RELEASE_031": "OP042_AUTHENTICATED_RELEASE"
+    "MODE1_STAGE_C_RELEASE_031": "OP042_AUTHENTICATED_RELEASE",
+    "MODE1_REVIEW_HANDOFF_ID": "HND-METHODC-CASE3-042-RELEASE3-20261212-001"
   },
   "timeout_seconds": 1800,
   "immutable_bindings": [
@@ -71,11 +72,11 @@
   "expected_scientific_status": "COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE",
   "runtime_source_hashes": {
     "scripts/validation/coupled_newton_derivative_verification.py": "ACB562182C92EEA0775BBF5D056EA625D77A2BFFD588EC39A56CC1F5132FE729",
-    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "6F3D5DDEADF22FE8CA7557FF44FF21B080F6249A90C98F88762B5C18B19522A4",
+    "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": "68CB66A82823B433B62BCCE088DD3F880D5440BB5B6F7B9296AE3D5BB2C9D8D5",
     "scripts/validation/generate_1427139_forensics_and_figure.py": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
     "scripts/validation/verify_n3_early_r1_preflight_qa15_to_qa17.py": "0D073C6538A6814824D1E8402122BBBDAF4C543466156EBEFE8CF08000227B81",
     "scripts/validation/resolve_qa07_to_qa10_and_donor_212.py": "288457F07462DA0411CD485E4ACF002A8B55DAA07D7DB879759487437242D230",
-    "scripts/validation/reduced_space_pdas_newton.py": "2F66E247C5570BB7DDD115FBDDB7B96240F6DC3395B9E5FF4FC9D170EB21187B"
+    "scripts/validation/reduced_space_pdas_newton.py": "0BB1D4A432B7FBBF28C524BC35B3A64C6D476A7E2FA4B39AD01CC2F01DCE4C05"
   },
   "donor": {
     "job_id": 1427568,
@@ -110,5 +111,5 @@
     "finite_difference_h_max": 0.001
   },
   "status": "CORRECTED_PENDING_AUTHORIZATION",
-  "note": "Operation 042-R1 corrected successor (RELEASE2 per REJECT R42A-01..12). Explicit TRF max_iter=10, lsmr_maxiter=100, lsmr_tol=1e-6, tol=1e-8; counted operator evaluations max 4000/subproblem (prospective, split fwd/transpose); subproblem wall <=120s, cumulative <=1200s PROSPECTIVELY enforced (caller-side elapsed charged in finally), internal soft deadline 1680s; atomic evidence saves + append-only progress journal; initial residual blocks recorded before direction generation. Stage C only with OP042 token. Durable background mandatory."
+  "note": "Operation 042-R2 (RELEASE3 per REJECT R42A2-01..08). TRF<=10/LSMR<=100; prospective cumulative 1200s; selected-model decrease + true slope + Armijo enforced; deadline checked pre-invocation/helper-entry/post-return (late candidates rejected); initial residuals persisted before early exits; atomic saves + journal; Stage C provenance from authenticated env. Strict <1e-12 preserved. Durable background mandatory."
 }
