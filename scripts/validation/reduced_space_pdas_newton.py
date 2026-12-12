@@ -805,6 +805,15 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                     _cyc = True
                     break
                 _visited.add(_key3); _hist.append(_key3); _act_idx = _new_idx2; _corr += 1
+                # RELEASE10 correction (Decision B B77727A1 F03): resolve
+                # immediately after EVERY active-set change so violation /
+                # consistency assessment uses the direction for the final set.
+                _m_lo = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 <= lower) & ~fx
+                _m_up = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 >= upper) & ~fx
+                _m_lo = (_m_lo | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial < lower))) & ~fx
+                _m_up = (_m_up | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial > upper))) & ~fx
+                _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
+                _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
         _pp = np.zeros(J.shape[1])
         _pp[:nf] = _du; _pp[nf:nf + npd] = _ddf; _pp[nf + npd:nf + 2 * npd] = _dlamf
         _cons_f, _bad_f = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
@@ -876,10 +885,19 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                     _sg['failure'] = 'NO_FEASIBLE_STEP'
             # RELEASE5 (R4-04): invalid prerequisites fail closed; no direction
             # eligible for candidate evaluation is returned.
-            if _sg.get('failure') in ('NONFINITE_PRIMARY_SLOPE', 'INVALID_SAFEGUARD_Z', 'NO_FEASIBLE_STEP'):
+            # RELEASE10 correction (Decision B B77727A1 F02): NO_FEASIBLE_STEP
+            # on the primary marks THAT candidate ineligible and triggers
+            # bounded alternative (Cauchy safeguard) evaluation below instead
+            # of aborting the whole iteration; raise only if no alternative
+            # produces a feasible descent direction.
+            if _amax0 is not None and not (_amax0 > 0):
+                _sg['blocker_idx'] = int(_blk0) if '_blk0' in dir() else -1
+                _sg['alpha_max'] = float(_amax0) if _amax0 == _amax0 else float('nan')
+            if _sg.get('failure') in ('NONFINITE_PRIMARY_SLOPE', 'INVALID_SAFEGUARD_Z'):
                 raise ValueError('descent safeguard prerequisite failure: %s' % _sg['failure'])
-            _descent_fail = (_sg.get('failure') is None
-                             and (_ms >= 0.0 or (_ts is not None and _ts >= 0.0)))
+            _descent_fail = ((_sg.get('failure') == 'NO_FEASIBLE_STEP')
+                             or (_sg.get('failure') is None
+                                 and (_ms >= 0.0 or (_ts is not None and _ts >= 0.0))))
             if _descent_fail:
                 _sg['triggered'] = True
                 _sg['operator_evals_before_fallback'] = int(_counter['evals'])

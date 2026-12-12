@@ -563,6 +563,34 @@ def test_OP053R10_pdas_infeasible_direction_becomes_feasible():
         assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
 
 
+def test_OP053R10_no_feasible_step_triggers_alternative(monkeypatch):
+    # Decision B B77727A1 F02: alpha_max=0 primary (outward dd at bound node)
+    # must trigger bounded alternative evaluation, not abort the iteration.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    # Manufacture primary with dd[0] outward at lower bound (d[0]=0, dd<0):
+    # use mocked ascent solver returning such a direction, safeguard on.
+    p_bad = np.asarray(J.T @ F).ravel()
+    p_bad = p_bad * (0.01 / (np.max(np.abs(p_bad)) + 1e-300))
+    p_bad[nu + 0] = -abs(p_bad[nu + 0]) - 0.01  # outward at lower bound
+    import scipy.optimize as _so
+    class _R:
+        pass
+    def _fake(*a, **k):
+        r = _R(); r.x = p_bad.copy(); r.status = 0; r.success = True
+        r.cost = 0.5 * float(F @ F); r.optimality = 0.0; r.niter = 0
+        return r
+    monkeypatch.setattr(_so, 'lsq_linear', _fake)
+    p1, dg1 = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                lo, up, fixed, 1.0, descent_safeguard=True,
+                                safeguard_z=d + lam0)
+    # Either a feasible alternative was returned, or a classified failure —
+    # never an unclassified abort with an infeasible returned direction.
+    assert np.all(np.isfinite(p1))
+    dd = p1[nu:nu + npd]
+    assert np.all(d + dd >= lo - 1e-12) and np.all(d + dd <= up + 1e-12)
+
+
 def test_OP053R10_pdas_rejects_invalid_inputs():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     with pytest.raises(ValueError):
