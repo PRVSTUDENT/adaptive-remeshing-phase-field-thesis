@@ -1,0 +1,50 @@
+{
+  "record_type": "OP045_PREPARATION_RECORD",
+  "operation_id": "METHOD-C-CASE3-045-PRACTICAL-TOLERANCE-SENSITIVITY-RELEASE",
+  "suggested_handoff_id": "HND-METHODC-CASE3-045-TOLERANCE-SENSITIVITY-RELEASE-20261212-001",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "preparation_base_commit": "25eb2116805278d579a33a62f13c465d5bb8a296",
+  "preparation_limits_observed": {"physical_solves": 0, "physical_residual_assemblies": 0, "coupled_subproblems": 0, "synthetic_invocations": 0, "abaqus": 0, "pbs": 0, "threshold_modified": false},
+  "preserved_baseline": {
+    "strict_threshold": 1e-12,
+    "intermediate_classification": 1e-11,
+    "experimental_threshold": 1e-10,
+    "global_THR_replacement": false,
+    "stage_A_B_strict_gates_preserved": true,
+    "frozen_UEL_and_H15_preserved": true
+  },
+  "authenticated_load_evidence": {
+    "production_deck": "D:\\Master thesis\\methodc-local-97f8c363f\\inputs_stageab_20261211_013\\PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp",
+    "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+    "deck_step2_RP_U2": 0.0005,
+    "deck_step3_RP_U2_total": 0.0055,
+    "deck_step3_static": "0.02, 1.0, 1.0E-08, 0.04 (INC=450 requested)",
+    "diagnostic_donor_u2_total_mm": 0.04625080946092959,
+    "diagnostic_target_u2_mm": 0.04625080951092959,
+    "diagnostic_increment_mm": 5e-11,
+    "audit_u2_incr_fil_mm_donor_increment15": 0.001114668469293213,
+    "mapping_status": "NOT_AUTHENTICATED: deck boundary amplitudes (0.0005/0.0055) and diagnostic u2_total_mm (0.04625080946) use different production FIL scaling; no amplitude/mapping definition was found in the inspected deck header or diagnostic target construction (diagnose_...py:136 target=donor_u+0.005e-8; upper/RP U2 prescribed directly from target at lines 144-146). Substituting 0.0055 as the diagnostic target would be a different physical state and potentially an unloading reversal, not a forward increment.",
+    "exact_forward_target_authenticated": false,
+    "blocker": "STOP CONDITION per Decision B: register the exact meaningful forward target FROM the authenticated loading schedule (with its FIL/amplitude mapping to diagnostic u2_total_mm) under explicit owner authorization before any Op045 physical release can be approved. No target is invented in this preparation."
+  },
+  "donor_physical_references_authenticated": {
+    "source": "production_1427568_prebound_scientific_audit.json sha256 193E34C31F5EBEE70A1669938C5A3707382C1EABB471E1F98B7C0BC60CEFA7C3 increments[-1] donor increment 15",
+    "rf2_recon_kN": 3.0633873227723365,
+    "rf2_dat_kN": 3.0633873,
+    "rf2_odb_kN": 3.063387393951416,
+    "e_total_audit_kNmm": 0.08574049906635117,
+    "note": "Existing Stage D audit (candidate_reassembled_residuals, reaction_force_sum_kN, physical_elastic/fracture_energy_kNmm, audit_full_geometry_case3_increment) is the reuse path; endpoint trapezoidal work is an endpoint estimate only, not path-integrated work."
+  },
+  "isolated_experimental_gate_design": {
+    "principle": "Do NOT replace global THR. Add a separate experimental coupled-convergence classification (1e-10, with 1e-11 reported) used only at the Stage C initial-state evaluation and any subsequent correction acceptance, while Stage A/B qualification and production audit gates keep 1e-12 and production tolerances (1e-6 stationarity / 1e-7 feasibility) unchanged.",
+    "projection_decomposition": ["raw donor (d,lambda)", "clipped donor d + copied lambda", "mechanically re-equilibrated initial state"],
+    "repeatability": "Predeclared repeat assembly classification at the identical state; margin 4.39e-16 reported; NO adaptive threshold increase if repeat fails 1e-10.",
+    "state_management": "Noncommitted in-memory experimental continuation only; no production restart from diagnostic arrays; H15 committed floor immutable; trial history recomputed, never accumulated silently.",
+    "required_before_execution": ["exact forward target + mapping authenticated", "fresh explicit owner authorization for 1e-10 + forward scope", "fresh Decision A for exact Op045 release", "existing Stage D force/energy audit routed with predeclared criteria vs donor references above"]
+  },
+  "prospective_limits_NOT_authorized": {"physical_attempts": 1, "wall_seconds": 1800, "assemblies": 2000, "outer_iterations": 100, "subproblems": 200, "total_trials": 1000, "per_iteration_trials": 20, "trf_max_iter": 10, "lsmr_maxiter": 100, "lsmr_tol": 1e-6, "trf_tol": 1e-8, "operator_evals_per_subproblem": 4000, "subproblem_seconds": 120, "cumulative_subproblem_seconds": 1200, "soft_deadline_seconds": 1680, "abaqus": 0, "pbs": 0, "auto_retry": false, "shared_budget_across_load_states": true},
+  "resource_accounting": {"pbs_consumed": 138, "pbs_cap": 142, "pbs_remaining_authorized": 0, "op038_consumed": 1, "op040_consumed": 1, "op042_consumed": 1, "op045_preparation_physical_attempts": 0},
+  "disposition": "Preparation complete as a gated proposal. The single hard blocker is authentication of the exact meaningful forward target and its deck-to-diagnostic mapping. Until resolved with owner authorization + Decision A, recommend FREEZE with Method C OPEN (preserving Method A F1852, Stage A/B verification, bounded-direction and tolerance findings). No physical execution is authorized by this record."
+}
