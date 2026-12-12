@@ -471,9 +471,20 @@ def test_OP053R4_fallback_budget_and_deadline_fail_closed(monkeypatch):
         _op053_fallback_call(monkeypatch, max_evals=1)
     _snap = _ei.value.counter_snapshot
     assert _snap['completed'] <= 1 and _snap['max_evals'] == 1
-    # Late expiry: deadline in near future expiring after primary returns.
-    with pytest.raises(SubproblemWorkLimitExceeded):
-        _op053_fallback_call(monkeypatch, deadline=_t.monotonic() + 0.3)
+    # Late expiry (R4-02, deterministic): fake solver advances the helper's
+    # monotonic clocks past the deadline at its return boundary.
+    import scripts.validation.reduced_space_pdas_newton as _M2
+    _real_mono = _t.monotonic
+    _state = {'n': 0}
+    def _fake_mono():
+        _state['n'] += 1
+        return _real_mono() + (100.0 if _state['n'] > 40 else 0.0)
+    monkeypatch.setattr(_t, 'monotonic', _fake_mono)
+    with pytest.raises(SubproblemWorkLimitExceeded) as _ei2:
+        _op053_fallback_call(monkeypatch, deadline=_real_mono() + 10.0)
+    assert _ei2.value.counter_snapshot['completed'] >= 0
+    monkeypatch.setattr(_t, 'monotonic', _real_mono)
+    _M2.time.monotonic = _real_mono
     with pytest.raises(SubproblemWorkLimitExceeded):
         _op053_fallback_call(monkeypatch, deadline=_t.monotonic() - 1.0)
 

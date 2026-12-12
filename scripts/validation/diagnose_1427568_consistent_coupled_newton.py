@@ -1318,7 +1318,7 @@ try:
         'OP050_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-050-FORWARD-PREDICTOR-RELEASE1-20261212-001',
         'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE4-20261212-001',
         'OP052_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE2-20261212-001',
-        'OP053_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE4-20261212-001'}
+        'OP053_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE5-20261212-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,
@@ -1559,6 +1559,12 @@ try:
                     except Exception as _ex47:
                         _se47 = _ex47
                     _cum_subproblem_s[0] += float(time.monotonic() - _t47s)
+                    # RELEASE5 (R4-04): fail closed on invalid safeguard prerequisites.
+                    if (_se47 is None and STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'
+                            and str((_td47 or {}).get('descent_safeguard', {}).get('failure', '')) in (
+                                'NONFINITE_PRIMARY_SLOPE', 'INVALID_SAFEGUARD_Z', 'NO_FEASIBLE_STEP')):
+                        _se47 = ValueError('descent safeguard prerequisite failure: %s'
+                                           % (_td47 or {})['descent_safeguard']['failure'])
                     if _se47 is not None:
                         _state47['correction_trace'].append({
                             'iteration': _cit, 'event': 'trust_region_failure',

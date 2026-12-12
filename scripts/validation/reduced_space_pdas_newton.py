@@ -172,6 +172,17 @@ def full_backward_error(Jfull, p, F):
     return (r_inf / den) if den > 0 else r_inf
 
 
+def _backward_error_from_residual(Jfull, p, F, Jp):
+    """RELEASE5 (R4-01): same eta as full_backward_error but reusing the
+    already-counted Jp product (no additional Jacobian multiplication)."""
+    r_inf = float(np.max(np.abs(np.asarray(Jp).ravel() + F))) if np.size(F) else 0.0
+    m_inf = float(sparse.linalg.norm(Jfull, ord=np.inf)) if sparse.issparse(Jfull) and Jfull.nnz else 0.0
+    p_inf = float(np.max(np.abs(p))) if np.size(p) else 0.0
+    f_inf = float(np.max(np.abs(F))) if np.size(F) else 0.0
+    den = m_inf * p_inf + f_inf
+    return (r_inf / den) if den > 0 else r_inf
+
+
 def correct_active_set(dd, dlam, z, lower, upper, fixed, active_idx):
     """Operation 036: simultaneous bidirectional exact-switch correction.
 
@@ -594,6 +605,8 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     and must still pass true-directional validation + actual-residual
     Armijo acceptance in the caller. Returns (p, diagnostics) or raises."""
     from scipy.optimize import lsq_linear
+    import time as _time_entry
+    _solver_t0 = _time_entry.monotonic()
 
     # R42A2-04: helper-entry cooperative deadline check BEFORE setup.
     if deadline_expired(deadline):
@@ -676,7 +689,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     _cfg = dict(_BOUNDED_SOLVER_CONFIG)
     _counter = {'evals': 0, 'max_evals': int(_cfg['max_operator_evals'])}
     import time as _time
-    _t0 = _time.monotonic()
+    _t0 = _solver_t0  # RELEASE5 (R4-05): timer starts at helper entry
     if progress_cb is not None:
         progress_cb(0)
     _A_op = _counted_operator(sparse.csc_matrix(A_aug), _counter, deadline,
@@ -754,12 +767,18 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 _sg['failure'] = 'NONFINITE_PRIMARY_SLOPE'
             # RELEASE4 (R3-05): valid projection argument + positive feasible
             # step required before recovery eligibility.
+            # RELEASE5 (R4-03): +inf amax is unrestricted feasibility (valid),
+            # consistent with validate_trust_region_direction.
             if not _zok:
                 _sg['failure'] = 'INVALID_SAFEGUARD_Z'
             else:
                 _amax0, _blk0 = feasible_step_length(d, _dd0, lower, upper)
-                if not (np.isfinite(_amax0) and _amax0 > 0):
+                if not (_amax0 > 0):  # accepts finite>0 and +inf; rejects NaN/0/neg
                     _sg['failure'] = 'NO_FEASIBLE_STEP'
+            # RELEASE5 (R4-04): invalid prerequisites fail closed; no direction
+            # eligible for candidate evaluation is returned.
+            if _sg.get('failure') in ('NONFINITE_PRIMARY_SLOPE', 'INVALID_SAFEGUARD_Z', 'NO_FEASIBLE_STEP'):
+                raise ValueError('descent safeguard prerequisite failure: %s' % _sg['failure'])
             _descent_fail = (_sg.get('failure') is None
                              and (_ms >= 0.0 or (_ts is not None and _ts >= 0.0)))
             if _descent_fail:
@@ -835,7 +854,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 'physical_u_inf': (float(np.max(np.abs(p[:nf]))) if nf else 0.0),
                 'physical_lam_inf': (float(np.max(np.abs(p[nf + npd:]))) if npd else 0.0),
                 'inner_solver_info': ('available' if hasattr(res, 'unbounded_sol') or hasattr(res, 'niter') else 'unavailable')},
-            'model_backward_error_eta': float(full_backward_error(J, p, F)),
+            'model_backward_error_eta': float(_backward_error_from_residual(J, p, F, _Jp_returned)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0,
             'descent_safeguard': _sg}
     # RELEASE4 (R3-03/R3-04): counters + elapsed captured AFTER all counted
