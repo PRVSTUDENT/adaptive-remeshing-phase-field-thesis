@@ -1305,6 +1305,17 @@ try:
     # Stage B acceptance are ALL required before the first coupled iteration.
     # Op034 (R33A-01): import BEFORE first executable use (was after call).
     from reduced_space_pdas_newton import stage_c_entry_authorized as _entry_pred
+    # R47R4-08: fail closed on inconsistent token/flag/review combinations.
+    _exp_flag47 = os.environ.get('MODE1_EXPERIMENTAL_TOLERANCE', '')
+    _identity_mismatch47 = bool(
+        (STAGE_C_RELEASE_TOKEN == 'OP047_AUTHENTICATED_RELEASE' and _exp_flag47 != '1')
+        or (_exp_flag47 == '1' and STAGE_C_RELEASE_TOKEN != 'OP047_AUTHENTICATED_RELEASE')
+        or (STAGE_C_RELEASE_TOKEN == 'OP047_AUTHENTICATED_RELEASE'
+            and os.environ.get('MODE1_REVIEW_HANDOFF_ID', '') not in ('', 'HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE4-20261212-001')))
+    if _identity_mismatch47:
+        out['stage_c_executed'] = False
+        out['status'] = 'FAIL_IDENTITY_MISMATCH'
+        raise StageABBoundary()
     _stage_b_ok = bool(kv.get('directional_fd_pass') and kv['kdu_suppression_demo']['kdu_nnz_H15_floor'] > 0
             and kv.get('residual_equivalence_pass', False))
     if not _entry_pred(STAGE_C_RELEASE_TOKEN, _stage_b_ok, STAGE_C_ACCEPTED_TOKENS):
@@ -1525,7 +1536,7 @@ try:
                                               _exp_hq, _exp_ht, False)
                         _cF = _c47(_rF[0], _rF[2], _rF[3], _rF[4], free)
                         _final_reps47.append({'repeat': _frep, 'residuals': _cF,
-                                               'classifications': _tol47(_cF, (THR, EXP_THR_INTERMEDIATE, EXP_THR))})
+                                               'classifications': _t47(_cF, (THR, EXP_THR_INTERMEDIATE, EXP_THR))})
                     _state47['final_candidate_repeats'] = _final_reps47
                     _state47['strict_pass_1e-12'] = bool(all(_p47(r['residuals'], THR) for r in _final_reps47))
                     _corr_pass47 = bool(all(_p47(r['residuals'], EXP_THR) for r in _final_reps47))
@@ -1542,6 +1553,18 @@ try:
                 _rf2_47 = sum(float(_rA[2][2 * ix[n] + 1]) for n in nsets['N_UPPER_HOLE'])
                 _state47['reaction_force_sum_kN'] = float(_rf2_47)
                 _state47['candidate_reassembled_residuals'] = _c47(_rA[0], _rA[2], _rA[3], _rA[4], free)
+                # R47R4-07: audit-time reassembly must pass 1e-10 to advance.
+                _state47['audit_time_pass_1e-10'] = bool(_p47(_state47['candidate_reassembled_residuals'], EXP_THR))
+                # R47R4-03/04: candidate-updated history (temporary, floor
+                # preserved) + authentic PREVIOUS damage reference.
+                _cand_hq47, _cand_ht47 = gf._update_h_trial(mod, _u_full, _exp_hq, _exp_ht)
+                _prev_d_full47 = d.copy() if _lname == 'historical_increment16' else _snap[4][nf:nf + npd].copy()
+                _prev_full47 = d.copy()
+                if _lname != 'historical_increment16':
+                    _prev_full47[pidx] = _prev_d_full47
+                _state47['previous_damage_reference'] = (
+                    'raw_donor_increment15' if _lname == 'historical_increment16'
+                    else 'preceding_accepted_experimental_state')
                 try:
                     _rf47 = {int(n): (0.0, 0.0) for n in nids}
                     for _n47 in nsets['N_LOWER_HOLE']:
@@ -1552,14 +1575,14 @@ try:
                     _hnew47 = {}
                     for _i47, _e47 in enumerate(mod['q_eids']):
                         for _g47 in range(1, 5):
-                            _hnew47[(int(_e47), _g47)] = float(_exp_hq[_i47, _g47 - 1])
+                            _hnew47[(int(_e47), _g47)] = float(_cand_hq47[_i47, _g47 - 1])
                     for _i47, _e47 in enumerate(mod['t_eids']):
-                        _hnew47[(int(_e47), 1)] = float(_exp_ht[_i47])
+                        _hnew47[(int(_e47), 1)] = float(_cand_ht47[_i47])
                     _ud47 = {n: _u_full[ix[n]].tolist() for n in nids}
                     _ddm47 = {n: float(_d_full[ix[n]]) for n in mod['phase_nids']}
                     _ldm47 = {n: float(_l_full[ix[n]]) for n in mod['phase_nids']}
                     _lbd47 = {n: float(_exp_lb_full[ix[n]]) for n in mod['phase_nids']}
-                    _prev47 = {int(n): float(_d_full[ix[n]]) for n in mod['phase_nids']}
+                    _prev47 = {int(n): float(_prev_full47[ix[n]]) for n in mod['phase_nids']}
                     _ubd47 = {int(nids[i]): float(upper[j]) for j, i in enumerate(pidx)}
                     _a47 = v.sl.audit_full_geometry_case3_increment(
                         nodes, quads, tris, nsets, v.pr.PROPS_MAT, _ud47, _rf47,
@@ -1576,7 +1599,7 @@ try:
                     'EXPERIMENTAL_PHYSICAL_AUDIT_PASS' if _state47.get('audit_pass')
                     else 'EXPERIMENTAL_PHYSICAL_AUDIT_INCOMPLETE')
                 _state47['external_work_evidence_complete'] = False
-                if not _state47.get('audit_pass'):
+                if not (_state47.get('audit_pass') and _state47.get('audit_time_pass_1e-10')):
                     # R47R3-06: incomplete/failed audit does NOT advance
                     # history/bounds as a physically accepted state.
                     _state47['accepted'] = False
@@ -2183,14 +2206,21 @@ try:
         if it % 5 == 0:
             print('NEWTON', it, 'combined', float(np.max(np.abs(Fx))), 'trials', len(trial_rows), flush=True)
     else:
-        newton_status = 'NEWTON_ITERATION_LIMIT'
-        out['status'] = 'FAIL_EXECUTION_LIMIT'
+        # R47R4-02: empty experimental-mode loop must NOT overwrite the
+        # experimental terminal outcome with a strict iteration limit.
+        if not EXP_TOL_ENABLED:
+            newton_status = 'NEWTON_ITERATION_LIMIT'
+            out['status'] = 'FAIL_EXECUTION_LIMIT'
+        else:
+            newton_status = out.get('experimental_precheck_status', 'EXPERIMENTAL_PRECHECK_RECORDED')
     out['newton_status'] = newton_status
     # Operation 047 experimental continuation now runs BEFORE the strict loop (RELEASE3, R47R2-05).
     # The former post-loop evaluator block was removed (superseded; strict outcome below preserved).
     out['newton_iterations_used'] = min(len(out['newton_trace']), LIM['maximum_coupled_newton_iterations'])
     out['coupled_linear_solves_used'] = linear_solves[0]
-    out['backtracking_trials_used'] = total_trials
+    out['backtracking_trials_used'] = int(total_trials47[0]) if EXP_TOL_ENABLED else int(total_trials)
+    out['backtracking_trials_strict_path'] = int(total_trials)
+    out['backtracking_trials_experimental_path'] = int(total_trials47[0])
     out['assembly_calls_used'] = assembly_calls[0]
     out['committed_history_immutable'] = bool(np.array_equal(hq0, z['hq']) and np.array_equal(ht0, z['ht']) and np.array_equal(lb, z['lb']))
     dfin = xfin[nf:nf + npd]

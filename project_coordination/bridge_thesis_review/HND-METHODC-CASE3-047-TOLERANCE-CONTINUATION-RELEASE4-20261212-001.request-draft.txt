@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE4-20261212-001",
+  "task_id": "METHOD-C-CASE3-047-ISOLATED-TOLERANCE-CONTINUATION-EXECUTABLE-RELEASE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "title": "Decision A RELEASE4: Op047 completion (exclusive paths, final repeatability, evolving fixed rows, real audit)",
+  "commit_sha": "eb4cfc80b909ad9a7a28dec119bc617f36e921ad",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the completed isolated continuation yields a physically consistent accepted state at historical+forward targets or a precise bounded failure, after separately authorized qualification passes.",
+    "expected_numerical_result": "Exactly one durable guarded attempt iff approved and qualification passes; strict outcome separate. Decision A only.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/eb4cfc80b909ad9a7a28dec119bc617f36e921ad/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "7FD5D544C2A1AB1C19DCF35CE8E0560B4A0C295B84C98FE638451E11C0D49E72"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/eb4cfc80b909ad9a7a28dec119bc617f36e921ad/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "47BBE331A122A95B30F542DB5FC7057A3F4AE1B5F291FDC068CF69F92F021DC7"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/eb4cfc80b909ad9a7a28dec119bc617f36e921ad/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "5A00945013EA69FD92A5388BB564DB75EB3FA956B96B8EBF3B5137FB7F7B2561"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/eb4cfc80b909ad9a7a28dec119bc617f36e921ad/project_coordination/local_execution/method_c_case3_local_stagec_20261212_047.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_047.release-manifest.json", "sha256": "E3465F7827BD65272FA2C461E25EDDFFF7C40CD22535E368BA4AAA310542C81A"}
+  ],
+  "prior_review": "RELEASE3 REJECT R47R3-01..15 preserved. RELEASE1-3 authorizations preserved, not reused. PBS 138/142; op047 reservation unused; cumulative synthetic=8, op047 invocations executed=0.",
+  "results": "Completion at 8ab7ba656, bindings eb4cfc80b (manifest E3465F78, ALL_BINDINGS_AGREE, 9 immutable). Closures: shared counters initialized once before dispatch (total_trials/total_trials47) never reset; experimental/strict mutually exclusive (strict loop range empty when experimental enabled, common terminal publication preserved); FINAL-candidate 3x repeatability with recomputed strict/intermediate/experimental classifications (corrected states cannot bypass); fixed rows recomputed from evolving bounds each correction iteration and passed consistently to solver/validator/Armijo; correction diagnostics preserved (exception identity, counter snapshots, true/model slopes, trial evidence via caller-owned counters, prospective trial allowance); actual seven-residual audit_full_geometry on experimental candidate gates acceptance (audit fail/incomplete rolls back without advancing history/bounds; external_work.evidence_complete remains False); Op047 entry identities env-bound (no hardcoded Op042); qualification accounting updated to this package (still 0 executed — separate explicit authorization requested in next instruction). Fresh owner auth 2026-12-12T13:28:11Z. Executor requests Decision A for exactly one durable guarded attempt subject to binding, separately authorized qualification pass, and prelaunch auth.",
+  "request": "Decision A: approve/reject/insufficient for exactly one Op047 RELEASE4 physical attempt as specified (qualification separately gated). (B) NOT_REQUESTED (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
