@@ -1,0 +1,340 @@
+The problem is now identifiable from your screenshot and the Tampermonkey v2.2.0 source code. There are two separate issues: a race condition between PAD and the rollover script, and a recovery-state restriction that prevents adopting the manually imported chat.
+
+First, we need to prevent Command Code from sending another request while we repair the rollover mechanism. The pending Operation 051 RELEASE3 request must not be lost or automatically duplicated.
+
+1. Instructions to Command Code — send this first
+Writing
+
+PRV BRIDGE — TEMPORARY TRANSPORT HOLD AND ROLLOVER RECOVERY
+
+The ChatGPT conversation rollover mechanism has encountered a recurring synchronization failure.
+
+After the rollover summary prompt was submitted and answered, an incoming PAD request interrupted the rollover transaction before the summary could be saved and imported automatically. The checkpoint was manually transferred into a new project conversation, but the Tampermonkey rollover remains stuck in its previous summary phase.
+
+Immediately perform the following:
+
+Temporarily suspend the dispatch of new ChatGPT/PAD review requests. Do not terminate active scientific processes merely because of this transport hold.
+
+Preserve the existing pending transaction:
+
+Correlation ID: HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE3-20261212-001
+
+Task ID: METHOD-C-CASE3-051-MODEL-AWARE-GLOBALIZATION
+
+Commit: ab3caced06f258b2707578846c64963b95254c03
+
+Master goal: METHOD_C_NORMAL_BASELINE_RESOLUTION_V1
+
+Master status: OPEN.
+
+Inspect and report the current request, response, dispatcher, PAD consumer and transaction-lock states. Determine whether the RELEASE3 request was staged, submitted, awaiting a response or captured.
+
+Preserve all original request payloads, response records, hashes, locks and receipts. Do not delete, overwrite, automatically replay or fabricate any transaction.
+
+Do not interpret rollover summaries, checkpoint acknowledgements or transport-recovery instructions as independent scientific review decisions.
+
+Do not execute Operation 051 qualification or the physical attempt without the genuine matching Decision A APPROVE.
+
+Preserve PBS accounting at 138/142 and cumulative synthetic invocations at 11.
+
+Do not create a replacement handoff or alter the RELEASE3 scientific package merely because of this transport issue.
+
+For the permanent transport correction, coordinate PAD and the Tampermonkey rollover through a mutually exclusive composer-ownership mechanism. PAD must defer new request submission while a rollover summary, capture, navigation, import or adoption transaction is active. Incoming requests must remain safely pending without being consumed or duplicated.
+
+Resume normal review dispatch only after the owner confirms that the intended new conversation has been successfully adopted, the rollover is in monitor mode, the composer is available, and the outstanding RELEASE3 transaction has been reconciled.
+
+Report the exact current transaction state and resume conditions. No new numerical experiment, Abaqus invocation or PBS submission is authorized by this instruction.
+
+2. Why your current script is stuck
+
+Your screenshot shows:
+
+PRV rollover · v2.2.0
+
+ON · summary
+
+Replies: 7/7
+
+Latest summary saved
+
+Return to the source chat to finish its summary.
+
+The script has retained the old conversation ID and the summary phase, even though you manually moved to the new conversation.
+
+I identified four specific problems in your source code.
+
+Problem
+
+	
+
+Cause
+
+
+
+
+Summary capture fails
+
+	
+
+Lines 298–300 reject capture if another user message arrives after the summary request.
+
+
+
+
+Manual adoption fails
+
+	
+
+Line 356 permits adoption only during the import phase. You are stuck in summary.
+
+
+
+
+Starting freshly fails
+
+	
+
+Line 342 prohibits starting while the previous loop is enabled.
+
+
+
+
+Incorrect reply counting after restart
+
+	
+
+Starting with an empty seen array can cause existing historical replies to be counted again.
+
+Additionally, the existing bridgeBusy() check is one-directional. The rollover script checks whether the research bridge is busy, but PAD apparently does not have a corresponding mechanism preventing it from interrupting the rollover.
+
+There is also a risk that "Latest summary saved" refers to an older checkpoint rather than the summary you just generated.
+
+3. Corrected Tampermonkey script — v2.2.1
+
+I have modified your existing v2.2.0 script rather than creating a completely different system.
+
+PRV Rollover v2.2.1
+
+Complete replacement userscript · JavaScript
+JavaScript syntax validation passed
+Download corrected script
+
+The updated version includes:
+
+Capturing the response belonging to the actual summary request, rather than assuming it is the latest response.
+
+Saving the summary before waiting for PAD to become idle.
+
+Preventing automatic navigation when subsequent research turns make the captured summary potentially outdated.
+
+Manual adoption from summary, captured, home or import phases.
+
+Starting fresh without recounting previous responses.
+
+Preserving the previous recovery state and warning when a stored summary may be outdated.
+
+A persistent rollover-status signal for integration with PAD.
+
+A new Refresh summary here button.
+
+4. How to recover this conversation now
+
+Once Command Code has confirmed the transport hold:
+
+1
+
+Back up the current script
+
+Save your existing v2.2.0 script before replacing it.
+
+2
+
+Install v2.2.1
+
+Replace the entire rollover userscript in Tampermonkey. Keep the existing script namespace and storage identity.
+
+3
+
+Save and refresh this conversation
+
+Use Ctrl+S in Tampermonkey, then refresh ChatGPT in the original browser tab.
+
+4
+
+Click Pause / Resume
+
+Ensure the rollover panel shows OFF before manual recovery.
+
+5
+
+Click Adopt imported chat
+
+Confirm that this is the intended new conversation containing the imported research checkpoint.
+
+6
+
+Verify monitor mode
+
+The old summary phase should be cleared. The checkpoint acknowledgement should be excluded from reply counting.
+
+7
+
+Resume the rollover
+
+Resume monitoring, then allow Command Code to continue only after the pending bridge transaction is reconciled.
+
+If adoption still fails because the attachment-only checkpoint acknowledgement is not detected, you can instead pause the script and click Start this chat. The updated version establishes a fresh counting baseline without counting existing replies.
+
+The expected panel after a fresh start is approximately:
+
+PRV rollover · v2.2.1
+
+ON · monitor
+
+Replies: 0/7
+
+Started fresh. Existing replies excluded; counting new replies only.
+
+Start this chat
+
+Pause / Resume
+
+Refresh summary here
+
+Adopt imported chat
+
+Recover visible checkpoint
+
+Copy latest summary
+
+5. Permanent synchronization between PAD and rollover
+
+The intended sequence must be:
+
+7 completed replies
+
+Acquire rollover ownership
+
+PAD holds requests
+
+No new submission
+Summarize, capture, navigate, import and adopt
+New chat in monitor mode
+Release rollover ownership
+
+Resume pending PAD request
+
+For this purpose, the corrected script exposes the following signals.
+
+Persistent browser storage:
+
+JavaScript
+localStorage.getItem('prv-rollover-simple-v2:status')
+
+DOM status:
+
+JavaScript
+document.documentElement.dataset.prvRolloverStatus
+
+Status
+
+	
+
+Meaning
+
+
+
+
+IDLE
+
+	
+
+No active rollover transaction
+
+
+
+
+BUSY
+
+	
+
+Summary, capture, navigation or import in progress
+
+
+
+
+HOLD
+
+	
+
+An interrupted rollover requires recovery
+
+The PAD-side bridge must respect these signals and coordinate composer ownership using the same browser-side lock, prv-rollover-simple-v2. Checking the status alone is not sufficient to eliminate every race condition.
+
+6. Current scientific research state
+
+The transport problem must remain separate from the scientific research.
+
+Item
+
+	
+
+Status
+
+
+
+
+Operation 051 RELEASE3
+
+	
+
+Pending independent review
+
+
+
+
+Scientific master goal
+
+	
+
+OPEN
+
+
+
+
+PBS consumed
+
+	
+
+138/142
+
+
+
+
+Additional PBS authorized
+
+	
+
+0
+
+
+
+
+Cumulative synthetic invocations
+
+	
+
+11
+
+
+
+
+Method A results
+
+	
+
+Preserve unchanged
+
+Important limitation: I inspected and modified the rollover source and successfully validated the JavaScript syntax. I have not tested the replacement inside your live ChatGPT browser, nor modified the separate PAD bridge script. Consequently, the local recovery fixes are prepared, but permanent two-way synchronization still requires the corresponding PAD-side changes.
+
+The attached RELEASE3 scientific request has not been approved or rejected in this response. The instructions to Command Code above concern transport recovery only.
