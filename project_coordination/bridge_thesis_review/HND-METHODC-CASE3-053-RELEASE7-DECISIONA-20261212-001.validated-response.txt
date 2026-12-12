@@ -1,0 +1,313 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-RELEASE7-DECISIONA-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "5faeeac887b107ea03e3a6697001aaa8f4c08fda",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE the RELEASE7 test-only correction and one fresh bounded qualification followed conditionally by one local physical experiment. Independent inspection confirms that the correction changes only the expected completed-operator count and its explanatory comment. The numerical helper and driver remain identical to RELEASE6. The previous qualification recorded 34 passed and one failed, and correctly withheld physical execution. However, the supplied explanation for the completed count of one is technically incorrect: the helper checks the deadline immediately after the mocked primary solver returns, before reaching _J_op.matvec(p). The likely source of the one counted evaluation is SciPy LinearOperator's automatic dtype-inference multiplication during construction of _A_op, before the mocked primary solver advances the clock. The corrected expectation is consistent with the recorded runtime behavior. Existing RELEASE6 execution bindings remain stale and must be reconciled to this new approval before execution. No further numerical algorithm development is requested. Prioritize the actual Method C experiment rather than additional watchdog development.",
+  "decision_separation": {
+    "A": {
+      "status": "APPROVE",
+      "scope": "Operation 053 RELEASE7 test-only successor",
+      "qualification_invocations_authorized": 1,
+      "qualification_wall_limit_seconds": 300,
+      "physical_attempts_conditionally_authorized": 1,
+      "physical_attempt_wall_limit_seconds": 1800,
+      "mandatory_prerequisites": [
+        "Reconcile the fresh RELEASE7 owner authorization and exact release bindings.",
+        "Preserve and account for all prior qualification and verification launches.",
+        "Stage and verify every required qualification test file before starting pytest.",
+        "Complete the read-only prelaunch checks successfully.",
+        "Execute the full qualification suite once with every required test passing.",
+        "Verify exclusive execution ownership and an unconsumed physical reservation.",
+        "Execute only through the existing guarded local execution controller."
+      ],
+      "additional_abaqus_invocations_authorized": 0,
+      "additional_pbs_submissions_authorized": 0,
+      "automatic_retry_authorized": false
+    },
+    "B": {
+      "status": "NOT_REQUESTED",
+      "scientific_acceptance": false,
+      "reason": "The evidence concerns software qualification. No new physical equilibrium or crack propagation has been demonstrated."
+    },
+    "C": {
+      "status": "NOT_REQUESTED",
+      "completion_accepted": false,
+      "master_goal_status": "OPEN",
+      "reason": "Meaningful forward coupled equilibrium and independently verified multiple adaptive remeshing cycles remain outstanding."
+    }
+  },
+  "evidence": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "source_inspection": "DIRECTLY_VERIFIED",
+    "release7_commit": {
+      "sha": "5faeeac887b107ea03e3a6697001aaa8f4c08fda",
+      "changed_files": 1,
+      "changed_file": "tests/unit/test_operation_038_trust_region.py",
+      "numerical_algorithm_changes": 0,
+      "assertion_before": "assert _ei2.value.counter_snapshot['completed'] == 0",
+      "assertion_after": "assert _ei2.value.counter_snapshot['completed'] == 1",
+      "primary_called_assertion_preserved": true,
+      "deadline_exception_message_assertion_preserved": true,
+      "expired_entry_test_preserved": true
+    },
+    "verified_git_blobs": [
+      {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "git_blob_sha": "e0f7627b2fb6744463fcc8a6d7d441cb6755f57a",
+        "identical_to_release6": true
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "git_blob_sha": "076707effc3af3012cd33a80a505ec19f4093ff0",
+        "identical_to_release6": true
+      },
+      {
+        "path": "tests/unit/test_operation_038_trust_region.py",
+        "git_blob_sha": "fe8475e4f6780ee32fb0a2a38de2500082d4b2f8",
+        "identical_to_release6": false,
+        "change_scope_verified": "One assertion and three explanatory comment lines."
+      }
+    ],
+    "release6_qualification": {
+      "evidence_commit": "2468d70a6016e5348effa73c4874f04a9b9e61f8",
+      "evidence_path": "project_coordination/bridge_thesis_review/OP053_QUALIFICATION_RESULT_20261212.json",
+      "closeout_commit": "b299e79633aa1db105a206d91aee6a2f5cbcf78c",
+      "closeout_path": "project_coordination/sessions/2026-12-12_commandcode_op053r6_execution.md",
+      "status": "DIRECTLY_VERIFIED_REPOSITORY_RECORD",
+      "tests_passed": 34,
+      "tests_failed": 1,
+      "elapsed_seconds": 4.29,
+      "exit_code": 1,
+      "failed_test": "test_OP053R4_fallback_budget_and_deadline_fail_closed",
+      "expected_completed": 0,
+      "observed_completed": 1,
+      "physical_attempt_executed": false,
+      "physical_assemblies_reported": 0,
+      "additional_abaqus_reported": 0,
+      "additional_pbs_reported": 0
+    },
+    "release7_local_verification": {
+      "status": "REPORTED_ONLY",
+      "deadline_tests_passed": 2,
+      "trust_region_tests_passed": 23,
+      "independently_executed_by_reviewer": false
+    },
+    "release_binding_inspection": {
+      "status": "DIRECTLY_VERIFIED",
+      "driver_current_identity": "HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE6-20261212-001",
+      "driver_identity_line": 1321,
+      "manifest_current_identity": "RELEASE6",
+      "wrapper_current_identity": "RELEASE6",
+      "operation_definition_current_identity": "RELEASE6",
+      "owner_authorization_current_identity": "RELEASE6",
+      "wrapper_current_approval_sha256": "630B2367BD3060158817BAB56C5C938A0BB246D18A9DBF30050CC8FFE8200CF4",
+      "previous_manifest_sha256": "9489248638E4A8C129095E736A930E9EEE258D148F78F39863BDB3542B5BEC41",
+      "release7_bindings_ready": false,
+      "required_action": "Mandatory exact-identity reconciliation before any RELEASE7 execution."
+    }
+  },
+  "findings": [
+    {
+      "id": "R7-01",
+      "severity": "MAJOR",
+      "status": "RESOLVED_FOR_QUALIFICATION",
+      "blocking": false,
+      "title": "Incorrect RELEASE6 regression expectation",
+      "detail": "The observed completed count of one is documented in the previous qualification result. The revised assertion preserves the required deadline rejection, primary invocation check and deterministic clock behavior. The prior review prescribed an incorrect zero-completed expectation for the actual SciPy operator-construction behavior. That mistake is acknowledged and corrected by this approval."
+    },
+    {
+      "id": "R7-02",
+      "severity": "MINOR",
+      "status": "DIRECTLY_VERIFIED_SOURCE_INFERRED_RUNTIME_CAUSE",
+      "blocking": false,
+      "title": "Correct the explanation of the counted multiplication",
+      "locations": [
+        "scripts/validation/reduced_space_pdas_newton.py:500-550",
+        "scripts/validation/reduced_space_pdas_newton.py:695-709",
+        "scripts/validation/reduced_space_pdas_newton.py:737-739",
+        "tests/unit/test_operation_038_trust_region.py:490-493"
+      ],
+      "detail": "The post-primary deadline guard at lines 706-709 precedes _J_op.matvec(p) at line 739. Therefore the latter cannot explain the completed evaluation when the deterministic mocked clock expires immediately before primary return. _counted_operator constructs a SciPy LinearOperator without an explicit dtype. Its dtype-inference probe is the likely source of the completed multiplication before the primary solver executes. This interpretation is inferred from inspected source and recorded behavior rather than independently reproduced in the Windows environment.",
+      "required_action": "Correct the explanatory comment and scientific record during the mandatory identity-binding preparation. Preserve completed==1. Do not change the numerical helper, remove the counted probe, disable the deadline guard or weaken the assertion."
+    },
+    {
+      "id": "R7-03",
+      "severity": "MAJOR",
+      "status": "PENDING_MANDATORY_PRELAUNCH_RECONCILIATION",
+      "blocking_before_execution": true,
+      "title": "Existing execution bindings still identify RELEASE6",
+      "detail": "The inspected RELEASE7 commit changes only the qualification test. The executable driver, wrapper, manifest, operation definition and owner authorization still reference the consumed RELEASE6 review. The previous approval must not be replayed or relabeled as RELEASE7.",
+      "required_action": "Bind the exact new correlation and corrected package consistently across all existing execution artifacts. Only identity, hash, reservation and authorization metadata updates are permitted, together with the explanatory test comment correction. No new numerical algorithm changes."
+    },
+    {
+      "id": "R7-04",
+      "severity": "MAJOR",
+      "status": "ACCOUNTING_RECONCILIATION_REQUIRED",
+      "blocking_before_qualification": true,
+      "title": "Distinguish process launches from completed qualification invocations",
+      "detail": "The RELEASE6 record documents an initial pytest launch exiting with code 4 because required tests were missing, followed by another launch producing 34 passes and one failure. The record counts these as one qualification invocation. RELEASE7 additionally reports focused and full-file local verification. All actual process launches, test executions and authorized qualification attempts must be accounted for separately. Zero collected tests does not mean that no process was launched.",
+      "required_action": "Preserve historical records, append transparent reconciliation of actual launch counts and test execution counts, and verify the fresh allowance. Before the new qualification, verify that all three required test files exist and match their approved hashes. Do not launch pytest a second time if the newly authorized invocation fails."
+    },
+    {
+      "id": "R7-05",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "UNRESOLVED",
+      "blocking": false,
+      "title": "Forward coupled equilibrium remains untested",
+      "detail": "No physical Op053 experiment has yet been executed. The research priority is now to determine whether the objective-preserving column scaling and bounded Cauchy descent fallback can overcome the Op052 third-direction failure and reach the meaningful forward displacement target."
+    }
+  ],
+  "authorized_preparation_scope": {
+    "maximum_wall_seconds": 600,
+    "numerical_algorithm_changes": 0,
+    "permitted_changes": [
+      "Correct the explanatory test comment without changing its assertion.",
+      "Update the RELEASE7 driver identity literal.",
+      "Reconcile existing wrapper, manifest and operation-definition bindings.",
+      "Reconcile owner authorization and archive this exact independent approval.",
+      "Stage and hash-check required qualification files.",
+      "Reconcile invocation and reservation accounting."
+    ],
+    "optional_infrastructure_development_authorized": false,
+    "watchdog_development_authorized": false,
+    "qualification_invocations_during_preparation": 0,
+    "physical_assemblies_during_preparation": 0
+  },
+  "authorized_numerical_contract": {
+    "operation": "Operation 053 RELEASE7",
+    "donor_job": 1427568,
+    "donor_step": 3,
+    "donor_increment": 15,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04635080946092959,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_residual_threshold": 1e-12,
+    "intermediate_residual_threshold": 1e-11,
+    "isolated_experimental_threshold": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "repeatability_evaluations": 3,
+    "all_repeatability_evaluations_must_pass": true,
+    "audit_time_residual_pass_required": true,
+    "physical_audit_required": true,
+    "historical_acceptance_required_before_forward": true,
+    "committed_H15_immutable": true,
+    "rollback_on_rejection": true,
+    "maximum_attempted_load_states": 2,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "trf_max_iter": 10,
+    "trf_tol": 1e-8,
+    "lsmr_maxiter": 100,
+    "lsmr_tol": 1e-6,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_subproblem_seconds": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "qualification_wall_limit_seconds": 300,
+    "physical_attempt_wall_limit_seconds": 1800,
+    "maximum_new_qualification_invocations": 1,
+    "maximum_new_physical_attempts": 1,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "automatic_cutbacks": false,
+    "automatic_retries": false,
+    "global_tolerance_relaxation": false,
+    "external_work_evidence_complete": false
+  },
+  "accounting": {
+    "repository_pbs_accounting": "DIRECTLY_VERIFIED",
+    "pbs_consumed": 138,
+    "pbs_cap": 142,
+    "pbs_arithmetic_remaining": 4,
+    "additional_pbs_authorized": 0,
+    "previous_reported_cumulative_synthetic_invocations": 14,
+    "additional_local_verification_launches": "REQUIRES_RECONCILIATION",
+    "release6_qualification_permission_consumed": true,
+    "release6_physical_attempt_executed": false,
+    "release7_qualification_permission": "ONE_FRESH_INVOCATION_CONDITIONAL_ON_RECONCILIATION",
+    "release7_physical_permission": "ONE_CONTINGENT_ATTEMPT",
+    "recovery_or_duplicate_execution_authorized": false
+  },
+  "qualification_command": {
+    "interpreter": "Existing approved Python 3.13 environment",
+    "arguments": [
+      "-m",
+      "pytest",
+      "tests/unit/test_operation_047_tolerance_gate.py",
+      "tests/unit/test_operation_047_integration.py",
+      "tests/unit/test_operation_038_trust_region.py",
+      "-q"
+    ],
+    "expected_collected_tests": 35,
+    "expected_passed_tests": 35,
+    "expected_failed_tests": 0,
+    "expected_skipped_tests": 0,
+    "expected_exit_code": 0,
+    "maximum_wall_seconds": 300,
+    "maximum_invocations": 1
+  },
+  "required_terminal_evidence": {
+    "qualification": [
+      "Exact executed package identity and test hashes.",
+      "Complete test output, collected count, pass/fail/skip counts, exit code and walltime.",
+      "Explicit confirmation of the corrected deterministic deadline regression.",
+      "Actual launch accounting and authorization consumption."
+    ],
+    "physical_experiment": [
+      "Immutable donor, input, UEL, source and manifest hashes.",
+      "Historical equilibrium residuals and three repeatability evaluations.",
+      "Historical audit-time residual and physical audit.",
+      "Forward mechanical predictor convergence and measured work.",
+      "Primary and fallback selected-model slopes and true directional slopes.",
+      "Safeguard trigger count, returned direction sources and fallback acceptance outcomes.",
+      "Actual nonlinear residual and merit reductions.",
+      "Exact termination mechanism and comparison against Op051 and Op052.",
+      "Terminal forward mechanical, phase, projection and combined residuals.",
+      "Accepted load, force, elastic energy, fracture energy and total energy.",
+      "Damage irreversibility, committed-history preservation and rollback status.",
+      "Operator, assembly, iteration and walltime accounting.",
+      "Authentic crack geometry differences before claiming propagation.",
+      "Explicit experimental versus strict production classification."
+    ]
+  },
+  "review_limitations": {
+    "independent_commit_pinned_source_inspection": true,
+    "independent_git_blob_comparison": true,
+    "independent_previous_qualification_record_inspection": true,
+    "independent_qualification_execution": false,
+    "independent_physical_solver_execution": false,
+    "independent_windows_runtime_inspection": false,
+    "raw_byte_sha256_recomputation": false,
+    "live_bridge_verification": false,
+    "repository_modified_by_reviewer": false
+  },
+  "next_instruction_to_antigravity": "RETURN IMMEDIATELY TO THE MASTER THESIS SCIENTIFIC WORKFLOW. Operation 053 RELEASE7 Decision A is APPROVED within the stated conditions. Do not reopen watchdog development, Method A optimization or unrelated infrastructure tasks. Perform the mandatory minimal release-binding preparation within 600 seconds. Preserve the reviewed RELEASE7 assertion completed==1 and correct only its inaccurate explanatory comment: the observed count is consistent with the counted LinearOperator construction probe, not the later _J_op.matvec(p), which is reached only after the post-primary deadline guard. Keep the numerical helper unchanged. Bind the driver identity, wrapper, release manifest, operation definition, approval archive and fresh owner authorization consistently to HND-METHODC-CASE3-053-RELEASE7-DECISIONA-20261212-001. Preserve the rejected and consumed historical transactions unchanged. Reconcile all actual pytest launches, local verification runs and authorization consumption without erasing any previous records. Stage and verify all three qualification test files BEFORE executing pytest. Perform the existing read-only prelaunch checks and verify the exact source hashes, nine immutable inputs, unconsumed physical reservation, exclusive execution ownership and valid authorization. After these conditions pass, execute exactly ONE full qualification invocation within 300 seconds. The expected result is 35 passed, zero failures, zero skips and exit code 0. If fully successful, immediately execute exactly ONE contingent local Stage C physical experiment within 1800 seconds through the existing guarded controller. No additional independent Decision A is required for the expressly permitted identity-only reconciliation or between successful qualification and the conditionally approved physical attempt. Any substantive numerical source change, authorization mismatch, unresolved accounting discrepancy or controller failure requires stopping rather than bypassing a gate. Preserve the Op051 model-aware globalization, Op052 column scaling, forward mechanical predictor and one bounded Cauchy fallback per eligible subproblem. Reproduce historical experimental equilibrium before advancing to U2=0.04635080946092959 mm. Preserve all tolerances, work limits, immutable H15, donor provenance and rollback rules. Do not relax acceptance criteria or restart from rejected iterates. If qualification or physical execution fails, preserve the complete terminal evidence without automatic retry. Commit and publish the resulting evidence and submit one fresh Decision B review. Prioritize scientifically defensible forward equilibrium and eventual adaptive remeshing continuation. Keep Method A, frozen UEL CE8D5EDC and job 1424916 unchanged. Zero Abaqus invocations, zero PBS submissions; cumulative PBS remains 138/142. Respect the December 13 research freeze and retain partial results honestly if the master scientific criteria cannot be achieved.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the qualified objective-preserving scaled Gauss-Newton method with a bounded feasible Cauchy descent safeguard can overcome the Op052 third-direction failure and attain meaningful forward coupled equilibrium under unchanged physical acceptance criteria.",
+    "expected_numerical_result": "One fully passing 35-test qualification followed conditionally by one bounded local Stage C experiment from immutable donor job 1427568, reproducing historical equilibrium and attempting the forward endpoint 0.04635080946092959 mm, with complete terminal numerical and physical evidence for independent Decision B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": "RELEASE7_DECISION_A_APPROVED_CONDITIONAL_ON_BINDING_AND_ACCOUNTING_RECONCILIATION_PRIORITIZE_PHYSICAL_EXPERIMENT_MASTER_GOAL_OPEN"
+}
