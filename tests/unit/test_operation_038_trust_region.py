@@ -250,15 +250,44 @@ def test_T42R3_exact_full_step_and_model_backtracking():
         model_slope=float(vd['selected_model_slope']),
         model_alpha_bound=float(vd['selected_model_decrease_alpha_bound']))
     assert ok and alpha > 0.0
-    # Artificially tiny model bound forces first trials model-invalid;
-    # backtracking must still accept a smaller valid trial.
+    # Op051 model-aware initialization (supersedes R42A3 expectation):
+    # with bound=0.3 the helper must START at the model minimizer 0.15,
+    # inside the strict interval, evaluating the actual residual on the
+    # first candidate with ZERO model-invalid trials. Model-invalid
+    # rejection remains covered by the invalid-information cases below.
     ok2, alpha2, F2, m2, rows2 = armijo_acceptance(
         lambda xt: F + J @ (xt - x0), x0, F, p,
         float(vd['directional_merit_slope']), lo, up, fixed, nu,
         model_slope=float(vd['selected_model_slope']),
         model_alpha_bound=0.3)
     assert ok2 and 0.0 < alpha2 < 0.3
-    assert any(isinstance(r, dict) and r.get('model_valid') is False for r in rows2)
+    cands2 = [r for r in rows2 if 'trial' in r]
+    assert cands2 and abs(cands2[0]['alpha'] - 0.15) < 1e-15
+    assert not any(r.get('model_valid') is False for r in cands2)
+    assert cands2[0].get('merit') is not None
+
+
+def test_OP051_narrow_model_interval_first_trial_admissible():
+    # Op050-B-04 regression: reproduce bound ~7.4458e-8; first candidate
+    # must be the minimizer 3.7229e-8, model-valid, residual-evaluated,
+    # under the unchanged Armijo test; <=20 candidates total.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    p, _ = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                              lo, up, fixed, 1.0)
+    vd = validate_trust_region_direction(p, F, J, d + lam0, lo, up, fixed, d)
+    x0 = np.concatenate([np.zeros(nu), d, lam0])
+    bound = 7.445810332782193e-8
+    ok, alpha, Fnew, mnew, rows = armijo_acceptance(
+        lambda xt: F + J @ (xt - x0), x0, F, p,
+        float(vd['directional_merit_slope']), lo, up, fixed, nu,
+        model_slope=float(vd['selected_model_slope']), model_alpha_bound=bound)
+    cands = [r for r in rows if 'trial' in r]
+    assert 1 <= len(cands) <= 20
+    assert abs(cands[0]['alpha'] - 0.5 * bound) <= 1e-12 * bound
+    assert 0.0 < cands[0]['alpha'] < bound
+    assert cands[0].get('model_valid') is not False
+    assert cands[0].get('merit') is not None
 
 
 def test_T42R2_deadline_boundaries():

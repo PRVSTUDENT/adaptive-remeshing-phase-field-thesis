@@ -1316,7 +1316,7 @@ try:
         'OP048_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE2-20261212-001',
         'OP049_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-049-FORWARD-PREDICTOR-RELEASE2-20261212-001',
         'OP050_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-050-FORWARD-PREDICTOR-RELEASE1-20261212-001',
-        'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE1-20261212-001'}
+        'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE2-20261212-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,
@@ -1603,11 +1603,29 @@ try:
                         _acc47 = False
                     else:
                         total_trials47[0] += int(_cnt47[0])
+                    _oi47 = float(np.max(np.abs(_F47))); _l2i47 = float(np.linalg.norm(_F47))
+                    _mb47 = float(_vd47['selected_model_decrease_alpha_bound'])
+                    _cand47 = [r for r in _tr47 if isinstance(r, dict) and 'trial' in r]
                     _state47['correction_trace'].append({
                         'iteration': _cit, 'accepted': bool(_acc47), 'alpha': float(_alp47),
                         'tr_diag': _td47, 'directional_slope': float(_vd47['directional_merit_slope']),
                         'selected_model_slope': float(_vd47['selected_model_slope']),
-                        'trials': _tr47, 'attempted_candidates': int(_cnt47[0])})
+                        'trials': _tr47, 'attempted_candidates': int(_cnt47[0]),
+                        'initial_inf': _oi47, 'initial_l2': _l2i47,
+                        'initial_merit': 0.5 * float(_F47 @ _F47),
+                        'model_alpha_bound': _mb47,
+                        'model_minimizer_alpha': 0.5 * _mb47 if np.isfinite(_mb47) else None,
+                        'first_attempted_alpha': (float(_cand47[0]['alpha']) if _cand47 else None),
+                        'last_attempted_alpha': (float(_cand47[-1]['alpha']) if _cand47 else None),
+                        'candidate_classes': {
+                            'infeasible': int(sum(1 for r in _cand47 if r.get('feasible') is False)),
+                            'model_invalid': int(sum(1 for r in _cand47 if r.get('model_valid') is False)),
+                            'nonlinear_evaluated': int(sum(1 for r in _cand47 if r.get('merit') is not None)),
+                            'armijo_rejected': int(sum(1 for r in _cand47 if r.get('merit') is not None and not r.get('accepted')))}})
+                    if _acc47:
+                        append_progress({'event': 'experimental_correction_accepted', 'load_state': _lname,
+                                         'iteration': _cit, 'accepted_alpha': float(_alp47)})
+                        save()
                     if not _acc47:
                         _state47['termination_mechanism'] = 'BACKTRACKING_EXHAUSTED'
                         break
@@ -1618,6 +1636,8 @@ try:
                                           _exp_hq, _exp_ht, False)
                     _c5 = _c47(_r5[0], _r5[2], _r5[3], _r5[4], free)
                     _state47['correction_trace'][-1]['residuals_after'] = _c5
+                    _state47['correction_trace'][-1]['accepted_merit'] = float(_ma47) if '_ma47' in dir() else None
+                    save()
                     if _p47(_c5, EXP_THR):
                         _corr_pass47 = True
                         _state47['termination_mechanism'] = 'EXPERIMENTAL_TOLERANCE_MET'
