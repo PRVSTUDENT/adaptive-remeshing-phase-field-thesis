@@ -1313,7 +1313,7 @@ try:
     from reduced_space_pdas_newton import op047_identity_mismatch as _id47
     _expected_by_token47 = {
         'OP047_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE7-20261212-001',
-        'OP048_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE1-20261212-001'}
+        'OP048_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE2-20261212-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,

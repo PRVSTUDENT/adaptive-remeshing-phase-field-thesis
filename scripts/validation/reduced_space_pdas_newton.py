@@ -813,11 +813,12 @@ def op047_identity_mismatch(token, exp_flag, review_id, expected_review):
     function used by the diagnostic driver. Fail closed on token/flag
     mismatch or any review identity other than the exact successor ID
     (empty and stale identities rejected)."""
-    if token == 'OP047_AUTHENTICATED_RELEASE' and exp_flag != '1':
+    _exp_tokens = ('OP047_AUTHENTICATED_RELEASE', 'OP048_AUTHENTICATED_RELEASE')
+    if token in _exp_tokens and exp_flag != '1':
         return True
-    if exp_flag == '1' and token != 'OP047_AUTHENTICATED_RELEASE':
+    if exp_flag == '1' and token not in _exp_tokens:
         return True
-    if token == 'OP047_AUTHENTICATED_RELEASE' and review_id != expected_review:
+    if token in _exp_tokens and review_id != expected_review:
         return True
     return False
 

@@ -11,6 +11,8 @@ from scripts.validation.reduced_space_pdas_newton import (
 
 EXPECTED47 = 'HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE7-20261212-001'
 TOK = 'OP047_AUTHENTICATED_RELEASE'
+EXPECTED48 = 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE2-20261212-001'
+TOK48 = 'OP048_AUTHENTICATED_RELEASE'
 
 
 def test_exact_release7_identity_accepted_others_rejected():
@@ -22,6 +24,12 @@ def test_exact_release7_identity_accepted_others_rejected():
         'HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE4-20261212-001', EXPECTED47) is True
     assert op047_identity_mismatch(TOK, '', EXPECTED47, EXPECTED47) is True
     assert op047_identity_mismatch('OP042_AUTHENTICATED_RELEASE', '1', EXPECTED47, EXPECTED47) is True
+    # Op048 exact registered combination must PASS the production predicate;
+    # stale RELEASE1 identity for Op048 must fail.
+    assert op047_identity_mismatch(TOK48, '1', EXPECTED48, EXPECTED48) is False
+    assert op047_identity_mismatch(TOK48, '1',
+        'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE1-20261212-001', EXPECTED48) is True
+    assert op047_identity_mismatch(TOK48, '', EXPECTED48, EXPECTED48) is True
 
 
 def test_final_candidate_repeatability_semantics():
