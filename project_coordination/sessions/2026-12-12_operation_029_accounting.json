@@ -1,0 +1,28 @@
+{
+  "operation_id": "METHOD-C-CASE3-INFORMATIVE-BALANCED-KDU-DIRECTION-PREPARATION-20261212-029",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "prescribing_review": "HND-METHODC-CASE3-027-EVIDENCE-028-REVIEW-20261212-001 (APPROVE decision B, BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_ONLY)",
+  "measured_defect_corrected": "Op027 exhausted 512-candidate budget on 3 seed + 509 localized (469 noninformative); ZERO combination candidates evaluated (family starvation).",
+  "implementation": {
+    "diagnostic": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "tests": "tests/unit/test_operation_029_balanced_kdu_search.py",
+    "changes": [
+      "Family budgets allocated before screening: seed 3 / localized 128 / combination 128 / margin 128 / reserve 125 = 512 (global hard cap retained, one global + per-family counters).",
+      "Sparse Kdu column-strength ranking from assembled block (no per-unit matvecs); informative columns (incl. measured DOFs 7071/11077 when present) evaluated first, both signs.",
+      "Combination family: deterministic plus/minus/mixed-sign/weighted combos over top informative DOFs (widths 2/3/4/8/16).",
+      "Margin-aware family: informative-support equal-weight + strength-weighted full-field directions (both signs).",
+      "Reserve family: remaining informative localized DOFs if budget remains.",
+      "Per-candidate diagnostics: family, kdu_product_max, plus/minus/central clean steps, route, rejection_reason (uninformative/no_compatible_stencil_step/no_separated_stencil_pair/zero_direction); kv family_counts + informative_columns."
+    ],
+    "preserved": ["exact piecewise interval authentication", "targeted step interval/grids/formulas", "unchanged tolerances + nine-block gate", "frozen physical assembly/analytical Jacobian (diagnostic-only change)"]
+  },
+  "synthetic_qualification": {
+    "invocation_1": "30 passed in 1.28s (op029+op027+op019)",
+    "invocations_consumed": 1,
+    "maximum_invocations": 3,
+    "real_input_executions": 0, "stage_c": 0, "abaqus": 0, "pbs": 0,
+    "cumulative_pbs": 138, "pbs_cap": 142
+  },
+  "status": "PREPARATION_COMPLETE_PENDING_COMMIT_AND_DECISION_A",
+  "master_goal_status": "OPEN"
+}

@@ -1,0 +1,32 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-027-EVIDENCE-028-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision B: guarded op027 Stage A/B measured result (INCONCLUSIVE bounded negative; 512 candidates screened, none eligible) — accept record and prescribe next operation",
+  "commit_sha": "8aca10cf746f0916ee66a06cf06f5bf0625d91ef",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the bounded 512-candidate stencil-aware search genuinely exhausts informative branch-compatible mechanical directions on the real increment-16 state, or its candidate families/screening (endpoint-signature equality over the targeted grid + exact piecewise interior cleanliness) are too restrictive; and what the next scientifically justified operation is (wider/different candidate family, screening semantics, or acceptance that Kdu sampled coverage requires a different admissible mechanism) without modifying the analytical tangent absent measured evidence.",
+    "expected_numerical_result": "Decision B on the measured op027 record (accept as bounded negative diagnostic or reject with cause) plus exactly one prescribed next bounded operation with precise candidate/screening requirements. Decision A for any new physical attempt is NOT requested here; decision C completion is NOT requested. Master goal OPEN.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/8aca10cf746f0916ee66a06cf06f5bf0625d91ef/results/validation/evidence_stageab_20261212_027_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "repository_path": "results/validation/evidence_stageab_20261212_027_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "sha256": "21D04F28E47433C5042100ABEE75E95BDF61E030746DA30ADE782670171C83CB", "commit": "8aca10cf746f0916ee66a06cf06f5bf0625d91ef"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/8aca10cf746f0916ee66a06cf06f5bf0625d91ef/results/validation/evidence_stageab_20261212_027_guarded/terminal_evidence.json", "repository_path": "results/validation/evidence_stageab_20261212_027_guarded/terminal_evidence.json", "commit": "8aca10cf746f0916ee66a06cf06f5bf0625d91ef"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/ef558b15de3373e46faa6612e5fa32941ba88f8f/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "55DC5B69363317783BAEEC10815F654B93F725B77E2BEEF23A70C7827A86939B", "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-027-RELEASE6-20261212-001 (APPROVE decision A only, exactly one guarded attempt, SHA-256 374690D1... bound into wrapper post-approval at 1ff83f3c5, wrapper E87D55C7...).",
+  "results": "Single guarded attempt executed (reservation TERMINAL, exit 0, 62.98 s, 92 assemblies, 0 coupled solves, 0 Stage C, 0 PBS; cumulative 138/142; all 8 immutable inputs authenticated before/after MATCH). Stage A PASS (28 predecessor iterations). Stage B F02 CONFIRMED (Kdu nnz 201200 at H15 floor vs 0 at trial floor, residual equivalence 0.0). Scientific status JACOBIAN_VERIFICATION_INCONCLUSIVE, fd_pass=False. Kdu outcome: free_mech_direction_available=false; free_mech_candidates_screened=512 (exact cap); free_mech_kdu_product_max=0.0 (no direction selected). Because no mechanical direction was selected, Kdu received no sampled coverage this attempt; previously accepted 8/9 coverage from op025 is unaffected (separate attempt/record). Executor interpretation requested: the bounded search (builder/gradient/localized +/-, strongest-DOF combinations; endpoint history-signature equality at targeted-grid endpoints + exact piecewise interior cleanliness) found no informative candidate with a complete central or separated second-order same-side stencil. This establishes a bounded negative search result only: it does not establish analytical Kdu incorrectness or global nonexistence of a suitable direction. One pre-launch identity error (RELEASE_IDENTITY_UNBOUND, pinned-workspace artifact sync omission) consumed no attempt and is preserved in terminal_evidence.json.",
+  "request": "Decision B plus consultation: (1) accept/reject the op027 measured record as a bounded diagnostic record (including the 512-screened/no-eligible outcome and its interpretation limits); (2) determine whether the next operation should widen the candidate family, change screening semantics, revisit stencil requirements, or pursue a different measured-evidence route to Kdu coverage; (3) classify findings CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY; (4) specify exactly one next bounded operation with precise requirements and limits. Distinguish (A) experiment permission (not requested), (B) scientific acceptance, (C) completion. Master goal OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

@@ -547,25 +547,40 @@ try:
     _mech_candidates.append(('neg_tr_grad_full', unit(-_fb['grad_tr_free'])))
     _mech_tried = []
     _mech_eligible = []
-    _n_cand = [0]  # Operation 027 closure (R27_CANDIDATE_BOUND): ONE exact
-    # counter, checked immediately before every candidate evaluation.
-    def _consider(_cid, _cv):
-        if _n_cand[0] >= 512:
+    _n_cand = [0]  # Operation 027 closure: ONE exact global counter.
+    # Operation 029 (R28_CANDIDATE_FAMILY_STARVATION): explicit family
+    # budgets allocated BEFORE screening so a failed earlier family can
+    # never starve later distributed families (op027 measured: 509
+    # localized consumed the cap; ZERO combinations evaluated).
+    _FAM_BUDGET = {'seed': 3, 'localized': 128, 'combination': 128,
+                   'margin': 128, 'reserve': 125}
+    _fam_used = {k: 0 for k in _FAM_BUDGET}
+    def _consider(_cid, _cv, _family='seed'):
+        if _n_cand[0] >= 512 or _fam_used[_family] >= _FAM_BUDGET[_family]:
             return False
         _n_cand[0] += 1
+        _fam_used[_family] += 1
         if _cv is None or not np.any(np.abs(_cv) > 0.0):
-            _mech_tried.append({'id': _cid, 'kdu_product_max': 0.0, 'eligible': False})
+            _mech_tried.append({'id': _cid, 'family': _family, 'kdu_product_max': 0.0,
+                                'eligible': False, 'rejection_reason': 'zero_direction'})
             return True
         _kdu = Jf[nf:nf + npd, 0:nf] @ _cv
         _kmax = float(np.max(np.abs(_kdu))) if npd else 0.0
         if not (_kmax > 1e-9):
-            _mech_tried.append({'id': _cid, 'kdu_product_max': _kmax, 'eligible': False})
+            _mech_tried.append({'id': _cid, 'family': _family, 'kdu_product_max': _kmax,
+                                'eligible': False, 'rejection_reason': 'uninformative'})
             return True
         _plus, _minus, _central = _stencil_info(_cv)
         _q = cdv.qualify_mechanical_candidate(_kmax, _plus, _minus, _central)
-        _mech_tried.append({'id': _cid, 'kdu_product_max': _kmax,
+        _rej = None if _q['eligible'] else (
+            'no_separated_stencil_pair' if (_plus or _minus or _central)
+            else 'no_compatible_stencil_step')
+        _mech_tried.append({'id': _cid, 'family': _family, 'kdu_product_max': _kmax,
                             'eligible': bool(_q['eligible']), 'route': _q['route'],
                             'base_steps': list(_q['base_steps']),
+                            'plus_steps': list(_plus), 'minus_steps': list(_minus),
+                            'central_steps': list(_central),
+                            'rejection_reason': _rej,
                             'interval_width': float(_q['interval_width'])})
         if _q['eligible']:
             _mech_eligible.append({'id': _cid, 'vector': _cv,
@@ -574,46 +589,94 @@ try:
                                    'base_steps': tuple(_q['base_steps']),
                                    'interval_width': float(_q['interval_width'])})
         return True
+    # Sparse Kdu column strengths (R28_NONINFORMATIVE_BUDGET_CONSUMPTION):
+    # max |Kdu[:, free_pos]| per free DOF from the assembled sparse block,
+    # no per-unit-vector matvecs.
+    _Kdu_blk = Jf[nf:nf + npd, 0:nf]
+    try:
+        from scipy import sparse as _sp
+        _Kdu_csc = _Kdu_blk.tocsc() if _sp.issparse(_Kdu_blk) else None
+    except Exception:
+        _Kdu_csc = None
+    def _col_strength(_pos):
+        if _Kdu_csc is not None:
+            _col = _Kdu_csc[:, int(free[_pos])]
+            return float(_col.max()) if _col.nnz else 0.0
+        _ek = np.zeros(len(free)); _ek[_pos] = 1.0
+        _kk = _Kdu_blk @ _ek
+        return float(np.max(np.abs(_kk))) if npd else 0.0
+    _strength = sorted((( _col_strength(_p), _p) for _p in range(len(free))),
+                       key=lambda t: (-t[0], t[1]))
+    _informative = [(s, p) for (s, p) in _strength if s > 1e-9][:64]
     for _cid, _cv in _mech_candidates:
-        _consider(_cid, _cv)
+        _consider(_cid, _cv, 'seed')
     if not _mech_eligible:
-        _stride = max(1, len(free) // 256)
-        for _k in range(0, len(free), _stride):
+        # Localized family: strongest informative columns first, both signs.
+        for _s, _pos in _informative:
             for _sgn in (1.0, -1.0):
-                _ek = np.zeros(len(free)); _ek[_k % len(free)] = _sgn
-                if not _consider('localized_dof_%d_%s' % (int(free[_k % len(free)]),
-                            'plus' if _sgn > 0 else 'minus'), _ek):
+                _ek = np.zeros(len(free)); _ek[_pos] = _sgn
+                if not _consider('localized_dof_%d_%s' % (int(free[_pos]),
+                            'plus' if _sgn > 0 else 'minus'), _ek, 'localized'):
                     break
-            if _mech_eligible or _n_cand[0] >= 512:
+            if _mech_eligible or _fam_used['localized'] >= _FAM_BUDGET['localized']:
                 break
-    if not _mech_eligible:
-        # Operation 027 (M04): deterministic combinations of the strongest
-        # informative localized DOFs (distributed strain perturbation can
-        # improve actual branch margins where single-DOF directions fail).
-        # Same exact 512-candidate total; no residual assembly.
-        _strength = []  # (kmax, free_position, sign)
-        for _pos in range(len(free)):
-            if _n_cand[0] >= 512:
-                break
-            _ek = np.zeros(len(free)); _ek[_pos] = 1.0
-            _kk = Jf[nf:nf + npd, 0:nf] @ _ek
-            _km = float(np.max(np.abs(_kk))) if npd else 0.0
-            if _km > 1e-9:
-                _strength.append((_km, _pos, 1.0))
-        _strength.sort(key=lambda t: (-t[0], t[1]))
-        _top = _strength[:16]
-        for _w in (2, 3, 4, 8):
-            if len(_top) < _w:
-                break
+    if not _mech_eligible and _informative:
+        # Combination family: deterministic signed/mixed/weighted combos of
+        # informative DOFs (both signs, mixed signs, unequal weights).
+        _top = [p for (_s, p) in _informative[:16]]
+        _combo_specs = []
+        for _w in (2, 3, 4, 8, 16):
+            if len(_top) >= _w:
+                _combo_specs.append(('combo_top%d_plus' % _w,
+                                     [(p, 1.0) for p in _top[:_w]]))
+                _combo_specs.append(('combo_top%d_minus' % _w,
+                                     [(p, -1.0) for p in _top[:_w]]))
+                _combo_specs.append(('combo_top%d_mixed' % _w,
+                                     [(p, (1.0 if i % 2 == 0 else -1.0))
+                                      for i, p in enumerate(_top[:_w])]))
+                _combo_specs.append(('combo_top%d_weighted' % _w,
+                                     [(p, (1.0 / (1.0 + i)))
+                                      for i, p in enumerate(_top[:_w])]))
+        for _cid2, _spec in _combo_specs:
             _cv = np.zeros(len(free))
-            for _km, _pos, _sgn in _top[:_w]:
-                _cv[_pos] = _sgn
+            for _pos, _wgt in _spec:
+                _cv[_pos] = _wgt
             _cv = unit(_cv)
-            if not _consider('combo_top%d_equal' % _w, _cv):
+            if not _consider(_cid2, _cv, 'combination'):
                 break
             if _mech_eligible:
                 break
+    if not _mech_eligible:
+        # Margin-aware family: distribute the perturbation over the
+        # informative support (equal weights) and over ALL free DOFs weighted
+        # by column strength, avoiding single-DOF strain concentrations at
+        # low-margin integration points. Screening remains exact.
+        _support = np.zeros(len(free))
+        for _s, _pos in _informative:
+            _support[_pos] = 1.0
+        if np.any(_support):
+            _consider('margin_informative_support', unit(_support), 'margin')
+        _wfull = np.zeros(len(free))
+        for _s, _pos in _strength:
+            if _s > 0:
+                _wfull[_pos] = _s
+        if np.any(_wfull) and not _mech_eligible:
+            _consider('margin_strength_weighted', unit(_wfull), 'margin')
+        if np.any(_wfull) and not _mech_eligible:
+            _consider('margin_strength_weighted_neg', unit(-_wfull), 'margin')
+    if not _mech_eligible:
+        # Reserve family: remaining informative localized columns (both signs).
+        for _s, _pos in _informative:
+            for _sgn in (1.0, -1.0):
+                _ek = np.zeros(len(free)); _ek[_pos] = _sgn
+                if not _consider('reserve_dof_%d_%s' % (int(free[_pos]),
+                            'plus' if _sgn > 0 else 'minus'), _ek, 'reserve'):
+                    break
+            if _mech_eligible or _n_cand[0] >= 512:
+                break
     kv['free_mech_candidates_screened'] = int(_n_cand[0])
+    kv['free_mech_family_counts'] = {k: int(v) for k, v in _fam_used.items()}
+    kv['free_mech_informative_columns'] = int(len(_informative))
     _mech_selected = None
     if _mech_eligible:
         # Operation 027 (M04): shared deterministic ranking (central first,

@@ -1,0 +1,327 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-027-EVIDENCE-028-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "approval_scope": "BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_ONLY",
+  "review_summary": "APPROVE Decision B for the measured Operation 027 bounded negative diagnostic record. Independent retrieval and inspection of the complete commit-pinned evidence JSON, terminal evidence, numerical source and archived RELEASE6 approval establish a specific, previously overlooked candidate-search defect. The 512-candidate budget was exhausted by three initial candidates and 509 localized single-DOF candidates. ZERO strongest-DOF combination candidates were evaluated. Moreover, only 43 of the 512 candidates had an informative Kdu product exceeding 1e-9; the remaining 469 candidates consumed the search allocation without reaching informative stencil qualification. The production implementation therefore starves its combination-search family before it can execute. Operation 027 does not establish that distributed branch-compatible mechanical directions are unavailable. Its result is accepted as a measured negative outcome within the actually evaluated candidate set, not as evidence of an incorrect analytical Kdu or an exhausted multidimensional search. The next operation shall correct candidate-family allocation and prioritize informative, margin-aware distributed directions without increasing the 512-candidate limit, changing derivative acceptance thresholds, or modifying the physical formulation. No additional physical execution is authorized by this decision.",
+  "decision_separation": {
+    "A": {
+      "physical_experiment_permission": "NOT_REQUESTED_NOT_GRANTED",
+      "authorized_new_real_input_attempts": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "automatic_retry": false,
+      "status": "The historical RELEASE6 authorization covered exactly one Operation 027 attempt. That authorization has been consumed and must not be reused."
+    },
+    "B": {
+      "scientific_acceptance": "APPROVED_BOUNDED_NEGATIVE_RECORD_ONLY",
+      "accepted_status": "JACOBIAN_VERIFICATION_INCONCLUSIVE",
+      "accepted_findings": [
+        "Stage A predecessor reproduction passed.",
+        "Stage B F02 history-floor suppression mechanism was reproduced.",
+        "No eligible Kdu verification direction was found among the 512 actually evaluated candidates.",
+        "The candidate search exhausted its budget before evaluating any strongest-DOF combination.",
+        "The complete finite-difference acceptance gate correctly remained false."
+      ],
+      "not_accepted_as_established": [
+        "Analytical Kdu incorrectness.",
+        "Global nonexistence of informative branch-compatible mechanical directions.",
+        "Exhaustion of the intended distributed candidate families.",
+        "Complete Jacobian verification.",
+        "Coupled Newton convergence."
+      ]
+    },
+    "C": {
+      "method_c_completion": "NOT_ESTABLISHED",
+      "status": "OPEN",
+      "reason": "Complete real-state derivative verification, coupled equilibrium, accepted forward crack propagation and multiple incremental remesh-transfer-continuation cycles remain unestablished."
+    }
+  },
+  "evidence_inspection": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "evidence_commit": "8aca10cf746f0916ee66a06cf06f5bf0625d91ef",
+    "numerical_source_commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+    "release_metadata_commit": "fcc438102fdc6d9ed0d94d901943ba7bd41300f8",
+    "approval_binding_commit": "1ff83f3c5d78ae5643af2c22a30e2c25779c8270",
+    "directly_inspected_artifacts": [
+      {
+        "path": "results/validation/evidence_stageab_20261212_027_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+        "commit": "8aca10cf746f0916ee66a06cf06f5bf0625d91ef",
+        "advertised_sha256": "21D04F28E47433C5042100ABEE75E95BDF61E030746DA30ADE782670171C83CB",
+        "inspection": "Complete JSON retrieved and parsed. Candidate trial records independently aggregated by family, informativeness, eligibility and identifier uniqueness.",
+        "evidence_status": "DIRECTLY_VERIFIED",
+        "sha256_independently_recomputed_in_this_review": false
+      },
+      {
+        "path": "results/validation/evidence_stageab_20261212_027_guarded/terminal_evidence.json",
+        "commit": "8aca10cf746f0916ee66a06cf06f5bf0625d91ef",
+        "inspection": "Retrieved and parsed. Terminal accounting, authorization route, scientific result and execution limits corroborate the numerical evidence record.",
+        "evidence_status": "DIRECTLY_VERIFIED"
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "ef558b15de3373e46faa6612e5fa32941ba88f8f",
+        "advertised_sha256": "55DC5B69363317783BAEEC10815F654B93F725B77E2BEEF23A70C7827A86939B",
+        "inspection": "Retrieved production source. Candidate allocation, shared counter, informativeness screening, stencil eligibility and combination-search reachability inspected directly.",
+        "evidence_status": "DIRECTLY_VERIFIED",
+        "sha256_independently_recomputed_in_this_review": false
+      },
+      {
+        "path": "project_coordination/bridge_thesis_review/HND-METHODC-CASE3-027-RELEASE6-20261212-001.validated-response.txt",
+        "commit": "1ff83f3c5d78ae5643af2c22a30e2c25779c8270",
+        "advertised_sha256": "374690D13BFA100C9E305279031CED13B8777B3D40EFD81449E25FDF53FF9955",
+        "inspection": "Archived structured approval retrieved. Decision A authorized exactly one guarded local real-input Stage A/B attempt and explicitly prohibited Stage C, Abaqus, PBS and automatic retry.",
+        "evidence_status": "DIRECTLY_VERIFIED",
+        "sha256_independently_recomputed_in_this_review": false
+      }
+    ]
+  },
+  "measured_results": {
+    "scientific_status": "JACOBIAN_VERIFICATION_INCONCLUSIVE",
+    "process_exit_code": 0,
+    "wrapper_wall_seconds": 62.978156,
+    "diagnostic_elapsed_seconds": 60.98648520000279,
+    "diagnostic_cpu_seconds": 61.4375,
+    "assembly_calls": 92,
+    "preflight_solves": 2,
+    "coupled_linear_solves": 0,
+    "stage_c_executed": false,
+    "attempts_consumed": 1,
+    "additional_pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138,
+    "registered_pbs_limit": 142,
+    "remaining_pbs_allocation_not_authorized": 4,
+    "immutable_inputs_unchanged_final": true,
+    "committed_history_immutable_final": true,
+    "stage_A": {
+      "status": "PASS",
+      "predecessor_iterations": 28,
+      "predecessor_identities_match": true,
+      "projection_residual_inf": 9.82705347832396e-13,
+      "phase_stationarity_inf": 8.250627930167007e-18,
+      "mechanical_residual_inf_after_solve": 6.9605779473569385e-15,
+      "mechanical_equilibration_residual_inf": 6.003444269486735e-15,
+      "residual_scaling": "Native implementation scaling; additional physical units not independently established.",
+      "target_u2_mm": 0.04625080951092959,
+      "donor_increment": 15,
+      "target_increment": 16
+    },
+    "stage_B": {
+      "F02_status": "CONFIRMED",
+      "Kdu_shape": [
+        11792,
+        23484
+      ],
+      "Kdu_stored_nnz_H15_floor": 201200,
+      "Kdu_stored_nnz_trial_history_floor": 0,
+      "residual_equivalence": 0.0,
+      "active_quadrilateral_history_points": 2291,
+      "active_triangular_history_points": 326,
+      "reported_history_switches_at_base": 0,
+      "selected_mechanical_direction_available": false,
+      "selected_mechanical_direction_product_max": 0.0,
+      "complete_fd_acceptance": false,
+      "credited_crossing_failures": [],
+      "accepted_nonzero_blocks": [
+        "row_u:col_d",
+        "row_d:col_d",
+        "row_d:col_lam",
+        "row_lam:col_d",
+        "row_lam:col_lam"
+      ],
+      "accepted_structural_zero_blocks": [
+        "dRu_dlambda"
+      ],
+      "missing_blocks": [
+        "row_u:col_u",
+        "row_d:col_u",
+        "dP_du"
+      ],
+      "current_attempt_accepted_block_count": 6,
+      "required_block_count": 9,
+      "historical_operation_025_coverage": "Reported 8/9 coverage remains a separate historical result. It was not independently reverified during this review and must not be merged into Operation 027 to manufacture a complete pass."
+    },
+    "independent_candidate_aggregation": {
+      "total_candidates": 512,
+      "unique_candidate_identifiers": 512,
+      "initial_builder_and_gradient_candidates": 3,
+      "localized_single_dof_candidates": 509,
+      "strongest_dof_combination_candidates": 0,
+      "informative_initial_candidates": 3,
+      "informative_localized_candidates": 40,
+      "total_informative_candidates": 43,
+      "total_noninformative_candidates": 469,
+      "informative_fraction_percent": 8.3984375,
+      "noninformative_fraction_percent": 91.6015625,
+      "eligible_candidates": 0,
+      "maximum_candidate_Kdu_product": 0.13447356940428237,
+      "maximum_product_candidate_ids": [
+        "localized_dof_7071_plus",
+        "localized_dof_7071_minus"
+      ],
+      "builder_compatible_Kdu_product": 0.00029240455454379263,
+      "interpretation": "The zero selected-direction product is an absence-of-selection sentinel. It does not mean that all screened directions had zero Kdu products."
+    }
+  },
+  "findings": [
+    {
+      "id": "R28_CANDIDATE_FAMILY_STARVATION",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The strongest-DOF combination family was never evaluated. In the production source, lines 553-618 establish a single 512-candidate counter, followed by a localized search that can exhaust the complete budget before the combination branch is reached. With 23484 free mechanical DOFs, the localized stride is 91. There are enough localized directions to consume the entire remaining allocation after the three initial candidates. The combination-strength loop then immediately terminates because the counter has already reached 512.",
+      "measured_confirmation": "The actual trial record contains three initial candidates, 509 localized candidates and zero combination candidates.",
+      "required_correction": "Reserve explicit nonzero family-specific candidate allocations before screening. Ensure that the distributed candidate families remain reachable when every initial and localized candidate fails.",
+      "scientific_consequence": "Operation 027 cannot be interpreted as a negative result for the intended strongest-DOF combination strategy."
+    },
+    {
+      "id": "R28_NONINFORMATIVE_BUDGET_CONSUMPTION",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "469 of 512 candidate evaluations were noninformative according to the existing Kdu product threshold. The stride-based localized search spends 91.60 percent of its allocation on directions that cannot establish Kdu coverage.",
+      "required_correction": "Prioritize localized DOFs using finite nonzero Kdu column strengths and branch-margin information. Compute column strengths efficiently from the sparse matrix rather than performing a full sparse matrix-vector multiplication for every unit vector. Retain independent residual-based verification so that analytical-product-based prioritization is not mistaken for derivative validation."
+    },
+    {
+      "id": "R28_STENCIL_FAILURE_CAUSE_RESOLUTION",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The 43 informative directions were ineligible under the registered stencil requirements. Their stored trial summaries do not adequately distinguish failure of endpoint branch compatibility, failure of exact interval cleanliness, absence of separated same-side steps, or other eligibility causes.",
+      "required_correction": "Record candidate-level raw compatible steps, exact-clean compatible steps, rejection reason and limiting integration-point branch margin. Distinguish genuine physical history crossing from failure to construct a suitable normalized perturbation."
+    },
+    {
+      "id": "R28_DISTRIBUTED_DIRECTION_FEASIBILITY",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "INFERRED",
+      "finding": "Distributed mechanical perturbations may produce sufficient Kdu response while reducing detrimental local strain perturbations at integration points with small history margins. This is a plausible hypothesis, not a measured result.",
+      "required_correction": "Test deterministic signed multi-DOF combinations and margin-aware mechanically admissible directions before considering any relaxation or replacement of the derivative-verification mechanism."
+    },
+    {
+      "id": "R28_INCOMPLETE_CURRENT_ATTEMPT_COVERAGE",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Operation 027 established six of nine required sampled blocks, not eight of nine. The missing mechanical direction prevented accepted Kuu, Kdu and dP_du coverage. The complete acceptance gate correctly remained false.",
+      "required_correction": "Preserve exact seven-nonzero-plus-two-structural-zero accounting. A future complete pass must authenticate the required coverage under its applicable acceptance contract. Do not combine incompatible samples or historical attempts merely to satisfy the gate."
+    },
+    {
+      "id": "R28_EXECUTION_PROVENANCE",
+      "severity": "MINOR",
+      "status": "RECORDED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The terminal record identifies the owner-authorized independent-scientific-review route, with dispatcher_attested=false and binding_authenticated=false. The archived RELEASE6 response explicitly distinguishes this route from cryptographically authenticated review provenance. The initial RELEASE_IDENTITY_UNBOUND failure is documented as occurring before reservation, followed by one consumed terminal attempt.",
+      "required_action": "Preserve the actual provenance labels and failed pre-launch record. Do not upgrade owner-authorized execution to dispatcher-authenticated execution or infer a new reusable authorization."
+    },
+    {
+      "id": "R28_ANALYTICAL_TANGENT",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "MISSING",
+      "finding": "No new accepted Kdu finite-difference sample was produced. Consequently, neither correctness nor incorrectness of the complete analytical Kdu block has been established by Operation 027.",
+      "required_action": "Keep the physical residual and analytical tangent unchanged. Do not suppress Kdu, alter the history floor, introduce artificial viscosity, change the load increment or relax the acceptance tolerances in response to this candidate-search failure."
+    }
+  ],
+  "critical_findings": {
+    "new_critical_physical_formulation_defects_established": 0,
+    "new_critical_execution_violations_independently_established": 0,
+    "major_numerical_verification_blocker": "Candidate-family starvation and excessive noninformative candidate allocation."
+  },
+  "next_instruction_to_antigravity": {
+    "operation_id": "METHOD-C-CASE3-INFORMATIVE-BALANCED-KDU-DIRECTION-PREPARATION-20261212-029",
+    "operation_type": "TARGETED_VERIFICATION_PREPARATION_ONLY",
+    "objective": "Correct the directly observed search-allocation defect and prepare a bounded, informative, branch-margin-aware mechanical candidate search. Do not begin another general verification-infrastructure campaign.",
+    "implementation_requirements": [
+      "Use the Operation 027 qualified numerical source as the starting implementation. Preserve the frozen physical assembly module and complete _assemble_monolithic formulation.",
+      "Retain the global hard limit of 512 evaluated mechanical candidates. Allocate family-specific budgets before candidate evaluation so a failed earlier family cannot starve the later distributed families.",
+      "Use at most 3 original builder/gradient seed candidates, 128 informative-ranked localized candidates, 128 deterministic signed multi-DOF combination candidates, 128 margin-aware distributed candidates and 125 optional additional informative candidates. These are maximum family allocations, summing to 512, not mandatory evaluation counts.",
+      "For the localized family, rank free mechanical DOFs by finite Kdu column strength. Evaluate both signs for selected informative columns. Include the previously informative DOF 11077 and the measured high-product DOF 7071 where their identities remain applicable.",
+      "For the combination family, construct deterministic combinations of informative free DOFs, including both signs, mixed signs, unequal weights and mechanically meaningful neighboring supports. Do not restrict the family to equal-weight positive combinations of globally strongest columns.",
+      "For the margin-aware family, construct distributed perturbations using local directional strain and history-margin information. Where practicable, project or constrain perturbations away from the integration points that limit branch compatibility. Preserve the prescribed-displacement constraints and existing vector-normalization convention.",
+      "Use one explicit global counter and separate family counters. Every candidate actually evaluated must have one unique identifier and an attributable family. Record generated, evaluated, informative, compatible and eligible counts separately.",
+      "Retain exact endpoint-signature authentication and exact piecewise interval cleanliness. Do not allow genuine crossing intervals to contribute accepted Kdu evidence.",
+      "Preserve the existing targeted finite-difference step interval from 1e-6 to 1e-3 inclusive, second-order same-side formulas, signed orientation, two separated passing steps and existing relative and absolute thresholds.",
+      "Record candidate-specific Kdu product magnitude, direction support, normalization, raw compatible steps, clean compatible steps, limiting branch-margin information and explicit eligibility rejection reason.",
+      "Retain the existing complete block acceptance contract and negative-control fail-closed behavior. Do not modify the scientific definition of a complete pass."
+    ],
+    "synthetic_qualification_requirements": [
+      "Construct a regression in which the initial and localized families cannot yield an eligible direction but a distributed combination can. Exercise the actual production candidate-search path and verify that the distributed family is reached within the global cap.",
+      "Construct a sparse synthetic case dominated by zero Kdu columns and verify that informative localized directions are prioritized rather than lost through stride-based sampling.",
+      "Construct a case where informative single-DOF candidates cross history branches but an admissible signed combination preserves the required branches and stencil intervals.",
+      "Verify exact global and per-family accounting at the 512-candidate cap, including duplicate identifier rejection.",
+      "Verify that endpoint-compatible but interior-crossing intervals remain rejected.",
+      "Verify that insufficiently separated same-side steps remain rejected.",
+      "Verify that corrupted derivatives, noninformative directions and incomplete block coverage cannot produce a complete acceptance pass.",
+      "Preserve an unchanged complete-acceptance positive fixture and existing multiplier-direction and structural-zero regressions.",
+      "Use genuinely synthetic fixtures only. Do not invoke the previously identified real-input M04 integration regression during this preparation batch."
+    ],
+    "completion_checks": [
+      "Production-path candidate-family starvation is demonstrably corrected.",
+      "A later distributed family remains reachable even when all preceding families fail.",
+      "The 512-candidate maximum is enforced without hidden secondary search loops.",
+      "Informative ranking and family-specific accounting are independently inspectable.",
+      "All required synthetic qualification tests pass.",
+      "Physical formulation and analytical assembly remain unchanged.",
+      "No real-input diagnostic, Abaqus execution, Stage C solve or PBS submission occurs."
+    ],
+    "execution_limits": {
+      "maximum_preparation_batches": 1,
+      "maximum_synthetic_qualification_invocations": 3,
+      "maximum_candidates_in_any_future_reviewed_search": 512,
+      "authorized_real_input_attempts": 0,
+      "authorized_stage_c_solves": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_additional_pbs_submissions": 0,
+      "cumulative_pbs_submissions_to_preserve": 138,
+      "automatic_retry": false,
+      "physical_formulation_changes_allowed": false,
+      "acceptance_threshold_changes_allowed": false
+    },
+    "preserved_acceptance_thresholds": {
+      "diagnostic_residual_strictly_less_than": 1e-12,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "fd_relative_error_maximum": 1e-5,
+      "fd_absolute_error_maximum_near_zero": 1e-9,
+      "RES_SCALE": 0.001,
+      "accepted_h_minimum": 1e-6,
+      "accepted_h_maximum": 0.001,
+      "minimum_same_side_passing_step_separation_factor": 2,
+      "required_nonzero_blocks": 7,
+      "required_structural_zero_blocks": 2
+    },
+    "required_delivery": "Publish one commit-pinned targeted numerical preparation package containing the candidate allocation implementation, synthetic production-path regression evidence, exact source hashes, invocation accounting, unchanged-assembly comparison and proposed future real-input execution manifest. Request independent release review before any new physical diagnostic.",
+    "stop_condition": "If the targeted synthetic preparation cannot establish reachable informative distributed candidate families within the specified limits, stop and publish the precise failure. Do not automatically widen the search, initiate another preparation batch, relax the verification gate or execute the real input.",
+    "research_priority": "Given the research freeze on 13 December 2026, prioritize this single measured-cause correction. Avoid further speculative infrastructure expansion. If a subsequent separately authorized physical attempt remains inconclusive, retain the scientifically defensible partial Method C demonstration and explicitly document the unresolved derivative-verification limitation."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether explicitly allocated informative localized and distributed mechanical candidate families can produce a branch-compatible Kdu verification stencil within the existing 512-candidate cap, after correcting the directly verified Operation 027 combination-family starvation.",
+    "expected_numerical_result": "One synthetically qualified preparation package demonstrating production-path reachability of informative distributed candidates, exact candidate-budget enforcement, explicit rejection diagnostics and unchanged complete derivative acceptance. Zero new physical attempts, Stage C solves, Abaqus invocations or PBS submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": [
+    "The commit-pinned evidence JSON, terminal record, numerical source and archived RELEASE6 response were independently retrieved and inspected.",
+    "The candidate-family counts and informativeness counts were independently computed from the actual stored trial records, rather than copied from the executor interpretation.",
+    "Advertised SHA-256 values were not independently recomputed during this Decision B review. They remain reported hashes associated with directly inspected repository artifacts.",
+    "Windows-local immutable input bytes, original process logs and reservation database contents were not independently accessible.",
+    "Operation 025 historical 8/9 coverage was not independently reverified in this review.",
+    "The full branch HEAD beyond the supplied pinned commits was not established; this decision concerns the specific Operation 027 evidence package only.",
+    "The proposed family allocations are reviewer-selected bounded preparation parameters, not measured optimal allocations.",
+    "No repository writes, test executions, numerical simulations, physical attempts or HPC submissions were performed by this reviewer."
+  ],
+  "final_disposition": "APPROVE Decision B for the Operation 027 bounded negative diagnostic record. The immediate actionable cause is now directly established: the search exhausted its candidate budget before evaluating any strongest-DOF combinations, while 469 noninformative directions consumed most of that budget. Correct this measured defect through Operation 029 only. Do not modify the analytical tangent or relax scientific acceptance. No new physical execution is authorized. Master goal remains OPEN."
+}
