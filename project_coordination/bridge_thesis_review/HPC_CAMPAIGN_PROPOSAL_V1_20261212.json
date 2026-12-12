@@ -1,0 +1,51 @@
+{
+  "record": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1_PROPOSAL",
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "owner_directive": "Deadline revised Dec13 -> Dec15 2026; concurrent HPC + multicore permitted where justified; PBS cap revision must be explicitly registered if >4 additional submissions required; never bypass controller.",
+  "verified_facts": {
+    "cluster_login": "mlogin01.cluster reachable via guarded SSH (hostname check exit 0, 2026-12-12)",
+    "uel_thread_safety": "NOT_SMP_SAFE / NOT_MPI_SAFE (9 COMMON blocks, unsynchronized SWEEP_R_D/SWEEP_SEQ; audit evidence_stage_n3_1427382_dc_qual_prep)",
+    "local_diagnostic": "Python driver pins OPENBLAS/OMP=1; hotspots = gf._assemble_monolithic (433 assemblies/437s at R9), TRF/LSMR subproblems; serial algorithm - CPUs do not accelerate one trajectory",
+    "gate_limits_current": "mode1_execution_gate: generic adapter cpus==1, mem<=16GB, wall<=8h, max_active=1 for Case3 adapters; method_c_demo adapter allows cpus (1,8,16), mem<=48GB, wall<=72h; python-coupled-newton adapter requires dispatcher-verified review + 1cpu/16GB/4h",
+    "pbs_accounting": "138/142 (4 arithmetic remaining under current cap)",
+    "release9_terminal": "Historical PASS; forward half-increment SHARED_OUTER_NATURAL_EXHAUSTION (100 accepted, 67 Cauchy, combined pre 9.67e-7 -> 4.16e-7); no checkpoint"
+  },
+  "proposed_batch_smallest_useful": [
+    {
+      "id": "HPC-A1",
+      "hypothesis": "Concurrent independent diagnostics (vs serial local) shorten time-to-evidence for the phase/projection bottleneck without changing numerics: run existing R9-trace bottleneck analysis (active-set cardinality + block decomposition) on HPC Python env.",
+      "kind": "python-coupled-newton-v1 diagnostic (no new physics)",
+      "cpus": 1, "memory_gb": 16, "walltime_hours": 2,
+      "note": "Concurrency = multiple independent 1-CPU jobs; matches UEL serial-safety and gate limits. BLAS threads stay 1 (reference reproducibility)."
+    },
+    {
+      "id": "HPC-A2",
+      "hypothesis": "Same diagnostic on a second independent hypothesis branch (conditioning/block-preconditioner offline analysis from archived Jacobians) runs in parallel with A1.",
+      "kind": "python-coupled-newton-v1 diagnostic",
+      "cpus": 1, "memory_gb": 16, "walltime_hours": 2
+    },
+    {
+      "id": "HPC-B1",
+      "hypothesis": "8-CPU shared-memory BLAS scaling pilot ONLY for sparse matvec/LSMR kernels in Python (not Abaqus UEL): measures speedup/efficiency vs 1-CPU reference; requires method_c_demo-class adapter reconciliation (cpus 8 allowed there).",
+      "cpus": 8, "memory_gb": 32, "walltime_hours": 2,
+      "gate_note": "Requires explicit adapter-scope Decision A; NO Abaqus SMP (UEL NOT_SMP_SAFE)."
+    }
+  ],
+  "pbs_accounting_proposal": {
+    "additional_submissions_requested": 3,
+    "cumulative_if_approved": "138 -> 141 (within existing cap 142; no cap increase needed for this batch)",
+    "further_jobs": "Any successor physical attempts need fresh Decision A + explicit cap registration before exceeding 142."
+  },
+  "decision_a_requested": [
+    "Approve/reject HPC-A1+A2 concurrent 1-CPU Python diagnostics (2 PBS)",
+    "Approve/reject HPC-B1 8-CPU BLAS scaling pilot + adapter reconciliation scope (1 PBS)",
+    "Confirm Dec15 deadline policy update recording (no retroactive hash changes)"
+  ],
+  "explicitly_not_requested": [
+    "Abaqus SMP/MPI (UEL unsafe)",
+    "Tolerance relaxation",
+    "Direct qsub outside Invoke-Mode1Execution.ps1",
+    "RELEASE9 repetition"
+  ],
+  "acceptance": "Each job: authenticated inputs/hashes, bounded walltime, archived traces, Decision B after terminal results. Serial local reference preserved."
+}
