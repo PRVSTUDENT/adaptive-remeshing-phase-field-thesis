@@ -1,0 +1,15 @@
+{
+  "record": "Op049 stale-source staging defect (executor error, preserved)",
+  "recorded_at_utc": "2026-12-12T14:59:36Z",
+  "authorized_release": "RELEASE2 Decision A APPROVE (hash 02C99E3D0D72C81996EF60267426ACC4FF8E8FDBB11E95787846CAE30DF63F3D), manifest D17B131FC496490E9AD054FFC2DAAC48453E2ABAC06739162AC52CB099EEC765, package 47ac248339de8ab4abc4447fe0f277be219155dd",
+  "what_happened": "Wrapper invoked with canonical workspace. It resolved authorization correctly, reserved the attempt, and launched the diagnostic from the CANONICAL tree (D:\\Master thesis\\methodc-local-97f8c363f). That tree still holds an OLDER diagnose_1427568_consistent_coupled_newton.py (sha256 61826EF9DF7856F85EF2F43E10E1D71BF7175F61A98CB86E844FAAA8F3B47B01) lacking the OP049 token/predictor. The run therefore executed Stage A/B only (status STAGE_A_B_JACOBIAN_PASS_PENDING_REVIEW, 56.5s, exit 0, zero coupled solves), was classified EVIDENCE_STATUS_NONPASSING by the wrapper (expected EXPERIMENTAL_FORWARD_TARGET_REACHED), and marked the reservation TERMINAL. The committed RELEASE2 driver sha256 D89AABA0... was NOT executed.",
+  "defect": "Executor staged only definition/manifest/owner/approve into the canonical tree but did NOT stage the RELEASE2 runtime sources. Prior operations apparently required the same staging; this step was missed. The wrapper's runtime-source authentication apparently compares against canonical-tree hashes, so the stale copy authenticated as the ambient tree rather than failing closed against the committed package — an infrastructure gap to report, not to exploit.",
+  "accounting": {
+    "op049_reservation": "CONSUMED (TERMINAL, no retry permitted)",
+    "op049_qualification_invocation": "NOT consumed as designed (no synthetic qualification was run; the wrapper launch above was the diagnostic itself, misclassified by the executor as prelaunch)",
+    "op049_physical_attempt_as_designed": "NOT executed with RELEASE2 sources; zero forward experimental evidence produced",
+    "pbs": "138/142 (unchanged)",
+    "abaqus": 0
+  },
+  "required_successor": "A fresh distinct operation (Op050) with: canonical-tree source staging verified byte-identical to the committed package BEFORE reservation; read-only prelaunch that does NOT launch the child (or explicit VerifyOnly path); qualification then contingent physical attempt. Requires fresh owner authorization + fresh Decision A. Do not reuse Op049 identities."
+}
