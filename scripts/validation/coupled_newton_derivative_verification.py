@@ -316,6 +316,21 @@ def accepted_samples_for_direction(per_h_rows, min_h=1e-6, max_h=1e-3):
             return False
         if not (ev.get('gate_pass', False) and ev.get('relevant_branch_ok', True)):
             return False
+        # Operation 027 (T01/T08): a second-order row credits ONLY when its
+        # second endpoint was actually evaluated AND authenticated. On the
+        # physical path the per-h row carries first/second-endpoint
+        # provenance; legacy/synthetic rows without provenance are governed
+        # by their block_classification (a *_2nd classification there already
+        # implies the second endpoint residual was supplied).
+        _bcls_r = _block_class(r, bname)
+        if _bcls_r in ('one_sided_plus_2nd', 'one_sided_minus_2nd'):
+            _prov = r.get('endpoint_provenance', {}) or {}
+            _side = 'plus' if _bcls_r == 'one_sided_plus_2nd' else 'minus'
+            _sp = _prov.get(_side, None)
+            if _sp is not None:
+                if not (_sp.get('second_evaluated', False)
+                        and _sp.get('second_compatible', False)):
+                    return False
         am = ev.get('analytic_product_max', None)
         fm = ev.get('fd_block_max', None)
         if am is None or fm is None:
@@ -466,13 +481,146 @@ def select_block_quotient(Fp_blk, Fm_blk, F0_blk, h, block, plus_hist_ok,
         return (Fp_blk - Fm_blk) / (2.0 * h), cls
     if cls == 'one_sided_plus':
         if block == ('row_d', 'col_u') and Fp2_blk is not None:
-            return (-3.0 * F0_blk + 4.0 * Fp_blk - Fp2_blk) / (2.0 * h), 'one_sided_plus_2nd'
+            # Operation 027 (M05): difference-first evaluation (algebraically
+            # identical, less cancellation from common residual offsets).
+            return (4.0 * (Fp_blk - F0_blk) - (Fp2_blk - F0_blk)) / (2.0 * h), 'one_sided_plus_2nd'
         return (Fp_blk - F0_blk) / h, cls
     if cls == 'one_sided_minus':
         if block == ('row_d', 'col_u') and Fm2_blk is not None:
-            return (3.0 * F0_blk - 4.0 * Fm_blk + Fm2_blk) / (2.0 * h), 'one_sided_minus_2nd'
+            return (4.0 * (F0_blk - Fm_blk) - (F0_blk - Fm2_blk)) / (2.0 * h), 'one_sided_minus_2nd'
         return (F0_blk - Fm_blk) / h, cls
     return (Fp_blk - F0_blk) / h, cls
+
+
+# Operation 027 (M03): targeted factor-two base-step grid inside the
+# registered [1e-6, 1e-3] acceptance interval. The preferred initial pair
+# (1e-6, 2e-6) needs same-side endpoints at 1e-6, 2e-6 and 4e-6 (the 2e-6
+# endpoint is shared between the two stencils).
+TARGETED_H_GRID = (1e-6, 2e-6, 4e-6, 8e-6, 1.6e-5, 3.2e-5, 6.4e-5,
+                   0.000128, 0.000256, 0.000512, 0.001)
+
+
+def stencil_compatible_steps(is_compatible, grid=TARGETED_H_GRID):
+    """Operation 027 (M02): which targeted base steps support a second-order
+    same-side stencil in one orientation?
+
+    ``is_compatible(t)`` reports whether the state at signed distance ``t``
+    (in units of the unit direction) preserves the selected branch signature.
+    A base step h supports the positive second-order stencil iff BOTH +h and
+    +2h are compatible; analogously for negative. Returns
+    ``(plus_steps, minus_steps)``.
+    """
+    plus_steps, minus_steps = [], []
+    for h in grid:
+        if is_compatible(h) and is_compatible(2.0 * h):
+            plus_steps.append(h)
+        if is_compatible(-h) and is_compatible(-2.0 * h):
+            minus_steps.append(h)
+    return plus_steps, minus_steps
+
+
+def qualify_mechanical_candidate(kdu_product_max, plus_steps, minus_steps,
+                                 central_steps=()):
+    """Operation 027 (M02): stencil-aware candidate qualification.
+
+    Returns a dict with ``eligible`` (bool), ``route``
+    ('central'|'positive_2nd'|'negative_2nd'|None), ``base_steps`` (the
+    selected pair/tuple), and ``interval_width`` (largest compatible
+    same-side distance, for ranking). Eligibility requires an informative
+    product (>1e-9) AND either a central-compatible endpoint or two
+    separated (factor>=2) stencil-supporting base steps in one orientation.
+    """
+    info = {'eligible': False, 'route': None, 'base_steps': (),
+            'interval_width': 0.0, 'kdu_product_max': float(kdu_product_max)}
+    if not (np.isfinite(kdu_product_max) and float(kdu_product_max) > 1e-9):
+        return info
+    if central_steps:
+        info.update(eligible=True, route='central',
+                    base_steps=(float(central_steps[0]),),
+                    interval_width=float(max(central_steps)))
+        return info
+    for steps, route in ((plus_steps, 'positive_2nd'), (minus_steps, 'negative_2nd')):
+        if len(steps) >= 2:
+            # Prefer the smallest separated pair (least branch excursion).
+            srt = sorted(steps)
+            for i in range(len(srt)):
+                for j in range(i + 1, len(srt)):
+                    if srt[j] >= 2.0 * srt[i]:
+                        info.update(eligible=True, route=route,
+                                    base_steps=(float(srt[i]), float(srt[j])),
+                                    interval_width=float(2.0 * srt[j]))
+                        return info
+    return info
+
+
+def margin_coefficients(margin0, dmargin, d2margin):
+    """Operation 027 (M02/M04): per-integration-point quadratic margin coeffs.
+
+    For a pure mechanical direction the tensile history margin along the
+    direction is ``m(t) = m0 + a*t + b*t^2`` with ``a = dpsi@v`` and
+    ``b = 0.5 * d2psi[v, v]`` on a fixed volumetric branch segment (the
+    history energy is quadratic in the displacement perturbation). Returns
+    ``(a, b)`` arrays broadcast like ``margin0``.
+    """
+    a = np.asarray(dmargin, dtype=float)
+    b = 0.5 * np.asarray(d2margin, dtype=float)
+    return a, b
+
+
+def interval_branch_clean(margin0, a, b, t_lo, t_hi, active0):
+    """Operation 027 (M02): True iff NO history branch switch lies strictly
+    inside ``(t_lo, t_hi)`` for any integration point, given the quadratic
+    margins ``m(t) = m0 + a*t + b*t^2`` and base activities ``active0``
+    (``m0 > 0``). A root exactly at an endpoint is handled by the caller's
+    endpoint signature checks; an interior double root (tangent touch with
+    no sign change, or a vertex touch) still counts as a switch because the
+    selected history derivative changes there.
+
+    This is an exact algebraic screen over the actual piecewise-quadratic
+    branch structure, not a linearized margin estimate.
+    """
+    m0 = np.asarray(margin0, dtype=float)
+    a = np.asarray(a, dtype=float)
+    b = np.asarray(b, dtype=float)
+    lo = float(min(t_lo, t_hi))
+    hi = float(max(t_lo, t_hi))
+    if not (hi > lo):
+        return True
+    eps = 1e-12 * (hi - lo)
+    # Roots of b*t^2 + a*t + m0 = 0 (stable form, per point).
+    with np.errstate(divide='ignore', invalid='ignore'):
+        disc = a * a - 4.0 * b * m0
+        sq = np.sqrt(np.where(disc >= 0.0, disc, np.nan))
+        q = -0.5 * (a + np.copysign(sq, np.where(a == 0.0, 1.0, a)))
+        r1 = np.where(b != 0.0, q / np.where(b == 0.0, np.nan, b),
+                      np.where(a != 0.0, -m0 / np.where(a == 0.0, np.nan, a), np.nan))
+        r2 = np.where(q != 0.0, m0 / np.where(q == 0.0, np.nan, q), np.nan)
+    # Linear degenerate case b == 0, a != 0: single root -m0/a (in r1).
+    interior = np.zeros(m0.shape, dtype=bool)
+    for r in (r1, r2):
+        interior |= np.isfinite(r) & (r > lo + eps) & (r < hi - eps)
+    return not bool(np.any(interior))
+
+
+def rank_mechanical_candidates(candidates):
+    """Operation 027 (M04): deterministic ranking of qualified candidates.
+
+    ``candidates`` is an iterable of dicts with keys ``route``,
+    ``interval_width`` and ``kdu_product_max`` (plus caller passthrough).
+    Central route first, then widest authenticated interval, then strongest
+    informative product. Returns a NEW list sorted by that key (stable).
+    """
+    _rank = {'central': 0, 'positive_2nd': 1, 'negative_2nd': 1}
+    def _key(c):
+        route = c.get('route') if isinstance(c, dict) else None
+        width = float(c.get('interval_width', 0.0)) if isinstance(c, dict) else 0.0
+        kmax = float(c.get('kdu_product_max', 0.0)) if isinstance(c, dict) else 0.0
+        if not np.isfinite(width):
+            width = 0.0
+        if not np.isfinite(kmax):
+            kmax = 0.0
+        return (_rank.get(route, 9), -width, -kmax)
+    return sorted(list(candidates), key=_key)
 
 
 def _direction_informative(direction_result, row_name, row=None):

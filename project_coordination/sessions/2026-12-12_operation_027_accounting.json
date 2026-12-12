@@ -1,0 +1,40 @@
+{
+  "operation_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "prescribing_review": "HND-METHODC-CASE3-KDU-DIAGNOSIS-026-REVIEW-20261211-001",
+  "recovery": "Interrupted Command Code session resumed 2026-12-12 under owner directive. Prior op027 session (2026-12-11_commandcode_op027, starting afbdab5e) left an uncommitted partial batch; recovered and completed in place. No documented synthetic invocation had been consumed before resume.",
+  "implementation": {
+    "shared_module": "scripts/validation/coupled_newton_derivative_verification.py",
+    "diagnostic": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "tests": "tests/unit/test_operation_027_stencil_aware_kdu.py",
+    "changes": [
+      "M02: stencil_compatible_steps + qualify_mechanical_candidate (pre-existing recovered batch) retained;",
+      "M02 interval_authentication: margin_coefficients + interval_branch_clean exact quadratic interior-root screen wired into diagnostic _stencil_info (endpoint signature checks remain authoritative);",
+      "M04: deterministic rank_mechanical_candidates (central > width > product) shared helper; diagnostic uses bounded <=512 candidate search incl. localized +/- DOFs and strongest-DOF combination candidates (2/3/4/8);",
+      "M05: difference-first second-order evaluation (pre-existing recovered batch) + diagnostic first-order quotient recorded alongside (never gated);",
+      "R26_ENDPOINT_PROVENANCE: per-h endpoint_provenance {plus,minus} with signed distances, evaluated/compatible flags, base/first/second history SHA-256, second projection SHA-256, explicit rejection reasons;",
+      "T01/T08 credit guard: accepted_samples_for_direction refuses *_2nd credit when provenance present but second endpoint unevaluated/incompatible"
+    ],
+    "preserved": [
+      "R25_LAMBDA selected-multiplier direction construction",
+      "all six accepted nonzero block paths + both structural zeros",
+      "complete nine-block acceptance gate and unchanged tolerances (rel 1e-5 well-resolved / abs 1e-9 near-zero, RES_SCALE 1e-3)",
+      "physical residual assembly, analytical Jacobian, immutable donor/load target, frozen UEL"
+    ]
+  },
+  "synthetic_qualification": {
+    "invocation_1": "pytest op027+op019: 14 passed, 1 failed (T01 fixture defect: negative stencil unintentionally supported); fixture corrected, no production change",
+    "invocation_2": "pytest op027+op019: 15 passed in 0.92s",
+    "invocations_consumed": 2,
+    "maximum_invocations": 3,
+    "real_input_physical_executions": 0,
+    "stage_c_solves": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138,
+    "total_pbs_allocation": 142,
+    "py_compile": "PASS (does not consume a synthetic invocation)"
+  },
+  "status": "PREPARATION_COMPLETE_PENDING_COMMIT_AND_DECISION_A_REVIEW",
+  "master_goal_status": "OPEN"
+}

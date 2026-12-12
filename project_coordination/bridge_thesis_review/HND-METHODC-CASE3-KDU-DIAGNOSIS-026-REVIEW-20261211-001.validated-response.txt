@@ -1,0 +1,417 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-KDU-DIAGNOSIS-026-REVIEW-20261211-001",
+  "task_id": "METHOD-C-CASE3-KDU-DIAGNOSIS-20261211-026",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "approval_scope": "B_ONLY_BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_AND_TARGETED_NUMERICAL_CONTINUATION",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "Operation 025 represents substantive numerical progress. Independent retrieval of the complete diagnostic JSON, evidence manifest, terminal execution record and relevant numerical source confirms that six of seven nonzero Jacobian blocks and both structural zeros now have accepted sampled coverage. The sole remaining unverified block is Kdu. R25_LAMBDA is resolved for this diagnostic state and must not be reopened without new contradictory evidence. The remaining Kdu problem is attributable, at the demonstrated implementation level, to direction selection that requires only one compatible first endpoint rather than a sufficiently wide compatible interval for the required derivative stencil. The current evidence does not establish an incorrect analytical Kdu. Proceed with one targeted stencil-aware mechanical-direction preparation operation, not another broad verification-infrastructure correction campaign.",
+  "decision_separation": {
+    "A_new_bounded_experiment_permission": {
+      "status": "NOT_REQUESTED_NOT_GRANTED",
+      "description": "This review authorizes the specified numerical preparation and synthetic qualification only. A subsequent physical diagnostic requires its own decision-A release approval under the standing owner authorization."
+    },
+    "B_scientific_acceptance": {
+      "status": "APPROVED",
+      "description": "Accept Operation 025 as a bounded, scientifically informative negative diagnostic record. Accept its eight sampled block-coverage results, subject to the recorded evidence limitations. Do not interpret this approval as complete Jacobian verification."
+    },
+    "C_method_c_completion": {
+      "status": "NOT_ESTABLISHED",
+      "description": "Complete Jacobian verification, coupled Newton convergence, physical continuation and multiple remesh-transfer-propagation cycles remain unestablished."
+    }
+  },
+  "independently_inspected_artifacts": [
+    {
+      "path": "results/validation/evidence_stageab_20261211_025_guarded/increment16_1427568_consistent_coupled_newton_r3.json",
+      "status": "DIRECTLY_VERIFIED",
+      "git_blob_identity": "81369b576eab88d255e4a76ab4b682fb2922a544",
+      "advertised_sha256": "64ADF2296AEC34DBF620D47A433D15D00E5E06422D62A376F8F9BD2CB680CF1D",
+      "result": "Complete JSON retrieved and parsed from the active repository branch."
+    },
+    {
+      "path": "results/validation/evidence_stageab_20261211_025_guarded/increment16_1427568_consistent_coupled_newton_r3_manifest.json",
+      "status": "DIRECTLY_VERIFIED",
+      "result": "Manifest agrees with diagnostic status, advertised evidence hash, assembly count and immutable-input status."
+    },
+    {
+      "path": "results/validation/evidence_stageab_20261211_025_guarded/terminal_evidence.json",
+      "status": "DIRECTLY_VERIFIED",
+      "result": "Terminal record identifies the exact Operation 025 execution, matching review, owner-authorized provenance route, process exit zero, 32.7127581-second process duration, matching before-and-after immutable-input authentication records and nonpassing scientific status."
+    },
+    {
+      "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "commit": "558a84e491578d56f4b55344dc36f5324a3aa99e",
+      "status": "DIRECTLY_VERIFIED",
+      "result": "Inspected production mechanical-direction construction, candidate acceptance, residual-specific branch compatibility and derivative verification routing."
+    },
+    {
+      "path": "scripts/validation/coupled_newton_derivative_verification.py",
+      "commit": "558a84e491578d56f4b55344dc36f5324a3aa99e",
+      "status": "DIRECTLY_VERIFIED",
+      "result": "Inspected the shared second-order quotient selector and confirmed its mathematical expressions and conditional routing."
+    }
+  ],
+  "measured_results": {
+    "scientific_status": "JACOBIAN_VERIFICATION_INCONCLUSIVE",
+    "stage_A": "PASS",
+    "predecessor_reproduction_iterations": 28,
+    "assembly_calls": 94,
+    "diagnostic_elapsed_seconds": 31.442781100000502,
+    "guarded_process_elapsed_seconds": 32.7127581,
+    "cpu_seconds": 31.890625,
+    "preflight_solves": 2,
+    "coupled_newton_linear_solves": 0,
+    "stage_c_executed": false,
+    "immutable_inputs_unchanged": true,
+    "committed_history_unchanged": true,
+    "credited_crossing_failures": [],
+    "complete_fd_acceptance": false,
+    "previous_accepted_coverage": {
+      "accepted_blocks": 5,
+      "required_blocks": 9
+    },
+    "current_accepted_coverage": {
+      "accepted_blocks": 8,
+      "required_blocks": 9,
+      "accepted_nonzero_blocks": 6,
+      "required_nonzero_blocks": 7,
+      "accepted_structural_zeros": 2,
+      "required_structural_zeros": 2
+    },
+    "verified_nonzero_blocks": [
+      "row_u:col_u",
+      "row_u:col_d",
+      "row_d:col_d",
+      "row_lam:col_d",
+      "row_d:col_lam",
+      "row_lam:col_lam"
+    ],
+    "verified_structural_zeros": [
+      "dP_du",
+      "dRu_dlambda"
+    ],
+    "sole_missing_block": "row_d:col_u",
+    "R25_LAMBDA": {
+      "status": "RESOLVED_FOR_CURRENT_DIAGNOSTIC_STATE",
+      "strict_interior": 1296,
+      "strict_lower": 1771,
+      "strict_upper": 0,
+      "fixed": 43,
+      "exact_lower": 8682,
+      "exact_upper": 0,
+      "selected_multiplier_support": 9978,
+      "interpretation": "The selected multiplier support is exactly consistent with strict-interior plus exact-lower points: 1296 + 8682 = 9978. The previous restriction to strict-interior direction construction has been successfully overcome."
+    },
+    "F02": {
+      "status": "PRESERVED",
+      "Kdu_stored_nnz_H15_floor": 201200,
+      "Kdu_stored_nnz_already_maximized_trial_floor": 0,
+      "residual_equivalence": 0.0
+    },
+    "execution_accounting": {
+      "operation_025_attempts_consumed": 1,
+      "prior_reconciled_operation_023_real_input_executions": 2,
+      "confirmed_real_input_diagnostic_executions_across_these_operations": 3,
+      "additional_pbs_submissions": 0,
+      "cumulative_pbs_submissions": 138,
+      "total_pbs_allocation": 142
+    }
+  },
+  "Kdu_diagnosis": {
+    "block": "row_d:col_u",
+    "mathematical_definition": "Kdu = partial R_d / partial u, with d, lambda and the committed history floor H15 held fixed.",
+    "selected_direction": "localized_dof_11077_plus",
+    "reported_analytic_product_max": 0.00029240455454379263,
+    "applicable_error_gate": "Absolute error <= 1e-9 because the analytical directional product is below RES_SCALE=1e-3.",
+    "reported_h_study": [
+      {
+        "h": 0.001,
+        "classification": "crossing_secant",
+        "relative_error_approx": 586.39,
+        "eligible_for_positive_Kdu_coverage": false
+      },
+      {
+        "h": 0.0001,
+        "classification": "crossing_secant",
+        "relative_error_approx": 57.34,
+        "eligible_for_positive_Kdu_coverage": false
+      },
+      {
+        "h": 0.00001,
+        "classification": "crossing_secant",
+        "relative_error_approx": 4.275,
+        "eligible_for_positive_Kdu_coverage": false
+      },
+      {
+        "h": 0.000001,
+        "classification": "one_sided_plus",
+        "relative_error_approx": 0.1006,
+        "absolute_error_approx": 0.0000294117,
+        "eligible_base_step": true,
+        "passes_error_gate": false
+      },
+      {
+        "h": 0.0000001,
+        "classification": "one_sided_plus",
+        "relative_error_approx": 0.01006,
+        "eligible_base_step": false
+      },
+      {
+        "h": 0.00000001,
+        "classification": "one_sided_plus",
+        "relative_error_approx": 0.001006,
+        "eligible_base_step": false
+      }
+    ],
+    "determination": {
+      "first_order_truncation": "STRONGLY_SUPPORTED",
+      "analytical_Kdu_defect": "NOT_ESTABLISHED",
+      "second_order_formula_defect": "NOT_FOUND_IN_INSPECTED_SELECTOR",
+      "direction_selection_defect": "DIRECTLY_VERIFIED",
+      "second_endpoint_crossing": "PLAUSIBLE_FOR_H_EQUALS_1E_6_BUT_NOT_DIRECTLY_AUTHENTICATED_BY_THE_EXISTING_PER_SAMPLE_RECORD",
+      "sufficient_compatible_stencil_interval": "NOT_ESTABLISHED",
+      "global_nonexistence_of_suitable_mechanical_direction": "NOT_ESTABLISHED"
+    },
+    "explanation": [
+      "The relative and absolute errors decrease approximately linearly with h along the reported compatible positive perturbations. This is characteristic of the first-order finite-difference truncation term for a curved residual, not compelling evidence of an incorrect analytical derivative.",
+      "For a fixed history and volumetric branch, the tensile driving energy is quadratic in the mechanical displacement perturbation. Consequently, with damage and multiplier held fixed, the history-dependent contribution to R_d is polynomial of degree at most two along that direction.",
+      "Writing F(u+h*v) = F(u) + h*A + h^2*B, where A=Kdu*v, the first-order positive quotient is A+h*B. The observed error/h of approximately 29.41 is consistent with the quadratic coefficient contribution.",
+      "The second-order positive quotient cancels this quadratic contribution exactly in exact arithmetic when both endpoints belong to the same selected physical branch. Floating-point error remains possible and must be measured.",
+      "The inspected select_block_quotient function correctly returns one_sided_plus_2nd when row_d:col_u receives a compatible positive first endpoint and a non-None positive second-endpoint residual. Therefore, the observed one_sided_plus classification is consistent with the second-endpoint residual not being available. It is not evidence that the second-order formula itself is wrong.",
+      "The production direction filter _hist_compatible returns True as soon as any one positive perturbation among 1e-3, 1e-4, 1e-5 and 1e-6 preserves the history signature. It does not require the corresponding 2h endpoint, two separated admissible base steps, or an interval sufficient for second-order verification.",
+      "The candidate loop then stops at the first informative direction satisfying this insufficient compatibility condition. A direction that works only at h=1e-6 can therefore be selected even when it cannot supply the actual verification stencil.",
+      "This mismatch between direction-construction criteria and derivative-acceptance criteria is the next concrete implementation issue to resolve.",
+      "The current decade-only sample grid also excludes useful admissible pairs such as h=1e-6 and h=2e-6. Those steps satisfy the existing separation requirement without changing the registered interval."
+    ]
+  },
+  "findings": [
+    {
+      "id": "R26_KDU_DIRECTION_SELECTION",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED",
+      "description": "Mechanical candidate selection authenticates only one compatible first endpoint and prematurely terminates on the first informative candidate. It does not establish stencil availability or the two-step acceptance condition.",
+      "required_resolution": "Replace first-compatible selection with deterministic stencil-aware direction qualification before selecting the production verification direction."
+    },
+    {
+      "id": "R26_KDU_STEP_GRID",
+      "severity": "MAJOR",
+      "status": "DIRECTLY_VERIFIED",
+      "description": "The existing decade-spaced step grid is unnecessarily restrictive for the registered factor-two separation rule. Near the lower admissible boundary, a direction may support a valid pair at 1e-6 and 2e-6 but not at 1e-6 and 1e-5.",
+      "required_resolution": "Include a small deterministic factor-two step grid for targeted Kdu verification, without altering the permitted interval or the original error thresholds."
+    },
+    {
+      "id": "R26_ENDPOINT_PROVENANCE",
+      "severity": "MINOR",
+      "status": "EVIDENCE_LIMITATION",
+      "description": "The current evidence does not explicitly identify second-endpoint compatibility, residual availability or rejection reason for each relevant Kdu sample. The absence of a second-order classification cannot independently distinguish an incompatible endpoint from an unexpected routing failure.",
+      "required_resolution": "Record signed first and second endpoint branch classifications, compatibility flags, signature hashes, evaluation status and actual selected stencil."
+    },
+    {
+      "id": "R26_TANGENT_CONSISTENCY",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "UNRESOLVED",
+      "description": "No informative, admissible, branch-authenticated second-order Kdu quotient has yet been shown to pass or fail on the actual physical state.",
+      "required_resolution": "Obtain valid sampled evidence before modifying the analytical tangent."
+    },
+    {
+      "id": "R26_AUTHORIZATION_PROVENANCE",
+      "severity": "MINOR",
+      "status": "DIRECTLY_VERIFIED",
+      "description": "The retrieved terminal record reports binding_authenticated=false, dispatcher_attested=false and owner_authorized=true. Its authorization route is OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW. Do not misrepresent this as cryptographically authenticated dispatcher provenance.",
+      "required_resolution": "Preserve the exact provenance distinction and existing operation-specific authorization requirements."
+    }
+  ],
+  "next_bounded_operation": {
+    "operation_id": "METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027",
+    "scope": "One targeted preparation batch addressing only mechanical direction suitability, admissible stencil construction, Kdu step selection and directly associated evidence reporting.",
+    "priority": "HIGH",
+    "preserve_resolved_components": [
+      "R25_LAMBDA selected multiplier direction construction",
+      "All six accepted nonzero block verification paths",
+      "Both accepted structural-zero verification paths",
+      "F02 committed-history-floor behavior",
+      "The complete nine-block acceptance gate",
+      "Physical residual assembly and analytical Jacobian",
+      "The immutable donor state and original load target"
+    ],
+    "mathematical_requirements": {
+      "M01_direction_definition": {
+        "requirement": "Construct a deterministic pure mechanical direction v in the free displacement subspace. Set all damage and multiplier perturbations to zero and enforce zero perturbation on prescribed displacement DOFs.",
+        "normalization": "Normalize the candidate once to unit Euclidean norm before final interval qualification. Do not rescale it between sampled h values.",
+        "informativeness": "Require finite max(abs(Kdu*v)) > 1e-9 under the existing informativeness rule. Prefer stronger informative products among otherwise equally suitable candidates, but do not select directions based on measured finite-difference error."
+      },
+      "M02_stencil_aware_candidate_qualification": {
+        "requirement": "Replace the existing existential single-endpoint _hist_compatible selection predicate with qualification against the derivative stencil actually required for Kdu.",
+        "central_route": "A central candidate is eligible when its positive and negative endpoints preserve the relevant selected history and volumetric branch signature at an admissible base step.",
+        "positive_second_order_route": "A positive one-sided candidate is eligible when there exist two admissible base steps h1 and h2, with h2/h1 >= 2, for which u+h1*v, u+2*h1*v, u+h2*v and u+2*h2*v all preserve the base selected branch.",
+        "negative_second_order_route": "A negative one-sided candidate is eligible under the analogous condition for u-h1*v, u-2*h1*v, u-h2*v and u-2*h2*v.",
+        "interval_authentication": "Where the actual piecewise quadratic branch structure permits it, check for interior branch switches over the relevant interval, not merely endpoint equality. At minimum retain the actual branch-signature checks required by the existing verifier. Do not use a linearized margin estimate alone as authentication.",
+        "selection_rule": "Evaluate candidate informativeness and stencil compatibility before residual-error testing. Select deterministically based on qualifying stencil availability, interval width and informative product magnitude. Do not repeatedly search directions until an incorrect derivative happens to pass."
+      },
+      "M03_step_design": {
+        "registered_minimum_h": 0.000001,
+        "registered_maximum_h": 0.001,
+        "targeted_base_step_grid": [
+          0.000001,
+          0.000002,
+          0.000004,
+          0.000008,
+          0.000016,
+          0.000032,
+          0.000064,
+          0.000128,
+          0.000256,
+          0.000512,
+          0.001
+        ],
+        "preferred_initial_pair": [
+          0.000001,
+          0.000002
+        ],
+        "required_same_side_endpoint_distances_for_initial_pair": [
+          0.000001,
+          0.000002,
+          0.000004
+        ],
+        "requirement": "Use the targeted grid for candidate compatibility screening. Perform actual residual assemblies only for the selected qualifying stencil and the established required verification samples. Preserve the existing acceptance interval and factor-two separation rule. Do not assemble every candidate at every step.",
+        "efficiency": "Cache identical residual evaluations. For the preferred one-sided pair, the endpoint at 2e-6 is shared between the first and second stencils. Only three distinct nonzero same-side endpoints are needed, in addition to the base residual."
+      },
+      "M04_candidate_search": {
+        "requirement": "Screen existing deterministic mechanical candidates and localized candidates in both orientations. Do not stop at localized_dof_11077_plus merely because it supports one compatible endpoint.",
+        "candidate_families": [
+          "Existing builder-compatible mechanical direction",
+          "Existing deterministic history-gradient and volumetric-gradient directions",
+          "Positive and negative localized free-DOF directions",
+          "Deterministic combinations of informative neighboring free DOFs that distribute strain perturbation and improve actual branch margins"
+        ],
+        "ranking": "First require informativeness and complete stencil compatibility. Prefer a robust compatible central interval when available, otherwise a qualifying second-order same-side interval. Rank remaining eligible candidates by authenticated interval width and informative product magnitude.",
+        "candidate_screening_limit": "At most 512 deterministic candidates in total, using branch-state evaluation and sparse Jacobian-vector products without residual assembly for every candidate.",
+        "margin_model": "For each affected integration point and fixed volumetric branch, consider psi_plus(u+t*v)-H15 = m+a*t+b*t^2. The coefficients describe the local signed history margin along the direction. Volumetric branch conditions are affine in t. Use actual margin and branch information to screen directions and identify limiting integration points.",
+        "nonexistence_rule": "Failure of this bounded candidate family establishes only that no eligible direction was found within the tested search. It does not prove that no informative compatible direction exists."
+      },
+      "M05_derivative_formula": {
+        "positive_second_order": "D2_plus(h) = [-3*F0 + 4*F(u+h*v) - F(u+2*h*v)]/(2*h)",
+        "negative_second_order": "D2_minus(h) = [3*F0 - 4*F(u-h*v) + F(u-2*h*v)]/(2*h)",
+        "central": "Dc(h) = [F(u+h*v)-F(u-h*v)]/(2*h)",
+        "numerical_evaluation": "Prefer algebraically equivalent difference-first expressions, such as [4*(Fp-F0)-(Fp2-F0)]/(2*h), to avoid unnecessary cancellation from large common residual offsets. Preserve the same mathematical stencil.",
+        "comparison": "Compare against the actual assembled Kdu*v for the exact same candidate direction. Do not compare against an independently fitted slope substituted for the analytical product.",
+        "diagnostic_only": "Record the first-order quotient alongside the selected second-order quotient where endpoint data already exist. Demonstrate whether the leading O(h) term is removed. First-order failure is not itself a reason to reject a valid second-order stencil."
+      },
+      "M06_acceptance": {
+        "well_resolved_relative_error_maximum": 0.00001,
+        "near_zero_absolute_error_maximum": 0.000000001,
+        "res_scale": 0.001,
+        "one_sided_minimum_passing_samples": 2,
+        "one_sided_minimum_step_ratio": 2,
+        "requirement": "Retain the complete existing scientific acceptance gate. Both same-orientation one-sided passing samples must belong to the same selected candidate direction. No cross-direction combination of individual passing h values.",
+        "crossing_policy": "No residual block affected by a branch-crossing stencil endpoint may receive positive verification coverage from that stencil.",
+        "failure_policy": "If a fully authenticated informative stencil fails the unchanged derivative-error tolerance, record the actual error, its dependence on h and relevant branch information. Only then investigate an analytical tangent inconsistency or floating-point cancellation."
+      }
+    },
+    "required_evidence_fields": [
+      "Candidate identifier, construction family and orientation",
+      "Actual normalized direction identity or reproducible vector hash",
+      "Free-DOF support and normalization",
+      "Analytical Kdu directional-product maximum",
+      "Number of screened, uninformative, incompatible and qualifying candidates",
+      "Candidate selection criterion and deterministic ranking result",
+      "Selected admissible base-step pair",
+      "First-endpoint and second-endpoint signed perturbation distances",
+      "Base, first-endpoint and second-endpoint history signature hashes",
+      "Actual relevant volumetric branch compatibility",
+      "Second-endpoint evaluated flag and explicit rejection reason if absent",
+      "Selected quotient classification",
+      "First-order and second-order errors where available",
+      "Limiting history or volumetric branch location when a stencil is rejected",
+      "All previously required coverage and structural-zero evidence",
+      "Exact complete_fd_acceptance result"
+    ],
+    "synthetic_qualification": {
+      "required_tests": [
+        {
+          "id": "T01",
+          "description": "A candidate compatible at one first endpoint but incompatible at its second endpoint is rejected for second-order stencil qualification."
+        },
+        {
+          "id": "T02",
+          "description": "A direction supporting only one admissible second-order base step cannot satisfy the two-step one-sided selection criterion."
+        },
+        {
+          "id": "T03",
+          "description": "A direction supporting h=1e-6 and h=2e-6 with compatible endpoints through 4e-6 qualifies under the unchanged factor-two rule."
+        },
+        {
+          "id": "T04",
+          "description": "The deterministic search skips an earlier inadequate candidate and selects a later informative stencil-compatible candidate."
+        },
+        {
+          "id": "T05",
+          "description": "Positive and negative second-order stencils recover the correct derivative of a branch-preserving quadratic residual."
+        },
+        {
+          "id": "T06",
+          "description": "An intentionally corrupted analytical Kdu product fails despite a valid stencil."
+        },
+        {
+          "id": "T07",
+          "description": "An uninformative candidate and a candidate with nonfinite data cannot establish positive coverage."
+        },
+        {
+          "id": "T08",
+          "description": "Rejected second endpoints have explicit evidence records and cannot be silently credited."
+        },
+        {
+          "id": "T09",
+          "description": "The complete existing nonzero-block and structural-zero acceptance fixture remains unchanged and passing."
+        },
+        {
+          "id": "T10",
+          "description": "The real-input Operation 023 entrypoint regression remains excluded from synthetic qualification unless independently authorized."
+        }
+      ],
+      "maximum_implementation_batches": 1,
+      "maximum_synthetic_qualification_invocations": 3,
+      "maximum_real_input_physical_executions": 0,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0
+    },
+    "preparation_completion_check": "The production mechanical direction selector no longer accepts a candidate merely because one first endpoint is compatible. It requires the complete selected central or separated same-side stencil qualification, uses the registered h interval, records endpoint provenance, rejects corrupted derivatives in genuinely synthetic tests and preserves all previously resolved verification paths. Publish a commit-pinned release package and one focused decision-A request for the next physical attempt.",
+    "anticipated_followup_diagnostic_limits": {
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 600,
+      "maximum_assemblies": 200,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false,
+      "authorized_by_this_response": false
+    }
+  },
+  "verification_limitations": [
+    "The complete Operation 025 diagnostic JSON, manifest and terminal evidence were retrieved from the active branch and parsed. A separate immutable evidence-publication commit was not established during this inspection; provide it in the next release package.",
+    "The advertised evidence SHA-256 agrees between the handoff and retrieved manifest but was not independently recomputed.",
+    "Windows-local immutable input bytes were not independently accessible. Before-and-after authentication is supported by the retrieved execution record rather than a separate reviewer-side rehash.",
+    "The detailed Kdu per-h numerical values used in the focused diagnosis are the supplied measured handoff values. The complete aggregate coverage, execution accounting and projection populations were independently confirmed from the retrieved JSON.",
+    "The absence of second-order classifications does not prove that every candidate direction or every admissible step is incompatible. The present diagnosis identifies the demonstrated insufficiency of the current selection rule.",
+    "The proposed factor-two grid and bounded deterministic search are reviewer-selected numerical preparation measures, not previously measured successful results.",
+    "No new physical execution, repository mutation, Abaqus invocation, PBS submission or review-bridge dispatch was performed by this reviewer."
+  ],
+  "next_instruction_to_antigravity": "Accept and archive Operation 025 as an approved bounded negative diagnostic record with eight of nine required sampled blocks verified. Mark R25_LAMBDA resolved for the current state and preserve all eight accepted verification paths. Immediately continue under the standing owner continuation authorization with METHOD-C-CASE3-STENCIL-AWARE-KDU-DIRECTION-PREPARATION-20261211-027. Implement only the stencil-aware mechanical candidate qualification, targeted factor-two base-step selection and endpoint provenance requirements specified above. The existing direction selector's single-compatible-endpoint criterion is the demonstrated next implementation issue; do not modify the analytical Kdu or physical formulation before obtaining valid informative second-order evidence. Use one targeted implementation batch and at most three genuinely synthetic qualification invocations, with zero real-input physical executions, Stage C, Abaqus and PBS. Preserve immutable inputs, H15 history, load target, UEL, mesh, numerical thresholds and cumulative PBS usage 138/142. Publish the exact corrected source, synthetic qualification evidence, accounting and fresh release manifest, then submit one independent decision-A release review through the existing guarded PAD bridge. Do not pause or request redundant owner confirmation for authorized preparation, publication or review. If the next physical diagnostic receives decision-A APPROVE, apply the owner's standing authorization and applicable canonical machine gates, then execute its exact single guarded attempt without an additional interactive confirmation where the policy permits. Preserve every outcome and obtain the corresponding decision-B review. Continue this evidence-driven loop until the remaining Kdu issue is resolved and the full Jacobian gate is independently accepted, or a genuine blocker is established. Once that intermediate milestone is achieved, immediately prepare the next scientifically necessary Stage C operation and obtain its separate applicable authorization. Do not equate Jacobian verification with Method C completion. Continue toward actual fixed-load transfer equilibrium, irreversibility, forward propagation and multiple remesh-transfer-continuation cycles. Escalate only genuine policy, ownership, authorization, physical-execution-scope or research-freeze blockers. The master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether deterministic mechanical direction selection qualified against complete central or second-order same-side stencils, using factor-two-separated admissible base steps and authenticated history and volumetric branches, can remove the sole remaining Kdu coverage obstruction without changing the analytical tangent or physical formulation.",
+    "expected_numerical_result": "One targeted implementation and synthetic qualification package demonstrating correct stencil-aware candidate selection, explicit second-endpoint authentication, unchanged scientific tolerances, rejection of corrupted derivatives and preservation of the previously accepted eight blocks, ready for a separate decision-A review of one bounded real-input Stage A/B attempt.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
