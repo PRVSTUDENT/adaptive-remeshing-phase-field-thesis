@@ -1,0 +1,20 @@
+{
+  "operation_id": "METHOD-C-CASE3-PDAS-BLOCKING-RELEASE-CLOSURE-20261212-032",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "prescribing_review": "HND-METHODC-CASE3-031-RELEASE-20261212-001 (REJECT; elimination accepted, blocking/metadata defects prescribed)",
+  "implementation": {
+    "helper": "scripts/validation/reduced_space_pdas_newton.py (+exact_switch_active_move, directional_projection_deriv, full_backward_error)",
+    "diagnostic": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py (bounded inner correction loop <=20/factorization-charged; direction-consistent slope; full eta guard; xfin on acceptance; stage_c_executed on entry; token accepts OP031/OP032 authenticated releases)",
+    "tests": "tests/unit/test_operation_032_pdas_blocking_release.py (T32-01..05 production-helper path)"
+  },
+  "synthetic_qualification": {
+    "invocation_1_development": "21 passed, 1 failed (T32-03 full-eta assertion scope; corrected to production guard semantics)",
+    "invocation_2_final": "22 passed in 1.89s at 2ac7642b8 (op032+op031+op030+op029)",
+    "invocations_consumed": 2, "maximum_invocations": 2,
+    "real_input_executions": 0, "stage_c_solves": 0, "abaqus": 0, "pbs": 0,
+    "cumulative_pbs": 138, "pbs_cap": 142
+  },
+  "binding_audit": "definition/runtime-manifest/owner-auth/wrapper bound032 all agree: commit 2ac7642b8, runtime manifest BB91FE86..., RELEASE identity HND-METHODC-CASE3-032-RELEASE-20261212-001; expected_scientific_status COUPLED_RESIDUAL_PASS_PENDING_INDEPENDENT_REVIEW; owner scope Stage C single named operation.",
+  "status": "PREPARATION_COMPLETE_PENDING_DECISION_A",
+  "master_goal_status": "OPEN"
+}
