@@ -95,7 +95,10 @@ STAGE_C_ACCEPTED_TOKENS = ('OP042_AUTHENTICATED_RELEASE', 'OP047_AUTHENTICATED_R
 # explicitly gated path (env MODE1_EXPERIMENTAL_TOLERANCE=1) evaluated
 # only after the strict Stage C loop, at identical states, with the
 # strict audit outcome always recorded separately.
-EXP_TOL_ENABLED = os.environ.get('MODE1_EXPERIMENTAL_TOLERANCE', '') == '1'
+# R47-11: experimental path requires BOTH the exact Op047 token AND the
+# experimental flag (fail closed on any mismatch).
+EXP_TOL_ENABLED = bool(STAGE_C_RELEASE_TOKEN == 'OP047_AUTHENTICATED_RELEASE'
+                       and os.environ.get('MODE1_EXPERIMENTAL_TOLERANCE', '') == '1')
 EXP_THR = 1e-10
 EXP_THR_INTERMEDIATE = 1e-11
 EXP_FORWARD_TARGET = 0.04635080946092959  # donor + 0.005*0.02 (R46-03)
@@ -1921,81 +1924,99 @@ try:
     # preserved verbatim in out['status']; experimental classifications
     # are recorded separately and never relabelled as strict passes.
     if EXP_TOL_ENABLED:
-        def _classify47(_res):
-            return {
-                'mechanical_inf': float(np.max(np.abs(_res[0][free]))) if free.size else 0.0,
-                'phase_stationarity_inf': float(np.max(np.abs(_res[1]))) if _res[1].size else 0.0,
-                'projection_inf': float(np.max(np.abs(_res[2]))) if _res[2].size else 0.0,
-                'combined_inf': float(np.max(np.abs(_res[0]))) if _res[0].size else 0.0}
-        def _pass47(_c, _thr):
-            return bool(_c['mechanical_inf'] < _thr and _c['phase_stationarity_inf'] < _thr
-                        and _c['projection_inf'] < _thr and _c['combined_inf'] < _thr)
+        # R47 corrected implementation (RELEASE2): shared helpers are the
+        # actual executable functions (also exercised by unit tests).
+        from reduced_space_pdas_newton import (
+            classify_coupled_residual as _classify47,
+            passes_threshold as _pass47,
+            tolerance_classifications as _tol47,
+            reconstruct_load_state as _recon47,
+            projection_residual_inf as _proj47)
         _exp = {'enabled': True, 'strict_thr': THR, 'intermediate_thr': EXP_THR_INTERMEDIATE,
                 'experimental_thr': EXP_THR, 'repeat_count': EXP_REPEAT_COUNT,
                 'forward_target_u2_mm': EXP_FORWARD_TARGET, 'load_states': []}
-        # Projection decomposition at donor state components (no assembly
-        # budget consumed beyond the registered evaluations below).
+        # R47-12: attach BEFORE the loop so every save() is durable.
+        out['experimental_tolerance_continuation'] = _exp
         _raw_d = z['d'][pidx]; _raw_l = lam[pidx]
-        def _proj47(_dd, _ll):
-            return float(np.max(np.abs(np.clip(_dd + _ll, lower, upper) - _dd))) if _dd.size else 0.0
         _exp['projection_decomposition'] = {
-            'raw_donor': _proj47(_raw_d, _raw_l),
-            'clipped_donor_copied_lambda': _proj47(donor_d_clip, donor_lam)}
-        # Experimental history lifecycle: H15 committed floor immutable;
-        # experimental floor evolves ONLY on accepted experimental states.
-        _exp_hq = hq0.copy(); _exp_ht = ht0.copy(); _exp_lb = lb.copy()
+            'raw_donor': _proj47(_raw_d, _raw_l, lower, upper),
+            'clipped_donor_copied_lambda': _proj47(donor_d_clip, donor_lam, lower, upper)}
+        # Experimental lifecycle (R47-04): evolving history/bounds are
+        # PASSED to every experimental assembly; H15 arrays immutable.
+        _exp_hq = hq0.copy(); _exp_ht = ht0.copy(); _exp_lb_full = lb.copy()
         _exp_x = x0v.copy()
+        _upper_idx47 = [int(ix[n]) for n in nsets['N_UPPER_HOLE']]
+        _rp_idx47 = int(ix[int(nsets['N_RP'][0])])
         _load_states47 = [('historical_increment16', float(target)),
                           ('forward_target', float(EXP_FORWARD_TARGET))]
+        _prev_accepted47 = True
         for _lname, _ltarget in _load_states47:
-            # Prescribe upper/RP U2 at this load state (noncommitted copy).
-            _uu0, _dd0, _ll0 = state_from(_exp_x)
-            for _n in nsets['N_UPPER_HOLE']:
-                _uu0[ix[_n], 1] = _ltarget
-            _uu0[ix[int(nsets['N_RP'][0])], 1] = _ltarget
-            _eval_x = _exp_x.copy()
-            _eval_x[0:nf] = _uu0.ravel()[free]
+            if not _prev_accepted47:
+                # R47-06: historical failure blocks forward branch.
+                _exp['load_states'].append({
+                    'load_state': _lname, 'target_u2_mm': _ltarget,
+                    'accepted': False, 'blocked_by_prerequisite': True})
+                append_progress({'event': 'experimental_load_state_blocked',
+                                 'load_state': _lname})
+                save()
+                break
+            _snap_hq = _exp_hq.copy(); _snap_ht = _exp_ht.copy()
+            _snap_lb = _exp_lb_full.copy(); _snap_x = _exp_x.copy()
+            # R47-01: load-aware FULL displacement passed directly to the
+            # assembler (prescribed DOFs verified inside the helper).
+            _u_full = _recon47(u, _exp_x[0:nf], free, None, _ltarget,
+                               _upper_idx47, _rp_idx47)
+            _d_full = _exp_x[nf:nf + npd].copy(); _l_full = _exp_x[nf + npd:nf + 2 * npd].copy()
+            _actual_rp = float(_u_full[_rp_idx47, 1])
             _reps = []
             for _rep in range(EXP_REPEAT_COUNT):
                 if assembly_calls[0] >= LIM['maximum_total_residual_and_jacobian_assembly_calls']:
                     _reps.append({'repeat': _rep, 'event': 'assembly_budget_exhausted'})
                     break
-                _u3, _d3, _l3 = state_from(_eval_x)
-                _r3 = assemble_c(_u3, _d3, _l3, False)
-                _c3 = _classify47((_r3[0], _r3[2], _r3[3]))
+                # Experimental history/bounds explicitly supplied (R47-04).
+                assembly_calls[0] += 1
+                _r3 = gf._assemble_monolithic(mod, _u_full, _d_full, _l_full,
+                                              _exp_lb_full, _exp_hq, _exp_ht,
+                                              free, pidx, include_kdu=False)
+                _c3 = _classify47(_r3[0], _r3[2], _r3[3], _r3[4], free)
                 _reps.append({'repeat': _rep, 'residuals': _c3,
-                              'pass_1e-12': _pass47(_c3, THR),
-                              'pass_1e-11': _pass47(_c3, EXP_THR_INTERMEDIATE),
-                              'pass_1e-10': _pass47(_c3, EXP_THR)})
+                              'classifications': _tol47(_c3, (THR, EXP_THR_INTERMEDIATE, EXP_THR)),
+                              'actual_rp_u2_mm': _actual_rp})
             _valid_reps = [r for r in _reps if 'residuals' in r]
             _exp_pass = bool(len(_valid_reps) == EXP_REPEAT_COUNT
-                             and all(r['pass_1e-10'] for r in _valid_reps))
+                             and all(_pass47(r['residuals'], EXP_THR) for r in _valid_reps)
+                             and all(r.get('actual_rp_u2_mm') == _ltarget for r in _valid_reps))
             _state_rec = {'load_state': _lname, 'target_u2_mm': _ltarget,
+                          'actual_rp_u2_mm': _actual_rp,
                           'repeats': _reps, 'experimental_pass_1e-10': _exp_pass,
-                          'strict_pass_1e-12': bool(_valid_reps and all(r['pass_1e-12'] for r in _valid_reps))}
+                          'strict_pass_1e-12': bool(_valid_reps and all(_pass47(r['residuals'], THR) for r in _valid_reps))}
             if _exp_pass:
-                # Accept: evolve EXPERIMENTAL history/bounds only (H15
-                # committed arrays hq0/ht0/lb are never mutated here).
-                _u4, _d4, _l4 = state_from(_eval_x)
-                _nhq, _nht = gf._update_h_trial(mod, _u4, _exp_hq, _exp_ht)
+                # Accept: advance EXPERIMENTAL history/bounds only.
+                _nhq, _nht = gf._update_h_trial(mod, _u_full, _exp_hq, _exp_ht)
                 _exp_hq = np.maximum(_exp_hq, _nhq); _exp_ht = np.maximum(_exp_ht, _nht)
-                _exp_x = _eval_x.copy()
+                _exp_lb_full = _exp_lb_full.copy()
+                _exp_lb_full[pidx] = np.minimum(_exp_lb_full[pidx],
+                                                np.clip(_d_full, lower, upper))
+                _exp_x = _exp_x.copy()
+                _exp_x[0:nf] = _u_full.ravel()[free]
+                _exp_x[nf:nf + npd] = _d_full; _exp_x[nf + npd:nf + 2 * npd] = _l_full
                 _state_rec['accepted'] = True
                 _state_rec['experimental_history_advanced'] = True
+                _prev_accepted47 = True
             else:
-                # Reject: complete rollback (experimental state unchanged).
+                # Complete rollback of every experimental component.
+                _exp_hq, _exp_ht = _snap_hq, _snap_ht
+                _exp_lb_full = _snap_lb; _exp_x = _snap_x
                 _state_rec['accepted'] = False
                 _state_rec['rolled_back'] = True
+                _prev_accepted47 = False
             _exp['load_states'].append(_state_rec)
-            out.setdefault('stage_c_progress', []).append(
-                {'event': 'experimental_load_state', 'load_state': _lname,
-                 'experimental_pass_1e-10': _exp_pass})
             append_progress({'event': 'experimental_load_state', 'load_state': _lname,
+                             'actual_rp_u2_mm': _actual_rp,
                              'experimental_pass_1e-10': _exp_pass})
             save()
         _exp['committed_H15_immutable'] = bool(
             np.array_equal(hq0, z['hq']) and np.array_equal(ht0, z['ht']) and np.array_equal(lb, z['lb']))
-        out['experimental_tolerance_continuation'] = _exp
     out['newton_iterations_used'] = min(len(out['newton_trace']), LIM['maximum_coupled_newton_iterations'])
     out['coupled_linear_solves_used'] = linear_solves[0]
     out['backtracking_trials_used'] = total_trials

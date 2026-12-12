@@ -697,6 +697,74 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     return p, diag
 
 
+# ---------------------------------------------------------------------
+# Operation 047 (R47): isolated experimental tolerance helpers.
+# These are the ACTUAL functions used by the executable driver; the
+# qualification tests import them directly (R47-08). Global strict THR
+# semantics elsewhere are unchanged.
+# ---------------------------------------------------------------------
+
+def classify_coupled_residual(F, Ru, Rd_plus_lam, phi, free):
+    """Correct block classification from the assembler 5-tuple
+    (F, J, Ru, Rd+lambda, phi) (R47-02).
+
+    mechanical = max|Ru[free]| (constrained reactions excluded),
+    phase = max|Rd+lambda|, projection = max|phi|, combined = max|F|.
+    Nonfinite entries propagate as inf via the sanitizer-friendly
+    float values (callers fail closed on nonfinite)."""
+    free = np.asarray(free)
+    def _mx(a):
+        a = np.asarray(a, dtype=float)
+        return float(np.max(np.abs(a))) if a.size else 0.0
+    return {
+        'mechanical_inf': _mx(np.asarray(Ru)[free]) if free.size else 0.0,
+        'phase_stationarity_inf': _mx(Rd_plus_lam),
+        'projection_inf': _mx(phi),
+        'combined_inf': _mx(F),
+    }
+
+
+def passes_threshold(classification, thr):
+    """Blockwise strict pass at `thr` (all blocks strictly below)."""
+    return bool(all(np.isfinite(classification[k])
+                    and classification[k] < thr
+                    for k in ('mechanical_inf', 'phase_stationarity_inf',
+                              'projection_inf', 'combined_inf')))
+
+
+def tolerance_classifications(classification, thresholds=(1e-12, 1e-11, 1e-10)):
+    """Record pass/fail at each registered threshold at one state."""
+    return {('pass_%g' % t): passes_threshold(classification, t) for t in thresholds}
+
+
+def reconstruct_load_state(u_template, x_free_d, free, prescribed_dofs,
+                           target_u2, upper_nodes_idx, rp_idx):
+    """Load-aware full-state reconstruction (R47-01).
+
+    Copies `u_template`, writes the FREE displacement block from
+    `x_free_d`, then prescribes upper-hole and RP U2 DOFs to
+    `target_u2` in the RETURNED full array (not a temporary). Verifies
+    the prescribed values before returning; raises ValueError on any
+    mismatch so a mislabelled load state can never reach assembly."""
+    u_full = np.array(u_template, dtype=float, copy=True)
+    u_full.ravel()[np.asarray(free)] = np.asarray(x_free_d, dtype=float)
+    for n in upper_nodes_idx:
+        u_full[int(n), 1] = float(target_u2)
+    u_full[int(rp_idx), 1] = float(target_u2)
+    for n in list(upper_nodes_idx) + [int(rp_idx)]:
+        if not float(u_full[int(n), 1]) == float(target_u2):
+            raise ValueError('prescribed U2 not applied at node %s' % n)
+    return u_full
+
+
+def projection_residual_inf(d, lam, lower, upper):
+    """P(d,lambda)=clip(d+lambda,L,U)-d infinity norm (decomposition)."""
+    d = np.asarray(d, dtype=float); lam = np.asarray(lam, dtype=float)
+    if d.size == 0:
+        return 0.0
+    return float(np.max(np.abs(np.clip(d + lam, lower, upper) - d)))
+
+
 def feasible_step_length(d, dd, lower, upper):
     """Maximum alpha>=0 with lower <= d+alpha*dd <= upper (per-row ratios).
 
