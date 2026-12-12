@@ -1573,6 +1573,7 @@ try:
                     except Exception as _ve47:
                         _state47['correction_trace'].append({
                             'iteration': _cit, 'event': 'validation_failure', 'detail': repr(_ve47),
+                            'residuals_before': _c47(_rJ[0], _rJ[2], _rJ[3], _rJ[4], free),
                             'primary_tr_diag': _td47})
                         _state47['termination_mechanism'] = 'VALIDATION_FAILURE'
                         break

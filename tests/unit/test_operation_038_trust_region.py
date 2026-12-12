@@ -407,42 +407,68 @@ def test_OP053_safeguard_not_triggered_on_descent_and_disabled_by_default():
         assert np.allclose(p0, p1)
 
 
-def test_OP053R2_fallback_triggered_on_manufactured_ascent():
-    # R1-09: controlled lsq_linear result with a finite feasible ASCENT
-    # primary direction must trigger exactly one Cauchy fallback with
-    # negative selected-model slope, through the real counted operator.
+def _op053_fallback_call(monkeypatch, max_evals=None, deadline=None):
+    # RELEASE3 (R2-06): transformed-coordinate manufactured ascent.
+    # The helper computes D internally from J_free column norms; mirror it
+    # here so the mocked lsq_linear returns y_bad = p_bad/D (transformed),
+    # giving a known finite feasible ASCENT physical primary p_bad.
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
-    # Ascent primary: +gradient direction scaled into trust region.
-    p_bad = (J.T @ F)
+    nf = J.shape[1] - 2 * npd
+    s = float(np.max(np.abs(F))) or 1.0
+    J_free = (J / s)[:, np.concatenate([np.arange(nf), nf + np.arange(npd), nf + npd + np.arange(npd)])]
+    col = np.sqrt(np.asarray(J_free.multiply(J_free).sum(axis=0)).ravel())
+    fin = (col > 0) & np.isfinite(col)
+    med = float(np.median(col[fin])) if np.any(fin) else 1.0
+    safe = np.where(fin, col, med if med > 0 else 1.0)
+    D = np.where(np.isfinite(np.clip(1.0 / safe, 1e-12, 1e12)) & (np.clip(1.0 / safe, 1e-12, 1e12) > 0),
+                 np.clip(1.0 / safe, 1e-12, 1e12), 1.0)
+    p_bad = np.asarray(J.T @ F).ravel()
     p_bad = p_bad * (0.01 / (np.max(np.abs(p_bad)) + 1e-300))
     p_bad[nu:nu + npd] = np.clip(p_bad[nu:nu + npd], lo - d, up - d)
-    import types as _types
-    _orig = None
+    assert float(F @ (J @ p_bad)) > 0  # known ascent in physical coords
+    y_bad = p_bad / D
     import scipy.optimize as _so
-    _orig = _so.lsq_linear
     class _R:
         pass
     def _fake(*a, **k):
-        r = _R(); r.x = p_bad.copy(); r.status = 0; r.success = True
+        r = _R(); r.x = y_bad.copy(); r.status = 0; r.success = True
         r.cost = 0.5 * float(F @ F); r.optimality = 0.0; r.niter = 0
         return r
-    _so.lsq_linear = _fake
-    try:
-        p1, dg1 = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
-                                     lo, up, fixed, 1.0, column_scaling=True,
-                                     descent_safeguard=True,
-                                     safeguard_z=d + lam0)
-    finally:
-        _so.lsq_linear = _orig
+    monkeypatch.setattr(_so, 'lsq_linear', _fake)
+    if max_evals is not None:
+        import scripts.validation.reduced_space_pdas_newton as _M
+        _cfg = dict(_M._BOUNDED_SOLVER_CONFIG); _cfg['max_operator_evals'] = int(max_evals)
+        monkeypatch.setattr(_M, '_BOUNDED_SOLVER_CONFIG', _cfg)
+    return trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                             lo, up, fixed, 1.0, column_scaling=True,
+                             descent_safeguard=True, safeguard_z=d + lam0,
+                             deadline=deadline)
+
+
+def test_OP053R3_fallback_triggered_on_manufactured_ascent(monkeypatch):
+    p1, dg1 = _op053_fallback_call(monkeypatch)
     sg = dg1['descent_safeguard']
     assert sg['enabled'] is True
-    if float(F @ (J @ p_bad)) >= 0:
-        assert sg['triggered'] is True
-        if sg.get('returned_direction_source') == 'CAUCHY_FALLBACK':
-            assert sg['fallback_selected_model_slope'] < 0
-            assert sg['fallback_predicted_reduction'] > 0
-            assert np.all(np.isfinite(p1))
+    assert sg['primary_selected_model_slope'] > 0
+    assert sg['triggered'] is True
+    assert sg['returned_direction_source'] == 'CAUCHY_FALLBACK'
+    assert sg['fallback_selected_model_slope'] < 0
+    assert sg['fallback_predicted_reduction_normalized'] > 0
+    assert np.all(np.isfinite(p1))
+    assert sg['operator_evals_after_fallback'] > sg['operator_evals_before_fallback']
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    vd = validate_trust_region_direction(p1, F, J, d + lam0, lo, up, fixed, d)
+    assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
+
+
+def test_OP053R3_fallback_budget_and_deadline_fail_closed(monkeypatch):
+    import time as _t
+    with pytest.raises(SubproblemWorkLimitExceeded):
+        _op053_fallback_call(monkeypatch, max_evals=1)
+    with pytest.raises(SubproblemWorkLimitExceeded):
+        _op053_fallback_call(monkeypatch, deadline=_t.monotonic() - 1.0)
 
 
 def test_T38_entry_predicate_op038_exclusive():
