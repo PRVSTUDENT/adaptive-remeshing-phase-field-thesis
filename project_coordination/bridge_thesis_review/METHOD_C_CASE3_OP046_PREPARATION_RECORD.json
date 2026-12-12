@@ -1,0 +1,46 @@
+{
+  "record_type": "OP046_PREPARATION_RECORD",
+  "operation_id": "METHOD-C-CASE3-046-ADDITIVE-LOAD-MAPPING-AND-TOLERANCE-RELEASE-PREPARATION",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "preparation_base_commit": "25eb2116805278d579a33a62f13c465d5bb8a296",
+  "op045_preparation_commit": "ed381d5dc7b844ccd2adf46b62b734fde0637927",
+  "limits_observed": {"physical_solves": 0, "physical_assemblies": 0, "coupled_subproblems": 0, "synthetic_invocations": 0, "abaqus": 0, "pbs": 0},
+  "additive_mapping_AUTHENTICATED": {
+    "mechanism": "u_total = u_base + u_fil_incr (scripts/validation/audit_1427568_dc_ext_r1_solve.py:232,287,358-359)",
+    "inherited_base_artifact": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n3_early_r1_adaptive/PK_C3_N3_EARLY_R1_damped_equilibrium_state.npz",
+    "inherited_base_sha256": "890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F",
+    "base_RP_U2_mm": 0.045136140991636375,
+    "reconstruction_check": "max |base + u2_incr_fil - u2_total| over all 27 accepted audit increments = 0.0 mm (executor offline check, 2026-12-12)",
+    "step3_law": "U_FIL(t)=0.0005+0.005*t; U_total(t)=U_base+0.0005+0.005*t; Delta_U_total=0.005*Delta_t",
+    "step3_terminal_total_mm": 0.05063614099163637,
+    "deck_evidence": "Step-2 RP U2=0.0005; Step-3 RP U2=0.0055 total relative (lines 177170/177194 of bound deck 49AF2689...); Step-3 STATIC first increment 0.02 (line 177183)",
+    "replay_corroboration": "diagnose_1427568_lb_replay.py:27,59 documents 0.005 mm amplitude span"
+  },
+  "registered_candidate_forward_target": {
+    "status": "PROSPECTIVE_CANDIDATE_NOT_AUTHORIZED",
+    "derivation": "U_forward = U_donor + 0.005*0.02 (nominal Step-3 time increment 0.02 from deck STATIC line)",
+    "increment_from_donor_mm": 0.0001,
+    "target_u2_mm": 0.04635080946092959,
+    "ratio_to_historical_5e-11_increment": 2000000,
+    "measured_from": "donor increment-15 committed state (explicit; NOT from historical diagnostic target)",
+    "qualification": "Schedule-derived endpoint, not a historically accepted increment and not a guaranteed crack-growth state. Continuation strategy (intermediate states/cutbacks within the single authorized attempt) must be predeclared in the executable release; reaching the target alone does not prove propagation."
+  },
+  "isolated_tolerance_design": {
+    "global_THR": "UNCHANGED 1e-12 (Stage A/B + production audit preserved)",
+    "experimental_gate": "Separate coupled classification at 1e-10 (1e-11 also reported at identical states); never a silent production pass",
+    "projection_decomposition": ["raw donor", "clipped donor + copied lambda", "mechanically re-equilibrated state"],
+    "repeatability": "Predeclared repeat assembly at identical state; margin 4.39e-16; no adaptive increase",
+    "physical_audit": "Reuse existing Stage D audit (reassembled residuals, RF, elastic/fracture energies) vs authenticated donor references rf2_recon=3.0633873227723365 kN, e_total=0.08574049906635117 kNmm; endpoint work labeled estimate only",
+    "state_management": "Noncommitted experimental continuation only; H15 immutable; no production restart from diagnostic arrays"
+  },
+  "prospective_limits_NOT_authorized": {"physical_attempts": 1, "wall_seconds": 1800, "assemblies": 2000, "outer_iterations": 100, "subproblems": 200, "total_trials": 1000, "per_iteration_trials": 20, "trf_max_iter": 10, "lsmr_maxiter": 100, "lsmr_tol": 1e-6, "trf_tol": 1e-8, "operator_evals_per_subproblem": 4000, "subproblem_seconds": 120, "cumulative_subproblem_seconds": 1200, "soft_deadline_seconds": 1680, "shared_budget_across_load_states": true, "abaqus": 0, "pbs": 0, "auto_retry": false},
+  "remaining_gates_before_execution": [
+    "Fresh explicit owner authorization for the exact 1e-10 experimental gate + forward target 0.04635080946092959 mm",
+    "Executable Op045/046 release implementation (isolated gate separation) + manifest + unique unconsumed reservation (Op042 token/reservation NOT reused)",
+    "Fresh independent Decision A on that exact release",
+    "Prelaunch authentication in pinned workspace"
+  ],
+  "resource_accounting": {"pbs_consumed": 138, "pbs_cap": 142, "pbs_remaining_authorized": 0, "op042_consumed_terminal": 1, "op045_preparation_physical_attempts": 0, "op046_preparation_physical_attempts": 0},
+  "disposition": "Mapping blocker RESOLVED by existing evidence (R45-01..04). Preparation complete; physical execution NOT authorized. Master OPEN."
+}
