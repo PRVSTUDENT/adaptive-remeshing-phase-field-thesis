@@ -1,0 +1,20 @@
+{
+  "operation_id": "method_c_case3_local_stagec_20261212_038",
+  "task_id": "METHOD-C-CASE3-GLOBALIZED-NEWTON-CONVERGENCE-20261212-038",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "review_id": "HND-METHODC-CASE3-038-RELEASE5-20261212-001",
+  "review_decision": "APPROVE (decision A only)",
+  "review_response_sha256": "C0D0B3E313A44C1E8C27F0AD406D0EC72E3DD8D17970A2FC2A394F9096D974FA",
+  "numerical_source_commit": "d6997b4d8c7b86829184f3b35be531252c079eee",
+  "runtime_manifest_sha256": "C901521B65D54612C31F497FCDD4B7A99862FDAD63FFE449E1DC8175DA52E101",
+  "outcome": "INTERRUPTED_BY_EXECUTOR_TOOL_TIMEOUT",
+  "detail": "Prelaunch authentication passed (all hashes MATCH, imports resolve, reservation absent). The single guarded attempt was launched in the foreground with a 600s tool timeout while the authorized wall budget is 1800s. The wrapper process (PID 17568 progress stream) was alive at 571s with output through Stage B (124 chars captured); the tool timeout at 600s terminated the process tree before terminal evidence was written. Evidence JSON preserved is the initial RUNNING snapshot (status RUNNING, newton_trace empty, last write 10:26:59 local). Reservation remains RESERVED (never terminally released) and is treated as consumed/ambiguous per once-only policy: NO relaunch was performed and none will be without fresh independent authorization. No scientific result (pass or fail) can be claimed from this attempt.",
+  "executor_error": "Foreground execution of an 1800s-budget guarded attempt under a 600s tool timeout; background execution was required.",
+  "attempts_consumed": 1,
+  "reservation_state": "RESERVED (not TERMINAL; preserved byte-exact alongside evidence)",
+  "inputs_unchanged_check": "Before-authentication hashes matched at launch; post-authentication could not run (wrapper killed). Inputs were read-only throughout; no writes to input directory occurred by this executor.",
+  "additional_pbs_submissions": 0,
+  "cumulative_pbs_submissions": 138,
+  "evidence_json_sha256": "53F9531BBDA6EB41899328AFF66FE75DA49A9F938D05A17F01BB416A49FDDD72",
+  "requested_disposition": "Decision B on this interrupted-attempt record: preserve as executor-interrupted evidence (no scientific PASS/FAIL claim), and prescribe whether/how a fresh attempt may be authorized (new operation identity, background execution mandatory)."
+}
