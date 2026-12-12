@@ -402,6 +402,13 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
     if not (amax > 0.0 or amax == np.inf):
         raise ValueError('non-positive feasible step')
     alpha = 1.0 if amax == np.inf else min(1.0, float(amax))
+    # Op051 (Op050-B-04): model-aware initialization. When a finite positive
+    # strict model-decrease bound is known, start at its minimizer
+    # (0.5*bound = -s/q), clamped by feasibility — never loosening feasibility,
+    # model-validity or actual nonlinear Armijo acceptance; budget unchanged.
+    if (model_alpha_bound is not None and np.isfinite(model_alpha_bound)
+            and float(model_alpha_bound) > 0.0):
+        alpha = min(alpha, 0.5 * float(model_alpha_bound))
     m0 = 0.5 * float(F @ F)
     rows = trial_evidence if trial_evidence is not None else []
     # R42A2-05/R42A3-03: attempted candidates counted for EVERY trial
