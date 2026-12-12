@@ -1,0 +1,42 @@
+Op042 review chronology reconciliation (2026-12-12, executor record; no historical artifact altered).
+
+1. RELEASE 001 (HND-METHODC-CASE3-042-RELEASE-20261212-001): machine transport
+   ERROR RESPONSE_WATCH_CANCELLED (0 chars). The pasted REJECT JSON for this
+   correlation is preserved as human-delivered review evidence at
+   HND-METHODC-CASE3-042-RELEASE-20261212-001.validated-response.txt
+   (commit c27e395b8). It rejected that release package (984fdb94c) for:
+   R42A-01 stale manifest commit, R42A-02 retrospective cumulative budget,
+   R42A-03 non-atomic saves, R42A-04 late residual recording, R42A-05/06
+   qualification/model-gate gaps, R42A-07 operator accounting, R42A-08
+   timing, R42A-09 Armijo accounting, R42A-10 transport, R42A-11 accounting,
+   R42A-12 descriptions. That REJECT remains valid for RELEASE 001 and was
+   never treated as approval; its cancelled transaction was not replayed.
+
+2._narrow successors under DISTINCT correlations:
+   - RELEASE2 (d9249632b/c27e395b8 lineage, package 40fbd999e): REJECT R42A2
+     (model gate unenforced, provenance, early-exit recording, deadline
+     boundaries, Armijo accounting, legacy label).
+   - RELEASE3 (package c38e0061e): REJECT R42A3 (wrong -s/q interval bound,
+     non-forced inexact test, interrupted accounting, initial-state tests,
+     invocation charging).
+   - RELEASE4 (numerical 1662fc8f8, package 5af41ef7d): APPROVE Decision A
+     (sha256 7242C2B3..., bound a779e83c1; wrapper routing completion
+     b4de53efe, no numerical change).
+
+3. Physical execution: exactly one durable guarded Op042-R3 attempt consumed
+   (reservation TERMINAL; evidence 466a24bfc, sha256 2FDF8B37...).
+   Result FAIL_BACKTRACKING / MODEL_GATE_EXHAUSTION_BEFORE_ACTUAL_RESIDUAL_
+   EVALUATION per Decision B: inexact feasible descent returned in 3.87s;
+   all 20 trials rejected by the selected-model interval (~1.07e-13) before
+   any residual callback; 0 accepted updates; strict 1e-12 not met
+   (initial combined 9.999956e-11). No convergence claimed.
+
+4. Decision B (HND-...-EVIDENCE-043...): APPROVE bounded negative record
+   only; master OPEN. Op044 offline tolerance assessment published at
+   585d94447 (strict 1e-12 preserved; 1e-10 classification retrospective
+   only; force/energy evidence MISSING; one unauthorized tolerance-
+   sensitivity proposal or freeze recommendation).
+
+Current HEAD: 585d94447. PBS preserved 138/142. No new physical attempt,
+no threshold change, and no replay of the cancelled RELEASE transaction
+has occurred or is authorized by this reconciliation.
