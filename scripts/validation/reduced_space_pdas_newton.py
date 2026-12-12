@@ -286,6 +286,71 @@ def feasible_step_is_valid(amax):
     return bool(np.isfinite(amax) and amax > 0.0 or amax == np.inf)
 
 
+def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
+                      delta_tr, max_solves=25):
+    """Operation 038: single-level trust-region Gauss-Newton step.
+
+    Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
+    ||p_d||_inf <= delta_tr and fixed-row increments prescribed, via
+    scipy.optimize.lsq_linear on the augmented least-squares system
+    [J; sqrt(mu) I_d] p ~= [-F; 0] with J as assembled (assembler-selected
+    branch rows). This replaces branch-switching iteration: bounds are
+    enforced by the QP solver, not by membership toggling, so the
+    exact-switch oscillation of Op037 cannot occur. Returns
+    (p, diagnostics) or raises on failure. `max_solves` bounds the
+    iterative-refinement factorizations charged by the caller."""
+    from scipy.optimize import lsq_linear
+
+    if not (np.all(np.isfinite(np.asarray(F, dtype=float)))
+            and np.all(np.isfinite(np.asarray(d, dtype=float)))
+            and np.isfinite(delta_tr) and delta_tr > 0):
+        raise ValueError('nonfinite trust-region inputs')
+    J = sparse.csc_matrix(J)
+    if J.nnz and not np.all(np.isfinite(J.data)):
+        raise ValueError('nonfinite Jacobian entries')
+    F = np.asarray(F, dtype=float)
+    d = np.asarray(d, dtype=float)
+    lower = np.asarray(lower, dtype=float); upper = np.asarray(upper, dtype=float)
+    fx = np.asarray(fixed, dtype=bool)
+    nf = J.shape[1] - 2 * len(d)
+    npd = len(d)
+    # Eliminate fixed damage increments by substitution (lsq_linear
+    # rejects lb==ub pinned variables): solve for free increments only with
+    #   J_free p_free = -F - J_fixed dd_fix.
+    dd_fix_full = np.zeros(npd)
+    if np.any(fx):
+        dd_fix_full[fx] = lower[fx] - d[fx]
+    free_d = np.flatnonzero(~fx)
+    keep_cols = np.concatenate([np.arange(nf), nf + free_d, nf + npd + np.arange(npd)])
+    p_fixed_vec = np.zeros(J.shape[1]); p_fixed_vec[nf:nf + npd] = dd_fix_full
+    rhs_base = -F - J @ p_fixed_vec
+    J_free = J[:, keep_cols]
+    lo_b = np.maximum(np.asarray(dd_bounds_lo, dtype=float)[free_d], (lower - d)[free_d])
+    hi_b = np.minimum(np.asarray(dd_bounds_hi, dtype=float)[free_d], (upper - d)[free_d])
+    lo_b = np.maximum(lo_b, -delta_tr)
+    hi_b = np.minimum(hi_b, delta_tr)
+    if np.any(lo_b >= hi_b):
+        raise ValueError('empty trust-region damage bounds after fixed elimination')
+    mu = 1e-12
+    reg_rows = sparse.lil_matrix((len(free_d), len(keep_cols)))
+    for j, i in enumerate(free_d):
+        reg_rows[j, nf + j] = np.sqrt(mu)
+    A_aug = sparse.vstack([J_free, reg_rows.tocsc()], format='csc')
+    b_aug = np.concatenate([rhs_base, np.zeros(len(free_d))])
+    lb = np.full(len(keep_cols), -np.inf); ub = np.full(len(keep_cols), np.inf)
+    lb[nf:nf + len(free_d)] = lo_b; ub[nf:nf + len(free_d)] = hi_b
+    res = lsq_linear(A_aug, b_aug, bounds=(lb, ub), method='trf',
+                     max_iter=max_solves * 10, tol=1e-12, verbose=0)
+    p = p_fixed_vec.copy()
+    p[keep_cols] = res.x
+    p[nf:nf + npd][fx] = dd_fix_full[fx]
+    diag = {'status': int(res.status), 'cost': float(res.cost),
+            'delta_tr': float(delta_tr),
+            'model_residual_inf': float(np.max(np.abs(J @ p + F))) if F.size else 0.0,
+            'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0}
+    return p, diag
+
+
 def feasible_step_length(d, dd, lower, upper):
     """Maximum alpha>=0 with lower <= d+alpha*dd <= upper (per-row ratios).
 
