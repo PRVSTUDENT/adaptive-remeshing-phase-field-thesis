@@ -1361,17 +1361,22 @@ try:
         def _resid_cb(_xt):
             _u, _d, _l = state_from(_xt)
             return assemble_c(_u, _d, _l, False)[0]
+        _remaining_trials = int(LIM['maximum_total_backtracking_trials']) - int(total_trials)
+        if _remaining_trials <= 0:
+            newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
+        _allowed_trials = min(int(LIM['maximum_backtracking_trials_per_iteration']), _remaining_trials)
         try:
             _acc, _alpha_acc, _F_acc, _m_acc, _trial_rows = armijo_acceptance(
                 _resid_cb, x, F, _p_tr, float(_vdiag['directional_merit_slope']),
                 lower, upper, fixed, nf,
-                max_trials=int(LIM['maximum_backtracking_trials_per_iteration']))
+                max_trials=_allowed_trials)
         except Exception as _ae:
             newton_status = 'FAIL_FEASIBLE_NEWTON_DIRECTION'; out['status'] = 'FAIL_FEASIBLE_NEWTON_DIRECTION'
             out['newton_trace'].append({'iteration': it, 'event': 'armijo_acceptance_failure',
                                         'detail': repr(_ae), 'factorization_attempt': int(linear_solves[0])}); save(); break
         total_trials += len(_trial_rows)
         if total_trials > LIM['maximum_total_backtracking_trials']:
+            # Defensive only: _allowed_trials prospectively prevents exceedance.
             newton_status = 'BACKTRACKING_TOTAL_LIMIT'; out['status'] = 'FAIL_BACKTRACKING'; save(); break
         if not _acc:
             newton_status = 'BACKTRACKING_EXHAUSTED'; out['status'] = 'FAIL_BACKTRACKING'
