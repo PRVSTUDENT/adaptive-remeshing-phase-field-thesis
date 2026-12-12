@@ -1,0 +1,28 @@
+{
+  "record_type": "OWNER_AUTHORIZATION_TIMESTAMP_RECONCILIATION",
+  "operation_id": "method_c_case3_local_stagec_20261212_040",
+  "review_id": "HND-METHODC-CASE3-040-RELEASE-20261212-001",
+  "prior_authorization_record": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_040_OPTIONB.json",
+  "prior_recorded_authorization_time_utc": "2026-12-12T06:00:00Z",
+  "discrepancy": "The prior recorded authorization time predates Operation 038 reservation creation at 2026-12-12T09:26:03.2922960Z and therefore cannot truthfully acknowledge that interruption. The prior record is preserved unchanged.",
+  "reconciliation_recorded_at_utc": "2026-12-12T09:51:45Z",
+  "owner_confirmation": "The project owner expressly confirmed in the current instruction that exactly one additional distinct local physical Stage C attempt under Operation 040 is authorized, acknowledging that Operation 038 consumed its authorization through executor interruption.",
+  "scope": "EXACTLY_ONE_ADDITIONAL_LOCAL_PHYSICAL_STAGE_C_ATTEMPT_UNDER_OP040_AFTER_DECISION_A_PRELAUNCH_GATES",
+  "limits": {
+    "maximum_wall_seconds": 1800,
+    "maximum_assemblies": 2000,
+    "maximum_coupled_newton_iterations": 100,
+    "maximum_direction_subproblem_attempts": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "automatic_retry": false,
+    "additional_synthetic_invocations": 0,
+    "abaqus_invocations": 0,
+    "pbs_submissions": 0
+  },
+  "preserved_constraints": [
+    "Operation 038 authorization remains consumed and nonreplayable.",
+    "Operation 038 reservation remains preserved unchanged.",
+    "No numerical redesign, physical parameter change, or tolerance relaxation is authorized by this reconciliation.",
+    "Execution must use the approved guarded wrapper under durable background supervision."
+  ]
+}

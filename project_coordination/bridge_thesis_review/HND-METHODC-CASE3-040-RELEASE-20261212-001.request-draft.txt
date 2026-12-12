@@ -1,0 +1,31 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-040-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-039-DURABLE-GUARDED-EXECUTION-20261212-040",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A (Op040): distinct durable successor to interrupted Op038 (same numerical package) — approve the single guarded Stage C attempt under background supervision",
+  "commit_sha": "d6997b4d8c7b86829184f3b35be531252c079eee",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's MASTER GOAL REOPENING directive and explicit successor authorization recorded in OWNER_AUTHORIZATION_2026-12-11_STAGEC_040_OPTIONB.json.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the already-approved Gauss-Newton strategy (Op038 package d6997b4d8, interrupted before any Stage C direction outcome) produces accepted coupled updates toward simultaneous 1e-12 convergence at increment 16 when executed to completion under durable supervision.",
+    "expected_numerical_result": "Exactly one guarded Stage C attempt (<=1800s, <=2000 assemblies, <=100 its, <=200 subproblem attempts, 0 Abaqus/PBS) via durable background execution: COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE or faithfully measured bounded failure with terminal evidence, then decision-B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/fe97b5bdd9af46a8f05b79922d29e93f4394eba3/project_coordination/local_execution/method_c_case3_local_stagec_20261212_040.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_040.release-manifest.json", "sha256": "1A6C786257AB9D84A07A3464539225FD470C4D377BE9D6B97DB5BAE049FCFFF1", "commit": "fe97b5bdd9af46a8f05b79922d29e93f4394eba3"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/fe97b5bdd9af46a8f05b79922d29e93f4394eba3/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "D1BC0D6990FE21F11F9143BC312F19BF04A448BCB635E9D9E816532BB2D106CE", "commit": "fe97b5bdd9af46a8f05b79922d29e93f4394eba3"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-038-EVIDENCE-039-REVIEW-20261212-001 (APPROVE interruption record only; prescribe distinct durable successor with fresh owner authorization + fresh Decision A; same numerical strategy). Op038 authorization consumed; reservation preserved RESERVED/nonreplayable; no surviving process tree (verified by command-line process query).",
+  "results": "Op040 distinct identity (operation/attempt/review/token OP040/output stagec_20261212_040/fresh reservation path) with SAME numerical package d6997b4d8 (only token literal changed in diagnostic; py_compile PASS; git-show verified). Durable execution contract: launch via shell_command run_in_background=true (background task with persistent log, wait on output/exit via shell_output) so the 600s interactive timeout cannot terminate the physical child; guarded wrapper Invoke-Mode1LocalStageABFromManifest retains ownership, watchdog, containment and terminal evidence; 1800s physical wall budget unchanged. Fresh owner authorization recorded (STAGEC_040 Option B, expiry 2026-12-15). Zero new synthetic invocations (numerical code unchanged except token literal; prior qualification 59 passed at ancestor package stands as reported). Zero physical executions in preparation; PBS 138/142; Op038 reservation preserved consumed.",
+  "request": "Decision A ONLY: approve exactly one bounded real-input guarded local Stage C coupled-equilibrium attempt on the unchanged increment-16 target under operation method_c_case3_local_stagec_20261212_040 (numerical package commit d6997b4d8, token OP040) via Invoke-Mode1LocalStageABFromManifest executed durably in background, limits <=1800s, <=2000 assemblies, <=100 iterations, <=200 subproblem attempts, <=20 trials/it, <=1000 total trials prospectively enforced, <=500 phase its batch 128, <=512 candidates, 0 Abaqus, 0 PBS, automatic_retry=false, after binding this APPROVE hash and mandatory prelaunch authentication. Decisions B/C NOT requested.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
