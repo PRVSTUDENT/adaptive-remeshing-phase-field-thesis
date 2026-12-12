@@ -1,0 +1,52 @@
+{
+  "record": "OP053_RELEASE9_TERMINAL_RECORD",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision_a": {
+    "correlation_id": "HND-METHODC-CASE3-053-RELEASE9-HALFINCREMENT-DECISIONA-20261212-001",
+    "decision": "APPROVE (conditional half-increment)",
+    "archive_sha256": "33C3F1FA506F7B231D69474BFE698379E316C7C89EF1BA35025935EF30C727C4",
+    "qualification_repetitions": 0,
+    "physical_attempts_authorized": 1
+  },
+  "binding_reconciliation": {
+    "code_commit": "3179f8bee55f7315f9ffa03ff6d3ee4fd93a90ce",
+    "bindings_commit": "6978c2cd3a8200ccbc4a8c314bfcd5e57f4c58ce",
+    "attempt_identity_commit": "ec171c497 (manifest D3E0539A, attempt _r9 distinct after RELEASE8 TERMINAL reservation conflict; operation_id restored)",
+    "manifest_sha256_final": "D3E0539A65B2F4F6E5E2D82CD2FDCFEFF8A4E5D20B5DCCA4A6665C939BA0EB76",
+    "prelaunch": "PASS_READ_ONLY (15/15, reservations 0, launches 0)",
+    "qualification_reuse": "RELEASE7 35/35 PASS; zero pytest repetitions for RELEASE9 (per Decision A)"
+  },
+  "physical_attempt": {
+    "executed": true,
+    "attempt_id": "method_c_case3_local_stagec_20261212_053_r9",
+    "controller_task": "scdahwgu",
+    "process_exit_code": 2,
+    "duration_seconds_approx": 429,
+    "scientific_status": "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS",
+    "controller_failure_reason": "EVIDENCE_STATUS_NONPASSING (evidence status HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS != expected EXPERIMENTAL_FORWARD_TARGET_REACHED)",
+    "reservation_state": "TERMINAL",
+    "assembly_calls_used": 433,
+    "elapsed_seconds": 436.96,
+    "forward_target_u2_mm": 0.04630080946092959,
+    "forward_increment_from_donor_mm": 0.00005,
+    "forward_termination": "SHARED_OUTER_NATURAL_EXHAUSTION",
+    "forward_trace_entries": 100,
+    "forward_cauchy_fallback_directions": 67,
+    "forward_combined_pre_first": 9.666910947511095e-07,
+    "forward_combined_pre_last": 4.1644363494457466e-07,
+    "forward_last_blocks_pre": {"mechanical_inf": 4.790673934981782e-08, "phase_stationarity_inf": 4.1618736525495146e-07, "projection_inf": 4.1644363494457466e-07, "combined_inf": 4.1644363494457466e-07},
+    "historical_experimental_pass_1e-10": true,
+    "forward_experimental_pass_1e-10": false,
+    "strict_pass_1e-12": false,
+    "forward_crack_propagation_established": false,
+    "interpretation": "Half increment improves forward combined pre-correction residual (9.67e-7 -> 4.16e-7 vs RELEASE8 full-increment 1.94e-6 -> 8.14e-7) but still exhausts 100 corrections ~4 orders above the 1e-10 gate; phase/projection plateau persists. No forward equilibrium, no checkpoint. No retry (single-attempt rule)."
+  },
+  "evidence_files_sha256": {
+    "increment16_1427568_consistent_coupled_newton_r3.json": "51E8BDBE1188D39D71D7DB0FF0C6705023A0CA0EE07A0DF230A159A959D7D066",
+    "terminal_evidence.json": "F10E65915EBB43B9FA9E362AADE5F1031FBC37123E675D5D843D4AB4913E7AE4",
+    "stage_c_progress_journal.jsonl": "CFBD4E62975A7482F7357B251656C894C15D84B1EDAF538B10F36A303A1450B8",
+    "fig_1427568_consistent_coupled_newton_r3.png": "F477A2FBE75335313C574F77B0CCC5241465CBAC4B3DDD1ED6D305C90B144025",
+    "fig_1427568_consistent_coupled_newton_increment_r3.png": "A9C224F886ACC47B3F5F1AD6035A03A12F1C23432906F008902F6D6F0EC2DAF5"
+  },
+  "accounting": {"pbs_cumulative": 138, "pbs_cap": 142, "additional_pbs": 0, "abaqus_invocations": 0, "master_goal_status": "OPEN", "research_deadline_owner_revised": "2026-12-15"}
+}
