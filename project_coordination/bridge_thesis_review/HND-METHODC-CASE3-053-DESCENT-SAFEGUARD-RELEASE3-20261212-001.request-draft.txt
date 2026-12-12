@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE3-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "title": "Decision A RELEASE3: Op053 descent safeguard (five mandatory corrections)",
+  "commit_sha": "8f4876753f534edd23923d0dc98a3d5f6175c57b",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether one feasible Cauchy fallback (correctly budgeted) restores descent when scaled GN fails validation (Op052 iter3 slope +8.79e-12) and enables forward convergence.",
+    "expected_numerical_result": "One qualification then contingent durable attempt iff approved; Decision A only.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/8f4876753f534edd23923d0dc98a3d5f6175c57b/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "ED8DF6CA5DAC0D85111C43FFD3F3CA7A3A618AC724CFB5CF9E345A39C06F63F0"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/8f4876753f534edd23923d0dc98a3d5f6175c57b/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "DB008932F55E83FBD721C975C25B3804D1F02ABBFE7A56E36EDD3AB7FF320403"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/8f4876753f534edd23923d0dc98a3d5f6175c57b/tests/unit/test_operation_038_trust_region.py", "repository_path": "tests/unit/test_operation_038_trust_region.py", "sha256": "23BC56CE0635DAD39B10CFB44DB9DDE4012DD82A2B8414CFEC8FBFA108DE6D67"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/8f4876753f534edd23923d0dc98a3d5f6175c57b/project_coordination/local_execution/method_c_case3_local_stagec_20261212_053.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_053.release-manifest.json", "sha256": "5ED16C8F66DF111AB49FF442BC176B95CFA171C4B3A7A50307D33AC4632B4F4C"}
+  ],
+  "prior_review": "RELEASE2 REJECT (B4067CA2): remaining uncounted J@p products, conditional final deadline, nonfinite trigger, vacuous fallback test, missing work-limit tests. PBS 138/142; synthetic=13.",
+  "results": "RELEASE3 fixes at a4ba1dd13, bindings 8f4876753 (manifest 5ED16C8F): (R2-02) second _counted_operator over J sharing the SAME _counter/deadline as _A_op; _Jp_once computed once, reused for primary residual/slopes; fallback slope via _J_op.matvec; diag model_residual_inf also counted; only pre-existing setup product rhs_base remains direct (outside safeguard scope per reviewer restriction). (R2-03) unconditional final deadline check immediately before diag/return on every path; nested check removed. (R2-04) nonfinite slopes -> NONFINITE_PRIMARY_SLOPE fail-closed without fallback; safeguard_z finiteness/shape validated; trigger only finite feasible nondescent (selected OR true). (R2-06) regression returns y_bad=p_bad/D in transformed coords, asserts primary slope>0, triggered, CAUCHY_FALLBACK, fallback slope<0, reduction>0, feasibility + validate_trust_region_direction both slopes<0, operator consumption increases — all unconditional. (R2-07) budget (max_evals=1) and expired-deadline tests assert SubproblemWorkLimitExceeded. (R2-09) renamed fallback_predicted_reduction_normalized. (R2-10) validation-failure trace now attaches residuals_before via _c47(_rJ...). Manifest RELEASE1 note -> RELEASE3. Predictor/globalization/scaling/thresholds/targets/budgets unchanged. Canonical staged; read-only prelaunch PASS (15/15, 0 launches); zero qualification invocations executed during prep (py_compile static only). Request Decision A for one qualification (300s) + contingent attempt (1800s).",
+  "request": "Decision A: approve/reject/insufficient for Op053 RELEASE3. (B) NOT_REQUESTED (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
