@@ -1,0 +1,275 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-R10GB-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "APPROVE the RELEASE10G terminal accounting and authorize one bounded diagnosis-plus-correction successor with synthetic reproduction, one fresh qualification and one contingent physical attempt. Verified chain: feasibility extension ff6ecd9c, bindings ab6113a1, qualification PASS 38/38 recorded 640543eb, identity pin 529912d0, terminal record at draft commit 325a630f. Physical _r10g historical PASS, forward TRUST_REGION_FAILURE at iteration 1 with ValueError NO_FEASIBLE_STEP from the descent-safeguard prerequisite feasible_step_length check, trace entries 1, PDAS applied 0, assemblies 134, elapsed 83.22 s, reservation TERMINAL, zero Abaqus/PBS. No forward equilibrium or checkpoint. Code inspection confirms feasible_step_length returns alpha_max<=0 when a node at a bound has an outward damage increment or current damage is already outside bounds, and the safeguard raises before fallback or completed PDAS iteration. Whether the blocking direction was TRF primary or internally applied PDAS candidate, and the blocker node state, remain MISSING. Additional code defect found in the feasibility extension: after exact-switch correction changes the active set inside the bound-activation loop, the loop continues violation checking with the stale direction from the previous active set without resolving. Successor must instrument and reproduce NO_FEASIBLE_STEP offline, fix stale-resolve and safeguard-prerequisite handling so a zero feasible step along one candidate triggers bounded alternative-direction evaluation rather than aborting the whole iteration when a feasible descent alternative exists, then qualify and contingently retest physically.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "m1_forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_DIAGNOSIS_CORRECTION_QUALIFICATION_CONTINGENT_PHYSICAL",
+
+      "offline_instrumented_diagnosis_authorized": true,
+
+      "safeguard_prerequisite_correction_authorized": true,
+
+      "bound_extension_stale_resolve_fix_authorized": true,
+
+      "fresh_dedicated_qualification_executions_authorized": 1,
+
+      "qualification_wall_seconds_max": 300,
+
+      "conditional_local_physical_attempts_authorized": 1,
+
+      "physical_wall_seconds_max": 1800,
+
+      "physical_assembly_calls_max": 2000,
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "hpc_execution_authorized": false,
+
+      "automatic_retry_authorized": false,
+
+      "once_only_accounting": true
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "release10g_results_accepted": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "OP053_RELEASE10G_TERMINAL_RECORD_20261212.json",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "325a630f53e44d605b89d44d4ba0847e8e91ea83",
+
+      "observations": {
+
+        "qualification": "38 passed in 2.46s, exit_code 0",
+
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r10g",
+
+        "historical": "PASS experimental audit",
+
+        "forward_termination": "TRUST_REGION_FAILURE",
+
+        "detail": "ValueError descent safeguard prerequisite failure NO_FEASIBLE_STEP at iteration 1",
+
+        "trace_entries": 1,
+
+        "pdas_applied": 0,
+
+        "assembly_calls_used": 134,
+
+        "elapsed_seconds": 83.22,
+
+        "reservation_state": "TERMINAL consumed",
+
+        "abaqus": 0,
+
+        "pbs": 0
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Feasibility extension ff6ecd9c and safeguard code inspection",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "extension": "Bound-violating free nodes activated and reduced system resolved, no clipping; diagnostics bound_activations, initial_violations, max_violation",
+
+        "stale_resolve_defect": "After correct_active_set changes the active set inside the bound-activation loop, violation checking continues with the previous direction without resolving for the new set",
+
+        "feasible_step_length": "alpha_max is minimum per-row bound ratio; alpha_max<=0 for outward increment at a bound or current damage outside bounds",
+
+        "safeguard": "NO_FEASIBLE_STEP raises ValueError before fallback candidate evaluation"
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Commit identity note",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "handoff_commit_sha": "529912d06",
+
+        "full_commit": "529912d06ceced703b4f781327d3179b2c0fec9c",
+
+        "terminal_record_location": "Record exists at draft commit 325a630f, not at 529912d0; successor handoffs must pin the commit actually containing each artifact"
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "CRITICAL",
+
+      "status": "OPEN_MANDATORY_DIAGNOSIS",
+
+      "title": "NO_FEASIBLE_STEP blocker identity and direction source are MISSING",
+
+      "finding": "Forward iteration 1 aborted in the safeguard prerequisite before a completed trace iteration. It is not established whether the blocking dd came from TRF primary or an internally applied feasibility-corrected PDAS candidate, nor the blocker node d, dd, lower, upper, fixed status and alpha_max.",
+
+      "required_action": "Instrumented offline replay or archived-state reconstruction identifying blocker index/state, direction source, PDAS diagnostics before safeguard, alpha_max and ratio distribution. Synthetic reproduction with alpha_max=0 at a bound and with current damage outside bounds, distinguished explicitly."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_MANDATORY_CORRECTION",
+
+      "title": "Safeguard prerequisite abort prevents alternative-direction recovery",
+
+      "finding": "A zero feasible step along the primary candidate currently raises and terminates the forward solve, even though PDAS or Cauchy alternatives might provide a feasible descent direction. Fail-closed is correct only if no eligible alternative exists.",
+
+      "required_action": "Correct prerequisite handling: NO_FEASIBLE_STEP on one candidate records that candidate ineligible and triggers bounded evaluation of PDAS/Cauchy alternatives under unchanged validator, Armijo and feasibility rules; raise only if every eligible alternative is infeasible, nonfinite or nondescent, with complete diagnostics. Do not weaken feasibility or accept outward bound steps."
+
+    },
+
+    {
+
+      "id": "F03",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN_MANDATORY_CORRECTION",
+
+      "title": "Bound-activation loop uses stale direction after exact-switch correction",
+
+      "finding": "When correct_active_set changes the set inside the feasibility loop, the next violation check uses dd from the previous solve. Final consistency/feasibility may therefore be assessed on a direction that does not correspond to the final active set.",
+
+      "required_action": "Resolve immediately after every active-set change before any violation, consistency or feasibility assessment; add synthetic test forcing exact-switch correction inside bound activation and asserting final direction corresponds to final active set."
+
+    },
+
+    {
+
+      "id": "F04",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "M1 and PDAS efficacy remain untested",
+
+      "finding": "PDAS applied zero completed iterations in _r10f and _r10g for different reasons. No forward equilibrium, checkpoint or repeated remeshing is established; 1e-10 dual-gate chain cannot start.",
+
+      "required_action": "Bounded successor only. If corrected direction still does not apply or forward combined residual does not reach 1e-10, stop and return for distinct solver-alternative ruling; no blind retry."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "What state and direction source cause alpha_max<=0 at forward iteration 1, and does correcting safeguard-prerequisite handling plus bound-loop stale resolve allow a feasible descent PDAS/Cauchy direction to apply and reach combined residual <=1e-10 at the unchanged forward target?",
+
+      "expected_numerical_result": "Instrumented blocker diagnosis, synthetic alpha_max=0 reproduction PASS, one fresh qualification PASS, then one contingent local historical-plus-forward attempt maximum 1800 seconds and 2000 assemblies, zero PBS/Abaqus, reporting PDAS applied count, blocker/alpha diagnostics, residuals and audit. Any gate failure stops with no retry.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — NO_FEASIBLE_STEP DIAGNOSIS AND CORRECTION SUCCESSOR, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, authorizing correlation HND-PREP-PARALLEL-ORCH-R10GB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. Accepted facts: qualification PASS 38/38; _r10g historical PASS; forward TRUST_REGION_FAILURE iteration 1 NO_FEASIBLE_STEP, trace 1, PDAS applied 0, assemblies 134, elapsed 83.22 s, reservation TERMINAL, 0 Abaqus/PBS, no equilibrium/checkpoint. Authorized work, in order: (1) Offline instrumented diagnosis: identify blocker node index, d, dd, lower, upper, fixed status, alpha_max, ratio distribution, direction source (TRF primary versus internally applied PDAS candidate), PDAS diagnostics before safeguard, and whether current damage was already outside bounds. Label DIRECTLY_VERIFIED, REPORTED_ONLY, INFERRED or MISSING. (2) Correct only: (a) bound-activation loop resolves immediately after every active-set change before violation/consistency/feasibility assessment; (b) safeguard NO_FEASIBLE_STEP marks that candidate ineligible and triggers bounded PDAS/Cauchy alternative evaluation under unchanged validator, Armijo and feasibility rules, raising only if all eligible alternatives are infeasible, nonfinite or nondescent with diagnostics. No feasibility weakening, no outward bound acceptance, no clipping without resolve, no masking/scaling change without evidence and separate ruling. Preserve equations, H15 semantics, bounds, line search, safeguard, validator, donor, targets and thresholds; token-off behaviour unchanged except documented safeguard-prerequisite recovery. (3) Synthetic reproduction: alpha_max=0 bound blocker, current-damage-outside-bounds distinguished, exact-switch correction inside bound activation with final-direction/final-set correspondence, alternative-direction recovery, all-alternatives-infeasible fail-closed. Static py_compile/audit only before qualification; no pytest pre-run. (4) Bind hashes in new manifest recording this authorizing correlation, fresh unique attempt identity, driver/manifest identity alignment to this correlation, offline identity preflight before reservation consumption, 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical U2=0.04625080951092959 mm, forward U2=0.04630080946092959 mm, combined gate <=1e-10, thresholds unchanged, audit/history/no-healing/rollback required. Pin each artifact to the commit actually containing it. (5) Exactly ONE fresh qualification maximum 300 seconds; FAIL stops with no physical attempt or retry. (6) Only if qualification, preflight and all gates PASS, exactly ONE local historical-plus-forward physical attempt maximum 1800 seconds and 2000 assemblies, serial only. Zero PBS/Abaqus/HPC, no second attempt, no automatic retry, no blind increment halving, no merge, no M2-M7, no next increment/remesh/restart/production use. Record times with clock source, commands, elapsed, assemblies, commit/parent, files/hashes, blocker diagnosis, qualification receipt, PDAS applied count, alpha/blocker diagnostics, historical/forward residuals separately, feasibility, H15/history, no-healing, energy, rollback and missing items. Submit directly to Muse via bridge_request.ready; do not consider operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait."
+
+}
