@@ -203,7 +203,7 @@ function Test-OwnerAuthorizedStageAB {
     }
     $bound029 = @{
         Operation = 'method_c_case3_local_stageab_20261212_029'
-        Review    = 'HND-METHODC-CASE3-029-RELEASE3-20261212-001'
+        Review    = 'HND-METHODC-CASE3-029-RELEASE4-20261212-001'
         Commit    = '80b51a31fb3e2f2ee3186640f67d358bd4563da8'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = 'A73E321263914F07F168A13DA1CAA237FC474A2302C018EED0D7FE935AF20EAE'
@@ -253,7 +253,7 @@ function Test-OwnerAuthorizedStageAB {
     }
         $bound034 = @{
         Operation = 'method_c_case3_local_stagec_20261212_034'
-        Review    = 'HND-METHODC-CASE3-034-RELEASE3-20261212-001'
+        Review    = 'HND-METHODC-CASE3-034-RELEASE4-20261212-001'
         Commit    = '3b66128e55d221e8988ba4dfe54fbd32e5a37ce7'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = '6D43400E9225871CCB5BF6AF9104E584C239DCEF976CCD949E66B1C4B9DA79DA'
@@ -263,7 +263,7 @@ function Test-OwnerAuthorizedStageAB {
     }
         $bound036 = @{
         Operation = 'method_c_case3_local_stagec_20261212_036'
-        Review    = 'HND-METHODC-CASE3-036-RELEASE3-20261212-001'
+        Review    = 'HND-METHODC-CASE3-036-RELEASE4-20261212-001'
         Commit    = '403d2845d2e368620367365c75b7c2f736db0a4a'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = '3F8E5BBB1556D1403B43841A749A266E8A722A8142E83AD5AA0932DF8BB911D1'
@@ -323,7 +323,7 @@ function Test-OwnerAuthorizedStageAB {
     }
             $bound048 = @{
         Operation = 'method_c_case3_local_stagec_20261212_048'
-        Review    = 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE3-20261212-001'
+        Review    = 'HND-METHODC-CASE3-048-TOLERANCE-CONTINUATION-RELEASE4-20261212-001'
         Commit    = 'f0d9bf9371a3861472457e7a44ddf3ee1279e368'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = 'B6B8EB6ABD8B2568401EAA1F4233F0F9E8344680CF8434398B186BA9AF53B004'
@@ -333,7 +333,7 @@ function Test-OwnerAuthorizedStageAB {
     }
             $bound049 = @{
         Operation = 'method_c_case3_local_stagec_20261212_049'
-        Review    = 'HND-METHODC-CASE3-049-FORWARD-PREDICTOR-RELEASE3-20261212-001'
+        Review    = 'HND-METHODC-CASE3-049-FORWARD-PREDICTOR-RELEASE4-20261212-001'
         Commit    = '47ac248339de8ab4abc4447fe0f277be219155dd'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = 'D17B131FC496490E9AD054FFC2DAAC48453E2ABAC06739162AC52CB099EEC765'
@@ -363,7 +363,7 @@ function Test-OwnerAuthorizedStageAB {
     }
                 $bound052 = @{
         Operation = 'method_c_case3_local_stagec_20261212_052'
-        Review    = 'HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE3-20261212-001'
+        Review    = 'HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE4-20261212-001'
         Commit    = '7c2bcf4b53f14ea6fc82c2a5f3e3776075567b5f'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
         Manifest  = '893F20DBAC1D0E86C3B04ED8B20697FC757D4913314E0DEB9A4DBE4501CCE0AB'
@@ -373,10 +373,10 @@ function Test-OwnerAuthorizedStageAB {
     }
                 $bound053 = @{
         Operation = 'method_c_case3_local_stagec_20261212_053'
-        Review    = 'HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE3-20261212-001'
-        Commit    = 'a4ba1dd13feb7d3a6e4b466adf5d2ed138a19b4a'
+        Review    = 'HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE4-20261212-001'
+        Commit    = '36ffe5a64df265714f0d64b3d1eb95317026ecb5'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
-        Manifest  = '5ED16C8F66DF111AB49FF442BC176B95CFA171C4B3A7A50307D33AC4632B4F4C'
+        Manifest  = 'D0FC1FE280BF8BE4C6138329457A8F42F8DADFC975A0A5128009CC0ADDA36174'
         Approve   = 'TO_BE_PINNED_AT_COMMIT'
         OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_053_OPTIONB.json'
         CommitField = 'corrected_package_commit'
