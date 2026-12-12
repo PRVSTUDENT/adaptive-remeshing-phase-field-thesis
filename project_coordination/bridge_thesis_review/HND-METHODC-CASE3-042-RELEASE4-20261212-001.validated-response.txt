@@ -1,0 +1,392 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-042-RELEASE4-20261212-001",
+  "task_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-AND-NUMERICAL-OBSERVABILITY",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "reviewed_commit": "5af41ef7df2aa10b5b32cae30b4495734bccbcf4",
+  "review_summary": "APPROVE Decision A for exactly one bounded, guarded local physical Operation 042-R3 diagnostic, subject to successful existing prelaunch authentication, immutable-input verification and once-only reservation. All four submitted artifact hashes independently match. The principal mathematical defect identified in RELEASE3 is corrected: the selected-model strict-decrease interval is now 0 < alpha < -2s/q, and model-invalid trial steps backtrack within the existing Armijo budget rather than prematurely terminating the direction. Deterministic forced-inexact candidate qualification, caller-owned interrupted-trial accounting, initial residual persistence and invocation-boundary accounting are implemented. The corrected package, manifest, registered definition, wrapper and owner authorization have consistent release identities. Remaining qualification and reporting limitations are disclosed below but do not justify another pre-execution solver development cycle for this bounded diagnostic. Proceed to the physical experiment. This approval does not establish physical convergence, authorize production continuation, change the convergence threshold or close Method C.",
+  "decision_separation": {
+    "A": {
+      "experiment_permission": "APPROVE",
+      "physical_attempts_authorized": 1,
+      "operation_id": "method_c_case3_local_stagec_20261212_042",
+      "release": "OP042-R3-RELEASE4",
+      "conditions": [
+        "Archive and bind this exact independent APPROVE response.",
+        "Verify applicable owner authorization, freshness and all registered release bindings.",
+        "Pass existing guarded prelaunch authentication and immutable-input checks.",
+        "Verify the once-only reservation remains unused.",
+        "Use the reviewed numerical implementation without further numerical modifications.",
+        "Execute through the existing guarded durable local execution mechanism."
+      ]
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED",
+      "status": "NOT_ESTABLISHED",
+      "reason": "No physical Operation 042-R3 result has yet been produced. Software qualification does not establish simultaneous coupled equilibrium."
+    },
+    "C": {
+      "completion": "NOT_REQUESTED",
+      "status": "OPEN",
+      "reason": "Production continuation, forward crack propagation and multiple incremental adaptive remeshing cycles remain to be demonstrated and independently accepted."
+    }
+  },
+  "evidence_verification": {
+    "inspection_method": "Direct commit-pinned GitHub repository retrieval, numerical source inspection, focused regression source inspection, release-binding inspection and independent SHA-256 computation on decoded repository file bytes.",
+    "sha256_self_test": "PASS_STANDARD_ABC_TEST_VECTOR",
+    "artifact_hashes": [
+      {
+        "repository_path": "scripts/validation/reduced_space_pdas_newton.py",
+        "computed_sha256": "BBFFD6D63CDC460F7E93FFFB1A799FA76BA70203393AB29F306F5345B4762FB9",
+        "status": "DIRECTLY_VERIFIED_MATCH"
+      },
+      {
+        "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "computed_sha256": "8CCAD8BF6B2CAFDB19F6990B84FF9D2FD10C79ECD0313B65792A8DBEED6D3392",
+        "status": "DIRECTLY_VERIFIED_MATCH"
+      },
+      {
+        "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+        "computed_sha256": "6D0FAF85F97F339795294505C7CA66F800501D8C8BC163D3A664ADE59E2D3CF3",
+        "status": "DIRECTLY_VERIFIED_MATCH"
+      },
+      {
+        "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_042.release-manifest.json",
+        "computed_sha256": "7AF3FBBEC9FFC9287813DE108F1F688AB8CA04D7D2790DDEF6833A317AB03645",
+        "status": "DIRECTLY_VERIFIED_MATCH"
+      }
+    ],
+    "binding_verification": {
+      "reviewed_release_commit": "5af41ef7df2aa10b5b32cae30b4495734bccbcf4",
+      "corrected_numerical_package": "1662fc8f878635a33764fb23c51bd908e8954fee",
+      "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+      "manifest_source_commit": "MATCH",
+      "manifest_corrected_package_commit": "MATCH",
+      "registered_operation_definition": "DIRECTLY_VERIFIED_MATCH",
+      "wrapper_corrected_package_binding": "MATCH",
+      "wrapper_manifest_hash_binding": "MATCH",
+      "manifest_environment_review_identity": "MATCH",
+      "owner_authorization_review_binding": "MATCH",
+      "owner_authorization_package_binding": "MATCH",
+      "owner_authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-042-R3-OPTIONB-004",
+      "owner_authorization_timestamp_utc": "2026-12-12T11:10:29Z",
+      "authorization_expiry_utc": "2026-12-15T23:59:59Z",
+      "owner_authorization_document": "DIRECTLY_INSPECTED",
+      "approval_response_hash": "PENDING_BINDING_OF_THIS_APPROVE_RESPONSE",
+      "provenance_label": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+      "cryptographically_authenticated_review": false,
+      "live_prelaunch_authentication": "REQUIRED_NOT_PERFORMED_BY_REVIEWER"
+    },
+    "verified_corrections": [
+      {
+        "prior_finding": "R42A3-01",
+        "status": "CLOSED_FOR_DECISION_A",
+        "evidence": "The validator computes model_alpha_bound = -2.0 * model_slope / ||Jp||^2 and separately records the minimizing alpha. The shared Armijo helper checks the model interval before actual residual assembly and backtracks model-invalid candidates. The production caller supplies the model slope and bound. The previous post-hoc termination is removed."
+      },
+      {
+        "prior_finding": "R42A3-02",
+        "status": "SUBSTANTIALLY_CLOSED",
+        "evidence": "The regression now deterministically mocks scipy.optimize.lsq_linear with status=0 and success=False, asserts status zero and inexact=True, and exercises the validator and Armijo acceptance. The model-ascent rejection regression specifically matches the selected-model ascent exception."
+      },
+      {
+        "prior_finding": "R42A3-03",
+        "status": "CLOSED_FOR_EXECUTION_ACCOUNTING",
+        "evidence": "Caller-owned trial_evidence and attempted_counter are passed into armijo_acceptance and updated live. The production exception handler charges the attempted candidate count even when the residual callback raises. Partial completed trial evidence survives."
+      },
+      {
+        "prior_finding": "R42A3-04",
+        "status": "PRODUCTION_SOURCE_VERIFIED",
+        "evidence": "Initial residual recording and atomic persistence precede nonfinite and convergence exits. The synthetic regression exercises finite and nonfinite serialization, although it mirrors rather than directly invokes the production persistence path."
+      },
+      {
+        "prior_finding": "R42A3-05",
+        "status": "CLOSED_FOR_DECISION_A",
+        "evidence": "Reserved attempts are distinguished from actual invocations. The solve counter is charged at the immediate pre-call boundary after the deadline check. The cooperative deadline predicate uses greater-than-or-equal semantics."
+      },
+      {
+        "prior_finding": "R42A3-06",
+        "status": "PHYSICAL_EXPERIMENT_REQUIRED",
+        "evidence": "Actual physical direction quality cannot be established through further inspection of synthetic qualification alone."
+      },
+      {
+        "prior_finding": "R42A3-07",
+        "status": "PRESERVED",
+        "evidence": "The physical acceptance threshold remains strictly below 1e-12. No tolerance relaxation is introduced."
+      }
+    ],
+    "mathematical_verification": {
+      "selected_model_merit": "m(alpha) = 0.5 * ||F + alpha * Jp||_2^2",
+      "selected_model_slope": "s = F^T Jp",
+      "selected_model_curvature": "q = ||Jp||_2^2",
+      "merit_difference": "alpha*s + 0.5*alpha^2*q",
+      "strict_decrease_interval": "0 < alpha < -2*s/q, for s < 0 and q > 0",
+      "minimizing_alpha": "-s/q",
+      "exact_direction_counterexample_rechecked": {
+        "condition": "Jp = -F, F != 0",
+        "strict_decrease_upper_endpoint": 2.0,
+        "minimizing_alpha": 1.0,
+        "full_step_alpha": 1.0,
+        "selected_model_merit_after_full_step": 0.0,
+        "result": "PASS_MODEL_DECREASE",
+        "qualification": "The full step remains subject to feasibility, true directional descent and actual nonlinear residual Armijo acceptance."
+      }
+    },
+    "qualification_accounting": {
+      "repository_path": "project_coordination/bridge_thesis_review/QUALIFICATION_ACCOUNTING_20261212_OP042.json",
+      "document_status": "DIRECTLY_INSPECTED",
+      "reported_final_result": "17 passed in 1.16s at 1662fc8f8",
+      "reported_intermediate_r3_runs": 3,
+      "reported_intermediate_r3_results": "16 of 17 passed in each intermediate run",
+      "reported_cumulative_qualification_batches": 8,
+      "independent_test_execution": "NOT_PERFORMED",
+      "accounting_limitation": "The accounting document counts consolidated qualification batches as invocations while separately disclosing intermediate runs. Eight must not be presented as the literal number of all executed test processes. At least fifteen historical and operation-specific executions are represented if all disclosed intermediate runs and historical counts are included; additional compilation attempts are not fully enumerated."
+    }
+  },
+  "findings": [
+    {
+      "id": "R42A4-01",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Exact full-step regression is weaker than its name",
+      "observation": "The focused regression verifies that the strict-decrease bound equals twice the model minimizer and that a positive Armijo update is accepted, but does not explicitly assert Jp=-F and alpha=1.",
+      "assessment": "The production mathematical correction is independently established from source and analytical derivation. This remaining regression limitation is nonblocking for the single diagnostic.",
+      "disposition": "Retain as a future targeted test improvement. Do not delay the approved physical experiment for another qualification-only release."
+    },
+    {
+      "id": "R42A4-02",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Selected-model ascent regression does not independently assert negative true directional slope",
+      "observation": "The revised regression constructs a feasible candidate with positive selected-model slope and specifically verifies the selected-model ascent exception. It does not separately demonstrate that this same candidate has negative true nonsmooth directional slope.",
+      "assessment": "Both production gates are independently present and fail closed. The remaining coverage limitation does not undermine the bounded diagnostic permission.",
+      "disposition": "Document the limited test coverage. No additional prelaunch solver revision is required."
+    },
+    {
+      "id": "R42A4-03",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Interrupted trial trace labels remain imperfect",
+      "observation": "The aggregate trial budget now charges the caller-owned attempted candidate count correctly. Some individual exception trace rows still label residual callback counts as attempted_trials, rather than explicitly distinguishing all candidate attempts from residual assembly calls.",
+      "assessment": "The execution budget is protected. The residual reporting ambiguity is nonblocking.",
+      "disposition": "In the terminal scientific audit, distinguish candidate attempts, residual callback attempts and completed trial rows. Do not modify the approved numerical package merely to improve these labels."
+    },
+    {
+      "id": "R42A4-04",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Initial-state persistence qualification is a mirrored serialization test",
+      "observation": "The qualification test reproduces simplified residual recording and sanitization instead of exercising the actual production save function and full residual-block schema.",
+      "assessment": "The production source itself records and saves the residual evidence before either early exit. Actual physical evidence will provide the decisive check.",
+      "disposition": "Inspect the real initial residual snapshot during Decision B. Do not require another synthetic qualification cycle before execution."
+    },
+    {
+      "id": "R42A4-05",
+      "severity": "MINOR",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "title": "Qualification batch accounting differs from literal process invocation accounting",
+      "observation": "The accounting artifact transparently discloses intermediate failed runs, but its cumulative value of eight counts consolidated batches rather than every test execution.",
+      "disposition": "Preserve the existing accounting artifact and distinguish batch counts from actual disclosed executions in the final report. If an independently enforced synthetic execution cap depends on literal invocation counts, respect that cap and obtain owner reconciliation rather than silently reclassifying executions."
+    },
+    {
+      "id": "R42A4-06",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "evidence_status": "MISSING_PHYSICAL_RESULT",
+      "title": "Physical Gauss-Newton direction quality remains unresolved",
+      "observation": "The bounded solver and acceptance implementation are sufficiently qualified for a diagnostic attempt, but neither synthetic tests nor the corrected selected-model interval guarantee an adequate direction for the physical coupled system.",
+      "required_evidence": [
+        "Actual Stage A and all nine Stage B outcomes.",
+        "Initial coupled residual and all constituent residual blocks.",
+        "Jacobian dimensions, nonzero count and residual scale.",
+        "Subproblem status, inexact classification, operator counts and elapsed time.",
+        "True directional merit slope and selected-model slope.",
+        "Feasible step limit and selected-model strict-decrease interval.",
+        "Actual accepted Armijo step and physical residual reduction.",
+        "Terminal convergence or precise numerical or work-limit classification."
+      ]
+    },
+    {
+      "id": "R42A4-07",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "evidence_status": "HISTORICAL_RESIDUAL_REPORTED_ONLY",
+      "title": "Convergence-tolerance sensitivity remains an alternative research path",
+      "observation": "The historical Operation 037 residual of approximately 9.999956e-11 would satisfy a 1e-10 absolute residual criterion. Whether that tolerance supports reliable production continuation and crack propagation remains unknown.",
+      "disposition": "Preserve the strict 1e-12 criterion for the approved experiment. If Operation 042 fails, consider a separately authorized tolerance-sensitivity investigation before another prolonged nonlinear solver development campaign.",
+      "authorization_status": "NO_THRESHOLD_RELAXATION_AUTHORIZED"
+    }
+  ],
+  "blocking_findings": {
+    "critical": 0,
+    "major": 0,
+    "remaining_prelaunch_conditions": [
+      "Exact response-hash binding.",
+      "Applicable owner authorization and freshness verification.",
+      "Actual local runtime source and immutable-input hash verification.",
+      "Unused once-only reservation.",
+      "Existing guarded execution checks."
+    ]
+  },
+  "verification_limitations": [
+    "The reported seventeen passing tests were not independently executed during this review.",
+    "The local Windows execution workspace, live reservation state and physical donor files were not directly accessible.",
+    "The owner authorization document was inspected, but the review cannot independently authenticate the human identity of its author.",
+    "The analytical full-step check is mathematical verification, not a physical simulation result.",
+    "Remaining minor regression and reporting limitations are accepted explicitly for this one bounded diagnostic, not waived for eventual scientific acceptance.",
+    "The physical UEL, constitutive residual assembly and all runtime dependencies must still pass their existing local immutable-binding checks."
+  ],
+  "preserved_numerical_contract": {
+    "historical_job": 1427568,
+    "case": 3,
+    "step": 3,
+    "donor_increment": 15,
+    "target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "target_u2_mm": 0.04625080951092959,
+    "prescribed_displacement_increment_mm": 5e-11,
+    "history_floor": "IMMUTABLE_COMMITTED_H15",
+    "diagnostic_residual_gate": "STRICTLY_BELOW_1e-12",
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "trf_max_iter": 10,
+    "lsmr_maxiter": 100,
+    "lsmr_tol": 1e-6,
+    "trf_tol": 1e-8,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_cooperative_subproblem_seconds": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "internal_soft_deadline_seconds": 1680,
+    "external_hard_deadline_seconds": 1800,
+    "uel_changes_authorized": false,
+    "constitutive_equation_changes_authorized": false,
+    "material_parameter_changes_authorized": false,
+    "load_target_changes_authorized": false,
+    "history_floor_changes_authorized": false,
+    "physical_threshold_changes_authorized": false
+  },
+  "resource_accounting": {
+    "pbs_budget_total": 142,
+    "pbs_consumed_reported": 138,
+    "pbs_remaining_arithmetic": 4,
+    "pbs_authorized_by_this_response": 0,
+    "abaqus_invocations_authorized_by_this_response": 0,
+    "local_physical_attempts_authorized_by_this_response": 1,
+    "operation_038_physical_attempts_reported": 1,
+    "operation_040_physical_attempts_reported": 1,
+    "operation_042_physical_attempts_before_launch_reported": 0,
+    "additional_synthetic_qualification_invocations_required_by_reviewer": 0,
+    "automatic_retry_authorized": false
+  },
+  "next_instruction_to_antigravity": {
+    "operation_id": "method_c_case3_local_stagec_20261212_042",
+    "descriptive_operation_id": "METHOD-C-CASE3-042-R3-GUARDED-PHYSICAL-DIAGNOSTIC",
+    "priority": "EXECUTE_APPROVED_PHYSICAL_EXPERIMENT",
+    "implementation_owner": "Command Code",
+    "objective": "Obtain actual numerical evidence from exactly one guarded physical coupled diagnostic using the corrected bounded inexact Gauss-Newton implementation at unchanged increment-16.",
+    "instruction": "Do not initiate another RELEASE5 numerical correction campaign. Archive and bind this matching APPROVE response using the existing approved response-binding procedure. Verify the reviewed numerical source hashes, registered operation definition, manifest hash, applicable owner authorization, runtime environment, immutable donor inputs and unused reservation. If every existing prelaunch gate passes, immediately execute exactly one durable local Operation 042-R3 diagnostic through the existing guarded launcher. Preserve the external watchdog, cumulative subproblem limits, atomic evidence snapshots and progress journal. Do not relax the convergence threshold or change the physical model. After terminal execution, publish the actual evidence and dispatch a separate Decision B review. If any authentication, ownership, budget, identity or reservation check fails, stop before physical execution and report the exact blocker without bypassing the gate.",
+    "inputs": {
+      "reviewed_release_commit": "5af41ef7df2aa10b5b32cae30b4495734bccbcf4",
+      "corrected_numerical_package": "1662fc8f878635a33764fb23c51bd908e8954fee",
+      "release_manifest": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_042.release-manifest.json",
+      "release_manifest_sha256": "7AF3FBBEC9FFC9287813DE108F1F688AB8CA04D7D2790DDEF6833A317AB03645",
+      "guarded_launcher": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "physical_diagnostic": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "review_correlation_id": "HND-METHODC-CASE3-042-RELEASE4-20261212-001",
+      "owner_authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-042-R3-OPTIONB-004",
+      "release_token": "OP042_AUTHENTICATED_RELEASE",
+      "expected_provenance": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW"
+    },
+    "execution_limits": {
+      "maximum_physical_attempts": 1,
+      "maximum_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_outer_iterations": 100,
+      "maximum_subproblems": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_mechanical_candidates": 512,
+      "maximum_stage_c_solves": 1,
+      "maximum_operator_evaluations_per_subproblem": 4000,
+      "maximum_cooperative_subproblem_seconds": 120,
+      "maximum_cumulative_subproblem_seconds": 1200,
+      "internal_soft_deadline_seconds": 1680,
+      "abaqus_invocations": 0,
+      "pbs_submissions": 0,
+      "automatic_retry": false,
+      "production_execution": false,
+      "additional_remeshing": false,
+      "physical_tolerance_relaxation": false,
+      "new_solver_framework": false,
+      "durable_background_execution_required": true
+    },
+    "completion_check": {
+      "matching_approval_bound": "REQUIRED",
+      "all_existing_prelaunch_gates_pass": "REQUIRED",
+      "exactly_one_physical_attempt_or_documented_prelaunch_block": "REQUIRED",
+      "stage_a_and_stage_b_evidence_preserved": "REQUIRED",
+      "initial_residual_blocks_persisted": "REQUIRED_IF_STAGE_C_REACHED",
+      "actual_subproblem_progress_and_terminal_classification": "REQUIRED_IF_SUBPROBLEM_INVOKED",
+      "true_directional_and_selected_model_descent_evidence": "REQUIRED_IF_CANDIDATE_RETURNED",
+      "actual_armijo_acceptance_evidence": "REQUIRED_IF_DIRECTION_VALIDATED",
+      "terminal_residual_and_candidate_state_evidence": "REQUIRED_WHERE_AVAILABLE",
+      "actual_walltime_and_resource_accounting": "REQUIRED",
+      "commit_pinned_terminal_evidence": "REQUIRED",
+      "separate_decision_b_review": "REQUIRED"
+    },
+    "required_terminal_evidence": [
+      "Guarded launcher result, authorization provenance and reservation record.",
+      "Stage A and Stage B qualification outcomes.",
+      "Initial residual snapshot and Jacobian metadata.",
+      "Stage C progress journal.",
+      "Subproblem durations, attempted and completed operator evaluations and cumulative work accounting.",
+      "Candidate status, feasibility and directional diagnostics.",
+      "All available Armijo trial records and accepted step information.",
+      "Final unscaled coupled residual and component residuals.",
+      "Terminal scientific status and evidence manifest.",
+      "Candidate arrays and independent physical audit inputs if a strict residual pass is obtained.",
+      "Explicit confirmation of zero new Abaqus invocations, zero PBS submissions and no automatic retry."
+    ],
+    "suggested_next_review_id": "HND-METHODC-CASE3-042-PHYSICAL-RESULT-20261212-001",
+    "terminal_decision_routing": {
+      "strict_residual_pass": "Preserve the converged candidate and dispatch Decision B for independent feasibility, irreversibility, history, equilibrium and physical consistency audits. Do not automatically proceed to production.",
+      "positive_feasible_update_without_strict_convergence": "Report actual residual reduction, accepted step, direction quality, elapsed time and remaining numerical discrepancy. Review this evidence before proposing the next operation.",
+      "subproblem_work_limit": "Preserve partial operator accounting, elapsed time, last complete residual snapshot and precise work-limit classification. Do not automatically retry.",
+      "direction_or_armijo_failure": "Preserve the actual failure evidence. Distinguish genuine physical numerical difficulty from implementation, scaling or globalization defects.",
+      "prelaunch_block": "Do not consume the physical attempt. Report the exact failed gate and applicable resume condition.",
+      "failure_after_physical_launch": "Charge the attempt once. Preserve all available evidence and request a new independent decision before another physical attempt."
+    },
+    "alternative_research_path_after_failure": {
+      "proposal": "Separately registered convergence-tolerance sensitivity investigation.",
+      "candidate_absolute_thresholds": [
+        1e-12,
+        1e-11,
+        1e-10
+      ],
+      "authorization": "NOT_AUTHORIZED_BY_THIS_RESPONSE",
+      "scientific_requirements": [
+        "Preserve the original strict baseline.",
+        "Verify residual scaling and physical units.",
+        "Compare mechanical, phase-field stationarity and projection residuals.",
+        "Assess reaction force, elastic and fracture energy, irreversibility and history consistency.",
+        "Establish meaningful forward loading and crack propagation rather than merely accepting the nearly unchanged donor state.",
+        "Obtain explicit owner authorization and separate independent experiment approval."
+      ]
+    },
+    "research_priority": "Stop extending software qualification in the absence of a demonstrated material blocker. The present release is sufficiently qualified for the single bounded physical diagnostic. Actual numerical evidence is now the highest-priority research requirement."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected bounded inexact Gauss-Newton solver can generate a feasible physical descent direction, obtain a positive accepted coupled update and satisfy the unchanged strict simultaneous residual criterion at increment-16 within the registered computational allowance.",
+    "expected_numerical_result": "Execute exactly one guarded local physical Operation 042-R3 diagnostic after successful existing prelaunch authentication. Produce durable actual initial residual evidence, bounded subproblem observations, candidate and Armijo diagnostics, and either strict convergence, a positive feasible coupled update, or a precise terminal numerical or work-limit failure. Publish commit-pinned evidence for a separate independent Decision B review.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}

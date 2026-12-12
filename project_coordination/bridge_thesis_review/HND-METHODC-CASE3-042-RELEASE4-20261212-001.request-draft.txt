@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-042-RELEASE4-20261212-001",
+  "task_id": "METHOD-C-CASE3-042-BOUNDED-INEXACT-GAUSS-NEWTON-AND-NUMERICAL-OBSERVABILITY",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "title": "Decision A RELEASE4: op042-R3 closure per RELEASE3 REJECT R42A3-01..07",
+  "commit_sha": "5af41ef7df2aa10b5b32cae30b4495734bccbcf4",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the bounded-inexact Gauss-Newton implementation with the mathematically correct selected-model strict-decrease interval returns a feasible physical descent direction or precise failure at unchanged increment-16 within 1800s.",
+    "expected_numerical_result": "Exactly one durable guarded physical diagnostic; strict <1e-12 preserved. Decision A only.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/5af41ef7df2aa10b5b32cae30b4495734bccbcf4/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "BBFFD6D63CDC460F7E93FFFB1A799FA76BA70203393AB29F306F5345B4762FB9"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/5af41ef7df2aa10b5b32cae30b4495734bccbcf4/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "8CCAD8BF6B2CAFDB19F6990B84FF9D2FD10C79ECD0313B65792A8DBEED6D3392"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/5af41ef7df2aa10b5b32cae30b4495734bccbcf4/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "6D0FAF85F97F339795294505C7CA66F800501D8C8BC163D3A664ADE59E2D3CF3"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/5af41ef7df2aa10b5b32cae30b4495734bccbcf4/project_coordination/local_execution/method_c_case3_local_stagec_20261212_042.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_042.release-manifest.json", "sha256": "7AF3FBBEC9FFC9287813DE108F1F688AB8CA04D7D2790DDEF6833A317AB03645"}
+  ],
+  "prior_review": "RELEASE3 REJECT R42A3-01..07 preserved (archived at 1662fc8f8). RELEASE 001 cancelled transaction remains ERROR, not replayed. Op038+Op040 consumed; PBS 138/142; strict 1e-12 preserved (R42A3-07 no threshold change).",
+  "results": "R3 at 1662fc8f8, RELEASE4 at 5af41ef7d, manifest 7AF3FBBE, ALL_BINDINGS_AGREE (=1662fc8f8 incl env RELEASE4). (01) Correct interval: bound=-2s/q (strict decrease), minimizer=-s/q recorded separately; model condition integrated INTO armijo_acceptance backtracking (model-invalid trials halve alpha within budget, never terminate); post-hoc termination removed. Regressions: bound==2*minimizer; full-step Armijo acceptance; artificially tiny bound forces model-invalid rows then accepts smaller valid alpha. (02) TRUE forced inexact: deterministic mock lsq_linear status=0/success=False finite candidate; asserts diag status==0 and inexact==True, then validator+Armijo; feasible positive-model-slope candidate (zero damage increments) rejected specifically by 'selected-model ascent'. (03) caller-owned trial_evidence/attempted_counter updated live; interruption test asserts counter==2 and trial-0 evidence survive callback raise. (04) initial-residual-before-exits regression (converged + nonfinite serialization). (05) invocation charged at immediate pre-call boundary; entry labels reserved vs invoked; deadline predicate >=. Consolidated: 17 passed (3 intermediate disclosed test-construction failures). Cumulative synthetic=8. Fresh owner auth 2026-12-12T11:10:29Z. Zero physical attempts.",
+  "request": "Decision A: approve/reject/insufficient for exactly one durable guarded op042-R3 physical diagnostic (1800s; <=2000 assemblies; <=100 outer; <=200 subproblems; <=1000 trials; 0 Abaqus/PBS/auto-retry) subject to binding this response + prelaunch authentication. (B) NOT_REQUESTED (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
