@@ -578,7 +578,7 @@ def deadline_expired(deadline, now=None):
 
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None,
-                      column_scaling=False, descent_safeguard=False):
+                      column_scaling=False, descent_safeguard=False, safeguard_z=None):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -716,42 +716,77 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     # selected-model descent test (ascent/nonfinite slope), build ONE
     # bounded feasible projected-gradient/Cauchy candidate from the same
     # scaled system and return it for the caller's unchanged validation.
-    _sg = {'enabled': bool(descent_safeguard), 'triggered': False}
+    _sg = {'enabled': bool(descent_safeguard), 'triggered': False,
+           'returned_direction_source': 'PRIMARY'}
+    _prim = {'model_residual_inf': float(np.max(np.abs(J @ p + F))) if F.size else 0.0,
+             'p_d_inf': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0}
     if descent_safeguard:
-        _z = d + p[nf:nf + npd] + p[nf + npd:nf + 2 * npd]
-        _ms = float(F @ (J @ p))
-        if (not np.isfinite(_ms)) or _ms >= 0.0:
-            _sg['triggered'] = True
+        _dd0 = p[nf:nf + npd]
+        _feas0 = bool(np.all(np.isfinite(p)) and np.all(np.isfinite(F))
+                      and np.all(d + _dd0 >= lower - 1e-12) and np.all(d + _dd0 <= upper + 1e-12)
+                      and np.all(np.abs(_dd0) <= delta_tr + 1e-12)
+                      and (not np.any(fx) or np.allclose(_dd0[fx], lower[fx] - d[fx], rtol=0.0, atol=1e-14)))
+        if _feas0:
+            _Jp0 = np.asarray(J @ p).ravel()
+            _ms = float(F @ _Jp0)
+            _ts = None
+            if safeguard_z is not None and np.isfinite(_ms):
+                _Jpt = _Jp0.copy()
+                _zarr = np.asarray(safeguard_z, dtype=float)
+                _Jpt[nf + npd:nf + 2 * npd] = directional_projection_deriv(
+                    _dd0, p[nf + npd:nf + 2 * npd], _zarr, lower, upper, fx)
+                _ts = float(F @ _Jpt)
             _sg['primary_selected_model_slope'] = _ms
-            if np.any(lb > 0) or np.any(ub < 0) or np.any(np.abs(dd_fix_full[fx]) > 0):
-                _sg['failure'] = 'UNSUPPORTED_ZERO_REFERENCE'
-            else:
-                _B = A_aug
-                _g = -np.asarray(_B.T @ b_aug).ravel()  # grad of 0.5||By-b||^2 at y0=0
-                _gn = float(np.linalg.norm(_g))
-                _sg['zero_feasible'] = True
-                _sg['projected_gradient_norm'] = _gn
-                if not (np.isfinite(_gn) and _gn > 0):
-                    _sg['failure'] = 'ZERO_PROJECTED_GRADIENT'
+            _sg['primary_true_slope'] = _ts
+            _descent_fail = (not np.isfinite(_ms)) or _ms >= 0.0 or (_ts is not None and ((not np.isfinite(_ts)) or _ts >= 0.0))
+            if _descent_fail:
+                _sg['triggered'] = True
+                _sg['operator_evals_before_fallback'] = int(_counter['evals'])
+                if deadline_expired(deadline):
+                    raise SubproblemWorkLimitExceeded('fallback deadline expired before construction',
+                                                      _counter_snapshot(_counter))
+                if np.any(lb > 0) or np.any(ub < 0) or np.any(np.abs(dd_fix_full[fx]) > 0):
+                    _sg['failure'] = 'UNSUPPORTED_ZERO_REFERENCE'
+                    _sg['zero_reference_feasible'] = False
                 else:
-                    _v = -_g / _gn
-                    _v = np.minimum(np.maximum(_v, lb), ub)
-                    _sc = float(_g @ _v)
-                    _Bv = np.asarray(_B @ _v).ravel()
-                    _qc = float(_Bv @ _Bv)
-                    if not (_sc < 0 and _qc > 0 and np.isfinite(_sc) and np.isfinite(_qc)):
-                        _sg['failure'] = 'CAUCHY_NOT_DESCENT'
+                    _sg['zero_reference_feasible'] = True
+                    _g = -np.asarray(_A_op.rmatvec(b_aug)).ravel()
+                    _gn = float(np.linalg.norm(_g))
+                    _sg['raw_gradient_norm'] = _gn
+                    if not (np.isfinite(_gn) and _gn > 0):
+                        _sg['failure'] = 'NONFINITE_GRADIENT' if not np.isfinite(_gn) else 'ZERO_PROJECTED_GRADIENT'
+                        _sg['projected_gradient_norm'] = 0.0
                     else:
-                        _beta = min(1.0, -_sc / _qc)
-                        _pf = p_fixed_vec.copy()
-                        _pf[keep_cols] = _D * (_beta * _v)
-                        _pf[nf:nf + npd][fx] = dd_fix_full[fx]
-                        if np.all(np.isfinite(_pf)):
-                            _sg['fallback_beta'] = float(_beta)
-                            _sg['fallback_selected_model_slope'] = float(F @ (J @ _pf))
-                            p = _pf
+                        _v = np.minimum(np.maximum(-_g / _gn, lb), ub)
+                        _sg['projected_gradient_norm'] = float(np.linalg.norm(_v))
+                        if float(np.linalg.norm(_v)) == 0.0:
+                            _sg['failure'] = 'ZERO_PROJECTED_GRADIENT'
                         else:
-                            _sg['failure'] = 'NONFINITE_FALLBACK'
+                            _sc = float(_g @ _v)
+                            _Bv = np.asarray(_A_op.matvec(_v)).ravel()
+                            _qc = float(_Bv @ _Bv)
+                            if not (_sc < 0 and _qc > 0 and np.isfinite(_sc) and np.isfinite(_qc)):
+                                _sg['failure'] = 'CAUCHY_NOT_DESCENT'
+                            else:
+                                _beta = min(1.0, -_sc / _qc)
+                                _pf = p_fixed_vec.copy()
+                                _pf[keep_cols] = _D * (_beta * _v)
+                                _pf[nf:nf + npd][fx] = dd_fix_full[fx]
+                                _fs = float(F @ np.asarray(J @ _pf).ravel())
+                                if not (np.all(np.isfinite(_pf)) and np.isfinite(_fs) and _fs < 0):
+                                    _sg['failure'] = 'FALLBACK_NOT_DESCENT'
+                                else:
+                                    _sg['fallback_beta'] = float(_beta)
+                                    _sg['fallback_selected_model_slope'] = _fs
+                                    _sg['fallback_predicted_reduction'] = float(-(_beta * _sc + 0.5 * _beta * _beta * _qc))
+                                    _sg['fallback_physical_d_inf'] = float(np.max(np.abs(_pf[nf:nf + npd]))) if npd else 0.0
+                                    _sg['returned_direction_source'] = 'CAUCHY_FALLBACK'
+                                    p = _pf
+                                if deadline_expired(deadline):
+                                    raise SubproblemWorkLimitExceeded('fallback returned after deadline',
+                                                                      _counter_snapshot(_counter))
+                    _sg['operator_evals_after_fallback'] = int(_counter['evals'])
+    _sg['primary'] = _prim
     diag = {'status': int(res.status), 'cost': float(res.cost),
             'delta_tr': float(delta_tr),
             'optimality': float(getattr(res, 'optimality', np.nan)),
@@ -760,7 +795,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             'operator_attempted': int(_counter.get('attempted', 0)),
             'operator_forward_completed': int(_counter.get('forward_completed', 0)),
             'operator_transpose_completed': int(_counter.get('transpose_completed', 0)),
-            'subproblem_seconds': float(_elapsed),
+            'subproblem_seconds': float(_time.monotonic() - _t0),
             'inexact': bool(_inexact),
             'solver_config': _cfg,
             'model_residual_inf': float(np.max(np.abs(J @ p + F))) if F.size else 0.0,

@@ -1318,7 +1318,7 @@ try:
         'OP050_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-050-FORWARD-PREDICTOR-RELEASE1-20261212-001',
         'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE4-20261212-001',
         'OP052_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE2-20261212-001',
-        'OP053_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE1-20261212-001'}
+        'OP053_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE2-20261212-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,
@@ -1554,7 +1554,8 @@ try:
                             max_solves=max(1, LIM['maximum_total_coupled_linear_solves'] - linear_solves[0]),
                             deadline=_dl47,
                             column_scaling=(STAGE_C_RELEASE_TOKEN in ('OP052_AUTHENTICATED_RELEASE', 'OP053_AUTHENTICATED_RELEASE')),
-                            descent_safeguard=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'))
+                            descent_safeguard=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
+                            safeguard_z=(_d_full[pidx] + _l_full[pidx]))
                     except Exception as _ex47:
                         _se47 = _ex47
                     _cum_subproblem_s[0] += float(time.monotonic() - _t47s)

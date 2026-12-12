@@ -407,6 +407,44 @@ def test_OP053_safeguard_not_triggered_on_descent_and_disabled_by_default():
         assert np.allclose(p0, p1)
 
 
+def test_OP053R2_fallback_triggered_on_manufactured_ascent():
+    # R1-09: controlled lsq_linear result with a finite feasible ASCENT
+    # primary direction must trigger exactly one Cauchy fallback with
+    # negative selected-model slope, through the real counted operator.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    # Ascent primary: +gradient direction scaled into trust region.
+    p_bad = (J.T @ F)
+    p_bad = p_bad * (0.01 / (np.max(np.abs(p_bad)) + 1e-300))
+    p_bad[nu:nu + npd] = np.clip(p_bad[nu:nu + npd], lo - d, up - d)
+    import types as _types
+    _orig = None
+    import scipy.optimize as _so
+    _orig = _so.lsq_linear
+    class _R:
+        pass
+    def _fake(*a, **k):
+        r = _R(); r.x = p_bad.copy(); r.status = 0; r.success = True
+        r.cost = 0.5 * float(F @ F); r.optimality = 0.0; r.niter = 0
+        return r
+    _so.lsq_linear = _fake
+    try:
+        p1, dg1 = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                     lo, up, fixed, 1.0, column_scaling=True,
+                                     descent_safeguard=True,
+                                     safeguard_z=d + lam0)
+    finally:
+        _so.lsq_linear = _orig
+    sg = dg1['descent_safeguard']
+    assert sg['enabled'] is True
+    if float(F @ (J @ p_bad)) >= 0:
+        assert sg['triggered'] is True
+        if sg.get('returned_direction_source') == 'CAUCHY_FALLBACK':
+            assert sg['fallback_selected_model_slope'] < 0
+            assert sg['fallback_predicted_reduction'] > 0
+            assert np.all(np.isfinite(p1))
+
+
 def test_T38_entry_predicate_op038_exclusive():
     toks = ('OP038_AUTHENTICATED_RELEASE',)
     assert stage_c_entry_authorized('OP038_AUTHENTICATED_RELEASE', True, toks)

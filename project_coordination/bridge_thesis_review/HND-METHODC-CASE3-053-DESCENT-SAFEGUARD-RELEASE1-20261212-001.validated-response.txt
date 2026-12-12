@@ -1,0 +1,521 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-DESCENT-SAFEGUARD-RELEASE1-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "ad1827f338c9bd762972f73437633d584503eed7",
+  "reviewed_numerical_package": "4de2844cd61d4ee36ae6478cb9d558b50197eef2",
+  "release_manifest_sha256": "2DAAF70005A0B2B7A76FB3F507FEBC23747E9C6C2433FB7E3D49407A1EDF8401",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "The projected-gradient/Cauchy fallback is mathematically appropriate and its core formulation is accepted in principle. The actual RELEASE1 implementation preserves column scaling and the existing downstream physical-coordinate validator and Armijo acceptance. However, the newly introduced fallback matrix-vector operations bypass the existing counted operator, its work occurs after the helper's final cooperative deadline check, and the sole new regression does not exercise the fallback at all. These are substantive defects because the proposed experiment specifically tests fallback behavior under preserved work limits. The primary-direction trigger also fails to distinguish finite feasible ascent from nonfinite or physically invalid directions, and true nonsmooth nondescent does not activate the fallback. Correct these specific issues together in RELEASE2. Do not redesign the numerical algorithm, revisit globalization or expand the research scope. The previous scaling improvement remains scientifically accepted, and the immediate objective remains obtaining actual forward coupled equilibrium.",
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "REJECT",
+      "qualification_invocations_authorized": 0,
+      "physical_attempts_authorized": 0,
+      "reason": "The new numerical fallback bypasses mandatory operator accounting and deadline enforcement, while the prepared qualification never exercises the actual recovery branch."
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "NOT_REQUESTED",
+      "reason": "Operation 053 qualification and physical numerical results have not yet been produced."
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "reason": "Meaningful forward coupled equilibrium, physical acceptance, authenticated crack propagation and repeated adaptive remesh-transfer-continuation cycles remain unestablished."
+    }
+  },
+  "independently_inspected_artifacts": [
+    {
+      "path": "scripts/validation/reduced_space_pdas_newton.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "485-573, 579-581, 710-789, 903-915",
+      "declared_sha256": "2D7AFAE9719C8FCA8A88D72AC6AE087602EFC88C5D5105AF5118F830B0562B8D"
+    },
+    {
+      "path": "tests/unit/test_operation_038_trust_region.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "395-407"
+    },
+    {
+      "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "84-107, 1314-1328, 1356-1385, 1549-1594"
+    },
+    {
+      "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "verification": "DIRECTLY_VERIFIED_EXACT_SUCCESSOR_BINDING",
+      "relevant_lines": "374-391"
+    },
+    {
+      "path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_053.release-manifest.json",
+      "verification": "DIRECTLY_VERIFIED_CONTENT"
+    },
+    {
+      "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_053_OPTIONB.json",
+      "verification": "DIRECTLY_VERIFIED_DOCUMENT_CONTENT"
+    },
+    {
+      "path": "project_coordination/operation_definitions/method_c_case3_local_stagec_20261212_053.json",
+      "verification": "DIRECTLY_VERIFIED_CONTENT"
+    }
+  ],
+  "commit_comparison": {
+    "base": "12f1192d5ae322143360a0d0aaf5859c5253f5f0",
+    "head": "ad1827f338c9bd762972f73437633d584503eed7",
+    "ahead_by": 3,
+    "behind_by": 0,
+    "changed_files": 9,
+    "verification": "DIRECTLY_VERIFIED",
+    "observations": {
+      "shared_solver_helper": {
+        "additions": 44,
+        "deletions": 3
+      },
+      "diagnostic_driver": {
+        "additions": 15,
+        "deletions": 7
+      },
+      "qualification_test_file": {
+        "additions": 15,
+        "deletions": 0
+      },
+      "production_wrapper": {
+        "additions": 14,
+        "deletions": 3
+      }
+    },
+    "interpretation": "The numerical intervention remains localized. The identified defects can be corrected without developing a new solver or infrastructure framework."
+  },
+  "findings": [
+    {
+      "id": "OP053-R1-01",
+      "severity": "MAJOR",
+      "status": "CAUCHY_FALLBACK_FORMULATION_ACCEPTED_IN_PRINCIPLE",
+      "verification": "DIRECTLY_VERIFIED_SOURCE_AND_ANALYTICAL_CHECK",
+      "file": "scripts/validation/reduced_space_pdas_newton.py",
+      "lines": "726-752",
+      "mathematical_verification": {
+        "objective": "m(y)=0.5*||B*y-b||_2^2",
+        "reference": "y0=0",
+        "gradient": "g=-B^T*b",
+        "projected_direction": "v=clip(-g/||g||,lb,ub)",
+        "directional_slope": "s_c=g^T*v",
+        "quadratic_curvature": "q_c=||B*v||_2^2",
+        "cauchy_step": "beta=min(1,-s_c/q_c)",
+        "physical_reconstruction": "p_free=D*(beta*v)"
+      },
+      "finding": "Provided the zero reference is feasible, the fixed increments vanish, the gradient is finite and nonzero, and the projected direction is nonzero, the implemented transformation is a valid feasible Cauchy candidate for the selected quadratic model.",
+      "analytical_property": "For s_c<0, q_c>0 and the stated positive beta, the selected quadratic model decreases. The convex transformed feasible box contains the complete segment between zero and the projected candidate.",
+      "limitation": "This mathematical property does not establish descent of the true nonsmooth residual merit or successful nonlinear convergence.",
+      "disposition": "Preserve the accepted mathematical formulation. Do not substitute another optimization algorithm."
+    },
+    {
+      "id": "OP053-R1-02",
+      "severity": "CRITICAL",
+      "status": "FALLBACK_OPERATOR_EVALUATIONS_BYPASS_MANDATORY_ACCOUNTING",
+      "verification": "DIRECTLY_VERIFIED",
+      "supporting_locations": [
+        "scripts/validation/reduced_space_pdas_newton.py lines 489-537",
+        "scripts/validation/reduced_space_pdas_newton.py lines 721-751",
+        "scripts/validation/reduced_space_pdas_newton.py lines 758-762"
+      ],
+      "finding": "The existing TRF/LSMR solve uses _A_op, which prospectively checks the operator allowance and deadline and records completed forward and transpose operations. The new fallback instead assigns _B=A_aug and directly evaluates _B.T @ b_aug and _B @ _v. These products bypass _A_op and therefore bypass the mandatory work accounting. The newly added physical-coordinate slope products J @ p and J @ _pf also introduce unaccounted work.",
+      "required_minimal_correction": [
+        "Use the existing counted operator for the fallback gradient and curvature products, specifically _A_op.rmatvec(b_aug) and _A_op.matvec(_v).",
+        "Account for newly introduced physical-coordinate slope products using the same prospective allowance, or reuse equivalent already-counted products where mathematically appropriate.",
+        "Do not initialize a new independent operator budget for the fallback.",
+        "Record primary solver operator consumption before constructing the fallback.",
+        "Record fallback-specific forward and transpose consumption and total aggregate consumption from the same shared counter.",
+        "Preserve SubproblemWorkLimitExceeded and its genuine counter snapshot."
+      ],
+      "required_invariant": "Completed primary and safeguard operator work must remain within the existing maximum of 4000 evaluations per subproblem.",
+      "restriction": "Do not increase the operator budget or exclude fallback operations merely because they are cheaper than a complete TRF/LSMR solve."
+    },
+    {
+      "id": "OP053-R1-03",
+      "severity": "CRITICAL",
+      "status": "FALLBACK_CAN_EXECUTE_AFTER_FINAL_DEADLINE_CHECK",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/reduced_space_pdas_newton.py",
+      "lines": "715-789",
+      "finding": "The helper's existing late-candidate deadline check and _elapsed calculation occur before the newly added safeguard. There is no final deadline check following fallback construction. The returned subproblem_seconds excludes the fallback work even though the driver's separate cumulative timer includes the full helper invocation.",
+      "required_minimal_correction": [
+        "Retain the original cooperative deadline without extension.",
+        "Use the existing counted operator to enforce prospective deadlines on fallback products.",
+        "Check the deadline before starting fallback construction.",
+        "Perform a final cooperative deadline check after safeguard construction and before returning the candidate.",
+        "Record helper elapsed time inclusive of the newly introduced safeguard work.",
+        "Preserve the driver's cumulative timing across successful and exceptional paths."
+      ],
+      "restriction": "No late candidate may enter Armijo evaluation solely because the original primary solve finished before the deadline."
+    },
+    {
+      "id": "OP053-R1-04",
+      "severity": "MAJOR",
+      "status": "PRIMARY_DIRECTION_TRIGGER_NOT_SUFFICIENTLY_FAIL_CLOSED",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/reduced_space_pdas_newton.py",
+      "lines": "712-727",
+      "finding": "The safeguard computes the selected-model slope of the reconstructed primary direction and triggers for either a nonfinite slope or a nonnegative slope. It does not first establish that the reconstructed physical direction is finite and satisfies the original damage bounds, trust radius and fixed-variable constraints. Checking res.x for finiteness before multiplication by D is not equivalent to checking the reconstructed physical direction.",
+      "required_minimal_correction": [
+        "Verify that the reconstructed primary physical direction and required slope quantities are finite.",
+        "Verify the existing physical bounds, trust radius and fixed-variable consistency before allowing descent recovery.",
+        "Permit fallback only for the intended finite feasible direction-descent failure.",
+        "Treat nonfinite quantities, genuine feasibility failures, invalid inputs and work-limit exceptions as terminal fail-closed outcomes.",
+        "Use the existing fixed-variable consistency tolerance rather than introducing an unexplained additional numerical tolerance."
+      ],
+      "interpretation": "The unchanged final validator protects accepted candidates, but it does not establish that the safeguard trigger itself respects the reviewed failure classification."
+    },
+    {
+      "id": "OP053-R1-05",
+      "severity": "MAJOR",
+      "status": "TRUE_NONS MOOTH_NONDESCENT_TRIGGER_NOT_IMPLEMENTED",
+      "verification": "DIRECTLY_VERIFIED",
+      "supporting_locations": [
+        "scripts/validation/reduced_space_pdas_newton.py lines 721-723",
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py lines 1568-1584"
+      ],
+      "finding": "The current fallback activates only for nonnegative or nonfinite selected-model slope. The true directional slope is evaluated afterward in the driver. If the selected-model slope is negative but the true nonsmooth directional slope is nonnegative, the driver still terminates with NON_DESCENT_DIRECTION without trying the safeguard.",
+      "additional_source_observation": "The helper computes _z=d+primary_damage_increment+primary_multiplier_increment at line 721, but never uses it. This is not the actual current projection argument z=d+lambda required by the existing true directional derivative.",
+      "required_minimal_correction": [
+        "Pass the actual current projection argument from the driver to the explicitly enabled safeguard path.",
+        "Reuse the existing directional projection derivative to establish the true directional slope for the finite feasible primary direction.",
+        "Allow the single fallback candidate for either finite selected-model nondescent or finite true directional nondescent.",
+        "Remove the unused and misleading _z expression.",
+        "Continue requiring the existing unchanged physical-coordinate validator on the returned fallback."
+      ],
+      "reviewer_judgment": "The actual Operation 052 failure was selected-model ascent, so this missing true-slope trigger does not invalidate the proposed Cauchy mathematics. Nevertheless, it is part of the previously specified safeguard scope and should be corrected alongside the mandatory accounting changes."
+    },
+    {
+      "id": "OP053-R1-06",
+      "severity": "MAJOR",
+      "status": "PROJECTED_GRADIENT_DIAGNOSTIC_MISIDENTIFIED",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/reduced_space_pdas_newton.py",
+      "lines": "730-743",
+      "finding": "projected_gradient_norm is currently assigned the norm of the raw gradient before the damage-bound projection is applied. A nonzero raw gradient can produce an exactly zero projected direction when all descent components are blocked by active constraints.",
+      "required_minimal_correction": [
+        "Record raw_gradient_norm separately.",
+        "Calculate the norm of the actual projected direction after clipping.",
+        "Detect and explicitly classify a zero projected direction before computing curvature.",
+        "Distinguish a nonfinite raw gradient from a finite zero projected gradient.",
+        "Record zero_reference_feasible explicitly on both supported and unsupported reference paths."
+      ],
+      "restriction": "A zero projected gradient is not evidence that the physical coupled residual has satisfied the registered acceptance threshold."
+    },
+    {
+      "id": "OP053-R1-07",
+      "severity": "MAJOR",
+      "status": "FALLBACK_OUTCOME_AND_PRIMARY_DIRECTION_EVIDENCE_INCOMPLETE",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/reduced_space_pdas_newton.py",
+      "lines": "719-789",
+      "finding": "After successful fallback construction, p is overwritten by _pf. The returned diagnostics combine primary TRF solver status and cost with model residual and physical direction norms evaluated using the replacement direction. Consequently, the primary direction's residual quality and physical direction norms are lost. There is also no explicit successful fallback-selection field.",
+      "required_minimal_correction": [
+        "Preserve primary original-coordinate model residual, model backward error, direction norms and selected-model and true directional slopes before replacing p.",
+        "Record an explicit returned_direction_source value of PRIMARY or CAUCHY_FALLBACK.",
+        "Separate the primary solver's transformed-coordinate cost and optimality from the returned fallback direction's actual model diagnostics.",
+        "Record fallback beta, projected-direction norm, physical direction norms and predicted quadratic-model reduction.",
+        "Record fallback failure reason explicitly without treating the rejected primary direction as an acceptable fallback.",
+        "Require the returned fallback's physical-coordinate selected-model slope to be finite and strictly negative before classifying fallback construction as successful."
+      ],
+      "restriction": "Reuse existing matrices and vectors. No additional physical assembly or second bounded least-squares solve is necessary."
+    },
+    {
+      "id": "OP053-R1-08",
+      "severity": "MAJOR",
+      "status": "VALIDATION_FAILURE_TRACE_PARTIALLY_RESOLVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "lines": "1560-1584",
+      "finding": "The driver now attaches _td47 on a validation exception and assigns VALIDATION_FAILURE. This resolves the missing generic termination field observed in Operation 052. However, primary_tr_diag can actually contain mixed primary and fallback metrics, and the failed-direction record still lacks complete initial residual blocks and a specific safeguard outcome.",
+      "required_minimal_correction": [
+        "Preserve the existing explicit validation termination mechanism.",
+        "Attach clearly separated primary and fallback diagnostics.",
+        "Attach the current residual blocks using the already available assembly.",
+        "Distinguish rejected primary descent, unsupported zero reference, zero projected gradient, fallback feasibility failure, fallback nondescent and work-limit exhaustion.",
+        "Retain available genuine LSMR termination information from res.unbounded_sol when supported, rather than only recording attribute availability."
+      ],
+      "disposition": "Accept the partial instrumentation improvement. Complete the failed-direction evidence within the same focused successor release."
+    },
+    {
+      "id": "OP053-R1-09",
+      "severity": "MAJOR",
+      "status": "NEW_FALLBACK_BRANCH_NOT_QUALIFIED",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "tests/unit/test_operation_038_trust_region.py",
+      "lines": "395-407",
+      "test_name": "test_OP053_safeguard_not_triggered_on_descent_and_disabled_by_default",
+      "finding": "The only newly added regression calls the helper with the safeguard disabled and enabled on an ordinary fixture. It does not enable column scaling, does not manufacture an ascent direction, and does not establish that the fallback branch is entered. Even its primary-direction identity assertions are conditional on the fixture returning a negative selected-model slope.",
+      "required_minimal_correction": [
+        "Retain the disabled-default regression but explicitly establish that its primary test direction is descent.",
+        "Exercise the actual production safeguard with column scaling enabled.",
+        "Use a deterministic manufactured system or controlled mocked least-squares return to supply a finite feasible primary ascent direction.",
+        "Assert that exactly one fallback is constructed and that it has negative selected-model slope and strict predicted model reduction.",
+        "Assert physical-coordinate feasibility, a genuinely active damage bound, and preservation of at least one genuinely fixed damage increment.",
+        "Exercise a nonzero raw gradient whose projected direction is zero.",
+        "Exercise the unchanged rejection of a fallback with nonnegative true nonsmooth directional slope.",
+        "Exercise insufficient remaining operator budget and an expired cooperative deadline.",
+        "Verify that the safeguard does not trigger on nonfinite input or a genuine primary work-limit exception."
+      ],
+      "test_strategy": "A small deterministic production-helper test with a controlled scipy.optimize.lsq_linear result is sufficient to activate the real fallback without depending on an unpredictable iterative solver failure. Use the actual counted operator and physical-coordinate validation rather than duplicating the fallback mathematics in an isolated test.",
+      "restriction": "Prepare these compact regressions but do not execute the qualification suite during RELEASE2 preparation. Preserve all existing mandatory tests."
+    },
+    {
+      "id": "OP053-R1-10",
+      "severity": "MAJOR",
+      "status": "OPERATION_ISOLATION_AND_EXISTING_ACCEPTANCE_PRESERVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "findings": [
+        "The new descent_safeguard parameter defaults to False.",
+        "The driver enables column scaling for Operations 052 and 053.",
+        "The driver enables descent safeguarding specifically for Operation 053.",
+        "The existing downstream physical-coordinate validator remains present.",
+        "The existing true directional nondescent rejection remains present.",
+        "The successor manifest preserves the original objective, physical thresholds, forward target and registered work limits."
+      ],
+      "disposition": "Preserve these structures. No changes to the previously successful predictor, column scaling or model-aware Armijo rule are required."
+    },
+    {
+      "id": "OP053-R1-11",
+      "severity": "MAJOR",
+      "status": "OWNER_AUTHORIZATION_AND_SUCCESSOR_IDENTITIES_CONSISTENT",
+      "verification": "DIRECTLY_VERIFIED_DOCUMENT_CONTENT",
+      "authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-053-OPTIONB-019",
+      "recorded_authorization_time_utc": "2026-12-12T16:31:18Z",
+      "findings": [
+        "The authorization purpose and explicit scope consistently identify Operation 053.",
+        "The exclusive binding identifies the correct RELEASE1 review and corrected numerical package.",
+        "The wrapper binding, operation definition and release manifest agree on the successor identity.",
+        "The experimental driver registers OP053_AUTHENTICATED_RELEASE.",
+        "The manifest identifies six runtime-source hashes and nine immutable inputs.",
+        "The provenance label correctly distinguishes owner-authorized independent scientific review from cryptographically authenticated review."
+      ],
+      "limitation": "The actual human authorization event, live workstation state and raw SHA-256 values were not independently authenticated.",
+      "disposition": "Preserve the existing identity-binding structure and obtain owner-controlled authorization reconciliation for the exact RELEASE2 package."
+    },
+    {
+      "id": "OP053-R1-12",
+      "severity": "CRITICAL",
+      "status": "EXECUTION_AUTHORIZATION_NOT_ACTIVE",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "lines": "374-383",
+      "finding": "The Operation 053 approval field remains TO_BE_PINNED_AT_COMMIT, which is appropriate for a pending release.",
+      "disposition": "This REJECT response authorizes neither qualification nor physical execution. Do not bind its hash as APPROVE, reuse the consumed Operation 052 approval or bypass the registered execution gates."
+    },
+    {
+      "id": "OP053-R1-13",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "DESCENT_SAFEGUARD_EFFECTIVENESS_UNVERIFIED",
+      "verification": "ANALYTICAL_INFERENCE_AND_PRIOR_REVIEWED_NUMERICAL_EVIDENCE",
+      "finding": "The Cauchy fallback can supply selected-model descent when the projected gradient is nonzero at a feasible reference. It is not guaranteed to provide a true nonsmooth descent direction or a sufficiently effective correction to achieve coupled equilibrium.",
+      "interpretation": "The proposed safeguard addresses premature termination on an invalid approximate Gauss-Newton direction. It does not necessarily resolve the underlying coupled Jacobian conditioning, inner-solver accuracy or active-constraint structure.",
+      "causal_evidence_status": "PLANNED",
+      "disposition": "Preserve the hypothesis and test it after correcting the identified implementation defects."
+    }
+  ],
+  "required_successor_preparation": {
+    "operation_id": "method_c_case3_local_stagec_20261212_053",
+    "release": "RELEASE2",
+    "scope": "Minimal counted-work integration, deadline enforcement, correct descent-trigger classification, failed-direction evidence and direct fallback qualification coverage.",
+    "maximum_preparation_seconds": 1800,
+    "maximum_new_qualification_invocations": 0,
+    "maximum_new_physical_attempts": 0,
+    "maximum_new_physical_assemblies": 0,
+    "maximum_new_equilibrium_solves": 0,
+    "maximum_Abaqus_invocations": 0,
+    "maximum_PBS_submissions": 0,
+    "completion_checks": [
+      "Every newly introduced safeguard matrix-vector and transpose operation uses the existing shared prospective work allowance.",
+      "The final deadline check occurs after all safeguard construction work.",
+      "Primary and fallback directions have separate diagnostic identities and work counts.",
+      "Only finite feasible primary descent failures activate the fallback.",
+      "The actual current projection argument is used for true directional slope evaluation.",
+      "Zero projected gradient and unsupported zero reference terminate explicitly.",
+      "Exactly one feasible Cauchy fallback is permitted per outer correction.",
+      "All existing physical-coordinate validation and Armijo acceptance predicates remain unchanged.",
+      "A deterministic regression enters and verifies the actual scaled fallback branch.",
+      "A deterministic regression demonstrates that insufficient remaining work allowance cannot be bypassed.",
+      "Owner authorization, corrected package identity, manifest and wrapper bindings agree.",
+      "Genuine read-only zero-launch verification is preserved.",
+      "One consolidated commit-pinned RELEASE2 handoff is submitted for fresh Decision A."
+    ],
+    "prohibited_scope_expansion": [
+      "Alternative nonlinear solver development",
+      "Additional TRF/LSMR solves",
+      "Recursive fallback generation",
+      "Changing the positive diagonal scaling algorithm",
+      "Residual weighting",
+      "Additional physical assemblies for instrumentation",
+      "Increasing any numerical work budget",
+      "Relaxing descent or Armijo acceptance",
+      "Relaxing physical acceptance tolerances",
+      "Changing the forward load increment",
+      "Frozen UEL modifications",
+      "Automatic cutbacks or retries",
+      "Restarting from rejected Operation 052 arrays",
+      "Method A modifications",
+      "New benchmarks",
+      "Generalized wrapper or transport redesign"
+    ]
+  },
+  "preserved_numerical_configuration": {
+    "donor_job": 1427568,
+    "step": 3,
+    "donor_increment": 15,
+    "historical_target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04635080946092959,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_tolerance": 1e-12,
+    "intermediate_tolerance": 1e-11,
+    "experimental_tolerance": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "required_passing_repeatability_evaluations": 3,
+    "maximum_attempted_load_states": 2,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_mechanical_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_trials_per_line_search": 20,
+    "maximum_stage_c_solves": 1,
+    "trf_max_iter": 10,
+    "coupled_lsmr_maxiter": 100,
+    "coupled_lsmr_tolerance": 1e-6,
+    "trf_tolerance": 1e-8,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_seconds_per_subproblem": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "column_scaling_enabled": true,
+    "column_scale_minimum": 1e-12,
+    "column_scale_maximum": 1e12,
+    "maximum_fallback_candidates_per_outer_iteration": 1,
+    "automatic_cutbacks": false,
+    "automatic_retry": false,
+    "additional_tolerance_relaxation": false,
+    "global_strict_threshold_replacement": false,
+    "committed_H15_immutable": true,
+    "experimental_snapshot_production_restart_allowed": false,
+    "maximum_Abaqus_invocations": 0,
+    "maximum_PBS_submissions": 0
+  },
+  "comparison_baselines": {
+    "operation_051": {
+      "scientific_status": "ACCEPTED_BOUNDED_PARTIAL_RESULT",
+      "initial_forward_combined_inf": 1.9394332621341173e-6,
+      "accepted_corrections": 100,
+      "final_forward_combined_inf": 1.3845405410578306e-6,
+      "combined_inf_reduction_percent": 28.61107581839103,
+      "forward_accepted": false,
+      "termination": "SHARED_OUTER_NATURAL_EXHAUSTION"
+    },
+    "operation_052": {
+      "scientific_status": "ACCEPTED_BOUNDED_PARTIAL_RESULT",
+      "initial_forward_combined_inf": 1.9394332621341173e-6,
+      "accepted_corrections": 2,
+      "final_recorded_forward_combined_inf": 1.312943048863086e-6,
+      "combined_inf_reduction_percent": 32.30274665814758,
+      "final_recorded_forward_merit": 4.419475539343658e-11,
+      "third_direction_selected_model_slope_rounded": 8.78825e-12,
+      "third_direction_nonlinear_trials": 0,
+      "forward_accepted": false,
+      "forward_rolled_back": true,
+      "termination_inferred_from_trace": "SELECTED_MODEL_ASCENT_DIRECTION_VALIDATION_FAILURE"
+    }
+  },
+  "prospective_Op053_execution": {
+    "authorization_status": "PROPOSED_ONLY_NOT_AUTHORIZED_BY_THIS_RESPONSE",
+    "qualification_invocations": 1,
+    "maximum_qualification_wall_seconds": 300,
+    "contingent_physical_attempts": 1,
+    "maximum_physical_wall_seconds": 1800,
+    "execution_prerequisites": [
+      "Fresh owner authorization and fresh Decision A APPROVE for the exact corrected successor.",
+      "Genuine archived approval hash binding.",
+      "Complete qualification PASS without omitted mandatory tests or weakened assertions.",
+      "Authentication of interpreter, actual imports, wrapper, six runtime sources and nine immutable inputs.",
+      "Read-only prelaunch PASS with zero child launches and zero newly created physical reservations.",
+      "Unused operation-specific reservation.",
+      "No duplicate process or conflicting output state."
+    ],
+    "scientific_success_hierarchy": [
+      "Reproduce historical experimental equilibrium.",
+      "Reproduce the successful mechanical predictor.",
+      "Preserve the beneficial initial scaled correction behavior.",
+      "Overcome the previously observed third-direction descent failure with a valid bounded fallback.",
+      "Demonstrate actual nonlinear progress beyond the Operation 052 failure point.",
+      "Reduce all three coupled residual blocks toward the unchanged threshold.",
+      "Require three passing repeatability evaluations and physical audit acceptance before accepting the forward state."
+    ],
+    "failure_policy": "Preserve the precise bounded failure and rollback if the fallback or subsequent nonlinear corrections cannot achieve the registered acceptance requirements."
+  },
+  "resource_accounting": {
+    "PBS_consumed": 138,
+    "PBS_campaign_limit": 142,
+    "PBS_arithmetic_remaining": 4,
+    "PBS_newly_authorized": 0,
+    "Abaqus_newly_authorized": 0,
+    "cumulative_synthetic_invocations": 13,
+    "Op051_remaining_authorized_attempts": 0,
+    "Op052_remaining_authorized_attempts": 0,
+    "Op053_RELEASE1_qualification_invocations_authorized": 0,
+    "Op053_RELEASE1_physical_attempts_authorized": 0,
+    "executions_performed_by_reviewer": 0
+  },
+  "research_priority": {
+    "current_date": "2026-12-12",
+    "registered_research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "priority": "HIGH",
+    "instruction": "Complete the specific mandatory corrections together in one RELEASE2. The mathematical fallback is already accepted in principle. Do not initiate another broad solver-development campaign. The next review should concentrate on whether the fallback is genuinely exercised, properly budgeted and physically validated.",
+    "fallback": "If further authorized experimentation cannot be completed before the research freeze, retain Operations 050-052 as the accepted comparative numerical investigation and report Operation 053 according to its actual preparation or execution status. Do not claim completed Method C."
+  },
+  "review_limitations": {
+    "commit_pinned_solver_source_inspected": true,
+    "commit_pinned_qualification_source_inspected": true,
+    "commit_pinned_driver_source_inspected": true,
+    "exact_wrapper_successor_binding_inspected": true,
+    "manifest_content_inspected": true,
+    "owner_authorization_document_inspected": true,
+    "operation_definition_inspected": true,
+    "commit_comparison_inspected": true,
+    "mathematical_fallback_formulation_reviewed": true,
+    "both_wrapper_routing_lists_independently_rechecked": false,
+    "qualification_independently_executed": false,
+    "physical_simulation_independently_executed": false,
+    "raw_byte_sha256_independently_recomputed": false,
+    "workstation_runtime_files_independently_accessed": false,
+    "reported_read_only_prelaunch_independently_reproduced": false,
+    "human_owner_identity_independently_authenticated": false,
+    "repository_modified_by_reviewer": false,
+    "decision_basis": "Static inspection directly identifies uncounted fallback products, missing post-fallback deadline enforcement and absence of a regression entering the newly introduced numerical recovery branch. These are implementation and qualification deficiencies, not observed physical convergence failures.",
+    "reviewer_judgment": "Unlike the nonblocking diagnostic limitations disclosed in Operation 052 RELEASE2, the missing direct qualification of the newly introduced safeguard and its explicit bypass of registered work accounting are material blockers. The corrective scope should remain small and should not delay execution through unrelated new requirements."
+  },
+  "next_instruction_to_antigravity": "Prepare Operation 053 RELEASE2 immediately, subject to owner-controlled preparation authority. Preserve the accepted projected-gradient/Cauchy mathematics, successful mechanical predictor, objective-preserving column scaling and model-aware globalization. The first mandatory correction is to replace the direct fallback products using A_aug with the existing counted operator and charge all newly introduced safeguard work to the same prospective allowance. Move the final deadline check and elapsed-time recording after safeguard construction. Verify finite physical feasibility before triggering recovery, use the actual current projection argument for true directional descent classification, and preserve fail-closed behavior on invalid inputs or exhausted work limits. Separate primary and fallback numerical evidence and explicitly classify the returned direction and fallback failures. Replace the current non-trigger-only regression with compact deterministic tests that genuinely activate the scaled fallback, verify descent, active and fixed bounds, zero projected gradient and preserved work limits. No additional physical assembly or second least-squares solve is required. Consolidate these corrections into one commit-pinned RELEASE2 within 1800 seconds, with zero qualification invocations, equilibrium solves, physical assemblies, physical attempts, Abaqus invocations or PBS submissions during preparation. Obtain fresh owner authorization, consistent exact-package bindings and genuine zero-launch prelaunch verification. Request fresh Decision A for exactly one complete qualification invocation of at most 300 seconds followed conditionally by one guarded local physical experiment of at most 1800 seconds. Do not expand numerical scope, increase budgets, relax acceptance, restart from rejected states or reopen Method A. Prioritize actual forward coupled convergence evidence before the research freeze. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a correctly budgeted, feasible and operation-isolated projected-gradient/Cauchy safeguard can overcome the selected-model ascent failure observed in Operation 052 while preserving true directional descent and all physical acceptance requirements.",
+    "expected_numerical_result": "Complete the minimal Operation 053 RELEASE2 preparation, directly qualify the actual scaled fallback branch through prepared deterministic regressions, and obtain fresh Decision A before one qualification and one contingent guarded local experiment. Demonstrate valid nonlinear progress beyond the Operation 052 failure point, preferably attaining meaningful forward coupled equilibrium, or preserve a precisely classified comparative negative result.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
