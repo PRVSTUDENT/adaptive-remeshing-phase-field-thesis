@@ -1,0 +1,19 @@
+{
+  "record_type": "OP053_RELEASE10K_QUALIFICATION_RESULT",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "numerical_package_commit": "a2815ce2a1cec964eb513866a2bfe4ba1fb6743c",
+  "bindings_commit": "dd0e0ae6b",
+  "decision_b_approve_sha256": "ACC4AF691C919D2B82C98A7EB521E4439EA3833B581205837CB353411E7F5EE5",
+  "command": "python -m pytest tests/unit/test_operation_047_tolerance_gate.py tests/unit/test_operation_047_integration.py tests/unit/test_operation_038_trust_region.py -q",
+  "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+  "result": "1 failed, 40 passed in 2.23s",
+  "failed_test": "test_OP053R10_exact_line_search_selects_best_feasible",
+  "failure_detail": "assert m_e <= m_b failed: exact scan merit 7.2058041749896935 > backtracking 7.2051163034855366. Exact scan accepted (ok_e True implied by reaching assert) and respects bounds, but its coarse grid (20 pts from 0.05hi..hi) missed the model-minimizer alpha that backtracking starts from (0.5*bound). Test expectation (exact <= backtracking merit) is stronger than the implemented grid guarantees. No code changed after run.",
+  "exit_code": 1,
+  "invocations_consumed": 1,
+  "recorded_at_utc": "2026-12-12T21:18:00Z",
+  "conditions": "Exact-search successor fresh qualification per Decision B ACC4AF69. Physical NOT executed (FAIL gate). Zero assemblies/Abaqus/PBS.",
+  "physical_attempt_executed": false,
+  "abaqus": 0,
+  "pbs": 0
+}
