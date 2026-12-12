@@ -1,0 +1,33 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE3-20261212-001",
+  "task_id": "METHOD-C-CASE3-047-ISOLATED-TOLERANCE-CONTINUATION-EXECUTABLE-RELEASE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "title": "Decision A RELEASE3: Op047 completion (pre-loop branch, full scatter, monotonic bounds, correction+audit)",
+  "commit_sha": "2498db5b56f4d0be16b76f4df8f24498c8614304",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the completed isolated continuation (actual load, correct blocks, qualified correction, separated audit) yields a physically consistent accepted state at historical+forward targets or a precise bounded failure.",
+    "expected_numerical_result": "Exactly one durable guarded attempt iff approved and qualification separately authorized+passed; strict outcome separate. Decision A only.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/2498db5b56f4d0be16b76f4df8f24498c8614304/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "7FD5D544C2A1AB1C19DCF35CE8E0560B4A0C295B84C98FE638451E11C0D49E72"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/2498db5b56f4d0be16b76f4df8f24498c8614304/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "2F9B4F021A3ADC11FC350B712112D74EECD7F71E46268815839919D6042E3879"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/2498db5b56f4d0be16b76f4df8f24498c8614304/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "91C09D4D022F080163BD8900317687B0AD57CB0FB01114FB40D7CC534D17E7EF"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/2498db5b56f4d0be16b76f4df8f24498c8614304/project_coordination/local_execution/method_c_case3_local_stagec_20261212_047.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_047.release-manifest.json", "sha256": "6CBE8331867F24F03297552A9636F30C689835FB954C0E29E68063E961679C7C"}
+  ],
+  "prior_review": "RELEASE2 REJECT R47R2-01..16 preserved. RELEASE1/2 authorizations preserved, not reused. PBS 138/142; op047 reservation unused; cumulative synthetic=8 with 0 op047 invocations executed.",
+  "results": "Completion at dae91a0d6, bindings 2498db5b5 (manifest 6CBE8331, ALL_BINDINGS_AGREE, 9 immutable). R47R2 closures: full-node scatter_full_state (shape-checked, noncontiguous pidx) + reconstruct_load_state_checked (disjointness enforced, prescribed verified in returned array passed directly to assembler); advance_lower_bound = min(U,max(Lprev,d)) monotonic; experimental branch BEFORE strict loop (early 1e-10 pass bypasses direction; otherwise qualified trust_region_step+validator+Armijo with experimental history/bounds at actual load, prospective cumulative allowance, shared budgets via common guarded _assemble_exp47); sequential prerequisite gating + complete snapshot rollback; separated experimental audit record (RF recomputed, energies via existing audit path where strict-pass-gated, external_work.evidence_complete remains False honestly); durable per-repeat journaling with evidence attached pre-loop; consistent increment policy (historical 5e-11 special, forward 9.999995e-5). Tests import ACTUAL helpers: correct combined contract [Ru[free],Rd,phi], projection 0.1, disjoint two-target reconstruction + overlap rejection, scatter + monotonic bounds. Qualification NOT yet executed (0 invocations) — separately authorized single invocation registered; executor will not launch physical attempt before it passes. Fresh owner auth 2026-12-12T13:17:30Z for RELEASE3 scope.",
+  "request": "Decision A: approve/reject/insufficient for exactly one Op047 RELEASE3 physical attempt (after separately authorized qualification passes). (B) NOT_REQUESTED (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

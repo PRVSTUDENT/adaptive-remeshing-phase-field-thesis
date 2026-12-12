@@ -1337,9 +1337,11 @@ try:
     # hardcoded historical/cancelled correlation.
     _entry42 = {
         'event': 'stage_c_entry',
-        'operation_id': 'method_c_case3_local_stagec_20261212_042',
+        'operation_id': ('method_c_case3_local_stagec_20261212_047' if EXP_TOL_ENABLED
+                         else 'method_c_case3_local_stagec_20261212_042'),
         'review_id': os.environ.get('MODE1_REVIEW_HANDOFF_ID', ''),
-        'attempt_id': 'method_c_case3_local_stagec_20261212_042',
+        'attempt_id': ('method_c_case3_local_stagec_20261212_047' if EXP_TOL_ENABLED
+                       else 'method_c_case3_local_stagec_20261212_042'),
         'release_token': STAGE_C_RELEASE_TOKEN,
         'accepted_release_tokens': list(STAGE_C_ACCEPTED_TOKENS),
         'launch_elapsed_seconds': float(time.monotonic() - start_wall)}
@@ -1347,6 +1349,10 @@ try:
     append_progress(_entry42)
     save()
 
+    # R47R3-02: shared counters initialized ONCE before either path and
+    # never reset between experimental states or branches.
+    total_trials = 0
+    total_trials47 = [0]
     # ---- Operation 047 RELEASE3: experimental branch BEFORE strict loop ----
     # R47R2-05/06: after strict Stage A/B, evaluate the experimental
     # criterion first; invoke qualified Gauss-Newton only if needed.
@@ -1417,15 +1423,20 @@ try:
                 # experimental history/bounds (R47R2-06). Reuses production
                 # trust_region_step/validator/Armijo mathematics unchanged.
                 _corr_pass47 = False
+                _state47['correction_trace'] = []
                 for _cit in range(1, 21):
+                    # R47R3-05: fixed-row classification recomputed from
+                    # CURRENT experimental bounds each iteration.
+                    _fixed47 = np.abs(upper - _exp_lb_red) <= IMMUTABLE['near_equality_classification_tolerance']
                     _rJ = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
                                           _exp_hq, _exp_ht, True)
-                    _F47 = _r5[0] if False else _rJ[0]
+                    _F47 = _rJ[0]
                     _J47 = _rJ[1].tocsc()
                     if float(np.max(np.abs(_F47))) < EXP_THR:
                         _corr_pass47 = True
                         break
                     if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
+                        _state47['correction_trace'].append({'iteration': _cit, 'event': 'linear_solve_limit'})
                         break
                     _rem47, _dl47 = prospective_subproblem_allowance(
                         _cum_subproblem_s[0],
@@ -1433,27 +1444,40 @@ try:
                         float(_cfg42['max_subproblem_wall_seconds']),
                         time.monotonic(), _soft_deadline)
                     if _dl47 is None:
+                        _state47['correction_trace'].append({'iteration': _cit, 'event': 'cumulative_subproblem_limit'})
                         break
                     linear_solves[0] += 1
                     _t47s = time.monotonic()
+                    _p47v = None; _td47 = None; _se47 = None
                     try:
                         _p47v, _td47 = trust_region_step(
                             _J47, _F47, _d_full[pidx],
                             np.full(npd, -np.inf), np.full(npd, np.inf),
-                            _exp_lb_red, upper, fixed, float(out.get('trust_region_delta', 0.05)),
+                            _exp_lb_red, upper, _fixed47, float(out.get('trust_region_delta', 0.05)),
                             max_solves=max(1, LIM['maximum_total_coupled_linear_solves'] - linear_solves[0]),
                             deadline=_dl47)
-                    except Exception:
-                        _cum_subproblem_s[0] += float(time.monotonic() - _t47s)
-                        break
+                    except Exception as _ex47:
+                        _se47 = _ex47
                     _cum_subproblem_s[0] += float(time.monotonic() - _t47s)
+                    if _se47 is not None:
+                        _state47['correction_trace'].append({
+                            'iteration': _cit, 'event': 'trust_region_failure',
+                            'detail': repr(_se47),
+                            'counter_snapshot': getattr(_se47, 'counter_snapshot', {})})
+                        break
                     try:
                         _vd47 = validate_trust_region_direction(
                             _p47v, _F47, _J47,
-                            _d_full[pidx] + _l_full[pidx], _exp_lb_red, upper, fixed, _d_full[pidx])
-                    except Exception:
+                            _d_full[pidx] + _l_full[pidx], _exp_lb_red, upper, _fixed47, _d_full[pidx])
+                    except Exception as _ve47:
+                        _state47['correction_trace'].append({
+                            'iteration': _cit, 'event': 'validation_failure', 'detail': repr(_ve47)})
                         break
                     if _vd47['directional_merit_slope'] >= 0.0:
+                        _state47['correction_trace'].append({
+                            'iteration': _cit, 'event': 'nondescent',
+                            'slope': _vd47['directional_merit_slope'],
+                            'tr_diag': _td47})
                         break
                     def _resid47(_xt, _hq=_exp_hq, _ht=_exp_ht, _lb=_exp_lb_full,
                                  _ut=_u_full, _dt=_d_full, _lt=_l_full):
@@ -1463,12 +1487,24 @@ try:
                         _rr = _assemble_exp47(_uu47, _dd47, _ll47, _lb, _hq, _ht, False)
                         return _rr[0]
                     _x47 = np.concatenate([_u_full.ravel()[free], _d_full[pidx], _l_full[pidx]])
+                    _rem_trials47 = int(LIM['maximum_total_backtracking_trials']) - int(total_trials47[0])
+                    _allowed47 = max(0, min(int(LIM['maximum_backtracking_trials_per_iteration']), _rem_trials47))
+                    if _allowed47 <= 0:
+                        _state47['correction_trace'].append({'iteration': _cit, 'event': 'trial_budget_exhausted'})
+                        break
+                    _ev47 = []; _cnt47 = [0]
                     _acc47, _alp47, _Fa47, _ma47, _tr47 = armijo_acceptance(
                         _resid47, _x47, _F47, _p47v, float(_vd47['directional_merit_slope']),
-                        _exp_lb_red, upper, fixed, nf, max_trials=20,
+                        _exp_lb_red, upper, _fixed47, nf, max_trials=_allowed47,
                         model_slope=float(_vd47['selected_model_slope']),
-                        model_alpha_bound=float(_vd47['selected_model_decrease_alpha_bound']))
-                    total_trials += len(_tr47)
+                        model_alpha_bound=float(_vd47['selected_model_decrease_alpha_bound']),
+                        trial_evidence=_ev47, attempted_counter=_cnt47)
+                    total_trials47[0] += int(_cnt47[0])
+                    _state47['correction_trace'].append({
+                        'iteration': _cit, 'accepted': bool(_acc47), 'alpha': float(_alp47),
+                        'tr_diag': _td47, 'directional_slope': float(_vd47['directional_merit_slope']),
+                        'selected_model_slope': float(_vd47['selected_model_slope']),
+                        'trials': _tr47, 'attempted_candidates': int(_cnt47[0])})
                     if not _acc47:
                         break
                     _x47 = _x47 + _alp47 * _p47v
@@ -1480,19 +1516,78 @@ try:
                     if _p47(_c5, EXP_THR):
                         _corr_pass47 = True
                         break
+                # R47R3-04: FINAL candidate repeatability (3 identical-state
+                # evaluations, recomputed classifications) before acceptance.
+                if _corr_pass47:
+                    _final_reps47 = []
+                    for _frep in range(EXP_REPEAT_COUNT):
+                        _rF = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
+                                              _exp_hq, _exp_ht, False)
+                        _cF = _c47(_rF[0], _rF[2], _rF[3], _rF[4], free)
+                        _final_reps47.append({'repeat': _frep, 'residuals': _cF,
+                                               'classifications': _tol47(_cF, (THR, EXP_THR_INTERMEDIATE, EXP_THR))})
+                    _state47['final_candidate_repeats'] = _final_reps47
+                    _state47['strict_pass_1e-12'] = bool(all(_p47(r['residuals'], THR) for r in _final_reps47))
+                    _corr_pass47 = bool(all(_p47(r['residuals'], EXP_THR) for r in _final_reps47))
                 _state47['correction_applied'] = bool(_corr_pass47)
                 _exp_pass47 = bool(_corr_pass47)
                 _state47['experimental_pass_1e-10'] = _exp_pass47
             if _exp_pass47:
                 # Separated experimental physical audit BEFORE advancing
-                # history/bounds (R47R2-07): RF + energies via existing
-                # audit function; completeness honestly False for work.
+                # history/bounds (R47R2-07/R47R3-06): RF + existing
+                # seven-residual audit on the ACTUAL candidate. Energy
+                # completeness honestly False (endpoint estimate only).
                 _rA = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
                                       _exp_hq, _exp_ht, False)
                 _rf2_47 = sum(float(_rA[2][2 * ix[n] + 1]) for n in nsets['N_UPPER_HOLE'])
                 _state47['reaction_force_sum_kN'] = float(_rf2_47)
-                _state47['physical_audit_status'] = 'EXPERIMENTAL_PHYSICAL_AUDIT_RECORDED'
+                _state47['candidate_reassembled_residuals'] = _c47(_rA[0], _rA[2], _rA[3], _rA[4], free)
+                try:
+                    _rf47 = {int(n): (0.0, 0.0) for n in nids}
+                    for _n47 in nsets['N_LOWER_HOLE']:
+                        _rf47[int(_n47)] = (float(_rA[2][2 * ix[_n47]]), float(_rA[2][2 * ix[_n47] + 1]))
+                    for _n47 in nsets['N_UPPER_HOLE']:
+                        _rf47[int(_n47)] = (float(_rA[2][2 * ix[_n47]]), 0.0)
+                    _rf47[int(nsets['N_RP'][0])] = (0.0, float(_rf2_47))
+                    _hnew47 = {}
+                    for _i47, _e47 in enumerate(mod['q_eids']):
+                        for _g47 in range(1, 5):
+                            _hnew47[(int(_e47), _g47)] = float(_exp_hq[_i47, _g47 - 1])
+                    for _i47, _e47 in enumerate(mod['t_eids']):
+                        _hnew47[(int(_e47), 1)] = float(_exp_ht[_i47])
+                    _ud47 = {n: _u_full[ix[n]].tolist() for n in nids}
+                    _ddm47 = {n: float(_d_full[ix[n]]) for n in mod['phase_nids']}
+                    _ldm47 = {n: float(_l_full[ix[n]]) for n in mod['phase_nids']}
+                    _lbd47 = {n: float(_exp_lb_full[ix[n]]) for n in mod['phase_nids']}
+                    _prev47 = {int(n): float(_d_full[ix[n]]) for n in mod['phase_nids']}
+                    _ubd47 = {int(nids[i]): float(upper[j]) for j, i in enumerate(pidx)}
+                    _a47 = v.sl.audit_full_geometry_case3_increment(
+                        nodes, quads, tris, nsets, v.pr.PROPS_MAT, _ud47, _rf47,
+                        _ddm47, _ldm47, _hnew47, _lbd47, _ubd47,
+                        d_prev_by_nid=_prev47, pen_c=1.0)
+                    _state47['seven_residuals'] = qa.compact_7res(_a47)
+                    _state47['audit_pass'] = bool(_a47.get('pass', False))
+                    _state47['physical_elastic_energy_kNmm'] = float(_a47['e_elas_kNmm']) if 'e_elas_kNmm' in _a47 else None
+                    _state47['physical_fracture_energy_kNmm'] = float(_a47['e_frac_kNmm']) if 'e_frac_kNmm' in _a47 else None
+                except Exception as _ae47:
+                    _state47['seven_residuals'] = {'error': repr(_ae47)}
+                    _state47['audit_pass'] = False
+                _state47['physical_audit_status'] = (
+                    'EXPERIMENTAL_PHYSICAL_AUDIT_PASS' if _state47.get('audit_pass')
+                    else 'EXPERIMENTAL_PHYSICAL_AUDIT_INCOMPLETE')
                 _state47['external_work_evidence_complete'] = False
+                if not _state47.get('audit_pass'):
+                    # R47R3-06: incomplete/failed audit does NOT advance
+                    # history/bounds as a physically accepted state.
+                    _state47['accepted'] = False
+                    _state47['rolled_back'] = True
+                    _exp_hq, _exp_ht, _exp_lb_red, _exp_lb_full, _exp_x = _snap
+                    _prev_ok47 = False
+                    append_progress({'event': 'experimental_load_state', 'load_state': _lname,
+                                     'experimental_pass_1e-10': _exp_pass47,
+                                     'physical_audit_status': _state47['physical_audit_status']})
+                    save()
+                    continue
                 # Advance experimental lifecycle (monotonic recurrence).
                 _nhq, _nht = gf._update_h_trial(mod, _u_full, _exp_hq, _exp_ht)
                 _exp_hq = np.maximum(_exp_hq, _nhq); _exp_ht = np.maximum(_exp_ht, _nht)
@@ -1519,13 +1614,14 @@ try:
             and _exp['load_states'][-1].get('accepted')) else 'EXPERIMENTAL_PRECHECK_RECORDED')
 
     # ================= STAGE C: bounded Gauss-Newton coupled Newton (active path) =================
+    # R47R3-03: mutually exclusive with the experimental branch above.
     x = x0v.copy()
     seen_states = set()
-    total_trials = 0
     stagnation = 0
     newton_status = 'ITERATION_LIMIT'
     xfin = x.copy()
-    for it in range(1, LIM['maximum_coupled_newton_iterations'] + 1):
+    _strict_loop_range = range(0) if EXP_TOL_ENABLED else range(1, LIM['maximum_coupled_newton_iterations'] + 1)
+    for it in _strict_loop_range:
         if time.monotonic() >= wall_deadline:
             newton_status = 'WALL_LIMIT'; out['status'] = 'FAIL_EXECUTION_LIMIT'; break
         if time.monotonic() >= _soft_deadline:
