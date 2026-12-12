@@ -743,8 +743,11 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
         _Kdu = _Jc[nf:nf + npd, :nf]; _Kdd = _Jc[nf:nf + npd, nf:nf + npd]
         _Ru = np.asarray(F[:nf], dtype=float)
         _Rd_raw = np.asarray(F[nf:nf + npd], dtype=float) - _lam0
-        _act_lo = np.asarray(_z0 <= lower, dtype=bool) & ~fx
-        _act_up = np.asarray(_z0 >= upper, dtype=bool) & ~fx
+        # RELEASE10 corrected (Decision B F01): STRICT membership only
+        # (z<lower / z>upper); exact switches (z==bound) start INACTIVE,
+        # matching production initial_active_membership semantics.
+        _act_lo = np.asarray(_z0 < lower, dtype=bool) & ~fx
+        _act_up = np.asarray(_z0 > upper, dtype=bool) & ~fx
         _act_idx = np.flatnonzero(_act_lo | _act_up | fx)
         _ddA = prescribed_damage_increments(d, lower, upper, _act_lo, _act_up, fx)
         _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)

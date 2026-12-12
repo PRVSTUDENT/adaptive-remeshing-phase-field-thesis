@@ -512,9 +512,21 @@ def test_OP053R10_pdas_direction_descent_and_equivalence():
     assert dg_on['pdas_direction']['enabled'] is True
     assert dg_on['pdas_direction']['applied'] is True
     assert np.all(np.isfinite(p_on))
-    # Dense equivalence: full system residual Jp + F small relative to F.
+    # Full-system equivalence (Decision B F02): mechanical + stationarity
+    # rows Jp+F ~ 0; projection rows via true directional derivative ~ 0.
+    from scripts.validation.reduced_space_pdas_newton import (
+        directional_projection_deriv, exact_switch_consistency)
     r = np.asarray(J @ p_on).ravel() + F
-    assert np.max(np.abs(r)) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
+    assert np.max(np.abs(r[:2 * npd])) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
+    _dd = p_on[nu:nu + npd]; _dl = p_on[nu + npd:nu + 2 * npd]
+    _proj = directional_projection_deriv(_dd, _dl, d + lam0, lo, up, fixed)
+    assert np.max(np.abs(F[2 * npd:] + _proj)) <= 1e-8 * max(1.0, float(np.max(np.abs(F))))
+    # Exact-switch indices 0,1 (z at bounds, lambda 0) must NOT be prescribed
+    # active: negative control against blanket activation (F01).
+    assert dg_on['pdas_direction']['active_count'] == 0
+    assert np.allclose(_dl, -lam0)  # inactive: dlam = -lambda
+    _cons, _bad = exact_switch_consistency(_dd, _dl, d + lam0, lo, up, fixed, np.array([], dtype=int))
+    assert _cons
     vd = validate_trust_region_direction(p_on, F, J, d + lam0, lo, up, fixed, d)
     assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
 
