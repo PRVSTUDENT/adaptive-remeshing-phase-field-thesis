@@ -487,7 +487,10 @@ def test_OP053R4_fallback_budget_and_deadline_fail_closed(monkeypatch):
         _op053_fallback_call(monkeypatch, deadline=1010.0, on_primary_return=_advance)
     assert _called['primary'] is True
     assert 'returned after cooperative deadline' in str(_ei2.value)
-    assert _ei2.value.counter_snapshot['completed'] == 0
+    # Op053 RELEASE7: the accepted helper completes one counted
+    # _J_op.matvec(p) primary product before the final deadline check
+    # raises, so completed==1 is correct (RELEASE6 ==0 was the defect).
+    assert _ei2.value.counter_snapshot['completed'] == 1
     with pytest.raises(SubproblemWorkLimitExceeded):
         _op053_fallback_call(monkeypatch, deadline=_t.monotonic() - 1.0)
 
