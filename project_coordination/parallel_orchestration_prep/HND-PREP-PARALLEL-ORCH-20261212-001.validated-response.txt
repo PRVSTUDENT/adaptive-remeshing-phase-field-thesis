@@ -1,0 +1,271 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "APPROVE the parallel orchestration preparation as a specification artifact only. Verified commit c0548d87 on a separate branch, five added files, all three supplied artifact SHA256 values recomputed exactly, dual 1e-10 gate state machine with rollback-diagnose-review fail transitions and no invalid-commit path, per-cycle record schema, M2 checklist and M3-M4/contingency/HPC plans. Mock-test PASS establishes software behaviour only. No M2-M7 execution, merge, PBS, Abaqus, HPC, assembly or qualification consumption is authorized by this review. Critical read-only reconciliation in the preparation record changes the scientific position: the identity-aligned _r10f attempt is TERMINAL with historical PASS but forward SHARED_OUTER_NATURAL_EXHAUSTION, 100 trace entries, 67 Cauchy fallbacks, 433 assemblies, 553.2 s, forward last blocks identical to RELEASE9, and PDAS applied entries 0. Qualification PASS therefore did not translate into applied PDAS directions in the physical path; mechanism is MISSING, specifically descent/safeguard rejection versus inactive PDAS branch versus driver wiring. M1 is not established. Next operation is bounded offline diagnosis of PDAS non-application in _r10f plus preparation of scientifically distinct solver alternatives for review; no new physical attempt or HPC execution until the mechanism is identified, reproduced synthetically, corrected and independently ruled on.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "m1_forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false,
+
+    "pdas_applied_in_r10f": 0
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_PREPARATION_AND_OFFLINE_DIAGNOSIS_ONLY",
+
+      "preparation_specification_approved": true,
+
+      "merge_authorized": false,
+
+      "m2_m7_execution_authorized": false,
+
+      "offline_r10f_pdas_nonapplication_diagnosis_authorized": true,
+
+      "solver_alternative_preparation_authorized": true,
+
+      "new_physical_attempts_authorized": 0,
+
+      "qualification_executions_authorized": 0,
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "hpc_execution_authorized": false,
+
+      "automatic_retry_authorized": false
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "preparation_results_accepted_as_scientific_evidence": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "Parallel orchestration preparation commit",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "c0548d87d04336d24230782822165336d45c3528",
+
+      "parent_commit": "a8730e305fdcfa3c1bb3f6544d40a8202d40a5d0",
+
+      "observations": {
+
+        "files_added": 5,
+
+        "insertions": 315,
+
+        "cycle_orchestration_sha256": "28FF690DCEE65DBF26B1CCE736F051D5DA124B2470471653F960238F4F230274",
+
+        "preparation_record_sha256": "8E749A095F6102F9B750F9E975199453DD04144F02F98BB62AD308CE49289CBC",
+
+        "mock_test_sha256": "E2B75FE5CD98EED3C6D438816E5EC8261421D4110C09798F322B0348ED486903",
+
+        "sha256_match_supplied": true
+
+      }
+
+    },
+
+    {
+
+      "artifact": "cycle_orchestration.py inspection",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "gate": "R_combined=max(R_u,R_d,R_proj)<=1e-10 applied at forward gate and re-equilibration gate",
+
+        "audit_flags_in_gate": ["feasible", "h15_preserved", "no_healing", "repeatability_pass"],
+
+        "commit_path": "COMMIT reachable only after forward gate, re-equilibration gate and audit callable pass; exceptions transition to ROLLBACK, DIAGNOSE, REVIEW with committed=False",
+
+        "record_schema": "Cycle index, load, mesh, hashes, transfer id, residuals, corrections, fallbacks, assemblies, Newton iterations, walltimes, CPUs, force/energy continuity, no-healing, H15, crack tip, transitions, committed flag",
+
+        "physics_calls": "None in module; all steps injected callables"
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Read-only _r10f reconciliation in PREPARATION_RECORD.md",
+
+      "verification_status": "REPORTED_ONLY",
+
+      "observations": {
+
+        "reservation": "_r10f TERMINAL 2026-12-12T20:40:32Z",
+
+        "historical": "Physical audit PASS; mech 1.27e-14, stationarity 1.83e-12, phi 1.0e-10",
+
+        "forward": "SHARED_OUTER_NATURAL_EXHAUSTION, trace 100, Cauchy fallback 67, PDAS applied entries 0",
+
+        "diagnostic": "Assemblies 433, coupled solves 100, backtracks 100, elapsed 553.2 s",
+
+        "forward_last_blocks": "mech 4.79e-8, phase 4.16e-7, proj 4.16e-7, identical to RELEASE9 last blocks",
+
+        "mechanism": "MISSING: descent rejection versus inactive branch not yet distinguished"
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "CRITICAL",
+
+      "status": "OPEN_MANDATORY_DIAGNOSIS",
+
+      "title": "PDAS was never applied in the physical _r10f attempt",
+
+      "finding": "The physical trajectory reproduced RELEASE9 exactly in last residual blocks, Cauchy fallback count and assembly count, with PDAS applied entries 0. The experiment therefore did not test the PDAS direction physically, regardless of synthetic qualification PASS. Repeating a physical attempt without identifying why PDAS never applied would waste the next reservation.",
+
+      "required_action": "Offline diagnosis only: trace driver flag propagation for pdas_direction and pdas_lam, token gating, safeguard/descent rejection reasons, validator slopes for PDAS candidates, active-set/correction diagnostics, and every branch that can discard the PDAS vector in favour of TRF/Cauchy. Classify each of the 100 forward iterations by PDAS enabled, computed, consistent, feasible, descent-accepted or rejected with reason. Reproduce the rejection mechanism in a synthetic test using recorded state/residual structure before proposing any correction."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN",
+
+      "title": "Orchestration gate should explicitly include force and energy continuity",
+
+      "finding": "The state machine gate checks feasibility, H15, no-healing and repeatability, with force/energy continuity present only as record fields and a separate audit callable. Production wiring could therefore pass both residual gates while force/energy audit semantics remain implicit.",
+
+      "required_action": "Before production wiring, make force continuity, energy continuity and checkpoint-hash verification explicit named audit flags required by the commit path, and reject non-finite or negative residual inputs explicitly. Preparation branch only; no merge or execution in this scope."
+
+    },
+
+    {
+
+      "id": "F03",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN",
+
+      "title": "M1 remains unestablished and milestone dates are targets only",
+
+      "finding": "Historical PASS plus forward exhaustion is not a forward equilibrium or checkpoint. M2-M4 cannot start from _r10f. December 13-15 milestones remain planning targets, not evidence.",
+
+      "required_action": "Keep master OPEN. Prioritize PDAS non-application diagnosis and distinct solver-alternative preparation over sensitivity studies, tolerance tightening or repeated physical attempts."
+
+    },
+
+    {
+
+      "id": "F04",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "Whether PDAS direction itself resolves stagnation remains untested",
+
+      "finding": "Because PDAS applied zero times, _r10f neither confirms nor refutes the PDAS numerical strategy. It refutes only the assumption that qualification PASS implies physical application.",
+
+      "required_action": "Do not abandon or endorse PDAS on _r10f evidence. Decide after mechanism diagnosis: wiring/safeguard correction with synthetic reproduction, or scientifically distinct alternatives prepared for concurrent qualification under separate authorization."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "Why did the corrected PDAS direction apply zero times in the _r10f physical attempt, reproducing the RELEASE9 trajectory, and which bounded correction or scientifically distinct solver alternative should be qualified next?",
+
+      "expected_numerical_result": "Offline diagnosis classifying all 100 forward iterations by PDAS enabled/computed/consistent/feasible/descent-accepted/rejected with reasons, synthetic reproduction of the non-application mechanism, explicit force/energy/hash audit-gate hardening in the preparation branch, and a ranked solver-alternative preparation package for independent review. Zero physical attempts, assemblies, Abaqus, PBS or HPC execution.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — R10F PDAS NON-APPLICATION DIAGNOSIS, OFFLINE ONLY. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, correlation HND-PREP-PARALLEL-ORCH-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. Preparation specification APPROVED as artifact only; merge and M2-M7 execution NOT authorized. Critical fact to diagnose: _r10f TERMINAL, historical PASS, forward SHARED_OUTER_NATURAL_EXHAUSTION, trace 100, Cauchy fallback 67, assemblies 433, elapsed 553.2 s, forward last blocks mech 4.79e-8 / phase 4.16e-7 / proj 4.16e-7 identical to RELEASE9, PDAS applied entries 0, mechanism MISSING. Authorized work: (1) Read-only trace and code-path diagnosis of PDAS non-application: driver flag propagation for pdas_direction/pdas_lam, release-token gating, identity predicates, safeguard and descent-test order, validator slopes for PDAS candidates, active-set/correction/feasibility diagnostics, and every branch discarding PDAS in favour of TRF/Cauchy. Classify all 100 forward iterations as PDAS disabled, not computed, inconsistent, infeasible, descent-rejected, safeguard-replaced or applied, with counts and first-occurrence evidence. Label every claim DIRECTLY_VERIFIED, REPORTED_ONLY, INFERRED or MISSING. (2) Reproduce the identified mechanism in a synthetic/mock test that fails for the same reason and would pass only after the proposed correction; do not consume the dedicated qualification and do not run physical assemblies. (3) Harden the preparation orchestration branch only: explicit force-continuity, energy-continuity and checkpoint-hash audit flags required before COMMIT, explicit rejection of non-finite/negative residuals, mock tests updated. No merge. (4) Prepare ranked solver-alternative package for independent review without executing it: wiring/safeguard correction if mechanism is application failure; sparse direct reduced-system comparison on identical states; block-preconditioned/Schur coupled Newton; active-set staggered/alternate-minimization with acceleration and line-search globalization preserving registered H15 equations; continuation only if instability/limit point is established. For each, state exact scope, qualification matrix, bounded budget, concurrency independence, HPC/CPU proposal labelled unverified, and stop conditions. Prohibitions: zero new physical attempts, zero assemblies, zero Abaqus, zero PBS, zero HPC execution, zero qualification consumption, no retry, no increment-halving campaign, no threshold/target/donor/UEL/validator relaxation, no thesis/Method A/other-case work, no merge of preparation branch. Record branch, commit/parent SHA, files changed and hashes, commands, exact start/end times with clock source, model used, iteration classification table, synthetic reproduction result and missing evidence. Submit handoff, verification and final work directly to Muse via bridge_request.ready for independent review; do not consider the operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait for the independent review decision."
+
+}
