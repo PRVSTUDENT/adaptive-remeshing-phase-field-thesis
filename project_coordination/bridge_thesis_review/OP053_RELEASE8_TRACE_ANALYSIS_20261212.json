@@ -1,0 +1,33 @@
+{
+  "record": "OP053_RELEASE8_TRACE_ANALYSIS",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "source": "methodc-local-97f8c363f/results/validation/stagec_20261212_053/increment16_1427568_consistent_coupled_newton_r3.json",
+  "correction_to_terminal_record": "correction_applied=false denotes final convergence+repeatability acceptance (driver line ~1707), NOT zero accepted nonlinear corrections. Forward state accepted 100/100 corrections.",
+  "forward_state": {
+    "target_u2_mm": 0.04635080946092959,
+    "trace_entries": 100,
+    "accepted_entries": 100,
+    "safeguard_triggered": 76,
+    "direction_sources": {"PRIMARY": 24, "CAUCHY_FALLBACK": 76},
+    "alpha_min": 4.97e-07,
+    "alpha_max": 1.0,
+    "initial_merit_first": 6.643e-11,
+    "initial_merit_last": 1.876e-11,
+    "initial_l2_first": 1.153e-05,
+    "initial_l2_last": 6.125e-06,
+    "initial_inf_first": 1.939e-06,
+    "initial_inf_last": 8.137e-07,
+    "last_residuals_before": {"mechanical_inf": 9.69e-08, "phase_stationarity_inf": 8.13e-07, "projection_inf": 8.14e-07, "combined_inf": 8.14e-07},
+    "last20_behavior": "initial_inf pinned ~1e-6 (rounded) / merit creeping down ~1e-13 per iter; alphas alternate ~1.0 and ~1e-4..1e-6; projection_inf dominates and stalls near 8.1e-07, far above experimental 1e-10 gate",
+    "mechanical_predictor": "MECHANICALLY_EQUILIBRATED in 2 iters (mech inf 2.53e-02 -> 6.7e-15)"
+  },
+  "historical_state": {
+    "target_u2_mm": 0.04625080951092959,
+    "experimental_pass_1e-10": true,
+    "strict_pass_1e-12": false,
+    "physical_audit": "PASS"
+  },
+  "interpretation": "Valid nonlinear descent operates every iteration (100% acceptance, safeguard rescues 76%), merit decreases monotonically but extremely slowly in the tail; bottleneck is the projection_inf ~8e-07 plateau, not mechanical equilibrium (predictor equilibrated) and not Armijo rejection. This matches Decision B: do not blindly raise iteration budget; halve the forward increment to 5e-5 mm (U2=0.04630080946092959) from the committed donor as the single bounded successor proposal.",
+  "execution_during_analysis": "none (no solve, no qualification)",
+  "accounting": {"pbs": "138/142", "master_goal_status": "OPEN"}
+}

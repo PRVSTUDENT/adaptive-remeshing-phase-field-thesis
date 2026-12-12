@@ -1,0 +1,512 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-053-RELEASE8-DECISIONB-20261212-001",
+  "task_id": "METHOD-C-CASE3-053-SCALED-DESCENT-SAFEGUARD",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "eed71b925ea977f3bcf0b0a65bf03807701a0d88",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "APPROVE RELEASE8 as a bounded partial scientific result only. Historical experimental equilibrium and its physical audit are recorded as passing. Meaningful forward coupled equilibrium remains unresolved. Unlike RELEASE7, RELEASE8 actually executed the physical experiment. However, the terminal summary contains a significant interpretation error: correction_applied=false does not establish that no individual nonlinear corrections were accepted. Independent source inspection confirms that this flag represents final experimental convergence and repeatability acceptance, not the number of accepted nonlinear iterations. The SHARED_OUTER_NATURAL_EXHAUSTION termination and 100 reported backtracking trials strongly suggest that individual corrections may have been accepted throughout the iteration budget. The complete correction trace must establish this before deciding the next numerical intervention. The user has now explicitly prioritized completing all adaptive remeshing steps of Case 3 at the existing experimental 1e-10 tolerance before undertaking stricter convergence or optimization. Adopt this demonstration-first strategy immediately.",
+  "decision_separation": {
+    "A": {
+      "status": "NOT_APPROVED",
+      "new_physical_attempts_authorized": 0,
+      "new_qualification_invocations_authorized": 0,
+      "new_abaqus_invocations_authorized": 0,
+      "new_pbs_submissions_authorized": 0,
+      "automatic_retry_authorized": false,
+      "reason": "The RELEASE8 physical authorization has been consumed. The existing terminal summary is insufficient to select and authorize another numerical experiment. A bounded analysis of the already generated correction trace is required before one fresh Decision A."
+    },
+    "B": {
+      "status": "APPROVE",
+      "acceptance_scope": "BOUNDED_PARTIAL_RESULT_ONLY",
+      "historical_experimental_equilibrium": "RECORDED_PASS",
+      "historical_physical_audit": "RECORDED_PASS",
+      "strict_coupled_equilibrium": false,
+      "forward_coupled_equilibrium": false,
+      "forward_crack_propagation": false,
+      "descent_safeguard_effectiveness": "INSUFFICIENT_DETAILED_EVIDENCE",
+      "production_restart_accepted": false,
+      "reason": "The experiment reproduced the previously established historical experimental equilibrium and preserved the committed history. It did not establish an accepted forward load state. Detailed residual and safeguard trajectories have not yet been independently inspected."
+    },
+    "C": {
+      "status": "NOT_REQUESTED",
+      "completion_accepted": false,
+      "master_goal_status": "OPEN",
+      "reason": "The complete Case 3 adaptive remeshing sequence, forward crack propagation and multiple independently validated remesh-transfer-continuation cycles have not been demonstrated."
+    }
+  },
+  "evidence": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "terminal_record": {
+      "status": "DIRECTLY_VERIFIED_REPOSITORY_RECORD",
+      "commit": "eed71b925ea977f3bcf0b0a65bf03807701a0d88",
+      "path": "project_coordination/bridge_thesis_review/OP053_RELEASE8_TERMINAL_RECORD_20261212.json",
+      "git_blob_sha": "62cba29ee8eb40705800f8b293505b827ec3a2b6",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/eed71b925ea977f3bcf0b0a65bf03807701a0d88/project_coordination/bridge_thesis_review/OP053_RELEASE8_TERMINAL_RECORD_20261212.json"
+    },
+    "execution": {
+      "status": "DIRECTLY_VERIFIED_REPOSITORY_RECORD_RUNTIME_REPORTED_ONLY",
+      "physical_attempt_executed": true,
+      "process_exit_code": 0,
+      "controller_duration_seconds": 468.26,
+      "diagnostic_elapsed_seconds": 464.68,
+      "cpu_seconds": 460.03,
+      "assembly_calls": 433,
+      "coupled_linear_solves": 100,
+      "backtracking_trials": 100,
+      "scientific_status": "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS",
+      "controller_failure_reason": "EVIDENCE_STATUS_NONPASSING",
+      "expected_scientific_status": "EXPERIMENTAL_FORWARD_TARGET_REACHED",
+      "reservation_state": "TERMINAL",
+      "qualification_repetitions": 0,
+      "additional_abaqus_invocations": 0,
+      "additional_pbs_submissions": 0
+    },
+    "historical_state": {
+      "status": "RECORDED_PASS",
+      "target_u2_mm": 0.04625080951092959,
+      "experimental_threshold": 1e-10,
+      "experimental_pass": true,
+      "strict_threshold": 1e-12,
+      "strict_pass": false,
+      "physical_audit_pass": true,
+      "signed_damage_change_min": 0.0,
+      "signed_damage_change_max": 1.88e-12,
+      "signed_history_change_min": 0.0,
+      "signed_history_change_max": 1.49e-7,
+      "phase_lower_violation": 0.0,
+      "phase_upper_violation": 0.0,
+      "committed_H15_immutable": true,
+      "committed_H15_immutable_final": true,
+      "external_work_evidence_complete": false
+    },
+    "forward_state": {
+      "status": "REJECTED_TERMINAL_LOAD_STATE",
+      "target_u2_mm": 0.04635080946092959,
+      "termination_mechanism": "SHARED_OUTER_NATURAL_EXHAUSTION",
+      "correction_applied": false,
+      "experimental_pass_1e-10": false,
+      "strict_pass_1e-12": false,
+      "forward_crack_propagation_established": false,
+      "individual_accepted_nonlinear_correction_count": "NOT_ESTABLISHED_BY_TERMINAL_SUMMARY",
+      "terminal_forward_combined_residual": "MISSING_FROM_INSPECTED_TERMINAL_RECORD",
+      "terminal_forward_merit": "MISSING_FROM_INSPECTED_TERMINAL_RECORD",
+      "fallback_trigger_count": "MISSING_FROM_INSPECTED_TERMINAL_RECORD",
+      "fallback_acceptance_count": "MISSING_FROM_INSPECTED_TERMINAL_RECORD"
+    },
+    "source_inspection": {
+      "status": "DIRECTLY_VERIFIED",
+      "commit": "97610d7c5300a8364dc2ea1721821f27f6ed8515",
+      "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "individual_iteration_acceptance_lines": "1632-1677",
+      "individual_iteration_state_update_lines": "1678-1693",
+      "final_repeatability_lines": "1694-1706",
+      "final_correction_applied_flag_line": 1707,
+      "strict_loop_selection_line": 1836,
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/97610d7c5300a8364dc2ea1721821f27f6ed8515/scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "interpretation": "Individual nonlinear corrections are recorded through correction_trace entries with accepted=true. The correction_applied flag is assigned from final _corr_pass47, after the experimental convergence and repeatability checks. Therefore correction_applied=false is not equivalent to zero accepted nonlinear iterations."
+    },
+    "detailed_evidence_availability": {
+      "status": "MISSING_FROM_INSPECTED_REPOSITORY_PATHS",
+      "required_files": [
+        "terminal_evidence.json",
+        "increment16_1427568_consistent_coupled_newton_r3.json",
+        "increment16_1427568_consistent_coupled_newton_r3_manifest.json",
+        "stage_c_progress_journal.jsonl",
+        "fig_1427568_consistent_coupled_newton_r3.png",
+        "fig_1427568_consistent_coupled_newton_increment_r3.png"
+      ],
+      "inspection_limitation": "Attempts to retrieve the diagnostic JSON and terminal evidence from plausible repository evidence directories returned 404. The terminal record identifies local evidence filenames but does not establish their accessible commit-pinned repository locations. Their contents have not been independently inspected."
+    }
+  },
+  "findings": [
+    {
+      "id": "R8B-01",
+      "severity": "MAJOR",
+      "status": "BOUNDED_PARTIAL_RESULT_ACCEPTED",
+      "title": "Historical experimental equilibrium reproduced",
+      "detail": "The reported historical load state satisfies the experimental 1e-10 classification and physical audit, with no reported phase-bound violations or negative damage change. The strict 1e-12 classification remains false.",
+      "required_action": "Preserve this result without repeating historical-only research experiments or attempting stricter convergence for its own sake."
+    },
+    {
+      "id": "R8B-02",
+      "severity": "CRITICAL",
+      "status": "DIRECTLY_VERIFIED_SOURCE_INTERPRETATION_ERROR",
+      "title": "The terminal summary incorrectly equates final convergence failure with zero accepted corrections",
+      "detail": "At line 1707, correction_applied is assigned bool(_corr_pass47). Individual nonlinear corrections are accepted and recorded separately at lines 1632-1693. A run can accept many individual corrections and still terminate with correction_applied=false if it does not reach final convergence. The reported natural exhaustion of 100 outer iterations is consistent with that possibility.",
+      "required_action": "Immediately extract the exact number of accepted primary and fallback corrections from the existing correction_trace. Correct the explanatory terminal interpretation in a new append-only evidence record. Do not modify the original terminal record, numerical results or historical transaction."
+    },
+    {
+      "id": "R8B-03",
+      "severity": "MAJOR",
+      "status": "DETAILED_NUMERICAL_EVIDENCE_REQUIRED",
+      "title": "The essential forward residual trajectory is missing",
+      "detail": "The terminal summary contains iteration and assembly counts but does not report the final forward residual, residual reduction, merit reduction, accepted step sizes or actual fallback utilization. Consequently, it is not yet possible to determine whether the new safeguard restored effective descent, produced stagnation or merely consumed the iteration allowance.",
+      "required_action": "Publish the complete existing numerical evidence and a compact comparative table for Operations 051, 052 and 053. No new solve is required to perform this analysis."
+    },
+    {
+      "id": "R8B-04",
+      "severity": "MAJOR",
+      "status": "FORWARD_EQUILIBRIUM_UNRESOLVED",
+      "title": "Meaningful forward loading remains unaccepted",
+      "detail": "The forward endpoint U2=0.04635080946092959 mm was attempted but did not satisfy final experimental convergence. Process exit code zero does not establish physical acceptance.",
+      "required_action": "Do not commit the rejected forward iterate, advance history from it, generate a production restart from it or remesh based on its unaccepted damage field."
+    },
+    {
+      "id": "R8B-05",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "SUCCESSOR_HYPOTHESIS",
+      "title": "A smaller meaningful forward increment may be more productive than further solver modifications",
+      "detail": "The current forward increment is approximately 1e-4 mm. If the existing correction trace shows genuine descent but insufficient convergence within the shared budget, a separately authorized smaller forward increment is a reasonable continuation hypothesis. It may improve the initial predictor and nonlinear conditioning without modifying the physical equations.",
+      "required_action": "Evaluate one proposed half-sized increment of 5e-5 mm from the original committed donor displacement, giving U2=0.04630080946092959 mm. This is a proposed successor, not an authorized automatic cutback. Its scientific value and feasibility must be assessed from the existing trajectory before fresh Decision A."
+    },
+    {
+      "id": "R8B-06",
+      "severity": "MAJOR",
+      "status": "RESTART_VALIDATION_REQUIRED",
+      "title": "Experimental diagnostic snapshots are not yet production restart checkpoints",
+      "detail": "Even if a future forward state reaches the experimental tolerance, the current diagnostic NPZ lifecycle is not automatically a validated production continuation mechanism.",
+      "required_action": "After the first accepted meaningful forward state, prioritize validating one restart and transfer interface. Do not spend effort generalizing the interface before proving a single physically correct continuation."
+    },
+    {
+      "id": "R8B-07",
+      "severity": "MINOR",
+      "status": "CONTROLLER_BEHAVIOR_EXPECTED",
+      "title": "The controller correctly withheld forward scientific success",
+      "detail": "The controller expected EXPERIMENTAL_FORWARD_TARGET_REACHED but received HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS. Its EVIDENCE_STATUS_NONPASSING result correctly distinguishes historical partial success from achievement of the forward target.",
+      "required_action": "Do not weaken the controller's expected scientific success criterion or redefine the historical state as forward convergence."
+    }
+  ],
+  "owner_priority_update": {
+    "status": "EXPLICITLY_REQUESTED_BY_USER",
+    "primary_objective": "Complete the entire Case 3 Method C adaptive remeshing demonstration before numerical optimization or stricter convergence investigations.",
+    "research_strategy": "DEMONSTRATION_FIRST_OPTIMIZATION_SECOND",
+    "active_case": "Existing registered normal-baseline Case 3",
+    "preserve_existing_geometry_and_loading_definition": true,
+    "reopen_method_a": false,
+    "additional_benchmarks_authorized": false,
+    "strict_tolerance_optimization_priority": "DEFERRED",
+    "generalized_framework_development_priority": "DEFERRED",
+    "optional_infrastructure_development_priority": "DEFERRED",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "interpretation": "The user's priority update establishes the scientific order of work. It does not allocate unlimited physical experiments, additional Abaqus invocations or PBS submissions."
+  },
+  "convergence_policy": {
+    "active_demonstration_threshold": 1e-10,
+    "classification": "EXPERIMENTAL",
+    "strict_reference_threshold": 1e-12,
+    "intermediate_reference_threshold": 1e-11,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "actual_current_behavior": "The explicitly enabled experimental branch directly targets 1e-10. The strict coupled iteration loop is skipped in this mode. The stricter thresholds are retained for classification and reference.",
+    "strict_first_then_fallback_currently_implemented": false,
+    "implement_tolerance_ladder_now": false,
+    "global_tolerance_replacement": false,
+    "further_tolerance_relaxation_authorized": false,
+    "mandatory_repeatability_evaluations": 3,
+    "all_repeatability_evaluations_must_pass": true,
+    "audit_time_residual_pass_required": true,
+    "physical_audit_required": true,
+    "damage_irreversibility_required": true,
+    "history_preservation_required": true,
+    "accepted_load_state_required_before_advancement": true,
+    "physical_accuracy_statement": "The experimental threshold may be suitable for the Case 3 demonstration, but its physical accuracy must be assessed through equilibrium, force and energy consistency, crack evolution, irreversibility and comparison with the registered reference solution. A small residual alone does not establish physical accuracy.",
+    "future_tolerance_sensitivity_study": {
+      "enabled_after_demonstration": true,
+      "candidate_thresholds": [
+        1e-10,
+        1e-11,
+        1e-12
+      ],
+      "comparison_metrics": [
+        "Reaction force and load-displacement response",
+        "Damage distribution",
+        "Crack path and crack extension",
+        "Elastic and fracture energies",
+        "History preservation",
+        "Number of nonlinear iterations",
+        "Assembly count",
+        "CPU time and walltime"
+      ]
+    }
+  },
+  "immediate_next_operation": {
+    "operation_type": "EXISTING_EVIDENCE_ANALYSIS",
+    "maximum_wall_seconds": 600,
+    "maximum_new_physical_attempts": 0,
+    "maximum_new_qualification_invocations": 0,
+    "maximum_new_assemblies": 0,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "numerical_algorithm_changes": 0,
+    "required_analysis": [
+      "Extract the initial forward mechanical, phase, projection and combined residuals after the mechanical predictor.",
+      "Extract every correction_trace entry from the forward load state.",
+      "Count attempted and accepted individual nonlinear corrections.",
+      "Separate PRIMARY directions from CAUCHY_FALLBACK directions.",
+      "Count actual safeguard triggers, successful safeguard constructions and accepted fallback nonlinear trials.",
+      "Report the first, second, third, tenth, twenty-fifth, fiftieth and final available iteration residuals and merits.",
+      "Report minimum combined residual achieved and terminal combined residual separately.",
+      "Report initial and final merit, total merit reduction and residual reduction percentages.",
+      "Report accepted alpha minimum, median and maximum.",
+      "Determine whether the last 20 iterations show continued progress, stagnation or deterioration.",
+      "Determine whether the safeguard eliminated the Op052 third-direction termination.",
+      "Report total operator evaluations and time spent in primary and fallback direction construction.",
+      "Compare the numerical effectiveness and computational cost against Operations 051 and 052.",
+      "Explain correction_applied=false correctly as final convergence failure rather than automatically interpreting it as zero accepted nonlinear corrections.",
+      "Assess whether reducing the forward increment is more justified than increasing iterations or changing the solver."
+    ],
+    "measurable_completion_checks": [
+      "Complete existing RELEASE8 numerical evidence published at accessible commit-pinned repository paths.",
+      "Accepted individual correction count established.",
+      "Actual fallback effectiveness established or explicitly classified as unresolved.",
+      "Initial, minimum and terminal forward residuals established.",
+      "Residual and merit trajectories compared against Operations 051 and 052.",
+      "One evidence-supported successor proposed with an exact target and bounded execution contract."
+    ]
+  },
+  "proposed_single_successor": {
+    "authorization_status": "PROPOSED_NOT_AUTHORIZED",
+    "candidate_operation": "METHOD-C-CASE3-054-MEANINGFUL-INCREMENT-CONTINUATION",
+    "scientific_hypothesis": "A smaller but still meaningful load increment may permit the existing coupled solver to reach the experimental tolerance without further numerical algorithm development.",
+    "selection_condition": "Select this successor only if the existing RELEASE8 correction trace demonstrates sufficient direction validity and nonlinear descent to justify load-increment continuation. If the trace instead identifies a structural solver failure, report that exact failure and propose one targeted correction.",
+    "donor_job": 1427568,
+    "donor_step": 3,
+    "donor_increment": 15,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "previous_forward_target_u2_mm": 0.04635080946092959,
+    "proposed_forward_target_u2_mm": 0.04630080946092959,
+    "proposed_increment_from_donor_mm": 0.00005,
+    "proposed_increment_from_historical_state_mm": 0.00004999995,
+    "target_change_classification": "FRESH_EXPLICITLY_REVIEWED_LOAD_INCREMENT_EXPERIMENT",
+    "automatic_cutback": false,
+    "automatic_retry": false,
+    "maximum_proposed_physical_attempts": 1,
+    "maximum_proposed_wall_seconds": 1800,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "trf_max_iter": 10,
+    "trf_tol": 1e-8,
+    "lsmr_maxiter": 100,
+    "lsmr_tol": 1e-6,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_subproblem_seconds": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "maximum_abaqus_invocations": 0,
+    "maximum_pbs_submissions": 0,
+    "numerical_algorithm_changes_requested": 0,
+    "qualification_reuse": "ASSESS_APPLICABILITY_TO_TARGET_ONLY_CHANGE_BEFORE_DECISION_A",
+    "physical_acceptance_threshold": 1e-10,
+    "preserve_strict_classification": true,
+    "preserve_H15": true,
+    "preserve_immutable_inputs": true,
+    "rollback_on_rejection": true,
+    "success_criteria": [
+      "Historical experimental equilibrium reproduced.",
+      "Exact proposed meaningful forward endpoint reached.",
+      "Mechanical, phase, projection and combined residual classifications recorded.",
+      "Experimental acceptance passed.",
+      "All three repeatability evaluations passed.",
+      "Audit-time residual check passed.",
+      "Physical audit passed.",
+      "No damage healing.",
+      "Committed history preserved.",
+      "Actual accepted state and complete numerical evidence published."
+    ],
+    "important_limitation": "A successful smaller increment alone is not completion of the original forward target, proof of crack growth or completion of Method C. Subsequent validated continuation must demonstrate actual progress."
+  },
+  "master_research_roadmap": {
+    "phase_I": {
+      "title": "Complete Case 3 Method C demonstration",
+      "priority": "P0",
+      "active": true,
+      "milestones": [
+        {
+          "id": "C3-D01",
+          "name": "Historical coupled equilibrium",
+          "status": "EXPERIMENTAL_PASS_RECORDED",
+          "instruction": "Preserve the accepted evidence. Do not reopen strict convergence optimization."
+        },
+        {
+          "id": "C3-D02",
+          "name": "Meaningful forward coupled equilibrium",
+          "status": "CURRENT_BLOCKER",
+          "instruction": "Achieve one physically accepted advancing load state at the existing experimental 1e-10 threshold. Favor evidence-supported load continuation over unnecessary algorithm development."
+        },
+        {
+          "id": "C3-D03",
+          "name": "Validate continuation checkpoint",
+          "status": "PENDING",
+          "instruction": "Convert the first accepted forward diagnostic state into a separately validated continuation state through the existing compatible restart mechanism. Verify displacement, damage, history, bounds and prescribed load consistency. Never relabel a diagnostic-only snapshot as a production checkpoint."
+        },
+        {
+          "id": "C3-D04",
+          "name": "Demonstrate actual crack propagation",
+          "status": "PENDING",
+          "instruction": "Advance accepted loading and establish physical crack growth through measured damage evolution, crack-tip movement or connected crack geometry. Increasing displacement alone is insufficient."
+        },
+        {
+          "id": "C3-D05",
+          "name": "Perform adaptive remeshing",
+          "status": "PENDING",
+          "instruction": "Apply the established F1852 measured driver. Use the damage envelope when maximum damage is at least 0.5; otherwise use native MISESERI only when its audit passes. Do not manually seed future crack corridors. Preserve the existing narrow-band remeshing policy."
+        },
+        {
+          "id": "C3-D06",
+          "name": "Transfer displacement, damage and history",
+          "status": "PENDING",
+          "instruction": "Use the existing state-transfer implementation where valid. Preserve donor and recipient mesh identities, immutable input hashes, transfer-field provenance and crack irreversibility."
+        },
+        {
+          "id": "C3-D07",
+          "name": "Fixed-load re-equilibration after remeshing",
+          "status": "PENDING",
+          "instruction": "Re-equilibrate the transferred state at the same prescribed displacement. Establish force and energy continuity and pass the existing physical acceptance gates before advancing the load."
+        },
+        {
+          "id": "C3-D08",
+          "name": "Repeat adaptive continuation cycles",
+          "status": "PENDING",
+          "instruction": "Repeat the accepted solve-extract-mark-remesh-transfer-re-equilibrate-advance sequence through multiple independently validated remeshing events. Reuse the proven procedure rather than redesigning the solver at every cycle."
+        },
+        {
+          "id": "C3-D09",
+          "name": "Complete registered Case 3 simulation",
+          "status": "PENDING",
+          "instruction": "Continue toward the registered Case 3 terminal load or fracture endpoint. Publish complete response curves, crack evolution, mesh evolution, element counts and measured computational cost. Do not invent a new terminal endpoint or declare completion prematurely."
+        }
+      ]
+    },
+    "phase_II": {
+      "title": "Accuracy, efficiency and robustness improvements",
+      "priority": "P2_DEFERRED",
+      "active": false,
+      "activation_condition": "Phase I is completed or the project owner explicitly closes the demonstration campaign with a documented partial-result outcome.",
+      "tasks": [
+        "Investigate convergence at 1e-11 and 1e-12.",
+        "Perform tolerance-sensitivity comparisons against the completed experimental demonstration.",
+        "Optimize nonlinear iteration count and computational cost.",
+        "Improve adaptive load increment selection.",
+        "Improve state-transfer accuracy where demonstrated necessary.",
+        "Investigate more efficient solver directions or preconditioners.",
+        "Generalize to additional fracture benchmarks only if separately authorized."
+      ]
+    }
+  },
+  "per_cycle_evidence_requirements": {
+    "state_identity": [
+      "Cycle number",
+      "Donor job, step, increment and frame",
+      "Donor prescribed displacement",
+      "Recipient prescribed displacement",
+      "Donor state SHA-256",
+      "Mesh, input and numerical source hashes"
+    ],
+    "equilibrium": [
+      "Mechanical residual",
+      "Phase-field stationarity residual",
+      "Projection residual",
+      "Combined residual",
+      "Experimental and strict classifications",
+      "Repeatability results",
+      "Physical audit"
+    ],
+    "state_transfer": [
+      "Displacement transfer",
+      "Damage transfer",
+      "History transfer",
+      "No-healing audit",
+      "Fixed-load re-equilibration",
+      "Reaction-force continuity",
+      "Energy continuity",
+      "Mesh quality"
+    ],
+    "fracture_evolution": [
+      "Authentic before-and-after damage fields",
+      "Crack-tip position or validated crack geometry",
+      "Connected damaged region",
+      "Actual crack extension",
+      "Remeshing trigger and indicator provenance"
+    ],
+    "computational_performance": [
+      "Element count",
+      "Degrees of freedom",
+      "Nonlinear iterations",
+      "Assembly count",
+      "Walltime",
+      "CPU time",
+      "Measured remeshing and transfer overhead"
+    ],
+    "publication": [
+      "Commit-pinned numerical evidence",
+      "Mesh and damage figures",
+      "Load-displacement response",
+      "Crack extension versus load",
+      "Element count versus load",
+      "Computational cost comparison"
+    ]
+  },
+  "accounting": {
+    "release8_physical_attempt_consumed": true,
+    "release8_physical_attempts_recorded": 1,
+    "release8_qualification_repetitions": 0,
+    "release8_automatic_retry_authorized": false,
+    "pbs_consumed": 138,
+    "pbs_cap": 142,
+    "pbs_arithmetic_remaining": 4,
+    "additional_pbs_authorized": 0,
+    "additional_abaqus_invocations_authorized": 0,
+    "additional_physical_attempts_authorized_by_this_review": 0,
+    "additional_qualification_invocations_authorized_by_this_review": 0
+  },
+  "review_limitations": {
+    "independent_terminal_record_inspection": true,
+    "independent_driver_source_inspection": true,
+    "independent_commit_inspection": true,
+    "independent_full_forward_correction_trace_inspection": false,
+    "independent_residual_trajectory_inspection": false,
+    "independent_fallback_utilization_inspection": false,
+    "independent_physical_solver_execution": false,
+    "independent_raw_state_snapshot_inspection": false,
+    "independent_windows_workspace_inspection": false,
+    "raw_byte_sha256_recomputation_for_repository_artifacts": false,
+    "repository_modified_by_reviewer": false,
+    "duplicate_handoff_attachments": "Both supplied attachments are byte-identical and represent the same transaction. This review processes that transaction once.",
+    "review_scope": "Acceptance is limited to the bounded historical result documented in the inspected repository record. The underlying runtime measurements have not been independently reproduced.",
+    "reviewer_selected_successor_hypothesis": "The proposed half-sized 5e-5 mm forward increment is a reviewer-selected continuation hypothesis, not a user-specified numerical parameter or a demonstrated remedy.",
+    "remaining_blockers": [
+      "Missing independently accessible detailed RELEASE8 numerical evidence.",
+      "Unresolved meaningful forward coupled equilibrium.",
+      "Unvalidated production continuation checkpoint.",
+      "Unestablished forward crack propagation.",
+      "Incomplete adaptive remeshing demonstration."
+    ]
+  },
+  "next_instruction_to_antigravity": "IMPLEMENT THE USER'S DEMONSTRATION-FIRST RESEARCH STRATEGY IMMEDIATELY. The primary objective is now to complete all registered Method C adaptive remeshing steps for Case 3 at the existing explicitly classified experimental 1e-10 convergence threshold before investigating stricter 1e-12 convergence, solver optimization or generalized infrastructure. RELEASE8 Decision B is APPROVE for bounded historical partial evidence only; forward equilibrium remains rejected. FIRST, within 600 seconds, analyze and publish the existing RELEASE8 diagnostic JSON, progress journal, manifest, terminal evidence and figures. Do not execute another solve or qualification during this analysis. Correct the terminal interpretation: correction_applied=false is assigned from final convergence and repeatability acceptance, not the count of accepted nonlinear corrections. Inspect every correction_trace entry and establish exact primary/fallback accepted correction counts, initial/minimum/final residuals, merit reduction, alpha statistics, safeguard utilization and the last-20-iteration convergence behavior. Compare against Operations 051 and 052. Preserve all original records and append the corrected interpretation. SECOND, select exactly one evidence-supported bounded continuation experiment. If RELEASE8 demonstrates valid nonlinear descent but insufficient convergence within its iteration allowance, prioritize a proposed half-sized meaningful load increment of 5e-5 mm from the original committed donor, giving U2=0.04630080946092959 mm, while preserving the existing predictor, model-aware globalization, column scaling and bounded Cauchy fallback. This proposed target is not an automatic cutback and is not authorized by this Decision B. If the existing trace instead establishes a structural numerical failure, identify that failure precisely and propose only the minimum targeted correction required for continuation. Do not blindly increase the iteration budget, repeat the identical failed experiment, relax tolerances beyond 1e-10 or introduce another extensive solver-development campaign. Submit one fresh Decision A requesting a single bounded successor, with exact inputs, target, applicable qualification provenance and numerical limits. THIRD, once meaningful forward experimental equilibrium is accepted, prioritize validating a genuine continuation checkpoint. Do not use an unaccepted iterate or diagnostic-only snapshot as a production restart. FOURTH, proceed through the complete registered Case 3 Method C sequence: accepted forward loading, actual crack propagation, F1852-driven adaptive remeshing, displacement/damage/history transfer, fixed-load re-equilibration, and further accepted loading. Repeat this sequence across multiple adaptive remeshing events toward the registered Case 3 terminal endpoint. Use the existing implementation wherever it passes validation. Each successive operation requires the applicable bounded authorization and independently reviewed physical evidence; this roadmap is not unlimited execution permission. Preserve the experimental 1e-10 acceptance classification, strict 1e-12 reference classification, intermediate 1e-11 reference classification, production stationarity and feasibility gates, three repeatability evaluations, audit-time residual gate, physical audits, no-healing requirement, immutable committed history and rollback on rejection. Do not implement a strict-first tolerance ladder now. Do not pursue stricter tolerances or performance optimization before establishing the complete demonstration. Publish each accepted remeshing cycle with authentic mesh/damage figures, load-displacement, crack extension, element counts and measured computational costs. Preserve Method A Cases 1/2/3/5 unchanged, frozen UEL CE8D5EDC, protected job 1424916 and all immutable donor inputs. No optional watchdog development, controller expansion or unrelated benchmark work. Respect the December 13 research freeze. If full completion is impossible within the remaining authorized research scope, preserve the scientifically defensible partial demonstration and identify the exact unresolved blocker. Cumulative PBS remains 138/142; zero additional PBS submissions and zero additional Abaqus invocations are authorized by this review.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether RELEASE8 actually accepted individual nonlinear corrections and restored useful descent through its Cauchy safeguard, and whether the existing qualified solver can reach meaningful forward experimental equilibrium using one separately authorized smaller load increment without further unnecessary algorithm development.",
+    "expected_numerical_result": "Within 600 seconds publish and analyze existing RELEASE8 numerical evidence with zero new solves, determine exact accepted correction and fallback counts and complete residual/merit trajectories, then prepare one fresh Decision A for the most evidence-supported bounded continuation toward full Case 3 adaptive remeshing at the existing experimental 1e-10 threshold. Prefer the proposed 5e-5 mm donor-relative forward increment if supported by the observed numerical trajectory. After accepted forward equilibrium, prioritize validated restart and multiple physical remesh-transfer-re-equilibration cycles before optimization.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "final_status": "RELEASE8_BOUNDED_HISTORICAL_RESULT_APPROVED_FORWARD_CONVERGENCE_UNRESOLVED_CORRECTION_TRACE_INTERPRETATION_MUST_BE_FIXED_CASE3_FULL_ADAPTIVE_DEMONSTRATION_AT_EXPERIMENTAL_1E10_PRIORITIZED_BEFORE_STRICT_CONVERGENCE_AND_OPTIMIZATION_MASTER_GOAL_OPEN"
+}
