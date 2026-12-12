@@ -1,0 +1,249 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-DIAGB-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "APPROVE the PDAS non-application diagnosis and authorize feasibility-corrected PDAS as the next successor, with synthetic reproduction, one fresh qualification and one contingent physical attempt. Verified diagnosis commit 2032c8fc: iteration 0 PDAS_INCONSISTENT with active count 5283 and 20 corrections exhausted; iterations 1-99 PDAS_INFEASIBLE with consistent=True, feasible_trial=False, active counts 745 to 1084; applied 0/100; safeguard PRIMARY 33 and CAUCHY_FALLBACK 67 reproducing the RELEASE9 signature. Code-path mechanism is correct: the PDAS candidate replaces the primary direction only if finite, exact-switch-consistent and trial-feasible, otherwise the TRF primary is retained and downstream safeguard behaves as in RELEASE9. Synthetic fixtures were feasible by construction and could not detect physical trial infeasibility. Orchestrator hardening with explicit force, energy and hash audit flags plus non-finite/negative residual rejection is approved as preparation only, no merge. Correction ruling: naive clipping of dd is not sufficient because it breaks stationarity; the successor must implement a bound-constrained active-set extension in which free nodes whose full step violates bounds are activated at the violated bound and the reduced coupled system is resolved, bounded with cycle detection, while recording violation counts/magnitudes and maximum feasible step fraction. Fraction-to-boundary damping with existing Armijo may be used only as documented globalization if the bound-active-set loop cannot produce a feasible consistent direction, and must be diagnosed as such. M1 remains unestablished; PDAS numerical efficacy remains physically untested until a corrected direction actually applies.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "m1_forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_FEASIBILITY_CORRECTED_PDAS_SUCCESSOR_ONLY",
+
+      "diagnosis_accepted": true,
+
+      "bound_constrained_active_set_extension_authorized": true,
+
+      "naive_clipping_without_resolve_authorized": false,
+
+      "fresh_dedicated_qualification_executions_authorized": 1,
+
+      "qualification_wall_seconds_max": 300,
+
+      "conditional_local_physical_attempts_authorized": 1,
+
+      "physical_wall_seconds_max": 1800,
+
+      "physical_assembly_calls_max": 2000,
+
+      "physical_execution_condition": "Synthetic infeasibility reproduction PASS, fresh qualification PASS, identity preflight PASS before reservation consumption, all 9 immutable bindings verified, unique fresh attempt identity, unchanged validator/targets/thresholds and all prelaunch gates PASS.",
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "hpc_execution_authorized": false,
+
+      "merge_preparation_branch_authorized": false,
+
+      "automatic_retry_authorized": false,
+
+      "once_only_accounting": true
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "diagnosis_accepted_as_scientific_result": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "PDAS_NONAPPLICATION_DIAGNOSIS.md",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "2032c8fc0aeb07fa8e31fd147b7778d06eeb2a08",
+
+      "parent_commit": "8c645f5da09d2caeb4e59b636e90385504e2bfbf",
+
+      "observations": {
+
+        "iteration_0": "PDAS_INCONSISTENT, active 5283, corrections 20 exhausted, consistent=False",
+
+        "iterations_1_99": "PDAS_INFEASIBLE, consistent=True, feasible_trial=False, active counts 745 to 1084",
+
+        "applied": "0/100",
+
+        "safeguard_sources": "PRIMARY 33, CAUCHY_FALLBACK 67",
+
+        "mechanism": "PDAS candidate applied only if finite, exact-switch-consistent and trial-feasible; otherwise TRF primary retained, reproducing RELEASE9 trajectory",
+
+        "root_cause_gap": "Why physical PDAS directions are trial-infeasible, masking versus scaling versus predictor state, remains MISSING pending instrumented replay"
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Diagnosis commit diff",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "observations": {
+
+        "files_changed": 4,
+
+        "orchestrator_hardening": "Force, energy and hash audit flags required before COMMIT; non-finite and negative residuals fail closed; mock suite reported 7 PASS",
+
+        "execution": "Zero solver, PBS, Abaqus, HPC or qualification consumption in diagnosis scope"
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "CRITICAL",
+
+      "status": "OPEN_MANDATORY_CORRECTION",
+
+      "title": "Consistent PDAS directions are trial-infeasible on physical states",
+
+      "finding": "In 99 of 100 forward iterations the corrected PDAS direction was branch-consistent but drove trial damage outside bounds, so it was discarded. Rejecting the whole direction preserves safety but makes PDAS a no-op physically. Naive clipping would restore feasibility while breaking stationarity and multiplier consistency.",
+
+      "required_action": "Implement bound-constrained active-set extension: after exact-switch consistency, identify free nodes violating lower/upper bounds at the full step, activate them at the violated bound with prescribed increments, resolve the reduced coupled system, recheck exact-switch consistency, multiplier signs and feasibility, and repeat within a stated bound with cycle detection. Record violation count, maximum violation, maximum feasible step fraction alpha_max, bound-activation count/history and final active count. Fail closed to existing safeguard only if bounded loop cannot produce a finite, consistent, feasible, descent-validated direction."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN",
+
+      "title": "Iteration 0 correction exhaustion with active count 5283 requires instrumentation",
+
+      "finding": "The first forward iteration exhausted 20 exact-switch corrections with a very large active set, unlike later iterations. Masking, multiplier scaling or predictor-state causes remain MISSING.",
+
+      "required_action": "Instrument synthetic and physical diagnostics for initial active count by strict lower, strict upper, fixed and exact-switch categories; correction history sizes; multiplier magnitude distribution; z=d+lambda scaling; violation location relative to crack front and bounds. Do not change masking or scaling without evidence and separate ruling."
+
+    },
+
+    {
+
+      "id": "F03",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN",
+
+      "title": "Qualification must include consistent-but-infeasible reproduction",
+
+      "finding": "Existing fixtures are feasible by construction and cannot detect the physical failure mode. A PASS without an infeasible-direction fixture would repeat the _r10f error.",
+
+      "required_action": "Add synthetic fixtures where the initial PDAS direction is exact-switch-consistent but trial-infeasible, bound-activation resolves to a feasible consistent direction with negative validator slopes, plus cycle/fail-closed, fixed-row, H15 immutability and token-isolation coverage or explicit missing labels. Static checks only before the single fresh qualification."
+
+    },
+
+    {
+
+      "id": "F04",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "PDAS efficacy and M1 remain untested",
+
+      "finding": "No corrected PDAS direction has applied physically. Forward equilibrium, checkpoint, crack propagation and repeated remeshing remain unestablished, and the 1e-10 dual-gate chain cannot start until M1 passes.",
+
+      "required_action": "Treat the successor as a bounded experiment. If PDAS still applies zero times or forward residual does not reach 1e-10, stop, preserve diagnostics and return for solver-alternative ruling; no blind retry or increment-halving campaign."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "Does a bound-constrained active-set extension that activates bound-violating free nodes and resolves the reduced coupled system produce finite, exact-switch-consistent, trial-feasible PDAS directions that actually apply and break RELEASE9 stagnation at the unchanged forward target?",
+
+      "expected_numerical_result": "Synthetic consistent-but-infeasible reproduction PASS, one fresh dedicated qualification PASS, then one contingent local historical-plus-forward attempt at historical U2=0.04625080951092959 mm and forward U2=0.04630080946092959 mm, maximum 1800 seconds and 2000 assemblies, zero PBS/Abaqus, with PDAS applied count, bound activations, alpha_max, violations, residuals and audit reported. Forward success requires combined residual <=1e-10; any gate failure stops with no retry.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — FEASIBILITY-CORRECTED PDAS SUCCESSOR, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, authorizing correlation HND-PREP-PARALLEL-ORCH-DIAGB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. Accepted diagnosis: _r10f iteration 0 PDAS_INCONSISTENT active 5283 corrections exhausted; iterations 1-99 PDAS_INFEASIBLE consistent but trial-infeasible active 745 to 1084; applied 0/100; PRIMARY 33, CAUCHY 67, RELEASE9 trajectory reproduced. Authorized work, in order: (1) Implement bound-constrained active-set extension in the PDAS branch only: strict-membership start plus fixed rows; exact-switch correction as before; then identify free nodes violating lower/upper bounds at full step, activate them at the violated bound with prescribed increments, resolve reduced coupled system, recheck exact-switch consistency, multiplier signs, feasibility and finiteness; repeat within a stated finite bound with visited-set cycle detection. Naive clipping without resolve is prohibited. Fraction-to-boundary damping with existing Armijo is permitted only as documented globalization if the bound-active-set loop cannot produce a feasible consistent direction, with alpha recorded. Applied label only for finite, consistent, feasible, validator-descent-validated directions; otherwise fail closed to existing safeguard with reason. Diagnostics must include initial active categories, correction history, bound-violation count and maximum violation, alpha_max, bound-activation count/history, final active count/indices summary, multiplier magnitude summary, consistency, feasibility, descent slopes and fallback reason. Preserve equations, H15 floor/history semantics, bounds, scaling, line search, Armijo, safeguard, validator, donor, targets and thresholds; token-off behaviour unchanged; no masking/scaling change without evidence and separate ruling. (2) Add synthetic consistent-but-infeasible reproduction fixtures and complete or explicitly map fixed-row, H15 immutability, cycle fail-closed, token isolation, invalid-input and singular/ill-conditioned coverage. Static py_compile and written audit only before qualification; no pytest pre-run. (3) Bind corrected hashes in a new manifest recording this authorizing correlation, fresh unique attempt identity, identity alignment of driver and manifest to this correlation, offline identity preflight before reservation consumption, all 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical target U2=0.04625080951092959 mm, forward target U2=0.04630080946092959 mm, combined-residual gate <=1e-10, thresholds strict 1e-12, intermediate 1e-11, experimental coupled 1e-10, production stationarity 1e-6, feasibility 1e-7, audit/history/no-healing/rollback required, no relaxation. (4) Run exactly ONE fresh dedicated qualification, maximum 300 seconds. If FAIL, STOP: no physical attempt, no retry. (5) Only if qualification, identity preflight and every prelaunch gate PASS, run exactly ONE local historical-plus-forward physical attempt, maximum 1800 seconds and 2000 assembly calls, serial only. Zero PBS, zero Abaqus, no HPC, no second attempt, no automatic retry, no blind increment halving, no merge of preparation branch, no M2-M7 execution, no next increment/remesh/restart/production use even if forward appears to pass. Record exact start/end times with clock source, commands, elapsed, assemblies, commit/parent SHA, files/hashes, preflight, qualification receipt, PDAS applied count, per-iteration classification summary, bound activations, alpha_max, violations, historical and forward residuals separately, feasibility, H15/history, no-healing, energy, rollback and missing items labelled DIRECTLY_VERIFIED, REPORTED_ONLY, INFERRED or MISSING. Submit handoff, verification and final work directly to Muse via bridge_request.ready for independent review; do not consider the operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait for the independent review decision."
+
+}
