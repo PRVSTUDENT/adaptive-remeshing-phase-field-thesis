@@ -1307,13 +1307,13 @@ try:
     from reduced_space_pdas_newton import stage_c_entry_authorized as _entry_pred
     # R47R4-08: fail closed on inconsistent token/flag/review combinations.
     _exp_flag47 = os.environ.get('MODE1_EXPERIMENTAL_TOLERANCE', '')
-    # R47R5-01: exact successor identity (no empty/stale acceptance).
-    _expected_review47 = 'HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE6-20261212-001'
-    _identity_mismatch47 = bool(
-        (STAGE_C_RELEASE_TOKEN == 'OP047_AUTHENTICATED_RELEASE' and _exp_flag47 != '1')
-        or (_exp_flag47 == '1' and STAGE_C_RELEASE_TOKEN != 'OP047_AUTHENTICATED_RELEASE')
-        or (STAGE_C_RELEASE_TOKEN == 'OP047_AUTHENTICATED_RELEASE'
-            and os.environ.get('MODE1_REVIEW_HANDOFF_ID', '') != _expected_review47))
+    # R47R5-01/R47R6-07: exact successor identity via the SHARED production
+    # predicate (no empty/stale acceptance; tests import this function).
+    from reduced_space_pdas_newton import op047_identity_mismatch as _id47
+    _expected_review47 = 'HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE7-20261212-001'
+    _identity_mismatch47 = bool(_id47(
+        STAGE_C_RELEASE_TOKEN, _exp_flag47,
+        os.environ.get('MODE1_REVIEW_HANDOFF_ID', ''), _expected_review47))
     if _identity_mismatch47:
         out['stage_c_executed'] = False
         out['status'] = 'FAIL_IDENTITY_MISMATCH'
@@ -1521,7 +1521,8 @@ try:
                         _state47['correction_trace'].append({
                             'iteration': _cit, 'event': 'armijo_exception',
                             'detail': repr(_ae47), 'trials': list(_ev47),
-                            'attempted_candidates': int(_cnt47[0])})
+                            'attempted_candidates': int(_cnt47[0]),
+                            'additive_accounting': False})
                         _acc47 = False
                     else:
                         total_trials47[0] += int(_cnt47[0])
@@ -1641,7 +1642,12 @@ try:
                            'displacement': _u_full.copy(), 'damage': _d_full.copy(),
                            'multiplier': _l_full.copy(),
                            'candidate_history_q': _cand_hq47, 'candidate_history_t': _cand_ht47,
-                           'lower_bounds_full': _exp_lb_full.copy()}
+                           'lower_bounds_full': _exp_lb_full.copy(),
+                           'upper_bounds_reduced': upper.copy(),
+                           'previous_damage_full': _prev_full47.copy()}
+                _state47['signed_damage_change_vs_reference'] = {
+                    'min': float(np.min(_d_full[pidx] - _prev_full47[pidx])),
+                    'max': float(np.max(_d_full[pidx] - _prev_full47[pidx]))}
                 _snap_path47 = out_dir / ('experimental_%s_DIAGNOSTIC_ONLY.npz' % _lname)
                 np.savez_compressed(_snap_path47, **_snap47)
                 _state47['diagnostic_snapshot'] = str(_snap_path47.name)

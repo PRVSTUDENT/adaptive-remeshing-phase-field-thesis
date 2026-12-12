@@ -808,6 +808,20 @@ def reconstruct_load_state_checked(u_template, x_free_d, free, target_u2,
                                   target_u2, upper_nodes_idx, rp_idx)
 
 
+def op047_identity_mismatch(token, exp_flag, review_id, expected_review):
+    """Production Op047 entry identity predicate (R47R6-07): the exact
+    function used by the diagnostic driver. Fail closed on token/flag
+    mismatch or any review identity other than the exact successor ID
+    (empty and stale identities rejected)."""
+    if token == 'OP047_AUTHENTICATED_RELEASE' and exp_flag != '1':
+        return True
+    if exp_flag == '1' and token != 'OP047_AUTHENTICATED_RELEASE':
+        return True
+    if token == 'OP047_AUTHENTICATED_RELEASE' and review_id != expected_review:
+        return True
+    return False
+
+
 def feasible_step_length(d, dd, lower, upper):
     """Maximum alpha>=0 with lower <= d+alpha*dd <= upper (per-row ratios).
 

@@ -1,0 +1,491 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE6-20261212-001",
+  "task_id": "METHOD-C-CASE3-047-ISOLATED-TOLERANCE-CONTINUATION-EXECUTABLE-RELEASE",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "REJECT",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "RELEASE6 resolves the deterministic RELEASE5 entry failure and materially improves the actual experimental execution path. The exact RELEASE6 identity now agrees with the manifest, the historical audit uses authentic raw donor damage, candidate history is updated before audit, experimental terminal statuses are explicitly assigned, and accepted experimental states are persisted as diagnostic-only NPZ snapshots. Exceptional Armijo accounting is also improved. However, the registered manifest still expects a strict scientific terminal status that the experimental execution path cannot produce. Consequently, even successful experimental continuation would be classified by the wrapper as EVIDENCE_STATUS_NONPASSING with binding_authenticated=false. The newly added integration module explicitly replicates the production identity predicate instead of executing it, contrary to the previous review's requirement, and does not exercise the actual continuation, acceptance, rollback or terminal-publication paths. Candidate-specific snapshots now exist, but common terminal metrics and figures still describe x0v rather than the accepted experimental state. The remaining work is limited executable integration and evidence reconciliation. No further mathematical solver development is requested.",
+  "reviewed_commits": {
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "corrected_numerical_package": "de8cf69421d8f338ca94748416a89b4c3f58c048",
+    "release_metadata_commit": "5dfbf9d3aeb1868fcf1a46ee9ef00b8f63226bea",
+    "independently_verified_branch_head": "5dfbf9d3aeb1868fcf1a46ee9ef00b8f63226bea",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "branch_comparison": "IDENTICAL_TO_RELEASE_METADATA_COMMIT",
+    "metadata_commit_ahead_of_numerical_package": 1,
+    "runtime_python_source_changes_between_package_and_metadata_commit": 0,
+    "qualification_source_changes_between_package_and_metadata_commit": [
+      "tests/unit/test_operation_047_integration.py"
+    ],
+    "changes_since_release5": {
+      "base": "37863594ba300806608d8d304bcff33a837793b4",
+      "commits_ahead": 2,
+      "diagnostic_additions": 46,
+      "diagnostic_deletions": 11,
+      "new_integration_test_lines": 64,
+      "helper_modified": false
+    }
+  },
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "REJECT",
+      "authorized_physical_attempts": 0,
+      "authorized_synthetic_invocations": 0,
+      "authorized_abaqus_invocations": 0,
+      "authorized_pbs_submissions": 0,
+      "reason": "The experimental terminal-status contract remains incompatible with the wrapper's registered expected status, and mandatory actual-production-path qualification coverage is absent."
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "NOT_REQUESTED",
+      "status": "NO_NEW_PHYSICAL_EVIDENCE_ACCEPTED"
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "status": "OPEN",
+      "reason": "Operation 047 has not yet produced physical continuation evidence, and the complete Method C remeshing workflow remains unestablished."
+    }
+  },
+  "findings": [
+    {
+      "id": "R47R6-01",
+      "severity": "MAJOR",
+      "status": "RESOLVED_SOURCE_INSPECTION",
+      "previous_finding": "R47R5-01",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The deterministic stale-review-identity failure from RELEASE5 is corrected.",
+      "verified_source": {
+        "expected_review": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE6-20261212-001",
+        "expected_token": "OP047_AUTHENTICATED_RELEASE",
+        "expected_experimental_flag": "1"
+      },
+      "verified_manifest_environment": {
+        "MODE1_STAGE_C_RELEASE_031": "OP047_AUTHENTICATED_RELEASE",
+        "MODE1_REVIEW_HANDOFF_ID": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE6-20261212-001",
+        "MODE1_EXPERIMENTAL_TOLERANCE": "1"
+      },
+      "assessment": "The exact registered environment satisfies the inspected production identity condition. Empty and obsolete review identities are rejected for the Op047 token. The previously demonstrated deterministic entry blocker is removed."
+    },
+    {
+      "id": "R47R6-02",
+      "severity": "CRITICAL",
+      "status": "VERIFIED_END_TO_END_TERMINAL_CONTRACT_MISMATCH",
+      "previous_finding": "R47R5-03",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The diagnostic now publishes experimental terminal statuses, but the manifest and wrapper remain bound to an incompatible strict scientific success status.",
+      "diagnostic_terminal_statuses": [
+        "EXPERIMENTAL_FORWARD_TARGET_REACHED",
+        "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS",
+        "BOUNDED_NUMERICAL_FAILURE",
+        "EXPERIMENTAL_PRECHECK_RECORDED"
+      ],
+      "registered_manifest_expected_scientific_status": "COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE",
+      "wrapper_source": "elseif ($evidenceStatus -ne $ExpectedScientificStatus) { $failureReason = 'EVIDENCE_STATUS_NONPASSING' }",
+      "deterministic_success_case": {
+        "experimental_historical_state_accepted": true,
+        "experimental_forward_state_accepted": true,
+        "published_scientific_status": "EXPERIMENTAL_FORWARD_TARGET_REACHED",
+        "expected_scientific_status_matches": false,
+        "wrapper_failure_reason": "EVIDENCE_STATUS_NONPASSING",
+        "wrapper_binding_authenticated": false
+      },
+      "consequence": "The physical experiment could execute successfully yet be terminally classified as nonpassing by the existing wrapper because the registered success contract belongs to the strict diagnostic path.",
+      "qualification": "This mismatch does not necessarily prevent process launch or destroy the diagnostic evidence. It does prevent the currently registered experimental success outcome from satisfying the wrapper's expected scientific-status condition.",
+      "required_correction": [
+        "Bind the manifest's expected scientific success status to EXPERIMENTAL_FORWARD_TARGET_REACHED for this isolated experimental operation.",
+        "Preserve the existing strict scientific-status contract for strict operations.",
+        "Retain the actual scientific status for partial and failed outcomes.",
+        "Do not weaken the wrapper to accept arbitrary statuses.",
+        "Verify the exact final manifest against the diagnostic and wrapper after all release metadata updates."
+      ],
+      "required_regression": "Exercise the actual production terminal-status mapping and demonstrate that a successful experimental result satisfies the registered experimental expected-status condition while partial and failed outcomes remain nonpassing.",
+      "priority": "This is the most immediate remaining release blocker."
+    },
+    {
+      "id": "R47R6-03",
+      "severity": "MAJOR",
+      "status": "RESOLVED_SOURCE_INSPECTION",
+      "previous_findings": [
+        "R47R5-04",
+        "R47R5-05"
+      ],
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The experimental geometry-audit state provenance is materially corrected.",
+      "verified_properties": [
+        "Historical previous damage is constructed directly from z['d'].",
+        "Forward previous damage is reconstructed from the preceding accepted experimental reduced-state snapshot.",
+        "Candidate history is computed before the geometry audit.",
+        "The geometry audit receives candidate-updated history.",
+        "The previous history floor remains in use during residual and Jacobian assembly.",
+        "The historical-before-forward prerequisite is preserved.",
+        "Audit-time residual acceptance and geometry-audit acceptance are both required before advancement.",
+        "Failed acceptance restores the previous experimental snapshot."
+      ],
+      "assessment": "The major physical-audit input defects are corrected by source inspection. Preserve the current candidate-history treatment, authentic raw donor reference and immutable H15."
+    },
+    {
+      "id": "R47R6-04",
+      "severity": "MAJOR",
+      "status": "SUBSTANTIALLY_RESOLVED_SNAPSHOT_PUBLICATION",
+      "previous_finding": "R47R5-08",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Accepted experimental states are now persisted as actual candidate-specific diagnostic snapshots.",
+      "verified_snapshot_pattern": "experimental_<load_state>_DIAGNOSTIC_ONLY.npz",
+      "verified_snapshot_contents": [
+        "load_state",
+        "target_u2_mm",
+        "displacement",
+        "damage",
+        "multiplier",
+        "candidate_history_q",
+        "candidate_history_t",
+        "lower_bounds_full"
+      ],
+      "verified_identity_record": "The experimental load-state record stores diagnostic_snapshot and snapshot_sha256.",
+      "assessment": "This is a material improvement. Actual experimentally accepted fields can now be recovered and independently inspected rather than disappearing at process termination.",
+      "remaining_limitations": [
+        "The snapshot records the advanced lower bounds rather than separately preserving both the audited lower bounds and next-state lower bounds.",
+        "Upper bounds are not explicitly included in the snapshot.",
+        "Previous-state reference hashes and candidate-specific signed damage/history metrics are not explicitly recorded.",
+        "The final artifact manifest does not independently enumerate these experimental snapshot files."
+      ],
+      "required_correction": "Preserve the existing snapshot export and complete its provenance with the audited bounds, next-state bounds, upper bounds, previous-state identity and signed irreversibility metrics. Include snapshot hashes in the final evidence artifact inventory."
+    },
+    {
+      "id": "R47R6-05",
+      "severity": "MAJOR",
+      "status": "UNRESOLVED_MISLEADING_COMMON_FIELD_PUBLICATION",
+      "previous_finding": "R47R5-08",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Common terminal metrics and figures still use the strict starting state rather than the actual accepted experimental snapshots.",
+      "verified_source_observations": [
+        "After experimental continuation, x and xfin are initialized from x0v.",
+        "The strict loop is disabled in experimental mode.",
+        "The common signed damage changes and history changes are computed from xfin.",
+        "The common bound-violation metrics are also computed from xfin.",
+        "Stage E figures use xfin-derived damage.",
+        "The figure title remains final nodal-averaged damage (spatial).",
+        "physical_candidate_exported is determined from whether out['status'] starts with COUPLED_PASS, which excludes experimental success despite the newly exported experimental snapshots."
+      ],
+      "consequence": "An experimentally accepted forward state can coexist with terminal metrics and figures depicting an unrelated starting state. This creates internally inconsistent scientific evidence.",
+      "required_correction": [
+        "Explicitly label or suppress strict-only final metrics and figures when strict iteration was not executed.",
+        "Publish experimental signed damage and history changes from the actual accepted snapshots.",
+        "Set a separate experimental_candidate_exported indicator from the actual snapshot records.",
+        "Generate experimental state-specific damage and signed-increment plots from authenticated snapshots, either during evidence publication or as deterministic postprocessing.",
+        "Do not introduce additional physical solves merely to generate figures."
+      ],
+      "assessment": "No new solver computation is required to correct this evidence-publication issue."
+    },
+    {
+      "id": "R47R6-06",
+      "severity": "MAJOR",
+      "status": "SUBSTANTIALLY_RESOLVED_ACCOUNTING",
+      "previous_finding": "R47R5-07",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Exceptional-path Armijo attempts are now charged and their available partial evidence is retained.",
+      "verified_properties": [
+        "Normal and exceptional return paths each charge _cnt47[0].",
+        "The two charging branches are mutually exclusive.",
+        "The armijo_exception record includes exception identity, available trial evidence and attempted-candidate count.",
+        "The experimental loop stops when the Armijo operation fails.",
+        "Common terminal backtracking accounting selects the correct experimental counter."
+      ],
+      "remaining_limitations": [
+        "The exception path appends an armijo_exception record and subsequently appends another ordinary correction record containing the same attempted-candidate count.",
+        "The cumulative counter is charged once, but summing attempted-candidate fields across trace records could double-count the exceptional iteration.",
+        "Specific execution-limit exceptions may be converted into a generic rejected correction and broader BOUNDED_NUMERICAL_FAILURE outcome rather than retaining their precise terminal category."
+      ],
+      "required_correction": "Use one canonical charged correction record per iteration or explicitly mark supplemental records as nonadditive. Preserve the actual exception and work-limit category in the terminal failure reason.",
+      "assessment": "This is primarily a trace-accounting limitation, not evidence that the actual computational budget counter is incremented twice."
+    },
+    {
+      "id": "R47R6-07",
+      "severity": "CRITICAL",
+      "status": "MANDATORY_INTEGRATION_REGRESSION_REQUIREMENT_NOT_MET",
+      "previous_finding": "R47R5-09",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "artifact": "tests/unit/test_operation_047_integration.py",
+      "finding": "The newly added integration test module does not execute the actual production integration paths.",
+      "verified_source_observations": [
+        "The module defines its own EXPECTED47 literal.",
+        "The module defines its own _identity_mismatch function.",
+        "The module documentation explicitly states that the driver entry logic is replicated.",
+        "The identity regression tests this separately implemented predicate, not the production predicate.",
+        "The repeatability test evaluates passes_threshold on prepared dictionaries rather than executing the corrected-candidate continuation path.",
+        "The audit-time test evaluates residual classification but does not execute rollback.",
+        "The sequential-bounds test exercises shared helper functions."
+      ],
+      "missing_required_coverage": [
+        "Actual manifest environment through the production identity predicate.",
+        "Actual corrected-candidate repeatability execution.",
+        "Actual historical and forward acceptance control flow.",
+        "Actual rollback after audit-time residual failure.",
+        "Actual donor and candidate-history arguments passed to the geometry audit.",
+        "Actual experimental terminal-status publication.",
+        "Actual snapshot contents and field provenance.",
+        "Actual exceptional Armijo accounting.",
+        "Actual wrapper expected-status compatibility."
+      ],
+      "consequence": "The prepared qualification can pass while production control-flow defects remain. In particular, the newly verified terminal-status contract mismatch is not detected by the new module.",
+      "required_correction": "Extract only the necessary production integration logic into importable functions used by both the executable diagnostic and tests, or execute the actual production source paths in a controlled mocked harness. Test real production logic rather than copying it.",
+      "scope_restriction": "Do not refactor the physical residual assembly, Jacobian mathematics, Gauss-Newton algorithm or UEL. The required change concerns testability of the existing integration path."
+    },
+    {
+      "id": "R47R6-08",
+      "severity": "MAJOR",
+      "status": "QUALIFICATION_COMMIT_IDENTITY_REQUIRES_RECONCILIATION",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The registered integration test module was added in the metadata commit rather than the declared corrected numerical package.",
+      "verified_commit_comparison": {
+        "base": "de8cf69421d8f338ca94748416a89b4c3f58c048",
+        "head": "5dfbf9d3aeb1868fcf1a46ee9ef00b8f63226bea",
+        "added_test_file": "tests/unit/test_operation_047_integration.py",
+        "added_test_lines": 64
+      },
+      "accounting_declared_numerical_package": "de8cf69421d8f338ca94748416a89b4c3f58c048",
+      "consequence": "A clean qualification checkout at the declared numerical package commit would not contain the newly registered integration test file.",
+      "required_correction": "Bind the qualification command to an exact commit containing every registered test source and the reviewed runtime bytes. Either include the completed integration module in the corrected package commit or explicitly authenticate a distinct qualification-source commit with matching runtime hashes.",
+      "prohibition": "Do not claim qualification at a commit that does not contain the complete registered qualification suite."
+    },
+    {
+      "id": "R47R6-09",
+      "severity": "MINOR",
+      "status": "DECLARED_RELEASE_BINDINGS_VERIFIED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "verified_metadata": {
+        "operation_id": "method_c_case3_local_stagec_20261212_047",
+        "review_id": "HND-METHODC-CASE3-047-TOLERANCE-CONTINUATION-RELEASE6-20261212-001",
+        "corrected_package_commit": "de8cf69421d8f338ca94748416a89b4c3f58c048",
+        "declared_manifest_sha256": "1EBAFC1B17429F9F68AD5333200D8D4FB34929FCC115E7F7CD2173C221F575AD",
+        "owner_authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-047-R6-OPTIONB-010",
+        "owner_authorization_timestamp_utc": "2026-12-12T13:40:40Z",
+        "authorization_expiry_utc": "2026-12-15T23:59:59Z",
+        "approval_binding": "TO_BE_PINNED_AT_COMMIT"
+      },
+      "assessment": "The manifest, operation definition, owner authorization, wrapper binding and diagnostic entry predicate now agree on the RELEASE6 identity. This does not resolve the scientific terminal-status mismatch."
+    },
+    {
+      "id": "R47R6-10",
+      "severity": "MINOR",
+      "status": "ACCOUNTING_PRESERVED",
+      "evidence_status": "DIRECTLY_VERIFIED_DOCUMENT_REPORTED_EXECUTION",
+      "artifact": "project_coordination/bridge_thesis_review/QUALIFICATION_ACCOUNTING_20261212_OP047.json",
+      "verified_record_contents": {
+        "cumulative_synthetic_invocations": 8,
+        "op047_qualification_invocations_executed": 0,
+        "op047_additional_invocations_authorized_by_preparation": 0,
+        "op047_physical_attempts_reported": 0,
+        "pbs_consumed": 138,
+        "pbs_cap": 142
+      },
+      "registered_qualification_sources": [
+        "tests/unit/test_operation_047_tolerance_gate.py",
+        "tests/unit/test_operation_047_integration.py",
+        "tests/unit/test_operation_038_trust_region.py"
+      ],
+      "assessment": "The proposed separately authorized qualification invocation remains unused. No additional PBS allocation is justified."
+    },
+    {
+      "id": "R47R6-11",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "PHYSICAL_HYPOTHESIS_REMAINS_UNTESTED",
+      "evidence_status": "INFERRED",
+      "finding": "The substantive numerical continuation algorithm remains a viable experimental hypothesis.",
+      "assessment": "The remaining release blockers concern integration qualification, terminal-status compatibility and scientific evidence publication. They do not establish that the isolated 1e-10 continuation will fail physically. Preserve the current solver, UEL, material parameters and tolerance experiment."
+    }
+  ],
+  "preserved_experimental_contract": {
+    "job_id": 1427568,
+    "step": 3,
+    "committed_increment": 15,
+    "historical_target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_endpoint_u2_mm": 0.04635080946092959,
+    "historical_special_increment_mm": 5e-11,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_threshold": 1e-12,
+    "intermediate_threshold": 1e-11,
+    "experimental_threshold": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "repeatability_evaluations": 3,
+    "maximum_attempted_load_states": 2,
+    "historical_acceptance_required_before_forward": true,
+    "adaptive_tolerance_increase": false,
+    "internal_load_cutbacks": false,
+    "global_threshold_replacement": false,
+    "immutable_input_count": 9,
+    "external_work_evidence_complete": false,
+    "diagnostic_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+    "inherited_base_state_sha256": "890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F",
+    "solver_configuration": {
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "maximum_operator_evaluations_per_subproblem": 4000,
+      "maximum_subproblem_seconds": 120,
+      "maximum_cumulative_subproblem_seconds": 1200,
+      "internal_soft_deadline_seconds": 1680
+    }
+  },
+  "independent_review_limitations": {
+    "github_commit_pinned_source_inspection": "DIRECTLY_VERIFIED",
+    "github_commit_comparisons": "DIRECTLY_VERIFIED",
+    "manifest_owner_authorization_and_wrapper_inspection": "DIRECTLY_VERIFIED",
+    "qualification_test_source_inspection": "DIRECTLY_VERIFIED",
+    "complete_raw_byte_sha256_recomputation": "NOT_PERFORMED",
+    "windows_local_immutable_input_bytes": "NOT_ACCESSIBLE",
+    "live_reservation_state": "REPORTED_ONLY",
+    "qualification_execution": "NOT_PERFORMED",
+    "physical_execution": "NOT_PERFORMED",
+    "reviewer_execution": "No synthetic tests, physical assemblies, Abaqus invocations, PBS submissions, repository modifications or bridge operations were performed.",
+    "reviewer_decision": "Reject the submitted release because the experimental success status is demonstrably incompatible with the registered wrapper success contract and the mandatory actual-production-path integration qualification is still absent. The positive numerical and implementation corrections are retained."
+  },
+  "execution_budget": {
+    "cumulative_synthetic_invocations_reported": 8,
+    "op047_synthetic_invocations_executed": 0,
+    "op047_synthetic_invocations_authorized_by_this_review": 0,
+    "op047_physical_attempts_reported": 0,
+    "op047_physical_attempts_authorized_by_this_review": 0,
+    "cumulative_pbs_submissions": 138,
+    "pbs_submission_cap": 142,
+    "remaining_pbs_capacity": 4,
+    "remaining_pbs_capacity_authorized": 0,
+    "automatic_retry": false
+  },
+  "next_instruction_to_antigravity": {
+    "action": "DIAGNOSE",
+    "instruction": "Do not execute RELEASE6 or consume the unused qualification invocation. Complete the remaining end-to-end integration requirements in one cohesive correction package, subject to project-owner permission for the successor. The convergence algorithm itself is not the subject of further development. The next package must reconcile the experimental driver, actual qualification code, manifest and wrapper as one executable contract.",
+    "ordered_tasks": [
+      {
+        "priority": 1,
+        "finding": "R47R6-02",
+        "task": "Change the operation-specific expected scientific success status to EXPERIMENTAL_FORWARD_TARGET_REACHED and verify exact agreement with the actual production terminal mapping and wrapper comparison. Preserve strict-operation behavior."
+      },
+      {
+        "priority": 2,
+        "findings": [
+          "R47R6-07",
+          "R47R6-08"
+        ],
+        "task": "Replace replicated integration test logic with tests that execute the actual production integration functions or source paths. Commit the complete qualification suite with an unambiguous exact runtime and test-source identity."
+      },
+      {
+        "priority": 3,
+        "findings": [
+          "R47R6-04",
+          "R47R6-05"
+        ],
+        "task": "Connect the actual experimental snapshots to candidate-specific terminal metrics and artifact publication. Clearly distinguish audited bounds from advanced bounds. Suppress or explicitly label unrelated strict starting-state figures. Publish all accepted snapshot identities."
+      },
+      {
+        "priority": 4,
+        "finding": "R47R6-06",
+        "task": "Complete exceptional trial accounting so the durable trace cannot be interpreted as double charging and the precise terminal work-limit or exception category is preserved."
+      }
+    ],
+    "mandatory_qualification_cases": [
+      "Exact final manifest environment passes the actual production identity gate.",
+      "Empty and stale review identities fail the same actual gate.",
+      "A candidate requiring correction reaches actual final repeatability and acceptance logic.",
+      "Audit-time residual failure invokes actual rollback and prevents forward advancement.",
+      "The actual geometry-audit arguments contain authentic previous damage and candidate-updated history.",
+      "Successful and failed experimental outcomes retain their real statuses through terminal publication.",
+      "The actual experimental success status equals the registered wrapper expected success status.",
+      "The actual accepted experimental state produces the corresponding snapshot and signed field metrics.",
+      "An exceptional Armijo callback preserves the exact attempted count and available trial evidence without duplicate accounting."
+    ],
+    "implementation_guidance": [
+      "Use a small number of importable production integration functions where needed for direct mocked qualification.",
+      "Do not duplicate production conditions inside test-only implementations.",
+      "Do not introduce another nonlinear solver.",
+      "Do not introduce additional tolerances or load targets.",
+      "Do not rewrite the guarded execution infrastructure.",
+      "Inspect the complete executable path after the final commit, not before metadata changes.",
+      "Preserve the resolved RELEASE6 identity, history, raw-donor audit and snapshot corrections."
+    ],
+    "bounded_preparation_limits": {
+      "maximum_targeted_correction_packages": 1,
+      "maximum_preparation_review_dispatches": 1,
+      "maximum_synthetic_invocations_under_this_review": 0,
+      "maximum_physical_input_executions": 0,
+      "maximum_physical_assemblies": 0,
+      "maximum_stage_c_solves": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "numerical_formulation_change": false,
+      "new_solver_architecture": false,
+      "strict_threshold_change": false,
+      "experimental_threshold_change": false,
+      "load_target_change": false,
+      "immutable_input_modification": false,
+      "automatic_retry": false
+    },
+    "required_publication": [
+      "Provide a consolidated closure matrix for R47R6-02, R47R6-04 through R47R6-08.",
+      "Provide commit-pinned production source and test-source locations for each actual regression.",
+      "Record the exact qualification commit containing the complete registered suite.",
+      "Recompute all runtime, test, wrapper and manifest SHA-256 values from the actual committed bytes.",
+      "Verify exact successor review identity in the final executable predicate.",
+      "Verify terminal-status compatibility across diagnostic, manifest and wrapper.",
+      "Preserve RELEASE1 through RELEASE6 transaction histories and rejected authorizations.",
+      "Maintain cumulative synthetic accounting at eight and PBS accounting at 138/142.",
+      "Do not bind this REJECT response as an approval."
+    ],
+    "qualification_gate": {
+      "current_authorization": "NONE",
+      "proposed_separate_owner_authorization": {
+        "maximum_invocations": 1,
+        "maximum_wall_seconds": 300,
+        "physical_input_executions": 0,
+        "physical_assemblies": 0,
+        "abaqus_invocations": 0,
+        "pbs_submissions": 0
+      },
+      "precondition": "The actual production-path integration tests and corrected executable contract are committed, their exact identities reconciled, and separate explicit qualification authorization obtained.",
+      "success_requirement": "All registered qualification tests pass on the authenticated runtime and qualification-source bytes. Publish the exact command, digests, exit status, runtime and accounting.",
+      "failure_requirement": "Stop and preserve actual failure evidence. No automatic retry."
+    },
+    "future_physical_gate": {
+      "current_authorization": "NONE",
+      "resume_condition": "Fresh independent Decision A, separately authorized qualification pass, authenticated immutable inputs and runtime bytes, genuine approval hash binding, unexpired matching owner authorization and unused exclusive reservation.",
+      "preserved_requested_scope": {
+        "maximum_physical_attempts": 1,
+        "maximum_wall_seconds": 1800,
+        "maximum_assemblies": 2000,
+        "maximum_coupled_newton_iterations": 100,
+        "maximum_total_coupled_linear_solve_attempts": 200,
+        "maximum_backtracking_trials_per_iteration": 20,
+        "maximum_total_backtracking_trials": 1000,
+        "maximum_phase_iterations": 500,
+        "phase_batch_size": 128,
+        "maximum_mechanical_candidates": 512,
+        "maximum_abaqus_invocations": 0,
+        "maximum_pbs_submissions": 0,
+        "automatic_retry": false
+      },
+      "postexecution_requirement": "Publish actual physical evidence for independent Decision B. Keep experimental tolerance acceptance, strict convergence, geometry-audit acceptance, energy completeness and demonstrated crack propagation separate. Diagnostic snapshots remain noncommitted."
+    },
+    "research_priority": "The research objective is physical continuation, not a sequence of release-number corrections. RELEASE6 has removed the previous deterministic entry blocker and corrected the principal audit inputs. Finish the small remaining integration contract, qualify actual production behavior once, and proceed to measured physical evidence. If the executor cannot complete these requirements within one cohesive successor preparation, stop and escalate the precise remaining blocker to the project owner rather than automatically dispatching another partial release."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the corrected isolated experimental continuation can produce physically admissible accepted historical and forward states under a consistent executable terminal contract and genuine production-path qualification.",
+    "expected_numerical_result": "One bounded source-only integration correction package reconciling the experimental expected terminal status, actual production-path qualification, qualification commit identity, candidate-specific evidence publication and exceptional trial accounting. Preserve the existing numerical algorithm and all physical thresholds. No synthetic or physical execution is authorized by this review. Subsequent execution requires the separately registered qualification and Decision A gates.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_disposition": "REJECT RELEASE6. The previously demonstrated identity-entry failure is resolved, and the experimental numerical path is materially improved. The remaining decisive mismatch is that the driver reports EXPERIMENTAL_FORWARD_TARGET_REACHED while the registered wrapper expects COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE. The proposed integration qualification still tests replicated rather than actual production control flow. Correct these specific integration defects and reconcile candidate evidence without further solver development. Preserve the unused qualification invocation and physical reservation. PBS remains 138/142. Decisions B and C remain outstanding. Master goal OPEN."
+}
