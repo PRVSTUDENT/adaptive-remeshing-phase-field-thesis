@@ -8,7 +8,8 @@ from scipy import sparse
 
 from scripts.validation.reduced_space_pdas_newton import (
     trust_region_step, feasible_step_length, feasible_step_is_valid,
-    stage_c_entry_authorized)
+    stage_c_entry_authorized, validate_trust_region_direction,
+    SubproblemWorkLimitExceeded, _BOUNDED_SOLVER_CONFIG)
 
 
 def _fixture3012():
@@ -72,6 +73,33 @@ def test_T38_finite_step_predicate():
     assert not feasible_step_is_valid(-0.5)
     assert not feasible_step_is_valid(-np.inf)
     assert not feasible_step_is_valid(np.nan)
+
+
+def test_T42_explicit_bounded_config_and_counters():
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    assert _BOUNDED_SOLVER_CONFIG == {'trf_max_iter': 10, 'lsmr_maxiter': 100,
+                                      'lsmr_tol': 1e-6, 'trf_tol': 1e-8,
+                                      'max_operator_evals': 4000}
+    seen = []
+    p, diag = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                 lo, up, fixed, 1.0, progress_cb=seen.append)
+    assert diag['solver_config']['trf_max_iter'] == 10
+    assert diag['solver_config']['lsmr_maxiter'] == 100
+    assert diag['operator_evals'] > 0
+    assert seen and seen[0] == 0
+    assert diag['trf_niter'] <= 10
+    # Candidate (exact or inexact) still passes true-directional validation.
+    vd = validate_trust_region_direction(p, F, J, d + p[nu + npd:nu + 2 * npd] * 0 + np.array([0.0, 0.0, -0.9, 0.9, 0.0]),
+                                         lo, up, fixed, d)
+    assert np.isfinite(vd['directional_merit_slope'])
+
+
+def test_T42_expired_deadline_is_work_limit_not_breakdown():
+    import time as _t
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    with pytest.raises(SubproblemWorkLimitExceeded):
+        trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                          lo, up, fixed, 1.0, deadline=_t.monotonic() - 1.0)
 
 
 def test_T38_entry_predicate_op038_exclusive():

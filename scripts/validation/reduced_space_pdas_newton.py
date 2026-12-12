@@ -388,8 +388,58 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
     return False, alpha, F, m0, rows
 
 
+class SubproblemWorkLimitExceeded(RuntimeError):
+    """Operation 042: bounded subproblem work limit reached before any
+    candidate was returned. Distinct from a numerical-direction failure."""
+
+
+def _counted_operator(A_sparse, counter, deadline, progress_cb=None,
+                      progress_interval=50):
+    """Wrap a sparse matrix as a counting LinearOperator. Each _matvec /
+    _rmatvec increments counter['evals'] (combined fwd+transpose); when the
+    configured maximum or the cooperative deadline is exceeded, raise
+    SubproblemWorkLimitExceeded. progress_cb(count) fires every
+    `progress_interval` evaluations for durable logging."""
+    from scipy.sparse.linalg import LinearOperator
+
+    def _check():
+        counter['evals'] += 1
+        n = counter['evals']
+        if n > counter['max_evals']:
+            raise SubproblemWorkLimitExceeded(
+                'operator evaluation budget exceeded (%d > %d)'
+                % (n, counter['max_evals']))
+        if deadline is not None:
+            import time as _t
+            if _t.monotonic() > deadline:
+                raise SubproblemWorkLimitExceeded(
+                    'subproblem wall deadline exceeded')
+        if progress_cb is not None and n % int(progress_interval) == 0:
+            progress_cb(n)
+        return n
+
+    def _mv(x):
+        _check()
+        return A_sparse @ x
+
+    def _rmv(x):
+        _check()
+        return A_sparse.T @ x
+
+    return LinearOperator(shape=A_sparse.shape, matvec=_mv, rmatvec=_rmv)
+
+
+_BOUNDED_SOLVER_CONFIG = {
+    'trf_max_iter': 10,
+    'lsmr_maxiter': 100,
+    'lsmr_tol': 1e-6,
+    'trf_tol': 1e-8,
+    'max_operator_evals': 4000,
+}
+
+
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
-                      delta_tr, max_solves=25):
+                      delta_tr, max_solves=25, deadline=None, progress_cb=None):
     """Operation 038: single-level trust-region Gauss-Newton step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -449,18 +499,54 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     b_aug = rhs_base
     lb = np.full(len(keep_cols), -np.inf); ub = np.full(len(keep_cols), np.inf)
     lb[nf:nf + len(free_d)] = lo_b; ub[nf:nf + len(free_d)] = hi_b
-    res = lsq_linear(A_aug, b_aug, bounds=(lb, ub), method='trf',
-                     max_iter=max_solves * 10, tol=1e-10, verbose=0)
+    # Operation 042 bounded inexact Gauss-Newton subproblem (Decision B
+    # 041): explicit independent TRF/LSMR limits, NOT derived from the
+    # remaining outer solve-count budget. Operator evaluations are counted
+    # (max 4000 combined fwd+transpose per subproblem) with a cooperative
+    # wall deadline callback. These tolerances govern approximate
+    # direction generation only; the physical convergence test stays on
+    # the original unscaled residual (<1e-12) with true-slope + Armijo
+    # validation of every candidate in the caller.
+    _cfg = dict(_BOUNDED_SOLVER_CONFIG)
+    _counter = {'evals': 0, 'max_evals': int(_cfg['max_operator_evals'])}
+    import time as _time
+    _t0 = _time.monotonic()
+    if progress_cb is not None:
+        progress_cb(0)
+    _A_op = _counted_operator(sparse.csc_matrix(A_aug), _counter, deadline,
+                              progress_cb=progress_cb)
+    res = lsq_linear(_A_op, b_aug, bounds=(lb, ub), method='trf',
+                     lsq_solver='lsmr', lsmr_tol=float(_cfg['lsmr_tol']),
+                     lsmr_maxiter=int(_cfg['lsmr_maxiter']),
+                     max_iter=int(_cfg['trf_max_iter']),
+                     tol=float(_cfg['trf_tol']), verbose=0)
+    _elapsed = _time.monotonic() - _t0
     if not np.all(np.isfinite(res.x)):
         raise ValueError('nonfinite least-squares direction')
+    # An iteration-limit termination with a finite bounded candidate is a
+    # valid INEXACT candidate: the caller must still pass it through
+    # validate_trust_region_direction (true piecewise slope, bounds,
+    # feasible step) and Armijo actual-residual acceptance. Breakdown
+    # statuses (no candidate / numerical failure) fail closed.
+    _status = int(getattr(res, 'status', -1))
+    _inexact = False
     if not getattr(res, 'success', False):
-        raise ValueError('least-squares solver terminated unsuccessfully: %s' % getattr(res, 'message', ''))
+        if _status == 0 and np.all(np.isfinite(res.x)):
+            _inexact = True
+        else:
+            raise ValueError('least-squares solver breakdown (status %d): %s'
+                             % (_status, getattr(res, 'message', '')))
     p = p_fixed_vec.copy()
     p[keep_cols] = res.x
     p[nf:nf + npd][fx] = dd_fix_full[fx]
     diag = {'status': int(res.status), 'cost': float(res.cost),
             'delta_tr': float(delta_tr),
             'optimality': float(getattr(res, 'optimality', np.nan)),
+            'trf_niter': int(getattr(res, 'niter', -1)),
+            'operator_evals': int(_counter['evals']),
+            'subproblem_seconds': float(_elapsed),
+            'inexact': bool(_inexact),
+            'solver_config': _cfg,
             'model_residual_inf': float(np.max(np.abs(J @ p + F))) if F.size else 0.0,
             'model_backward_error_eta': float(full_backward_error(J, p, F)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0}
