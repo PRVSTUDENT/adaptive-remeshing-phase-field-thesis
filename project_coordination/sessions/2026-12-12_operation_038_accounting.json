@@ -1,0 +1,16 @@
+{
+  "operation_id": "METHOD-C-CASE3-GLOBALIZED-NEWTON-CONVERGENCE-20261212-038",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "owner_directive": "MASTER GOAL REOPENING 2026-12-12; revised freeze 2026-12-15; Op037 negative finding preserved",
+  "strategy": "Single-level trust-region Gauss-Newton (Kopanicakova-Krause RMTR single-level variant): bound-constrained QP on the true assembled residual model; bounds enforced by solver, no membership switching; fixed increments eliminated by substitution; existing selected-branch guards + directional slope + Armijo retained downstream",
+  "diagnosis_basis": "Op037 trace: 8682 exact-lower rows, violations ~3.4e-6 (activation rounds) / ~8.7e-9 (release rounds), cardinality oscillation 1814->10439->5829->7256...->8103 over 21 factorizations, amax=-0.0 every recompute — simultaneous switching does not settle; TR-QP removes the switching iteration entirely",
+  "synthetic_qualification": {
+    "invocation_1_final": "51 passed in 5.83s, shell wall 6.81s, exit 0, at 036b34da1 (op038+037+036+034+033+032+031+030+029)",
+    "invocations_consumed": 1, "maximum_invocations": 1,
+    "preverification_note": "Offline direct-function checks (not pytest invocations) inspected fixtures before the single authorized invocation; one defect found and fixed offline (lsq_linear lb==ub rejection -> fixed elimination).",
+    "real_input_executions": 0, "stage_c_solves": 0, "abaqus": 0, "pbs": 0,
+    "cumulative_pbs": 138, "pbs_cap": 142
+  },
+  "status": "PREPARATION_COMPLETE_PENDING_FRESH_DECISION_A",
+  "master_goal_status": "OPEN"
+}
