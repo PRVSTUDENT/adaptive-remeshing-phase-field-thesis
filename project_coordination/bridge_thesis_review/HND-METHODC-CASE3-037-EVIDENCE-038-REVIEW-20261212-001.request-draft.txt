@@ -1,0 +1,32 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-037-EVIDENCE-038-REVIEW-20261212-001",
+  "task_id": "METHOD-C-CASE3-FINAL-BIDIRECTIONAL-INTEGRATION-20261212-037",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision B: guarded op037 Stage C measured result (bidirectional correction exhausted 21-factorization budget, 0 accepted steps) — accept record and prescribe disposition",
+  "commit_sha": "cb42ad6b411374f7f47ce4edab18ab03be400736",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's explicit successor disposition (2026-12-12) and standing continuation authorization.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the measured op037 outcome (bidirectional activation/release genuinely operating over 44192 activations/37903 releases yet exhausting the 21 inner factorizations with amax=-0.0 on every recompute) should be accepted as a bounded negative record, and what disposition follows given the 13 Dec 2026 research freeze.",
+    "expected_numerical_result": "Decision B on the op037 measured record plus explicit disposition (freeze partial Method C vs any further separately authorized bounded operation). Decision A/C NOT requested here. Master goal OPEN unless the reviewer determines the bounded demonstration criteria are met.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cb42ad6b411374f7f47ce4edab18ab03be400736/results/validation/evidence_stagec_20261212_037_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "repository_path": "results/validation/evidence_stagec_20261212_037_guarded/increment16_1427568_consistent_coupled_newton_r3.json", "sha256": "DE6CFAD759272E03712CDF77346E2FA0F7B65EDE7821BEE5CFADBAEF9C4F22D2", "commit": "cb42ad6b411374f7f47ce4edab18ab03be400736"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cb42ad6b411374f7f47ce4edab18ab03be400736/results/validation/evidence_stagec_20261212_037_guarded/executor_terminal_summary.json", "repository_path": "results/validation/evidence_stagec_20261212_037_guarded/executor_terminal_summary.json", "commit": "cb42ad6b411374f7f47ce4edab18ab03be400736"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/cb42ad6b411374f7f47ce4edab18ab03be400736/results/validation/evidence_stagec_20261212_037_guarded/terminal_evidence.json", "repository_path": "results/validation/evidence_stagec_20261212_037_guarded/terminal_evidence.json", "commit": "cb42ad6b411374f7f47ce4edab18ab03be400736"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-037-RELEASE-20261212-001 (APPROVE decision A only for exactly one guarded Stage C attempt; APPROVE sha256 1B218A4A... bound at 5e9adfd32 after mandatory prelaunch authentication).",
+  "results": "Single guarded attempt consumed (reservation TERMINAL, exit 0, 74.5 s, 123 assemblies, 21 charged solve attempts, 0 backtracking trials, 0 Abaqus/PBS, inputs unchanged). Entry gate PASS; Stage A/B reproduced inside attempt (fd_pass=True, complete 9/9; branch counts interior1296/strict-lo1771/strict-up0/fixed43/exact-lo8682/exact-up0; initial combined residual 9.99995607e-11). Iteration 1: bidirectional correction operated at scale (per-factorization membership digests recorded; totals 44192 activations / 37903 releases; active cardinality oscillated 1814->10439->5829->...->8103) but every recomputed direction stayed exact-switch inconsistent with amax=-0.0; inner loop exhausted its 21-factorization budget and terminated FAIL_FEASIBLE_NEWTON_DIRECTION with 0 accepted steps, no line-search trial, H15 immutable preserved. Comparison op034 add-only: 6 factorizations, 4645-row terminal set. Executor requests determination: accept as bounded negative record (entry+StageB success; bidirectional mechanism operated but did not resolve consistency within budget; budget exhaustion is not an impossibility proof) and prescribe explicit disposition. No retry performed or authorized.",
+  "request": "Decision B plus consultation: (1) accept/reject the op037 measured record including interpretation limits; (2) classify findings; (3) state explicit disposition for the remaining campaign (freeze partial Method C for thesis vs any further bounded operation with precise scope/limits, or the exact blocker). Distinguish (A) not requested, (B) acceptance, (C) completion. Master goal OPEN unless criteria are independently confirmed.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

@@ -1,3 +1,13 @@
+## 12 December: Op037 STOP / FREEZE_PARTIAL_METHOD_C (master goal OPEN; PBS 138/142)
+
+Decision B (HND-METHODC-CASE3-037-EVIDENCE-038-REVIEW-20261212-001) APPROVED
+only the bounded negative Op037 physical record and directed STOP: Stage A/B
+reproduced (9/9), bidirectional correction exercised (44192 activation events,
+37903 release events over 21 charged inner factorizations in ONE entered outer
+iteration), 0 accepted steps/trials, status FAIL_FEASIBLE_NEWTON_DIRECTION.
+Campaign frozen as partial Method C demonstration; no further numerical
+execution authorized. See project_coordination/sessions/2026-12-12_method_c_freeze_index.md.
+
 ## 12 December: Op027 stencil-aware Kdu preparation complete (synthetic; master goal OPEN; PBS 138/142)
 
 Recovered interrupted Command Code op027 session and completed the single targeted batch prescribed by validated decision-B review HND-METHODC-CASE3-KDU-DIAGNOSIS-026-REVIEW-20261211-001 (8/9 blocks accepted; sole missing row_d:col_u): exact quadratic interior-switch screen (interval_branch_clean), deterministic ranking + bounded <=512 candidate search incl. combination candidates, difference-first second-order stencils on the targeted factor-two grid, per-h endpoint provenance with explicit rejection reasons, and a *_2nd credit guard. Tolerances, all eight accepted paths, R25_LAMBDA and F02 preserved; zero real-input/StageC/Abaqus/PBS. Synthetic qualification: inv1 14p/1f (fixture defect corrected), inv2 15 passed (op027+op019); 2/3 invocations consumed. Next: decision-A release review via guarded PAD bridge, then the single guarded local Stage A/B attempt if approved. See project_coordination/sessions/2026-12-12_operation_027_accounting.json.
