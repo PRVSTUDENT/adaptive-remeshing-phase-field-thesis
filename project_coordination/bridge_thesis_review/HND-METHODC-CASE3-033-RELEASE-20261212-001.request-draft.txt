@@ -1,0 +1,34 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-033-RELEASE-20261212-001",
+  "task_id": "METHOD-C-CASE3-STAGEC-SELECTED-BRANCH-BINDING-CLOSURE-20261212-033",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "title": "Decision A (Op033 Stage C): selected-branch guards + consistent binding (28 passed, 2/2) — approve the single guarded Stage C attempt",
+  "commit_sha": "056e892596fc5c8a91d4a3ae822105520f9375c7",
+  "branch": "agy/gap-f1640-10-r1-implementation",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "executor": "Command Code (Muse Ember 1.1), sole implementation writer, under the project owner's standing continuation authorization (2026-12-11) and explicit recovery directive (2026-12-12).",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the direction-consistent bounded correction loop with selected-branch guards attains simultaneous increment-16 equilibrium under the verified Jacobian without unchanged-state recurrence.",
+    "expected_numerical_result": "Exactly one guarded Stage C attempt (<=1800s, <=2000 assemblies, <=100 its, <=200 solve attempts incl. corrections, <=1000 trials, 0 Abaqus/PBS): COUPLED_RESIDUAL_PASS / AUDIT_INCOMPLETE / measured failure, then decision-B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/056e892596fc5c8a91d4a3ae822105520f9375c7/scripts/validation/reduced_space_pdas_newton.py", "repository_path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "BB26B9A109874C342BBFD46D41FBC6B94B21D5C28EBE020F0849631DBAA01A95", "commit": "056e892596fc5c8a91d4a3ae822105520f9375c7"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/056e892596fc5c8a91d4a3ae822105520f9375c7/scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "repository_path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "DBA17DA5194E87271AD5E71AF7556F9F4C9B0000CB5D57AC6F1AC0DE22635057", "commit": "056e892596fc5c8a91d4a3ae822105520f9375c7"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/056e892596fc5c8a91d4a3ae822105520f9375c7/tests/unit/test_operation_033_stagec_selected_branch_binding.py", "repository_path": "tests/unit/test_operation_033_stagec_selected_branch_binding.py", "sha256": "B408C507465AEFBBECD7F570706A17550DB2539ED3526166E0C77CFFED35D0FB", "commit": "056e892596fc5c8a91d4a3ae822105520f9375c7"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/43bef5d2aea6540a335608253e137a48e9d790a9/project_coordination/local_execution/method_c_case3_local_stagec_20261212_033.release-manifest.json", "repository_path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_033.release-manifest.json", "sha256": "9FA012AD39DB7EDD5B99E4BD62D59D9A38C53F006966A4C96CD40F5904A60033", "commit": "43bef5d2aea6540a335608253e137a48e9d790a9"},
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/e5ea796e3b8adcd36bdeac5e54d5ac6b00965687/scripts/validation/Invoke-Mode1LocalStageAB.ps1", "repository_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1", "sha256": "8CC92650A4504D156BC4399691C4BFBA77770E943DDBF4FBD92B147A424D533E", "commit": "e5ea796e3b8adcd36bdeac5e54d5ac6b00965687"}
+  ],
+  "prior_review": "HND-METHODC-CASE3-032-RELEASE-20261212-001 (REJECT: token mismatch, adjusted-branch Jcur guard, strict-active derivative, consistency, terminal status, owner purpose) prescribing exactly this op033. Preserved unmodified.",
+  "results": "Op033 at 056e89259 (+release e5ea796e3): directional_projection_deriv corrected for all six branch classes (strict-lo/up -dd, interior dlam, exact-lo max(dd+dlam,0)-dd, exact-up min(...)-dd, fixed -dd precedence); J_selected built from final corrected active set for residual/eta/slope guards; exact_switch_consistency verified after every recomputed direction (admissible flips inside loop, precise FAIL_FEASIBLE_NEWTON_DIRECTION otherwise; interior rows never relabeled); factorization attempts charged BEFORE invocation; shared stage_c_entry_authorized predicate (production+tests) with OP033 token aligned in diagnostic AND manifest (committed consistently this time); expected status COUPLED_RESIDUAL_PASS (actual diagnostic terminal); owner scope/purpose reconciled to single named Stage C operation. Synthetic: inv1 25p/3f (fixture defects corrected), inv2 final 28 passed (2.27s) at 056e89259; 2/2 consumed; zero real-input/StageC/Abaqus/PBS; 138/142. Binding audit: definition/runtime 9FA012AD.../owner-auth/bound033 routing all agree (commit 056e89259); Approve placeholder unbound.",
+  "request": "Decision A ONLY: approve exactly one bounded real-input guarded local Stage C coupled-equilibrium attempt on the unchanged increment-16 target at corrected commit 056e89259 via Invoke-Mode1LocalStageABFromManifest (operation method_c_case3_local_stagec_20261212_033), limits <=1800s, <=2000 assemblies, <=100 iterations, <=200 solve attempts, <=20 trials/it, <=1000 trials, <=500 phase its batch 128, <=512 candidates, 0 Abaqus, 0 PBS, automatic_retry=false, after binding this APPROVE hash and mandatory prelaunch authentication. Decisions B/C NOT requested.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

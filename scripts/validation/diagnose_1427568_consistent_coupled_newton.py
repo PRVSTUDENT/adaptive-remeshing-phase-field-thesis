@@ -88,7 +88,7 @@ THR = IMMUTABLE['diagnostic_acceptance_threshold']
 # is Stage A/B-only. Stage C runs ONLY when the wrapper-provided token
 # matches this operation's authenticated release.
 STAGE_C_RELEASE_TOKEN = os.environ.get('MODE1_STAGE_C_RELEASE_031', '')
-STAGE_C_ACCEPTED_TOKENS = ('OP031_AUTHENTICATED_RELEASE', 'OP032_AUTHENTICATED_RELEASE', 'OP033_AUTHENTICATED_RELEASE')
+STAGE_C_ACCEPTED_TOKENS = ('OP034_AUTHENTICATED_RELEASE',)
 STAGE_C_AUTHORIZED = bool(STAGE_C_RELEASE_TOKEN in STAGE_C_ACCEPTED_TOKENS)
 RUN_STAGE_AB_ONLY = not STAGE_C_AUTHORIZED
 if RUN_STAGE_AB_ONLY:
@@ -1253,9 +1253,11 @@ try:
     # Operation 031 (R31-03): explicit Stage C entry gate -- authenticated
     # release token AND successful Stage A + history-floor + complete
     # Stage B acceptance are ALL required before the first coupled iteration.
+    # Op034 (R33A-01): import BEFORE first executable use (was after call).
+    from reduced_space_pdas_newton import stage_c_entry_authorized as _entry_pred
     _stage_b_ok = bool(kv.get('directional_fd_pass') and kv['kdu_suppression_demo']['kdu_nnz_H15_floor'] > 0
             and kv.get('residual_equivalence_pass', False))
-    if not stage_c_entry_authorized(STAGE_C_RELEASE_TOKEN, _stage_b_ok, STAGE_C_ACCEPTED_TOKENS):
+    if not _entry_pred(STAGE_C_RELEASE_TOKEN, _stage_b_ok, STAGE_C_ACCEPTED_TOKENS):
         out['stage_c_executed'] = False
         out['status'] = 'FAIL_STAGE_C_NOT_AUTHORIZED'
         raise StageABBoundary()
@@ -1287,6 +1289,9 @@ try:
         Jcur = Jcur.tocsc()
         if np.any(~np.isfinite(F)):
             newton_status = 'NONFINITE_STATE'; out['status'] = 'FAIL_FEASIBILITY'; save(); break
+        # Op034 (R33A-07): convergence pre-check BEFORE any factorization.
+        if float(np.max(np.abs(F))) < THR:
+            newton_status = 'CONVERGED'; out['status'] = 'COUPLED_RESIDUAL_PASS'; xfin = x.copy(); break
         # Operation 031/032: reduced-space PDAS direction with bounded
         # inner active-set correction loop (R31A-01). Exact-switch rows may
         # move to the active branch (direction-consistent generalized
@@ -1378,7 +1383,9 @@ try:
         _eta_red = float(_diag['backward_error_eta'])
         _eta_full = float(full_backward_error(_Jsel, p, F))
         _eta = max(_eta_red, _eta_full)
-        if lin_res >= 1e-8 * max(1.0, float(np.max(np.abs(F)))) or _eta > 1e-10:
+        _finite_ok = bool(np.all(np.isfinite(_Jsel.data)) and np.isfinite(lin_res)
+                          and np.isfinite(_eta_red) and np.isfinite(_eta_full) and np.isfinite(_eta))
+        if (not _finite_ok) or lin_res >= 1e-8 * max(1.0, float(np.max(np.abs(F)))) or _eta > 1e-10:
             newton_status = 'INACCURATE_LINEAR_DIRECTION'; out['status'] = 'FAIL_COUPLED_LINEAR_SOLVE'
             out['newton_trace'].append({'iteration': it, 'event': 'linear_guard_reject',
                                         'lin_res': lin_res, 'eta_reduced': _eta_red, 'eta_full': _eta_full}); save(); break
