@@ -373,11 +373,11 @@ function Test-OwnerAuthorizedStageAB {
     }
                 $bound053 = @{
         Operation = 'method_c_case3_local_stagec_20261212_053'
-        Review    = 'HND-PREP-PARALLEL-ORCH-R10GB-20261212-001'
-        Commit    = 'ef1be7467ce34b09c238ba6544608ccf04b32ce3'
+        Review    = 'HND-PREP-PARALLEL-ORCH-R10HB-20261212-001'
+        Commit    = '0844394ad3cee3c04d3a6e43a1ba1369f36f1d63'
         Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
-        Manifest  = 'D619D1AC1CC03321D275F14F9CBE72E839FB974D83E6ECEF6E7FA492B0533A3E'
-        Approve   = 'B77727A19EE274BA722BD31098FF9F3F3150AA8E0496B7106635E3EA739A9395'
+        Manifest  = '757941CD5FE4981FE2B247FFB951192F9446AEEF140E7848D972920E9D3D4AB4'
+        Approve   = 'CE0EDD2E3C3FE0A322938EBD7C66741EFAA78F51AEBBBC115D26379BD7F13D9B'
         OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-12_STAGEC_053_RELEASE9_OPTIONB.json'
         CommitField = 'corrected_package_commit'
     }
