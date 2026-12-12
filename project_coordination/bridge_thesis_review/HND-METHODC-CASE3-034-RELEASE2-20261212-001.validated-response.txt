@@ -1,0 +1,384 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-034-RELEASE2-20261212-001",
+  "task_id": "METHOD-C-CASE3-STAGEC-EXECUTABLE-ENTRY-CLOSURE-20261212-034",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "approval_scope": "EXACTLY_ONE_GUARDED_LOCAL_REAL_INPUT_STAGE_C_DIAGNOSTIC_AFTER_MANDATORY_RELEASE_BINDING_AND_PRELAUNCH_VERIFICATION",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE Decision A for exactly one bounded physical Stage C diagnostic attempt. Independent inspection confirms that the decisive AST harness defects identified in the preceding review have been corrected. The numerical diagnostic is byte-identical to the previously reviewed implementation. All six runtime source SHA-256 digests, the submitted qualification harness digest and the existing runtime manifest digest have now been independently recomputed from retrieved repository bytes and match their advertised values. The reported final qualification of 32 passed in 5.37 seconds is corroborated by the updated remote accounting record. Both synthetic invocations are consumed. Remaining release identity reconciliation is mandatory before execution, but requires metadata changes only and does not justify another synthetic invocation or another numerical preparation campaign. Proceed to the physical experiment once the exact RELEASE2 authorization and runtime package are correctly bound. This approval is experiment permission, not scientific acceptance, restart permission or Method C completion.",
+  "decision_separation": {
+    "A_experiment_permission": {
+      "decision": "APPROVE",
+      "authorized_operation": "method_c_case3_local_stagec_20261212_034",
+      "authorized_numerical_commit": "3b66128e55d221e8988ba4dfe54fbd32e5a37ce7",
+      "maximum_real_input_attempts": 1,
+      "maximum_stage_c_solves": 1,
+      "additional_synthetic_invocations": 0,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "automatic_retry": false,
+      "approval_hash_binding_permitted": true,
+      "execution_permission_condition": "Complete the RELEASE2 metadata binding, preserve the rejected RELEASE1 transaction, verify actual local immutable and runtime bytes, establish genuinely applicable owner authorization, validate the archived matching APPROVE response, and confirm the attempt reservation remains unused before launching."
+    },
+    "B_scientific_acceptance": {
+      "decision": "NOT_REQUESTED_NOT_GRANTED",
+      "reason": "The reported synthetic qualification establishes executable-entry readiness, not convergence or physical admissibility of the real coupled increment-16 solution. Actual Stage A/B/C/D evidence requires subsequent independent review."
+    },
+    "C_master_goal_completion": {
+      "decision": "NOT_ESTABLISHED",
+      "reason": "The physical forward-propagation result, accepted restart continuity, multiple incremental remeshing cycles and complete authentic physical and computational-cost evidence remain outstanding."
+    }
+  },
+  "independent_artifact_verification": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "qualified_package_commit": "3b66128e55d221e8988ba4dfe54fbd32e5a37ce7",
+    "previous_numerical_commit": "a90d1096cad78112fedb92f9367d7e7449255850",
+    "previous_metadata_commit": "c9cab1c419ef1049877227defa75b460847d710b",
+    "commit_comparison": {
+      "base": "c9cab1c419ef1049877227defa75b460847d710b",
+      "head": "3b66128e55d221e8988ba4dfe54fbd32e5a37ce7",
+      "commits_ahead": 1,
+      "changed_files": [
+        "tests/unit/test_operation_034_stagec_executable_entry.py"
+      ],
+      "numerical_runtime_changed": false
+    },
+    "sha256_verification": {
+      "method": "Independent SHA-256 computation over base64-decoded repository file bytes. Hash implementation checked against the standard SHA-256 test vector for abc.",
+      "verified_runtime_modules": 6,
+      "matching_runtime_modules": 6,
+      "runtime_modules": {
+        "scripts/validation/diagnose_1427568_consistent_coupled_newton.py": {
+          "sha256": "3718909200030CD87561A2D62C2AE2AEA1623E0F471A6DE7594C92DDB3B44B28",
+          "git_blob": "00fc1e3ef4a82d42c983cbd3853df186eba26078",
+          "match": true
+        },
+        "scripts/validation/coupled_newton_derivative_verification.py": {
+          "sha256": "ACB562182C92EEA0775BBF5D056EA625D77A2BFFD588EC39A56CC1F5132FE729",
+          "git_blob": "0cc66001499522a3bf743a53d6c3024db7d85165",
+          "match": true
+        },
+        "scripts/validation/generate_1427139_forensics_and_figure.py": {
+          "sha256": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+          "git_blob": "d66cce4a75519397af9a8365cea3e7daaa16ac6f",
+          "match": true
+        },
+        "scripts/validation/verify_n3_early_r1_preflight_qa15_to_qa17.py": {
+          "sha256": "0D073C6538A6814824D1E8402122BBBDAF4C543466156EBEFE8CF08000227B81",
+          "git_blob": "e8a98176a7830297d349f9531609a5522006166e",
+          "match": true
+        },
+        "scripts/validation/resolve_qa07_to_qa10_and_donor_212.py": {
+          "sha256": "288457F07462DA0411CD485E4ACF002A8B55DAA07D7DB879759487437242D230",
+          "git_blob": "ad83eb9ec438117f05c371334aab5643abb03b09",
+          "match": true
+        },
+        "scripts/validation/reduced_space_pdas_newton.py": {
+          "sha256": "BB26B9A109874C342BBFD46D41FBC6B94B21D5C28EBE020F0849631DBAA01A95",
+          "git_blob": "b26365994898d283c1f4a71edf208c43f513ae8b",
+          "match": true
+        }
+      },
+      "synthetic_harness": {
+        "path": "tests/unit/test_operation_034_stagec_executable_entry.py",
+        "sha256": "76B8F90BA8A2528A214CF314277DFD0D41587A12EE238734D3F68D22F38F4CA0",
+        "git_blob": "c653d2f28e399d4608172fa57b7c4c85ebe0a63d",
+        "match": true
+      },
+      "existing_release1_runtime_manifest": {
+        "sha256": "E2E33825FD4A2EEF28DC5FFCB6C087D666FCB3696D09F0DBEA926CC628F4B809",
+        "git_blob": "9241dc3f2afa4c0626e3c8391dd00b5eda70f14b",
+        "match": true,
+        "executable_for_release2_without_rebinding": false
+      }
+    },
+    "remote_accounting_verification": {
+      "path": "project_coordination/sessions/2026-12-12_operation_034_accounting.json",
+      "qualified_commit_accounting_blob": "f704b847c8ee9372f98aa25cd59db0f9545929ee",
+      "latest_retrieved_branch_accounting_blob": "23c6799db640a4ff34906dac787fb25d22d72870",
+      "branch_commits_ahead_of_qualified_package": 1,
+      "later_changes": "Accounting and preceding review archival files only.",
+      "latest_accounting_status": "FINAL_QUALIFICATION_PASSED_PENDING_DECISION_A",
+      "synthetic_invocations_consumed": 2,
+      "synthetic_invocations_maximum": 2,
+      "evidence_status": "ACCOUNTING_CONTENT_DIRECTLY_VERIFIED_EXECUTION_RESULTS_REPORTED"
+    }
+  },
+  "findings": [
+    {
+      "id": "R34B-01",
+      "classification": "MINOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The revised harness uses AST nodes, ast.FunctionDef, ast.Module and ast.fix_missing_locations rather than concatenating separately extracted source strings. UTF-8 BOM handling is corrected. The previous deterministic parsing and indentation defects are removed."
+    },
+    {
+      "id": "R34B-02",
+      "classification": "MINOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "StageABBoundary is now explicitly assigned to the existing _Boundary exception class in the synthetic execution namespace. Historical-token and failed-gate rejection tests therefore target the intended exception identity."
+    },
+    {
+      "id": "R34B-03",
+      "classification": "MINOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The AST extraction terminates at the production assignment out['stage_c_executed'] = True and explicitly excludes x0v initialization. The extracted entry path does not execute the physical Newton loop or access immutable physical inputs."
+    },
+    {
+      "id": "R34B-04",
+      "classification": "MINOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "Scoped insertion and removal of scripts/validation in sys.path establishes the required production helper import resolution. T34-02 separately tests historical tokens, absent and invalid tokens, failed directional FD acceptance, zero committed-history-floor Kdu support and failed residual equivalence."
+    },
+    {
+      "id": "R34B-05",
+      "classification": "MINOR",
+      "status": "ACCEPTED_WITH_LIMITATION",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The harness still supplies STAGE_C_ACCEPTED_TOKENS explicitly and begins after the earlier RUN_STAGE_AB_ONLY boundary. It therefore does not independently execute the entire production token initialization and default Stage A/B-only path. However, the actual production declaration has been directly inspected, contains only OP034_AUTHENTICATED_RELEASE, and the diagnostic bytes are unchanged. Static verification combined with the actual entry-fragment qualification is sufficient for this strictly bounded diagnostic experiment. This is not a claim that the entire entrypoint has been dynamically qualified.",
+      "required_action": "Verify the final manifest environment against the unchanged production declaration during prelaunch checks. Do not allocate additional synthetic invocations for this remaining coverage limitation."
+    },
+    {
+      "id": "R34B-06",
+      "classification": "MINOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "T34-04 now inspects the active Operation 034 manifest rather than Operation 033. The expected terminal status is COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE."
+    },
+    {
+      "id": "R34B-07",
+      "classification": "MAJOR",
+      "status": "RESOLVED",
+      "evidence_status": "DIRECTLY_VERIFIED_RAW_BYTES",
+      "finding": "All six advertised runtime SHA-256 digests match independently recomputed repository digests. The previously questioned resolve_qa07_to_qa10_and_donor_212.py digest is confirmed against actual repository bytes. No runtime hash correction or numerical modification is required."
+    },
+    {
+      "id": "R34B-08",
+      "classification": "MAJOR",
+      "status": "QUALIFICATION_ACCEPTED",
+      "evidence_status": "DIRECTLY_VERIFIED_ACCOUNTING_REPORTED_ONLY_EXECUTION",
+      "finding": "The latest remote accounting record confirms the reported second invocation of 32 passed in 5.37 seconds and cumulative consumption of 2/2. The predecessor accounting record remains available at its pinned commit. The reviewer did not independently rerun pytest.",
+      "required_action": "Preserve exact test logs and command arguments. Document whether the reported offline pre-verification executed extracted test fragments or was static inspection. Allocate no further synthetic invocation regardless."
+    },
+    {
+      "id": "R34B-09",
+      "classification": "CRITICAL",
+      "status": "MANDATORY_PRELAUNCH_CONDITION",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The current bound034 wrapper still references HND-METHODC-CASE3-034-RELEASE-20261212-001, commit a90d1096cad78112fedb92f9367d7e7449255850, the RELEASE1 manifest digest and an unbound approval placeholder. The active runtime manifest also retains the RELEASE1 review and package identity. The current published package is consequently not executable under the RELEASE2 authorization until its metadata is reconciled.",
+      "required_action": "Bind this affirmative RELEASE2 decision using a new metadata commit. Reconcile the operation definition, runtime manifest, wrapper and applicable owner authorization to the exact RELEASE2 review identity and corrected package commit. Recompute the final manifest digest after updating its fields. Archive this validated response and bind its actual SHA-256, never an invented digest. Preserve the rejected RELEASE1 transaction at its original immutable commit and archived identity."
+    },
+    {
+      "id": "R34B-10",
+      "classification": "MAJOR",
+      "status": "MANDATORY_PRELAUNCH_CONDITION",
+      "evidence_status": "DIRECTLY_VERIFIED_SOURCE_LIMITATION",
+      "finding": "The wrapper's retrieved manifest binding path includes the eight immutable inputs, environment, operation identity, expected status and other execution parameters. Its visible binding construction does not explicitly incorporate the runtime_source_hashes inventory. Listing runtime digests in the manifest is not by itself proof that actual Windows-local runtime bytes have been verified.",
+      "required_action": "Before invoking the guarded entrypoint, verify all six runtime module hashes and eight immutable input hashes against actual local files. Record those exact checks durably. A mismatch must stop execution before reservation consumption. Do not substitute GitHub hash verification for Windows-local byte verification."
+    },
+    {
+      "id": "R34B-11",
+      "classification": "MINOR",
+      "status": "METADATA_ONLY_CORRECTION_REQUIRED",
+      "evidence_status": "DIRECTLY_VERIFIED",
+      "finding": "The old manifest note still describes Operation 033 and the OP033 token, despite its actual environment specifying OP034_AUTHENTICATED_RELEASE. Correct this stale descriptive note as part of RELEASE2 metadata binding.",
+      "required_action": "Use accurate RELEASE2 metadata. Preserve the distinction between the runtime token and genuinely authenticated review provenance."
+    },
+    {
+      "id": "R34B-12",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "evidence_status": "MISSING_PHYSICAL_RESULT",
+      "finding": "The remaining central scientific question is whether the real increment-16 coupled equilibrium problem converges under the corrected consistent-history Jacobian and reduced-space active-set solver. No physical convergence result has yet been established by this release.",
+      "required_action": "Execute the single approved guarded diagnostic after satisfying mandatory prelaunch conditions. Preserve and review its actual result instead of beginning another speculative solver redesign."
+    }
+  ],
+  "authorized_physical_experiment": {
+    "operation_id": "method_c_case3_local_stagec_20261212_034",
+    "review_handoff_id": "HND-METHODC-CASE3-034-RELEASE2-20261212-001",
+    "qualified_package_commit": "3b66128e55d221e8988ba4dfe54fbd32e5a37ce7",
+    "frozen_numerical_base": "97f8c363f0bed43d945a3bc27007fbf1c42eaa3c",
+    "entrypoint": "Invoke-Mode1LocalStageABFromManifest",
+    "wrapper_path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+    "workspace": "D:\\Master thesis\\methodc-local-97f8c363f",
+    "immutable_input_directory": "inputs_stageab_20261211_013",
+    "output_directory": "results/validation/stagec_20261212_034",
+    "environment": {
+      "MODE1_STAGE_C_RELEASE_031": "OP034_AUTHENTICATED_RELEASE"
+    },
+    "physical_target": {
+      "job_id": 1427568,
+      "case": 3,
+      "step": 3,
+      "committed_increment": 15,
+      "target_increment": 16,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04625080951092959,
+      "load_increment_mm": 5e-11
+    },
+    "execution_limits": {
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 1800,
+      "maximum_assemblies": 2000,
+      "maximum_phase_iterations": 500,
+      "phase_batch_size": 128,
+      "maximum_mechanical_candidates": 512,
+      "maximum_coupled_newton_iterations": 100,
+      "maximum_total_coupled_linear_solves": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_stage_c_solves": 1,
+      "maximum_abaqus_invocations": 0,
+      "maximum_pbs_submissions": 0,
+      "additional_synthetic_invocations": 0,
+      "automatic_retry": false
+    },
+    "expected_scientific_status": "COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE",
+    "alternative_acceptable_experiment_outcome": "A faithfully recorded bounded numerical failure with complete trace, terminal state and execution accounting. Such an outcome is useful negative diagnostic evidence, not successful coupled equilibrium.",
+    "authorization_expiry_utc": "2026-12-13T23:59:59Z",
+    "restart_authorized": false,
+    "production_abaqus_execution_authorized": false,
+    "new_mesh_generation_authorized": false
+  },
+  "mandatory_prelaunch_conditions": [
+    "Archive and validate the matching RELEASE2 response with all canonical identities and freshness checks.",
+    "Bind the exact qualified package commit 3b66128e55d221e8988ba4dfe54fbd32e5a37ce7 across the successor operation definition, runtime manifest and wrapper.",
+    "Preserve the frozen numerical base identity separately from the qualified package identity.",
+    "Update the runtime manifest review_handoff_id to HND-METHODC-CASE3-034-RELEASE2-20261212-001 and reconcile its source and corrected package identities with the operation definition.",
+    "Recompute the updated manifest SHA-256 and bind it consistently in the wrapper and genuinely applicable owner authorization.",
+    "Bind the SHA-256 of the actual archived validated APPROVE response.",
+    "Preserve rejected RELEASE1 records and all consumed historical transactions.",
+    "Verify the six independently reviewed runtime digests against actual local file bytes.",
+    "Verify all eight immutable input bindings against actual local file bytes.",
+    "Verify unchanged execution limits, scientific tolerances, physical target and OP034-exclusive environment token.",
+    "Confirm that the operation reservation is unused, the output directory contains no conflicting previous attempt, and no competing execution is active.",
+    "Confirm authorization has not expired.",
+    "If using Option B, accurately label the provenance OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW. Do not claim cryptographic review authentication or dispatcher attestation that was not obtained.",
+    "Do not invoke the physical diagnostic directly or bypass the guarded wrapper.",
+    "No additional pytest or synthetic qualification invocation is authorized. Metadata reconciliation and read-only identity verification are sufficient."
+  ],
+  "preserved_scientific_invariants": {
+    "diagnostic_residual_gate": "STRICTLY_BELOW_1e-12",
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "finite_difference_relative_tolerance": 1e-5,
+    "finite_difference_near_zero_absolute_tolerance": 1e-9,
+    "finite_difference_h_min": 1e-6,
+    "finite_difference_h_max": 1e-3,
+    "minimum_passing_step_separation_factor": 2,
+    "required_nonzero_jacobian_blocks": 7,
+    "required_structural_zero_blocks": 2,
+    "crossing_stencils_credited": false,
+    "committed_history_floor_required": true,
+    "physical_residual_changes_permitted": false,
+    "analytical_tangent_changes_permitted": false,
+    "uel_changes_permitted": false,
+    "material_parameter_changes_permitted": false,
+    "mesh_changes_permitted": false,
+    "donor_state_changes_permitted": false,
+    "load_target_changes_permitted": false,
+    "irreversibility_relaxation_permitted": false,
+    "diagnostic_arrays_as_restart_checkpoints_permitted": false,
+    "manual_future_crack_corridors_permitted": false,
+    "method_a_reopening_permitted": false
+  },
+  "required_execution_evidence": {
+    "Stage_A": [
+      "Actual predecessor reconstruction status and iteration count.",
+      "Mechanical equilibrium, phase stationarity, projection residual and feasibility measurements.",
+      "Donor and immutable input identities."
+    ],
+    "Stage_B": [
+      "Committed-history-floor Kdu support and suppressed trial-history-floor comparison.",
+      "Residual equivalence measurement.",
+      "All seven nonzero and both structural-zero Jacobian block results.",
+      "Branch-compatible finite-difference intervals and excluded crossing evidence.",
+      "Explicit complete directional FD acceptance before Stage C entry."
+    ],
+    "Stage_C": [
+      "Actual entry authorization and Stage A/B gate outcome.",
+      "Every coupled Newton iteration and residual norm.",
+      "Mechanical, phase-field and projection residual blocks.",
+      "Selected active-set and exact-switch corrections.",
+      "Reduced and full backward errors.",
+      "Linear residual, finite guards and merit directional slope.",
+      "Feasible step limits and blocking rows.",
+      "All attempted and accepted backtracking steps.",
+      "Termination status, assembly count, solve count and elapsed time."
+    ],
+    "Stage_D": [
+      "Final seven-residual audit where available.",
+      "Signed damage and history irreversibility measurements.",
+      "Phase-field bounds and feasibility.",
+      "Reaction-force continuity and available energy measurements.",
+      "Explicit external-work evidence completeness.",
+      "Explicit distinction between numerical residual convergence and complete physical acceptance."
+    ],
+    "provenance_and_accounting": [
+      "Final manifest and approval binding digests.",
+      "Six runtime module and eight immutable input local verification records.",
+      "Attempt reservation and terminal state.",
+      "Actual wrapper and process exit codes.",
+      "Walltime and CPU cost where available.",
+      "Immutable input and committed history post-execution verification.",
+      "Authentic evidence JSON, evidence manifest and terminal evidence with commit-pinned paths and hashes.",
+      "No physical restart designation for diagnostic arrays."
+    ]
+  },
+  "execution_accounting": {
+    "synthetic_invocations_consumed": 2,
+    "synthetic_invocations_maximum": 2,
+    "synthetic_invocations_remaining": 0,
+    "final_synthetic_qualification_reported": {
+      "passed": 32,
+      "failed": 0,
+      "elapsed_seconds": 5.37,
+      "exit_code": 0,
+      "execution_commit": "3b66128e55d221e8988ba4dfe54fbd32e5a37ce7"
+    },
+    "operation_034_real_input_attempts_before_this_approval": 0,
+    "operation_034_real_input_attempts_newly_authorized": 1,
+    "operation_034_stage_c_solves_before_this_approval": 0,
+    "cumulative_pbs_submissions": 138,
+    "cumulative_pbs_cap": 142,
+    "remaining_pbs_allocation_not_authorized": 4,
+    "new_pbs_authorization": 0
+  },
+  "failure_policy": {
+    "prelaunch_identity_failure": "Stop before physical execution. Preserve the exact failed check and reconcile only the metadata or local-byte identity discrepancy. Never bypass the guard or consume another reservation to work around it.",
+    "Stage_A_or_B_failure": "Do not enter Stage C. Preserve complete bounded negative diagnostic evidence. The guarded physical attempt remains consumed if execution was launched.",
+    "Stage_C_failure": "Preserve the complete numerical trace and actual termination reason. Do not retry automatically, alter tolerances, modify the physical model or initiate another solver-development campaign.",
+    "Stage_C_residual_success": "Proceed only through the already implemented terminal audit. Do not promote diagnostic arrays to production restart data.",
+    "Stage_D_incomplete": "Record missing physical evidence explicitly. COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE does not establish a physically accepted restart.",
+    "subsequent_review": "Submit Decision B with the authentic result, whether positive or negative. No additional physical attempt is authorized by this decision."
+  },
+  "review_limitations": [
+    "The reviewer independently inspected repository source and recomputed eight advertised SHA-256 digests: six runtime modules, one synthetic harness and one existing release manifest.",
+    "The 32-test result and its execution duration are reported execution evidence corroborated by the repository accounting record, not independently rerun tests.",
+    "The exact original pytest stdout and complete invocation arguments were not retrieved.",
+    "The harness does not dynamically exercise the entire default Stage A/B-only entry path. This remaining coverage limitation is accepted for the single bounded diagnostic because the unchanged production declarations were independently inspected.",
+    "Windows-local runtime files, immutable inputs, process environment, reservation database and actual owner authorization provenance remain inaccessible to the reviewer and must be verified before launch.",
+    "The final RELEASE2 metadata binding does not yet exist in the retrieved repository state. This approval explicitly permits the necessary metadata-only reconciliation but does not permit execution while the old binding remains active.",
+    "The reviewer has not executed a physical calculation, submitted a job, modified repository files or invoked the execution wrapper.",
+    "The canonical rules and policy hashes are echoed from the request; this review's independent byte-level hash verification was limited to the specified eight release artifacts."
+  ],
+  "next_instruction_to_antigravity": "PROCEED TO THE PHYSICAL EXPERIMENT. Complete the RELEASE2 metadata-only binding immediately using this affirmative Decision A. Preserve the qualified runtime source bytes and rejected RELEASE1 transaction. Reconcile the manifest, operation definition, bound034 wrapper, genuinely applicable owner authorization and archived APPROVE digest to HND-METHODC-CASE3-034-RELEASE2-20261212-001 and package commit 3b66128e55d221e8988ba4dfe54fbd32e5a37ce7. Verify all six runtime modules and eight immutable inputs against actual Windows-local bytes, confirm all prelaunch conditions, then invoke Invoke-Mode1LocalStageABFromManifest exactly once for method_c_case3_local_stagec_20261212_034. Preserve the 1800-second, 2000-assembly, 100-Newton-iteration, 200-linear-solve and 20/1000-backtracking limits. Stage C must remain inaccessible unless Stage A and the complete Stage B scientific gates pass. Do not run any additional synthetic qualification, Abaqus analysis or PBS job. Do not change the physical model, tolerances, donor, mesh or load target. Archive the actual terminal result and complete execution evidence, then submit a fresh commit-pinned Decision B review. If the experiment fails, preserve the bounded negative evidence without automatic retry. The immediate priority is measured physical numerical evidence before the research freeze, not another preparation campaign. No further independent preparation review is required for the specified metadata-only binding, provided every mandatory condition is satisfied and all reviewed runtime bytes remain unchanged.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the real Case 3 increment-16 coupled displacement, damage and multiplier system reaches simultaneous equilibrium with the committed-history-floor consistent Jacobian and reduced-space active-set Newton solver under the unchanged scientific thresholds.",
+    "expected_numerical_result": "Exactly one guarded local real-input diagnostic after successful RELEASE2 binding, producing COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE or a faithfully measured bounded failure, with authentic Stage A/B/C/D evidence, complete numerical trace and execution accounting for subsequent Decision B review.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
