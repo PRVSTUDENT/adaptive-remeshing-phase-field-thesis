@@ -1431,7 +1431,8 @@ try:
             # forward load (existing qualified mechanical component logic:
             # Newton on free mechanical DOFs only, damage/multiplier held).
             if _lname == 'forward_target':
-                _pred47 = {'before': None, 'after': None, 'iterations': 0}
+                _pred47 = {'before': None, 'after': None, 'iterations': 0,
+                           'registered_max_iterations': 50, 'status': 'NOT_STARTED'}
                 _r_pre47 = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
                                            _exp_hq, _exp_ht, False)
                 _pred47['before'] = _c47(_r_pre47[0], _r_pre47[2], _r_pre47[3], _r_pre47[4], free)
@@ -1441,6 +1442,7 @@ try:
                     _Ru47 = np.asarray(_rJ47[2])[free]
                     _pred47['iterations'] = _pit + 1
                     if float(np.max(np.abs(_Ru47))) < 1e-12:
+                        _pred47['status'] = 'MECHANICALLY_EQUILIBRATED'
                         break
                     _Kuu47 = _rJ47[1][0:nf, 0:nf]
                     try:
@@ -1453,6 +1455,8 @@ try:
                     _u_full.ravel()[free] = _u_full.ravel()[free] + _du47
                     _u_full = _recon47(_u_full, _u_full.ravel()[free], free,
                                        _ltarget, _upper_idx47, _rp_idx47)
+                if _pred47['status'] == 'NOT_STARTED':
+                    _pred47['status'] = 'PREDICTOR_ALLOWANCE_EXHAUSTED_NOT_EQUILIBRATED'
                 _r_post47 = _assemble_exp47(_u_full, _d_full, _l_full, _exp_lb_full,
                                             _exp_hq, _exp_ht, False)
                 _pred47['after'] = _c47(_r_post47[0], _r_post47[2], _r_post47[3], _r_post47[4], free)
@@ -1493,6 +1497,8 @@ try:
                         _state47['termination_mechanism'] = 'SHARED_OUTER_LIMIT'
                         break
                     exp_outer47[0] += 1
+                    if _cit == int(LIM['maximum_coupled_newton_iterations']):
+                        _state47['termination_mechanism'] = 'SHARED_OUTER_NATURAL_EXHAUSTION'
                     # R47R3-05: fixed-row classification recomputed from
                     # CURRENT experimental bounds each iteration.
                     _fixed47 = np.abs(upper - _exp_lb_red) <= IMMUTABLE['near_equality_classification_tolerance']
@@ -1502,9 +1508,11 @@ try:
                     _J47 = _rJ[1].tocsc()
                     if float(np.max(np.abs(_F47))) < EXP_THR:
                         _corr_pass47 = True
+                        _state47['termination_mechanism'] = 'EXPERIMENTAL_TOLERANCE_MET'
                         break
                     if linear_solves[0] >= LIM['maximum_total_coupled_linear_solves']:
                         _state47['correction_trace'].append({'iteration': _cit, 'event': 'linear_solve_limit'})
+                        _state47['termination_mechanism'] = 'LINEAR_SOLVE_LIMIT'
                         break
                     _rem47, _dl47 = prospective_subproblem_allowance(
                         _cum_subproblem_s[0],
@@ -1513,6 +1521,7 @@ try:
                         time.monotonic(), _soft_deadline)
                     if _dl47 is None:
                         _state47['correction_trace'].append({'iteration': _cit, 'event': 'cumulative_subproblem_limit'})
+                        _state47['termination_mechanism'] = 'CUMULATIVE_SUBPROBLEM_LIMIT'
                         break
                     linear_solves[0] += 1
                     _t47s = time.monotonic()
@@ -1532,6 +1541,7 @@ try:
                             'iteration': _cit, 'event': 'trust_region_failure',
                             'detail': repr(_se47),
                             'counter_snapshot': getattr(_se47, 'counter_snapshot', {})})
+                        _state47['termination_mechanism'] = 'TRUST_REGION_FAILURE'
                         break
                     try:
                         _vd47 = validate_trust_region_direction(
@@ -1546,6 +1556,7 @@ try:
                             'iteration': _cit, 'event': 'nondescent',
                             'slope': _vd47['directional_merit_slope'],
                             'tr_diag': _td47})
+                        _state47['termination_mechanism'] = 'NON_DESCENT_DIRECTION'
                         break
                     def _resid47(_xt, _hq=_exp_hq, _ht=_exp_ht, _lb=_exp_lb_full,
                                  _ut=_u_full, _dt=_d_full, _lt=_l_full):
@@ -1559,6 +1570,7 @@ try:
                     _allowed47 = max(0, min(int(LIM['maximum_backtracking_trials_per_iteration']), _rem_trials47))
                     if _allowed47 <= 0:
                         _state47['correction_trace'].append({'iteration': _cit, 'event': 'trial_budget_exhausted'})
+                        _state47['termination_mechanism'] = 'TRIAL_BUDGET_EXHAUSTED'
                         break
                     _ev47 = []; _cnt47 = [0]
                     _acc47 = False; _alp47 = 0.0; _tr47 = _ev47
@@ -1587,6 +1599,7 @@ try:
                         'selected_model_slope': float(_vd47['selected_model_slope']),
                         'trials': _tr47, 'attempted_candidates': int(_cnt47[0])})
                     if not _acc47:
+                        _state47['termination_mechanism'] = 'BACKTRACKING_EXHAUSTED'
                         break
                     _x47 = _x47 + _alp47 * _p47v
                     _u_full.ravel()[free] = _x47[0:nf]
@@ -1595,9 +1608,9 @@ try:
                                           _exp_hq, _exp_ht, False)
                     _c5 = _c47(_r5[0], _r5[2], _r5[3], _r5[4], free)
                     _state47['correction_trace'][-1]['residuals_after'] = _c5
-                    _state47['termination_mechanism'] = 'EXPERIMENTAL_TOLERANCE_MET'
                     if _p47(_c5, EXP_THR):
                         _corr_pass47 = True
+                        _state47['termination_mechanism'] = 'EXPERIMENTAL_TOLERANCE_MET'
                         break
                 # R47R3-04: FINAL candidate repeatability (3 identical-state
                 # evaluations, recomputed classifications) before acceptance.
