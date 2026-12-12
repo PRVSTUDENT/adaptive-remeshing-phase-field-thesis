@@ -1,0 +1,473 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-HPCCAMPAIGN-DECISIONA-20261212-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE immediate reconciliation and removal of obsolete internal HPC campaign restrictions following the explicit owner directive of December 12, 2026. The cumulative PBS cap of 142 and four-additional-submissions restriction are superseded. Concurrent HPC jobs and multicore execution are permitted where technically justified. The code finalisation deadline is December 15, 2026. Prioritize numerical convergence and physical fracture continuation instead of prolonged administrative reporting. Preserve genuine cluster restrictions, numerical correctness, protected scientific assets, authenticated execution and independent review.",
+  "owner_directive": {
+    "effective_date": "2026-12-12",
+    "authority": "EXPLICIT_CURRENT_USER_DIRECTIVE",
+    "scope": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "panasas_storage_problem": "RESOLVED_AS_REPORTED_BY_OWNER",
+    "previous_project_pbs_cap": 142,
+    "new_project_pbs_cap": null,
+    "fixed_cumulative_project_cap_enabled": false,
+    "previous_additional_pbs_limit": 4,
+    "new_fixed_additional_pbs_limit": null,
+    "concurrent_hpc_jobs_permitted": true,
+    "local_pc_only_restriction": false,
+    "single_cpu_policy_restriction": false,
+    "one_job_at_a_time_policy_restriction": false,
+    "permitted_cpu_allocations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "higher_cpu_allocations_permitted_when_justified": true,
+    "preferred_computational_environment": "HPC",
+    "code_finalisation_deadline": "2026-12-15",
+    "thesis_submission_deadline": "2027-01-13",
+    "requires_repeated_owner_approval_to_increase_cumulative_cap": false,
+    "actual_cluster_scheduler_and_resource_policies_remain_applicable": true
+  },
+  "restriction_origin": {
+    "commit": "fb74d06dddd607691d24d7122c51def635b025b6",
+    "recorded_owner_directive_date": "2026-12-10T22:05:00Z",
+    "registered_by": "Claude Code",
+    "affected_files": [
+      "project_coordination/ACTIVE_SESSION.json",
+      "project_coordination/ACTIVE_TASK.json",
+      "scripts/validation/record_overnight_campaign_directive.py"
+    ],
+    "finding": "The 142 cap originated from a previous bounded overnight Case 3 campaign consisting of 138 consumed submissions plus four additional submissions. It was not established by the inspected evidence as a university-imposed scheduler quota.",
+    "disposition": "Retain the historical record but discontinue enforcement of this cumulative project cap in future active Method C operations."
+  },
+  "restrictions_to_remove": [
+    {
+      "restriction": "Cumulative PBS submission cap of 142",
+      "disposition": "REMOVE"
+    },
+    {
+      "restriction": "Maximum four additional PBS submissions",
+      "disposition": "REMOVE"
+    },
+    {
+      "restriction": "Mandatory local-PC-only numerical execution",
+      "disposition": "REMOVE"
+    },
+    {
+      "restriction": "Mandatory sequential execution of independent HPC jobs",
+      "disposition": "REMOVE"
+    },
+    {
+      "restriction": "Generic controller max_active=1 for all independent Case 3 operations",
+      "disposition": "REPLACE_WITH_RESOURCE_AWARE_CONCURRENCY"
+    },
+    {
+      "restriction": "Generic mandatory one-CPU allocation for every numerical experiment",
+      "disposition": "REPLACE_WITH_ADAPTER_SPECIFIC_TECHNICALLY_JUSTIFIED_CPU_ALLOCATION"
+    },
+    {
+      "restriction": "Obsolete generic memory and walltime limits inherited from previous campaigns",
+      "disposition": "REPLACE_WITH_OPERATION_SPECIFIC_RESOURCE_REQUIREMENTS_WITHIN_ACTUAL_CLUSTER_LIMITS"
+    },
+    {
+      "restriction": "December 13 code finalisation deadline",
+      "disposition": "REPLACE_WITH_DECEMBER_15_2026"
+    },
+    {
+      "restriction": "Repeated owner requests solely to increase an arbitrary cumulative PBS budget",
+      "disposition": "REMOVE"
+    }
+  ],
+  "requirements_to_preserve": [
+    "Actual university HPC scheduler quotas and usage policies.",
+    "Verified scratch storage availability and storage-system health.",
+    "Available Abaqus licence capacity.",
+    "Operation-specific CPU, memory, walltime and submission accounting.",
+    "Unique job identities and independent scratch directories.",
+    "Authenticated execution through scripts/hpc/Invoke-Mode1Execution.ps1.",
+    "Independent scientific review of numerical experiments.",
+    "No duplicate execution or uncontrolled automatic retry.",
+    "Protected original UEL CE8D5EDC.",
+    "Protected job 1424916.",
+    "Existing Method A F1852 results.",
+    "Immutable donor states and committed history.",
+    "Damage irreversibility and rollback requirements.",
+    "Existing residual, Jacobian and physical acceptance criteria.",
+    "Numerical reproducibility and parallel implementation safety.",
+    "Historical approvals, canonical hashes and archived transaction identities."
+  ],
+  "decision_separation": {
+    "A": {
+      "experiment_permission": "APPROVE_POLICY_RECONCILIATION_AND_CONDITIONAL_BOUNDED_HPC_BATCH",
+      "owner_hpc_authorization": "CONFIRMED_BY_CURRENT_USER_DIRECTIVE",
+      "fixed_cumulative_submission_cap": "REMOVED_FOR_FUTURE_ACTIVE_CAMPAIGN",
+      "initial_batch_maximum_submissions": 3,
+      "initial_batch_limit_is_global_campaign_cap": false,
+      "execution_condition": "Complete the canonical policy migration, establish technically qualified operation manifests and satisfy the authenticated execution controller. Preserve the existing transaction context. Do not execute against mismatched or stale policy bindings."
+    },
+    "B": {
+      "scientific_acceptance": "NOT_REQUESTED_FOR_PROPOSED_HPC_RESULTS",
+      "release9_forward_equilibrium": "NOT_ESTABLISHED",
+      "release9_continuation_checkpoint": "NOT_ESTABLISHED",
+      "note": "The RELEASE9 terminal record has been inspected, but full independent Decision B acceptance of its numerical evidence is separate from this HPC execution authorization."
+    },
+    "C": {
+      "master_completion": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "stop_authorized_for_goal_completion": false
+    }
+  },
+  "independent_evidence_inspection": {
+    "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+    "branch": "agy/gap-f1640-10-r1-implementation",
+    "requested_commit_resolved": "f3cc04b4f5544f07b987b25b3d41c51ef1772bb8",
+    "inspected_artifacts": [
+      {
+        "path": "project_coordination/bridge_thesis_review/HPC_CAMPAIGN_PROPOSAL_V1_20261212.json",
+        "git_blob_sha": "fcae0013eed033003273a74161bd28018bde34a8",
+        "retrieval_scope": "ACTIVE_BRANCH",
+        "classification": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "project_coordination/bridge_thesis_review/OP053_RELEASE9_TERMINAL_RECORD_20261212.json",
+        "git_blob_sha": "d84645f04c17c2dee9eb7d39aa5209d43503134e",
+        "retrieval_scope": "ACTIVE_BRANCH",
+        "classification": "DIRECTLY_INSPECTED"
+      }
+    ],
+    "limitations": [
+      "The short commit reference did not resolve through the file retrieval endpoint. Both documents were retrieved through the active branch instead.",
+      "Commit f3cc04b4f5544f07b987b25b3d41c51ef1772bb8 was independently resolved through commit inspection and records the RELEASE9 terminal result. The HPC proposal requires its own correct immutable commit binding before execution.",
+      "Raw RELEASE9 numerical artifacts and their supplied SHA-256 values were not independently recomputed.",
+      "Current Panasas health, live scheduler resources, institutional quotas and Abaqus licences have not been independently verified by the reviewer.",
+      "The UEL SMP/MPI safety classification is reported in the inspected proposal. The complete underlying thread-safety audit was not independently inspected.",
+      "No repository changes, policy migration or HPC submissions have been performed by the reviewer."
+    ]
+  },
+  "release9_result": {
+    "physical_attempt_executed": true,
+    "physical_attempt_consumed": true,
+    "target_u2_mm": 0.04630080946092959,
+    "increment_from_donor_mm": 0.00005,
+    "historical_experimental_equilibrium": "PASS_REPORTED",
+    "forward_experimental_equilibrium": "FAIL",
+    "termination": "SHARED_OUTER_NATURAL_EXHAUSTION",
+    "trace_entries": 100,
+    "cauchy_fallback_directions": 67,
+    "combined_initial_pre_correction": 9.666910947511095e-7,
+    "combined_last_pre_correction": 4.1644363494457466e-7,
+    "combined_pre_correction_reduction_percent_approximate": 56.92,
+    "last_recorded_residual_to_experimental_threshold_ratio_approximate": 4164,
+    "assembly_calls": 433,
+    "elapsed_seconds": 436.96,
+    "exact_terminal_post_correction_residual": null,
+    "forward_crack_propagation": false,
+    "valid_continuation_checkpoint": false,
+    "interpretation": "Halving the displacement increment approximately halved the residual magnitude but did not eliminate the phase/projection convergence bottleneck. More computational resources should be used to investigate stronger numerical strategies, rather than blindly repeating progressively smaller increments.",
+    "automatic_release9_retry_authorized": false
+  },
+  "hpc_batch_decisions": [
+    {
+      "job_id": "HPC-A1",
+      "decision": "APPROVE_CONDITIONAL",
+      "purpose": "Identify the phase-stationarity and projection-residual bottleneck, active-set behaviour and available residual-block evolution.",
+      "cpus": 1,
+      "memory_gb": 16,
+      "maximum_walltime_hours": 2,
+      "maximum_pbs_submissions": 1,
+      "concurrent_execution_permitted": true,
+      "new_physical_solves_authorized": 0,
+      "conditions": [
+        "Use authentic RELEASE8 and RELEASE9 traces.",
+        "Check whether the required active-set data were actually recorded.",
+        "Classify absent per-iteration quantities as MISSING rather than inventing them.",
+        "If the operation is inexpensive offline trace processing, execute it immediately in the fastest available environment without wasting a PBS submission."
+      ],
+      "expected_result": "Evidence-supported identification of the dominant phase/projection stagnation mechanism and a proposed numerical correction."
+    },
+    {
+      "job_id": "HPC-A2",
+      "decision": "APPROVE_CONDITIONAL",
+      "purpose": "Investigate conditioning, reduced-space coupled directions, residual-block scaling and block-preconditioner effectiveness using authenticated available numerical matrices.",
+      "cpus": 1,
+      "memory_gb": 16,
+      "maximum_walltime_hours": 2,
+      "maximum_pbs_submissions": 1,
+      "concurrent_execution_permitted": true,
+      "new_physical_solves_authorized": 0,
+      "conditions": [
+        "Confirm the archived Jacobian or operator data actually exist.",
+        "Do not silently regenerate unavailable matrices through an unapproved physical execution.",
+        "Use sparse numerical methods appropriate to the actual problem size.",
+        "Preserve the governing equations and consistent-history tangent."
+      ],
+      "expected_result": "A ranked evidence-supported set of candidate solver improvements capable of addressing the observed forward-convergence plateau."
+    },
+    {
+      "job_id": "HPC-B1",
+      "decision": "APPROVE_CONDITIONAL",
+      "purpose": "Bounded Python numerical-kernel scalability pilot comparing the single-thread reference with multicore execution.",
+      "cpu_allocations_to_compare": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "allocated_cpus": 8,
+      "memory_gb": 32,
+      "maximum_walltime_hours": 2,
+      "maximum_pbs_submissions": 1,
+      "concurrent_execution_permitted": true,
+      "abaqus_smp_authorized": false,
+      "abaqus_mpi_authorized": false,
+      "conditions": [
+        "Implement a proper qualified Python diagnostic adapter rather than misclassifying the operation as an Abaqus demonstration.",
+        "Preserve the existing serial reference configuration.",
+        "Verify actual thread counts and CPU affinity.",
+        "Measure assembly and sparse linear algebra costs separately.",
+        "Demonstrate numerical equivalence within existing acceptance requirements.",
+        "Do not assume that increasing BLAS threads accelerates sparse matvec or SciPy LSMR.",
+        "Prioritize this pilot only if its expected benefit justifies the remaining research time."
+      ],
+      "expected_result": "Measured walltime, CPU utilization, speedup, memory use and numerical-equivalence evidence identifying whether multicore execution provides a practical benefit."
+    }
+  ],
+  "findings": [
+    {
+      "id": "HPC-F01",
+      "severity": "CRITICAL",
+      "finding": "The explicit current owner directive supersedes the obsolete cumulative project submission cap.",
+      "required_action": "Remove active enforcement of 142 and four-additional-submission limits. Do not request another arbitrary cumulative cap."
+    },
+    {
+      "id": "HPC-F02",
+      "severity": "CRITICAL",
+      "finding": "The proposal reports that the existing Abaqus UEL is not SMP-safe or MPI-safe because of COMMON-block state and unsynchronized sweep bookkeeping.",
+      "required_action": "Do not interpret removal of administrative CPU restrictions as proof of UEL parallel safety. Concurrent independent serial Abaqus jobs are permissible when separately qualified. Multicore Abaqus execution requires demonstrated parallel correctness."
+    },
+    {
+      "id": "HPC-F03",
+      "severity": "MAJOR",
+      "finding": "The current Python diagnostic explicitly pins OPENBLAS_NUM_THREADS and OMP_NUM_THREADS to one. Higher CPU allocations alone will not accelerate all numerical kernels.",
+      "required_action": "Prefer independent concurrent computational experiments immediately. Enable multicore execution where measured scalability supports it."
+    },
+    {
+      "id": "HPC-F04",
+      "severity": "MAJOR",
+      "finding": "RELEASE9 reproduced the historical experimental equilibrium but failed meaningful forward coupled equilibrium.",
+      "required_action": "Preserve RELEASE9 as a bounded nonpassing result. Do not repeat RELEASE9 or repeatedly halve displacement increments without a new scientific justification."
+    },
+    {
+      "id": "HPC-F05",
+      "severity": "MAJOR",
+      "finding": "The proposed A1 and A2 operations are principally offline diagnostics. HPC queueing overhead could exceed their computational cost.",
+      "required_action": "Use HPC for expensive numerical experiments. Execute lightweight evidence analysis immediately in whichever environment gives the fastest actual time-to-result."
+    },
+    {
+      "id": "HPC-F06",
+      "severity": "MAJOR",
+      "finding": "The current canonical execution controller retains obsolete generic one-CPU and single-active-job restrictions.",
+      "required_action": "Reconcile the controller with the updated owner authorization using adapter-specific resource validation and concurrency-safe reservations. Preserve genuine authentication and safety checks."
+    },
+    {
+      "id": "HPC-F07",
+      "severity": "MAJOR",
+      "finding": "The reviewed proposal is stale with respect to the latest owner instruction removing the cumulative project cap, and its immutable commit binding requires correction.",
+      "required_action": "Publish a corrected proposal and exact commit-pinned manifest under the revised canonical policy. Do not silently rewrite the existing request or response."
+    },
+    {
+      "id": "HPC-F08",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "finding": "It remains unproven whether the current phase/projection stagnation is primarily caused by active-set dynamics, conditioning, nonlinear globalization or another numerical mechanism.",
+      "required_action": "Use parallel independent investigations to distinguish these mechanisms and prioritize the candidate most likely to establish genuine forward equilibrium."
+    }
+  ],
+  "next_instruction_to_antigravity": {
+    "operation_id": "METHOD-C-CASE3-REMOVE-OBSOLETE-HPC-RESTRICTIONS-AND-ACCELERATE",
+    "priority": "IMMEDIATE",
+    "instruction": "Implement the current owner directive now. Remove obsolete internal cumulative PBS and generic serial execution restrictions. Do not spend the remaining research period repeatedly requesting authorization to increase an artificial submission cap. Prepare technically qualified concurrent HPC numerical operations and continue the persistent independent review loop until Method C is scientifically complete or the revised December 15 deadline is reached.",
+    "phase_1_immediate_policy_reconciliation": {
+      "preparation_wall_limit_seconds": 600,
+      "inspect_and_update": [
+        ".agents/scripts/bridge_rules.txt",
+        ".agents/scripts/bridge_research_policy.json",
+        "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "Applicable execution gate and adapter definitions",
+        "project_coordination/ACTIVE_TASK.json",
+        "project_coordination/ACTIVE_SESSION.json",
+        "Current operation definitions",
+        "Current execution manifests",
+        "Active watchdog deadline configuration",
+        "Deployed PAD bridge canonical policy copies"
+      ],
+      "required_changes": [
+        "Remove the active cumulative PBS cap of 142.",
+        "Remove the four-additional-submission restriction.",
+        "Replace generic single-job concurrency with resource-aware concurrent execution.",
+        "Replace generic single-CPU restrictions with qualified adapter-specific resource requirements.",
+        "Permit 8, 16, 32, 64 and higher CPU allocations when technically justified and available.",
+        "Replace the December 13 active code finalisation deadline with December 15.",
+        "Retain cumulative PBS usage as accounting only.",
+        "Represent the absence of a cumulative project cap explicitly in the schema rather than using a fictitious large numerical cap.",
+        "Maintain operation-specific finite submission and resource bounds to prevent duplicate or uncontrolled execution.",
+        "Update future bridge rules and policy hashes from the actual modified canonical bytes."
+      ],
+      "mandatory_validation": [
+        "Verify that a qualified operation is not rejected solely because cumulative PBS usage exceeds 142.",
+        "Verify that two independently qualified jobs can receive separate concurrent reservations.",
+        "Verify that qualified multicore Python operations can request supported resources.",
+        "Verify that unsafe Abaqus SMP/MPI execution remains blocked.",
+        "Verify that duplicate job identities remain blocked.",
+        "Verify that missing scientific review and invalid authentication remain blocked.",
+        "Verify that protected UEL and historical evidence remain unchanged.",
+        "Verify that pending transactions retain their original canonical hashes.",
+        "Publish exact changed files, commit identities and actual test results."
+      ]
+    },
+    "phase_2_hpc_readiness": {
+      "required_actions": [
+        "Inspect actual HPC scheduler capacity and current job state through authorized mechanisms.",
+        "Verify the current Panasas storage availability rather than relying exclusively on historical restrictions.",
+        "Verify sufficient scratch space and use independent job directories.",
+        "Confirm the installed Python, NumPy, SciPy, Abaqus and compiler environments as applicable.",
+        "Reconcile immutable donor files and source hashes.",
+        "Validate the diagnostic execution adapter and parallel-safe output handling.",
+        "Prepare corrected commit-pinned manifests for the approved initial HPC operations."
+      ],
+      "measurable_completion_check": "Every proposed job has a valid numerical purpose, authenticated input files, an exact executable identity, technically appropriate resources, a unique output location and a qualified execution path."
+    },
+    "phase_3_initial_concurrent_batch": {
+      "maximum_initial_pbs_submissions": 3,
+      "maximum_concurrent_initial_jobs": 3,
+      "maximum_initial_allocated_cpus_if_all_jobs_run": 10,
+      "maximum_initial_requested_memory_gb_if_all_jobs_run": 64,
+      "maximum_walltime_per_job_hours": 2,
+      "job_selection": [
+        "HPC-A1",
+        "HPC-A2",
+        "HPC-B1"
+      ],
+      "instructions": [
+        "Run the independent qualified operations concurrently where beneficial.",
+        "Skip unnecessary scheduler submissions when the corresponding offline calculation can finish immediately.",
+        "Use the newly reconciled controller without bypassing its authentication or operation-identity requirements.",
+        "Do not repeat RELEASE9.",
+        "Do not launch parallel-unsafe Abaqus UEL configurations.",
+        "Collect and archive results as soon as each operation terminates.",
+        "Do not delay scientific progress merely because another independent job remains active."
+      ],
+      "note": "The three-job bound applies only to this initial named batch. It is not a new cumulative campaign cap."
+    },
+    "phase_4_accelerated_physical_convergence_campaign": {
+      "priority": "HIGHEST_AFTER_INITIAL_BOTTLENECK_EVIDENCE",
+      "instruction": "Translate the verified bottleneck findings into distinct bounded numerical recovery operations. Prepare multiple technically qualified independent physical convergence experiments for concurrent HPC execution rather than sequentially exhausting each solver-development strategy.",
+      "candidate_strategies": [
+        "Improved reduced-space primal-dual active-set coupled Newton directions.",
+        "Consistent coupled block preconditioning.",
+        "Improved phase/projection residual treatment preserving the original governing equations.",
+        "Mathematically consistent staggered or hybrid initialization followed by fully coupled equilibrium verification.",
+        "Efficient sparse direct or iterative solver configurations.",
+        "Parallel finite element assembly where numerical equivalence is demonstrated."
+      ],
+      "requirements": [
+        "Use the immutable registered donor state.",
+        "Preserve the original physical problem.",
+        "Preserve the experimental coupled acceptance threshold of 1e-10.",
+        "Preserve strict and intermediate classifications.",
+        "Require the registered repeatability and physical audits.",
+        "Reject unconverged states as continuation checkpoints.",
+        "Do not authorize unsafe simultaneous mutation of shared solver state.",
+        "Review the selected physical operations through the canonical bridge."
+      ],
+      "resource_strategy": "Use multiple independent single-CPU jobs when the solver is serial. Use 8, 16, 32, 64 or higher CPUs for implementations with demonstrated parallel scalability. Do not waste resources allocating idle cores."
+    },
+    "phase_5_complete_method_c": {
+      "required_sequence": [
+        "Establish meaningful forward coupled equilibrium.",
+        "Validate a genuine production continuation checkpoint.",
+        "Demonstrate actual crack propagation.",
+        "Evaluate the F1852 measured refinement driver.",
+        "Generate the next adaptive mesh where indicated.",
+        "Transfer displacement, damage and history.",
+        "Re-equilibrate at the unchanged prescribed displacement.",
+        "Advance loading.",
+        "Repeat successful adaptive cycles through the registered fracture endpoint.",
+        "Publish mesh, damage, convergence, reaction-force, energy and computational-cost evidence.",
+        "Submit final master completion evidence for independent Decision C."
+      ]
+    },
+    "bridge_policy_migration": {
+      "current_transaction_hashes_remain_unchanged": true,
+      "future_transactions_use_revised_canonical_hashes": true,
+      "new_hashes_must_be_computed_from_actual_files": true,
+      "retroactive_rewriting_of_approvals": false,
+      "required_action": "Archive this response under its original transaction context. Publish the revised policy and migration evidence. Use fresh transaction identities and the revised canonical hashes for subsequent execution handoffs. Reconcile this conditional approval with the new policy and exact execution manifests before launching jobs.",
+      "administrative_goal": "Avoid redundant owner approvals for removing or increasing an obsolete cumulative PBS cap while preserving independent scientific review and authenticated execution."
+    }
+  },
+  "persistent_research_loop": {
+    "condition": "WHILE master_goal_status == OPEN",
+    "parent_master_task_status": "IN_PROGRESS",
+    "sequence": [
+      "AGY/Codex/Command Code",
+      "PAD",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_request.ready",
+      "ChatGPT/Muse independent scientific review",
+      "C:\\Users\\pruth\\OpenClawPAD\\ChatGPTBridge\\bridge_response.ready",
+      "PAD",
+      "AGY/Codex/Command Code",
+      "Execute qualified concurrent operations",
+      "Archive authentic numerical evidence",
+      "Submit results for review",
+      "Continue with the next authorized operation"
+    ],
+    "stop_after_intermediate_task_completion": false,
+    "stop_after_initial_hpc_batch_completion": false,
+    "stop_because_cumulative_pbs_exceeds_142": false,
+    "normal_completion_condition": "Validated independent Decision C returns master_goal_status COMPLETE with acceptance evidence and action STOP.",
+    "other_stop_or_hold_conditions": [
+      "Explicit owner stop.",
+      "December 15, 2026 code finalisation deadline.",
+      "Genuine institutional HPC resource or quota restriction.",
+      "Unresolved technical safety, authentication or scientific execution blocker."
+    ]
+  },
+  "accounting": {
+    "last_reported_cumulative_pbs_submissions": 138,
+    "historical_cumulative_cap": 142,
+    "active_cumulative_project_cap": null,
+    "cumulative_project_cap_enforcement": false,
+    "initial_named_batch_maximum_new_submissions": 3,
+    "projected_cumulative_if_all_initial_jobs_submitted": 141,
+    "actual_new_submissions_verified_in_this_review": 0,
+    "requires_further_owner_cap_expansion": false,
+    "protected_job": 1424916,
+    "protected_uel": "CE8D5EDC",
+    "method_a_results": "PRESERVE_UNCHANGED",
+    "code_finalisation_deadline": "2026-12-15",
+    "thesis_submission_deadline": "2027-01-13"
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether concurrent HPC numerical investigations and technically justified multicore execution can accelerate identification and resolution of the phase-stationarity and projection-residual bottleneck preventing meaningful Case 3 forward equilibrium.",
+    "expected_numerical_result": "Immediately reconcile and remove obsolete internal HPC campaign restrictions, qualify concurrent execution, complete the bounded initial HPC diagnostic batch where beneficial, and select evidence-supported concurrent physical convergence experiments leading toward a valid forward continuation checkpoint and repeated adaptive remeshing cycles.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_directive": "REMOVE THE OBSOLETE INTERNAL HPC RESTRICTIONS NOW. THE 142 PBS CAP IS SUPERSEDED BY THE CURRENT OWNER DIRECTIVE. NO NEW ARBITRARY CUMULATIVE PROJECT CAP. USE HPC CONCURRENTLY AND MULTICORE RESOURCES WHERE TECHNICALLY JUSTIFIED. COMPLETE CANONICAL POLICY RECONCILIATION WITHOUT BYPASSING AUTHENTICATION OR GENUINE HPC LIMITS. PRIORITIZE PHYSICAL CONVERGENCE AND ADAPTIVE FRACTURE CONTINUATION. THE CODE FINALISATION DEADLINE IS DECEMBER 15, 2026. MASTER GOAL REMAINS OPEN. CONTINUE THE RESEARCH LOOP."
+}
