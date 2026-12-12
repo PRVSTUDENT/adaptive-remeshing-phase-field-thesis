@@ -260,7 +260,18 @@ function Test-OwnerAuthorizedStageAB {
         OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_034_OPTIONB.json'
         CommitField = 'corrected_package_commit'
     }
-    if ($OperationId -eq $bound034.Operation) { $bound = $bound034 }
+        $bound036 = @{
+        Operation = 'method_c_case3_local_stagec_20261212_036'
+        Review    = 'HND-METHODC-CASE3-036-RELEASE-20261212-001'
+        Commit    = '89d04e5f065050958d7d962db77e42822cf5ef47'
+        Source    = '97f8c363f0bed43d945a3bc27007fbf1c42eaa3c'
+        Manifest  = '9988484D52B9C83981DEEBF9B99BD2A869DB40643D40F800E48AB87D5EE04ABD'
+        Approve   = 'TO_BE_PINNED_AT_COMMIT'
+        OwnerAuth = 'project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_036_OPTIONB.json'
+        CommitField = 'corrected_package_commit'
+    }
+    if ($OperationId -eq $bound036.Operation) { $bound = $bound036 }
+    elseif ($OperationId -eq $bound034.Operation) { $bound = $bound034 }
     elseif ($OperationId -eq $bound033.Operation) { $bound = $bound033 }
     elseif ($OperationId -eq $bound032.Operation) { $bound = $bound032 }
     elseif ($OperationId -eq $bound031.Operation) { $bound = $bound031 }
@@ -318,7 +329,7 @@ function Test-Mode1LocalAuthorization {
     # Operation-specific owner-authorized alternative provenance route (Option B, 2026-12-11).
     # Applies ONLY to the single Stage A/B operation; every other operation uses the unchanged
     # dispatcher --check-review path below.
-    if ($OperationId -in @('method_c_case3_local_stageab_20261211_001','method_c_case3_local_stageab_20261211_018','method_c_case3_local_stageab_20261211_019','method_c_case3_local_stageab_20261211_020','method_c_case3_local_stageab_20261211_021','method_c_case3_local_stageab_20261211_022','method_c_case3_local_stageab_20261211_023','method_c_case3_local_stageab_20261211_025','method_c_case3_local_stageab_20261212_027','method_c_case3_local_stageab_20261212_029','method_c_case3_local_stageab_20261212_030','method_c_case3_local_stagec_20261212_031','method_c_case3_local_stagec_20261212_032','method_c_case3_local_stagec_20261212_033','method_c_case3_local_stagec_20261212_034')) {
+    if ($OperationId -in @('method_c_case3_local_stageab_20261211_001','method_c_case3_local_stageab_20261211_018','method_c_case3_local_stageab_20261211_019','method_c_case3_local_stageab_20261211_020','method_c_case3_local_stageab_20261211_021','method_c_case3_local_stageab_20261211_022','method_c_case3_local_stageab_20261211_023','method_c_case3_local_stageab_20261211_025','method_c_case3_local_stageab_20261212_027','method_c_case3_local_stageab_20261212_029','method_c_case3_local_stageab_20261212_030','method_c_case3_local_stagec_20261212_031','method_c_case3_local_stagec_20261212_032','method_c_case3_local_stagec_20261212_033','method_c_case3_local_stagec_20261212_034','method_c_case3_local_stagec_20261212_036')) {
         return Test-OwnerAuthorizedStageAB -Workspace $Workspace -OperationId $OperationId
     }
     $dispatcher = Join-Path $Workspace 'scripts/controller/review_dispatcher.py'
@@ -947,7 +958,7 @@ function Invoke-Mode1LocalStageABFromManifest {
     # Operation 019 (J08): exact-operation routing includes the 019 Option B
     # operation alongside preserved 001/018; every other operation still requires
     # the authenticated dispatcher receipt state. No receipt is fabricated.
-    $ownerAuthorizedOp = ($OperationId -in @('method_c_case3_local_stageab_20261211_001','method_c_case3_local_stageab_20261211_018','method_c_case3_local_stageab_20261211_019','method_c_case3_local_stageab_20261211_020','method_c_case3_local_stageab_20261211_021','method_c_case3_local_stageab_20261211_022','method_c_case3_local_stageab_20261211_023','method_c_case3_local_stageab_20261211_025','method_c_case3_local_stageab_20261212_027','method_c_case3_local_stageab_20261212_029','method_c_case3_local_stageab_20261212_030','method_c_case3_local_stagec_20261212_031','method_c_case3_local_stagec_20261212_032','method_c_case3_local_stagec_20261212_033','method_c_case3_local_stagec_20261212_034'))
+    $ownerAuthorizedOp = ($OperationId -in @('method_c_case3_local_stageab_20261211_001','method_c_case3_local_stageab_20261211_018','method_c_case3_local_stageab_20261211_019','method_c_case3_local_stageab_20261211_020','method_c_case3_local_stageab_20261211_021','method_c_case3_local_stageab_20261211_022','method_c_case3_local_stageab_20261211_023','method_c_case3_local_stageab_20261211_025','method_c_case3_local_stageab_20261212_027','method_c_case3_local_stageab_20261212_029','method_c_case3_local_stageab_20261212_030','method_c_case3_local_stagec_20261212_031','method_c_case3_local_stagec_20261212_032','method_c_case3_local_stagec_20261212_033','method_c_case3_local_stagec_20261212_034','method_c_case3_local_stagec_20261212_036'))
     if (-not $ownerAuthorizedOp -and -not (Test-Path -LiteralPath $statePath)) { throw 'RELEASE_MANIFEST_NOT_AUTHENTICATED' }
 
     $m = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
