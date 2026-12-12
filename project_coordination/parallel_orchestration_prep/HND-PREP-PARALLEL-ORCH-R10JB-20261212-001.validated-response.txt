@@ -1,0 +1,243 @@
+{
+
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-R10JB-20261212-001",
+
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "master_goal_status": "OPEN",
+
+  "action": "CONTINUE",
+
+  "review_summary": {
+
+    "overall_assessment": "APPROVE RELEASE10J terminal accounting and select exact line search as the next successor. Qualification PASS 40/40; physical _r10j historical PASS, forward exhaustion trace 100, PDAS applied 99, Cauchy 28, assemblies 436, elapsed 823.92 s, combined residual and last blocks identical to RELEASE10I factorized trajectory. Linear-solve accuracy is therefore excluded as the plateau mechanism. Reported limiting mechanism is tiny accepted step fractions, median alpha 0.0125, with weak directions; alpha distribution itself is REPORTED_ONLY in the terminal record and must be evidenced in the successor handoff. Next operation: token-gated exact line search along the feasible PDAS/Cauchy direction minimizing the registered merit/residual measure over the feasible alpha interval with bounded evaluations and unchanged Armijo/feasibility/audit gates, synthetic qualification, one contingent physical attempt. Block-preconditioned/Schur variant remains prepared for subsequent concurrent qualification if exact line search does not break the plateau. No threshold relaxation, iteration-count-only increase or increment halving.",
+
+    "scientific_acceptance": "NOT_REQUESTED",
+
+    "master_completion": "NOT_REQUESTED",
+
+    "m1_forward_equilibrium_established": false,
+
+    "valid_forward_checkpoint_established": false,
+
+    "repeated_adaptive_remeshing_established": false,
+
+    "linear_solve_accuracy_excluded_as_plateau_mechanism": true
+
+  },
+
+  "decision_separation": {
+
+    "(A)": {
+
+      "category": "Experiment permission",
+
+      "status": "APPROVE_EXACT_LINE_SEARCH_SUCCESSOR",
+
+      "exact_line_search_variant_authorized": true,
+
+      "block_preconditioned_preparation_authorized": true,
+
+      "fresh_dedicated_qualification_executions_authorized": 1,
+
+      "qualification_wall_seconds_max": 300,
+
+      "conditional_local_physical_attempts_authorized": 1,
+
+      "physical_wall_seconds_max": 1800,
+
+      "physical_assembly_calls_max": 2000,
+
+      "additional_pbs_submissions_authorized": 0,
+
+      "additional_abaqus_invocations_authorized": 0,
+
+      "hpc_execution_authorized": false,
+
+      "automatic_retry_authorized": false,
+
+      "once_only_accounting": true
+
+    },
+
+    "(B)": {
+
+      "category": "Scientific acceptance",
+
+      "status": "NOT_REQUESTED",
+
+      "release10j_results_accepted": false,
+
+      "forward_equilibrium_established": false,
+
+      "forward_crack_propagation_established": false
+
+    },
+
+    "(C)": {
+
+      "category": "Master goal completion",
+
+      "status": "NOT_REQUESTED",
+
+      "master_goal_status": "OPEN",
+
+      "completion_authorized": false
+
+    }
+
+  },
+
+  "evidence": [
+
+    {
+
+      "artifact": "OP053_RELEASE10J_TERMINAL_RECORD_20261212.json",
+
+      "verification_status": "DIRECTLY_VERIFIED",
+
+      "commit": "6ca20f81",
+
+      "observations": {
+
+        "qualification": "40 passed in 1.92s, exit_code 0",
+
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r10j",
+
+        "historical": "PASS experimental audit",
+
+        "forward_termination": "SHARED_OUTER_NATURAL_EXHAUSTION",
+
+        "trace_entries": 100,
+
+        "pdas_applied_entries": 99,
+
+        "cauchy_fallback_entries": 28,
+
+        "assembly_calls_used": 436,
+
+        "elapsed_seconds": 823.92,
+
+        "combined_pre_last": 3.7327431440031056e-07,
+
+        "identical_to_release10i": true,
+
+        "forward_experimental_pass_1e-10": false,
+
+        "checkpoint_established": false,
+
+        "abaqus": 0,
+
+        "pbs": 0
+
+      }
+
+    },
+
+    {
+
+      "artifact": "Accepted alpha mechanism",
+
+      "verification_status": "REPORTED_ONLY",
+
+      "observations": {
+
+        "median_accepted_alpha": 0.0125,
+
+        "interpretation": "Tiny accepted step fractions and weak directions limit residual reduction; full alpha/backtrack distribution must be included in successor evidence"
+
+      }
+
+    }
+
+  ],
+
+  "findings": [
+
+    {
+
+      "id": "F01",
+
+      "severity": "CRITICAL",
+
+      "status": "OPEN_SUCCESSOR_SELECTED",
+
+      "title": "Globalization, not linear algebra, limits convergence",
+
+      "finding": "Sparse-direct and factorized trajectories are identical in counts and residual blocks, excluding linear-solve accuracy. Median accepted alpha 0.0125 indicates backtracking globalization accepts only tiny fractions of otherwise applied PDAS directions, producing slow plateau decay.",
+
+      "required_action": "Implement token-gated exact line search: for each feasible descent direction, minimize registered merit/residual measure over feasible alpha interval with bounded evaluations, preserve true-slope Armijo acceptance, feasibility, H15 trial-history semantics and rollback of rejected trials. Record alpha candidates, merit values, selected alpha, evaluations and rejection reasons per iteration."
+
+    },
+
+    {
+
+      "id": "F02",
+
+      "severity": "MAJOR",
+
+      "status": "OPEN",
+
+      "title": "Exact line search must not become energy minimization replacing registered equations",
+
+      "finding": "Line-search merit must remain tied to the registered coupled residual/projection system and H15 history problem. Substituting a different energy functional would change the problem being solved.",
+
+      "required_action": "Document merit definition, derivative/slope consistency, feasible interval construction and equivalence to existing Armijo gate. Synthetic tests must show selected alpha improves merit without violating bounds, no-healing or history preservation."
+
+    },
+
+    {
+
+      "id": "F03",
+
+      "severity": "SCIENTIFIC UNCERTAINTY",
+
+      "status": "OPEN",
+
+      "title": "M1 remains unestablished",
+
+      "finding": "Combined residual remains about 3733x above 1e-10 after 100 iterations. No checkpoint or repeated remeshing claim is supported.",
+
+      "required_action": "If exact line search does not materially break plateau, stop and return for block-preconditioned/concurrent alternative ruling; no blind retry."
+
+    }
+
+  ],
+
+  "next_operation": {
+
+    "research_contract": {
+
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+      "method": "METHOD_C",
+
+      "operation": "method_c_phase3_forward_propagation",
+
+      "numerical_uncertainty": "Does exact line search along feasible PDAS/Cauchy directions, minimizing the registered merit over the feasible alpha interval, overcome median alpha 0.0125 backtracking limitation and reach combined residual <=1e-10 at the unchanged forward target?",
+
+      "expected_numerical_result": "Synthetic exact-line-search qualification PASS, then one contingent local historical-plus-forward attempt maximum 1800 seconds and 2000 assemblies, zero PBS/Abaqus, reporting alpha distribution, merit evaluations, PDAS/Cauchy counts, block residuals and audit.",
+
+      "indicator_type": "F1852_MEASURED_DRIVER",
+
+      "indicator_role": "METHOD_C_DRIVER",
+
+      "causal_evidence_status": "PLANNED"
+
+    }
+
+  },
+
+  "next_instruction_to_antigravity": "COMMAND CODE — EXACT LINE SEARCH PDAS SUCCESSOR, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, authorizing correlation HND-PREP-PARALLEL-ORCH-R10JB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. Accepted facts: qualification PASS 40/40; _r10j identical plateau to _r10i, PDAS 99/100, Cauchy 28, assemblies 436, combined last 3.7327431440031056e-7, linear accuracy excluded, reported median accepted alpha 0.0125, no equilibrium/checkpoint, 0 Abaqus/PBS. Authorized work: (1) Evidence alpha/backtrack/slope distribution from _r10i/_r10j traces with labels. (2) Implement token-gated exact line search only: feasible alpha interval from bounds/H15 floor, bounded merit evaluations per iteration with stated cap, registered coupled residual/projection merit definition documented, true-slope Armijo acceptance preserved, rejected trials do not permanently update history, feasibility/no-healing/validator/audit unchanged. Record alpha candidates, merit values, selected alpha, evaluations, backtracks and rejection reasons. Prepare block-preconditioned/Schur specification in parallel without executing it. No energy-functional substitution, threshold relaxation, iteration-count-only increase, increment halving, masking/scaling change without evidence and separate ruling. (3) Synthetic tests: exact alpha selection on known merit, feasible interval endpoint, Armijo rejection, history rollback, token isolation, fail-closed infeasible direction. Static py_compile/audit only before qualification; no pytest pre-run. (4) Bind hashes in new manifest recording this authorizing correlation, fresh unique attempt identity, driver/manifest identity alignment to this correlation, offline identity preflight before reservation consumption, 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical U2=0.04625080951092959 mm, forward U2=0.04630080946092959 mm, combined gate <=1e-10, thresholds unchanged, audit/history/no-healing/rollback required. Pin artifacts to commits actually containing them. (5) Exactly ONE fresh qualification maximum 300 seconds; FAIL stops, no physical attempt or retry. (6) Only if qualification, preflight and all gates PASS, exactly ONE local historical-plus-forward physical attempt maximum 1800 seconds and 2000 assemblies, serial only. Zero PBS/Abaqus/HPC, no second attempt, no automatic retry, no merge, no M2-M7, no next increment/remesh/restart/production use. Record times with clock source, commands, elapsed, assemblies, commit/parent, files/hashes, alpha evidence, qualification receipt, PDAS/Cauchy counts, alpha/merit distribution, historical/forward residuals separately, feasibility, H15/history, no-healing, energy, rollback and missing items. Submit directly to Muse via bridge_request.ready; do not consider operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait."
+
+}
