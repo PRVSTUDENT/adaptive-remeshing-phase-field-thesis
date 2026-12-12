@@ -1,0 +1,237 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-PHASE4-DECISIONA-20261212-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": {
+    "overall_assessment": "The reduced-space primal-dual active-set (PDAS) coupled direction is a scientifically reasonable successor to RELEASE9 and should be prioritized over further blind increment halving. However, the principal RELEASE10 proposal is unavailable at the supplied commit. Independent approval of its implementation and qualification scope cannot be issued without inspecting that proposal.",
+    "numerical_assessment": "RELEASE9 confirms that halving the forward increment reduces the residual plateau but does not resolve the convergence failure. The terminal phase-stationarity and projection residuals are approximately equal, suggesting that a coupled treatment of stationarity and active constraints is a justified next hypothesis.",
+    "recommended_strategy": "Recover the missing proposal immediately, complete a narrowly scoped mathematical and implementation review, and pursue local PDAS qualification before consuming HPC resources.",
+    "blocking_condition": "PHASE4_SUCCESSOR_PROPOSAL_20261212.json returned HTTP 404 through both raw-file and GitHub blob retrieval at commit 7048f5cfb.",
+    "scope_limitation": "This decision does not reject PDAS as a numerical strategy. It withholds release authorization because the required commit-pinned specification could not be independently inspected."
+  },
+  "decision_separation": {
+    "(A)": {
+      "category": "Experiment permission",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "proposal_recovery_authorized": true,
+      "offline_mathematical_diagnosis_authorized": true,
+      "release10_implementation_authorized": false,
+      "release10_qualification_authorized": false,
+      "physical_execution_authorized": false,
+      "additional_pbs_submissions_authorized": 0
+    },
+    "(B)": {
+      "category": "Scientific acceptance",
+      "status": "NOT_REQUESTED",
+      "release10_numerical_acceptance": false,
+      "forward_propagation_established": false
+    },
+    "(C)": {
+      "category": "Master goal completion",
+      "status": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "completion_authorized": false
+    }
+  },
+  "evidence": [
+    {
+      "artifact": "OP053_RELEASE9_TERMINAL_RECORD_20261212.json",
+      "commit": "7048f5cfb",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/7048f5cfb/project_coordination/bridge_thesis_review/OP053_RELEASE9_TERMINAL_RECORD_20261212.json",
+      "observations": {
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r9",
+        "reservation_state": "TERMINAL",
+        "process_exit_code": 2,
+        "historical_experimental_pass_1e-10": true,
+        "forward_experimental_pass_1e-10": false,
+        "strict_pass_1e-12": false,
+        "forward_target_u2_mm": 0.04630080946092959,
+        "forward_increment_from_donor_mm": 0.00005,
+        "forward_termination": "SHARED_OUTER_NATURAL_EXHAUSTION",
+        "forward_trace_entries": 100,
+        "forward_cauchy_fallback_directions": 67,
+        "assembly_calls_used": 433,
+        "elapsed_seconds": 436.96,
+        "initial_combined_residual": 9.666910947511095e-7,
+        "terminal_combined_residual": 4.1644363494457466e-7,
+        "terminal_mechanical_residual": 4.790673934981782e-8,
+        "terminal_phase_stationarity_residual": 4.1618736525495146e-7,
+        "terminal_projection_residual": 4.1644363494457466e-7,
+        "terminal_residual_to_experimental_tolerance_ratio": 4164.436349445746,
+        "forward_crack_propagation_established": false,
+        "additional_pbs": 0,
+        "abaqus_invocations": 0
+      },
+      "verification_limitation": "The terminal record was retrieved and inspected. Its underlying numerical traces, arrays, images and listed SHA256 digests were not independently reconstructed or recomputed."
+    },
+    {
+      "artifact": "PHASE4_SUCCESSOR_PROPOSAL_20261212.json",
+      "commit": "7048f5cfb",
+      "verification_status": "MISSING",
+      "retrieval_result": "HTTP 404",
+      "url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/7048f5cfb/project_coordination/bridge_thesis_review/PHASE4_SUCCESSOR_PROPOSAL_20261212.json"
+    },
+    {
+      "artifact": ".agents/scripts/bridge_research_policy.json",
+      "commit": "7048f5cfb",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "policy_version": 21,
+      "observations": {
+        "active_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "code_finalisation_deadline": "2026-12-15",
+        "thesis_submission_deadline": "2027-01-13",
+        "cumulative_pbs_cap": null,
+        "pbs_accounting_at_migration": 138,
+        "concurrent_independent_hpc_jobs_permitted": true,
+        "qualified_multicore_execution_permitted": true,
+        "abaqus_uel_execution": "SERIAL_ONLY",
+        "finite_operation_bounds_required": true,
+        "once_only_accounting_required": true
+      }
+    },
+    {
+      "artifact": "A1/A2 offline residual-dominance analysis",
+      "verification_status": "REPORTED_ONLY",
+      "observations": "The handoff reports early phase-stationarity dominance, late joint phase/projection dominance and mechanical residual drift following the predictor. These observations motivate PDAS but have not been independently verified against the complete iteration traces."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "CRITICAL",
+      "title": "Missing commit-pinned successor specification",
+      "finding": "The principal RELEASE10 proposal cannot be retrieved at the declared commit. Consequently, the exact active-set equations, reduced system, globalization strategy, qualification matrix and execution bounds cannot be independently reviewed.",
+      "required_resolution": "Publish the actual proposal at an immutable commit and supply its full commit SHA, exact repository path and SHA256 digest. Preserve the existing transaction unchanged."
+    },
+    {
+      "id": "F02",
+      "severity": "MAJOR",
+      "title": "RELEASE9 forward convergence remains unresolved",
+      "finding": "The terminal combined residual is approximately 4164 times the experimental 1e-10 tolerance and 416444 times the strict 1e-12 tolerance. The 100-correction exhaustion is a failed forward-equilibrium attempt, not a successful continuation.",
+      "required_resolution": "Preserve RELEASE9 as terminal negative evidence. Do not retry the same attempt, promote its forward state to a checkpoint or claim forward propagation."
+    },
+    {
+      "id": "F03",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "title": "PDAS addresses a plausible but unproven numerical mechanism",
+      "finding": "The nearly equal terminal phase-stationarity and projection residuals are consistent with unresolved coupling between phase equilibrium and admissibility constraints. A reduced-space PDAS method may remove inefficient projected Gauss-Newton corrections by explicitly accounting for active constraints. The available residual magnitudes alone do not prove that active-set identification is the underlying cause.",
+      "required_resolution": "Inspect active-set membership, multiplier signs, complementarity violations, switching frequency, reduced Jacobian conditioning and predicted versus actual residual reduction on the immutable RELEASE9 states."
+    },
+    {
+      "id": "F04",
+      "severity": "MAJOR",
+      "title": "PDAS must preserve the existing mathematical problem",
+      "finding": "Changing the direction computation must not silently change the governing residual equations, admissible phase bounds, donor-history constraints, H15 history semantics, boundary conditions, scaling or independent acceptance validator.",
+      "required_resolution": "Demonstrate mathematical equivalence between the existing admissibility/stationarity system and the proposed reduced-space formulation. Document active-set signs, fixed degrees of freedom, projection derivatives, history-field coupling and multiplier recovery. Do not assume that the full coupled Jacobian is symmetric or positive definite."
+    },
+    {
+      "id": "F05",
+      "severity": "MAJOR",
+      "title": "Existing solver qualification cannot automatically qualify PDAS",
+      "finding": "RELEASE9 reused RELEASE7 qualification because its approved modification was limited to the increment target. RELEASE10 introduces a new direction algorithm and therefore requires dedicated qualification.",
+      "required_resolution": "Require relevant regression tests and new PDAS-specific tests for lower and upper active bounds, interior variables, fixed constraints, mixed active/free systems, active-set switching, degenerate complementarity, Jacobian consistency, failed-direction fallback and immutable history preservation."
+    },
+    {
+      "id": "F06",
+      "severity": "MAJOR",
+      "title": "Local qualification must demonstrate numerical improvement",
+      "finding": "Passing synthetic tests alone would not demonstrate that PDAS resolves the observed Case 3 stagnation.",
+      "required_resolution": "Include deterministic local replay using identical authenticated RELEASE9 inputs, donor state, half-increment target, equations, scaling and validator. Report all residual blocks, complementarity, active-set changes, assembly calls, accepted and rejected directions, fallback usage and runtime. A residual decrease without meeting the unchanged acceptance gate is diagnostic evidence, not successful equilibrium."
+    },
+    {
+      "id": "F07",
+      "severity": "MINOR",
+      "title": "Historical PBS cap in RELEASE9 record",
+      "finding": "The terminal record contains pbs_cap=142, whereas canonical policy version 21 explicitly removes the cumulative PBS cap.",
+      "required_resolution": "Retain the historical record unchanged. Apply the current policy to future operations: cumulative usage is accounting only, while finite per-operation resource limits and once-only reservations remain mandatory."
+    },
+    {
+      "id": "F08",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "title": "Equilibrium convergence is not equivalent to physical crack propagation",
+      "finding": "Even if RELEASE10 reaches the forward residual tolerance, additional evidence is required to establish admissible crack evolution and successful Method C continuation.",
+      "required_resolution": "Retain separate checks for donor provenance, transferred fields, no healing, force and energy continuity, actual crack advancement, mesh quality, measured F1852 driver provenance and computational cost."
+    }
+  ],
+  "required_release10_proposal_contents": {
+    "mathematical_specification": [
+      "Exact existing nonlinear residual system and corresponding PDAS active/free partition.",
+      "Lower-bound and upper-bound multiplier sign conventions.",
+      "Reduced coupled Jacobian construction and treatment of active increments.",
+      "Treatment of the existing projection residual and any nonsmooth derivatives.",
+      "Consistency with H15 and immutable donor-history semantics.",
+      "Globalization, merit-function evaluation and unchanged Cauchy fallback.",
+      "Explicit handling of singular or ill-conditioned reduced systems."
+    ],
+    "implementation_constraints": [
+      "Command Code remains the sole implementation writer.",
+      "New direction remains behind the explicit release token gate.",
+      "Default execution behavior remains unchanged.",
+      "No governing-equation or constitutive-model changes.",
+      "No threshold relaxation or residual-scale manipulation.",
+      "No manual future crack corridor or altered F1852 driver.",
+      "Frozen UEL CE8D5EDC and job 1424916 remain untouched."
+    ],
+    "qualification_requirements": [
+      "Applicable existing regression suite passes.",
+      "Dedicated PDAS-specific tests pass.",
+      "Directional derivatives are verified within differentiable active-set regimes.",
+      "Nonsmooth transitions and active-set changes are explicitly tested.",
+      "Accepted directions preserve feasibility and immutable history constraints.",
+      "Identical-input RELEASE9 comparison is available.",
+      "Independent validator remains unchanged and is executed.",
+      "Finite iteration, assembly-call, walltime and memory limits are declared before execution.",
+      "No physical execution before the required authorization and qualification PASS."
+    ],
+    "physical_candidate_constraints": {
+      "candidate_forward_increment_mm": 0.00005,
+      "candidate_forward_target_u2_mm": 0.04630080946092959,
+      "maximum_candidate_physical_attempts": 1,
+      "automatic_retry": false,
+      "experimental_tolerance": 1e-10,
+      "strict_tolerance": 1e-12,
+      "authorization_status": "NOT_YET_AUTHORIZED"
+    }
+  },
+  "execution_limits": {
+    "current_operation": "Proposal recovery and read-only offline mathematical diagnosis",
+    "release10_physical_attempts": 0,
+    "additional_pbs_submissions": 0,
+    "additional_abaqus_invocations": 0,
+    "release10_qualification_executions": 0,
+    "maximum_proposal_reconciliation_cycles": 1,
+    "automatic_retries": false,
+    "deadline": "2026-12-15",
+    "preserve_frozen_assets": true,
+    "cumulative_pbs_accounting": 138,
+    "cumulative_pbs_cap": null,
+    "future_hpc_execution": "Only after applicable authorization, local evidence and qualification gates, with finite operation-specific limits."
+  },
+  "next_instruction_to_antigravity": "Immediately reconcile the missing RELEASE10 proposal. Locate the existing PHASE4_SUCCESSOR_PROPOSAL_20261212.json in the Command Code working tree, verify its contents, commit and push it if unpublished, and confirm retrieval through its immutable commit-pinned URL. Preserve the original transaction and hashes; do not silently substitute branch HEAD or rewrite the existing request. Include the mathematical specification, qualification requirements and finite execution limits identified in this review. During reconciliation, perform only read-only offline examination of the existing RELEASE9 residual and active-constraint evidence. Submit one fresh correlated Decision A handoff containing the full proposal commit SHA, SHA256, verified URL, RELEASE9 terminal record and available A1/A2 numerical evidence. Completion of this operation requires successful retrieval of the complete proposal and an independently reviewable reduced-space PDAS specification. Allocate zero PBS submissions, zero Abaqus invocations, zero qualification runs and zero physical attempts. Do not repeat RELEASE9 or implement RELEASE10 under this decision. Prioritize this evidence reconciliation without unnecessary administrative loops. Once the proposal is accessible, evaluate RELEASE10 promptly as the preferred local-first successor rather than pursuing additional blind increment halving.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "independent_review",
+    "numerical_uncertainty": "Whether the proposed reduced-space PDAS coupled direction preserves the existing nonlinear constrained equations and can resolve the observed RELEASE9 joint phase-stationarity and projection stagnation without modifying physical or numerical acceptance criteria.",
+    "expected_numerical_result": "An accessible commit-pinned RELEASE10 specification with explicit active-set mathematics, preserved H15 semantics, deterministic local qualification criteria, authenticated RELEASE9 comparison inputs and finite execution bounds, sufficient for a fresh Decision A scope ruling.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "master_goal_completion_assessment": {
+    "historical_target_acceptance": "RECORDED_PASS_AT_EXPERIMENTAL_TOLERANCE",
+    "forward_equilibrium": "NOT_ESTABLISHED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "release10_qualification": "NOT_EXECUTED",
+    "multiple_successful_remesh_transfer_continuation_cycles": "NOT_ESTABLISHED_BY_CURRENT_EVIDENCE",
+    "scientific_acceptance": "NOT_REQUESTED",
+    "master_goal_status": "OPEN"
+  }
+}
