@@ -1,0 +1,539 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE2-20261212-001",
+  "task_id": "METHOD-C-CASE3-052-COLUMN-SCALED-DIRECTION",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "902305541c166d9857e48f79e6e01abbe14b1a0d",
+  "reviewed_numerical_package": "7c2bcf4b53f14ea6fc82c2a5f3e3776075567b5f",
+  "release_manifest_sha256": "893F20DBAC1D0E86C3B04ED8B20697FC757D4913314E0DEB9A4DBE4501CCE0AB",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "Independent inspection of the actual RELEASE2 commit confirms that the principal RELEASE1 blockers have been substantially resolved. Column scaling is now explicitly enabled only in the intended Operation 052 experimental coupled path. The objective-equivalence regression and genuine scaled-versus-unscaled comparison through the production solver helper are present. The positive diagonal transformation, transformed bounds, physical direction reconstruction and existing acceptance predicates are mathematically consistent. Owner authorization now correctly identifies Operation 052 RELEASE2, and the execution identity bindings agree. Some qualification coverage and diagnostic limitations remain: the new scaled fixed-variable assertion is vacuous because the fixture contains no fixed variables, zero and near-zero columns are not explicitly exercised, and the inner-solver information field records availability rather than actual termination details. These limitations are disclosed and classified as nonblocking for this single bounded experimental permission because the relevant transformation and fixed-variable restoration have been directly inspected, existing production validation remains mandatory, and complete qualification PASS is required before execution. APPROVE exactly one complete qualification followed conditionally by one guarded local physical experiment. Do not initiate another preparation release solely for these disclosed limitations. The immediate scientific priority is obtaining actual forward coupled convergence evidence.",
+  "decision_separation": {
+    "A": {
+      "subject": "Experiment permission",
+      "decision": "APPROVE",
+      "qualification_invocations_authorized": 1,
+      "maximum_qualification_wall_seconds": 300,
+      "physical_attempts_conditionally_authorized": 1,
+      "maximum_physical_wall_seconds": 1800,
+      "physical_attempt_condition": "Complete qualification PASS, genuine matching approval binding, valid owner authorization, runtime authentication, read-only prelaunch PASS and unused reservation.",
+      "maximum_Abaqus_invocations": 0,
+      "maximum_PBS_submissions": 0,
+      "automatic_retry": false
+    },
+    "B": {
+      "subject": "Scientific acceptance",
+      "decision": "NOT_REQUESTED",
+      "reason": "Operation 052 qualification and physical numerical results have not yet been produced."
+    },
+    "C": {
+      "subject": "Master-goal completion",
+      "decision": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "reason": "Meaningful forward coupled equilibrium, authenticated crack propagation and multiple adaptive remesh-transfer-continuation cycles remain unestablished."
+    }
+  },
+  "independently_inspected_artifacts": [
+    {
+      "path": "scripts/validation/reduced_space_pdas_newton.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "579-748",
+      "declared_sha256": "0834471D3E43E68272314DA93D1CBFD95A3F5D63B239E490E08EAA755A851014"
+    },
+    {
+      "path": "tests/unit/test_operation_038_trust_region.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "24-33, 63-68, 364-392, 405-458"
+    },
+    {
+      "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "88-104, 1317-1323, 1358-1386, 1542-1554, 1923-1932"
+    },
+    {
+      "path": "scripts/validation/Invoke-Mode1LocalStageAB.ps1",
+      "verification": "DIRECTLY_VERIFIED",
+      "relevant_lines": "364-376, 440-445, 1100-1106, 1129-1170"
+    },
+    {
+      "path": "project_coordination/local_execution/method_c_case3_local_stagec_20261212_052.release-manifest.json",
+      "verification": "DIRECTLY_VERIFIED_CONTENT"
+    },
+    {
+      "path": "project_coordination/owner_authorization/OWNER_AUTHORIZATION_2026-12-11_STAGEC_052_OPTIONB.json",
+      "verification": "DIRECTLY_VERIFIED_DOCUMENT_CONTENT"
+    },
+    {
+      "path": "project_coordination/operation_definitions/method_c_case3_local_stagec_20261212_052.json",
+      "verification": "DIRECTLY_VERIFIED_CONTENT"
+    }
+  ],
+  "commit_comparison": {
+    "base": "468dd99cb21071694cf68828df9db097bbfd75e7",
+    "head": "902305541c166d9857e48f79e6e01abbe14b1a0d",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "changed_files": 8,
+    "verification": "DIRECTLY_VERIFIED",
+    "observations": {
+      "shared_solver_helper": {
+        "additions": 30,
+        "deletions": 10
+      },
+      "diagnostic_driver": {
+        "additions": 3,
+        "deletions": 2
+      },
+      "qualification_test_file": {
+        "additions": 25,
+        "deletions": 9
+      },
+      "production_wrapper": {
+        "additions": 3,
+        "deletions": 3
+      }
+    },
+    "interpretation": "The changes are localized to the intended numerical intervention, qualification coverage, diagnostic reporting and successor identity bindings."
+  },
+  "findings": [
+    {
+      "id": "OP052-R2-01",
+      "severity": "MAJOR",
+      "status": "OBJECTIVE_PRESERVING_TRANSFORMATION_VERIFIED",
+      "verification": "DIRECTLY_VERIFIED_SOURCE_AND_ANALYTICAL_CHECK",
+      "file": "scripts/validation/reduced_space_pdas_newton.py",
+      "lines": "624-667, 712-714",
+      "finding": "The original scalar residual normalization and fixed-damage elimination are preserved. The solver constructs a finite positive diagonal scale vector D, forms the sparse transformed matrix, divides the free damage bounds by the corresponding positive scale factors and reconstructs the physical direction before returning it.",
+      "mathematical_verification": {
+        "original_objective": "0.5*||A*p-b||_2^2",
+        "transformed_objective": "0.5*||A*D*y-b||_2^2",
+        "coordinate_mapping": "p=D*y",
+        "bound_mapping": "lower_y=lower_p/D; upper_y=upper_p/D",
+        "objective_equivalence": true,
+        "physical_bound_equivalence_in_exact_arithmetic": true,
+        "fixed_variable_substitution_preserved": true,
+        "residual_weighting_changed": false,
+        "normal_equations_introduced": false
+      },
+      "disposition": "Accept the mathematical intervention. No further scaling algorithm modification is requested before this experiment."
+    },
+    {
+      "id": "OP052-R2-02",
+      "severity": "MAJOR",
+      "status": "OPERATION_ISOLATION_RESOLVED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "trust_region_step now declares column_scaling=False. The experimental driver passes column_scaling=True only when the release token identifies Operation 052. The separate strict coupled solver call does not enable scaling.",
+      "supporting_locations": [
+        "reduced_space_pdas_newton.py lines 579-581",
+        "diagnose_1427568_consistent_coupled_newton.py lines 1545-1551",
+        "diagnose_1427568_consistent_coupled_newton.py lines 1926-1931"
+      ],
+      "limitation": "The disabled path still computes column statistics and multiplies by an identity diagonal matrix. It is mathematically unscaled but is not literally identical to the earlier source-level execution path. Bitwise equivalence and identical computational overhead have not been independently established.",
+      "disposition": "Accept the isolation for this bounded experiment. Preserve the existing unscaled regression results and report any qualification failure honestly."
+    },
+    {
+      "id": "OP052-R2-03",
+      "severity": "MAJOR",
+      "status": "OBJECTIVE_EQUIVALENCE_AND_COMPARATIVE_REGRESSIONS_PREPARED",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "tests/unit/test_operation_038_trust_region.py",
+      "lines": "364-389",
+      "verified_coverage": [
+        "Original and transformed residual vectors are explicitly compared.",
+        "Original and transformed squared residual objectives are explicitly compared.",
+        "The actual production trust_region_step helper is called with scaling disabled and enabled on the same manufactured ill-scaled system.",
+        "Both physical directions are required to be finite.",
+        "Scaling enablement flags are checked.",
+        "The scaled original-coordinate model residual infinity norm must be no worse than the unscaled result within the stated numerical allowance.",
+        "The reconstructed scaled damage direction is checked against physical bounds."
+      ],
+      "limitations": [
+        "The standalone objective-equivalence test uses a separately manufactured diagonal transformation rather than directly exposing the production helper's internal scale vector.",
+        "The solver comparison asserts infinity-norm residual quality but does not independently compare the achieved original-coordinate least-squares objective values of both returned directions.",
+        "The trust radius of 1.0 is not a discriminating tighter constraint for the existing damage fixture."
+      ],
+      "qualification_status": "NOT_EXECUTED",
+      "disposition": "Accept the improved regression coverage for experimental permission. Execute the complete qualification once and do not weaken the comparative assertion if it fails."
+    },
+    {
+      "id": "OP052-R2-04",
+      "severity": "MINOR",
+      "status": "NONBLOCKING_FIXED_VARIABLE_TEST_LIMITATION",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The new scaled regression checks fixed-variable restoration only inside if fx.size. However, _fixture3012 initializes fixed as an all-false Boolean array and the new test does not set a fixed entry. Therefore the scaled fixed-variable assertion is not exercised.",
+      "supporting_locations": [
+        "tests/unit/test_operation_038_trust_region.py line 27",
+        "tests/unit/test_operation_038_trust_region.py lines 390-392"
+      ],
+      "existing_support": "The separate test_T38_tr_fixed_rows_prescribed exercises a genuinely fixed damage variable in the default unscaled path. The actual scaled implementation directly preserves the fixed-variable elimination and restores prescribed increments after reconstruction.",
+      "reviewer_judgment": "This is a genuine remaining coverage gap, not an observed numerical defect. Accept it as nonblocking for the present guarded experiment because the relevant source transformation has been inspected and the existing physical-coordinate direction validator checks fixed increments.",
+      "required_execution_audit": "Preserve the fixed-variable validation and record any violation as a failed numerical direction. Do not claim that RELEASE2 independently qualified scaled fixed-variable restoration through a dedicated manufactured regression."
+    },
+    {
+      "id": "OP052-R2-05",
+      "severity": "MINOR",
+      "status": "SCALING_SAFEGUARDS_IMPLEMENTED_WITH_TEST_LIMITATIONS",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/reduced_space_pdas_newton.py",
+      "lines": "651-664",
+      "finding": "The fallback median is now calculated from finite positive column norms. Reciprocal factors are clipped to [1e-12,1e12], followed by a finite-positive fallback. The transformed sparse matrix is explicitly checked for nonfinite entries before invoking the solver.",
+      "verified_safeguards": [
+        "Finite positive fallback median.",
+        "Positive scale factors.",
+        "Finite scale limits.",
+        "Separate zero-column count.",
+        "Separate nonfinite-norm count.",
+        "Separate low and high clipping counts.",
+        "Transformed-matrix finite-entry check."
+      ],
+      "remaining_limitations": [
+        "The new regression does not explicitly construct zero or near-zero Jacobian columns.",
+        "Column norms are computed by squaring sparse entries, so extreme floating-point magnitudes can overflow or underflow during norm calculation. The fallback handles the resulting scale selection, but exact norm statistics are not guaranteed in these extreme cases."
+      ],
+      "disposition": "Preserve the implemented safeguards. Report any nonfinite or clipped-column behavior from actual execution. Do not introduce a different scaling algorithm during this approved experiment."
+    },
+    {
+      "id": "OP052-R2-06",
+      "severity": "MINOR",
+      "status": "DIAGNOSTICS_SUBSTANTIALLY_IMPROVED_NOT_COMPLETE",
+      "verification": "DIRECTLY_VERIFIED",
+      "file": "scripts/validation/reduced_space_pdas_newton.py",
+      "lines": "715-747",
+      "verified_diagnostics": [
+        "Scaling enabled flag.",
+        "Global minimum, maximum and median column norms.",
+        "Mechanical, phase and multiplier column-norm medians.",
+        "Minimum and maximum applied scale factors.",
+        "Zero, nonfinite and clipping counts.",
+        "Median transformed column norm.",
+        "Physical displacement-direction infinity norm.",
+        "Physical damage-direction infinity norm.",
+        "Physical multiplier-direction infinity norm.",
+        "Original-coordinate model residual infinity norm.",
+        "Original-coordinate normalized backward error.",
+        "Solver status and operator accounting."
+      ],
+      "remaining_limitations": [
+        "The per-block column statistics contain medians rather than full distributions.",
+        "The transformed column statistics contain a median rather than a full range.",
+        "inner_solver_info records available or unavailable according to attribute presence. It does not record actual LSMR termination status, iteration count or condition estimate.",
+        "Solver optimality is reported in the coordinates used by the least-squares solver and must not be directly compared with the unscaled optimality value as though both were physical-coordinate quantities."
+      ],
+      "reviewer_judgment": "The available evidence is sufficient to assess the principal numerical hypothesis using original-coordinate residuals, nonlinear merit reduction and measured work. The remaining fields are useful but do not justify another preparation release.",
+      "disposition": "Classify unavailable detailed LSMR information as MISSING or NOT_RECORDED. Do not claim that the current availability flag establishes actual inner-solver convergence."
+    },
+    {
+      "id": "OP052-R2-07",
+      "severity": "MINOR",
+      "status": "INHERITED_EXACT_NEWTON_TEST_LIMITATION",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The existing Operation 051 full-step regression still calculates Jp without asserting Jp=-F. Its bound assertion checks the relationship between the bound and minimizer, not independently that the bound equals 2.",
+      "disposition": "Retain the previously disclosed limitation. Do not reopen Operation 051 qualification or initiate another Operation 052 release solely for this inherited test-description issue."
+    },
+    {
+      "id": "OP052-R2-08",
+      "severity": "MAJOR",
+      "status": "OWNER_AUTHORIZATION_SCOPE_RESOLVED",
+      "verification": "DIRECTLY_VERIFIED_DOCUMENT_CONTENT",
+      "authorization_id": "OWNER-AUTH-2026-12-11-STAGEC-052-OPTIONB-018",
+      "recorded_authorization_time_utc": "2026-12-12T16:18:21Z",
+      "scope": "EXACTLY_ONE_QUALIFICATION_AND_ONE_LOCAL_PHYSICAL_STAGE_C_ATTEMPT_OP052_AFTER_FRESH_DECISION_A",
+      "finding": "The purpose, explicit scope and exclusive binding now consistently identify Operation 052 RELEASE2 and numerical package 7c2bcf4b53f14ea6fc82c2a5f3e3776075567b5f. The stale OP051 scope has been removed.",
+      "provenance_label": "OWNER_AUTHORIZED_WITH_INDEPENDENT_SCIENTIFIC_REVIEW",
+      "is_cryptographically_authenticated_review": false,
+      "limitation": "The committed authorization document was inspected. The human owner's identity and actual authorization event were not independently authenticated.",
+      "disposition": "Use only the exact registered owner-authorized route and preserve its provenance limitations."
+    },
+    {
+      "id": "OP052-R2-09",
+      "severity": "MAJOR",
+      "status": "SUCCESSOR_EXECUTION_BINDINGS_VERIFIED",
+      "verification": "DIRECTLY_VERIFIED",
+      "findings": [
+        "The driver identifies Operation 052 RELEASE2.",
+        "The experimental release token remains OP052_AUTHENTICATED_RELEASE.",
+        "Both PowerShell owner-authorized routing lists contain Operation 052.",
+        "The wrapper, manifest, operation definition and owner authorization agree on the corrected numerical package.",
+        "The declared manifest hash agrees across the inspected binding records.",
+        "The manifest identifies six runtime-source hashes and nine immutable inputs.",
+        "The manifest's stale RELEASE3 increment-policy description has been corrected."
+      ],
+      "limitation": "The raw byte-level hashes and local workstation files were not independently verified.",
+      "disposition": "Complete the established runtime authentication checks before consuming qualification or the physical attempt."
+    },
+    {
+      "id": "OP052-R2-10",
+      "severity": "CRITICAL",
+      "status": "MANDATORY_APPROVAL_BINDING_REQUIRED",
+      "verification": "DIRECTLY_VERIFIED",
+      "finding": "The Operation 052 wrapper approval field remains TO_BE_PINNED_AT_COMMIT, as expected before this independent Decision A.",
+      "required_action": "Archive this genuine matching APPROVE response and bind its actual SHA-256 through the registered owner-authorized procedure. Authenticate the resulting execution wrapper and exact unchanged numerical package.",
+      "restriction": "No qualification or physical attempt may start while mandatory approval and runtime authentication requirements remain unsatisfied. Do not reuse the consumed Operation 051 approval or fabricate cryptographic attestation."
+    },
+    {
+      "id": "OP052-R2-11",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "PHYSICAL_EFFECTIVENESS_REMAINS_UNVERIFIED",
+      "verification": "ANALYTICAL_INFERENCE_AND_PRIOR_REVIEWED_NUMERICAL_EVIDENCE",
+      "finding": "Column scaling can improve the coordinate conditioning encountered by bounded TRF/LSMR, but mathematical objective equivalence does not guarantee improved finite-budget iterative solutions or faster nonlinear convergence. The remaining phase-field and projection residuals may also reflect constraint structure, near-dependencies, or limitations of the inexact inner solution.",
+      "hypothesis": "The positive diagonal right scaling will improve the original-coordinate coupled direction sufficiently to produce substantially greater nonlinear residual reduction than Operation 051.",
+      "causal_evidence_status": "PLANNED",
+      "disposition": "Test this hypothesis now using the same donor, predictor, load targets, residual objective and work limits. Do not introduce a second numerical intervention before observing the result."
+    }
+  ],
+  "authorized_execution_configuration": {
+    "operation_id": "method_c_case3_local_stagec_20261212_052",
+    "release": "RELEASE2",
+    "donor_job": 1427568,
+    "step": 3,
+    "donor_increment": 15,
+    "historical_target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04635080946092959,
+    "historical_to_forward_increment_mm": 0.00009999995,
+    "strict_tolerance": 1e-12,
+    "intermediate_tolerance": 1e-11,
+    "experimental_tolerance": 1e-10,
+    "production_stationarity_tolerance": 1e-6,
+    "production_feasibility_tolerance": 1e-7,
+    "required_passing_repeatability_evaluations": 3,
+    "maximum_attempted_load_states": 2,
+    "maximum_qualification_invocations": 1,
+    "maximum_qualification_wall_seconds": 300,
+    "maximum_physical_attempts": 1,
+    "maximum_physical_wall_seconds": 1800,
+    "maximum_shared_outer_iterations": 100,
+    "maximum_mechanical_predictor_iterations": 50,
+    "maximum_assemblies": 2000,
+    "maximum_phase_iterations": 500,
+    "phase_batch_size": 128,
+    "maximum_mechanical_candidates": 512,
+    "maximum_coupled_subproblems": 200,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_trials_per_line_search": 20,
+    "maximum_stage_c_solves": 1,
+    "trf_max_iter": 10,
+    "coupled_lsmr_maxiter": 100,
+    "coupled_lsmr_tolerance": 1e-6,
+    "trf_tolerance": 1e-8,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_seconds_per_subproblem": 120,
+    "maximum_cumulative_subproblem_seconds": 1200,
+    "soft_deadline_seconds": 1680,
+    "column_scaling_enabled": true,
+    "column_scale_minimum": 1e-12,
+    "column_scale_maximum": 1e12,
+    "authorization_expiry_utc": "2026-12-15T23:59:59Z",
+    "automatic_cutbacks": false,
+    "automatic_retry": false,
+    "additional_tolerance_relaxation": false,
+    "global_strict_threshold_replacement": false,
+    "committed_H15_immutable": true,
+    "experimental_snapshot_production_restart_allowed": false,
+    "maximum_Abaqus_invocations": 0,
+    "maximum_PBS_submissions": 0
+  },
+  "operation_051_comparison_baseline": {
+    "decision_B": "APPROVE_BOUNDED_PARTIAL_NUMERICAL_RESULT",
+    "forward_mechanical_predictor_iterations": 2,
+    "forward_mechanical_predictor_residual": 6.7307270867900115e-15,
+    "initial_forward_combined_inf": 1.9394332621341173e-6,
+    "final_forward_combined_inf": 1.3845405410578306e-6,
+    "initial_forward_merit": 6.643224625968777e-11,
+    "final_forward_merit": 3.662185229906753e-11,
+    "combined_inf_reduction_percent": 28.61107581839103,
+    "merit_reduction_percent": 44.873379479130605,
+    "accepted_corrections": 100,
+    "actual_nonlinear_evaluations": 100,
+    "coupled_operator_evaluations": 22460,
+    "assembly_calls": 433,
+    "diagnostic_wall_seconds": 215.51339420001023,
+    "final_residual_to_experimental_threshold_ratio": 13845.405410578305,
+    "forward_accepted": false,
+    "forward_rolled_back": true,
+    "termination_mechanism": "SHARED_OUTER_NATURAL_EXHAUSTION"
+  },
+  "execution_sequence": [
+    {
+      "stage": 1,
+      "name": "APPROVAL_BINDING_AND_RUNTIME_AUTHENTICATION",
+      "required_checks": [
+        "Archive and validate this exact independent APPROVE response.",
+        "Bind the genuine archived approval hash.",
+        "Confirm valid exact-package owner authorization.",
+        "Authenticate the reviewed package, interpreter, wrapper, actual imports, six runtime sources and nine immutable inputs.",
+        "Confirm that the operation-specific reservation is unused and no duplicate execution exists.",
+        "Preserve Operation 051 terminal evidence and rejected RELEASE1 transaction."
+      ],
+      "on_failure": "STOP_WITH_EXACT_BLOCKER"
+    },
+    {
+      "stage": 2,
+      "name": "SINGLE_COMPLETE_QUALIFICATION",
+      "maximum_invocations": 1,
+      "maximum_wall_seconds": 300,
+      "required_result": "The complete existing qualification suite and new Operation 052 comparative regression pass without omitted mandatory tests, assertion weakening or expected-failure substitution.",
+      "required_regression_output": [
+        "Complete original pytest output.",
+        "Exact pass, fail and skip counts.",
+        "Exit code and elapsed time.",
+        "Actual qualification invocation accounting."
+      ],
+      "on_pass": "PROCEED_TO_GUARDED_PHYSICAL_PRELAUNCH",
+      "on_failure": "STOP_AND_PUBLISH_GENUINE_QUALIFICATION_FAILURE",
+      "automatic_retry": false
+    },
+    {
+      "stage": 3,
+      "name": "GUARDED_PHYSICAL_PRELAUNCH",
+      "required_checks": [
+        "Qualification PASS remains bound to the exact reviewed numerical package.",
+        "Genuine approval binding and owner authorization remain valid.",
+        "Read-only prelaunch PASS with zero launched child processes and zero newly created physical reservations.",
+        "Six runtime-source and nine immutable-input hashes match.",
+        "Actual interpreter and import-resolution identities are verified.",
+        "No conflicting output state, duplicate process or consumed reservation exists."
+      ],
+      "on_failure": "STOP_WITHOUT_PHYSICAL_EXECUTION"
+    },
+    {
+      "stage": 4,
+      "name": "SINGLE_LOCAL_STAGE_C_COLUMN_SCALING_EXPERIMENT",
+      "maximum_attempts": 1,
+      "maximum_wall_seconds": 1800,
+      "execution_route": "Registered guarded local Stage A/B wrapper with exact Operation 052 RELEASE2 manifest.",
+      "required_numerical_intervention": "Positive diagonal column scaling enabled exclusively for the Operation 052 experimental coupled direction solve.",
+      "scientific_priority": "Meaningful forward coupled equilibrium or a precisely characterized comparative numerical failure.",
+      "on_terminal_result": "PRESERVE_AND_PUBLISH_EVIDENCE_THEN_REQUEST_DECISION_B",
+      "automatic_retry": false
+    }
+  ],
+  "required_terminal_evidence": {
+    "historical_and_predictor": [
+      "Reproduction of historical experimental equilibrium.",
+      "Three historical repeatability evaluations.",
+      "Historical physical audit and continuity evidence.",
+      "Reproduction of forward mechanical predictor residuals.",
+      "Actual prescribed forward displacement."
+    ],
+    "column_scaling": [
+      "Scaling enabled flag for every attempted coupled direction where available.",
+      "Original column-norm statistics by variable block.",
+      "Applied scale-factor range.",
+      "Zero-column, nonfinite-norm and clipping counts.",
+      "Transformed column-norm median.",
+      "Original-coordinate model residual infinity norm and backward error.",
+      "Physical displacement, damage and multiplier direction norms.",
+      "Solver status and available inner-solver information."
+    ],
+    "nonlinear_convergence": [
+      "Original-coordinate initial and final combined residual infinity and L2 norms.",
+      "Mechanical, phase stationarity and projection residuals separately.",
+      "Actual trial alphas and model admissibility.",
+      "Predicted and observed merit reductions.",
+      "Complete candidate outcome reconciliation.",
+      "Accepted and rejected correction counts.",
+      "Exact termination mechanism.",
+      "Measured assemblies, operator evaluations, subproblem work, walltime and CPU time.",
+      "Comparison against Operation 051 at matched correction counts and comparable computational work."
+    ],
+    "acceptance": [
+      "Three passing final repeatability evaluations at the unchanged experimental threshold before forward acceptance.",
+      "Separate strict and intermediate residual classifications.",
+      "Audit-time residual passage and existing physical audit.",
+      "Damage irreversibility, fixed-variable preservation and immutable H15.",
+      "Force and energy evidence where an accepted physical state exists.",
+      "Authenticated crack geometry evidence before claiming crack propagation."
+    ],
+    "provenance": [
+      "Genuine approval archive and exact operation binding.",
+      "Observed-versus-expected hashes for six runtime sources and nine immutable inputs before qualification, before physical launch and after terminal execution.",
+      "Complete original qualification output.",
+      "Actual numerical evidence manifest.",
+      "Actual import-resolution evidence.",
+      "Terminal reservation and execution records.",
+      "Commit-pinned numerical evidence paths."
+    ],
+    "failure_policy": "Preserve the complete available evidence on every terminal failure. Mark unavailable diagnostics and provenance records explicitly. Never fabricate missing records or rerun a consumed attempt solely to repair documentation."
+  },
+  "scientific_success_criteria": {
+    "primary": "Reach meaningful forward coupled equilibrium at U2=0.04635080946092959 mm under the unchanged experimental threshold, repeatability requirements and physical acceptance gates.",
+    "secondary": "Establish a scientifically interpretable comparison showing whether positive diagonal column scaling improves the original-coordinate direction quality and nonlinear convergence relative to Operation 051.",
+    "comparison_rules": [
+      "Do not interpret improved scaled-coordinate optimality alone as better physical equilibrium.",
+      "Do not interpret a successful inner or outer least-squares status as coupled nonlinear convergence.",
+      "Do not equate accepted internal corrections with an accepted forward load state.",
+      "Do not claim crack propagation from residual reduction alone.",
+      "If scaling fails to reach equilibrium, preserve the bounded negative result and identify the remaining evidenced numerical mechanism."
+    ],
+    "master_goal_completion": false
+  },
+  "resource_accounting": {
+    "PBS_consumed_before_Op052": 138,
+    "PBS_campaign_limit": 142,
+    "PBS_arithmetic_remaining": 4,
+    "PBS_newly_authorized": 0,
+    "Abaqus_newly_authorized": 0,
+    "cumulative_synthetic_invocations_before_Op052": 12,
+    "Op051_remaining_authorized_attempts": 0,
+    "Op052_RELEASE1_qualification_invocations_authorized": 0,
+    "Op052_RELEASE1_physical_attempts_authorized": 0,
+    "Op052_RELEASE2_qualification_invocations_authorized": 1,
+    "Op052_RELEASE2_physical_attempts_conditionally_authorized": 1,
+    "expected_cumulative_synthetic_invocations_after_single_qualification": 13,
+    "executions_performed_by_reviewer": 0
+  },
+  "research_priority": {
+    "current_date": "2026-12-12",
+    "registered_research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "priority": "HIGH",
+    "instruction": "Proceed to the actual numerical experiment once every execution prerequisite passes. Avoid another preparation-only review cycle for the disclosed nonblocking limitations. The approaching research freeze does not waive physical acceptance or authentication requirements.",
+    "fallback": "If the experiment does not establish forward equilibrium, preserve Operations 051 and 052 as scientifically interpretable comparative results. Explicitly document the unresolved Method C limitations instead of claiming completion."
+  },
+  "review_limitations": {
+    "commit_pinned_solver_source_inspected": true,
+    "commit_pinned_qualification_source_inspected": true,
+    "commit_pinned_driver_source_inspected": true,
+    "exact_wrapper_successor_binding_inspected": true,
+    "manifest_content_inspected": true,
+    "owner_authorization_document_inspected": true,
+    "operation_definition_inspected": true,
+    "commit_comparison_inspected": true,
+    "mathematical_objective_equivalence_reviewed": true,
+    "qualification_independently_executed": false,
+    "physical_simulation_independently_executed": false,
+    "raw_byte_sha256_independently_recomputed": false,
+    "workstation_runtime_files_independently_accessed": false,
+    "reported_read_only_prelaunch_independently_reproduced": false,
+    "human_owner_identity_independently_authenticated": false,
+    "repository_modified_by_reviewer": false,
+    "nonblocking_deviations": [
+      "The scaled fixed-variable regression condition is vacuous because the fixture has no fixed variables.",
+      "Dedicated zero and near-zero column regressions remain absent.",
+      "The scaled-versus-unscaled solver comparison does not explicitly compare both achieved original-coordinate least-squares objectives.",
+      "Actual detailed LSMR termination information is not persisted.",
+      "Per-block and transformed column statistics are limited.",
+      "The disabled scaling path is mathematically unscaled but not independently demonstrated to be bitwise equivalent to Operation 051.",
+      "The inherited exact-Newton test description remains stronger than its assertions."
+    ],
+    "reviewer_decision": "I explicitly classify these remaining deviations as nonblocking for one bounded experimental permission, rather than requiring another preparation release. This is a risk-based scientific review judgment, not a claim that every previously requested regression or diagnostic has been implemented. The mathematical transformation, operation isolation and mandatory physical-coordinate validation provide sufficient grounds for this limited experiment. All existing acceptance and authentication gates remain mandatory.",
+    "decision_basis": "Static inspection of the actual commit-pinned implementation, qualification regressions, mathematical coordinate transformation and exact successor execution bindings. No numerical success is assumed before qualification and physical execution."
+  },
+  "next_instruction_to_antigravity": "PROCEED WITH OPERATION 052 RELEASE2. Decision A is APPROVE for exactly one complete qualification invocation of at most 300 seconds followed, only on complete qualification PASS and successful authentication, by exactly one guarded local Stage C physical experiment of at most 1800 seconds. Archive and bind this genuine approval, verify the exact reviewed numerical package 7c2bcf4b53f14ea6fc82c2a5f3e3776075567b5f, confirm valid owner authorization, authenticate the interpreter, wrapper, actual imports, six runtime sources and nine immutable inputs, and preserve the unused operation reservation. Execute the complete qualification once. If qualification passes and all physical prelaunch gates pass, immediately execute the registered Operation 052 RELEASE2 experiment. Do not prepare RELEASE3 solely for the disclosed nonblocking test and diagnostic limitations. Do not alter the numerical package after approval. Preserve the successful mechanical predictor, model-aware globalization, objective-preserving column scaling, physical equations, original residual objective, frozen UEL, immutable H15, thresholds, forward target and all work budgets. Compare actual original-coordinate coupled direction quality and nonlinear residual progress against Operation 051. If qualification fails, stop and publish the genuine failure without weakening the assertions or launching the physical experiment. On physical termination, whether successful or unsuccessful, preserve and publish the complete available numerical and authentication evidence and request independent Decision B. If meaningful forward equilibrium is achieved, require the existing repeatability and physical audit gates before accepting the state; do not infer crack propagation without authenticated geometry. No automatic retry, tolerance relaxation, additional numerical intervention, Abaqus invocation, PBS submission, Method A modification or new benchmark is authorized. Prioritize actual scientific convergence evidence before the research freeze. The master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether operation-isolated positive diagonal Jacobian-column scaling improves bounded TRF/LSMR coupled direction accuracy sufficiently to accelerate actual nonlinear convergence and resolve the remaining forward equilibrium blocker without changing the original residual objective, physical constraints or acceptance thresholds.",
+    "expected_numerical_result": "Execute exactly one qualified and authenticated Operation 052 RELEASE2 local experiment after complete qualification PASS. Reproduce historical experimental equilibrium and forward mechanical equilibrium, compare scaled original-coordinate direction quality and nonlinear convergence against Operation 051, and either achieve meaningful forward coupled equilibrium under unchanged acceptance criteria or document a precisely classified comparative numerical failure. Publish terminal evidence for independent Decision B.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
