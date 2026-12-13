@@ -1,0 +1,330 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAH-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": {
+    "verdict": "Approve the independently corroborated execution-blocker diagnosis. Recommend a dedicated Stage C execution-adapter revision, developed and qualified offline under the existing authenticated governance framework. Do not execute through the incompatible Stage A/B adapter or bypass its rejection.",
+    "independent_confirmation": "The inspected require_python_review() implementation explicitly requires STAGE_A_B_REEXECUTION_ONLY, zero Stage C iterations, zero coupled Newton solves and exactly one CPU with 16 GB RAM. These restrictions are incompatible with the proposed eight-CPU Stage C SEMI experiment.",
+    "important_positive_result": "Command Code correctly respected the fail-closed preconditions from HPCAG. The reported zero-submission outcome is the appropriate response to this execution-control incompatibility.",
+    "selected_resolution": "Prepare a dedicated Stage C adapter revision with explicit authenticated Stage C review scope. Preserve the existing Stage A/B adapter and every applicable execution-control safeguard.",
+    "rejected_resolution": "Do not disguise the Stage C experiment as Stage A/B re-execution, reuse an incompatible dispatcher decision, invoke raw qsub, or use a local-only wrapper as an unauthorized HPC submission route.",
+    "authorization_status": "Offline design and qualification preparation approved. Deployment of execution-control changes requires the appropriate owner authorization and independent review. No new physical execution or PBS allocation is granted by this response.",
+    "scientific_priority": "Keep the numerical SEMI experiment unchanged. The current blocker concerns execution authorization and deployment identity, not the phase-field equations or numerical formulation.",
+    "completion": "Forward equilibrium and the Method C master objective remain unresolved."
+  },
+  "evidence": {
+    "requested_commit": "b30d9a9d4",
+    "actual_blocker_record_commit": "e9edb986fc5ec54bbe9cae6fd318c5f4791f40df",
+    "commit_binding_status": "CORRECTION_REQUIRED",
+    "directly_inspected_artifacts": [
+      {
+        "path": "project_coordination/parallel_orchestration_prep/OP053_HPCAG_EXECUTION_BLOCKER_20261213.json",
+        "commit": "e9edb986fc5ec54bbe9cae6fd318c5f4791f40df",
+        "git_blob_sha1": "45139e0b54bc6ed12175da34543cc0064a87bafd",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/e9edb986fc5ec54bbe9cae6fd318c5f4791f40df/project_coordination/parallel_orchestration_prep/OP053_HPCAG_EXECUTION_BLOCKER_20261213.json",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/hpc/mode1_execution_gate.py",
+        "commit": "e9edb986fc5ec54bbe9cae6fd318c5f4791f40df",
+        "git_blob_sha1": "5b1125d6c8fb1e812a997a0d9653fc427b49338f",
+        "inspected_sections": [
+          "require_python_review",
+          "prepare",
+          "dependency_error"
+        ],
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "commit": "e9edb986fc5ec54bbe9cae6fd318c5f4791f40df",
+        "git_blob_sha1": "ff67ee2f443f4fa1985917cf645930c6a2505e5f",
+        "verified_behavior": "Uses a fixed repository root and requires the execution manifest to reside within that repository's authorized Mode-I model directory.",
+        "status": "DIRECTLY_INSPECTED"
+      }
+    ],
+    "verified_existing_stage_ab_review_contract": {
+      "approval_scope": "STAGE_A_B_REEXECUTION_ONLY",
+      "reauthorizes_consumed_attempt": true,
+      "maximum_wall_seconds": 600,
+      "maximum_assembly_calls": 200,
+      "maximum_phase_preflight_iterations": 500,
+      "phase_release_batch_size": 128,
+      "maximum_stage_c_iterations": 0,
+      "maximum_coupled_newton_solves": 0,
+      "resources": {
+        "cpus": 1,
+        "memory_gb": 16,
+        "walltime_hours": 4,
+        "execution": "single-rank serial"
+      },
+      "required_review_provenance": "Authenticated dispatcher REVIEWED state, reviewer identity, correlation binding, task identity, pinned commit, exact manifest SHA-256 and immutable input equality."
+    },
+    "reported_runtime_source_mismatch": {
+      "main_driver_hash_prefix": "C1144E05",
+      "main_helper_hash_prefix": "A722DE15",
+      "prepared_driver_hash_prefix": "A9D8F4C6",
+      "prepared_helper_hash_prefix": "10BD8322",
+      "verification_status": "REPORTED_ONLY_FOR_LOCAL_WORKSTATION_FILES"
+    },
+    "reported_execution_outcome": {
+      "new_PBS_submissions": 0,
+      "new_Abaqus_invocations": 0,
+      "execution_gate_bypassed": false,
+      "status": "REPORTED_FAIL_CLOSED"
+    },
+    "duplicate_input_check": {
+      "uploaded_files": 2,
+      "byte_identical": true,
+      "sha256": "365649b9874f1c69942194783b22df4d55c7ef39b7085f484da980a049c01cdd",
+      "transactions_to_process": 1
+    }
+  },
+  "decision_separation": {
+    "(A) experiment permission": {
+      "status": "EXECUTION_BLOCKED",
+      "offline_adapter_design_and_qualification": "APPROVED",
+      "maximum_nonphysical_preparation_seconds": 1800,
+      "production_gate_deployment": "REQUIRES_APPROPRIATE_OWNER_AUTHORIZATION_AND_REVIEW",
+      "previous_HPCAG_allocation": "Preserve the conditional approval and its unconsumed accounting. It is not transferable to a changed execution-control implementation without explicit reconciliation.",
+      "new_PBS_submissions_authorized": 0,
+      "new_physical_solver_attempts_authorized": 0,
+      "new_Abaqus_invocations_authorized": 0,
+      "automatic_retries": false
+    },
+    "(B) scientific acceptance": {
+      "stage_ab_adapter_incompatibility": "DIRECTLY_VERIFIED",
+      "reported_fail_closed_execution": "ACCEPTED_AS_REPORTED",
+      "local_runtime_source_mismatch": "REPORTED_ONLY",
+      "budget_600_SEMI_experiment_design": "PREVIOUSLY_ACCEPTED",
+      "new_stage_c_adapter": "NOT_IMPLEMENTED_OR_QUALIFIED",
+      "forward_equilibrium": "NOT_DEMONSTRATED",
+      "forward_crack_propagation": "NOT_DEMONSTRATED",
+      "adaptive_checkpoint_acceptance": "NOT_APPROVED"
+    },
+    "(C) completion": {
+      "status": "NOT_REQUESTED_OPEN",
+      "master_goal_complete": false
+    }
+  },
+  "findings": [
+    {
+      "id": "OP053-AH-01",
+      "classification": "CRITICAL",
+      "finding": "The existing Python adapter is specifically restricted to Stage A/B re-execution. It cannot truthfully authenticate the proposed Stage C forward solver operation.",
+      "evidence": "require_python_review() requires STAGE_A_B_REEXECUTION_ONLY, maximum_stage_c_iterations=0, maximum_coupled_newton_solves=0 and exactly one CPU.",
+      "required_action": "Preserve this restriction for all existing Stage A/B executions. Prepare a distinct, explicitly authorized Stage C execution contract rather than weakening the existing check."
+    },
+    {
+      "id": "OP053-AH-02",
+      "classification": "CRITICAL",
+      "finding": "The existing review requirement is enforced at both preparation and dependency validation. Changing only a manifest label or the resource values cannot resolve the incompatibility.",
+      "required_action": "Any proposed Stage C adapter must retain authenticated review verification at preparation and reservation, including exact manifest, commit, task, resource and immutable-input bindings. Do not remove or bypass review authentication."
+    },
+    {
+      "id": "OP053-AH-03",
+      "classification": "MAJOR",
+      "finding": "The fixed repository root conflicts with the prepared runtime source location. The reported main-worktree driver and helper hashes differ from the qualified preparation-worktree hashes.",
+      "required_action": "Propose a controlled deployment of the pinned runtime and execution-control components through the authorized repository-management route. Keep the active research worktree, authoritative ledger and protected files unchanged until deployment approval is established."
+    },
+    {
+      "id": "OP053-AH-04",
+      "classification": "MAJOR",
+      "finding": "The execution-blocker record is absent at the requested b30d9a9d4 reference and was independently recovered at e9edb986fc5ec54bbe9cae6fd318c5f4791f40df.",
+      "required_action": "Register the corrected immutable artifact binding. Future handoffs must verify the referenced artifact at its committed full SHA before publication."
+    },
+    {
+      "id": "OP053-AH-05",
+      "classification": "CRITICAL",
+      "finding": "The canonical policy hash in the request differs from the policy hash printed in the controller footer.",
+      "request_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+      "footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+      "required_action": "Preserve both values and the original transaction. Reconcile this mismatch against the canonical policy file through the transaction owner before any production execution-control deployment or new allocation."
+    },
+    {
+      "id": "OP053-AH-06",
+      "classification": "MAJOR",
+      "finding": "A new adapter name alone does not establish a safe execution path. Its behavior must remain subject to the same manifest validation, technical preflight, notification, dependency authentication and atomic reservation requirements.",
+      "required_action": "Demonstrate complete integration with the existing qualified wrapper using an offline mocked scheduler. Require failure before submission whenever any authentication or technical preflight check fails."
+    },
+    {
+      "id": "OP053-AH-07",
+      "classification": "MAJOR",
+      "finding": "The prior campaign's reported 41 submissions against four authorized submissions makes preservation of the central reservation ledger especially important.",
+      "required_action": "Do not introduce a separate uncoordinated ledger, alternate submission channel or manifest-revision mechanism that resets consumed attempts. Preserve the 37 reported excess submissions and existing reservation history."
+    },
+    {
+      "id": "OP053-AH-08",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "No new numerical evidence was generated during the blocked preparation. The proposed budget increase remains an experiment, not a demonstrated remedy.",
+      "required_action": "Freeze the numerical implementation during execution-control preparation. Resume numerical investigation only after the authorized execution path is qualified."
+    }
+  ],
+  "selected_resolution": {
+    "option": "Dedicated Stage C execution-adapter revision",
+    "proposed_adapter_identity": "mode1-python-coupled-newton-stagec-v1",
+    "proposed_review_scope": "STAGE_C_FORWARD_DIAGNOSTIC_SINGLE_ATTEMPT",
+    "status": "OFFLINE_DESIGN_PROPOSAL_APPROVED",
+    "important_qualification": "These identifiers are reviewer-proposed design names, not existing registered policy values or authenticated authorization tokens.",
+    "design_requirements": [
+      "Preserve the existing Stage A/B review function and its restrictions.",
+      "Use the existing authenticated dispatcher and its verified reviewer provenance.",
+      "Require an explicit Stage C approval that binds the exact immutable manifest and runtime commit.",
+      "Restrict the proposed operation to the named OP053_BUDGET600_SEMI_20261213_001 attempt.",
+      "Preserve exact one-job, one-reservation and no-automatic-retry semantics.",
+      "Preserve the authoritative central submission ledger and all historical receipts.",
+      "Preserve input hashes, protected UEL integrity and runtime dependency authentication.",
+      "Preserve technical preflight, environment verification and notification requirements.",
+      "Preserve resource checks at the actual submission boundary.",
+      "Reject missing, stale, mismatched, replayed or unauthenticated approval records.",
+      "Do not permit the new Stage C scope to authorize unrelated Abaqus jobs or arbitrary Python execution.",
+      "Require reviewed deployment and integration qualification before production use."
+    ],
+    "alternatives": {
+      "modify_existing_stage_ab_approval_scope": "REJECTED",
+      "stage_prepared_runtime_without_stage_c_review_compatibility": "INSUFFICIENT",
+      "local_only_wrapper_used_as_HPC_submission_route": "REJECTED",
+      "raw_scheduler_submission": "PROHIBITED",
+      "fabricated_or_manually_forged_dispatcher_approval": "PROHIBITED"
+    }
+  },
+  "offline_qualification_plan": {
+    "maximum_preparation_seconds": 1800,
+    "scope": "Execution-adapter design and isolated synthetic qualification only.",
+    "production_execution_controls_modified": false,
+    "required_outputs": [
+      "A minimal source diff implementing the proposed distinct Stage C review contract in an isolated candidate.",
+      "An explicit comparison showing that existing Stage A/B checks remain unchanged.",
+      "A proposed authenticated Stage C approval schema and exact manifest binding.",
+      "An owner-authorized deployment plan resolving the repository-root and runtime-source mismatch.",
+      "An exact one-job execution manifest containing complete immutable input and runtime dependency hashes.",
+      "Offline mocked end-to-end execution-path qualification results.",
+      "Corrected full commit-pinned preparation evidence.",
+      "A policy-hash reconciliation record.",
+      "A single subsequent Decision A proposal for the same SEMI numerical experiment."
+    ],
+    "required_regression_cases": [
+      {
+        "case": "Existing valid Stage A/B review and unchanged Stage A/B manifest",
+        "expected": "Existing qualified behavior preserved"
+      },
+      {
+        "case": "Stage A/B review supplied for a Stage C manifest",
+        "expected": "DENY"
+      },
+      {
+        "case": "Stage C review supplied for an unrelated operation",
+        "expected": "DENY"
+      },
+      {
+        "case": "Missing authenticated reviewer provenance",
+        "expected": "DENY"
+      },
+      {
+        "case": "Wrong task, goal, correlation or attempt identity",
+        "expected": "DENY"
+      },
+      {
+        "case": "Wrong manifest, runtime commit or immutable input hash",
+        "expected": "DENY"
+      },
+      {
+        "case": "Resource request exceeding the exact registered execution envelope",
+        "expected": "DENY"
+      },
+      {
+        "case": "Unexpected Abaqus execution or additional named job",
+        "expected": "DENY"
+      },
+      {
+        "case": "Wrong repository root or stale runtime source",
+        "expected": "DENY"
+      },
+      {
+        "case": "Eight concurrent reservation requests for the same authorized attempt",
+        "expected": "At most one mock submission"
+      },
+      {
+        "case": "Previously consumed reservation or ambiguous scheduler receipt",
+        "expected": "DENY further submission"
+      },
+      {
+        "case": "Exact qualified Stage C manifest and matching synthetic authenticated review",
+        "expected": "Exactly one mocked submission through the existing guarded execution route"
+      }
+    ],
+    "qualification_boundary": "Synthetic approval fixtures must remain confined to offline testing. They must never be represented as authentic production approvals or deployed authorization records."
+  },
+  "preserved_numerical_experiment": {
+    "attempt_identity": "OP053_BUDGET600_SEMI_20261213_001",
+    "variant": "V-SEMI",
+    "status": "NUMERICAL_DESIGN_ACCEPTED_EXECUTION_BLOCKED",
+    "immutable_donor_job": 1427568,
+    "donor_step": 3,
+    "donor_increment": 15,
+    "donor_U2_mm": 0.04625080946092959,
+    "forward_target_U2_mm": 0.04630080946092959,
+    "forward_increment_mm": 0.00005,
+    "proposed_execution_envelope": {
+      "maximum_PBS_submissions": 1,
+      "CPUs": 8,
+      "RAM_GB": 32,
+      "scheduler_walltime_hours": 4,
+      "maximum_assemblies": 2000,
+      "Abaqus_invocations": 0,
+      "automatic_retries": false
+    },
+    "unchanged_solver_parameters": {
+      "max_subproblem_wall_seconds": 600,
+      "max_operator_evaluations_per_subproblem": 4000,
+      "max_cumulative_subproblem_wall_seconds": 1200,
+      "internal_soft_deadline_seconds_from_start": 1680,
+      "external_wall_seconds": 1800,
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "experimental_coupled_tolerance": 1e-10,
+      "production_stationarity_tolerance": 1e-6,
+      "feasibility_tolerance": 1e-7
+    },
+    "runtime_budget_requirement": "Measure the actual first-forward-subproblem entry time and effective allowance. Do not infer this from Stage C entry or silently extend any registered deadline.",
+    "scientific_acceptance_requirement": "The original coupled residual must satisfy the unchanged 1e-10 tolerance with three identical-state repeat evaluations and independent physical verification. Solver completion alone does not establish accepted forward propagation."
+  },
+  "next_instruction_to_antigravity": "Proceed with one bounded offline preparation operation, maximum 1800 seconds, targeting the execution-control incompatibility only. Preserve the correct fail-closed outcome of HPCAG and the zero-submission accounting. Prepare a distinct Stage C Python execution-adapter revision for independent review, retaining the existing Stage A/B adapter unchanged and preserving every authenticated review, technical preflight, immutable-hash, resource and atomic reservation requirement. Do not deploy the proposed execution-control changes without the appropriate authorization. Use isolated synthetic fixtures and a mocked scheduler to qualify the complete guarded submission path, including negative authorization tests and once-only enforcement. Prepare an authorized deployment plan resolving the fixed repository root and stale driver/helper mismatch without modifying protected or active research files. Reconcile the current policy-footer hash mismatch and register the blocker record's actual commit e9edb986fc5ec54bbe9cae6fd318c5f4791f40df. Preserve the exact budget-600 SEMI numerical configuration, unique attempt identity and previously proposed eight-CPU resource envelope. Return the minimal adapter diff, complete offline qualification evidence, deployment plan and exact immutable execution manifest in one subsequent review handoff. Do not perform another physical solve, raw scheduler submission, production gate bypass, fabricated Stage A/B authorization, automatic retry or numerical reformulation. Current new PBS authorization is zero. The execution path may resume only after the revised adapter has been appropriately authorized, independently qualified and bound to a reconciled single-attempt Decision A.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the accepted budget-600 SEMI forward experiment can be executed through a correctly scoped and authenticated Stage C adapter without weakening existing execution safeguards.",
+    "expected_numerical_result": "An independently reviewable Stage C adapter candidate, complete offline execution-path qualification, authorized deployment plan and exact single-attempt manifest enabling the unchanged forward-equilibrium experiment to proceed through the proper guarded route.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_limits": {
+    "maximum_offline_preparation_seconds": 1800,
+    "new_PBS_submissions": 0,
+    "new_physical_solver_attempts": 0,
+    "new_Abaqus_invocations": 0,
+    "automatic_retries": false,
+    "production_gate_bypass": false,
+    "unauthorized_production_gate_deployment": false,
+    "unauthorized_main_worktree_changes": false,
+    "historical_ledger_reset": false,
+    "frozen_UEL_changes": false,
+    "H15_changes": false,
+    "acceptance_threshold_changes": false,
+    "protected_job_1424916_changes": false,
+    "historical_result_changes": false,
+    "Method_A_changes": false
+  },
+  "review_limitations": "The committed blocker record, exact Stage A/B review requirements, preparation and dependency-validation call sites, and fixed repository-root implementation were independently inspected. The uploaded handoff files were independently confirmed byte-identical. Local workstation source hashes, live scheduler states, reported zero-submission accounting and actual dispatcher deployment were not independently inspected. The proposed Stage C adapter name, review-scope name and 1800-second preparation limit are reviewer-selected design choices, not existing authenticated policy registrations. No source modifications, numerical solves or scheduler operations were performed during this review.",
+  "completion_statement": "The execution blocker is genuine and independently corroborated. Preserve the existing safeguards and prepare a properly authorized Stage C execution lane. Do not restart numerical development to solve an execution-adapter problem. The approved numerical experiment remains unexecuted, and the Method C master goal remains OPEN."
+}
