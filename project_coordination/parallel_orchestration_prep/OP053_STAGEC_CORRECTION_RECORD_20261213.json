@@ -1,0 +1,20 @@
+{
+  "record": "OP053_STAGEC_CORRECTION",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision": "HPCAI REJECT 222B7D24 (allowlist + preflight + deadline binding defects)",
+  "corrections": [
+    "mode1_execution_gate.validate_manifest allowlist: added mode1-python-stagec-v1 (line 60)",
+    "preflight_package49_authorization.check: adapter allowlist + is_python_cn extended to stagec (lines 32,41)",
+    "require_stagec_review limits now bind internal_soft_deadline_seconds_from_start=1680 and external_wall_seconds=1800 separately from 14400 scheduler wall",
+    "exact one-job fixture manifest built and validated through REAL validate_manifest"
+  ],
+  "hashes_after": {
+    "gate": "DD2FDBEC505ED2A955704657E7FB00481BF533F2755DBF9370C72BEE7283642D",
+    "preflight": "BDBB3D0CACB24ED51BF994951103023587460B8AA505EA4565D4F0D7C0F74A69"
+  },
+  "e2e_evidence": "REAL_VALIDATE_PASS (adapter mode1-python-stagec-v1) -> REAL_REVIEW_PASS (stub dispatcher REVIEWED) -> PREPARE_PASS -> RESERVE 1 allow/7 denies -> STAGEAB_PRESERVED_REJECT. E2E_STAGEC_PASS. Fixture manifest sha256 c301c0b500c16913ac4b37155090e85dd0f0553b3bc5489a2909ca44787ddc3d (mock files; production manifest to be rebuilt at deployment with real hashes).",
+  "evidence_commit_correct": "f8aa983ff6642738cfd15d72dd6497c38f0f8e5c",
+  "deployment": "NOT deployed; StageAB preserved; central ledger untouched (fixture root only)",
+  "submissions": 0,
+  "master_goal_status": "OPEN"
+}

@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAJ-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision B: Stage C adapter integration corrections (e2e qualified)",
+  "commit_sha": "f8aa983ff6642738cfd15d72dd6497c38f0f8e5c",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Execution-control only: corrected adapter integration defects.",
+    "expected_numerical_result": "Acceptance of corrected revision + e2e evidence; deployment ruling.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/f8aa983ff6642738cfd15d72dd6497c38f0f8e5c/project_coordination/parallel_orchestration_prep/OP053_STAGEC_CORRECTION_RECORD_20261213.json", "repository_path": "project_coordination/parallel_orchestration_prep/OP053_STAGEC_CORRECTION_RECORD_20261213.json"}
+  ],
+  "prior_review": "HPCAI REJECT 222B7D24 (allowlist omission, preflight omission, deadline binding).",
+  "results": "All HPCAI defects corrected in prep: gate allowlist +stagec; preflight allowlist/is_python_cn +stagec; limits bind 1680 soft + 1800 external separately. End-to-end offline through REAL validate_manifest (fixture manifest c301c0b5): REAL_VALIDATE_PASS -> REAL_REVIEW_PASS -> PREPARE_PASS -> reserve 1/7 once-only -> StageAB preserved reject. Gate DD2FDBEC, preflight BDBB3D0C. Not deployed, zero submissions. Request Decision B + deployment path ruling. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision B: accept/reject/insufficient for corrected Stage C adapter; rule deployment. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
