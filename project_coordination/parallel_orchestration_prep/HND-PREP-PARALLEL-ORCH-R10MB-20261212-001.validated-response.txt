@@ -1,0 +1,114 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-R10MB-20261212-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": {
+    "overall_assessment": "APPROVE RELEASE10M terminal accounting; this review answers the preserved pending R10MB transaction recorded at 0285b181c after publisher timeout, so the preserved request must not be redispatched blindly. Verified from repository: qualification PASS 41/41, physical _r10m historical PASS, forward TRIAL_BUDGET_EXHAUSTED trace 51, PDAS applied 49, Cauchy 13, assemblies 1234, elapsed 743.06s, combined pre-residual 9.666910947511095e-7 to 3.7884510750444144e-7, last blocks mechanical 4.4895843783073695e-8, phase 3.453610573465733e-7, projection 3.7884510750444144e-7. Exact line search reached the same ~3.8e-7 plateau in about half the corrections but at roughly triple assemblies per correction; globalization scan cost, not linear accuracy or alpha choice alone, now limits progress. No 1e-10 equilibrium or checkpoint, reservation TERMINAL, zero Abaqus/PBS. Next successor: block-preconditioned/Schur reduced direction with capped exact-search evaluations, prepared and qualified before one contingent physical attempt. Note request draft pinned artifact to fdd0c179a which does not contain the R10M terminal record; record verified at f14f1504. Future handoffs must pin artifacts to commits actually containing them.",
+    "scientific_acceptance": "NOT_REQUESTED",
+    "master_completion": "NOT_REQUESTED",
+    "m1_forward_equilibrium_established": false,
+    "valid_forward_checkpoint_established": false,
+    "repeated_adaptive_remeshing_established": false
+  },
+  "decision_separation": {
+    "(A)": {
+      "category": "Experiment permission",
+      "status": "APPROVE_BLOCK_PRECONDITIONED_SUCCESSOR",
+      "terminal_accounting_accepted": true,
+      "pending_transaction_answered": true,
+      "blind_redispatch_authorized": false,
+      "fresh_dedicated_qualification_executions_authorized": 1,
+      "qualification_wall_seconds_max": 300,
+      "conditional_local_physical_attempts_authorized": 1,
+      "physical_wall_seconds_max": 1800,
+      "physical_assembly_calls_max": 2000,
+      "additional_pbs_submissions_authorized": 0,
+      "additional_abaqus_invocations_authorized": 0,
+      "hpc_execution_authorized": false,
+      "automatic_retry_authorized": false,
+      "once_only_accounting": true
+    },
+    "(B)": {
+      "category": "Scientific acceptance",
+      "status": "NOT_REQUESTED",
+      "release10m_results_accepted": false,
+      "forward_equilibrium_established": false,
+      "forward_crack_propagation_established": false
+    },
+    "(C)": {
+      "category": "Master goal completion",
+      "status": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "completion_authorized": false
+    }
+  },
+  "evidence": [
+    {
+      "artifact": "OP053_RELEASE10M_TERMINAL_RECORD_20261212.json",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "commit": "f14f1504bd8e3705ac936665b421c4e73efcefc5",
+      "pending_transaction_commit": "0285b181c44d19232577b257424d6167c6a66541",
+      "observations": {
+        "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+        "qualification": "41 passed in 1.92s",
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r10m",
+        "termination": "TRIAL_BUDGET_EXHAUSTED",
+        "trace_entries": 51,
+        "pdas_applied_entries": 49,
+        "cauchy_fallback_entries": 13,
+        "assembly_calls_used": 1234,
+        "elapsed_seconds": 743.06,
+        "combined_pre_last": 3.7884510750444144e-07,
+        "forward_experimental_pass_1e-10": false,
+        "checkpoint_established": false,
+        "abaqus": 0,
+        "pbs": 0
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "title": "Exact search halves corrections but triples trial cost at same plateau",
+      "finding": "Plateau ~3.8e-7 persists across PDAS, sparse-direct and exact-search variants. Direction quality/coupling, not step length or linear accuracy, is the remaining credible mechanism.",
+      "required_action": "Block-preconditioned/Schur reduced direction successor with exact-search evaluations capped and reported per correction; no blind budget or iteration increase."
+    },
+    {
+      "id": "F02",
+      "severity": "MINOR",
+      "status": "OPEN",
+      "title": "Request draft artifact pin incorrect",
+      "finding": "R10MB request draft pinned terminal record to fdd0c179a; record exists at f14f1504. Publisher timeout left transaction pending at 0285b181c.",
+      "required_action": "Validate this response against preserved request; do not redispatch blindly. Future handoffs pin artifacts to containing commits and verify raw URL retrieval before dispatch."
+    },
+    {
+      "id": "F03",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "status": "OPEN",
+      "title": "M1 remains unestablished",
+      "finding": "No forward equilibrium, checkpoint or repeated remeshing established.",
+      "required_action": "Bounded successor only; concurrent independent variants may be prepared in separate working copies under single-writer rule."
+    }
+  ],
+  "next_operation": {
+    "research_contract": {
+      "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+      "method": "METHOD_C",
+      "operation": "method_c_phase3_forward_propagation",
+      "numerical_uncertainty": "Does block-preconditioned/Schur reduced PDAS direction with capped exact-search evaluations break the ~3.8e-7 plateau and reach combined residual <=1e-10 within assembly budget?",
+      "expected_numerical_result": "Offline direction-quality diagnosis, synthetic Schur equivalence tests, one fresh qualification PASS, then one contingent local historical-plus-forward attempt maximum 1800 seconds and 2000 assemblies, zero PBS/Abaqus, reporting assemblies per correction, alpha/merit, counts, residuals and audit.",
+      "indicator_type": "F1852_MEASURED_DRIVER",
+      "indicator_role": "METHOD_C_DRIVER",
+      "causal_evidence_status": "PLANNED"
+    }
+  },
+  "next_instruction_to_antigravity": "COMMAND CODE — BLOCK-PRECONDITIONED/SCHUR SUCCESSOR, SCOPE LOCK. Model: muse-ember-1.1 at maximum effort; do not switch models mid-operation; report the model actually used in every handoff or the handoff will be rejected. Identity lock: goal METHOD_C_NORMAL_BASELINE_RESOLUTION_V1, task METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1, authorizing correlation HND-PREP-PARALLEL-ORCH-R10MB-20261212-001, rules SHA256 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7, policy SHA256 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24. Master goal OPEN. First validate this response against the preserved pending R10MB request recorded at 0285b181c; do not redispatch that request. Accepted facts: R10M qualification 41/41, forward TRIAL_BUDGET_EXHAUSTED trace 51, PDAS 49, Cauchy 13, assemblies 1234, elapsed 743.06s, combined 3.7884510750444144e-7, no equilibrium/checkpoint, 0 Abaqus/PBS. Authorized work: (1) Offline diagnosis of direction quality from R10I/J/M traces: assemblies per correction, alpha/merit, active-set churn, coupling block norms; label DIRECTLY_VERIFIED/REPORTED_ONLY/INFERRED/MISSING. (2) Implement token-gated block-preconditioned/Schur reduced PDAS direction preserving exact constrained problem, H15 floor, Kdu/Kud coupling, feasibility, Armijo, capped exact-search evaluations with minimizer/start/endpoint guaranteed, validator and audit. Synthetic tests: Schur vs dense equivalence, active/free/mixed, exact-switch consistency, descent, history rollback, token isolation, fail-closed. Static checks only before qualification. (3) Bind hashes in new manifest recording this authorizing correlation, fresh unique attempt identity, driver/manifest identity alignment, offline identity preflight before reservation consumption, 9 immutable bindings, donor NPZ SHA256 23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0, base NPZ SHA256 890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F, frozen UEL CE8D5EDC, protected job 1424916 untouched, historical U2=0.04625080951092959 mm, forward U2=0.04630080946092959 mm, combined gate <=1e-10, thresholds unchanged. Pin artifacts to containing commits and verify raw retrieval before dispatch. (4) Exactly ONE fresh qualification maximum 300 seconds; FAIL stops. (5) Only if all gates PASS, exactly ONE local historical-plus-forward physical attempt maximum 1800 seconds and 2000 assemblies, serial only. Zero PBS/Abaqus/HPC, no retry, no merge, no M2-M7, no next increment/remesh/restart/production use. Record times with clock source, commands, elapsed, assemblies per correction, commit/parent, hashes, qualification receipt, alpha/merit/evaluations, PDAS/Cauchy counts, residuals separately, feasibility, H15/history, no-healing, energy, rollback, missing items. Submit directly to Muse via bridge_request.ready; do not consider operation or master goal complete until Muse sends 'stop goal completed' via bridge_response.ready. After submitting, STOP and wait."
+}
