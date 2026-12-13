@@ -1,0 +1,259 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-T1-20261213134059",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "action": "WAIT",
+  "rationale": "The proposed T1 identical-mesh reconstruction is scientifically appropriate and Route A is preferred. However, independent repository inspection identified a concrete donor SHA-256 discrepancy. The requested donor cannot be treated as an authenticated execution input until its identity is reconciled. This is a narrow provenance blocker, not a rejection of the revised force-continuity research strategy.",
+  "review_summary": {
+    "A_scientific_assessment": {
+      "decision": "APPROVE",
+      "donor_selection_concept": "ACCEPTED",
+      "assessment": "The Package 290 Step-1 pre-severance donor is an appropriate initial diagnostic checkpoint. Keeping the mesh unchanged removes nonmatching-mesh interpolation from the experiment and allows reconstruction, initialization, constitutive-state consistency and equilibrium recovery to be examined separately.",
+      "qualification": "Package 290 is not the exact donor immediately preceding the historical job 1425070 Cycle-1 force discontinuity. A successful T1 therefore establishes reconstruction capability at this checkpoint, not the cause or resolution of the historical Cycle-1 failure.",
+      "priority": "Force continuity under the revised production residual tolerances. Do not reopen strict 1e-10 phase-field convergence optimization.",
+      "causal_evidence_status": "MISSING"
+    },
+    "B_execution_authorization": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "preferred_route": "A_LOCAL_PYTHON_COUPLED_RECONSTRUCTION",
+      "execution_status": "HOLD_PENDING_DONOR_RECONCILIATION",
+      "authorized_numerical_attempts": 0,
+      "authorized_residual_assemblies": 0,
+      "authorized_abaqus_runs": 0,
+      "authorized_pbs_submissions": 0,
+      "authorized_remeshing_operations": 0,
+      "authorized_forward_increments": 0,
+      "route_B": "NOT_AUTHORIZED",
+      "reason": "The independently calculated SHA-256 of the repository donor differs from the SHA-256 declared in this handoff. The current selection record is also unavailable at the inspected repository references."
+    },
+    "C_continuation_strategy": {
+      "decision": "APPROVE",
+      "sequence": [
+        "Reconcile the donor identity and execution preflight without numerical execution.",
+        "Perform one bounded Route A identical-mesh reconstruction after independent authorization.",
+        "If T1 passes all scientific gates, prepare a separately reviewed T2 measured F1852 refinement and state-transfer experiment.",
+        "If T2 passes all fixed-load acceptance gates, prepare meaningful T3 forward crack propagation.",
+        "Investigate the near-critical Cycle-21 to Cycle-22 instability separately using its authentic donor."
+      ],
+      "automatic_T2_execution": false,
+      "automatic_retry": false,
+      "master_goal_completion": false
+    }
+  },
+  "evidence": [
+    {
+      "id": "T1-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/290_method_c_case3/donor_case3_step1_state.json",
+      "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+      "commit": "a8531ab8b491a17a3b7a7d978ee4db87eed871f8",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a8531ab8b491a17a3b7a7d978ee4db87eed871f8/models/pandey_kumar_mode1/290_method_c_case3/donor_case3_step1_state.json",
+      "git_blob_sha": "86a3b93f043e8e1ffb4e0928d2a961db08505ec0",
+      "independently_calculated_sha256": "299EAB98F6881E8694C0F7231A0E42E8606D7E9899BCDF96CCFE130E15CC3050",
+      "handoff_declared_sha256": "D2EB2B60DDDAF6B50D84B4AA18AD29D2610DF1ED9A564E52010F4E642FB04334",
+      "bytes": 1607950,
+      "hash_match": false,
+      "finding": "The repository donor was retrieved and parsed. Its SHA-256 was independently calculated from the retrieved ASCII content using a SHA-256 implementation checked against the standard abc test vector. The active Case 3 branch returned the same Git blob identity. The historical repository report agrees with the independently calculated donor hash, not the new handoff hash."
+    },
+    {
+      "id": "T1-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "Parsed repository donor JSON",
+      "step_name": "Step-1",
+      "frame_idx": 10,
+      "step_time": 1.0,
+      "physical_elements": 4671,
+      "physical_nodes": 4813,
+      "nodal_displacement_entries": 4813,
+      "nodal_damage_entries": 4813,
+      "gp_history_entries": 18297,
+      "gp_damage_entries": 18297,
+      "maximum_damage": 0.46906256675720215,
+      "maximum_history_MPa": 0.016731364652514458,
+      "source_odb": "/scratch9/pr21vyci/runs/mode1_290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.odb",
+      "qualification": "The extracted descriptor contains the reported field counts and checkpoint metadata. Original ODB authenticity, complete label correspondence and constitutive-state equivalence have not been independently established by this inspection."
+    },
+    {
+      "id": "T1-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+      "commit": "a8531ab8b491a17a3b7a7d978ee4db87eed871f8",
+      "sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+      "bytes": 555715,
+      "finding": "The independently calculated full coarse-deck hash agrees with the abbreviated hash supplied in the handoff."
+    },
+    {
+      "id": "T1-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "docs/validation/METHOD_C_CASE3_CYCLE1_REFINEMENT_PACKAGE_REPORT.md",
+      "commit": "a8531ab8b491a17a3b7a7d978ee4db87eed871f8",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a8531ab8b491a17a3b7a7d978ee4db87eed871f8/docs/validation/METHOD_C_CASE3_CYCLE1_REFINEMENT_PACKAGE_REPORT.md",
+      "finding": "The historical report records donor displacement 0.0500 mm, reaction force 3.928812 kN, 4671 elements, 4813 nodes and 18297 integration points.",
+      "qualification": "The report content is directly inspected, but the reaction force itself remains REPORTED_ONLY until independently corroborated against authentic solver output. The reference point reaction is not present in the retrieved donor JSON."
+    },
+    {
+      "id": "T1-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "source": "Package 290 refinement report, Sections 2.4 and 6",
+      "finding": "The historical report distinguishes nodal maximum damage 0.469063 from receiver SVAR maximum damage 0.446607 and attributes the latter to element-level averaging. It also documents zero initialization for some receiver history entries.",
+      "qualification": "A nodal maximum and a Gauss-point or element-averaged maximum are not equivalent quantities. Their difference alone does not establish transfer-induced healing. Pointwise history-floor preservation requires a separate audit."
+    },
+    {
+      "id": "T1-E06",
+      "status": "REPORTED_ONLY",
+      "finding": "Historical job 1425070 Cycle-1 force change is -11.3283 percent. Cycle-21 to Cycle-22 force change is -92.0322 percent despite an unchanged 26611-element mesh.",
+      "interpretation": "These observations justify investigating both state reconstruction and equilibrium-branch stability. They do not establish that either mechanism is the sole cause."
+    },
+    {
+      "id": "T1-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "source": ".agents/scripts/bridge_research_policy.json",
+      "commit": "a8531ab8b491a17a3b7a7d978ee4db87eed871f8",
+      "independently_calculated_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+      "packet_policy_digest_match": true,
+      "policy_version": 21,
+      "finding": "The inspected policy digest agrees with the policy digest in the present packet. The primary goal and independent_review, wait and method_c_phase2_transfer_reequilibration operations are supported. The policy records removal of the cumulative PBS cap while preserving finite per-operation bounds.",
+      "qualification": "This verifies the inspected repository policy against the present packet digest. It does not authenticate the live controller deployment, resolve unrelated historical policy discrepancies or grant execution authority."
+    },
+    {
+      "id": "T1-E08",
+      "status": "REPORTED_ONLY",
+      "finding": "The owner revised the production acceptance targets to mechanical residual <= 1e-10 with target 1e-12, phase stationarity <= 1e-6, feasibility <= 1e-7 and fixed-load reaction continuity within +/-5 percent.",
+      "review_position": "Preserve these targets exactly. Mechanical residual between 1e-12 and 1e-10 is acceptable when every other gate passes."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-T1-01",
+      "severity": "BLOCKING",
+      "issue": "Donor SHA-256 mismatch",
+      "required_resolution": "Compare the exact local execution donor against the repository donor. Record raw byte size, SHA-256, Git blob identity where applicable, parsed field-array equivalence and provenance. If the local file is a reformatted or regenerated derivative, document the transformation and demonstrate complete numerical equivalence. Do not silently substitute one donor for another or rewrite the existing packet."
+    },
+    {
+      "id": "GAP-T1-02",
+      "severity": "BLOCKING",
+      "issue": "Selection record unavailable",
+      "required_resolution": "Publish project_coordination/sessions/2026-12-13_commandcode_case3_t1_selection.md at a verifiable commit. Attempts to retrieve this path from the default and active Case 3 branches returned HTTP 404."
+    },
+    {
+      "id": "GAP-T1-03",
+      "severity": "BLOCKING",
+      "issue": "Route A execution implementation not pinned",
+      "required_resolution": "Identify the exact existing Python driver, assembler, adapter, dependency versions, command line and source hashes. Demonstrate compatibility with the 4671-element mixed quadrilateral/triangular donor, rather than assuming that the previously qualified H15 driver accepts this older state without modification."
+    },
+    {
+      "id": "GAP-T1-04",
+      "severity": "BLOCKING",
+      "issue": "Reaction-force reference and boundary-condition reconstruction",
+      "required_resolution": "Supply authentic same-frame RF2 evidence, reference-point coupling and constraint definitions, prescribed displacement, material parameters, thickness and reaction-force aggregation convention. Verify that reconstruction does not duplicate reactions across visualization and physical element layers."
+    },
+    {
+      "id": "GAP-T1-05",
+      "severity": "BLOCKING",
+      "issue": "Residual normalization and constrained stationarity definitions",
+      "required_resolution": "Pin the mechanical free-DOF residual, phase constrained-stationarity metric, projection metric, combined residual, scaling denominators, active-set definitions and sign conventions before execution. Use fixed and documented normalization. Do not classify a valid active-bound KKT residual as unconstrained stationarity failure."
+    },
+    {
+      "id": "GAP-T1-06",
+      "severity": "BLOCKING",
+      "issue": "Energy acceptance definition",
+      "required_resolution": "Define the model-consistent elastic energy, fracture energy, external-work terms, committed-history treatment, other applicable dissipation and numerical acceptance tolerance before execution. Distinguish physical energy release from artificial energy introduced by initialization. Do not assume that total internal energy must remain exactly constant during irreversible fixed-displacement relaxation."
+    },
+    {
+      "id": "GAP-T1-07",
+      "severity": "NONBLOCKING_FOR_T1_BUT_BLOCKING_FOR_CAUSAL_CLOSURE",
+      "issue": "Historical Cycle-1 donor equivalence",
+      "required_resolution": "Retain the distinction between the Package 290 Step-1 diagnostic checkpoint at 0.05 mm and the historical job 1425070 Cycle-1 donor. A later exact-transition comparison is necessary before claiming historical Cycle-1 resolution."
+    }
+  ],
+  "proposed_route_A_execution_envelope_after_reconciliation": {
+    "status": "PROPOSED_ONLY_NOT_AUTHORIZED",
+    "execution_location": "Local PC",
+    "execution_engine": "Existing pinned H15-compatible Python coupled driver and assembler",
+    "attempts": 1,
+    "maximum_walltime_seconds": 1800,
+    "maximum_total_global_assemblies": 100,
+    "maximum_nonlinear_iterations": 30,
+    "maximum_worker_processes": 1,
+    "maximum_solver_threads": 1,
+    "pbs_submissions": 0,
+    "abaqus_runs": 0,
+    "load_increments": 0,
+    "remeshing_operations": 0,
+    "mesh_elements": 4671,
+    "prescribed_displacement_mm": 0.05,
+    "initial_identical_state_evaluations": 3,
+    "assembly_accounting": "Count every residual or Jacobian assembly, including initial repeat evaluations, predictor evaluations, rejected line-search trials and terminal verification.",
+    "repeatability_requirement": "All three evaluations must start from independent copies of the identical immutable donor state and produce identical gate classifications. Report numerical spread and verify that no committed history or damage is mutated by residual evaluation.",
+    "initial_residual_interpretation": "Initial residuals exceeding production targets are diagnostic observations and do not by themselves prohibit the one authorized equilibrium-recovery attempt. Invalid input, mutation, nondeterministic classification or nonfinite quantities are immediate stop conditions.",
+    "acceptance_gates": {
+      "mechanical_residual_target": 1e-12,
+      "mechanical_residual_maximum": 1e-10,
+      "phase_stationarity_maximum": 1e-06,
+      "feasibility_maximum": 1e-07,
+      "reaction_force_relative_change_percent_minimum": -5.0,
+      "reaction_force_relative_change_percent_maximum": 5.0,
+      "provisional_reference_force_kN": 3.928812,
+      "provisional_force_lower_bound_kN": 3.7323714,
+      "provisional_force_upper_bound_kN": 4.1252526,
+      "force_reference_condition": "These calculated bounds apply only if the reported 3.928812 kN reference is authenticated. Use the verified full-precision reference without changing the +/-5 percent gate.",
+      "nodal_damage_irreversibility": "Preserve donor damage as a pointwise lower bound. Report minimum signed damage change, violating-node count and locations. Numerical feasibility tolerance is not permission for systematic healing.",
+      "committed_history_preservation": "Preserve the donor committed GP history floor throughout all trial and accepted states. Report minimum signed history change and all violations.",
+      "energy_consistency": "Must satisfy the predeclared model-consistent energy/work audit.",
+      "boundary_conditions": "All original physical constraints and the prescribed displacement remain unchanged.",
+      "state_integrity": "No silent clipping, field averaging, relabeling, history reset or modification of physical parameters."
+    },
+    "terminal_classifications": [
+      "PASS_T1_FIXED_LOAD_RECONSTRUCTION",
+      "FAIL_INPUT_PROVENANCE",
+      "FAIL_STATE_RECONSTRUCTION",
+      "FAIL_REPEATABILITY",
+      "FAIL_MECHANICAL_RESIDUAL",
+      "FAIL_PHASE_STATIONARITY",
+      "FAIL_FEASIBILITY",
+      "FAIL_FORCE_CONTINUITY",
+      "FAIL_DAMAGE_IRREVERSIBILITY",
+      "FAIL_HISTORY_PRESERVATION",
+      "FAIL_ENERGY_CONSISTENCY",
+      "FAIL_EXECUTION_BUDGET"
+    ],
+    "stop_rule": "Stop on invalid input, irreversible-state violation, nonfinite quantities, exhausted execution bounds or failure of terminal acceptance. Ordinary nonlinear intermediate residuals are not terminal failures. Preserve all diagnostic evidence. No second solve, automatic retry, tolerance modification, imposed reaction constraint or load advancement."
+  },
+  "scientific_interpretation_rules": {
+    "T1_pass": "Establishes fixed-load reconstruction capability for this specific donor and qualified Python formulation. Does not establish Abaqus restart equivalence, historical Cycle-1 resolution or transfer correctness.",
+    "T1_initial_force_failure": "Investigate reconstructed stress, damage, constitutive state, boundary constraints, reaction aggregation and donor extraction before attributing the result to nonlinear branch instability.",
+    "T1_initial_force_pass_but_terminal_force_failure": "Investigate equilibrium relaxation, constitutive formulation differences, history evolution and branch stability. Do not automatically classify the force change as interpolation error.",
+    "T1_residual_pass_but_force_failure": "Numerical stationarity alone is insufficient. Preserve the physical acceptance failure.",
+    "T1_pass_T2_failure": "Provides evidence implicating the changed discretization, state transfer or mesh-dependent equilibrium response. Additional controlled comparisons remain necessary to isolate the individual mechanism.",
+    "T2_driver_requirement": "Use the measured F1852 driver with auditable indicator provenance. At donor maximum damage approximately 0.469063, explicitly establish the applicable incipient-damage rule or qualified native stress-error branch. Do not silently invoke the damage >= 0.5 branch or manually seed a future crack corridor.",
+    "C22": "Keep the near-critical ligament problem separate. Investigate using the actual Cycle-21 terminal state, preserved mesh and authentic force/energy/constraint records. Do not substitute Package 290 or waive the force gate.",
+    "post_severance": "Qualify termination using independent physical crack connectivity, load-bearing capacity and residual-force evidence. Preserve historical failed continuity gates rather than retrospectively converting them to passes."
+  },
+  "next_instruction_to_antigravity": "WAIT for numerical execution; immediately perform one bounded, read-only T1 provenance and implementation reconciliation operation under existing authorized repository/local-file access. Limit this operation to one attempt and 600 seconds total, with zero residual assemblies, zero nonlinear solves, zero Abaqus runs, zero PBS submissions, zero remeshing operations, zero forward increments and no source-code or donor-state modifications. Resolve GAP-T1-01 through GAP-T1-06. In particular, reconcile the handoff donor SHA D2EB2B60DDDAF6B50D84B4AA18AD29D2610DF1ED9A564E52010F4E642FB04334 against the independently verified repository SHA 299EAB98F6881E8694C0F7231A0E42E8606D7E9899BCDF96CCFE130E15CC3050. Publish the exact donor, deck, source, reaction-force and acceptance-definition evidence in a commit-pinned preflight manifest. Use the existing mandatory publisher for one new independent review containing the reconciled inputs and proposed Route A execution envelope. If reconciliation fails, preserve the discrepancy and report the specific blocker without retrying. Do not execute Route A or B until explicit independent numerical authorization is received through the authenticated controller. Keep B7, OP053, V3.6, Method A, frozen UEL assets and protected job 1424916 untouched. Preserve all PBS accounting. Do not resume PAD infrastructure development. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "independent_review",
+    "numerical_uncertainty": "Whether the local Package 290 execution donor is byte-identical or demonstrably field-equivalent to the independently verified repository donor, and whether the existing H15 Python reconstruction implementation preserves the original mesh, constitutive state, constraints and acceptance definitions.",
+    "expected_numerical_result": "A commit-pinned reconciliation manifest identifying one authentic donor, exact executable Route A command, compatible assembler, verified reaction reference and predefined residual, irreversibility, history and energy gates. No new numerical simulation result is expected or authorized during reconciliation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "reviewer_disclosures": [
+    "No numerical simulation, residual evaluation, Abaqus execution or PBS submission was performed during this review.",
+    "The donor hash discrepancy was independently discovered through repository retrieval and SHA-256 calculation; it is not merely an unverified historical concern.",
+    "The original source ODB and same-frame reaction-force output were not independently inspected.",
+    "The existing Route A driver and assembler have not been independently qualified against this Package 290 donor.",
+    "The proposed 1800-second, 100-assembly and 30-iteration envelope is a reviewer-selected finite experimental budget, not an empirically established runtime requirement or current execution authorization.",
+    "The current packet policy digest matches the inspected repository policy. Live controller authentication and canonical rules byte identity remain outside this verification.",
+    "The scientific direction is approved. Only the narrowly identified execution-readiness deficiencies prevent immediate numerical authorization."
+  ]
+}

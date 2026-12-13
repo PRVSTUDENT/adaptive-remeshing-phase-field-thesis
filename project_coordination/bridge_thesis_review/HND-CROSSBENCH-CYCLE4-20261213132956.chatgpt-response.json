@@ -1,0 +1,449 @@
+{
+  "reviewer": "ChatGPT-independent-review",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CROSSBENCH-CYCLE4-20261213132956",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "rationale": "The reported Case 2 field-availability investigation identifies a decisive donor-recovery blocker: the executed model requested nodal displacement only at the reference point. This is an output-availability problem, not evidence that Case 2 suffers from the Case 3 nonlinear convergence problem. Further extraction of the same ODB is unlikely to resolve the missing displacement field. Pivot immediately to Case 1 and prepare a donor-generation deck with complete state output. The pending unsigned allowance pack does not authorize a PBS submission. Approve bounded offline preparation under applicable existing authority, with execution conditional on the required authenticated allowance.",
+  "review_summary": {
+    "decision_A": {
+      "status": "APPROVE",
+      "scope": "One bounded offline Case 1 donor-generation preparation and output-completeness qualification operation.",
+      "Case2_recovery": "BLOCKED_MISSING_FULL_NODAL_DISPLACEMENT",
+      "Case1_preparation": "CONDITIONAL_APPROVAL",
+      "Case1_PBS_submission": "NOT_AUTHORIZED",
+      "condition": "Verify applicable existing offline preparation authority. Obtain authenticated execution authority before launching any donor simulation."
+    },
+    "decision_B": {
+      "status": "NOT_ASSESSED",
+      "scientific_acceptance": false,
+      "reason": "No new strict coupled convergence result has been produced for Cases 1, 2 or 4."
+    },
+    "decision_C": {
+      "status": "OPEN",
+      "goal_complete": false
+    },
+    "selected_next_operation": "CASE1_DONOR_OUTPUT_COMPLETENESS_PREPARATION_V1",
+    "convergence_problem_resolved": false,
+    "scientific_priority": "Establish whether the Case 3 strict convergence difficulty occurs on the simpler Case 1 benchmark before returning to Cases 2 and 4."
+  },
+  "evidence": {
+    "Case2": {
+      "verification_status": "REPORTED_ONLY",
+      "job_id": "1423271",
+      "ODB": "PK_F1735_CASE_2_FRAC.odb",
+      "ODB_sha256": "20225BF4CA74981C4438433C173F139D9E5731493CC43E6C508BF216CE083288",
+      "ODB_size_bytes": 2729350664,
+      "executed_deck": "PK_F1728_CASE_2_PROD.inp",
+      "deck_sha256": "805AF9D80126588C1A3E39FE3B5F7A0F53DB606106F2DBFE6260F1E1FBDDBF94",
+      "donor_step": "Step-2",
+      "donor_increment": 201,
+      "frame_value": 0.3823695778846741,
+      "U_field_total_values": 1,
+      "RF_field_total_values": 1,
+      "available_displacement_node_label": 999999,
+      "nodal_output_set": "N_RP",
+      "element_output_set": "umatelem",
+      "complete_nodal_displacement_available": false,
+      "candidate_donor_NPZ_assembled": false,
+      "probe_NPZ_qualified": false,
+      "GP_inventory": {
+        "physical_elements": 23965,
+        "CPE3_elements": 665,
+        "CPE4_elements": 23300,
+        "reported_GP_values_per_SDV_field": 93865,
+        "element_label_range": [
+          47931,
+          71895
+        ],
+        "auxiliary_RNODE3D_label": 47930,
+        "SDV_fields": [
+          "SDV1",
+          "SDV2",
+          "SDV14",
+          "SDV16"
+        ],
+        "reported_max_GP_damage": 1.00117,
+        "committed_history_timing_proven": false,
+        "GP_order_proven": false
+      },
+      "blocker_record": "models/pandey_kumar_mode1/321_crossbench_case2/CASE2_BLOCKER_RECORD.json"
+    },
+    "independent_consistency_checks": [
+      {
+        "check": "Element and integration-point counts",
+        "calculation": "665 + 23300 = 23965; 665 + 4*23300 = 93865.",
+        "finding": "The reported integration-point count is arithmetically consistent with one integration point per triangular element and four per quadrilateral element.",
+        "limitation": "This consistency does not independently establish actual quadrature ordering, SDV semantics or committed-history completeness."
+      },
+      {
+        "check": "Case 2 displacement interpolation",
+        "calculation": "0.005 + (0.012 - 0.005)*0.3823695778846741 = 0.007676587045192719 mm.",
+        "finding": "The reported displacement is consistent with the stated endpoints if the step uses the corresponding linear ramp over unit step time.",
+        "limitation": "The executed amplitude definition, directly extracted increment-201 RP displacement and accepted solver status still require supporting evidence. Similarity to the reported increment-202 displacement does not independently prove increment-201 load identity."
+      }
+    ],
+    "Case1": {
+      "verification_status": "REPORTED_ONLY",
+      "current_candidate": "F1758",
+      "reported_deck_sha256_prefix": "C188E955",
+      "reported_nodal_output_scope": "N_RP only",
+      "allowance_pack": "crossbench_convergence_v1.json",
+      "allowance_pack_ref": "a8531ab8b",
+      "owner_signature_status": "UNSIGNED_REPORTED",
+      "requested_donor_PBS_submissions": 1,
+      "requested_followup": "Conditional diagnostic operation",
+      "historical_case1_branch": "case1-strict-convergence-v1",
+      "historical_case1_task": "METHOD_C_CASE1_STRICT_CONVERGENCE_V1",
+      "historical_donor_target_mm": 0.0058,
+      "historical_forward_target_mm": 0.0059,
+      "historical_forward_increment_mm": 0.0001,
+      "historical_donor_reaction_force_kN": 0.765856,
+      "historical_donor_max_damage": 0.140479,
+      "latest_strict_convergence_result": "MISSING"
+    },
+    "Case4": {
+      "verification_status": "REPORTED_ONLY",
+      "ODB": "PK_F1726_SEVEN_HOLE_COARSE.odb",
+      "ODB_size_bytes": 194344892,
+      "recomputed_sha256_prefix": "CB673713",
+      "manifest_sha256_prefix": "C7F5B4A6",
+      "status": "BLOCKED_PENDING_LINEAGE_REVERIFICATION"
+    },
+    "independent_repository_inspection": {
+      "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+      "attempted_ref": "main",
+      "attempted_path": "models/pandey_kumar_mode1/321_crossbench_case2/CASE2_BLOCKER_RECORD.json",
+      "result": "HTTP_404_NOT_FOUND",
+      "finding": "The reported blocker record could not be independently retrieved at the attempted main-branch reference. Its publication commit and full artifact hash were not supplied."
+    },
+    "reported_cycle4_accounting": {
+      "read_only_local_ODB_sessions": 1,
+      "additional_transfers": 0,
+      "PBS_submissions": 0,
+      "physical_solver_attempts": 0,
+      "residual_assemblies": 0
+    }
+  },
+  "answers": {
+    "Q1_Case2_blocker": {
+      "decision": "ACCEPT_AS_DECISIVE_REPORTED_RECOVERY_BLOCKER",
+      "blocker_id": "C2-FULL-U-COVERAGE",
+      "status": "BLOCKED",
+      "independent_evidence_closure": false,
+      "reason": "A complete mechanical displacement field is indispensable for the intended strict coupled diagnostic. If the reported ODB inventory and output request are accurate, the existing ODB cannot supply that field.",
+      "scientific_classification": "DATA_AVAILABILITY_FAILURE_NOT_NONLINEAR_CONVERGENCE_FAILURE",
+      "instructions": [
+        "Preserve the transferred ODB, incomplete probe NPZ and recovery records.",
+        "Publish the actual selected-frame field inventory and executed output-request block at an immutable evidence commit.",
+        "Do not repeat extraction of the same missing displacement field.",
+        "Do not reconstruct displacement from the reference point or initialize missing displacement values to zero.",
+        "Do not initiate another Case 2 physical solve under this operation.",
+        "Retain the reported damage feasibility anomaly and unresolved history mapping as separate open findings."
+      ],
+      "future_recovery_route": "A separately authorized donor-regeneration run with complete mechanical displacement, physical nodal damage and committed integration-point history output, or recovery of an existing authentic complete-state artifact."
+    },
+    "Q2_Case1_preparation_and_authorization": {
+      "decision": "APPROVE_BOUNDED_OFFLINE_PREPARATION_ONLY",
+      "operation": "CASE1_DONOR_OUTPUT_COMPLETENESS_PREPARATION_V1",
+      "owner_signature_required_before_PBS": true,
+      "owner_signature_required_for_offline_preparation": "Only if the applicable preparation allowance requires it. Do not treat the unsigned execution pack as preparation authority.",
+      "PBS_submissions_authorized_by_this_review": 0,
+      "physical_solver_attempts_authorized_by_this_review": 0,
+      "reason": "The useful next step is to remove the known output-completeness defect before consuming another physical simulation allocation. Waiting for execution authorization need not prevent independently permitted offline deck preparation.",
+      "exact_inputs": {
+        "candidate_source": "Reported F1758 Case 1 deck",
+        "candidate_source_sha256_prefix": "C188E955",
+        "historical_reference_deck": "models/pandey_kumar_mode1/237_f1768_case1_donor/PK_F1768_CASE_1_COARSE_COUPLED.inp",
+        "historical_evidence_commit": "fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d",
+        "historical_compatibility_record": "project_coordination/case1_strict_convergence/C1_DONOR_AND_COMPATIBILITY_RECORD.json",
+        "allowance_pack": "crossbench_convergence_v1.json",
+        "allowance_pack_ref": "a8531ab8b",
+        "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "target_donor_displacement_mm": 0.0058,
+        "subsequent_diagnostic_target_mm": 0.0059,
+        "existing_kernel": "H15-corrected coupled diagnostic kernel"
+      },
+      "preparation_steps": [
+        {
+          "step": 1,
+          "name": "Resolve exact benchmark and source lineage",
+          "instructions": [
+            "Identify the complete F1758 source path, immutable source commit and full SHA-256.",
+            "Compare F1758 against the previously reviewed F1768 Case 1 donor model.",
+            "Do not assume the two models are equivalent based solely on their Case 1 designation.",
+            "Record geometry, mesh, element types, material constants, phase-field length scale, thickness, residual stiffness, boundary conditions and load history.",
+            "Resolve any physical-model difference before choosing the donor-generation source."
+          ]
+        },
+        {
+          "step": 2,
+          "name": "Prepare complete state output",
+          "instructions": [
+            "Create a new derived input deck; preserve the original source deck unchanged.",
+            "Expand mechanical displacement output to cover every required physical node, rather than only N_RP.",
+            "Preserve RP displacement and reaction-force output.",
+            "Request the actual physical nodal damage degree of freedom using an output representation supported by the executed element formulation.",
+            "Determine whether the damage field is represented by a displacement component, thermal-like degree of freedom, another nodal variable or an exactly qualified overlay mapping.",
+            "Do not assume that widening U output alone supplies physical nodal damage.",
+            "Request all required integration-point state variables on the correct element or visualization layers.",
+            "Verify that committed irreversible history, rather than only instantaneous tensile energy, is accessible.",
+            "Preserve integration-point association and sufficient indexing to reconstruct the assembler's quadrature ordering.",
+            "Preserve existing native stress-error output and relevant energy or reaction data.",
+            "Choose output frequency sufficient to capture the exact accepted donor frame without unnecessarily generating large full-field ODBs at every increment."
+          ]
+        },
+        {
+          "step": 3,
+          "name": "Define exact donor target",
+          "instructions": [
+            "Use 0.0058 mm as the intended donor displacement unless the authentic Case 1 lineage establishes that the selected model requires a different target.",
+            "Preserve the original loading history up to the donor target.",
+            "If the original Step-2 ramp must be truncated or reparameterized, prove that the physical displacement path up to 0.0058 mm is equivalent and document the changed numerical increment schedule.",
+            "Do not simply replace the original terminal displacement while retaining inconsistent amplitude and step-time definitions.",
+            "Require output at the accepted target increment and record actual RP displacement from the ODB.",
+            "Do not use a failed, unconverged or merely nearby frame as the intended donor.",
+            "Do not advance to 0.0059 mm during donor generation."
+          ]
+        },
+        {
+          "step": 4,
+          "name": "Qualify extractor and adapter before spending solver resources",
+          "instructions": [
+            "Inspect the exact assembler NPZ schema.",
+            "Verify required mechanical DOFs, nodal damage, committed history, mesh connectivity, lower-bound and auxiliary diagnostic array requirements.",
+            "Check the actual Case 1 element and layer conventions.",
+            "Run available deterministic offline fixtures for complete nodal coverage, integration-point ordering, duplicate labels, wrong instance and missing-variable rejection.",
+            "Verify that an RP-only output fixture is rejected as a complete donor.",
+            "Identify explicitly any field that cannot yet be demonstrated recoverable from the frozen UEL and proposed output configuration.",
+            "If committed history or physical nodal damage remains fundamentally inaccessible, stop preparation and report the blocker rather than spending a PBS submission."
+          ]
+        },
+        {
+          "step": 5,
+          "name": "Prepare immutable execution proposal",
+          "instructions": [
+            "Generate a derived-deck SHA-256 and exact source-to-derived diff.",
+            "Produce the complete donor output contract.",
+            "Produce a manifest candidate recording source, derived deck, UEL, adapter, extractor and proposed execution parameters.",
+            "Mark the manifest as PREPARED_NOT_AUTHORIZED until required authentication is complete.",
+            "Do not claim a dispatcher seal, release receipt or signed allowance that does not exist.",
+            "Provide one consolidated execution request for the subsequent donor-generation operation."
+          ]
+        }
+      ],
+      "permitted_deck_changes": [
+        "Output requests and output sets.",
+        "Output frequency necessary for the donor state.",
+        "Precisely justified terminal donor-load targeting while preserving the original physical loading path."
+      ],
+      "prohibited_deck_changes": [
+        "Material parameters.",
+        "Physical geometry.",
+        "Mesh connectivity or refinement.",
+        "Phase-field formulation.",
+        "Frozen UEL source.",
+        "Irreversibility treatment.",
+        "Physical boundary-condition changes.",
+        "Unqualified stabilization.",
+        "Relaxed scientific acceptance thresholds."
+      ],
+      "offline_preparation_limits": {
+        "maximum_walltime_seconds": 1200,
+        "maximum_new_local_storage_bytes": 1000000000,
+        "derived_donor_decks": 1,
+        "offline_qualification_test_suite_invocations": 1,
+        "PBS_submissions": 0,
+        "Abaqus_Standard_solver_runs": 0,
+        "licensed_datacheck_runs": 0,
+        "ODB_extraction_sessions": 0,
+        "coupled_residual_assemblies": 0,
+        "remeshing_operations": 0,
+        "automatic_retries": 0,
+        "UEL_modifications": 0,
+        "physics_changes": 0
+      },
+      "limit_rule": "These are proposed maximum ceilings, not assertions of an existing allocation. Apply any stricter authenticated preparation allowance. If applicable preparation authority is absent, preserve the exact blocker without performing the work.",
+      "measurable_completion_check": [
+        "Exact Case 1 source identity established, including reconciliation of F1758 and F1768.",
+        "One derived donor-generation deck prepared with complete required state output.",
+        "Original source and frozen UEL preserved.",
+        "Source-to-derived changes shown to be within the permitted scope.",
+        "Exact intended donor displacement and loading path documented.",
+        "Output contract covers displacement, nodal damage and committed quadrature-point history.",
+        "Offline missing-field and indexing rejection fixtures pass.",
+        "Derived deck, extractor, adapter and manifest candidate have recorded full hashes.",
+        "One immutable preparation evidence record and bounded execution proposal published.",
+        "Zero new PBS submissions and zero physical solver attempts."
+      ],
+      "proposed_future_execution_not_authorized": {
+        "recommended_route": "One authenticated serial Case 1 donor-generation run through the qualified execution route.",
+        "proposed_PBS_submission_cap": 1,
+        "proposed_CPU_count": 1,
+        "proposed_memory_GB": 16,
+        "proposed_scheduler_walltime_seconds": 3600,
+        "physical_target_mm": 0.0058,
+        "automatic_retries": 0,
+        "diagnostic_forward_attempts_in_same_allocation": 0,
+        "conditions": [
+          "Actual authenticated allowance explicitly covers the exact derived deck and operation.",
+          "Resource and memory requests justified against the selected Case 1 model and available HPC resources.",
+          "Qualified execution route and required datacheck gates satisfied.",
+          "Exact job identity registered with once-only accounting.",
+          "Complete output contract and extraction readiness established.",
+          "No unresolved applicable policy or ownership gate."
+        ],
+        "note": "The proposed resource values are reviewer recommendations for a small serial donor-generation job. They are not validated capacity requirements or a PBS allocation. The existing conditional local Case 1 donor route may be preferable if its authority and technical preconditions are satisfied. Select one execution route in the subsequent review; do not launch both."
+      }
+    },
+    "Q3_Case4": {
+      "decision": "CONFIRM_BLOCKED_DONOR_TRUST",
+      "status": "BLOCKED_PENDING_LINEAGE_REVERIFICATION",
+      "recomputed_sha256_prefix": "CB673713",
+      "manifest_sha256_prefix": "C7F5B4A6",
+      "instruction": "Preserve both reported artifact identities. No Case 4 donor-based residual evaluation, extraction for numerical use or forward-convergence claim until full hashes and executed-model lineage are reconciled.",
+      "scientific_classification": "ARTIFACT_PROVENANCE_BLOCKER_NOT_CONVERGENCE_FAILURE",
+      "additional_work_under_current_operation": false
+    }
+  },
+  "gaps": [
+    {
+      "id": "C2-FULL-U-COVERAGE",
+      "status": "DECISIVE_REPORTED_BLOCKER",
+      "finding": "The existing ODB reportedly contains displacement only at RP node 999999."
+    },
+    {
+      "id": "C2-GP-LAYER-MAPPING",
+      "status": "OPEN_DEFERRED",
+      "finding": "Layer mapping, quadrature ordering and SDV semantics remain incompletely established."
+    },
+    {
+      "id": "C2-HISTORY-COMMIT",
+      "status": "OPEN_DEFERRED",
+      "finding": "The exact committed-history update and output timing remain unproven."
+    },
+    {
+      "id": "C2-DAMAGE-FEASIBILITY",
+      "status": "OPEN_DEFERRED",
+      "reported_max_GP_damage": 1.00117,
+      "instruction": "Preserve the original value. Do not clip it or claim nodal feasibility without establishing the relevant field semantics."
+    },
+    {
+      "id": "C2-EVIDENCE-PUBLICATION",
+      "status": "OPEN",
+      "finding": "The reported blocker record returned HTTP 404 at the attempted main-branch reference."
+    },
+    {
+      "id": "C1-DONOR-LINEAGE",
+      "status": "OPEN",
+      "finding": "The reported F1758 candidate has not been reconciled with the previously reviewed F1768 donor."
+    },
+    {
+      "id": "C1-OUTPUT-COMPLETENESS",
+      "status": "OPEN",
+      "finding": "The reported Case 1 candidate repeats the RP-only displacement output limitation observed in Case 2."
+    },
+    {
+      "id": "C1-AUTHORIZATION",
+      "status": "OPEN",
+      "finding": "The cross-benchmark allowance pack is reportedly unsigned. No new donor-generation execution authority has been established."
+    },
+    {
+      "id": "C1-STRICT-CONVERGENCE",
+      "status": "NOT_YET_TESTED_IN_CURRENT_INVESTIGATION",
+      "finding": "No complete authentic Case 1 donor and accepted forward-convergence result are available in the current evidence."
+    },
+    {
+      "id": "CROSSBENCH-C4-01",
+      "status": "OPEN",
+      "finding": "Case 4 ODB hash-lineage discrepancy remains unresolved."
+    }
+  ],
+  "cross_benchmark_scientific_status": {
+    "Case1": {
+      "benchmark": "Mode I",
+      "status": "DONOR_PREPARATION_REQUIRED",
+      "strict_convergence_result": "MISSING"
+    },
+    "Case2": {
+      "benchmark": "Mode II",
+      "status": "EXISTING_ODB_INSUFFICIENT_FOR_DONOR_RECOVERY",
+      "strict_convergence_result": "MISSING"
+    },
+    "Case4": {
+      "benchmark": "Paper Case 5",
+      "status": "DONOR_LINEAGE_BLOCKED",
+      "strict_convergence_result": "MISSING"
+    },
+    "Case3": {
+      "mechanical_predictor": "LARGELY_RESOLVED",
+      "coupled_convergence": "UNRESOLVED",
+      "best_reported_meaningful_forward_residual": 3.79e-07,
+      "strict_experimental_target": 1e-10,
+      "ratio_above_strict_target": 3790
+    },
+    "interpretation": "We still cannot determine whether the Case 3 convergence difficulty is shared by Cases 1, 2 and 4. The present investigations have identified donor-output and provenance problems, not comparable nonlinear convergence outcomes.",
+    "future_acceptance_gates": {
+      "three_identical_state_residual_evaluations": true,
+      "strict_experimental_stationarity": 1e-10,
+      "production_stationarity": 1e-06,
+      "production_feasibility": 1e-07,
+      "force_continuity_percent": 5,
+      "committed_history_preservation": "REQUIRED",
+      "damage_irreversibility": "REQUIRED",
+      "energy_and_work_consistency": "REQUIRED",
+      "meaningful_forward_load_increment": "REQUIRED",
+      "measured_crack_growth_after_remeshing": "REQUIRED_FOR_METHOD_C_COMPLETION"
+    }
+  },
+  "protected_assets_and_accounting": {
+    "historical_PBS_submissions_reported": 138,
+    "cumulative_PBS_cap": "REMOVED_BY_OWNER_DIRECTIVE_B0758A7F",
+    "new_PBS_allocation": 0,
+    "new_physical_solver_allocation": 0,
+    "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "protected_job": "1424916",
+    "Abaqus_COMMON_UEL": "SERIAL_ONLY",
+    "HPC_execution_route": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "H15": "PRESERVE",
+    "F1852": "PRESERVE",
+    "Method_A": "DO_NOT_REOPEN",
+    "PAD_development": "PARKED",
+    "PAD_null_pointer_semantics": "EXPLICIT_NULL_REJECTED_REQUIREMENT_UNCHANGED",
+    "B7": "BLOCKED_RECONCILIATION",
+    "OP053_prod5": "FROZEN",
+    "V3_6_distribution": "HOLD"
+  },
+  "policy_integrity": {
+    "request_footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "historical_canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+    "status": "UNRESOLVED_DISCREPANCY",
+    "instruction": "Preserve original transaction contexts. Do not silently rewrite policy hashes or rely on disputed policy authority to permit execution."
+  },
+  "review_limitations": [
+    "The Case 2 ODB field inventory, output-request block and extracted values are reported evidence, not independently reproduced results.",
+    "The latest blocker record could not be retrieved from the attempted repository reference.",
+    "The complete F1758 deck, its full SHA-256 and the unsigned allowance pack were not independently inspected in this review.",
+    "The arithmetic checks establish internal consistency only, not authentic ODB contents.",
+    "The proposed Case 1 preparation scope, resource ceilings and future serial execution proposal are reviewer decisions rather than established owner allocations.",
+    "No physical simulation, residual assembly, donor generation or source modification was performed by this reviewer.",
+    "No authenticated DOM provenance or signed bridge receipt is claimed."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE with CASE1_DONOR_OUTPUT_COMPLETENESS_PREPARATION_V1 only. Accept the reported Case 2 missing-nodal-displacement blocker and stop further extraction of that ODB. Verify existing offline preparation authority, reconcile the exact F1758 source against the previously reviewed F1768 Case 1 donor, and prepare one derived Case 1 donor-generation deck with complete physical nodal displacement, nodal damage and committed integration-point history output. Preserve the physical loading history to the intended 0.0058 mm donor target and reserve 0.0059 mm for a separate forward-convergence operation. Qualify the extractor and adapter using existing offline fixtures before requesting physical execution. Produce the full source-to-derived diff, exact hashes, donor-output contract and immutable manifest candidate marked PREPARED_NOT_AUTHORIZED. Maximum preparation ceiling: 1200 seconds, one derived deck, one offline qualification-suite invocation and 1000000000 bytes additional storage, subject to valid existing authority. Zero PBS submissions, zero Abaqus solver runs, zero licensed datachecks, zero residual assemblies and zero remeshing. Obtain the applicable authenticated allowance before any donor-generation execution. Publish the exact preparation result or blocker and one consolidated bounded donor-generation execution proposal. Do not launch Case 1 merely because preparation passes. Do not reopen Case 2 extraction, Case 4 donor use or PAD infrastructure development under this operation. Preserve all frozen assets, accounting and existing holds. The master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution_and_comparison",
+    "numerical_uncertainty": "Whether a Case 1 donor-generation model can provide the complete authentic displacement, damage and committed integration-point history required to test the same H15-corrected strict coupled convergence formulation that remains unresolved in Case 3.",
+    "expected_numerical_result": "One qualified Case 1 donor-generation preparation package with complete state-output requirements, exact benchmark lineage, preserved physics, verified extraction readiness and a bounded execution proposal, or one precise documented preparation blocker. No physical convergence result or new donor state is expected during this offline operation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "reviewer": "ChatGPT-independent-review",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CROSSBENCH-CYCLE2-20261213131013",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "rationale": "The cross-benchmark investigation is the correct scientific priority. Case 2 currently offers a promising existing donor-recovery route that avoids generating another physical simulation. Proceed with one bounded Case 2 donor recovery and qualification operation, conditional on verified existing transfer and extraction authority. Do not start coupled convergence attempts until donor lineage and field completeness are established. The Case 4 hash discrepancy blocks use of that ODB as a trusted numerical donor, but does not prevent independent Case 2 work. Further PAD development remains parked.",
+  "review_summary": {
+    "decision_A": {
+      "status": "APPROVE",
+      "scope": "Conditional technical approval of one bounded Case 2 existing-donor recovery operation.",
+      "selected_option": "A_CASE2_F1735_INC201_RECOVERY",
+      "new_PBS_authorization": false,
+      "new_Abaqus_solver_authorization": false,
+      "new_remeshing_authorization": false,
+      "condition": "Existing authenticated transfer, extraction and operation authority must be verified before performing the corresponding actions."
+    },
+    "decision_B": {
+      "status": "NOT_ASSESSED",
+      "scientific_acceptance": false,
+      "reason": "No new coupled residual, strict equilibrium or forward-convergence evidence has been supplied."
+    },
+    "decision_C": {
+      "status": "OPEN",
+      "goal_complete": false
+    },
+    "research_priority": [
+      "Case 1 strict convergence under its existing conditional authorization.",
+      "Case 2 authentic donor recovery followed by strict convergence qualification.",
+      "Case 4 donor-lineage reconciliation followed by strict convergence qualification.",
+      "Case 3 comparative numerical diagnosis."
+    ],
+    "convergence_problem_resolved": false,
+    "PAD_development": "PARKED",
+    "B7": "BLOCKED_RECONCILIATION",
+    "OP053_prod5": "FROZEN",
+    "V3_6_distribution": "HOLD"
+  },
+  "evidence": {
+    "directly_verified": [
+      {
+        "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+        "ref": "a8531ab8b",
+        "path": ".agents/scripts/bridge_research_policy.json",
+        "git_blob_sha": "d4594789d539c0aae97220a7d918b56248ec717f",
+        "policy_version": 21,
+        "finding": "The policy permits normal_baseline_resolution_and_comparison, retains the active master goal, removes the cumulative PBS cap under the December 12 owner directive, and preserves finite per-operation bounds and serial-only Abaqus UEL execution."
+      }
+    ],
+    "reported_only": {
+      "Case2": {
+        "deck": "PK_F1728_CASE_2_PROD.inp",
+        "deck_sha256": "805AF9D80126588C1A3E39FE3B5F7A0F53DB606106F2DBFE6260F1E1FBDDBF94",
+        "deck_size_bytes": 3196970,
+        "candidate_odb": "/scratch9/pr21vyci/runs/f1735_case2_adapted_fracture/PK_F1735_CASE_2_FRAC.odb",
+        "candidate_odb_size_bytes": 2729350664,
+        "candidate_increment": 201,
+        "remote_presence": "REPORTED_CONFIRMED_BY_GUARDED_READ_ONLY_SSH",
+        "transfer_completed": false,
+        "extraction_completed": false,
+        "executed_deck_equivalence_verified": false
+      },
+      "Case4": {
+        "candidate_odb": "PK_F1726_SEVEN_HOLE_COARSE.odb",
+        "size_bytes": 194344892,
+        "recomputed_sha256_prefix": "CB673713",
+        "manifest_sha256_prefix": "C7F5B4A6",
+        "status": "HASH_DISCREPANCY_REPORTED"
+      },
+      "Case1": {
+        "adapter": "F1758",
+        "reported_combined_tests_passed": 24,
+        "test_suites": [
+          "master_loop_offline",
+          "crossbench_adapter"
+        ],
+        "allowance_pack": "crossbench_convergence_v1.json",
+        "allowance_pack_ref": "a8531ab8b",
+        "signed_authorization_status": "REPORTED_PENDING",
+        "new_donor_solve_completed": false
+      },
+      "cycle2_accounting": {
+        "PBS_submissions": 0,
+        "solver_attempts": 0,
+        "remeshing_operations": 0,
+        "PAD_corrections": 0
+      }
+    },
+    "missing": [
+      "Full Case 2 remote ODB SHA-256.",
+      "Exact executed F1735 input-deck lineage.",
+      "Case 2 donor step, frame index, increment number, time and prescribed displacement.",
+      "Case 2 donor displacement, nodal damage and committed integration-point history arrays.",
+      "Case 2 donor reaction force and damage-localization state.",
+      "Authenticated cross-benchmark allowance pack and its remaining operation limits.",
+      "Full recomputed and manifest-recorded Case 4 ODB hashes.",
+      "Case 1 terminal numerical evidence."
+    ]
+  },
+  "answers": {
+    "Q1_null_pointer_semantics": {
+      "decision": "REQUIRE_NULL_REJECTION",
+      "required_semantics": {
+        "key_absent": "Legacy inline-hash path may proceed if every applicable validation gate passes.",
+        "key_present_null": "REJECT_MALFORMED_POINTER",
+        "key_present_empty_dictionary": "REJECT_MALFORMED_POINTER",
+        "key_present_invalid_type": "REJECT_MALFORMED_POINTER",
+        "key_present_valid_dictionary": "Require full schema and artifact-integrity verification."
+      },
+      "reason": "An explicitly present null should not silently disable a security-relevant artifact validation path. If historical compatibility genuinely requires null-as-absent, introduce it only through an explicitly versioned and qualified schema rather than an implicit fallback.",
+      "PAD_B7_01_status": "OPEN",
+      "instruction": "Record this decision in the parked PAD defect register. Do not initiate another PAD correction cycle."
+    },
+    "Q2_single_next_bounded_operation": {
+      "selected": "A",
+      "operation": "CASE2_F1735_INC201_DONOR_RECOVERY_V1",
+      "reason": "Recovering an existing Case 2 donor provides a direct route toward the requested comparative convergence investigation without spending a PBS submission or generating another physical state.",
+      "authorization_boundary": "This is conditional technical approval. It does not substitute for the pending authenticated allowance pack or authorize an otherwise unapproved data transfer.",
+      "preflight": [
+        "Verify existing authority for one guarded read-only transfer and one ODB extraction.",
+        "Confirm the source ODB is complete, stable and not being modified by a running job.",
+        "Record the full remote ODB SHA-256 and exact byte size.",
+        "Identify the executed F1735 input deck, associated job records, UEL identity and mesh lineage.",
+        "Do not assume the F1728 deck is the executed F1735 deck merely because both belong to Case 2.",
+        "Verify sufficient destination storage and an isolated local diagnostic directory.",
+        "Confirm that extraction uses an existing qualified read-only ODB reader and does not launch Abaqus/Standard or another physical solver."
+      ],
+      "exact_inputs": {
+        "source_odb": "/scratch9/pr21vyci/runs/f1735_case2_adapted_fracture/PK_F1735_CASE_2_FRAC.odb",
+        "expected_source_size_bytes": 2729350664,
+        "requested_increment_number": 201,
+        "reference_deck": "PK_F1728_CASE_2_PROD.inp",
+        "reference_deck_sha256": "805AF9D80126588C1A3E39FE3B5F7A0F53DB606106F2DBFE6260F1E1FBDDBF94",
+        "executed_deck": "MUST_BE_IDENTIFIED_AND_VERIFIED",
+        "expected_step_and_frame": "MUST_BE_ESTABLISHED_FROM_AUTHENTIC_ODB_AND_JOB_METADATA",
+        "existing_solver_kernel": "Preserve the H15-corrected formulation without physics changes."
+      },
+      "execution_sequence": [
+        "Once the preflight passes, perform one guarded transfer into the isolated Case 2 diagnostic directory.",
+        "Verify exact local byte size and full SHA-256 equality with the remote source before opening the transferred ODB.",
+        "Identify the unique intended step and increment 201. Do not interpret increment 201 as frame index 201.",
+        "If increment 201 is ambiguous or absent, stop rather than selecting a nearby or terminal frame.",
+        "Extract the authentic selected-frame mesh, node and element labels, connectivity, displacement, damage, committed integration-point history, reaction force and load metadata.",
+        "Verify field mapping against the executed input deck and actual UEL/overlay configuration.",
+        "Do not substitute zero history, average incompatible integration points, reconstruct missing nodal damage without qualification or use later frames to seed the donor.",
+        "Generate one immutable NPZ and companion donor-provenance record.",
+        "Perform structural and field-completeness validation only. Do not start Stage A/B residual assemblies or nonlinear corrections during this recovery operation."
+      ],
+      "proposed_maximum_limits": {
+        "transfer_attempts": 1,
+        "ODB_payload_bytes": 2729350664,
+        "total_inbound_payload_bytes": 2800000000,
+        "minimum_available_local_storage_bytes": 8000000000,
+        "maximum_new_local_storage_bytes": 5000000000,
+        "total_walltime_seconds": 1800,
+        "transfer_walltime_seconds": 1200,
+        "extraction_walltime_seconds": 600,
+        "ODB_extraction_attempts": 1,
+        "PBS_submissions": 0,
+        "Abaqus_solver_runs": 0,
+        "coupled_residual_assemblies": 0,
+        "remeshing_operations": 0,
+        "automatic_retries": 0,
+        "remote_source_modifications": 0
+      },
+      "limit_rule": "These are proposed maximum ceilings, not additional allocations. Apply any stricter existing authenticated limits. If no valid authority exists, preserve the preflight blocker and do not transfer or extract.",
+      "measurable_completion_check": {
+        "source_integrity": "Full remote and local ODB SHA-256 values match, and both files contain exactly 2729350664 bytes.",
+        "lineage": "Executed deck, job, mesh, UEL and selected donor-frame identities are established.",
+        "frame": "Unique step and increment 201 identified, with exact frame index, time and load recorded.",
+        "fields": "Required displacement, damage and committed history arrays are complete, finite and correctly indexed.",
+        "boundary_conditions": "Reference-point and prescribed-load information agree with the executed model.",
+        "artifact": "One NPZ with recorded full SHA-256, array shapes, units, field provenance and source hashes.",
+        "publication": "One immutable evidence record identifying either successful donor recovery or the precise failed prerequisite.",
+        "accounting": "Zero PBS submissions, zero physical solves and zero remeshing operations."
+      }
+    },
+    "Q3_Case4_hash_discrepancy": {
+      "decision": "BLOCK_UNVERIFIED_DONOR_USE",
+      "blocks": [
+        "Case 4 donor-based residual evaluation.",
+        "Case 4 strict fixed-load equilibrium claims.",
+        "Case 4 forward-convergence attempts based on the disputed ODB.",
+        "Claims that the local ODB is identical to the manifest-recorded donor."
+      ],
+      "does_not_block": [
+        "Independent Case 2 recovery.",
+        "Separately authorized Case 1 work.",
+        "Read-only Case 4 lineage inspection when that operation is selected."
+      ],
+      "required_future_reverification": [
+        "Recompute and record the full 64-character SHA-256 of the current local ODB.",
+        "Recover the complete original manifest hash, exact filename, path, byte size and manifest publication commit.",
+        "Locate the original authoritative job and output artifact.",
+        "Compare source and local ODB byte sizes and full hashes.",
+        "Determine whether the manifest refers to another job, another copy, an earlier ODB version or an incomplete transfer.",
+        "Verify job completion and selected-frame identity against authentic STA, DAT, MSG and ODB metadata where available.",
+        "Verify actual executed input deck, geometry, material constants, load history and UEL identity.",
+        "Validate instance, node, element, connectivity and field indexing.",
+        "If the local ODB is authentic but differs from the original immutable donor, register it as a new donor identity with explicit provenance rather than overwriting the old manifest.",
+        "If authenticity cannot be established, exclude the ODB from numerical acceptance."
+      ],
+      "scientific_note": "The reported hash discrepancy does not itself prove corruption or a convergence failure. It proves that the claimed artifact identity has not yet been established.",
+      "current_operation_scope": "Do not perform Case 4 extraction or lineage-reconciliation work concurrently under the single Case 2 recovery operation."
+    }
+  },
+  "gaps": [
+    {
+      "id": "CROSSBENCH-C2-01",
+      "status": "OPEN",
+      "finding": "Remote ODB presence and size do not establish donor authenticity or complete field availability."
+    },
+    {
+      "id": "CROSSBENCH-C2-02",
+      "status": "OPEN",
+      "finding": "The F1728 reference deck has not been proven equivalent to the executed F1735 model."
+    },
+    {
+      "id": "CROSSBENCH-C2-03",
+      "status": "OPEN",
+      "finding": "Increment 201 has not been bound to a unique step, load, frame and physical damage state."
+    },
+    {
+      "id": "CROSSBENCH-C4-01",
+      "status": "OPEN",
+      "finding": "Reported ODB SHA-256 mismatch prevents trusted Case 4 donor use."
+    },
+    {
+      "id": "CROSSBENCH-C1-01",
+      "status": "OPEN",
+      "finding": "Passing adapter tests do not establish physical donor equilibrium or forward convergence. Current signed allowance status and numerical results remain unverified."
+    },
+    {
+      "id": "CROSSBENCH-AUTH-01",
+      "status": "OPEN",
+      "finding": "The authenticated cross-benchmark allowance pack has not been independently inspected."
+    },
+    {
+      "id": "PAD-B7-01",
+      "status": "OPEN_PARKED",
+      "finding": "Explicit null-pointer handling remains inconsistent with the recommended fail-closed contract."
+    },
+    {
+      "id": "PAD-POLICY-01",
+      "status": "OPEN_PARKED",
+      "finding": "The policy footer digest discrepancy remains unresolved. Repository policy inspection does not establish reconciliation of historical transaction authority."
+    }
+  ],
+  "subsequent_scientific_plan_not_yet_authorized": {
+    "objective": "Determine whether the Case 3 convergence failure is common to Cases 1, 2 and 4.",
+    "after_donor_qualification": [
+      "Perform three identical-state residual evaluations.",
+      "Verify H15 committed-history-floor behavior.",
+      "Separate mechanical and phase-field residuals.",
+      "Check boundary reduction, quadrature indexing and Jacobian consistency.",
+      "Attempt strict donor equilibrium under a separately bounded operation.",
+      "Apply a meaningful benchmark-specific forward displacement increment.",
+      "Compare coupled correction behavior, active sets and TRF/LSMR performance against Case 3."
+    ],
+    "comparison_controls": [
+      "Use consistent residual definitions and normalization.",
+      "Preserve benchmark-specific geometry, loading and material parameters.",
+      "Record donor damage state and loading regime because pre-initiation and propagating-crack states are not directly equivalent.",
+      "Report both absolute displacement increment and an appropriate dimensionless increment.",
+      "Do not infer a shared mathematical failure mechanism solely from similar residual magnitudes."
+    ],
+    "strict_experimental_stationarity_target": 1e-10,
+    "production_stationarity_tolerance": 1e-06,
+    "feasibility_tolerance": 1e-07,
+    "force_continuity_percent": 5,
+    "remeshing": "DEFER_UNTIL_NUMERICAL_BASELINE_QUALIFIED",
+    "scientific_acceptance": "NOT_GRANTED"
+  },
+  "protected_assets_and_accounting": {
+    "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "protected_job": "1424916",
+    "H15_correction": "PRESERVE",
+    "F1852_driver": "PRESERVE",
+    "historical_PBS_submissions_reported": 138,
+    "current_cumulative_PBS_cap": "NONE_REMOVED_BY_OWNER_DIRECTIVE_B0758A7F",
+    "new_PBS_allocation": 0,
+    "new_physical_solver_allocation": 0,
+    "HPC_execution_route": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "Abaqus_COMMON_UEL": "SERIAL_ONLY",
+    "Method_A": "DO_NOT_REOPEN"
+  },
+  "policy_integrity": {
+    "request_footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "historical_canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+    "status": "UNRESOLVED",
+    "instruction": "Preserve original transaction contexts. Do not rely on disputed policy authority to permit execution."
+  },
+  "review_limitations": [
+    "The repository policy was independently retrieved at the supplied reference.",
+    "The reported Case 2 ODB, Case 4 ODB, donor hashes, local test results and signed allowance status were not independently inspected.",
+    "No remote transfer, ODB extraction, numerical assembly or physical simulation was performed by this reviewer.",
+    "The proposed operation limits and selection of Case 2 as the next recovery target are reviewer recommendations, not previously issued owner allocations.",
+    "No scientific convergence result has been established by this handoff.",
+    "No authenticated DOM provenance or bridge receipt is claimed."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE with CASE2_F1735_INC201_DONOR_RECOVERY_V1 only. First verify existing authenticated transfer and extraction authority and identify the executed F1735 model. If authorized, perform one guarded transfer of the existing 2729350664-byte ODB, verify full remote/local SHA-256 equality, identify the exact unique step/increment 201/frame, and extract one complete displacement/damage/committed-history NPZ with immutable provenance. Apply maximum ceilings of 2800000000 inbound payload bytes, 5000000000 bytes new local storage, 1800 seconds total walltime, 1200 seconds transfer, and 600 seconds extraction, subject to stricter existing limits. Require at least 8000000000 bytes free storage before starting. Completion requires verified artifact identity, complete fields, correct indexing, recorded load metadata and zero physical execution. If any prerequisite fails, preserve the exact blocker without retrying or substituting another donor. Do not perform residual assemblies, launch Abaqus/Standard, submit PBS jobs, remesh, change physics or continue PAD development. Preserve Case 4's disputed ODB, Case 1's independent conditional authority, B7 BLOCKED_RECONCILIATION, OP053 FROZEN and V3.6 HOLD. Publish the exact donor-recovery evidence or failure record through the qualified existing review route before proposing the next numerical operation.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution_and_comparison",
+    "numerical_uncertainty": "Whether the existing Case 2 F1735 increment 201 ODB contains an authentic, complete and correctly indexed displacement, damage and committed-history state suitable for strict coupled equilibrium and subsequent cross-benchmark convergence comparison.",
+    "expected_numerical_result": "One qualified Case 2 donor NPZ with exact source and executed-model lineage, field completeness, selected-frame metadata and immutable hashes, or one precise documented recovery blocker. No physical state advancement or convergence claim is expected during this operation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}

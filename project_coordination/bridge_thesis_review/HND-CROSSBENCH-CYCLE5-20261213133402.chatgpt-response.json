@@ -1,0 +1,556 @@
+{
+  "reviewer": "ChatGPT-independent-review",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CROSSBENCH-CYCLE5-20261213133402",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "REJECT",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "rationale": "The Case 1 donor preparation is progressing in the correct scientific direction. However, independent inspection of the historical F1768 source has identified a concrete discrepancy: the authentic reference deck contains 51 equation constraints, whereas the handoff reports 26 equations as parse-equal. Furthermore, the proposed PHASE/DISP element output requests have not been established as a supported mechanism for recovering the required committed UEL state. These issues must be resolved before spending a physical simulation allocation. Reject qualification of the current preparation package for execution release, but continue with one narrowly bounded offline verification and correction operation. Do not return to PAD infrastructure development.",
+  "review_summary": {
+    "decision_A": {
+      "status": "REJECT",
+      "scope": "Current Case 1 preparation package as execution-ready evidence.",
+      "offline_targeted_verification_recommended": true,
+      "PBS_submission_authorized": false,
+      "physical_solver_execution_authorized": false,
+      "reason": "Directly verified reference-deck equation count contradicts the reported preparation audit, and the complete state-output mechanism remains insufficiently qualified."
+    },
+    "decision_B": {
+      "status": "NOT_ASSESSED",
+      "scientific_acceptance": false,
+      "reason": "No new authentic donor state or coupled convergence result has been produced."
+    },
+    "decision_C": {
+      "status": "OPEN",
+      "goal_complete": false
+    },
+    "selected_next_operation": "CASE1_DONOR_FINAL_STATIC_QUALIFICATION_V1",
+    "convergence_problem_resolved": false,
+    "scientific_priority": "Complete Case 1 donor readiness and perform the actual convergence investigation as soon as the applicable execution gates are satisfied.",
+    "PAD_development": "PARKED"
+  },
+  "evidence": {
+    "directly_verified": {
+      "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+      "reference_commit": "fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d",
+      "reference_path": "models/pandey_kumar_mode1/237_f1768_case1_donor/PK_F1768_CASE_1_COARSE_COUPLED.inp",
+      "reference_git_blob_sha": "5ffbc643f1883b66dee6885287452514928d1f52",
+      "reference_equation_count": 51,
+      "equation_constraints": {
+        "reference_point_label": 999999,
+        "constrained_DOF": 2,
+        "first_top_node_group": {
+          "first_label": 49,
+          "last_label": 73,
+          "count": 25
+        },
+        "second_top_node_group": {
+          "first_label": 665,
+          "last_label": 690,
+          "count": 26
+        },
+        "total": 51,
+        "physical_role": "Tie all listed top-boundary vertical displacements to the prescribed reference-point displacement."
+      },
+      "element_DOF_definitions": [
+        {
+          "type": "U1",
+          "nodes": 4,
+          "layer": "PHASE_QUAD",
+          "active_DOFs": [
+            3
+          ]
+        },
+        {
+          "type": "U3",
+          "nodes": 3,
+          "layer": "PHASE_TRI",
+          "active_DOFs": [
+            3
+          ]
+        },
+        {
+          "type": "U2",
+          "nodes": 4,
+          "layer": "DISP_QUAD",
+          "active_DOFs": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "U4",
+          "nodes": 3,
+          "layer": "DISP_TRI",
+          "active_DOFs": [
+            1,
+            2
+          ]
+        }
+      ],
+      "material_properties": {
+        "Young_modulus_kN_per_mm2": 210.0,
+        "Poisson_ratio": 0.3,
+        "fracture_energy_kN_per_mm": 0.0027,
+        "phase_field_length_mm": 0.0075,
+        "residual_stiffness": 1e-07,
+        "physical_element_count_parameter": 2906,
+        "thickness_mm": 1.0
+      },
+      "original_loading": {
+        "Step_1": {
+          "procedure": "STATIC",
+          "terminal_RP_U2_mm": 0.005,
+          "step_period": 1.0,
+          "initial_increment": 0.02,
+          "maximum_increment": 0.02
+        },
+        "Step_2": {
+          "procedure": "STATIC",
+          "terminal_RP_U2_mm": 0.01,
+          "step_period": 1.0,
+          "initial_increment": 0.002,
+          "minimum_increment": 1e-08,
+          "maximum_increment": 0.002
+        }
+      },
+      "original_output": {
+        "nodal_output_set": "N_RP",
+        "nodal_variables": [
+          "U",
+          "RF"
+        ],
+        "element_output_set": "umatelem",
+        "element_variables": [
+          "MISESERI",
+          "MISESAVG",
+          "S",
+          "E",
+          "SDV"
+        ],
+        "finding": "The original source indeed has the RP-only nodal-output limitation."
+      }
+    },
+    "reported_only": {
+      "candidate_deck": "PK_XBENCH_C1_DONOR_U0058.inp",
+      "candidate_deck_sha256": "80C65612970C85C50F4F20B4C2B89E1265AAE75B10F65DC0629EDBA494AE5192",
+      "candidate_deck_size_bytes": 367496,
+      "reported_source": "F1768 coarse",
+      "reported_node_count": 2989,
+      "reported_quadrilateral_layer_element_count": 5636,
+      "reported_triangular_layer_element_count": 176,
+      "reported_equation_count": 26,
+      "reported_Step2_period": 0.16,
+      "reported_terminal_donor_U2_mm": 0.0058,
+      "reported_forward_target_reserved_mm": 0.0059,
+      "reported_output_changes": [
+        "All-node U and RF output.",
+        "PHASE and DISP layer element output.",
+        "Output changes applied to both loading steps."
+      ],
+      "adapter_fixture_tests_passed": 10,
+      "manifest_path": "models/pandey_kumar_mode1/320_crossbench_case1/CASE1_PREPARATION_MANIFEST.json",
+      "manifest_status": "PREPARED_NOT_AUTHORIZED",
+      "allowance_pack": "crossbench_convergence_v1.json",
+      "allowance_pack_ref": "a8531ab8b",
+      "owner_signature_status": "UNSIGNED",
+      "proposed_donor_execution": {
+        "PBS_submissions": 1,
+        "CPU_count": 1,
+        "memory_GB": 16,
+        "walltime_hours": 8,
+        "automatic_retries": 0
+      },
+      "cycle5_accounting": {
+        "derived_decks": 1,
+        "PBS_submissions": 0,
+        "Abaqus_solver_runs": 0,
+        "licensed_datachecks": 0,
+        "residual_assemblies": 0
+      }
+    },
+    "independent_consistency_checks": [
+      {
+        "check": "Physical element count",
+        "calculation": "5636/2 + 176/2 = 2906.",
+        "assessment": "CONSISTENT_IF_COUNTS_REFER_TO_TWO_PHYSICAL_UEL_LAYERS",
+        "limitation": "The visualization overlay and auxiliary elements must be counted separately. Arithmetic consistency does not establish exact connectivity equivalence."
+      },
+      {
+        "check": "Step-2 donor load targeting",
+        "calculation": "0.005 + (0.010 - 0.005)*0.16 = 0.0058 mm.",
+        "assessment": "MATHEMATICALLY_CONSISTENT_WITH_LINEAR_RAMP",
+        "limitation": "Actual amplitude behavior, step-time dependence, increment settings and accepted endpoint output must remain consistent with the physical loading path."
+      },
+      {
+        "check": "Boundary equation equivalence",
+        "reference_count": 51,
+        "reported_candidate_audit_count": 26,
+        "assessment": "DISCREPANCY_REQUIRES_RESOLUTION",
+        "limitation": "The derived deck was not accessible for independent inspection. The discrepancy may be an audit-reporting defect or an actual missing-constraint defect. Neither interpretation may be assumed."
+      }
+    ],
+    "repository_retrieval": {
+      "manifest_path": "models/pandey_kumar_mode1/320_crossbench_case1/CASE1_PREPARATION_MANIFEST.json",
+      "attempted_references": [
+        "main",
+        "case1-strict-convergence-v1"
+      ],
+      "results": [
+        "HTTP_404_NOT_FOUND",
+        "HTTP_404_NOT_FOUND"
+      ],
+      "finding": "The latest preparation manifest could not be independently retrieved at either attempted reference. No immutable preparation publication commit was supplied."
+    }
+  },
+  "answers": {
+    "Q1_preparation_qualification": {
+      "decision": "NOT_YET_QUALIFIED_FOR_EXECUTION_RELEASE",
+      "assessment": "The coarse F1768 selection and donor-load targeting are appropriate in principle. The output widening addresses the previously discovered Case 2 failure mode, but qualification remains incomplete.",
+      "acceptable_postsolve_deferred_checks": [
+        "Actual accepted donor-frame identity.",
+        "Actual complete nodal displacement and damage coverage.",
+        "Actual extracted integration-point values.",
+        "Actual committed-history state at the accepted increment.",
+        "Final donor feasibility and numerical residual evaluation."
+      ],
+      "must_be_established_before_solver_execution": [
+        "Exact preservation of all 51 reference-deck equation constraints.",
+        "Exact source-to-derived physical model equivalence.",
+        "The intended physical nodal damage output representation for DOF 3.",
+        "A supported output mechanism for obtaining all indispensable committed-history values from the frozen UEL or its qualified visualization overlay.",
+        "The planned quadrature identification and extraction method.",
+        "A supported and syntactically valid Abaqus output configuration.",
+        "An exact bounded execution proposal and applicable authority."
+      ],
+      "important_distinction": "Actual output completeness can be verified only after an output-producing execution, but the availability and semantics of the proposed output mechanism must be established before spending the main solver allocation."
+    },
+    "Q2_single_next_bounded_operation": {
+      "selected_option": "C",
+      "operation": "CASE1_DONOR_FINAL_STATIC_QUALIFICATION_V1",
+      "action": "DIAGNOSE",
+      "reason": "Resolve the directly identified equation-count discrepancy and establish the state-output contract before seeking execution release.",
+      "owner_signature_required_before_PBS": true,
+      "B7_dependency": "Do not impose B7 closure as a new universal requirement for unrelated numerical operations. Determine whether the exact proposed execution route actually depends on B7. If it does, preserve the block. If an independently qualified and authorized route exists, use only that route without bypassing any applicable gate.",
+      "exact_inputs": {
+        "reference_commit": "fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d",
+        "reference_deck": "models/pandey_kumar_mode1/237_f1768_case1_donor/PK_F1768_CASE_1_COARSE_COUPLED.inp",
+        "reference_git_blob_sha": "5ffbc643f1883b66dee6885287452514928d1f52",
+        "candidate_deck": "PK_XBENCH_C1_DONOR_U0058.inp",
+        "candidate_sha256": "80C65612970C85C50F4F20B4C2B89E1265AAE75B10F65DC0629EDBA494AE5192",
+        "preparation_manifest": "models/pandey_kumar_mode1/320_crossbench_case1/CASE1_PREPARATION_MANIFEST.json",
+        "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "allowance_pack": "crossbench_convergence_v1.json"
+      },
+      "verification_steps": [
+        {
+          "step": 1,
+          "name": "Resolve equation-count discrepancy",
+          "instructions": [
+            "Parse the reference and candidate input decks independently.",
+            "Count every complete EQUATION block and compare its normalized terms.",
+            "Require all 51 reference equations to be preserved, including the 25-node and 26-node top-boundary groups.",
+            "Verify the tied node labels, DOFs, coefficients and reference-point identity.",
+            "If the candidate contains all 51 equations, correct the erroneous audit report.",
+            "If any equation is missing or altered, correct the derived deck against the authentic source.",
+            "If the candidate is based on a different F1768 source version, identify its immutable lineage and explain the physical differences before proceeding."
+          ],
+          "pass_condition": "Zero missing, additional or altered physical equation constraints relative to the intended immutable source."
+        },
+        {
+          "step": 2,
+          "name": "Verify complete nodal-state output",
+          "instructions": [
+            "Use the directly verified element DOF definitions: mechanical DOFs 1 and 2, phase-field DOF 3.",
+            "Establish that the proposed nodal output captures U1, U2 and the physical phase-field DOF 3 on every required physical node.",
+            "Inspect the exact output representation and planned extraction of U3 rather than assuming that a two-component displacement field is sufficient.",
+            "Preserve reference-point U2 and RF2 output.",
+            "Record the expected physical-node label inventory separately from the reference point."
+          ],
+          "pass_condition": "A complete, explicit and technically supported output contract exists for both mechanical displacement and physical nodal damage."
+        },
+        {
+          "step": 3,
+          "name": "Verify committed-history output mechanism",
+          "instructions": [
+            "Inspect the exact frozen UEL source and existing qualified extraction paths.",
+            "Determine whether the requested PHASE and DISP UEL element output is supported by the installed Abaqus version.",
+            "Do not assume conventional element SDV output requests on user-element sets are supported or sufficient.",
+            "Inspect the existing umatelem visualization overlay and trace the relevant state-variable assignments.",
+            "Identify whether the overlay exposes the irreversible committed history required by H15, not merely the current tensile-energy driving force.",
+            "Document the distinction between triangular and quadrilateral quadrature storage.",
+            "Identify the source-defined integration-point ordering and a deterministic offline mapping fixture.",
+            "If direct UEL state output is unsupported, use an existing qualified overlay or other supported read-only recovery route without changing the frozen UEL.",
+            "If no supported route for authentic committed history can be established, stop before requesting the full donor run."
+          ],
+          "pass_condition": "A documented technically supported state-output and extraction mechanism exists for every required history variable and applicable integration point. Actual extracted values remain a postsolve check."
+        },
+        {
+          "step": 4,
+          "name": "Verify physical loading and model invariance",
+          "instructions": [
+            "Compare exact nodes, connectivity, material properties, element definitions, sets, sections, equation constraints and boundary conditions.",
+            "Verify that Step 1 is unchanged.",
+            "Verify the proposed Step-2 period 0.16 and terminal U2 of 0.0058 mm preserve the intended displacement loading rate and path.",
+            "Check explicit or inherited amplitude definitions and any UEL dependence on step time or increment size.",
+            "Preserve original increment controls unless a documented numerical change is necessary and separately qualified.",
+            "Confirm that 0.0059 mm does not occur as an advancing load in the donor-generation deck."
+          ],
+          "pass_condition": "No unintended physical-model changes and a precisely documented donor endpoint."
+        },
+        {
+          "step": 5,
+          "name": "Publish one final preparation package",
+          "instructions": [
+            "Publish the source deck identity, derived deck, complete structural comparison, output contract, relevant UEL-source evidence and updated manifest.",
+            "Record full SHA-256 values for all applicable artifacts.",
+            "Provide one immutable Git commit and exact repository paths.",
+            "Run one targeted offline qualification-suite invocation covering the corrected equation audit and donor-output contract.",
+            "Include a negative fixture showing that loss of either top-boundary equation group is detected.",
+            "Include negative fixtures for missing nodal damage, missing displacement and incomplete history coverage.",
+            "Keep the execution manifest marked PREPARED_NOT_AUTHORIZED.",
+            "Consolidate the exact owner-authorization request for one donor execution."
+          ],
+          "pass_condition": "The complete preparation package is independently retrievable, internally consistent and ready for execution-authority assessment."
+        }
+      ],
+      "proposed_maximum_limits": {
+        "total_offline_preparation_seconds": 900,
+        "candidate_deck_corrections": 1,
+        "targeted_offline_test_suite_invocations": 1,
+        "maximum_new_local_storage_bytes": 500000000,
+        "PBS_submissions": 0,
+        "Abaqus_Standard_solver_runs": 0,
+        "licensed_datachecks": 0,
+        "ODB_extraction_sessions": 0,
+        "coupled_residual_assemblies": 0,
+        "Newton_corrections": 0,
+        "remeshing_operations": 0,
+        "automatic_retries": 0,
+        "UEL_modifications": 0,
+        "physics_changes": 0,
+        "PAD_correction_cycles": 0
+      },
+      "authority_rule": "Apply the proposed ceilings only within applicable existing authenticated offline preparation authority. A missing preparation allowance remains a blocker. Do not interpret this review as a PBS allocation.",
+      "measurable_completion_check": {
+        "equations": "51 reference equations preserved exactly.",
+        "physical_model": "Complete structural-equivalence audit passes.",
+        "nodal_output": "Supported mechanical and physical damage output contract established.",
+        "history_output": "Supported committed-history recovery mechanism identified and documented.",
+        "loading": "Exact 0.0058 mm donor endpoint with preserved loading path.",
+        "fixtures": "Targeted positive and negative qualification fixtures pass.",
+        "publication": "One immutable commit with complete candidate artifacts and hashes.",
+        "authorization": "Manifest remains PREPARED_NOT_AUTHORIZED until required authority is obtained.",
+        "resource_accounting": "Zero additional physical executions and zero PBS submissions."
+      }
+    },
+    "Q3_forward_reservation": {
+      "decision": "CONFIRMED",
+      "required_sequence": [
+        {
+          "stage": "Donor generation",
+          "target_RP_U2_mm": 0.0058,
+          "purpose": "Generate one authentic complete-state donor."
+        },
+        {
+          "stage": "Donor extraction and qualification",
+          "target_RP_U2_mm": 0.0058,
+          "purpose": "Establish complete fields, accepted frame, exact indexing, feasibility and committed-history provenance."
+        },
+        {
+          "stage": "Stage A",
+          "target_RP_U2_mm": 0.0058,
+          "purpose": "Perform three identical-state residual evaluations and verify deterministic assembly."
+        },
+        {
+          "stage": "Stage B",
+          "target_RP_U2_mm": 0.0058,
+          "purpose": "Assess strict fixed-load coupled equilibrium using the qualified H15-corrected formulation."
+        },
+        {
+          "stage": "Forward convergence investigation",
+          "target_RP_U2_mm": 0.0059,
+          "increment_mm": 0.0001,
+          "purpose": "Determine whether a meaningful advancing-load correction exhibits the Case 3 convergence difficulty."
+        }
+      ],
+      "authorization_rule": "Each operation must remain within its applicable bounded authorization. Donor generation does not automatically authorize forward advancement.",
+      "remeshing": "Deferred until the intended numerical baseline is qualified."
+    }
+  },
+  "gaps": [
+    {
+      "id": "C1-EQUATION-EQUIVALENCE",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "verification_status": "DIRECTLY_VERIFIED_REFERENCE_DISCREPANCY",
+      "finding": "The reference deck contains 51 equation constraints, not the 26 reported in the candidate-equivalence audit.",
+      "risk": "If equations were actually omitted, the altered boundary constraint system could change the physical response and invalidate the convergence comparison.",
+      "closure_condition": "Exact normalized equation-block equality between the intended immutable source and candidate."
+    },
+    {
+      "id": "C1-NODAL-DAMAGE-OUTPUT",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "The physical phase-field variable occupies nodal DOF 3. Complete U/RF output alone does not independently establish that the required damage component will be accessible and correctly extracted.",
+      "closure_condition": "Explicit supported output contract and qualified extraction for mechanical displacement and DOF-3 damage."
+    },
+    {
+      "id": "C1-UEL-STATE-OUTPUT",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "finding": "The proposed PHASE/DISP output mechanism has not been demonstrated sufficient to recover the required committed UEL history.",
+      "closure_condition": "Source-supported and Abaqus-compatible state-output mechanism with exact semantic and indexing requirements."
+    },
+    {
+      "id": "C1-LOADING-EQUIVALENCE",
+      "severity": "HIGH",
+      "status": "PARTIALLY_ADDRESSED",
+      "finding": "The proposed 0.16 Step-2 period is consistent with the intended linear loading path, but the actual derived amplitude and increment definitions remain unverified."
+    },
+    {
+      "id": "C1-PUBLICATION",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "The latest preparation manifest returned HTTP 404 at both attempted repository references."
+    },
+    {
+      "id": "C1-AUTHORIZATION",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "The reported owner allowance remains unsigned."
+    },
+    {
+      "id": "C1-RESOURCE-JUSTIFICATION",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "finding": "The reported eight-hour walltime request is eight times the previously suggested one-hour ceiling. Neither is an approved allocation. Justify the final request using actual historical Case 1 runtime and resource evidence."
+    },
+    {
+      "id": "C1-STRICT-CONVERGENCE",
+      "severity": "HIGH",
+      "status": "NOT_YET_TESTED",
+      "finding": "No authentic complete Case 1 donor or comparable coupled convergence result exists in the current evidence."
+    }
+  ],
+  "future_execution_proposal_not_authorized": {
+    "preferred_scope": "One donor-generation execution only.",
+    "benchmark": "Case 1 Mode I, F1768 coarse lineage.",
+    "terminal_RP_U2_mm": 0.0058,
+    "maximum_PBS_submissions_requested": 1,
+    "CPU_count": 1,
+    "memory_GB_proposed": 16,
+    "walltime_hours_requested_by_executor": 8,
+    "walltime_hours_approved": null,
+    "automatic_retries": 0,
+    "forward_diagnostic_attempts": 0,
+    "remeshing_operations": 0,
+    "conditions": [
+      "Final static qualification passes.",
+      "Exact derived deck and output-contract identities are published.",
+      "Historical runtime and memory evidence justify the requested resources.",
+      "Applicable owner authorization is authenticated.",
+      "Execution route, datacheck and once-only accounting requirements pass.",
+      "No unresolved applicable ownership, policy or transaction gate.",
+      "Select one execution route; do not launch duplicate local and HPC donor jobs."
+    ],
+    "recommendation": "Prefer the shortest technically sufficient qualified serial route. Do not consume time developing new infrastructure if an existing independent execution route satisfies all applicable requirements."
+  },
+  "cross_benchmark_scientific_status": {
+    "Case1": {
+      "benchmark": "Mode I",
+      "status": "FINAL_DONOR_PREPARATION_QUALIFICATION_REQUIRED",
+      "strict_convergence_result": "MISSING"
+    },
+    "Case2": {
+      "benchmark": "Mode II",
+      "job_id": "1423271",
+      "status": "EXISTING_ODB_DONOR_RECOVERY_BLOCKED",
+      "blocker": "Full nodal mechanical displacement unavailable in the recovered ODB.",
+      "ODB_sha256": "20225BF4CA74981C4438433C173F139D9E5731493CC43E6C508BF216CE083288",
+      "reported_max_GP_damage": 1.00117,
+      "strict_convergence_result": "MISSING",
+      "instruction": "Preserve existing evidence. Do not repeat extraction of missing fields."
+    },
+    "Case4": {
+      "benchmark": "Paper Case 5",
+      "status": "DONOR_LINEAGE_BLOCKED",
+      "recomputed_ODB_sha256_prefix": "CB673713",
+      "manifest_ODB_sha256_prefix": "C7F5B4A6",
+      "strict_convergence_result": "MISSING"
+    },
+    "Case3": {
+      "mechanical_predictor": "LARGELY_RESOLVED",
+      "strict_coupled_forward_convergence": "UNRESOLVED",
+      "best_reported_meaningful_forward_residual": 3.79e-07,
+      "strict_experimental_target": 1e-10,
+      "ratio_above_strict_target": 3790
+    },
+    "scientific_interpretation": "The current investigation has identified donor-output and provenance blockers. It has not yet established whether the strict nonlinear convergence problem is common across benchmarks."
+  },
+  "scientific_acceptance_requirements": {
+    "strict_experimental_stationarity": 1e-10,
+    "production_stationarity": 1e-06,
+    "production_feasibility": 1e-07,
+    "three_identical_state_residual_evaluations": true,
+    "force_continuity_percent": 5,
+    "committed_history_preservation": "REQUIRED",
+    "damage_irreversibility": "REQUIRED",
+    "energy_and_work_consistency": "REQUIRED",
+    "meaningful_forward_loading": "REQUIRED",
+    "F1852_refinement": "REQUIRED_FOR_ADAPTIVE_DEMONSTRATION",
+    "measured_forward_crack_growth_after_transfer": "REQUIRED_FOR_METHOD_C_COMPLETION",
+    "multiple_accepted_remesh_transfer_cycles": "REQUIRED_FOR_METHOD_C_COMPLETION"
+  },
+  "protected_assets_and_accounting": {
+    "historical_PBS_submissions_reported": 138,
+    "cumulative_PBS_cap": "REMOVED_BY_OWNER_DIRECTIVE_B0758A7F",
+    "new_PBS_allocation": 0,
+    "new_physical_solver_allocation": 0,
+    "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "protected_job": "1424916",
+    "Abaqus_COMMON_UEL": "SERIAL_ONLY",
+    "HPC_execution_route": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "H15": "PRESERVE",
+    "F1852": "PRESERVE",
+    "Method_A": "DO_NOT_REOPEN",
+    "PAD_development": "PARKED",
+    "PAD_null_pointer_semantics": "EXPLICIT_NULL_REJECTION_REQUIREMENT_UNCHANGED",
+    "B7": "BLOCKED_RECONCILIATION",
+    "OP053_prod5": "FROZEN",
+    "V3_6_distribution": "HOLD"
+  },
+  "policy_integrity": {
+    "request_footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "historical_canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+    "status": "UNRESOLVED_DISCREPANCY",
+    "instruction": "Preserve historical transaction contexts. Resolve applicable policy authority before relying on it for execution release."
+  },
+  "review_limitations": [
+    "The historical F1768 reference source was independently retrieved and its equation count, element DOFs, material properties, boundary definitions and loading blocks were directly inspected.",
+    "The reference contains 51 EQUATION blocks. This is a directly verified finding.",
+    "The current derived candidate deck was not independently inspected, so an actual missing-equation defect has not been established.",
+    "The latest preparation manifest was unavailable at both attempted repository references.",
+    "The ten reported passing adapter fixtures were not independently reproduced.",
+    "The actual PHASE/DISP output configuration and frozen UEL state-output assignments were not independently qualified in this review.",
+    "The 900-second targeted verification ceiling is a reviewer-selected recommendation, not an existing owner allocation.",
+    "No physical solver, datacheck, residual assembly or source modification was performed by this reviewer.",
+    "No authenticated DOM provenance or signed bridge receipt is claimed."
+  ],
+  "next_instruction_to_antigravity": "DIAGNOSE and complete CASE1_DONOR_FINAL_STATIC_QUALIFICATION_V1 only. First verify existing offline preparation authority. Independently compare the current derived Case 1 deck against F1768 reference commit fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d, blob 5ffbc643f1883b66dee6885287452514928d1f52. The reference contains 51 EQUATION blocks, consisting of 25 constraints for nodes 49-73 and 26 constraints for nodes 665-690; resolve the reported 26-equation discrepancy before physical execution. Verify complete U1/U2 mechanical displacement and DOF-3 phase-field output. Establish a supported committed-history extraction mechanism from the frozen UEL or qualified visualization overlay; do not assume conventional PHASE/DISP SDV output requests are sufficient. Verify the 0.0058 mm donor loading path and preserve the separate 0.0059 mm forward reservation. Correct only the identified preparation defects, run one targeted offline qualification suite, and publish one immutable preparation commit containing the derived deck, full hashes, source-equivalence audit, output contract and manifest candidate. Maximum ceilings: 900 seconds offline preparation, one candidate-deck correction, one targeted test-suite invocation and 500000000 bytes additional storage, subject to existing authority. Zero PBS, zero Abaqus solver runs, zero licensed datachecks, zero residual assemblies and zero remeshing. Once qualified, consolidate the exact owner-authorization request for one serial donor-generation execution with evidence-based memory and walltime bounds. Do not perform additional speculative preparation cycles or restart PAD development. Do not seal or submit an unsigned execution manifest. Preserve Case 2's recovery blocker, Case 4's disputed donor, B7 BLOCKED_RECONCILIATION, OP053 FROZEN and V3.6 HOLD. The scientific objective remains actual cross-benchmark convergence testing, and the master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution_and_comparison",
+    "numerical_uncertainty": "Whether the prepared Case 1 donor deck preserves all 51 authentic reference boundary equation constraints and provides a technically supported mechanism for recovering complete mechanical displacement, nodal damage and committed integration-point history without changing the physical formulation.",
+    "expected_numerical_result": "One independently retrievable and statically qualified Case 1 donor preparation package with exact physical-model equivalence, complete state-output requirements, preserved 0.0058 mm donor targeting and a bounded execution-authority request, or one precise documented remaining blocker. No physical convergence result or new donor state is expected during this operation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}

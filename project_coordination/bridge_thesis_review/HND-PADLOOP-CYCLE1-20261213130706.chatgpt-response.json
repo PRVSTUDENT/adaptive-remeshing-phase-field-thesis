@@ -1,0 +1,364 @@
+{
+  "reviewer": "ChatGPT-independent-review",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-PADLOOP-CYCLE1-20261213130706",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "action": "WAIT",
+  "master_goal_status": "OPEN",
+  "rationale": "The reported cycle-1 transport corrections address several previously identified deficiencies, but the corrected implementation remains uncommitted and independently unverifiable. The reported null-pointer handling is internally contradictory, and digest-bound DOM recovery does not establish authentic historical provenance by itself. More importantly, the user's latest explicit scientific priority is to investigate whether the Case 3 convergence problem also occurs in Cases 1, 2 and 4. Further PAD infrastructure development should therefore be parked unless it is indispensable to a separately authorized research operation. This WAIT applies specifically to the PAD persistent-loop lane and must not be interpreted as a blanket suspension of independent, properly authorized numerical investigations.",
+  "review_summary": {
+    "decision_A": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "scope": "Cycle-1 transport correction qualification and eligibility for further PAD development.",
+      "assessment": "Reported improvements are technically promising but not independently qualified.",
+      "production_activation_authorized": false,
+      "B7_resume_authorized": false,
+      "new_preparation_allocation": false
+    },
+    "decision_B": {
+      "status": "NOT_ASSESSED",
+      "scientific_acceptance": false,
+      "reason": "No new numerical convergence results, remeshing results or physical crack propagation evidence were supplied."
+    },
+    "decision_C": {
+      "status": "OPEN",
+      "goal_complete": false
+    },
+    "scientific_priority": {
+      "primary": "Cross-benchmark strict convergence investigation on Cases 1, 2 and 4.",
+      "secondary": "Return to Case 3 with comparative numerical evidence.",
+      "parked": "Further unattended PAD persistent-loop development.",
+      "reason": "The automation infrastructure is not the primary unresolved scientific problem."
+    }
+  },
+  "evidence": {
+    "previous_independent_review": {
+      "correlation_id": "HND-PADLOOP-ADVICE-20261213124426",
+      "decision": "REJECT",
+      "action": "WAIT",
+      "reviewed_commit": "6018897b0588edd80f2aa3b390aa0858452243da",
+      "verification_status": "DIRECTLY_VERIFIED_IN_PREVIOUS_REVIEW",
+      "findings": [
+        "Optional complete-artifact integrity metadata.",
+        "Incomplete artifact identity and semantic validation.",
+        "Insufficient DOM recovery provenance.",
+        "Unqualified raw-reply signing path.",
+        "Unenforced state integrity and transition rules.",
+        "Incomplete transaction locking.",
+        "Unverified RecordDecision input.",
+        "Incorrect WAIT semantics and premature final-candidate completion."
+      ]
+    },
+    "current_cycle": {
+      "base_commit_reported": "a8531ab8b",
+      "implementation_status": "UNCOMMITTED_WORKING_TREE",
+      "verification_status": "REPORTED_ONLY",
+      "modified_files": [
+        "scripts/controller/attest_review.py",
+        "tests/unit/test_master_loop_offline.py"
+      ],
+      "reported_test_command": "python -m pytest tests/unit/test_master_loop_offline.py -q",
+      "reported_passed_tests": 14,
+      "independently_reproduced": false,
+      "reported_PBS_submissions": 0,
+      "reported_physical_attempts": 0,
+      "reported_B7_resumes": 0,
+      "reported_PAD_activations": 0
+    },
+    "reported_corrections": [
+      {
+        "id": "PAD-B7-01",
+        "status": "PARTIALLY_ADDRESSED_REPORTED_ONLY",
+        "finding": "Mandatory full SHA-256, positive integer size and count validation reportedly added."
+      },
+      {
+        "id": "PAD-B7-02",
+        "status": "PARTIALLY_ADDRESSED_REPORTED_ONLY",
+        "finding": "Additional artifact identities, decision semantics and conflicting inline hash checks reportedly added."
+      },
+      {
+        "id": "PAD-B7-03",
+        "status": "PARTIALLY_ADDRESSED_REPORTED_ONLY",
+        "finding": "Recovery sidecar now reportedly binds fingerprint, archive digest and response digest, with distinct recovery provenance labeling."
+      }
+    ],
+    "missing_evidence": [
+      "Exact corrected source files or immutable correction commit.",
+      "Complete test output and individual test-case inventory.",
+      "Original B7 complete artifact.",
+      "Authentic historical B7 DOM recovery capture.",
+      "Authenticated owner O1 or O2 reconciliation authority.",
+      "Explicit authorization and finite limits for additional PAD correction cycles.",
+      "New numerical results for Cases 1, 2, 3 or 4."
+    ]
+  },
+  "gaps": [
+    {
+      "id": "PAD-B7-01",
+      "severity": "CRITICAL",
+      "status": "OPEN_PENDING_SOURCE_VERIFICATION",
+      "finding": "The handoff states that null pointers are rejected, but also states that an absent or null key returns the decision unchanged. These statements are contradictory.",
+      "required_behavior": "Only genuine absence of the complete_review_artifact key may select the legacy inline-hash path. An explicitly present null, empty dictionary, empty string, list, boolean or malformed pointer must fail closed.",
+      "additional_checks": [
+        "Required full 64-character hexadecimal SHA-256.",
+        "Strict integer byte size and hash count, rejecting booleans and numeric strings.",
+        "Count equality with the immutable request hash dictionary.",
+        "Exact reviewed_hashes dictionary equality.",
+        "No fallback to inline hashes when a supplied pointer is invalid.",
+        "Rejection of duplicate JSON keys.",
+        "Unambiguous validation of any permitted additional pointer metadata."
+      ],
+      "closure_condition": "Independent inspection of exact corrected source and passing targeted negative fixtures."
+    },
+    {
+      "id": "PAD-B7-02",
+      "severity": "HIGH",
+      "status": "OPEN_PENDING_SOURCE_VERIFICATION",
+      "finding": "Reported conflict checks are an improvement, but rejection of conflicting fields is not equivalent to requiring mandatory fields to be present. The summary does not establish whether omitted reviewer, author, task, goal, protocol and decision fields remain acceptable.",
+      "required_behavior": [
+        "Mandatory immutable identities must be present in their applicable schemas.",
+        "Artifact, inline response and original request must agree on immutable identities.",
+        "Decision and action must be semantically consistent across artifact and inline response.",
+        "Continuation instructions, next_operation, acceptance evidence and master-goal status must not contradict each other.",
+        "Existing inline reviewed_hashes must never be silently replaced when contradictory.",
+        "Reject ambiguous JSON envelopes and duplicate keys.",
+        "Reject modification of an already signed decision unless the original signature is independently verified and the exact signed representation is preserved."
+      ],
+      "closure_condition": "Commit-pinned implementation inspection and positive and negative fixtures covering missing fields, conflicting fields and signed-response handling."
+    },
+    {
+      "id": "PAD-B7-03",
+      "severity": "CRITICAL",
+      "status": "OPEN_AUTHENTICITY_NOT_ESTABLISHED",
+      "finding": "Fingerprint and digest binding establish consistency between the recovery sidecar and the supplied archive. They do not prove that the claimed conversation URL and assistant message ID originated from the actual historical assistant response.",
+      "consequence": "A party able to construct an untrusted sidecar can compute matching archive and response digests without possessing authentic DOM evidence.",
+      "required_correction": "Require an independently authenticated recovery capture or an explicitly qualified owner recovery record backed by the actual historical response. Preserve the distinction between historical capture, authenticated recovery and unsigned administrative closure."
+    },
+    {
+      "id": "PAD-B7-04",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "Production raw-reply signing isolation, response freshness and archive-integrity qualification remain unresolved."
+    },
+    {
+      "id": "PAD-STATE-01-04",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "finding": "State digest enforcement, guarded transition matrix, cross-process locking, immutable transaction identities and authenticated RecordDecision remain uncorrected."
+    },
+    {
+      "id": "PAD-DECISION-01-02",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "finding": "WAIT handling, separation of continuation eligibility from execution authority and authenticated final confirmation remain unresolved."
+    },
+    {
+      "id": "PAD-RUNBOOK-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "Crash recovery between reservation, publication and actual submission remains unqualified."
+    },
+    {
+      "id": "PAD-POLICY-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "The historical cumulative PBS cap and conflicting policy digest require explicit reconciliation. No historical transaction may be silently rewritten."
+    }
+  ],
+  "answers": {
+    "Q1_pointer_and_identity_corrections": {
+      "assessment": "NOT_YET_INDEPENDENTLY_QUALIFIED",
+      "PAD_B7_01_closed": false,
+      "PAD_B7_02_closed": false,
+      "reason": "The exact corrected source is unavailable, the null-pointer description is contradictory, and mandatory identity-presence requirements have not been established.",
+      "test_sufficiency": "The reported 14 passing tests are useful preliminary evidence but do not independently establish closure of the complete defect register."
+    },
+    "Q2_DOM_recovery": {
+      "assessment": "DIGEST_BINDING_NECESSARY_BUT_NOT_SUFFICIENT",
+      "O1_resume_authorized": false,
+      "minimum_recovery_record": {
+        "required_fields": [
+          "schema_version",
+          "bridge_handoff_id",
+          "request_fingerprint",
+          "request_sha256",
+          "archive_sha256",
+          "response_sha256",
+          "complete_artifact_sha256",
+          "conversation_url",
+          "assistant_message_id",
+          "original_capture_time_if_authentically_available",
+          "recovery_capture_time_utc",
+          "recovery_method",
+          "recovery_capture_evidence_sha256",
+          "authenticated_recovery_operator_or_capture_identity",
+          "authentication_reference",
+          "provenance_source"
+        ],
+        "authentication_requirement": "The recovery evidence must originate from the actual historical conversation and independently establish that the referenced assistant message produced the archived response. A protected trusted capture or qualified authenticated recovery record is required.",
+        "digest_requirement": "Define exact byte representations for each digest. In particular, specify the encoding used for the archived response text and prohibit undocumented normalization.",
+        "missing_field_policy": "Unknown historical capture times must remain explicitly unavailable. Never invent timestamps, conversation URLs or message IDs.",
+        "classification": "Authenticated recovery is not original Tampermonkey DOM capture."
+      }
+    },
+    "Q3_next_instruction": {
+      "assessment": "PARK_PAD_CORRECTIONS_AND_REFOCUS_SCIENTIFIC_RESEARCH",
+      "PAD_STATE_DECISION_next_cycle": "NOT_AUTHORIZED_BY_THIS_REVIEW",
+      "PAD_lane_status": "WAIT",
+      "independent_scientific_lanes": "MAY_CONTINUE_ONLY_UNDER_EXISTING_VALID_AUTHORIZATION_AND_QUALIFIED_EXECUTION_ROUTES",
+      "reason": "The latest explicit user direction prioritizes cross-benchmark numerical convergence testing rather than further development of persistent research automation."
+    }
+  },
+  "B7_status": {
+    "status": "BLOCKED_RECONCILIATION",
+    "original_correlation_id": "HND-b6ab8030c9be4003821f02e278009984",
+    "original_fingerprint": "BFE4675D3AE6CDF5ED6C8C850B6EFAFBFE7FFCF1CE20F566228A56CCBC665575",
+    "original_decision": "REJECT",
+    "original_action": "WAIT",
+    "complete_artifact_sha256_reported": "4EEAA39702BC5A30F9A3631B815D05556FE064CF45A05D3284498C69573A5AF8",
+    "complete_artifact_size_bytes_reported": 99201,
+    "expected_reviewed_hashes_count": 370,
+    "O1": "BLOCKED_PENDING_AUTHENTIC_ARTIFACT_AND_RECOVERY_PROVENANCE",
+    "O2": "AVAILABLE_ONLY_WITH_EXPLICIT_AUTHENTICATED_OWNER_CLOSURE",
+    "OP053_prod5": "FROZEN",
+    "V3_6_distribution": "HOLD"
+  },
+  "scientific_research_context": {
+    "convergence_problem_resolved": false,
+    "latest_available_Case3_results": {
+      "best_reported_meaningful_forward_residual": 3.79e-07,
+      "strict_experimental_target": 1e-10,
+      "ratio_above_strict_target": 3790,
+      "production_stationarity_tolerance": 1e-06,
+      "mechanical_predictor": "LARGELY_RESOLVED",
+      "coupled_phase_field_convergence": "UNRESOLVED",
+      "verification_status": "HISTORICAL_REPORTED_EVIDENCE"
+    },
+    "cross_benchmark_priority": [
+      {
+        "case": 1,
+        "benchmark": "Mode I",
+        "task": "METHOD_C_CASE1_STRICT_CONVERGENCE_V1",
+        "branch": "case1-strict-convergence-v1",
+        "historical_conditional_review": "HND-C1-STRICT-DECISIONA-20261213-001",
+        "status": "LATEST_TERMINAL_RESULT_NOT_VERIFIED",
+        "donor_target_mm": 0.0058,
+        "forward_target_mm": 0.0059,
+        "forward_increment_mm": 0.0001,
+        "instruction": "Preserve and use only the existing conditional Case 1 authority if all donor, implementation, execution and accounting preconditions remain satisfied."
+      },
+      {
+        "case": 2,
+        "benchmark": "Mode II",
+        "status": "CONVERGENCE_COMPARISON_REQUIRED",
+        "instruction": "Identify authentic existing donor fields and benchmark-specific solver compatibility before requesting any necessary bounded execution authority."
+      },
+      {
+        "case": 4,
+        "benchmark": "Paper Case 5",
+        "status": "CONVERGENCE_COMPARISON_REQUIRED",
+        "instruction": "Identify authentic existing donor fields and benchmark-specific solver compatibility before requesting any necessary bounded execution authority."
+      }
+    ],
+    "comparison_requirements": [
+      "Three identical-state residual evaluations.",
+      "Strict fixed-load donor equilibrium.",
+      "Meaningful forward loading increment.",
+      "Mechanical and phase-field residual separation.",
+      "H15 committed-history-floor preservation.",
+      "Consistent derivative and boundary reduction checks.",
+      "Active-set and TRF/LSMR behavior.",
+      "Irreversibility and feasibility checks.",
+      "Reaction-force and energy consistency.",
+      "Assembly count and measured computational cost."
+    ],
+    "scientific_limitation": "Successful convergence on a simpler benchmark would support an improved Method C demonstration but would not establish Case 3 convergence or prove the underlying failure mechanism."
+  },
+  "resource_accounting": {
+    "historical_PBS_consumed_reported": 138,
+    "current_cumulative_cap": "REMOVED_BY_OWNER_DIRECTIVE_B0758A7F",
+    "new_PBS_allocation": 0,
+    "new_PAD_preparation_allocation_seconds": 0,
+    "new_physical_attempt_allocation": 0,
+    "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "protected_job": "1424916",
+    "Abaqus_COMMON_UEL": "SERIAL_ONLY",
+    "HPC_execution_route": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "existing_valid_allocations": "PRESERVE_WITHOUT_EXPANSION",
+    "live_accounting_independently_verified": false
+  },
+  "policy_integrity": {
+    "request_footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "historical_canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+    "status": "UNRESOLVED_DISCREPANCY",
+    "instruction": "Preserve original transaction contexts and obtain explicit reconciliation before relying on disputed policy authority."
+  },
+  "next_instruction_to_antigravity": {
+    "operation": "PARK_PAD_CYCLE1_PRESERVE_AND_WAIT",
+    "action": "WAIT",
+    "scope": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1 only",
+    "inputs": [
+      "Existing uncommitted cycle-1 modifications.",
+      "Reported test results.",
+      "Previous independent review HND-PADLOOP-ADVICE-20261213124426.",
+      "Current independent review HND-PADLOOP-CYCLE1-20261213130706.",
+      "Latest explicit user priority to investigate numerical convergence in Cases 1, 2 and 4."
+    ],
+    "instructions": [
+      "Preserve the existing cycle-1 corrections and reported qualification evidence without claiming independently verified defect closure.",
+      "Park further PAD-B7, PAD-STATE, PAD-DECISION and PAD runbook development.",
+      "Do not automatically initiate cycle 2 of infrastructure corrections.",
+      "Retain the original B7 transaction as BLOCKED_RECONCILIATION and OP053 prod5 as FROZEN.",
+      "Retain V3.6 distribution HOLD.",
+      "Do not interpret this PAD-specific WAIT as a global project stop.",
+      "Return scientific coordination to the user's cross-benchmark convergence investigation on Cases 1, 2 and 4, using independent existing authorized lanes where available.",
+      "Do not infer new execution authority from this review or the general instruction to maintain a continuous research loop.",
+      "Do not initiate another PAD infrastructure review merely to obtain a different decision."
+    ],
+    "measurable_completion_check": {
+      "PAD_state": "Parked with cycle-1 changes preserved and all unresolved findings recorded.",
+      "B7_state": "Original correlation, fingerprint and unsigned recovered disposition preserved.",
+      "scientific_state": "Master goal OPEN; no new convergence or crack-propagation claims.",
+      "scope_separation": "PAD-specific suspension is not propagated as an unauthorized global halt of independent numerical lanes.",
+      "side_effects": "Zero additional PAD correction cycles, production activations, B7 resumes, redispatches or new physical execution allocations under this handoff."
+    },
+    "limits": {
+      "new_PAD_preparation_seconds": 0,
+      "new_PBS_submissions": 0,
+      "new_local_solver_attempts": 0,
+      "new_remeshing_operations": 0,
+      "B7_resume_attempts": 0,
+      "OP053_reseals": 0,
+      "automatic_retries": 0,
+      "additional_PAD_review_dispatches": 0,
+      "physics_changes": 0,
+      "threshold_changes": 0,
+      "ledger_resets": 0
+    }
+  },
+  "resume_condition": "The PAD-specific lane may resume only when the owner explicitly prioritizes a necessary bounded infrastructure operation, supplies the applicable authority and evidence, and resolves its relevant blockers. Independent numerical lanes do not require PAD production activation if they possess their own valid authorization and qualified execution and review routes.",
+  "review_limitations": [
+    "The current review evaluates the supplied cycle-1 evidence summary, not independently retrieved corrected source code.",
+    "The previous implementation defects were established through source inspection in the preceding review.",
+    "The reported 14 passing tests were not independently reproduced.",
+    "The authenticity of the claimed new owner continuous-loop directive has not been independently established.",
+    "No current numerical donor fields, solver outputs, workstation state or scheduler records were inspected.",
+    "No new simulation, source-code modification, production activation or execution authorization was performed.",
+    "The decision to recommend parking further PAD development follows the user's latest explicit scientific priority, rather than treating infrastructure completion as the thesis objective."
+  ],
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "wait",
+    "numerical_uncertainty": "The PAD transport corrections are not independently qualified, and the scientific uncertainty of whether strict coupled convergence failure is common to Cases 1, 2 and 4 or specific to Case 3 remains unresolved.",
+    "expected_numerical_result": "No numerical state change in the parked PAD lane. Preserve existing scientific evidence and allow independently authorized cross-benchmark convergence investigations to establish comparative residual and forward-loading behavior without bypassing execution gates.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}

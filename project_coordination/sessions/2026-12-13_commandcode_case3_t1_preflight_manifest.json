@@ -1,0 +1,43 @@
+{
+  "record": "CASE3_T1_PROVENANCE_AND_IMPLEMENTATION_RECONCILIATION_V1",
+  "authorized_by": "HND-CASE3-T1-20261213134059 INSUFFICIENT/WAIT (reconciliation only, 0 assemblies/solves/PBS)",
+  "head_at_reconciliation": "a8531ab8b491a17a3b7a7d978ee4db87eed871f8",
+  "GAP-T1-01_donor_sha": {
+    "repository_HEAD_blob": {"bytes": 1607950, "sha256": "299EAB98F6881E8694C0F7231A0E42E8606D7E9899BCDF96CCFE130E15CC3050", "git_blob": "86a3b93f043e8e1ffb4e0928d2a961db08505ec0", "note": "MATCHES PK_METHOD_C_CASE3_CYCLE1_TRANSFER_RECEIPT donor_state_sha256 exactly"},
+    "worktree_file": {"bytes": 1607961, "sha256": "D2EB2B60DDDAF6B50D84B4AA18AD29D2610DF1ED9A564E52010F4E642FB04334", "delta_bytes": 11, "note": "formatting-only difference (parsed fields identical)"},
+    "field_equivalence": {"keys_equal": true, "u_nodal_equal": true, "d_nodal_equal": true, "h_gp_equal": true, "d_gp_equal": true, "counts": {"u_nodal": 4813, "d_nodal": 4813, "h_gp": 18297, "d_gp": 18297}},
+    "resolution": "AUTHENTIC donor = HEAD blob 299EAB98... (1,607,950 B). Route A must materialize donor from git show HEAD:<path> (byte-exact), never from reformatted worktree file. No substitution: worktree file is a formatting derivative, documented here."
+  },
+  "GAP-T1-02_publication": "This manifest + selection record to be committed at immutable evidence commit (this operation). Reviewer 404 was because files were uncommitted at review time.",
+  "GAP-T1-03_routeA_implementation_pinned": {
+    "driver": {"path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py", "sha256": "A9D8F4C649BBB7760B47615158C9E7E6B006E62362E0469CAB630F1BED5FDA46"},
+    "kernel": {"path": "scripts/validation/reduced_space_pdas_newton.py", "sha256": "10BD8322048452EBDE1A8561CCED9BC7D27F91D9F100708941CEAC4CE295C2F4"},
+    "assembler": {"path": "scripts/validation/generate_1427139_forensics_and_figure.py", "sha256": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02"},
+    "compatibility_risk": "Driver is Case-3-DC-EXT-hardcoded (filenames/hashes/sets/target). Route A requires a THIN ADAPTER (constants/files only, kernel untouched) supplying 290 coarse deck + donor fields in assembler order. Adapter not yet built - proposed under execution authorization, Stage A/B-only first.",
+    "command_sketch": "python <adapter> with MODE1_INPUT_DIR=<staged donor dir> MODE1_OUTPUT_DIR=<pre-created out> (no Stage-C token => Stage A/B only by default)"
+  },
+  "GAP-T1-04_RF_BC_reference": {
+    "deck": {"path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp", "sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2"},
+    "receiver_mesh_T2": {"path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_PHYS.inp", "sha256_worktree": "E16BEDDE15EFB4E29D24B7417515FB0E7E0FA967103FEB1A60144595260DBDC4", "receipt_recorded": "25661F0E2D8CB31A5B9B30AE50427A3C64317362F444FD3408658D0AF597D90E (verify at T2 staging; discrepancy to resolve then, not silently)"},
+    "hold": {"u2_mm": 0.05, "RF2_kN": 3.9288, "source": "PK_METHOD_C_CASE3_CYCLE1_TRANSFER_RECEIPT donor_provenance + COARSE_JOB1_SUMMARY step1_end_RF2 3.928812265396118"},
+    "aggregation_rule": "RF2 = sum of RP (999999) DOF2 reactions from PHYSICAL layer only (UEL/DISP-layer reactions excluded to avoid triple-counting layered deck); coupling via deck *EQUATION/*BOUNDARY on N_RP - to be byte-verified in adapter Stage A."
+  },
+  "GAP-T1-05_residual_definitions": {
+    "mechanical": "max|Ru[free]| (constrained reactions excluded), unscaled kN; targets <=1e-10 accept, 1e-12 target",
+    "phase_stationarity": "CONSTRAINED stationarity: max|Rd+lambda| on free phase DOFs + projection metric separately (active-bound KKT != unconstrained failure); accept <=1e-6",
+    "projection": "max|phi| per UEL original convention (penalty=1); feasibility accept <=1e-7 (PROPS11)",
+    "combined": "max|F|, F=[Ru_free, Rd+lam, phi]; scaling denominators: NONE (raw, stated); expected_result/report must carry all four blocks separately"
+  },
+  "GAP-T1-06_energy_definition": {
+    "elastic": "E_el = integral psi_el(u,d) GP-wise (assembler energy terms)",
+    "fracture": "E_fr from phase-field dissipation integral (Gc model terms)",
+    "external_work": "W_ext = trapezoidal RP work integral over loading path (hold increment contributes RF2*deltaU2 at fixed U2 -> zero in hold step; initialization energy offset reported separately)",
+    "acceptance": "Energy consistency reported as component table + residual gaps (NOT total-constancy: irreversible relaxation at fixed displacement may legitimately release energy); artificial init energy = E(reconstructed) - E(donor fields) must be quantified, tolerance predeclared in execution proposal (suggest <=1% W_ext scale, reviewer to confirm)"
+  },
+  "GAP-T1-07_causal_scope": "290 Step-1 checkpoint (U2=0.05) is NOT the 1425070 Cycle-1 donor; T1 success establishes reconstruction capability only. Historical -11.33% causal closure requires later exact-transition comparison.",
+  "proposed_routeA_envelope": {
+    "attempts": 1, "walltime_s": 1800, "assembly_calls_max": 2000, "newton_max": 100, "mode": "Stage A/B first (Stage-C token withheld until B-review passes)",
+    "stop_rules": "terminal classification on first gate failure; no retry; no threshold/RF constraining"
+  },
+  "side_effects": "read-only reconciliation only; 0 assemblies/solves/Abaqus/PBS/remesh"
+}

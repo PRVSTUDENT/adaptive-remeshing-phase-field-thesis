@@ -1,0 +1,446 @@
+{
+  "reviewer": "ChatGPT-independent-review",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CROSSBENCH-CYCLE3-20261213132601",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "rationale": "The reported Case 2 recovery operation has made useful progress without consuming PBS submissions or performing another physical simulation. The immediate remaining uncertainty concerns whether the existing ODB contains sufficient authentic information to reconstruct the complete coupled donor state. Approve one bounded, read-only mapping and field-availability qualification operation, conditional on applicable existing authority. Do not start nonlinear convergence diagnostics using the incomplete probe NPZ. If full displacement, damage and committed-history fields cannot be recovered, classify Case 2 donor recovery as blocked and prioritize Case 1 at the subsequent operation-selection review rather than repeatedly investigating an insufficient ODB.",
+  "review_summary": {
+    "decision_A": {
+      "status": "APPROVE",
+      "scope": "Conditional technical approval of one bounded Case 2 layered-element mapping and donor-field completeness qualification operation.",
+      "new_PBS_authorization": false,
+      "new_Abaqus_solver_authorization": false,
+      "new_remeshing_authorization": false,
+      "condition": "Verify that an existing authenticated allowance covers the additional read-only extraction and offline qualification. The extraction allowance consumed during cycle 2 must not be silently reused."
+    },
+    "decision_B": {
+      "status": "NOT_ASSESSED",
+      "scientific_acceptance": false,
+      "reason": "No complete donor state, coupled residual evaluation, strict equilibrium or forward-convergence result has been supplied."
+    },
+    "decision_C": {
+      "status": "OPEN",
+      "goal_complete": false
+    },
+    "primary_scientific_question": "Does the strict coupled convergence problem observed in Case 3 also occur in Cases 1, 2 and 4?",
+    "convergence_problem_resolved": false,
+    "selected_next_operation": "CASE2_F1735_LAYER_MAPPING_AND_FIELD_COMPLETENESS_V1",
+    "research_priority": {
+      "Case1": "Preserve the independent conditional convergence investigation and prioritize execution when its signed allowance and donor prerequisites are satisfied.",
+      "Case2": "Perform one bounded donor-recoverability qualification.",
+      "Case4": "Preserve the disputed ODB pending independent lineage reconciliation.",
+      "Case3": "Preserve existing numerical evidence and return after obtaining comparative benchmark results.",
+      "PAD": "PARKED"
+    }
+  },
+  "evidence": {
+    "previous_review": {
+      "correlation_id": "HND-CROSSBENCH-CYCLE2-20261213131013",
+      "decision": "APPROVE",
+      "action": "CONTINUE",
+      "approved_technical_scope": "One conditional existing Case 2 donor recovery operation.",
+      "physical_execution_allocation": 0
+    },
+    "current_reported_results": {
+      "verification_status": "REPORTED_ONLY",
+      "Case2": {
+        "job_id": "1423271",
+        "source_odb": "/scratch9/pr21vyci/runs/f1735_case2_adapted_fracture/PK_F1735_CASE_2_FRAC.odb",
+        "odb_sha256": "20225BF4CA74981C4438433C173F139D9E5731493CC43E6C508BF216CE083288",
+        "odb_size_bytes": 2729350664,
+        "remote_local_hash_equality_reported": true,
+        "executed_deck_reported": "PK_F1728_CASE_2_PROD.inp",
+        "deck_sha256": "805AF9D80126588C1A3E39FE3B5F7A0F53DB606106F2DBFE6260F1E1FBDDBF94",
+        "UEL_sha256_reported": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "lineage_evidence_reported": "pbs_execution.log",
+        "donor_step": "Step-2",
+        "donor_increment": 201,
+        "donor_frame_value": 0.3823695778846741,
+        "donor_prescribed_displacement_mm": null,
+        "donor_reaction_force": null,
+        "reported_step_frame_count": 203,
+        "instance": "PART-1-1",
+        "reported_nodes": 23958,
+        "reported_layered_elements": 71895,
+        "reported_physical_element_groups": 23965,
+        "reported_phase_layer_start_label": 47931,
+        "reported_probe_max_GP_damage": 1.00117,
+        "reported_probe_displacement_labels": [
+          1,
+          2
+        ],
+        "complete_donor_NPZ_available": false,
+        "probe_NPZ_qualified": false,
+        "later_increment_202": {
+          "reported_displacement_mm": 0.00767659,
+          "reported_RF2": 0.2444,
+          "reaction_force_units_independently_verified": false,
+          "reported_status": "FAILED_MINIMUM_INCREMENT_ENDPOINT",
+          "use_in_increment_201_donor": "PROHIBITED"
+        }
+      },
+      "resource_accounting": {
+        "transfer_attempts": 1,
+        "transferred_ODB_bytes": 2729350664,
+        "reported_free_storage_before_transfer_GB": 46.6,
+        "PBS_submissions": 0,
+        "physical_solver_attempts": 0,
+        "residual_assemblies": 0,
+        "remeshing_operations": 0
+      }
+    },
+    "independent_repository_inspection": {
+      "repository": "PRVSTUDENT/adaptive-remeshing-phase-field-thesis",
+      "attempted_ref": "main",
+      "attempted_path": "models/pandey_kumar_mode1/321_crossbench_case2/CASE2_RECOVERY_RECORD.json",
+      "result": "HTTP_404_NOT_FOUND",
+      "interpretation": "The recovery record could not be independently retrieved at the attempted reference. It may exist locally or on another branch. This does not invalidate the reported transfer, but prevents independent evidence closure.",
+      "immutable_evidence_commit": "MISSING"
+    },
+    "previously_verified_policy": {
+      "ref": "a8531ab8b",
+      "path": ".agents/scripts/bridge_research_policy.json",
+      "git_blob_sha": "d4594789d539c0aae97220a7d918b56248ec717f",
+      "policy_version": 21,
+      "allowed_operation": "normal_baseline_resolution_and_comparison"
+    }
+  },
+  "answers": {
+    "Q1_transfer_lineage_and_frame_closure": {
+      "assessment": "ACCEPT_REPORTED_OPERATIONAL_PROGRESS_WITHOUT_INDEPENDENT_EVIDENCE_CLOSURE",
+      "CROSSBENCH_C2_01": "PARTIALLY_ADDRESSED_REPORTED_ONLY",
+      "CROSSBENCH_C2_02": "REPORTED_CLOSED_PENDING_PINNED_EVIDENCE",
+      "CROSSBENCH_C2_03": "REPORTED_FRAME_BINDING_ESTABLISHED_PENDING_PINNED_EVIDENCE_AND_LOAD_METADATA",
+      "remaining_primary_blocker": "C2-GP-LAYER-MAPPING_AND_COMPLETE_NODAL_FIELD_RECOVERY",
+      "required_additional_authenticity_evidence": [
+        "Publish the recovery record at an immutable commit and provide its complete SHA-256.",
+        "Provide the remote and local ODB hash outputs and exact size checks.",
+        "Provide the relevant executed-job lineage records binding job 1423271 to the input deck, UEL and recovered ODB.",
+        "Provide the authentic Step-2 frame enumeration and exact frame index corresponding to increment 201.",
+        "Record increment 201 displacement, reaction force and load metadata directly from the selected frame or another authenticated same-increment output.",
+        "Provide solver-status evidence distinguishing a converged accepted increment from a failed endpoint."
+      ],
+      "important_distinction": "The frameValue 0.3823695778846741 is not automatically a displacement in millimetres. Its interpretation depends on the step domain and executed loading definition. The displacement and force values reported for increment 202 must not be assigned to increment 201."
+    },
+    "Q2_single_next_bounded_operation": {
+      "decision": "APPROVE_ONE_MAPPING_AND_COMPLETENESS_QUALIFICATION",
+      "operation": "CASE2_F1735_LAYER_MAPPING_AND_FIELD_COMPLETENESS_V1",
+      "strategy": "Perform the cheapest decisive field-availability check first. Avoid detailed Gauss-point reconstruction if authentic full nodal displacement or another indispensable state variable is unavailable.",
+      "exact_inputs": {
+        "local_ODB": "Existing transferred PK_F1735_CASE_2_FRAC.odb",
+        "expected_ODB_sha256": "20225BF4CA74981C4438433C173F139D9E5731493CC43E6C508BF216CE083288",
+        "expected_ODB_size_bytes": 2729350664,
+        "executed_deck": "PK_F1728_CASE_2_PROD.inp",
+        "expected_deck_sha256": "805AF9D80126588C1A3E39FE3B5F7A0F53DB606106F2DBFE6260F1E1FBDDBF94",
+        "job_id": "1423271",
+        "step": "Step-2",
+        "increment": 201,
+        "frame_value": 0.3823695778846741,
+        "instance": "PART-1-1",
+        "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "recovery_record": "models/pandey_kumar_mode1/321_crossbench_case2/CASE2_RECOVERY_RECORD.json",
+        "assembler": "Existing H15-corrected coupled diagnostic kernel and its exact NPZ schema",
+        "additional_required_inputs": [
+          "Exact frozen UEL source matching the reported executed hash.",
+          "Existing Case 2 adapter source and tests.",
+          "Exact diagnostic assembler schema and quadrature convention.",
+          "Executed deck element and output-request blocks."
+        ]
+      },
+      "phase_1_field_availability_gate": {
+        "priority": "FIRST",
+        "maximum_seconds": 180,
+        "instructions": [
+          "Open the existing ODB read-only using a qualified ODB reader.",
+          "Verify the selected instance, step, increment and frame index.",
+          "Enumerate all field-output names, component labels, output positions, bulk-data blocks, instance associations and label coverage.",
+          "Inspect the complete selected-frame U field, not just the previously filtered probe view.",
+          "Determine whether the RP-only displacement result arose from filtering, output-position selection, instance selection or genuinely restricted output requests.",
+          "Inspect the executed deck's nodal and elemental output requests.",
+          "Check whether authentic complete mechanical displacement, physical nodal damage and all required committed internal variables are present or recoverable through an already qualified same-frame representation.",
+          "Compare required physical-node labels against available field labels. Keep reference points, constrained nodes and auxiliary-layer nodes explicitly distinguished."
+        ],
+        "pass_condition": "Every indispensable donor variable has an identified authentic same-frame source with complete required coverage, or an exact reconstruction method whose validity can be demonstrated without solving a new physical problem.",
+        "fail_condition": "Any indispensable state variable is missing, available only at reference points, or requires an unqualified inverse reconstruction.",
+        "on_failure": "Stop the extraction operation immediately, publish the field-coverage inventory and exact missing-variable blocker. Do not consume the remaining time on Gauss-point mapping that cannot produce a complete donor."
+      },
+      "phase_2_layer_and_connectivity_proof": {
+        "execute_only_if": "Phase 1 passes.",
+        "instructions": [
+          "Parse actual element types, element-label sets, connectivity, material definitions and user-element properties from the executed input deck.",
+          "Identify the mechanical, phase-field and visualization or auxiliary element layers from the source rather than assuming them from label offsets.",
+          "Establish a unique physical-element-to-layer correspondence using actual connectivity, orientation, type and element-set membership.",
+          "Verify the reported relationship 71895 = 3 times 23965 against the complete deck and ODB inventories.",
+          "Identify the role of RNODE3D and any nonphysical auxiliary elements before constructing assembler connectivity.",
+          "Verify node ordering and orientation across paired layers.",
+          "Reject unexplained duplicate labels, duplicate connectivity entries, missing partners and incompatible element permutations."
+        ],
+        "pass_condition": "Every required physical element and relevant layer has an unambiguous mapping, with zero unexplained duplicates, missing partners or incompatible connectivity."
+      },
+      "phase_3_SDV_and_quadrature_proof": {
+        "execute_only_if": "Phases 1 and 2 pass.",
+        "instructions": [
+          "Trace SDV1, SDV2, SDV14 and SDV16 through the exact executed UEL source.",
+          "Identify each variable's physical meaning, storage location, integration-point association and update timing.",
+          "Distinguish current tensile-energy driving force from committed irreversible history.",
+          "Establish whether the visualization overlay stores the final accepted increment state or a lagged intermediate state.",
+          "Inspect actual ODB integration-point identifiers, output positions, section-point information and bulk-data indexing.",
+          "Determine whether the reported one-row-per-element probe result is a grouping artifact, centroid output or genuinely reduced integration-point information.",
+          "Establish the exact natural-coordinate ordering used by both the executed UEL and the target assembler.",
+          "Use source-derived coordinates and a deterministic distinct-value quadrature fixture to validate the required permutation, including relevant element orientation transformations.",
+          "Do not duplicate a single history value into four quadrature positions unless the executed formulation explicitly proves that all four represent that same value."
+        ],
+        "pass_condition": "Physical damage semantics, committed-history semantics and a complete one-to-one quadrature ordering are established for every applicable element, with deterministic fixture agreement.",
+        "critical_requirement": "A correct four-value shape alone does not establish correct Gauss-point history."
+      },
+      "phase_4_NPZ_assembly": {
+        "execute_only_if": "Phases 1 through 3 pass.",
+        "instructions": [
+          "Construct one candidate donor NPZ using the exact target assembler schema.",
+          "Validate the required hq(nq,4), ht(nt,), displacement, damage and applicable auxiliary arrays against the actual schema.",
+          "Distinguish extracted physical state variables from derived diagnostic variables and document the derivation of the latter.",
+          "Do not fabricate history, displacement, damage, multipliers or lower-bound values to satisfy required array shapes.",
+          "For any nodal damage lower bound, document its relationship to the accepted donor damage and the H15 irreversibility formulation.",
+          "Record exact array shapes, data types, units, label order, coordinate order and per-variable provenance.",
+          "Check all required arrays for finite values, correct coverage and indexing.",
+          "Hash the candidate NPZ and produce a companion immutable mapping and provenance record."
+        ],
+        "candidate_classification": "STRUCTURALLY_QUALIFIED_DONOR_CANDIDATE_ONLY",
+        "scientific_acceptance": "NOT_GRANTED"
+      },
+      "proposed_maximum_limits": {
+        "total_walltime_seconds": 1200,
+        "field_availability_gate_seconds": 180,
+        "read_only_ODB_extraction_sessions": 1,
+        "NPZ_assembly_attempts": 1,
+        "maximum_new_local_storage_bytes": 1500000000,
+        "minimum_free_local_storage_bytes": 3000000000,
+        "additional_remote_ODB_transfers": 0,
+        "additional_ODB_transfer_bytes": 0,
+        "PBS_submissions": 0,
+        "Abaqus_Standard_solver_runs": 0,
+        "coupled_residual_assemblies": 0,
+        "Newton_corrections": 0,
+        "remeshing_operations": 0,
+        "automatic_retries": 0,
+        "UEL_modifications": 0,
+        "physics_changes": 0,
+        "acceptance_threshold_changes": 0
+      },
+      "authority_rule": "The limits are proposed technical ceilings. Apply stricter existing authenticated allowances. If no remaining extraction or preparation authority exists, do not execute this operation; preserve the exact authorization blocker.",
+      "measurable_completion_check": {
+        "success": [
+          "Complete same-frame physical-field coverage established.",
+          "All required physical elements mapped uniquely to their applicable layers.",
+          "Exact UEL SDV semantics documented.",
+          "Committed-history provenance established.",
+          "Gauss-point ordering proven and deterministic mapping fixtures passed.",
+          "One complete candidate NPZ published with full source and artifact hashes.",
+          "Damage-feasibility anomalies preserved and explicitly documented.",
+          "Zero physical execution and zero PBS submissions."
+        ],
+        "valid_blocked_outcome": [
+          "Exact indispensable missing field or failed mapping condition identified.",
+          "Field inventory and relevant source evidence preserved.",
+          "No artificial donor assembled.",
+          "No repeated extraction attempt or unauthorized regeneration initiated.",
+          "Case 2 marked blocked for donor-based strict convergence diagnostics."
+        ]
+      },
+      "subsequent_priority_if_blocked": "Recommend Case 1 as the next scientific operation, subject to its independently valid signed allowance and donor recovery or regeneration prerequisites. Do not automatically start Case 1 under this Case 2 operation."
+    },
+    "Q3_Case4_and_PAD": {
+      "Case4": {
+        "decision": "CONFIRM_TRUST_BLOCK",
+        "recomputed_ODB_sha256_prefix": "CB673713",
+        "manifest_ODB_sha256_prefix": "C7F5B4A6",
+        "status": "BLOCKED_PENDING_LINEAGE_REVERIFICATION",
+        "instruction": "Preserve both artifact identities and recover full hashes, original manifest commit, authoritative job output and executed-model lineage before numerical use. Do not overwrite the original manifest or infer corruption solely from the mismatch."
+      },
+      "PAD_null_pointer_semantics": {
+        "decision": "REJECT_EXPLICIT_NULL_AS_IMPLICIT_ABSENCE",
+        "key_absent": "Legacy inline validation may proceed when all applicable gates pass.",
+        "key_present_null": "Reject as malformed.",
+        "key_present_nonnull": "Require complete pointer schema and integrity verification.",
+        "reason": "Cycle 2 explicitly required null rejection. The present handoff's suggestion that absent-or-null semantics were accepted is incorrect.",
+        "implementation_instruction": "Record the unchanged requirement in the parked PAD defect register. Do not restart PAD development."
+      }
+    }
+  },
+  "gaps": [
+    {
+      "id": "C2-GP-LAYER-MAPPING",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "finding": "Physical-element layer mapping, SDV semantics and quadrature ordering are not established."
+    },
+    {
+      "id": "C2-FULL-U-COVERAGE",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "finding": "The probe contains only RP displacement values. The availability of authentic complete nodal displacement remains unproven.",
+      "prohibited_substitutions": [
+        "Zero displacement for missing nodes.",
+        "Interpolation from reference-point displacement.",
+        "Unqualified displacement reconstruction from strain.",
+        "Use of a different load increment.",
+        "Use of another mesh's displacement state."
+      ]
+    },
+    {
+      "id": "C2-HISTORY-COMMIT",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "finding": "The extracted SDV history has not been demonstrated to represent the committed irreversible history at accepted increment 201.",
+      "requirement": "Preserve H15 and establish exact history semantics before any coupled residual evaluation."
+    },
+    {
+      "id": "C2-DAMAGE-FEASIBILITY",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "reported_max_GP_damage": 1.00117,
+      "nominal_damage_upper_bound": 1.0,
+      "reported_excess_above_bound": 0.00117,
+      "production_feasibility_tolerance": 1e-07,
+      "finding": "If SDV1 is confirmed to represent the physical damage quantity subject to the upper bound, the reported maximum raises a material feasibility concern.",
+      "required_checks": [
+        "Verify actual field semantics and output position.",
+        "Identify affected physical elements and integration points.",
+        "Record minimum, maximum and counts of out-of-range values.",
+        "Distinguish nodal damage feasibility from extrapolated or integration-point output.",
+        "Check whether any element interpolation property relates the reported GP excess to nodal feasibility.",
+        "Preserve the original extracted values without clipping."
+      ],
+      "interpretation": "This anomaly does not yet establish a numerical convergence failure. It prevents unconditional donor-feasibility certification until the relevant field semantics are established."
+    },
+    {
+      "id": "C2-DONOR-LOAD",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "Exact prescribed displacement, reaction force and accepted solver status for increment 201 have not been supplied."
+    },
+    {
+      "id": "C2-EVIDENCE-PUBLICATION",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "The reported recovery record was unavailable at the independently attempted main-branch reference. No immutable cycle-3 publication commit was provided."
+    },
+    {
+      "id": "CROSSBENCH-AUTH-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "Remaining authenticated authority for another extraction session and offline mapping work has not been independently established."
+    },
+    {
+      "id": "CROSSBENCH-C4-01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "finding": "Case 4 ODB identity remains disputed."
+    },
+    {
+      "id": "PAD-B7-01",
+      "severity": "CRITICAL",
+      "status": "OPEN_PARKED",
+      "finding": "Explicit null-pointer fallback remains unacceptable under the previously specified fail-closed contract."
+    }
+  ],
+  "scientific_comparison_plan_not_authorized_in_this_operation": {
+    "objective": "Determine whether the Case 3 strict convergence difficulty is shared across the other benchmarks.",
+    "Case1": {
+      "benchmark": "Mode I",
+      "branch": "case1-strict-convergence-v1",
+      "task": "METHOD_C_CASE1_STRICT_CONVERGENCE_V1",
+      "historical_donor_displacement_mm": 0.0058,
+      "historical_forward_target_mm": 0.0059,
+      "historical_forward_increment_mm": 0.0001,
+      "current_terminal_numerical_result": "MISSING",
+      "priority": "HIGH"
+    },
+    "Case2": {
+      "benchmark": "Mode II",
+      "status": "DONOR_RECOVERY_INCOMPLETE",
+      "strict_convergence_result": "MISSING"
+    },
+    "Case4": {
+      "benchmark": "Paper Case 5",
+      "status": "DONOR_LINEAGE_BLOCKED",
+      "strict_convergence_result": "MISSING"
+    },
+    "Case3": {
+      "reported_best_meaningful_forward_residual": 3.79e-07,
+      "strict_experimental_target": 1e-10,
+      "ratio_above_strict_target": 3790,
+      "mechanical_predictor": "LARGELY_RESOLVED",
+      "strict_coupled_forward_convergence": "UNRESOLVED"
+    },
+    "required_later_diagnostics": [
+      "Three identical-state residual evaluations.",
+      "Separate mechanical and phase-field residuals.",
+      "Verify committed-history preservation and active-set consistency.",
+      "Validate boundary reduction and consistent Jacobian derivatives.",
+      "Assess fixed-load donor equilibrium.",
+      "Apply a meaningful benchmark-specific forward loading increment.",
+      "Compare nonlinear correction behavior, feasibility and TRF/LSMR performance.",
+      "Record reaction force, energy, assembly counts and computation cost."
+    ],
+    "acceptance_thresholds": {
+      "strict_experimental_stationarity": 1e-10,
+      "production_stationarity": 1e-06,
+      "production_feasibility": 1e-07,
+      "force_continuity_percent": 5,
+      "irreversibility": "PRESERVE_EXISTING_GATE",
+      "committed_history": "PRESERVE_EXISTING_GATE"
+    },
+    "interpretation_rule": "Donor availability, software test success and similar residual magnitudes do not establish shared numerical causality. Compare equivalent residual definitions, loading regimes, damage states and dimensionless load increments."
+  },
+  "protected_assets_and_accounting": {
+    "historical_PBS_submissions_reported": 138,
+    "current_cumulative_cap": "NONE_REMOVED_BY_OWNER_DIRECTIVE_B0758A7F",
+    "new_PBS_allocation": 0,
+    "new_physical_solver_allocation": 0,
+    "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "protected_job": "1424916",
+    "H15": "PRESERVE",
+    "F1852": "PRESERVE",
+    "Method_A": "DO_NOT_REOPEN",
+    "Abaqus_COMMON_UEL": "SERIAL_ONLY",
+    "HPC_execution_route": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "PAD_development": "PARKED",
+    "B7": "BLOCKED_RECONCILIATION",
+    "OP053_prod5": "FROZEN",
+    "V3_6_distribution": "HOLD"
+  },
+  "policy_integrity": {
+    "request_footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+    "historical_canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+    "status": "UNRESOLVED_DISCREPANCY",
+    "instruction": "Preserve historical transaction contexts. Do not rely on disputed policy authority to grant additional execution allowances."
+  },
+  "review_limitations": [
+    "The transfer, hash equality, executed-model lineage and frame-selection results are reported by Command Code and were not independently reproduced.",
+    "The recovery record could not be retrieved from the main branch at the supplied path.",
+    "No immutable evidence commit for the latest recovery operation was supplied.",
+    "The actual ODB, extracted arrays, UEL source and Case 2 adapter were not inspected during this review.",
+    "No new numerical residual or physical convergence result has been established.",
+    "Selecting a field-availability-first mapping operation and its proposed resource ceilings is an independent reviewer recommendation, not an assertion of existing owner authorization.",
+    "No authenticated DOM provenance or signed bridge receipt is claimed."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE with CASE2_F1735_LAYER_MAPPING_AND_FIELD_COMPLETENESS_V1 only. Verify remaining authenticated offline preparation and read-only extraction authority first. Use the existing local ODB for job 1423271, SHA-256 20225BF4CA74981C4438433C173F139D9E5731493CC43E6C508BF216CE083288, Step-2 increment 201, frameValue 0.3823695778846741. Within the first 180 seconds, determine whether complete authentic nodal displacement, damage and committed-history data are recoverable from the selected frame. If any indispensable field is genuinely unavailable, stop immediately and publish the precise blocker. Otherwise establish the physical-element layer mapping, executed UEL SDV semantics, committed-history timing and exact Gauss-point ordering before assembling one candidate donor NPZ. Preserve and investigate the reported GP damage maximum 1.00117 without clipping or changing thresholds. Apply maximum ceilings of 1200 seconds total walltime, one read-only extraction session, one NPZ assembly attempt and 1500000000 bytes additional local storage, subject to stricter existing authority. Require at least 3000000000 bytes free storage. Publish the recovery record, mapping proof, field inventory, exact donor load metadata and candidate NPZ hashes at an immutable evidence commit, or publish the precise failed prerequisite. No additional remote ODB transfers, PBS submissions, Abaqus/Standard runs, residual assemblies, Newton corrections, remeshing, automatic retries or PAD development. If Case 2 cannot yield a complete authentic donor within this bounded operation, recommend Case 1 at the subsequent review rather than extending Case 2 recovery indefinitely. Preserve Case 4's disputed donor and all existing protected assets and holds. The master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_resolution_and_comparison",
+    "numerical_uncertainty": "Whether the existing Case 2 increment 201 ODB contains complete authentic nodal displacement, damage and committed integration-point history that can be mapped unambiguously to the H15-corrected coupled assembler without reconstructing or modifying the physical state.",
+    "expected_numerical_result": "One structurally qualified Case 2 donor candidate NPZ with complete field coverage, proven layer and quadrature correspondence, exact load metadata and immutable provenance, or a decisive documented donor-recovery blocker that supports moving the cross-benchmark investigation to Case 1. No new physical convergence result is expected during this operation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
