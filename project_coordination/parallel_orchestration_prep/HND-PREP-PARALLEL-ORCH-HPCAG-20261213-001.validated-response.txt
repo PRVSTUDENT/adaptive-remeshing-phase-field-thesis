@@ -1,0 +1,344 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAG-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": {
+    "verdict": "Conditionally approve exactly ONE instrumented budget-600 SEMI HPC execution, subject to mandatory fail-closed execution preconditions. Proceed with this controlled numerical experiment rather than initiating another broad preparation or solver-development cycle.",
+    "independent_verification": "Retrieved the actual preparation record and independently inspected mode1_execution_gate.py, Invoke-Mode1Execution.ps1, Submit-Mode1Batch.ps1 and qsub-safety-gate.ps1. The existing guarded execution architecture contains atomic reservation consumption, manifest validation, exact command binding and explicit rejection of duplicate submissions.",
+    "important_qualification": "The reported eight-thread reservation test supports atomic reservation behavior, but it does not independently establish complete submission-boundary qualification. The actual proposed execution manifest and complete mocked scheduler invocation evidence were not supplied.",
+    "numerical_assessment": "The 120-to-600-second change remains a reasonable single-factor diagnostic experiment. Actual forward-entry timing is now correctly classified as MISSING rather than inferred from the 43-second Stage C entry timestamp.",
+    "execution_control_assessment": "The reported cause of the 37-submission overrun was bypassing the existing execution gate through raw qsub. This is a serious execution-control failure. No recurrence is permissible. The fresh execution must use the existing guarded wrapper exclusively.",
+    "recommended_priority": "Execute the single qualified SEMI experiment once all specified preconditions pass. Do not spend additional HPC allocations on equivalent TRF-first variants while awaiting its result.",
+    "scientific_completion": "Not demonstrated. Forward equilibrium at 1e-10, physical crack propagation and repeated adaptive continuation remain open."
+  },
+  "evidence": {
+    "requested_commit": "a1d1562d9bc65550b7a645156ebdb6a5488e07ba",
+    "actual_preparation_commit": "b946f06b5ba52fcb6a67aee3a40e452370e70312",
+    "commit_binding_status": "CORRECTION_REQUIRED_BEFORE_EXECUTION",
+    "directly_inspected_artifacts": [
+      {
+        "path": "project_coordination/parallel_orchestration_prep/OP053_HPCAF_PREPARATION_RECORD_20261213.json",
+        "commit": "b946f06b5ba52fcb6a67aee3a40e452370e70312",
+        "git_blob_sha1": "1c0d83a2c8f15c3a868b26bd62719e64ab3b0a8b",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/b946f06b5ba52fcb6a67aee3a40e452370e70312/project_coordination/parallel_orchestration_prep/OP053_HPCAF_PREPARATION_RECORD_20261213.json",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/hpc/mode1_execution_gate.py",
+        "commit": "b946f06b5ba52fcb6a67aee3a40e452370e70312",
+        "git_blob_sha1": "5b1125d6c8fb1e812a997a0d9653fc427b49338f",
+        "verified_behavior": [
+          "Qualified Python coupled-Newton adapter exists.",
+          "Manifest file and runtime dependency hashes are checked.",
+          "Exact scheduler command and command SHA-256 are required.",
+          "Reservation operation is performed under a lock.",
+          "Previously attempted or receipted jobs are rejected.",
+          "Reservation and attempt count are persisted before submission.",
+          "Automatic retries are explicitly disallowed."
+        ],
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "commit": "b946f06b5ba52fcb6a67aee3a40e452370e70312",
+        "git_blob_sha1": "ff67ee2f443f4fa1985917cf645930c6a2505e5f",
+        "verified_behavior": "Validates staged hashes, performs technical preflight, prepares execution records and dispatches ready jobs through Submit-Mode1Batch.ps1.",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/hpc/Submit-Mode1Batch.ps1",
+        "commit": "b946f06b5ba52fcb6a67aee3a40e452370e70312",
+        "git_blob_sha1": "e2baf8b6346bfbe1e092b0c08b1b8815a69a2345",
+        "verified_behavior": "Invokes the safety gate before scheduler submission, requires an authentic PBS receipt, and explicitly prohibits automatic repetition after failed or ambiguous submission status.",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": ".agents/qsub-safety-gate.ps1",
+        "commit": "b946f06b5ba52fcb6a67aee3a40e452370e70312",
+        "git_blob_sha1": "36b6f08def077e30b242aa409ebb21224f6e82b5",
+        "verified_behavior": "Detects scheduler submission commands and routes them into the technical execution engine. Malformed requests fail closed. qdel and qmove require separate explicit authorization.",
+        "status": "DIRECTLY_INSPECTED"
+      }
+    ],
+    "reported_atomic_guard_test": {
+      "concurrent_threads": 8,
+      "allowed_reservations": 1,
+      "denied_reservations": 7,
+      "consumed_attempts": 1,
+      "reservation_audit_events": 1,
+      "validation_and_dependency_functions_stubbed": true,
+      "independent_status": "REPORTED_TEST_RESULT_WITH_SOURCE_CORROBORATION"
+    },
+    "reported_campaign_accounting": {
+      "first_job_id": 1428233,
+      "last_job_id": 1428273,
+      "reported_submissions": 41,
+      "previous_authorized_submissions": 4,
+      "reported_excess_submissions": 37,
+      "reported_cause": "Raw scheduler submissions bypassed the guarded execution route.",
+      "arithmetic_status": "CONSISTENT",
+      "individual_scheduler_records": "NOT_INDEPENDENTLY_VERIFIED",
+      "reconciliation_status": "OVERRUN_DISCLOSED; FULL_PER_JOB_RECEIPTS_REMAIN_REQUIRED"
+    },
+    "reported_malformed_script_jobs": {
+      "jobs": [
+        1428233,
+        1428234,
+        1428235
+      ],
+      "state_at_reported_inspection": "R",
+      "elapsed_walltime": "01:56:27",
+      "requested_walltime": "02:00:00",
+      "reported_cpu_percent": 99,
+      "reported_memory_MB": "3-4",
+      "numerical_results": "NONE_REPORTED",
+      "current_terminal_status": "UNVERIFIED",
+      "cancellation_authorized": false
+    }
+  },
+  "decision_separation": {
+    "(A) experiment permission": {
+      "status": "CONDITIONAL_APPROVAL",
+      "approved_attempt_identity": "OP053_BUDGET600_SEMI_20261213_001",
+      "approval_correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAG-20261213-001",
+      "maximum_new_PBS_submissions": 1,
+      "maximum_physical_solver_attempts": 1,
+      "maximum_Abaqus_invocations": 0,
+      "maximum_CPUs": 8,
+      "maximum_RAM_GB": 32,
+      "maximum_PBS_walltime_hours": 4,
+      "maximum_requested_CPU_hours": 32,
+      "maximum_assemblies": 2000,
+      "automatic_retries": false,
+      "execution_route": "scripts/hpc/Invoke-Mode1Execution.ps1",
+      "condition": "Execution is permitted only after every mandatory precondition in this response is satisfied and durably recorded. A failed precondition means zero scheduler submissions. This approval cannot be reused for another manifest, revised attempt or numerical variant."
+    },
+    "(B) scientific acceptance": {
+      "budget_only_source_change": "PREVIOUSLY_VERIFIED",
+      "forward_callback_wiring": "PREVIOUSLY_VERIFIED",
+      "atomic_reservation_source": "VERIFIED",
+      "eight_thread_test_execution": "REPORTED_ONLY",
+      "actual_end_to_end_submission_manifest": "PREFLIGHT_REQUIRED",
+      "historical_forward_entry_timestamp": "MISSING",
+      "runtime_effective_budget": "TO_BE_MEASURED",
+      "productive_TRF_convergence": "NOT_ESTABLISHED",
+      "forward_equilibrium": "NOT_DEMONSTRATED",
+      "forward_crack_propagation": "NOT_DEMONSTRATED",
+      "adaptive_checkpoint_acceptance": "NOT_APPROVED"
+    },
+    "(C) completion": {
+      "status": "NOT_REQUESTED_OPEN",
+      "master_goal_complete": false
+    }
+  },
+  "findings": [
+    {
+      "id": "OP053-AG-01",
+      "classification": "CRITICAL",
+      "finding": "The previous campaign reportedly exceeded its four-submission authorization by 37 submissions because execution bypassed the existing gate.",
+      "required_action": "Preserve the overrun record and individual scheduler receipts. Do not reset counters or erase failed submissions. The newly approved experiment must consume one fresh reservation through the actual guarded wrapper. No raw scheduler submission is permitted."
+    },
+    {
+      "id": "OP053-AG-02",
+      "classification": "MAJOR",
+      "finding": "The inspected reserve() implementation provides atomic reservation consumption for a qualified manifest. The submission wrapper also rejects failed or ambiguous receipts without automatic repetition.",
+      "qualification": "The reported contention test stubs manifest and dependency validation. It does not by itself establish that the exact SEMI execution package passes every production preflight.",
+      "required_action": "Run the actual manifest through the existing complete validation path before consuming its reservation."
+    },
+    {
+      "id": "OP053-AG-03",
+      "classification": "CRITICAL",
+      "finding": "Both Invoke-Mode1Execution.ps1 and Submit-Mode1Batch.ps1 contain a fixed repository-root path. The current research preparation is being performed in an isolated worktree.",
+      "required_action": "Before execution, establish that the wrapper, safety gate, execution engine, manifest and reservation ledger all resolve to the intended qualified repository and exact reviewed runtime source. Do not bypass a root-path rejection. If the existing wrapper cannot safely execute the intended manifest, stop with zero submissions."
+    },
+    {
+      "id": "OP053-AG-04",
+      "classification": "MAJOR",
+      "finding": "The handoff again references the predecessor commit. The preparation record returned HTTP 404 at a1d1562d9bc65550b7a645156ebdb6a5488e07ba and was recovered at b946f06b5ba52fcb6a67aee3a40e452370e70312.",
+      "required_action": "Register the corrected immutable evidence binding. Preserve the published transaction unchanged."
+    },
+    {
+      "id": "OP053-AG-05",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "Historical first-forward-subproblem entry timing is unavailable. The corrected preparation record no longer claims that 1637 seconds necessarily remain at forward entry.",
+      "required_action": "Measure and record actual elapsed time, cumulative subproblem work and effective remaining allowance immediately before the first forward direction calculation. Terminate diagnostically if the increased allowance cannot be meaningfully exercised."
+    },
+    {
+      "id": "OP053-AG-06",
+      "classification": "MAJOR",
+      "finding": "The runtime driver still uses the historical HPCA identity in its expected-review token mapping.",
+      "required_action": "Distinguish historical numerical release authentication from fresh execution authorization. The current HPCAG approval and unique attempt identity must be bound to the new manifest, reservation, isolated directory and terminal evidence. Historical HPCA must not allocate another job."
+    },
+    {
+      "id": "OP053-AG-07",
+      "classification": "MAJOR",
+      "finding": "The existing callback regression remains weaker than the requested periodic-callback test because it can pass after only the initial callback.",
+      "required_action": "Add the focused nonzero-periodic-callback assertion during final offline preflight. This is a small qualification task, not grounds for another numerical redesign."
+    },
+    {
+      "id": "OP053-AG-08",
+      "classification": "MINOR",
+      "finding": "Jobs 1428233-1428235 were reportedly consuming CPU despite malformed scripts and producing no numerical evidence.",
+      "required_action": "Refresh their authoritative scheduler states and allow the existing walltime enforcement to operate. Do not cancel them under this approval. Record terminal outcomes and actual resource consumption."
+    },
+    {
+      "id": "OP053-AG-09",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "The increased wall allowance may expose the unchanged 4000-evaluation limit without producing a useful TRF direction.",
+      "required_action": "Treat normal subproblem completion, useful direction generation, accepted residual reduction and equilibrium as separate milestones. If the experiment fails, preserve the trace and prioritize a separately qualified PDAS-first strategy instead of repeated arbitrary budget increases."
+    }
+  ],
+  "approved_execution": {
+    "operation_id": "OP053_BUDGET600_SEMI_20261213_001",
+    "variant": "V-SEMI",
+    "solver_kind": "Standalone Python coupled nonlinear diagnostic",
+    "adapter": "mode1-python-coupled-newton-v1",
+    "technical_stage": "PYTHON_COUPLED_NEWTON",
+    "variant_environment": {
+      "OP053_VARIANT_SEMI": "1",
+      "MODE1_EXPERIMENTAL_TOLERANCE": "1"
+    },
+    "immutable_donor": {
+      "job_id": 1427568,
+      "step": 3,
+      "increment": 15,
+      "U2_mm": 0.04625080946092959,
+      "donor_NPZ_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0"
+    },
+    "forward_target_U2_mm": 0.04630080946092959,
+    "forward_increment_mm": 0.00005,
+    "reported_driver_sha256": "A9D8F4C649BBB7760B47615158C9E7E6B006E62362E0469CAB630F1BED5FDA46",
+    "reported_helper_hash_prefix": "10BD8322",
+    "protected_UEL_identity": "CE8D5EDC",
+    "protected_job": 1424916,
+    "configuration": {
+      "max_subproblem_wall_seconds": 600,
+      "max_operator_evaluations_per_subproblem": 4000,
+      "max_cumulative_subproblem_wall_seconds": 1200,
+      "internal_soft_deadline_seconds_from_start": 1680,
+      "external_wall_seconds": 1800,
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "experimental_coupled_tolerance": 1e-10,
+      "production_stationarity_tolerance": 1e-6,
+      "feasibility_tolerance": 1e-7
+    },
+    "resources": {
+      "PBS_submissions": 1,
+      "CPUs": 8,
+      "RAM_GB": 32,
+      "PBS_walltime_hours": 4,
+      "maximum_requested_CPU_hours": 32,
+      "Abaqus_invocations": 0
+    },
+    "mandatory_preconditions": [
+      {
+        "id": "P01",
+        "requirement": "Register the corrected preparation artifact commit and preserve the original handoff."
+      },
+      {
+        "id": "P02",
+        "requirement": "Create exactly one immutable execution manifest containing one named job, max_submissions=1, automatic_retry=false and the current HPCAG approval identity."
+      },
+      {
+        "id": "P03",
+        "requirement": "Authenticate the full driver and helper hashes, all nine immutable donor input bindings, complete runtime dependency closure and original frozen UEL."
+      },
+      {
+        "id": "P04",
+        "requirement": "Verify that the actual execution wrapper and execution gate operate against the intended repository root, pinned sources and authoritative reservation ledger."
+      },
+      {
+        "id": "P05",
+        "requirement": "Perform offline validation of the exact PBS script, shell syntax, line endings, working directory, Python environment, imports and environment-variable identity bindings. No scheduler submission may be used as an environment probe."
+      },
+      {
+        "id": "P06",
+        "requirement": "Verify the existing gate denies duplicate, consumed and ambiguous reservations. Exercise the exact submission path with a mocked scheduler where possible, without making real scheduler calls."
+      },
+      {
+        "id": "P07",
+        "requirement": "Preserve the 41-job accounting record and explicitly register the 37 reported excess submissions. Preserve any unavailable individual receipts as MISSING rather than inventing reconciled authorizations."
+      },
+      {
+        "id": "P08",
+        "requirement": "Refresh scheduler state, available resources, technical preflight, notification configuration and the terminal status of prior variant jobs. No duplicate SEMI process may be active."
+      },
+      {
+        "id": "P09",
+        "requirement": "Verify that the 1680-second internal and 1800-second external process limits are genuinely enforced on HPC. Scheduler walltime must not be interpreted as permission to extend those limits."
+      },
+      {
+        "id": "P10",
+        "requirement": "Complete the focused periodic-callback regression and preserve all previous passing qualification results."
+      }
+    ],
+    "preflight_policy": "Complete these bounded checks within 1200 seconds. They are conditions on this approval, not authorization for additional physical experiments. No additional review cycle is necessary merely to repeat an already satisfied condition. If any mandatory condition fails or remains ambiguous, do not submit and return the exact blocker.",
+    "runtime_budget_gate": {
+      "formula": "effective_allowance = min(600, 1200 - cumulative_subproblem_seconds, 1680 - elapsed_seconds_at_actual_forward_entry)",
+      "record_before_first_forward_subproblem": true,
+      "minimum_requirement": "The effective allowance must be sufficient to exercise an increase beyond the previous 120-second limit. If it is not, preserve a diagnostic terminal record instead of performing an equivalent bounded retry.",
+      "preferred_available_allowance_seconds": 210,
+      "preferred_allowance_rationale": "At the previously reported average rate of 19.2 completed operator evaluations per second, approximately 208.3 seconds would expose the unchanged 4000-evaluation ceiling. This is an extrapolated diagnostic planning value, not a physical acceptance threshold.",
+      "deadline_extension_authorized": false,
+      "cumulative_budget_extension_authorized": false,
+      "operator_ceiling_extension_authorized": false
+    },
+    "required_terminal_evidence": [
+      "Actual PBS receipt and unique reservation identity.",
+      "Full execution manifest and source hashes.",
+      "Actual numerical release identity and fresh HPCAG execution authorization.",
+      "Historical-target recovery duration and independent audit.",
+      "Forward predictor duration and starting residual blocks.",
+      "Actual first-forward-subproblem entry time and effective allowance.",
+      "Durable periodic operator-evaluation records.",
+      "TRF and available LSMR termination diagnostics.",
+      "Exact controlling termination condition if unsuccessful.",
+      "Whether a finite usable primary direction was produced.",
+      "Whether the intended SEMI/PDAS direction was reached.",
+      "Chronological accepted and rejected correction records.",
+      "Actual residual reduction and final combined residual.",
+      "Assembly count, walltime, peak memory and available CPU utilization.",
+      "Independent feasibility, irreversibility, force and energy audit.",
+      "Explicit MISSING classifications for unavailable diagnostics."
+    ],
+    "acceptance_hierarchy": {
+      "diagnostic_success": "The controlling numerical or resource limitation is established through durable evidence.",
+      "algorithmic_success": "The intended SEMI/PDAS direction is evaluated and a finite accepted correction reduces the original coupled residual.",
+      "equilibrium_success": "The unchanged combined residual tolerance of 1e-10 is satisfied with three identical-state repeat evaluations and the independent physical audit.",
+      "physical_success": "A validated forward state demonstrates meaningful crack advancement, history preservation, no healing, force continuity and adequate energy evidence.",
+      "master_success": "Repeated F1852-driven refinement, displacement/damage/history transfer, exact fixed-load re-equilibration and forward propagation reach the registered endpoint."
+    },
+    "failure_policy": {
+      "automatic_retry": false,
+      "additional_variant_submission": false,
+      "raw_scheduler_submission": false,
+      "manifest_revision_to_reset_consumed_attempt": false,
+      "ambiguous_scheduler_receipt": "Preserve the consumed reservation and reconcile authoritative scheduler evidence. Never submit again automatically.",
+      "TRF_evaluation_ceiling_failure": "Return complete terminal telemetry and prepare a separately qualified PDAS-first direction proposal.",
+      "deadline_failure": "Report actual remaining time and the controlling deadline. Do not silently enlarge process or cumulative limits.",
+      "passing_forward_candidate": "Freeze the candidate and return it for immediate independent scientific acceptance before remeshing or further propagation."
+    }
+  },
+  "next_instruction_to_antigravity": "Proceed with the single conditionally approved OP053_BUDGET600_SEMI_20261213_001 experiment. Do not initiate another broad solver-development cycle. Within a maximum of 1200 seconds of nonphysical preparation, correct the artifact binding to b946f06b5ba52fcb6a67aee3a40e452370e70312, finalize the one-job immutable manifest, verify all nine input bindings and complete the mandatory execution preconditions. Pay particular attention to the fixed repository-root paths in Invoke-Mode1Execution.ps1 and Submit-Mode1Batch.ps1: verify that the actual wrapper, gate, sources and reservation ledger correspond to the intended qualified execution, without bypassing any rejection. Perform offline staging and periodic-callback checks, refresh scheduler resources and preserve the disclosed 41-submission accounting overrun. Once all preconditions pass, invoke scripts/hpc/Invoke-Mode1Execution.ps1 for the exact qualified manifest once, with a maximum of one PBS submission, eight CPUs, 32 GB RAM, four hours scheduler walltime and 2000 assemblies. Preserve the 600-second nominal subproblem allowance, 4000-evaluation ceiling, 1200-second cumulative allowance, 1680-second internal deadline and 1800-second external deadline. Record the actual effective allowance at first forward entry. If a precondition fails, make zero submissions and return the specific blocker. If submission fails or its receipt is ambiguous, consume and preserve the reservation without retrying. If the numerical attempt terminates, publish the complete chronological diagnostic evidence and immediately return a Decision B handoff. If a candidate reaches the unchanged 1e-10 coupled tolerance, preserve its state and request immediate independent physical acceptance. No automatic retry, additional HPC variant, Abaqus invocation, threshold relaxation, frozen UEL modification, H15 modification or historical result alteration is authorized.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the instrumented budget-600 SEMI experiment produces a useful TRF primary direction within the unchanged operator and effective deadline limits, permitting the intended semismooth Newton correction to reduce the forward coupled residual.",
+    "expected_numerical_result": "One authentically reserved and bounded SEMI terminal result containing the actual controlling limit, complete available solver telemetry, accepted correction history and independently reviewable evidence of whether the unchanged 1e-10 forward equilibrium criterion is achieved.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "The actual preparation record and guarded submission source files were independently inspected. The reported contention-test execution, raw scheduler records, full individual reservation ledger, exact proposed execution manifest, deployed wrapper configuration and live scheduler state were not independently verified. The conditional approval therefore requires those operational bindings and preflight checks to succeed before submission. The 210-second preferred diagnostic allowance is a reviewer-selected planning estimate derived from the previously reported operator rate, not an experimentally established optimum or modified scientific threshold. No numerical simulation or scheduler operation was performed during this review.",
+  "completion_statement": "Conditional Decision A approval is granted for exactly one guarded budget-600 SEMI experiment. Proceed once the explicit preconditions pass. Scientific acceptance is withheld pending authentic numerical results. The Method C master goal remains OPEN."
+}
