@@ -1,0 +1,400 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C1-STRICT-DECISIONA-20261213-001",
+  "task_id": "METHOD_C_CASE1_STRICT_CONVERGENCE_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": {
+    "verdict": "Conditionally approve the bounded local Case 1 investigation, including donor recovery and one strict coupled forward-convergence experiment. The proposed simpler benchmark is scientifically useful and should proceed without unnecessary infrastructure development.",
+    "benchmark_assessment": "The inspected Case 1 input deck confirms the expected material parameters, 2906 physical elements, unit thickness, tensile boundary conditions and two-step monotonic STATIC loading configuration.",
+    "important_correction": "The referenced original deck targets 0.0100 mm, whereas the reported historical donor terminates at 0.0058 mm. These are not automatically identical execution configurations. Establish the exact donor lineage before using reconstructed fields.",
+    "donor_assessment": "The reported donor is a pre-propagation state with maximum damage 0.140479 and crack tip at the original notch. It is suitable for initial strict equilibrium verification, but it does not yet test established crack propagation.",
+    "numerical_assessment": "The proposed forward increment from 0.0058 to 0.0059 mm is acceptable as a diagnostic increment. It does not guarantee crack advancement.",
+    "execution_assessment": "Local execution is preferable for this initial experiment. Preserve the existing Case 3 deployment blocker and do not use Case 1 as an alternative route around HPC execution controls.",
+    "priority": "Recover authentic fields, qualify the minimal Case 1 input adaptation, and perform one meaningful numerical experiment. Do not spend another research cycle constructing general-purpose infrastructure.",
+    "completion": "No Case 1 strict coupled forward equilibrium, improved state-transfer acceptance or repeated adaptive continuation has yet been established."
+  },
+  "evidence": {
+    "requested_commit": "13b960c5884634a7bdc9a5c6f021324d0a8e6f5b",
+    "actual_evidence_commit": "fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d",
+    "commit_binding_status": "CORRECTION_REQUIRED",
+    "directly_inspected_artifacts": [
+      {
+        "path": "project_coordination/case1_strict_convergence/C1_DONOR_AND_COMPATIBILITY_RECORD.json",
+        "commit": "fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d",
+        "git_blob_sha1": "eb97a4a7fcde1a6a24f72f05064715f929dcbc98",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "models/pandey_kumar_mode1/237_f1768_case1_donor/PK_F1768_CASE_1_COARSE_COUPLED.inp",
+        "commit": "fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d",
+        "git_blob_sha1": "5ffbc643f1883b66dee6885287452514928d1f52",
+        "status": "DIRECTLY_INSPECTED_RELEVANT_SECTIONS",
+        "verified_configuration": {
+          "length_scale_mm": 0.0075,
+          "fracture_energy_kN_per_mm": 0.0027,
+          "youngs_modulus_GPa": 210,
+          "poisson_ratio": 0.3,
+          "residual_stiffness": 1e-7,
+          "physical_element_count_property": 2906,
+          "thickness_mm": 1,
+          "step_1_target_mm": 0.005,
+          "step_2_target_mm": 0.01,
+          "step_1_procedure": "STATIC",
+          "step_2_procedure": "STATIC",
+          "boundary_conditions": "Bottom vertical displacement fixed, horizontal pin fixed, top-edge horizontal displacement fixed, top vertical displacement coupled to reference node 999999."
+        }
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d",
+        "git_blob_sha1": "51080c3394900e0b7bcfa9aaddf20355656a9ca3",
+        "status": "DIRECTLY_INSPECTED_INPUT_AND_RELEASE_CONFIGURATION",
+        "verified_limitations": [
+          "Case 3-specific input filenames and paths.",
+          "Case 3-specific immutable input hashes.",
+          "Case 3-specific donor increment and target increment.",
+          "Case 3-specific forward displacement target.",
+          "Case 3-specific authenticated release tokens.",
+          "Explicit fail-closed Stage C authorization handling.",
+          "Experimental 1e-10 tolerance enabled only through the gated experimental execution path."
+        ]
+      }
+    ],
+    "reported_donor": {
+      "job_name": "PK_METHOD_C_CASE1_COARSE_JOB1",
+      "reported_terminal_status": "CONVERGED_TO_TARGET",
+      "terminal_U2_mm": 0.0058,
+      "peak_RF2_kN": 0.765856,
+      "maximum_damage": 0.140479,
+      "crack_tip_mm": [
+        0.5,
+        0.5
+      ],
+      "physical_elements": 2906,
+      "reported_nodes": 2988,
+      "verification_status": "REPORTED_ONLY",
+      "original_donor_ODB": "MISSING_LOCALLY_REPORTED",
+      "original_donor_NPZ": "MISSING_LOCALLY_REPORTED",
+      "exact_step_increment_frame": "MISSING",
+      "exact_executed_deck_hash": "MISSING",
+      "strict_coupled_residual": "MISSING"
+    },
+    "uploaded_transaction": {
+      "sha256": "275b1f6f303386cb1c60e6d2566ced6ee3cb87d16cfe43cce5a2b71f54c4d085",
+      "request_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+      "footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+      "policy_identity_status": "MISMATCH_REQUIRES_RECONCILIATION"
+    }
+  },
+  "decision_separation": {
+    "(A) experiment permission": {
+      "status": "CONDITIONAL_APPROVAL",
+      "offline_donor_recovery_and_compatibility_preparation": "APPROVED",
+      "maximum_offline_preparation_seconds": 1200,
+      "maximum_existing_ODB_extraction_operations": 1,
+      "maximum_new_local_Abaqus_solver_runs": 1,
+      "local_Abaqus_solver_condition": "Only if authentic existing donor fields cannot be recovered and the exact donor-generation configuration is established and appropriately authorized.",
+      "maximum_local_Abaqus_solver_CPUs": 1,
+      "maximum_local_Abaqus_solver_wall_seconds": 1800,
+      "maximum_local_strict_forward_attempts": 1,
+      "maximum_local_forward_attempt_wall_seconds": 1800,
+      "maximum_local_forward_attempt_assemblies": 2000,
+      "maximum_new_PBS_submissions": 0,
+      "automatic_retries": false,
+      "approved_forward_candidate": "C1-A",
+      "condition": "Every applicable provenance, policy reconciliation, local authorization, donor integrity and solver compatibility precondition must pass before physical execution. This review does not authorize bypassing any existing execution control."
+    },
+    "(B) scientific acceptance": {
+      "benchmark_material_parameters": "DIRECTLY_VERIFIED",
+      "benchmark_loading_cards": "DIRECTLY_VERIFIED",
+      "proposed_case1_diagnostic_design": "ACCEPTED",
+      "historical_donor_summary": "REPORTED_ONLY",
+      "authentic_donor_fields": "MISSING",
+      "minimal_case1_driver_implementation": "NOT_YET_QUALIFIED",
+      "strict_donor_equilibrium": "NOT_DEMONSTRATED",
+      "strict_forward_equilibrium": "NOT_DEMONSTRATED",
+      "physical_forward_crack_growth": "NOT_DEMONSTRATED",
+      "adaptive_transfer": "NOT_REQUESTED",
+      "adaptive_checkpoint_acceptance": "NOT_APPROVED"
+    },
+    "(C) completion": {
+      "status": "NOT_REQUESTED_OPEN",
+      "master_goal_complete": false
+    }
+  },
+  "findings": [
+    {
+      "id": "C1-A-001",
+      "classification": "MAJOR",
+      "finding": "The proposed donor's original fields are missing. Scalar reaction force, peak damage and crack-tip summaries cannot reconstruct an authentic nodal displacement, nodal damage and Gauss-point history state.",
+      "required_action": "First search the existing authorized local results, archived exports and original ODB locations. Recover the actual fields if available. Never synthesize missing donor arrays from scalar summaries."
+    },
+    {
+      "id": "C1-A-002",
+      "classification": "MAJOR",
+      "finding": "The requested operation describes an Abaqus execution of the existing deck as extraction with no new simulation.",
+      "required_action": "Distinguish read-only odbAccess extraction from a new Abaqus/Standard solve. If the ODB is genuinely unavailable, any rerun must receive a fresh job identity, consume the explicitly bounded local solver allocation and preserve its own provenance."
+    },
+    {
+      "id": "C1-A-003",
+      "classification": "CRITICAL",
+      "finding": "The inspected F1768 deck advances to 0.0100 mm, but the reported coarse Job1 donor terminates at 0.0058 mm. The exact executed historical donor configuration has not been demonstrated.",
+      "required_action": "Recover the actual Job1 deck and load schedule, including step controls and terminal displacement. Do not assume the F1768 deck is byte-identical to the historical Job1 deck. If a new donor must be generated with a registered 0.0058 mm endpoint, identify it explicitly as a new donor configuration, not the recovered historical donor."
+    },
+    {
+      "id": "C1-A-004",
+      "classification": "CRITICAL",
+      "finding": "The inspected original deck requests nodal U and RF only for N_RP. It does not explicitly request the complete specimen nodal displacement and damage fields required by the improved coupled solver.",
+      "required_action": "Verify actual field availability in any recovered ODB. If donor regeneration is required, qualify an isolated output-request revision that captures all physical-node displacement components, nodal damage and correctly identified integration-point history. Preserve physical geometry, constitutive parameters, boundary conditions and loading. Record and hash the exact output-only changes."
+    },
+    {
+      "id": "C1-A-005",
+      "classification": "MAJOR",
+      "finding": "The existing Case 3 driver is not currently a parameter-independent Case 1 solver. Its immutable bindings and release logic contain numerous Case 3-specific assumptions.",
+      "required_action": "Create a minimal isolated Case 1 input-contract adaptation. Preserve the numerical kernel, history activation, residual definition, active-set treatment and acceptance thresholds. Explicitly qualify the Case 1 boundary-condition reduction and degree-of-freedom ordering. Do not reuse Case 3 authorization tokens as Case 1 execution permission."
+    },
+    {
+      "id": "C1-A-006",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "The proposed donor has maximum damage 0.140479 and no reported crack-tip advance. Its state is pre-propagation rather than an established active crack-growth state.",
+      "required_action": "Treat the first experiment as a strict forward-equilibrium diagnostic near crack initiation. If the target converges without measurable crack advance, report equilibrium success only. A later physically meaningful propagation test will still be needed."
+    },
+    {
+      "id": "C1-A-007",
+      "classification": "MAJOR",
+      "finding": "Historical Abaqus CONVERGED_TO_TARGET status does not establish a combined residual of 1e-10 in the improved constrained coupled formulation.",
+      "required_action": "Evaluate the recovered donor with the actual improved residual and Jacobian. Perform strict same-load equilibrium recovery if required, while auditing any changes to displacement, damage, history, force and energy. Require three identical-state residual evaluations before accepting the donor."
+    },
+    {
+      "id": "C1-A-008",
+      "classification": "MAJOR",
+      "finding": "The donor record proposes checking zero healing against a scalar maximum damage value.",
+      "required_action": "Use field-wise irreversibility checks against authentic donor damage and history at corresponding physical nodes and quadrature points. A nondecreasing global maximum is not sufficient."
+    },
+    {
+      "id": "C1-A-009",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "The reported Case 1 computational system is described as approximately 3.4 times smaller than a Case 3 system identified by its degree-of-freedom count. Physical element counts and degrees of freedom are different quantities.",
+      "required_action": "Measure actual total and free degrees of freedom, active damage unknowns, sparse Jacobian dimensions, nonzero counts, memory and operation timings for both cases before making computational scaling claims."
+    },
+    {
+      "id": "C1-A-010",
+      "classification": "MAJOR",
+      "finding": "The supplied artifact is absent at the requested commit and is present at fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d.",
+      "required_action": "Register the corrected immutable evidence reference without modifying the published transaction."
+    },
+    {
+      "id": "C1-A-011",
+      "classification": "CRITICAL",
+      "finding": "The request and controller-footer policy hashes differ, reproducing the unresolved publication discrepancy from the Case 3 lane.",
+      "required_action": "Reconcile the discrepancy against the actual canonical policy bytes and authenticated transaction context before consuming physical execution permission. Preserve the original transaction and both hash values. Offline numerical preparation may proceed without replaying or rewriting the transaction."
+    }
+  ],
+  "approved_experiment": {
+    "attempt_identity": "C1_STRICT_FORWARD_A_20261213_001",
+    "method": "METHOD_C",
+    "benchmark": "Case 1 single-edge-notched Mode-I tensile plate",
+    "candidate": "C1-A existing improved coupled Newton",
+    "execution_scope": "LOCAL_ONLY",
+    "proposed_geometry": {
+      "width_mm": 1.0,
+      "height_mm": 1.0,
+      "initial_notch_length_mm": 0.5,
+      "initial_notch_y_mm": 0.5,
+      "geometry_verification_requirement": "Confirm full node/connectivity representation against the authenticated Case 1 deck."
+    },
+    "material_parameters": {
+      "E_GPa": 210,
+      "nu": 0.3,
+      "Gc_kN_per_mm": 0.0027,
+      "l0_mm": 0.0075,
+      "residual_stiffness": 1e-7
+    },
+    "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "donor_target_U2_mm": 0.0058,
+    "forward_target_U2_mm": 0.0059,
+    "forward_increment_mm": 0.0001,
+    "normalized_increment_relative_to_length_scale": 0.013333333333333334,
+    "numerical_limits": {
+      "maximum_stage_c_iterations": 100,
+      "maximum_total_coupled_linear_solves": 200,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_residual_and_jacobian_assembly_calls": 2000,
+      "maximum_subproblem_wall_seconds": 600,
+      "maximum_operator_evaluations_per_subproblem": 4000,
+      "maximum_cumulative_subproblem_wall_seconds": 1200,
+      "internal_soft_deadline_seconds_from_start": 1680,
+      "external_wall_seconds": 1800,
+      "experimental_coupled_tolerance": 1e-10,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7,
+      "identical_state_repeat_evaluations": 3,
+      "automatic_retry": false
+    },
+    "mandatory_preconditions": [
+      "Reconcile the canonical policy publication mismatch and establish the legitimate local execution authorization.",
+      "Correct the immutable evidence commit reference.",
+      "Preserve isolated Case 1 worktree and unique output directory.",
+      "Recover or regenerate the donor with authenticated deck, UEL, mesh and state provenance.",
+      "Verify exact donor step, increment, frame and applied displacement.",
+      "Ensure complete nodal displacement, nodal damage and Gauss-point history coverage.",
+      "Verify the Case 1 input adaptation with actual input-contract validation and focused synthetic regression tests.",
+      "Verify boundary constraints, reference-node coupling, node labels, element ordering and quadrature indexing.",
+      "Verify that the consistent history activation uses the immutable committed donor history floor, rather than the already-maximized trial history.",
+      "Verify independent residual and Jacobian consistency without changing the registered physical formulation.",
+      "Register exact runtime hashes, forward target, resource limits and a unique single-use local attempt identity.",
+      "Verify that no Case 3 numerical release identity is being reused as new execution authorization."
+    ]
+  },
+  "execution_sequence": [
+    {
+      "stage": "I-A",
+      "operation": "Recover authentic existing donor fields",
+      "priority": "FIRST",
+      "execution_type": "READ_ONLY",
+      "instructions": "Search the authorized existing results for the actual Job1 ODB or previously exported full-state arrays. Extract only the registered donor frame. Hold all later fields out of the forward experiment.",
+      "success": "Complete authenticated donor state obtained without a new physical solver run."
+    },
+    {
+      "stage": "I-B",
+      "operation": "Conditional donor regeneration",
+      "execution_type": "ONE_LOCAL_ABAQUS_SOLVER_RUN_IF_NECESSARY",
+      "instructions": "Only if Stage I-A fails, regenerate one donor using the authenticated historical configuration or a clearly registered new configuration ending at 0.0058 mm. Include complete field-output requests. Use serial Abaqus with the frozen UEL and the existing legitimate local execution route.",
+      "maximum_solver_runs": 1,
+      "maximum_wall_seconds": 1800,
+      "success": "Authentic complete donor fields with verified terminal frame and full execution provenance.",
+      "failure_policy": "Preserve logs and stop. No automatic retry or HPC fallback."
+    },
+    {
+      "stage": "II-A",
+      "operation": "Minimal Case 1 solver adaptation",
+      "execution_type": "OFFLINE_QUALIFICATION",
+      "instructions": "Parameterize only the Case 1-specific numerical input contract, source bindings, boundary reduction, donor identity and target displacement. Reuse the qualified numerical kernel. Verify derivative behavior and repeatability using offline fixtures.",
+      "success": "Exact Case 1 execution manifest and passing focused compatibility qualification."
+    },
+    {
+      "stage": "II-B",
+      "operation": "Strict historical-target recovery",
+      "execution_type": "PART_OF_SINGLE_LOCAL_FORWARD_ATTEMPT",
+      "instructions": "Evaluate the authentic donor at 0.0058 mm using the improved coupled formulation. Recover equilibrium at the same applied displacement if required. Preserve and audit the original donor and all trial-state changes.",
+      "success": "Combined residual at or below 1e-10 on three identical-state evaluations, with independent feasibility and physical checks.",
+      "failure_policy": "Return donor-equilibrium failure evidence. Do not advance to the forward target."
+    },
+    {
+      "stage": "II-C",
+      "operation": "Mechanical predictor",
+      "execution_type": "PART_OF_SINGLE_LOCAL_FORWARD_ATTEMPT",
+      "instructions": "Advance the prescribed displacement to exactly 0.0059 mm. Establish mechanical predictor equilibrium and record the original mechanical, phase-field and projected residual blocks.",
+      "success": "Finite, feasible predictor with documented residual blocks and unchanged committed history semantics."
+    },
+    {
+      "stage": "II-D",
+      "operation": "One bounded C1-A coupled correction experiment",
+      "execution_type": "PART_OF_SINGLE_LOCAL_FORWARD_ATTEMPT",
+      "instructions": "Apply the existing improved coupled solver without speculative new algorithm features. Record actual subproblem entry time, effective available allowance, linear-solver behavior, active-set evolution and every accepted or rejected nonlinear correction.",
+      "success": "Strict coupled equilibrium at 1e-10 with three identical-state evaluations and independent physical audit.",
+      "failure_policy": "Preserve the complete numerical trace. No automatic retry, unregistered displacement cutback, budget increase or alternate numerical candidate."
+    }
+  ],
+  "required_terminal_evidence": {
+    "provenance": [
+      "Actual donor source job and configuration.",
+      "Exact executed deck, frozen UEL, driver and helper hashes.",
+      "Complete immutable donor array hashes.",
+      "Donor step, increment, frame and displacement.",
+      "Unique Case 1 execution and authorization identity."
+    ],
+    "numerical": [
+      "Actual free mechanical and phase-field degrees of freedom.",
+      "Jacobian dimensions and nonzero counts.",
+      "Initial donor residual blocks.",
+      "Historical-target recovery trace.",
+      "Three identical-state donor evaluations.",
+      "Mechanical predictor residual at 0.0059 mm.",
+      "Initial forward combined residual.",
+      "Chronological accepted and rejected corrections.",
+      "Active-set cardinalities and changes.",
+      "Actual forward subproblem entry and effective deadline.",
+      "Completed forward and transpose operator evaluations.",
+      "Available TRF and LSMR termination diagnostics.",
+      "Final combined residual and exact terminal reason.",
+      "Assembly count and measured walltime."
+    ],
+    "physical": [
+      "Donor and target reaction forces.",
+      "Field-wise damage irreversibility.",
+      "Gauss-point history preservation and update.",
+      "Elastic and fracture energy evidence.",
+      "External work where available.",
+      "Maximum and minimum damage.",
+      "Damage distribution and crack-tip position.",
+      "Explicit distinction between equilibrium, crack initiation and forward crack propagation.",
+      "Missing fields explicitly identified rather than synthesized."
+    ]
+  },
+  "comparison_with_case3": {
+    "purpose": "Determine whether the strict nonlinear convergence difficulty is shared across simpler and more complex benchmarks.",
+    "comparison_rules": [
+      "Use consistent residual definitions and scaling.",
+      "Distinguish physical element count from total and free degrees of freedom.",
+      "Compare normalized load increments as well as absolute displacement increments.",
+      "Compare equivalent fracture regimes where possible.",
+      "Do not interpret a pre-propagation Case 1 PASS as proof that active fracture propagation in Case 3 should converge.",
+      "Keep benchmark geometry, constitutive parameters, discretization and loading-control differences explicit."
+    ],
+    "outcome_interpretation": {
+      "case1_strict_forward_PASS": "Evidence that the improved coupled formulation and solver can attain strict equilibrium on at least one simpler benchmark and registered load increment.",
+      "case1_same_stagnation": "Evidence supporting investigation of shared numerical implementation, conditioning, active-set or globalization mechanisms.",
+      "case1_donor_recovery_failure": "A distinct starting-state compatibility or equilibrium problem; not yet evidence about forward propagation.",
+      "case1_forward_equilibrium_without_crack_growth": "Successful numerical equilibrium diagnostic, not a completed fracture propagation demonstration.",
+      "case1_forward_equilibrium_with_verified_crack_growth": "Candidate for subsequent independent acceptance and the first measured F1852 adaptive cycle."
+    }
+  },
+  "subsequent_research_priority": {
+    "after_passing_forward_candidate": "Freeze the accepted candidate and return immediate Decision B evidence. Prepare the first genuinely measured F1852 remesh, displacement/damage/history transfer and same-load re-equilibration after acceptance.",
+    "after_TRF_failure": "Compare the measured Case 1 failure with Case 3. If both are dominated by the shared TRF-first computation, prioritize a separately qualified PDAS-first strategy.",
+    "after_no_growth_equilibrium": "Register a subsequent physically meaningful load target for independent review. Do not repeatedly count pre-propagation equilibria as fracture-growth milestones.",
+    "additional_candidates": "C1-B and C1-C remain proposals only. Neither is authorized for execution under this response.",
+    "case3_lane": "Preserve HPCAK WAIT status and its unresolved deployment authority blocker. No change to Case 3 execution permission."
+  },
+  "next_instruction_to_antigravity": "Proceed with the conditionally approved local Case 1 investigation. Correct the immutable evidence reference to fa478bfd8dc9edbf63f770c492ef2c23c69b6d1d and reconcile the canonical policy publication discrepancy through the existing authenticated transaction route. Within a maximum of 1200 seconds of offline preparation, recover the actual Job1 donor configuration and authentic complete donor fields if available. The inspected F1768 deck ends at 0.0100 mm and requests nodal U/RF only at N_RP; do not assume that it reproduces the reported 0.0058 mm historical Job1 or supplies all required nodal fields. If the original donor fields cannot be recovered, one separately identified local serial Abaqus donor-generation run is conditionally approved, maximum 1800 seconds, using the frozen UEL, qualified input configuration and complete field-output requests. Record it as a new physical run rather than read-only extraction. Prepare the minimal Case 1 input-contract adaptation of the improved numerical solver, preserving the original residual, consistent history-floor activation, Jacobian, active-set treatment and thresholds. Verify the Case 1 boundary reduction and exact runtime identities. Once all mandatory preconditions and legitimate local execution authorization pass, perform exactly one local C1-A strict forward experiment, maximum 1800 seconds and 2000 assemblies, recovering the donor equilibrium at 0.0058 mm before advancing to 0.0059 mm. Require three identical-state evaluations at the unchanged 1e-10 coupled tolerance, preserve full numerical and physical evidence, and return a Decision B handoff on the first terminal outcome. Do not require another broad infrastructure review merely to repeat already-satisfied preconditions. If a precondition fails, stop before physical execution and report its exact blocker. No new PBS submission, automatic retry, alternate numerical candidate, Case 3 gate bypass, remeshing, tolerance relaxation or modification of protected historical results is authorized. Prioritize a genuine numerical result over additional documentation or architecture development.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the existing improved coupled Newton formulation can recover strict donor equilibrium and converge at a finite forward displacement increment on the simpler Case 1 benchmark, and whether its numerical behavior differs from the Case 3 stagnation mechanism.",
+    "expected_numerical_result": "One authenticated local Case 1 terminal diagnostic with complete donor provenance, strict same-load equilibrium evidence, mechanical predictor residual, chronological coupled correction history, actual controlling solver limitation and independently reviewable evidence of whether the 1e-10 forward equilibrium criterion and physical crack-growth requirements are satisfied.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_limits": {
+    "maximum_offline_preparation_seconds": 1200,
+    "maximum_new_local_Abaqus_solver_runs": 1,
+    "maximum_local_Abaqus_solver_CPUs": 1,
+    "maximum_local_Abaqus_solver_wall_seconds": 1800,
+    "maximum_local_forward_attempts": 1,
+    "maximum_local_forward_attempt_wall_seconds": 1800,
+    "maximum_local_forward_attempt_assemblies": 2000,
+    "new_PBS_submissions": 0,
+    "automatic_retries": false,
+    "additional_remeshing": false,
+    "additional_numerical_variants": false,
+    "production_execution_control_changes": false,
+    "frozen_UEL_changes": false,
+    "H15_consistent_history_semantics_changes": false,
+    "acceptance_threshold_changes": false,
+    "protected_job_1424916_changes": false,
+    "historical_result_changes": false,
+    "Method_A_changes": false,
+    "Case3_execution_permission_changes": false
+  },
+  "review_limitations": "The uploaded transaction, actual evidence-containing commit, donor compatibility record, relevant original deck sections and existing coupled solver input/release configuration were independently inspected. The historical Case 1 donor state JSON, original ODB, full donor arrays, actual executed Job1 deck, local Abaqus availability and original residual evidence were not independently verified. The proposed Case 1 driver has not yet been implemented or qualified. The unique attempt name, offline preparation limit and separate conditional donor-generation wall limit are reviewer-selected operational bounds. No simulation, extraction, source modification or scheduler operation was performed during this review.",
+  "completion_statement": "Conditional Decision A approval is granted for the bounded local Case 1 donor recovery and single strict forward-convergence diagnostic. This is the preferred immediate numerical investigation alongside the preserved Case 3 lane. Scientific acceptance requires actual terminal evidence. The Method C master goal remains OPEN."
+}
