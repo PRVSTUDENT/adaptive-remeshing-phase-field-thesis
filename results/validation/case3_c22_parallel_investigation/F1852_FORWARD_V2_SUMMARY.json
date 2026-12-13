@@ -1,0 +1,9 @@
+{
+  "record": "F1852_FORWARD_V2_SUMMARY",
+  "executor_model": "muse-ember-1.1",
+  "authority": "HND-F1852-FORWARD-20261213-001 DIAGNOSE (CASE3_F1852_BOUNDARY_RECONCILIATION_AND_CORRECTED_FORWARD_00505_V2)",
+  "preflight": {"recovered_sets": {"N_LOWER_HOLE": 26, "N_UPPER_HOLE": 24, "N_RP": 1}, "reproduction": {"mech": 5.9105281433047274e-15, "phase": 6.09575847123277e-07, "rf2": 3.8879276459581447, "gate": "PASS EXACT (force rel diff 0.0)"}, "forward_start_sha256": "3B9A1A9A0C353C19B17714B9F6383FD68C0B1A962D6AB399D33CD44CDF0602C1 (unchanged: floors independent of sets)"},
+  "forward": {"status": "FAIL_RESOURCE_LIMIT ASM (400 exhausted, no PASS recorded)", "counters": {"asm": 400, "solves": 394, "phase_iters": 294}, "front_fixed_metric_mm": {"start": 10.259440175, "final_at_exhaustion_last_iterate": 11.25707005, "note": "front computed on last iterate at budget stop (not a converged state); +1.0mm apparent advance is NOT a qualified result"}},
+  "interpretation": "Under correct BC sets the staggered forward to 0.0505 does not converge within 400 assemblies (vs V1's spurious PASS under wrong sets). V1 forward terminal remains diagnostic-only per reviewer. No advance from any forward terminal. Next direction requires reviewer guidance (e.g. smaller sub-increment with fresh envelope, or second transition).",
+  "pbs": 0, "master_goal_status": "OPEN"
+}

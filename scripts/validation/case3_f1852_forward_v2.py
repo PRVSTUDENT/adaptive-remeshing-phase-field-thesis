@@ -65,37 +65,31 @@ for conn in list(recv_quads.values())+list(recv_tris.values()):
     for i in range(m):
         a,b=int(conn[i]),int(conn[(i+1)%m]); edges.add((min(a,b),max(a,b)))
 def recover_set(sname):
-    members=set(int(n) for n in mr_donor["nsets"].get(sname,[]))
+    # Inheritance: new midpoint node c=(a+b)/2 inherits set iff BOTH parents
+    # a,b in set (remesher lines 371-377). Parents need not be a receiver edge
+    # after refinement, so test coordinate-midpoint pairs directly (tol 1e-9).
+    members=set(int(n) for n in mr_donor["nsets"].get(sname,[]) if int(n) in recv_nodes)
+    new_nids=[n for n in recv_nodes if n not in members]
     changed=True
     while changed:
         changed=False
-        for (a,b) in edges:
-            if a in members and b in members: continue
-            # find midpoint node of edge (a,b) if exists in receiver mesh
-            # candidate: node c with coords = midpoint(a,b)
-            xa,ya=recv_nodes[a]; xb,yb=recv_nodes[b]; mx,my=0.5*(xa+xb),0.5*(ya+yb)
-            # midpoint node label: search via coord match (build once outside - here linear via dict cache)
-            c=COORD2NID.get((round(mx,12),round(my,12)))
-            if c is not None and c not in members:
-                # c is midpoint of (a,b): if both endpoints in set, c inherits; if exactly the pair (a,b) are its parents.
-                # Only add if a,b are the edge endpoints AND c midpoint of that edge AND edge is a receiver edge whose midpoint node exists but is NOT itself an endpoint... 
-                # Inheritance rule: c added iff BOTH parents in set. Parents are edge endpoints (a,b).
-                if a in members and b in members:
-                    members.add(c); changed=True
-                # also case: c is endpoint pair member via other edge handled in other iterations
-            # Symmetric: if c in members is false but a is midpoint of (c,b)... handled when iterating edge (c,b) if that edge exists in receiver mesh (it does after refinement)
-        # second closure direction: for each non-member node c that is midpoint of ANY receiver edge (x,y) with both in set
-        for (a,b) in edges:
-            xa,ya=recv_nodes[a]; xb,yb=recv_nodes[b]; mx,my=0.5*(xa+xb),0.5*(ya+yb)
-            c=COORD2NID.get((round(mx,12),round(my,12)))
-            if c is not None and a in members and b in members and c not in members:
-                # ensure c lies strictly between (not equal a or b)
-                if c!=a and c!=b:
-                    members.add(c); changed=True
+        mem_list=sorted(members)
+        for c in list(new_nids):
+            if c in members: continue
+            cx,cy=float(recv_nodes[c][0]),float(recv_nodes[c][1])
+            found=False
+            for a in mem_list:
+                ax,ay=float(recv_nodes[a][0]),float(recv_nodes[a][1])
+                bx,by=2*cx-ax,2*cy-ay
+                b=COORD2NID.get((round(bx,9),round(by,9)))
+                if b is not None and b in members and b!=a:
+                    found=True; break
+            if found:
+                members.add(c); changed=True
     return sorted(members)
 COORD2NID={}
 for nid,xy in recv_nodes.items():
-    COORD2NID[(round(float(xy[0]),12),round(float(xy[1]),12))]=int(nid)
+    COORD2NID[(round(float(xy[0]),9),round(float(xy[1]),9))]=int(nid)
 nsets_r={}
 for sname in ("N_LOWER_HOLE","N_UPPER_HOLE","N_RP"):
     rec=recover_set(sname) if sname!="N_RP" else [int(n) for n in mr_donor["nsets"].get("N_RP",[]) if int(n) in recv_nodes]
