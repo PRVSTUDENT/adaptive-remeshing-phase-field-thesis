@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#PBS -N M1_OP053_STAGE_C
+#PBS -q entry_imfdfkmq
+#PBS -l nodes=1:ppn=8
+#PBS -l mem=32gb
+#PBS -l walltime=4:00:00
+#PBS -m abe
+set -eo pipefail
+source /etc/profile.d/lmod.sh
+module --ignore_cache load python/gcc/11.4.0/3.11.7
+cd /scratch9/pr21vyci/runs/mode1_op053_stagec_prod002
+mkdir -p output
+export PYTHONPATH="/scratch9/pr21vyci/runs/mode1_op053_stagec_prod002:${PYTHONPATH:-}"
+export MODE1_INPUT_DIR=/scratch9/pr21vyci/runs/mode1_op053_stagec_prod002/inputs
+export MODE1_OUTPUT_DIR=/scratch9/pr21vyci/runs/mode1_op053_stagec_prod002/output
+export MODE1_EXPERIMENTAL_TOLERANCE=1
+export OP053_VARIANT_SEMI=1
+export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MODE1_STAGE_C_RELEASE_031=OP053_AUTHENTICATED_RELEASE MODE1_REVIEW_HANDOFF_ID=HND-PREP-PARALLEL-ORCH-HPCA-20261213-001
+python3 diagnose_1427568_consistent_coupled_newton.py
