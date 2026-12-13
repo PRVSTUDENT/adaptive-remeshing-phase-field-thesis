@@ -1,0 +1,36 @@
+{
+  "record": "C1_DONOR_AND_COMPATIBILITY",
+  "task_id": "METHOD_C_CASE1_STRICT_CONVERGENCE_V1",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "isolation": "worktree Adaptive-remeshing-case1 branch case1-strict-convergence-v1 @13b960c58 (prep tip incl budget600+progress+StageC adapter offline). Case3 prep/active untouched.",
+  "benchmark_verified": {
+    "source_deck": "models/pandey_kumar_mode1/237_f1768_case1_donor/PK_F1768_CASE_1_COARSE_COUPLED.inp",
+    "material_line": "l0=0.0075, Gc=0.0027 kN/mm, E=210.0 GPa, nu=0.30, k_res=1e-7 (deck lines 11772+)",
+    "steps": "Step-1 N_RP u2=0.0050; Step-2 u2=0.0100 (original donor deck)",
+    "geometry": "1x1mm, slit 0..0.5 at y=0.5, tip (0.5,0.5) per orchestrator header + deck nodes (2906 elems/2988 nodes coarse)",
+    "frozen_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "donor_candidate": {
+    "job": "PK_METHOD_C_CASE1_COARSE_JOB1 (local_windows_full_run, CONVERGED_TO_TARGET)",
+    "terminal_u2_mm": 0.0058,
+    "peak_rf2_kn": 0.765856,
+    "tip": [0.5, 0.5],
+    "max_damage": 0.140479,
+    "mesh": "2906 elements / 2988 nodes",
+    "state_evidence": "PK_METHOD_C_CASE1_COARSE_JOB1_state.json (summary: rf2/u2/damage/gp counts); .dat/.sta retained",
+    "missing": "No .odb/.npz nodal+GP fields retained locally (MISSING). Orchestrator extracts via odbAccess during run; donor fields must be recovered by ONE authorized local Abaqus extraction run of the existing Job1 deck (no new simulation) OR HPC if local unavailable - Decision A requested.",
+    "suitability": "Pre-peak, pre-propagation (tip at notch, damage 0.14): ideal Level-1 donor; forward increment to 0.0059mm (+0.0001) is first propagation increment (cycle1 in campaign reached tip 0.506/dmg 0.868 at +0.000517) - physically meaningful, not vanishing."
+  },
+  "compatibility": {
+    "helper": "reduced_space_pdas_newton.py general (1 case3 token), includes PDAS/semismooth/staggered flags, Schur, sparse-direct, 600s-budget driver config is in driver",
+    "driver": "diagnose_1427568_consistent_coupled_newton.py Case3-bound input contract (38 tokens; evidence dir + 5 named Case3 JSON/NPZ inputs; immutable hash map Case3-specific). Reuse path: MODE1_INPUT_DIR override exists but filenames/hashes differ -> Case1 driver variant needed (generalize input contract only, solver core unchanged). Offline preparation item, no solver redesign.",
+    "candidates": "C1-A existing coupled Newton (budget600+progress); C1-B semismooth/PDAS (flags present; PDAS-first ordering NOT qualified - TRF primary still runs first per Case3 evidence); C1-C staggered (flag present, cadence variant). Distinct execution via env flags; shared TRF-first cost noted."
+  },
+  "proposed_experiment": {
+    "phaseI": "Extract donor fields (u/d/H15 nodal+GP) from Job1 ODB at terminal frame (u2=0.0058) via existing orchestrator extraction; verify hashes, zero-healing vs summary max_damage.",
+    "phaseII": "Case1 driver variant (input-contract generalization only): historical recovery x3 repeats at 0.0058 (expect ~1e-10 combined as in campaign CONVERGED), mechanical predictor to 0.0059, coupled correction C1-A first (smallest), record residuals/trace/asm/time. Local-first (2906-elem mesh ~3.4x smaller than Case3 11792-dof).",
+    "resources": "Local workstation, <=1800s, <=2000 assemblies, serial; Abaqus extraction 1 run; zero PBS requested. HPC only if local extraction unavailable (separate approval).",
+    "gate": "Local execution via existing local wrapper pattern; Case3 StageC adapter deployment blocker NOT bypassed (no HPC gate use)."
+  },
+  "master_goal_status": "OPEN (Case3) + new Case1 task proposed"
+}

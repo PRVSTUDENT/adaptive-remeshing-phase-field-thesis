@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C1-STRICT-DECISIONA-20261213-001",
+  "task_id": "METHOD_C_CASE1_STRICT_CONVERGENCE_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision A: Case 1 strict convergence Phase I+II (donor extraction + first forward increment)",
+  "commit_sha": "13b960c5884634a7bdc9a5c6f021324d0a8e6f5b",
+  "branch": "case1-strict-convergence-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer in Case1 worktree.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Does strict 1e-10 coupled convergence hold on Case1 (2906-elem) at first propagation increment, or is Case3 stagnation benchmark-specific?",
+    "expected_numerical_result": "Permission for local PhaseI extraction + PhaseII C1-A attempt (historical x3 + predictor to u2=0.0059 + coupled correction), <=1800s/<=2000 asm, zero PBS.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/13b960c5884634a7bdc9a5c6f021324d0a8e6f5b/project_coordination/case1_strict_convergence/C1_DONOR_AND_COMPATIBILITY_RECORD.json", "repository_path": "project_coordination/case1_strict_convergence/C1_DONOR_AND_COMPATIBILITY_RECORD.json"}
+  ],
+  "prior_review": "Case3 chain through HPCAK WAIT (deployment authority blocker, STOP respected for Case3). New Case1 task per owner directive 2026-12-13; Case3 untouched in parallel.",
+  "results": "Isolated Case1 worktree @13b960c58. Benchmark verified vs deck (l0 0.0075/Gc 0.0027/E210/nu0.3, steps 0.0050/0.0100). Donor: coarse Job1 CONVERGED terminal u2=0.0058, peak RF2 0.7659kN, tip at notch, dmax 0.140 - pre-propagation. Donor field files (ODB/NPZ) MISSING locally; extraction via existing orchestrator requested. Driver Case3-bound input contract identified (helper general); Case1 variant = input-contract generalization only. Proposal: local PhaseI extraction (1 Abaqus run of existing deck) + PhaseII C1-A to u2=0.0059, <=1800s, zero PBS, gate not bypassed. Request Decision A. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision A: approve/reject/insufficient for Case1 PhaseI+II local experiment as scoped. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}
