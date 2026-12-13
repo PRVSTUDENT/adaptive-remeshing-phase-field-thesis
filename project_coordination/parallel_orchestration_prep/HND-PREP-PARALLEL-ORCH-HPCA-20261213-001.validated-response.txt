@@ -1,0 +1,518 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCA-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": {
+    "overall_assessment": "APPROVE the transition from sequential local-only solver experimentation to a bounded concurrent HPC campaign involving scientifically distinct numerical variants. Approve the required controller reconciliation and conditional execution of up to four independent Python HPC jobs.",
+    "strategic_rationale": "Repeated RELEASE10 variants reportedly retain the approximately 3.7e-7 to 3.8e-7 forward residual plateau. Continuing to investigate one numerical hypothesis at a time is no longer an efficient use of the remaining research period. Concurrent investigation of genuinely different nonlinear solution strategies is justified.",
+    "priority": "Prioritize V-SEMI and V-STAG, followed by V-GLOB. V-SCHUR is conditional on demonstrating a meaningful distinction from the existing RELEASE10N experiment.",
+    "current_operation": "Preserve RELEASE10N without interruption, duplication, identity changes or consumption of its existing reservation.",
+    "acceptance_rule": "Every accepted forward load step and every post-remesh fixed-load re-equilibration must satisfy the unchanged experimental coupled residual threshold of 1e-10 together with all existing independent physical and numerical acceptance checks.",
+    "commit_reference_correction": "The supplied commit 9cf027951 resolves to 9cf0279516d0e928212caca1aaeb04112b2a277c and does not contain the HPC proposal. The requested proposal returned HTTP 404 at both abbreviated and full supplied commit references. However, the named branch was independently resolved to e4d96a7bb07e1105713a75ff7684f56009118ab8, which explicitly introduces the requested proposal and corresponding handoff draft. The proposal was successfully retrieved and inspected at that immutable full commit. This approval is explicitly based on that recovered proposal, subject to authenticated owner-side transaction binding reconciliation before execution.",
+    "resource_correction": "The proposed simultaneous allocation totals 48 CPUs and 160 GB RAM, not the stated 144 GB RAM. This arithmetic error must be corrected before scheduler resource reconciliation.",
+    "review_limitations": "The recovered commit-pinned proposal and RELEASE10N qualification record were directly inspected. Raw artifact SHA256 values were not independently recomputed. Live scheduler availability, storage health, actual cluster scaling, current RELEASE10N runtime and the complete R10I/J/M numerical traces were not independently verified.",
+    "deadline": "2026-12-15",
+    "scientific_acceptance": "NOT_REQUESTED",
+    "master_completion": "NOT_REQUESTED"
+  },
+  "decision_separation": {
+    "(A)": {
+      "category": "Experiment permission",
+      "status": "APPROVE",
+      "controller_reconciliation_authorized": true,
+      "concurrent_variant_preparation_authorized": true,
+      "dedicated_variant_qualification_authorized": true,
+      "conditional_hpc_execution_authorized": true,
+      "maximum_additional_pbs_submissions": 4,
+      "maximum_physical_attempts_per_variant": 1,
+      "maximum_new_abaqus_invocations": 0,
+      "automatic_retry_authorized": false,
+      "execution_preconditions": [
+        "Reconcile the incorrect proposal commit binding through the authenticated transaction mechanism.",
+        "Correct the aggregate memory calculation.",
+        "Qualify each variant independently.",
+        "Demonstrate scientific distinction between concurrent experiments.",
+        "Verify live HPC resources and applicable institutional resource restrictions.",
+        "Bind exact source, input, release and attempt identities.",
+        "Pass all existing prelaunch controller checks."
+      ]
+    },
+    "(B)": {
+      "category": "Scientific acceptance",
+      "status": "NOT_REQUESTED",
+      "future_variant_results_accepted": false,
+      "forward_equilibrium_established": false,
+      "forward_crack_propagation_established": false
+    },
+    "(C)": {
+      "category": "Master goal completion",
+      "status": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "completion_authorized": false
+    }
+  },
+  "evidence": [
+    {
+      "artifact": "HPC_CONCURRENT_VARIANTS_DECISIONA_20261213.json",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "requested_commit": "9cf0279516d0e928212caca1aaeb04112b2a277c",
+      "requested_commit_retrieval": "HTTP_404",
+      "actual_verified_commit": "e4d96a7bb07e1105713a75ff7684f56009118ab8",
+      "verified_url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/e4d96a7bb07e1105713a75ff7684f56009118ab8/project_coordination/parallel_orchestration_prep/HPC_CONCURRENT_VARIANTS_DECISIONA_20261213.json",
+      "observations": {
+        "requested_variants": [
+          "V-SCHUR",
+          "V-SEMI",
+          "V-STAG",
+          "V-GLOB"
+        ],
+        "requested_pbs_submissions": 4,
+        "requested_total_cpus": 48,
+        "reported_total_memory_gb": 144,
+        "correct_total_memory_gb": 160,
+        "cumulative_pbs_accounting": 138,
+        "cumulative_pbs_cap": null,
+        "abaqus_uel_execution": "SERIAL_ONLY",
+        "qualification_required_per_variant": true
+      }
+    },
+    {
+      "artifact": "OP053_RELEASE10N_QUALIFICATION_RESULT_20261212.json",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "commit": "9cf0279516d0e928212caca1aaeb04112b2a277c",
+      "verified_url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9cf0279516d0e928212caca1aaeb04112b2a277c/project_coordination/parallel_orchestration_prep/OP053_RELEASE10N_QUALIFICATION_RESULT_20261212.json",
+      "observations": {
+        "numerical_package_commit": "8ad6a885d1ac01a46236f75113d7b06bb57bbe0a",
+        "qualification_result": "42 passed in 5.11s",
+        "exit_code": 0,
+        "qualification_invocations_consumed": 1,
+        "schur_dense_equivalence_reported": true,
+        "prelaunch_checks_reported": "15/15 PASS",
+        "additional_pbs": 0,
+        "additional_abaqus": 0
+      },
+      "limitation": "The qualification record establishes reported qualification success, not physical forward convergence. The current physical attempt terminal result was not inspected."
+    },
+    {
+      "artifact": "R10I/J/M convergence comparison",
+      "verification_status": "REPORTED_ONLY",
+      "observations": {
+        "residual_plateau": "Approximately 3.7e-7 to 3.8e-7",
+        "sparse_direct_comparison": "Reported identical plateau",
+        "exact_line_search": "Reported similar plateau with fewer corrections but approximately three times more assemblies per correction",
+        "median_accepted_alpha": 0.0125,
+        "active_set_switching": "Hypothesized mechanism"
+      },
+      "limitation": "These reported findings justify alternative numerical experiments but do not universally exclude linear conditioning, globalization, Jacobian consistency or physical instability as contributing mechanisms."
+    },
+    {
+      "artifact": "Live HPC environment",
+      "verification_status": "REPORTED_ONLY",
+      "observations": {
+        "login_host": "mlogin01",
+        "queue": "entry_imfdfkmq",
+        "queue_reported_empty": true,
+        "scratch_reported_free_tb": 8.5,
+        "python_version": "3.11.7",
+        "numpy_version": "2.4.4",
+        "scipy_version": "1.17.1",
+        "abaqus_module": "abaqus2023"
+      },
+      "required_action": "Refresh live resource, storage and scheduler checks before submissions."
+    }
+  ],
+  "per_variant_decisions": [
+    {
+      "variant_id": "V-SEMI",
+      "decision": "APPROVE",
+      "priority": 1,
+      "execution_permission": "CONDITIONAL",
+      "scientific_hypothesis": "A consistent generalized Jacobian of the original nonsmooth projection/complementarity system may resolve active-branch inconsistency that the current PDAS and projected Gauss-Newton iterations fail to overcome.",
+      "rationale": "This variant directly investigates the most plausible unresolved mathematical mechanism suggested by the reported phase-stationarity and projection residual plateau.",
+      "implementation_requirements": [
+        "Derive the semismooth residual and generalized Jacobian from the exact registered constrained equations.",
+        "Preserve the original solution set and all displacement-phase coupling terms.",
+        "Verify lower-bound, upper-bound, interior and degenerate complementarity cases.",
+        "Explicitly distinguish the implementation from the existing PDAS method, which may itself already represent a form of semismooth Newton iteration.",
+        "Test derivative consistency within stable active sets and appropriate generalized derivatives at switching points.",
+        "Record active-set churn, repeated active-set patterns, complementarity violations and actual versus predicted residual reduction."
+      ],
+      "resource_limits": {
+        "maximum_pbs_submissions": 1,
+        "cpu_allocation_maximum": 8,
+        "memory_gb_maximum": 32,
+        "scheduler_walltime_hours_maximum": 4,
+        "qualification_executions_maximum": 1,
+        "qualification_walltime_seconds_maximum": 300,
+        "physical_attempts_maximum": 1,
+        "physical_assembly_calls_maximum": 2000,
+        "physical_walltime_seconds_maximum": 14400,
+        "abaqus_invocations": 0
+      },
+      "cpu_condition": "Use the smallest justified allocation. Up to 8 CPUs only where measured kernel scalability or an explicitly bounded scalability diagnostic supports it.",
+      "qualification_gate": "Dedicated qualification PASS followed by authenticated prelaunch PASS.",
+      "numerical_success_gate": "Original full coupled residual <=1e-10 and all unchanged repeatability, feasibility, history and physical audits."
+    },
+    {
+      "variant_id": "V-STAG",
+      "decision": "APPROVE",
+      "priority": 2,
+      "execution_permission": "CONDITIONAL",
+      "scientific_hypothesis": "A constrained staggered or nonlinear block Gauss-Seidel iteration with controlled acceleration may provide a more robust route to the same coupled equilibrium than the repeatedly stagnating monolithic direction.",
+      "rationale": "This is a substantially different nonlinear iteration strategy and therefore represents a valuable independent research investigation rather than another linear solver substitution.",
+      "implementation_requirements": [
+        "Preserve the exact mechanical and phase residual equations and H15 history semantics.",
+        "Solve mechanical and constrained phase subproblems consistently.",
+        "Do not replace the registered history-field equations with an inequivalent energy-minimization problem.",
+        "Treat the method as a nonlinear block iteration unless an equivalent variational formulation is demonstrated.",
+        "Use acceleration only with safeguards preserving feasibility and the original full residual acceptance condition.",
+        "Prevent irreversible history updates during rejected trial iterations.",
+        "Evaluate the original complete coupled residual after accepted outer iterations.",
+        "Record mechanical and phase subproblem residuals, outer iterations, acceleration acceptance and history consistency."
+      ],
+      "resource_limits": {
+        "maximum_pbs_submissions": 1,
+        "cpu_allocation_maximum": 16,
+        "memory_gb_maximum": 48,
+        "scheduler_walltime_hours_maximum": 6,
+        "qualification_executions_maximum": 1,
+        "qualification_walltime_seconds_maximum": 300,
+        "physical_attempts_maximum": 1,
+        "physical_assembly_calls_maximum": 2000,
+        "physical_walltime_seconds_maximum": 21600,
+        "abaqus_invocations": 0
+      },
+      "cpu_condition": "Do not allocate 16 CPUs merely because the staggered method contains two coupled subproblems. Their dependencies are sequential unless a technically qualified parallel algorithm is implemented.",
+      "qualification_gate": "Dedicated qualification must establish fixed-point equivalence, bound preservation, history preservation and acceleration safeguards.",
+      "numerical_success_gate": "Original full coupled residual <=1e-10. Convergence of the separate subproblems alone is insufficient."
+    },
+    {
+      "variant_id": "V-GLOB",
+      "decision": "APPROVE",
+      "priority": 3,
+      "execution_permission": "CONDITIONAL",
+      "scientific_hypothesis": "A different trust-region or active-set stabilization strategy may overcome the small accepted-step regime and poor nonlinear model agreement without changing the registered equilibrium problem.",
+      "rationale": "Exact line search reportedly did not eliminate the plateau. Therefore, this variant must investigate genuinely different direction-globalization interaction, not merely perform additional scalar step-length searches.",
+      "implementation_requirements": [
+        "Document the precise nonlinear globalization or active-set stabilization modification.",
+        "Preserve the original residual equations, admissible set, history semantics, physical validator and numerical acceptance thresholds.",
+        "Retain the existing true-slope Armijo and feasibility safeguards unless a separately reviewed mathematically justified replacement is required.",
+        "Do not introduce a permanent artificial viscosity, penalty modification or relaxed irreversibility constraint.",
+        "If transient regularization is used internally, demonstrate that the final accepted state satisfies the original unregularized equations.",
+        "Record trust-region radius, predicted and actual merit reduction, active-set changes, rejected steps and safeguard activations."
+      ],
+      "resource_limits": {
+        "maximum_pbs_submissions": 1,
+        "cpu_allocation_maximum": 16,
+        "memory_gb_maximum": 48,
+        "scheduler_walltime_hours_maximum": 6,
+        "qualification_executions_maximum": 1,
+        "qualification_walltime_seconds_maximum": 300,
+        "physical_attempts_maximum": 1,
+        "physical_assembly_calls_maximum": 2000,
+        "physical_walltime_seconds_maximum": 21600,
+        "abaqus_invocations": 0
+      },
+      "cpu_condition": "Multicore allocation requires measured benefit for the actual computational kernels used by this variant.",
+      "qualification_gate": "Dedicated qualification must establish valid globalization behavior, feasibility, rollback and fail-closed handling.",
+      "numerical_success_gate": "Original full coupled residual <=1e-10 with unchanged independent physical validation."
+    },
+    {
+      "variant_id": "V-SCHUR",
+      "decision": "APPROVE",
+      "priority": 4,
+      "execution_permission": "CONDITIONAL_NON_DUPLICATE_ONLY",
+      "scientific_hypothesis": "A block-aware coupled correction may improve convergence if it materially changes the nonlinear direction model or resolves demonstrated inaccuracies in the existing reduced direction.",
+      "rationale": "Schur-complement elimination and block preconditioning are mathematically legitimate. However, exact block elimination of an unchanged linearized system normally produces the same Newton correction as an accurate direct solution of that system. Therefore, Schur factorization alone is not evidence of a new nonlinear convergence mechanism.",
+      "implementation_requirements": [
+        "Preserve the running RELEASE10N operation.",
+        "Inspect RELEASE10N direction mathematics and terminal evidence before launching a potentially overlapping HPC physical experiment.",
+        "Demonstrate how V-SCHUR differs mathematically from RELEASE10N and R10J.",
+        "If V-SCHUR produces the same correction direction as RELEASE10N, skip its HPC physical submission.",
+        "If the proposed experiment is only a linear solver performance comparison, classify it accordingly and do not claim a new convergence mechanism.",
+        "Verify Schur and dense reference equivalence on manufactured systems where equivalence is intended.",
+        "Retain coupled Jacobian contributions and measure full-residual descent."
+      ],
+      "resource_limits": {
+        "maximum_pbs_submissions": 1,
+        "cpu_allocation_maximum": 8,
+        "memory_gb_maximum": 32,
+        "scheduler_walltime_hours_maximum": 4,
+        "qualification_executions_maximum": 1,
+        "qualification_walltime_seconds_maximum": 300,
+        "physical_attempts_maximum": 1,
+        "physical_assembly_calls_maximum": 2000,
+        "physical_walltime_seconds_maximum": 14400,
+        "abaqus_invocations": 0
+      },
+      "qualification_gate": "Dedicated qualification PASS, authenticated prelaunch PASS and documented non-duplication PASS.",
+      "numerical_success_gate": "Original full coupled residual <=1e-10 and unchanged physical acceptance.",
+      "skip_condition": "RELEASE10N already tests the same mathematical direction or establishes the same nonpassing behavior without a distinct V-SCHUR hypothesis."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "MAJOR",
+      "title": "Incorrect proposal commit reference",
+      "finding": "The proposal is absent from the requested commit but directly retrievable from the independently resolved immutable commit e4d96a7bb07e1105713a75ff7684f56009118ab8.",
+      "status": "EVIDENCE_RECOVERED_BINDING_RECONCILIATION_REQUIRED",
+      "required_action": "Preserve the published request and transaction hashes unchanged. Record the corrected proposal identity explicitly in the authenticated reconciliation record. If the controller cannot securely bind this correction to the original transaction, issue a corrected fresh handoff rather than bypassing identity checks."
+    },
+    {
+      "id": "F02",
+      "severity": "MAJOR",
+      "title": "Incorrect aggregate memory calculation",
+      "finding": "32 + 32 + 48 + 48 equals 160 GB, not 144 GB.",
+      "required_action": "Correct simultaneous resource accounting before scheduler submissions. Verify actual admitted aggregate and per-job memory against available resources."
+    },
+    {
+      "id": "F03",
+      "severity": "MAJOR",
+      "title": "Potential V-SCHUR duplication of RELEASE10N",
+      "finding": "RELEASE10N already has a reported Schur-equivalence qualification PASS. An HPC repetition of the same direction is unlikely to advance the convergence investigation.",
+      "required_action": "Require an explicit non-duplication and mathematical-distinction check. Do not consume a PBS submission for an unchanged algorithm merely because it runs on HPC."
+    },
+    {
+      "id": "F04",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "title": "Active-set cycling remains a hypothesis",
+      "finding": "The reported residual plateau and small accepted step lengths motivate a consistent semismooth treatment, but they do not prove active-set cycling as the exclusive root cause.",
+      "required_action": "Measure active-set transitions, repeated patterns, complementarity signs, directional derivatives, nonlinear model agreement and coupling effects."
+    },
+    {
+      "id": "F05",
+      "severity": "MAJOR",
+      "title": "Concurrent Python adapter not yet qualified",
+      "finding": "The proposal reports that the existing Python coupled-Newton adapter remains restricted to one job and one CPU. Concurrent execution therefore requires explicit controller reconciliation.",
+      "required_action": "Qualify the resource-aware concurrent adapter while preserving all authentication, unique reservation, failure isolation and once-only accounting requirements."
+    },
+    {
+      "id": "F06",
+      "severity": "MAJOR",
+      "title": "Multicore benefit is not demonstrated",
+      "finding": "The requested 8- and 16-CPU allocations are proposed, not benchmarked. SciPy sparse solvers and Python assembly may remain effectively serial.",
+      "required_action": "Measure actual CPU utilization, thread behavior, walltime and numerical reproducibility. Use the smallest technically justified CPU allocation. Do not globally remove thread restrictions without establishing numerical and implementation safety."
+    },
+    {
+      "id": "F07",
+      "severity": "MAJOR",
+      "title": "Preserve exact mathematical equivalence",
+      "finding": "Semismooth, staggered and globalization variants can inadvertently solve different nonlinear or variational problems.",
+      "required_action": "Require every variant to pass the unchanged original full-system validator. Do not accept reduced residuals, separate subproblem convergence or modified merit functions as substitutes."
+    },
+    {
+      "id": "F08",
+      "severity": "MAJOR",
+      "title": "Experimental equilibrium is not production restart validation",
+      "finding": "Reaching 1e-10 does not by itself establish a valid Abaqus restart checkpoint, physical crack growth or successful state transfer.",
+      "required_action": "Retain numerical acceptance, physical acceptance, restart eligibility and adaptive-cycle completion as separate gates."
+    },
+    {
+      "id": "F09",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "title": "Possible loss of equilibrium-path stability",
+      "finding": "The persistent inability to reach the prescribed forward target may involve nonlinear algorithmic limitations, constraint degeneracy, or loss of stability along the selected displacement-controlled branch.",
+      "required_action": "If scientifically distinct variants all fail, inspect available tangent stability and branch-existence evidence before authorizing further solver modifications or increment reductions."
+    },
+    {
+      "id": "F10",
+      "severity": "MINOR",
+      "title": "Scientific workload must remain demonstration-first",
+      "finding": "The December 15 deadline does not justify expanding the campaign into unrestricted solver optimization.",
+      "required_action": "Once a validated forward equilibrium is obtained, prioritize restart validation and repeated adaptive remesh-transfer-continuation cycles over further performance tuning."
+    }
+  ],
+  "controller_reconciliation": {
+    "decision": "APPROVE",
+    "preparation_walltime_seconds_maximum": 1800,
+    "authorized_scope": [
+      "Reconcile the corrected proposal commit identity.",
+      "Enable resource-aware concurrent execution for the Python coupled-Newton adapter.",
+      "Retain existing authenticated execution entrypoint scripts/hpc/Invoke-Mode1Execution.ps1.",
+      "Support independently admitted resource requests for each named variant.",
+      "Use unique release identities, attempt identities, scheduler reservations, scratch directories, logs and output paths.",
+      "Ensure atomic once-only PBS accounting under concurrent submission.",
+      "Prevent simultaneous modification of immutable donor inputs and shared qualification artifacts.",
+      "Preserve the running RELEASE10N reservation.",
+      "Retain Abaqus serial-only restrictions.",
+      "Implement bounded resource, deadline and failure isolation tests."
+    ],
+    "required_qualification_checks": [
+      "Two distinct concurrent requests can be admitted without reservation collisions.",
+      "Duplicate attempt identities are rejected.",
+      "Concurrent accounting cannot lose or double-count submissions.",
+      "Invalid resource requests are rejected.",
+      "Unqualified variant execution is blocked.",
+      "Manifest, release and proposal-binding mismatches fail closed.",
+      "Abaqus SMP and MPI requests remain blocked.",
+      "One failed variant does not corrupt or terminate unrelated authorized variants.",
+      "Separate output directories prevent cross-job evidence contamination.",
+      "Historical transactions remain unchanged."
+    ],
+    "prohibited": [
+      "Direct qsub or other scheduler bypass.",
+      "Disabling authentication or manifest validation.",
+      "Disabling once-only reservation checks.",
+      "Broad blanket authorization for future unrelated jobs.",
+      "Unreviewed changes to canonical physics or acceptance policy.",
+      "Unqualified multicore Abaqus UEL execution."
+    ]
+  },
+  "campaign_execution_limits": {
+    "campaign_type": "BOUNDED_CONCURRENT_HPC_PYTHON_SOLVER_INVESTIGATION",
+    "maximum_additional_pbs_submissions": 4,
+    "maximum_concurrent_jobs": 4,
+    "maximum_aggregate_cpus_if_all_upper_bounds_justified": 48,
+    "maximum_aggregate_memory_gb_if_all_variants_run": 160,
+    "maximum_aggregate_requested_cpu_hours": 256,
+    "maximum_physical_attempts_total": 4,
+    "maximum_dedicated_variant_qualification_executions": 4,
+    "maximum_additional_abaqus_invocations": 0,
+    "maximum_physical_assembly_calls_per_variant": 2000,
+    "maximum_physical_assembly_calls_total": 8000,
+    "automatic_retries": false,
+    "pbs_accounting_before_campaign": 138,
+    "maximum_pbs_accounting_after_campaign_if_all_four_submitted": 142,
+    "cumulative_project_pbs_cap": null,
+    "code_finalisation_deadline": "2026-12-15",
+    "actual_allocation_condition": "Use resource-aware admitted allocations no greater than the approved per-variant maxima. Measured scaling or bounded performance-diagnostic justification is required for multicore requests.",
+    "qualification_execution_location": "Local qualification is preferred when inexpensive. Alternatively, include qualification inside the single authorized HPC job for that variant, with fail-closed gating before its physical stage. No additional PBS submission solely for qualification is authorized.",
+    "walltime_accounting": "The scheduler walltime cap covers initialization, qualification where applicable, numerical execution, final audits and evidence preservation. Physical watchdogs must reserve sufficient time for terminal evidence archival.",
+    "unused_budget_policy": "Skipped or unnecessary variants do not create transferable authorization for unrelated experiments."
+  },
+  "protected_assets_and_acceptance": {
+    "frozen_uel_identity": "CE8D5EDC",
+    "protected_job": 1424916,
+    "immutable_donor_job": 1427568,
+    "immutable_donor_step": 3,
+    "immutable_donor_increment": 15,
+    "immutable_donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04630080946092959,
+    "forward_increment_from_donor_mm": 0.00005,
+    "immutable_donor_npz_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+    "immutable_base_npz_sha256": "890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F",
+    "immutable_input_bindings_required": 9,
+    "experimental_coupled_tolerance": 1e-10,
+    "intermediate_tolerance": 1e-11,
+    "strict_reference_tolerance": 1e-12,
+    "production_stationarity_tolerance": 1e-6,
+    "feasibility_tolerance": 1e-7,
+    "identical_state_repeat_evaluations": 3,
+    "preserve_h15": true,
+    "preserve_governing_equations": true,
+    "preserve_material_parameters": true,
+    "preserve_boundary_conditions": true,
+    "preserve_registered_residual_definitions": true,
+    "preserve_registered_residual_scaling": true,
+    "preserve_independent_validator": true,
+    "preserve_no_healing_requirements": true,
+    "preserve_force_and_energy_acceptance": true,
+    "preserve_rollback_requirements": true,
+    "preserve_method_a_results": true,
+    "threshold_relaxation_authorized": false,
+    "manual_future_crack_corridor_authorized": false,
+    "abaqus_uel_execution": "SERIAL_ONLY"
+  },
+  "concurrent_execution_strategy": {
+    "stage_1": {
+      "name": "Immediate reconciliation and independent preparation",
+      "instruction": "Reconcile the proposal binding, correct memory accounting, qualify controller concurrency and prepare V-SEMI, V-STAG and V-GLOB concurrently where the sole-writer implementation workflow permits safe isolated preparation. Do not wait for RELEASE10N completion to prepare mathematically distinct variants."
+    },
+    "stage_2": {
+      "name": "Dedicated variant qualification",
+      "instruction": "Qualify each variant independently against the original equations, manufactured constrained fixtures, history preservation, direction or fixed-point consistency, and authenticated execution gates. Submit each qualified independent variant when ready rather than waiting for the entire batch to become ready."
+    },
+    "stage_3": {
+      "name": "Concurrent bounded HPC execution",
+      "instruction": "Launch qualified V-SEMI, V-STAG and V-GLOB through the reconciled controller as independent jobs. Admit V-SCHUR only after its non-duplication condition is satisfied. Do not artificially synchronize job start or completion."
+    },
+    "stage_4": {
+      "name": "First passing candidate",
+      "instruction": "Immediately archive and dispatch Decision B for any variant reaching the unchanged 1e-10 forward gate with its numerical and physical audits. Do not wait for all other HPC jobs to finish before beginning the scientific review of the successful candidate."
+    },
+    "stage_5": {
+      "name": "Transition to adaptive demonstration",
+      "instruction": "After independent forward-equilibrium acceptance and restart validation, prioritize the registered repeated remesh-transfer-fixed-load-re-equilibration-continuation chain. Each accepted forward state and each post-remesh equilibrium must satisfy 1e-10 and existing physical checks. Any further execution requires the appropriate bounded continuation authorization."
+    },
+    "stage_6": {
+      "name": "If all variants fail",
+      "instruction": "Consolidate all terminal evidence into one cross-variant comparison, identify which hypotheses were actually tested and distinguish genuine mathematical failure from qualification, resource, identity or budget failure. Do not automatically retry, lower tolerances or perform additional blind increment halving."
+    }
+  },
+  "required_per_variant_terminal_evidence": [
+    "Complete immutable implementation commit and source SHA256 identities.",
+    "Exact mathematical specification distinguishing the variant from existing algorithms.",
+    "Dedicated qualification output, test counts, output hashes and execution duration.",
+    "Authenticated input manifest and all nine immutable donor bindings.",
+    "Unique release, attempt, reservation and PBS job identities.",
+    "Actual requested and allocated CPU, memory and walltime resources.",
+    "Measured CPU utilization, walltime, CPU time, memory and thread configuration.",
+    "Numerical comparison using identical donor and forward target.",
+    "Historical-target audit and forward-target audit.",
+    "Initial, accepted-iteration and exact terminal post-correction residuals.",
+    "Mechanical, phase-stationarity, projection and combined residual histories.",
+    "Active/free set cardinalities and switching statistics.",
+    "Complementarity, bound violation and feasibility diagnostics.",
+    "Linear-system accuracy and conditioning diagnostics where applicable.",
+    "Predicted and actual merit reduction and step acceptance information.",
+    "Assembly-call counts and nonlinear iteration counts.",
+    "Three identical-state repeat evaluations for passing candidates.",
+    "History preservation, no-healing, force and energy audit results.",
+    "Explicit experimental, intermediate, strict and restart acceptance classifications.",
+    "Checkpoint status and actual crack advancement evidence where applicable.",
+    "Controller terminal status and once-only accounting.",
+    "Commit-pinned evidence URLs and actual artifact SHA256 digests."
+  ],
+  "adaptive_chain_priority": {
+    "status": "PREPARATION_ALLOWED_PHYSICAL_CONTINUATION_SEPARATELY_GATED",
+    "instruction": "Prepare the downstream orchestration while the independent solver investigations execute. Avoid modifying live numerical workspaces or accepted donor states.",
+    "milestones": [
+      "First independently validated meaningful forward equilibrium at 1e-10.",
+      "Validated forward continuation checkpoint and production restart compatibility.",
+      "First measured F1852-driven subsequent remesh.",
+      "Verified displacement, phase and history transfer.",
+      "Exact fixed-load re-equilibration at 1e-10 with physical continuity checks.",
+      "At least three consecutive validated adaptive continuation cycles as an intermediate demonstration milestone.",
+      "Completion through the registered Case 3 endpoint.",
+      "Authentic numerical, mesh, crack-path and computational-cost evidence."
+    ],
+    "optional_later_work": "Investigate tighter 1e-11 or 1e-12 experimental tolerances and performance optimization only after the registered adaptive demonstration succeeds at 1e-10, provided time remains.",
+    "acceptance_warning": "Three successful cycles are an intermediate milestone, not an automatic substitute for the registered master completion criteria."
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with the concurrent HPC numerical recovery campaign under this bounded Decision A. First reconcile the incorrect proposal commit binding to the directly verified immutable proposal commit e4d96a7bb07e1105713a75ff7684f56009118ab8 through the authenticated controller mechanism and correct the aggregate memory total from 144 GB to 160 GB. Preserve the published request, transaction hashes and running RELEASE10N operation unchanged. Command Code remains the sole implementation writer. Within the 1800-second controller preparation budget, qualify resource-aware concurrent Python execution through scripts/hpc/Invoke-Mode1Execution.ps1, with unique reservations, isolated outputs and atomic once-only accounting. Prioritize V-SEMI and V-STAG, followed by V-GLOB, and prepare these distinct solver strategies without waiting for RELEASE10N completion. V-SCHUR may launch only if a documented mathematical-distinction check establishes that it is not duplicating RELEASE10N or R10J. Execute one dedicated qualification per variant and admit one contingent physical attempt per passing variant under its declared resource limits. Authorize a maximum of four additional PBS submissions in total, zero new Abaqus invocations, a maximum of 2000 physical assembly calls per variant, and no automatic retries. Use the smallest technically justified CPU allocation up to each approved maximum; do not assume multicore scalability. Refresh live scheduler, scratch, storage and resource checks before submission. Launch each independent qualified variant when ready rather than waiting for all variants to qualify. Keep the donor, forward target, H15 history semantics, governing equations, original residual definitions, scaling, physical validator and 1e-10 experimental acceptance gate unchanged. Prepare the repeated adaptive orchestration concurrently without launching unauthorized continuation solves. As soon as any variant satisfies the original full coupled residual threshold and unchanged physical audits, archive the complete evidence and dispatch its Decision B immediately; do not wait for unrelated jobs. Following independent acceptance and validated restart eligibility, prioritize repeated adaptive remeshing through the registered endpoint. If no variant passes, preserve all negative evidence, compare the genuinely distinct numerical hypotheses and investigate constrained-system consistency or equilibrium-path stability before proposing further solver changes. Do not lower acceptance thresholds, duplicate experiments, repeatedly halve increments without new justification, or terminate the master research goal merely because the HPC batch finishes. Observe the December 15 code freeze.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether independently qualified semismooth Newton, constrained accelerated staggered iteration, alternative active-set globalization or a demonstrably distinct block-coupled direction can overcome the approximately 3.7e-7 to 3.8e-7 forward convergence plateau while preserving the original constrained equations, immutable donor, H15 history, admissibility and physical acceptance criteria.",
+    "expected_numerical_result": "A reconciled and qualified concurrent Python HPC execution controller, up to four distinct bounded solver experiments with complete numerical and resource evidence, and preferably at least one independently auditable meaningful forward equilibrium at the unchanged 1e-10 coupled tolerance suitable for subsequent restart validation and repeated adaptive remeshing. If unsuccessful, obtain a cross-variant diagnostic comparison identifying the remaining numerical blocker without relaxing acceptance.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "master_goal_completion_assessment": {
+    "concurrent_hpc_campaign": "CONDITIONALLY_AUTHORIZED",
+    "proposal_evidence": "DIRECTLY_RETRIEVED_AT_CORRECTED_IMMUTABLE_COMMIT",
+    "transaction_binding_reconciliation": "REQUIRED_BEFORE_EXECUTION",
+    "resource_accounting_correction": "REQUIRED",
+    "release10n_qualification": "RECORDED_PASS",
+    "release10n_physical_result": "NOT_INDEPENDENTLY_VERIFIED",
+    "new_hpc_jobs_launched_by_reviewer": 0,
+    "reviewer_repository_modifications": 0,
+    "meaningful_forward_equilibrium": "NOT_ESTABLISHED_BY_CURRENT_EVIDENCE",
+    "validated_forward_checkpoint": "NOT_ESTABLISHED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "repeated_validated_adaptive_cycles": "NOT_ESTABLISHED",
+    "scientific_acceptance": "NOT_REQUESTED",
+    "master_goal_status": "OPEN",
+    "continue_research": true
+  }
+}
