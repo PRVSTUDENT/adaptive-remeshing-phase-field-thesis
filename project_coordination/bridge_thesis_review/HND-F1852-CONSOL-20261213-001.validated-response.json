@@ -1,0 +1,475 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-F1852-CONSOL-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "4a39e52f3952574d31f605bcc6702ad6abedc331",
+  "review_type": "DECISION_B_CONSOLIDATION_PLUS_NEXT",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "approval_scope": "Partial endpoint evidence and append-only compliance discrepancy accepted. Complete consolidation and publication readiness are not yet approved.",
+  "review_summary": "Decision B: ACCEPT the partial consolidation, corrected factorial classifications and preservation of the F06 authorization discrepancy. Independent visual inspection confirms that both published figures exist, but the residual figure contains material scientific presentation deficiencies and the consolidation package is incomplete relative to the preceding authorization. Decision A: execute one final bounded nonnumerical correction and publication-readiness operation. Accept V3 as the last recorded numerically converged research endpoint for the current Case 3 campaign. Do not authorize another speculative solver experiment. Preserve the unresolved scientific objectives and keep the master goal OPEN.",
+  "independent_evidence": {
+    "verification_method": "Direct inspection of the immutable GitHub commit, original JSON records, plotting source code and rendered PNG images.",
+    "commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/4a39e52f3952574d31f605bcc6702ad6abedc331",
+    "consolidation_record": {
+      "path": "results/validation/case3_c22_parallel_investigation/ENDPOINT_CONSOLIDATION.json",
+      "git_blob_sha": "d62b5d4b09a3317baf598359174f0cf7a2cd02d8",
+      "verification": "DIRECTLY_VERIFIED",
+      "status": "ACCEPTED_PARTIAL_CONSOLIDATION"
+    },
+    "compliance_discrepancy_record": {
+      "path": "results/validation/case3_c22_parallel_investigation/F06_COMPLIANCE_DISCREPANCY.json",
+      "git_blob_sha": "7135ce5eb83d13811e3155e4636842d335be6781",
+      "verification": "DIRECTLY_VERIFIED_RECORD",
+      "status": "ACCEPTED_APPEND_ONLY_DISCREPANCY"
+    },
+    "plotting_source": {
+      "path": "scripts/validation/case3_consolidation_figures.py",
+      "git_blob_sha": "01494ff1be54f59e281e2c2bde175c9762636455",
+      "verification": "DIRECTLY_VERIFIED",
+      "status": "CORRECTIONS_REQUIRED"
+    },
+    "canonical_policy": {
+      "version": 21,
+      "policy_git_blob_sha": "d4594789d539c0aae97220a7d918b56248ec717f",
+      "rules_git_blob_sha": "a0bd6923756be866549740f7dbf2b2600323f3c3",
+      "blob_identities_unchanged": true,
+      "code_finalisation_deadline": "2026-12-15",
+      "thesis_submission_deadline": "2027-01-13",
+      "cumulative_pbs_cap": null
+    },
+    "original_F06_record": {
+      "path": "results/validation/case3_f1852_factorial_f06.json",
+      "git_blob_sha": "42d12149b71868b3f9e1c4ab595cd61fb50fe52e",
+      "unchanged_from_original_F06_review": true,
+      "recorded_outer_iterations": 100,
+      "recorded_TR_calls": 99,
+      "recorded_assemblies": 103
+    },
+    "new_numerical_runs": {
+      "reported": 0,
+      "verification": "REPORTED_ONLY"
+    },
+    "new_pbs_submissions": {
+      "reported": 0,
+      "verification": "REPORTED_ONLY"
+    }
+  },
+  "compliance_discrepancy_assessment": {
+    "authorized_outer_iterations": 50,
+    "authorized_TR_calls": 50,
+    "observed_outer_iterations": 100,
+    "observed_TR_calls": 99,
+    "outer_iteration_excess": 50,
+    "TR_call_excess": 49,
+    "authorization_violation": "DIRECTLY_VERIFIED",
+    "reported_root_cause": "The F06 runner inherited F04 runtime limits, including OUTER_MAX=100, instead of applying the explicit F06 authorization limits of 50 outer iterations and 50 TR calls.",
+    "root_cause_verification": "REPORTED_ONLY",
+    "independent_source_inspection_result": "The discrepancy JSON explicitly identifies inherited limits as the cause. However, the exact executed F06 runner, its immutable source identity and effective runtime configuration were not located through the available repository inspection. A repository search did not independently establish the reported causal mechanism.",
+    "root_cause_qualification": "PLAUSIBLE_BUT_NOT_INDEPENDENTLY_ESTABLISHED",
+    "original_evidence_preserved": true,
+    "retrospective_authorization": false,
+    "required_future_control": "Any future numerical runner must derive its effective resource limits from the authenticated operation-specific authorization and verify them before entering numerical execution.",
+    "solver_or_controller_patch_authorized_now": false,
+    "compliance_status": "VIOLATION_DOCUMENTED_ROOT_CAUSE_SOURCE_VERIFICATION_PENDING"
+  },
+  "figure_review": {
+    "damage_chain": {
+      "path": "results/figures/case3_methodc_chain_damage.png",
+      "git_blob_sha": "0d1e414a85e95609f3d1ba50841143b19d0a4b2d",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a39e52f3952574d31f605bcc6702ad6abedc331/results/figures/case3_methodc_chain_damage.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "positive_findings": [
+        "Three distinct panels show the T2 donor, re-equilibrated F1852 receiver and V3 forward state.",
+        "The specimen geometry is visually consistent between panels.",
+        "A common damage color scale from zero to one is used.",
+        "The displayed displacements and reaction forces agree with previously inspected numerical records.",
+        "The plotting script references the original T2, receiver and V3 NPZ artifacts."
+      ],
+      "limitations": [
+        "The full-specimen scale makes the localized damage region difficult to inspect.",
+        "The figure does not show the donor and receiver element connectivity or the actual refinement footprint.",
+        "No local damage-front close-up is provided.",
+        "The reported 0.027792 mm front movement and spatial-resolution limitation are not annotated.",
+        "The transferred receiver before re-equilibration is not included.",
+        "Reaction-force units are missing from the panel titles.",
+        "The script uses flat triangular rendering, including subdivision of quadrilateral cells for visualization. This must not be interpreted as the original finite-element topology.",
+        "The plotted binary state arrays were not independently decoded or rehashed by the reviewer.",
+        "The figure is for the larger Case 3 perforated specimen and must not be confused with the historical 1x1 mm proposed Mode-I demonstration geometry."
+      ],
+      "decision": "ACCEPT_OVERVIEW_FIGURE_WITH_LIMITATIONS",
+      "publication_readiness": "REQUIRES_LOCAL_DETAIL_AND_PROVENANCE"
+    },
+    "factorial_residuals": {
+      "path": "results/figures/case3_factorial_residuals.png",
+      "git_blob_sha": "db2bde37991851604166c6790ea8539e5d4bc45f",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/4a39e52f3952574d31f605bcc6702ad6abedc331/results/figures/case3_factorial_residuals.png",
+      "visual_inspection": "DIRECTLY_VERIFIED",
+      "positive_findings": [
+        "The logarithmic residual scale is appropriate.",
+        "The unchanged phase-stationarity acceptance threshold of 1e-6 is visible.",
+        "The F02 and F04 approach-then-deteriorate behavior is clearly visible.",
+        "The F06 trajectory remains substantially above the acceptance threshold."
+      ],
+      "material_deficiencies": [
+        {
+          "issue": "RAW_AND_CONSTRAINED_RESIDUALS_MIXED",
+          "evidence": "The plotting script selects every history record containing phase_stationarity_inf. This includes predictor records whose values are identified in the numerical audits as raw zero-multiplier phase gradients.",
+          "required_correction": "Exclude raw predictor residuals from constrained phase-stationarity curves or plot them separately with their correct definitions."
+        },
+        {
+          "issue": "F06_AUTHORIZATION_BOUNDARY_MISSING",
+          "evidence": "The rendered F06 curve continues through iteration 99 without a boundary, shading or other distinction identifying the unauthorized execution tail.",
+          "required_correction": "Show iterations 1-49 as the conservative authorization-bounded prefix, mark the counter-boundary reference at iteration 50 and distinctly identify the subsequent observations as a noncompliant execution tail."
+        },
+        {
+          "issue": "F03_OMITTED",
+          "evidence": "The script and rendered figure contain F02, F04 and F06, but no F03 trajectory.",
+          "required_correction": "Include F03 in the staggered-solver comparison and identify its different attempted displacement."
+        },
+        {
+          "issue": "ITERATION_TYPES_NOT_DISTINGUISHED",
+          "evidence": "The generic iteration axis combines staggered outer sweeps with coupled TR iterations.",
+          "required_correction": "Use separate panels or explicit axis and legend definitions. Do not imply identical computational work per iteration."
+        },
+        {
+          "issue": "INCOMPLETE_COUPLED_SOLVER_DIAGNOSTICS",
+          "evidence": "The figure shows only phase stationarity, omitting mechanical equilibrium, projection residual and the merit history.",
+          "required_correction": "Provide the F06 mechanical, constrained phase, projection and merit histories with the applicable thresholds and authorization boundary."
+        }
+      ],
+      "decision": "REJECT_AS_FINAL_PUBLICATION_FIGURE",
+      "publication_readiness": "CORRECTION_REQUIRED"
+    }
+  },
+  "consolidation_completeness_audit": {
+    "classification": "PARTIAL_DELIVERY",
+    "previously_authorized_package_directory": "results/validation/case3_method_c_partial_endpoint_consolidation/",
+    "directory_lookup_result": "NOT_FOUND_AT_REVIEWED_COMMIT",
+    "note": "The proposed directory name was not itself a mandatory scientific requirement. Equivalent deliverables may reside elsewhere, but they must be identified and independently traceable.",
+    "delivered": [
+      "Partial endpoint consolidation JSON",
+      "Append-only F06 compliance discrepancy JSON",
+      "Three-panel full-specimen damage overview",
+      "Preliminary factorial phase residual figure",
+      "Reproducible plotting source for the two published figures",
+      "Corrected factorial classifications embedded in the consolidation JSON"
+    ],
+    "missing_or_not_identified": [
+      "Complete endpoint custody manifest containing actual digests and authenticated expected-digest sources",
+      "Independent source evidence supporting the F06 reported root cause",
+      "Standalone reconciled factorial JSON and CSV",
+      "Accepted physical-state CSV with numerical versus physical qualification fields",
+      "Diagnostic solver histories CSV",
+      "Standalone master-goal acceptance matrix",
+      "Figure source manifest with SHA256 digests and exact source identities",
+      "Full technical research summary",
+      "Donor and receiver mesh comparison",
+      "Local refinement-region close-up",
+      "Local damage-front comparison",
+      "Accepted-state load-displacement figure",
+      "Fixed-load force comparison",
+      "Element-count comparison",
+      "Complete corrected staggered solver residual comparison",
+      "F06 three-residual and merit diagnostics",
+      "F08 rejected line-search merit figure",
+      "Energy-component and work-estimate figure",
+      "Explicit reconciliation of historical Cycle 1 alongside Cycle 22"
+    ],
+    "complete_package_accepted": false,
+    "partial_package_accepted": true
+  },
+  "factorial_synthesis_acceptance": {
+    "classification": "ACCEPTED_INCOMPLETE_DIAGNOSTIC_CAMPAIGN",
+    "executed_distinct_cells": 5,
+    "numerically_successful_cells": 0,
+    "unresolved_equivalence_cells": 3,
+    "matrix": {
+      "F01": "V4_EQUIVALENCE_UNRESOLVED_NOT_COUNTED",
+      "F02": "FAIL_FIRST_HALF_INCREMENT",
+      "F03": "FAIL_RESOURCE_LIMIT",
+      "F04": "FAIL_FIRST_HALF_INCREMENT",
+      "F05": "V8_EQUIVALENCE_UNRESOLVED_NOT_COUNTED",
+      "F06": "FAIL_FIRST_HALF_INCREMENT_AUTHORIZATION_LIMIT_EXCEEDED",
+      "F07": "V8_EQUIVALENCE_UNRESOLVED_NOT_COUNTED",
+      "F08": "FAIL_FIRST_HALF_INCREMENT_LINE_SEARCH"
+    },
+    "accepted_findings": [
+      "Neither tested staggered predictor reaches constrained phase stationarity at the first half increment.",
+      "F02 and F04 achieve nearly identical best residuals but different initial trajectories.",
+      "The tested half-increment schedule with B1 reaches a smaller minimum residual than the tested full increment, without satisfying acceptance.",
+      "The B0 coupled TR experiment exhibits a different globalization outcome from the B1 F08 experiment.",
+      "Accepted TR descent steps do not imply accepted load increments.",
+      "The conservative F06 prefix already demonstrates numerical failure, independently of the unauthorized execution tail."
+    ],
+    "scientific_limitations": [
+      "The complete factorial matrix has not been executed.",
+      "Exact equivalence between V4 and F01 is unestablished.",
+      "V8 cannot be counted twice or assigned to F05 and F07 without evidence.",
+      "No formal complete-factorial main-effect or interaction-effect inference is justified.",
+      "The existence or nonexistence of an admissible equilibrium at 0.0505 mm remains unresolved."
+    ]
+  },
+  "endpoint_decision": {
+    "selected_research_endpoint": "V3",
+    "classification": "LAST_RECORDED_NUMERICALLY_CONVERGED_PARTIAL_ENDPOINT",
+    "current_case3_numerical_campaign": "STOP_FURTHER_SPECULATIVE_EXECUTION",
+    "production_donor_acceptance": false,
+    "complete_method_c_acceptance": false,
+    "fixed_load_transition": {
+      "nominal_displacement_mm": 0.05,
+      "donor_element_count": 23126,
+      "receiver_element_count": 23664,
+      "additional_elements": 538,
+      "element_count_increase_percent_approx": 2.326,
+      "receiver_quadrilaterals": 22672,
+      "receiver_triangles": 992,
+      "donor_reaction_kN": 3.900879779161006,
+      "initial_transferred_receiver_reaction_kN": 3.76175395161873,
+      "equilibrated_receiver_reaction_kN": 3.8879276459581447,
+      "equilibrated_reaction_change_percent": -0.3320310785288383,
+      "force_continuity_gate": "PASS",
+      "mechanical_inf": 5.9105281433047274e-15,
+      "phase_stationarity_inf": 6.09575847123277e-07,
+      "projection_inf": 1.014454303235031e-20,
+      "qualification": "One genuine measured damage-driven adaptive refinement and recorded fixed-load numerical re-equilibration."
+    },
+    "V3_forward_increment": {
+      "state_path": "results/validation/case3_f1852_forward_v3_state.npz",
+      "recorded_state_sha256": "6382400F77291A5686AA529156A139E173EEE6BF694517B764F04DC2D9B99681",
+      "displacement_mm": 0.05025,
+      "reaction_kN": 3.9048472084549446,
+      "mechanical_inf": 5.313024326047966e-15,
+      "phase_stationarity_inf": 9.94347536925162e-07,
+      "projection_inf": 3.469446951953614e-18,
+      "numerical_acceptance": "PASS_AT_RECORD_LEVEL",
+      "measured_front_advancement_mm": 0.027792,
+      "front_local_minimum_element_size_mm": 0.08596281698499235,
+      "front_advancement_to_local_minimum_element_size_ratio_approx": 0.3233,
+      "qualified_crack_propagation": false
+    },
+    "energy_work": {
+      "fixed_load_internal_energy_change_percent": -0.2775404219166443,
+      "forward_internal_energy_increment_kNmm": 0.0009753379946858959,
+      "forward_trapezoidal_work_estimate_kNmm": 0.0009740939537667916,
+      "relative_discrepancy_percent": 0.12771262097394842,
+      "classification": "CONSISTENT_ESTIMATE_NOT_ENERGY_BALANCE_PASS"
+    },
+    "history_preservation": {
+      "recorded_V3_quadrilateral_history_floor_minimum": 0.0,
+      "recorded_V3_triangular_history_floor_minimum": 0.0,
+      "recorded_V3_damage_lower_bound_minimum": 0.0,
+      "immediate_predecessor_checks": "RECORDED_PASS",
+      "complete_cross_mesh_history_lineage": "INSUFFICIENT_EVIDENCE"
+    },
+    "approved_research_statement": "The investigated Case 3 implementation demonstrates one genuine damage-driven local refinement transition, transfer of the numerical state, successful fixed-load re-equilibration with a reaction-force change of approximately -0.332 percent, and one subsequently converged forward load increment. The numerical continuation could not be extended to the next target under the investigated solver configurations. Meaningful connected crack propagation, complete history-transfer lineage, exact energy-work qualification and multiple genuine adaptive transitions remain unresolved."
+  },
+  "evidence_gaps": [
+    "The complete previously authorized consolidation package has not been delivered or identified.",
+    "The F06 reported inherited-budget root cause remains executor-reported rather than independently source-verified.",
+    "The preliminary residual figure incorrectly combines raw predictor gradients with constrained stationarity.",
+    "The preliminary residual figure does not distinguish the unauthorized F06 execution tail.",
+    "The damage overview does not visually establish the actual local mesh refinement or meaningful crack-front advancement.",
+    "Binary state SHA256 digests were not independently recomputed by the reviewer.",
+    "The original authenticated source of the fifth checkpoint digest remains incompletely verified.",
+    "The F06 exact direction arrays and full directional-merit qualification remain missing.",
+    "No accepted continuation beyond V3 exists.",
+    "Historical Case 3 Cycle 1 and Cycle 22 remain unresolved.",
+    "Raw-byte canonical policy and rules SHA256 hashes were not independently recomputed, although their Git blob identities remain unchanged.",
+    "Zero numerical executions and PBS submissions during consolidation remain executor-reported."
+  ],
+  "decision_a": {
+    "selected_operation_id": "CASE3_METHOD_C_FINAL_EVIDENCE_RECONCILIATION_V1",
+    "operation": "method_c_phase4_demo_outputs",
+    "scope": "ONE_BOUNDED_NONNUMERICAL_CORRECTION_AND_FINAL_EVIDENCE_PACKAGING_OPERATION",
+    "selected_option": "Accept the partial numerical endpoint and complete publication-ready research figures, tables and evidence manifests.",
+    "rationale": "The established numerical contribution is sufficient to support a defensible partial Method C demonstration. Repeating failed factorial configurations or expanding the solver-development campaign is not justified by the present evidence. The immediate priority is to correct material figure deficiencies, finish the outstanding deliverables and preserve the research record before the December 15 code freeze.",
+    "new_numerical_execution": false,
+    "solver_development": false,
+    "unrestricted_thesis_writing": false,
+    "technical_results_summary": true,
+    "automatic_successor_authorization": false
+  },
+  "required_corrections": {
+    "priority_1_scientific_figure_corrections": [
+      "Create a corrected staggered phase-stationarity figure containing F02, F03 and F04, using only correctly classified constrained residuals.",
+      "Identify F02 and F04 attempted displacement as 0.050375 mm and F03 attempted displacement as 0.0505 mm.",
+      "Retain the unchanged 1e-6 acceptance line.",
+      "Create an F06 diagnostic figure showing mechanical, constrained phase and projection residuals with their respective acceptance thresholds.",
+      "Create an F06 merit figure distinguishing the conservative prefix through iteration 49, the iteration-50 boundary reference and the subsequent noncompliant execution tail.",
+      "Create an F08 rejected-line-search merit comparison with its initial merit as reference.",
+      "Clearly distinguish accepted nonlinear updates from accepted physical load increments."
+    ],
+    "priority_2_mesh_and_damage_figures": [
+      "Preserve the existing full-specimen damage overview.",
+      "Produce genuine donor-versus-receiver mesh plots using the original element connectivity.",
+      "Produce a common-coordinate local mesh close-up around the actual refinement region.",
+      "Produce common-coordinate donor, equilibrated receiver and V3 damage close-ups with identical damage scales.",
+      "Identify the plotting-only triangulation of quadrilateral cells whenever applicable.",
+      "Annotate the recorded front movement of 0.027792 mm against the local element-size reference of approximately 0.085963 mm.",
+      "Do not classify the observed front displacement as qualified crack propagation.",
+      "Include the initial transferred receiver damage state only if an authentic corresponding artifact exists.",
+      "Add explicit displacement and reaction-force units to figure labels."
+    ],
+    "priority_3_response_and_energy_figures": [
+      "Produce a fixed-load force comparison for T2 donor, initial transferred receiver and re-equilibrated receiver.",
+      "Produce a genuine element-count comparison of 23126 versus 23664.",
+      "Produce an accepted-state load-displacement plot separating donor, receiver and V3 states.",
+      "Identify the numerical-only qualification of V3.",
+      "Never insert failed solver trial reactions into the accepted physical response curve.",
+      "Do not imply that the three available endpoint observations form a complete fracture response curve.",
+      "Produce elastic energy, fracture energy and total internal-energy comparisons.",
+      "Label external work as an endpoint trapezoidal estimate, not an exact integrated work balance."
+    ],
+    "priority_4_machine_readable_evidence": [
+      "Export the corrected eight-cell factorial matrix as standalone JSON and CSV.",
+      "Export accepted numerical state records and diagnostic solver histories into separate CSV files.",
+      "Include a physical_qualification field distinguishing accepted numerical states from fully qualified physical states.",
+      "Create an endpoint custody manifest containing the five checkpoint identities, actual SHA256 digests, expected-digest sources and verification classifications.",
+      "Create a figure source manifest identifying every output image, source numerical record, source state, source mesh, plotting script, units and SHA256 digest.",
+      "Create a standalone master-goal acceptance matrix.",
+      "Create a concise technical research summary documenting the demonstrated contribution, numerical failures, execution-compliance discrepancy and unresolved limitations."
+    ],
+    "priority_5_compliance_reconciliation": [
+      "Attempt one bounded read-only lookup of the exact executed F06 runner and its configuration evidence.",
+      "If located, identify the immutable source path, commit or SHA256 and relevant limit-enforcement statements.",
+      "If not located, retain the inherited F04 budget explanation as REPORTED_ONLY and identify the missing source evidence.",
+      "Do not modify, reconstruct or execute the F06 solver to substantiate its historical root cause.",
+      "Preserve the original F06 primary record and all previously published authorization records unchanged."
+    ],
+    "priority_6_historical_reconciliation": [
+      "Explicitly retain historical Case 3 Cycle 1 and Cycle 22 discontinuities as unresolved.",
+      "Keep historical production analyses separate from the current T2/F1852/V3 diagnostic campaign.",
+      "Do not equate historical Abaqus convergence with modern constrained phase-stationarity acceptance.",
+      "Keep repository Case 5 and thesis Case 4 naming distinct.",
+      "Do not reopen Method A or unrelated benchmark work."
+    ]
+  },
+  "required_deliverables": {
+    "recommended_output_directory": "results/validation/case3_method_c_partial_endpoint_consolidation/",
+    "required_artifacts": [
+      "ENDPOINT_CONSOLIDATION_MANIFEST.json",
+      "F06_EXECUTION_COMPLIANCE_RECONCILIATION.json",
+      "FACTORIAL_MATRIX_RECONCILED.json",
+      "FACTORIAL_MATRIX_RECONCILED.csv",
+      "ACCEPTED_NUMERICAL_STATES.csv",
+      "DIAGNOSTIC_SOLVER_HISTORIES.csv",
+      "MASTER_GOAL_ACCEPTANCE_MATRIX.json",
+      "FIGURE_SOURCE_MANIFEST.json",
+      "METHOD_C_PARTIAL_DEMONSTRATION_TECHNICAL_SUMMARY.md",
+      "CORRECTED_REPRODUCIBLE_POSTPROCESSING_SCRIPT",
+      "CORRECTED_MESH_DAMAGE_RESPONSE_AND_DIAGNOSTIC_FIGURES"
+    ],
+    "equivalent_existing_paths_allowed": true,
+    "require_complete_manifest": true,
+    "preserve_preliminary_figures": true,
+    "missing_evidence_policy": "For every unavailable input or figure, publish its exact missing dependency and verification status. Do not fabricate numerical arrays, regenerate historical checkpoints, invent hashes or repeatedly search for inaccessible evidence."
+  },
+  "execution_limits": {
+    "maximum_independent_operations": 1,
+    "maximum_walltime_seconds": 5400,
+    "maximum_read_only_F06_runner_lookup_passes": 1,
+    "maximum_new_nonlinear_assemblies": 0,
+    "maximum_new_TR_calls": 0,
+    "maximum_new_sparse_numerical_solves": 0,
+    "maximum_new_meshes": 0,
+    "maximum_new_pbs_submissions": 0,
+    "maximum_numerical_retries": 0,
+    "allowed_computation": "Artifact reading, hashing, deterministic numerical tabulation, arithmetic verification, visualization, technical documentation and reproducible postprocessing of authentic existing evidence.",
+    "allowed_source_changes": "New or corrected postprocessing scripts only, without modifying original historical numerical records.",
+    "prohibited_source_changes": [
+      "UEL modification",
+      "Nonlinear solver modification",
+      "Controller policy modification",
+      "Historical evidence modification",
+      "Checkpoint modification",
+      "Acceptance-threshold modification"
+    ],
+    "stop_rule": "Stop on completion of the correction package, exhaustion of the finite walltime budget, protected-asset mismatch or attempted numerical execution. Publish any incomplete deliverables with explicit blockers. Do not initiate another automatic consolidation or numerical loop."
+  },
+  "protected_assets": {
+    "historical_frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "active_case3_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "active_case3_uel_path": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+    "protected_job": 1424916,
+    "H15_committed_history_floor": "PRESERVE",
+    "corrected_Kdu": "PRESERVE",
+    "abaqus_uel_execution": "SERIAL_ONLY",
+    "method_a": "FROZEN_DO_NOT_REOPEN",
+    "manual_future_crack_corridor": "PROHIBITED",
+    "threshold_relaxation": "PROHIBITED"
+  },
+  "master_goal_acceptance_matrix": {
+    "genuine_damage_driven_refinement": "PASS_FOR_ONE_RECORDED_TRANSITION",
+    "fixed_load_force_continuity": "PASS_FOR_T2_TO_F1852",
+    "fixed_load_mechanical_equilibrium": "PASS_AT_RECORD_LEVEL",
+    "fixed_load_constrained_phase_stationarity": "PASS_AT_RECORD_LEVEL",
+    "subsequent_forward_numerical_increment": "PASS_AT_RECORD_LEVEL_TO_V3",
+    "complete_cross_mesh_history_preservation": "PARTIAL_EVIDENCE",
+    "qualified_energy_work_consistency": "INSUFFICIENT_EVIDENCE",
+    "meaningful_connected_crack_advancement": "NOT_QUALIFIED",
+    "continuation_to_0_0505_mm": "FAIL_UNDER_TESTED_CONFIGURATIONS",
+    "multiple_genuine_adaptive_transitions": "NOT_ESTABLISHED",
+    "historical_case3_cycle1_resolution": "UNRESOLVED",
+    "historical_case3_cycle22_resolution": "UNRESOLVED",
+    "complete_factorial_campaign": "INCOMPLETE",
+    "F06_execution_compliance": "FAIL",
+    "publication_ready_evidence_package": "PARTIAL_CORRECTIONS_REQUIRED",
+    "complete_method_c_demonstration": "NOT_ACHIEVED"
+  },
+  "completion_check": {
+    "required": [
+      "Corrected figures distinguish raw gradients, constrained residuals and numerical acceptance.",
+      "The F06 unauthorized execution tail is visibly and numerically identified.",
+      "Authentic donor and receiver mesh connectivity is distinguishable from visualization triangulation.",
+      "All accepted-state and diagnostic datasets are separated.",
+      "Every required output exists or has a specific documented missing dependency.",
+      "The custody and figure manifests provide traceable immutable evidence identities.",
+      "The partial numerical endpoint is scientifically qualified without overstating physical propagation.",
+      "Historical Cycle 1 and Cycle 22 remain explicitly reconciled as unresolved.",
+      "No protected asset, historical record or checkpoint is modified.",
+      "Zero new nonlinear execution and PBS submissions occur.",
+      "The correction package is committed, pushed and submitted for one final independent evidence review."
+    ],
+    "success_label": "METHOD_C_PARTIAL_ENDPOINT_EVIDENCE_READY_FOR_FINAL_REVIEW",
+    "master_goal_completion_implied": false
+  },
+  "deadline_strategy": {
+    "code_finalisation_deadline": "2026-12-15",
+    "thesis_submission_deadline": "2027-01-13",
+    "selected_strategy": "Consolidate the defensible partial Method C contribution and stop speculative numerical execution.",
+    "remaining_factorial_experiments": "DEFERRED_NOT_AUTHORIZED",
+    "next_stage_after_successful_evidence_review": "Request owner-level research-freeze disposition and transition to the separately authorized thesis-writing or review workflow.",
+    "future_numerical_resume_condition": "A fresh authenticated owner-approved operation identifying a specific evidence-based numerical remedy, verified finite runtime-limit enforcement and an appropriate research deadline.",
+    "master_goal_closure_condition": "Independent satisfaction of the preserved scientific acceptance criteria or an explicit owner-directed scope disposition. Documentation completion alone cannot close the numerical master goal."
+  },
+  "master_goal_status": "OPEN",
+  "master_goal_blockers": [
+    "No qualified continuation beyond V3 at 0.05025 mm.",
+    "No independently established meaningful connected forward crack propagation.",
+    "No multiple genuinely adaptive and physically qualified transitions in the current Case 3 sequence.",
+    "Incomplete cross-mesh committed-history lineage.",
+    "Incomplete qualified energy-work closure.",
+    "Unresolved historical Cycle 1 and Cycle 22 discontinuities.",
+    "Incomplete coupled TR direction-quality and globalization diagnosis.",
+    "F06 runtime-limit violation remains a historical compliance failure.",
+    "Final evidence-package corrections remain outstanding."
+  ],
+  "instruction": "Accept V3 as the current partial research endpoint. Stop numerical experimentation. Execute only the bounded final evidence reconciliation, correct the scientifically deficient figures, complete the manifests and tables, and prepare the technical results package for independent review.",
+  "next_instruction_to_antigravity": "Execute exactly one CASE3_METHOD_C_FINAL_EVIDENCE_RECONCILIATION_V1 operation under method_c_phase4_demo_outputs. Do not perform another solver experiment. Correct the existing factorial residual figure by separating raw predictor gradients from constrained phase stationarity, including F03, identifying the different attempted displacements and distinguishing F06 iterations 1-49 from its authorization-boundary reference and noncompliant tail. Generate the missing authentic mesh close-ups, local damage comparisons, accepted-state reaction plots, fixed-load force comparison, element-count comparison, F06 mechanical/phase/projection/merit diagnostics, F08 line-search diagnostic and energy/work-estimate figures. Complete the checkpoint custody manifest, figure source manifest, corrected factorial JSON/CSV, separate accepted numerical state and failed diagnostic datasets, technical research summary and master-goal acceptance matrix. Attempt one read-only source reconciliation of the F06 inherited-budget explanation; retain REPORTED_ONLY classification if the original runner cannot be located. Preserve V3 and every original numerical artifact unchanged. Maximum walltime is 5400 seconds, with zero new nonlinear assemblies, zero TR calls, zero sparse numerical solves, zero new meshes, zero PBS submissions and zero numerical retries. Record unavailable evidence explicitly rather than fabricating it. Commit and push the completed or explicitly incomplete package, and dispatch one final independent evidence-review handoff with immutable artifact paths and hashes. Do not commence another numerical campaign, modify solver or controller code, declare Method C complete, or initiate unrestricted thesis writing without separate authorization.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase4_demo_outputs",
+    "numerical_uncertainty": "Whether the existing partial Case 3 numerical evidence can be presented with complete provenance and scientifically correct residual, mesh, damage and qualification distinctions, without overstating the unresolved forward-propagation and multiple-transition objectives.",
+    "expected_numerical_result": "One final reproducible nonnumerical evidence package containing corrected publication figures, separate accepted-state and diagnostic histories, checkpoint and figure manifests, compliance reconciliation, a corrected incomplete factorial matrix and an explicit master-goal acceptance matrix, with no newly generated numerical solution.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
