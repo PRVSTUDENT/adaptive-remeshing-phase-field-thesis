@@ -1,11 +1,11 @@
-#!/bin/bash
-#PBS -N M1_C22V3_S01_DC_DC
+﻿#!/bin/bash
+#PBS -N M1_C22V3_S01_DC
 #PBS -l select=1:ncpus=1:mem=16gb
 #PBS -l walltime=01:00:00
 #PBS -q entry_imfdfkmq
 #PBS -j oe
 #PBS -r n
-#PBS -o /scratchtemp/pr21vyci/runs/mode1_324_c22_factorial_v3/pbs_M1_C22V3_S01_DC_DC.log
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_324_c22_factorial_v3/pbs_M1_C22V3_S01_DC.log
 #PBS -m abe
 #PBS -M pr21vyci@mailserver.tu-freiberg.de
 
@@ -14,7 +14,7 @@ RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_324_c22_factorial_v3"
 mkdir -p "${RUN_DIR}/attempts"
 cd "${RUN_DIR}"
 if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
-export JOB_NAME="M1_C22V3_S01_DC_DC"
+export JOB_NAME="M1_C22V3_S01_DC"
 export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
 source "${RUN_DIR}/job_notifications.sh"
 notification_load_config

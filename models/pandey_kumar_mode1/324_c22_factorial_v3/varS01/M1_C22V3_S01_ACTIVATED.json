@@ -1,0 +1,77 @@
+{
+  "batch_name": "M1_C22V3_S01_BATCH",
+  "campaign_id": "CASE3_C22_V3_MATCHED_INCREMENT_DIAGNOSTIC",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_MATCHED_INCREMENT_HOLD_DIAGNOSTIC",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_324_c22_factorial_v3",
+  "files": {
+    "PK_C22V3_S01.inp": "a915903f00227619fbfd1f0eb50c8c828b55ba00d7bfd1bdd3eb32629b89cf89",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_C22V3_S01.pbs": "3d0354ea32a90dda7d0ad63ed2949d273870ea3bb7df862651003008d4852b76",
+    "submit_M1_C22V3_S01_DC.pbs": "e1c9b60bb4779751f05d162838f90192c09a00161f4c9fa678cb800b9e52a0ce"
+  },
+  "jobs": [
+    {
+      "id": "M1_C22V3_S01_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "C22 V3 S01 datacheck (single fixed increment control; 1 CPU, 16 GB, 1 h)",
+      "input": "PK_C22V3_S01.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_M1_C22V3_S01_DC.pbs",
+      "datacheck": "PK_C22V3_S01_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_324_c22_factorial_v3/submit_M1_C22V3_S01_DC.pbs\"",
+      "command_sha256": "35b9e2f0190f7a8961debf046d39b9020fa23798604de975b472766d77896f9b"
+    },
+    {
+      "id": "M1_C22V3_S01",
+      "job_kind": "SOLVE",
+      "purpose": "C22 V3 S01 hold solve (single fixed increment control; 1 CPU, 16 GB, 2 h)",
+      "input": "PK_C22V3_S01.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_M1_C22V3_S01.pbs",
+      "datacheck": "PK_C22V3_S01_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [
+        "M1_C22V3_S01_DC"
+      ],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_324_c22_factorial_v3/submit_M1_C22V3_S01.pbs\"",
+      "command_sha256": "d1dafcb17715b3df3452982869dda1602146cbd1b02752aa78b6fa4f795abb51"
+    }
+  ],
+  "hypothesis": "C22 V3 matched S01: single fixed increment control (*STATIC 1.0, 1.0, 1.0, 1.0); identical verified donor state (B48854FA) and frozen CE8D UEL as S01/P20 pair; tests KINC<=1 history-pinning escape. Donor U2=0.27179256081581116, RF2=0.4573776125907898.",
+  "acceptance": "DC PASS banner then SOLVE; per-increment RF2/energy extraction required; RF2 vs 0.4573776125907898 within +/-5% + mech<=1e-10 (target 1e-12), phase<=1e-6, feasibility<=1e-7, no healing, E_fr explosion = fail.",
+  "submission_authorized": true,
+  "datacheck_authorized": true,
+  "solve_authorized": true,
+  "activation": "ACTIVATED by HND-C22-V3-EXEC-20261213-001 APPROVE (Decision A only). Inactive version preserved at git d9abd2b66 (sha S01 E0A78709..., P20 CF99BCF3...). Technical amendment: PBS DC job-name de-duplication only; scientific decks unchanged.",
+  "review_correlation_id": "HND-C22-V3-EXEC-20261213-001",
+  "dependency_review_path": "project_coordination/C22V3_S01_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ]
+}

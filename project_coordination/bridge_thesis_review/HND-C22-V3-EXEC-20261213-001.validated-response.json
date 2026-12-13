@@ -1,0 +1,338 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "reviewer_model": "GPT-6.2",
+  "author": "command-code",
+  "author_model": "muse-ember-1.1",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-C22-V3-EXEC-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "review_type": "DECISION_A_EXECUTION_ACTIVATION_ONLY",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "rationale": "Activate the bounded four-submission V3 matched-increment diagnostic. Independent repository inspection confirms publication of both inactive manifests, the donor initialization audit and the new hash-independent named-job accounting implementation. The latest audit importantly corrects the previous interpretation: the 53222 element-label offset defect affected the offline parity probe, not the executed V2 initialization cards. The multi-increment hypothesis therefore remains worth testing. However, direct inspection also identified technical execution inconsistencies in the PBS job names, reservation binding and existing Case 3 concurrency enforcement. Resolve these specific execution-preflight issues within this operation, without changing the scientific decks or requesting another general readiness review. Existing authenticated execution gates remain mandatory.",
+  "review_summary": {
+    "A_scientific_readiness": {
+      "decision": "APPROVE",
+      "status": "READY_FOR_BOUNDED_DIAGNOSTIC_EXECUTION",
+      "accepted_findings": [
+        "The committed V2 audit reports that the executed SOLUTION cards match the authenticated donor history and element-average damage values to input-card printing precision.",
+        "The 53222 label-offset zero-fill defect is restricted to the offline parity probe according to the new audit. Withdraw the earlier hypothesis that zero-filled executed V2 cards explain the observed collapse.",
+        "The audit reports consistent kN-mm units without an additional factor-of-1000 conversion error between the donor NPZ and the executed cards.",
+        "V2 F111 already used triangular history initialization consistent with the frozen UEL's initialization-read slots.",
+        "The remaining triangular SVARS7 runtime semantic conflict is not corrected by accurate initial cards.",
+        "The S01 versus P20 comparison is appropriate for diagnosing sensitivity to first-increment initialization and subsequent committed-state evolution."
+      ],
+      "scientific_qualifications": [
+        "S01 is a matched single-increment control derived from V2 F111, not an entirely new physical correction.",
+        "P20 changes numerical increment subdivision, not material physics, mesh, donor displacement or the frozen UEL.",
+        "The donor history maxima are unusually large relative to the elastic modulus. Card-to-NPZ agreement establishes transcription consistency but does not independently establish physical correctness of those history magnitudes.",
+        "The reported donor nodal damage maximum of 1.00127 exceeds the proposed feasibility tolerance. Preserve this condition transparently for the diagnostic; do not silently clip it or claim that the initial donor is feasible.",
+        "The diagnostic is not a production qualification of damage irreversibility or constrained phase-field stationarity.",
+        "An improved force response after increment 1 would support increment-lifecycle sensitivity, but would not uniquely prove history pinning as the sole cause."
+      ],
+      "authorized_scientific_inputs": {
+        "source_commit": "d9abd2b6662feb04e91700fe205b3d9735199149",
+        "package": "models/pandey_kumar_mode1/324_c22_factorial_v3",
+        "donor_npz_sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+        "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "donor_displacement_mm": 0.27179256081581116,
+        "donor_reaction_force_kn": 0.4573776125907898,
+        "variants": {
+          "S01": {
+            "deck": "PK_C22V3_S01.inp",
+            "deck_sha256": "A915903F00227619FBFD1F0EB50C8C828B55BA00D7BFD1BDD3EB32629B89CF89",
+            "inactive_manifest_sha256": "E0A78709CCEBD6BE449F6BC95B27800F89666E1AF9DAABDAB2C296136C6A9185",
+            "initial_increment": 1.0,
+            "minimum_increment": 1.0,
+            "maximum_increment": 1.0,
+            "total_step_time": 1.0,
+            "expected_accepted_increments": 1
+          },
+          "P20": {
+            "deck": "PK_C22V3_P20.inp",
+            "deck_sha256": "6457D79C78CCAF23FF47749995746E3C3224B928819F642E84D8F62ED67A7A59",
+            "inactive_manifest_sha256": "CF99BCF366FBE00457B6E34B1F8831142C853B879DAA93A190B7F4709BE07B05",
+            "initial_increment": 0.05,
+            "minimum_increment": 0.05,
+            "maximum_increment": 0.05,
+            "total_step_time": 1.0,
+            "expected_accepted_increments": 20
+          }
+        }
+      }
+    },
+    "B_execution_activation": {
+      "decision": "APPROVE",
+      "authorization_status": "ACTIVATED_SUBJECT_TO_MANDATORY_TECHNICAL_PREFLIGHT",
+      "campaign_id": "CASE3_C22_V3_MATCHED_INCREMENT_DIAGNOSTIC",
+      "authorized_named_jobs": [
+        "M1_C22V3_S01_DC",
+        "M1_C22V3_S01",
+        "M1_C22V3_P20_DC",
+        "M1_C22V3_P20"
+      ],
+      "execution_envelope": {
+        "maximum_datacheck_submissions": 2,
+        "maximum_solve_submissions": 2,
+        "maximum_total_new_pbs_submissions": 4,
+        "maximum_submissions_per_named_job": 1,
+        "automatic_retries": 0,
+        "cpus_per_job": 1,
+        "memory_gb_per_job": 16,
+        "datacheck_walltime_hours_per_job": 1,
+        "solve_walltime_hours_per_job": 2,
+        "maximum_aggregate_requested_cpu_hours": 6,
+        "maximum_requested_concurrency": 2,
+        "effective_concurrency_under_verified_current_gate": 1,
+        "execution_mode": "Single-rank serial Abaqus.",
+        "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "cumulative_pbs_cap": null,
+        "historical_accounting_reset": false,
+        "direct_qsub": 0,
+        "unaccounted_login_node_abaqus_runs": 0,
+        "frozen_uel_modifications": 0,
+        "protected_job_1424916_modifications": 0,
+        "licence_gate_changes": 0
+      },
+      "mandatory_technical_corrections": [
+        {
+          "finding": "Both published datacheck PBS scripts contain duplicated _DC_DC suffixes in PBS job names and JOB_NAME variables, whereas the execution manifests authorize the corresponding single-_DC identities.",
+          "required_action": "Correct the scheduler job names, JOB_NAME variables and associated log identifiers to match the four authorized named identities exactly. Rehash affected technical files before registration."
+        },
+        {
+          "finding": "The inspected gate reserve function generates reservation identities of the form RES-M1C3-N2-{manifest-prefix}-{job-id}, while the published PBS scripts contain hardcoded RES-C22V3 identifiers.",
+          "required_action": "Verify that the existing qualified reservation-injection or staging mechanism binds the actual authenticated reservation identity to the executed job, watchdog record and datacheck receipt. If no such binding exists, restore it using the established qualified execution mechanism. Do not fabricate receipts or manually substitute unrelated reservation identifiers."
+        },
+        {
+          "finding": "The published P20 solve script calls run-watchdog directly without a visible compute-side solve-precondition verification invocation.",
+          "required_action": "Verify that the established execution gate enforces the variant-specific authentic datacheck receipt and that the actual staged solve input and UEL are bound to that receipt. Restore the existing qualified solve-precondition mechanism if absent. Apply the same verification to S01."
+        },
+        {
+          "finding": "The directly inspected Case 3 reservation code still requires zero active jobs or pending reservations before accepting another Case 3 reservation.",
+          "required_action": "Respect the currently enforced single-job exclusivity. Execute the four-job campaign sequentially unless a separately qualified and already authorized concurrency mechanism is available. Do not weaken or bypass the gate merely to obtain concurrency."
+        },
+        {
+          "finding": "The historical named-job backfill relies partly on historical manifest availability. Missing or superseded manifests may prevent complete reconstruction of original campaign identities.",
+          "required_action": "Preserve all historical counts and reconcile actual scheduler identities. Confirm that none of the four newly authorized V3 identities has already been consumed or ambiguously reserved. Verify this under the locked live ledger before each submission."
+        },
+        {
+          "finding": "The executor reports two pre-existing gate-test failures.",
+          "required_action": "Record their exact test names, expected behavior and relevance to this campaign. Do not execute if either failure undermines named-job uniqueness, authorization, reservation identity, licence attribution or datacheck-to-solve dependency."
+        }
+      ],
+      "technical_amendment_scope": {
+        "authorized": [
+          "Correction of PBS job naming and log naming.",
+          "Existing qualified reservation binding.",
+          "Existing qualified datacheck receipt verification.",
+          "Manifest hash updates required by these specific technical corrections and authenticated activation.",
+          "Local static and regression checks of these corrections."
+        ],
+        "not_authorized": [
+          "Changing either approved scientific input deck.",
+          "Changing the frozen UEL.",
+          "Adding job identities or submission attempts.",
+          "Changing the specified increment controls.",
+          "Weakening execution, licence, notification, reservation or provenance checks.",
+          "Reopening general PAD infrastructure development."
+        ],
+        "registration_rule": "Preserve the inactive manifest versions. Register the authenticated activated versions with updated technical-file hashes and an explicit amendment record. The four named job identities and scientific deck hashes remain fixed. Manifest changes cannot replenish the submission budget."
+      },
+      "execution_order": [
+        "Validate this response through the existing authenticated bridge.",
+        "Complete the specific mandatory technical corrections and local preflight.",
+        "Recalculate and compare both scientific deck hashes and the frozen UEL hash.",
+        "Verify exact donor provenance and that the scientific deck comparison matches the intended increment-only intervention.",
+        "Check live scheduler, scratch-space, licence and notification prerequisites.",
+        "Register the bounded campaign and reconcile the four stable job identities.",
+        "Prioritize P20 datacheck and its dependent solve because P20 tests the new numerical hypothesis.",
+        "Execute S01 datacheck and its dependent solve as the matched control.",
+        "Allow concurrency only if permitted by an already qualified authenticated execution mechanism.",
+        "Extract each completed result immediately and preserve failed attempts.",
+        "Do not repeat any job after an unsuccessful or ambiguous submission."
+      ],
+      "additional_review_required_before_submission": false,
+      "qualification": "No additional general scientific readiness handoff is required if the mandatory technical preconditions are satisfied within the stated amendment scope. An actual unresolved authenticated execution blocker still prevents the affected submission."
+    },
+    "C_scientific_acceptance_and_followup": {
+      "decision": "APPROVE",
+      "decision_B_scientific_acceptance": "NOT_REQUESTED_NOT_ESTABLISHED",
+      "decision_C_goal_completion": "NOT_REQUESTED_NOT_ESTABLISHED",
+      "acceptance_thresholds": {
+        "reference_force_kn": 0.4573776125907898,
+        "force_lower_bound_kn_approx": 0.43450873,
+        "force_upper_bound_kn_approx": 0.48024649,
+        "maximum_absolute_relative_force_change": 0.05,
+        "mechanical_residual_target": 1e-12,
+        "mechanical_residual_upper_limit": 1e-10,
+        "phase_field_stationarity_upper_limit": 1e-06,
+        "feasibility_upper_limit": 1e-07,
+        "minimum_permitted_nodal_damage_change": -1e-07,
+        "committed_history_preservation": "Mandatory",
+        "energy_work_consistency": "Mandatory",
+        "artificial_damage_locking": "Prohibited",
+        "missing_metric_classification": "MISSING_NOT_PASS"
+      },
+      "required_results": [
+        "Actual PBS identities and authenticated datacheck-to-solve receipts.",
+        "Native solver completion status, accepted increments, iterations and cutbacks.",
+        "Reference-node displacement and reaction force at every accepted increment.",
+        "Reaction-force deviation relative to the authentic Cycle21 donor.",
+        "Elastic energy, fracture energy and total energy at every accepted increment.",
+        "External work and consistent donor-relative energy accounting where supported.",
+        "Physical nodal displacement and damage fields.",
+        "Separate quadrilateral and triangular integration-point history comparisons.",
+        "Minimum nodal damage change relative to the donor and previous accepted state.",
+        "Feasibility violations and committed-history-floor violations.",
+        "Mechanical and phase-field residual evaluations where independently supported.",
+        "Matched-state mesh and damage plots.",
+        "CPU time, walltime and actual accepted-increment count.",
+        "Complete artifact inventory and hashes."
+      ],
+      "classification_rules": {
+        "both_pass": "Corrected matched initialization is promising; investigate reproducibility and remaining physical gates.",
+        "S01_fails_P20_passes_all_gates": "Increment-lifecycle sensitivity supported; proceed toward a separately authorized genuine adaptive transition.",
+        "P20_collapses_and_stays_collapsed": "Multi-increment escape is insufficient as a remedy. Do not infer that first-increment initialization is irrelevant.",
+        "P20_force_recovers_with_healing": "UNPHYSICAL_RECOVERY_FAIL.",
+        "both_collapse": "The frozen UEL initialization, donor representation or near-critical stability limitation remains unresolved. Do not claim a unique causal mechanism without further evidence.",
+        "incomplete_increment_sequence": "SOLVER_FAILURE_OR_INCOMPLETE_DIAGNOSTIC. Preserve available states; do not retry automatically."
+      },
+      "scientific_priority_after_results": [
+        "If P20 fails, discontinue arbitrary increment-count sweeps without supporting evidence.",
+        "Investigate the actual first-increment transition and whether the accepted state loses donor history or nodal damage consistency.",
+        "Reconcile the authentic element-average mechanical parity result with the independently reconstructed coupled phase-field residual.",
+        "Distinguish physical near-critical ligament instability from artificial state reconstruction failure.",
+        "Maintain the earlier-load Cycle1 investigation as a separate research lane.",
+        "Do not reopen Method A optimization or mandatory phase-field stationarity at 1e-10."
+      ],
+      "parallel_Cycle1_scope": {
+        "status": "CONTINUE_EXISTING_OFFLINE_PREPARATION",
+        "new_PBS_submissions_authorized": 0,
+        "new_numerical_solves_authorized": 0,
+        "instruction": "Continue previously authorized Cycle1 offline scientific preparation while V3 jobs are queued or executing. Do not delay the V3 campaign for this separate preparation."
+      }
+    }
+  },
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "d9abd2b6662feb04e91700fe205b3d9735199149",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/d9abd2b6662feb04e91700fe205b3d9735199149",
+      "finding": "Retrieved the commit and inspected both inactive V3 authorization manifests. Their declared scientific inputs, deck hashes, serial resource requirements and named datacheck-to-solve dependencies match the requested bounded campaign."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "cb60cd124c7e5b78e8c7f1fac679a550ff088760",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/cb60cd124c7e5b78e8c7f1fac679a550ff088760",
+      "finding": "Inspected C22_V2_ZERO_FILL_AND_UNITS_AUDIT.json. The committed audit explicitly limits the zero-fill defect to offline parity probing and reports correct V2 donor-history initialization cards. This supersedes the earlier hypothesis concerning zero-filled executed cards."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/324_c22_factorial_v3/varP20/submit_M1_C22V3_P20_DC.pbs",
+      "finding": "The script declares M1_C22V3_P20_DC_DC as its PBS job name and JOB_NAME value, inconsistent with the manifest's M1_C22V3_P20_DC identity."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/324_c22_factorial_v3/varS01/submit_M1_C22V3_S01_DC.pbs",
+      "finding": "The same duplicated datacheck suffix exists for S01."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/324_c22_factorial_v3/varP20/submit_M1_C22V3_P20.pbs",
+      "finding": "The script requests one CPU and 16 GB with a two-hour PBS walltime and a 6900-second watchdog limit. It contains a hardcoded reservation identifier and does not visibly invoke a compute-side solve-precondition verifier."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/hpc/mode1_execution_gate.py",
+      "finding": "Inspected named_job_identity, named_job_ledger, require_named_job_fresh and reserve. The new implementation contains hash-independent named-job accounting and a locked reservation-time duplicate check. It also retains Case 3 single-job exclusivity and generates reservation identifiers from the manifest prefix and job identity."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "The full donor NPZ hash, exact two-line scientific deck difference, actual manifest SHA-256 values, three passing named-job tests, two pre-existing test failures and live ledger reconciliation are reported by the executor. These were not independently recomputed or rerun."
+    },
+    {
+      "classification": "INFERRED",
+      "finding": "The matched S01/P20 pair is a scientifically economical next experiment because the corrected audit removes the executed-deck zero-fill hypothesis while leaving first-increment lifecycle sensitivity unresolved."
+    }
+  ],
+  "gaps": [
+    "Complete scientific input deck bytes and actual donor NPZ bytes were not independently rehashed.",
+    "The reported donor-to-card comparison was inspected as a committed audit; the underlying numerical comparison was not independently reproduced.",
+    "The reported history maxima require further physical interpretation despite consistent card units.",
+    "The authenticated donor already contains damage overshoot relative to the new feasibility threshold.",
+    "Actual Abaqus SVARS lifecycle behavior across nonlinear iterations remains incompletely qualified.",
+    "Exact live scheduler, licence, scratch-space and authenticated reservation status remain inaccessible to this reviewer.",
+    "The existing controller's reservation binding and datacheck receipt enforcement must be demonstrated for the actual staged jobs.",
+    "Two existing gate-test failures require relevance classification.",
+    "No V3 numerical outcomes exist at the reviewed commit.",
+    "No Method C scientific acceptance or master-goal completion is established."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation": "ACTIVATE_AND_EXECUTE_C22_V3_MATCHED_INCREMENT_DIAGNOSTIC",
+    "priority": "IMMEDIATE",
+    "instruction": "CONTINUE WORKING. Decision A is approved and the four-submission V3 execution envelope is activated subject to the mandatory technical preflight. Correct the two duplicated datacheck job-name suffixes, verify authentic reservation binding and datacheck receipt enforcement, and register the activated manifests without changing either scientific deck or the frozen UEL. Perform the necessary local checks within this operation; do not request another general readiness review. Respect the existing Case 3 single-job scheduler gate. Prioritize P20 and then execute S01, each solve following its own verified datacheck. Use only scripts/hpc/Invoke-Mode1Execution.ps1. Preserve every failed or ambiguous attempt and never replenish consumed authority through manifest edits. Extract per-increment numerical evidence, classify the response against the approved diagnostic rules, and continue the existing Cycle1 offline preparation in parallel. Publish the scientific results and next targeted continuation proposal through the mandatory authenticated bridge.",
+    "authorized_limits": {
+      "new_datacheck_submissions": 2,
+      "new_solve_submissions": 2,
+      "maximum_total_new_pbs_submissions": 4,
+      "maximum_submissions_per_named_job": 1,
+      "maximum_requested_concurrency": 2,
+      "effective_current_gate_concurrency": 1,
+      "automatic_retries": 0,
+      "unaccounted_login_node_abaqus_runs": 0,
+      "scientific_deck_modifications": 0,
+      "frozen_uel_modifications": 0,
+      "direct_qsub": 0,
+      "direct_bridge_file_writes": 0,
+      "licence_gate_changes": 0,
+      "protected_job_1424916_modifications": 0,
+      "cycle1_new_pbs_submissions": 0,
+      "cycle1_new_numerical_solves": 0
+    },
+    "completion_checks": [
+      "Both scientific deck hashes remain identical to the authorized values.",
+      "All technical corrections are documented and the activated manifests are authenticated.",
+      "Exactly four stable named-job identities are registered with no duplicate consumption.",
+      "Each actual solve has a genuine variant-specific qualified datacheck receipt.",
+      "Every authorized job has a recorded completed, failed or explicitly blocked status.",
+      "S01 and P20 accepted-increment histories are extracted without imputing missing states.",
+      "Reaction-force, damage, history, feasibility, residual and energy evidence is assessed against the unchanged gates.",
+      "Historical V1 and V2 accounting anomalies remain preserved.",
+      "The campaign classification and next scientific operation are committed.",
+      "The master goal remains OPEN."
+    ],
+    "blocker_handling": "If a technical precondition cannot be satisfied through the existing qualified mechanisms, isolate the affected job, preserve its evidence and continue other independent authorized preparation or execution where permitted. Do not suspend all research merely because one configuration is blocked. No administrative bypass, fabricated receipt or unauthorized retry is permitted."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether subdivision into twenty accepted fixed-load increments changes the reaction-force collapse observed during single-increment donor-state reconstruction under the frozen UEL, without damage healing or committed-history loss.",
+    "expected_numerical_result": "Authentic matched S01 and P20 numerical outcomes, including per-increment reaction force, elastic and fracture energy, state evolution and available residual diagnostics, establishing whether multi-increment continuation is a physically admissible remedy or an insufficient intervention.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": {
+    "decision_A_execution_activation": "APPROVED_WITH_MANDATORY_TECHNICAL_PREFLIGHT",
+    "decision_B_scientific_acceptance": "NOT_ESTABLISHED",
+    "decision_C_goal_completion": "NOT_ESTABLISHED",
+    "authorized_new_PBS_submissions": 4,
+    "authorized_datachecks": 2,
+    "authorized_solves": 2,
+    "prioritized_variant": "P20",
+    "matched_control": "S01",
+    "executed_V2_zero_fill_hypothesis": "WITHDRAWN_BASED_ON_NEW_AUDIT",
+    "first_increment_lifecycle_hypothesis": "REMAINS_OPEN",
+    "named_job_accounting": "IMPROVED_PENDING_LIVE_PREFLIGHT",
+    "effective_current_concurrency": 1,
+    "cycle1_parallel_offline_preparation": "CONTINUE",
+    "general_PAD_development": "PARKED",
+    "master_goal_status": "OPEN",
+    "stop_research": false
+  }
+}
