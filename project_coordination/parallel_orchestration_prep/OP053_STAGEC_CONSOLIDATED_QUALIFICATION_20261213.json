@@ -1,0 +1,24 @@
+{
+  "record": "OP053_STAGEC_CONSOLIDATED_QUALIFICATION",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision": "HPCAJ INSUFFICIENT_EVIDENCE F0B1BD5A (mandatory bindings + actual manifest + deployment distinction)",
+  "mandatory_bindings_added": [
+    "review_correlation_id REQUIRED nonempty and equal to dispatcher correlation (no longer optional)",
+    "single_attempt_identity exact nonempty regex + equality with decision",
+    "pinned_checkout_commit 40-hex required + equality with decision reviewed_commit"
+  ],
+  "hashes": {
+    "gate_after": "0DB68B237B6761161F8EE63A5D3602F44E5A60AAD2E1C08FF8BF3D6CAAF46C38",
+    "preflight": "BDBB3D0CACB24ED51BF994951103023587460B8AA505EA4565D4F0D7C0F74A69",
+    "driver": "A9D8F4C649BBB7760B47615158C9E7E6B006E62362E0469CAB630F1BED5FDA46",
+    "helper": "10BD8322048452EBDE1A8561CCED9BC7D27F91D9F100708941CEAC4CE295C2F4",
+    "production_candidate_manifest_sha256": "c6adaa824009f695741df11b2309dfdbb46a363b9244f979eec6bad77d5bedcf",
+    "command_sha256": "9fd58d47ea7abad6a6cfa424c7f5e648050c17895bbad8a0a1c079a867b21826"
+  },
+  "e2e": "REAL_VALIDATE_PASS -> REAL_REVIEW_PASS (mandatory bindings) -> PREPARE_PASS -> RESERVE 1/7 -> STAGEAB preserved reject. E2E_STAGEC_PASS on production-candidate manifest with real driver/helper/PBS hashes. Synthetic dispatcher receipt labeled fixture-only.",
+  "deployment_distinction": "REMAINING OBSTACLE IS DEPLOYMENT AUTHORITY, not technical qualification: (1) revised gate+preflight must be deployed to main repo (wrapper ROOT) - prep single-writer scope prohibits main edits; (2) real dispatcher REVIEWED approval bound to production manifest hash must be registered; (3) remote preflight script on HPC must be updated to BDBB3D0C via authorized route and hash-verified. None performed; zero submissions.",
+  "evidence_commit": "6bc32bf5fd7fea8a5fdbe2c959d0f2618581da40",
+  "proposal": "Authorize deployment (gate+preflight+driver staging to main) + dispatcher registration, then exactly ONE Invoke-Mode1Execution.ps1 SEMI submission (8CPU/32GB/4h) under identity OP053_BUDGET600_SEMI_20261213_001.",
+  "submissions": 0,
+  "master_goal_status": "OPEN"
+}

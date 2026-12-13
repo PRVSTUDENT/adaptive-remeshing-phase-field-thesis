@@ -312,9 +312,21 @@ def require_stagec_review(batch, key, root=ROOT):
     corr = str(decision.get('correlation_id') or '')
     require(bool(corr) and re.fullmatch(r'HND-[A-Za-z0-9_-]+', corr),
             'Stage C review correlation missing or malformed')
+    # HPCAJ mandatory bindings: correlation is REQUIRED (not optional),
+    # attempt identity must be exact nonempty, reviewed commit pinned.
     declared = batch.get('review_correlation_id')
-    if declared:
-        require(str(declared) == corr, 'Stage C correlation mismatch')
+    require(bool(declared), 'Stage C manifest correlation binding required')
+    require(str(declared) == corr, 'Stage C correlation mismatch')
+    ident = str(batch.get('single_attempt_identity') or '')
+    require(bool(ident) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{7,127}', ident),
+            'Stage C attempt identity missing or malformed')
+    require(str(decision.get('single_attempt_identity') or '') == ident,
+            'Stage C attempt identity mismatch')
+    reviewed_commit = str(batch.get('pinned_checkout_commit') or '')
+    require(re.fullmatch(r'[0-9a-f]{40}', reviewed_commit),
+            'Stage C reviewed runtime commit required (40-hex)')
+    require(str(decision.get('reviewed_commit') or '') == reviewed_commit,
+            'Stage C reviewed commit mismatch')
     require(decision.get('approval_scope') == 'STAGE_C_FORWARD_DIAGNOSTIC'
             and decision.get('goal_id') == 'METHOD_C_NORMAL_BASELINE_RESOLUTION_V1'
             and decision.get('task_id') == batch.get('review_task_id')
