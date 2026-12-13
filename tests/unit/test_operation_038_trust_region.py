@@ -643,6 +643,25 @@ def test_OP053R10_exact_line_search_selects_best_feasible():
     assert np.all(xt[nu:nu + npd] >= lo - 1e-12) and np.all(xt[nu:nu + npd] <= up + 1e-12)
 
 
+def test_OP053R10_schur_matches_dense():
+    # Schur reduced solve must match factorized coupled solve on identical
+    # active-set path, both validator-descent (Decision B R10MB).
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    kw = dict(column_scaling=True, descent_safeguard=True, safeguard_z=d + lam0,
+              pdas_direction=True, pdas_lam=lam0)
+    p_fac, dg_fac = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                      lo, up, fixed, 5.0, **kw)
+    p_sch, dg_sch = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                      lo, up, fixed, 5.0, pdas_schur=True, **kw)
+    assert dg_fac['pdas_direction']['applied'] is True
+    assert dg_sch['pdas_direction']['applied'] is True
+    assert np.allclose(p_fac, p_sch, atol=1e-9, rtol=1e-7)
+    for p in (p_fac, p_sch):
+        vd = validate_trust_region_direction(p, F, J, d + lam0, lo, up, fixed, d)
+        assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
+
+
 def test_OP053R10_pdas_rejects_invalid_inputs():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     with pytest.raises(ValueError):

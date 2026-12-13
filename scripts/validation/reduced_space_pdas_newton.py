@@ -40,7 +40,7 @@ def prescribed_damage_increments(d, lower, upper, active_lower, active_upper, fi
 
 
 def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A_full,
-                           sparse_direct=False):
+                           sparse_direct=False, schur=False):
     """One reduced-space PDAS Newton step with explicit active set.
 
     Returns (du, dd_full, dlam_full, diagnostics)."""
@@ -65,7 +65,24 @@ def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A
     rhs_u = -Ru - (Kud_s[:, A_idx] @ dd_A if A_idx.size else 0.0)
     rhs_dI = -Rd_raw[I_idx] - (Kdd_s[I_idx][:, A_idx] @ dd_A if A_idx.size else 0.0)
     rhs = np.concatenate([rhs_u, rhs_dI])
-    if sparse_direct:
+    if schur and I_idx.size:
+        # Block-preconditioned/Schur successor (Decision B R10MB): eliminate
+        # du via Kuu factorization, solve reduced (I,I) Schur system exactly,
+        # back-substitute. Algebraically identical to the coupled solve;
+        # isolates coupling-block treatment from step-length effects.
+        from scipy.sparse.linalg import factorized as _fact, spsolve as _sps
+        _sol_u = _fact(Kuu_s.tocsc())
+        _yu = _sol_u(rhs_u)
+        if np.any(Kud_I.nnz):
+            _Z = _sol_u(Kud_I.toarray()) if Kud_I.shape[1] else np.zeros((nu, 0))
+            _S = Kdd_II - Kdu_I @ _Z
+            _rhs_s = rhs_dI - Kdu_I @ _yu
+            _dd_s = _sps(sparse.csc_matrix(_S), _rhs_s)
+        else:
+            _dd_s = _sps(Kdd_II.tocsc(), rhs_dI)
+        _du_s = _yu - (_sol_u(Kud_I @ _dd_s) if np.any(Kud_I.nnz) else 0.0)
+        sol = np.concatenate([_du_s, _dd_s])
+    elif sparse_direct:
         # RELEASE10 sparse-direct variant (Decision B 0323323A): exact sparse
         # LU via spsolve on the identical reduced system; isolates linear
         # solver accuracy from nonlinear/active-set behaviour.
@@ -680,7 +697,7 @@ def deadline_expired(deadline, now=None):
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None,
                       column_scaling=False, descent_safeguard=False, safeguard_z=None,
-                      pdas_direction=False, pdas_lam=None, pdas_sparse_direct=False):
+                      pdas_direction=False, pdas_lam=None, pdas_sparse_direct=False, pdas_schur=False):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -849,7 +866,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             _m_lo = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 <= lower) & ~fx
             _m_up = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 >= upper) & ~fx
             _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
-            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct))
+            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct), schur=bool(pdas_schur))
             _cons, _bad = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
             if _cons:
                 break
@@ -886,7 +903,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             _m_up = _m_up | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial > upper))
             _m_lo = _m_lo & ~fx; _m_up = _m_up & ~fx
             _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
-            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct))
+            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct), schur=bool(pdas_schur))
             _cons2, _bad2 = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
             if not _cons2:
                 _new_idx2, _cd2 = correct_active_set(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
@@ -903,7 +920,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 _m_lo = (_m_lo | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial < lower))) & ~fx
                 _m_up = (_m_up | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial > upper))) & ~fx
                 _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
-                _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct))
+                _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct), schur=bool(pdas_schur))
         _pp = np.zeros(J.shape[1])
         _pp[:nf] = _du; _pp[nf:nf + npd] = _ddf; _pp[nf + npd:nf + 2 * npd] = _dlamf
         _cons_f, _bad_f = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)

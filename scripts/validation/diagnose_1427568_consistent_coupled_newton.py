@@ -1318,7 +1318,7 @@ try:
         'OP050_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-050-FORWARD-PREDICTOR-RELEASE1-20261212-001',
         'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE4-20261212-001',
         'OP052_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE2-20261212-001',
-        'OP053_AUTHENTICATED_RELEASE': 'HND-PREP-PARALLEL-ORCH-R10KB-20261212-001'}
+        'OP053_AUTHENTICATED_RELEASE': 'HND-PREP-PARALLEL-ORCH-R10LB-20261212-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,
@@ -1557,6 +1557,7 @@ try:
                             descent_safeguard=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_direction=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_sparse_direct=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
+                            pdas_schur=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_lam=(_l_full[pidx] if STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE' else None),
                             safeguard_z=(_d_full[pidx] + _l_full[pidx]))
                     except Exception as _ex47:
