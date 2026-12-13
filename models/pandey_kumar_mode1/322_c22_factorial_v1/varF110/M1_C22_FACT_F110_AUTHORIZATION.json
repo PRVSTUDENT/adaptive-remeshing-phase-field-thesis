@@ -1,0 +1,65 @@
+{
+ "batch_name": "M1_C22_FACTORIAL_F110_BATCH",
+ "adapter": "mode1-qualified-batch-v2",
+ "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+ "scientific_scope": "MODE1",
+ "technical_stage": "CASE3_METHOD_C_N2",
+ "execution_boundary_classification": "BOUNDED_PARALLEL_FACTORIAL_HOLD_STEPS",
+ "automatic_retry": false,
+ "max_submissions": 2,
+ "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_322_c22_factorial_v1",
+ "historical_cumulative_pbs_submissions": 138,
+ "files": {
+  "PK_C22_FACT_F110.inp": "8386c8f174d7317a1b6a47b079e879a3ec6b105263e2e4be77c3757b17e017ce",
+  "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+  "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+  "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+  "submit_M1_C22_FACT_F110.pbs": "85cbed871a548bb9b19db8e9d8c1e823e609dcf58d0029614ecd8ed6601da7a2",
+  "submit_M1_C22_FACT_F110_DC.pbs": "3b3f0e948ed2fa446a7fb0103852b837e4a02d8b495afe5a78784d836c8e4bff"
+ },
+ "jobs": [
+  {
+   "id": "M1_C22_FACT_F110_DC",
+   "job_kind": "DATACHECK_BOOTSTRAP",
+   "purpose": "C22 factorial F110 datacheck (1 CPU, 16 GB, 1 h)",
+   "input": "PK_C22_FACT_F110.inp",
+   "user_subroutine": "f42_mixed_uel.for",
+   "pbs": "submit_M1_C22_FACT_F110_DC.pbs",
+   "datacheck": "PK_C22_FACT_F110_DC.dat",
+   "cpus": 1,
+   "memory_gb": 16,
+   "walltime_hours": 1,
+   "queue": "entry_imfdfkmq",
+   "execution": "single-rank serial",
+   "max_submissions": 1,
+   "depends_on": [],
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_322_c22_factorial_v1/submit_M1_C22_FACT_F110_DC.pbs\"",
+   "command_sha256": "f6d02a3fc9304bd299903d120e85826ac6463a3eacf5e2624dd46252e9b3f1f7"
+  },
+  {
+   "id": "M1_C22_FACT_F110",
+   "job_kind": "SOLVE",
+   "purpose": "C22 factorial F110 hold solve (1 CPU, 16 GB, 2 h)",
+   "depends_on": [
+    "M1_C22_FACT_F110_DC"
+   ],
+   "input": "PK_C22_FACT_F110.inp",
+   "user_subroutine": "f42_mixed_uel.for",
+   "pbs": "submit_M1_C22_FACT_F110.pbs",
+   "datacheck": "PK_C22_FACT_F110_DC.dat",
+   "cpus": 1,
+   "memory_gb": 16,
+   "walltime_hours": 2,
+   "queue": "entry_imfdfkmq",
+   "execution": "single-rank serial",
+   "max_submissions": 1,
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_322_c22_factorial_v1/submit_M1_C22_FACT_F110.pbs\"",
+   "command_sha256": "0c1c30aa7151963965612ba83f0391719e25bbc863b63028dbf693e5a5d37b87"
+  }
+ ],
+ "hypothesis": "C22 factorial variant F110 (A=F B=1 C=1 in FABC naming: A=history,B=damage,C=displacement).",
+ "acceptance": "DC bootstrap then SOLVE hold; RF2 vs 0.4573776125907898 recorded.",
+ "submission_authorized": true,
+ "datacheck_authorized": true,
+ "solve_authorized": true
+}

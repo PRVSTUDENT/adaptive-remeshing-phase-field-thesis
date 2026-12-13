@@ -1,0 +1,30 @@
+{
+  "campaign": "CASE3_C22_FACTORIAL_V1 (2^3, 8 serial UEL hold-step jobs)",
+  "scientific_question": "Which corrective mechanisms, alone/combined, prevent the Cycle22-style fixed-load force collapse (donor RF 0.457378 -> receiver hold 0.036443) when restart state is transferred to identical mesh at hold displacement?",
+  "common_setup": {
+    "mesh": "CYCLE21 physical mesh (26611 el, deck PK_METHOD_C_CASE3_CYCLE21.inp SHA F820C0702E9FC91517F21352510CAF900762C15495569B50431A54E1E27AED8A)",
+    "donor_state": "case3_cycle21_authenticated_donor.npz B48854FAE664B81FB9FA867BAFF310C546DE0F9609AB60244B06F40EE6 (offset-corrected, element-mean SDV damage/history)",
+    "load": "Step-1-Hold at donor U2=0.27179256081581116 (exact, NOT rounded 0.2718)",
+    "uel": "frozen CE8D5EDC (290 f42_mixed_uel.for) BYTE-IDENTICAL across all variants (factorial varies INPUT STATE only, never kernel)",
+    "resources": "1 CPU serial, 16 GB, 2 h walltime each, queue entry_imfdfkmq, max_submissions=1/job, automatic_retry=false",
+    "acceptance": "Hold Step-1 converged + RF2 within +/-5% of 0.4573776125907898 + no healing indicator; phase stationarity diagnostic logged"
+  },
+  "factors": {
+    "A_history_timing": {"0": "trial H (SVARS update in-place, historical default)", "1": "committed H floor (history frozen at donor committed values during hold)"},
+    "B_damage_representation": {"0": "nodal GP-mean reconstruction (V2 surrogate)", "1": "element-mean degradation state (historical UEL semantics, SDV1 mean direct)"},
+    "C_displacement_fidelity": {"0": "rounded hold U2=0.2718 (historical C22 deck card)", "1": "exact donor U2=0.27179256081581116"}
+  },
+  "runs": [
+    {"id": "F000", "A": 0, "B": 0, "C": 0, "role": "full historical baseline control (replicates C22 conditions)"},
+    {"id": "F100", "A": 1, "B": 0, "C": 0, "role": "A only"},
+    {"id": "F010", "A": 0, "B": 1, "C": 0, "role": "B only"},
+    {"id": "F001", "A": 0, "B": 0, "C": 1, "role": "C only"},
+    {"id": "F110", "A": 1, "B": 1, "C": 0, "role": "A+B"},
+    {"id": "F101", "A": 1, "B": 0, "C": 1, "role": "A+C"},
+    {"id": "F011", "A": 0, "B": 1, "C": 1, "role": "B+C"},
+    {"id": "F111", "A": 1, "B": 1, "C": 1, "role": "all corrections"}
+  ],
+  "outputs_per_job": ["RF2 hold terminal (kN)", "final RF2 error % vs donor", "converged increments/iterations (STA)", "max damage + front x (d>=0.5 connected)", "energy singles (UEL log)", "walltime"],
+  "interpretation": "Main effects + interactions from 8-run RF2/equilibrium outcomes; successful combination = runs passing +-5% RF + convergence. Historical F000 expected to reproduce collapse (~0.036 kN) confirming setup fidelity.",
+  "parallel_note": "Cycle1 Lane A (T3 half-increment continuation) remains OPEN separately; this campaign does not block on it. Bridge blocker preserved (no direct .ready manipulation)."
+}
