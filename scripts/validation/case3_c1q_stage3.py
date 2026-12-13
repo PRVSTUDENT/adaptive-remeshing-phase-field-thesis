@@ -116,7 +116,7 @@ def main():
             cnt={"solves":0,"ls":0}
             # prospective: QP internal solves counted after return + hard check
             d_opt,info=direct_active_set_qp(Kdd,Rd_raw,d_cur[pidx].copy(),lower_p,upper_p,fixed_p,30,cnt)
-            counters["solves"]+=cnt["solves"]; counters["ls"]+=cnt["ls"]
+            counters["solves"]=counters.get("solves",0)+cnt.get("solves",0); counters["ls"]=counters.get("ls",0)+cnt.get("ls",0)
             if counters["solves"]>SOLVE_MAX: raise BudgetExhausted("SOLVE in QP")
             dd_qp=(d_opt-d_cur[pidx].copy())
             # direction: QP damage direction at fixed u (staggered-consistent), mech restored per trial below

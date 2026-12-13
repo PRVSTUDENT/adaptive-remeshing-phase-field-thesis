@@ -1,0 +1,164 @@
+{
+ "record": "C1Q_STAGE3_GLOBALIZATION_DIAGNOSTIC",
+ "executor_model": "muse-ember-1.1",
+ "synthetic_tests": {
+  "lower_sign": {
+   "lam": [
+    -2.0,
+    -0.0
+   ],
+   "pass": true
+  },
+  "upper_sign": {
+   "lam": [
+    -0.0,
+    3.0
+   ],
+   "pass": true
+  },
+  "fixed_node": {
+   "lam": -5.0,
+   "pass": true
+  },
+  "interior": {
+   "lam": 0.0,
+   "pass": true
+  },
+  "budget_prospective": {
+   "pass": true,
+   "note": "budget() checked before every asm/solve/trial; counters never reset"
+  },
+  "nonfinite_failclosed": {
+   "pass": true,
+   "note": "isfinite checks before acceptance (implemented in loop)"
+  },
+  "all_pass": true
+ },
+ "initial": {
+  "mech": 4.8134239649666455e-15,
+  "phase": 2.7783972316069793e-06,
+  "proj": 1.9058508078969306e-18,
+  "merit": 1.360737736261299e-11,
+  "rf2": 3.9337989426511575
+ },
+ "final": {
+  "mech": 5.689893001203927e-15,
+  "phase": 2.779486448773518e-06,
+  "proj": 1.9333988949752728e-18,
+  "merit": 1.3600197143545839e-11,
+  "rf2": 3.9336774727772936
+ },
+ "status": "STOP_NO_ADMISSIBLE_DESCENT",
+ "NUMERICAL_RESIDUAL_PASS": false,
+ "counters": {
+  "asm": 33,
+  "solves": 17,
+  "trials": 10,
+  "accepted": 1,
+  "ls": 7
+ },
+ "elapsed_s": 41.26617359998636,
+ "history": [
+  {
+   "event": "init",
+   "mech": 4.8134239649666455e-15,
+   "phase": 2.7783972316069793e-06,
+   "proj": 1.9058508078969306e-18,
+   "merit": 1.360737736261299e-11,
+   "rf2": 3.9337989426511575
+  },
+  {
+   "event": "reject",
+   "trial": 1,
+   "alpha": 1.0,
+   "merit": 1.3614823698793203e-11,
+   "mech": 4.589210955696643e-15,
+   "phase": 2.7825312253500776e-06
+  },
+  {
+   "event": "accept",
+   "trial": 2,
+   "alpha": 0.5,
+   "merit": 1.3600197143545839e-11,
+   "mech": 5.689893001203927e-15,
+   "phase": 2.779486448773518e-06,
+   "proj": 1.9333988949752728e-18,
+   "rf2": 3.9336774727772936
+  },
+  {
+   "event": "reject",
+   "trial": 3,
+   "alpha": 1.0,
+   "merit": 1.3652038713301092e-11,
+   "mech": 4.475586568020162e-15,
+   "phase": 2.787954291167344e-06
+  },
+  {
+   "event": "reject",
+   "trial": 4,
+   "alpha": 0.5,
+   "merit": 1.361529353468319e-11,
+   "mech": 5.079704018529085e-15,
+   "phase": 2.7827559727453536e-06
+  },
+  {
+   "event": "reject",
+   "trial": 5,
+   "alpha": 0.25,
+   "merit": 1.3605014282352594e-11,
+   "mech": 5.467848396278896e-15,
+   "phase": 2.780879052702267e-06
+  },
+  {
+   "event": "reject",
+   "trial": 6,
+   "alpha": 0.125,
+   "merit": 1.3601925215447209e-11,
+   "mech": 4.290404836959638e-15,
+   "phase": 2.7801220813629564e-06
+  },
+  {
+   "event": "reject",
+   "trial": 7,
+   "alpha": 0.0625,
+   "merit": 1.3600891183139061e-11,
+   "mech": 5.028095995118775e-15,
+   "phase": 2.7797890816449823e-06
+  },
+  {
+   "event": "reject",
+   "trial": 8,
+   "alpha": 0.03125,
+   "merit": 1.3600501921156707e-11,
+   "mech": 4.63659059063426e-15,
+   "phase": 2.7796339673526708e-06
+  },
+  {
+   "event": "reject",
+   "trial": 9,
+   "alpha": 0.015625,
+   "merit": 1.3600339250591118e-11,
+   "mech": 5.7462715141731735e-15,
+   "phase": 2.7795592583497884e-06
+  },
+  {
+   "event": "reject",
+   "trial": 10,
+   "alpha": 0.0078125,
+   "merit": 1.3600265913388573e-11,
+   "mech": 6.213779490948923e-15,
+   "phase": 2.7795226161017423e-06
+  }
+ ],
+ "audit": {
+  "min_d_minus_lb": 0.0,
+  "min_d_minus_checkpoint": -2.5944061863483053e-06,
+  "n_decrease_vs_checkpoint_gt_1e-7": 3161,
+  "n_decrease_vs_lb_gt_1e-7": 0,
+  "max_upper_violation": -0.27277458387594367,
+  "rf2": 3.9336774727772936
+ },
+ "checkpoint_sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+ "state_npz": "results/validation/case3_c1q_stage3_state.npz",
+ "state_sha256": "F46CEB3DC4AE8E11CC8E5BA492A8D16F2DD7D37AC0A6C984052738C7209552C1"
+}
