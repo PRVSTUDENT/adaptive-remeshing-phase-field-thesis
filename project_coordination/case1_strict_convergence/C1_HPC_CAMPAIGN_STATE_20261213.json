@@ -1,0 +1,22 @@
+{
+  "record": "C1_HPC_CAMPAIGN_STATE",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "owner_directive": "HPC parallel acceleration: concurrent gate-only submissions, multicore Python, serial UEL, finite per-op budgets, reconcile blockers before submission.",
+  "deployment_completed": {
+    "gate": "0DB68B23 (Stage C adapter + mandatory bindings) deployed main==prep",
+    "preflight": "BDBB3D0C deployed",
+    "driver": "A9D8F4C6 (budget600+progress) deployed",
+    "helper": "10BD8322 deployed",
+    "py_compile": "PASS all"
+  },
+  "queue": "entry_imfdfkmq enabled/started, user queue empty (stuck 1428233-35 finished at walltime); selector recommends entry route.",
+  "local_donor": "TEMP-redirect run reached Step-2 77.8% (restart inc389) then aborted on shell timeout; ODB partial (585MB) NOT a valid terminal donor. C: pressure was root cause of earlier CFM failures (now 5.1GB free after cleanup).",
+  "sole_remaining_blocker": {
+    "id": "DISPATCHER_SIGNED_APPROVAL_MISSING",
+    "detail": "gate.require_stagec_review calls review_dispatcher.approved_review() which recomputes packet fingerprint and verifies Ed25519 signature (configs/controller/review_bridge_public.pem exists) over canonical decision. No signed REVIEWED receipt exists for any Stage C operation (no method_c_case3_local_stagec* files in review_dispatch). Fabricating one is prohibited. The bridge APPROVE decisions (HPCAG/HPCAH/HPCAI/HPCAJ/HPCAK, Case1 C0F95619) are Tampermonkey-transported, NOT Ed25519 dispatcher receipts.",
+    "required": "Register operation definition(s) for Stage C forward diagnostics (Case3 SEMI identity OP053_BUDGET600_SEMI_20261213_001 + Case1 C1-A forward) and obtain signed dispatcher REVIEWED approvals bound to exact manifest hashes (production manifest c6adaa82 for Case3; Case1 manifest after donor generation). Then Invoke-Mode1Execution.ps1 submits concurrently (finite budget: Case3 1 job 8CPU/32GB/4h; Case1 1 job 8CPU/32GB/4h proposed)."
+  },
+  "submissions_this_campaign": 0,
+  "abaqus_local_attempts": "donor generation attempts only (datacheck PASS, solve aborted 77.8% - no terminal claim)",
+  "master_goal_status": "OPEN"
+}
