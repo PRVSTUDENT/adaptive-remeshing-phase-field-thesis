@@ -1,0 +1,172 @@
+{
+  "schema": "PKG312_N1_RES_G01_G02_G03_CLARIFICATION_V1",
+  "rev312_n1_res_g01": {
+    "finding_id": "REV312-N1-RES-G01",
+    "donor_step_inc": [
+      2,
+      400
+    ],
+    "donor_temporal_meaning": {
+      "definition": "donor lb_term at (2, 400) equals aud['next_lb_by_nid'] = max(lb_prev, d_400), i.e., the exact latest committed damage lower bound AFTER accepting Step 2 Increment 400 (max_lb_recurrence_diff vs LOP2_COMMIT = 5.55e-17).",
+      "min_donor_lb_minus_donor_d": 0.0,
+      "max_donor_lb_minus_donor_d": 1.3877787807814457e-16,
+      "nodes_where_lb_gt_d_by_1e12": 0,
+      "nodes_where_lb_lt_d": 0,
+      "max_abs_lb_minus_d_at_2_400": 1.3877787807814457e-16
+    },
+    "serialized_deck_binding": {
+      "restart_d_base_equals_lb_mapped_max_diff": 0.0,
+      "deck_uses_guarded_lb_for_both_d_base_and_lb": true,
+      "unguarded_d_mapped_is_not_serialized_to_inp": true
+    },
+    "common_point_comparisons_against_latest_accepted_donor_d": {
+      "restart_lb_minus_donor_accepted_d": {
+        "comparison": "receiver_restart_lb (= d_base) - donor_accepted_physical_d",
+        "sample_count": 33008,
+        "min_diff": -6.961098364399732e-14,
+        "max_diff": 0.001595920343728927,
+        "violations_below_neg_1e7": 0,
+        "passes_1e7_no_healing_gate": true,
+        "min_location_xy_mm": [
+          12.75742915,
+          67.297290825
+        ],
+        "min_sample_tag": [
+          "recv_node",
+          1005309
+        ],
+        "donor_d_at_min": 0.03125901580282755
+      },
+      "offline_equilibrated_d_minus_donor_accepted_d": {
+        "comparison": "offline_equilibrated_receiver_d - donor_accepted_physical_d",
+        "sample_count": 33008,
+        "min_diff": -3.9300160348254565e-14,
+        "max_diff": 0.005941891147548704,
+        "violations_below_neg_1e7": 0,
+        "passes_1e7_no_healing_gate": true,
+        "min_location_xy_mm": [
+          26.74078085,
+          56.3297653
+        ],
+        "min_sample_tag": [
+          "recv_node",
+          1005673
+        ],
+        "donor_d_at_min": 0.014511934894365027
+      },
+      "restart_lb_minus_donor_committed_lb": {
+        "comparison": "receiver_restart_lb - donor_committed_lb",
+        "sample_count": 33008,
+        "min_diff": -6.961098364399732e-14,
+        "max_diff": 0.001595920343728927,
+        "violations_below_neg_1e7": 0,
+        "passes_1e7_no_healing_gate": true,
+        "min_location_xy_mm": [
+          12.75742915,
+          67.297290825
+        ],
+        "min_sample_tag": [
+          "recv_node",
+          1005309
+        ],
+        "donor_d_at_min": 0.03125901580282755
+      },
+      "offline_equilibrated_d_minus_restart_lb": {
+        "comparison": "offline_equilibrated_receiver_d - receiver_restart_lb",
+        "sample_count": 33008,
+        "min_diff": -1.0321604682062002e-14,
+        "max_diff": 0.005941891147565898,
+        "violations_below_neg_1e7": 0,
+        "passes_1e7_no_healing_gate": true,
+        "min_location_xy_mm": [
+          26.4744434,
+          97.5374603
+        ],
+        "min_sample_tag": [
+          "recv_node",
+          3726
+        ],
+        "donor_d_at_min": 0.019026864592427646
+      },
+      "unguarded_intermediate_d_mapped_minus_donor_accepted_d_diagnostic_only": {
+        "comparison": "unguarded_intermediate_d_mapped (NOT in INP) - donor_accepted_physical_d",
+        "sample_count": 33008,
+        "min_diff": -0.0001603393569606002,
+        "max_diff": 0.00016846778871153212,
+        "violations_below_neg_1e7": 215,
+        "passes_1e7_no_healing_gate": false,
+        "min_location_xy_mm": [
+          47.72502515833333,
+          56.54826958333334
+        ],
+        "min_sample_tag": [
+          "recv_t3_ctr",
+          9437
+        ],
+        "donor_d_at_min": 0.003825755108527361,
+        "violation_tag_breakdown": {
+          "recv_t3_ctr": 215
+        },
+        "max_recovery_after_transition_centroid_guard": 7.482422387378174e-07,
+        "explanation": "All negative differences in unguarded d_mapped arise solely from piecewise-linear T3 transition elements subdividing bilinear Q4 parents with nonzero cross-term g = 0.25*(d0-d1+d2-d3). The analytical transition-centroid guard lb[c] = min(1, max(0, d[c] + |g|)) applied to lb_mapped (which is serialized as both LB_0 and D_BASE_0 in PK_C3_N1_RES_INCR_U.inp) rigorously restores non-healing to machine precision across all 33,008 common points."
+      }
+    },
+    "physical_irreversibility_gate_1e7_passed": true
+  },
+  "rev312_n1_res_g02": {
+    "finding_id": "REV312-N1-RES-G02",
+    "shared_engine_path": "scripts/state_transfer/isoparametric_gp_transfer.py",
+    "shared_engine_sha256": "6B421EB1892D3F62DCF1A579304BBB574F0A5977283F61D8C5C0A6FC8BB9F0A1",
+    "coordinate_system_and_units": "Dimensionless parent isoparametric natural coordinates (xi, eta) in [-1, 1]^2 (NOT physical mm). Defined at isoparametric_gp_transfer.py:512-515 as dist_out = max(max(0, |xi| - q), max(0, |eta| - q)) where q = 1/sqrt(3) = 0.5773502692 is the 2x2 Gauss-point half-width. Every host element still satisfies strict isoparametric containment |xi| <= 1 + 1e-5, |eta| <= 1 + 1e-5.",
+    "exact_analytical_verification": {
+      "q_gauss": 0.5773502691896258,
+      "max_possible_inside_parent_quad": 0.42264973081037416,
+      "analytical_1_level_child_outer_gp_dist_out": 0.21132486540518702,
+      "analytical_2_level_child_outer_gp_dist_out": 0.3169872981077806,
+      "observed_max_extrapolation_distance": 0.31698729811134274,
+      "abs_diff_vs_analytical_2_level": 3.5621505745098148e-12
+    },
+    "limiter_rule": "limiter_mode='convex_clamp': bilinear GP reconstruction H_raw = sum_k M_k(xi, eta) H_k^donor is clamped strictly into [min(H_1..4^donor), max(H_1..4^donor)] with H >= 0.0 whenever (xi, eta) lies outside [-q, q]^2. Zero negative values prevented (negative_prevented_count=0).",
+    "counts_and_geometric_containment": {
+      "total_receiver_gps": 39991,
+      "quad_gps": 37044,
+      "tri_gps": 2947,
+      "fallback_total_count": 0,
+      "exceptional_mappings_count": 0,
+      "extrapolation_count": 2859,
+      "clamped_count": 931,
+      "negative_prevented_count": 0,
+      "zero_out_of_domain_geometric_fallbacks_confirmed": true
+    },
+    "spatial_distribution_of_newly_split_q4_gps": {
+      "unchanged_q4_gps_exact_delta_identity": 33232,
+      "newly_split_q4_gps_total": 3812,
+      "newly_split_q4_gps_in_active_crack_core_d_ge_05": 0,
+      "newly_split_q4_gps_in_front_halo_r_le_6mm": 1828,
+      "newly_split_q4_gps_in_far_field_pin_hole_zone": 1984
+    },
+    "active_crack_core_h_preservation": {
+      "donor_core_d_ge_05_h_min": 0.0013104680499680076,
+      "donor_core_d_ge_05_h_max": 8.610150584422607,
+      "receiver_core_d_ge_05_q4_h_min": 0.0013104680499679757,
+      "receiver_core_d_ge_05_q4_h_max": 8.610150584422621,
+      "note": "Zero Q4 elements in the active d >= 0.5 crack core were split (all 169 core elements already satisfied h <= l0/2), so all active crack-core GPs satisfy exact same-element Kronecker-delta identity M_k(xi_j, eta_j) = delta_kj."
+    }
+  },
+  "rev312_n1_res_g03_summary": {
+    "membership_file": "models/pandey_kumar_mode1/312_method_c_case3_n2_n3_hpc/n1_res_adaptive/n1_res_newly_refined_elements.json",
+    "membership_sha256": "7913CF14CD217AEC90903364B48B2E3DB28726B6F9403019E299F7B5F8E1EA89",
+    "counts": {
+      "unchanged_donor_resolved_elements": 7547,
+      "unchanged_donor_coarse_elements": 2716,
+      "newly_refined_front_halo_elements": 972,
+      "newly_refined_far_field_pin_hole_elements": 973
+    },
+    "front_halo_newly_refined_h_summary": {
+      "h_min_mm": 0.04501976642095104,
+      "h_median_mm": 0.08151283844986598,
+      "h_max_mm": 0.20791373735198743,
+      "count_h_le_half_l0": 931
+    }
+  }
+}

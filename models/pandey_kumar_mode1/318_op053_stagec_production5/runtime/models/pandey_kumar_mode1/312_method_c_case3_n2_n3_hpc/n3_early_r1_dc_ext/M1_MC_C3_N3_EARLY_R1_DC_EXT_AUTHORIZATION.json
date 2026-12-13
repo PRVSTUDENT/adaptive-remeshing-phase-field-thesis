@@ -1,0 +1,77 @@
+{
+  "batch_name": "M1_MC_C3_N3_EARLY_R1_DC_EXT_BATCH",
+  "adapter": "mode1-case3-methodc-incr-u-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext",
+  "historical_cumulative_pbs_submissions": 135,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "2-job Case 3 extended continuation sequence (1 CPU, 16 GB, DC 1h + SOLVE 8h, 7200s watchdog, automatic_retry=false, cum 135 -> 137): DC completes Exit 0 with 0 errors and authenticated N2_DATACHECK_RECEIPT.json; dependent SOLVE reproduces 1427503 Hold and Step-2 Inc 11 terminal checkpoint (RF2=3.045975 kN, E_total=0.08384583 kNmm, tip=14.533787 mm within 0.1%/1e-10), completes Step-3-Continue with 0 Abaqus errors, 0 LOP2 rejections, 0 rollback leaks, free_mech<=1e-10 kN, mpc=0.0, stat<=1e-7 kNmm, phi<=1e-7, no healing <-1e-7, monotone GP H, and chronological F1852 evaluation at every accepted state. Resource note: unmodified mode1_execution_gate.py caps memory_gb<=16 GB for mode1-case3-methodc-incr-u-v1; 16 GB provides >18x headroom over measured 1427503 PBS peak memory (878,976 KB = 0.84 GB).",
+  "files": {
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT.inp": "39b306d02cac8d144aaafc5d6aef9fdc19cf1a418315276037c1dc834bcf705b",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_DC.pbs": "de93d4161f8b0afb9acfbe2c5efde902577901c70edbbdad850e5cf60e4257b4",
+    "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT.pbs": "5aec14733338086f077ba2830590783e0901b2cd784ab2bab8b7bec388b9b338"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_N3_EARLY_R1_DC_EXT_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Case 3 N3_EARLY_R1_DC_EXT DATACHECK_BOOTSTRAP (1 CPU, 16 GB, 1 h)",
+      "input": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_DC.pbs",
+      "datacheck": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext/submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_DC.pbs\"",
+      "command_sha256": "ff91b47ec19490e228478c1780eacb8f5d91b8cfbb284393d4b12222fa7cf70b"
+    },
+    {
+      "id": "M1_MC_C3_N3_EARLY_R1_DC_EXT",
+      "job_kind": "SOLVE",
+      "purpose": "Case 3 N3_EARLY_R1_DC_EXT Step-3 +0.005 mm monotonic *STATIC SOLVE (1 CPU, 16 GB, 8 h, 7200s watchdog)",
+      "depends_on": [
+        "M1_MC_C3_N3_EARLY_R1_DC_EXT_DC"
+      ],
+      "input": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT.pbs",
+      "datacheck": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 8,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext/submit_M1_MC_C3_N3_EARLY_R1_DC_EXT.pbs\"",
+      "command_sha256": "834e9c24695ee2a15fe3e9c30579137d10d869eeb0ee507498f8dc1151873295"
+    }
+  ],
+  "hypothesis": "Extended monotonic *STATIC production continuation on unchanged N3_EARLY_R1 mesh (appended Step-3-Continue: incremental RP2 = 0.0005 -> 0.0055 mm, physical U2 = 0.045636140991636376 -> 0.050636140991636376 mm, initial physical dt = 0.0001 mm) using frozen INCR_U UEL 244B5A2C... after reproducing qualified 1427503 Hold+Step2 prefix, to advance fracture growth and detect the authentic chronological F1852 Cycle-4 remesh trigger.",
+  "submission_authorized": false,
+  "datacheck_authorized": false,
+  "solve_authorized": false,
+  "candidate_gate_status": "PENDING_BRIDGE_ADMISSION_REVIEW",
+  "memory_reconciliation_note": "Unmodified scripts/hpc/mode1_execution_gate.py enforces 1 <= memory_gb <= 16 for mode1-case3-methodc-incr-u-v1; 16 GB gives 18.6x headroom over measured 1427503 PBS RSS (0.84 GB)."
+}

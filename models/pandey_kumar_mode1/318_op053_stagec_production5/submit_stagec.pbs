@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+#PBS -N M1_OP053_STAGE_C
+#PBS -q entry_imfdfkmq
+#PBS -l select=1:ncpus=8:mpiprocs=1:ompthreads=8:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+#PBS -r n
+set -eo pipefail
+cd "${RUN_DIR}"
+source job_notifications.sh
+notification_load_config
+notification_install_terminal_trap
+notify_start
+source /etc/profile.d/lmod.sh
+module load python/gcc/11.4.0/3.11.7
+mkdir -p "${RUN_DIR}/runtime/inputs" "${RUN_DIR}/output"
+cp "${RUN_DIR}/dc_ext_r1_step3_terminal_state_prebound.npz" "${RUN_DIR}/runtime/inputs/"
+cp "${RUN_DIR}/f42_mixed_uel_v3_r2_incr_u.for" "${RUN_DIR}/runtime/inputs/"
+cp "${RUN_DIR}/PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp" "${RUN_DIR}/runtime/inputs/"
+cp "${RUN_DIR}/production_1427568_prebound_scientific_audit.json" "${RUN_DIR}/runtime/inputs/"
+cp "${RUN_DIR}/increment16_1427568_batch_release.json" "${RUN_DIR}/runtime/inputs/"
+cp "${RUN_DIR}/increment16_1427568_coupled_block.json" "${RUN_DIR}/runtime/inputs/"
+cp "${RUN_DIR}/increment16_1427568_feasible_blocks.json" "${RUN_DIR}/runtime/inputs/"
+cp "${RUN_DIR}/HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json" "${RUN_DIR}/runtime/inputs/"
+cd "${RUN_DIR}/runtime"
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export PYTHONPATH="${RUN_DIR}/runtime:${PYTHONPATH:-}"
+export MODE1_INPUT_DIR="${RUN_DIR}/runtime/inputs"
+export MODE1_OUTPUT_DIR="${RUN_DIR}/output"
+export MODE1_EXPERIMENTAL_TOLERANCE=1
+export OP053_VARIANT_SEMI=1
+export MODE1_STAGE_C_RELEASE_031=OP053_AUTHENTICATED_RELEASE MODE1_REVIEW_HANDOFF_ID=HND-PREP-PARALLEL-ORCH-HPCA-20261213-001
+python3 diagnose_1427568_consistent_coupled_newton.py
