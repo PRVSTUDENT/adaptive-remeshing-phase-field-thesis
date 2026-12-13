@@ -1,0 +1,250 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAD-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": {
+    "verdict": "Approve the narrow diagnosis of the reported subproblem termination mechanism and preparation of an instrumented budget-only experiment. Do not approve forward numerical equilibrium or additional HPC execution.",
+    "independent_evidence": "Successfully retrieved the diagnosis record, previous HPC variant results and actual counted-operator guard implementation through the authenticated GitHub connector.",
+    "confirmed_mechanism": "The inspected source distinguishes the completed-operator-evaluation ceiling from the cooperative wall deadline. The recorded termination message and counter snapshot are consistent with the wall-deadline branch firing before the 4000-evaluation ceiling.",
+    "important_discovery": "SEMI and STAG reportedly exhausted the shared TRF/LSMR primary direction calculation before their distinguishing downstream PDAS algorithms could act. Their terminal failures therefore do not constitute a meaningful comparison of the intended solver variants.",
+    "recommended_remedy": "Prepare one instrumented experiment changing only max_subproblem_wall_seconds from 120 to 600. Preserve the 4000-evaluation ceiling, original equations and all numerical acceptance thresholds. Explicitly establish whether cumulative and overall deadlines permit the proposed experiment before execution.",
+    "additional_blocker": "The recovered HPC results record reports 18 campaign submissions, exceeding the earlier four-submission authorization unless separately authenticated approvals exist. Reconcile this accounting before allocating any further PBS execution.",
+    "scientific_completion": "Not demonstrated. No accepted forward correction or equilibrium at 1e-10 has been established."
+  },
+  "evidence": {
+    "requested_commit": "2d8b87038",
+    "resolved_requested_commit": "2d8b8703867eb00e650f772954b074ae6b4bdb3e",
+    "actual_diagnosis_commit": "86be514d8a31014eabe3cb6062e6623a119de05a",
+    "commit_binding_status": "CORRECTION_REQUIRED",
+    "verified_artifacts": [
+      {
+        "path": "project_coordination/parallel_orchestration_prep/OP053_SUBPROBLEM_LIMIT_DIAGNOSIS_20261213.json",
+        "commit": "86be514d8a31014eabe3cb6062e6623a119de05a",
+        "git_blob_sha1": "0dd666fd01c8e377fd901570a5c97f3d8292b8e4",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/86be514d8a31014eabe3cb6062e6623a119de05a/project_coordination/parallel_orchestration_prep/OP053_SUBPROBLEM_LIMIT_DIAGNOSIS_20261213.json",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "commit": "86be514d8a31014eabe3cb6062e6623a119de05a",
+        "git_blob_sha1": "e16813698e8e4d53e88f5f10ef835a093eccd2e3",
+        "inspected_lines": "600-650",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "project_coordination/parallel_orchestration_prep/OP053_HPC_VARIANT_RESULTS_20261213.json",
+        "commit": "2d8b8703867eb00e650f772954b074ae6b4bdb3e",
+        "git_blob_sha1": "dfcd7232e30be43f3fd1d03b17dc430badbd17e6",
+        "status": "DIRECTLY_INSPECTED"
+      }
+    ],
+    "recorded_counter_snapshot": {
+      "attempted_operator_evaluations": 2305,
+      "completed_operator_evaluations": 2304,
+      "forward_completed": 1182,
+      "transpose_completed": 1122,
+      "maximum_operator_evaluations": 4000,
+      "counter_consistency": "1182 + 1122 = 2304; consistent with prospective guarding of the next attempted evaluation."
+    },
+    "recorded_configuration": {
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "max_operator_evals_per_subproblem": 4000,
+      "max_subproblem_wall_seconds": 120,
+      "max_cumulative_subproblem_wall_seconds": 1200,
+      "internal_soft_deadline_seconds_from_start": 1680,
+      "external_wall_seconds": 1800
+    },
+    "derived_cost_estimate": {
+      "completed_evaluations_per_second": 19.2,
+      "average_elapsed_seconds_per_completed_evaluation": 0.0520833333,
+      "estimated_seconds_to_4000_evaluations_at_observed_rate": 208.3333333,
+      "interpretation": "A 600-second wall allowance could expose the unchanged 4000-evaluation ceiling after approximately 208 seconds at the previous average rate. This is a linear extrapolation, not a measured prediction of solver convergence.",
+      "qualification": "The average includes subproblem overhead and cannot be interpreted as isolated sparse-matrix multiplication cost."
+    },
+    "reported_forward_start": {
+      "mechanical_residual": 6.7e-15,
+      "phase_stationarity": 9.667e-7,
+      "projection": 1e-10,
+      "combined_residual": 9.667e-7,
+      "required_combined_residual": 1e-10,
+      "residual_to_tolerance_ratio": 9667,
+      "completed_forward_corrections": 0
+    }
+  },
+  "decision_separation": {
+    "(A) experiment permission": {
+      "status": "BOUNDED_PREPARATION_ONLY",
+      "configuration_and_instrumentation_preparation": "APPROVED",
+      "maximum_preparation_seconds": 1800,
+      "maximum_read_only_accounting_reconciliation_seconds": 600,
+      "new_PBS_submissions_authorized": 0,
+      "new_Abaqus_executions_authorized": 0,
+      "new_physical_solver_attempts_authorized": 0,
+      "existing_GLOB_job": "Monitor job 1428273 through its existing authorized route. Do not duplicate, restart or automatically cancel it. Verify its reservation and terminal state."
+    },
+    "(B) scientific acceptance": {
+      "reported_wall_deadline_mechanism": "APPROVED_WITH_SOURCE_CORROBORATION",
+      "original_terminal_logs": "NOT_INDEPENDENTLY_VERIFIED",
+      "productive_TRF_convergence": "MISSING",
+      "PDAS_algorithm_effectiveness": "NOT_ESTABLISHED",
+      "CPU_scalability": "NOT_ESTABLISHED",
+      "historical_target_equilibrium": "REPORTED_PASS",
+      "forward_equilibrium": "NOT_DEMONSTRATED",
+      "forward_crack_propagation": "NOT_DEMONSTRATED",
+      "adaptive_checkpoint_acceptance": "NOT_APPROVED"
+    },
+    "(C) completion": {
+      "status": "NOT_REQUESTED_OPEN",
+      "master_goal_complete": false
+    }
+  },
+  "findings": [
+    {
+      "id": "OP053-AD-01",
+      "classification": "MAJOR",
+      "finding": "The handoff supplied the previous results commit rather than the diagnosis commit. The requested diagnosis file returned HTTP 404 at 2d8b87038. The actual diagnosis file was independently recovered at 86be514d8a31014eabe3cb6062e6623a119de05a.",
+      "required_action": "Register the corrected immutable artifact binding through authenticated reconciliation. Preserve the original transaction and do not silently replace its commit identity."
+    },
+    {
+      "id": "OP053-AD-02",
+      "classification": "MAJOR",
+      "finding": "The actual _counted_operator._guard implementation corroborates the recorded deadline mechanism. With 2304 completed evaluations below 4000, the recorded wall-deadline exception is consistent with the inspected source.",
+      "qualification": "The exception message and counter values originate from the committed diagnosis record. Original process logs were not independently inspected."
+    },
+    {
+      "id": "OP053-AD-03",
+      "classification": "CRITICAL",
+      "finding": "The recovered HPC results JSON reports 18 submissions in this campaign. The earlier conditional Decision A allowed at most four submissions, one per named variant. Removal of a cumulative project-wide PBS cap does not remove per-operation submission limits.",
+      "required_action": "Reconcile every PBS job ID, consumed reservation, staging failure, identity-mismatch attempt and subsequent numerical submission against its individual authorization. The reported aggregate count and listed staging-job ranges must also be reconciled. Do not infer permission for retries from infrastructure failure. No further PBS allocation until authenticated reconciliation is complete."
+    },
+    {
+      "id": "OP053-AD-04",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "The 120-second limit prevented completion of the first shared TRF/LSMR subproblem. This establishes the reported termination mechanism, not that additional runtime would produce a useful Newton direction.",
+      "required_action": "Distinguish inner linear convergence, nonlinear trust-region progress, direction quality, expensive operator evaluation and logging overhead through instrumentation."
+    },
+    {
+      "id": "OP053-AD-05",
+      "classification": "MAJOR",
+      "finding": "The proposed 600-second per-subproblem allowance interacts with the unchanged 4000-evaluation ceiling, 1200-second cumulative subproblem allowance, 1680-second internal soft deadline and 1800-second external process deadline.",
+      "required_action": "Calculate actual remaining time at entry to the first forward subproblem and demonstrate that the experiment can exercise its intended budget. Do not silently enlarge multiple limits. Any additional deadline changes require explicit justification and a separately registered configuration."
+    },
+    {
+      "id": "OP053-AD-06",
+      "classification": "MAJOR",
+      "finding": "The diagnosis record ambiguously proposes increasing the budget AND skipping or shortening TRF. Those are two different experimental interventions.",
+      "required_action": "Select the budget-only intervention for the next prepared experiment. Keep direction ordering unchanged. A PDAS-first formulation is a distinct alternative requiring independent qualification."
+    },
+    {
+      "id": "OP053-AD-07",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "Similar results from eight- and sixteen-CPU allocations do not establish strictly serial execution or a controlled multicore scaling result, because the experiments used nominally different variants and isolated timing measurements are missing.",
+      "required_action": "Use the smallest justified allocation, record actual thread settings and CPU utilization, and avoid increasing CPU count without measured scaling evidence."
+    },
+    {
+      "id": "OP053-AD-08",
+      "classification": "MINOR",
+      "finding": "The two uploaded handoff text files are byte-identical and represent the same transaction. The policy hash in this handoff agrees with its footer.",
+      "required_action": "Process this transaction exactly once. Preserve the earlier transaction's policy mismatch for historical reconciliation."
+    }
+  ],
+  "approved_preparation": {
+    "revision_objective": "Instrumented single-factor subproblem budget experiment.",
+    "permitted_configuration_change": {
+      "max_subproblem_wall_seconds": {
+        "previous": 120,
+        "proposed": 600
+      }
+    },
+    "unchanged_configuration": {
+      "max_operator_evals_per_subproblem": 4000,
+      "max_cumulative_subproblem_wall_seconds": 1200,
+      "internal_soft_deadline_seconds_from_start": 1680,
+      "external_wall_seconds": 1800,
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "experimental_coupled_tolerance": 1e-10,
+      "production_stationarity_tolerance": 1e-6,
+      "feasibility_tolerance": 1e-7
+    },
+    "mandatory_telemetry": [
+      "Exact start and end times for historical-target recovery and the forward subproblem.",
+      "Remaining effective per-subproblem, cumulative and external deadlines.",
+      "Attempted and completed forward and transpose operator evaluations.",
+      "Operator dimensions, nonzero counts, data types and sparse storage format.",
+      "Separate sparse-matrix multiplication, transpose multiplication, scaling, residual and instrumentation times.",
+      "TRF iteration count, objective, gradient norm, radius, predicted and actual reduction and acceptance ratio where accessible.",
+      "LSMR termination code, iteration count, residual norm, normal residual norm and condition estimate where accessible.",
+      "Whether a finite usable TRF direction was produced.",
+      "Whether the intended PDAS branch was reached and evaluated.",
+      "Peak memory, CPU utilization, thread configuration and durable heartbeat records.",
+      "Final chronological residual blocks and unchanged independent physical audit results."
+    ],
+    "instrumentation_requirements": "Use bounded buffered or aggregated telemetry to avoid creating significant per-evaluation filesystem overhead. Record instrumentation cost. Do not alter the mathematical operator or convergence logic merely to expose telemetry.",
+    "qualification_requirements": [
+      "Synthetic deadline-trigger test.",
+      "Synthetic operator-count-ceiling test.",
+      "Prospective counter consistency test.",
+      "Instrumented versus uninstrumented numerical direction equivalence.",
+      "Effective deadline precedence test.",
+      "Durable terminal-record test.",
+      "Immutable input and protected UEL integrity checks."
+    ]
+  },
+  "proposed_execution_after_separate_authorization": {
+    "status": "NOT_AUTHORIZED",
+    "maximum_new_PBS_submissions": 1,
+    "maximum_assemblies": 2000,
+    "proposed_CPU_count": 8,
+    "proposed_RAM_GB": 32,
+    "proposed_PBS_wall_hours": 4,
+    "variant": "V-SEMI budget-only continuation candidate, subject to GLOB terminal evidence and authenticated accounting reconciliation.",
+    "input_state": {
+      "immutable_donor_job": 1427568,
+      "donor_step": 3,
+      "donor_increment": 15,
+      "donor_U2_mm": 0.04625080946092959,
+      "forward_target_U2_mm": 0.04630080946092959,
+      "donor_relative_increment_mm": 0.00005
+    },
+    "execution_preconditions": [
+      "Correct commit-pinned evidence binding.",
+      "Reconciled PBS authorization and reservation accounting.",
+      "Verified GLOB state and review of any successful candidate.",
+      "Passing instrumented numerical qualification.",
+      "Verified remaining process budgets adequate for the intended experiment.",
+      "Fresh explicit Decision A allocation."
+    ],
+    "success_hierarchy": {
+      "diagnostic_success": "First TRF subproblem terminates normally with complete telemetry and the intended downstream direction method becomes observable.",
+      "algorithmic_success": "A finite accepted forward correction produces independently verified reduction of the coupled residual without violating constraints.",
+      "equilibrium_success": "The unchanged combined residual tolerance of 1e-10 is satisfied with three identical-state repeat evaluations and the independent physical audit.",
+      "master_success": "Subsequent measured-driver remeshing, displacement/damage/history transfer, exact fixed-load re-equilibration and repeated forward propagation satisfy the registered complete adaptive-chain requirements."
+    },
+    "failure_policy": "No automatic retry. If the unchanged evaluation ceiling is reached, preserve the complete trace and assess the actual inner convergence. If stagnation is demonstrated, prioritize a separately qualified PDAS-first or improved direction formulation instead of repeatedly increasing budgets."
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with bounded nonphysical preparation. First reconcile the diagnosis artifact binding to commit 86be514d8a31014eabe3cb6062e6623a119de05a and the reported 18-submission HPC campaign accounting against the original four-submission authorization and any subsequently authenticated approvals. Limit this read-only reconciliation to 600 seconds. Concurrently preserve and monitor existing GLOB job 1428273 through the authorized route. Prepare an instrumented budget-only revision within 1800 seconds, changing max_subproblem_wall_seconds from 120 to 600 while preserving all other mathematical parameters and solver direction ordering. Establish effective deadline precedence and whether the unchanged cumulative, internal and external process deadlines permit the proposed experiment. Qualify instrumentation using synthetic tests only, including numerical equivalence and exact counter/deadline behavior. Publish the immutable configuration, source diff, qualification evidence, corrected accounting and one exact subsequent execution proposal. If GLOB supplies a passing candidate, prioritize its independent numerical review instead of submitting another experiment. Do not initiate any new physical solve, PBS submission or Abaqus invocation under this response. Preserve CE8D5EDC, H15, job 1424916, all nine immutable donor input bindings, original equations, unchanged 1e-10 acceptance tolerance, and historical results.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the shared TRF/LSMR primary can produce a useful forward direction under an increased per-subproblem wall allowance before the unchanged operator ceiling or other deadlines become controlling.",
+    "expected_numerical_result": "A qualified instrumented budget-only configuration, verified effective execution limits, reconciled authorization accounting and an independently reviewable experiment design capable of distinguishing budget exhaustion from poor inner-solver convergence.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_limitations": "The diagnosis JSON, previous HPC results JSON and counted-operator guard source were independently retrieved at verified full Git commit identities. Original terminal logs, runtime profiling data, raw numerical arrays and live GLOB status were not independently inspected. Git blob SHA-1 identifiers are reported as returned by the repository connector and are not represented as independently recomputed SHA-256 hashes. The 600-second budget is the supplied experimental proposal, not an established optimal setting. The proposed eight-CPU allocation and four-hour PBS envelope are reviewer-selected bounds for a potential separate Decision A, not fresh execution authorization.",
+  "completion_statement": "The reported wall-deadline mechanism is accepted with source corroboration. Proceed with targeted instrumentation and preparation rather than another broad solver rewrite. Forward numerical acceptance remains withheld. Master goal remains OPEN."
+}
