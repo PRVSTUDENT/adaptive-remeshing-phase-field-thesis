@@ -1,0 +1,468 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAB-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": {
+    "overall_assessment": "APPROVE the RELEASE10N and RELEASE10O terminal records as bounded execution failures with consumed reservations and no demonstrated forward equilibrium. Proceed with the previously authorized concurrent HPC campaign after a short, bounded timeout diagnosis and mandatory execution-observability improvements.",
+    "scientific_acceptance": "Acceptance is limited to the documented terminal classification and accounting. Neither RELEASE10N nor RELEASE10O establishes numerical convergence, physical acceptance, restart eligibility or crack propagation.",
+    "strategic_decision": "Do not return to a prolonged sequential local-only development campaign. The current evidence justifies concurrent HPC investigations, provided that each admitted variant is mathematically distinct, independently qualified and instrumented sufficiently to identify where execution time is consumed.",
+    "timeout_interpretation": "Two successive process timeouts with zero recorded forward trace entries represent an observability and execution-performance problem in addition to the unresolved nonlinear convergence problem. Increasing walltime alone is not a scientifically sufficient corrective action.",
+    "immediate_priority": "Perform a maximum 600-second read-only timeout investigation while preparing independent HPC manifests. Add durable stage-level and iteration-level instrumentation before physical execution. Launch qualified independent variants without waiting for unnecessary additional local physical attempts.",
+    "proposal_binding_correction": "The supplied commit 525b99f39 resolves to 525b99f3951efdd99b352bce0065b478f6c641e5 and contains the RELEASE10O qualification record rather than its terminal record. The requested terminal records returned HTTP 404 at that supplied commit. The named branch was independently resolved to immutable commit 9c432fb9b6b109cb7534ec61fef0c7e30acde544, from which both terminal records and the RELEASE10O qualification record were successfully retrieved.",
+    "deadline": "2026-12-15",
+    "review_limitations": "The recovered immutable repository records were directly inspected. Underlying process logs, complete journals, raw artifact SHA256 values, process-tree termination, scheduler availability, actual controller concurrency readiness and the full numerical implementations were not independently verified. The exact stage responsible for the timeouts remains MISSING."
+  },
+  "decision_separation": {
+    "(A)": {
+      "category": "Experiment permission",
+      "status": "APPROVE",
+      "authorization_type": "Continuation within the previously authorized bounded HPC campaign",
+      "prior_decision_reference": "CBB85C3A",
+      "bounded_read_only_timeout_diagnosis_authorized": true,
+      "observability_preparation_authorized": true,
+      "qualified_concurrent_hpc_execution_authorized": true,
+      "maximum_remaining_pbs_submissions_under_existing_campaign": 4,
+      "new_additive_pbs_budget": 0,
+      "maximum_additional_local_physical_attempts": 0,
+      "maximum_additional_abaqus_invocations": 0,
+      "automatic_retry_authorized": false,
+      "conditions": [
+        "Reconcile the recovered commit identity through the authenticated transaction mechanism.",
+        "Verify actual remaining authorization and consumed PBS accounting.",
+        "Verify both timed-out local process trees have terminated and immutable input files remain unchanged.",
+        "Complete mandatory execution-observability improvements.",
+        "Establish dedicated qualification and mathematical distinction for each HPC variant.",
+        "Pass resource-aware concurrent-controller qualification and authenticated prelaunch gates."
+      ]
+    },
+    "(B)": {
+      "category": "Scientific acceptance",
+      "status": "APPROVE",
+      "accepted_scope": "Terminal failure classification and reported once-only accounting",
+      "release10n_terminal_failure_record_accepted": true,
+      "release10o_terminal_failure_record_accepted": true,
+      "release10n_numerical_acceptance": false,
+      "release10o_numerical_acceptance": false,
+      "timeout_root_cause_established": false,
+      "forward_equilibrium_established": false,
+      "forward_checkpoint_established": false,
+      "physical_crack_propagation_established": false
+    },
+    "(C)": {
+      "category": "Master goal completion",
+      "status": "NOT_REQUESTED",
+      "master_goal_status": "OPEN",
+      "completion_authorized": false
+    }
+  },
+  "evidence": [
+    {
+      "artifact": "OP053_RELEASE10N_TERMINAL_RECORD_20261213.json",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "verified_commit": "9c432fb9b6b109cb7534ec61fef0c7e30acde544",
+      "verified_url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9c432fb9b6b109cb7534ec61fef0c7e30acde544/project_coordination/parallel_orchestration_prep/OP053_RELEASE10N_TERMINAL_RECORD_20261213.json",
+      "observations": {
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r10n",
+        "qualification_result": "42 passed",
+        "qualification_exit_code": 0,
+        "physical_attempt_executed": true,
+        "controller_failure_reason": "PROCESS_TIMEOUT",
+        "reported_process_exit_code": 124,
+        "reservation_state": "TERMINAL",
+        "reservation_consumed": true,
+        "forward_trace_entries": 0,
+        "scientific_status_at_termination": "RUNNING",
+        "additional_abaqus_invocations": 0,
+        "additional_pbs_submissions": 0
+      },
+      "scientific_classification": "EXECUTION_TIMEOUT_WITH_INCOMPLETE_NUMERICAL_EVIDENCE",
+      "limitations": "Zero recorded forward trace entries do not prove zero numerical assemblies. The timeout stage, actual CPU utilization, assembly count and final evaluated state are not available in the inspected record."
+    },
+    {
+      "artifact": "OP053_RELEASE10O_TERMINAL_RECORD_20261213.json",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "verified_commit": "9c432fb9b6b109cb7534ec61fef0c7e30acde544",
+      "verified_url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9c432fb9b6b109cb7534ec61fef0c7e30acde544/project_coordination/parallel_orchestration_prep/OP053_RELEASE10O_TERMINAL_RECORD_20261213.json",
+      "observations": {
+        "attempt_id": "method_c_case3_local_stagec_20261212_053_r10o",
+        "qualification_result": "43 passed in 2.38s",
+        "qualification_exit_code": 0,
+        "physical_attempt_executed": true,
+        "controller_failure_reason": "PROCESS_TIMEOUT",
+        "reservation_state": "TERMINAL",
+        "reservation_consumed": true,
+        "forward_trace_entries": 0,
+        "scientific_status_at_termination": "RUNNING",
+        "additional_abaqus_invocations": 0,
+        "additional_pbs_submissions": 0
+      },
+      "scientific_classification": "EXECUTION_TIMEOUT_WITH_INCOMPLETE_NUMERICAL_EVIDENCE",
+      "limitations": "The record does not establish whether the semismooth or staggered direction was actually evaluated on the forward physical system. The precise timeout mechanism remains unknown."
+    },
+    {
+      "artifact": "OP053_RELEASE10O_QUALIFICATION_RESULT_20261213.json",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "verified_commit": "9c432fb9b6b109cb7534ec61fef0c7e30acde544",
+      "verified_url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/9c432fb9b6b109cb7534ec61fef0c7e30acde544/project_coordination/parallel_orchestration_prep/OP053_RELEASE10O_QUALIFICATION_RESULT_20261213.json",
+      "observations": {
+        "numerical_package_commit": "8203d62acc0393d9c4b572dd39ef26569224e132",
+        "reported_bindings_commit": "3fa4ef6ec",
+        "prior_decision_sha256": "CBB85C3A9E05EC45718B0853570E2013E63CB8A63B46C5A5772EFC6F4ED2BC93",
+        "qualification_result": "43 passed in 2.38s",
+        "qualification_exit_code": 0,
+        "qualification_invocations_consumed": 1,
+        "reported_scope": "Semismooth/staggered flags",
+        "additional_pbs_submissions": 0,
+        "additional_abaqus_invocations": 0
+      },
+      "limitations": "The qualification record does not demonstrate that every proposed HPC variant has independently passed the complete variant-specific mathematical, controller and runtime qualification requirements."
+    },
+    {
+      "artifact": "Requested commit metadata",
+      "verification_status": "DIRECTLY_VERIFIED",
+      "requested_full_commit": "525b99f3951efdd99b352bce0065b478f6c641e5",
+      "requested_terminal_artifact_retrieval": "HTTP_404",
+      "actual_terminal_evidence_commit": "9c432fb9b6b109cb7534ec61fef0c7e30acde544",
+      "interpretation": "Evidence recovered from a corrected immutable commit. Published transaction identities must be preserved and explicitly reconciled."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "MAJOR",
+      "title": "Timeouts are not demonstrated nonlinear convergence failures",
+      "finding": "RELEASE10N and RELEASE10O terminated before recording a completed forward trace. Their numerical behavior cannot be classified as another demonstrated 3.8e-7 residual plateau.",
+      "required_action": "Classify both as execution timeouts with incomplete numerical evidence. Do not infer the final residual, actual iteration count or failure of the proposed mathematical direction."
+    },
+    {
+      "id": "F02",
+      "severity": "MAJOR",
+      "title": "Execution observability is insufficient",
+      "finding": "The preserved records cannot distinguish startup delays, donor loading, historical-target convergence, sparse assembly, matrix factorization, Schur construction, line-search evaluation or forward-stage execution.",
+      "required_action": "Add durable progress records before and after each expensive computational stage. A terminated process must leave enough evidence to identify its last entered stage and last completed operation."
+    },
+    {
+      "id": "F03",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "title": "Longer HPC walltime may help but is not a proven remedy",
+      "finding": "A larger scheduler walltime may allow an expensive computation to finish. However, deadlock, excessive factorization fill-in, dense Schur construction, excessive memory use, repeated historical solves or unbounded inner iterations would not be adequately addressed by simply extending the timeout.",
+      "required_action": "Determine whether the timed-out operations were making measurable progress. Instrument the HPC variants to distinguish slow computation from stalled computation."
+    },
+    {
+      "id": "F04",
+      "severity": "MAJOR",
+      "title": "Potential expensive explicit Schur-complement construction",
+      "finding": "The Schur successor timed out despite its manufactured-system equivalence qualification. Explicit formation of dense intermediate matrices or repeated factorization could cause severe runtime growth on the full Case 3 system.",
+      "verification_status": "INFERRED_HYPOTHESIS",
+      "required_action": "Inspect the Schur implementation for dense conversion, explicit inverse construction, repeated factorization, memory amplification and loss of sparsity. Record matrix dimensions, nonzero counts, factorization time and memory use."
+    },
+    {
+      "id": "F05",
+      "severity": "MAJOR",
+      "title": "Variant-specific qualification is not established by aggregate test counts",
+      "finding": "The RELEASE10O qualification record reports 43 passing tests and semismooth/staggered flags. This does not independently establish that V-SEMI, V-STAG and V-GLOB are individually qualified mathematical algorithms.",
+      "required_action": "Create a per-variant qualification matrix linking exact source identity, implemented direction, dedicated tests, fixed-point or residual equivalence, history preservation and controller readiness."
+    },
+    {
+      "id": "F06",
+      "severity": "MAJOR",
+      "title": "Avoid duplication of consumed local attempts",
+      "finding": "Both local attempt reservations are terminal. Changing execution location alone does not justify replaying a consumed attempt or treating it as a new mathematical investigation.",
+      "required_action": "Use unique HPC attempt identities and require a documented distinction, such as a genuinely different direction, corrected runtime mechanism, or explicitly instrumented execution-performance hypothesis."
+    },
+    {
+      "id": "F07",
+      "severity": "MAJOR",
+      "title": "Incorrect terminal evidence commit binding",
+      "finding": "The supplied commit contains qualification evidence but not the requested terminal records.",
+      "required_action": "Reconcile the corrected immutable evidence commit 9c432fb9b6b109cb7534ec61fef0c7e30acde544 through the existing authenticated mechanism. Preserve the published request and transaction hashes."
+    },
+    {
+      "id": "F08",
+      "severity": "MAJOR",
+      "title": "Verify local process-tree termination",
+      "finding": "A terminal controller reservation does not independently establish that all numerical subprocesses were terminated.",
+      "required_action": "Verify that neither local timed-out attempt has surviving child processes, active writes, workspace locks or unfinished evidence transactions before preparing dependent operations."
+    },
+    {
+      "id": "F09",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "title": "Historical-target stage may be consuming the execution budget",
+      "finding": "Zero forward trace entries are consistent with a timeout before the forward stage, but the inspected records do not establish this mechanism.",
+      "required_action": "Record historical-stage entry, initial residual, each accepted correction, historical validation completion and explicit forward-stage entry. Do not skip historical validation to obtain a forward result."
+    },
+    {
+      "id": "F10",
+      "severity": "MAJOR",
+      "title": "Do not delay HPC through unnecessary administrative cycles",
+      "finding": "The remaining research window is short, and the previous Decision A already established a bounded concurrent HPC authorization.",
+      "required_action": "Complete the short timeout investigation and observability qualification within defined bounds. Reuse existing valid authorization and qualification evidence where its exact scope permits, rather than requesting redundant approval for unchanged operations."
+    }
+  ],
+  "immediate_timeout_diagnosis": {
+    "authorization": "APPROVE",
+    "maximum_walltime_seconds": 600,
+    "physical_solves_authorized": 0,
+    "pbs_submissions_authorized": 0,
+    "abaqus_invocations_authorized": 0,
+    "inputs": [
+      "RELEASE10N stdout and stderr",
+      "RELEASE10O stdout and stderr",
+      "Both stage progress journals",
+      "Both controller watchdog records",
+      "Terminal evidence snapshots",
+      "Process exit and termination records",
+      "Exact RELEASE10N and RELEASE10O source implementations",
+      "Available CPU and memory measurements"
+    ],
+    "required_checks": [
+      "Identify the last entered and last completed stage for each attempt.",
+      "Identify whether the historical-target gate was reached.",
+      "Identify whether forward-stage assembly was initiated.",
+      "Check whether the numerical process or child processes survived the timeout.",
+      "Inspect expensive linear algebra, matrix conversions and repeated factorizations.",
+      "Inspect possible unbounded inner loops or blocking process waits.",
+      "Determine whether any progress journal writes were buffered or omitted.",
+      "Determine whether the recorded walltime reflects active numerical computation or waiting.",
+      "Record unavailable evidence explicitly as MISSING."
+    ],
+    "completion_condition": "Publish a concise timeout diagnosis containing verified observations, remaining hypotheses, missing evidence and targeted observability changes. Failure to establish the exact root cause within 600 seconds does not require another local physical solve."
+  },
+  "mandatory_observability_improvements": {
+    "authorization": "APPROVE",
+    "maximum_preparation_walltime_seconds": 1800,
+    "requirements": [
+      "Write durable progress records at process startup and immutable input verification.",
+      "Record historical-stage start and completion.",
+      "Record forward-stage start before its first assembly.",
+      "Record assembly start, completion, duration and cumulative count.",
+      "Record linear-solver start, completion, dimensions, nonzero count and residual.",
+      "Record factorization or preconditioner construction time.",
+      "Record active/free partition size and active-set transitions.",
+      "Record nonlinear iteration start and accepted correction completion.",
+      "Record line-search evaluation count, accepted alpha and rejection reason.",
+      "Record mechanical, phase-stationarity, projection and combined residuals.",
+      "Record CPU time, walltime, available memory and measured memory usage.",
+      "Write periodic heartbeats independent of completed forward corrections.",
+      "Maintain unique per-variant journals and output directories.",
+      "Flush critical progress records so that a forced termination preserves the latest known stage.",
+      "Ensure instrumentation does not modify numerical residuals, history semantics, physical acceptance or solver direction."
+    ],
+    "suggested_heartbeat_interval_seconds": 30,
+    "suggested_progress_review_interval_seconds": 300,
+    "watchdog_requirements": [
+      "Differentiate scheduler walltime from internal numerical-stage budgets.",
+      "Retain finite assembly and nonlinear-iteration limits.",
+      "Retain bounded inner-solver and line-search limits.",
+      "Reserve sufficient scheduler time for final audits and evidence archival.",
+      "Do not automatically kill a healthy expensive assembly solely because an iteration has not completed.",
+      "Do not permit indefinite execution solely because periodic heartbeats continue.",
+      "Record the exact terminating condition and last known numerical state."
+    ],
+    "qualification_condition": "Demonstrate that progress records survive a manufactured bounded-process termination and that instrumentation leaves the original numerical results unchanged on the applicable qualification fixtures."
+  },
+  "hpc_continuation_ruling": {
+    "decision": "APPROVE_CONDITIONAL_EXECUTION_WITHIN_EXISTING_DECISION_A",
+    "strategy": "Short timeout diagnosis followed by concurrent qualified HPC variants; no further mandatory local physical attempt.",
+    "priority_order": [
+      "V-SEMI",
+      "V-STAG",
+      "V-GLOB",
+      "V-SCHUR only if non-duplication and computational justification pass"
+    ],
+    "per_variant": [
+      {
+        "variant_id": "V-SEMI",
+        "decision": "APPROVE_CONDITIONAL",
+        "priority": 1,
+        "maximum_pbs_submissions": 1,
+        "maximum_cpus": 8,
+        "maximum_memory_gb": 32,
+        "maximum_scheduler_walltime_hours": 4,
+        "maximum_physical_attempts": 1,
+        "maximum_physical_assembly_calls": 2000,
+        "mandatory_condition": "Verify that a consistent generalized Jacobian is implemented and that the variant is not merely an existing PDAS flag or alias. Establish dedicated qualification and observable runtime stages."
+      },
+      {
+        "variant_id": "V-STAG",
+        "decision": "APPROVE_CONDITIONAL",
+        "priority": 2,
+        "maximum_pbs_submissions": 1,
+        "maximum_cpus": 16,
+        "maximum_memory_gb": 48,
+        "maximum_scheduler_walltime_hours": 6,
+        "maximum_physical_attempts": 1,
+        "maximum_physical_assembly_calls": 2000,
+        "mandatory_condition": "Demonstrate a genuinely implemented constrained nonlinear block iteration with safeguarded acceleration, equivalent fixed points and unchanged full residual validation. Separate subproblem convergence is insufficient."
+      },
+      {
+        "variant_id": "V-GLOB",
+        "decision": "APPROVE_CONDITIONAL",
+        "priority": 3,
+        "maximum_pbs_submissions": 1,
+        "maximum_cpus": 16,
+        "maximum_memory_gb": 48,
+        "maximum_scheduler_walltime_hours": 6,
+        "maximum_physical_attempts": 1,
+        "maximum_physical_assembly_calls": 2000,
+        "mandatory_condition": "Demonstrate a distinct direction-globalization or active-set stabilization strategy rather than repeating scalar exact line search. Preserve the original mathematical problem and accepted-state validator."
+      },
+      {
+        "variant_id": "V-SCHUR",
+        "decision": "APPROVE_CONDITIONAL_NON_DUPLICATE_ONLY",
+        "priority": 4,
+        "maximum_pbs_submissions": 1,
+        "maximum_cpus": 8,
+        "maximum_memory_gb": 32,
+        "maximum_scheduler_walltime_hours": 4,
+        "maximum_physical_attempts": 1,
+        "maximum_physical_assembly_calls": 2000,
+        "mandatory_condition": "Identify and address a demonstrated or technically justified runtime bottleneck, or establish a distinct numerical hypothesis relative to R10N and R10J. Inspect full-scale Schur construction and sparse memory behavior before admission.",
+        "skip_condition": "If V-SCHUR merely repeats the same mathematical direction and computational implementation as the consumed RELEASE10N attempt without a distinct instrumented hypothesis, skip the submission."
+      }
+    ],
+    "resource_policy": {
+      "maximum_concurrent_jobs": 4,
+      "maximum_aggregate_cpus": 48,
+      "maximum_aggregate_memory_gb": 160,
+      "maximum_aggregate_requested_cpu_hours": 256,
+      "cpu_scaling_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "cpu_selection": "Use the smallest justified allocation. Multicore requests must be supported by measured scalability or a bounded performance-diagnostic objective.",
+      "abaqus_uel_execution": "SERIAL_ONLY",
+      "maximum_new_abaqus_invocations": 0,
+      "actual_cluster_resources": "REFRESH_REQUIRED_BEFORE_SUBMISSION"
+    },
+    "submission_accounting": {
+      "previous_campaign_authorization_maximum": 4,
+      "reported_consumed_pbs_by_release10n": 0,
+      "reported_consumed_pbs_by_release10o": 0,
+      "maximum_remaining_campaign_submissions": 4,
+      "new_additive_authorization": 0,
+      "last_reported_cumulative_pbs": 138,
+      "maximum_if_all_four_remaining_authorized_jobs_are_submitted": 142,
+      "cumulative_project_cap": null,
+      "accounting_rule": "Reconcile actual current consumption before launch. The previous four-job authorization is not renewed or doubled by this decision."
+    },
+    "qualification_policy": {
+      "release10n_tests_reported": 42,
+      "release10o_tests_reported": 43,
+      "automatic_cross_variant_qualification_reuse": false,
+      "required": "Bind exact variant-specific qualification evidence to each admitted manifest. Reuse existing tests only where source identity and tested scope genuinely match. New numerical behavior requires dedicated qualification.",
+      "additional_pbs_for_qualification_only": 0,
+      "maximum_dedicated_qualification_executions_per_variant": 1,
+      "maximum_dedicated_qualification_walltime_seconds_per_variant": 300,
+      "existing_consumed_qualification_accounting_preserved": true
+    }
+  },
+  "protected_assets_and_acceptance": {
+    "frozen_uel_identity": "CE8D5EDC",
+    "protected_job": 1424916,
+    "immutable_donor_job": 1427568,
+    "immutable_donor_step": 3,
+    "immutable_donor_increment": 15,
+    "immutable_donor_u2_mm": 0.04625080946092959,
+    "historical_target_u2_mm": 0.04625080951092959,
+    "forward_target_u2_mm": 0.04630080946092959,
+    "forward_increment_from_donor_mm": 0.00005,
+    "immutable_donor_npz_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+    "immutable_base_npz_sha256": "890D1B11ECD21CC7D53990372186C7A49031035875FDDE3DE42100EF0796C55F",
+    "required_immutable_input_bindings": 9,
+    "experimental_coupled_tolerance": 1e-10,
+    "intermediate_tolerance": 1e-11,
+    "strict_reference_tolerance": 1e-12,
+    "production_stationarity_tolerance": 1e-6,
+    "feasibility_tolerance": 1e-7,
+    "identical_state_repeat_evaluations": 3,
+    "preserve_h15": true,
+    "preserve_original_equations": true,
+    "preserve_registered_residual_scaling": true,
+    "preserve_independent_validator": true,
+    "preserve_history_and_no_healing_checks": true,
+    "preserve_force_and_energy_checks": true,
+    "preserve_rollback": true,
+    "threshold_relaxation_authorized": false,
+    "automatic_numerical_retry_authorized": false,
+    "every_accepted_forward_state_requires_1e-10": true,
+    "every_post_remesh_fixed_load_equilibrium_requires_1e-10": true
+  },
+  "required_hpc_prelaunch_evidence": [
+    "Authenticated corrected terminal evidence binding.",
+    "Verified termination of the consumed RELEASE10N and RELEASE10O process trees.",
+    "Bounded timeout diagnosis report.",
+    "Committed and qualified execution-observability implementation.",
+    "Actual implementation commit and source SHA256 for each variant.",
+    "Variant-specific mathematical specification and qualification receipt.",
+    "Verified immutable donor and all nine input bindings.",
+    "Concurrent execution-controller qualification.",
+    "Current scheduler, scratch, storage and resource availability.",
+    "Actual justified CPU and memory allocation per job.",
+    "Unique manifest, attempt, reservation and output identities.",
+    "Atomic once-only submission accounting.",
+    "Explicit stage, assembly, inner-iteration and scheduler walltime limits.",
+    "Preserved authenticated controller entrypoint scripts/hpc/Invoke-Mode1Execution.ps1."
+  ],
+  "required_terminal_evidence_per_variant": [
+    "Complete execution-stage progress journal.",
+    "Qualification and prelaunch receipts.",
+    "Historical-target entry, convergence and physical audit.",
+    "Explicit forward-stage entry.",
+    "Exact terminal residual evaluation where available.",
+    "All original coupled residual blocks.",
+    "Active-set and complementarity diagnostics.",
+    "Assembly and linear-solver timing.",
+    "Matrix dimensions and sparsity statistics.",
+    "Factorization or preconditioner timing.",
+    "Nonlinear correction and line-search histories.",
+    "CPU utilization, measured memory and elapsed runtime.",
+    "Termination mechanism and last completed stage.",
+    "Process-tree and scheduler terminal status.",
+    "Repeatability and physical audits for passing candidates.",
+    "Explicit numerical, physical and restart acceptance classifications.",
+    "Checkpoint status and actual crack advancement evidence.",
+    "Actual PBS and once-only reservation accounting.",
+    "Commit-pinned evidence references and artifact SHA256 digests."
+  ],
+  "parallel_workstream_coordination": {
+    "numerical_research": "Continue Case 3 HPC convergence investigations under the existing master goal.",
+    "supervisor_delivery": "Keep the separate supervisor software-delivery and documentation workstream isolated. Do not delay the validated Method A delivery while awaiting Method C convergence.",
+    "adaptive_orchestration": "Continue preparing downstream remesh-transfer-re-equilibration orchestration without launching unauthorized physical continuation.",
+    "first_successful_candidate": "Dispatch its independent Decision B immediately rather than waiting for all concurrent HPC variants to terminate.",
+    "deadline_priority": "Demonstration first, optimization second. Do not pursue stricter tolerances or unrestricted solver development before establishing the complete required adaptive chain at 1e-10."
+  },
+  "next_instruction_to_antigravity": "Accept RELEASE10N and RELEASE10O as terminal execution-timeout failures with consumed reservations and no numerical acceptance. Reconcile the corrected immutable evidence commit 9c432fb9b6b109cb7534ec61fef0c7e30acde544 while preserving the original published transaction. Immediately perform a maximum 600-second read-only timeout diagnosis using existing stdout, stderr, journals, controller records and exact source implementations. Verify that both timed-out process trees have terminated. In particular inspect full-scale Schur construction, repeated factorizations, dense intermediate matrices, historical-target execution and missing journal flushes. Do not launch another local physical attempt. Within a maximum 1800-second preparation scope, implement and qualify durable stage-level and iteration-level progress instrumentation without altering the numerical problem. In parallel reconcile and qualify the concurrent Python HPC adapter, prepare exact per-variant manifests and verify live HPC resources. Proceed with V-SEMI and V-STAG as highest-priority independent investigations, followed by V-GLOB. Admit V-SCHUR only if its non-duplication and computational-justification gates pass. Launch each independently qualified variant as soon as its authenticated prelaunch checks pass; do not wait for the full batch or require another local physical attempt. Use the existing maximum of four authorized PBS submissions, not four additional submissions on top of that authorization. Preserve the per-variant CPU, memory, walltime and 2000-assembly limits, with zero Abaqus invocations and no automatic retries. Retain all immutable inputs, H15 semantics, governing equations, original residual definitions, validators and the 1e-10 acceptance requirement. Record periodic durable heartbeats and the start and completion of expensive stages so that any future timeout remains scientifically diagnosable. If exact timeout causation remains MISSING after the short investigation, proceed with mathematically distinct, qualified and instrumented HPC variants rather than spending another operation repeating local timeouts. Review the first valid forward candidate immediately and prioritize restart validation and repeated adaptive remeshing. If every variant fails, archive the complete cross-variant evidence and distinguish execution-performance failures from nonlinear convergence failures before proposing the next operation. Keep the master goal OPEN and preserve the December 15 code freeze.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the RELEASE10N and RELEASE10O timeouts arise from expensive historical-stage computation, sparse linear algebra, execution-control limitations or another unobserved mechanism, and whether independently qualified and instrumented concurrent HPC solver variants can achieve the original 1e-10 forward coupled equilibrium.",
+    "expected_numerical_result": "A bounded timeout diagnosis, durable execution instrumentation, qualified concurrent HPC manifests and up to four previously authorized independent HPC attempts producing complete stage-level and numerical evidence. Preferably obtain a valid forward equilibrium at U2=0.04630080946092959 mm with the unchanged 1e-10 acceptance gate and physical audits, or definitive evidence separating runtime bottlenecks from mathematical convergence failures.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "master_goal_completion_assessment": {
+    "release10n_terminal_accounting": "ACCEPTED_WITH_EVIDENCE_LIMITATIONS",
+    "release10o_terminal_accounting": "ACCEPTED_WITH_EVIDENCE_LIMITATIONS",
+    "release10n_numerical_result": "NOT_ACCEPTED",
+    "release10o_numerical_result": "NOT_ACCEPTED",
+    "timeout_root_cause": "MISSING",
+    "timeout_diagnosis": "AUTHORIZED_BOUNDED",
+    "observability_improvements": "REQUIRED",
+    "concurrent_hpc_campaign": "CONDITIONALLY_AUTHORIZED_WITHIN_EXISTING_BUDGET",
+    "reviewer_hpc_jobs_launched": 0,
+    "reviewer_repository_modifications": 0,
+    "meaningful_forward_equilibrium": "NOT_ESTABLISHED",
+    "validated_forward_checkpoint": "NOT_ESTABLISHED",
+    "forward_crack_propagation": "NOT_ESTABLISHED",
+    "exact_fixed_load_transfer_validation": "INCOMPLETE",
+    "repeated_validated_adaptive_cycles": "NOT_ESTABLISHED",
+    "master_goal_status": "OPEN",
+    "continue_research": true
+  }
+}
