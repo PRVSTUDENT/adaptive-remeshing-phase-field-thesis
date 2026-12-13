@@ -1,0 +1,115 @@
+{
+ "status": "TERMINAL_QUALIFICATION_COMPLETE",
+ "envelope": {
+  "max_assemblies": 1,
+  "max_solves": 0,
+  "wall_s": 900
+ },
+ "terminal_npz_sha256": "26EACC76EE50EB338D4A2BD438241B4DC7F03901A5BA7EACBF63D36837B4EC03",
+ "terminal_npz_bytes": 243340,
+ "direct_feasibility": {
+  "min_d_minus_lb": 0.0,
+  "max_d_minus_1": -0.44582278652030993,
+  "damage_change_min_vs_donor": 0.0,
+  "damage_change_max_vs_donor": 0.08839448251961812,
+  "lam_sign_lower_viol": 0.0001619705836894586,
+  "lam_sign_upper_viol": 0.0,
+  "complementarity_inf": 0.0
+ },
+ "verification_assembly": {
+  "mechanical_inf": 4.1268529392402e-15,
+  "phase_stationarity_inf": 8.741439827153586e-07,
+  "projection_inf": 0.0,
+  "combined_inf": 8.741439827153586e-07,
+  "rf2_condensed_kN": 3.9253249042231393,
+  "rf2_error_pct": -0.08876375192814835,
+  "assemblies_used": 1,
+  "solves_used": 0
+ },
+ "accepted_history_H1": {
+  "path": "results/validation/case3_t1_terminal_H1.npz",
+  "sha256": "8D4D753A1C79D27BADE42974C7DC6E1D8DA2D86EC0B8F31DFF1CED436A662683",
+  "bytes": 176308,
+  "hq1_sha256": "090FF5D6D667F74E89DE77F0863920AFBF458D6A3EF445F1ECD2A9B3295B266A",
+  "ht1_sha256": "427B47898E165FA17C6C8D4198D09166D50AB3A80164A09AA23DDE0506B3DEBC",
+  "hq1_minus_hq0_max": 0.001306482159111744,
+  "ht1_minus_ht0_max": 0.00013078759928467337,
+  "definition": "H1=max(H0, psi+(u_terminal)) evaluated pointwise; NPZ terminal artifact stores H0 (immutable floor), H1 published separately as accepted continuation history"
+ },
+ "immutable_hashes": {
+  "hq0": "3756EACF3A13AE25373002AA461413DDB1ED452E867E60F6F52FB28EAE6B8F3D",
+  "ht0": "F822EDAB61EEB25D01DF3558E25E46F315FF2A2E2488452BD818184DE6D3D626",
+  "lb": "BCAC0451EC2030349917260364826FF156469A572728CAA8198D5F3EA9C607E7",
+  "d_terminal": "561EEF736D7E79A0B544C3CA10E2448E9E6DE1F139EACC59DB43F77B1F1318AA",
+  "u_terminal": "BB6FAA7BAE8BE05F22C3F46F53EE8AAB432E46BCFAC906532939F92A970E4D1E"
+ },
+ "energy": {
+  "donor": {
+   "E_el_kNmm": 0.09831521045648246,
+   "E_fr_kNmm": 0.0016392433496285332,
+   "E_ref_kNmm": 0.099954453806111
+  },
+  "terminal": {
+   "E_el_kNmm": 0.09813312406787593,
+   "E_fr_kNmm": 0.0018158342343367229,
+   "E_ref_kNmm": 0.09994895830221265
+  },
+  "change_kNmm": -5.495503898347853e-06,
+  "init_offset_pct": 0.0
+ },
+ "receiver_candidates": {
+  "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_PHYS.inp": {
+   "sha256": "E16BEDDE15EFB4E29D24B7417515FB0E7E0FA967103FEB1A60144595260DBDC4",
+   "bytes": 484258,
+   "nodes": 7261,
+   "element_blocks": {
+    "CPE4": 6895,
+    "CPE3": 277
+   }
+  },
+  "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_REFINED_JOB2.inp": {
+   "sha256": "612AFE2A96D74F5B9D7485AEAEBDB13868DD4131810C8B27F5A51EE26B60F484",
+   "bytes": 10198549,
+   "nodes": 23047,
+   "element_blocks": {
+    "U1": 22511,
+    "U3": 615,
+    "U2": 22511,
+    "U4": 615,
+    "CPE4": 22511,
+    "CPE3": 615
+   }
+  },
+  "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1.inp": {
+   "sha256": "20A447071FADA709E26C522D124A89109DEFA25FDF1E7A22387BBD2AC685CF6D",
+   "bytes": 10960004,
+   "nodes": 24739,
+   "element_blocks": {
+    "U1": 24189,
+    "U3": 643,
+    "U2": 24189,
+    "U4": 643,
+    "CPE4": 24189,
+    "CPE3": 643
+   }
+  }
+ },
+ "t2_staging": {
+  "receipt_recorded_receiver": {
+   "elements": 23126,
+   "nodes": 23046,
+   "sha256": "25661F0E2D8CB31A5B9B30AE50427A3C64317362F444FD3408658D0AF597D90E"
+  },
+  "resolution": "see receiver_candidates counts; authentic 23126 receiver must match by element count + hash before T2 execution (staging proposal in review request)",
+  "f1852_eligibility": "terminal max damage 0.554177 (nodal); F1852 measured refinement indicated where damage/indicator exceeds driver thresholds - eligibility assessment only, no remesh generation this op"
+ },
+ "classification": {
+  "mech_le_1e-10": true,
+  "phase_le_1e-6": true,
+  "feas_le_1e-7": true,
+  "force_5pct": true,
+  "primal_feasible": true,
+  "no_healing": true
+ },
+ "elapsed_s": 0.763626599975396
+}
