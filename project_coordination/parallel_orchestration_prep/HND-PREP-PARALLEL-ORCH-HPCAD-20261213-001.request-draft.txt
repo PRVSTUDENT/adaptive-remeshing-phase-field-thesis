@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAD-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision B: subproblem work-limit diagnosis (120s wall budget exhausted in TRF primary)",
+  "commit_sha": "2d8b87038",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether raising per-subproblem wall budget (120s->600s) lets TRF primary finish so PDAS direction can act, vs PDAS-first reformulation.",
+    "expected_numerical_result": "Acceptance of diagnosis + ruling on the single recommended remedy for next revision.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/2d8b87038/project_coordination/parallel_orchestration_prep/OP053_SUBPROBLEM_LIMIT_DIAGNOSIS_20261213.json", "repository_path": "project_coordination/parallel_orchestration_prep/OP053_SUBPROBLEM_LIMIT_DIAGNOSIS_20261213.json"}
+  ],
+  "prior_review": "HPCAC INSUFFICIENT_EVIDENCE/DIAGNOSE (diagnose work-limit mechanism, no new PBS/Abaqus).",
+  "results": "Read-only diagnosis: SubproblemWorkLimitExceeded raised in _counted_operator._guard (reduced_space_pdas_newton.py:619-631) on wall-deadline branch; configured max_subproblem_wall_seconds=120, max_evals=4000 (completed 2304 < 4000, so wall branch fired). Exhaustion occurred inside TRF/LSMR primary before PDAS could act (pdas=0). Identical counts semi/stag = shared primary path; CPU 8v16 no effect (serial sparse matvec). Classification: premature budget exhaustion; per-eval/TRF telemetry MISSING. GLOB 1428273 still running. Recommended single remedy: max_subproblem_wall_seconds 120->600 + per-eval timing instrumentation, no threshold change. No new PBS/Abaqus in diagnostic. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision B: accept/reject/insufficient for diagnosis; rule on remedy (budget 120->600 instrumentation) for next revision. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

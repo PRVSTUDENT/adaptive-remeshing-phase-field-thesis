@@ -1,0 +1,156 @@
+Summarizing the audit brief now, and you can ask me for more detail on any section.
+
+JSON
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAC-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": {
+    "verdict": "Provisionally acknowledge the reported SEMI and STAG terminal failures as diagnostic observations, but withhold independent scientific acceptance.",
+    "reported_progress": "Both HPC variants reportedly passed the historical-target physical audit and reached the forward-correction stage. This represents progress beyond the earlier staging failures.",
+    "remaining_blocker": "Both variants terminated at the first forward correction with SubproblemWorkLimitExceeded after 2304 evaluations and zero completed corrections.",
+    "numerical_assessment": "The reported starting combined residual of 9.667e-07 remains approximately 9667 times the stated equilibrium target of 1e-10. Neither forward equilibrium nor successful forward propagation has been demonstrated.",
+    "recommended_remedy": "Diagnose the subproblem work-limit mechanism before changing the driver configuration or reformulating the search direction. A bounded increase in the subproblem budget is preferable as the first controlled experiment only if the recorded iteration history demonstrates productive convergence.",
+    "completion": "Not demonstrated."
+  },
+  "decision_separation": {
+    "(A) experiment permission": {
+      "status": "UNCHANGED",
+      "new_PBS_submissions_authorized": 0,
+      "new_Abaqus_runs_authorized": 0,
+      "existing_GLOB_job": "Preserve job 1428273 under its existing authorization. Do not cancel, duplicate or restart it."
+    },
+    "(B) scientific acceptance": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "SEMI_1428271": "REPORTED_TERMINAL_FAILURE",
+      "STAG_1428272": "REPORTED_TERMINAL_FAILURE",
+      "GLOB_1428273": "REPORTED_RUNNING_UNVERIFIED",
+      "historical_target_physical_audit": "REPORTED_PASS_NOT_INDEPENDENTLY_VERIFIED",
+      "forward_equilibrium": "NOT_DEMONSTRATED",
+      "forward_crack_propagation": "NOT_DEMONSTRATED"
+    },
+    "(C) completion": {
+      "status": "NOT_REQUESTED_OPEN",
+      "master_goal_complete": false
+    }
+  },
+  "evidence": {
+    "commit": "adcdbb25a",
+    "artifact": "project_coordination/parallel_orchestration_prep/OP053_HPC_VARIANT_RESULTS_20261213.json",
+    "artifact_verification": "FAILED_ACCESS",
+    "verification_attempts": {
+      "raw_GitHub": "Inaccessible",
+      "GitHub_blob": "Inaccessible",
+      "GitHub_authenticated_connector": "HTTP 404 Not Found"
+    },
+    "reported_values": {
+      "SEMI_job": 1428271,
+      "STAG_job": 1428272,
+      "GLOB_job": 1428273,
+      "assemblies_per_terminal_variant": 134,
+      "approximate_runtime_per_terminal_variant_s": 1390,
+      "subproblem_evaluations": 2304,
+      "completed_forward_corrections": 0,
+      "starting_combined_residual": 9.667e-7,
+      "required_equilibrium_residual": 1e-10,
+      "Abaqus_executions": 0
+    },
+    "evidence_classification": "REPORTED_ONLY"
+  },
+  "findings": [
+    {
+      "id": "OP053-R01",
+      "classification": "CRITICAL",
+      "finding": "Canonical policy identity mismatch.",
+      "request_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+      "footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+      "required_action": "Preserve the original transaction and reconcile the discrepancy with the canonical policy file. Do not silently rewrite hashes or replay this transaction."
+    },
+    {
+      "id": "OP053-R02",
+      "classification": "MAJOR",
+      "finding": "The commit-pinned numerical artifact could not be independently retrieved.",
+      "required_action": "Provide the complete JSON artifact directly, together with its SHA-256, full commit identity and relevant terminal-log excerpts."
+    },
+    {
+      "id": "OP053-R03",
+      "classification": "MAJOR",
+      "finding": "The historical-target physical audit reportedly passes, but no forward correction completes.",
+      "required_action": "Maintain separate acceptance statuses for historical-target recovery and forward equilibrium. Do not propagate the historical-target PASS classification to the forward solution."
+    },
+    {
+      "id": "OP053-R04",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "The common termination count of 2304 evaluations does not establish whether the controlling restriction is elapsed wall time, a hard evaluation cap, an inner iteration limit or a combination.",
+      "required_action": "Inspect the exception-raising source location and report configured limits, elapsed subproblem time, evaluation counts and the precise triggered condition."
+    },
+    {
+      "id": "OP053-R05",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "CPU scaling cannot be established from two different numerical variants using different CPU allocations.",
+      "required_action": "Report assembly time, linear-system solution time, residual-evaluation time, direction-generation time and trust-region overhead separately. Do not attribute the failure to CPU count without a controlled comparison."
+    },
+    {
+      "id": "OP053-R06",
+      "classification": "MAJOR",
+      "finding": "Increasing the work budget without evidence of productive residual reduction risks extending numerical stagnation.",
+      "required_action": "Recover the chronological residual history, trust-region radius, predicted and actual reduction, acceptance ratio, active-set changes and rejected trial counts before selecting the remedy."
+    },
+    {
+      "id": "OP053-R07",
+      "classification": "MINOR",
+      "finding": "Eight reported staging defects were corrected before numerical execution.",
+      "required_action": "Preserve their corrections and provenance, but exclude staging failures from numerical convergence and solver-performance conclusions."
+    }
+  ],
+  "remedy_selection": {
+    "preferred_first_remedy": "Controlled subproblem budget increase, conditional on diagnostic evidence.",
+    "conditions_for_budget_increase": [
+      "The exact work-limit trigger is independently verified.",
+      "The residual history demonstrates meaningful reduction rather than sustained stagnation.",
+      "The candidate direction remains numerically productive.",
+      "The existing physical constraints and irreversibility conditions remain satisfied.",
+      "A finite per-operation resource budget is explicitly authorized."
+    ],
+    "proposed_experiment": {
+      "status": "PROPOSED_NOT_AUTHORIZED",
+      "maximum_new_jobs": 1,
+      "initial_budget_multiplier": 2,
+      "changed_parameter_count": 1,
+      "checkpoint": "Identical authenticated forward starting state",
+      "variant_selection": "Select the most productive variant after reviewing SEMI, STAG and the eventual GLOB terminal evidence.",
+      "CPU_allocation": "Retain the selected variant's existing CPU allocation for a controlled comparison.",
+      "acceptance": "Complete the first forward correction under unchanged physical and numerical acceptance criteria, then establish genuine forward equilibrium at the registered tolerance."
+    },
+    "if_stagnation_is_demonstrated": "Do not increase the budget. Diagnose direction quality, scaling, conditioning, active-set behavior and trust-region acceptance before proposing a bounded direction reformulation.",
+    "if_GLOB_succeeds": "Independently review GLOB equilibrium and physical diagnostics before authorizing any additional variant."
+  },
+  "next_instruction_to_antigravity": "Perform one bounded read-only diagnostic operation for OP053. First reconcile the canonical policy hash discrepancy without modifying or replaying the original transaction. Recover and expose the complete commit-pinned OP053 results JSON, its SHA-256 and the terminal logs for SEMI 1428271 and STAG 1428272. Identify the exact source-code condition raising SubproblemWorkLimitExceeded and extract the configured work limits, chronological residual history, trust-region telemetry, evaluation counts and timing breakdown. Inspect existing GLOB job 1428273 through its authorized monitoring route without interrupting it. Return a comparative diagnostic record distinguishing productive convergence, numerical stagnation, computational overhead and premature budget exhaustion. Recommend precisely one subsequent remedy supported by that evidence. If required telemetry is unavailable, explicitly mark it MISSING and prepare instrumentation for separate review. No additional PBS submissions, Abaqus executions, automatic retries, physics changes, threshold relaxation or frozen UEL modifications are authorized by this response. Preserve CE8D5EDC, H15, job 1424916 and all historical evidence.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the first forward-correction failure originates from premature subproblem budget exhaustion, inefficient residual evaluations, poor direction quality, active-set instability or genuine numerical stagnation.",
+    "expected_numerical_result": "An authenticated comparative diagnostic record identifying the precise termination trigger and establishing whether a single controlled budget increase or direction reformulation is scientifically justified.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "execution_limits": {
+    "new_PBS_submissions": 0,
+    "new_Abaqus_executions": 0,
+    "automatic_retries": false,
+    "threshold_changes": false,
+    "frozen_UEL_changes": false,
+    "protected_job_changes": false,
+    "historical_result_changes": false
+  },
+  "review_limitations": "This decision relies on the supplied handoff summary because the underlying repository artifact was inaccessible. No terminal logs, solver source, numerical arrays or physical fields were independently verified. The proposed twofold budget increase is a reviewer-selected experimental design, not an established optimal value, registered acceptance threshold or execution authorization. The continuation operation retains the supplied operation identity, but its scope is restricted to read-only diagnosis.",
+  "completion_statement": "Historical-target recovery is reported but unverified. Forward equilibrium remains unresolved. Scientific acceptance is withheld. Master goal remains OPEN."
+}

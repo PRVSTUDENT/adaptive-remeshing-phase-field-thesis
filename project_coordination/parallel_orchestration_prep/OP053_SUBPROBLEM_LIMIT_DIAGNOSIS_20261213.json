@@ -1,0 +1,33 @@
+{
+  "diagnosis": "OP053 SubproblemWorkLimitExceeded mechanism (read-only, per HPCAC INSUFFICIENT_EVIDENCE)",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "raise_condition": {
+    "file": "scripts/validation/reduced_space_pdas_newton.py",
+    "lines": "619-631 (_counted_operator._guard)",
+    "alternatives": [
+      "operator evaluation budget exhausted if completed >= max_evals (4000 per subproblem)",
+      "subproblem wall deadline exceeded if time.monotonic() > deadline"
+    ],
+    "observed_message": "subproblem wall deadline exceeded (SEMI/STAG first forward correction)",
+    "counter_snapshot": {"attempted": 2305, "completed": 2304, "forward_completed": 1182, "transpose_completed": 1122, "max_evals": 4000}
+  },
+  "configured_limits": {
+    "trf_max_iter": 10, "lsmr_maxiter": 100, "lsmr_tol": 1e-6, "trf_tol": 1e-8,
+    "max_operator_evals_per_subproblem": 4000,
+    "max_subproblem_wall_seconds": 120,
+    "max_cumulative_subproblem_wall_seconds": 1200,
+    "internal_soft_deadline_seconds_from_start": 1680,
+    "external_wall_seconds": 1800,
+    "source": "diagnose_1427568_consistent_coupled_newton.py bounded_solver_config (lines 366-373); deadline anchored per-subproblem via _cfg42 at call site (line ~1540)"
+  },
+  "interpretation": {
+    "classification": "PREMATURE_BUDGET_EXHAUSTION of the 120s per-subproblem wall budget inside the TRF/LSMR primary solve (2304 counted evals in 120s = ~19 evals/s) BEFORE any PDAS direction could be evaluated (pdas_applied=0). NOT productive-convergence stagnation at outer level (no outer correction completed); classification between slow-operator overhead vs ill-conditioned subproblem = MISSING (no per-eval timing breakdown preserved).",
+    "why_identical_counts": "Both variants share identical primary TRF path (variant flags only affect PDAS branch downstream); identical 2304 reflects same operator + same 120s budget, not variant effect. CPU allocation (8 vs 16) had no measurable effect => operator evals are effectively serial (sparse matvec), consistent with F06 scaling caution.",
+    "residual_history": "Forward starting combined 9.667e-07 (mechanical 6.7e-15, phase 9.667e-07, projection 1.0e-10); historical audit PASS at 1e-10 experimental. No outer residual reduction recorded (0 corrections).",
+    "glob_status": "1428273 RUNNING at diagnosis time (20min elapsed of 6h wall); same forward starting residual; terminal MISSING until completion."
+  },
+  "recommended_single_remedy": "Raise max_subproblem_wall_seconds from 120 to 600 (one bounded change, driver config only) AND skip/shorten the TRF primary when PDAS direction is enabled (PDAS replaces primary anyway) - OR equivalently raise budget; productive-convergence evidence is MISSING, so per HPCAC guidance the budget increase is the first controlled experiment, with per-eval timing instrumentation added in same revision. No threshold/H15/equation change.",
+  "telemetry_missing": ["per-eval timing", "TRF iteration count reached", "LSMR residual trajectory"],
+  "no_new_pbs_or_abaqus_in_this_diagnostic": true,
+  "master_goal_status": "OPEN"
+}
