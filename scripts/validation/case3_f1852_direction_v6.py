@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """CASE3_F1852_V5_FEASIBLE_DIRECTION_QUALIFICATION_V6 (offline diagnostic).
 
 Reconstruct exact V5 predictor from V3 (u2:=0.0505, d/lam unchanged, V5 floors
@@ -53,7 +53,7 @@ def synthetic_tests():
     cons,bad=pdn.exact_switch_consistency(dd,dlam,z,lo,up,fx,newact)
     res["consistency_after"]={"consistent":bool(cons),"bad":bad,"pass":bool(cons)}
     # feasible step: outward at bound -> 0
-    res["feasible_zero"]={"amax":float(pdn.feasible_step_length(d,np.array([-1.0,0,0,0,0,0.]),lo,up)),"pass":True}
+    res["feasible_zero"]={"amax":float(pdn.feasible_step_length(d,np.array([-1.0,0,0,0,0,0.]),lo,up)[0]),"pass":True}
     res["all_pass"]=bool(all(v.get("pass") for v in res.values() if isinstance(v,dict)))
     return res
 
@@ -145,7 +145,7 @@ try:
     ev["active_trajectory"]=traj; ev["branch_consistent"]=bool(consistent)
     if not consistent: raise Blocked("ACTIVE_SET_INCONSISTENT")
     if not (np.all(np.isfinite(du)) and np.all(np.isfinite(dd_full)) and np.all(np.isfinite(dlam))): raise Blocked("NONFINITE_DIRECTION")
-    amax=float(pdn.feasible_step_length(d_v3[pidx2],dd_full,lower_p,upper_p))
+    amax=float(pdn.feasible_step_length(d_v3[pidx2],dd_full,lower_p,upper_p)[0])
     # limiting rows
     lim=[]
     d_p=d_v3[pidx2]

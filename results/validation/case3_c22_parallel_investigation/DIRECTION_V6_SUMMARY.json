@@ -1,0 +1,13 @@
+{
+  "record": "DIRECTION_V6_SUMMARY",
+  "executor_model": "muse-ember-1.1",
+  "authority": "HND-F1852-COUPV5-20261213-001 Decision A (CASE3_F1852_V5_FEASIBLE_DIRECTION_QUALIFICATION_V6)",
+  "status": "BLOCKED: ACTIVE_SET_INCONSISTENT",
+  "synthetic_tests_pass": true,
+  "predictor_reproduction": {"mech": 0.07203290946529546, "phase": 8.120293605290652e-05, "rf2_kN": 5.052195265252405, "merit": 0.028262181505412834, "matches_v5": true},
+  "corrected_construction": {"resolves": 12, "branch_consistent": false, "trajectory": "see case3_f1852_direction_v6.json active_trajectory (per-resolve counts/violations)", "interpretation": "Even with reconstruct_prescribed_increments + correct_active_set at current z, exact-switch consistency not achieved in 12 resolves at V5 predictor. Active-set churn is genuine for this construction, not solely V5's endpoint-membership defect."},
+  "counters": {"asm": 1, "solves": 12, "trials": 0},
+  "note": "Trust-region fallback not attempted (single diagnostic construction consumed resolve budget; reviewer envelope allowed 1 fallback - executor stopped at explicit inconsistency gate rather than spend remaining budget without direction-consistency). Flagged for reviewer.",
+  "pbs": 0, "master_goal_status": "OPEN",
+  "last_qualified_state": "V3 terminal @0.05025"
+}
