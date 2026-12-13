@@ -1,0 +1,745 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-T3R4-20261213145804",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "rationale": "Accept the T3 V3 resource-limit failure classification while recognizing that the previously identified mechanical correction defect has been successfully overcome. Every completed V3 sweep satisfies mechanical equilibrium at approximately machine precision. However, the phase stationarity residual is nonmonotonic and its final recorded value is approximately 8.34 times larger than its best recorded value. Further unrestricted staggered sweeps are therefore not the preferred next experiment. Authorize one specifically qualified sparse reduced-space coupled PDAS continuation from the authenticated sweep-59 diagnostic checkpoint, at the same pending target displacement of 0.051 mm. The checkpoint's complete SHA-256 and byte size have been independently verified. Do not initialize the continuation from the separately saved terminal archive because the assembly limit interrupted sweep 60 after numerical state changes, making its state potentially inconsistent with the reported sweep-59 residuals. Preserve the accepted T2 damage and history as immutable physical floors throughout the pending increment. Complete the remaining geometric mapping qualification and baseline checks before coupled execution. The reported 0.8608825 mm damaged-element front movement is encouraging but remains an unconverged, mesh-dependent diagnostic rather than accepted physical crack propagation.",
+  "review_summary": {
+    "A_T3_V3_result_assessment": {
+      "decision": "APPROVE",
+      "classification": "FAIL_T3_RESOURCE_LIMIT_WITH_SUCCESSFUL_MECHANICAL_CORRECTION_AND_UNRESOLVED_COUPLED_PHASE_EQUILIBRIUM",
+      "attempt_consumed": true,
+      "completed_outer_sweeps": 59,
+      "authorized_assembly_limit": 300,
+      "recorded_assemblies": 300,
+      "assembly_limit_excess": 0,
+      "recorded_global_solves": 305,
+      "recorded_phase_iterations": 185,
+      "recorded_line_search_trials": 204,
+      "recorded_geometry_iterations": 107825,
+      "reported_elapsed_seconds": 389.56572149999556,
+      "last_completed_sweep": {
+        "sweep": 59,
+        "mechanical_residual_kN": 5.191160001860595e-15,
+        "phase_stationarity_kN_mm": 6.327398111469211e-05,
+        "projection_residual": 1.3739873638644716e-17,
+        "reaction_kN": 3.866329081538294,
+        "checkpoint_sha256": "C65F825DF1E8D594CDA89202E40811D7459AB1311329C985649D5D7D8F2B2B67"
+      },
+      "maximum_mechanical_residual_across_completed_sweeps_kN": 6.233511970488159e-15,
+      "minimum_phase_stationarity_kN_mm": 7.5903003167282915e-06,
+      "maximum_phase_stationarity_kN_mm": 7.748441217017401e-05,
+      "mechanical_gate": "PASS_ALL_59_COMPLETED_SWEEPS",
+      "phase_gate": "FAIL",
+      "projection_gate": "PASS_RECORDED_COMPLETED_SWEEP_STATES",
+      "terminal_fresh_verification": "NOT_COMPLETED",
+      "accepted_forward_increment_mm": 0.0,
+      "scientific_conclusion": "The fresh updated-damage mechanical correction is numerically effective. The remaining difficulty is simultaneous coupled equilibrium rather than failure of the fixed-displacement phase quadratic or fixed-damage mechanical solver considered individually."
+    },
+    "B_next_coupled_continuation_authorization": {
+      "decision": "APPROVE",
+      "selected_operation": "CASE3_T3_PENDING_0051_REDUCED_SPACE_COUPLED_PDAS_V4",
+      "authorization_status": "CONDITIONAL_ON_FAIL_CLOSED_PREFLIGHT",
+      "accepted_physical_baseline_displacement_mm": 0.05,
+      "pending_target_displacement_mm": 0.051,
+      "pending_increment_mm": 0.001,
+      "additional_displacement_increment_mm": 0.0,
+      "solver_strategy": "Safeguarded sparse reduced-space primal-dual active-set Newton correction using the full consistent coupling blocks Kuu, Kud, Kdu and Kdd.",
+      "initial_numerical_guess": "Authenticated V3 sweep-59 diagnostic checkpoint.",
+      "physical_damage_floor": "Accepted T2 terminal d array.",
+      "physical_history_floor": "Accepted T2 terminal hq1 and ht1 arrays.",
+      "unrestricted_staggered_continuation_authorized": false,
+      "dense_Schur_complement_authorized": false,
+      "generic_TRF_solver_authorized": false,
+      "automatic_retry_authorized": false,
+      "automatic_increment_bisection_authorized": false,
+      "new_physical_increment_authorized": false,
+      "reason": "Fifty-nine mechanically equilibrated staggered sweeps have not reduced simultaneous phase stationarity below the production threshold. A coupled correction is now an evidence-based next direction, unlike earlier requests made before reliable convergence trajectories were available."
+    },
+    "C_crack_propagation_and_master_goal": {
+      "decision": "APPROVE",
+      "reported_initial_damaged_element_front_x_mm": 10.259440175,
+      "reported_final_damaged_element_front_x_mm": 11.120322674999999,
+      "reported_damaged_element_front_movement_mm": 0.8608824999999989,
+      "reported_initial_connected_element_count": 11,
+      "reported_final_connected_element_count": 63,
+      "front_measurement_status": "UNCONVERGED_DIAGNOSTIC_ELEMENT_CENTROID_PROXY_ONLY",
+      "resolved_physical_crack_propagation_demonstrated": false,
+      "T1_numerical_recovery": "PASS",
+      "T2_corrected_numerical_recovery": "PASS",
+      "T2_force_continuity_error_percent": -0.6227541836303376,
+      "T2_complete_mapping_qualification": "OPEN_PENDING_GP_AND_CONTAINMENT_AUDIT",
+      "T3_simultaneous_forward_equilibrium": "OPEN",
+      "new_measured_F1852_remesh_demonstrated": false,
+      "multiple_adaptive_continuation_cycles_demonstrated": false,
+      "historical_cycle1_causal_closure": false,
+      "historical_cycle22_causal_closure": false,
+      "master_goal_completion": false,
+      "interpretation": "The numerical investigation has now demonstrated reproducible fixed-load reaction continuity, independently verified terminal damage/history irreversibility and successful restoration of mechanical equilibrium during advancing-load iterations. The remaining coupled phase residual and physical propagation qualification must be resolved before accepting the pending increment. Multiple measured adaptive continuation cycles remain mandatory."
+    }
+  },
+  "evidence": [
+    {
+      "id": "T3R4-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "commit": "708492a79af25b3541a36b90d63e1efa351ddf83",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/708492a79af25b3541a36b90d63e1efa351ddf83",
+      "finding": "The evidence commit exists and includes the V3 implementation, failure JSON, durable sweep ledger, diagnostic checkpoint and separately saved terminal state archive."
+    },
+    {
+      "id": "T3R4-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/case3_t3_forward_v3.json",
+      "git_blob_sha": "28681a87870b9940d1fb224b710ef82e53f8e367",
+      "finding": "The numerical record reports resource exhaustion at exactly 300 global assemblies, with successful recorded mechanical equilibrium but failed constrained phase stationarity. Fresh terminal verification is explicitly marked unavailable."
+    },
+    {
+      "id": "T3R4-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/case3_t3_forward_v3_ledger.jsonl",
+      "git_blob_sha": "35a11a9b0bba9ebfc0b87ec7244eed50e39ac123",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/708492a79af25b3541a36b90d63e1efa351ddf83/results/validation/case3_t3_forward_v3_ledger.jsonl",
+      "ledger_records": 63,
+      "completed_sweeps": 59,
+      "independently_extracted_phase_trajectory": [
+        {
+          "sweep": 1,
+          "phase_stationarity_kN_mm": 7.628450172439016e-06
+        },
+        {
+          "sweep": 5,
+          "phase_stationarity_kN_mm": 7.5903003167282915e-06
+        },
+        {
+          "sweep": 10,
+          "phase_stationarity_kN_mm": 8.369180338171016e-06
+        },
+        {
+          "sweep": 20,
+          "phase_stationarity_kN_mm": 1.9172896566577563e-05
+        },
+        {
+          "sweep": 30,
+          "phase_stationarity_kN_mm": 7.434921814715749e-05
+        },
+        {
+          "sweep": 31,
+          "phase_stationarity_kN_mm": 7.748441217017401e-05
+        },
+        {
+          "sweep": 40,
+          "phase_stationarity_kN_mm": 3.929072360557308e-05
+        },
+        {
+          "sweep": 45,
+          "phase_stationarity_kN_mm": 2.9558178515388714e-05
+        },
+        {
+          "sweep": 50,
+          "phase_stationarity_kN_mm": 5.634159504493062e-05
+        },
+        {
+          "sweep": 55,
+          "phase_stationarity_kN_mm": 6.620059589693272e-05
+        },
+        {
+          "sweep": 59,
+          "phase_stationarity_kN_mm": 6.327398111469211e-05
+        }
+      ],
+      "finding": "The phase stationarity trajectory is not monotonically convergent. Its final recorded value is approximately 63.27 times the permitted production threshold and approximately 8.34 times its minimum recorded value.",
+      "qualification": "This does not prove that the staggered method could never converge with additional sweeps. It establishes that further unrestricted repetition is not supported by a reliable contraction trend."
+    },
+    {
+      "id": "T3R4-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The preserved mechanical correction diagnostics strongly corroborate the previously identified stale-residual and stale-stiffness defect.",
+      "sweep_1_mechanical_diagnostic": {
+        "equilibrated_old_damage_residual_kN": 5.072873544842427e-15,
+        "fresh_residual_after_damage_update_kN": 0.0010912097844274528,
+        "residual_after_fresh_mechanical_restore_kN": 4.589210955696643e-15
+      },
+      "sweep_59_mechanical_diagnostic": {
+        "equilibrated_old_damage_residual_kN": 4.188923513614995e-15,
+        "fresh_residual_after_damage_update_kN": 0.004396641490608836,
+        "residual_after_fresh_mechanical_restore_kN": 5.191160001860595e-15
+      },
+      "scientific_significance": "The corrected mechanical solve removes the imbalance generated by damage evolution and repeatedly restores machine-precision mechanical equilibrium. This directly supports the numerical diagnosis of T3 V2."
+    },
+    {
+      "id": "T3R4-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/case3_t3_v3_checkpoint.npz",
+      "git_blob_sha": "222243421c0b82a255715e9bd33862c7180e2f03",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/708492a79af25b3541a36b90d63e1efa351ddf83/results/validation/case3_t3_v3_checkpoint.npz",
+      "independently_calculated_sha256": "C65F825DF1E8D594CDA89202E40811D7459AB1311329C985649D5D7D8F2B2B67",
+      "independently_verified_bytes": 1180810,
+      "matches_reported_sweep_59_checkpoint_hash": true,
+      "archive_members": [
+        "u.npy",
+        "d.npy",
+        "lam.npy",
+        "lb.npy",
+        "hq.npy",
+        "ht.npy"
+      ],
+      "finding": "The actual diagnostic checkpoint archive was independently retrieved and its complete SHA-256, byte size and archive member names verified.",
+      "qualification": "The individual compressed arrays were not independently decoded in this review. Their exact field contents, ordering, committed-floor correspondence and baseline residuals must be verified before use."
+    },
+    {
+      "id": "T3R4-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "severity": "IMPORTANT_CHECKPOINT_IDENTITY_DISTINCTION",
+      "finding": "The sweep-59 ledger records 296 assemblies and 300 solves. The subsequent resource-limit event records 300 assemblies and 305 solves.",
+      "source_observation": "The source updates displacement and damage during each sweep before completing its final multiplier-state verification assembly. Therefore the resource-limit exception can occur after state changes in an incomplete sweep.",
+      "separately_saved_terminal_archive": {
+        "path": "results/validation/case3_t3_v3_terminal_state.npz",
+        "reported_sha256": "591A151DCBE4B8B23AB65BDDCAAA9A5428071C586EE861D6BACFB0AFCFDFFAE1",
+        "reported_bytes": 1826763
+      },
+      "consequence": "The separately saved terminal archive may contain a partially updated sweep-60 state, whereas the terminal residual fields are taken from the last completed sweep 59. These must not be assumed to describe the same numerical state.",
+      "disposition": "Use only the authenticated sweep-59 checkpoint as the initial numerical guess. Independently reassemble it before correction. Preserve the terminal archive separately as unaccepted diagnostic evidence."
+    },
+    {
+      "id": "T3R4-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The corrected nodal mapping replay now uses the T1 coarse terminal damage array and compares it against the stored T2 transferred lower bound.",
+      "reported_audit": {
+        "physical_receiver_nodes_checked": 23046,
+        "unresolved": 0,
+        "maximum_coordinate_reconstruction_residual_mm": 9.983125437429408e-13,
+        "maximum_replayed_damage_difference": 5.551115123125783e-17
+      },
+      "scientific_significance": "The previous approximately 0.65 damage replay discrepancy was attributable to the incorrect verification implementation. The corrected recorded comparison reproduces the stored nodal damage floor to approximately floating-point precision.",
+      "qualification": "The finite-element interpolation experiment was not independently rerun. The recorded result is corroborated by inspection of the corrected implementation."
+    },
+    {
+      "id": "T3R4-E08",
+      "status": "DIRECTLY_VERIFIED",
+      "severity": "REMAINING_MAPPING_QUALIFICATION_GAP",
+      "finding": "The V3 mapping audit still does not replay the receiver GP history associations or authenticate and compare the T1 accepted H1 archive against stored receiver hq and ht.",
+      "additional_findings": [
+        "The ordinary quadrilateral containment criterion remains approximately +/-1.0001 rather than the specified natural-coordinate excess of 1e-8.",
+        "The cross-flank counter repeats the same filter used to select the host and is not an independent topology audit.",
+        "The T1 state archive is loaded without explicitly checking its registered SHA-256.",
+        "The required complete source-element and GP association ledger is absent."
+      ],
+      "disposition": "Accept the corrected recorded nodal field reproduction as substantial progress. Do not certify complete T2 mapping qualification until the missing GP, geometry and authentication checks are completed."
+    },
+    {
+      "id": "T3R4-E09",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The original T2 baseline is reproduced using its original transferred floors.",
+      "recorded_baseline": {
+        "mechanical_residual_kN": 5.263151026113633e-15,
+        "phase_stationarity_kN_mm": 9.828477920552408e-07,
+        "projection_residual": 0.0,
+        "reaction_kN": 3.900879779161006
+      },
+      "remaining_defect": "The code changes to the newly committed damage and history floors without an explicit separate recommitted-baseline KKT qualification. Complete this check before the next pending-increment correction."
+    },
+    {
+      "id": "T3R4-E10",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The prospective assembly guard has been corrected sufficiently to stop at the recorded 300-assembly cap. A self-test verifies that its guard fires when the assembly count equals the cap.",
+      "remaining_limitations": [
+        "The solve and line-search accounting is not equivalently prospective throughout the imported phase helper.",
+        "The source still performs five global assemblies per ordinary completed sweep.",
+        "The source does not reserve a terminal verification assembly before starting another outer sweep.",
+        "The checkpoint is written directly to its final path rather than through an atomic replacement."
+      ],
+      "disposition": "Recognize the genuine assembly-accounting improvement. Apply complete prospective accounting and reserved verification resources in V4."
+    },
+    {
+      "id": "T3R4-E11",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The durable ledger does not contain the per-sweep checkpoint hashes because the code appends the sweep record before assigning its checkpoint hash. The final JSON does contain the sweep-59 checkpoint hash, which the reviewer independently reproduced.",
+      "consequence": "The latest checkpoint is authenticated, but complete incremental hash-linked checkpoint persistence is still missing."
+    },
+    {
+      "id": "T3R4-E12",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The crack-front implementation remains the maximum centroid x-coordinate of connected elements having at least one node above d=0.5.",
+      "qualification": "This is a mesh-dependent damaged-element proxy. The increase from 11 to 63 connected elements is encouraging evidence of evolving localization, but neither the 0.8608825 mm value nor the associated field has been accepted as a converged physical crack front."
+    },
+    {
+      "id": "T3R4-E13",
+      "status": "DIRECTLY_VERIFIED",
+      "reported_energy": {
+        "baseline_elastic_kN_mm": 0.09752199593221612,
+        "baseline_fracture_kN_mm": 0.0020493500056385948,
+        "baseline_total_kN_mm": 0.09957134593785472,
+        "unverified_terminal_elastic_kN_mm": 0.09853097106836485,
+        "unverified_terminal_fracture_kN_mm": 0.004720159921195458,
+        "unverified_terminal_total_kN_mm": 0.1032511309895603,
+        "calculated_reported_total_energy_increase_kN_mm": 0.00367978505170558
+      },
+      "finding": "The reported fracture energy increases substantially during the unsuccessful forward iteration sequence.",
+      "qualification": "The terminal energy may correspond to the incomplete sweep-60 state while the reported reaction belongs to completed sweep 59. Do not combine these values into an accepted work-energy balance. Recompute energy and reaction from the same authenticated state."
+    },
+    {
+      "id": "T3R4-E14",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/reduced_space_pdas_newton.py",
+      "git_blob_sha": "e16813698e8e4d53e88f5f10ef835a093eccd2e3",
+      "finding": "The existing reduced_kkt_solve_full helper constructs the coupled sparse mechanical/inactive-phase system, includes prescribed active-bound damage increments, and reconstructs multiplier increments.",
+      "verified_capabilities": [
+        "Explicit Kuu, Kud, Kdu and Kdd coupling.",
+        "Sparse direct reduced-system solution.",
+        "Active-bound displacement contributions to both residual blocks.",
+        "Reduced linear residual and backward-error diagnostics."
+      ],
+      "required_selection": "Use sparse_direct=True and schur=False if this helper is selected. Its optional explicit Schur path converts the coupling block to a dense array and is not authorized for this receiver size.",
+      "qualification": "Helper availability and equations were verified by source inspection. Successful application to the current pending increment is not yet demonstrated."
+    },
+    {
+      "id": "T3R4-E15",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "git_blob_sha": "d66cce4a75519397af9a8365cea3e7daaa16ac6f",
+      "finding": "The existing assembler supplies the full coupled Jacobian with Kuu, Kud, Kdu, Kdd and multiplier projection blocks. It also exposes a helper for evaluating trial history from the immutable history floor.",
+      "registered_equations": {
+        "mechanical": "Ru=0 on mechanically free DOFs",
+        "phase": "Rd+lambda=0",
+        "projection_argument": "z=d+lambda",
+        "lower_active": "z<lb",
+        "upper_active": "z>1",
+        "interior_projection": "phi=lambda",
+        "lower_projection": "phi=lb-d",
+        "upper_projection": "phi=1-d",
+        "history": "Htrial=max(Hcommitted,psi_plus(u))"
+      },
+      "qualification": "The present history-dependent coupling generally produces a nonsymmetric tangent. Do not assume Kud is the transpose of Kdu or that the full coupled Jacobian is positive definite."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-T3R4-01",
+      "severity": "BLOCKING_BEFORE_COUPLED_CONTINUATION",
+      "issue": "The authenticated sweep-59 checkpoint must be distinguished from the incompletely verified terminal archive.",
+      "resolution": "Decode the checkpoint, verify its fields and immutable floors against the accepted T2 archive, establish exact node/element ordering and reproduce its recorded sweep-59 residuals and reaction through a fresh assembly."
+    },
+    {
+      "id": "GAP-T3R4-02",
+      "severity": "BLOCKING_BEFORE_PHYSICAL_ACCEPTANCE",
+      "issue": "Complete nodal/GP mapping and geometric containment qualification remains unfinished.",
+      "resolution": "Perform one authenticated read-only full association audit, including all 90659 receiver integration points, correct donor history ownership and comparison against saved T2 transferred history floors."
+    },
+    {
+      "id": "GAP-T3R4-03",
+      "severity": "BLOCKING_BEFORE_COUPLED_EXECUTION",
+      "issue": "The coupled Jacobian and active-set direction have not been qualified on this exact checkpoint.",
+      "resolution": "Use branch-aware directional residual checks, reduced-system backward-error checks, feasible bound treatment and actual trial residual reduction before accepting coupled corrections."
+    },
+    {
+      "id": "GAP-T3R4-04",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "The latest staggered iteration sequence has no demonstrated contraction trend and still spends five assemblies per completed sweep.",
+      "resolution": "Do not grant an unrestricted larger staggered budget. Test the existing sparse reduced-space coupled PDAS equations under a finite safeguarded envelope."
+    },
+    {
+      "id": "GAP-T3R4-05",
+      "severity": "BLOCKING_BEFORE_PHYSICAL_ACCEPTANCE",
+      "issue": "The newly committed T2 baseline has not been separately qualified.",
+      "resolution": "Reproduce original T2 equilibrium, then verify the recommitted baseline with accepted T2 damage/history floors and compatible multipliers before continuing the pending increment."
+    },
+    {
+      "id": "GAP-T3R4-06",
+      "severity": "BLOCKING_FOR_PROPAGATION_CLAIM",
+      "issue": "The reported 0.8608825 mm front movement is an unconverged element-centroid proxy.",
+      "resolution": "Freeze a connected physical damage contour and local positional uncertainty using the accepted T2 baseline. Evaluate the identical measure only on an accepted converged forward state."
+    },
+    {
+      "id": "GAP-T3R4-07",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "The recorded terminal residual, energy and saved state may represent different stages of the interrupted sweep.",
+      "resolution": "Require same-state identities for every reported residual, force, energy, crack measure and checkpoint. Reserve terminal-verification resources prospectively."
+    },
+    {
+      "id": "GAP-T3R4-08",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "Full physical energy/work and solution-branch qualification remains missing.",
+      "resolution": "Report actual same-state energy/work quantities and compare the coupled result against the preceding damage evolution. Do not equate convergence to an arbitrary stationary point with demonstrated stable physical propagation."
+    }
+  ],
+  "authorized_operation": {
+    "name": "CASE3_T3_PENDING_0051_REDUCED_SPACE_COUPLED_PDAS_V4",
+    "status": "AUTHORIZED_CONDITIONAL_ON_FAIL_CLOSED_PREFLIGHT",
+    "execution_location": "Local PC only",
+    "attempts": 1,
+    "maximum_total_walltime_seconds": 1800,
+    "maximum_total_global_assemblies": 140,
+    "maximum_coupled_nonlinear_iterations": 30,
+    "maximum_total_active_set_corrections": 120,
+    "maximum_active_set_corrections_per_nonlinear_iteration": 6,
+    "maximum_total_global_numerical_linear_solves": 220,
+    "maximum_line_search_trials_per_nonlinear_iteration": 12,
+    "maximum_total_line_search_trials": 100,
+    "maximum_branch_aware_directional_jacobian_checks": 12,
+    "maximum_read_only_mapping_audits": 1,
+    "maximum_geometry_inverse_iterations_per_candidate": 20,
+    "maximum_total_geometry_inverse_iterations": 20000000,
+    "maximum_standalone_staggered_recovery_sweeps": 0,
+    "maximum_worker_processes": 1,
+    "maximum_numerical_threads": 1,
+    "maximum_new_forward_increments": 0,
+    "maximum_pending_increment_completions": 1,
+    "maximum_additional_displacement_increment_mm": 0.0,
+    "maximum_prescribed_displacement_mm": 0.051,
+    "maximum_new_mesh_generations": 0,
+    "maximum_nonmatching_state_transfers": 0,
+    "maximum_abaqus_runs": 0,
+    "maximum_pbs_submissions": 0,
+    "maximum_remote_odb_recovery_transfers": 0,
+    "automatic_retry": false,
+    "automatic_increment_bisection": false,
+    "automatic_solver_switch": false,
+    "immutable_inputs": {
+      "accepted_physical_T2_baseline": {
+        "commit": "a68610beefb6ac6fd7f6fad2a902f6ae3559057b",
+        "path": "results/validation/case3_t2_v2_terminal_state.npz",
+        "sha256": "698BAD2049B7F548BB44EECD30D4A9DF238C99256DE103DC4A586E1BC9D1F7BA",
+        "bytes": 1439736,
+        "prescribed_displacement_mm": 0.05,
+        "reaction_kN": 3.900879779161006,
+        "internal_energy_kN_mm": 0.09957134593785472,
+        "maximum_damage": 0.6512510144254423,
+        "committed_damage_member": "d",
+        "committed_history_members": [
+          "hq1",
+          "ht1"
+        ]
+      },
+      "initial_numerical_guess_only": {
+        "commit": "708492a79af25b3541a36b90d63e1efa351ddf83",
+        "path": "results/validation/case3_t3_v3_checkpoint.npz",
+        "sha256": "C65F825DF1E8D594CDA89202E40811D7459AB1311329C985649D5D7D8F2B2B67",
+        "bytes": 1180810,
+        "completed_sweep": 59,
+        "target_displacement_mm": 0.051,
+        "recorded_mechanical_residual_kN": 5.191160001860595e-15,
+        "recorded_phase_stationarity_kN_mm": 6.327398111469211e-05,
+        "recorded_reaction_kN": 3.866329081538294,
+        "physical_acceptance_status": "UNCONVERGED_DIAGNOSTIC"
+      },
+      "receiver_deck": {
+        "commit": "5c00588cb93c88261caf77136aabb6bd735637b4",
+        "path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_REFINED_JOB2.inp",
+        "sha256": "612AFE2A96D74F5B9D7485AEAEBDB13868DD4131810C8B27F5A51EE26B60F484",
+        "physical_elements": 23126,
+        "physical_nodes": 23046,
+        "total_nodes_including_RP": 23047,
+        "physical_gauss_points": 90659
+      },
+      "mapping_reference_donor_deck": {
+        "path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+        "sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2"
+      },
+      "mapping_reference_T1_state": {
+        "commit": "c243baeea5677f6f6046ca61131248dc6f6a5850",
+        "path": "results/validation/case3_t1_direct_kdd_state.npz",
+        "sha256": "26EACC76EE50EB338D4A2BD438241B4DC7F03901A5BA7EACBF63D36837B4EC03",
+        "bytes": 243340
+      },
+      "mapping_reference_T1_history": {
+        "commit": "5c00588cb93c88261caf77136aabb6bd735637b4",
+        "path": "results/validation/case3_t1_terminal_H1.npz",
+        "sha256": "8D4D753A1C79D27BADE42974C7DC6E1D8DA2D86EC0B8F31DFF1CED436A662683",
+        "bytes": 176308
+      },
+      "material": {
+        "length_scale_mm": 0.285,
+        "fracture_energy_kN_per_mm": 0.00228,
+        "youngs_modulus_kN_per_mm2": 210.0,
+        "poissons_ratio": 0.3,
+        "residual_stiffness": 1e-07,
+        "thickness_mm": 1.0
+      }
+    },
+    "execution_sequence": [
+      {
+        "stage": "C0_IMPLEMENTATION_AND_RESOURCE_GUARDS",
+        "requirements": [
+          "Create a separately named V4 entry point and output directory.",
+          "Preserve all previous V1, V2 and V3 scripts, ledgers, failure records and state archives unchanged.",
+          "Authenticate all immutable files and exact numerical dependencies.",
+          "Use existing pure assembler and PDAS helper functions. Do not execute or import a historical production driver with unrelated authorization or load assumptions.",
+          "Use explicit verified numerical thread settings and a hard external 1800-second operation deadline.",
+          "Count every attempted global numerical solve prospectively, including synthetic tests, failed factorizations and active-set corrections.",
+          "Count every full global assembly prospectively, including finite-difference checks, rejected trials and final verification.",
+          "Keep geometric inverse-map accounting separate.",
+          "Reserve at least two global assemblies and sufficient solve allowance for terminal verification and final state qualification before beginning a nonlinear trial batch.",
+          "Use one authoritative append-only ledger and atomically published diagnostic checkpoints.",
+          "Record checkpoint hashes and byte sizes before starting the next numerical operation.",
+          "Test exact-cap exhaustion, failure-ledger persistence, atomic checkpoint survival and numerical failure classification.",
+          "Abort before the physical continuation if any mandatory regression fails."
+        ]
+      },
+      {
+        "stage": "C1_COMPLETE_READ_ONLY_TRANSFER_QUALIFICATION",
+        "requirements": [
+          "Authenticate the accepted T1 state and H1 history archive and the original donor and receiver decks.",
+          "Verify complete node, element and integration-point ordering.",
+          "Retain the corrected nodal replay result as preliminary evidence; complete its input authentication, containment and topology qualification.",
+          "Replay all 90659 receiver GP associations using true containing donor element ownership and nearest GP within that host.",
+          "Compare reconstructed accepted T1 H1 values directly against stored T2 transferred hq and ht.",
+          "Compare reconstructed nodal damage against stored T2 lb, never against its terminal damage field.",
+          "Use authenticated notch geometry with centerline y=70 mm and geometric tip x=10 mm.",
+          "Record actual natural coordinates, final physical reconstruction errors, selected donor element/GP identities and topology-based flank association.",
+          "Require ordinary interior reconstruction error <=1e-6 mm and natural-coordinate excess <=1e-8.",
+          "Any genuine curved-boundary discretization exception must satisfy a documented geometry-consistent boundary rule and predeclared chord-error bound.",
+          "Require zero unresolved associations, zero unqualified extrapolations and zero physical cross-slit leakage.",
+          "Publish the actual mapping records and numerical comparison tolerances.",
+          "Do not modify existing transferred fields or perform a replacement transfer.",
+          "Stop before coupled continuation if complete mapping qualification fails."
+        ]
+      },
+      {
+        "stage": "C2_BASELINE_AND_CHECKPOINT_QUALIFICATION",
+        "requirements": [
+          "Load all NumPy archives with allow_pickle=False.",
+          "Verify finite values, dimensions and exact physical model ordering.",
+          "First reproduce the original accepted T2 equilibrium using saved u, d, lambda, original lb, hq and ht.",
+          "Apply the established mechanical, phase, projection, feasibility and reaction reproduction gates.",
+          "Separately verify the recommitted baseline using accepted T2 damage d and accepted T2 history hq1/ht1 as the new immutable physical floors.",
+          "Reconstruct compatible multipliers and verify the newly committed baseline KKT conditions at U2=0.05 mm.",
+          "Authenticate the sweep-59 checkpoint SHA-256 and byte size before decoding.",
+          "Because the checkpoint lacks node and element labels, establish its array ordering from the authenticated V3 source/model construction and compare against the accepted T2 labeled arrays.",
+          "Require exact checkpoint lb equality with accepted T2 d and exact checkpoint hq/ht equality with accepted T2 hq1/ht1.",
+          "Require direct damage feasibility, finite arrays and exact target-load boundary constraints.",
+          "Reassemble the sweep-59 checkpoint at unchanged U2=0.051 mm.",
+          "Reproduce its mechanical, constrained phase, projection and reaction evidence within documented numerical reproduction tolerances.",
+          "Record actual checkpoint energy from that exact state.",
+          "Do not use the separately saved partially verified terminal archive as the numerical initial guess.",
+          "Do not adopt the unconverged checkpoint's damage as a new irreversible lower bound.",
+          "Do not commit history evaluated at the unconverged checkpoint.",
+          "If authentication, immutable-floor equality or residual reproduction fails, stop and publish the precise failure."
+        ]
+      },
+      {
+        "stage": "C3_COUPLED_JACOBIAN_AND_ACTIVE_SET_REGRESSION",
+        "requirements": [
+          "Use the registered full coupled residual F=[Ru,Rd+lambda,phi].",
+          "Use the complete same-state tangent with Kuu, Kud, Kdu and Kdd.",
+          "Preserve H15 trial-history semantics Htrial=max(Hcommitted,psi_plus(u)).",
+          "Verify that Kdu is active on the correct history branch and inactive where the committed history floor controls.",
+          "Perform a bounded branch-aware directional finite-difference comparison of assembled mechanical and phase residual derivatives.",
+          "Check both displacement-to-phase and damage-to-mechanical coupling.",
+          "At exact history or volumetric switches, use the appropriate one-sided directional derivative rather than treating a centered derivative mismatch as definitive evidence of an incorrect Jacobian.",
+          "Verify projection derivatives against the actual z=d+lambda branch, including exact-switch directional consistency.",
+          "Test a small synthetic coupled active-set problem with nonzero active-bound gradients and both lower-bound activation and release.",
+          "Require finite matrices, finite directions and demonstrable linear residual/backward-error quality.",
+          "Document derivative-check tolerances before evaluation and preserve actual comparison results.",
+          "Do not alter material or history equations to obtain a passing derivative test.",
+          "Stop before nonlinear coupled execution if material tangent inconsistency remains unresolved."
+        ]
+      },
+      {
+        "stage": "C4_SPARSE_REDUCED_SPACE_COUPLED_PDAS",
+        "requirements": [
+          "Start from the authenticated and freshly reproduced sweep-59 diagnostic state.",
+          "Maintain exactly U2=0.051 mm throughout this operation.",
+          "Determine active and inactive damage sets from the registered projection argument z=d+lambda.",
+          "Include fixed equality damage bounds separately.",
+          "Use the existing reduced_kkt_solve_full equations or an algebraically verified sparse equivalent.",
+          "For the existing helper, select sparse_direct=True and schur=False.",
+          "Use the reduced coupled system [[Kuu,Kud_I],[Kdu_I,Kdd_II]].",
+          "Include active-bound prescribed damage corrections in both mechanical and phase right-hand sides.",
+          "Reconstruct inactive and active multiplier increments consistently with the full KKT equations.",
+          "Do not replace Kdu with Kud transpose.",
+          "Do not form a dense Schur complement or dense inverse.",
+          "Do not require the full nonsymmetric coupled Jacobian to be positive definite.",
+          "Record reduced linear residual and backward error for every attempted direction.",
+          "Target reduced-system relative backward error <=1e-10 unless a stricter registered linear criterion applies.",
+          "Verify full linearized residual consistency and directional projection behavior.",
+          "Resolve exact-switch active-set inconsistencies through bounded active-set corrections.",
+          "Use actual feasible step-length calculation and bound activation rather than silent clipping of arbitrary infeasible directions.",
+          "If an exact-bound outward direction produces zero admissible step length, correct the active set or terminate explicitly.",
+          "Keep committed physical damage and history floors unchanged throughout all iterations."
+        ]
+      },
+      {
+        "stage": "C5_SAFEGUARDED_NONLINEAR_ACCEPTANCE",
+        "requirements": [
+          "Use one documented dimensionless residual merit with separate mechanical, phase and projection block scales fixed before nonlinear trials.",
+          "For example, use the squared scaled residual norm with block tolerances 1e-10 kN, 1e-6 kN mm and 1e-7 respectively; record the exact selected norm and scaling.",
+          "Do not use the unscaled combined maximum residual as the sole coupled merit because its components have different units.",
+          "Evaluate the actual full nonlinear residual at every trial state.",
+          "Require a verified descent direction or an explicitly qualified safeguarded correction.",
+          "Use branch-aware projection directional derivatives at nonsmooth switches.",
+          "Use a bounded feasible backtracking line search, with at most 12 trial evaluations per nonlinear iteration.",
+          "Use an Armijo sufficient-decrease parameter of 1e-4 if employing the standard squared-residual merit.",
+          "Do not automatically fall back to generic TRF, dense Schur, another monolithic method or unrestricted staggered continuation.",
+          "Temporary nonlinear iterates may have damage below the preceding unconverged checkpoint, provided they remain above the accepted T2 physical damage floor.",
+          "Do not impose irreversibility between unconverged Newton iterates.",
+          "Do not increase committed history from accepted numerical trial iterates or rejected trials.",
+          "If useful, an exact fixed-damage mechanical correction may be used inside the explicitly accounted nonlinear safeguard. It must use fresh same-state Ru and Kuu and all associated assemblies/solves must be counted.",
+          "Require the actual safeguarded trial to reduce the selected coupled merit before acceptance.",
+          "Record all step lengths, active-set changes, branch changes, residual blocks, reaction forces, damage changes and energy components.",
+          "Stop at the first state satisfying all revised production numerical criteria.",
+          "Do not pursue the parked strict phase residual target.",
+          "Stop on repeated exact accepted state with an unsatisfied residual, unresolved active-set cycling or absence of a qualified descent step."
+        ]
+      },
+      {
+        "stage": "C6_TERMINAL_EQUILIBRIUM_AND_STATE_COMMIT",
+        "requirements": [
+          "Perform a fresh complete terminal assembly at the exact candidate terminal state.",
+          "Require mechanical residual <=1e-10 kN and report whether the 1e-12 target is also met.",
+          "Require constrained phase stationarity <=1e-6 kN mm.",
+          "Require projection residual and independently evaluated direct primal feasibility <=1e-7.",
+          "Verify multiplier signs and complementarity with the registered convention.",
+          "Verify exact target displacement, all original pin-hole and RP constraints and vertical-force balance.",
+          "Verify pointwise damage irreversibility relative to accepted T2 terminal damage.",
+          "Require unchanged hashes of committed T2 damage and history floors.",
+          "Evaluate actual terminal Htrial at every integration point.",
+          "Publish accepted terminal history only after all numerical and physical acceptance gates have been satisfied.",
+          "Retain failed numerical candidates as diagnostic states without committing their history.",
+          "Publish actual accepted damage separately from its historical committed floor.",
+          "Evaluate and document the physical solution branch, including any unexpectedly large damage reversal relative to intermediate diagnostic states, localization change or anomalous reaction evolution.",
+          "Do not classify an arbitrary stationary solution as a fully qualified stable physical branch solely because the residual is small."
+        ]
+      },
+      {
+        "stage": "C7_PHYSICAL_PROPAGATION_AND_WORK_ENERGY",
+        "requirements": [
+          "Use the accepted T2 state at U2=0.05 mm as the physical baseline, not the unconverged sweep-59 state.",
+          "Before the coupled solve, freeze a physically interpolated notch-connected d=0.5 front definition and local positional uncertainty.",
+          "Measure d=0.8 and d=0.9 contours where present.",
+          "Use identical physical contour interpolation, connectivity and measurement rules on baseline and terminal states.",
+          "Report primary front advancement in millimeters, propagation direction and connected damaged-region area.",
+          "Retain the previous damaged-element centroid proxy as a secondary historical comparison.",
+          "Require the measured front advancement to exceed the frozen spatial uncertainty before claiming resolved propagation.",
+          "Report maximum damage, local damage increments and fracture-energy change.",
+          "Compute terminal reaction and energy from the same authenticated converged state.",
+          "Report total forward reaction change relative to the accepted T2 reaction of 3.900879779161006 kN.",
+          "Do not apply the fixed-load five-percent reaction-continuity criterion to advancing-load force changes.",
+          "Compute approximate endpoint external work as 0.5*(RF_T2+RF_terminal)*0.001 kN mm.",
+          "Report elastic, fracture and total internal-energy changes.",
+          "Report the work-energy difference and explicitly qualify the history-field and endpoint quadrature limitations.",
+          "Do not combine the unverified V3 terminal energy with the sweep-59 reaction to claim energy acceptance.",
+          "If numerical equilibrium passes but resolved crack advancement is absent, classify successful forward equilibrium separately."
+        ]
+      },
+      {
+        "stage": "C8_PUBLICATION_AND_NEXT_REVIEW",
+        "requirements": [
+          "Publish all immutable input identities, preflight results, complete mapping audit and branch-aware Jacobian qualification.",
+          "Publish the full durable coupled nonlinear ledger, accepted and rejected trial records, linear residuals, active-set diagnostics and authenticated state checkpoints.",
+          "Publish actual terminal residuals, force, energy, damage and history associated with one exact state identity.",
+          "Publish baseline-versus-terminal mesh/damage visualizations and connected contour measurements.",
+          "Compare coupled residual reduction and resource cost with the preceding 59 staggered sweeps.",
+          "Evaluate the accepted terminal measured damage against the registered F1852 eligibility rule.",
+          "Do not generate another mesh or execute another physical load increment.",
+          "If failure occurs, preserve its precise numerical or qualification mechanism and latest authenticated diagnostic checkpoint.",
+          "Dispatch exactly one guarded independent review with the complete commit-pinned evidence."
+        ]
+      }
+    ],
+    "terminal_acceptance": {
+      "target_displacement_mm": 0.051,
+      "mechanical_residual_maximum_kN": 1e-10,
+      "mechanical_residual_target_kN": 1e-12,
+      "phase_constrained_stationarity_maximum_kN_mm": 1e-06,
+      "projection_residual_maximum": 1e-07,
+      "direct_primal_feasibility_maximum": 1e-07,
+      "minimum_signed_damage_change_relative_to_accepted_T2": -1e-07,
+      "history_preservation": "No committed-floor mutation and no unexplained pointwise accepted-history reduction.",
+      "coupled_direction_qualification": "Finite, branch-consistent, feasible sparse coupled corrections with verified reduced linear residuals and actual nonlinear merit decrease.",
+      "force_reference_kN": 3.900879779161006,
+      "force_acceptance": "Finite, equilibrated and physically interpretable advancing-load reaction. Fixed-load five-percent continuity is not imposed on the pending forward increment.",
+      "physical_propagation": "Resolved notch-connected physical damage-front advancement exceeding the predeclared spatial measurement uncertainty.",
+      "energy_acceptance": "Same-state energy and reaction evidence, explicit approximate forward external work and no unexplained artificial energy creation.",
+      "terminal_state_identity": "All accepted residuals, energy values, reaction, damage/history arrays and crack measurements must correspond to the same authenticated fresh terminal state.",
+      "strict_phase_1e-10_required": false,
+      "master_goal_rule": "Even a successful completion of the pending forward increment remains insufficient for complete Method C qualification."
+    },
+    "stop_rules": [
+      "Stop before continuation if any immutable input or checkpoint authentication fails.",
+      "Stop before continuation if the remaining full GP mapping and geometric qualification cannot be established.",
+      "Stop if original or recommitted baseline equilibrium fails.",
+      "Stop if the checkpoint cannot reproduce its recorded completed-sweep numerical state.",
+      "Stop if checkpoint floors differ from the accepted T2 committed fields.",
+      "Stop on materially inconsistent coupling Jacobian or projection derivative.",
+      "Stop on nonfinite data, failed sparse factorization, unacceptable linear backward error or unresolved active-set cycling.",
+      "Stop if a qualified feasible merit-decreasing coupled direction cannot be established within the allowed corrections and trials.",
+      "Stop on physical-floor mutation or unacceptable damage feasibility violation.",
+      "Never execute assembly number 141 or global solve number 221.",
+      "Reserve terminal verification resources before each nonlinear trial batch.",
+      "Never exceed 30 coupled nonlinear iterations, 120 active-set corrections, 100 line-search trials or the hard 1800-second total deadline.",
+      "Do not adopt an unconverged numerical checkpoint as a physically accepted donor.",
+      "Do not commit damage or history from rejected or intermediate nonlinear iterates.",
+      "Do not alter material constants, H15 history semantics or production convergence thresholds.",
+      "Do not increase the prescribed displacement beyond 0.051 mm.",
+      "Do not restart the failed 0.055 mm experiment.",
+      "Do not perform unrestricted additional staggered sweeps.",
+      "Do not automatically retry, subdivide the load or switch solvers.",
+      "Do not execute mesh generation, nonmatching transfer, Abaqus, PBS or remote ODB recovery.",
+      "Preserve all failure evidence and dispatch one guarded independent review."
+    ],
+    "terminal_classifications": [
+      "PASS_T3_FORWARD_EQUILIBRIUM_AND_RESOLVED_CRACK_PROPAGATION",
+      "PASS_T3_FORWARD_EQUILIBRIUM_PROPAGATION_NOT_YET_DEMONSTRATED",
+      "PASS_T3_NUMERICAL_EQUILIBRIUM_PHYSICAL_BRANCH_PENDING",
+      "FAIL_T3_CHECKPOINT_AUTHENTICATION",
+      "FAIL_T3_CHECKPOINT_STATE_REPRODUCTION",
+      "FAIL_T3_COMMITTED_FLOOR_CORRESPONDENCE",
+      "FAIL_T3_MAPPING_QUALIFICATION",
+      "FAIL_T3_BASELINE_REPRODUCTION",
+      "FAIL_T3_RECOMMITTED_BASELINE_KKT",
+      "FAIL_T3_COUPLED_JACOBIAN_CONSISTENCY",
+      "FAIL_T3_PROJECTION_DIRECTIONAL_CONSISTENCY",
+      "FAIL_T3_REDUCED_LINEAR_SOLVE",
+      "FAIL_T3_ACTIVE_SET_CYCLING",
+      "FAIL_T3_NO_QUALIFIED_DESCENT_DIRECTION",
+      "FAIL_T3_FEASIBLE_LINE_SEARCH",
+      "FAIL_T3_COUPLED_STAGNATION",
+      "FAIL_T3_MECHANICAL_RESIDUAL",
+      "FAIL_T3_PHASE_STATIONARITY",
+      "FAIL_T3_DIRECT_FEASIBILITY",
+      "FAIL_T3_BOUNDARY_CONDITIONS",
+      "FAIL_T3_DAMAGE_IRREVERSIBILITY",
+      "FAIL_T3_HISTORY_PRESERVATION",
+      "FAIL_T3_ENERGY_AUDIT",
+      "FAIL_T3_STATE_IDENTITY",
+      "FAIL_T3_EXECUTION_BUDGET_WITH_PRESERVED_LEDGER"
+    ]
+  },
+  "next_instruction_to_antigravity": "Preserve T3 V3 as FAIL_T3_RESOURCE_LIMIT_WITH_SUCCESSFUL_MECHANICAL_CORRECTION_AND_UNRESOLVED_COUPLED_PHASE_EQUILIBRIUM. The independent ledger review confirms that all 59 completed sweeps achieve mechanical equilibrium, with maximum recorded residual only 6.233511970488159e-15 kN. The fresh-Ru and fresh-Kuu correction has therefore overcome the previous mechanical plateau. However, phase stationarity is nonmonotonic: minimum 7.5903003167282915e-6, maximum 7.748441217017401e-5 and final completed-sweep value 6.327398111469211e-5. Do not authorize unrestricted additional staggered sweeps. Execute exactly one CASE3_T3_PENDING_0051_REDUCED_SPACE_COUPLED_PDAS_V4 local operation, maximum 1800 seconds, 140 global assemblies, 30 coupled nonlinear iterations, 120 total active-set corrections with at most 6 per nonlinear iteration, 220 global numerical linear solves, 12 line-search trials per nonlinear iteration and 100 total, 12 branch-aware directional Jacobian checks, one read-only mapping audit, 20 geometry inverse iterations per candidate, 20000000 total geometry inverse iterations, one worker and one numerical thread. Zero additional physical displacement increments, zero new meshes, zero nonmatching transfers, zero Abaqus, zero PBS and zero remote recovery. The reviewer independently retrieved and hashed the actual sweep-59 checkpoint: results/validation/case3_t3_v3_checkpoint.npz at commit 708492a79af25b3541a36b90d63e1efa351ddf83, SHA-256 C65F825DF1E8D594CDA89202E40811D7459AB1311329C985649D5D7D8F2B2B67, 1180810 bytes. Use this archive solely as the numerical initial guess. Do not use the separately saved terminal archive: sweep 59 ended at assembly 296, whereas the resource limit occurred at assembly 300 during an incomplete subsequent sweep, so its state may not correspond to the reported residuals. Decode and authenticate the checkpoint fields, verify exact committed-floor equality against accepted T2 state SHA-256 698BAD2049B7F548BB44EECD30D4A9DF238C99256DE103DC4A586E1BC9D1F7BA and reproduce the sweep-59 residuals and reaction through a fresh assembly. Complete the still-missing full GP mapping qualification and actual geometric containment audit. The corrected nodal replay now reproduces stored damage to 5.551115123125783e-17, which is encouraging, but all 90659 history associations remain unaudited. Reproduce original and recommitted T2 baseline states. Proceed at unchanged pending target U2=0.051 mm only if preflight passes. Qualify the coupled Jacobian and registered PDAS equations with branch-aware directional tests. Use the existing sparse reduced-space coupled helper with sparse_direct=True and schur=False, full Kuu/Kud/Kdu/Kdd coupling, correct active-bound increments, consistent multiplier reconstruction, feasible steps and actual scaled nonlinear residual merit reduction. No dense Schur complement, generic TRF or unreviewed historical driver. Preserve accepted T2 terminal d and hq1/ht1 as the immutable physical floors. Numerical trial damage may decrease relative to the unconverged checkpoint but must never fall below accepted T2 damage. Do not commit history until physical acceptance. Require fresh terminal mechanical <=1e-10 kN, phase stationarity <=1e-6 kN mm and projection/direct feasibility <=1e-7. Reserve verification resources before further nonlinear trials. Independently verify same-state boundary, force, damage, history and energy/work evidence. The reported 0.8608825 mm damaged-element centroid advance is NOT accepted crack propagation: it belongs to an unconverged diagnostic and may correspond to a partially updated state. Measure a physical connected damage contour against the accepted T2 baseline after genuine simultaneous convergence. Publish the complete durable trajectory and authenticated state artifacts, then dispatch one mandatory independent review. Stop on any failed qualification, unqualified direction, stagnation or resource limit; no automatic retry or solver switch. Preserve Method A, B7, OP053, V3.6, frozen UEL assets and protected job 1424916. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a safeguarded sparse reduced-space coupled PDAS correction can resolve the nonmonotonic simultaneous phase stationarity residual at the authenticated sweep-59 checkpoint while preserving machine-precision mechanical recovery, accepted T2 irreversible floors and physically meaningful forward crack propagation.",
+    "expected_numerical_result": "One bounded coupled continuation at unchanged pending U2=0.051 mm, with authenticated checkpoint and mapping qualification, verified coupling Jacobian, documented feasible residual-decreasing directions, simultaneous terminal equilibrium, same-state irreversible damage/history and energy/work evidence, resolved crack-front measurements, or a precisely preserved failure classification.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "reviewer_disclosures": [
+    "The V3 evidence commit, complete numerical JSON, durable ledger and forward implementation were independently retrieved and inspected.",
+    "The reviewer independently extracted the phase trajectory, minimum and maximum phase residuals and maximum mechanical residual across the 59 completed sweeps.",
+    "The successful fresh mechanical correction is corroborated by actual recorded before-damage, after-damage and after-mechanical-restoration residuals.",
+    "The reviewer independently retrieved and SHA-256 authenticated the sweep-59 checkpoint and verified its complete 1180810-byte size and archive member names.",
+    "The individual checkpoint NumPy arrays were not independently decoded during this review.",
+    "The reviewer independently identified the incomplete-sweep state identity problem from the execution source and ledger counters. The last completed sweep used 296 assemblies; the resource limit occurred at 300.",
+    "The separately saved terminal archive was not independently authenticated or decoded. Its state must not be assumed identical to the last completed sweep.",
+    "The corrected recorded nodal mapping comparison is a genuine improvement. Complete history mapping, strict containment and topology qualification remain missing.",
+    "The reviewer independently inspected the existing sparse reduced-space PDAS helper and coupled assembler. Their application to this exact checkpoint has not yet been numerically demonstrated.",
+    "The reviewer selected a coupled continuation rather than additional unrestricted staggered sweeps because the available trajectory does not exhibit sustained contraction toward the accepted phase residual.",
+    "The coupled solver selection and resource bounds are reviewer-selected experimental controls, not convergence guarantees or runtime predictions.",
+    "The reported damaged-element front movement of approximately 0.86 mm is scientifically encouraging but remains an unconverged diagnostic, not accepted physical crack propagation.",
+    "The reported terminal energy and reaction cannot yet be combined into an accepted work-energy balance because their state correspondence is unverified.",
+    "No new physical assembly, numerical solve, transfer, remeshing, Abaqus execution or PBS submission was performed by the reviewer.",
+    "The fixed-load force-continuity breakthrough remains accepted. The mechanical correction defect during forward loading has also been substantially resolved in the recorded experiments.",
+    "Full simultaneous forward equilibrium, stable physical propagation, newly measured F1852 adaptation, multiple adaptive continuation cycles and historical force-discontinuity causality remain unresolved.",
+    "Master-goal completion is not authorized."
+  ]
+}
