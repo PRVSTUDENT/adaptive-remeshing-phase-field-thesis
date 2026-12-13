@@ -934,7 +934,7 @@ class MethodCCase2Orchestrator(object):
         }
 
     def sync_and_push_cycle(self, cycle_idx, job_name):
-        """Copies cycle results to repository full run directory and executes git commit and push."""
+        """SUPERVISOR V2: local copy only; git sync removed (audit G17)."""
         print("[Git Sync Cycle %d] Syncing files to repo and pushing to origin/main..." % cycle_idx)
         for ext in ["_SUMMARY.json", "_state.json", ".sta", ".dat"]:
             src = os.path.join(self.run_dir, job_name + ext)
@@ -949,11 +949,11 @@ class MethodCCase2Orchestrator(object):
 
         try:
             rel_path = os.path.relpath(self.repo_full_run_dir, REPO_ROOT)
-            self.run_command(["git", "add", rel_path], cwd=REPO_ROOT, check=False)
+            self.run_command(["git_disabled_in_supervisor_release", "add", rel_path], cwd=REPO_ROOT, check=False)
             commit_msg = "feat(case2): record Cycle %d state and summary (job=%s)" % (cycle_idx, job_name)
-            self.run_command(["git", "commit", "-m", commit_msg], cwd=REPO_ROOT, check=False)
-            self.run_command(["git", "push", "origin", "main"], cwd=REPO_ROOT, check=False)
-            print("[Git Sync Cycle %d] Successfully committed and pushed to origin/main." % cycle_idx)
+            self.run_command(["git_disabled_in_supervisor_release", "commit", "-m", commit_msg], cwd=REPO_ROOT, check=False)
+            self.run_command(["git_disabled_in_supervisor_release", "push", "origin", "main"], cwd=REPO_ROOT, check=False)
+            print("[Git Sync Cycle %d] Git sync disabled in supervisor release (local copy only)." % cycle_idx)
         except Exception as e:
             print("[Git Sync Cycle %d Notice]: %s" % (cycle_idx, str(e)))
 
@@ -1205,9 +1205,9 @@ class MethodCCase2Orchestrator(object):
         shutil.copyfile(full_summary_path, os.path.join(self.repo_full_run_dir, "METHOD_C_CASE2_FULL_RUN_SUMMARY.json"))
         try:
             rel_path = os.path.relpath(self.repo_full_run_dir, REPO_ROOT)
-            self.run_command(["git", "add", rel_path], cwd=REPO_ROOT, check=False)
-            self.run_command(["git", "commit", "-m", "feat(case2): full run complete - summary written"], cwd=REPO_ROOT, check=False)
-            self.run_command(["git", "push", "origin", "main"], cwd=REPO_ROOT, check=False)
+            self.run_command(["git_disabled_in_supervisor_release", "add", rel_path], cwd=REPO_ROOT, check=False)
+            self.run_command(["git_disabled_in_supervisor_release", "commit", "-m", "feat(case2): full run complete - summary written"], cwd=REPO_ROOT, check=False)
+            self.run_command(["git_disabled_in_supervisor_release", "push", "origin", "main"], cwd=REPO_ROOT, check=False)
         except Exception:
             pass
 

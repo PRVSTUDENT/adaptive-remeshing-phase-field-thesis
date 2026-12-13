@@ -37,10 +37,13 @@ REPO_ROOT = os.path.abspath(os.path.join(PKG312_DIR, "..", "..", ".."))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from scripts.remeshing.generalized_2d_adaptive_framework_damage_envelope_f1849 import (
+# SUPERVISOR V2: bundled-dependency imports (no private repo path needed).
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
+from generalized_2d_adaptive_framework_damage_envelope_f1849 import (
     AdvancingDamageEnvelopeBuilder,
 )
-from scripts.remeshing.generalized_2d_adaptive_framework_driver_selection_f1852 import (
+from generalized_2d_adaptive_framework_driver_selection_f1852 import (
     select_driver,
 )
 
@@ -55,15 +58,10 @@ def _load_mod(name, path):
     return mod
 
 
+# SUPERVISOR V2: bundled stage_n3 module (was REPO_ROOT-relative private path).
 n3 = _load_mod(
     "pkg312_pkg307_n3",
-    os.path.join(
-        REPO_ROOT,
-        "models",
-        "pandey_kumar_mode1",
-        "307_method_c_case3_stage_n_full_scale",
-        "stage_n3_orchestrator_hardened.py",
-    ),
+    os.path.join(SRC_DIR, "stage_n3_orchestrator_hardened.py"),
 )
 
 
