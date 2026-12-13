@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAH-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision B/blocker: python-adapter gate review incompatible with Stage C SEMI (zero submissions)",
+  "commit_sha": "b30d9a9d4",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Which authorized gate path can execute the approved Stage C forward SEMI job?",
+    "expected_numerical_result": "Ruling on gate amendment vs alternate authorized route; zero submissions until resolved.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/b30d9a9d4/project_coordination/parallel_orchestration_prep/OP053_HPCAG_EXECUTION_BLOCKER_20261213.json", "repository_path": "project_coordination/parallel_orchestration_prep/OP053_HPCAG_EXECUTION_BLOCKER_20261213.json"}
+  ],
+  "prior_review": "HPCAG APPROVE 5E4F0698 (single SEMI via gate wrapper, fail-closed preconditions, zero submissions on failure).",
+  "results": "Preconditions executed fail-closed: gate/wrapper hashes main==prep verified; driver/helper differ (main stale). BLOCKER: require_python_review hard-requires STAGE_A_B_REEXECUTION_ONLY approval (stage_c=0, 1CPU/16GB) for mode1-python-coupled-newton-v1 - categorically incompatible with approved Stage C 8CPU forward SEMI. Gate would deny; raw qsub prohibited. ZERO submissions, zero bypass. Resolution options recorded (gate amendment/new adapter, or staged driver + Stage-C approval schema, or local-wrapper route). Request ruling. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision: rule on gate-amendment/alternate route for the approved single SEMI execution. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

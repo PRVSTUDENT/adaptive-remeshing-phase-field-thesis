@@ -1,0 +1,23 @@
+{
+  "record": "OP053_HPCAG_EXECUTION_BLOCKER",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision": "HPCAG APPROVE 5E4F0698 conditional single SEMI execution via Invoke-Mode1Execution.ps1 gate",
+  "preconditions_checked": {
+    "gate_code_identity": "main==prep for mode1_execution_gate.py (5E868A0E), Invoke-Mode1Execution.ps1 (7C164132), Submit-Mode1Batch.ps1 (1A42A5BA): VERIFIED identical",
+    "driver_helper": "main C1144E05/A722DE15 != prep A9D8F4C6/10BD8322: wrapper ROOT=main repo would execute stale driver unless prep hashes staged into main (single-writer prep scope forbids main edits without authorization)",
+    "wrapper_root": "Invoke-Mode1Execution.ps1:7 + Submit-Mode1Batch.ps1:4 hardcode repo='D:\\Master thesis\\Adaptive remeshing'; manifest must be under models/pandey_kumar_mode1/"
+  },
+  "blocker": {
+    "id": "PYTHON_ADAPTER_REVIEW_INCOMPATIBLE",
+    "detail": "mode1_execution_gate.require_python_review (lines 239-286, called by prepare line 292 and reserve path line 338 for adapter mode1-python-coupled-newton-v1) requires dispatcher REVIEWED decision with approval_scope=STAGE_A_B_REEXECUTION_ONLY, execution_limits stage_c_iterations=0/maximum_coupled_newton_solves=0, resources exactly 1CPU/16GB/4h single-rank serial. The approved experiment is a Stage C forward solve at 8CPU - categorically incompatible. No dispatcher approval with those fields can truthfully authorize this job.",
+    "consequence": "Gate wrapper fails closed (deny) for this manifest; raw qsub is prohibited by HPCAG (cause of 41-overrun). Zero submissions made. No bypass attempted."
+  },
+  "resolution_options_for_reviewer": [
+    "Authorize a gate amendment: new adapter/revision for Stage C forward HPC diagnostics with its own review binding (resources 8CPU, stage_c allowed), preserving all other gate checks",
+    "Or authorize staging prep driver/helper into main repo + a Stage-C-scoped dispatcher approval schema",
+    "Or direct use of local StageAB wrapper path (Invoke-Mode1LocalStageAB.ps1) on HPC login/compute via gate reserve only"
+  ],
+  "submissions_this_preparation": 0,
+  "abaqus": 0,
+  "master_goal_status": "OPEN"
+}
