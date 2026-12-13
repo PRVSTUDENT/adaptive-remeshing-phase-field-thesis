@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "operation_id": "crossbench_convergence_v1",
+  "title": "Cross-benchmark strict convergence investigation (Cases 1/2/4)",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "master_goal_status": "OPEN",
+  "status": "AWAITING_OWNER_SIGNATURE_AND_DECISION_A_REVIEW",
+  "naming_clause": "Case 2 = PK off-axis-hole Mode-I (NOT literal Mode II). Case 4 = thesis Case 4 = paper Case 5 = repo case5 seven-hole (NOT repo case4 five-hole). Molnar/L-panel excluded.",
+  "kernel_policy": "H15 consistent-history kernel hash-pinned (driver a9d8f4c6..., PDAS 10bd8322...); adapter constants only; frozen UEL CE8D5EDC... for PK cases; thresholds strict 1e-12 / experimental 1e-10 gated / production 1e-6+1e-7 separate, unchanged.",
+  "allowances": {
+    "case1": {
+      "donor_solve PBS": 1,
+      "donor_envelope": "1 CPU single-rank serial, <=16 GB, <=8 h, entry_imfdfkmq",
+      "donor_deck_sha256": "C188E955328848EABFFA6FED7D42D9D1EC916548BE8A53361A090BB7A06107AF",
+      "donor_frame": "Step-2 ~50% span pre-severance (exact frame frozen post-solve into NPZ manifest)",
+      "stageC_diagnostic": "Stage A/B local offline (0 PBS) first; cluster Stage-C PBS 1 (8/32/4h SMP) only with recorded local-walltime justification",
+      "retries": 0
+    },
+    "case2": {
+      "transfer_offline_pbs": 0,
+      "contingency_donor_solve_pbs": 1,
+      "stageC_cluster_pbs": "1 only if justified (8/32/4h SMP)",
+      "retries": 0
+    },
+    "case4_seven_hole": {
+      "coarse_offline_pbs": 0,
+      "adapted_pbs": "DEFERRED to Phase-3 gate for first converging route only",
+      "retries": 0
+    },
+    "totals_if_fully_granted": "donor solves <=2, Stage-C cluster diagnostics <=2 (Case1+Case2 contingencies mutually exclusive with offline paths as justified); execution only via Invoke-Mode1Execution.ps1 after signed Decision-A approval binds exact fingerprint; once-only ledger enforced. Cumulative PBS accounting 138 recorded (cap treatment per current policy directive B0758A7F to be reconciled in signature)."
+  },
+  "execution_rules": [
+    "Stage A/B-only (no token) negative-record gate per case before any Stage-C request",
+    "Three identical-state residual evaluations must repeat-classify identically",
+    "Thread contract single-valued and recorded preflight; RUN_DIR asserted; staged inputs re-hashed in-PBS",
+    "Diagnostic arrays never restart checkpoints; no remeshing in Phase 1",
+    "No tolerance/target/UEL changes; no Method A reopening; OP053/B7 untouched"
+  ],
+  "expiry_and_prohibitions": "Authorization expires on owner signature date + 30 days or first material manifest change, whichever earlier. Prohibited: other operations/UELs/PBS reuse, automatic retries, post-publication identity edits.",
+  "bridge_precondition": "Decision-A review dispatched only after B7 terminal closure (O1 attested or O2 owner-signed) confirmed in workflow state; at most one outstanding transaction."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "CROSSBENCH_CASE_V1",
+  "case_key": "case4_seven_hole",
+  "benchmark": "Thesis Case 4 = Paper Case 5 = repo case5 seven-hole (NOT repo case4 five-hole)",
+  "priority": 3,
+  "donor_strategy": "PHASE A coarse F1726 terminal frame NPZ (harness qualification, 0 PBS); PHASE B adapted donor solve deferred to Phase-3 gate",
+  "coarse_deck_odb": {
+    "odb": "models/pandey_kumar_mode1/218_f1726_seven_hole_study/PK_F1726_SEVEN_HOLE_COARSE.odb",
+    "odb_sha256": "C7F5B4A6864639B7DF396210649CCFA9619408B0A4F26E63EAC31487755BC6A9",
+    "terminal_frame": "Step-2 frame 171 @ U2=0.006558 mm (verify post-extraction; severance state may require earlier frame - record max_d/ligament)",
+    "adapted_mesh_elements": 15708,
+    "props_l0_Gc_E_nu_k": [0.008, 0.0027, 210.0, 0.3, 1e-07],
+    "uel_warning": "adapted CE8D5EDC vs coarse direct-coupling vs HPC D9C47D11 - pin exactly one lineage per diagnostic; 1425705 (D9C47D11) is NOT a frozen-UEL donor"
+  },
+  "npz_contract": ["u", "d", "lam(reconstructed)", "lb(reconstructed)", "hq(nq,4)", "ht(nt,)", "all_nids", "q_eids", "t_eids", "u2_total_mm"],
+  "thresholds": {"strict": 1e-12, "experimental": 1e-10, "intermediate": 1e-11, "production_stationarity": 1e-06, "production_feasibility": 1e-07},
+  "allowance_request": {
+    "coarse_offline_pbs": 0,
+    "adapted_donor_plus_diagnostic_pbs": "DEFERRED to Phase-3 gate (only for first converging route)",
+    "retries": 0,
+    "authorization_status": "REQUESTED_NOT_GRANTED (coarse offline only under existing limits)"
+  }
+}

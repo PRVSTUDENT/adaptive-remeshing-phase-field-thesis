@@ -1,0 +1,24 @@
+{
+  "schema": "CROSSBENCH_CASE_V1",
+  "case_key": "case2_offaxis_hole",
+  "benchmark": "Pandey-Kumar Case 2 off-axis hole Mode-I (NOT literal Mode II; Molnar/L-panel excluded)",
+  "priority": 2,
+  "donor_strategy": "TRANSFER F1735 remote ODB (job 1423271) inc201; contingency new donor solve only if unrecoverable",
+  "deck": {
+    "path": "models/pandey_kumar_mode1/225_f1735_case2_adapted_fracture/PK_F1728_CASE_2_PROD.inp",
+    "sha256_full": "TO_RECOMPUTE (only prefix 805af9d8 recorded historically)",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "remote_odb": "/scratch9/pr21vyci/runs/f1735_case2_adapted_fracture/PK_F1735_CASE_2_FRAC.odb",
+    "donor_frame": "Step-2 inc201 (last converged, U2~0.00762); failed analogue inc202 min-dt at 1e-8",
+    "target_rule": "strict fixed-load at inc201 U2; forward = inc201 U2 + frozen delta (micro-target trick from inc201 recorded explicitly if used)"
+  },
+  "npz_contract": ["u", "d", "lam(reconstructed)", "lb(reconstructed)", "hq(nq,4) GP-wise REQUIRED (elementwise CSV insufficient)", "ht(nt,)", "all_nids", "q_eids", "t_eids", "u2_total_mm"],
+  "thresholds": {"strict": 1e-12, "experimental": 1e-10, "intermediate": 1e-11, "production_stationarity": 1e-06, "production_feasibility": 1e-07},
+  "allowance_request": {
+    "transfer_and_offline_diagnostic_pbs": 0,
+    "contingency_donor_solve_pbs": 1,
+    "diagnostic_cluster_pbs": "1 only if local walltime justification recorded (8 CPU/32 GB/4 h SMP)",
+    "retries": 0,
+    "authorization_status": "REQUESTED_NOT_GRANTED"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "CROSSBENCH_CASE_V1",
+  "case_key": "case1_mode1",
+  "benchmark": "Pandey-Kumar Case 1 Mode-I edge notch (thesis Case 1)",
+  "priority": 1,
+  "donor_strategy": "NEW_BOUNDED_SOLVE (F1758 template); F1769 recovery fallback only",
+  "deck": {
+    "path": "models/pandey_kumar_mode1/227_f1739_case1_adapted_fracture/PK_F1758_CASE_1_PROD.inp",
+    "sha256": "C188E955328848EABFFA6FED7D42D9D1EC916548BE8A53361A090BB7A06107AF",
+    "bytes": 1741817,
+    "uel": {"path": "models/pandey_kumar_mode1/227_f1739_case1_adapted_fracture/f42_mixed_uel.for", "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6", "lineage": "FROZEN_COMMON_BLOCK_STAGGERED"},
+    "props_l0_Gc_E_nu_k": [0.0075, 0.0027, 210.0, 0.3, 1e-07],
+    "sets": {"N_BOTTOM": 51, "N_PIN": 1, "N_TOP": 51, "N_RP": [999999]},
+    "steps": [
+      {"name": "Step-1", "static": [0.02, 1.0, 1e-07, 0.02], "pull_u2": 0.0050},
+      {"name": "Step-2", "static": [0.0001, 1.0, 1e-08, 0.0005], "pull_u2": 0.0100}
+    ],
+    "output": "FIELD FREQUENCY=1, NODE OUTPUT N_RP U/RF, ELEMENT OUTPUT All_elem S/SDV (both steps)"
+  },
+  "donor_frame_rule": {
+    "step": "Step-2",
+    "position": "approximately 50% of Step-2 span (U2 ~0.0075 mm), pre-severance: max nodal damage < 1.0 strictly and ligament intact",
+    "exact_frame": "TO_RECORD_POST_SOLVE (frame index, step time, U2, max_d, RF2 frozen into NPZ manifest before any diagnostic)",
+    "target_rule": "donor frame is the immutable H-floor state; strict target = donor U2 (fixed-load equilibrium); forward target = donor U2 + frozen deltaU (recorded pre-run, meaningful increment, no micro-target unless explicitly justified)"
+  },
+  "npz_contract": ["u", "d", "lam", "lb", "hq(nq,4)", "ht(nt,)", "all_nids", "q_eids", "t_eids", "u2_total_mm"],
+  "thresholds": {"strict": 1e-12, "experimental": 1e-10, "intermediate": 1e-11, "production_stationarity": 1e-06, "production_feasibility": 1e-07},
+  "allowance_request": {
+    "donor_solve_pbs": 1,
+    "donor_envelope": "1 CPU single-rank serial, <=16 GB, walltime <=8 h, queue entry_imfdfkmq, frozen UEL only",
+    "diagnostic": "Stage A/B local offline first (0 PBS); Stage-C cluster PBS (8 CPU/32 GB/4 h SMP) only if local walltime justification recorded",
+    "retries": 0,
+    "authorization_status": "REQUESTED_NOT_GRANTED (0 PBS until signed bounded approval + Decision-A review)"
+  },
+  "prohibitions": ["no ODB purge", "no tolerance/target change", "no UEL substitution", "diagnostic arrays never restart checkpoint"]
+}
