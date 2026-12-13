@@ -9,7 +9,8 @@ set -eo pipefail
 source /etc/profile.d/lmod.sh
 module --ignore_cache load python/gcc/11.4.0/3.11.7
 cd /scratch9/pr21vyci/runs/mode1_op053_stagec_prod002
-mkdir -p output
+cp diagnose_1427568_consistent_coupled_newton.py reduced_space_pdas_newton.py submit_stagec.pbs job_notifications.sh dc_ext_r1_step3_terminal_state_prebound.npz f42_mixed_uel_v3_r2_incr_u.for PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp production_1427568_prebound_scientific_audit.json increment16_1427568_batch_release.json increment16_1427568_coupled_block.json increment16_1427568_feasible_blocks.json HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001.user-pasted-response.json inputs/ 2>/dev/null || true
+mkdir -p output inputs
 export PYTHONPATH="/scratch9/pr21vyci/runs/mode1_op053_stagec_prod002:${PYTHONPATH:-}"
 export MODE1_INPUT_DIR=/scratch9/pr21vyci/runs/mode1_op053_stagec_prod002/inputs
 export MODE1_OUTPUT_DIR=/scratch9/pr21vyci/runs/mode1_op053_stagec_prod002/output
