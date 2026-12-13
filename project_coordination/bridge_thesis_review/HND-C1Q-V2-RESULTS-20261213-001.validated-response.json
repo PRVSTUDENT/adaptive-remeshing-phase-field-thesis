@@ -1,0 +1,491 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "reviewer_model": "GPT-6.2",
+  "author": "command-code",
+  "author_model": "muse-ember-1.1",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-C1Q-V2-RESULTS-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "review_type": "DECISION_B_C1Q_V2_RESULTS",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "rationale": "Accept the V2 results as a negative numerical record, but not as complete implementation qualification. The corrected T2 irreversibility reference is operational, mechanical equilibrium remains excellent, and the reaction force changes relatively little during the baseline continuation. However, neither variant improves phase stationarity. Independent source inspection reveals that several previously requested implementation corrections remain incomplete. In particular, multipliers are reconstructed from a stale phase residual after mechanical restoration, fixed-node multipliers are incorrectly set to zero, coupled multiplier increments are discarded, and the internal QP solve budget is not enforced prospectively. These defects must be addressed before concluding that the underlying numerical formulation cannot converge. Select option A, but make it an actionable bounded local globalization and residual-consistency diagnostic using the existing reduced-space PDAS and Armijo infrastructure rather than another purely descriptive audit.",
+  "review_summary": {
+    "A_numerical_results": {
+      "decision": "APPROVE",
+      "classification": "NEGATIVE_NUMERICAL_RECORD_ACCEPTED",
+      "reference_checkpoint": {
+        "path": "results/validation/case3_t3_v8_best_state.npz",
+        "sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+        "target_displacement_mm": 0.0505,
+        "mechanical_residual": 4.8134239649666455e-15,
+        "phase_stationarity_residual": 2.7783972316069793e-06,
+        "projection_residual": 1.9058508078969306e-18,
+        "reaction_force_kn": 3.9337989426511575,
+        "status": "BEST_AVAILABLE_UNQUALIFIED_CHECKPOINT"
+      },
+      "baseline": {
+        "variant": "C1Q_BASELINE_GUARD_B_V2",
+        "status": "SWEEP_LIMIT",
+        "accepted_sweeps": 20,
+        "terminal_mechanical_residual": 4.503342143635791e-15,
+        "terminal_phase_stationarity_residual": 5.721250136735281e-06,
+        "terminal_projection_residual": 9.667470013255702e-18,
+        "terminal_reaction_force_kn": 3.92785524641595,
+        "reaction_force_change_vs_checkpoint_percent_approx": -0.1511,
+        "phase_residual_worsening_factor_approx": 2.059,
+        "phase_residual_above_target_factor_approx": 5.721,
+        "assemblies": 61,
+        "reported_linear_solves": 81,
+        "walltime_seconds": 88.1050213999988,
+        "minimum_damage_change_vs_T2": 0.0,
+        "minimum_damage_change_vs_checkpoint": -0.00012190404835598495,
+        "nodes_decreasing_vs_checkpoint_beyond_tolerance": 4294,
+        "nodes_decreasing_vs_T2_beyond_tolerance": 0,
+        "terminal_state_sha256": "58433FE32160153045000F85AFC7B86ABB907EEE039B936EF4D8DD0069BB7F47",
+        "mechanical_gate": "PASS_REPORTED",
+        "phase_gate": "FAIL",
+        "feasibility_gate": "PASS_REPORTED",
+        "physical_qualification": "FAIL"
+      },
+      "coupled": {
+        "variant": "C1Q_COUPLED_ACTIVESET_GUARD_B_V2",
+        "status": "FAIL_RESOURCE_LIMIT_WITH_SOLVE_BUDGET_OVERRUN",
+        "recorded_sweeps": 7,
+        "terminal_mechanical_residual": 4.575333167888829e-15,
+        "terminal_phase_stationarity_residual": 0.012027153688459035,
+        "terminal_projection_residual": 6.425538998311919e-21,
+        "terminal_reaction_force_kn": 3.7825270090636094,
+        "reaction_force_change_vs_checkpoint_percent_approx": -3.8454,
+        "phase_residual_worsening_factor_approx": 4329,
+        "maximum_recorded_phase_residual": 0.33403467654154967,
+        "assemblies": 30,
+        "reported_linear_solves": 101,
+        "authorized_linear_solve_limit": 100,
+        "linear_solve_overrun": 1,
+        "coupled_corrections_attempted": 7,
+        "coupled_corrections_accepted": 7,
+        "walltime_seconds": 69.36078270000871,
+        "minimum_damage_change_vs_T2": 0.0,
+        "minimum_damage_change_vs_checkpoint": -0.02142382558554473,
+        "nodes_decreasing_vs_checkpoint_beyond_tolerance": 4415,
+        "nodes_decreasing_vs_T2_beyond_tolerance": 0,
+        "terminal_state_sha256": "10D0600A1DD1BCAE93310B40216E92EDA4D8C36C9387FDB00357ED2362464AE0",
+        "mechanical_gate": "PASS_REPORTED",
+        "phase_gate": "FAIL",
+        "feasibility_gate": "PASS_REPORTED",
+        "physical_qualification": "FAIL"
+      },
+      "interpretation": [
+        "The baseline reaction force remains within approximately 0.15 percent of the starting checkpoint force.",
+        "The coupled terminal reaction force remains within approximately 3.85 percent of the starting checkpoint force.",
+        "These are promising same-load diagnostic force comparisons, but the starting checkpoint is not automatically a physically qualified donor.",
+        "Neither comparison establishes an independently accepted transfer-continuity result.",
+        "The baseline phase stationarity residual worsens monotonically across all 20 recorded sweeps.",
+        "The coupled phase stationarity residual increases immediately by approximately 84 times during its first sweep.",
+        "At coupled sweep 2, the phase residual reaches approximately 0.334.",
+        "Accepting all seven coupled corrections despite these residual increases demonstrates inadequate correction acceptance criteria.",
+        "No improved phase-equilibrium state was obtained.",
+        "The original V8 sweep16 checkpoint remains preferable to both V2 terminal states."
+      ]
+    },
+    "B_guard_reference_acceptance": {
+      "decision": "APPROVE",
+      "status": "CORRECTED_GUARD_B_OPERATIONAL",
+      "findings": [
+        "The original checkpoint-relative guard problem has been removed.",
+        "All 27 recorded V2 sweeps report zero nodal damage reductions below the stored T2 floor beyond tolerance.",
+        "The previously rejected nonlinear damage reductions relative to sweep16 are permitted under the physically committed T2 constraint.",
+        "No new physical load commitment has been established.",
+        "The T2 damage and history floors must remain unchanged during the next diagnostic."
+      ],
+      "qualification": "The stored lower-bound comparisons support the intended guard semantics. Independent inspection of the binary fields and physical commitment provenance remains outstanding."
+    },
+    "C_independent_source_review": {
+      "decision": "REJECT",
+      "classification": "IMPLEMENTATION_NOT_YET_QUALIFIED",
+      "source": "scripts/validation/case3_c1q_resume_v2.py",
+      "confirmed_remaining_defects": [
+        {
+          "id": "C1QV3_FIX_01",
+          "severity": "CRITICAL",
+          "finding": "The code reconstructs KKT multipliers using Rdlam obtained before mechanical restoration. It then performs a final assembly at the mechanically restored displacement with those stale multipliers.",
+          "consequence": "The reported phase stationarity residual may contain multiplier reconstruction error in addition to genuine phase imbalance. A fresh final assembly alone does not correct stale multiplier selection.",
+          "required_correction": "After mechanical restoration, evaluate the raw phase residual at the actual restored displacement and damage. Construct multipliers from that same state, then evaluate the complete coupled residual and complementarity consistently."
+        },
+        {
+          "id": "C1QV3_FIX_02",
+          "severity": "CRITICAL",
+          "finding": "Fixed phase nodes with coincident lower and upper bounds are assigned lambda=0.",
+          "consequence": "For a fixed phase DOF, stationarity generally requires lambda=-Rd_raw. Setting lambda=0 can create an artificial residual at a correctly fixed damage value.",
+          "required_correction": "Set lambda_fixed=-Rd_raw_fixed under the existing multiplier sign convention, and verify exact fixed-node feasibility independently. Alternatively use the existing mathematically equivalent reduced-space elimination."
+        },
+        {
+          "id": "C1QV3_FIX_03",
+          "severity": "HIGH",
+          "finding": "The coupled correction correctly solves the full assembled F/J system, but the extracted multiplier increment dl is never applied.",
+          "consequence": "The implementation does not execute the complete coupled Newton direction described in its documentation.",
+          "required_correction": "Either apply and globalize the consistent displacement, damage and multiplier direction, or use a reduced-space formulation with explicitly reconstructed multipliers. Do not mix the two approaches without mathematical justification."
+        },
+        {
+          "id": "C1QV3_FIX_04",
+          "severity": "CRITICAL",
+          "finding": "The coupled step is accepted based on finite displacement and damage bounds alone. Damage is clipped after a full Newton step without evaluating actual nonlinear residual reduction before acceptance.",
+          "consequence": "Feasible but strongly divergent corrections are accepted. Clipping also changes the actual correction direction relative to the solved linear model.",
+          "required_correction": "Use a genuinely feasible active-set direction and actual-residual globalization. Reject corrections that increase the registered merit function or violate physical constraints."
+        },
+        {
+          "id": "C1QV3_FIX_05",
+          "severity": "HIGH",
+          "finding": "The implementation uses zero multipliers when testing whether a phase correction is necessary.",
+          "consequence": "The raw phase residual can be nonzero at valid active-bound nodes even when constrained stationarity holds.",
+          "required_correction": "Make continuation and stopping decisions using the actual constrained stationarity and complementarity residuals, not an unconstrained zero-multiplier residual alone."
+        },
+        {
+          "id": "C1QV3_FIX_06",
+          "severity": "CRITICAL",
+          "finding": "The V2 driver checks the QP solve budget before the QP call and after it returns, but passes no prospective remaining-budget callback to the internal solver.",
+          "consequence": "The coupled run exceeds its authorized 100-solve limit and reports 101 solves.",
+          "required_correction": "Enforce a shared prospective counter inside every internal linear-solve attempt, including failed attempts. Preserve the existing overrun record. Do not retrospectively enlarge the V2 budget."
+        },
+        {
+          "id": "C1QV3_FIX_07",
+          "severity": "HIGH",
+          "finding": "FULL_PHYSICAL_QUALIFICATION_PASS is computed using numerical convergence, box feasibility and damage irreversibility only.",
+          "consequence": "A future run could claim full physical qualification without verifying force continuity, history arrays or energy/work consistency.",
+          "required_correction": "Require separate explicit gate results for all necessary physical evidence. Missing force, history or energy/work evidence must prevent a full qualification pass."
+        }
+      ],
+      "accounting_inconsistency": {
+        "observation": "The coupled result reports a resource failure in QP sweep 7 while its terminal record also identifies a completed sweep 7.",
+        "required_action": "Reconcile the precise failed-attempt index against the execution trace. Preserve both records until clarified.",
+        "scientific_effect": "This does not invalidate the negative convergence trajectory, but exact execution accounting is incomplete."
+      },
+      "conclusion": "The V2 numerical results demonstrate failure of the tested implementation. They do not establish failure of a correctly globalized constrained Newton or PDAS formulation."
+    },
+    "D_next_operation_selection": {
+      "decision": "APPROVE",
+      "selected_option": "A",
+      "selected_operation_id": "C1Q_RESIDUAL_CONSISTENCY_AND_GLOBALIZATION_DIAGNOSTIC_V3",
+      "classification": "BOUNDED_LOCAL_PYTHON_DIAGNOSTIC_WITH_CONDITIONAL_NUMERICAL_CORRECTION",
+      "reason": "The checkpoint is already mechanically equilibrated, and its reported phase residual is only 2.78 times above the required tolerance. Correct the demonstrable residual-evaluation and correction-acceptance defects before allocating another full continuation campaign.",
+      "existing_code_to_reuse": {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "directly_verified_existing_functions": [
+          "reduced_kkt_solve_full",
+          "initial_active_membership",
+          "exact_switch_consistency",
+          "correct_active_set",
+          "validate_trust_region_direction",
+          "armijo_acceptance",
+          "trust_region_step"
+        ],
+        "instruction": "Reuse the existing reduced-space PDAS, exact-switch handling, feasible-direction validation and actual-residual Armijo implementation wherever their assumptions match the current formulation. Do not create another unrelated Newton framework.",
+        "qualification": "Function existence was independently verified. Their numerical compatibility with this checkpoint must be established through targeted preflight checks."
+      },
+      "option_B_disposition": {
+        "status": "REJECTED_AS_PRODUCTION_QUALIFICATION",
+        "reason": "The V8 checkpoint exceeds the registered phase-stationarity tolerance and lacks complete physical acceptance evidence.",
+        "allowed_use": "Preserve it as a diagnostic checkpoint and starting state. It may support offline planning of a future mesh transition, but must not be relabelled as a qualified physical donor."
+      }
+    },
+    "E_selected_operation": {
+      "operation_id": "C1Q_RESIDUAL_CONSISTENCY_AND_GLOBALIZATION_DIAGNOSTIC_V3",
+      "primary_input": {
+        "checkpoint": "results/validation/case3_t3_v8_best_state.npz",
+        "expected_sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+        "reason": "Restart from the best available intermediate state rather than either degraded V2 terminal state."
+      },
+      "stage_1_residual_consistency": {
+        "required_actions": [
+          "Rehash the original checkpoint and verify the T2 physically committed damage and history floors.",
+          "Evaluate the original checkpoint using its stored actual multipliers.",
+          "Evaluate the raw phase residual with zero multipliers at the same unchanged u and d fields.",
+          "Construct the mathematically consistent KKT multipliers at the same state, including correct fixed-node treatment.",
+          "Evaluate the complete residual again using the corrected multiplier field.",
+          "Compare the original and corrected phase stationarity and complementarity residuals.",
+          "Identify the nodes carrying the largest phase residuals and classify them as lower-bound, upper-bound, fixed or interior.",
+          "Distinguish a genuine interior phase equilibrium defect from an incorrectly reconstructed multiplier residual."
+        ],
+        "independent_KKT_crosscheck": {
+          "lower_bound_nodes": "For nonfixed nodes at the lower bound, verify the admissible sign of the raw phase residual.",
+          "upper_bound_nodes": "For nonfixed nodes at the upper bound, verify the opposite admissible sign.",
+          "interior_nodes": "Require raw phase stationarity and zero bound multiplier.",
+          "fixed_nodes": "Enforce the fixed damage value; stationarity can be balanced by the corresponding equality multiplier.",
+          "natural_residual": "Evaluate an independently calculated box-constrained natural residual, with a predeclared scaling. Do not replace the registered phase stationarity tolerance with a differently scaled residual."
+        },
+        "early_success_condition": "If correct multiplier reconstruction alone satisfies the registered numerical residual criteria, do not perform unnecessary coupled corrections. Preserve that state and complete the physical qualification audit."
+      },
+      "stage_2_targeted_implementation_tests": {
+        "required_tests": [
+          "Synthetic lower-bound KKT sign test.",
+          "Synthetic upper-bound KKT sign test.",
+          "Synthetic coincident-bound fixed-node multiplier test.",
+          "Interior-node stationarity test.",
+          "Full residual and Jacobian dimension consistency test.",
+          "Consistent residual evaluation after mechanical restoration.",
+          "Rejected uphill correction leaves the original state unchanged.",
+          "Internal QP and coupled solve budget cannot exceed the registered remaining count.",
+          "Nonfinite residual, tangent or correction fails closed."
+        ],
+        "requirement": "All applicable targeted tests must pass before applying the corrected direction to the full Case3 checkpoint."
+      },
+      "stage_3_direction_and_globalization_diagnostic": {
+        "algorithm": "Existing reduced-space PDAS or mathematically consistent full-space active-set correction, with actual-residual Armijo acceptance and preserved physical bounds.",
+        "registered_merit": "Use the existing qualified merit definition M(x)=0.5*||F(x)||_2^2 with its predeclared residual scaling. Separately monitor every physical residual block in its original units and normalization.",
+        "requirements": [
+          "Use the actual displacement, damage and multiplier state for every residual and tangent evaluation.",
+          "Preserve the committed T2 history floor through H_trial=max(H_committed,psi_plus(u)).",
+          "Keep the history floor fixed during all uncommitted nonlinear corrections.",
+          "Use the existing active-set membership and exact-switch treatment.",
+          "Verify the linear-system backward error.",
+          "Verify the direction's actual directional merit slope.",
+          "Calculate the maximum feasible damage step before testing the direction.",
+          "Do not replace an infeasible direction with an undocumented clipped full Newton step.",
+          "Evaluate actual nonlinear residuals for every candidate step.",
+          "If mechanical restoration is applied, perform the merit acceptance test on the mechanically restored candidate, not on the unrestored intermediate state.",
+          "Reconstruct multipliers only from the actual candidate state.",
+          "Reject steps that violate committed damage bounds, history constraints or finite-value checks.",
+          "Reject steps that worsen the registered merit or fail its Armijo condition.",
+          "Preserve the best admissible state and restore it after every rejected trial."
+        ],
+        "maximum_accepted_corrections": 3,
+        "maximum_candidate_trials_per_direction": 8,
+        "maximum_total_candidate_trials": 24,
+        "initial_step_rule": "Use the existing feasible-step and model-validity restrictions. Backtrack by a factor of 0.5 within the declared trial limit.",
+        "diagnostic_stop_rules": [
+          "Stop successfully when all numerical residual gates are satisfied.",
+          "Stop if no admissible residual-decreasing correction is found within the candidate-trial budget.",
+          "Stop if the active-set direction is invalid or the Jacobian solve is not qualified.",
+          "Stop before exceeding any computational budget.",
+          "Do not accept an uphill step merely to maintain apparent iteration progress.",
+          "Do not run another unrestricted 20-sweep baseline or coupled campaign."
+        ],
+        "trust_region_scope": "The existing trust-region implementation may be inspected and used for synthetic qualification. A full-size iterative trust-region subproblem is not authorized by this envelope unless every operator evaluation has an independently enforceable prospective budget. Do not substitute an unbounded iterative solve."
+      },
+      "stage_4_physical_audit": {
+        "required_metrics": [
+          "Actual lower-bound and upper-bound damage violations.",
+          "Damage change relative to authenticated T2.",
+          "Damage change relative to V8 sweep16.",
+          "Updated trial history comparison against the committed history floor.",
+          "Maximum raw phase residual.",
+          "Constrained phase stationarity residual.",
+          "Projection or complementarity residual.",
+          "Mechanical residual.",
+          "Reference reaction force and signed relative change.",
+          "Elastic energy, fracture energy and applicable external-work comparison.",
+          "Boundary condition and physical displacement verification."
+        ],
+        "force_reference_rule": "The 3.9337989426511575 kN checkpoint reaction may be used for a diagnostic same-load comparison. A true transfer-continuity claim requires an authenticated physically qualified donor at the same load.",
+        "commitment_rule": "Do not physically commit the new load state until all applicable gates have been independently reviewed."
+      }
+    },
+    "F_bounded_local_execution_authority": {
+      "decision": "APPROVE",
+      "authorization_status": "ACTIVATED_SUBJECT_TO_TARGETED_PREFLIGHT",
+      "limits": {
+        "new_local_diagnostic_runs": 1,
+        "maximum_accepted_nonlinear_corrections": 3,
+        "maximum_direction_constructions": 3,
+        "maximum_candidate_trials_per_direction": 8,
+        "maximum_total_candidate_trials": 24,
+        "maximum_total_full_size_assembly_evaluations": 100,
+        "maximum_total_full_size_linear_solve_attempts": 60,
+        "maximum_aggregate_walltime_seconds": 1800,
+        "maximum_local_memory_gb": 16,
+        "maximum_concurrent_full_size_workers": 1,
+        "maximum_BLAS_threads": 1,
+        "automatic_retries": 0,
+        "new_PBS_submissions": 0,
+        "new_Abaqus_datachecks": 0,
+        "new_Abaqus_solver_runs": 0,
+        "new_ODB_extraction_runs": 0,
+        "new_mesh_transitions": 0,
+        "new_forward_load_increments": 0,
+        "new_Cycle22_numerical_runs": 0,
+        "frozen_UEL_modifications": 0,
+        "protected_job_1424916_modifications": 0,
+        "licence_gate_changes": 0
+      },
+      "budget_enforcement": [
+        "All full-size initial residual checks, trial residuals, tangent assemblies, mechanical restoration assemblies and rejected-state evaluations count toward the assembly budget.",
+        "All full-size direct linear-solve attempts, including unsuccessful attempts, count toward the solve budget.",
+        "Check remaining budget before each operation, not after returning from an internal solver.",
+        "Use an enforceable walltime limit.",
+        "Stop at the first exhausted bound.",
+        "Preserve previous V1 and V2 accounting and result identities.",
+        "The new operation has its own immutable manifest and output directory."
+      ],
+      "historical_accounting": {
+        "V2_authorized_aggregate_solves": 200,
+        "V2_reported_aggregate_solves": 182,
+        "V2_baseline_solves": 81,
+        "V2_coupled_solves": 101,
+        "V2_coupled_per_variant_overrun": 1,
+        "historical_overrun_waived": false,
+        "automatic_reallocation_of_unused_budget": false
+      },
+      "additional_general_readiness_review_required": false,
+      "qualification": "This is authority for the specifically bounded local numerical diagnostic and its targeted corrections, not a new HPC campaign or unrestricted continuation run."
+    },
+    "G_acceptance_thresholds": {
+      "mechanical_residual_target": 1e-12,
+      "mechanical_residual_upper_limit": 1e-10,
+      "phase_stationarity_upper_limit": 1e-06,
+      "feasibility_upper_limit": 1e-07,
+      "minimum_damage_change_vs_T2": -1e-07,
+      "committed_history_preservation": "MANDATORY",
+      "reaction_force_continuity_limit": 0.05,
+      "energy_work_consistency": "MANDATORY_FOR_FULL_PHYSICAL_QUALIFICATION",
+      "strict_phase_stationarity_1e-10_required": false,
+      "missing_gate_classification": "MISSING_NOT_PASS",
+      "threshold_changes_authorized": false
+    },
+    "H_required_deliverables": [
+      "C1Q_V2_NEGATIVE_RECORD_AND_BUDGET_ADDENDUM.json",
+      "C1Q_V3_RESIDUAL_CONSISTENCY_AUDIT.json",
+      "C1Q_V3_TARGETED_IMPLEMENTATION_TESTS.json",
+      "C1Q_V3_ACTIVESET_AND_MULTIPLIER_AUDIT.json",
+      "C1Q_V3_GLOBALIZATION_DIAGNOSTIC_RESULTS.json",
+      "Immutable diagnostic execution manifest.",
+      "Residual support-node table distinguishing active, fixed and interior DOFs.",
+      "Candidate-step table containing alpha, predicted merit change, actual merit change, mechanical residual, phase residual, feasibility and acceptance reason.",
+      "Complete assembly and linear-solve attempt accounting.",
+      "Best admissible state NPZ with SHA-256 if a new state is obtained.",
+      "Mesh, damage and residual-support plots.",
+      "One precise subsequent operation proposal."
+    ],
+    "I_followup_decision_tree": {
+      "branches": [
+        {
+          "condition": "Corrected multiplier reconstruction alone reduces phase stationarity below 1e-6.",
+          "interpretation": "The residual-evaluation defect materially contributed to the previous apparent lack of convergence.",
+          "next_direction": "Complete physical qualification without unnecessary further Newton corrections."
+        },
+        {
+          "condition": "A globalized active-set correction reduces the actual constrained phase residual below 1e-6 while preserving mechanical equilibrium and physical bounds.",
+          "interpretation": "The numerical correction is promising and the residual gate may be qualified.",
+          "next_direction": "Complete history, force and energy/work qualification, then prepare one genuine F1852 adaptive transition."
+        },
+        {
+          "condition": "The corrected residual decreases materially but does not reach 1e-6 within three accepted corrections.",
+          "interpretation": "Evidence supports the corrected algorithm but not full convergence.",
+          "next_direction": "Request one focused continuation envelope justified by the measured convergence rate and remaining residual structure."
+        },
+        {
+          "condition": "No feasible descent direction or Armijo-acceptable candidate is found.",
+          "interpretation": "Globalization alone is insufficient.",
+          "next_direction": "Investigate active-set switch consistency, Jacobian directional derivatives, reduced-system conditioning and the mechanically equilibrated reduced phase response."
+        },
+        {
+          "condition": "Residual support is dominated by fixed or active damage nodes.",
+          "interpretation": "Complementarity or multiplier treatment remains a high-priority suspect.",
+          "next_direction": "Resolve the precise constrained residual defect before modifying physical parameters or adding load increments."
+        }
+      ],
+      "master_completion_rule": "Do not qualify Method C until the accepted equilibrium is followed by genuine measured-driver adaptive mesh transitions, valid state transfer, force continuity, preserved history and irreversibility, and demonstrated subsequent physical crack advancement."
+    }
+  },
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "1b050cf657da0114fcff414d0268b86eedc8a84a",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/1b050cf657da0114fcff414d0268b86eedc8a84a",
+      "finding": "Retrieved the commit confirming that both V2 terminal NPZ states were added to the repository."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/C1Q_V2_RESULTS.json",
+      "finding": "The committed summary reports two negative continuation outcomes and a coupled solve count of 101 against the authorized limit of 100."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c1q_baseline_guard_b_v2.json",
+      "finding": "Inspected all 20 recorded sweep results. Phase stationarity worsens monotonically from the checkpoint value of 2.7783972316069793e-6 to 5.721250136735281e-6, while mechanical equilibrium remains near machine precision."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c1q_coupled_guard_b_v2.json",
+      "finding": "Inspected all seven recorded coupled sweeps. The first phase residual rises to 0.0002340742950805037, the second reaches 0.33403467654154967, and the terminal residual is 0.012027153688459035. All seven coupled corrections are recorded as accepted."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/case3_c1q_resume_v2.py",
+      "finding": "Confirmed the corrected T2 guard and full F/J solve, but also the stale multiplier reconstruction, zero fixed-node multiplier, discarded multiplier increment, unconditional feasible-step acceptance, post-hoc internal QP budget check and incomplete full-physical-pass logic."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/reduced_space_pdas_newton.py",
+      "finding": "Confirmed that an existing reduced-space active-set solver, feasible-direction validator, actual-residual Armijo acceptance and trust-region implementation are already available. Their reuse is preferable to another unrelated solver implementation."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "The NPZ binary hashes, complete nodal arrays, numerical execution counters and physical state calculations have not been independently reproduced by this reviewer."
+    },
+    {
+      "classification": "INFERRED",
+      "finding": "The current convergence failures may reflect both genuine nonlinear coupling difficulty and the confirmed residual-consistency and globalization defects. Their relative contributions remain unresolved."
+    }
+  ],
+  "gaps": [
+    "No new phase-equilibrated Cycle1 state has been obtained.",
+    "The best available checkpoint remains above the 1e-6 phase stationarity tolerance.",
+    "The precise residual-support nodes have not been published.",
+    "The contribution of stale or incorrectly assigned multipliers has not been quantified.",
+    "No genuinely globalized coupled correction has been demonstrated for this checkpoint.",
+    "The coupled run exceeded its individual solve limit by one.",
+    "The precise resource-failure sweep index requires reconciliation.",
+    "The full binary terminal states were not independently rehashed.",
+    "Complete energy and external-work evidence remains unavailable.",
+    "The actual trial-history arrays have not been independently audited.",
+    "No physically qualified same-load donor-to-receiver force comparison has been established by these V2 runs.",
+    "Cycle22 remains unresolved, with approximately +60.89 percent as its best completed Abaqus factorial force error.",
+    "No new adaptive mesh transition or forward crack propagation has been demonstrated."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE WORKING IMMEDIATELY. Accept V2 as a negative diagnostic record and preserve both terminal states. Select option A, C1Q_RESIDUAL_CONSISTENCY_AND_GLOBALIZATION_DIAGNOSTIC_V3. Do not restart from either degraded V2 terminal state. Use the original authenticated V8 sweep16 checkpoint and unchanged T2 committed floors. First quantify the effect of correct multiplier reconstruction: independently verified source shows that the current driver uses a stale phase residual after mechanical restoration, incorrectly sets fixed-node multipliers to zero, discards the coupled multiplier increment and accepts corrections without actual residual reduction. Correct these specific defects, including prospective internal solve-budget enforcement. The existing reduced_space_pdas_newton.py already contains active-set, feasible-direction and Armijo machinery; reuse it rather than creating another unrelated algorithm. Perform the targeted synthetic tests, recompute the actual constrained residual at the unchanged checkpoint and, only if still needed, execute at most three accepted globalized corrections with at most eight candidate trials per direction. The single local diagnostic is authorized for at most 100 full-size assemblies, 60 full-size linear-solve attempts, 24 candidate trials and 1800 seconds, with all attempts counted prospectively. Zero PBS, zero Abaqus, zero mesh transitions and zero forward load increments. Preserve the one-solve V2 overrun and reconcile the reported failure sweep index. If the checkpoint or corrected state satisfies the numerical gates, complete the physical qualification audit and immediately prepare the next genuine F1852 adaptive transfer proposal. If no valid descent direction exists, publish the actual residual-support and direction diagnostics rather than repeating the failed continuation. Do not relax the 1e-6 phase threshold, alter the committed history floor, modify the frozen UEL or return to arbitrary Cycle22 factorial campaigns. Continue the research loop with the master goal OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether stale and incorrect bound-multiplier reconstruction accounts for part of the remaining Cycle1 phase stationarity residual, and whether a mathematically consistent feasible active-set direction with actual-residual globalization can reduce that residual without compromising the mechanically equilibrated state.",
+    "expected_numerical_result": "One bounded local residual-consistency and globalization diagnostic from the authenticated V8 sweep16 checkpoint, quantifying multiplier-related residual changes and evaluating at most three accepted feasible corrections, with preserved T2 irreversibility, enforceable computational accounting, reaction-force evidence and a qualified state or precise remaining numerical blocker.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": {
+    "decision_B_V2_negative_record": "APPROVED_WITH_IMPLEMENTATION_AND_ACCOUNTING_QUALIFICATIONS",
+    "selected_next_option": "A",
+    "guard_B": "OPERATIONAL_REPORTED",
+    "baseline_force_change_vs_checkpoint_percent_approx": -0.1511,
+    "coupled_force_change_vs_checkpoint_percent_approx": -3.8454,
+    "diagnostic_force_changes_within_5_percent": true,
+    "qualified_transfer_force_continuity": false,
+    "best_available_phase_residual": 2.7783972316069793e-06,
+    "phase_target": 1e-06,
+    "baseline_terminal_phase_residual": 5.721250136735281e-06,
+    "coupled_terminal_phase_residual": 0.012027153688459035,
+    "phase_convergence_improved": false,
+    "new_confirmed_implementation_defects": true,
+    "V2_coupled_solve_budget_overrun": 1,
+    "next_operation": "C1Q_RESIDUAL_CONSISTENCY_AND_GLOBALIZATION_DIAGNOSTIC_V3",
+    "authorized_new_local_diagnostic_runs": 1,
+    "authorized_full_size_assemblies": 100,
+    "authorized_full_size_linear_solve_attempts": 60,
+    "authorized_maximum_accepted_corrections": 3,
+    "authorized_candidate_trials": 24,
+    "authorized_walltime_seconds": 1800,
+    "new_PBS_budget": 0,
+    "new_Abaqus_budget": 0,
+    "cycle22_additional_campaigns": "PARKED",
+    "general_PAD_development": "PARKED",
+    "method_c_completion": "NOT_ESTABLISHED",
+    "master_goal_status": "OPEN",
+    "stop_research": false
+  }
+}
