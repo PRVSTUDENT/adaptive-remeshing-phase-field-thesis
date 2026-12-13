@@ -95,7 +95,27 @@ Do not sign or invent provenance; the separate bridge worker verifies and signs 
 
 # 3. Attest and sign through the trusted worker boundary using authentic bridge archive
 $attestScript = Join-Path $PSScriptRoot 'attest_review.py'
-& py -3 $attestScript --request-path $RequestPath --response-path $ResponsePath --bridge-archive $matchedArchive
+$attestArgs = @('--request-path', $RequestPath, '--response-path', $ResponsePath, '--bridge-archive', $matchedArchive)
+# Large-response transport: if the archived inner decision carries a
+# complete_review_artifact pointer, forward the verified local mirror when
+# present (attest_review.py fail-closes on pointer-without-file; never
+# download sandbox paths in code).
+try {
+    $archJson = Get-Content -LiteralPath $matchedArchive -Raw | ConvertFrom-Json
+    $innerText = [string]$archJson.response
+    if ($innerText -match 'complete_review_artifact') {
+        $mirror = @(Get-ChildItem -Path $bridgeArchiveDir -Filter "*$($request.correlation_id)*complete*.json" | Sort-Object LastWriteTime -Descending)
+        if ($mirror.Count -gt 0) {
+            $attestArgs += @('--complete-artifact', $mirror[0].FullName)
+            Write-Host "Forwarding complete review artifact mirror: $($mirror[0].Name)" -ForegroundColor Cyan
+        } else {
+            Write-Host "Review carries complete_review_artifact pointer but no local mirror found; attestation will fail closed" -ForegroundColor Yellow
+        }
+        $sidecar = @(Get-ChildItem -Path $bridgeArchiveDir -Filter "*$($request.correlation_id)*dom*.json" | Sort-Object LastWriteTime -Descending)
+        if ($sidecar.Count -gt 0) { $attestArgs += @('--dom-provenance', $sidecar[0].FullName) }
+    }
+} catch { Write-Host "Artifact mirror scan skipped: $_" -ForegroundColor Yellow }
+& py -3 $attestScript @attestArgs
 if ($LASTEXITCODE -ne 0) {
     throw "Review attestation failed: authentic bridge archive could not be attested"
 }

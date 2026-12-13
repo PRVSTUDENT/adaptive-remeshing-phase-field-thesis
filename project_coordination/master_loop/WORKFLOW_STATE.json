@@ -1,0 +1,67 @@
+{
+    "schema":  1,
+    "master_goal_id":  "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "master_goal_status":  "OPEN",
+    "active_task_id":  "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+    "current_operation":  "op053_budget600_semi_stagec",
+    "correlation_id":  "HND-b6ab8030c9be4003821f02e278009984",
+    "fingerprint":  "BFE4675D3AE6CDF5ED6C8C850B6EFAFBFE7FFCF1CE20F566228A56CCBC665575",
+    "pinned_source_commit":  "33c0483879595f6c16f0a4756f4031b0539c8f5d",
+    "evidence_publication_commit":  "169459d77dc545e1172607b2fc2a2d58098b9731",
+    "bridge_txn_status":  "BLOCKED_RECONCILIATION",
+    "last_decision":  {
+                          "decision":  "REJECT",
+                          "action":  "WAIT",
+                          "approval_scope":  "Package 317 production qualification (Decision A)",
+                          "correlation_id":  "HND-b6ab8030c9be4003821f02e278009984",
+                          "fingerprint":  "BFE4675D3AE6CDF5ED6C8C850B6EFAFBFE7FFCF1CE20F566228A56CCBC665575",
+                          "at_utc":  "2026-12-13T10:34:08Z",
+                          "authentication":  "UNSIGNED_ARCHIVE_RECOVERED"
+                      },
+    "pending_next_instruction":  "Reconcile B7 via O1 (complete artifact + DOM) or O2 owner-signed closure; then V3.6 review. OP053 prod5 FROZEN.",
+    "resume_condition":  "B7 terminal (O1 attested REJECTED or O2 owner closure) confirmed in workflow state; bridge free.",
+    "blockers":  [
+                     "B7: HND-b6ab8030/BFE4675D REJECT/WAIT unattested (missing DOM provenance + sandbox complete artifact)",
+                     "OP053 prod5 frozen per owner HOLD (B1-B8; no reseal without separate authorization)"
+                 ],
+    "allowances":  {
+                       "pbs_consumed":  138,
+                       "pbs_cap":  142,
+                       "preparation_budget_status":  "OP053: 0 new; master-loop implementation under owner directive 2026-12-13"
+                   },
+    "hpc_job_ids":  [
+                        "1427381.mmaster02",
+                        "1427568.mmaster02"
+                    ],
+    "latest_checkpoint":  {
+                              "path":  "project_coordination/sessions/2026-12-13_commandcode_pad_loop_v1.md",
+                              "sha256":  "D0E711F980F4AFEEB0E4C788F85BF5A213F2AD2F078F3009F25D4A67E530371A",
+                              "at_utc":  "2026-12-13T11:42:56.8081780+00:00"
+                          },
+    "final_confirmation":  {
+                               "status":  "NONE",
+                               "correlation_id":  "",
+                               "at_utc":  ""
+                           },
+    "owner_stop":  false,
+    "transitions":  [
+                        {
+                            "at_utc":  "2026-12-13T11:25:28.7096183+00:00",
+                            "status":  "BLOCKED_RECONCILIATION",
+                            "operation":  "op053_budget600_semi_stagec",
+                            "correlation_id":  "HND-b6ab8030c9be4003821f02e278009984",
+                            "prev_state_sha256":  "",
+                            "note":  "SEED reconciled from ACTIVE_TASK/dispatcher BFE4/HEAD"
+                        },
+                        {
+                            "at_utc":  "2026-12-13T11:42:56.8147018+00:00",
+                            "status":  "BLOCKED_RECONCILIATION",
+                            "operation":  "op053_budget600_semi_stagec",
+                            "correlation_id":  "HND-b6ab8030c9be4003821f02e278009984",
+                            "prev_state_sha256":  "C813C7217A90502D9F9A5966C3F265885EC79C5F9EB31DEBF7EF3602B5ADAC3C",
+                            "note":  "Checkpoint project_coordination/sessions/2026-12-13_commandcode_pad_loop_v1.md"
+                        }
+                    ],
+    "state_sha256":  "A4C67CFB1AA6A08594F6BA75F431B39D86DF881A42F1DC6DB3F9A20DDD81DCEB",
+    "updated_at_utc":  "2026-12-13T11:42:56.8255276+00:00"
+}

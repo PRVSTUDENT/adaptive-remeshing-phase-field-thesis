@@ -135,7 +135,57 @@ def sign_decision(decision, key_path):
     return sig_b64
 
 
-def attest(request_path, response_path, raw_reply, key_path=None, bridge_archive=None):
+def load_complete_artifact(decision, request, complete_artifact_path):
+    """Verify and inject reviewed_hashes from a local complete-review artifact.
+
+    Fail closed: pointer present without a verified local file is an error,
+    never a silent fallback to inline/absent hashes. The model's own
+    hash_dictionary_equality assertion is replaced by programmatic checks:
+    SHA-256 + size vs the pointer, count, and exact dict equality with the
+    immutable request packet. Injection happens before signing, so the
+    dispatcher verify_receipt needs no changes.
+    """
+    pointer = decision.get('complete_review_artifact')
+    if not isinstance(pointer, dict):
+        return decision
+    if not complete_artifact_path:
+        raise ValueError(
+            'COMPLETE_REVIEW_ARTIFACT_MISSING: decision carries a '
+            'complete_review_artifact pointer but no local artifact was supplied')
+    path = Path(complete_artifact_path)
+    if not path.is_file():
+        raise ValueError(f'COMPLETE_REVIEW_ARTIFACT_MISSING: {path}')
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest().upper()
+    if pointer.get('sha256') and digest != str(pointer['sha256']).upper():
+        raise ValueError(
+            f"COMPLETE_REVIEW_ARTIFACT_SHA_MISMATCH: expected {pointer.get('sha256')}, got {digest}")
+    if pointer.get('size_bytes') is not None and len(raw) != int(pointer['size_bytes']):
+        raise ValueError(
+            f"COMPLETE_REVIEW_ARTIFACT_SIZE_MISMATCH: expected {pointer.get('size_bytes')}, got {len(raw)}")
+    artifact = json.loads(raw.decode('utf-8-sig'))
+    art_decision = artifact.get('decision') if isinstance(artifact, dict) and isinstance(artifact.get('decision'), dict) else artifact
+    if not isinstance(art_decision, dict):
+        raise ValueError('COMPLETE_REVIEW_ARTIFACT_INVALID: artifact is not a decision object')
+    for field in ('correlation_id', 'fingerprint', 'operation_id'):
+        if art_decision.get(field) and decision.get(field) and art_decision[field] != decision[field]:
+            raise ValueError(f'COMPLETE_REVIEW_ARTIFACT_IDENTITY_CONFLICT: {field}')
+    hashes = art_decision.get('reviewed_hashes')
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError('COMPLETE_REVIEW_ARTIFACT_INVALID: no reviewed_hashes dictionary in artifact')
+    if pointer.get('reviewed_hashes_count') is not None and len(hashes) != int(pointer['reviewed_hashes_count']):
+        raise ValueError(
+            f"COMPLETE_REVIEW_ARTIFACT_COUNT_MISMATCH: expected {pointer.get('reviewed_hashes_count')}, got {len(hashes)}")
+    if hashes != request.get('hashes'):
+        raise ValueError('COMPLETE_REVIEW_ARTIFACT_HASH_MISMATCH: reviewed_hashes != request hashes')
+    decision = dict(decision)
+    decision['reviewed_hashes'] = hashes
+    decision['complete_review_artifact'] = dict(pointer, verified_sha256=digest, verified_size_bytes=len(raw))
+    return decision
+
+
+def attest(request_path, response_path, raw_reply, key_path=None, bridge_archive=None,
+           complete_artifact=None, dom_provenance=None):
     request = read_json(request_path)
     dom_conv_url = None
     dom_msg_id = None
@@ -149,6 +199,16 @@ def attest(request_path, response_path, raw_reply, key_path=None, bridge_archive
             raise ValueError("EMPTY_BRIDGE_RESPONSE_IN_ARCHIVE")
         dom_conv_url = (arch_data.get('conversation_url') or '').strip()
         dom_msg_id = (arch_data.get('assistant_message_id') or '').strip()
+        if (not dom_msg_id or not re.fullmatch(r'https://chatgpt\.com/c/[A-Za-z0-9-]+', dom_conv_url)) and dom_provenance:
+            # Pre-v1.6.0 archives lack DOM fields. An authentic sidecar from
+            # the live conversation may supply them without rewriting the
+            # preserved original archive bytes; same identity/regex checks.
+            sidecar = read_json(dom_provenance)
+            if sidecar.get('bridge_handoff_id') != request.get('correlation_id'):
+                raise ValueError(
+                    f"DOM_SIDECAR_HANDOFF_MISMATCH: expected {request.get('correlation_id')}, got {sidecar.get('bridge_handoff_id')}")
+            dom_conv_url = (sidecar.get('conversation_url') or '').strip()
+            dom_msg_id = (sidecar.get('assistant_message_id') or '').strip()
         if not dom_msg_id or not re.fullmatch(r'https://chatgpt\.com/c/[A-Za-z0-9-]+', dom_conv_url):
             raise ValueError(
                 "MISSING_BRIDGE_DOM_PROVENANCE: Tampermonkey v1.6.0 outer archive must supply "
@@ -157,6 +217,7 @@ def attest(request_path, response_path, raw_reply, key_path=None, bridge_archive
         raw_reply = arch_data['response']
 
     decision, existing_sig = extract_decision(raw_reply)
+    decision = load_complete_artifact(decision, request, complete_artifact)
     if bridge_archive:
         if decision.get('conversation_url') and decision['conversation_url'] != dom_conv_url:
             raise ValueError('MODEL_PROVENANCE_CONFLICT: conversation_url disagrees with bridge DOM capture')
@@ -193,6 +254,8 @@ def main():
     parser.add_argument('--request-path', required=True, help='Path to request JSON')
     parser.add_argument('--response-path', required=True, help='Path to output receipt JSON')
     parser.add_argument('--bridge-archive', help='Path to authentic bridge archive JSON (response_*_<correlation_id>.json)')
+    parser.add_argument('--complete-artifact', help='Local complete review JSON referenced by complete_review_artifact pointer')
+    parser.add_argument('--dom-provenance', help='DOM provenance sidecar JSON for pre-v1.6.0 archives lacking inline DOM fields')
     parser.add_argument('--reply-text', help='Raw reply text from ChatGPT')
     parser.add_argument('--reply-file', help='Path to raw reply file')
     parser.add_argument('--key-path', default=str(DEFAULT_KEY_PATH), help='Path to Ed25519 private key')
@@ -209,7 +272,8 @@ def main():
         raw_text = sys.stdin.read()
 
     try:
-        attest(args.request_path, args.response_path, raw_text, args.key_path, bridge_archive=args.bridge_archive)
+        attest(args.request_path, args.response_path, raw_text, args.key_path, bridge_archive=args.bridge_archive,
+               complete_artifact=args.complete_artifact, dom_provenance=args.dom_provenance)
         print('ATTESTED_RECEIPT_PRODUCED')
     except Exception as e:
         print(f"ERROR: {e}", file=sys.stderr)
