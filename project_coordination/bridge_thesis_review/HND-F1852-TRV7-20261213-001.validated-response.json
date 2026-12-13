@@ -1,0 +1,210 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-F1852-TRV7-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "6d65f1b93d446232d1b925ccabc97040f6fe1949",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Decision B: APPROVE V7 as a narrowly qualified diagnostic descent direction at the exact V5 predictor. Decision A: APPROVE one bounded V8 forward-equilibrium experiment from 0.05025 mm to 0.0505 mm. The independently inspected repository records support proceeding with iterative trust-region directions instead of further isolated direction experiments. V7 does not establish equilibrium, physical crack advancement, force continuity or production Method C acceptance.",
+  "independent_verification": {
+    "commit": {
+      "status": "DIRECTLY_VERIFIED",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/6d65f1b93d446232d1b925ccabc97040f6fe1949"
+    },
+    "rules_sha256": {
+      "status": "DIRECTLY_VERIFIED",
+      "match": true,
+      "bytes": 13134
+    },
+    "policy_sha256": {
+      "status": "DIRECTLY_VERIFIED",
+      "match": true,
+      "bytes": 8250,
+      "policy_version": 21
+    },
+    "policy_operation_allowed": true,
+    "historical_policy_digest_discrepancy": "Both canonical hashes match the current transaction at the reviewed commit. This does not retroactively reconcile older transactions.",
+    "inspected_artifacts": [
+      {
+        "path": "results/validation/case3_f1852_trust_v7.json",
+        "status": "DIRECTLY_VERIFIED",
+        "scope": "Repository contents inspected; underlying numerical computation not independently reproduced."
+      },
+      {
+        "path": "results/validation/case3_c22_parallel_investigation/TRUST_V7_SUMMARY.json",
+        "status": "DIRECTLY_VERIFIED",
+        "scope": "Summary agrees with the detailed V7 numerical record."
+      }
+    ]
+  },
+  "decision_b": {
+    "decision": "APPROVE",
+    "qualification": "LOCAL_DIAGNOSTIC_DESCENT_DIRECTION_ONLY",
+    "predictor": {
+      "mechanical_inf": 0.07203290946529546,
+      "phase_stationarity_inf": 8.120293605290652e-05,
+      "projection_inf": 3.049318610115481e-20,
+      "rf2_kN": 5.052195265252405,
+      "merit": 0.028262181507190093
+    },
+    "direction": {
+      "true_merit_slope": -0.05648814463873001,
+      "finite_difference_slope": -0.05648803007143247,
+      "relative_slope_discrepancy_approx": 2.0282e-06,
+      "model_backward_error_eta": 0.00034678313003606376,
+      "feasible_alpha_max": 31.19209888713104,
+      "blocking_index": 832,
+      "delta_tr": 0.02,
+      "operator_evaluations": 2266,
+      "subproblem_seconds": 5.954772600001888
+    },
+    "diagnostic_trial": {
+      "alpha": 1.0,
+      "merit_after": 7.83014263387879e-05,
+      "merit_reduction_factor_approx": 360.94,
+      "merit_reduction_percent_approx": 99.723,
+      "mechanical_inf_after": 0.0014522021790945305,
+      "mechanical_reduction_factor_approx": 49.6,
+      "phase_stationarity_inf_after": 0.000607449242876068,
+      "phase_stationarity_increase_factor_approx": 7.48,
+      "projection_inf_after": 7.520919394296252e-05,
+      "rf2_after_kN": 3.984709968342964,
+      "reaction_change_relative_to_predictor_percent_approx": -21.13,
+      "committed": false,
+      "equilibrium_pass": false
+    },
+    "evidence_classification": "Numerical values directly corroborated against committed records; numerical execution and underlying state arrays remain REPORTED_ONLY.",
+    "interpretation": "The agreement between analytical and finite-difference slopes, negative directional derivative and substantial actual merit reduction justify testing repeated TR directions. The inexact TR subproblem is acceptable as a direction generator, not as evidence of converged equilibrium. Phase stationarity and projection deteriorated during the diagnostic trial and must recover during V8."
+  },
+  "evidence_gaps": [
+    "Exact donor and V5 predictor state hashes, mesh identity, boundary-condition arrays and committed-history arrays were not supplied in this handoff.",
+    "Raw residual vectors, Jacobian, active-set masks and direction vectors were not independently inspected or recomputed.",
+    "V7 reports an inexact TR subproblem with status 0 and optimality 0.21554049090481753. This is not a converged inner optimization certificate.",
+    "The selected model reports a decrease-alpha bound of approximately 0.10418 while the actual alpha=1 trial decreases the nonlinear merit substantially. The selected model's merit scaling and predicted-decrease interpretation require explicit reconciliation before using predicted-to-actual reduction ratios for radius adaptation.",
+    "The V7 trial fails the mechanical, phase stationarity and projection acceptance thresholds.",
+    "Actual trial feasibility violation, nodal irreversibility, committed-history preservation and energy/work consistency are not independently established.",
+    "No new crack-length, mesh-quality, damage-contour or physical propagation evidence is supplied.",
+    "The 21.13 percent reaction decrease is measured relative to an unequilibrated predictor. It must not be classified as a fixed-load remeshing continuity failure or as verified physical fracture softening."
+  ],
+  "decision_a": {
+    "decision": "APPROVE",
+    "operation_name": "CASE3_F1852_V8_BOUNDED_FULL_FORWARD_TR_SOLVE",
+    "authorization_type": "ONE_BOUNDED_LOCAL_NUMERICAL_EXPERIMENT",
+    "execution_envelope": {
+      "maximum_execution_attempts": 1,
+      "maximum_forward_increments": 1,
+      "donor_displacement_mm": 0.05025,
+      "target_displacement_mm": 0.0505,
+      "increment_mm": 0.00025,
+      "initial_state": "Exact immutable V5 predictor reconstructed from the authenticated committed 0.05025 mm checkpoint.",
+      "maximum_outer_iterations": 50,
+      "maximum_assemblies": 400,
+      "maximum_tr_calls": 50,
+      "maximum_operator_evaluations_per_tr_call": 4000,
+      "maximum_total_tr_operator_evaluations": 200000,
+      "maximum_walltime_seconds": 3600,
+      "maximum_new_pbs_submissions": 0,
+      "maximum_automatic_retries": 0,
+      "maximum_additional_remeshes": 0,
+      "execution_location": "Existing authorized local numerical solver environment only.",
+      "preserve_frozen_uel": true,
+      "preserve_protected_job_1424916": true,
+      "preserve_method_a": true,
+      "preserve_h15": true,
+      "preserve_committed_donor": true
+    },
+    "preflight": [
+      "Verify authenticated controller authority and exact donor, V5 predictor, mesh, solver implementation, material properties and boundary-condition hashes before execution.",
+      "Reconstruct the exact V5 predictor; do not resume from the uncommitted V7 diagnostic trial.",
+      "Verify residual definitions, scaling, projection convention and reaction-force units against the V7 implementation.",
+      "Confirm that the donor at 0.05025 mm has an existing accepted equilibrium and applicable fixed-load transfer evidence. If unavailable, block production acceptance and resolve the missing predecessor qualification before execution.",
+      "Verify all execution counters are enforced prospectively, including rejected line-search trials and failed TR calls.",
+      "Stop without execution if any mandatory provenance, authority or integrity gate fails."
+    ],
+    "solver_configuration": {
+      "method": "Iterated bound-constrained trust-region direction with actual nonlinear merit Armijo globalization.",
+      "delta_tr": 0.02,
+      "radius_policy": "FIXED_FOR_V8",
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-06,
+      "trf_tol": 1e-08,
+      "column_scaling_enabled": false,
+      "pdas_direction_enabled": false,
+      "alternative_solver_variants_enabled": false,
+      "armijo_c1": 0.0001,
+      "backtracking_factor": 0.5,
+      "maximum_line_search_trials_per_direction": 12,
+      "initial_alpha_rule": "min(1.0, feasible_alpha_max)",
+      "direction_validation": "Reassemble the current coupled residual and consistent Jacobian, validate finite entries, admissible direction, true negative directional merit slope and bound feasibility. Do not reuse the V7 direction at subsequent iterates.",
+      "armijo_condition": "M(x+alpha*p) <= M(x)+c1*alpha*D_M(x;p), using the actual nonlinear merit and unchanged normalization.",
+      "history_policy": "Every trial evaluates H=max(H_committed,psi_plus_trial) consistently with H15. Rejected trials and intermediate accepted nonlinear iterates must never advance the committed history floor.",
+      "model_prediction_policy": "Record predicted and actual decreases where consistently defined, but do not adapt delta_tr using an unverified model ratio during V8."
+    },
+    "acceptance_gates": {
+      "mechanical_residual_target": 1e-12,
+      "mechanical_residual_maximum": 1e-10,
+      "phase_stationarity_maximum": 1e-06,
+      "projection_residual_maximum": 1e-07,
+      "feasibility_violation_maximum": 1e-07,
+      "nodal_irreversibility_violation_maximum": 1e-07,
+      "fixed_load_reaction_continuity_maximum_percent": 5.0,
+      "fixed_load_gate_application": "Apply only to authenticated equilibrated states at identical prescribed load across a transfer or restart. Do not apply between the V5 predictor and forward equilibrium or between distinct prescribed displacements.",
+      "history_preservation": "Mandatory pointwise verification against the immutable committed history floor.",
+      "boundary_condition_consistency": "Mandatory.",
+      "energy_work_consistency": "Mandatory under existing qualified definitions and tolerances. Do not invent, weaken or retrospectively tune an energy threshold.",
+      "independent_terminal_reassembly": true,
+      "physical_crack_advancement": "Measure connected crack-front displacement, threshold-contour evolution, damage increment distribution and fracture-energy change. Distinguish diffuse damage accumulation from actual crack propagation.",
+      "commit_rule": "Commit a new accepted numerical state only after all applicable residual, feasibility, irreversibility, history, boundary-condition and energy/work gates pass. If meaningful crack advancement is absent, label the result FORWARD_EQUILIBRIUM_ONLY rather than a completed propagation demonstration."
+    },
+    "termination_rules": [
+      "Terminate immediately on nonfinite state, irrecoverable feasibility violation, history corruption, provenance mismatch or exhausted execution budget.",
+      "Terminate if a validated descent direction cannot be generated or all bounded Armijo trials fail.",
+      "Do not switch solver families, change tolerances, reduce the physical load increment, introduce viscosity, modify material parameters or change degradation physics within this authorization.",
+      "Do not automatically restart, cut back or launch a second experiment.",
+      "On failure preserve the original donor and all diagnostics. Save intermediate states only as explicitly unaccepted diagnostic artifacts.",
+      "A solver exit code, merit decrease or small mechanical residual alone cannot produce a PASS."
+    ],
+    "required_outputs": [
+      "Commit-pinned V8 implementation, configuration and numerical result records.",
+      "Donor and initial-state identity with complete SHA256 provenance.",
+      "Per-iteration mechanical, phase, projection, feasibility and combined residual histories.",
+      "Per-direction descent validation, model backward error, operator counts, active-set changes and accepted or rejected alpha values.",
+      "Separate committed-history-floor and trial-history audits.",
+      "Reaction-force history with predictor, equilibrated donor and candidate forward state clearly distinguished.",
+      "Elastic energy, fracture energy, external work, energy-balance residual and existing tolerance definitions.",
+      "Minimum and maximum phase field, minimum nodal damage increment and count of irreversible-bound violations.",
+      "Matched-coordinate crack-front and damage comparisons with documented contour thresholds.",
+      "Actual element and DOF counts, solver walltime, CPU time, memory where measured and complete execution counters.",
+      "Final classification of PASS, FORWARD_EQUILIBRIUM_ONLY, FAIL or BLOCKED with precise supporting evidence.",
+      "Fresh independent-review handoff containing authentic artifact paths, hashes and commit identity."
+    ]
+  },
+  "reviewer_decisions_and_limitations": [
+    "Retain the V7 fixed trust-region radius rather than introduce an unqualified adaptive-radius controller.",
+    "Specify Armijo c1=1e-4, backtracking factor 0.5 and at most 12 line-search trials per direction as additional bounded numerical controls.",
+    "Explicitly cap internal operator work because 50 TR calls alone do not bound the cost of iterative subproblem solves.",
+    "Restrict the experiment to one local attempt with zero PBS submissions; the removed historical cumulative PBS cap does not allocate resources to this operation.",
+    "Do not treat the unequilibrated predictor reaction as a physical force-continuity reference.",
+    "The review verifies repository records and current canonical policy hashes, not independently reproduced numerical results.",
+    "The approved experiment addresses forward convergence only. Historical Case 3 fixed-load force discontinuities remain unresolved."
+  ],
+  "instruction": "CONTINUE with the single bounded V8 trust-region forward solve after mandatory preflight. Prioritize actual equilibrium and physical consistency over further isolated direction qualification. Preserve all existing acceptance thresholds and committed states.",
+  "next_instruction_to_antigravity": "Execute CASE3_F1852_V8_BOUNDED_FULL_FORWARD_TR_SOLVE exactly once using the authenticated 0.05025 mm donor and exact V5 predictor at the 0.0505 mm target. Keep delta_tr=0.02 fixed and enforce validated descent, bound feasibility, immutable committed history and actual nonlinear Armijo acceptance at every iteration. Enforce outer<=50, assemblies<=400, TR calls<=50, operator evaluations<=4000 per TR call and <=200000 total, walltime<=3600 seconds, PBS=0 and automatic retries=0. Seek mechanical residual <=1e-12 with acceptance ceiling 1e-10, phase stationarity<=1e-6, projection<=1e-7 and feasibility<=1e-7. Independently reassemble any candidate terminal state and audit irreversibility, history, energy/work consistency and crack advancement before acceptance. Publish the complete result and request independent review. If provenance or authority fails, report BLOCKED without running. If numerical convergence fails, preserve diagnostics and donor state without committing an unaccepted solution. Do not initiate V9, further remeshing or another load increment under this envelope.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether repeated validated bound-constrained trust-region directions converge to a physically admissible equilibrium at 0.0505 mm while preserving committed history and nodal damage irreversibility.",
+    "expected_numerical_result": "One bounded forward solve with independently auditable residuals, reaction force, feasibility, history preservation, energy/work consistency and measured crack evolution, or a precisely documented failure.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
