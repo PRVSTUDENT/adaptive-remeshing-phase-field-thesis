@@ -1,0 +1,57 @@
+{
+ "record": "ENERGY_CLOSURE_AUDIT",
+ "executor_model": "muse-ember-1.1",
+ "custody": {
+  "T2_state": true,
+  "receiver_state": true,
+  "receiver_mesh": true,
+  "V3_state": true,
+  "forward_start_v2": true
+ },
+ "custody_pass": true,
+ "energies": {
+  "T2_donor": {
+   "E_el_kNmm": 0.09752199593221612,
+   "E_fr_kNmm": 0.0020493500056385948,
+   "E_ref_kNmm": 0.09957134593785472
+  },
+  "receiver_final": {
+   "E_el_kNmm": 0.09719819259731957,
+   "E_fr_kNmm": 0.002096802606911137,
+   "E_ref_kNmm": 0.09929499520423071
+  },
+  "V3": {
+   "E_el_kNmm": 0.09810928611243046,
+   "E_fr_kNmm": 0.0021610470864861482,
+   "E_ref_kNmm": 0.10027033319891661
+  }
+ },
+ "totals": {
+  "T2": 0.09957134593785472,
+  "receiver": 0.09929499520423071,
+  "V3": 0.10027033319891661
+ },
+ "fixed_load": {
+  "dE": -0.0002763507336240034,
+  "pct": -0.2775404219166443,
+  "force_rel_pct": -0.3320310785288383
+ },
+ "forward_receiver_to_V3": {
+  "du_mm": 0.0002499992549419433,
+  "W_trapezoidal_kNmm": 0.0009740939537667916,
+  "dE_kNmm": 0.0009753379946858959,
+  "gap_kNmm": 1.244040919104331e-06,
+  "gap_rel_pct_of_work": 0.12771262097394842,
+  "note": "endpoint trapezoidal estimate only; not an exact work integral; no threshold invented"
+ },
+ "components": {
+  "custody": "PASS",
+  "fixed_load_force": "PASS",
+  "fixed_load_energy_change_pct": -0.2775404219166443,
+  "forward_energy_work": "CONSISTENT_ESTIMATE_NOT_PASS (gap rel % above; exact integral unavailable)",
+  "history_chain": "PASS_V3_vs_forwardstart (verified prior audit) + forward-start custody in this audit",
+  "front_uncertainty": "centroid metric advance 0.027792mm vs min elem 0.0439mm -> BELOW local resolution; NOT qualified propagation"
+ },
+ "front_local_h_min_mm": 0.08596281698499235,
+ "front_local_h_median_mm": 0.10011291820802334
+}
