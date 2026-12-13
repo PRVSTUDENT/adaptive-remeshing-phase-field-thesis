@@ -662,6 +662,21 @@ def test_OP053R10_schur_matches_dense():
         assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
 
 
+def test_OP053R10_semismooth_and_staggered_flags_descent():
+    # HPC variants (Decision A CBB85C3A): semismooth/staggered flags must
+    # produce finite feasible validator-descent directions on the fixture.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    lam0 = np.array([0.0, 0.0, -0.9, 0.9, 0.0])
+    for kw in (dict(semismooth_newton=True), dict(pdas_direction=True, staggered_accel=True)):
+        p, dg = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                                  lo, up, fixed, 5.0, descent_safeguard=True,
+                                  safeguard_z=d + lam0, pdas_lam=lam0, **kw)
+        assert np.all(np.isfinite(p))
+        assert dg['pdas_direction']['applied'] is True
+        vd = validate_trust_region_direction(p, F, J, d + lam0, lo, up, fixed, d)
+        assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
+
+
 def test_OP053R10_pdas_rejects_invalid_inputs():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     with pytest.raises(ValueError):

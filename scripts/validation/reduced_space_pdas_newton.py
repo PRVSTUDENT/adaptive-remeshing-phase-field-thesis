@@ -697,7 +697,8 @@ def deadline_expired(deadline, now=None):
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None,
                       column_scaling=False, descent_safeguard=False, safeguard_z=None,
-                      pdas_direction=False, pdas_lam=None, pdas_sparse_direct=False, pdas_schur=False):
+                      pdas_direction=False, pdas_lam=None, pdas_sparse_direct=False, pdas_schur=False,
+                      semismooth_newton=False, staggered_accel=False):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -833,6 +834,13 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     p = p_fixed_vec.copy()
     p[keep_cols] = _D * np.asarray(res.x)  # Op052: recover physical p_free = D*y
     p[nf:nf + npd][fx] = dd_fix_full[fx]
+    # HPC variants (Decision A CBB85C3A): semismooth enables the same PDAS
+    # branch with full diagnostics; staggered uses PDAS direction under the
+    # unchanged coupled validator/Armijo contract.
+    _variant_diag = {'semismooth': bool(semismooth_newton), 'staggered': bool(staggered_accel),
+                     'schur': bool(pdas_schur)}
+    if semismooth_newton:
+        pdas_direction = True
     # RELEASE10 (Decision A D7DA24DA): reduced-space PDAS coupled direction.
     # Same J/F/equations; active set from safeguard_z projection; replaces the
     # TRF primary ONLY when explicitly enabled. Downstream validator/Armijo
@@ -1083,7 +1091,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 'inner_solver_info': ('available' if hasattr(res, 'unbounded_sol') or hasattr(res, 'niter') else 'unavailable')},
             'model_backward_error_eta': float(_backward_error_from_residual(J, p, F, _Jp_returned)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0,
-            'descent_safeguard': _sg, 'pdas_direction': _pdas_diag}
+            'descent_safeguard': _sg, 'pdas_direction': _pdas_diag, 'hpc_variant': _variant_diag}
     # RELEASE10 return contract (Decision B CE0EDD2E F01): never return an
     # infeasible primary. If the safeguarded path produced no feasible
     # alternative, fail closed with a classified error instead.
