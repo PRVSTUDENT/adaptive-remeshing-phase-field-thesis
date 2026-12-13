@@ -1,0 +1,65 @@
+{
+ "batch_name": "M1_C22_V2_F010_BATCH",
+ "adapter": "mode1-qualified-batch-v2",
+ "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+ "scientific_scope": "MODE1",
+ "technical_stage": "CASE3_METHOD_C_N2",
+ "execution_boundary_classification": "BOUNDED_PARALLEL_FACTORIAL_HOLD_STEPS",
+ "automatic_retry": false,
+ "max_submissions": 2,
+ "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_323_c22_factorial_v2",
+ "historical_cumulative_pbs_submissions": 154,
+ "files": {
+  "PK_C22_V2_F010.inp": "c1f2676e49acff0614476d3f59b590c6e54d3ae73fed64f2aa456542759d8ff2",
+  "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+  "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+  "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+  "submit_M1_C22_V2_F010_DC.pbs": "963d4360d7e0ceeacaf51efe870117d9f5cd41caa57fbb983b93ed29de8a67d7",
+  "submit_M1_C22_V2_F010.pbs": "839be06f1d44f757a7d8d84b118313c8b51ed1640c23ec6b452a87a10c082380"
+ },
+ "jobs": [
+  {
+   "id": "M1_C22_V2_F010_DC",
+   "job_kind": "DATACHECK_BOOTSTRAP",
+   "purpose": "C22 V2 factorial F010 datacheck (1 CPU, 16 GB, 1 h)",
+   "input": "PK_C22_V2_F010.inp",
+   "user_subroutine": "f42_mixed_uel.for",
+   "pbs": "submit_M1_C22_V2_F010_DC.pbs",
+   "datacheck": "PK_C22_V2_F010_DC.dat",
+   "cpus": 1,
+   "memory_gb": 16,
+   "walltime_hours": 1,
+   "queue": "entry_imfdfkmq",
+   "execution": "single-rank serial",
+   "max_submissions": 1,
+   "depends_on": [],
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_323_c22_factorial_v2/submit_M1_C22_V2_F010_DC.pbs\"",
+   "command_sha256": "b89ce31f024f090692f249198855f172e2d51c51d5e2204cc5b9c70e491e75c9"
+  },
+  {
+   "id": "M1_C22_V2_F010",
+   "job_kind": "SOLVE",
+   "purpose": "C22 V2 factorial F010 hold solve (1 CPU, 16 GB, 2 h)",
+   "depends_on": [
+    "M1_C22_V2_F010_DC"
+   ],
+   "input": "PK_C22_V2_F010.inp",
+   "user_subroutine": "f42_mixed_uel.for",
+   "pbs": "submit_M1_C22_V2_F010.pbs",
+   "datacheck": "PK_C22_V2_F010_DC.dat",
+   "cpus": 1,
+   "memory_gb": 16,
+   "walltime_hours": 2,
+   "queue": "entry_imfdfkmq",
+   "execution": "single-rank serial",
+   "max_submissions": 1,
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_323_c22_factorial_v2/submit_M1_C22_V2_F010.pbs\"",
+   "command_sha256": "737ead3e889e410c85de00bc7f0665336cd4c5ac3f4ef6acedd5eed91ddcbd53"
+  }
+ ],
+ "hypothesis": "C22 V2 factorial F010: H1(donor u init)=0 H2Exactly(donor d init)=1 H3(tri-correct history)=0. Frozen CE8D, exact donor U2=0.27179256081581116.",
+ "acceptance": "DC PASS banner then SOLVE hold; RF2 vs 0.4573776125907898 within \u00b15% + mech<=1e-10 diagnostic.",
+ "submission_authorized": true,
+ "datacheck_authorized": true,
+ "solve_authorized": true
+}

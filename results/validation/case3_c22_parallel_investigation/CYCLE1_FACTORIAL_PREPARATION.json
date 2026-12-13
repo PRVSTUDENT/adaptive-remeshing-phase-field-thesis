@@ -1,0 +1,17 @@
+{
+  "record": "CYCLE1_FACTORIAL_PREPARATION_V1 (offline only, no HPC this cycle)",
+  "checkpoint": {
+    "path": "results/validation/case3_t3_v8_best_state.npz",
+    "sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+    "sweep": 16, "phase_residual": 2.7783972316069793e-06, "mech": 4.8134239649666455e-15,
+    "rf2_kN": 3.9337989426511575, "target_u2_mm": 0.0505,
+    "note": "Best-phase iterate preserved by V8 transactional checkpointing; terminal NPZ (5437CE90...) is last-sweep state, distinct."
+  },
+  "proposed_factors": {
+    "S1_history_floor": "committed H1 floor vs trial-ratcheted H during continuation sweeps",
+    "S2_active_set": "strict PDAS branch vs tolerance-aware exact-switch handling (V6 degeneracy lesson)",
+    "S3_coupling": "staggered fresh-Kuu vs coupled PDAS with mech-restored trials",
+    "design": "2^3=8 configs at matched U2=0.0505 from sweep16 checkpoint (same physical target; load-target variants excluded to avoid confounding solver vs load effects)"
+  },
+  "status": "PREPARED_FOR_AUTHORIZATION - no HPC jobs created this cycle; deck/state generation follows V2 authorization pattern (DC+SOLVE serial jobs, frozen CE8D for Abaqus variants or Python coupled variants per factor definition at execution design)."
+}
