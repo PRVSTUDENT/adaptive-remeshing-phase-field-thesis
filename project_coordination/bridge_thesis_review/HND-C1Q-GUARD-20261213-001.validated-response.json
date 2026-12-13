@@ -1,0 +1,416 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "reviewer_model": "GPT-6.2",
+  "author": "command-code",
+  "author_model": "muse-ember-1.1",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-C1Q-GUARD-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "review_type": "DECISION_A_CLARIFICATION_GUARD_REFERENCE",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "rationale": "Select interpretation B. Irreversibility must reference the last physically committed load state, not an intermediate nonlinear iteration or best-residual checkpoint within the same uncompleted load increment. Independent inspection of the V8 implementation confirms that the damage lower bound is the T2 damage field and that sweep16 is saved as a best-residual checkpoint. Its phase-field stationarity residual remains above the qualification threshold. Treating every accepted nonlinear sweep as a new irreversible physical state would change the constrained problem and can artificially lock damage. The first C1Q attempts therefore stopped because of an inconsistent guard reference rather than a demonstrated violation of the original physical irreversibility constraint. However, independent source inspection also revealed a separate critical defect in the proposed COUPLED implementation: its linear-system right-hand side does not match the assembled three-block Jacobian, and the resulting exception is silently suppressed. Correct these specific implementation defects before consuming the newly authorized runs.",
+  "review_summary": {
+    "A_irreversibility_reference": {
+      "decision": "APPROVE",
+      "selected_option": "B",
+      "classification": "COMMITTED_LOAD_STATE_LOWER_BOUND",
+      "mathematical_definition": {
+        "physical_increment_constraint": "d_committed_previous_load <= d_current <= 1",
+        "committed_damage_reference": "lb = d_T2",
+        "current_nonlinear_initial_guess": "d_checkpoint = V8 sweep16",
+        "minimum_permitted_damage_change": -1e-07,
+        "committed_history_reference": "Authenticated T2 hq and ht history floors."
+      },
+      "important_distinction": [
+        "A physically accepted load increment and an accepted nonlinear iteration are not equivalent.",
+        "The V8 best-residual sweep16 checkpoint is an intermediate approximation to the solution at displacement 0.0505 mm.",
+        "Its reported phase stationarity residual of 2.7783972316069793e-6 exceeds the required 1e-6 tolerance.",
+        "Provided that sweep16 has not subsequently been committed as a physical load state, its damage field must not replace the T2 irreversibility floor.",
+        "A nonlinear iteration may decrease damage relative to an earlier nonlinear iterate while remaining physically admissible relative to the previous committed load state.",
+        "After the current physical load increment is fully qualified and committed, its accepted damage and updated committed history become the floors for the subsequent physical increment."
+      ],
+      "mandatory_guard": {
+        "damage_irreversibility": "min(d_candidate[pidx] - lb[pidx]) >= -1e-7",
+        "upper_bound": "max(d_candidate[pidx] - 1.0) <= 1e-7",
+        "lower_bound_feasibility": "max(lb[pidx] - d_candidate[pidx]) <= 1e-7",
+        "finite_values": "All candidate displacement, damage, multiplier and history arrays must be finite.",
+        "history_floor": "Every evaluated trial history must remain greater than or equal to the corresponding authenticated T2 committed history floor, within the established numerical comparison tolerance."
+      },
+      "diagnostic_metrics": [
+        "Minimum damage change relative to T2 committed damage.",
+        "Minimum damage change relative to the sweep16 checkpoint.",
+        "Number of nodes decreasing relative to T2 beyond tolerance.",
+        "Number of nodes decreasing relative to sweep16 beyond tolerance.",
+        "Maximum upper-bound and lower-bound violations.",
+        "Active-set changes relative to the initial checkpoint."
+      ],
+      "qualification": "Decreases relative to sweep16 must remain visible in the diagnostic output but must not be classified as physical healing unless sweep16 was actually committed as a physical state.",
+      "precondition": "Verify that T2 remains the last physically committed load state and that no later authenticated physical commitment superseded it. If this condition is false, option B does not apply; preserve the actual committed state and report the discrepancy."
+    },
+    "B_previous_C1Q_attempts": {
+      "decision": "APPROVE",
+      "classification": "PRESERVE_NEGATIVE_RECORD_RECLASSIFY_FAILURE_MECHANISM",
+      "initial_checkpoint": {
+        "path": "results/validation/case3_t3_v8_best_state.npz",
+        "sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+        "target_displacement_mm": 0.0505,
+        "mechanical_residual": 4.8134239649666455e-15,
+        "phase_stationarity_residual": 2.7783972316069793e-06,
+        "projection_residual": 1.9058508078969306e-18,
+        "reaction_force_kn": 3.9337989426511575
+      },
+      "previous_attempts": [
+        {
+          "variant": "C1Q_BASELINE",
+          "original_status": "FAIL_IRREVERSIBILITY",
+          "revised_interpretation": "TERMINATED_BY_INCONSISTENT_CHECKPOINT_RELATIVE_GUARD",
+          "assemblies_consumed": 2,
+          "linear_solves_reported": 3,
+          "accepted_new_sweeps": 0
+        },
+        {
+          "variant": "C1Q_COUPLED_ACTIVESET",
+          "original_status": "FAIL_IRREVERSIBILITY",
+          "revised_interpretation": "TERMINATED_BY_INCONSISTENT_CHECKPOINT_RELATIVE_GUARD_BEFORE_COUPLED_CORRECTION",
+          "assemblies_consumed": 2,
+          "linear_solves_reported": 3,
+          "accepted_new_sweeps": 0
+        }
+      ],
+      "interpretation": [
+        "The initial mechanical residual is already approximately 208 times smaller than the target of 1e-12.",
+        "The phase-field stationarity residual remains approximately 2.78 times above the required tolerance.",
+        "Approximately 64.0 percent additional reduction in the phase residual is required.",
+        "Neither previous run produced a new accepted numerical state.",
+        "The existing records do not demonstrate physical healing relative to the actual committed T2 floor.",
+        "The existing records also do not demonstrate successful coupled convergence.",
+        "Preserve the original result files. Publish the revised interpretation in an append-only clarification record."
+      ]
+    },
+    "C_critical_new_source_findings": {
+      "decision": "APPROVE",
+      "classification": "TARGETED_IMPLEMENTATION_CORRECTIONS_REQUIRED",
+      "findings": [
+        {
+          "id": "C1Q_FIX_01",
+          "severity": "CRITICAL",
+          "source": "scripts/validation/case3_c1q_resume.py",
+          "finding": "Both variants reject a QP candidate when min(d_cand[pidx]-d0[pidx]) is less than -1e-7, although the QP itself uses the stored T2 lower bound.",
+          "required_correction": "Replace the rejection reference with the authenticated committed lower-bound field. Preserve the checkpoint-relative change as a diagnostic metric."
+        },
+        {
+          "id": "C1Q_FIX_02",
+          "severity": "CRITICAL",
+          "source": "scripts/validation/case3_c1q_resume.py and scripts/validation/generate_1427139_forensics_and_figure.py",
+          "finding": "The monolithic assembler returns F and J for three unknown blocks: free displacement, phase field and phase multiplier. Therefore J has dimension nf+2*npd. The current COUPLED branch constructs an incomplete right-hand side from Ru and Rdlam, or only Ru[free]. This is dimensionally inconsistent with the actual Jacobian.",
+          "required_correction": "Use the actual assembled full residual F with the matching Jacobian J, or use the existing qualified reduced-space active-set formulation with mathematically consistent block elimination. Do not solve an incomplete residual system."
+        },
+        {
+          "id": "C1Q_FIX_03",
+          "severity": "CRITICAL",
+          "source": "scripts/validation/case3_c1q_resume.py",
+          "finding": "The COUPLED branch catches all exceptions from its coupled linear solve and silently continues. Consequently, it can behave effectively as the baseline while being labelled as a coupled active-set method.",
+          "required_correction": "Remove silent exception suppression. Record attempted coupled corrections, matrix and residual dimensions, solver outcome, nonfinite results, accepted or rejected corrections, and the reason for rejection. If the coupled correction cannot be implemented and qualified within the existing formulation, classify that variant as BLOCKED_UNQUALIFIED_COUPLED_IMPLEMENTATION."
+        },
+        {
+          "id": "C1Q_FIX_04",
+          "severity": "HIGH",
+          "source": "scripts/validation/case3_c1q_resume.py",
+          "finding": "The existing COUPLED branch proposes a QP damage candidate but applies only the displacement component of a nominal coupled Newton correction evaluated at the preceding state. This is not sufficient evidence of a genuine consistent coupled active-set correction.",
+          "required_correction": "Use the QP candidate as a predictor only. Reassemble at the actual predictor state before computing a qualified coupled correction. Apply consistent displacement, phase and multiplier updates through the existing active-set method, with bound-preserving globalization and mechanical restoration where applicable."
+        },
+        {
+          "id": "C1Q_FIX_05",
+          "severity": "HIGH",
+          "source": "scripts/validation/case3_c1q_resume.py",
+          "finding": "The sweep-final projection residual phi is obtained from an assembly with zero multipliers, before the new KKT multipliers are assigned.",
+          "required_correction": "Recompute all final residual blocks using the same actual displacement, damage and multiplier state. Do not combine mechanical and phase residuals from one state with a projection residual from another."
+        },
+        {
+          "id": "C1Q_FIX_06",
+          "severity": "HIGH",
+          "source": "scripts/validation/case3_c1q_resume.py",
+          "finding": "The multiplier reconstruction independently applies lower-bound and upper-bound formulas. At nodes fixed by coincident lower and upper bounds, the second assignment can overwrite a valid first assignment.",
+          "required_correction": "Handle fixed damage nodes explicitly. For a fixed phase DOF, enforce the prescribed damage and use the mathematically consistent multiplier required by the stationarity equation. Verify sign conventions against the existing assembler."
+        },
+        {
+          "id": "C1Q_FIX_07",
+          "severity": "HIGH",
+          "source": "scripts/validation/case3_c1q_resume.py and scripts/validation/case3_t1_direct_kdd_recovery.py",
+          "finding": "The QP solver performs internal sparse linear solves and line-search evaluations before returning counters to the outer driver. Outer-loop budget checks alone do not guarantee that the operation stops before the authorized linear-solve limit is exceeded.",
+          "required_correction": "Enforce remaining solve and walltime budgets before each internal linear solve and applicable trial evaluation. Count failed as well as successful linear-solve attempts. Do not reset counters between sweeps."
+        },
+        {
+          "id": "C1Q_FIX_08",
+          "severity": "HIGH",
+          "source": "scripts/validation/case3_c1q_resume.py",
+          "finding": "The current PASS condition checks only mechanical, phase and projection residuals. The script does not independently establish all required physical acceptance metrics.",
+          "required_correction": "Separate NUMERICAL_RESIDUAL_PASS from FULL_PHYSICAL_QUALIFICATION_PASS. Explicitly evaluate actual box feasibility, physical irreversibility, committed-history preservation, boundary consistency, authentic force comparison and available energy/work evidence."
+        }
+      ],
+      "amendment_scope": [
+        "Correct the guard reference.",
+        "Correct residual and Jacobian consistency.",
+        "Restore the previously intended qualified coupled active-set implementation.",
+        "Correct multiplier treatment and final-state residual evaluation.",
+        "Enforce the existing operation budgets inside the QP and coupled correction routines.",
+        "Add necessary diagnostic reporting and immutable result filenames.",
+        "Perform small synthetic algebraic tests of these specific corrections."
+      ],
+      "not_authorized": [
+        "Changing the physical material parameters.",
+        "Changing the displacement target.",
+        "Changing the authenticated T2 committed history or damage floors.",
+        "Changing the established residual normalization to obtain a pass.",
+        "Relaxing the physical irreversibility threshold.",
+        "Modifying the frozen Abaqus UEL.",
+        "Introducing an unrelated continuation algorithm.",
+        "Artificially fixing all damage at the sweep16 checkpoint."
+      ]
+    },
+    "D_fresh_bounded_execution_authority": {
+      "decision": "APPROVE",
+      "operation_id": "CASE3_CYCLE1_CONSTRAINED_CONTINUATION_GUARD_CORRECTED_V2",
+      "authorization_status": "ACTIVATED_SUBJECT_TO_TARGETED_TECHNICAL_PREFLIGHT",
+      "authorized_variants": [
+        {
+          "id": "C1Q_BASELINE_GUARD_B_V2",
+          "priority": 1,
+          "description": "Resume the authentic V8 sweep16 checkpoint using the existing staggered QP and mechanical restoration algorithm with the correct T2 irreversibility guard.",
+          "maximum_runs": 1
+        },
+        {
+          "id": "C1Q_COUPLED_ACTIVESET_GUARD_B_V2",
+          "priority": 2,
+          "description": "Resume the identical checkpoint with the same committed floors and a genuinely qualified coupled active-set correction.",
+          "maximum_runs": 1,
+          "additional_precondition": "The dimensional inconsistency, silent exception suppression and inconsistent state-update defects must be corrected and validated before the run."
+        }
+      ],
+      "per_variant_limits": {
+        "maximum_local_equilibrium_continuation_runs": 1,
+        "maximum_nonlinear_outer_iterations_or_sweeps": 20,
+        "maximum_residual_or_tangent_assembly_evaluations": 100,
+        "maximum_linear_system_solve_attempts": 100,
+        "maximum_walltime_seconds": 1800,
+        "maximum_requested_memory_gb": 16,
+        "maximum_simultaneous_workers": 1,
+        "automatic_retries": 0
+      },
+      "aggregate_new_execution_limits": {
+        "maximum_local_continuation_runs": 2,
+        "maximum_nonlinear_outer_iterations_or_sweeps": 40,
+        "maximum_assembly_evaluations": 200,
+        "maximum_linear_system_solve_attempts": 200,
+        "maximum_aggregate_walltime_seconds": 3600,
+        "maximum_concurrent_variants": 1,
+        "new_PBS_submissions": 0,
+        "new_Abaqus_datachecks": 0,
+        "new_Abaqus_solver_runs": 0,
+        "new_ODB_extraction_runs": 0,
+        "new_mesh_transitions": 0,
+        "new_forward_load_increments": 0,
+        "new_Cycle22_numerical_runs": 0,
+        "frozen_UEL_modifications": 0,
+        "protected_job_1424916_modifications": 0,
+        "licence_gate_changes": 0
+      },
+      "historical_accounting": {
+        "previous_continuation_runs": 2,
+        "previous_assemblies_reported": 4,
+        "previous_linear_solves_reported": 6,
+        "previous_runs_remain_consumed": true,
+        "new_runs_are_distinct_operation_identities": true,
+        "historical_result_overwrite": false
+      },
+      "execution_order": [
+        "Validate the current bridge response using the existing authenticated mechanism.",
+        "Verify that T2 is the last physically committed load state.",
+        "Rehash the checkpoint and its stored committed floors.",
+        "Implement and test the targeted guard and residual corrections.",
+        "Register separate immutable manifests and result paths for the two new variants.",
+        "Execute the qualified BASELINE configuration first.",
+        "If BASELINE satisfies all physical qualification gates, omit the second configuration unless a specific remaining scientific question justifies it.",
+        "If BASELINE does not qualify, execute COUPLED only after its implementation is genuinely qualified.",
+        "Preserve every failed, blocked or incomplete result.",
+        "Publish one combined numerical handoff."
+      ],
+      "additional_general_readiness_review_required": false,
+      "blocker_isolation": "The baseline does not need to be delayed by an unresolved coupled implementation defect. Correct and execute the valid baseline independently. Do not consume the coupled run merely to demonstrate a known dimension mismatch."
+    },
+    "E_acceptance_criteria": {
+      "mechanical_residual_target": 1e-12,
+      "mechanical_residual_upper_limit": 1e-10,
+      "phase_field_stationarity_upper_limit": 1e-06,
+      "feasibility_upper_limit": 1e-07,
+      "damage_irreversibility_reference": "Authenticated T2 physically committed damage field.",
+      "minimum_permitted_damage_change": -1e-07,
+      "history_irreversibility_reference": "Authenticated T2 committed GP history floors.",
+      "force_continuity_limit": 0.05,
+      "force_reference_rule": "Use an authenticated same-physical-load donor for a transfer-continuity claim. Do not compare reaction forces at different prescribed displacements as though they constituted a transfer discontinuity.",
+      "checkpoint_force_comparison": "Report deviation relative to the V8 checkpoint force of 3.9337989426511575 kN as a diagnostic of continued equilibration, not automatically as a qualified transfer-continuity measurement.",
+      "energy_work_consistency": "Mandatory for full physical qualification, with the correct reference state and the actual hybrid or independent algorithmic formulation.",
+      "strict_phase_stationarity_1e-10_required": false,
+      "missing_evidence": "MISSING_NOT_PASS",
+      "important_requirement": "Compute all terminal residuals and physical metrics from the same accepted final state."
+    },
+    "F_required_outputs": {
+      "files": [
+        "C1Q_GUARD_REFERENCE_CORRECTION.json",
+        "C1Q_GUARD_B_V2_IMPLEMENTATION_AUDIT.json",
+        "C1Q_GUARD_B_V2_RESULTS.json",
+        "Separate per-variant immutable execution manifests.",
+        "Separate per-variant iteration histories and terminal state NPZ files.",
+        "Mechanical and phase-field residual convergence plots.",
+        "Actual mesh and damage plots.",
+        "Signed damage-change plots relative to both T2 and sweep16.",
+        "Force and energy comparison tables."
+      ],
+      "per_sweep_metrics": [
+        "Mechanical residual infinity norm.",
+        "Raw phase-field residual infinity norm.",
+        "Constrained phase stationarity residual infinity norm.",
+        "Projection or complementarity residual.",
+        "Actual lower-bound and upper-bound feasibility violations.",
+        "Minimum damage change relative to T2.",
+        "Minimum damage change relative to sweep16.",
+        "Active lower-bound, upper-bound, fixed and free damage-node counts.",
+        "QP optimality residual.",
+        "Coupled correction attempted, accepted or rejected.",
+        "Committed-history-floor comparison.",
+        "Reaction force.",
+        "Elastic, fracture and total energy where evaluated.",
+        "Cumulative assemblies, linear-solve attempts and elapsed walltime."
+      ],
+      "terminal_state_requirements": [
+        "Authentic checkpoint and source hashes.",
+        "Exact accepted displacement, damage and multiplier arrays.",
+        "Unchanged T2 committed floors.",
+        "Actual updated trial history arrays reconstructed consistently from the accepted state.",
+        "A separate record identifying whether physical commitment has been authorized and performed.",
+        "Per-gate PASS, FAIL or MISSING classification.",
+        "No artificial damage or history commitment at an intermediate nonlinear sweep."
+      ]
+    },
+    "G_next_scientific_continuation": {
+      "decision": "APPROVE",
+      "branches": [
+        {
+          "condition": "The corrected baseline or qualified coupled variant satisfies all physical gates.",
+          "next_direction": "Immediately prepare a bounded genuine F1852 adaptive mesh transition and fixed-load state-transfer proposal. Preserve the qualified state as the donor. Do not launch that new operation under the current execution envelope."
+        },
+        {
+          "condition": "The phase residual decreases below 1e-6 but another physical gate is missing or fails.",
+          "next_direction": "Classify the result as numerical convergence with incomplete physical qualification. Resolve the specific remaining gate rather than repeating the entire continuation campaign."
+        },
+        {
+          "condition": "The corrected baseline plateaus above 1e-6 and the coupled variant is qualified.",
+          "next_direction": "Use the single authorized coupled run to investigate the remaining displacement-phase coupling and active-set limitations."
+        },
+        {
+          "condition": "Both corrected configurations fail within their budgets.",
+          "next_direction": "Preserve their best states and identify the remaining residual-support nodes, history branch changes and active-set behavior. Propose a narrowly targeted correction rather than an arbitrary factorial campaign."
+        }
+      ],
+      "Cycle22_status": "PARKED_UNRESOLVED",
+      "Method_A_status": "PRESERVE_UNCHANGED",
+      "PAD_development_status": "PARKED",
+      "research_priority": "Achieve a physically defensible earlier-load adaptive remesh-and-continue demonstration."
+    }
+  },
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "dc64ce5f8b03df7f792c4b8fc4dc211d8da6894a",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/dc64ce5f8b03df7f792c4b8fc4dc211d8da6894a",
+      "finding": "Retrieved the commit and inspected the committed BASELINE, COUPLED and combined C1Q result records. Both runs terminated before accepting a new sweep."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/case3_t3_v8_half_increment.py",
+      "finding": "The source sets floors['lb'] to d_T2, applies its damage-change guard relative to d_T2, and saves the best phase-residual checkpoint with the original damage and history floors. This supports interpretation B, subject to confirming that no subsequent physical commitment occurred."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/case3_c1q_resume.py",
+      "finding": "Both variants compare their QP damage candidate against d0 from the sweep16 checkpoint rather than the stored committed lower bound. The inspected COUPLED branch also constructs an inconsistent linear-system right-hand side and silently suppresses exceptions."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "finding": "The monolithic assembler constructs the full residual from free mechanical residual, phase stationarity residual and projection residual. Its Jacobian contains displacement, phase and multiplier blocks, confirming that the current coupled correction right-hand side is dimensionally incomplete."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/case3_t1_direct_kdd_recovery.py",
+      "finding": "The direct active-set QP applies explicit lower and upper damage bounds but performs internal sparse solves before the outer driver receives the updated counters. Strict remaining-budget enforcement requires an internal check."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/reduced_space_pdas_newton.py",
+      "finding": "The existing residual classifier separates mechanical, phase stationarity, projection and combined residuals. The corrected final-state evaluation should preserve these definitions."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "The checkpoint binary rehash, 4968 active lower-bound nodes, maximum checkpoint-to-floor damage gap of 0.0743, actual candidate damage reductions and exact numerical execution counters have not been independently reproduced."
+    },
+    {
+      "classification": "INFERRED",
+      "finding": "The first C1Q failures are consistent with an incorrectly strengthened checkpoint-relative guard rather than an established violation of the original committed-state irreversibility constraint. Correcting the guard removes this specific algorithmic blocker but does not guarantee numerical convergence."
+    }
+  ],
+  "gaps": [
+    "The authentic checkpoint and T2 committed-state binary arrays were not independently rehashed by this reviewer.",
+    "Physical commitment status must be verified before applying the selected guard semantics.",
+    "The actual first rejected QP candidate has not been independently inspected.",
+    "Its minimum damage change relative to the T2 floor was not published in the first C1Q result records.",
+    "No genuine coupled correction was reached by either previous run.",
+    "The currently published coupled implementation contains a confirmed dimensional inconsistency and silent failure handling.",
+    "Terminal residual consistency, explicit damage feasibility and complete history audits require correction.",
+    "Authentic same-load force-continuity and energy/work qualification remain outstanding.",
+    "No new Cycle1 equilibrium has yet been obtained.",
+    "No new Cycle22 force improvement has been established.",
+    "No new genuine adaptive mesh transition or forward physical crack propagation is established by this handoff."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE WORKING IMMEDIATELY. Select interpretation B. Verify that T2 is the last physically committed load state and that V8 sweep16 is only an intermediate nonlinear checkpoint at the current load. Retain the stored T2 damage and history floors; permit nonlinear damage decreases relative to sweep16 only when the actual committed T2 irreversibility and feasibility constraints remain satisfied. Preserve both previously terminated C1Q records. Correct the guard and final-state residual evaluation, explicit fixed-node multiplier handling, and internal budget enforcement. Independent source inspection also identified a critical COUPLED implementation defect: its Jacobian contains displacement, phase and multiplier blocks, but its right-hand side is incomplete and its exceptions are silently swallowed. Restore a mathematically consistent qualified coupled active-set correction before consuming that variant. Do not delay the valid baseline for this separate coupled defect. Execute one fresh C1Q_BASELINE_GUARD_B_V2 run and, if scientifically needed and qualified, one C1Q_COUPLED_ACTIVESET_GUARD_B_V2 run. Maximum per variant: 20 sweeps, 100 assemblies, 100 linear-solve attempts and 1800 seconds; aggregate maximum 200 assemblies, 200 linear-solve attempts and 3600 seconds. Zero PBS, zero Abaqus runs, zero new mesh transitions and zero forward load increments. Record damage changes relative to both T2 and sweep16, but enforce physical irreversibility relative to T2. Preserve all thresholds, frozen UEL and Method A results. Extract authentic residual, force, feasibility, history, energy and cost evidence. If the current load state qualifies, prepare the next genuine F1852 adaptive transition proposal immediately. No additional general readiness review is required for these specifically authorized corrections and runs. Do not restart consumed configurations, silently ignore solver failures, return to Cycle22 factorial campaigns or terminate the overall research task.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether continuation from the authentic V8 sweep16 nonlinear checkpoint using the correct physically committed T2 irreversibility floor and a dimensionally consistent constrained continuation algorithm can reduce phase stationarity below 1e-6 without compromising mechanical equilibrium, history preservation, damage feasibility and physical response.",
+    "expected_numerical_result": "One corrected baseline continuation result and at most one qualified coupled active-set result, with consistent terminal residuals, dual-reference damage-change measurements, verified physical irreversibility, authentic force and energy comparisons, and an accepted state suitable for a separately authorized adaptive mesh transition if every applicable gate passes.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": {
+    "decision_A_guard_clarification": "APPROVED",
+    "selected_option": "B",
+    "irreversibility_reference": "LAST_PHYSICALLY_COMMITTED_T2_STATE",
+    "sweep16_reference": "INTERMEDIATE_NONLINEAR_CHECKPOINT_NOT_NEW_DAMAGE_FLOOR",
+    "previous_C1Q_failure_interpretation": "INCONSISTENT_CHECKPOINT_RELATIVE_GUARD",
+    "new_confirmed_implementation_defect": "COUPLED_JACOBIAN_RHS_DIMENSION_MISMATCH_AND_SILENT_EXCEPTION_SUPPRESSION",
+    "initial_mechanical_residual": 4.8134239649666455e-15,
+    "initial_phase_stationarity_residual": 2.7783972316069793e-06,
+    "phase_stationarity_target": 1e-06,
+    "new_qualified_numerical_result": false,
+    "new_force_continuity_improvement": false,
+    "new_diagnostic_progress": true,
+    "authorized_new_local_continuation_runs": 2,
+    "authorized_aggregate_new_assemblies": 200,
+    "authorized_aggregate_new_linear_solve_attempts": 200,
+    "authorized_aggregate_new_walltime_seconds": 3600,
+    "new_PBS_budget": 0,
+    "new_Abaqus_budget": 0,
+    "priority": "EXECUTE_CORRECTED_BASELINE_THEN_QUALIFIED_COUPLED_IF_NEEDED",
+    "cycle22_additional_campaigns": "PARKED",
+    "method_c_completion": "NOT_ESTABLISHED",
+    "master_goal_status": "OPEN",
+    "stop_research": false
+  }
+}
