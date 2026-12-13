@@ -1,0 +1,16 @@
+{
+  "record": "C1Q_RESULTS",
+  "executor_model": "muse-ember-1.1",
+  "authority": "HND-C22-CORRECTED-20261213-001 option C (CASE3_CYCLE1_CONSTRAINED_CONTINUATION_QUALIFICATION_V1)",
+  "checkpoint": {"path": "results/validation/case3_t3_v8_best_state.npz", "sha256_verified": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4", "u2_target_mm": 0.0505},
+  "initial_residuals_reproduced_exactly": {"mechanical_inf": 4.8134239649666455e-15, "phase_stationarity_inf": 2.7783972316069793e-06, "projection_inf": 1.9058508078969306e-18, "rf2_kN": 3.9337989426511575},
+  "variants": [
+    {"id": "C1Q_BASELINE", "status": "FAIL_IRREVERSIBILITY (sweep 1)", "assemblies": 2, "solves": 3, "phase_iters": 3, "elapsed_s": 2.49, "terminal": null},
+    {"id": "C1Q_COUPLED_ACTIVESET", "status": "FAIL_IRREVERSIBILITY (sweep 1)", "assemblies": 2, "solves": 3, "phase_iters": 3, "elapsed_s": 3.14, "terminal": null}
+  ],
+  "diagnosis": "QP candidate at sweep 1 decreases d below sweep16 checkpoint values by >1e-7 at some nodes. Checkpoint d >= lb everywhere (4968 nodes at lb; max d-lb 0.0743; checkpoint d vs T2 d min delta 0.0). Executor guard referenced checkpoint d (stricter than V8 guard vs T2 d, which allowed decreases toward lb during sweeps 1-16). Whether decreases toward lb constitute healing vs committed floor (lb = T2 d) or impermissible regression vs accepted sweep16 state is a definition question requiring reviewer clarification BEFORE any rerun. No second attempt made; budget consumed 2/100 assemblies per variant, preserved.",
+  "gates": {"mech": "initial PASS (4.8e-15) but terminal MISSING_NOT_PASS (no accepted sweep)", "phase": "initial 2.78e-6 FAIL vs 1e-6 gate; terminal missing", "feasibility": "initial PASS"},
+  "pbs": 0, "abaqus_runs": 0,
+  "master_goal_status": "OPEN",
+  "question_for_reviewer": "Guard reference: checkpoint-d (strict, current) vs committed lb floor (V8 semantics)? If lb-floor, authorize ONE rerun per variant under corrected guard with explicit healing metric vs lb; if checkpoint-d, diagnose QP step acceptance (line-search/damping) offline first."
+}
