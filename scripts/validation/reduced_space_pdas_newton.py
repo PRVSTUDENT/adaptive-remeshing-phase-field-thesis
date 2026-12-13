@@ -39,7 +39,8 @@ def prescribed_damage_increments(d, lower, upper, active_lower, active_upper, fi
     return dd
 
 
-def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A_full):
+def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A_full,
+                           sparse_direct=False, schur=False):
     """One reduced-space PDAS Newton step with explicit active set.
 
     Returns (du, dd_full, dlam_full, diagnostics)."""
@@ -64,7 +65,31 @@ def reduced_kkt_solve_full(Kuu, Kud, Kdu, Kdd, Ru, Rd_raw, lam, active_idx, dd_A
     rhs_u = -Ru - (Kud_s[:, A_idx] @ dd_A if A_idx.size else 0.0)
     rhs_dI = -Rd_raw[I_idx] - (Kdd_s[I_idx][:, A_idx] @ dd_A if A_idx.size else 0.0)
     rhs = np.concatenate([rhs_u, rhs_dI])
-    sol = factorized(M)(rhs)
+    if schur and I_idx.size:
+        # Block-preconditioned/Schur successor (Decision B R10MB): eliminate
+        # du via Kuu factorization, solve reduced (I,I) Schur system exactly,
+        # back-substitute. Algebraically identical to the coupled solve;
+        # isolates coupling-block treatment from step-length effects.
+        from scipy.sparse.linalg import factorized as _fact, spsolve as _sps
+        _sol_u = _fact(Kuu_s.tocsc())
+        _yu = _sol_u(rhs_u)
+        if np.any(Kud_I.nnz):
+            _Z = _sol_u(Kud_I.toarray()) if Kud_I.shape[1] else np.zeros((nu, 0))
+            _S = Kdd_II - Kdu_I @ _Z
+            _rhs_s = rhs_dI - Kdu_I @ _yu
+            _dd_s = _sps(sparse.csc_matrix(_S), _rhs_s)
+        else:
+            _dd_s = _sps(Kdd_II.tocsc(), rhs_dI)
+        _du_s = _yu - (_sol_u(Kud_I @ _dd_s) if np.any(Kud_I.nnz) else 0.0)
+        sol = np.concatenate([_du_s, _dd_s])
+    elif sparse_direct:
+        # RELEASE10 sparse-direct variant (Decision B 0323323A): exact sparse
+        # LU via spsolve on the identical reduced system; isolates linear
+        # solver accuracy from nonlinear/active-set behaviour.
+        from scipy.sparse.linalg import spsolve as _spsolve
+        sol = _spsolve(M.tocsc(), rhs)
+    else:
+        sol = factorized(M)(rhs)
     du = sol[:nu]
     dd_I = sol[nu:] if I_idx.size else np.zeros(0)
     dd_full = np.zeros(npd); dd_full[A_idx] = dd_A; dd_full[I_idx] = dd_I
@@ -385,7 +410,7 @@ def validate_trust_region_direction(p, F, J_model, z, lower, upper, fixed, d):
 
 def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
                       nf, max_trials=20, model_slope=None, model_alpha_bound=None,
-                      trial_evidence=None, attempted_counter=None):
+                      trial_evidence=None, attempted_counter=None, exact_line_search=False):
     """Operation 038-R2 shared actual-residual Armijo acceptance.
 
     residual_fn(x_trial) -> reassembled residual vector. Backtracks
@@ -426,6 +451,88 @@ def armijo_acceptance(residual_fn, x, F, p, slope, lower_d, upper_d, fixed_d,
     # incl. infeasible rejects; caller-owned counter/evidence updated
     # live so interruption preserves partial accounting.
     attempted = attempted_counter if attempted_counter is not None else [0]
+    if exact_line_search:
+        # RELEASE10 exact line search (Decision B ACC4AF69): bounded scan of
+        # the feasible interval (0, min(amax, model_bound)) minimizing the
+        # registered merit m=0.5||F||^2, then Armijo acceptance on the best
+        # feasible candidate. Default backtracking path below is unchanged.
+        hi = float(amax) if np.isfinite(amax) else 1.0
+        if model_alpha_bound is not None and np.isfinite(model_alpha_bound) and float(model_alpha_bound) > 0:
+            hi = min(hi, float(model_alpha_bound))
+        hi = min(hi, 1.0) if np.isfinite(amax) else hi
+        best = None
+        # Prioritized candidates (Decision B 009154D4 F01): extras FIRST
+        # (model-minimizer 0.5*bound, backtracking start alpha, feasible
+        # endpoint hi) guaranteed evaluated within cap; grid fills remainder.
+        # (R10L defect was grid-first + cap truncation dropping extras.)
+        n_scan = min(int(max_trials), 20)
+        _extra = []
+        if model_alpha_bound is not None and np.isfinite(model_alpha_bound) and float(model_alpha_bound) > 0:
+            _extra.append(0.5 * float(model_alpha_bound))
+        _extra += [float(alpha), float(hi)]
+        _grid = [hi * (0.05 + 0.95 * _si / max(1, n_scan - 1)) if n_scan > 1 else hi
+                 for _si in range(n_scan)]
+        _seen = []
+        for _a in _extra + _grid:
+            _a = float(min(max(_a, 0.0), hi))
+            if _a > 0 and all(abs(_a - _s) > 1e-15 for _s in _seen):
+                _seen.append(_a)
+        _cands = _seen[:n_scan]
+        for _si, a_c in enumerate(_cands):
+            attempted[0] += 1
+            a_c = min(a_c, hi)
+            x_t = x + a_c * p
+            row = {'trial': _si, 'alpha': float(a_c), 'exact_scan': True, 'accepted': False}
+            rows.append(row)
+            if not (np.all(np.isfinite(x_t))
+                    and np.all(x_t[nf:nf + npd] >= np.asarray(lower_d) - 1e-15)
+                    and np.all(x_t[nf:nf + npd] <= np.asarray(upper_d) + 1e-15)):
+                row['feasible'] = False
+                continue
+            row['feasible'] = True
+            F_c = np.asarray(residual_fn(x_t), dtype=float)
+            if not np.all(np.isfinite(F_c)):
+                row['residual_finite'] = False
+                continue
+            row['residual_finite'] = True
+            m_c = 0.5 * float(F_c @ F_c)
+            row['merit'] = m_c
+            if best is None or m_c < best[0]:
+                best = (m_c, float(a_c), F_c)
+        # Bounded local refinement around the best candidate (within cap).
+        if best is not None and int(attempted[0]) < n_scan:
+            for _frac in (0.9, 1.1):
+                if int(attempted[0]) >= n_scan:
+                    break
+                a_c = float(min(max(best[1] * _frac, 0.0), hi))
+                if a_c <= 0:
+                    continue
+                attempted[0] += 1
+                x_t = x + a_c * p
+                row = {'trial': len(rows), 'alpha': a_c, 'exact_scan': True, 'refine': True, 'accepted': False}
+                rows.append(row)
+                if not (np.all(np.isfinite(x_t))
+                        and np.all(x_t[nf:nf + npd] >= np.asarray(lower_d) - 1e-15)
+                        and np.all(x_t[nf:nf + npd] <= np.asarray(upper_d) + 1e-15)):
+                    row['feasible'] = False
+                    continue
+                row['feasible'] = True
+                F_c = np.asarray(residual_fn(x_t), dtype=float)
+                if not np.all(np.isfinite(F_c)):
+                    row['residual_finite'] = False
+                    continue
+                row['residual_finite'] = True
+                m_c = 0.5 * float(F_c @ F_c)
+                row['merit'] = m_c
+                if m_c < best[0]:
+                    best = (m_c, float(a_c), F_c)
+        if best is not None:
+            m_b, a_b, F_b = best
+            ok = bool(m_b <= m0 + 0.1 * a_b * slope and m_b < m0)
+            rows.append({'attempted_candidates': int(attempted[0]), 'exact_selected_alpha': a_b, 'accepted': ok})
+            return ok, a_b, F_b, m_b, rows
+        rows.append({'attempted_candidates': int(attempted[0]), 'exact_selected_alpha': None, 'accepted': False})
+        return False, 0.0, F, m0, rows
     def _record(row):
         rows.append(row)
     for tr in range(int(max_trials)):
@@ -590,7 +697,8 @@ def deadline_expired(deadline, now=None):
 def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       delta_tr, max_solves=25, deadline=None, progress_cb=None,
                       column_scaling=False, descent_safeguard=False, safeguard_z=None,
-                      pdas_direction=False, pdas_lam=None):
+                      pdas_direction=False, pdas_lam=None, pdas_sparse_direct=False, pdas_schur=False,
+                      semismooth_newton=False, staggered_accel=False):
     """Operation 042: bounded inexact Gauss-Newton least-squares step.
 
     Solves  min_p 0.5||F + J p||^2  subject to damage bounds on d+p_d,
@@ -726,6 +834,13 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
     p = p_fixed_vec.copy()
     p[keep_cols] = _D * np.asarray(res.x)  # Op052: recover physical p_free = D*y
     p[nf:nf + npd][fx] = dd_fix_full[fx]
+    # HPC variants (Decision A CBB85C3A): semismooth enables the same PDAS
+    # branch with full diagnostics; staggered uses PDAS direction under the
+    # unchanged coupled validator/Armijo contract.
+    _variant_diag = {'semismooth': bool(semismooth_newton), 'staggered': bool(staggered_accel),
+                     'schur': bool(pdas_schur)}
+    if semismooth_newton:
+        pdas_direction = True
     # RELEASE10 (Decision A D7DA24DA): reduced-space PDAS coupled direction.
     # Same J/F/equations; active set from safeguard_z projection; replaces the
     # TRF primary ONLY when explicitly enabled. Downstream validator/Armijo
@@ -759,7 +874,7 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
             _m_lo = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 <= lower) & ~fx
             _m_up = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 >= upper) & ~fx
             _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
-            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA)
+            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct), schur=bool(pdas_schur))
             _cons, _bad = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
             if _cons:
                 break
@@ -772,6 +887,48 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 _cyc = True
                 break
             _visited.add(_key); _hist.append(_key); _act_idx = _new_idx
+        # RELEASE10 feasibility extension (Decision B 303DC088): activate
+        # free bound-violators at the violated bound and resolve (no clipping).
+        _bact = 0; _viol0 = 0; _vmax0 = 0.0
+        for _bit in range(20):
+            _trial = d + _ddf
+            _viol_mask = (~np.isin(np.arange(npd), np.array(_act_idx, dtype=int))) & ((_trial < lower) | (_trial > upper))
+            _viol0 = int(np.sum(_viol_mask))
+            if _viol0 == 0:
+                break
+            _vmax0 = float(max(np.max(lower[_viol_mask] - _trial[_viol_mask]) if np.any(_trial[_viol_mask] < lower[_viol_mask]) else 0.0,
+                               np.max(_trial[_viol_mask] - upper[_viol_mask]) if np.any(_trial[_viol_mask] > upper[_viol_mask]) else 0.0))
+            _new_act = np.union1d(_act_idx, np.flatnonzero(_viol_mask))
+            _key2 = tuple(int(v) for v in _new_act)
+            if _key2 in _visited:
+                _cyc = True
+                break
+            _visited.add(_key2); _hist.append(_key2); _act_idx = _new_act; _bact += 1
+            _m_lo = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 <= lower) & ~fx
+            _m_up = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 >= upper) & ~fx
+            # bound-activated rows prescribe via trial side, not z side:
+            _m_lo = _m_lo | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial < lower))
+            _m_up = _m_up | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial > upper))
+            _m_lo = _m_lo & ~fx; _m_up = _m_up & ~fx
+            _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
+            _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct), schur=bool(pdas_schur))
+            _cons2, _bad2 = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
+            if not _cons2:
+                _new_idx2, _cd2 = correct_active_set(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
+                _key3 = tuple(int(v) for v in _new_idx2)
+                if _key3 in _visited:
+                    _cyc = True
+                    break
+                _visited.add(_key3); _hist.append(_key3); _act_idx = _new_idx2; _corr += 1
+                # RELEASE10 correction (Decision B B77727A1 F03): resolve
+                # immediately after EVERY active-set change so violation /
+                # consistency assessment uses the direction for the final set.
+                _m_lo = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 <= lower) & ~fx
+                _m_up = np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_z0 >= upper) & ~fx
+                _m_lo = (_m_lo | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial < lower))) & ~fx
+                _m_up = (_m_up | (np.isin(np.arange(npd), np.array(_act_idx, dtype=int)) & (_trial > upper))) & ~fx
+                _ddA = prescribed_damage_increments(d, lower, upper, _m_lo, _m_up, fx)
+                _du, _ddf, _dlamf, _rd = reduced_kkt_solve_full(_Kuu, _Kud, _Kdu, _Kdd, _Ru, _Rd_raw, _lam0, _act_idx, _ddA, sparse_direct=bool(pdas_sparse_direct), schur=bool(pdas_schur))
         _pp = np.zeros(J.shape[1])
         _pp[:nf] = _du; _pp[nf:nf + npd] = _ddf; _pp[nf + npd:nf + 2 * npd] = _dlamf
         _cons_f, _bad_f = exact_switch_consistency(_ddf, _dlamf, _z0, lower, upper, fx, _act_idx)
@@ -782,6 +939,8 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                                'active_idx': [int(v) for v in _act_idx],
                                'corrections': int(_corr), 'cycle_detected': False,
                                'consistent': True, 'feasible_trial': True,
+                               'bound_activations': int(_bact), 'initial_violations': int(_viol0),
+                               'max_violation': float(_vmax0),
                                'reduced_residual_inf': float(_rd['reduced_residual_inf'])})
         else:
             _pdas_diag.update({'applied': False,
@@ -810,87 +969,99 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                       and np.all(d + _dd0 >= lower - 1e-12) and np.all(d + _dd0 <= upper + 1e-12)
                       and np.all(np.abs(_dd0) <= delta_tr + 1e-12)
                       and (not np.any(fx) or np.allclose(_dd0[fx], lower[fx] - d[fx], rtol=0.0, atol=1e-14)))
-        if _feas0:
-            _Jp0 = _Jp_once
-            _ms = float(F @ _Jp0)
-            _ts = None
-            _zok = (safeguard_z is not None
-                    and np.asarray(safeguard_z, dtype=float).shape == (npd,)
-                    and np.all(np.isfinite(np.asarray(safeguard_z, dtype=float))))
-            if _zok and np.isfinite(_ms):
-                _Jpt = _Jp0.copy()
-                _zarr = np.asarray(safeguard_z, dtype=float)
-                _Jpt[nf + npd:nf + 2 * npd] = directional_projection_deriv(
-                    _dd0, p[nf + npd:nf + 2 * npd], _zarr, lower, upper, fx)
-                _ts = float(F @ _Jpt)
-            _sg['primary_selected_model_slope'] = _ms
-            _sg['primary_true_slope'] = _ts
-            # RELEASE3 (R2-04): nonfinite slopes fail closed WITHOUT fallback;
-            # trigger only on finite feasible nondescent.
-            if (not np.isfinite(_ms)) or (_ts is not None and not np.isfinite(_ts)):
-                _sg['failure'] = 'NONFINITE_PRIMARY_SLOPE'
-            # RELEASE4 (R3-05): valid projection argument + positive feasible
-            # step required before recovery eligibility.
-            # RELEASE5 (R4-03): +inf amax is unrestricted feasibility (valid),
-            # consistent with validate_trust_region_direction.
-            if not _zok:
-                _sg['failure'] = 'INVALID_SAFEGUARD_Z'
+        # RELEASE10 correction (Decision B CE0EDD2E F01/F02): evaluate slopes
+        # and feasible-step eligibility OUTSIDE the _feas0 gate. Previously an
+        # infeasible primary skipped classification/alternative construction
+        # entirely and was returned unchanged. An infeasible primary now
+        # triggers bounded alternative evaluation; the final return gate
+        # below guarantees feasible-or-fail-closed.
+        _Jp0 = _Jp_once
+        _ms = float(F @ _Jp0) if np.all(np.isfinite(F)) and np.all(np.isfinite(_Jp0)) else float('nan')
+        _ts = None
+        _zok = (safeguard_z is not None
+                and np.asarray(safeguard_z, dtype=float).shape == (npd,)
+                and np.all(np.isfinite(np.asarray(safeguard_z, dtype=float))))
+        if _zok and np.isfinite(_ms):
+            _Jpt = _Jp0.copy()
+            _zarr = np.asarray(safeguard_z, dtype=float)
+            _Jpt[nf + npd:nf + 2 * npd] = directional_projection_deriv(
+                _dd0, p[nf + npd:nf + 2 * npd], _zarr, lower, upper, fx)
+            _ts = float(F @ _Jpt)
+        _sg['primary_selected_model_slope'] = _ms
+        _sg['primary_true_slope'] = _ts
+        _sg['primary_feasible'] = bool(_feas0)
+        _amax0, _blk0 = feasible_step_length(d, _dd0, lower, upper)
+        _sg['primary_alpha_max'] = float(_amax0) if _amax0 == _amax0 else float('nan')
+        _sg['primary_blocker_idx'] = int(_blk0)
+        # RELEASE3 (R2-04): nonfinite slopes fail closed WITHOUT fallback;
+        # trigger only on finite feasible nondescent.
+        if (not np.isfinite(_ms)) or (_ts is not None and not np.isfinite(_ts)):
+            _sg['failure'] = 'NONFINITE_PRIMARY_SLOPE'
+        elif not _zok:
+            _sg['failure'] = 'INVALID_SAFEGUARD_Z'
+        elif not (_amax0 > 0):  # accepts finite>0 and +inf; rejects NaN/0/neg
+            _sg['failure'] = 'NO_FEASIBLE_STEP'
+        elif not _feas0:
+            _sg['failure'] = 'NO_FEASIBLE_STEP'
+            _sg['primary_infeasible'] = True
+        # RELEASE5 (R4-04): invalid prerequisites fail closed; no direction
+        # eligible for candidate evaluation is returned.
+        # RELEASE10 correction (Decision B B77727A1 F02): NO_FEASIBLE_STEP
+        # on the primary marks THAT candidate ineligible and triggers
+        # bounded alternative (Cauchy safeguard) evaluation below instead
+        # of aborting the whole iteration; raise only if no alternative
+        # produces a feasible descent direction.
+        if _sg.get('failure') in ('NONFINITE_PRIMARY_SLOPE', 'INVALID_SAFEGUARD_Z'):
+            raise ValueError('descent safeguard prerequisite failure: %s' % _sg['failure'])
+        _descent_fail = ((_sg.get('failure') == 'NO_FEASIBLE_STEP')
+                         or (_sg.get('failure') is None
+                             and (_ms >= 0.0 or (_ts is not None and _ts >= 0.0))))
+        if _descent_fail:
+            _sg['triggered'] = True
+            _sg['operator_evals_before_fallback'] = int(_counter['evals'])
+            if deadline_expired(deadline):
+                raise SubproblemWorkLimitExceeded('fallback deadline expired before construction',
+                                                  _counter_snapshot(_counter))
+            if np.any(lb > 0) or np.any(ub < 0) or np.any(np.abs(dd_fix_full[fx]) > 0):
+                _sg['failure'] = 'UNSUPPORTED_ZERO_REFERENCE'
+                _sg['zero_reference_feasible'] = False
             else:
-                _amax0, _blk0 = feasible_step_length(d, _dd0, lower, upper)
-                if not (_amax0 > 0):  # accepts finite>0 and +inf; rejects NaN/0/neg
-                    _sg['failure'] = 'NO_FEASIBLE_STEP'
-            # RELEASE5 (R4-04): invalid prerequisites fail closed; no direction
-            # eligible for candidate evaluation is returned.
-            if _sg.get('failure') in ('NONFINITE_PRIMARY_SLOPE', 'INVALID_SAFEGUARD_Z', 'NO_FEASIBLE_STEP'):
-                raise ValueError('descent safeguard prerequisite failure: %s' % _sg['failure'])
-            _descent_fail = (_sg.get('failure') is None
-                             and (_ms >= 0.0 or (_ts is not None and _ts >= 0.0)))
-            if _descent_fail:
-                _sg['triggered'] = True
-                _sg['operator_evals_before_fallback'] = int(_counter['evals'])
-                if deadline_expired(deadline):
-                    raise SubproblemWorkLimitExceeded('fallback deadline expired before construction',
-                                                      _counter_snapshot(_counter))
-                if np.any(lb > 0) or np.any(ub < 0) or np.any(np.abs(dd_fix_full[fx]) > 0):
-                    _sg['failure'] = 'UNSUPPORTED_ZERO_REFERENCE'
-                    _sg['zero_reference_feasible'] = False
+                _sg['zero_reference_feasible'] = True
+                _g = -np.asarray(_A_op.rmatvec(b_aug)).ravel()
+                _gn = float(np.linalg.norm(_g))
+                _sg['raw_gradient_norm'] = _gn
+                if not (np.isfinite(_gn) and _gn > 0):
+                    _sg['failure'] = 'NONFINITE_GRADIENT' if not np.isfinite(_gn) else 'ZERO_PROJECTED_GRADIENT'
+                    _sg['projected_gradient_norm'] = 0.0
                 else:
-                    _sg['zero_reference_feasible'] = True
-                    _g = -np.asarray(_A_op.rmatvec(b_aug)).ravel()
-                    _gn = float(np.linalg.norm(_g))
-                    _sg['raw_gradient_norm'] = _gn
-                    if not (np.isfinite(_gn) and _gn > 0):
-                        _sg['failure'] = 'NONFINITE_GRADIENT' if not np.isfinite(_gn) else 'ZERO_PROJECTED_GRADIENT'
-                        _sg['projected_gradient_norm'] = 0.0
+                    _v = np.minimum(np.maximum(-_g / _gn, lb), ub)
+                    _sg['projected_gradient_norm'] = float(np.linalg.norm(_v))
+                    if float(np.linalg.norm(_v)) == 0.0:
+                        _sg['failure'] = 'ZERO_PROJECTED_GRADIENT'
                     else:
-                        _v = np.minimum(np.maximum(-_g / _gn, lb), ub)
-                        _sg['projected_gradient_norm'] = float(np.linalg.norm(_v))
-                        if float(np.linalg.norm(_v)) == 0.0:
-                            _sg['failure'] = 'ZERO_PROJECTED_GRADIENT'
+                        _sc = float(_g @ _v)
+                        _Bv = np.asarray(_A_op.matvec(_v)).ravel()
+                        _qc = float(_Bv @ _Bv)
+                        if not (_sc < 0 and _qc > 0 and np.isfinite(_sc) and np.isfinite(_qc)):
+                            _sg['failure'] = 'CAUCHY_NOT_DESCENT'
                         else:
-                            _sc = float(_g @ _v)
-                            _Bv = np.asarray(_A_op.matvec(_v)).ravel()
-                            _qc = float(_Bv @ _Bv)
-                            if not (_sc < 0 and _qc > 0 and np.isfinite(_sc) and np.isfinite(_qc)):
-                                _sg['failure'] = 'CAUCHY_NOT_DESCENT'
+                            _beta = min(1.0, -_sc / _qc)
+                            _pf = p_fixed_vec.copy()
+                            _pf[keep_cols] = _D * (_beta * _v)
+                            _pf[nf:nf + npd][fx] = dd_fix_full[fx]
+                            _Jpf = np.asarray(_J_op.matvec(_pf)).ravel()
+                            _fs = float(F @ _Jpf)
+                            if not (np.all(np.isfinite(_pf)) and np.isfinite(_fs) and _fs < 0):
+                                _sg['failure'] = 'FALLBACK_NOT_DESCENT'
                             else:
-                                _beta = min(1.0, -_sc / _qc)
-                                _pf = p_fixed_vec.copy()
-                                _pf[keep_cols] = _D * (_beta * _v)
-                                _pf[nf:nf + npd][fx] = dd_fix_full[fx]
-                                _Jpf = np.asarray(_J_op.matvec(_pf)).ravel()
-                                _fs = float(F @ _Jpf)
-                                if not (np.all(np.isfinite(_pf)) and np.isfinite(_fs) and _fs < 0):
-                                    _sg['failure'] = 'FALLBACK_NOT_DESCENT'
-                                else:
-                                    _sg['fallback_beta'] = float(_beta)
-                                    _sg['fallback_selected_model_slope'] = _fs
-                                    _sg['fallback_predicted_reduction_normalized'] = float(-(_beta * _sc + 0.5 * _beta * _beta * _qc))
-                                    _sg['fallback_physical_d_inf'] = float(np.max(np.abs(_pf[nf:nf + npd]))) if npd else 0.0
-                                    _sg['returned_direction_source'] = 'CAUCHY_FALLBACK'
-                                    _Jp_returned = _Jpf
-                                    p = _pf
-                    _sg['operator_evals_after_fallback'] = int(_counter['evals'])
+                                _sg['fallback_beta'] = float(_beta)
+                                _sg['fallback_selected_model_slope'] = _fs
+                                _sg['fallback_predicted_reduction_normalized'] = float(-(_beta * _sc + 0.5 * _beta * _beta * _qc))
+                                _sg['fallback_physical_d_inf'] = float(np.max(np.abs(_pf[nf:nf + npd]))) if npd else 0.0
+                                _sg['returned_direction_source'] = 'CAUCHY_FALLBACK'
+                                _Jp_returned = _Jpf
+                                p = _pf
+                _sg['operator_evals_after_fallback'] = int(_counter['evals'])
     _sg['primary'] = _prim
     diag = {'status': int(res.status), 'cost': float(res.cost),
             'delta_tr': float(delta_tr),
@@ -920,7 +1091,22 @@ def trust_region_step(J, F, d, dd_bounds_lo, dd_bounds_hi, lower, upper, fixed,
                 'inner_solver_info': ('available' if hasattr(res, 'unbounded_sol') or hasattr(res, 'niter') else 'unavailable')},
             'model_backward_error_eta': float(_backward_error_from_residual(J, p, F, _Jp_returned)),
             'p_d_inf_norm': float(np.max(np.abs(p[nf:nf + npd]))) if npd else 0.0,
-            'descent_safeguard': _sg, 'pdas_direction': _pdas_diag}
+            'descent_safeguard': _sg, 'pdas_direction': _pdas_diag, 'hpc_variant': _variant_diag}
+    # RELEASE10 return contract (Decision B CE0EDD2E F01): never return an
+    # infeasible primary. If the safeguarded path produced no feasible
+    # alternative, fail closed with a classified error instead.
+    if descent_safeguard:
+        _ddr = p[nf:nf + npd]
+        _amax_r, _blk_r = feasible_step_length(d, _ddr, lower, upper)
+        _feas_r = bool(np.all(np.isfinite(p))
+                       and np.all(d + _ddr >= lower - 1e-12) and np.all(d + _ddr <= upper + 1e-12)
+                       and (_amax_r > 0 or _amax_r == np.inf))
+        diag['return_feasible'] = _feas_r
+        diag['return_alpha_max'] = float(_amax_r) if _amax_r == _amax_r else float('nan')
+        diag['return_blocker_idx'] = int(_blk_r)
+        if _sg.get('returned_direction_source') == 'PRIMARY' and not _feas_r:
+            raise ValueError('NO_FEASIBLE_ALTERNATIVE: primary infeasible (blocker=%d alpha_max=%r); safeguard failure=%s'
+                             % (int(_blk_r), float(_amax_r) if _amax_r == _amax_r else float('nan'), _sg.get('failure')))
     # RELEASE4 (R3-03/R3-04): counters + elapsed captured AFTER all counted
     # work; unconditional deadline check is the final statement before return.
     diag['operator_evals'] = int(_counter['evals'])

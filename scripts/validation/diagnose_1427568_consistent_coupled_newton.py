@@ -366,7 +366,10 @@ out = {
     'bounded_solver_config': {
         'trf_max_iter': 10, 'lsmr_maxiter': 100, 'lsmr_tol': 1e-6,
         'trf_tol': 1e-8, 'max_operator_evals_per_subproblem': 4000,
-        'max_subproblem_wall_seconds': 120,
+        # HPCAD Decision B (38794CB9): budget-only remedy 120->600s.
+        # Effective deadline = min(now+600, now+cumulative_remaining,
+        # soft_deadline); cumulative 1200s/soft 1680s/4000-eval cap unchanged.
+        'max_subproblem_wall_seconds': 600,
         'max_cumulative_subproblem_wall_seconds': 1200,
         'internal_soft_deadline_seconds_from_start': 1680,
         'external_wall_seconds': 1800,
@@ -1318,7 +1321,7 @@ try:
         'OP050_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-050-FORWARD-PREDICTOR-RELEASE1-20261212-001',
         'OP051_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-051-MODEL-AWARE-RELEASE4-20261212-001',
         'OP052_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-052-COLUMN-SCALING-RELEASE2-20261212-001',
-        'OP053_AUTHENTICATED_RELEASE': 'HND-METHODC-CASE3-RELEASE10E-DECISIONB-20261212-001'}
+        'OP053_AUTHENTICATED_RELEASE': 'HND-PREP-PARALLEL-ORCH-HPCA-20261213-001'}
     _expected_review47 = _expected_by_token47.get(STAGE_C_RELEASE_TOKEN, '')
     _identity_mismatch47 = bool(_id47(
         STAGE_C_RELEASE_TOKEN, _exp_flag47,
@@ -1545,6 +1548,24 @@ try:
                         break
                     linear_solves[0] += 1
                     _t47s = time.monotonic()
+                    # HPCAE instrumentation: durable per-50-eval progress +
+                    # subproblem entry record (mirrors strict path _prog42).
+                    def _prog47(_n, _it=_cit):
+                        if _n == 0:
+                            return
+                        _rec47 = {'event': 'subproblem_progress', 'iteration': _it,
+                                  'operator_evals_completed': int(_n),
+                                  'elapsed_seconds': float(time.monotonic() - start_wall),
+                                  'subproblem_elapsed_seconds': float(time.monotonic() - _t47s)}
+                        out.setdefault('stage_c_progress', []).append(_rec47)
+                        append_progress(_rec47)
+                    _entry47 = {'event': 'subproblem_entry', 'iteration': _cit,
+                                'solve_attempt_reserved': int(linear_solves[0]),
+                                'combined_residual_inf': float(np.max(np.abs(_F47))) if _F47.size else 0.0,
+                                'subproblem_deadline_in_seconds': float(_dl47 - time.monotonic()),
+                                'elapsed_seconds': float(time.monotonic() - start_wall)}
+                    out.setdefault('stage_c_progress', []).append(_entry47)
+                    append_progress(_entry47)
                     _p47v = None; _td47 = None; _se47 = None
                     try:
                         _p47v, _td47 = trust_region_step(
@@ -1552,10 +1573,16 @@ try:
                             np.full(npd, -np.inf), np.full(npd, np.inf),
                             _exp_lb_red, upper, _fixed47, float(out.get('trust_region_delta', 0.05)),
                             max_solves=max(1, LIM['maximum_total_coupled_linear_solves'] - linear_solves[0]),
-                            deadline=_dl47,
+                            deadline=_dl47, progress_cb=_prog47,
                             column_scaling=(STAGE_C_RELEASE_TOKEN in ('OP052_AUTHENTICATED_RELEASE', 'OP053_AUTHENTICATED_RELEASE')),
                             descent_safeguard=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_direction=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
+                            pdas_sparse_direct=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
+                            pdas_schur=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
+                            # HPC variants (Decision A CBB85C3A): semismooth/staggered
+                            # flags are no-ops beyond the existing PDAS branch.
+                            semismooth_newton=os.environ.get('OP053_VARIANT_SEMI') == '1',
+                            staggered_accel=os.environ.get('OP053_VARIANT_STAG') == '1',
                             pdas_lam=(_l_full[pidx] if STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE' else None),
                             safeguard_z=(_d_full[pidx] + _l_full[pidx]))
                     except Exception as _ex47:
@@ -1614,7 +1641,8 @@ try:
                             _exp_lb_red, upper, _fixed47, nf, max_trials=_allowed47,
                             model_slope=float(_vd47['selected_model_slope']),
                             model_alpha_bound=float(_vd47['selected_model_decrease_alpha_bound']),
-                            trial_evidence=_ev47, attempted_counter=_cnt47)
+                            trial_evidence=_ev47, attempted_counter=_cnt47,
+                            exact_line_search=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'))
                     except Exception as _ae47:
                         # R47R5-07: charge attempted candidates exactly once
                         # and preserve partial evidence on exceptional exit.
