@@ -1,0 +1,441 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-F1852-CLOSURE-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "campaign_id": "METHOD_C_CASE3_FACTORIAL_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "8714743716a54aba9dcf8928ae276a9f454791ae",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Decision B: APPROVE the closure audit as defensible partial physical qualification. The specific adaptive transition satisfies the recorded fixed-load reaction-force continuity gate. The forward incremental energy/work estimate is encouraging, but neither exact energy balance nor meaningful crack propagation has been established. Decision A: APPROVE one bounded F03 diagnostic factorial experiment, subject to mandatory numerical and state-preservation preflight. Do not spend another operation repeating the same energy audit. F03 shall remain a diagnostic experiment unless complete physical predecessor qualification and terminal acceptance are established. No numerical threshold is relaxed, and no incompletely qualified state may become a production donor.",
+  "independent_verification": {
+    "classification": "DIRECTLY_VERIFIED_RECORDS",
+    "commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/8714743716a54aba9dcf8928ae276a9f454791ae",
+    "artifacts_inspected": [
+      "results/validation/case3_energy_closure_audit.json",
+      "results/validation/case3_f1852_forward_v3.json",
+      ".agents/scripts/bridge_research_policy.json",
+      ".agents/scripts/bridge_rules.txt"
+    ],
+    "canonical_rules_blob_unchanged": true,
+    "canonical_policy_blob_unchanged": true,
+    "previously_inspected_supporting_artifacts": [
+      "results/validation/case3_t2_f1852_transition.json",
+      "results/validation/case3_t2_corrected_transfer_v2.json",
+      "results/validation/case3_v3_predecessor_audit.json",
+      "scripts/validation/case3_v3_predecessor_audit.py",
+      "scripts/validation/case3_t3_v8_half_increment.py"
+    ],
+    "limitations": [
+      "The closure commit adds the numerical audit JSON but does not include a new reproducible closure-audit implementation.",
+      "The reviewer has not independently recomputed the binary state SHA256 values.",
+      "The reported energy evaluations and spatial mesh calculations were not independently executed.",
+      "The committed closure record does not establish every physical qualification requirement requested in the previous authorization."
+    ]
+  },
+  "decision_b": {
+    "decision": "APPROVE",
+    "classification": "PARTIAL_PHYSICAL_QUALIFICATION",
+    "production_acceptance": false,
+    "components": {
+      "custody": {
+        "classification": "PASS_REPORTED",
+        "verified_artifact_count_reported": 5,
+        "artifacts": [
+          "T2 donor state",
+          "F1852 equilibrated receiver state",
+          "F1852 receiver mesh",
+          "V3 state",
+          "Forward-start V2 state"
+        ],
+        "remaining_requirement": "Publish the actual fifth SHA256 digest, expected reference and authenticated floor lineage, rather than only a Boolean custody result."
+      },
+      "fixed_load_force_continuity": {
+        "classification": "PASS_RECORDED_AND_CORROBORATED",
+        "nominal_displacement_mm": 0.05,
+        "donor_force_kN": 3.900879779161006,
+        "equilibrated_receiver_force_kN": 3.8879276459581447,
+        "relative_force_change_percent": -0.3320310785288383,
+        "allowed_absolute_percentage_change": 5.0,
+        "donor_elements": 23126,
+        "receiver_elements": 23664,
+        "genuine_adaptive_transition": true,
+        "interpretation": "This specific F1852 refinement and fixed-load re-equilibration is supported by committed numerical evidence. It is an important positive Method C result."
+      },
+      "fixed_load_energy": {
+        "classification": "RECORDED_CHANGE_NOT_FULL_BALANCE_ACCEPTANCE",
+        "donor_total_internal_energy_kNmm": 0.09957134593785472,
+        "receiver_total_internal_energy_kNmm": 0.09929499520423071,
+        "internal_energy_change_kNmm": -0.0002763507336240034,
+        "relative_change_percent": -0.2775404219166443,
+        "interpretation": "The internal-energy change across the fixed-load adaptive transition is small relative to the donor internal energy. Its full physical acceptance still requires the existing formulation-consistent energy criterion."
+      },
+      "forward_energy_work": {
+        "classification": "CONSISTENT_ESTIMATE_NOT_PASS",
+        "initial_displacement_mm": 0.05000000074505806,
+        "final_displacement_mm": 0.05025,
+        "displacement_increment_mm": 0.0002499992549419433,
+        "internal_energy_increment_kNmm": 0.0009753379946858959,
+        "estimated_external_work_kNmm": 0.0009740939537667916,
+        "estimated_energy_work_gap_kNmm": 1.244040919104331e-06,
+        "estimated_gap_relative_to_incremental_work_percent": 0.12771262097394842,
+        "interpretation": "The numerical result independently corroborates the preceding review calculation. The estimate supports approximate incremental energy consistency, but an exact external-work reference and qualified acceptance criterion remain unavailable."
+      },
+      "history_irreversibility": {
+        "classification": "PARTIAL_PASS",
+        "v3_vs_forward_start": "PASS_REPORTED",
+        "forward_start_custody": "PASS_REPORTED",
+        "complete_original_cross_mesh_mapped_floor_lineage": "INSUFFICIENT_EVIDENCE",
+        "interpretation": "The fifth custody check improves confidence in the V3 same-mesh preservation audit. It does not by itself establish the entire nonmatching-mesh transfer preservation chain."
+      },
+      "connected_crack_advancement": {
+        "classification": "NOT_QUALIFIED",
+        "reported_front_movement_mm": 0.027792,
+        "reported_local_front_minimum_element_size_mm": 0.08596281698499235,
+        "reported_local_front_median_element_size_mm": 0.10011291820802334,
+        "movement_relative_to_local_minimum_element_size_approx": 0.3233,
+        "interpretation": "The reported movement is approximately 32% of the local minimum element size. The historical thresholded element-centroid metric does not independently establish advancement beyond its spatial uncertainty. A subelement contour method might resolve smaller movement, but that evidence has not been supplied.",
+        "v3_propagation_status": "FORWARD_EQUILIBRIUM_ONLY"
+      },
+      "original_v3_residual_reproduction": {
+        "classification": "PASS_RECORDED_NOT_NEWLY_REASSEMBLED",
+        "mechanical_residual": 5.313024326047966e-15,
+        "phase_stationarity": 9.94347536925162e-07,
+        "projection_residual": 3.469446951953614e-18,
+        "limitation": "The closure audit reports zero residual assemblies. It therefore does not newly reproduce V3 stationarity using the original physical predecessor constraints."
+      },
+      "f08_merit_direction_consistency": {
+        "classification": "INSUFFICIENT_EVIDENCE",
+        "blocking_for_coupled_solver_qualification": true,
+        "blocking_for_staggered_diagnostic_comparison": false,
+        "instruction": "Preserve this limitation. Do not regenerate the missing F08 direction under the present authorization."
+      }
+    },
+    "resource_accounting": {
+      "reported_residual_assemblies": 0,
+      "reported_equilibrium_solves": 0,
+      "reported_tr_solves": 0,
+      "reported_pbs_submissions": 0,
+      "reported_state_modifications": 0,
+      "complete_walltime_and_cpu_accounting": "MISSING"
+    }
+  },
+  "current_research_progress": {
+    "measured_damage_driven_refinement": "DEMONSTRATED_IN_COMMITTED_RECORD",
+    "specific_fixed_load_force_continuity": "PASS",
+    "post_remesh_mechanical_equilibrium": "PASS_RECORDED",
+    "post_remesh_phase_field_stationarity": "PASS_RECORDED_AT_0.05025_MM",
+    "forward_energy_work": "CONSISTENT_ESTIMATE",
+    "complete_cross_mesh_history_preservation": "PARTIALLY_QUALIFIED",
+    "meaningful_connected_crack_propagation": "NOT_ESTABLISHED",
+    "accepted_forward_equilibrium_at_0.0505_MM": "NOT_ACHIEVED",
+    "multiple_fully_qualified_adaptive_transitions": "NOT_ESTABLISHED",
+    "historical_case3_cycle1_and_cycle22_force_discontinuities": "UNRESOLVED",
+    "master_goal_status": "OPEN"
+  },
+  "decision_a": {
+    "decision": "APPROVE",
+    "selected_next_operation": "CASE3_F1852_FACTORIAL_F03_V1",
+    "authorization_type": "ONE_BOUNDED_LOCAL_DIAGNOSTIC_FACTORIAL_EXPERIMENT",
+    "selection_rationale": [
+      "F04 achieved a best phase stationarity of 1.4182736577652901e-6 before deteriorating, while maintaining accurate mechanical equilibrium.",
+      "F03 retains the same staggered solver and equilibrated predictor but changes the physical increment schedule.",
+      "This is the direct factorial comparison needed to investigate the importance of load-step size.",
+      "A larger physical load increment can produce a different nonlinear trajectory and is not guaranteed to be worse than two smaller increments in a nonconvex fracture problem.",
+      "The specific predecessor fixed-load force continuity is now supported by committed evidence.",
+      "The remaining missing energy acceptance evidence prevents production qualification but does not automatically make a carefully controlled diagnostic comparison scientifically worthless.",
+      "Further repetition of the same offline energy calculation is unlikely to recover an unavailable exact external-work reference.",
+      "The December 15 code-finalization deadline favors one controlled numerical experiment with explicit stop conditions rather than indefinite audit repetition."
+    ],
+    "authorization_boundary": {
+      "diagnostic_execution_permitted": true,
+      "production_advancement_permitted_without_full_physical_qualification": false,
+      "numerical_acceptance_tolerance_relaxation_permitted": false,
+      "commit_of_unqualified_numerical_state_permitted": false,
+      "diagnostic_artifact_publication_permitted": true,
+      "automatic_follow_on_execution_permitted": false,
+      "clarification": "This is a deliberate distinction between diagnostic numerical experimentation and production state acceptance. It revises the previous execution order without waiving any scientific acceptance requirement. A numerically converged F03 diagnostic state must remain nonproduction if mandatory predecessor or terminal physical evidence is missing."
+    },
+    "factor_levels": {
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "solver": "STAGGERED_CONSTRAINED",
+      "predictor": "MECHANICALLY_EQUILIBRATED_FIXED_DAMAGE",
+      "load_schedule": "ONE_FULL_INCREMENT"
+    },
+    "execution_envelope": {
+      "maximum_attempts": 1,
+      "maximum_physical_load_increments": 1,
+      "maximum_outer_iterations": 100,
+      "maximum_total_assemblies": 400,
+      "maximum_attempted_sparse_solves": 500,
+      "maximum_total_iterative_operator_products": 200000,
+      "maximum_walltime_seconds": 1800,
+      "maximum_preflight_read_only_assemblies": 4,
+      "maximum_new_pbs_submissions": 0,
+      "maximum_automatic_retries": 0,
+      "maximum_new_meshes": 0,
+      "maximum_additional_factorial_executions": 0,
+      "maximum_tr_direction_solves": 0,
+      "execution_environment": "Existing authenticated local numerical solver environment",
+      "budget_scope": "All preflight evaluations, predictor construction, staggered iterations, nested constrained solves and terminal verification count toward the single shared execution budget."
+    },
+    "common_donor": {
+      "path": "results/validation/case3_f1852_forward_v3_state.npz",
+      "expected_sha256": "6382400F77291A5686AA529156A139E173EEE6BF694517B764F04DC2D9B99681",
+      "mesh_path": "results/validation/case3_t2_f1852_receiver_mesh.json",
+      "expected_mesh_sha256": "D68A4472C87DA20E5CEFEC76AECA028E0307A03E87FC0298E06B58AD6915EA0A",
+      "forward_start_floor_path": "results/validation/case3_f1852_forward_start_v2_state.npz",
+      "receiver_elements": 23664,
+      "initial_displacement_mm": 0.05025,
+      "target_displacement_mm": 0.0505,
+      "increment_mm": 0.00025,
+      "initial_mechanical_residual": 5.313024326047966e-15,
+      "initial_phase_stationarity": 9.94347536925162e-07,
+      "initial_reaction_force_kN": 3.9048472084549446,
+      "classification": "IMMUTABLE_NUMERICALLY_CONVERGED_DIAGNOSTIC_BASELINE"
+    },
+    "mandatory_preflight": {
+      "hard_execution_gates": [
+        "Verify authenticated operation authority, task identity and once-only execution.",
+        "Recompute and verify the V3 donor, receiver mesh and original forward-start floor hashes.",
+        "Publish the forward-start floor SHA256 digest and its authenticated reference.",
+        "Verify compatible node, element and integration-point ordering.",
+        "Verify exact material parameters, boundary conditions, quadrature and residual normalization.",
+        "Reassemble V3 using the original accepted predecessor damage lower bound and committed-history reference.",
+        "Require mechanical residual at most 1e-10, phase stationarity at most 1e-6 and projection residual at most 1e-7.",
+        "Verify finite fields, damage feasibility and nodal irreversibility against the correct authenticated predecessor.",
+        "Verify committed quadrilateral and triangular integration-point history preservation against the authenticated same-mesh predecessor.",
+        "Confirm that the specific predecessor fixed-load reaction-force change remains within plus or minus five percent.",
+        "Verify that F03 uses the exact F04 staggered solver and predictor implementation, except for the prescribed physical load schedule."
+      ],
+      "hard_block_condition": "If any required numerical, custody, boundary-condition or state-preservation preflight check fails or cannot be evaluated, return BLOCKED without starting F03.",
+      "production_qualification_requirements": [
+        "Complete original cross-mesh mapped-floor lineage.",
+        "Formulation-consistent energy/work acceptance.",
+        "All applicable terminal numerical and physical gates."
+      ],
+      "diagnostic_exception_scope": "Missing exact external-work evidence or incomplete historical cross-mesh provenance may remain explicitly classified as unresolved during diagnostic execution, provided the actual numerical starting state and its immediate predecessor preservation checks pass. These gaps prohibit production acceptance and reuse as a production donor.",
+      "preflight_budget_rule": "Use at most four read-only residual assemblies, included in the total 400-assembly budget. Do not launch a separate expanded audit."
+    },
+    "predictor_algorithm": [
+      "Load the immutable V3 displacement, damage and committed-history arrays.",
+      "Apply the prescribed displacement of 0.0505 mm.",
+      "Hold the V3 damage field fixed.",
+      "Keep committed history immutable.",
+      "Solve the mechanical equilibrium problem using the same B1 predictor procedure as F04.",
+      "Record predictor mechanical residual, raw phase gradient, constrained phase stationarity, projection residual, reaction and energies.",
+      "Report the raw phase gradient and KKT stationarity separately."
+    ],
+    "staggered_algorithm": [
+      "Use the identical F04 staggered constrained solver implementation.",
+      "At each sweep solve mechanics for the current candidate damage.",
+      "Evaluate trial history consistently using H_trial=max(H_committed,psi_plus_trial).",
+      "Use the V3 damage as the immutable irreversibility lower bound throughout the physical increment.",
+      "Solve the existing constrained phase-field subproblem.",
+      "Re-equilibrate mechanics after updating damage.",
+      "Reassemble the common candidate state and evaluate all acceptance residuals consistently.",
+      "Record the minimum phase stationarity encountered, corresponding sweep and all other residuals at that same candidate.",
+      "Never update committed history merely because an intermediate nonlinear iterate reduces a residual.",
+      "Continue only within the authorized resource envelope.",
+      "Reserve sufficient remaining budget for terminal verification."
+    ],
+    "acceptance_criteria": {
+      "mechanical_residual_target": 1e-12,
+      "mechanical_residual_maximum": 1e-10,
+      "phase_stationarity_maximum": 1e-06,
+      "projection_residual_maximum": 1e-07,
+      "feasibility_violation_maximum": 1e-07,
+      "nodal_irreversibility_violation_maximum": 1e-07,
+      "committed_history_loss": "NONE",
+      "boundary_condition_consistency": "MANDATORY",
+      "energy_work_consistency": "MANDATORY_EXISTING_QUALIFIED_CRITERIA",
+      "fixed_load_force_continuity_maximum_percent": 5.0,
+      "force_gate_scope": "Apply the fixed-load continuity gate only across identical physical displacement states separated by transfer or restart. Do not apply it to genuine reaction-force changes from 0.05025 to 0.0505 mm.",
+      "connected_crack_advancement": "Movement must exceed documented measurement uncertainty and be supported by connected damage evolution.",
+      "production_commit_rule": "A production checkpoint may be accepted only if all applicable predecessor and terminal numerical and physical gates pass.",
+      "diagnostic_state_rule": "If the numerical gates pass but physical qualification remains incomplete, save a separately labelled diagnostic artifact. Do not commit it as an accepted physical increment or production donor."
+    },
+    "termination_rules": [
+      "Stop at the first exhausted execution budget.",
+      "Stop on nonfinite fields, irrecoverable feasibility violation, history corruption or provenance mismatch.",
+      "Stop once all numerical acceptance gates pass and terminal diagnostic verification is complete.",
+      "Do not introduce a second physical increment or automatic cutback.",
+      "Do not switch solver families or introduce artificial viscosity, altered material parameters or damage seeding.",
+      "Do not relax the phase-field stationarity tolerance to accommodate near-converged results.",
+      "Do not use the failed F04, F08 or V8 terminal states as starting donors.",
+      "Do not generate a new mesh.",
+      "Do not execute F02, F06, V9 or another factorial configuration under this approval."
+    ]
+  },
+  "required_f03_f04_comparison": {
+    "purpose": "Evaluate load-increment schedule factor C while preserving solver A0 and predictor B1.",
+    "F03": {
+      "solver": "STAGGERED_CONSTRAINED",
+      "predictor": "EQUILIBRATED_FIXED_DAMAGE",
+      "schedule_mm": [
+        0.05025,
+        0.0505
+      ]
+    },
+    "F04": {
+      "solver": "STAGGERED_CONSTRAINED",
+      "predictor": "EQUILIBRATED_FIXED_DAMAGE",
+      "planned_schedule_mm": [
+        0.05025,
+        0.050375,
+        0.0505
+      ],
+      "first_increment_failed": true,
+      "best_phase_stationarity": 1.4182736577652901e-06,
+      "best_sweep": 20,
+      "assemblies": 399,
+      "elapsed_seconds": 490.90611640000134
+    },
+    "comparison_rules": [
+      "Compare accepted displacement reached, success or failure classification and computational resource usage.",
+      "Compare residual trajectories while retaining their actual physical displacement levels.",
+      "Do not compare F03 and F04 diagnostic reaction forces as though they correspond to the same displacement.",
+      "F04 never reached 0.0505 mm. Therefore, a direct matched terminal-state comparison at the common target is unavailable unless F04 evidence changes through a separately authorized experiment.",
+      "If F03 succeeds numerically while F04 fails, the evidence supports an influence of load schedule on the tested nonlinear solver trajectory.",
+      "Do not conclude that larger increments are universally more stable.",
+      "If both fail, record their respective failure mechanisms and the minimum phase-field residual attained.",
+      "Do not calculate a complete factorial main effect from missing cells."
+    ]
+  },
+  "result_classifications": {
+    "PASS": "All applicable predecessor and terminal numerical and physical gates pass, with meaningful connected crack advancement.",
+    "FORWARD_EQUILIBRIUM_ONLY": "The physical equilibrium state is accepted, but meaningful crack advancement is not demonstrated.",
+    "NUMERICAL_PASS_DIAGNOSTIC_ONLY": "All numerical residual gates pass, but mandatory physical qualification remains incomplete. State cannot become a production donor.",
+    "FAIL_RESOURCE_LIMIT": "An authorized execution budget is exhausted before numerical acceptance.",
+    "FAIL_NUMERICAL_GATE": "A mandatory numerical acceptance requirement fails.",
+    "FAIL_PHYSICAL_GATE": "A mandatory physical requirement fails.",
+    "BLOCKED": "Mandatory authority, provenance, numerical baseline or state-preservation preconditions are missing."
+  },
+  "factorial_matrix_update": [
+    {
+      "run": "F01",
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "status": "V4_HISTORICAL_EQUIVALENCE_PENDING"
+    },
+    {
+      "run": "F02",
+      "A": 0,
+      "B": 0,
+      "C": 1,
+      "status": "PLANNED_NOT_AUTHORIZED"
+    },
+    {
+      "run": "F03",
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "status": "DIAGNOSTIC_EXECUTION_APPROVED_SUBJECT_TO_PREFLIGHT"
+    },
+    {
+      "run": "F04",
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "status": "FAIL_RESOURCE_LIMIT_INC1"
+    },
+    {
+      "run": "F05",
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "status": "V8_EQUIVALENCE_CANDIDATE"
+    },
+    {
+      "run": "F06",
+      "A": 1,
+      "B": 0,
+      "C": 1,
+      "status": "PLANNED_NOT_AUTHORIZED"
+    },
+    {
+      "run": "F07",
+      "A": 1,
+      "B": 1,
+      "C": 0,
+      "status": "V8_EQUIVALENCE_CANDIDATE"
+    },
+    {
+      "run": "F08",
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "status": "FAIL_LINE_SEARCH_INC1"
+    }
+  ],
+  "required_outputs": [
+    "Complete authenticated F03 preflight manifest.",
+    "Original V3 residual reproduction using the correct predecessor constraints.",
+    "F03 and F04 solver and predictor equivalence verification.",
+    "Complete residual trajectories with separate raw and constrained phase-field quantities.",
+    "Best recorded candidate state and corresponding residual values.",
+    "Mechanical equilibrium and constrained phase-field subproblem diagnostics.",
+    "Damage feasibility and irreversibility records.",
+    "Committed-history preservation records for quadrilateral and triangular integration points.",
+    "Reaction-force trajectory with actual physical load labels.",
+    "Elastic and fracture energies and explicitly qualified external-work estimates.",
+    "Matched-coordinate damage contours and connected crack-front measurements.",
+    "Local crack-front spatial resolution and measurement uncertainty.",
+    "Full attempted and completed resource accounting.",
+    "Explicit diagnostic versus production state classification.",
+    "Updated factorial matrix.",
+    "Commit-pinned source and numerical artifacts.",
+    "Fresh independent structured-review handoff."
+  ],
+  "preserved_assets": {
+    "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "protected_job": "1424916",
+    "preserve_h15": true,
+    "preserve_corrected_kdu": true,
+    "preserve_method_a": true,
+    "preserve_original_checkpoints": true,
+    "preserve_historical_classifications": true,
+    "preserve_pbs_accounting": true,
+    "allow_physical_model_changes": false
+  },
+  "subsequent_decision_rules": {
+    "status": "PLANNED_NOT_AUTHORIZED",
+    "if_f03_passes_all_gates": "Submit the accepted result for independent review and propose evaluation of the existing measured F1852 adaptation indicator. Remesh only when genuinely indicated.",
+    "if_f03_passes_numerically_only": "Preserve the diagnostic state and assess the exact outstanding physical qualification gaps before considering production continuation.",
+    "if_f03_fails": "Compare the three distinct observed solver behaviors: staggered deterioration, coupled TR slow descent and coupled TR line-search rejection. Request review before another factorial cell or solver variant.",
+    "if_f03_is_blocked": "Preserve V3 and publish the exact preflight failure. Do not repeatedly attempt the same operation.",
+    "if_code_freeze_is_reached": "Consolidate the successful fixed-load adaptive transition, the post-remesh numerical equilibrium and the documented unresolved propagation limitations. Do not claim full Method C completion."
+  },
+  "reviewer_decisions_and_limitations": [
+    "I have deliberately ended the sequence of repetitive offline energy audits and authorized the next factorial diagnostic comparison.",
+    "The F03 authorization does not convert V3 into a fully physically qualified production checkpoint.",
+    "The incomplete external-work reference and original mapped-history lineage remain substantive limitations.",
+    "The absence of qualified crack advancement is not itself proof that no physical damage evolution occurred.",
+    "The closure audit did not execute the requested original V3 residual reassembly, so this is included as a bounded mandatory F03 preflight check.",
+    "The 100-iteration, 400-assembly, 500-solve and 1800-second limits preserve the proposed matched experimental resource envelope.",
+    "F03 may fail; its scientific purpose is to test the load-schedule hypothesis.",
+    "No new numerical simulation was performed by this reviewer.",
+    "The December 15 code-finalization deadline remains binding without overriding numerical or physical acceptance requirements.",
+    "The parent Method C master goal remains OPEN."
+  ],
+  "instruction": "CONTINUE the factorial investigation with F03 as one bounded diagnostic experiment. Preserve the successful fixed-load force-continuity result and the V3 partial demonstration. Do not initiate another repetitive energy audit, modify the physical formulation or accept unqualified diagnostic states as production checkpoints.",
+  "next_instruction_to_antigravity": "Execute CASE3_F1852_FACTORIAL_F03_V1 exactly once under authenticated authority. First complete the mandatory numerical, custody and immediate-predecessor preservation preflight using at most four read-only residual assemblies. If these hard execution gates pass, initialize from immutable V3 at 0.05025 mm and construct the mechanically equilibrated fixed-damage B1 predictor at 0.0505 mm. Apply the unchanged F04 staggered constrained solver using one physical increment of 0.00025 mm. Enforce total outer<=100, assemblies<=400, attempted sparse solves<=500, iterative operator products<=200000, walltime<=1800 seconds, PBS=0, automatic retries=0, TR solves=0 and new meshes=0. Preserve H15, corrected Kdu, committed-history floors, nodal irreversibility, frozen UEL, protected job 1424916 and Method A. Record the full numerical and physical trajectory, including the best phase stationarity reached and the matched F03-F04 load-schedule comparison. A numerical PASS without complete physical qualification must be labelled NUMERICAL_PASS_DIAGNOSTIC_ONLY and must not become a production donor. Accept a production increment only after all applicable gates pass. Publish the evidence, commit and push the diagnostic records, update the factorial matrix and issue the next independent structured-review handoff. Do not proceed automatically to another factorial combination or solver variant.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether one full physical displacement increment with the unchanged staggered constrained solver and mechanically equilibrated predictor reaches simultaneous numerical equilibrium where the two-half-increment F04 configuration failed.",
+    "expected_numerical_result": "One bounded F03 diagnostic factorial experiment targeting 0.0505 mm, with authenticated baseline preflight, complete residual trajectories, physical preservation checks, explicit diagnostic or production classification and a controlled comparison of load-increment schedules.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
