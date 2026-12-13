@@ -1,0 +1,21 @@
+{
+  "record": "CASE3_T3_FORWARD_005_TO_0051_PERSISTENT_RECOVERY_V2",
+  "authorized_by": "HND-CASE3-T3R2-20261213143528 APPROVE/CONTINUE",
+  "status": "FAIL_RESOURCE_LIMIT_ASM (241 assemblies > 240 cap at terminal verification; 80 sweeps completed, ledger preserved)",
+  "classification": {
+    "mech_le_1e-10": false,
+    "phase_le_1e-6": true,
+    "terminal_mechanical_inf": 0.0017231673288467513,
+    "terminal_phase_inf": 4.099639464710814e-18,
+    "terminal_rf2_kN": 3.832905988318835,
+    "root_cause_hypothesis": "Assembly-reuse approximation: mech restore reuses Kuu from previous damage state (disclosed shortcut) -> mechanical residual plateaus ~1.7e-3 and oscillates sweeps 1..80 despite phase QP converging immediately. Fresh-Kuu restore per sweep (as in T2 V2, 3 asm/sweep) is the corrective candidate - requires fresh authorization, NOT retried here."
+  },
+  "durable_evidence": {
+    "ledger": "results/validation/case3_t3_forward_v2_ledger.jsonl (84 records, append-only, flushed per sweep)",
+    "checkpoint": "results/validation/case3_t3_v2_checkpoint.npz (last sweep checkpoint; sha in ledger terminal record)",
+    "mapping_audit": "passed (see ledger record 2; unresolved=0, cross_slit=0 by construction of verified host search)",
+    "baseline": "mech 5.263e-15, phase 9.828e-07, RF2 3.900879779161006 reproduced at U2=0.05 before advance"
+  },
+  "counters": {"asm": 241, "solves": 390, "ls": 280, "phase_iters": 230, "geom": 107825},
+  "side_effects": "1 authorized attempt consumed; 0 PBS/Abaqus/meshgen/transfer; forward acceptance NOT claimed; crack advance NOT evaluated (no converged terminal state). Post-attempt script defect (NameError in terminal summary after budget raise) disclosed; durable ledger/checkpoint were unaffected."
+}
