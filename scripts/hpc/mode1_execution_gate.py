@@ -236,6 +236,116 @@ def receipts(root,key):
     return load(path).get(key,{}) if path.is_file() else {}
 
 
+def named_job_identity(batch, job):
+    """Durable once-only identity independent of manifest hash (Dec 2026 fix).
+
+    Identity = campaign :: variant :: kind, derived from stable manifest
+    fields with fallbacks to job id parsing. Editing a manifest (new hash)
+    must never mint fresh submission authority for a consumed named job.
+    """
+    campaign = str(batch.get('campaign_id') or batch.get('batch_name') or '').strip()
+    job_id = str(job.get('id') or '')
+    kind = str(job.get('job_kind') or '')
+    if not kind:
+        kind = 'DATACHECK' if job_id.endswith('_DC') else 'SOLVE'
+    # Normalize kind so relabeling (e.g. DATACHECK_BOOTSTRAP <-> DATACHECK)
+    # cannot evade once-only accounting.
+    kind_up = kind.upper()
+    if 'DATACHECK' in kind_up or kind_up == 'DC':
+        kind = 'DATACHECK'
+    elif 'SOLVE' in kind_up:
+        kind = 'SOLVE'
+    variant = str(job.get('variant_id') or batch.get('variant_id') or '').strip()
+    if not variant:
+        # Derive variant token from job id, e.g. M1_C22V3_P20_DC -> P20,
+        # M1_C22_V2_F111 -> F111, M1_MC_C3_N2_RES_R3_SOLVE -> (whole id).
+        stem = job_id[:-3] if job_id.endswith('_DC') else job_id
+        for suffix in ('_SOLVE', '_DC'):
+            if stem.endswith(suffix):
+                stem = stem[:-len(suffix)]
+                break
+        variant = stem
+    if not campaign:
+        campaign = variant
+    return f"{campaign}::{variant}::{kind}"
+
+
+def named_job_ledger(data, root=ROOT):
+    """Return (and lazily backfill) the durable named-job consumption map.
+
+    Backfill is append-only reconciliation: existing batch attempts/audit
+    events and submission receipts are imported; nothing is deleted or
+    reset. Historical overruns (V1/V2 repeats) become visible as counts>1
+    but historical records are preserved verbatim.
+    """
+    named = data.setdefault('named_jobs', {})
+    if data.get('named_jobs_backfilled'):
+        return named
+    for key, record in data.get('batches', {}).items():
+        # Collect consumed job ids from attempts, audit reservations, receipts.
+        consumed = {}
+        for jid, n in (record.get('attempts') or {}).items():
+            try:
+                consumed[jid] = max(consumed.get(jid, 0), int(n))
+            except Exception:
+                consumed[jid] = max(consumed.get(jid, 0), 1)
+        for ev in record.get('audit', []) or []:
+            if ev.get('event') == 'SUBMISSION_RESERVED' and ev.get('job'):
+                jid = ev['job']
+                consumed[jid] = max(consumed.get(jid, 0), 1)
+        for jid in receipts(root, key):
+            consumed[jid] = max(consumed.get(jid, 0), 1)
+        if not consumed:
+            continue
+        # Batch context for identity derivation.
+        batch_ctx = {}
+        mpath = record.get('manifest_path')
+        if mpath and Path(mpath).is_file() and digest(Path(mpath).read_bytes()) == key:
+            try:
+                batch_ctx = load(mpath)
+            except Exception:
+                batch_ctx = {}
+        for jid, n in consumed.items():
+            job_stub = {'id': jid}
+            # Enrich kind/variant from live batch when available.
+            for j in batch_ctx.get('jobs', []) or []:
+                if j.get('id') == jid:
+                    job_stub = j
+                    break
+            ident = named_job_identity(batch_ctx, job_stub)
+            entry = named.setdefault(ident, {'count': 0, 'job_ids': [], 'manifest_keys': [], 'events': []})
+            entry['count'] = max(entry['count'], n) if jid not in entry['job_ids'] else entry['count'] + n
+            if jid not in entry['job_ids']:
+                entry['job_ids'].append(jid)
+            if key not in entry['manifest_keys']:
+                entry['manifest_keys'].append(key)
+            entry['events'].append({'job': jid, 'count': n, 'source': 'backfill', 'manifest_key': key})
+    data['named_jobs_backfilled'] = True
+    return named
+
+
+def require_named_job_fresh(batch, root=ROOT, manifest_key=None):
+    """Fail closed if a consumed named identity is re-qualified under a NEW manifest hash.
+
+    Re-preflight (``prepare``) of the *same* manifest hash must remain
+    allowed (refresh does not reset attempts; ``reserve`` still enforces
+    once-only). The loophole is an edited manifest — new hash, same
+    campaign/variant/kind — minting fresh authority. That is blocked here.
+    """
+    data = read_ledger(root)
+    named = named_job_ledger(data, root)
+    for job in batch.get('jobs', []):
+        ident = named_job_identity(batch, job)
+        entry = named.get(ident)
+        if not entry or entry.get('count', 0) <= 0:
+            continue
+        if manifest_key is not None and manifest_key in entry.get('manifest_keys', []):
+            continue  # Same-hash refresh; reserve() enforces once-only.
+        raise ValueError(
+            f'Named job already consumed (once-only): {ident} count={entry["count"]} '
+            f'jobs={entry.get("job_ids")} — manifest edits do not mint new authority')
+
+
 def require_python_review(batch, key, root=ROOT):
     """Require dispatcher-verified provenance and exact Stage A/B binding."""
     operation = batch.get('independent_review_operation', '')
@@ -388,7 +498,12 @@ def prepare(request,root=ROOT):
         if batch.get('adapter')=='mode1-uel-trace-v1':
             require(dc.get('source_sha256')==files[job['user_subroutine']] and proof.get('trace_datacheck_binding')=='PASS','Source-bound trace datacheck required')
     with locked(root):
+        # Durable named-job once-only: a consumed (campaign,variant,kind)
+        # can never be re-qualified by editing the manifest (new hash).
+        # Same-hash refresh remains allowed; reserve() enforces once-only.
+        require_named_job_fresh(batch, root, manifest_key=key)
         data=read_ledger(root)
+        named_job_ledger(data, root)
         record=data['batches'].setdefault(key,{'manifest_path':str(Path(request['manifest_path']).resolve()),'attempts':{},'audit':[]})
         for jobid,item in receipts(root,key).items():
             require(any(j['id']==jobid and j['command_sha256']==item.get('command_sha256') for j in batch['jobs']),'Receipt command mismatch')
@@ -481,11 +596,21 @@ def reserve(command,root=ROOT):
             else:
                 require(proof['active_job_count']+reservations<4,'Project resource slots occupied; refresh technical scheduler preflight')
             require(record['attempts'].get(job['id'],0)==0 and job['id'] not in receipts(root,key),'Job already submitted/reserved; reconcile scheduler; no duplicate')
+            # Durable named-job check across ALL manifest-hash revisions.
+            named=named_job_ledger(data, root)
+            ident=named_job_identity(batch, job)
+            require(not (named.get(ident) or {}).get('count',0),'Named job already consumed (once-only, hash-independent): '+ident)
             error=dependency_error(batch,key,job,root,proof=proof,record=record);require(error is None,error)
             res_id = 'RES-M1C3-N2-%s-%s' % (key[:12].upper(), job['id'])
             record.setdefault('reservations', {})[job['id']] = res_id
             record['attempts'][job['id']]=1
-            record['audit'].append({'job':job['id'],'event':'SUBMISSION_RESERVED','reservation_id':res_id,'at':datetime.now(timezone.utc).isoformat(),'command_sha256':job['command_sha256']})
+            now_iso=datetime.now(timezone.utc).isoformat()
+            record['audit'].append({'job':job['id'],'event':'SUBMISSION_RESERVED','reservation_id':res_id,'at':now_iso,'command_sha256':job['command_sha256']})
+            entry=named.setdefault(ident,{'count':0,'job_ids':[],'manifest_keys':[],'events':[]})
+            entry['count']=entry.get('count',0)+1
+            if job['id'] not in entry['job_ids']: entry['job_ids'].append(job['id'])
+            if key not in entry['manifest_keys']: entry['manifest_keys'].append(key)
+            entry['events'].append({'job':job['id'],'count':1,'event':'SUBMISSION_RESERVED','reservation_id':res_id,'at':now_iso,'manifest_key':key})
             save_ledger(data,root);return res_id
         raise ValueError('No matching technically qualified manifest; run Invoke-Mode1Execution.ps1')
 
