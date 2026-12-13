@@ -1,0 +1,26 @@
+{
+  "record": "C22_BOUNDED_RECONSTRUCTION_AUDIT_OFFLINE",
+  "executor_model": "muse-ember-1.1",
+  "basis": "HND-C22-FORENSICS-20261213-001 APPROVE offline reconstruction (corrected semantics). 0 PBS, 0 Abaqus, 0 equilibrium solves. Offline evaluations used: 2 (A*d consistency + clip sensitivity); no assembly solves.",
+  "authentic_nodal_consistency": {
+    "method": "A = arithmetic nodal mean per physical element (Cycle21 deck connectivity, 26611 parsed). Compare A*d_donor_nodes vs reported donor dmean_q/dmean_t (NPZ).",
+    "quad": {"n": 26000, "rms_diff": 0.00668, "max_abs_diff": 0.06663, "min_diff": -0.06663, "max_diff": 0.05112},
+    "tri": {"n": 611, "rms_diff": 0.005331, "max_abs_diff": 0.05518},
+    "interpretation": "Authentic nodal field is consistent with element averages to ~0.7% RMS - differences reflect GP-mean (SDV) vs nodal-mean semantics, NOT corruption. No reconstruction from averages is needed; authentic nodal donor field exists and is usable directly."
+  },
+  "bounded_projection": {
+    "formulation": "d_proj = clip(d_donor, 0, 1) (explicit feasibility projection; overshoot accounted, not silently relabeled).",
+    "overshoot_nodes_gt_1": 149,
+    "max_excess": 0.0012669116258621216,
+    "nodes_lt_0": 0,
+    "effect_on_element_averages": "A*clip vs A*raw RMS change negligible (quad RMS vs dmean 0.0066807 both); clipping is NOT a material change and cannot explain collapse."
+  },
+  "decomposition_estimates_offline": {
+    "note": "No frozen-damage equilibrium solves performed (parity-B assembler discrepancy unresolved; reviewer prohibited authoritative residual reuse). Quantities below are field-difference magnitudes, NOT force decompositions.",
+    "damage_overshoot_effect": "Receiver SDV1 mean +0.496 vs donor (all variants identical). Bounded projection eliminates only donor >1 excess (<=0.0013/node) - negligible vs +0.50 spurious growth. Damage growth is receiver-generated in inc1, not donor-carried.",
+    "history_effect_corrected": "Trial history (SDV2/16): quad RMS diff 18.9 kN/mm2, 33% reduced; tri never reduced. Committed history MISSING. History alteration is substantial but secondary to damage growth in observable magnitude; causal share unquantified without solves (prohibited this step).",
+    "nodal_absence_effect": "Receiver |du| RMS 0.0453 mm, max du2 0.105 mm vs donor. Nodal u/d never initialized in V1/V2/V3 decks (SOLUTION-only). This remains the prime structural suspect alongside KINC<=1 COMMON re-pin (source-verified hazard, causal share unproven).",
+    "ranking_hypothesis": "1) nodal-field absence + inc1 COMMON lifecycle (history not established as committed) -> 2) spurious damage growth (consequence) -> 3) degradation collapse -> force. Donor overshoot/clipping: negligible."
+  },
+  "next_proposal": "ONE bounded HPC diagnostic (requires fresh Decision A): identical-mesh hold with (a) nodal u/d initialization via supported mechanism to be identified in preflight (NOT rejected TYPE=DISPLACEMENT for SVARS; nodal SOLUTION/IC for DOF1-3 fields only), (b) tri-correct history, (c) single increment (S01 control repeat under new init). Envelope to be proposed after mechanism verification. No uplift of V3 identities; fresh named jobs."
+}

@@ -1,0 +1,35 @@
+{
+  "record": "C22_HISTORY_CHANNEL_CORRECTION_APPEND_ONLY",
+  "executor_model": "muse-ember-1.1",
+  "response_to": "HND-C22-FORENSICS-20261213-001 section B (REJECT history-wipe claim)",
+  "withdrawn_claim": "Receiver quad SDV5-8/SDV9-12 == 0 proves committed history wiped (C22_FIRST_INCREMENT_STATE_FORENSICS.json D3, committed d2090d967). WITHDRAWN.",
+  "verified_source": {
+    "file": "models/pandey_kumar_mode1/323_c22_factorial_v2/varF000/f42_mixed_uel.for (sha CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6)",
+    "visualizer_header_lines_53_61": "STATEV1=d, STATEV2=H, STATEV14=d, STATEV15=g(d), STATEV16=H, STATEV17=E_frac, STATEV18=E_elas, STATEV19=psi_f, STATEV20=psi_e",
+    "writes_lines_893_903": "STATEV1/14=SV_PHASE_TRIAL; STATEV2=SV_H_TRIAL(PHYSIDX,KPT_IDX); STATEV15=(1-d)^2+1e-7; STATEV16=SV_H_TRIAL; STATEV17/18 energies; STATEV19/20 densities. SDV5-12 never assigned by visualizer -> zeros are unassigned slots, not history.",
+    "distinction": "UEL SVARS (phase/mech elements) != UMAT STATEV (companion visualization element) != ODB SDV numbering of originating element."
+  },
+  "corrected_history_audit_SDV2_SDV16": {
+    "method": "Physical layer el-53222; quad all 4 IPs vs donor hq[ip]; tri IP1 vs ht. SDV2 vs SDV16 agreement max abs diff = 0.0 (both tags). Observable = visualized TRIAL history proxy; internal COMMITTED COMMON history remains MISSING/unobservable.",
+    "quad_n": 104000,
+    "quad_diff_min": -271.48553466796875,
+    "quad_diff_max": 603.9683227539062,
+    "quad_diff_mean": 1.1578493714985225,
+    "quad_diff_rms": 18.945294492188143,
+    "quad_frac_negative": 0.3651346153846154,
+    "quad_frac_reduced_beyond_1e-7": 0.3325192307692308,
+    "tri_n": 611,
+    "tri_diff_min": 0.0,
+    "tri_diff_max": 11.370704889297485,
+    "tri_diff_mean": 0.07629249220374355,
+    "tri_frac_negative": 0.0,
+    "identical_across": ["S01 inc1", "P20 inc1", "V2F111"]
+  },
+  "revised_interpretation": "Trial history is SUBSTANTIALLY ALTERED (33% of quad GPs reduced vs donor, RMS 18.9 kN/mm2, range -271..+604) but NOT zeroed. Tri trial history never decreases (ratchet rebuild from receiver psi+). Whether committed history was preserved cannot be determined from visualization outputs. KINC<=1 pinning and tri SVARS7 hazards remain source-level possibilities with unquantified causal share.",
+  "u_column_audit": {
+    "extractor": "models/pandey_kumar_mode1/324_c22_factorial_v3/extract_v3_forensics.py writes header 'node,ncomp,u0,u1' but rows 'node,u0,u1' (ncomp never written). Parsers in this session correctly used cols [node,u0,u1] (verified: RP 999999 row = 0.0, 0.27179256081581116). No shift occurred in reported du stats (recomputed identically). Header defect recorded; files preserved unchanged."
+  },
+  "donor_hash_reconciliation_fix": "CORRECTING C22_V3_PROVENANCE_RECONCILIATION.json verdict: fresh retrieval confirms FACTORIAL_V3_RESULTS.json AT e79104d48 DOES contain the malformed donor hash (duplicated FC1EB9). The reconciliation claim 'committed value correct' was WRONG. Correct NPZ hash recomputed from bytes: B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6. Original summary preserved unmodified; this append-only record is authoritative.",
+  "frame_identity": "S01/V2F111: 2 frames (initial + accepted inc1), extractor used last. P20: 3 frames, extractor used index1 (accepted inc1; inc2 attempt frame discarded). Step incrementedNumber not asserted in script - limitation recorded; RF/dat + sta corroborate inc1 identity.",
+  "pbs_consumed": 0
+}

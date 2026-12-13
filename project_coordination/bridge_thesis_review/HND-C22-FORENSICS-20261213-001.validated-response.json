@@ -1,0 +1,550 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "reviewer_model": "GPT-6.2",
+  "author": "command-code",
+  "author_model": "muse-ember-1.1",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-C22-FORENSICS-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "review_type": "DECISION_B_FORENSICS_REVIEW_PLUS_DECISION_A_NEXT",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "rationale": "Approve the bounded offline reconstruction operation, but accept the forensic record only with a major scientific correction. Independent inspection of the actual frozen Fortran source reveals that the companion visualization UMAT writes history to STATEV2 and STATEV16, not STATEV5-12. Consequently, the reported zero-valued visualization SDV5-12 cannot establish that the UEL committed history was wiped. This is a material state-variable interpretation error. The diffuse damage increase, degradation loss and reaction-force collapse remain important evidence, but the history-wipe mechanism must be reassessed using the correct visualization output channels before any further numerical campaign. The next operation should first correct the forensic evaluator, then perform a bounded admissible-field reconstruction and residual decomposition.",
+  "review_summary": {
+    "A_forensics_results_review": {
+      "decision": "APPROVE",
+      "classification": "PARTIAL_FORENSIC_ACCEPTANCE_WITH_MANDATORY_STATE_SEMANTICS_CORRECTION",
+      "accepted_findings": {
+        "donor_reaction_force_kn": 0.4573776125907898,
+        "receiver_reaction_force_kn": 0.0049088086,
+        "receiver_displacement_mm": 0.27179256,
+        "relative_force_error_percent": -98.92674926256353,
+        "best_completed_Abaqus_factorial_force_error_percent": 60.89,
+        "quad_element_average_damage_change_mean": 0.49582123868525985,
+        "tri_element_average_damage_change_mean": 0.46494209069123493,
+        "quad_elements_with_damage_reduction": 544,
+        "tri_elements_with_damage_reduction": 1,
+        "quad_degradation_change_mean": -0.5366437114109831,
+        "quad_fraction_degradation_reduction_exceeding_0_1": 0.8089615384615385,
+        "tri_degradation_change_mean": -0.5496042581741314,
+        "displacement_difference_rms_mm_reported": 0.04532876034531563,
+        "maximum_displacement_u2_difference_mm_reported": 0.10502181202173233,
+        "donor_maximum_nodal_damage": 1.0012669116258621,
+        "donor_nodes_above_damage_upper_bound": 149,
+        "receiver_element_average_damage_minimum": -0.0002311,
+        "receiver_element_average_damage_maximum": 1.001,
+        "receiver_elastic_energy_knmm": 0.00066708876,
+        "receiver_fracture_energy_knmm": 4.5459388,
+        "donor_terminal_energy": "MISSING_NOT_RECOVERED"
+      },
+      "scientific_interpretation": [
+        "The recovered raw reaction-force print records corroborate the severe fixed-load force discontinuity at the intended reference displacement.",
+        "The reported widespread increase in element-average damage and reduction of the mechanical degradation factor are strong evidence of an unacceptable receiver-state reconstruction.",
+        "The damage changes affect a substantial fraction of the mesh, rather than only a few elements in the remaining ligament.",
+        "A purely localized physical ligament-instability explanation is therefore less persuasive, although genuine instability may still contribute.",
+        "The observed element-average damage reductions establish violations of element-average damage monotonicity. Exact nodal irreversibility violations cannot be quantified from those averages alone.",
+        "Element-average damage outside the physical interval is evidence of an inadmissible represented damage field, subject to confirming that the extracted visualization data correspond to the accepted state.",
+        "Identical displacement fields and identical SDV summaries do not establish that every state variable at every integration point is identical.",
+        "No full coupled equilibrium or force-continuity improvement has been established."
+      ]
+    },
+    "B_critical_state_variable_interpretation_correction": {
+      "decision": "REJECT",
+      "rejected_claim": "The reported zero-valued receiver visualization SDV5-8 and SDV9-12 prove that the quadrilateral committed history was wiped.",
+      "classification": "CONFIRMED_FORENSIC_OUTPUT_CHANNEL_INTERPRETATION_ERROR",
+      "source": {
+        "path": "models/pandey_kumar_mode1/323_c22_factorial_v2/varF000/f42_mixed_uel.for",
+        "reviewed_commit": "d2090d967d110b925028a7976701c05c688d1558",
+        "source_region": "Companion visualizer UMAT, approximately lines 835-910"
+      },
+      "directly_verified_visualization_mapping": {
+        "physical_element_index": "PHYSIDX = NOEL - 2 * NPHYS_VAL",
+        "STATEV1": "SV_PHASE_TRIAL(PHYSIDX)",
+        "STATEV2": "SV_H_TRIAL(PHYSIDX,KPT_IDX)",
+        "STATEV14": "SV_PHASE_TRIAL(PHYSIDX)",
+        "STATEV15": "(1-SV_PHASE_TRIAL(PHYSIDX))**2 + 1e-7",
+        "STATEV16": "SV_H_TRIAL(PHYSIDX,KPT_IDX)",
+        "STATEV17": "SV_E_FRAC(PHYSIDX)",
+        "STATEV18": "SV_E_ELAS(PHYSIDX)",
+        "STATEV19": "SV_PSI_F(PHYSIDX)",
+        "STATEV20": "SV_PSI_E(PHYSIDX)",
+        "STATEV5_through_STATEV12": "Not assigned by the inspected companion visualization UMAT."
+      },
+      "distinction": {
+        "UEL_SVARS": "Internal state-variable array belonging to the phase or mechanical user element.",
+        "UMAT_STATEV": "State-variable array belonging to the separate companion visualization element.",
+        "ODB_SDV": "Output associated with the actual originating element and its state-variable layout. The visualization element's SDV numbering must not be interpreted as the UEL SVARS numbering.",
+        "consequence": "Visualization SDV9-12 are not equivalent to phase-element UEL SVARS9-12."
+      },
+      "impact_on_previous_findings": [
+        "The reported 104000 zero-valued quadrilateral SDV9-12 comparisons do not establish loss of the actual history field.",
+        "The reported zero-valued triangular SDV6/8/9 comparisons likewise cannot establish triangular history loss.",
+        "The nonzero triangular SDV2 and SDV16 values are relevant history observations because the visualizer explicitly writes those channels from the trial COMMON history.",
+        "The actual quadrilateral trial-history field must be reconstructed from visualization SDV2 or SDV16 at all four corresponding integration points.",
+        "The actual triangular trial-history field must be reconstructed from visualization SDV2 or SDV16 at its single corresponding integration point.",
+        "Direct internal committed COMMON history remains unobservable from these visualization channels alone.",
+        "The frozen UEL's repeated first-increment initialization branch and triangular SVARS7 semantic conflict remain genuine source-level hazards. Their numerical causal contributions are not yet established."
+      ],
+      "required_immediate_correction": [
+        "Publish an append-only correction withdrawing the definitive history-wipe conclusion based on visualization SDV5-12.",
+        "Preserve the previous forensic record unchanged as historical evidence.",
+        "Use the already extracted SDV2 and SDV16 data to recompute the quadrilateral and triangular history audits.",
+        "Verify agreement between SDV2 and SDV16 at every available physical integration point.",
+        "Use all four actual quadrilateral visualization integration points rather than interpreting four unused state-variable slots at one point as four history values.",
+        "Use one active integration point for triangular elements.",
+        "Verify the originating visualization element type, material assignment, physical-label correspondence and integration-point correspondence.",
+        "Classify the observable history as the visualized trial-history proxy, not a direct measurement of internal committed COMMON history.",
+        "Record whether history decreases, increases, remains preserved or becomes inconsistent at each physical integration point.",
+        "Do not proceed on the assumption that history is zero until the correct output channels demonstrate that result."
+      ],
+      "priority": "HIGHEST_PRIORITY_BEFORE_ANY_NEW_NUMERICAL_INTERPRETATION"
+    },
+    "C_extraction_and_provenance_corrections": {
+      "decision": "APPROVE",
+      "classification": "PARTIALLY_RECONCILED_WITH_SPECIFIC_REMAINING_DEFECTS",
+      "findings": [
+        {
+          "issue": "Displacement CSV schema inconsistency.",
+          "directly_verified_observation": "The committed extract_v3_forensics.py writes a header containing node, ncomp and displacement component names, but its data rows contain the node label followed directly by displacement components. No ncomp value is written.",
+          "required_action": "Inspect the actual generated CSV files and their parser. Ensure that U1 and U2 have not been shifted or incorrectly labelled. Recompute the reported displacement RMS difference and extrema using correctly identified columns. Preserve the original extraction files."
+        },
+        {
+          "issue": "Frame identity selection.",
+          "directly_verified_observation": "The extractor selects P20 frame index 1 and the last frame for other receivers without explicitly validating incrementNumber in the published script.",
+          "required_action": "Confirm actual step name, increment number, frame value and accepted-state identity from existing extraction metadata. If confirmation is unavailable, state the limitation."
+        },
+        {
+          "issue": "Element and node correspondence.",
+          "required_action": "Verify complete key-based correspondence using instance identity, node label, physical element label and integration-point index. Do not rely solely on row ordering or the first available ODB instance."
+        },
+        {
+          "issue": "Historical donor-hash reconciliation contradiction.",
+          "directly_verified_observation": "A fresh retrieval of FACTORIAL_V3_RESULTS.json at commit e79104d484866fa4aae9350d8a93f7e06d1af3c1 still contains the malformed donor hash with the duplicated FC1EB9 sequence. The new reconciliation record claims the committed value was correct.",
+          "required_action": "Correct that reconciliation statement through an append-only record. The original committed summary contains the malformed value. Independently recomputing the correct NPZ hash is sufficient to establish custody if supported by authentic binary evidence; it does not make the original text correct."
+        },
+        {
+          "issue": "Reservation provenance.",
+          "status": "PARTIAL_INCOMPLETE",
+          "required_action": "Retain the reported controller-to-PBS mapping and the acknowledged watchdog-label mismatch. Do not claim complete reservation binding."
+        },
+        {
+          "issue": "Additional login-node datachecks.",
+          "status": "TWO_DISCLOSED_NOT_RETROACTIVELY_AUTHORIZED",
+          "required_action": "Preserve their accounting and documented authorization limitation. Future execution proposals must explicitly include any required additional licensed datachecks."
+        }
+      ],
+      "correct_donor_npz_sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+      "execution_budget_status": {
+        "V3_PBS_consumed": 4,
+        "V3_PBS_remaining": 0,
+        "new_PBS_authorized": 0,
+        "historical_records_reset": false
+      }
+    },
+    "D_next_offline_operation": {
+      "decision": "APPROVE",
+      "operation_id": "C22_BOUNDED_PHASE_RECONSTRUCTION_OFFLINE_V1",
+      "authorization_status": "APPROVED_WITH_CORRECTED_STATE_SEMANTICS_AND_IDENTIFIABILITY_REQUIREMENTS",
+      "objective": "Determine how much of the unacceptable receiver response is associated with altered damage degradation, displacement reconstruction and the correctly observed history field, while establishing an explicitly admissible offline phase-field reconstruction.",
+      "execution_order": [
+        "Correct the visualization history-channel interpretation.",
+        "Correct and verify displacement extraction column semantics.",
+        "Recompute donor-relative history and degradation comparisons.",
+        "Construct the bounded phase-field projection.",
+        "Evaluate the controlled offline residual and reaction-response cases.",
+        "Publish one evidence-based continuation proposal."
+      ],
+      "D1_corrected_history_audit": {
+        "inputs": [
+          "Authentic Cycle21 donor NPZ B48854FA.",
+          "Existing S01 accepted receiver extracts.",
+          "Existing P20 accepted increment-1 receiver extracts.",
+          "Existing V2 F111 receiver extracts.",
+          "Frozen UEL and visualization UMAT source."
+        ],
+        "required_results": [
+          "Actual quadrilateral SDV2 and SDV16 arrays reconstructed at 104000 physical integration points.",
+          "Actual triangular SDV2 and SDV16 arrays reconstructed at 611 physical integration points.",
+          "Integration-point correspondence coverage.",
+          "Minimum, maximum and RMS history differences.",
+          "History reduction and increase counts.",
+          "Spatial localization of history differences.",
+          "SDV2 versus SDV16 consistency.",
+          "Explicit distinction between visualized trial history and unobservable committed history."
+        ],
+        "failure_handling": "If any correct history channel or integration-point record is missing, mark that comparison MISSING. Do not substitute zeros or unused visualization state slots."
+      },
+      "D2_bounded_phase_field_reconstruction": {
+        "recommended_mathematical_formulation": "Minimize 0.5*||W^(1/2)(A*d-m_donor)||_2^2 + 0.5*lambda*||L*(d-d_reference)||_2^2 subject to explicitly documented nodal bounds and preserved crack boundary conditions.",
+        "definitions": {
+          "A": "Element averaging operator consistent with the frozen UEL's actual arithmetic nodal averaging for quadrilateral and triangular phase elements.",
+          "m_donor": "Authentic donor element-average damage field.",
+          "W": "Documented positive element-area or equivalent physically justified weighting.",
+          "L": "Optional regularization operator, identified and justified explicitly.",
+          "d_reference": "Authentic donor nodal damage or a separately labelled admissible reference."
+        },
+        "mandatory_comparison": "Because an authentic donor nodal damage array already exists, first compare its actual element averages A*d_donor against the reported donor element-average SDVs. Do not unnecessarily reconstruct a nodal field from averages without testing the available authentic nodal field.",
+        "donor_feasibility_conflict": {
+          "reported_maximum_damage": 1.0012669116258621,
+          "reported_number_of_nodes_above_one": 149,
+          "maximum_upper_bound_violation": 0.0012669116258621,
+          "classification": "INCOMPATIBLE_STRICT_BOUNDS_AND_UNCHANGED_DONOR_IRREVERSIBILITY",
+          "explanation": "The simultaneous constraints d_receiver >= d_donor and d_receiver <= 1 are infeasible at donor nodes whose damage exceeds one. A bounded projection cannot satisfy both constraints exactly.",
+          "required_handling": [
+            "Preserve the original inadmissible donor as the reference record.",
+            "Report all 149 conflicting nodes and their overshoot magnitudes.",
+            "Construct a separately labelled feasibility-restored donor candidate if needed.",
+            "If using min(d_donor,1) as the lower bound of a diagnostic projection, explicitly record that this relaxes irreversibility relative to the original donor at overshooting nodes.",
+            "Do not classify the projected field as an unchanged donor state or a production transfer pass.",
+            "Preserve irreversible lower bounds relative to the admissible reference wherever mathematically feasible.",
+            "Do not prescribe the reconstructed phase field as a permanent damage lock in a production solve."
+          ]
+        },
+        "required_projection_metrics": [
+          "Nodal feasibility residual.",
+          "Element-average reconstruction RMS and maximum error.",
+          "Area-weighted reconstruction error.",
+          "Projection-induced damage reductions relative to the authentic donor.",
+          "Total number of modified nodes.",
+          "Deviation of g(d_mean) from the authentic donor degradation field.",
+          "Regularization strength and objective value.",
+          "Projection convergence and optimality diagnostics."
+        ],
+        "solver_scope": "A bounded linear least-squares or quadratic-programming projection is allowed as field reconstruction. It is not authorization for a coupled mechanical or phase-field equilibrium solve."
+      },
+      "D3_offline_decomposition": {
+        "approved": true,
+        "critical_identifiability_note": "At fixed displacement and fixed damage, changing the history field H does not directly change the mechanical degradation factor or the mechanical reaction force in the inspected hybrid formulation. History influences the phase-field driving residual and may indirectly change force through subsequent damage evolution. Therefore, a frozen-state evaluation cannot assign an independent percentage of the total reaction-force collapse to history loss without a coupled evolution experiment.",
+        "additional_identifiability_limit": "Missing primary-field initialization is an initial-state and path-dependent mechanism. Differences between donor and receiver displacement fields can be evaluated, but a static endpoint decomposition cannot uniquely quantify the causal contribution of the initialization path.",
+        "prohibited_claim": "Do not force the three proposed mechanisms to sum to 100 percent of the reaction-force loss or present their contributions as uniquely identified causal percentages.",
+        "evaluation_matrix": [
+          {
+            "id": "E0",
+            "displacement": "Authentic donor u",
+            "damage": "Authentic donor d and actual element-average degradation",
+            "history": "Authentic donor H",
+            "purpose": "Reference parity and evaluator-consistency audit."
+          },
+          {
+            "id": "E1",
+            "displacement": "Authentic donor u",
+            "damage": "Authentic donor d and unchanged degradation",
+            "history": "Correctly extracted receiver visualized history",
+            "purpose": "Isolate phase-field driving-residual sensitivity to the observed history difference."
+          },
+          {
+            "id": "E2",
+            "displacement": "Authentic donor u",
+            "damage": "Authentic donor d and unchanged degradation",
+            "history": "Zero history as a deliberately artificial diagnostic control",
+            "purpose": "Measure zero-history sensitivity without claiming that the actual receiver history is zero."
+          },
+          {
+            "id": "E3",
+            "displacement": "Authentic donor u",
+            "damage": "Receiver element-average degradation",
+            "history": "Not varied in mechanical evaluation",
+            "purpose": "Measure instantaneous stiffness and reaction-response sensitivity to the observed degradation change."
+          },
+          {
+            "id": "E4",
+            "displacement": "Correctly extracted receiver u",
+            "damage": "Authentic donor element-average degradation",
+            "history": "Not varied in mechanical evaluation",
+            "purpose": "Measure displacement-field sensitivity under preserved donor degradation."
+          },
+          {
+            "id": "E5",
+            "displacement": "Correctly extracted receiver u",
+            "damage": "Receiver element-average degradation",
+            "history": "Correctly observed receiver history where available",
+            "purpose": "Compare the reconstructed receiver mechanical response against the authentic reported receiver force."
+          },
+          {
+            "id": "E6",
+            "displacement": "Authentic donor u",
+            "damage": "Explicitly labelled bounded projected phase field",
+            "history": "Authentic donor H",
+            "purpose": "Assess mechanical-response and phase-residual sensitivity to admissibility restoration."
+          },
+          {
+            "id": "E7",
+            "displacement": "Authentic donor u",
+            "damage": "Explicitly labelled bounded projected phase field",
+            "history": "Independently evaluated driving-history consistency field",
+            "purpose": "Evaluate admissible reconstruction and history-floor consistency without evolving the state."
+          }
+        ],
+        "evaluation_requirements": [
+          "Each evaluation must retain exact field definitions and physical units.",
+          "Use the frozen UEL's actual element-average mechanical degradation convention.",
+          "Use consistent quadrilateral and triangular integration rules.",
+          "Audit the undegraded driving energy psi_plus independently where supported.",
+          "Do not treat history as an independent mechanical stiffness parameter when the implemented equations do not do so.",
+          "Distinguish a computed boundary reaction at a nonequilibrated displacement field from an equilibrium reaction force.",
+          "Report free-DOF mechanical residuals for every applicable frozen-field mechanical evaluation.",
+          "Report raw phase residual and constrained phase-field stationarity where the evaluator supports them.",
+          "Do not claim phase residual parity if the required receiver nodal damage is unavailable.",
+          "Report interaction or non-additivity between displacement-field and degradation-field changes.",
+          "Do not use the previously inconsistent parity B assembler as authoritative without establishing compatibility with the actual frozen UEL.",
+          "If a required field is unavailable, skip the affected evaluation and report MISSING rather than fabricating a reconstruction."
+        ]
+      },
+      "D4_required_deliverables": [
+        "C22_STATE_VARIABLE_SEMANTICS_CORRECTION.json",
+        "C22_CORRECTED_QUAD_TRI_HISTORY_AUDIT.json",
+        "C22_EXTRACTION_SCHEMA_AUDIT.json",
+        "C22_BOUNDED_RECONSTRUCTION_AUDIT.json",
+        "C22_DONOR_FEASIBILITY_CONFLICT.json",
+        "C22_OFFLINE_REACTION_AND_RESIDUAL_DECOMPOSITION.json",
+        "C22_PROVENANCE_RECONCILIATION_ADDENDUM.json",
+        "Donor and receiver history comparison plots using SDV2 or SDV16.",
+        "Bounded projected damage and signed projection-error plots.",
+        "Donor and receiver mechanical degradation comparison plots.",
+        "A clearly labelled decomposition table distinguishing measured endpoint sensitivities from unverified causal contributions.",
+        "One subsequent evidence-based numerical operation proposal."
+      ]
+    },
+    "E_bounded_execution_authority": {
+      "decision": "APPROVE",
+      "limits": {
+        "new_PBS_submissions": 0,
+        "new_Abaqus_datachecks": 0,
+        "new_Abaqus_solver_runs": 0,
+        "new_ODB_extraction_runs": 0,
+        "existing_extracted_field_data_reuse": true,
+        "local_Python_analysis": true,
+        "local_constrained_field_projection": true,
+        "maximum_field_projection_runs": 1,
+        "maximum_offline_assembly_evaluations": 8,
+        "maximum_aggregate_local_computation_walltime_seconds": 1800,
+        "new_mechanical_equilibrium_solves": 0,
+        "new_phase_field_equilibrium_solves": 0,
+        "new_coupled_Newton_solves": 0,
+        "new_nonlinear_continuation_runs": 0,
+        "automatic_retries": 0,
+        "direct_qsub": 0,
+        "frozen_uel_modifications": 0,
+        "licence_gate_changes": 0,
+        "protected_job_1424916_modifications": 0
+      },
+      "existing_artifact_access": "Reuse existing compact ODB extracts and already available authentic source artifacts. If essential raw extraction files remain remote-only and cannot be retrieved under existing valid read-only authority, identify the exact missing artifact and continue other independent offline tasks. Do not launch another Abaqus extraction or analysis under this envelope.",
+      "scope_note": "The eight evaluations are a maximum, not a requirement to execute unsupported or redundant evaluations. Prioritize correct history semantics, reference parity and degradation sensitivity."
+    },
+    "F_scientific_continuation_decision_tree": {
+      "branches": [
+        {
+          "condition": "Corrected SDV2/16 history extraction confirms widespread loss of authentic donor trial history.",
+          "next_direction": "Prioritize a genuine history-initialization and primary-field restoration protocol. Establish whether the necessary state can be initialized with the frozen UEL before allocating another Abaqus campaign."
+        },
+        {
+          "condition": "Corrected SDV2/16 history extraction shows substantially preserved or increased history.",
+          "next_direction": "Withdraw the history-wipe hypothesis as the primary explanation and focus on damage equilibrium, field initialization, oversized driving energy and staggered mechanical degradation."
+        },
+        {
+          "condition": "The donor nodal field and donor element-average visualization field are substantially inconsistent.",
+          "next_direction": "Prioritize reconciliation of the donor primary-field and mechanical degradation representations before further coupled reconstruction."
+        },
+        {
+          "condition": "Bounded phase reconstruction preserves mechanical parity and produces a sufficiently consistent constrained phase residual.",
+          "next_direction": "Prepare a bounded independent constrained continuation proposal using authentic displacement, admissible phase field and preserved committed history. Do not claim a production pass from projection alone."
+        },
+        {
+          "condition": "The frozen Abaqus UEL cannot establish authentic donor primary fields or history consistently.",
+          "next_direction": "Document the exact implementation limitation and evaluate the existing independent Python continuation route. Any modification of the frozen UEL requires a separate explicit owner decision."
+        },
+        {
+          "condition": "Corrected offline evaluation cannot reproduce donor or receiver mechanical reaction forces.",
+          "next_direction": "Resolve evaluator parity before undertaking further mechanistic decomposition or new HPC experiments."
+        }
+      ],
+      "prohibited_next_operations": [
+        "Another arbitrary increment-count factorial.",
+        "A blind V3 rerun with smaller cutbacks.",
+        "A solver campaign based on the incorrect interpretation of visualization SDV5-12.",
+        "Permanent damage locking to obtain force agreement.",
+        "Silent modification of the infeasible donor state.",
+        "Automatic modification of the frozen UEL.",
+        "Claiming full Method C qualification from a frozen-field mechanical diagnostic."
+      ]
+    },
+    "G_parallel_research_priority": {
+      "decision": "APPROVE",
+      "status": "CONTINUE_AND_PRIORITIZE_EARLIER_LOAD_CYCLE1_PREPARATION",
+      "instruction": "Do not allow Cycle22 to monopolize the remaining research effort. The December 15 code-finalization deadline makes an earlier-load physically defensible remeshing demonstration particularly important. Continue the previously authorized Cycle1 preparation independently of the Cycle22 forensic corrections.",
+      "preserve": [
+        "H15 committed-history-floor correction.",
+        "Consistent Jacobian.",
+        "Improved predictor.",
+        "Mechanical residual target 1e-12 and upper limit 1e-10.",
+        "Phase-field stationarity tolerance 1e-6.",
+        "Feasibility tolerance 1e-7.",
+        "Reaction-force continuity within plus or minus 5 percent.",
+        "Damage irreversibility and energy/work consistency.",
+        "Method A results.",
+        "Frozen UEL."
+      ],
+      "new_cycle1_PBS_submissions": 0,
+      "new_cycle1_equilibrium_solves": 0,
+      "required_next_action": "Complete the existing Cycle1 qualification preparation and publish its own bounded execution proposal rather than waiting for the entire Cycle22 investigation to be resolved."
+    }
+  },
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "d2090d967d110b925028a7976701c05c688d1558",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/d2090d967d110b925028a7976701c05c688d1558",
+      "finding": "Retrieved the forensic closeout commit and inspected the committed history, damage, degradation, displacement, energy, raw reaction-force and provenance audit additions."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/323_c22_factorial_v2/varF000/f42_mixed_uel.for",
+      "finding": "Retrieved and inspected the actual companion visualizer UMAT. History is written to STATEV2 and STATEV16 from SV_H_TRIAL. STATEV5-12 are not assigned by this UMAT. This directly contradicts the use of visualization SDV5-12 as evidence of actual quadrilateral history loss."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "models/pandey_kumar_mode1/324_c22_factorial_v3/extract_v3_forensics.py",
+      "finding": "Inspected the extraction implementation. Its displacement CSV header contains an additional ncomp column that is absent from the data rows. The frame-selection and element-identity assumptions also require explicit verification."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/forensics_v3/RF_RAW_EVIDENCE.json",
+      "finding": "The committed extracted force-print records contain reference node 999999, displacement 0.27179256 mm and reaction force 0.0049088086 kN for S01 and P20. The raw remote DAT files were not independently opened."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/forensics_v3/C22_FIRST_INCREMENT_MECHANICAL_DEGRADATION_AUDIT.json",
+      "finding": "The published audit reports widespread degradation reduction and substantial displacement differences. Its numerical arrays and displacement parser were not independently rerun."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/forensics_v3/C22_FIRST_INCREMENT_QUAD_TRI_HISTORY_AUDIT.json",
+      "finding": "The published history audit primarily compares unused visualization state slots against donor integration-point histories. Its principal history-wipe conclusion is not scientifically supported by the actual visualizer mapping."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/forensics_v3/C22_FIRST_INCREMENT_ENERGY_AND_FORCE_AUDIT.json",
+      "finding": "Authentic donor terminal energies are explicitly marked missing. The unrelated short-run energy file was not substituted."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/C22_V3_PROVENANCE_RECONCILIATION.json",
+      "finding": "The reconciliation record acknowledges incomplete watchdog reservation binding and two additional login-node datachecks that were not retroactively authorized."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "e79104d484866fa4aae9350d8a93f7e06d1af3c1",
+      "artifact": "results/validation/case3_c22_parallel_investigation/FACTORIAL_V3_RESULTS.json",
+      "finding": "Fresh retrieval confirms that the originally committed donor hash contains the duplicated FC1EB9 substring. The subsequent reconciliation claim that this committed value was correct is contradicted by the retrieved file."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "The complete donor NPZ binary rehash, actual ODB field arrays, identical receiver displacement fields, reported elementwise damage statistics and local extraction execution accounting have not been independently reproduced."
+    },
+    {
+      "classification": "INFERRED",
+      "finding": "The immediate mechanical cause of the force collapse is consistent with the reported severe degradation-field change. Its underlying cause remains unresolved and cannot yet be attributed uniquely to history loss, primary-field initialization or physical instability."
+    }
+  ],
+  "gaps": [
+    "Correct quadrilateral visualization SDV2 and SDV16 integration-point history comparisons are not yet published.",
+    "Correct triangular history interpretation requires the same source-consistent audit.",
+    "The definitive history-wipe conclusion based on unused visualization SDV slots must be withdrawn.",
+    "Actual committed COMMON history remains unobservable from the available visualization fields.",
+    "Receiver nodal DOF3 remains missing.",
+    "The displacement CSV header and row mismatch may affect previously reported displacement comparisons.",
+    "Complete state-frame identity and integration-point correspondence require additional verification.",
+    "The authentic donor NPZ bytes were not independently retrieved or rehashed in this review.",
+    "The original committed malformed donor hash has not yet been correctly described in the append-only reconciliation.",
+    "Authentic donor terminal energy and external work remain unavailable.",
+    "Reservation-to-watchdog binding remains incomplete.",
+    "The donor itself violates the proposed damage feasibility tolerance.",
+    "No bounded reconstruction results exist yet.",
+    "No valid unique causal decomposition of history, damage and initialization contributions has been established.",
+    "No new physically qualified coupled equilibrium, adaptive transfer or forward fracture progression has been demonstrated."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation": "EXECUTE_C22_BOUNDED_PHASE_RECONSTRUCTION_OFFLINE_V1",
+    "priority": "IMMEDIATE",
+    "instruction": "CONTINUE WORKING. A major correction has been identified through independent inspection of the actual frozen UEL/UMAT source. The visualization UMAT writes trial history to SDV2 and SDV16; it does not assign SDV5-12. Therefore, the zero-valued SDV5-12 evidence cannot establish history wipe. Immediately recompute quadrilateral and triangular history comparisons from the correct integration-point output channels using the existing extracted data. Verify the displacement CSV parser because the published extractor header contains an extra ncomp column absent from its rows. Correct the forensic conclusions and the contradictory donor-hash reconciliation through append-only records. Then execute the approved bounded offline phase reconstruction and at most eight controlled assembly evaluations. Explicitly acknowledge the infeasible intersection of strict damage bounds and irreversibility at the 149 overshooting donor nodes. Do not artificially allocate independent causal percentages to history loss, damage overshoot and missing initialization from static endpoint evaluations. Determine which mechanisms are genuinely supported by corrected evidence. Continue the earlier-load Cycle1 preparation concurrently and publish its separate bounded execution proposal when ready. Do not launch new Abaqus jobs or repeat the failed factorial campaigns.",
+    "authorized_limits": {
+      "new_PBS_submissions": 0,
+      "new_Abaqus_datachecks": 0,
+      "new_Abaqus_solver_runs": 0,
+      "new_ODB_extraction_runs": 0,
+      "maximum_local_field_projection_runs": 1,
+      "maximum_local_offline_assembly_evaluations": 8,
+      "maximum_aggregate_local_computation_walltime_seconds": 1800,
+      "new_equilibrium_solves": 0,
+      "new_coupled_Newton_solves": 0,
+      "new_nonlinear_continuation_runs": 0,
+      "automatic_retries": 0,
+      "direct_qsub": 0,
+      "direct_bridge_file_writes": 0,
+      "frozen_uel_modifications": 0,
+      "licence_gate_changes": 0,
+      "protected_job_1424916_modifications": 0,
+      "cycle1_new_PBS_submissions": 0,
+      "cycle1_new_equilibrium_solves": 0
+    },
+    "measurable_completion_checks": [
+      "Visualization SDV and internal UEL SVARS semantics explicitly separated.",
+      "Incorrect history-wipe interpretation withdrawn through an append-only correction.",
+      "Quadrilateral SDV2/16 history comparisons completed at all available corresponding integration points.",
+      "Triangular SDV2/16 history comparisons completed separately.",
+      "History preservation or loss quantified using correct channels.",
+      "Displacement CSV schema and parsing verified.",
+      "Actual donor nodal damage versus donor element-average representation checked.",
+      "All donor damage-bound conflicts quantified.",
+      "One explicitly labelled bounded projection evaluated where mathematically and computationally feasible.",
+      "Up to eight valid controlled assembly evaluations documented.",
+      "Mechanical and phase-residual effects distinguished.",
+      "Endpoint sensitivity distinguished from causal attribution.",
+      "Original malformed committed donor hash correctly acknowledged.",
+      "Existing reservation and login-node datacheck limitations preserved.",
+      "Corrected audit artifacts and plots committed.",
+      "One targeted evidence-based next numerical operation proposed.",
+      "Cycle1 preparation continues independently.",
+      "Master goal remains OPEN."
+    ],
+    "blocker_handling": "If correct SDV2/16 raw data, valid displacement columns or a consistent offline evaluator are unavailable, preserve the exact blocker and continue the independent feasible analyses. Do not substitute incorrect fields, manufacture missing output or initiate another solver run."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether the correctly interpreted visualization trial-history field actually loses donor history, and how authentic damage degradation, donor feasibility conflicts and displacement-field reconstruction influence the Cycle22 fixed-load reaction and phase-field residual.",
+    "expected_numerical_result": "A corrected integration-point history audit using SDV2 and SDV16, verified displacement extraction, explicitly bounded phase-field reconstruction and at most eight controlled offline evaluations that distinguish measurable degradation and history effects from unsupported causal attribution.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": {
+    "decision_B_forensics_record": "PARTIALLY_ACCEPTED_WITH_MAJOR_SCIENTIFIC_CORRECTION",
+    "decision_A_next_offline_operation": "APPROVED",
+    "previous_history_wipe_claim": "NOT_ESTABLISHED_INVALID_OUTPUT_CHANNEL_INTERPRETATION",
+    "new_confirmed_diagnostic_issue": "VISUALIZATION_UMAT_STATEV2_AND_STATEV16_HISTORY_MAPPING",
+    "actual_history_loss": "REQUIRES_CORRECTED_SD V2_SD V16_AUDIT",
+    "damage_degradation_collapse": "REPORTED_STRONG_EVIDENCE",
+    "displacement_extraction": "REQUIRES_SCHEMA_VERIFICATION",
+    "donor_feasibility": "FAILED_REPORTED",
+    "best_completed_Abaqus_factorial_force_error_percent": 60.89,
+    "V3_force_error_percent": -98.92674926256353,
+    "new_force_continuity_improvement": false,
+    "new_diagnostic_progress": true,
+    "highest_priority": "CORRECT_HISTORY_OUTPUT_INTERPRETATION_BEFORE_FURTHER_EXPERIMENTS",
+    "new_PBS_budget": 0,
+    "new_Abaqus_budget": 0,
+    "offline_field_projection_budget": 1,
+    "offline_assembly_evaluation_budget": 8,
+    "cycle1_parallel_preparation": "CONTINUE_AND_PRIORITIZE",
+    "general_PAD_development": "PARKED",
+    "method_c_completion": "NOT_ESTABLISHED",
+    "master_goal_status": "OPEN",
+    "stop_research": false
+  }
+}
