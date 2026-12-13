@@ -1,0 +1,440 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "correlation_id": "HND-F1852-DIRV6-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "reviewed_commit": "d2a8ce2a2128cb96c350c9eea80adc0b35618cdd",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Decision B: ACCEPT V6 as a documented negative active-set direction-construction result, subject to the evidence limitations below. The corrected PDAS construction substantially reduces the number of inconsistent projection rows initially, but does not achieve branch consistency within 12 resolves. The reduced linear systems are solved accurately, so inadequate linear-solver accuracy is not supported as the dominant blocker. Decision A: APPROVE exactly one bounded invocation of the existing box-constrained trust-region least-squares direction infrastructure, with explicit prospective resource limits and a mechanically meaningful diagnostic acceptance test. Do not repeat PDAS active-set resolution, change the physical model or launch a full forward solve. Preserve V3 at 0.05025 mm as the current partial demonstration endpoint.",
+  "decision_B": {
+    "record_status": "ACCEPTED_NEGATIVE_DIAGNOSTIC_RESULT",
+    "classification": "BLOCKED_ACTIVE_SET_INCONSISTENT",
+    "synthetic_helper_qualification": "PARTIAL_PASS_WITH_TEST_DEFICIENCIES",
+    "predictor_reproduction": "SUBSTANTIALLY_REPRODUCED_NOT_BITWISE_IDENTICAL",
+    "reduced_linear_system_accuracy": "REPORTED_PASS_CORROBORATED",
+    "active_set_direction_consistency": "FAIL_WITHIN_BOUND",
+    "trust_region_fallback": "NOT_ATTEMPTED",
+    "feasible_descent_direction_existence": "UNRESOLVED",
+    "physical_instability_proven": false,
+    "last_numerically_converged_state": "V3",
+    "last_numerically_converged_displacement_mm": 0.05025,
+    "complete_physical_donor_qualification": "INCOMPLETE",
+    "master_goal_complete": false
+  },
+  "evidence": {
+    "directly_verified": [
+      {
+        "path": "results/validation/case3_f1852_direction_v6.json",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2a8ce2a2128cb96c350c9eea80adc0b35618cdd/results/validation/case3_f1852_direction_v6.json",
+        "finding": "Inspected the complete committed V6 result, including synthetic test outcomes, predictor residuals, all 12 active-set resolves, linear backward errors and operation counters."
+      },
+      {
+        "path": "scripts/validation/case3_f1852_direction_v6.py",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2a8ce2a2128cb96c350c9eea80adc0b35618cdd/scripts/validation/case3_f1852_direction_v6.py",
+        "finding": "Inspected the complete V6 runner. It uses reconstruct_prescribed_increments, reduced_kkt_solve_full, correct_active_set and exact_switch_consistency at the current projection argument. It stops before trial evaluation when the final direction is inconsistent."
+      },
+      {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2a8ce2a2128cb96c350c9eea80adc0b35618cdd/scripts/validation/reduced_space_pdas_newton.py",
+        "finding": "Inspected the existing trust_region_step and validate_trust_region_direction implementations, including fixed-damage elimination, explicit damage-increment bounds, sparse TRF/LSMR least-squares solution, exact directional projection evaluation and prospective operator-product accounting."
+      },
+      {
+        "path": "results/validation/case3_c22_parallel_investigation/DIRECTION_V6_SUMMARY.json",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d2a8ce2a2128cb96c350c9eea80adc0b35618cdd/results/validation/case3_c22_parallel_investigation/DIRECTION_V6_SUMMARY.json",
+        "finding": "The committed summary corroborates 12 solves, one assembly, zero trials, unsuccessful active-set consistency and the fact that the optional trust-region fallback was not invoked."
+      }
+    ],
+    "reported_and_corroborated_results": {
+      "committed_displacement_mm": 0.05025,
+      "diagnostic_displacement_mm": 0.0505,
+      "predictor": {
+        "mechanical_inf": 0.07203290946529546,
+        "phase_stationarity_inf": 8.120293605290652e-05,
+        "projection_inf": 4.182225177068108e-21,
+        "rf2_kN": 5.052195265252405,
+        "merit": 0.028262181505412834
+      },
+      "reference_v5_merit": 0.028262181507190093,
+      "active_set_resolves": 12,
+      "first_resolve_active_rows": 6452,
+      "first_resolve_inconsistent_rows": 4371,
+      "minimum_recorded_inconsistent_rows": 217,
+      "final_resolve_active_rows": 10208,
+      "final_resolve_inconsistent_rows": 246,
+      "final_resolve_release_count": 144,
+      "final_resolve_activation_count": 102,
+      "minimum_linear_backward_error_eta": 7.469816940370646e-17,
+      "maximum_linear_backward_error_eta": 5.967965081519476e-16,
+      "assemblies": 1,
+      "sparse_solves": 12,
+      "finite_difference_evaluations": 0,
+      "diagnostic_trial_evaluations": 0,
+      "trust_region_invocations": 0,
+      "elapsed_seconds": 34.2485487999802,
+      "pbs_submissions": 0
+    },
+    "active_set_trajectory": [
+      {
+        "resolve": 1,
+        "inconsistent_rows": 4371
+      },
+      {
+        "resolve": 2,
+        "inconsistent_rows": 601
+      },
+      {
+        "resolve": 3,
+        "inconsistent_rows": 344
+      },
+      {
+        "resolve": 4,
+        "inconsistent_rows": 256
+      },
+      {
+        "resolve": 5,
+        "inconsistent_rows": 231
+      },
+      {
+        "resolve": 6,
+        "inconsistent_rows": 217
+      },
+      {
+        "resolve": 7,
+        "inconsistent_rows": 236
+      },
+      {
+        "resolve": 8,
+        "inconsistent_rows": 231
+      },
+      {
+        "resolve": 9,
+        "inconsistent_rows": 234
+      },
+      {
+        "resolve": 10,
+        "inconsistent_rows": 233
+      },
+      {
+        "resolve": 11,
+        "inconsistent_rows": 218
+      },
+      {
+        "resolve": 12,
+        "inconsistent_rows": 246
+      }
+    ]
+  },
+  "scientific_assessment": {
+    "positive_result": "The corrected active-set algorithm reduces inconsistent rows from 4371 to approximately 217-246. The minimum reduction is approximately 95 percent. This demonstrates that the correction mechanism is responding substantially to the projection constraints.",
+    "linear_solver": "Reported backward errors remain of order 1e-16 throughout the experiment. Increasing sparse linear-solver accuracy is not the appropriate next research priority.",
+    "remaining_difficulty": "The active-set inconsistency settles into a persistent range of roughly 200-250 rows. Both releases and activations continue, preventing qualification of the coupled direction.",
+    "causal_limit": "The record demonstrates persistent active-set inconsistency within the tested budget. It does not establish an exact repeating membership cycle because complete membership digests and row identities are absent.",
+    "v5_defect_assessment": "The corrected V6 implementation also fails to obtain branch consistency, weakening the hypothesis that V5's endpoint-membership update was the sole cause. However, the predictor multiplier differences and incomplete regression coverage prevent a fully isolated causal conclusion.",
+    "trust_region_rationale": "The existing bound-constrained least-squares method imposes admissible damage increments directly rather than repeatedly toggling exact-switch membership during reduced Newton direction construction. It is therefore a scientifically relevant alternative for this particular blocker.",
+    "force_continuity_priority": "No new fixed-load reaction-force continuity result has been established by V6. Its 5.052195 kN force belongs to an unequilibrated predictor and must remain excluded from accepted force-displacement curves.",
+    "endpoint_assessment": "The current V3 endpoint remains a valuable partial Method C demonstration. Neither V6 failure nor a successful trust-region direction would independently establish complete physical crack propagation or multiple genuine adaptive cycles.",
+    "deadline_strategy": "Perform one final targeted direction experiment and recover the outstanding evidence. Avoid further unstructured solver campaigns before the December 15 code-finalization deadline."
+  },
+  "gaps": [
+    {
+      "id": "DIRV6-G01",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "V6 reconstructs the predictor using the stored V3 multiplier array. V5 instead reconstructs consistent updated-floor multipliers before applying the prescribed displacement change. Consequently, the predictors have identical reported mechanical residual, phase stationarity and reaction force but different projection residual and slightly different merit.",
+      "required_correction": "Reconstruct V5's actual updated-floor multiplier state before the next diagnostic. Compare complete residual arrays and projection classifications rather than claiming exact reproduction from matching scalar maxima."
+    },
+    {
+      "id": "DIRV6-G02",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The synthetic test named reconstruct_strict_active_nonzero actually uses a damage value equal to its lower bound and expects a zero prescribed increment. It does not exercise the requested strict-active row with a nonzero prescribed increment.",
+      "required_correction": "Add a strict-active example in which current damage differs from the prescribed bound and verify the actual nonzero bound-restoration increment."
+    },
+    {
+      "id": "DIRV6-G03",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The feasible-zero synthetic test hard-codes pass=true instead of deriving its pass condition from the computed maximum feasible step.",
+      "required_correction": "Assert the returned value explicitly. Include a separate admissible positive-step case and a genuine directional-merit decrease regression."
+    },
+    {
+      "id": "DIRV6-G04",
+      "severity": "MEDIUM",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The synthetic correction test does not fully establish lower- and upper-switch activation and release behavior. Its reported release list is empty.",
+      "required_correction": "Test both activation and release on both bound types, with strict-interior and fixed-row invariants."
+    },
+    {
+      "id": "DIRV6-G05",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The active-set trajectory records counts and backward errors, but not complete membership digests, changed-row identities, inconsistent-direction magnitudes or the limiting feasibility rows.",
+      "required_correction": "Preserve the existing trajectory as useful evidence, but do not infer exact cycling or distinguish floating-point noise from substantial inconsistency without those missing diagnostics."
+    },
+    {
+      "id": "DIRV6-G06",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "V6's directional-slope code uses the assembled Jacobian product rather than actually replacing the projection rows with the exact piecewise directional derivative. No directional validation was executed because the earlier consistency gate failed.",
+      "required_correction": "Use the existing directional_projection_deriv and validate_trust_region_direction infrastructure and independently check the actual history-dependent residual directional derivative."
+    },
+    {
+      "id": "DIRV6-G07",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The previously required V3 original-floor and updated-floor equilibrium reproduction, complete history audit, original first-transition force-continuity verification and energy/work assessment are not present in the V6 result.",
+      "required_correction": "Complete the available physical evidence audit within the next operation without launching additional production solves."
+    },
+    {
+      "id": "DIRV6-G08",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The existing trust_region_step defaults permit 10 TRF iterations, 100 LSMR iterations and 4000 completed operator evaluations. Passing max_solves alone does not enforce the previously authorized operator budget.",
+      "required_correction": "Set explicit operation-local TRF, LSMR, operator-product and deadline ceilings before the single invocation. Preserve the shared production helper unchanged."
+    },
+    {
+      "id": "DIRV6-G09",
+      "severity": "HIGH",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "validate_trust_region_direction computes the exact projection-based directional merit slope but separately enforces a negative selected-model slope. The caller must explicitly reject a nonnegative true directional slope and verify the history-dependent derivative.",
+      "required_correction": "Require both selected-model and actual directional descent, followed by admissible finite-difference and actual-merit decrease checks."
+    },
+    {
+      "id": "DIRV6-G10",
+      "severity": "MEDIUM",
+      "finding": "Binary checkpoint hashes, numerical arrays, actual execution logs and physical mesh/damage figures were not independently inspected. This review establishes repository source and record consistency rather than independent numerical reproduction."
+    }
+  ],
+  "decision_A": {
+    "operation_name": "CASE3_F1852_V5_BOUNDED_TRUST_REGION_DIRECTION_V7",
+    "approval_scope": "ONE_OFFLINE_BOUND_CONSTRAINED_DIRECTION_DIAGNOSTIC",
+    "execution_authority": "Conditional on authenticated controller validation, existing owner authority, transaction freshness, checkpoint custody and the following finite resource envelope. No full forward solution, committed state advancement or HPC authority is issued.",
+    "committed_displacement_mm": 0.05025,
+    "diagnostic_displacement_mm": 0.0505,
+    "primary_objective": "Determine whether the existing bound-constrained TRF/LSMR least-squares infrastructure can construct an admissible residual-descent direction at the authenticated V5 predictor without PDAS active-set churn.",
+    "required_inputs": {
+      "base_commit": "d2a8ce2a2128cb96c350c9eea80adc0b35618cdd",
+      "donor_state": {
+        "path": "results/validation/case3_f1852_forward_v3_state.npz",
+        "sha256_expected": "6382400F77291A5686AA529156A139E173EEE6BF694517B764F04DC2D9B99681"
+      },
+      "receiver_mesh": {
+        "path": "results/validation/case3_t2_f1852_receiver_mesh.json",
+        "sha256_expected": "D68A4472C87DA20E5CEFEC76AECA028E0307A03E87FC0298E06B58AD6915EA0A"
+      },
+      "v3_original_floor_checkpoint": {
+        "path": "results/validation/case3_f1852_forward_start_v2_state.npz",
+        "sha256_expected": "3B9A1A9A0C353C19B17714B9F6383FD68C0B1A962D6AB399D33CD44CDF0602C1"
+      },
+      "reference_updated_floor_checkpoint": {
+        "path": "results/validation/case3_f1852_forward_start_v4_state.npz",
+        "sha256_expected": "2B706B2AA9671CC0C57F4ABE11A480C2DFB7B46DF6543B27DC786F8E4C6C61B3"
+      },
+      "v5_reference_runner": "scripts/validation/case3_f1852_coupled_v5.py",
+      "v5_reference_result": "results/validation/case3_f1852_coupled_v5.json",
+      "v6_reference_result": "results/validation/case3_f1852_direction_v6.json",
+      "trust_region_helpers": "scripts/validation/reduced_space_pdas_newton.py",
+      "consistent_assembly": "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "forbidden_donor_sha256": [
+        "84C10C8794B90FD082A618841C9F26925AF15FBAE509099107A417588BDE67AC",
+        "D595E63080C1999C7516F0B129D7D337DBD3DB6CFB4A126159C977B22D8AE972"
+      ]
+    },
+    "execution_limits": {
+      "local_operation_attempts_max": 1,
+      "synthetic_regression_suite_runs_max": 1,
+      "predictor_reconstructions_max": 1,
+      "trust_region_invocations_max": 1,
+      "pdas_active_set_resolves_max": 0,
+      "total_assemblies_max": 40,
+      "total_sparse_direct_solve_attempts_max": 0,
+      "trust_region_trf_iterations_max": 10,
+      "trust_region_lsmr_iterations_per_call_max": 100,
+      "trust_region_completed_operator_products_max": 4000,
+      "directional_finite_difference_evaluations_max": 4,
+      "actual_merit_trial_evaluations_max": 6,
+      "total_operation_walltime_seconds_max": 1200,
+      "trust_region_subproblem_walltime_seconds_max": 600,
+      "solver_threads": 1,
+      "production_forward_solves_max": 0,
+      "committed_forward_load_steps_max": 0,
+      "mesh_generations_max": 0,
+      "state_transfers_max": 0,
+      "pbs_submissions_max": 0,
+      "abaqus_solver_jobs_max": 0,
+      "automatic_retries_max": 0
+    },
+    "resource_envelope_clarification": "The 4000-product ceiling is a newly specified finite allowance for this single existing trust-region implementation, not a retroactive modification of V6's envelope. It is selected because the inspected helper uses an explicitly bounded TRF/LSMR configuration whose internal work cannot be controlled solely through max_solves. Include external validation products in the total operation accounting, reserve their allowance prospectively, and reduce the helper's available product budget accordingly.",
+    "trust_region_configuration": {
+      "method": "EXISTING_BOX_CONSTRAINED_TRF_LSMR_LEAST_SQUARES",
+      "objective": "Minimize 0.5 times the squared norm of F plus Jp subject to admissible damage increments and the specified damage trust radius.",
+      "damage_trust_radius": 0.02,
+      "damage_trust_radius_rationale": "One dimensionless damage-increment radius of 0.02 is selected for this diagnostic because the previously recorded first V4 staggered damage-update norm was approximately 0.01828. This is a bounded numerical choice, not a calibrated physical parameter or an established optimal radius.",
+      "column_scaling": false,
+      "descent_safeguard": false,
+      "pdas_direction": false,
+      "pdas_schur": false,
+      "semismooth_newton": false,
+      "staggered_accel": false,
+      "parameter_sweep": false,
+      "dense_schur_complement": false,
+      "regularization_rows": false,
+      "damage_increment_lower_bound": "max(committed_damage_lower_bound-current_damage, -0.02)",
+      "damage_increment_upper_bound": "min(1-current_damage, 0.02)",
+      "fixed_damage_dofs": "Eliminate by exact prescribed-increment substitution using the existing helper."
+    },
+    "stage_1_input_and_predictor_qualification": [
+      "Validate transaction identity, authenticated authority, policy compatibility and once-only accounting.",
+      "Verify actual SHA256 hashes of the donor and required checkpoint files.",
+      "Verify node ordering, element ordering, field dimensions, finite arrays, complete boundary memberships and integration-point history coverage.",
+      "Reproduce V3 equilibrium under its original committed floors.",
+      "Require mechanical residual <= 1e-10, phase stationarity <= 1e-6, projection residual <= 1e-7 and relative RF2 reproduction error <= 1e-6.",
+      "Verify nodal damage feasibility and compare quadrilateral and triangular committed history separately.",
+      "Construct the actual V5 forward-start floors from V3 and compare every lower-bound and history array with the authenticated V4 forward-start checkpoint.",
+      "Reconstruct updated-floor constrained multipliers using the V5 implementation rather than reusing stored V3 multipliers.",
+      "Audit the resulting unchanged-load state at 0.05025 mm before reconstructing the predictor.",
+      "Reconstruct the original V5 boundary-displacement predictor at 0.0505 mm with the same free mechanical displacement values and damage field.",
+      "Record predictor array identities, residual block values, projection classifications, reaction force and merit.",
+      "Explain the V6 multiplier discrepancy and verify that the V7 diagnostic uses the intended V5 starting problem."
+    ],
+    "stage_2_corrected_regression_checks": [
+      "Run the existing relevant helper regressions once.",
+      "Correct the misleading strict-active nonzero-increment test and require an actual nonzero prescribed increment.",
+      "Require explicit lower-switch and upper-switch activation and release tests.",
+      "Verify fixed and strict-interior row invariants.",
+      "Replace hard-coded synthetic PASS flags with computed assertions.",
+      "Test feasible-step zero and positive-step cases.",
+      "Test a bounded least-squares direction with independently established feasibility and negative directional merit slope.",
+      "Verify the operator-product ceiling rejects work prospectively and preserves attempted/completed counts.",
+      "Count all numerical regression work within the operation limits. Do not invoke the full-size trust-region subproblem more than once."
+    ],
+    "stage_3_single_trust_region_invocation": [
+      "Assemble the same consistently coupled residual and Jacobian, preserving H15, Kud, Kdu, quadrature and residual definitions.",
+      "Invoke the existing trust_region_step helper once with the specified bound-constrained configuration.",
+      "Use the existing sparse TRF/LSMR route without introducing a different optimizer.",
+      "Keep all committed damage and history floors immutable.",
+      "Enforce the damage trust radius and fixed damage increments.",
+      "Set an operation-local cooperative deadline and external hard walltime limit.",
+      "Set explicit operator-product limits before invocation; max_solves alone is insufficient.",
+      "Preserve completed and attempted forward and transpose product counts.",
+      "Do not repeat the invocation if it exhausts the resource budget or returns an unsuitable candidate.",
+      "Do not enable the optional PDAS direction replacement or projected-gradient safeguard in this controlled experiment."
+    ],
+    "stage_4_direction_validation": [
+      "Require a finite direction with correct displacement, damage and multiplier block dimensions.",
+      "Require fixed damage increments to be preserved.",
+      "Require positive maximum feasible step and admissibility of damage increments.",
+      "Use validate_trust_region_direction and explicitly check both the selected-model slope and returned exact projection directional slope.",
+      "Require both slopes to be finite and strictly negative.",
+      "Check the selected-model decrease interval and proposed trial step length.",
+      "Evaluate the applicable history-branch directional response using bounded one-sided finite differences of the actual residual.",
+      "Verify the true directional merit derivative using at most four finite-difference evaluations.",
+      "Report blockwise directional errors, perturbation sizes and history/projection switch behavior.",
+      "Do not claim exact Newton-system satisfaction from an inexact bounded least-squares direction.",
+      "If the direction fails these checks, stop and publish the precise failure."
+    ],
+    "stage_5_single_direction_trial": [
+      "Evaluate at most six backtracking trial states along the one qualified direction.",
+      "Use an admissible initial step no larger than one, the maximum feasible step and the selected-model decrease interval.",
+      "Require actual residual merit reduction consistent with the verified negative directional slope.",
+      "Apply the established Armijo acceptance convention with its documented coefficient.",
+      "Verify lower and upper damage feasibility and prescribed boundary conditions at every evaluated trial.",
+      "Record actual mechanical residual, constrained phase stationarity, projection residual, reaction force and merit.",
+      "Record the mechanical and damage update norms.",
+      "Report whether the individual residual blocks improve, worsen or remain essentially unchanged.",
+      "Stop after the first qualified diagnostic trial or exhaustion of the six-trial allowance.",
+      "Do not construct a second direction, perform a subsequent nonlinear iteration or commit any trial state.",
+      "Every generated state remains DIAGNOSTIC_ONLY, even if numerical residuals happen to pass."
+    ],
+    "stage_6_existing_evidence_qualification": [
+      "Recover the authentic first-transition donor and receiver reaction-force evidence supporting the reported approximately -0.33 percent force change.",
+      "Verify the unchanged-load force-continuity calculation and source identities.",
+      "Complete the available V3 accepted-start and accepted-terminal energy calculations and formulation-consistent external-work audit.",
+      "Preserve separate quadrilateral and triangular committed-history comparisons.",
+      "Recover or generate offline matched-scale mesh/damage figures from authentic already-existing accepted checkpoints only.",
+      "Distinguish verified connected crack-front evidence from the previously reported centroid-threshold metric.",
+      "Perform no new production simulation for this evidence qualification.",
+      "If an audit convention or required artifact is missing, report the exact missing evidence rather than inventing a passing tolerance or result."
+    ],
+    "direction_acceptance_criteria": {
+      "finite_direction_required": true,
+      "fixed_damage_dof_preservation_required": true,
+      "damage_trust_radius_max": 0.02,
+      "damage_lower_bound_violation_max": 1e-07,
+      "damage_upper_bound_violation_max": 1e-07,
+      "positive_feasible_step_required": true,
+      "selected_model_merit_slope": "STRICTLY_NEGATIVE",
+      "true_directional_merit_slope": "STRICTLY_NEGATIVE",
+      "directional_derivative_validation": "Required using the actual history-dependent residual and established qualification convention.",
+      "actual_merit_reduction": "Required with admissible trial fields.",
+      "committed_history_unchanged": true,
+      "committed_displacement_unchanged_mm": 0.05025,
+      "physical_forward_acceptance": false,
+      "full_method_c_completion": false
+    },
+    "required_outputs": [
+      "Separate V7 diagnostic runner with correct operation metadata.",
+      "Commit-pinned source and exact execution command.",
+      "Authenticated input SHA256 manifest.",
+      "Corrected synthetic regression report.",
+      "V3 original-floor and updated-floor reproduction records.",
+      "V5 predictor reconstruction and V6 multiplier-discrepancy assessment.",
+      "Exact trust-region configuration and prospective resource accounting.",
+      "TRF/LSMR termination status, iteration counts, operator-product counts, optimality diagnostics and elapsed time.",
+      "Direction feasibility, fixed-row checks and maximum feasible step.",
+      "Selected-model and true directional merit slopes.",
+      "Actual finite-difference derivative consistency evidence.",
+      "Diagnostic trial residuals, forces, update norms and merit values.",
+      "Available first-transfer force, history and V3 energy/work qualification evidence.",
+      "Matched-scale figures from authentic accepted checkpoints where available.",
+      "Explicit diagnostic-only designation of every generated trial artifact.",
+      "One final classified result and complete source/artifact manifest."
+    ],
+    "outcome_classification": {
+      "qualified_direction_and_actual_merit_reduction": "TRUST_REGION_DIRECTION_QUALIFIED",
+      "feasible_candidate_without_verified_true_descent": "FAIL_TRUE_DIRECTIONAL_DESCENT",
+      "directional_derivative_inconsistency": "FAIL_DIRECTIONAL_JACOBIAN_QUALIFICATION",
+      "feasibility_failure": "FAIL_TRUST_REGION_FEASIBILITY",
+      "actual_trial_merit_failure": "FAIL_ACTUAL_MERIT_REDUCTION",
+      "solver_work_limit": "FAIL_TRUST_REGION_RESOURCE_LIMIT",
+      "invalid_or_unverified_input": "BLOCKED_INPUT_QUALIFICATION",
+      "synthetic_regression_failure": "BLOCKED_HELPER_REGRESSION",
+      "missing_physical_qualification": "PARTIAL_DEMONSTRATION_PHYSICAL_ACCEPTANCE_PENDING",
+      "method_c_completion": "NOT_ESTABLISHED"
+    }
+  },
+  "next_instruction_to_antigravity": "Execute exactly one CASE3_F1852_V5_BOUNDED_TRUST_REGION_DIRECTION_V7 offline diagnostic under the specified authenticated finite envelope. First correct the V6 regression deficiencies and reconstruct the actual V5 predictor using consistent updated-floor multipliers. Invoke the existing bound-constrained TRF/LSMR trust_region_step infrastructure once, using damage trust radius 0.02, explicit prospective operator-product limits, no PDAS replacement and no parameter sweep. Require a positive feasible step, negative selected-model and true directional merit slopes, admissible finite-difference verification and actual residual-merit reduction. Do not launch a full forward solve or commit any diagnostic state. Within the same operation, recover the original first-transfer reaction-force evidence and complete the available V3 physical qualification records. Return one independently reviewable PASS, FAIL or BLOCKED result. If no direction qualifies, stop numerical experimentation in this lane and recommend owner review of the partial demonstration endpoint and research freeze. No automatic successor, additional trust-region radius, second direction, mesh generation, forward load increment or PBS submission is authorized.",
+  "instruction": "Preserve Method A unchanged, frozen UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6, protected job 1424916, H15, all historical checkpoints, existing constitutive formulation and F1852 marking definition. Retain the owner-selected phase stationarity tolerance of 1e-6, mechanical residual target 1e-12 with acceptable maximum 1e-10, feasibility tolerance 1e-7 and fixed-load reaction-force continuity within +/-5 percent. No stricter production residual criterion is introduced. Preserve cumulative PBS accounting without reinstating the removed cumulative cap. Do not modify the shared production trust-region helper or expand its global defaults; apply operation-local controls only. Do not initiate thesis writing without the applicable owner research-freeze authority.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the existing box-constrained TRF/LSMR least-squares direction can overcome the persistent exact-switch active-set inconsistency at the authenticated V5 predictor and produce an admissible direction with verified actual residual-merit reduction.",
+    "expected_numerical_result": "One bounded trust-region direction qualification result with corrected predictor reproduction, synthetic regression evidence, explicit damage feasibility, directional derivative verification, actual merit reduction and finite resource accounting, or an explicitly documented failure without committed state advancement.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "completion_assessment": {
+    "first_genuine_adaptive_transition": "REPORTED_PASS",
+    "first_transition_force_continuity": "REPORTED_PASS_REQUIRES_ORIGINAL_EVIDENCE",
+    "fixed_load_equilibrium_reproduction": "REPORTED_PASS_CORROBORATED",
+    "forward_continuation_to_005025": "NUMERICAL_PASS",
+    "quadrilateral_and_triangular_history_preservation": "REPORTED_EXACT_PASS_CORROBORATED_IN_V5",
+    "second_adaptation_indicator_evaluation": "NO_ADAPTATION_INDICATED_REPORTED",
+    "staggered_forward_to_00505": "FAIL_RESOURCE_LIMIT",
+    "coupled_v5_forward_to_00505": "FAIL_AMAX_ZERO",
+    "corrected_pdas_v6_direction": "FAIL_ACTIVE_SET_CONSISTENCY_WITHIN_BOUND",
+    "trust_region_direction": "ONE_CONDITIONAL_DIAGNOSTIC_APPROVED",
+    "energy_work_qualification": "INCOMPLETE",
+    "qualified_connected_crack_advancement": "NOT_ESTABLISHED",
+    "multiple_genuine_adaptive_cycles": "NOT_ESTABLISHED",
+    "current_research_value": "POSITIVE_PARTIAL_METHOD_C_DEMONSTRATION_WITH_DOCUMENTED_NUMERICAL_LIMITATIONS",
+    "recommended_endpoint_if_v7_fails": "PRESERVE_V3_AT_005025_MM_AND_REQUEST_OWNER_RESEARCH_FREEZE_REVIEW",
+    "master_goal_complete": false
+  }
+}
