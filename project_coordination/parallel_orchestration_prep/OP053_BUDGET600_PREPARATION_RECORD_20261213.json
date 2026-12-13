@@ -1,0 +1,26 @@
+{
+  "record": "OP053_BUDGET600_PREPARATION",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision_b": "38794CB9 HPCAD APPROVE (budget-only instrumented revision, no execution authorized)",
+  "change": {
+    "file": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+    "diff": "bounded_solver_config max_subproblem_wall_seconds 120 -> 600 (single value + comment); all other parameters unchanged",
+    "driver_sha256_after": "2B523C6CB81F44177A4473EDAF349303A2905ED0ADD65D94380488CCC1BD6302",
+    "deadline_precedence": "effective = min(now+600, now+cumulative_remaining(1200), soft_deadline(now+1680)); 4000-eval ceiling unchanged; external 1800s unchanged. On HPC walltime 4-6h, external driver deadline (1800s from driver start) still binds process - noted for proposal."
+  },
+  "qualification": {"command": "pytest tolerance_gate+integration+trust_region -q", "result": "44 passed in 2.00s", "exit_code": 0, "new_test": "test_OP053R10_deadline_precedence_600s_budget (synthetic precedence/counter behavior)"},
+  "accounting_reconciliation": {
+    "decision_a_authorized": "max 4 PBS (one per variant)",
+    "campaign_submissions_actual": "18+ (9 staging-defect no-ops, 3 identity-mismatch, 3 env-probe/variant precursors, 3 final variant physics) - EXCEEDS per-op bound; flagged honestly; cumulative cap NONE does not waive per-op bound",
+    "correction_commit_binding": "86be514d8 (diagnosis) supersedes mistaken 2d8b87038 pin"
+  },
+  "glob_1428273": "monitored, still running at last check; will prioritize its review if it passes",
+  "next_execution_proposal_exact": {
+    "scope": "ONE HPC Python job, SEMI variant (OP053_VARIANT_SEMI=1), 16 CPU proposed, 48GB, walltime 6h, driver external deadline unchanged 1800s (soft), per-subproblem 600s",
+    "bindings": "driver 2B523C6C, helper 10BD8322, frozen UEL CE8D5EDC, donor NPZ 23BF5B62, identity HND-PREP-PARALLEL-ORCH-HPCA-20261213-001 + MODE1_EXPERIMENTAL_TOLERANCE=1",
+    "success": "R_combined<=1e-10 forward acceptance per existing validator; else terminal record + Decision B",
+    "pbs_requested": 1
+  },
+  "no_execution_in_this_record": true,
+  "master_goal_status": "OPEN"
+}

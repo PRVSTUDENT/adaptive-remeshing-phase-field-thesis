@@ -677,6 +677,23 @@ def test_OP053R10_semismooth_and_staggered_flags_descent():
         assert vd['selected_model_slope'] < 0 and vd['directional_merit_slope'] < 0
 
 
+def test_OP053R10_deadline_precedence_600s_budget():
+    # HPCAD (38794CB9): effective deadline = min(now+per_call,
+    # now+cumulative_remaining, soft_deadline). 600s per-call must be
+    # capped by cumulative (1200) and soft (1680) unchanged.
+    from scripts.validation.reduced_space_pdas_newton import prospective_subproblem_allowance as psa
+    now = 1000.0
+    soft = now + 1680.0
+    rem, dl = psa(0.0, 1200.0, 600.0, now, soft)
+    assert dl == now + 600.0  # per-call binds when cumulative fresh
+    rem, dl = psa(1000.0, 1200.0, 600.0, now, soft)
+    assert dl == now + 200.0  # cumulative remaining binds
+    rem, dl = psa(0.0, 1200.0, 600.0, now, now + 300.0)
+    assert dl == now + 300.0  # soft deadline binds
+    rem, dl = psa(1200.0, 1200.0, 600.0, now, soft)
+    assert dl is None  # cumulative exhausted -> caller must not invoke
+
+
 def test_OP053R10_pdas_rejects_invalid_inputs():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     with pytest.raises(ValueError):

@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAE-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision A: budget-600 single HPC execution proposal (instrumented revision qualified)",
+  "commit_sha": "fb460d47c",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Does 600s per-subproblem budget let TRF primary complete within 4000-eval cap so PDAS direction acts?",
+    "expected_numerical_result": "Permission ruling for ONE HPC SEMI execution (16CPU/48GB/6h, 1 PBS) under budget-600 revision; GLOB prioritized if it passes first.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/fb460d47c/project_coordination/parallel_orchestration_prep/OP053_BUDGET600_PREPARATION_RECORD_20261213.json", "repository_path": "project_coordination/parallel_orchestration_prep/OP053_BUDGET600_PREPARATION_RECORD_20261213.json"}
+  ],
+  "prior_review": "HPCAD APPROVE 38794CB9 (budget-only 120->600, preserve ceilings, deadline precedence, reconcile accounting, no execution in prep).",
+  "results": "Budget-only revision prepared: max_subproblem_wall_seconds 120->600 single value (driver 2B523C6C), cumulative 1200/soft 1680/external 1800/4000-eval unchanged; precedence min(per-call,cumulative,soft) verified. Synthetic qualification 44/44 PASS incl new deadline-precedence test. Accounting reconciled: campaign exceeded 4-PBS per-op bound via staging defects (honestly flagged). GLOB still running/prioritized. Exact proposal: ONE HPC SEMI job 16CPU/48GB/6h, 1 PBS, success=R_combined<=1e-10. ZERO executed in prep. Request Decision A for that single execution. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision A: approve/reject/insufficient for ONE budget-600 HPC SEMI execution (1 PBS). (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

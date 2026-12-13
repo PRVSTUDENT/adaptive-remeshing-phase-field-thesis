@@ -366,7 +366,10 @@ out = {
     'bounded_solver_config': {
         'trf_max_iter': 10, 'lsmr_maxiter': 100, 'lsmr_tol': 1e-6,
         'trf_tol': 1e-8, 'max_operator_evals_per_subproblem': 4000,
-        'max_subproblem_wall_seconds': 120,
+        # HPCAD Decision B (38794CB9): budget-only remedy 120->600s.
+        # Effective deadline = min(now+600, now+cumulative_remaining,
+        # soft_deadline); cumulative 1200s/soft 1680s/4000-eval cap unchanged.
+        'max_subproblem_wall_seconds': 600,
         'max_cumulative_subproblem_wall_seconds': 1200,
         'internal_soft_deadline_seconds_from_start': 1680,
         'external_wall_seconds': 1800,
