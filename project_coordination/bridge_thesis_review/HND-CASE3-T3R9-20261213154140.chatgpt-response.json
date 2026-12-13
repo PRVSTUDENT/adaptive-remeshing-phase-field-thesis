@@ -1,0 +1,563 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-T3R9-20261213154140",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "rationale": "The owner has explicitly requested preparation of the parallel Cycle 22 investigation. Accept the V8 resource-limit failure without accepting its unconverged physical state. Establish Cycle 22 as an independent high-priority research lane alongside the existing Cycle 1 investigation. The immediate next operation is preparation, authentication and recovery-readiness assessment for the historical Cycle 21 to Cycle 22 transition, using successful Case 2 Cycle 4 as the comparative reference. Do not wait for the improved Cycle 1 simulation to progress sequentially through another 21 adaptive cycles. The objective is to isolate the principal failure mechanisms and develop corrections that can generalize across the Method C workflow.",
+  "review_summary": {
+    "A_V8_independent_review": {
+      "decision": "APPROVE",
+      "classification": "FAIL_T3_RESOURCE_LIMIT",
+      "verified_commit": "d0eefb2412e7ccc33e4268509ca55697834aabb6",
+      "verified_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/d0eefb2412e7ccc33e4268509ca55697834aabb6",
+      "completed_sweeps": 78,
+      "physical_assemblies": 239,
+      "physical_linear_solves": 315,
+      "synthetic_linear_solves": 3,
+      "combined_linear_solves": 318,
+      "phase_iterations": 236,
+      "line_search_evaluations": 247,
+      "elapsed_seconds": 299.4403079999902,
+      "attempted_displacement_mm": 0.0505,
+      "terminal_mechanical_residual": 5.598820018715145e-15,
+      "terminal_phase_stationarity_residual": 3.220836469324395e-05,
+      "terminal_projection_residual": 1.078871594436014e-17,
+      "terminal_reaction_force_kN": 3.861249400388556,
+      "terminal_crack_front_advance_mm": 0.679670325,
+      "best_phase_stationarity_residual": 2.7783972316069793e-06,
+      "best_phase_sweep": 16,
+      "best_phase_residual_over_acceptance_threshold": 2.7783972316069794,
+      "terminal_phase_residual_over_acceptance_threshold": 32.20836469324395,
+      "important_corrections": [
+        "V8 achieved a substantially better minimum phase residual than reported in the handoff.",
+        "The best phase residual is 2.7784e-6 at sweep 16, not approximately 3.2e-5.",
+        "The best V8 iterate is therefore approximately 2.78 times above the agreed phase convergence threshold.",
+        "The terminal phase residual is worse than the best residual. Extended staggered iteration has not demonstrated monotonic convergence.",
+        "The terminal state was restored to the last completed sweep and freshly assembled using the reserved verification budget.",
+        "The per-sweep projection residual is calculated from an assembly with zero multipliers before the multipliers are refreshed. Consequently, the intermediate projection records are not fully qualified same-state KKT measurements.",
+        "The terminal projection residual was evaluated with refreshed multipliers and is separately recorded.",
+        "The phase-QP helper still contains internal stopping and resource-control limitations that must be addressed before another continuation.",
+        "A reported force at the advanced displacement is not a matched-load remeshing force-continuity verification."
+      ],
+      "mechanical_gate": "PASS",
+      "phase_gate": "FAIL",
+      "propagation_acceptance": "REJECT",
+      "best_checkpoint_path": "results/validation/case3_t3_v8_best_state.npz",
+      "best_checkpoint_recorded_sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+      "terminal_checkpoint_path": "results/validation/case3_t3_v8_terminal_state.npz",
+      "terminal_checkpoint_recorded_sha256": "5437CE90B51FE207CD189A376AFAC66E111BE8F09092640079C41C3367B49743",
+      "conclusion": "Preserve both V8 checkpoints. The best checkpoint is a valuable numerical starting point for a separately reviewed improved coupled or mechanics-equilibrated phase solver. Do not authorize another unchanged staggered attempt solely by increasing its iteration budget."
+    },
+    "B_parallel_research_strategy": {
+      "decision": "APPROVE",
+      "owner_direction": "Prepare the Cycle 22 investigation in parallel with the existing Cycle 1 research.",
+      "research_lane_A": {
+        "name": "CASE3_CYCLE1_FORWARD_EQUILIBRIUM",
+        "status": "OPEN_CHECKPOINT_PRESERVED",
+        "objective": "Complete the first physically qualified adaptive remeshing and forward crack-propagation cycle.",
+        "current_state": "V8 half-increment continuation terminated at its resource limit.",
+        "next_numerical_candidate": "Authenticated V8 best checkpoint at U2=0.0505 mm, sweep 16.",
+        "priority": "Retain the existing first-cycle progress without restarting the complete investigation.",
+        "future_solver_direction": "Mechanics-equilibrated bound-constrained phase correction or a properly qualified tolerance-aware coupled method.",
+        "execution_authorization": "No new Lane A solver execution is authorized by this particular handoff. Preserve any independently authorized running operation without duplication or interference."
+      },
+      "research_lane_B": {
+        "name": "CASE3_CYCLE22_CRITICAL_RUPTURE_INVESTIGATION",
+        "status": "PREPARATION_APPROVED",
+        "priority": "HIGH",
+        "historical_source_job": "1425070.mmaster02",
+        "donor_cycle": 21,
+        "receiver_cycle": 22,
+        "comparison_reference": "Successful Case 2 Cycle 4 final-stage fracture.",
+        "objective": "Determine why Case 3 loses approximately 92 percent of its reaction force during restart and fixed-load re-equilibration while Case 2 preserves force continuity before physical fracture advancement.",
+        "scientific_questions": [
+          "Is the Cycle 21 donor a genuinely equilibrated mechanical and constrained phase-field state?",
+          "Does restart reconstruction preserve the authentic nodal displacement, phase-field damage and committed Gauss-point history?",
+          "Does Cycle 22 introduce unintended loading through boundary-displacement rounding?",
+          "Does the remaining ligament become unstable at the exact donor displacement even with correctly preserved state variables?",
+          "Does incorrect damage reconstruction or missing irreversibility enforcement trigger premature fracture?",
+          "Can the successful Case 2 separation between fixed-load recovery and forward fracture be generalized to Case 3?",
+          "Why did the historical Case 3 controller continue for another 38 cycles after apparent structural severance?"
+        ]
+      },
+      "parallel_execution_design": {
+        "shared_master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+        "independent_artifact_namespaces": true,
+        "independent_resource_accounting": true,
+        "independent_checkpoints": true,
+        "allow_simultaneous_independently_authorized_operations": true,
+        "shared_frozen_physics": true,
+        "single_authenticated_bridge_consumer": true,
+        "duplicate_bridge_consumers_authorized": false,
+        "shared_production_file_overwrites_authorized": false,
+        "instruction": "Maintain separate Lane A and Lane B task records, source manifests, numerical ledgers and output directories. Research lanes may proceed independently under their own authenticated execution envelopes. The current handoff authorizes one bounded Lane B preparation operation only. Do not create two uncontrolled execution loops or issue concurrent transactions against a single bridge response channel."
+      },
+      "strategic_reason": "The largest historical failure occurs near final ligament severance, whereas the first-cycle investigation addresses transfer and forward-equilibrium robustness at an early fracture stage. Both stages provide complementary validation of the general Method C implementation. The repeated fracture-stage failure in the W10 and W15 histories strengthens the case for direct late-stage investigation."
+    },
+    "C_scientific_acceptance_and_comparative_evidence": {
+      "decision": "APPROVE",
+      "scope": "Approve the comparative research design, not a claim that the Cycle 22 failure mechanism has already been resolved.",
+      "case2_successful_reference": {
+        "reference_path": "results/validation/post_meeting_dec2/case2_final_stage_metrics.csv",
+        "adaptive_cycles": 4,
+        "force_continuity_passes": 4,
+        "cycle1_force_discontinuity_percent": -1.0945,
+        "cycle2_force_discontinuity_percent": -0.2533,
+        "cycle3_force_discontinuity_percent": -1.1832,
+        "cycle4_force_discontinuity_percent": -0.3885,
+        "cycle4_donor_force_kN": 0.52314938,
+        "cycle4_hold_force_kN": 0.52111712,
+        "cycle4_terminal_force_kN": 0.00095568259,
+        "cycle4_donor_displacement_mm": 0.0081074876,
+        "cycle4_terminal_displacement_mm": 0.0091147617,
+        "cycle3_elements": 9959,
+        "cycle4_elements": 27465,
+        "interpretation": "Case 2 retained approximately 99.61 percent of its donor reaction force during fixed-load recovery and experienced the major physical force reduction during forward loading. Its final stage also deliberately refined the distal fracture region. The existing final-stage mesh policy must be compared with Case 3 before assuming the two procedures are equivalent."
+      },
+      "case3_critical_failure": {
+        "historical_cycles": 60,
+        "force_continuity_passes": 20,
+        "first_cycle_discontinuity_percent": -11.3283,
+        "cycle21_terminal_force_kN": 0.457378,
+        "cycle22_hold_force_kN": 0.036443,
+        "cycle22_terminal_force_kN": 0.001665,
+        "cycle22_discontinuity_percent": -92.0322,
+        "cycle21_terminal_displacement_mm_reported": 0.271793,
+        "cycle22_hold_displacement_mm_reported": 0.2718,
+        "cycle22_terminal_displacement_mm_reported": 0.271879,
+        "cycle21_elements": 26611,
+        "cycle22_elements": 26611,
+        "cycle21_tip_x_mm": 64.36328125,
+        "cycle22_tip_x_mm": 65.0,
+        "remaining_ligament_before_cycle22_mm": 0.63671875,
+        "post_severance_cycles": 38,
+        "post_severance_walltime_seconds": 2744,
+        "interpretation": "The historical records describe unchanged mesh size and an identical-mesh transition. Authenticate exact node coordinates, connectivity and mesh hashes before treating mesh identity as experimentally established. Most of the force drop occurs during the reported hold stage, rather than the subsequent advance stage."
+      },
+      "additional_comparison": {
+        "W10_severance_cycle": 22,
+        "W10_hold_discontinuity_percent": -92.0322,
+        "W15_severance_cycle": 29,
+        "W15_hold_discontinuity_percent": -95.2731,
+        "interpretation": "The critical force discontinuity follows the fracture stage rather than a fixed cycle number. This is evidence supporting a fracture-stage-sensitive mechanism, but it does not distinguish physical instability from numerical restart errors."
+      },
+      "production_acceptance_thresholds": {
+        "mechanical_residual_maximum": 1e-10,
+        "phase_stationarity_residual_maximum": 1e-06,
+        "feasibility_residual_maximum": 1e-07,
+        "fixed_load_force_continuity_maximum_percent": 5.0
+      },
+      "mandatory_physical_requirements": [
+        "Nodal damage irreversibility.",
+        "Committed Gauss-point history preservation.",
+        "Consistent displacement and boundary conditions.",
+        "Energy and external-work consistency.",
+        "Physically meaningful connected crack propagation.",
+        "Multiple genuine adaptive remeshing cycles."
+      ],
+      "critical_constraint": "Do not artificially suppress genuine fracture to achieve force continuity. If a correctly reconstructed donor state is physically unstable at fixed displacement, report that distinction and investigate the preceding physical increment or continuation strategy. Do not silently waive the existing numerical force-continuity gate.",
+      "master_goal_completion": false
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_t3_v8_half_increment.json",
+      "commit": "d0eefb2412e7ccc33e4268509ca55697834aabb6",
+      "finding": "V8 completed 78 sweeps and failed the production phase criterion. The best phase residual was 2.7783972316069793e-6 at sweep 16, substantially lower than the terminal residual."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/case3_t3_v8_half_increment.py",
+      "finding": "The terminal verification reserves assemblies and restores the last complete iterate. Intermediate projection residuals are obtained before refreshed multipliers are included."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/post_meeting_dec2/case2_final_stage_metrics.csv",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/64906705a001021e84f4cca00bf6fd7847d9d5f0/results/validation/post_meeting_dec2/case2_final_stage_metrics.csv",
+      "finding": "All four Case 2 adaptive transfers pass the historical force-continuity criterion. Cycle 4 preserves force during the hold and undergoes a major force reduction during forward loading."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/cost_analysis_extended/case3_method_c_metrics.json",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a8531ab8b491a17a3b7a7d978ee4db87eed871f8/results/validation/cost_analysis_extended/case3_method_c_metrics.json",
+      "finding": "The historical Cycle 22 force discontinuity is -92.0322 percent. The absolute force difference is -0.420935 kN, while subsequent post-severance force differences are much smaller."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_offline_science_audits_energy_c22_lit.json",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a8531ab8b491a17a3b7a7d978ee4db87eed871f8/results/validation/case3_offline_science_audits_energy_c22_lit.json",
+      "finding": "The W10 and W15 simulations experience major hold-stage force discontinuities near reported final severance at different cycle numbers."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "project_coordination/sessions/2026-12-07_gemini-antigravity_case3_offline_hold_pdas_diagnostic_closeout.md",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/64906705a001021e84f4cca00bf6fd7847d9d5f0/project_coordination/sessions/2026-12-07_gemini-antigravity_case3_offline_hold_pdas_diagnostic_closeout.md",
+      "finding": "The committed investigation identifies a potential hardcoded first-cycle hold displacement defect, a sticky terminal reaction-force extraction defect and historical damage changes around Cycle 22."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The historical damage audit reports 200 elements near the right boundary with damage increases greater than 0.05 and 40 elements with damage decreases greater than 0.01 across the Cycle 21 to Cycle 22 transition. These observations require verification against authentic frame-specific fields and true nodal phase-field values."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "Historical Cycle 21 and 22 ODB, input and state artifacts were described as remote-only. Their current availability and binary integrity have not been independently established."
+    },
+    {
+      "status": "INFERRED",
+      "finding": "Fixing common restart, equilibrium and termination defects may resolve numerous historical failures without individually correcting Cycles 23 through 60."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": ".agents/scripts/bridge_research_policy.json",
+      "commit": "d0eefb2412e7ccc33e4268509ca55697834aabb6",
+      "finding": "Policy version 21 includes method_c_phase2_transfer_reequilibration as an allowed operation."
+    }
+  ],
+  "gaps": [
+    "Authentic historical Cycle 21 terminal ODB frame and state have not yet been recovered and authenticated.",
+    "Authentic Cycle 22 initial, hold and forward frames remain unavailable for direct independent comparison.",
+    "Exact historical donor displacement must be obtained at full precision rather than reconstructed from rounded summary values.",
+    "Exact mesh identity between Cycles 21 and 22 requires coordinate, connectivity and element-type verification.",
+    "True nodal phase-field DOF values must be distinguished from element-centered SDV1 averages.",
+    "Complete Gauss-point committed-history fields and their integration-point ordering must be authenticated.",
+    "The historical Cycle 21 donor has not been shown to satisfy the modern constrained phase and mechanical residual criteria.",
+    "The precise contribution of hold-displacement rounding to Cycle 22 rupture is unknown.",
+    "The reported damage healing requires frame-specific and field-definition-specific verification.",
+    "A successful historical Case 2 force-continuity gate does not establish that its complete modern KKT, history and energy checks pass.",
+    "The original Cycle 22 energy/work history is incomplete.",
+    "The existence of a physical instability at the exact donor displacement has not been demonstrated.",
+    "The reported terminal-force extraction defect must be independently reproduced in an isolated test.",
+    "V8 checkpoint binary hashes have not been independently recomputed by this reviewer.",
+    "The existing policy-digest discrepancy remains subject to authenticated owner reconciliation.",
+    "The parallel task architecture and limits below are reviewer-selected technical recommendations. No new simulation, remote connection or production task launch has been executed by this reviewer."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation_name": "CASE3_PARALLEL_CYCLE22_DONOR_RECOVERY_AND_COMPARATIVE_DIAGNOSTIC_PREPARATION_V1",
+    "instruction": "Immediately prepare an independent high-priority Cycle 22 investigation alongside the existing Cycle 1 research lane. Perform one bounded read-only artifact inventory, source comparison and diagnostic-package preparation operation. Preserve the V8 best and terminal checkpoints. Do not rerun Cycles 2 through 21 merely to reach the historical rupture state. Recover or establish authenticated recovery readiness for the original Cycle 21 donor and Cycle 22 receiver artifacts before physical execution.",
+    "priority": "HIGH",
+    "deadline_context": {
+      "code_finalization": "2026-12-15",
+      "thesis_submission": "2027-01-13",
+      "instruction": "Prioritize decisive controlled experiments rather than broad solver redevelopment. Deadlines do not waive physical or numerical acceptance gates."
+    },
+    "task_registration": {
+      "parent_task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+      "proposed_lane_identifier": "CASE3_C22_RUPTURE_ROOT_CAUSE_V1",
+      "proposed_artifact_directory": "results/validation/case3_c22_parallel_investigation/",
+      "status": "PREPARATION_ONLY",
+      "register_under_existing_master_goal": true,
+      "separate_from_T3_checkpoint_files": true,
+      "instruction": "Register the independent lane using existing project coordination mechanisms. Do not overwrite another active task's coordination records or invent a new master goal."
+    },
+    "execution_sequence": [
+      {
+        "step": 1,
+        "name": "PRESERVE_FIRST_CYCLE_RESEARCH",
+        "requirements": [
+          "Record V8 as a completed failed attempt, not an accepted forward state.",
+          "Verify and preserve the V8 best and terminal checkpoint hashes.",
+          "Record sweep 16 as the best numerical candidate, with phase residual 2.7783972316069793e-6.",
+          "Preserve all earlier T1, T2 and T3 results.",
+          "Keep Lane A OPEN and ready for a separately reviewed solver-improvement operation.",
+          "Do not launch another unchanged staggered continuation under this preparation envelope."
+        ]
+      },
+      {
+        "step": 2,
+        "name": "INVENTORY_HISTORICAL_CYCLE21_AND_CYCLE22_ARTIFACTS",
+        "requirements": [
+          "Identify the original artifact lineage of historical HPC job 1425070.",
+          "Inspect available local archives, repository manifests, retained result summaries and previously downloaded authentic state files.",
+          "Determine the exact locations of Cycle 21 and Cycle 22 input decks, ODBs, state JSONs, DAT, STA, MSG and execution logs.",
+          "Inventory complete geometry, displacement, phase-field and Gauss-point history data.",
+          "Determine whether the actual donor frame contains true nodal phase-field DOF3 or U3 output.",
+          "Record artifact location, size, SHA256 when accessible, producing job, producing cycle and actual availability.",
+          "Do not fabricate missing artifacts or substitute fields from a different simulation.",
+          "If artifacts remain remote-only, prepare a minimal read-only recovery manifest listing the exact files and frame extraction requirements.",
+          "Do not open a new remote connection or submit an HPC extraction job under the current preparation envelope."
+        ]
+      },
+      {
+        "step": 3,
+        "name": "AUTHENTICATE_CAUSAL_DONOR_CUTOFF",
+        "requirements": [
+          "Identify the final converged physical increment of Cycle 21.",
+          "Record the exact Abaqus step, increment, frame, step time and total time.",
+          "Recover full-precision prescribed displacement from the actual donor state.",
+          "Recover donor reaction force using the same physical reaction-force definition used for receiver comparison.",
+          "Identify the donor nodal displacement field, true phase-field damage, committed history and material parameters.",
+          "Check node labels, element labels, integration-point ordering, physical geometry and boundary conditions.",
+          "Hold all subsequent Cycle 22 fields out of donor construction.",
+          "Treat Cycle 22 data as comparison evidence only.",
+          "Stop preparation at an explicit donor-authentication blocker if these requirements cannot be satisfied."
+        ]
+      },
+      {
+        "step": 4,
+        "name": "COMPARE_CASE2_AND_CASE3_IMPLEMENTATIONS",
+        "requirements": [
+          "Inspect the exact historical Case 2 and Case 3 orchestrator implementations and applicable generated decks.",
+          "Identify the algorithms used to select the donor frame and donor displacement.",
+          "Compare boundary-displacement formatting precision.",
+          "Compare physical reaction-force extraction and reference-point handling.",
+          "Compare true nodal damage extraction with SDV1 averaging.",
+          "Compare displacement-transfer and damage-transfer operators.",
+          "Compare Gauss-point history initialization and committed-history-floor preservation.",
+          "Compare damage irreversibility enforcement during Step 1 and Step 2.",
+          "Compare damage DOF boundary conditions, release procedures and restart initialization.",
+          "Compare final-stage refinement policies, including Case 2's full-area distal-region refinement.",
+          "Compare Riks or displacement-control settings, increment sizes, cutback behavior and convergence treatment.",
+          "Compare physical termination criteria and actual terminal-force extraction.",
+          "Produce a source-level difference table with exact file paths, line ranges and hashes.",
+          "Do not assume that a difference in geometry is the only meaningful distinction."
+        ]
+      },
+      {
+        "step": 5,
+        "name": "PREPARE_CONTROLLED_TEST_A_MECHANICAL_RECONSTRUCTION",
+        "execution_in_current_operation": false,
+        "scientific_objective": "Determine whether authentic Cycle 21 force and mechanical equilibrium can be reconstructed without allowing damage evolution.",
+        "controlled_inputs": [
+          "Original Cycle 21 mesh.",
+          "Original material properties.",
+          "Exact donor displacement.",
+          "Authentic donor nodal damage held fixed.",
+          "Authentic committed history.",
+          "Identical boundary conditions."
+        ],
+        "measurements": [
+          "Initial and recovered mechanical residual.",
+          "Reaction force.",
+          "Relative and absolute force differences.",
+          "Displacement reconstruction difference.",
+          "Elastic energy.",
+          "Damage and history identity."
+        ],
+        "acceptance": {
+          "mechanical_residual_maximum": 1e-10,
+          "fixed_load_force_difference_percent_maximum": 5.0,
+          "damage_change": "None permitted in this isolation test."
+        },
+        "interpretation": "Failure with authentic fixed damage indicates a mechanical reconstruction, source-state, boundary-condition or formulation discrepancy that must be isolated before permitting crack evolution."
+      },
+      {
+        "step": 6,
+        "name": "PREPARE_CONTROLLED_TEST_B_DAMAGE_AND_HISTORY_RESTART",
+        "execution_in_current_operation": false,
+        "scientific_objective": "Determine whether the historical restart representation changes the effective damage or history fields independently of physical fracture.",
+        "controlled_variants": [
+          "Authentic nodal donor damage with exact same-mesh identity reconstruction.",
+          "Historical damage reconstruction and restart representation.",
+          "Authenticated committed-history preservation with nodal lower bounds."
+        ],
+        "requirements": [
+          "Keep material, displacement and mesh unchanged.",
+          "Change one representation or initialization mechanism at a time.",
+          "Report differences in nodal damage, Gauss-point history, reaction force and fracture energy.",
+          "Explicitly verify lower-bound irreversibility.",
+          "Avoid comparisons that mix element-centered SDV1 and true nodal phase-field values."
+        ],
+        "interpretation": "A significant force change caused by the historical restart representation would provide evidence of a numerical initialization mechanism rather than a purely physical rupture mechanism."
+      },
+      {
+        "step": 7,
+        "name": "PREPARE_CONTROLLED_TEST_C_EXACT_FIXED_LOAD_COUPLED_EQUILIBRIUM",
+        "execution_in_current_operation": false,
+        "scientific_objective": "Determine whether a correctly reconstructed Cycle 21 state remains stable when mechanical and phase-field equilibrium are solved simultaneously at the exact donor displacement.",
+        "requirements": [
+          "Start from a qualified donor reconstruction.",
+          "Preserve committed damage and history.",
+          "Use the accepted production convergence thresholds.",
+          "Do not raise damage lower bounds using unconverged iterates.",
+          "Use mechanically consistent stiffness and residual assemblies.",
+          "Record every significant change in reaction force, crack position, damage and energy.",
+          "Distinguish lack of numerical convergence from convergence to a lower-force fracture state.",
+          "If substantial fracture occurs at the exact donor displacement, investigate donor stationarity and stability before assigning the cause.",
+          "Do not suppress legitimate damage evolution merely to achieve a passing force gate."
+        ],
+        "interpretation": "If Tests A and B pass but Test C produces a verified force collapse, the primary hypothesis shifts toward coupled donor disequilibrium, fracture-stage stability or the physical branch selected by the continuation algorithm."
+      },
+      {
+        "step": 8,
+        "name": "PREPARE_CONTROLLED_TEST_D_HOLD_PRECISION_AND_FORWARD_ADVANCEMENT",
+        "execution_in_current_operation": false,
+        "scientific_objective": "Separate unintended hold-displacement changes from genuine forward loading and determine when structural rupture occurs.",
+        "controlled_variants": [
+          "Exact authenticated donor displacement.",
+          "Historical rounded hold displacement.",
+          "Controlled forward displacement increments following a qualified exact-load recovery."
+        ],
+        "requirements": [
+          "Start variants independently from the same authenticated donor state.",
+          "Measure actual prescribed displacement rather than relying on nominal step labels.",
+          "Compare damage evolution and force responses.",
+          "Use sufficiently resolved physical load increments near ligament failure.",
+          "Do not authorize unspecified automatic cutbacks or indefinite continuation.",
+          "Where instability requires an alternative continuation method, prepare its exact finite scope for separate review.",
+          "Preserve the physical load drop during genuine fracture."
+        ]
+      },
+      {
+        "step": 9,
+        "name": "PREPARE_CONTROLLED_TEST_E_CASE2_REFERENCE_COMPARISON",
+        "execution_in_current_operation": false,
+        "scientific_objective": "Determine which successful Case 2 restart and final-stage procedures can be generalized to Case 3.",
+        "requirements": [
+          "Use Case 2 Cycle 3 terminal and Cycle 4 initial, hold and terminal evidence.",
+          "Compare matched-load force preservation.",
+          "Compare the remaining ligament relative to the phase-field length scale.",
+          "Compare crack connectivity and secondary crack initiation.",
+          "Compare distance to free boundaries and holes.",
+          "Compare local mesh resolution relative to the phase-field length scale.",
+          "Compare committed history and damage states.",
+          "Compare fracture-stage refinement and continuation controls.",
+          "Use dimensionless quantities where appropriate because the specimens have different physical dimensions and force scales.",
+          "Do not rerun the successful Case 2 production simulation unless later evidence establishes a specific need."
+        ]
+      },
+      {
+        "step": 10,
+        "name": "PREPARE_CONTROLLED_TEST_F_POST_SEVERANCE_TERMINATION",
+        "execution_in_current_operation": "READ_ONLY_ANALYSIS_AND_PREPARATION",
+        "scientific_objective": "Prevent repeated adaptive cycles after genuine structural failure.",
+        "requirements": [
+          "Independently inspect the reported sticky terminal_rf2 extraction mechanism.",
+          "Trace how actual terminal force and peak force are updated after each cycle.",
+          "Prepare an isolated synthetic regression for stale-force reuse.",
+          "Prepare a regression using authenticated historical Cycle 21, 22 and 23 force records.",
+          "Verify the existing structural-completion criterion and its intended force threshold.",
+          "Combine a physically meaningful connected fracture-path check with the applicable established residual-load criterion.",
+          "Distinguish peak-normalized residual force from matched-load transfer force continuity.",
+          "Report absolute force differences as supplemental information near zero load.",
+          "Do not silently replace the existing plus or minus 5 percent continuity threshold with a new absolute tolerance.",
+          "Do not terminate merely because a crack reaches an internal hole; verify actual loss of the intended load-carrying ligament.",
+          "Do not modify the production orchestrator in this preparation operation."
+        ]
+      },
+      {
+        "step": 11,
+        "name": "PREPARE_DECISION_MATRIX",
+        "requirements": [
+          "If Test A fails, prioritize mechanical and donor-state reconstruction.",
+          "If Test A passes and Test B fails, prioritize damage and history restart representation.",
+          "If Tests A and B pass but Test C fails to converge, prioritize coupled numerical recovery.",
+          "If Test C converges to a substantially fractured state at exact donor displacement, investigate donor equilibrium and physical stability.",
+          "If exact-load Test C passes but the rounded-load variant fails, isolate hold-displacement precision as a causal mechanism.",
+          "If the fixed-load tests pass and fracture occurs during controlled forward advancement, the expected Method C separation between hold and advance has been demonstrated.",
+          "If termination extraction is defective, qualify its correction independently of the rupture mechanism.",
+          "Do not infer that a single correction fixes every historical cycle without regression evidence."
+        ]
+      },
+      {
+        "step": 12,
+        "name": "PUBLISH_PARALLEL_TASK_PREPARATION",
+        "requirements": [
+          "Publish a dedicated Cycle 22 investigation task description.",
+          "Publish a machine-readable donor and receiver artifact inventory.",
+          "Publish a Case 2 versus Case 3 source-level comparison.",
+          "Publish the six controlled experiments with exact inputs, measurements and proposed execution envelopes.",
+          "Publish the decision matrix and missing-artifact list.",
+          "Publish a minimal recovery manifest if required artifacts remain remote-only.",
+          "Record Lane A and Lane B independently in project coordination.",
+          "Commit and push the preparation artifacts using the existing authenticated repository workflow.",
+          "Return one matching structured independent-review handoff.",
+          "Do not automatically execute Tests A through F as a batch."
+        ]
+      }
+    ],
+    "suggested_output_artifacts": [
+      "results/validation/case3_c22_parallel_investigation/CASE3_C22_TASK_PLAN.md",
+      "results/validation/case3_c22_parallel_investigation/donor_receiver_artifact_inventory.json",
+      "results/validation/case3_c22_parallel_investigation/case2_case3_implementation_comparison.json",
+      "results/validation/case3_c22_parallel_investigation/controlled_experiment_plan.json",
+      "results/validation/case3_c22_parallel_investigation/causal_decision_matrix.json",
+      "results/validation/case3_c22_parallel_investigation/artifact_recovery_manifest.json",
+      "results/validation/case3_c22_parallel_investigation/preparation_summary.json"
+    ],
+    "execution_limits": {
+      "preparation_operations_max": 1,
+      "walltime_seconds_max": 900,
+      "independent_research_lanes_max": 2,
+      "new_solver_operations_in_this_handoff_max": 0,
+      "physical_assemblies_max": 0,
+      "physical_linear_solves_max": 0,
+      "new_forward_load_increments_max": 0,
+      "mesh_generation_operations_max": 0,
+      "physical_state_transfer_operations_max": 0,
+      "local_abaqus_runs_max": 0,
+      "abaqus_datachecks_max": 0,
+      "pbs_submissions_max": 0,
+      "new_remote_connections_max": 0,
+      "production_UEL_modifications_max": 0,
+      "production_orchestrator_modifications_max": 0,
+      "automatic_retries_max": 0,
+      "new_bridge_consumers_max": 0
+    },
+    "proposed_first_physical_test_envelope_for_subsequent_review": {
+      "authorization_status": "NOT_AUTHORIZED_BY_CURRENT_HANDOFF",
+      "operation": "CASE3_C22_TEST_A_EXACT_DONOR_MECHANICAL_RECONSTRUCTION",
+      "prerequisite": "Authenticated original Cycle 21 donor state with full-precision displacement, true nodal damage and exact mesh identity.",
+      "local_operations_max": 1,
+      "walltime_seconds_max": 600,
+      "physical_assemblies_max": 5,
+      "mechanical_linear_solves_max": 3,
+      "phase_field_solves_max": 0,
+      "damage_updates_max": 0,
+      "history_commits_max": 0,
+      "forward_load_increments_max": 0,
+      "mesh_generation_operations_max": 0,
+      "pbs_submissions_max": 0,
+      "automatic_retries_max": 0
+    },
+    "completion_classifications": [
+      "PARALLEL_LANE_PREPARED_DONOR_AUTHENTICATED",
+      "PARALLEL_LANE_PREPARED_DONOR_RECOVERY_REQUIRED",
+      "PARALLEL_LANE_PREPARED_COMPARATIVE_EVIDENCE_INCOMPLETE",
+      "BLOCKED_AUTHENTIC_DONOR_UNAVAILABLE",
+      "BLOCKED_CONTROLLER_AUTHORITY",
+      "FAIL_PREPARATION_RESOURCE_LIMIT"
+    ],
+    "success_condition": "Establish a separate, execution-ready Cycle 22 research lane containing authenticated source evidence, an exact donor-recovery manifest, a Case 2 versus Case 3 implementation comparison and a bounded first physical diagnostic ready for independent review. Preserve all first-cycle research progress.",
+    "failure_condition": "If the authentic historical donor is unavailable, publish the exact recovery blocker and required resume condition. Do not reconstruct a fictitious donor from rounded summary data. Do not launch a full replacement simulation merely to bypass the missing artifact.",
+    "expected_research_benefit": {
+      "cycle1": "Preserve the achieved fixed-load numerical recovery and complete qualified forward continuation.",
+      "cycles2_to_21": "Use selected representative regression tests after shared corrections are qualified.",
+      "cycle22": "Identify and address the critical fracture-stage restart or equilibrium mechanism.",
+      "cycles23_to_60": "Determine whether these are avoidable post-severance restart cycles and qualify correct termination.",
+      "generalization": "Apply validated shared corrections across Method C rather than introducing cycle-number-specific numerical patches."
+    },
+    "protected_assets": [
+      "Frozen UEL CE8D5EDC",
+      "Protected Abaqus job 1424916",
+      "H15 committed-history-floor correction",
+      "Accepted T2 terminal state",
+      "V8 best checkpoint",
+      "V8 terminal checkpoint",
+      "All historical failed and successful simulation evidence",
+      "Successful Case 2 reference results",
+      "F1852 measured-driver provenance",
+      "Method A frozen results",
+      "Historical HPC accounting",
+      "Authenticated bridge transaction identities"
+    ],
+    "authorization_condition": "The owner has requested parallel task preparation. This authorizes the scientific preparation scope described above, subject to existing authenticated controller requirements. It does not allocate new HPC submissions, permit unregistered remote execution or authorize two competing bridge consumers. If authenticated authority is missing, preserve the task plan and return WAIT with the specific blocker and resume condition."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether the historical Case 3 Cycle 22 fixed-load force collapse originates from donor reconstruction, displacement rounding, damage and history initialization, coupled donor disequilibrium, physical ligament instability or an interaction of these mechanisms, compared with successful Case 2 Cycle 4.",
+    "expected_numerical_result": "One independently prepared parallel Cycle 22 diagnostic package with authenticated donor evidence or an exact recovery blocker, a source-level Case 2 versus Case 3 comparison, six controlled experiment definitions and a bounded first physical reconstruction test ready for independent authorization.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "record": "CASE3_PARALLEL_CYCLE22_DONOR_RECOVERY_AND_COMPARATIVE_DIAGNOSTIC_PREPARATION_V1",
+  "authorized_by": "HND-CASE3-T3R9-20261213154140 APPROVE/DIAGNOSE (preparation only, read-only)",
+  "lane": "CASE3_C22_RUPTURE_ROOT_CAUSE_V1 (parallel to T3 Lane A, master OPEN)",
+  "preserved_lane_A": {
+    "V8_status": "FAIL_T3_RESOURCE_LIMIT (attempt consumed, d0eefb241)",
+    "best_checkpoint": "results/validation/case3_t3_v8_best_state.npz (hash in V8 JSON)",
+    "terminal_checkpoint": "results/validation/case3_t3_v8_terminal_state.npz",
+    "note": "Reviewer corrected best sweep=16 phase 2.7783972316069793e-6 (V8 best_state is sweep-16 iterate); Lane A OPEN for separately reviewed solver operation. No unchanged staggered continuation launched."
+  },
+  "historical_job": {
+    "id": "1425070.mmaster02 PK_COST_EXT_C3_MC",
+    "remote_dir": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c",
+    "ledger_status": "R (historic IN_PROGRESS entry; completion evidence in metrics/audits below)",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "cycle21_22_evidence": {
+    "metrics_source": "results/validation/cost_analysis_extended/case3_method_c_metrics.json",
+    "cycle21": {"donor_term_rf2_kN": 0.979378, "step1_reequilibration_rf2_kN": 0.963932, "delta_pct": -1.5771, "passed": true, "physical_elements": 26611, "terminal_u2_mm": 0.271793},
+    "cycle22": {"donor_term_rf2_kN": 0.457378, "step1_reequilibration_rf2_kN": 0.036443, "delta_pct": -92.0322, "passed": false, "physical_elements": 26611, "terminal_u2_mm": 0.271879, "increments": 11, "cutbacks": 0, "iterations": 61},
+    "remote_listing_verified": "CYCLE21/CYCLE22 .inp/.odb/.dat/.msg/.sta/.prt/.com + _PHYS.inp + _state.json all present remotely (read-only ls, no transfer this op)",
+    "local_states": {
+      "CYCLE21_state": "models/pandey_kumar_mode1/290_method_c_case3/local_windows_full_run/PK_METHOD_C_CASE3_CYCLE21_state.json (3966262 B)",
+      "CYCLE22_state": "models/pandey_kumar_mode1/290_method_c_case3/local_windows_full_run/PK_METHOD_C_CASE3_CYCLE22_state.json (4166477 B)",
+      "note": "LOCAL full-run lineage (separate from HPC 1425070 lineage; same orchestrator family). HPC donor identity must be authenticated by hash comparison before diagnostic use - DO NOT substitute silently."
+    }
+  },
+  "recovery_readiness": {
+    "donor_frame": "Cycle21 final converged increment -> Cycle22 Step-1 hold (RF2 0.457378 @ U2 0.271793 donor terminal; receiver hold collapses to 0.036443)",
+    "required_fields": ["nodal U (DOF1/2)", "nodal phase DOF3 (true U3 output? verify in ODB/deck output requests)", "GP history H (committed timing)", "exact mesh (26611 el) + BCs"],
+    "next_step_proposal": "Bounded recovery: transfer CYCLE21.odb + CYCLE22.odb (or state JSONs if field-complete) under explicit authorization with hash verification, extract C21 terminal frame, identical-mesh reconstruction diagnostics (T1 protocol, revised criteria) to distinguish reinitialization/branch instability vs physical severance. Case2 C4 successful receiver (19/19 one-increment holds) as comparative control pattern."
+  },
+  "side_effects": "read-only inventory + remote ls (no transfer/extraction/solver/PBS); V8/T1/T2 evidence preserved; master OPEN."
+}
