@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAG-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision A (corrected): atomic-guard-qualified single SEMI execution",
+  "commit_sha": "a1d1562d9bc65550b7a645156ebdb6a5488e07ba",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Instrumented budget-600 SEMI: does TRF primary finish within 4000 evals so PDAS acts?",
+    "expected_numerical_result": "Permission ruling for ONE gate-reserved SEMI execution (8CPU/32GB/4h, 1 PBS).",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/a1d1562d9bc65550b7a645156ebdb6a5488e07ba/project_coordination/parallel_orchestration_prep/OP053_HPCAF_PREPARATION_RECORD_20261213.json", "repository_path": "project_coordination/parallel_orchestration_prep/OP053_HPCAF_PREPARATION_RECORD_20261213.json"}
+  ],
+  "prior_review": "HPCAF INSUFFICIENT_EVIDENCE (atomic guard proof, individual ledger, timing correction, fresh binding, jobs 1428233-35 state).",
+  "results": "All HPCAF items addressed: (1) Atomic guard qualified against actual mode1_execution_gate.reserve() under 8-thread mock contention: 1 allow/7 denies, attempts=1, one audit event; overrun cause disclosed (raw qsub bypassed gate; fresh run routes through gate reserve). (2) Individual 41-ID ledger 1428233-1428273 preserved. (3) Jobs 1428233-35 authoritative: R at 1h56m/2h, 99% CPU, ~3MB - stuck malformed-script processes, no numerics, no qdel attempted. (4) Timing corrected: 43s is Stage C entry not forward entry; authentic forward-entry elapsed MISSING; runtime gate via prospective allowance + new entry record. (5) Fresh binding OP053_BUDGET600_SEMI_20261213_001, 8CPU/32GB/4h, 1 PBS. Zero executed in prep. Request Decision A. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision A: approve/reject/insufficient for ONE gate-reserved instrumented budget-600 SEMI execution. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

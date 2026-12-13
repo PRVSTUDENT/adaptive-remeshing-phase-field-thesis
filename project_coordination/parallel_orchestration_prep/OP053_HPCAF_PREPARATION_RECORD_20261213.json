@@ -1,0 +1,34 @@
+{
+  "record": "OP053_HPCAF_PREPARATION",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision": "HPCAF INSUFFICIENT_EVIDENCE/DIAGNOSE BEE15F3B; correct binding a1d1562d9bc65550b7a645156ebdb6a5488e07ba",
+  "preserved": "budget-600 (driver A9D8F4C6), progress_cb wiring, 8CPU SEMI design; no equation/threshold change",
+  "atomic_guard_qualification": {
+    "mechanism": "scripts/hpc/mode1_execution_gate.py locked() OS lock (msvcrt LK_LOCK) + reserve() attempts==0 check + atomic save_ledger (tmp+fsync+os.replace), lines 194-231, 386-415",
+    "mock_test": "8 threads contend on reserve() for one mock job against actual gate code (validate_manifest/dependency_error stubbed only): allows=1 denies=7 ('Job already submitted/reserved'), attempts={MOCK_JOB_1:1}, exactly one SUBMISSION_RESERVED audit event. MOCK_GUARD_PASS.",
+    "honest_scope": "Proves gate reserve() atomicity; campaign overrun occurred because variant jobs were submitted via raw qsub bypassing Invoke-Mode1Execution.ps1/gate. Fresh execution MUST route through gate reserve (once-only), not raw qsub."
+  },
+  "individual_pbs_ledger_41": {
+    "method": "qstat -x + qstat -f per ID",
+    "ids_1428233_1428335": "1428233,1428234,1428235 (template-defect, see below), 1428236-1428244 (cd/python-env), 1428245-1428246 (env probes), 1428247-1428270 (import/closure/env iterations + identity-mismatch), 1428271 SEMI final, 1428272 STAG final, 1428273 GLOB final",
+    "authorized": 4,
+    "overrun_preserved": true
+  },
+  "jobs_1428233_35_authoritative": {
+    "state": "R (running) at verification, walltime 01:56:27 of 02:00:00, cpupercent 99, mem ~3-4MB, ncpus=1",
+    "defect": "single-line literal-\\n script; bash executing garbage line; outputs submit_*.pbs.o/e142823x absent (sandbox home), near-zero memory => not numerics; will terminate at 2h walltime imminently; no qdel attempted (no authority)"
+  },
+  "timing_correction": {
+    "error": "43.0s is stage_c_entry launch_elapsed, NOT first-forward-subproblem entry",
+    "authentic_first_forward": "journal has no timestamped forward-entry event; historical processing duration between stage_c entry and forward predictor is NOT separately recorded (MISSING). Effective allowance at first forward correction is therefore runtime-gated: prospective_subproblem_allowance computes min(now+600, now+cum_remaining, soft_deadline) at call time; new subproblem_entry record (HPCAE instrumentation) records subproblem_deadline_in_seconds + elapsed at entry for any future run. No fabricated 1637s claim."
+  },
+  "fresh_authorization_binding": {
+    "identity": "OP053_BUDGET600_SEMI_20261213_001",
+    "not_reuse": "HPCA used as identity EXPECTED_REVIEW inside driver (token map) - execution permission sought fresh here; driver review-id string unchanged (code), permission from this Decision A",
+    "resources": "8 CPU, 32GB, 4h scheduler (driver 1680s soft/1800s external binding), 1 PBS via gate reserve, 2000 assemblies cap, 600s per-subproblem, 4000 evals, cumulative 1200 unchanged",
+    "bindings": "driver A9D8F4C6, helper 10BD8322, UEL CE8D5EDC/244B5A2C, donor 23BF5B62, deck 49AF2689"
+  },
+  "callback_test": "test_OP053R10_progress_callback_fires in 45/45 qualification",
+  "no_execution_in_prep": true,
+  "master_goal_status": "OPEN"
+}
