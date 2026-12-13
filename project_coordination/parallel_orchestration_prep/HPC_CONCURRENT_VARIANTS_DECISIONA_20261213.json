@@ -1,0 +1,56 @@
+{
+  "record": "HPC_CONCURRENT_VARIANTS_DECISIONA_PROPOSAL",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "owner_directive": "Prioritize HPC-assisted parallel numerical investigations for Case3 forward convergence; preserve running authorized operation; fresh Decision A for concurrent distinct variants; aggressive HPC where justified; serial Abaqus UEL retained; immutable donor/H15/equations/thresholds 1e-10 unchanged; demo-first.",
+  "running_operation_preserved": "RELEASE10N physical attempt (s13njf0r5) left running untouched; this proposal does not interrupt, duplicate or consume its reservation.",
+  "verified_facts": {
+    "plateau": "R10I/J/M identical ~3.7-3.8e-7 plateau; PDAS applied 99/100 (R10I/J); linear accuracy excluded (sparse-direct identical); exact search halves corrections but triples assemblies/correction",
+    "gate_today": "mode1_execution_gate generic adapter cpus (1,8,16,32,64) mem<=64 wall<=12; Abaqus UEL SOLVE serial-only enforced; python-coupled-newton adapter still 1CPU/16GB/4h single-job (line 281-282) - reconciliation needed for concurrent admitted variants",
+    "cluster": "mlogin01 reachable; entry_imfdfkmq empty; scratch 8.5T free; python 3.11.7 module numpy2.4.4 scipy1.17.1; abaqus2023 module",
+    "pbs_accounting": "138 recorded; cumulative cap NONE per policy v21 (per-operation finite bounds retained)"
+  },
+  "proposed_concurrent_variants": [
+    {
+      "id": "V-SCHUR",
+      "hypothesis": "Schur/block-preconditioned reduced direction (exact coupled problem) breaks plateau where factorized/sparse-direct PDAS did not, at capped exact-search evals.",
+      "execution": "HPC Python diagnostic, 8 CPU PROPOSED (BLAS/sparse scaling to be measured; label unverified until run), 32GB, wall<=4h",
+      "qualification": "dedicated synthetic Schur==dense + descent/feasibility, then ONE attempt iff PASS"
+    },
+    {
+      "id": "V-SEMI",
+      "hypothesis": "Consistent semismooth Newton with explicit active-set diagnostics (correction history, blocker/alpha records) resolves branch inconsistency limiting PDAS.",
+      "execution": "HPC Python diagnostic concurrent with V-SCHUR, 8 CPU PROPOSED, 32GB, wall<=4h"
+    },
+    {
+      "id": "V-STAG",
+      "hypothesis": "Accelerated constrained staggered (alternate minimization + acceleration + line search) preserving H15 equations reaches 1e-10 faster than monolithic iterations.",
+      "execution": "HPC Python diagnostic concurrent, 16 CPU PROPOSED, 48GB, wall<=6h"
+    },
+    {
+      "id": "V-GLOB",
+      "hypothesis": "Alternative globalization/active-set stabilization (trust-region radius adaptation on PDAS direction) escapes tiny-alpha regime (median 0.0125).",
+      "execution": "HPC Python diagnostic concurrent, 16 CPU PROPOSED, 48GB, wall<=6h"
+    }
+  ],
+  "batch_accounting_proposal": {
+    "jobs": 4,
+    "cpus_total_if_concurrent": 48,
+    "memory_total_gb": 144,
+    "pbs_submissions_requested": 4,
+    "cumulative_after": "138 -> 142 recorded (accounting only; cap NONE - no fictitious cap)",
+    "concurrency": "independent variants concurrent; dependent remesh chain stays sequential; Abaqus UEL serial-only in any production use"
+  },
+  "controller_reconciliation_needed": [
+    "Admit python-coupled-newton concurrent multi-job batch (today single-job 1CPU/4h at gate line 281)",
+    "Per-job once-only reservations + unique attempt identities (no shared output dirs)",
+    "Dedicated qualification per variant before its physical attempt; Decision B per variant after terminal results"
+  ],
+  "acceptance_all_variants": "R_combined<=1e-10 + feasibility/H15/no-healing/repeatability/audit; rollback on failure; no threshold/target/donor/UEL change",
+  "decision_a_requested": [
+    "Approve/reject V-SCHUR concurrent HPC diagnostic+attempt scope",
+    "Approve/reject V-SEMI likewise",
+    "Approve/reject V-STAG likewise",
+    "Approve/reject V-GLOB likewise",
+    "Approve controller reconciliation for concurrent python-coupled-newton batch (4 PBS)"
+  ]
+}
