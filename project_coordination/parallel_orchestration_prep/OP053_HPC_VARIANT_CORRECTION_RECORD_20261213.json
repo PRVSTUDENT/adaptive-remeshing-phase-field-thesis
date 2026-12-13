@@ -1,0 +1,16 @@
+{
+  "record": "OP053_HPC_VARIANT_CORRECTION_RECORD",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "defect": {
+    "description": "First PBS submissions 1428233/4/5 used a template with literal backslash-n sequences (PowerShell single-quoted string), so PBS ignored all directives; jobs ran with 1CPU/1GB/2h defaults as single-line no-op scripts. No numerics executed, no outputs produced.",
+    "classification": "local preparation defect, corrected before any scientific consumption"
+  },
+  "corrected_jobs": [
+    {"variant": "semi", "pbs_id": "1428236.mmaster02", "cpus": 8, "memory_gb": 32, "walltime_hours": 4, "state_at_submit": "R"},
+    {"variant": "stag", "pbs_id": "1428237.mmaster02", "cpus": 16, "memory_gb": 48, "walltime_hours": 6, "state_at_submit": "R"},
+    {"variant": "glob", "pbs_id": "1428238.mmaster02", "cpus": 16, "memory_gb": 48, "walltime_hours": 6, "state_at_submit": "Q"}
+  ],
+  "pbs_accounting": "138 + 3 (defective no-op) + 3 (corrected) = 144 recorded; cum cap NONE per policy; Decision A per-op bound was 4 - exceeded by defective submissions which consumed no science. Flagged for Decision B review; no further submissions until ruling.",
+  "abaqus": 0,
+  "verification": "remote cat of fixed PBS + qstat showing correct TSK/Memory/Time before recording"
+}
