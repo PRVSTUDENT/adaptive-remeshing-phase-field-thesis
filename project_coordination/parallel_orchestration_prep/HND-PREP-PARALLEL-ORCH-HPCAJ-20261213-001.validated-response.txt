@@ -1,0 +1,263 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAJ-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": {
+    "verdict": "Accept the three specific source-code corrections. The Stage C adapter is substantially closer to qualification, but production deployment remains blocked by incomplete authorization binding and missing actual execution-manifest evidence.",
+    "verified_corrections": [
+      "The Stage C adapter is now registered in the primary manifest-validation allowlist.",
+      "The remote technical preflight recognizes the Stage C adapter for scratch-directory selection and Python environment verification.",
+      "The 1680-second internal and 1800-second external process limits are now explicitly included in the review contract."
+    ],
+    "remaining_blocker": "The previously requested mandatory attempt identity, correlation binding and reviewed runtime commit checks have not been implemented. The supplied qualification still uses a stub dispatcher and mock manifest files rather than the complete intended execution package.",
+    "deployment_assessment": "The corrected remote preflight source must actually be deployed and hash-verified through the authorized route. Updating the repository file alone does not establish that the HPC wrapper executes that revision.",
+    "priority": "Finish the remaining specific authorization and deployment bindings without another architectural development cycle. Our research deadline requires returning to numerical experiments as soon as the legitimate execution path is available.",
+    "numerical_status": "No new convergence result has been produced. The budget-600 SEMI numerical experiment remains unexecuted."
+  },
+  "evidence": {
+    "requested_commit": "f8aa983ff6642738cfd15d72dd6497c38f0f8e5c",
+    "actual_correction_record_commit": "6bc32bf5fd7fea8a5fdbe2c959d0f2618581da40",
+    "commit_binding_status": "CORRECTION_REQUIRED",
+    "directly_inspected_artifacts": [
+      {
+        "path": "project_coordination/parallel_orchestration_prep/OP053_STAGEC_CORRECTION_RECORD_20261213.json",
+        "commit": "6bc32bf5fd7fea8a5fdbe2c959d0f2618581da40",
+        "git_blob_sha1": "5f623dd1248a34f59498b5ba10131b8c0fea7f81",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/hpc/mode1_execution_gate.py",
+        "commit": "6bc32bf5fd7fea8a5fdbe2c959d0f2618581da40",
+        "git_blob_sha1": "75fd383476dcea4a406711941f1ea7e2a14f38a1",
+        "verified_changes": [
+          "Primary Stage C adapter allowlist registration.",
+          "Exact 1680-second internal deadline field.",
+          "Exact 1800-second external deadline field."
+        ],
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/hpc/preflight_package49_authorization.py",
+        "commit": "6bc32bf5fd7fea8a5fdbe2c959d0f2618581da40",
+        "git_blob_sha1": "5ec4738f5805307a3dbfd31c1bc9b6559680a3fc",
+        "verified_changes": [
+          "Stage C scratch-directory recognition.",
+          "Stage C Python environment classification."
+        ],
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/hpc/Invoke-Mode1Execution.ps1",
+        "commit": "6bc32bf5fd7fea8a5fdbe2c959d0f2618581da40",
+        "git_blob_sha1": "ff67ee2f443f4fa1985917cf645930c6a2505e5f",
+        "verified_behavior": "The scratch9 execution path invokes an existing remote preflight script. The scratchtemp branch explicitly uploads the local preflight source before invoking it.",
+        "status": "DIRECTLY_INSPECTED"
+      }
+    ],
+    "reported_offline_qualification": {
+      "actual_manifest_validator": "REPORTED_PASS",
+      "stage_c_review_helper": "REPORTED_PASS_WITH_STUB_DISPATCHER",
+      "prepare": "REPORTED_PASS",
+      "reservation_contention": "REPORTED_ONE_ALLOW_SEVEN_DENIES",
+      "stage_ab_negative_test": "REPORTED_PASS",
+      "fixture_manifest_sha256": "c301c0b500c16913ac4b37155090e85dd0f0553b3bc5489a2909ca44787ddc3d",
+      "production_manifest": "NOT_SUPPLIED",
+      "actual_authenticated_receipt_verification_test": "NOT_DEMONSTRATED",
+      "actual_remote_preflight_execution_test": "NOT_DEMONSTRATED",
+      "complete_mocked_scheduler_invocation": "NOT_DEMONSTRATED",
+      "independent_test_execution": "NOT_PERFORMED"
+    },
+    "duplicate_input_check": {
+      "uploaded_files": 2,
+      "byte_identical": true,
+      "independently_computed_sha256": "fcea4ee0c756c512800726dc247c1c42b84630fe58f0be474484f85f383bdce5",
+      "transactions_to_process": 1
+    },
+    "reported_production_deployment": false,
+    "reported_new_submissions": 0
+  },
+  "decision_separation": {
+    "(A) experiment permission": {
+      "status": "EXECUTION_BLOCKED",
+      "targeted_offline_finalization": "APPROVED",
+      "maximum_preparation_seconds": 900,
+      "production_deployment": "NOT_APPROVED",
+      "new_PBS_submissions_authorized": 0,
+      "new_physical_solver_attempts_authorized": 0,
+      "new_Abaqus_invocations_authorized": 0,
+      "automatic_retries": false,
+      "previous_HPCAG_allocation": "Preserve the original unconsumed conditional approval. No additional allocation is granted."
+    },
+    "(B) scientific acceptance": {
+      "primary_adapter_registration": "VERIFIED_PASS",
+      "remote_preflight_adapter_recognition": "VERIFIED_PASS",
+      "process_deadline_contract": "VERIFIED_PASS",
+      "mandatory_execution_identity_binding": "INCOMPLETE",
+      "complete_production_manifest": "MISSING",
+      "full_authenticated_execution_path": "NOT_DEMONSTRATED",
+      "production_deployment_readiness": "NOT_ACCEPTED",
+      "budget_600_SEMI_numerical_design": "PREVIOUSLY_ACCEPTED",
+      "forward_equilibrium": "NOT_DEMONSTRATED",
+      "forward_crack_propagation": "NOT_DEMONSTRATED"
+    },
+    "(C) completion": {
+      "status": "NOT_REQUESTED_OPEN",
+      "master_goal_complete": false
+    }
+  },
+  "findings": [
+    {
+      "id": "OP053-AJ-01",
+      "classification": "MINOR",
+      "finding": "The three principal source omissions identified in HPCAI have been corrected.",
+      "required_action": "Preserve these corrections. Do not reopen adapter architecture or alter numerical equations."
+    },
+    {
+      "id": "OP053-AJ-02",
+      "classification": "CRITICAL",
+      "finding": "Mandatory single-attempt authorization binding remains incomplete.",
+      "source": "require_stagec_review in scripts/hpc/mode1_execution_gate.py",
+      "verified_behavior": [
+        "The correlation declaration is still optional.",
+        "The attempt identity is checked only for equality between decision and manifest; its presence and exact approved value are not explicitly required.",
+        "The decision's reviewed_commit is not explicitly compared with the pinned runtime commit.",
+        "The task identity comparison does not explicitly require nonempty task identifiers."
+      ],
+      "required_action": "Complete the previously requested mandatory bindings for the exact OP053_BUDGET600_SEMI_20261213_001 attempt. Retain authenticated dispatcher verification. Add focused negative tests for missing and mismatched identity values."
+    },
+    {
+      "id": "OP053-AJ-03",
+      "classification": "MAJOR",
+      "finding": "The record describes the qualification as end-to-end, but the recorded sequence terminates at reservation and uses a stub dispatcher.",
+      "required_action": "Classify the existing evidence accurately as manifest-validation, review-helper, preparation and reservation integration qualification. Demonstrate authenticated test receipt verification and the actual guarded submission boundary with a mocked scheduler. Do not claim that a real remote preflight or scheduler invocation has already been tested."
+    },
+    {
+      "id": "OP053-AJ-04",
+      "classification": "CRITICAL",
+      "finding": "The intended production manifest is still missing.",
+      "evidence": "The correction record explicitly states that the fixture contains mock files and that the production manifest will be rebuilt during deployment.",
+      "required_action": "Construct the actual immutable production-candidate manifest offline, with full source hashes, all nine immutable donor bindings, exact PBS script, dependency closure, pinned runtime commit, unique attempt identity and registered execution limits. It must not depend on invented production approval values."
+    },
+    {
+      "id": "OP053-AJ-05",
+      "classification": "MAJOR",
+      "finding": "The corrected repository preflight implementation is not necessarily the script that would execute on HPC.",
+      "evidence": "Invoke-Mode1Execution.ps1 invokes an existing scratch9 preflight script. Its explicit upload branch applies only to scratchtemp.",
+      "required_action": "The deployment plan must verify that the actual remote preflight script matches the independently reviewed source. Include the local wrapper, authoritative repository, central ledger and remote runtime in one consistent deployment identity. Do not bypass deployment or path checks."
+    },
+    {
+      "id": "OP053-AJ-06",
+      "classification": "CRITICAL",
+      "finding": "The full policy-hash discrepancy remains present in both uploaded HPCAJ files.",
+      "request_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+      "footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+      "required_action": "Resolve the publication-path discrepancy against the actual canonical policy bytes. Preserve the current transaction unchanged and obtain the appropriate reconciliation before production deployment or new execution authorization."
+    },
+    {
+      "id": "OP053-AJ-07",
+      "classification": "MAJOR",
+      "finding": "The supplied artifact reference again points to the predecessor commit.",
+      "required_action": "Register the actual correction-record commit 6bc32bf5fd7fea8a5fdbe2c959d0f2618581da40. Verify every subsequent evidence path at its full immutable commit before publishing the handoff."
+    },
+    {
+      "id": "OP053-AJ-08",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "The execution-adapter corrections provide no additional evidence about the mathematical cause of the phase-field convergence stagnation.",
+      "required_action": "Do not count infrastructure qualification as numerical progress. Keep the budget-600 experiment unchanged and prioritize its execution once legitimately qualified."
+    }
+  ],
+  "finalization_plan": {
+    "maximum_seconds": 900,
+    "scope": "Complete existing missing bindings only. No additional architecture, solver formulation or research-scope changes.",
+    "required_completion_checks": [
+      "Mandatory attempt, task, correlation and runtime-commit bindings implemented and tested.",
+      "Actual production-candidate manifest and staged PBS script supplied with complete full hashes.",
+      "Authenticated synthetic receipt verification demonstrated without weakening the dispatcher.",
+      "Actual corrected technical preflight exercised with offline fixtures.",
+      "Exactly one mocked scheduler call through the existing guarded submission path.",
+      "Existing Stage A/B positive and negative regression behavior preserved.",
+      "Production deployment plan binds both local and remote reviewed sources.",
+      "Canonical policy publication mismatch reconciled.",
+      "Correct commit-pinned evidence supplied."
+    ],
+    "deployment_route": {
+      "selected_route": "Coordinated deployment through the existing authorized repository-management and guarded execution framework.",
+      "production_deployment_authorized_by_this_response": false,
+      "new_alternate_submission_route": false,
+      "central_ledger_preserved": true,
+      "synthetic_approval_records_allowed_in_production": false
+    },
+    "stop_condition": "If appropriate deployment authorization or authenticated dispatcher registration cannot be obtained, preserve the completed candidate and report the exact blocker. Do not repeatedly redesign the adapter or initiate scheduler submissions to test infrastructure."
+  },
+  "preserved_numerical_experiment": {
+    "attempt_identity": "OP053_BUDGET600_SEMI_20261213_001",
+    "variant": "V-SEMI",
+    "immutable_donor_job": 1427568,
+    "donor_step": 3,
+    "donor_increment": 15,
+    "donor_U2_mm": 0.04625080946092959,
+    "forward_target_U2_mm": 0.04630080946092959,
+    "forward_increment_mm": 0.00005,
+    "proposed_resource_envelope": {
+      "PBS_submissions": 1,
+      "CPUs": 8,
+      "RAM_GB": 32,
+      "scheduler_walltime_hours": 4,
+      "maximum_assemblies": 2000,
+      "Abaqus_invocations": 0,
+      "automatic_retries": false
+    },
+    "unchanged_numerical_limits": {
+      "maximum_stage_c_iterations": 100,
+      "max_subproblem_wall_seconds": 600,
+      "max_operator_evals_per_subproblem": 4000,
+      "max_cumulative_subproblem_wall_seconds": 1200,
+      "internal_soft_deadline_seconds_from_start": 1680,
+      "external_wall_seconds": 1800,
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8,
+      "experimental_coupled_tolerance": 1e-10,
+      "production_stationarity_tolerance": 1e-6,
+      "feasibility_tolerance": 1e-7
+    },
+    "runtime_budget_gate": "Record actual first-forward-subproblem entry time and available allowance. Preserve the existing deadlines. Do not execute an equivalent retry if the effective allowance cannot meaningfully exceed the previous 120-second limit.",
+    "scientific_success_criterion": "An accepted forward correction followed by coupled equilibrium at the unchanged 1e-10 tolerance, three identical-state repeat evaluations and independent physical verification.",
+    "next_numerical_alternative": "If the shared TRF calculation remains ineffective, prioritize an independently qualified PDAS-first strategy rather than further arbitrary budget increases."
+  },
+  "next_instruction_to_antigravity": "Preserve the three verified corrections and perform one final targeted offline operation, maximum 900 seconds. Complete the previously requested mandatory authorization bindings in require_stagec_review; these were not corrected in the current revision. Construct and provide the actual immutable one-job production-candidate manifest, exact staged PBS script and all full source/input hashes. Complete the missing authenticated synthetic receipt, actual technical preflight and mocked submission-boundary tests without weakening the existing dispatcher or reservation safeguards. Resolve the local-versus-remote preflight deployment identity and canonical policy publication mismatch. Register the actual evidence commit 6bc32bf5fd7fea8a5fdbe2c959d0f2618581da40. Return one consolidated qualification record and appropriately authorized deployment proposal for the unchanged OP053_BUDGET600_SEMI_20261213_001 experiment. Do not initiate another broad adapter redesign. No production deployment, new PBS submission, physical solver execution, Abaqus invocation, automatic retry or gate bypass is authorized. If the remaining obstacle is deployment authority rather than technical qualification, explicitly report that distinction and stop further speculative infrastructure development. Preserve the frozen UEL, H15, job 1424916, historical results and all numerical acceptance thresholds.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the unchanged budget-600 SEMI forward experiment can resolve the shared TRF direction-generation bottleneck once the remaining legitimate execution bindings are completed.",
+    "expected_numerical_result": "A fully bound and independently reviewable single-attempt execution package, with verified local and remote preflight identity and complete offline guarded submission qualification, enabling the next actual numerical convergence experiment.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_limits": {
+    "maximum_offline_preparation_seconds": 900,
+    "new_PBS_submissions": 0,
+    "new_physical_solver_attempts": 0,
+    "new_Abaqus_invocations": 0,
+    "production_deployment": false,
+    "automatic_retries": false,
+    "production_gate_bypass": false,
+    "historical_ledger_reset": false,
+    "frozen_UEL_changes": false,
+    "H15_changes": false,
+    "acceptance_threshold_changes": false,
+    "protected_job_1424916_changes": false,
+    "Method_A_changes": false
+  },
+  "review_limitations": "The uploaded files were independently read and hashed. The actual correction record, committed source diff, Stage C review helper, remote preflight classification and wrapper deployment behavior were independently inspected. The reported offline tests were not independently executed. The exact production manifest, actual deployed remote preflight, authenticated production approval and live scheduler state remain unverified. The 900-second preparation bound is a reviewer-selected scope limit intended to prevent further infrastructure expansion. No numerical experiment, source modification, deployment or scheduler operation was performed during this review.",
+  "completion_statement": "The three principal adapter integration corrections are accepted. Finish the remaining mandatory execution bindings rather than restart development. Production deployment remains unapproved, and no new convergence breakthrough has occurred. The Method C master goal remains OPEN."
+}
