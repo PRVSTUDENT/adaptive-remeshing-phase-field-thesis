@@ -1,0 +1,80 @@
+{
+  "package": "307_method_c_case3_stage_n_full_scale",
+  "frozen_timestamp_utc": "2026-12-08T08:25:00Z",
+  "authorization_source": "HND-METHODC-CASE3-STAGEM-LOCAL-20261208-001 (APPROVE CONDITIONAL_BOUNDED_STAGE_N_EXECUTION_ONLY, A883D3A1...)",
+  "execution_status": "OFFLINE_HARDENING_COMPLETE_BLOCKED_ON_N0_LICENSE_01",
+  "blocking_stop_condition": {
+    "id": "N0-LICENSE-01",
+    "severity": "BLOCKING_BEFORE_EXECUTION",
+    "evidence": "PK_C3_STAGE_M1_C0_CONSTR_DC_msg.txt ('For use by Supplied by Team-SolidSQUAD') and localhost FlexNet (9999 tokens). Zero Abaqus launches permitted until legitimate Dassault Systemes / TU Bergakademie Freiberg license authorization is confirmed or HPC returns (~10 Dec 2026)."
+  },
+  "reference_uel": {
+    "path": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+    "sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "physical_formulation_modified": false
+  },
+  "units": {
+    "length": "mm",
+    "displacement": "mm",
+    "force": "kN",
+    "youngs_modulus": "kN/mm^2 (1 GPa = 1 kN/mm^2)",
+    "fracture_toughness_Gc": "kN/mm",
+    "adopted_thickness": "1.0 mm (plane strain)",
+    "total_energy_at_t1mm": "kN*mm (1 kN*mm = 1.0 J = 1000 mJ)",
+    "energy_per_unit_thickness": "kN*mm/mm = kN (1 J/mm)",
+    "phase_residual_and_multiplier_at_t1mm": "kN*mm (1 J generalized force conjugate to dimensionless d)",
+    "stress": "kN/mm^2 (GPa)"
+  },
+  "execution_governance": {
+    "maximum_new_datachecks": 2,
+    "maximum_new_solver_launches": 2,
+    "maximum_simultaneous_solver_runs": 1,
+    "cpus_per_solver": 1,
+    "maximum_new_hpc_submissions": 0,
+    "maximum_hpc_ssh_connections": 0,
+    "cumulative_pbs_submissions_preserve": 113,
+    "automatic_retry": false,
+    "accepted_increment_inactivity_limit_hours": 2,
+    "individual_solver_wall_limit_hours": 8
+  },
+  "N1_constrained_coarse_donor": {
+    "job_name": "PK_C3_STAGE_N1_C0_CONSTR",
+    "run_dir": "D:\\mc3_local\\stage_n\\n1_c0_constr",
+    "prescribed_static_target_mm": 0.05,
+    "prescribed_riks_stopping_target_mm": 0.0575,
+    "endpoint_acceptance_rule_N1_ENDPOINT_01": {
+      "target_u2_mm": 0.0575,
+      "tolerance_mm": 1.0e-4,
+      "require_completed_successfully": true,
+      "reject_max_increment_exhaustion": true,
+      "reject_partial_convergence": true,
+      "rule": "Terminal or documented first RIKS crossing must attain u2 >= 0.0575 - 1e-4 mm with Abaqus COMPLETED SUCCESSFULLY and zero max-increment exhaustion."
+    },
+    "raw_bounds_rule_N1_RAW_BOUNDS_01": {
+      "require_exact_raw_min_ge_0": true,
+      "require_exact_raw_max_le_1": true,
+      "n2_eligibility_independent_of_general_n1_pass": true,
+      "rule": "Any authentic raw terminal nodal damage outside [0.0, 1.0], even within the 1e-7 solver feasibility tolerance, preserves N1 and holds N2 for review without silent clipping or normalization."
+    },
+    "acceptance_thresholds": {
+      "phase_stationarity_inf_max_kNmm": 1.0e-6,
+      "projection_residual_inf_max_kNmm": 1.0e-6,
+      "damage_feasibility_tolerance": 1.0e-7,
+      "mechanical_free_dof_inf_max_kN": 1.0e-7,
+      "mechanical_dirichlet_rf_inf_max_kN": 1.0e-7,
+      "mechanical_rp_coupling_abs_max_kN": 1.0e-7,
+      "mpc_kinematic_error_max_mm": 1.0e-12,
+      "maximum_damage_required_for_damage_driver": 0.5
+    }
+  },
+  "N2_causal_remesh_and_transfer": {
+    "job_name": "PK_C3_STAGE_N2_C1_CONSTR",
+    "run_dir": "D:\\mc3_local\\stage_n\\n2_c1_constr",
+    "prospective_physical_advancement_delta_u2_mm": 0.01,
+    "common_point_damage_healing_tolerance": 1.0e-7,
+    "maximum_fixed_load_force_discontinuity_pct": 5.0,
+    "historical_K2_donor_allowed": false,
+    "future_frame_usage_allowed": false,
+    "manual_future_crack_corridor_allowed": false
+  }
+}

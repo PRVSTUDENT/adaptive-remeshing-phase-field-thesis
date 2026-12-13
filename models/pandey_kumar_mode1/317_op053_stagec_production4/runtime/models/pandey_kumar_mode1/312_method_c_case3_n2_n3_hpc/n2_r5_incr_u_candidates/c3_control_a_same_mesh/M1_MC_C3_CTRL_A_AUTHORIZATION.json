@@ -1,0 +1,72 @@
+{
+  "batch_name": "M1_MC_C3_STAGE_N2_C1_CONSTR_BATCH",
+  "adapter": "mode1-case3-methodc-incr-u-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_ctrl_a_incr_u",
+  "historical_cumulative_pbs_submissions": 118,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "INCR_U 2-step same-mesh Control A schedule (Step-1-Hold *STATIC at du2=0.0, physical u2=0.05753526875958086 mm; trailing Step-2-Advance *STATIC, RIKS du2=+0.01 mm -> physical u2=0.06753526875958085 mm): Step-1-Hold near-precision same-mesh RF2 identity vs donor 4.178104169212716 kN (formal gate <= 5.0%), complete physical u/d/lam reconstruction, all frozen residuals (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6), exact physical [0,1] bounds, irreversibility <= 1e-7, full LOP2_COMMIT coverage; Advance rejected if Hold fails.",
+  "files": {
+    "PK_C3_CTRL_A_SAME_MESH_INCR_U.inp": "7cbe8a3ad8c70e0ee4938ceef1814f0cb92e01e6b3775a73007100b44e9f3c3e",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_CTRL_A_DC.pbs": "5a9bb93ac944332717b3dbffdfbdb9d1e89f34fe807debac3eb4ad576cb452b1",
+    "submit_M1_MC_C3_CTRL_A_SOLVE.pbs": "8f186bf16223abbc20c3b889e5f8fb8259f35fca4b6a6b07f6fc9212865cbbdb"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_CTRL_A_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Case 3 C3-CONTROL-A same-mesh INCR_U (2-step, uniform NSVARS=34) datacheck on Compute Cluster 2019",
+      "input": "PK_C3_CTRL_A_SAME_MESH_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_CTRL_A_DC.pbs",
+      "datacheck": "PK_C3_CTRL_A_SAME_MESH_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_ctrl_a_incr_u/submit_M1_MC_C3_CTRL_A_DC.pbs\"",
+      "command_sha256": "0a556d951665d78e678c99b8829d840bcfad648d048a4a38682cc79b49ab9abb"
+    },
+    {
+      "id": "M1_MC_C3_CTRL_A_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "Case 3 C3-CONTROL-A same-mesh INCR_U (Step-1-Hold du2=0 + trailing RIKS Step-2-Advance) bounded solve",
+      "depends_on": [
+        "M1_MC_C3_CTRL_A_DC"
+      ],
+      "input": "PK_C3_CTRL_A_SAME_MESH_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_CTRL_A_SOLVE.pbs",
+      "datacheck": "PK_C3_CTRL_A_SAME_MESH_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_ctrl_a_incr_u/submit_M1_MC_C3_CTRL_A_SOLVE.pbs\"",
+      "command_sha256": "e13437efe71f15514bd3e818868a7aad99f86d6628e5e939589146c4cef6dda1"
+    }
+  ],
+  "hypothesis": "Isolated REV312-R4-G01 / R5-G02 uniform-NSVARS=34 incremental-DOF initialization (U_total=U_base+dU, D_total=D_base+dD, LAM_total=LAM_base+dLAM) reproduces N1 same-mesh equilibrium RF2=4.178104169212716 kN at Step-1-Hold (du2=0) and advances cleanly under trailing RIKS Step-2-Advance."
+}

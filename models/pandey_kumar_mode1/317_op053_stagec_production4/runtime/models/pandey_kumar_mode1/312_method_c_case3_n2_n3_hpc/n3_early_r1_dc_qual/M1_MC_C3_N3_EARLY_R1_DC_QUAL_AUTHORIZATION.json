@@ -1,0 +1,77 @@
+{
+  "batch_name": "M1_MC_C3_N3_EARLY_R1_DC_QUAL_BATCH",
+  "adapter": "mode1-case3-methodc-incr-u-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_qual",
+  "historical_cumulative_pbs_submissions": 133,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "Option A sanctioned 2-job Case 3 qualification (1 CPU, 16 GB, automatic_retry=false, max 2 PBS): DC job completes with 0 errors and authenticated N2_DATACHECK_RECEIPT.json; dependent SOLVE reaches Step-2 t=1.0 (physical U2=0.045636140991636376 mm) with 0 LOP2 rejections, Hold parity <=0.1% RF2/E_tot, 7-residual audit pass, no healing <-1e-7, endpoint |dRF2|<=0.5% vs 3.046039 kN, |dE_tot|<=0.5% vs 0.08384576 kNmm, max|dd|<=0.02, |dtip|<=0.1026 mm, positive tip advance.",
+  "files": {
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp": "46c39c5f215718e598e6bdfe7d82a5117dc26bc4ef280ff433d350d9d5383504",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC.pbs": "c97e1b3c8ba77bd410d771ad75691ccbc8bbd3a3e3b0bae4829cd9dc5e4d712b",
+    "submit_M1_MC_C3_N3_EARLY_R1_DC_QUAL.pbs": "5ecf856779705eadc29db487c885a51cd3c0b123d7bfa1dd34d083c5eb57fc77"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Case 3 N3_EARLY_R1_DC_QUAL Option-A DATACHECK_BOOTSTRAP (1 CPU, 16 GB, 1 h)",
+      "input": "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC.pbs",
+      "datacheck": "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_qual/submit_M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC.pbs\"",
+      "command_sha256": "c4ece6dc7a782ce0359917aeedfd6ef5b7790cb237a5043477692d55fd3ab194"
+    },
+    {
+      "id": "M1_MC_C3_N3_EARLY_R1_DC_QUAL",
+      "job_kind": "SOLVE",
+      "purpose": "Case 3 N3_EARLY_R1_DC_QUAL Hold + monotonic *STATIC RP2=+0.0005 mm SOLVE (1 CPU, 16 GB, 4 h)",
+      "depends_on": [
+        "M1_MC_C3_N3_EARLY_R1_DC_QUAL_DC"
+      ],
+      "input": "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N3_EARLY_R1_DC_QUAL.pbs",
+      "datacheck": "PK_C3_N3_EARLY_R1_INCR_U_DC_QUAL_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_qual/submit_M1_MC_C3_N3_EARLY_R1_DC_QUAL.pbs\"",
+      "command_sha256": "9f44f95e8c51191cabb864de5db6149476ededd66c41eb991dfe2c4250298adc"
+    }
+  ],
+  "hypothesis": "Production equivalence qualification of isolated 3-line monotonic *STATIC displacement control (incremental RP2 = 0 -> +0.0005 mm; physical U2 = 0.045136140991636375 -> 0.045636140991636376 mm) using unchanged N3_EARLY_R1 Hold initial state and frozen INCR_U UEL f42_mixed_uel_v3_r2_incr_u.for, compared against Hold and all five verified offline damped monolithic equilibria.",
+  "user_option_a_authorized": true,
+  "submission_authorized": false,
+  "datacheck_authorized": false,
+  "solve_authorized": false,
+  "candidate_gate_status": "PENDING_REVISED_2JOB_BRIDGE_AUTHORIZATION"
+}

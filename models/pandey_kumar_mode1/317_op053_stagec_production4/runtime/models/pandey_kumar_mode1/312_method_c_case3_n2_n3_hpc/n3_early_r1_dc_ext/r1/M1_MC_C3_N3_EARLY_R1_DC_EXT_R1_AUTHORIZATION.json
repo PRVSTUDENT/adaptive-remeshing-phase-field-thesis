@@ -1,0 +1,82 @@
+{
+  "batch_name": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_BATCH",
+  "adapter": "mode1-case3-methodc-incr-u-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext_r1",
+  "historical_cumulative_pbs_submissions": 136,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "2-job Case 3 extended continuation R1 sequence (1 CPU, 16 GB, DC 1h + SOLVE 8h, 7200s watchdog, automatic_retry=false, cum 136 -> 138): DC completes Exit 0 with 0 errors and authenticated N2_DATACHECK_RECEIPT.json; dependent SOLVE reproduces 1427503 Hold and Step-2 Inc 11 terminal checkpoint (RF2=3.045975 kN, E_total=0.08384583 kNmm, tip=14.533787 mm within 0.1%/1e-10), executes Step-3-Continue with 0 LOP2 rejections, 0 rollback leaks, free_mech<=1e-10 kN, mpc=0.0, stat<=1e-7 kNmm, phi<=1e-7, no healing <-1e-7, monotone GP H, and prospective chronological F1852 evaluation at every accepted state.",
+  "files": {
+    "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp": "49af2689484329082a5e3569782d2814b3a89aa6a6ba73661de39a864a6d7fbc",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC.pbs": "214383761f277c1eee4e0367e50868f8f2bad6922d48ff85b42cbef274dc6ee1",
+    "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1.pbs": "96db708cdafda3af3eed5844f83db6f26da2a2839a459f1439e188dbd90e862c"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Case 3 N3_EARLY_R1_DC_EXT_R1 DATACHECK_BOOTSTRAP (1 CPU, 16 GB, 1 h)",
+      "input": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC.pbs",
+      "datacheck": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext_r1/submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC.pbs\"",
+      "command_sha256": "0f8119a89fa8b37981bbdaa64b2ee7b85dd8b8d7b50ef20d4dfcb0665b3ffa86"
+    },
+    {
+      "id": "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1",
+      "job_kind": "SOLVE",
+      "purpose": "Case 3 N3_EARLY_R1_DC_EXT_R1 Step-3 +0.005 mm monotonic *STATIC SOLVE (1 CPU, 16 GB, 8 h, 7200s watchdog)",
+      "depends_on": [
+        "M1_MC_C3_N3_EARLY_R1_DC_EXT_R1_DC"
+      ],
+      "input": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1.pbs",
+      "datacheck": "PK_C3_N3_EARLY_R1_INCR_U_DC_EXT_R1_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 8,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n3_early_r1_dc_ext_r1/submit_M1_MC_C3_N3_EARLY_R1_DC_EXT_R1.pbs\"",
+      "command_sha256": "c429f335ff3f1a6765c6bed5a15ea02b8f27870732751f1b0d20efaeb7675b1b"
+    }
+  ],
+  "hypothesis": "Distinct technical R1 fix for 1427563 pre failure (removed duplicate *FILE FORMAT, ASCII from Step-3-Continue while keeping *FILE FORMAT, ASCII in Step-1-Hold and *NODE FILE in all 3 steps): monotonic *STATIC Step-3-Continue on unchanged N3_EARLY_R1 mesh (incremental RP2 = 0.0005 -> 0.0055 mm, physical U2 = 0.045636140991636376 -> 0.050636140991636376 mm, initial physical dt = 0.0001 mm) using frozen INCR_U UEL 244B5A2C... after reproducing qualified 1427503 Hold+Step2 prefix.",
+  "submission_authorized": false,
+  "datacheck_authorized": false,
+  "solve_authorized": false,
+  "candidate_gate_status": "PENDING_BRIDGE_ADMISSION_REVIEW",
+  "predecessor_failure_preserved": {
+    "pbs_job_id": "1427563.mmaster02",
+    "exit_status": 1,
+    "defect": "DUPLICATE_FILE_FORMAT_ASCII_IN_STEP3",
+    "remediation": "Removed single duplicate *FILE FORMAT, ASCII line from Step-3-Continue"
+  }
+}
