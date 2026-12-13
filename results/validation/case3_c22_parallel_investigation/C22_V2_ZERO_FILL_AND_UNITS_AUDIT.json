@@ -1,0 +1,58 @@
+{
+  "record": "C22_V2_ZERO_FILL_AND_UNITS_AUDIT",
+  "executor_model": "muse-ember-1.1",
+  "review_correlation": "HND-C22-V3-CLARIFY-20261213-001",
+  "donor_npz": "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz",
+  "donor_npz_sha256_verified": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+  "npz_contents": {
+    "u": "(26566,2) float64, finite",
+    "d_nodes": "(26566,) range [0, 1.00127]",
+    "dmean_q": "(26000,) range [1.46e-07, 1.00282]",
+    "dmean_t": "(611,) range [2.93e-06, 1.00095]",
+    "hq": "(26000,4) range [6.9e-12, 1373.48254] kN/mm2",
+    "ht": "(611,) range [6.9e-12, 303.249] kN/mm2",
+    "q_eids": "1..26000 physical",
+    "t_eids": "26001..26611 physical",
+    "zero_fill_fraction": 0.0
+  },
+  "executed_deck_cards": {
+    "source": "models/pandey_kumar_mode1/323_c22_factorial_v2/PK_C22_V2_F111.inp (and F000..F110 sampled)",
+    "IC_block_line": 106449,
+    "elements": 26611,
+    "values_per_element": 20,
+    "labels": "1..26611 physical (no +53222 offset in executed cards)",
+    "quad_F111_slot_errors_vs_donor": {
+      "slots0_3_vs_dmean_q_max": 2.978e-09,
+      "slots4_7_vs_hq_max": 4.98e-07,
+      "slots8_11_init_vs_hq_max": 4.98e-07,
+      "slots12_vs_dmean_max": 2.978e-09,
+      "slots15_vs_hq0_max": 4.844e-07,
+      "note": "Residuals are consistent with 8-significant-digit card printing (1e-07), not data corruption. Sample n=3000 quads."
+    },
+    "quad_init_H_all8_sample500_maxerr": 4.907e-07,
+    "tri_F111": {
+      "slot0_vs_dmean_t_max": 3.311e-09,
+      "slot1_vs_ht_max": 2.617e-07,
+      "slot6_init_vs_ht_max": 2.617e-07,
+      "slot7_vs_ht_max": 2.617e-07,
+      "note": "V2 F111 tri cards were already tri-correct in executed decks (slot6=ht, slot7=ht). The SVARS7 dual-meaning hazard remains inside the UEL at runtime, but V2 card values themselves are correct."
+    },
+    "tri_F000_H2_factor": "slot1 carries nodal-mean-style replicated value (diff vs ht up to 302) as designed by H2=0 factor; slot6 init still equals ht. This is the intended H2 contrast, not zero-fill."
+  },
+  "units_audit": {
+    "deck_UEL_PROPERTY": "0.2850 (l0 mm), 0.002280 (Gc kN/mm), 210.0 (E kN/mm2 = 210 GPa), 0.30, 1.0e-07 (k), 26611.0",
+    "conclusion": "Donor hq/ht maxima (1373.48 / 303.25) are kN/mm2 consistent with E=210 kN/mm2 and near-tip psi+ scale. No MPa/kNmm2 x1000 scaling error in NPZ or cards. Percentiles hq: median 2.83e-04, p99 104.9, max 1373.48."
+  },
+  "classification_of_53222_defect": {
+    "scope": "Parity-probe raw CPE-label lookup only (CYCLE22_AUTHENTICATED_DONOR_RECORD.json classification.offset_defect). The probe that read ODB CPE SDV with raw labels zero-filled; corrected extraction (physical+53222 labels in ODB layer indexing) rebuilt the donor NPZ.",
+    "executed_V2_decks": "NOT affected: cards use physical labels 1..26611 and match NPZ to print precision. DIRECTLY_VERIFIED by card parse above.",
+    "consequence": "V2 collapse cannot be attributed to zero-filled initialization. The common committed-H SOLUTION init was genuinely present and correct in all 8 variants, strengthening the KINC<=1 pinning / staggered-lag interpretation and the need for the S01-vs-P20 matched pair.",
+    "parity_A_vs_B": "Parity A (element-mean SDV damage, mech-only) reproduces RF2 to 6.5e-06 pct offline; Parity B (assembler-reconstructed nodal damage) does not. This remains a representation discrepancy in offline tooling, not evidence about executed V2 cards."
+  },
+  "reviewer_question_disposition": {
+    "Q_zero_fill_scope": "ANSWERED: probe-only; executed decks unaffected.",
+    "Q_history_units": "ANSWERED: kN/mm2, no scaling error.",
+    "Q_tri_history": "V2 F111 tri-correct already; V3 must preserve tri-correct slots and document runtime SVARS7 hazard."
+  },
+  "pbs_consumed_by_this_audit": 0
+}
