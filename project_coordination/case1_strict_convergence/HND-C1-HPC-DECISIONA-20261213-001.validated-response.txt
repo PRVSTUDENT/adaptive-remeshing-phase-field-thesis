@@ -1,0 +1,520 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C1-HPC-DECISIONA-20261213-001",
+  "task_id": "METHOD_C_CASE1_STRICT_CONVERGENCE_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "action": "WAIT",
+  "master_goal_status": "OPEN",
+  "review_summary": "Concurrent HPC convergence acceleration is scientifically justified and consistent with the owner's latest instructions. Preparation of the legitimate dispatcher registration and signing path is accepted. However, actual HPC launch permission cannot yet be established: the requested commit-pinned evidence returned HTTP 404, the Case 1 donor is incomplete, exact execution manifests and authenticated dispatcher receipts remain unavailable, and the bridge policy hash discrepancy persists. Separately, the newly uploaded V3.5 supervisor package has been independently inspected. Its archive integrity passes and several previous defects are corrected, but material DAT and ODB false-acceptance defects remain. V3.5 is not ready for unrestricted supervisor distribution.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The concurrent execution infrastructure is reportedly deployed, but authenticated execution bindings and strict donor equilibrium remain unverified.",
+    "expected_numerical_result": "Two independently qualified execution manifests with authentic dispatcher approvals, valid donor states, finite resource budgets and subsequent measurable forward convergence.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "decision_separation": {
+    "A_experiment_permission": {
+      "status": "CONDITIONAL_PREPARATION_ONLY",
+      "concurrent_hpc_strategy": "ACCEPTED",
+      "dispatcher_operation_definition_preparation": "ACCEPTED",
+      "authenticated_registration": "PERMITTED_ONLY_THROUGH_EXISTING_OWNER_AUTHORIZED_CONTROLLER_PATH",
+      "signed_approval_fabrication": "PROHIBITED",
+      "actual_hpc_launch": "NOT_YET_AUTHORIZED_BY_THIS_REVIEW",
+      "new_pbs_submissions_authorized": 0,
+      "new_physical_attempts_authorized": 0,
+      "existing_unconsumed_allocations": "PRESERVE",
+      "historical_cumulative_pbs_cap": "REMOVED_BY_OWNER_DIRECTIVE",
+      "finite_per_operation_limits": "MANDATORY"
+    },
+    "B_scientific_acceptance": {
+      "status": "NOT_ESTABLISHED",
+      "case1_strict_forward_convergence": "NOT_ESTABLISHED",
+      "case3_strict_forward_convergence": "NOT_ESTABLISHED",
+      "remesh_and_continue_acceptance": "NOT_ESTABLISHED"
+    },
+    "C_completion": {
+      "status": "NOT_REQUESTED",
+      "master_goal_status": "OPEN"
+    }
+  },
+  "evidence": {
+    "E01_requested_commit_binding": {
+      "requested_commit": "13b960c5884634a7bdc9a5c6f021324d0a8e6f5b",
+      "repository_path": "project_coordination/case1_strict_convergence/C1_HPC_CAMPAIGN_STATE_20261213.json",
+      "actual_retrieval_result": "HTTP_404",
+      "fallback_branch": "case1-strict-convergence-v1",
+      "fallback_retrieval": "SUCCESS",
+      "retrieved_blob_sha": "618964c5823cb69aa00ce057012a483e446803dd",
+      "status": "BRANCH_CONTENT_DIRECTLY_INSPECTED_COMMIT_BINDING_UNVERIFIED"
+    },
+    "E02_deployment": {
+      "status": "REPORTED_ONLY",
+      "gate_prefix": "0DB68B23",
+      "preflight_prefix": "BDBB3D0C",
+      "driver_prefix": "A9D8F4C6",
+      "helper_prefix": "10BD8322",
+      "reported_py_compile": "PASS",
+      "reported_main_deployment": true,
+      "independent_remote_hash_verification": "NOT_PERFORMED",
+      "interpretation": "The retrieved campaign record corroborates the handoff's reported deployment. It does not independently establish remote file identity or authenticated execution readiness."
+    },
+    "E03_dispatcher": {
+      "status": "REPORTED_ONLY",
+      "blocker": "DISPATCHER_SIGNED_APPROVAL_MISSING",
+      "signature_algorithm": "Ed25519",
+      "reported_public_key_path": "configs/controller/review_bridge_public.pem",
+      "signed_receipts_available": false,
+      "bridge_review_equivalent_to_signed_dispatcher_receipt": false,
+      "fail_closed_behavior": "CORRECT_IF_REPORTED_BEHAVIOR_IS_CONFIRMED"
+    },
+    "E04_case1_donor": {
+      "status": "REPORTED_ONLY",
+      "reported_step2_completion_pct": 77.8,
+      "reported_increment": 389,
+      "reported_odb_size_mb": 585,
+      "reported_termination": "SHELL_TIMEOUT",
+      "valid_terminal_donor": false,
+      "reported_c_drive_free_gb": 5.1,
+      "interpretation": "The partial ODB must not be relabeled as the target 0.0058 mm donor. Disk cleanup does not establish sufficient execution headroom or terminal equilibrium."
+    },
+    "E05_case3_candidate": {
+      "operation_id": "OP053_BUDGET600_SEMI_20261213_001",
+      "reported_manifest_sha256": "c6adaa824009f695741df11b2309dfdbb46a363b9244f979eec6bad77d5bedcf",
+      "manifest_hash_independently_recomputed": false,
+      "actual_pbs_script_inspected": false,
+      "existing_allocation_consumed": false,
+      "qualification": "REPORTED_ONLY"
+    },
+    "E06_scheduler": {
+      "status": "REPORTED_ONLY",
+      "queue": "entry_imfdfkmq",
+      "reported_queue_state": "ENABLED_STARTED",
+      "reported_user_queue": "EMPTY",
+      "reported_current_campaign_submissions": 0,
+      "independent_scheduler_verification": "NOT_PERFORMED"
+    }
+  },
+  "findings": [
+    {
+      "id": "HPC-C1-01",
+      "severity": "CRITICAL",
+      "title": "Missing authenticated dispatcher approval",
+      "required_action": "Use the genuine dispatcher registration and signing workflow. Bind approvals to the exact operation, attempt, manifest, commit, authorized reviewer decision and once-only execution record. Never manufacture a REVIEWED receipt, generate a replacement trust key or bypass signature validation."
+    },
+    {
+      "id": "HPC-C1-02",
+      "severity": "CRITICAL",
+      "title": "Case 1 donor is incomplete",
+      "required_action": "Preserve the partial ODB as diagnostic evidence. Determine whether an authentic authorized restart is possible. Otherwise prepare one separately identified serial donor-generation operation with a finite budget, exact deck hash, required output fields and sufficient scratch capacity. Do not start the forward Newton experiment before strict donor equilibrium is established."
+    },
+    {
+      "id": "HPC-C1-03",
+      "severity": "MAJOR",
+      "title": "Commit-pinned evidence and actual execution manifests remain missing",
+      "required_action": "Resolve the current evidence-containing commit, publish the complete Case 3 manifest and PBS script, and prepare the Case 1 forward manifest only after the donor identity is established. Provide full hashes rather than abbreviated prefixes."
+    },
+    {
+      "id": "HPC-C1-04",
+      "severity": "CRITICAL",
+      "title": "Bridge policy hash discrepancy",
+      "request_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+      "footer_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+      "required_action": "Reconcile the discrepancy through the transaction owner using preserved original packet context. Do not silently rewrite hashes, replay earlier approvals or infer signed execution authority."
+    },
+    {
+      "id": "HPC-C1-05",
+      "severity": "SCIENTIFIC UNCERTAINTY",
+      "title": "Parallel resources do not themselves resolve numerical stagnation",
+      "required_action": "Retain the mechanical predictor, H15 history activation correction and frozen physics. Measure sparse-solver convergence, residual components, active-set changes, assembly cost and multicore scalability. Avoid spending multiple jobs repeating the same TRF/LSMR bottleneck."
+    }
+  ],
+  "proposed_concurrent_execution_plan": {
+    "status": "ACCEPTED_STRATEGY_PENDING_AUTHENTICATED_EXECUTION_QUALIFICATION",
+    "case3": {
+      "variant": "SEMI_BUDGET600",
+      "maximum_submissions": 1,
+      "cpus": 8,
+      "memory_gb": 32,
+      "pbs_walltime_hours": 4,
+      "assembly_limit": 2000,
+      "subproblem_deadline_seconds": 600,
+      "operator_evaluation_limit": 4000,
+      "cumulative_subproblem_budget_seconds": 1200,
+      "internal_deadline_seconds": 1680,
+      "external_deadline_seconds": 1800,
+      "donor_u2_mm": 0.04625080946092959,
+      "target_u2_mm": 0.04630080946092959,
+      "authorization": "EXISTING_UNCONSUMED_ALLOCATION_SUBJECT_TO_DEPLOYMENT_AND_SIGNED_GATE_RECONCILIATION"
+    },
+    "case1": {
+      "variant": "C1_STRICT_FORWARD_A_20261213_001",
+      "proposed_maximum_submissions": 1,
+      "proposed_cpus": 8,
+      "proposed_memory_gb": 32,
+      "proposed_pbs_walltime_hours": 4,
+      "assembly_limit": 2000,
+      "forward_attempt_deadline_seconds": 1800,
+      "donor_target_u2_mm": 0.0058,
+      "forward_target_u2_mm": 0.0059,
+      "increment_mm": 0.0001,
+      "authorization": "HPC_MIGRATION_REQUIRES_EXPLICIT_OPERATION_BINDING_AND_VALID_DONOR",
+      "blocking_dependency": "AUTHENTIC_STRICTLY_EQUILIBRATED_DONOR"
+    },
+    "execution_rules": {
+      "exclusive_hpc_route": "scripts/hpc/Invoke-Mode1Execution.ps1",
+      "independent_jobs_may_run_concurrently": true,
+      "python_multicore_candidates": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "higher_cpu_counts_require_measured_scalability": true,
+      "abaqus_common_uel_cpus": 1,
+      "automatic_retries": false,
+      "threshold_relaxation": false,
+      "protected_job": "1424916",
+      "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    }
+  },
+  "instruction": "Do not serialize Case 1 and Case 3 merely because both depend on dispatcher infrastructure. Qualify their independent manifests in parallel. Once genuine authority and all prerequisites are satisfied, concurrent execution through the guarded route is the preferred strategy. Do not interpret this review as a signed dispatcher receipt.",
+  "next_instruction_to_antigravity": "Perform one bounded offline qualification operation, maximum 600 seconds, using the existing campaign record, exact Case 3 candidate manifest, controller operation registry and Case 1 donor evidence. Resolve the stale commit binding, prepare the two distinct operation definitions, identify the legitimate authorized signing workflow, verify full deployed hashes and preserve existing allocations. Return one consolidated evidence record with the actual manifest/PBS contents, exact registration state, signature verification result if an authentic receipt exists, consumed and remaining budgets, and Case 1 donor recovery status. If the required signer, owner authority or policy reconciliation is unavailable, report the exact blocker rather than fabricating an approval or redesigning the gate. Zero new physical attempts and PBS submissions during this preparation operation. No automatic retries. Keep Case 1 and Case 3 research lanes independent and preserve the December 15 code-finalization objective.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Concurrent numerical execution remains blocked by incomplete Case 1 donor evidence and missing authenticated manifest-bound Stage C approvals.",
+    "expected_numerical_result": "Two individually traceable operation definitions with complete execution bindings, genuine authorization evidence and an explicit donor-readiness classification.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "separate_supervisor_package_review": {
+    "scope": "Independent review of the newly uploaded V3.5 ZIP and selected consistency checks against main.pdf, performed in response to the user's separate package-readiness question. This does not modify the active HPC handoff or its execution authority.",
+    "archive": "PRV_Adaptive_Remeshing_Supervisor_Review_v3_5.zip",
+    "archive_sha256": "05CCDE4AD49D9AE29063C0775B859AE3A0A2C79F4E9E89C22614CD4377A9A725",
+    "version": "3.5.0",
+    "manifest_source_revision": "65ad3e4dc42b21f9075c1bacd0ad5b05bd5da8e7",
+    "decision": "REJECT",
+    "package_ready": false,
+    "distribution": "HOLD",
+    "plain_language_verdict": "V3.5 is a genuine improvement over V3.4, but it is not the final ready-to-send package. The main remaining defects are small, specific validation-code defects rather than a failure of the overall remeshing architecture. A narrow final correction is required; do not rebuild the entire framework.",
+    "independent_archive_audit": {
+      "status": "DIRECTLY_VERIFIED",
+      "archive_entries": 244,
+      "manifest_payload_entries": 243,
+      "matching_payload_sha256_and_sizes": 243,
+      "manifest_coverage_pct": 100.0,
+      "crc_errors": 0,
+      "unexpected_payload_files": 0,
+      "python_files_parsed_successfully": 49,
+      "frozen_uel_hashes_verified": 4,
+      "frozen_uel_hashes": {
+        "historical": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "constrained": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+        "incremental_u": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+        "capacity_extended": "D9C47D111111B97CDE433B655DEB588E44514C8396FE5B0791A0EC8260CD8114"
+      },
+      "historical_case3_abort_report_byte_identical_to_v34": true,
+      "numerical_comparator_byte_identical_to_v34": true
+    },
+    "test_execution": {
+      "reported_full_suite": {
+        "tests": 105,
+        "passed": 105,
+        "status": "REPORTED_BY_PACKAGE"
+      },
+      "independent_targeted_suite_execution": {
+        "v34_regression_suite": {
+          "executed": 17,
+          "passed": 17,
+          "runtime_seconds": 3.848
+        },
+        "v35_regression_suite": {
+          "executed": 13,
+          "passed": 13,
+          "runtime_seconds": 3.243
+        },
+        "total_independently_executed_packaged_tests": 30,
+        "total_passed": 30,
+        "full_105_test_suite_independently_rerun": false
+      },
+      "old_test_preservation_audit": {
+        "status": "SUBSTANTIALLY_PRESERVED_WITH_FIXTURE_UPDATES",
+        "modified_previous_test_files": [
+          "tests/test_method_a_v32.py",
+          "tests/test_method_a_v33.py"
+        ],
+        "observed_changes": "V3.2 fixtures gained explicit instance identity. V3.3 valid DAT fixture gained an explicit Step 2 heading. These are reasonable updates to match strengthened input requirements; they are not byte-identical preservation of all old test files."
+      },
+      "independent_adversarial_tests": "FAIL",
+      "licensed_abaqus_execution": "NOT_EXECUTED"
+    },
+    "previous_finding_disposition": {
+      "G48": "CLOSED_PRESERVED_AND_REGRESSION_RETESTED",
+      "G49": "CLOSED_PRESERVED_AND_REGRESSION_RETESTED",
+      "G55": "PARTIALLY_CORRECTED_REMAINS_OPEN",
+      "G56": "PARTIALLY_CORRECTED_REMAINS_OPEN",
+      "G57": "SUBSTANTIALLY_CORRECTED_AT_TESTED_OFFLINE_SCOPE",
+      "G58": "PARTIALLY_CORRECTED_REMAINS_OPEN",
+      "G59": "SUPERSESSION_NOTE_ADDED_EXECUTED_LINEAGE_UNRESOLVED"
+    },
+    "verified_improvements": {
+      "DAT": [
+        "Unidentified initial RP rows rejected.",
+        "Malformed STEP X rejected.",
+        "Star-prefixed step headings supported in synthetic fixtures.",
+        "TOTAL records recognized.",
+        "Repeated same-step headings consolidated."
+      ],
+      "ODB": [
+        "Opposite-sign reaction rejected in supplied regression.",
+        "Missing displacement rejected.",
+        "NaN displacement rejected in additional direct test.",
+        "Initial-only RIKS frame rejected in supplied regression.",
+        "Negative frame time rejected.",
+        "Existing timeout regression passes."
+      ],
+      "GP_extractor": {
+        "production_function": "tools/extract_donor.py::main",
+        "independently_executed_extra_gp_tests": {
+          "GP_minus_1": 8,
+          "GP0": 8,
+          "GP5": 8,
+          "GP6": 8,
+          "GP99": 8
+        },
+        "missing_instance_identity": "REJECTED",
+        "valid_mixed_quad_triangle_fixture": "PASS",
+        "TRIA3_coverage": "ADDED_IN_PRODUCTION_CODE",
+        "conclusion": "The previously demonstrated truncated integration-point range defect is corrected for the tested fixtures. No architectural extractor rewrite is warranted."
+      },
+      "documentation": {
+        "README_capacity_uel_statement": "CORRECTED",
+        "KNOWN_LIMITATIONS_capacity_uel_statement": "CORRECTED",
+        "validation_TeX_capacity_binding": "CORRECTED",
+        "discrepancy_report_current_status": "ADDED",
+        "case3_supersession_note": "ADDED",
+        "historical_abort_report": "PRESERVED_BYTE_IDENTICALLY"
+      }
+    },
+    "remaining_release_blockers": [
+      {
+        "id": "G60",
+        "parent_finding": "G55",
+        "severity": "HIGH",
+        "status": "INDEPENDENTLY_REPRODUCED",
+        "title": "Repeated-step consolidation now conceals genuine chronological regressions and permits step zero.",
+        "production_location": "src/method_a_pipeline.py::_parse_rf_dat and _check_terminal",
+        "counterexamples": [
+          {
+            "input": "STEP 0\n999999 0.001 0.5\nSTEP 2\n999999 0.008401 0.1\n",
+            "expected_final_step": 2,
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT"
+          },
+          {
+            "input": "STEP 1\n999999 0.001 0.5\nSTEP 2\n999999 0.007 0.5\nSTEP 1\n999999 0.008401 0.1\n",
+            "expected_final_step": 2,
+            "actual_result": "ACCEPT",
+            "returned_terminal_step": 1,
+            "required_result": "REJECT"
+          },
+          {
+            "input": "STEP 1\n999999 0.001 0.5\nSTEP 2\n999999 0.007 0.5\nSTEP 1\n999999 0.002 0.5\nSTEP 2\n999999 0.008401 0.1\n",
+            "expected_final_step": 2,
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT"
+          }
+        ],
+        "root_cause": "The parser stores segments in a dictionary indexed by step identity, merging nonconsecutive occurrences. This destroys chronology. The checker validates the final stored segment instead of independently requiring the actual last row to belong to the configured final step. Its identity predicate rejects values below zero, not zero itself.",
+        "minimal_correction": "Require positive step identities; track the most recently encountered step; merge only repeated consecutive headings for that same step; reject any decreasing step identity immediately; independently check the final RP row's step against expected_final_step. Add all three exact counterexamples as production-parser-to-checker regressions.",
+        "qualification_limit": "Authentic Abaqus DAT grammar remains physically unqualified. Synthetic heading support must not be described as established universal DAT compatibility."
+      },
+      {
+        "id": "G61",
+        "parent_finding": "G56",
+        "severity": "CRITICAL",
+        "status": "INDEPENDENTLY_REPRODUCED",
+        "title": "ODB probe still accepts incompatible or unverifiable terminal states.",
+        "production_location": "src/method_a_pipeline.py::_probe_odb_final_frame",
+        "common_dat_terminal": {
+          "terminal_step": 2,
+          "terminal_u2": 0.008401,
+          "terminal_rf2": 0.1
+        },
+        "counterexamples": [
+          {
+            "case": "Missing RP instance/assembly identity and missing increment index",
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT_UNVERIFIABLE_IDENTITY"
+          },
+          {
+            "case": "Same-sign incompatible reaction",
+            "odb_rf2": 99.0,
+            "dat_rf2": 0.1,
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT_INCOMPATIBLE_REACTION"
+          },
+          {
+            "case": "Zero ODB reaction against nonzero DAT reaction",
+            "odb_rf2": 0.0,
+            "dat_rf2": 0.1,
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT_INCOMPATIBLE_REACTION"
+          },
+          {
+            "case": "Non-finite frame metadata",
+            "last_frame_time": "NaN",
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT_NONFINITE_METADATA"
+          },
+          {
+            "case": "Infinite frame metadata",
+            "last_frame_time": "Infinity",
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT_NONFINITE_METADATA"
+          },
+          {
+            "case": "RIKS missing frame time",
+            "last_frame_time": null,
+            "last_frame_count": 4,
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT_MISSING_METADATA"
+          },
+          {
+            "case": "Inconsistent frame-count metadata",
+            "last_frame_count": 1,
+            "steps_reported_final_frame_count": 4,
+            "actual_result": "ACCEPT",
+            "required_result": "REJECT_INCONSISTENT_METADATA"
+          },
+          {
+            "case": "Malformed displacement payload",
+            "rp_u2": "bad",
+            "actual_result": "UNCONTROLLED_VALUE_ERROR_FROM_PROBE",
+            "required_result": "CONTROLLED_STAGE_FAILURE"
+          }
+        ],
+        "additional_code_inspection": "The generated Abaqus probe still selects the first matching nodeLabel 999999 independently for U and RF. It does not identify a unique assembly reference point, bind both fields to the same RP identity, or return an increment index.",
+        "test_coverage_problem": "The new test named test_nonfinite_rp_u2_rejected actually tests None rather than NaN. An independent NaN displacement test does pass, but non-finite frame metadata remains untested by that regression.",
+        "minimal_correction": "Validate payload types and finiteness before comparisons. Require consistent frame counts, valid increment metadata and unique expected RP identity. Cross-check signed RF2 magnitude using an explicit documented DAT-versus-ODB output precision tolerance, not a new scientific transfer threshold. Convert malformed payloads into controlled stage failures. Preserve the existing 120-second subprocess timeout.",
+        "qualification_limit": "These counterexamples used the actual packaged production probe with controlled fake subprocess payloads, not licensed Abaqus execution."
+      },
+      {
+        "id": "G62",
+        "parent_finding": "G58",
+        "severity": "MEDIUM",
+        "status": "DIRECTLY_VERIFIED",
+        "title": "The current validation report remains stale and internally inconsistent.",
+        "specific_evidence": [
+          {
+            "file": "VALIDATION_REPORT.md",
+            "issue": "The document is still headed v3.4 and references v3.4 packaging and remediation only."
+          },
+          {
+            "file": "VALIDATION_REPORT.md",
+            "issue": "The Case 4 benchmark section still states UEL lineage record UNRESOLVED while its later section correctly records the recovered D9C47D11 binding."
+          },
+          {
+            "file": "manuals/VALIDATION_REPORT.tex",
+            "issue": "Current qualification text still references Level E in v3.4 and the older v3.1 qualification scope without a complete governing V3.5 status."
+          },
+          {
+            "file": "KNOWN_LIMITATIONS.md",
+            "issue": "Current release execution paragraph still describes v3.4."
+          }
+        ],
+        "minimal_correction": "Synchronize current release headings, test counts, verified capability descriptions and UEL provenance statements. Preserve historical changelog entries. Rebuild only the affected manuals and inspect their rendered text and pages."
+      }
+    ],
+    "G59_interpretation_note_assessment": {
+      "status": "SUBSTANTIALLY_ADDRESSED_WITH_MINOR_PROVENANCE_WORDING_CORRECTION",
+      "positive_result": "The supersession note explicitly prohibits attributing the peak difference purely to mesh refinement and records 40 failed force-continuity gates out of 60.",
+      "remaining_limitation": "The note describes the historical job's RIKS execution too categorically despite unresolved executed-deck identity. Attribute RIKS and 93 cutbacks to the bundled historical abort report rather than independently verified raw solver evidence.",
+      "executed_lineage_status": "EXECUTED_LINEAGE_UNRESOLVED",
+      "new_simulations_required_to_resolve_documentation": false
+    },
+    "thesis_pdf_consistency": {
+      "file": "main.pdf",
+      "pages": 60,
+      "status": "DRAFT_REQUIRES_TARGETED_CORRECTIONS",
+      "remaining_issues": [
+        {
+          "printed_page": 20,
+          "location": "Figure 4.1",
+          "issue": "The diagram still labels the UEL as volumetric-deviatoric AT2, contradicting the exact hybrid formulation explained in Section 2.1.1."
+        },
+        {
+          "printed_page": 23,
+          "location": "Equation 4.1",
+          "issue": "The signed force-difference inequality does not correctly express the intended two-sided plus/minus 5 percent gate. Apply an absolute value to the force difference."
+        },
+        {
+          "printed_pages": "25-28, 38-39",
+          "location": "Case 3 conventional comparison",
+          "issue": "Job 1425098 is still classified as STATIC, while the bundled historical analysis reports RIKS and the conventional deck has differing material parameters. The executed lineage must be marked unresolved; the 18.5 percent peak difference cannot be isolated as mesh sensitivity."
+        },
+        {
+          "printed_page": 37,
+          "location": "Table 5.1",
+          "issue": "The Case 2 fixed RIKS spatial severance remains unverified despite the recorded 99.6 percent reaction-force drop."
+        },
+        {
+          "printed_page": "V",
+          "location": "Authorship and AI disclosure",
+          "issue": "Institutional declaration placeholders remain. These require the author's personal completion before final thesis submission."
+        }
+      ]
+    },
+    "release_readiness": {
+      "archive_integrity": "PASS",
+      "frozen_asset_integrity": "PASS",
+      "targeted_30_regression_tests": "PASS",
+      "full_105_regression_tests": "REPORTED_PASS_NOT_INDEPENDENTLY_RERUN",
+      "G48_exact_weighted_L2": "PASS",
+      "G49_path_aware_verdict_restriction": "PASS",
+      "DAT_completion_reliability": "FAIL",
+      "ODB_completion_reliability": "FAIL",
+      "GP_exactness_tested_scope": "PASS",
+      "current_documentation_consistency": "PARTIAL_PASS",
+      "historical_scientific_interpretation": "RESTRICTED",
+      "licensed_standalone_execution": "NOT_EXECUTED",
+      "portable_method_a_case1": "INTEGRATION_CANDIDATE",
+      "portable_method_a_cases2_to4": "ARCHIVED_EVIDENCE",
+      "historical_method_c": "ARCHIVED_EVIDENCE",
+      "improved_method_c": "EXPERIMENTAL_UNQUALIFIED",
+      "supervisor_distribution": "HOLD"
+    },
+    "recommended_final_package_correction": {
+      "proposed_version": "3.6",
+      "priority": "TARGETED_FINAL_HARDENING",
+      "separate_from_active_hpc_campaign": true,
+      "instructions": "Correct G60 and G61 in the existing production validation functions, add the exact independently reproduced counterexamples as regression tests, synchronize the current documentation under G62 and clarify G59 provenance wording. Preserve the verified GP corrections, numerical comparator, frozen UELs and historical evidence. Run the complete old and new offline test suite and verify a freshly extracted archive against its complete manifest. Do not redesign the adaptive engine or reopen historical Method A simulations. Do not modify the active HPC research branches as part of package hardening.",
+      "required_owner_authority": "Separate applicable authority for production modification, packaging, licensed execution and distribution.",
+      "acceptance_target": "All independently reproduced false acceptances rejected, positive controls retained, complete offline regression suite passed, 100 percent manifest verification and truthful current documentation."
+    },
+    "review_limitations": {
+      "new_full_suite_rerun": false,
+      "independent_targeted_tests_executed": 30,
+      "additional_adversarial_production_function_tests_executed": true,
+      "complete_rendered_manual_visual_audit": "NOT_PERFORMED",
+      "licensed_abaqus_calls": 0,
+      "licensed_odb_operations": 0,
+      "pbs_submissions": 0,
+      "repository_writes": 0,
+      "external_distribution": false,
+      "archive_source_revision_independently_authenticated": false,
+      "interpretation": "The reproduced validation failures are sufficient to withhold final qualification even though all 30 independently rerun packaged regression tests passed. The full suite and licensed physical validation remain separate qualification requirements."
+    },
+    "final_package_verdict": "NOT READY FOR FINAL DISTRIBUTION. V3.5 archive integrity and targeted regression qualification pass. The GP extraction defect is substantially resolved. The outstanding DAT chronology and ODB completion defects remain material and reproducible. Finish a surgical V3.6 correction rather than another major implementation cycle."
+  },
+  "final_disposition": "HPC: concurrent execution strategy accepted; actual launches remain gated by authentic dispatcher approval, policy reconciliation and donor readiness. Supervisor package: V3.5 is improved but remains on HOLD pending targeted G60-G62 corrections. Preserve both workstreams independently. Master goal remains OPEN."
+}
