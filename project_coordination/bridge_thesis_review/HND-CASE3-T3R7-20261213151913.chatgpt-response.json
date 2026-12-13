@@ -1,0 +1,403 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-T3R7-20261213151913",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "master_goal_status": "OPEN",
+  "rationale": "Approve the principal V6 numerical diagnosis with corrections to the reported interpretation. Independent inspection confirms that phase index 1753 is exactly at its committed damage lower bound and that a roundoff-scale outward Newton direction blocks the strict feasible-step calculation. The coupled PDAS implementation exhibits persistent active-set inconsistency, but an actual repeated-membership cycle has not been demonstrated. Further strict PDAS investigations are not the most productive immediate route. Select one computationally efficient, fresh-Kuu staggered continuation from the authenticated sweep-59 checkpoint at U2=0.051 mm. Prioritize simultaneous satisfaction of the agreed production convergence thresholds, without unnecessary residual tightening or changes to the constitutive model.",
+  "review_summary": {
+    "A_V6_independent_diagnosis": {
+      "decision": "APPROVE",
+      "classification": "CONFIRMED_ZERO_DISTANCE_DIRECTION_DEGENERACY_WITH_UNRESOLVED_ACTIVE_SET_CONSISTENCY",
+      "verified_commit": "64906705a001021e84f4cca00bf6fd7847d9d5f0",
+      "verified_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/64906705a001021e84f4cca00bf6fd7847d9d5f0",
+      "blocker": {
+        "phase_index": 1753,
+        "node_label": 1754,
+        "coordinates_mm": [
+          8.37544155,
+          72.1383743
+        ],
+        "damage": 0.0066675092399560935,
+        "damage_lower_bound": 0.0066675092399560935,
+        "damage_upper_bound": 1.0,
+        "damage_minus_lower_bound": 0.0,
+        "projection_argument_minus_lower_bound": 0.0,
+        "multiplier": 0.0,
+        "raw_phase_residual": -1.3234889800848443e-22,
+        "projection_residual": 0.0,
+        "Kdd_diagonal": 0.0018071726000833048,
+        "Kdu_row_norm": 0.0,
+        "last_replay_damage_direction": -2.2197710170620153e-15,
+        "maximum_feasible_step": 0.0
+      },
+      "conclusion": "The strict step-length restriction is genuinely triggered by an approximately machine-precision outward damage direction at an already equilibrated bound row. This is a numerical obstruction, not evidence that the physical crack cannot propagate.",
+      "important_corrections": [
+        "V6 source explicitly sets lb_r=d_T2.copy(). The assertion that the lower bound was recommitted from the unconverged T3 checkpoint is incorrect.",
+        "The actual committed damage floor remains the accepted T2 terminal damage. Preserve it.",
+        "The first replay iteration has 99 zero-distance blockers and 99 inconsistent rows. The last iteration has 55 zero-distance blockers and 90 inconsistent rows. The handoff description of growth from 24 to 55 does not describe the complete replay.",
+        "The active-set digest did not repeat within the 12 recorded replay iterations. Persistent membership churn is verified; a closed active-set cycle is not.",
+        "The final diagnostic variant only removes blocker 1753 from the active set and performs one further reduced solve. It does not implement the independently requested bound-constrained linearized complementarity formulation.",
+        "The six synthetic cases evaluate initial membership, primal feasibility and complementarity of prescribed values. They do not actually solve the proposed bound-constrained regression problems or verify stationarity. Therefore, full synthetic solver qualification remains incomplete."
+      ],
+      "resource_accounting": {
+        "physical_assemblies": 1,
+        "coupled_linear_solves": 13,
+        "synthetic_linear_solves": 0,
+        "active_set_iterations": 13,
+        "residual_probes": 0,
+        "elapsed_seconds": 47.84347609998076,
+        "accepted_state_updates": 0,
+        "new_forward_equilibrium_states": 0,
+        "pbs_submissions": 0
+      },
+      "physical_equilibrium_absence_proven": false
+    },
+    "B_selected_next_operation": {
+      "decision": "APPROVE",
+      "selected_option": "A_OPTIMIZED_FRESH_KUU_STAGGERED_CONTINUATION",
+      "operation_name": "CASE3_T3_V7_CHECKPOINT_STAGGERED_CONTINUATION",
+      "reason": "The V3 staggered method successfully restored mechanical equilibrium after damage updates and solved the constrained phase subproblem. Unlike strict coupled PDAS, it is not blocked by the same zero-distance Newton direction degeneracy. Continuing from an authenticated existing iterate is preferable to restarting the complete increment or spending more operations qualifying experimental PDAS infrastructure.",
+      "checkpoint": {
+        "sweep": 59,
+        "accepted_physical_state": false,
+        "displacement_mm": 0.051,
+        "mechanical_residual": 5.191160001860595e-15,
+        "phase_stationarity_residual": 6.327398111469211e-05,
+        "projection_residual": 1.3739873638644716e-17,
+        "reaction_force_kN": 3.866329081538294
+      },
+      "V3_trajectory_qualification": {
+        "minimum_phase_residual": 7.5903003167282915e-06,
+        "minimum_phase_residual_sweep": 5,
+        "phase_residual_sweep_57": 6.962369751569423e-05,
+        "phase_residual_sweep_58": 6.767606974537063e-05,
+        "phase_residual_sweep_59": 6.327398111469211e-05,
+        "interpretation": "The minimum phase residual occurred early, not at the terminal checkpoint. The final three sweeps show decreasing phase residual, but the complete trajectory is nonmonotonic. Successful extended staggered convergence remains a hypothesis, not a guaranteed outcome."
+      },
+      "optimization_priority": [
+        "Do not repeat the already completed mapping replay.",
+        "Do not restart from the T2 displacement unless checkpoint authentication fails, in which case stop instead.",
+        "Do not repeat mechanical solves when the current same-state mechanical residual already satisfies 1e-10.",
+        "Reuse the verified final assembly of one sweep as the starting assembly of the next sweep.",
+        "Refresh Ru and Kuu whenever damage changes.",
+        "Refresh phase residuals and multipliers after mechanical equilibration.",
+        "Stop immediately when all production convergence criteria are satisfied.",
+        "Do not spend additional iterations pursuing phase residuals of 1e-10 or mechanical residuals of 1e-12 after the governing production gates pass."
+      ],
+      "alternative_PDAS_operation": "NOT_APPROVED_IN_THIS_ENVELOPE",
+      "automatic_increment_bisection": false
+    },
+    "C_scientific_acceptance": {
+      "decision": "REJECT",
+      "scope": "Any present assertion that T3 has achieved qualified forward propagation or that the Method C master goal is complete.",
+      "T1_numerical_recovery": "PASS",
+      "T2_numerical_recovery": "PASS",
+      "T2_force_continuity_percent": -0.6227541836303376,
+      "T2_nodal_damage_mapping_replay": "PASS_FOR_TESTED_MAPPING",
+      "T2_complete_transfer_qualification": "OPEN",
+      "T3_forward_equilibrium": "OPEN",
+      "T3_checkpoint_crack_front_advance_mm": 0.8608824999999989,
+      "T3_qualified_crack_propagation": "NOT_ESTABLISHED",
+      "governing_production_thresholds": {
+        "mechanical_residual_maximum": 1e-10,
+        "phase_stationarity_residual_maximum": 1e-06,
+        "feasibility_residual_maximum": 1e-07,
+        "fixed_load_reaction_force_continuity_maximum_percent": 5.0
+      },
+      "additional_mandatory_physical_checks": [
+        "Nodal damage irreversibility relative to the accepted T2 state.",
+        "Committed Gauss-point history preservation.",
+        "Correct prescribed displacement and boundary conditions.",
+        "Energy and external-work consistency.",
+        "Meaningful connected crack advancement measured at a converged state.",
+        "Subsequent genuine F1852-driven adaptive cycles."
+      ],
+      "force_continuity_scope": "The plus or minus 5 percent gate applies to matched-load remeshing and re-equilibration comparisons. It must not be used to reject legitimate force changes between U2=0.050 mm and U2=0.051 mm.",
+      "master_goal_completion": false
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_t3_v6_forensics.json",
+      "commit": "64906705a001021e84f4cca00bf6fd7847d9d5f0",
+      "finding": "The committed numerical record identifies node 1754, exact lower-bound equality, zero multiplier, negligible raw phase residual and a negative damage increment of approximately 2.22e-15."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_t3_v6_forensics.json",
+      "finding": "All 12 recorded replay iterations fail exact-switch consistency. The final reduced linear backward error is 3.339694818096724e-18, while the feasible step remains zero."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/case3_t3_v6_forensics.py",
+      "finding": "The physical lower bound is constructed from accepted T2 terminal damage, and the history floors are constructed from T2 committed hq1 and ht1 arrays. The failed T3 checkpoint is not recommitted."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/case3_t3_v6_forensics.py",
+      "finding": "The diagnostic variant removes one active index rather than solving a general bound-constrained linearized complementarity system. This limits the scientific interpretation of the variant failure."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/case3_t3_v6_forensics.py",
+      "finding": "Synthetic regressions perform no linear solves and contain no gradient-stationarity verification. Their recorded passing values cannot establish general bound-constrained solver correctness."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_t3_forward_v3.json",
+      "finding": "V3 completed 59 recorded staggered sweeps, consuming 300 assemblies, 305 linear solves and 185 phase iterations before its assembly limit was reached."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_t3_forward_v3.json",
+      "finding": "The best phase stationarity residual was 7.5903003167282915e-6 at sweep 5. The final checkpoint residual was 6.327398111469211e-5 at sweep 59."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/case3_t3_forward_v3.py",
+      "finding": "The original implementation consumes approximately five physical assemblies per sweep, including repeated initial mechanical restoration and a separate multiplier verification assembly. Some of these operations can be eliminated through verified same-state assembly reuse."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/case3_t1_direct_kdd_recovery.py",
+      "finding": "The existing direct_active_set_qp helper solves a constrained phase quadratic, but contains hard-coded 1e-12 internal KKT termination and internal line-search limits. Its resource accounting and configurable stopping criteria must be made prospective for V7."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_t3_forward_v3.json",
+      "finding": "The committed energy record reports T2 total energy 0.09957134593785472 kN mm and V3 terminal candidate total energy 0.1032511309895603 kN mm. This is not a complete qualified external-work balance."
+    },
+    {
+      "status": "INFERRED",
+      "finding": "Continuing the mechanics-equilibrated staggered iteration with reduced redundant assembly cost is currently a more defensible route toward the production objective than another strict exact-switch PDAS investigation."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The recorded execution counts and elapsed time are consistent with the V6 result file. The physical assemblies and linear solves were not independently rerun by this reviewer."
+    }
+  ],
+  "gaps": [
+    "The binary checkpoint and T2 NPZ hashes have not been independently recomputed by this reviewer.",
+    "V6 did not publish the complete zero-blocker index lists or full release and activation lists; the implementation truncates these lists.",
+    "Incident-element and local history-branch details for blocker 1753 were not fully published.",
+    "A genuine repeated active-set cycle has not been demonstrated.",
+    "The magnitude distribution of all remaining outward directions is missing. The first blocker is roundoff-scale, but not every blocker can be assumed harmless.",
+    "The requested full bound-constrained coupled diagnostic variant remains unimplemented.",
+    "Complete synthetic KKT solver qualification remains missing.",
+    "The staggered trajectory is nonmonotonic; more sweeps may converge, continue propagating damage, or stall.",
+    "Complete displacement and Gauss-point history mapping qualification remains open.",
+    "The historical Cycle 1 and Cycle 22 force-continuity failure mechanisms remain unresolved.",
+    "No accepted T3 forward state or complete energy/work qualification exists.",
+    "The policy-digest discrepancy remains subject to authenticated owner reconciliation.",
+    "The V7 continuation strategy, optimization choices and finite resource envelope are reviewer-selected technical recommendations rather than independently executed results or an unlimited owner allocation."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation_name": "CASE3_T3_V7_CHECKPOINT_STAGGERED_CONTINUATION",
+    "instruction": "Execute exactly one bounded local staggered continuation of the existing pending T3 increment at U2=0.051 mm. Resume from the authenticated sweep-59 checkpoint. Retain the accepted T2 damage and history floors. Focus on reaching the agreed production residual thresholds with the minimum necessary assemblies. Do not reopen PDAS development, repeat previously qualified diagnostics, tighten production tolerances or advance beyond the pending target.",
+    "inputs": {
+      "source_commit": "64906705a001021e84f4cca00bf6fd7847d9d5f0",
+      "checkpoint_path": "results/validation/case3_t3_v3_checkpoint.npz",
+      "checkpoint_sha256": "C65F825DF1E8D594CDA89202E40811D7459AB1311329C985649D5D7D8F2B2B67",
+      "accepted_T2_path": "results/validation/case3_t2_v2_terminal_state.npz",
+      "accepted_T2_sha256": "698BAD2049B7F548BB44EECD30D4A9DF238C99256DE103DC4A586E1BC9D1F7BA",
+      "receiver_deck": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_REFINED_JOB2.inp",
+      "reference_implementation": "scripts/validation/case3_t3_forward_v3.py",
+      "phase_solver_reference": "scripts/validation/case3_t1_direct_kdd_recovery.py",
+      "committed_damage_floor": "Accepted T2 terminal d array.",
+      "committed_history_floor": "Accepted T2 hq1 and ht1 arrays.",
+      "accepted_previous_displacement_mm": 0.05,
+      "pending_target_displacement_mm": 0.051,
+      "pending_physical_increment_mm": 0.001
+    },
+    "execution_sequence": [
+      {
+        "step": 1,
+        "name": "AUTHENTICATE_AND_PREFLIGHT",
+        "requirements": [
+          "Verify the checkpoint and accepted T2 SHA256 values.",
+          "Verify mesh identity, node ordering, phase index ordering, material parameters, boundary conditions and history-array dimensions.",
+          "Verify that the checkpoint lower bound equals accepted T2 terminal damage, not checkpoint damage.",
+          "Verify that checkpoint history floors equal committed T2 history arrays.",
+          "Verify that the actual prescribed upper-hole and reference-point displacement is 0.051 mm.",
+          "Check all primal bounds and finite state values.",
+          "Preserve the accepted T2 and original V3 checkpoint artifacts unchanged.",
+          "Use a new V7 result directory or uniquely named V7 files.",
+          "Implement prospective budget guards before every physical assembly, linear solve, phase iteration and line-search evaluation, including calls inside the phase-QP helper.",
+          "Stop without execution on unexplained authentication or preflight failure."
+        ]
+      },
+      {
+        "step": 2,
+        "name": "REPRODUCE_CHECKPOINT",
+        "requirements": [
+          "Perform a fresh checkpoint assembly with the unchanged H15 formulation and T2 committed floors.",
+          "Reproduce mechanical residual 5.191160001860595e-15, phase residual 6.327398111469211e-5 and reaction force 3.866329081538294 kN within documented reproducibility precision.",
+          "Preserve the residual definitions and normalization used in V3 through V6.",
+          "Because mechanical equilibrium already passes, do not perform an unnecessary initial mechanical correction.",
+          "Check actual primal feasibility independently of projection residual.",
+          "Do not perform another complete geometric mapping audit."
+        ]
+      },
+      {
+        "step": 3,
+        "name": "QUALIFY_PHASE_QP_AND_RESOURCE_GUARDS",
+        "requirements": [
+          "Reuse the existing constrained direct-Kdd quadratic formulation rather than experimental coupled PDAS.",
+          "Perform bounded synthetic checks using known lower-active, upper-active, interior and fixed-variable quadratic optima.",
+          "Verify primal bounds, stationarity, multiplier signs, complementarity and correct objective reduction.",
+          "Parameterize the hard-coded internal QP stopping tolerance.",
+          "Use the agreed 1e-6 phase criterion in compatible residual units as the default inner target. Do not require 1e-12 merely because the previous helper hard-coded it.",
+          "If an incomplete inner solve prevents outer progress, permit tighter inner accuracy only as a documented numerical aid within the same resource envelope. Never turn it into an additional production acceptance threshold.",
+          "Enforce global resource limits inside the helper, not only after it returns."
+        ]
+      },
+      {
+        "step": 4,
+        "name": "EFFICIENT_STAGGERED_SWEEP",
+        "requirements": [
+          "Start each sweep from the most recent mechanically equilibrated, bound-feasible diagnostic iterate.",
+          "Reuse a cached assembly only when its displacement, damage, history floors, mesh and boundary conditions match the current state exactly.",
+          "At fixed u, form the phase quadratic using the current raw Rd and Kdd with the committed T2 history floor.",
+          "Solve the box-constrained damage subproblem with T2 terminal damage<=d<=1.",
+          "Do not independently clip a coupled Newton direction. The phase-only QP may enforce its own box constraints as part of its verified optimization algorithm.",
+          "Validate the candidate phase-QP solution, finite values, KKT residual and damage bounds before using it.",
+          "If damage is unchanged and all residuals pass, terminate without unnecessary mechanical solves.",
+          "After a damage change, freshly assemble Ru and Kuu at the new damage state.",
+          "Solve Kuu*du=-Ru using the new damage state and unchanged prescribed displacement conditions.",
+          "Skip mechanical correction only if this freshly evaluated mechanical residual already satisfies 1e-10.",
+          "Reassemble after the mechanical correction and evaluate the raw phase residual at the new mechanically equilibrated state.",
+          "Refresh KKT multipliers using the actual current raw residual and damage-bound membership. Handle fixed rows separately.",
+          "Use algebraic multiplier-residual and projection updates without an additional physical assembly only if verified against the actual assembler's multiplier dependence. Otherwise perform a fresh counted verification assembly.",
+          "Target approximately two physical assemblies per ordinary additional sweep after initial checkpoint verification, while allowing necessary extra assemblies within the hard global limit.",
+          "Reuse the terminal same-state assembly as the starting assembly of the next sweep.",
+          "Do not recommit H or raise the lower bound to unconverged iteration damage.",
+          "Allow iterative damage adjustments above the committed T2 floor; irreversibility applies to accepted physical increments, not arbitrary intermediate solver iterates."
+        ]
+      },
+      {
+        "step": 5,
+        "name": "PROGRESS_AND_EARLY_TERMINATION",
+        "requirements": [
+          "Record every completed sweep with mechanical residual, constrained phase residual, projection residual, actual primal bound violation, QP KKT residual, reaction force and damage-change norms.",
+          "Record elastic energy, fracture energy and connected crack-front position periodically and at the final state.",
+          "Retain the best mechanically equilibrated feasible iterate and the most recent complete iterate separately.",
+          "Use the same tolerance-normalized residual merit for diagnostic comparison, but do not require strictly monotonic outer phase residual reduction because the V3 trajectory is demonstrably nonmonotonic.",
+          "Stop immediately when simultaneous production convergence is achieved.",
+          "Stop immediately on nonfinite fields, unexplained bound violations, history-floor changes, invalid boundary conditions or invalid QP output.",
+          "Declare numerical stagnation when 20 consecutive sweeps show no material change in damage, reaction force or phase residual within documented numerical precision. Do not classify a temporary nonmonotonic phase residual increase alone as stagnation.",
+          "Do not automatically launch an alternative solver, change the load increment or restart from another state."
+        ]
+      },
+      {
+        "step": 6,
+        "name": "TERMINAL_PHYSICAL_QUALIFICATION",
+        "requirements": [
+          "Reserve at least two physical assemblies for final same-state verification; do not consume the entire assembly budget in outer sweeps.",
+          "Verify the terminal state using a fresh physical assembly with refreshed multipliers.",
+          "Require mechanical residual<=1e-10.",
+          "Require constrained phase stationarity residual<=1e-6.",
+          "Require projection and actual primal feasibility residuals<=1e-7, preserving the existing irreversibility and bound checks.",
+          "Verify lower-bound irreversibility relative to accepted T2 terminal damage, not relative to the unconverged V3 checkpoint.",
+          "Verify correct upper damage bounds and fixed boundary conditions.",
+          "Compute candidate terminal history as max(T2 committed history,current converged driving energy) without accumulating history from unconverged iterates.",
+          "Verify all Gauss-point history increments and report their minima, maxima and affected counts.",
+          "Report matched-mesh crack-front advancement relative to T2 using the existing connected-damage definition and publish the state-specific damage and mesh views.",
+          "Report the force-displacement response between accepted T2 and the T3 candidate.",
+          "Compute elastic and fracture energy differences and external work over the actual physical increment. Explicitly document quadrature or endpoint-work approximation uncertainty.",
+          "Do not count pseudo-iterations at fixed prescribed displacement as physical loading increments or external-work accumulation.",
+          "Apply the established energy/work acceptance criteria without inventing a new threshold. If no applicable qualified criterion or sufficient evidence exists, classify numerical convergence separately from physical acceptance.",
+          "Publish any converged state as a candidate for independent acceptance. Do not use it as the next remeshing donor before the required independent review."
+        ]
+      },
+      {
+        "step": 7,
+        "name": "PUBLISH_AND_RETURN",
+        "requirements": [
+          "Commit and push the V7 implementation, numerical result JSON, durable per-sweep ledger, resource accounting, candidate state and applicable mesh/damage views.",
+          "Publish the source, receiver mesh, original checkpoint, accepted T2 state and terminal candidate SHA256 values.",
+          "Separate completed sweeps from partially executed sweeps interrupted by resource limits.",
+          "Associate every reported residual with the exact state from which it was evaluated.",
+          "Report the best phase residual, terminal phase residual and corresponding sweep numbers.",
+          "Report cumulative and incremental walltime, physical assemblies, mechanical solves, phase solves and phase iterations.",
+          "Return one matching structured review handoff.",
+          "Preserve all V3, V4, V5 and V6 failure records.",
+          "Do not automatically retry or start another load increment."
+        ]
+      }
+    ],
+    "execution_limits": {
+      "continuation_operations_max": 1,
+      "walltime_seconds_max": 1800,
+      "additional_complete_staggered_sweeps_max": 160,
+      "physical_assemblies_total_max": 400,
+      "reserved_terminal_verification_assemblies_min": 2,
+      "physical_linear_solves_max": 800,
+      "synthetic_linear_solves_max": 12,
+      "combined_linear_solves_max": 812,
+      "phase_QP_iterations_total_max": 600,
+      "phase_QP_iterations_per_sweep_max": 40,
+      "phase_QP_line_search_evaluations_total_max": 1200,
+      "phase_QP_line_search_evaluations_per_iteration_max": 10,
+      "new_physical_load_targets_max": 0,
+      "pending_T3_increment_completion_candidates_max": 1,
+      "physical_history_commitments_before_review_max": 0,
+      "maximum_prescribed_displacement_mm": 0.051,
+      "mesh_generation_operations_max": 0,
+      "new_state_transfer_operations_max": 0,
+      "coupled_PDAS_direction_attempts_max": 0,
+      "abaqus_runs_max": 0,
+      "pbs_submissions_max": 0,
+      "remote_execution_operations_max": 0,
+      "threads_max": 1,
+      "automatic_retries_max": 0,
+      "automatic_increment_bisections_max": 0
+    },
+    "completion_classifications": [
+      "PASS_T3_NUMERICAL_CONVERGENCE_CANDIDATE",
+      "PASS_T3_NUMERICAL_AND_PHYSICAL_CHECKS_PENDING_INDEPENDENT_ACCEPTANCE",
+      "FAIL_T3_STAGNATION",
+      "FAIL_T3_RESOURCE_LIMIT",
+      "FAIL_T3_PHASE_QP",
+      "FAIL_T3_IRREVERSIBILITY",
+      "FAIL_T3_HISTORY_PRESERVATION",
+      "FAIL_T3_ENERGY_WORK_QUALIFICATION",
+      "FAIL_CHECKPOINT_REPRODUCTION",
+      "FAIL_SYNTHETIC_QUALIFICATION",
+      "FAIL_AUTHENTICATION"
+    ],
+    "success_condition": "Obtain one simultaneously converged, mechanically equilibrated and damage-feasible T3 candidate at U2=0.051 mm under the existing production tolerances, preserving accepted T2 damage and history. Demonstrate connected crack advancement and complete the physical consistency checks before independent acceptance.",
+    "failure_condition": "If the operation cannot reach the production thresholds within the finite envelope, preserve the best and final complete diagnostic iterates, report the exact remaining obstruction and return for review. Do not repeat this operation automatically.",
+    "scientific_priority": "Complete the first defensible remesh-transfer-reequilibrate-advance cycle. Do not expend further effort on strict residual targets or generalized solver infrastructure unless necessary to achieve the agreed physical acceptance criteria.",
+    "protected_assets": [
+      "Frozen UEL CE8D5EDC",
+      "Protected Abaqus job 1424916",
+      "H15 committed-history-floor correction",
+      "Qualified T1 and accepted T2 numerical results",
+      "Original V3 checkpoint",
+      "V4, V5 and V6 diagnostic evidence",
+      "F1852 measured-driver provenance",
+      "Method A results",
+      "Historical PBS accounting",
+      "Original bridge transaction and policy evidence"
+    ],
+    "authorization_condition": "This approval is a bounded technical continuation directive subject to existing authenticated controller authority. It does not waive ownership, policy-digest reconciliation, execution protection or once-only accounting. If the exact V7 envelope is not covered by valid authority, return WAIT with the specific blocker and required resume condition."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether efficient fresh-Kuu staggered continuation from the authenticated sweep-59 checkpoint can achieve simultaneous mechanical and constrained phase-field equilibrium at U2=0.051 mm without the strict coupled PDAS bound-direction degeneracy.",
+    "expected_numerical_result": "One bounded checkpoint continuation yielding a simultaneously converged and physically consistent forward candidate under the agreed production thresholds, or a reproducible documented failure with complete state-specific residual and computational-cost evidence.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
