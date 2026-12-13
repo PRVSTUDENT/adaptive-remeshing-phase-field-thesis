@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """CASE3_F1852_RECEIVER_FORWARD_00505_V1 (HND-T2-F1852-RESULTS-20261213-001).
 
 Preforward: build forward-start checkpoint (lb:=accepted receiver d,
@@ -65,7 +65,7 @@ for s in ("N_LOWER_HOLE","N_UPPER_HOLE","N_RP"):
     for n in nsets_r.get(s,[]):
         if int(n) in ix2: fixedset.update((2*ix2[int(n)],2*ix2[int(n)]+1))
 free=np.array([k for k in range(2*len(nids2)) if k not in fixedset],dtype=np.int64)
-nf=len(free); npd=len(pidx2)
+nf=len(free); npd2=len(pidx2)
 uh_idx=[ix2[int(n)] for n in nsets_r.get("N_UPPER_HOLE",[]) if int(n) in ix2]
 # forward-start floors: lb:=accepted d_r; H:=max(mapped, psi+(u_r)) via _update_h_trial on receiver model
 hq_upd,ht_upd=gf._update_h_trial(mod_r,u_r,hq_map,ht_map)
