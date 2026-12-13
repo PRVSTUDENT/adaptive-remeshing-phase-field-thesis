@@ -1,0 +1,303 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-T3R6-20261213151423",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "rationale": "Approve the V5 failure classification as a valid diagnostic result, not as physical convergence. Independent inspection of the published commit and the reduced-space PDAS implementation establishes that the immediate obstruction is direction feasibility and unresolved active-set consistency, rather than demonstrated linear-solver inaccuracy. Select one focused active-set and tangent-cone diagnostic before undertaking another staggered or monolithic continuation.",
+  "review_summary": {
+    "A_independent_evidence_review": {
+      "decision": "APPROVE",
+      "classification": "FAIL_NO_QUALIFIED_DESCENT",
+      "conclusion": "The committed evidence supports zero admissible step length for the computed direction. It does not establish that no feasible descent direction or forward equilibrium exists.",
+      "verified_commit": "a0c179d9895dd594d02f15827041f4f670b1158f",
+      "verified_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/a0c179d9895dd594d02f15827041f4f670b1158f",
+      "mechanical_residual": 5.191160001860595e-15,
+      "phase_stationarity_residual": 6.327398111469211e-05,
+      "projection_residual": 1.3739873638644716e-17,
+      "phase_tolerance": 1e-06,
+      "phase_residual_over_tolerance": 63.27398111469211,
+      "mechanical_gate": "PASS_REPORTED_DEFINITION",
+      "phase_gate": "FAIL",
+      "jacobian_gate": "PASS_FOR_THREE_TESTED_DIRECTIONS_ONLY",
+      "mapping_gate": "PASS_FOR_TESTED_NODAL_DAMAGE_REPLAY_ONLY",
+      "physical_acceptance": "NOT_ESTABLISHED"
+    },
+    "B_next_scientific_direction": {
+      "decision": "APPROVE",
+      "selected_option": "A_WITH_TARGETED_TANGENT_CONE_AUDIT",
+      "operation_name": "CASE3_T3_V6_ACTIVE_SET_BOUND_DEGENERACY_FORENSICS",
+      "priority": "Identify why the computed Newton direction violates the admissible damage tangent cone at a committed lower bound.",
+      "implementation_findings": [
+        "initial_active_membership classifies rows using z=d+lambda, with strict inequalities for lower and upper active branches.",
+        "exact_switch_consistency and correct_active_set only reconsider rows satisfying exact floating-point equality z==lower or z==upper.",
+        "A node can lie exactly on its physical damage lower bound while its projection argument lies marginally inside the interval. Such a node can remain classified inactive and receive an outward Newton increment.",
+        "The preceding mechanism is a concrete hypothesis supported by source inspection, but its occurrence at index 1753 has not yet been established.",
+        "Projection-branch consistency and physical tangent-cone feasibility are separate requirements. Passing one does not automatically imply the other.",
+        "V5 updates active membership after an inconsistent solve, including the final permitted correction. The recorded active_count can therefore correspond to the updated membership rather than the membership used to compute the returned direction.",
+        "V5 repeats the same deterministic initialization and correction algorithm in both attempts. The second identical result provides reproducibility but does not test an independent numerical strategy.",
+        "The synthetic box-QP regression exercises an interior solution and checks stationarity, but it does not adequately qualify nonzero active multipliers, near-switch degeneracy, or zero-distance outward directions."
+      ],
+      "rejected_alternatives_for_this_operation": [
+        "Repeating V5 without changing the diagnostic information.",
+        "Increasing the active-set iteration cap without recording membership transitions and detecting cycles.",
+        "Restarting the full staggered continuation before diagnosing the bound inconsistency.",
+        "Relaxing irreversibility or the phase-field stationarity tolerance.",
+        "Accepting independently clipped Newton damage updates as qualified coupled directions.",
+        "Declaring physical instability solely from amax=0."
+      ]
+    },
+    "C_physical_acceptance_and_propagation": {
+      "decision": "REJECT",
+      "scope": "Any current claim of qualified T3 forward crack propagation or completed Method C execution.",
+      "reported_checkpoint_front_advance_mm": 0.8608824999999989,
+      "interpretation": "The reported crack-front movement belongs to an unconverged checkpoint. V5 accepted no new corrections and established no new physical advancement.",
+      "mandatory_terminal_requirements": {
+        "mechanical_residual_target": 1e-12,
+        "mechanical_residual_maximum": 1e-10,
+        "phase_stationarity_residual_maximum": 1e-06,
+        "feasibility_tolerance": 1e-07,
+        "fixed_load_force_continuity_maximum_percent": 5,
+        "nodal_damage_irreversibility": "REQUIRED",
+        "committed_gauss_point_history_preservation": "REQUIRED",
+        "energy_and_external_work_consistency": "REQUIRED",
+        "meaningful_connected_crack_advancement": "REQUIRED",
+        "genuine_multiple_adaptive_cycles": "REQUIRED"
+      },
+      "force_continuity_clarification": "Apply the established plus or minus 5 percent gate to matched-load transfer and re-equilibration states. Do not incorrectly apply it across distinct forward loading states where physical fracture can legitimately change the reaction force."
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "GitHub commit a0c179d9895dd594d02f15827041f4f670b1158f",
+      "finding": "The published commit contains the V5 forensic implementation, numerical result JSON and execution ledger. The committed classification is FAIL_NO_QUALIFIED_DESCENT."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_t3_v5_forensics.json",
+      "finding": "Both recorded attempts have consistent=false, active_count=5416, backward_eta=3.339694818096724e-18, amax=-0.0, blocker=1753 and accepted=false."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_t3_v5_ledger.jsonl",
+      "finding": "The committed ledger records four physical assemblies, 24 coupled reduced solves, one separately counted synthetic solve, 24 active-set iterations, three FD probes and zero line-search trials."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "V5 result JSON and ledger",
+      "finding": "The combined linear-solve accounting is 25, not 24 inclusive of the synthetic solve. This remains below the reported original limit of 60. Preserve the accounting distinction."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "V5 result JSON",
+      "finding": "The corrected damage mapping replay checked 23046 nodes, with zero unresolved nodes, zero reported cross-slit mappings, maximum reconstruction residual 9.983125437429408e-13 mm and maximum replay difference 5.551115123125783e-17 against the original transferred damage lower bound."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "V5 result JSON",
+      "finding": "The reported difference of 0.11693456907265448 against T2 terminal damage is distinct from the original interpolation replay error. It must not be interpreted as a mapping failure."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "V5 result JSON",
+      "finding": "The three sampled Jacobian relative discrepancies are 3.796372029555681e-8 for displacement, 1.2002239009996176e-8 for damage and zero for multiplier."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/reduced_space_pdas_newton.py at the verified commit",
+      "finding": "The exact-switch correction logic uses exact equality of the projection argument with a bound. The feasible-step calculation instead uses physical damage distances to the bounds."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "V5 forensic implementation at the verified commit",
+      "finding": "The code evaluates feasibility using the projection residual in its terminal classification and separately checks damage against the T2 lower bound. Projection residual alone is insufficient to establish all primal feasibility requirements."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": ".agents/scripts/bridge_research_policy.json at the verified commit",
+      "finding": "The selected continuation operation category method_c_phase3_forward_propagation is listed among allowed operations for the current Method C goal. The proposed V6 activity is restricted to diagnostics within that category."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "finding": "The committed execution record reports 97.13688440000988 seconds elapsed and the supplied handoff reports zero PBS, Abaqus and forward continuation operations. Independent execution was not performed by this reviewer."
+    },
+    {
+      "status": "INFERRED",
+      "finding": "A near-switch classification defect or active-set cycling is presently a higher-priority numerical hypothesis than genuine absence of forward equilibrium."
+    }
+  ],
+  "gaps": [
+    "The binary checkpoint NPZ contents and recorded SHA256 values have not been independently recomputed by this reviewer.",
+    "The physical node label, coordinates, lower-bound distance, multiplier, raw phase residual and direction components for phase index 1753 remain missing.",
+    "The active-set membership sequence, released and activated indices, inconsistent-row counts and repeated membership hashes are missing.",
+    "The exact relationship between the final computed direction and the final reported active membership is unrecorded.",
+    "A physically feasible direction satisfying the linearized coupled equations has not yet been demonstrated.",
+    "The sampled Jacobian probes do not qualify the Jacobian at the actual blocking row or across the complete active-set transition.",
+    "The synthetic regression does not establish correct handling of degenerate active-bound optima with nonzero multipliers.",
+    "No new converged forward state, energy/work balance or matched-load force-continuity measurement was established by V5.",
+    "The previous policy-digest discrepancy is not resolved by retrieving the repository policy content. The original transaction identity and authenticated controller checks must remain intact.",
+    "The V6 diagnostic strategy and finite resource limits below are reviewer-selected technical recommendations, not evidence of execution or an independent owner allocation."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation_name": "CASE3_T3_V6_ACTIVE_SET_BOUND_DEGENERACY_FORENSICS",
+    "instruction": "Execute exactly one local, non-advancing diagnostic operation, subject to authenticated controller authority. Diagnose physical bound feasibility separately from semismooth projection-branch consistency. Do not perform another complete continuation attempt.",
+    "inputs": {
+      "source_commit": "a0c179d9895dd594d02f15827041f4f670b1158f",
+      "checkpoint": "results/validation/case3_t3_v3_checkpoint.npz",
+      "expected_checkpoint_sha256": "C65F825DF1E8D594CDA89202E40811D7459AB1311329C985649D5D7D8F2B2B67",
+      "accepted_T2_state": "results/validation/case3_t2_v2_terminal_state.npz",
+      "expected_T2_sha256": "698BAD2049B7F548BB44EECD30D4A9DF238C99256DE103DC4A586E1BC9D1F7BA",
+      "reference_forensics": "results/validation/case3_t3_v5_forensics.json",
+      "damage_lower_bound": "Accepted T2 terminal damage, not original transferred lower bound and not unconverged T3 checkpoint damage.",
+      "history_floor": "Accepted T2 committed hq1 and ht1 arrays.",
+      "load": "Unchanged V3/V5 checkpoint loading state, with no advancement beyond the pending 0.051 mm target. Verify actual load from authenticated artifacts."
+    },
+    "execution_sequence": [
+      {
+        "step": 1,
+        "name": "AUTHENTICATE_AND_REPRODUCE",
+        "requirements": [
+          "Verify checkpoint, T2 state, receiver mesh, phase index mapping and source hashes before physical assembly.",
+          "Reuse the qualified V5 checkpoint reconstruction and unchanged H15 history-floor treatment.",
+          "Perform at most one base physical assembly.",
+          "Reproduce V5 residuals under identical definitions and explicitly document normalization.",
+          "Stop on any unexplained checkpoint, load, mapping or residual mismatch."
+        ]
+      },
+      {
+        "step": 2,
+        "name": "BLOCKER_ROW_AUDIT",
+        "requirements": [
+          "Resolve phase index 1753 through pidx to the actual mesh node label and physical coordinates.",
+          "Record d, lower, upper, lambda, z=d+lambda, raw Rd, Rd+lambda, projection residual and the fixed-DOF flag.",
+          "Record d-lower, upper-d, z-lower and upper-z at full floating-point precision, including hexadecimal floating-point representations where helpful.",
+          "Record incident elements, relevant Kdd diagonal and row norm, Kdu row norm, and local history-branch classification.",
+          "Distinguish exact physical bound membership, exact projection-switch membership and numerical near-switch membership.",
+          "Verify the multiplier sign convention from the actual assembled equations. For Rd+lambda=0 and d=clip(d+lambda,lower,upper), a lower-active multiplier must be nonpositive and an upper-active multiplier nonnegative."
+        ]
+      },
+      {
+        "step": 3,
+        "name": "INSTRUMENTED_ACTIVE_SET_REPLAY",
+        "requirements": [
+          "Run one instrumented replay with at most 12 reduced coupled solves from the unchanged checkpoint.",
+          "Before and after every membership correction record active-set hashes, active count, exact inconsistent-row count, released indices, activated indices and maximum consistency violation.",
+          "For blocker 1753 record dd, dlambda, dd+dlambda, membership used for that solve and the candidate feasible-step ratio.",
+          "Enumerate all zero-distance outward blockers, not only the first argmin index.",
+          "Evaluate the physical tangent cone independently: dd>=0 at an exact lower bound, dd<=0 at an exact upper bound and dd=0 for fixed damage.",
+          "Detect repeated active-set membership. Stop the replay on the first repeated membership or exhausted cap.",
+          "Never associate a direction with a membership set that has not actually been used to solve for that direction."
+        ]
+      },
+      {
+        "step": 4,
+        "name": "TARGETED_BOUND_REGRESSIONS_AND_DIAGNOSTIC_VARIANT",
+        "requirements": [
+          "Construct synthetic regression cases for exact lower and upper switches, near-switch floating-point offsets, fixed variables, nonzero active multipliers, and a zero-distance outward direction.",
+          "Require full primal feasibility, stationarity, multiplier sign and complementarity in synthetic regressions; a stationarity-only check is insufficient.",
+          "If Step 3 establishes a classification conflict, test one separately named diagnostic variant using explicit physical increment bounds lower-d<=dd<=upper-d, or an equivalent bound-constrained linearized complementarity formulation.",
+          "Keep the original residual, Jacobian blocks, damage bounds, history floors and loading state unchanged.",
+          "Use at most 12 additional reduced coupled solves for this single variant.",
+          "Any numerical switch tolerance is diagnostic only. Report its value and affected rows. It must not change accepted damage bounds or physical acceptance tolerances.",
+          "Do not blindly add physical-bound rows to the existing strict-projection active set in violation of its reconstruction invariants. Use an algebraically consistent bound-constrained formulation.",
+          "Do not clip a computed coupled Newton direction independently of its displacement and multiplier components.",
+          "Do not switch to staggered continuation within this operation."
+        ]
+      },
+      {
+        "step": 5,
+        "name": "QUALIFY_DIRECTION_WITHOUT_STATE_ACCEPTANCE",
+        "requirements": [
+          "If a candidate direction is produced, require finite components, independently evaluated primal increment feasibility and consistent multiplier/complementarity treatment.",
+          "Require reduced linear backward error eta<=1e-10.",
+          "Report branch-aware full linearized residual or the appropriate linearized complementarity residual, not only the reduced-system backward error.",
+          "Require strictly positive admissible step length.",
+          "Evaluate a branch-aware directional derivative of the tolerance-normalized residual merit. For the maximum norm, account for every tied maximizing residual component.",
+          "If the direction passes these checks, permit at most four noncommitting residual probes within the remaining physical assembly budget.",
+          "Record actual merit and reaction force at every probe, with no state acceptance, history commitment or load advancement.",
+          "A positive feasible step without measured merit reduction is not a qualified descent result."
+        ]
+      },
+      {
+        "step": 6,
+        "name": "PUBLISH_AND_RETURN_FOR_REVIEW",
+        "requirements": [
+          "Publish one commit-pinned JSON result, complete diagnostic ledger, blocker-row table, membership transition audit and synthetic regression results.",
+          "Record exact source and artifact hashes, residual definitions, counts and elapsed walltime.",
+          "Include actual versus authorized execution counters, counting synthetic solves separately and in the combined total.",
+          "Preserve the original V3 checkpoint, accepted T2 state and V5 evidence unchanged.",
+          "Return exactly one matching structured review handoff.",
+          "Do not automatically retry, launch a successor or accept a physical state."
+        ]
+      }
+    ],
+    "execution_limits": {
+      "diagnostic_operations_max": 1,
+      "walltime_seconds_max": 600,
+      "physical_assemblies_max": 5,
+      "base_physical_assemblies_max": 1,
+      "noncommitting_probe_assemblies_max": 4,
+      "reduced_coupled_solves_max": 24,
+      "instrumented_replay_solves_max": 12,
+      "diagnostic_variant_solves_max": 12,
+      "synthetic_solves_max": 12,
+      "combined_linear_solves_max": 36,
+      "active_set_iterations_max": 24,
+      "diagnostic_variants_max": 1,
+      "line_search_probe_trials_max": 4,
+      "accepted_state_updates_max": 0,
+      "history_commits_max": 0,
+      "forward_load_increments_max": 0,
+      "production_continuation_runs_max": 0,
+      "mesh_generation_operations_max": 0,
+      "state_transfer_operations_max": 0,
+      "abaqus_runs_max": 0,
+      "pbs_submissions_max": 0,
+      "remote_execution_operations_max": 0,
+      "threads_max": 1,
+      "automatic_retries_max": 0
+    },
+    "completion_classifications": [
+      "PASS_FEASIBLE_DESCENT_DIAGNOSTIC",
+      "CONFIRMED_PROJECTION_BOUND_CLASSIFICATION_CONFLICT",
+      "CONFIRMED_ACTIVE_SET_CYCLING",
+      "CONFIRMED_DIRECTION_BOUND_INCONSISTENCY",
+      "FAIL_NO_QUALIFIED_FEASIBLE_DIRECTION",
+      "FAIL_SYNTHETIC_REGRESSION",
+      "FAIL_CHECKPOINT_REPRODUCTION",
+      "FAIL_AUTHENTICATION",
+      "BUDGET_EXHAUSTED"
+    ],
+    "success_condition": "Either obtain a reproducible feasible descent direction with measured merit reduction at an uncommitted probe, or isolate and document the specific active-set or physical-bound obstruction. Diagnostic completion does not imply coupled convergence or physical acceptance.",
+    "failure_condition": "If no direction is qualified within the finite envelope, preserve all evidence and report the exact failure. Do not infer nonexistence of a forward equilibrium from the failure of this local algorithm.",
+    "subsequent_strategy": "A fresh-Kuu staggered or mechanics-equilibrated bound-constrained phase-field continuation is the preferred next candidate if V6 cannot resolve the coupled active-set obstruction. That is a separate operation requiring a new review and explicit finite limits.",
+    "protected_assets": [
+      "Frozen UEL CE8D5EDC",
+      "Protected Abaqus job 1424916",
+      "H15 committed-history-floor correction",
+      "Accepted T2 donor and receiver state",
+      "Existing F1852 measured-driver provenance",
+      "Method A results",
+      "Historical PBS accounting",
+      "Original bridge transaction and policy evidence"
+    ],
+    "authorization_condition": "This independent technical approval does not override authentication, ownership, policy-digest reconciliation or execution gates. If existing authenticated authority does not cover the exact V6 envelope, return WAIT with the specific blocker. No execution is authorized by historical context alone."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the zero feasible Newton step originates from exact-switch classification, floating-point near-bound degeneracy, active-set cycling, or another inconsistency between projection branches and physical damage increment bounds.",
+    "expected_numerical_result": "One bounded local diagnostic providing full blocker-row evidence, active-set transition history, qualified bound regressions and either a verified positive feasible descent step at an uncommitted probe or a precisely documented remaining obstruction.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
