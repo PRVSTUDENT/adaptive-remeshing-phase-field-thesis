@@ -1,0 +1,29 @@
+{
+  "record": "ENDPOINT_CONSOLIDATION_V1",
+  "executor_model": "muse-ember-1.1",
+  "authority": "HND-F1852-F06-20261213-001 Decision A (evidence consolidation, no numerical execution)",
+  "compliance_discrepancy": "F06 exceeded authorized outer50/TR50 (ran 100/99) by inheriting F04 budget constants; see F06_COMPLIANCE_DISCREPANCY.json. Conservative prefix (49 iters) already fails gates; overrun tail observational only. No rerun, no retrospective authorization.",
+  "qualified_chain": {
+    "T2_donor": {"state": "698BAD20... @0.0500mm RF2 3.900880 phase 9.83e-07", "status": "NUMERICALLY QUALIFIED (audit PASS)"},
+    "transition1_F1852": {"mesh": "23126->23664 elems genuine", "force": "-0.332% PASS (audit-reproduced)", "residuals": "mech 5.9e-15 phase 6.10e-07 PASS", "status": "PASS"},
+    "V3_forward": {"target": "0.05025mm", "residuals": "mech 5.31e-15 phase 9.94e-07 PASS", "front": "+0.0278mm BELOW local h (0.086mm) - NOT qualified propagation", "status": "NUMERICAL_CONTINUATION_PASS_ONLY"}
+  },
+  "factorial_matrix_corrected": {
+    "F01_A0B0C0": "PENDING_EQUIVALENCE (V4 candidate, not counted)",
+    "F02_A0B0C1": "FAIL_INC1 best 1.418e-06@21",
+    "F03_A0B1C0": "FAIL best 2.635e-06@11",
+    "F04_A0B1C1": "FAIL_INC1 best 1.418e-06@20",
+    "F05_A1B0C0": "V8_EQUIVALENCE_UNRESOLVED (not counted)",
+    "F06_A1B0C1": "FAIL_OUTER_INC1 + AUTHORIZATION_LIMIT_EXCEEDED",
+    "F07_A1B1C0": "V8_EQUIVALENCE_UNRESOLVED (not counted)",
+    "F08_A1B1C1": "FAIL_LINE_SEARCH_INC1"
+  },
+  "factor_conclusions_corrected": {
+    "A_solver": "Neither staggered (approach-then-deteriorate) nor TR (Armijo-reject from equilibrated predictor / slow crawl) reaches 0.0505 gates in tested cells",
+    "B_predictor": "Nearly identical best residuals F02 vs F04 (diff 0.011%); trajectories differ initially (first-sweep phase ratio ~17.8x) - not identical, no rescue",
+    "C_schedule": "Half-increments improve staggered minimum (F04 1.418e-6 vs F03 2.635e-6) but neither passes"
+  },
+  "open_gates": ["exact external-work integral (estimate gap 0.128% only)", "complete cross-mesh history lineage", "connected crack propagation beyond resolution", "second genuine transition (NO_ADAPTATION at V3)", "Cycle22 unresolved (parked)"],
+  "figures": ["results/figures/case3_methodc_chain_damage.png", "results/figures/case3_factorial_residuals.png"],
+  "new_numerical_runs": 0, "pbs": 0, "master_goal_status": "OPEN"
+}

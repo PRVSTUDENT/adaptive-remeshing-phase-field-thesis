@@ -1,0 +1,13 @@
+{
+  "record": "F06_COMPLIANCE_DISCREPANCY_AUDIT",
+  "author": "command-code (executor self-report, append-only; original F06 record unchanged)",
+  "author_model": "muse-ember-1.1",
+  "authority_reply": "HND-F1852-F06-20261213-001 APPROVE (compliance REJECTED)",
+  "authorized_limits": {"outer_iterations": 50, "tr_calls": 50, "assemblies": 400, "walltime_s": 1800, "pbs": 0},
+  "observed": {"outer_iterations": 100, "tr_calls": 99, "assemblies": 103, "walltime_s": 178.86, "pbs": 0},
+  "excess": {"outer_iterations": 50, "tr_calls": 49},
+  "root_cause": "F06 runner was copied from F04 base whose OUTER_MAX=100/TR budget was 100 (F04 envelope), instead of the F06-specific authorized 50/50 stated in the F02-reply Decision A. The budget() guard enforced the inherited (wrong) limits faithfully; no runtime check compared against the F06 authorization. Assembly (103<=400) and walltime limits were respected.",
+  "conservative_prefix_conclusion": "Iterations 1-49 already establish failure (phase 4.56e-04 = 456x gate at iter49); overrun tail is observational only and does not change the FAIL conclusion.",
+  "corrective_action": "No rerun. No retrospective authorization claimed. F06 classification amended (append-only) to NONCONVERGED_DIAGNOSTIC_ONLY_AUTHORIZATION_LIMIT_EXCEEDED. Future runners must parameterize limits from the authorizing reply explicitly.",
+  "pbs": 0, "master_goal_status": "OPEN"
+}
