@@ -1,0 +1,500 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "reviewer_model": "GPT-6.2",
+  "author": "command-code",
+  "author_model": "muse-ember-1.1",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-T2-F1852-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "review_type": "DECISION_B_T2_PLUS_DECISION_A_F1852",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "rationale": "This is meaningful numerical progress. The earlier T2 state satisfies the registered mechanical and phase-field residual thresholds, with admissible damage, reported monotone history and a measured damage-envelope refinement trigger. Independent inspection confirms that the new qualification record reproduces the previously committed V8 baseline T2 metrics exactly. Approve T2 as a numerically qualified donor candidate and authorize one genuine F1852 adaptive mesh transition, state transfer and fixed-load re-equilibration using the existing independent Python formulation. Historical external-work evidence remains missing, and the published history audit establishes monotonicity rather than complete reconstruction consistency. These qualifications must remain explicit but need not prevent execution of the bounded adaptive diagnostic. The central research priority now is an actual mesh transition with preserved force and history, rather than additional solver development around the unsuccessful sweep16 checkpoint.",
+  "review_summary": {
+    "A_decision_B_T2_qualification": {
+      "decision": "APPROVE",
+      "classification": "NUMERICALLY_QUALIFIED_DONOR_CANDIDATE_PHYSICAL_EVIDENCE_INCOMPLETE",
+      "checkpoint": {
+        "path": "results/validation/case3_t2_v2_terminal_state.npz",
+        "sha256": "698BAD2049B7F548BB44EECD30D4A9DF238C99256DE103DC4A586E1BC9D1F7BA",
+        "nominal_physical_displacement_mm": 0.05,
+        "reported_actual_upper_boundary_displacement_mm": 0.05000000074505805,
+        "mesh_source": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_REFINED_JOB2.inp"
+      },
+      "numerical_results": {
+        "mechanical_residual": 5.263151026113633e-15,
+        "mechanical_residual_target": 1e-12,
+        "phase_stationarity_stored_multiplier": 9.828477920552408e-07,
+        "phase_stationarity_corrected_multiplier": 9.828477920552408e-07,
+        "phase_stationarity_target": 1e-06,
+        "phase_margin_below_threshold_percent_approx": 1.7152,
+        "raw_phase_residual_zero_multiplier": 0.00012615650863399838,
+        "projection_residual": 0.0,
+        "reaction_force_kn": 3.900879779161006,
+        "minimum_damage": 0.0,
+        "maximum_damage": 0.6512510144254423,
+        "nodes_above_damage_upper_bound": 0,
+        "nodes_below_original_committed_floor_beyond_tolerance": 0,
+        "minimum_damage_change_vs_original_floor": 0.0,
+        "elastic_energy_knmm": 0.09752199593221612,
+        "fracture_energy_knmm": 0.0020493500056385948,
+        "total_internal_energy_knmm": 0.09957134593785472,
+        "static_assemblies_reported": 3,
+        "equilibrium_solves_reported": 0
+      },
+      "original_and_recommitted_floor_comparison": {
+        "mechanical_residual_original": 5.263151026113633e-15,
+        "mechanical_residual_recommitted": 5.263151026113633e-15,
+        "phase_residual_original": 9.828477920552408e-07,
+        "phase_residual_recommitted": 9.828477920552408e-07,
+        "projection_original": 0.0,
+        "projection_recommitted": 0.0,
+        "interpretation": "Recommitting the stored T2 damage and updated history floors does not change the reported equilibrium residual classification."
+      },
+      "gate_matrix": {
+        "mechanical_equilibrium": "PASS_REPORTED_AND_CORROBORATED_BY_EXISTING_RECORD",
+        "phase_stationarity": "PASS_REPORTED_AND_CORROBORATED_BY_EXISTING_RECORD",
+        "damage_box_feasibility": "PASS_REPORTED",
+        "damage_irreversibility": "PASS_REPORTED",
+        "history_monotonicity": "PASS_REPORTED",
+        "history_reconstruction_consistency": "INCOMPLETE",
+        "complete_boundary_condition_audit": "INCOMPLETE",
+        "donor_reaction_force_reference": "AVAILABLE_FOR_NEW_SAME_LOAD_TRANSFER_COMPARISON",
+        "historical_T2_transfer_force_continuity": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+        "internal_energy": "AVAILABLE",
+        "historical_external_work": "MISSING_NOT_PASS",
+        "numerical_donor_qualification": "PASS_FOR_BOUNDED_DIAGNOSTIC_USE",
+        "full_physical_donor_qualification": "INCOMPLETE"
+      },
+      "scientific_significance": [
+        "Unlike the sweep16 checkpoint at 0.0505 mm, T2 satisfies the established phase stationarity threshold without relaxing it.",
+        "The T2 phase residual is approximately 64.6 percent lower than the sweep16 residual, although these are different physical load states and not a matched-load solver improvement comparison.",
+        "The T2 reaction force of 3.900879779161006 kN supplies a concrete same-load reference for the proposed receiver mesh.",
+        "A genuine adaptive transition can now be investigated from an admissible and numerically equilibrated starting state.",
+        "No new adaptive transfer has yet been executed."
+      ]
+    },
+    "B_independent_source_review_and_remaining_corrections": {
+      "classification": "TARGETED_PRETRANSFER_QUALIFICATIONS",
+      "source": "scripts/validation/case3_t2_qualification.py",
+      "confirmed_findings": [
+        {
+          "finding": "The actual script verifies the expected checkpoint SHA-256 and performs separate original-floor, zero-multiplier and recommitted-floor assemblies.",
+          "status": "ACCEPTED_IMPLEMENTATION"
+        },
+        {
+          "finding": "The corrected KKT residual is reconstructed algebraically from the raw phase residual and corrected multiplier field.",
+          "status": "ACCEPTED_FOR_PHASE_STATIONARITY_COMPARISON"
+        },
+        {
+          "finding": "The history audit checks hq1-hq0 and ht1-ht0 monotonicity, but does not independently reconstruct H_trial from the actual T2 displacement and compare it with the stored updated history arrays.",
+          "required_action": "Before transferring history, independently reconstruct the T2 history using the existing actual formulation and compare every corresponding quadrilateral and triangular integration point with hq1 and ht1.",
+          "status": "INCOMPLETE_HISTORY_CONSISTENCY"
+        },
+        {
+          "finding": "The output field rp_u2_values_mm actually contains displacement values sampled from N_UPPER_HOLE, not an independently extracted N_RP displacement.",
+          "required_action": "Correct the terminology and verify the actual reference point, all upper and lower prescribed boundary DOFs, and coupling constraints.",
+          "status": "MINOR_PROVENANCE_CORRECTION_REQUIRED"
+        },
+        {
+          "finding": "Only the first five upper-boundary displacement values and first ten upper-boundary node labels are published.",
+          "required_action": "Publish full boundary-set consistency statistics, including extrema and maximum deviation, rather than relying solely on samples.",
+          "status": "INCOMPLETE_BOUNDARY_AUDIT"
+        },
+        {
+          "finding": "The damage-envelope trigger is established by maximum damage and eight nodes exceeding 0.5, but the committed audit does not yet establish the spatial connectivity or extent of the refinement region.",
+          "required_action": "Generate the actual measured damage-envelope geometry and document its connection to the existing crack before mesh generation.",
+          "status": "DRIVER_TRIGGER_ACCEPTED_SPATIAL_AUDIT_REQUIRED"
+        }
+      ],
+      "execution_implication": "These targeted checks belong inside the approved operation preflight. Do not initiate another general readiness-review cycle merely to perform them."
+    },
+    "C_decision_A_execution_activation": {
+      "decision": "APPROVE",
+      "operation_id": "CASE3_T2_F1852_GENUINE_ADAPTIVE_TRANSFER_V1",
+      "authorization_status": "ACTIVATED_SUBJECT_TO_TARGETED_PRETRANSFER_CHECKS",
+      "execution_route": "LOCAL_INDEPENDENT_PYTHON_FORMULATION",
+      "Abaqus_equivalence_status": "NOT_ESTABLISHED",
+      "scientific_objective": "Demonstrate a genuine measured-driver adaptive mesh transition from the numerically qualified T2 state, with displacement, phase-field and committed-history transfer followed by fixed-load re-equilibration.",
+      "primary_force_reference_kn": 3.900879779161006,
+      "fixed_load_target": {
+        "nominal_displacement_mm": 0.05,
+        "instruction": "Preserve the actual authenticated donor prescribed displacement representation consistently on the receiver. Do not introduce a physical load increment during transfer."
+      },
+      "force_continuity_gate": {
+        "definition": "abs(F_receiver-F_T2)/abs(F_T2) <= 0.05",
+        "lower_acceptable_force_kn": 3.7058357902029555,
+        "upper_acceptable_force_kn": 4.095923768119056,
+        "reference_state": "Authenticated T2 donor at the same physical displacement.",
+        "instruction": "The initial transferred force and final re-equilibrated force must both be reported. The final accepted receiver force is the primary transfer-continuity metric."
+      }
+    },
+    "D_execution_sequence": {
+      "stage_0_targeted_preflight": {
+        "required_actions": [
+          "Validate the current bridge response and operation identity.",
+          "Rehash the T2 checkpoint and pin the actual mesh and source identities.",
+          "Verify complete mechanical boundary conditions and reference-point conventions.",
+          "Reconstruct updated T2 quadrilateral and triangular history arrays from the actual T2 displacement and original history floors.",
+          "Compare reconstructed history against the stored hq1 and ht1 arrays using the established history comparison tolerance.",
+          "Confirm that the proposed transfer uses T2 damage and updated committed history, not the pre-T2 floors.",
+          "Prepare an immutable execution manifest specifying the existing transfer engine, mesh-generation configuration, solver implementation and prospective computational limits.",
+          "Predeclare the mesh-quality gates, transfer coverage requirements, residual definitions and energy comparison procedure.",
+          "Verify the existing solver implementation actually enforces the registered damage and history constraints."
+        ],
+        "blocking_conditions": [
+          "Checkpoint hash mismatch.",
+          "Materially inconsistent reconstructed history.",
+          "Incorrect physical displacement or boundary constraints.",
+          "Unavailable or incompatible state-transfer implementation.",
+          "Inability to enforce the execution budget."
+        ],
+        "historical_work_evidence_rule": "Missing historical T2 external work must remain MISSING_NOT_PASS for full physical qualification. It does not by itself block the bounded diagnostic mesh transition."
+      },
+      "stage_1_measured_F1852_mesh_transition": {
+        "driver": "F1852_MEASURED_DRIVER",
+        "branch": "DAMAGE_ENVELOPE",
+        "trigger_threshold": 0.5,
+        "donor_maximum_damage": 0.6512510144254423,
+        "donor_nodes_at_or_above_threshold": 8,
+        "authorized_mesh_generation_runs": 1,
+        "required_actions": [
+          "Identify the actual spatial region supported by the measured T2 damage field.",
+          "Use the existing F1852 refinement procedure with documented parameters.",
+          "Preserve the original physical geometry, holes, notch, boundary conditions and material properties.",
+          "Avoid manually seeded future crack corridors.",
+          "Generate exactly one proposed receiver mesh.",
+          "Verify genuine topology or connectivity change relative to the T2 mesh.",
+          "Report donor and receiver element counts, element types, local mesh sizes, mesh-quality distributions and refinement-region coverage.",
+          "Verify valid element Jacobians and geometry preservation before transfer."
+        ],
+        "failure_handling": "If the measured driver produces no genuine adaptive change, report NO_MEASURED_ADAPTIVE_TRANSITION. Do not force arbitrary refinement or perform an automatic second mesh-generation run."
+      },
+      "stage_2_state_transfer": {
+        "authorized_transfer_runs": 1,
+        "fields": [
+          "Displacement u_T2.",
+          "Phase field d_T2.",
+          "Updated committed quadrilateral history hq1.",
+          "Updated committed triangular history ht1."
+        ],
+        "requirements": [
+          "Reuse the existing qualified transfer implementation and documented spatial search.",
+          "Preserve donor element and integration-point provenance for every transferred field.",
+          "Distinguish quadrilateral and triangular integration-point histories.",
+          "Do not replace an unavailable history value with zero.",
+          "Audit complete receiver-node and receiver-integration-point transfer coverage.",
+          "Document interpolation, nearest-neighbor and extrapolation usage separately.",
+          "Preserve the mapped committed damage lower bound throughout receiver re-equilibration.",
+          "Audit irreversibility on a common spatial comparison basis because donor and receiver nodal identities differ.",
+          "Report the donor-to-receiver interpolation error independently from subsequent equilibrium-induced damage evolution.",
+          "Do not claim exact preservation of the original spatial field merely because a transferred receiver lower bound is subsequently enforced.",
+          "Preserve boundary conditions and prescribed mechanical displacement."
+        ],
+        "required_outputs": [
+          "Immutable donor field record.",
+          "Transferred receiver initial state.",
+          "Mapped damage and history floor arrays.",
+          "Transfer coverage and extrapolation audit.",
+          "Initial receiver reaction force and residuals.",
+          "Initial receiver internal-energy components.",
+          "Donor and receiver damage and history comparison plots."
+        ]
+      },
+      "stage_3_fixed_load_reequilibration": {
+        "execution_route": "Existing independent Python constrained continuation implementation used in the T2 lineage.",
+        "authorized_runs": 1,
+        "algorithm_instruction": [
+          "Use the already demonstrated reliable T2 algorithmic route rather than the unsuccessful C1Q V1-V5 solver variants.",
+          "Preserve the H15 committed-history-floor concept.",
+          "Preserve the consistent Jacobian and qualified predictor.",
+          "Hold the mapped committed damage and history floors fixed during nonlinear trial iterations.",
+          "Allow nonlinear damage decreases relative to previous uncommitted iterates only when the actual mapped committed damage floor remains satisfied.",
+          "Compute final multipliers and all residual blocks from the same actual state.",
+          "Do not use stale residuals, silent solver exception suppression or unconditional uphill correction acceptance.",
+          "Do not modify material parameters or fracture length scale.",
+          "Do not use permanent damage locking to obtain reaction-force agreement."
+        ],
+        "required_per_sweep_metrics": [
+          "Mechanical residual infinity norm.",
+          "Raw phase-field residual infinity norm.",
+          "Constrained phase stationarity infinity norm.",
+          "Projection or complementarity residual.",
+          "Lower and upper damage feasibility.",
+          "Damage change relative to the mapped committed floor.",
+          "Committed-history preservation.",
+          "Reaction force.",
+          "Elastic and fracture energies.",
+          "Crack-front and damage-envelope metrics.",
+          "Cumulative sweeps, assemblies, solve attempts and elapsed time."
+        ],
+        "stop_conditions": [
+          "All applicable fixed-load numerical and physical transfer gates pass.",
+          "The registered computational budget is exhausted.",
+          "Physical constraints or finite-value checks fail.",
+          "A documented solver or numerical consistency blocker prevents further admissible progress.",
+          "No meaningful residual improvement occurs and the existing qualified stagnation criterion is satisfied."
+        ]
+      },
+      "stage_4_fixed_load_energy_and_work_audit": {
+        "donor_internal_energy_reference_knmm": 0.09957134593785472,
+        "required_actions": [
+          "Evaluate receiver elastic and fracture energies with the same physical formulation and integration conventions.",
+          "Separate energy changes caused by field interpolation from those caused by fixed-load re-equilibration.",
+          "Verify that the prescribed physical displacement remains unchanged.",
+          "Account for all applicable prescribed-load and traction work rather than assuming every external-work contribution is zero.",
+          "Where the model is purely displacement controlled and all applied displacement DOFs remain fixed, explicitly establish the resulting zero incremental external displacement work.",
+          "Report numerical energy changes introduced by remeshing separately from physical fracture dissipation.",
+          "Do not impose an unjustified exact variational identity on the hybrid formulation.",
+          "Do not invent an energy-acceptance threshold after observing results."
+        ],
+        "historical_work_distinction": "The missing pre-T2 external-work record must remain disclosed. The new fixed-load transition may nevertheless obtain its own independently supported energy/work audit using the authenticated T2 and receiver states."
+      }
+    },
+    "E_fixed_load_acceptance_gates": {
+      "mechanical_residual_target": 1e-12,
+      "mechanical_residual_upper_limit": 1e-10,
+      "phase_stationarity_upper_limit": 1e-06,
+      "feasibility_upper_limit": 1e-07,
+      "minimum_damage_change_vs_mapped_T2_floor": -1e-07,
+      "reaction_force_continuity_relative_limit": 0.05,
+      "reaction_force_reference_kn": 3.900879779161006,
+      "committed_history_preservation": "MANDATORY",
+      "genuine_adaptive_mesh_change": "MANDATORY",
+      "geometry_and_boundary_preservation": "MANDATORY",
+      "mesh_quality": "MANDATORY_UNCHANGED_REGISTERED_CRITERIA",
+      "energy_work_consistency": "MANDATORY_FOR_FULL_PHYSICAL_QUALIFICATION",
+      "strict_phase_stationarity_1e-10_required": false,
+      "missing_evidence": "MISSING_NOT_PASS",
+      "classification_rules": {
+        "numerical_residual_pass": "All mechanical, phase, projection and actual feasibility residual gates pass.",
+        "adaptive_transfer_diagnostic_pass": "Numerical residual gates pass, genuine mesh change established, force within 5 percent, mapped history and damage constraints preserved, and boundary and mesh-quality gates pass.",
+        "full_physical_transfer_pass": "All adaptive transfer diagnostic gates and applicable energy/work and physical evidence requirements pass.",
+        "method_C_master_complete": false
+      }
+    },
+    "F_bounded_execution_authority": {
+      "decision": "APPROVE",
+      "authorization_status": "ONE_LOCAL_ADAPTIVE_DIAGNOSTIC_ACTIVATED",
+      "limits": {
+        "new_local_adaptive_operations": 1,
+        "new_mesh_generation_runs": 1,
+        "new_state_transfer_runs": 1,
+        "new_fixed_load_reequilibration_runs": 1,
+        "maximum_reequilibration_outer_sweeps": 100,
+        "maximum_full_size_residual_tangent_assemblies": 400,
+        "maximum_full_size_linear_solve_attempts": 500,
+        "maximum_phase_QP_internal_iterations": 400,
+        "maximum_phase_QP_iterations_per_sweep": 30,
+        "maximum_candidate_line_search_trials": 800,
+        "maximum_candidate_trials_per_direction": 10,
+        "maximum_aggregate_walltime_seconds": 3600,
+        "maximum_local_memory_gb": 16,
+        "maximum_concurrent_full_size_workers": 1,
+        "maximum_BLAS_threads": 1,
+        "automatic_retries": 0,
+        "new_forward_load_execution_runs": 0,
+        "new_PBS_submissions": 0,
+        "new_Abaqus_datachecks": 0,
+        "new_Abaqus_solver_runs": 0,
+        "new_ODB_extraction_runs": 0,
+        "new_Cycle22_numerical_runs": 0,
+        "new_sweep16_C1Q_numerical_runs": 0,
+        "frozen_UEL_modifications": 0,
+        "protected_job_1424916_modifications": 0,
+        "licence_gate_changes": 0
+      },
+      "accounting_requirements": [
+        "The additional finite linear-solve, QP-iteration and trial limits close the otherwise unspecified inner-solver execution budget in the submitted proposal.",
+        "Count every full-size residual or tangent evaluation prospectively.",
+        "Count every actual linear-solve attempt before invoking the solver, including unsuccessful attempts.",
+        "Include preflight, initial receiver evaluation, nonlinear trials, mechanical restorations and terminal verification within the common operation envelope.",
+        "Enforce internal QP limits before each iteration and solve.",
+        "Preserve separate mesh-generation, transfer and re-equilibration counters.",
+        "Use an enforceable aggregate walltime limit.",
+        "Do not reset counters between stages.",
+        "Preserve every failed or incomplete state and execution record.",
+        "Stop prospectively at the first exhausted bound."
+      ],
+      "additional_general_readiness_review_required": false,
+      "scope_note": "The approved envelope includes targeted preflight, one genuine mesh transition, one state transfer and one fixed-load re-equilibration. Do not stop after merely producing another preparation document when the prerequisites permit execution."
+    },
+    "G_forward_continuation": {
+      "decision": "APPROVE",
+      "authorization_status": "CONDITIONAL_PROPOSAL_PREPARATION_ONLY",
+      "forward_solver_execution_authorized": false,
+      "reason": "The submitted forward target is illustrative rather than finalized, its independent numerical budget is unspecified, and the previous 0.0505 mm continuation failed qualification. The current authorization therefore ends at the genuine fixed-load receiver transition.",
+      "required_preparation_during_current_operation": [
+        "Predeclare a candidate forward displacement increment and justify its magnitude using authentic T2 and receiver damage evolution.",
+        "Do not automatically reuse the unsuccessful 0.0505 mm target.",
+        "Define the next physically committed damage and history floors from the actual qualified receiver.",
+        "Define a measurable crack-front advancement criterion before execution.",
+        "Distinguish actual crack extension from diffuse damage growth or a change in mesh representation.",
+        "Prepare a finite forward-operation execution budget.",
+        "Publish the fixed-load results and conditional forward proposal together in the next bridge handoff."
+      ],
+      "activation_condition": "A fresh authenticated Decision A authorizing the exact forward target and finite execution envelope after reviewing the genuine fixed-load transfer result.",
+      "instruction": "Do not repeat the fixed-load diagnostic merely to compensate for missing forward evidence. Obtain the actual receiver state first."
+    },
+    "H_required_deliverables": [
+      "T2_DONOR_QUALIFICATION_ADDENDUM.json",
+      "T2_HISTORY_RECONSTRUCTION_CONSISTENCY.json",
+      "T2_BOUNDARY_CONDITION_AUDIT.json",
+      "T2_F1852_MEASURED_DRIVER_SPATIAL_AUDIT.json",
+      "Immutable operation manifest with complete source, checkpoint and mesh hashes.",
+      "Genuine receiver mesh and mesh-quality report.",
+      "Donor and receiver mesh comparison plots.",
+      "Measured damage-envelope and refinement-region plots.",
+      "Receiver displacement, damage and committed-history transfer audit.",
+      "Initial transferred receiver state NPZ with SHA-256.",
+      "Fixed-load re-equilibration iteration history.",
+      "Reaction-force continuity audit with signed and absolute discrepancies.",
+      "Donor, initial receiver and equilibrated receiver internal-energy comparison.",
+      "Mapped-floor irreversibility and history preservation plots.",
+      "Final receiver state NPZ with SHA-256.",
+      "Explicit numerical and physical qualification gate matrix.",
+      "Complete computational accounting.",
+      "Conditional forward-continuation proposal with exact target and resource limits."
+    ],
+    "I_followup_decision_tree": {
+      "branches": [
+        {
+          "condition": "Genuine mesh transition, force continuity, phase and mechanical equilibrium, history, damage and applicable energy/work gates all pass.",
+          "next_direction": "Prioritize the prepared forward-load operation and demonstrate actual crack advancement. Preserve the accepted receiver as the next committed donor."
+        },
+        {
+          "condition": "All numerical and transfer gates pass but historical energy/work evidence remains missing.",
+          "next_direction": "Report a successful bounded adaptive transfer diagnostic with explicitly incomplete full physical qualification. Recover the exact missing evidence and review the conditional forward proposal without repeating the successful transfer."
+        },
+        {
+          "condition": "Receiver reaction force differs from T2 by more than 5 percent.",
+          "next_direction": "Isolate interpolation-induced force change from re-equilibration-induced force change using the saved initial and final receiver states. Investigate the actual discrepancy rather than restarting the unrelated Cycle22 campaign."
+        },
+        {
+          "condition": "Mechanical and force gates pass but phase stationarity fails.",
+          "next_direction": "Preserve the best admissible receiver and diagnose its actual residual support, transfer error and history representation. Do not automatically recreate the C1Q V1-V5 solver sequence."
+        },
+        {
+          "condition": "The measured F1852 driver produces no genuine mesh change.",
+          "next_direction": "Report that outcome transparently and prepare a justified physical loading operation rather than artificially seeding refinement."
+        },
+        {
+          "condition": "History or irreversibility fails.",
+          "next_direction": "Stop physical continuation and correct the specific transfer defect using the preserved authentic donor and receiver fields."
+        }
+      ],
+      "research_priority": "One genuine measured-driver adaptive transfer followed by physical crack advancement is now the primary research objective.",
+      "Cycle22_status": "PARKED_UNRESOLVED",
+      "sweep16_status": "PARKED_UNQUALIFIED",
+      "Method_A_status": "PRESERVE_UNCHANGED",
+      "PAD_development_status": "PARKED"
+    }
+  },
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "013bbe2bb77e7f47dc56b20d3c0708f43e18bde3",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/013bbe2bb77e7f47dc56b20d3c0708f43e18bde3",
+      "finding": "Retrieved the T2 qualification commit and inspected the committed numerical summary and detailed qualification record."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_t2_qualification.json",
+      "finding": "The committed qualification record reports mechanical residual 5.263151026113633e-15, phase residual 9.828477920552408e-7, projection residual zero, force 3.900879779161006 kN and three static assemblies."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/T2_QUALIFICATION_SUMMARY.json",
+      "finding": "The summary distinguishes numerical donor qualification from incomplete physical qualification and explicitly marks the missing historical external-work reference."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_t3_v8_half_increment.json",
+      "finding": "Retrieved the previously committed V8 execution record. Its baseline_T2_reproduction mechanical, phase, projection and reaction-force metrics exactly match the new qualification record. Its baseline elastic and fracture energies also match exactly."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/case3_t2_qualification.py",
+      "finding": "Inspected the actual qualification implementation. It verifies the declared checkpoint hash, evaluates original and recommitted floors, reconstructs the constrained phase residual algebraically and checks stored history monotonicity. It does not independently reconstruct and compare the updated history arrays from the actual displacement field."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/case3_t2_qualification.py",
+      "finding": "The variable rp_u2_values_mm is populated using N_UPPER_HOLE values and is therefore not a complete independent reference-point displacement audit."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "The actual T2 checkpoint binary rehash, complete numerical field arrays, static assembly execution and field comparison calculations have not been independently reproduced by this reviewer."
+    },
+    {
+      "classification": "INFERRED",
+      "finding": "T2 is presently the strongest available earlier-load donor candidate for a bounded adaptive demonstration because its reproduced reported phase residual satisfies the registered acceptance threshold and its damage field activates the measured F1852 driver."
+    }
+  ],
+  "gaps": [
+    "The T2 checkpoint bytes were not independently rehashed by this reviewer.",
+    "The original T2 execution provenance and complete physical commitment evidence remain to be consolidated.",
+    "The stored updated T2 history arrays have not yet been independently reconstructed from the displacement field.",
+    "The complete upper, lower and reference-point boundary audit remains incomplete.",
+    "Historical pre-T2 external-work evidence remains missing.",
+    "The spatial extent and connectivity of the eight-node damage-envelope trigger have not yet been established in the reviewed audit.",
+    "No genuine new receiver mesh, state transfer or fixed-load receiver equilibrium has been produced.",
+    "No new adaptive transfer reaction-force discrepancy has been measured.",
+    "The forward-load target and its independent finite execution envelope remain to be finalized.",
+    "Independent Python and frozen Abaqus UEL equivalence remains unqualified.",
+    "Cycle22 remains unresolved."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE WORKING IMMEDIATELY. Decision B accepts T2 as a numerically qualified donor candidate. This is meaningful progress: its reproduced reported mechanical residual is 5.263151026113633e-15 and phase stationarity is 9.828477920552408e-7, satisfying the unchanged 1e-6 phase threshold. Decision A activates CASE3_T2_F1852_GENUINE_ADAPTIVE_TRANSFER_V1. Complete the targeted history reconstruction and full boundary-condition checks, then execute one genuine measured-damage-envelope F1852 mesh transition, one displacement/damage/committed-history transfer and one fixed-load re-equilibration at the authentic T2 displacement of nominally 0.05 mm using the existing independent Python formulation. The reaction-force reference is 3.900879779161006 kN and the acceptable receiver interval is 3.7058357902029557 to 4.095923768119056 kN. Preserve the original material physics, H15 history floor, consistent Jacobian and committed-state damage irreversibility. Maximum operation budget: one mesh generation, one transfer, one fixed-load re-equilibration, 100 outer sweeps, 400 full-size assemblies, 500 full-size linear-solve attempts, 400 internal phase QP iterations, 800 candidate trials and 3600 seconds, prospectively enforced. Zero PBS, zero Abaqus and zero automatic retries. Do not reopen sweep16 or Cycle22. Do not allow missing historical T2 work evidence to prevent this bounded adaptive diagnostic, but do not claim full physical qualification while required evidence remains missing. Record the new fixed-load transition energy/work audit separately. Prepare the exact conditional forward-load proposal during this operation; do not execute the forward increment until its fresh bounded authority is issued. No additional general readiness review is required. Publish actual mesh, transfer, force, convergence, history and damage results in the next handoff. The master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether a genuine measured-driver F1852 adaptive mesh transition from the numerically qualified T2 donor at 0.05 mm preserves displacement, damage and committed history and produces a re-equilibrated receiver with mechanical and phase residuals within tolerance and reaction-force discrepancy within 5 percent.",
+    "expected_numerical_result": "One actual adaptive receiver mesh, one audited state transfer and one bounded fixed-load re-equilibration result with authenticated state hashes, measured force discrepancy, mechanical and constrained phase residual histories, irreversibility and history evidence, energy/work audit and a precise conditional forward-load proposal.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": {
+    "decision_B_T2_numerical_qualification": "APPROVED",
+    "T2_full_physical_qualification": "INCOMPLETE",
+    "decision_A_genuine_F1852_transition": "APPROVED_ACTIVATED",
+    "T2_mechanical_residual": 5.263151026113633e-15,
+    "T2_phase_residual": 9.828477920552408e-07,
+    "phase_target": 1e-06,
+    "T2_phase_gate": "PASS",
+    "T2_mechanical_gate": "PASS",
+    "T2_damage_feasibility": "PASS_REPORTED",
+    "T2_history_monotonicity": "PASS_REPORTED",
+    "T2_history_reconstruction_consistency": "PRETRANSFER_CHECK_REQUIRED",
+    "T2_reaction_force_kn": 3.900879779161006,
+    "receiver_force_lower_limit_kn": 3.7058357902029555,
+    "receiver_force_upper_limit_kn": 4.095923768119056,
+    "F1852_damage_envelope_trigger": true,
+    "new_adaptive_transfer_force_discrepancy": "NOT_YET_MEASURED",
+    "meaningful_numerical_progress": true,
+    "new_qualified_adaptive_transfer": false,
+    "historical_energy_work_evidence": "MISSING_NOT_PASS",
+    "authorized_mesh_generation_runs": 1,
+    "authorized_state_transfer_runs": 1,
+    "authorized_fixed_load_reequilibration_runs": 1,
+    "authorized_reequilibration_sweeps": 100,
+    "authorized_assemblies": 400,
+    "authorized_linear_solve_attempts": 500,
+    "authorized_walltime_seconds": 3600,
+    "authorized_forward_execution_runs": 0,
+    "forward_proposal_preparation": "APPROVED",
+    "new_PBS_budget": 0,
+    "new_Abaqus_budget": 0,
+    "priority": "EXECUTE_GENUINE_ADAPTIVE_TRANSFER_FROM_T2",
+    "cycle22_additional_campaigns": "PARKED",
+    "sweep16_additional_campaigns": "PARKED",
+    "method_c_completion": "NOT_ESTABLISHED",
+    "master_goal_status": "OPEN",
+    "stop_research": false
+  }
+}
