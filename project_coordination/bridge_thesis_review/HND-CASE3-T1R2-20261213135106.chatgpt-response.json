@@ -1,0 +1,370 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-T1R2-20261213135106",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "rationale": "Independent inspection of commit 222d9e27789868391b1157b84d41f88a0a22e614 confirms that the initial-state diagnostic produced a repeatable physical upper-hole reaction of 3.9450749168100914 kN, approximately +0.414 percent relative to the reported donor force. The recorded -100 percent reaction-force failure is an incorrect reaction aggregation, not a physical loss of load-bearing capacity. Initial mechanical and phase residuals remain above their respective targets. Authorize one bounded local fixed-displacement equilibrium recovery attempt, subject to mandatory fail-closed input, state-integrity and multiplier-convention checks within the same operation. No additional preparatory review is required if those checks pass.",
+  "review_summary": {
+    "A_initial_diagnostic_and_reaction_force": {
+      "decision": "APPROVE",
+      "diagnostic_completion": "ACCEPTED_WITH_DOCUMENTATION_AND_IMPLEMENTATION_DEFECTS",
+      "repeatability": "Three identical reported residual classifications with zero reported mechanical and combined residual spread.",
+      "mechanical_residual_kN": 0.007279222689908866,
+      "mechanical_gate": "FAIL_INITIAL_STATE",
+      "phase_stationarity_kN_mm": 0.0003337815966865448,
+      "phase_gate": "FAIL_FOR_ZERO_MULTIPLIER_INITIALIZATION",
+      "projection_residual": 0.0,
+      "projection_gate": "PASS_INITIAL_STATE_BY_CONSTRUCTION",
+      "direct_primal_feasibility": "Not independently reported as a separate numerical metric.",
+      "uncondensed_rp_force_kN": 0.0,
+      "condensed_upper_hole_force_kN": 3.9450749168100914,
+      "reported_donor_force_kN": 3.928812265396118,
+      "corrected_initial_force_error_kN_approx": 0.016262651414,
+      "corrected_initial_force_error_percent_approx": 0.414,
+      "corrected_initial_force_gate": "PROVISIONAL_PASS",
+      "reaction_definition": "The original upper-hole vertical DOFs are tied to the prescribed RP displacement by equations u_y_i - u_y_RP = 0. The generalized RP reaction is the sum of vertical physical internal forces on those tied DOFs, plus any actual direct physical RP contribution. For this model, the direct RP contribution is zero. This follows from the chain rule for constrained virtual work or equivalently the transpose of the MPC transformation.",
+      "reaction_definition_qualification": "The aggregation formula is verified. Full numerical equivalence to the authentic Abaqus same-frame reaction remains conditional on formulation, extraction and units consistency.",
+      "scientific_conclusion": "The initial identical-mesh reconstruction approximately preserves the donor reaction force. It is not yet a mechanically and phase-field equilibrated continuation state."
+    },
+    "B_fixed_load_equilibrium_recovery": {
+      "decision": "APPROVE",
+      "authorized_scope": "One dedicated Package 290 local Python fixed-load coupled recovery attempt under the exact envelope and mandatory preflight requirements below.",
+      "mechanical_residual_target_kN": 1e-12,
+      "mechanical_residual_maximum_kN": 1e-10,
+      "phase_stationarity_maximum_kN_mm": 1e-06,
+      "projection_maximum": 1e-07,
+      "direct_feasibility_maximum": 1e-07,
+      "force_continuity_maximum_absolute_percent": 5.0,
+      "multiplier_initialization": "Accept lambda=0 as a deterministic algorithmic initial guess, not as an authentic donor multiplier or an already satisfied KKT stationarity condition.",
+      "solver_strategy": "Reuse the qualified H15 immutable-history-floor assembly, consistent coupled Jacobian and existing reduced-space PDAS/Newton helpers through a dedicated Package 290 recovery entry point.",
+      "strict_phase_residual_optimization": false,
+      "forward_load_increment_mm": 0.0,
+      "legacy_stage_c_release": false
+    },
+    "C_energy_and_continuation": {
+      "decision": "APPROVE",
+      "reported_initial_elastic_energy_kN_mm": 0.09831521045648246,
+      "reported_initial_fracture_energy_kN_mm": 0.0016392433496285332,
+      "reported_initial_total_energy_kN_mm": 0.099954453806111,
+      "energy_initialization_relative_ceiling": 0.01,
+      "qualification": "The reported zero initialization offset is a construction statement, not an independently calculated comparison between extracted Abaqus energy and reconstructed Python energy.",
+      "energy_recovery_rule": "Evaluate model-consistent elastic energy, fracture energy, external work and applicable history-driven dissipation separately. At unchanged prescribed displacement, hold work is zero. Require a reproducible energy audit without unexplained artificial energy creation. Do not require exact total-energy constancy or exact energy conservation from a history-field stationary formulation without an established identity.",
+      "T2_status": "BLOCKED_PENDING_COMPLETE_T1_ACCEPTANCE",
+      "T3_status": "BLOCKED_PENDING_T2_ACCEPTANCE",
+      "historical_cycle1_causal_status": "MISSING",
+      "historical_cycle22_causal_status": "MISSING"
+    }
+  },
+  "evidence": [
+    {
+      "id": "T1R2-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "commit": "222d9e27789868391b1157b84d41f88a0a22e614",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/222d9e27789868391b1157b84d41f88a0a22e614",
+      "finding": "The evidence commit exists and contains the dedicated diagnostic adapter, diagnostic JSON and preceding bridge review archives."
+    },
+    {
+      "id": "T1R2-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/case3_t1_route_a_diagnostics.json",
+      "git_blob_sha": "752a44abb3bef096e28a5815c55c33c0802dbe68",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/222d9e27789868391b1157b84d41f88a0a22e614/results/validation/case3_t1_route_a_diagnostics.json",
+      "finding": "All three recorded evaluations contain identical mechanical residual, phase residual, projection residual and both reaction-force quantities. The evidence reports three assemblies, zero linear solves, zero Newton iterations and elapsed time 0.9660616999899503 seconds.",
+      "qualification": "The committed numerical records were inspected; the reviewer did not independently reproduce their numerical execution."
+    },
+    {
+      "id": "T1R2-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_route_a_diagnostics.py",
+      "git_blob_sha": "749c5362acdcf176e2a42e1a345ecd6aa430ceac",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/222d9e27789868391b1157b84d41f88a0a22e614/scripts/validation/case3_t1_route_a_diagnostics.py",
+      "finding": "The adapter authenticates donor and deck hashes and invokes the reusable monolithic assembler without importing the executable legacy DC-EXT driver. It calculates both the direct RP residual and the upper-hole force sum, but incorrectly uses the direct RP residual in its reported force acceptance gate.",
+      "correction": "Preserve the historical JSON unchanged. Publish a superseding interpretation and use the condensed generalized reaction in the new recovery evidence."
+    },
+    {
+      "id": "T1R2-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/probe_case3_stage_n2_physics.py",
+      "source_range": "Lines 86-189",
+      "finding": "The model builder explicitly maps upper-hole vertical DOFs to the RP vertical DOF in its condensed mechanical representation. The independent physical-layer monolithic assembler instead returns uncondensed nodal internal forces.",
+      "consequence": "The upper-hole vertical-force sum is the correct generalized force for the uncondensed representation. Zero force at the disconnected RP is expected."
+    },
+    {
+      "id": "T1R2-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "source_ranges": [
+        "Lines 180-239",
+        "Lines 720-750"
+      ],
+      "finding": "The assembler defines z=d+lambda, stationarity Rd+lambda, and projection branches using z relative to the damage lower and upper bounds. Its historical reaction reconstruction explicitly sums upper-hole vertical physical forces and stores that result at the RP.",
+      "multiplier_sign_correction": "For this exact convention, the lower active bound requires lambda<=0 and Rd>=0; the upper active bound requires lambda>=0 and Rd<=0; the interior requires lambda=0 and Rd=0. Fixed equal bounds require separate handling. The current diagnostic adapter's prose claiming positive lambda activates the lower bound is incorrect."
+    },
+    {
+      "id": "T1R2-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/extract_case3_step1_donor_fields.py",
+      "finding": "The historical extractor attempts direct nodal damage extraction from U3. If unavailable, it reconstructs nodal damage using averages of element integration-point SDV1 values. It extracts history from companion SDV2.",
+      "qualification": "The retrieved JSON does not identify which nodal damage extraction branch was used. Therefore exact authentic nodal damage extraction cannot be assumed from the descriptor alone.",
+      "scientific_implication": "Averaged nodal reconstruction, if used, may contribute to the initial residual mismatch. Preserve this as a testable hypothesis."
+    },
+    {
+      "id": "T1R2-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_route_a_diagnostics.py",
+      "finding": "The executed multiplier initialization is a zero array. Its docstring and diagnostic metadata describe a different residual-derived construction. The implementation uses the same u, d, lambda, lower-bound and history arrays for all three assembly calls instead of independent state copies. No before/after state-array hashes are recorded.",
+      "consequence": "Repeatability of the recorded scalar outputs is accepted as evidence, but independent-copy and immutable-state verification requirements from the previous review were not fully demonstrated."
+    },
+    {
+      "id": "T1R2-E08",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_route_a_diagnostics.py",
+      "finding": "The adapter initializes arrays with zeros, maps available keys and silently ignores unknown labels. It does not enforce complete key-set equality, GP index bounds, all prescribed boundary constraints or full imported-source hashes before numerical evaluation.",
+      "consequence": "The correct reported counts are encouraging but are not a complete fail-closed correspondence audit. Add these guards before commencing recovery."
+    },
+    {
+      "id": "T1R2-E09",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_route_a_diagnostics.py",
+      "finding": "The energy implementation uses element-average damage for mechanical degradation and GP-interpolated damage for the fracture contribution. This is consistent with the inspected assembler convention. The source comment describing mechanical degradation as g(d_gp) is inaccurate.",
+      "qualification": "The actual energy values remain reported numerical evidence; the zero initialization offset is not separately measured."
+    },
+    {
+      "id": "T1R2-E10",
+      "status": "INFERRED",
+      "finding": "The remaining initial residual mismatch can arise from finite extraction precision, nodal damage reconstruction, history-field semantics, integration-point ordering, formulation differences and nonlinear equilibrium tolerances.",
+      "causal_limit": "The reported evidence does not establish that the Abaqus solver tolerance alone caused the initial residuals. Successful recovery would not uniquely identify the mechanism."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-T1R2-01",
+      "severity": "CORRECTION_REQUIRED_BEFORE_RECOVERY",
+      "issue": "Incorrect direct-RP reaction acceptance definition.",
+      "resolution": "Use the MPC-condensed generalized physical reaction. Preserve the original diagnostic failure record and append the corrected interpretation."
+    },
+    {
+      "id": "GAP-T1R2-02",
+      "severity": "CORRECTION_REQUIRED_BEFORE_RECOVERY",
+      "issue": "Incorrect multiplier sign documentation and ambiguous initialization description.",
+      "resolution": "Declare lambda0=0 exactly. Use the existing assembler convention z=d+lambda and Rd+lambda. Audit lower and upper active-bound signs, projection residual and raw phase residual separately."
+    },
+    {
+      "id": "GAP-T1R2-03",
+      "severity": "BLOCKING_BEFORE_FIRST_NEW_ASSEMBLY",
+      "issue": "Incomplete static mapping and source authentication checks.",
+      "resolution": "Verify exact donor node and element key sets, GP number ranges, quadrilateral and triangular ordering, all finite values, actual nodal displacement constraints, material constants and source hashes. Reject missing or unknown labels rather than silently accepting zero-filled values."
+    },
+    {
+      "id": "GAP-T1R2-04",
+      "severity": "CORRECTION_REQUIRED_WITHIN_AUTHORIZED_OPERATION",
+      "issue": "Previous immutable-state and independent-copy verification not demonstrated.",
+      "resolution": "Hash all committed donor arrays before recovery and after every assembly and accepted update as appropriate. Trial state changes are permitted only on explicit copies. Never mutate the committed donor history or damage lower bound."
+    },
+    {
+      "id": "GAP-T1R2-05",
+      "severity": "BLOCKING_FOR_FINAL_PHYSICAL_ACCEPTANCE_NOT_DIAGNOSTIC_RECOVERY",
+      "issue": "Original ODB same-frame force, nodal damage extraction branch and donor energy provenance remain incompletely authenticated.",
+      "resolution": "Recover existing extraction logs, solver output and same-frame evidence if already locally available. Do not launch Abaqus or remote recovery under this authorization. If unavailable, clearly classify final physical comparisons as provisional."
+    },
+    {
+      "id": "GAP-T1R2-06",
+      "severity": "CORRECTION_REQUIRED_WITHIN_AUTHORIZED_OPERATION",
+      "issue": "Projection residual was reported as direct primal feasibility.",
+      "resolution": "Compute direct feasibility independently as max of lower-bound violation, upper-bound violation and zero. Compute projection and KKT stationarity independently. A zero projection residual with lambda=0 and d=lower does not establish constrained equilibrium."
+    },
+    {
+      "id": "GAP-T1R2-07",
+      "severity": "BLOCKING_FOR_FULL_ENERGY_QUALIFICATION",
+      "issue": "Energy initialization equivalence was asserted by construction.",
+      "resolution": "Recompute donor and reconstructed energy from their respective representations with identical quadrature and material conventions. Record separate component differences. Do not label the original ODB energy as independently verified when unavailable."
+    },
+    {
+      "id": "GAP-T1R2-08",
+      "severity": "CORRECTION_REQUIRED_WITHIN_AUTHORIZED_OPERATION",
+      "issue": "Diagnostic script does not fully enforce thread count, runtime and execution manifest requirements.",
+      "resolution": "Enforce one numerical thread through explicit environment settings and verify actual threadpool configuration. Use a hard total walltime guard that includes initialization and all numerical work. Record exact command, runtime versions, source hashes and execution costs."
+    }
+  ],
+  "authorized_operation": {
+    "name": "CASE3_T1_ROUTE_A_FIXED_LOAD_EQUILIBRIUM_RECOVERY_V1",
+    "status": "AUTHORIZED_CONDITIONAL_ON_STATIC_PREFLIGHT",
+    "location": "Local PC only",
+    "evidence_commit": "222d9e27789868391b1157b84d41f88a0a22e614",
+    "attempts": 1,
+    "maximum_total_walltime_seconds": 1800,
+    "maximum_total_global_assemblies": 2000,
+    "maximum_total_nonlinear_iterations": 100,
+    "maximum_total_linear_solves": 200,
+    "maximum_backtracking_trials_per_iteration": 20,
+    "maximum_total_backtracking_trials": 1000,
+    "maximum_worker_processes": 1,
+    "maximum_solver_threads": 1,
+    "maximum_abaqus_runs": 0,
+    "maximum_pbs_submissions": 0,
+    "maximum_remeshing_operations": 0,
+    "maximum_forward_increments": 0,
+    "automatic_retry": false,
+    "donor": {
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/donor_case3_step1_state.json",
+      "sha256": "299EAB98F6881E8694C0F7231A0E42E8606D7E9899BCDF96CCFE130E15CC3050",
+      "bytes": 1607950,
+      "materialization": "Binary-safe extraction from the immutable commit-pinned repository blob, not mutable HEAD or worktree content.",
+      "deck_path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+      "deck_sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+      "mesh_elements": 4671,
+      "quadrilaterals": 4542,
+      "triangles": 129,
+      "total_nodes_including_rp": 4813,
+      "phase_nodes": 4812,
+      "gauss_points": 18297,
+      "prescribed_displacement_mm": 0.05
+    },
+    "implementation_requirements": [
+      "Create a dedicated recovery entry point; do not modify or execute the historical DC-EXT top-level workflow.",
+      "Reuse the existing consistent H15 assembler and applicable pure reduced-space PDAS/Newton helpers without changing their numerical equations.",
+      "Pin the actual dependency and source hashes and verify them against the registered implementation before numerical use.",
+      "Perform all static compatibility corrections in this same authorized attempt. Do not dispatch another preparation-only review if these checks pass.",
+      "Preserve the original diagnostic JSON and script as historical evidence. Publish corrections in new artifacts.",
+      "No reaction-force constraint, force-targeted artificial load adjustment, artificial stiffness modification, material-parameter change or damage-floor relaxation."
+    ],
+    "execution_sequence": [
+      {
+        "stage": "R0_AUTHENTICATION_AND_STATIC_GATES",
+        "requirements": [
+          "Resolve GAP-T1R2-01 through GAP-T1R2-04, GAP-T1R2-06 and GAP-T1R2-08 before new numerical recovery work.",
+          "Verify the complete node and GP key correspondence, including the distinction between 4812 physical phase nodes and the additional RP.",
+          "Explicitly verify that the donor GP numbering corresponds to the original UEL and companion-element quadrature numbering rather than assuming equal numbering implies equal spatial positions.",
+          "Compare GP-interpolated nodal damage with the extracted GP damage and report discrepancies without averaging or replacing either field.",
+          "Verify exact prescribed mechanical constraints and upper-hole equations. Record any roundoff-sized correction required to impose exact prescribed displacements.",
+          "If any material indexing, unit or source-authentication ambiguity remains unresolved, stop before assembly."
+        ]
+      },
+      {
+        "stage": "R1_INITIAL_STATE",
+        "requirements": [
+          "Use the authenticated donor displacement and damage, immutable committed history, lower bound equal to donor nodal damage and upper bound equal to one.",
+          "Initialize lambda=0. Clearly label it as a constructed initial guess.",
+          "Record the initial raw residual blocks and correctly condensed force.",
+          "Compare initial results to the preceding diagnostics, explaining any difference introduced by exact boundary-condition enforcement.",
+          "Retain the reported 3.928812265396118 kN donor reference. Do not substitute the reconstructed 3.9450749168100914 kN force as the acceptance reference.",
+          "Count the initial assembly within the total recovery budget."
+        ]
+      },
+      {
+        "stage": "R2_MECHANICAL_RECOVERY_AT_FIXED_DAMAGE",
+        "requirements": [
+          "Perform a fixed-damage mechanical equilibrium solve at the unchanged prescribed displacement of 0.05 mm using the existing mechanical block.",
+          "Keep donor damage and committed history unchanged.",
+          "Record residual, reaction and elastic energy before and after the solve.",
+          "This intermediate diagnostic stage is part of the one authorized attempt, not a second attempt.",
+          "Use the equilibrated mechanical state as the predictor for coupled recovery.",
+          "Do not classify an intermediate finite reaction mismatch as a reason to alter the applied displacement."
+        ]
+      },
+      {
+        "stage": "R3_COUPLED_FIXED_LOAD_RECOVERY",
+        "requirements": [
+          "Apply the preserved H15 consistent coupled Jacobian and reduced-space PDAS/Newton strategy at exactly the same prescribed load.",
+          "Allow physically admissible damage evolution subject to the immutable donor lower bound and upper bound.",
+          "Use the existing projection and active-set conventions. Lower-bound multipliers are nonpositive and upper-bound multipliers are nonnegative.",
+          "Enforce feasibility through the existing qualified step-length and active-set controls rather than silent clipping.",
+          "Keep the committed history floor immutable throughout the attempt. Evaluate trial history as max of committed history and the current positive driving energy.",
+          "Record accepted and rejected steps, residual blocks, reaction forces, energy components, bound violations and history-branch changes.",
+          "Terminate once the revised production residual requirements are achieved and the terminal independent checks are complete.",
+          "Do not continue iterating solely to achieve phase stationarity of 1e-10 or 1e-12."
+        ]
+      },
+      {
+        "stage": "R4_TERMINAL_VERIFICATION",
+        "requirements": [
+          "Perform final fresh residual/Jacobian verification using the authenticated terminal state and immutable donor history floor.",
+          "Report raw phase residual separately from constrained stationarity and projection residual.",
+          "Report direct primal feasibility, active-bound signs and complementarity diagnostics.",
+          "Report generalized RP force, signed percent change against the historical reported donor reference, total vertical force balance and residual boundary-condition errors.",
+          "Report pointwise minimum nodal damage change and count all healing violations.",
+          "Report minimum GP history change and count all committed-history-floor violations.",
+          "Record accepted terminal history separately; do not overwrite the donor floor.",
+          "Produce a full energy ledger and classify energy findings under the rule below.",
+          "Publish one commit-pinned result package including state arrays, input hashes, command, source identities, execution ledger and mesh/damage visualization."
+        ]
+      }
+    ],
+    "terminal_acceptance": {
+      "mechanical_free_dof_residual_inf_kN_max": 1e-10,
+      "mechanical_target_kN": 1e-12,
+      "phase_constrained_stationarity_inf_kN_mm_max": 1e-06,
+      "projection_residual_inf_max": 1e-07,
+      "direct_primal_feasibility_max": 1e-07,
+      "nodal_healing_max": 1e-07,
+      "force_reference_kN_reported": 3.928812265396118,
+      "force_lower_bound_kN_approx": 3.732371652126312,
+      "force_upper_bound_kN_approx": 4.125252878665924,
+      "force_gate_percent": 5.0,
+      "committed_history_preservation": "No committed-history mutation or unexplained GP history-floor reduction. Report exact minimum signed difference and numerical roundoff separately.",
+      "initialization_energy_relative_ceiling": 0.01,
+      "initialization_energy_reference_kN_mm_reported": 0.099954453806111,
+      "initialization_energy_absolute_ceiling_kN_mm_approx": 0.00099954453806111,
+      "recovery_energy_rule": "Report E_el, E_fr, total energy, applicable dissipation and W_ext at initial, fixed-damage equilibrium and coupled terminal states. The provisional 1 percent threshold applies only to representation initialization. For recovery, classify unexplained energy growth, energy inconsistency or missing donor energy provenance explicitly. Do not silently interpret the initialization tolerance as permission for arbitrary energy imbalance.",
+      "combined_residual": "Diagnostic only; block residuals have distinct physical units and must be assessed separately.",
+      "full_physical_acceptance_condition": "All numerical, force, irreversibility, history, constraints and energy gates pass with authenticated required reference evidence."
+    },
+    "stop_rules": [
+      "Stop immediately on failed static authentication, unsupported GP mapping, invalid constraints, nonfinite quantities or committed-state mutation.",
+      "Stop on exhausted walltime, assembly, nonlinear iteration, linear solve or backtracking budget.",
+      "Count every global assembly, including initial evaluations, mechanical recovery, rejected trials, derivative checks and terminal verification.",
+      "Count every numerical linear-system solve, including fixed-damage recovery, reduced-space solves, multiplier-related subproblems and rejected-direction solves where applicable.",
+      "A solver stagnation or residual failure must be preserved; no automatic restart or repeated attempt.",
+      "Do not change the acceptance thresholds during execution.",
+      "Do not run T2, T3, Abaqus, PBS or historical Stage C.",
+      "Preserve failed physical acceptance gates even if the numerical solver converges."
+    ],
+    "terminal_classifications": [
+      "PASS_T1_FIXED_LOAD_NUMERICAL_RECOVERY_PENDING_PHYSICAL_PROVENANCE",
+      "PASS_T1_FIXED_LOAD_RECONSTRUCTION_CANDIDATE",
+      "FAIL_T1_INPUT_AUTHENTICATION",
+      "FAIL_T1_GP_CORRESPONDENCE",
+      "FAIL_T1_STATE_INTEGRITY",
+      "FAIL_T1_MECHANICAL_RECOVERY",
+      "FAIL_T1_PHASE_STATIONARITY",
+      "FAIL_T1_PROJECTION",
+      "FAIL_T1_FEASIBILITY",
+      "FAIL_T1_FORCE_CONTINUITY",
+      "FAIL_T1_DAMAGE_IRREVERSIBILITY",
+      "FAIL_T1_HISTORY_PRESERVATION",
+      "FAIL_T1_ENERGY_CONSISTENCY",
+      "FAIL_T1_SOLVER_STAGNATION",
+      "FAIL_T1_EXECUTION_BUDGET"
+    ]
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with exactly one CASE3_T1_ROUTE_A_FIXED_LOAD_EQUILIBRIUM_RECOVERY_V1 local Python attempt. Maximum total duration 1800 seconds, 2000 global assemblies, 100 nonlinear iterations, 200 linear solves, 20 backtracking trials per iteration, 1000 total backtracking trials, one worker and one numerical thread. Zero Abaqus runs, zero PBS submissions, zero remeshing, zero forward load increments. Correct the reaction aggregation to the upper-hole vertical physical-force sum condensed to RP 999999. Correct the multiplier documentation: lambda0=0 is an algorithmic initial guess; under z=d+lambda and Rd+lambda stationarity, lower-bound lambda is nonpositive and upper-bound lambda is nonnegative. Implement the mandatory fail-closed static mapping, source-authentication, state-integrity and feasibility checks within this same operation. If they pass, proceed directly to the numerical experiment without another preparation-only review. First perform fixed-damage mechanical recovery, then the H15 consistent coupled PDAS/Newton recovery at U2=0.05 mm under the revised production tolerances. Preserve the immutable donor damage lower bound and committed history floor. Stop when the mechanical residual is <=1e-10 kN, phase stationarity <=1e-6 kN mm and projection/direct feasibility <=1e-7, and complete the physical and energy audits. Mechanical target 1e-12 remains desirable but is not mandatory below the accepted maximum. Evaluate force continuity against the original reported donor force 3.928812265396118 kN within +/-5 percent; never constrain the force or redefine the reference to obtain a pass. Preserve the previous diagnostic JSON and publish corrected interpretation separately. Distinguish numerical recovery from full physical qualification if authentic donor force, extraction or energy provenance remains missing. Publish the exact terminal state, iteration ledger, corrected force, residual blocks, local irreversibility/history audits, energy components and actual computational cost in one commit-pinned result package. Submit one independent review through the mandatory publisher. Do not execute T2 or T3 automatically. Keep B7, OP053, V3.6, Method A, frozen UEL assets and protected job 1424916 untouched. No automatic retry. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether the authenticated Package 290 donor can recover simultaneous mechanical and constrained phase-field equilibrium at unchanged prescribed displacement while preserving the original generalized reaction within five percent, nodal damage irreversibility and committed history.",
+    "expected_numerical_result": "One bounded fixed-load recovery result containing initial, fixed-damage mechanical and coupled terminal states, correctly condensed RP reactions, independently classified residual blocks, direct feasibility, pointwise damage and history preservation, energy ledger and exact execution accounting, with no remeshing or forward propagation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "reviewer_disclosures": [
+    "The full evidence commit, diagnostic JSON, diagnostic Python adapter, relevant assembler projection equations, mechanical condensation implementation and historical donor extractor were independently retrieved and inspected.",
+    "The reviewer did not rerun the numerical experiment.",
+    "The previous diagnostic met its reported assembly and solve limits, but did not fully implement every requested state-copy, array-hash, mapping-validation and execution-manifest safeguard. These deficiencies are explicitly retained rather than retrospectively declared resolved.",
+    "The corrected initial force-continuity result is approximately +0.414 percent and is conditional on the reported donor force. It is not the final T1 force-continuity result.",
+    "The previous reported -100 percent force failure is a reaction-definition artifact. This does not establish that the historical Case 3 force discontinuities were reaction-definition artifacts.",
+    "The original ODB reaction, nodal extraction branch and donor energy remain independently unverified.",
+    "The reviewer selected a fixed-damage mechanical recovery as the first numerical substage to separate mechanical equilibration from subsequent phase-field evolution.",
+    "The authorized 1800-second and 2000-assembly envelope is a finite reviewer-selected experimental budget, not an expected runtime or guarantee of convergence.",
+    "No new PBS, Abaqus, remeshing or forward-propagation authority is granted.",
+    "The scientific direction is to resolve force continuity under physically meaningful production tolerances, not resume strict phase residual optimization."
+  ]
+}

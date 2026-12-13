@@ -1,0 +1,101 @@
+{
+ "status": "FAIL_NO_DESCENT",
+ "envelope": {
+  "wall_s": 1800.0,
+  "assemblies_max": 2000,
+  "newton_max": 100,
+  "solves_max": 200
+ },
+ "donor_sha256": "299EAB98F6881E8694C0F7231A0E42E8606D7E9899BCDF96CCFE130E15CC3050",
+ "deck_sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+ "static_checks": {
+  "elements": 4671,
+  "phase_dofs": 4812,
+  "fixed_phase_dofs": 0,
+  "free_mech_dofs": 9560,
+  "upper_hole_nodes": 16
+ },
+ "initial": {
+  "mechanical_inf": 0.007279222689908866,
+  "phase_stationarity_inf": 0.0003337815966865448,
+  "projection_inf": 0.0,
+  "combined_inf": 0.007279222689908866,
+  "rf2_condensed_kN": 3.9450749168100914,
+  "rf2_error_pct": 0.4139330239118346
+ },
+ "after_fixed_damage": {
+  "mechanical_inf": 4.726470950733308e-15,
+  "phase_stationarity_inf": 0.0003337814371476161,
+  "projection_inf": 0.0,
+  "combined_inf": 0.0003337814371476161,
+  "rf2_condensed_kN": 3.932518662214381
+ },
+ "terminal": {
+  "status": "FAIL_NO_DESCENT",
+  "newton_iterations_used": 1,
+  "residuals": {
+   "mechanical_inf": 4.726470950733308e-15,
+   "phase_stationarity_inf": 0.0003337814371476161,
+   "projection_inf": 0.0,
+   "combined_inf": 0.0003337814371476161
+  },
+  "rf2_condensed_kN": 3.932518662214381,
+  "rf2_error_pct_vs_ref": 0.0943388629410423,
+  "min_signed_damage_change_vs_donor": 0.0,
+  "history_preservation": "IMMUTABLE_FLOOR (hq0/ht0 unchanged in recovery; hist=max(H0,psi) in assembler)"
+ },
+ "classification": {
+  "mech_le_1e-10": true,
+  "mech_target_1e-12": true,
+  "phase_le_1e-6": false,
+  "feas_le_1e-7": true,
+  "force_continuity_5pct": true,
+  "no_healing_1e-7": true
+ },
+ "ledger": [
+  {
+   "step": "initial",
+   "mechanical_inf": 0.007279222689908866,
+   "phase_stationarity_inf": 0.0003337815966865448,
+   "projection_inf": 0.0,
+   "combined_inf": 0.007279222689908866,
+   "rf2": 3.9450749168100914
+  },
+  {
+   "step": "fixed_damage_mechanical",
+   "mechanical_inf": 4.726470950733308e-15,
+   "phase_stationarity_inf": 0.0003337814371476161,
+   "projection_inf": 0.0,
+   "combined_inf": 0.0003337814371476161,
+   "rf2": 3.932518662214381
+  },
+  {
+   "iter": 1,
+   "alpha": 9.5367431640625e-07,
+   "accepted": false,
+   "mechanical_inf": 4.726470950733308e-15,
+   "phase_stationarity_inf": 0.0003337814371476161,
+   "projection_inf": 0.0,
+   "combined_inf": 0.0003337814371476161,
+   "rf2": 3.932518662214381
+  }
+ ],
+ "counters": {
+  "asm": 22,
+  "solves": 2,
+  "bt": 20
+ },
+ "elapsed_s": 5.717275700008031,
+ "energy_terminal": {
+  "E_el_kNmm": 0.09831296802033684,
+  "E_fr_kNmm": 0.0016392433496285332,
+  "E_ref_kNmm": 0.09995221136996538
+ },
+ "energy_donor": {
+  "E_el_kNmm": 0.09831521045648246,
+  "E_fr_kNmm": 0.0016392433496285332,
+  "E_ref_kNmm": 0.099954453806111
+ },
+ "energy_status": "FAILED: 'E_ref'",
+ "state_npz": "D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_t1_route_a_recovery_state.npz"
+}
