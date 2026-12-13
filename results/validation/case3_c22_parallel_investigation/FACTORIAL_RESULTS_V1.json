@@ -1,0 +1,22 @@
+{
+  "campaign": "CASE3_C22_FACTORIAL_V1",
+  "executed_by": "muse-ember-1.1 (Command Code), serial UEL 1 CPU via Invoke-Mode1Execution.ps1, frozen CE8D5EDC byte-identical all variants",
+  "factors": {"A_history": "0=trial-H/zero committed init in SOLUTION cards, 1=committed H donor values", "B_damage": "0=nodal GP-mean surrogate, 1=element-mean SDV authentic", "C_displacement": "0=rounded 0.2718, 1=exact 0.27179256081581116"},
+  "results_DAT_RF2": {
+    "F000": {"A":0,"B":0,"C":0,"RF2_kN":0.73953323,"err_pct_vs_donor":61.69,"pbs":"1428395","sta":"COMPLETED SUCCESSFULLY 1 inc"},
+    "F001": {"A":0,"B":0,"C":1,"RF2_kN":0.73951299,"err_pct_vs_donor":61.69,"pbs":"1428396"},
+    "F010": {"A":0,"B":1,"C":0,"RF2_kN":0.73587447,"err_pct_vs_donor":60.89,"pbs":"1428397"},
+    "F011": {"A":0,"B":1,"C":1,"RF2_kN":0.73585433,"err_pct_vs_donor":60.89,"pbs":"1428398"},
+    "F100": {"A":1,"B":0,"C":0,"RF2_kN":0.0049240473,"err_pct_vs_donor":-98.92,"pbs":"1428399"},
+    "F101": {"A":1,"B":0,"C":1,"RF2_kN":0.0049239125,"err_pct_vs_donor":-98.92,"pbs":"1428400"},
+    "F110": {"A":1,"B":1,"C":0,"RF2_kN":0.0049089430,"err_pct_vs_donor":-98.93,"pbs":"1428401"},
+    "F111": {"A":1,"B":1,"C":1,"RF2_kN":0.0049088086,"err_pct_vs_donor":-98.93,"pbs":"1428402"}
+  },
+  "effects": {
+    "A_main_effect_kN": -0.7328,
+    "B_main_effect_kN": -0.0037,
+    "C_main_effect_kN": -0.00002,
+    "interpretation": "Factor A (committed-history initialization as operationalized: SOLUTION H slots filled with donor committed H vs zero) DOMINATES: A=1 collapses RF2 to ~0.0049 kN in all B/C combos (worse than historical 0.0364); A=0 retains load (~0.736-0.740 kN, +61% vs donor - still FAIL ±5% but load-bearing). B and C effects are negligible (<0.5pp). NOTE: A operationalization may invert intended semantics (zero-init H lets UEL trial-history update rebuild; committed-H init may double-count/stale-lock damage). Decisive next step is history-state semantics audit (SVARS 5..8 vs 9..12 committed/trial roles + COMMON committed assertions), NOT blind factor tuning. No variant passes ±5% RF gate; F000 baseline does NOT reproduce historical 0.0364 (setup differs: single hold step from SOLUTION init vs historical multi-cycle restart chain) - factorial measures relative factor effects under THIS controlled setup, historical replication remains separate."
+  },
+  "side_effects": "16 DC PBS (1428360-67, 1428369-76) + 8 SOLVE PBS (1428377-84 failed RESID placeholder, 1428395-402 completed) + 8 login DCs; all serial 1CPU/16GB; once-only accounting preserved in MODE1_EXECUTION_LEDGER; remote ODBs retained on cluster (not transferred)."
+}

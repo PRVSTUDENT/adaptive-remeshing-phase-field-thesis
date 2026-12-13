@@ -14,7 +14,7 @@
   "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
   "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
   "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
-  "submit_M1_C22_FACT_F110.pbs": "85cbed871a548bb9b19db8e9d8c1e823e609dcf58d0029614ecd8ed6601da7a2",
+  "submit_M1_C22_FACT_F110.pbs": "6e31eae3eda4a933979a5f2c2109075ddc7b26cedc4236710eb1dc9488d1bd9d",
   "submit_M1_C22_FACT_F110_DC.pbs": "3b3f0e948ed2fa446a7fb0103852b837e4a02d8b495afe5a78784d836c8e4bff"
  },
  "jobs": [
@@ -61,5 +61,15 @@
  "acceptance": "DC bootstrap then SOLVE hold; RF2 vs 0.4573776125907898 recorded.",
  "submission_authorized": true,
  "datacheck_authorized": true,
- "solve_authorized": true
+ "solve_authorized": true,
+ "dependency_review_path": "project_coordination/C22_FACT_F110_DC_SCIENTIFIC_REVIEW.json",
+ "dependency_thresholds": {
+  "datacheck_errors": 0,
+  "uel_sha256_verified": 1
+ },
+ "required_state_checks": [
+  "datacheck_completed_banner",
+  "license_attribution_verified",
+  "n2_datacheck_receipt_hashed"
+ ]
 }

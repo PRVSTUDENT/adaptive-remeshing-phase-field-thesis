@@ -33,5 +33,5 @@ mkdir -p "${ATTEMPT_DIR}"
 cp -p "${RUN_DIR}/PK_C22_FACT_F110.inp" "${ATTEMPT_DIR}/PK_C22_FACT_F110.inp"
 cp -p "${RUN_DIR}/f42_mixed_uel.for" "${ATTEMPT_DIR}/f42_mixed_uel.for"
 cd "${ATTEMPT_DIR}"
-python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/PK_C22_FACT_F110_stdout.log" --sta-path "${ATTEMPT_DIR}/PK_C22_FACT_F110.sta" --inactivity-s 1800 --wall-s 6900 --exec-record "${ATTEMPT_DIR}/PK_C22_FACT_F110_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "${RESID}" -- abaqus job=PK_C22_FACT_F110 input="PK_C22_FACT_F110.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" interactive
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/PK_C22_FACT_F110_stdout.log" --sta-path "${ATTEMPT_DIR}/PK_C22_FACT_F110.sta" --inactivity-s 1800 --wall-s 6900 --exec-record "${ATTEMPT_DIR}/PK_C22_FACT_F110_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-C22FACT-F110-SOLVE-322" -- abaqus job=PK_C22_FACT_F110 input="PK_C22_FACT_F110.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" interactive
 echo "FACT_F110_FINISHED"
