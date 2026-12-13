@@ -1,0 +1,50 @@
+﻿{
+  "record": "FACTORIAL_V3_DESIGN_OFFLINE_ONLY",
+  "status": "DRAFT_REQUIRES_CHATGPT_CLARIFICATION_BEFORE_ANY_DECK_BUILD_OR_PBS",
+  "problem_statement": "Cycle22 identical-mesh fixed-load reconstruction collapses (donor RF2 0.457378 kN -> ~0.0049 kN) under frozen UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 in both Factorial V1 (483c19398) and V2 (5d4acf12f). V1 factor A (committed-H SOLUTION init) dominated; V2 H1/H2/H3 all null because a COMMON committed-H SOLUTION-init interaction was present in every V2 variant.",
+  "directly_verified_mechanism": {
+    "uel_lines_248_262": "If KSTEP==1 AND KINC<=1, phase elements (JTYPE 1/3) re-pin SV_H_COMMITTED and SV_H_TRIAL from SVARS on EVERY UEL call: quad SVARS(8+KPT)=9..12, tri SVARS(6+KPT)=7..9. No once-only guard (verified in staged varF000/f42_mixed_uel.for, sha CE8D5EDC).",
+    "mech_ratchet": "Mech elements update SV_H_TRIAL=max(H,POS_M) at lines 527-531 (quad) and 798-801 (tri). Phase elements read HIST=SV_H_TRIAL (335/623) but never ratchet.",
+    "lifecycle": "UEXTERNALDB LOP1 restores trial:=committed at increment start; LOP2 commits trial:=committed at accepted increment end (lines 112-128). Therefore in KINC>=2 the ratchet survives across iterations/increments; only KINC<=1 phase calls overwrite it from SOLUTION SVARS.",
+    "tri_defect": "Tri SVARS(7) is init-read as H[1] (line 248-259) but write-overwritten as D_AVG (line ~662). Within KINC<=1, later calls re-read persisted D_AVG as history (damage-as-history). Confirmed by source + HISTORY_INITIALIZATION_SYNTHETIC_TESTS.json.",
+    "v2_consequence": "All V2 decks are single-step Step-1-Hold (*STATIC 1.0,1.0, CONST_HOLD amplitude) hence KINC=1 converged in 1 increment / 2 iterations with fracture energy 4.55-4.64 kNmm (elastic ~0.00067) and collapsed RF2. V2 never escaped the KINC<=1 pinning regime."
+  },
+  "uncertainty_to_resolve": "Does escaping KINC<=1 (multi-increment hold) restore the donor fixed-load equilibrium under the frozen UEL, without changing physics, thresholds, mesh, donor state (B48854FA) or UEL bytes? Falsifiable alternative: collapse persists in KINC>=2, implicating SOLUTION-init values themselves (or nodal-field absence) rather than pinning cadence.",
+  "proposed_variants_require_clarification": {
+    "P1_MULTIINC_HOLD": "Same F111 deck/state as V2 EXCEPT Step-1 *STATIC fixed increments: initial increment 0.05, max 0.05, min 1e-8, total time 1.0 (20 increments), CONST_HOLD retained. First increment still KINC=1-pinned; increments 2..20 exercise LOP1/LOP2 carry. Measurable: RF2 per increment (dat NODE PRINT), E_el/E_fr per increment (uel_energy_balance.csv), accepted-increment count (sta). Prediction if pinning dominates: inc-1 RF collapses as in V2, then RF recovers toward donor band as ratchet accumulates; if SOLUTION values dominate: RF stays collapsed in inc>=2.",
+    "P2_ZERO_INIT_MULTIINC_CONTROL": "Same as P1 but SOLUTION history slots zeroed for quads/tris (V1 A=0 analogue) with multi-increment hold. Separates pinning-cadence from init-value effects. V1 A=0 single-inc gave +61% (0.736-0.740 kN).",
+    "P3_TWO_STEP_HOLD": "Alternative realization: Step-1 preload dummy increment (tiny step time) then Step-2-Hold at target u2. KINC resets per step (KSTEP=2 => no pinning in Step-2 at all). Clarification needed: does KSTEP==2 avoidance count as 'escaping pinning' or as a different protocol that must be labeled distinctly from P1?",
+    "explicitly_excluded": [
+      "Any UEL modification (frozen CE8D bitwise).",
+      "Artificial damage locking / prescribed-damage solves presented as force continuity.",
+      "*INITIAL CONDITIONS,TYPE=DISPLACEMENT for SVARS history (known rejected/inapplicable); nodal u/d init variants already null in V2 (H1/H2).",
+      "Re-running V1/V2 eight variants or blind retries."
+    ]
+  },
+  "acceptance_gates_unchanged": {
+    "force": "RF2 within +/-5% of donor 0.4573776125907898 kN (0.434509..0.480246 kN) at equilibrated hold",
+    "mechanical_residual": "<=1e-10 (target 1e-12)",
+    "phase_stationarity": "<=1e-6 (1e-10 NOT required)",
+    "feasibility": "<=1e-7",
+    "irreversibility": "no healing beyond -1e-7; committed-history floor preserved",
+    "energy": "E_el/E_fr/external-work consistent; fracture-energy explosion (~4.6 kNmm) is a failure signature, not a pass",
+    "scope_note": "Identical-mesh pass would qualify the initialization protocol only; it is NOT adaptive remeshing completion and NOT forward propagation."
+  },
+  "accounting_facts_verified_on_resume": {
+    "head": "5d4acf12fc10aa00f0be97e5fead72ebf756ac37 (synced origin/main)",
+    "v1_submissions": "40 HPC rows: each DC x3, each solve x2 (incl. failed RESID-placeholder solves 1428377-84) â€” exceeds reviewer envelope '<=1 per named job'; once-only keyed by manifest hash allowed re-qualification after manifest edits.",
+    "v2_submissions": "24 HPC rows: each DC x2 (1428407-1428422), each solve x1 (1428423-1428430) â€” DC count exceeds HND-V2READY envelope (8 DC authorized). All 8 solves Exit rc0, 1 increment, completed successfully (remote attempts preserved).",
+    "frozen_terminal_script": "run_remote_dcs.sh (322 factorial path) in prior session scratchpad was SUPERSEDED, never executed as PBS; do not replay. 322 DCs already exist remotely and in git (dc_evidence_*).",
+    "cumulative_cap_note": "ACTIVE_SESSION 2026-12-13T12:20Z recorded cum 138 cap 142 BEFORE V1/V2; cap accounting must be re-declared explicitly in any new envelope (owner Dec15 HPC reconciliation) â€” no silent assumption."
+  },
+  "evidence_gaps_in_v2_closeout": [
+    "Committed V2 evidence = DC dat/msg/stdout/exec + RF2 strings only. Missing per reviewer required_result_analysis: residuals, feasibility/history-floor violations, nodal damage errors, per-variant increments/iterations/cutbacks/CPU (now harvested remotely: all 1 inc, 2 iters F111), energy imbalance analysis, matched-load mesh/damage plots for F111/F000/best, quad-vs-tri split.",
+    "Remote solve .odb files retained on cluster only (not transferred); dat NODE PRINT RF2 + uel_energy_balance.csv are the committed quantitative record."
+  ],
+  "requested_clarification": "Approve ONE bounded diagnostic protocol (P1 vs P3 realization), variant set and PBS envelope (DC+SOLVE count, CPUs/memory/walltime) BEFORE deck build; or redirect to UEL-external history protocol if multi-inc escape is judged non-decisive. Decision A (permission) only â€” no scientific acceptance (B) or goal completion (C) implied.",
+  "pbs_proposed_now": 0,
+  "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "donor_npz_sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+  "donor_rf2_kn": 0.4573776125907898,
+  "donor_u2_mm": 0.27179256081581116
+}
