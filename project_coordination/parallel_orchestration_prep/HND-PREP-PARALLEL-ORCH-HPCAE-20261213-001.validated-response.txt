@@ -1,0 +1,262 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAE-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": {
+    "verdict": "The budget-only configuration change is independently verified and scientifically reasonable as a controlled experiment. However, the proposed execution is not yet qualified for a new PBS allocation.",
+    "positive_progress": "The actual source diff confirms that max_subproblem_wall_seconds changed from 120 to 600 while the operator-evaluation ceiling and other declared solver parameters remain unchanged. The new synthetic deadline-precedence test is present.",
+    "primary_blocker": "The revision is described as instrumented, but the inspected commit contains no new forward-subproblem telemetry implementation. The actual experimental forward trust_region_step invocation does not pass progress_cb, despite the helper supporting that interface.",
+    "secondary_blocker": "The accounting reconciliation remains an approximate 18+ submission count rather than the required exact reservation ledger. Acknowledging the previous authorization overrun is necessary but does not constitute complete reconciliation.",
+    "resource_assessment": "The proposed 16 CPU, 48 GB, six-hour allocation is not supported by measured scaling or memory evidence. The unchanged 1680-second internal and 1800-second external process limits also prevent the six-hour scheduler allocation from providing six hours of useful numerical execution.",
+    "recommended_remedy": "Complete the missing instrumentation and exact accounting, establish effective forward-entry time availability, and prepare one explicitly bounded SEMI execution using the smallest justified resource allocation. No further broad solver rewrite is required.",
+    "scientific_completion": "Forward equilibrium, physical crack propagation and repeated adaptive continuation remain unestablished."
+  },
+  "evidence": {
+    "requested_commit": "fb460d47c",
+    "resolved_requested_commit": "fb460d47c50d9a2d030568be448f3f01a6c3fa03",
+    "actual_preparation_commit": "113639d764d825e71c62066e860460f0c0481cb2",
+    "commit_binding_status": "CORRECTION_REQUIRED",
+    "directly_inspected_artifacts": [
+      {
+        "path": "project_coordination/parallel_orchestration_prep/OP053_BUDGET600_PREPARATION_RECORD_20261213.json",
+        "commit": "113639d764d825e71c62066e860460f0c0481cb2",
+        "git_blob_sha1": "74e9705c4431badd4939a9281a1718b5607b0b24",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/113639d764d825e71c62066e860460f0c0481cb2/project_coordination/parallel_orchestration_prep/OP053_BUDGET600_PREPARATION_RECORD_20261213.json",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/validation/diagnose_1427568_consistent_coupled_newton.py",
+        "commit": "113639d764d825e71c62066e860460f0c0481cb2",
+        "git_blob_sha1": "ccd5106b4785edab0676e972b93a7ac518b80c1d",
+        "inspected_sections": [
+          "Bounded solver configuration",
+          "Internal soft-deadline initialization",
+          "Experimental forward correction loop",
+          "TRF invocation",
+          "Exception and cumulative-work accounting"
+        ],
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "commit": "113639d764d825e71c62066e860460f0c0481cb2",
+        "status": "DIRECTLY_INSPECTED"
+      },
+      {
+        "path": "tests/unit/test_operation_038_trust_region.py",
+        "test": "test_OP053R10_deadline_precedence_600s_budget",
+        "status": "SOURCE_DIFF_INSPECTED_TEST_NOT_INDEPENDENTLY_EXECUTED"
+      }
+    ],
+    "verified_configuration": {
+      "max_subproblem_wall_seconds_previous": 120,
+      "max_subproblem_wall_seconds_new": 600,
+      "max_operator_evals_per_subproblem": 4000,
+      "max_cumulative_subproblem_wall_seconds": 1200,
+      "internal_soft_deadline_seconds_from_start": 1680,
+      "external_wall_seconds": 1800,
+      "trf_max_iter": 10,
+      "lsmr_maxiter": 100,
+      "lsmr_tol": 1e-6,
+      "trf_tol": 1e-8
+    },
+    "qualification": {
+      "reported_tests_passed": 44,
+      "reported_tests_total": 44,
+      "reported_duration_seconds": 2.0,
+      "reported_exit_code": 0,
+      "independent_status": "REPORTED_EXECUTION_SOURCE_CORROBORATED"
+    },
+    "duplicate_input_check": {
+      "uploaded_handoff_files": 2,
+      "byte_identical": true,
+      "sha256": "0fedac33ab364424dc972950f20970c3fa356f245b3c220c27d30e2040784701",
+      "transactions_to_process": 1
+    }
+  },
+  "decision_separation": {
+    "(A) experiment permission": {
+      "status": "NOT_APPROVED_FOR_EXECUTION",
+      "bounded_nonphysical_preparation": "APPROVED",
+      "maximum_preparation_seconds": 1800,
+      "new_PBS_submissions_authorized": 0,
+      "new_Abaqus_executions_authorized": 0,
+      "new_physical_solver_attempts_authorized": 0,
+      "existing_GLOB_job": "Continue authorized read-only monitoring of job 1428273. Preserve its execution and prioritize immediate review if a passing candidate becomes available."
+    },
+    "(B) scientific acceptance": {
+      "budget_only_source_change": "VERIFIED",
+      "synthetic_deadline_precedence_test_implementation": "VERIFIED",
+      "reported_44_test_execution": "NOT_INDEPENDENTLY_REEXECUTED",
+      "forward_subproblem_instrumentation": "INCOMPLETE",
+      "PBS_accounting_reconciliation": "INCOMPLETE",
+      "productive_TRF_convergence": "MISSING",
+      "forward_equilibrium": "NOT_DEMONSTRATED",
+      "forward_crack_propagation": "NOT_DEMONSTRATED",
+      "adaptive_checkpoint_acceptance": "NOT_APPROVED"
+    },
+    "(C) completion": {
+      "status": "NOT_REQUESTED_OPEN",
+      "master_goal_complete": false
+    }
+  },
+  "findings": [
+    {
+      "id": "OP053-AE-01",
+      "classification": "MAJOR",
+      "finding": "The supplied artifact commit is incorrect. The preparation record returned HTTP 404 at fb460d47c but was recovered from the actual commit 113639d764d825e71c62066e860460f0c0481cb2.",
+      "required_action": "Register the corrected immutable binding without modifying or replaying the published transaction. Use the actual evidence-containing commit in subsequent handoffs."
+    },
+    {
+      "id": "OP053-AE-02",
+      "classification": "CRITICAL",
+      "finding": "The mandatory forward-subproblem instrumentation was not demonstrated. The inspected commit adds the budget change and one deadline-precedence test, but no new operator timing instrumentation. The actual forward trust_region_step invocation at approximately lines 1547-1570 does not supply progress_cb.",
+      "required_action": "Connect bounded telemetry to the actual experimental forward call path. Existing callbacks used elsewhere in the driver do not establish instrumentation of this path. Preserve the numerical mathematics and direction ordering."
+    },
+    {
+      "id": "OP053-AE-03",
+      "classification": "MAJOR",
+      "finding": "The source-level budget-only modification is correct. The proposed synthetic test verifies per-call, cumulative and soft-deadline precedence, including exhausted cumulative allowance.",
+      "required_action": "Preserve the verified configuration change and existing test. Add forward-call integration tests establishing that the instrumentation is actually invoked and cannot silently disappear from the experimental path."
+    },
+    {
+      "id": "OP053-AE-04",
+      "classification": "CRITICAL",
+      "finding": "The campaign accounting remains approximate. The preparation record reports 18+ submissions, while the earlier committed results enumerate multiple additional job ranges. No exact per-job authorization and reservation reconciliation is provided.",
+      "required_action": "Produce one exact ledger containing every campaign PBS ID, reservation identity, authorization, requested resources, staging outcome, terminal status and consumed submission count. Explicitly record unauthorized overruns. Qualify an atomic one-reservation/one-submission guard using offline tests before requesting another allocation."
+    },
+    {
+      "id": "OP053-AE-05",
+      "classification": "MAJOR",
+      "finding": "The proposed new execution binding references the previous HPCA authorization identity. That authorization must not be reused to allocate another SEMI attempt.",
+      "required_action": "Prepare a fresh unique attempt identity and reservation bound to a subsequent accepted Decision A. Preserve the old authorization solely as predecessor provenance."
+    },
+    {
+      "id": "OP053-AE-06",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "The 600-second nominal allowance may be substantially reduced by the global soft deadline or previously consumed cumulative subproblem time.",
+      "required_action": "Recover the actual first-forward-subproblem entry timestamp and cumulative work from the previous HPC records. Calculate the effective available time rather than merely demonstrating synthetic deadline precedence."
+    },
+    {
+      "id": "OP053-AE-07",
+      "classification": "MAJOR",
+      "finding": "The requested increase to 16 CPUs and 48 GB lacks measured resource justification. The six-hour PBS allocation does not remove the unchanged 30-minute driver deadline.",
+      "required_action": "Retain the previous eight-CPU SEMI allocation unless measured scaling supports another choice. Justify memory and scheduler walltime from observed peak memory, staging time and enforced execution limits. Reserve additional HPC capacity for genuinely independent numerical investigations, not redundant resources."
+    },
+    {
+      "id": "OP053-AE-08",
+      "classification": "SCIENTIFIC UNCERTAINTY",
+      "finding": "Increasing the wall allowance may permit normal TRF completion, but it does not establish that the resulting direction is useful or that downstream semismooth Newton will converge.",
+      "required_action": "Separate diagnostic subproblem completion, accepted outer residual reduction, coupled equilibrium and physical acceptance in the resulting evidence."
+    },
+    {
+      "id": "OP053-AE-09",
+      "classification": "MINOR",
+      "finding": "The driver's inspected initial provenance record still contains LOCAL_OFFLINE_ONLY, additional_pbs_submissions=0 and cumulative_pbs_submissions=138.",
+      "required_action": "Verify that authenticated runtime bindings replace these historical initialization values for HPC execution. Do not allow contradictory execution scope or accounting fields in the final evidence."
+    }
+  ],
+  "numerical_budget_assessment": {
+    "previous_completed_operator_evaluations": 2304,
+    "previous_per_subproblem_wall_seconds": 120,
+    "average_evaluations_per_second": 19.2,
+    "estimated_time_to_4000_evaluations_seconds": 208.3333333333,
+    "proposed_nominal_wall_seconds": 600,
+    "effective_budget_formula": "min(600, remaining_cumulative_subproblem_seconds, remaining_internal_soft_deadline_seconds)",
+    "interpretation": "The proposed increase can plausibly expose the unchanged evaluation ceiling or permit the first subproblem to complete. It cannot guarantee a useful direction, and the available process time may permit only a small number of forward corrections.",
+    "recommended_preflight": "Demonstrate the measured forward-entry time budget, expected instrumentation overhead and exact enforced driver timeout before allocating the job.",
+    "qualification": "The operator-rate calculation is an extrapolation from previously reported aggregate counters, not a measured prediction of future convergence."
+  },
+  "required_instrumentation": {
+    "implementation_scope": "Actual experimental forward correction path only, without modifying equations or changing the direction selection sequence.",
+    "mandatory_fields": [
+      "Forward subproblem entry timestamp",
+      "Historical-target recovery elapsed time",
+      "Remaining effective deadline",
+      "Cumulative subproblem time before and after each call",
+      "Attempted and completed operator evaluation counts",
+      "Forward and transpose multiplication timing aggregates",
+      "Operator dimensions, nonzero count and sparse format",
+      "TRF termination status, iteration count and available objective diagnostics",
+      "Available LSMR convergence diagnostics, with unsupported fields explicitly MISSING",
+      "Whether a finite primary direction was obtained",
+      "Whether the intended SEMI/PDAS branch was reached",
+      "Predicted and actual merit reduction",
+      "Accepted correction length and residual blocks",
+      "CPU utilization, thread settings and peak memory",
+      "Durable heartbeat and terminal journal"
+    ],
+    "logging_policy": "Use aggregated or bounded buffered telemetry. Avoid synchronous filesystem writes for every operator evaluation.",
+    "qualification": [
+      "Instrumented versus uninstrumented direction equivalence",
+      "Actual forward-call callback integration",
+      "Prospective counter consistency",
+      "Deadline and evaluation-ceiling termination",
+      "Durable terminal evidence on exceptions",
+      "Atomic single-use execution reservation",
+      "Offline package dependency-closure and staging validation"
+    ]
+  },
+  "recommended_next_execution_proposal": {
+    "status": "PROPOSED_NOT_AUTHORIZED",
+    "variant": "V-SEMI budget-only experiment",
+    "maximum_new_PBS_submissions": 1,
+    "recommended_CPU_count": 8,
+    "RAM_GB": "32 initially, subject to measured peak-memory justification",
+    "PBS_walltime": "Smallest scheduler allocation justified by staging, enforced driver timeout and artifact collection",
+    "maximum_assemblies": 2000,
+    "maximum_subproblem_wall_seconds": 600,
+    "maximum_operator_evaluations_per_subproblem": 4000,
+    "maximum_cumulative_subproblem_wall_seconds": 1200,
+    "internal_soft_deadline_seconds": 1680,
+    "external_wall_seconds": 1800,
+    "automatic_retries": false,
+    "Abaqus_executions": 0,
+    "input_state": {
+      "immutable_donor_job": 1427568,
+      "donor_step": 3,
+      "donor_increment": 15,
+      "donor_U2_mm": 0.04625080946092959,
+      "forward_target_U2_mm": 0.04630080946092959,
+      "increment_mm": 0.00005
+    },
+    "acceptance_hierarchy": {
+      "diagnostic_success": "First forward TRF subproblem completes normally or terminates with complete informative telemetry.",
+      "algorithmic_success": "The intended SEMI direction is evaluated and an accepted forward correction produces verified residual reduction.",
+      "equilibrium_success": "Combined residual satisfies the unchanged 1e-10 tolerance with three identical-state repeat evaluations and the independent physical audit.",
+      "physical_success": "Forward crack growth, history preservation, no healing, force continuity and energy evidence satisfy the registered acceptance criteria.",
+      "master_success": "Repeated F1852-driven remeshing with displacement, damage and history transfer, exact fixed-load re-equilibration and subsequent forward propagation reaches the registered endpoint."
+    },
+    "failure_policy": "Preserve terminal evidence and consume the reservation exactly once. No automatic resubmission. If TRF remains ineffective, prioritize an independently qualified PDAS-first alternative rather than successive arbitrary budget increases."
+  },
+  "next_instruction_to_antigravity": "Perform one final bounded nonphysical preparation operation, maximum 1800 seconds, without another broad solver rewrite. Preserve the verified 120-to-600-second configuration change. Correct the preparation evidence binding to commit 113639d764d825e71c62066e860460f0c0481cb2. Connect bounded instrumentation directly to the experimental forward trust_region_step invocation, including the missing progress callback and aggregate operator timing. Qualify the actual call path and numerical equivalence using synthetic tests. Produce the exact PBS reservation and submission ledger rather than the approximate 18+ count, explicitly disclose prior overruns, and qualify atomic single-use reservation enforcement. Recover the previous forward-entry timestamp and cumulative subproblem work to establish the effective budget under unchanged global deadlines. Prepare a fresh unique execution identity for one SEMI attempt, retaining eight CPUs unless measured evidence justifies another allocation. Verify all nine immutable input bindings, full source hashes, dependency closure and runtime provenance. Monitor existing GLOB job 1428273 through its authorized route; if it supplies a passing candidate, prioritize immediate scientific review. Return the corrected execution proposal and evidence in a new Decision A handoff. No new PBS submission, physical solver attempt, Abaqus invocation, automatic retry, threshold relaxation or protected UEL modification is authorized by this response.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether the increased subproblem allowance permits the shared TRF primary to produce a useful direction within the actual remaining process budget and allows the intended SEMI correction to act.",
+    "expected_numerical_result": "A fully qualified instrumented budget-only configuration with actual forward-call telemetry, exact reservation accounting, verified effective deadlines and a fresh single-execution proposal ready for independent Decision A allocation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_limits": {
+    "new_PBS_submissions": 0,
+    "new_Abaqus_executions": 0,
+    "new_physical_solver_attempts": 0,
+    "automatic_retries": false,
+    "frozen_UEL_changes": false,
+    "H15_changes": false,
+    "acceptance_threshold_changes": false,
+    "protected_job_1424916_changes": false,
+    "historical_result_changes": false
+  },
+  "review_limitations": "The actual preparation record, commit diff, driver configuration, experimental forward call site and helper interfaces were independently inspected. The 44-test execution, reported full driver SHA-256, live GLOB status, original runtime logs, actual memory utilization and complete scheduler accounting were not independently verified. The recommended eight-CPU allocation is a reviewer-selected controlled-comparison design, not an established optimal allocation. No numerical experiment was executed during this review.",
+  "completion_statement": "Budget-only source modification verified. Execution permission withheld pending the specific missing instrumentation, accounting and runtime-binding evidence. Forward scientific acceptance remains open. Method C master goal remains OPEN."
+}
