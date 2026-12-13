@@ -1,0 +1,517 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-T2-20261213141022",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "rationale": "Accept the T1 numerical qualification under the revised production criteria. The fresh unchanged-state assembly reproduces the successful terminal mechanical residual, constrained phase stationarity and reaction force exactly in the committed numerical record. The separately published accepted history H1 archive has also been independently retrieved, and its complete SHA-256 and byte size verified. The historical transfer receipt corroborates the proposed 23126-element refined Job2 deck identity. Importantly, the actual recovered terminal maximum nodal damage is approximately 0.554177, not 0.469063 as stated in the handoff. The measured damage-envelope branch is therefore eligible under F1852. Authorize one bounded controlled nonmatching-mesh transfer and fixed-load re-equilibration experiment using the historical Job2 receiver, conditional on completing the remaining mandatory static checks within the same operation. This experiment must remain distinct from a newly generated F1852 adaptive mesh.",
+  "review_summary": {
+    "A_T1_terminal_acceptance": {
+      "decision": "APPROVE",
+      "classification": "PASS_T1_NUMERICAL_TERMINAL_QUALIFICATION",
+      "mechanical_residual_kN": 4.1268529392402e-15,
+      "mechanical_gate": "PASS_INCLUDING_1E-12_TARGET",
+      "phase_stationarity_kN_mm": 8.741439827153586e-07,
+      "phase_gate": "PASS_1E-6",
+      "projection_residual": 0.0,
+      "projection_gate": "PASS",
+      "minimum_damage_minus_lower_bound": 0.0,
+      "maximum_damage_minus_upper_bound": -0.44582278652030993,
+      "direct_primal_feasibility_gate": "PASS_REPORTED_TERMINAL_ARRAY_AUDIT",
+      "minimum_damage_change_vs_original_donor": 0.0,
+      "maximum_damage_change_vs_original_donor": 0.08839448251961812,
+      "damage_irreversibility_gate": "PASS_REPORTED",
+      "original_reported_force_kN": 3.928812265396118,
+      "qualified_T1_reaction_kN": 3.9253249042231393,
+      "force_error_percent": -0.08876375192814835,
+      "force_gate": "PROVISIONAL_PASS_WITHIN_5_PERCENT",
+      "accepted_history_status": "H1_ARCHIVE_AUTHENTICATED",
+      "original_maximum_nodal_damage": 0.46906256675720215,
+      "terminal_maximum_physical_nodal_damage": 0.5541772134796901,
+      "energy_relaxation_change_kN_mm": -5.495503898347853e-06,
+      "energy_status": "CONSISTENT_REPORTED_RELAXATION_TREND",
+      "qualification": "Accept the reconstructed Python checkpoint as numerically equilibrated. Exact native Abaqus restart equivalence and full original ODB provenance remain unverified.",
+      "instruction": "Do not repeat T1 nonlinear recovery or pursue stricter phase-field residuals."
+    },
+    "B_T2_execution_authorization": {
+      "decision": "APPROVE",
+      "selected_operation": "CASE3_T2_HISTORICAL_JOB2_NONMATCHING_TRANSFER_AND_FIXED_LOAD_RECOVERY_V1",
+      "authorization_status": "CONDITIONAL_ON_FAIL_CLOSED_STATIC_PREFLIGHT",
+      "receiver": "Historical refined Job2 physical discretization extracted from its authenticated layered input deck.",
+      "receiver_elements": 23126,
+      "receiver_physical_nodes": 23046,
+      "receiver_total_nodes_including_rp": 23047,
+      "receiver_quad_elements": 22511,
+      "receiver_tri_elements": 615,
+      "receiver_gp_count": 90659,
+      "transfer_execution_authorized": true,
+      "fixed_load_equilibrium_authorized": true,
+      "new_mesh_generation_authorized": false,
+      "new_F1852_remeshing_claim_authorized": false,
+      "additional_preparation_only_review_required_if_preflight_passes": false,
+      "primary_force_reference_kN": 3.9253249042231393,
+      "secondary_historical_force_reference_kN": 3.928812265396118,
+      "force_acceptance_maximum_absolute_percent": 5.0,
+      "transfer_operator_selection": {
+        "displacement": "HOST_ELEMENT_SHAPE_FUNCTION_INTERPOLATION",
+        "damage": "HOST_ELEMENT_SHAPE_FUNCTION_INTERPOLATION_WITH_PHYSICAL_BOUNDS",
+        "history": "HOST_NEAREST_GP_WITH_NONNEGATIVE_IRREVERSIBILITY",
+        "qualification": "Use the existing qualified seam-guarded host-nearest GP implementation as the explicitly selected diagnostic history operator. The historical Job2 receipt instead records isoparametric_gp_transfer.py with convex_clamp. Do not claim that host-nearest exactly reproduces that historical transfer operator.",
+        "automatic_operator_fallback": false
+      },
+      "scientific_purpose": "Isolate the effect of nonmatching discretization and state/history transfer after establishing an equilibrated identical-mesh donor."
+    },
+    "C_F1852_and_historical_causality": {
+      "decision": "APPROVE",
+      "F1852_damage_core_threshold": 0.5,
+      "actual_terminal_damage_maximum": 0.5541772134796901,
+      "eligible_driver": "CONSTRUCTED_DAMAGE_ENVELOPE",
+      "native_MISESERI_required_for_current_branch": false,
+      "historical_receiver_is_new_measured_F1852_mesh": false,
+      "historical_cycle1_causal_closure": false,
+      "historical_cycle22_causal_closure": false,
+      "T3_status": "BLOCKED_PENDING_INDEPENDENT_T2_ACCEPTANCE",
+      "master_goal_status": "OPEN",
+      "interpretation": "The terminal donor now crosses the registered 0.5 damage threshold. This enables subsequent measured damage-envelope adaptation, but it does not retroactively qualify the historical Job2 mesh as a newly measured F1852 result. The currently authorized T2 experiment is a controlled nonmatching-mesh test. Actual measured adaptive remeshing and forward crack propagation remain distinct subsequent stages."
+    }
+  },
+  "evidence": [
+    {
+      "id": "T2-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "commit": "5c00588cb93c88261caf77136aabb6bd735637b4",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/5c00588cb93c88261caf77136aabb6bd735637b4",
+      "finding": "The qualification commit exists and contains the qualification source, qualification JSON, accepted H1 archive and preceding bridge review archives."
+    },
+    {
+      "id": "T2-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/case3_t1_terminal_qualification.json",
+      "git_blob_sha": "44df5310cb3d99595096aa7b0c87db0162bf23b8",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/5c00588cb93c88261caf77136aabb6bd735637b4/results/validation/case3_t1_terminal_qualification.json",
+      "finding": "The committed qualification record reproduces the preceding terminal residuals and force exactly, reports direct primal feasibility and records one verification assembly with zero solves.",
+      "reported_accounting": {
+        "global_assemblies": 1,
+        "linear_solves": 0,
+        "elapsed_seconds": 0.763626599975396
+      },
+      "qualification": "The numerical record was independently inspected; the reviewer did not independently rerun the finite-element assembly."
+    },
+    {
+      "id": "T2-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/case3_t1_terminal_H1.npz",
+      "git_blob_sha": "35541238bc9eaa2d2748c845c381a43081b57359",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/5c00588cb93c88261caf77136aabb6bd735637b4/results/validation/case3_t1_terminal_H1.npz",
+      "independently_calculated_sha256": "8D4D753A1C79D27BADE42974C7DC6E1D8DA2D86EC0B8F31DFF1CED436A662683",
+      "independently_verified_bytes": 176308,
+      "matches_reported_hash": true,
+      "archive_members": [
+        "hq1.npy",
+        "ht1.npy",
+        "hq0.npy",
+        "ht0.npy"
+      ],
+      "finding": "The H1 archive has been independently retrieved in binary representation and its complete SHA-256, byte size and archive member names verified.",
+      "qualification": "The individual compressed NumPy arrays were not independently decoded by the reviewer."
+    },
+    {
+      "id": "T2-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_terminal_qualification.py",
+      "git_blob_sha": "d89ff843e37339f2f638f53f1c09697feb00db03",
+      "finding": "The qualification implementation explicitly calculates the positive driving energy at each quadrilateral and triangular integration point and publishes H1=max(H0,psi_plus) separately.",
+      "reported_maximum_history_increments": {
+        "quadrilateral": 0.001306482159111744,
+        "triangular": 0.00013078759928467337
+      },
+      "consequence": "Using H0 instead of H1 in subsequent continuation would discard actual accepted history growth. T2 must use H1."
+    },
+    {
+      "id": "T2-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "severity": "AUDIT_SIGN_ERROR",
+      "finding": "The qualification implementation reports lam_sign_lower_viol as max(max(-lambda,0)) at lower-bound nodes. It reports lam_sign_upper_viol as max(max(lambda,0)) at upper-bound nodes.",
+      "mathematical_error": "Both sign-violation expressions are reversed for the registered stationarity Rd+lambda=0 and z=d+lambda convention.",
+      "correct_lower_bound_sign_violation": "max(max(lambda_lower,0))",
+      "correct_upper_bound_sign_violation": "max(max(-lambda_upper,0))",
+      "reported_incorrect_lower_bound_violation": 0.0001619705836894586,
+      "disposition": "This reported quantity measures admissible negative lower-bound multipliers rather than actual lower-bound sign violations. Correct the audit from the authenticated terminal arrays before transfer. Do not treat the reported value as evidence that the actual multiplier state is invalid."
+    },
+    {
+      "id": "T2-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The terminal qualification JSON reports max(d-1)=-0.44582278652030993. Therefore the maximum physical phase damage is 1-0.44582278652030993=0.5541772134796901.",
+      "consequence": "The handoff's 0.469 maximum damage refers to the original historical donor, not the accepted terminal state. The accepted donor satisfies dmax>=0.5."
+    },
+    {
+      "id": "T2-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/remeshing/generalized_2d_adaptive_framework_driver_selection_f1852.py",
+      "git_blob_sha": "1d3b54a48328c3108263ca43c5d5991932cf8b6c",
+      "finding": "The registered driver source defines D_CORE=0.5 and selects CONSTRUCTED_DAMAGE_ENVELOPE when measured maximum damage is at least the threshold.",
+      "interpretation": "The actual accepted T1 terminal damage makes the measured damage-envelope branch eligible. There is no need to manufacture MISESERI evidence to enable this branch."
+    },
+    {
+      "id": "T2-E08",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_TRANSFER_RECEIPT.json",
+      "git_blob_sha": "ee280145fa8338590fb4278473a5b4472759fab9",
+      "finding": "The historical receipt explicitly records the assembled Job2 deck SHA-256 as 612AFE2A96D74F5B9D7485AEAEBDB13868DD4131810C8B27F5A51EE26B60F484.",
+      "reported_receiver": {
+        "physical_elements": 23126,
+        "physical_nodes": 23046,
+        "quadrilaterals": 22511,
+        "triangles": 615,
+        "layered_elements": 69378,
+        "rp_node": 999999
+      },
+      "consequence": "The latest locally reported Job2 deck hash agrees with the historical receipt's assembled-deck hash. The receiver can be identified through that authenticated assembled deck without requiring the overwritten physical mesh file."
+    },
+    {
+      "id": "T2-E09",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_REFINED_JOB2.inp",
+      "git_blob_sha": "baee2d1dd236fa48ce22044d5323b4652b67114b",
+      "reported_full_deck_sha256": "612AFE2A96D74F5B9D7485AEAEBDB13868DD4131810C8B27F5A51EE26B60F484",
+      "reported_bytes": 10198549,
+      "finding": "The committed deck header independently corroborates the 23126-element receiver, physical node numbering and three-layer formulation.",
+      "qualification": "The full 10 MB deck was not independently hashed or completely parsed during this review. Its full hash and element-by-element connectivity must be validated locally before transfer."
+    },
+    {
+      "id": "T2-E10",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The historical receipt identifies the original physical mesh hash as 25661F0E2D8CB31A5B9B30AE50427A3C64317362F444FD3408658D0AF597D90E. The currently committed physical file instead has independently verified SHA-256 E16BEDDE15EFB4E29D24B7417515FB0E7E0FA967103FEB1A60144595260DBDC4 and 7172 elements.",
+      "disposition": "Do not use the 7172-element mesh. Extract a separately identified physical receiver from the authenticated historical assembled Job2 deck. Do not assign the historical physical-file hash to this derivative."
+    },
+    {
+      "id": "T2-E11",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/state_transfer/isoparametric_gp_transfer.py",
+      "git_blob_sha": "80ac806ab5f76b8fe67d0911faeac0e8addff75d",
+      "finding": "The historical receipt names isoparametric_gp_transfer.py with convex_clamp. The inspected module implements GP interpolation, limiter handling, triangle host searches and exceptional fallback mappings.",
+      "qualification": "This is not identical to the proposed HOST_NEAREST_GP history rule. The current T2 experiment shall use one explicitly identified and qualified host-nearest history implementation, without silently switching operators."
+    },
+    {
+      "id": "T2-E12",
+      "status": "DIRECTLY_VERIFIED",
+      "finding": "The qualification source still lacks full commit-pinned donor authentication, complete terminal array-label comparisons, a hard external walltime watchdog and explicit numerical threadpool verification.",
+      "disposition": "Correct these remaining execution safeguards inside T2 static preflight. Do not repeat T1 nonlinear recovery."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-T2-01",
+      "severity": "BLOCKING_BEFORE_TRANSFER",
+      "issue": "Full Job2 deck identity and layered physical connectivity have not yet been independently established.",
+      "resolution": "Verify the complete assembled-deck SHA-256 against the historical receipt, all physical connectivity, three-layer element offsets, node identities, material properties, notch/slit geometry and boundary conditions. Extract and hash a separately named physical mesh derivative."
+    },
+    {
+      "id": "GAP-T2-02",
+      "severity": "BLOCKING_BEFORE_TRANSFER",
+      "issue": "The terminal multiplier sign audit uses reversed sign-violation definitions.",
+      "resolution": "Correct the audit using the authenticated terminal arrays and registered multiplier convention. Verify multiplier signs, complementarity and direct primal feasibility. No T1 solve is authorized for this correction."
+    },
+    {
+      "id": "GAP-T2-03",
+      "severity": "BLOCKING_BEFORE_TRANSFER",
+      "issue": "The individual accepted H1 and original H0 arrays have not been independently compared pointwise.",
+      "resolution": "Verify archive identities, shapes, labels, finite values, original donor H0 equality and pointwise H1>=H0. Authenticate the associated displacement and damage fields."
+    },
+    {
+      "id": "GAP-T2-04",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "The handoff conflates original donor maximum damage 0.469063 with accepted terminal damage 0.554177.",
+      "resolution": "Calculate maximum damage from the actual physical terminal phase nodes. Publish the correct F1852 branch eligibility. Do not substitute historical donor fields."
+    },
+    {
+      "id": "GAP-T2-05",
+      "severity": "BLOCKING_BEFORE_TRANSFER",
+      "issue": "Historical receipt and currently proposed history-transfer operators are different.",
+      "resolution": "Pin the exact existing qualified HOST_NEAREST_GP implementation and its source hashes. Verify constant-field preservation, valid host association, slit isolation, nonnegative history and the corrected triangular single-GP treatment. Abort if these checks cannot be established."
+    },
+    {
+      "id": "GAP-T2-06",
+      "severity": "LIMITATION_FOR_FULL_ORIGINAL_SOLVER_EQUIVALENCE",
+      "issue": "Original same-frame Abaqus ODB force, original energy output and nodal extraction branch remain incomplete.",
+      "resolution": "Retain the corroborated historical force as a secondary comparison. Use the qualified T1 reaction as the primary reference for the actual T1-to-T2 transition. Do not claim exact native Abaqus restart equivalence."
+    },
+    {
+      "id": "GAP-T2-07",
+      "severity": "BLOCKING_BEFORE_NUMERICAL_RECOVERY",
+      "issue": "The direct-Kdd implementation still contains trial clipping, incomplete prospective accounting and incomplete active-set safeguards.",
+      "resolution": "Preserve the successful anchored quadratic formulation and fresh multiplier refresh. Enforce feasible active-set steps, direct KKT verification, finite values, prospective counters, hard deadlines and explicit stagnation/cycling termination."
+    }
+  ],
+  "authorized_operation": {
+    "name": "CASE3_T2_HISTORICAL_JOB2_NONMATCHING_TRANSFER_AND_FIXED_LOAD_RECOVERY_V1",
+    "status": "AUTHORIZED_CONDITIONAL_ON_STATIC_PREFLIGHT",
+    "location": "Local PC only",
+    "attempts": 1,
+    "maximum_total_walltime_seconds": 1800,
+    "maximum_total_global_assemblies": 160,
+    "maximum_outer_mechanical_phase_sweeps": 30,
+    "maximum_total_phase_active_set_iterations": 250,
+    "maximum_total_numerical_linear_solves": 300,
+    "maximum_phase_line_search_trials_per_iteration": 10,
+    "maximum_total_phase_line_search_trials": 300,
+    "maximum_nonmatching_state_transfers": 1,
+    "maximum_worker_processes": 1,
+    "maximum_numerical_threads": 1,
+    "maximum_new_mesh_generations": 0,
+    "maximum_abaqus_runs": 0,
+    "maximum_pbs_submissions": 0,
+    "maximum_forward_increments": 0,
+    "maximum_remote_odb_recovery_transfers": 0,
+    "automatic_retry": false,
+    "immutable_inputs": {
+      "accepted_T1_state": {
+        "commit": "c243baeea5677f6f6046ca61131248dc6f6a5850",
+        "path": "results/validation/case3_t1_direct_kdd_state.npz",
+        "sha256": "26EACC76EE50EB338D4A2BD438241B4DC7F03901A5BA7EACBF63D36837B4EC03",
+        "bytes": 243340
+      },
+      "accepted_T1_history": {
+        "commit": "5c00588cb93c88261caf77136aabb6bd735637b4",
+        "path": "results/validation/case3_t1_terminal_H1.npz",
+        "sha256": "8D4D753A1C79D27BADE42974C7DC6E1D8DA2D86EC0B8F31DFF1CED436A662683",
+        "bytes": 176308,
+        "required_history_members": [
+          "hq1",
+          "ht1"
+        ]
+      },
+      "original_donor": {
+        "commit": "6f902441a59ed202fc74cd9288654ba15ed17a9b",
+        "path": "models/pandey_kumar_mode1/290_method_c_case3/donor_case3_step1_state.json",
+        "sha256": "299EAB98F6881E8694C0F7231A0E42E8606D7E9899BCDF96CCFE130E15CC3050"
+      },
+      "receiver_assembled_deck": {
+        "commit": "5c00588cb93c88261caf77136aabb6bd735637b4",
+        "path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_REFINED_JOB2.inp",
+        "required_sha256": "612AFE2A96D74F5B9D7485AEAEBDB13868DD4131810C8B27F5A51EE26B60F484",
+        "expected_bytes": 10198549,
+        "physical_elements": 23126,
+        "physical_nodes": 23046,
+        "reference_point_node": 999999,
+        "quadrilaterals": 22511,
+        "triangles": 615,
+        "receiver_gauss_points": 90659
+      },
+      "material": {
+        "length_scale_mm": 0.285,
+        "fracture_energy_kN_per_mm": 0.00228,
+        "youngs_modulus_kN_per_mm2": 210.0,
+        "poissons_ratio": 0.3,
+        "residual_stiffness": 1e-07,
+        "thickness_mm": 1.0
+      },
+      "prescribed_displacement_mm": 0.05,
+      "primary_reference_force_kN": 3.9253249042231393,
+      "secondary_reference_force_kN": 3.928812265396118
+    },
+    "execution_sequence": [
+      {
+        "stage": "T2_0_FAIL_CLOSED_PREFLIGHT",
+        "requirements": [
+          "Authenticate all immutable donor and receiver inputs before transfer.",
+          "Load NPZ archives with allow_pickle=False and verify complete label correspondence, expected array dimensions and finite values.",
+          "Compare original donor H0 and damage arrays against the stored T1 historical lower bound and history floor.",
+          "Verify accepted H1 against H0 pointwise and authenticate its association with the terminal displacement field.",
+          "Correct the reversed multiplier-sign audit and verify actual lower-bound, upper-bound and interior multiplier consistency.",
+          "Confirm physical terminal maximum damage approximately 0.5541772134796901 and record measured F1852 damage-envelope eligibility.",
+          "Verify exact full Job2 deck SHA-256 and byte size.",
+          "Verify physical element connectivity and all three layers' correspondence by element ID and node connectivity, not just aggregate counts.",
+          "Extract a separately named physical receiver derivative. Preserve its lineage, hash and exact physical connectivity.",
+          "Verify original notch and slit geometry, upper-hole and lower-hole boundaries, RP constraints, material constants and section thickness.",
+          "Audit all receiver element Jacobians and mesh quality. Report process-zone resolution and maximum aspect ratio.",
+          "Identify and authenticate the exact qualified host-element nodal transfer and HOST_NEAREST_GP history-transfer implementation.",
+          "Verify correct triangular one-point history handling without dividing the stored integration-point history by three.",
+          "Perform small synthetic constant-field and seam-isolation regression checks. Count any numerical linear solves against the operation budget.",
+          "Enforce explicit single-thread settings, a hard total walltime deadline and prospective resource accounting.",
+          "Abort before transfer if any mandatory input or operator authentication requirement remains unresolved."
+        ]
+      },
+      {
+        "stage": "T2_1_ONE_NONMATCHING_STATE_TRANSFER",
+        "requirements": [
+          "Perform exactly one donor-to-receiver state transfer.",
+          "Transfer the accepted T1 terminal displacement and damage, not the original nonequilibrated historical donor.",
+          "Use accepted terminal H1 as the donor history field.",
+          "Use qualified host-element shape-function interpolation for nodal fields and the selected qualified HOST_NEAREST_GP method for history.",
+          "Use donor element host containment with explicit notch/slit flank isolation.",
+          "Handle boundary tolerance cases using a predeclared geometric tolerance and report every exceptional mapping.",
+          "Do not silently use nearest-node displacement or damage substitution for an unlocated host element.",
+          "Do not extrapolate across the notch or slit, into a hole or outside the physical donor domain.",
+          "Do not silently initialize missing history to zero.",
+          "Assign the transferred accepted damage as the receiver damage lower bound.",
+          "Assign the transferred accepted H1 as the immutable receiver committed-history floor.",
+          "Verify all 23046 physical receiver nodes and all 90659 receiver integration points are accounted for.",
+          "Handle RP 999999 separately from the physical nodal transfer.",
+          "Preserve exact donor fields at geometrically coincident nodes where topology and slit-side identity agree.",
+          "Publish donor-host element associations, interpolation coordinates, GP source associations and transferred-state hashes.",
+          "Compare transferred fields against donor field evaluations at receiver locations, including interpolation error, peak damage changes and history distribution changes.",
+          "Report common-coordinate and donor-side damage fidelity checks. Do not claim that nodal receiver bounds alone prove complete continuum-field irreversibility across two nonmatching meshes."
+        ]
+      },
+      {
+        "stage": "T2_2_INITIAL_TRANSFERRED_STATE_DIAGNOSTICS",
+        "requirements": [
+          "Evaluate the receiver state before equilibrium recovery.",
+          "Use the same H15 history convention and material model as qualified T1.",
+          "Report initial mechanical residual, raw phase gradient, constrained stationarity, projection and direct feasibility separately.",
+          "Calculate the correctly condensed generalized RP reaction.",
+          "Report force change relative to both the accepted T1 force and the original historical donor force.",
+          "Compute transferred-state elastic energy, fracture energy and total internal energy.",
+          "Distinguish spatial-discretization and representation transfer energy changes from subsequent physical relaxation energy changes.",
+          "Do not treat initial mechanical or phase residual failure alone as a terminal failure, provided the fields and constraints are valid."
+        ]
+      },
+      {
+        "stage": "T2_3_FIXED_DAMAGE_MECHANICAL_RECOVERY",
+        "requirements": [
+          "Restore mechanical equilibrium using the existing Kuu block at unchanged transferred damage.",
+          "Keep the prescribed displacement exactly 0.05 mm.",
+          "Preserve receiver committed-history and damage lower-bound arrays.",
+          "Record the before/after residual, generalized reaction and energy components.",
+          "Perform a fresh same-state assembly after mechanical equilibration.",
+          "Use the mechanically equilibrated transferred state as the predictor for phase recovery.",
+          "Do not constrain the reaction or modify loading to force acceptance."
+        ]
+      },
+      {
+        "stage": "T2_4_DIRECT_KDD_STAGGERED_RECOVERY",
+        "requirements": [
+          "Reuse the successful T1 direct sparse Kdd constrained quadratic recovery strategy.",
+          "At every fixed-displacement phase subproblem, freeze d_anchor, g_anchor and Kdd.",
+          "Use q(s)=0.5*s^T*Kdd*s+g_anchor^T*s and g(s)=g_anchor+Kdd*s.",
+          "Verify finite symmetric phase Hessian and appropriate positive-definiteness from the model structure.",
+          "Use direct sparse reduced active-set solves including active/free coupling contributions.",
+          "Use feasible step lengths and actual bound activation rather than arbitrary clipping of infeasible trial directions.",
+          "Reconstruct multipliers using the current raw phase gradient and correct lower/upper-bound signs.",
+          "Verify the actual assembled phase gradient against the frozen quadratic prediction.",
+          "Restore mechanical equilibrium following accepted damage evolution.",
+          "Refresh the raw phase gradient with a fresh assembly after each mechanical update before reconstructing multipliers.",
+          "Maintain the original transferred damage and history floors throughout all nonlinear iterations.",
+          "Stop at the first state satisfying simultaneous mechanical, constrained phase, projection and direct feasibility criteria.",
+          "Do not pursue strict 1e-10 phase stationarity.",
+          "Record every accepted outer sweep, active-set change, force, residual block, damage increment, history change, energy component and computational cost."
+        ]
+      },
+      {
+        "stage": "T2_5_TERMINAL_VERIFICATION_AND_PUBLICATION",
+        "requirements": [
+          "Perform a counted fresh terminal global assembly using the exact accepted terminal fields.",
+          "Verify mechanical residual, constrained phase stationarity, projection residual and direct primal feasibility independently.",
+          "Report lower-bound and upper-bound multiplier sign violations with the corrected definitions.",
+          "Report complementarity and raw phase gradient separately.",
+          "Verify force continuity relative to the accepted T1 reference and report the secondary historical comparison.",
+          "Report upper-hole/lower-hole force balance and original prescribed boundary-condition errors.",
+          "Verify pointwise receiver damage relative to the transferred accepted donor lower bound.",
+          "Repeat cross-mesh damage fidelity comparisons at physically comparable locations.",
+          "Verify the receiver committed-history floor has remained unchanged.",
+          "Compute actual accepted receiver terminal history as the pointwise maximum of transferred H1 and terminal positive driving energy.",
+          "Publish this accepted receiver history separately from the immutable floor.",
+          "Report total damage change, maximum damage, crack-region location and any observed spurious damage localization.",
+          "Publish transfer and equilibrium-recovery energy ledgers separately, including zero incremental work during the fixed-load hold.",
+          "Publish authenticated donor, transferred-state and terminal-state artifacts, complete hashes, mapping audits and mesh/damage visualizations.",
+          "Record actual walltime, CPU time, memory usage, assembly count, numerical solves and active-set iterations.",
+          "Dispatch one guarded independent review for T2 acceptance and subsequent measured F1852 or forward-propagation direction."
+        ]
+      }
+    ],
+    "terminal_acceptance": {
+      "mechanical_residual_maximum_kN": 1e-10,
+      "mechanical_residual_target_kN": 1e-12,
+      "phase_constrained_stationarity_maximum_kN_mm": 1e-06,
+      "projection_maximum": 1e-07,
+      "direct_primal_feasibility_maximum": 1e-07,
+      "minimum_signed_nodal_damage_change_allowed": -1e-07,
+      "primary_force_reference_kN": 3.9253249042231393,
+      "primary_force_lower_bound_kN_approx": 3.729058658,
+      "primary_force_upper_bound_kN_approx": 4.121591149,
+      "secondary_historical_force_reference_kN": 3.928812265396118,
+      "secondary_force_lower_bound_kN_approx": 3.732371652,
+      "secondary_force_upper_bound_kN_approx": 4.125252879,
+      "force_gate_maximum_absolute_percent": 5.0,
+      "force_gate_rule": "Require the primary transition force gate and report the secondary historical gate. If either fails, preserve the explicit classification and do not proceed automatically.",
+      "transfer_coverage": "Complete valid association of physical nodes and integration points with no unresolved missing fields or cross-slit leakage.",
+      "damage_irreversibility": "No receiver nodal healing beyond 1e-7 relative to transferred accepted donor damage, with additional independently reported cross-mesh fidelity checks.",
+      "history_preservation": "No mutation of the committed receiver floor and no unexplained pointwise reduction of accepted terminal history relative to that floor.",
+      "energy_initialization_rule": "Report relative changes in elastic, fracture and total internal energies during transfer against accepted T1 energy. Retain the previous provisional 1 percent initialization-energy ceiling as a diagnostic screening criterion, not a universal proof of physical correctness.",
+      "energy_relaxation_rule": "Report actual fixed-load energy changes and applicable history-driven dissipation separately. Hold work is zero. Any unexplained artificial energy increase or incomplete essential energy audit blocks full physical acceptance.",
+      "combined_residual": "Diagnostic only; mechanical and phase residual blocks have different physical units.",
+      "measured_adaptation_status": "A successful controlled historical receiver test does not constitute a newly generated measured F1852 remesh."
+    },
+    "stop_rules": [
+      "Stop before transfer if immutable input authentication, receiver connectivity, GP correspondence, boundary conditions or qualified transfer operator checks fail.",
+      "Stop if any receiver node or integration point has unresolved donor-host association, invalid field values or cross-slit contamination.",
+      "Stop on nonfinite quantities, invalid Hessian, unqualified active-set failure, state mutation or budget exhaustion.",
+      "Count all numerical solves prospectively, including synthetic regression tests, failed solves and mechanical recovery.",
+      "Count every global assembly, including initial diagnostics, rejected trial evaluations and terminal verification.",
+      "Never exceed 160 global assemblies or 300 numerical linear solves.",
+      "Reserve sufficient budget for fresh terminal verification.",
+      "Use a hard total 1800-second operation deadline.",
+      "Do not change material parameters, physical damage bounds, original load, acceptance thresholds or registered history equations.",
+      "Do not substitute the 7172-element receiver or another unreviewed mesh.",
+      "Do not silently switch between HOST_NEAREST_GP and convex_clamp history operators.",
+      "Do not automatically retry with a different operator, mesh or solver.",
+      "Do not run Abaqus, PBS, mesh generation, remote ODB recovery or forward propagation."
+    ],
+    "terminal_classifications": [
+      "PASS_T2_CONTROLLED_NONMATCHING_NUMERICAL_RECOVERY_CANDIDATE",
+      "PASS_T2_NUMERICAL_RECOVERY_PENDING_PHYSICAL_PROVENANCE",
+      "FAIL_T2_DONOR_AUTHENTICATION",
+      "FAIL_T2_RECEIVER_AUTHENTICATION",
+      "FAIL_T2_GP_CORRESPONDENCE",
+      "FAIL_T2_TRANSFER_OPERATOR_QUALIFICATION",
+      "FAIL_T2_TRANSFER_COVERAGE",
+      "FAIL_T2_SLIT_ISOLATION",
+      "FAIL_T2_TRANSFER_FIELD_FIDELITY",
+      "FAIL_T2_MESH_QUALITY",
+      "FAIL_T2_MECHANICAL_RESIDUAL",
+      "FAIL_T2_PHASE_STATIONARITY",
+      "FAIL_T2_PROJECTION",
+      "FAIL_T2_DIRECT_FEASIBILITY",
+      "FAIL_T2_FORCE_CONTINUITY",
+      "FAIL_T2_DAMAGE_IRREVERSIBILITY",
+      "FAIL_T2_HISTORY_PRESERVATION",
+      "FAIL_T2_ENERGY_AUDIT",
+      "FAIL_T2_ACTIVE_SET_STAGNATION",
+      "FAIL_T2_STATE_INTEGRITY",
+      "FAIL_T2_EXECUTION_BUDGET"
+    ]
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with exactly one CASE3_T2_HISTORICAL_JOB2_NONMATCHING_TRANSFER_AND_FIXED_LOAD_RECOVERY_V1 local Python operation. Maximum total duration 1800 seconds, 160 global assemblies, 30 outer mechanical-phase sweeps, 250 total phase active-set iterations, 300 numerical linear solves, 10 phase line-search trials per iteration, 300 total line-search trials, one worker and one numerical thread. Exactly one nonmatching state transfer is permitted. Zero PBS, zero Abaqus, zero new mesh generation, zero remote ODB recovery and zero forward increments. T1 numerical convergence is accepted; do not rerun T1 nonlinear recovery. Authenticate the independently verified terminal NPZ and accepted H1 archive. Correct the terminal multiplier-sign audit before transfer: the previous lower-bound sign-violation expression is reversed. Verify original donor-array correspondence, H1 preservation, actual boundary constraints and accepted terminal damage. The actual terminal maximum physical nodal damage is 0.5541772134796901, not the historical 0.469063. The F1852 damage-envelope branch is therefore eligible. Authenticate the complete historical refined Job2 assembled deck against SHA-256 612AFE2A96D74F5B9D7485AEAEBDB13868DD4131810C8B27F5A51EE26B60F484 and extract its 23126-element physical discretization with separately recorded identity and lineage. Do not use the overwritten 7172-element physical mesh. Complete all static checks within this same operation and proceed directly if they pass. Transfer accepted T1 terminal u, d and H1 using qualified seam-guarded host-element nodal interpolation and the explicitly selected qualified HOST_NEAREST_GP history operator. The historical receipt instead used convex_clamp; preserve that distinction. Verify all 23046 receiver physical nodes and 90659 GP mappings, notch/slit isolation, correct triangular history treatment and pointwise field preservation. Perform initial transferred-state diagnostics, fixed-damage mechanical recovery and direct-Kdd constrained staggered recovery at unchanged U2=0.05 mm. Require mechanical residual <=1e-10 kN, phase stationarity <=1e-6 kN mm, projection and direct feasibility <=1e-7, no healing beyond 1e-7 and immutable committed-history preservation. Use the accepted T1 force 3.9253249042231393 kN as the primary +/-5 percent transition reference and retain the original 3.928812265396118 kN comparison. Complete transfer-versus-relaxation energy audits, publish actual terminal state and accepted history, and provide one complete commit-pinned evidence package with mesh/damage visualizations. If any static or numerical gate fails, preserve its precise classification without retrying. Submit one independent review through the mandatory publisher. Do not execute T3 automatically. This is a controlled historical receiver test, not a newly generated F1852 adaptive-remeshing result. Keep Method A, B7, OP053, V3.6, frozen UEL assets and protected job 1424916 untouched. Historical Cycle-1 and Cycle-22 causal closure remains separate. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether the qualified T1 equilibrium state can be transferred to the authenticated nonmatching 23126-element historical Job2 receiver and recover simultaneous mechanical and constrained phase-field equilibrium at unchanged load without unacceptable reaction-force discontinuity, damage healing or history loss.",
+    "expected_numerical_result": "One bounded controlled nonmatching-mesh transfer and fixed-load recovery result with authenticated mesh and state lineage, full transfer mapping coverage, separate residual blocks, reaction continuity within five percent, pointwise damage and history audits, energy consistency and retrievable terminal artifacts, or an exact preserved failure classification.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "reviewer_disclosures": [
+    "The qualification commit, numerical JSON, qualification source, historical transfer receipt, refined deck header, F1852 driver source and historical interpolation module were independently inspected.",
+    "The accepted H1 NPZ was independently retrieved and its complete SHA-256, byte size and archive member names were verified.",
+    "The individual compressed NumPy arrays were not independently decoded during this review.",
+    "The full 10 MB refined Job2 deck hash was corroborated against the historical receipt and latest qualification record but was not independently recalculated by the reviewer.",
+    "The reviewer independently identified the reversed multiplier-sign audit and the incorrect maximum-damage value in the handoff.",
+    "The actual terminal damage maximum of 0.5541772134796901 follows directly from the recorded physical damage upper-bound audit.",
+    "The reviewer selected HOST_NEAREST_GP as the single diagnostic history-transfer operator, as proposed in the handoff. This differs from the original historical receipt's convex_clamp operator and therefore does not exactly reproduce that historical transfer experiment.",
+    "The reviewer conditionally authorized transfer and equilibrium execution within one operation to avoid another unnecessary preparation-only cycle.",
+    "The 1800-second, 160-assembly and 300-linear-solve limits are finite experimental authorization bounds, not runtime predictions or convergence guarantees.",
+    "The original Abaqus ODB, exact original extraction branch and complete original energy provenance remain unverified.",
+    "No new numerical assembly, linear solve, state transfer, mesh generation, Abaqus execution or PBS submission was performed by the reviewer.",
+    "T1 simultaneous numerical convergence is accepted. T2 is the first actual nonmatching-mesh test of this newly qualified checkpoint.",
+    "A successful T2 would be a major step toward Method C, but would not alone demonstrate forward crack propagation, multiple measured adaptive cycles or historical force-discontinuity causality."
+  ]
+}
