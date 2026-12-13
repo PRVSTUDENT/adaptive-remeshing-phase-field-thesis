@@ -1,0 +1,418 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-T1R3-20261213135504",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "rationale": "The fixed-damage mechanical recovery is a significant positive result: mechanical equilibrium reaches 4.726470950733308e-15 kN while the correctly condensed reaction differs from the reported original donor reaction by only +0.094339 percent. Independent source inspection, however, reveals that the failed coupled attempt did not actually enable the available PDAS direction, true directional descent safeguard or qualified Armijo implementation. Therefore FAIL_NO_DESCENT does not establish that the phase-field problem itself cannot converge. The next operation shall use a deterministic KKT-compatible multiplier initialization followed, only if necessary, by a bound-constrained fixed-displacement phase-block recovery and alternating mechanical equilibration. This exploits the convex quadratic structure of the phase subproblem at fixed displacement and immutable history floor, rather than repeating the failed generic TRF strategy.",
+  "review_summary": {
+    "A_scientific_result_assessment": {
+      "decision": "APPROVE",
+      "accepted_classification": "PARTIAL_T1_MECHANICAL_RECOVERY_PASS_COUPLED_PHASE_RECOVERY_FAIL",
+      "initial_mechanical_residual_kN": 0.007279222689908866,
+      "recovered_mechanical_residual_kN": 4.726470950733308e-15,
+      "mechanical_gate": "PASS_INCLUDING_1E-12_TARGET",
+      "initial_condensed_force_kN": 3.9450749168100914,
+      "recovered_condensed_force_kN": 3.932518662214381,
+      "reported_original_donor_force_kN": 3.928812265396118,
+      "recovered_force_error_percent": 0.0943388629410423,
+      "force_gate": "PROVISIONAL_PASS_WITHIN_5_PERCENT",
+      "phase_stationarity_kN_mm": 0.0003337814371476161,
+      "phase_gate": "FAIL_FOR_CURRENT_ZERO_MULTIPLIER_STATE",
+      "projection_residual": 0.0,
+      "projection_gate": "PASS",
+      "direct_primal_feasibility_gate": "NOT_FULLY_AUDITED_SEPARATELY",
+      "minimum_reported_damage_change": 0.0,
+      "damage_gate": "REPORTED_PASS",
+      "history_gate": "PRESERVATION_REPORTED_BUT_ARRAY_HASH_AND_TERMINAL_GP_AUDIT_MISSING",
+      "energy_gate": "INCOMPLETE_DUE_TO_IMPLEMENTATION_ERROR",
+      "scientific_conclusion": "The reconstructed mechanical state is very close to the original reported force response. The immediate remaining numerical problem concerns constrained phase equilibrium and its solver implementation, not a demonstrated force-continuity failure at this donor."
+    },
+    "B_next_numerical_operation": {
+      "decision": "APPROVE",
+      "selected_option": "C_KKT_INITIALIZATION_AND_FIXED_U_BOUND_CONSTRAINED_PHASE_RECOVERY",
+      "reason": "The current phase residual is evaluated with lambda=0 while every damage DOF initially lies at its donor lower bound. Positive raw phase gradients at lower-bound nodes can legitimately be balanced by negative multipliers. Before attempting another coupled solve, determine the actual constrained KKT violation. If damage evolution is required, solve the fixed-displacement convex phase subproblem directly and then restore mechanical equilibrium. This avoids treating an active-bound stationarity condition as an unconstrained residual that must be eliminated by damage changes.",
+      "automatic_retry_of_previous_TRF": false,
+      "additional_preparation_only_review_required_if_static_checks_pass": false,
+      "GP_forensics": "Mandatory static correspondence audit within this same operation, before any assembly. Do not spend a separate operation merely repeating the already verified donor hash or mesh counts.",
+      "strict_phase_1e-10_optimization": false
+    },
+    "C_physical_acceptance_and_continuation": {
+      "decision": "APPROVE",
+      "T1_status": "OPEN",
+      "T2_status": "BLOCKED_PENDING_COMPLETE_T1_ACCEPTANCE",
+      "T3_status": "BLOCKED_PENDING_T2_ACCEPTANCE",
+      "force_continuity_interpretation": "The +0.094339 percent force difference after mechanical recovery provides a strong provisional indication that the mechanical reconstruction is successful at this particular checkpoint.",
+      "causal_evidence_status": "MISSING",
+      "historical_cycle1_resolution": false,
+      "historical_cycle22_resolution": false,
+      "energy_status": "The recorded energy components are plausible but the audit failed programmatically. Correct the audit before declaring full recovery acceptance.",
+      "direction": "Complete the current fixed-load T1 numerical qualification under phase tolerance 1e-6 and preserve force continuity. Do not return to strict residual optimization or unrelated infrastructure development."
+    }
+  },
+  "evidence": [
+    {
+      "id": "T1R3-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "commit": "99eb5ee9a7345316b7ff34baa74fe23a3f02f804",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/99eb5ee9a7345316b7ff34baa74fe23a3f02f804",
+      "finding": "The commit exists and contains the recovery implementation, recovery JSON and previous bridge archives. No terminal NPZ state artifact is included among the changed files."
+    },
+    {
+      "id": "T1R3-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/case3_t1_route_a_recovery.json",
+      "git_blob_sha": "8225736347e128b50b8152851f30d1c5c6d3861e",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/99eb5ee9a7345316b7ff34baa74fe23a3f02f804/results/validation/case3_t1_route_a_recovery.json",
+      "finding": "The committed numerical record reports fixed-damage mechanical recovery to 4.726470950733308e-15 kN, condensed RF2=3.932518662214381 kN and remaining phase stationarity=0.0003337814371476161 kN mm.",
+      "reported_accounting": {
+        "assemblies": 22,
+        "outer_solver_calls": 2,
+        "backtracking_trials": 20,
+        "elapsed_seconds": 5.717275700008031
+      },
+      "qualification": "These are independently inspected repository records, not independently rerun numerical results. The reported two solver calls do not establish the number of internal TRF/LSMR operations."
+    },
+    {
+      "id": "T1R3-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_route_a_recovery.py",
+      "git_blob_sha": "c424beb7fecfc95e51ac8536df3967515360b27e",
+      "finding": "The coupled recovery calls pdn.trust_region_step with delta_tr=0.5 and max_solves=1 but does not enable pdas_direction, semismooth_newton, descent_safeguard or supply safeguard_z and pdas_lam.",
+      "consequence": "Despite the stated intention to use PDAS/Newton, the actual coupled direction was produced by the default bounded TRF least-squares route. The previous failure cannot be classified as failure of the qualified PDAS strategy."
+    },
+    {
+      "id": "T1R3-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/reduced_space_pdas_newton.py",
+      "source_ranges": [
+        "Lines 697-758",
+        "Lines 830-865",
+        "Lines 975-1010"
+      ],
+      "finding": "The helper defaults disable PDAS and the descent safeguard. Explicit PDAS mode requires the current multiplier array and projection variable z. The helper distinguishes the selected Jacobian slope from the actual directional derivative at projection switches.",
+      "scientific_implication": "A selected-branch Jacobian alone is insufficient to classify a descent direction at the exact lower-bound projection switch."
+    },
+    {
+      "id": "T1R3-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_route_a_recovery.py",
+      "finding": "The recovery implements manual backtracking instead of invoking the qualified Armijo helper. The acceptance expression permits a residual-merit decrease when the computed slope is nonnegative. It does not record the complete rejected-trial merit and actual directional-slope ledger.",
+      "consequence": "FAIL_NO_DESCENT is an implementation-specific terminal outcome. The evidence does not distinguish an invalid direction, exact-switch directional inconsistency, insufficient TRF subproblem accuracy or genuine nonlinear stagnation."
+    },
+    {
+      "id": "T1R3-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "finding": "The existing assembler returns phase stationarity Rd+lambda and projection based on z=d+lambda. At fixed displacement and immutable H0, the phase history H=max(H0,psi_plus(u)) is independent of damage. The AT2 phase residual is therefore affine in damage and has a constant phase Hessian for that fixed displacement.",
+      "scientific_implication": "The constrained fixed-displacement phase problem can be solved as a box-constrained quadratic minimization without the generic coupled TRF globalization."
+    },
+    {
+      "id": "T1R3-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "results/validation/case3_t1_route_a_recovery.json",
+      "energy": {
+        "donor_elastic_kN_mm": 0.09831521045648246,
+        "terminal_elastic_kN_mm": 0.09831296802033684,
+        "donor_fracture_kN_mm": 0.0016392433496285332,
+        "terminal_fracture_kN_mm": 0.0016392433496285332,
+        "donor_total_kN_mm": 0.099954453806111,
+        "terminal_total_kN_mm": 0.09995221136996538,
+        "calculated_total_energy_change_kN_mm_approx": -2.24243614562e-06,
+        "calculated_relative_total_energy_change_percent_approx": -0.0022435
+      },
+      "finding": "The reported energy decreases slightly while fracture energy remains unchanged, consistent with fixed-damage mechanical relaxation at fixed displacement.",
+      "qualification": "This is an arithmetic comparison of reported component values, not a completed independent energy qualification."
+    },
+    {
+      "id": "T1R3-E08",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_route_a_recovery.py",
+      "finding": "The energy helper returns E_ref_kNmm, but the caller accesses E_ref. Consequently, the numerical result explicitly records energy_status FAILED: 'E_ref'. The proposed initialization-offset calculation would also incorrectly compare the relaxed terminal state with the original donor rather than comparing the two initial representations.",
+      "required_correction": "Fix the dictionary key and distinguish representation initialization energy from physical equilibrium-recovery energy change."
+    },
+    {
+      "id": "T1R3-E09",
+      "status": "DIRECTLY_VERIFIED",
+      "paths": [
+        "models/pandey_kumar_mode1/f42_mixed_uel.for",
+        "scripts/validation/probe_case3_stage_n2_physics.py"
+      ],
+      "finding": "The original quadrilateral phase UEL and Python model builder use the same explicitly ordered four Gauss locations: bottom-left, bottom-right, top-right and top-left in natural coordinates.",
+      "qualification": "This confirms matching UEL and Python quadrature ordering. It does not by itself establish the correspondence of companion-element SDV extraction labels, element connectivity permutations or the nodal damage extraction branch."
+    },
+    {
+      "id": "T1R3-E10",
+      "status": "DIRECTLY_VERIFIED",
+      "path": "scripts/validation/case3_t1_route_a_recovery.py",
+      "finding": "The recovery source still uses mutable HEAD extraction, zero-filled mapping arrays, incomplete label-set validation, thread environment setdefault, cooperative rather than hard walltime enforcement, projection as the feasibility classification and reuse of the last assembly for terminal verification. The assembly budget check uses greater-than instead of greater-than-or-equal before the next assembly.",
+      "consequence": "The actual recorded execution is short and within the nominal outer limits, but the previously requested fail-closed safeguards are not fully implemented."
+    },
+    {
+      "id": "T1R3-E11",
+      "status": "MISSING",
+      "finding": "The terminal NPZ is identified only through an absolute local Windows path. Its byte size, SHA-256, full committed array hashes, actual terminal GP histories and independently reconstructed boundary errors are not present in the retrieved result package.",
+      "consequence": "Do not blindly trust the local NPZ as an authenticated continuation state."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-T1R3-01",
+      "severity": "BLOCKING_BEFORE_NEXT_NUMERICAL_ASSEMBLY",
+      "issue": "Incomplete donor key-set, GP correspondence and source authentication safeguards.",
+      "resolution": "Perform one static fail-closed audit using immutable commit-pinned donor bytes, complete node/element/GP key sets, physical connectivity, original quadrature correspondence and imported-source hashes. Record exact coverage and reject unresolved mapping ambiguities."
+    },
+    {
+      "id": "GAP-T1R3-02",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "Incorrect interpretation of the zero-multiplier phase residual.",
+      "resolution": "Compute signed raw phase residual statistics and constrained KKT violations at the actual damage bounds. Initialize multipliers according to the registered sign convention before deciding whether any phase evolution is required."
+    },
+    {
+      "id": "GAP-T1R3-03",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "The previous recovery did not enable the qualified PDAS or true directional descent options.",
+      "resolution": "Do not repeat the same generic TRF/manual Armijo experiment. Use the fixed-displacement convex phase-block strategy described in the authorized operation."
+    },
+    {
+      "id": "GAP-T1R3-04",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "Energy audit failed with missing dictionary key and incorrect separation of initialization and recovery.",
+      "resolution": "Use E_ref_kNmm consistently. Calculate representation-only initialization offset before relaxation. Separately report energy changes from mechanical and phase recovery."
+    },
+    {
+      "id": "GAP-T1R3-05",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "Direct feasibility, multiplier signs, immutable array hashes and fresh terminal assembly are missing.",
+      "resolution": "Implement these checks in the next dedicated operation and preserve the original incomplete evidence."
+    },
+    {
+      "id": "GAP-T1R3-06",
+      "severity": "BLOCKING_FOR_FULL_PHYSICAL_QUALIFICATION",
+      "issue": "Authentic same-frame Abaqus reaction, nodal damage extraction branch and donor energy provenance remain incompletely verified.",
+      "resolution": "Use existing locally available extraction and solver evidence if present. No new Abaqus run or remote transfer is authorized. If unavailable, preserve the provisional physical-qualification status."
+    },
+    {
+      "id": "GAP-T1R3-07",
+      "severity": "CORRECTION_REQUIRED",
+      "issue": "The terminal state is not independently retrievable at the evidence commit.",
+      "resolution": "Reconstruct the initial state from the immutable donor and repeat only the deterministic fixed-damage linear equilibrium substage as part of the newly authorized operation. Publish the new terminal state with a verifiable manifest and full SHA-256."
+    }
+  ],
+  "authorized_operation": {
+    "name": "CASE3_T1_KKT_INITIALIZATION_AND_STAGGERED_RECOVERY_V1",
+    "status": "AUTHORIZED_CONDITIONAL_ON_STATIC_PREFLIGHT",
+    "location": "Local PC only",
+    "attempts": 1,
+    "maximum_total_walltime_seconds": 900,
+    "maximum_total_global_assemblies": 100,
+    "maximum_outer_mechanical_phase_sweeps": 20,
+    "maximum_total_phase_active_set_iterations": 100,
+    "maximum_total_linear_solves": 200,
+    "maximum_phase_line_search_trials_per_iteration": 10,
+    "maximum_total_line_search_trials": 200,
+    "maximum_worker_processes": 1,
+    "maximum_numerical_threads": 1,
+    "maximum_abaqus_runs": 0,
+    "maximum_pbs_submissions": 0,
+    "maximum_remeshing_operations": 0,
+    "maximum_forward_increments": 0,
+    "automatic_retry": false,
+    "immutable_inputs": {
+      "donor_commit": "6f902441a59ed202fc74cd9288654ba15ed17a9b",
+      "donor_path": "models/pandey_kumar_mode1/290_method_c_case3/donor_case3_step1_state.json",
+      "donor_sha256": "299EAB98F6881E8694C0F7231A0E42E8606D7E9899BCDF96CCFE130E15CC3050",
+      "donor_bytes": 1607950,
+      "deck_path": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp",
+      "deck_sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+      "mesh_elements": 4671,
+      "quadrilaterals": 4542,
+      "triangles": 129,
+      "phase_nodes": 4812,
+      "total_nodes_including_rp": 4813,
+      "gauss_points": 18297,
+      "prescribed_displacement_mm": 0.05,
+      "reported_reference_force_kN": 3.928812265396118
+    },
+    "execution_sequence": [
+      {
+        "stage": "S0_STATIC_AUTHENTICATION_AND_CORRECTIONS",
+        "requirements": [
+          "Complete the static correspondence and source-hash audit before numerical assembly.",
+          "Verify complete nodal and GP key coverage, finite values, GP index bounds and element connectivity.",
+          "Confirm original UEL, companion-element and Python GP correspondence. Do not arbitrarily reorder history values to improve convergence.",
+          "Verify actual prescribed displacement constraints, upper-hole MPC equations, material parameters and units. Explicitly document any roundoff-sized boundary-value correction.",
+          "Correct energy key handling and residual classification.",
+          "Set and verify actual numerical thread limits rather than relying on setdefault.",
+          "Enforce a hard walltime watchdog and prospective resource accounting.",
+          "Preserve the previous recovery source and output unchanged. Use a new dedicated entry point."
+        ]
+      },
+      {
+        "stage": "S1_REPRODUCE_FIXED_DAMAGE_MECHANICAL_EQUILIBRIUM",
+        "requirements": [
+          "Materialize the immutable donor and construct new authenticated arrays.",
+          "Set damage lower bounds to donor nodal damage and upper bounds to one.",
+          "Keep committed H0 immutable for the entire operation.",
+          "Perform the initial assembly and one fixed-damage mechanical equilibrium solve.",
+          "Verify the mechanical equilibrium using a fresh assembly.",
+          "Reproduce the previous mechanical residual and condensed reaction within documented numerical tolerances. Explain any differences from exact boundary-condition enforcement.",
+          "Keep U2=0.05 mm throughout."
+        ],
+        "expected_reference_force_kN": 3.932518662214381,
+        "reference_qualification": "This force is a predecessor reproduction reference only. The physical continuity acceptance reference remains 3.928812265396118 kN."
+      },
+      {
+        "stage": "S2_KKT_COMPATIBLE_MULTIPLIER_INITIALIZATION",
+        "requirements": [
+          "Recover the raw phase residual g=Rd from the assembled stationarity block by subtracting the current multiplier.",
+          "At a lower-bound node with d=lower<upper, initialize lambda=-max(g,0).",
+          "At an upper-bound node with d=upper>lower, initialize lambda=-min(g,0).",
+          "At an interior node, initialize lambda=0.",
+          "Handle equal lower and upper bounds separately using their fixed-DOF constraint.",
+          "Do not change displacement, damage, history or the lower bound during this initialization.",
+          "Report raw gradient minimum, maximum, positive and negative counts, active-set counts, multiplier signs and maximum constrained stationarity violation.",
+          "At lower-bound nodes, the remaining admissible-direction violation is max(-g,0), not abs(g). At upper-bound nodes it is max(g,0). At interior nodes it is abs(g).",
+          "Perform a counted fresh full assembly with the initialized multiplier array.",
+          "If all residual and physical gates pass, terminate numerical recovery immediately without performing unnecessary phase evolution."
+        ],
+        "critical_discriminator": "If the apparent 3.3378e-4 phase residual disappears under KKT-compatible multipliers while damage and displacement remain unchanged, classify the previous failure primarily as a multiplier/active-bound initialization issue for this state. Do not claim that this explains historical Case 3 transfer-force failures."
+      },
+      {
+        "stage": "S3_FIXED_DISPLACEMENT_CONVEX_PHASE_BLOCK",
+        "condition": "Execute only if S2 leaves phase stationarity above 1e-6.",
+        "formulation": {
+          "unknown": "Delta d",
+          "objective": "q(Delta d) = 0.5*Delta d^T*Kdd*Delta d + g^T*Delta d",
+          "constraints": "lower-d <= Delta d <= upper-d",
+          "history": "At the frozen current displacement, use H_trial=max(H0,psi_plus(u)). Do not replace H0 with H_trial.",
+          "Hessian": "Extract the existing assembled Kdd phase block. Its entries remain constant during this fixed-displacement subproblem."
+        },
+        "requirements": [
+          "Verify finite entries, symmetry and appropriate positive-definiteness of the phase Hessian before treating the block as a convex quadratic.",
+          "Use a bounded active-set or reduced-space PDAS method for this quadratic subproblem, preferably reusing existing qualified pure linear-algebra helpers.",
+          "Identify active lower-bound nodes with nonnegative gradient and active upper-bound nodes with nonpositive gradient. Release nodes when their KKT signs indicate an admissible descent direction.",
+          "Solve the reduced free-node system and enforce feasible step lengths.",
+          "Use the actual fixed-u quadratic objective and its exact gradient for step acceptance.",
+          "Do not clip an arbitrary infeasible coupled Newton solution into the damage bounds.",
+          "Reconstruct multipliers consistently from the accepted phase gradient and bound status.",
+          "Count every factorization, numerical linear-system solve and active-set iteration.",
+          "Stop the phase block when constrained stationarity is <=1e-6 and direct feasibility and projection are <=1e-7.",
+          "Perform a fresh full assembly to verify the phase-block result. Do not accept an internal reduced-system residual as a substitute for the original assembled KKT residual."
+        ]
+      },
+      {
+        "stage": "S4_ALTERNATING_FIXED_LOAD_RECOVERY",
+        "condition": "Execute only if admissible phase evolution changes the damage state and consequently disturbs mechanical equilibrium.",
+        "requirements": [
+          "At the accepted damage state, restore mechanical equilibrium through the existing Kuu block.",
+          "Evaluate the same-state H15 residual with the original immutable committed history floor.",
+          "Re-evaluate the phase KKT condition at the new mechanical equilibrium.",
+          "If necessary, repeat the fixed-displacement bound-constrained phase-block recovery within the same authorized operation.",
+          "Keep the original donor lower bound unchanged throughout these nonlinear iterations.",
+          "Do not raise the irreversible history floor or damage lower bound after a rejected trial or intermediate nonlinear iteration.",
+          "Stop immediately when simultaneous mechanical and constrained phase-field residual criteria are satisfied.",
+          "Record every accepted outer sweep, damage change, force, residual block, energy component and active-set change.",
+          "If an exact accepted state repeats while a required residual remains above tolerance, classify stagnation and stop. No switch back to generic TRF or unregistered fallback solver."
+        ]
+      },
+      {
+        "stage": "S5_TERMINAL_VERIFICATION",
+        "requirements": [
+          "Perform one counted fresh full residual/Jacobian assembly at the terminal state.",
+          "Report mechanical free-DOF residual, raw phase gradient, constrained stationarity, projection residual and direct primal feasibility separately.",
+          "Verify multiplier signs and complementarity using the final active-set classification.",
+          "Compute the condensed RP force and signed error relative to the original reported donor reaction.",
+          "Report lower-hole and upper-hole vertical-force balance and prescribed boundary errors.",
+          "Report minimum signed nodal damage change and all irreversibility violations.",
+          "Compute actual terminal GP trial histories and compare them pointwise against H0.",
+          "Verify committed donor array hashes remained unchanged.",
+          "Publish donor, initial reconstructed, mechanically recovered and coupled terminal energy components separately.",
+          "Report the fixed-load external-work contribution as zero and identify any unexplained energy growth.",
+          "Publish the actual terminal arrays, source hashes, dependency versions, command line, numerical ledger, walltime, CPU time, memory usage and mesh/damage visualization."
+        ]
+      }
+    ],
+    "terminal_acceptance": {
+      "mechanical_residual_maximum_kN": 1e-10,
+      "mechanical_residual_target_kN": 1e-12,
+      "phase_stationarity_maximum_kN_mm": 1e-06,
+      "projection_maximum": 1e-07,
+      "direct_primal_feasibility_maximum": 1e-07,
+      "minimum_signed_nodal_damage_change_allowed": -1e-07,
+      "force_continuity_maximum_absolute_percent": 5.0,
+      "force_reference_kN_reported": 3.928812265396118,
+      "force_lower_bound_kN_approx": 3.732371652126312,
+      "force_upper_bound_kN_approx": 4.125252878665924,
+      "history": "No committed-history mutation and no unexplained terminal GP history-floor reduction.",
+      "initialization_energy_relative_ceiling": 0.01,
+      "initialization_energy_definition": "Compare the original donor representation and initial reconstructed representation before equilibrium updates. Normalize by positive donor total internal energy.",
+      "recovery_energy_definition": "Report actual elastic and fracture energy changes and applicable model-consistent dissipation separately. A fixed-displacement history-field stationary formulation does not automatically provide an exact global variational energy identity.",
+      "energy_failure_rule": "An implementation exception, nonfinite energy component or unexplained energy creation prevents full physical acceptance.",
+      "acceptance_note": "The raw phase gradient need not vanish at correctly constrained active-bound nodes. Do not reject valid KKT equilibrium solely because the unconstrained raw phase residual exceeds 1e-6."
+    },
+    "stop_rules": [
+      "Stop before numerical assembly on unresolved material, source, node, element, GP correspondence or boundary-condition authentication failure.",
+      "Stop on nonfinite quantities, committed-state mutation, invalid phase Hessian, unqualified active-set failure or exhausted resource budget.",
+      "Count all full assemblies prospectively. Never permit assembly number 101.",
+      "Count every attempted linear solve and active-set iteration, including unsuccessful solves.",
+      "Use a hard 900-second total operation deadline.",
+      "Do not modify material parameters, damage bounds, original UEL, H15 history semantics or production acceptance thresholds.",
+      "Do not introduce a prescribed reaction-force target or adjust the displacement to satisfy the force gate.",
+      "Do not execute the historical Stage C workflow, another TRF experiment, Abaqus, PBS, remeshing or forward propagation.",
+      "No automatic retry after terminal failure."
+    ],
+    "terminal_classifications": [
+      "PASS_T1_KKT_INITIALIZATION_WITHOUT_DAMAGE_EVOLUTION",
+      "PASS_T1_FIXED_LOAD_STAGGERED_RECOVERY_CANDIDATE",
+      "PASS_T1_NUMERICAL_RECOVERY_PENDING_PHYSICAL_PROVENANCE",
+      "FAIL_T1_INPUT_AUTHENTICATION",
+      "FAIL_T1_GP_CORRESPONDENCE",
+      "FAIL_T1_MECHANICAL_REPRODUCTION",
+      "FAIL_T1_PHASE_HESSIAN",
+      "FAIL_T1_PHASE_ACTIVE_SET",
+      "FAIL_T1_STAGGERED_STAGNATION",
+      "FAIL_T1_MECHANICAL_RESIDUAL",
+      "FAIL_T1_PHASE_STATIONARITY",
+      "FAIL_T1_PROJECTION",
+      "FAIL_T1_FEASIBILITY",
+      "FAIL_T1_FORCE_CONTINUITY",
+      "FAIL_T1_DAMAGE_IRREVERSIBILITY",
+      "FAIL_T1_HISTORY_PRESERVATION",
+      "FAIL_T1_ENERGY_AUDIT",
+      "FAIL_T1_STATE_INTEGRITY",
+      "FAIL_T1_EXECUTION_BUDGET"
+    ]
+  },
+  "next_instruction_to_antigravity": "Proceed immediately with exactly one CASE3_T1_KKT_INITIALIZATION_AND_STAGGERED_RECOVERY_V1 local Python operation. Maximum total duration 900 seconds, 100 full global assemblies, 20 outer mechanical-phase sweeps, 100 total phase active-set iterations, 200 total numerical linear solves, 10 phase line-search trials per iteration, 200 total line-search trials, one worker and one numerical thread. Zero PBS, zero Abaqus, zero remeshing and zero forward increments. Preserve the previous FAIL_NO_DESCENT attempt as historical evidence. Independent source inspection confirms the failed attempt used default TRF rather than enabled PDAS and omitted the true directional safeguard. Do not repeat that implementation. Complete the missing fail-closed static checks inside this same operation, reconstruct the immutable donor and reproduce fixed-damage mechanical equilibrium. At the mechanically equilibrated donor lower bound, calculate the signed raw phase gradient and initialize lambda=-max(Rd,0) on lower-bound nodes, with corresponding upper-bound/interior treatment. Perform fresh KKT verification before changing damage. If this already meets the revised phase tolerance, stop numerical recovery and complete physical audits. Otherwise solve the fixed-displacement convex AT2 phase quadratic using its existing Kdd block, immutable H15 history floor and donor damage bounds. Restore mechanical equilibrium after accepted damage evolution and alternate only as required until simultaneous residual criteria pass. Mechanical maximum 1e-10 kN, target 1e-12; constrained phase stationarity maximum 1e-6 kN mm; projection and direct feasibility maximum 1e-7; original reported donor force 3.928812265396118 kN within +/-5 percent. Correct the E_ref versus E_ref_kNmm energy-key defect and distinguish representation initialization energy from physical relaxation energy. Publish one complete commit-pinned result including actual terminal state, immutable-array hashes, exact residual and force classifications, active-set and multiplier evidence, energy ledger and execution accounting. If static authentication or any terminal gate fails, preserve the exact failure without retrying. Submit one independent review through the mandatory publisher. Do not execute T2 or T3 until complete T1 acceptance is independently established. Keep B7, OP053, V3.6, Method A, frozen UEL assets and protected job 1424916 untouched. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether KKT-compatible multiplier initialization eliminates the apparent phase residual at the mechanically equilibrated donor, or whether admissible phase evolution through the convex fixed-displacement phase subproblem is required to obtain simultaneous equilibrium while retaining reaction-force continuity.",
+    "expected_numerical_result": "One bounded fixed-load recovery result distinguishing active-bound multiplier imbalance from genuine phase evolution, with authenticated state correspondence, simultaneous residual classifications, condensed reaction within five percent, pointwise damage and history preservation, corrected energy audit and retrievable terminal state.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "reviewer_disclosures": [
+    "The full recovery commit, recovery JSON, recovery implementation, trust-region helper source, original UEL quadrature ordering and relevant earlier assembler equations were independently inspected.",
+    "The numerical experiment was not independently rerun.",
+    "The previous mechanically recovered reaction and residual are accepted as recorded partial numerical evidence, not complete T1 acceptance.",
+    "The previous operation did not fully implement the required authentication, immutable-state, feasibility and terminal-verification safeguards despite its short reported runtime.",
+    "The previously reported two solves count outer calls and do not establish complete accounting of internal TRF/LSMR work.",
+    "The reviewer independently identified the disabled PDAS and descent-safeguard options, manual Armijo defect and failed energy dictionary lookup.",
+    "The proposed multiplier initialization is derived from the exact registered KKT sign convention. Whether it suffices to pass the actual phase residual remains unmeasured.",
+    "The reviewer selected a fixed-displacement convex phase-block strategy because it directly addresses the current scientific uncertainty and avoids unnecessary strict coupled residual optimization.",
+    "The 900-second and 100-assembly limits are finite reviewer-selected experimental bounds, not a runtime prediction or guarantee of convergence.",
+    "Authentic original Abaqus force, energy and nodal extraction provenance remain incompletely verified.",
+    "No numerical assembly, Abaqus run or PBS submission was performed by the reviewer.",
+    "T2 remains gated. The present partial success does not resolve historical Cycle-1 or Cycle-22 force discontinuities and does not complete Method C."
+  ]
+}

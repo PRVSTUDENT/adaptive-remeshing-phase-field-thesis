@@ -1,0 +1,148 @@
+{
+ "status": "FAIL_PHASE_NO_IMPROVEMENT",
+ "static_audit": {
+  "donor_blob_sha256_match": true,
+  "deck_sha256_match": true,
+  "source_hashes": {
+   "scripts/validation/case3_t1_kkt_staggered_recovery.py": "8950064823880D145D327B492F03CDE7C6B9A2372B6AF799D274BEB99941381D",
+   "scripts/validation/reduced_space_pdas_newton.py": "10BD8322048452EBDE1A8561CCED9BC7D27F91D9F100708941CEAC4CE295C2F4",
+   "scripts/validation/generate_1427139_forensics_and_figure.py": "97BEF6A1D1D051AF71D08EA64BC627D024DE017366375E211191C6DEC615AC02",
+   "scripts/validation/probe_case3_stage_n2_physics.py": "EECAAF83AB33760F7645C600C9116348B6DDECC2DF85641135127C08361C7923"
+  },
+  "mesh_counts": {
+   "nodes": 4813,
+   "quads": 4542,
+   "tris": 129,
+   "phase_dofs": 4812,
+   "gauss_points": 18297
+  },
+  "u_keys_complete": true,
+  "d_keys_complete": true,
+  "hq_complete": true,
+  "ht_complete": true,
+  "gp_no_extras": true
+ },
+ "static_audit_pass": true,
+ "energy_donor": {
+  "E_el_kNmm": 0.09831521045648246,
+  "E_fr_kNmm": 0.0016392433496285332,
+  "E_ref_kNmm": 0.099954453806111
+ },
+ "initial": {
+  "mechanical_inf": 0.007279222689908866,
+  "phase_stationarity_inf": 0.0003337815966865448,
+  "projection_inf": 0.0,
+  "combined_inf": 0.007279222689908866,
+  "rf2": 3.9450749168100914
+ },
+ "after_fixed_damage": {
+  "mechanical_inf": 4.726470950733308e-15,
+  "phase_stationarity_inf": 0.0003337814371476161,
+  "projection_inf": 0.0,
+  "combined_inf": 0.0003337814371476161,
+  "rf2": 3.932518662214381
+ },
+ "raw_phase_stats": {
+  "Rd_inf": 0.0003337814371476161,
+  "Rd_min": -0.0003337814371476161,
+  "Rd_max": 6.336199877964142e-05,
+  "n_at_lb": 4812,
+  "n_at_ub": 0,
+  "n_interior": 0,
+  "n_fixed": 0,
+  "viol_lb_Rd_pos_inf": 6.336199877964142e-05,
+  "viol_interior_inf": 0.0
+ },
+ "kkt_verification": {
+  "mechanical_inf": 4.726470950733308e-15,
+  "phase_stationarity_inf": 0.0003337814371476161,
+  "projection_inf": 0.0,
+  "combined_inf": 0.0003337814371476161,
+  "rf2": 3.932518662214381,
+  "lam_min": -6.336199877964142e-05,
+  "lam_max": -0.0,
+  "stationarity_inf": 0.0003337814371476161
+ },
+ "terminal": {
+  "mechanical_inf": 4.636915851286005e-15,
+  "phase_stationarity_inf": 0.00011696889160057661,
+  "projection_inf": 0.0,
+  "combined_inf": 0.00011696889160057661,
+  "rf2": 3.9289853985526024
+ },
+ "sweeps": [
+  {
+   "stage": "initial",
+   "mechanical_inf": 0.007279222689908866,
+   "phase_stationarity_inf": 0.0003337815966865448,
+   "projection_inf": 0.0,
+   "combined_inf": 0.007279222689908866,
+   "rf2": 3.9450749168100914
+  },
+  {
+   "stage": "fixed_damage",
+   "mechanical_inf": 4.726470950733308e-15,
+   "phase_stationarity_inf": 0.0003337814371476161,
+   "projection_inf": 0.0,
+   "combined_inf": 0.0003337814371476161,
+   "rf2": 3.932518662214381
+  },
+  {
+   "stage": "kkt_init_no_damage_change",
+   "mechanical_inf": 4.726470950733308e-15,
+   "phase_stationarity_inf": 0.0003337814371476161,
+   "projection_inf": 0.0,
+   "combined_inf": 0.0003337814371476161,
+   "rf2": 3.932518662214381,
+   "lam_min": -6.336199877964142e-05,
+   "lam_max": -0.0,
+   "stationarity_inf": 0.0003337814371476161
+  },
+  {
+   "sweep": 1,
+   "mechanical_inf": 4.381911500317415e-15,
+   "phase_stationarity_inf": 0.00011696889160057661,
+   "projection_inf": 0.0,
+   "combined_inf": 0.00011696889160057661,
+   "rf2": 3.9289853985526024
+  },
+  {
+   "sweep": 2,
+   "mechanical_inf": 4.636915851286005e-15,
+   "phase_stationarity_inf": 0.00011696889160057661,
+   "projection_inf": 0.0,
+   "combined_inf": 0.00011696889160057661,
+   "rf2": 3.9289853985526024
+  }
+ ],
+ "classification": {
+  "mech_le_1e-10": true,
+  "mech_target_1e-12": true,
+  "phase_le_1e-6": false,
+  "feas_proj_le_1e-7": true,
+  "force_5pct": true,
+  "no_healing": true
+ },
+ "terminal_rf2_error_pct": 0.004406755650026103,
+ "min_damage_change": 0.0,
+ "energy_terminal": {
+  "E_el_kNmm": 0.0982246364274762,
+  "E_fr_kNmm": 0.0017224607268775463,
+  "E_ref_kNmm": 0.09994709715435374
+ },
+ "energy": {
+  "E_ref_kNmm_donor": 0.099954453806111,
+  "initialization_offset_pct": 0.0,
+  "relaxation_change_kNmm": -7.356651757259303e-06,
+  "note": "E_ref_kNmm key consistent; init offset zero by identical-state representation; relaxation change reported separately (no constancy imposed)"
+ },
+ "counters": {
+  "asm": 49,
+  "solves": 3,
+  "ls": 42,
+  "phase_iters": 7
+ },
+ "elapsed_s": 9.876807000022382,
+ "state_npz_sha256": "2E8E13FFA5A8A1994F24529F68CB11B6343094B58DAD8E3CFD7A67D48F0E5CA9",
+ "state_npz": "D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_t1_kkt_staggered_state.npz"
+}
