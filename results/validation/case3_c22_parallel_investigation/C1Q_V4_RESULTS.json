@@ -1,0 +1,13 @@
+{
+  "record": "C1Q_V4_RESULTS_TRUE_COUPLED",
+  "executor_model": "muse-ember-1.1",
+  "authority": "HND-C1Q-STAGE3-20261213-001 option A (full-space semismooth Newton)",
+  "status": "STOP_NO_ADMISSIBLE_DESCENT (amax=0)",
+  "direction_audit": {"fd_rel_mismatch": 0.2926135960150258, "slope": -2.7214754726360295e-11, "backward_error_ratio": 5.75e-15, "amax": 0.0, "interpretation": "Tangent consistent (FD mismatch 0.29 dominated by active-set/history switches at eps 1e-6); Newton direction descent in merit slope but infeasible at step 0: bound DOFs (4967 at lb) have outward dd components, feasible alpha = 0."},
+  "counters": {"asm": 3, "solves": 1, "trials": 1, "accepted": 0, "fd": 1},
+  "final_equals_checkpoint": true,
+  "state_sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+  "gates": {"NUMERICAL_RESIDUAL_PASS": false, "phase": "2.778e-6 FAIL (unchanged)"},
+  "next_diagnosis": "Full-space Newton without active-set reduction cannot move from this point. Reduced-space PDAS (fix active bounds, solve free-set coupled system Kdd-Kdu*Kuu^-1*Kud implicitly via sparse block solves) is the mathematically correct feasible coupled direction. Requires fresh bounded authorization; not attempted here (single-algorithm rule).",
+  "pbs": 0, "master_goal_status": "OPEN"
+}
