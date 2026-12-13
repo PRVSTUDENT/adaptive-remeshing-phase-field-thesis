@@ -1,0 +1,26 @@
+{
+  "record": "OP053_HPC_VARIANT_RESULTS",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision_a": "CBB85C3A concurrent variants",
+  "decision_b": "55ADFA90 timeout diagnosis + HPC directed",
+  "execution_defects_corrected": [
+    "PBS template literal \\n (jobs 1428233-5 no-op, 1CPU defaults)",
+    "PBS_O_WORKDIR cd wrong (1428236-8 file-not-found)",
+    "dirname $0 cd wrong under PBS copying (1428239-41)",
+    "python3 no numpy -> module python/gcc/11.4.0/3.11.7 (1428242-4)",
+    "scripts package missing (1428247-9)",
+    "PYTHONPATH unset under set -u (1428250-2)",
+    "transitive state_transfer_and_deck + dynamic n3/m3 loads (1428253-67 staged full closure + all models)",
+    "MODE1_EXPERIMENTAL_TOLERANCE=1 missing -> FAIL_IDENTITY_MISMATCH after 122 assemblies (1428268-70)"
+  ],
+  "final_jobs": {
+    "semi": {"pbs_id": "1428271.mmaster02", "status": "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS", "assembly_calls": 134, "elapsed_s": 1396.2, "forward_term": "TRUST_REGION_FAILURE (SubproblemWorkLimitExceeded, 2304 evals)", "forward_trace_corrections_completed": 0},
+    "stag": {"pbs_id": "1428272.mmaster02", "status": "HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS", "assembly_calls": 134, "elapsed_s": 1388.8, "forward_term": "TRUST_REGION_FAILURE (same)", "forward_trace_corrections_completed": 0},
+    "glob": {"pbs_id": "1428273.mmaster02", "status": "RUNNING at record time (forward corrections, journal repeats show combined 9.667e-07 starting residual)"}
+  },
+  "forward_starting_residual": {"mechanical": 6.7e-15, "phase_stationarity": 9.667e-07, "projection": 1.0e-10, "combined": 9.667e-07},
+  "equilibrium_1e_10": "NOT achieved by any variant (forward subproblem wall-deadline exceeded at first correction for semi/stag)",
+  "pbs_total_this_campaign": "18 submissions (9 defective/pre-numeric + 3 identity-mismatch + 3 env + 3 final incl probes); cum accounting 138 -> ~156 recorded, cap NONE",
+  "abaqus": 0,
+  "master_goal_status": "OPEN"
+}
