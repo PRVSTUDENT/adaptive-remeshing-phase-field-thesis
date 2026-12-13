@@ -1,0 +1,445 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-METHODC-CASE3-1427568-COUPLED-BLOCK-20261210-001",
+  "task_id": "METHOD-C-CASE3-1427568-COUPLED-BLOCK-20261210",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "2ACA5525E79DA2D121301470402D88FB3D3B3512716D91834D753C78F15BB355",
+  "canonical_policy_sha256": "D7276CA4505C1347E813CBBA62E1716A8562E84449043917B7A03A5ADEEB5C80",
+  "reviewed_commit": "1cbf0d77dd6e74171f5fd1a651ce5486e570b964",
+  "decision": "APPROVE",
+  "approval_scope": "BOUNDED_NEGATIVE_DIAGNOSTIC_RECORD_ONLY",
+  "master_goal_status": "OPEN",
+  "action": "DIAGNOSE",
+  "review_summary": "The independently retrieved source code, complete numerical trace, predecessor phase-only evidence and convergence figure support acceptance of FAIL_OUTER_SWEEP_LIMIT as a valid bounded negative diagnostic result. The fixed-phase mechanical subsystem and fixed-displacement constrained phase subsystem both satisfy their diagnostic residual requirements separately, but their alternating combination does not establish simultaneous equilibrium. The remaining obstruction is the coupled response to successive phase updates. Repeating additional mechanical corrections at an unchanged phase field is not the scientifically preferred next experiment because the mechanical subsystem is already equilibrated near machine precision. The next operation shall investigate a consistent coupled generalized Jacobian, including both displacement-phase coupling blocks and the derivative of the displacement-dependent history field, followed by one bounded safeguarded semismooth Newton diagnostic at the original increment-16 target. This approval does not establish physical acceptance, production restart eligibility, forward crack propagation or Method C completion.",
+  "independent_evidence": {
+    "DIRECTLY_VERIFIED": [
+      {
+        "artifact": "docs/validation/METHOD_C_CASE3_1427568_COUPLED_BLOCK.md",
+        "finding": "The report records a failed bounded local diagnostic, preserves the original displacement target and explicitly denies forward-propagation acceptance."
+      },
+      {
+        "artifact": "scripts/validation/diagnose_1427568_coupled_block.py",
+        "finding": "The implementation alternates a sparse mechanical solve with constrained quadratic phase minimization, recomputes trial history from the committed history and reassembles the combined residual after the phase update."
+      },
+      {
+        "artifact": "increment16_1427568_coupled_block.json",
+        "finding": "The complete 200-sweep numerical trace was retrieved and inspected. Actual extrema and iteration accounting was independently calculated from the retrieved trace."
+      },
+      {
+        "artifact": "increment16_1427568_batch_release.json",
+        "finding": "The predecessor PHASE_PASS record exists and its five initial quadratic identities match the reproduction identities recorded by the coupled diagnostic."
+      },
+      {
+        "artifact": "scripts/validation/diagnose_1427568_batch_release.py",
+        "finding": "The predecessor implementation uses a restricted-gradient release trigger of 1e-14, a projection violation threshold of 1e-12 and a maximum release batch of 128. The coupled implementation retains these controls."
+      },
+      {
+        "artifact": "scripts/validation/generate_1427139_forensics_and_figure.py",
+        "finding": "The shared assembly implements Kud, optional Kdu, Kuu, Kdd and the multiplier/projection blocks. Inspection identifies a critical history-derivative consistency requirement for the proposed coupled Newton diagnostic."
+      },
+      {
+        "artifact": "fig_1427568_coupled_block.png",
+        "finding": "The actual PNG was retrieved and visually inspected. The mechanical and coupled residual curves overlap near 1e-8 and remain above the 1e-12 threshold. The phase stationarity curve remains near 1e-17. The right panel is a nodal damage histogram, not a spatial crack-path contour."
+      },
+      {
+        "artifact": ".agents/scripts/bridge_research_policy.json",
+        "finding": "Policy version 20 permits the requested master goal and method_c_phase3_forward_propagation operation."
+      }
+    ],
+    "REPORTED_ONLY": [
+      "Byte-level authentication of the production deck, frozen UEL and committed donor NPZ was reported by the execution agent but was not independently reproduced from the binary inputs during this review.",
+      "The execution trace reports zero additional PBS submissions and immutable committed history. Independent live HPC accounting and execution monitoring were not performed.",
+      "The publication of the experiment on the working branch is supported by successful commit-pinned retrieval. Integration into main has not been independently established."
+    ],
+    "MISSING": [
+      "Independent SHA-256 calculation over all retrieved artifact bytes.",
+      "Independent execution of the Python diagnostic.",
+      "Independent execution of the frozen Abaqus UEL at the proposed candidate state.",
+      "An accepted simultaneous coupled equilibrium at increment 16.",
+      "A candidate-specific complete seven-residual audit.",
+      "Signed nodal damage irreversibility evidence across the diagnostic sweeps.",
+      "Complete physical elastic-energy, fracture-energy, reaction-force and external-work evidence.",
+      "A valid production continuation checkpoint.",
+      "Forward crack propagation and subsequent Method C remeshing cycles."
+    ]
+  },
+  "verified_numerical_results": {
+    "status": "FAIL_OUTER_SWEEP_LIMIT",
+    "donor_increment": 15,
+    "target_increment": 16,
+    "donor_u2_mm": 0.04625080946092959,
+    "target_u2_mm": 0.04625080951092959,
+    "nominal_displacement_increment_mm": 5e-11,
+    "diagnostic_threshold": 1e-12,
+    "phase_dof_count": 11792,
+    "near_equality_dof_count": 43,
+    "preflight": {
+      "quadratic_identities_match": true,
+      "phase_iterations": 28,
+      "original_projection_inf": 9.82705347832396e-13,
+      "stationarity_inf": 8.250627930167007e-18,
+      "mechanical_residual_inf": 6.9605779473569385e-15
+    },
+    "coupled_experiment": {
+      "outer_sweeps": 200,
+      "coupled_loop_inner_iterations": 1368,
+      "preflight_inner_iterations": 28,
+      "total_inner_iterations": 1396,
+      "elapsed_seconds": 659.7089884000015,
+      "mechanical_before_phase_min_inf": 5.044575868140555e-15,
+      "mechanical_before_phase_max_inf": 9.758253233238534e-15,
+      "first_coupled_residual_inf": 6.778672477503189e-9,
+      "final_coupled_residual_inf": 1.965600978856563e-8,
+      "minimum_coupled_residual_inf": 6.778672477503189e-9,
+      "maximum_phase_stationarity_inf": 2.0962863949356122e-17,
+      "maximum_original_projection_inf": 9.999777830874132e-13,
+      "minimum_relative_damage_update_inf": 6.895086945846174e-8,
+      "maximum_relative_damage_update_inf": 1.7065963775486637e-7,
+      "minimum_relative_displacement_update_inf": 1.3877787807814457e-17,
+      "maximum_relative_displacement_update_inf": 2.563197386978855e-9,
+      "minimum_history_difference_from_committed": 0,
+      "coupled_residual_strictly_monotonic": false,
+      "coupled_acceptance": false,
+      "physical_candidate_exported": false,
+      "forward_propagation_established": false
+    },
+    "residual_threshold_comparison": {
+      "first_coupled_residual_over_threshold": 6778.672477503189,
+      "final_coupled_residual_over_threshold": 19656.00978856563,
+      "maximum_phase_stationarity_over_threshold": 0.000020962863949356122,
+      "maximum_projection_over_threshold": 0.9999777830874132
+    }
+  },
+  "scientific_review_findings": [
+    {
+      "id": "F01",
+      "severity": "MAJOR",
+      "finding": "The proposed explanation that one linear mechanical correction per sweep is insufficient is not supported by the observed mechanical residuals.",
+      "reason": "At fixed damage, the retrieved mechanical assembly is linear in displacement. Each mechanical solve reaches approximately 5.0e-15 to 9.8e-15, already well below 1e-12. Additional corrections at the same damage field cannot reasonably be expected to remove the residual generated by the subsequent damage update.",
+      "required_disposition": "Do not spend the next bounded experiment on a mechanical-only multi-iteration variant."
+    },
+    {
+      "id": "F02",
+      "severity": "CRITICAL",
+      "finding": "A naive activation of include_kdu=True would not necessarily produce the consistent coupled Jacobian.",
+      "reason": "The shared _assemble_monolithic helper constructs the history activation mask using psi_p > hb, where hb is its supplied history argument. The current coupled-block driver passes history that has already been updated by _update_h_trial. Because this history is max(H_committed, psi_p), the strict comparison can suppress the active displacement derivative of the history field. Simply enabling Kdu while retaining this calling pattern can therefore eliminate precisely the coupling derivative required by Newton.",
+      "required_disposition": "For the consistent coupled tangent, evaluate the shared assembly using the original immutable committed history H15 as its history floor. Let the assembly evaluate max(H15, psi_p(u)) internally. Verify that this produces the same residual as the correctly recomputed trial-history formulation while activating the appropriate Kdu contributions."
+    },
+    {
+      "id": "F03",
+      "severity": "MAJOR",
+      "finding": "The coupled residual increases overall but is not strictly monotonic.",
+      "reason": "The independently inspected trace contains an early transient: sweep 2 is approximately 8.107e-9 and sweep 10 approximately 7.940e-9. The final residual is approximately 2.90 times the initial residual.",
+      "required_disposition": "Replace the claim of monotonically increasing residual across all 200 sweeps with an overall upward trend following an initial transient."
+    },
+    {
+      "id": "F04",
+      "severity": "MAJOR",
+      "finding": "The recorded damage-update norm does not establish signed damage irreversibility across sweeps.",
+      "reason": "The trace uses max(abs(d_new-d_old)), which cannot distinguish increases from decreases. Likewise, min(H_trial-H15) only tests the committed-history floor, not monotonic trial-history evolution between numerical iterates.",
+      "required_disposition": "Record signed minimum and maximum damage changes relative to the committed donor and between accepted numerical iterates. Record trial-history changes relative to both H15 and the preceding iterate. Do not impose artificial monotonicity between nonlinear solver iterates; physical irreversibility must be measured against the committed physical state."
+    },
+    {
+      "id": "F05",
+      "severity": "MAJOR",
+      "finding": "The failure of alternating iteration does not prove that the coupled equilibrium is nonexistent or that the system exhibits a limit cycle.",
+      "reason": "The result is compatible with a weakly unstable or noncontractive block iteration, slow evolution near a critical branch, active-set effects or another coupled numerical obstruction. No sufficient recurrence or stability analysis establishes a limit cycle.",
+      "required_disposition": "Treat loss of contractivity as a hypothesis and perform a consistent coupled Newton experiment before requesting a load-path change."
+    },
+    {
+      "id": "F06",
+      "severity": "MAJOR",
+      "finding": "The diagnostic mechanical residual cannot be directly compared with production phase stationarity or feasibility tolerances.",
+      "reason": "The reported 1e-6 and 1e-7 production controls govern particular acceptance quantities. Their numerical magnitudes alone do not establish that a mechanical imbalance of 1e-8 satisfies the Abaqus production convergence contract.",
+      "required_disposition": "Retain the original diagnostic threshold and the existing production tolerances independently. Do not claim that Abaqus would have accepted this state."
+    },
+    {
+      "id": "F07",
+      "severity": "MAJOR",
+      "finding": "The predecessor reproduction gate is not fully enforced in the current diagnostic implementation.",
+      "reason": "The source records reproduction.phase_pass as a Boolean but does not explicitly terminate when the inner solver reports a pending pass and the subsequent reassembled residual check sets that Boolean to false. The historical run recorded a true value, so this defect does not invalidate its reported negative result.",
+      "required_disposition": "The successor diagnostic must explicitly assert the complete predecessor reproduction gate before entering its coupled numerical experiment."
+    },
+    {
+      "id": "F08",
+      "severity": "MAJOR",
+      "finding": "The existing candidate-audit implementation requires additional safeguards before it can support a successful result.",
+      "reason": "The candidate path substitutes default zero values for missing physical energy keys and explicitly qualifies external-work channels as unverified. A residual pass with such missing evidence must not become physical acceptance.",
+      "required_disposition": "Require actual independently identified energy fields, complete work channels, reaction reconstruction and the established seven-residual audit. Missing keys or unauthenticated channels must cause an incomplete-audit classification rather than a substituted zero."
+    },
+    {
+      "id": "F09",
+      "severity": "MODERATE",
+      "finding": "The existing figure supports residual interpretation but not spatial fracture assessment.",
+      "reason": "A damage histogram discards node locations and mesh connectivity.",
+      "required_disposition": "Publish spatial damage and damage-increment contours on the authenticated mesh in addition to the convergence history."
+    },
+    {
+      "id": "F10",
+      "severity": "MODERATE",
+      "finding": "The combined residual uses blocks with different physical interpretations and potentially different units.",
+      "required_disposition": "Preserve the established unscaled infinity-norm acceptance gate exactly. If numerical scaling is introduced for conditioning the Newton linear system or the globalization merit function, document it separately and evaluate acceptance using every original unscaled residual."
+    }
+  ],
+  "hypothesis_disposition": {
+    "H1": {
+      "status": "PARTIALLY_SUPPORTED",
+      "conclusion": "The local diagnostic demonstrates a mechanical-phase coupling obstruction. It does not establish the root cause of the historical Abaqus production failure."
+    },
+    "H2": {
+      "status": "SUPPORTED_FOR_FURTHER_TESTING",
+      "conclusion": "A consistent coupled Newton formulation is justified. The mechanical-only multi-iteration component of the hypothesis is not supported by the already equilibrated fixed-phase subsystem."
+    },
+    "H3": {
+      "status": "UNPROVEN",
+      "conclusion": "Neither nonexistence of a same-target equilibrium nor a genuine limit cycle has been demonstrated. A load-path change is premature."
+    },
+    "preferred_next_hypothesis": "The observed alternating-iteration obstruction can potentially be overcome by solving the simultaneous constrained displacement-phase equations with a consistent history-dependent generalized Jacobian and safeguarded feasible Newton updates."
+  },
+  "next_experiment": {
+    "task_id": "METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210",
+    "name": "Same-target consistent-history semismooth coupled Newton diagnostic",
+    "execution_scope": "LOCAL_OFFLINE_ONLY",
+    "attempts": 1,
+    "additional_pbs_submissions": 0,
+    "cumulative_pbs_submissions": 138,
+    "immutable_inputs": {
+      "production_deck_sha256": "49AF2689484329082A5E3569782D2814B3A89AA6A6BA73661DE39A864A6D7FBC",
+      "frozen_uel_sha256": "244B5A2C57F6877CF2E21848769F2A83C35E60D7E1D9727E937D1F5DE0FED696",
+      "committed_increment15_donor_sha256": "23BF5B62656EC4CE794F3688585594EDFD61643FC930E6C5147CB7397AB3D3D0",
+      "donor_increment": 15,
+      "target_increment": 16,
+      "target_u2_mm": 0.04625080951092959,
+      "phase_lower_bounds": "Authenticated original increment-15 committed nodal lower bounds",
+      "phase_upper_bounds": 1,
+      "unit_projection_penalty": 1,
+      "near_equality_fixed_dofs": 43,
+      "near_equality_classification_tolerance": 1e-14,
+      "diagnostic_acceptance_threshold": 1e-12,
+      "production_stationarity_tolerance": 1e-6,
+      "production_feasibility_tolerance": 1e-7
+    },
+    "execution_limits": {
+      "maximum_wall_seconds": 1800,
+      "maximum_coupled_newton_iterations": 100,
+      "maximum_backtracking_trials_per_iteration": 20,
+      "maximum_total_backtracking_trials": 1000,
+      "maximum_total_coupled_linear_solves": 200,
+      "maximum_phase_preflight_iterations": 500,
+      "maximum_phase_release_batch": 128,
+      "maximum_total_residual_and_jacobian_assembly_calls": 2000,
+      "automatic_retry": false,
+      "production_execution": false,
+      "production_artifact_modification": false,
+      "load_target_change": false,
+      "tolerance_relaxation": false,
+      "additional_remeshing": false,
+      "restart_from_diagnostic_arrays": false
+    },
+    "mathematical_formulation": {
+      "unknowns": "x = (u_free, d, lambda)",
+      "history_law": "H_trial(u) = max(H15, psi_plus(u)) at every integration point",
+      "coupled_residual": "F(x) = [R_u(u,d), G_d(u,d,H_trial(u)) + lambda, Phi_original(d,lambda)]",
+      "jacobian_block_rows": [
+        [
+          "Kuu",
+          "Kud",
+          "0"
+        ],
+        [
+          "Kdu",
+          "Kdd",
+          "I"
+        ],
+        [
+          "0",
+          "P_d",
+          "P_lambda"
+        ]
+      ],
+      "history_derivative_active_branch": "D_u H_trial = D_u psi_plus when psi_plus > H15",
+      "history_derivative_inactive_branch": "D_u H_trial = 0 when psi_plus < H15",
+      "history_derivative_switching_branch": "Use a documented deterministic generalized derivative at equality, consistent with the residual and one-sided directional checks.",
+      "projection_definition": "Let z = d + lambda. For a permanently fixed near-equality DOF, Phi = lower - d. Otherwise Phi = lower - d if z < lower, Phi = 1 - d if z > 1, and Phi = lambda otherwise.",
+      "projection_derivatives": {
+        "fixed_lower_and_upper_projection_branches": [
+          -1,
+          0
+        ],
+        "interior_projection_branch": [
+          0,
+          1
+        ]
+      },
+      "matrix_symmetry_assumption": "NONE. Do not force Kdu = transpose(Kud). The frozen mixed degradation/history formulation need not yield symmetric off-diagonal coupling.",
+      "linear_solver": "Sparse unsymmetric direct solve or mathematically equivalent sparse active-set elimination. No dense global Jacobian conversion."
+    },
+    "implementation_stages": [
+      {
+        "stage": "A",
+        "name": "Authentication and predecessor reproduction",
+        "requirements": [
+          "Create a separate successor diagnostic script without modifying the frozen production deck, UEL, predecessor scripts or predecessor evidence.",
+          "Verify exact SHA-256 identities of all immutable inputs.",
+          "Initialize exclusively from the authenticated increment-15 committed donor.",
+          "Reproduce the predecessor quadratic identities, 43 permanently fixed DOFs, accepted phase projection, stationarity and 28-iteration result using the existing accepted algorithm.",
+          "Explicitly require reassembled predecessor projection and stationarity strictly below 1e-12.",
+          "Treat the historical phase result as a preflight test only. Reinitialize from the authenticated donor for the actual coupled experiment."
+        ]
+      },
+      {
+        "stage": "B",
+        "name": "Consistent history and Jacobian verification",
+        "requirements": [
+          "Evaluate the shared assembly with immutable H15 as the history floor and include_kdu=True.",
+          "Verify residual equivalence between the committed-floor assembly and the explicit recomputed trial-history residual at identical u, d and lambda.",
+          "Confirm that the mechanical, phase and projection residual definitions remain unchanged.",
+          "Identify integration points on active, inactive and switching history branches.",
+          "Record the dimensions, nonzero counts, norms and finite-value checks for Kuu, Kud, Kdu, Kdd, P_d and P_lambda.",
+          "Perform deterministic directional finite-difference verification of each Jacobian block using a perturbation-size study.",
+          "Use branch-preserving directions for smooth derivative checks and appropriate one-sided checks at history and projection switches.",
+          "Record actual perturbation sizes, branch changes, numerical derivative errors and roundoff sensitivity.",
+          "Require an explainable finite-difference convergence range before accepting the coupled Jacobian. As a diagnostic derivative-verification gate, target relative directional error no greater than 1e-5 for well-resolved smooth nonzero derivative tests, with explicit scale-aware absolute treatment of near-zero derivatives.",
+          "Verify that Kdu is not unintentionally suppressed by using an already-maximized history as the differentiation floor.",
+          "If residual equivalence or derivative verification fails, terminate with FAIL_COUPLED_JACOBIAN_VERIFICATION and do not enter Newton iterations."
+        ]
+      },
+      {
+        "stage": "C",
+        "name": "One bounded safeguarded coupled Newton attempt",
+        "requirements": [
+          "Solve the simultaneous residual system at the unchanged increment-16 displacement target.",
+          "Maintain all prescribed displacement boundary conditions exactly.",
+          "Permanently eliminate or exactly enforce the 43 near-equality phase DOFs.",
+          "Maintain the original committed lower bounds and unit upper bounds.",
+          "Use an active-set or semismooth Newton correction that handles bound activation without uncontrolled clipping.",
+          "For every candidate evaluation, recompute H_trial directly from immutable H15 and the candidate displacement.",
+          "Do not accumulate the maximum history reached during rejected line-search trials or accepted nonlinear iterates.",
+          "Use a documented safeguarded residual-based merit function and feasible backtracking.",
+          "If an exact blocking step is zero, resolve the blocking active set consistently rather than accepting a zero-length iteration or silently clipping a material bound violation.",
+          "Permit changes in phase damage between nonlinear iterates only within the committed physical admissible set.",
+          "Record every accepted and rejected Newton trial, step length, original unscaled residual block, linear-solve residual, active-set size, history activation count, signed damage changes and merit value.",
+          "Do not substitute physical total-energy minimization for a residual globalization method unless an appropriate potential for the actual frozen history-dependent formulation has been established.",
+          "Do not relax 1e-12, change the target, add viscosity, change material properties, alter irreversibility enforcement or introduce a new production formulation.",
+          "Terminate on convergence, invalid Jacobian, singular or failed linear solve, nonfinite state, irrecoverable feasibility violation, exhausted backtracking, meaningful recurrent cycle, arithmetic stagnation or any execution limit."
+        ]
+      },
+      {
+        "stage": "D",
+        "name": "Candidate scientific audit",
+        "requirements": [
+          "Only enter candidate acceptance auditing when every original residual block and the full combined infinity norm are strictly below 1e-12 at the same u, d, lambda and recomputed trial history.",
+          "Reassemble the original residual from the final candidate rather than relying on a predicted Newton residual.",
+          "Check the complete established seven-residual audit using the authenticated geometry, original bound conventions and original production audit thresholds.",
+          "Measure exact boundary-condition consistency and reaction-force reconstruction.",
+          "Verify signed nodal damage change relative to the committed donor and signed integration-point history change relative to H15.",
+          "Report phase lower-bound and upper-bound violations explicitly, including the permanently fixed DOFs.",
+          "Compute actual physical elastic and fracture energies using authenticated field definitions.",
+          "Compare candidate and donor energies and report the signed external-work contribution of every prescribed displacement or other applicable loading channel.",
+          "Distinguish endpoint trapezoidal work estimates from an independently established path-integrated work value.",
+          "Report absolute and appropriately normalized energy defects without introducing a favorable normalization or inventing a new acceptance tolerance.",
+          "Never substitute zero for missing energy fields.",
+          "If required audit quantities cannot be established, classify the result as COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE rather than physical acceptance.",
+          "Even a successful local coupled diagnostic remains noncommitted and requires independent review before any production continuation."
+        ]
+      },
+      {
+        "stage": "E",
+        "name": "Evidence publication and independent review",
+        "requirements": [
+          "Archive all authentication results, Jacobian verification data, complete numerical trace, termination reason and execution-limit accounting.",
+          "Publish convergence curves for the full coupled residual and each original residual block against the unchanged 1e-12 threshold.",
+          "Publish the original donor mesh and damage field, final diagnostic damage field and signed damage-increment contours using identical spatial coordinates and comparable contour scales.",
+          "Label every unsuccessful or unaudited state DIAGNOSTIC_ONLY.",
+          "Record actual local CPU and wall-clock costs without combining them with historical HPC production metrics.",
+          "Generate a commit-pinned manifest containing actual artifact SHA-256 values.",
+          "Use narrowly scoped staging and preserve every unrelated dirty repository path.",
+          "Commit and push only the successor evidence and required coordination changes through permitted repository operations.",
+          "Dispatch exactly one independent review through the guarded bridge mechanism when transport and session ownership permit.",
+          "Do not automatically start another numerical experiment after either success or failure."
+        ]
+      }
+    ],
+    "permitted_terminal_classifications": [
+      "FAIL_INPUT_AUTHENTICATION",
+      "FAIL_PREDECESSOR_REPRODUCTION",
+      "FAIL_COUPLED_JACOBIAN_VERIFICATION",
+      "FAIL_COUPLED_LINEAR_SOLVE",
+      "FAIL_FEASIBILITY",
+      "FAIL_BACKTRACKING",
+      "FAIL_RECURRENT_CYCLE",
+      "FAIL_ARITHMETIC_STAGNATION",
+      "FAIL_EXECUTION_LIMIT",
+      "FAIL_FULL_AUDIT",
+      "COUPLED_RESIDUAL_PASS_AUDIT_INCOMPLETE",
+      "COUPLED_PASS_DIAGNOSTIC_PENDING_REVIEW"
+    ],
+    "success_condition": "A simultaneously feasible candidate at the unchanged target U2=0.04625080951092959 mm, with the original mechanical, phase stationarity, projection and combined residual infinity norms all strictly below 1e-12, independently checkable full seven-residual and physical evidence, and no violation of immutable inputs or execution limits.",
+    "failure_condition": "Any required authentication, derivative, feasibility, residual, audit or resource gate fails. Preserve the resulting bounded negative evidence and return for independent review. Do not retry automatically."
+  },
+  "research_priority": {
+    "selected": "CONSISTENT_COUPLED_NEWTON",
+    "not_selected": [
+      "Additional fixed-phase mechanical iterations",
+      "An unmodified repetition of the 200-sweep alternating diagnostic",
+      "Unbounded alternating minimization",
+      "Tolerance relaxation",
+      "Immediate load-path modification",
+      "Production Abaqus resubmission",
+      "Additional remeshing or transfer"
+    ],
+    "rationale": "The fixed-phase mechanical block already reaches near-machine-precision equilibrium. The critical new numerical question is whether a consistent off-diagonal coupled correction can eliminate the residual generated by the changing phase field. The history-derivative calling-pattern issue identified in the shared assembly must be resolved and verified before interpreting another coupled failure."
+  },
+  "operational_constraints": {
+    "execution_agent": "Claude Code",
+    "preserve_existing_session": true,
+    "preserve_master_goal": true,
+    "additional_pbs_budget": 0,
+    "preserve_cumulative_pbs_count": 138,
+    "preserve_frozen_production_artifacts": true,
+    "preserve_historical_job_1424916": true,
+    "preserve_predecessor_evidence": true,
+    "preserve_unrelated_dirty_paths": true,
+    "no_destructive_git_operations": true,
+    "no_direct_bridge_ready_file_writes": true,
+    "no_duplicate_bridge_dispatch": true,
+    "no_permission_classifier_bypass": true,
+    "no_fabricated_dispatcher_attestation": true,
+    "transport_resume_condition": "Apply the next instruction only after the receiving agent validates the matching review envelope, task identity, canonical hashes, freshness, session ownership and applicable authorization. If the previously reported PAD publication or permission-classifier blocker persists, preserve the transaction and enter WAIT with the master goal OPEN. Resume only through the supported guarded transport and transaction-owner reconciliation mechanisms. Do not use this response to bypass a permission or publication gate.",
+    "research_freeze": "2026-12-13",
+    "thesis_submission": "2027-01-13",
+    "deadline_policy": "Neither deadline changes scientific acceptance requirements."
+  },
+  "review_limitations": [
+    "This review independently inspected commit-pinned repository source files, the complete numerical trace, the predecessor evidence, the convergence PNG and the machine-readable research policy.",
+    "The numerical trace was independently analyzed, but the diagnostic itself was not rerun by the reviewer.",
+    "Artifact SHA-256 values are echoed from the supplied manifest and were not independently recalculated over all artifact bytes.",
+    "The authenticated binary donor and frozen production solver were not independently executed or reconstructed.",
+    "The proposed Newton algorithm, derivative-verification criteria and bounded iteration limits are new reviewer-selected experimental controls, not previously demonstrated solver performance.",
+    "The proposed coupled tangent is mathematically motivated by the retrieved source but must pass the specified derivative verification before numerical use.",
+    "This response is an independent scientific review, not cryptographic dispatcher attestation or production execution authorization."
+  ],
+  "instruction": "Preserve and close the completed alternating coupled-block subtask as an approved bounded negative diagnostic record. Correct the report overstatements without overwriting the immutable original evidence. Subject to validated session and transport authorization, execute exactly one local same-target consistent-history semismooth coupled Newton diagnostic under the limits and scientific gates specified in this response. The highest-priority implementation requirement is correct differentiation of H_trial=max(H15,psi_plus(u)): pass immutable H15 to the internally maximizing shared assembly when constructing Kdu, and independently verify the complete coupled tangent. Do not merely activate include_kdu=True while continuing to pass already-maximized trial history. No additional PBS, no production modification, no load-target change, no tolerance relaxation and no diagnostic-array restart. Stop at the first terminal classification, publish the complete evidence and dispatch independent review.",
+  "next_instruction_to_antigravity": "CLAUDE CODE: Continue the existing METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 goal with task METHOD-C-CASE3-1427568-CONSISTENT-COUPLED-NEWTON-20261210. First authenticate the original increment-15 donor, production deck, frozen UEL and predecessor evidence. Implement one separate local diagnostic, preferably scripts/validation/diagnose_1427568_consistent_coupled_newton.py, preserving all historical artifacts. Explicitly reproduce and enforce the accepted fixed-quadratic preflight. Reinitialize from the authenticated donor and retain target U2=0.04625080951092959 mm. Build the simultaneous displacement-phase-multiplier generalized Jacobian using the original residual, immutable H15 as the history floor, correctly activated Kdu, Kud, Kuu, Kdd and the original projection derivative. Verify residual equivalence and deterministic directional derivatives before Newton execution. Use safeguarded feasible sparse unsymmetric Newton corrections with immutable committed bounds, all 43 fixed near-equality DOFs and nonaccumulating trial history. Permit exactly one diagnostic attempt, at most 100 coupled Newton iterations, 200 coupled linear solves, 20 backtracking trials per iteration, 1000 total backtracking trials, 2000 total residual/Jacobian assembly calls, 500 phase-preflight iterations, batch 128, and 1800 seconds total wall time. Zero additional PBS; cumulative 138 preserved. Acceptance requires every original residual block and combined residual strictly below 1e-12 at one state, followed by the established seven-residual, signed irreversibility, reaction, physical energy and complete external-work audits. Missing evidence is not a pass. If any gate fails, terminate and archive the bounded negative result without retry. Publish authenticated source, trace, Jacobian audit, convergence plot, spatial damage and damage-increment contours, resource accounting and a commit-pinned SHA-256 manifest. Preserve unrelated dirty paths and frozen production artifacts. Dispatch one independent review through the guarded bridge and validate the matching response before any subsequent operation. If the permission, ownership or transport blocker remains unresolved, enter WAIT and preserve the existing transaction without bypass or replay. Do not declare GOAL_COMPLETE. No production restart or forward-propagation claim is authorized by this review.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether a consistent displacement-phase-multiplier generalized Jacobian, including the active derivative of the trial history with respect to displacement relative to immutable increment-15 committed history, enables simultaneous constrained equilibrium at the original increment-16 target where 200 alternating block sweeps failed.",
+    "expected_numerical_result": "Either an independently reviewable same-target coupled diagnostic candidate with every original residual strictly below 1e-12 and complete seven-residual, physical energy, external-work, reaction and irreversibility evidence, or one quantitatively bounded negative result identifying the remaining derivative, linear-solve, globalization, feasibility or coupled-equilibrium obstruction.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "milestone_status": {
+    "FIXED_QUADRATIC_PHASE_PASS": "ACCEPTED_PREDECESSOR_PRESERVED",
+    "SAME_TARGET_ALTERNATING_COUPLED_DIAGNOSTIC": "APPROVED_BOUNDED_NEGATIVE_RESULT",
+    "CONSISTENT_COUPLED_JACOBIAN_VERIFICATION": "PENDING",
+    "SAME_TARGET_COUPLED_EQUILIBRIUM_AT_INCREMENT16": "NOT_ACHIEVED",
+    "PHYSICAL_CANDIDATE_ACCEPTANCE": "NOT_ACHIEVED",
+    "PRODUCTION_CONTINUATION": "NOT_AUTHORIZED",
+    "FORWARD_CRACK_PROPAGATION": "NOT_ESTABLISHED_BY_THIS_EXPERIMENT",
+    "METHOD_C_MASTER_GOAL": "OPEN"
+  },
+  "completion_statement": "Independent review of the bounded alternating coupled-block diagnostic is finished. Its negative result is accepted with the documented qualifications. The research goal remains OPEN. One bounded consistent coupled Newton diagnostic is the selected next scientific operation, subject to all existing authorization and transport gates."
+}

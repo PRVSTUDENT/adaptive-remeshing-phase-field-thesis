@@ -1,0 +1,72 @@
+{
+  "batch_name": "M1_MC_C3_STAGE_N2_C1_CONSTR_BATCH",
+  "adapter": "mode1-case3-methodc-incr-u-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n1_res_adaptive",
+  "historical_cumulative_pbs_submissions": 122,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "Live non-matching causal adaptive cycle 1 (N0_RES 1426939 -> N1_RES, INCR_U 244B5A2C...): Step-1-Hold *STATIC at du2=0.0 (physical u2=0.045731055069524 mm) must satisfy RF2 within [3.304148, 3.651954] kN (<=5.0% vs donor 3.478051 kN), all 7 frozen residual gates (mech/dir/rp<=1e-7, mpc<=1e-12, stat/phi<=1e-6, feas<=1e-7), exact physical [0,1] bounds, zero healing <=1e-7, 100% node/GP LOP2_COMMIT coverage; trailing Step-2-Advance *STATIC, RIKS (du2=+0.01 mm, INC=800) must demonstrate verified forward spatial crack propagation ahead of Hold tip; Advance rejected if Hold fails; CASE3-ENERGY-01 remains OPEN.",
+  "files": {
+    "PK_C3_N1_RES_INCR_U.inp": "6e241c5d7bfd7ddc265fbfb63de752c43f21381b273eac2b822d4787ae05f74c",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_N1_RES_DC.pbs": "754d4af816080bf15ecfb96d9a6317af79596e5c26064f5f1057d6cc67f42de8",
+    "submit_M1_MC_C3_N1_RES_SOLVE.pbs": "29b35fa2b2083baafdba65549b081156259ab58e6ef7c73ff465543ffc4bdc5f"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_N1_RES_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Case 3 N1_RES causal non-matching INCR_U datacheck (1 CPU, 16 GB, 1 h)",
+      "input": "PK_C3_N1_RES_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N1_RES_DC.pbs",
+      "datacheck": "PK_C3_N1_RES_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n1_res_adaptive/submit_M1_MC_C3_N1_RES_DC.pbs\"",
+      "command_sha256": "01e97cfbf675644aea7fe0ac10908e032b006bbfda835829f0117d0b70d8b172"
+    },
+    {
+      "id": "M1_MC_C3_N1_RES_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "Case 3 N1_RES causal non-matching INCR_U Hold + RIKS Advance solve (1 CPU, 16 GB, 4 h)",
+      "depends_on": [
+        "M1_MC_C3_N1_RES_DC"
+      ],
+      "input": "PK_C3_N1_RES_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N1_RES_SOLVE.pbs",
+      "datacheck": "PK_C3_N1_RES_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n1_res_adaptive/submit_M1_MC_C3_N1_RES_SOLVE.pbs\"",
+      "command_sha256": "00e1df47df007d376f3548983240d20f5fc595358a3ab8236e5ed44d5ba21502"
+    }
+  ],
+  "hypothesis": "Causal F1852 non-matching conformal refinement N0_RES (10643 elems) -> N1_RES (12208 elems) from live 1426939.mmaster02 checkpoint (2,400) with verified INCR_U (244B5A2C...) and shared GP transfer (6B421EB1...) satisfies frozen <=5.0% fixed-load Hold RF2 continuity (offline coupled prediction -0.4754%) and demonstrates genuine post-remesh spatial crack propagation during Step-2-Advance RIKS (INC=800)."
+}

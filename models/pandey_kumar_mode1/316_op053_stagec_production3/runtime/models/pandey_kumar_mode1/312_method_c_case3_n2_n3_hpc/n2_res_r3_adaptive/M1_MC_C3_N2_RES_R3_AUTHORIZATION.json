@@ -1,0 +1,72 @@
+{
+  "batch_name": "M1_MC_C3_STAGE_N2_C1_CONSTR_BATCH",
+  "adapter": "mode1-case3-methodc-incr-u-v1",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DIAGNOSTIC_COMBINED_SOLVE_WITH_RETROSPECTIVE_SCIENTIFIC_GATE",
+  "automatic_retry": false,
+  "max_submissions": 2,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_312_case3_n2_res_r3_adaptive",
+  "historical_cumulative_pbs_submissions": 128,
+  "dependency_review_path": "project_coordination/N2_DC_SCIENTIFIC_REVIEW.json",
+  "dependency_thresholds": {
+    "datacheck_errors": 0,
+    "uel_sha256_verified": 1
+  },
+  "required_state_checks": [
+    "datacheck_completed_banner",
+    "license_attribution_verified",
+    "n2_datacheck_receipt_hashed"
+  ],
+  "acceptance": "Live Option 1 N2_RES_R3 (INCR_U 244B5A2C...): Step-1-Hold *STATIC at du2=0.0 (u2=0.046783152717800 mm) must satisfy RF2 within [3.274111, 3.618755] kN (<=5.0% vs donor 3.446433 kN), all 7 frozen residual gates, exact [0,1] bounds, zero healing <=1e-7 vs donor, and 100% LOP2_COMMIT coverage; Step-2-Advance RIKS (du2=+0.025 mm, max_arc=0.05, INC=450) must achieve >0.1 mm connected tip growth past live R3 Hold and new activation in the 586-element causal newly refined N2_RES set; CASE3-ENERGY-01 accounts separately for donor->mapped->eq->Hold->Advance.",
+  "files": {
+    "PK_C3_N2_RES_R3_INCR_U.inp": "36c6a7c96a27519594a72b98269bc923fdb4e179ddc17a7c3df9cbc485747b59",
+    "f42_mixed_uel_v3_r2_incr_u.for": "244b5a2c57f6877cf2e21848769f2a83c35e60d7e1d9727e937d1f5de0fed696",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_M1_MC_C3_N2_RES_R3_DC.pbs": "cbceda60cf5ac5bbaf98b90c033e937e20992675fcbee1a3b0803ac757c7b9e9",
+    "submit_M1_MC_C3_N2_RES_R3_SOLVE.pbs": "da60cfff43934878fc6b0d774cdf711750b961c38bef399f88d704501ebec9bb"
+  },
+  "jobs": [
+    {
+      "id": "M1_MC_C3_N2_RES_R3_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Case 3 N2_RES_R3 Option 1 equilibrium-initialized datacheck (1 CPU, 16 GB, 1 h)",
+      "input": "PK_C3_N2_RES_R3_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N2_RES_R3_DC.pbs",
+      "datacheck": "PK_C3_N2_RES_R3_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_res_r3_adaptive/submit_M1_MC_C3_N2_RES_R3_DC.pbs\"",
+      "command_sha256": "0cdf173560ef1ba391978bdcc41da084d9306a5f34f42fc6a275798b524dbe62"
+    },
+    {
+      "id": "M1_MC_C3_N2_RES_R3_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "Case 3 N2_RES_R3 Option 1 equilibrium-initialized Hold + RIKS Advance solve (1 CPU, 16 GB, 4 h)",
+      "depends_on": [
+        "M1_MC_C3_N2_RES_R3_DC"
+      ],
+      "input": "PK_C3_N2_RES_R3_INCR_U.inp",
+      "user_subroutine": "f42_mixed_uel_v3_r2_incr_u.for",
+      "pbs": "submit_M1_MC_C3_N2_RES_R3_SOLVE.pbs",
+      "datacheck": "PK_C3_N2_RES_R3_INCR_U_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 4,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_312_case3_n2_res_r3_adaptive/submit_M1_MC_C3_N2_RES_R3_SOLVE.pbs\"",
+      "command_sha256": "24e7737c7637205f91d461d12a361bdd0cd6d60704a8d95a5cc4e674ffc94c34"
+    }
+  ],
+  "hypothesis": "Option 1 N2_RES_R3 (12,873 elems, frozen UEL 244B5A2C...) initializes Step-1-Hold from the exact offline damped monolithic equilibrium (u_eq, d_eq, lam_eq; RF2=3.403006 kN, -1.2601% vs 3.446433 kN donor) while preserving independent donor-derived guarded lb_mapped and H_mapped (41,334 GPs). This eliminates the 1427139 Step-1 Inc 1 undamped Newton overshoot across the refinement-induced snap-through so live Step-1-Hold converges cleanly and Step-2-Advance RIKS (du2=+0.025 mm, max_arc=0.05, INC=450) propagates into the 586-element causal newly refined N2_RES region."
+}
