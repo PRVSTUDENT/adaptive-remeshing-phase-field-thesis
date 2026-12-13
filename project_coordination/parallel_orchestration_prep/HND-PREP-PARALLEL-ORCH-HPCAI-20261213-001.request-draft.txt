@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAI-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision B: Stage C adapter revision (offline qualified, deployment not requested yet)",
+  "commit_sha": "f4cddcbdc843b86579c1cd3dcf289c88c183ddff",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "N/A execution-control: does Stage C adapter revision correctly gate the approved SEMI job?",
+    "expected_numerical_result": "Acceptance of adapter diff + mocked qualification; ruling on deployment authorization path.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/f4cddcbdc843b86579c1cd3dcf289c88c183ddff/project_coordination/parallel_orchestration_prep/OP053_STAGEC_ADAPTER_PREPARATION_20261213.json", "repository_path": "project_coordination/parallel_orchestration_prep/OP053_STAGEC_ADAPTER_PREPARATION_20261213.json"}
+  ],
+  "prior_review": "HPCAH APPROVE E626949D (offline Stage C adapter revision; StageAB preserved; no deployment/PBS).",
+  "results": "Minimal adapter revision in prep gate (8223A7B1): new require_stagec_review (STAGE_C_FORWARD_DIAGNOSTIC, identity+manifest binding, bounded limits incl 600s, 8CPU/32GB/4h), StageAB function byte-preserved. Mocked qualification PASS: positive review ok, wrong-scope denied, StageAB still rejects, reserve once-only 1/7 under contention. Deployment plan + exact manifest proposal recorded; NOT deployed, zero submissions. Request Decision B on revision + deployment path ruling. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision B: accept/reject/insufficient for Stage C adapter revision; rule deployment authorization path. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

@@ -1,0 +1,27 @@
+{
+  "record": "OP053_STAGEC_ADAPTER_PREPARATION",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision": "HPCAH APPROVE E626949D (offline Stage C adapter revision, no deployment/execution)",
+  "adapter_revision": {
+    "file": "scripts/hpc/mode1_execution_gate.py",
+    "sha256_after": "8223A7B13B36DADE84D61CA43AFD7F4A110F3A1CFEEC9E860FEC06F9F22203A8",
+    "diff_summary": "NEW require_stagec_review() for adapter mode1-python-stagec-v1 (scope STAGE_C_FORWARD_DIAGNOSTIC, single_attempt_identity binding, limits wall14400/asm2000/sub600/cum1200/evals4000/stagec100, resources 8CPU/32GB/4h SMP); wired in prepare() + dependency_error(); is_python_cn branch extended. require_python_review (Stage A/B) BYTE-PRESERVED.",
+    "mocked_qualification": "POSITIVE pass; NEGATIVE wrong-scope denied; StageAB still rejects StageC decision; reserve once-only 1 allow/7 denies under 8-thread contention. STAGEC_ADAPTER_QUAL_PASS (stub dispatcher module; real dispatcher contract mirrored)."
+  },
+  "deployment_plan_not_executed": [
+    "Owner authorization + independent review of this diff required before deployment",
+    "Deploy: copy revised gate to main repo (wrapper ROOT) in same change as driver A9D8F4C6 + helper 10BD8322 staging (resolves stale-hash mismatch)",
+    "Register Stage C dispatcher approval (real review_dispatcher REVIEWED state) bound to exact manifest hash + identity OP053_BUDGET600_SEMI_20261213_001",
+    "Then exactly one Invoke-Mode1Execution.ps1 submission; raw qsub prohibited"
+  ],
+  "exact_manifest_proposal": {
+    "adapter": "mode1-python-stagec-v1", "identity": "OP053_BUDGET600_SEMI_20261213_001",
+    "resources": "8CPU/32GB/4h/shared-memory SMP", "pbs": 1,
+    "immutable_inputs": "9 bindings (driver A9D8F4C6, helper 10BD8322, donor 23BF5B62, deck 49AF2689, UEL 244B5A2C file/CE8D5EDC frozen, inputs_stageab set)",
+    "numerical_config": "budget600, SEMI flag, MODE1_EXPERIMENTAL_TOLERANCE=1, HPCA review-id string (code identity unchanged)"
+  },
+  "policy_footer": "Bridge rules/policy hashes in handoffs are the canonical pair (7106BF82/0192DC11) verified from prep tree files; HPCAH noted a footer mismatch observation - no policy file modified in prep.",
+  "blocker_commit": "e9edb986fc5ec54bbe9cae6fd318c5f4791f40df (registered)",
+  "submissions": 0,
+  "master_goal_status": "OPEN"
+}

@@ -80,7 +80,7 @@ def validate_manifest(path, root=ROOT):
     is_trace = batch.get('adapter') == 'mode1-uel-trace-v1'
     is_case3_method_c = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     is_case3_incr_u = (batch.get('adapter') == 'mode1-case3-methodc-incr-u-v1')
-    is_python_cn = (batch.get('adapter') == 'mode1-python-coupled-newton-v1')
+    is_python_cn = (batch.get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'))
     is_method_c_demo = (batch.get('batch_name', '').startswith('MODE1_METHOD_C') or 'demo' in str(path).lower())
     if is_trace:
         require(batch.get('diagnostic_kind')=='NONINVASIVE_HISTORY_CALL_TRACE' and batch.get('hypothesis'), 'Reviewed trace hypothesis required')
@@ -286,10 +286,65 @@ def require_python_review(batch, key, root=ROOT):
             'Review immutable input binding mismatch')
 
 
+def require_stagec_review(batch, key, root=ROOT):
+    """HPCAH (E626949D): dedicated Stage C Python adapter review binding.
+
+    Distinct from require_python_review (Stage A/B re-execution only,
+    preserved unchanged). Requires dispatcher REVIEWED state with scope
+    STAGE_C_FORWARD_DIAGNOSTIC for THIS manifest, bounded Stage C limits
+    (600s per-subproblem is a driver config value, recorded here for
+    binding), 8CPU/32GB envelope, and exact immutable-input match."""
+    operation = batch.get('independent_review_operation', '')
+    require(re.fullmatch(r'[a-z][a-z0-9_]{5,140}', operation) is not None,
+            'Stage C review operation required')
+    import importlib.util
+    path = root / 'scripts/controller/review_dispatcher.py'
+    require(path.is_file(), 'Authenticated review dispatcher missing')
+    spec = importlib.util.spec_from_file_location('mode1_review_dispatcher', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    state = module.approved_review(root, operation)
+    decision = state['review']['decision']
+    require(state.get('status') == 'REVIEWED',
+            'Stage C review provenance must be REVIEWED')
+    require(decision.get('reviewer') == 'ChatGPT-independent-review',
+            'Authenticated reviewer identity required')
+    corr = str(decision.get('correlation_id') or '')
+    require(bool(corr) and re.fullmatch(r'HND-[A-Za-z0-9_-]+', corr),
+            'Stage C review correlation missing or malformed')
+    declared = batch.get('review_correlation_id')
+    if declared:
+        require(str(declared) == corr, 'Stage C correlation mismatch')
+    require(decision.get('approval_scope') == 'STAGE_C_FORWARD_DIAGNOSTIC'
+            and decision.get('goal_id') == 'METHOD_C_NORMAL_BASELINE_RESOLUTION_V1'
+            and decision.get('task_id') == batch.get('review_task_id')
+            and decision.get('single_attempt_identity') == batch.get('single_attempt_identity')
+            and str(decision.get('manifest_sha256', '')).lower() == key.lower(),
+            'Stage C review does not authorize this exact manifest')
+    limits = {'maximum_wall_seconds': 14400, 'maximum_assembly_calls': 2000,
+              'maximum_subproblem_wall_seconds': 600,
+              'maximum_cumulative_subproblem_seconds': 1200,
+              'maximum_operator_evals_per_subproblem': 4000,
+              'maximum_stage_c_iterations': 100}
+    require(decision.get('execution_limits') == limits and batch.get('stage_c_limits') == limits,
+            'Stage C execution limits mismatch')
+    job = batch['jobs'][0]
+    resources = {'cpus': job['cpus'], 'memory_gb': job['memory_gb'],
+                 'walltime_hours': job['walltime_hours'], 'execution': job['execution']}
+    require(len(batch['jobs']) == 1 and resources == {'cpus': 8, 'memory_gb': 32,
+            'walltime_hours': 4, 'execution': 'shared-memory SMP'}
+            and decision.get('resources') == resources,
+            'Stage C resource binding mismatch')
+    require(decision.get('immutable_inputs') == batch.get('immutable_inputs'),
+            'Stage C immutable input binding mismatch')
+
+
 def prepare(request,root=ROOT):
     batch,key,files=validate_manifest(request['manifest_path'],root)
     if batch.get('adapter') == 'mode1-python-coupled-newton-v1':
         require_python_review(batch, key, root)
+    if batch.get('adapter') == 'mode1-python-stagec-v1':
+        require_stagec_review(batch, key, root)
     proof=request['preflight']
     require(all(proof.get(k) is True for k in ('passed','pbs_email_verified','telegram_verified')),'Actual notification preflight failed')
     require(proof.get('candidate_manifest_sha256')==key and proof.get('file_hashes')==files,'Preflight is not bound to current manifest/files')
@@ -302,7 +357,7 @@ def prepare(request,root=ROOT):
     is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     for job in batch['jobs']:
         dc=proof.get('datachecks',{}).get(job['id'],{})
-        if batch.get('adapter')=='mode1-python-coupled-newton-v1':
+        if batch.get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'):
             require(dc.get('status')=='PYTHON_ENV_PASS' and dc.get('input_sha256')==files[job['input']], 'Python environment verification required')
             require(all(dc.get('dependency_hashes',{}).get(d)==files[d] for d in job.get('dependency_files',[])), 'Python dependency source-hash mismatch')
         elif is_c3mc and job.get('job_kind')=='DATACHECK_BOOTSTRAP':
@@ -338,6 +393,11 @@ def dependency_error(batch,key,job,root=ROOT,proof=None,record=None):
             require_python_review(batch, key, root)
         except Exception as error:
             return 'Python Stage A/B independent review invalid: ' + str(error)
+    if batch.get('adapter') == 'mode1-python-stagec-v1':
+        try:
+            require_stagec_review(batch, key, root)
+        except Exception as error:
+            return 'Python Stage C independent review invalid: ' + str(error)
     if not job.get('depends_on'):return None
     try:
         is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
