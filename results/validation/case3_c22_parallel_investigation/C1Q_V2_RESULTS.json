@@ -1,0 +1,13 @@
+{
+  "record": "C1Q_V2_RESULTS_GUARD_B",
+  "executor_model": "muse-ember-1.1",
+  "authority": "HND-C1Q-GUARD-20261213-001 (option B, fresh V2 envelope)",
+  "checkpoint": {"sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4", "initial": {"mech": 4.8134239649666455e-15, "phase": 2.7783972316069793e-06, "proj": 1.9058508078969306e-18, "rf2": 3.9337989426511575}},
+  "variants": [
+    {"id": "C1Q_BASELINE_GUARD_B_V2", "status": "SWEEP_LIMIT (20 sweeps, no PASS)", "terminal": {"mech": 4.503342143635791e-15, "phase": 5.721250136735281e-06, "proj": 9.667470013255702e-18, "rf2": 3.92785524641595}, "counters": {"asm": 61, "solves": 81, "phase_iters": 61}, "elapsed_s": 88.1, "state_sha256": "58433FE32160153045000F85AFC7B86ABB907EEE039B936EF4D8DD0069BB7F47", "min_d_minus_lb": 0.0, "n_decrease_vs_checkpoint": 4294, "n_decrease_vs_lb_beyond_tol": 0},
+    {"id": "C1Q_COUPLED_ACTIVESET_GUARD_B_V2", "status": "FAIL_RESOURCE_LIMIT SOLVE in QP (sweep 7)", "terminal": {"mech": 4.575333167888829e-15, "phase": 0.012027153688459035, "proj": 6.4e-21, "rf2": 3.7825270090636094}, "counters": {"asm": 30, "solves": 101, "phase_iters": 87, "ls": 159, "coupled_attempts": 7, "coupled_accepted": 7}, "elapsed_s": 69.4, "state_sha256": "10D0600A1DD1BCAE93310B40216E92EDA4D8C36C9387FDB00357ED2362464AE0", "min_d_minus_lb": 0.0, "n_decrease_vs_checkpoint": 4415}
+  ],
+  "gates": {"NUMERICAL_RESIDUAL_PASS": false, "FULL_PHYSICAL_QUALIFICATION_PASS": false, "feasibility_vs_lb": "PASS both (min d-lb = 0.0)", "history_floor": "assembler-enforced (fixed floors)"},
+  "interpretation": "Guard-B semantics verified operational (zero lb violations over all sweeps). Neither algorithm reduces phase stationarity below 1e-6 from sweep16 within budget: staggered QP stagnates/drifts (2.78e-6 -> 5.72e-6 over 20 sweeps); coupled Newton correction as implemented worsens phase residual (accepted 7/7 yet diverging to 1.2e-2) and exhausts solve budget inside QP. Coupled implementation remains UNQUALIFIED despite dimensional correctness - globalization/trust handling absent. No rerun without fresh authority. V1 failures reclassified per reviewer (guard inconsistency), preserved.",
+  "pbs": 0, "abaqus_runs": 0, "master_goal_status": "OPEN"
+}
