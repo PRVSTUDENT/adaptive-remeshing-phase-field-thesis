@@ -1,0 +1,392 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-F1852-F08-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "campaign_id": "METHOD_C_CASE3_FACTORIAL_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "17d97dc030319b5344b83acefa62328474131b1d",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "review_summary": "Decision B: APPROVE F08 as a documented failed numerical experiment. Accept the narrow F04-F08 comparison, but reject any conclusion that either solver family is fundamentally incapable of reaching equilibrium. Decision A: redirect temporarily from additional factorial executions to one bounded offline qualification of the V3 predecessor chain, fixed-load force continuity and F08 residual-merit inconsistency. Do not terminate the factorial campaign or accept V3 as a fully qualified production endpoint without evidence. The immediate priority is to resolve the outstanding scientific acceptance and residual-definition gaps before spending further computational resources.",
+  "decision_b": {
+    "decision": "APPROVE",
+    "accepted_classification": "FAIL_INCREMENT_1_FAIL_NO_ADMISSIBLE_DESCENT",
+    "production_acceptance": false,
+    "independent_verification": {
+      "status": "DIRECTLY_VERIFIED",
+      "commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/17d97dc030319b5344b83acefa62328474131b1d",
+      "artifacts_inspected": [
+        "results/validation/case3_f1852_factorial_f08.json",
+        "results/validation/case3_c22_parallel_investigation/FACTORIAL_F08_SUMMARY.json",
+        "results/validation/case3_f1852_factorial_f04.json",
+        "results/validation/case3_f1852_forward_v3.json"
+      ],
+      "canonical_rules_blob_unchanged": true,
+      "canonical_policy_blob_unchanged": true,
+      "verification_scope": "Committed numerical records and recorded trajectories inspected independently. Binary state arrays, solver execution and complete predecessor qualification have not been independently reproduced."
+    },
+    "f08_predictor": {
+      "target_displacement_mm": 0.050375,
+      "mechanical_residual": 5.332539965152705e-15,
+      "phase_stationarity_zero_lambda": 5.930700424902131e-05,
+      "phase_stationarity_consistent_lambda": 1.7280379498971088e-06,
+      "projection_residual_consistent_lambda": 3.049318610115481e-20,
+      "reaction_force_kN": 3.914560758724729,
+      "initial_merit": 4.219870521377166e-11,
+      "mechanical_gate": "PASS",
+      "phase_gate": "FAIL",
+      "projection_gate": "PASS",
+      "phase_exceeds_gate_factor": 1.7280379498971088,
+      "classification": "MECHANICALLY_EQUILIBRATED_NONCONVERGED_COUPLED_PREDICTOR"
+    },
+    "f08_line_search": {
+      "tr_calls": 1,
+      "attempted_trials": 12,
+      "accepted_trials": 0,
+      "first_alpha": 1.0,
+      "first_trial_merit": 5.7048465998343645e-05,
+      "last_alpha": 0.00048828125,
+      "last_trial_merit": 4.287302686643083e-09,
+      "smallest_trial_merit_relative_to_initial_approx": 101.6,
+      "first_trial_merit_relative_to_initial_approx": 1351901,
+      "interpretation": "Every evaluated trial increases the recorded nonlinear merit relative to the predictor. Even the smallest attempted step produces a merit approximately 102 times larger than the starting value. This is stronger evidence of a direction, merit-model or active-set consistency problem than a simple lack of outer iterations."
+    },
+    "f08_terminal_record": {
+      "assemblies": 16,
+      "recorded_solves": 1,
+      "outer_iterations": 1,
+      "elapsed_seconds": 26.595884800015483,
+      "reported_pbs_submissions": 0,
+      "accepted_physical_increments": 0,
+      "second_increment_attempted": false,
+      "front_initial_mm": 10.287232175,
+      "front_final_mm": 10.287232175,
+      "reported_crack_advancement_mm": 0.0,
+      "elastic_energy_kNmm": 0.09859799911037923,
+      "fracture_energy_kNmm": 0.0021610470864861482,
+      "total_recorded_internal_energy_kNmm": 0.10075904619686538,
+      "state_sha256": "8420E7A7D18DDA023E8D8D607D217ACDB595F5E2290122DA100A0621A751C7F2",
+      "state_classification": "NONCONVERGED_DIAGNOSTIC_ONLY"
+    },
+    "matched_f04_f08_comparison": {
+      "controlled_factors": {
+        "B": "Mechanically equilibrated predictor",
+        "C": "Two half-increments",
+        "first_target_mm": 0.050375
+      },
+      "predictor_scalar_equivalence": "DIRECTLY_VERIFIED",
+      "predictor_binary_array_equivalence": "MISSING",
+      "F04": {
+        "solver": "STAGGERED_CONSTRAINED",
+        "status": "FAIL_RESOURCE_LIMIT_INC1",
+        "best_recorded_phase_stationarity": 1.4182736577652901e-06,
+        "best_sweep": 20,
+        "last_recorded_phase_stationarity": 3.001082563795972e-05,
+        "last_recorded_mechanical_residual": 5.266620473065586e-15,
+        "assemblies": 399,
+        "elapsed_seconds": 490.90611640000134,
+        "accepted_physical_increments": 0
+      },
+      "F08": {
+        "solver": "COUPLED_BOUND_CONSTRAINED_TR",
+        "status": "FAIL_LINE_SEARCH_INC1",
+        "recorded_phase_stationarity_consistent_lambda": 1.7280379498971088e-06,
+        "mechanical_residual": 5.332539965152705e-15,
+        "assemblies": 16,
+        "elapsed_seconds": 26.595884800015483,
+        "accepted_physical_increments": 0
+      },
+      "supported_conclusion": "Neither tested configuration accepted the first physical increment. F04 continues through numerous staggered sweeps before residual deterioration, whereas F08 terminates immediately because none of its twelve trial steps is accepted.",
+      "unsupported_conclusions": [
+        "That staggered and coupled solver families are universally unsuitable.",
+        "That the trust-region radius is the established cause of F08 failure.",
+        "That the V3 checkpoint is the maximum physically attainable displacement.",
+        "That the remaining factorial combinations cannot succeed.",
+        "That F04 and F08 phase stationarity values are strictly comparable without verifying multiplier construction and residual normalization.",
+        "That F08 is computationally superior because it terminates sooner."
+      ]
+    }
+  },
+  "critical_new_findings": [
+    {
+      "finding": "MULTIPLIER_DEPENDENT_RESIDUAL_DISCREPANCY",
+      "evidence": "At the same reported mechanically equilibrated predictor, phase stationarity changes from 5.930700424902131e-5 with zero lambda to 1.7280379498971088e-6 with consistent lambda.",
+      "ratio_approx": 34.32,
+      "classification": "DIRECTLY_VERIFIED_RECORD",
+      "interpretation": "These may be legitimately different residual quantities. However, the multiplier convention, active-set classification and normalization must be reconciled before using them as interchangeable measures of convergence."
+    },
+    {
+      "finding": "MERIT_DIRECTION_CONSISTENCY_NOT_ESTABLISHED",
+      "evidence": "F08 reports twelve rejected trials, all with merit greater than the initial merit. The committed record does not include the actual directional derivative, finite-difference derivative, direction norms or active-set changes required by the preceding authorization.",
+      "classification": "DIRECTLY_VERIFIED_RECORD_AND_MISSING_DIAGNOSTICS",
+      "interpretation": "It is not possible to independently establish that the generated F08 direction was a true descent direction for the nonlinear merit actually used in the line search."
+    },
+    {
+      "finding": "DONOR_PHYSICAL_QUALIFICATION_STILL_OUTSTANDING",
+      "evidence": "The F08 and F04 result records do not establish the mandatory predecessor fixed-load force-continuity, complete history-preservation and energy/work qualification.",
+      "classification": "MISSING",
+      "interpretation": "Repeated forward execution cannot substitute for qualification of the common starting state."
+    }
+  ],
+  "v3_endpoint_assessment": {
+    "displacement_mm": 0.05025,
+    "mechanical_residual": 5.313024326047966e-15,
+    "phase_stationarity": 9.94347536925162e-07,
+    "projection_residual": 3.469446951953614e-18,
+    "reaction_force_kN": 3.9048472084549446,
+    "reported_crack_front_start_mm": 10.259440175,
+    "reported_crack_front_final_mm": 10.287232175,
+    "reported_front_advancement_mm": 0.027792,
+    "state_path": "results/validation/case3_f1852_forward_v3_state.npz",
+    "reported_state_sha256": "6382400F77291A5686AA529156A139E173EEE6BF694517B764F04DC2D9B99681",
+    "numerical_residual_acceptance": "PASS_RECORDED",
+    "physical_production_acceptance": "INSUFFICIENT_EVIDENCE",
+    "classification": "LAST_RECORDED_NUMERICALLY_CONVERGED_CANDIDATE",
+    "qualification_note": "V3 is valuable partial-demonstration evidence. Preserve it. Do not declare its full predecessor chain qualified, or its reported crack-front advancement physically established, without the required independent audits."
+  },
+  "decision_a": {
+    "decision": "APPROVE",
+    "selected_next_operation": "CASE3_F1852_V3_PREDECESSOR_AND_RESIDUAL_CONSISTENCY_AUDIT_V1",
+    "authorization_type": "ONE_BOUNDED_OFFLINE_SCIENTIFIC_AUDIT",
+    "selection_rationale": [
+      "F04 and F08 both fail before accepting the first half-increment.",
+      "The original owner priority is physically meaningful force continuity, not indefinite residual optimization.",
+      "The common V3 donor qualification remains outstanding despite repeated mandatory preflight requirements.",
+      "The newly exposed multiplier-dependent residual discrepancy and F08 merit behavior could compromise interpretation of subsequent factorial experiments.",
+      "With the December 15 code-finalization deadline, an evidence-based audit is more valuable than immediately launching another potentially incomparable solver experiment.",
+      "This operation does not abandon the factorial campaign or declare the research complete."
+    ],
+    "execution_envelope": {
+      "maximum_attempts": 1,
+      "maximum_walltime_seconds": 1800,
+      "maximum_read_only_residual_assemblies": 12,
+      "maximum_mechanical_equilibrium_solves": 0,
+      "maximum_phase_field_solves": 0,
+      "maximum_tr_direction_solves": 0,
+      "maximum_new_physical_load_increments": 0,
+      "maximum_new_meshes": 0,
+      "maximum_new_pbs_submissions": 0,
+      "maximum_automatic_retries": 0,
+      "maximum_state_commits": 0,
+      "maximum_additional_factorial_executions": 0,
+      "execution_environment": "Existing authenticated local repository and available numerical artifacts.",
+      "permitted_work": "Read-only artifact inspection, SHA256 verification, source-code inspection, deterministic residual evaluation of existing states and generation of audit records.",
+      "prohibited_work": "New equilibrium solves, numerical continuation, direction optimization, physical-model changes, checkpoint modifications or unauthorized remote transfers."
+    },
+    "audit_phase_1_common_donor_identity": {
+      "required_inputs": [
+        "results/validation/case3_f1852_forward_v3.json",
+        "results/validation/case3_f1852_forward_v3_state.npz",
+        "Authentic predecessor state and fixed-load transfer artifacts",
+        "Receiver mesh and source mesh manifests",
+        "Original material, boundary-condition and quadrature definitions"
+      ],
+      "expected_donor_sha256": "6382400F77291A5686AA529156A139E173EEE6BF694517B764F04DC2D9B99681",
+      "expected_receiver_mesh_sha256": "D68A4472C87DA20E5CEFEC76AECA028E0307A03E87FC0298E06B58AD6915EA0A",
+      "instructions": [
+        "Recompute both SHA256 digests from authentic local bytes.",
+        "Verify the reported 23664-element receiver mesh.",
+        "Identify the complete accepted predecessor chain from the original donor through fixed-load reconstruction to V3.",
+        "Record exact prescribed displacement, state identity, mesh identity and source hashes at every stage.",
+        "Do not replace missing predecessor artifacts with regenerated or later-state data.",
+        "Preserve the V3 checkpoint immutably."
+      ]
+    },
+    "audit_phase_2_fixed_load_force_continuity": {
+      "priority": "PRIMARY_PHYSICAL_QUALIFICATION",
+      "instructions": [
+        "Locate the authentic equilibrated donor immediately preceding the F1852 mesh transfer.",
+        "Locate the authentic equilibrated receiver after transfer at exactly the same prescribed displacement.",
+        "Verify identical force extraction convention, reaction component, units, boundary conditions and reference-point definitions.",
+        "Calculate the signed percentage force change as 100*(RF_receiver-RF_donor)/abs(RF_donor), when the donor force is nonzero.",
+        "Record the absolute force difference and donor force magnitude.",
+        "Apply the existing plus or minus five percent continuity gate.",
+        "Distinguish this fixed-load comparison from subsequent forward loading to V3.",
+        "If either equilibrated state is missing, classify continuity as MISSING rather than estimating it from a predictor or a later forward state.",
+        "Do not infer force continuity from agreement between a reconstructed receiver and its own stored receiver reaction."
+      ],
+      "completion_check": "Provide an authenticated same-displacement force pair with the computed continuity error and PASS or FAIL classification, or identify the exact missing artifact."
+    },
+    "audit_phase_3_history_and_energy": {
+      "instructions": [
+        "Inspect displacement, nodal damage and all committed quadrilateral and triangular integration-point history arrays.",
+        "Verify history preservation against the qualified mapped history floor.",
+        "Verify nodal damage irreversibility against the correct predecessor or mapped lower bound.",
+        "Report the maximum history loss, maximum nodal healing and violating entries.",
+        "Recover elastic energy, fracture energy and external-work evidence from the original fixed-load transfer and accepted forward increments.",
+        "Use existing formulation-consistent energy/work definitions and acceptance tolerances.",
+        "Do not impose a new arbitrary energy tolerance.",
+        "Do not treat recorded elastic and fracture energies alone as a complete energy-balance audit.",
+        "Document the crack-front measurement method, connected-component rule, threshold, mesh resolution and measurement uncertainty."
+      ]
+    },
+    "audit_phase_4_residual_and_merit_consistency": {
+      "required_inputs": [
+        "F04 predictor-construction source",
+        "F08 predictor-construction source",
+        "V8 coupled TR implementation",
+        "F08 residual and merit evaluation source",
+        "Existing F08 diagnostic state",
+        "Stored direction and multiplier arrays if available"
+      ],
+      "instructions": [
+        "Identify the exact mathematical definition of mechanical residual, phase stationarity, projection residual and feasibility violation.",
+        "Identify the norm, scaling and normalization of each residual.",
+        "Identify whether zero-lambda stationarity is a raw residual or a distinct KKT diagnostic.",
+        "Identify how consistent multipliers are constructed, including lower-bound and upper-bound sign conventions.",
+        "Compare the phase residual definitions used in F04, F08 and V3.",
+        "Verify that the initial merit and each trial merit use identical residual definitions, multiplier treatment, normalization and history-floor evaluation.",
+        "Verify that the TR model uses the derivative of the merit function actually evaluated by the nonlinear line search.",
+        "Inspect whether active-set or history-activation switches invalidate the directional linearization.",
+        "Determine whether the reported trust-region constraint is active, if sufficient saved diagnostics exist.",
+        "If the original direction vector is available, use bounded read-only one-sided finite-difference evaluations at admissible step sizes to compare the actual merit derivative with the stored analytical derivative.",
+        "If the direction vector is unavailable, mark directional consistency MISSING. Do not generate a new direction under this authorization.",
+        "Use no more than twelve total residual assemblies for the entire audit.",
+        "Do not modify residual formulas, solver implementations, physical equations or acceptance tolerances."
+      ],
+      "required_classifications": [
+        "RESIDUAL_DEFINITIONS_CONSISTENT",
+        "RESIDUAL_DEFINITIONS_DIFFERENT_BUT_DOCUMENTED",
+        "RESIDUAL_DEFINITIONS_INCONSISTENT",
+        "MERIT_DERIVATIVE_CONSISTENCY_PASS",
+        "MERIT_DERIVATIVE_CONSISTENCY_FAIL",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "completion_check": "Provide explicit equations and commit-pinned source locations for each residual and merit definition, together with a reproducible explanation of the zero-lambda versus consistent-lambda discrepancy and the available evidence for the F08 line-search failure."
+    },
+    "preserved_acceptance_criteria": {
+      "mechanical_residual_target": 1e-12,
+      "mechanical_residual_maximum": 1e-10,
+      "phase_stationarity_maximum": 1e-06,
+      "projection_residual_maximum": 1e-07,
+      "feasibility_violation_maximum": 1e-07,
+      "nodal_irreversibility_violation_maximum": 1e-07,
+      "fixed_load_force_continuity_maximum_percent": 5.0,
+      "committed_history_loss": "NONE",
+      "energy_work_consistency": "MANDATORY_EXISTING_QUALIFIED_CRITERIA",
+      "physical_crack_advancement": "CONNECTED_FRONT_ADVANCEMENT_EXCEEDING_MEASUREMENT_UNCERTAINTY"
+    },
+    "preserved_assets": {
+      "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "protected_job": "1424916",
+      "preserve_h15": true,
+      "preserve_corrected_kdu": true,
+      "preserve_method_a": true,
+      "preserve_common_donor": true,
+      "preserve_pbs_accounting": true,
+      "preserve_historical_results": true,
+      "allow_material_physics_changes": false
+    }
+  },
+  "factorial_matrix_update": [
+    {
+      "run": "F01",
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "status": "V4_HISTORICAL_EQUIVALENCE_PENDING"
+    },
+    {
+      "run": "F02",
+      "A": 0,
+      "B": 0,
+      "C": 1,
+      "status": "PLANNED_NOT_AUTHORIZED"
+    },
+    {
+      "run": "F03",
+      "A": 0,
+      "B": 1,
+      "C": 0,
+      "status": "PLANNED_NOT_AUTHORIZED"
+    },
+    {
+      "run": "F04",
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "status": "FAIL_RESOURCE_LIMIT_INC1"
+    },
+    {
+      "run": "F05",
+      "A": 1,
+      "B": 0,
+      "C": 0,
+      "status": "V8_EQUIVALENCE_CANDIDATE"
+    },
+    {
+      "run": "F06",
+      "A": 1,
+      "B": 0,
+      "C": 1,
+      "status": "PLANNED_NOT_AUTHORIZED"
+    },
+    {
+      "run": "F07",
+      "A": 1,
+      "B": 1,
+      "C": 0,
+      "status": "V8_EQUIVALENCE_CANDIDATE"
+    },
+    {
+      "run": "F08",
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "status": "FAIL_LINE_SEARCH_INC1"
+    }
+  ],
+  "subsequent_research_decision_rules": {
+    "status": "PLANNED_NOT_AUTHORIZED",
+    "if_donor_and_residual_audits_pass": "Return to independent review with F03 as the next proposed factorial cell. F03 provides a direct load-schedule comparison against F04 while retaining the same staggered solver and equilibrated predictor.",
+    "if_residual_or_merit_inconsistency_is_found": "Propose one targeted correction and verification experiment. Register any changed solver as a distinct variant. Do not silently alter the existing factorial A1 definition.",
+    "if_fixed_load_force_continuity_fails": "Prioritize resolving the original fixed-load transfer discrepancy before further production advancement.",
+    "if_mandatory_predecessor_evidence_is_missing": "Preserve the V3 numerical result and report the exact missing artifact. Propose bounded evidence recovery rather than another forward solve.",
+    "if_all_remaining_scientific_work_cannot_be_completed_before_code_freeze": "Preserve the defensible partial demonstration and its limitations. Do not describe the incomplete Method C qualification as a successful completed framework."
+  },
+  "required_outputs": [
+    "V3 donor and receiver mesh SHA256 verification manifest.",
+    "Complete predecessor-chain identity table.",
+    "Authenticated same-load donor and receiver force comparison.",
+    "Committed-history and nodal irreversibility audit.",
+    "Energy/work consistency audit with explicit units and acceptance definitions.",
+    "Crack-front measurement and uncertainty assessment.",
+    "Residual-definition comparison covering V3, F04 and F08.",
+    "Explanation of zero-lambda and consistent-lambda residual differences.",
+    "F08 merit and directional-derivative consistency audit.",
+    "Explicit evidence classification for every missing item.",
+    "Complete audit resource accounting.",
+    "Updated factorial matrix without fabricated equivalence or outcomes.",
+    "Commit-pinned audit records and fresh independent structured-review handoff."
+  ],
+  "reviewer_decisions_and_limitations": [
+    "I have deliberately selected a bounded scientific audit instead of immediately approving F03, F02 or F06.",
+    "This changes the immediate execution order but does not cancel the owner-requested factorial investigation.",
+    "The repeated missing predecessor qualification is a substantive scientific blocker, not merely a documentation inconvenience.",
+    "The F08 record does not establish that its generated direction was a valid descent direction for the actual nonlinear merit.",
+    "The multiplier-dependent residual difference is not automatically a software defect; its mathematical consistency must be checked.",
+    "The complete F04-F08 comparison is not yet a controlled quantitative main-effect estimate because state-array equivalence and residual-definition equivalence remain unverified.",
+    "No new numerical simulations were performed by this reviewer.",
+    "The audit limits of 1800 seconds and twelve read-only residual assemblies are reviewer-selected resource bounds.",
+    "Historical Case 3 fixed-load force discontinuities remain unresolved.",
+    "The December 15 code-finalization deadline does not waive scientific acceptance requirements.",
+    "The parent master goal remains OPEN."
+  ],
+  "instruction": "DIAGNOSE the common V3 predecessor qualification and F08 residual-merit consistency before executing another factorial combination. Preserve V3, F04, F08 and all historical evidence. Do not accept the endpoint as fully qualified or abandon the factorial campaign.",
+  "next_instruction_to_antigravity": "Execute CASE3_F1852_V3_PREDECESSOR_AND_RESIDUAL_CONSISTENCY_AUDIT_V1 exactly once under authenticated authority. Use existing artifacts and source code to verify the immutable V3 donor, receiver mesh, original fixed-load donor-receiver force continuity, committed-history preservation, nodal irreversibility and energy/work consistency. Reconcile residual and multiplier conventions across V3, F04 and F08, and investigate why all twelve F08 trial merits exceed the initial merit. If the saved direction exists, perform bounded read-only directional consistency checks; otherwise record the missing evidence without generating a new direction. Enforce walltime<=1800 seconds, total read-only residual assemblies<=12, equilibrium solves=0, TR solves=0, new load increments=0, PBS=0, retries=0 and new meshes=0. Preserve H15, corrected Kdu, frozen UEL, protected job 1424916, Method A and all original checkpoints. Publish an evidence-backed PASS, FAIL or INSUFFICIENT_EVIDENCE classification for each audit component. Commit and push the audit report and issue the next independent structured review. F03 remains the next proposed factorial cell if common donor and residual qualification pass, but is not authorized by this envelope. Do not execute F03, F02, F06, V9 or another numerical continuation automatically.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether the common V3 predecessor chain satisfies fixed-load physical acceptance and whether consistent residual, multiplier and merit definitions explain the observed F04 and F08 convergence failures.",
+    "expected_numerical_result": "One bounded offline scientific qualification audit containing authentic fixed-load force evidence, donor provenance, physical preservation checks and residual-merit consistency findings, with explicit missing evidence and a defensible basis for the next factorial operation.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
