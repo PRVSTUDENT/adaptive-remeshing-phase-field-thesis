@@ -1,0 +1,442 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "reviewer_model": "GPT-6.2",
+  "author": "command-code",
+  "author_model": "muse-ember-1.1",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-C1Q-V4-RESULTS-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "review_type": "DECISION_B_V4_PLUS_DECISION_A_REDUCED",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "rationale": "Accept the V4 negative numerical record and authorize one genuine reduced-space PDAS diagnostic. V4 establishes that the particular full-space Newton direction cannot take a positive feasible step from the current checkpoint. This is a more specific blocker than generic nonlinear convergence failure. The reported linear-system backward error is excellent, but it does not establish nonlinear tangent consistency. The directional finite-difference mismatch of approximately 29.26 percent remains unresolved. The next operation must explicitly construct a complementarity-consistent active set, retain displacement-phase coupling, and evaluate a genuinely feasible descent direction. Independent inspection confirms that the repository already contains a suitable sparse reduced-space solver. Reuse it directly instead of developing another independent solver.",
+  "review_summary": {
+    "A_decision_B_V4_results": {
+      "decision": "APPROVE",
+      "classification": "NEGATIVE_DIRECTION_FEASIBILITY_DIAGNOSTIC_ACCEPTED",
+      "results": {
+        "status": "STOP_NO_ADMISSIBLE_DESCENT",
+        "mechanical_residual_initial": 4.8134239649666455e-15,
+        "mechanical_residual_final": 4.8134239649666455e-15,
+        "phase_stationarity_initial": 2.7783972316069793e-06,
+        "phase_stationarity_final": 2.7783972316069793e-06,
+        "phase_stationarity_target": 1e-06,
+        "projection_residual": 1.9058508078969306e-18,
+        "reaction_force_initial_kn": 3.9337989426511575,
+        "reaction_force_final_kn": 3.9337989426511575,
+        "reaction_force_change_percent": 0.0,
+        "merit_initial": 1.360737736261299e-11,
+        "merit_final": 1.360737736261299e-11,
+        "linear_system_backward_error": 5.751524726485261e-15,
+        "model_directional_merit_slope": -2.7214754726360295e-11,
+        "directional_finite_difference_relative_mismatch": 0.2926135960150258,
+        "finite_difference_epsilon": 1e-06,
+        "maximum_feasible_step": 0.0,
+        "accepted_corrections": 0,
+        "full_size_assemblies_reported": 3,
+        "linear_solves_reported": 1,
+        "candidate_trials_reported": 1,
+        "elapsed_seconds": 6.660995699989144,
+        "checkpoint_sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+        "terminal_state_sha256_reported": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4"
+      },
+      "interpretation": [
+        "No new numerical state was accepted.",
+        "The unchanged reaction force is expected because the accepted state did not change.",
+        "The zero-percent force deviation is not a new successful force-continuity result.",
+        "The phase residual remains approximately 2.78 times above the required tolerance.",
+        "The full-space direction has a negative model merit slope but no positive feasible step.",
+        "Backtracking cannot repair a direction that points outside the admissible tangent cone at an active damage bound.",
+        "The appropriate correction is to construct a feasible active-set direction rather than continue reducing the step size toward zero.",
+        "This result does not establish failure of all full-space semismooth Newton methods. It establishes failure of the particular direction and feasibility treatment tested in V4."
+      ]
+    },
+    "B_mandatory_corrections_to_V4_interpretation": {
+      "decision": "APPROVE",
+      "corrections": [
+        {
+          "issue": "Tangent consistency claim",
+          "observation": "The committed summary describes the tangent as consistent despite a directional finite-difference mismatch of 0.2926135960150258.",
+          "required_correction": "Withdraw the definitive tangent-consistency claim. A small linear backward error establishes accurate solution of the assembled linear system, not correctness of that system as the derivative of the nonlinear residual. History and active-set switches may explain the discrepancy, but their contribution has not been demonstrated.",
+          "classification": "TANGENT_CONSISTENCY_NOT_ESTABLISHED"
+        },
+        {
+          "issue": "Zero feasible step",
+          "observation": "The V4 direction has alpha_max=0 and the recorded rejected trial uses alpha=0.",
+          "required_correction": "Classify this as failure to construct a feasible nonzero direction, not failure of a positive-step Armijo search. Do not spend additional assemblies evaluating an unchanged alpha=0 candidate."
+        },
+        {
+          "issue": "Active-bound population",
+          "observation": "The checkpoint contains approximately 4967 lower-bound phase nodes. The handoff attributes the zero feasible step to outward increments at bound nodes.",
+          "required_correction": "Publish the actual number and identities of offending nodes. The total number of lower-bound nodes is not automatically the number of nodes with outward Newton increments."
+        },
+        {
+          "issue": "Reported state identity",
+          "observation": "The V4 terminal NPZ hash is reported to equal the original checkpoint hash.",
+          "required_correction": "Preserve this as a reported binary identity until the actual NPZ bytes are independently verified. The committed scalar records support unchanged numerical metrics."
+        }
+      ]
+    },
+    "C_decision_A_next_operation": {
+      "decision": "APPROVE",
+      "selected_operation_id": "C1Q_REDUCED_SPACE_Pdas_FEASIBLE_COUPLED_V5",
+      "classification": "ONE_BOUNDED_LOCAL_REDUCED_SPACE_COUPLED_DIAGNOSTIC",
+      "authorization_status": "ACTIVATED_SUBJECT_TO_TARGETED_PREFLIGHT",
+      "reason": "The governing phase defect is concentrated at interior damage DOFs. A reduced-space PDAS direction can preserve valid active damage constraints while solving the coupled displacement and free-phase equations. This directly addresses the V4 zero-step blocker without relaxing damage irreversibility or returning to the unsuccessful Kdd-only staggered iteration.",
+      "primary_input": {
+        "checkpoint_path": "results/validation/case3_t3_v8_best_state.npz",
+        "checkpoint_sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+        "target_displacement_mm": 0.0505,
+        "damage_floor": "Authenticated physically committed T2 damage field lb.",
+        "history_floor": "Authenticated physically committed T2 integration-point history arrays hq and ht.",
+        "initial_phase_stationarity": 2.7783972316069793e-06,
+        "initial_reaction_force_kn": 3.9337989426511575
+      },
+      "required_existing_implementation": {
+        "path": "scripts/validation/reduced_space_pdas_newton.py",
+        "functions": [
+          "prescribed_damage_increments",
+          "reduced_kkt_solve_full",
+          "initial_active_membership",
+          "exact_switch_consistency",
+          "correct_active_set",
+          "reconstruct_prescribed_increments",
+          "armijo_acceptance"
+        ],
+        "solver_configuration": {
+          "sparse_direct": true,
+          "schur": false
+        },
+        "important_source_finding": "The inspected reduced_kkt_solve_full implementation supports a directly assembled sparse coupled block system. Its optional schur=True branch converts Kud_I to a dense array and constructs an explicit Schur complement. Do not enable that branch for this full-size Case3 diagnostic.",
+        "reuse_requirement": "Reuse the existing sparse reduced solver and active-set machinery. Add only the necessary integration, prospective accounting and diagnostic checks."
+      }
+    },
+    "D_mathematical_requirements": {
+      "governing_system": [
+        "R_u(u,d)=0",
+        "R_d(u,d,H_trial)+lambda=0",
+        "phi(d,lambda,lb,1)=0",
+        "H_trial=max(H_committed,psi_plus(u))"
+      ],
+      "reduced_system": {
+        "active_damage_increments": "dd_A=d_bound-d_A",
+        "mechanical_equation": "Kuu*du + Kud_I*dd_I = -Ru - Kud_A*dd_A",
+        "free_phase_equation": "Kdu_I*du + Kdd_II*dd_I = -Rd_I - Kdd_IA*dd_A",
+        "inactive_multiplier_increment": "dlam_I=-lam_I",
+        "active_multiplier_increment": "Reconstruct from the linearized active-node stationarity equation using the existing solver."
+      },
+      "active_set_requirements": [
+        "Do not permanently fix every node merely because its current damage equals the lower bound.",
+        "At a nonfixed lower-bound node, preserve activity only when consistent with the KKT sign conditions or the branch-consistent active-set correction.",
+        "Release a lower-bound node when its stationarity or directional complementarity condition requires release.",
+        "At a valid exactly active bound, prescribe zero damage increment.",
+        "At a node requiring correction onto its active bound, prescribe the actual bound-restoring increment.",
+        "Use the existing exact-switch treatment for nodes on the projection switching surface.",
+        "Retain both Kud and Kdu coupling blocks.",
+        "Do not substitute Kdd alone for the reduced coupled phase response.",
+        "Do not artificially lock the phase field at the V8 checkpoint.",
+        "Do not form a dense Schur complement or explicit Kuu inverse."
+      ],
+      "direction_validation": [
+        "Verify all residual and tangent block dimensions.",
+        "Reconstruct the complete displacement, phase and multiplier direction.",
+        "Report reduced-system backward error.",
+        "Report full-system residual consistency using the applicable generalized derivative.",
+        "Verify directional complementarity at active and exact-switch nodes.",
+        "Verify zero displacement increments at prescribed mechanical DOFs.",
+        "Count and identify any remaining outward damage increments at active bounds.",
+        "Require a genuinely positive feasible step before initiating nonlinear candidate trials.",
+        "Calculate the maximum feasible step without silently clipping the proposed full direction."
+      ]
+    },
+    "E_execution_sequence": {
+      "stage_1_preflight": {
+        "requirements": [
+          "Validate the current authenticated bridge continuation.",
+          "Verify the checkpoint binary hash and committed T2 floor identity.",
+          "Reproduce the starting mechanical, phase, projection and reaction-force metrics.",
+          "Verify that all arrays are finite and physically admissible relative to T2.",
+          "Inspect the existing reduced-space solver integration and actual block ordering.",
+          "Execute genuine small regression tests for lower-bound retention and release, upper-bound retention and release, coincident-bound handling, exact-switch consistency, nonfinite rejection and prospective budget exhaustion.",
+          "Ensure tests actually exercise the relevant failure paths rather than assign unconditional PASS flags."
+        ],
+        "execution_rule": "No additional general readiness handoff is required if these targeted prerequisites pass."
+      },
+      "stage_2_construct_feasible_reduced_direction": {
+        "requirements": [
+          "Assemble the current full residual and consistent coupled tangent.",
+          "Extract the actual Kuu, Kud, Kdu and Kdd blocks.",
+          "Construct the initial complementarity-consistent active membership.",
+          "Solve the sparse reduced coupled system using reduced_kkt_solve_full with sparse_direct=True and schur=False.",
+          "Reconstruct the complete phase and multiplier increments.",
+          "Use the existing exact-switch consistency and active-set correction routines to resolve remaining outward or inconsistent directions.",
+          "Record every active-set re-solve and its contribution to the operation budget.",
+          "Require alpha_max greater than zero before proceeding."
+        ],
+        "maximum_active_set_resolves_per_direction": 8,
+        "maximum_direction_constructions": 3
+      },
+      "stage_3_directional_tangent_verification": {
+        "requirements": [
+          "Investigate the unresolved V4 directional finite-difference mismatch of approximately 29.26 percent.",
+          "Use positive feasible one-sided perturbations along the actual reduced-space direction.",
+          "Use multiple decreasing perturbation magnitudes within the registered finite-difference budget.",
+          "Record lower-bound, upper-bound, projection and history-branch switches separately.",
+          "Compare actual residual changes with the branch-consistent directional derivative.",
+          "Report mismatch separately for mechanical, phase-stationarity and projection blocks.",
+          "Where available, report derivative consistency on smooth unchanged branches separately from nonsmooth switching contributions.",
+          "Do not claim tangent consistency merely because the reduced linear system was solved accurately."
+        ],
+        "maximum_full_size_finite_difference_evaluations": 6,
+        "failure_handling": "If a material unexplained tangent discrepancy remains on the actual feasible direction, preserve the direction and branch diagnostics and stop before accepting an unsupported Newton correction."
+      },
+      "stage_4_actual_residual_globalization": {
+        "merit": "M(x)=0.5*||F(x)||_2^2 using the unchanged registered residual scaling.",
+        "method": "Existing feasible-direction and Armijo acceptance infrastructure, with explicit directional merit slope and actual nonlinear candidate residual.",
+        "requirements": [
+          "Require a finite, strictly negative appropriate directional merit slope.",
+          "Use a positive feasible alpha.",
+          "Apply the actual coupled displacement, phase and multiplier direction consistently.",
+          "Use the existing Armijo sufficient-decrease condition, not merely strict merit reduction.",
+          "Do not evaluate an alpha=0 candidate.",
+          "Do not silently clip a direction after solving the reduced linear system.",
+          "Maintain T2 damage and committed-history floors throughout every trial.",
+          "Reject nonfinite or physically infeasible candidates.",
+          "If additional mechanical restoration is performed, verify the directional merit model for the restored path and evaluate actual acceptance at the restored candidate.",
+          "Record the governing phase infinity norm separately from aggregate merit.",
+          "Preserve the best state according to the governing phase residual, not only the L2 merit.",
+          "A candidate that reduces merit but increases the phase infinity norm may be retained as a diagnostic intermediate iterate, not falsely reported as improved phase qualification."
+        ],
+        "maximum_candidate_trials_per_direction": 8,
+        "maximum_total_candidate_trials": 24,
+        "maximum_accepted_corrections": 3
+      },
+      "stage_5_terminal_audit": {
+        "required_metrics": [
+          "Mechanical residual infinity norm.",
+          "Raw phase residual infinity norm.",
+          "Constrained phase stationarity infinity norm.",
+          "Natural residual under unchanged scaling.",
+          "Projection residual.",
+          "Interior residual-support node identities and coordinates.",
+          "Minimum damage change relative to T2.",
+          "Minimum damage change relative to sweep16.",
+          "Actual lower and upper damage feasibility.",
+          "Updated trial-history arrays and committed-floor comparisons.",
+          "Reaction force and signed checkpoint-relative difference.",
+          "Elastic and fracture energies.",
+          "External-work comparison where an authentic reference exists.",
+          "Complete prospective assembly, linear-solve, active-set and candidate accounting."
+        ],
+        "physical_commitment": "Not authorized by this diagnostic alone."
+      }
+    },
+    "F_bounded_execution_authority": {
+      "decision": "APPROVE",
+      "limits": {
+        "new_local_diagnostic_runs": 1,
+        "maximum_direction_constructions": 3,
+        "maximum_active_set_resolves_per_direction": 8,
+        "maximum_accepted_nonlinear_corrections": 3,
+        "maximum_candidate_trials_per_direction": 8,
+        "maximum_total_candidate_trials": 24,
+        "maximum_full_size_finite_difference_evaluations": 6,
+        "maximum_total_full_size_assembly_evaluations": 100,
+        "maximum_total_full_size_linear_solve_attempts": 60,
+        "maximum_aggregate_walltime_seconds": 1800,
+        "maximum_local_memory_gb": 16,
+        "maximum_BLAS_threads": 1,
+        "maximum_concurrent_full_size_workers": 1,
+        "automatic_retries": 0,
+        "new_PBS_submissions": 0,
+        "new_Abaqus_datachecks": 0,
+        "new_Abaqus_solver_runs": 0,
+        "new_ODB_extraction_runs": 0,
+        "new_mesh_transitions": 0,
+        "new_forward_load_increments": 0,
+        "new_Cycle22_numerical_runs": 0,
+        "frozen_UEL_modifications": 0,
+        "protected_job_1424916_modifications": 0,
+        "licence_gate_changes": 0
+      },
+      "accounting_requirements": [
+        "Count every actual full-size solve attempt before invoking the linear solver.",
+        "Include all active-set re-solves and any mechanical restoration solves.",
+        "Count all residual and tangent evaluations, including finite differences and rejected candidates.",
+        "Do not reset counters between operation stages.",
+        "Enforce the memory and walltime limits using available qualified local execution controls.",
+        "Preserve all historical consumed operation identities.",
+        "Stop prospectively at the first exhausted bound.",
+        "Publish an immutable new operation manifest and distinct output paths."
+      ],
+      "stop_conditions": [
+        "All registered numerical residual gates pass.",
+        "No complementarity-consistent feasible direction is obtained within the active-set budget.",
+        "A material unresolved directional tangent inconsistency is identified.",
+        "No positive admissible Armijo-decreasing trial is obtained.",
+        "A numerical or physical finite-value check fails.",
+        "An authorized execution bound is reached."
+      ]
+    },
+    "G_acceptance_gates": {
+      "mechanical_residual_target": 1e-12,
+      "mechanical_residual_upper_limit": 1e-10,
+      "phase_stationarity_upper_limit": 1e-06,
+      "feasibility_upper_limit": 1e-07,
+      "minimum_damage_change_vs_T2": -1e-07,
+      "committed_history_preservation": "MANDATORY",
+      "reaction_force_continuity_limit": 0.05,
+      "energy_work_consistency": "MANDATORY_FOR_FULL_PHYSICAL_QUALIFICATION",
+      "threshold_relaxation_authorized": false,
+      "force_reference_rule": "The checkpoint force of 3.9337989426511575 kN remains a diagnostic same-load reference. A qualified remeshing continuity claim requires an authenticated physically committed donor and a genuine receiver mesh transition.",
+      "missing_evidence": "MISSING_NOT_PASS"
+    },
+    "H_required_deliverables": [
+      "C1Q_V4_INTERPRETATION_ADDENDUM.json",
+      "C1Q_V5_REDUCED_SPACE_IMPLEMENTATION_AUDIT.json",
+      "C1Q_V5_EXECUTABLE_TESTS.json",
+      "C1Q_V5_ACTIVE_SET_DIRECTION_AUDIT.json",
+      "C1Q_V5_DIRECTIONAL_TANGENT_AUDIT.json",
+      "C1Q_V5_GLOBALIZED_REDUCED_RESULTS.json",
+      "Immutable execution manifest with exact source and checkpoint hashes.",
+      "Active-set membership and release-activation counts.",
+      "Outward-direction node table and actual feasible-step limit.",
+      "Per-direction sparse linear-system audit.",
+      "Candidate-step convergence and acceptance history.",
+      "Complete computational budget accounting.",
+      "Best admissible state NPZ with SHA-256 if a new state is obtained.",
+      "Residual-support and damage-change plots.",
+      "One precise subsequent operation proposal."
+    ],
+    "I_followup_strategy": {
+      "branches": [
+        {
+          "condition": "The reduced-space correction satisfies phase stationarity below or equal to 1e-6 and preserves mechanical and physical admissibility.",
+          "next_direction": "Complete the remaining history, force and energy/work qualification audit and immediately prepare the next genuine F1852 mesh transition."
+        },
+        {
+          "condition": "The reduced-space correction produces substantial phase reduction without reaching 1e-6 within three accepted corrections.",
+          "next_direction": "Request one focused continuation budget justified by the measured convergence rate and remaining residual support. Do not repeat the preceding failed algorithms."
+        },
+        {
+          "condition": "The reduced-space direction again has alpha_max=0.",
+          "next_direction": "Identify the specific unresolved active-set membership or directional complementarity defect. Do not initiate another zero-step line search."
+        },
+        {
+          "condition": "The feasible reduced tangent exhibits a material unexplained directional mismatch.",
+          "next_direction": "Correct the identified tangent block or nonsmooth branch derivative in the independent Python formulation before further nonlinear continuation."
+        },
+        {
+          "condition": "The direction is mathematically consistent and feasible but does not reduce the actual residual.",
+          "next_direction": "Investigate the existing bounded trust-region formulation or possible instability of the physical equilibrium branch."
+        },
+        {
+          "condition": "V5 again produces no meaningful numerical progress.",
+          "next_direction": "Do not spend the remaining research period repeatedly rebuilding the same continuation solver. Evaluate the authentic previously accepted T2 state or another qualified earlier-load donor as the starting point for the shortest defensible Method C adaptive demonstration. Preserve the current checkpoint as an explicitly unqualified diagnostic state."
+        }
+      ],
+      "research_priority": "Given the December 15 code-finalization deadline, prioritize obtaining a genuinely qualified remesh-and-continue cycle over indefinitely refining a single difficult checkpoint.",
+      "Cycle22_status": "PARKED_UNRESOLVED",
+      "Method_A_status": "PRESERVE_UNCHANGED",
+      "PAD_development_status": "PARKED"
+    }
+  },
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "17ab2b2a3b7930306d4356029b98dc1f8fbfa933",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/17ab2b2a3b7930306d4356029b98dc1f8fbfa933",
+      "finding": "Retrieved the V4 closeout commit and verified the addition of the detailed result record, combined summary and terminal NPZ artifact."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c1q_v4.json",
+      "finding": "The committed record reports one linear solve, one finite-difference evaluation, alpha_max=0, one rejected alpha=0 trial and no accepted corrections. Initial and final scalar numerical metrics are identical."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/C1Q_V4_RESULTS.json",
+      "finding": "The committed summary attributes the 29.26 percent directional mismatch to history and active-set switches. That attribution is reported but not independently demonstrated."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/reduced_space_pdas_newton.py",
+      "finding": "Inspected the actual reduced_kkt_solve_full implementation. It constructs a sparse block system containing Kuu, Kud_I, Kdu_I and Kdd_II, incorporates prescribed active damage increments, and reconstructs multiplier increments."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "scripts/validation/reduced_space_pdas_newton.py",
+      "finding": "The optional schur=True branch explicitly converts Kud_I to a dense array. The sparse_direct=True, schur=False configuration is therefore selected for the approved full-size diagnostic."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "The actual V4 Newton direction arrays, finite-difference branch changes, offending outward-direction node identities, binary state hashes and physical field calculations have not been independently reproduced."
+    },
+    {
+      "classification": "MISSING",
+      "finding": "Retrieval of the candidate V4 driver path scripts/validation/case3_c1q_v4.py returned HTTP 404 at the reviewed commit. The actual V4 driver source was not independently inspected in this review. Its correct path and source hash must be included in the addendum."
+    },
+    {
+      "classification": "INFERRED",
+      "finding": "A complementarity-consistent reduced-space active-set direction is an appropriate targeted remedy for the observed zero-feasible-step blocker. It does not guarantee phase convergence."
+    }
+  ],
+  "gaps": [
+    "No new qualified numerical state was accepted in V4.",
+    "The best available phase residual remains 2.7783972316069793e-6.",
+    "The V4 directional tangent mismatch remains unresolved.",
+    "The number and identities of actual outward-direction bound nodes remain unverified.",
+    "The actual V4 execution driver source was not independently retrieved.",
+    "The V4 terminal binary hash was not independently recomputed.",
+    "The reduced-space solver has not yet been executed for this specific approved checkpoint operation.",
+    "Actual committed-history preservation and energy/work evidence remain incomplete.",
+    "No new qualified transfer-force continuity result has been established.",
+    "Cycle22 remains unresolved, with approximately +60.89 percent as its best completed Abaqus factorial force error.",
+    "No genuine new adaptive mesh transition or forward physical crack propagation is established by this handoff."
+  ],
+  "next_instruction_to_antigravity": "CONTINUE WORKING IMMEDIATELY. Decision B accepts V4 as a negative direction-feasibility diagnostic. Decision A authorizes C1Q_REDUCED_SPACE_Pdas_FEASIBLE_COUPLED_V5. Use the original authenticated V8 sweep16 checkpoint and unchanged T2 damage and history floors. Reuse reduced_kkt_solve_full with sparse_direct=True and schur=False, together with the existing active-set correction, exact-switch and Armijo machinery. Do not permanently constrain all 4967 lower-bound nodes: determine the complementarity-consistent active membership and release nodes where required. Correct the unsupported V4 tangent-consistency claim; the 29.26 percent directional mismatch must be investigated along an actual feasible reduced-space direction. Construct a positive feasible coupled step, verify the applicable directional derivative, and execute genuine actual-residual globalization. Do not waste further evaluations on alpha=0 trials. One local diagnostic is authorized, with at most three direction constructions, eight active-set re-solves per direction, three accepted corrections, six full-size directional finite-difference evaluations, 24 candidate trials, 100 full-size assemblies, 60 linear-solve attempts and 1800 seconds, prospectively enforced. Zero PBS, zero Abaqus, zero new mesh transitions and zero forward increments. No additional general readiness review is required. If the phase residual passes 1e-6, complete physical qualification and prepare the genuine F1852 transition. If V5 again fails without meaningful improvement, identify the exact blocker and consider the authenticated earlier committed T2 donor for the shortest defensible adaptive demonstration rather than repeatedly restarting the same checkpoint. Preserve every historical result, the frozen UEL and Method A. Keep Cycle22 parked. The master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether a complementarity-consistent sparse reduced-space PDAS direction can overcome the zero-feasible-step blocker of V4 and reduce the interior phase equilibrium residual below 1e-6 while preserving the mechanically equilibrated state and committed T2 constraints.",
+    "expected_numerical_result": "One bounded local reduced-space coupled diagnostic with verified active-set membership, positive feasible direction, branch-consistent tangent audit, actual Armijo acceptance and prospectively enforced accounting, producing either a materially improved admissible state or a precise evidenced blocker.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": {
+    "decision_B_V4_negative_record": "APPROVED_WITH_QUALIFICATIONS",
+    "decision_A_reduced_space_V5": "APPROVED",
+    "V4_linear_system_accuracy": "EXCELLENT_REPORTED",
+    "V4_nonlinear_tangent_consistency": "NOT_ESTABLISHED",
+    "V4_directional_mismatch_percent_approx": 29.26136,
+    "V4_feasible_step": 0.0,
+    "V4_accepted_corrections": 0,
+    "V4_force_change_percent": 0.0,
+    "V4_force_preservation_interpretation": "UNCHANGED_STATE_NOT_NEW_TRANSFER_SUCCESS",
+    "best_available_phase_residual": 2.7783972316069793e-06,
+    "phase_target": 1e-06,
+    "new_phase_convergence_improvement": false,
+    "new_force_continuity_improvement": false,
+    "new_diagnostic_progress": true,
+    "next_operation": "C1Q_REDUCED_SPACE_Pdas_FEASIBLE_COUPLED_V5",
+    "authorized_new_local_diagnostic_runs": 1,
+    "authorized_full_size_assemblies": 100,
+    "authorized_full_size_linear_solve_attempts": 60,
+    "authorized_accepted_corrections": 3,
+    "authorized_candidate_trials": 24,
+    "authorized_walltime_seconds": 1800,
+    "new_PBS_budget": 0,
+    "new_Abaqus_budget": 0,
+    "cycle22_additional_campaigns": "PARKED",
+    "general_PAD_development": "PARKED",
+    "method_c_completion": "NOT_ESTABLISHED",
+    "master_goal_status": "OPEN",
+    "stop_research": false
+  }
+}
