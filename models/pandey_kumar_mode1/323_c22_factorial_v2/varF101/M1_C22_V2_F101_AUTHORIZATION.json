@@ -10,12 +10,12 @@
  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_323_c22_factorial_v2",
  "historical_cumulative_pbs_submissions": 154,
  "files": {
-  "PK_C22_V2_F101.inp": "64b9126d97c9775fe5dfabe4eb70b91df2fd65e90ca862c6705b572897b2feea",
+  "PK_C22_V2_F101.inp": "282ffb4bb7da5157dfe14c1e5653939342dacf2ae9ba9060c64c3a648c9699c0",
   "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
   "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
   "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
-  "submit_M1_C22_V2_F101_DC.pbs": "eda217424e3e7878ce34f8f1ca2c174db231e4189f9b3f869af00098d65108ba",
-  "submit_M1_C22_V2_F101.pbs": "fa59f2c9d1b96681dc8383b4493e4fe9e475807689efb6ff98f87322316328d9"
+  "submit_M1_C22_V2_F101.pbs": "fa59f2c9d1b96681dc8383b4493e4fe9e475807689efb6ff98f87322316328d9",
+  "submit_M1_C22_V2_F101_DC.pbs": "eda217424e3e7878ce34f8f1ca2c174db231e4189f9b3f869af00098d65108ba"
  },
  "jobs": [
   {
@@ -61,5 +61,15 @@
  "acceptance": "DC PASS banner then SOLVE hold; RF2 vs 0.4573776125907898 within \u00b15% + mech<=1e-10 diagnostic.",
  "submission_authorized": true,
  "datacheck_authorized": true,
- "solve_authorized": true
+ "solve_authorized": true,
+ "dependency_review_path": "project_coordination/C22_V2_FACT_F101_DC_SCIENTIFIC_REVIEW.json",
+ "dependency_thresholds": {
+  "datacheck_errors": 0,
+  "uel_sha256_verified": 1
+ },
+ "required_state_checks": [
+  "datacheck_completed_banner",
+  "license_attribution_verified",
+  "n2_datacheck_receipt_hashed"
+ ]
 }
