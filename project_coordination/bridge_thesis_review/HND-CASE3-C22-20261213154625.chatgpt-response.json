@@ -1,0 +1,480 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-C22-20261213154625",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "rationale": "Accept the Cycle 22 preparation inventory as partial completion of the parallel research-lane preparation. The reported availability of the original Cycle 21 and Cycle 22 artifacts removes the principal previously identified recovery obstacle, subject to authentication. Authorize one bounded, read-only recovery operation followed conditionally by the initial fixed-damage mechanical reconstruction diagnostic. This is the highest-value immediate investigation because it directly addresses the historical 92.03 percent force discontinuity without rerunning Cycles 1 through 21. Preserve the independent Cycle 1 research lane and all V8 checkpoint evidence. Do not yet execute unrestricted coupled fracture recovery or forward propagation.",
+  "review_summary": {
+    "A_preparation_inventory_review": {
+      "decision": "APPROVE",
+      "classification": "PARTIAL_PREPARATION_COMPLETE_DONOR_RECOVERY_REQUIRED",
+      "verified_commit": "fc17f75bada5d2be981175b7b90b45a8678d404f",
+      "verified_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/fc17f75bada5d2be981175b7b90b45a8678d404f",
+      "verified_preparation_record": "results/validation/case3_c22_parallel_investigation/CYCLE22_PREPARATION_RECORD.json",
+      "historical_job": "1425070.mmaster02",
+      "historical_job_name": "PK_COST_EXT_C3_MC",
+      "remote_artifact_directory": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c",
+      "historical_artifact_availability": "REPORTED_REMOTE_PRESENT_NOT_YET_AUTHENTICATED",
+      "lane_A": {
+        "status": "OPEN_CHECKPOINT_PRESERVED",
+        "best_V8_phase_residual": 2.7783972316069793e-06,
+        "best_V8_sweep": 16,
+        "pending_target_displacement_mm": 0.0505,
+        "best_checkpoint_path": "results/validation/case3_t3_v8_best_state.npz",
+        "best_checkpoint_recorded_sha256": "E02DE2EE2BA64CE1452609786E231C57D986B112BA92A4E26BFBCABB4F1AE1F4",
+        "instruction": "Preserve the current research progress. Do not treat Cycle 22 recovery as completion or replacement of the first-cycle forward-equilibrium investigation."
+      },
+      "lane_B": {
+        "identifier": "CASE3_C22_RUPTURE_ROOT_CAUSE_V1",
+        "status": "RECOVERY_CONDITIONALLY_APPROVED",
+        "priority": "HIGH",
+        "donor_cycle": 21,
+        "receiver_cycle": 22
+      },
+      "preparation_limitations": [
+        "The evidence commit contains one consolidated preparation record rather than all previously requested preparation artifacts.",
+        "The complete Case 2 versus Case 3 source-level comparison has not yet been published.",
+        "The remote file listing is described in the preparation record, but raw listing output, individual file sizes and remote SHA256 values are not provided.",
+        "The committed preparation record documents remote ls activity. The previous preparation envelope explicitly permitted zero new remote connections. Establish whether an existing authenticated connection was reused. If a new connection was opened, record the scope deviation instead of asserting full compliance.",
+        "Read-only access does not automatically establish that an operation was within its authorized connection limits.",
+        "The historical job ledger still contains an old in-progress status. Verify historical job identity through authentic scheduler and execution artifacts rather than silently treating that stale status as current.",
+        "The local Windows Cycle 21 and Cycle 22 state files belong to a separate simulation lineage. They must not be used as substitutes for HPC job 1425070."
+      ],
+      "conclusion": "The preparation has established a credible recovery route. It has not yet established authenticated donor-state availability or numerical causality."
+    },
+    "B_selected_recovery_and_diagnostic_operation": {
+      "decision": "APPROVE",
+      "operation_name": "CASE3_C22_V1_AUTHENTIC_DONOR_RECOVERY_AND_FIXED_DAMAGE_RECONSTRUCTION",
+      "selected_strategy": "Recover the original historical donor and receiver evidence, authenticate their state and mesh identities, and conditionally execute Test A only.",
+      "verified_historical_metrics": {
+        "cycle21": {
+          "previous_donor_force_kN": 0.979378,
+          "hold_force_kN": 0.963932,
+          "force_continuity_percent": -1.5771,
+          "terminal_force_kN": 0.457378,
+          "terminal_displacement_mm_reported": 0.271793,
+          "physical_elements": 26611,
+          "force_continuity_passed": true
+        },
+        "cycle22": {
+          "donor_force_kN": 0.457378,
+          "hold_force_kN": 0.036443,
+          "terminal_force_kN": 0.001665,
+          "absolute_hold_force_difference_kN": -0.420935,
+          "relative_hold_force_difference_percent": -92.0322,
+          "terminal_displacement_mm_reported": 0.271879,
+          "physical_elements": 26611,
+          "force_continuity_passed": false
+        }
+      },
+      "critical_diagnostic_distinctions": [
+        "The equal Cycle 21 and Cycle 22 element counts do not independently establish identical mesh geometry or connectivity.",
+        "The exact donor displacement must be extracted from the original converged donor frame, not reconstructed from the rounded summary value.",
+        "The true nodal phase-field degree of freedom must not be replaced by averaged element SDV1 values without explicit qualification.",
+        "The historical donor force of 0.457378 kN is a useful reproduction reference, but the authentic frame-specific extracted force is authoritative.",
+        "Test A must preserve damage and history exactly. It is an isolated mechanical reconstruction test, not a coupled fracture-equilibrium test.",
+        "The plus or minus 5 percent matched-load force criterion remains a genuine Test A acceptance gate. It must not be reduced to a merely informational quantity.",
+        "A subsequent converged physical instability experiment may demonstrate why fixed-load continuity is lost, but it does not retroactively convert the historical Cycle 22 failure into a pass.",
+        "A phase-field residual above 1e-6 during the fixed-damage isolation experiment is diagnostic evidence of donor disequilibrium. It does not by itself invalidate an otherwise successful mechanical reconstruction.",
+        "Full Method C physical acceptance still requires simultaneous mechanical and constrained phase-field equilibrium."
+      ],
+      "case2_comparative_reference": {
+        "source": "results/validation/post_meeting_dec2/case2_final_stage_metrics.csv",
+        "cycle4_donor_force_kN": 0.52314938,
+        "cycle4_hold_force_kN": 0.52111712,
+        "cycle4_hold_discontinuity_percent": -0.3885,
+        "cycle4_terminal_force_kN": 0.00095568259,
+        "cycle3_elements": 9959,
+        "cycle4_elements": 27465,
+        "important_difference": "Case 2 preserves force during the hold and undergoes its large fracture-related force reduction during forward loading. Its final stage also introduces substantial distal-region refinement. Case 3 experiences most of its force reduction during the reported hold stage.",
+        "instruction": "Use Case 2 as a comparative successful historical reference. Do not claim that its full modern KKT, history and energy acceptance criteria are independently established merely because its historical force-continuity gates passed."
+      }
+    },
+    "C_scientific_acceptance_and_post_severance_scope": {
+      "decision": "APPROVE",
+      "scope": "Approve recovery and isolated reconstruction diagnostics, not acceptance of historical Cycle 22 or completion of Method C.",
+      "production_acceptance_thresholds": {
+        "mechanical_residual_maximum": 1e-10,
+        "phase_stationarity_residual_maximum": 1e-06,
+        "feasibility_residual_maximum": 1e-07,
+        "fixed_load_force_continuity_maximum_percent": 5.0
+      },
+      "additional_physical_requirements": [
+        "Preserve committed damage irreversibility.",
+        "Preserve committed Gauss-point history.",
+        "Verify actual applied displacement and boundary conditions.",
+        "Maintain energy and external-work consistency.",
+        "Verify connected physical crack advancement.",
+        "Demonstrate multiple genuine adaptive cycles."
+      ],
+      "cycle23_to_60": {
+        "status": "SEPARATE_TERMINATION_QUALIFICATION_REQUIRED",
+        "historical_force_continuity_failures_preserved": true,
+        "reported_post_severance_cycles": 38,
+        "reported_post_severance_walltime_seconds": 2744,
+        "cycle23_absolute_force_discontinuity_N": 0.219,
+        "cycle60_absolute_force_discontinuity_N": 0.341,
+        "instruction": "Preserve all historical failures. Separately qualify terminal reaction-force extraction, structural severance detection and the existing residual-load stopping criterion. Do not declare the 38 subsequent failures resolved until the corrected termination mechanism has been independently tested.",
+        "scientific_interpretation": "A qualified stopping mechanism could prevent unnecessary post-severance adaptive cycles. It would not by itself explain or correct the Cycle 22 fixed-load collapse."
+      },
+      "master_goal_completion": false
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "GitHub commit fc17f75bada5d2be981175b7b90b45a8678d404f",
+      "finding": "The committed evidence contains the previous bridge review archive and a consolidated Cycle 22 preparation record."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_c22_parallel_investigation/CYCLE22_PREPARATION_RECORD.json",
+      "finding": "The preparation record preserves the V8 failure classification, identifies the independent Cycle 22 research lane, records the historical artifact directory and distinguishes the local Windows simulation lineage from the historical HPC simulation."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "source": "CYCLE22_PREPARATION_RECORD.json",
+      "finding": "The original Cycle 21 and Cycle 22 ODB, INP, DAT, MSG, STA, PRT, COM, PHYS.inp and state JSON files are reportedly present in the historical HPC directory. Their raw contents, individual sizes and binary hashes have not been independently inspected."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/cost_analysis_extended/case3_method_c_metrics.json",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/fc17f75bada5d2be981175b7b90b45a8678d404f/results/validation/cost_analysis_extended/case3_method_c_metrics.json",
+      "finding": "Cycle 21 force continuity passes at -1.5771 percent, while Cycle 22 fails at -92.0322 percent. Both records report 26611 physical elements."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/post_meeting_dec2/case2_final_stage_metrics.csv",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/64906705a001021e84f4cca00bf6fd7847d9d5f0/results/validation/post_meeting_dec2/case2_final_stage_metrics.csv",
+      "finding": "Case 2 Cycle 4 preserves the donor reaction force during fixed-load recovery and subsequently undergoes a substantial force drop during advancing load."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "project_coordination/sessions/2026-12-07_gemini-antigravity_case3_offline_hold_pdas_diagnostic_closeout.md",
+      "finding": "The historical investigation records potential hold-displacement precision, damage reconstruction, irreversibility and terminal-force extraction problems. Their individual causal contributions to Cycle 22 remain unresolved."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": ".agents/scripts/bridge_research_policy.json",
+      "commit": "fc17f75bada5d2be981175b7b90b45a8678d404f",
+      "finding": "Policy version 21 retains method_c_phase2_transfer_reequilibration among the allowed operations for the current Method C goal."
+    },
+    {
+      "status": "INFERRED",
+      "finding": "Authentic fixed-damage same-mesh reconstruction is the most informative initial physical experiment because it separates mechanical reconstruction from fracture evolution."
+    }
+  ],
+  "gaps": [
+    "Authentic Cycle 21 and Cycle 22 binary artifact hashes remain missing.",
+    "The raw remote listing and actual connection accounting have not been published.",
+    "The original Cycle 21 terminal converged frame has not yet been authenticated.",
+    "True nodal phase-field DOF3 availability remains unknown.",
+    "Committed Gauss-point history completeness and integration-point ordering remain unknown.",
+    "Exact mesh identity between Cycle 21 and Cycle 22 remains unverified.",
+    "Full-precision donor and receiver hold displacement values remain unverified.",
+    "The original donor's simultaneous mechanical and phase-field stationarity remains unverified.",
+    "The historical force-collapse mechanism remains unresolved.",
+    "The full Case 2 versus Case 3 implementation comparison remains incomplete.",
+    "The historical metrics and separate offline audit use differing increment and cutback accounting conventions for Cycle 22. Reconcile these against the authentic STA and MSG records.",
+    "The previously reported terminal-force extraction defect has not yet been independently qualified by an isolated regression.",
+    "The prior policy-digest discrepancy remains subject to authenticated owner reconciliation.",
+    "The numerical execution limits and recovery byte ceilings below are reviewer-selected finite technical envelopes, not measured artifact sizes or proof of independently allocated remote authority.",
+    "No remote connection, artifact transfer or physical numerical experiment was performed by this reviewer."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation_name": "CASE3_C22_V1_AUTHENTIC_DONOR_RECOVERY_AND_FIXED_DAMAGE_RECONSTRUCTION",
+    "instruction": "Execute exactly one bounded recovery-and-diagnostic operation for the historical HPC Cycle 21 to Cycle 22 transition. Authenticate the original files, extract the causal donor state and independent receiver comparison frames, and conditionally perform only the fixed-damage mechanical reconstruction experiment. Do not execute coupled damage evolution, forward load advancement, remeshing or unrestricted solver development.",
+    "priority": "HIGH",
+    "inputs": {
+      "source_commit": "fc17f75bada5d2be981175b7b90b45a8678d404f",
+      "historical_pbs_job": "1425070.mmaster02",
+      "remote_directory": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c",
+      "donor_basename": "PK_METHOD_C_CASE3_CYCLE21",
+      "receiver_basename": "PK_METHOD_C_CASE3_CYCLE22",
+      "reference_donor_force_kN": 0.457378,
+      "reference_receiver_hold_force_kN": 0.036443,
+      "reference_donor_displacement_mm_reported": 0.271793,
+      "reference_receiver_hold_displacement_mm_reported": 0.2718,
+      "reference_physical_element_count": 26611,
+      "frozen_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "output_namespace": "results/validation/case3_c22_parallel_investigation/"
+    },
+    "execution_sequence": [
+      {
+        "step": 1,
+        "name": "AUTHORITY_AND_RECOVERY_PREFLIGHT",
+        "requirements": [
+          "Verify authenticated controller authority for the exact read-only recovery scope.",
+          "Reconcile whether the preceding remote ls reused an existing connection or exceeded the previous zero-new-connection envelope.",
+          "Preserve all earlier transaction identities and original policy evidence.",
+          "Use the existing authorized HPC access mechanism only.",
+          "Do not bypass authentication, access restrictions, host verification or HPC maintenance controls.",
+          "Obtain the exact individual remote file sizes before transfer.",
+          "Verify local disk capacity with room for the recovered files and extracted arrays.",
+          "Stop before transfer if the aggregate artifact size exceeds the authorized byte ceiling.",
+          "Use a dedicated local recovery directory outside the V8 checkpoint namespace."
+        ]
+      },
+      {
+        "step": 2,
+        "name": "RECOVER_AUTHENTIC_CYCLE21_AND_CYCLE22_ARTIFACTS",
+        "requirements": [
+          "Recover the original Cycle 21 and Cycle 22 ODBs.",
+          "Recover the corresponding solver input decks, physical mesh decks, state JSONs, DAT, STA, MSG, PRT and COM files where available.",
+          "Recover only the historical job metadata and execution records necessary to establish source provenance.",
+          "Compute remote SHA256 and byte counts for every file selected for transfer.",
+          "Compute local SHA256 and byte counts immediately after transfer.",
+          "Require exact remote-to-local hash and size equality.",
+          "Record source path, destination path, source job, cycle, file type and recovery time.",
+          "Do not modify, delete, rename or truncate the remote originals.",
+          "Do not transfer unrelated simulation directories or the complete 60-cycle ODB collection.",
+          "Do not substitute local Windows simulation artifacts.",
+          "Do not commit large ODB binaries to GitHub. Publish their verified manifests and appropriately sized extracted evidence instead.",
+          "Stop on any unexplained hash mismatch, access failure or file-lineage discrepancy."
+        ]
+      },
+      {
+        "step": 3,
+        "name": "AUTHENTICATE_CAUSAL_DONOR_STATE",
+        "requirements": [
+          "Open the recovered ODB locally using the compatible Abaqus ODB API in read-only mode.",
+          "Do not start an Abaqus analysis, datacheck or new HPC extraction job.",
+          "Identify the actual final converged physical Cycle 21 increment using the ODB, STA, MSG and DAT evidence.",
+          "Record the exact step name, increment number, frame index, step time and total time.",
+          "Verify the donor state is a converged physical frame rather than an aborted increment, extrapolated field or postprocessed surrogate.",
+          "Extract full-precision nodal displacement components and the actual prescribed reference-point or boundary displacement.",
+          "Extract the authentic reaction-force quantity with a clearly stated sign convention and node-set definition.",
+          "Extract true nodal phase-field DOF3 or its verified equivalent if present.",
+          "Inventory all available field-output keys, component labels, output locations, element types and integration-point indices.",
+          "Extract committed Gauss-point history with its original element and integration-point association.",
+          "Distinguish committed history from current driving energy and any trial or extrapolated state.",
+          "Preserve element labels, node labels, coordinates, material properties and original boundary conditions.",
+          "Do not use any Cycle 22 field to reconstruct or enrich the Cycle 21 donor.",
+          "Generate an immutable donor-state manifest and authenticated numerical-array artifact."
+        ]
+      },
+      {
+        "step": 4,
+        "name": "PHASE_FIELD_AUTHENTICITY_GATE",
+        "requirements": [
+          "Verify whether the original UEL phase-field degree of freedom is available in the ODB nodal output.",
+          "If DOF3 is encoded within a displacement or other nodal field, establish the exact mapping using the original input deck and output definitions.",
+          "Distinguish true nodal phase-field values from SDV1 values stored at integration points or extrapolated to nodes.",
+          "Check the phase-field bounds and finite values.",
+          "Compare the authentic field with the historical state JSON representation where available.",
+          "Report discrepancy norms and affected-node counts without modifying the donor.",
+          "If true nodal damage is unavailable and cannot be established from authentic recorded data, classify the missing field explicitly.",
+          "Do not perform an inverse phase reconstruction and describe the result as an authentic donor.",
+          "Do not execute the fixed-damage physical reconstruction test using an unqualified SDV1-averaged surrogate."
+        ]
+      },
+      {
+        "step": 5,
+        "name": "VERIFY_MESH_IDENTITY_AND_RECEIVER_COMPARISON",
+        "requirements": [
+          "Compute canonical physical mesh fingerprints for Cycle 21 and Cycle 22.",
+          "Include node labels and coordinates, element labels, connectivity, element types, integration rules and relevant boundary-node sets.",
+          "Report both exact label-preserving identity and any verified equivalent reordered representation.",
+          "Distinguish the physical mesh from duplicated visualization elements, UEL layers and reference-point entities.",
+          "Do not infer identical meshes from equal element counts alone.",
+          "Extract the earliest available Cycle 22 restart or initial state.",
+          "Extract the final converged Cycle 22 Step 1 hold frame.",
+          "Extract the final converged Cycle 22 Step 2 advance frame.",
+          "Record actual applied displacement and reaction force at every selected frame.",
+          "Extract matching nodal damage and Gauss-point history fields where available.",
+          "Keep all receiver fields separate from the donor arrays.",
+          "Compare exact hold displacement with the authentic Cycle 21 terminal displacement.",
+          "Report the actual hold-displacement difference at full precision.",
+          "Determine whether the original boundary card rounded or otherwise altered the prescribed displacement.",
+          "Report raw damage and history differences using compatible field definitions and explicitly verified correspondence."
+        ]
+      },
+      {
+        "step": 6,
+        "name": "CONDITIONAL_TEST_A_FIXED_DAMAGE_MECHANICAL_RECONSTRUCTION",
+        "execution_condition": "Execute only if the original donor frame, true nodal damage, material formulation, physical mesh, displacement constraints and reaction-force definition are authenticated. All inputs required by the numerical assembler must be complete and qualified.",
+        "requirements": [
+          "Use only the original Cycle 21 physical mesh and authentic Cycle 21 terminal state.",
+          "Keep the authentic donor nodal damage fixed throughout the experiment.",
+          "Keep committed Gauss-point history fixed throughout the experiment.",
+          "Use the exact original donor displacement, not the rounded historical Cycle 22 hold value.",
+          "Preserve original material properties, degradation law, thickness, integration scheme and boundary conditions.",
+          "Reuse the qualified mechanical assembly formulation consistent with the historical UEL.",
+          "Do not silently substitute an assembler with incompatible constitutive or integration-point conventions.",
+          "Perform one initial physical assembly of the authentic donor displacement and damage.",
+          "Record initial mechanical residual, reaction force and elastic energy.",
+          "If the initial mechanical residual already satisfies 1e-10, do not perform an unnecessary linear solve.",
+          "If mechanical recovery is necessary, solve Kuu times delta_u equals minus Ru at fixed authentic damage.",
+          "Reassemble after the mechanical correction.",
+          "Verify mechanical residual at the actual corrected displacement and unchanged damage.",
+          "Record maximum and normwise displacement corrections.",
+          "Compare initial and recovered force against the authentic donor frame force.",
+          "Require absolute relative force discrepancy no greater than 5 percent.",
+          "Report absolute force discrepancy in kN and N.",
+          "Verify bitwise unchanged damage and committed-history arrays.",
+          "Record elastic-energy reconstruction difference.",
+          "If the complete phase formulation is authenticated and available from the same assembly, record constrained phase stationarity and projection residual diagnostically without solving or changing damage.",
+          "Do not classify a mechanical-only pass as a fully converged fracture equilibrium.",
+          "Do not perform coupled PDAS, a phase-QP solve, damage updates or load advancement.",
+          "Stop immediately on a demonstrated formulation mismatch, nonfinite state, missing authentic field or resource limit."
+        ],
+        "acceptance": {
+          "mechanical_residual_maximum": 1e-10,
+          "matched_load_force_discrepancy_percent_maximum": 5.0,
+          "damage_change_permitted": false,
+          "history_change_permitted": false,
+          "prescribed_displacement_change_permitted": false,
+          "phase_stationarity_acceptance_for_full_equilibrium": 1e-06,
+          "phase_stationarity_role_in_this_test": "DIAGNOSTIC_ONLY_BECAUSE_DAMAGE_IS_FIXED"
+        }
+      },
+      {
+        "step": 7,
+        "name": "INTERPRET_TEST_A_WITHOUT_OVERCLAIMING_CAUSALITY",
+        "requirements": [
+          "If the authentic donor initially passes mechanical equilibrium and force reproduction, report that mechanical state reconstruction is not presently identified as the primary obstruction.",
+          "If mechanical residual initially fails but fixed-damage recovery restores both residual and donor force, report evidence of mechanical disequilibrium in the recorded donor representation.",
+          "If fixed-damage recovery reaches mechanical equilibrium but the reconstructed force differs by more than 5 percent, prioritize damage representation, formulation consistency, boundary conditions and reaction-force extraction.",
+          "If the authentic donor mechanical test passes but constrained phase stationarity fails, report a possible coupled donor disequilibrium mechanism requiring subsequent investigation.",
+          "If the exact hold displacement differs from the donor displacement, report the discrepancy as a candidate numerical trigger, not established rupture causality.",
+          "If true nodal damage or committed history cannot be authenticated, stop at the corresponding field-availability blocker.",
+          "Do not infer physical ligament instability solely from an unsuccessful mechanical reconstruction.",
+          "Do not infer that the Cycle 22 failure is fixed simply because the donor can be reconstructed."
+        ]
+      },
+      {
+        "step": 8,
+        "name": "PUBLISH_COMPARATIVE_RECOVERY_EVIDENCE",
+        "requirements": [
+          "Publish the raw remote file inventory with exact sizes and SHA256 values.",
+          "Publish transfer accounting and hash-verification results.",
+          "Publish authenticated donor frame metadata and extracted-state manifest.",
+          "Publish receiver initial, hold and advance frame metadata.",
+          "Publish the mesh-identity comparison.",
+          "Publish the phase-field and history authenticity audit.",
+          "Publish the measured exact displacement and reaction-force comparison.",
+          "Publish Test A numerical results if its authentication gates allowed execution.",
+          "Publish donor and receiver mesh and damage visualizations with explicit frame identities.",
+          "Publish the raw solver-log accounting needed to reconcile Cycle 22 increments and cutbacks.",
+          "Continue the Case 2 versus Case 3 source-level comparison as read-only preparation using the recovered evidence.",
+          "Preserve historical Cycle 22 and Cycle 23 through Cycle 60 failure records.",
+          "Return one matching structured independent-review handoff.",
+          "Do not automatically launch Tests B, C, D or F."
+        ]
+      }
+    ],
+    "execution_limits": {
+      "recovery_and_diagnostic_operations_max": 1,
+      "total_walltime_seconds_max": 1800,
+      "read_only_remote_recovery_sessions_max": 1,
+      "authenticated_transport_connections_max": 2,
+      "remote_transfer_payload_bytes_max": 4294967296,
+      "remote_transfer_payload_GiB_max": 4,
+      "historical_ODB_files_max": 2,
+      "historical_cycles_recovered_max": 2,
+      "additional_files_scope": "Cycle 21 and Cycle 22 companion artifacts and strictly necessary historical job provenance records only",
+      "local_ODB_extraction_processes_max": 2,
+      "local_ODB_extraction_walltime_seconds_total_max": 600,
+      "physical_diagnostic_runs_max": 1,
+      "physical_diagnostic_walltime_seconds_max": 600,
+      "physical_assemblies_max": 5,
+      "mechanical_linear_solves_max": 3,
+      "phase_field_linear_solves_max": 0,
+      "coupled_PDAS_direction_attempts_max": 0,
+      "damage_updates_max": 0,
+      "history_commits_max": 0,
+      "forward_load_increments_max": 0,
+      "mesh_generation_operations_max": 0,
+      "physical_state_transfer_operations_max": 0,
+      "abaqus_analysis_runs_max": 0,
+      "abaqus_datachecks_max": 0,
+      "pbs_submissions_max": 0,
+      "remote_solver_executions_max": 0,
+      "production_code_modifications_max": 0,
+      "remote_original_file_modifications_max": 0,
+      "remote_file_deletions_max": 0,
+      "physical_solver_threads_max": 1,
+      "automatic_retries_max": 0,
+      "new_bridge_consumers_max": 0
+    },
+    "resource_limit_clarification": [
+      "The 4 GiB ceiling is a maximum permitted aggregate recovery payload, not an estimate of actual ODB sizes.",
+      "Apply the walltime and byte limits prospectively.",
+      "If the files exceed the ceiling, stop and publish the exact required byte count and a proposed revised bounded recovery scope.",
+      "The authorized read-only transport connections may consist of one metadata and hash connection plus one transfer connection, or equivalent authenticated connection reuse.",
+      "No additional connection attempts are authorized after an authentication or transport failure.",
+      "The local ODB extraction allowance is for data access only and does not authorize an Abaqus solver execution.",
+      "If recovery consumes the total walltime budget, publish authenticated recovery evidence without attempting Test A."
+    ],
+    "suggested_output_artifacts": [
+      "results/validation/case3_c22_parallel_investigation/C22_V1_RECOVERY_SUMMARY.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V1_ARTIFACT_MANIFEST.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V1_DONOR_FRAME_AUTHENTICATION.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V1_RECEIVER_FRAME_COMPARISON.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V1_MESH_IDENTITY_AUDIT.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V1_PHASE_HISTORY_AUTHENTICITY.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V1_TEST_A_MECHANICAL_RECONSTRUCTION.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V1_EXECUTION_LEDGER.jsonl",
+      "results/validation/case3_c22_parallel_investigation/C22_V1_CASE2_CASE3_COMPARISON.md"
+    ],
+    "completion_classifications": [
+      "PASS_AUTHENTIC_DONOR_RECOVERY_AND_TEST_A",
+      "PASS_AUTHENTIC_DONOR_RECOVERY_TEST_A_PENDING",
+      "FAIL_TEST_A_MECHANICAL_RECONSTRUCTION",
+      "FAIL_TEST_A_FORCE_REPRODUCTION",
+      "BLOCKED_TRUE_NODAL_PHASE_FIELD_UNAVAILABLE",
+      "BLOCKED_COMMITTED_HISTORY_UNAVAILABLE",
+      "BLOCKED_DONOR_FRAME_AUTHENTICATION",
+      "BLOCKED_FORMULATION_COMPATIBILITY",
+      "BLOCKED_REMOTE_AUTHORITY",
+      "BLOCKED_REMOTE_ARTIFACT_AVAILABILITY",
+      "FAIL_ARTIFACT_HASH_VERIFICATION",
+      "RECOVERY_BYTE_LIMIT_EXCEEDED",
+      "RECOVERY_WALLTIME_LIMIT_EXCEEDED",
+      "FAIL_DIAGNOSTIC_RESOURCE_LIMIT"
+    ],
+    "success_condition": "Recover and authenticate the original Cycle 21 donor and Cycle 22 comparison artifacts, establish exact state and mesh provenance, quantify the actual hold-displacement change, and conditionally establish whether the authentic donor's fixed-damage mechanical equilibrium and reaction force can be reconstructed within the agreed production gates.",
+    "failure_condition": "If any indispensable artifact or field cannot be authenticated, stop without substituting another simulation lineage or launching uncontrolled recovery. Preserve all available evidence and report the exact blocker and required resume condition.",
+    "subsequent_review_direction": {
+      "if_test_A_passes": "Prepare one controlled Test B comparing authentic nodal damage and committed history against historical restart representations.",
+      "if_test_A_fails": "Isolate the mechanical reconstruction, reaction-force extraction or formulation inconsistency before allowing damage evolution.",
+      "if_phase_stationarity_fails": "Consider one bounded coupled-equilibrium diagnostic at the exact donor load after authentic state reconstruction is established.",
+      "if_hold_rounding_is_verified": "Prepare exact-load versus historical-rounded-load controlled experiments from the same donor.",
+      "termination_investigation": "Keep post-severance terminal-force extraction and stopping-mechanism qualification as a separate independently reviewed operation.",
+      "lane_A": "Maintain the independent Cycle 1 research lane. Preserve V8 best and terminal checkpoints. No new Lane A solver attempt is authorized by this particular operation."
+    },
+    "protected_assets": [
+      "Frozen UEL CE8D5EDC",
+      "Protected Abaqus job 1424916",
+      "H15 committed-history-floor correction",
+      "Original historical HPC Cycle 21 and Cycle 22 artifacts",
+      "Accepted T2 terminal state",
+      "V8 best checkpoint",
+      "V8 terminal checkpoint",
+      "Historical Case 2 successful reference results",
+      "Historical Cycle 22 and Cycle 23 through Cycle 60 failure records",
+      "F1852 measured-driver provenance",
+      "Method A frozen results",
+      "Historical HPC accounting",
+      "Authenticated bridge transaction identities"
+    ],
+    "authorization_condition": "This is a conditional technical approval for exactly one bounded read-only recovery and isolated mechanical diagnostic operation. It does not waive authenticated remote access, owner authority, policy reconciliation, execution protection or once-only accounting. If the required authenticated authority does not cover the stated connection and transfer envelope, return WAIT with the specific blocker and required resume condition. No new PBS submission or production physics modification is authorized."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether the authentic historical Cycle 21 donor can reproduce its recorded mechanical equilibrium and reaction force at the exact original displacement and fixed nodal damage, and whether the Cycle 22 restart introduces measurable displacement, damage, history or mesh representation discrepancies.",
+    "expected_numerical_result": "Authenticated Cycle 21 and Cycle 22 artifact manifests, exact donor and receiver frame identities, verified mesh comparison, true nodal phase-field and committed-history availability checks, measured hold-displacement discrepancy, and one bounded fixed-damage mechanical reconstruction result if all prerequisite authentication gates pass.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}

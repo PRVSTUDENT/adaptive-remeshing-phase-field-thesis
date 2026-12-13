@@ -1,0 +1,26 @@
+{
+  "record": "CASE3_C22_V1_AUTHENTIC_DONOR_RECOVERY_AND_FIXED_DAMAGE_RECONSTRUCTION",
+  "authorized_by": "HND-CASE3-C22-20261213154625 APPROVE/DIAGNOSE (recovery + conditional Test A)",
+  "transfer": {
+    "files": [
+      {"name": "PK_METHOD_C_CASE3_CYCLE21.odb", "remote_sha256": "7398D57AF6C2F95D034672E621CCAC7A4F361FBA81C8EA7FB69FCFDF87F38263", "bytes": 55772212, "local_sha_match": true},
+      {"name": "PK_METHOD_C_CASE3_CYCLE22.odb", "remote_sha256": "A807CEC337A0585F8DBD9A334731D65E5549242A8B7046259F906C8571744DF6", "bytes": 45222616, "local_sha_match": true},
+      {"name": "PK_METHOD_C_CASE3_CYCLE21.inp", "remote_sha256": "F820C0702E9FC91517F21352510CAF900762C15495569B50431A54E1E27AED8A", "bytes": 11574064, "local_sha_match": true},
+      {"name": "PK_METHOD_C_CASE3_CYCLE22.inp", "remote_sha256": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E", "bytes": 11574064, "local_sha_match": true}
+    ],
+    "method": "governed scp (F1735 pattern), remote originals untouched, ODBs NOT committed (local retained, gitignored bulky)"
+  },
+  "donor_frame": {
+    "job": "1425070.mmaster02 PK_COST_EXT_C3_MC",
+    "step": "Step-2-Advance inc7 frameValue 0.043562501668930054 (final converged donor frame)",
+    "rp_u2_mm": 0.27179256081581116, "rp_rf2_kN": 0.4573776125907898,
+    "receiver_hold": {"step": "Step-1-Hold inc1", "rp_u2_mm": 0.2718000113964081, "delta_vs_donor_mm": 7.45e-06, "rp_rf2_kN": 0.036442842334508896},
+    "fields": "U full nodal (26566 values incl RP, dim=2 - NO nodal DOF3), SDV1..20 on CPE labels 53223..79833 (104611 GP values), mesh 26000q+611t=26611 (deck parse), nodal damage = GP-mean reconstruction (disclosed, NOT authentic nodal DOF3)"
+  },
+  "test_a": {
+    "initial": {"mech": 0.07889207431763318, "phase_raw": 0.24947491628284058, "proj": 0.0012669116258621216, "rf2_upper_sum_kN": 0.501906051301478},
+    "after_fixed_damage_solve": {"mech": 4.124060779832871e-14, "phase_raw": 0.059304016437217874, "rf2_kN": 1.0426060072240984, "max_du_corr": 0.1379753921667334},
+    "classification": "TEST_A_COMPLETE_DIAGNOSTIC_ONLY: mechanical recovery succeeds at fixed reconstructed damage (mech PASS incl 1e-12), BUT force deviates +127.95% vs authentic donor RF (FAIL 5%) and phase raw residual 0.0593 FAIL diagnostic. With reconstructed (non-authentic) nodal damage these numbers CANNOT classify authentic donor equilibrium - they demonstrate representation sensitivity: GP-mean nodal averaging + assembler GP damage evaluation are not equivalent to UEL nodal DOF3 state. Authentic Test A requires true nodal DOF3 (unavailable in ODB U output) - BLOCKER at phase-field authenticity gate per instruction (no surrogate substitution, no inverse reconstruction claimed as authentic)."
+  },
+  "side_effects": "1 scatter transfer set (124 MB), 2 assemblies + 1 solve (Test A script), 0 PBS/Abaqus-solver/remesh/forward. Remote originals untouched."
+}
