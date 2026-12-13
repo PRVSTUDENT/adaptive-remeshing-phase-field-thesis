@@ -1,0 +1,463 @@
+{
+  "reviewer": "ChatGPT",
+  "author": "command-code",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-CASE3-C22R-20261213155341",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1447",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "master_goal_status": "OPEN",
+  "rationale": "Accept the reported historical artifact recovery and retain the surrogate mechanical reconstruction as diagnostic evidence only. Reject the assertion that the conditional Test A execution fully complied with the previous authorization: authentic nodal damage was an explicit prerequisite, and the previous operation prohibited running Test A with an unqualified SDV1-averaged surrogate. More importantly, independent source inspection identifies an additional formulation issue in the Python assembler: mechanical degradation is evaluated using element-mean nodal damage, not the shape-function-interpolated damage at individual Gauss points as suggested in the handoff. The next operation must establish the exact historical UEL damage representation and determine whether the recovered SDV fields contain enough information to reproduce its mechanical degradation without introducing another averaging error. Prioritize a bounded damage-representation and mechanical-formulation audit, including a conditional mechanical-only diagnostic using the verified historical degradation quantity.",
+  "review_summary": {
+    "A_recovery_and_previous_test_review": {
+      "decision": "APPROVE",
+      "verified_commit": "d559c33051236b8e26a4521f558ef083b59b6c3a",
+      "verified_commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/d559c33051236b8e26a4521f558ef083b59b6c3a",
+      "recovery_classification": "RECOVERY_REPORTED_HASH_VERIFIED_AUTHENTIC_NODAL_DAMAGE_BLOCKED",
+      "physical_test_classification": "UNQUALIFIED_SURROGATE_MECHANICAL_DIAGNOSTIC_ONLY",
+      "historical_donor": {
+        "job": "1425070.mmaster02",
+        "cycle": 21,
+        "step": "Step-2-Advance",
+        "increment": 7,
+        "frame_value": 0.043562501668930054,
+        "displacement_mm": 0.27179256081581116,
+        "reaction_force_kN": 0.4573776125907898
+      },
+      "historical_receiver_hold": {
+        "cycle": 22,
+        "step": "Step-1-Hold",
+        "increment": 1,
+        "displacement_mm": 0.2718000113964081,
+        "reaction_force_kN": 0.036442842334508896,
+        "actual_displacement_increase_mm_approximately": 7.45058e-06,
+        "relative_displacement_increase_percent_approximately": 0.0027413
+      },
+      "recovered_mesh": {
+        "nodes_including_reference_point": 26566,
+        "quadrilaterals": 26000,
+        "triangles": 611,
+        "physical_elements": 26611,
+        "mesh_identity_between_cycles": "NOT_YET_INDEPENDENTLY_ESTABLISHED"
+      },
+      "surrogate_test": {
+        "initial_mechanical_residual": 0.07889207431763318,
+        "initial_reaction_force_kN": 0.501906051301478,
+        "initial_force_discrepancy_percent_approximately": 9.7356,
+        "recovered_mechanical_residual": 4.124060779832871e-14,
+        "recovered_reaction_force_kN": 1.0426060072240984,
+        "recovered_force_discrepancy_percent": 127.95300393438917,
+        "reported_phase_residual_with_zero_multipliers": 0.059304016437217874,
+        "projection_residual": 0.0012669116258621216,
+        "maximum_displacement_correction_mm": 0.1379753921667334,
+        "physical_assemblies": 2,
+        "mechanical_solves": 1,
+        "authentic_donor_mechanical_equilibrium_established": false
+      },
+      "review_corrections": [
+        "The recovered mechanical residual passes the numerical mechanical threshold for the surrogate model only.",
+        "The force discrepancy of +127.95 percent fails the force-reproduction criterion.",
+        "The projection residual also exceeds the 1e-7 feasibility threshold. It must not be omitted from the diagnostic summary.",
+        "The reported phase residual uses zero multipliers and reconstructed damage. It cannot establish authentic constrained donor stationarity.",
+        "A displacement correction of approximately 0.138 mm is substantial relative to the imposed displacement of approximately 0.272 mm and demands a boundary-condition and formulation audit.",
+        "The existing script silently initializes unmatched displacement, damage and history entries to zero. Missing correspondence must instead be a hard authentication failure.",
+        "The existing script hardcodes both displacement components as fixed on the upper-hole, lower-hole and reference-point sets. Verify this against the authentic boundary conditions, coupling equations and actual free degrees of freedom before interpreting the residual.",
+        "The existing script compares summed upper-hole residuals with the ODB reference-point RF2. Their equivalence has not been established for this specific historical model.",
+        "The script declares damage_unchanged and history_unchanged as literal true values rather than publishing before-and-after array integrity checks.",
+        "The script does not enforce the required input hashes despite defining a hash helper.",
+        "The disclosed execution with non-authentic nodal damage exceeded the conditional scope of the previous Test A authorization. Preserve the evidence and record the scope deviation. Do not describe the operation as exact compliance."
+      ],
+      "conclusion": "The artifact recovery is valuable. The surrogate test establishes that the particular reconstructed model does not reproduce the historical donor force. It does not isolate damage averaging as the sole cause, establish authentic donor disequilibrium or explain the Cycle 22 collapse."
+    },
+    "B_next_numerical_direction": {
+      "decision": "APPROVE",
+      "selected_option": "OTHER: HISTORICAL_UEL_FORMULATION_PARITY_AND_DAMAGE_REPRESENTATION_AUDIT",
+      "operation_name": "CASE3_C22_V2_DAMAGE_REPRESENTATION_AND_MECHANICAL_PARITY",
+      "reason": "Before substituting Gauss-point damage directly into the mechanical assembler, determine how the frozen historical UEL actually evaluates degradation. Otherwise, a GP-native implementation could introduce a different constitutive discretization rather than recover the historical model.",
+      "directly_verified_assembler_finding": {
+        "source": "scripts/validation/generate_1427139_forensics_and_figure.py",
+        "function": "_assemble_monolithic",
+        "quadrilateral_mechanical_damage": "d_el = np.mean(d_vec[qc], axis=1)",
+        "triangular_mechanical_damage": "d_el = np.mean(d_vec[tc], axis=1)",
+        "mechanical_degradation": "deg = (1.0 - d_el) ** 2 + E_K",
+        "phase_field_damage": "d_pt = d_vec[qc] @ nv or d_vec[tc] @ nv",
+        "finding": "The mechanical block uses element-mean nodal damage for degradation, while the phase-field block evaluates shape-function-interpolated damage at the integration point. These are different discrete quantities. The handoff description conflates them."
+      },
+      "candidate_recovery_paths": [
+        "Recover true historical nodal DOF3 directly if it is retained in authentic solver output or compatible restart data.",
+        "If SDV1 contains independently sampled shape-function-interpolated nodal damage at four quadrilateral integration points, test whether the original element nodal values can be recovered by inversion of the element interpolation matrix.",
+        "If SDV1 contains a replicated element-mean damage quantity, recover the historical mechanical degradation directly from that quantity, provided the frozen UEL confirms this interpretation.",
+        "For triangular elements with one integration point, do not claim independent recovery of three nodal damage values from a single scalar observation. Assess whether a globally assembled observation system is sufficiently identifiable.",
+        "If the historical UEL evaluates mechanical degradation pointwise, use the verified integration-point damage representation directly in a mechanical-only diagnostic.",
+        "If the historical UEL uses staggered or lagged damage, identify which committed or trial quantity actually contributed to the recorded mechanical equilibrium."
+      ],
+      "scientific_priority": "Eliminate damage-representation ambiguity, material-formulation ambiguity and boundary-condition ambiguity before attempting coupled fracture evolution."
+    },
+    "C_parallel_research_and_acceptance": {
+      "decision": "APPROVE",
+      "lane_A": {
+        "name": "CASE3_CYCLE1_FORWARD_EQUILIBRIUM",
+        "status": "OPEN_CHECKPOINT_PRESERVED",
+        "best_V8_phase_residual": 2.7783972316069793e-06,
+        "best_V8_sweep": 16,
+        "instruction": "Preserve the best and terminal V8 checkpoints. Retain the independent research lane. No new Lane A solver attempt is authorized by this particular handoff."
+      },
+      "lane_B": {
+        "name": "CASE3_C22_RUPTURE_ROOT_CAUSE_V1",
+        "status": "HISTORICAL_DAMAGE_REPRESENTATION_INVESTIGATION",
+        "historical_force_discontinuity_percent": -92.0322,
+        "historical_failure_resolved": false
+      },
+      "production_acceptance_thresholds": {
+        "mechanical_residual_maximum": 1e-10,
+        "constrained_phase_stationarity_residual_maximum": 1e-06,
+        "primal_and_projection_feasibility_maximum": 1e-07,
+        "matched_load_force_discrepancy_percent_maximum": 5.0
+      },
+      "scientific_acceptance": [
+        "Mechanical-only reconstruction cannot establish complete fracture-state equilibrium.",
+        "A constitutively faithful mechanical reconstruction using authenticated stored degradation may be useful even if the full nodal phase field cannot be recovered.",
+        "A reconstructed nodal phase field must remain explicitly distinguished from directly recorded nodal DOF3.",
+        "No physical history or damage updates are permitted during the present diagnostic.",
+        "The historical Cycle 22 force-continuity failure remains unresolved.",
+        "Cycle 23 through Cycle 60 termination qualification remains separate.",
+        "The master goal remains OPEN until qualified forward propagation and multiple genuine adaptive cycles have been independently established."
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_c22_parallel_investigation/CYCLE22_RECOVERY_RECORD.json",
+      "commit": "d559c33051236b8e26a4521f558ef083b59b6c3a",
+      "finding": "The committed recovery record documents four recovered files, their byte counts, reported matching hashes, donor and receiver frame values and the missing true nodal damage field."
+    },
+    {
+      "status": "REPORTED_ONLY",
+      "source": "Recovered local-only historical artifacts",
+      "files": [
+        {
+          "name": "PK_METHOD_C_CASE3_CYCLE21.odb",
+          "bytes": 55772212,
+          "recorded_sha256": "7398D57AF6C2F95D034672E621CCAC7A4F361FBA81C8EA7FB69FCFDF87F38263"
+        },
+        {
+          "name": "PK_METHOD_C_CASE3_CYCLE22.odb",
+          "bytes": 45222616,
+          "recorded_sha256": "A807CEC337A0585F8DBD9A334731D65E5549242A8B7046259F906C8571744DF6"
+        },
+        {
+          "name": "PK_METHOD_C_CASE3_CYCLE21.inp",
+          "bytes": 11574064,
+          "recorded_sha256": "F820C0702E9FC91517F21352510CAF900762C15495569B50431A54E1E27AED8A"
+        },
+        {
+          "name": "PK_METHOD_C_CASE3_CYCLE22.inp",
+          "bytes": 11574064,
+          "recorded_sha256": "705430A514ACD7C0AA7D5FBC50B35C39323B4941F7D5B17885B25DF4FA2D911E"
+        }
+      ],
+      "aggregate_recorded_bytes": 124142956,
+      "finding": "Remote-to-local hash matches are reported in the committed manifest. This reviewer has not independently recomputed the hashes of the local-only ODB and deck binaries."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "results/validation/case3_c22_parallel_investigation/CYCLE22_TEST_A_RESULT.json",
+      "finding": "The reconstructed-damage mechanical test reaches a residual of 4.124060779832871e-14 while producing a reaction force of 1.0426060072240984 kN, approximately 127.95 percent above the recorded historical donor reaction."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/case3_c22_test_a.py",
+      "finding": "The diagnostic uses reconstructed nodal damage, zero-initialized fallback arrays, assumed fixed displacement sets, a summed upper-hole reaction and hardcoded unchanged-field classifications."
+    },
+    {
+      "status": "DIRECTLY_VERIFIED",
+      "source": "scripts/validation/generate_1427139_forensics_and_figure.py",
+      "finding": "The mechanical degradation in the existing Python monolithic assembler uses element-mean nodal damage for both quadrilateral and triangular elements. The phase-field residual separately evaluates integration-point interpolated damage."
+    },
+    {
+      "status": "INFERRED",
+      "finding": "Repeated averaging of an already averaged or interpolated SDV damage representation can modify mechanical stiffness. The exact magnitude and causal contribution remain unestablished."
+    },
+    {
+      "status": "INFERRED",
+      "finding": "The verified numerical difference between the recorded donor displacement and receiver hold displacement is a possible near-instability trigger, but its existence alone does not establish that it caused the force collapse."
+    }
+  ],
+  "gaps": [
+    "The exact frozen historical UEL semantics of SDV1 and the mechanically active degradation quantity have not been independently established in this review.",
+    "True historical nodal phase-field DOF3 is reportedly absent from the ODB U field.",
+    "Other field outputs, history outputs and retained restart artifacts have not yet been exhaustively audited.",
+    "The original GP extraction script and exact GP-to-element-layer mapping have not been published.",
+    "The complete integration-point ordering and committed-history timing remain unresolved.",
+    "The authentic historical material parameters and boundary constraint equations have not been reconciled with the Python assembler.",
+    "The exact Cycle 21 and Cycle 22 physical mesh fingerprints remain missing.",
+    "The original upper-hole reaction summation has not been qualified against the reference-point RF2 definition.",
+    "The recovered source solver logs needed to reconcile increment and cutback counts were not listed among the four transferred artifacts.",
+    "The previous scope deviation requires explicit acknowledgment.",
+    "The existing policy-digest discrepancy remains subject to authenticated owner reconciliation.",
+    "The following execution limits are reviewer-selected technical recommendations. No new remote transfer, extraction or simulation has been executed by this reviewer."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation_name": "CASE3_C22_V2_DAMAGE_REPRESENTATION_AND_MECHANICAL_PARITY",
+    "instruction": "Execute exactly one bounded local forensic and mechanical-parity operation using the already recovered historical Cycle 21 and Cycle 22 artifacts. First authenticate the historical UEL constitutive discretization, SDV semantics, nodal output availability, mesh identity, boundary conditions and reaction-force definition. Then conditionally perform a mechanical-only reproduction experiment using the authenticated historical degradation quantity. Do not substitute pointwise GP damage for element-mean mechanical degradation unless source inspection establishes that pointwise degradation is the correct historical formulation.",
+    "priority": "HIGH",
+    "inputs": {
+      "source_commit": "d559c33051236b8e26a4521f558ef083b59b6c3a",
+      "historical_job": "1425070.mmaster02",
+      "historical_donor_cycle": 21,
+      "historical_receiver_cycle": 22,
+      "donor_displacement_mm": 0.27179256081581116,
+      "donor_reaction_force_kN": 0.4573776125907898,
+      "receiver_hold_displacement_mm": 0.2718000113964081,
+      "receiver_hold_reaction_force_kN": 0.036442842334508896,
+      "frozen_historical_UEL_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "existing_artifact_namespace": "results/validation/case3_c22_parallel_investigation/",
+      "existing_donor_probe": "results/validation/case3_c22_parallel_investigation/case3_cycle21_donor_probe.npz",
+      "existing_receiver_probe": "results/validation/case3_c22_parallel_investigation/case3_cycle22_donor_probe.npz"
+    },
+    "execution_sequence": [
+      {
+        "step": 1,
+        "name": "AUTHENTICATE_INPUTS_AND_RECORD_SCOPE_DEVIATION",
+        "requirements": [
+          "Recompute all four recovered local artifact hashes and compare with the committed recovery manifest.",
+          "Verify the exact frozen historical UEL hash.",
+          "Preserve the earlier surrogate diagnostic unchanged.",
+          "Record explicitly that the previous Test A was executed despite failure of its authentic nodal damage prerequisite.",
+          "Authenticate all relevant assembler, extraction and mesh-parser sources.",
+          "Do not silently substitute the local Windows simulation lineage.",
+          "Stop on any unexplained input hash discrepancy."
+        ]
+      },
+      {
+        "step": 2,
+        "name": "TRACE_HISTORICAL_UEL_DAMAGE_AND_STIFFNESS_SEMANTICS",
+        "requirements": [
+          "Inspect the exact historical frozen UEL rather than a later extended implementation.",
+          "Identify the mechanical stiffness and residual contributions for quadrilateral and triangular elements.",
+          "Determine whether degradation uses element-mean nodal damage, shape-function-interpolated integration-point damage, a lagged value or another stored state variable.",
+          "Trace the assignment of SDV1 and every potentially relevant damage or degradation state variable.",
+          "Determine whether SDV1 is written independently at each integration point or replicated from an element-level value.",
+          "Determine whether the visualization CPE layer stores the same mechanically active state, a phase-field state or a lagged copy.",
+          "Identify the exact SDV output timing relative to the final converged increment.",
+          "Trace the historical material constants, thickness, residual stiffness, constitutive matrix, integration weights and stress-split convention.",
+          "Compare these definitions against the current Python assembler.",
+          "Publish a source-level parity table with exact source paths, line ranges and hashes.",
+          "Do not assume the surrogate mechanical formulation matches the frozen historical UEL."
+        ]
+      },
+      {
+        "step": 3,
+        "name": "AUDIT_AUTHENTIC_NODAL_DAMAGE_RECOVERY_PATHS",
+        "requirements": [
+          "Inspect the original recovered input decks for UEL DOF definitions, nodal field output requests, history output requests, initial conditions, solution state initialization and restart settings.",
+          "Inspect the recovered ODB field-output and history-output metadata in read-only mode.",
+          "Determine whether true nodal DOF3 is stored under any alternate field name, component or output region.",
+          "Inspect already available local restart-related files and their provenance if present.",
+          "Do not assume that initial-condition cards in a Cycle 21 deck contain the Cycle 21 terminal phase field.",
+          "Do not use the Cycle 22 initial state as an authentic Cycle 21 donor unless its identity and representation are separately demonstrated. It remains comparison evidence.",
+          "If additional remote restart artifacts might contain the missing DOF3, publish a specific recovery manifest for subsequent authorization.",
+          "Do not open another remote connection during this operation."
+        ]
+      },
+      {
+        "step": 4,
+        "name": "QUALIFY_DAMAGE_OBSERVATION_OPERATOR",
+        "requirements": [
+          "Extract or reuse authenticated raw SDV damage observations with their original element, layer, integration-point and frame identifiers.",
+          "Require complete explicit element correspondence. Reject unmatched elements rather than silently filling zeros.",
+          "For quadrilateral elements, inspect all four individual damage observations before averaging.",
+          "Measure within-element variation and identify replicated versus independently varying observations.",
+          "If source inspection confirms that the observations are shape-function-interpolated nodal damage, construct the exact element interpolation matrix N_gp.",
+          "Use the historical node ordering and integration-point ordering.",
+          "Measure matrix rank, conditioning and reconstruction error.",
+          "Qualify the observation operator on synthetic constant, linear-gradient and bilinear damage fields.",
+          "For one-point triangles, report the local rank deficiency instead of inventing missing nodal values.",
+          "If a globally assembled reconstruction is considered, assess identifiability and shared-node consistency before solving.",
+          "If SDV1 contains only element-mean observations, do not claim that four repeated observations provide four independent equations.",
+          "If a unique and qualified nodal reconstruction is possible, report it as reconstructed from authentic observations, not directly recorded DOF3.",
+          "If reconstruction is nonunique, retain the explicit uncertainty and do not use an arbitrarily regularized field for authentic full-state qualification."
+        ]
+      },
+      {
+        "step": 5,
+        "name": "VERIFY_MESH_BOUNDARY_AND_REACTION_PARITY",
+        "requirements": [
+          "Compute canonical physical mesh fingerprints from the recovered Cycle 21 and Cycle 22 decks.",
+          "Verify node labels, coordinates, connectivity, element types, integration conventions and boundary sets.",
+          "Distinguish physical elements, UEL layers, visualization layers and reference-point entities.",
+          "Trace all boundary-condition and coupling constraints at the actual Cycle 21 terminal frame.",
+          "Verify whether horizontal displacement is fixed, free or constrained through reference-point coupling on every relevant boundary.",
+          "Build the correct independent mechanical DOF space or a mathematically equivalent constrained formulation.",
+          "Do not reuse the previous fixed-set assumption without verification.",
+          "Verify the physical equivalence of the assembled reaction measure to the recorded ODB RP RF2.",
+          "Authenticate the actual donor displacement at full recorded precision.",
+          "Do not silently set missing displacement entries, element states or history values to zero.",
+          "Report coverage and any incompatible constraints explicitly."
+        ]
+      },
+      {
+        "step": 6,
+        "name": "CONDITIONAL_MECHANICAL_ONLY_DEGRADATION_PARITY_TEST",
+        "execution_condition": "Proceed only if the historical mechanically active degradation quantity is authenticated, the original constitutive discretization is established and the mesh, displacement constraints, reaction-force definition and required state correspondence are qualified.",
+        "requirements": [
+          "Implement the diagnostic as an isolated validation-only mechanical assembly path.",
+          "Do not modify the shared production assembler, frozen UEL or production orchestrator.",
+          "Use the mechanically active historical damage or degradation quantity without unnecessary reconstruction or averaging.",
+          "If the UEL uses element-mean damage and the recorded SDV field provides that mean, use the verified element-level degradation directly.",
+          "If the UEL uses integration-point damage and the recorded field provides that quantity, evaluate degradation at the verified integration points.",
+          "Preserve the original damage and history arrays exactly.",
+          "Use the original donor displacement and correct constraint equations.",
+          "Assemble the initial mechanical residual and reaction from the authentic recorded donor displacement.",
+          "Report the initial mechanical residual, RF2 and elastic energy before solving.",
+          "If the initial mechanical residual passes 1e-10, avoid an unnecessary mechanical solve.",
+          "Otherwise perform one mechanical correction and freshly verify the corrected state.",
+          "Report the maximum displacement correction, residual, reaction and elastic energy.",
+          "Compute the matched-load relative force discrepancy against 0.4573776125907898 kN and the corresponding absolute difference.",
+          "Verify damage and history integrity using actual before-and-after hashes or exact array comparisons.",
+          "Do not evaluate a purported phase-field KKT residual from an element-only mechanical damage representation.",
+          "If authentic complete nodal damage remains unavailable, label phase equilibrium and nodal irreversibility qualification as unavailable.",
+          "Do not execute coupled phase updates or load advancement."
+        ],
+        "acceptance": {
+          "mechanical_residual_maximum": 1e-10,
+          "matched_load_force_discrepancy_percent_maximum": 5.0,
+          "damage_change_permitted": false,
+          "history_change_permitted": false,
+          "load_change_permitted": false,
+          "unmatched_required_field_entries_permitted": 0,
+          "qualification_scope": "Historical mechanical reproduction only"
+        }
+      },
+      {
+        "step": 7,
+        "name": "INTERPRET_THE_CAUSAL_EVIDENCE",
+        "requirements": [
+          "Compare the qualified mechanical diagnostic with the previous unqualified surrogate result of 1.0426060072240984 kN.",
+          "If historical degradation reproduction restores the original donor reaction, record evidence that one or more previous representation or formulation discrepancies materially affected the reconstruction.",
+          "If multiple factors were corrected simultaneously, do not attribute the entire improvement to damage averaging alone.",
+          "If the corrected representation still fails force reproduction, prioritize remaining constitutive, boundary-condition, reaction extraction or temporal-staggering discrepancies.",
+          "If mechanical reproduction passes but complete nodal damage remains unavailable, retain the blocker for coupled Test C.",
+          "If exact mesh identity is verified, record that the historical Cycle 22 event is a same-mesh restart failure rather than a newly generated mesh-refinement event.",
+          "Do not infer that the 92 percent force collapse has been resolved merely because the Cycle 21 mechanical state can be reproduced.",
+          "Do not execute an exact-versus-rounded displacement rupture experiment under this authorization."
+        ]
+      },
+      {
+        "step": 8,
+        "name": "PUBLISH_AND_RETURN_FOR_REVIEW",
+        "requirements": [
+          "Publish a precise UEL-to-assembler formulation comparison.",
+          "Publish the raw damage observation semantics and coverage audit.",
+          "Publish synthetic interpolation-operator qualification evidence if applicable.",
+          "Publish full input hashes, actual field correspondence counts and exact mesh fingerprints.",
+          "Publish the boundary-condition and reaction-force equivalence audit.",
+          "Publish numerical mechanical-parity results if the prerequisite gates allow execution.",
+          "Publish actual before-and-after damage and history integrity measurements.",
+          "Publish a separate missing-artifact manifest if authentic nodal recovery remains blocked.",
+          "Publish a resource ledger with measured walltime, assemblies and solves.",
+          "Preserve the previous surrogate result and acknowledge its unauthorized execution scope.",
+          "Commit and push the new isolated validation evidence using the existing authenticated workflow.",
+          "Return one matching structured independent-review handoff."
+        ]
+      }
+    ],
+    "execution_limits": {
+      "local_diagnostic_operations_max": 1,
+      "total_walltime_seconds_max": 900,
+      "local_ODB_read_only_processes_max": 2,
+      "local_ODB_extraction_walltime_seconds_total_max": 300,
+      "synthetic_observation_operator_cases_max": 6,
+      "synthetic_small_linear_solves_max": 12,
+      "full_mesh_inverse_damage_reconstructions_max": 1,
+      "full_mesh_inverse_damage_linear_solves_max": 1,
+      "full_mesh_inverse_damage_execution_condition": "Source-confirmed interpolation observations, sufficient identifiability and qualified operator only",
+      "physical_mechanical_diagnostic_variants_max": 1,
+      "physical_assemblies_max": 5,
+      "mechanical_linear_solves_max": 2,
+      "combined_counted_linear_solves_max": 15,
+      "physical_phase_field_solves_max": 0,
+      "coupled_PDAS_direction_attempts_max": 0,
+      "damage_updates_max": 0,
+      "physical_history_commits_max": 0,
+      "forward_load_increments_max": 0,
+      "physical_state_transfer_operations_max": 0,
+      "mesh_generation_operations_max": 0,
+      "local_Abaqus_analysis_runs_max": 0,
+      "Abaqus_datachecks_max": 0,
+      "PBS_submissions_max": 0,
+      "new_remote_connections_max": 0,
+      "new_remote_transfer_bytes_max": 0,
+      "production_UEL_modifications_max": 0,
+      "production_assembler_modifications_max": 0,
+      "production_orchestrator_modifications_max": 0,
+      "physical_solver_threads_max": 1,
+      "automatic_retries_max": 0,
+      "new_bridge_consumers_max": 0
+    },
+    "suggested_output_artifacts": [
+      "results/validation/case3_c22_parallel_investigation/C22_V2_FORMULATION_PARITY.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V2_DAMAGE_OBSERVATION_AUDIT.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V2_MESH_AND_BC_PARITY.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V2_MECHANICAL_PARITY_RESULT.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V2_AUTHENTIC_DAMAGE_RECOVERY_STATUS.json",
+      "results/validation/case3_c22_parallel_investigation/C22_V2_EXECUTION_LEDGER.jsonl"
+    ],
+    "completion_classifications": [
+      "PASS_HISTORICAL_MECHANICAL_REPRODUCTION_NODAL_DAMAGE_AVAILABLE",
+      "PASS_HISTORICAL_MECHANICAL_REPRODUCTION_NODAL_DAMAGE_STILL_BLOCKED",
+      "PASS_FORMULATION_AUDIT_PHYSICAL_TEST_PENDING",
+      "FAIL_MECHANICAL_REPRODUCTION",
+      "FAIL_FORCE_REPRODUCTION",
+      "FAIL_DAMAGE_OBSERVATION_OPERATOR_QUALIFICATION",
+      "BLOCKED_HISTORICAL_DEGRADATION_SEMANTICS",
+      "BLOCKED_DAMAGE_OBSERVATION_IDENTIFIABILITY",
+      "BLOCKED_BOUNDARY_CONDITION_PARITY",
+      "BLOCKED_REACTION_FORCE_PARITY",
+      "BLOCKED_FIELD_CORRESPONDENCE",
+      "BLOCKED_AUTHENTIC_SOURCE_HASH",
+      "BLOCKED_CONTROLLER_AUTHORITY",
+      "FAIL_RESOURCE_LIMIT"
+    ],
+    "success_condition": "Establish exactly which damage quantity the frozen historical UEL uses for its mechanical degradation, determine whether that quantity and true nodal phase-field values can be recovered from the authentic historical artifacts, and conditionally reproduce the historical donor mechanical equilibrium and reaction force within the established thresholds without changing damage, history or applied displacement.",
+    "failure_condition": "If historical degradation, field correspondence, constitutive parity or boundary-condition parity cannot be authenticated, stop at the exact identified blocker. Publish the evidence and minimal recovery requirement. Do not compensate for an incorrect formulation by tuning material constants or fitting damage to the desired reaction force.",
+    "subsequent_review_direction": {
+      "if_mechanical_parity_passes": "Qualify authentic nodal and history recovery before a bounded coupled donor equilibrium diagnostic.",
+      "if_only_mechanical_damage_is_recoverable": "Preserve the mechanical qualification and identify a separately reviewed path to full nodal phase-state recovery.",
+      "if_mechanical_parity_fails": "Isolate the remaining formulation, state-timing, constraint or reaction-extraction discrepancy before allowing fracture evolution.",
+      "if_true_nodal_damage_is_authenticated": "Prepare exact-displacement constrained equilibrium and historical-rounded-displacement comparisons from the same donor.",
+      "lane_A": "Keep the separate first-cycle investigation OPEN with both V8 checkpoints preserved.",
+      "termination": "Retain the separate post-severance termination investigation without modifying historical failure records."
+    },
+    "protected_assets": [
+      "Frozen UEL CE8D5EDC",
+      "Protected job 1424916",
+      "H15 committed-history-floor correction",
+      "Recovered original Cycle 21 and Cycle 22 artifacts",
+      "Historical donor and receiver frame identities",
+      "All previous Cycle 22 surrogate results",
+      "Accepted T2 terminal state",
+      "V8 best and terminal checkpoints",
+      "Successful historical Case 2 results",
+      "F1852 measured-driver provenance",
+      "Method A frozen results",
+      "Historical HPC accounting",
+      "Authenticated bridge transaction identities"
+    ],
+    "authorization_condition": "Conditional technical approval for one bounded local operation only. Apply every authentication prerequisite prospectively. A failed gate does not authorize an alternative physical experiment. Existing authenticated controller authority and policy reconciliation remain mandatory. If authority is missing, return WAIT with the exact blocker and resume condition. No new remote recovery or solver submission is authorized."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether the historical Cycle 21 mechanically active damage and degradation can be recovered faithfully from authenticated stored observations, and whether formulation-consistent mechanical reconstruction restores the historical donor reaction without changing damage or history.",
+    "expected_numerical_result": "One bounded historical UEL formulation-parity and damage-observation audit, verified mesh and constraint correspondence, and a conditional mechanical-only reconstruction reproducing the authentic donor reaction within plus or minus five percent and mechanical residual at or below 1e-10, or an exact unresolved authentication or numerical blocker.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  }
+}
