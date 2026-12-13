@@ -1,0 +1,15 @@
+{
+  "record": "CASE3_T3_FORWARD_PROPAGATION_005_TO_0055_V1",
+  "authorized_by": "HND-CASE3-T3R-20261213142520 APPROVE/CONTINUE",
+  "status": "FAIL_RESOURCE_LIMIT: ASM_LIMIT sweep37",
+  "classification": "T3_ATTEMPT_CONSUMED_WITHOUT_CONVERGENCE - assembly budget (180) exhausted inside sweep 37 before revised targets met; terminal state NOT saved by that code version (evidence-loss defect in attempt script, corrected post hoc in budget()); no retry performed per authorization (exactly one attempt, no automatic retry/bisection).",
+  "known_facts": {
+    "baseline_reproduced": "T2 terminal at U2=0.05 verified in prior ops (mech 5.26e-15, phase 9.83e-07, RF2 3.900879779161006)",
+    "mapping_audit": "passed within attempt (no FAIL_MAPPING_AUDIT exit; execution proceeded to sweeps)",
+    "sweeps_completed": 36,
+    "assemblies_used": 180,
+    "forward_target": "U2=0.055 mm (single increment, predictor + direct-Kdd staggered recovery)",
+    "convergence": "NOT achieved within envelope; residual trajectory lost with crashed process (no ledger persisted) - stated plainly, not reconstructed"
+  },
+  "side_effects": "1 authorized attempt consumed; 0 PBS/Abaqus/meshgen/transfer; no state advancement claimed. Script hardening (budget fail-closed record) applied AFTER attempt; rerun requires fresh independent authorization."
+}
