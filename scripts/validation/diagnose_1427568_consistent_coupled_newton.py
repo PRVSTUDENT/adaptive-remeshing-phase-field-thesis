@@ -1558,6 +1558,10 @@ try:
                             pdas_direction=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_sparse_direct=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_schur=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
+                            # HPC variants (Decision A CBB85C3A): semismooth/staggered
+                            # flags are no-ops beyond the existing PDAS branch.
+                            semismooth_newton=os.environ.get('OP053_VARIANT_SEMI') == '1',
+                            staggered_accel=os.environ.get('OP053_VARIANT_STAG') == '1',
                             pdas_lam=(_l_full[pidx] if STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE' else None),
                             safeguard_z=(_d_full[pidx] + _l_full[pidx]))
                     except Exception as _ex47:
