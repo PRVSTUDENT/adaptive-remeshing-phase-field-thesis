@@ -1,0 +1,120 @@
+{
+ "status": "DIAGNOSTICS_COMPLETE",
+ "envelope": {
+  "wall_max_s": 600.0,
+  "assembly_max": 3,
+  "linear_solves": 0,
+  "newton_iterations": 0
+ },
+ "donor_blob_sha256": "299EAB98F6881E8694C0F7231A0E42E8606D7E9899BCDF96CCFE130E15CC3050",
+ "deck_sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2",
+ "mesh": {
+  "n_nodes": 4813,
+  "q_eids": 4542,
+  "t_eids": 129,
+  "phase_dofs": 4812,
+  "gauss_points": 18297
+ },
+ "history_floor": {
+  "hq_nonzero": 18168,
+  "ht_nonzero": 129,
+  "hq_max": 0.016731364652514458
+ },
+ "diagnostic_variables": {
+  "lb_definition": "lb := authentic donor nodal damage d_donor (full nodal array; phase subset used by assembler)",
+  "upper_definition": "1.0",
+  "fixed_phase_dofs_tol1e-14": 0,
+  "lam_definition": "CONSTRUCTED (not authentic): lam0=-clip(Rd_raw, giant) projected so z=d+lam in [lb,1] where possible; sign: lam>=0 penalizes z<lb per assembler phi; raw Rd reported separately",
+  "donor_max_damage": 0.46906256675720215,
+  "donor_min_damage": 2.5513264390042423e-08
+ },
+ "mech_bc": {
+  "fixed_sets": [
+   "N_LOWER_HOLE",
+   "N_UPPER_HOLE",
+   "N_RP"
+  ],
+  "n_free_dofs": 9560,
+  "n_constrained_dofs": 66
+ },
+ "hold_check": {
+  "rp_u2_donor": 0.05000000074505806,
+  "expected": 0.05,
+  "match_tol_1e-9": true
+ },
+ "evaluations": [
+  {
+   "repeat": 1,
+   "mechanical_inf_free": 0.007279222689908866,
+   "phase_stationarity_inf_Rd_plus_lam": 0.0003337815966865448,
+   "raw_Rd_inf_without_lam": 0.0003337815966865448,
+   "projection_inf": 0.0,
+   "combined_inf": 0.007279222689908866,
+   "rf2_RP_kN": 0.0,
+   "rf2_upper_hole_sum_kN": 3.9450749168100914,
+   "rf2_error_vs_ref_kN": -3.928812265396118,
+   "rf2_error_pct": -100.0,
+   "pass_mech_1e-10": false,
+   "pass_mech_target_1e-12": false,
+   "pass_phase_stationarity_1e-6": false,
+   "pass_projection_feas_1e-7": true,
+   "pass_force_continuity_5pct": false
+  },
+  {
+   "repeat": 2,
+   "mechanical_inf_free": 0.007279222689908866,
+   "phase_stationarity_inf_Rd_plus_lam": 0.0003337815966865448,
+   "raw_Rd_inf_without_lam": 0.0003337815966865448,
+   "projection_inf": 0.0,
+   "combined_inf": 0.007279222689908866,
+   "rf2_RP_kN": 0.0,
+   "rf2_upper_hole_sum_kN": 3.9450749168100914,
+   "rf2_error_vs_ref_kN": -3.928812265396118,
+   "rf2_error_pct": -100.0,
+   "pass_mech_1e-10": false,
+   "pass_mech_target_1e-12": false,
+   "pass_phase_stationarity_1e-6": false,
+   "pass_projection_feas_1e-7": true,
+   "pass_force_continuity_5pct": false
+  },
+  {
+   "repeat": 3,
+   "mechanical_inf_free": 0.007279222689908866,
+   "phase_stationarity_inf_Rd_plus_lam": 0.0003337815966865448,
+   "raw_Rd_inf_without_lam": 0.0003337815966865448,
+   "projection_inf": 0.0,
+   "combined_inf": 0.007279222689908866,
+   "rf2_RP_kN": 0.0,
+   "rf2_upper_hole_sum_kN": 3.9450749168100914,
+   "rf2_error_vs_ref_kN": -3.928812265396118,
+   "rf2_error_pct": -100.0,
+   "pass_mech_1e-10": false,
+   "pass_mech_target_1e-12": false,
+   "pass_phase_stationarity_1e-6": false,
+   "pass_projection_feas_1e-7": true,
+   "pass_force_continuity_5pct": false
+  }
+ ],
+ "repeatability": {
+  "identical_classifications": true,
+  "max_spread_mech": 0.0,
+  "max_spread_combined": 0.0
+ },
+ "energy": {
+  "E_el_donor_kNmm": 0.09831521045648246,
+  "E_fr_donor_kNmm": 0.0016392433496285332,
+  "E_ref_kNmm": 0.099954453806111,
+  "W_ext_hold_increment": 0.0,
+  "note": "thickness=1; reconstructed==donor by construction (identical state) so init offset = 0 in all 3 repeats"
+ },
+ "assembly_calls_used": 3,
+ "linear_solves_used": 0,
+ "newton_iterations_used": 0,
+ "elapsed_s": 0.9660616999899503,
+ "classification": {
+  "mech": "FAIL",
+  "phase_stationarity": "FAIL",
+  "feasibility": "PASS_1e-7",
+  "force_continuity_5pct": "FAIL"
+ }
+}
