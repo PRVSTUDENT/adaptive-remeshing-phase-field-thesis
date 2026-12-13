@@ -1,0 +1,30 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-PREP-PARALLEL-ORCH-HPCAF-20261213-001",
+  "task_id": "METHOD_C_CASE3_ACCELERATED_HPC_CAMPAIGN_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4CF8BFBB2C8C24",
+  "title": "Decision A (fresh): instrumented budget-600 SEMI single execution, exact ledger",
+  "commit_sha": "113639d764d825e71c62066e860460f0c0481cb2",
+  "branch": "worktree-prep+parallel-orchestration-v1",
+  "executor": "Command Code (model: muse-ember-1.1 free, id meta/muse-ember-1.1:free), sole writer.",
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "With progress instrumentation + 600s budget, does TRF primary complete within 4000 evals and PDAS act?",
+    "expected_numerical_result": "Permission ruling for ONE SEMI HPC execution (8CPU/32GB/4h, 1 PBS, unique identity OP053_BUDGET600_SEMI_20261213_001).",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "review_artifacts": [
+    {"url": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/113639d764d825e71c62066e860460f0c0481cb2/project_coordination/parallel_orchestration_prep/OP053_HPCAE_PREPARATION_RECORD_20261213.json", "repository_path": "project_coordination/parallel_orchestration_prep/OP053_HPCAE_PREPARATION_RECORD_20261213.json"}
+  ],
+  "prior_review": "HPCAE INSUFFICIENT_EVIDENCE (wire progress_cb, exact ledger, forward-entry timing, fresh identity @8CPU, corrected binding).",
+  "results": "Done per HPCAE: (1) progress_cb wired into experimental forward trust_region_step with durable entry/progress records + aggregate timing; budget-600 preserved; driver A9D8F4C6. (2) Synthetic qualification 45/45 incl callback-fires + precedence. (3) Exact PBS ledger from scheduler history: 41 IDs 1428233-1428273 accounted; per-op overrun (authorized 4) disclosed. (4) Forward-entry: launch 43s, cumulative work 0 at first correction; effective per-call 600 capped by cumulative 1200/soft 1680. (5) GLOB terminal identical failure, no passing candidate. Fresh proposal: ONE SEMI, 8CPU/32GB/4h, 1 PBS, unique identity. Zero executed in prep. Request Decision A. (C) NOT_REQUESTED/OPEN.",
+  "request": "Decision A: approve/reject/insufficient for ONE instrumented budget-600 SEMI HPC execution. (C) NOT_REQUESTED/OPEN.",
+  "response_instruction": "Return exactly one json-fenced JSON response and no surrounding prose, with all canonical identities: protocol, correlation_id, task_id, goal_id, canonical_rules_sha256, canonical_policy_sha256, decision (APPROVE|REJECT|INSUFFICIENT_EVIDENCE), master_goal_status, action, review_summary, decision_separation {(A) experiment permission, (B) scientific acceptance, (C) completion}, findings classified CRITICAL/MAJOR/MINOR/SCIENTIFIC UNCERTAINTY, next_instruction_to_antigravity, and next_operation research_contract when OPEN."
+}

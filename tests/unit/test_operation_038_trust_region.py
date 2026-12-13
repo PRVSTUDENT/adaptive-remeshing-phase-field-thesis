@@ -694,6 +694,20 @@ def test_OP053R10_deadline_precedence_600s_budget():
     assert dl is None  # cumulative exhausted -> caller must not invoke
 
 
+def test_OP053R10_progress_callback_fires():
+    # HPCAE: experimental forward path passes progress_cb; helper must
+    # fire it (0 at entry + every 50 counted evals) without altering p.
+    J, F, d, lo, up, fixed, nu, npd = _fixture3012()
+    seen = []
+    p1, _ = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                              lo, up, fixed, 5.0, progress_cb=seen.append)
+    p2, _ = trust_region_step(J, F, d, np.full(npd, -np.inf), np.full(npd, np.inf),
+                              lo, up, fixed, 5.0)
+    assert seen and seen[0] == 0
+    assert all(isinstance(x, int) for x in seen)
+    assert np.allclose(p1, p2)  # instrumentation does not alter direction
+
+
 def test_OP053R10_pdas_rejects_invalid_inputs():
     J, F, d, lo, up, fixed, nu, npd = _fixture3012()
     with pytest.raises(ValueError):

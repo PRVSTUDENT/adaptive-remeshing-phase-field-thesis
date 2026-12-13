@@ -1548,6 +1548,24 @@ try:
                         break
                     linear_solves[0] += 1
                     _t47s = time.monotonic()
+                    # HPCAE instrumentation: durable per-50-eval progress +
+                    # subproblem entry record (mirrors strict path _prog42).
+                    def _prog47(_n, _it=_cit):
+                        if _n == 0:
+                            return
+                        _rec47 = {'event': 'subproblem_progress', 'iteration': _it,
+                                  'operator_evals_completed': int(_n),
+                                  'elapsed_seconds': float(time.monotonic() - start_wall),
+                                  'subproblem_elapsed_seconds': float(time.monotonic() - _t47s)}
+                        out.setdefault('stage_c_progress', []).append(_rec47)
+                        append_progress(_rec47)
+                    _entry47 = {'event': 'subproblem_entry', 'iteration': _cit,
+                                'solve_attempt_reserved': int(linear_solves[0]),
+                                'combined_residual_inf': float(np.max(np.abs(_F47))) if _F47.size else 0.0,
+                                'subproblem_deadline_in_seconds': float(_dl47 - time.monotonic()),
+                                'elapsed_seconds': float(time.monotonic() - start_wall)}
+                    out.setdefault('stage_c_progress', []).append(_entry47)
+                    append_progress(_entry47)
                     _p47v = None; _td47 = None; _se47 = None
                     try:
                         _p47v, _td47 = trust_region_step(
@@ -1555,7 +1573,7 @@ try:
                             np.full(npd, -np.inf), np.full(npd, np.inf),
                             _exp_lb_red, upper, _fixed47, float(out.get('trust_region_delta', 0.05)),
                             max_solves=max(1, LIM['maximum_total_coupled_linear_solves'] - linear_solves[0]),
-                            deadline=_dl47,
+                            deadline=_dl47, progress_cb=_prog47,
                             column_scaling=(STAGE_C_RELEASE_TOKEN in ('OP052_AUTHENTICATED_RELEASE', 'OP053_AUTHENTICATED_RELEASE')),
                             descent_safeguard=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),
                             pdas_direction=(STAGE_C_RELEASE_TOKEN == 'OP053_AUTHENTICATED_RELEASE'),

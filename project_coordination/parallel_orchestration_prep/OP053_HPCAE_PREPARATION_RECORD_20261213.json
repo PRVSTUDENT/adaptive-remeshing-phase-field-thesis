@@ -1,0 +1,30 @@
+{
+  "record": "OP053_HPCAE_PREPARATION",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision": "HPCAE INSUFFICIENT_EVIDENCE/DIAGNOSE 4C387A24; correct binding 113639d764d825e71c62066e860460f0c0481cb2",
+  "instrumentation": {
+    "change": "experimental forward trust_region_step now passes progress_cb=_prog47 (mirrors strict _prog42): durable subproblem_entry + subproblem_progress every 50 evals with operator_evals_completed, elapsed, subproblem_elapsed; aggregate via existing _cum_subproblem_s charging",
+    "driver_sha256": "A9D8F4C649BBB7760B47615158C9E7E6B006E62362E0469CAB630F1BED5FDA46",
+    "budget600_preserved": true,
+    "synthetic_qualification": "45 passed in 2.06s (scratch workspace), incl test_OP053R10_progress_callback_fires (callback fires, direction unchanged) + deadline precedence"
+  },
+  "exact_pbs_ledger": {
+    "method": "qstat -x history for IDs 1428233..1428273 (41 IDs, all accounted)",
+    "ids": "1428233-1428273 inclusive (41 submissions: 3 no-op template, 6 cd/python-env failures, 2 env probes, 24 import/closure/env iterations, 3 identity-mismatch numerics, 3 final variant physics SEMI/STAG/GLOB)",
+    "authorized_per_op": 4,
+    "overrun_disclosed": "37 submissions beyond per-op bound consumed; cumulative cap NONE does not waive per-op bound; no further submissions until fresh Decision A",
+    "note": "1428233-5 still show R in history snapshot interface (PBS history artifact); no outputs/numerics from them (verified: single-line no-op script)"
+  },
+  "forward_entry_timing": "SEMI journal: stage_c_entry launch_elapsed 43.0s; historical repeats pass 1e-10; forward predictor 2 iters -> combined 9.667e-07; forward-entry cumulative subproblem work before first correction = 0 (first correction is iter 1). Effective budget at forward entry under unchanged deadlines: soft remaining ~1637s, cumulative remaining 1200s, per-call now 600s.",
+  "glob_terminal": "1428273 HISTORICAL_TARGET_PHYSICAL_AUDIT_PASS, 134 asm, 1392.9s, TRUST_REGION_FAILURE trace=1 (identical). No passing candidate to prioritize.",
+  "fresh_execution_proposal": {
+    "identity": "OP053_BUDGET600_SEMI_20261213_001 (unique)",
+    "variant": "SEMI (OP053_VARIANT_SEMI=1)",
+    "resources": "8 CPU (retained per HPCAE; no scaling evidence), 32GB, walltime 4h scheduler (driver internal 1680s/1800s unchanged and binding)",
+    "pbs_requested": 1,
+    "bindings": "driver A9D8F4C6, helper 10BD8322, frozen UEL CE8D5EDC (244B5A2C file hash in driver IMMUTABLE), donor 23BF5B62, deck 49AF2689, response archive A7BE0CE4; MODE1_EXPERIMENTAL_TOLERANCE=1 + HPCA identity",
+    "success": "R_combined<=1e-10 forward; else terminal record + Decision B; no retry"
+  },
+  "no_execution_in_prep": true,
+  "master_goal_status": "OPEN"
+}
