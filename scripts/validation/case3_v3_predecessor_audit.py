@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """CASE3_F1852_V3_PREDECESSOR_AND_RESIDUAL_CONSISTENCY_AUDIT_V1 (offline, read-only).
 
 Components (PASS/FAIL/INSUFFICIENT per component):
@@ -32,7 +32,7 @@ T2_REL="results/validation/case3_t2_v2_terminal_state.npz"; T2_SHA="698BAD2049B7
 RECVSTATE_REL="results/validation/case3_t2_f1852_receiver_state.npz"; RECVSTATE_SHA="DB3145C55565A6734FAD96F6531F4BBB74A37E2184AE1D001D86438254FE396B"
 DONOR_DECK="models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_CYCLE1_REFINED_JOB2.inp"
 def sha_file(p): return hashlib.sha256(open(p,"rb").read()).hexdigest().upper()
-asm=[0]
+asm_count=[0]
 def sha_ok(rel,exp):
     try: return sha_file(os.path.join(REPO,rel))==exp
     except Exception: return False
@@ -74,8 +74,8 @@ uh_idx=[ix2[int(n)] for n in nsets_r.get("N_UPPER_HOLE",[]) if int(n) in ix2]
 def rf2c(Ru): return float(sum(Ru[2*i+1] for i in uh_idx))
 def cls(F,Ru,Rdlam,phi): return pdn.classify_coupled_residual(F,Ru,Rdlam,phi,free)
 def asm(lb,hqf,htf,uu,dd,ll):
-    assert asm[0]<ASM_MAX, "ASM_BUDGET"
-    asm[0]+=1
+    assert asm_count[0]<ASM_MAX, "ASM_BUDGET"
+    asm_count[0]+=1
     F,J,Ru,Rdlam,phi=gf._assemble_monolithic(mod_r,uu,dd,ll,lb,hqf,htf,free,pidx2,include_kdu=True)
     return F,J,Ru,Rdlam,phi
 # 1) receiver final reproduction (1 asm) with stored floors/lam
@@ -97,7 +97,7 @@ lam_c[at_lo]=-np.maximum(Rd_raw[at_lo],0.0); lam_c[at_ub]=-np.minimum(Rd_raw[at_
 raw_inf=float(np.max(np.abs(Rd_raw))); cons_inf=float(np.max(np.abs(Rd_raw+lam_c)))
 nat=float(np.max(np.abs(d_p-np.clip(d_p-Rd_raw,lower_p,upper_p))))
 # F08 merit inconsistency from records: direction vector not saved in F08 JSON (only history scalars) -> MISSING per envelope; explanation: initial merit 4.22e-11 at consistent-lam predictor; TR model slope computed vs F including projection rows with assembler branch derivative; trial merits all larger - record-based classification only.
-ev={"record":"V3_PREDECESSOR_RESIDUAL_AUDIT","executor_model":"muse-ember-1.1","assemblies_used":asm[0],
+ev={"record":"V3_PREDECESSOR_RESIDUAL_AUDIT","executor_model":"muse-ember-1.1","assemblies_used":asm_count[0],
  "custody":custody,"custody_pass":bool(all(custody.values())),
  "receiver_final_reproduction":recv_final,
  "force_continuity": {"donor_T2_kN":3.900879779161006,"receiver_final_kN":recv_final["rf2"],"rel_change_pct":(recv_final["rf2"]/3.900879779161006-1)*100,"gate_pm5":"PASS" if abs(recv_final["rf2"]/3.900879779161006-1)<=0.05 else "FAIL"},
@@ -115,4 +115,4 @@ ev={"record":"V3_PREDECESSOR_RESIDUAL_AUDIT","executor_model":"muse-ember-1.1","
    "f08_merit_consistency":"INSUFFICIENT_EVIDENCE"}}
 out_json=os.path.join(REPO,"results/validation/case3_v3_predecessor_audit.json")
 with open(out_json,"w") as fh: json.dump(ev,fh,indent=1)
-print(json.dumps({"custody_pass":ev["custody_pass"],"receiver_final":recv_final,"force_rel_pct":ev["force_continuity"]["rel_change_pct"],"hist":hist,"raw_vs_consistent":[raw_inf,cons_inf],"components":ev["components"],"asm_used":asm[0]},indent=1)[:4000])
+print(json.dumps({"custody_pass":ev["custody_pass"],"receiver_final":recv_final,"force_rel_pct":ev["force_continuity"]["rel_change_pct"],"hist":hist,"raw_vs_consistent":[raw_inf,cons_inf],"components":ev["components"],"asm_used":asm_count[0]},indent=1)[:4000])

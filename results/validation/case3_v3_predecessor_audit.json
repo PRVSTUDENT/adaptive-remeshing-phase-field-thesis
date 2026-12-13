@@ -1,0 +1,68 @@
+{
+ "record": "V3_PREDECESSOR_RESIDUAL_AUDIT",
+ "executor_model": "muse-ember-1.1",
+ "assemblies_used": 2,
+ "custody": {
+  "v3_state": true,
+  "receiver_mesh": true,
+  "t2_state": true,
+  "receiver_state": true
+ },
+ "custody_pass": true,
+ "receiver_final_reproduction": {
+  "mechanical_inf": 5.9105281433047274e-15,
+  "phase_stationarity_inf": 6.09575847123277e-07,
+  "projection_inf": 1.0144543032350331e-20,
+  "combined_inf": 6.09575847123277e-07,
+  "rf2": 3.8879276459581447
+ },
+ "force_continuity": {
+  "donor_T2_kN": 3.900879779161006,
+  "receiver_final_kN": 3.8879276459581447,
+  "rel_change_pct": -0.3320310785288383,
+  "gate_pm5": "PASS"
+ },
+ "history_irreversibility": {
+  "hq_v3_minus_floor_min": 0.0,
+  "ht_v3_minus_floor_min": 0.0,
+  "d_v3_minus_lbstart_min": 0.0,
+  "d_v3_range": [
+   0.0,
+   0.6880790593950219
+  ]
+ },
+ "energies": {
+  "V3": {
+   "E_el_kNmm": 0.09810928611243046,
+   "E_fr_kNmm": 0.0021610470864861482,
+   "E_ref_kNmm": 0.10027033319891661
+  },
+  "receiver_final": {
+   "E_el_kNmm": 0.09719819259731957,
+   "E_fr_kNmm": 0.002096802606911137,
+   "E_ref_kNmm": 0.09929499520423071
+  },
+  "work_balance": "INSUFFICIENT_EVIDENCE (no authentic external-work reference)"
+ },
+ "residual_definitions": {
+  "at_V3_state": {
+   "raw_zero_lam_inf": 5.945137348609293e-05,
+   "consistent_lam_inf": 9.94347536925162e-07,
+   "natural_inf": 9.943475369755816e-07
+  },
+  "explanation": "Zero-lambda value is the RAW phase residual Rd (unconstrained gradient); consistent-lambda value is constrained stationarity Rd+lam with KKT multipliers (lam<=0 at lower bound etc.). They are different quantities by definition - ratio is not an inconsistency. Native/context: F04 predictor reporting used raw (zero-lam assemblies in QP trigger) depth 5.93e-05 vs consistent 1.728e-06 at same state class.",
+  "classification": "RESIDUAL_DEFINITIONS_DIFFERENT_BUT_DOCUMENTED"
+ },
+ "f08_merit": {
+  "direction_saved": false,
+  "classification": "INSUFFICIENT_EVIDENCE (direction vector not persisted; record shows all 12 trial merits > initial 4.22e-11; smallest trial ~102x initial). No new direction generated per envelope."
+ },
+ "components": {
+  "custody": "PASS",
+  "fixed_load_force_continuity": "PASS",
+  "history_irreversibility": "PASS",
+  "energy_work": "INSUFFICIENT_EVIDENCE",
+  "residual_definitions": "RESIDUAL_DEFINITIONS_DIFFERENT_BUT_DOCUMENTED",
+  "f08_merit_consistency": "INSUFFICIENT_EVIDENCE"
+ }
+}
