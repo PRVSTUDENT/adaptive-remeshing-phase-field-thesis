@@ -1,0 +1,19 @@
+{
+  "record": "OP053_HPC_VARIANT_LAUNCH_RECORD",
+  "model_used": "muse-ember-1.1 (free), id meta/muse-ember-1.1:free",
+  "decision_a": "CBB85C3A (concurrent variants)",
+  "decision_b": "55ADFA90 (timeout diagnosis + HPC directed)",
+  "jobs": [
+    {"variant": "semi (V-SEMI semismooth)", "pbs_id": "1428233.mmaster02", "cpus_proposed": 8, "memory_gb": 32, "walltime_hours": 4},
+    {"variant": "stag (V-STAG staggered)", "pbs_id": "1428234.mmaster02", "cpus_proposed": 16, "memory_gb": 48, "walltime_hours": 6},
+    {"variant": "glob (V-GLOB globalization)", "pbs_id": "1428235.mmaster02", "cpus_proposed": 16, "memory_gb": 48, "walltime_hours": 6}
+  ],
+  "pbs_submissions": 3,
+  "pbs_accounting": "138 recorded -> 141 (cum cap NONE; per-op bound 4 total respected: 3 used, 1 remaining gated V-SCHUR)",
+  "driver_sha256": "57BD709D0D8C64901D8983275C2995E319D1AB92B7E5B44C78A134D5C5BD2820",
+  "helper_sha256": "10BD8322048452EBDE1A8561CCED9BC7D27F91D9F100708941CEAC4CE295C2F4",
+  "remote_hashes_verified": true,
+  "qualification": "local 43/43 PASS (R10O record); per-variant synthetic flag tests included",
+  "abaqus_invocations": 0,
+  "notes": "Launched via guarded qsub after remote sha256 verification; manifests batch_*.json staged remotely. CPUs proposed, scaling unverified (labeled). No retry."
+}
