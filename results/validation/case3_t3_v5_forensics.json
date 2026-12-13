@@ -1,0 +1,137 @@
+{
+ "status": "FAIL_NO_QUALIFIED_DESCENT",
+ "synthetic_regressions": {
+  "initial_active": [
+   0,
+   3,
+   4
+  ],
+  "reconstruct_ok": true,
+  "ddA": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "correction": {
+   "release": [
+    0
+   ],
+   "activate": [
+    1
+   ]
+  },
+  "box_qp": {
+   "converged": true,
+   "d": [
+    0.2370204942789414,
+    0.8353983889226306,
+    0.546015503912813,
+    0.4229415232723163,
+    0.4771771519817471
+   ],
+   "synth_solves_used": 1
+  }
+ },
+ "mapping_audit": {
+  "nodes_checked": 23046,
+  "unresolved": 0,
+  "cross_slit": 0,
+  "max_reconstruction_residual_mm": 9.983125437429408e-13,
+  "max_replay_vs_original_transferred_lb_diff": 5.551115123125783e-17,
+  "max_replay_vs_T2terminal_diff": 0.11693456907265448,
+  "note": "primary comparison vs ORIGINAL transferred lb (V4 error corrected); terminal diff expected ~equilibrium damage increment"
+ },
+ "checkpoint_reproduction_V5floors": {
+  "mechanical_inf": 5.191160001860595e-15,
+  "phase_stationarity_inf": 6.327398111469211e-05,
+  "projection_inf": 1.3739873638644716e-17,
+  "combined_inf": 6.327398111469211e-05,
+  "rf2": 3.866329081538294,
+  "scaled_merit": 63.27398111469211
+ },
+ "jacobian_fd": [
+  {
+   "kind": "u",
+   "fd_vs_analytic_inf_err": 1.8501873642848885e-05,
+   "analytic_scale": 487.3567052651134,
+   "rel_err": 3.796372029555681e-08
+  },
+  {
+   "kind": "d",
+   "fd_vs_analytic_inf_err": 1.4473342663245958e-10,
+   "analytic_scale": 0.012058868892038978,
+   "rel_err": 1.2002239009996176e-08
+  },
+  {
+   "kind": "lam",
+   "fd_vs_analytic_inf_err": 0.0,
+   "analytic_scale": 1.0,
+   "rel_err": 0.0
+  }
+ ],
+ "attempts": [
+  {
+   "attempt": 1,
+   "active_count": 5416,
+   "consistent": false,
+   "backward_eta": 3.339694818096724e-18,
+   "amax": -0.0,
+   "amax_blocker": 1753,
+   "amax_valid": false,
+   "merit0_scaled": 63.27398111469211,
+   "accepted": false
+  },
+  {
+   "attempt": 2,
+   "active_count": 5416,
+   "consistent": false,
+   "backward_eta": 3.339694818096724e-18,
+   "amax": -0.0,
+   "amax_blocker": 1753,
+   "amax_valid": false,
+   "merit0_scaled": 63.27398111469211,
+   "accepted": false
+  }
+ ],
+ "terminal": {
+  "mechanical_inf": 5.191160001860595e-15,
+  "phase_stationarity_inf": 6.327398111469211e-05,
+  "projection_inf": 1.3739873638644716e-17,
+  "combined_inf": 6.327398111469211e-05,
+  "rf2": 3.866329081538294
+ },
+ "front_after": {
+  "front_x_mm": 11.120322674999999,
+  "connected_elements": 63
+ },
+ "front_before_T2": {
+  "front_x_mm": 10.259440175,
+  "connected_elements": 11
+ },
+ "front_advance_vs_T2_mm": 0.8608824999999989,
+ "classification": {
+  "mech_le_1e-10": true,
+  "phase_le_1e-6": false,
+  "feas_le_1e-7": true,
+  "scaled_merit": 63.27398111469211,
+  "no_healing_vs_T2": true
+ },
+ "state_npz": "results/validation/case3_t3_v5_diagnostic_state.npz",
+ "state_npz_sha256": "DE192245187B12735F766B7ED3CEC7263D29172BD45DAC3475333416F35E6D2F",
+ "state_npz_bytes": 1826851,
+ "counters": {
+  "asm": 4,
+  "solves": 24,
+  "ls": 0,
+  "asc": 24,
+  "fd": 3,
+  "geom": 107825,
+  "synth_solves": 1
+ },
+ "elapsed_s": 97.13688440000988,
+ "ledger_sha256": "3B2221FC460839A66DE86A47AFB72E3925A821430F812E545F5664EF42DC0D06",
+ "energy_note": "Energy ledger in T2/V3 records; diagnostic op focuses on direction qualification (see ledger)"
+}
