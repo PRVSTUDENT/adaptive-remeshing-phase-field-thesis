@@ -1,0 +1,83 @@
+{
+  "record": "C22_FIRST_INCREMENT_STATE_FORENSICS",
+  "executor_model": "muse-ember-1.1",
+  "operation": "C22_FIRST_INCREMENT_STATE_FORENSICS_V1 (D1-D5)",
+  "inputs": {
+    "donor": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+    "S01": "1428436 inc1",
+    "P20": "1428434 inc1 (frame idx1)",
+    "V2F111": "1428423 (control, identical accepted state)"
+  },
+  "identity_checks": {
+    "S01_vs_P20_U_maxdiff": 0.0,
+    "S01_vs_P20_vs_V2F111_SDV": "identical summaries to all printed digits (full-field U identity verified; SDV summaries identical)"
+  },
+  "D2_damage": {
+    "quad_SDV1_err": {
+      "n": 26000,
+      "min_err": -0.0042517781257629395,
+      "max_err": 0.8582247048616409,
+      "mean_err": 0.49582123868525985,
+      "healing": 544
+    },
+    "tri_SDV1_err": {
+      "n": 611,
+      "min_err": -0.0011981725692749023,
+      "max_err": 0.7995989806950092,
+      "mean_err": 0.46494209069123493,
+      "healing": 1
+    },
+    "donor_d_nodes": {
+      "min": 0.0,
+      "max": 1.0012669116258621,
+      "n_gt_1": 149,
+      "n_lt_0": 0
+    },
+    "receiver_SDV1_quad": {
+      "min": -0.0002311,
+      "max": 1.001,
+      "frac_gt_1": 0.0015
+    },
+    "healing_quad_elems_beyond_1e-7": 544,
+    "healing_tri_elems": 1,
+    "node361_donor_d": 0.08208779742320378,
+    "node361_coords": [
+      15.0,
+      20.0
+    ],
+    "node20416_donor_d": 0.03732067300006747,
+    "node20416_coords": [
+      23.799928665161133,
+      54.17902755737305
+    ],
+    "nodal_DOF3_receiver": "MISSING in ODB U (dim=2); DOF3 increment 1.54 in msg is iteration increment, accepted nodal value NOT directly available; element SDV1 is the available damage measure"
+  },
+  "D3_history": {
+    "quad_SDV9_12_minus_donor_hq": {
+      "n": 104000,
+      "min": -1373.4825439453125,
+      "max": -6.864829885100399e-12,
+      "mean": -3.3912183872427497,
+      "frac_neg": 1.0
+    },
+    "finding": "Receiver quad history slots SDV5-8 and SDV9-12 are EXACTLY ZERO (diff=-donor hq, min=-1373.48, frac_neg=1.0). Direct rows: elem1 SDV5..SDV9 all 0.0 while donor hq=[0.00248,0.00163,0.00172,0.00255]. Committed history wiped in inc1 output.",
+    "tri_SDV6_8_9": "exactly zero (diff=-ht)",
+    "tri_SDV2_16": "small positive rebuild (max +11.37 vs ht, mean +0.076) - ratchet from psi+ at receiver u, NOT donor history",
+    "COMMON_trial_committed": "MISSING (internal COMMON not in ODB; SDV outputs are the observable proxy)"
+  },
+  "D4_degradation": {
+    "quad_delta_g_SDV1": {
+      "min": -0.9140970093919327,
+      "max": 0.00046366661863084246,
+      "mean": -0.5366437114109831
+    },
+    "finding": "Mean degradation drop -0.537 (g->~0) drove RF collapse; displacement field also diverged (max|du2|=0.105mm, RMS 0.045mm) because nodal u/d were never initialized (restart from zero nodal fields + BC ramp), consistent with V1 forensics prime suspect."
+  },
+  "D5_energy": {
+    "S01_E_el": 0.00066708876,
+    "S01_E_fr": 4.5459388,
+    "donor_E": "MISSING (no donor energy csv in NPZ record; do not infer imbalance from ratio)"
+  },
+  "classification": "First-increment state destruction CONFIRMED: donor history zeroed in receiver outputs + spurious damage growth mean +0.50 + nodal fields uninitialized. Mechanism consistent with KINC<=1 re-pin interaction AND/OR SOLUTION-init never reaching COMMON as committed (LOP0 zeroing + phase-call ordering); SDV observables cannot distinguish COMMON trial vs committed. Genuine ligament instability cannot explain global mean +0.50 damage growth.",
+  "pbs_consumed": 0
+}

@@ -1,0 +1,92 @@
+{
+  "record": "C22_FIRST_INCREMENT_MECHANICAL_DEGRADATION_AUDIT",
+  "executor_model": "muse-ember-1.1",
+  "basis": "Receiver element-mean SDV1 (IP1, physical layer el-53222) vs donor dmean; g=(1-d)^2+1e-7. Nodal DOF3 receiver MISSING (ODB U dim=2) - element-mean is the UEL degradation driver per audit (SV_PHASE_TRIAL=D_AVG). Frozen-damage decomposition NOT run as coupled solve (parity-B assembler discrepancy unresolved per reviewer).",
+  "quad": {
+    "n": 26000,
+    "delta_g_min": -0.9140970093919327,
+    "delta_g_max": 0.00046366661863084246,
+    "delta_g_mean": -0.5366437114109831,
+    "delta_g_rms": 0.621635864401532,
+    "frac_delta_g_lt_-0.1": 0.8089615384615385,
+    "worst5_drop": [
+      [
+        4898,
+        0.8203257322311401,
+        0.027179434895515442,
+        -0.9140970093919327
+      ],
+      [
+        5099,
+        0.8256675004959106,
+        0.03460480272769928,
+        -0.9015960665330811
+      ],
+      [
+        15852,
+        0.7978047728538513,
+        0.03274082764983177,
+        -0.8947073966148498
+      ],
+      [
+        21276,
+        0.8258899450302124,
+        0.03882765769958496,
+        -0.8935379603616838
+      ],
+      [
+        18532,
+        0.8377572894096375,
+        0.04127741977572441,
+        -0.8928262886921844
+      ]
+    ]
+  },
+  "tri": {
+    "n": 611,
+    "delta_g_min": -0.8697196634350562,
+    "delta_g_max": -1.0033041064616555e-09,
+    "delta_g_mean": -0.5496042581741314,
+    "delta_g_rms": 0.6213710483919211,
+    "frac_delta_g_lt_-0.1": 0.867430441898527,
+    "worst5_drop": [
+      [
+        26089,
+        0.8559520840644836,
+        0.05635310336947441,
+        -0.8697196634350562
+      ],
+      [
+        26471,
+        0.7384686470031738,
+        0.04100503399968147,
+        -0.8512726962136015
+      ],
+      [
+        26267,
+        0.7459582686424255,
+        0.04322843626141548,
+        -0.8508746239076221
+      ],
+      [
+        26098,
+        0.7525154948234558,
+        0.04510286822915077,
+        -0.8505799519617157
+      ],
+      [
+        26214,
+        0.7237992286682129,
+        0.03835447505116463,
+        -0.8484752495698469
+      ]
+    ]
+  },
+  "displacement": {
+    "max_abs_du1_mm": 0.05781480669975281,
+    "max_abs_du2_mm": 0.10502181202173233,
+    "rms_du_mm": 0.04532876034531563,
+    "n_nodes": 26565
+  },
+  "interpretation": "Degradation collapse is diffuse/global (mean dg -0.537 quad), not localized ligament rupture; driven by spurious SDV1 growth (+0.50 mean) after history wipe. Displacement divergence is a consequence (receiver solved from uninitialized nodal fields), not independent evidence."
+}

@@ -1,0 +1,37 @@
+{
+  "record": "C22_FIRST_INCREMENT_ENERGY_AND_FORCE_AUDIT",
+  "executor_model": "muse-ember-1.1",
+  "donor_identity": {
+    "job": "1425070.mmaster02 PK_COST_EXT_C3_MC",
+    "frame": "Cycle21 Step-2-Advance inc7 final converged",
+    "rp_u2_mm": 0.27179256081581116,
+    "rp_rf2_kN": 0.4573776125907898,
+    "npz_sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+    "odb_sha256": "7398D57AF6C2F95D034672E621CCAC7A4F361FBA81C8EA7FB69FCFDF87F38263"
+  },
+  "donor_energies": {
+    "E_el_kNmm": "MISSING_NOT_RECOVERED",
+    "E_fr_kNmm": "MISSING_NOT_RECOVERED",
+    "external_work": "MISSING",
+    "note": "models/.../290_method_c_case3/uel_energy_balance.csv inspected: ends Step2 Inc12 TotalTime 0.169 (short run, E_el 0.119/E_fr 0.0057) - NOT the Cycle21 terminal donor; explicitly NOT substituted. No authentic donor energy balance found in committed artifacts; remote 1425070 energy csv not retrieved (would exceed 4-ODB envelope spirit / separate authorization)."
+  },
+  "receiver_energies": {
+    "S01_inc1": {
+      "E_el": 0.00066708876,
+      "E_fr": 4.5459388,
+      "E_tot": 4.5466059,
+      "source": "uel_energy_balance.csv (committed solve3_evidence_S01)"
+    },
+    "P20_inc1": {
+      "E_el": 0.00066708876,
+      "E_fr": 4.5459388,
+      "E_tot": 4.5466059,
+      "source": "uel_energy_balance.csv (committed solve3_evidence_P20)"
+    }
+  },
+  "force": {
+    "pattern": "donor 0.457378 -> receiver 0.004909 (-98.93%) both variants; raw dat lines in RF_RAW_EVIDENCE.json",
+    "gate_pm5pct": "FAIL"
+  },
+  "classification": "Diffuse numerical damage growth (mean SDV1 +0.50 over 26000 quads, history zeroed) - NOT localized physical ligament rupture. Near-critical instability may contribute locally but cannot explain global history wipe + uniform degradation collapse. Hybrid-UEL variational identity NOT imposed. Multiple mechanisms: primary = first-increment initialization failure (history/nodal fields not established as committed donor state); secondary = possible near-critical sensitivity at this terminal donor."
+}

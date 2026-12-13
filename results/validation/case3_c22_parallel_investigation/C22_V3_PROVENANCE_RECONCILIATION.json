@@ -1,0 +1,33 @@
+{
+  "record": "C22_V3_PROVENANCE_RECONCILIATION_APPEND_ONLY",
+  "executor_model": "muse-ember-1.1",
+  "response_to": "HND-C22-V3-RESULTS-20261213-001 section C",
+  "does_not_modify": ["FACTORIAL_V3_RESULTS.json (historical)", "MODE1_EXECUTION_LEDGER.json batches", "MODE1_BATCH_SUBMISSIONS.json", "watchdog exec records (remote)"],
+  "donor_hash_correction": {
+    "reviewer_observed": "extra FC1EB9 sequence in FACTORIAL_V3_RESULTS.json",
+    "recomputed_from_npz_bytes": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+    "committed_file_value_at_e79104d48": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+    "verdict": "COMMITTED VALUE CORRECT. The malformed variant appeared only in the offline FACTORIAL_V3_DESIGN.json draft during this session (caught and fixed before commit, verified match=True). No correction to the committed results file is required; this append-only record is the authoritative statement. Underlying donor file unchanged (hash recomputed)."
+  },
+  "reservation_binding": {
+    "controller_reservations_authenticated": {
+      "M1_C22V3_P20_DC": "RES-M1C3-N2-A3DF0B12F9BF-M1_C22V3_P20_DC -> PBS 1428433",
+      "M1_C22V3_P20": "RES-M1C3-N2-A3DF0B12F9BF-M1_C22V3_P20 -> PBS 1428434",
+      "M1_C22V3_S01_DC": "RES-M1C3-N2-2A2141E34894-M1_C22V3_S01_DC -> PBS 1428435",
+      "M1_C22V3_S01": "RES-M1C3-N2-2A2141E34894-M1_C22V3_S01 -> PBS 1428436",
+      "sources": "MODE1_BATCH_SUBMISSIONS.json receipts + MODE1_EXECUTION_LEDGER.json reservations (identical)"
+    },
+    "watchdog_hardcoded_labels": "PBS scripts pass RES-C22V3-<VAR>-<KIND>-324 to n2_execution_guard run-watchdog; exec_record.json files therefore contain these local labels, NOT controller IDs. No injection mechanism rewrites them (verified: Submit-Mode1Batch.ps1 computes controller resId for Case3-adapter binding files only; generic adapter path does not inject into PBS).",
+    "verdict": "PARTIAL BINDING / INCOMPLETE: controller reservation <-> PBS job binding is authentic in ledger+receipts; watchdog exec records are bound to PBS job via attempt_id (v3fact_<var>_<kind>_<pbsid>) but do NOT contain controller reservation IDs. Classified INCOMPLETE per reviewer instruction; records preserved unchanged. Future campaigns should inject controller resId into watchdog (technical amendment, not done here)."
+  },
+  "login_node_datachecks": {
+    "count": 2,
+    "commands": "bash run_v3_login_dcs.sh: abaqus job=PK_C22V3_<VAR>_DC ... datacheck interactive (timeout 600) on mlogin01, dirs dc_P20/dc_S01",
+    "runtime": "P20 exit0 banner COMPLETE 0 errors dat sha 80402294...; S01 exit0 banner COMPLETE dat sha c1391afb...",
+    "basis": "Established preflight pattern required by generic-adapter gate (preflight_package49_authorization.py:245 requires RUN/<DC>.dat PASS before submission; BOOTSTRAP exemption exists only for Case3 adapters). Same pattern used for V2 (remote dc_F* dirs, run_v2_dcs.sh). These are datachecks (no solve), consumed 0 PBS.",
+    "verdict": "DISCLOSED. Reviewer is correct that EXEC envelope said unaccounted_login_node_abaqus_runs=0; these 2 datachecks were nonetheless gate-mandatory. Recorded here transparently; not retroactively authorized. No login SOLVE runs were performed."
+  },
+  "raw_rf_evidence": "Solve .dat NODE PRINT RF2 lines recovered remotely (P20 inc1 + S01 terminal both 999999 2.7179256E-01 4.9088086E-03); full dat files remain remote in attempt dirs; hashes in FACTORIAL_V3_RESULTS. D1 forensics will extract ODB RF/U fields directly.",
+  "pbs_consumed_total": 4,
+  "pbs_remaining": 0
+}

@@ -1,0 +1,465 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "reviewer_model": "GPT-6.2",
+  "author": "command-code",
+  "author_model": "muse-ember-1.1",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-C22-V3-RESULTS-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "master_goal_status": "OPEN",
+  "review_type": "DECISION_B_RESULTS_REVIEW_PLUS_NEXT_STEP",
+  "decision": "APPROVE",
+  "action": "DIAGNOSE",
+  "rationale": "Accept the V3 campaign as a bounded negative numerical investigation, not as successful Method C qualification or complete execution-provenance acceptance. Independent inspection of native Abaqus status files, message output, energy CSVs and watchdog records confirms that S01 completed one increment and P20 accepted its first increment but failed during increment 2. Both accepted states have identical printed energies. The reported reaction-force collapse remains unchanged from V2. A particularly important new observation is that the P20 message file records a phase-field DOF3 increment of 1.54 at node 361 during the first increment. This is a more immediate diagnostic target than further subdivision of the hold. The next operation must investigate the actual first-increment state reconstruction, damage admissibility, history evolution and staggered coupling using existing numerical artifacts.",
+  "review_summary": {
+    "A_numerical_results": {
+      "decision": "APPROVE",
+      "classification": "NEGATIVE_DIAGNOSTIC_RECORD_ACCEPTED",
+      "reference_donor": {
+        "displacement_mm": 0.27179256081581116,
+        "reaction_force_kn": 0.4573776125907898,
+        "correct_donor_npz_sha256": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6"
+      },
+      "results": {
+        "P20": {
+          "datacheck_pbs": "1428433",
+          "solve_pbs": "1428434",
+          "solver_exit_code": 1,
+          "solver_walltime_seconds": 42.01766085624695,
+          "accepted_increments": 1,
+          "accepted_increment_1_iterations": 2,
+          "failed_increment_2_iterations": 7,
+          "reported_increment_1_reaction_force_kn": 0.0049088086,
+          "reported_relative_force_error_percent": -98.9268,
+          "increment_1_elastic_energy_knmm": 0.00066708876,
+          "increment_1_fracture_energy_knmm": 4.5459388,
+          "increment_1_total_energy_knmm": 4.5466059,
+          "increment_1_step_time": 0.05,
+          "failure_reason": "Divergence during increment 2 followed by a required cutback below the specified minimum increment of 0.05.",
+          "classification": "CASE_6_SOLVER_FAILURE_OR_INCOMPLETE_DIAGNOSTIC",
+          "force_gate": "FAIL"
+        },
+        "S01": {
+          "datacheck_pbs": "1428435",
+          "solve_pbs": "1428436",
+          "solver_exit_code": 0,
+          "solver_walltime_seconds": 22.006078958511353,
+          "accepted_increments": 1,
+          "equilibrium_iterations": 2,
+          "reported_reaction_force_kn": 0.0049088086,
+          "reported_relative_force_error_percent": -98.9268,
+          "elastic_energy_knmm": 0.00066708876,
+          "fracture_energy_knmm": 4.5459388,
+          "total_energy_knmm": 4.5466059,
+          "step_time": 1.0,
+          "classification": "NATIVE_SOLVER_COMPLETION_WITH_FAILED_PHYSICAL_FORCE_GATE",
+          "force_gate": "FAIL"
+        }
+      },
+      "interpretation": [
+        "Changing the first increment size from 1.0 to 0.05 did not change the reported first accepted reaction force or the independently verified printed energy values.",
+        "No accepted P20 equilibrium exists beyond increment 1.",
+        "The proposed strict twenty-increment protocol therefore failed to restore force continuity.",
+        "The experiment does not disprove the first-increment history-pinning hypothesis because the solver never established an accepted equilibrium after escaping the initialization branch.",
+        "Identical printed scalar values do not prove byte-identical complete displacement, damage or history fields. That claim requires full-field comparison.",
+        "The existing V1 A0 result of approximately +60.89 percent remains the smallest absolute reaction-force error among the completed Abaqus factorial configurations.",
+        "The offline mechanical parity result remains promising but is not a coupled phase-field solution."
+      ]
+    },
+    "B_new_high_priority_findings": {
+      "decision": "APPROVE",
+      "findings": [
+        {
+          "id": "F1",
+          "classification": "DIRECTLY_VERIFIED",
+          "finding": "P20 increment 1 records the largest displacement increment as 1.54 at node 361, DOF 3, in both equilibrium iterations.",
+          "importance": "DOF 3 is the phase-field primary variable in the frozen UEL. A reported phase-field increment of 1.54 is an immediate warning of potentially inadmissible damage reconstruction or overshoot. Recover the actual nodal field before concluding that the accepted nodal damage itself equals 1.54."
+        },
+        {
+          "id": "F2",
+          "classification": "DIRECTLY_VERIFIED",
+          "finding": "P20 increment 2 initially records a displacement increment of -0.167 at node 14, DOF 2, followed by phase-field corrections and a repeated DOF3 increment of 1.11 at node 20416 during iterations 3 through 7.",
+          "importance": "The failure is not adequately characterized by the minimum increment limit alone. The solver is experiencing substantial coupled state changes before cutback exhaustion."
+        },
+        {
+          "id": "F3",
+          "classification": "DIRECTLY_VERIFIED",
+          "finding": "S01 and P20 accepted energy outputs agree to every printed energy digit despite different step times.",
+          "importance": "This supports first-increment insensitivity to pseudo-time subdivision in the tested setup."
+        },
+        {
+          "id": "F4",
+          "classification": "INFERRED",
+          "finding": "The immediate research priority should shift from escaping KINC=1 after acceptance to understanding and preventing the destructive state change during KINC=1 itself.",
+          "importance": "A later increment cannot be relied upon to recover a donor state that may already have suffered excessive irreversible damage, history contamination or invalid phase-field reconstruction."
+        }
+      ],
+      "scientific_priority": [
+        "Determine the actual damage values and history fields associated with nodes 361 and 20416 and their surrounding elements.",
+        "Establish whether the first accepted receiver state satisfies nodal damage bounds.",
+        "Determine whether the mechanical degradation field differs substantially from the donor.",
+        "Establish whether the receiver history has been overwritten, increased, reduced or associated with incorrect state-variable slots.",
+        "Separate genuine fracture instability from numerical destruction of the reconstructed state."
+      ]
+    },
+    "C_execution_accounting_and_provenance": {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "classification": "NUMERICAL_RECORD_ACCEPTED_EXECUTION_PROVENANCE_REQUIRES_RECONCILIATION",
+      "findings": [
+        {
+          "issue": "Incorrect donor hash in committed V3 results summary.",
+          "observed": "The donor hash in FACTORIAL_V3_RESULTS.json contains an extra FC1EB9 sequence compared with the authorized donor hash.",
+          "required_action": "Recompute the original donor NPZ hash and publish an append-only correction referencing the original summary. Do not silently rewrite the historical record or assume that a malformed summary hash proves that the underlying donor file changed."
+        },
+        {
+          "issue": "Reservation identifier mismatch remains visible.",
+          "observed": "The independently retrieved watchdog records still contain hardcoded reservation identifiers RES-C22V3-P20-DC-324, RES-C22V3-P20-SOLVE-324, RES-C22V3-S01-DC-324 and RES-C22V3-S01-SOLVE-324. The V3 summary reports separate controller-generated RES-M1C3-N2 identifiers for the datachecks.",
+          "required_action": "Establish an authentic one-to-one binding between each controller reservation, scheduler job, staged artifact and watchdog execution record. Preserve the actual records unchanged. If a valid binding exists elsewhere, publish the existing evidence; otherwise classify the affected execution provenance as incomplete."
+        },
+        {
+          "issue": "Additional login-node datachecks.",
+          "observed": "The committed V3 results summary states that login-node datachecks were used as preflight evidence.",
+          "required_action": "Record their exact number, commands, runtime, licence use and authorization basis. The previous execution envelope prohibited unaccounted login-node Abaqus runs. Do not assume that describing them as preflight automatically establishes authorization."
+        },
+        {
+          "issue": "Four PBS submissions reported.",
+          "observed": "Four distinct V3 job identities are documented in the committed campaign record and corresponding native execution artifacts.",
+          "required_action": "Preserve the four consumed PBS identities and verify the live named-job ledger. No V3 submission allowance remains."
+        },
+        {
+          "issue": "Raw reaction-force extraction evidence.",
+          "observed": "The committed summary gives RF2 values, but the reviewed commit inventory does not include the raw solve DAT force-print files among the published solve evidence.",
+          "required_action": "Recover the authentic force output and verify the reference-node identity, actual prescribed displacement, force sign convention and frame selection."
+        }
+      ],
+      "execution_budget": {
+        "authorized_PBS": 4,
+        "reported_consumed_PBS": 4,
+        "remaining_PBS": 0,
+        "new_PBS_authorized_by_this_reply": 0,
+        "cumulative_cap": null,
+        "historical_accounting_reset": false
+      },
+      "qualification": "These provenance defects must be addressed without unnecessarily suspending offline scientific work. They do not erase the native negative numerical evidence. Do not treat this Decision B as approval of unresolved execution-control defects."
+    },
+    "D_next_targeted_scientific_operation": {
+      "decision": "APPROVE",
+      "operation_id": "C22_FIRST_INCREMENT_STATE_FORENSICS_V1",
+      "classification": "OFFLINE_EXISTING_ARTIFACT_DIAGNOSIS",
+      "primary_objective": "Identify the specific state-variable and primary-field changes responsible for the first-increment reaction-force collapse before proposing another solver campaign.",
+      "required_inputs": {
+        "authentic_donor": "Cycle21 authenticated donor NPZ B48854FA.",
+        "primary_receiver_states": [
+          "V3 S01 job 1428436, Step 1, accepted Increment 1.",
+          "V3 P20 job 1428434, Step 1, accepted Increment 1."
+        ],
+        "historical_controls": [
+          "V2 F111 job 1428423, accepted fixed-load hold.",
+          "V1 F010 or F011 zero-history load-bearing configuration, using the exact available job identity and artifact provenance."
+        ],
+        "maximum_receiver_ODB_identities": 4,
+        "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+      },
+      "investigation_sequence": [
+        {
+          "stage": "D1_AUTHENTIC_STATE_EXTRACTION",
+          "requirements": [
+            "Use the existing authorized guarded read-only extraction mechanism.",
+            "Extract only the relevant donor and accepted receiver frames from existing ODBs.",
+            "Do not transfer complete multi-gigabyte ODBs when compact field extraction is sufficient.",
+            "Verify physical node labels, physical element labels, layer offsets, connectivity and integration-point correspondence.",
+            "Extract actual nodal U1, U2 and phase-field DOF3 values.",
+            "Do not substitute element-average visualization SDV1 for nodal phase-field values.",
+            "Extract element-average mechanical degradation damage, available history fields, integration-point state variables, coordinates and reference-node reactions.",
+            "Mark inaccessible internal committed or trial COMMON states as MISSING rather than pretending that visualization SDVs uniquely identify them."
+          ]
+        },
+        {
+          "stage": "D2_DAMAGE_AND_FEASIBILITY_AUDIT",
+          "requirements": [
+            "Compute donor and receiver minimum, maximum and percentile statistics for nodal damage.",
+            "Count nodes with d less than zero and d greater than one.",
+            "Compute max lower-bound violation, max upper-bound violation and the corresponding node identities.",
+            "Compare receiver damage against authentic donor damage pointwise on the identical physical mesh.",
+            "Report minimum damage change, maximum damage increase and number of healing nodes beyond 1e-7.",
+            "Inspect node 361 and node 20416 individually, including coordinates, element adjacency and proximity to the active ligament.",
+            "Determine whether the reported DOF3 increment of 1.54 results in an inadmissible accepted nodal value or reflects a different initial-value convention.",
+            "Publish donor, receiver and signed damage-change plots on the actual mesh without clipping values to the interval [0,1]."
+          ]
+        },
+        {
+          "stage": "D3_HISTORY_AND_STATE_VARIABLE_AUDIT",
+          "requirements": [
+            "Separate all 26000 quadrilateral and 611 triangular physical elements.",
+            "Compare each available donor and receiver integration-point history value using correct element and GP correspondence.",
+            "Report history minima, maxima, percentiles, reductions, increases and spatial localization.",
+            "Trace the actual UEL initialization-read and output-write slots.",
+            "Evaluate whether triangular history values resemble damage values rather than correctly dimensioned history-energy values.",
+            "Distinguish verified state-slot corruption from a plausible but unverified runtime COMMON lifecycle mechanism.",
+            "Check representative near-tip history values against independently reconstructed undegraded elastic driving energy where the available fields permit it.",
+            "Investigate the very large donor history magnitudes without assuming that correct units establish physically correct values."
+          ]
+        },
+        {
+          "stage": "D4_MECHANICAL_DEGRADATION_AND_FORCE_FORENSICS",
+          "requirements": [
+            "Reconstruct the actual element-average degradation field used by the frozen mechanical UEL.",
+            "Compare donor and receiver g(d_mean)=(1-d_mean)^2+k pointwise.",
+            "Locate the elements contributing most strongly to the change in mechanical stiffness.",
+            "Compare donor and receiver displacement fields, including the reference-node displacement and the pin constraints.",
+            "Use existing qualified offline assembly and residual-evaluation routines only after establishing consistent element-average versus nodal field semantics.",
+            "Where supported, decompose the reaction-force change by comparing the donor displacement field under donor and receiver degradation fields without presenting a frozen-damage diagnostic as a production coupled solution.",
+            "Do not reuse the parity B assembly as an authoritative residual evaluator until its discrepancy with the frozen UEL representation has been reconciled."
+          ]
+        },
+        {
+          "stage": "D5_ENERGY_AND_STABILITY_CLASSIFICATION",
+          "requirements": [
+            "Recover the authentic donor elastic energy, fracture energy and applicable external-work reference wherever available.",
+            "Compare donor and receiver energies using consistent units and element integration rules.",
+            "Determine whether the first-increment fracture energy change is associated with widespread damage overshoot or localized ligament rupture.",
+            "Separate physical crack advancement from diffuse or global numerical damage growth.",
+            "Do not infer energy imbalance solely from the ratio of fracture energy to elastic energy.",
+            "Because the UEL uses a hybrid algorithmic formulation, do not impose an unjustified exact variational identity.",
+            "Identify whether the evidence is consistent with near-critical physical instability, numerical initialization failure, staggered coupling inconsistency or multiple contributing mechanisms."
+          ]
+        }
+      ],
+      "bounded_offline_execution_envelope": {
+        "new_PBS_submissions": 0,
+        "new_Abaqus_datachecks": 0,
+        "new_Abaqus_solver_runs": 0,
+        "existing_ODB_read_only_extraction": true,
+        "existing_ODB_identities_maximum": 4,
+        "guarded_extraction_attempts_maximum": 4,
+        "maximum_aggregate_extraction_walltime_seconds": 1800,
+        "maximum_aggregate_inbound_extracted_data_mb": 256,
+        "local_offline_assembly_evaluations_maximum": 8,
+        "local_offline_assembly_walltime_seconds_maximum": 1800,
+        "local_numerical_equilibrium_solves": 0,
+        "new_nonlinear_continuation_runs": 0,
+        "direct_qsub": 0,
+        "automatic_retries": 0,
+        "frozen_uel_modifications": 0,
+        "licence_gate_changes": 0,
+        "protected_job_1424916_modifications": 0,
+        "authorization_condition": "Use only existing valid read-only extraction and local computation authority. Do not interpret this review as permission to bypass authentication, execute a licensed solver or launch unaccounted cluster computation."
+      },
+      "deliverables": [
+        "C22_FIRST_INCREMENT_STATE_FORENSICS.json",
+        "C22_FIRST_INCREMENT_NODAL_DAMAGE_COMPARISON.csv",
+        "C22_FIRST_INCREMENT_QUAD_TRI_HISTORY_AUDIT.json",
+        "C22_FIRST_INCREMENT_MECHANICAL_DEGRADATION_AUDIT.json",
+        "C22_FIRST_INCREMENT_ENERGY_AND_FORCE_AUDIT.json",
+        "State-specific donor and receiver damage plots.",
+        "Signed damage-change and history-change plots.",
+        "Node 361 and node 20416 local neighborhood diagnostic plots.",
+        "Append-only correction of the malformed donor hash.",
+        "Reservation-to-job provenance reconciliation record.",
+        "One evidence-based follow-up numerical proposal."
+      ]
+    },
+    "E_followup_decision_tree": {
+      "decision": "APPROVE",
+      "branches": [
+        {
+          "condition": "Receiver nodal damage is grossly inadmissible after increment 1.",
+          "next_direction": "Prioritize a genuinely bounded phase-field reconstruction or constrained initialization strategy outside the frozen UEL. Do not rely on arbitrary smaller increments or artificial damage locking."
+        },
+        {
+          "condition": "History contamination is localized primarily to triangular elements.",
+          "next_direction": "Investigate a mathematically defensible external initialization protocol that avoids the conflicting runtime state semantics. If impossible under the frozen UEL, document that exact implementation limitation and request an explicit owner decision before any source modification."
+        },
+        {
+          "condition": "History is accurate but mechanical degradation differs substantially because primary nodal damage is not restored.",
+          "next_direction": "Prioritize genuine donor primary-field initialization or the qualified independent constrained continuation route. Do not repeat unsupported Abaqus initial-condition keywords."
+        },
+        {
+          "condition": "The donor itself fails coupled stationarity or feasibility substantially.",
+          "next_direction": "Investigate donor admissibility restoration as a separately identified numerical operation before assessing receiver continuity. Do not silently project and relabel the donor as unchanged."
+        },
+        {
+          "condition": "The donor and receiver fields are admissible and history-preserving but the ligament undergoes localized unstable fracture at fixed displacement.",
+          "next_direction": "Investigate stability and branch selection using an earlier pre-critical donor. Distinguish genuine fixed-displacement fracture from transfer-induced discontinuity."
+        },
+        {
+          "condition": "Available ODB outputs cannot expose the required internal trial or committed history states.",
+          "next_direction": "Publish the measurable evidence and explicitly identify the observability limitation. Propose a narrowly bounded alternative diagnostic rather than inventing internal state values."
+        }
+      ],
+      "prohibited_next_step": "Do not immediately run another increment-count factorial, rerun V3 with a smaller minimum increment, or repeat V1/V2 configurations without new causal evidence."
+    },
+    "F_parallel_research_priority": {
+      "decision": "APPROVE",
+      "status": "CONTINUE_PREVIOUSLY_AUTHORIZED_CYCLE1_PREPARATION",
+      "instruction": "Maintain the earlier-load Cycle1 investigation as an independent active preparation lane. Given the December 15 code-finalization deadline and repeated Cycle22 failures, do not allow this near-severance investigation to consume all available research effort. The objective remains a defensible incremental adaptive remeshing demonstration, not indefinite optimization of one exceptionally unstable terminal donor.",
+      "preserve": [
+        "Qualified H15 committed-history-floor correction.",
+        "Consistent Jacobian.",
+        "Improved predictor.",
+        "Phase-field stationarity tolerance 1e-6.",
+        "Mechanical residual target 1e-12 and upper limit 1e-10.",
+        "Feasibility tolerance 1e-7.",
+        "Force continuity within plus or minus 5 percent.",
+        "Method A results and frozen UEL."
+      ],
+      "new_cycle1_PBS_submissions": 0,
+      "new_cycle1_numerical_solves": 0,
+      "required_outcome": "Complete the existing Cycle1 offline factorial preparation and submit its own bounded execution proposal when scientifically ready."
+    }
+  },
+  "evidence": [
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "commit": "e79104d484866fa4aae9350d8a93f7e06d1af3c1",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/e79104d484866fa4aae9350d8a93f7e06d1af3c1",
+      "finding": "Retrieved the V3 closeout commit and inspected its artifact inventory, campaign summary, execution records and ledger additions."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/solve3_evidence_P20/PK_C22V3_P20_sta.txt",
+      "finding": "Native Abaqus status file records one accepted increment with two iterations and a failed second increment with seven iterations. Analysis did not complete."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/solve3_evidence_S01/PK_C22V3_S01_sta.txt",
+      "finding": "Native Abaqus status file records successful completion of one increment with two equilibrium iterations."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/solve3_evidence_P20/PK_C22V3_P20_msg.txt",
+      "finding": "Confirmed first-increment DOF3 increment 1.54 at node 361; second-increment DOF2 increment -0.167 at node 14; repeated DOF3 increment 1.11 at node 20416; divergence and termination below the specified minimum increment."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifacts": [
+        "results/validation/case3_c22_parallel_investigation/solve3_evidence_P20/uel_energy_balance_csv.txt",
+        "results/validation/case3_c22_parallel_investigation/solve3_evidence_S01/uel_energy_balance_csv.txt"
+      ],
+      "finding": "Both accepted states contain elastic energy 0.00066708876 kNmm, fracture energy 4.5459388 kNmm and total energy 4.5466059 kNmm to printed precision."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifacts": [
+        "results/validation/case3_c22_parallel_investigation/solve3_evidence_P20/PK_C22V3_P20_exec_record_json.txt",
+        "results/validation/case3_c22_parallel_investigation/solve3_evidence_S01/PK_C22V3_S01_exec_record_json.txt"
+      ],
+      "finding": "Watchdog records confirm exit codes 1 and 0, one accepted increment each and walltimes of approximately 42.02 and 22.01 seconds. Both contain hardcoded reservation identifiers."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifacts": [
+        "results/validation/case3_c22_parallel_investigation/dc3_pbs_evidence_P20/PK_C22V3_P20_DC_exec_record.txt",
+        "results/validation/case3_c22_parallel_investigation/dc3_pbs_evidence_S01/PK_C22V3_S01_DC_exec_record.txt"
+      ],
+      "finding": "Both datacheck watchdog records report return code zero and approximately 14.01 seconds walltime, but their reservation identifiers differ from the controller-generated identifiers quoted in the results summary."
+    },
+    {
+      "classification": "DIRECTLY_VERIFIED",
+      "artifact": "results/validation/case3_c22_parallel_investigation/FACTORIAL_V3_RESULTS.json",
+      "finding": "The summary records the reported force values, four PBS identities, login-node datacheck use and a malformed donor hash. The existence of these statements was verified; the raw donor binary and live accounting were not independently checked."
+    },
+    {
+      "classification": "REPORTED_ONLY",
+      "finding": "The exact S01 and P20 reaction force of 0.0049088086 kN, complete remote ODB custody, precise staged deck hashes and absence of duplicate V3 submissions remain dependent on executor evidence not independently reproduced here."
+    },
+    {
+      "classification": "INFERRED",
+      "finding": "First-increment primary-field and degradation-state reconstruction is now a higher-value target than further arbitrary increment subdivision."
+    }
+  ],
+  "gaps": [
+    "Raw receiver ODB fields have not yet been independently extracted or inspected.",
+    "Actual accepted nodal damage extrema and damage changes remain unknown.",
+    "The DOF3 increment of 1.54 is not yet verified as an accepted damage value of 1.54.",
+    "Complete donor and receiver field identity has not been demonstrated.",
+    "Authentic donor-relative energy and external-work closure remain unavailable.",
+    "Independent mechanical residual, constrained phase-field stationarity and feasibility evaluations are missing.",
+    "Actual trial and committed COMMON history evolution may not be observable from available ODB fields.",
+    "The specific causal contribution of the triangular SVARS7 conflict remains unresolved.",
+    "The reported reaction forces require corroboration with raw solve output.",
+    "The committed donor hash contains a transcription defect.",
+    "Controller reservation-to-watchdog record binding remains incomplete.",
+    "The number and authorization basis of login-node datachecks remain unreconciled.",
+    "No V3 configuration satisfies the force-continuity requirement.",
+    "No new physically qualified coupled equilibrium, adaptive mesh transition or forward crack advancement has been established."
+  ],
+  "next_instruction_to_antigravity": {
+    "operation": "EXECUTE_C22_FIRST_INCREMENT_STATE_FORENSICS_V1",
+    "priority": "IMMEDIATE",
+    "instruction": "CONTINUE WORKING. Accept the completed V3 campaign as a negative numerical result and close its consumed execution envelope. Do not submit another HPC campaign yet. Immediately recover the existing accepted S01 and P20 receiver fields through the authorized guarded read-only extraction route. Prioritize actual nodal damage, especially node 361 and node 20416, then compare quadrilateral and triangular history, element-average mechanical degradation, donor-relative displacement fields, reaction force and energy. Use the specified bounded offline assembly evaluations only where the evaluator is consistent with the frozen UEL. Identify whether the first accepted increment has already destroyed the donor state through damage overshoot, incorrect history evolution, inconsistent primary-field reconstruction or genuine ligament instability. Correct the malformed summary donor hash through an append-only record and reconcile the existing reservation identifiers and login-node datacheck accounting without modifying historical execution evidence. Continue Cycle1 offline preparation concurrently. Publish the scientific results and one targeted next numerical proposal through the mandatory authenticated bridge. Do not initiate another arbitrary factorial campaign or terminate the overall research task.",
+    "execution_limits": {
+      "new_PBS_submissions": 0,
+      "new_Abaqus_datachecks": 0,
+      "new_Abaqus_solver_runs": 0,
+      "maximum_existing_receiver_ODB_identities": 4,
+      "maximum_guarded_extraction_attempts": 4,
+      "maximum_extraction_walltime_seconds": 1800,
+      "maximum_inbound_extracted_data_mb": 256,
+      "maximum_local_offline_assembly_evaluations": 8,
+      "maximum_local_offline_assembly_walltime_seconds": 1800,
+      "new_equilibrium_solves": 0,
+      "new_nonlinear_continuation_runs": 0,
+      "automatic_retries": 0,
+      "direct_qsub": 0,
+      "direct_bridge_file_writes": 0,
+      "frozen_uel_modifications": 0,
+      "licence_gate_changes": 0,
+      "protected_job_1424916_modifications": 0,
+      "cycle1_new_PBS_submissions": 0,
+      "cycle1_new_numerical_solves": 0
+    },
+    "measurable_completion_checks": [
+      "Authentic donor and receiver state identities verified.",
+      "Raw accepted reaction-force output recovered or explicitly marked missing.",
+      "S01 and P20 nodal damage extrema and field differences quantified.",
+      "Node 361 and node 20416 located and evaluated.",
+      "Nodal feasibility and damage healing measured.",
+      "Quadrilateral and triangular history changes evaluated separately.",
+      "Mechanical degradation differences quantified on corresponding physical elements.",
+      "Donor-relative displacement and energy comparisons completed wherever the necessary fields exist.",
+      "Every unsupported internal history inference clearly marked.",
+      "Malformed donor hash corrected without rewriting historical records.",
+      "Reservation binding and additional datacheck accounting reconciled or precisely classified as unresolved.",
+      "State-specific plots and numerical audit artifacts committed.",
+      "A single targeted next scientific operation proposed.",
+      "Cycle1 offline preparation continues.",
+      "Master goal remains OPEN."
+    ],
+    "blocker_handling": "If a remote artifact is unavailable or existing authentication does not permit extraction, preserve the blocker and continue the other independent offline investigations. Do not bypass authentication, launch replacement Abaqus analyses or rerun V3 merely to obtain missing output."
+  },
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase2_transfer_reequilibration",
+    "numerical_uncertainty": "Whether the first accepted Cycle22 receiver increment collapses reaction force primarily through inadmissible nodal phase-field reconstruction, incorrect integration-point history evolution, element-average degradation inconsistency or genuine near-critical ligament instability.",
+    "expected_numerical_result": "A donor-relative first-increment forensic audit of authentic accepted receiver states, quantifying nodal damage feasibility, history preservation, mechanical degradation changes, force and energy consistency, and identifying the most defensible targeted numerical correction without additional HPC submissions.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "final_status": {
+    "decision_B_negative_numerical_record": "APPROVED",
+    "execution_provenance_acceptance": "INCOMPLETE_RECONCILIATION_REQUIRED",
+    "P20_multi_increment_diagnostic": "FAILED_INCOMPLETE_AFTER_ONE_ACCEPTED_INCREMENT",
+    "S01_single_increment_control": "COMPLETED_FORCE_GATE_FAILED",
+    "best_completed_Abaqus_factorial_force_error_percent": 60.89,
+    "V3_force_error_percent": -98.9268,
+    "new_numerical_improvement": false,
+    "new_diagnostic_evidence": true,
+    "highest_priority_new_observation": "FIRST_INCREMENT_DOF3_INCREMENT_1.54_AT_NODE_361",
+    "history_pinning_hypothesis": "NOT_DISPROVEN_NOT_CAUSALLY_ESTABLISHED",
+    "V3_PBS_budget_consumed": 4,
+    "V3_PBS_budget_remaining": 0,
+    "new_PBS_budget": 0,
+    "next_scientific_operation": "FIRST_INCREMENT_STATE_FORENSICS",
+    "cycle1_parallel_preparation": "CONTINUE",
+    "general_PAD_development": "PARKED",
+    "method_c_completion": "NOT_ESTABLISHED",
+    "master_goal_status": "OPEN",
+    "stop_research": false
+  }
+}
