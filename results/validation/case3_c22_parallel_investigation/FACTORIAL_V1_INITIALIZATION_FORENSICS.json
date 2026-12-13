@@ -1,0 +1,13 @@
+{
+  "record": "FACTORIAL_V1_INITIALIZATION_FORENSICS",
+  "deck_generation": "build_factorial2.py: quad SOLUTION layout [d x4, H x4, H x4, d, d, g, H1, 0, 0] (18 vals); tri cards REUSED quad layout (18 vals) - tri slot mismatch confirmed",
+  "per_factor": {
+    "A1_quad": "SVARS9-12 = donor committed H (correct init source); SVARS5-8 = donor H (overwritten output, harmless). COMMON init correct for quads.",
+    "A0_quad": "SVARS5-12 = 0. COMMON init H=0; mech ratchet rebuilds H=max(0,psi+) during inc1 iterations; phase calls re-pin COMMON to 0 each call (KINC<=1 re-init) - phase sees H=0 or partially ratcheted depending on call order. Result RF +61% (stiffer? lower H -> less damage driving -> higher force - consistent).",
+    "A1_tri": "init slots 7-9 = [H3, D_AVG, D_AVG] (quad layout shifted) -> pt1 history = H3 (wrong GP, same element's H is single-GP ht in donor probe; H3 here is donor QUAD hq[2] of tri element index - actually hq has no tri rows: build used hq[qi] quad array indexed by tri loop position -> WRONG ELEMENT's history entirely for tris under A=1). Plus slot7 write-overwrite defect.",
+    "A0_tri": "all zero; pt1 init H=0, ratchet rebuilds single-GP H from psi+ (donor ht is POS_M at donor u, recoverable).",
+    "B": "B0 nodal-mean vs B1 element-mean SDV: mean|diff| 0.0027, max dmean ~1.003 both - negligible (<0.5pp force). B correctly tested, effect null.",
+    "C": "rounded vs exact U2: effect <0.01pp. Null confirmed."
+  },
+  "conclusion": "A main effect is REAL under V1 operationalization but mechanism is compound: (i) quad init-source 9-12 zero vs donor-H (dominant), (ii) tri misindexing (minor count), (iii) KINC<=1 re-init pinning interaction. Historical C22 deck used orchestrator SOLUTION cards (donor-committed semantics from its own transfer) - V1 A=1 approximates that; A=1 collapsed HARDER (-98.9%) than historical (-92%) suggesting V1 A=1 is NOT equivalent to historical restart (historical also had NODE displacement initial conditions? V1 decks: only SOLUTION cards, NO *INITIAL CONDITIONS,TYPE=DISPLACEMENT for u/d nodal DOFs -> phase/mech nodal fields start from BC ramp in hold step, unlike historical restart which initializes u and d fields). THIS is a prime V2 correction candidate (H3): restart must initialize nodal u (DOF1/2) AND d (DOF3) fields, not only SVARS."
+}

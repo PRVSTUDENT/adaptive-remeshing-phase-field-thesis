@@ -1,0 +1,29 @@
+{
+  "record": "HISTORY_STATE_SEMANTICS_AUDIT",
+  "uel": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (verified)",
+  "common_arrays": {
+    "SV_PHASE_COMMITTED/TRIAL": "per-physical-element mean damage (N_CAPACITY=150000)",
+    "SV_H_COMMITTED/TRIAL(I,KPT)": "per-physical-element x 4 GP history; tris use KPT=1 only",
+    "lifecycle": "LOP0 zero-all; LOP1 trial:=committed (increment start/cutback); LOP2 committed:=trial (accepted increment end); LOP3 close"
+  },
+  "first_increment_init_L248_262": {
+    "condition": "KSTEP==1 AND KINC<=1, phase elements only, executed on EVERY UEL call in increment 1 (no once-only guard)",
+    "quad": "SV_H_COMMITTED/TRIAL(PHYS,KPT)=SVARS(8+KPT) i.e. slots 9-12",
+    "tri": "SV_H_COMMITTED/TRIAL(PHYS,KPT)=SVARS(6+KPT) KPT=1..3 i.e. slots 7-9",
+    "risk": "During increment-1 iterations, mech elements ratchet SV_H_TRIAL=max(H,psi+) in COMMON, but phase-element calls RE-INITIALIZE COMMON from SVARS(9-12)/(7-9) on every call - overwriting ratcheted trial H back to SOLUTION-card values at GP order depending on element call sequence. If SOLUTION 9-12 equals donor committed H, trial H is pinned to donor H at each phase call; mech ratchet between phase calls is lost/rebuilt. This is a first-increment semantics hazard requiring synthetic confirmation."
+  },
+  "quad_slots": {
+    "SVARS1-4_phase": "D_PT at GP (written each call, line362)",
+    "SVARS5-8_phase": "HIST = SV_H_TRIAL read (line363); NOT the init source",
+    "SVARS9-12_phase": "init source at KINC<=1 AND output copy of SV_H_TRIAL (lines380-383)",
+    "SVARS13-14": "D_AVG replicated (384-385)", "SVARS15": "g(D_AVG)", "SVARS16": "H_trial pt1"
+  },
+  "tri_slots": {
+    "init_source": "SVARS(7..9) -> COMMON KPT1..3 (only KPT1 used mechanically)",
+    "phase_writes": "SVARS1=D_AVG, SVARS2=HIST (lines637-638); then lines662-667 overwrite SVARS7=D_AVG, SVARS8=HIST, SVARS9=HIST, SVARS13=D_AVG, SVARS14=D_AVG, SVARS15=g, SVARS16=HIST",
+    "slot_conflict": "SVARS7 means H1 at init-read but D_AVG at write. On NEXT call within KINC<=1, init re-reads SVARS7 (=previous D_AVG output persisted by Abaqus as state variable) as HISTORY -> damage-as-history contamination for triangles during increment 1 iterations. CONFIRMED by source inspection; impact size depends on Abaqus SVARS persistence across iterations (state variables carry over)."
+  },
+  "mech_update": "JTYPE2/4 mech elements: HIST=SV_H_TRIAL; if psi+(undegraded) > HIST then SV_H_TRIAL=POS_M (lines527-531 quad, 798-801 tri). Phase elements never update H. Degradation DEG=(1-SV_PHASE_TRIAL)^2+k where SV_PHASE_TRIAL=D_AVG of CURRENT phase iterate (line282/576) - lagged by staggered call order within iteration.",
+  "visualizer": "UMAT STATEV2/16 = SV_H_TRIAL(PHYS,KPT_IDX) (lines894/899); CPE SDV1 = ? (visualizer receives phase via STATEV1/14 from companion coupling - ODB CPE SDV1 verified replicated element-mean D_AVG, spread 0)",
+  "factorial_V1_mapping": "See FACTORIAL_V1_INITIALIZATION_FORENSICS.json: A=1 filled SVARS5-8 AND 9-12 with donor H (correct init source 9-12 satisfied, but 5-8 overwritten each call anyway); A=0 zeroed both (init source zero -> COMMON H=0 at inc1, mech ratchet rebuilds from psi+ at donor u - near donor H but not equal). Tri cards used quad layout (18 values) so tri init slots 7-9 received [h1?..] per quad-layout positions - MISMAPPED for A=1 (slot7 got H[3] i.e. quad H4 value, slot8 got D_AVG, slot9 got D_AVG) -> tri COMMON H1 initialized to quad-H4-ish/damage-contaminated values."
+}

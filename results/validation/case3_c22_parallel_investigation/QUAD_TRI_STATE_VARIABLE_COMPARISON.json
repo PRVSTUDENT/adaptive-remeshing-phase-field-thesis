@@ -1,0 +1,20 @@
+{
+  "record": "QUAD_TRI_STATE_VARIABLE_COMPARISON",
+  "uel": "CE8D5EDC frozen f42_mixed_uel.for",
+  "quad_phase_JTYPE1": {
+    "init_reads": "SVARS(9..12) -> SV_H_COMMITTED/TRIAL(PHYS,1..4) at KSTEP=1,KINC<=1",
+    "active_history": "SV_H_TRIAL(PHYS,KPT) KPT=1..4 (COMMON)",
+    "writes": {"SVARS1-4": "D_PT(GP)", "SVARS5-8": "HIST=trial H read", "SVARS9-12": "trial H copy", "SVARS13-14": "D_AVG", "SVARS15": "g(D_AVG)", "SVARS16": "trial H pt1"},
+    "slot_meaning_stable": true
+  },
+  "tri_phase_JTYPE3": {
+    "init_reads": "SVARS(7..9) -> SV_H_COMMITTED/TRIAL(PHYS,1..3) (loop KPT=1..3, only pt1 used)",
+    "active_history": "SV_H_TRIAL(PHYS,1) (COMMON)",
+    "writes": {"SVARS1": "D_AVG", "SVARS2": "HIST", "SVARS7": "D_AVG (OVERWRITES init-meaning H slot7)", "SVARS8": "HIST", "SVARS9": "HIST", "SVARS13-14": "D_AVG", "SVARS15": "g(D_AVG)", "SVARS16": "HIST"},
+    "slot_meaning_stable": false,
+    "defect": "SVARS7 dual meaning: init-read as H[1], write as D_AVG. Within KINC<=1 repeated calls re-read persisted SVARS7 (=D_AVG from previous call) as history for pt1. Damage-as-history contamination path CONFIRMED at source level for triangles in increment 1."
+  },
+  "mech_quad_JTYPE2": {"degradation": "DEG=(1-SV_PHASE_TRIAL)^2+k, SV_PHASE_TRIAL=D_AVG current iterate", "H_update": "SV_H_TRIAL(PHYS,KPT)=max(H,POS_M) per GP", "SVARS9-10": "D_VAL, DEG", "SVARS13/16": "H_trial pt1"},
+  "mech_tri_JTYPE4": {"degradation": "same via SV_PHASE_TRIAL", "H_update": "SV_H_TRIAL(PHYS,1)=max(H,POS_M) single GP", "SVARS9-10": "D_VAL, DEG (per header lines43-44 tri mech layout differs; code lines825-828 write 13=H,14=D,15=DEG,16=H)"},
+  "factorial_V1_impact": "611 tri elements (2.3%): tri init slots received quad-layout values in ALL variants. A=1 tri SVARS7 = H_quad[4th] (from quad-layout positions 5..8 = H1..H4 mapping onto slots5-8; slot7=H3), slot8=D_AVG, slot9=D_AVG -> COMMON tri H init = [H3, D_AVG, D_AVG] with pt1=H3 (wrong GP history, plausible magnitude) - localized tri errors, cannot explain global A main effect alone (quads dominate count/stiffness), but is a real defect for V2 correction H2."
+}
