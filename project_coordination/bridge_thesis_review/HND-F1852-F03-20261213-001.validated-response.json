@@ -1,0 +1,281 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "reviewer": "ChatGPT",
+  "operation_id": "independent_review",
+  "correlation_id": "HND-F1852-F03-20261213-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "reviewed_commit": "75fcc9e6e3a4eae1ac5f23b63fa2e2a166d32300",
+  "review_type": "DECISION_B_F03_PLUS_NEXT",
+  "decision": "APPROVE",
+  "action": "CONTINUE",
+  "review_summary": "Decision B: ACCEPT F03 strictly as a documented nonconverged diagnostic experiment. Independent inspection of the commit-pinned primary numerical record confirms the reported assembly-limit termination, exact scalar reproduction of V3, initial reduction in constrained phase stationarity, subsequent deterioration and absence of an accepted terminal state. Decision A: authorize exactly one bounded F02 experiment to isolate the predictor factor against F04. Do not execute F06 or declare V3 a physically qualified production endpoint. The master goal remains OPEN.",
+  "independent_evidence": {
+    "verification_method": "Direct GitHub repository inspection at the specified immutable commit, including independent recomputation of extrema from the recorded F03 iteration history.",
+    "commit_url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/75fcc9e6e3a4eae1ac5f23b63fa2e2a166d32300",
+    "primary_record": {
+      "path": "results/validation/case3_f1852_factorial_f03.json",
+      "git_blob_sha": "0661ee7d51bd090054985e91c6d0583ad0022ad3",
+      "verification": "DIRECTLY_VERIFIED",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/75fcc9e6e3a4eae1ac5f23b63fa2e2a166d32300/results/validation/case3_f1852_factorial_f03.json"
+    },
+    "summary_record": {
+      "path": "results/validation/case3_c22_parallel_investigation/FACTORIAL_F03_SUMMARY.json",
+      "git_blob_sha": "bd55c6a5503b9fa604ff12edd710bd48de7d4427",
+      "verification": "DIRECTLY_VERIFIED"
+    },
+    "policy": {
+      "version": 21,
+      "git_blob_sha": "d4594789d539c0aae97220a7d918b56248ec717f",
+      "rules_git_blob_sha": "a0bd6923756be866549740f7dbf2b2600323f3c3",
+      "verification": "DIRECTLY_VERIFIED_CONTENT_AND_BLOB_IDENTITIES",
+      "code_finalisation_deadline": "2026-12-15",
+      "thesis_submission_deadline": "2027-01-13",
+      "cumulative_pbs_cap": null
+    },
+    "preflight": {
+      "status": "RECORDED_SCALARS_MATCH_V3",
+      "mechanical_inf": 5.313024326047966e-15,
+      "phase_stationarity_inf": 9.94347536925162e-07,
+      "projection_inf": 3.469446951953614e-18,
+      "reaction_kN": 3.9048472084549446,
+      "phase_tolerance": 1e-06,
+      "qualification": "The stored preflight values reproduce the previously recorded V3 values exactly. This verifies consistency of the numerical record, not independent execution of the residual assembly or full predecessor-array custody."
+    },
+    "F03": {
+      "factors": {
+        "A": "STAGGERED",
+        "B": "EQUILIBRATED_PREDICTOR",
+        "C": "ONE_FULL_INCREMENT"
+      },
+      "start_displacement_mm": 0.05025,
+      "target_displacement_mm": 0.0505,
+      "predictor_reaction_kN": 3.924274308994523,
+      "predictor_mechanical_inf": 4.8780424144467815e-15,
+      "predictor_reported_phase_inf": 5.914200241820953e-05,
+      "best_phase_stationarity_inf": 2.6354443655071454e-06,
+      "best_sweep": 11,
+      "best_phase_to_tolerance_ratio": 2.6354443655071456,
+      "last_phase_stationarity_inf": 2.345751835509651e-05,
+      "last_mechanical_inf": 5.486930354514641e-15,
+      "maximum_mechanical_inf_over_completed_sweeps": 9.83935155574045e-15,
+      "maximum_projection_inf_over_completed_sweeps": 7.639348275268024e-18,
+      "minimum_recorded_damage_minus_lower_bound": 0.0,
+      "maximum_recorded_damage_minus_upper_bound": 0.0,
+      "maximum_recorded_phase_qp_kkt": 9.96853885389959e-13,
+      "last_reaction_kN": 3.8025687315980914,
+      "completed_sweeps": 99,
+      "outer_counter": 100,
+      "assemblies": 400,
+      "reported_solves": 373,
+      "phase_iterations": 273,
+      "elapsed_seconds": 498.738114399981,
+      "pbs_submissions": 0,
+      "pbs_verification": "REPORTED_ONLY",
+      "terminal": null,
+      "front_start_mm": 10.287232175,
+      "front_final_mm": null,
+      "numerical_acceptance": "FAIL",
+      "state_label": "NONCONVERGED_DIAGNOSTIC_ONLY"
+    },
+    "F04_comparison": {
+      "path": "results/validation/case3_f1852_factorial_f04.json",
+      "git_blob_sha": "f8d9e4c67d37c3f64a831289131786a3f670ee83",
+      "verification": "DIRECTLY_VERIFIED",
+      "best_phase_stationarity_inf": 1.4182736577652901e-06,
+      "best_sweep": 20,
+      "assemblies": 399,
+      "reported_solves": 376,
+      "accepted_increments": 0,
+      "status": "FAIL_RESOURCE_LIMIT"
+    },
+    "F08_comparison": {
+      "path": "results/validation/case3_f1852_factorial_f08.json",
+      "git_blob_sha": "e9b0a663fdf15a104170c7177cdf6619357c0f7e",
+      "verification": "DIRECTLY_VERIFIED",
+      "terminal_phase_stationarity_inf": 1.7280379498971088e-06,
+      "terminal_projection_inf": 3.049318610115481e-20,
+      "assemblies": 16,
+      "tr_calls": 1,
+      "line_search_trials": 12,
+      "status": "FAIL_INCREMENT_1_FAIL_NO_ADMISSIBLE_DESCENT"
+    }
+  },
+  "scientific_assessment": {
+    "established": [
+      "F03 does not satisfy the prescribed constrained phase-stationarity threshold at any completed sweep.",
+      "Mechanical equilibrium, recorded projection residuals and recorded nodal bounds remain satisfactory throughout the completed F03 sweeps.",
+      "The phase subproblem QP residual remains small while the coupled phase-stationarity residual deteriorates. Therefore, accurate solution of the individual phase subproblem is not sufficient to establish convergence of the coupled nonlinear problem.",
+      "Both tested increment schedules fail for the staggered solver with a mechanically equilibrated predictor under their finite execution budgets.",
+      "F04 achieves a smaller minimum phase-stationarity residual than F03, although neither reaches acceptance.",
+      "F03 produces neither an accepted forward increment nor qualified crack advancement."
+    ],
+    "inferred": [
+      "The dominant observed obstruction is coupled phase-field stationarity rather than failure to establish mechanical equilibrium.",
+      "Coupling-induced deterioration is a plausible explanation for the observed trajectories, but a specific instability mechanism has not been demonstrated.",
+      "F02 is the most economical next factorial experiment because it changes only the predictor factor relative to F04 while retaining the staggered solver and two-half-increment schedule."
+    ],
+    "not_established": [
+      "That load-increment subdivision is generally ineffective.",
+      "That a mechanically equilibrated predictor causes the deterioration.",
+      "That an unequilibrated predictor will restore convergence.",
+      "That the nonlinear problem has no admissible equilibrium at 0.0505 mm.",
+      "That the F03 final trial reaction represents a physically admissible load-displacement point.",
+      "That the complete Method C adaptive remeshing framework has been demonstrated."
+    ]
+  },
+  "evidence_gaps": [
+    "The F03 primary record does not contain the five original checkpoint SHA256 digests, explicit predecessor-array identities or complete cross-mesh history-floor lineage.",
+    "The exact scalar preflight reproduction is directly verified in the repository record, but its assembly execution and constraint provenance were not independently reproduced.",
+    "The predictor phase residual is labelled phase_raw in the summary and phase_stationarity_inf in the primary record. Its multiplier convention requires explicit reconciliation before quantitative comparison with other predictor residuals.",
+    "The F03 primary numerical record does not provide an operator-product counter, attempted-versus-successful sparse-solve accounting or separate preflight assembly accounting.",
+    "Zero PBS submissions are reported by the summary but were not independently confirmed against live scheduler accounting.",
+    "The canonical rules and policy contents and Git blob identities were inspected; their raw-byte SHA256 digests were not independently recomputed in this review.",
+    "The iteration-wise nodal bound checks do not independently establish preservation of every committed Gauss-point history value.",
+    "F03 does not provide a committed endpoint, qualified energy/work balance or connected crack-front advancement.",
+    "F01 equivalence to V4 and F05/F07 equivalence to V8 remain unresolved and must not be silently treated as completed factorial cells."
+  ],
+  "factorial_matrix": {
+    "F01": "PENDING_EQUIVALENCE_TO_V4",
+    "F02": "APPROVED_NEXT_DIAGNOSTIC_ONLY",
+    "F03": "REVIEW_ACCEPTED_NONCONVERGED_DIAGNOSTIC",
+    "F04": "FAILED_FIRST_HALF_INCREMENT",
+    "F05": "V8_EQUIVALENCE_UNRESOLVED",
+    "F06": "PLANNED_NOT_AUTHORIZED",
+    "F07": "V8_EQUIVALENCE_UNRESOLVED_NO_DOUBLE_COUNTING",
+    "F08": "FAILED_FIRST_HALF_INCREMENT_LINE_SEARCH"
+  },
+  "decision_a": {
+    "selected_operation_id": "CASE3_F1852_FACTORIAL_F02_V1",
+    "selected_cell": "F02",
+    "factors": {
+      "A": "STAGGERED",
+      "B": "DISPLACEMENT_ONLY_PREDICTOR",
+      "C": "TWO_HALF_INCREMENTS"
+    },
+    "primary_control": "F04",
+    "selection_rationale": "F02 supplies the missing controlled predictor comparison against F04 without introducing another trust-region experiment whose directional-merit consistency remains unresolved. Its bounded computational cost is justified before the December 15 code freeze.",
+    "scope": "ONE_LOCAL_DIAGNOSTIC_EXPERIMENT",
+    "execution_authorization": "CONDITIONAL_ON_AUTHENTICATED_PREFLIGHT",
+    "production_donor_authorization": false,
+    "automatic_successor_authorization": false,
+    "pbs_budget": 0
+  },
+  "mandatory_preflight": {
+    "maximum_assemblies": 4,
+    "included_in_total_operation_budget": true,
+    "checks": [
+      "Validate the current bridge transaction, correlation identity, applicable policy, canonical rules hash and controller authorization before execution.",
+      "Start independently from the original immutable V3 state at 0.05025 mm, never from an F03 or F04 trial state.",
+      "Verify the original checkpoint, mesh, donor, receiver and predecessor files against their authenticated custody records. Report actual SHA256 digests for all five files.",
+      "Do not invent an expected digest for the fifth checkpoint file. Recover its authenticated original identity or stop before numerical execution if custody cannot be established.",
+      "Reassemble V3 using its actual original immediate-predecessor nodal lower bound and committed Gauss-point history floor.",
+      "Reproduce V3 mechanical equilibrium, constrained phase stationarity, projection residual and reaction force within the previously authorized acceptance and reproducibility conditions.",
+      "Distinguish raw phase gradient, multiplier-adjusted stationarity and phase-subproblem KKT residual.",
+      "Verify unchanged material parameters, mesh, boundary conditions, residual normalization, solver tolerances, phase solver, history update semantics and staggered ordering relative to F04.",
+      "Preserve the active Case 3 UEL identity, historical frozen UEL identity, corrected Kdu coupling, H15 history floor and protected job 1424916.",
+      "Record the predictor initialization precisely. B0 must modify only the prescribed displacement initialization and must not perform an independent fixed-damage mechanical equilibration before the first normal staggered sweep.",
+      "Use the same finite resource instrumentation as F04 while additionally reporting attempted sparse solves, operator products, preflight assemblies and committed-history checks.",
+      "On any mandatory preflight failure, terminate without running F02 and publish a fresh blocker handoff."
+    ]
+  },
+  "execution_limits": {
+    "maximum_independent_experiments": 1,
+    "maximum_outer_iterations_total": 100,
+    "maximum_assemblies_total": 400,
+    "maximum_attempted_sparse_solves_total": 500,
+    "maximum_operator_products_total": 200000,
+    "maximum_walltime_seconds_total": 1800,
+    "maximum_pbs_submissions": 0,
+    "maximum_retries": 0,
+    "maximum_tr_calls": 0,
+    "maximum_new_meshes": 0,
+    "maximum_target_displacement_mm": 0.0505,
+    "increment_schedule_mm": [
+      0.05025,
+      0.050375,
+      0.0505
+    ],
+    "budget_scope": "All preflight, predictor initialization, nonlinear iterations, attempted solves and acceptance assemblies are included. Limits are cumulative across both half increments, not reset between increments.",
+    "stop_rule": "Stop on the first resource limit, custody failure, invariant violation or nonconverged increment. Never advance to the second half increment unless the first satisfies every numerical acceptance gate. Never commit a failed trial state."
+  },
+  "acceptance_gates": {
+    "mechanical_inf_target": 1e-12,
+    "mechanical_inf_maximum": 1e-10,
+    "phase_stationarity_inf_maximum": 1e-06,
+    "projection_inf_maximum": 1e-07,
+    "feasibility_violation_maximum": 1e-07,
+    "nodal_irreversibility_violation_maximum": 1e-07,
+    "committed_gp_history_loss_allowed": 0,
+    "fixed_load_transfer_force_continuity_percent": 5,
+    "force_gate_application": "The fixed-load continuity gate applies to the actual mesh-transfer transition. Do not misapply it to reaction evolution under increasing prescribed displacement.",
+    "energy_work_consistency": "Preserve the existing qualification requirements. Record actual energy components and work-conjugate boundary contributions. Do not promote the previous trapezoidal closure estimate to an energy-balance PASS.",
+    "crack_advancement": "Report connected crack-front motion, threshold definition, topology, local spatial resolution and whether measured advancement exceeds the qualified measurement uncertainty.",
+    "diagnostic_success_label": "NUMERICAL_PASS_DIAGNOSTIC_ONLY",
+    "diagnostic_failure_label": "NONCONVERGED_DIAGNOSTIC_ONLY",
+    "production_acceptance": "NOT_AUTHORIZED"
+  },
+  "required_outputs": {
+    "primary_record": "results/validation/case3_f1852_factorial_f02.json",
+    "summary_record": "results/validation/case3_c22_parallel_investigation/FACTORIAL_F02_SUMMARY.json",
+    "required_fields": [
+      "Authenticated operation and predecessor identities",
+      "All five actual checkpoint SHA256 digests and their authenticated comparison results",
+      "Original V3 residual reassembly and predecessor-constraint provenance",
+      "B0 predictor construction and raw versus constrained phase residuals",
+      "Complete per-sweep and per-increment residual histories",
+      "Phase QP KKT, mechanical equilibrium and coupled phase stationarity",
+      "Reaction force, elastic energy and fracture energy",
+      "Nodal feasibility, damage irreversibility and quadrilateral/triangular committed-history minima",
+      "Best and terminal residuals with exact iteration indices",
+      "Active-set evolution and damage-update norms where obtainable without extra assemblies",
+      "Assembly, attempted-solve, successful-solve, operator-product and outer-iteration counters",
+      "Elapsed walltime and PBS accounting",
+      "F02 versus F04 controlled comparison at matched displacement levels",
+      "Accepted-increment count and terminal-state identity, or explicit null endpoint",
+      "Connected crack-front measurement and spatial-resolution qualification",
+      "Commit-pinned evidence paths and hashes"
+    ],
+    "publication": "Commit and push the authentic numerical records. Produce a new independent structured-review handoff referencing the resulting immutable commit. Do not generate invented state files, substitute failed iterates for accepted states or retrospectively alter previously reviewed records."
+  },
+  "protected_assets": {
+    "historical_frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "active_case3_uel_sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+    "active_case3_uel_path": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+    "protected_job": 1424916,
+    "abaqus_uel_execution": "SERIAL_ONLY",
+    "method_a": "FROZEN_DO_NOT_REOPEN",
+    "threshold_relaxation": "PROHIBITED",
+    "manual_future_crack_corridor": "PROHIBITED"
+  },
+  "deadline_strategy": {
+    "code_freeze": "2026-12-15",
+    "priority": "Resolve the highest-value remaining numerical uncertainty without expanding the solver-development scope.",
+    "reviewer_decision": "Perform F02 before considering F06 or endpoint documentation. Further factorial completion is not an objective in itself.",
+    "if_F02_fails": "Preserve V3 as the last recorded numerically converged candidate, retain the successful fixed-load transition evidence, and submit a fresh review comparing the scientific value of one remaining targeted operation against the approaching code freeze.",
+    "if_F02_passes": "Preserve the numerically converged candidate and submit a fresh independent review. Physical qualification and any subsequent remeshing remain separate authorization decisions.",
+    "reporting_constraint": "The approaching deadline does not justify tolerance relaxation, omission of failed experiments, premature production-state acceptance or master-goal closure."
+  },
+  "master_goal_status": "OPEN",
+  "master_goal_blockers": [
+    "Case 3 historical Cycle 1 and Cycle 22 reaction-force discontinuities remain unresolved.",
+    "No accepted F03, F04 or F08 continuation reaches 0.0505 mm.",
+    "V3 remains a numerically converged partial endpoint rather than a fully qualified production donor.",
+    "Complete cross-mesh history-floor lineage and qualified energy/work closure remain outstanding.",
+    "Meaningful connected forward crack growth and multiple genuine adaptive transitions have not been independently established for the current Case 3 workflow."
+  ],
+  "instruction": "Execute only CASE3_F1852_FACTORIAL_F02_V1 after successful mandatory preflight. Preserve all frozen assets and numerical gates. Stop after the bounded experiment and publish the next independent review request.",
+  "next_instruction_to_antigravity": "Run exactly one local F02 diagnostic experiment from the authenticated immutable V3 checkpoint at 0.05025 mm using the displacement-only B0 predictor, unchanged staggered A0 solver and C1 schedule of two 0.000125 mm increments to 0.050375 and 0.0505 mm. Use F04 as the primary controlled comparator. Complete the mandatory custody and original-predecessor residual preflight within four assemblies included in the total budget. Do not perform predictor mechanical equilibration, change physics, modify the mesh, relax tolerances or reuse any failed trial state. Stop at 100 total outer iterations, 400 assemblies, 500 attempted sparse solves, 200000 operator products or 1800 seconds, whichever occurs first. Use zero PBS submissions, zero retries and zero TR calls. Proceed to the second increment only after numerical acceptance of the first. Record authentic histories, counters, energy components, irreversibility, reaction forces and endpoint evidence. Commit and push the primary and summary records and dispatch one new independent structured review. F06, subsequent factorial cells, production continuation, new remeshing and master-goal closure are not authorized by this decision.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "Whether replacing the mechanically equilibrated B1 predictor with the displacement-only B0 predictor changes the constrained phase-stationarity trajectory and achievable convergence under the otherwise identical F04 staggered two-half-increment schedule.",
+    "expected_numerical_result": "One bounded and reproducible F02 numerical acceptance or failure record, including matched-displacement comparison against F04, preserved predecessor constraints, complete resource accounting and an explicitly qualified or null endpoint.",
+    "indicator_type": "F1852_MEASURED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
