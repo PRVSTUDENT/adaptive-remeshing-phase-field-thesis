@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """CASE3_T2_F1852_GENUINE_ADAPTIVE_TRANSFER_V1 (HND-T2-F1852-20261213-001).
 
 ONE meshgen + ONE transfer + ONE fixed-load re-equilibration (Python route).
@@ -47,7 +47,7 @@ donor_nodes=mr["nodes"]; donor_quads=mr["quads"]; donor_tris=mr["tris"]; nsets0=
 print("donor mesh nodes",len(donor_nodes),"quads",len(donor_quads),"tris",len(donor_tris),"nsets",list(nsets0.keys()))
 mod_d=pr.build_sparse_model(donor_nodes,donor_quads,donor_tris,nsets0,pr.PROPS_MAT)
 # arrays in mod_r ordering vs NPZ ordering: NPZ all_nids should equal mod all_nids
-nids_d=[int(x) for x in mod_r["all_nids"]]
+nids_d=[int(x) for x in mod_d["all_nids"]]
 print("nids match NPZ:", nids_d==all_nids_T2, len(nids_d), len(all_nids_T2))
 # Stage0a history reconstruction: max(h0, psi+(u_T2)) vs stored hq1/ht1
 hq_rec,ht_rec=gf._update_h_trial(mod_d,u_T2,hq0,ht0)
@@ -72,7 +72,7 @@ lb_committed_by_nid={int(n):float(d_T2[i]) for i,n in enumerate(all_nids_T2)}
 ind0=evaluate_f1852_marking(donor_nodes,donor_quads,donor_tris,d_by_nid,l0_mm=0.285,h_bg_mm=2.0)
 print("F1852 indicator:",ind0["signal"],"selected:",ind0["selected_driver"],"marked:",len(ind0["marked_elements"]))
 # Stage1 meshgen (ONE run)
-res=generate_f1852_conformal_receiver_mesh(donor_nodes,donor_quads,donor_tris,d_by_nid,u_by_nid=u_by_nid,donor_lb_by_nid=lb_committed_by_nid,nsets=nsets0,equations=equations0,l0_mm=0.285,h_bg_mm=2.0,max_levels=2)
+res=generate_f1852_conformal_receiver_mesh(donor_nodes,donor_quads,donor_tris,d_by_nid,donor_u_by_nid=u_by_nid,donor_lb_by_nid=lb_committed_by_nid,nsets=nsets0,equations=equations0,l0_mm=0.285,h_bg_mm=2.0,max_levels=2)
 recv_nodes,recv_quads,recv_tris=res["nodes"],res["quads"],res["tris"]
 print("receiver elems:",len(recv_quads)+len(recv_tris),"vs donor",len(donor_quads)+len(donor_tris),"quality:",res["quality_summary"],"core_h_max:",res["core_h_max_mm"])
 # Stage2 GP history transfer: donor GP coords + H (hq1/ht1 recomputed-verified values use stored hq1/ht1)
