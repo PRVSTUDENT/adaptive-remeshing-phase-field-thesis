@@ -1,0 +1,67 @@
+{
+  "record": "CASE3_FIXEDMESH_REFERENCES_VERIFICATION_V1",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "resources": {"pbs": 0, "abaqus_solves": 0, "note": "Read-only: repo CSVs/JSONs + HPC ledger + remote ls/cat of small text artifacts. ODBs not modified."},
+  "references": {
+    "A_standard_fixed_12110": {
+      "job": "1424422.mmaster02 F1859_REF_C3 (2026-11-18, FAILED Exit1)",
+      "elements": 12110,
+      "verified_from": "PK_F1859_REF_C3_rf_u.csv (72 rows) + f1859 summary + HPC ledger L673",
+      "peak": {"u2_mm": 0.056253, "RF2_kN": 4.333346},
+      "last_accepted": {"u2_mm": 0.057678, "RF2_kN": 4.131691},
+      "at_u_0.050": {"RF2_kN": 3.899492},
+      "termination": "Minimum-increment (dt-min) exhaustion at Step-2 Inc3-ish around peak onset (summary: Increment 53); monotonic STATIC displacement control; dmax_global 1.0004",
+      "artifacts": "rf_u.csv local; ODB remote /scratch9/... (not re-extracted here)"
+    },
+    "B_oneshot_adaptive_45009": {
+      "job": "1424426.mmaster02 F1859_J2_C3 (2026-11-18, FAILED Exit1, 7276s)",
+      "elements": 45009,
+      "verified_from": "PK_F1859_J2_C3_rf_u.csv (72 rows) + summary + ledger",
+      "peak": {"u2_mm": 0.055981, "RF2_kN": 4.325905},
+      "last_accepted": {"u2_mm": 0.056000, "RF2_kN": 4.311430, "dmax": 0.670937},
+      "at_u_0.050": {"RF2_kN": 3.898510},
+      "termination": "dt-min exhaustion at peak onset (0.33% load drop only); monotonic STATIC",
+      "note": "A and B RF-U curves coincide to <0.03% up to termination - mesh refinement 12k->45k does NOT change onset response; peak is initiation-controlled, not resolution-controlled at these sizes"
+    },
+    "C_narrow_refined_26431": {
+      "job": "1425269.mmaster02 PK_C3_N_ODB (2026-12-01, COMPLETED Exit0, 3158s wall)",
+      "elements": "26,431 physical (79,293 layered; 26,389 nodes; SDV1 count 103,909)",
+      "verified_from": "Remote odb_verification_summary.json (read in full) + ledger line (2.3GB ODB, 236 frames, SDV1/U verified)",
+      "peak_RF2_kN": 4.287774085998535,
+      "last_accepted": {"u2_mm": 0.05815847963094711, "RF2_kN": 2.444674015045166, "Step-2 inc175/176 duplicated terminal frames (cutback-exhaustion signature)"},
+      "trajectory": "Step-1 to u=0.050 (RF 3.908004, SDV1max 0.5459); Step-2 177 frames to u=0.058158 with RF FALLING to 2.4447 (43% below peak) and SDV1max 1.00073 - i.e. C traversed PAST peak into softening under monotonic control, unlike A/B which died AT peak",
+      "termination": "Exit 0 job completion with terminal-frame duplication at inc175/176 (final increments accepted at floor dt); NOT severance (RF still 2.44 kN)",
+      "artifacts": "Remote /scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb/ (ODB 2.3GB retained; .sta/.msg/.dat/uel_energy_balance.csv present)"
+    },
+    "D_highly_refined_146747": {
+      "job": "1425098.mmaster02 PK_COST_EXT_C3_N (2026-11-29, FAILED Exit1, 16876s)",
+      "elements": "146,747 physical (440,241 layered; 131,409 nodes)",
+      "verified_from": "Remote case3_normal_metrics.json + ledger DTMIN_LOCKED + .sta/.msg retained (ODB PURGED 197MB - confirmed absent remotely; only scalars survive)",
+      "peak_RF2_kN": 5.134822,
+      "last_accepted": {"u2_mm": 0.070048, "RF2_kN": 4.128885},
+      "termination": "dt-min locked under monotonic STATIC after 377 increments / 1959 iterations; reached u=0.07005 (furthest fixed-mesh displacement) with RF still 80% of its (higher) peak",
+      "note_PEAK_MESH_DEPENDENCE": "Peak rises strongly with refinement: A/B ~4.33 kN (12k/45k) -> C 4.29 kN (26k narrow; different band) -> D 5.13 kN (147k). D peak +18.5% vs A/B indicates h-dependent effective toughening / crack-band resolution at initiation; D terminal RF (4.129) coincides with A terminal RF (4.132) at larger u (0.0700 vs 0.0577) - no simple convergence claim possible from peaks alone"
+    }
+  },
+  "riks_precedent": {
+    "case3_fixedmesh_RIKS_attempted": "NO - HPC ledger search: Case-3 RIKS successes are Method-C-internal Step-2 RIKS (orchestrator decks) and Stage-N diagnostics; no standalone fixed-mesh Case-3 RIKS job exists",
+    "case2_RIKS": "1425704 PK_NORM_C2_RIKS COMPLETED Exit0 (33,085 el., wall 19h21m, review pending)",
+    "case5_RIKS": "1425705 PK_NORM_C5_RIKS COMPLETED Exit0 (155,054 el., 430 incs, LPF 1.01, peak 0.743665 -> terminal 0.000838 kN severance)",
+    "implication": "RIKS arc-length continuation is PROVEN in this codebase/UEL family to traverse snap-back/severance on fixed meshes (Cases 2/5). Case-3 fixed-mesh RIKS is the missing reference experiment; candidate mesh recommendation: C's 26,431 narrow mesh (cheapest, already traverses past peak monotonically to RF 2.44 - RIKS starts from a proven Step-1/early-Step-2 path) OR B's 45,009 one-shot (best initiation resolution). D (147k) is unjustified cost for a first RIKS reference. Deck preparation only - execution requires Decision A."
+  },
+  "matched_displacement_findings": {
+    "u_0.050": "ALL lineages agree: A 3.899492, B 3.898510, C Step-2-start 3.908004, HPC donor Step-1 terminal 3.928812, local Step-1 3.928812. Spread <0.8%. Pre-initiation elastic/damage-onset response is lineage-independent.",
+    "u_0.055_0.056": "A/B at peak ~4.33 kN then dt-min death. Method-C C0 (both) peak 4.331822 @0.056095 then Step-2 softening to 4.241979 @0.056110 - Method C coarse Step-2 already traverses the onset that kills A/B (RIKS Step-2 in C0 deck? C0 Step-2 is STATIC in coarse deck per audit - traversal via small increments+cutbacks, completed=False cutback-terminated).",
+    "u_0.058": "C at 2.4447 (softening, past peak). A dead (last 0.057678 RF 4.1317). HPC C1 terminal ~3.65 @0.060. Local C1-C20 creeping at 0.0600 RF 3.62->1.45.",
+    "u_0.060021_local_freeze": "No fixed reference reaches 0.060 except D (peak region ~0.056-0.070, RF 5.13->4.13). Local freeze displacement coincides with fixed-mesh onset-instability window (0.056-0.070) - SAME difficulty (snap-back at initiation), expressed as cutback exhaustion in both.",
+    "u_0.07005": "Only D survives (4.1289). HPC C2 terminal 3.0287 @0.070009. Local still frozen (C21 reaches 0.070000 RF 1.3953 after creep).",
+    "earliest_inconsistent_adaptive_state": "Cycle 2 (both lineages): HPC by successful-but-different advance; LOCAL by cutback-freeze. Vs fixed references, NEITHER adaptive branch is validated beyond u~0.058 (C's softening point): HPC RF at 0.070 (3.03) vs C-interpolated ~2.2-2.4 (extrapolation forbidden - stated as gap) vs D 4.13@0.070. References themselves scatter (mesh-dependent peak), so no branch can be certified from existing data - RIKS reference required.",
+    "V3_continuation_difficulty_timing": "V3 failure at u=0.050375-0.0505 (early-state campaign, 23k mesh) occurs BEFORE fixed-mesh onset instability (0.056+) - distinct solver difficulty (constrained stationarity), not the snap-back itself. Local C2 freeze at 0.060021 coincides WITH onset instability window."
+  },
+  "answers": {
+    "why_fixed_fail": "Monotonic STATIC displacement control + snap-back at crack initiation (peak ~0.056): dt-min exhaustion (A/B at peak; C past peak at 175 incs; D locked at 0.070 after 377 incs). Failure is solver-control (equilibrium-path following), NOT mesh inadequacy - D with 147k elements still locks; A/B peaks coincide despite 3.7x refinement.",
+    "which_adaptive_branch_closer": "UNRESOLVABLE from existing references (they terminate <=0.070mm and scatter by mesh). At u<=0.056 both adaptive branches match fixed refs (identical C0). Beyond that, no qualified reference exists - hence RIKS task.",
+    "cycle22_strategy": "Defer (per lineage review direction): deterministic C0-C2 reproduction + fixed-mesh RIKS reference FIRST; C22R-C1 components retained for later branch-local use."
+  }
+}
