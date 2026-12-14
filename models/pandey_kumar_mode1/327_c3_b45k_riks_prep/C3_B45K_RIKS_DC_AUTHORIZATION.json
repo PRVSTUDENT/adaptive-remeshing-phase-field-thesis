@@ -1,0 +1,46 @@
+{
+ "batch_name": "M1_C3_B45K_RIKS_DC_BATCH",
+ "campaign_id": "CASE3_FIXED_MESH_RIKS_REFERENCE",
+ "adapter": "mode1-qualified-batch-v2",
+ "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+ "scientific_scope": "MODE1",
+ "technical_stage": "CASE3_METHOD_C_N2",
+ "execution_boundary_classification": "BOUNDED_FIXED_MESH_RIKS_DATACHECK_ONLY",
+ "automatic_retry": false,
+ "max_submissions": 1,
+ "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1",
+ "files": {
+  "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+  "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+  "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+  "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+  "submit_C3_B45K_RIKS_DC_FINAL.pbs": "299fb71b60557518994fe6b064b76b6190c726d4fbc76379ac9918c398e3d38b"
+ },
+ "jobs": [
+  {
+   "id": "C3_B45K_RIKS_DC",
+   "job_kind": "DATACHECK_BOOTSTRAP",
+   "purpose": "B-mesh (45,009 el) RIKS datacheck only; RIKS data 0.002,1.0,1E-14,0.002,1.0 (5 fields: init arc, est. total arc scale, min arc, max arc, max LPF \u2014 B45K-CLAR-03); 1 CPU/16GB/2h. NO SOLVE. Step-1 parity NOT a datacheck criterion (B45K-CLAR-01).",
+   "input": "PK_C3_B45K_RIKS.inp",
+   "user_subroutine": "f42_mixed_uel.for",
+   "pbs": "submit_C3_B45K_RIKS_DC_FINAL.pbs",
+   "datacheck": "C3_B45K_RIKS_DC.dat",
+   "cpus": 1,
+   "memory_gb": 16,
+   "walltime_hours": 2,
+   "queue": "entry_imfdfkmq",
+   "execution": "single-rank serial",
+   "max_submissions": 1,
+   "depends_on": [],
+   "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/submit_C3_B45K_RIKS_DC_FINAL.pbs\"",
+   "command_sha256": "cad9f054c272dc7ca47a77c8e611daab5e1d0c8cb5e6a738087ccba6fc70fc62"
+  }
+ ],
+ "hypothesis": "Frozen CE8D5EDC B-mesh RIKS candidate (declared UEL substitution vs historical E5C98B6F REF-B \u2014 B45K-CLAR-02) is input-processing compatible. Datacheck proves compatibility ONLY (B45K-CLAR-05).",
+ "acceptance": "Datacheck COMPLETE 0 errors; executed hashes exact; RIKS Step-2 accepted by input processor; STOP \u2014 solve needs separate Decision A.",
+ "submission_authorized": true,
+ "datacheck_authorized": true,
+ "solve_authorized": false,
+ "activation": "Bound to validated reply HND-C22R-B45KDC-20261214-002 (APPROVE/GRANT conditional; B45K-CLAR-01..05 + mandatory finalization). Named-job once-only via mode1_execution_gate. HOLD_AT_V3 preserved outside this single datacheck.",
+ "review_correlation_id": "HND-C22R-B45KDC-20261214-002"
+}
