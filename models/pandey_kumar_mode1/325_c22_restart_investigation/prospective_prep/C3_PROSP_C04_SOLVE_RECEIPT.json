@@ -1,0 +1,26 @@
+{
+  "record": "C3-PROSPECTIVE-C04-FORWARD-SOLVE_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT (3rd consecutive prospective transition; bounded sequence complete)",
+  "authorization": "Transport-validated Decision C HND-C22R-C04DC-20261215-001 (C3-PROSP-C04-FORWARD-SOLVE-V1). Consumed once; 0 retries; detector DISABLED/observation-only (activation REJECTED, R3 fixes applied offline separately).",
+  "pbs_job_id": "1428684.mmaster02",
+  "deck_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+  "outcome": {
+    "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "terminal": "Step-2 inc515, LPF=1.00; terminal .dat RF2=2.1861428 kN @ u2=0.090003793 mm",
+    "counts": {"accepted_step2": 515, "cutback_attempts_step2": 47},
+    "matched_load_continuity": {"donor_C03_RF2_kN": 2.6658430, "hold_terminal_RF2_kN": 2.6170325, "deviation_pct": -1.8310, "gate_pm5": "PASS"},
+    "sm_classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT"
+  },
+  "sequence_summary": "C02 (1428628) + C03 (1428658) + C04 (1428684): three consecutive COMPLETED_WITH_QUALIFIED_ADVANCEMENT prospective transitions through corrected workflow (historical receiver reuse classified; fresh CAE generation still deferred).",
+  "evidence_files_local": {
+    "sta_sha256": "825D748454B6239FCA9504D3E880819402DFB045202CA895F08DA632CACB32FE",
+    "msg_sha256": "AEE2C402882C85A2BDAE15DBA11B267186FC1B0D16EC3B0E6B27A1575A985146",
+    "dat_sha256": "B1CEE0C8B6691FCB43A2B13D0CB781E48D9413852133CC5B16BE159CC920A343",
+    "exec_record_sha256": "91AB1198CEE4D4502BEDFE75B64F035C5B2981D1E826158F31F50CD60DD3E0DC",
+    "stdout_sha256": "E6579FC4DB1CAA280E4B35AED29B5E5991640561AF995993006CDC355291E375"
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c04_solve_1428684.mmaster02/",
+  "accounting": {"pbs_consumed_this_operation": 1, "full_solves": 1, "retries": 0, "campaign_pbs_total": 15},
+  "next": "Detector activation re-review with R3 fixes (separate decision); prospective sequence extension only under fresh authorization. Fixed-mesh severance reference still missing."
+}
