@@ -1355,9 +1355,9 @@ class Case3SingleJobOrchestrator(object):
                         _saved = json.load(_f)
                     _lin_then = _saved.get("lineage")
                     _lin_now = getattr(self, "_detector_lineage", None)
-                    if _lin_now is not None and _lin_then is not None and _lin_then != _lin_now:
+                    if _lin_now is not None and _lin_then != _lin_now:
                         return ("INDETERMINATE",
-                                "persisted detector lineage mismatch (%r != %r): refusing adoption" % (_lin_then, _lin_now))
+                                "persisted detector lineage mismatch/missing (%r != %r): refusing adoption" % (_lin_then, _lin_now))
                     det = _Det.from_dict(_saved)
                     det.enabled = True
                 else:
@@ -1367,9 +1367,11 @@ class Case3SingleJobOrchestrator(object):
                 self._completion_detector_path = _det_path
             except Exception as _e:
                 return ("INDETERMINATE", "detector instantiation failed: %s" % _e)
+        # R3-07 transactional update: snapshot before evaluate; on any
+        # persistence failure roll the in-memory detector back so a cached
+        # latch can never authorize termination without durable state.
+        _snapshot = det.to_dict()
         cls, reason = det.evaluate(state)
-        # Atomic persistence (tmp + rename); storage failure is reported
-        # explicitly as INDETERMINATE rather than silently suppressed.
         _p = getattr(self, "_completion_detector_path", None)
         if _p:
             try:
@@ -1382,7 +1384,13 @@ class Case3SingleJobOrchestrator(object):
                     os.fsync(_f.fileno())
                 os.replace(_tmp, _p)  # atomic overwrite (POSIX + Windows)
             except Exception as _pe:
-                return ("INDETERMINATE", "detector persistence failed (%s): %s" % (_pe, reason))
+                try:
+                    _rolled = type(det).from_dict(_snapshot)
+                    _rolled.enabled = det.enabled
+                    self._completion_candidate = _rolled
+                except Exception:
+                    self._completion_candidate = None
+                return ("INDETERMINATE", "detector persistence failed (%s); state rolled back: %s" % (_pe, reason))
         return (cls, reason)
 
     def generate_cycle_adaptive_mesh(self, cycle_idx, tip_x, tip_y=70.0, d_nodal=None):

@@ -81,13 +81,16 @@ def run_prefix(n):
 record("FC-11", run_prefix(2) == ["NOT_COMPLETE", "NOT_COMPLETE"] and run_prefix(3)[-1] == "COMPLETE",
        "prefix decisions causal/stable")
 
-# FC-06 topology: disconnected islands must not read as connected
-# 4 elements in a row sharing nodes; damage only on ends -> False; bridge middle -> True
-elems = [(0, 1), (1, 2), (2, 3), (3, 4)]
-coords = {i: (float(i), 0.0) for i in range(5)}
-t1 = Det.separation_topology(elems, coords, [1.0, 0.0, 0.0, 1.0], {0}, {1}, {3}, 0.95)
-t2 = Det.separation_topology(elems, coords, [1.0, 1.0, 1.0, 1.0], {0}, {1}, {3}, 0.95)
-record("FC-06", t1 is False and t2 is True, "islands=%s bridged=%s" % (t1, t2))
+# FC-06 topology (CORRECTED fixture, R3-03): 2-node "elements" share only a
+# single vertex, so under edge-adjacency they must NOT connect. Use genuine
+# quads sharing EDGES for the bridged case. (Original vertex-only fixture
+# failed after the adjacency correction - failure preserved in session log;
+# fixture updated to the documented criterion, not the test weakened.)
+elems = [(0, 1, 2, 3), (3, 4, 5, 6), (2, 3, 7, 8), (7, 8, 9, 10)]
+coords = {i: (float(i), 0.0) for i in range(11)}
+t1 = Det.separation_topology(elems, coords, [1.0, 1.0, 0.0, 0.0], {0}, {1}, {3}, 0.95)   # vertex-only link 0-1
+t2 = Det.separation_topology(elems, coords, [1.0, 0.0, 1.0, 1.0], {0}, {2}, {3}, 0.95)   # shared-edge chain 0-2-3
+record("FC-06", t1 is False and t2 is True, "vertex-only=%s shared-edge=%s (R3-03 corrected fixture)" % (t1, t2))
 
 # FC-14 solver failure w/o fracture stays NOT_COMPLETE (detector never sees accepted terminal)
 d = newdet()
