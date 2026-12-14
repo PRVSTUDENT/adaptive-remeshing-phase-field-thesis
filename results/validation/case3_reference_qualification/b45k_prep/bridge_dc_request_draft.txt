@@ -1,0 +1,32 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-B45KDC-20261214-002",
+ "evidence_summary": {
+  "accounting": "0 PBS consumed by preparation; request = exactly ONE datacheck (separate once-only accounting, automatic_retry=false). HOLD_AT_V3, CE8D5EDC, Method A/F1852, H15, job 1424916, thresholds preserved. Master OPEN.",
+  "hashes": {
+   "base_deck_sha256": "DDDC337F311F90EBD130882D2D1CD9AD4F3F1EDF59C95F3DD25009727ACCC14A",
+   "candidate_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+   "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "pbs_sha256": "2782471A732AE8855F219449CF15BB8844E5CB049C920C88AB70410FAA59D196"
+  },
+  "preparation": "C3-B45K-FIXED-RIKS-PREPARATION-V1 complete at reviewed_commit: base PK_F1859_J2_C3.inp (45009 el) verified DDDC337F; candidate PK_C3_B45K_RIKS.inp B3E2494A differs ONLY by header comment + Step-2 *STATIC->*STATIC,RIKS with data line 0.002,1.0,1.0E-14,0.002,1.0 (min-inc 1e-8->1e-14 documented REF-CORR-06; no CONTROLS). Step-1/mesh/connectivity/materials/BCs/outputs byte-identical (element parity 135027=135027). DECLARED SUBSTITUTION: original 1424426 ran native-interface E5C98B6F; candidate binds frozen CE8D5EDC per approved scope — Step-1 parity gate required. Remote staged isolated /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/, hashes match local. PBS is datacheck-only, serial 1CPU/16GB/2h.",
+  "decisions_separated": "Request Decision A for exactly ONE bounded datacheck only. Decision B (acceptance of datacheck outcome) and any forward-solve authorization require later separate reviews. Decision C NOT claimed; master OPEN."
+ },
+ "executor_model": "muse-ember-1.1",
+ "operation_id": "independent_review",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Verify candidate/base/UEL/PBS hashes and exact diff at reviewed_commit; rule Decision A for ONE datacheck (grant/deny) separately from Decision B; master OPEN. Return exactly one json-fenced JSON: correlation_id, protocol, decision APPROVE|REJECT|INSUFFICIENT_EVIDENCE, decision_A_datacheck GRANT|DENY, decision_B_scientific_acceptance ACCEPT|REJECT|INSUFFICIENT_EVIDENCE, master_goal_status OPEN, findings [], next_operation single bounded operation.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "One datacheck on immutable B3E2494A candidate: PASS requires 0 errors, Step-1 terminal RF2@u2=0.05 within 1% of ~3.90kN (CE8D-vs-E5C98B6F parity gate), RIKS Step-2 accepted without datacheck errors. FAIL preserves evidence, no retry, solve not requested. Master OPEN regardless.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Post-peak fixed-mesh reference unqualified beyond u2=0.050mm; RIKS on B mesh untested; CE8D-for-E5C98B6F substitution confound (parity gate mitigates); RIKS termination semantics verified from precedent decks only, datacheck is the test.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "DECISION_A_B45K_RIKS_DATACHECK_REVIEW",
+ "reviewed_commit": "b6092744b",
+ "task_id": "METHOD_C_CASE3_REFERENCE_QUALIFICATION_V1"
+}
