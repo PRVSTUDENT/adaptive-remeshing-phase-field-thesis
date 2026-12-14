@@ -1,0 +1,38 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-FACT30-20261214-001",
+ "evidence_summary": {
+  "both_layers": "L1 preflight :40 is_case3_mc (methodc-v1/incr-u-v1 only) gates :231 bootstrap branch, else :245 demands .dat. L2 gate prepare :481 is_c3mc gates :487 bootstrap acceptance, :492 rejects BOOTSTRAP_READY proof under v2. dependency_error unchanged in spec: BOOTSTRAP_READY never authorizes SOLVE (needs PASS+receipt).",
+  "c05_route": "C02/C03/C04/C05 DC manifests (8f00a01a/72fea426/803d3680) + PBS 1428624/1428637/1428677/1428696: ZERO hits in MODE1_EXECUTION_LEDGER.json + MODE1_BATCH_SUBMISSIONS.json; 325-local reservations (RES-C3PROSP-*-325). SOLVE manifests gate-qualified PASS post-DC. Invoke uploads committed preflight verbatim (lines42,45-52), no adapter normalization; git blobs identical at submit times. Conclusion: DCs entered via guarded-ssh qsub outside gate (325 pattern); committed-code bootstrap for generic-v2 is impossible.",
+  "fix_spec": "R2-extended proposal-only: is_bootstrap_capable=(is_case3_mc or adapter=='mode1-qualified-batch-v2') used ONLY at preflight:231 (+depends_on==[] guard; lines241/251-278 unchanged) and gate is_bootstrap_dc per-job ONLY at :487-488; dependency_error untouched. Submit-Mode1Batch binding deploy methodc-only flagged (P1 PBS hardcodes reservation - confirm in same commit). R1 widen rejected (broad), R3 adapter swap rejected (UEL pin+2job). NO production edit made this iteration.",
+  "hashes": {
+   "CE8D_RUNTIME_RECONCILIATION.json": "3EED661D9F393EAD2389CE3E94A8F55903ADFD75D1767B0D0E67DFF5C1A9F77C",
+   "CE8D_RUNTIME_TEST_RESULTS.json": "B947ECE6C5701271A910EB9BF1CA703B7E09D05F87BD22551409FA554ABCAC51",
+   "P1_BOOTSTRAP_RESOLUTION.json": "FA21A7409934C00296527B847A951B8DABB5C987BD7383B9A506DB9A58E32C78",
+   "P1_DC_GATE_MOCK_RESULTS.json": "3306D1A5EA9B80486BBFFF484D2DA603B33FE71E5F1E20022F4F8335BC177AFB",
+   "P1_F11_DC_AUTHORIZATION_V2.json": "6078235B205AA20086E63AD59080C5C0078BC07B38A71C55B0343ACB4207537D",
+   "ce8d_runtime_test.py": "EE97009E819008555AF99AFFDFACD54049AC6BD40C7FD25935C665915A78AC5C",
+   "test_p1_dc_gate_mock.py": "DCB14454E2386EB061D633A6B9299B5235232397866BDD536626B8EEAB606CA8"
+  },
+  "pinned_base": "https://raw.githubusercontent.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/da16f78c98f1536c873ad9b26f3a279f0fa89650/results/validation/case3_factorial_campaign/",
+  "tests": "ce8d_runtime_test.py (real validate_manifest/dependency_error/named_job_identity + verbatim preflight branch + prepare core): 10/10 PASS expectations on committed code: (a) generic-v2 BOOTSTRAP rejected both layers; (b) standalone SOLVE no-depends_on rejected w/o PASS proof; (c) SOLVE+BOOTSTRAP_READY rejected both adapters; (d) methodc contrast receipt enforcement. Named-job identity identical V1/V2 (no once-only evasion)."
+ },
+ "executor_model": "muse-ember-1.1",
+ "iteration": 30,
+ "operation_id": "independent_review",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B: accept reconciliation + fix spec. Decision A: approve L1+L2 narrow predicate fix AND exactly one P1 datacheck under V2 manifest after offline re-test passes (a flips, b/c still reject); forward solve NOT authorized. Executor muse-ember-1.1. Master OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B: accept reconciliation (C05 route proven gate-bypassed via ledger absence + uploaded-source audit + git blob identity; offline tests 10/10 both layers reject generic-v2 BOOTSTRAP_READY, SOLVE without PASS+receipt rejected). Decision A requested: approve narrow L1+L2 job-scoped bootstrap predicate (preflight:231 + gate:487 only, dependency_error unchanged, R1/R3 rejected) AND exactly one P1 datacheck (V2 manifest 6078235b, 1CPU/16GB/<=2h, 1 PBS, 0 retries) to run ONLY after offline re-test flips case-a to BOOTSTRAP_READY while b/c still reject. No forward solve.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "No working CE8D bootstrap route exists under committed code (both layers adapter-gated); historical CE8D DCs bypassed the ledger gate entirely. Fix requires simultaneous preflight+engine predicate change; scope/risk must be reviewer-approved before any production gate edit.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "DECISION_AB_CE8D_RECONCILIATION_L1L2_FIX_PLUS_ONE_DC",
+ "reviewed_commit": "da16f78c98f1536c873ad9b26f3a279f0fa89650",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}

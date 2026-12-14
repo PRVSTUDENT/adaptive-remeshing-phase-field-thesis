@@ -1,0 +1,45 @@
+--- a/scripts/hpc/preflight_package49_authorization.py
++++ b/r2_extended/src/preflight_package49_authorization.py
+@@ -228,7 +228,9 @@
+             continue
+         require(Path(job['datacheck']).name == job['datacheck'], 'Unsafe datacheck filename')
+         dat_file=RUN/job['datacheck']
+-        if is_case3_mc and job.get('job_kind') == 'DATACHECK_BOOTSTRAP':
++        # R2 job-scoped bootstrap predicate (iter30 APPROVE): used ONLY at this branch.
++        is_bootstrap_dc = (job.get('job_kind') == 'DATACHECK_BOOTSTRAP' and payload.get('batch', {}).get('adapter') in ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-qualified-batch-v2') and not job.get('depends_on'))
++        if is_bootstrap_dc:
+             require(job['input'] in facts, 'Unbound datacheck input')
+             dc_rec = {'status':'BOOTSTRAP_READY','job_kind':'DATACHECK_BOOTSTRAP','input_sha256':facts[job['input']],'dat_sha256':None}
+             if dat_file.is_file():
+--- a/scripts/hpc/mode1_execution_gate.py
++++ b/r2_extended/src/mode1_execution_gate.py
+@@ -481,10 +481,12 @@
+     is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
+     for job in batch['jobs']:
+         dc=proof.get('datachecks',{}).get(job['id'],{})
++        # R2 job-scoped bootstrap predicate (iter30 APPROVE): mirrors preflight scope.
++        is_bootstrap_dc = (job.get('job_kind')=='DATACHECK_BOOTSTRAP' and (batch.get('adapter') in CASE3_METHODC_ADAPTERS or batch.get('adapter')=='mode1-qualified-batch-v2') and not job.get('depends_on'))
+         if batch.get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'):
+             require(dc.get('status')=='PYTHON_ENV_PASS' and dc.get('input_sha256')==files[job['input']], 'Python environment verification required')
+             require(all(dc.get('dependency_hashes',{}).get(d)==files[d] for d in job.get('dependency_files',[])), 'Python dependency source-hash mismatch')
+-        elif is_c3mc and job.get('job_kind')=='DATACHECK_BOOTSTRAP':
++        elif is_bootstrap_dc:
+             require(dc.get('status') in ('BOOTSTRAP_READY','PASS') and dc.get('input_sha256')==files[job['input']], 'Bootstrap datacheck input mismatch')
+         elif is_c3mc and dc.get('status')=='PENDING_PREDECESSOR_DATACHECK' and job.get('depends_on'):
+             require(dc.get('input_sha256')==files[job['input']], 'Pending solve input mismatch')
+--- a/scripts/hpc/Submit-Mode1Batch.ps1
++++ b/r2_extended/src/Submit-Mode1Batch.ps1
+@@ -27,9 +27,11 @@
+  if($decision.decision -ne 'allow'){throw $decision.reason}
+  $digest=(Get-FileHash $ManifestPath).Hash.ToLowerInvariant()
+  $resId="RES-M1C3-N2-$($digest.Substring(0,12).ToUpper())-$Job"
+- if($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')){
++ # R2 job-scoped bootstrap predicate (iter30 APPROVE): mirrors preflight/gate scope; SOLVE branch below stays methodc-only.
++ $isBootstrapDc = ($j.job_kind -eq 'DATACHECK_BOOTSTRAP' -and $batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-qualified-batch-v2') -and -not $j.depends_on)
++ if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc){
+   $dcStem = if($j.datacheck){ $j.datacheck -replace '\.dat$','' } else { 'PK_C3_STAGE_N2_C1_CONSTR_DC' }
+-  if($j.job_kind -eq 'DATACHECK_BOOTSTRAP'){
++  if($isBootstrapDc){
+    $bindObj=@{reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$dcStem;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
+    $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
+    $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))

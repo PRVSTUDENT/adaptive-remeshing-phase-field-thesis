@@ -1,0 +1,71 @@
+{
+  "record": "R2_EXTENDED_OFFLINE_REGRESSION",
+  "pbs_consumed": 0,
+  "invoked_submission_path": false,
+  "never_invoked": [
+    "Invoke-Mode1Execution.ps1",
+    "Submit-Mode1Batch.ps1 (copied or production)",
+    "qsub"
+  ],
+  "copied_preflight_sha256": "adc8f2b22d72c881b357a3389397d6e3fb5a2415eb455e4490ca949c6fab0eb3",
+  "copied_gate_sha256": "c7387dffcbe3924dcccad3db760aa2e181d28b39349eb2299fa45e4fb3637825",
+  "v2_manifest_sha256": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+  "prepare_core_lines_copied": "481-501",
+  "tmp_run": "D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_factorial_campaign\\r2_extended\\tests_tmp\\run_pjzidzrw",
+  "cases": [
+    {
+      "case": "a_P1_V2_BOOTSTRAP_READY_both_layers",
+      "verdict": "PASS",
+      "preflight_branch": {
+        "P1_F11_DC": {
+          "status": "BOOTSTRAP_READY",
+          "job_kind": "DATACHECK_BOOTSTRAP",
+          "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "dat_sha256": null
+        }
+      },
+      "prepare_core_accepted": true,
+      "prepare_core_error": null,
+      "validate_manifest_ok": true,
+      "validate_key": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+      "note": "preflight copied branch + gate copied prepare-core + copied validate_manifest on real V2 manifest"
+    },
+    {
+      "case": "b_UEL_substitution_rejected",
+      "verdict": "PASS",
+      "preflight_facts_error": "hash mismatch f42_mixed_uel.for ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6 != 0000000000000000000000000000000000000000000000000000000000000000",
+      "validate_error": "Manifest outside Mode-I models",
+      "note": "altered f42_mixed_uel.for digest in copied manifest files dict -> staged-hash mismatch at preflight facts build; gate validate additionally rejected (path-root/hash)."
+    },
+    {
+      "case": "d_altered_deck_rejected",
+      "verdict": "PASS",
+      "preflight_facts_error": "hash mismatch PK_METHOD_C_CASE3_P1_F11.inp 13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18 != ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "case": "e_standalone_SOLVE_no_depends_no_PASS_receipt_rejected",
+      "verdict": "PASS",
+      "branch_error": "Datacheck output missing: P1_F11_DC.dat",
+      "dependency_error": null,
+      "prepare_core": "Input-bound datacheck required",
+      "note": "dependency_error=None is the known line-530 early-return (no depends_on); rejection comes from preflight fall-through (missing .dat) and prepare-core else-PASS rule. BOOTSTRAP_READY never accepted for SOLVE (see f)."
+    },
+    {
+      "case": "f_SOLVE_only_BOOTSTRAP_READY_rejected",
+      "verdict": "PASS",
+      "dependency_error_generic_v2": "'dependency_review_path'",
+      "dependency_error_methodc": "Predecessor datacheck not completed/verified on scratch",
+      "prepare_core": "Input-bound datacheck required"
+    },
+    {
+      "case": "c_duplicate_named_job_second_reserve_rejected",
+      "verdict": "PASS",
+      "manifest_key": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+      "first_reservation": "RES-M1C3-N2-6078235B205A-P1_F11_DC",
+      "second_attempt": "ValueError: Job already submitted/reserved; reconcile scheduler; no duplicate",
+      "note": "REAL copied-gate prepare()+reserve() twice on isolated ledger under tests_tmp/; second attempt must fail once-only. No PBS, no qsub."
+    }
+  ],
+  "all_pass": true,
+  "overall": "PASS"
+}
