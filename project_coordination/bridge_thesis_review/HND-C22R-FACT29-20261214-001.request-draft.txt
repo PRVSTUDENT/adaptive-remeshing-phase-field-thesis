@@ -1,0 +1,36 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-FACT29-20261214-001",
+ "evidence_summary": {
+  "accounting": "0 PBS consumed this operation; P1 named job unconsumed; no dummy .dat/receipt; preflight/gate/Invoke files untouched (git clean).",
+  "correction_v2": "P1_F11_DC_AUTHORIZATION_V2.json SHA 6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d: single-field change job_kind DATACHECK->DATACHECK_BOOTSTRAP (+10 bytes recursive diff), files hashes identical (deck 13750172..., UEL CE8D5EDC...). V1 preserved untouched.",
+  "finding2": "Receipt enforcement lines251-278 also is_case3_mc-gated: v2 SOLVE with .dat but no receipt passes preflight (engine gate dependency_error still blocks) - layering to confirm before any future P1 solve authorization (none requested now).",
+  "hashes": {
+   "P1_BOOTSTRAP_RESOLUTION.json": "FA21A7409934C00296527B847A951B8DABB5C987BD7383B9A506DB9A58E32C78",
+   "P1_DC_GATE_MOCK_RESULTS.json": "3306D1A5EA9B80486BBFFF484D2DA603B33FE71E5F1E20022F4F8335BC177AFB",
+   "P1_F11_DC_AUTHORIZATION_V2.json": "6078235B205AA20086E63AD59080C5C0078BC07B38A71C55B0343ACB4207537D",
+   "test_p1_dc_gate_mock.py": "DCB14454E2386EB061D633A6B9299B5235232397866BDD536626B8EEAB606CA8"
+  },
+  "mock_tests": "test_p1_dc_gate_mock.py executes verbatim shipped branch (AST-extracted) + real mode1_execution_gate: a V2 BOOTSTRAP_READY PASS (methodc semantics); a2 V2 under v2 adapter still FAILS (adapter gate) - premise incomplete finding; b V1 fails Datacheck-output-missing PASS; c SOLVE without valid receipt rejected PASS (PENDING / missing receipt / invalid receipt; valid receipt passes). G1-G4 gate checks PASS, named_job_identity unchanged (no once-only evasion).",
+  "options": "R1 widen is_case3_mc to include v2 (broad: activates receipt/single-job gates for all v2). R2 narrow bootstrap-only predicate at line231 (RECOMMENDED minimal). R3 re-adapter to methodc-v1 NOT viable one-field (gate demands DF93/244B pin + 2-job batch). Reviewer to select R1/R2 or rule deployed-copy already correct with evidence.",
+  "root_cause": "preflight_package49_authorization.py:231 bootstrap branch requires is_case3_mc (line40: methodc-v1/incr-u-v1 only) AND job_kind==DATACHECK_BOOTSTRAP; else line245 demands pre-existing .dat. P1 V1 used job_kind=DATACHECK + adapter mode1-qualified-batch-v2 -> guaranteed fail. C02/C03/C05 DCs used DATACHECK_BOOTSTRAP+v2 and PASSED via deployed entrypoint - deployed-vs-committed divergence to reconcile."
+ },
+ "executor_model": "muse-ember-1.1",
+ "iteration": 29,
+ "operation_id": "independent_review",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B: accept bootstrap root-cause + mock evidence. Decision A: select R1/R2/deployed-copy ruling AND authorize exactly one P1 datacheck under V2 manifest once offline re-test passes; forward solve explicitly NOT authorized. Executor muse-ember-1.1. Master OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B: accept root-cause analysis (job_kind DATACHECK vs DATACHECK_BOOTSTRAP + adapter gate at preflight_package49_authorization.py:40,231-245) and mocked tests a/b/c. Decision A requested: authorize (i) minimal isolated preflight predicate fix R2 (bootstrap-only) OR ruling that deployed copy already implements it, plus (ii) exactly one P1_F11 datacheck (1CPU/16GB/<=2h, 1 PBS, 0 retries) with V2 manifest 6078235b... once gate passes offline re-test a2 flips to BOOTSTRAP_READY. No solve, no dummy receipts, no direct qsub.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Bootstrap branch is adapter-gated (is_case3_mc only for methodc-v1/incr-u-v1 adapters); V2 manifest alone still fails under mode1-qualified-batch-v2 on committed code. Deployed login-node copy may differ from committed preflight - reconciliation required before any edit. No forward solve authorized.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "DECISION_AB_CE8D_BOOTSTRAP_RESOLUTION_PLUS_P1_DC",
+ "reviewed_commit": "deb126cf4981f889dda4ca2dd00c7954e38f898b",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}

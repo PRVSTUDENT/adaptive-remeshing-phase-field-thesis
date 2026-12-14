@@ -1,0 +1,127 @@
+{
+  "record": "P1_F11_MANIFEST",
+  "cell": "P1_F11_C22_CHANGED_MESH_PARENTMAX (A1B1: changed mesh + parent-max history)",
+  "status": "DATACHECK_STAGE_PREPARED_SOLVE_NOT_AUTHORIZED",
+  "factorial_definition": "C3_C22_CAUSAL_ISOLATION.json F11_A1B1 + C3_FACTORIAL_EXECUTION_PROPOSAL.json rank 1; B1 operator per factorial_offline.py transfer_gp_B1 (parent-max). Nodal u/d via orchestrator transfer_nodal_fields (unchanged). GP B1 locator reuses orchestrator bins/inversion primitives (diagnostic instrumented copy; containment recorded).",
+  "donor": {
+    "path": "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz",
+    "sha256_corrected": "b48854fae664b81fb9fc1eb9fa867baff310c546de0f9609ab60244b06f40ee6",
+    "bytes": 962641,
+    "identity": "C21 Step-2-Advance inc7 terminal frame i=2 (fv 0.043562501668930054), u2=0.27179256081581116, RF2=0.4573776125907898",
+    "h_classification": "TRIAL PROXY (SDV2 at terminal frame; never committed export)",
+    "hash_correction_record": "results/validation/case3_factorial_campaign/P1_DONOR_HASH_CORRECTION.json (70-char malformed digest in C3_C22_CAUSAL_ISOLATION.json; original preserved untouched)"
+  },
+  "receiver_mesh": {
+    "phys_file": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11_PHYS.inp",
+    "phys_sha256": "cb5da6cbe74a6e3e2402da22bf16543effe9ed89441c7dde6140abe28e0ca7e7",
+    "phys_bytes": 1565239,
+    "generation": "Fresh generation via existing machinery: models/pandey_kumar_mode1/290_method_c_case3/generate_case3_adaptive_corridor_mesh.py (Abaqus CAE route, orchestrator generate_cycle_adaptive_mesh route-a equivalent) at donor-only tip (37.6821, 61.6290). No future-corridor seeding (tip extracted from donor NPZ d_nodes only via orchestrator extract_robust_crack_tip). Pre-generated early-cycle fallback meshes were NOT used.",
+    "counts": {
+      "nodes": 22081,
+      "quads": 21609,
+      "tris": 430
+    },
+    "donor_only_tip_xy_mm": [
+      37.6821442,
+      61.6290245
+    ],
+    "quality": {
+      "min_signed_detJ_quads_GP_and_center": 0.0010809413733641766,
+      "max_aspect_quad": 5.424373165016991,
+      "negative_signed_area_quads": 0,
+      "negative_signed_area_tris": 0
+    },
+    "quality_reference_donor": {
+      "min_signed_detJ_quads_GP_and_center": 9.109089001168255e-07
+    }
+  },
+  "deck": {
+    "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/PK_METHOD_C_CASE3_P1_F11.inp",
+    "sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+    "bytes": 9719599,
+    "layered_elements": 66117,
+    "assembler": "orchestrator assemble_coupled_deck (290_method_c_case3/case3_single_job_orchestrator.py), cycle_idx=22",
+    "controls": "Step-1-Hold *STATIC,INC=100 with N_RP u2=0.2718 (= donor exact 0.27179256081581116 at deck %.4f precision; historical C22 value); Step-2-Advance *STATIC,RIKS 0.002,1.0,1e-14,0.05,1.0 with OP=MOD N_RP u2=0.2818. Step blocks byte-identical to historical C22 deck (verified).",
+    "step_blocks_match_historical_C22": true
+  },
+  "uel": {
+    "file": "f42_mixed_uel.for (staged copy identical to models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for)",
+    "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "bytes": 29722,
+    "pin": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 verified"
+  },
+  "transfer_diagnostics": {
+    "coverage": {
+      "total_gp": 86866,
+      "contained": 86866,
+      "fallback": 0,
+      "missing": 0,
+      "contained_quad": [
+        86436,
+        86436
+      ],
+      "contained_tri": [
+        430,
+        430
+      ],
+      "coverage_pct": 100.0
+    },
+    "fallback_count": 0,
+    "missing_count": 0,
+    "history": {
+      "donor_max_H": 1373.4825439453125,
+      "B1_max_H": 1373.4825439453125,
+      "B0_reference_max_H": 1373.4825439453125,
+      "amplification_max_ratio_B1": 1.0,
+      "amplification_max_ratio_B0ref": 1.0,
+      "B1_quantiles": [
+        0.0003010263608302921,
+        0.009156712796539068,
+        127.49889373779297,
+        1373.4825439453125
+      ],
+      "B0_quantiles": [
+        0.0002775312815099017,
+        0.006943734138714551,
+        105.84994986398743,
+        1373.4825439453125
+      ],
+      "B1_minus_B0_max": 621.8371887207031,
+      "B1_minus_B0_min": -1.8428967450745404e-05,
+      "frac_B1_gt_B0": 0.859277507885709
+    },
+    "d_bounds_receiver": {
+      "min": 1.4601549480630638e-07,
+      "max": 1.0,
+      "n_below_0": 0,
+      "n_above_1": 0,
+      "note": "transfer_nodal_fields applies max(0,min(1,d)) internally (orchestrator-defined bound); these are its output values. Donor d_nodes itself ranges [0, 1.0012669]."
+    },
+    "donor_d_bounds": {
+      "min": 0.0,
+      "max": 1.0012669116258621
+    },
+    "transferred_fields_npz": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_transferred_fields.npz (h_B1, h_B0 reference, recip_d/u)"
+  },
+  "resources": {
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_hours": 2,
+    "queue": "entry_imfdfkmq",
+    "serial": true
+  },
+  "execution": {
+    "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath <P1_F11_DC_AUTHORIZATION.json> (with remote staging via Invoke-GuardedSsh -UploadFile; 325 prospective DC pattern)",
+    "manifest_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION.json",
+    "manifest_sha256": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+    "job_id": "P1_F11_DC",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_P1_F11_DC.pbs\"",
+    "command_sha256": "f381d53baa278763f725b3daf711d199176c06f158472a99d77c34d91db859cc",
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
+    "max_pbs": 1,
+    "retries": 0,
+    "direct_qsub": false
+  },
+  "acceptance": "Datacheck only: ANALYSIS DATACHECK COMPLETE + 0 errors required for cell validity. NO SOLVE AUTHORIZED under this manifest (solve requires separate authorization + DC receipt binding).",
+  "pbs_consumed_at_manifest": 0
+}

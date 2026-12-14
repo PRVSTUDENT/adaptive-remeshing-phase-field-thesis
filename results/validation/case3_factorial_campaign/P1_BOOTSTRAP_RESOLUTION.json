@@ -1,0 +1,209 @@
+{
+  "record": "P1_BOOTSTRAP_RESOLUTION",
+  "title": "P1 F11 DC gate: zero-PBS infrastructure correction (V1 DATACHECK -> V2 DATACHECK_BOOTSTRAP) with offline mocked proof",
+  "status": "CORRECTION_PREPARED_RESUME_REQUIRES_REVIEWER_APPROVAL_AND_ONE_NARROW_FIX",
+  "pbs_consumed": 0,
+  "scope": "New files only in results/validation/case3_factorial_campaign/ and models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/. No existing manifest/authorization edited in place. V1 preserved untouched. prospective_prep (Agent-1 files) untouched. No dummy .dat, no dummy receipt, no preflight bypass, no direct qsub, Invoke-Mode1Execution.ps1 submission path NOT invoked.",
+  "root_cause": {
+    "file": "scripts/hpc/preflight_package49_authorization.py",
+    "file_sha256_at_test": "bdbb3d0cacb24ed51bf994951103023587460b8aa505ea4565d4f0d7c0f74a69",
+    "primary_gate": {
+      "lines": "231-240",
+      "code": "if is_case3_mc and job.get('job_kind') == 'DATACHECK_BOOTSTRAP': ... dc_rec = {'status':'BOOTSTRAP_READY','job_kind':'DATACHECK_BOOTSTRAP',...}; datachecks[job['id']] = dc_rec; continue",
+      "effect": "A first datacheck job (no .dat yet on scratch) is yielded BOOTSTRAP_READY without requiring the .dat, binding the input hash instead."
+    },
+    "fallthrough": {
+      "line": 245,
+      "code": "require(dat_file.is_file(), 'Datacheck output missing: '+job['datacheck'])",
+      "effect": "Plain DATACHECK (and any non-bootstrap kind) with no .dat on scratch hard-fails with 'Datacheck output missing: P1_F11_DC.dat'. This is the user-visible P1 symptom."
+    },
+    "adapter_gate_line_40": {
+      "lines": "40",
+      "code": "is_case3_mc = payload.get('batch', {}).get('adapter') in ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')",
+      "effect": "BOTH the bootstrap branch (line 231) and the pending-solve branch (line 241) and the receipt checks (lines 251-278) are additionally gated on is_case3_mc. The shipped branch therefore does NOT fire for adapter 'mode1-qualified-batch-v2'."
+    },
+    "manifest_defect": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION.json jobs[0].job_kind = 'DATACHECK' (line 22) with adapter 'mode1-qualified-batch-v2'. For a first-ever datacheck with no .dat on scratch this can never pass line 245. Corrected class used by every successful CE8D DC in this campaign lineage is job_kind='DATACHECK_BOOTSTRAP'."
+  },
+  "findings": {
+    "finding_1_CRITICAL_adapter_gate": {
+      "statement": "The task premise ('job_kind=DATACHECK_BOOTSTRAP yields BOOTSTRAP_READY without .dat') is NECESSARY but NOT SUFFICIENT on the shipped code: line 231 also requires is_case3_mc (line 40), i.e. adapter in ('mode1-case3-methodc-v1','mode1-case3-methodc-incr-u-v1'). With adapter 'mode1-qualified-batch-v2' the bootstrap branch does NOT fire even after the job_kind fix, and the job still falls to line 245. Proven offline by case a2/a2' (error 'Datacheck output missing: P1_F11_DC.dat').",
+      "evidence": "test_p1_dc_gate_mock.py case a2_V2_real_adapter_v2_no_dat PASS (rejection observed); P1_DC_GATE_MOCK_RESULTS.json.",
+      "history": "git blame: line 40 adapter tuple from 8e4d4d0756 (2026-12-09 13:34); bootstrap branch lines 231-244 from 577842803c (2026-12-09 11:41). At 577842803 is_case3_mc was correctly defined (previous line) as adapter == 'mode1-case3-methodc-v1' only. At 1ed706c45 (2026-12-09, N2_RES DC recovery) the definition was widened to the two methodc adapters. No committed version ever included 'mode1-qualified-batch-v2' in is_case3_mc.",
+      "preflight_copies": "Exactly one preflight_package49_authorization.py exists in the repo (scripts/hpc/); Invoke-Mode1Execution.ps1 uploads THIS file to the remote run dir for /scratchtemp/ runs (lines 42-52), so the shipped logic above is what runs on the login node.",
+      "how_C02_C03_C05_actually_passed": "C3_PROSP_C02/C03/C05 DC manifests (325_c22_restart_investigation/prospective_prep/, sha256 8f00a01a..., 72fea426..., 803d3680...) use adapter 'mode1-qualified-batch-v2' + job_kind 'DATACHECK_BOOTSTRAP' -- structurally identical to P1 V1/V2. Their DC receipts (C3_PROSP_C02_DC_RECEIPT.json pbs 1428624.mmaster02; C03 1428637.mmaster02; C05 1428696.mmaster02) record datacheck PASSED with 'ANALYSIS DATACHECK COMPLETE', 0 errors. Since the committed preflight cannot yield BOOTSTRAP_READY for adapter v2 (case a2, reproduced offline), those DCs cannot have passed through the CURRENT committed preflight branch. Either (i) the login-node preflight deployed at submission time differed from the committed file, or (ii) submission proceeded via a path that did not require the bootstrap branch. This record takes NO position on which; it only establishes that the committed code does not reproduce C02/C03/C05 via line 231. Reviewer must reconcile this discrepancy before resume.",
+      "required_narrow_fix_before_resume": "ONE of (reviewer chooses; this agent implemented NEITHER, being forbidden to edit existing code): (R1) widen preflight line 40 is_case3_mc to include 'mode1-qualified-batch-v2' -- WARNING: this also activates lines 241-244 (PENDING_PREDECESSOR_DATACHECK) and 251-278 (N2 receipt enforcement) and line 42-43 (zero-active-job exclusivity) for ALL v2-adapter campaigns, a broad behaviour change requiring its own review and regression evidence; or (R2) introduce a separate narrow predicate, e.g. is_bootstrap_capable = is_case3_mc or adapter=='mode1-qualified-batch-v2', used ONLY at line 231 (and line 241 if pending-solve deferral is desired for v2); or (R3) re-issue the P1 DC manifest under adapter 'mode1-case3-methodc-v1' -- NOT recommended without checking gate validate_manifest (mode1_execution_gate.py lines 116-117 require f42_mixed_uel_v3_r2.for == CASE3_COUPLED_UEL df936c9f... for that adapter, whereas P1 pins frozen CE8D f42_mixed_uel.for; and lines 187-189 require a 2-job DATACHECK_BOOTSTRAP+SOLVE batch). R3 as a one-field change would fail gate validation. R2 is the narrowest correct fix; R1 is the minimal-diff fix with wider blast radius."
+    },
+    "finding_2_receipt_enforcement_is_adapter_gated_too": {
+      "statement": "Preflight lines 251-278 (N2_DATACHECK_RECEIPT.json enforcement: passed/dc_rc/solver_exited, manifest binding, reservation_id, pbs_job_id, input hash, artifact re-hash) run ONLY under is_case3_mc. Offline case c4 proved: a SOLVE job under adapter 'mode1-qualified-batch-v2' WITH a .dat present and NO receipt is yielded status PASS by the preflight branch (receipt checks skipped). The task premise that lines 252-259 reject SOLVEs without a valid predecessor receipt holds under the methodc adapters (cases c2/c3) but NOT under the P1 v2 adapter at the PREFLIGHT layer.",
+      "mitigating_gate_layer": "The local execution gate still rejects such a SOLVE: mode1_execution_gate.py dependency_error() lines 530-553 requires (for jobs with depends_on) the methodc receipt bindings when is_c3mc, and in all cases a predecessor scientific-review file + actual PBS receipt. Offline G4 proved rejection with no proof ('Preflight proof required for Case 3 dependent SOLVE'). prepare() lines 481-492 also requires dc status PASS with a 64-hex dat_sha256. Net effect: preflight alone would WAVE a v2 SOLVE through on .dat presence; the engine gate is the layer that blocks it. Reviewer should confirm this layered behaviour is intended for v2 before any P1 SOLVE authorization (separate from this DC-only correction)."
+    },
+    "finding_3_no_once_only_evasion": "mode1_execution_gate.py named_job_identity() normalizes any kind containing 'DATACHECK' to 'DATACHECK' (lines 253-255), so V1 and V2 share identity 'CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK' (offline G3). The relabel therefore cannot mint fresh once-only authority for a consumed job; and since P1 F11 DC has never run (0 PBS), require_named_job_fresh is not triggered. No ledger write was performed by this work (gate validate_manifest/named_job_identity/dependency_error are read-only; git status of project_coordination/ clean)."
+  },
+  "correction": {
+    "v1": {
+      "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION.json",
+      "sha256": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+      "size_bytes": 2579,
+      "jobs_0_job_kind": "DATACHECK",
+      "preserved_untouched": true,
+      "sha256_after": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f"
+    },
+    "v2": {
+      "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION_V2.json",
+      "sha256": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+      "size_bytes": 2589,
+      "jobs_0_job_kind": "DATACHECK_BOOTSTRAP",
+      "construction": "Byte-exact copy of V1 with a single textual replacement: '\"job_kind\": \"DATACHECK\"' -> '\"job_kind\": \"DATACHECK_BOOTSTRAP\"' (1 occurrence; +10 bytes). No re-serialization, no field reordering."
+    },
+    "diff_V1_to_V2": [
+      {
+        "path": "jobs[0].job_kind",
+        "v1": "DATACHECK",
+        "v2": "DATACHECK_BOOTSTRAP"
+      }
+    ],
+    "diff_note": "EXACTLY ONE field differs (verified by recursive JSON diff). All other fields identical, including review_correlation_id 'C3-FACTORIAL-P1-F11-DATACHECK-V1', activation text, command and command_sha256 'f381d53baa278763f725b3daf711d199176c06f158472a99d77c34d91db859cc' (unchanged because the command string does not embed job_kind), max_submissions=1, remote_run_dir='/scratchtemp/pr21vyci/runs/mode1_325_prosp', solve_authorized=false.",
+    "files_hashes_identical": {
+      "PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+      "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+      "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+      "submit_P1_F11_DC.pbs": "fe1fb4a08d0830f919a49f3523dc5a2eb1b4488ca193f6c52d1a72eada4f8c63"
+    },
+    "files_verification": "Each declared digest re-computed from the on-disk prep file and matched (deck 13750172..., UEL CE8D5EDC..., notifications, guard, pbs). V2 'files' dict is byte-identical to V1. Staging note: prep files currently live in prep_p1_f11/; the prospective C02/C03/C05 pattern stages into /scratchtemp/pr21vyci/runs/mode1_325_prosp/ (P1 files are NOT yet present there -- staging is part of resume, via Invoke-GuardedSsh -UploadFile, not done here)."
+  },
+  "tests": {
+    "script": "results/validation/case3_factorial_campaign/test_p1_dc_gate_mock.py",
+    "results": "results/validation/case3_factorial_campaign/P1_DC_GATE_MOCK_RESULTS.json",
+    "method": "REAL shipped branch executed: check() lines 220-290 of scripts/hpc/preflight_package49_authorization.py extracted verbatim by AST source segment (anchored on 'datachecks={}' + following For; source-span assertions on all five anchors) and exec'd with the REAL require() imported from the shipped module, RUN pointed at a temp dir under the campaign dir, facts built exactly as check() lines 59-65 (SHA-256 of staged files verified against manifest). Real mode1_execution_gate.validate_manifest / named_job_identity / dependency_error also executed unmodified (read-only). Temp dir removed on exit. Invoke-Mode1Execution.ps1 NEVER invoked; no subprocess scheduler/network calls.",
+    "limitation_honest": "check() as a whole was NOT run offline: it requires live qstat, bash -n, sendmail, Telegram transport and ~/.config/adaptive-remeshing/notifications.env on the login node. Only the datacheck branch (lines 220-290) -- which is the sole decider of outcomes (a)/(b)/(c) given facts -- was executed, verbatim from the shipped file (not re-typed). Direct import of check() was feasible but pointless offline because lines 37-218 would fail on missing qstat/sendmail before reaching the branch; the extraction approach executes the identical branch code.",
+    "cases": [
+      {
+        "id": "a_V2_BOOTSTRAP_no_dat",
+        "setup": "V2 job_kind=DATACHECK_BOOTSTRAP, stub adapter 'mode1-case3-methodc-v1' (is_case3_mc True), no P1_F11_DC.dat on scratch",
+        "observed": "BOOTSTRAP_READY, job_kind DATACHECK_BOOTSTRAP, input_sha256=13750172..., dat_sha256=null",
+        "verdict": "PASS",
+        "maps_to_task": "(a) BOOTSTRAP_READY without .dat -- under methodc-adapter semantics"
+      },
+      {
+        "id": "a2_V2_real_adapter_v2_no_dat",
+        "setup": "V2 as-is (real adapter 'mode1-qualified-batch-v2'), no .dat",
+        "observed": "RuntimeError 'Datacheck output missing: P1_F11_DC.dat'",
+        "verdict": "PASS",
+        "maps_to_task": "HONESTY CONTROL / FINDING 1: task premise (a) FAILS under the real P1 adapter on shipped code. V2 alone does not fix the gate."
+      },
+      {
+        "id": "b_V1_DATACHECK_no_dat",
+        "setup": "V1 job_kind=DATACHECK, stub methodc adapter, no .dat",
+        "observed": "RuntimeError 'Datacheck output missing: P1_F11_DC.dat'",
+        "verdict": "PASS",
+        "maps_to_task": "(b) V1 fails 'Datacheck output missing'"
+      },
+      {
+        "id": "b2_V1_real_adapter_no_dat",
+        "setup": "V1 as-is (real adapter v2), no .dat",
+        "observed": "RuntimeError 'Datacheck output missing: P1_F11_DC.dat'",
+        "verdict": "PASS",
+        "maps_to_task": "(b) under real adapter"
+      },
+      {
+        "id": "c1_SOLVE_no_dat_pending",
+        "setup": "methodc adapter; jobs=[BOOTSTRAP, SOLVE depends_on=[P1_F11_DC]]; no .dat",
+        "observed": "SOLVE -> {'status':'PENDING_PREDECESSOR_DATACHECK','job_kind':'SOLVE','dat_sha256':null} (deferred at preflight; engine dependency_error still blocks submission -- G4)",
+        "verdict": "PASS",
+        "maps_to_task": "(c) SOLVE without predecessor DC remains not-ready"
+      },
+      {
+        "id": "c2_SOLVE_dat_no_receipt",
+        "setup": "same SOLVE, stub passing .dat present, NO N2_DATACHECK_RECEIPT.json",
+        "observed": "RuntimeError 'Missing N2_DATACHECK_RECEIPT.json on compute scratch' (line 253)",
+        "verdict": "PASS",
+        "maps_to_task": "(c) receipt presence enforced (methodc adapters)"
+      },
+      {
+        "id": "c3_SOLVE_dat_invalid_receipt",
+        "setup": "same SOLVE, .dat + receipt present but reservation_id/pbs_job_id blanked (mock fixture in temp dir only)",
+        "observed": "RuntimeError 'DC receipt missing mandatory reservation_id' (line 258)",
+        "verdict": "PASS",
+        "maps_to_task": "(c) receipt field checks lines 252-259 enforced (methodc adapters)"
+      },
+      {
+        "id": "c3b_SOLVE_dat_valid_receipt_passes",
+        "setup": "same SOLVE, .dat + fully valid mock receipt (correct manifest/input/artifact hashes, temp-dir fixture)",
+        "observed": "status PASS with receipt_sha256 + artifact_hashes bound",
+        "verdict": "PASS",
+        "maps_to_task": "Assurance: c2/c3 rejections are caused by the receipt checks, not an always-fail stub"
+      },
+      {
+        "id": "a3_BOOTSTRAP_with_dat_binds_hash",
+        "setup": "BOOTSTRAP job with pre-existing passing stub .dat (methodc adapter)",
+        "observed": "BOOTSTRAP_READY with dat_sha256 bound (lines 234-238)",
+        "verdict": "PASS",
+        "maps_to_task": "Branch also binds an existing passing .dat if present"
+      }
+    ],
+    "gate_checks_real_code": [
+      {
+        "id": "G1_V2_validate_manifest",
+        "observed": "ok=true, key=6078235b... (V2), adapter mode1-qualified-batch-v2, frozen CE8D UEL + command hash verified against on-disk prep files",
+        "verdict": "PASS"
+      },
+      {
+        "id": "G2_V1_validate_manifest",
+        "observed": "ok=true, key=de1451da... (V1); gate does not discriminate DATACHECK vs DATACHECK_BOOTSTRAP for adapter v2 -- V1 defect is preflight-branch-only",
+        "verdict": "PASS"
+      },
+      {
+        "id": "G3_named_job_identity",
+        "observed": "V1 and V2 both -> 'CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK' (identical)",
+        "verdict": "PASS"
+      },
+      {
+        "id": "G4_dependency_error_no_proof",
+        "observed": "'Preflight proof required for Case 3 dependent SOLVE' (rejection, not None)",
+        "verdict": "PASS"
+      }
+    ],
+    "c4_finding_2_probe": "Separate offline probe (same verbatim branch): SOLVE depends_on bootstrap under REAL adapter v2 with .dat present and NO receipt -> branch yields PASS for BOTH jobs (receipt block lines 251-278 skipped because is_case3_mc False). Preflight-layer rejection of v2 SOLVEs without receipt therefore does NOT occur; engine-layer dependency_error/prepare remain the blockers. Recorded here so the reviewer does not rely on preflight lines 252-259 for the v2 adapter.",
+    "overall": "PASS (9/9 branch cases + 4/4 real-gate checks), with FINDING 1/2 caveats above. Exit code 0."
+  },
+  "hash_list": {
+    "P1_F11_DC_AUTHORIZATION.json (V1, preserved)": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+    "P1_F11_DC_AUTHORIZATION_V2.json (V2, NEW)": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+    "scripts/hpc/preflight_package49_authorization.py": "bdbb3d0cacb24ed51bf994951103023587460b8aa505ea4565d4f0d7c0f74a69",
+    "scripts/hpc/mode1_execution_gate.py": "959072ef375a41800851658b42d283968d834b82c1250345830fb6f42ef7145f",
+    "scripts/hpc/Invoke-Mode1Execution.ps1": "7c164132409389d4351a5c8fb7bb5676f238ddfd49e18fd2abfd59484a26d472",
+    "deck PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+    "UEL f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_P1_F11_DC.pbs": "fe1fb4a08d0830f919a49f3523dc5a2eb1b4488ca193f6c52d1a72eada4f8c63",
+    "test_p1_dc_gate_mock.py": "dcb14454e2386eb061d633a6b9299b5235232397866bdd536626b8eeab606ca8",
+    "P1_DC_GATE_MOCK_RESULTS.json": "f8d84477670e1bb144f8efb0272d6a065957c63752167984b79a5fd2501d7747",
+    "hash_list_note": "Computed from on-disk bytes during this work; V1 pre/post identical. For this resolution file itself, compute Get-FileHash at review.",
+    "P1_BOOTSTRAP_RESOLUTION.json (this file)": "self-referential; compute at review time"
+  },
+  "guarantees": {
+    "dummy_dat_created": false,
+    "dummy_receipt_created": false,
+    "preflight_bypass_used": false,
+    "direct_qsub_used": false,
+    "invoke_mode1execution_invoked": false,
+    "scheduler_contacted": false,
+    "existing_files_modified": "NONE. Only three NEW files created: P1_F11_DC_AUTHORIZATION_V2.json (prep_p1_f11/), test_p1_dc_gate_mock.py + P1_DC_GATE_MOCK_RESULTS.json + this P1_BOOTSTRAP_RESOLUTION.json (campaign dir). Temp RUN dirs under campaign dir created and deleted by the test harness; none remain.",
+    "prospective_prep_touched": false,
+    "pbs_consumed": 0
+  },
+  "resume_condition": {
+    "statement": "Reviewer approval, THEN exactly one DC via scripts/hpc/Invoke-Mode1Execution.ps1 with the V2 manifest (after staging prep files to /scratchtemp/pr21vyci/runs/mode1_325_prosp/). BUT approval must first select and land ONE narrow preflight fix for FINDING 1 (R1/R2/R3 above) -- with the currently committed preflight, V2 still fails at line 245 via the real v2 adapter (case a2). Submitting V2 unchanged against committed code would reproduce the V1 failure. No SOLVE is authorized by V2 (solve_authorized=false).",
+    "sequence": [
+      "1. Reviewer reads this record + P1_DC_GATE_MOCK_RESULTS.json; selects R1 or R2 (R3 not recommended).",
+      "2. Land the single narrow preflight change as its own reviewed commit; re-run test_p1_dc_gate_mock.py (case a2 must flip to BOOTSTRAP_READY; c4 behaviour must be re-characterized if R1 chosen).",
+      "3. Stage the five prep files (hash-verified) to /scratchtemp/pr21vyci/runs/mode1_325_prosp/ via the guarded upload path.",
+      "4. Invoke exactly once: Invoke-Mode1Execution.ps1 -ManifestPath <.../P1_F11_DC_AUTHORIZATION_V2.json>. On BOOTSTRAP_READY preflight + one PBS datacheck, collect ANALYSIS DATACHECK COMPLETE evidence and the compute-side N2 receipt; on failure preserve as invalid cell (no retry, no solve).",
+      "5. Any P1 forward solve requires a SEPARATE authorization + valid predecessor DC receipt binding (engine dependency_error), independent of this DC correction."
+    ],
+    "exactly_one_dc": true,
+    "retries": 0
+  }
+}

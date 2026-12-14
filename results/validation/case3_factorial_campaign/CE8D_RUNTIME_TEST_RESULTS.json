@@ -1,0 +1,180 @@
+{
+  "record": "CE8D_RUNTIME_TEST",
+  "offline": true,
+  "pbs_consumed": 0,
+  "invoked_submission_path": false,
+  "never_invoked": [
+    "Invoke-Mode1Execution.ps1",
+    "Submit-Mode1Batch.ps1",
+    "Invoke-Mode1Engine.ps1",
+    "mode1_execution_gate.reserve()",
+    "mode1_execution_gate.prepare() (whole; ledger-writing)"
+  ],
+  "preflight_path": "scripts/hpc/preflight_package49_authorization.py",
+  "preflight_sha256": "bdbb3d0cacb24ed51bf994951103023587460b8aa505ea4565d4f0d7c0f74a69",
+  "gate_path": "scripts/hpc/mode1_execution_gate.py",
+  "gate_sha256": "959072ef375a41800851658b42d283968d834b82c1250345830fb6f42ef7145f",
+  "v1_sha256": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+  "v2_sha256": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+  "prepare_core_lines": "481-499 (1-indexed, extracted verbatim)",
+  "method": "preflight datacheck branch (check() lines 220-290) AST-extracted verbatim + REAL gate validate_manifest/named_job_identity/dependency_error/require_named_job_fresh executed unmodified + verbatim prepare() per-job core (lines 481-497) executed lock-free with synthetic proof dicts; synthetic .dat fixtures in temp RUN dir only, removed on exit",
+  "cases": [
+    {
+      "case": "a_generic_v2_DATACHECK_BOOTSTRAP_no_dat",
+      "branch_error": "Datacheck output missing: P1_F11_DC.dat",
+      "job_result": null,
+      "datachecks": null,
+      "expectation": "RuntimeError containing 'Datacheck output missing'",
+      "verdict": "PASS"
+    },
+    {
+      "case": "a_gate_layers",
+      "validate_V2": {
+        "ok": true,
+        "key": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+        "adapter": "mode1-qualified-batch-v2",
+        "job_kinds": [
+          "DATACHECK_BOOTSTRAP"
+        ],
+        "files": {
+          "PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+          "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+          "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+          "submit_P1_F11_DC.pbs": "fe1fb4a08d0830f919a49f3523dc5a2eb1b4488ca193f6c52d1a72eada4f8c63"
+        }
+      },
+      "validate_V1": {
+        "ok": true,
+        "key": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+        "adapter": "mode1-qualified-batch-v2",
+        "job_kinds": [
+          "DATACHECK"
+        ],
+        "files": {
+          "PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+          "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+          "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+          "submit_P1_F11_DC.pbs": "fe1fb4a08d0830f919a49f3523dc5a2eb1b4488ca193f6c52d1a72eada4f8c63"
+        }
+      },
+      "prepare_core_with_BOOTSTRAP_READY_proof": {
+        "accepted": false,
+        "error": "Input-bound datacheck required"
+      },
+      "prepare_core_expectation": "REJECTED ('Input-bound datacheck required', gate line 492) because is_c3mc=False under generic-v2",
+      "verdict": "PASS"
+    },
+    {
+      "case": "a_mc_methodc_v1_BOOTSTRAP_no_dat_branch_only",
+      "branch_error": null,
+      "job_result": {
+        "status": "BOOTSTRAP_READY",
+        "job_kind": "DATACHECK_BOOTSTRAP",
+        "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+        "dat_sha256": null
+      },
+      "datachecks": {
+        "P1_F11_DC": {
+          "status": "BOOTSTRAP_READY",
+          "job_kind": "DATACHECK_BOOTSTRAP",
+          "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "dat_sha256": null
+        }
+      },
+      "expectation": "status=BOOTSTRAP_READY for job P1_F11_DC",
+      "verdict": "PASS"
+    },
+    {
+      "case": "a_mc_gate_layers",
+      "prepare_core_with_BOOTSTRAP_READY_proof": {
+        "accepted": true,
+        "error": null
+      },
+      "uel_pin": {
+        "gate_CASE3_COUPLED_UEL_line32": "df936c9f7d970902a3ba70cce0888c22f382644da9c3b15c4162d951da47e64e",
+        "p1_files[f42_mixed_uel.for]": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+        "methodc_validate_would_require": "files.get('f42_mixed_uel_v3_r2.for')==CASE3_COUPLED_UEL (gate lines 116-117) -> CE8D manifest FAILS pin",
+        "pin_satisfied_by_P1_V2": false
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "b_generic_SOLVE_no_dat_no_depends",
+      "branch_error": "Datacheck output missing: P1_F11_DC.dat",
+      "job_result": null,
+      "datachecks": null,
+      "expectation": "RuntimeError containing 'Datacheck output missing'",
+      "verdict": "PASS"
+    },
+    {
+      "case": "b_gate_layers",
+      "dependency_error_no_depends_on": null,
+      "prepare_core_with_PASS_proof": {
+        "accepted": true,
+        "error": null
+      },
+      "expectation": "dependency_error=None (line 530 early-return: no depends_on -> no scientific gate) BUT prepare-core needs PASS+dat_sha256; branch itself blocks without pre-existing .dat",
+      "verdict": "PASS"
+    },
+    {
+      "case": "c_SOLVE_depends_with_BOOTSTRAP_READY_proof",
+      "dependency_error_generic_v2": "'dependency_review_path'",
+      "dependency_error_methodc_v1": "Predecessor datacheck not completed/verified on scratch",
+      "prepare_core_generic_v2_BOOTSTRAP_READY": {
+        "accepted": false,
+        "error": "Input-bound datacheck required"
+      },
+      "expectation": "generic-v2 dependency_error falls through to scientific-review requirement (lines 539-544: 'Predecessor scientific review pending') \u2014 BOOTSTRAP_READY proof is IGNORED for non-methodc; methodc rejects at lines 534-536 ('Preflight proof required' / 'Predecessor datacheck not completed')",
+      "verdict": "PASS"
+    },
+    {
+      "case": "d_methodc_SOLVE_dat_no_receipt",
+      "branch_error": "Missing N2_DATACHECK_RECEIPT.json on compute scratch",
+      "job_result": null,
+      "datachecks": null,
+      "expectation": "RuntimeError containing 'Missing N2_DATACHECK_RECEIPT.json'",
+      "verdict": "PASS"
+    },
+    {
+      "case": "d_gate_layers",
+      "dependency_error_methodc_no_proof": "Preflight proof required for Case 3 dependent SOLVE",
+      "expectation": "dependency_error='Preflight proof required for Case 3 dependent SOLVE' (line 534)",
+      "verdict": "PASS"
+    },
+    {
+      "case": "e_named_job_freshness_readonly",
+      "require_named_job_fresh_V1": "NO_RAISE",
+      "require_named_job_fresh_V2": "NO_RAISE",
+      "identity_V1": "CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK",
+      "identity_V2": "CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK",
+      "identical": true,
+      "expectation": "NO_RAISE both (P1 F11 DC never consumed; 0 PBS) + identical identities",
+      "verdict": "PASS"
+    }
+  ],
+  "all_cases_pass": true,
+  "overall": "PASS",
+  "limitations": [
+    "check() as a whole NOT executed (needs live qstat/sendmail/Telegram/bash on login node); only its deciding datacheck branch, verbatim.",
+    "prepare() as a whole NOT executed (writes ledger under locked(root) + checked_at freshness window); only its per-job core, verbatim.",
+    "dependency_error generic-v2 path requires a real scientific-review file + real PBS receipt to accept; with synthetic proofs it correctly rejects at lines 539-544 \u2014 acceptance under generic-v2 with BOOTSTRAP_READY alone is therefore proven impossible offline, which is the finding.",
+    "validate_manifest on synthetic methodc batches not run end-to-end (manifest must live under models/pandey_kumar_mode1/); the UEL pin failure is proven by direct comparison of files dict vs gate CASE3_COUPLED_UEL constant + lines 116-117 text.",
+    "All .dat/receipt fixtures are clearly-labelled mock stubs in a temp dir; deleted with the temp dir; no dummy placed on any real scratch."
+  ],
+  "citations": {
+    "preflight_line_40_is_case3_mc": "payload adapter in (mode1-case3-methodc-v1, mode1-case3-methodc-incr-u-v1) \u2014 generic-v2 excluded",
+    "preflight_line_231_bootstrap": "if is_case3_mc and job_kind=='DATACHECK_BOOTSTRAP' -> BOOTSTRAP_READY (lines 231-240)",
+    "preflight_line_241_pending": "if is_case3_mc and not dat_file.is_file() and depends_on -> PENDING_PREDECESSOR_DATACHECK (lines 241-244)",
+    "preflight_line_245_fallthrough": "require(dat_file.is_file(), 'Datacheck output missing: '+job['datacheck'])",
+    "gate_lines_116_117_methodc_UEL_pin": "require(files.get('f42_mixed_uel_v3_r2.for')==CASE3_COUPLED_UEL df936c9f...)",
+    "gate_lines_187_189_methodc_2job": "methodc requires 2 jobs: DATACHECK_BOOTSTRAP + SOLVE(depends_on=[dc])",
+    "gate_line_481_is_c3mc": "is_c3mc = adapter in CASE3_METHODC_ADAPTERS",
+    "gate_lines_487_488_bootstrap_accept": "elif is_c3mc and job_kind=='DATACHECK_BOOTSTRAP': require(status in (BOOTSTRAP_READY,PASS))",
+    "gate_line_492_else_PASS": "else: require(status=='PASS' and 64-hex dat_sha256) 'Input-bound datacheck required'",
+    "gate_line_530_no_depends_none": "if not job.get('depends_on'): return None",
+    "gate_lines_533_538_methodc_fast_reject": "if is_c3mc: proof required; PASS+dat_sha256; receipt_sha256 64-hex; reservation_id",
+    "gate_lines_539_547_generic_review_path": "dependency_review_path file + scientific_review PASS + actual PBS receipt \u2014 BOOTSTRAP_READY ignored"
+  }
+}

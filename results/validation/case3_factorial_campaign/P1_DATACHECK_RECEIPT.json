@@ -1,0 +1,43 @@
+{
+  "record": "P1_F11_DATACHECK_RECEIPT",
+  "classification": "DATACHECK_NOT_EXECUTED_PREFLIGHT_BLOCKED_0_PBS",
+  "verdict": "NO_DATACHECK_RESULT - entrypoint preflight failed before any submission; 0 PBS consumed; no forward solve run; no direct qsub issued",
+  "cell": "P1_F11_C22_CHANGED_MESH_PARENTMAX (A1B1)",
+  "preflight_attempt": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION.json -StopAfterPreflight -PreflightReport models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_PREFLIGHT.json",
+    "result": "FAILED (exit 1) before submission",
+    "reason_verbatim": "Technical preflight failed: {\"passed\": false, \"reason\": \"Datacheck output missing: P1_F11_DC.dat\"}",
+    "preflight_report_written": false
+  },
+  "blocker_exact": {
+    "summary": "The generic Mode-1 adapter (mode1-qualified-batch-v2) used by the 325 prospective pattern requires a PRE-EXISTING, input-bound datacheck .dat (RUN/P1_F11_DC.dat with 'ANALYSIS DATACHECK COMPLETE' and no ***ERROR) in the remote run dir before it will qualify a job for submission (scripts/hpc/preflight_package49_authorization.py:245-250; enforced again in scripts/hpc/mode1_execution_gate.py prepare():492 'Input-bound datacheck required'). It therefore cannot bootstrap the first datacheck of a new deck. The only bootstrap path in the gate is the case3-methodc adapter (mode1-case3-methodc-v1/incr-u), which is hard-pinned to a different UEL (f42_mixed_uel_v3_r2.for DF936C9F... / incr-u 244B5A2C...) and refuses the frozen CE8D5EDC UEL this cell requires (mode1_execution_gate.py:116-117). Historical 325 prospective DCs (1428624/1428637/1428677) were submitted outside the ledger gate (their DC manifests are absent from MODE1_EXECUTION_LEDGER.json/MODE1_BATCH_SUBMISSIONS.json); only the follow-on SOLVE manifests passed through Invoke-Mode1Execution.ps1 with the DC .dat already staged.",
+    "why_not_retried": "Task step 5: 'If preflight fails, STOP with 0 PBS + blocker. NEVER direct qsub.' Submitting the PBS via Submit-Mode1Batch.ps1 directly or via guarded ssh qsub would bypass the mandated entrypoint preflight and violate 'NEVER direct qsub' (the manifest command itself is the guarded qsub, but reaching it without Invoke-Mode1Execution.ps1 qualification is not the approved path). No retry was attempted; the single authorized submission slot remains unconsumed and the named job P1_F11_DC is still fresh (no ledger consumption).",
+    "unblock_options_for_future_authorization": [
+      "(a) Authorize the historic two-manifest pattern explicitly for the DC stage (DC PBS submitted via guarded adapter without ledger preflight, .dat staged remotely, then entrypoint-qualified solve manifest) - requires a fresh Decision A scoped to P1_F11_DC; expected DC wall ~15 s based on 325 evidence.",
+      "(b) Extend the entrypoint/gate with a CE8D-compatible DATACHECK_BOOTSTRAP adapter (new adapter id pinned to CE8D5EDC UEL, single DC job, no solve) - a code change to scripts/hpc/* requiring its own review; not invented ad hoc here.",
+      "(c) Re-scope P1 to the case3-methodc adapter - REJECTED on physics grounds: it would change the UEL (DF93/244B lineage) and break the F11 single-factor definition (frozen CE8D)."
+    ]
+  },
+  "job": {
+    "pbs_job_id": null,
+    "pbs_job_id_note": "No PBS job was submitted; there is no job id to report. Reporting null (not a fabricated id) is the honest verdict.",
+    "manifest_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION.json",
+    "manifest_sha256": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+    "command_sha256": "f381d53baa278763f725b3daf711d199176c06f158472a99d77c34d91db859cc",
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
+    "remote_staging": "All 6 files uploaded via Invoke-GuardedSsh -UploadFile and SHA-256-verified remotely (deck 13750172..., UEL ce8d5edc..., notifications 41a1d403..., guard e862c18e..., pbs fe1fb4a0..., manifest de1451da...). Staging is idempotent and consumed 0 PBS. Remote files remain staged for a future authorized DC attempt; they do not constitute a submission."
+  },
+  "hashes_at_block": {
+    "donor_npz_sha256_corrected": "b48854fae664b81fb9fc1eb9fc1eb9fa867baff310c546de0f9609ab60244b06f40ee6",
+    "receiver_phys_sha256": "cb5da6cbe74a6e3e2402da22bf16543effe9ed89441c7dde6140abe28e0ca7e7",
+    "deck_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+    "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "accounting": {
+    "pbs_consumed_this_operation": 0,
+    "solves_run": 0,
+    "retries": 0,
+    "named_job_consumed": false,
+    "ledger_entries_minted": false
+  }
+}

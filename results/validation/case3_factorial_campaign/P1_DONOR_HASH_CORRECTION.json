@@ -1,0 +1,80 @@
+{
+  "record": "P1_DONOR_HASH_CORRECTION_APPEND_ONLY",
+  "status": "PUBLISHED_CORRECTION_V2_ORIGINAL_RECORD_UNTOUCHED",
+  "revision_note": "V1 of this correction (superseded in-place before any downstream use; no PBS, no deck, no manifest referenced it) itself contained a hand-transcription error in the corrected_digest field. V2 below is generated from the recomputed file digest programmatically. The malformed string in the original record is unchanged. No external record was built on V1.",
+  "correction_scope": "Donor SHA-256 cited for case3_cycle21_authenticated_donor.npz in C3_C22_CAUSAL_ISOLATION.json (donor_identity_fixed_for_all_cells.donor_files[2].sha256). The original record C3_C22_CAUSAL_ISOLATION.json is preserved byte-untouched; this file is the append-only correction. Other hashes in that record were re-verified only where listed below.",
+  "donor_file": {
+    "path": "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz",
+    "bytes": 962641,
+    "identity": "C21 Step-2-Advance inc7 terminal frame (frame i=2, frameValue 0.043562501668930054); donor u2=0.27179256081581116 mm, RF2=0.4573776125907898 kN"
+  },
+  "malformed_recorded_digest": {
+    "value": "b48854fae664b81fb9fc1eb9fc1eb9fa867baff310c546de0f9609ab60244b06f40ee6",
+    "length_chars": 70,
+    "valid_sha256": false,
+    "defect": "70 hex characters; not a possible SHA-256 digest (requires exactly 64). Relative to the true digest it shares a 25-character prefix and then diverges (transposed/inserted characters in the tail); it is NOT a clean prefix-extension of the true digest.",
+    "source": "C3_C22_CAUSAL_ISOLATION.json -> donor_identity_fixed_for_all_cells.donor_files[2].sha256 (the same malformed string is propagated in truncated form 'B48854FA...' in C3_FACTORIAL_EXECUTION_PROPOSAL.json and C3_COMMITTED_HISTORY_PROVENANCE.json)"
+  },
+  "corrected_digest": {
+    "value": "b48854fae664b81fb9fc1eb9fa867baff310c546de0f9609ab60244b06f40ee6",
+    "length_chars": 64,
+    "valid_sha256": true,
+    "uppercase": "B48854FAE664B81FB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+    "method": "SHA-256 recomputed over the full file bytes locally (streamed); reproduced identically by independent computations in this operation. This value was copied from the recomputation output, not hand-typed."
+  },
+  "relationship": "The malformed 70-char string and the true 64-char digest agree on the first 25 characters; they diverge at index 25 (recorded 'c' vs true 'a'). Any citation truncated to <=25 chars (e.g. 'B48854FA...') is consistent with the file; longer truncations quoted from the malformed string are not. No donor substitution is implied: byte size (962641) matches the size recorded alongside the malformed digest, and NPZ content checks below match the donor description in the causal-isolation record.",
+  "provenance_and_content_verification": {
+    "file_exists": true,
+    "npz_keys": [
+      "u",
+      "d_nodes",
+      "dmean_q",
+      "dmean_t",
+      "hq",
+      "ht",
+      "all_nids",
+      "q_eids",
+      "t_eids"
+    ],
+    "shapes": {
+      "u": [
+        26566,
+        2
+      ],
+      "d_nodes": [
+        26566
+      ],
+      "dmean_q": [
+        26000
+      ],
+      "dmean_t": [
+        611
+      ],
+      "hq": [
+        26000,
+        4
+      ],
+      "ht": [
+        611
+      ]
+    },
+    "hq_max": 1373.4825439453125,
+    "ht_max": 303.24871826171875,
+    "dmean_q_max": 1.002816915512085,
+    "dmean_t_max": 1.0009533166885376,
+    "u_rp999999_row": [
+      0.0,
+      0.27179256
+    ],
+    "node_labels": "26565 physical nodes (1..26565) + RP 999999 = 26566 rows; q_eids 1..26000, t_eids 26001..26611 (26611 physical elements)",
+    "h_label": "hq/ht are SDV2 TRIAL proxy at the terminal frame (never committed export), per C3_COMMITTED_HISTORY_PROVENANCE.json; this correction changes only the digest string, not the data classification."
+  },
+  "additional_hashes_reverified_this_operation": {
+    "f42_mixed_uel.for (290_method_c_case3)": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6 (29722 B) == frozen pin CE8D5EDC...",
+    "PK_METHOD_C_CASE3_CYCLE22.inp (historical receiver deck)": "705430a514acd7c0aa7d5fbc50b35c39323b4941f7d5b17885b25df4fa2d911e (11574064 B) matches causal-isolation record",
+    "PK_METHOD_C_CASE3_CYCLE21.inp (donor deck)": "f820c0702e9fc91517f21352510caf900762c15495569b50431a54e1e27aed8a (11574064 B) matches causal-isolation record"
+  },
+  "downstream_use": "P1_F11 manifest and all P1 records cite the corrected 64-char digest above. Citations of 'B48854FA...' in C3_FACTORIAL_EXECUTION_PROPOSAL.json / C3_COMMITTED_HISTORY_PROVENANCE.json remain valid as 8-char prefixes of the corrected digest.",
+  "blocker": null,
+  "pbs_consumed": 0
+}

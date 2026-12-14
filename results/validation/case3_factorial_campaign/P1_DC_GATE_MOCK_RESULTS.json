@@ -1,0 +1,170 @@
+{
+  "record": "P1_DC_GATE_MOCK_TESTS",
+  "offline": true,
+  "pbs_consumed": 0,
+  "invoked_submission_path": false,
+  "preflight_path": "scripts/hpc/preflight_package49_authorization.py",
+  "preflight_sha256": "bdbb3d0cacb24ed51bf994951103023587460b8aa505ea4565d4f0d7c0f74a69",
+  "gate_path": "scripts/hpc/mode1_execution_gate.py",
+  "gate_sha256": "959072ef375a41800851658b42d283968d834b82c1250345830fb6f42ef7145f",
+  "v1_manifest": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION.json",
+  "v1_sha256": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+  "v2_manifest": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION_V2.json",
+  "v2_sha256": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+  "method": "shipped check() datacheck branch (scripts/hpc/preflight_package49_authorization.py lines 220-290 at test time) extracted verbatim via AST and executed with stubbed RUN/facts/subprocess-free bindings; real require() from the shipped module",
+  "cases": [
+    {
+      "case": "a_V2_BOOTSTRAP_no_dat",
+      "error": null,
+      "datachecks": {
+        "P1_F11_DC": {
+          "status": "BOOTSTRAP_READY",
+          "job_kind": "DATACHECK_BOOTSTRAP",
+          "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "dat_sha256": null
+        }
+      },
+      "expectation": "status=BOOTSTRAP_READY",
+      "job_result": {
+        "status": "BOOTSTRAP_READY",
+        "job_kind": "DATACHECK_BOOTSTRAP",
+        "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+        "dat_sha256": null
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "a2_V2_real_adapter_v2_no_dat",
+      "error": "Datacheck output missing: P1_F11_DC.dat",
+      "datachecks": null,
+      "expectation": "RuntimeError containing 'Datacheck output missing'",
+      "verdict": "PASS"
+    },
+    {
+      "case": "b_V1_DATACHECK_no_dat",
+      "error": "Datacheck output missing: P1_F11_DC.dat",
+      "datachecks": null,
+      "expectation": "RuntimeError containing 'Datacheck output missing'",
+      "verdict": "PASS"
+    },
+    {
+      "case": "b2_V1_real_adapter_no_dat",
+      "error": "Datacheck output missing: P1_F11_DC.dat",
+      "datachecks": null,
+      "expectation": "RuntimeError containing 'Datacheck output missing'",
+      "verdict": "PASS"
+    },
+    {
+      "case": "c1_SOLVE_no_dat_pending",
+      "error": null,
+      "solve_result": {
+        "status": "PENDING_PREDECESSOR_DATACHECK",
+        "job_kind": "SOLVE",
+        "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+        "dat_sha256": null
+      },
+      "datachecks": {
+        "P1_F11_DC": {
+          "status": "BOOTSTRAP_READY",
+          "job_kind": "DATACHECK_BOOTSTRAP",
+          "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "dat_sha256": null
+        },
+        "P1_F11_SOLVE": {
+          "status": "PENDING_PREDECESSOR_DATACHECK",
+          "job_kind": "SOLVE",
+          "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "dat_sha256": null
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "c2_SOLVE_dat_no_receipt",
+      "error": "Missing N2_DATACHECK_RECEIPT.json on compute scratch",
+      "verdict": "PASS"
+    },
+    {
+      "case": "c3_SOLVE_dat_invalid_receipt",
+      "error": "DC receipt missing mandatory reservation_id",
+      "verdict": "PASS"
+    },
+    {
+      "case": "c3b_SOLVE_dat_valid_receipt_passes",
+      "error": null,
+      "solve_result": {
+        "status": "PASS",
+        "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+        "dat_sha256": "d3d59045b9dabea70221c40027b849c727851eb869192d3117c21a2769ad1d68",
+        "job_kind": "SOLVE",
+        "receipt_sha256": "A3CC4EA41BC5A484C91B7DBFCF31128C593C3B80960E85616ADB0294EF12C841",
+        "receipt_reservation_id": "RES-MOCK-ONLY-DO-NOT-SUBMIT",
+        "receipt_pbs_job_id": "0000000.mmaster02",
+        "artifact_hashes": {
+          "dat": "d3d59045b9dabea70221c40027b849c727851eb869192d3117c21a2769ad1d68",
+          "msg": "eab0f5204bbe17e3f26d8dcbecbf57208e3689e6c2e1df66c402aa209f1bdc68",
+          "stdout": "53ec04e4ed1356cc794c05132d73fec7cfbd2790f5d4f43f07f457baf302d6f7",
+          "exec_record": "b42320718674df3564922a939a4ae654e0bdfc68d184ce9517b1909072327d13",
+          "inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "uel": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "a3_BOOTSTRAP_with_dat_binds_hash",
+      "error": null,
+      "datachecks": {
+        "P1_F11_DC": {
+          "status": "BOOTSTRAP_READY",
+          "job_kind": "DATACHECK_BOOTSTRAP",
+          "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+          "dat_sha256": "d3d59045b9dabea70221c40027b849c727851eb869192d3117c21a2769ad1d68"
+        }
+      },
+      "expectation": "status=BOOTSTRAP_READY",
+      "job_result": {
+        "status": "BOOTSTRAP_READY",
+        "job_kind": "DATACHECK_BOOTSTRAP",
+        "input_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+        "dat_sha256": "d3d59045b9dabea70221c40027b849c727851eb869192d3117c21a2769ad1d68"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "gate_checks": {
+    "G1_V2_validate_manifest": {
+      "ok": true,
+      "manifest_key": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+      "adapter": "mode1-qualified-batch-v2",
+      "job_kinds": [
+        "DATACHECK_BOOTSTRAP"
+      ]
+    },
+    "G2_V1_validate_manifest": {
+      "ok": true,
+      "manifest_key": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+      "adapter": "mode1-qualified-batch-v2",
+      "job_kinds": [
+        "DATACHECK"
+      ]
+    },
+    "G3_named_job_identity": {
+      "v1": "CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK",
+      "v2": "CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK",
+      "identical": true
+    },
+    "G4_dependency_error_no_proof": {
+      "error": "Preflight proof required for Case 3 dependent SOLVE",
+      "rejected": true
+    }
+  },
+  "all_cases_pass": true,
+  "gate_checks_pass": true,
+  "overall": "PASS",
+  "limitations": [
+    "check() as a whole was NOT executed: it requires live qstat/sendmail/Telegram/bash on the login node. Only the datacheck branch (which decides a/b/c) was executed, verbatim.",
+    "Case (a) uses stub adapter 'mode1-case3-methodc-v1' to make is_case3_mc True; the shipped branch line 231 also requires is_case3_mc, so with the real P1 adapter 'mode1-qualified-batch-v2' the bootstrap branch does not fire (case a2).",
+    "Receipt/dat fixtures are clearly-labelled mock stubs in a temp dir; they are not evidence and are deleted with the temp dir. No dummy receipt was placed on any real scratch."
+  ]
+}

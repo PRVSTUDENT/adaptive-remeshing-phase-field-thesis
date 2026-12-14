@@ -1,43 +1,59 @@
-# Session report — C3 factorial campaign F0–F4 + bridge iter-27 (master OPEN, 0 PBS)
+# Session report — C3 factorial campaign F0–F4 + bridge iter27/28 + P1 preparation
 
-- **Agent:** command-code (`muse-ember-1.1`) · **Start HEAD:** `3d8a21919` · **Campaign:** `C3_FACTORIAL_RESTART_HISTORY_RESOLUTION_V1`
+- **Agent:** command-code (`muse-ember-1.1`) · **Start HEAD:** `3d8a21919` · **Publication commit:** `955618620` · **Master:** OPEN
 
-## Coordination
-Agent 1 lane (prospective_prep detector/C04, commit 3d8a21919) identified and untouched.
-This session wrote only: `results/validation/case3_factorial_campaign/` (10 files), bridge
-HND-C22R-FACT-20261214-001 records, CURRENT_STATE, this report. Branch shared
-(`agy/gap-f1640-10-r1-implementation`); no concurrent writes to campaign dir observed.
+## Campaign deliverables (all in results/validation/case3_factorial_campaign/, committed+pushed 955618620)
+F0_EVIDENCE_INVENTORY.json · C3_FACTORIAL_DESIGN.json · C3_FACTORIAL_RESULTS.csv ·
+C3_TRANSFER_OPERATOR_COMPARISON.json · C3_COMMITTED_HISTORY_PROVENANCE.json ·
+C3_C22_CAUSAL_ISOLATION.json · C3_FACTORIAL_EXECUTION_PROPOSAL.json ·
+C3_REFERENCE_B_RIKS_PROPOSAL.json · C3_FACTORIAL_SUMMARY.md · factorial_offline.py
+Key results: A0B0 identity exact; mesh factor drives healing/history-loss; B1 parent-max cuts
+peak H-loss (4.14→3.34) at ~3× bulk overshoot; archived arm degenerate (reconstruction-only);
+LPF 1.00=criterion vs 1.001=current printed; committed H absent in 290 lineage.
 
-## F0 — evidence identities (delivered F0_EVIDENCE_INVENTORY.json)
-C02 Step-2 inc483 att1 terminal 3.0287353@0.070009395; C03 inc444 terminal 2.6658430@0.0800110;
-C21 advance-terminal inc7 fv0.0435625 0.457378@0.27179256 (hold-terminal 0.963932@0.24520 distinct);
-C22 hold 0.036443@0.27180. **LPF reconciled:** 1.00 = specified max (deck + .sta row), 1.001 = printed
-current LPF at terminal increment (.dat:13946/:12855); frameValue/arc (18.24) is not LPF.
-Fields: SDV1=element-mean D_AVG trial, SDV2=SDV16=trial H, d_nodes=GP-mean reconstruction (NOT nodal DOF3).
-Committed H: NO for C02/C03/C21/C22; authentic nodal d: NO (matrix with hashes in provenance JSON).
+## Bridge iter27 (HND-C22R-FACT-20261214-001)
+Validated INSUFFICIENT_EVIDENCE/DIAGNOSE/OPEN: publication gap (artifacts uncommitted at reviewed
+commit) correctly identified; Decision A deferred; zero-PBS publication directed. Executed:
+selective commit 955618620 (18 files, dirty tree + Agent-1 files preserved), pushed, pinned URL HTTP 200 verified.
 
-## F1 — offline 2×2 factorial (delivered DESIGN/RESULTS/COMPARISON)
-Manufactured arm: A0B0 identity exact (u_max 1.6e-14); mesh factor EA drives nodal-d healing
-(−0.959) and H-loss (+3.74); history factor EB mitigates peak H-loss (4.14→3.34) at ~3× bulk
-overshoot (no free lunch); fracture-energy proxy −27.7% on mesh change. Archived arm degenerate
-(element-mean NPZs ⇒ B0≡B1); gradient-restored sensitivity reported separately, labelled
-reconstruction-only. Contrasts descriptive/unreplicated. No clipping applied anywhere.
+## Bridge iter28 (HND-C22R-FACT28-20261214-001)
+Validated **APPROVE/CONTINUE/OPEN**: all 9 hashes independently verified by reviewer; P1_F11_C22_CHANGED_MESH_PARENTMAX
+selected as sole next cell; authorization restricted to preparation + ONE datacheck (no forward solve),
+after donor-hash correction. Response archived (SHA B4ECDCC8...).
 
-## F2–F4 — proposals (all PROPOSED_NOT_AUTHORIZED)
-FREF authentic restart blocked (no checkpoint + CE8D zero restart support); routes R1/R2/R3.
-Ranked: FREF_R1 > P1 F11 > P2 F01 > P3 F10 > P4 representation; B-RIKS separate proposal
-(B deck DDDC337F verified, CE8D5EDC pinned, fresh Decision A required). C02/C03/DET ruled
-NOT reusable for C22 (donor mismatch). F00 consumed — no rerun proposed.
-
-## Bridge iteration 27 (HND-C22R-FACT-20261214-001)
-DryRun PASS → published once via guarded PAD → validated response (outer OK, inner hashes match,
-reviewed_commit 3d8a21919): **INSUFFICIENT_EVIDENCE / DIAGNOSE / OPEN**. Reviewer correctly found
-material publication gap: reviewed commit contains Agent-1 detector/C04 files, not the 9 factorial
-artifacts (HTTP 404 at pinned paths) ⇒ Decision A deferred, zero PBS authorized.
-Next_operation: zero-PBS publication of artifacts in one traceable commit + FREF_R1 feasibility +
-P1_F11 sole fallback + fresh handoff. This session executes that publication step next.
-Validated response: `project_coordination/bridge_thesis_review/HND-C22R-FACT-20261214-001.validated-response.json` (SHA 94D07603...).
+## P1 preparation outcome (0 PBS — datacheck BLOCKED at preflight, correctly stopped)
+- Donor hash corrected: true C21 donor NPZ SHA256 B48854FA...40EE6 (64ch); 70ch string was
+  transposed/inserted tail. Append-only P1_DONOR_HASH_CORRECTION.json; original preserved.
+- Fresh causal receiver: 22,039 elems (21,609 CPE4+430 CPE3), min detJ 1.081e-03, maxAR 5.42,
+  donor-only tip (37.68,61.63), no future seeding. Deck 13750172... via orchestrator assembly,
+  B1 parent-max, frozen CE8D5EDC, C22 step blocks; coverage 86,866/86,866 GPs (100%, fallback 0);
+  H amplification ratio 1.0 exactly (0 GPs above donor max); d in [1.46e-07, 1.0] (orchestrator bound disclosed).
+- Manifest P1_F11_MANIFEST.json ready; files staged remotely with verified hashes; named job UNCONSUMED.
+- **Blocker:** Invoke-Mode1Execution.ps1 preflight requires pre-existing input-bound P1_F11_DC.dat
+  (generic adapter cannot bootstrap first datacheck; case3-methodc bootstrap pinned to DF93/244B UELs,
+  incompatible with frozen CE8D). Historical 325 DCs entered outside ledger gate. Per instruction:
+  STOP, 0 PBS, no direct qsub, no retry. Receipt P1_DATACHECK_RECEIPT.json (pbs_job_id null).
+  Resume condition: a CE8D-compatible datacheck bootstrap path in the qualified entrypoint
+  (adapter extension) under fresh review, OR reviewer-directed alternative entrypoint ruling.
 
 ## Governance
-0 new PBS/solves; HOLD_AT_V3, CE8D5EDC, Method A/F1852, thresholds preserved; master OPEN.
-C03 1428658 terminal Exit0 (prior session harvest) untouched. No Agent-1 files modified.
+0 new PBS this session; HOLD_AT_V3/CE8D5EDC/thresholds preserved; Agent-1 lane untouched;
+master OPEN (G1/G2 partial via C02/C03, G5/G6/G7/G9 open). Next: fresh bridge handoff reporting
+P1-prepared + datacheck-blocker for reviewer ruling (entrypoint bootstrap vs alternate cell).
+
+## Addendum — V2 session: iter29 ruling + CE8D runtime reconciliation (zero PBS)
+Iter29 (HND-C22R-FACT29): INSUFFICIENT_EVIDENCE/DIAGNOSE/OPEN - root cause corroborated but R2
+preflight-only insufficient (engine gate also adapter-restricted); 4 bootstrap artifacts absent
+at reviewed commit deb126cf (created after it). Directed P1_CE8D_RUNTIME_RECONCILIATION_V1.
+Executed (ce8d_runtime_test.py, real gate functions, 10/10):
+- Artifact hashes recomputed (P1_BOOTSTRAP_RESOLUTION fa21a740..., MOCK_RESULTS 3306d1a5...
+  [stale f8d84477 quote superseded], test script dcb14454..., V2 manifest 6078235b...).
+- C05 route PROVEN committed-code-impossible: DCs C02/C03/C05/C04 entered OUTSIDE ledger gate
+  (zero hits in MODE1_EXECUTION_LEDGER/BATCH_SUBMISSIONS; 325-local reservations); SOLVEs gate-qualified
+  post-DC. Invoke uploads committed preflight verbatim, no adapter normalization; git blobs unchanged.
+- Both layers reject generic-v2 BOOTSTRAP_READY (preflight :40/:231->:245; gate prepare :481/:487/:492);
+  SOLVE without PASS+receipt rejected under both adapters; BOOTSTRAP_READY never authorizes SOLVE.
+- Verdict: NO working existing route via Invoke-Mode1Execution.ps1. Narrowest fix spec (proposal-only):
+  job-scoped bootstrap predicate at preflight:231 + gate:487 ONLY, dependency_error unchanged;
+  R1/R3 rejected. Resume: reviewer ruling -> land L1+L2 -> re-run tests (a flips, b/c still reject)
+  -> stage -> exactly one entrypoint DC with V2 manifest. Full record CE8D_RUNTIME_RECONCILIATION.json.
