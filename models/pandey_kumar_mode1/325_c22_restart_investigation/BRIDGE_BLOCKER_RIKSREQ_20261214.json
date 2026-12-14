@@ -1,0 +1,15 @@
+{
+  "record": "BRIDGE_BLOCKER_RIKSREQ_V1",
+  "handoff_id": "HND-C22R-RIKSREQ-20261214-001",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "publication": {"dryrun": "PASS (16,277 chars)", "result": "BRIDGE_RESPONSE_INVALID_TRANSPORT_JSON (fenced markdown inner JSON, no outer wrapper)", "response_sha256": "8C43E907E6A9E540A530D68B8C105B8A1A2656B90EAD6E915B8C3798858D4522", "pending_preserved": true},
+  "inner_reply_UNVALIDATED_NOT_ACTED_ON": {"decision": "APPROVE", "action": "CONTINUE", "summary": "Approves datacheck conditional on validated transport; full RIKS solve NOT authorized; prep package direction endorsed. NOT executed - transport invalid."},
+  "delivery_path_diagnosis": {
+    "required_path": "Userscript polls GET http://127.0.0.1:17891/pending, pastes payload, POSTs /response (base64) -> localhost server writes UTF-8 OUTER wrapper (bridge_handoff_id/status/copied_at/response_chars/response) to bridge_response.ready.",
+    "observed_path": "Localhost server DOWN (connection refused, no listener, no autostart task/script found in bridge dir). PAD Flow clipboard fallback copies raw ChatGPT markdown (fenced inner JSON; previously UTF-16LE) directly to bridge_response.ready. Publisher correctly fail-closed rejects all three variants (UTF-16LE inner, UTF-8 inner, fenced inner).",
+    "owner_fix_exact": "Start the localhost bridge service on port 17891 (the userscript's BASE). Locate its launcher in the OpenClawPAD ecosystem (Autonomous-Loop/controller scripts reference it; active Antigravity-Autonomous-Loop.ps1 contains no 17891 hit - service may be a separate tray/manual process). Verify: curl http://127.0.0.1:17891/pending returns JSON. Then Resume HND-C22R-RIKSREQ-20261214-001 or publish fresh handoff - executor will validate and execute exactly the validated next_instruction (expected: datacheck of C93C950E deck via wrapper, solve only if separately authorized)."
+  },
+  "prep_state": {"det_c02": "49A48153...", "riks_draft": "C93C950E... (settings applied, NOT RUN)", "pbs": 0, "solves": 0},
+  "master_goal_status": "OPEN"
+}

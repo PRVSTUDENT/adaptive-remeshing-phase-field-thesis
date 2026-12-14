@@ -1,0 +1,213 @@
+```
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-RIKSREQ-20261214-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewer_model": "GPT-6.2",
+  "reviewed_commit": "52ddfb9f0",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "Approve exactly one bounded HPC datacheck of the revised 26,431-element Case 3 fixed-mesh RIKS reference deck, conditional on validated bridge delivery and satisfaction of existing execution authorization gates. The actual solver cards have now reportedly been modified, addressing the previous deficiency where the draft contained only a documentation header. This is meaningful preparation progress. A full numerical solve is not yet authorized.",
+  "positive_findings": [
+    "The revised experimental deck now contains actual RIKS control changes rather than documentation alone.",
+    "The original 26,431-element reference mesh and frozen CE8D5EDC UEL are reportedly preserved.",
+    "The previous fixed-mesh RIKS failure provides a concrete numerical comparison point: displacement 0.058158 mm, reaction force 2.444674 kN and termination near increment 176.",
+    "The proposed initial arc length is reduced from 0.002 to 0.001.",
+    "The proposed maximum arc length is reduced from 0.050 to 0.002, representing a 25-fold reduction.",
+    "The experiment investigates continuation without introducing intermediate mesh-to-mesh state-transfer errors.",
+    "The deterministic Cycle 0-2 reproduction package remains available for subsequent investigation.",
+    "Exactly one PAD RobotV2 runtime is reportedly established."
+  ],
+  "scientific_assessment": {
+    "experiment_id": "C3-FIXED-RIKS-V1",
+    "classification": "CONTROLLED_SOLVER_SETTINGS_INVESTIGATION",
+    "priority": "HIGH",
+    "reference_job": 1425269,
+    "physical_elements": 26431,
+    "previous_peak_force_kN": 4.287774,
+    "previous_terminal_force_kN": 2.444674,
+    "previous_terminal_displacement_mm": 0.058158,
+    "previous_termination": "Repeated rejected RIKS attempts near increment 176",
+    "expected_improvement": "Improved resolution of the nonlinear equilibrium path through smaller arc-length increments and appropriate iteration controls.",
+    "qualification": "The proposed changes are scientifically reasonable but untested for Case 3. Successful settings from another geometry do not guarantee successful Case 3 continuation. Because the initial arc length, maximum arc length and CONTROLS settings change together, a successful result would demonstrate the effectiveness of the combined configuration rather than isolate the contribution of each individual parameter."
+  },
+  "approved_operation": {
+    "identifier": "C3-FIXED-RIKS-V1-DATACHECK",
+    "operation_type": "ABAQUS_DATACHECK_ONLY",
+    "deck": "models/pandey_kumar_mode1/325_c22_restart_investigation/c3_fixed_riks_prep/PK_C3_REF26431_RIKS_DRAFT.inp",
+    "required_deck_sha256": "C93C950E1AEE29320E4C5C705CFF24C3CC7B8AD01B0D16C43DF5A3E65399C662",
+    "UEL": "Frozen CE8D5EDC implementation",
+    "execution_environment": "Institutionally authorized TU Freiberg HPC installation",
+    "execution_wrapper": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "CPU_count": 1,
+    "maximum_memory_GB": 16,
+    "maximum_walltime_hours": 8,
+    "maximum_datachecks": 1,
+    "maximum_PBS_submissions": 1,
+    "maximum_full_solves": 0,
+    "automatic_retries": false,
+    "execution_conditions": [
+      "Receive and validate this response through the authorized bridge transport.",
+      "Obtain any separately required owner disposition under HOLD_AT_V3.",
+      "Register the exact datacheck execution identity and resource allocation before submission.",
+      "Recompute and verify the full input-deck SHA-256.",
+      "Verify the full frozen UEL hash against the authoritative baseline.",
+      "Confirm that the execution wrapper is operating in datacheck-only mode and cannot automatically proceed to a full solve.",
+      "Verify institutional licence availability without changing licence gates.",
+      "Verify that no equivalent datacheck has already been submitted.",
+      "Preserve all existing protected jobs and research artifacts."
+    ]
+  },
+  "mandatory_pre_datacheck_audit": [
+    "Verify that the reported +13/-1 input-card difference contains only the intended documentation and solver-control changes.",
+    "Confirm the precise Abaqus meaning and position of every value on the modified STATIC, RIKS data line.",
+    "Confirm the exact meaning of the CONTROLS parameter described as controls15. Do not equate it with a generic maximum Newton-iteration count unless the Abaqus parameter definition supports that interpretation.",
+    "Verify that convergence tolerances and established acceptance thresholds remain unchanged.",
+    "Confirm that geometry, element connectivity, material properties, fracture energy, phase-field length scale, thickness and boundary conditions are unchanged.",
+    "Verify the compatibility of the RIKS reference loading and prescribed boundary conditions.",
+    "Verify adequate crack-region resolution along both the notch-to-hole and hole-to-right-boundary ligaments using the actual mesh audit.",
+    "Confirm the absence of unsupported UEL parallelization.",
+    "Verify that the input deck requests sufficient diagnostic output for the subsequent proposed numerical experiment."
+  ],
+  "datacheck_acceptance_requirements": [
+    "The actual Abaqus datacheck completes successfully.",
+    "Success is established from the solver records rather than solely from the execution-wrapper exit code.",
+    "No fatal input-processing errors occur.",
+    "No unsupported RIKS loading or boundary-condition definitions are detected.",
+    "No undefined element, node, set, material or state-variable references are detected.",
+    "UEL and UMAT compilation and linking succeed where exercised by datacheck.",
+    "No UEL capacity or element-indexing violation is detected.",
+    "All warnings are individually classified as acceptable, unresolved or blocking.",
+    "Estimated memory and execution requirements remain within the registered resource allocation.",
+    "The submitted deck and UEL hashes match the approved identities."
+  ],
+  "required_handoff_evidence": [
+    "Actual executor model.",
+    "Full repository commit hash.",
+    "Full deck and UEL SHA-256 hashes.",
+    "Exact submitted datacheck command and wrapper operation.",
+    "PBS job identifier, if applicable.",
+    "Actual scheduler and solver termination status.",
+    "Relevant DAT, MSG, LOG and other generated diagnostic records.",
+    "Complete warning and error classification.",
+    "Actual resource usage and memory estimates.",
+    "Confirmed preservation of frozen Method A and the production UEL.",
+    "Datacheck acceptance verdict.",
+    "Exact proposed full-solve command, resource allocation, watchdog and termination conditions.",
+    "PBS submissions consumed and remaining authorization."
+  ],
+  "subsequent_numerical_solve": {
+    "status": "NOT_AUTHORIZED_IN_THIS_RESPONSE",
+    "proposed_identifier": "C3-FIXED-RIKS-V1-SOLVE",
+    "proposed_CPU_count": 1,
+    "proposed_maximum_memory_GB": 16,
+    "proposed_maximum_walltime_hours": 8,
+    "proposed_maximum_solves": 1,
+    "authorization_requirement": "Submit the completed datacheck evidence through the guarded bridge and receive a separate validated authorization before executing the full numerical solve.",
+    "future_success_levels": {
+      "level_1": "Successful datacheck and valid numerical configuration.",
+      "level_2": "Reproduce a consistent pre-peak response and accepted post-peak equilibrium states.",
+      "level_3": "Traverse the previous failed equilibrium-path region near displacement 0.058158 mm without unacceptable state violations.",
+      "level_4": "Demonstrate crack propagation to the central hole and subsequent distal ligament nucleation.",
+      "level_5": "Demonstrate physically consistent complete fracture with qualified residual reaction and damage connectivity.",
+      "level_6": "Establish a sufficiently qualified independent reference for evaluating both historical Method C branches."
+    },
+    "scientific_cautions": [
+      "A larger displacement alone does not demonstrate improved RIKS continuation because the equilibrium path may contain snap-back and displacement reversals.",
+      "Compare chronological accepted equilibrium states, load proportionality factor, reaction force, damage evolution and fracture configuration.",
+      "Distinguish accepted increments from rejected trial attempts.",
+      "Do not classify successful solver termination alone as physical validation.",
+      "Do not declare damage irreversibility proven using only global maximum damage or element-mean damage proxies.",
+      "Do not claim exact variational energy closure unless the implemented hybrid formulation supports that interpretation.",
+      "A complete result on one fixed mesh is a useful independent comparator, not automatically a mesh-converged reference.",
+      "Do not tune the result toward either historical fracture displacement of 0.2719 mm or 0.3456 mm."
+    ]
+  },
+  "bridge_blocker": {
+    "status": "UNRESOLVED",
+    "reported_cause": "No localhost bridge service is listening on 127.0.0.1:17891. The userscript delivery route is therefore unavailable, and the fallback clipboard path produces malformed UTF-16LE inner-only responses.",
+    "required_owner_action": "Identify and start the existing authorized localhost bridge service using its supported startup procedure.",
+    "resume_conditions": [
+      "Verify that the expected bridge service is listening on port 17891.",
+      "Verify the expected GET /pending and POST /response delivery contract.",
+      "Confirm exactly one authorized PAD consumer.",
+      "Receive this response in the required UTF-8 outer-wrapper format.",
+      "Validate response identity, correlation, freshness and transaction ownership.",
+      "Confirm that no pending transaction has been overwritten or replayed."
+    ],
+    "prohibited_actions": [
+      "Do not fabricate an outer wrapper.",
+      "Do not hand-edit bridge request or response ready files.",
+      "Do not create a replacement service that bypasses the existing authentication or validation mechanisms.",
+      "Do not treat this visible inner JSON as proof of validated transport.",
+      "Do not repeatedly retry the same unavailable service configuration.",
+      "Do not execute the datacheck while transport or required owner authorization remains unresolved."
+    ]
+  },
+  "evidence_gaps": [
+    "The reviewer has inspected the submitted handoff but has not independently accessed the modified input deck, complete preparation manifest or HPC environment.",
+    "The actual solver-card changes and candidate mesh-resolution audit must be verified before execution.",
+    "The numerical benefit of the revised RIKS settings remains untested.",
+    "Authentic historical nodal phase-field and committed history data remain incomplete.",
+    "The underlying cause of the Cycle 2 adaptive divergence is not fully established.",
+    "No complete qualified fixed-mesh Case 3 fracture reference currently exists.",
+    "The bridge transport is still unavailable according to the executor."
+  ],
+  "next_instruction_to_antigravity": "Perform the single bounded operation C3-FIXED-RIKS-V1-DATACHECK. First establish valid delivery of this response through the existing authorized localhost bridge service and obtain any required owner disposition. Recompute the revised deck hash C93C950E1AEE29320E4C5C705CFF24C3CC7B8AD01B0D16C43DF5A3E65399C662, verify the frozen UEL, audit the exact RIKS and CONTROLS card changes and confirm the candidate mesh resolves both fracture ligaments. If all prerequisite checks pass, execute exactly one datacheck through scripts/hpc/Invoke-Mode1Execution.ps1 on the authorized HPC installation, using one CPU, at most 16 GB memory, at most eight hours wall time and at most one PBS submission. Do not initiate a full numerical solve. Preserve all diagnostic records, inspect actual Abaqus termination and warnings, commit scoped evidence and publish the next handoff requesting explicit authorization for one full RIKS reference solve. If the localhost service remains unavailable or another prerequisite fails, preserve the OPEN goal, report the exact blocker and resume condition, and safely wait through the native /loop mechanism. Do not bypass the validator. Prioritize numerical progress and avoid further repetitive documentation.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The revised arc-length and iteration-control configuration has not been tested for Case 3. It remains uncertain whether these changes can traverse the earlier RIKS failure near increment 176 or whether the underlying limitation is associated with the phase-field formulation, history lifecycle, mesh resolution or equilibrium-path stability.",
+    "expected_numerical_result": "One verified datacheck of the exact revised 26,431-element fixed-mesh RIKS deck, with successful input processing, classified warnings, verified frozen UEL compatibility and resource estimates. No new physical fracture solution is expected or authorized during this operation.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_limits": {
+    "datachecks_authorized": 1,
+    "PBS_submissions_authorized": 1,
+    "full_Abaqus_solves_authorized": 0,
+    "automatic_retries_authorized": 0,
+    "CPU_count": 1,
+    "maximum_memory_GB": 16,
+    "maximum_walltime_hours": 8,
+    "production_UEL_modification_authorized": false,
+    "Method_A_modification_authorized": false,
+    "material_parameter_changes_authorized": false,
+    "acceptance_threshold_changes_authorized": false,
+    "licence_gate_changes_authorized": false,
+    "parallel_PDF_modification_authorized": false,
+    "thesis_modification_authorized": false,
+    "protected_job_1424916": "PRESERVE",
+    "H15": "PRESERVE",
+    "HOLD_AT_V3": "PRESERVED_EXCEPT_EXACT_DATACHECK_IF_ALL_REQUIRED_AUTHORIZATION_GATES_PASS",
+    "validated_transport_required": true,
+    "separate_full_solve_authorization_required": true
+  },
+  "research_priority": {
+    "first": "Restore validated bridge delivery.",
+    "second": "Execute the single approved fixed-mesh RIKS datacheck.",
+    "third": "After separate authorization, execute one bounded reference simulation.",
+    "fourth": "Compare actual numerical improvement against historical job 1425269.",
+    "fifth": "Investigate the deterministic Cycle 2 divergence using DET-1, DET-2 and DET-3 under separate authorizations.",
+    "sixth": "Correct Method C continuation and state transfer.",
+    "seventh": "Reassess Cycle 22 and fracture-completion termination."
+  },
+  "completion_status": {
+    "lineage_mismatch": "IDENTIFIED",
+    "earliest_divergence": "CYCLE_2",
+    "revised_RIKS_input_deck": "REPORTED_PREPARED",
+    "datacheck": "APPROVED_CONDITIONAL_NOT_EXECUTED",
+    "full_RIKS_solve": "NOT_AUTHORIZED",
+    "numerical_improvement": "NOT_YET_DEMONSTRATED",
+    "bridge_transport": "BLOCKED_PENDING_SUPPORTED_RECOVERY",
+    "complete_fixed_mesh_reference": "NOT_AVAILABLE",
+    "Method_C_validation": "INCOMPLETE",
+    "stop_goal_completed": false
+  }
+}
+```
