@@ -1,0 +1,62 @@
+{
+  "record": "CYCLE1_EXACT_REPLAY_PREPARATION_AND_LOAD_LEVEL_CORRECTION_V1",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "master_goal_status": "OPEN",
+  "campaign_status_preserved": "HOLD_AT_V3 (b0e5f1656) until fresh authenticated owner disposition; this record prepares evidence only and authorizes no numerical execution",
+  "resources_consumed": {"pbs": 0, "abaqus_solves": 0, "login_abaqus_python_probes_readonly": 2, "remote_writes": "probe script only (/scratchtemp/pr21vyci/probe_cycle1_odbs.py); source ODBs untouched"},
+  "historical_production_identity": {
+    "job": "1425070.mmaster02 PK_COST_EXT_C3_MC (HPC_JOB_LEDGER.csv; CE8D5EDC UEL)",
+    "metrics_file": "results/validation/cost_analysis_extended/case3_method_c_metrics.json sha256 92DB38FA5FF98CE3BD3CD95A6D319CE63B7CEB6E64CE32BF10074328596BBB06",
+    "donor_mesh_elements": 4671,
+    "receiver_mesh_elements": 6825,
+    "coarse_terminal_u2_mm": 0.05611011013388634,
+    "coarse_terminal_rf2_kN": 4.241979122161865,
+    "receiver_step1_hold_rf2_kN": 3.7614338397979736,
+    "historical_mixed_load_gate_pct": -11.3283,
+    "note_LOAD_LEVEL_DEFECT": "The -11.3283% gate compares receiver Step-1-Hold at u2=0.0500 mm against donor terminal at u2=0.05611 mm. It is NOT a fixed-load continuity measurement. Donor Step-1 terminal (u2=0.05000000074505806) RF2=3.928812265396118 kN gives the matched fixed-load historical error (3.7614338397979736-3.928812265396118)/3.928812265396118 = -4.2603% (delta -0.167378 kN), INSIDE the +-5% band. Decomposition: donor-curve unloading 0.05611->0.0500 contributes -7.3826%; residual transfer/re-equilibration loss at matched load is -4.2603%. Recompute cycles 2-21 and 23-60 gates on a matched-load basis before any thesis claim; the remote ODBs for all cycles remain on cluster for that audit."
+  },
+  "remote_probe_evidence_20261214": {
+    "method": "guarded SSH (tu_freiberg alias) + abaqus python read-only probe; source ODBs opened readOnly=True; probe JSON markers CYCLE1_PROBE_JSON_BEGIN/END",
+    "coarse_odb": {"path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_COARSE_JOB1.odb", "sha256": "891924BF272B2395861D8ED546075F1BA91166E30D8620B6FFBF838134AFD292", "bytes_note": "36M listing; sha256sum verified 2026-12-14", "steps": {"Step-1": {"n_frames": 11, "terminal": {"frameValue": 1.0, "U_RP": [0.0, 0.05000000074505806], "RF_RP": [0.0, 3.928812265396118]}}, "Step-2": {"n_frames": 8, "terminal_last_converged": {"i": 6, "frameValue": 0.016855476424098015, "U_RP": [0.0, 0.05611011013388634], "RF_RP": [0.0, 4.241979122161865]}}}, "sdv_per_step_last_frame": "SDV1..SDV20 x 18297 values (4542 CPE4 x4 + 129 CPE3 x1)"},
+    "cycle1_odb": {"path": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE1.odb", "sha256": "9CED32B685696BE33F1F785BBE6EB6E8D905BBE51358B74AC2CA69D57C54E7B0", "bytes_note": "108M listing; sha256sum verified 2026-12-14", "steps": {"Step-1-Hold": {"n_frames": 2, "terminal": {"frameValue": 1.0, "U_RP": [0.0, 0.05000000074505806], "RF_RP": [0.0, 3.7614338397979736]}}, "Step-2-Advance": {"n_frames": 38, "terminal": {"i": 37, "U_RP": [0.0, 0.06001043692231178], "RF_RP": [0.0, 3.6492154598236084]}}}, "sdv_per_step_last_frame": "SDV1..SDV20 x 26727 values (6634 CPE4 x4 + 191 CPE3 x1)"},
+    "limit": "Probe reports RP U/RF and SDV inventory only; full-field donor extraction for a replay requires a separate bounded extraction step (see proposal). Nodal DOF3 is not in ODB U output (dim=2) - same authenticity limit as C22."
+  },
+  "deck_custody": {
+    "coarse_remote_inp": {"local_path": "results/validation/case3_cycle1_exact_replay_prep/PK_METHOD_C_CASE3_COARSE_JOB1.remote.inp", "sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2", "bytes": 555715, "elements": {"CPE4": 4542, "CPE3": 129, "total": 4671, "U1U2": 4542, "U3U4": 129}, "steps": "Step-1 STATIC to N_RP 2,2,0.0500; Step-2 STATIC to 0.4125 (terminated NOT COMPLETED at increment floor; last converged Step-2 frame 6/7 is the 0.05611 donor state)"},
+    "cycle1_remote_inp": {"local_path": "results/validation/case3_cycle1_exact_replay_prep/PK_METHOD_C_CASE3_CYCLE1.remote.inp", "sha256": "21364D79175E0D5325A8BE9BFA577C766C838203D4EDB2F180503F163567F5E2", "bytes": 2903401, "elements": {"CPE4": 6634, "CPE3": 191, "total": 6825, "U1U2": 6634, "U3U4": 191}, "initial": "ONE *INITIAL CONDITIONS, TYPE=SOLUTION card (18 vars); ZERO TYPE=DISPLACEMENT cards; zero nodal u/d initial fields", "steps": "Step-1-Hold CONST_HOLD N_RP 2,2,0.0500 (INC=100, single increment converged); Step-2-Advance RIKS to 0.0600"},
+    "local_decoys_not_historical": {
+      "PK_METHOD_C_CASE3_CYCLE1_PHYS.inp": "7172 physical elements (6895 CPE4+277 CPE3 per T1 audit); registry '23126 elements 97.34% quads' label is stale/wrong for this file; NOT the 6825 receiver",
+      "PK_METHOD_C_CASE3_CYCLE1.inp (local)": "24832 physical elements (24189 CPE4+643 CPE3); NOT the 6825 receiver",
+      "PK_METHOD_C_CASE3_CYCLE1_REFINED_JOB2.inp": "23126 elements (22511+615); this is the T2 receiver mesh, a different later mesh - T2 did NOT replay the historical 6825 receiver"
+    },
+    "committed_donor_json_defect": "models/pandey_kumar_mode1/290_method_c_case3/donor_case3_step1_state.json (sha256 D2EB2B60DDDAF6B50D84B4AA18AD29D2610DF1ED9A564E52010F4E642FB04334, locally modified/uncommitted) is Step-1 frame_idx=10 (u2=0.050 mm), NOT the 0.05611 mm terminal donor. It must not be cited as the historical Cycle-1 donor state."
+  },
+  "t1_t2_reconciliation": {
+    "t1": {"file": "results/validation/case3_t1_terminal_qualification.json", "donor": "coarse 4671 deck 1B3C9A62... at u2=0.050 mm (same Step-1 terminal as historical donor source frame)", "terminal_RF2_kN": 3.9253249042231393, "error_vs_donor_0p05_pct": -0.0888, "mech": 4.127e-15, "phase": 8.741e-07, "reading": "Same-mesh equilibrium reconstruction at the MATCHED load. The -0.0888% is vs the u2=0.050 donor RF (~3.929 kN), not vs 4.241979 kN."},
+    "t2": {"file": "results/validation/case3_t2_corrected_transfer_v2.json sha256 62DA53A383DBD5D4146E61196E61196DBDA4BFC4706ECA469597C589D32A6A5712EFB6 (note: verify)", "donor": "4671 elements at u2=0.050 mm", "receiver": "23126 elements (NOT historical 6825)", "terminal_RF2_kN": 3.900879779161006, "error_ORIG_pct": -0.7110, "mech": 5.263e-15, "phase": 9.828e-07, "reading": "Corrected seam-aware transfer + constrained re-equilibration demonstrated at matched u2=0.050 on a DIFFERENT (much finer) receiver. Matched-load improvement vs historical receiver is -4.2603% -> -0.7110% but confounded by mesh (6825 vs 23126) and by transfer method jointly; it is not a controlled replay."}
+  },
+  "cycle22_status_from_existing_evidence": {
+    "v1": "FACTORIAL_RESULTS_V1.json (jobs 1428395-1428402): A=1 (SOLUTION donor-H) collapses to 0.0049 kN (-98.9%); A=0 load-bearing 0.736-0.740 kN (+61%, still FAIL). B/C null.",
+    "v2": "FACTORIAL_V2_RESULTS.json (1428423-1428430): all 8 cells collapse ~0.0049 kN; H1/H3 exactly null, H2 -1.5e-05 kN. F100 already consumed TWICE (V1 1428399, V2 1428428) - an 'F100 preflight' must not be re-proposed.",
+    "v3": "FACTORIAL_V3_RESULTS.json (1428433-1428436): S01/P20 inc1 identical collapse -98.93% (0.0049088086 kN); COMMON history zeroed in outputs; diffuse damage +0.50 mean. Multi-increment escape under fixed increments FAILED (P20 inc2 solver failure).",
+    "verdict": "Cycle-22 identical-mesh restart initialization failure is CONFIRMED and mechanistically narrowed (COMMON inc-1 pinning + tri slot conflict SVARS7 + absent nodal u/d init; see HISTORY_STATE_SEMANTICS_AUDIT.json), but NO tested configuration passes +-5%. Remaining C22 remedy would require a NEW mechanism (e.g. nodal u/d initial fields via a realizable card, or UEL-external history), not a repeat F100. Donor energies MISSING_NOT_RECOVERED; nodal DOF3 MISSING in ODB."
+  },
+  "cycles_2_21_and_23_60_caveat": "Cycles 2-21 pass the historical mixed-load gate as tabulated, but by the same load-level logic each gate must be recomputed at matched load (receiver Step-1 hold displacement vs donor terminal displacement per cycle from the orchestrator schedule) before claiming 20/20 fixed-load passes. Cycles 23-60 'failures' at ~+20% occur at RF2~0.0017 kN (severed plate, absolute delta 0.00034 kN); relative-percent gating at near-zero force needs an absolute-force qualifier in thesis reporting. Neither audit was performed here (0 solves); remote ODBs retained on cluster enable it.",
+  "proposed_next_bounded_operations_NOT_authorized": {
+    "decision_A_required": "Fresh Decision A via guarded bridge (single PAD consumer reconciliation first; two PAD.AutomationServer instances observed 2026-12-14) + fresh owner disposition superseding HOLD_AT_V3 for the chosen lane. No PBS until both exist.",
+    "option_R1_cycle1_exact_replay": {
+      "objective": "Isolate why historical matched-load error at u2=0.050 was -4.2603% (6825 receiver) and whether qualified transfer closes it to T2 levels on the HISTORICAL mesh.",
+      "donor": "AUTHENTIC full-field extraction from remote COARSE ODB Step-1 terminal frame (u2=0.0500000007, RF2=3.928812) AND Step-2 terminal frame (u2=0.05611, RF2=4.241979) - both frames retained in ODB; extraction must record step/frame/cutoff/hash per causal rules. Nodal DOF3 remains MISSING (GP-mean reconstruction would be surrogate, must be labeled as such; prefer Python offline assembler path as in T1/T2 which used GP fields).",
+      "receiver": "Historical 6825 deck (remote sha256 21364D79...; CPE4 6634 + CPE3 191).",
+      "design_note": "Do NOT rerun the generic 2^3 (transfer x history x equilibration) as first step: T1 already isolates same-mesh equilibrium (-0.0888%), T2 confounds mesh+method. Minimal decisive set: (i) historical-transfer replication at matched 0.050 on 6825 (expect ~-4.26% if extraction faithful - validates the pipeline end-to-end), then (ii) qualified seam-aware transfer + committed GP history + constrained re-equilibration on 6825. History-init semantics (SVARS9-12 quad / 7-9 tri, inc-1 pinning) must be fixed per HISTORY_STATE_SEMANTICS_AUDIT before any Abaqus variant; Python offline equilibration avoids the COMMON lifecycle entirely and is the lower-risk first cell.",
+      "success_measurable": "Matched-load RF2 error vs 3.928812 kN at u2=0.050 within +-5% (both cells reported); mech <=1e-10, phase <=1e-6, feasibility <=1e-7, zero healing vs transferred lb; mesh/source hashes recorded."
+    },
+    "option_R2_cycle22_new_mechanism": {
+      "objective": "Test ONE new initialization mechanism addressing the confirmed inc-1 COMMON pinning + missing nodal fields (candidates: nodal u/d initial conditions via realizable mechanism - TYPE=DISPLACEMENT card on *INITIAL CONDITIONS was rejected by Abaqus 2023 in V2 per FACTORIAL_V2_RESULTS, so mechanism must be re-derived with ChatGPT clarification before building; or UEL-external committed history). F100/F111 reruns are excluded (already consumed, collapsed).",
+      "success_measurable": "Identical-mesh hold at donor u2=0.27179256081581116 with RF2 within +-5% of 0.457378 kN and post-inc1 SDV history non-zero (diff vs donor H ~0, not -H)."
+    },
+    "deferred": "V3 forward continuation beyond 0.05025 mm (0.0505 convergence) remains deferred per HOLD_AT_V3; F06 overrun (100/99 vs authorized 50/50) remains documented, not retro-authorized."
+  },
+  "registration": "ARTIFACT_REGISTRY append + session report + CURRENT_STATE entry accompany this record; selective staging only; bulky ODBs remain remote/gitignored."
+}
