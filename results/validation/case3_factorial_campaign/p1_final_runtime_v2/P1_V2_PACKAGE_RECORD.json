@@ -1,0 +1,65 @@
+{
+  "record": "P1_F11_FINAL_RUNTIME_STAGING_CLOSURE_V2 (FACT34 zero-PBS correction)",
+  "correlation_id": "HND-C22R-FACT34-20261214-001",
+  "iteration_response_to": 34,
+  "execution_type": "ZERO_PBS_LOCAL_CORRECTION",
+  "pbs_consumed": 0,
+  "ssh_contacted": false,
+  "production_deployed": false,
+  "datachecks_run": 0,
+  "forward_solves_run": 0,
+  "automatic_retries": 0,
+  "detector_mode": "OBSERVATION_ONLY (unchanged)",
+  "chosen_correction": "One bounded transaction correcting FACT34-B01..B05 together without changing deck/UEL/DC/thresholds. B0E0B33F + 79592F44 preserved byte-for-byte; new superseding V2 manifest C0FA67C6 + template BD25E6CC + substituted 1F0C13CA.",
+  "blocker_closure": {
+    "FACT34-B01": "RESOLVED: P1_V2_STAGE_VERIFY two explicit branches. Branch T validates non-PBS files{} incl. template hash BD25E6CC; Branch S derives substituted PBS (exactly one __FINAL_MANIFEST_SHA256__ placeholder -> V2 manifest sha), verifies substituted bytes 1F0C13CA, atomically stages. No single-loop equality.",
+    "FACT34-B02": "RESOLVED: derivation check EXECUTED via Invoke-GuardedSsh + exit gate, using actual PBS template bytes (submit_P1_F11_SOLVE_V2_TEMPLATE.pbs), authenticated V2 manifest sha C0FA67C6 and substituted hash 1F0C13CA. Zero/multiple placeholders abort. No $RunDir/P1_F11_DC.dat misuse; no unexecuted $deriv.",
+    "FACT34-B03": "RESOLVED: prerequisites staged+verified explicitly first: V2 authorization manifest itself (C0FA67C6), reconstructed receipt (50047BAD), private-root P1_F11_DC.dat (12358124). Preflight reads RUN/P1_F11_DC.dat (L230 dat_file=RUN/job[datacheck]) so private copy satisfies generic preflight; guard verify-solve-precondition rehashes shared-root DC attempt artifacts read-only (no writes to shared root). Proved offline (genuine + missing/tampered cases).",
+    "FACT34-B04": "RESOLVED: V2 PBS verifies pinned notifications (41A1D403) BEFORE sourcing and pinned guard (C2365186) BEFORE executing it, via inline python3 (not staged code). Guard/notification replacement aborts before launch (offline-proved qsub=0/sentinel=0).",
+    "FACT34-B05": "RESOLVED (offline integration): Submit-Mode1Batch_V2 proposed insert fused into real entrypoint order -- stage-verify transaction BEFORE reservation/binding/qsub, then atomic binding, then existing qsub. Harness drives real gate validate_manifest + real FINAL guard CLI with mocked SSH/qsub/sentinel: genuine 1/1, all 15 invalid chains 0/0 (see test results). Remote mechanics remain unproven until any future authorized submission (honest limit preserved).",
+    "preserved_nonblocking": "L01 legacy no-flag hole retained as scoped limitation (FINAL PBS always passes --mandatory-binding). L02 cross-manifest runtime-receipt enforcement retained. L03 historical C02-C06 owner sign-off outstanding (not manufactured). L04 same-user TOCTOU residual retained (launch checks fail closed; directory separation is not ACL)."
+  },
+  "identities": {
+    "v2_manifest": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+    "v2_reservation": "RES-M1C3-N2-C0FA67C60757-P1_F11_SOLVE",
+    "v2_pbs_template": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+    "v2_pbs_substituted": "1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9",
+    "b0e0_preserved_manifest": "B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3",
+    "b0e0_preserved_pbs_substituted": "79592F4470DEC5980BC30E968E996A7723AA5AE571D95D8A1F17E8C8B7421838",
+    "deck": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+    "uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "guard": "C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC",
+    "notifications": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "receipt": "50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6",
+    "dat": "12358124CC622A31C478F813B77F091153448D1D1538CC741CED2E6DE6FD1C00",
+    "deployment_diff": "D76526B8186C7B245BDDD301FEFD0176D84B0FD82C4667DD5FD52E5F7AB6EEB4"
+  },
+  "test_evidence": {
+    "harness": "p1_final_runtime_v2/test_p1_v2_integrated.py",
+    "results": "p1_final_runtime_v2/P1_V2_INTEGRATED_TEST_RESULTS.json",
+    "results_sha256": "81C256A3BFE74B4E0C616D9DBAFA21A738D2BAF2554FCA93E37287421BEC5B35",
+    "cases": "16/16 PASS: genuine qsub=1/sentinel=1; wrong-template/zero-placeholder/multi-placeholder/wrong-substituted/missing-manifest/tampered-manifest/missing-receipt/missing-DAT/tampered-DAT/guard-replacement/failed-upload/failed-rename/missing-binding/inconsistent-binding/notifications-replacement all qsub=0/sentinel=0; real gate template-form PASS (substituted mismatch expected-by-design); prior mandatory-omission reject retained",
+    "honest_limits": "Offline harness replays stage-verify semantics against mocked remote FS + real gate/guard code; live entrypoint remote staging mechanics unproven until authorized submission. Mocked qsub/sentinel counts, not scheduler/solver evidence."
+  },
+  "write_scope": {
+    "written_only": [
+      "results/validation/case3_factorial_campaign/p1_final_runtime_v2/*",
+      "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/*",
+      "project_coordination/sessions/2026-12-14_commandcode_fact34_staging_closure_v2.md",
+      "project_coordination/ACTIVE_SESSION.json (claim/release)"
+    ],
+    "preserved_untouched": [
+      "B0E0B33F manifest + 79592F44 PBS + all final_runtime/ files byte-identical",
+      "scripts/hpc/* production (90BDB249 Submit, 7C164132 Invoke, C7387DFF gate, ADC8F2B2 preflight) until Decision A deployment",
+      "deck 13750172, UEL CE8D5EDC, DC 1428701 evidence, thresholds, detector OBSERVATION_ONLY",
+      "Agent1 C06/Agent4 lanes; protected job 1424916 untouched"
+    ]
+  },
+  "remaining_blockers": [
+    "Fresh Decision B (acceptance of this correction) + bounded Decision A required before deployment (Submit producer insert + stage-verify) and before exactly one P1_F11 forward solve (1 CPU/16GB/2h, 0 retries). NOT authorized by FACT34 closure.",
+    "Next operation after closure returns immediately to single P1_F11 forward-solve objective (per FACT34 instruction); no unrelated infrastructure expansion.",
+    "Parent-max physical qualification UNRESOLVED; single-cell solve cannot attribute causality. Detector R3-04 OPEN. Master acceptance NOT_MET. Master goal OPEN."
+  ],
+  "next_operation": "method_c_phase3_forward_propagation (P1_F11_FORWARD_SOLVE_V1, max 1 PBS subject to fresh approval; PLANNED causal status unchanged)",
+  "master_goal_status": "OPEN"
+}

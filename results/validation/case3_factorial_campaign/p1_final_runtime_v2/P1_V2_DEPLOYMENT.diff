@@ -1,0 +1,317 @@
+# P1 V2 deployment diffs (FACT34 zero-PBS PROPOSAL; NOT deployed)
+# Generated deterministically by build_v2_diffs.py
+
+## 1. submit_P1_F11_SOLVE.pbs (B0E0-era 79592F44 -> V2 substituted 1F0C13CA)
+--- a/submit_P1_F11_SOLVE.pbs (79592F4470DEC5980BC30E968E996A7723AA5AE571D95D8A1F17E8C8B7421838)
++++ b/submit_P1_F11_SOLVE.pbs (1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9)
+--- +++ @@ -10,13 +10,22 @@ #PBS -M pr21vyci@mailserver.tu-freiberg.de
+ 
+ set -euo pipefail
+-# iter33 FINAL (P1_F11_FINAL_RUNTIME_PACKAGE_V1): P1-PRIVATE staging root.
++# FACT34 V2 (P1_F11_FINAL_RUNTIME_STAGING_CLOSURE_V2): P1-PRIVATE staging root.
+ # The shared mode1_325_prosp root is Agent1/C06 territory (read-only for P1);
+ # every P1 staged byte for this operation lives under p1_final_runtime/.
+ RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime"
+ mkdir -p "${RUN_DIR}/attempts"
+ cd "${RUN_DIR}"
+ if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
++# FACT34-B04 closure: launch-time executable integrity BEFORE source/execute.
++# job_notifications.sh is verified against its pinned SHA-256 BEFORE sourcing;
++# n2_execution_guard.py is verified BEFORE any python3 invocation of it.
++# A replaced executable cannot be trusted to enforce its own verification, so
++# both checks use inline python3 (not the staged guard/notifications code).
++EXPECTED_NOTIFICATIONS_SHA256="41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11"
++EXPECTED_GUARD_SHA256="C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC"
++python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper(); assert h==sys.argv[2], "job_notifications.sh SHA-256 mismatch (%s != %s); refusing to source" % (h, sys.argv[2])' "${RUN_DIR}/job_notifications.sh" "${EXPECTED_NOTIFICATIONS_SHA256}"
++python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper(); assert h==sys.argv[2], "n2_execution_guard.py SHA-256 mismatch (%s != %s); refusing to execute" % (h, sys.argv[2])' "${RUN_DIR}/n2_execution_guard.py" "${EXPECTED_GUARD_SHA256}"
+ export JOB_NAME="P1_F11_SOLVE"
+ export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+ source "${RUN_DIR}/job_notifications.sh"
+@@ -36,9 +45,9 @@ cp -p "${RUN_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp"
+ cp -p "${RUN_DIR}/f42_mixed_uel.for" "${ATTEMPT_DIR}/f42_mixed_uel.for"
+ cd "${ATTEMPT_DIR}"
+-# Runtime binding consumption (iter33 FINAL; fail-closed BEFORE Abaqus launch):
++# Runtime binding consumption (FACT34 V2; fail-closed BEFORE Abaqus launch):
+ #  0) Authenticated manifest anchor: staged solve-manifest bytes must hash to the
+-#     FINAL manifest SHA-256 pinned below (trusted, from the approved package).
++#     V2 manifest SHA-256 pinned below (trusted, from the approved package).
+ #     The expected solve reservation is derived from that PINNED hash, never
+ #     from staged bytes alone (closes the mutually-consistent-staging hole).
+ #  1) Consume engine-deployed P1_F11_SOLVE_BINDING.json (unique per-operation
+@@ -50,19 +59,19 @@ #     expectation) before the watchdog can invoke the solver.
+ # Any failure aborts via set -e / rc45 before Abaqus. Detector: notification trap
+ # only (observation-only; no detector invocation).
+-EXPECTED_SOLVE_MANIFEST_SHA256="B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3"
++EXPECTED_SOLVE_MANIFEST_SHA256="C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0"
+ EXPECTED_DC_MANIFEST_SHA256="5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14"
+ EXPECTED_DC_RESERVATION_ID="RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC"
+ EXPECTED_DC_PBS_JOB_ID="1428701.mmaster02"
+ EXPECTED_DC_RECEIPT_SHA256="50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6"
+ EXPECTED_INP_SHA256="13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18"
+ EXPECTED_UEL_SHA256="CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+-SOLVE_MANIFEST="${RUN_DIR}/P1_F11_SOLVE_AUTHORIZATION_FINAL.json"
++SOLVE_MANIFEST="${RUN_DIR}/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json"
+ SOLVE_BINDING="${RUN_DIR}/P1_F11_SOLVE_BINDING.json"
+ DC_RECEIPT="${RUN_DIR}/N2_DATACHECK_RECEIPT_P1_F11.json"
+ SOLVE_MANIFEST_SHA256="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper())' "${SOLVE_MANIFEST}")"
+ if [[ "${SOLVE_MANIFEST_SHA256}" != "${EXPECTED_SOLVE_MANIFEST_SHA256}" ]]; then
+-    echo "FATAL: staged solve manifest SHA-256 ${SOLVE_MANIFEST_SHA256} != pinned FINAL ${EXPECTED_SOLVE_MANIFEST_SHA256}; refusing launch" >&2
++    echo "FATAL: staged solve manifest SHA-256 ${SOLVE_MANIFEST_SHA256} != pinned V2 ${EXPECTED_SOLVE_MANIFEST_SHA256}; refusing launch" >&2
+     exit 46
+ fi
+ EXPECTED_SOLVE_RESERVATION_ID="RES-M1C3-N2-${EXPECTED_SOLVE_MANIFEST_SHA256:0:12}-P1_F11_SOLVE"
+
+## 2. P1 stage-verify (V1 proposed 7FE6BF93 -> V2 proposed; see P1_V2_STAGE_VERIFY.ps1.proposed)
+--- a/P1_FINAL_STAGE_VERIFY.ps1.proposed (7FE6BF93573F600ECC2FCF4A047AAFA343862DA004475405FAEB5560EA9F863C)
++++ b/P1_V2_STAGE_VERIFY.ps1.proposed (1416B29450435DD6CE1F22F7D4234DB0D3071B9B3223EBBA84CDF4E3E9988F3F)
+--- +++ @@ -1,46 +1,115 @@-# PROPOSED atomic stage-verify pattern for the P1 FINAL submission
+-# (iter33 zero-PBS proposal only; NEVER executed in this operation; runs only
+-# under a future Decision A at submission time, before qsub).
+-# Semantics: upload each FINAL file to a staging tmp name inside the P1-PRIVATE
+-# remote root, SHA-256-verify against the FINAL manifest files{}, atomically
+-# rename into place, re-verify, and only then qsub. Any mismatch aborts before
+-# qsub (no PBS consumed). The PBS template->substituted derivation is checked
+-# explicitly (manifest pins template sha; staged PBS must equal template with
+-# __FINAL_MANIFEST_SHA256__ replaced by the FINAL manifest sha).
++# P1 V2 atomic stage-verify transaction (FACT34 closure; proposal until deployed).
++# Runs ONLY under a future Decision A at submission time, before qsub, fused into
++# the real admission path (see Invoke-Mode1Execution.ps1 V2 hook). NEVER executed
++# in this zero-PBS correction operation.
++#
++# FACT34 corrections implemented here:
++#  B01 two explicit branches: (T) template validation against manifest files{}
++#      template hash; (S) substituted-PBS derivation + staging against the
++#      independently established substituted hash. No single-loop equality.
++#  B02 derivation check is EXECUTED (Invoke-GuardedSsh call + exit-code gate)
++#      using the actual PBS template bytes, authenticated V2 manifest hash and
++#      substituted-PBS hash. Zero/multiple placeholders abort.
++#  B03 prerequisites staged+verified explicitly: V2 authorization manifest itself,
++#      reconstructed DC receipt, private-root P1_F11_DC.dat. Preflight reads
++#      RUN/P1_F11_DC.dat (preflight L230 dat_file=RUN/job['datacheck']) so the
++#      private-root copy satisfies the generic preflight PASS branch; DC attempt
++#      artifacts are READ in place by guard verify-solve-precondition (no writes
++#      to the shared root).
++# Every failure aborts BEFORE qsub (no PBS consumed). Atomicity: upload to
++# <name>.tmp.stage-<pid> in the private root, SHA-256 verify, rename into place,
++# re-verify. Post-rename verification failure aborts the whole transaction.
+ [CmdletBinding()]
+ param(
+   [Parameter(Mandatory)][string]$RunDir = '/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime',
+-  [Parameter(Mandatory)][string]$ManifestPath = 'models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/P1_F11_SOLVE_AUTHORIZATION_FINAL.json'
++  [Parameter(Mandatory)][string]$ManifestPath = 'models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime_v2/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json',
++  [Parameter(Mandatory)][string]$TemplatePath = 'results/validation/case3_factorial_campaign/p1_final_runtime_v2/submit_P1_F11_SOLVE_V2_TEMPLATE.pbs',
++  [Parameter(Mandatory)][string]$SubstitutedPbsSha256,
++  [switch]$SkipQsub
+ )
+ $ErrorActionPreference = 'Stop'
+ $repo = 'D:\Master thesis\Adaptive remeshing'
+ $manifestFull = Join-Path $repo $ManifestPath
+ $batch = Get-Content $manifestFull -Raw | ConvertFrom-Json
+ if ($batch.remote_run_dir -cne $RunDir) { throw "remote_run_dir mismatch: $($batch.remote_run_dir) != $RunDir" }
+-$finalManifestSha = (Get-FileHash $manifestFull -Algorithm SHA256).Hash.ToUpperInvariant()
++$v2ManifestSha = (Get-FileHash $manifestFull -Algorithm SHA256).Hash.ToUpperInvariant()
+ $jobDir = Split-Path -Parent $manifestFull
++$stageSuffix = ".tmp.stage-$PID"
++
++function Invoke-Remote([string]$Cmd) {
++  $out = & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $Cmd
++  if ($LASTEXITCODE -ne 0) { throw "Remote command failed (rc=$LASTEXITCODE): $Cmd :: $out" }
++  return $out
++}
++function Invoke-Upload([string]$Local, [string]$RemoteTmp) {
++  $out = & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile $Local -RemotePath $RemoteTmp
++  if ($LASTEXITCODE -ne 0) { throw "Upload failed: $Local -> $RemoteTmp :: $out" }
++}
++function Assert-RemoteHash([string]$RemotePath, [string]$Expected, [string]$Label) {
++  $cmd = "python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\"rb\").read()).hexdigest().upper(); assert h==sys.argv[2], \"hash mismatch\"; print(h)' $RemotePath $Expected"
++  $null = Invoke-Remote $cmd
++  Write-Output "VERIFIED: $Label $Expected"
++}
++function Stage-Atomic([string]$LocalName, [string]$ExpectedSha, [string]$RemoteName) {
++  $local = Join-Path $jobDir $LocalName
++  if (-not (Test-Path -LiteralPath $local)) { throw "Missing local staged file: $LocalName" }
++  $localSha = (Get-FileHash $local -Algorithm SHA256).Hash.ToUpperInvariant()
++  if ($localSha -cne $ExpectedSha) { throw "Local hash mismatch before upload: $LocalName ($localSha != $ExpectedSha)" }
++  $tmpRemote = "$RunDir/$RemoteName$stageSuffix"
++  Invoke-Upload $local $tmpRemote
++  Assert-RemoteHash $tmpRemote $ExpectedSha "STAGE-PRE-RENAME $RemoteName"
++  $null = Invoke-Remote "mv $tmpRemote $RunDir/$RemoteName"
++  Assert-RemoteHash "$RunDir/$RemoteName" $ExpectedSha "STAGE-POST-RENAME $RemoteName"
++  Write-Output "STAGED-VERIFIED: $RemoteName $ExpectedSha"
++}
++
++# ---- B03 prerequisites FIRST (manifest, receipt, private DAT) ----
++# V2 authorization manifest itself (authenticates every other staged byte).
++Stage-Atomic 'P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json' $v2ManifestSha 'P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json'
++# Reconstructed DC receipt (pinned in manifest predecessor block + PBS).
++Stage-Atomic 'N2_DATACHECK_RECEIPT_P1_F11.json' $batch.predecessor_datacheck.receipt_sha256.ToUpperInvariant() 'N2_DATACHECK_RECEIPT_P1_F11.json'
++# Private-root P1_F11_DC.dat (generic preflight reads RUN/P1_F11_DC.dat at L230).
++Stage-Atomic 'P1_F11_DC.dat' $batch.predecessor_datacheck.dat_sha256.ToUpperInvariant() 'P1_F11_DC.dat'
++
++# ---- Branch T: template validation (all non-PBS files{} entries) ----
+ foreach ($prop in $batch.files.PSObject.Properties) {
+-  $name = $prop.Name; $expected = $prop.Value.ToUpperInvariant()
+-  $local = Join-Path $jobDir $name
+-  if (-not (Test-Path -LiteralPath $local)) { throw "Missing local staged file: $name" }
+-  $localSha = (Get-FileHash $local -Algorithm SHA256).Hash.ToUpperInvariant()
+-  if ($localSha -cne $expected) { throw "Local hash mismatch before upload: $name ($localSha != $expected)" }
+-  $tmpRemote = "$RunDir/$name.tmp.stage"
+-  & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile $local -RemotePath $tmpRemote
+-  if ($LASTEXITCODE -ne 0) { throw "Upload failed: $name" }
+-  $verifyStage = "python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\"rb\").read()).hexdigest().upper(); assert h==sys.argv[2], \"stage hash mismatch\"; print(h)' $tmpRemote $expected"
+-  $v1 = & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $verifyStage
+-  if ($LASTEXITCODE -ne 0) { throw "Stage-verify FAILED (pre-rename): $name" }
+-  $mv = "mv $tmpRemote $RunDir/$name"
+-  & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $mv
+-  if ($LASTEXITCODE -ne 0) { throw "Atomic rename failed: $name" }
+-  $verifyFinal = "python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\"rb\").read()).hexdigest().upper(); assert h==sys.argv[2], \"final hash mismatch\"; print(h)' $RunDir/$name $expected"
+-  $v2 = & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $verifyFinal
+-  if ($LASTEXITCODE -ne 0) { throw "Stage-verify FAILED (post-rename): $name" }
+-  Write-Output "STAGED-VERIFIED: $name $expected"
++  if ($prop.Name -eq 'submit_P1_F11_SOLVE.pbs') { continue }  # handled in Branch S
++  Stage-Atomic $prop.Name $prop.Value.ToUpperInvariant() $prop.Name
+ }
+-# PBS template->substituted derivation check + harvested DC .dat prerequisite
+-$tmplRemote = "$RunDir/submit_P1_F11_SOLVE.pbs"
+-$deriv = "python3 -c 'import hashlib,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(); s=t.replace(\"__FINAL_MANIFEST_SHA256__\", sys.argv[2]); assert hashlib.sha256(s.encode()).hexdigest().upper()==sys.argv[3], \"PBS derivation mismatch\"; print(\"PBS-DERIVATION-OK\")' $RunDir/P1_F11_DC.dat $finalManifestSha $($batch.files.'submit_P1_F11_SOLVE.pbs'.ToUpperInvariant())"
+-# (executor supplies template sha from manifest files{}; see package record for exact values)
+-Write-Output "STAGE-VERIFY COMPLETE (proposal; qsub still requires Decision A + engine producer deployment)"
++
++# ---- Branch S: substituted-PBS derivation (B01+B02, EXECUTED) ----
++$templateLocal = Join-Path $repo $TemplatePath
++$templateShaExpected = $batch.files.'submit_P1_F11_SOLVE.pbs'.ToUpperInvariant()
++$templateShaActual = (Get-FileHash $templateLocal -Algorithm SHA256).Hash.ToUpperInvariant()
++if ($templateShaActual -cne $templateShaExpected) { throw "PBS template hash mismatch: $templateShaActual != $templateShaExpected" }
++# Derive substituted bytes locally; require EXACTLY ONE placeholder.
++$templateText = [IO.File]::ReadAllText($templateLocal)
++$placeholderCount = ([regex]::Matches($templateText, [regex]::Escape('__FINAL_MANIFEST_SHA256__'))).Count
++if ($placeholderCount -ne 1) { throw "PBS placeholder count $placeholderCount != 1 (refusing derivation)" }
++$substitutedText = $templateText.Replace('__FINAL_MANIFEST_SHA256__', $v2ManifestSha)
++$substitutedShaLocal = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($substitutedText))).ToUpperInvariant()
++if ($substitutedShaLocal -cne $SubstitutedPbsSha256.ToUpperInvariant()) { throw "Substituted PBS hash mismatch: $substitutedShaLocal != $SubstitutedPbsSha256" }
++# Stage template remotely, EXECUTE derivation remotely, verify substituted hash.
++$tmplRemoteTmp = "$RunDir/submit_P1_F11_SOLVE.pbs.template$stageSuffix"
++$tmplRemote = "$RunDir/submit_P1_F11_SOLVE.pbs.template"
++Invoke-Upload $templateLocal $tmplRemoteTmp
++Assert-RemoteHash $tmplRemoteTmp $templateShaExpected "PBS-TEMPLATE-STAGE"
++$null = Invoke-Remote "mv $tmplRemoteTmp $tmplRemote"
++Assert-RemoteHash $tmplRemote $templateShaExpected "PBS-TEMPLATE-FINAL"
++$derivCmd = "python3 -c 'import hashlib,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(encoding=\"utf-8\"); n=t.count(\"__FINAL_MANIFEST_SHA256__\"); assert n==1, \"placeholder count %d\" % n; s=t.replace(\"__FINAL_MANIFEST_SHA256__\", sys.argv[2]); assert hashlib.sha256(s.encode(\"utf-8\")).hexdigest().upper()==sys.argv[3], \"PBS derivation mismatch\"; print(\"PBS-DERIVATION-OK\")' $tmplRemote $v2ManifestSha $SubstitutedPbsSha256"
++$derivOut = Invoke-Remote $derivCmd
++if (($derivOut | Out-String) -notmatch 'PBS-DERIVATION-OK') { throw "PBS derivation check did not confirm OK: $derivOut" }
++Write-Output "PBS-DERIVATION-VERIFIED: template $templateShaExpected -> substituted $SubstitutedPbsSha256 (manifest $v2ManifestSha)"
++# Stage substituted PBS atomically (local derivation file in jobdir staging copy).
++$subLocal = Join-Path $jobDir '.submit_P1_F11_SOLVE.substituted.pbs'
++[IO.File]::WriteAllText($subLocal, $substitutedText, [Text.UTF8Encoding]::new($false))
++try {
++  $subTmp = "$RunDir/submit_P1_F11_SOLVE.pbs$stageSuffix"
++  Invoke-Upload $subLocal $subTmp
++  Assert-RemoteHash $subTmp $SubstitutedPbsSha256.ToUpperInvariant() "PBS-SUBSTITUTED-STAGE"
++  $null = Invoke-Remote "mv $subTmp $RunDir/submit_P1_F11_SOLVE.pbs"
++  Assert-RemoteHash "$RunDir/submit_P1_F11_SOLVE.pbs" $SubstitutedPbsSha256.ToUpperInvariant() "PBS-SUBSTITUTED-FINAL"
++} finally {
++  if (Test-Path -LiteralPath $subLocal) { Remove-Item -LiteralPath $subLocal -Force }
++}
++Write-Output "STAGE-VERIFY COMPLETE (V2 transaction; qsub only via qualified entrypoint under Decision A)"
+
+## 3. Submit-Mode1Batch.ps1 producer (deployed 90BDB249 -> V2 proposed insert)
+# See Submit-Mode1Batch_V2.ps1.proposed for exact insert text (gated final_runtime_package_v2=true).
+# deployed SHA-256 90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144 (must remain until Decision A deployment)
+
+## 4. Solve manifest (B0E0B33F -> C0FA67C6; B0E0 preserved byte-identical)
+--- a/P1_F11_SOLVE_AUTHORIZATION_FINAL.json (B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3)
++++ b/P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json (C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0)
+--- +++ @@ -1,4 +1,4 @@ {
+-  "batch_name": "M1_C3_P1_F11_SOLVE_FINAL_BATCH",
++  "batch_name": "M1_C3_P1_F11_SOLVE_FINAL_V2_BATCH",
+   "campaign_id": "CASE3_FACTORIAL_P1_F11",
+   "adapter": "mode1-qualified-batch-v2",
+@@ -6,5 +6,5 @@   "scientific_scope": "MODE1",
+   "technical_stage": "CASE3_METHOD_C_N2",
+-  "execution_boundary_classification": "BOUNDED_P1_F11_SOLVE_FINAL",
++  "execution_boundary_classification": "BOUNDED_P1_F11_SOLVE_FINAL_V2",
+   "automatic_retry": false,
+   "max_submissions": 1,
+@@ -15,5 +15,5 @@     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+     "n2_execution_guard.py": "c2365186f9b4bc5957778b31aeb92bb5a15760ae2c19df29603499fafb6e47bc",
+-    "submit_P1_F11_SOLVE.pbs": "d5c22412a7b3a246bb308a668a3e219a6f53c368c0c1c36f6caadc08c0f473d4"
++    "submit_P1_F11_SOLVE.pbs": "bd25e6ccba56a328f2b5756a4644801f173a7e495e43f9ac43975e497eaf660d"
+   },
+   "jobs": [
+@@ -96,5 +96,5 @@   "runtime_binding": {
+     "binding_file": "P1_F11_SOLVE_BINDING.json (per-operation unique filename in remote_run_dir /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime; deployed by entrypoint producer)",
+-    "producer": "Submit-Mode1Batch.ps1 FINAL generic-v2 SOLVE branch gated on final_runtime_package=true reading predecessor_datacheck (PROPOSED Submit-Mode1Batch_FINAL.ps1.proposed; NOT deployed at finalization)",
++    "producer": "Submit-Mode1Batch.ps1 V2 generic-v2 SOLVE branch gated on final_runtime_package_v2=true reading predecessor_datacheck (PROPOSED insert in p1_final_runtime_v2/; NOT deployed); binding to P1_F11_SOLVE_BINDING.json atomically pre-qsub AFTER stage-verify transaction",
+     "consumer": "submit_P1_F11_SOLVE.pbs (FINAL): (0) authenticated anchor - staged manifest bytes must hash to EXPECTED_SOLVE_MANIFEST_SHA256 pinned in PBS (exit 46 else); expected solve reservation derived from PINNED hash; (1) inline binding asserts; (2) DC receipt pin + guard verify-solve-precondition; (3) guard run-watchdog --mandatory-binding (unconditional pre-launch verification, rc45 fail-closed) before solver. Any failure aborts before Abaqus.",
+     "solve_reservation_derivation": "RES-M1C3-N2-<first12 of FINAL solve manifest SHA256 upper>-P1_F11_SOLVE (gate reserve formula)",
+@@ -102,34 +102,34 @@   },
+   "staging_prerequisites": [
+-    "Stage byte-identical into PRIVATE root /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime/: P1_F11_SOLVE_AUTHORIZATION_FINAL.json, N2_DATACHECK_RECEIPT_P1_F11.json, PK_METHOD_C_CASE3_P1_F11.inp, f42_mixed_uel.for, job_notifications.sh, n2_execution_guard.py, submit_P1_F11_SOLVE.pbs (atomic stage-verify: upload tmp -> SHA-256 vs manifest files{} -> rename -> re-verify -> qsub)",
+-    "Stage harvested P1_F11_DC.dat (12358124CC622A31C478F813B77F091153448D1D1538CC741CED2E6DE6FD1C00) as ${RUN_DIR}/P1_F11_DC.dat inside private root only (generic preflight PASS prerequisite)",
+-    "DC attempt artifacts READ from shared-root attempts/p1_f11_dc_1428701.mmaster02/ (dat/msg/stdout/exec_record/inp/uel) for guard receipt rehash; FINAL writes nothing under shared root",
+-    "Producer patch deployed (FINAL generic-v2 SOLVE binding to P1_F11_SOLVE_BINDING.json) OR binding file deployed by qualified equivalent before qsub; FINAL PBS fails closed (rc45/46) if absent/tampered",
+-    "Never stage P1 FINAL and C06/Agent1 operations concurrently into the shared root; private-root staging is unaffected by shared-root activity"
++    "Stage byte-identical into PRIVATE root /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime/ via P1_V2_STAGE_VERIFY transaction: V2 manifest, receipt, private P1_F11_DC.dat, all non-PBS files{} (Branch T), template + substituted PBS (Branch S derivation)",
++    "DC attempt artifacts READ from shared-root attempts/p1_f11_dc_1428701.mmaster02/ for guard rehash; FINAL writes nothing under shared root",
++    "Producer patch deployed (V2 SOLVE binding) AFTER successful stage-verify, immediately before qsub; PBS launch checks guard+notifications hashes before source/execute (FACT34-B04)",
++    "Never stage P1 FINAL V2 and C06/Agent1 concurrently into shared root; private-root staging unaffected"
+   ],
+   "submission_authorized": false,
+   "datacheck_authorized": false,
+   "solve_authorized": false,
+-  "activation": "FINAL immutable P1_F11 SOLVE manifest regenerated under bridge iter33 zero-PBS finalization P1_F11_FINAL_RUNTIME_PACKAGE_V1 (HND-C22R-FACT33-20261214-001), resolving FACT33-B01 guard-hash conflict (supersedes 5F0B4429; guard C2365186 hardened from 3E4F1718 proposal). Bound to genuine PASS datacheck 1428701.mmaster02 (V3 manifest 5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14; deck 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18; UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6; reconstructed receipt 50047BAD...). Submission requires fresh Decision A; do NOT submit under iter32/iter33. Once-only; 0 retries. detector_mode OBSERVATION_ONLY.",
+-  "review_correlation_id": "HND-C22R-FACT33-20261214-001",
+-  "final_runtime_package": true,
+-  "supersedes_manifest_sha256": "5f0b4429b789b67bc08867d4ef9678fa0114d9a3b159598daa3cb82e7263ef51",
++  "activation": "V2 immutable P1_F11 SOLVE manifest regenerated under FACT34 zero-PBS correction P1_F11_FINAL_RUNTIME_STAGING_CLOSURE_V2 (HND-C22R-FACT34-20261214-001 REJECT closure, B01-B05). Supersedes B0E0B33F (preserved byte-for-byte, never submitted). Bound to genuine PASS datacheck 1428701.mmaster02 (V3 5D83B37B; deck 13750172; UEL CE8D5EDC; receipt 50047BAD). Submission requires fresh Decision A; do NOT submit under FACT33/FACT34. Once-only; 0 retries; detector OBSERVATION_ONLY.",
++  "review_correlation_id": "HND-C22R-FACT34-20261214-001",
++  "final_runtime_package": false,
++  "supersedes_manifest_sha256": "b0e0b33fa7289c105eb46418db51822a6cb42f574c8fd6830e003dfb459433c3",
+   "supersession": {
+-    "reason": "iter33 FACT33-B01: 5F0B4429 manifest pinned deployed guard E862C18E while deployment replaces it; FINAL regenerates all affected hashes with guard C2365186 (hardened 3E4F1718). Deck 13750172 + UEL CE8D5EDC unchanged.",
+-    "predecessor_manifest": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_SOLVE_AUTHORIZATION.json",
+-    "predecessor_manifest_sha256": "5F0B4429B789B67BC08867D4EF9678FA0114D9A3B159598DAA3CB82E7263EF51",
+-    "old_guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+-    "proposal_guard_sha256": "3E4F17188B485C0F4B290D05992CAAF2F88CA3D72426B291B388ADBB61EC694F",
++    "reason": "FACT34 B01-B05: B0E0B33F staging/derivation/integration defects. V2 adds PBS-side guard+notifications verification (old PBS sourced before checking), two-branch stage-verify, prerequisite staging, real-entrypoint integration. Deck/UEL/DC/thresholds unchanged.",
++    "predecessor_manifest": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/P1_F11_SOLVE_AUTHORIZATION_FINAL.json",
++    "predecessor_manifest_sha256": "B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3",
++    "old_guard_sha256": "C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC",
+     "final_guard_sha256": "C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC",
+-    "old_pbs_sha256": "093341c8160b7174acce96aa3e1b03aadff83b72d2422015901129f5daddbf89",
++    "old_pbs_sha256": "79592F4470DEC5980BC30E968E996A7723AA5AE571D95D8A1F17E8C8B7421838",
++    "old_pbs_template_sha256": "D5C22412A7B3A246BB308A668A3E219A6F53C368C0C1C36F6CAADC08C0F473D4",
++    "v2_pbs_template_sha256": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+     "preserved_untouched": [
+-      "P1_F11_DC_AUTHORIZATION*.json (V1/V2/V3)",
+-      "P1_F11_SOLVE_AUTHORIZATION.json (5F0B4429)",
+-      "prep_p1_f11/n2_execution_guard.py (E862C18E)",
+-      "prep_p1_f11/submit_P1_F11_DC.pbs",
+-      "prep_p1_f11/submit_P1_F11_SOLVE.pbs (093341C8)",
++      "B0E0B33F manifest + 79592F44 PBS (final_runtime/)",
++      "5F0B4429 manifest",
++      "V1/V2/V3 DC authorizations",
++      "prep guard E862C18E",
+       "deck 13750172",
+       "UEL CE8D5EDC",
+-      "reconstructed receipt 50047BAD"
++      "receipt 50047BAD",
++      "DC 1428701 evidence"
+     ]
+   },
+@@ -146,10 +146,12 @@     ],
+     "preflight_dat_prerequisite": "Stage harvested P1_F11_DC.dat (12358124...) as ${RUN_DIR}/P1_F11_DC.dat inside private root only (hash-verified at stage-verify). Generic preflight PASS branch (preflight L247-L252) then reads the private copy.",
+-    "dc_artifact_paths_note": "Reconstructed receipt carries shared-root remote execution paths (attempts/p1_f11_dc_1428701.mmaster02/* under mode1_325_prosp). Those DC attempt artifacts are READ-ONLY for FINAL (never written); verify-solve-precondition rehashes them in place. FINAL never writes to the shared root."
++    "dc_artifact_paths_note": "Reconstructed receipt carries shared-root remote execution paths (attempts/p1_f11_dc_1428701.mmaster02/* under mode1_325_prosp). Those DC attempt artifacts are READ-ONLY for FINAL (never written); verify-solve-precondition rehashes them in place. FINAL never writes to the shared root.",
++    "v2_transaction": "P1_V2_STAGE_VERIFY.ps1.proposed: B03 prerequisites (V2 manifest, receipt, private DAT) staged first; Branch T validates non-PBS files{}; Branch S executes template->substituted derivation (exactly one placeholder, remote derivation assert) then atomically stages substituted PBS. Fused into Invoke-Mode1Execution.ps1 V2 hook before Submit-Mode1Batch qsub (FACT34-B05); see p1_final_runtime_v2 integration record."
+   },
+   "pbs_manifest_anchor_convention": {
+     "problem": "mutual hash pinning (manifest pins PBS sha; PBS pins manifest sha) has no fixed point in general",
+-    "final_convention": "manifest files{} pins the PBS TEMPLATE sha (placeholder __FINAL_MANIFEST_SHA256__ unsubstituted); staged FINAL PBS carries the FINAL manifest sha substituted. Gate validate_manifest therefore passes on the template-form jobdir PBS and FAILS on the substituted PBS by design; the package record must state this explicitly and the executor must stage the substituted PBS + template-hash manifest pair (stage-verify checks template->substituted derivation, not naive equality)",
+-    "gate_note": "validate_manifest PASS on template-form PBS (see test gate section); substituted-PBS candidate-hash mismatch is EXPECTED and must not be 'fixed' by editing files{}"
+-  }
++    "v2_convention": "manifest files{} pins the PBS TEMPLATE sha (placeholder __FINAL_MANIFEST_SHA256__ unsubstituted); staged FINAL PBS carries the V2 manifest sha substituted. Gate validate_manifest passes on template-form jobdir PBS and FAILS on substituted PBS by design; stage-verify Branch S checks template->substituted derivation explicitly (FACT34-B01/B02).",
++    "gate_note": "validate_manifest PASS on template-form PBS only; substituted mismatch EXPECTED, never 'fixed' in files{}"
++  },
++  "final_runtime_package_v2": true
+ }

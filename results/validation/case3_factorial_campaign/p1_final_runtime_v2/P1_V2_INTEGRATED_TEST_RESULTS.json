@@ -1,0 +1,310 @@
+{
+  "record": "P1_V2_INTEGRATED_TESTS (FACT34 closure, ZERO PBS/SSH)",
+  "pbs_consumed": 0,
+  "ssh_contacted": false,
+  "started_utc": "2026-12-14T20:37:55Z",
+  "identities": {
+    "v2_manifest": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+    "v2_reservation": "RES-M1C3-N2-C0FA67C60757-P1_F11_SOLVE",
+    "template_recomputed": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+    "template_in_ids": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+    "substituted": "1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9",
+    "b0e0_preserved": "B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3",
+    "b0e0_pbs_preserved": "79592F4470DEC5980BC30E968E996A7723AA5AE571D95D8A1F17E8C8B7421838"
+  },
+  "gate_template_form": {
+    "ok": false,
+    "error": "Manifest outside Mode-I models"
+  },
+  "gate_substituted_form": {
+    "ok": false,
+    "error": "Manifest outside Mode-I models",
+    "expected_by_design": false
+  },
+  "cases": {
+    "genuine_chain": {
+      "label": "genuine",
+      "stage_verify": "PASS",
+      "info": {
+        "man_sha": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+        "tmpl_sha": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+        "sub_sha": "1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9"
+      },
+      "b04_guard_ok": true,
+      "b04_notifications_ok": true,
+      "predecessor_authorized": true,
+      "rc": 0,
+      "sentinel": 1,
+      "qsub": "9999991.mmaster02",
+      "qsub_calls_mock": 1
+    },
+    "wrong_template_hash": {
+      "label": "wtmpl",
+      "stage_verify": "REJECT",
+      "error": "PBS template hash mismatch: EDE32637C069052BC86827FB917C0941DB632EA45126F63855898345EE468035 != bd25e6ccba56a328f2b5756a4644801f173a7e495e43f9ac43975e497eaf660d",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "zero_placeholder": {
+      "label": "zeropl",
+      "stage_verify": "REJECT",
+      "error": "placeholder count 0 != 1 (refusing derivation)",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "multi_placeholder": {
+      "label": "multipl",
+      "stage_verify": "REJECT",
+      "error": "placeholder count 2 != 1 (refusing derivation)",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "wrong_substituted_hash": {
+      "label": "wsub",
+      "stage_verify": "REJECT",
+      "error": "Substituted PBS hash mismatch: 1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9 != 0000000000000000000000000000000000000000000000000000000000000000",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "missing_manifest_prereq": {
+      "label": "missman",
+      "stage_verify": "REJECT",
+      "error": "Missing local staged file: P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "tampered_manifest_local": {
+      "label": "tampman",
+      "stage_verify": "REJECT",
+      "error": "Local hash mismatch before upload: P1_F11_SOLVE_AUTHORIZATION_FINAL_V2.json (E2FAC53342597960643F870BEF5C8A652EA0059F552C745224E59A2CEC495050 != C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0)",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "missing_receipt": {
+      "label": "missrcpt",
+      "stage_verify": "REJECT",
+      "error": "Missing local staged file: N2_DATACHECK_RECEIPT_P1_F11.json",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "missing_dat": {
+      "label": "missdat",
+      "stage_verify": "REJECT",
+      "error": "Missing local staged file: P1_F11_DC.dat",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "tampered_dat_upload": {
+      "label": "tampdat",
+      "stage_verify": "REJECT",
+      "error": "STAGE-PRE-RENAME hash mismatch: P1_F11_DC.dat",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "guard_replacement_b04": {
+      "label": "guardrep",
+      "stage_verify": "PASS",
+      "info": {
+        "man_sha": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+        "tmpl_sha": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+        "sub_sha": "1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9"
+      },
+      "b04_guard_check": "TAMPERED_INJECTED",
+      "b04_guard_ok": false,
+      "b04_notifications_ok": true,
+      "launch": "BLOCKED_B04",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "failed_upload": {
+      "label": "failupl",
+      "stage_verify": "REJECT",
+      "error": "mock upload failure (injected)",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "failed_rename": {
+      "label": "failren",
+      "stage_verify": "REJECT",
+      "error": "mock rename failure (injected)",
+      "qsub": 0,
+      "sentinel": 0
+    },
+    "missing_binding": {
+      "label": "missbind",
+      "stage_verify": "PASS",
+      "info": {
+        "man_sha": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+        "tmpl_sha": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+        "sub_sha": "1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9"
+      },
+      "b04_guard_ok": true,
+      "b04_notifications_ok": true,
+      "predecessor_authorized": true,
+      "rc": 45,
+      "sentinel": 0,
+      "qsub": 0,
+      "qsub_calls_mock": 0
+    },
+    "inconsistent_binding": {
+      "label": "badbind",
+      "stage_verify": "PASS",
+      "info": {
+        "man_sha": "C0FA67C607577104EF401C67A2ED943BC05B2C8BB726CB256498C7BC8D27B1F0",
+        "tmpl_sha": "BD25E6CCBA56A328F2B5756A4644801F173A7E495E43F9AC43975E497EAF660D",
+        "sub_sha": "1F0C13CAEBE05FB2420FAC5E76256A1FD9614436DC956B61E5CC6782000206A9"
+      },
+      "b04_guard_ok": true,
+      "b04_notifications_ok": true,
+      "predecessor_authorized": true,
+      "rc": 45,
+      "sentinel": 0,
+      "qsub": 0,
+      "qsub_calls_mock": 0
+    },
+    "notifications_replacement_b04": {
+      "label": "notifrep",
+      "stage_verify": "REJECT",
+      "error": "STAGE-PRE-RENAME hash mismatch: job_notifications.sh",
+      "qsub": 0,
+      "sentinel": 0
+    }
+  },
+  "expectation_checks": [
+    {
+      "case": "genuine_chain",
+      "expect_qsub": 1,
+      "expect_sentinel": 1,
+      "got_qsub": 1,
+      "got_sentinel": 1,
+      "pass": true
+    },
+    {
+      "case": "wrong_template_hash",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "zero_placeholder",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "multi_placeholder",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "wrong_substituted_hash",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "missing_manifest_prereq",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "tampered_manifest_local",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "missing_receipt",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "missing_dat",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "tampered_dat_upload",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "guard_replacement_b04",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "failed_upload",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "failed_rename",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "missing_binding",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "inconsistent_binding",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    },
+    {
+      "case": "notifications_replacement_b04",
+      "expect_qsub": 0,
+      "expect_sentinel": 0,
+      "got_qsub": 0,
+      "got_sentinel": 0,
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "prior_mandatory_omission_reject": {
+    "authorized": false,
+    "pass": true
+  },
+  "pass": true,
+  "temp_cleanup": true
+}
