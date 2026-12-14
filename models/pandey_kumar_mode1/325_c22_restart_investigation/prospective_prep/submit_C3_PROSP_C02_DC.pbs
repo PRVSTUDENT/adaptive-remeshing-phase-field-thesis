@@ -30,7 +30,7 @@ command -v ifort
 ATTEMPT_ID="c3prosp_c02_dc_${PBS_JOBID:-manual}"
 ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
 mkdir -p "${ATTEMPT_DIR}"
-cp -p "${RUN_DIR}/PK_METHOD_C_CASE3_PROSPECTIVE_C2.inp" "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_CYCLE2.inp"
+cp -p "${RUN_DIR}/PK_METHOD_C_CASE3_CYCLE2.inp" "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_CYCLE2.inp"
 cp -p "${RUN_DIR}/f42_mixed_uel.for" "${ATTEMPT_DIR}/f42_mixed_uel.for"
 cd "${ATTEMPT_DIR}"
 python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/C3_PROSP_C02_DC_stdout.log" --sta-path "${ATTEMPT_DIR}/C3_PROSP_C02_DC.sta" --inactivity-s 3600 --wall-s 3300 --exec-record "${ATTEMPT_DIR}/C3_PROSP_C02_DC_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "RES-C3PROSP-C02-DC-325" -- abaqus job=C3_PROSP_C02_DC input="PK_METHOD_C_CASE3_CYCLE2.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" datacheck interactive

@@ -1,0 +1,11 @@
+{
+  "record": "C3-PROSPECTIVE-C02-DATACHECK-BLOCKER",
+  "executor_model": "muse-ember-1.1",
+  "classification": "PRE_EXECUTION_BLOCKED (staging filename mismatch; Abaqus never ran; 0 increments)",
+  "pbs_job_id": "1428622.mmaster02",
+  "authorization_consumed": "C3-PROSPECTIVE-C02-DATACHECK-V1 single PBS consumed by defective submission (once-only honored; no silent resubmit)",
+  "root_cause": "PBS script cp expects RUN_DIR/PK_METHOD_C_CASE3_PROSPECTIVE_C2.inp; staging uploaded the manifest-named PK_METHOD_C_CASE3_CYCLE2.inp. cp failed under set -e before Abaqus launch (log: cp: ... Datei oder Verzeichnis nicht gefunden).",
+  "evidence": "Remote log /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_C3_PROSP_C02.log (tail quoted in session transcript); no attempt dir created; exec record absent.",
+  "correction_prepared": "PBS cp source corrected to PK_METHOD_C_CASE3_CYCLE2.inp (manifest name); deck bytes unchanged (d524f2bf). Corrected distinct datacheck requires fresh authorization (requested via bridge).",
+  "accounting": {"pbs_consumed_this_operation": 1, "datachecks_completed": 0, "full_solves": 0, "campaign_pbs_total": 9}
+}
