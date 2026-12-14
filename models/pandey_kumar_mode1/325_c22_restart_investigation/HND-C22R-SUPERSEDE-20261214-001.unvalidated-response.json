@@ -1,0 +1,247 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-SUPERSEDE-20261214-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewer_model": "GPT-6.2",
+  "reviewed_commit": "a2c781f7fdd00141ea664182ee1248a7c24bc186",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "Approve the requested bounded deterministic Cycle 0-2 reproduction preparation and fixed-mesh Case 3 RIKS reference preparation. This approval covers preparation and existing-data investigation only. No numerical execution is authorized. The latest evidence supports prioritizing the independent fixed-mesh reference and earliest adaptive divergence rather than correcting historical Cycle 22 in isolation.",
+  "scientific_findings": {
+    "lineage_reconciliation": {
+      "status": "ACCEPTED_AS_REPORTED_EVIDENCE",
+      "earliest_divergence": "Cycle 2",
+      "local_windows": "Repeated cutbacks and effectively stalled loading near 0.060021 mm during Cycles 2-20, followed by eventual severance near 0.3456 mm.",
+      "historical_HPC": "Continued nominal advancement followed by effective severance near 0.2719 mm.",
+      "interpretation": "The two simulations exhibit different numerical loading and fracture histories. Neither branch can presently be selected as the physically validated reference."
+    },
+    "fixed_mesh_references": [
+      {
+        "job_id": 1424422,
+        "type": "Fixed reference",
+        "elements": 12110,
+        "peak_force_kN": 4.333346,
+        "peak_displacement_mm": 0.056253,
+        "status": "Cutback exhaustion near fracture onset"
+      },
+      {
+        "job_id": 1424426,
+        "type": "One-shot adaptive reference",
+        "elements": 45009,
+        "peak_force_kN": 4.325905,
+        "peak_displacement_mm": 0.055981,
+        "status": "Cutback exhaustion near fracture onset"
+      },
+      {
+        "job_id": 1425269,
+        "type": "Narrow refined fixed reference",
+        "elements": 26431,
+        "peak_force_kN": 4.287774,
+        "terminal_force_kN": 2.444674,
+        "terminal_displacement_mm": 0.058158,
+        "status": "Partial post-peak propagation demonstrated"
+      },
+      {
+        "job_id": 1425098,
+        "type": "Broad highly refined fixed reference",
+        "elements": 146747,
+        "peak_force_kN": 5.134822,
+        "terminal_force_kN": 4.128885,
+        "terminal_displacement_mm": 0.070048,
+        "status": "Cutback exhaustion before void entry; original ODB reportedly purged"
+      }
+    ],
+    "important_interpretations": [
+      "The 12,110-element and 45,009-element references predict almost identical peak loads. However, agreement at crack onset does not establish agreement during propagation.",
+      "The 26,431-element reference progresses substantially further into post-peak softening than the 45,009-element one-shot reference. It is therefore a promising candidate for investigating improved continuation.",
+      "The 146,747-element reference predicts approximately 18.5 percent higher peak force than the smaller references. It cannot automatically be regarded as the mesh-converged truth.",
+      "Increasing the number of elements alone has not resolved the Case 3 convergence difficulty.",
+      "The successful fixed-mesh RIKS precedents in Case 2 and repository Case 5, corresponding to thesis Case 4, justify preparing an analogous Case 3 investigation.",
+      "RIKS success on other geometries does not establish compatibility or successful propagation for Case 3.",
+      "A completed fixed-mesh RIKS simulation would remove intermediate mesh-transfer errors from the comparison, but would still require equilibrium, history, irreversibility and discretization qualification.",
+      "The observed Cycle 2 divergence is an operational discrepancy. Its complete causal mechanism has not yet been established."
+    ]
+  },
+  "approved_preparation": {
+    "operation_A": {
+      "identifier": "C3-DET-C02-PREP",
+      "objective": "Prepare a deterministic reproduction of the earliest adaptive divergence.",
+      "tasks": [
+        "Recover and hash-pin the actual Cycle 0, Cycle 1 and Cycle 2 decks for both historical lineages.",
+        "Pin the frozen UEL, mesh generator, state-transfer implementation, orchestrator revision, Abaqus release, compiler and execution configuration.",
+        "Where an original revision cannot be recovered, record it as MISSING rather than presenting a reconstructed revision as authentic.",
+        "Extract the chronological accepted and rejected increment histories from existing STA, MSG, ODB and orchestration records.",
+        "For RIKS increments, record step, increment, load proportionality factor, arc-length progression, actual reference-point displacement and reaction force.",
+        "Determine precisely why the local orchestrator initiates another remesh after cutback termination.",
+        "Distinguish a valid previously converged increment within a failed job from an unconverged rejected trial state.",
+        "Determine whether the next receiver is initialized from the last accepted donor state or from an inconsistent reconstructed state.",
+        "Audit the receiver hold displacement against the actual accepted donor displacement.",
+        "Audit whether fracture energy, damage and history evolve during repeated nominally fixed-load remeshing.",
+        "Separate the effects of solver version, load-control settings, orchestrator semantics and state initialization.",
+        "Prepare a minimal controlled Cycle 0-2 reproduction plan without executing Abaqus."
+      ],
+      "required_outputs": [
+        "C02_DETERMINISTIC_REPRODUCTION_MANIFEST.json",
+        "C01_C02_ACCEPTED_INCREMENT_AUDIT.csv",
+        "C02_LINEAGE_DIFFERENCE_MATRIX.csv",
+        "C02_MINIMUM_REPRODUCTION_PLAN.json"
+      ],
+      "completion_check": "Every available donor and receiver state must have a traceable source, accepted-increment classification, actual loading level, mesh identity and implementation version. Missing fields must remain explicitly marked. The proposed reproduction must isolate the earliest divergence rather than repeat a complete 60-cycle campaign."
+    },
+    "operation_B": {
+      "identifier": "C3-FIXED-RIKS-PREP",
+      "objective": "Prepare one scientifically defensible independent fixed-mesh Case 3 RIKS reference experiment.",
+      "candidate_meshes": [
+        {
+          "source_job": 1425269,
+          "elements": 26431,
+          "priority": "FIRST_CANDIDATE",
+          "condition": "Accept only if the existing mesh adequately resolves both notch-to-hole and hole-to-right-boundary fracture regions."
+        },
+        {
+          "source_job": 1424426,
+          "elements": 45009,
+          "priority": "SECOND_CANDIDATE",
+          "condition": "Prefer if it provides materially better resolution of both fracture ligaments without excessive computational cost."
+        },
+        {
+          "source_job": 1425098,
+          "elements": 146747,
+          "priority": "FALLBACK_CANDIDATE",
+          "condition": "Consider only if smaller existing meshes are inadequate and the larger mesh satisfies UEL capacity, indexing, mesh-quality and resource constraints."
+        }
+      ],
+      "tasks": [
+        "Verify the reported absence of an existing completed fixed-mesh Case 3 RIKS simulation.",
+        "Compare actual candidate mesh connectivity, quality, aspect ratio, Jacobians and local element-size distributions.",
+        "For the Case 3 length scale of 0.285 mm, audit the selected practical crack-region resolution guideline h_ref <= 0.1425 mm along both potential fracture ligaments.",
+        "Do not select a mesh solely because its total element count is larger.",
+        "Distinguish a path-informed fixed-mesh diagnostic control from an independently predictive one-shot adaptive method.",
+        "Verify identical geometry, notch representation, thickness, plane-strain assumptions, material parameters, residual stiffness, pin constraints, reaction-force extraction and frozen UEL formulation.",
+        "Confirm Gc remains 0.00228 kN/mm throughout the proposed Case 3 reference experiment. Do not mix earlier sensitivity runs with changed fracture energy.",
+        "Inspect successful RIKS job 1425704 and repository Case 5 job 1425705 for exact loading and solver settings.",
+        "Determine a justified pre-peak STATIC-to-RIKS transition point.",
+        "Audit reference loading, prescribed displacement constraints, load proportionality factor, initial arc length, minimum arc length, maximum arc length, iteration limits and termination settings.",
+        "Verify that the proposed RIKS loading definition can represent the intended physical loading path. Do not assume that changing STATIC to STATIC, RIKS preserves displacement-control semantics automatically.",
+        "Inspect whether the frozen UEL correctly maintains trial and committed history during repeated iterations, arc-length reversals and rejected increments.",
+        "Preserve equilibrium-path ordering. Do not sort RIKS output by displacement or interpolate across different snap-back branches as if the response were single-valued.",
+        "Prepare one candidate input deck in an isolated experimental directory.",
+        "Perform offline deck syntax, connectivity, material, boundary-condition and state-variable consistency checks only.",
+        "Prepare a finite execution proposal containing exact resource requirements, wall-time limit, output frequency, solver termination checks and PBS submission accounting.",
+        "Do not launch a datacheck, Abaqus solve or PBS job under this preparation approval."
+      ],
+      "required_outputs": [
+        "C3_FIXED_RIKS_MESH_SELECTION.json",
+        "C3_FIXED_RIKS_SETTINGS_PROVENANCE.json",
+        "C3_FIXED_RIKS_REFERENCE_DRAFT.inp",
+        "C3_FIXED_RIKS_PRE_EXECUTION_AUDIT.json",
+        "C3_FIXED_RIKS_EXECUTION_PROPOSAL.json"
+      ],
+      "completion_check": "Return one recommended existing fixed mesh, justified by fracture-region resolution and computational cost, with a hash-pinned draft deck and documented RIKS loading compatibility. If no candidate mesh or loading configuration is defensible, report the exact blocker instead of preparing a misleading reference experiment."
+    }
+  },
+  "required_reference_outputs_for_future_execution": [
+    "Complete chronological reaction-force versus displacement history.",
+    "Actual arc-length and load proportionality factor history.",
+    "Accepted and rejected increment records.",
+    "Authentic element damage contours and nodal phase-field values where obtainable.",
+    "Committed and trial integration-point history with clearly distinguished provenance.",
+    "Mechanical equilibrium and applicable phase-field residual information.",
+    "Damage irreversibility and overshoot measurements.",
+    "Elastic energy, fracture energy and external work where the implemented formulation permits meaningful comparisons.",
+    "Crack initiation, central-hole arrival, secondary ligament nucleation and final ligament failure.",
+    "Residual reaction force and justified fracture-completion classification.",
+    "Actual solver wall time, CPU time, memory and mesh statistics."
+  ],
+  "scientific_comparison_requirements": [
+    "Retain the Local Windows video run as a promising historical candidate, not an accepted reference.",
+    "Retain HPC job 1425070 as a separate historical candidate.",
+    "Compare both adaptive histories against the available converged fixed-mesh results before their termination.",
+    "If a fixed-mesh RIKS reference is subsequently authorized and successfully completed, compare both adaptive histories against its actual equilibrium path.",
+    "Compare crack configurations at matched displacement and comparable loading history wherever possible.",
+    "Do not equate small increments, larger element counts, more adaptive cycles or complete-looking crack contours with numerical correctness.",
+    "Do not tune the reference to reproduce either historical severance displacement.",
+    "Do not reopen the exhausted F100 configurations."
+  ],
+  "bridge_assessment": {
+    "previous_malformed_transaction": "REPORTED_ARCHIVED_WITH_HASH_PRESERVED",
+    "single_consumer_status": "REPORTED_RECONCILED_PID_27108",
+    "localhost_delivery_status": "UNRESOLVED_NO_LISTENER_AT_127.0.0.1_17891",
+    "transport_acceptance": "NOT_YET_ESTABLISHED",
+    "instruction": "Before executing the approved preparation, validate delivery of this response through the supported guarded transport. The previous missing localhost listener remains a material blocker. Confirm the correct UTF-8 outer wrapper, matching correlation ID, response freshness, transaction ownership and exactly one authorized consumer.",
+    "prohibited_actions": [
+      "Do not fabricate an outer wrapper.",
+      "Do not manually write or modify bridge ready files.",
+      "Do not accept bare inner JSON as a validated bridge transaction.",
+      "Do not replay the previously archived malformed response.",
+      "Do not bypass an unavailable delivery service or transaction validator.",
+      "Do not repeatedly publish or retry an unchanged failed transport configuration."
+    ],
+    "resume_condition": "The approved scientific preparation may begin after this response has been successfully received and validated through the authorized bridge workflow. If the localhost delivery path remains unavailable, identify the supported service or owner action needed to restore it and preserve the transaction."
+  },
+  "evidence_gaps": [
+    "This reviewer has inspected the submitted handoff and relevant thesis information but has not independently accessed the original repository artifacts, remote solver logs, input decks or ODB files.",
+    "The submitted artifact hashes are abbreviated and require full hash verification by the executor.",
+    "The fixed-mesh reference termination classifications require confirmation against available original solver records.",
+    "The exact historical local orchestrator revision remains unpinned.",
+    "Authentic nodal DOF3 and committed integration-point history are still missing or unverified for historical restart states.",
+    "The causal role of the Abaqus 2023 versus local Windows solver environment difference is unresolved.",
+    "The sixfold Case 3 peak-force discrepancy against the published Pandey-Kumar benchmark remains unresolved and prevents external quantitative validation.",
+    "The current bridge localhost listener is reportedly unavailable; successful response delivery has not been demonstrated."
+  ],
+  "research_priority": {
+    "first": "Restore and validate bridge response delivery.",
+    "second": "Complete deterministic Cycle 0-2 preparation and fixed-mesh RIKS reference preparation.",
+    "third": "Obtain explicit authorization for the minimum informative numerical experiment.",
+    "fourth": "Establish a qualified fixed-mesh reference and identify the cause of the earliest adaptive divergence.",
+    "fifth": "Correct the adaptive continuation and restart mechanism.",
+    "sixth": "Reassess historical Cycle 22 and fracture-completion stopping criteria.",
+    "C22R_C1": "DEFER_NUMERICAL_EXECUTION"
+  },
+  "next_instruction_to_antigravity": "After successful validation of this bridge response, execute one bounded preparation package containing C3-DET-C02-PREP and C3-FIXED-RIKS-PREP as defined above. Use existing archived artifacts and offline analysis only. Prioritize job 1425269 as the first fixed-mesh candidate because it demonstrates partial post-peak traversal, but select it only after confirming adequate resolution of both fracture ligaments and appropriate RIKS loading semantics. Prepare exactly one recommended fixed-mesh RIKS deck and a deterministic Cycle 0-2 reproduction plan, with full hashes, numerical audit tables, settings provenance, missing-evidence classifications and finite execution proposals. Preserve HOLD_AT_V3, frozen UEL CE8D5EDC, frozen Method A, job 1424916, H15, established material parameters and acceptance thresholds. Leave the parallel PDF and thesis-writing sessions untouched. Perform zero PBS submissions, zero Abaqus solves and zero Abaqus datachecks. Commit only scoped preparation artifacts and submit the next evidence handoff through .agents/scripts/Invoke-ChatGPTBridge.ps1 using the native /loop workflow. Request explicit authorization for one specific proposed numerical experiment in the next handoff. If this response cannot be validated because the localhost delivery path remains unavailable, preserve the OPEN goal and transaction, report the exact owner recovery requirement, and do not bypass the bridge validator.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The fixed-mesh Case 3 simulations stall near onset or early post-peak propagation, while the two historical adaptive branches diverge from Cycle 2. It remains uncertain whether solver-control limitations, accepted-increment handling, discretization differences or incomplete restart state restoration dominate the discrepancy.",
+    "expected_numerical_result": "Preparation only: produce a deterministic Cycle 0-2 manifest, accepted-versus-rejected increment audit, scientifically justified fixed-mesh selection, one hash-pinned RIKS reference draft and bounded execution proposal. No new numerical solution is authorized or expected during this operation.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_limits": {
+    "existing_data_analysis_authorized": true,
+    "offline_deck_preparation_authorized": true,
+    "offline_consistency_checks_authorized": true,
+    "PBS_submissions_authorized": 0,
+    "Abaqus_solves_authorized": 0,
+    "Abaqus_datachecks_authorized": 0,
+    "new_numerical_experiments_authorized": 0,
+    "production_UEL_modification_authorized": false,
+    "Method_A_modification_authorized": false,
+    "material_parameter_changes_authorized": false,
+    "acceptance_threshold_changes_authorized": false,
+    "licence_gate_changes_authorized": false,
+    "parallel_PDF_modification_authorized": false,
+    "thesis_modification_authorized": false,
+    "HOLD_AT_V3": "PRESERVED",
+    "validated_transport_required": true,
+    "fresh_execution_authorization_required": true
+  },
+  "completion_status": {
+    "lineage_mismatch": "IDENTIFIED",
+    "earliest_divergence": "CYCLE_2",
+    "root_cause": "NOT_FULLY_ESTABLISHED",
+    "bridge_recovery": "PARTIAL_DELIVERY_UNVERIFIED",
+    "fixed_mesh_RIKS_preparation": "APPROVED_CONDITIONAL_ON_VALIDATED_TRANSPORT",
+    "deterministic_C02_preparation": "APPROVED_CONDITIONAL_ON_VALIDATED_TRANSPORT",
+    "complete_fixed_mesh_reference": "NOT_AVAILABLE",
+    "preferred_adaptive_lineage": "NOT_YET_SCIENTIFICALLY_ESTABLISHED",
+    "Cycle_22_restart_correction": "DEFERRED",
+    "Method_C_validation": "INCOMPLETE",
+    "stop_goal_completed": false
+  }
+}
