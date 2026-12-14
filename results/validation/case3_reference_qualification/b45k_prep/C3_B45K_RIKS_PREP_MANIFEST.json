@@ -1,0 +1,59 @@
+{
+  "record": "C3-B45K-FIXED-RIKS-PREPARATION-V1_MANIFEST",
+  "operation_id": "C3-B45K-FIXED-RIKS-PREPARATION-V1",
+  "status": "PREPARED_NOT_RUN (0 PBS, 0 datachecks, 0 solves) \u2014 datacheck requires fresh authenticated Decision A",
+  "approved_scope_ref": "HND-C22R-REFQUAL-20261214-001 approved_preparation_scope (OFFLINE_PREPARATION_ONLY)",
+  "base_deck": {
+    "path": "models\\pandey_kumar_mode1\\286_f1859_four_benchmark_reference_comparison\\job2_adaptive_case3\\PK_F1859_J2_C3.inp",
+    "sha256": "DDDC337F311F90EBD130882D2D1CD9AD4F3F1EDF59C95F3DD25009727ACCC14A",
+    "bytes": 6176125
+  },
+  "candidate_deck": {
+    "path": "results/validation/case3_reference_qualification/b45k_prep/PK_C3_B45K_RIKS.inp",
+    "sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+    "bytes": 6176354
+  },
+  "uel": {
+    "source": "models\\pandey_kumar_mode1\\290_method_c_case3\\f42_mixed_uel.for",
+    "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "staged_copy": "b45k_prep/f42_mixed_uel.for",
+    "note": "Original 1424426 ran native-interface E5C98B6F; candidate binds frozen production CE8D5EDC per approved scope \u2014 declared substitution, Step-1 parity gate in datacheck proposal."
+  },
+  "change": {
+    "step1": "UNCHANGED (*STATIC 0.02,1.0,1e-7,0.02; u2=0.05)",
+    "step2_old": "*STATIC / 0.002, 1.0, 1.0e-8, 0.002",
+    "step2_new": "*STATIC, RIKS / 0.002, 1.0, 1.0E-14, 0.002, 1.0",
+    "controls_card": "NONE (per approved scope)",
+    "header_comment_only": true,
+    "geometry_connectivity_materials_BCs_outputs_UEL": "byte-identical apart from the two Step-2 lines + header"
+  },
+  "riks_semantics": {
+    "data_line_fields": "initial arc, total arc (LPF target=1.0), min arc, max arc, 5th field per Abaqus 2023 manual (Case-5/RIKS-V1 precedent verbatim: init 0.002 retained from base first increment, max 0.002, min 1e-14)",
+    "boundary": "Step-2 *BOUNDARY N_RP 2,2,1.5000 retained as RIKS reference-load bound (arc-length ordering; u2 need NOT be monotonic, LPF need NOT be monotonic \u2014 REF-CORR-07). Chronological accepted-increment order preserved.",
+    "termination": "INC=20000 retained; arc-length total 1.0; severance assessed post-hoc from accepted (LPF,u2,RF2) path, not assumed."
+  },
+  "element_audit": {
+    "base_definition_lines": 135027,
+    "candidate_definition_lines": 135027,
+    "expected_physical_elements": 45009,
+    "note": "Definition-line count includes split/continuation lines; parity base==candidate is the binding check; physical count per F1859 summary = 45,009."
+  },
+  "remote_staging": {
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/",
+    "isolation": "dedicated dir; disjoint from 325 prospective (mode1_325_c22_riks) and 326 factorial-P1 staging"
+  },
+  "execution_request": "ONE bounded datacheck only (separate accounting, serial 1 CPU/16GB), via Invoke-Mode1Execution.ps1; solve requires a further separate Decision A after datacheck outcome review.",
+  "accounting": {
+    "pbs_consumed_this_preparation": 0,
+    "automatic_retry": false
+  },
+  "preservation": {
+    "HOLD_AT_V3": true,
+    "CE8D5EDC": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "MethodA_F1852": "untouched",
+    "H15": "untouched",
+    "job_1424916": "untouched",
+    "thresholds": "unchanged",
+    "master_goal": "OPEN"
+  }
+}

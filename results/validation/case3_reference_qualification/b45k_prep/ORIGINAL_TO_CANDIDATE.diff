@@ -1,0 +1,16 @@
+--- PK_F1859_J2_C3.inp (DDDC337F)
++++ PK_C3_B45K_RIKS.inp
+@@ -1,2 +1,4 @@
++** C3-B45K-FIXED-RIKS-PREPARATION-V1 candidate (offline prep, 0 PBS). Base PK_F1859_J2_C3.inp DDDC337F;
++** Step-2 STATIC->RIKS only (min-inc 1e-8->1e-14 per REF-CORR-06). Step-1/mesh/materials/UEL CE8D5EDC unchanged.
+ ** ==========================================================
+ ** Abaqus Input Deck - 3-Layer Method A Phase-Field Model
+@@ -180585,6 +180587,6 @@
+ ** ----------------------------------------------------------
+ *STEP, NAME=Step-2, NLGEOM=NO, INC=20000
+-*STATIC
+-0.002, 1.0, 1.0e-8, 0.002
++*STATIC, RIKS
++0.002, 1.0, 1.0E-14, 0.002, 1.0
+ *BOUNDARY
+ N_RP, 2, 2, 1.5000

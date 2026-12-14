@@ -1,0 +1,35 @@
+#!/bin/bash
+# C3-B45K-FIXED-RIKS-PREPARATION-V1 â€” DATACHECK ONLY (separate accounting; execution requires fresh authenticated Decision A; 0 retries)
+#PBS -N C3_B45K_RIKS_DC
+#PBS -l select=1:ncpus=1:mpiprocs=1:mem=16gb
+#PBS -l walltime=02:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/pbs_execution_dc.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+set -euo pipefail
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1"
+JOB_NAME="C3_B45K_RIKS_DC"
+MODEL_NAME="PK_C3_B45K_RIKS"
+USER_SUB="${RUN_DIR}/f42_mixed_uel.for"
+INPUT_DECK="${RUN_DIR}/${MODEL_NAME}.inp"
+EXPECTED_UEL_SHA="ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6"
+EXPECTED_INP_SHA="b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9"
+cd "${RUN_DIR}"
+LOCK_DIR="${RUN_DIR}/${JOB_NAME}.lock"
+if ! mkdir "${LOCK_DIR}" 2>/dev/null; then echo "ERROR: collision lock exists"; exit 1; fi
+trap 'rmdir "${LOCK_DIR}" 2>/dev/null || true' EXIT
+ACTUAL_UEL_SHA=$(sha256sum "${USER_SUB}" | awk '{print $1}')
+if [ "${ACTUAL_UEL_SHA,,}" != "${EXPECTED_UEL_SHA,,}" ]; then echo "ERROR: UEL SHA mismatch exp=${EXPECTED_UEL_SHA} act=${ACTUAL_UEL_SHA}"; exit 1; fi
+ACTUAL_INP_SHA=$(sha256sum "${INPUT_DECK}" | awk '{print $1}')
+if [ "${ACTUAL_INP_SHA,,}" != "${EXPECTED_INP_SHA,,}" ]; then echo "ERROR: INP SHA mismatch exp=${EXPECTED_INP_SHA} act=${ACTUAL_INP_SHA}"; exit 1; fi
+echo "Hashes verified: UEL=${ACTUAL_UEL_SHA} INP=${ACTUAL_INP_SHA}"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+if [ -f "${RUN_DIR}/job_notifications.sh" ]; then source "${RUN_DIR}/job_notifications.sh"; notification_load_config || true; notification_install_terminal_trap || true; notify_start || true; fi
+if ! type module >/dev/null 2>&1; then source /etc/profile.d/lmod.sh; fi
+module purge; module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+# DATACHECK ONLY â€” no solve authorized by this script
+/cluster/application/abaqus/2023/Commands/abaqus job="${MODEL_NAME}_DC" input="${INPUT_DECK}" user="${USER_SUB}" datacheck interactive
+echo "DATACHECK_EXIT=$?"
+grep -E "ANALYSIS DATACHECK COMPLETE|ERROR" "${MODEL_NAME}_DC.dat" || true

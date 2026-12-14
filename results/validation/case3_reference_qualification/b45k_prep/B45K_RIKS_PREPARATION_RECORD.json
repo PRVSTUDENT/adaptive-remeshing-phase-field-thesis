@@ -1,0 +1,20 @@
+{
+  "record": "C3-B45K-FIXED-RIKS-PREPARATION-V1",
+  "operation_id": "C3-B45K-FIXED-RIKS-PREPARATION-V1",
+  "executor_model": "muse-ember-1.1",
+  "authorization_basis": "HND-C22R-REFQUAL-20261214-001 approved_preparation_scope OFFLINE_PREPARATION_ONLY (Decision A GRANT prep-only; Decision B ACCEPT)",
+  "status": "PREPARED_NOT_RUN — 0 PBS, 0 datachecks, 0 solves, 0 retries",
+  "base_deck_verified": {"path": "models/pandey_kumar_mode1/286_f1859_four_benchmark_reference_comparison/job2_adaptive_case3/PK_F1859_J2_C3.inp", "sha256": "DDDC337F311F90EBD130882D2D1CD9AD4F3F1EDF59C95F3DD25009727ACCC14A", "bytes": 6176125, "physical_elements_per_F1859": 45009},
+  "uel_binding": {"frozen_production_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "source": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for (byte-identical copies at 271 repo paths incl. 325 prep)",
+    "declared_substitution": "Original job 1424426 ran f42_native_miseseri_interface_v1.for E5C98B6F (its PBS EXPECTED_UEL_SHA). Candidate binds CE8D5EDC per approved scope. Step-1 parity gate (RF2@0.05 within 1% of ~3.90 kN) required at datacheck/solve review; substitution is a declared confound, not hidden."},
+  "candidate": {"path": "results/validation/case3_reference_qualification/b45k_prep/PK_C3_B45K_RIKS.inp", "sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9", "bytes": 6176354},
+  "exact_diff": "ORIGINAL_TO_CANDIDATE.diff — header comment (2 lines) + Step-2 '*STATIC'->'*STATIC, RIKS', '0.002, 1.0, 1.0e-8, 0.002'->'0.002, 1.0, 1.0E-14, 0.002, 1.0'. Nothing else.",
+  "preserved": ["Step-1 *STATIC 0.02,1.0,1e-7,0.02 (u2=0.05)", "nodes/elements/connectivity (definition-line parity 135027=135027)", "materials/physical parameters", "BCs (Step-2 N_RP 2,2,1.5000 retained as reference bound)", "outputs INC=20000", "UEL CE8D5EDC"],
+  "riks_semantics_verified": {"data_line": "init 0.002 (retained), total/LPF 1.0, min 1E-14, max 0.002, 5th field 1.0 — Case-5/RIKS-V1 precedent lines verbatim", "controls_card": "NONE", "ordering": "chronological accepted increments; LPF/u2 may be nonmonotonic (REF-CORR-07)", "min_increment_change": "1e-8 -> 1e-14 documented (REF-CORR-06); procedure+min-inc both change — not single-parameter"},
+  "offline_verification": {"plain_STATIC_count": 1, "RIKS_present": true, "Step1_preserved": true, "CONTROLS_absent": true, "element_parity": true, "pbs_datacheck_only": true, "pbs_sha_bound": "2782471A732AE8855F219449CF15BB8844E5CB049C920C88AB70410FAA59D196"},
+  "remote_staging": {"run_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/", "isolated_from": ["325 prospective mode1_325_c22_riks", "326 factorial P1"], "remote_hashes_match_local": true,
+    "remote_sha256": {"PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9", "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6", "submit_C3_B45K_RIKS_DC.pbs": "2782471a732ae8855f219449cf15bb8844e5cb049c920c88ab70410faa59d196"}},
+  "execution_requested": "Exactly ONE bounded datacheck (fresh Decision A; serial 1CPU/16GB/2h via Invoke-Mode1Execution.ps1; separate once-only accounting; automatic_retry=false). Forward solve NOT requested here.",
+  "preservation": {"HOLD_AT_V3": true, "CE8D5EDC": true, "MethodA_F1852": "untouched", "H15": true, "job_1424916": "untouched", "thresholds": "unchanged", "master_goal": "OPEN"}
+}
