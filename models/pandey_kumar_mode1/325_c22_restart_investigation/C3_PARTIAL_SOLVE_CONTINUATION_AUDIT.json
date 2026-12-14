@@ -1,0 +1,14 @@
+{
+  "record": "C3_PARTIAL_SOLVE_CONTINUATION_AUDIT",
+  "executor_model": "muse-ember-1.1",
+  "scope": "How could local lineage proceed after NOT-COMPLETED cycle analyses? (source-level, current orchestrator + historical staged revision 8b995373)",
+  "findings": [
+    {"item": "Solver exit handling", "evidence": "Orchestrator run_command(cmd, check=False) at cycle solve step (hist L1916/current equiv): return code captured but check=False -> NOT COMPLETED does not abort; loop proceeds to extract_cycle_state (try) regardless.", "classification": "VERIFIED_SOURCE"},
+    {"item": "Cutback-state acceptance", "evidence": "evaluate_cutback_state(.sta) parses accepted increments; extract_cycle_state falls back to last accepted frame values (donor_state from ODB last converged frame). Post-failure cycles therefore remesh from last-converged state at frozen displacement (local u2 stuck 0.060021mm C2-C20 with creep by relaxation - lineage record).", "classification": "VERIFIED_SOURCE+LINEAGE"},
+    {"item": "Requested vs actual terminal loading", "evidence": "State advancement: donor_u2 = actual terminal u2 if >0 else nominal target (hist L1927-1934) - so next cycle targets actual+increment from the STALLED displacement, producing the observed freeze-creep pattern rather than jumping to requested load.", "classification": "VERIFIED_SOURCE"},
+    {"item": "Rejected-trial contamination risk", "evidence": "Extraction uses ODB last frame (accepted) - rejected trial34 increments are not in ODB frames; SDV buffers not directly read. Risk assessed LOW for fields, but RF fields were separately broken (root-cause record).", "classification": "INFERRED_FROM_EXTRACTION_PATH"},
+    {"item": "Exit0 misinterpretation", "evidence": "Abaqus process exit code for NOT COMPLETED can be 0 in wrapper contexts (observed Ref-C precedent); orchestrator additionally ignores it (check=False). Dual failure to gate.", "classification": "VERIFIED_SOURCE+CAMPAIGN_PRECECDENT"}
+  ],
+  "governance_recommendation": "Cycle advancement must require: solver COMPLETED verdict in .sta/.msg AND >=1 new accepted increment beyond donor state AND corrected-RF validity; else classify cycle FAILED_TERMINAL and stop (no remesh-from-stall). Candidate detector INDETERMINATE semantics align; explicit gate belongs in orchestrator advancement block (future integration item, not this offline audit).",
+  "accounting": {"pbs": 0}
+}

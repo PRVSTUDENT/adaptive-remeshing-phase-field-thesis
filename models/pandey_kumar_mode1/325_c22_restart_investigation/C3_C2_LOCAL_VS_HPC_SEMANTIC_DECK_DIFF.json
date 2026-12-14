@@ -1,0 +1,191 @@
+{
+ "local_cards": 71,
+ "hpc_cards": 71,
+ "*STEP": {
+  "local": [
+   "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=100",
+   "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000"
+  ],
+  "hpc": [
+   "*STEP, NAME=Step-1-Hold, NLGEOM=NO, INC=100",
+   "*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=5000"
+  ],
+  "same": true
+ },
+ "*STATIC": {
+  "local": [
+   "*STATIC",
+   "*STATIC"
+  ],
+  "hpc": [
+   "*STATIC",
+   "*STATIC, RIKS"
+  ],
+  "same": false
+ },
+ "*RIKS": {
+  "local": [],
+  "hpc": [],
+  "same": true
+ },
+ "*CONTROLS": {
+  "local": [],
+  "hpc": [],
+  "same": true
+ },
+ "*BOUNDARY": {
+  "local": [
+   "*BOUNDARY",
+   "*BOUNDARY, AMPLITUDE=CONST_HOLD",
+   "*BOUNDARY, OP=MOD"
+  ],
+  "hpc": [
+   "*BOUNDARY",
+   "*BOUNDARY, AMPLITUDE=CONST_HOLD",
+   "*BOUNDARY, OP=MOD"
+  ],
+  "same": true
+ },
+ "*INITIAL CONDITIONS": {
+  "local": [
+   "*INITIAL CONDITIONS, TYPE=SOLUTION"
+  ],
+  "hpc": [
+   "*INITIAL CONDITIONS, TYPE=SOLUTION"
+  ],
+  "same": true
+ },
+ "*OUTPUT": {
+  "local": [
+   "*OUTPUT, FIELD, FREQUENCY=1",
+   "*OUTPUT, FIELD, FREQUENCY=5"
+  ],
+  "hpc": [
+   "*OUTPUT, FIELD, FREQUENCY=1",
+   "*OUTPUT, FIELD, FREQUENCY=5"
+  ],
+  "same": true
+ },
+ "*NODE OUTPUT": {
+  "local": [
+   "*NODE OUTPUT, NSET=N_RP",
+   "*NODE OUTPUT, NSET=N_LOWER_HOLE",
+   "*NODE OUTPUT",
+   "*NODE OUTPUT, NSET=N_RP"
+  ],
+  "hpc": [
+   "*NODE OUTPUT, NSET=N_RP",
+   "*NODE OUTPUT, NSET=N_LOWER_HOLE",
+   "*NODE OUTPUT",
+   "*NODE OUTPUT, NSET=N_RP"
+  ],
+  "same": true
+ },
+ "*ELEMENT OUTPUT": {
+  "local": [
+   "*ELEMENT OUTPUT, ELSET=umatelem",
+   "*ELEMENT OUTPUT, ELSET=umatelem"
+  ],
+  "hpc": [
+   "*ELEMENT OUTPUT, ELSET=umatelem",
+   "*ELEMENT OUTPUT, ELSET=umatelem"
+  ],
+  "same": true
+ },
+ "*USER ELEMENT": {
+  "local": [
+   "*USER ELEMENT, NODES=4, TYPE=U1, PROPERTIES=6, COORDINATES=2, VARIABLES=18, UNSYMM",
+   "*USER ELEMENT, NODES=3, TYPE=U3, PROPERTIES=6, COORDINATES=2, VARIABLES=18, UNSYMM",
+   "*USER ELEMENT, NODES=4, TYPE=U2, PROPERTIES=6, COORDINATES=2, VARIABLES=18, UNSYMM",
+   "*USER ELEMENT, NODES=3, TYPE=U4, PROPERTIES=6, COORDINATES=2, VARIABLES=18, UNSYMM"
+  ],
+  "hpc": [
+   "*USER ELEMENT, NODES=4, TYPE=U1, PROPERTIES=6, COORDINATES=2, VARIABLES=18, UNSYMM",
+   "*USER ELEMENT, NODES=3, TYPE=U3, PROPERTIES=6, COORDINATES=2, VARIABLES=18, UNSYMM",
+   "*USER ELEMENT, NODES=4, TYPE=U2, PROPERTIES=6, COORDINATES=2, VARIABLES=18, UNSYMM",
+   "*USER ELEMENT, NODES=3, TYPE=U4, PROPERTIES=6, COORDINATES=2, VARIABLES=18, UNSYMM"
+  ],
+  "same": true
+ },
+ "*UEL PROPERTY": {
+  "local": [
+   "*UEL PROPERTY, ELSET=PHASE_QUAD",
+   "*UEL PROPERTY, ELSET=DISP_QUAD",
+   "*UEL PROPERTY, ELSET=PHASE_TRI",
+   "*UEL PROPERTY, ELSET=DISP_TRI"
+  ],
+  "hpc": [
+   "*UEL PROPERTY, ELSET=PHASE_QUAD",
+   "*UEL PROPERTY, ELSET=DISP_QUAD",
+   "*UEL PROPERTY, ELSET=PHASE_TRI",
+   "*UEL PROPERTY, ELSET=DISP_TRI"
+  ],
+  "same": true
+ },
+ "*MATERIAL": {
+  "local": [
+   "*MATERIAL, NAME=DUMMY_MAT"
+  ],
+  "hpc": [
+   "*MATERIAL, NAME=DUMMY_MAT"
+  ],
+  "same": true
+ },
+ "*DAMAGEC": {
+  "local": [],
+  "hpc": [],
+  "same": true
+ },
+ "*AMPLITUDE": {
+  "local": [
+   "*AMPLITUDE, NAME=CONST_HOLD"
+  ],
+  "hpc": [
+   "*AMPLITUDE, NAME=CONST_HOLD"
+  ],
+  "same": true
+ },
+ "*STATIC data": {
+  "local": [
+   "1.0, 1.0, 1.0E-08, 1.0",
+   "0.002, 1.0, 1.0E-14, 0.005"
+  ],
+  "hpc": [
+   "1.0, 1.0, 1.0E-08, 1.0",
+   "0.002, 1.0, 1.0E-14, 0.05, 1.0"
+  ]
+ },
+ "*RIKS data": {
+  "local": [],
+  "hpc": []
+ },
+ "*CONTROLS data": {
+  "local": [],
+  "hpc": []
+ },
+ "local_elems": [
+  26063,
+  {
+   "U1": 8422,
+   "U3": 265,
+   "U2": 8422,
+   "U4": 265,
+   "CPE4": 8422,
+   "CPE3": 265,
+   "?": 1
+  }
+ ],
+ "hpc_elems": [
+  25079,
+  {
+   "U1": 8120,
+   "U3": 239,
+   "U2": 8120,
+   "U4": 239,
+   "CPE4": 8120,
+   "CPE3": 239,
+   "?": 1
+  }
+ ],
+ "local_nodes": 43551
+}

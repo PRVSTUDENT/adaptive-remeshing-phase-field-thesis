@@ -1,0 +1,19 @@
+{
+  "record": "C3_DET2_PREPARATION_MANIFEST",
+  "operation": "DET-2 (PREPARED - execution requires separate authorization)",
+  "executor_model": "muse-ember-1.1",
+  "scientific_objective": "Replay exact historical HPC Cycle-2 deck (01621C3F...) on HPC to confirm zero-cutback advancement within same environment, completing the 2x2 attribution with DET-1.",
+  "inputs_verified": {
+    "hpc_c2_deck_sha256": "01621C3FFB454D1EF7FB1271FCEB92D318B0A2788BD2D52844F77E1D7750F963",
+    "source": "/scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c/PK_METHOD_C_CASE3_CYCLE2.inp (downloaded hash-verified)",
+    "semantic_diff_vs_local": "See C3_C2_LOCAL_VS_HPC_SEMANTIC_DECK_DIFF.json: identical steps/BC/init/UEL; DIFFER: Step-2 *STATIC,RIKS (5-field arc data: 0.002,1.0,1e-14,0.05,1.0) vs plain *STATIC (0.002,1.0,1e-14,0.005); mesh 25,079 vs 26,063 elements (receiver generation)"
+  },
+  "proposed_execution_when_authorized": {
+    "datacheck": "1 PBS, 1 CPU, 16 GB, <=1 h (separate operation identity, must precede solve)",
+    "solve": "1 PBS, 1 CPU, 16 GB, <=2 h, 0 retries, detector DISABLED (historical isolation)",
+    "wrapper": "scripts/hpc/Invoke-Mode1Execution.ps1 (qualified-batch-v2 path)"
+  },
+  "predefined_comparisons": ["Step-2 completion vs inc12 death", "accepted increment count + cutbacks (expect 0 per historical HPC log)", "matched hold RF (local last-dat RF2=3.3515293 kN at u=0.0600214 - DET-1/HPC decks embed same donor init, expect near-identity)", "field norms at matched states"],
+  "limitation": "Mesh difference (25,079 vs 26,063) confounds pure RIKS isolation: DET-2 is a configuration comparison. DET-3 (same-mesh STATIC-vs-RIKS single-card change) is the isolating follow-up.",
+  "accounting_prepared": {"pbs": 0}
+}

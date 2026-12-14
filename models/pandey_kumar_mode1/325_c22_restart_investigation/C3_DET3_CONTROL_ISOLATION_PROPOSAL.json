@@ -1,0 +1,9 @@
+{
+  "record": "C3_DET3_CONTROL_ISOLATION_PROPOSAL",
+  "executor_model": "muse-ember-1.1",
+  "design": "Single-variable isolation on ONE fixed mesh/init: take DET-1 local C2 deck (0799AA6A, plain STATIC dies inc12) and change ONLY Step-2 card to '*STATIC, RIKS' + data line '0.002, 1.0, 1e-14, 0.05, 1.0' (the historical HPC values). Everything else byte-identical. Complementary arm (optional, separate op): HPC C2 deck with RIKS removed -> plain STATIC.",
+  "hypothesis": "If RIKS-only variant advances past inc12 with accepted increments, solver-control (arc-length continuation) is the isolating cause of Cycle-2 divergence; if it still dies at inc12-equivalent arc collapse, cause lies in mesh/init differences.",
+  "resources_when_authorized": "datacheck 1 PBS (<=1h) + solve 1 PBS (<=2h), serial 1CPU/16GB, 0 retries, detector disabled.",
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "accounting": {"pbs": 0}
+}

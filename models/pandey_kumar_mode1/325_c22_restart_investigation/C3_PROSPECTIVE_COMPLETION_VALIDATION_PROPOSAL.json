@@ -1,0 +1,9 @@
+{
+  "record": "C3_PROSPECTIVE_COMPLETION_VALIDATION_PROPOSAL",
+  "executor_model": "muse-ember-1.1",
+  "objective": "Prospectively validate the integrated detector (0.95/0.01/2, disabled-by-default) on a fresh guarded Case-3 adaptive run: enable candidate opt-in for this run only, run to detector-confirmed completion, verify zero post-completion submissions in the LIVE orchestrator log.",
+  "preconditions": ["separate activation authorization", "DET-2/DET-3 attribution closed or explicitly waived", "corrected-RF extractor live (already integrated)", "budget: single-job orchestrator run, serial 1CPU/16GB, walltime cap TBD by cycle budget (propose <=24 cycles at historical per-cycle cost, detector should stop ~C23)"],
+  "success_criteria": ["detector fires COMPLETE at a cycle consistent with offline replay (C22-C24 window)", "no mesh/transfer/submission invocations after COMPLETE (log-audited)", "+-5% matched-load gates pass on pre-completion cycles", "no healing; energies consistent"],
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED",
+  "accounting": {"pbs": 0}
+}
