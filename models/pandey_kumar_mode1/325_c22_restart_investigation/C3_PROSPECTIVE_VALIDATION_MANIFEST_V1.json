@@ -1,0 +1,17 @@
+{
+  "record": "C3_PROSPECTIVE_VALIDATION_MANIFEST_V1",
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "executor_model": "muse-ember-1.1",
+  "candidate_start": "Authentic accepted pre-divergence Cycle-1 checkpoint (HPC lineage donor, hash to be pinned at registration from remote run dir; Cycle-1 matched-load transfer already qualified at -4.2603%)",
+  "scope": "3 consecutive adaptive cycles (C2, C3, C4 equivalents) spanning earliest divergence, with: Step-1 STATIC hold (unchanged), Step-2 RIKS continuation (DET-3 config), corrected cycle-acceptance state machine, corrected RF pipeline, detector OBSERVATION-ONLY (no termination authority)",
+  "budgets_requested_for_separate_authorization": {
+    "datachecks": "1 per cycle deck (3 total max), each <=1h serial",
+    "solves": "1 per cycle (3 total max), each <=2h, 1CPU/16GB serial",
+    "retries": 0,
+    "total_pbs_request": "up to 6 (3 DC + 3 solve), sequential dependency-gated"
+  },
+  "stop_conditions": ["any cycle classified != COMPLETED_WITH_QUALIFIED_ADVANCEMENT", "+-5% matched-load gate failure", "healing detected", "RF provenance invalid", "detector candidate fires (observation recorded; run stops for review at cycle end, no auto-continue)"],
+  "success_criteria": ["3/3 cycles COMPLETED_WITH_QUALIFIED_ADVANCEMENT", "forward crack propagation after each transfer", "matched-load continuity within +-5%", "no healing", "detector observations logged (expected: no candidate before severance)"],
+  "preserved": ["frozen UEL CE8D", "Method A", "existing thresholds", "HOLD_AT_V3 outside authorized validation"],
+  "accounting_prepared": {"pbs": 0}
+}
