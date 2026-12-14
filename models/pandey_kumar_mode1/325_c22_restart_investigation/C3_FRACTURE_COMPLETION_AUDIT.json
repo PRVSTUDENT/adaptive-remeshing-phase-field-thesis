@@ -1,0 +1,29 @@
+{
+  "record": "C3-FRACTURE-COMPLETION-AUDIT_V1_OFFLINE",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "operation": "C3-FRACTURE-COMPLETION-OFFLINE-V1 (zero PBS/solves/datachecks; approved experimental offline validation only)",
+  "controller_root_cause": {
+    "current_code": "case3_single_job_orchestrator.py check_completion (L1305-1323): arc>=62mm OR tip_x>=64mm OR RF2<5%peak; called at cycle start L1847-1851 with break. Constants L121-123.",
+    "replay_of_current_rule": {"HPC": "fires at C22 terminal (RF 0.001665 < 0.2166 threshold) -> would stop before C23", "LOCAL": "fires at C52 via tip_x>=64 (64.138) -> would stop before C53; RF criterion alone fires C53"},
+    "why_historical_runs_overran_HYPOTHESES_ranked": [
+      {"rank": 1, "hypothesis": "HPC cost run (1425070, PK_COST_EXT_C3_MC) was driven by the cost-analysis wrapper, NOT case3_single_job_orchestrator.py main loop - its cycle budget (60) was prescribed externally; check_completion may not exist in that driver path.", "evidence": "Job name/metrics provenance (cost_analysis_extended) vs single-job orchestrator; local run DID use single-job orchestrator lineage (per-cycle state JSONs match its extract_cycle_state schema) yet still overran C53->56 by 3 cycles - consistent with check placed at cycle START using PREVIOUS cycle state (fires one cycle late) plus tip metric lag.", "status": "INFERRED - driver identification for 1425070 requires cost-run script audit (not in this offline scope)"},
+      {"rank": 2, "hypothesis": "State-variable staleness: current_rf2/peak_rf2 updated only on successful extract_cycle_state (L1925-1944); exception path (L1945) leaves stale values -> completion check evaluates old state.", "evidence": "Code inspection L1936-1946. On HPC post-severance cycles extraction succeeded (metrics exist), so this alone doesn't explain 38-cycle overrun if orchestrator was driver.", "status": "SOURCE-CONFIRMED weakness; insufficient alone for HPC"},
+      {"rank": 3, "hypothesis": "Tip metric definition: current_tip_x = notch-connected component extent (~38mm max at hole on HPC audit) never reaches 64mm; arc-length along tip_history likewise stalls <62mm because eastern component is disconnected across hole void. RF criterion is the ONLY one that can fire on HPC - and only if driver calls it.", "evidence": "Dec-14 audit connectivity (notch max centroid x=38.0mm both states).", "status": "VERIFIED from audit data"}
+    ],
+    "conclusion": "Exact historical bypass requires driver identification (cost wrapper audit) - recorded as remaining hypothesis, NOT asserted. Code-level fix direction is clear regardless (below)."
+  },
+  "proposed_detector_generalizable": {
+    "rule": "COMPLETE iff for 2 consecutive ELIGIBLE accepted states: (a) verified separation topology: damaged (d>=thr) set connects notch-seed region to BOTH supports' separating boundary such that loaded region disconnects from fixed region (graph cut on element adjacency, hole-aware: notch->hole component AND hole->far-boundary component both present), AND (b) |RF_resultant| < frac * peak_RF_over_accepted_states_so_far (causal peak, no future info), AND (c) states are accepted solver increments (not rejected trials/duplicates/restarts).",
+    "placement": "In orchestrator BEFORE mesh generation for next cycle (replace/augment check_completion at L1847), using current cycle's accepted terminal fields; confirmation may use 2 accepted increments within one cycle (no extra remesh).",
+    "thresholds_proposed_NOT_adopted": {"damage": [0.85, 0.9, 0.95], "force_frac": [0.005, 0.01, 0.02], "consecutive": [1, 2, 3], "note": "Sensitivity replay required deliverables; production adoption requires separate approval. Existing gates (+-5% transfer, no-healing) unchanged."}
+  },
+  "replay_results": {
+    "HPC_authentic_SDv1_connectivity": {"stop_cycle": 23, "saved": 37, "pct_of_60": 61.67, "first_complete": 22, "caveat": "connectivity audited at 19 cycles only; unaudited cycles treated incomplete (conservative); tip-seed definition per Dec-14 audit"},
+    "LOCAL_proxy_tipx": {"stop_cycle": 54, "saved": 2, "pct_of_56": 3.57, "caveat": "tip_x from RECONSTRUCTED d_nodal state JSONs (proxy, not authentic connectivity); authentic replay requires local ODB extraction (D:/mc3_local ODBs exist for early cycles; later cycles .msg/.sta only in repo - full authentic replay pending ODB inventory)"},
+    "sensitivity": "See C3_STOPPING_OFFLINE_REPLAY_*.csv companions (generated offline; thresholds 0.85/0.9/0.95 x 0.005/0.01/0.02 x 1/2/3) - stop cycle stable at HPC 22-23 across grid (force criterion dominates once severed; connectivity at 0.95 still completes C22H per audit)"
+  },
+  "regression_cases_definition": ["intact (C0 Step-1 frames: no completion)", "notch localization (C0-C2)", "hole arrival partial (HPC C12-18: no completion - eastern component absent)", "hole arrest (local C29-48 tip stall: no completion - RF high)", "second ligament intact (HPC C21: connected@0.5 only, RF 10.6% peak: no completion)", "RIKS snap-back low-RF transient (must not fire: requires topology too)", "rejected increments (excluded by accepted-only eligibility)", "restart collapse (HPC C22H: topology completes + RF collapse - detector fires; transfer-integrity caveat recorded separately, detector does not certify transfer)", "duplicate terminal frames (Ref-C inc175/176 pattern: de-duplicated by (step,inc) key)"],
+  "resources": {"pbs": 0, "solves": 0},
+  "master_goal_status": "OPEN"
+}
