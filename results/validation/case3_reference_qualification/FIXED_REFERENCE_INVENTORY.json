@@ -1,0 +1,164 @@
+{
+  "record": "CASE3_FIXED_REFERENCE_INVENTORY_V1",
+  "task_id": "METHOD_C_CASE3_REFERENCE_QUALIFICATION_V1",
+  "master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewed_commit": "bff8edbfe6150f511772e16afb8292f4d28d3e0d",
+  "executor_model": "muse-ember-1.1",
+  "new_pbs_submissions": 0,
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "runs": [
+    {
+      "id": "REF_A",
+      "job": "1424422.mmaster02",
+      "name": "F1859_REF_C3",
+      "kind": "fixed literature reference",
+      "elements": 12110,
+      "exit": 1,
+      "wall_s": 605,
+      "pbs_s": 642,
+      "peak": {
+        "u2_mm": 0.05625312402844429,
+        "RF2_kN": 4.333346366882324
+      },
+      "terminal": {
+        "u2_mm": 0.05767837166786194,
+        "RF2_kN": 4.131690979003906,
+        "max_damage": 1.000447392463684
+      },
+      "load_drop_pct": 4.653571877373408,
+      "severance": false,
+      "source_csv": "models\\pandey_kumar_mode1\\286_f1859_four_benchmark_reference_comparison\\ref_solve_case3\\PK_F1859_REF_C3_rf_u.csv",
+      "source_csv_sha256": "3CE5292EF558615C91EBD50A10510B5CEBB24AC91784906B3131297FB17783BF",
+      "csv_rows": 72
+    },
+    {
+      "id": "REF_B_METHODA",
+      "job": "1424426.mmaster02",
+      "name": "F1859_J2_C3",
+      "kind": "F1852 one-shot adaptive (45k B mesh, STATIC)",
+      "elements": 45009,
+      "exit": 1,
+      "wall_s": 7214,
+      "pbs_s": 7276,
+      "peak": {
+        "u2_mm": 0.05598124861717224,
+        "RF2_kN": 4.325904846191406
+      },
+      "terminal": {
+        "u2_mm": 0.0559999980032444,
+        "RF2_kN": 4.31143045425415,
+        "max_damage": 0.6709369421005249
+      },
+      "load_drop_pct": 0.33459801941781997,
+      "severance": false,
+      "source_csv": "models\\pandey_kumar_mode1\\286_f1859_four_benchmark_reference_comparison\\job2_adaptive_case3\\PK_F1859_J2_C3_rf_u.csv",
+      "source_csv_sha256": "A04205862A92AFE1614EF1B769548E677D1046C09796A30CED6361B0CAD350FC",
+      "csv_rows": 72,
+      "deck_files": [
+        {
+          "path": "models\\pandey_kumar_mode1\\286_f1859_four_benchmark_reference_comparison\\job2_adaptive_case3\\PK_ADAPT_CASE_3_PHYS.inp",
+          "sha256": "01257D09C89ED553FD21B4FCD1AC3380AB392AF612D7F459EB0D2514EAB76CB1",
+          "bytes": 3143488
+        },
+        {
+          "path": "models\\pandey_kumar_mode1\\286_f1859_four_benchmark_reference_comparison\\job2_adaptive_case3\\PK_F1859_J2_C3.inp",
+          "sha256": "DDDC337F311F90EBD130882D2D1CD9AD4F3F1EDF59C95F3DD25009727ACCC14A",
+          "bytes": 6176125
+        }
+      ]
+    },
+    {
+      "id": "REF_C_NARROW",
+      "job": "1425269.mmaster02",
+      "name": "PK_C3_N_ODB",
+      "kind": "fixed narrow-band RIKS (26,431 el corridor)",
+      "elements": 26431,
+      "exit": "wrapper 0 / analysis NOT COMPLETED",
+      "wall_s": 3158,
+      "terminal": {
+        "u2_mm": 0.05815848,
+        "RF2_kN": 2.444674
+      },
+      "severance": false,
+      "note": "Step-2 inc176 2U arc collapse; base deck 39A34B8F... (325 prep manifest). Only run traversing past peak toward hole arrest.",
+      "source": "models/pandey_kumar_mode1/325_c22_restart_investigation/c3_fixed_riks_prep/C3_FIXED_RIKS_PREP_MANIFEST_V2.json"
+    },
+    {
+      "id": "REF_D_BROAD",
+      "job": "1425098.mmaster02",
+      "name": "PK_COST_EXT_C3_N",
+      "kind": "fixed area-refined STATIC",
+      "elements": 146747,
+      "exit": 1,
+      "wall_s": 16876,
+      "cpu_s": 16800,
+      "peak": {
+        "RF2_kN": 5.134822
+      },
+      "terminal": {
+        "u2_mm": 0.070048,
+        "RF2_kN": 4.128885
+      },
+      "load_drop_pct": 19.590494081391707,
+      "severance": false,
+      "note": "Peak +18.5% vs 4.33 kN family = mesh-suspect; scalar metrics only (ODB purged). dt_min locked.",
+      "source": "results/validation/cost_analysis_extended/case3_normal_metrics.json"
+    },
+    {
+      "id": "RIKS_V1_ON_C",
+      "job": "1428557.mmaster02",
+      "name": "C3_FIXED_RIKS_V1_SOLVE",
+      "kind": "fixed RIKS retry on C mesh (max-arc 0.002)",
+      "elements": 26431,
+      "exit": 1,
+      "wall_s": 2781,
+      "cpu_s": 2690,
+      "accepted": 219,
+      "deck_sha256": "C93C950E1AEE29320E4C5C705CFF24C3CC7B8AD01B0D16C43DF5A3E65399C662",
+      "outcome": "NUMERICAL_STALL arc-collapse at Step-2 inc162; severance NOT reached; did NOT traverse Ref-C death.",
+      "source": "models/pandey_kumar_mode1/325_c22_restart_investigation/c3_fixed_riks_prep/C3_FIXED_RIKS_V1_SOLVE_RECEIPT.json"
+    },
+    {
+      "id": "F1861_UNIFORM",
+      "job": "1424466.mmaster02",
+      "name": "F1861_REF_C3",
+      "kind": "uniform reference (85,798 el intended)",
+      "elements": 85798,
+      "exit": 1,
+      "wall_s": 6,
+      "increments": 0,
+      "severance": false,
+      "outcome": "FAILED pre-solver staging gate (subroutine SHA mismatch c593dcb5 vs e5c98b6f); 0 increments; no ODB/RF-u. NOT a reference; recovery not repeated.",
+      "source": "results/validation/case3_sync_20261214/F1861_RECOVERY_RECORD.json",
+      "deck_sha256": "04C1F7A216226E507E0203FD204F22EBF5906F7808BBDC4E3ADD90187DFF305C"
+    },
+    {
+      "id": "METHOD_C_1425070",
+      "job": "1425070.mmaster02",
+      "name": "PK_COST_EXT_C3_MC",
+      "kind": "Method C 60-cycle adaptive (comparator, not fixed reference)",
+      "elements_initial": 4671,
+      "elements_peak": 26611,
+      "exit": 0,
+      "wall_s": 72944,
+      "cpu_s": 72229,
+      "peak_RF2_kN": 4.331822,
+      "terminal": {
+        "u2_mm": 0.271923,
+        "RF2_kN": 0.001695
+      },
+      "severance": true,
+      "note": "Only Case 3 run reaching 2-ligament severance. Force gates 20/60 PASS, 1 FAIL, 38 near-zero (matched-load recomputation).",
+      "source": "results/validation/cost_analysis_extended/case3_method_c_metrics.json"
+    }
+  ],
+  "qualification_verdict": "PARTIALLY_QUALIFIED",
+  "qualified_range": {
+    "u2_mm": [
+      0.0,
+      0.05
+    ],
+    "basis": "Joint agreement of REF_A, REF_B and Method C envelope to u=0.050; REF_C extends evidence to 0.058158 but single-mesh/single-run, so post-0.050 is evidence-only, not qualified."
+  },
+  "unqualified_range": "u > 0.058158 mm: no fixed-mesh accepted path; all fixed runs stalled/failed before severance."
+}

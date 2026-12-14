@@ -1,0 +1,17 @@
+{
+  "record": "CASE3_REFERENCE_FAILURE_DIAGNOSIS_V1",
+  "reviewed_commit": "bff8edbfe6150f511772e16afb8292f4d28d3e0d",
+  "evidence": {
+    "STATIC_DISPLACEMENT_CONTROL_BLINDNESS": "VERIFIED \u2014 STATIC runs (REF_A, REF_B, REF_D) cannot traverse snap-back; terminal points sit at/just past peak (REF_A 4.65% drop, REF_B 0.33% drop) where dRF/du turns negative. dt_min cutback exhaustion is the recorded death mode in ledger/F1859 audit.",
+    "RIKS_ARC_COLLAPSE": "VERIFIED \u2014 RIKS runs (REF_C base max-arc 0.05; V1 max-arc 0.002) both die by arc-length collapse (inc176 / inc162) with dArc~1e-4, zero negative eigenvalues reported in V1 receipt. V1 3-change bundle (init-arc, max-arc, CONTROLS-15) prevents isolated attribution.",
+    "MESH_RESOLUTION": "PARTIAL \u2014 12k/26k/45k agree on peak ~4.33 kN (REF_A/REF_B/MethodC peaks within 0.2%); 147k broad mesh peak +18.5% is mesh-suspect/outlier, NOT finer-is-truer. No fixed mesh demonstrated eastern-ligament completion, so mesh sufficiency for severance is UNPROVEN, not disproven.",
+    "CONSTITUTIVE_IMPLEMENTATION": "NO EVIDENCE OF DEFECT in fixed solves \u2014 identical frozen CE8D5EDC UEL across REF_A/B/C/D/V1; elastic-branch agreement to 0.05 mm across independent meshes supports implementation parity pre-initiation. Post-initiation divergence is path/arc instability, not demonstrated constitutive error.",
+    "F1861": "VERIFIED NON-NUMERICAL \u2014 staging hash gate, 0 increments. Excluded from all numerical rankings."
+  },
+  "hypotheses_not_evidence": [
+    "That a single RIKS parameter change (e.g. max-arc alone) would sever on B mesh \u2014 V1 bundle confounds init-arc+max-arc+iterations.",
+    "That 45k B mesh resolution alone guarantees eastern-ligament traversal \u2014 B died at peak under STATIC, RIKS-on-B untested.",
+    "That 147k mesh is the truth \u2014 its +18.5% peak contradicts the 3-way ~4.33 kN consensus and it also failed to sever."
+  ],
+  "smallest_discriminating_experiment": "ONE bounded RIKS solve on existing 45,009-el B mesh (deck in inventory), frozen CE8D5EDC, Step-1 STATIC to 0.05 unchanged, Step-2 RIKS with SINGLE declared change vs REF_C base family (max-arc 0.002, init-arc retained 0.002, NO CONTROLS card) so max-arc effect isolates vs V1 bundle. Fresh Decision A required; not executed here."
+}
