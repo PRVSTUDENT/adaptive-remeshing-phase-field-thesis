@@ -1,0 +1,26 @@
+{
+  "record": "C3-DET1-V1-FULL-REPLAY_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "REPLAY_MATCHES_LOCAL (environment exonerated; cutback-termination is deck-intrinsic)",
+  "authorization": "Validated Decision A HND-C22R-DET1DC-20261214-001 (one full replay, unmodified 0799AA6A, detector disabled). Consumed exactly once; 0 retries.",
+  "pbs_job_id": "1428580.mmaster02",
+  "deck_sha256": "0799AA6AF94E61DE2B11CE2BDB55F4829D5634E72F1FC2CA35F730DA4BAE782A",
+  "outcome": {
+    "abaqus_verdict": "THE ANALYSIS HAS NOT BEEN COMPLETED",
+    "error": "***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED at Step-2 inc12 attempt3 (time 1.00, dTime collapsed 0.00214 -> 1e-14)",
+    "hpc_sta_tail": ["2 11 3 0 2 2 1.00 0.00214 6.993e-14", "2 12 1U 0 5 5 1.00 0.00214 1.049e-13", "2 12 2U 0 4 4 1.00 0.00214 2.622e-14", "2 12 3U 0 4 4 1.00 0.00214 1.000e-14"]
+  },
+  "local_comparison_VERIFIED": {
+    "local_sta_tail": "IDENTICAL increment-for-increment (same step/inc/attempt/time/dTime values, same inc12 death) - D:/mc3_local/full_run/PK_METHOD_C_CASE3_CYCLE2.sta tail matches HPC replay exactly",
+    "conclusion": "The historical local C2 run ALSO terminated NOT COMPLETED at inc12. The local lineage proceeded because its orchestrator accepted the cutback/last-converged state and remeshed from it (relaxation creep), whereas HPC lineage decks (different STATIC controls/initialization) advanced with zero cutbacks. Cycle-2 divergence cause = solver-control + cutback-acceptance handling, NOT execution environment/build."
+  },
+  "evidence_files_local": {
+    "sta_sha256": "E06AC030067AC3531C9CE169227632304C47B146152CB637B83CE5C5899C5EB9",
+    "msg_sha256": "FBD4424EA6AB48E49E93E2B73BF8C326D990D85FB5DD13BA25B88EB1A384F3A5",
+    "exec_record_sha256": "B76CF0DCC832593EE7740E8A413D032FE8EDC10581100A8BE15159DE93272D4D",
+    "stdout_sha256": "5448A566B26CAAE67FB3439618A40284F2FFB8FB968107FF8E9630A002667A3F"
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_det1/attempts/c3det1_v1_solve_1428580.mmaster02/",
+  "accounting": {"pbs_consumed_this_operation": 1, "full_solves": 1, "retries": 0, "campaign_pbs_total": "1428556 DC + 1428557 solve + 1428579 DC + 1428580 replay = 4"},
+  "next_scientific_direction": "DET-2 (HPC-native C2 config replay comparison) / DET-3 (STATIC-vs-control isolation) now well-posed: divergence lives in deck controls + cutback-acceptance/remesh-retry logic. Detector freeze candidate unaffected (disabled in replay by design)."
+}
