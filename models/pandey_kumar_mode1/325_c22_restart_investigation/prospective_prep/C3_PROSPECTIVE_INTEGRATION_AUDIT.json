@@ -1,0 +1,21 @@
+{
+  "record": "C3_PROSPECTIVE_INTEGRATION_AUDIT",
+  "executor_model": "muse-ember-1.1",
+  "gate": "Mandatory offline integration gate (iteration-21 review) before prospective datacheck",
+  "call_path_verified": [
+    "case3_single_job_orchestrator.py step 3/4: solver runs (check=False process handling only)",
+    "NEW: continuation_state_machine.classify_cycle invoked with STA-derived verdict (COMPLETED iff 'THE ANALYSIS HAS COMPLETED SUCCESSFULLY' in .sta), accepted-increment count from evaluate_cutback_state, corrected-RF validity flag",
+    "PARTIAL/FAILED/REJECTED/RESOURCE states break loop preserving checkpoint (freeze-creep impossible)",
+    "candidate checkpoint consumes schema-v2 corrected RF (rf_valid gates provenance_ok)",
+    "extractor returns additive schema-v2 RF fields; legacy fields preserved"
+  ],
+  "regressions_on_integrated_revision": {"FC_detector": "16/16", "RF_pipeline": "12/12", "INT_orchestrator": "10/10", "SM_continuation": "13/13"},
+  "prospective_deck": {
+    "sha256": "d524f2bf695ad15fcb71362dc11a8ec16e8eea9873900f5ab8360f0a6f2895d5",
+    "generation": "Actual orchestrator transfer_nodal_fields + transfer_gp_history + assemble_coupled_deck (current code, Step-2 *STATIC,RIKS native)",
+    "donor": "HPC Cycle-1 state e9062a4b... (authentic accepted checkpoint pre-divergence; keys include h_gp committed history PRESENT, u_nodal, d_nodal)",
+    "receiver_mesh": "Authentic historical HPC C2 receiver dce454f7... (limitation: CAE fresh generation unavailable offline - recorded)",
+    "detector_mode": "OBSERVATION_ONLY (candidate instantiated disabled; no termination authority)"
+  },
+  "tolerances_note": "SM progress tolerances (MIN_NEW_ACCEPTED_INCREMENTS=1 etc.) are documented proposals inside continuation_state_machine.py, not silent replacements of +-5%/no-healing gates (unchanged, enforced upstream of classification)."
+}

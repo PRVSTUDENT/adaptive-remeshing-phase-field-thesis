@@ -1994,6 +1994,40 @@ class Case3SingleJobOrchestrator(object):
                 c_eval = self.evaluate_cutback_state(cycle_sta)
                 print("[Cycle %d - 4/4] Cycle Evaluation: %s" % (cycle_idx, str(c_eval)))
 
+            # --- CORRECTED cycle-acceptance state machine (candidate, guarded) ---
+            # Solver verdict from authentic STA/MSG records (never ret code).
+            # PARTIAL/FAILED/REJECTED cycles preserve the accepted checkpoint
+            # but do NOT advance the ordinary remeshing loop (freeze-creep fix).
+            _sm_state = None
+            try:
+                from continuation_state_machine import classify_cycle as _sm_classify
+                _verdict = "NOT_COMPLETED"
+                _sta_txt = ""
+                if os.path.isfile(cycle_sta):
+                    with open(cycle_sta, "r", errors="replace") as _f:
+                        _sta_txt = _f.read()
+                if "THE ANALYSIS HAS COMPLETED SUCCESSFULLY" in _sta_txt:
+                    _verdict = "COMPLETED"
+                _acc_beyond = 0
+                _arc_prog = 0.0
+                if os.path.isfile(cycle_sta):
+                    _ev = self.evaluate_cutback_state(cycle_sta)
+                    _acc_beyond = int(_ev.get("accepted_increments") or 0)
+                _rf_ok = bool(getattr(self, "_candidate_rf_valid", True))
+                _sm_state, _may_adv, _sm_reason = _sm_classify(
+                    _verdict, _acc_beyond, _arc_prog,
+                    getattr(self, "_candidate_u_progress_mm", None),
+                    bool(getattr(self, "_candidate_transfer_gate_ok", True)), _rf_ok)
+                print("[Cycle %d SM] state=%s may_advance=%s (%s)" % (cycle_idx, _sm_state, _may_adv, _sm_reason))
+                if _sm_state in ("PARTIAL_WITH_ACCEPTED_CHECKPOINT", "FAILED_WITHOUT_ACCEPTED_CHECKPOINT",
+                                  "TRANSFER_REEQUILIBRATION_REJECTED", "RESOURCE_LIMITED"):
+                    print("[Cycle %d SM] Advancement BLOCKED (%s): preserving checkpoint; "
+                          "recovery requires independently reviewed operation." % (cycle_idx, _sm_state))
+                    break
+            except Exception as _sm_e:
+                print("[Cycle %d SM] state machine unavailable (%s); legacy advancement preserved (candidate-only gate)."
+                      % (cycle_idx, _sm_e))
+
             # Per-cycle state advancement: extract solved state and update donor for subsequent cycles
             print("[Cycle %d - State Advancement] Extracting cycle state for %s..." % (cycle_idx, cycle_job))
             try:
