@@ -1,0 +1,25 @@
+{
+  "record": "BRIDGE_TRANSPORT_BLOCKER_AND_RECONCILIATION_V1",
+  "handoff_id": "HND-C22R-LINEAGE-20261214-001",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "publication": {
+    "status": "PUBLISHED_AND_ANSWERED_TRANSPORT_INVALID",
+    "request_archive": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/archive/request_20261214_093615_HND-C22R-LINEAGE-20261214-001.txt (16,573 bytes); repo copy sha256 FF9472F8...",
+    "guard_result": "PAD_SINGLE_RUNTIME_GUARD passed (exactly one PAD.RobotV2 bridge-flow runtime PID 31160 reused; LaunchPad suppressed). Two PAD.AutomationServer processes (1848 Console.Host child, 30232 Designer child) are NOT duplicate bridge consumers under the guard criterion - earlier ITER1 block was over-conservative and is hereby corrected.",
+    "response_archive": "response_20261214_093615_HND-C22R-LINEAGE-20261214-001.json (9,308 bytes); repo copy sha256 6BF85FBC...",
+    "transport_defect": "Response file contains the INNER review JSON only (protocol/correlation_id/task_id/decision present and matching). The Tampermonkey OUTER wrapper (bridge_handoff_id/status/copied_at/response_chars/response) is ABSENT, so Read-BridgeValidatedReply fails closed: BRIDGE_RESPONSE_CORRELATION_MISMATCH on both publish-poll and Resume attempts. No wrapper fabricated; pending bridge_response.ready preserved untouched.",
+    "inner_reply_substance_UNVALIDATED_NOT_ACTED_ON": {
+      "reviewer_model": "GPT-6.2",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "action": "WAIT",
+      "master_goal_status": "OPEN",
+      "direction": "Deterministic Cycle 0-2 reproduction REQUIRED before C22R-C1 execution; C22R-C1 = DEFER_NUMERICAL_EXECUTION",
+      "next_operation": "wait (0 PBS, 0 solves, 0 experiments authorized)",
+      "note": "Recorded for transparency only. Governance: unvalidated transport != authorization. Executor will NOT execute its next_instruction until a validated reply (outer OK + matching correlation) is obtained via the publisher."
+    }
+  },
+  "exact_resume_condition": "Owner: ensure the Tampermonkey userscript wraps the ChatGPT reply into the OUTER clipboard JSON on the next transaction (check extension enabled on the ChatGPT tab, conversation focused, no extra Enter while armed), then either (a) Resume this same correlation after the wrapper is produced for the preserved response, or (b) authorize a fresh superseding handoff (new ID) once wrapper health is confirmed. Do NOT resend HND-C22R-LINEAGE-20261214-001 blindly while bridge_response.ready is pending.",
+  "resources": {"pbs": 0, "abaqus_solves": 0, "bridge_publications": 1},
+  "master_goal_status": "OPEN"
+}

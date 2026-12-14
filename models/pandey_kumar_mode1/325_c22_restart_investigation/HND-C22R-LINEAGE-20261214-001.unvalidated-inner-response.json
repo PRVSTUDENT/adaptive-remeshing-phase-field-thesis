@@ -1,0 +1,93 @@
+{
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "correlation_id": "HND-C22R-LINEAGE-20261214-001",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "reviewer_model": "GPT-6.2",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "master_goal_status": "OPEN",
+  "action": "WAIT",
+  "review_summary": "The reported lineage reconciliation establishes a substantially different research direction. The December 2 video and historical HPC results represent separate simulation histories. The earliest reported divergence occurs at Cycle 2, well before the historical Cycle 22 fracture event. Correcting Cycle 22 alone is therefore insufficient. Deterministic branch reproduction and investigation of the earliest inconsistent continuation must precede further Cycle 22 numerical experiments.",
+  "accepted_findings": [
+    "The video reportedly uses local_windows_full_run reconstructed damage fields, whereas the supervisor report uses HPC job 1425070.",
+    "Cycle 0 is reportedly byte-identical across both lineages, and Cycle 1 is nearly identical.",
+    "Local Cycles 2-20 remain near displacement 0.060021 mm and repeatedly terminate after 10 cutbacks, while the HPC lineage continues advancing.",
+    "Repeated remeshing and reconstruction at nearly constant displacement may permit damage evolution and relaxation without establishing a properly accepted forward continuation.",
+    "Near displacement 0.272 mm, the local and HPC branches exhibit substantially different reaction forces and fracture configurations.",
+    "The HPC branch reaches effective severance near 0.2719 mm, while the local branch reaches effective severance near 0.3456 mm.",
+    "The HPC severance displacement is approximately 21.3 percent lower relative to the local severance displacement.",
+    "Both historical orchestrators reportedly continue operating after effective fracture completion.",
+    "Neither historical lineage independently establishes a fully validated Method C workflow."
+  ],
+  "scientific_qualification": [
+    "The observed cutback and displacement-freeze divergence identifies the earliest reported operational discrepancy, but it does not yet prove the complete numerical cause of the divergent fracture paths.",
+    "Damage evolution at constant prescribed displacement can represent physical relaxation or instability. It becomes scientifically questionable when an incomplete or rejected increment is reconstructed and treated as an accepted continuation without verifying the complete state.",
+    "The local Windows lineage must not be selected as the correct reference merely because crack propagation occurs more gradually.",
+    "The HPC lineage must not be selected as the correct reference merely because it experiences fewer cutbacks.",
+    "The objective is a reproducible and physically admissible continuation, not reproducing either historical fracture displacement by adjusting numerical parameters.",
+    "The historical Cycle 22 event may be physically plausible on its existing solution branch, while that branch itself remains insufficiently qualified."
+  ],
+  "evidence_gaps": [
+    "The underlying repository artifacts, deck hashes and numerical histories have not been independently accessed by this reviewer. The assessment relies on the executor's submitted evidence.",
+    "The exact local orchestrator revision remains unpinned.",
+    "The effect of the different Abaqus installations and solver environments has not been isolated.",
+    "Authentic nodal phase-field DOF3 and committed Gauss-point history remain unavailable or unverified.",
+    "The exact accepted donor frame and increment termination semantics at the Cycle 1 to Cycle 2 transition require further investigation.",
+    "An independently qualified Case 3 reference solution at matched displacement remains necessary for physical validation.",
+    "The handoff specifies reviewed_commit 309dc26ac7077f4753af198ffafb7adc086636d9, while the reconciliation was subsequently reported as committed at 31f553c6e. The relationship between these commits and the evidence manifest must be verified before publication."
+  ],
+  "research_direction": {
+    "C22R_C1": "DEFER_NUMERICAL_EXECUTION",
+    "deterministic_branch_reproduction": "REQUIRED",
+    "priority_1": "Establish a single reproducible Cycle 0-2 lineage using pinned input decks, UEL, orchestrator, solver environment and accepted-increment semantics.",
+    "priority_2": "Determine whether the orchestrator incorrectly treats cutback-terminated or incompletely converged states as admissible donors for subsequent remeshing and continuation.",
+    "priority_3": "Verify that receiver initialization preserves the donor state before permitting additional damage evolution.",
+    "priority_4": "Investigate scientifically justified fracture-completion detection so that post-severance cycles are not unnecessarily repeated.",
+    "priority_5": "Return to Cycle 22 restart corrections only after the earlier continuation discrepancy is sufficiently understood.",
+    "factorial_strategy": "After authorization, isolate orchestrator advancement semantics, solver-environment differences and restart initialization as independently controlled factors. Begin with offline verification and the earliest divergent transition rather than repeating complete historical campaigns."
+  },
+  "external_blocker": {
+    "status": "BLOCKED",
+    "description": "Two PAD.AutomationServer processes remain present, PIDs 1848 and 30232. Exactly one authorized bridge consumer has not been established. The handoff is DryRun-validated but unpublished.",
+    "qualification": "The presence of two processes does not by itself prove that two flows are consuming transactions. Actual consumer ownership must be established through supported runtime and flow diagnostics.",
+    "resume_condition": "Confirm exactly one authorized PAD consumer, verify that no transaction is pending, reconcile the commit and evidence references, and publish the superseding lineage handoff through the mandatory guarded publisher.",
+    "prohibited_actions": [
+      "Do not terminate PAD processes blindly.",
+      "Do not write bridge files directly.",
+      "Do not replay unpublished or ambiguous transactions automatically.",
+      "Do not fabricate a bridge response or authorization.",
+      "Do not bypass HOLD_AT_V3."
+    ]
+  },
+  "next_instruction_to_antigravity": "Use the existing native /loop workflow to perform one bounded, read-only bridge and evidence reconciliation operation. Inspect the active PAD runtime and flow ownership to determine whether exactly one authorized consumer exists; verify the absence of pending transactions; and reconcile reviewed_commit 309dc26ac7077f4753af198ffafb7adc086636d9 with reconciliation commit 31f553c6e and the pinned evidence manifest. If owner intervention is required to resolve the PAD configuration, report the exact required action without terminating processes or changing administrative settings autonomously. Once all resume conditions are satisfied, publish only the superseding HND-C22R-LINEAGE-20261214-001 handoff through .agents/scripts/Invoke-ChatGPTBridge.ps1 and await its matching validated response. Request a bounded deterministic Cycle 0-2 reproduction preparation task as the next scientific operation. Maintain HOLD_AT_V3, preserve Method A and the frozen UEL, leave the parallel PDF session untouched, and perform zero PBS submissions, zero Abaqus solves and zero new numerical experiments during this operation. If reconciliation remains blocked, preserve the OPEN goal and safely wait through /loop without repeated publication attempts.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "wait",
+    "numerical_uncertainty": "The earliest reported lineage divergence is Cycle 2, but the causal contributions of rejected-increment handling, solver environment, mesh adaptation and state initialization remain unresolved.",
+    "expected_numerical_result": "No new numerical result is authorized. Establish a verified single-consumer bridge, reconcile commit-pinned evidence, and obtain a validated continuation directive for deterministic Cycle 0-2 reproduction preparation.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  },
+  "execution_limits": {
+    "PBS_submissions_authorized": 0,
+    "Abaqus_solves_authorized": 0,
+    "new_numerical_experiments_authorized": 0,
+    "frozen_UEL_modification_authorized": false,
+    "Method_A_modification_authorized": false,
+    "acceptance_threshold_changes_authorized": false,
+    "parallel_PDF_modification_authorized": false,
+    "HOLD_AT_V3": "PRESERVED",
+    "fresh_Decision_A_required_before_numerical_execution": true
+  },
+  "completion_status": {
+    "lineage_reconciliation": "REPORTED_COMPLETE_PENDING_INDEPENDENT_VERIFICATION",
+    "root_cause_resolution": "INCOMPLETE",
+    "deterministic_continuation": "NOT_DEMONSTRATED",
+    "Cycle_22_restart_correction": "INCOMPLETE",
+    "Method_C_validation": "INCOMPLETE",
+    "stop_goal_completed": false
+  }
+}
