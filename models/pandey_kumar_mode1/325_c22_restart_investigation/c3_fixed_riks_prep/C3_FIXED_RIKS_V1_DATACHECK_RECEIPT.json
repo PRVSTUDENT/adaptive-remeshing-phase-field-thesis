@@ -1,0 +1,27 @@
+{
+  "record": "C3-FIXED-RIKS-V1-DATACHECK_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "DATACHECK_PASSED",
+  "authorization": "Validated bridge reply HND-C22R-HANDOFF2-20261214-001 (APPROVE/CONTINUE, conditional datacheck-only) + owner instruction 'handoff again' after bridge fix; exactly 1 PBS, 0 solves, 0 retries",
+  "pbs_job_id": "1428556.mmaster02",
+  "operation_id": "C3-FIXED-RIKS-V1-DATACHECK",
+  "deck_sha256": "C93C950E1AEE29320E4C5C705CFF24C3CC7B8AD01B0D16C43DF5A3E65399C662",
+  "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "manifest_sha256_local": "F7994D6F... (V2 prep manifest); execution manifest C3_FIXED_RIKS_V1_AUTHORIZATION.json adapter mode1-qualified-batch-v2 (engine CE8D path per 324 precedent)",
+  "execution": {"wrapper": "scripts/hpc/Invoke-Mode1Execution.ps1 (preflight TECHNICAL_PREFLIGHT_PASS datachecks=PASS_BOTH after adapter correction; engine gate satisfied via qualified-batch-v2/CE8D path)", "environment": "TU Freiberg HPC abaqus/2023, ifort 2021.13.0, license4.imfd.tu-freiberg.de (5 tokens, 225/300 remain)", "resources": "1 CPU, 16 GB, walltime 16.0s solver (jobstate E), queue normal_imfdfkmq via entry"},
+  "evidence_files_local": {
+    "dat": {"sha256": "D010F357CD2C28C4BF18909DE6CCD58BCC83E151DB7D5DB5FFC4CB725C340D36", "banner": "ANALYSIS DATACHECK COMPLETE", "error_count_grep": 0},
+    "msg": {"sha256": "98D8755B511134C7EBD0FFC5ED2FBFC33C1E4302EBCC30EE7A4208D77618E6CF"},
+    "stdout": {"sha256": "E6D16E33939976AEF423E857EFF211C96FD75B2D911119C71F4C40FC1A28D851", "verdict": "Abaqus JOB C3_FIXED_RIKS_V1_DC COMPLETED; UEL compiled+linked clean (remarks only)"},
+    "exec_record": {"sha256": "D8E673FDB0D4218F3DACFBF5A0ABB5FCEF6AA24FB541FA9E2EFD97CBB5FBA55A", "rc": 0, "wall_s": 16.0056, "reservation": "RES-C3FIXEDRIKS-V1-DC-325"}
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_c22_riks/attempts/c3riks_v1_dc_1428556.mmaster02/ (ODB 13MB + STT retained remotely; not transferred - datacheck ODB is input-processing only)",
+  "interpretation_limits": "Datacheck PASS establishes input/UEL compatibility ONLY (per authorization). No post-peak convergence, history, equilibrium-path or fracture claim. Full solve NOT authorized by this receipt.",
+  "accounting": {"pbs_consumed_this_operation": 1, "datachecks": 1, "full_solves": 0, "retries": 0},
+  "fracture_completion_stopping_rule": {
+    "record": "Implemented offline replay (stopping_replay.py): COMPLETE iff [connected d>=0.9 path notch->hole->right-edge] AND [RF2 < 1% of peak] for 2 consecutive cycles",
+    "HPC_replay": "stop_at Cycle 23 (37 cycles saved vs 60; first complete C22 streak1, confirmed C23 streak2; audited cycles only, unaudited treated incomplete)",
+    "LOCAL_replay": "stop_at Cycle 54 via tip_x>=64 PROXY (reconstructed tip, flagged; 2 cycles saved vs 56; C53 first complete)",
+    "generalization": "Rule uses connectivity+force+stability only (no cycle numbers/geometry constants beyond peak-relative force); applicable to other benchmarks with seed/boundary sets defined per geometry. Thresholds (0.9, 1%, 2 cycles) are PROPOSAL for supervisor confirmation - not silently adopted as acceptance criteria."
+  }
+}

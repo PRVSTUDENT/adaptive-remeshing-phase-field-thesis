@@ -1,0 +1,46 @@
+{
+  "batch_name": "M1_C3_FIXED_RIKS_V1_BATCH",
+  "campaign_id": "CASE3_FIXED_MESH_RIKS_REFERENCE",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_FIXED_MESH_RIKS_DATACHECK_ONLY",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_c22_riks",
+  "files": {
+    "PK_C3_REF26431_RIKS_DRAFT.inp": "c93c950e1aee29320e4c5c705cff24c3cc7b8ad01b0d16c43df5a3e65399c662",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_C3_FIXED_RIKS_V1_DC.pbs": "307da49076e06baf5b47f5e07ec560fd890291700ff3c2633f8ebe674fa4f489"
+  },
+  "jobs": [
+    {
+      "id": "C3_FIXED_RIKS_V1_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Fixed-mesh Case3 RIKS datacheck only (26,431 el., Case-5 arc settings; 1 CPU, 16 GB, 1 h). NO SOLVE authorized.",
+      "input": "PK_C3_REF26431_RIKS_DRAFT.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_C3_FIXED_RIKS_V1_DC.pbs",
+      "datacheck": "C3_FIXED_RIKS_V1_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_c22_riks/submit_C3_FIXED_RIKS_V1_DC.pbs\"",
+      "command_sha256": "88fe20aad1c6a787d276e27350a1494c78e26ce90117008ae787bb7633045dc0"
+    }
+  ],
+  "hypothesis": "Revised RIKS controls (init arc 0.001, max arc 0.002, CONTROLS max-iter 15; Case5 precedent verbatim) traverse past Ref-C death point (inc176, u=0.058158, RF=2.444674). Datacheck verifies input/UEL compatibility ONLY; no convergence claim.",
+  "acceptance": "Datacheck banner COMPLETE with 0 errors (warnings classified); deck/UEL hashes exact; then STOP - full solve requires separate validated authorization.",
+  "submission_authorized": true,
+  "datacheck_authorized": true,
+  "solve_authorized": false,
+  "activation": "Bound to validated bridge reply HND-C22R-HANDOFF2-20261214-001 (APPROVE/CONTINUE, conditional datacheck-only, C93C950E). Named-job once-only enforced by mode1_execution_gate. HOLD_AT_V3 preserved outside this single datacheck exception.",
+  "review_correlation_id": "HND-C22R-HANDOFF2-20261214-001"
+}
