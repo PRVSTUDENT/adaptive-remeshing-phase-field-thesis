@@ -1,0 +1,40 @@
+{
+  "record": "C3-FIXED-RIKS-PREP_V1_ISOLATED_DRAFT_MANIFEST",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "status": "PREPARED_NOT_RUN (0 PBS, 0 solves, 0 datachecks) - execution requires explicit Decision A",
+  "base_deck": {
+    "source_job": "1425269.mmaster02 PK_C3_N_ODB (COMPLETED wrapper Exit0; analysis NOT COMPLETED at Step-2 inc176 2U)",
+    "remote_path": "/scratchtemp/pr21vyci/runs/case3_normal_narrow_band_odb/PK_COST_CASE3_NORMAL_SDV1.inp",
+    "sha256": "39A34B8F3C67D3FB8ECB25C1A2D39DD55F220806F7FECB7D025925096C8576CD",
+    "bytes": 11443214,
+    "elements_physical": 26431,
+    "UEL": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (frozen, identical)",
+    "base_Step2": "*STATIC, RIKS 0.002, 1.0, 1.0E-14, 0.05, 1.0; *BOUNDARY OP=MOD N_RP 2,2,0.345606; INC=20000",
+    "base_outcome": "Step-2 incs 1-175 accepted with frequent 1U cutbacks; arc increment collapsed to ~4e-4; inc176 attempts 1U/2U rejected -> NOT COMPLETED at u=0.058158480, RF=2.444674. RIKS alone on this mesh/settings did NOT reach severance."
+  },
+  "candidate_mesh_assessment": {
+    "26k_narrow_C": "h_ref=0.14mm corridor notch->hole->right edge (deck header); cheapest (26k); proven past-peak traversal to RF 2.44; ligament resolution at right edge demonstrated by C22H-era audits on similar corridor meshes. RECOMMENDED first RIKS reference candidate.",
+    "45k_oneshot_B": "F1852 damage-envelope mesh (45,009); best initiation resolution; died at peak under STATIC (never tried RIKS); cost ~1.7x C. Backup candidate if C mesh fails ligament-resolution audit.",
+    "147k_broad_D": "146,747 el.; peak mesh-dependence (+18%) unresolved; ODB purged; cost unjustified for first reference. NOT selected."
+  },
+  "draft_deck": {
+    "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/c3_fixed_riks_prep/PK_C3_REF26431_RIKS_DRAFT.inp",
+    "sha256": "66E131BA513E529AC23D5FAF981224F561D78BCB69174D7A618CD66BADB3AEB7",
+    "bytes": 11443904,
+    "change_vs_base": "Header comment block ONLY (690 bytes prepended). No card/physics/BC changes in this prep revision - settings decisions below are PROPOSED for the execution deck, to be applied under Decision A with fresh hash.",
+    "proposed_execution_settings": {
+      "Step-1": "UNCHANGED (STATIC to u2=0.050, proven path; Step-1 terminal RF 3.908004 @0.05 verified)",
+      "Step-2_RIKS": "Adopt Case-5 proven family: *STATIC, RIKS 0.001, 1.0, 1.0E-14, 0.002, 1.0 (initial arc 0.001 vs base 0.002; max arc 0.002 vs base 0.05) + *CONTROLS, PARAMETERS=TIME INCREMENTATION max-iterations=15 (Case5 precedent). Rationale: base max-arc 0.05 permits overshoot into the snap-back wall followed by collapse to 4e-4 arcs and rejection spirals (inc158-176 pattern); Case5 severance used max 0.002. BOUNDARY target: retain base terminal reference value ONLY as RIKS reference-load bound (arc-length ordering preserved; LPF/u2 reported per accepted increment, NOT assumed monotonic).",
+      "termination": "Severance-aware proposal (for authorization, thresholds NOT changed): stop when (connected d>=0.9 path notch->right edge) AND (RF2 < 1% of peak) on 2 consecutive accepted frames; archive full RF/LPF/u2 history regardless. Max INC=20000 retained.",
+      "outputs": "Retain base FIELD/HISTORY outputs (RP U/RF every inc; SDV element output) - ODB size acceptable per Ref-C precedent (2.3GB/236 frames at FREQUENCY=1... reduce FIELD frequency if storage review requires; decision at execution prep)"
+    },
+    "compatibility": "Frozen CE8D UEL compatible (Ref-C ran it; Cases 2/5 RIKS severed with same UEL family). History during snap-back: UEL trial/committed COMMON lifecycle (LOP1/LOP2) handles rejected increments by restore-on-retry - verified in source audit; irreversibility via d>=lb in later combined UEL only - 290 production UEL relies on H-monotonicity (documented limitation, unchanged)."
+  },
+  "execution_proposal_bounded_NOT_authorized": {
+    "operation": "ONE fixed-mesh RIKS reference solve on HPC via Invoke-Mode1Execution.ps1 (serial 1 CPU, <=16GB, walltime by precedent: Ref-C 3158s for partial; full severance unknown - propose 8h cap with watchdog)",
+    "prerequisites": ["Decision A naming exact deck hash (post-settings-application)", "datacheck job first (separate accounting if required by wrapper)", "notification contract live check at submission"],
+    "success_measurable": "Accepted-increment RF/LPF/u2 path archived to either severance (connected 0.9 path + RF<1% peak) or documented arc-collapse termination with last-accepted state - either outcome is a valid reference datum; NO extrapolation beyond last accepted increment."
+  },
+  "resources_consumed_this_prep": {"pbs": 0, "solves": 0, "datachecks": 0, "remote_ops": "read-only ls/cat/sha256sum/grep/sed on Ref-C + Case5 dirs via guarded SSH"}
+}

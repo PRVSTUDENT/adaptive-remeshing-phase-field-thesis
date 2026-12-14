@@ -1,0 +1,43 @@
+{
+  "record": "C3-DET-C02-PREP_V1_DETERMINISTIC_CYCLE_0_2_MANIFEST_AND_ACCEPTED_INCREMENT_AUDIT",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "authorization_basis": "Unvalidated inner reply HND-C22R-SUPERSEDE-20261214-001 (APPROVE prep-only) recorded transparently; executed ONLY as zero-PBS/zero-solve preparation under TASK §13(4) read-only scope. No numerical execution performed or authorized by this artifact.",
+  "pinned_lineage": {
+    "initial_mesh_deck": {"path_repo": "models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp", "sha256": "1B3C9A62A9644E1E9FD6E8F4AD4B2DC734D69688D80E2655B0A11F8A7A7BDDC2", "elements": 4671, "note": "Byte-identical local/HPC/remote (verified)"},
+    "cycle1_deck_local": {"path": "D:/mc3_local/full_run/PK_METHOD_C_CASE3_CYCLE1.inp", "sha256": "5CB9FFDF7A1A16ADA3286F28B065EB4466ECBBB1BC3DF7EF815694E29A7F4EBC", "note": "Matches video script HASHES[1] exactly"},
+    "cycle2_deck_local": {"path": "D:/mc3_local/full_run/PK_METHOD_C_CASE3_CYCLE2.inp", "sha256": "0799AA6AF94E61DE2B11CE2BDB55F4829D5634E72F1FC2CA35F730DA4BAE782A", "note": "Matches video script HASHES[2] exactly"},
+    "cycle1_deck_HPC_remote": {"sha256": "21364D79175E0D5325A8BE9BFA577C766C838203D4EDB2F180503F163567F5E2", "elements": 6825, "note": "DIFFERENT mesh from local C1 (6835 el. per render script) - mesh-generation nondeterminism across environments is itself a divergence contributor to pin down"},
+    "UEL": {"sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6", "note": "Identical local (D:/mc3_local/full_run/f42_mixed_uel.for) and repo/HPC - UEL is NOT the divergence source"},
+    "orchestrator": {"path": "models/pandey_kumar_mode1/290_method_c_case3/case3_single_job_orchestrator.py", "current_sha256": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D", "git_head_for_file": "4cf91e6f9 (2026-11-24)", "gap": "Exact revision executed by local run (2026-11-23) NOT pinned in artifacts; local run predates 4cf91e6f9 by ~1 day - file at 23faee2b6/f570d339c era. Reproduction must pin by checkout, not current HEAD."},
+    "solver_environments": {
+      "local": "Abaqus 2024 (.msg header 23-Nov-2026), Windows, license 'Team-SolidSQUAD' localhost (governance flag: NOT university entitlement per N0-LICENSE-01 precedent - any future local reproduction must use entitled license or HPC)",
+      "HPC": "Abaqus 2023, ifort 2021.13.0, license4.imfd.tu-freiberg.de (verified in prior datachecks)",
+      "compiler_local": "NOT RECORDED in artifacts (gap)"
+    },
+    "loading_semantics": "Step-1 STATIC to u2=0.05 (50 incs local C0); Step-2 advance: local C0 STATIC (cutback-terminated, 13 incs); HPC C0 same deck; receivers Step-1-Hold CONST_HOLD + Step-2-Advance RIKS (HPC decks verified); local C2 Step-2 STATIC per .sta (no RIKS flag in sta header columns - INCREMENT TIME/LPF pattern differs; treat as STATIC-displacement advance, to confirm from deck in reproduction prep)"
+  },
+  "accepted_vs_rejected_audit": {
+    "local_C0": {"result": "COMPLETED-equivalent cutback-terminated AFTER reaching u=0.056110 (Step-2 incs accepted to floor; terminal frame = last converged). Donor for C1 = accepted Step-2 terminal. VALID donor extraction (matches HPC bit-for-bit)."},
+    "local_C1": {"result": "COMPLETED SUCCESSFULLY (202 incs Step-2, 0 cutbacks per summary; .sta tail verified). Donor for C2 = accepted terminal u=0.060000. VALID."},
+    "local_C2_DECISIVE": {
+      "sta_evidence": "Step-1 inc1 accepted (2 iters, u=0.060021 hold). Step-2 inc1 accepted (2 iters). Incs 2-11: EVERY attempt marked U (rejected), dt cutback 2e-3 -> 6.99e-14; inc12 attempt3U at dt=1e-14 floor -> ANALYSIS HAS NOT BEEN COMPLETED.",
+      "accepted_state": "Last accepted = Step-2 inc1 (u=0.060021, RF terminal 3.351529). Incs 2-12 trial states correctly discarded by Abaqus (LOP1 restore on retry). Orchestrator extract (state JSON) = inc1 accepted fields - NO trial contamination in donor extraction itself.",
+      "orchestrator_semantics": "evaluate_cutback_state -> CUTBACK_TERMINATED; remesh from accepted inc1; next target = actual(0.060021)+0.01 nominal... but Step-1-Hold of next cycle re-imposes hold at donor actual u2, and Step-2 again dies at inc2 - because the SAME snap-back wall at initiation+relaxation is re-encountered on the new mesh. Damage creeps because each cycle's accepted inc1 + hold relaxation advances damage/tip slightly (tip 17.0mm at C2 -> 29.3mm at C20) WITHOUT displacement advance.",
+      "verdict": "Orchestrator does NOT misuse rejected trials as donors (accepted-inc1 extraction verified). The pathology is SEMANTIC: cutback-terminated cycles are treated as valid progression steps (remesh+retry forever) instead of a STOP/ESCALATE signal (switch to RIKS or accept branch termination). Repeated remeshing at constant displacement is admissible ONLY as relaxation study - as loading progression it artificially accumulates transfer+relaxation path dependence."
+    },
+    "HPC_C2": {"result": "COMPLETED to nominal 0.070009 (metrics cutbacks=0). Same wall traversed under RIKS Step-2-Advance (HPC receiver decks use *STATIC, RIKS for Step-2) - arc-length follows snap-back instead of dying at dt floor. This - solver control choice in receiver deck generation - is the immediate divergence mechanism, amplified by Abaqus version differences."}
+  },
+  "deterministic_reproduction_plan_C0_C2": {
+    "objective": "Reproduce ONE branch deterministically: same pinned inputs -> same trajectory across environments, OR document irreducible environment dependence with evidence.",
+    "pinned_inputs": ["coarse deck 1B3C9A62", "UEL CE8D5EDC", "orchestrator @ pinned commit (choose 23faee2b6-era matching local run date, record hash)", "mesh generator seed/settings as in decks (mesh files themselves hash-pinned: local C1 5CB9FFDF / C2 0799AA6A vs HPC remote C1 21364D79 - reproduction should FIRST reuse pinned deck files verbatim, isolating solver from meshgen)", "Abaqus version + compiler recorded in .com/.msg headers"],
+    "cells_minimum_informative": [
+      {"id": "DET-1", "what": "Replay local C2 deck verbatim on HPC Abaqus 2023 (1 CPU, serial)", "question": "Does HPC solver also dt-die at inc2 (deck/solver-control cause) or traverse (version cause)?", "measurable": "Step-2 accepted inc count + terminal u2/RF2 vs local (0.060021 / 3.351529)"},
+      {"id": "DET-2", "what": "Replay HPC C2-equivalent deck (remote PK_METHOD_C_CASE3_CYCLE2.inp hash TBD) on HPC", "question": "Baseline HPC branch reproducibility (exact replay)", "measurable": "Terminal u=0.070009 RF=3.028735 replication within solver tolerance"},
+      {"id": "DET-3", "what": "Same local C2 deck with Step-2 converted STATIC->RIKS (only change)", "question": "Is solver control (RIKS) sufficient to traverse, all else pinned?", "measurable": "Accepted incs beyond inc1; u2 advance; RF path vs HPC branch"}
+    ],
+    "not_authorized": "All cells require explicit Decision A + execution wrapper; this prep authorizes none. Estimated: DET-1/2 datacheck+solve minutes-scale; DET-3 identical cost class.",
+    "arc_length_note": "Method-C receiver Step-2 already uses RIKS on HPC lineage - reproduction must record arc-length params from actual decks (HPC C1 deck: *STATIC,RIKS 0.002,1.0,1e-14,0.05,1.0 verified) vs local C2 deck (verify card in prep execution proposal)."
+  },
+  "resources": {"pbs": 0, "solves": 0, "datachecks": 0}
+}
