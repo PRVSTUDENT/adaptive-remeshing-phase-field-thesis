@@ -1,0 +1,29 @@
+{
+  "record": "C3-DET2-V1-FULL-REPLAY_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "REPLAY_COMPLETED_IDENTICAL (RIKS config bitwise-reproducible; STATIC-vs-RIKS attribution conclusive modulo mesh confound)",
+  "authorization": "Transport-validated Decision A HND-C22R-DET2DC-20261214-001 (C3-DET2-FULL-REPLAY-V1) + governance addendum. Consumed exactly once; 0 retries; detector DISABLED.",
+  "pbs_job_id": "1428592.mmaster02",
+  "deck_sha256": "01621C3FFB454D1EF7FB1271FCEB92D318B0A2788BD2D52844F77E1D7750F963",
+  "outcome": {
+    "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "terminal": "Step-2 inc483 att1, LPF=1.00, dArc=0.002069",
+    "counts": {"attempts": 525, "accepted": 484, "cutback_attempts": 41},
+    "terminal_dat_rf": {"u2_mm": 0.070009395, "RF2_kN": 3.0287353}
+  },
+  "matched_comparison": {
+    "vs_historical_hpc_c2": "525/525 STA records field-identical; accepted/cutback counts identical (484/41). File: C3_DET2_MATCHED_STATE_COMPARISON.json",
+    "vs_det1_static": "DET-1 (plain STATIC, local deck) died Step-2 inc12 (arc collapse). DET-2 (RIKS, HPC deck) completes inc483. Only semantic differences: RIKS arc card + mesh (25,079 vs 26,063). DET-3 single-card flip isolates RIKS causally.",
+    "vs_local_lineage": "Local C2 STA identical to DET-1 (35/35). Local lineage proceeded via cutback-state acceptance (freeze-creep at u2=0.0600214mm, last .dat RF2=3.3515293kN) - different terminal state than either replay, explained by orchestrator semantics (audit record)."
+  },
+  "evidence_files_local": {
+    "sta_sha256": "8AF159B2A5D8C46ECB8B57F451257BDEF5E3200C023DF924CA5BDBAE371FF144",
+    "msg_sha256": "5FAC86BD1DE73ABD070521057BFC596B991ECFBCC40662F490D0C14A120BA2CD",
+    "dat_sha256": "52ACA54DFD21ECA4455EA27920F383DDC8157E39049D69AF9771B004CD5F478E",
+    "exec_record_sha256": "D17FC8862F1629EAE66AF50E0177507A0AC308CDAE3EEA411DA1ECAAE9868D5C",
+    "stdout_sha256": "2FC8CA344AA0B73AD0E6E37BDB60710BA395BFD1C326BD7BC53BA844420284C7"
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_det2/attempts/c3det2_v1_solve_1428592.mmaster02/",
+  "accounting": {"pbs_consumed_this_operation": 1, "full_solves": 1, "retries": 0, "campaign_pbs_total": 6},
+  "next": "DET-3 single-card RIKS flip (proposal prepared) to isolate causally; prospective detector validation remains separate proposal. Fixed-mesh severance reference still missing (RIKS V1 stall stands)."
+}
