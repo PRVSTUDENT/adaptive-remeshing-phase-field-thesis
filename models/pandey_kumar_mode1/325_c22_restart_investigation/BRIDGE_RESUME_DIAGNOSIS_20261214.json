@@ -1,0 +1,25 @@
+{
+  "record": "BRIDGE_RESUME_DIAGNOSIS_V1",
+  "handoff_id": "HND-C22R-LINEAGE-20261214-001",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "attempts": [
+    {"op": "publish+poll (guarded publisher)", "result": "BRIDGE_RESPONSE_CORRELATION_MISMATCH", "time": "2026-12-14T09:38:50+01:00"},
+    {"op": "Resume same correlation (attempt 1)", "result": "BRIDGE_RESPONSE_CORRELATION_MISMATCH", "time": "2026-12-14T09:42:07+01:00"},
+    {"op": "Resume same correlation (attempt 2, owner-requested)", "result": "BRIDGE_RESPONSE_CORRELATION_MISMATCH", "time": "2026-12-14T09:46:47+01:00"}
+  ],
+  "root_cause_transport": {
+    "pending_file": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/bridge_response.ready (18,618 bytes, sha256 630D9BCD3D740D0AB89C7AD08068FDE3DF5786A20BE3290861EC3C8824D6E05C at diagnosis)",
+    "encoding": "UTF-16LE (BOM-less, NUL-interleaved) - publisher reads UTF-8 (Invoke-ChatGPTBridge.ps1 L354 [IO.File]::ReadAllText default)... note: ReadAllText(path) auto-detects BOM only; UTF-16LE without BOM decodes as garbage/UTF-8-mangled, correlation fields unparseable -> mismatch. Archive copy (9,308 bytes) is the UTF-8 inner JSON captured at poll time.",
+    "wrapper": "ABSENT: zero occurrences of bridge_handoff_id/copied_at/response_chars/status in decoded content. Delivery bypassed the Tampermonkey outer-JSON writer (or wrote inner markdown directly via clipboard fallback in UTF-16LE).",
+    "inner_validity": "Inner review JSON itself is well-formed with matching correlation_id/task_id/canonical hash (already archived). Defect is purely transport/encoding, not scientific content."
+  },
+  "pad_consumers_final": "Exactly one PAD.RobotV2 bridge runtime (PID 31160) - publisher guard passed at publication. Dual AutomationServer (1848/30232) does NOT block publication (Designer child is not a bridge consumer). Iter1 'blocker' corrected/superseded.",
+  "exact_owner_actions_to_unblock": [
+    "1. In the ChatGPT tab: ensure Tampermonkey userscript PRV_ChatGPT_Localhost_Bridge is enabled and armed (WAITING/SENT indicator), conversation focused. The script must emit the OUTER JSON (bridge_handoff_id/status/copied_at/response_chars/response) as UTF-8 to bridge_response.ready.",
+    "2. Then tell executor 'resume HND-C22R-LINEAGE-20261214-001' -> executor runs publisher -Resume (same correlation, no republish). If the preserved UTF-16LE inner-only file is still there, the owner/userscript must overwrite it with the properly wrapped UTF-8 delivery for the SAME assistant message (re-copy via userscript), OR executor archives the pending file aside (with hash) and publishes a fresh superseding handoff (new ID) - owner choice required; executor will not move/overwrite pending evidence without instruction.",
+    "3. If UTF-16LE recurs: fix clipboard writer encoding in PAD flow / userscript (write UTF-8 no BOM); do not hand-edit ready files."
+  ],
+  "governance_preserved": "No direct ready-file writes; no fabricated wrapper; pending evidence preserved; unvalidated reply NOT acted on; HOLD_AT_V3 intact; 0 PBS/solves.",
+  "master_goal_status": "OPEN"
+}
