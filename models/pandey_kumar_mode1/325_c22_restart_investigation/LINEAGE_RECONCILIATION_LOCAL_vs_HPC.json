@@ -1,0 +1,67 @@
+{
+  "record": "CASE3_LINEAGE_RECONCILIATION_LOCAL_WINDOWS_vs_HPC1425070_V1",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "master_goal_status": "OPEN",
+  "resources_consumed": {"pbs": 0, "abaqus_solves": 0, "new_simulations": 0, "note": "Read-only analysis of archived summaries/state JSONs/decks/scripts only. No ODB modification, no solver runs."},
+  "video_provenance": {
+    "file": "docs/meetings/2026-12-02/videos/video_case3_geometry_bc_adaptive_remesh.mp4 (8,813,367 bytes, 2026-11-30)",
+    "generator": "models/pandey_kumar_mode1/290_method_c_case3_rerun/render_case3_adaptive_progression.py (copies in 316/317/318 runtime trees) + scripts/rerender_case3_video.py",
+    "inputs_verified_in_script": [
+      "State JSONs: git blob at REV 1d50f6a5940708083f9acb3624bd39509ec1ebc3 of models/pandey_kumar_mode1/290_method_c_case3/local_windows_full_run/PK_METHOD_C_CASE3_*_state.json (d_nodal RECONSTRUCTION, tip_x/tip_y)",
+      "Decks: cycle 0 from git blob PK_METHOD_C_CASE3_COARSE_JOB1.inp; cycles>=1 from LOCAL ONLY D:/mc3_local/full_run/PK_METHOD_C_CASE3_CYCLE<n>.inp (hash-pinned cycles 1-2: 5cb9ffdf..., 0799aa6a...; ELEMENTS=[4671,6835,8687])",
+      "Metrics: records[cycle] = METHOD_C_CASE3_LOCAL_FULL_RUN_COMPLETED_SUMMARY.json (actual_terminal_u2, terminal_rf2_kN, d_max)",
+      "Title logic L116-117: cycle 53 = 'Revised stopping point'; cycles >53 = 'Original post-severance'. Cutback-affected cycles {8,27} U [34..56] flagged L119."
+    ],
+    "plotted_quantity": "Triangulated nodal d_nodal from state JSON - a RECONSTRUCTION (GP-mean averaged), NOT authentic nodal DOF3. Video damage pictures must be cited as reconstructed, with that caveat."
+  },
+  "lineage_local_windows": {
+    "run_id": "290_method_c_case3/local_windows_full_run (Cycles 0-56, 57 records)",
+    "execution_evidence": "Per-cycle *_SUMMARY.json + *_state.json timestamps 2026-11-23 19:19 (batch extraction) with COMPLETED_SUMMARY 2026-11-24 05:30; .dat/.sta only for 9 cycles locally (ODB-run artefacts mostly remote/local-scratch, NOT in repo)",
+    "initial_deck": "PK_METHOD_C_CASE3_COARSE_JOB1.inp sha256 1B3C9A62... (IDENTICAL to HPC remote deck - verified)",
+    "material_UEL": "Same 290 family (E=210GPa nu=0.3 Gc=0.00228 l0=0.285 k=1e-7 per video schematic + deck PROPS); frozen CE8D UEL lineage",
+    "orchestrator": "case3_single_job_orchestrator.py (same file lineage as HPC; git history shows continuous fixes 3912e32..4cf91e6f; exact revision at local-run time NOT pinned in artifacts - GAP)",
+    "loading": "Nominal +0.01 mm/cycle from 0.05; ACTUAL advance governed by cutback semantics (see divergence)",
+    "terminal": "Cycle 53 u=0.345606 RF=0.0017 tip_x=65.000 (revised stop); Cycles 54-56 post-severance tail u~0.3459 RF~0.0016"
+  },
+  "lineage_HPC_1425070": {
+    "run_id": "PK_COST_EXT_C3_MC (Cycles 0-60, 61 jobs in one allocation) submitted 2026-11-28",
+    "initial_deck": "IDENTICAL sha256 1B3C9A62... (verified against remote 21364D79 receiver era decks)",
+    "metrics": "results/validation/case3_method_c_metrics.json (per-cycle terminals + gates)",
+    "terminal": "Cycle 21 u=0.271793 RF=0.457378; Cycle 22 hold RF=0.036443 (severance); Cycles 23-60 frozen RF~0.0017-0.0020 u~0.2719"
+  },
+  "equivalence_assessment": {
+    "same_physical_model_at_cycle0": "YES - identical deck hash, identical Cycle-0 outputs to all printed digits (u_term 0.056110, RF 4.241979, peak 4.331822, step1 3.928812, cutbacks 5). Same UEL family, same material, same BCs.",
+    "same_algorithm_class": "YES - same orchestrator file lineage (solve->remesh->transfer->hold->advance, narrow damage-following band, dt_min-floor graceful stop).",
+    "dynamically_equivalent_runs": "NO - trajectories diverge from Cycle 2 onward (below). They are two executions of the same algorithm whose cutback/advance semantics + mesh histories lead to different branches. Neither is validated by the other."
+  },
+  "earliest_divergence": {
+    "cycle0": "IDENTICAL (see above).",
+    "cycle1": "Near-identical: LOCAL term RF 3.617449 @0.060000 tipx 14.727 elems(state nodes) 6967; HPC term RF 3.649215 @0.060010 tipx n/a elems 6825. Step1 holds: LOCAL 3.762212 (jump recorded -11.31% mixed-load bookkeeping, same defect); HPC 3.761434. Small differences = mesh generation nondeterminism/locale solver path (Abaqus 2024 local vs 2023 HPC) + transfer implementation details.",
+    "cycle2_onward_DECISIVE": "LOCAL Cycles 2-20: actual_terminal_u2 FROZEN at 0.060021 mm (nominal targets 0.07..0.25 never reached), every cycle cutbacks=10, solver_completed=false (cutback-terminated). Crack creeps by repeated relaxation at fixed displacement: tip_x 17.0->29.3 mm, RF decays 3.35->1.45 kN. HPC Cycles 2-20: reaches nominal targets (0.07..0.245 mm), cutbacks=0 in metrics, RF follows loading curve down to 0.98 kN with tip reaching hole ~C12.",
+    "mechanism": "Orchestrator dt_min semantics (L1920-1934): a cutback-terminated cycle remeshes from the last converged state and sets next target = ACTUAL terminal u2 + increment. Local Abaqus (2024/Windows) repeatedly hit the cutback floor in Step-2 (snap-back at first advance), so actual u2 never advanced for 19 cycles; each cycle's hold+partial advance still propagated damage incrementally. HPC Abaqus 2023 traversed the same increments without cutback termination (metrics cutbacks=0), so displacement advanced nominally. From C21 local advance resumes in +0.01 steps (0.07,0.08,...) but tip_x then STICKS at 37.8-38.0 mm (hole west edge x=26.5? tip metric at hole boundary) through C48 while RF RISES 1.28->2.31 kN - i.e. loading resumes against an arrested-at-hole configuration (hole shielding/arrest physics + continued displacement), until C49+ eastern propagation resumes and severance completes at C53 (u=0.345606).",
+    "matched_displacement_RF": {
+      "u_0.070": "LOCAL (C21) RF 1.3953 tipx 31.29 | HPC (C2) RF 3.0287 - DIVERGED (local already relaxed/crept at fixed u)",
+      "u_0.100": "LOCAL (C29) RF 1.1444 tipx 37.59 | HPC (C5) RF 1.8954 - diverged",
+      "u_0.150": "LOCAL (C34) RF 1.5700 | HPC (C11) RF 1.5786 - forces COINCIDE numerically but states differ (local tip arrested at hole since C29; HPC propagating) - coincidence, not equivalence",
+      "u_0.245": "LOCAL (C44) RF 2.2552 tipx 37.95 (still west of hole centre, eastern ligament intact) | HPC (C20) RF 0.9794 (eastern front x~58) - opposite branches",
+      "u_0.272": "LOCAL (C46) RF 2.3027 tipx 37.96 (NOT severed; hole-arrested, reloading) | HPC (C21) RF 0.4574 (near-severed) - maximal divergence",
+      "u_0.321": "LOCAL (C51) RF 0.9907 tipx 62.66 (eastern propagation late) | HPC: no state (severed at 0.272, frozen thereafter)"
+    },
+    "crack_path_divergence": "Paths share notch->hole segment (both reach hole boundary; HPC tip metric reaches hole ~C12 at u~0.16; local tip_x reaches 37.6-38.0 by C29 at u~0.099 then arrests). Eastern ligament behaviour differs entirely: HPC eastern front advances C19-C22 during continued loading; local eastern propagation only resumes C49-C53 after prolonged reloading (RF rising to 2.32 kN - stored energy release delayed).",
+    "premature_propagation_q": "HPC is NOT demonstrably 'premature' relative to a reference - no qualified reference exists. Local is demonstrably NON-EQUILIBRIUM-LOADING for C2-C20 (19 cutback-terminated cycles at frozen displacement = repeated relaxation, not monotonic loading) and its RF rise C31-C48 at arrested tip indicates the hole-arrest/reloading branch is also path-dependent. Both branches are algorithm-path artefacts to differing degrees; neither may be declared the physical truth."
+  },
+  "stopping_criteria": {
+    "orchestrator_logic": "Loop continues while NOT (tip_x>=64mm OR RF2<0.05*peak) AND cycles remain (docstring L19-22); cutback floor stops the CYCLE gracefully, remesh+retry next cycle from actual state (L1928-1934). No severance detector halts the run at RF~0.",
+    "local_C53_C56": "C53: tip_x reaches 65.000 (right edge), RF collapses 0.6377->0.0017 in-cycle (step1 hold jump -88.45% recorded) - first cycle satisfying completion (tip>=64 / RF<5% peak). Video labels it 'Revised stopping point' retrospectively. C54-56 continued because the run's cycle budget/outer loop had not yet terminated (solver_completed=false, tip pinned 65.0, RF floor) - post-severance tail, labelled 'Original post-severance' in video.",
+    "HPC_C22_C60": "Severance at C22 (RF 0.0364 hold, then 0.0017 terminal = 0.04% of peak <5% criterion) yet loop continued to C60: completion check evidently evaluated/recorded per cycle (metrics gate) but execution continued to prescribed 60 cycles; meshes frozen at 26,611 from C21 (no refinement marked post-severance - damage envelope saturated / no new elements), u frozen ~0.2719. Same outer-loop behaviour as local C54-56.",
+    "suitability": "Stopping logic is completion-aware in principle (tip/RF criteria exist) but execution does not halt on satisfaction - wasted cycles, frozen meshes, near-zero-force gate artefacts (38 cycles). Recommend (for future authorised runs only): halt when BOTH tip>=right-edge (connected at 0.9) AND RF<1% peak for 2 consecutive cycles; archive tail as post-severance confirmation (max 2 cycles). No threshold invented here - proposal only."
+  },
+  "cycle22_reassessment": {
+    "primary_defect_or_consequence": "CONSEQUENCE-AMPLIFIED, not sole cause. HPC branch accumulated path-dependent state from Cycle 2 onward (different mesh sequence, no cutbacks, eastern propagation under loading vs local relaxation-creep). By C21 the HPC ligament was genuinely near-critical in ITS branch (audit-proven), so C22 completion-during-hold is physically consistent WITHIN that branch; restart contamination (micro-healing 73%, SOLUTION-only init, B3/B4 hazards) remains a secondary contributor that cannot be quantified retroactively.",
+    "earliest_inconsistent_state": {"HPC": "Cycle 2 (first trajectory divergence; still force-continuous at matched load thereafter, but branch already distinct)", "LOCAL": "Cycle 2 (first cutback-terminated advance; displacement freeze begins) - arguably Cycle 1 already (step1 RF differs in 4th decimal: 3.762212 vs 3.761434 HPC hold 3.761434 - actually LOCAL step1 3.762212 vs HPC 3.761434: 0.02% - negligible). Earliest DEMONSTRABLE inconsistency = Cycle 2 in both."},
+    "is_local_more_reliable_starting_point": "NO - not as a physical reference. Local C2-C20 is a relaxation-creep artefact (19 cycles at frozen u2 with cutback termination each time); its later hole-arrest + reloading rise (RF to 2.32 kN) is equally path-dependent. Local DOES offer: complete per-cycle state JSONs (d_nodal reconstructions + tip metrics) enabling cheap offline matched-u contour comparison, and an independent branch demonstrating non-uniqueness of the current workflow. Scientifically, neither branch validates Method C; the pair proves workflow sensitivity that must be resolved (deterministic advance semantics + qualified transfer) before either is trusted.",
+    "minimum_scientifically_meaningful_correction": "Before any C22-only restart fix: (1) pin ONE authoritative orchestrator revision + solver version and eliminate cutback-freeze divergence (advance semantics: nominal-target vs actual-target must be a documented, tested choice); (2) qualified state transfer (authentic fields where recoverable + declared frozen-phase diagnostics) with per-cycle matched-load + residual gates archived; (3) severance-aware stopping. C22R-C1 (inc-1 guard) remains valid as a component but is INSUFFICIENT alone - its E2 test must be interpreted branch-locally, and the campaign should first reproduce ONE branch deterministically (same inputs -> same trajectory) across local/HPC or document why not."
+  },
+  "authoritative_implementation_q": "No lineage is currently authoritative as a validated Method C. HPC 1425070 is the better-archived (ODB-backed, metrics-audited) execution of the shared orchestrator; local run is the better-instrumented for offline contour study (state JSONs) but its C2-C20 relaxation-creep and missing ODBs/decks (D:/mc3_local only) weaken it as reference. Frozen Method A (F1859) stalls at initiation on both - it validates only peak onset, not severance branch."
+}
