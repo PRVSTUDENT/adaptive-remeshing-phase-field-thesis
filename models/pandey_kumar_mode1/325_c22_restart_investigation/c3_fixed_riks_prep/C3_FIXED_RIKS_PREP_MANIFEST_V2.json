@@ -1,0 +1,36 @@
+{
+  "record": "C3-FIXED-RIKS-PREP_V2_SETTINGS_APPLIED_MANIFEST",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "status": "PREPARED_NOT_RUN (0 PBS, 0 solves, 0 datachecks) - execution requires explicit Decision A (datacheck-first requested via bridge)",
+  "supersedes": "C3_FIXED_RIKS_PREP_MANIFEST.json (header-only draft 66E131BA...)",
+  "draft_deck_applied": {
+    "path": "PK_C3_REF26431_RIKS_DRAFT.inp",
+    "sha256": "C93C950E1AEE29320E4C5C705CFF24C3CC7B8AD01B0D16C43DF5A3E65399C662",
+    "bytes": 11443905,
+    "exact_diff_vs_base_39A34B8F": [
+      "10-line provenance header prepended (comment only)",
+      "Step-2 arc line: 0.002, 1.0, 1.0E-14, 0.05, 1.0 -> 0.001, 1.0, 1.0E-14, 0.002, 1.0",
+      "Inserted: *CONTROLS, PARAMETERS=TIME INCREMENTATION / ', , , , , , , 15' (max iterations per increment = 15, Case-5 precedent verbatim)"
+    ],
+    "diff_stat": "1 file, +13/-1 lines (git diff --no-index verified)",
+    "unchanged": "Geometry, nodes/elements, BCs (Step-1 STATIC to 0.05; Step-2 BOUNDARY OP=MOD N_RP 2,2,0.345606 reference bound), materials, UEL CE8D5EDC, outputs, INC=20000 - all identical to base"
+  },
+  "parameter_semantics_verified": {
+    "arc_line_fields": "*STATIC, RIKS data line = initial arc length, total arc length (LPF target), min arc, max arc, (5th field per Abaqus 2023 manual: arc-length increment factor controls). Base: init 0.002, total 1.0, min 1e-14, max 0.05. Draft: init 0.001, total 1.0, min 1e-14, max 0.002 - identical to Case-5 job 1425705 deck verbatim (remote lines 1069828+).",
+    "controls_15": "TIME INCREMENTATION 8th field = max iterations per increment (Case-5 deck carries same card; Abaqus default 16 for RIKS? recorded precedent value 15 used verbatim, not tuned).",
+    "snapback_ordering": "RIKS accepted increments ordered by arc length/LPF; u2 may decrease during snap-back - analysis scripts must sort/interpret by (step,inc,LPF) chronological order, never assume monotonic u2. Base Ref-C sta confirms R-flagged RIKS increments with TIME/LPF columns."
+  },
+  "mesh_resolution_audit": {
+    "candidate": "26,431 physical elements, h_ref corridor 0.14mm (deck header), 26,389 nodes",
+    "ligaments": "Corridor covers notch->central hole AND hole->right edge (deck title); Ref-C Step-2 traversed past peak (RF 4.29->2.44) proving both ligaments' initiation regions resolved enough to propagate; eastern-ligament completion unproven on this mesh (died 0.058mm) - RIKS retry is the test, 45k backup if mesh-resolution is implicated by arc-collapse at same location.",
+    "cost_class": "Ref-C partial run: 3158s wall (.datacheck+solve to inc176). Full severance unknown; propose 8h cap serial 1CPU <=16GB via Invoke-Mode1Execution.ps1."
+  },
+  "execution_request": {
+    "operation": "ONE datacheck (separate accounting) then, only if datacheck-clean AND separately authorized in validated reply, ONE bounded RIKS solve on HPC (abaqus/2023, ifort, license4, serial 1 CPU)",
+    "success_measurable": "Accepted-increment path beyond u=0.058158mm (Ref-C death point) at any LPF ordering; severance = connected d>=0.9 path + RF<1% peak on accepted frames; arc-collapse termination with last-accepted state also counts as valid datum. No extrapolation.",
+    "factor_isolation": "Single factor vs base (arc init/max + controls max-iter) - mesh/BC/material/UEL frozen identical. DET cells remain separate proposals."
+  },
+  "bridge_diagnosis_for_handoff": "127.0.0.1:17891 has NO listener (userscript polls GET /pending + POST /response base64 there; server component down, no autostart task found). PAD flow falls back to clipboard write (UTF-16LE inner-only, no outer wrapper) -> publisher fail-closed rejection. Exactly one RobotV2 bridge runtime exists (guard passes). Owner action: start localhost bridge service on 17891; executor must not fabricate wrappers.",
+  "resources": {"pbs": 0, "solves": 0, "datachecks": 0}
+}
