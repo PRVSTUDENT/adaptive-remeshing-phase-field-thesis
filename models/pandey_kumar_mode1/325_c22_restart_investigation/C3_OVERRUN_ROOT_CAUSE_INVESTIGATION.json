@@ -1,0 +1,23 @@
+{
+  "record": "C3_OVERRUN_ROOT_CAUSE_INVESTIGATION_JOB1425070",
+  "classification": "ROOT_CAUSE_VERIFIED",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "historical_job": "1425070.mmaster02 PK_COST_EXT_C3_MC (ledger row: /scratchtemp/pr21vyci/runs/cost_analysis_extended/case3_method_c, 2026-11-28, CE8D)",
+  "driver_identity": {
+    "staged_file": "case3_single_job_orchestrator.py in remote run dir",
+    "sha256": "8B995373ACFE7796A369D3C6C35477E11D609ABD4A3B46BC744EF531E5186341 (downloaded hash-verified)",
+    "pbs_sha256": "0F456F38450750D027C82BC13855721578A3B0D14254B9A96ECC51CDCCA0D1C6",
+    "note": "Historical revision DIFFERS from current repo file: 5-param check_completion(current_d_max) with tip>36.5 gate; current repo file simplified logic later. Both share the defects below."
+  },
+  "mechanism_verified": {
+    "step1": "Per-cycle state JSONs (e.g. PK_METHOD_C_CASE3_CYCLE22_state.json) contain NO terminal_rf2/peak_rf2/step1_rf2 keys (keys: h_gp, step_time, d_nodal, terminal_u2, tip_y, tip_x, num_nodes, max_damage, max_history_MPa, u_nodal, source_odb, step_name, frame_idx) - verified locally on downloaded copy.",
+    "step2": "Extractor fallbacks (hist L1568-1579): terminal_rf2 = state.get('terminal_rf2', self.current_rf2) -> frozen donor value 4.2420 kN forever; peak_rf2 = state.get('peak_rf2', self.peak_rf2) -> self.peak_rf2 stays 0.0 forever (max(0, extracted 0)).",
+    "step3": "The .dat RF re-extraction fallback (hist L1579-1598) triggers only if terminal_rf2 <= 0.0 - never true with the frozen positive 4.2420 default. Dead recovery path.",
+    "step4": "check_completion (hist L1313-1328): EVERY branch requires peak_rf2 > 0.0 -> all False forever. Tip/arc advanced correctly (log: tip 65.0mm, arc 60.524mm by C22) but were gated behind the dead RF condition.",
+    "evidence": "pbs_execution.log: all 60 cycles print 'terminal_rf2=4.2420 kN, peak_rf2=0.0000 kN'; grep -i completion = zero matches (function never returned True). False peak_rf2=0.0000 at C1 already (extraction of coarse donor also lacked RF keys)."
+  },
+  "counterfactual": "With authentic RF values the historical rule fires at C22 (RF 0.001665 < 5% of 4.3318 AND tip 65.0 > 36.5): post-cycle check L1954-1961 breaks before C23. Today's simplified rule likewise fires C22. Local lineage overrun (C53->56) shares the same extractor schema weakness pattern (state JSONs lack RF keys; completion evaluated on stale tip/RF) - local-specific confirmation pending same read-only check on local state files (lower priority).",
+  "fix_direction": "Extractor must persist+read authentic RF fields (or parse .dat node-999999 RF unconditionally); completion must treat peak==0/missing provenance as INDETERMINATE, not silently False. Candidate detector V1 already implements INDETERMINATE semantics + causal peak from accepted states only (FC-09/FC-04).",
+  "resources": {"pbs": 0, "solves": 0, "note": "read-only remote inspection via guarded SSH + one small state-JSON download (7MB, hash-recorded in session transcript)"}
+}
