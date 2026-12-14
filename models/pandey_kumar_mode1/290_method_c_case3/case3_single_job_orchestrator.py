@@ -1334,11 +1334,40 @@ class Case3SingleJobOrchestrator(object):
         Evaluated at the accepted-state checkpoint BEFORE mesh generation.
         Requires separation topology (notch->hole->far boundary on element
         adjacency) AND causal force drop over unique accepted states only.
+
+        Production-ready but INACTIVE by default: instantiation requires the
+        explicit opt-in attribute ``enable_completion_detector=True`` (never
+        set by default paths). State persists to run_dir for restart safety.
+        Topology input defaults to None (-> INDETERMINATE, never completes)
+        unless the extraction layer supplies a verified separation flag.
         """
         det = getattr(self, "_completion_candidate", None)
         if det is None:
-            return ("DISABLED", "candidate detector not instantiated")
-        return det.evaluate(state)
+            if not getattr(self, "enable_completion_detector", False):
+                return ("DISABLED", "candidate detector not instantiated (default-off)")
+            try:
+                from fracture_completion_detector import FractureCompletionDetector as _Det
+                _det_path = os.path.join(getattr(self, "run_dir", "."), "completion_detector_state.json")
+                if os.path.isfile(_det_path):
+                    with open(_det_path, "r") as _f:
+                        det = _Det.from_dict(json.load(_f))
+                    det.enabled = True
+                else:
+                    det = _Det(damage_threshold=0.95, force_fraction=0.01,
+                                 confirmations_required=2, enabled=True)
+                self._completion_candidate = det
+                self._completion_detector_path = _det_path
+            except Exception as _e:
+                return ("INDETERMINATE", "detector instantiation failed: %s" % _e)
+        cls, reason = det.evaluate(state)
+        try:
+            _p = getattr(self, "_completion_detector_path", None)
+            if _p:
+                with open(_p, "w") as _f:
+                    json.dump(det.to_dict(), _f)
+        except Exception:
+            pass
+        return (cls, reason)
 
     def generate_cycle_adaptive_mesh(self, cycle_idx, tip_x, tip_y=70.0, d_nodal=None):
         """
