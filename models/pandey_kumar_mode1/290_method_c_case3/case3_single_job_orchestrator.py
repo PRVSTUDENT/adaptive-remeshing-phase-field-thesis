@@ -1341,16 +1341,24 @@ class Case3SingleJobOrchestrator(object):
         Topology input defaults to None (-> INDETERMINATE, never completes)
         unless the extraction layer supplies a verified separation flag.
         """
+        # Deactivation is authoritative: an existing instance or persisted
+        # state can never override enable_completion_detector=False.
+        if not getattr(self, "enable_completion_detector", False):
+            return ("DISABLED", "detector disabled by configuration (default-off)")
         det = getattr(self, "_completion_candidate", None)
         if det is None:
-            if not getattr(self, "enable_completion_detector", False):
-                return ("DISABLED", "candidate detector not instantiated (default-off)")
             try:
                 from fracture_completion_detector import FractureCompletionDetector as _Det
                 _det_path = os.path.join(getattr(self, "run_dir", "."), "completion_detector_state.json")
                 if os.path.isfile(_det_path):
                     with open(_det_path, "r") as _f:
-                        det = _Det.from_dict(json.load(_f))
+                        _saved = json.load(_f)
+                    _lin_then = _saved.get("lineage")
+                    _lin_now = getattr(self, "_detector_lineage", None)
+                    if _lin_now is not None and _lin_then is not None and _lin_then != _lin_now:
+                        return ("INDETERMINATE",
+                                "persisted detector lineage mismatch (%r != %r): refusing adoption" % (_lin_then, _lin_now))
+                    det = _Det.from_dict(_saved)
                     det.enabled = True
                 else:
                     det = _Det(damage_threshold=0.95, force_fraction=0.01,
@@ -1360,13 +1368,21 @@ class Case3SingleJobOrchestrator(object):
             except Exception as _e:
                 return ("INDETERMINATE", "detector instantiation failed: %s" % _e)
         cls, reason = det.evaluate(state)
-        try:
-            _p = getattr(self, "_completion_detector_path", None)
-            if _p:
-                with open(_p, "w") as _f:
-                    json.dump(det.to_dict(), _f)
-        except Exception:
-            pass
+        # Atomic persistence (tmp + rename); storage failure is reported
+        # explicitly as INDETERMINATE rather than silently suppressed.
+        _p = getattr(self, "_completion_detector_path", None)
+        if _p:
+            try:
+                _tmp = _p + ".tmp"
+                _state = det.to_dict()
+                _state["lineage"] = getattr(self, "_detector_lineage", None)
+                with open(_tmp, "w") as _f:
+                    json.dump(_state, _f)
+                    _f.flush()
+                    os.fsync(_f.fileno())
+                os.replace(_tmp, _p)  # atomic overwrite (POSIX + Windows)
+            except Exception as _pe:
+                return ("INDETERMINATE", "detector persistence failed (%s): %s" % (_pe, reason))
         return (cls, reason)
 
     def generate_cycle_adaptive_mesh(self, cycle_idx, tip_x, tip_y=70.0, d_nodal=None):

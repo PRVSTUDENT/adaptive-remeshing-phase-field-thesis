@@ -1,0 +1,32 @@
+{
+ "suite": "detector-fixes-v2",
+ "passed": 5,
+ "total": 5,
+ "tests": [
+  {
+   "id": "FX-1-counter-semantics",
+   "pass": true,
+   "detail": "post-completion work calls=0 (corrected counter)"
+  },
+  {
+   "id": "FX-2-deactivation-authoritative",
+   "pass": true,
+   "detail": "after disable: DISABLED"
+  },
+  {
+   "id": "FX-3-persistence-failure-explicit",
+   "pass": true,
+   "detail": "INDETERMINATE: detector persistence failed ([Errno 2] No such file or directory: '/nonexistent_dir_xyz/out\\\\completion_detector_state.json.tmp'): topology=False force_drop=False"
+  },
+  {
+   "id": "FX-4-lineage-mismatch",
+   "pass": true,
+   "detail": "INDETERMINATE: persisted detector lineage mismatch ('LINEAGE-A' != 'LINEAGE-B'): refusing adoption"
+  },
+  {
+   "id": "FX-5-missing-topology-safe",
+   "pass": true,
+   "detail": "['NOT_COMPLETE', 'INDETERMINATE', 'INDETERMINATE']"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "record": "C3-PROSPECTIVE-C04-DATACHECK_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "DATACHECK_PASSED",
+  "authorization": "Transport-validated Decision A HND-C22R-C04PREP-20261215-001 (C3-PROSP-C04-DATACHECK-V1). Detector activation REJECTED (Decision B) - disabled in execution path.",
+  "pbs_job_id": "1428677.mmaster02",
+  "deck_sha256": "722FCD408B78EA741B880F40FB881B4B018DB09E0F77D91138520F9AA8F7AF2C",
+  "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "evidence": {
+    "dat_sha256": "772F355EE9EE358D360495FEF120F05EF35A3A541345B2661958F541B396D6C9",
+    "banner": "ANALYSIS DATACHECK COMPLETE", "error_count_grep": 0,
+    "msg_sha256": "4F0BAA5FCC0843E79926320A5C4B132482EF7E4E003A8EC8F8A27C081B4870E6",
+    "stdout_sha256": "C5214B5F63F0654EEFFBAE1C22AC4DEED29EAE7BC81CBABB1B3C8249390E0C6B",
+    "exec_record_sha256": "D55C8386219EF3173096051FB2F78FC8F244DAD7B3C7D561489790AB5CF54CCA",
+    "wall_s": 12.005, "rc": 0, "reservation": "RES-C3PROSP-C04-DC-325"
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c04_dc_1428677.mmaster02/",
+  "detector_fixes_applied_offline": {
+    "counter_semantics": "Original C3_TERMINATION_INTERFACE_TEST.json post_completion_work_calls=1 counted the pre-confirmation (inc22, confirmation 1/2) work call; corrected FX-1 distinguishes pre/post and shows exactly 0 post-completion work calls. Original artifact preserved; correction recorded here + DETECTOR_FIXES_V2_TESTS.json.",
+    "atomic_persistence": "tmp + fsync + os.replace; storage failure -> explicit INDETERMINATE (FX-3). Windows rename bug found+fixed during testing (WinError 183 -> os.replace).",
+    "deactivation": "enable flag checked before any cached-instance/persisted-state use (FX-2).",
+    "lineage": "Persisted state carries lineage id; mismatch -> INDETERMINATE refusal (FX-4).",
+    "missing_topology": "INDETERMINATE before confirmation; latched COMPLETE distinction explicit (FX-5 + replay trace)."
+  },
+  "interpretation_limits": "Datacheck compatibility only. Detector remains INACTIVE pending re-review of fixes; authenticated topology extraction end-to-end still open (recorded blocker for activation, not for C04 datacheck).",
+  "accounting": {"pbs_consumed_this_operation": 1, "campaign_pbs_total": 14}
+}
