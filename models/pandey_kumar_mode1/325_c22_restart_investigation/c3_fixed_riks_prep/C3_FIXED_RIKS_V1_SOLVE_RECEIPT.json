@@ -1,0 +1,31 @@
+{
+  "record": "C3-FIXED-RIKS-V1-FULL-SOLVE_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "NUMERICAL_STALL (arc-collapse termination; severance NOT reached; Ref-C death not traversed)",
+  "authorization": "Validated Decision A HND-C22R-DCEVID-20261214-001 (one full solve, C93C950E, 1CPU/16GB/8h, 0 retries). Consumed exactly once.",
+  "pbs_job_id": "1428557.mmaster02",
+  "deck_sha256": "C93C950E1AEE29320E4C5C705CFF24C3CC7B8AD01B0D16C43DF5A3E65399C662",
+  "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "outcome": {
+    "abaqus_verdict": "THE ANALYSIS HAS NOT BEEN COMPLETED",
+    "error": "***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED (arc < 1e-14 min) at Step-2 inc162 attempt2",
+    "increments": {"total_attempts": 287, "accepted": 219, "cutbacks": 68, "iterations": 1032},
+    "accepted_path": "Step-1 inc1-3 arc 0.02/0.04/0.06 (linear ramp); Step-2 to inc161 arc=0.0209, dArc ~1e-4 collapsing; Step-2 death inc162",
+    "resources": {"wall_s": 2781, "cpu_s": 2690, "user_s": 2630, "memory_peak_GB_reported": 0},
+    "warnings": {"input_processing": 12, "analysis": 0, "numerical_problem": 0, "negative_eigenvalue": 0}
+  },
+  "comparison_to_RefC": {
+    "RefC_death": "inc176 (2U), u2=0.058158mm, RF2=2.444674kN, arc~0.06-class path",
+    "V1_death": "inc162 (2U), arc=0.0209 (RIKS arc is NOT displacement; joint LPF/u comparison requires .dat LPF extraction - NOT claimed here)",
+    "honest_read": "V1 did NOT traverse Ref-C failure under any joint-path reading available from STA alone (arc death earlier). Combined 3-change experiment: no isolated parameter attribution possible. Smaller max-arc (0.002) plausibly forced many small steps into the same instability without traversing it."
+  },
+  "evidence_files_local": {
+    "sta_sha256": "D49BD5D3E738B3F066ED7B96BA5C78DEE7853E75D794476B2469B8A8AC9357A5",
+    "msg_sha256": "7D148BEE4CD952FE5FECE88D7A08601CD0F9229CBE4BCCCA9BD1BD30438A2472",
+    "exec_record_sha256": "B56606B74FDE9F6B99A48D570F8ECF29B3F9A56A55F485115C1ADC89A26C1A34",
+    "stdout_sha256": "5B322A782E02278C2E0DFFD72AAD071E5865EF8A61D3FA79916DA95EF94F2371"
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_c22_riks/attempts/c3riks_v1_solve_1428557.mmaster02/ (ODB retained remote; LPF/RF extraction from .dat/ODB possible offline later under separate scope - not performed/submitted here)",
+  "accounting": {"pbs_consumed_this_operation": 1, "full_solves": 1, "retries": 0, "datachecks_new": 0},
+  "interpretation_limits": "NUMERICAL_STALL classification per required taxonomy. No fracture-completion, equilibrium-path-accuracy or severance claim. Wrapper Exit0 not used. Fixed-mesh reference remains MISSING for Case 3 RIKS severance."
+}
