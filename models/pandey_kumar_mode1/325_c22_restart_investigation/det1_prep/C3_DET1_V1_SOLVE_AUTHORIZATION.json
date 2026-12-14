@@ -1,0 +1,46 @@
+{
+  "batch_name": "M1_C3_DET1_V1_SOLVE_BATCH",
+  "campaign_id": "CASE3_DET1_LOCAL_C2_REPLAY",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DET1_FULL_REPLAY_SOLVE",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_det1",
+  "files": {
+    "PK_METHOD_C_CASE3_CYCLE2.inp": "0799aa6af94e61de2b11ce2bdb55f4829d5634e72f1fc2ca35f730da4bae782a",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_C3_DET1_V1_SOLVE.pbs": "dde4372d87a6ad8d6c671617ef03430f42d029ba1f1fc5ab26e5c2a5ba38c1ee"
+  },
+  "jobs": [
+    {
+      "id": "C3_DET1_V1",
+      "job_kind": "SOLVE",
+      "purpose": "DET-1 full replay: exact historical local C2 deck on HPC (1 CPU, 16 GB, 2 h). Datacheck 1428579 PASSED on identical deck. Detector DISABLED (historical isolation).",
+      "input": "PK_METHOD_C_CASE3_CYCLE2.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_C3_DET1_V1_SOLVE.pbs",
+      "datacheck": "C3_DET1_V1_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_det1/submit_C3_DET1_V1_SOLVE.pbs\"",
+      "command_sha256": "b36e1d49aa114eb0215870bc0acee1e8e4f7aa23b4859ebded372fa46414f71b"
+    }
+  ],
+  "hypothesis": "DET-1 isolates environment: HPC replay of exact local C2 deck vs local outcome distinguishes environment/build from deck/transfer causes of Cycle-2 divergence.",
+  "acceptance": "Authentic accepted-increment RF/u history + STA/MSG + field norms collected; matched comparisons per C3_DET1_PREPARATION_MANIFEST. No severance/adaptive claim.",
+  "submission_authorized": true,
+  "datacheck_authorized": false,
+  "solve_authorized": true,
+  "activation": "Bound to validated Decision A HND-C22R-DET1DC-20261214-001 (one full replay, 0799AA6A unmodified, detector disabled). Datacheck 1428579 consumed separately (non-additive). Once-only.",
+  "review_correlation_id": "HND-C22R-DET1DC-20261214-001"
+}
