@@ -22,7 +22,8 @@
    $idsPath = Join-Path $repo 'results/validation/case3_factorial_campaign/p1_final_runtime_v2/P1_V2_PACKAGE_IDENTITIES.json'
    if(-not (Test-Path -LiteralPath $idsPath)){throw 'V2 package identities missing before qsub'}
    $subSha = ((Get-Content $idsPath -Raw | ConvertFrom-Json).v2_pbs_substituted_sha256).ToUpperInvariant()
-   & powershell -NoProfile -ExecutionPolicy Bypass -File $stageVerify -RunDir $run -ManifestPath $ManifestPath -SubstitutedPbsSha256 $subSha -SkipQsub
+   $relManifest = $ManifestPath.Substring($repo.Length + 1) -replace '\\', '/'
+   & powershell -NoProfile -ExecutionPolicy Bypass -File $stageVerify -RunDir $run -ManifestPath $relManifest -TemplatePath 'results/validation/case3_factorial_campaign/p1_final_runtime_v2/submit_P1_F11_SOLVE_V2_TEMPLATE.pbs' -SubstitutedPbsSha256 $subSha -SkipQsub
    if($LASTEXITCODE -ne 0){throw 'V2 stage-verify transaction FAILED before reservation/qsub (zero PBS consumed)'}
    # (2) Atomic binding deploy to the per-operation unique filename.
    $bindObj=@{solve_reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$pd.job_id;expected_dc_job=$pd.job_id;expected_dc_pbs_job_id=$pd.pbs_job_id;expected_dc_reservation_id=$pd.reservation_id;expected_dc_receipt_sha256=$pd.receipt_sha256.ToUpper();inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}

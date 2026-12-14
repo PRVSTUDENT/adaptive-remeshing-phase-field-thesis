@@ -1,0 +1,35 @@
+{
+  "record": "P1_F11_RUNTIME_EXECUTION_QUALIFICATION_V1 (FACT34-B05 closure with REAL PowerShell)",
+  "master_goal": "P1_F11_RUNTIME_EXECUTION_QUALIFICATION_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "resumed_from_commit": "0273a08d0 (V2 package, not rebuilt)",
+  "execution_type": "ZERO_PBS_REAL_PS_OFFLINE_QUALIFICATION",
+  "pbs_consumed": 0, "ssh_contacted": false, "production_deployed": false,
+  "datachecks_run": 0, "forward_solves_run": 0, "automatic_retries": 0,
+  "detector_mode": "OBSERVATION_ONLY (unchanged)",
+  "what_changed_vs_replica_harness": "test_p1_v2_integrated.py (Python replica) REPLACED as primary evidence by test_p1_v2_realPS_integrated.py executing REAL Invoke-Mode1Execution.ps1 + REAL Submit-Mode1Batch.ps1(+V2 insert) + REAL P1_V2_STAGE_VERIFY.ps1 + REAL gate validate/prepare/reserve/status + REAL preflight check() + REAL FINAL guard CLI, against sandbox byte-copies with ONLY boundaries mocked (Invoke-GuardedSsh channel, qstat/scheduler answers, bash transport, compute-node PBS launch incl. sentinel). Mock sandbox adaptations documented; production files hash-asserted unchanged before/after (Invoke 7C164132 unchanged, Submit 90BDB249 unchanged, gate C7387DFF unchanged, preflight ADC8F2B2 unchanged).",
+  "true_order_proven": "stage-verify (real .ps1, two-branch, executed derivation) -> executor prestage -> Invoke hash gate -> REAL preflight check() on staged RUN (PASS_BOTH) -> engine prepare (reserve-once semantics, sandbox ledger) -> status -> Submit helper -> qsub-safety-gate reserve -> V2 stage-verify re-run -> atomic binding -> mock qsub (counted BEFORE compute) -> compute verification (B04 guard/notifications + anchor + predecessor + watchdog --mandatory-binding) -> sentinel solver.",
+  "results": {
+    "file": "P1_V2_REALPS_TEST_RESULTS.json",
+    "sha256": "1AF22C45DB1A0A54922480663A70EBCFFD5213985C4D8854182E09643AC21458",
+    "harness_sha256": "319652C9AD418FD5303D01FDA401F55C5D3A06391CC7755F64460E83ABCCF99C",
+    "genuine": "qsub=1 sentinel=1 (exactly one each; QSUB is final order event before compute)",
+    "pre_submission_failures_qsub0_sentinel0": ["wrong_template_hash","zero_placeholder","multi_placeholder","wrong_substituted_hash","missing_receipt_dat","failed_upload","failed_rename","postrename_corrupt","private_root_misroute"],
+    "launch_tampering_qsub1_sentinel0": ["launch_guard_replacement","launch_notifications_replacement"],
+    "prior_v2_tests_preserved": "12/12 PASS incl. all prior V2 expectations via real flow; B0E0B33F/C0FA67C6/deck/CE8D/DC1428701 hash-asserted preserved"
+  },
+  "defects_found_in_v2_proposal_and_fixed": [
+    "Submit-Mode1Batch_V2 insert omitted mandatory -TemplatePath (would fail at deployment) — fixed in proposal (14EAF30A...).",
+    "Submit insert passed absolute $ManifestPath to stage-verify which Join-Paths it (double-join) — fixed to repo-relative $relManifest in proposal.",
+    "PS 5.1 gaps documented for deployment: SHA256.HashData/Convert.ToHexString absent (use ComputeHash+BitConverter); nested powershell -File exit/throw swallowing (production Invoke-Upload/Invoke-Remote rely on $LASTEXITCODE — harness fake uses output markers; deployment must verify native exit propagation on the qualified host).",
+    "PowerShell .ps1 extension + JSON-escape unescaping required for .proposed artifacts at deployment."
+  ],
+  "agent_isolation": "Agent1 (prospective C06/C07) and Agent4 (B45K) paths unaffected: no production script modified (hashes identical pre/post), no shared-root writes in harness (sandbox ledgers/remote roots only), no jobs submitted. P1_F11 not submitted by Agent3 (Agent2 owns physical solve).",
+  "handover_to_agent2": "After fresh Decision B + bounded Decision A and authorized deployment (Submit insert + stage-verify .ps1 + identities) and successful live VerifyOnly, Agent2 executes exactly one P1_F11 forward solve via Invoke-Mode1Execution.ps1. Agent3 does not submit.",
+  "remaining_blockers": [
+    "Fresh independent Decision B (acceptance of this qualification) + bounded Decision A required before deployment/solve. NOT granted here.",
+    "Live VerifyOnly not run (would contact HPC): executor must confirm entrypoint stages into private root and preflight reads private DAT at submission time.",
+    "Parent-max physical qualification UNRESOLVED; single-cell solve cannot attribute causality. Detector R3-04 OPEN. Master acceptance NOT_MET. Master OPEN."
+  ],
+  "master_goal_status": "OPEN (P1_F11_RUNTIME_EXECUTION_QUALIFICATION_V1 runtime-qualified offline; Decision B/A pending)"
+}
