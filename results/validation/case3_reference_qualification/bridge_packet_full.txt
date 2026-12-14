@@ -1,0 +1,29 @@
+﻿[BRIDGE_HANDOFF_ID=HND-C22R-REFQUAL-20261214-001]
+INDEPENDENT_STRUCTURED_REVIEW_V1
+INDEPENDENT_STRUCTURED_REVIEW_REQUEST â€” Agent 4 Case 3 fixed-mesh reference qualification (read-only, 0 PBS)
+
+Executor model: muse-ember-1.1
+Task: METHOD_C_CASE3_REFERENCE_QUALIFICATION_V1
+Master goal: METHOD_C_NORMAL_BASELINE_RESOLUTION_V1 (OPEN)
+Reviewed commit: b1483ef09da4ec3b2c5435689398c325d2a68eb1
+Canonical rules SHA-256: 7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7
+Canonical policy SHA-256: 0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24
+
+Decision types â€” request ONLY (A); (B) and (C) are NOT requested and must not be inferred:
+(A) Permission to PREPARE (offline deck construction + datacheck request drafting only, 0 PBS) the single-change B-mesh RIKS reference in REFERENCE_EXECUTION_PROPOSAL.json. Execution/datacheck still require a separate authenticated Decision A.
+(B) Scientific acceptance of the qualification verdict â€” requires your independent verification of the hashes/values below.
+(C) Overall master-goal completion â€” NOT claimed; master remains OPEN.
+
+Evidence (commit-pinned, verify hashes independently at b1483ef09):
+- results/validation/case3_reference_qualification/FIXED_REFERENCE_INVENTORY.json SHA EB43EA7E8C96A9A4093F8A2E7FD5BE4B8158632E8330DED3B32A1AD722F86138
+- MATCHED_DISPLACEMENT_COMPARISON.csv SHA E0511F20F5E754A402241EB3E14C1F0993F249BF0B2DE13434AFBDB520880320 (REF-A vs REF-B matched-u: -0.03% at 0.01..0.055 mm)
+- REFERENCE_QUALIFICATION_REPORT.md SHA 6648AD399643955DF2D71219B3641881489F145F28C5FA2A2A0673AB48EA19A0
+- REFERENCE_FAILURE_DIAGNOSIS.json SHA E2FEA11F01466F9B7EB0B7A45A8D11FEBA34A044848D553B291F53F861430776
+- REFERENCE_EXECUTION_PROPOSAL.json SHA F9E29ED85CD3608DDE4E19CB54D1A3D2B100628151856CC70A9EA6AE3B76A484
+- fig_reference_comparison.png SHA 8CB5D89E3668C1C84AFFD1C6009359E7D7AF604A7987C41F0B0B47C9259A8BD3 ; fig_crack_path_ligaments.png SHA EB55A754D3E9ABEE938883596A937A4C0ADC29FBBE3DA472B1B54983C27B7371
+
+Verdict under review: PARTIALLY QUALIFIED fixed reference, qualified range 0<=u2<=0.050 mm (12,110-el REF-A/1424422 vs 45,009-el REF-B/1424426 agree -0.03% matched-u; peaks 4.333/4.326 kN, Method C 4.332 kN). Evidence-only extension to 0.058158 mm (REF-C/1425269 narrow-band RIKS terminal 2.444674 kN, single run). Unqualified above 0.058158 mm: REF-D/1425098 (146,747 el) peak 5.134822 kN = +18.5% mesh-suspect outlier, also unsevered; RIKS-V1/1428557 arc-collapse stall (3-change bundle, no isolated attribution); F1861/1424466 pre-solver staging SHA abort (0 increments, excluded, not repeated). Only Method C/1425070 severs (0.271923 mm). No finer-is-truer claim.
+
+Please return exactly one json-fenced JSON object, no surrounding prose:
+{"correlation_id":"<echo HND id>","protocol":"INDEPENDENT_STRUCTURED_REVIEW_V1","decision":"APPROVE|REJECT|INSUFFICIENT_EVIDENCE","decision_A_preparation_only":"GRANT|DENY","decision_B_scientific_acceptance":"ACCEPT|REJECT|INSUFFICIENT_EVIDENCE","master_goal_status":"OPEN","findings":[],"next_operation":"<single bounded next operation>"}
+

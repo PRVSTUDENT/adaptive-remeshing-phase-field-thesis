@@ -1,33 +1,38 @@
 {
   "record": "CASE3_B_MESH_RIKS_REFERENCE_PROPOSAL_V1",
   "task_id": "METHOD_C_CASE3_REFERENCE_QUALIFICATION_V1",
-  "status": "PROPOSED_NOT_EXECUTED — requires fresh bounded Decision A + authenticated approval before any PBS",
+  "status": "APPROVED_PREP_ONLY per HND-C22R-REFQUAL-20261214-001 (Decision A GRANT: offline preparation, 0 PBS/datachecks/solves). Execution requires separate authenticated Decision A.",
   "new_pbs_submissions_this_task": 0,
-  "scientific_question": "Can the existing 45,009-element F1852 B mesh, under RIKS arc-length control, traverse the snap-back that killed every fixed-mesh Case 3 run, and sever both ligaments? This isolates solver-control (STATIC blindness) from mesh resolution: B under STATIC died at peak (0.33% drop); C-mesh RIKS died by arc collapse; B-RIKS is untested.",
+  "scientific_question": "Same-mesh STATIC-versus-RIKS continuation comparison on the 45,009-el B mesh (CORR-06): can RIKS extend the accepted path beyond the STATIC deaths? Explicitly NOT a single-parameter experiment: procedure AND minimum increment (1e-8 -> 1e-14) change; LPF termination semantics differ. No max-arc isolation vs REF-C is claimed (mesh+config both differ).",
   "base_deck": {
     "path": "models/pandey_kumar_mode1/286_f1859_four_benchmark_reference_comparison/job2_adaptive_case3/PK_F1859_J2_C3.inp",
     "sha256": "DDDC337F311F90EBD130882D2D1CD9AD4F3F1EDF59C95F3DD25009727ACCC14A",
     "bytes": 6176125,
     "elements": 45009,
-    "current_controls": "Step-1 *STATIC 0.02,1.0,1e-7,0.02 (u2=0.05); Step-2 *STATIC 0.002,1.0,1e-8,0.002 (N_RP 2,2,1.50) — displacement control, cannot traverse snap-back",
+    "current_controls": "Step-1 *STATIC 0.02,1.0,1e-7,0.02 (u2=0.05); Step-2 *STATIC 0.002,1.0,1e-8,0.002 (N_RP 2,2,1.50) \u00e2\u20ac\u201d displacement control, cannot traverse snap-back",
     "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
   },
   "single_declared_change": {
-    "change": "Step-2 *STATIC -> *STATIC, RIKS with data line 0.002, 1.0, 1.0E-14, 0.002, 1.0 (init-arc retained 0.002; max-arc 0.002; NO *CONTROLS card). Step-1, geometry, materials, BCs, outputs, UEL byte-identical.",
+    "change": "Step-2 *STATIC 0.002,1.0,1e-8,0.002 -> *STATIC, RIKS 0.002,1.0,1.0E-14,0.002,1.0; NO CONTROLS card. Minimum-increment change 1e-8->1e-14 documented (CORR-06).",
     "isolation_rationale": "V1/1428557 changed init-arc+max-arc+iterations together, so no parameter can be credited/blamed. This proposal changes ONLY the step type (STATIC->RIKS) at otherwise-retained increments, vs the healthy REF_C base family (init 0.002). Any traversal/death is attributable to arc-length control on the B mesh.",
     "explicitly_not_claimed": "Finer mesh = truth. Success criterion is severance + path continuity, not element count. Failure (arc collapse at same onset) would indict arc-control/constitutive-path instability on both meshes, exonerating mesh choice."
   },
   "expected_outcome": {
-    "success": "Accepted RIKS path beyond u2=0.058158 mm (Ref-C death) with monotonic LPF ordering, RF2 falling through hole-arrest to eastern-ligament severance (RF2 <5% of ~4.33 kN peak). Qualifies B-RIKS as the fixed reference over the full range.",
-    "partial": "Traversal past 0.058158 but arc collapse before eastern severance → extends qualified range; B still not a full reference.",
-    "failure": "Arc collapse at/before Ref-C death → fixed-mesh RIKS reference not attainable by control change alone; Method C severance stands without fixed-mesh counterpart (report honestly)."
+    "success": "Accepted RIKS path beyond u2=0.058158 mm (Ref-C death) with chronological accepted-increment order (LPF may be nonmonotonic \u2014 CORR-07), RF2 falling through hole-arrest to eastern-ligament severance (RF2 <5% of ~4.33 kN peak). Qualifies B-RIKS as the fixed reference over the full range.",
+    "partial": "Traversal past 0.058158 but arc collapse before eastern severance \u00e2\u2020\u2019 extends qualified range; B still not a full reference.",
+    "failure": "Arc collapse at/before Ref-C death \u00e2\u2020\u2019 fixed-mesh RIKS reference not attainable by control change alone; Method C severance stands without fixed-mesh counterpart (report honestly)."
   },
-  "resources": {"cpus": 1, "memory_gb": 16, "walltime_h": 8, "queue": "entry_imfdfkmq (via Invoke-Mode1Execution.ps1 only)",
-    "datacheck_first": "ONE datacheck (separate accounting) must PASS before solve is even requested; solve needs its own Decision A."},
+  "resources": {
+    "cpus": 1,
+    "memory_gb": 16,
+    "walltime_h": 8,
+    "queue": "entry_imfdfkmq (via Invoke-Mode1Execution.ps1 only)",
+    "datacheck_first": "ONE datacheck (separate accounting) must PASS before solve is even requested; solve needs its own Decision A."
+  },
   "comparison_procedure": "Extract (step,inc,LPF,u2,RF2) per accepted increment from .dat/.sta; sort by chronological RIKS order (never assume monotonic u2); compare to REF-A/B curves at matched u2=0.01..0.05 (qualified zone, expect <1%) and to Method C envelope peaks; report crack connectivity from SDV at matched states without relabelling.",
   "acceptance_criteria": [
     "Datacheck PASS (0 errors) on the exact RIKS deck hash before solve request.",
-    "Step-1 terminal RF2 at u2=0.05 within 1% of REF-A/B matched value (~3.90 kN) — implementation parity gate.",
+    "Step-1 terminal RF2 at u2=0.05 within 1% of REF-A/B matched value (~3.90 kN) \u00e2\u20ac\u201d implementation parity gate.",
     "Accepted increments beyond Ref-C death u2=0.058158 mm; severance = RF2 <5% peak with both-ligament connectivity broken.",
     "No healing beyond -1e-7; UEL/hash/manifest identity preserved; once-only accounting; automatic_retry=false."
   ],

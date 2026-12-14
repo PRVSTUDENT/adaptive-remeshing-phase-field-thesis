@@ -1,0 +1,36 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-REFQUAL-20261214-001",
+ "evidence_summary": {
+  "accounting": "0 new PBS this task; HOLD_AT_V3, frozen CE8D5EDC, Method A/F1852, thresholds preserved; Agent 1/2/3 lanes untouched.",
+  "hashes": {
+   "inventory_sha256": "EB43EA7E8C96A9A4093F8A2E7FD5BE4B8158632E8330DED3B32A1AD722F86138",
+   "matched_csv_sha256": "E0511F20F5E754A402241EB3E14C1F0993F249BF0B2DE13434AFBDB520880320",
+   "report_sha256": "6648AD399643955DF2D71219B3641881489F145F28C5FA2A2A0673AB48EA19A0",
+   "diagnosis_sha256": "E2FEA11F01466F9B7EB0B7A45A8D11FEBA34A044848D553B291F53F861430776",
+   "proposal_sha256": "F9E29ED85CD3608DDE4E19CB54D1A3D2B100628151856CC70A9EA6AE3B76A484",
+   "fig20_sha256": "8CB5D89E3668C1C84AFFD1C6009359E7D7AF604A7987C41F0B0B47C9259A8BD3",
+   "figlig_sha256": "EB55A754D3E9ABEE938883596A937A4C0ADC29FBBE3DA472B1B54983C27B7371"
+  },
+  "verdict": "PARTIALLY QUALIFIED fixed reference, qualified 0<=u2<=0.050mm only. REF-A 1424422 (12110el STATIC) vs REF-B 1424426 (45009el STATIC) matched-u agreement -0.03% at 0.01..0.055mm; peaks 4.333346/4.325905 kN; Method C 1425070 peak 4.331822 kN corroborates. Evidence-only extension to 0.058158mm (REF-C 1425269 narrow-band RIKS terminal 2.444674 kN, single run). Unqualified above 0.058158: REF-D 1425098 (146747el) peak 5.134822 kN +18.5% mesh-suspect outlier, unsevered; RIKS-V1 1428557 arc-collapse (3-change bundle, no isolated attribution); F1861 1424466 pre-solver SHA abort 0 increments excluded not repeated. Only Method C severs (0.271923mm). No finer-is-truer claim.",
+  "decisions_separated": "Request ONLY Decision A prep-only (offline deck construction, 0 PBS). Decision B scientific acceptance requires reviewer hash verification. Decision C goal completion NOT claimed; master OPEN.",
+  "proposal": "Single-change B-mesh RIKS: base PK_F1859_J2_C3.inp DDDC337F311F90EBD130882D2D1CD9AD4F3F1EDF59C95F3DD25009727ACCC14A (45009el, Step-2 STATIC); change Step-2 to RIKS init 0.002 max 0.002 no CONTROLS; Step-1/materials/UEL CE8D5EDC identical. Datacheck-first serial 1CPU/16GB/8h via Invoke-Mode1Execution.ps1; needs separate authenticated Decision A. Success=accepted path beyond 0.058158mm to severance RF2<5% peak."
+ },
+ "executor_model": "muse-ember-1.1",
+ "operation_id": "independent_review",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Verify hashes/values at reviewed_commit; rule on Decision A prep-only and Decision B acceptance separately; master OPEN. Return exactly one json-fenced JSON: correlation_id, protocol, decision APPROVE|REJECT|INSUFFICIENT_EVIDENCE, decision_A_preparation_only GRANT|DENY, decision_B_scientific_acceptance ACCEPT|REJECT|INSUFFICIENT_EVIDENCE, master_goal_status OPEN, findings [], next_operation single bounded operation.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Read-only qualification: accept/qualify PARTIALLY QUALIFIED verdict (qualified to u2=0.050mm, evidence to 0.058158mm, unqualified beyond); prepare-only authorization for single-change B-mesh RIKS deck; no execution this iteration. Master OPEN regardless.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Fixed-mesh reference qualified only to u2=0.050mm; post-onset path unqualified (all fixed runs stalled/arc-collapsed before severance); 147k peak +18.5% unresolved mesh dependence; RIKS parameter attribution confounded by V1 bundle.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "DECISION_AB_REFERENCE_QUALIFICATION_REVIEW",
+ "reviewed_commit": "b1483ef09da4ec3b2c5435689398c325d2a68eb1",
+ "task_id": "METHOD_C_CASE3_REFERENCE_QUALIFICATION_V1"
+}

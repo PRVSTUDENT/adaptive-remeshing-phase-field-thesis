@@ -3,9 +3,11 @@
 **Task:** `METHOD_C_CASE3_REFERENCE_QUALIFICATION_V1` · **Master:** `METHOD_C_NORMAL_BASELINE_RESOLUTION_V1` (OPEN)
 **Mode:** read-only investigation, 0 PBS submissions. Frozen UEL `CE8D5EDC…`, Method A/F1852, thresholds, HOLD_AT_V3 preserved.
 
-## Verdict: PARTIALLY QUALIFIED reference — qualified only to u2 = 0.050 mm
+## Verdict: PARTIALLY QUALIFIED reference — qualified only to u2 = 0.050 mm, global RF–u only
 
-No existing fixed-mesh Case 3 run is a qualified full-range reference. The three independent ~4.33 kN-peak solutions agree tightly through initiation, which qualifies that segment; every fixed run then stalls, so beyond the onset there is evidence (one run) but no qualified reference curve. F1861 never ran. A single bounded B-mesh RIKS experiment is proposed (fresh Decision A required).
+*Corrected per independent review `HND-C22R-REFQUAL-20261214-001` (APPROVE / Decision A GRANT prep-only / Decision B ACCEPT; hashes 7/7 verified; REF-CORR-01..10 applied below).*
+
+No existing fixed-mesh Case 3 run is a qualified full-range reference. REF-A and REF-B agree tightly through initiation (global response only — **not** a qualified local damage-field, committed-history, fracture-energy or crack-path reference); every fixed run then stalls, so beyond the onset there is evidence but no qualified post-peak reference. F1861 never ran. A single bounded B-mesh RIKS preparation is approved (prep-only; fresh Decision A required for any datacheck/solve).
 
 ## Inventory (see FIXED_REFERENCE_INVENTORY.json)
 
@@ -25,22 +27,22 @@ F1861 (1424466) is excluded from all numerical rankings: PBS Exit 1 in 6 s at th
 
 Conventions: RF2 = nodal reaction at N_RP (output DOF2), u2 = prescribed displacement; linear interpolation between committed CSV frames only; Method C per-cycle envelope starts at u2=0.05611 so it has no pre-0.05 values (honest gap, not interpolated).
 
-REF-A vs REF-B (independent meshes, 12k vs 45k) agree to **−0.03 %** at every matched u2 from 0.01 to 0.055 mm (e.g. @0.05: 3.89949 vs 3.89851 kN). Peaks: 4.3333 vs 4.3259 kN (−0.17 %). Method C peak 4.3318 kN corroborates. This three-way peak consensus at ~4.33 kN is the qualification basis.
+REF-A vs REF-B (independent meshes, 12k vs 45k) agree to **−0.03 %** at every matched u2 from 0.01 to 0.055 mm (e.g. @0.05: 3.89949 vs 3.89851 kN). Peaks: 4.3333 vs 4.3259 kN (−0.17 %). Method C peak 4.3318 kN is a separate scalar peak agreement — the matched table has MC_available=False throughout (no early Method C frames recovered), so no three-way matched-displacement validation is claimed. REF-A/B agreement qualifies **global RF–u consistency only**, not absolute accuracy, local damage, initiation detail or fracture energy.
 
-REF-D (146,747 el) peak 5.1348 kN is **+18.5 %** above that consensus and also failed to sever — treated as mesh-suspect outlier. Finer ≠ truer; element count alone qualifies nothing.
+REF-D (146,747 el) peak 5.1348 kN is **+18.5 %** above the consensus — an unresolved numerical discrepancy (material/geometry/UEL/topology audit still required before any mesh attribution, CORR-08). It also failed to sever. Finer ≠ truer; element count alone qualifies nothing. Costs are observed costs to differing terminal states (CORR-10); no full-fracture speedup is inferred from incomplete runs.
 
-**Qualified range: 0 ≤ u2 ≤ 0.050 mm.** REF-C alone extends accepted evidence to 0.058158 mm / 2.4447 kN (single mesh, single run — evidence, not qualification). **Above 0.058158 mm no fixed-mesh accepted path exists.** Only Method C reaches severance (u2=0.2719).
+**Qualified range: 0 ≤ u2 ≤ 0.050 mm (global response).** REF-C extends single-run evidence to 0.058158 mm / 2.4447 kN; REF-D scalar evidence reaches 0.070048 mm / 4.1289 kN. **No qualified post-peak reference exists beyond the demonstrated common range** (unqualified evidence is preserved, not erased). Only Method C reaches severance (u2=0.2719). REF-A `max_damage` shows 42 zero-after-nonzero output transitions (e.g. 0.0742→0) — unresolved damage-output provenance (CORR-05); REF-A is **not** qualified as a local-field/irreversibility reference.
 
 ## Why fixed runs fail (REFERENCE_FAILURE_DIAGNOSIS.json — evidence vs hypotheses)
 
-- **Verified:** STATIC displacement control is blind to snap-back — REF-A/B die by `dt_min` cutback exhaustion within 0.3–4.7 % of peak. RIKS runs die by arc-length collapse (Ref-C inc176; V1 inc162, `dArc~1e-4`, 0 negative eigenvalues).
+- **Verified:** the recorded displacement-controlled (STATIC) runs failed near/after peak by `dt_min` cutback exhaustion (REF-A 4.65% drop, REF-B 0.33% drop); inability to follow a snap-back/turning branch is the plausible explanation — negative RF–u slope alone does not demonstrate snap-back (CORR-09). RIKS runs die by arc-length collapse (Ref-C inc176; V1 inc162, `dArc~1e-4`, 0 negative eigenvalues).
 - **Verified:** V1 changed three things at once (init-arc, max-arc, CONTROLS-15) — no isolated attribution possible. It died *earlier* than Ref-C.
-- **Partial:** mesh resolution is sufficient for peak/initiation (12k–45k consensus) but eastern-ligament completion is unproven on any fixed mesh.
-- **No evidence** of constitutive-implementation defect in fixed solves (same frozen UEL; pre-initiation parity). Post-initiation divergence is path instability, not demonstrated constitutive error.
+- **Partial:** mesh resolution is sufficient for global peak/initiation response (12k–45k consensus) but eastern-ligament completion is unproven on any fixed mesh; local-field convergence is not established.
+- **No evidence** of constitutive-implementation defect in fixed solves (same frozen UEL; pre-initiation parity).
 
-## Smallest justified next experiment (REFERENCE_EXECUTION_PROPOSAL.json)
+## Smallest justified next experiment (REFERENCE_EXECUTION_PROPOSAL.json) — approved PREP-ONLY
 
-One bounded RIKS solve on the existing 45,009-el B mesh (`PK_F1859_J2_C3.inp`, `DDDC337F…`): Step-1 unchanged, Step-2 STATIC→RIKS only (init-arc retained, max-arc 0.002, no CONTROLS card) — a single declared change vs the REF-C family, unlike the V1 bundle. Datacheck-first, serial 1 CPU/16 GB/8 h via `Invoke-Mode1Execution.ps1`, fresh Decision A required. Success = accepted path beyond 0.058158 mm to severance; failure honestly closes the fixed-RIKS route. Not executed under this task.
+Same-mesh STATIC-versus-RIKS continuation comparison on the existing 45,009-el B mesh (`PK_F1859_J2_C3.inp`, `DDDC337F…`): Step-1 unchanged; Step-2 changes procedure *and* minimum increment (1e-8 STATIC → 1e-14 RIKS, CORR-06) — explicitly **not** a single-parameter or max-arc-isolation experiment. Success = chronological accepted path (LPF need not be monotonic, CORR-07) beyond 0.058158 mm toward severance; a single failure cannot exonerate the mesh or eliminate all continuation methods. **Decision A GRANT covers offline preparation only (0 PBS/datachecks/solves)**; any datacheck/solve needs a separate authenticated Decision A. Method C gate count reconciled to the ODB re-audit: **21 PASS / 1 FAIL / 38 near-zero** (CORR-04; the 20/60 scalar-metrics tally is superseded).
 
 ## Figures
 

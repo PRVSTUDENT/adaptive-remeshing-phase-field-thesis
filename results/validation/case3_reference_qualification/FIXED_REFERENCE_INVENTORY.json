@@ -29,7 +29,8 @@
       "severance": false,
       "source_csv": "models\\pandey_kumar_mode1\\286_f1859_four_benchmark_reference_comparison\\ref_solve_case3\\PK_F1859_REF_C3_rf_u.csv",
       "source_csv_sha256": "3CE5292EF558615C91EBD50A10510B5CEBB24AC91784906B3131297FB17783BF",
-      "csv_rows": 72
+      "csv_rows": 72,
+      "damage_provenance": "UNRESOLVED: 42 zero-after-nonzero max_damage output transitions; NOT qualified as local-field/irreversibility reference (CORR-05)."
     },
     {
       "id": "REF_B_METHODA",
@@ -148,7 +149,7 @@
         "RF2_kN": 0.001695
       },
       "severance": true,
-      "note": "Only Case 3 run reaching 2-ligament severance. Force gates 20/60 PASS, 1 FAIL, 38 near-zero (matched-load recomputation).",
+      "note": "Only Case 3 run reaching severance. Gates per ODB re-audit: 21 PASS / 1 FAIL / 38 near-zero (supersedes 20/60 scalar tally in source metrics).",
       "source": "results/validation/cost_analysis_extended/case3_method_c_metrics.json"
     }
   ],
@@ -160,5 +161,12 @@
     ],
     "basis": "Joint agreement of REF_A, REF_B and Method C envelope to u=0.050; REF_C extends evidence to 0.058158 but single-mesh/single-run, so post-0.050 is evidence-only, not qualified."
   },
-  "unqualified_range": "u > 0.058158 mm: no fixed-mesh accepted path; all fixed runs stalled/failed before severance."
+  "unqualified_range": "u > 0.058158 mm: no fixed-mesh accepted path; all fixed runs stalled/failed before severance.",
+  "review_decision": {
+    "handoff": "HND-C22R-REFQUAL-20261214-001",
+    "decision": "APPROVE",
+    "decision_A_preparation_only": "GRANT",
+    "decision_B_scientific_acceptance": "ACCEPT",
+    "corrections": "REF-CORR-01..10 applied in correction commit; figures regenerated at 65x120 deck geometry."
+  }
 }
