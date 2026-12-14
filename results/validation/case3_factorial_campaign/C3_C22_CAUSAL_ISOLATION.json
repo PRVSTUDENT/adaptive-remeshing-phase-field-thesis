@@ -1,0 +1,111 @@
+{
+  "record": "C3_C22_CAUSAL_ISOLATION_EXPERIMENT_MATRIX_ZERO_PBS",
+  "status": "PROPOSED_NOT_AUTHORIZED - design only, 0 PBS requested by this file",
+  "question": "Historical C21->C22 (job 1425070, identical 26611-element mesh): donor Advance-terminal RF2=0.457378 kN at u2=0.27179256 collapses to receiver Hold RF2=0.036443 kN (-92.03% gate FAIL) in ONE Step-1-Hold increment, then Advance RF2=0.001665 kN. Is this physical instability at severance, a restart/initialisation artifact, or combined? This matrix pre-registers the discriminating experiments and decision criteria BEFORE any solve is proposed for execution (execution ranking/budget lives in C3_FACTORIAL_EXECUTION_PROPOSAL.json).",
+  "donor_identity_fixed_for_all_cells": {
+    "donor": "C21 Step-2-Advance inc7, ODB frame i=2 (final converged donor frame), frameValue 0.043562501668930054",
+    "u2_mm": 0.27179256081581116,
+    "RF2_kN": 0.4573776125907898,
+    "hold_target_mm": 0.2718,
+    "advance_reference_mm": 0.2818,
+    "mesh": "26611 physical elements (26000 CPE4 + 611 CPE3), 26565 nodes (+RP999999), 79833 layered; CPE labels 53223..79833 = physical+53222",
+    "donor_files": [
+      {"path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE21.odb", "sha256": "7398D57AF6C2F95D034672E621CCAC7A4F361FBA81C8EA7FB69FCFDF87F38263", "bytes": 55772212},
+      {"path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE21.inp", "sha256": "f820c0702e9fc91517f21352510caf900762c15495569b50431a54e1e27aed8a", "bytes": 11574064},
+      {"path": "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz", "sha256": "b48854fae664b81fb9fc1eb9fc1eb9fa867baff310c546de0f9609ab60244b06f40ee6", "bytes": 962641, "contents": "u(26566,2) authentic nodal mech; d_nodes(26566,) GP-mean reconstruction NOT DOF3; dmean_q(26000,)/dmean_t(611,) element-mean SDV1; hq(26000,4) max 1373.4825 / ht(611,) max 303.25 = SDV2 TRIAL proxy at terminal frame (never committed export)"}
+    ],
+    "receiver_deck_historical": {"path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE22.inp", "sha256": "705430a514acd7c0aa7d5fbc50b35c39323b4941f7d5b17885b25df4fa2d911e", "bytes": 11574064, "role": "defines historical F00 cell (see below); do NOT rerun"},
+    "uel_pin": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for, 29722 B, 907 lines) - identical in prospective_prep copy",
+    "hold_terminal_counterpart": "U=0.2718000113964081, RF=0.036442842334508896 (= Advance frame i=0). Gate row 22: matched_pct=-92.0322% FAIL, NEAREST_FRAME i=2 (target beyond donor range by 7.45e-06 mm)"
+  },
+  "evidence_already_consumed_do_not_rerun": {
+    "historical_C22_F00": "Job 1425070 cycle22 itself: same-mesh restart, existing (trial-proxy) history via SOLUTION init, single-inc Hold collapse + Advance to RF2=0.001665. REUSE as F00 evidence; rerun adds zero information (identical donor/mesh/deck/UEL/controls).",
+    "factorial_V1_V2_same_mesh_reconstructions": "results/validation/case3_c22_parallel_investigation FACTORIAL_V1/V2: identical-mesh fixed-u2 reconstruction collapses (RF2 ~0.0049 kN, -98.93%) under CE8D in all variants tried; V1 factor A (committed-H SOLUTION init) dominated; V2 H1/H2/H3 null because every V2 variant was single-increment (KINC=1 pinning regime, never escaped). Consumed; no rerun.",
+    "factorial_V3_P20_S01": "FACTORIAL_V3_RESULTS.json: P20 (multi-inc, fixed 0.05) inc1 identical to S01 single-inc (RF2=0.0049088086, E_fr=4.5459388 kNmm explosion), inc2 diverged (DOF3 jump 1.11 @ node 20416), ANALYSIS NOT COMPLETED; S01 completed collapsed. Strict fixed-increment multi-inc escape does NOT restore force and collapsed-state continuation is unstable. Consumed (4 PBS: 1428433-1428436); no rerun of P20/S01 as-is.",
+    "parity_tests": "Parity_A (element-mean d, trial H at GPs): force err 6.5e-06% PASS, max|du|=1.59e-05 - authentic donor equilibrium is mechanically consistent when represented element-wise. Parity_B (GP-mean reconstructed nodal d): force err +127.95% FAIL, phase stationarity inf 0.2495 - nodal-d reconstruction alone destroys equilibrium. Test_A fixed-reconstructed-damage: mech residual recovers (4.1e-14) but RF2=1.0426 kN (+127.95%) and phase raw 0.0593 FAIL. Consumed offline; these already prove representation sensitivity is sufficient to collapse/overshoot force - they do not prove it is the (only) cause of historical C22."
+  },
+  "FREF_uninterrupted_continuation_reference": {
+    "definition": "Continue the C21 job WITHOUT restart: same mesh, same UEL session state (SV_H_COMMITTED/TRIAL, nodal phase DOF3, mechanical u), advancing from inc7 frame i=2 (u2=0.27179256, RF2=0.457378) under Step-2-Advance RIKS control toward ref 0.2818 - i.e. remove the Step-1-Hold re-initialisation entirely. FREF is the physical-instability control: if the specimen genuinely severs/softens there, RF2 must fall along the interrupted trajectory with no transfer, no SOLUTION init, no inc1 pinning.",
+    "feasibility_authentic_checkpoint_available": {
+      "verdict": "NO - BLOCKED as an authentic continuation from existing artefacts",
+      "reasons": [
+        "No .res/.pac/.sim restart files for C21 inc7 in consulted local evidence (F0: local C21/C22 .sta/.dat NOT AVAILABLE; remote listing REPORTED_ONLY enumerates .odb/.inp/.dat/.msg/.sta/.prt/.com/_PHYS.inp/_state.json - no restart set)",
+        "ODB (7398D57A...) contains inc7 as an output FRAME, not as Abaqus restart state: frames carry U(dim2)/SDV fields, not UEL COMMON (SV_H_COMMITTED/TRIAL), nodal DOF3 phase state, or solver internal state needed for exact continuation",
+        "C21 deck has no *RESTART,WRITE evidenced in consulted cards (F0 deck cards: STEP/STATIC,RIKS/boundary/output only) - even a remote .res may not exist; REPORTED_ONLY, must be verified remotely before any FREF planning (read-only ls is free, no PBS)"
+      ]
+    },
+    "feasibility_odb_restart_support_in_frozen_UEL": {
+      "verdict": "NO - frozen CE8D UEL has zero restart support",
+      "evidence": "UEXTERNALDB receives LRESTART in signature (~L63) but body ignores it (LOP0 zero-all would WIPE COMMON state on restart entry); no .res/.pac/.sim handling anywhere in 907 lines (DIRECTLY_VERIFIED grep: no RESTART/res/pac matches in body). An Abaqus *RESTART into a fresh CE8D session would zero SV_H_COMMITTED/TRIAL at LOP0 and re-pin from SOLUTION SVARS at KSTEP=1/KINC<=1 - i.e. it would REPRODUCE the restart artifact class, not eliminate it. FREF via stock Abaqus restart + frozen UEL is therefore not a clean control.",
+      "honest_blocker_statement": "FREF-as-authentic-continuation is BLOCKED with current artefacts+UEL. Three honest routes, in order: (R1) Rebuild-and-continue: re-run the C21 deck from its own start (deterministic replay, deck F820C070... + CE8D) with Step-2 extended/modified ONLY by declared control changes (raise inc cap / change end criterion) so the trajectory passes through inc7 without interruption - costs a full C21 replay (8 increments/53 iterations historical metrics; cheap) and MUST first pass replay-parity vs historical rp_history (frames i=0..2 u2/RF2/fv to printed precision). Replay with altered end criterion is a NEW control config (declared factor), not a rerun of consumed evidence. (R2) Diagnostic-UEL route: isolated dump-variant (C3_COMMITTED_HISTORY_PROVENANCE.json) replay to inc7 dumping committed H + nodal DOF3, then restart/continue under diagnostic UEL - heavier, requires parity gate, still not production UEL. (R3) Accept FREF unavailable: bound the physical-instability hypothesis indirectly via F10/F11 cells + severance-state evidence (C22 Advance RF2=0.001665 at u2=0.271879, tip x 64.96mm, C23+ same-mesh chain RF2~0) - weaker inference, stated as such."
+    },
+    "FREF_outcome_reading_if_R1_executed": "Measurables: accepted incs beyond 7, u2/RF2 trajectory vs interrupted C22 points at matched u, right-edge (x~65mm ligament) nodal d evolution + element SDV1 dd>=0 audit, energies. If uninterrupted trajectory ALSO collapses RF2 by >5% within the first increments past inc7 at near-constant u2 -> physical instability dominant. If it advances smoothly (RF2 within +-5% of donor-interpolated curve, crack grows incrementally) -> restart artifact dominant. Intermediate (smooth advance then snap at larger u) -> combined/physical-late."
+  },
+  "factorial_cells_mapped_to_C22": {
+    "factor_definitions": {
+      "A_mesh": {"A0_same_mesh": "receiver mesh == C21 mesh (26611 elems, bitwise econ_conn/ncoords)", "A1_changed_mesh": "receiver remeshed (new connectivity/coords; GP-location transfer required)"},
+      "B_history": {"B0_existing": "existing convex-clamp linear interpolation of trial-proxy H (SDV2 terminal-frame values, orchestrator transfer_gp_history) - the historical production operator", "B1_alternative": "conservative parent-bounded transfer (parent-max: receiver GP inherits max donor GP H in containing parent element; H_max_reduction=0 by construction) - offline factorial B1 level; on A0 it is pure element-max bias by construction"}
+    },
+    "cells": [
+      {
+        "id": "F00_A0B0_same_mesh_existing_CONSUMED",
+        "description": "Same-mesh restart, existing-history (trial-proxy SDV2 -> SOLUTION SVARS -> inc1 pinning).",
+        "status": "ALREADY CONSUMED - reuse as F00 evidence, do NOT propose rerun",
+        "evidence": "Historical C22 (1425070): Hold RF2 0.036443 (-92.03%), Advance RF2 0.001665 @ u2 0.271879; V1/V2/V3 same-mesh reconstructions collapse to 0.0049088086 (-98.93%, E_fr 4.546 kNmm). Multiple independent constructions agree: F00 fails catastrophically.",
+        "donor_identity": "C21 inc7 frame i=2, u2 0.27179256, RF2 0.457378 (see donor_identity_fixed_for_all_cells)",
+        "deck_UEL_control_identity": "Historical C22 deck 705430A5... + CE8D + Hold(*STATIC 1 inc) then Advance RIKS ref 0.2818. Any deck differing in step structure/controls is NOT F00 (cf. V3 P20 differs -> different cell, also consumed)."
+      },
+      {
+        "id": "F01_A0B1_same_mesh_alternative",
+        "description": "Same-mesh restart, alternative (parent-max) history: eliminates H-loss-by-interpolation (zero on same mesh under B0 too - identity), isolates SOLUTION-init/pinning/representation effects from transfer-interpolation effects. On A0, B1 replaces each GP by element max: expected overshoot bias quantified offline (manufactured A0B1 H_overshoot_max=3.8414, H_err_l2=0.1156 vs B0 ~1e-12).",
+        "status": "NOT YET RUN as a C22 solve (offline operator cells exist; no C22 A0B1 solve consumed)",
+        "diagnostic_value": "HIGH for B-factor on A0: if F01 also collapses, history-INTERPOLATION loss is exonerated on same mesh (nothing to interpolate) and suspicion concentrates on SOLUTION-init values/pinning/nodal-d representation/physical severance. If F01 passes hold gate while F00 fails, the B0 SOLUTION-card values themselves (not interpolation) are implicated - decisive split.",
+        "deck_UEL_control_identity": "REQUIRED: C22-receiver mesh section bitwise C21 mesh; CE8D pin; Hold+Advance controls IDENTICAL to historical C22 deck (one factor changed: GP history values in SOLUTION cards = parent-max of donor hq/ht); donor = authenticated NPZ B48854FA... trial-proxy explicitly labelled PROXY (no authentic committed exists - see provenance record); nodal fields identical to F00 construction (GP-mean d_nodes route) unless representation is the declared factor instead - changing two factors invalidates the cell."
+      },
+      {
+        "id": "F10_A1B0_changed_mesh_existing",
+        "description": "Changed-mesh restart, existing convex-clamp history (production operator on a remesh).",
+        "status": "NOT RUN for C22; production-analogous evidence exists at C02->C03 (changed mesh, gate PASS -1.14%) but at early crack (tip x~21mm), NOT at C22 severance state (tip x~64.3mm, RF2 0.457). Early-cycle pass does not transfer to severance geometry.",
+        "diagnostic_value": "MEDIUM-HIGH: tests whether mesh-change transfer adds collapse beyond F00 at the critical state. If F10 hold gate also fails by >>5% (expected given F00), mesh factor is NOT necessary for collapse (A0 already fails) - its role is then interaction/magnitude only. If F10 were to pass while F00 fails (implausible), mesh-change would paradoxically implicate same-mesh SOLUTION identity path.",
+        "deck_UEL_control_identity": "REQUIRED: remeshed receiver (declared mesh hash, 26611-class resolution or finer at ligament), CE8D pin, same Hold u2=0.2718 + Advance RIKS ref/control as C22 deck, B0 convex-clamp transfer from same donor NPZ (hq/ht trial proxy labelled PROXY), nodal u/d by same isoparametric+flank-isolation operator as production. Mesh generation recipe + hash frozen BEFORE solve."
+      },
+      {
+        "id": "F11_A1B1_changed_mesh_alternative",
+        "description": "Changed-mesh restart, parent-max history (only cell where B1's conservation property is non-degenerate on a real transfer).",
+        "status": "NOT RUN for C22 (offline manufactured A1B1 + gradient-restored archived sensitivity exist; no C22 solve)",
+        "diagnostic_value": "HIGHEST for transfer-operator question: F11 vs F10 isolates B at A1 (EB interaction). Offline manufactured: B1 cuts H_max_reduction 4.1438->3.3356 but does NOT eliminate it (parent-max inherits donor-GP sampling loss on coarse->fine), at cost of overshoot 1.794->4.014 / H_err_l2 0.0675->0.1938. Gradient-restored archived A1: B0 H_max_reduction 18.35 vs B1 0.0 (overshoot 294.97, H_err_l2 3.918). A C22 F11 pass (hold +-5%) with F10 fail would qualify B1 for severance-state transfers; F11 fail leaves representation/pinning/physical factors.",
+        "deck_UEL_control_identity": "REQUIRED: identical receiver mesh/deck/controls as F10 (single-factor B change vs F10), CE8D pin, parent-max applied to donor GP trial H (hq quad: max over containing donor element's 4 GPs; ht tri: single value), nodal u/d identical to F10. Overshoot metrics pre-registered as co-primary (no clipping)."
+      }
+    ],
+    "nodal_d_representation_subfactor_NOTE": "Orthogonal to A x B above and already half-consumed offline: element-mean d (parity_A PASS) vs GP-mean reconstructed nodal d (parity_B FAIL +127.95%). Any future cell MUST declare its d representation explicitly; mixing d-representation change with B change in one cell is prohibited by this design. A dedicated same-mesh element-mean-d cell is the natural F01 companion if F01 fails (see execution proposal ranking)."
+  },
+  "measurable_outcomes_per_cell_all_cells": [
+    "PRIMARY hold gate: receiver Step-1-Hold terminal RF2 at matched u2 (donor-interpolated RF2 at receiver hold u2; donor RF2=0.457378 at u2=0.27179256, receiver hold u2=0.27180) - pass iff within +-5% (threshold UNCHANGED, pre-registered). Historical F00: -92.03% FAIL.",
+    "accepted increments: Hold inc count + Advance inc count/attempts/cutbacks (.sta), convergence iterations",
+    "right-edge d evolution: nodal d (declared representation) + element SDV1_mean at x>=60mm ligament elements + tip-front position (max-x element with d>=0.95 centroid) per accepted frame; healing audit dd< -1e-7 counts (within-cycle INIT_LASTSTEP->TERM_LASTSTEP, irreversibility-audit definitions)",
+    "healing: within-cell SDV1 endpoint healing (min_dd, n beyond 1e-7/1e-4/1e-3, area-weighted) + transfer-handoff healing where applicable; INIT_FIRSTSTEP zero artifact never used as baseline",
+    "energies: E_el / E_fr / external work per increment (uel_energy_balance pattern); E_fr explosion (~4.6 kNmm vs E_el ~0.0007 signature in V2/V3 collapse) = FAIL signature pre-registered",
+    "history integrity: H_max_reduction / H_overshoot_max / H_err_l2 vs donor at receiver GPs (offline-computable pre-solve AND post-solve from dumped/SDV fields); tri-vs-quad split (tri SVARS7 defect exposure)",
+    "residuals where extractable: mechanical residual, phase stationarity (190-deck diagnostics pattern; parity_A/B definitions)"
+  ],
+  "decision_criteria_PRE_REGISTERED_thresholds_unchanged": {
+    "gate": "Hold RF2 within +-5% of donor-matched RF2 at matched u2 (0.434509..0.480246 kN at donor point). No threshold negotiation post-hoc; +-5% is the standing acceptance gate (FACTORIAL_V3_DESIGN acceptance_gates_unchanged).",
+    "physical_instability_dominant": "FREF_R1 (uninterrupted replay-continuation) collapses RF2 by >5% past inc7 at near-constant u2 with monotonic d growth/no healing signature, AND no restart cell can pass hold gate. Interpretation: severance snap is physical; C22 collapse is the transfer system faithfully (if crudely) revealing it.",
+    "restart_artifact_dominant": "FREF_R1 passes through inc7 region smoothly (RF2 within +-5% of donor curve, incremental crack growth) WHILE restart cells fail hold gate. Sub-classification by pattern: F01 pass+F00 fail -> SOLUTION/B0 history values; F01 fail + element-mean-d variant pass -> nodal-d representation; all restart cells fail with E_fr explosion at inc1 -> inc1 pinning/SOLUTION-init regime (KSTEP=1/KINC<=1) implicated as mechanism class (two-step KSTEP=2 avoidance is a DIFFERENT protocol, labelled separately, never silently substituted).",
+    "combined": "FREF_R1 eventually snaps (physical) at u2 materially beyond inc7 AND restart cells collapse immediately at hold: both effects present; report snap-u2 offset (physical margin) separately from restart collapse magnitude. F11 pass + F00 fail on changed mesh would further split combined into transfer-operator component.",
+    "inconclusive_rules": "Any cell failing datacheck, parity, coverage (<100% GP coverage / missing nodes), or deck/UEL hash identity is INVALID (not evidence for any hypothesis). Solver failure (cutback exhaustion, DOF3 divergence as in V3 P20 inc2) = INCOMPLETE_DIAGNOSTIC, never scored as physical evidence. No cell may be re-run with tweaked controls under the same cell id."
+  },
+  "diagnostic_value_ranking": [
+    {"rank": 1, "cell": "FREF_R1_replay_continuation", "why": "Only cell that removes restart entirely; single-handedly splits physical vs artifact. Blocked as authentic restart (documented), feasible as declared-control replay pending parity gate."},
+    {"rank": 2, "cell": "F01_A0B1_same_mesh_alternative_history", "why": "Cheapest decisive split within restart class (same mesh/deck/controls as consumed F00, one factor changed); exonerates or indicts B0 SOLUTION values."},
+    {"rank": 3, "cell": "F11_A1B1_changed_mesh_alternative", "why": "Only non-degenerate test of the proposed conservative operator at severance state; qualifies/disqualifies B1 for production transfers."},
+    {"rank": 4, "cell": "F10_A1B0_changed_mesh_existing", "why": "Completes the 2x2 (needed for EA/EB/EAB at C22) but A0 failure already proves mesh change unnecessary for collapse; value is interaction magnitude + production-analog replication."}
+  ],
+  "explicitly_not_proposed": [
+    "Rerun of historical C22 / F00 (consumed)",
+    "Rerun of V1/V2 eight variants or V3 P20/S01 as-is (consumed; P20 strict-fixed-inc continuation already failed at inc2)",
+    "Identity A0B0/A0B1 OFFLINE cells as solves (exact by construction - see execution proposal eliminations)",
+    "UEL edits, damage locking/prescribed-damage presented as force continuity, TYPE=DISPLACEMENT history init (rejected/inapplicable), threshold changes"
+  ],
+  "master_goal_status": "OPEN (unchanged; Decision B not requested by any cell above)"
+}

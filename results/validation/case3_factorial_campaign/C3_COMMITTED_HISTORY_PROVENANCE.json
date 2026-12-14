@@ -1,0 +1,126 @@
+{
+  "record": "C3_COMMITTED_HISTORY_PROVENANCE_ZERO_PBS",
+  "status": "PROPOSAL_ONLY_NO_SOLVER_NO_PBS_RUN",
+  "write_lane": "results/validation/case3_factorial_campaign/ only; prospective_prep/ untouched (read via F0 inventory)",
+  "primary_sources_read_first": [
+    "results/validation/case3_factorial_campaign/F0_EVIDENCE_INVENTORY.json",
+    "results/validation/case3_factorial_campaign/C3_FACTORIAL_DESIGN.json",
+    "results/validation/case3_factorial_campaign/C3_TRANSFER_OPERATOR_COMPARISON.json",
+    "results/validation/case3_factorial_campaign/C3_FACTORIAL_RESULTS.csv",
+    "results/validation/case3_sync_20261214/HISTORY_PROVENANCE_AND_HEALING_ISOLATION.json",
+    "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/tables/C3_IRREVERSIBILITY_AUDIT.json",
+    "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/tables/C3_HPC_LOCAL_MATCHED_U.json"
+  ],
+  "headline_verdict": "NO authentic committed-history export exists in the 290/prospective (CE8D5EDC) lineage for C02, C03, C21-terminal, or C22. SV_H_COMMITTED exists only in UEL COMMON memory (/CB_STATE_TRANS/) and is never written to SVARS/STATEV/ODB/NPZ/JSON in that lineage. Every h_gp/hq value there is SDV2(=SV_H_TRIAL) sampled at the last ODB frame and relabelled at deck assembly: a trial-proxy restart, not a committed restart. Trial==committed at a fully converged terminal frame holds only by a converged-frame assumption (up to float32 ODB rounding), never by exported evidence. The sole authentic committed channel in repo is the different 304/312 family (LOP2_COMMIT snapshot CSV -> h_comm), which contains no C02/C03/C21/C22 donor.",
+  "frozen_uel_facts": {
+    "production_290_CE8D": {
+      "file": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for",
+      "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "bytes": 29722, "lines": 907,
+      "prospective_copy_identical": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for, same SHA-256 (DIRECTLY_VERIFIED in F0)",
+      "common_block": "SV_H_COMMITTED(N,4)/SV_H_TRIAL(N,4) in COMMON /CB_STATE_TRANS/ (decl ~L67-L74, COMMON L76-L79); N_CAPACITY=150000 (L65)",
+      "lifecycle": "UEXTERNALDB LOP1 trial:=committed at increment start/cutback (L112-L119); LOP2 committed:=trial at accepted-end (L121-L128); LOP3 close (L152-L155). Structure correct.",
+      "exported_to_odb": "UMAT STATEV(1)=STATEV(14)=SV_PHASE_TRIAL element-mean D_AVG; STATEV(2)=STATEV(16)=SV_H_TRIAL(PHYS,KPT) (L893-L903). SV_H_COMMITTED is NEVER assigned to SVARS/STATEV. No LOP2 snapshot dump, no UDUMP, no committed export subroutine (verified absent in 907 lines).",
+      "inc1_pinning_B3": "L248-L262: KSTEP==1 AND KINC<=1 phase calls re-pin SV_H_COMMITTED=SV_H_TRIAL=SVARS(8+KPT) quad (slots 9-12) / SVARS(6+KPT) tri (slots 7-9) on EVERY call, no once-only guard. Mech ratchet SV_H_TRIAL=max(H,psi+) at L527-L531 (quad) / L798-L802 (tri) is overwritten by re-pinning within inc1.",
+      "tri_defect_B4": "Tri init reads H from SVARS(7..9) (L257) but tri phase writes SVARS(7)=D_AVG (L662): within inc1 later calls re-read damage-average as history.",
+      "restart_support": "NONE: UEXTERNALDB signature carries LRESTART but body ignores it; no .res/.pac/.sim handling anywhere in file (grep RESTART/res/pac: no matches in body)"
+    },
+    "contrast_304_DF93": {
+      "file": "models/pandey_kumar_mode1/304_method_c_case3_uel_v3_r2/f42_mixed_uel_v3_r2.for",
+      "sha256": "DF936C9F7D970902A3BA70CCE0888C22F382644DA9C3B15C4162D951DA47E64E",
+      "lines": 1861,
+      "snapshot_channel": "DUMP_V3_SNAPSHOT (L1751-L1850) writes BOTH SV_H_TRIAL and SV_H_COMMITTED per GP to uel_rollback_snapshots.csv (unit 108, L1819) at LOP1_BEFORE_RESTORE (L209), LOP1_AFTER_RESTORE (L258) and LOP2_COMMIT (L446-L451); 312 hpc_controller parses only LOP2_COMMIT rows (Val2 -> h_comm), exact GP coverage, min_dh>=-1e-12 monotonicity gate",
+      "not_transferable": "Different UEL family/file; no 304-lineage C21/C22/C60 production donor found locally. Lifecycle findings must not be cross-attributed between CE8D and DF93."
+    },
+    "extractor_facts": "Orchestrator extract_state_from_odb (case3_single_job_orchestrator.py L965-L1074) reads last step/frame only; h_gp exclusively from SDV2 fieldOutput (L999, L1012-L1016); SDV16 never read by extractor; d_nodal = U3 only if 'U3' in componentLabels (L986-L992) else GP-mean reconstruction clamped [0,1] (L1018-L1036). Historical/prospective ODBs export dim=2 U (DOF1/2 mechanical) only: NO authentic nodal DOF3 anywhere in this lineage. Orchestrator SHA-256 (factorial design): 9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D"
+  },
+  "availability_matrix": {
+    "legend": "committed_H = exported SV_H_COMMITTED evidence (not trial==committed inference). authentic_nodal_d = exported nodal phase DOF3/U3 (not GP-mean reconstruction, not element-mean SDV1). GP-level = per-Gauss-point values (not element means). Classifications: DIRECTLY_VERIFIED / REPORTED_ONLY / INFERRED / MISSING per F0 + sync inventory.",
+    "C02_prospective_terminal_inc483": {
+      "identity": "Job 1428628 solve_evidence_1428628; deck PK_METHOD_C_CASE3_CYCLE2.inp == PK_METHOD_C_CASE3_PROSPECTIVE_C2.inp; Step-1-Hold inc1 u2=0.0600/RF2=3.6377653; Step-2-Advance terminal inc483 ATT1 u2=0.070009395 RF2=3.0287353",
+      "committed_H": {"verdict": "NO - MISSING", "classification": "DIRECTLY_VERIFIED absence (F0 byte-scan: 2433 json/npz, zero matches for donor hash; CE8D never exports committed)"},
+      "trial_proxy_H": {"verdict": "PROXY, REMOTE ODB ONLY - MISSING locally at GP level", "detail": "C3_PROSP_C02.odb not harvested locally (not in solve_evidence_1428628/; receipt lists sta/msg/dat/exec/stdout only). Historical-lineage cycle02 audit NPZ gives element-MEAN trial SDV2==SDV16 bitwise at terminal: mean 0.23271201058532404, max 76.36322975158691, n=8359 - means only, distinct job (terminal point numerically matching)."},
+      "authentic_nodal_d": {"verdict": "NO - MISSING", "detail": "Donor-JSON d_nodal (remote, unavailable) is GP-mean reconstruction clamped [0,1] per extractor; authentic DOF3 unavailable (dim=2 U). Element-mean SDV1 authentic-as-stored exists only via historical cycle02 NPZ (term Advance mean 0.08142326380280841, max 1.000815987586975), not for the prospective job itself."},
+      "gp_level_data": {"verdict": "NO locally", "detail": "Audit NPZs store element means + *_ngp only (no per-GP arrays). Prospective donor state file EEDCC6778611358AA0A66AE6AFE72AB0C046F07540580C35FD4C09073C57BA9F (C03-deck donor, HPC-side extraction via extract_c02_terminal.sh -> orchestrator --extract-odb) NOT AVAILABLE locally; by construction its h_gp = SDV2 trial at last frame. Generation-record claim 'committed_gp_history_present: true' records presence of an h_gp dict - provenance mislabel."},
+      "sources_exact_from_F0": [
+        {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.sta", "bytes": 42355, "sha256": "93dfb04a5c70456386547132793ee5d366c8982403bad9cc826fddb418b8daef", "role": "terminal inc483 sta:530, verdict sta:532"},
+        {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.dat", "bytes": 322439, "sha256": "40181d2b29326dd5184c17913426e2fedc88df25483d078784b558a049e8fb21", "role": "RP blocks dat:373 (hold) / dat:13962 (terminal); CURRENT LPF 1.001 dat:13946"},
+        {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428628/C3_PROSP_C02.msg", "bytes": 2156834, "sha256": "5303dc4dc33a01232a1d1d373354f272f1a0b13569b05c65f316e1642b459e60", "role": "terminal sequence msg:57539-57564 (LPF exceeds, step ends, 484 incs, 41 cutbacks, 0 warn/err)"},
+        {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE2.inp", "bytes": 3616955, "sha256": "d524f2bf695ad15fcb71362dc11a8ec16e8eea9873900f5ab8360f0a6f2895d5", "role": "deck; Step-1-Hold inp:58723, RIKS inp:58745-58746 (LPF max 1.0), ref u2=0.0700 inp:58747-58748; 8359 phys elems (8120q+239t), 8467 nodes"},
+        {"path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle02_audit.npz", "bytes": 670441, "sha256": "f56d5f373d6152cdc8368c3562721db5dc915fbb0d1a8e40bfed75ae24186f04", "role": "historical C2 element-mean SDV1/SDV2/SDV16 (means only)"}
+      ]
+    },
+    "C03_prospective_terminal_inc444": {
+      "identity": "Job 1428658 solve_evidence_1428658; deck PK_METHOD_C_CASE3_CYCLE3.inp; Step-1-Hold inc1 u2=0.0700/RF2=2.9939230 (dat:374); Step-2-Advance terminal inc444 ATT1 u2=0.080010965 RF2=2.665843",
+      "committed_H": {"verdict": "NO - MISSING", "classification": "DIRECTLY_VERIFIED absence; PROSPECTIVE_C04 record itself downgrades to 'trial-proxy unless authentic committed evidence recovered' (only prospective record stating this correctly)"},
+      "trial_proxy_H": {"verdict": "PROXY, REMOTE ODB ONLY - MISSING locally at GP level", "detail": "C3_PROSP_C03.odb 385,406,248 B remote, NOT downloaded (harvest receipt missing_evidence). Historical cycle03 NPZ means: SDV2==SDV16 term mean 0.4365728597469297, max 116.55609321594238, n=10287 - means only."},
+      "authentic_nodal_d": {"verdict": "NO - MISSING", "detail": "Same GP-mean reconstruction; authentic DOF3 unavailable. Historical cycle03 term SDV1 mean 0.1128239162732774, max 1.0035878419876099 (element means, distinct job)."},
+      "gp_level_data": {"verdict": "NO locally", "detail": "C04 donor file 177A7E2B... (= C03 terminal state) NOT AVAILABLE locally. Exact prospective ODB frame indices for inc483/inc444 NOT AVAILABLE from text (deck OUTPUT FREQUENCY=5 subsamples; requires ODB parse)."},
+      "sources_exact_from_F0": [
+        {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.sta", "bytes": 37715, "sha256": "62880b47e692d3491d7e98e73ae2aabae5434d5144dd3aafbb074ad80a5119ab", "role": "terminal inc444 sta:472, verdict sta:474"},
+        {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.dat", "bytes": 298147, "sha256": "718eb63bbc0b87de6b47ea81ffebbb723794614c8a8c7f85afa2ac7a22484670", "role": "RP blocks dat:374 (hold) / dat:12871 (terminal); CURRENT LPF 1.001 dat:12855"},
+        {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/solve_evidence_1428658/C3_PROSP_C03.msg", "bytes": 1954695, "sha256": "3e086d81d0f49cb32c89553d6a928406060e3ccbabc257494a5d16d804f7ec9c", "role": "terminal sequence msg:52092-52117 (445 incs, 22 cutbacks, 0 warn/err)"},
+        {"path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE3.inp", "bytes": 4460702, "sha256": "f564f4a3f6a43c94377c795ac8ce8370becd2330c3c9e428d554e06b8d426af2", "role": "deck; hold inp:72226 u2=0.0700, RIKS inp:72240-72241, ref u2=0.0800 inp:72243; 10287 phys elems (10046q+241t), 10394 nodes"},
+        {"path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle03_audit.npz", "bytes": 822545, "sha256": "f9749b6715362761a7a7927cbdfff28d974756d1d9d8b844f1ff717d6a20a0c2", "role": "historical C3 element-mean SDV1/SDV2/SDV16 (means only)"}
+      ]
+    },
+    "C21_historical_advance_terminal_inc7_frame2": {
+      "identity": "HPC job 1425070 PK_COST_EXT_C3_MC cycle21; Step-2-Advance inc7, frame i=2 (3 frames i=0..2), frameValue fv=0.043562501668930054, final converged donor frame; U_RP2=0.27179256081581116, RF_RP2=0.4573776125907898. Advance-start (Hold terminal) i=0: U=0.2451999932527542, RF=0.9639318585395813, fv=0.0. Mesh 26611 phys (26000q+611t), 26565 nodes (+RP 999999 stored = 26566 rows), 79833 layered; CPE labels = physical+53222 (53223..79833, offset defect CONFIRMED)",
+      "committed_H": {"verdict": "NO exported evidence - MISSING as export; trial==committed INFERRED only", "classification": "INFERRED (converged-frame argument, up to f32 rounding; requires fully-converged accepted terminal frame + no subsequent trial update - plausible for inc7 final frame, but an assumption, not provenance)"},
+      "trial_proxy_H": {"verdict": "YES at GP level (local) + element means", "detail": "GP-level: case3_cycle21_authenticated_donor.npz hq(26000,4) max 1373.4825439453125, ht(611,) max 303.25 (SDV2 trial at terminal frame). Means: cycle21 NPZ SDV2==SDV16 bitwise, term Advance mean 3.3255143537305205, max 1298.21630859375 (element-mean of GP H; differs from GP max by averaging). Coverage: missing_nodes/quads/tris = 0 (authenticated donor record)."},
+      "authentic_nodal_d": {"verdict": "NO - MISSING (nodal DOF3); element-mean SDV1 YES as-stored", "detail": "d_nodes (26566,) = GP-mean reconstruction clamped [0,1], explicitly disclosed NOT authentic DOF3. Authentic-as-stored element dmeans: dmean_q/dmean_t in authenticated NPZ (dmean_q_max 1.002816915512085, dmean_t_max 1.0009533166885376); cycle21 NPZ term SDV1_mean mean 0.1900421643744163 max 1.002816915512085; hold-terminal term_Step_1_Hold mean 0.18175214185922825. Substitution cost quantified: parity_A (element-mean) force err 6.5e-06 % PASS vs parity_B (reconstructed nodal) +127.95 % FAIL (see CYCLE22_AUTHENTICATED_DONOR_RECORD). Authentic nodal mechanical u (DOF1/2) YES: u (26566,2)."},
+      "gp_level_data": {"verdict": "PARTIAL: GP trial H YES; GP-level d NO (quad SDV1 = replicated element-mean D_AVG, within-element spread 0 by construction); per-increment history NO; kappa NO (history variable is H in MPa)"},
+      "sources_exact_from_F0": [
+        {"path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE21.inp", "bytes": 11574064, "sha256": "f820c0702e9fc91517f21352510caf900762c15495569b50431a54e1e27aed8a", "role": "deck; hold 0.2452, advance ref 0.2552, RIKS ...1.0"},
+        {"path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE21.odb", "bytes": 55772212, "sha256": "7398D57AF6C2F95D034672E621CCAC7A4F361FBA81C8EA7FB69FCFDF87F38263", "role": "donor ODB (local sha match recorded in CYCLE22_RECOVERY_RECORD, REPORTED_ONLY as remote-hash equality) - contains inc7 frame i=2 as ODB frame, NOT as restart checkpoint"},
+        {"path": "results/validation/case3_c22_parallel_investigation/case3_cycle21_authenticated_donor.npz", "bytes": 962641, "sha256": "b48854fae664b81fb9fc1eb9fc1eb9fa867baff310c546de0f9609ab60244b06f40ee6", "role": "u/d_nodes/dmean_q/dmean_t/hq/ht + ids; GP trial H donor for proposals"},
+        {"path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle21_audit.npz", "bytes": 2073732, "sha256": "440ea784367b7498590dfc5ee492c4841a4826f2d728a158d654e37ecbe6b7d0", "role": "element-mean SDV1/SDV2/SDV16 init/term x2 steps; TERM_FIRSTSTEP==INIT_LASTSTEP bitwise"},
+        {"note": "REJECTED identity (do not substitute): 290/local_windows_full_run C21 state (sha e5e34fa8..., 14944 nodes, terminal u2=0.07, nominal 0.26) is a DIFFERENT lineage/mesh - NOT the C21->C22 donor (F0 identity disambiguation, DIRECTLY_VERIFIED)"}
+      ]
+    },
+    "C22_historical_receiver": {
+      "identity": "HPC job 1425070 cycle22, SAME mesh as C21 (econ_conn/econ_labels/econ_types/nlabels/ncoords bitwise equal, DIRECTLY_VERIFIED). Deck hold u2=0.2718, advance ref u2=0.2818. Hold terminal (Step-1-Hold inc1 = Advance frame i=0): U=0.2718000113964081, RF=0.036442842334508896 (collapse vs donor 0.457378, gate -92.0322% FAIL). Advance terminal: frame i=1 (only 2 Advance frames), U=0.2718789279460907, RF=0.0016650280449539423, fv=0.008999999612569809; HPC metrics: 11 increments, 61 iterations. Within-C22 Advance SDV1 healing: 794 elems dd<-1e-7, min dd=-0.0175786 (worst of 19 cycles, irreversibility audit) - stored-field endpoint decrease; committed-H monotonicity undecidable from NPZs.",
+      "committed_H": {"verdict": "NO - MISSING", "detail": "Same CE8D export absence. NPZ init/term SDV2 means are trial snapshots at Hold/Advance frame boundaries, not committed exports."},
+      "trial_proxy_H": {"verdict": "YES (means locally; GP maxima via donor record)", "detail": "cycle22 NPZ: term SDV2==SDV16 mean 4.821212852262399 max 1298.21630859375; init_Step_2 (hold terminal) mean 4.648125808128006. CYCLE22 authenticated record: CYCLE22 hq_max 1373.4825439453125 (= C21 GP max, carried field), dmean_q_max 1.0028170347213745, dmean_t_max 1.0059901475906372. Standalone GP-level C22 hq/ht arrays: NOT AVAILABLE as a consulted file in F0 (record maxima + NPZ means only); sync inventory lists case3_cycle22_donor_probe.npz (sha B7DB18158215B6D766A106130FA6F074DA0E4D7CD2E00269C68C1BBEEFCCC4D8, hq/ht arrays) - classified REPORTED_ONLY here (not re-verified this operation; trial proxy in any case, never committed)."},
+      "authentic_nodal_d": {"verdict": "NO - MISSING (nodal DOF3); element-mean SDV1 YES as-stored", "detail": "term SDV1_mean mean 0.19137294978114952 max 1.0028170347213745; hold/init max 1.0059901475906372. Nodal DOF3 unavailable (dim=2 U)."},
+      "gp_level_data": {"verdict": "PARTIAL as for C21: trial-proxy means (+ probe GP trial arrays REPORTED_ONLY); no GP committed, no GP d spread, no per-increment history"},
+      "sources_exact_from_F0": [
+        {"path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE22.inp", "bytes": 11574064, "sha256": "705430a514acd7c0aa7d5fbc50b35c39323b4941f7d5b17885b25df4fa2d911e", "role": "receiver deck (same mesh counts; hold 0.2718 / ref 0.2818)"},
+        {"path": "results/validation/case3_c22_parallel_investigation/PK_METHOD_C_CASE3_CYCLE22.odb", "bytes": 45222616, "sha256": "A807CEC337A0585F8DBD9A334731D65E5549242A8B7046259F906C8571744DF6", "role": "receiver ODB (local sha match recorded in recovery record, REPORTED_ONLY as remote-hash equality)"},
+        {"path": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle22_audit.npz", "bytes": 2072969, "sha256": "427f8f0b2e29b493f4da16e68407eadf70d6483de06fbd47c96ffe2791cd321f", "role": "element-mean SDV1/SDV2/SDV16 init/term x2 steps"}
+      ]
+    }
+  },
+  "cross_cutting_missing_NOT_AVAILABLE": [
+    "E9062A4BB1269638D3310EF1CD910131D9A1859009E35C708DF29A95AD5ADF53 (C02 donor input / HPC C1 checkpoint) - not local",
+    "EEDCC6778611358AA0A66AE6AFE72AB0C046F07540580C35FD4C09073C57BA9F (C02 terminal donor for C03 deck) - not local",
+    "177A7E2B... (C03 terminal donor for C04 deck) - not local",
+    "Prospective C02/C03 ODB binaries locally (C03 385MB remote)",
+    "GP-level (unaveraged) SDV1/SDV2 in audit NPZs (means + ngp only)",
+    "Exact converged terminal LPF beyond printed 1.001 (see LPF reconciliation in C3_FACTORIAL_SUMMARY.md)",
+    "Exact ODB frame indices for prospective inc483/inc444 from text evidence",
+    "Authentic nodal DOF3 (U3) for any of C02/C03/C21/C22 (dim=2 U decks)",
+    "SV_H_COMMITTED export for any 290/CE8D cycle; kappa history field for any donor",
+    "Hold-step internal irreversibility baseline (INIT_FIRSTSTEP zeroed in all 19 NPZs; valid baseline INIT_LASTSTEP only)",
+    "Abaqus restart files (.res/.pac) for C21 inc7 in consulted local evidence - remote listing in preparation record enumerates .inp/.odb/.dat/.msg/.sta/.prt/.com + _PHYS.inp + _state.json only (REPORTED_ONLY)"
+  ],
+  "future_instrumented_export_requirements_PROPOSAL_ONLY": {
+    "principle": "Proposal only. Production UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 must remain byte-untouched (hash verified before/after any diagnostic work). No UEL edit is authorized by this record.",
+    "dump_pattern_to_adapt_from_304_family": {
+      "pattern": "In a SEPARATE isolated diagnostic UEL variant (new filename, new SHA-256 recorded), add a snapshot-dump subroutine modelled on 304 DUMP_V3_SNAPSHOT: at LOP2 (accepted-end commit point, CE8D L121-L128) write per-GP (element id, GP index, SV_H_COMMITTED, SV_H_TRIAL) plus step/inc/attempt/commit-sequence metadata to a unit-file CSV (uel_rollback_snapshots pattern, DF93 L446-L451 + L1751-L1850). Also dump at LOP1 restore boundaries if rollback forensics are wanted (DF93 L209/L258 pattern) - optional, separately justified.",
+      "minimal_change_rule": "Dump-only: NO change to lifecycle order, ratchet, pinning (L248-L262), tri layout, SVARS/STATEV semantics, or COMMON layout (except appending dump code + file handling). Fixing inc1 re-pinning (B3) or tri SVARS7 dual-meaning (B4) inside the diagnostic variant would destroy replay parity and is a separate UEL-change proposal requiring its own Decision A.",
+      "why_lop2": "LOP2_COMMIT is the only authentic committed state (committed:=trial at accepted increment end). Post-termination ODB SDV2 equals committed only if no later trial update occurred - the dump removes that assumption (INFERRED -> DIRECTLY_VERIFIED)."
+    },
+    "diagnostic_uel_variant_spec": {
+      "base": "Bit-copy of CE8D f42_mixed_uel.for in an isolated diagnostic directory (never overwrite 290/ or prospective_prep/ copies)",
+      "additions": ["dump subroutine (write-only, no state mutation)", "LOP2 call site after commit loop", "unit open/close handling following LOP0/LOP3 lifecycle"],
+      "parity_gate_before_any_scientific_use": "Replay a known deck (e.g. C21 deck to inc7) under diagnostic UEL vs production CE8D: identical accepted increments, u2/RF2 at matched frames within print precision, AND dumped SV_H_COMMITTED at inc7 equals ODB SDV2 trial at same frame within float32 rounding (max|diff| reported). Any parity failure invalidates the variant (STOP, do not debug by tuning physics).",
+      "nodal_d_requirement": "Authentic nodal DOF3 additionally requires the DECK to request/export it (NODE OUTPUT including phase DOF / U3 componentLabels verified in resulting ODB) - a UEL-only change cannot create U3 output if the deck exports dim=2 U only. Any deck output change for the diagnostic replay must be declared as a non-physics administrative factor and parity-checked on mechanical fields.",
+      "gp_d_requirement": "Per-GP damage requires dump of GP phase values (D_PT per GP) in the same LOP2 snapshot - ODB SDV1 is element-mean D_AVG replication for quads and can never supply GP spread retroactively."
+    },
+    "consumer_requirements": "Downstream transfer must consume dumped h_comm with: exact GP coverage check (no silent zero-fill; cf. offset-53222 defect), chronological monotonicity audit (min_dh >= -1e-12 at matched GPs, DF93 hpc_controller pattern), and explicit labelling h_comm=AUTHENTIC_COMMITTED vs h_trial=PROXY in every donor record. Trial-proxy substitution at converged frames remains an explicitly labelled modelling assumption wherever used.",
+    "what_it_would_unlock": "Cells requiring authentic committed H or authentic nodal d (currently impossible-as-authentic for C02/C03/C21/C22) would become runnable as authentic; FREF-style continuation could be anchored to a dumped committed state at a named increment instead of an ODB-frame assumption. It would NOT by itself fix inc1 re-pinning, tri defect, or GP-mean d_nodes representation - those remain separate factors (see C3_C22_CAUSAL_ISOLATION.json)."
+  },
+  "factorial_implication": "Any factorial cell labelled 'committed' built from local C02/C03/C21/C22 evidence is mislabelled: available authentic-as-stored evidence is RP u2/RF2 (all terminal/hold points), element-mean SDV1/SDV2/SDV16 means (NPZs), and for C21 only: GP-level trial H + element dmeans + authentic nodal mechanical u (authenticated NPZ B48854FA...). Offline factorial Step-2 archived arm is therefore reconstruction-sensitivity ONLY (C3_FACTORIAL_DESIGN.json), and prospective decks built from E906/EEDC donor JSONs are trial-proxy restarts. Trial-proxy committed substitution must be labelled PROXY in every proposal.",
+  "master_goal_status": "OPEN (unchanged by this zero-PBS record; no Decision B/C requested)"
+}

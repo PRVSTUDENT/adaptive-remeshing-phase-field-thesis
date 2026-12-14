@@ -1,0 +1,103 @@
+{
+  "record": "C3_FACTORIAL_EXECUTION_PROPOSAL_ZERO_PBS",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1 (manifest-hash once-only accounting, technical preflight incl. datacheck verification, submission queue entry_imfdfkmq default at L16 / AutoQueue selector; L4-L5 offline-mode env block refuses execution when ADAPTIVE_REMESHING_OFFLINE_MODE=1 or OFFLINE_RESEARCH_ONLY=1 - executing officer must confirm env clear under Decision A)",
+  "resource_envelope_per_solve": {"cpus": 1, "memory_max": "<=16GB", "walltime_max_h": 2, "queue": "entry_imfdfkmq", "serial": true, "datacheck_required": "YES - separate datacheck PBS per deck (or Invoke-Mode1Execution preflight datacheck_verified proof) MUST pass banner COMPLETE / 0 errors before its solve is submitted; a failed datacheck voids the cell (INVALID, see causal isolation record)"},
+  "budget": {"max_solves_in_this_proposal": 4, "plus": "FREF_R1 tracked SEPARATELY (replay-continuation, see C3_C22_CAUSAL_ISOLATION.json routes R1/R2/R3) - not charged against the 4", "datachecks": "1 per new deck, charged separately and declared in Decision A envelope (V1/V2/V3 history: DC overruns vs envelope are the accounting failure mode to avoid - declare DC count explicitly)", "once_only_accounting_fields_per_job": ["job_id (named, immutable)", "manifest_sha256 (Invoke-Mode1Execution payload key)", "deck_sha256", "uel_sha256 (must equal CE8D5EDC... unless diagnostic-UEL proposal separately approved)", "donor_npz_sha256 + donor label PROXY/AUTHENTIC", "pbs_job_id", "datacheck_pbs_job_id + verdict", "exit_code", "accepted_increments_total", "reservation_key (RES-... pattern)", "attempt_preserved_path (remote scratch dir)", "supersede_rule: re-qualification after manifest edit requires NEW job_id (hash-keyed once-only alone allowed silent re-submission in V1 - prohibited here)"]},
+  "reuse_eligibility_strict_rule": "Existing evidence is reusable for a proposed cell ONLY if donor + mesh + deck + UEL + controls + state definitions are ALL identical (hash-equal where applicable). Otherwise NOT reusable - it may be cited as consumed/analogous evidence but never scored as the cell. Applied below to C02/C03/DET/V1/V2/V3/B-reference evidence.",
+  "existing_evidence_reuse_audit": [
+    {"evidence": "Historical C22 (1425070) + deck 705430A5...", "reusable_as": "F00_A0B0 ONLY (consumed)", "strict_check": "donor C21 inc7/B48854FA trial-proxy, same mesh, CE8D, Hold+Advance RIKS controls - identical by definition; NOT reusable for F01/F10/F11 (history values/mesh differ)", "verdict": "REUSE_AS_F00_NO_RERUN"},
+    {"evidence": "Factorial V1 (483c19398) / V2 (8 solves 1428423-1428430) / V3 P20+S01 (1428434/1428436)", "reusable_as": "Mechanism evidence ONLY (inc1-pinning regime, E_fr explosion signature, P20 inc2 divergence)", "strict_check": "V2 single-inc Hold decks differ from historical C22 two-step controls; V3 P20 fixed-inc control differs; none hash-identical to F01/F10/F11 decks to be built", "verdict": "NOT_REUSABLE_AS_CELLS_NO_RERUN_AS_IS"},
+    {"evidence": "Parity_A/Parity_B/Test_A offline reconstructions (CYCLE22_AUTHENTICATED_DONOR_RECORD, CYCLE22_RECOVERY_RECORD)", "reusable_as": "Representation-sensitivity evidence (element-mean PASS 6.5e-06% vs reconstructed-nodal FAIL +127.95%)", "strict_check": "Offline fixed-load reconstructions, not receiver-deck solves; state definitions differ from any F-cell deck", "verdict": "REUSE_AS_MECHANISM_EVIDENCE_ONLY"},
+    {"evidence": "Prospective C02 solve 1428628 (deck d524f2bf..., inc483, u2 0.070009395/RF2 3.0287353) + C03 solve 1428658 (deck f564f4a3..., inc444, u2 0.080010965/RF2 2.665843)", "reusable_as": "Changed-mesh B0 production-analog at EARLY crack ONLY (gate rows 2/3 PASS -0.40%/-1.14%)", "strict_check": "Donor (C01/C02-terminal trial-proxy, remote donor files E906/EEDC unavailable), meshes (8359->10287 elems), tip positions (x~21-24mm) and RF2 level (2.67-3.03 kN) all differ from C22 severance state (26611 elems, tip x~64mm, RF2 0.457378). Controls family-similar (Hold+RIKS 1.0) but state definitions (trial-proxy reconstruction) not identical to F10 construction", "verdict": "NOT_REUSABLE_FOR_C22_CELLS (citable as early-cycle changed-mesh B0 pass; does not predict severance-state behaviour)"},
+    {"evidence": "Deterministic/DET regenerated-deck equivalence (C02 receipt: sta 525/525 identical to DET2 regenerated deck)", "reusable_as": "Replay-parity METHOD evidence for FREF_R1 gating only", "strict_check": "DET equivalence proven for C02 deck regeneration, NOT for C21-deck replay; FREF_R1 must prove its own parity vs historical C21 rp_history before continuation scoring", "verdict": "NOT_REUSABLE_AS_EVIDENCE_FOR_C22 (method precedent only)"},
+    {"evidence": "Offline factorial cells (C3_FACTORIAL_RESULTS.csv): manufactured A0B0/A0B1/A1B0/A1B1 + archived reconstruction arm", "reusable_as": "Operator effect sizes (EA/EB/EAB) + elimination decisions below", "strict_check": "Zero-solve operator evaluations, not Abaqus solves; archived arm degenerate (element-mean replication) + trial-proxy means only", "verdict": "REUSE_OFFLINE_NO_SOLVE_NEEDED_FOR_IDENTITY_CELLS"},
+    {"evidence": "Historical C02/C03/C21/C22 audit NPZs + gate_audit_60cycle + rp_history_all_cycles", "reusable_as": "Donor/receiver identities, gate baselines, healing baselines", "strict_check": "Element-means only; no GP committed/nodal DOF3 (see provenance record)", "verdict": "REUSE_AS_IDENTITY_EVIDENCE"}
+  ],
+  "eliminated_cells_offline_results_make_unnecessary": [
+    {"cell": "A0B0 identity solve (any donor)", "why_eliminated": "Exact by construction: manufactured A0B0 u_err_max=1.6e-14, H_max_reduction=3.5e-12, min_dd=-1.4e-12; archived A0B0 identically 0 w.r.t. element-mean reconstruction. An Abaqus identity solve would test only deck-assembly plumbing already consumed via F00/V1-V3 - zero causal information."},
+    {"cell": "A0B1 identity solve scored on u/d", "why_eliminated": "u/d transfer held identical across B by design (EB=0 structurally for u/d in CSV); A0B1 H deviation is pure parent-max bias by construction (overshoot 3.8414). Only its C22-solve form (F01, history values fed through SOLUTION/pinning) carries new information - retained as ranked solve P2, NOT as an operator-validation solve."},
+    {"cell": "Archived-arm (trial-proxy element-mean) operator solves", "why_eliminated": "Degenerate: B0/B1/variant coincide exactly on piecewise-constant replicated donor (all archived H metrics identically 0); gradient-restored sensitivity already computed offline (B0 H_max_reduction 18.35 / B1 0.0 with overshoot 294.97). A solve would re-test reconstruction artefacts, not committed physics. Requires authentic GP data (provenance record) before any archived-arm solve is meaningful."},
+    {"cell": "Historical C22 rerun / V1-V2 reruns / V3 P20-S01 rerun", "why_eliminated": "Consumed (see reuse audit). Reruns under identical identity add no information; reruns under tweaked controls require new cell ids + Decision A (not proposed here except FREF_R1 replay with declared control change)."},
+    {"cell": "Changed-mesh identity/coverage-only solves", "why_eliminated": "Coverage is 100% in all offline cells (GP+node contained); mesh-factor healing already isolated offline (EA min_dd=-0.959 manufactured coarse-hole-localised; archived EA~0). A coverage solve answers nothing open."}
+  ],
+  "ranked_operations_max4_plus_FREF_separate": [
+    {
+      "rank": 1,
+      "name": "P1_F11_C22_CHANGED_MESH_PARENTMAX",
+      "factorial_cell": "F11_A1B1",
+      "hypothesis": "At the C22 severance state, B0 convex-clamp history transfer loses committed-proxy H at the ligament (healing-by-transfer) and contributes materially to hold-gate collapse; parent-max (B1) eliminates H_max_reduction vs parent and may restore hold RF2 within +-5% on a remeshed receiver. Falsifier: F11 hold gate still fails >5% (then B-operator is not the C22 cause; representation/pinning/physical dominate).",
+      "donor_mesh_deck_requirements": "Donor: C21 inc7 frame i=2 NPZ B48854FA... (hq/ht TRIAL PROXY labelled; u/dmean as-stored) - identical donor for P1/P2. Mesh: ONE frozen remeshed receiver (hash recorded pre-solve; ligament resolution >= C21 class; coverage must be 100% offline-verified before DC). Deck: C22-control clone (Hold u2=0.2718 *STATIC, Advance RIKS ref 0.2818, LPF max 1.0, same BCs/output) on new mesh; SOLUTION cards carry B1 parent-max GP history; nodal u/d via production isoparametric+flank operator (declared d representation = GP-mean reconstruction as historical, recorded explicitly). UEL: CE8D pin (hash-verified). Single-factor discipline: P1 vs P3 differ ONLY in GP history values.",
+      "existing_reusable_evidence": "Offline manufactured A1B1 + gradient-restored archived B1 sensitivities (operator-level, NOT cell-reusable); C02->C03 changed-mesh B0 early pass (analogous only). No existing solve reusable (strict rule).",
+      "resources": {"cpus": 1, "memory": "<=16GB", "walltime_h": 2, "queue": "entry_imfdfkmq", "serial": true},
+      "datacheck_requirement": "Mandatory separate DC PBS; banner COMPLETE + 0 errors required before solve submission. DC charged in envelope.",
+      "measurable_checks": "Hold gate RF2 +-5% at matched u (PRIMARY); accepted incs/attempts/cutbacks Hold+Advance; right-edge (x>=60mm) d evolution + tip x(d>=0.95); within-cell healing audit (SDV1 dd<-1e-7 etc.); E_el/E_fr/external work per inc (E_fr explosion = FAIL signature); H_max_reduction/overshoot/H_err_l2 vs parent (pre-registered co-primary); quad/tri split.",
+      "acceptance": "Cell VALID iff DC pass + hashes match manifest + coverage 100%. Cell PASSES hypothesis test iff hold gate within +-5% AND no E_fr explosion AND healing beyond 1e-7 absent in Advance (thresholds unchanged). Any other outcome scored per C22 causal isolation decision table - no re-tuning under same job id.",
+      "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath <P1 manifest under models/pandey_kumar_mode1/>",
+      "once_only_accounting_fields": ["job_id=P1_F11_C22_CHANGED_MESH_PARENTMAX", "manifest_sha256", "deck_sha256", "mesh_sha256", "uel_sha256=CE8D5EDC...", "donor_npz_sha256=B48854FA... (PROXY)", "pbs_job_id", "datacheck_pbs_job_id", "exit_code", "accepted_increments", "reservation_key", "attempt_path"],
+      "status": "PROPOSED_NOT_AUTHORIZED"
+    },
+    {
+      "rank": 2,
+      "name": "P2_F01_C22_SAME_MESH_PARENTMAX",
+      "factorial_cell": "F01_A0B1",
+      "hypothesis": "On the identical C21/C22 mesh (zero interpolation geometry), replacing B0 SOLUTION history values with parent-max values changes hold-gate outcome - splitting SOLUTION-value effects from transfer-interpolation effects. Falsifier: identical (-92% class) collapse => B0-vs-B1 history VALUES exonerated on A0; indicts pinning/representation/physical class instead.",
+      "donor_mesh_deck_requirements": "Donor: same NPZ B48854FA... (PROXY). Mesh: C21 mesh bitwise (econ_conn/ncoords equal to cycle21 NPZ). Deck: historical C22 deck 705430A5... structure/controls with ONLY SOLUTION GP history values replaced by parent-max (hq: per-element max over 4 GPs x4 slots; ht: single value); nodal init route identical to F00 construction (declared). UEL CE8D pin. Offline pre-check mandatory: A0B1 bias metrics recomputed for C22 donor (expected overshoot class per manufactured A0B1) and attached to manifest.",
+      "existing_reusable_evidence": "F00 consumed evidence is the comparator baseline (REUSE_AS_F00); V2/V3 same-mesh collapses mechanism-only. No solve reusable as F01.",
+      "resources": {"cpus": 1, "memory": "<=16GB", "walltime_h": 2, "queue": "entry_imfdfkmq", "serial": true},
+      "datacheck_requirement": "Mandatory separate DC PBS (banner COMPLETE/0 errors) before solve.",
+      "measurable_checks": "Same suite as P1 (hold gate primary; incs; right-edge d; healing; energies; H metrics vs parent; quad/tri split). Inc1 vs inc>=2 RF2 separation mandatory (pinning-regime diagnostic, V2/V3 lesson).",
+      "acceptance": "VALID iff DC+hashes+coverage pass. PASS iff hold +-5% + no E_fr explosion + no Advance healing beyond 1e-7. FAIL outcome is still decisive evidence per decision table (do not discard).",
+      "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath <P2 manifest>",
+      "once_only_accounting_fields": ["job_id=P2_F01_C22_SAME_MESH_PARENTMAX", "manifest_sha256 (new job_id on any manifest edit)", "deck_sha256", "uel_sha256=CE8D5EDC...", "donor_npz_sha256=B48854FA... (PROXY)", "pbs_job_id", "datacheck_pbs_job_id", "exit_code", "accepted_increments", "reservation_key", "attempt_path"],
+      "status": "PROPOSED_NOT_AUTHORIZED"
+    },
+    {
+      "rank": 3,
+      "name": "P3_F10_C22_CHANGED_MESH_EXISTING",
+      "factorial_cell": "F10_A1B0",
+      "hypothesis": "Production B0 operator on remeshed receiver at severance state reproduces hold collapse (completes 2x2; EA/EB/EAB at C22). Expected FAIL given F00 - value is interaction quantification + production-analog replication at the critical state, NOT expected rescue. Ranked below P1/P2 because A0 failure already proves mesh change unnecessary for collapse.",
+      "donor_mesh_deck_requirements": "IDENTICAL receiver mesh/deck/controls/nodal route as P1 except GP history = B0 convex-clamp (production operator). Same donor NPZ (PROXY), CE8D pin, coverage 100% pre-verified offline.",
+      "existing_reusable_evidence": "C02->C03 B0 changed-mesh pass is early-cycle analogous ONLY (strict rule: donor/mesh/state differ - NOT reusable as F10). Offline A1B0 operator metrics reusable as expectations.",
+      "resources": {"cpus": 1, "memory": "<=16GB", "walltime_h": 2, "queue": "entry_imfdfkmq", "serial": true},
+      "datacheck_requirement": "Mandatory separate DC PBS before solve.",
+      "measurable_checks": "Same suite as P1; P1-vs-P3 paired differences (hold RF2, H_max_reduction at ligament GPs, healing counts) pre-registered as EB-at-C22 estimand (descriptive, unreplicated - no inferential claims).",
+      "acceptance": "VALID iff DC+hashes+coverage pass. Scored against hold gate +-5% unchanged; expected-fail is an acceptable decisive outcome.",
+      "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath <P3 manifest>",
+      "once_only_accounting_fields": ["job_id=P3_F10_C22_CHANGED_MESH_EXISTING", "manifest_sha256", "deck_sha256", "mesh_sha256 (must equal P1 mesh)", "uel_sha256=CE8D5EDC...", "donor_npz_sha256=B48854FA... (PROXY)", "pbs_job_id", "datacheck_pbs_job_id", "exit_code", "accepted_increments", "reservation_key", "attempt_path"],
+      "status": "PROPOSED_NOT_AUTHORIZED"
+    },
+    {
+      "rank": 4,
+      "name": "P4_F01E_C22_SAME_MESH_ELEMENTMEAN_D",
+      "factorial_cell": "F01 companion - representation subfactor (A0, B0 history values, element-mean d representation)",
+      "hypothesis": "GP-mean reconstructed nodal d (parity_B FAIL +127.95%) is sufficient to destroy hold equilibrium even with correct element-wise state; element-mean d representation (parity_A PASS 6.5e-06%) restores hold RF2 within +-5% under identical mesh/history/controls. This is the cheapest test of the representation factor that F00/F01 both leave confounded. Falsifier: P4 also collapses => representation exonerated; pinning/SOLUTION/physical class remains.",
+      "donor_mesh_deck_requirements": "Donor NPZ B48854FA... (PROXY history). Mesh C21 bitwise. Deck = C22 controls clone; nodal d init via ELEMENT-MEAN route (dmean_q/dmean_t as-stored fields; assembler must NOT GP-mean-average to nodes for init - exact assembly variant declared + hashed in manifest); SOLUTION history values = B0 element-GP trial values identical to F00 construction (single-factor vs F00: d representation ONLY; single-factor vs P2: history operator differs - P4 scored vs F00 primarily). UEL CE8D pin.",
+      "existing_reusable_evidence": "Parity_A offline PASS is mechanism evidence (NOT cell-reusable: offline reconstruction != receiver-deck solve). F00 consumed baseline reusable as comparator.",
+      "resources": {"cpus": 1, "memory": "<=16GB", "walltime_h": 2, "queue": "entry_imfdfkmq", "serial": true},
+      "datacheck_requirement": "Mandatory separate DC PBS before solve.",
+      "measurable_checks": "Same suite as P1 + inc1/inc>=2 RF2 split + phase-stationarity/mechanical residual extraction where available (parity definitions).",
+      "acceptance": "VALID iff DC+hashes+coverage pass. PASS iff hold +-5% + no E_fr explosion + no Advance healing beyond 1e-7.",
+      "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath <P4 manifest>",
+      "once_only_accounting_fields": ["job_id=P4_F01E_C22_SAME_MESH_ELEMENTMEAN_D", "manifest_sha256", "deck_sha256", "assembler_variant_sha256", "uel_sha256=CE8D5EDC...", "donor_npz_sha256=B48854FA... (PROXY)", "pbs_job_id", "datacheck_pbs_job_id", "exit_code", "accepted_increments", "reservation_key", "attempt_path"],
+      "status": "PROPOSED_NOT_AUTHORIZED",
+      "condition": "Execute ONLY if P2 fails (else representation question is moot for rescue purposes and P4 budget is better held). Sequencing is part of this proposal."
+    }
+  ],
+  "FREF_separate_not_charged_against_4": {
+    "name": "FREF_R1_C21_REPLAY_CONTINUATION",
+    "status": "PROPOSED_NOT_AUTHORIZED (separate Decision A envelope required; replay + continuation = 2-stage single logical operation, charged as declared in that envelope)",
+    "route": "R1 rebuild-and-continue (see C3_C22_CAUSAL_ISOLATION.json): replay C21 deck F820C070... under CE8D with ONLY declared end-criterion/inc-cap change permitting passage beyond inc7; authentic Abaqus-restart FREF is BLOCKED (no restart artefacts evidenced locally + CE8D ignores LRESTART/zeroes COMMON at LOP0). Diagnostic-UEL route R2 only if R1 parity fails for reasons attributable to missing committed dump.",
+    "parity_gate_mandatory_before_continuation_scoring": "Replay frames i=0..2 must match historical rp_history (U_RP2/RF_RP2/fv: i0 0.24519999/0.96393186/0.0; i1 0.25071117/0.86340916/0.01825; i2 0.27179256/0.45737761/0.04356250) to printed precision, same accepted-inc sequence to inc7 (8 incs/53 iters historical metrics as cross-check). Parity failure = INVALID, stop (no tuning).",
+    "hypothesis": "Uninterrupted trajectory past inc7 either snaps (physical) or advances smoothly (artifact). Decisive for the physical-vs-restart split.",
+    "resources_estimate": "Replay is short (historical C21: 8 incs); continuation length capped in Decision A (suggest <=500 accepted incs / 2h / 1 CPU / <=16GB / entry_imfdfkmq / serial). DC required for modified deck.",
+    "measurables": "Full suite: inc-by-inc u2/RF2, accepted incs/cutbacks, right-edge d + tip evolution, healing audit per frame-block, energies. Snap-u2 (first >5% departure from donor-curve extension... pre-registered operationalisation: first accepted inc with RF2 >5% below linear extrapolation of inc5-inc7 RF2(u2) slope AND monotonic thereafter) recorded if present.",
+    "accounting": "Own manifest/job_ids (FREF_R1_REPLAY_DC, FREF_R1_REPLAY, FREF_R1_CONT - naming fixed in Decision A), same once-only fields as P1-P4. Replay solve is NOT reusable as any F-cell (different controls by declaration)."
+  },
+  "sequencing_and_stop_rules": [
+    "Order: FREF_R1 parity replay is gating knowledge but P1/P2 are independent - recommended: P2 first (cheapest decisive split, same-mesh), then P1, then P3 (2x2 completion), P4 only conditionally. FREF_R1 envelope decided in parallel (separate budget line).",
+    "STOP conditions: any DC failure (fix deck administratively, new job_id, count honestly); any hash mismatch (CE8D pin violated); coverage <100%; parity failure on FREF_R1. STOP = preserve evidence, do not retry under same id, do not edit thresholds.",
+    "No operation in this proposal authorises UEL modification, threshold change, mesh/donor substitution mid-campaign, or parallel (non-serial) submission. Concurrency=1 serial per V3_reservation pattern."
+  ],
+  "what_this_proposal_does_not_do": "0 PBS submitted by authoring this file. No deck built. No Decision B (scientific acceptance) or C (goal completion) implied or requested. Master status remains OPEN regardless of outcome language above."
+}

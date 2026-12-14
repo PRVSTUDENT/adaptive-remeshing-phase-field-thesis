@@ -1,0 +1,74 @@
+{
+  "record": "C3_REFERENCE_B_RIKS_PROPOSAL_ZERO_PBS",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "fresh_Decision_A_required": "YES - this record requests nothing; execution requires a fresh Decision A (permission) envelope naming this single operation, its datacheck, budget and once-only job_id BEFORE any deck staging or submission. No prior F1859/V1/V2/V3 envelope carries over (those PBS envelopes are consumed/closed). Decision A implies neither Decision B (scientific acceptance) nor C (goal completion). Master goal remains OPEN.",
+  "one_sentence_proposal": "Re-solve the existing 45,009-element Method-A adapted Case-3 mesh (deck PK_F1859_J2_C3.inp, DDDC337F...) under RIKS arc-length control in Step-2 - a SINGLE declared control-factor change from the stalled plain-*STATIC historical run - to test whether the u2=0.056mm peak-onset stall is a step-control/snap-through artefact or a genuine fixed-mesh propagation limit.",
+  "reference_B_identity_verified_this_operation": {
+    "deck": {
+      "path": "models/pandey_kumar_mode1/286_f1859_four_benchmark_reference_comparison/job2_adaptive_case3/PK_F1859_J2_C3.inp",
+      "bytes": 6176125, "lines": 180599,
+      "sha256": "DDDC337F311F90EBD130882D2D1CD9AD4F3F1EDF59C95F3DD25009727ACCC14A",
+      "header": "Method A Adapted Phase-Field Model PK_F1859_J2_C3 (L1-L8); adapted mesh 45,009 elements (F1852 one-shot from coarse Job-1, 97.29% quads) per F1859 audited report",
+      "cards_verified": "*STEP Step-1 (L180567) *STATIC 0.02,1.0,1e-7,0.02 (L180568-180569), N_RP DOF2=0.0500 (L180573); *STEP Step-2 (L180586) *STATIC 0.002,1.0,1e-8,0.002 (L180587-180588), N_RP DOF2=1.5000 (L180590); *RESTART,WRITE,FREQUENCY=1 both steps (L180574/L180591); NODE OUTPUT N_RP U,RF + NODE PRINT U2,RF2 both steps; ELEMENT OUTPUT umatelem MISESERI,MISESAVG,S,E,SDV. Counts: RIKS=0, TYPE=SOLUTION=0, TYPE=DISPLACEMENT=0 (no transferred history - virgin fixed-mesh solve from zero state; single-factor change is therefore well-defined)"
+    },
+    "historical_run_consumed": {
+      "pbs": "1424426.mmaster02 (F1859_J2_C3, Method A Job-2 suite)", "exit": 1,
+      "terminal": "u2=0.056000 mm, RF2=4.311430 kN (99.67% of 4.325905 kN peak at u2=0.055981; 0.33% load drop), max_damage=0.670937 - stalled at peak onset, no softening, no severance",
+      "evidence": "72-row committed CSV PK_F1859_J2_C3_rf_u.csv (Step-2 frames 6-8 plateau at u2=0.056000/RF2=4.311430, d_max 0.6416->0.6709 across final frames); HPC_JOB_LEDGER exit-1 line; wall 7214s / PBS 7276s at 8 CPU (F1859 report) - raw .sta/.msg/.dat MISSING from repo (REPORTED_ONLY for cutback details)",
+      "companion_stall": "F1859_REF_C3 (12110 el, 1424422, Exit 1): terminal u2=0.057678, RF2=4.131691 (95.35% peak, d_max 1.000447) - same onset window, different mesh/max_damage; PK_COST_C3_COMB (fixed RIKS narrow band, Exit 0) locked at u2=0.058 with 43.65% drop"
+    },
+    "uel_pinning_decision_STATED_AS_FACTOR": {
+      "options": [
+        {"uel": "models/pandey_kumar_mode1/f42_mixed_uel.for sha D9C47D111111B97C... (29722 B) - top-level copy", "n_capacity": 200000},
+        {"uel": "models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for sha CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (29722 B) - frozen production pin", "n_capacity": 150000}
+      ],
+      "finding": "Both copies 29722 B, differ ONLY in N_CAPACITY (200000 vs 150000, 3 lines - DIRECTLY_VERIFIED via C3_HPC_LOCAL_MATCHED_U notes + file sizes/sha prefixes this operation). Physics-identical for a 45,009-element deck (well below both caps).",
+      "decision_for_this_proposal": "PIN TO FROZEN CE8D5EDC... (150000) for single-UEL-family comparability across the whole Case-3 campaign. Rationale: eliminates UEL-copy as a confound vs Method-C/factorial evidence; capacity difference is immaterial at 45k elements. The alternative (D9C47D11 top-level, arguably the F1859-era copy) is REJECTED for this operation and the rejection recorded here so it cannot drift at execution time. UEL hash is a manifest field; mismatch = INVALID cell (execution proposal accounting pattern).",
+      "native_stress_interface_NOTE": "Deck header names f42_native_miseseri_interface_v1.for (E5C98B6F...) for MISESERI output; the phase/mechanical solver UEL pin above is the f42_mixed_uel family. Executing officer must confirm at manifest-build which subroutine file(s) the modified deck actually calls (*USER SUBROUTINE cards) and pin BOTH hashes - successor Deck must not silently swap the stress interface (would be a second factor)."
+    }
+  },
+  "single_factor_change_spec": {
+    "changed": "Step-2 control ONLY: *STATIC (displacement-driven to N_RP DOF2=1.5000, dt 0.002/1.0/1e-8/0.002) -> *STATIC,RIKS with production Method-C parameterisation (initial arc 0.002, step time 1.0, min 1e-14, max arc 0.05, LPF max 1.0; RIKS reference boundary N_RP DOF2 retained as arc-length monitor reference per production deck pattern: *BOUNDARY OP=MOD N_RP DOF2=<ref>). Step-1 (loading to u2=0.0500) UNCHANGED.",
+    "unchanged": "Mesh (45009 el deck bytes except Step-2 control cards), materials, BCs, output requests (plus RIKS-standard additions only if required by solver - declared), UEL pin CE8D (declared above), initial state (virgin, no SOLUTION cards - none exist), thresholds/gates (none new introduced).",
+    "single_factor_guard": "Any additional card edit beyond Step-2 control (+ unavoidable RIKS bookkeeping explicitly listed in manifest) VOIDS single-factor status: operation halts, returns for re-proposal. In particular NO mesh change, NO history init, NO amplitude/control smoothing, NO tolerance changes.",
+    "why_RIKS_can_discriminate_here": "Historical plain-*STATIC Step-2 prescribes terminal displacement 1.5000mm with dt_min=1e-8: at snap-through the prescribed-u parametrisation forces cutback exhaustion (Exit 1 at u2=0.056, RF2 still 99.67% peak) - solver failure AFTER peak is guaranteed regardless of physics if equilibrium path turns back in u. RIKS LPF-termination (step ends when LPF exceeds 1.0, production pattern) parametrises by arc length and can traverse snap-back. Method-C production decks already use exactly this control family and traverse the full path - but always WITH remeshing (confound). B-RIKS isolates control on a FIXED mesh."
+  },
+  "budget_precedent_and_envelope_proposed": {
+    "precedent": "Historical B run: PBS wall 7276s (~2.02h) at 8 CPUs, queue entry_imfdfkmq, FAILED Exit 1 after only 72 CSV frames (605-7276s class for C3 fixed runs; REF_C3 wall 605s). RIKS continuation past onset could extend accepted-increment count substantially (Method-C single-cycle Advance steps run 483-525 incs) - walltime precedent is a floor-existence proof, not a tight estimate. F1859 suite also consumed 8 preflight-rejected LF-hash submissions (1424411-1424418) - the failure mode the manifest-hash preflight in Invoke-Mode1Execution.ps1 now guards (candidate hash mismatch throws before submission).",
+    "proposed_envelope_for_Decision_A": {"cpu": 1, "memory": "<=16GB", "walltime_h": "<=2h hard cap (PBS timeout = operation end; timeout outcome scored as INCOMPLETE_DIAGNOSTIC, never as physics)", "queue": "entry_imfdfkmq", "serial": true, "datacheck": "1 mandatory DC PBS (banner COMPLETE/0 errors) charged in envelope", "solves": 1, "retries": "0 - any failure preserved, no retry under same job_id"},
+    "honest_scaling_note": "At 1 CPU (vs historical 8 CPU) the 45009-el deck may exceed 2h before reaching discriminating u2 window if RIKS accepts many increments. Decision A must choose: (a) accept 1-CPU/2h with INCOMPLETE as a scored outcome, or (b) explicitly authorise historical-class resourcing (8 CPU) inside the envelope. This proposal does NOT silently assume (b). Budget precedent cited for (b) authorisation if requested: 7276s PBS at 8 CPU for the stalled run.",
+    "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1 -ManifestPath <B-RIKS manifest> (technical preflight verifies datacheck; manifest fields: job_id, deck_sha256 (modified deck), base_deck_sha256=DDDC337F..., uel_sha256=CE8D5EDC..., datacheck verdict, pbs id, exit code, accepted incs)"
+  },
+  "discriminating_measurables_BEYOND_u_0.056_0.058158": {
+    "warning": "Terminal-u alone does NOT discriminate (REF_C3 0.057678 / J2_C3 0.056000 / COMB-lock 0.058 all cluster). The following are pre-registered co-primary measurables derived from committed *.rf_u.csv-equivalent outputs (.dat NODE PRINT U2,RF2 every increment + ODB frames):",
+    "list": [
+      "RF2(u2) curve shape past peak: load-drop % at matched u2 grid {0.056, 0.058158 (REF terminal), 0.060, 0.065, 0.070048 (PK_COST_EXT_C3_N lock)} + RF2 at first u2>=0.070; snap-back signature = u2 non-monotone along accepted increments (arc-length traversal) vs monotone-u stall/cutback exhaustion",
+      "accepted increments + cutbacks + iterations to termination (.sta/.msg): RIKS completion (LPF-exceeds step-end pattern, cf. C02/C03) vs dt_min/arc-min exhaustion failure class",
+      "max_damage trajectory + crack-tip position: d>=0.95 front x-extent per frame (historical B terminal d_max=0.670937 with NO fully-developed front vs REF d_max=1.000447); tip advance beyond notch toward hole (dist_to_hole) distinguishes onset-only vs propagating states at identical u2",
+      "right-edge/ligament d evolution: nodal/element d at x>=60mm ligament + hole-boundary approach; severance precursor (d->1 sheet across ligament) vs arrested onset band",
+      "energies: E_el/E_fr/external work per increment (fracture-energy explosion signature = invalid-path indicator as in V2/V3; smooth E_fr growth = physical propagation)",
+      "current LPF + arc-length progression at each accepted inc (.dat/.msg CURRENT LPF prints; quote dual .sta-vs-current semantics per F0 LPF memo - .sta TIME/LPF saturates 1.00, current prints 1.001 class values)",
+      "healing audit: within-Step-2 element SDV1 dd>= -1e-7 endpoint monotonicity (irreversibility-audit definitions; baseline INIT of Step-2 = Step-1 terminal, never zeroed INIT_FIRSTSTEP)"
+    ]
+  },
+  "acceptance_criteria_pre_registered": {
+    "validity": "DC PASS + base-deck hash lineage (only Step-2 control cards differ; diff attached to manifest) + UEL CE8D hash match. Otherwise INVALID (no physics scored).",
+    "control_artefact_supported": "RIKS run traverses u2=0.056-0.058 window with accepted increments, RF2 drops materially (>5% below 4.325905 peak and continuing) and/or u2 exceeds historical terminal by >0.002mm with tip advance + smooth energies => plain-*STATIC control was a (necessary) cause of historical stall. NOTE: pass does NOT qualify B mesh for severance (Method-C remeshing may still be required beyond onset).",
+    "physical_fixedmesh_limit_supported": "RIKS run stalls/cutback-exhausts in same u2 window (within +-0.002mm of REF/J2 terminals) despite arc-length control, with d_max/tip frozen => fixed-mesh propagation limit at onset is physical/discretisation-bound; RIKS-not-sufficient recorded, Method-C incremental remeshing remains the only severance route (consistent with F1859 audited conclusion).",
+    "incomplete": "2h timeout / solver failure outside discriminating window / partial frames only => INCOMPLETE_DIAGNOSTIC (preserved, no retry, no scored hypothesis).",
+    "thresholds": "No new numeric pass thresholds introduced beyond the discriminators above (no +-5% hold gate applies - virgin solve has no donor). Post-hoc threshold invention prohibited."
+  },
+  "why_preferable_to_repeating_stalled_configs": [
+    "Repeating plain-*STATIC B (or REF) replays a consumed Exit-1 with zero new factors - pure budget burn (F1859 already spent 16 PBS incl. 8 preflight rejects on this suite).",
+    "B-RIKS changes exactly ONE factor (Step-2 control) on a hash-pinned deck/mesh/UEL - the cleanest possible fixed-mesh control test, cheaper than any remeshing campaign and prerequisite knowledge: if RIKS alone traverses onset, several Method-C restart cells gain a control-confound-free fixed-mesh comparator; if not, fixed-mesh limits are established and remeshing necessity is evidence-based rather than assumed.",
+    "It is orthogonal to (and must not be conflated with) the C22 restart-factorial cells (P1-P4/FREF): B-RIKS has no transfer, no donor, no SOLUTION init - its result bounds the PHYSICAL component that FREF_R1 also targets, from the virgin-solve side. Cross-reading both is legitimate; substituting one for the other is not.",
+    "Deck already exists and is hash-verified (DDDC337F...); staging cost is one card edit + DC. No mesh generation, no transfer code, no UEL work precedes it."
+  ],
+  "risks_and_honest_limits": [
+    "RIKS on this deck class has precedent locks (PK_COST_C3_COMB Exit 0 locked at u2=0.058, 43.65% drop; PK_COST_EXT_C3_N Exit 1 locked u2=0.070048) - B-RIKS may replicate a lock; that outcome is still discriminating (control-insufficient at fixed mesh) and pre-registered above.",
+    "45009-element 1-CPU walltime risk (see budget note) - Decision A must resource honestly.",
+    "Raw historical .sta/.msg/.dat for 1424426 are MISSING from repo - cutback-class attribution for the historical stall is REPORTED_ONLY (ledger+CSV); B-RIKS must harvest full text evidence this time (acceptance requires sta/msg/dat retention).",
+    "UEL-copy ambiguity (D9C47D11 vs CE8D) resolved by explicit pin decision above; if Decision A prefers the era copy, record substitution BEFORE staging (new proposal revision, not execution-time drift)."
+  ],
+  "master_goal_status": "OPEN (this proposal, if executed and scored, still does not close the master goal; no Decision B/C requested here)"
+}

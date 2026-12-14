@@ -1,0 +1,41 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-FACT-20261214-001",
+ "evidence_summary": {
+  "accounting": "Campaign PBS spent this session: 0. C03 1428658 terminal Exit0 consumed once by prior session. HOLD_AT_V3 preserved.",
+  "c22_design": "FREF authentic restart BLOCKED (no checkpoint + CE8D zero restart support; LOP0 zeroes COMMON); routes R1 replay-parity / R2 diagnostic-UEL / R3 indirect. F00 consumed (historical+V1/V2/V3). Pre-registered +/-5% decision criteria, thresholds unchanged.",
+  "f0_identities": "C02 Step-2 inc483 att1 terminal 3.0287353@0.070009395; C03 inc444 terminal 2.6658430@0.0800110; C21 advance-terminal inc7 fv0.0435625 0.457378@0.27179256 (hold-terminal 0.963932@0.24520 distinct); C22 hold 0.036443@0.27180. LPF: 1.00=specified max/sta row, 1.001=printed current at terminal inc (.dat lines recorded); fv!=LPF. Fields: SDV1=element-mean D_AVG trial, SDV2=SDV16=trial H, d_nodes=GP-mean reconstruction clamped (NOT authentic DOF3).",
+  "f1_contrasts": "Manufactured: A0B0 identity exact (u_max 1.6e-14, Hred 3.5e-12); EA drives nodal-d healing (-0.959, EB=EAB=0) and H-loss (+3.74); EB mitigates peak H-loss (-0.40) at overshoot cost (1.79->4.01, L2 ~3x). Archived arm element-mean-degenerate (B0==B1); gradient-restored sensitivity only, NOT committed validation.",
+  "hashes": {
+   "C3_C22_CAUSAL_ISOLATION.json": "5BD071721E5DDE935F3FEE0A815B7BB3AAF4D9814CD67C84ED7D06690FD564A7",
+   "C3_COMMITTED_HISTORY_PROVENANCE.json": "A675F429C265EC70DEF79DAEFC0750DF56DB783A523A55053E00798C67DDB577",
+   "C3_FACTORIAL_DESIGN.json": "7C7906B810E516E1FA695E32F46D80E26D19C3BC07299532CB7F4C78F9F2DA62",
+   "C3_FACTORIAL_EXECUTION_PROPOSAL.json": "D9087C8F063FB00ED894433B0825CC5430F3655943BF6A256897AC6BF79775ED",
+   "C3_FACTORIAL_RESULTS.csv": "429C02C2A4CC5F9E64AD8756426A0723679CACC9DD6BBEBE8E80AE04D09E64BA",
+   "C3_FACTORIAL_SUMMARY.md": "C218F2AD5C81F51218AB63ED5B57595792D02D8B5D0997B68F9FF5623253C6EA",
+   "C3_REFERENCE_B_RIKS_PROPOSAL.json": "744C21E72D3B2D3C97CC22E8AC1D2A4BEB372D91B5F13C36AB2E0B8AC1D8B5F8",
+   "C3_TRANSFER_OPERATOR_COMPARISON.json": "6DACEDD79602B34120BAD6ABE6F022DCA043EFEE6D174FD83378F9CA49C7276A",
+   "F0_EVIDENCE_INVENTORY.json": "C36607BE46693E7FA9B52B0F25AD1C31D378A9DD593CBAF3D3DB8A13D65C9DF4"
+  },
+  "proposals_ranked": "FREF_R1 > P1 F11 > P2 F01 > P3 F10 > P4 representation; B-RIKS separate file. All PROPOSED_NOT_AUTHORIZED, max 4 solves + FREF separate, 1CPU/16GB/<=2h each, entrypoint Invoke-Mode1Execution.ps1, once-only accounting. C02/C03/DET ruled NOT reusable for C22 (donor mismatch).",
+  "provenance": "Committed H: NO for C02/C03/C21/C22 donors; trial proxy only (C21 GP-level hq max 1373.48); authentic nodal d: NO. 304-family dump is only authentic export pattern (different family)."
+ },
+ "executor_model": "muse-ember-1.1",
+ "iteration": 27,
+ "operation_id": "independent_review",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "request": "Decision B: accept/qualify zero-PBS factorial package with gaps; Decision A: authorize ONLY the top-ranked bounded cell as scoped in C3_FACTORIAL_EXECUTION_PROPOSAL.json (state which cell), or defer with reasons. Executor muse-ember-1.1. Master OPEN.",
+ "research_contract": {
+  "causal_evidence_status": "PLANNED",
+  "expected_numerical_result": "Decision B on zero-PBS factorial package (F0 identities incl LPF 1.00-criterion vs 1.001-current reconciliation; F1 contrasts: mesh factor drives healing/history-loss, B1 parent-max cuts peak H-loss but ~3x bulk overshoot; archived arm degenerate/reconstruction-only). Decision A requested for TOP-RANKED single bounded cell only (per proposal ranking: FREF_R1 parity-gated replay if feasible, else P1 F11 changed-mesh parent-max), 1CPU/16GB/<=2h, 1 PBS, 0 retries, detector observation-only. No execution beyond authorized cell.",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "indicator_role": "METHOD_C_DRIVER",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "method": "METHOD_C",
+  "numerical_uncertainty": "Offline factorial is unreplicated/descriptive; authentic committed history absent in 290 lineage; C22 mechanism shares unquantified; no qualified fixed reference beyond u=0.058158mm. Proposed HPC cells are unexecuted hypotheses.",
+  "operation": "method_c_phase3_forward_propagation"
+ },
+ "review_type": "DECISION_B_FACTORIAL_PACKAGE_PLUS_DECISION_A_TOPCELL",
+ "reviewed_commit": "3d8a2191913583286473887166cadcb21614b9ff",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1"
+}

@@ -1,0 +1,151 @@
+{
+ "schema": 1,
+ "experiment": "ZERO-PBS offline 2x2 factorial (Case 3): A mesh x B history-transfer",
+ "classification_global": "Step 1 manufactured = exact-truth validation. Step 2 archived = reconstruction-sensitivity study ONLY; NOT committed-history validation.",
+ "execution": {
+  "abaqus_run": false,
+  "pbs_submitted": false,
+  "writes_confined_to": "results/validation/case3_factorial_campaign/",
+  "prospective_prep_touched": false
+ },
+ "factors": {
+  "A": {
+   "A0": "same-mesh identity (donor mesh == receiver mesh)",
+   "A1": "changed-mesh (manufactured: C0->C21; archived: C21->C20)"
+  },
+  "B": {
+   "B0": "existing convex-clamp linear interpolation",
+   "B1": "conservative parent-bounded (parent-max) transfer"
+  },
+  "held_constant_per_mesh_level": [
+   "nodal u/d transfer algorithm (isoparametric interpolation)",
+   "host location / flank isolation / fallback policy",
+   "materials GC,L0 (proxy only)",
+   "GP quadrature layout"
+  ],
+  "cells_Y00_Y01_Y10_Y11": {
+   "Y00": "A0B0",
+   "Y01": "A0B1",
+   "Y10": "A1B0",
+   "Y11": "A1B1"
+  },
+  "contrasts_DESCRIPTIVE_ONLY_unreplicated_no_inference": {
+   "EA": "(Y10+Y11-Y00-Y01)/2",
+   "EB": "(Y01+Y11-Y00-Y10)/2",
+   "EAB": "(Y00+Y11-Y01-Y10)/2",
+   "note": "Single unreplicated cell per combination; contrasts are descriptive effect sizes, NOT statistical tests. No p-values, no CIs."
+  }
+ },
+ "operators": {
+  "B0_nodal_u_d": "Orchestrator transfer_nodal_fields equivalent: containing-element isoparametric (quad, clamped natural coords for weights) / barycentric (tri, sum-normalised) interpolation; slit flank isolation x<=10 mm about y=70 mm; nearest-centroid fallback with clamped map if outside. Reported d is the RAW interpolation (no [0,1] bound applied); the orchestrator's defined bound clip(d,0,1) is computed alongside and its max deviation reported (expected ~0 for these fields).",
+  "B0_history_CONVEX_CLAMP_faithful_equivalent": "GP history mapped by convex-clamp linear interpolation from donor GPs: locate containing donor element; quad host: H_raw = sum_k M_k(xi,eta) H_k, M_k=0.25*(1+3 xi_k xi)*(1+3 eta_k eta) at donor 2x2 GPs; clamp H to [min_k H_k, max_k H_k] of host (orchestrator transfer_gp_history lines 690-692; isoparametric_gp_transfer.reconstruct_gp_history applies the same clamp outside the GP box where weights can go negative, and max(0,.) inside); floor at 0. Tri host / tri receiver: host GP mean floored at 0 (orchestrator). Zero PBS/Abaqus; pure NumPy/SciPy re-implementation, no import of the orchestrator (avoids Abaqus-coupled module side effects).",
+  "B1_history_parent_max": "For each receiver GP: H_new = max{H_donor(gp) : gp in containing donor element} (nearest donor element via locator fallback if outside). Justification: history H must be monotone-non-decreasing in time at a material point (irreversibility); any receiver GP inside a donor parent must inherit at least the parent's peak driving force to avoid artificial healing-by-transfer (a receiver GP co-located with the parent maximum would otherwise lose history under interpolation, H_new < H_parent_max). Parent-max is the smallest value satisfying H_new >= max parent donor GP; it never exceeds the parent donor maximum (H_new is itself a donor GP value), so it introduces no artificial increase beyond donor data in the parent and preserves the donor peak exactly. Cost: upward bias elsewhere in the parent (overshoot vs smooth truth) -- measured, not hidden.",
+  "B1_variant_maxclamp_nodal": "Max-clamp nodal variant: nodal H = max GP H over incident donor elements; receiver GP value = bilinear nodal reconstruction in containing donor element, clamped to parent donor GP extrema (>=0). Conservative nodally; smoother than parent-max. Reported in operator-comparison JSON only (not a factorial cell).",
+  "B0_B1_nodal_d_note": "Factor B varies ONLY the GP history H operator. Nodal (u,d) transfer is held identical across B within each mesh level (task: hold u/d algorithms constant per mesh level), so EB for u/d metrics is structurally ~0 and any nonzero EB there would indicate implementation leakage. d-healing metrics therefore isolate the mesh factor A for nodal d; history-loss metrics (H_max_reduction etc.) isolate B and its interaction with A.",
+  "A0_expectation": "A0 identity must be exact for u/d/H under the identity operator (B0 nodal + B0 history on the same mesh reduce to the donor nodal/GP values). B1 on A0 replaces each GP by its element max by construction, so A0B1 H deviation-from-identity is the pure B1 bias, not an implementation error -- flagged here so the A0-exactness check is applied to Y00 (and to u/d in all A0 cells), with Y01 H interpreted as designed bias."
+ },
+ "manufactured_fields": {
+  "definition": "Analytic fields evaluated exactly at nodes and GPs. Crack path: notch y=70, 0<=x<=10; ligament y=70+1.5 sin((x-10)/12), x>10, tip x_tip=38 mm. d = exp(-dy^2/(2 l0^2)) * wake(x) + 0.02 Gaussian bump, in [0,1] (band width set by l0=0.285 mm, sharper than coarse mesh -> genuine interpolation error). H >= 0: band term + tip Gaussian (sigma 2*l0, peak 6) + two hole bumps + 0.02 background. u: smooth mode-I-like opening (tanh across band) + stretch/shear terms. Exact formulas in factorial_offline.py:manufactured_fields. AUDITED FEATURE (kept, not smoothed away): the archived C0 coarse mesh has a genuine resolution hole on the crack path around x=29-32 mm (host element area 3.10 mm^2 vs band median 0.018 mm^2; nearest donor node 0.76 mm from the worst receiver node, donor nodal d<=0.11 there vs analytic truth 1.0). The resulting worst-node healing -0.96 and 132 nodes with dd<-0.2 are therefore REAL coarse->refined transfer error localised to that hole, verified by direct host/donor inspection; area-weighted healing (0.0011) shows it is spatially localised. The manufactured band is deliberately sharper (l0) than the coarse mesh so this error is exposed rather than hidden.",
+  "l0_mm": 0.285,
+  "Gc_proxy": 0.00228,
+  "donor_mesh": "C0 (coarse)",
+  "receiver_A1": "C21 (refined)"
+ },
+ "archived_fields": {
+  "definition": "Donor = C21 audit NPZ term_Step_2_Advance_SDV1_mean (damage-like, element means over GPs) + term_Step_2_Advance_SDV2_mean (trial proxy history; identical to SDV16_mean, max|diff|=0 audited). Audit NPZs store element MEANS only (no per-GP arrays), so donor GP values = element mean replicated over the element's GPs; donor nodal d = mean of incident element means (documented reconstruction). Receivers: C21 (A0) and C20 mesh connectivity/coords (A1) with C21 donor fields mapped by location (containing-element). Truth at receiver GPs = containing-element donor reconstruction (nearest donor GP of containing element).",
+  "classification": "RECONSTRUCTION-SENSITIVITY STUDY ONLY -- NOT committed-history validation. SDV2_mean is a trial-proxy element mean, not the committed per-GP history state; element-mean replication further degrades intra-element structure by construction. Results quantify operator sensitivity to that reconstruction, nothing more. NOTE on degeneracy: with the replicated (piecewise-constant-per-element) donor GP field, B0/B1/variant coincide exactly, so archived H errors are identically zero; the comparison JSON therefore also reports a gradient-restored donor sensitivity (nodal-mean reconstruction rescaled to the archived element means) as the non-degenerate operator view.",
+  "u_note": "Archived NPZs contain no nodal u. u metrics in the archived arm use the zero field as donor u (identity/reconstruction check on the operator path only); they carry no physical meaning and are labelled as such in the CSV (u_err_* = 0 by construction)."
+ },
+ "meshes": {
+  "C0": {
+   "npz": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle00_audit.npz",
+   "sha256": "7D9FAE01DEF86741456932EC30746B8387B26B76443AFDD2F6C2DACC5C33332C",
+   "n_nodes_total": 4813,
+   "n_nodes_physical_in_elements": 4812,
+   "rp_node_label_999999_coord": [
+    20.0,
+    100.0
+   ],
+   "n_elements": 4671,
+   "n_quad_CPE4": 4542,
+   "n_tri_CPE3": 129,
+   "n_gauss_points": 18297,
+   "coord_x_range": [
+    0.0,
+    65.0
+   ],
+   "coord_y_range": [
+    0.0,
+    120.0
+   ],
+   "total_element_area_mm2": 7332.06427519882,
+   "median_quad_edge_mm": 0.24752979831900362,
+   "decoding_note": "econ_conn stores 1-based Abaqus labels (-1 = tri pad); nlabels monotone 1..N,999999; label->row map applied. Row-index interpretation is non-local (mean edge 13-15 mm) and was rejected by edge-length/area audit."
+  },
+  "C20": {
+   "npz": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle20_audit.npz",
+   "sha256": "D6B22B5F4E3FFC5369A79615C67DFAB40BB3D645043B0D18017344773AD39016",
+   "n_nodes_total": 25728,
+   "n_nodes_physical_in_elements": 25727,
+   "rp_node_label_999999_coord": [
+    20.0,
+    100.0
+   ],
+   "n_elements": 25723,
+   "n_quad_CPE4": 25212,
+   "n_tri_CPE3": 511,
+   "n_gauss_points": 101359,
+   "coord_x_range": [
+    0.0,
+    65.0
+   ],
+   "coord_y_range": [
+    0.0,
+    120.0
+   ],
+   "total_element_area_mm2": 7330.408232775291,
+   "median_quad_edge_mm": 0.14032413312247596,
+   "decoding_note": "econ_conn stores 1-based Abaqus labels (-1 = tri pad); nlabels monotone 1..N,999999; label->row map applied. Row-index interpretation is non-local (mean edge 13-15 mm) and was rejected by edge-length/area audit."
+  },
+  "C21": {
+   "npz": "docs/supervisor_reports/2026-12-14_case3_method_c_detailed/data/cycle21_audit.npz",
+   "sha256": "440EA784367B7498590DFC5EE492C4841A4826F2D728A158D654E37ECBE6B7D0",
+   "n_nodes_total": 26566,
+   "n_nodes_physical_in_elements": 26565,
+   "rp_node_label_999999_coord": [
+    20.0,
+    100.0
+   ],
+   "n_elements": 26611,
+   "n_quad_CPE4": 26000,
+   "n_tri_CPE3": 611,
+   "n_gauss_points": 104611,
+   "coord_x_range": [
+    0.0,
+    65.0
+   ],
+   "coord_y_range": [
+    0.0,
+    120.0
+   ],
+   "total_element_area_mm2": 7330.408232775291,
+   "median_quad_edge_mm": 0.13997132443590093,
+   "decoding_note": "econ_conn stores 1-based Abaqus labels (-1 = tri pad); nlabels monotone 1..N,999999; label->row map applied. Row-index interpretation is non-local (mean edge 13-15 mm) and was rejected by edge-length/area audit."
+  }
+ },
+ "metrics_definitions": {
+  "coverage_pct": "Receiver GPs strictly contained in a donor element (locator, flank-restricted) / all receiver GPs x100. Fallback-mapped GPs are still transferred (orchestrator behaviour) but counted uncovered.",
+  "u_err_max / u_err_l2": "Max / RMS norm of nodal u error vs truth at receiver nodes (physical nodes only; RP 999999 excluded).",
+  "d_min/d_max/d_n_outside": "Range and count of raw transferred nodal d outside [0,1] (no clipping applied before measurement).",
+  "min_dd_healing_depth": "min(d_mapped - d_true) over nodes (negative = healing).",
+  "area_weighted_healing": "sum(max(0,d_true-d_mapped)*w_node)/sum(w_node), w_node = incident element area shares.",
+  "H_max_reduction": "max(0, H_true - H_mapped) max over receiver GPs (history loss).",
+  "H_overshoot_max": "max(0, H_mapped - H_true) max over receiver GPs.",
+  "H_err_l2": "RMS GP error of H vs truth.",
+  "frac_energy_proxy": "sum(Gc*d_gp^2/(2*l0)*w_gp), w_gp = element area / n_gp_el, d_gp = nodal->GP interpolation of mapped nodal d (true: analytic/containing truth). PROXY ONLY (no gradient term, no elastic energy); change = mapped - true."
+ },
+ "clipping_policy": "NO post-transfer clipping is applied to any reported field. The only bounds are definitional inside the operators themselves: B0 history convex-clamp to host donor extrema + H>=0 floor (the existing production operator; raw pre-clamp values retained for the H_raw audit), B1 parent-max by construction, B1-variant parent clamp. B0 nodal d [0,1] bound of the orchestrator is NOT applied to reported d (raw reported; bounded-deviation quantified). Manufactured d truth is in [0,1] by construction.",
+ "orchestrator_sha256": "9DDE7BB884DF2D822F675BB763A498DF9597F86E37A04366C081D5608FA7AA7D",
+ "orchestrator_ref": "scripts/remeshing/case3_single_job_orchestrator.py: transfer_nodal_fields (l.367), transfer_gp_history (l.530)",
+ "runtime_s": 138.40204524993896
+}
