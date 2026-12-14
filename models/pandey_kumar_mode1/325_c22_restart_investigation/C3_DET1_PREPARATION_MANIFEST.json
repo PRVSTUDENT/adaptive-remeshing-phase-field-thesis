@@ -1,0 +1,32 @@
+{
+  "record": "C3-DET1-PREPARATION",
+  "operation": "DET-1 (PROPOSAL ONLY - no execution authorized in this record)",
+  "executor_model": "muse-ember-1.1",
+  "scientific_question": "Is the Cycle-2 local-vs-HPC divergence caused by environment (Abaqus build/compiler/license), deck/control differences, or state-transfer initialization? DET-1 isolates environment: replay the EXACT historical local C2 deck on HPC.",
+  "deck_identity_verified": {
+    "local_cycle2_inp_sha256": "0799AA6AF94E61DE2B11CE2BDB55F4829D5634E72F1FC2CA35F730DA4BAE782A",
+    "local_cycle2_phys_sha256": "5089E5A86A8E783B762175D3B3545F468F65BA68C54B53050D884FD31E3881A0", 
+    "path": "D:/mc3_local/full_run/PK_METHOD_C_CASE3_CYCLE2.inp (hash-matches video-era script record)",
+    "cards": "*STEP Step-1-Hold *STATIC; *STEP Step-2-Advance *STATIC (no RIKS in local lineage decks)"
+  },
+  "proposed_execution_when_separately_authorized": {
+    "wrapper": "scripts/hpc/Invoke-Mode1Execution.ps1 via qualified manifest (adapter mode1-qualified-batch-v2 path as proven)",
+    "resources": "1 CPU, 16 GB, <=2 h, exactly 1 PBS, datacheck-first bound, 0 retries",
+    "uel": "frozen CE8D5EDC (bitwise)",
+    "environment": "TU Freiberg HPC abaqus/2023 (same as datacheck 1428556/solve 1428557)"
+  },
+  "predefined_comparisons": [
+    "matched-load Step-1-Hold terminal RF2 local vs HPC replay (tolerance: report deviation; +-5% gate reference)",
+    "Step-2 accepted increments/cutbacks to target u2=0.070mm",
+    "terminal u_nodal/damage/history field norms + no-healing check",
+    "energy balance (elastic/fracture/external work) per UEL CSV provenance",
+    "solver iteration counts + warning taxonomy"
+  ],
+  "conclusion_scope": {
+    "can_support": "environment-caused vs deck/transfer-caused divergence attribution for Cycle 2",
+    "cannot_support": "DET-2 (HPC-native C2 config) / DET-3 (STATIC-vs-RIKS isolation) conclusions - prepared as follow-ups, not executed here",
+    "confounders_remaining": "Abaqus patch-level/compiler differences between local Windows build and HPC Linux build remain if replay diverges"
+  },
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "accounting": {"pbs": 0, "solves": 0}
+}
