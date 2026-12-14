@@ -1,0 +1,113 @@
+{
+  "batch_name": "M1_C3_P1_F11_SOLVE_BATCH",
+  "campaign_id": "CASE3_FACTORIAL_P1_F11",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_P1_F11_SOLVE",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
+  "files": {
+    "PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_P1_F11_SOLVE.pbs": "093341c8160b7174acce96aa3e1b03aadff83b72d2422015901129f5daddbf89"
+  },
+  "jobs": [
+    {
+      "id": "P1_F11_SOLVE",
+      "job_kind": "SOLVE",
+      "purpose": "P1 F11 (A1 changed mesh + B1 parent-max history) forward solve (1 CPU, 16 GB, 2 h) bound to gated datacheck PASS 1428701. Detector OBSERVATION-ONLY.",
+      "input": "PK_METHOD_C_CASE3_P1_F11.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_P1_F11_SOLVE.pbs",
+      "datacheck": "P1_F11_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_P1_F11_SOLVE.pbs\"",
+      "command_sha256": "988e78b4d90cd518615cff8cb3ddcbbe84c1ff72f251a2cc5ab6751130e32a7a"
+    }
+  ],
+  "predecessor_datacheck": {
+    "note": "DC dependency binding (gate depends_on=[] mirrors prospective C03/C06 solve manifests; deployed gate validate_manifest requires depends_on predecessors to be in-manifest jobs, so the cross-manifest DC dependency is bound here + enforced at runtime by guard verify-solve-precondition, not by gate depends_on).",
+    "job_id": "P1_F11_DC",
+    "pbs_job_id": "1428701.mmaster02",
+    "manifest_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION_V3.json",
+    "manifest_sha256": "5d83b37be6c01c883a425064619e50cd9ef7d8ddfee578c3718e59a4da840e14",
+    "reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC",
+    "receipt_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/N2_DATACHECK_RECEIPT_P1_F11.json",
+    "receipt_sha256": "50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6",
+    "verdict": "PASS_DATACHECK (ANALYSIS DATACHECK COMPLETE, 0 errors; exec rc=0; 0 accepted increments)",
+    "deck_sha256": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+    "uel_sha256": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "dat_sha256": "12358124cc622a31c478f813b77f091153448d1d1538cc741ced2e6de6fd1c00",
+    "msg_sha256": "04eb3f0d0d0d84073deaa1823b405c105ef16aceb5c81a6805e7b7f3be0df7ca",
+    "stdout_sha256": "2185f9c3e1f1f45917ff7c504c09ee1a18a74d97b3a30cd2a52fc87ae182a030",
+    "exec_record_sha256": "d052e6106a548fc9e284b9277a3313938605a381df1f1ab4268499df51839365",
+    "attempt_id": "p1_f11_dc_1428701.mmaster02"
+  },
+  "hypothesis": "Forward propagation from matched hold state (u2=0.27179256) on changed mesh + parent-max history proceeds with accepted increments; hold-terminal RF2 continuity within +-5% of donor 0.457378 at matched u2. Single cell: no causal attribution without factorial controls.",
+  "acceptance": "Hold-terminal RF2 within 5% of donor 0.457378 at matched u2 0.27179256; >0 unique accepted increments; terminal RF2/U2/LPF recorded; cutbacks, healing and front metrics extracted per acceptance_criteria; existing SM classification reported. No severance/causal claim from this single cell.",
+  "acceptance_criteria": {
+    "hold_gate": {
+      "matched_u2": 0.27179256,
+      "donor_rf2_at_matched_u2": 0.457378,
+      "donor_identity": "C21 Step-2-Advance inc7 terminal frame i=2: u2=0.27179256081581116, RF2=0.4573776125907898 (P1_F11_MANIFEST.json donor.identity)",
+      "tolerance_relative": 0.05,
+      "pass_interval_rf2": [
+        0.434509,
+        0.480247
+      ],
+      "applies_at": "Step-1-Hold terminal (deck u2=0.2718 at %.4f precision), signed RF2 error reported"
+    },
+    "forward_advancement": {
+      "unique_accepted_increments_min": 1,
+      "terminal_outputs": [
+        "RF2",
+        "U2",
+        "LPF (Step-2 RIKS)"
+      ],
+      "cutbacks_reported_from_sta_U_attempts": true
+    },
+    "continuity": [
+      "signed RF2 continuity error under +-5% gate where applicable",
+      "elastic/fracture/total energy continuity (UEL energy balance)"
+    ],
+    "irreversibility_metrics": [
+      "local healing vs transferred initial nodal d (SDV damage decrease)",
+      "overshoot/undershoot area-weighted violation fractions"
+    ],
+    "front_metrics": [
+      "connected crack-front evolution per accepted increment, hold-phase growth separated from forward propagation",
+      "front extent vs donor tip (37.6821442, 61.6290245)"
+    ],
+    "classification": "existing SM classification",
+    "extraction_plan": "Post-solve guarded ODB extraction: STA table (accepted/U attempts), RF2/U2/LPF histories, final-frame U + SDV damage/history fields, energy outputs (uel_energy_balance.csv pattern). Artifact hashes recorded in solve receipt. No detector-driven control."
+  },
+  "detector_mode": "OBSERVATION_ONLY",
+  "runtime_binding": {
+    "binding_file": "M1_MC_C3_SOLVE_BINDING.json (in remote_run_dir; deployed by entrypoint producer)",
+    "producer": "Submit-Mode1Batch.ps1 generic-v2 SOLVE branch reading predecessor_datacheck (PROPOSED patch p1_binding_fix_proposal; NOT deployed at prep time)",
+    "consumer": "submit_P1_F11_SOLVE.pbs pre-launch asserts (manifest-recompute reservation derivation + deck/UEL/job asserts) then guard verify-solve-precondition before run-watchdog; fail-closed on any mismatch",
+    "solve_reservation_derivation": "RES-M1C3-N2-<first12 of solve manifest SHA256 upper>-P1_F11_SOLVE (gate reserve L606 formula)"
+  },
+  "staging_prerequisites": [
+    "Stage byte-identical: P1_F11_SOLVE_AUTHORIZATION.json, N2_DATACHECK_RECEIPT_P1_F11.json, PK_METHOD_C_CASE3_P1_F11.inp, f42_mixed_uel.for, job_notifications.sh, n2_execution_guard.py, submit_P1_F11_SOLVE.pbs (SHA-256 verified on upload)",
+    "RUN root P1_F11_DC.dat present with ANALYSIS DATACHECK COMPLETE (preflight generic PASS branch)",
+    "DC attempt artifacts present at attempts/p1_f11_dc_1428701.mmaster02/ (dat/msg/stdout/exec_record/inp/uel) for guard receipt rehash",
+    "Producer patch deployed (generic-v2 SOLVE binding) OR binding file deployed by qualified equivalent before qsub; solve PBS fails closed if absent"
+  ],
+  "submission_authorized": true,
+  "datacheck_authorized": false,
+  "solve_authorized": true,
+  "activation": "Separate immutable P1_F11 SOLVE manifest prepared under bridge iter32 zero-PBS operation P1_F11_SOLVE_PREPARATION_AND_RUNTIME_BINDING_QUALIFICATION_V1 (HND-C22R-FACT32-20261214-001). Bound to genuine PASS datacheck 1428701.mmaster02 (V3 manifest 5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14; deck 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18; UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6). Submission requires fresh Decision A; do NOT submit under iter32. Once-only; 0 retries.",
+  "review_correlation_id": "HND-C22R-FACT32-20261214-001"
+}

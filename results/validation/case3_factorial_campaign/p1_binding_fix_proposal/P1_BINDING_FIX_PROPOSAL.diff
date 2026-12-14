@@ -1,0 +1,113 @@
+--- a/models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/n2_execution_guard.py
++++ b/models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/n2_execution_guard.py
+@@ -323,6 +323,43 @@
+         if expected_uel_sha256 and uel_sha != str(expected_uel_sha256).upper():
+             reasons.append("Executed attempt UEL SHA-256 mismatch (%s != %s)" % (uel_sha, expected_uel_sha256))
+     return {"verified": len(reasons) == 0, "attempt_inp_sha256": inp_sha, "attempt_uel_sha256": uel_sha, "reasons": reasons}
++
++
++def verify_run_binding_prelaunch(binding_path, expected_reservation_id=None, expected_manifest_sha256=None, expected_inp_sha256=None, expected_uel_sha256=None, expected_job_id=None, expected_dc_job=None, attempt_inp_path=None, attempt_uel_path=None):
++    """Fail-closed PRE-LAUNCH runtime binding verification (PROPOSED, iter32).
++
++    Verifies engine-deployed binding JSON against caller-trusted expected identities
++    and rehashes executed attempt copies BEFORE any solver launch. Returns
++    {"authorized": bool, "reasons": [...], "binding": dict|None}.
++    """
++    if not binding_path or not os.path.isfile(binding_path):
++        return {"authorized": False, "reasons": ["Missing mandatory runtime binding JSON: %r" % binding_path], "binding": None}
++    try:
++        with open(binding_path, "r", encoding="utf-8") as bf:
++            bnd = json.load(bf)
++    except Exception as exc:
++        return {"authorized": False, "reasons": ["Invalid runtime binding JSON: %s" % exc], "binding": None}
++    reasons = []
++    b_res = str(bnd.get("solve_reservation_id") or bnd.get("reservation_id") or "")
++    if not b_res.strip():
++        reasons.append("Runtime binding missing mandatory reservation identity")
++    if expected_reservation_id is not None and b_res != str(expected_reservation_id):
++        reasons.append("Runtime binding reservation_id mismatch (%r != %r)" % (b_res, expected_reservation_id))
++    if expected_manifest_sha256 is not None and str(bnd.get("manifest_sha256") or "").upper() != str(expected_manifest_sha256).upper():
++        reasons.append("Runtime binding manifest_sha256 mismatch")
++    if expected_inp_sha256 is not None and str(bnd.get("inp_sha256") or "").upper() != str(expected_inp_sha256).upper():
++        reasons.append("Runtime binding inp_sha256 mismatch")
++    if expected_uel_sha256 is not None and str(bnd.get("uel_sha256") or "").upper() != str(expected_uel_sha256).upper():
++        reasons.append("Runtime binding uel_sha256 mismatch")
++    if expected_job_id is not None and str(bnd.get("job_id") or "") != str(expected_job_id):
++        reasons.append("Runtime binding job_id mismatch (%r != %r)" % (bnd.get("job_id"), expected_job_id))
++    if expected_dc_job is not None and str(bnd.get("dc_job") or "") != str(expected_dc_job):
++        reasons.append("Runtime binding dc_job mismatch (%r != %r)" % (bnd.get("dc_job"), expected_dc_job))
++    if attempt_inp_path is not None or attempt_uel_path is not None:
++        copy_chk = verify_executed_attempt_copies(attempt_inp_path, attempt_uel_path, expected_inp_sha256, expected_uel_sha256)
++        if not copy_chk["verified"]:
++            reasons.extend(copy_chk["reasons"])
++    return {"authorized": len(reasons) == 0, "reasons": reasons, "binding": bnd}
+ 
+ 
+ def verify_hpc_datacheck_strict(
+@@ -570,6 +607,15 @@
+     rw.add_argument("--exec-record", required=True)
+     rw.add_argument("--attempt-id", required=True)
+     rw.add_argument("--reservation-id", required=True)
++    rw.add_argument("--binding-json", default=None)
++    rw.add_argument("--expected-reservation-id", default=None)
++    rw.add_argument("--expected-manifest-sha256", default=None)
++    rw.add_argument("--expected-inp-sha256", default=None)
++    rw.add_argument("--expected-uel-sha256", default=None)
++    rw.add_argument("--expected-job-id", default=None)
++    rw.add_argument("--expected-dc-job", default=None)
++    rw.add_argument("--attempt-inp", default=None)
++    rw.add_argument("--attempt-uel", default=None)
+     rw.add_argument("command", nargs=argparse.REMAINDER)
+ 
+     vd = sub.add_parser("verify-datacheck")
+@@ -611,6 +657,16 @@
+             cmd = cmd[1:]
+         if not cmd:
+             raise SystemExit("Missing wrapped command after --")
++        _bind_any = (args.binding_json is not None or args.expected_reservation_id is not None or args.expected_manifest_sha256 is not None or args.expected_inp_sha256 is not None or args.expected_uel_sha256 is not None or args.expected_job_id is not None or args.expected_dc_job is not None or args.attempt_inp is not None or args.attempt_uel is not None)
++        if _bind_any:
++            _bres = verify_run_binding_prelaunch(binding_path=args.binding_json, expected_reservation_id=args.expected_reservation_id, expected_manifest_sha256=args.expected_manifest_sha256, expected_inp_sha256=args.expected_inp_sha256, expected_uel_sha256=args.expected_uel_sha256, expected_job_id=args.expected_job_id, expected_dc_job=args.expected_dc_job, attempt_inp_path=args.attempt_inp, attempt_uel_path=args.attempt_uel)
++            if _bres["authorized"] and _bres.get("binding"):
++                _bnd_res = str(_bres["binding"].get("solve_reservation_id") or _bres["binding"].get("reservation_id") or "")
++                if _bnd_res != str(args.reservation_id):
++                    _bres = {"authorized": False, "reasons": ["Runtime binding reservation_id != watchdog --reservation-id (%r != %r)" % (_bnd_res, args.reservation_id)], "binding": _bres["binding"]}
++            print(json.dumps(_bres, indent=2))
++            if not _bres["authorized"]:
++                return 45
+         rec = monitor_hpc_command_with_unique_increment_watchdog(
+             cmd=cmd,
+             work_dir=args.work_dir,
+
+--- a/scripts/hpc/Submit-Mode1Batch.ps1
++++ b/scripts/hpc/Submit-Mode1Batch.ps1
+@@ -52,6 +52,14 @@
+    if($LASTEXITCODE -ne 0){throw 'Case 3 SOLVE cryptographic binding deploy failed before qsub'}
+   }
+  }
++  if($j.job_kind -eq 'SOLVE' -and $batch.adapter -eq 'mode1-qualified-batch-v2' -and $batch.predecessor_datacheck){
++   $pd=$batch.predecessor_datacheck
++   $bindObj=@{solve_reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;expected_dc_job=$pd.job_id;expected_dc_pbs_job_id=$pd.pbs_job_id;expected_dc_reservation_id=$pd.reservation_id;expected_dc_receipt_sha256=$pd.receipt_sha256.ToUpper();inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
++   $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
++   $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
++   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/M1_MC_C3_SOLVE_BINDING.json $bindB64"
++   if($LASTEXITCODE -ne 0){throw 'Generic-v2 SOLVE cryptographic binding deploy failed before qsub'}
++  }
+  $result=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $remote
+  $status=$LASTEXITCODE
+  Write-Output $result
+
+--- a/models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_DC.pbs
++++ b/models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_DC.pbs
+@@ -33,7 +33,9 @@
+ cp -p "${RUN_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp"
+ cp -p "${RUN_DIR}/f42_mixed_uel.for" "${ATTEMPT_DIR}/f42_mixed_uel.for"
+ cd "${ATTEMPT_DIR}"
+-# Runtime reservation binding (R2 deployment): consume engine-deployed M1_MC_C3_DC_BINDING.json via guard verify; fail closed before Abaqus if absent/mismatched.
+-RES_ID="$(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); assert b.get("job_id")=="P1_F11_DC" and b.get("dc_job")=="P1_F11_DC", "binding identity mismatch"; print(b["reservation_id"])' "${RUN_DIR}/M1_MC_C3_DC_BINDING.json")"
+-python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/P1_F11_DC_stdout.log" --sta-path "${ATTEMPT_DIR}/P1_F11_DC.sta" --inactivity-s 3600 --wall-s 6900 --exec-record "${ATTEMPT_DIR}/P1_F11_DC_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "${RES_ID}" -- abaqus job=P1_F11_DC input="PK_METHOD_C_CASE3_P1_F11.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" datacheck interactive
++# Runtime reservation binding (PROPOSED correction, iter32): guard verifies binding PRE-LAUNCH against trusted expected values; fail closed before Abaqus.
++# Requires staged DC manifest bytes at ${RUN_DIR}/P1_F11_DC_AUTHORIZATION_V3.json (executor staging prerequisite; recompute breaks manifest-hash circularity).
++DC_MANIFEST_SHA256="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper())' "${RUN_DIR}/P1_F11_DC_AUTHORIZATION_V3.json")"
++EXPECTED_DC_RESERVATION_ID="RES-M1C3-N2-${DC_MANIFEST_SHA256:0:12}-P1_F11_DC"
++python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/P1_F11_DC_stdout.log" --sta-path "${ATTEMPT_DIR}/P1_F11_DC.sta" --inactivity-s 3600 --wall-s 6900 --exec-record "${ATTEMPT_DIR}/P1_F11_DC_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "${EXPECTED_DC_RESERVATION_ID}" --binding-json "${RUN_DIR}/M1_MC_C3_DC_BINDING.json" --expected-reservation-id "${EXPECTED_DC_RESERVATION_ID}" --expected-manifest-sha256 "${DC_MANIFEST_SHA256}" --expected-inp-sha256 "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18" --expected-uel-sha256 "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6" --expected-job-id "P1_F11_DC" --expected-dc-job "P1_F11_DC" --attempt-inp "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" --attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel.for" -- abaqus job=P1_F11_DC input="PK_METHOD_C_CASE3_P1_F11.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" datacheck interactive
+ echo "P1F11_DATACHECK_FINISHED"

@@ -1,0 +1,165 @@
+{
+  "record": "P1_SOLVE_PREPARATION_RECORD",
+  "operation": "P1_F11_SOLVE_PREPARATION_AND_RUNTIME_BINDING_QUALIFICATION_V1 (bridge iter32, HND-C22R-FACT32-20261214-001)",
+  "execution_type": "ZERO_PBS_PREPARATION_AND_VERIFICATION",
+  "pbs_consumed_this_operation": 0,
+  "datachecks_run": 0,
+  "forward_solves_run": 0,
+  "direct_qsub": false,
+  "ssh_contacted": false,
+  "production_scripts_hpc_edited": false,
+  "write_scope_honored": "NEW files only: results/validation/case3_factorial_campaign/{P1_SOLVE_PREPARATION_RECORD.json,test_p1_binding_audit_f11.py,P1_BINDING_AUDIT_F11_RESULTS.json,p1_binding_fix_proposal/*} + models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/{N2_DATACHECK_RECEIPT_P1_F11.json,submit_P1_F11_SOLVE.pbs,P1_F11_SOLVE_AUTHORIZATION.json}",
+  "reviewer_finding_disposition": {
+    "claim": "Committed PBS consumer checks only job_id+dc_job before extracting reservation_id; no explicit verification of expected reservation, manifest hash, deck hash, UEL hash before watchdog; watchdog-side enforcement unverified (iter32 review_summary + evidence[7]).",
+    "verdict": "CONFIRMED for the PBS layer and the deployed watchdog entrypoint; PARTIALLY mitigated downstream (post-run receipt verifier + solve-precondition verifier exist in deployed guard but run after launch / are never invoked by deployed PBS patterns). See binding_chain."
+  },
+  "binding_chain": {
+    "stage_1_entrypoint_verifyonly_prepare": {
+      "file": "scripts/hpc/Invoke-Mode1Execution.ps1 (sha256 7c164132409389d4351a5c8fb7bb5676f238ddfd49e18fd2abfd59484a26d472)",
+      "lines": "L12-L15 local file-hash verification vs manifest.files (every staged file hash-checked before any remote contact); L40-L43 manifest hash + payload; L44-L59 remote preflight upload+run (SSH); L69 VerifyOnly returns AFTER preflight, BEFORE engine prepare (no reservation consumed by VerifyOnly itself); L72 prepare() writes ledger record; L81 Submit-Mode1Batch per ready job.",
+      "note": "VerifyOnly was NOT run in this operation: it deploys+runs remote preflight over SSH (L49,L56). Offline gate function tests used instead (see solve_offline_validation). DryRun (L34-L38) returns before preflight with local hashes only; equivalent coverage obtained via gate.validate_manifest."
+    },
+    "stage_2_remote_preflight": {
+      "file": "scripts/hpc/preflight_package49_authorization.py (sha256 adc8f2b22d72c881b357a3389397d6e3fb5a2415eb455e4490ca949c6fab0eb3, R2-deployed)",
+      "lines": "Bootstrap branch L231-L242: is_bootstrap_dc (DATACHECK_BOOTSTRAP + adapter in {methodc-v1, incr-u-v1, qualified-v2} + no depends_on) -> BOOTSTRAP_READY, .dat optional (hash bound if present L236-L240). Generic PASS branch L247-L252: requires staged .dat banner ANALYSIS DATACHECK COMPLETE, no ***ERROR, input hash bound. Methodc-only receipt reopen L253-L280 (is_case3_mc): N2_DATACHECK_RECEIPT passed/dc_rc/exited/timeout + manifest/reservation/pbs/inp + all artifact rehashes. Generic-v2 SOLVE (prospective pattern + P1 solve) takes L247-L252 only: banner+input-hash, NO receipt/reservation check at preflight.",
+      "verdict": "Manifest/deck/UEL file identities verified against manifest.files (via facts) before qualification; DC receipt binding enforced at preflight ONLY for methodc adapters."
+    },
+    "stage_3_gate_prepare_reserve": {
+      "file": "scripts/hpc/mode1_execution_gate.py (sha256 c7387dffcbe3924dcccad3db760aa2e181d28b39349eb2299fa45e4fb3637825, R2-deployed)",
+      "lines": "validate_manifest L56-L190: file hashes vs disk L69-L73; generic adapter frozen UEL L163 (f42_mixed_uel.for==CE8D5EDC...); resources L177-L180 (SOLVE+frozen UEL => cpus==1 serial); exact command+hash L183-L184; depends_on subset of IN-MANIFEST seen jobs L185; 2-job methodc shape L188-L189 (methodc adapters only). prepare L466-L518: proof binding L474-L475; bootstrap accept L489-L490; else PASS+dat_sha required L494; named-job freshness L506; ledger write L517 (NOT exercised offline). dependency_error L521-L574: methodc dependent SOLVE requires PASS+receipt_sha256+reservation (L538-L540) and review binding (L541-L572); generic empty-depends returns None at L532. reserve L577-L617: reservation formula RES-M1C3-N2-<key[:12]>-<job> L606; once-only L600/L604; attempts=1 L608. NOTE reserve() was NOT called offline (would consume); formula replicated from L606 for PBS derivation.",
+      "critical_shape_fact": "A literal depends_on=[P1_F11_DC] in a solve-only manifest FAILS validate_manifest L185 (predecessor not in same manifest). Prospective C03/C06 solve manifests therefore use depends_on=[] with DC linkage via purpose/datacheck fields. P1 solve manifest mirrors that deployable shape and binds the DC dependency in predecessor_datacheck + runtime PBS enforcement (see solve_manifest.predecessor_datacheck_disposition)."
+    },
+    "stage_4_binding_deploy": {
+      "file": "scripts/hpc/Submit-Mode1Batch.ps1 (sha256 90bdb2492f577b5f07658717aeb80879916dd4097ae7ec42a2d339691c8b9144, R2-deployed)",
+      "lines": "L28-L29 resId from manifest digest prefix; L31 bootstrap predicate; L34-L39 DATACHECK_BOOTSTRAP: builds {reservation_id, manifest_sha256, job_id, dc_job, inp_sha256, uel_sha256} from manifest.files and atomic-deploys ${RUN_DIR}/M1_MC_C3_DC_BINDING.json (tmp+os.replace L37-L38) BEFORE qsub (L55); failure throws L39. L40-L53 methodc SOLVE only: deploys N2_DC_SCIENTIFIC_REVIEW.json + M1_MC_C3_SOLVE_BINDING.json. GAP: no generic-v2 SOLVE binding branch exists (prospective C03-C06 solves received NO engine binding; their reservations were PBS-hardcoded local strings).",
+      "verdict": "DC binding producer CORRECT and deployed for bootstrap jobs (this is how P1 DC binding 58F24B68... was created). Generic-v2 SOLVE producer MISSING in deployed code -> proposed isolated patch (deploy PREDATES qsub, fails closed L52-analog). NOT deployed by this operation."
+    },
+    "stage_5_pbs_consumer_dc": {
+      "file": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_DC.pbs (sha256 769b28ef32c12548beb2384b3d3b09b8b5b1fe0b17d1e721d1bad6d14e465939)",
+      "lines": "L12 set -euo pipefail; L33-L34 attempt copies staged WITHOUT hash check; L36 comment claims 'consume ... via guard verify' (inaccurate: no guard verify invoked); L37 extraction asserts ONLY job_id==P1_F11_DC and dc_job==P1_F11_DC, prints reservation_id verbatim to RES_ID; L38 passes RES_ID to run-watchdog then Abaqus. Binding manifest/inp/uel fields never read; no trusted expected reservation/manifest/deck/UEL exists in PBS.",
+      "verdict": "REVIEWER CONFIRMED VERBATIM. Offline extraction replay (audit script section A): correct/wrong-reservation/wrong-manifest/wrong-deck/wrong-UEL bindings all rc=0 (reservation extracted, launch would proceed); wrong job_id/dc_job/missing/malformed rc=1 (fail-closed only via set -e on extraction)."
+    },
+    "stage_6_watchdog_launch": {
+      "file": "deployed guard = staged ${RUN_DIR}/n2_execution_guard.py == models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/n2_execution_guard.py (sha256 e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21; byte-identical to prospective_prep copy; NO copy exists in scripts/hpc)",
+      "lines": "run-watchdog CLI L562-L573: --reservation-id required (L572), NO binding/manifest/hash arguments. main L608-L628 passes reservation_id through. monitor_* L124-L215: subprocess.Popen launch L160 UNCONDITIONAL; reservation_id only recorded into exec record L198; binding JSON never opened; deck/UEL never hashed pre-launch. verify_executed_attempt_copies L309-L325 exists but is called only from post-run verifiers.",
+      "verdict": "MISSING pre-launch verification in deployed watchdog. Offline sentinel proof (audit section B): deployed run-watchdog launched inert sentinel solver in ALL 9 scenarios (correct, wrong reservation, wrong manifest, wrong deck, wrong UEL, wrong job, wrong dc_job, missing binding, malformed binding) -- sentinel_invocations=1 each, because it never reads the binding at all."
+    },
+    "stage_7_postrun_verifiers": {
+      "lines": "verify_hpc_datacheck_strict L328-L427: reservation nonempty L347, pbs_job_id L349, binding reservation L357 vs caller, binding manifest L359 vs caller, exec-record reservation L378, attempt deck/UEL copies L392 (via L309-L325), dat/msg strict parse L396. verify_solve_precondition L430-L555: DC reservation L510, pbs job L512, manifest L514, full artifact rehash L517-L530, dat/msg reparse L532-L540, solve attempt deck/UEL L542-L546; optional solve-binding branch L447-L461 (manifest L460, scientific review mandatory L458-L459/L470-L490).",
+      "verdict": "PRESENT but POST-LAUNCH (receipt generation after solver exit) and, for solve precondition, NEVER invoked by deployed prospective solve PBS (C03/C06 solve PBS go straight to run-watchdog with hardcoded reservation). Offline results (audit C/E): post-run verifier rejects wrong reservation/manifest-binding and tampered attempt copies, but ACCEPTS binding variants with wrong inp/uel/job/dc_job fields (those fields are never consulted there); solve-precondition verifier rejects every tampered DC identity/artifact/off-by-hash case tested."
+    },
+    "per_check_verdict": {
+      "reservation_id": "VERIFIED post-run only (guard L357/L378, receipt L510); NOT verified pre-launch in deployed DC chain (PBS L37 extracts blindly; watchdog L160 launches). DEPLOYED GAP.",
+      "manifest_hash": "VERIFIED post-run (guard L359/L514; preflight/gate bind manifest sha at qualification stages 2-3); NOT verified pre-launch against staged binding in deployed DC chain. DEPLOYED GAP (pre-launch).",
+      "deck_hash": "VERIFIED post-run on attempt copies (guard L392/L542) and at staging/qualification (gate L69-L73, preflight facts); NEVER verified pre-launch in PBS/watchdog (copies L33-L34 unchecked). DEPLOYED GAP (pre-launch).",
+      "uel_hash": "Same as deck: post-run L392/L542 + qualification pinning (gate L163 CE8D); no pre-launch check in deployed chain. DEPLOYED GAP (pre-launch).",
+      "missing_binding": "Fails closed ONLY via PBS L37 extraction exception under set -e (L12) before watchdog; watchdog itself would launch without any binding. PARTIAL (single point, shell-level)."
+    }
+  },
+  "negative_tests": {
+    "script": "results/validation/case3_factorial_campaign/test_p1_binding_audit_f11.py",
+    "results": "results/validation/case3_factorial_campaign/P1_BINDING_AUDIT_F11_RESULTS.json",
+    "results_sha256": "D930C8391E8D5726597F6794ADBEA985BFB7FF577836CB37EAC95F55F00235AF",
+    "method": "Real deployed guard imported + CLI subprocess with inert sentinel solver (marker-file counter) in temp dirs under session scratchpad (auto-deleted, verified); verbatim PBS L37 payload replayed against 9 binding variants; deployed gate validate_manifest/dependency_error called as pure functions (no prepare/reserve/ledger writes; ledger hashes asserted unchanged); verify_solve_precondition on genuine harvested evidence with local-path receipt copy.",
+    "deployed_chain_outcomes": {
+      "correct_binding": "sentinel launched x1 (expected)",
+      "wrong_reservation": "PBS extracts RES-...0000 (rc0) -> watchdog launches sentinel x1. GAP DEMONSTRATED.",
+      "wrong_manifest": "PBS extracts genuine reservation (rc0; manifest field ignored) -> sentinel x1. GAP DEMONSTRATED.",
+      "wrong_deck": "-> sentinel x1. GAP DEMONSTRATED.",
+      "wrong_uel": "-> sentinel x1. GAP DEMONSTRATED.",
+      "wrong_job_or_dc_job": "PBS L37 assert rc1 -> fail-closed before watchdog (verified).",
+      "missing_binding": "PBS L37 FileNotFound rc1 -> fail-closed before watchdog (verified); watchdog alone launches (x1).",
+      "malformed_binding": "PBS rc1 -> fail-closed (verified).",
+      "tampered_attempt_deck_or_uel": "deployed chain launches (no pre-launch hash); post-run verify_executed_attempt_copies rejects (offline matrix C)."
+    },
+    "proposed_chain_outcomes": "PROPOSED guard pre-launch verification (isolated copy): correct -> sentinel x1 rc0; wrong reservation/manifest/deck/UEL/job/dc_job/missing/tampered-attempt -> rc45, sentinel x0 (ALL rejected BEFORE invocation).",
+    "solve_precondition_outcomes": "genuine PASS evidence -> authorized; wrong DC reservation / wrong DC manifest / wrong PBS job / wrong receipt sha / tampered solve inp / tampered solve uel / tampered DC dat artifact / missing receipt -> all unauthorized with specific reasons (audit E)."
+  },
+  "proposed_correction": {
+    "status": "PROPOSAL ONLY - isolated copies in campaign dir; production NOT edited, NOT deployed (hashes asserted identical before/after build).",
+    "dir": "results/validation/case3_factorial_campaign/p1_binding_fix_proposal/",
+    "files": {
+      "n2_execution_guard.py": "3E4F17188B485C0F4B290D05992CAAF2F88CA3D72426B291B388ADBB61EC694F (adds verify_run_binding_prelaunch + run-watchdog --binding-json/--expected-* pre-launch gate returning 45 before Popen; backward-compatible: no binding args => legacy behavior)",
+      "Submit-Mode1Batch.ps1": "EB53DAFD4FBB87C05F9FB8DCF9825E87703B191ADD518B1C08EC1D13124BFFC1 (adds generic-v2 SOLVE branch deploying M1_MC_C3_SOLVE_BINDING.json from manifest predecessor_datacheck, atomic, before qsub; EOL preserved CRLF)",
+      "submit_P1_F11_DC.pbs": "9B79E16B2487A763E078F64696831FEE389F6DECFE940260F617E1CBAC0D720D (pattern: recompute DC manifest sha from staged bytes -> derive expected reservation -> watchdog pre-launch verify with pinned deck/UEL; requires staging DC manifest file - executor prerequisite noted in-file)",
+      "submit_P1_F11_SOLVE.pbs": "093341C8160B7174ACCE96AA3E1B03AADFF83B72D2422015901129F5DADDBF89 (identical to prep solve PBS; inline asserts + verify-solve-precondition before watchdog)",
+      "P1_BINDING_FIX_PROPOSAL.diff": "02074EC32E823C3AAE71C0267B41E682164C3B1D4DA8598AC9F231F89EB5D839 (10245 bytes, production->proposed unified diff)"
+    },
+    "minimal_deploy_set_for_solve": "Submit-Mode1Batch generic-v2 SOLVE producer (required; solve PBS fails closed without binding) + guard pre-launch (defense-in-depth; solve PBS inline asserts already fail-close). DC bootstrap pattern fix optional-future (guard patch alone closes it when PBS passes binding args)."
+  },
+  "c06_isolation": {
+    "remote_run_dir": "SHARED: /scratchtemp/pr21vyci/runs/mode1_325_prosp (P1 DC, P1 solve, C06 DC, C06 solve manifests all identical). Verdict: filesystem root NOT distinct.",
+    "attempt_dirs": "DISTINCT by construction: attempts/<lowerjob>_<pbsjobid>/ (P1 DC p1_f11_dc_1428701.mmaster02 vs C06 DC c3prosp_c06_dc_1428704.mmaster02 vs prospective solves). No attempt-dir collision.",
+    "staged_filenames": "Deck names distinct (PK_METHOD_C_CASE3_P1_F11.inp vs PK_METHOD_C_CASE3_CYCLE6.inp). Shared: f42_mixed_uel.for, n2_execution_guard.py, job_notifications.sh (byte-identical by design, hash-pinned in manifests), RUN-root *.dat staging, and GENERIC binding filename M1_MC_C3_DC_BINDING.json (DC) -- overwrite window if P1 and C06 staging/qsub overlap. C06 DC/SOLVE PBS still use hardcoded RES-C3PROSP-C06-*-325 (no binding file consumed), so C06 cannot consume P1's binding; residual risk is P1 binding/JOB files being overwritten by concurrent C06 staging of same-named files (guard/notifications identical bytes => benign; binding JSON is P1-DC-specific and only P1 DC pattern reads it).",
+    "ledger_keys": "DISTINCT: P1 DC batch key 5d83b37b... (named CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK count=1, subs 1428701 once); C06 solve named CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C06::SOLVE count=1; C06 DC absent from ledgers (see historical section). Reservation namespaces distinct (RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC engine vs RES-C3PROSP-C06-*-325 local). P1 solve will mint RES-M1C3-N2-5F0B4429B789-P1_F11_SOLVE under key 5f0b4429... and named CASE3_FACTORIAL_P1_F11::P1_F11::SOLVE -- distinct from C06 keys.",
+    "verdict": "PARTIAL isolation: ledger/reservation/attempt namespaces fully distinct; shared RUN root creates a staging-overwrite window. Mitigation (solve staging prerequisites): stage+hash-verify immediately before qsub, never stage P1 and C06 concurrently, treat RUN-root binding/dat as single-writer. No SSH ls performed (local evidence sufficient; remote state not needed for verdict)."
+  },
+  "historical_route_reconciliation": {
+    "section": "C02-C05 (and C06) prospective datachecks entered OUTSIDE the ledger gate; P1 DC entered gate-qualified. Precise discrepancy, no manufactured records.",
+    "evidence": [
+      "Prospective DC PBS scripts (e.g. prospective_prep/submit_C3_PROSP_C06_DC.pbs L36) hardcode 325-local reservations RES-C3PROSP-C06-DC-325 (pattern RES-C3PROSP-C0x-DC-325) passed to run-watchdog; no engine binding file consumed.",
+      "DC jobs/receipts: C02 1428624.mmaster02, C03 1428637.mmaster02, C04 1428677.mmaster02, C05 1428696.mmaster02, C06 1428704.mmaster02 (local DC_RECEIPT jsons in prospective_prep).",
+      "ZERO hits for all five job ids in project_coordination/MODE1_BATCH_SUBMISSIONS.json and MODE1_EXECUTION_LEDGER.json (string-verified over current files in audit G; P1 1428701 present exactly once in both, named count=1).",
+      "Their follow-on SOLVE named jobs ARE ledger-recorded (CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C02..C06::SOLVE count=1 each): solves passed Invoke-Mode1Execution.ps1 once .dat pre-existed remotely; DCs could not (generic preflight required pre-existing RUN/<job>.dat, impossible for a first bootstrap -- the documented P1 pre-R2 blocker, P1_DATACHECK_RECEIPT.json).",
+      "P1_F11_DC 1428701.mmaster02 is the first gate-qualified bootstrap DC: R2 predicate (preflight L231, gate L489, Submit L31-L39) + engine binding consumed in PBS."
+    ],
+    "disposition_recommendation": "Owner adoption wording (read-only addendum; NO backfill, NO manufactured approvals/ledger entries): 'C02-C06 datachecks predate the ledger bootstrap gate; reservations were 325-local (RES-C3PROSP-Cxx-DC-325) and the jobs are absent from MODE1_EXECUTION_LEDGER/MODE1_BATCH_SUBMISSIONS because the then-preflight could not bootstrap a first datacheck. P1_F11_DC 1428701 is gate-qualified under R2 (V3 key 5d83b37b). Discrepancy closed as documented route evolution, not accounting error; historical records preserved verbatim.' Authenticated owner sign-off remains an owner action (not fabricated here)."
+  },
+  "dc_diagnostics_recovery": {
+    "note": "Reviewer reported HTTP 404 for P1_F11_DC.dat/.msg at reviewed commit. Local harvested evidence DOES exist in-repo and was hash-verified in this operation (no rerun, no SSH): dc_evidence_1428701/P1_F11_DC.dat sha256 12358124CC622A31C478F813B77F091153448D1D1538CC741CED2E6DE6FD1C00 (ANALYSIS DATACHECK COMPLETE present, ***ERROR absent, 358 lines), .msg sha256 04EB3F0D0D0D84073DEAA1823B405C105EF16ACEB5C81A6805E7B7F3BE0DF7CA (TIER attribution TECHNISCHE UNIVERSITAET BERGAKADEMIE FREIBERG L4; datacheck step, no errors). stdout/exec-record hashes match receipt (2185F9C3..., D052E610...). If the 404 was a path/commit issue, these files close it; executor should ensure they are tracked at the pinned commit.",
+    "receipt_reconstruction": "N2_DATACHECK_RECEIPT_P1_F11.json (sha256 50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6) rebuilt in PKG312_R2 schema from harvested evidence with remote execution paths (attempts/p1_f11_dc_1428701.mmaster02/*); required because deployed chain never generated a receipt file for the bootstrap DC (verify step was harvest-only). Byte hashes therein = harvested evidence hashes above."
+  },
+  "solve_manifest": {
+    "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_SOLVE_AUTHORIZATION.json",
+    "sha256": "5F0B4429B789B67BC08867D4EF9678FA0114D9A3B159598DAA3CB82E7263EF51",
+    "pbs_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_SOLVE.pbs",
+    "pbs_sha256": "093341C8160B7174ACCE96AA3E1B03AADFF83B72D2422015901129F5DADDBF89",
+    "command_sha256": "988e78b4d90cd518615cff8cb3ddcbbe84c1ff72f251a2cc5ab6751130e32a7a",
+    "job": {"id": "P1_F11_SOLVE", "job_kind": "SOLVE", "cpus": 1, "memory_gb": 16, "walltime_hours": 2, "queue": "entry_imfdfkmq", "execution": "single-rank serial", "max_submissions": 1, "automatic_retry": false, "detector": "OBSERVATION_ONLY (notification trap only; no detector invocation in PBS)"},
+    "files": {"PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18", "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6", "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11", "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21", "submit_P1_F11_SOLVE.pbs": "093341c8160b7174acce96aa3e1b03aaddff83b72d2422015901129f5daddbf89"},
+    "predecessor_datacheck_disposition": "depends_on=[P1_F11_DC] as TASK WORDING vs deployable shape: deployed gate L185 requires depends_on entries to be in-manifest jobs, so a literal cross-manifest depends_on fails validate_manifest and could never be submitted. Resolution (mirrors prospective C03/C06 solve manifests, job depends_on=[]; DC bound by manifest+deck hashes): full predecessor binding block {P1_F11_DC, 1428701.mmaster02, V3 manifest 5D83B37B..., RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC, receipt 50047BAD..., dat/msg hashes} + PBS verify-solve-precondition pins every identity pre-launch. If reviewer requires literal depends_on, deployable only via a gate change (cross-manifest predecessor resolution) -- flagged as decision point, NOT silently hacked.",
+    "runtime_binding_pattern": "NO hardcoded reservation in solve PBS. PBS recomputes solve-manifest SHA-256 from staged bytes -> derives expected RES-M1C3-N2-<12>-P1_F11_SOLVE (gate L606 formula) -> asserts engine M1_MC_C3_SOLVE_BINDING.json {job_id, solve_reservation_id, manifest_sha256, inp_sha256, uel_sha256} -> pins DC receipt sha -> guard verify-solve-precondition -> run-watchdog with consumed RES_ID. Any mismatch aborts before Abaqus (set -e). Producer = proposed Submit generic-v2 SOLVE branch (not yet deployed).",
+    "acceptance_criteria": "In manifest: hold gate matched u2=0.27179256 vs donor RF2=0.457378 +-5% (pass [0.434509, 0.480247], signed error reported); >=1 unique accepted increments; terminal RF2/U2/LPF; cutbacks from STA; energy continuity; healing/overshoot/front metrics; SM classification; ODB extraction plan. Donor identity: C21 Step-2 inc7 frame i=2 u2=0.27179256081581116 RF2=0.4573776125907898 (P1_F11_MANIFEST.json)."
+  },
+  "solve_offline_validation": {
+    "method": "Offline function tests ONLY (no VerifyOnly: it SSH-deploys remote preflight, Invoke L49/L56; no prepare/reserve: they write/consume ledger state). Deployed gate imported read-only; ledger file hashes asserted unchanged across audit run.",
+    "validate_manifest": "PASS (key 5f0b4429b789b67bc08867d4ef9678fa0114d9a3b159598daa3cb82e7263ef51 == manifest sha256; frozen CE8D UEL; serial 1CPU resources; exact command hash; depends_on=[] subset ok).",
+    "dependency_error": "None for empty depends_on (L532). With BOOTSTRAP_READY-shaped proof also None -- HONEST LIMITATION: for generic-v2 adapter, dependency_error does not consult proof when depends_on empty; BOOTSTRAP_READY cannot authorize via methodc branch (L538 requires PASS+receipt) but generic path simply doesn't ask. SOLVE-with-only-BOOTSTRAP protection for THIS manifest rests on preflight PASS branch (staged genuine .dat banner required) + PBS verify-solve-precondition (receipt/reservation/PBS/manifest/deck/UEL all pinned; offline-tested). A BOOTSTRAP_READY-only fake .dat absence fails preflight PASS branch; a forged .dat without matching receipt artifacts fails verify-solve-precondition rehash. Residual: gate-layer DC-receipt requirement for generic solves does not exist (pre-existing prospective pattern) -- recommend reviewer disposition.",
+    "verify_solve_precondition": "Offline genuine-evidence PASS + 8 tamper cases all rejected (audit E). NOTE receipt hash pinning: production receipt (remote paths) sha 50047BAD...; offline tests used local-path copy (different sha) -- at solve staging the remote-path receipt must be staged byte-identical to prep file.",
+    "verifyonly": "NOT RUN (would contact HPC). Run under future Decision A at submission time; expected PASS_BOTH only after staging prerequisites (RUN-root P1_F11_DC.dat + DC attempt artifacts + binding producer deployed)."
+  },
+  "production_integrity": {
+    "asserted_unchanged": true,
+    "sha256": {
+      "scripts/hpc/Submit-Mode1Batch.ps1": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+      "scripts/hpc/mode1_execution_gate.py": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+      "scripts/hpc/preflight_package49_authorization.py": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+      "scripts/hpc/Invoke-Mode1Execution.ps1": "7C164132409389D4351A5C8FB7BB5676F238DDFEE578C3718E59A4DA840E14",
+      "prep/n2_execution_guard.py": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+      "prep/submit_P1_F11_DC.pbs": "769B28EF32C12548EB2384B3D3B09B8B5B1FE0B17D1E721D1BAD6D14E465939",
+      "prep/P1_F11_DC_AUTHORIZATION_V3.json": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14",
+      "prep/deck": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+      "prep/UEL": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "ledgers": "MODE1_EXECUTION_LEDGER.json + MODE1_BATCH_SUBMISSIONS.json hashes asserted unchanged across audit (no writes)"
+    },
+    "no_guard_in_scripts_hpc": true
+  },
+  "remaining_blockers": [
+    "Solvers-side producer: generic-v2 SOLVE binding deploy (Submit-Mode1Batch) is PROPOSED, not deployed. Solve PBS fails closed until deployed (safe). Deployment needs separate approval (production patch beyond R2 scope).",
+    "Guard pre-launch verify PROPOSED, not deployed: DC bootstrap chain retains pre-launch gap (post-run net only). P1 SOLVE chain mitigates in PBS layer (inline asserts + verify-solve-precondition before watchdog).",
+    "Fresh Decision A required for exactly one P1_F11 forward solve (1 CPU / 16 GB / 2 h); NOT requested/granted by this prep. Do not submit under iter32.",
+    "Live VerifyOnly not run (SSH). Staging prerequisites in solve manifest must be met at submission (RUN-root dat, DC attempt artifacts, receipt+binding staging, hash verify).",
+    "Gate-layer note: generic-v2 SOLVE has no DC-receipt dependency check in gate/preflight (prospective pattern); binding enforced at PBS runtime. Reviewer may require gate strengthening as future patch.",
+    "Parent-max (B1) physical qualification UNRESOLVED (unchanged; datacheck PASS is compatibility only). Single-cell solve cannot attribute causality without factorial controls.",
+    "Authenticated owner sign-off on historical-route wording remains owner action."
+  ],
+  "artifacts_written": [
+    "results/validation/case3_factorial_campaign/P1_SOLVE_PREPARATION_RECORD.json (this file)",
+    "results/validation/case3_factorial_campaign/test_p1_binding_audit_f11.py",
+    "results/validation/case3_factorial_campaign/P1_BINDING_AUDIT_F11_RESULTS.json",
+    "results/validation/case3_factorial_campaign/p1_binding_fix_proposal/{n2_execution_guard.py,Submit-Mode1Batch.ps1,submit_P1_F11_DC.pbs,submit_P1_F11_SOLVE.pbs,P1_BINDING_FIX_PROPOSAL.diff}",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/N2_DATACHECK_RECEIPT_P1_F11.json",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/submit_P1_F11_SOLVE.pbs",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_SOLVE_AUTHORIZATION.json"
+  ]
+}

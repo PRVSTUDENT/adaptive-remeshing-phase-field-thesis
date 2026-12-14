@@ -1,0 +1,366 @@
+{
+  "record": "P1_BINDING_AUDIT_F11 (bridge iter32 zero-PBS)",
+  "offline": true,
+  "pbs_consumed": 0,
+  "invoked_submission_path": false,
+  "deployed_guard": "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\326_case3_factorial_p1\\prep_p1_f11\\n2_execution_guard.py",
+  "deployed_guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+  "proposed_guard": "D:\\Master thesis\\Adaptive remeshing\\results\\validation\\case3_factorial_campaign\\p1_binding_fix_proposal\\n2_execution_guard.py",
+  "proposed_guard_sha256": "3E4F17188B485C0F4B290D05992CAAF2F88CA3D72426B291B388ADBB61EC694F",
+  "pbs_consumer": {
+    "line": "RES_ID=\"$(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); assert b.get(\"job_id\")==\"P1_F11_DC\" and b.get(\"dc_job\")==\"P1_F11_DC\", \"binding identity mismatch\"; print(b[\"reservation_id\"])' \"${RUN_DIR}/M1_MC_C3_DC_BINDING.json\")\"",
+    "cases": {
+      "correct": {
+        "returncode": 0,
+        "stdout": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC"
+      },
+      "wrong_reservation": {
+        "returncode": 0,
+        "stdout": "RES-M1C3-N2-000000000000-P1_F11_DC"
+      },
+      "wrong_manifest": {
+        "returncode": 0,
+        "stdout": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC"
+      },
+      "wrong_deck": {
+        "returncode": 0,
+        "stdout": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC"
+      },
+      "wrong_uel": {
+        "returncode": 0,
+        "stdout": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC"
+      },
+      "wrong_job": {
+        "returncode": 1,
+        "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,sys; b=json.load(open(sys.argv[1])); assert b.get(\"job_id\")==\"P1_F11_DC\" and b.get(\"dc_job\")==\"P1_F11_DC\", \"bi"
+      },
+      "wrong_dc_job": {
+        "returncode": 1,
+        "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,sys; b=json.load(open(sys.argv[1])); assert b.get(\"job_id\")==\"P1_F11_DC\" and b.get(\"dc_job\")==\"P1_F11_DC\", \"bi"
+      },
+      "missing_file": {
+        "returncode": 1,
+        "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,sys; b=json.load(open(sys.argv[1])); assert b.get(\"job_id\")==\"P1_F11_DC\" and b.get(\"dc_job\")==\"P1_F11_DC\", \"bi"
+      },
+      "malformed_json": {
+        "returncode": 1,
+        "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,sys; b=json.load(open(sys.argv[1])); assert b.get(\"job_id\")==\"P1_F11_DC\" and b.get(\"dc_job\")==\"P1_F11_DC\", \"bi"
+      }
+    },
+    "finding": "L37 asserts only job_id+dc_job==P1_F11_DC, then prints reservation_id verbatim. manifest_sha256/inp_sha256/uel_sha256 in the binding are never read; no comparison to any independently trusted expected value occurs in the PBS."
+  },
+  "deployed_run_watchdog": {
+    "cases": {
+      "correct": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      },
+      "wrong_reservation": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      },
+      "wrong_manifest": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      },
+      "wrong_deck": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      },
+      "wrong_uel": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      },
+      "wrong_job": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      },
+      "wrong_dc_job": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      },
+      "missing_file": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      },
+      "malformed_json": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "exec_record_written": true
+      }
+    },
+    "finding": "Deployed run-watchdog performs ZERO binding verification: CLI has no binding/manifest/hash args (L562-573), monitor_* never opens binding JSON and launches Popen at L160 unconditionally, reservation_id is only recorded (L198). Every tampered-but-extractable binding launches the solver (sentinel invoked). Missing/malformed binding blocks only via the preceding PBS extraction step (set -e), not via the watchdog."
+  },
+  "deployed_postrun_verify_datacheck": {
+    "cases": {
+      "correct": {
+        "passed": true,
+        "reasons": []
+      },
+      "wrong_reservation": {
+        "passed": false,
+        "reasons": [
+          "DC binding reservation_id mismatch ('RES-M1C3-N2-000000000000-P1_F11_DC' != 'RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC')"
+        ]
+      },
+      "wrong_manifest": {
+        "passed": false,
+        "reasons": [
+          "DC binding manifest_sha256 mismatch"
+        ]
+      },
+      "wrong_deck": {
+        "passed": true,
+        "reasons": []
+      },
+      "wrong_uel": {
+        "passed": true,
+        "reasons": []
+      },
+      "wrong_job": {
+        "passed": true,
+        "reasons": []
+      },
+      "wrong_dc_job": {
+        "passed": true,
+        "reasons": []
+      },
+      "missing_file": {
+        "passed": false,
+        "reasons": [
+          "Missing mandatory M1_MC_C3_DC_BINDING.json: 'C:\\\\Users\\\\pruth\\\\AppData\\\\Local\\\\Temp\\\\commandcode\\\\d--Master-thesis-Adaptive-remeshing\\\\0aa3229f-d9a0-42e7-8882-d2d8657b4195\\\\scratchpad\\\\p1_bind_audit_ogop7a9t\\\\cases\\\\DOES_NOT_EXIST.json'"
+        ]
+      },
+      "tampered_attempt_inp": {
+        "passed": false,
+        "reasons": [
+          "Executed attempt input SHA-256 mismatch (06C9C46CA6D42F6EE7994823417B7955695508131E8F21EC46AD2E3351AF148A != 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18)"
+        ]
+      },
+      "tampered_attempt_uel": {
+        "passed": false,
+        "reasons": [
+          "Executed attempt UEL SHA-256 mismatch (06C9C46CA6D42F6EE7994823417B7955695508131E8F21EC46AD2E3351AF148A != CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6)"
+        ]
+      },
+      "wrong_caller_reservation": {
+        "passed": false,
+        "reasons": [
+          "DC binding reservation_id mismatch ('RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC' != 'RES-WRONG')",
+          "Exec record reservation_id mismatch ('RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC' != 'RES-WRONG')"
+        ]
+      }
+    },
+    "finding": "verify_hpc_datacheck_strict (L328-427) DOES verify binding reservation (L357) + manifest (L359) and attempt deck/UEL hashes (L392 via verify_executed_attempt_copies L309-325), but it runs AFTER solver exit (receipt generation). It never consults binding inp/uel fields (wrong_deck/wrong_uel binding variants still pass) and cannot prevent launch. It is the integrity net, not a pre-launch gate."
+  },
+  "gate_solve_manifest": {
+    "gate_sha256": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+    "validate_manifest": {
+      "ok": true,
+      "key": "5f0b4429b789b67bc08867d4ef9678fa0114d9a3b159598daa3cb82e7263ef51",
+      "job_id": "P1_F11_SOLVE",
+      "job_kind": "SOLVE"
+    },
+    "dependency_error": null,
+    "dependency_error_with_bootstrap_proof": null,
+    "in_manifest_depends_predicate": {
+      "depends_on": [],
+      "subset_of_seen_ok": true
+    }
+  },
+  "verify_solve_precondition_offline": {
+    "cases": {
+      "genuine": {
+        "authorized": true,
+        "reasons": []
+      },
+      "wrong_dc_reservation": {
+        "authorized": false,
+        "reasons": [
+          "Cross-reservation DC receipt mismatch ('RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC' != 'RES-WRONG')"
+        ]
+      },
+      "wrong_dc_manifest": {
+        "authorized": false,
+        "reasons": [
+          "DC receipt manifest_sha256 mismatch ('5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14' != '0000000000000000000000000000000000000000000000000000000000000000')"
+        ]
+      },
+      "wrong_dc_pbs_job": {
+        "authorized": false,
+        "reasons": [
+          "Cross-PBS-job DC receipt mismatch ('1428701.mmaster02' != '0.mmaster02')"
+        ]
+      },
+      "wrong_receipt_sha": {
+        "authorized": false,
+        "reasons": [
+          "Datacheck receipt SHA-256 mismatch (AD490B721D959390B8A31EE7082C7A0EDAEEB77326F9B53BECF10B7C36610345 != 0000000000000000000000000000000000000000000000000000000000000000)"
+        ]
+      },
+      "tampered_solve_inp": {
+        "authorized": false,
+        "reasons": [
+          "Executed attempt input SHA-256 mismatch (06C9C46CA6D42F6EE7994823417B7955695508131E8F21EC46AD2E3351AF148A != 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18)"
+        ]
+      },
+      "tampered_solve_uel": {
+        "authorized": false,
+        "reasons": [
+          "Executed attempt UEL SHA-256 mismatch (06C9C46CA6D42F6EE7994823417B7955695508131E8F21EC46AD2E3351AF148A != CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6)"
+        ]
+      },
+      "tampered_dc_dat_artifact": {
+        "authorized": false,
+        "reasons": [
+          "Tampered or changed DC receipt artifact dc_dat_path"
+        ]
+      },
+      "missing_receipt": {
+        "authorized": false,
+        "reasons": [
+          "Missing authenticated N2 datacheck receipt: 'C:\\\\Users\\\\pruth\\\\AppData\\\\Local\\\\Temp\\\\commandcode\\\\d--Master-thesis-Adaptive-remeshing\\\\0aa3229f-d9a0-42e7-8882-d2d8657b4195\\\\scratchpad\\\\p1_bind_audit_ogop7a9t\\\\NOPE.json'"
+        ]
+      }
+    },
+    "production_receipt_sha256": "50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6",
+    "finding": "verify_solve_precondition (L430-555) is a genuine pre-launch verifier (rehashes every DC artifact L517-530, reservation L510, PBS job L512, manifest L514, solve copies L542) -- but the deployed solve PBS pattern (prospective C03/C06) never invokes it; P1 solve PBS (this prep) adds the call. Receipt paths must be the remote execution paths; local-path copy used only offline."
+  },
+  "proposed_guard_prelaunch": {
+    "cases": {
+      "correct": {
+        "watchdog_rc": 0,
+        "sentinel_invocations": 1,
+        "detail": ""
+      },
+      "wrong_reservation": {
+        "watchdog_rc": 45,
+        "sentinel_invocations": 0,
+        "detail": "    \"Runtime binding reservation_id mismatch ('RES-M1C3-N2-000000000000-P1_F11_DC' != 'RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC')\""
+      },
+      "wrong_manifest": {
+        "watchdog_rc": 45,
+        "sentinel_invocations": 0,
+        "detail": "    \"Runtime binding manifest_sha256 mismatch\""
+      },
+      "wrong_deck": {
+        "watchdog_rc": 45,
+        "sentinel_invocations": 0,
+        "detail": "    \"Runtime binding inp_sha256 mismatch\""
+      },
+      "wrong_uel": {
+        "watchdog_rc": 45,
+        "sentinel_invocations": 0,
+        "detail": "    \"Runtime binding uel_sha256 mismatch\""
+      },
+      "wrong_job": {
+        "watchdog_rc": 45,
+        "sentinel_invocations": 0,
+        "detail": "    \"Runtime binding job_id mismatch ('P1_F11_SOLVE' != 'P1_F11_DC')\""
+      },
+      "wrong_dc_job": {
+        "watchdog_rc": 45,
+        "sentinel_invocations": 0,
+        "detail": "    \"Runtime binding dc_job mismatch ('P1_F11_SOLVE' != 'P1_F11_DC')\""
+      },
+      "missing_file": {
+        "watchdog_rc": 45,
+        "sentinel_invocations": 0,
+        "detail": ""
+      },
+      "tampered_attempt_inp": {
+        "watchdog_rc": 45,
+        "sentinel_invocations": 0,
+        "detail": "    \"Executed attempt input SHA-256 mismatch (06C9C46CA6D42F6EE7994823417B7955695508131E8F21EC46AD2E3351AF148A != 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01"
+      }
+    },
+    "finding": "PROPOSED verify_run_binding_prelaunch rejects every tampered variant (rc=45) BEFORE sentinel invocation (0 launches); correct binding launches sentinel once. Proposal NOT deployed (production guard untouched, hash-asserted)."
+  },
+  "c06_isolation": {
+    "remote_run_dir_shared": {
+      "P1_DC": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
+      "C06_DC": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
+      "shared": true
+    },
+    "attempt_dirs_distinct_pattern": "attempts/<joblower>_<jobid>/ per PBS (P1 DC p1_f11_dc_1428701... vs C06 DC c3prosp_c06_dc_1428704...); STAGED FILES + generic M1_MC_C3_DC_BINDING.json filename SHARED in RUN root -> overwrite window if concurrent staging",
+    "ledger_batch_keys": {
+      "P1_DC_V3": "5d83b37be6c01c883a425064619e50cd9ef7d8ddfee578c3718e59a4da840e14",
+      "P1_SOLVE": "5f0b4429b789b67bc08867d4ef9678fa0114d9a3b159598daa3cb82e7263ef51"
+    },
+    "named_job_keys": {
+      "P1_DC": "CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK",
+      "C06_SOLVE": "CASE3_PROSPECTIVE_VALIDATION::C3_PROSP_C06::SOLVE"
+    },
+    "p1_dc_named_count": 1,
+    "c06_solve_named_count": 1,
+    "p1_dc_attempts": {
+      "P1_F11_DC": 1
+    },
+    "p1_subs": {
+      "P1_F11_DC": {
+        "pbs_job_id": "1428701.mmaster02",
+        "reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC",
+        "submitted_at": "2026-12-14T18:13:50.0271695+00:00",
+        "command_sha256": "f381d53baa278763f725b3daf711d199176c06f158472a99d77c34d91db859cc"
+      }
+    },
+    "c06_dc_in_subs": false,
+    "c06_dc_reservation_in_dc_pbs": "RES-C3PROSP-C06-DC-325 (hardcoded; prospective local namespace)",
+    "verdict": "Ledger/namespace isolation: DISTINCT (batch keys, named keys, reservation ids, campaigns). Filesystem isolation: PARTIAL -- shared RUN_DIR + shared staged filenames (deck name distinct PK_METHOD_C_CASE3_P1_F11.inp vs PK_METHOD_C_CASE3_CYCLE6.inp; f42_mixed_uel.for + n2_execution_guard.py + job_notifications.sh IDENTICAL bytes by design; attempts/ subdirs distinct). Residual risk: concurrent staging/qsub windows on shared RUN root (binding JSON, guard, notifications, RUN-root .dat staging). Mitigation for solve: stage-verify hashes immediately pre-qsub; never stage P1 and C06 concurrently; solve binding consumed only by P1 solve PBS."
+  },
+  "historical_route": {
+    "prospective_dc_jobs": {
+      "C02": {
+        "dc_pbs_job": "1428624.mmaster02",
+        "in_batch_submissions": false,
+        "in_execution_ledger": false
+      },
+      "C03": {
+        "dc_pbs_job": "1428637.mmaster02",
+        "in_batch_submissions": false,
+        "in_execution_ledger": false
+      },
+      "C04": {
+        "dc_pbs_job": "1428677.mmaster02",
+        "in_batch_submissions": false,
+        "in_execution_ledger": false
+      },
+      "C05": {
+        "dc_pbs_job": "1428696.mmaster02",
+        "in_batch_submissions": false,
+        "in_execution_ledger": false
+      },
+      "C06": {
+        "dc_pbs_job": "1428704.mmaster02",
+        "in_batch_submissions": false,
+        "in_execution_ledger": false
+      }
+    },
+    "finding": "C02-C06 datachecks (1428624/1428637/1428677/1428696/1428704) consumed 325-local hardcoded reservations (RES-C3PROSP-C0x-DC-325 in PBS) with ZERO hits in MODE1_BATCH_SUBMISSIONS / MODE1_EXECUTION_LEDGER (verified by string search over current ledger files). Their follow-on SOLVE named jobs DO appear in named_jobs (C02..C06 SOLVE count=1) -- solves entered the gate, DCs did not (preflight required pre-existing .dat, impossible for bootstrap). P1 DC 1428701 is the first gate-qualified bootstrap DC (V3 key 5d83b37b in batches+subs+named). No records manufactured here.",
+    "recommended_owner_wording": "Adopt as reconciled history (read-only addendum, no backfill): 'C02-C05 (and C06) datachecks predate the ledger bootstrap gate; reservations were 325-local (RES-C3PROSP-Cxx-DC-325), jobs absent from MODE1_EXECUTION_LEDGER/MODE1_BATCH_SUBMISSIONS by design of the then-preflight. P1_F11_DC 1428701 is gate-qualified under R2 (V3). Discrepancy closed as route evolution, not accounting error; preserve verbatim, do not backfill.'"
+  },
+  "production_sha256": {
+    "gate": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+    "preflight": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+    "submit_batch": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+    "dc_pbs": "769B28EF32C12548BEB2384B3D3B09B8B5B1FE0B17D1E721D1BAD6D14E465939",
+    "solve_pbs": "093341C8160B7174ACCE96AA3E1B03AADFF83B72D2422015901129F5DADDBF89",
+    "solve_manifest": "5F0B4429B789B67BC08867D4EF9678FA0114D9A3B159598DAA3CB82E7263EF51"
+  },
+  "verdicts": {
+    "PBS_L37_job_dc_assert_only": "CONFIRMED reviewer finding (lines cited in record)",
+    "watchdog_prelaunch_binding_verify": "MISSING (deployed guard)",
+    "postrun_receipt_binding_verify": "PRESENT but post-launch (verify_hpc_datacheck_strict L357/L359/L392)",
+    "solve_precondition_verifier": "PRESENT in guard (L430-555), NOT invoked by deployed prospective solve PBS pattern; invoked by new P1 solve PBS",
+    "proposed_fix_offline": "PASS (all tampered rejected pre-launch; correct launches) -- proposal only, NOT deployed"
+  },
+  "temp_cleanup": true
+}
