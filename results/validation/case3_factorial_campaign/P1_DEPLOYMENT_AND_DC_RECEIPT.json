@@ -1,0 +1,173 @@
+{
+  "record": "P1_DEPLOYMENT_AND_DC_RECEIPT",
+  "operation": "P1_CE8D_BOOTSTRAP_R2_EXTENDED_DEPLOYMENT_AND_DC_V1",
+  "bridge": "iter31 APPROVE (HND-C22R-FACT31-20261214-001)",
+  "repo_head_at_start": "0108d2ebc644a63af6084c3d2e2f33ce542db925 (C06 transaction reconciliation) on top of reviewed 66f5fcaf68394bc90f733748e2cab6177b7a2abf",
+  "pbs_consumed": 1,
+  "forward_solve": false,
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "reconciliation": {
+    "git_dirty_tree_preserved": true,
+    "production_scripts_hpc_at_prepatch_hashes": true,
+    "r2_src_hashes_match_record": true,
+    "patch_hash_match": "3c61f3cddb17eaa8a7e2343e161a168063b8c24befd2ba37fdfd7de7b43bb262",
+    "diff_regeneration_exact": "difflib unified_diff(production -> r2_extended/src) == R2_EXTENDED_DIFF.patch byte-identical",
+    "prior_P1_consumption": "none (V2 key absent from MODE1_EXECUTION_LEDGER/MODE1_BATCH_SUBMISSIONS; no P1 named-job entry; no HPC ledger P1 line before submission)",
+    "C06_transaction": "distinct; no C06 batch in execution ledger; HEAD commit 0108d2eb reconciles C06 PREP2 unconsumed; prospective_prep untouched (read-only)"
+  },
+  "deployment": {
+    "files": [
+      {
+        "path": "scripts/hpc/preflight_package49_authorization.py",
+        "before_sha256": "bdbb3d0cacb24ed51bf994951103023587460b8aa505ea4565d4f0d7c0f74a69",
+        "after_sha256": "adc8f2b22d72c881b357a3389397d6e3fb5a2415eb455e4490ca949c6fab0eb3",
+        "source": "results/validation/case3_factorial_campaign/r2_extended/src/preflight_package49_authorization.py",
+        "byte_identical": true
+      },
+      {
+        "path": "scripts/hpc/mode1_execution_gate.py",
+        "before_sha256": "959072ef375a41800851658b42d283968d834b82c1250345830fb6f42ef7145f",
+        "after_sha256": "c7387dffcbe3924dcccad3db760aa2e181d28b39349eb2299fa45e4fb3637825",
+        "source": "results/validation/case3_factorial_campaign/r2_extended/src/mode1_execution_gate.py",
+        "byte_identical": true
+      },
+      {
+        "path": "scripts/hpc/Submit-Mode1Batch.ps1",
+        "before_sha256": "1a42a5ba1b0e52f56adc0dd600e15a5f8f8476ba14636d92ae00f4c405df14b1",
+        "after_sha256": "90bdb2492f577b5f07658717aeb80879916dd4097ae7ec42a2d339691c8b9144",
+        "source": "results/validation/case3_factorial_campaign/r2_extended/src/Submit-Mode1Batch.ps1",
+        "byte_identical": true
+      }
+    ],
+    "backup": "pre-patch copies in session scratchpad backup_prepatch/ (hashes above = before_sha256)",
+    "git_diff_summary": "preflight +2/-1 (is_bootstrap_dc at :231 branch only); gate +2/-1 (prepare acceptance only); Submit-Mode1Batch +2 predicate lines (reservation-binding deploy only; git shows EOL-normalization noise CRLF->LF in addition, content diff = reviewed 6 lines)",
+    "committed": false,
+    "note": "Executor commits after review per task. Do NOT broaden: only reviewed hunks deployed."
+  },
+  "integration_tests": {
+    "r2_offline_regression_deployed": {
+      "overall": "PASS",
+      "cases": {
+        "a_P1_V2_BOOTSTRAP_READY_both_layers": "PASS",
+        "b_UEL_substitution_rejected": "PASS",
+        "d_altered_deck_rejected": "PASS",
+        "e_standalone_SOLVE_no_depends_no_PASS_receipt_rejected": "PASS",
+        "f_SOLVE_only_BOOTSTRAP_READY_rejected": "PASS",
+        "c_duplicate_named_job_second_reserve_rejected": "PASS"
+      },
+      "deployed_preflight_sha256": "adc8f2b22d72c881b357a3389397d6e3fb5a2415eb455e4490ca949c6fab0eb3",
+      "deployed_gate_sha256": "c7387dffcbe3924dcccad3db760aa2e181d28b39349eb2299fa45e4fb3637825",
+      "v2_manifest_sha256": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d"
+    },
+    "ce8d_runtime_test_deployed": "Adapted harness (anchors updated to deployed predicates; results to scratch). Cases a/a_gate FAIL by design (pre-patch expectations: generic-v2 now BOOTSTRAP_READY at both layers); all rejection cases b/c/d/e PASS. See CE8D_DEPLOYED_RESULTS.json in scratchpad (copied alongside this receipt).",
+    "ce8d_cases": {
+      "a_generic_v2_DATACHECK_BOOTSTRAP_no_dat": "FAIL",
+      "a_gate_layers": "FAIL",
+      "a_mc_methodc_v1_BOOTSTRAP_no_dat_branch_only": "PASS",
+      "a_mc_gate_layers": "PASS",
+      "b_generic_SOLVE_no_dat_no_depends": "PASS",
+      "b_gate_layers": "PASS",
+      "c_SOLVE_depends_with_BOOTSTRAP_READY_proof": "PASS",
+      "d_methodc_SOLVE_dat_no_receipt": "PASS",
+      "d_gate_layers": "PASS",
+      "e_named_job_freshness_readonly": "PASS"
+    },
+    "binding_integration": {
+      "overall": "PASS",
+      "correct_binding_passed": true,
+      "missing_binding_passed": false,
+      "mismatched_reservation_passed": false,
+      "mismatched_manifest_passed": false,
+      "predicate_cases_ok": true
+    },
+    "live_preflight_verifyonly_V3": "TECHNICAL_PREFLIGHT_PASS (datachecks=PASS_BOTH, active jobs=0) via Invoke-Mode1Execution.ps1 -VerifyOnly; 0 PBS"
+  },
+  "binding_fix": {
+    "old_pbs_sha256": "fe1fb4a08d0830f919a49f3523dc5a2eb1b4488ca193f6c52d1a72eada4f8c63",
+    "new_pbs_sha256": "769b28ef32c12548beb2384b3d3b09b8b5b1fe0b17d1e721d1bad6d14e465939",
+    "change": "Removed hardcoded RES-P1F11-DC-326; PBS now reads reservation_id from engine-deployed ${RUN_DIR}/M1_MC_C3_DC_BINDING.json (asserting job_id/dc_job==P1_F11_DC) into RES_ID for run-watchdog; set -euo pipefail fails closed before Abaqus if binding absent/mismatched. Prospective C05 PBS pattern inspected read-only (same hardcoded pattern; Binding-JSON consumption is the deployed Submit-Mode1Batch interface).",
+    "consumed_in_live_run": {
+      "binding_file_sha256": "58f24b686d01e957ca855788d7a338c6b190821cfc87a3320735418321a6be2c",
+      "binding_reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC",
+      "binding_manifest_sha256": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14",
+      "exec_record_reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC",
+      "match": true
+    }
+  },
+  "manifest_V3": {
+    "path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_DC_AUTHORIZATION_V3.json",
+    "sha256": "5d83b37be6c01c883a425064619e50cd9ef7d8ddfee578c3718e59a4da840e14",
+    "files_verified": {
+      "PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+      "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+      "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+      "submit_P1_F11_DC.pbs": "769b28ef32c12548beb2384b3d3b09b8b5b1fe0b17d1e721d1bad6d14e465939"
+    },
+    "vs_V2_only_changes": [
+      "files.submit_P1_F11_DC.pbs hash",
+      "activation text (V3 note)",
+      "review_correlation_id -> HND-C22R-FACT31-20261214-001"
+    ],
+    "V1_sha256_preserved": "de1451da9457d1384f3cd8afb95e4300020f1d01c9a551d725d45a95496cb56f",
+    "V2_sha256_preserved": "6078235b205aa20086e63ad59080c5c0078bc07b38a71c55b0343acb4207537d",
+    "gate_validate_V3": "PASS (key 5d83b37b...); V2 correctly fails vs corrected PBS (hash mismatch) - preserved for audit"
+  },
+  "submission": {
+    "pbs_job_id": "1428701.mmaster02",
+    "reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC",
+    "submitted_at_utc": "2026-12-14T18:13:50.0271695+00:00 (MODE1_BATCH_SUBMISSIONS receipt)",
+    "qstat": {
+      "job_state_final": "F",
+      "Exit_status": 0,
+      "resources_used.walltime": "00:00:19",
+      "resources_used.cput": "00:00:13",
+      "resources_used.mem": "581240kb",
+      "exec_host": "mnode103/0",
+      "stime": "Mon Dec 14 19:56:34 2026 (cluster local)",
+      "ctime": "Mon Dec 14 19:13:49 2026 (cluster local)",
+      "run_count": 1
+    },
+    "resources": "1 CPU, 16 GB, walltime 02:00:00 (requested); detector disabled (no detector invocation in PBS); serial datacheck only"
+  },
+  "dc_verdict": {
+    "verdict": "PASS_DATACHECK",
+    "analysis_datacheck_complete": true,
+    "dat_error_star": false,
+    "msg_error": false,
+    "guard_local_verify_passed": true,
+    "guard_local_verify_reasons": [],
+    "exec_returncode": 0,
+    "exec_wall_s": 16.005735158920288,
+    "dat_sha256": "12358124cc622a31c478f813b77f091153448d1d1538cc741ced2e6de6fd1c00",
+    "msg_sha256": "04eb3f0d0d0d84073deaa1823b405c105ef16aceb5c81a6805e7b7f3be0df7ca",
+    "stdout_sha256": "2185f9c3e1f1f45917ff7c504c09ee1a18a74d97b3a30cd2a52fc87ae182a030",
+    "exec_record_sha256": "d052e6106a548fc9e284b9277a3313938605a381df1f1ab4268499df51839365",
+    "evidence_dir": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/dc_evidence_1428701/",
+    "evidence_files": [
+      "P1_F11_DC.dat",
+      "P1_F11_DC.msg",
+      "P1_F11_DC_stdout.log",
+      "P1_F11_DC_exec_record.json",
+      "uel_energy_balance.csv",
+      "P1_F11_DC.com",
+      "submit_P1_F11_DC.log",
+      "M1_MC_C3_DC_BINDING.json"
+    ],
+    "note": ".sta/.odb/.mdl/.stt large artifacts remain on scratch attempt dir (datacheck-only; .dat/.msg verdict harvested per task). No forward solve run."
+  },
+  "accounting": {
+    "MODE1_EXECUTION_LEDGER": "V3 batch attempts P1_F11_DC=1, reservation RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC, audit SUBMISSION_RESERVED 2026-12-14T18:13:47Z",
+    "MODE1_BATCH_SUBMISSIONS": "1428701.mmaster02 recorded once",
+    "named_jobs": "CASE3_FACTORIAL_P1_F11::P1_F11::DATACHECK count=1",
+    "HPC_JOB_LEDGER.csv": "1428701.mmaster02,...SUBMITTED...,deck 13750172... (1 line)",
+    "pbs_consumed_total": 1,
+    "retries": 0
+  },
+  "limitations": [
+    "Submit-Mode1Batch.ps1 deployed with CRLF line endings (byte-identical to reviewed copy); git diff shows EOL noise beyond the 6 content lines - executor should commit with EOL awareness.",
+    "CE8D deployed rerun FAILs are expected flips (pre-patch expectations), not regressions.",
+    "Parent-max B1 physical qualification remains UNRESOLVED (bridge iter31); datacheck PASS does not qualify history transfer. No forward solve authorized/run."
+  ]
+}

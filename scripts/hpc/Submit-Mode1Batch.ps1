@@ -27,9 +27,11 @@ try{
  if($decision.decision -ne 'allow'){throw $decision.reason}
  $digest=(Get-FileHash $ManifestPath).Hash.ToLowerInvariant()
  $resId="RES-M1C3-N2-$($digest.Substring(0,12).ToUpper())-$Job"
- if($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')){
+ # R2 job-scoped bootstrap predicate (iter30 APPROVE): mirrors preflight/gate scope; SOLVE branch below stays methodc-only.
+ $isBootstrapDc = ($j.job_kind -eq 'DATACHECK_BOOTSTRAP' -and $batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-qualified-batch-v2') -and -not $j.depends_on)
+ if(($batch.adapter -in @('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1')) -or $isBootstrapDc){
   $dcStem = if($j.datacheck){ $j.datacheck -replace '\.dat$','' } else { 'PK_C3_STAGE_N2_C1_CONSTR_DC' }
-  if($j.job_kind -eq 'DATACHECK_BOOTSTRAP'){
+  if($isBootstrapDc){
    $bindObj=@{reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$dcStem;inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
    $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
    $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))

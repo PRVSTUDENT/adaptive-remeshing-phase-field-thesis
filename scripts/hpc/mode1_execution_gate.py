@@ -481,10 +481,12 @@ def prepare(request,root=ROOT):
     is_c3mc = (batch.get('adapter') in CASE3_METHODC_ADAPTERS)
     for job in batch['jobs']:
         dc=proof.get('datachecks',{}).get(job['id'],{})
+        # R2 job-scoped bootstrap predicate (iter30 APPROVE): mirrors preflight scope.
+        is_bootstrap_dc = (job.get('job_kind')=='DATACHECK_BOOTSTRAP' and (batch.get('adapter') in CASE3_METHODC_ADAPTERS or batch.get('adapter')=='mode1-qualified-batch-v2') and not job.get('depends_on'))
         if batch.get('adapter') in ('mode1-python-coupled-newton-v1', 'mode1-python-stagec-v1'):
             require(dc.get('status')=='PYTHON_ENV_PASS' and dc.get('input_sha256')==files[job['input']], 'Python environment verification required')
             require(all(dc.get('dependency_hashes',{}).get(d)==files[d] for d in job.get('dependency_files',[])), 'Python dependency source-hash mismatch')
-        elif is_c3mc and job.get('job_kind')=='DATACHECK_BOOTSTRAP':
+        elif is_bootstrap_dc:
             require(dc.get('status') in ('BOOTSTRAP_READY','PASS') and dc.get('input_sha256')==files[job['input']], 'Bootstrap datacheck input mismatch')
         elif is_c3mc and dc.get('status')=='PENDING_PREDECESSOR_DATACHECK' and job.get('depends_on'):
             require(dc.get('input_sha256')==files[job['input']], 'Pending solve input mismatch')

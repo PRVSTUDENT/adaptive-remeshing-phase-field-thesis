@@ -228,7 +228,9 @@ notification_send_email_once 'Package 49 authorization PREFLIGHT TEST' 'No PBS j
             continue
         require(Path(job['datacheck']).name == job['datacheck'], 'Unsafe datacheck filename')
         dat_file=RUN/job['datacheck']
-        if is_case3_mc and job.get('job_kind') == 'DATACHECK_BOOTSTRAP':
+        # R2 job-scoped bootstrap predicate (iter30 APPROVE): used ONLY at this branch.
+        is_bootstrap_dc = (job.get('job_kind') == 'DATACHECK_BOOTSTRAP' and payload.get('batch', {}).get('adapter') in ('mode1-case3-methodc-v1', 'mode1-case3-methodc-incr-u-v1', 'mode1-qualified-batch-v2') and not job.get('depends_on'))
+        if is_bootstrap_dc:
             require(job['input'] in facts, 'Unbound datacheck input')
             dc_rec = {'status':'BOOTSTRAP_READY','job_kind':'DATACHECK_BOOTSTRAP','input_sha256':facts[job['input']],'dat_sha256':None}
             if dat_file.is_file():
