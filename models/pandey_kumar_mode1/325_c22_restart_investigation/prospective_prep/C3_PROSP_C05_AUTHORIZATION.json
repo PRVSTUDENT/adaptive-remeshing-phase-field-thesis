@@ -1,0 +1,46 @@
+{
+  "batch_name": "M1_C3_PROSP_C05_DC_BATCH",
+  "campaign_id": "CASE3_PROSPECTIVE_VALIDATION",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_PROSPECTIVE_C05_DATACHECK_ONLY",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
+  "files": {
+    "PK_METHOD_C_CASE3_CYCLE5.inp": "586e4bf2aa527149bd4fa476848bde1c5b53bf3e9d0ddb811340668dec5ac3ec",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_C3_PROSP_C05_DC.pbs": "07753bd3f54cc8c50bb834fe635b95e35669946c359a73e3df563697af567e2c"
+  },
+  "jobs": [
+    {
+      "id": "C3_PROSP_C05_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "Prospective C05 datacheck ONLY on FRESH CAE receiver deck (1 CPU, 16 GB, 1 h). Detector DISABLED. Solve NOT authorized.",
+      "input": "PK_METHOD_C_CASE3_CYCLE5.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_C3_PROSP_C05_DC.pbs",
+      "datacheck": "C3_PROSP_C05_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_C3_PROSP_C05_DC.pbs\"",
+      "command_sha256": "ce51b8e2e8b82b2b4831f4f2c686a08962a9be1f67ff864d3f799ed0e50a78dd"
+    }
+  ],
+  "hypothesis": "Fresh-receiver C05 deck (586e4bf2) passes HPC datacheck.",
+  "acceptance": "ANALYSIS DATACHECK COMPLETE 0 errors, or documented blocker.",
+  "submission_authorized": true,
+  "datacheck_authorized": true,
+  "solve_authorized": false,
+  "activation": "Bound to transport-validated Decision A HND-C22R-C05PREP-20261215-001 (C3-PROSP-C05-DATACHECK-V1); indicator audit C05_INDICATOR_AUDIT.json resolves prep findings. Exactly 1 PBS.",
+  "review_correlation_id": "HND-C22R-C05PREP-20261215-001"
+}
