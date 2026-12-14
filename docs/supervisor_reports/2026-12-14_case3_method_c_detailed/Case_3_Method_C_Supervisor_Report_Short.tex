@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\definecolor{darkblue}{HTML}{1F4E79}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=18pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize Case 3 Method C --- short discussion report}
+\fancyhead[R]{\footnotesize 14 December 2026}
+\fancyfoot[C]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\qbox}[1]{\vspace{4pt}\colorbox{blue!7}{\parbox{0.97\textwidth}{\textbf{Question for guidance:} #1}}\vspace{2pt}}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Case 3 Method C: current issues and guidance needed}\\[3pt]
+{\small Short discussion report --- please read before our meeting. All pictures show the actual archived simulation results. A detailed technical report is available separately if needed.}
+\end{center}
+\vspace{2pt}
+
+\section*{1\quad What we are trying to achieve}
+Method C (\emph{incremental adaptive remeshing}) keeps the mesh fine only where the crack needs it, and transfers the complete state whenever the mesh changes:
+\begin{enumerate}
+\item Run the phase-field fracture simulation on the current mesh.
+\item Refine the mesh as the crack propagates.
+\item Transfer displacement, damage and material history to the new mesh.
+\item Re-establish equilibrium \textbf{without changing the applied displacement}.
+\item Continue the simulation on the refined mesh. Repeat.
+\end{enumerate}
+
+\begin{center}
+\centering
+\begin{minipage}[t]{0.42\textwidth}
+\centering\includegraphics[width=0.72\textwidth]{figures/short_geometry.pdf}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.54\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}[>=stealth,node distance=5mm,thick,font=\footnotesize]
+\node[draw,rounded corners,minimum width=52mm] (a) {1. Run simulation};
+\node[draw,rounded corners,minimum width=52mm,below=of a] (b) {2. Refine mesh near crack};
+\node[draw=red,rounded corners,minimum width=52mm,below=of b] (c) {3. Transfer state \textbf{-- Issue 1}};
+\node[draw=red,rounded corners,minimum width=52mm,below=of c] (d) {4. Re-equilibrate (same load) \textbf{-- Issue 2}};
+\node[draw=red,rounded corners,minimum width=52mm,below=of d] (e) {5. Continue loading \textbf{-- Issue 3}};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+\end{tikzpicture}
+
+\vspace{6pt}
+{\footnotesize The plate (65 $\times$ 120~mm) has an edge notch on the left, a large central hole, and two pin holes. The lower pin is fixed; the upper pin is pulled upward. The crack should start at the notch, curve to the central hole, then continue to the right boundary.}
+\end{minipage}
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 1: Specimen and loading (left; dots are mesh nodes) and the Method C loop with the three problem points in red (right).}}
+\end{center}
+
+Three issues currently block a fully validated Method C run. They occur at three different points of the loop. Numerical work is currently paused (on hold); this report only summarises what the archived results show and where we need your guidance. No new simulations are running.
+
+\section*{2\quad Issue 1: the first mesh transfer}
+When we first refined the mesh (4,671 $\to$ 6,825 elements, Figure~2), the reaction force appeared to drop by 11.33\% --- well outside our 5\% tolerance. This initially suggested the state transfer was faulty.
+
+\begin{center}
+\centering\includegraphics[width=0.62\textwidth]{figures/fig_issue1_meshes.pdf}
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 2: First mesh change. Left: original coarse mesh (4,671 elements). Right: first refined mesh (6,825 elements). Actual meshes from the historical run.}}
+\end{center}
+
+\textbf{What we found on closer inspection:} the 11.33\% compared forces at \emph{different} displacements. The old (donor) result was taken after loading further, at 0.05611~mm, while the new (receiver) result was measured at 0.050~mm. Comparing both at the same displacement (0.050~mm) gives a force reduction of only \textbf{4.26\%}, which \emph{satisfies} the 5\% criterion (Figure~3).
+
+\begin{center}
+\centering\includegraphics[width=0.84\textwidth]{figures/fig_issue1_curves.pdf}
+
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 3: Force--displacement curves for the first transfer. Blue: coarse mesh. Red: refined mesh. The square and cross at 0.050~mm are the correct like-for-like comparison (4.26\%); the star at 0.05611~mm is the mismatched point behind the apparent 11.33\%.}}
+\end{center}
+
+Later, with corrected offline transfer experiments (different, larger receiver meshes), the force differences improved further to 0.711\% and then 0.332\%. However, those experiments do not prove that the \emph{original} historical transfer was fully correct.
+
+\qbox{Is the corrected transfer demonstration sufficient, or should we repeat the original transition using the exact historical mesh and donor state?}
+
+
+\section*{3\quad Issue 2: crack almost complete, then force collapse at Cycle 22}
+This is the most important issue. The historical run performed 60 remeshing cycles. The crack reached the central hole, then continued rightwards. Figure~4 (below) shows the full force history; the collapse at Cycle~22 is marked.
+\begin{center}
+\centering\includegraphics[width=\textwidth]{figures/fig_cycle22_complete_rfu.pdf}
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 4: Reaction force versus applied displacement for every cycle (left), and a magnified view around Cycle~22 (right). At Cycle~21 the force is 0.457~kN; one cycle later it has collapsed to 0.036~kN at virtually the same displacement. The orange marker is a later diagnostic experiment, not part of the historical run.}}
+\end{center}
+
+\textbf{What the damage pictures show.} Figure~4 compares the actual damage at the end of Cycle~21 and during Cycle~22, on the identical mesh. Damage is plotted from 0 (intact, black) to 1 (fully cracked, bright). These are the actual element damage values from the archived simulation.
+\begin{enumerate}
+\item At the \textbf{end of Cycle~21}, the crack runs from the notch into the central hole and continues almost to the right boundary. Only a small, partially damaged ligament (bridge of material) remains near the right edge.
+\item During \textbf{Cycle~22}, that highly damaged region reaches the right boundary. The specimen is now effectively severed.
+\item The reaction force drops from 0.4574~kN to 0.0364~kN although the applied displacement barely changes (0.27179 $\to$ 0.27180~mm) and the mesh is unchanged.
+\item The damage increase in the historical Cycle~22 is concentrated at the right-edge bridge (Figure~6) --- exactly where final fracture would be expected.
+\end{enumerate}
+
+\begin{center}
+\centering\includegraphics[width=0.84\textwidth]{figures/short_c21_c22.pdf}
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 5: Actual damage (element-mean values) at the end of Cycle~21 (left) and during Cycle~22 (right). Bright yellow = fully cracked. In Cycle~21 a thin bridge near the right edge still connects the right part of the specimen; in Cycle~22 it has failed. Mesh unchanged; undeformed geometry.}}
+\end{center}
+\begin{center}
+\centering\includegraphics[width=0.56\textwidth]{figures/short_delta_hist.pdf}
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 6: Damage increase from Cycle~21 to Cycle~22 (historical run). Red means newly damaged. Almost nothing changes except one small spot where the last bridge breaks --- the picture expected for genuine final fracture.}}
+\end{center}
+
+\textbf{Why we are nevertheless unsure.} Restarting a simulation requires restoring the full prior state (displacement, damage and material history). We know this restoration is imperfect in our current setup. Later restart experiments (Figure~7, right) produced widespread extra damage almost everywhere --- clearly numerical. The historical Cycle~22 shows the opposite pattern: localised damage only (Figure~7, left). Both effects could therefore be present in the historical collapse: genuine final fracture of a near-critical ligament, possibly assisted by an imperfect restart.
+
+\emph{Note on the plotted damage:} the pictures show the actual element damage values stored by the simulation. The authentic nodal damage field was not saved in the archived results, so element values (which drive the stiffness) are shown instead.
+
+\begin{center}
+\centering\includegraphics[width=0.84\textwidth]{figures/short_hist_vs_s01.pdf}
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 7: Damage increase on the same scale. Left: historical Cycle~22 --- localised at the last bridge. Right: a later restart experiment --- damage grows almost everywhere, which is clearly a numerical artefact. The historical event does not look like the artefact.}}
+\end{center}
+
+\qbox{(1) Does the Cycle~21--22 evolution indicate physically reasonable complete crack propagation? (2) Could the force collapse be primarily final ligament failure rather than incorrect state transfer? (3) How should displacement, phase field and material history be correctly restored during a restart?}
+
+\newpage
+\section*{4\quad Issue 3: we cannot yet continue loading after a successful transfer}
+After correcting the transfer (Issue~1), we tested whether the simulation can continue to larger displacements. The corrected sequence is: successful transfer at 0.05000~mm, one successful forward step to 0.05025~mm --- then failure (Figure~8).
+
+\begin{center}
+\centering\includegraphics[width=0.84\textwidth]{figures/short_progression.pdf}
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 8: Corrected continuation attempt. Two steps succeed; smaller and larger next steps both fail the damage convergence check.}}
+\end{center}
+
+In simple terms: after each damage update, the mechanical balance can be restored, but the damage field itself does not settle to the required accuracy. We tried a smaller load step, fully sequential (staggered) iterations, an equilibrated starting guess, and a coupled solver. Figure~9 shows the damage residual for these attempts: the sequential attempts briefly approach the required threshold (dashed line) and then move away again; the coupled attempt stays far above it.
+
+\begin{center}
+\centering\includegraphics[width=0.84\textwidth]{figures/fig_residuals_issue3.pdf}
+\par\vspace{2pt}\centerline{\parbox{0.92\textwidth}{\centering\footnotesize\itshape Figure 9: Damage convergence during the continuation attempts (log scale; lower is better). Dashed line = required accuracy. Green: the one accepted step. Blue/brown: sequential attempts that approach but then deteriorate. Red: coupled attempt stuck far above the threshold. All recorded points are shown.}}
+\end{center}
+
+\textbf{Current status:} successful numerical transfer and one accepted forward increment have been demonstrated, but not sustained, physically qualified adaptive crack propagation.
+
+\qbox{What solver or history-update strategy would you recommend to overcome this continuation problem?}
+
+\section*{5\quad Current status and guidance needed}
+\par\vspace{2pt}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{3.1cm}p{6.2cm}p{5.2cm}}
+\textbf{Issue} & \textbf{What we discovered} & \textbf{Remaining question}\\
+\hline
+First mesh transfer & The apparent 11.33\% drop was a displacement mismatch; at equal displacement the drop is 4.26\% (passes). Corrected transfers reach 0.71\% / 0.33\%. & Is further qualification necessary?\\
+Cycle~22 & Crack almost complete at Cycle~21; last bridge fails in Cycle~22 with localised damage increase. Restart experiments show separate widespread numerical damage. & Physical fracture, restart effect, or both --- and how to restore the state correctly?\\
+Forward continuation & Transfer + one increment succeed; further loading fails the damage convergence check in all tested solvers. & Which solver / history-update strategy should we pursue?\\
+\end{tabular}
+}
+
+\textbf{Main question for this afternoon:}
+\begin{center}
+\large\bfseries Should we continue investigating these numerical issues,\\ or finalize Method C as a partial demonstration with clearly documented limitations for the master's thesis?
+\end{center}
+
+\vspace{2pt}
+{\small\emph{All figures reuse the archived simulation results of the detailed report (PDF~A). No new simulations were run for this short report. Numerical work remains on hold pending your guidance.}}
+\end{document}

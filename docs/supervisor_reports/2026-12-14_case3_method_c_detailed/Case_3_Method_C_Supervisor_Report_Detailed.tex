@@ -1,0 +1,349 @@
+﻿\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\definecolor{darkblue}{HTML}{1F4E79}
+\lstset{basicstyle=\footnotesize\ttfamily,breaklines=true,columns=fullflexible,
+  frame=single,rulecolor=\color{gray!50},backgroundcolor=\color{gray!6},xleftmargin=4pt,xrightmargin=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize Case 3 Method C supervisor report (detailed)}
+\fancyhead[R]{\footnotesize 14 December 2026}
+\fancyfoot[C]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\hypersetup{colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=darkblue}
+\title{\textbf{Case 3 Method C: Adaptive Remeshing with State Transfer}\\[4pt]
+\large Three unresolved issues --- evidence-based technical report for supervision discussion}
+\author{Master thesis project --- phase-field fracture with adaptive remeshing\\[2pt]
+\footnotesize Evidence snapshot: brief commit \texttt{b0e5f1656} / live HEAD \texttt{c0cce9212}\\[1pt]
+\footnotesize Campaign \textbf{HOLD\_AT\_V3} preserved; no new simulations in this report}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Executive summary}
+Method C is intended to solve a phase-field fracture problem \emph{incrementally}: solve on the current mesh, decide whether the mesh is adequate, generate a better mesh where needed, transfer the complete mechanical and fracture state to the new mesh, re-establish equilibrium at the same applied displacement, and only then continue loading. The scientific promise is a large crack-propagation simulation that stays affordable: fine elements only where the crack needs them, coarse elements elsewhere. The difficulty is that ``transferring the state'' is not a cosmetic operation. In a history-dependent phase-field model the state at a transferred load consists of (i) nodal displacements $\mathbf{u}$, (ii) the nodal phase field $d$ (damage), and (iii) committed history variables at every Gauss point that remember the largest tensile driving force ever reached. If any of these is reconstructed inconsistently, the restarted model is a \emph{different material state} at the same nominal displacement, and the reaction force will jump even if the mesh is perfect.
+
+Three issues block full validation of Method C on Case~3 (three-hole plate). \textbf{Issue~1} is the historical first-transfer assessment: the recorded $-11.33\%$ gate was a mixed-load comparison error (matched-load value $-4.26\%$, pass), and the remaining state-transfer qualification is the real open problem. \textbf{Issue~2} is a 92\% force collapse at Cycle~22 although the mesh did not change, in a regime where the remaining ligament is almost severed. \textbf{Issue~3} is that, after a corrected transfer restores equilibrium at fixed load, the next forward load increments fail the constrained phase-field residual.
+
+\begin{table}[h]
+\centering\small
+\caption{Status at a glance. ``Verified'' means recomputed or directly read from archived files for this report; ``historical observation'' means recorded by the original run without independent recomputation.}
+\begin{tabular}{p{4.6cm}p{3.2cm}p{6.6cm}}
+\toprule
+Claim & Status & Evidence / caveat\\
+\midrule
+Historical run 1425070 executed Cycles 0--60; recorded gates 20/60 passed & Superseded by re-audit & Full matched-load re-audit from original ODBs: \textbf{21 PASS, 1 FAIL (C22), 38 near-zero-force} (Sec.~5)\\
+Cycle-1 headline $-11.33\%$ & \textbf{Corrected} & Matched-load value $-4.26\%$ (inside $\pm5\%$); $-7.38$ points are donor-curve unloading\\
+Corrected T2 transfer at $0.050$~mm, force error $<1\%$ & Verified (archived JSON) & Offline Python re-equilibration, not an Abaqus run of the historical receiver\\
+One accepted forward increment (V3 at $0.05025$~mm) & Verified (archived JSON) & Constrained residuals pass; crack advance $0.0278$~mm is sub-element, not qualified propagation\\
+Complete physical fracture by Cycle~21/22 & \textbf{Completion during C22 hold} & Eastern connection completes at all thresholds 0.5--0.99 during the hold (localised bridge failure); restart contamination secondary, shares unquantifiable (Sec.~6.4)\\
+Method C fully validated & \textbf{No} & No qualified multi-cycle forward propagation after transfer yet\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What guidance is needed: (1) whether Cycle~22 should be read primarily as physical ligament failure, a restart defect, or a coupled effect; (2) which restoration route for authentic nodal damage and committed history is scientifically defensible inside the \emph{frozen} formulation; (3) whether an exact replay of historical Cycle~1 is necessary; (4) which constrained solver strategy should be pursued for the forward-continuation failure; and (5) whether the present partial demonstration, honestly documented, suffices for the thesis. No new numerical work is proposed or authorised here: the campaign remains on \textbf{HOLD at V3}, Method~A and the production UEL are frozen, and F100 repeats and later investigations remain unauthorised (R1/R2 are proposals only).
+
+\section{Case 3 benchmark definition}
+Case~3 is the Pandey--Kumar rectangular notched plate with three holes (Section~4.3 of the source paper), as implemented in deck \path{models/pandey_kumar_mode1/290_method_c_case3/PK_METHOD_C_CASE3_COARSE_JOB1.inp}. Figure~\ref{fig:geom} shows the geometry with the actual coarse-mesh nodes.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.72\textwidth]{figures/fig_geometry.pdf}
+\caption{Specimen geometry (65$\times$120~mm, thickness 1~mm) with nodes of the 4,671-element coarse mesh. Central hole centre $(36.5,51)$~mm, $r=10$~mm; pin holes $(20,20)$ and $(20,100)$~mm, $r=5$~mm; geometric edge notch from the left edge to tip $(10,70)$~mm (width 0.4~mm). Source: coarse deck node block (read-only parse). The notch is a geometric void; no damage is seeded initially.}
+\label{fig:geom}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Case 3 definition (from the production deck and frozen UEL ABI).}
+\begin{tabular}{p{4.2cm}p{10.4cm}}
+\toprule
+Item & Value\\
+\midrule
+Plate / thickness & $65\times120$~mm, $t=1$~mm, plane strain\\
+Holes & Central $(36.5,51)$, $r=10$~mm (void); pins $(20,20)$, $(20,100)$, $r=5$~mm (loaded/fixed)\\
+Initial notch & Edge slit, length $a=10$~mm, centreline $y=70$~mm, half-width 0.20~mm, tip $(10,70)$~mm; \emph{no} initial phase-field damage\\
+Loading & Lower pin fully fixed; upper-pin DOF1 fixed per node; RP 999999 at $(20,100)$: DOF1 fixed, DOF2 prescribed ($u_2$); upper-hole DOF2 tied to RP by 16 $\ast$EQUATION constraints (no $\ast$COUPLING/$\ast$MPC)\\
+Material (UEL PROPS) & $E=210$~kN/mm$^2$ (210~GPa), $\nu=0.30$, $G_c=0.00228$~kN/mm, $\ell_0=0.285$~mm, residual stiffness $k=10^{-7}$\\
+Elements & Layered $3\times$: phase UEL (DOF3), displacement UEL (DOF1/2), CPE visualizer companion. Coarse: 4,542 quads + 129 tris $=4{,}671$ physical elements, 4,812 nodes (+RP)\\
+Integration & UEL quad $2\times2$ Gauss; UEL tri 1-point centroid (weight 0.5); CPE layers use Abaqus defaults\\
+Steps in deck & Step-1 $\to u_2=0.0500$~mm; Step-2 $\to u_2=0.4125$~mm (default ramp; no amplitude block)\\
+Remesh target & $h_{\mathrm{ref}}=0.140$~mm near tip ($h/\ell_0\approx0.49$), background $h\approx2$~mm (generator); coarse-deck tip $h/\ell_0$ not recorded in deck\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Method naming.} \emph{Method A} is the frozen one-shot adaptive procedure: solve a coarse (pre-analysis) problem, build \emph{one} adapted mesh, then run the fracture simulation on that fixed adapted mesh. It is the validated reference path and is not modified here. For Case~3 the frozen F1859 Method-A run (\texttt{F1859\_J2\_C3}, job~1424426, 45,009 elements) and fixed-mesh reference (\texttt{F1859\_REF\_C3}, job~1424422, 12,110 elements) both stall at crack initiation ($u_2\approx0.056$~mm, Exit~1; Fig.~\ref{fig:methoda}) --- they agree with Method~C only up to peak onset and provide no post-peak severance reference, which is itself informative (Sec.~4). \emph{Method B} (same-mesh reconstruction / genuine continuation controls) is used in the project as a diagnostic stepping stone; no distinct standalone Method-B Case~3 reference solution is archived locally. \emph{Method C} is the incremental loop of Sec.~3. Throughout this report \emph{donor} = state/mesh before a transfer, \emph{receiver} = after; \emph{hold} = fixed-displacement re-equilibration step; \emph{restart} = reconstruction of a previous state in a new process/deck.
+
+\textbf{Governing model (summary; full definitions in Sec.~3.2).} Isotropic damage with degraded stress $\boldsymbol{\sigma}=g(d)\,\boldsymbol{\sigma}_0(\boldsymbol{\varepsilon})$, $g(d)=(1-d)^2+k$, a history field $\mathcal{H}=\max$ over time of the tensile elastic energy density $\psi^+$, irreversibility $ \dot d\ge 0$ enforced via a lower bound, and staggered (historical) or coupled (later diagnostics) solution of the displacement/phase system. The frozen production UEL is \path{f42_mixed_uel.for} (SHA-256 \texttt{CE8D5EDC\ldots AC DD6}, recorded in Package~304 manifest); the later same-state combined UEL used by the Package~312 diagnostics (DF936C9F\ldots) is a \emph{different} file and must not be conflated with it.
+
+\section{Method C: intended workflow and where it breaks}
+
+\subsection{Intended algorithm}
+\begin{enumerate}
+\item Solve the coupled problem on the current mesh at the current load.
+\item Extract damage (and, for the native variant, recovered von Mises stress error) and mark elements/regions needing refinement.
+\item Generate the adapted mesh.
+\item Rebuild the finite-element model (UEL elements + visualizer companion layer).
+\item Transfer nodal displacements $\mathbf{u}$ (DOF1/2).
+\item Transfer the nodal phase field $d$ (DOF3).
+\item Transfer Gauss-point history $\mathcal{H}$ (and any other committed state) to the new Gauss points.
+\item Re-impose boundary conditions/constraints exactly.
+\item Re-equilibrate at the \emph{same} prescribed displacement (\emph{hold}).
+\item Check acceptance: force continuity, mechanical residual, constrained phase residual, feasibility, irreversibility.
+\item Advance the load by one increment and repeat from step~1.
+\end{enumerate}
+Figure~\ref{fig:flow} locates the three issues: Issue~1 concerns the assessment of steps~5--9 at the first Cycle-1 transition (the recorded gate compared mismatched loads; the transfer itself passed at matched load, but full state qualification remains open), Issue~2 at steps~8--9 when the mesh is unchanged but the process/deck is restarted, and Issue~3 at steps~10--11 after a successful transfer.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=stealth,node distance=6mm,thick]
+\node[draw,rounded corners,minimum width=62mm] (a) {1. Solve on current mesh};
+\node[draw,rounded corners,minimum width=62mm,below=of a] (b) {2--3. Mark and generate adapted mesh};
+\node[draw=red,rounded corners,minimum width=62mm,below=of b] (c) {4. Rebuild model --- \textbf{Issue 1}};
+\node[draw=red,rounded corners,minimum width=62mm,below=of c] (d) {5--7. Transfer $u$, $d$, $\mathcal{H}$ --- \textbf{Issues 1/2}};
+\node[draw=red,rounded corners,minimum width=62mm,below=of d] (e) {8--9. BCs + hold re-equilibration --- \textbf{Issue 2}};
+\node[draw,rounded corners,minimum width=62mm,below=of e] (f) {10. Acceptance gates};
+\node[draw=red,rounded corners,minimum width=62mm,below=of f] (g) {11. Advance load --- \textbf{Issue 3}};
+\node[draw,rounded corners,minimum width=62mm,below=of g] (h) {12. Repeat 1--11};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+\draw[->] (e)--(f); \draw[->] (f)--(g); \draw[->] (g)--(h);
+\end{tikzpicture}
+\caption{Method C loop and failure locations. Issue~3 (red, bottom) occurs after gates in step~10 pass at fixed load but fail at the next load.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{What ``state'' actually means in this implementation}
+Four different objects are easily confused and were \emph{not} interchangeable in the archived data:
+\begin{itemize}
+\item \textbf{Nodal DOFs}: $u_1,u_2$ (displacement elements) and $d$ (phase elements). In the historical layered decks the phase DOF3 exists on the UEL phase layer, but the archived C21/C22 ODBs export nodal $U$ with dimension 2 only --- authentic nodal $d$ was never written to those ODBs.
+\item \textbf{Gauss-point (GP) phase field and SDV1}: the visualizer UMAT writes element-mean damage $d_{\mathrm{AVG}}$ (STATEV1/14) --- the quantity that actually drives mechanical degradation, $\mathrm{DEG}=(1-d_{\mathrm{AVG}})^2+k$. It is replicated at all GPs of an element (verified: within-element GP spread is zero in the C22H probe).
+\item \textbf{Trial vs committed history}: a COMMON-block pair $\mathcal{H}_{\mathrm{trial}}/\mathcal{H}_{\mathrm{committed}}$ with an end-of-increment commit gate. ODB SDV2/SDV16 expose only a \emph{trial} proxy; committed history is not observable in any archived ODB. SDV5--12 in the visualizer layer are never assigned (zeros there carry no meaning --- an early ``history zeroed'' claim was formally withdrawn in the archive).
+\item \textbf{Recovered/binned arrays}: e.g.\ the 2~mm-binned map in the original four-page brief and the GP-mean ``$d_{\mathrm{nodes}}$'' reconstruction. Both are post-processing constructs, \emph{not} authentic nodal DOF3.
+\end{itemize}
+This is why ``refine the mesh and copy the damage picture'' is insufficient: a consistent continuation needs the same $d$ \emph{and} the same committed $\mathcal{H}$ at the new GPs, the same nodal $u$ field, and exactly the same constraints --- otherwise the receiver starts from a different material state.
+
+\subsection{Governing equations and acceptance quantities}
+Degradation and stress (plane strain):
+\begin{equation}
+g(d)=(1-d)^2+k,\qquad \boldsymbol{\sigma}=g(d)\,\mathbb{C}_0:\boldsymbol{\varepsilon}(\mathbf{u}),\qquad
+C_{11}^0=\tfrac{E(1-\nu)}{(1+\nu)(1-2\nu)},\; C_{12}^0=\tfrac{E\nu}{(1+\nu)(1-2\nu)},\; C_{33}^0=\tfrac{E}{2(1+\nu)} .
+\end{equation}
+History field with Miehe-type split as coded (undegraded driving energy):
+\begin{equation}
+\psi^+=\tfrac12 C_{12}^0\langle\varepsilon_{11}+\varepsilon_{22}\rangle_+^2
++C_{33}^0\big(\varepsilon_{11}^2+\varepsilon_{22}^2+2\varepsilon_{12}^2\big),\qquad
+\mathcal{H}_n=\max\big(\mathcal{H}_{n-1},\psi^+_n\big)\ \text{per GP}.
+\end{equation}
+Mechanical equilibrium and residuals (free DOFs; prescribed-DOF reactions excluded):
+\begin{equation}
+\mathbf{R}_u(\mathbf{u},d)=\int_\Omega \mathbf{B}^{\top}\boldsymbol{\sigma}\,d\Omega,\qquad
+\|\mathbf{R}_u\|_\infty\le 10^{-10}\ \text{kN (target }10^{-12}\text{)}.
+\end{equation}
+Phase-field equation (AT2-type as coded), raw residual per GP/node:
+\begin{equation}
+R_d = G_c\ell_0\,\mathbf{B}^{\top}\nabla d \;+\; \frac{G_c}{\ell_0}\,d\,\mathbf{N} \;+\;2\mathcal{H}(d-1)\mathbf{N},
+\end{equation}
+with irreversibility lower bound $d\ge d_{\mathrm{lb}}$ (non-decreasing) and upper bound $d\le1$. The \emph{constrained} (KKT) phase residual uses the active-set multiplier $\lambda$:
+\begin{equation}
+\|\mathbf{R}_d+\lambda\|_\infty \le 10^{-6}\ \text{kN\,mm},\qquad
+\Phi=\mathbf{P}_{[\mathrm{lb},1]}(d+\lambda)-d\approx0,\qquad \text{feasibility}\le10^{-7}.
+\end{equation}
+Satisfying $\|\mathbf{R}_u\|$ alone is \emph{not} sufficient: a state can be mechanically equilibrated for a wrong (healed or over-damaged) $d$ field while violating $\|\mathbf{R}_d+\lambda\|$ or irreversibility. Force continuity at a transfer:
+\begin{equation}
+\Delta F\,[\%]=100\,\frac{F_{\mathrm{receiver}}-F_{\mathrm{donor}}}{|F_{\mathrm{donor}}|},\qquad |\Delta F|\le5\%,
+\end{equation}
+with $F=\mathrm{RF}2$ (sum of upper-hole $u_2$-reactions, equivalently the RP reaction). The \emph{signed} value shows direction; the gate uses its magnitude. When $F_{\mathrm{donor}}\to0$ (severed plate) this ratio becomes meaningless --- absolute-force qualifiers are then required (relevant to Cycles~23--60). Energies: $\psi_f=G_c\big(d^2/(2\ell_0)+\ell_0|\nabla d|^2/2\big)$, $\psi_e=\tfrac12\boldsymbol{\sigma}:\boldsymbol{\varepsilon}$; external work is only available as an endpoint trapezoidal estimate $W\approx\tfrac12(F_1+F_2)\Delta u_2$ in the diagnostics (not an exact integral).
+
+\section{Historical production run (job 1425070)}
+The historical Method-C campaign (61 PBS jobs, Cycles~0--60, 72,944~s wall) is archived as per-cycle metrics (\path{results/validation/cost_analysis_extended/case3_method_c_metrics.json}). Figure~\ref{fig:rfu} (cycle terminals) and Fig.~\ref{fig:gates} (recorded gates + element counts) summarise it. Key landmarks: peak reaction 4.332~kN at Cycle~0 ($u_2=0.0561$~mm, $d\ge0.5$ front near $(10.5,69.95)$); progressive element growth 4,671$\to$26,611; Cycle~22 collapse; Cycles~23--60 at $\mathrm{RF}2\approx0.0017$~kN with nominal $\sim+20\%$ gates on a near-zero force (absolute $\Delta\approx0.0003$~kN) --- a bookkeeping artefact of the relative gate, not 38 further physical events. Recorded verdict was 20/60 gates passed (Cycles~2--21). \textbf{Corrected verdict (14~Dec re-audit of the original ODBs, read-only): 21 matched-load PASS, 1 matched-load FAIL (Cycle~22 only), 38 near-zero-force transitions} (Fig.~\ref{fig:gatescorr}; audit table \path{tables/gate_audit_60cycle.csv}). Method for each gate cycle $k$: receiver Step-1-Hold terminal $(u_{\mathrm{hold}},F_{\mathrm{hold}})$ from cycle-$k$ ODB; donor force at the \emph{same} displacement from cycle-$(k{-}1)$ ODB frames (exact frame, linear interpolation between bracketing frames, or nearest frame when the hold displacement lies $\le5\times10^{-5}$~mm beyond the donor range --- each recorded per cycle in the CSV). Cycles~23--60 have $|F_{\mathrm{donor}}|<0.05$~kN: the relative gate is meaningless there (absolute $|\Delta F|\le0.00034$~kN); they are reported as near-zero-force, neither pass nor fail. Two cautions govern everything below: (i) a matched-load force pass establishes force continuity only --- not constrained phase equilibrium, irreversibility, or history preservation (Sec.~3.2); (ii) a separate local lineage (\path{290_method_c_case3/local_windows_full_run/}, Cycles~0--56 terminating near $u_2\approx0.35$~mm) exists and must not be substituted for the HPC 1425070 lineage.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.92\textwidth]{figures/fig_rfu_full.pdf}
+\caption{Cycle-terminal reaction vs terminal displacement, job 1425070 (61 cycles; terminals only --- within-cycle curves are not archived locally). Peak 4.331822~kN at $u_2=0.056095$~mm. The vertical drop at $u_2\approx0.2718$~mm is the Cycle~22 collapse. Frozen Method-A/fixed-mesh comparison: Fig.~\ref{fig:methoda}.}
+\label{fig:rfu}
+\end{figure}
+\begin{figure}[h]
+\centering\includegraphics[width=0.92\textwidth]{figures/fig_gates_elements.pdf}
+\caption{Top: recorded signed transfer gates $\Delta F$ (green band $\pm5\%$). Cycle~1 ($-11.33\%$) is a mixed-load comparison (matched-load $-4.26\%$, Sec.~5); Cycle~22 ($-92.03\%$) is genuine. Cycles~23--60 ($\sim+20\%$ at $\mathrm{RF}2\approx0.0017$~kN) are near-zero-force artefacts. Bottom: physical element count per cycle (26,611 from Cycle~21 onward).}
+\label{fig:gates}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.94\textwidth]{figures/fig_gates_corrected.pdf}
+\caption{Corrected 60-cycle audit (14~Dec, from original ODBs). Grey: recorded mixed-load gates. Green squares: matched-load PASS (21, incl.\ Cycle~1 at $-4.26\%$). Red $\times$: the sole matched-load FAIL (Cycle~22, $-92.03\%$). Purple triangles: near-zero-force transitions (38; donor force $<0.05$~kN, relative gate not applicable --- absolute $|\Delta F|\le0.00034$~kN). Per-cycle provenance (exact/interpolated/nearest donor frame) in \texttt{tables/gate\_audit\_60cycle.csv}.}
+\label{fig:gatescorr}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.88\textwidth]{figures/fig_methoda_overlay.pdf}
+\caption{Frozen references vs Method~C (job~1425070 terminals). Method~A \texttt{F1859\_J2\_C3} (45,009~el., job~1424426) and fixed reference \texttt{F1859\_REF\_C3} (12,110~el., job~1424422) agree with Method~C up to peak onset ($u_2\approx0.056$~mm) then stall (Exit~1, snap-back cutback) without severance. Only the incremental Method~C loop traverses to severance at $u_2=0.2719$~mm. Sources: committed \texttt{*\_rf\_u.csv} files (F1859 suite, Package~286).}
+\label{fig:methoda}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/fig_evolution_panels.pdf}
+\caption{Historical crack evolution (job~1425070), authentic element-mean SDV1 ($d_{\mathrm{AVG}}$) on the original connectivity, undeformed, common scale 0--1 ($>1$ saturates; raw maxima 1.003--1.008, unclipped in text). Terminal frame of each cycle's final step. The crack initiates at the notch tip (C0--C2), reaches the central hole by ~C12, then propagates east of the hole (C18--C21), completing the right-edge connection at C22. Each mesh differs until C21 (26,611~el.\ thereafter). Extraction: read-only remote ODB audit, 14~Dec (script \texttt{analyse\_audited\_cycles.py}).}
+\label{fig:evol}
+\end{figure}
+
+\section{Issue 1 --- Historical first-transfer assessment and remaining state-transfer qualification}
+\textbf{What we intended.} Carry the coarse-mesh equilibrium at $u_2=0.05611$~mm onto the first refined mesh at the same load and pass $|\Delta F|\le5\%$. \textbf{What was implemented.} The historical Cycle-1 receiver (6,825 elements; Fig.~\ref{fig:issue1}) was initialised with a single $\ast$INITIAL CONDITIONS, TYPE=SOLUTION card (20 values/element), \emph{no} nodal displacement/damage initial conditions, and its Step-1 hold was driven to $u_2=0.0500$~mm --- the donor's Step-1 target, not the donor's terminal step-2 displacement. \textbf{What we observed.} Donor terminal RF2 $=4.241979$~kN at $0.05611$~mm; receiver hold RF2 $=3.761434$~kN at $0.0500$~mm; recorded gate $-11.3283\%$ (fail).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.9\textwidth]{figures/fig_issue1_meshes.pdf}
+\caption{Historical Cycle-0 donor mesh (4,671 elements: 4,542 quads + 129 tris) and Cycle-1 receiver mesh (6,825 elements), plotted from the remote decks fetched into local custody (\texttt{case3\_cycle1\_exact\_replay\_prep/}). Grey = quads, red = tris. Receiver damage/hold fields are not available locally at frame level; no donor/receiver damage panels are invented here.}
+\label{fig:issue1}
+\end{figure}
+
+\textbf{Correction (14~Dec probe, read-only).} A guarded read-only probe of the remote ODBs proves the $-11.33\%$ is a \emph{mixed-load} comparison (Fig.~\ref{fig:issue1curves}). At matched $u_2=0.050$~mm the donor carries 3.928812~kN, so the true fixed-load historical error is $(3.761434-3.928812)/3.928812=-4.2603\%$ --- \emph{inside} $\pm5\%$. Decomposition with consistent denominators: donor-curve unloading $0.05611\to0.0500$~mm contributes $(3.928812-4.241979)/4.241979=-7.3826\%$; residual transfer/re-equilibration loss at matched load is $-4.2603\%$; combined mixed-load headline $(3.761434-4.241979)/4.241979=-11.3283\%$. Cycle~1 must therefore \textbf{not} be described as a confirmed fixed-load transfer failure. The original orchestrator hard-coded the donor reference to the Step-1 state ($0.0500$~mm / 3.928812~kN) while the donor process had continued into Step-2 to $0.05611$~mm --- a bookkeeping/load-level defect in the \emph{gate}, not (only) a mapping defect. \textbf{Why the pass does not close Issue~1.} Force continuity is one scalar. The historical receiver used SOLUTION-only initialisation with no nodal $u/d$ fields; no constrained phase residual, irreversibility audit, or committed-history lineage was archived for it. A $-4.26\%$ force match with an unqualified internal state does not establish coupled-equilibrium transfer --- the same lesson as Issue~3. Equally, $-4.26\%$ is close enough to the gate that the genuine mapping loss still deserves explanation. \textbf{What improved.} The corrected T2 transfer (seam-aware mapping, boundary checks, constrained re-equilibration) at $u_2=0.050$~mm maps $4{,}671\to23{,}126$ elements (23,047 nodes, 90,659 GPs, zero unresolved) with RF2 error $-0.711\%$ vs the matched-load donor reference, mechanical residual $5.26\times10^{-15}$~kN and phase stationarity $9.83\times10^{-7}$~kN\,mm; the subsequent F1852 refinement $23{,}126\to23{,}664$ gives $3.900880\to3.887928$~kN ($-0.332\%$, mech.\ $5.91\times10^{-15}$, phase $6.10\times10^{-7}$). T1 same-mesh reconstruction at the same matched load gives $-0.0888\%$ (mech.\ $4.13\times10^{-15}$, phase $8.74\times10^{-7}$). \textbf{What remains.} T2/F1852 use a different receiver mesh (23,126 vs historical 6,825) and the matched $0.050$~mm state rather than the $0.05611$~mm terminal; they demonstrate that corrected transfer \emph{can} work with full residuals, but they are not an exact replay of the historical transition and do not by themselves close Issue~1. Proposal R1 (matched-load replication + qualified transfer on the authentic 6,825 mesh) is described in Sec.~8 for supervisor direction; it requires fresh authorisation (not requested here).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.88\textwidth]{figures/fig_issue1_curves.pdf}
+\caption{Issue~1 decomposition from the original ODB frames (job~1425070). Donor coarse curve (4,671~el.) and receiver Cycle-1 curve (6,825~el.) with the three verified states marked. The recorded $-11.33\%$ compares the receiver hold at 0.05000~mm with the donor terminal at 0.05611~mm; the matched-load error at 0.05000~mm is $-4.26\%$ (pass). Dashed lines: $\pm5\%$ of the matched-load donor force.}
+\label{fig:issue1curves}
+\end{figure}
+
+\section{Issue 2 --- Cycle 22 collapse on an unchanged mesh}
+\subsection{Observed facts}
+Cycle~21 donor: $u_2=0.27179256$~mm, RF2 $=0.45737761$~kN (Step-2-Advance i=2, the final converged frame). Cycle~22 hold: $u_2=0.27180001$~mm, RF2 $=0.03644284$~kN ($-92.03\%$). The C21 and C22 decks have \emph{equal} node coordinates and connectivity (verified by full parse for this report: 26,566 nodal rows incl.\ RP; 26,000 quads + 611 tris in the physical layer, layered total 79,833) --- mesh interpolation is therefore excluded as the cause. The S01 reconstruction diagnostic at the exact donor displacement collapses further, to $0.00490881$~kN ($-98.93\%$); S01 is a \emph{later reconstruction attempt} (job~1428436), not the historical C22 result, and is never substituted for it below. Figure~\ref{fig:c22zoom} magnifies the collapse.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.92\textwidth]{figures/fig_cycle22_zoom.pdf}
+\caption{Cycles~17--25 terminals (blue) and cycle peaks/Step-1-hold forces (grey dashed). C21 terminal 0.457378~kN and C22 terminal 0.001665~kN (hold inc1: 0.036443~kN). Red $\times$: S01 diagnostic 0.00491~kN at the donor displacement --- a different experiment, shown only to prevent conflation.}
+\label{fig:c22zoom}
+\end{figure}
+
+\subsection{The two hypotheses}
+\textbf{Hypothesis A (physical fracture):} the specimen is at the point of complete severance; the last ligament fails during $\Delta u_2\approx7.5\times10^{-6}$~mm or by relaxation of a metastable state at fixed load. \textbf{Hypothesis B (restart inconsistency):} the new process fails to reconstruct nodal $u$, nodal $d$, or committed $\mathcal{H}$, artificially degrading stiffness. Both can contribute: a near-critical ligament is precisely where a small state error tips the system over.
+
+\subsection{Crack-completion investigation (new analysis of archived fields)}
+Using the authentic element-mean damage ($\mathrm{SDV}1=d_{\mathrm{AVG}}$, the degradation driver) on the verified-identical mesh, with edge-adjacency connectivity (Table~\ref{tab:conn}; Fig.~\ref{fig:damage}): at \textbf{end of C21} the notch-connected component reaches the central hole at every threshold $0.5$--$0.99$ (max centroid $x\approx38.0$~mm) but \emph{not} the right boundary; a second, eastern component touching the hole's east side extends to $x\approx65.0$~mm at threshold 0.5 (1434 elements, reaches the $x=65$ edge) but falls short at 0.9/0.95/0.99 (max $x$ 64.58/64.29/63.88~mm). The intervening ligament (hole east edge $x=46.5$ to right edge $x=65$, 18.5~mm wide) is therefore \emph{almost} severed at C21 end: only a thin, moderately damaged bridge remains at strict thresholds. At \textbf{C22H hold inc1} (historical restart) the eastern component reaches the right boundary at \emph{every} threshold including 0.99 (583/417/219 elements at 0.9/0.95/0.99), while the notch component is essentially unchanged (2108$\to$2107 elements at 0.5). The change is localised: 568 elements (2.1\%) increase by $\Delta d>0.05$ (218 by $>0.5$); the largest increases ($\Delta d\approx+0.97$--$+0.99$, $d_{\mathrm{C21}}\approx0.02\to d_{\mathrm{C22H}}\approx1.00$; independent ODB audit --- an earlier NPZ-only comparison missed the last edge elements) sit in the last $\sim$0.4~mm at the right edge $(x\approx64.6$--$64.9,y\approx50.2$--$53.4)$ (Fig.~\ref{fig:lig}), i.e.\ exactly in the residual bridge --- consistent with final ligament failure \emph{during} the hold, not with diffuse destruction (contrast S01, Sec.~6.3). Extrema are reported unclipped: C21 $d_{\mathrm{AVG}}\in[1.5\times10^{-7},1.0028]$ (284 elements $>1$ in the audit count); C22H $\in[1.5\times10^{-7},1.0060]$ (283 $>1$); no negative values. Healing beyond $10^{-7}$ affects most elements by tiny amounts ($\sim$19,500 elements, min $\Delta d=-0.045$; the earlier NPZ-only comparison gave 20,055 / $-0.061$ --- the audit supersedes it) --- itself a warning that the restart state is not a clean continuation. \textbf{Evolution context (independent audit, Fig.~\ref{fig:evol}):} the notch crack reaches the central hole by ~Cycle~12; the eastern front (at 0.99) stands at $x\approx54.0$~mm (C19) and $58.2$~mm (C20) before C21; Cycles~23--60 remain at the severed state (max $|\Delta d|$ vs C22 terminal 0.12 in one element, mean $2.3\times10^{-4}$; terminal RF2 $\approx0.0017$--$0.0020$~kN). The front advance $54\to58\to62$~mm over C19--C21 is progressive propagation, not an artefact appearing only at C22. Authentic nodal DOF3 does not exist in either ODB ($U$ dimension 2); all contours here are element-mean SDV1 on original connectivity, undeformed geometry, common 0--1 scale.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/fig_damage_c21_c22.pdf}
+\caption{Authentic element-mean damage (SDV1 $=d_{\mathrm{AVG}}$) on the original 26,611-element mesh, undeformed, common scale 0--1 (values $>1$ saturate yellow; extrema in text). Left: end of Cycle~21 --- crack from notch tip curving into the central hole, plus a near-complete eastern ligament band. Centre: historical Cycle~22 hold inc1 --- eastern band now reaches the right edge. Right: $\Delta d=\mathrm{C22H}-\mathrm{C21}$ (own scale clipped at $+0.35$ for readability; true maximum $+0.99$ in the right-edge bridge, audit values in \texttt{tables/audited\_evolution.json}; bulk $\approx0$, pale wake = small negative changes). Sources: \texttt{case3\_cycle21\_authenticated\_donor.npz}, \texttt{case3\_cycle22\_donor\_probe.npz} (Step-1-Hold inc1), cross-checked by the independent remote-ODB audit (14~Dec).}
+\label{fig:damage}
+\end{figure}
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/fig_ligament_zoom.pdf}
+\caption{Ligament detail $x\in[43,66]$, $y\in[36,66]$~mm. Left: C21 element-mean damage --- intense band from hole east edge toward the right boundary with a thin bright core at the edge. Right: $\Delta d$ --- near-zero change over most of the ligament, large positive change confined to the right-edge bridge. This localisation is the strongest field evidence for (at least partial) physical ligament failure during the historical hold.}
+\label{fig:lig}
+\end{figure}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Connectivity of $d_{\mathrm{AVG}}\ge$ threshold (edge adjacency; notch seed = elements within 1~mm of tip $(10,70)$). ``East'' = hole-touching component not containing the seed. Full table: \texttt{tables/crack\_completion\_summary.json}.}
+\begin{tabular}{lrrrrrl}
+\toprule
+State / thr. & active & components (top-2) & notch$\to$hole & east size & east$\to$right? & east max $x$ [mm]\\
+\midrule
+C21 / 0.50 & 3542 & 2108, 1434 & yes & 1434 & \textbf{yes} & 64.96\\
+C21 / 0.90 & 1716 & 1198, 518 & yes & 518 & no & 64.58\\
+C21 / 0.95 & 1426 & 1064, 362 & yes & 362 & no & 64.29\\
+C21 / 0.99 & 1088 & 906, 182 & yes & 182 & no & 63.88\\
+C22H / 0.50 & 3575 & 2107, 1468 & yes & 1468 & \textbf{yes} & 64.96\\
+C22H / 0.90 & 1782 & 1199, 583 & yes & 583 & \textbf{yes} & 64.96\\
+C22H / 0.95 & 1481 & 1064, 417 & yes & 417 & \textbf{yes} & 64.92\\
+C22H / 0.99 & 1125 & 906, 219 & yes & 219 & \textbf{yes} & 64.90\\
+\bottomrule
+\end{tabular}
+\label{tab:conn}
+\end{table}
+
+\subsection{Same-mesh diagnostic experiments}
+All factorial decks share the frozen CE8D UEL and SOLUTION-only initialisation (no nodal $u/d$ ICs; $\ast$TYPE=DISPLACEMENT was rejected by Abaqus~2023). V1 factors: A = history initialisation (0: zero $H$; 1: donor $H$ in SOLUTION slots), B = damage representation in slots, C = $u_2$ fidelity. V2: committed-$H$ init + exact $u_2$ common to all; factors = amplitude mode, damage source, triangle slot layout. V3: matched pair S01 (single increment) vs P20 (20-increment hold, $\Delta t=0.05$) from the V2-F111 state.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Cycle~22 same-mesh diagnostics (donor RF2 $=0.45737761$~kN at $u_2=0.27179256$~mm). All fail the $\pm5\%$ gate; none is the historical C22 run.}
+\begin{tabular}{p{2.0cm}p{4.3cm}p{2.6cm}p{2.6cm}p{3.2cm}}
+\toprule
+Experiment & Initialisation (plain language) & RF2 [kN] & $\Delta F$ & Outcome / lesson\\
+\midrule
+V1 A=0 (F000--F011) & Zero history in slots; damage slots filled & 0.736--0.740 & $\approx+61\%$ & Too stiff: zero-$H$ restart heals driving force (still FAIL)\\
+V1 A=1 (F100--F111; F100 = job~1428399) & Donor $H$ in SOLUTION slots & 0.00491--0.00492 & $-98.9\%$ & Collapse in all B/C combos; A main effect $-0.733$~kN\\
+V2 (all 8; F100 = job~1428428) & Committed donor $H$ + exact $u_2$ & 0.00491--0.00492 & $-98.9\%$ & H1/H3 effects $=0$; only damage source matters ($-1.5\times10^{-5}$~kN). F100 has now been consumed twice (V1+V2), both collapsed --- it must not be re-proposed as a new preflight\\
+S01 (1428436) & V2-F111 state, 1 increment & 0.00490881 & $-98.93\%$ & Diffuse destruction: mean $\Delta d_{\mathrm{AVG}}=+0.496$ (quad), $\Delta g$ mean $-0.537$\\
+P20 (1428434) & Same state, 20-inc hold & inc1 $=$ S01 & $-98.93\%$ & Inc2 diverges (DOF3 jump 1.11 @ node 20416); cutback below minimum; not completed\\
+Historical C22 & Production deck SOLUTION init, rounded hold $0.2718$ & 0.036443 (inc1) & $-92.03\%$ & Localised ligament failure pattern (Sec.~6.2); 11 incs / 61 iters\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+S01 forensics (vs donor): quad $\Delta d_{\mathrm{AVG}}$ mean $+0.4958$, range $[-0.0043,+0.8582]$, 544 healing elements (tri: $+0.4649$, 1 healing); 80.9\% of quads lose $>0.1$ degradation; $\max|\Delta u_2|=0.105$~mm. Trial-history tags (SDV2/16, corrected channel): 33.3\% of quad GPs reduced beyond $10^{-7}$ (min $-271.5$~kN/mm$^2$), triangles never reduced (ratchet rebuilt from receiver $\psi^+$ only). Committed history remains unobservable. Offline parity reconstructions bracket the problem: element-mean degradation parity reproduces the donor force to $6.5\times10^{-6}\%$ (authentic UEL semantics), whereas nodal-mean reconstruction gives $+128\%$ --- representation matters enormously, and no executed deck contained authentic nodal $d$.
+
+\subsection{UEL lifecycle findings (read-only source inspection)}
+Relevant to Hypothesis~B (frozen 290 UEL; excerpts in Appendix~B): (i) first-increment pinning --- while $\mathrm{KSTEP}=1\land\mathrm{KINC}\le1$ the phase call re-reads history from SVARS slots on \emph{every} call, so the donor-$H$ ratchet is overwritten by trial updates within inc1 (synthetically confirmed in the archive); (ii) conflicting SVARS(7) semantics --- triangle init reads $H_1$ from SVARS(7) while the triangle phase write stores $d_{\mathrm{AVG}}$ there, so the next inc-1 call reads damage as history (V1 A=1 tri cards additionally reused the quad 18-value layout); (iii) COMMON-block trial/committed persistence with an LOP=2 commit gate in the later combined UEL, and \texttt{abq\_restart\_supported=false} --- there is no supported Abaqus restart path that restores committed GP history. These are proven code behaviours; their quantitative share of the historical $-92\%$ is \emph{not} proven, because the historical pattern (localised, ligament-only $\Delta d$; RF2 collapse to 0.036~kN rather than 0.0049~kN) differs qualitatively from the diffuse factorial destruction.
+
+\subsection{Assessment}
+\textbf{Direct answers.} \emph{Before Cycle~22?} No --- not at strict thresholds and not load-bearing: at C21 end the eastern front stops $\sim$0.1--1.1~mm short at 0.9--0.99 (connected at 0.5) with RF2 still 0.457378~kN. \emph{After Cycle~22?} Yes, in the model's own fields: during the historical C22 hold inc1 the eastern connection completes at every threshold 0.5--0.99 via the localised right-edge bridge failure, RF2 falls to 0.036443~kN, and Cycles~23--60 remain frozen/severed. \emph{Proven beyond restart doubt?} No --- the exact physical/restart shares cannot be separated with archived fields (no authentic nodal $d$, no committed $\mathcal{H}$, no donor energies); the balance of field evidence favours physical completion during the hold with secondary restart contamination. \emph{Is the restart correction still necessary?} Yes, with a changed purpose: to demonstrate a reliable Method~C workflow (bit-faithful $u/d/\mathcal{H}$, zero healing), via a genuinely new mechanism (R2, Sec.~8) --- not an F100 repeat. Supporting detail: Hypothesis~B mechanisms are real in the factorial reconstructions and may have contributed in the historical hold (tiny widespread healing; SOLUTION-only init; inc-1 pinning hazard), but they predict the diffuse signature seen in S01, not the localised signature observed historically. This is Question~1 for the supervisor (Sec.~9).
+
+\section{Issue 3 --- nonlinear continuation after successful transfer}
+\textbf{Chronology.} (1) Corrected T2 transfer succeeds at fixed load (Sec.~5). (2) F1852 refinement succeeds at the same load ($-0.332\%$). (3) One forward increment to $u_2=0.05025$~mm (V3) is accepted: RF2 $=3.904847$~kN, mechanical residual $5.31\times10^{-15}$~kN, constrained phase residual $9.94\times10^{-7}$~kN\,mm, converged in 15 sweeps. (4) The next target $0.0505$~mm fails (best phase $\approx2.7\times10^{-6}$, terminal $2.37\times10^{-5}$, resource limit; front values from that nonconverged state are not evidence). (5) Even the first half-increment to $0.050375$~mm fails in all sampled configurations.
+
+\textbf{Mathematics in brief.} Mechanical equilibrium $\mathbf{R}_u=\mathbf{0}$ (Sec.~3.2) couples to the phase variational inequality: find $d\in[\mathrm{lb},1]$ with $\mathbf{R}_d+\lambda=\mathbf{0}$, $\Phi=\mathbf{P}(d+\lambda)-d=\mathbf{0}$, $\lambda$ the bound multiplier (sign-restricted by active set). $\mathcal{H}$ depends on $\mathbf{u}$ (through $\psi^+$) and $d$ viability depends on $\mathcal{H}$ --- hence \emph{staggered} (alternate $\mathbf{u}$/$d$ solves, history updated between) vs \emph{coupled} monolithic/trust-region strategies differ in whether the $K_{du}$ history-derivative block is active (it is suppressed if the maximised trial history is passed as its own floor --- an archived code-level finding).
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/fig_residuals_issue3.pdf}
+\caption{Archived residual histories for Issue~3 (all points; red dashed = gates: phase $10^{-6}$~kN\,mm, mechanical $10^{-10}$~kN). Green: V3 accepted trajectory (15 sweeps to $0.05025$~mm). Blue/brown: F02 (staggered, displacement-only predictor) and F04 (staggered, equilibrated predictor) toward $0.050375$~mm --- both dip to $\approx1.42\times10^{-6}$ around sweeps~20--21 then deteriorate; predictor equilibration does not rescue the staggered iteration. Red: F06 coupled trust-region --- stagnates near $10^{-4}$~kN\,mm. F02/F04/F06 histories run to 99--100 sweeps/iterations; points beyond the authorised 50-sweep envelope are observational only and are shown, not hidden. Predictor-gradient (sweep-0/1) points are likewise retained.}
+\label{fig:resid}
+\end{figure}
+
+\textbf{Named investigations.} \emph{F02} (staggered + displacement-only predictor, two half-increments): best phase $1.418\times10^{-6}$ @ sweep~21 (1.42$\times$ gate), ends $2.80\times10^{-5}$ --- nonconverged diagnostic only. \emph{F04} (staggered + equilibrated predictor): predictor mechanical residual $5.3\times10^{-15}$ but phase $5.93\times10^{-5}$ initially; best $1.418\times10^{-6}$ @ sweep~20, then $\times21$ deterioration --- equilibration of the predictor does not fix the staggered coupling. \emph{F06} (coupled trust-region): finite-difference directional check passes, yet iterates stagnate (iter~99: mech.\ $3.18\times10^{-5}$~kN, phase $3.84\times10^{-4}$~kN\,mm); it also exceeded its authorised iteration envelope (100/99 vs 50/50) --- a compliance rejection, preserved as such. \textbf{Interpretation.} The failure is a genuine constrained-nonlinear-solver difficulty at the irreversibility/active-set front, not a residual-recording artefact: mechanical equilibrium is repeatedly achieved while the coupled phase stationarity is not. No accepted state exists at $0.050375$ or $0.0505$~mm in the archive.
+
+\section{Current achievements and limitations}
+\textbf{Legitimately claimable.} (a) Mesh generation/adaptation machinery works at scale (4,671$\to$26,611 elements historically; multiple corrected receivers). (b) Fixed-load transfer \emph{can} be made force-continuous with constrained equilibrium: T2 ($-0.711\%$, both residuals pass) and F1852 ($-0.332\%$) at $u_2=0.050$~mm --- offline Python PDAS re-equilibrations on the transferred states, explicitly \emph{not} Abaqus runs of the historical decks. (c) One numerically accepted forward increment (V3) with full residual pass. \textbf{Not claimable.} Physically resolved crack propagation after transfer: the V3 front advance ($0.027792$~mm, $x:10.2594\to10.2872$~mm) is 32\% of the front-local element size ($\approx0.085963$~mm; global $h_{\min}=0.04386$~mm is a different measure) --- sub-centroid-resolution, classified NOT\_QUALIFIED/FORWARD\_EQUILIBRIUM\_ONLY in the archive. The $0.128\%$ energy/work gap is a trapezoidal \emph{estimate} (CONSISTENT\_ESTIMATE\_NOT\_PASS), not closure. Full cross-mesh committed-history lineage and multiple qualified adaptive transitions are not established. Method~C is therefore a \emph{partial demonstration with documented blockers}, not a validated complete adaptive fracture simulation. The campaign correctly remains on HOLD at V3.
+
+\section{Questions for the supervisor}
+\begin{enumerate}
+\item Is the Cycle~21/22 crack configuration (Sec.~6) consistent with complete physical fracture of the three-hole specimen, in your judgement?
+\item How should physical instability be distinguished from restart-induced degradation with the evidence that can realistically be archived (authentic nodal $d$? committed $\mathcal{H}$? frame-level $\Delta d$ localisation)?
+\item What is the recommended route to restore authentic nodal phase field and committed GP history inside the frozen UEL (supported initial-condition mechanism vs formulation change)?
+\item Is an exact replay of historical Cycle~1 at $0.05611$~mm / 6,825 elements necessary, given the matched-load correction ($-4.26\%$) and the corrected T2/F1852 demonstrations? (Implementation note: the recorded Cycle-1 gate must in any case be corrected to matched load in the thesis.)
+\item Which constrained strategy (active-set/PDAS treatment, consistent-history coupled Newton, history-update rule) do you advise for the $0.050375$~mm continuation failure?
+\item Is the present partial Method-C workflow --- successful corrected transfer + one accepted increment, with Issues~1--3 documented --- sufficient for the thesis scope?
+\item Should remaining effort prioritise numerical diagnosis (Cycle~22 mechanism, continuation solver) or thesis documentation and freeze?
+\end{enumerate}
+No numerical investigation is executed or requested as part of this report; items 1--7 are for discussion and direction under the existing HOLD.
+
+\subsection{Proposed next steps (for supervisor direction; not authorised)}
+Two bounded proposals follow from the corrected evidence. \textbf{R1 --- Cycle-1 exact replay (matched load, historical meshes):} cell (i) faithful historical-transfer replication at $u_2=0.050$~mm on the authentic 6,825-element receiver (expect $\approx-4.26\%$ if extraction is faithful --- validates the pipeline end-to-end), then cell (ii) qualified seam-aware transfer + committed GP history + constrained re-equilibration on the same mesh. Donor: full-field extraction from the remote coarse ODB Step-1 terminal frame ($u_2=0.0500000007$, RF2 $=3.928812$~kN) with step/frame/hash recorded; nodal DOF3 remains unavailable, so the offline assembler path (as in T1/T2) is preferred for the first cells. Success is measurable at matched load (RF2 within $\pm5\%$ of 3.928812~kN; mech.\ $\le10^{-10}$, phase $\le10^{-6}$, feasibility $\le10^{-7}$, zero healing). \textbf{R2 --- Cycle-22 new-mechanism restart:} one genuinely new initialisation mechanism addressing the confirmed inc-1 COMMON pinning + tri SVARS(7) conflict + absent nodal $u/d$ fields (candidates: nodal-field initial conditions by a mechanism Abaqus~2023 accepts --- the $\ast$TYPE=DISPLACEMENT variant was rejected in V2 and must be re-derived --- or UEL-external committed history). F100/F111 reruns are explicitly excluded (consumed and collapsed in V1/V2/S01/P20). Success: identical-mesh hold at $u_2=0.27179256$~mm with RF2 within $\pm5\%$ of 0.457378~kN and post-inc1 history non-zero (diff vs donor $H\approx0$). Both proposals require fresh Decision-A authorisation and an owner disposition superseding HOLD\_AT\_V3; neither is requested by this report. The V3 forward continuation beyond 0.05025~mm remains deferred.
+
+\appendix
+\section{Evidence inventory, missing items, and provenance}
+\textbf{Available locally (used here):} per-cycle metrics/gates Cycles~0--60; C21/C22 decks + ODBs (gitignored-bulky, present) with authenticated/probe NPZs (nodal $u$, element-mean SDV1, trial-history tags, reconstructed $d_{\mathrm{nodes}}$); remote Coarse/Cycle-1 decks + read-only ODB probe record; V1/V2 factorial results JSONs + DC evidence (solve ODBs remote-only); V3 S01/P20 forensic extracts (SDV/U/coords text, energy CSVs, .msg/.sta); T2/F1852/V3/V4/F02/F04/F06 JSONs; frozen UEL sources (290 CE8D; 304 DF936; 312 INCR\_U variant). \textbf{Now available via 14~Dec read-only remote audit (used here):} per-cycle RP histories for all Cycles~0--60 (\path{data/rp_history_all_cycles.json}); terminal/initial SDV1/SDV2/SDV16 + connectivity NPZs for Cycles 0,1,2,3,5,8,10,12,15,18,19,20,21,22,23,25,30,40,60 (\path{data/cycle*_audit.npz}); corrected gate audit (\path{tables/gate_audit_60cycle.csv}); evolution/connectivity audit (\path{tables/audited_evolution.json}); frozen Method-A/fixed reference curves F1859\_J2\_C3 / F1859\_REF\_C3 (Package~286 \texttt{*\_rf\_u.csv}). \textbf{Still missing (explicit gaps):} authentic nodal DOF3 at any endpoint (ODB $U$ dim=2; receiver DOF3 = MISSING in comparison CSV); committed GP history (any cycle; SDV2/16 = trial proxy only); historical donor energies (MISSING\_NOT\_RECOVERED); V1/V2 solve ODBs (incl.\ F100 jobs 1428399/1428428 --- RF2/PBS strings only); exact external-work integral (0.128\% trapezoidal estimate only). Every figure/table traces to the files above; scripts: \path{scripts/analyse_cycle22_crack.py}, \path{scripts/make_figures_tables.py}, \path{scripts/analyse_audited_cycles.py}, \path{scripts/audit_gates_and_freeze.py}, \path{scripts/make_evolution_figures.py}, \path{scripts/make_methoda_overlay.py}; remote extractors retained at \texttt{/scratchtemp/pr21vyci/audit\_cycle\_odbs.py} and \texttt{probe\_rp\_history.py}. Tables: \path{tables/*.csv}, \texttt{tables/crack\_completion\_summary.json}, \path{tables/factorial_results.json}, \path{tables/audited_evolution.json}, \path{tables/gate_audit_summary.json}. The previous four-page brief (\texttt{Case\_3\_Method\_C\_Supervisor\_Report\_Short.pdf}) is preserved unmodified; its 2~mm binned map is superseded here by authentic element-mean contours and is not reproduced as evidence.
+
+\textbf{Integrity checks.} No Abaqus/HPC jobs were launched for this report (0 PBS; cumulative accounting unchanged); Method~A, both UELs, material parameters and acceptance criteria are untouched; original simulation results were read only. Historical, corrected-diagnostic, and reconstruction sequences are labelled separately throughout, and S01/P20 values are never presented as the historical Cycle~22 result. Raw damage extrema exceed 1 slightly (max 1.0028/1.0060) and are reported, not clipped.
+
+\section{Frozen UEL excerpts (290 production file)}
+Source: \path{models/pandey_kumar_mode1/290_method_c_case3/f42_mixed_uel.for} (CE8D5EDC\ldots). Degradation driver uses element-mean damage:
+\begin{lstlisting}[caption={UEL L386 (quad mechanical degradation)}]
+SVARS(15) = (ONE - D_AVG)**2 + E_K
+\end{lstlisting}
+Visualizer UMAT writes \emph{trial} state only (hence SDV2/16 = trial-history proxy; SDV5--12 unassigned):
+\begin{lstlisting}[caption={UEL L893--903 (visualizer UMAT)}]
+IF (NSTATV .GE. 1)  STATEV(1)  = SV_PHASE_TRIAL(PHYSIDX)
+IF (NSTATV .GE. 2)  STATEV(2)  = SV_H_TRIAL(PHYSIDX, KPT_IDX)
+IF (NSTATV .GE. 14) STATEV(14) = SV_PHASE_TRIAL(PHYSIDX)
+IF (NSTATV .GE. 15) STATEV(15) = (1.D0 - SV_PHASE_TRIAL(PHYSIDX))**2 + 1.D-7
+IF (NSTATV .GE. 16) STATEV(16) = SV_H_TRIAL(PHYSIDX, KPT_IDX)
+\end{lstlisting}
+Quadrature (quad $2\times2$; tri 1-point) and property ABI are at L268--279, L676--686 and L15--21 respectively (summarised in Sec.~2). In the later combined UEL (Package~304), first-increment history is re-read from SVARS slots while $\mathrm{KSTEP}=1\land\mathrm{KINC}\le1$ (L1209--1242; quad H from SVARS(9..12), tri $H_1$ from SVARS(7)), the LOP=2 commit gate copies trial$\to$committed only after sweep/feasibility checks (L263--414), and the manifest declares \texttt{abq\_restart\_supported=false} --- the lifecycle hazards cited in Sec.~6.4. Full line-referenced audit: \path{forensics_v3/C22_HISTORY_CHANNEL_CORRECTION.json} and \path{HISTORY_STATE_SEMANTICS_AUDIT.json}.
+
+\end{document}
+

@@ -1,0 +1,223 @@
+{
+ "V1": {
+  "campaign": "CASE3_C22_FACTORIAL_V1",
+  "effects": {
+   "A_main_effect_kN": -0.7328,
+   "B_main_effect_kN": -0.0037,
+   "C_main_effect_kN": -2e-05,
+   "interpretation": "Factor A (committed-history initialization as operationalized: SOLUTION H slots filled with donor committed H vs zero) DOMINATES: A=1 collapses RF2 to ~0.0049 kN in all B/C combos (worse than historical 0.0364); A=0 retains load (~0.736-0.740 kN, +61% vs donor - still FAIL \u00c2\u00b15% but load-bearing). B and C effects are negligible (<0.5pp). NOTE: A operationalization may invert intended semantics (zero-init H lets UEL trial-history update rebuild; committed-H init may double-count/stale-lock damage). Decisive next step is history-state semantics audit (SVARS 5..8 vs 9..12 committed/trial roles + COMMON committed assertions), NOT blind factor tuning. No variant passes \u00c2\u00b15% RF gate; F000 baseline does NOT reproduce historical 0.0364 (setup differs: single hold step from SOLUTION init vs historical multi-cycle restart chain) - factorial measures relative factor effects under THIS controlled setup, historical replication remains separate."
+  },
+  "executed_by": "muse-ember-1.1 (Command Code), serial UEL 1 CPU via Invoke-Mode1Execution.ps1, frozen CE8D5EDC byte-identical all variants",
+  "factors": {
+   "A_history": "0=trial-H/zero committed init in SOLUTION cards, 1=committed H donor values",
+   "B_damage": "0=nodal GP-mean surrogate, 1=element-mean SDV authentic",
+   "C_displacement": "0=rounded 0.2718, 1=exact 0.27179256081581116"
+  },
+  "results_DAT_RF2": {
+   "F000": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "RF2_kN": 0.73953323,
+    "err_pct_vs_donor": 61.69,
+    "pbs": "1428395",
+    "sta": "COMPLETED SUCCESSFULLY 1 inc"
+   },
+   "F001": {
+    "A": 0,
+    "B": 0,
+    "C": 1,
+    "RF2_kN": 0.73951299,
+    "err_pct_vs_donor": 61.69,
+    "pbs": "1428396"
+   },
+   "F010": {
+    "A": 0,
+    "B": 1,
+    "C": 0,
+    "RF2_kN": 0.73587447,
+    "err_pct_vs_donor": 60.89,
+    "pbs": "1428397"
+   },
+   "F011": {
+    "A": 0,
+    "B": 1,
+    "C": 1,
+    "RF2_kN": 0.73585433,
+    "err_pct_vs_donor": 60.89,
+    "pbs": "1428398"
+   },
+   "F100": {
+    "A": 1,
+    "B": 0,
+    "C": 0,
+    "RF2_kN": 0.0049240473,
+    "err_pct_vs_donor": -98.92,
+    "pbs": "1428399"
+   },
+   "F101": {
+    "A": 1,
+    "B": 0,
+    "C": 1,
+    "RF2_kN": 0.0049239125,
+    "err_pct_vs_donor": -98.92,
+    "pbs": "1428400"
+   },
+   "F110": {
+    "A": 1,
+    "B": 1,
+    "C": 0,
+    "RF2_kN": 0.004908943,
+    "err_pct_vs_donor": -98.93,
+    "pbs": "1428401"
+   },
+   "F111": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "RF2_kN": 0.0049088086,
+    "err_pct_vs_donor": -98.93,
+    "pbs": "1428402"
+   }
+  },
+  "side_effects": "16 DC PBS (1428360-67, 1428369-76) + 8 SOLVE PBS (1428377-84 failed RESID placeholder, 1428395-402 completed) + 8 login DCs; all serial 1CPU/16GB; once-only accounting preserved in MODE1_EXECUTION_LEDGER; remote ODBs retained on cluster (not transferred)."
+ },
+ "V2": {
+  "authorized_by": "HND-V2READY-20261213174739 APPROVE/CONTINUE (8 DC + 8 SOLVE)",
+  "effects": {
+   "H1": 0.0,
+   "H2": -1.51e-05,
+   "H3": 0.0,
+   "interpretation": "ALL variants collapse to ~0.0049 kN (two discrete levels by H2 only, diff 1.5e-05 kN). Committed-H-in-SOLUTION-init (common to all V2) reproduces V1 A=1 collapse regardless of H1/H2/H3. Combined with V1 A=0 load-bearing (+61%), the dominant mechanism is the COMMON first-increment re-initialization from SVARS (UEL lines 248-262): when SOLUTION init slots carry donor H, phase HIST is pinned to donor H every iteration while mech ratchet is discarded at phase calls, and/or INITIAL nodal fields absent (corroborated by TYPE=DISPLACEMENT rejection forcing SOLUTION-only protocol). No variant passes \u00c2\u00b15%. Next decisive experiment must vary the COMMON init interaction itself: e.g. multi-increment hold (KINC>1 escapes re-init after inc1) or UEL-external history via *INITIAL CONDITIONS on mech elements. Historical C22 (11 increments, 61 iters) collapsed -92% - consistent with inc-1 pinning destroying committed history equilibrium chain."
+  },
+  "factors": {
+   "H1": "boundary amplitude mode (0=ramp, 1=CONST_HOLD step) - NOTE TYPE=DISPLACEMENT card rejected by Abaqus 2023, factor remapped to realizable amplitude mechanism",
+   "H2": "damage source (0=nodal-mean surrogate, 1=element-mean authentic)",
+   "H3": "tri slot layout (0=V1 quad-layout, 1=tri-correct)",
+   "common": "committed donor H in SOLUTION init slots all variants; exact donor U2; frozen CE8D"
+  },
+  "record": "FACTORIAL_V2_RESULTS",
+  "results_RF2_kN": {
+   "F000": {
+    "H1": 0,
+    "H2": 0,
+    "H3": 0,
+    "RF2": 0.0049239125,
+    "err_pct": -98.92,
+    "pbs_solve": "1428424"
+   },
+   "F001": {
+    "H1": 0,
+    "H2": 0,
+    "H3": 1,
+    "RF2": 0.0049239125,
+    "err_pct": -98.92,
+    "pbs_solve": "1428425"
+   },
+   "F010": {
+    "H1": 0,
+    "H2": 1,
+    "H3": 0,
+    "RF2": 0.0049088086,
+    "err_pct": -98.93,
+    "pbs_solve": "1428426"
+   },
+   "F011": {
+    "H1": 0,
+    "H2": 1,
+    "H3": 1,
+    "RF2": 0.0049088086,
+    "err_pct": -98.93,
+    "pbs_solve": "1428427"
+   },
+   "F100": {
+    "H1": 1,
+    "H2": 0,
+    "H3": 0,
+    "RF2": 0.0049239125,
+    "err_pct": -98.92,
+    "pbs_solve": "1428428"
+   },
+   "F101": {
+    "H1": 1,
+    "H2": 0,
+    "H3": 1,
+    "RF2": 0.0049239125,
+    "err_pct": -98.92,
+    "pbs_solve": "1428429"
+   },
+   "F110": {
+    "H1": 1,
+    "H2": 1,
+    "H3": 0,
+    "RF2": 0.0049088086,
+    "err_pct": -98.93,
+    "pbs_solve": "1428430"
+   },
+   "F111": {
+    "H1": 1,
+    "H2": 1,
+    "H3": 1,
+    "RF2": 0.0049088086,
+    "err_pct": -98.93,
+    "pbs_solve": "1428423"
+   }
+  },
+  "side_effects": "16 DC + 8 SOLVE PBS via wrapper (plus login DCs 8); serial 1CPU; once-only accounting in MODE1_EXECUTION_LEDGER; ODBs remote-only."
+ },
+ "V3": {
+  "accounting": "Exactly 4 PBS consumed (1428433-1428436), once per named job, sequential (gate concurrency=1 respected). Login-node DCs used only as preflight evidence (established V2 pattern), not as PBS substitutes. No retries. Historical V1/V2 overruns preserved (named_jobs backfill).",
+  "authority": "HND-C22-V3-EXEC-20261213-001 APPROVE (Decision A only)",
+  "campaign": "CASE3_C22_V3_MATCHED_INCREMENT_DIAGNOSTIC",
+  "donor": {
+   "RF2_kN": 0.4573776125907898,
+   "npz_sha256": "B48854FAE664B81FB9FC1EB9FC1EB9FA867BAFF310C546DE0F9609AB60244B06F40EE6",
+   "u2_mm": 0.27179256081581116
+  },
+  "executor_model": "muse-ember-1.1",
+  "gates": {
+   "energy": "FAIL signature E_fr 4.546 vs E_el 0.0007",
+   "feasibility_donor_note": "donor d_nodes max 1.00127 exceeds 1e-7 tolerance; preserved transparently, not clipped",
+   "force_pm5pct": "FAIL both (S01 terminal, P20 inc1)",
+   "phase_residual": "MISSING_NOT_PASS (not independently extracted)"
+  },
+  "jobs": [
+   {
+    "id": "M1_C22V3_P20_DC",
+    "outcome": "PASS banner COMPLETE, 6 warnings, 0 errors, rc0, wall 14.0s",
+    "pbs": "1428433.mmaster02",
+    "reservation": "RES-M1C3-N2-A3DF0B12F9BF-M1_C22V3_P20_DC"
+   },
+   {
+    "accepted_increments": 1,
+    "id": "M1_C22V3_P20",
+    "inc1_E_el_kNmm": 0.00066708876,
+    "inc1_E_fr_kNmm": 4.5459388,
+    "inc1_RF2_kN": 0.0049088086,
+    "inc1_err_pct": -98.9268,
+    "outcome": "SOLVER_FAILURE (Case 6): Exit_status=1, inc1 converged (2 iters), inc2 attempt1U diverged (DOF3 jumps 1.11 @ node 20416 repeated), cutback below fixed minimum 0.05, ANALYSIS NOT COMPLETED. Preserved, no retry.",
+    "pbs": "1428434.mmaster02"
+   },
+   {
+    "id": "M1_C22V3_S01_DC",
+    "outcome": "PASS banner COMPLETE, 0 errors",
+    "pbs": "1428435.mmaster02",
+    "reservation": "RES-M1C3-N2-2A2141E34894-M1_C22V3_S01_DC"
+   },
+   {
+    "E_el_kNmm": 0.00066708876,
+    "E_fr_kNmm": 4.5459388,
+    "RF2_kN": 0.0049088086,
+    "err_pct": -98.9268,
+    "id": "M1_C22V3_S01",
+    "outcome": "COMPLETED SUCCESSFULLY Exit 0, 1 inc, 2 iters",
+    "pbs": "1428436.mmaster02"
+   }
+  ],
+  "master_goal_status": "OPEN",
+  "matched_pair_finding": "S01 terminal state and P20 increment-1 state are numerically identical (RF2 0.0049088086 kN; E_el 6.6708876e-04; E_fr 4.5459388) to all printed digits. Subdivision does not alter increment 1 (expected: KINC=1 pinning identical). P20 increment 2 then fails to converge under fixed-increment control (min=max=0.05 forbids cutback recovery), so no inc>=2 equilibrium exists to test recovery. Classification per EXEC reply: Case 6 SOLVER_FAILURE_OR_INCOMPLETE_DIAGNOSTIC for P20; S01 collapse is the known -98.93% failure (all gates FAIL on force; energy explosion signature present). Combined: multi-increment escape under STRICT fixed increments is insufficient/incomplete \u00e2\u20ac\u201d it does not restore force continuity, and inc-2 continuation from the collapsed inc-1 state is unstable. This does NOT prove pinning irrelevant (inc-1 irreversible fracture may preclude recovery), nor does it qualify any configuration (Decision B not requested).",
+  "record": "FACTORIAL_V3_RESULTS",
+  "remote_attempts": "/scratchtemp/pr21vyci/runs/mode1_324_c22_factorial_v3/attempts/{v3fact_p20_dc_1428433,v3fact_p20_solve_1428434,v3fact_s01_dc_1428435,v3fact_s01_solve_1428436}.mmaster02 (ODBs remote-only)",
+  "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+ }
+}
