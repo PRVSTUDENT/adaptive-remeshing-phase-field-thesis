@@ -1,0 +1,34 @@
+{
+  "record": "C3_DET2_TRANSACTION_RECONCILIATION",
+  "executor_model": "muse-ember-1.1",
+  "operation": "Bounded offline reconciliation per user-pasted duplicate-handoff review (iteration 16 duplicate notice)",
+  "original_transaction": {
+    "correlation_id": "HND-C22R-DET2PREP-20261214-001",
+    "iteration": 16,
+    "publisher_outcome": "BRIDGE_RESPONSE_CORRELATION_MISMATCH (fail-closed; lock released)",
+    "response_delivered": "YES - full inner JSON APPROVE (37,348 bytes) delivered WITHOUT outer clipboard wrapper, hence publisher validation correctly rejected transport form",
+    "response_sha256": "AAFE727CEA38A599D2BDE4A4B749769196D93A819A849CA8CD6DE13C90CE18A3",
+    "preservation": "Archived-aside hash-verified at ChatGPTBridge/bridge_response.ready.consumed-20261214_mismatch_HND-C22R-DET2PREP-20261214-001 (never edited)",
+    "authorization_content": "CONDITIONAL_SCIENTIFIC_APPROVAL C3-DET2-DATACHECK-V1: exactly 1 PBS datacheck of exact HPC C2 deck (prefix 01621C3F), 1CPU/16GB/1h serial, 0 solves/retries; execution_authorized_immediately=false pending owner disposition + registration gates"
+  },
+  "second_transaction": {
+    "correlation_id": "HND-C22R-DET2PREP2-20261214-001",
+    "publisher_outcome": "BRIDGE_RESPONSE_CORRELATION_MISMATCH",
+    "response_delivered": "Outer wrapper only: status=ERROR, error=RESPONSE_WATCH_CANCELLED, response_chars=0, handoff_id references FIRST transaction (330 bytes, sha256 45D6AF48...)",
+    "preservation": "Archived-aside hash-verified; NO second scientific approval was created by the duplicate publish"
+  },
+  "duplicate_review": {
+    "source": "User-pasted JSON (unwrapped inner form; treated as reviewer notice, not transport-validated authorization)",
+    "decision": "INSUFFICIENT_EVIDENCE / WAIT / NO_NEW_EXECUTION_AUTHORIZATION",
+    "effect": "Correctly prevents double-counting; original conditional approval lifecycle continues (not superseded, not reissued, not accumulated)"
+  },
+  "execution_accounting_verified": {
+    "hpc_job_ledger_det2_entries": 0,
+    "det2_datacheck_registered_or_executed": false,
+    "campaign_pbs_total": 4,
+    "duplicate_submission_risk": "NONE realized - zero DET-2 submissions exist"
+  },
+  "lifecycle_continuation": "Proceed ONLY under original C3-DET2-DATACHECK-V1 conditional approval: satisfy remaining gates (full deck hash 01621C3F... verified locally+remotely at download; CE8D frozen; RIKS card audit in semantic diff; wrapper datacheck-only; licence/queue via technical preflight; owner disposition via validated-reply chain) and register+execute exactly ONE datacheck. No DET-2 solve, no DET-3, no retries.",
+  "resources_this_reconciliation": {"pbs": 0, "datachecks": 0, "solves": 0},
+  "master_goal_status": "OPEN"
+}
