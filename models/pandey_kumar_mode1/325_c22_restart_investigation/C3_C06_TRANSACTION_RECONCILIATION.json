@@ -1,0 +1,26 @@
+{
+  "record": "C3-PROSP-C06-TRANSACTION-RECONCILIATION-V1",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-15",
+  "transactions": [
+    {"id": "HND-C22R-C06PREP-20261215-001", "outcome": "Bridge locked by parallel FACT session transaction (fail-closed, correct). No request consumed, no response produced.", "consumption": "NONE"},
+    {"id": "HND-C22R-C06PREP2-20261215-001", "outcome": "Response delivered as UTF-16LE outer wrapper (status OK, 10,330 chars) + fenced inner APPROVE (iteration 34, conditional C3-PROSP-C06-DATACHECK-V1 only). Publisher rejected on transport form (INVALID_TRANSPORT_JSON / correlation mismatch on late binding). Response archived-aside hash-verified 31AD8CF7... (bridge_response.ready.consumed-20261215_stale_PREP2_utf16le), contents parsed read-only: inner decision APPROVE verified.", "consumption": "AUTHORIZATION GENERATED, NEVER EXECUTED"},
+    {"id": "HND-C22R-C06PREP3-20261215-001", "outcome": "Publisher received the stale PREP2 response (correlation mismatch, fail-closed). No new response consumed.", "consumption": "NONE"},
+    {"id": "HND-C22R-C06PREP4-20261215-001", "outcome": "Transport-validated RESULT_OK; decision INSUFFICIENT_EVIDENCE solely on transaction-integrity grounds (requested this reconciliation). No execution authorized by PREP4.", "consumption": "NONE (no new authorization created)"}
+  ],
+  "execution_accounting_verified": {
+    "hpc_attempts_dir_listing": "c02_dc, c02_solve, c03_dc, c03_solve, c04_dc, c04_solve, c05_dc, c05_solve - NO c06 attempt exists",
+    "qstat_c06": "empty (no queued/running/finished C06 job)",
+    "job_ledger_c06_entries": 0,
+    "campaign_pbs_total": 17,
+    "duplicate_submission_risk": "NONE realized"
+  },
+  "disposition": {
+    "original_approval": "C3-PROSP-C06-DATACHECK-V1 conditional APPROVE (PREP2 inner, verified by read-only parse of archived response)",
+    "status": "UNCONSUMED",
+    "reason_not_executed": "Transport-form defect (UTF-16LE clipboard delivery + late/stale binding) prevented publisher validation; executor correctly performed zero submissions without validated authorization",
+    "continuation": "Execute exactly ONE C06 datacheck under the ORIGINAL approval (deck cd943a43 unmodified, detector disabled), referencing this reconciliation. No new authorization accumulation."
+  },
+  "resources_this_reconciliation": {"pbs": 0, "datachecks": 0, "solves": 0},
+  "master_goal_status": "OPEN"
+}
