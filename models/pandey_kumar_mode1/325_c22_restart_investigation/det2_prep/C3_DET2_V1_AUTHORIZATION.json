@@ -1,0 +1,46 @@
+{
+  "batch_name": "M1_C3_DET2_V1_DC_BATCH",
+  "campaign_id": "CASE3_DET2_HPC_C2_REPLAY",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DET2_DATACHECK_ONLY",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_det2",
+  "files": {
+    "PK_METHOD_C_CASE3_CYCLE2.inp": "01621c3ffb454d1ef7fb1271fceb92d318b0a2788bd2d52844f77e1d7750f963",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_C3_DET2_V1_DC.pbs": "f1bfb2175929444e9f40f36fc96a0981cc4c1161b8d3ebb676107eb17ac03623"
+  },
+  "jobs": [
+    {
+      "id": "C3_DET2_V1_DC",
+      "job_kind": "DATACHECK_BOOTSTRAP",
+      "purpose": "DET-2 datacheck ONLY: exact historical HPC Cycle-2 deck (RIKS) on HPC (1 CPU, 16 GB, 1 h). Full solve NOT authorized.",
+      "input": "PK_METHOD_C_CASE3_CYCLE2.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_C3_DET2_V1_DC.pbs",
+      "datacheck": "C3_DET2_V1_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 1,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_det2/submit_C3_DET2_V1_DC.pbs\"",
+      "command_sha256": "e63541dcc0d9b464d5d2064fc950428e62b5a243a127c7908909453766e87939"
+    }
+  ],
+  "hypothesis": "DET-2 datacheck passes on exact historical HPC C2 deck (01621C3F), establishing RIKS-config compatibility baseline for separately authorized replay.",
+  "acceptance": "ANALYSIS DATACHECK COMPLETE 0 errors, or documented blocker. Compatibility only.",
+  "submission_authorized": true,
+  "datacheck_authorized": true,
+  "solve_authorized": false,
+  "activation": "Bound to ORIGINAL conditional approval HND-C22R-DET2PREP-20261214-001 (C3-DET2-DATACHECK-V1) as reconciled in C3_DET2_TRANSACTION_RECONCILIATION.json. Exactly 1 PBS; duplicate publish created no second authorization. Owner disposition via validated-reply chain.",
+  "review_correlation_id": "HND-C22R-DET2PREP-20261214-001"
+}
