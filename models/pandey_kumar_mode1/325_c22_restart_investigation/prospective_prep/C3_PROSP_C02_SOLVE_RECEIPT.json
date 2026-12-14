@@ -1,0 +1,28 @@
+{
+  "record": "C3-PROSPECTIVE-C02-FORWARD-SOLVE_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT (corrected SM, authentic solver records)",
+  "authorization": "Transport-validated Decision A HND-C22R-PROSPDC-20261214-001 (C3-PROSP-C02-FORWARD-SOLVE-V1). Consumed once; wrapper post-submit notification error noted (job accepted 1428628, preserved, no resubmit).",
+  "pbs_job_id": "1428628.mmaster02",
+  "deck_sha256": "D524F2BF695AD15FCB71362DC11A8EC16E8EEA9873900F5AB8360F0A6F2895D5",
+  "outcome": {
+    "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "terminal": "Step-2 inc483, LPF=1.00; terminal .dat RF2=3.0287353 kN @ u2=0.070009395 mm",
+    "sm_classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT (483 accepted Step-2 increments beyond donor; arc progress 1.0; u progress +0.00999mm)",
+    "detector": "OBSERVATION-ONLY: no completion candidate at C2 (expected; severance far downstream)"
+  },
+  "comparisons": {
+    "sta_vs_det2": "525/525 records identical (regenerated deck numerically equivalent to historical HPC C2)",
+    "sta_vs_det1": "DET-1 STATIC died inc12 on local deck; prospective RIKS deck completes - corrected workflow reproduces the qualified transition"
+  },
+  "evidence_files_local": {
+    "sta_sha256": "93DFB04A5C70456386547132793EE5D366C8982403BAD9CC826FDDB418B8DAEF",
+    "msg_sha256": "5303DC4DC33A01232A1D1D373354F272F1A0B13569B05C65F316E1642B459E60",
+    "dat_sha256": "40181D2B29326DD5184C17913426E2FEDC88DF25483D078784B558A049E8FB21",
+    "exec_record_sha256": "910331CC7BA0E0669EFD08D033C21979C23F5CA2EB5103A905015E4DA8E31EB5",
+    "stdout_sha256": "DA6045560204E4A5249DD4D4A8890CF619CC29D34D839F16AE53B51EFE26DABD"
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c02_solve_1428628.mmaster02/",
+  "accounting": {"pbs_consumed_this_operation": 1, "full_solves": 1, "retries": 0, "campaign_pbs_total": 11},
+  "next": "Prospective cycle 2-of-3 (C03 generation from this accepted terminal state) under separate authorization; fresh CAE mesh generation still deferred (recorded limitation)."
+}
