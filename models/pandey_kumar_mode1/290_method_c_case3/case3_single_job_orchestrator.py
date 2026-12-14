@@ -1622,6 +1622,32 @@ class Case3SingleJobOrchestrator(object):
                         else:
                             terminal_u2 = hold_u2 + float(step_time) * self.load_increment_mm
 
+            # --- CANDIDATE corrected RF pipeline (freeze V2, additive) ---
+            # Legacy fields above preserved verbatim (disabled-path behavior
+            # unchanged). Corrected schema-v2 fields are ADDITIVE: validity-
+            # triggered recovery replaces the sign-gated fallback for candidate
+            # consumers; MISSING never silently becomes the stale donor value.
+            _rf_corr = {"terminal_rf2_kN": None, "rf_valid": False, "rf_status": "UNAVAILABLE"}
+            try:
+                from rf_pipeline import extract_rf_corrected as _extract_rf_corrected
+                _dat_lines = None
+                _dat_path = os.path.join(self.run_dir, job_name + ".dat")
+                if os.path.isfile(_dat_path):
+                    with open(_dat_path, "r", errors="replace") as _f:
+                        _dat_lines = _f.readlines()
+                _exp = {"job": job_name}
+                _corr = _extract_rf_corrected(
+                    state, dat_lines=_dat_lines, expected=_exp,
+                    stale_prev=getattr(self, "current_rf2", None))
+                _rf_corr = {"terminal_rf2_kN": _corr["terminal_rf2_kN"],
+                            "rf_valid": _corr["rf_valid"], "rf_status": _corr["status"],
+                            "rf_provenance": _corr["provenance"],
+                            "rf_recovered": _corr["recovered"],
+                            "rf_schema_version": _corr["schema_version"]}
+            except Exception as _e:
+                _rf_corr = {"terminal_rf2_kN": None, "rf_valid": False,
+                            "rf_status": "UNAVAILABLE", "rf_error": str(_e)}
+
             return {
                 "u_nodal": u_nodal,
                 "d_nodal": d_nodal,
@@ -1635,7 +1661,13 @@ class Case3SingleJobOrchestrator(object):
                 "terminal_rf2": terminal_rf2,
                 "step1_rf2": step1_rf2,
                 "e_frac": e_frac,
-                "terminal_u2": round(float(terminal_u2), 4) if terminal_u2 is not None else None
+                "terminal_u2": round(float(terminal_u2), 4) if terminal_u2 is not None else None,
+                "terminal_rf2_kN": _rf_corr["terminal_rf2_kN"],
+                "rf_valid": _rf_corr["rf_valid"],
+                "rf_status": _rf_corr["rf_status"],
+                "rf_provenance": _rf_corr.get("rf_provenance"),
+                "rf_recovered": _rf_corr.get("rf_recovered"),
+                "rf_schema_version": _rf_corr.get("rf_schema_version"),
             }
 
         # 2. If ODB exists, perform extraction
@@ -1871,13 +1903,20 @@ class Case3SingleJobOrchestrator(object):
             # instantiated/enabled this block is a no-op and production behavior
             # is unchanged. When enabled in future (post-review), COMPLETE here
             # stops BEFORE any mesh generation/transfer/submission below.
+            # Corrected-RF preference: when the integrated extractor supplied a
+            # schema-v2 record, candidate evaluation consumes IT (validity +
+            # authentic value), never the legacy fields. provenance_ok follows
+            # rf_valid so invalid RF yields INDETERMINATE, not silent progress.
+            _corr_rf = getattr(self, "_candidate_terminal_rf2_kN", None)
+            _corr_valid = getattr(self, "_candidate_rf_valid", None)
             _cand_state = {
                 "step": getattr(self, "_candidate_step", None),
                 "increment": cycle_idx,
-                "rf2": getattr(self, "current_rf2", None),
-                "accepted": True,
+                "rf2": _corr_rf if _corr_valid is not None else getattr(self, "current_rf2", None),
+                "accepted": True if _corr_valid is None else bool(_corr_valid),
                 "topology_verified": getattr(self, "_candidate_topology_verified", None),
-                "provenance_ok": getattr(self, "_candidate_provenance_ok", False),
+                "provenance_ok": (getattr(self, "_candidate_provenance_ok", False)
+                                  if _corr_valid is None else bool(_corr_valid)),
                 "transfer_collapsed": getattr(self, "_candidate_transfer_collapsed", False),
             }
             _cand_cls, _cand_reason = self.check_completion_candidate_v1(_cand_state)
