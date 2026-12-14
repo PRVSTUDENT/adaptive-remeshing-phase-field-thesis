@@ -1,0 +1,28 @@
+{
+  "record": "BRIDGE_RECOVERY_DIAGNOSIS_V1_READONLY",
+  "executor_model": "muse-ember-1.1",
+  "date": "2026-12-14",
+  "instruction_basis": "Unvalidated inner reply HND-C22R-RESULTS-20261214-001 (APPROVE datacheck-conditional, WAIT) pasted by owner - executed ONLY its permitted read-only diagnostics + WAIT. No datacheck executed (transport invalid + conditions unmet).",
+  "server_component_identified": {
+    "directbridgekit_server": "C:/Users/pruth/OpenClawPAD/DirectBridgeKit/local_bridge_server.py (12,917 bytes) + Start-DirectBridge.ps1 (py -3 ... --bridge-dir ChatGPTBridge --port 8765 default). Endpoints: GET /health, GET /next?client_id=..., POST /response. Last exercised 2026-11-01 (server.stdout.log). Currently NOT listening on 8765 either (no listener found).",
+    "repo_userscript_expectation": ".agents/scripts/PRV_ChatGPT_Localhost_Bridge.user.js BASE=http://127.0.0.1:17891, polls GET /pending, POSTs /response {id, response_b64}. NO server implementing THAT contract was found in DirectBridgeKit (different endpoints/port) nor running anywhere (17891 refused).",
+    "conclusion": "Two incompatible bridge stacks coexist; the 17891 contract has no live server. PAD Flow clipboard fallback (raw inner JSON, UTF-16LE/fenced variants) is the only active delivery path - publisher fail-closed rejection is CORRECT behaviour, not a bug to bypass."
+  },
+  "supported_recovery_options_for_owner": [
+    "Option A (align to DirectBridgeKit): start server via Start-DirectBridge.ps1 (optionally -Port 17891 to match repo userscript BASE - but endpoints differ: kit userscript uses /next+/health+secret token; repo userscript uses /pending+/response without token. Choose ONE stack consistently: either kit userscript (8765, secret in chatgpt_direct_bridge.configured.user.js) OR repo userscript (17891) with a matching server.)",
+    "Option B (align to repo userscript): provide/start the 17891 /pending+/response server component (not present in searched locations - if it exists under another name/path, its startup must be documented).",
+    "Either way: disable the competing stack's userscript to avoid dual consumers (kit README step 2), keep exactly one ChatGPT tab, verify GET health/pending responds, then Resume HND-C22R-RESULTS-20261214-001 via publisher (pending fenced response must first be archived-aside hash-verified by executor under owner instruction, or replaced by properly wrapped delivery)."
+  ],
+  "datacheck_preconditions_status": {
+    "deck_hash": "C93C950E... verified",
+    "uel_hash": "CE8D5EDC... verified identical remote/local",
+    "offline_semantics_check": "DONE in prep (arc-line fields + CONTROLS 15 verbatim from Case-5 deck lines 1069828+)",
+    "mesh_resolution_audit": "DONE in prep manifest (26,431 corridor covers both ligaments; past-peak traversal proven)",
+    "validated_transport": "BLOCKED (this record)",
+    "owner_disposition_HOLD": "BLOCKED (HOLD_AT_V3 stands; conditional approval explicitly requires validated delivery + owner disposition)",
+    "wrapper_operation": "BLOCKED pending Decision A registration (Invoke-Mode1Execution.ps1 manifest prep NOT done - deliberately, to avoid unauthorized execution identity creation)"
+  },
+  "actions_taken_this_iteration": "Read-only only: located server(s), read launcher/server/userscript contracts, probed listeners (17891 refused, 8765 absent), checked scheduled tasks (OpenClaw Browser Relay Ready on 18799 - unrelated; OpenClaw Node Disabled). No service started, no files edited, no publication attempted, pending RESULTS response preserved untouched.",
+  "master_goal_status": "OPEN",
+  "resources": {"pbs": 0, "solves": 0, "datachecks": 0, "publications": 0}
+}
