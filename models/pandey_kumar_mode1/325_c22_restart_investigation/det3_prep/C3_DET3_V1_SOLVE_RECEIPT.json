@@ -1,0 +1,29 @@
+{
+  "record": "C3-DET3-V1-FULL-REPLAY_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "CAUSAL_ISOLATION_CONFIRMED (continuation procedure alone flips inc12 death -> completion on identical mesh/init)",
+  "authorization": "Transport-validated Decision A HND-C22R-DET3DC-20261214-001 (C3-DET3-FULL-REPLAY-V1). Consumed exactly once; 0 retries; detector DISABLED.",
+  "pbs_job_id": "1428601.mmaster02",
+  "deck_sha256": "D366F31D8C8B77FB25630A947FFA8351724AA38B5D83CE18CEF3D56303616886",
+  "outcome": {
+    "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "terminal": "Step-2 inc520, LPF=1.00",
+    "terminal_dat_rf": {"u2_mm": 0.07001719, "RF2_kN": 3.0035819}
+  },
+  "causal_comparison": {
+    "DET1_static_same_mesh_init": "Step-2 inc12 death (arc collapse), STA identical to historical local (35/35)",
+    "DET3_riks_same_mesh_init": "COMPLETED inc520 - ONLY difference vs DET-1 deck: Step-2 *STATIC,RIKS card + arc data line (3-line diff verified)",
+    "DET2_riks_hpc_mesh": "COMPLETED inc483, terminal RF2 3.0287kN (mesh differs; physical endpoint consistent within 0.8%)",
+    "conclusion": "Continuation procedure (arc-length RIKS vs monotonic STATIC) is the isolated cause of Cycle-2 divergence. Mesh/init/environment excluded as primary causes."
+  },
+  "evidence_files_local": {
+    "sta_sha256": "65FFA53159F05A9949F679A5751103335A22EC98C0062FF21F5CDF7CE06849E3",
+    "msg_sha256": "6F05EDFE13B2D869B241490DBE58E84B69E0414F6AC59497338B03FC717B8EE7",
+    "dat_sha256": "7943E2F55EF51802CA51D85565911F955E94740F29E9935DB6869965251DF904",
+    "exec_record_sha256": "47DD7D5D4ACFAB4028BE5269C32B5352A75ED5A3FC29C5D749E42D1ACE6602BC",
+    "stdout_sha256": "1A90ACDE5EAD8C26F7E34EDB04BDE24766CC38EDEAB4E90EF5B3FA36DB9A8044"
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_det3/attempts/c3det3_v1_solve_1428601.mmaster02/",
+  "accounting": {"pbs_consumed_this_operation": 1, "full_solves": 1, "retries": 0, "campaign_pbs_total": 8},
+  "next": "Prospective corrected-continuation + detector validation proposal (separate authorization); fixed-mesh severance reference still missing (RIKS V1 stall on 26,431 mesh stands as separate negative result)."
+}
