@@ -1323,6 +1323,23 @@ class Case3SingleJobOrchestrator(object):
             )
         return False, None
 
+    # --- CANDIDATE fracture-completion detector (freeze V1, DISABLED by default) ---
+    # Activation requires separate independent review. Provisional offline-regression
+    # configuration only (0.95 / 1% / 2 confirmations); NOT production thresholds.
+    # Existing check_completion above is preserved unchanged; candidate is additive
+    # and reversible (remove this method + its single guarded call site to revert).
+    def check_completion_candidate_v1(self, state):
+        """Returns (classification, reason): COMPLETE/NOT_COMPLETE/INDETERMINATE/DISABLED.
+
+        Evaluated at the accepted-state checkpoint BEFORE mesh generation.
+        Requires separation topology (notch->hole->far boundary on element
+        adjacency) AND causal force drop over unique accepted states only.
+        """
+        det = getattr(self, "_completion_candidate", None)
+        if det is None:
+            return ("DISABLED", "candidate detector not instantiated")
+        return det.evaluate(state)
+
     def generate_cycle_adaptive_mesh(self, cycle_idx, tip_x, tip_y=70.0, d_nodal=None):
         """
         Generate or resolve cycle-specific adaptive receiver mesh for the narrow damage-following band.
@@ -1848,6 +1865,24 @@ class Case3SingleJobOrchestrator(object):
             is_done, reason = self.check_completion(self.current_tip_x, self.current_rf2, self.peak_rf2, current_arc_length=self.current_arc_length)
             if is_done:
                 print("Crack propagation completion criteria met: %s" % reason)
+                break
+
+            # CANDIDATE detector (freeze V1): disabled by default; when not
+            # instantiated/enabled this block is a no-op and production behavior
+            # is unchanged. When enabled in future (post-review), COMPLETE here
+            # stops BEFORE any mesh generation/transfer/submission below.
+            _cand_state = {
+                "step": getattr(self, "_candidate_step", None),
+                "increment": cycle_idx,
+                "rf2": getattr(self, "current_rf2", None),
+                "accepted": True,
+                "topology_verified": getattr(self, "_candidate_topology_verified", None),
+                "provenance_ok": getattr(self, "_candidate_provenance_ok", False),
+                "transfer_collapsed": getattr(self, "_candidate_transfer_collapsed", False),
+            }
+            _cand_cls, _cand_reason = self.check_completion_candidate_v1(_cand_state)
+            if _cand_cls == "COMPLETE":
+                print("CANDIDATE fracture-completion detector: %s" % _cand_reason)
                 break
 
             # 0. Narrow Damage-Following Band Definition & Per-Cycle Mesh Generation

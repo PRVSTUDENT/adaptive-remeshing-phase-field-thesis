@@ -1,0 +1,22 @@
+{
+  "record": "C3_FRACTURE_COMPLETION_DETECTOR_FREEZE_V1",
+  "operation_id": "C3_FRACTURE_COMPLETION_DETECTOR_FREEZE_V1",
+  "executor_model": "muse-ember-1.1",
+  "authorization": "Validated Decision B HND-C22R-FINAL-20261214-001 next_bounded_operation (offline implementation + guarded integration + regression; production_activation=false; 0 PBS/solves/datachecks)",
+  "status": "IMPLEMENTED_DISABLED_BY_DEFAULT_AWAITING_REVIEW",
+  "deliverables": {
+    "detector_module": "325_c22_restart_investigation/fracture_completion_detector.py (+ copy in 290_method_c_case3/ for future activation import)",
+    "regression_suite": "325_c22_restart_investigation/test_fracture_completion_detector.py -> C3_STOPPING_REGRESSION_TESTS.json",
+    "regression_result": "16/16 PASS (FC-01 conf1/2, FC-02 18-combo grid stops {22,23}, FC-03 local proxy C54, FC-04..FC-15 mocked semantics). One real bug found+fixed during suite development: dedup key canonicalization across restart (FC-13) - preserved as evidence.",
+    "orchestrator_integration": "case3_single_job_orchestrator.py: +35 lines additive only (0 deletions). check_completion_candidate_v1 wrapper after existing check_completion (untouched); single guarded call at cycle-start checkpoint BEFORE generate_cycle_adaptive_mesh. DISABLED/no-instantiation path = exact no-op (FC-15). Reversible: remove wrapper+call block."
+  },
+  "scheduling_paths_audit": {
+    "single_loop": "while cycle_idx <= n_adaptive_steps (L1859 post-edit numbering approx) is the ONLY cycle-scheduling path.",
+    "invocations": ["check_completion L~1865 (existing, preserved)", "candidate check L~1883 (new, guarded)", "generate_cycle_adaptive_mesh (only after both checks pass)", "assemble_coupled_deck", "run_command abaqus (step 3/4)"],
+    "other_files_note": "Historical HPC cost run 1425070 driver identity remains unconfirmed (separate priority-2 investigation; NO bypass conclusion claimed). generate_cycle_adaptive_mesh internal run_command calls (L1377 etc.) are mesh-generation subprocesses, not cycle scheduling."
+  },
+  "provisional_configuration": {"damage_threshold": 0.95, "force_fraction": 0.01, "confirmations": 2, "status": "OFFLINE_REGRESSION_ONLY_NOT_PRODUCTION_THRESHOLDS"},
+  "preserved": ["frozen UEL CE8D5EDC untouched", "Method A untouched", "+-5% transfer gate untouched", "no-healing untouched", "existing check_completion untouched", "HOLD_AT_V3 (no production activation)"],
+  "execution_accounting": {"pbs": 0, "abaqus_solves": 0, "datachecks": 0},
+  "next_step_requested": "Fresh independent review of this freeze candidate; production activation only if APPROVE with thresholds. Then priority-2 historical driver investigation + Cycle-2 DET prep."
+}
