@@ -1,0 +1,46 @@
+{
+  "batch_name": "M1_C3_DET3_V1_SOLVE_BATCH",
+  "campaign_id": "CASE3_DET3_CONTINUATION_ISOLATION",
+  "adapter": "mode1-qualified-batch-v2",
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "scientific_scope": "MODE1",
+  "technical_stage": "CASE3_METHOD_C_N2",
+  "execution_boundary_classification": "BOUNDED_DET3_FULL_REPLAY_SOLVE",
+  "automatic_retry": false,
+  "max_submissions": 1,
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_det3",
+  "files": {
+    "PK_METHOD_C_CASE3_CYCLE2_DET3.inp": "d366f31d8c8b77fb25630a947ffa8351724aa38b5d83ce18cef3d56303616886",
+    "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+    "submit_C3_DET3_V1_SOLVE.pbs": "134b07951e7a20f90e9f933ba4bc44b366f2289f11302a7be9c5409f2d0f2280"
+  },
+  "jobs": [
+    {
+      "id": "C3_DET3_V1",
+      "job_kind": "SOLVE",
+      "purpose": "DET-3 causal isolation replay: DET-1 deck + RIKS flip, identical mesh/init (1 CPU, 16 GB, 2 h). Datacheck 1428599 PASSED. Detector DISABLED.",
+      "input": "PK_METHOD_C_CASE3_CYCLE2_DET3.inp",
+      "user_subroutine": "f42_mixed_uel.for",
+      "pbs": "submit_C3_DET3_V1_SOLVE.pbs",
+      "datacheck": "C3_DET3_V1_DC.dat",
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 2,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "max_submissions": 1,
+      "depends_on": [],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_det3/submit_C3_DET3_V1_SOLVE.pbs\"",
+      "command_sha256": "666bc90385075a9aeff51ce4b0000644f5dbbc38ccfa519f37e0ee2014efab2c"
+    }
+  ],
+  "hypothesis": "RIKS flip alone on DET-1 mesh/init advances past inc12 -> continuation procedure isolated as Cycle-2 divergence cause.",
+  "acceptance": "Authentic STA/RF-LPF vs DET-1 (inc12 death) and DET-2 (inc483 completion) comparisons; classification by Abaqus records.",
+  "submission_authorized": true,
+  "datacheck_authorized": false,
+  "solve_authorized": true,
+  "activation": "Bound to transport-validated Decision A HND-C22R-DET3DC-20261214-001 (C3-DET3-FULL-REPLAY-V1). Once-only; 0 retries.",
+  "review_correlation_id": "HND-C22R-DET3DC-20261214-001"
+}
