@@ -1,0 +1,23 @@
+# PROPOSED deployment diff vs deployed scripts/hpc/Submit-Mode1Batch.ps1
+# (SHA256 90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144).
+# This file is the PROPOSAL only (iter33 zero-PBS; nothing deployed).
+# Change relative to the deployed file: insert the generic-v2 SOLVE binding
+# producer immediately BEFORE the final qsub invocation ($result=... line).
+# Change relative to the iter32 proposal (EB53DAFD...): the binding is deployed
+# to the PER-OPERATION unique filename P1_F11_SOLVE_BINDING.json built from
+# ${run}/<Job>_BINDING.json instead of the generic shared M1_MC_C3_SOLVE_BINDING.json,
+# and the generic-v2 branch is gated on the FINAL package marker
+# ($batch.final_runtime_package -eq $true) so the branch cannot fire for any
+# other manifest. The binding object additionally carries the pinned DC
+# predecessor identities consumed by verify-solve-precondition.
+#
+# ---- insert after line 54 (`}` closing the R2 bootstrap/methodc block) ----
+  if($j.job_kind -eq 'SOLVE' -and $batch.adapter -eq 'mode1-qualified-batch-v2' -and $batch.predecessor_datacheck -and $batch.final_runtime_package -eq $true){
+   $pd=$batch.predecessor_datacheck
+   $bindObj=@{solve_reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$pd.job_id;expected_dc_job=$pd.job_id;expected_dc_pbs_job_id=$pd.pbs_job_id;expected_dc_reservation_id=$pd.reservation_id;expected_dc_receipt_sha256=$pd.receipt_sha256.ToUpper();inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
+   $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
+   $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/$Job`_BINDING.json $bindB64"
+   if($LASTEXITCODE -ne 0){throw 'FINAL-package generic-v2 SOLVE cryptographic binding deploy failed before qsub'}
+  }
+# ---- end insert (then the existing qsub line runs unchanged) ----

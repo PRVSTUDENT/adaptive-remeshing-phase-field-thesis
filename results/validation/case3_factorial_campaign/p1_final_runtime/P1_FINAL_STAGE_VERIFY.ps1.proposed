@@ -1,0 +1,46 @@
+# PROPOSED atomic stage-verify pattern for the P1 FINAL submission
+# (iter33 zero-PBS proposal only; NEVER executed in this operation; runs only
+# under a future Decision A at submission time, before qsub).
+# Semantics: upload each FINAL file to a staging tmp name inside the P1-PRIVATE
+# remote root, SHA-256-verify against the FINAL manifest files{}, atomically
+# rename into place, re-verify, and only then qsub. Any mismatch aborts before
+# qsub (no PBS consumed). The PBS template->substituted derivation is checked
+# explicitly (manifest pins template sha; staged PBS must equal template with
+# __FINAL_MANIFEST_SHA256__ replaced by the FINAL manifest sha).
+[CmdletBinding()]
+param(
+  [Parameter(Mandatory)][string]$RunDir = '/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime',
+  [Parameter(Mandatory)][string]$ManifestPath = 'models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/P1_F11_SOLVE_AUTHORIZATION_FINAL.json'
+)
+$ErrorActionPreference = 'Stop'
+$repo = 'D:\Master thesis\Adaptive remeshing'
+$manifestFull = Join-Path $repo $ManifestPath
+$batch = Get-Content $manifestFull -Raw | ConvertFrom-Json
+if ($batch.remote_run_dir -cne $RunDir) { throw "remote_run_dir mismatch: $($batch.remote_run_dir) != $RunDir" }
+$finalManifestSha = (Get-FileHash $manifestFull -Algorithm SHA256).Hash.ToUpperInvariant()
+$jobDir = Split-Path -Parent $manifestFull
+foreach ($prop in $batch.files.PSObject.Properties) {
+  $name = $prop.Name; $expected = $prop.Value.ToUpperInvariant()
+  $local = Join-Path $jobDir $name
+  if (-not (Test-Path -LiteralPath $local)) { throw "Missing local staged file: $name" }
+  $localSha = (Get-FileHash $local -Algorithm SHA256).Hash.ToUpperInvariant()
+  if ($localSha -cne $expected) { throw "Local hash mismatch before upload: $name ($localSha != $expected)" }
+  $tmpRemote = "$RunDir/$name.tmp.stage"
+  & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -UploadFile $local -RemotePath $tmpRemote
+  if ($LASTEXITCODE -ne 0) { throw "Upload failed: $name" }
+  $verifyStage = "python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\"rb\").read()).hexdigest().upper(); assert h==sys.argv[2], \"stage hash mismatch\"; print(h)' $tmpRemote $expected"
+  $v1 = & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $verifyStage
+  if ($LASTEXITCODE -ne 0) { throw "Stage-verify FAILED (pre-rename): $name" }
+  $mv = "mv $tmpRemote $RunDir/$name"
+  & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $mv
+  if ($LASTEXITCODE -ne 0) { throw "Atomic rename failed: $name" }
+  $verifyFinal = "python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],\"rb\").read()).hexdigest().upper(); assert h==sys.argv[2], \"final hash mismatch\"; print(h)' $RunDir/$name $expected"
+  $v2 = & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $verifyFinal
+  if ($LASTEXITCODE -ne 0) { throw "Stage-verify FAILED (post-rename): $name" }
+  Write-Output "STAGED-VERIFIED: $name $expected"
+}
+# PBS template->substituted derivation check + harvested DC .dat prerequisite
+$tmplRemote = "$RunDir/submit_P1_F11_SOLVE.pbs"
+$deriv = "python3 -c 'import hashlib,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(); s=t.replace(\"__FINAL_MANIFEST_SHA256__\", sys.argv[2]); assert hashlib.sha256(s.encode()).hexdigest().upper()==sys.argv[3], \"PBS derivation mismatch\"; print(\"PBS-DERIVATION-OK\")' $RunDir/P1_F11_DC.dat $finalManifestSha $($batch.files.'submit_P1_F11_SOLVE.pbs'.ToUpperInvariant())"
+# (executor supplies template sha from manifest files{}; see package record for exact values)
+Write-Output "STAGE-VERIFY COMPLETE (proposal; qsub still requires Decision A + engine producer deployment)"

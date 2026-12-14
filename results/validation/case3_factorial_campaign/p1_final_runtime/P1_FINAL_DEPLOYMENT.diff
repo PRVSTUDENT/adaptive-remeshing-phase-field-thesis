@@ -1,0 +1,320 @@
+# P1 FINAL deployment diffs (iter33 zero-PBS PROPOSAL; NOT deployed)
+# Generated deterministically by build_final_package.py
+
+## 1. n2_execution_guard.py (deployed E862C18E -> proposal 3E4F1718 -> FINAL hardened C2365186)
+# Deployment target: models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/n2_execution_guard.py
+--- a/p1_final_runtime/n2_execution_guard.py (3E4F1718 proposal)
++++ b/p1_final_runtime/n2_execution_guard.py (C2365186 FINAL hardened)
+@@ -325,21 +325,43 @@
+     return {"verified": len(reasons) == 0, "attempt_inp_sha256": inp_sha, "attempt_uel_sha256": uel_sha, "reasons": reasons}
+ 
+ 
+-def verify_run_binding_prelaunch(binding_path, expected_reservation_id=None, expected_manifest_sha256=None, expected_inp_sha256=None, expected_uel_sha256=None, expected_job_id=None, expected_dc_job=None, attempt_inp_path=None, attempt_uel_path=None):
+-    """Fail-closed PRE-LAUNCH runtime binding verification (PROPOSED, iter32).
++def verify_run_binding_prelaunch(binding_path, expected_reservation_id=None, expected_manifest_sha256=None, expected_inp_sha256=None, expected_uel_sha256=None, expected_job_id=None, expected_dc_job=None, attempt_inp_path=None, attempt_uel_path=None, mandatory=True):
++    """Fail-closed PRE-LAUNCH runtime binding verification (iter33 FINAL package).
+ 
+     Verifies engine-deployed binding JSON against caller-trusted expected identities
+     and rehashes executed attempt copies BEFORE any solver launch. Returns
+     {"authorized": bool, "reasons": [...], "binding": dict|None}.
++
++    MANDATORY MODE (iter33 hardening, default True): EVERY expected identity and
++    BOTH executed-copy paths are required. A missing/empty expected identity, a
++    missing copy path, or a missing/empty binding field rejects the check. This
++    closes the iter32 proposal's optional-argument weakness (FACT33-B02) for the
++    scoped P1 execution path: with mandatory=True the launch cannot proceed on
++    partially supplied expectations. mandatory=False restores the legacy
++    optional semantics (kept only for backward compatibility; the FINAL P1 PBS
++    never uses it).
+     """
++    reasons = []
++    if mandatory:
++        for _name, _val in (("expected_reservation_id", expected_reservation_id),
++                            ("expected_manifest_sha256", expected_manifest_sha256),
++                            ("expected_inp_sha256", expected_inp_sha256),
++                            ("expected_uel_sha256", expected_uel_sha256),
++                            ("expected_job_id", expected_job_id),
++                            ("expected_dc_job", expected_dc_job),
++                            ("attempt_inp_path", attempt_inp_path),
++                            ("attempt_uel_path", attempt_uel_path)):
++            if not str(_val or "").strip():
++                reasons.append("Mandatory pre-launch verification input missing: %s" % _name)
+     if not binding_path or not os.path.isfile(binding_path):
+-        return {"authorized": False, "reasons": ["Missing mandatory runtime binding JSON: %r" % binding_path], "binding": None}
++        return {"authorized": False, "reasons": reasons + ["Missing mandatory runtime binding JSON: %r" % binding_path], "binding": None}
+     try:
+         with open(binding_path, "r", encoding="utf-8") as bf:
+             bnd = json.load(bf)
+     except Exception as exc:
+-        return {"authorized": False, "reasons": ["Invalid runtime binding JSON: %s" % exc], "binding": None}
+-    reasons = []
++        return {"authorized": False, "reasons": reasons + ["Invalid runtime binding JSON: %s" % exc], "binding": None}
++    if not isinstance(bnd, dict):
++        return {"authorized": False, "reasons": reasons + ["Runtime binding JSON is not an object"], "binding": None}
+     b_res = str(bnd.get("solve_reservation_id") or bnd.get("reservation_id") or "")
+     if not b_res.strip():
+         reasons.append("Runtime binding missing mandatory reservation identity")
+@@ -355,6 +377,11 @@
+         reasons.append("Runtime binding job_id mismatch (%r != %r)" % (bnd.get("job_id"), expected_job_id))
+     if expected_dc_job is not None and str(bnd.get("dc_job") or "") != str(expected_dc_job):
+         reasons.append("Runtime binding dc_job mismatch (%r != %r)" % (bnd.get("dc_job"), expected_dc_job))
++    if mandatory:
++        for _field in ("manifest_sha256", "inp_sha256", "uel_sha256", ("solve_reservation_id", "reservation_id"), "job_id"):
++            _fields = (_field,) if isinstance(_field, str) else _field
++            if not any(str(bnd.get(_f) or "").strip() for _f in _fields):
++                reasons.append("Runtime binding missing mandatory field: %s" % "/".join(_fields))
+     if attempt_inp_path is not None or attempt_uel_path is not None:
+         copy_chk = verify_executed_attempt_copies(attempt_inp_path, attempt_uel_path, expected_inp_sha256, expected_uel_sha256)
+         if not copy_chk["verified"]:
+@@ -616,6 +643,8 @@
+     rw.add_argument("--expected-dc-job", default=None)
+     rw.add_argument("--attempt-inp", default=None)
+     rw.add_argument("--attempt-uel", default=None)
++    rw.add_argument("--mandatory-binding", action="store_true",
++                    help="iter33 FINAL: require ALL binding/expected/copy arguments (fail closed, rc45) before launch; the P1 FINAL PBS always passes this flag")
+     rw.add_argument("command", nargs=argparse.REMAINDER)
+ 
+     vd = sub.add_parser("verify-datacheck")
+@@ -658,8 +687,12 @@
+         if not cmd:
+             raise SystemExit("Missing wrapped command after --")
+         _bind_any = (args.binding_json is not None or args.expected_reservation_id is not None or args.expected_manifest_sha256 is not None or args.expected_inp_sha256 is not None or args.expected_uel_sha256 is not None or args.expected_job_id is not None or args.expected_dc_job is not None or args.attempt_inp is not None or args.attempt_uel is not None)
+-        if _bind_any:
+-            _bres = verify_run_binding_prelaunch(binding_path=args.binding_json, expected_reservation_id=args.expected_reservation_id, expected_manifest_sha256=args.expected_manifest_sha256, expected_inp_sha256=args.expected_inp_sha256, expected_uel_sha256=args.expected_uel_sha256, expected_job_id=args.expected_job_id, expected_dc_job=args.expected_dc_job, attempt_inp_path=args.attempt_inp, attempt_uel_path=args.attempt_uel)
++        # iter33 FINAL: --mandatory-binding makes pre-launch verification UNCONDITIONAL:
++        # it runs even when no binding argument is supplied (all expectations then
++        # count as missing -> rc45, zero launches). Without the flag the legacy
++        # iter32 optional semantics are preserved for other consumers.
++        if getattr(args, "mandatory_binding", False) or _bind_any:
++            _bres = verify_run_binding_prelaunch(binding_path=args.binding_json, expected_reservation_id=args.expected_reservation_id, expected_manifest_sha256=args.expected_manifest_sha256, expected_inp_sha256=args.expected_inp_sha256, expected_uel_sha256=args.expected_uel_sha256, expected_job_id=args.expected_job_id, expected_dc_job=args.expected_dc_job, attempt_inp_path=args.attempt_inp, attempt_uel_path=args.attempt_uel, mandatory=bool(getattr(args, "mandatory_binding", False)))
+             if _bres["authorized"] and _bres.get("binding"):
+                 _bnd_res = str(_bres["binding"].get("solve_reservation_id") or _bres["binding"].get("reservation_id") or "")
+                 if _bnd_res != str(args.reservation_id):
+
+## 2. submit_P1_F11_SOLVE.pbs (old 093341C8 -> FINAL; pinned manifest anchor + --mandatory-binding + private RUN_DIR)
+--- a/submit_P1_F11_SOLVE.pbs (093341C8)
++++ b/submit_P1_F11_SOLVE.pbs (FINAL)
+@@ -5,12 +5,15 @@
+ #PBS -q entry_imfdfkmq
+ #PBS -j oe
+ #PBS -r n
+-#PBS -o /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_P1_F11_SOLVE.log
++#PBS -o /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime/submit_P1_F11_SOLVE.log
+ #PBS -m abe
+ #PBS -M pr21vyci@mailserver.tu-freiberg.de
+ 
+ set -euo pipefail
+-RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_325_prosp"
++# iter33 FINAL (P1_F11_FINAL_RUNTIME_PACKAGE_V1): P1-PRIVATE staging root.
++# The shared mode1_325_prosp root is Agent1/C06 territory (read-only for P1);
++# every P1 staged byte for this operation lives under p1_final_runtime/.
++RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime"
+ mkdir -p "${RUN_DIR}/attempts"
+ cd "${RUN_DIR}"
+ if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+@@ -33,24 +36,38 @@
+ cp -p "${RUN_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp"
+ cp -p "${RUN_DIR}/f42_mixed_uel.for" "${ATTEMPT_DIR}/f42_mixed_uel.for"
+ cd "${ATTEMPT_DIR}"
+-# Runtime binding consumption (fail-closed BEFORE Abaqus launch; bridge iter32 correction pattern):
+-#  1) Recompute solve-manifest SHA-256 from staged manifest bytes; derive expected solve reservation deterministically.
+-#  2) Consume engine-deployed M1_MC_C3_SOLVE_BINDING.json; assert reservation/manifest/deck/UEL/job vs trusted values.
+-#  3) Pin DC receipt SHA-256; run guard verify-solve-precondition (reopens+rehashes every DC artifact; verifies solve attempt copies vs expected deck/UEL).
+-# Any failure aborts via set -e before run-watchdog/Abaqus. Detector: notification trap only (observation-only; no detector invocation).
++# Runtime binding consumption (iter33 FINAL; fail-closed BEFORE Abaqus launch):
++#  0) Authenticated manifest anchor: staged solve-manifest bytes must hash to the
++#     FINAL manifest SHA-256 pinned below (trusted, from the approved package).
++#     The expected solve reservation is derived from that PINNED hash, never
++#     from staged bytes alone (closes the mutually-consistent-staging hole).
++#  1) Consume engine-deployed P1_F11_SOLVE_BINDING.json (unique per-operation
++#     filename ${RUN_DIR}/P1_F11_SOLVE_BINDING.json; never the generic shared name).
++#  2) Pin DC receipt SHA-256; run guard verify-solve-precondition (reopens+rehashes
++#     every DC artifact; verifies solve attempt copies vs expected deck/UEL).
++#  3) Guard run-watchdog with --mandatory-binding: pre-launch binding verification
++#     runs UNCONDITIONALLY (exit 45, zero launches, on any missing/partial/tampered
++#     expectation) before the watchdog can invoke the solver.
++# Any failure aborts via set -e / rc45 before Abaqus. Detector: notification trap
++# only (observation-only; no detector invocation).
++EXPECTED_SOLVE_MANIFEST_SHA256="B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3"
+ EXPECTED_DC_MANIFEST_SHA256="5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14"
+ EXPECTED_DC_RESERVATION_ID="RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC"
+ EXPECTED_DC_PBS_JOB_ID="1428701.mmaster02"
+ EXPECTED_DC_RECEIPT_SHA256="50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6"
+ EXPECTED_INP_SHA256="13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18"
+ EXPECTED_UEL_SHA256="CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+-SOLVE_MANIFEST="${RUN_DIR}/P1_F11_SOLVE_AUTHORIZATION.json"
+-SOLVE_BINDING="${RUN_DIR}/M1_MC_C3_SOLVE_BINDING.json"
++SOLVE_MANIFEST="${RUN_DIR}/P1_F11_SOLVE_AUTHORIZATION_FINAL.json"
++SOLVE_BINDING="${RUN_DIR}/P1_F11_SOLVE_BINDING.json"
+ DC_RECEIPT="${RUN_DIR}/N2_DATACHECK_RECEIPT_P1_F11.json"
+ SOLVE_MANIFEST_SHA256="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper())' "${SOLVE_MANIFEST}")"
+-EXPECTED_SOLVE_RESERVATION_ID="RES-M1C3-N2-${SOLVE_MANIFEST_SHA256:0:12}-P1_F11_SOLVE"
+-RES_ID="$(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); assert b.get("job_id")=="P1_F11_SOLVE", "binding job_id mismatch"; assert str(b.get("solve_reservation_id") or "")==sys.argv[2], "binding solve_reservation_id mismatch"; assert str(b.get("manifest_sha256") or "").upper()==sys.argv[3], "binding manifest_sha256 mismatch"; assert str(b.get("inp_sha256") or "").upper()==sys.argv[4], "binding inp_sha256 mismatch"; assert str(b.get("uel_sha256") or "").upper()==sys.argv[5], "binding uel_sha256 mismatch"; print(b["solve_reservation_id"])' "${SOLVE_BINDING}" "${EXPECTED_SOLVE_RESERVATION_ID}" "${SOLVE_MANIFEST_SHA256}" "${EXPECTED_INP_SHA256}" "${EXPECTED_UEL_SHA256}")"
++if [[ "${SOLVE_MANIFEST_SHA256}" != "${EXPECTED_SOLVE_MANIFEST_SHA256}" ]]; then
++    echo "FATAL: staged solve manifest SHA-256 ${SOLVE_MANIFEST_SHA256} != pinned FINAL ${EXPECTED_SOLVE_MANIFEST_SHA256}; refusing launch" >&2
++    exit 46
++fi
++EXPECTED_SOLVE_RESERVATION_ID="RES-M1C3-N2-${EXPECTED_SOLVE_MANIFEST_SHA256:0:12}-P1_F11_SOLVE"
++RES_ID="$(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); assert b.get("job_id")=="P1_F11_SOLVE", "binding job_id mismatch"; assert str(b.get("solve_reservation_id") or "")==sys.argv[2], "binding solve_reservation_id mismatch"; assert str(b.get("manifest_sha256") or "").upper()==sys.argv[3], "binding manifest_sha256 mismatch"; assert str(b.get("inp_sha256") or "").upper()==sys.argv[4], "binding inp_sha256 mismatch"; assert str(b.get("uel_sha256") or "").upper()==sys.argv[5], "binding uel_sha256 mismatch"; print(b["solve_reservation_id"])' "${SOLVE_BINDING}" "${EXPECTED_SOLVE_RESERVATION_ID}" "${EXPECTED_SOLVE_MANIFEST_SHA256}" "${EXPECTED_INP_SHA256}" "${EXPECTED_UEL_SHA256}")"
+ python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper(); assert h==sys.argv[2], "DC receipt SHA-256 mismatch (%s != %s)" % (h, sys.argv[2])' "${DC_RECEIPT}" "${EXPECTED_DC_RECEIPT_SHA256}"
+ python3 "${RUN_DIR}/n2_execution_guard.py" verify-solve-precondition --receipt-path "${DC_RECEIPT}" --expected-dc-job P1_F11_DC --expected-dc-reservation-id "${EXPECTED_DC_RESERVATION_ID}" --expected-dc-receipt-sha256 "${EXPECTED_DC_RECEIPT_SHA256}" --expected-dc-pbs-job-id "${EXPECTED_DC_PBS_JOB_ID}" --expected-manifest-sha256 "${EXPECTED_DC_MANIFEST_SHA256}" --solve-attempt-inp "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" --solve-attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel.for" --expected-inp-sha256 "${EXPECTED_INP_SHA256}" --expected-uel-sha256 "${EXPECTED_UEL_SHA256}"
+-python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/P1_F11_SOLVE_stdout.log" --sta-path "${ATTEMPT_DIR}/P1_F11_SOLVE.sta" --inactivity-s 7200 --wall-s 6600 --exec-record "${ATTEMPT_DIR}/P1_F11_SOLVE_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "${RES_ID}" -- abaqus job=P1_F11_SOLVE input="PK_METHOD_C_CASE3_P1_F11.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" interactive
++python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --mandatory-binding --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/P1_F11_SOLVE_stdout.log" --sta-path "${ATTEMPT_DIR}/P1_F11_SOLVE.sta" --inactivity-s 7200 --wall-s 6600 --exec-record "${ATTEMPT_DIR}/P1_F11_SOLVE_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "${RES_ID}" --binding-json "${SOLVE_BINDING}" --expected-reservation-id "${EXPECTED_SOLVE_RESERVATION_ID}" --expected-manifest-sha256 "${EXPECTED_SOLVE_MANIFEST_SHA256}" --expected-inp-sha256 "${EXPECTED_INP_SHA256}" --expected-uel-sha256 "${EXPECTED_UEL_SHA256}" --expected-job-id "P1_F11_SOLVE" --expected-dc-job "P1_F11_DC" --attempt-inp "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" --attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel.for" -- abaqus job=P1_F11_SOLVE input="PK_METHOD_C_CASE3_P1_F11.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" interactive
+ echo "P1F11_SOLVE_FINISHED"
+
+## 3. Submit-Mode1Batch.ps1 (deployed 90BDB249 -> FINAL producer branch; see Submit-Mode1Batch_FINAL.ps1.proposed)
+--- a/scripts/hpc/Submit-Mode1Batch.ps1 (90BDB249 deployed)
++++ b/proposal Submit-Mode1Batch.ps1 (EB53DAFD iter32)
+@@ -52,6 +52,14 @@
+    if($LASTEXITCODE -ne 0){throw 'Case 3 SOLVE cryptographic binding deploy failed before qsub'}
+   }
+  }
++  if($j.job_kind -eq 'SOLVE' -and $batch.adapter -eq 'mode1-qualified-batch-v2' -and $batch.predecessor_datacheck){
++   $pd=$batch.predecessor_datacheck
++   $bindObj=@{solve_reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;expected_dc_job=$pd.job_id;expected_dc_pbs_job_id=$pd.pbs_job_id;expected_dc_reservation_id=$pd.reservation_id;expected_dc_receipt_sha256=$pd.receipt_sha256.ToUpper();inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
++   $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
++   $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
++   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/M1_MC_C3_SOLVE_BINDING.json $bindB64"
++   if($LASTEXITCODE -ne 0){throw 'Generic-v2 SOLVE cryptographic binding deploy failed before qsub'}
++  }
+  $result=& powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand $remote
+  $status=$LASTEXITCODE
+  Write-Output $result
+
+# NOTE: FINAL producer differs from iter32 proposal only in (i) gate final_runtime_package=true and
+# (ii) unique binding filename $Job_BINDING.json (P1_F11_SOLVE_BINDING.json). Exact FINAL insert text:
+# PROPOSED deployment diff vs deployed scripts/hpc/Submit-Mode1Batch.ps1
+# (SHA256 90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144).
+# This file is the PROPOSAL only (iter33 zero-PBS; nothing deployed).
+# Change relative to the deployed file: insert the generic-v2 SOLVE binding
+# producer immediately BEFORE the final qsub invocation ($result=... line).
+# Change relative to the iter32 proposal (EB53DAFD...): the binding is deployed
+# to the PER-OPERATION unique filename P1_F11_SOLVE_BINDING.json built from
+# ${run}/<Job>_BINDING.json instead of the generic shared M1_MC_C3_SOLVE_BINDING.json,
+# and the generic-v2 branch is gated on the FINAL package marker
+# ($batch.final_runtime_package -eq $true) so the branch cannot fire for any
+# other manifest. The binding object additionally carries the pinned DC
+# predecessor identities consumed by verify-solve-precondition.
+#
+# ---- insert after line 54 (`}` closing the R2 bootstrap/methodc block) ----
+  if($j.job_kind -eq 'SOLVE' -and $batch.adapter -eq 'mode1-qualified-batch-v2' -and $batch.predecessor_datacheck -and $batch.final_runtime_package -eq $true){
+   $pd=$batch.predecessor_datacheck
+   $bindObj=@{solve_reservation_id=$resId;manifest_sha256=$digest.ToUpper();job_id=$Job;dc_job=$pd.job_id;expected_dc_job=$pd.job_id;expected_dc_pbs_job_id=$pd.pbs_job_id;expected_dc_reservation_id=$pd.reservation_id;expected_dc_receipt_sha256=$pd.receipt_sha256.ToUpper();inp_sha256=$batch.files.PSObject.Properties[$j.input].Value.ToUpper();uel_sha256=$batch.files.PSObject.Properties[$j.user_subroutine].Value.ToUpper()}
+   $bindB64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($bindObj|ConvertTo-Json -Compress)))
+   $bindExec=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("import base64,os,pathlib,sys; p=pathlib.Path(sys.argv[1]); t=p.with_name(p.name+'.tmp.'+str(os.getpid())); t.write_bytes(base64.b64decode(sys.argv[2])); os.replace(t,p)"))
+   & powershell -NoProfile -ExecutionPolicy Bypass -File .\.agents\scripts\Invoke-GuardedSsh.ps1 -RemoteCommand "python3 -c 'import base64,sys;exec(base64.b64decode(sys.argv.pop(1)))' $bindExec $run/$Job`_BINDING.json $bindB64"
+   if($LASTEXITCODE -ne 0){throw 'FINAL-package generic-v2 SOLVE cryptographic binding deploy failed before qsub'}
+  }
+# ---- end insert (then the existing qsub line runs unchanged) ----
+
+## 4. Solve manifest (5F0B4429 -> FINAL B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3)
+--- a/P1_F11_SOLVE_AUTHORIZATION.json (5F0B4429)
++++ b/P1_F11_SOLVE_AUTHORIZATION_FINAL.json (FINAL)
+@@ -1,4 +1,4 @@
+ {
+-  "batch_name": "M1_C3_P1_F11_SOLVE_BATCH",
++  "batch_name": "M1_C3_P1_F11_SOLVE_FINAL_BATCH",
+   "campaign_id": "CASE3_FACTORIAL_P1_F11",
+   "adapter": "mode1-qualified-batch-v2",
+@@ -6,14 +6,14 @@
+   "scientific_scope": "MODE1",
+   "technical_stage": "CASE3_METHOD_C_N2",
+-  "execution_boundary_classification": "BOUNDED_P1_F11_SOLVE",
++  "execution_boundary_classification": "BOUNDED_P1_F11_SOLVE_FINAL",
+   "automatic_retry": false,
+   "max_submissions": 1,
+-  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp",
++  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime",
+   "files": {
+     "PK_METHOD_C_CASE3_P1_F11.inp": "13750172c8c811d71170b68ab70ef5ec72cc2b3f869f01ee4a6d5eb6d5a60b18",
+     "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+     "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+-    "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+-    "submit_P1_F11_SOLVE.pbs": "093341c8160b7174acce96aa3e1b03aadff83b72d2422015901129f5daddbf89"
++    "n2_execution_guard.py": "c2365186f9b4bc5957778b31aeb92bb5a15760ae2c19df29603499fafb6e47bc",
++    "submit_P1_F11_SOLVE.pbs": "d5c22412a7b3a246bb308a668a3e219a6f53c368c0c1c36f6caadc08c0f473d4"
+   },
+   "jobs": [
+@@ -33,6 +33,6 @@
+       "max_submissions": 1,
+       "depends_on": [],
+-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/submit_P1_F11_SOLVE.pbs\"",
+-      "command_sha256": "988e78b4d90cd518615cff8cb3ddcbbe84c1ff72f251a2cc5ab6751130e32a7a"
++      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entry_imfdfkmq /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime/submit_P1_F11_SOLVE.pbs\"",
++      "command_sha256": "c88274c4290e0a93669739e4fde03c7ec0550b19c16c174d65ac34427c7e01db"
+     }
+   ],
+@@ -95,19 +95,61 @@
+   "detector_mode": "OBSERVATION_ONLY",
+   "runtime_binding": {
+-    "binding_file": "M1_MC_C3_SOLVE_BINDING.json (in remote_run_dir; deployed by entrypoint producer)",
+-    "producer": "Submit-Mode1Batch.ps1 generic-v2 SOLVE branch reading predecessor_datacheck (PROPOSED patch p1_binding_fix_proposal; NOT deployed at prep time)",
+-    "consumer": "submit_P1_F11_SOLVE.pbs pre-launch asserts (manifest-recompute reservation derivation + deck/UEL/job asserts) then guard verify-solve-precondition before run-watchdog; fail-closed on any mismatch",
+-    "solve_reservation_derivation": "RES-M1C3-N2-<first12 of solve manifest SHA256 upper>-P1_F11_SOLVE (gate reserve L606 formula)"
++    "binding_file": "P1_F11_SOLVE_BINDING.json (per-operation unique filename in remote_run_dir /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime; deployed by entrypoint producer)",
++    "producer": "Submit-Mode1Batch.ps1 FINAL generic-v2 SOLVE branch gated on final_runtime_package=true reading predecessor_datacheck (PROPOSED Submit-Mode1Batch_FINAL.ps1.proposed; NOT deployed at finalization)",
++    "consumer": "submit_P1_F11_SOLVE.pbs (FINAL): (0) authenticated anchor - staged manifest bytes must hash to EXPECTED_SOLVE_MANIFEST_SHA256 pinned in PBS (exit 46 else); expected solve reservation derived from PINNED hash; (1) inline binding asserts; (2) DC receipt pin + guard verify-solve-precondition; (3) guard run-watchdog --mandatory-binding (unconditional pre-launch verification, rc45 fail-closed) before solver. Any failure aborts before Abaqus.",
++    "solve_reservation_derivation": "RES-M1C3-N2-<first12 of FINAL solve manifest SHA256 upper>-P1_F11_SOLVE (gate reserve formula)",
++    "mandatory_verification": "run-watchdog --mandatory-binding: verification executes even with zero binding arguments; every expected identity + both attempt copies mandatory inside guard (missing -> reject). Not flag-gated optional in PBS: PBS always passes full trusted identity set."
+   },
+   "staging_prerequisites": [
+-    "Stage byte-identical: P1_F11_SOLVE_AUTHORIZATION.json, N2_DATACHECK_RECEIPT_P1_F11.json, PK_METHOD_C_CASE3_P1_F11.inp, f42_mixed_uel.for, job_notifications.sh, n2_execution_guard.py, submit_P1_F11_SOLVE.pbs (SHA-256 verified on upload)",
+-    "RUN root P1_F11_DC.dat present with ANALYSIS DATACHECK COMPLETE (preflight generic PASS branch)",
+-    "DC attempt artifacts present at attempts/p1_f11_dc_1428701.mmaster02/ (dat/msg/stdout/exec_record/inp/uel) for guard receipt rehash",
+-    "Producer patch deployed (generic-v2 SOLVE binding) OR binding file deployed by qualified equivalent before qsub; solve PBS fails closed if absent"
++    "Stage byte-identical into PRIVATE root /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime/: P1_F11_SOLVE_AUTHORIZATION_FINAL.json, N2_DATACHECK_RECEIPT_P1_F11.json, PK_METHOD_C_CASE3_P1_F11.inp, f42_mixed_uel.for, job_notifications.sh, n2_execution_guard.py, submit_P1_F11_SOLVE.pbs (atomic stage-verify: upload tmp -> SHA-256 vs manifest files{} -> rename -> re-verify -> qsub)",
++    "Stage harvested P1_F11_DC.dat (12358124CC622A31C478F813B77F091153448D1D1538CC741CED2E6DE6FD1C00) as ${RUN_DIR}/P1_F11_DC.dat inside private root only (generic preflight PASS prerequisite)",
++    "DC attempt artifacts READ from shared-root attempts/p1_f11_dc_1428701.mmaster02/ (dat/msg/stdout/exec_record/inp/uel) for guard receipt rehash; FINAL writes nothing under shared root",
++    "Producer patch deployed (FINAL generic-v2 SOLVE binding to P1_F11_SOLVE_BINDING.json) OR binding file deployed by qualified equivalent before qsub; FINAL PBS fails closed (rc45/46) if absent/tampered",
++    "Never stage P1 FINAL and C06/Agent1 operations concurrently into the shared root; private-root staging is unaffected by shared-root activity"
+   ],
+-  "submission_authorized": true,
++  "submission_authorized": false,
+   "datacheck_authorized": false,
+-  "solve_authorized": true,
+-  "activation": "Separate immutable P1_F11 SOLVE manifest prepared under bridge iter32 zero-PBS operation P1_F11_SOLVE_PREPARATION_AND_RUNTIME_BINDING_QUALIFICATION_V1 (HND-C22R-FACT32-20261214-001). Bound to genuine PASS datacheck 1428701.mmaster02 (V3 manifest 5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14; deck 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18; UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6). Submission requires fresh Decision A; do NOT submit under iter32. Once-only; 0 retries.",
+-  "review_correlation_id": "HND-C22R-FACT32-20261214-001"
++  "solve_authorized": false,
++  "activation": "FINAL immutable P1_F11 SOLVE manifest regenerated under bridge iter33 zero-PBS finalization P1_F11_FINAL_RUNTIME_PACKAGE_V1 (HND-C22R-FACT33-20261214-001), resolving FACT33-B01 guard-hash conflict (supersedes 5F0B4429; guard C2365186 hardened from 3E4F1718 proposal). Bound to genuine PASS datacheck 1428701.mmaster02 (V3 manifest 5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14; deck 13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18; UEL CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6; reconstructed receipt 50047BAD...). Submission requires fresh Decision A; do NOT submit under iter32/iter33. Once-only; 0 retries. detector_mode OBSERVATION_ONLY.",
++  "review_correlation_id": "HND-C22R-FACT33-20261214-001",
++  "final_runtime_package": true,
++  "supersedes_manifest_sha256": "5f0b4429b789b67bc08867d4ef9678fa0114d9a3b159598daa3cb82e7263ef51",
++  "supersession": {
++    "reason": "iter33 FACT33-B01: 5F0B4429 manifest pinned deployed guard E862C18E while deployment replaces it; FINAL regenerates all affected hashes with guard C2365186 (hardened 3E4F1718). Deck 13750172 + UEL CE8D5EDC unchanged.",
++    "predecessor_manifest": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/P1_F11_SOLVE_AUTHORIZATION.json",
++    "predecessor_manifest_sha256": "5F0B4429B789B67BC08867D4EF9678FA0114D9A3B159598DAA3CB82E7263EF51",
++    "old_guard_sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
++    "proposal_guard_sha256": "3E4F17188B485C0F4B290D05992CAAF2F88CA3D72426B291B388ADBB61EC694F",
++    "final_guard_sha256": "C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC",
++    "old_pbs_sha256": "093341c8160b7174acce96aa3e1b03aadff83b72d2422015901129f5daddbf89",
++    "preserved_untouched": [
++      "P1_F11_DC_AUTHORIZATION*.json (V1/V2/V3)",
++      "P1_F11_SOLVE_AUTHORIZATION.json (5F0B4429)",
++      "prep_p1_f11/n2_execution_guard.py (E862C18E)",
++      "prep_p1_f11/submit_P1_F11_DC.pbs",
++      "prep_p1_f11/submit_P1_F11_SOLVE.pbs (093341C8)",
++      "deck 13750172",
++      "UEL CE8D5EDC",
++      "reconstructed receipt 50047BAD"
++    ]
++  },
++  "staging_isolation": {
++    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime",
++    "shared_root": "/scratchtemp/pr21vyci/runs/mode1_325_prosp (Agent1/C06 territory; P1 FINAL writes NOTHING there)",
++    "policy": [
++      "P1-private staging subdir p1_final_runtime/ created on demand (mkdir -p) by entrypoint/PBS; all FINAL inputs, binding, logs, attempts confined there",
++      "atomic stage-verify before qsub: executor uploads to staging tmp names, SHA-256-verifies every staged byte against FINAL manifest files{}, renames into place, re-verifies, THEN qsub (see P1_FINAL_STAGE_VERIFY.ps1 pattern in package record)",
++      "unique binding filename P1_F11_SOLVE_BINDING.json (never generic M1_MC_C3_SOLVE_BINDING.json); binding deployed atomically by producer immediately before qsub",
++      "attempt dirs attempts/p1_f11_solve_<pbsjobid> inside private root (job-id scoped, immutable once created)",
++      "preflight generic PASS branch reads RUN-root P1_F11_DC.dat: REQUIRED file staged ONLY inside private root at submission (copy of harvested dat, hash pinned in predecessor block); shared-root RUN P1_F11_DC.dat is never read or written by FINAL",
++      "C06/Agent1 write only to shared root + their own attempts; they cannot overwrite private-root bytes except by deliberate same-user path targeting (residual risk)"
++    ],
++    "preflight_dat_prerequisite": "Stage harvested P1_F11_DC.dat (12358124...) as ${RUN_DIR}/P1_F11_DC.dat inside private root only (hash-verified at stage-verify). Generic preflight PASS branch (preflight L247-L252) then reads the private copy.",
++    "dc_artifact_paths_note": "Reconstructed receipt carries shared-root remote execution paths (attempts/p1_f11_dc_1428701.mmaster02/* under mode1_325_prosp). Those DC attempt artifacts are READ-ONLY for FINAL (never written); verify-solve-precondition rehashes them in place. FINAL never writes to the shared root."
++  },
++  "pbs_manifest_anchor_convention": {
++    "problem": "mutual hash pinning (manifest pins PBS sha; PBS pins manifest sha) has no fixed point in general",
++    "final_convention": "manifest files{} pins the PBS TEMPLATE sha (placeholder __FINAL_MANIFEST_SHA256__ unsubstituted); staged FINAL PBS carries the FINAL manifest sha substituted. Gate validate_manifest therefore passes on the template-form jobdir PBS and FAILS on the substituted PBS by design; the package record must state this explicitly and the executor must stage the substituted PBS + template-hash manifest pair (stage-verify checks template->substituted derivation, not naive equality)",
++    "gate_note": "validate_manifest PASS on template-form PBS (see test gate section); substituted-PBS candidate-hash mismatch is EXPECTED and must not be 'fixed' by editing files{}"
++  }
+ }

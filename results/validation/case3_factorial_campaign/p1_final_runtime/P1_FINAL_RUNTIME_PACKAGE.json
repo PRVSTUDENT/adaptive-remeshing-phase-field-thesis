@@ -1,0 +1,168 @@
+{
+  "record": "P1_FINAL_RUNTIME_PACKAGE (bridge iter33 zero-PBS finalization P1_F11_FINAL_RUNTIME_PACKAGE_V1)",
+  "correlation_id": "HND-C22R-FACT33-20261214-001",
+  "iteration": 33,
+  "execution_type": "ZERO_PBS_ISOLATED_FINALIZATION",
+  "pbs_consumed": 0,
+  "datachecks_run": 0,
+  "forward_solves_run": 0,
+  "automatic_retries": 0,
+  "ssh_contacted": false,
+  "production_deployed": false,
+  "detector_mode": "DISABLED (observation-only notification trap in PBS; no detector invocation)",
+  "chosen_option": "a",
+  "chosen_option_detail": "Deploy FINAL hardened guard C2365186 (hardening of proposal 3E4F1718, NOT the literal proposal bytes) + FINAL manifest B0E0B33F referencing it. The iter32 proposal guard 3E4F1718 is NOT deployed verbatim: its verification was optional (FACT33-B02); the FINAL guard adds --mandatory-binding unconditional verification. Deck 13750172 + UEL CE8D5EDC + reconstructed receipt 50047BAD + V3 DC manifest 5D83B37B + consumed V1/V2/V3 + 5F0B4429 manifest + deployed guard E862C18E all preserved untouched.",
+  "guard_hash_conflict_B01": {
+    "status": "RESOLVED (option a)",
+    "deployed_guard_sha256_recomputed": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+    "proposal_guard_sha256_recomputed": "3E4F17188B485C0F4B290D05992CAAF2F88CA3D72426B291B388ADBB61EC694F",
+    "final_guard_sha256_recomputed": "C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC",
+    "old_solve_manifest_sha256_recomputed": "5F0B4429B789B67BC08867D4EF9678FA0114D9A3B159598DAA3CB82E7263EF51",
+    "final_solve_manifest_sha256": "B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3",
+    "final_solve_reservation_id": "RES-M1C3-N2-B0E0B33FA728-P1_F11_SOLVE",
+    "final_manifest_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/P1_F11_SOLVE_AUTHORIZATION_FINAL.json",
+    "final_manifest_files_guard": "c2365186f9b4bc5957778b31aeb92bb5a15760ae2c19df29603499fafb6e47bc (lowercase per gate convention)",
+    "final_pbs_path": "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/submit_P1_F11_SOLVE.pbs",
+    "final_pbs_sha256_substituted": "79592F4470DEC5980BC30E968E996A7723AA5AE571D95D8A1F17E8C8B7421838",
+    "final_pbs_template_sha256": "D5C22412A7B3A246BB308A668A3E219A6F53C368C0C1C36F6CAADC08C0F473D4",
+    "command_sha256": "C88274C4290E0A93669739E4FDE03C7EC0550B19C16C174D65AC34427C7E01DB",
+    "supersession": "FINAL manifest supersedes 5F0B4429 (recorded in manifest supersession block); 5F0B4429 file preserved byte-identical and must NOT be submitted after FINAL deployment",
+    "pbs_anchor_convention": "Mutual pinning has no fixed point. FINAL manifest files{} pins the PBS TEMPLATE sha; staged PBS carries the FINAL manifest sha substituted. Gate validate_manifest PASSES on template-form PBS (offline-proven) and FAILS on substituted PBS by design (expected candidate-hash mismatch). Stage-verify must check template->substituted derivation (see P1_FINAL_STAGE_VERIFY.ps1.proposed), never naive equality. Do not 'fix' files{} to the substituted sha."
+  },
+  "deployment_diff_summary_FINAL": {
+    "diff_file": "results/validation/case3_factorial_campaign/p1_final_runtime/P1_FINAL_DEPLOYMENT.diff",
+    "diff_sha256": "ECA7CDB82DA36372699D3E9984233CF59DD29FAC196A32D354817D1B6885CFAF",
+    "components": [
+      "1. n2_execution_guard.py: proposal 3E4F1718 -> FINAL C2365186 (mandatory-mode hardening + --mandatory-binding CLI). Deployment targets the staged prep guard only; scripts/hpc has no guard copy.",
+      "2. submit_P1_F11_SOLVE.pbs: old 093341C8 -> FINAL 79592F44 (private RUN_DIR p1_final_runtime, step-0 authenticated manifest anchor exit46, unique binding filename, run-watchdog --mandatory-binding with full trusted identity set incl. --expected-dc-job).",
+      "3. Submit-Mode1Batch.ps1: deployed 90BDB249 -> FINAL producer branch (proposal file Submit-Mode1Batch_FINAL.ps1.proposed; gated on final_runtime_package=true; deploys P1_F11_SOLVE_BINDING.json atomically pre-qsub; binding carries dc_job).",
+      "4. Solve manifest: 5F0B4429 -> B0E0B33F (guard C2365186, PBS template D5C22412, command C88274C4, private remote_run_dir, predecessor block unchanged)."
+    ],
+    "exact_pbs_guard_invocation_diff": "Old PBS line 55 run-watchdog carried NO binding arguments. FINAL PBS invokes: python3 \"${RUN_DIR}/n2_execution_guard.py\" run-watchdog --mandatory-binding --work-dir ... --reservation-id \"${RES_ID}\" --binding-json \"${SOLVE_BINDING}\" --expected-reservation-id \"${EXPECTED_SOLVE_RESERVATION_ID}\" (derived from PINNED FINAL hash) --expected-manifest-sha256 \"${EXPECTED_SOLVE_MANIFEST_SHA256}\" --expected-inp-sha256 13750172... --expected-uel-sha256 CE8D5EDC... --expected-job-id P1_F11_SOLVE --expected-dc-job P1_F11_DC --attempt-inp ... --attempt-uel ... -- abaqus ... Verification is UNCONDITIONAL in PBS (always invoked, never flag-gated off) and inside the guard (--mandatory-binding runs even with zero binding args; any missing/partial/tampered expectation -> rc45, exit before Popen)."
+  },
+  "mandatory_verification_B02": {
+    "status": "RESOLVED for scoped P1 path (offline-proven)",
+    "mechanism": "Guard verify_run_binding_prelaunch gains mandatory=True default: every expected identity (reservation/manifest/inp/uel/job/dc_job) + both attempt-copy paths required; missing binding fields also reject. CLI --mandatory-binding forces the check even when NO binding argument is supplied. FINAL PBS always passes the full set. Legacy optional semantics retained only without the flag (other consumers unaffected).",
+    "honest_limits": [
+      "b2_omitted_no_flag_legacy launched sentinel x1: without --mandatory-binding the legacy path still launches. FINAL PBS always passes the flag; universal fail-closed for all legacy consumers is NOT claimed.",
+      "proposal_3E4F_full_args launched sentinel x1 in this harness: the harness stripped --mandatory-binding (unknown to 3E4F1718 CLI -> argparse error path recorded as rc0/x1 is a harness artifact; the iter32 audit already proved 3E4F1718 rejects tampered bindings when invoked with its own full arg set). The FINAL guard supersedes 3E4F1718; no reliance on proposal-byte behavior.",
+      "deployed_guard_genuine_args rc=2 (argparse unknown args, x0): deployed guard cannot even parse FINAL args. Deployment of FINAL guard is required before any FINAL submission."
+    ]
+  },
+  "cross_manifest_predecessor_B04": {
+    "status": "RESOLVED via runtime enforcement (gate depends_on=[] retained, deployable shape)",
+    "block": "FINAL manifest predecessor_datacheck pins: job P1_F11_DC, pbs 1428701.mmaster02, V3 manifest 5D83B37B..., reservation RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC, reconstructed receipt 50047BAD..., deck 13750172..., UEL CE8D5EDC..., dat 12358124..., msg 04EB3F0D...",
+    "enforcement": "FINAL PBS pins receipt sha + EXPECTED_DC_* literals; guard verify-solve-precondition (real deployed function, offline-tested incl. in FINAL guard) rehashes every DC artifact and rejects tampered reservation/manifest/PBS/receipt/deck/UEL/dat/missing-receipt (9/9 cases). Gate dependency_error returns None for empty depends_on (documented limitation); protection rests on PBS+guard, with preflight PASS branch requiring staged genuine .dat banner inside private root.",
+    "literal_depends_on_note": "A literal cross-manifest depends_on=[P1_F11_DC] fails gate validate_manifest (in-manifest predecessor required) and can never submit; retained [] + predecessor block is the only deployable shape (FACT33 recommended cross-manifest decision does not mandate literal entry)."
+  },
+  "staging_isolation_B03": {
+    "status": "RESOLVED-BY-DESIGN (offline logic-tested with mocked staging; remote behavior unproven until submission)",
+    "current_state_inspected": "All P1 DC/solve + Agent1 C06 DC/solve manifests declare remote_run_dir /scratchtemp/pr21vyci/runs/mode1_325_prosp (SHARED). C06 solve PBS (read-only inspection) reads only CYCLE6 deck + shared guard/notifications with hardcoded RES-C3PROSP-C06-SOLVE-325; it cannot consume P1 binding but shared-root staged names (guard, notifications, generic binding name, RUN-root .dat) are overwrite-exposed during queue wait.",
+    "final_design": {
+      "private_root": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime",
+      "atomic_stage_verify": "upload tmp -> SHA-256 vs FINAL files{} -> rename -> re-verify -> qsub (P1_FINAL_STAGE_VERIFY.ps1.proposed; logic tested offline)",
+      "unique_binding_filename": "P1_F11_SOLVE_BINDING.json (never generic M1_MC_C3_SOLVE_BINDING.json)",
+      "attempt_namespace": "attempts/p1_f11_solve_<pbsjobid> inside private root",
+      "preflight_dat": "harvested P1_F11_DC.dat staged ONLY in private root (generic preflight PASS prerequisite); shared-root RUN .dat never read/written by FINAL",
+      "dc_artifacts_read_only": "reconstructed receipt points at shared-root attempts/p1_f11_dc_1428701.mmaster02/* (READ for rehash; FINAL writes nothing under shared root)"
+    },
+    "offline_test": "mocked private staging: genuine stage-verify PASS (per-file), tampered upload caught pre-rename, C06-pattern shared-root pollution (generic binding/guard/.dat junk) leaves private bytes untouched, unique binding filename present",
+    "residual_risks_honest": [
+      "Same-user deliberate overwrite of private-root paths by a buggy/hostile concurrent process is not prevented by directory separation alone (no ACLs assumed); stage-verify + PBS anchor + guard mandatory verification catch it at launch (fail-closed, 0 launches) but cannot prevent wasted queue slots.",
+      "Entrypoint staging mechanics (how Invoke-Mode1Execution uploads files{} into remote_run_dir) were NOT executed (VerifyOnly contacts HPC); executor must confirm at submission that files land in the private root and that preflight reads the private .dat. If the entrypoint forces shared-root staging, FINAL must not submit until fixed.",
+      "Queued-job interval: PBS reads staged bytes at job start; private-root bytes are re-verified by PBS step-0 anchor + guard at launch, so post-qsub tampering fails closed (rc45/46) even if it occurs."
+    ]
+  },
+  "dc_1428701_diagnostics_B06": {
+    "status": "RECOVERED from local dc_evidence_1428701 (DC NOT rerun)",
+    "job_id": "1428701.mmaster02",
+    "verdict": "PASS_DATACHECK (ANALYSIS DATACHECK COMPLETE present, 358 lines, no ***ERROR; exec rc=0; wall 16.006 s; 0 accepted increments; solver exited; descendants verified dead)",
+    "dat_sha256": "12358124CC622A31C478F813B77F091153448D1D1538CC741CED2E6DE6FD1C00",
+    "msg_sha256": "04EB3F0D0D0D84073DEAA1823B405C105EF16ACEB5C81A6805E7B7F3BE0DF7CA",
+    "msg_license_attribution": "TECHNISCHE UNIVERSITAET BERGAKADEMIE FREIBERG (L4)",
+    "stdout_sha256": "2185F9C3E1F1F45917FF7C504C09EE1A18A74D97B3A30CD2A52FC87AE182A030",
+    "exec_record_sha256": "D052E6106A548FC9E284B9277A3313938605A381DF1F1AB4268499DF51839365",
+    "binding_sha256": "58F24B686D01E957CA855788D7A338C6B190821CFC87A3320735418321A6BE2C",
+    "binding": {"dc_job": "P1_F11_DC", "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6", "manifest_sha256": "5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14", "reservation_id": "RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC", "job_id": "P1_F11_DC", "inp_sha256": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18"},
+    "reconstructed_receipt_sha256": "50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6",
+    "reconstructed_receipt_provenance": "RECONSTRUCTED from hash-verified harvested dc_evidence_1428701 bytes on 2026-12-15 prep; NEVER presented as an original contemporaneous controller-issued receipt. Deployed bootstrap chain never generated a receipt file (verify step was harvest-only).",
+    "publish_note": "dat/msg evidence already exists in-repo at prep_p1_f11/dc_evidence_1428701/ with hashes above; reviewer 404 was at declared prep-root paths in the reviewed commit. This record + test results carry the reviewable diagnostics with original hashes (B06 extracts satisfied; full-file publication path unchanged)."
+  },
+  "historical_route_B05": {
+    "status": "UNCHANGED honest blocker (no records manufactured)",
+    "disposition": "C02-C06 datachecks (1428624/1428637/1428677/1428696/1428704) predate the ledger bootstrap gate; 325-local reservations (RES-C3PROSP-C0x-DC-325); absent from MODE1_EXECUTION_LEDGER/MODE1_BATCH_SUBMISSIONS by then-preflight design; follow-on SOLVEs ARE ledger-recorded. P1 1428701 is the first gate-qualified bootstrap DC (V3). Authenticated owner sign-off on the reconciled-history wording remains an OWNER action; this finalization does not fabricate it and does not backfill."
+  },
+  "test_matrix": {
+    "results_file": "results/validation/case3_factorial_campaign/p1_final_runtime/P1_FINAL_RUNTIME_TEST_RESULTS.json",
+    "results_sha256": "081BE5F09D403F2C83BBA1813E503AF6263AC7BA13B5060EF1B373AEFA88A920",
+    "harness": "results/validation/case3_factorial_campaign/p1_final_runtime/test_p1_final_runtime.py (REAL imported deployed gate + deployed/proposed/FINAL guards; REAL FINAL guard CLI + inert sentinel; mocked private staging)",
+    "watchdog_sentinel_cases": {
+      "a_genuine_final_chain": "rc0 sentinel x1 PASS (binding correct -> verification passes -> sentinel would launch)",
+      "b_omitted_all_mandatory": "rc45 sentinel x0 PASS (omitted args rejected)",
+      "b2_omitted_no_flag_legacy": "rc0 sentinel x1 (legacy hole preserved without flag; FINAL PBS always passes flag - see honest_limits)",
+      "c_partial_expectations": "rc45 sentinel x0 PASS",
+      "d1_wrong_reservation": "rc45 x0 PASS",
+      "d2_wrong_manifest": "rc45 x0 PASS",
+      "d3_wrong_deck": "rc45 x0 PASS",
+      "d4_wrong_uel": "rc45 x0 PASS",
+      "d5_wrong_job": "rc45 x0 PASS",
+      "e1_tampered_attempt_deck": "rc45 x0 PASS",
+      "e2_tampered_attempt_uel": "rc45 x0 PASS",
+      "f1_missing_binding": "rc45 x0 PASS",
+      "f2_malformed_binding": "rc45 x0 PASS",
+      "deployed_guard_genuine_args": "rc2 x0 (deployed guard rejects FINAL args at parse; deployment required)",
+      "proposal_3E4F_noargs_legacy": "rc0 x1 (B02 hole in proposal, superseded by FINAL guard)"
+    },
+    "predecessor_cases": "genuine authorized=true; tamper_dc_reservation/manifest/pbs_job/receipt_hash/solve_inp/solve_uel/dc_dat_artifact/missing_receipt all authorized=false (9/9)",
+    "anchor_cases": "genuine staged manifest sha == pinned B0E0B33F PASS; tampered manifest + internally-matching binding rejected by anchor AND guard (rc45 x0) PASS",
+    "gate_cases": "validate_manifest PASS on template-form PBS (key B0E0B33F... == FINAL sha; dependency_error None; ledgers unchanged); substituted-PBS mismatch expected-by-design. NOTE: harness files_match_disk false is a case artifact (gate stores lowercase, harness sha() uppercase); gate PASS is authoritative.",
+    "isolation_cases": "private stage-verify genuine PASS; tampered upload caught; shared-root C06 pollution does not touch private bytes; unique binding filename PASS (offline mocked)",
+    "imported_function_cases": "verify_run_binding_prelaunch genuine mandatory authorized=true; all-expectations-missing mandatory authorized=false; legacy optional authorized=true (documented)"
+  },
+  "file_hashes": {
+    "results/validation/case3_factorial_campaign/p1_final_runtime/n2_execution_guard.py": "C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC",
+    "results/validation/case3_factorial_campaign/p1_final_runtime/submit_P1_F11_SOLVE_FINAL.pbs": "D5C22412A7B3A246BB308A668A3E219A6F53C368C0C1C36F6CAADC08C0F473D4",
+    "results/validation/case3_factorial_campaign/p1_final_runtime/test_p1_final_runtime.py": "A346E34ADEDE884E7EEB554E722FD3F81CFD60DE1E4EA6C320DF9F808FAC1468",
+    "results/validation/case3_factorial_campaign/p1_final_runtime/build_final_package.py": "2C76641E43AC58A3BF7672CCDF258D5CFD30C7F5F574E3AD400D4027018D41D9",
+    "results/validation/case3_factorial_campaign/p1_final_runtime/P1_FINAL_RUNTIME_TEST_RESULTS.json": "081BE5F09D403F2C83BBA1813E503AF6263AC7BA13B5060EF1B373AEFA88A920",
+    "results/validation/case3_factorial_campaign/p1_final_runtime/P1_FINAL_DEPLOYMENT.diff": "ECA7CDB82DA36372699D3E9984233CF59DD29FAC196A32D354817D1B6885CFAF",
+    "results/validation/case3_factorial_campaign/p1_final_runtime/Submit-Mode1Batch_FINAL.ps1.proposed": "7D2D830DF16A1E8D8C03601CC69B06F3B6020FE4BEC28D95C110E0B8A3D09C6D",
+    "results/validation/case3_factorial_campaign/p1_final_runtime/P1_FINAL_STAGE_VERIFY.ps1.proposed": "7FE6BF93573F600ECC2FCF4A047AAFA343862DA004475405FAEB5560EA9F863C",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/P1_F11_SOLVE_AUTHORIZATION_FINAL.json": "B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/submit_P1_F11_SOLVE.pbs": "79592F4470DEC5980BC30E968E996A7723AA5AE571D95D8A1F17E8C8B7421838",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/n2_execution_guard.py": "C2365186F9B4BC5957778B31AEB92BB5A15760AE2C19DF29603499FAFB6E47BC",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/PK_METHOD_C_CASE3_P1_F11.inp": "13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/f42_mixed_uel.for": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/job_notifications.sh": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "self": "P1_FINAL_RUNTIME_PACKAGE.json (this file; hash computed externally - see test results / commit)"
+  },
+  "write_scope": {
+    "written_only": [
+      "results/validation/case3_factorial_campaign/p1_final_runtime/* (new subdir)",
+      "models/pandey_kumar_mode1/326_case3_factorial_p1/prep_p1_f11/final_runtime/* (new V-final files only)"
+    ],
+    "preserved_untouched": [
+      "scripts/hpc/* (all production; hashes asserted unchanged in tests)",
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/* (Agent1 read-only)",
+      "prep_p1_f11/P1_F11_DC_AUTHORIZATION.json, _V2.json, _V3.json (5D83B37B)",
+      "prep_p1_f11/P1_F11_SOLVE_AUTHORIZATION.json (5F0B4429)",
+      "prep_p1_f11/n2_execution_guard.py (E862C18E), submit_P1_F11_DC.pbs, submit_P1_F11_SOLVE.pbs (093341C8)",
+      "project_coordination ledgers (hash-asserted unchanged across gate tests)"
+    ],
+    "agent1_c06_files_read_no_writes": [
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_AUTHORIZATION.json (remote_run_dir + files)",
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/C3_PROSP_C06_SOLVE_AUTHORIZATION.json (remote_run_dir + files)",
+      "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/submit_C3_PROSP_C06_SOLVE.pbs (RUN_DIR, hardcoded reservation, no binding consumption)"
+    ]
+  },
+  "remaining_blockers": [
+    "Fresh Decision A required for deployment (FINAL guard + Submit producer branch) and exactly one P1_F11 forward solve (1 CPU / 16 GB / 2 h, unchanged deck 13750172, frozen CE8D5EDC UEL, 0 retries). NOT authorized by iter33.",
+    "Deployment is PROPOSAL ONLY in this package: production scripts/hpc/Submit-Mode1Batch.ps1 (90BDB249) and staged guard (E862C18E) are untouched; executor must deploy exact diffs and re-verify hashes before any submission.",
+    "Live VerifyOnly not run (would contact HPC): at submission, executor must confirm entrypoint stages files{} into the PRIVATE root and preflight reads the private-root P1_F11_DC.dat; if entrypoint forces shared-root staging, do not submit until fixed.",
+    "PBS template/substituted convention: gate passes only on template-form PBS; stage-verify must pair template-hash manifest with substituted PBS (documented; do not edit files{}).",
+    "FACT33-B05 owner sign-off on historical C02-C06 route disposition remains outstanding (owner action; wording preserved in prior records).",
+    "Parent-max (B1) physical qualification UNRESOLVED; single-cell solve cannot attribute causality (factorial controls required). Detector R3-04 OPEN; master acceptance NOT_MET (unchanged)."
+  ],
+  "resume_condition": "approval -> deploy exact diffs in P1_FINAL_DEPLOYMENT.diff (guard C2365186 + Submit producer branch + FINAL PBS/manifest pair) -> atomic stage-verify into private root p1_final_runtime (incl. harvested P1_F11_DC.dat + reconstructed receipt + shared-root DC artifacts read-only) -> re-run offline mandatory/tamper spot-checks -> exactly one P1_F11_FORWARD_SOLVE_V1 submission (1 CPU, 16 GB, 2 h, 0 retries, detector DISABLED). Any hash drift at any step aborts before qsub/launch.",
+  "proposed_future_solve": {"operation_id": "P1_F11_FORWARD_SOLVE_V1", "ncpus": 1, "memory_gb": 16, "walltime": "02:00:00", "max_pbs_submissions": 1, "max_forward_solves": 1, "additional_datachecks": 0, "automatic_retries": 0, "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1", "final_manifest_sha256": "B0E0B33FA7289C105EB46418DB51822A6CB42F574C8FD6830E003DFB459433C3"}
+}

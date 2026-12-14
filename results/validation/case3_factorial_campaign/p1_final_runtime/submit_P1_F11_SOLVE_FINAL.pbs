@@ -1,0 +1,73 @@
+#!/bin/bash
+#PBS -N P1_F11_SOLVE
+#PBS -l select=1:ncpus=1:mem=16gb
+#PBS -l walltime=02:00:00
+#PBS -q entry_imfdfkmq
+#PBS -j oe
+#PBS -r n
+#PBS -o /scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime/submit_P1_F11_SOLVE.log
+#PBS -m abe
+#PBS -M pr21vyci@mailserver.tu-freiberg.de
+
+set -euo pipefail
+# iter33 FINAL (P1_F11_FINAL_RUNTIME_PACKAGE_V1): P1-PRIVATE staging root.
+# The shared mode1_325_prosp root is Agent1/C06 territory (read-only for P1);
+# every P1 staged byte for this operation lives under p1_final_runtime/.
+RUN_DIR="/scratchtemp/pr21vyci/runs/mode1_325_prosp/p1_final_runtime"
+mkdir -p "${RUN_DIR}/attempts"
+cd "${RUN_DIR}"
+if [[ "$(pwd -P)" =~ ^/home/ ]]; then exit 88; fi
+export JOB_NAME="P1_F11_SOLVE"
+export NOTIFICATION_CONFIG="${NOTIFICATION_CONFIG:-${HOME}/.config/adaptive-remeshing/notifications.env}"
+source "${RUN_DIR}/job_notifications.sh"
+notification_load_config
+notification_install_terminal_trap
+notify_start
+if ! type module >/dev/null 2>&1; then
+    source /etc/profile.d/lmod.sh 2>/dev/null || source /usr/share/Modules/init/bash 2>/dev/null || true
+fi
+module purge
+module load gcc/11.4.0 intel/2024.2.0 abaqus/2023
+module load python/gcc/11.4.0/3.11.7
+command -v ifort
+ATTEMPT_ID="p1_f11_solve_${PBS_JOBID:-manual}"
+ATTEMPT_DIR="${RUN_DIR}/attempts/${ATTEMPT_ID}"
+mkdir -p "${ATTEMPT_DIR}"
+cp -p "${RUN_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp"
+cp -p "${RUN_DIR}/f42_mixed_uel.for" "${ATTEMPT_DIR}/f42_mixed_uel.for"
+cd "${ATTEMPT_DIR}"
+# Runtime binding consumption (iter33 FINAL; fail-closed BEFORE Abaqus launch):
+#  0) Authenticated manifest anchor: staged solve-manifest bytes must hash to the
+#     FINAL manifest SHA-256 pinned below (trusted, from the approved package).
+#     The expected solve reservation is derived from that PINNED hash, never
+#     from staged bytes alone (closes the mutually-consistent-staging hole).
+#  1) Consume engine-deployed P1_F11_SOLVE_BINDING.json (unique per-operation
+#     filename ${RUN_DIR}/P1_F11_SOLVE_BINDING.json; never the generic shared name).
+#  2) Pin DC receipt SHA-256; run guard verify-solve-precondition (reopens+rehashes
+#     every DC artifact; verifies solve attempt copies vs expected deck/UEL).
+#  3) Guard run-watchdog with --mandatory-binding: pre-launch binding verification
+#     runs UNCONDITIONALLY (exit 45, zero launches, on any missing/partial/tampered
+#     expectation) before the watchdog can invoke the solver.
+# Any failure aborts via set -e / rc45 before Abaqus. Detector: notification trap
+# only (observation-only; no detector invocation).
+EXPECTED_SOLVE_MANIFEST_SHA256="__FINAL_MANIFEST_SHA256__"
+EXPECTED_DC_MANIFEST_SHA256="5D83B37BE6C01C883A425064619E50CD9EF7D8DDFEE578C3718E59A4DA840E14"
+EXPECTED_DC_RESERVATION_ID="RES-M1C3-N2-5D83B37BE6C0-P1_F11_DC"
+EXPECTED_DC_PBS_JOB_ID="1428701.mmaster02"
+EXPECTED_DC_RECEIPT_SHA256="50047BADC5C4740D4E960F30FD82550D0EA0911DB3995FE855EB1184CAAA02D6"
+EXPECTED_INP_SHA256="13750172C8C811D71170B68AB70EF5EC72CC2B3F869F01EE4A6D5EB6D5A60B18"
+EXPECTED_UEL_SHA256="CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+SOLVE_MANIFEST="${RUN_DIR}/P1_F11_SOLVE_AUTHORIZATION_FINAL.json"
+SOLVE_BINDING="${RUN_DIR}/P1_F11_SOLVE_BINDING.json"
+DC_RECEIPT="${RUN_DIR}/N2_DATACHECK_RECEIPT_P1_F11.json"
+SOLVE_MANIFEST_SHA256="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper())' "${SOLVE_MANIFEST}")"
+if [[ "${SOLVE_MANIFEST_SHA256}" != "${EXPECTED_SOLVE_MANIFEST_SHA256}" ]]; then
+    echo "FATAL: staged solve manifest SHA-256 ${SOLVE_MANIFEST_SHA256} != pinned FINAL ${EXPECTED_SOLVE_MANIFEST_SHA256}; refusing launch" >&2
+    exit 46
+fi
+EXPECTED_SOLVE_RESERVATION_ID="RES-M1C3-N2-${EXPECTED_SOLVE_MANIFEST_SHA256:0:12}-P1_F11_SOLVE"
+RES_ID="$(python3 -c 'import json,sys; b=json.load(open(sys.argv[1])); assert b.get("job_id")=="P1_F11_SOLVE", "binding job_id mismatch"; assert str(b.get("solve_reservation_id") or "")==sys.argv[2], "binding solve_reservation_id mismatch"; assert str(b.get("manifest_sha256") or "").upper()==sys.argv[3], "binding manifest_sha256 mismatch"; assert str(b.get("inp_sha256") or "").upper()==sys.argv[4], "binding inp_sha256 mismatch"; assert str(b.get("uel_sha256") or "").upper()==sys.argv[5], "binding uel_sha256 mismatch"; print(b["solve_reservation_id"])' "${SOLVE_BINDING}" "${EXPECTED_SOLVE_RESERVATION_ID}" "${EXPECTED_SOLVE_MANIFEST_SHA256}" "${EXPECTED_INP_SHA256}" "${EXPECTED_UEL_SHA256}")"
+python3 -c 'import hashlib,sys; h=hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest().upper(); assert h==sys.argv[2], "DC receipt SHA-256 mismatch (%s != %s)" % (h, sys.argv[2])' "${DC_RECEIPT}" "${EXPECTED_DC_RECEIPT_SHA256}"
+python3 "${RUN_DIR}/n2_execution_guard.py" verify-solve-precondition --receipt-path "${DC_RECEIPT}" --expected-dc-job P1_F11_DC --expected-dc-reservation-id "${EXPECTED_DC_RESERVATION_ID}" --expected-dc-receipt-sha256 "${EXPECTED_DC_RECEIPT_SHA256}" --expected-dc-pbs-job-id "${EXPECTED_DC_PBS_JOB_ID}" --expected-manifest-sha256 "${EXPECTED_DC_MANIFEST_SHA256}" --solve-attempt-inp "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" --solve-attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel.for" --expected-inp-sha256 "${EXPECTED_INP_SHA256}" --expected-uel-sha256 "${EXPECTED_UEL_SHA256}"
+python3 "${RUN_DIR}/n2_execution_guard.py" run-watchdog --mandatory-binding --work-dir "${ATTEMPT_DIR}" --stdout-log "${ATTEMPT_DIR}/P1_F11_SOLVE_stdout.log" --sta-path "${ATTEMPT_DIR}/P1_F11_SOLVE.sta" --inactivity-s 7200 --wall-s 6600 --exec-record "${ATTEMPT_DIR}/P1_F11_SOLVE_exec_record.json" --attempt-id "${ATTEMPT_ID}" --reservation-id "${RES_ID}" --binding-json "${SOLVE_BINDING}" --expected-reservation-id "${EXPECTED_SOLVE_RESERVATION_ID}" --expected-manifest-sha256 "${EXPECTED_SOLVE_MANIFEST_SHA256}" --expected-inp-sha256 "${EXPECTED_INP_SHA256}" --expected-uel-sha256 "${EXPECTED_UEL_SHA256}" --expected-job-id "P1_F11_SOLVE" --expected-dc-job "P1_F11_DC" --attempt-inp "${ATTEMPT_DIR}/PK_METHOD_C_CASE3_P1_F11.inp" --attempt-uel "${ATTEMPT_DIR}/f42_mixed_uel.for" -- abaqus job=P1_F11_SOLVE input="PK_METHOD_C_CASE3_P1_F11.inp" user="f42_mixed_uel.for" cpus=1 memory="16 gb" interactive
+echo "P1F11_SOLVE_FINISHED"
