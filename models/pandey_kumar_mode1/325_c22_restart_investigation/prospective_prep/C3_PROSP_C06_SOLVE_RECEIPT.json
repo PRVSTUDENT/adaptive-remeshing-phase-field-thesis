@@ -1,0 +1,28 @@
+{
+  "record": "C3-PROSPECTIVE-C06-FRESH-SOLVE_RECEIPT",
+  "executor_model": "muse-ember-1.1",
+  "classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT (2nd consecutive genuine FRESH transition)",
+  "authorization": "Transport-validated Decision A HND-C22R-C06DC-20261215-001 (C3-PROSP-C06-FRESH-FORWARD-SOLVE-V1). Consumed once; 0 retries; detector DISABLED/observation-only.",
+  "pbs_job_id": "1428721.mmaster02",
+  "deck_sha256": "CD943A434A604474CF7531DA0BB81503D4E2C04CA442C059153A2D8F7DBFB2C0",
+  "fresh_receiver_sha256": "6DBC5EE557FF3D10721D5A16C8AA65F5F3DE4FCAC4739A69251CE8623FF56A1E",
+  "outcome": {
+    "abaqus_verdict": "THE ANALYSIS HAS COMPLETED SUCCESSFULLY",
+    "terminal": "Step-2 inc269, LPF=1.00; terminal .dat RF2=1.7557352 kN @ u2=0.11001029 mm",
+    "counts": {"accepted_step2": 269, "cutback_attempts_step2": 29},
+    "matched_load_continuity": {"donor_C05_RF2_kN": 1.9194119, "hold_terminal_RF2_kN": 1.8783151, "deviation_pct": -2.1411, "gate_pm5": "PASS"},
+    "sm_classification": "COMPLETED_WITH_QUALIFIED_ADVANCEMENT",
+    "mesh_classification": "FRESH (CAE-generated from authentic C05 donor)"
+  },
+  "sequence": "C02+C03+C04 qualified (historical receivers) + C05+C06 qualified (fresh receivers) = 5 consecutive qualified prospective transitions, all COMPLETED_WITH_QUALIFIED_ADVANCEMENT.",
+  "evidence_files_local": {
+    "sta_sha256": "4FF83E908D64570012D0D4E0F9984DEAD03EF17F0F684D549BE72787FE06AC2C",
+    "msg_sha256": "0C5CECDB0FDE1AB0740CEE1B5F31A9354B579550AA9F8200B1DD269632EBCAAD",
+    "dat_sha256": "D28937CE69AE5A592D945D2EB4411D9095D33C651E6DE104D4FA028E1B1FA24F",
+    "exec_record_sha256": "2C6CCFD756ED15667E74FA290660859624AF8FBE0B5D759A9626766A771AA712",
+    "stdout_sha256": "A1E186171F638E7C6D46F3754B3CE6D13C64170F752A06D9DF2D25F00341916B"
+  },
+  "remote_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_325_prosp/attempts/c3prosp_c06_solve_1428721.mmaster02/",
+  "accounting": {"pbs_consumed_this_operation": 1, "full_solves": 1, "retries": 0, "campaign_pbs_total": 19},
+  "next": "Sequence extension (C07 fresh) or detector-activation track (R3-04) per reviewer direction; fixed-mesh severance reference still missing."
+}
