@@ -1,0 +1,23 @@
+{
+  "record": "RF_PIPELINE_FREEZE_V2",
+  "executor_model": "muse-ember-1.1",
+  "authorization": "Validated reply HND-C22R-ACTEVID-20261214-001 (INSUFFICIENT_EVIDENCE; required_revision=CORRECT_OR_PROVE_CORRECTED_REACTION_FORCE_DATA_PATH; RF-01..10 + RF-T01..12; threshold config CONFIRMED_AS_CASE3_VALIDATION_CANDIDATE_ONLY 0.95/0.01/2)",
+  "status": "IMPLEMENTED_OFFLINE_AWAITING_ACTIVATION_REVIEW (production activation still NOT approved; candidate remains disabled-by-default)",
+  "implementation": {
+    "module": "rf_pipeline.py (schema v2; validate/recover/causal-peak/gate; MISSING!=INVALID!=STALE!=authentic ZERO)",
+    "tests": "test_rf_pipeline.py -> RF_PIPELINE_REGRESSION_TESTS.json: 12/12 PASS incl. RF-T01 defect reproduction, RF-T07/T08 end-to-end mocked termination through corrected extractor (stop C23 conf2 / C22 conf1), RF-T12 sticky COMPLETE precedence",
+    "detector_reuse": "FC suite (16/16) unchanged; detector now fed via corrected extractor in e2e tests"
+  },
+  "downstream_consumer_audit": {
+    "orchestrator_consumers_of_RF_fields": ["check_completion (legacy + candidate input)", "donor-load diagnostics/warnings (L1701-1717)", "state-advanced prints"],
+    "NOT_consumers": ["load advancement (uses terminal_u2 - extracted correctly, verified in log)", "mesh generation (tip/damage-driven)", "transfer operators (field-based)"],
+    "historical_scientific_results_classification": {
+      "force_continuity_gates_pm5pct": "UNAFFECTED - computed by independent ODB/DAT metrics pipeline (case3_method_c_metrics.json provenance), not orchestrator state RF",
+      "supervisor_figures_load_displacement": "UNAFFECTED - independent extraction (same metrics pipeline)",
+      "cycle_overrun_itself": "AFFECTED (the defect's sole scientific consequence): 37-38 unnecessary post-severance cycles run; their state fields remain authentic solver outputs, just wasted computation",
+      "cost_accounting": "AFFECTED only in that post-C23 cycles were spent; per-cycle costs in metrics are authentic"
+    }
+  },
+  "accounting": {"pbs": 0, "solves": 0, "datachecks": 0},
+  "next": "Activation re-review with this evidence; then DET-1 preparation (priority 3); production activation only on explicit APPROVE."
+}
