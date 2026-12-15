@@ -1,0 +1,38 @@
+{
+  "record": "CTRL_REQUIRE_EXCEPTION_CONTRACT_SINGLE_FILE_DEPLOYMENT_CLOSURE",
+  "operation_id": "CTRL_REQUIRE_EXCEPTION_CONTRACT_SINGLE_FILE_DEPLOYMENT_V1",
+  "status": "APPROVED_PENDING_B45K_TERMINAL_DEPLOYMENT",
+  "independent_review_correlation_id": "HND-C22R-ORCH52-20261215-001",
+  "independent_review_sha256": "02F9A62D2022B0F09B0265C9527EFEE7E0A6E352FDF6F2947E2D4EC346E51EA4",
+  "candidate_path": "results/validation/case3_orchestration/agent3_require_regression_v1/candidate/preflight_package49_authorization.py",
+  "candidate_sha256": "DD2A732F4AFE449E7851E543D38A4B906AF42BCF27FFE0EB44B7700178BCAA45",
+  "target_path": "scripts/hpc/preflight_package49_authorization.py",
+  "current_deployed_baseline_sha256": "53763DC70FF575758137770CEB63943FC9E06E6235B879044A7E5E6E6988476F",
+  "diff_sha256": "F4CBF704238B5FC39543992ED78D585D592F8CBF41AFDB269FC42E61E23797B0",
+  "verified_at_utc": "2026-12-15T13:23:38.929971+00:00",
+  "byte_verification_passed": true,
+  "deployment_allowed_now": false,
+  "blocker_reason": "B45K job 1428866.mmaster02 is still queued; must not interfere with active B45K transaction; deployment only after authentic terminal reconciliation and complete attempt-evidence preservation.",
+  "rollback_procedure": [
+    "Before deployment, backup current scripts/hpc/preflight_package49_authorization.py (sha 53763DC7...) byte-identical locally and on the login-node standalone copy",
+    "After terminal B45K reconciliation, byte-copy candidate DD2A732F... to scripts/hpc/preflight_package49_authorization.py without line-ending conversion",
+    "Re-hash to DD2A732F... and sync the corresponding existing login-node copy; verify remote sha256",
+    "Run full Package 312 regression file and v3 static qualification harness",
+    "To roll back: restore the 53763DC7... backup byte-identically and re-hash"
+  ],
+  "post_terminal_conditions_status": {
+    "b45k_terminal_state_required": "PENDING (job 1428866.mmaster02 Q)",
+    "harvest_and_preserve_b45k_attempt_artifacts": "PENDING",
+    "no_other_active_transaction_depends": "TO_VERIFY_AT_RELEASE",
+    "candidate_and_baseline_hash_recompute": "PASSED (this record)",
+    "diff_scope_verified": "PASSED (ORCH52 directly inspected diff)",
+    "byte_identical_backups_and_rollback": "PREPARED (rollback_procedure)",
+    "full_offline_regression_suite": "PASSED_AT_CANDIDATE_LEVEL (REPORT.json/sandbox; rerun planned at release)",
+    "deploy_single_file_no_line_ending_conversion": "PENDING",
+    "verify_deployed_local_sha": "PENDING",
+    "sync_login_node_copy_verify_remote_sha": "PENDING",
+    "run_package312_and_v3_harness": "PENDING",
+    "versioned_deployment_aware_baseline_verification_record": "PENDING (do not suppress Q45-13; create separate versioned verified baseline record)"
+  },
+  "notes": "ORCH52 directs closing the offline assignment without extra repetitive reviews; deployment is executed after authentic B45K terminal reconciliation without another bridge approval solely for this exact deployment."
+}

@@ -1,0 +1,46 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH52-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 52,
+ "operation_id": "independent_review",
+ "reviewed_commit": "b1d4f4cd405384bdcf0d4e5893c5614f0da01455",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "CTRL_REQUIRE_REGRESSION_CANDIDATE_REVIEW",
+ "evidence_summary": {
+  "root_cause": "Confirmed: scripts/hpc/preflight_package49_authorization.py (ORCH49-deployed sha 53763DC7...) defines require twice: line 15 require(condition, message) -> RuntimeError; line 146 require(ok, reason) -> ValueError. The second rebinds the module global so all 136 call sites raise ValueError. Re-running both legacy tests against the deployed module reproduces exactly 2 errors at line 148 raise ValueError (test_case3_package312_n2_n3_hpc.py tests test_preflight_detects_missing_runtime_manifest_and_guard and test_r2_datacheck_bootstrap_and_end_to_end_mocked_gate).",
+  "candidate": "Separately versioned offline candidate results/validation/case3_orchestration/agent3_require_regression_v1/candidate/preflight_package49_authorization.py sha DD2A732F4AFE449E7851E543D38A4B906AF42BCF27FFE0EB44B7700178BCAA45 (57,629 B). Diff DEPLOYED_VS_CANDIDATE.diff sha F4CBF704238B5FC39543992ED78D585D592F8CBF41AFDB269FC42E61E23797B0: 3 hunks, +7/-5 lines (comment documenting sole RuntimeError contract; deletion of shadowing duplicate require; docstring wording ValueError->RuntimeError). CRLF preserved; no check, threshold, condition, pin value or message string altered. Not deployed; scripts/hpc production bytes unchanged (preflight 53763DC7, gate A859659A, Submit-Mode1Batch.ps1 73982C55, verifier D0F757A8).",
+  "test_evidence": "Legacy tests vs deployed module: 2 errors (ValueError) reproduced. Sandbox (candidate installed in sys.modules in child interpreter, no production overwrite): 2 legacy tests PASS (0 failures/errors; positive pre.check(payload) control returns passed=True). py_compile+import PASS; def require count=1; require(False,...) raises RuntimeError. CASE3_STANDALONE_SOLVE_PINS identical to gate. C07 and B45K standalone pin predicates identical to gate/deployed; generic no-opt-in manifest -> (None, None). Fail-closed tamper sweep: 25 tampered B45K fields + partial opt-in => 26/26 raise with byte-identical messages, type ValueError->RuntimeError. verify_standalone_pbs_contract on C07 and B45K fixture PBS: positives identical; negatives raise RuntimeError with identical message. SANDBOX_RESULT.json sha AD14F5F7...; REPORT.json BCE6E184...; REPORT.md 6F11CD3C...; CANDIDATE_HASHES.json F30479BC....",
+  "valueerror_dependency": "Repo-wide grep found no code catching/asserting ValueError from the second preflight require(); 11 files reviewed (listed in REPORT.json). v3 harness pin probes use except Exception; its ValueError handlers are int() parses. Gate's own require() still raises ValueError (untouched). ValueError inside preflight remains for malformed metadata/JSON decoding.",
+  "deployment_prerequisites_if_approved": "Single-file deployment scripts/hpc/preflight_package49_authorization.py 53763DC7... -> DD2A732F... plus re-upload of the standalone login-node copy; schedule outside the active B45K SOLVE 1428866.mmaster02; then re-run Package 312 test file and v3 static qualification harness. Note: agent3_b45k_standalone_solve_v3/deployable/DEPLOYABLE_FILES.json records pre-ORCH49 baseline ADC8F2B2, so v3 q45_13 reports production-hash mismatch against the post-ORCH49 tree regardless of this correction.",
+  "live_state": "B45K job 1428866.mmaster02 still Q (normal_imfdfkmq; qstat -f comment: Placement set is too small / insufficient resource in Qlist; no estimated start available). Agent 1 V4 (bg-19), Agent 6 V4 (bg-21) and Agent 5 integration (bg-22) running. No new PBS consumed this handoff (0). Master goal OPEN."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Independent review of Agent 3's isolated require() exception-contract regression candidate (DD2A732F..., diff F4CBF704...) and decision whether to authorize controlled single-file deployment after B45K job 1428866.mmaster02 terminates (or another timing the reviewer directs). No PBS requested or consumed this handoff. Master goal OPEN.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the isolated single-file require() correction restores the intended RuntimeError exception contract without weakening any preflight check, and whether controlled deployment is authorized before or after terminal B45K execution evidence.",
+  "expected_numerical_result": "Reviewer decision and deployment disposition for the isolated controller correction; no numerical solver execution authorized by this handoff.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}
