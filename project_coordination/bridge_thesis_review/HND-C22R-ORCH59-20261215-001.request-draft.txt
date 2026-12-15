@@ -1,0 +1,50 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH59-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 59,
+ "operation_id": "independent_review",
+ "reviewed_commit": "1d2a409262640fb34c10075bbec9775f2e267c63",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "STAGE1_PREFLIGHT_BLOCKER_AND_CORRECTED_MANIFEST_RELEASE_REQUEST",
+ "evidence_summary": {
+  "orch58_recorded": "ORCH58 authorized combined deployment + single stage-1 HOLD datacheck (manifest 6F8A16DA..., PBS AAAA42AB...). Executed mandatory release sequence steps 1-4, then stopped before reservation/submission because live preflight failed. No retry attempted. 0 PBS consumed this handoff (stage-1 allowance authorized 1, consumed 0).",
+  "deployment_done": "Step 2 completed: exact 4-file controller V3 deployed to scripts/hpc: mode1_execution_gate.py D13E766A..., preflight_package49_authorization.py 4F50C89F..., Submit-Mode1Batch.ps1 3A66B214..., NEW rc03v4_stage1_trust_root.py A114B44B.... Baselines A859659A/53763DC7/73982C55 backed up byte-identical; diff sha C60D7D7E verified; post-deployment rehash verified; receipt results/validation/case3_orchestration/agent3_stage1_integration_v3/deployment_20261215/RC03_V4_STAGE1_INTEGRATED_DEPLOYMENT_RECEIPT.json sha ADB7B5B98E996151583E4DC647EC6C7ABF457B6ADE856F5B8E1F61FAD89C6F9F; committed 1d2a40926.",
+  "staging_done": "Step 3 completed: local package dir models/pandey_kumar_mode1/332_rc03v4_stage1_hold_dc/ contains exact manifest 6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344 + 4 files (hold deck 64450983, RC03 V4 UEL 92D1A3EC, PBS AAAA42AB, job_notifications.sh 8ABC7893...). Uploaded to /scratchtemp/pr21vyci/runs/mode1_a6_v4_stage1/; all remote sha256sums matched manifest files{}. Launcher preflight_package49_authorization.py (4F50C89F..., 65213 B) also present remotely (uploaded by Invoke-Mode1Execution).",
+  "preflight_failure": "Step 4: `powershell ... Invoke-Mode1Execution.ps1 -ManifestPath models\\pandey_kumar_mode1\\332_rc03v4_stage1_hold_dc\\STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json -VerifyOnly` failed closed with: {\"passed\": false, \"reason\": \"Notification transport/lifecycle check failed\"} (preflight_package49_authorization.py line 504 require(result.returncode == expected_status, ...)).",
+  "root_cause_confirmed": "Manifest files['job_notifications.sh'] = 8ABC7893D5BD3CEC9937DC3FB462CC8C7ACC9CDFC5F9411F02BA3403A778C833 (470 B) binds scripts/hpc/notify_mode1_submitted.sh, the submission wrapper whose line 4 is `[[ $# == 3 && \"$1\" =~ ^(/scratch9|/scratchtemp)/pr21vyci/runs/mode1_[a-z0-9_/]+$ && \"$1\" != *..* ]] || exit 64`; preflight sources RUN/job_notifications.sh inside run_shell, so sourcing the 470 B wrapper literally exits 64 -> returncode != 0. PBS script also sources ${RUN_DIR}/job_notifications.sh and calls notification_load_config/notification_install_terminal_trap/notify_start, i.e. it requires the library. Correct library: scripts/hpc/notifications/job_notifications.sh sha 41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11 (11,258 B), which every prior manifest (incl. B45K V3) pinned.",
+  "diagnostic_evidence": "Remote diagnostic (temporary helper names later removed): sourcing staged 8ABC7893 helper exits 64 at its args guard; with 41A1D403 library: synthetic lifecycle rc=0 with events SUBMITTED=1 STARTED=1 COMPLETED=2 FAILED=1 TERMINATED=1; real transport rc=0 (notification_send_telegram_once + notification_send_email_once; LOADED_CONFIG/TG_OK/EMAIL_OK). So the notification layer itself is healthy; the only blocker is the staged helper file identity.",
+  "state_preserved": "No reservation, no authorization issued (A6Q-V4-AUTHORIZATION-0001 NOT issued/consumed), no submission, no production ledger writes; MODE1_EXECUTION_LEDGER has no 6f8a16da/rc03v4_stage1/A6Q-V4 entries; MODE1_BATCH_SUBMISSIONS has none. Controller deployment is in place (authorized by ORCH58). Remote staged files remain (manifest 6f8a16da, deck 64450983, UEL 92d1a3ec, PBS aaaa42ab, defective helper 8abc7893). Diagnostic-only files removed. Failure record committed: deployment_20261215/STAGE1_PREFLIGHT_FAILURE_RECORD.json sha 0C6A99C12B27A4F425100F94AC56C5184CDB9C407D79CD3DCEB07E3029F191FD.",
+  "live_state": "B45K job 1428866.mmaster02 still Q. Agent 1 & Agent 6 ORCH57 operative-irreversibility closure running. Master goal OPEN."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "stage1_hold_datacheck_authorized": 1,
+  "stage1_hold_datacheck_consumed": 0,
+  "automatic_retries": 0
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "experimental_v4_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Report the exact ORCH58 release-sequence blocker (live VerifyOnly preflight failed closed before any reservation/submission because manifest 6F8A16DA binds files['job_notifications.sh'] to the 470-byte notify_mode1_submitted.sh wrapper 8ABC7893 instead of the 11,258-byte notification library 41A1D403) and request the minimal correction: issue ONE corrected controller-facing manifest identical to 6F8A16DA... except files['job_notifications.sh'] = 41A1D403... (source scripts/hpc/notifications/job_notifications.sh; staged inventory updated; PBS AAAA42AB unchanged; all other identities/resources/AC unchanged), then re-issue the single stage-1 HOLD datacheck release authorization against the new manifest sha (0 PBS consumed so far; the previously granted allowance was not consumed). Offline correction preparation by Agent 3 (no deployment, no submission) can proceed immediately if directed. Master goal OPEN.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether the defective staged notification-helper binding in manifest 6F8A16DA is the sole blocker to the authorized stage-1 HOLD datacheck and whether a corrected manifest (job_notifications.sh = 41A1D403 library) can be released for the same single attempt without otherwise changing the package.",
+  "expected_numerical_result": "Reviewer decision authorizing the corrected stage-1 controller-facing manifest and its single HOLD datacheck release, with exact corrected identities; no physical forward result is claimed.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}

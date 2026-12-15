@@ -1,0 +1,62 @@
+{
+  "record": "RC03_V4_STAGE1_NOTIFICATION_LIBRARY_CORRECTION_RECEIPT",
+  "correction_id": "RC03_V4_STAGE1_NOTIFICATION_LIBRARY_BINDING_CORRECTION_ORCH59",
+  "created_at_utc": "2026-12-15T16:08:56.558269+00:00",
+  "review_correlation_id": "HND-C22R-ORCH59-20261215-001",
+  "original_manifest": {
+    "path": "models/pandey_kumar_mode1/332_rc03v4_stage1_hold_dc/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V1.json",
+    "sha256": "6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344",
+    "status": "ORCH58_RELEASE_PREFLIGHT_FAILED_SUBMISSION_WITHHELD_SUPERSEDED_NON_EXECUTABLE"
+  },
+  "corrected_manifest": {
+    "path": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/STAGE1_HOLD_DATACHECK_CONTROLLER_LAUNCH_MANIFEST_V2.json",
+    "sha256": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049",
+    "matches_reviewer_independent_value": true,
+    "bytes": 15887
+  },
+  "byte_transformation": {
+    "old_literal": "8abc7893d5bd3cec9937dc3fb462cc8c7acc9cdfc5f9411f02ba3403a778c833",
+    "new_literal": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "occurrences_replaced": 1,
+    "only_json_field_changed": "files.job_notifications.sh",
+    "length_preserved_chars": 15887
+  },
+  "notification_sources": {
+    "incorrect_source": "scripts/hpc/notify_mode1_submitted.sh",
+    "incorrect_sha256": "8ABC7893D5BD3CEC9937DC3FB462CC8C7ACC9CDFC5F9411F02BA3403A778C833",
+    "correct_library_source": "scripts/hpc/notifications/job_notifications.sh",
+    "correct_library_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "staged_as": "models/pandey_kumar_mode1/333_rc03v4_stage1_hold_dc_v2/job_notifications.sh",
+    "staged_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+    "submission_wrapper_still_separate": "scripts/hpc/notify_mode1_submitted.sh (8ABC7893...)"
+  },
+  "corrected_package_files": {
+    "PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+    "f42_mixed_uel_restart_aware_rc03_v4.for": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "submit_M1_RC03V4_S1_HOLD_DC.pbs": "AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2",
+    "job_notifications.sh": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11"
+  },
+  "unchanged_identities": {
+    "pbs_sha256": "AAAA42AB98C9DCEAFA9297BEF507BF9FB6B9B6E4B5B23A97384A7481250C15A2",
+    "hold_only_deck_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+    "experimental_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "experimental_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "source_model_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "canonical_mesh_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+    "controller_deployed": {
+      "scripts/hpc/mode1_execution_gate.py": "D13E766A6BA05F32FB776648D565C5EE2CA803F777D778B0DE3C5807F1277B47",
+      "scripts/hpc/preflight_package49_authorization.py": "4F50C89F80BC6EA8D6B73919EB5F6A684DD9AE848FB858BECD5A4AC95FFC97FF",
+      "scripts/hpc/Submit-Mode1Batch.ps1": "3A66B214688267D016FFB3C4B2FFD912C17DC2059EA996BEFE88E74CED97272E",
+      "scripts/hpc/rc03v4_stage1_trust_root.py": "A114B44B85D97B0D9C9348014A0604F4711D1A622D307ECE730C362F8D9C2DE4"
+    }
+  },
+  "authorization_supersession": {
+    "previous_review": "HND-C22R-ORCH58-20261215-001",
+    "previous_manifest": "6F8A16DA483B886FC6EF132B75C4DAA92CB1830DBD5BEDA8A6F5CE07262CA344",
+    "previous_status": "PREFLIGHT_FAILED_SUBMISSION_WITHHELD__ALLOWANCE_UNCONSUMED",
+    "corrected_review": "HND-C22R-ORCH59-20261215-001",
+    "corrected_manifest": "D13321FFDC47724E5715760B10DF168F45CD31ACAE2AAD89786075E64D17F049",
+    "accounting_rule": "Single replacement allowance; no additional allowance. Old ORCH58 manifest is superseded and must not be executed.",
+    "expected_reservation_id": "RES-M1C3-N2-D13321FFDC47-c3_c07q_a1_s1_hold_dc"
+  }
+}
