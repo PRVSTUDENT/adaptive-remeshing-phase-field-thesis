@@ -1,0 +1,104 @@
+{
+ "record": "A6_V4_READINESS_MANIFEST_CONSISTENCY_AUDIT_V1",
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": "HND-C22R-ORCH53-20261215-001",
+ "scope": "offline consistency audit of the four reviewed V4 stage manifests and the V4 records.  Nothing was modified; the reviewed package hashes are unchanged.",
+ "why_this_record_exists": "preparing an authorization-ready package requires the controller-side values to be unambiguous.  Three ambiguities were found in the reviewed manifests.  None requires a UEL change and none requires a new source identity; all three must be resolved by the CONTROLLER at contract-write time and are stated in the prepared authorization request.",
+
+ "findings": [
+  {
+   "id": "V4-R-MC-01",
+   "severity": "MATERIAL__RESOLVED_BY_CONTROLLER_FIELD_DEFINITION",
+   "title": "descriptor deck_sha256 names the SOURCE C07 deck, not the deck that is launched",
+   "evidence": {
+    "all_four_manifests_launch_line": "abaqus job=<stage job> input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v4.for cpus=1 memory='16 gb' interactive",
+    "launched_input_sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+    "launched_input_bytes": 7163153,
+    "descriptor_deck_sha256_in_all_four_manifests": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+    "source_deck_bytes": 7163492,
+    "source_deck_path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+    "mesh_inventory_deck_sha256_expected": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366"
+   },
+   "relationship": "the hold-only deck is a step-block derivation of the source deck: model data lines 1-114475 are byte-identical (A6_HOLD_ONLY_DECK_DERIVATION_V1, model_data_region_sha256 4AC5FE368FC0B92B6E3A166CCFAB2EE1E19558E71E032B1FACD477AE640AA984).  The physical mesh is identical; the FILE bytes differ by 339 bytes of step keywords.",
+   "consequence_if_unresolved": "the UEL reads deck_sha256 only as a string it cross-checks between the descriptor and the authorisation (code 69).  A controller that binds the descriptor to 68489522 while launching 64450983 has a definition that cannot distinguish the launched input from the source model.  It is not a UEL defect.",
+   "required_resolution": "the controller binds deck_sha256 = 64450983D6... (the exact launched input bytes) and records the source-model lineage separately in the controller ledger issue record.  Both values are pinned in the prepared authorization request.",
+   "verified_by_offline_test": "A6_V4_READINESS_NEGATIVE_TEST_MATRIX_V1 case N13 refuses a descriptor carrying 68489522"
+  },
+  {
+   "id": "V4-R-MC-02",
+   "severity": "MATERIAL__RESOLVED_BY_CONTROLLER_INSTANTIATION",
+   "title": "mesh_sha256 is an uninstantiated placeholder in every manifest, and the offline matrix used a synthetic value",
+   "evidence": {
+    "manifest_descriptor_content": "mesh_sha256=<canonical mesh inventory sha256>",
+    "manifest_reference": "c07_receiver_mesh.canonical_inventory_sha256 = A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+    "offline_matrix_value": "MESH_SHA = 'AB'*32 in offline_tests/run_c07_rc03_matrix_v4.py (line 70)",
+    "offline_matrix_sha256": "72A620E297EFE127C8728785E275EF867F4BD4B06790935F69CBEE9794BD9B51"
+   },
+   "consequence_if_unresolved": "an uninstantiated or placeholder mesh identity would make the descriptor cross-check vacuous; the UEL would still refuse a wrong mesh via the per-element mesh digest and the type-mask check at the first restored evaluation, but the controller-side identity binding would carry no information.",
+   "required_resolution": "the controller writes mesh_sha256 = A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97 (the canonical inventory digest) in every descriptor.  The offline matrix value 'AB'*32 is a SYNTHETIC offline fixture value and must NOT be reused natively.",
+   "declared_gap": "the real 16335-element mesh digest binding has never been exercised; the offline fixture has 6 physical elements.  This is exactly the ORCH53-A6-07 remaining gap and is answered only by native stage 2/3.",
+   "verified_by_offline_test": "N12 refuses the placeholder mesh identity"
+  },
+  {
+   "id": "V4-R-MC-03",
+   "severity": "DOCUMENTARY__NO_UEL_IMPACT",
+   "title": "the reviewed records say 'five contract files' but list four",
+   "evidence": {
+    "required_files_listed": [
+     "cb_exec_mode_v3.txt",
+     "cb_exec_mode_v3.sha256",
+     "cb_attempt_auth_v1.txt",
+     "cb_attempt_auth_v1.sha256"
+    ],
+    "controller_contract_files_in_ALT_A1_V4_MANIFEST_INDEX": 4,
+    "phrases_saying_five": [
+     "STAGE1_HOLD_DATACHECK_MANIFEST.json acceptance_criteria AC1-5",
+     "STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json acceptance_criteria AC3-6",
+     "all four stage manifests prohibitions[] V4 CONTROLLER CONTRACT",
+     "A6_RC03_V4_PHYSICAL_RELEASE_CHECKLIST.json precondition P5",
+     "A6_RC03_V4_DESCRIPTOR_AUTHENTICATION_AND_CONTROLLER_BINDING.json descriptor_vs_controller_authentication.residual",
+     "A6_RC03_V4_NATIVE_ABAQUS_OPEN_QUESTIONS.json Q5"
+    ]
+   },
+   "consequence_if_unresolved": "an acceptance criterion written as 'the sha256 of all five contract files' cannot be evaluated when only four files are contracted.  AC1-5 and AC3-6 would be unmeasurable as written.",
+   "required_resolution": "the stage receipt records the sha256 of the FOUR contract files plus, for restart stages, the TWO predecessor files = six values; and additionally the sha256 of the staged .for.  The prepared authorization request states the six values explicitly so the acceptance criterion is measurable without amending the manifests."
+  },
+  {
+   "id": "V4-R-MC-04",
+   "severity": "DOCUMENTARY__NO_UEL_IMPACT",
+   "title": "the V4 source header retains two V3-era documentary lines",
+   "evidence": [
+    {"line": 66, "text": "C   file     : f42_mixed_uel_restart_aware_rc03_v3.for"},
+    {"line": 73, "text": "C   operation: A6_C07_ALT_A1_RC03_HARDENING_AND_EXPERIMENTAL_FREEZE_V3"}
+   ],
+   "classification": "DOCUMENTARY_ONLY__NOT_QUALIFICATION_BLOCKING",
+   "why_not_blocking": "both are Fortran comments; they cannot change compilation, numerics, the ABI or the UEL identity checks.  The operative identity is the compiled content anchor (enforced by the UEL, code 65) and the exact .for sha256 recorded by the controller, and the live A6-MODE diagnostic prints uel=92D1... anchor=0530...",
+   "disposition": "DO NOT MODIFY.  Preserving the V4 freeze; a cosmetic comment edit would create a new source identity and invalidate the review for no qualification benefit.",
+   "detail_record": "A6_V4_READINESS_SOURCE_DIFF_VERIFICATION_V1.json documentary_self_reference"
+  }
+ ],
+
+ "things_that_were_checked_and_are_CONSISTENT": [
+  "all four manifests bind the same experimental identity 92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F and the same anchor 05301E72...",
+  "all four manifests declare the same launched input deck 64450983... and the same hold-only deck path",
+  "all four manifests bind the same canonical receiver mesh inventory A53C80B5... and nphys 16335",
+  "all four manifests declare the same campaign C3_C07_HOLD_GATE_QUALIFICATION_V1 and operation A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+  "all four manifests are single-CPU, serial, no MPI, memory 16 GB, storage 5 GB flagged UNQUALIFIED_PROPOSAL",
+  "all four manifests set automatic_retries 0, manual_retries 0, submission_authorized false, staging_authorized false",
+  "the 0.4345087322112503 / 0.4802464932203293 force window and the 1e-7 no-healing tolerance are identical between the manifests and the reviewed thresholds",
+  "the frozen production UEL CE8D5EDC is byte-preserved: a full recursive scan of every f42_mixed_uel* *.for/*.f90 file under models/ (483 files) found 286 byte-identical CE8D5EDC copies and no other copy of that digest elsewhere; the experimental V4 source 92D1A3EC, the superseded V3 735722C8 and the rejected C1364CE1 each exist exactly once, so no experimental identity has been deployed into a production or campaign directory",
+  "V3 source 735722C8 and rejected C1364CE1 remain byte-preserved and are marked must-not-run in every manifest"
+ ],
+
+ "no_change_made": {
+  "reviewed_manifests_modified": false,
+  "reviewed_records_modified": false,
+  "v4_source_modified": false,
+  "scripts_hpc_modified": false,
+  "manifest_index_sha256_after_audit": "8DC4BB64BBEDEB50513A25F117672A8EDEEAB0D13155E8FE3591F03326DF9798"
+ },
+
+ "verdict": "PASS__TWO_MATERIAL_AMBIGUITIES_RESOLVED_BY_CONTROLLER_FIELD_DEFINITION__TWO_DOCUMENTARY_NOTES_RECORDED__NOTHING_MODIFIED"
+}

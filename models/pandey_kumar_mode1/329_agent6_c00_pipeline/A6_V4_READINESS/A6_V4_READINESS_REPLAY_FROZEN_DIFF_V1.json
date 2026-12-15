@@ -1,0 +1,79 @@
+{
+ "differences": [
+  {
+   "frozen": "'A6-SNAPSHOT: receipt manifest published, digest= -2237198327628507970'",
+   "kind": "value",
+   "path": "/T04_fresh_contract_and_initialisation/diagnostics[4]",
+   "replay": "'A6-SNAPSHOT: receipt manifest published, digest= -1924185225037761401'"
+  },
+  {
+   "frozen": "'13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E'",
+   "kind": "value",
+   "path": "/T04_fresh_contract_and_initialisation/receipt_sha256",
+   "replay": "'1578E1E6EC1736844715288F65ACCB07EE98471220A134C87A9FCD242AFAA77B'"
+  },
+  {
+   "frozen": "'13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E'",
+   "kind": "value",
+   "path": "/T08_committed_state_inventory_and_provenance/publication/receipt_sha256",
+   "replay": "'1578E1E6EC1736844715288F65ACCB07EE98471220A134C87A9FCD242AFAA77B'"
+  },
+  {
+   "frozen": "'13F4DF0B4034C3DA1BC1FA92922C6C9D0B9C6778D8BA25B06A50D8CB64939C8E'",
+   "kind": "value",
+   "path": "/T09_snapshot_receipt_publication_and_crash_consistency/subcases/publication_sha_pair/receipt_sha256",
+   "replay": "'1578E1E6EC1736844715288F65ACCB07EE98471220A134C87A9FCD242AFAA77B'"
+  }
+ ],
+ "discrepancy_analysis": {
+  "affected_paths": [
+   "/T04_fresh_contract_and_initialisation/diagnostics[4]",
+   "/T04_fresh_contract_and_initialisation/receipt_sha256",
+   "/T08_committed_state_inventory_and_provenance/publication/receipt_sha256",
+   "/T09_snapshot_receipt_publication_and_crash_consistency/subcases/publication_sha_pair/receipt_sha256"
+  ],
+  "all_in_one_class": true,
+  "class": "the sha256 of the published receipt manifest (cb_hold_receipt_v2.manifest)",
+  "consequence_for_the_trust_root": "receipt_sha256 must be recorded by the controller from the actual predecessor run and may not be pre-computed from an offline fixture; the offline value 13F4DF0B4034... is a fixture value and must never be pinned in a native descriptor.",
+  "is_this_a_defect": false,
+  "n_differences": 4,
+  "root_cause": "IWRITE_RECEIPT writes two lines that embed the run directory: 'dir=' // TRIM(GETOUTDIR) (V4 source line 2385) and 'snapshot_path=' // TRIM(SNAPF) where SNAPF = GETOUTDIR // '/cb_committed_state_v2.bin' (lines 2226-2227, 2353-2354). GETOUTDIR is a per-run temp directory (a6_v4_<random>), so the receipt bytes, and therefore its sha256 and the manifest_digest line, are run-local.  The frozen run used a6_v4_u47chi7s; the replay used a different temp directory.",
+  "verdict": "EXPLAINED__NOT_A_DEFECT__VERDICTS_REPRODUCED_EXACTLY",
+  "why_not": [
+   "every test verdict, subcase count, observed failure code, published byte count, digest and exit code is identical between the frozen record and the replay",
+   "the receipt is designed to bind the absolute directory: IRCPT_CROSS requires the resolved directory to equal the directory the receipt declares (UEL code 39), so a path-dependent receipt is the intended behaviour",
+   "the controller pins the receipt sha256 per attempt in the descriptor (receipt_sha256=) after the predecessor job actually runs; it is never expected to be reproducible across directories"
+  ],
+  "why_the_snapshot_sha256_is_identical_while_the_receipt_is_not": "the snapshot is a sequential UNFORMATTED binary that stores no path, so its bytes and sha256 are reproducible (400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742 in both runs within the same work directory); the receipt is ASCII text that stores the absolute directory."
+ },
+ "executor_agent": "AGENT_06",
+ "frozen_record": "A6_V4/A6_OFFLINE_TEST_RESULTS_V4_RC03.json",
+ "frozen_record_sha256": "87B840B852DC687DD8B199E3065AF210F0E87B54B44B6DE752F9222F5CA0BAAA",
+ "frozen_summary": {
+  "counts": {
+   "DECLARED": 1,
+   "FAIL": 0,
+   "NOT_RUN": 0,
+   "PASS": 12
+  },
+  "n_tests": 13,
+  "verdict": "PASS"
+ },
+ "n_differences_after_normalisation": 4,
+ "normalisation": "temp work-directory tokens a6_v4_* and ISO dates",
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "record": "A6_V4_READINESS_REPLAY_FROZEN_DIFF_V1",
+ "replay_record": "A6_V4_READINESS/A6_V4_READINESS_OFFLINE_REPLAY_RESULTS_V1.json",
+ "replay_record_sha256": "3AB8E6BE2587E688D6A433EA884DC41AE727DC7BAD417BF608F5AFF807CF5116",
+ "replay_summary": {
+  "counts": {
+   "DECLARED": 1,
+   "FAIL": 0,
+   "NOT_RUN": 0,
+   "PASS": 12
+  },
+  "n_tests": 13,
+  "verdict": "PASS"
+ },
+ "verdict": "PASS__VERDICTS_REPRODUCED__FOUR_PATH_DEPENDENT_DIGEST_DIFFERENCES_EXPLAINED"
+}

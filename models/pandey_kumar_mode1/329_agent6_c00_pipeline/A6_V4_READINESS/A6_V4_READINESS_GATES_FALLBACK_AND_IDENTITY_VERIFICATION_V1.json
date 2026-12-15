@@ -1,0 +1,436 @@
+{
+ "executor_agent": "AGENT_06",
+ "item_10_one_identity_no_cycle_branch": {
+  "all_stages_identical_identity": true,
+  "expected_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "identity_matches": true,
+  "manifests_declare_one_identity_role": "every manifest carries identity_role = RC03_V4_EXPERIMENTAL_IDENTITY__SINGLE_IDENTITY_FOR_ALL_FOUR_STAGES",
+  "no_cycle_specific_branch": "see A6_V4_READINESS_SOURCE_DIFF_VERIFICATION_V1.json no_cycle_specific_branch: zero cycle/campaign tokens in executable numerical code; the only step/increment-conditioned statements are the frozen KSTEP==1,KINC<=1 SVARS load gate, the frozen KSTEP==RL_SNAPSTEP publication guard and the frozen LOP=2 write-step bookkeeping",
+  "per_stage_identity": {
+   "1": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "2": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "3": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "4": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+  },
+  "v4_source_bytes": 115132,
+  "v4_source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "verdict": "PASS"
+ },
+ "item_8_publication_activation_gate": {
+  "all_four_bind_the_same_anchor": true,
+  "all_four_bind_the_same_uel_identity": true,
+  "controller_enforcement_point": "the controller refusal is the ledger stage-dependency check T4 (A6_V4_READINESS_CONTROLLER_TRUST_ROOT_CONTRACT_V1): a stage s may be launched only when every predecessor stage has a controller-recorded PASS receipt.  Demonstrated by offline case N08.",
+  "each_stage_declares_an_explicit_next_stage_gate": true,
+  "no_stage_authorizes_itself_or_any_other": true,
+  "residual": "the gate is enforceable only through the controller.  The qualified controller (scripts/hpc/mode1_execution_gate.py) does not yet implement the T3/T4 checks or admit the V4 identity; that controller extension is a precondition of any launch and is requested, not performed, by this operation.",
+  "separate_stage_manifests": true,
+  "stage_1_receipt_is_the_declared_gate_for_stage_2": true,
+  "stage_2_publication_is_the_declared_gate_for_stage_3": true,
+  "stage_3_receipt_is_the_declared_gate_for_stage_4": true,
+  "stage_records": {
+   "1": {
+    "acceptance_criteria": [
+     "AC1-1: datacheck completes; .dat/.msg contain no error and no 'A6-FATAL' line.",
+     "AC1-2: the log records 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= <n>' and the resolved descriptor path inside GETOUTDIR.",
+     "AC1-3: the log records whether UEXTERNALDB was invoked at all (LOP=0 / LOP=1 / LOP=3); this is the empirical answer to the datacheck-invocation question.",
+     "AC1-4: NO snapshot and NO receipt are produced by a datacheck (the writer requires an accepted increment).",
+     "AC1-5: the controller records the sha256 of all five contract files and the Abaqus/compiler environment in the stage receipt."
+    ],
+    "automatic_retries": 0,
+    "declared_anchor": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "declared_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "file": "STAGE1_HOLD_DATACHECK_MANIFEST.json",
+    "job_name": "c3_c07q_a1_s1_hold_dc",
+    "n_acceptance_criteria": 5,
+    "next_stage_gate": "Stage 2 may be released only with an authentic stage-1 PASS receipt AND the exact pinned sha256 values AND a new finite once-only authorization.",
+    "pbs_authorized_by_this_manifest": 0,
+    "sha256": "92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+    "stage_kind": "HOLD_DATACHECK",
+    "staging_authorized": false,
+    "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+    "submission_authorized": false
+   },
+   "2": {
+    "acceptance_criteria": [
+     "AC2-1: .sta completion, Step-1-Hold complete; record the terminal accepted increment n_hold, iteration counts, cutbacks.",
+     "AC2-2: .dat/.msg zero errors; warning signature no worse than the stage-1 registered set.",
+     "AC2-3 (C6): terminal RF2 at N_RP inside [0.4345087322112503, 0.4802464932203293] (donor 0.4573776125907898, +-5%).",
+     "AC2-4 (energy): uel_energy_balance.csv terminal totals vs the Agent 1 C06 terminal references under the registered +-5%.",
+     "AC2-5 (irreversibility): no healing > 1e-7; bounds; H non-decreasing.",
+     "AC2-6: restart file set present/non-zero; sha256 of .res/.mdl/.stt/.prt recorded.",
+     "AC2-7: log contains 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s2_hold_solve ...' with nphys= 16335, and the three V4 binding lines (uel=, campaign=, attempt=).",
+     "AC2-8: SNAPSHOT MANDATORY: cb_committed_state_v2.bin present, header A6CBSTATE_v2, NREC=MAXIDX=16335, STEP=1, INC=n_hold, NPHYSD=16335, MRK=<measured>, and the unit-7 lines 'A6-SNAPSHOT: wrote accepted committed state records= 16335 step= 1 inc= <n_hold> digest= <hex>' and 'A6-SNAPSHOT: published bytes= <n> marker_bytes= <n>' are present with a 16-digit hex digest.",
+     "AC2-9: RECEIPT MANDATORY: cb_hold_receipt_v2.manifest present, terminated by ENDOFRECEIPT, manifest_digest consistent, hold_job=c3_c07q_a1_s2_hold_solve, nrec=nphys_decl=16335, step=1, inc=n_hold, file_bytes equal to the on-disk size, digest equal to the A6-SNAPSHOT digest.",
+     "AC2-10: no 'cb_hold_receipt_v2.manifest.tmp' remains in GETOUTDIR (the tmp receipt is the pre-publication copy).",
+     "AC2-11: NO 'A6-FATAL' line; the lifecycle events actually delivered (LOP=0/1/2/3/4/5/6) are recorded.",
+     "AC2-12: the controller records the sha256 of the snapshot and of the receipt manifest; these become immutable pins for stages 3 and 4."
+    ],
+    "automatic_retries": 0,
+    "declared_anchor": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "declared_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "file": "STAGE2_HOLD_SOLVE_MANIFEST.json",
+    "job_name": "c3_c07q_a1_s2_hold_solve",
+    "n_acceptance_criteria": 12,
+    "next_stage_gate": "Stage 3 may be released only with an authentic stage-2 PASS receipt AND the exact pinned sha256 values AND a new finite once-only authorization.",
+    "pbs_authorized_by_this_manifest": 0,
+    "sha256": "FE5788E522486CE1DEAF9DF6A8965B7CA84372C43773838F42F54B510DC4A5E6",
+    "stage_kind": "HOLD_SOLVE",
+    "staging_authorized": false,
+    "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+    "submission_authorized": false
+   },
+   "3": {
+    "acceptance_criteria": [
+     "AC3-1: datacheck of the *RESTART, READ input completes with no error and no 'A6-FATAL' line.",
+     "AC3-2: the log contains 'A6-MODE: authenticated mode= 2 job= c3_c07q_a1_s3_fwd_dc pred= <stage-2 hold job>' and the V4 binding lines.",
+     "AC3-3: the log contains 'A6-RESTORE: accepted committed snapshot authenticated, records= 16335 step= 1 inc= <n_hold> t= <t_hold> digest= <16 hex>' and 'A6-RESTORE: bound hold_job= <hold job> receipt= <path>'.",
+     "AC3-4: the log records the exact LOP sequence delivered (LOP=4 only, LOP=0 only, or LOP=0 then LOP=4). A LOP=1 or a UEL evaluation before LOP=4 must be absent; if present the stage fails and answers the callback-order question.",
+     "AC3-5: no dual/failed restoration: exactly one A6-RESTORE success line, no 'duplicate initialisation callback' line and no A6-FATAL code.",
+     "AC3-6: the controller records the sha256 of all five contract files and of the predecessor snapshot and receipt."
+    ],
+    "automatic_retries": 0,
+    "declared_anchor": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "declared_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "file": "STAGE3_FORWARD_RESTART_DATACHECK_MANIFEST.json",
+    "job_name": "c3_c07q_a1_s3_fwd_dc",
+    "n_acceptance_criteria": 6,
+    "next_stage_gate": "Stage 4 may be released only with an authentic stage-3 PASS receipt AND the exact pinned sha256 values AND a new finite once-only authorization.",
+    "pbs_authorized_by_this_manifest": 0,
+    "sha256": "F4E579F8AB7AD6411E8DE9F52E11A1FE2A53CC3C39D80CBD78F843BD45440A1F",
+    "stage_kind": "FORWARD_RESTART_DATACHECK",
+    "staging_authorized": false,
+    "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+    "submission_authorized": false
+   },
+   "4": {
+    "acceptance_criteria": [
+     "AC4-1: the *RESTART, READ solve completes Step-2 with no error and no 'A6-FATAL' line.",
+     "AC4-2: the log contains the AC3-2 and AC3-3 lines exactly as specified (one authenticated restoration).",
+     "AC4-3: the first accepted forward increment starts from the hold state: restore digest equals the stage-2 published digest and the first A6-RESTORE line precedes every UEL evaluation.",
+     "AC4-4: RIKS observations recorded: LPF trace (not arc length), lambda=0 at the restarted accepted hold equilibrium, N_RP RF2 continuity inside the registered force window, the 16 *EQUATION MPCs active, OP=MOD only on N_RP u2.",
+     "AC4-5: uel_energy_balance_restart.csv created with the RESTORE_HEADER line and one row per accepted increment; the frozen uel_energy_balance.csv of the hold is not modified.",
+     "AC4-6: irreversibility: no healing > 1e-7 relative to the restored state; d in [0,1]; H non-decreasing.",
+     "AC4-7: no second snapshot is published by the restored lifecycle ('A6-SNAPSHOT: refused in a restored lifecycle' expected)."
+    ],
+    "automatic_retries": 0,
+    "declared_anchor": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+    "declared_uel_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "file": "STAGE4_FORWARD_RESTART_SOLVE_MANIFEST.json",
+    "job_name": "c3_c07q_a1_s4_fwd_solve",
+    "n_acceptance_criteria": 7,
+    "next_stage_gate": "Stage 4 is the final stage of this package.",
+    "pbs_authorized_by_this_manifest": 0,
+    "sha256": "C750EF96BACF2B9C7C6800664A577E81288AEED107FC8D38B4B549C48C0F1C3E",
+    "stage_kind": "FORWARD_RESTART_SOLVE",
+    "staging_authorized": false,
+    "status": "PROPOSAL_ONLY__NOT_AUTHORIZED__NOT_STAGED",
+    "submission_authorized": false
+   }
+  },
+  "verdict": "PASS",
+  "why_the_gate_is_enforceable_and_not_merely_declarative": [
+   "the four stages are four separate manifests with four distinct sha256 values; none authorizes any launch",
+   "each stage needs a FRESH once-only ledger issue record bound to that manifest sha256 (contract check T3); without it the bundle is refused even if it is internally perfect (case N06/N07)",
+   "stage 3 cannot be reached without a recorded stage-2 PASS receipt (contract check T4; case N08)",
+   "the UEL itself adds a second, independent barrier: a RESTART job refuses every constitutive evaluation until a fully authenticated restored state exists (stage 2), and a restored lifecycle never publishes a new snapshot (the predecessor snapshot is preserved)",
+   "AGT1: the physical forward release is additionally blocked by the Agent 1 transfer gate ORCH48-C07-01, which is independent of stages 1-4"
+  ],
+  "zero_retries_in_every_manifest": true
+ },
+ "item_9_no_silent_fallback": {
+  "a_restart_mode_never_selects_fresh_at_lop0": {
+   "assert": true,
+   "evidence_lines": {
+    "diagnostic": [
+     262
+    ],
+    "else_branch_of_mode_test": [
+     247,
+     1694,
+     1932
+    ],
+    "stage_10_assignment": [
+     261
+    ]
+   },
+   "note": "IZERO_STATE is called on the FRESH path of LOP=0 only; the RESTART path assigns RL_STAGE=10 and returns without touching state"
+  },
+  "b_uel_guard_is_the_single_termination_point": {
+   "refuse_after_recorded_failure": {
+    "lines": [
+     278,
+     360,
+     580
+    ],
+    "present": true
+   },
+   "refuse_before_restoration_completed": {
+    "lines": [
+     363,
+     586
+    ],
+    "present": true
+   },
+   "refuse_fresh_declared_first_evaluated_after_step1": {
+    "lines": [
+     607
+    ],
+    "present": true
+   },
+   "refuse_mode_stage_contradiction_fresh": {
+    "lines": [
+     597
+    ],
+    "present": true
+   },
+   "refuse_mode_stage_contradiction_restored": {
+    "lines": [
+     602
+    ],
+    "present": true
+   },
+   "refuse_without_authenticated_mode": {
+    "lines": [
+     244,
+     293,
+     592
+    ],
+    "present": true
+   },
+   "xit_call_count_in_UEL_guard_region": 12
+  },
+  "c_publication_reads_committed_image_only": {
+   "assert": true,
+   "committed_references": 12,
+   "n_trial_references": 0,
+   "note": "the terminal snapshot writes only SV_*_COMMITTED and SV_*_C; no trial value and no SVARS value can reach the published checkpoint (the only textual mentions of the trial arrays inside the writer are the COMMON declarations)",
+   "svars_references": [],
+   "trial_state_references": [],
+   "writer_span_lines": [
+    2067,
+    2317
+   ]
+  },
+  "d_publication_is_refused_in_a_restored_lifecycle_and_on_rewrite": {
+   "assert": true,
+   "evidence_lines": {
+    "code_57": [
+     2146
+    ],
+    "existing_receipt_check": [
+     2148
+    ],
+    "lop6_restored_refusal": [
+     436
+    ],
+    "snapdone_check": [
+     2139
+    ],
+    "stage_check": [
+     2135
+    ]
+   }
+  },
+  "e_fresh_job_refuses_a_directory_that_already_holds_a_receipt": {
+   "assert": true,
+   "evidence_lines": {
+    "code_52": [
+     250
+    ],
+    "diagnostic": [
+     253
+    ]
+   }
+  },
+  "f_stale_or_incomplete_predecessor_artifacts_are_refused": {
+   "assert": true,
+   "codes_located": {
+    "descriptor_bound_hash_mismatch": [
+     {
+      "code": 70,
+      "lines": [
+       2994,
+       3002,
+       3011,
+       3019,
+       3027,
+       3035
+      ]
+     }
+    ],
+    "mesh_identity_mismatch": [
+     {
+      "code": "XIT",
+      "lines": [
+       645
+      ]
+     }
+    ],
+    "receipt_binds_another_hold_job": [
+     {
+      "code": 35,
+      "lines": [
+       2860
+      ]
+     },
+     {
+      "code": 37,
+      "lines": [
+       2876
+      ]
+     }
+    ],
+    "receipt_digest_tamper": [
+     {
+      "code": 40,
+      "lines": [
+       2892,
+       2896,
+       2900,
+       2905,
+       2910
+      ]
+     }
+    ],
+    "receipt_or_snapshot_missing": [
+     {
+      "code": 11,
+      "lines": [
+       2606
+      ]
+     },
+     {
+      "code": 31,
+      "lines": [
+       2436
+      ]
+     }
+    ],
+    "receipt_torn_or_truncated": [
+     {
+      "code": 32,
+      "lines": [
+       2546
+      ]
+     },
+     {
+      "code": 34,
+      "lines": [
+       2532,
+       2536
+      ]
+     }
+    ],
+    "snapshot_payload_validation": [
+     {
+      "code": 12,
+      "lines": [
+       2612
+      ]
+     },
+     {
+      "code": 15,
+      "lines": [
+       2644
+      ]
+     },
+     {
+      "code": 16,
+      "lines": [
+       2649,
+       2657,
+       2662,
+       2667
+      ]
+     },
+     {
+      "code": 17,
+      "lines": [
+       2672
+      ]
+     },
+     {
+      "code": 18,
+      "lines": [
+       2677
+      ]
+     },
+     {
+      "code": 21,
+      "lines": [
+       2681,
+       2685
+      ]
+     },
+     {
+      "code": 26,
+      "lines": [
+       2794,
+       2798
+      ]
+     },
+     {
+      "code": 27,
+      "lines": [
+       2691
+      ]
+     }
+    ]
+   },
+   "note": "codes 11-27 come from IREAD_SNAPSHOT; 31-40 from IREAD_RECEIPT and IRCPT_CROSS; 70 from the descriptor-bound full-file SHA-256 checks in IRESTORE_STATE.  Their exact numeric origin is verified by the offline matrix (T05/T09 subcases), not re-derived here."
+  },
+  "g_no_missing_history_default": {
+   "BLOCK_DATA_present": false,
+   "DATA_statements": [
+    {
+     "line": 3074,
+     "text": "DATA K /"
+    },
+    {
+     "line": 3212,
+     "text": "DATA DIG / '0','1','2','3','4','5','6','7','8','9',"
+    }
+   ],
+   "DATA_statements_initialising_state_or_lifecycle_variables": [],
+   "assert": true,
+   "note": "history enters the model from exactly two places: the frozen KSTEP==1,KINC<=1 SVARS gate on a FRESH analysis, and the authenticated restored snapshot on a RESTART analysis.  The only DATA statements in the file are the local SHA-256 round-constant table and the hex-digit table; there is no BLOCK DATA and no DATA initialisation of any state, history, energy or lifecycle variable, so a fresh process starts at zero and the UEL guard refuses evaluation until an authenticated lifecycle exists.  A missing history is therefore a refusal, never a silent zero default.",
+   "one_time_epilogue_latch": [
+    670
+   ],
+   "restored_phase_seed_lines": [
+    668
+   ],
+   "restored_seed_lines": [
+    666
+   ],
+   "svars_load_gate_lines": [
+    683,
+    688
+   ]
+  },
+  "h_state_zeroing_never_touches_a_latch": {
+   "IZERO_STATE_span_lines": [
+    1371,
+    1420
+   ],
+   "assert": true,
+   "latch_touched": {
+    "RL_ARMED": false,
+    "RL_FAIL": false,
+    "RL_LOP4": false,
+    "RL_MODEOK": false,
+    "RL_STAGE": false
+   }
+  },
+  "verdict": "PASS"
+ },
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "prepared_utc_date": "2026-12-15",
+ "record": "A6_V4_READINESS_GATES_FALLBACK_AND_IDENTITY_VERIFICATION_V1",
+ "source": {
+  "bytes": 115132,
+  "path": "restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+  "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+ },
+ "verdict": "PASS"
+}

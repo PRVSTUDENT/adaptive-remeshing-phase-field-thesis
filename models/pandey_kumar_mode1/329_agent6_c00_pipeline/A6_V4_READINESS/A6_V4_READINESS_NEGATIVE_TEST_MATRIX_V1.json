@@ -1,0 +1,201 @@
+{
+ "cases": {
+  "N01_copied_stage1_authorization_in_stage3": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T3: authorisation bytes differ from the bytes the controller issued",
+    "T3: authorization was issued for stage 1, not stage 3 (copied authorization)",
+    "T3: authorization was issued for attempt A6Q-V4-ATTEMPT-0001, not A6Q-V4-ATTEMPT-0003",
+    "T3: authorization is not bound to this stage manifest sha256",
+    "T3: authorization job differs from the descriptor",
+    "T3: descriptor mode=RESTART differs from the value the controller issued (FRESH)",
+    "T3: descriptor job=c3_c07q_a1_s3_fwd_dc differs from the value the controller issued (c3_c07q_a1_s1_hold_dc)",
+    "T3: descriptor pred=c3_c07q_a1_s2_hold_solve differs from the value the controller issued (NONE)",
+    "T3: descriptor pred_dir=/scratchtemp/pr21vyci/runs/mode1_a6_v4/s2 differs from the value the controller issued (NONE)",
+    "T3: descriptor pred_reservation=A6Q-V4-RESERVATION-0002 differs from the value the controller issued (NONE)",
+    "T3: descriptor hold_step=1 differs from the value the controller issued (0)",
+    "T3: descriptor hold_inc=2 differs from the value the controller issued (0)",
+    "T3: descriptor snapshot_sha256=B13BBDF7DD7A129886BA846F9A4F7F45C8EE71AEE4BBA41725F74DBA163193D6 differs from the value the controller issued (NONE)",
+    "T3: descriptor receipt_sha256=A37C0749FE1A58E1037D23F97BE419049E8515F4568688F7FD728507F5BAFB1A differs from the value the controller issued (NONE)",
+    "T3: descriptor attempt=A6Q-V4-ATTEMPT-0003 differs from the value the controller issued (A6Q-V4-ATTEMPT-0001)"
+   ]
+  },
+  "N02_stale_predecessor_receipt": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T5: predecessor receipt step/inc do not equal the descriptor hold_step/hold_inc (UEL code 70)",
+    "T5: predecessor receipt is not the receipt the controller recorded as the accepted stage-2 output (stale receipt)"
+   ]
+  },
+  "N03_mismatched_uel_source_hash_v3_substituted": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T2: descriptor uel_sha256 is not the reviewed V4 source identity",
+    "T2: frozen/V3/rejected identity substituted",
+    "T3: authorisation bytes differ from the bytes the controller issued",
+    "T3: descriptor uel_sha256=735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1 differs from the value the controller issued (92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F)"
+   ]
+  },
+  "N03b_mismatched_content_anchor": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T2: descriptor uel_anchor_sha256 is not the V4 content anchor (UEL code 65)",
+    "T3: authorisation bytes differ from the bytes the controller issued",
+    "T3: descriptor uel_anchor_sha256=0000000000000000000000000000000000000000000000000000000000000000 differs from the value the controller issued (05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA)"
+   ]
+  },
+  "N04_wrong_predecessor_job_identity": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T5: predecessor receipt hold_job does not equal descriptor pred= (UEL code 35)"
+   ]
+  },
+  "N04b_wrong_pred_reservation": {
+   "expect": "REFUSE",
+   "note": "refused because the controller records the reservation it issued; the UEL alone can only see the descriptor/auth agreement",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T3: descriptor pred_reservation=A6Q-V4-RESERVATION-9999 differs from the value the controller issued (A6Q-V4-RESERVATION-0002)"
+   ]
+  },
+  "N05_incomplete_publication_no_receipt": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T5: restart stage without bound snapshot/receipt digests",
+    "T5: descriptor receipt_sha256 does not equal the supplied predecessor receipt bytes (UEL code 70)"
+   ]
+  },
+  "N05b_torn_predecessor_receipt": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T5: predecessor receipt is not the receipt the controller recorded as the accepted stage-2 output (stale receipt)"
+   ]
+  },
+  "N06_self_consistent_but_unauthorized_bundle": {
+   "bundle_is_internally_self_consistent": true,
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T3: authorization was never issued by the controller (auth_id absent from the ledger)"
+   ]
+  },
+  "N07_ledger_issued_auth_id_with_rewritten_authorisation": {
+   "bundle_is_internally_self_consistent": true,
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T3: authorisation bytes differ from the bytes the controller issued",
+    "T3: authorization was issued for attempt A6Q-V4-ATTEMPT-0001, not A6Q-V4-ATTEMPT-0002",
+    "T3: descriptor attempt=A6Q-V4-ATTEMPT-0002 differs from the value the controller issued (A6Q-V4-ATTEMPT-0001)"
+   ]
+  },
+  "N08_premature_forward_stage_without_hold_pass": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T4: stage 2 has no controller-recorded PASS receipt; stage 3 may not be released",
+    "T5: no controller-recorded accepted hold publication to bind to"
+   ]
+  },
+  "N09_tampered_controller_ledger": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T0: controller ledger digest does not match the out-of-band digest supplied by the reviewer",
+    "T0: live controller ledger was altered after the out-of-band digest was issued"
+   ]
+  },
+  "N10_descriptor_edited_after_digest": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T1: descriptor digest file does not match the descriptor bytes (UEL code 64)"
+   ]
+  },
+  "N11_fresh_stage_with_predecessor_bindings": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T3: authorisation bytes differ from the bytes the controller issued",
+    "T3: descriptor pred=c3_c07q_a1_s2_hold_solve differs from the value the controller issued (NONE)",
+    "T3: descriptor hold_step=1 differs from the value the controller issued (0)",
+    "T3: descriptor hold_inc=2 differs from the value the controller issued (0)",
+    "T3: descriptor snapshot_sha256=ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB differs from the value the controller issued (NONE)",
+    "T3: descriptor receipt_sha256=CDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCD differs from the value the controller issued (NONE)",
+    "T5: a FRESH stage must not carry predecessor bindings",
+    "T5: a FRESH stage must declare hold_step=0 hold_inc=0"
+   ]
+  },
+  "N12_placeholder_mesh_identity_AB32": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T2: descriptor mesh_sha256 is not the canonical C07 receiver mesh inventory digest",
+    "T3: authorisation bytes differ from the bytes the controller issued",
+    "T3: descriptor mesh_sha256=ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB differs from the value the controller issued (A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97)"
+   ]
+  },
+  "N13_source_C07_deck_sha_instead_of_launched_hold_deck": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T2: descriptor deck_sha256 is not the exact launched hold-only deck bytes 64450983...",
+    "T3: authorisation bytes differ from the bytes the controller issued",
+    "T3: descriptor deck_sha256=684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366 differs from the value the controller issued (64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E)"
+   ]
+  },
+  "N14_replayed_consumed_authorization": {
+   "expect": "REFUSE",
+   "observed": "REFUSE",
+   "ok": true,
+   "reasons": [
+    "T3: authorization already consumed"
+   ]
+  },
+  "P01_stage1_fresh_accepted": {
+   "expect": "ACCEPT",
+   "observed": "ACCEPT",
+   "ok": true,
+   "reasons": []
+  },
+  "P02_stage3_restart_accepted_with_genuine_bundle": {
+   "expect": "ACCEPT",
+   "observed": "ACCEPT",
+   "ok": true,
+   "reasons": []
+  }
+ },
+ "executor_agent": "AGENT_06",
+ "failed": [],
+ "n_cases": 19,
+ "n_expected_pass": 2,
+ "n_expected_refuse": 17,
+ "n_failed": 0,
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "record": "A6_V4_READINESS_NEGATIVE_TEST_MATRIX_V1",
+ "scope": "OFFLINE controller-side authentication tests. No Abaqus, no PBS, no SSH, no solver, no datacheck, no deployment.",
+ "verdict": "PASS"
+}

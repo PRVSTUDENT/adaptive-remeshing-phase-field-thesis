@@ -1,0 +1,569 @@
+{
+ "declared_no_change_verification": {
+  "all_frozen_constitutive_literals_preserved": true,
+  "constitutive_signature_lines": {
+   "PROPS_read": {
+    "frozen_occurrences": 1,
+    "identical_line_text": true,
+    "v4_occurrences": 1
+   },
+   "SVARS_quad_phase": {
+    "frozen_occurrences": 1,
+    "identical_line_text": true,
+    "v4_occurrences": 1
+   },
+   "damage_degradation_DEG": {
+    "frozen_occurrences": 2,
+    "identical_line_text": true,
+    "v4_occurrences": 2
+   },
+   "driver_energy_POS_M": {
+    "frozen_occurrences": 2,
+    "identical_line_text": true,
+    "v4_occurrences": 2
+   },
+   "frozen_svars_load_gate_qtri": {
+    "frozen_occurrences": 1,
+    "identical_line_text": false,
+    "v4_occurrences": 0
+   }
+  },
+  "frozen_double_literals_in_constitutive_body": 52,
+  "frozen_literals_missing_from_v4": [],
+  "v4_double_literals_in_constitutive_body": 52
+ },
+ "diff_recomputation": {
+  "frozen_to_v4": {
+   "byte_identical_after_newline_normalisation": true,
+   "expected_sha256": "0C184A36FE0936BD7B5B6F669A7B9E0C4B6C57B454964FAA8686321DF24C5900",
+   "matches_reviewed_sha256": true,
+   "on_disk_bytes": 93955,
+   "on_disk_sha256": "0C184A36FE0936BD7B5B6F669A7B9E0C4B6C57B454964FAA8686321DF24C5900",
+   "recomputed_bytes": 93955,
+   "recomputed_sha256": "0C184A36FE0936BD7B5B6F669A7B9E0C4B6C57B454964FAA8686321DF24C5900"
+  },
+  "v3_to_v4": {
+   "byte_identical_after_newline_normalisation": true,
+   "expected_sha256": "C06BA1424A4BED51DC843CB66A80A859FBEB826DA6ABACEA03727CCA5E35491B",
+   "matches_reviewed_sha256": true,
+   "on_disk_bytes": 42218,
+   "on_disk_sha256": "C06BA1424A4BED51DC843CB66A80A859FBEB826DA6ABACEA03727CCA5E35491B",
+   "recomputed_bytes": 42218,
+   "recomputed_sha256": "C06BA1424A4BED51DC843CB66A80A859FBEB826DA6ABACEA03727CCA5E35491B"
+  }
+ },
+ "documentary_self_reference": {
+  "classification": "DOCUMENTARY_ONLY__NOT_QUALIFICATION_BLOCKING",
+  "disposition": "DO NOT MODIFY. The V4 source freeze is preserved; a cosmetic header edit would create a new source identity and require a new anchor, new diffs, new manifests and a new review, for zero qualification benefit. Recorded so that no reviewer mistakes the comment for an identity claim.",
+  "evidence": [
+   {
+    "line": 66,
+    "text": "C   file     : f42_mixed_uel_restart_aware_rc03_v3.for"
+   },
+   {
+    "line": 73,
+    "text": "C   operation: A6_C07_ALT_A1_RC03_HARDENING_AND_EXPERIMENTAL_FREEZE_V3"
+   },
+   {
+    "line": 132,
+    "text": "C               f42_mixed_uel_restart_aware_rc03_v3.for"
+   }
+  ],
+  "finding": "the V4 source header retains two V3-era documentary lines: the 'file :' line names rc03_v3.for and the 'operation :' line names A6_C07_ALT_A1_RC03_HARDENING_AND_EXPERIMENTAL_FREEZE_V3",
+  "n_lines": 3,
+  "why_not_blocking": "both lines are Fortran comments (column 1 = 'C'); they cannot change compilation, the constitutive response, the runtime identity checks or the ABI; the operative identity is bound by the compiled content-hash anchor 05301E72... (enforced by the UEL itself, code 65) and by the exact .for sha256 92D1A3EC... recorded by the controller in the authenticated execution receipt, and the A6-MODE diagnostic line prints the live uel=921D.../anchor=0530... values"
+ },
+ "executor_agent": "AGENT_06",
+ "frozen_to_v4": {
+  "all_removed_lines_in_declared_units": true,
+  "allowed_frozen_edit_regions": "frozen lines 88-156 (UEXTERNALDB LOP dispatch) and line 249 (KSTEP==1 SVARS load gate)",
+  "lines_added": 2367,
+  "lines_removed": 54,
+  "removed_by_owning_unit": {
+   "UEL": {
+    "lines": [
+     {
+      "line": 249,
+      "text": "        IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN"
+     }
+    ],
+    "n_removed": 1
+   },
+   "UEXTERNALDB": {
+    "lines": [
+     {
+      "line": 89,
+      "text": "C       Start of Analysis: Zero committed and trial state & energy arrays"
+     },
+     {
+      "line": 90,
+      "text": "        DO I=1, N_CAPACITY"
+     },
+     {
+      "line": 91,
+      "text": "          SV_PHASE_COMMITTED(I) = 0.D0"
+     },
+     {
+      "line": 92,
+      "text": "          SV_PHASE_TRIAL(I)     = 0.D0"
+     },
+     {
+      "line": 93,
+      "text": "          SV_E_FRAC(I)          = 0.D0"
+     },
+     {
+      "line": 94,
+      "text": "          SV_E_ELAS(I)          = 0.D0"
+     },
+     {
+      "line": 95,
+      "text": "          SV_PSI_F(I)           = 0.D0"
+     },
+     {
+      "line": 96,
+      "text": "          SV_PSI_E(I)           = 0.D0"
+     },
+     {
+      "line": 97,
+      "text": "          DO KPT=1, 4"
+     },
+     {
+      "line": 98,
+      "text": "            SV_H_COMMITTED(I, KPT) = 0.D0"
+     },
+     {
+      "line": 99,
+      "text": "            SV_H_TRIAL(I, KPT)     = 0.D0"
+     },
+     {
+      "line": 100,
+      "text": "          ENDDO"
+     },
+     {
+      "line": 101,
+      "text": "        ENDDO"
+     },
+     {
+      "line": 103,
+      "text": "C       Initialize CSV file for energy balance tracking using GETOUTDIR"
+     },
+     {
+      "line": 104,
+      "text": "        CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)"
+     },
+     {
+      "line": 105,
+      "text": "        CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) // '/uel_energy_balance.csv'"
+     },
+     {
+      "line": 106,
+      "text": "        OPEN(UNIT=105, FILE=TRIM(CSV_FULL_PATH),"
+     },
+     {
+      "line": 107,
+      "text": "     1       STATUS='UNKNOWN', ACTION='WRITE')"
+     },
+     {
+      "line": 108,
+      "text": "        WRITE(105, 10) 'Step,Increment,TotalTime,StepTime,' //"
+     },
+     {
+      "line": 109,
+      "text": "     1                 'E_elastic_kNmm,E_fracture_kNmm,E_total_kNmm'"
+     },
+     {
+      "line": 110,
+      "text": " 10     FORMAT(A)"
+     },
+     {
+      "line": 113,
+      "text": "C       Start of Increment (or Retry/Cutback): Restore Trial from Committed"
+     },
+     {
+      "line": 114,
+      "text": "        DO I=1, N_CAPACITY"
+     },
+     {
+      "line": 115,
+      "text": "          SV_PHASE_TRIAL(I) = SV_PHASE_COMMITTED(I)"
+     },
+     {
+      "line": 116,
+      "text": "          DO KPT=1, 4"
+     },
+     {
+      "line": 117,
+      "text": "            SV_H_TRIAL(I, KPT) = SV_H_COMMITTED(I, KPT)"
+     },
+     {
+      "line": 119,
+      "text": "        ENDDO"
+     },
+     {
+      "line": 122,
+      "text": "C       End of Accepted Increment: Commit Trial State and Output Energies"
+     },
+     {
+      "line": 123,
+      "text": "        DO I=1, N_CAPACITY"
+     },
+     {
+      "line": 124,
+      "text": "          SV_PHASE_COMMITTED(I) = SV_PHASE_TRIAL(I)"
+     },
+     {
+      "line": 125,
+      "text": "          DO KPT=1, 4"
+     },
+     {
+      "line": 126,
+      "text": "            SV_H_COMMITTED(I, KPT) = SV_H_TRIAL(I, KPT)"
+     },
+     {
+      "line": 128,
+      "text": "        ENDDO"
+     },
+     {
+      "line": 130,
+      "text": "C       Compute global total energies"
+     },
+     {
+      "line": 131,
+      "text": "        TOT_E_ELAS = 0.D0"
+     },
+     {
+      "line": 132,
+      "text": "        TOT_E_FRAC = 0.D0"
+     },
+     {
+      "line": 133,
+      "text": "        DO I=1, N_CAPACITY"
+     },
+     {
+      "line": 134,
+      "text": "          TOT_E_ELAS = TOT_E_ELAS + SV_E_ELAS(I)"
+     },
+     {
+      "line": 135,
+      "text": "          TOT_E_FRAC = TOT_E_FRAC + SV_E_FRAC(I)"
+     },
+     {
+      "line": 136,
+      "text": "        ENDDO"
+     },
+     {
+      "line": 137,
+      "text": "        TOT_E_INT = TOT_E_ELAS + TOT_E_FRAC"
+     },
+     {
+      "line": 139,
+      "text": "        INQUIRE(UNIT=105, OPENED=OP_EXISTS)"
+     },
+     {
+      "line": 140,
+      "text": "        IF (.NOT. OP_EXISTS) THEN"
+     },
+     {
+      "line": 141,
+      "text": "          CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)"
+     },
+     {
+      "line": 142,
+      "text": "          CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) // '/uel_energy_balance.csv'"
+     },
+     {
+      "line": 143,
+      "text": "          OPEN(UNIT=105, FILE=TRIM(CSV_FULL_PATH),"
+     },
+     {
+      "line": 144,
+      "text": "     1         STATUS='UNKNOWN', POSITION='APPEND', ACTION='WRITE')"
+     },
+     {
+      "line": 146,
+      "text": "        WRITE(105, 20) KSTEP, KINC, TIME(2), TIME(1),"
+     },
+     {
+      "line": 147,
+      "text": "     1                 TOT_E_ELAS, TOT_E_FRAC, TOT_E_INT"
+     },
+     {
+      "line": 148,
+      "text": " 20     FORMAT(I4,',',I6,',',E16.8,',',E16.8,',',E16.8,',',"
+     },
+     {
+      "line": 149,
+      "text": "     1         E16.8,',',E16.8)"
+     },
+     {
+      "line": 150,
+      "text": "        CALL FLUSH(105)"
+     },
+     {
+      "line": 153,
+      "text": "C       End of Analysis: Close files"
+     }
+    ],
+    "n_removed": 53
+   }
+  },
+  "removed_outside_allowed_frozen_regions": [],
+  "undeclared_units_touched": [],
+  "verdict": "PASS"
+ },
+ "method": "difflib.SequenceMatcher(autojunk=False) line diff; owner of each removed line resolved from the source text itself",
+ "no_cycle_specific_branch": {
+  "cycle_or_campaign_tokens_in_comments_only": [
+   "C      7  campaign=<campaign identity>"
+  ],
+  "cycle_or_campaign_tokens_in_executable_code": [
+   "      IF (LINE(1:9) .NE. 'campaign=') GO TO 800",
+   "      WRITE(7,*) 'A6-MODE: campaign=', TRIM(D_CAMP), ' attempt=',",
+   "      IF (TRIM(ADJUSTL(LINE)) .NE. 'campaign='//TRIM(D_CAMP)) GO TO 890"
+  ],
+  "interpretation": "the three executable occurrences of the word 'campaign' are the ASCII descriptor authentication of campaign= (RC03-V4-3, code 69) - a controller-binding check, not a numerical branch.  The only step/increment-conditioned statements are the frozen KSTEP==1,KINC<=1 SVARS load gate, the frozen KSTEP==RL_SNAPSTEP publication guard and the frozen LOP=2 write-step/increment bookkeeping; none of them selects a constitutive law, a threshold, a material parameter or a mesh rule per cycle.  Every proposed stage therefore runs the identical source bytes with the identical numerical response.",
+  "n_cycle_or_campaign_code_lines": 3,
+  "n_numerical_code_lines": 0,
+  "of_which_descriptor_field_binding_only": [
+   "      IF (LINE(1:9) .NE. 'campaign=') GO TO 800",
+   "      WRITE(7,*) 'A6-MODE: campaign=', TRIM(D_CAMP), ' attempt=',",
+   "      IF (TRIM(ADJUSTL(LINE)) .NE. 'campaign='//TRIM(D_CAMP)) GO TO 890"
+  ],
+  "of_which_numerical_code": [],
+  "requirement": "the identical V4 source bytes run every proposed stage; no cycle-specific, campaign-specific or job-specific numerical branch may exist",
+  "step_or_increment_conditioned_statements": [
+   {
+    "text": "        IF (RL_STAGE .EQ. 1 .AND. KSTEP .EQ. RL_SNAPSTEP .AND.",
+    "v4_line": 432
+   },
+   {
+    "text": "        IF (RL_STAGE .EQ. 1 .AND. KSTEP .EQ. RL_SNAPSTEP .AND.",
+    "v4_line": 445
+   },
+   {
+    "text": "        IF (RL_STAGE .EQ. 1 .AND. KSTEP .EQ. 1 .AND.",
+    "v4_line": 679
+   }
+  ],
+  "verdict": "PASS"
+ },
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "record": "A6_V4_READINESS_SOURCE_DIFF_VERIFICATION_V1",
+ "sources": {
+  "frozen": {
+   "bytes": 29722,
+   "lines": 907,
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+   "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+  },
+  "v3": {
+   "bytes": 84019,
+   "lines": 2385,
+   "path": "restart_variant_rc03/f42_mixed_uel_restart_aware_rc03_v3.for",
+   "sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1"
+  },
+  "v4": {
+   "bytes": 115132,
+   "lines": 3220,
+   "path": "restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+   "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F"
+  }
+ },
+ "v3_to_v4": {
+  "added_by_owning_unit_v4": {
+   "IAUTH_MODE": 255,
+   "IAUTH_SCAN": 117,
+   "ICHECK_HEX": 16,
+   "ICOPY_TEXT": 34,
+   "IFMTINT": 8,
+   "IHEX32": 14,
+   "IREAD_HEXFILE": 28,
+   "IREAD_SNAPSHOT": 22,
+   "IRESTORE_STATE": 60,
+   "IROTR32": 8,
+   "ISHA256_COMP": 77,
+   "ISHA256_FILE": 65,
+   "ISHR32": 7,
+   "IUPPER": 9,
+   "IWRITE_SNAPSHOT": 56,
+   "IZERO_STATE": 10,
+   "TOP_LEVEL": 40,
+   "UEL": 9,
+   "UEXTERNALDB": 35
+  },
+  "all_removed_lines_in_declared_units": true,
+  "declared_unit_to_change_class": {
+   "IAUTH_MODE": "integrity verification + controller binding (v2 descriptor -> v3 descriptor, attempt authorisation)",
+   "IREAD_SNAPSHOT": "state commitment (committed energy image) and integrity verification",
+   "IRESTORE_STATE": "restart restoration + integrity verification",
+   "IWRITE_SNAPSHOT": "publication + state commitment (committed-only payload, temp-token receipt)"
+  },
+  "lines_added": 870,
+  "lines_removed": 35,
+  "removed_by_owning_unit": {
+   "IAUTH_MODE": {
+    "lines": [
+     {
+      "line": 1398,
+      "text": "C     RC03-A: authenticate the declared execution mode (FRESH /"
+     },
+     {
+      "line": 1399,
+      "text": "C     RESTART)."
+     },
+     {
+      "line": 1400,
+      "text": "C     Positional ASCII descriptor cb_exec_mode_v2.txt in GETOUTDIR:"
+     },
+     {
+      "line": 1401,
+      "text": "C       1  A6EXECMODE v2"
+     },
+     {
+      "line": 1402,
+      "text": "C       2  mode=FRESH | RESTART"
+     },
+     {
+      "line": 1403,
+      "text": "C       3  job=<job name>"
+     },
+     {
+      "line": 1404,
+      "text": "C       4  pred=<predecessor job name> | NONE"
+     },
+     {
+      "line": 1405,
+      "text": "C       5  nphys=<physical element count>"
+     },
+     {
+      "line": 1406,
+      "text": "C       6  pred_dir=SAME | NONE | <absolute predecessor directory>"
+     },
+     {
+      "line": 1420,
+      "text": "      INTEGER IOS, L_OUTDIR"
+     },
+     {
+      "line": 1421,
+      "text": "      CHARACTER*512 OUTDIR_STR, FNAME, LINE"
+     },
+     {
+      "line": 1422,
+      "text": "      CHARACTER*64 MV"
+     },
+     {
+      "line": 1427,
+      "text": "      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_exec_mode_v2.txt'"
+     },
+     {
+      "line": 1440,
+      "text": "      IF (TRIM(LINE) .NE. 'A6EXECMODE v2') GO TO 800"
+     },
+     {
+      "line": 1492,
+      "text": "      WRITE(7,*) 'A6-MODE: pred_dir=', TRIM(RL_PREDDIR)"
+     }
+    ],
+    "n_removed": 15
+   },
+   "IREAD_SNAPSHOT": {
+    "lines": [
+     {
+      "line": 2055,
+      "text": "      READ(93, IOSTAT=IOS) (SV_E_FRAC(I), I=1,NREC)"
+     },
+     {
+      "line": 2056,
+      "text": "      READ(93, IOSTAT=IOS) (SV_E_ELAS(I), I=1,NREC)"
+     },
+     {
+      "line": 2057,
+      "text": "      READ(93, IOSTAT=IOS) (SV_PSI_F(I), I=1,NREC)"
+     },
+     {
+      "line": 2058,
+      "text": "      READ(93, IOSTAT=IOS) (SV_PSI_E(I), I=1,NREC)"
+     },
+     {
+      "line": 2117,
+      "text": "        DV = SV_E_FRAC(I)"
+     },
+     {
+      "line": 2119,
+      "text": "        DV = SV_E_ELAS(I)"
+     },
+     {
+      "line": 2121,
+      "text": "        DV = SV_PSI_F(I)"
+     },
+     {
+      "line": 2123,
+      "text": "        DV = SV_PSI_E(I)"
+     }
+    ],
+    "n_removed": 8
+   },
+   "IRESTORE_STATE": {
+    "lines": [
+     {
+      "line": 2381,
+      "text": "     2       ' digest=',Z16)"
+     }
+    ],
+    "n_removed": 1
+   },
+   "IWRITE_SNAPSHOT": {
+    "lines": [
+     {
+      "line": 1579,
+      "text": "      CHARACTER*512 OUTDIR_STR, FNAME, SNAPF, RECF"
+     },
+     {
+      "line": 1648,
+      "text": "        DV = SV_E_FRAC(I)"
+     },
+     {
+      "line": 1650,
+      "text": "        DV = SV_E_ELAS(I)"
+     },
+     {
+      "line": 1652,
+      "text": "        DV = SV_PSI_F(I)"
+     },
+     {
+      "line": 1654,
+      "text": "        DV = SV_PSI_E(I)"
+     },
+     {
+      "line": 1681,
+      "text": "      WRITE(93) (SV_E_FRAC(I), I=1,MAXI)"
+     },
+     {
+      "line": 1682,
+      "text": "      WRITE(93) (SV_E_ELAS(I), I=1,MAXI)"
+     },
+     {
+      "line": 1683,
+      "text": "      WRITE(93) (SV_PSI_F(I), I=1,MAXI)"
+     },
+     {
+      "line": 1684,
+      "text": "      WRITE(93) (SV_PSI_E(I), I=1,MAXI)"
+     },
+     {
+      "line": 1707,
+      "text": "      CALL IWRITE_RECEIPT(RECF, IH, MAXI, NSZ)"
+     },
+     {
+      "line": 1716,
+      "text": "     1       ' step=',I4,' inc=',I6,' digest=',Z16)"
+     }
+    ],
+    "n_removed": 11
+   }
+  },
+  "undeclared_units_touched": [],
+  "verdict": "PASS"
+ },
+ "verdict": "PASS"
+}

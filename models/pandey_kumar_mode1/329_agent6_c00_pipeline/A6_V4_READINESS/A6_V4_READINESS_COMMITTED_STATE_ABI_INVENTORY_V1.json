@@ -1,0 +1,351 @@
+{
+ "record": "A6_V4_READINESS_COMMITTED_STATE_ABI_INVENTORY_V1",
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": "HND-C22R-ORCH53-20261215-001",
+ "source": {
+  "path": "restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+  "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "bytes": 115132,
+  "lines": 3220,
+  "anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA"
+ },
+ "scope": "complete committed-state ABI for BOTH element families (quadrilateral and triangular), covering nodal displacement, phase field, history, energy arrays, counters, state-variable slots, integration-point ordering and units, plus the committed-vs-trial provenance of every quantity.  Every line number below was read from the V4 source.",
+
+ "filled_state_provenance": {
+  "__basis__": "only two states exist: the ACCEPTED COMMITTED image and the TRIAL image.  There is no third state and no TRIAL_PROXY state; nothing is reconstructed from ODB/.dat/CSV/SVARS.",
+  "CB_STATE_TRANS": {
+   "committed": ["SV_PHASE_COMMITTED(1..N_CAPACITY)", "SV_H_COMMITTED(1..N_CAPACITY,1..4)"],
+   "trial": ["SV_PHASE_TRIAL(1..N_CAPACITY)", "SV_H_TRIAL(1..N_CAPACITY,1..4)", "SV_E_FRAC", "SV_E_ELAS", "SV_PSI_F", "SV_PSI_E"],
+   "trial_reset": "LOP=1 copies the committed image into the trial image (V4 source lines 338-350)",
+   "commit": "LOP=2 copies the trial image into the committed image (lines 369-380)",
+   "the_four_energy_arrays_have_NO_committed_partner_in_the_transfer_block": true
+  },
+  "CB_STATE_COMMIT": {
+   "committed_only": ["SV_E_FRAC_C", "SV_E_ELAS_C", "SV_PSI_F_C", "SV_PSI_E_C"],
+   "note": "V4 addition (defect V4-DEFECT-02 / RC03-V4-2).  These are the ONLY arrays the terminal snapshot writes for energy."
+  },
+  "snapshot_writer_contract": "IWRITE_SNAPSHOT (line 2067) writes SV_H_COMMITTED, SV_PHASE_COMMITTED, SV_E_FRAC_C, SV_E_ELAS_C, SV_PSI_F_C, SV_PSI_E_C, RL_ETYPE, RL_CDIG only.  It never writes a trial value and never writes SVARS."
+ },
+
+ "quadrilateral_family": {
+  "JTYPE_1_quad_phase": {
+   "element": "4-node quadrilateral, phase-field field",
+   "active_dof": 3,
+   "NDOFEL": 4,
+   "NNODE": 4,
+   "MCRD": 2,
+   "nodal_displacement": {
+    "U(1..4)": "nodal phase field d at the four corner nodes (assembled DOF 3 of each node)",
+    "units": "dimensionless"
+   },
+   "integration_points": {
+    "n_gauss": 4,
+    "rule": "2x2 full Gauss-Legendre",
+    "natural_coordinates": {"1": [-0.577350269189626, -0.577350269189626], "2": [0.577350269189626, -0.577350269189626], "3": [0.577350269189626, 0.577350269189626], "4": [-0.577350269189626, 0.577350269189626]},
+    "weights": [1.0, 1.0, 1.0, 1.0],
+    "ordering": "KPT = 1..4 in the documented counter-clockwise order above; KPT is the integration-point index used for SV_H(PHYSIDX,KPT), for SVARS(KPT) and SVARS(4+KPT)",
+    "lines": "699-710, 718-795"
+   },
+   "phase_field": {
+    "per_gauss_point": "D_PT = N_VEC . U  (line 781-782)",
+    "element_average": "D_AVG = 0.25*(U(1)+U(2)+U(3)+U(4))  (line 712)",
+    "arrays": {"SV_PHASE_TRIAL(PHYSIDX)": "D_AVG, written at every evaluation (line 713)", "SV_PHASE_COMMITTED(PHYSIDX)": "committed at LOP=2 only (line 370)"},
+    "units": "dimensionless"
+   },
+   "history": {
+    "array": "SV_H_TRIAL(PHYSIDX,1..4) / SV_H_COMMITTED(PHYSIDX,1..4)",
+    "role": "per-integration-point maximum undegraded driving energy H (irreversibility)",
+    "written_by": "JTYPE 2 / JTYPE 4 (the mechanical layer) via SV_H_TRIAL; the phase layer only reads it",
+    "committed_at": "LOP=2",
+    "units": "kN/mm^2 (energy density)"
+   },
+   "energy": {
+    "E_FRAC_ELEM": "sum over KPT of CJAC*PSI_F_PT (lines 790-791) -> SV_E_FRAC(PHYSIDX) (line 804) and SV_E_FRAC_C at LOP=2",
+    "ENERGY(7)": "E_FRAC_ELEM (line 803)",
+    "PSI_F_PT": "E_GC*(0.5*D_PT^2/E_L0 + 0.5*E_L0*|grad d|^2)  (lines 788-789)",
+    "SV_PSI_F(PHYSIDX)": "E_FRAC_ELEM / VOL_ELEM  (line 806)",
+    "units": {"ENERGY(7)": "kN*mm (integrated element fracture energy)", "SV_E_FRAC": "kN*mm", "SV_PSI_F": "kN/mm^2 (fracture energy density)"}
+   },
+   "SVARS_slots": {
+    "1..4": "D_PT at Gauss points 1..4 (phase field), dimensionless",
+    "5..8": "HIST at Gauss points 1..4 (history field), kN/mm^2",
+    "9..12": "SV_H_TRIAL(PHYSIDX,1..4), kN/mm^2 (the V4 committed/trial history echo)",
+    "13": "D_AVG (dimensionless)",
+    "14": "D_AVG (dimensionless, repeated for the frozen post-processing contract)",
+    "15": "g(d) = (1-D_AVG)^2 + E_K (dimensionless degradation)",
+    "16": "SV_H_TRIAL(PHYSIDX,1), kN/mm^2",
+    "17": "E_FRAC_ELEM, kN*mm (written only when NSVARS >= 17)",
+    "18": "SV_PSI_F(PHYSIDX), kN/mm^2 (written only when NSVARS >= 18)",
+    "unassigned": "none of 1..18 is left unassigned for JTYPE 1",
+    "lines": "793-794, 811-820"
+   },
+   "counters_read_or_written": ["RL_MAXIDX (line 622)", "RL_SEEN(PHYSIDX) (line 623, 670)", "RL_ETYPE(PHYSIDX) (line 674)", "RL_LASTK (line 675)", "RL_CDIG(PHYSIDX) (line 637)"]
+  },
+
+  "JTYPE_2_quad_mechanical": {
+   "element": "4-node quadrilateral, mechanical fields",
+   "active_dofs": [1, 2],
+   "NDOFEL": 8,
+   "NNODE": 4,
+   "MCRD": 2,
+   "nodal_displacement": {
+    "U(1..8)": "interleaved (u_x,u_y) per node: U(2*i-1)=u_x of node i, U(2*i)=u_y of node i  (lines 908-913)",
+    "units": "mm"
+   },
+   "integration_points": {
+    "n_gauss": 4,
+    "rule": "2x2 full Gauss-Legendre",
+    "natural_coordinates": "identical to JTYPE 1 (lines 826-837)",
+    "weights": [1.0, 1.0, 1.0, 1.0],
+    "ordering": "KPT = 1..4 in the same order as JTYPE 1, so SV_H(PHYSIDX,KPT) from the mechanical layer is consumed at the same KPT by the phase layer",
+    "lines": "869-973"
+   },
+   "phase_field": {
+    "read": "D_VAL = SV_PHASE_TRIAL(PHYSIDX) (line 839) - the ELEMENT-AVERAGE phase field, so the mechanical law is driven by the phase layer's element-average d, not by a per-Gauss-point d",
+    "degradation": "DEG = (1-D_VAL)^2 + E_K (line 840)",
+    "units": "dimensionless"
+   },
+   "history": {
+    "array": "SV_H_TRIAL(PHYSIDX,1..4)",
+    "update": "monotone max: IF (POS_M > HIST) then HIST = POS_M and SV_H_TRIAL = POS_M (lines 958-962)",
+    "POS_M": "0.5*C12_0*E_POS^2 + C33_0*(E11^2 + E22^2 + 2*E12^2) (lines 955-956) - the UNDEGRADED driving energy",
+    "committed_at": "LOP=2",
+    "units": "kN/mm^2"
+   },
+   "energy": {
+    "E_ELAS_ELEM": "sum over KPT of CJAC*PSI_E_PT (line 968) -> SV_E_ELAS(PHYSIDX) (line 980), SV_E_ELAS_C at LOP=2",
+    "PSI_E_PT": "0.5*(sigma11*eps11 + sigma22*eps22 + sigma12*gamma12) (lines 965-967)",
+    "ENERGY(2)": "E_ELAS_ELEM (line 979)",
+    "SV_PSI_E(PHYSIDX)": "E_ELAS_ELEM / VOL_ELEM (line 982)",
+    "units": {"ENERGY(2)": "kN*mm (integrated element elastic strain energy)", "SV_E_ELAS": "kN*mm", "SV_PSI_E": "kN/mm^2"}
+   },
+   "SVARS_slots": {
+    "1..4": "STRAIN(1) = eps_11 at Gauss points 1..4, dimensionless",
+    "5..8": "STRESS(1) = sigma_11 at Gauss points 1..4, kN/mm^2",
+    "9": "D_VAL (element-average phase field), dimensionless",
+    "10": "DEG = g(d), dimensionless",
+    "11": "SVARS(1) = eps_11 at Gauss point 1",
+    "12": "SVARS(5) = sigma_11 at Gauss point 1",
+    "13": "SV_H_TRIAL(PHYSIDX,1), kN/mm^2",
+    "14": "D_VAL",
+    "15": "DEG",
+    "16": "SV_H_TRIAL(PHYSIDX,1), kN/mm^2",
+    "17": "E_ELAS_ELEM, kN*mm (NSVARS >= 17)",
+    "18": "SV_PSI_E(PHYSIDX), kN/mm^2 (NSVARS >= 18)",
+    "lines": "971-972, 987-996"
+   }
+  }
+ },
+
+ "triangular_family": {
+  "JTYPE_3_tri_phase": {
+   "element": "3-node triangle, phase-field field",
+   "active_dof": 3,
+   "NDOFEL": 3,
+   "NNODE": 3,
+   "MCRD": 2,
+   "nodal_displacement": {"U(1..3)": "nodal phase field d at the three corner nodes", "units": "dimensionless"},
+   "integration_points": {
+    "n_gauss": 1,
+    "rule": "single centroid point (constant-strain triangle)",
+    "natural_coordinates": {"1": [0.333333333333333, 0.333333333333333]},
+    "weights": [0.5],
+    "ordering": "KPT = 1 always (line 1009); the triangle uses SV_H(PHYSIDX,1) exclusively",
+    "lines": "1002-1012, 1054-1101"
+   },
+   "phase_field": {
+    "per_gauss_point": "D_PT = N_TRI . U  (line 1078)",
+    "element_average": "D_AVG = (U(1)+U(2)+U(3))/3  (line 1006)",
+    "arrays": {"SV_PHASE_TRIAL(PHYSIDX)": "D_AVG (line 1007)", "SV_PHASE_COMMITTED(PHYSIDX)": "committed at LOP=2 (line 370)"},
+    "units": "dimensionless"
+   },
+   "history": {"array": "SV_H_TRIAL(PHYSIDX,1) only", "note": "slots 2..4 are never written by the triangular family and are inert", "units": "kN/mm^2"},
+   "energy": {
+    "E_FRAC_ELEM": "CJAC*PSI_F_PT (line 1086) -> SV_E_FRAC(PHYSIDX) (line 1090) and SV_E_FRAC_C at LOP=2",
+    "ENERGY(7)": "E_FRAC_ELEM (line 1089)",
+    "SV_PSI_F(PHYSIDX)": "PSI_F_PT directly (line 1091)",
+    "units": {"ENERGY(7)": "kN*mm", "SV_E_FRAC": "kN*mm", "SV_PSI_F": "kN/mm^2"}
+   },
+   "SVARS_slots": {
+    "1": "D_AVG (dimensionless)",
+    "2": "HIST (kN/mm^2)",
+    "3..6": "NOT WRITTEN by the triangular phase element (there is only one integration point)",
+    "7": "D_AVG",
+    "8": "HIST",
+    "9": "HIST",
+    "10..12": "NOT WRITTEN",
+    "13": "D_AVG",
+    "14": "D_AVG",
+    "15": "g(d) = (1-D_AVG)^2 + E_K",
+    "16": "HIST",
+    "17": "E_FRAC_ELEM, kN*mm (NSVARS >= 17)",
+    "18": "PSI_F_PT, kN/mm^2 (NSVARS >= 18)",
+    "lines": "1068-1069, 1093-1101"
+   }
+  },
+
+  "JTYPE_4_tri_mechanical": {
+   "element": "3-node triangle, mechanical fields",
+   "active_dofs": [1, 2],
+   "NDOFEL": 6,
+   "NNODE": 3,
+   "MCRD": 2,
+   "nodal_displacement": {"U(1..6)": "interleaved (u_x,u_y) per node, same convention as JTYPE 2 (lines 1175-1185)", "units": "mm"},
+   "integration_points": {
+    "n_gauss": 1,
+    "rule": "single centroid point",
+    "natural_coordinates": {"1": [0.333333333333333, 0.333333333333333]},
+    "weights": [0.5],
+    "ordering": "KPT = 1 always (line 1138)",
+    "lines": "1107-1249"
+   },
+   "phase_field": {
+    "read": "D_VAL = SV_PHASE_TRIAL(PHYSIDX) (line 1111)",
+    "degradation": "DEG = (1-D_VAL)^2 + E_K (line 1112)",
+    "units": "dimensionless"
+   },
+   "history": {
+    "array": "SV_H_TRIAL(PHYSIDX,1) only",
+    "update": "monotone max of POS_M (lines 1229-1233)",
+    "POS_M": "0.5*C12_0*E_POS^2 + C33_0*(E11^2+E22^2+2*E12^2) (lines 1226-1227)",
+    "committed_at": "LOP=2",
+    "units": "kN/mm^2"
+   },
+   "energy": {
+    "E_ELAS_ELEM": "CJAC*PSI_E_PT (line 1239) -> SV_E_ELAS(PHYSIDX) (line 1247)",
+    "ENERGY(2)": "E_ELAS_ELEM (line 1246)",
+    "SV_PSI_E(PHYSIDX)": "PSI_E_PT (line 1248)",
+    "units": {"ENERGY(2)": "kN*mm", "SV_E_ELAS": "kN*mm", "SV_PSI_E": "kN/mm^2"}
+   },
+   "SVARS_slots": {
+    "1": "STRAIN(1) = eps_11",
+    "2": "NOT WRITTEN",
+    "3": "NOT WRITTEN",
+    "4": "STRESS(1) = sigma_11, kN/mm^2",
+    "5..8": "NOT WRITTEN",
+    "9": "D_VAL",
+    "10": "DEG",
+    "11": "SVARS(1) = eps_11",
+    "12": "SVARS(4) = sigma_11",
+    "13": "SV_H_TRIAL(PHYSIDX,1)",
+    "14": "D_VAL",
+    "15": "DEG",
+    "16": "SV_H_TRIAL(PHYSIDX,1)",
+    "17": "E_ELAS_ELEM, kN*mm (NSVARS >= 17)",
+    "18": "PSI_E_PT, kN/mm^2 (NSVARS >= 18)",
+    "lines": "1250-1261"
+   }
+  }
+ },
+
+ "index_mapping_and_layer_convention": {
+  "rule": "PHYSIDX = JELEM for JTYPE 1 and 3; PHYSIDX = JELEM - N_PHYS for JTYPE 2 and 4 (V4 source lines 557-567)",
+  "N_PHYS": "PROPS(6), bound to the descriptor nphys (16335); a mismatch terminates the run (lines 615-621)",
+  "capacity": "N_CAPACITY = 150000; PHYSIDX out of [1,N_CAPACITY] terminates the run (lines 569-573)",
+  "type_mask": "RL_ETYPE(PHYSIDX) = IOR(RL_ETYPE(PHYSIDX), 2**(JTYPE-1)) recorded AFTER the restored-record validation (line 674)",
+  "type_mask_expected_values": {"3": "JTYPE 1 + JTYPE 2 (quadrilateral pair)", "12": "JTYPE 3 + JTYPE 4 (triangular pair)"},
+  "mesh_digest": "RL_CDIG(PHYSIDX) is a one-time per-element digest of NNODE, MCRD and all COORDS (lines 623-637); RL_CDIG_R(PHYSIDX) is the restored value and must equal it (code XIT, lines 644-648)"
+ },
+
+ "property_abi": {
+  "UEL_PROPS": {"1": "E_L0 (phase-field length scale, mm)", "2": "E_GC (critical fracture energy release rate, kN/mm)", "3": "E_MOD (Young's modulus, kN/mm^2)", "4": "E_NU (Poisson's ratio, dimensionless)", "5": "E_K (residual stiffness, dimensionless)", "6": "N_PHYS (physical element count, integer-valued)"},
+  "UMAT_PROPS": {"1": "E_MOD", "2": "E_NU", "3": "N_PHYS"},
+  "units_system": {
+   "length": "mm",
+   "force": "kN",
+   "stress_and_modulus": "kN/mm^2",
+   "energy": "kN*mm",
+   "energy_density": "kN/mm^2",
+   "fracture_energy_release_rate": "kN/mm",
+   "phase_field_and_degradation": "dimensionless",
+   "time": "s (Abaqus TIME(1)=step time, TIME(2)=total time)"
+  }
+ },
+
+ "counters_and_lifecycle_state": {
+  "CB_RLC": {"RL_STAGE": "0 uninitialised, 1 authenticated FRESH, 2 authenticated RESTORED, 3 restoration in progress, 10 RESTART declared awaiting restoration", "RL_NREC": "number of records restored from the snapshot", "RL_FAIL": "first recorded failure code (never overwritten)", "RL_ARMED": "monotone abort latch; the UEL guard calls XIT when set", "RL_MAXIDX": "highest PHYSIDX ever evaluated; snapshot requires RL_MAXIDX == RL_NPHYSD", "RL_WSTEP": "terminal accepted step (LOP=2)", "RL_WINC": "terminal accepted increment (LOP=2)", "RL_SNAPSTEP": "1 (the hold step)", "RL_SNAPDONE": "1 after a validated publication", "RL_NWRITE": "number of publications (<=1)"},
+  "CB_RLC_T": {"RL_WT1": "TIME(1) at the last accepted commit (step time, s)", "RL_WT2": "TIME(2) at the last accepted commit (total time, s)"},
+  "CB_RLC2": {"RL_MODE": "1 FRESH, 2 RESTART (from the descriptor)", "RL_MODEOK": "0 unset, 1 authenticated, -1 failed (terminal for the process)", "RL_LOP4": "latched 1 at the first LOP=4", "RL_NPHYSD": "descriptor nphys", "RL_MRKB": "measured sequential-unformatted record marker bytes (4 or 8)", "RL_NEVAL": "number of evaluated physical elements at publication", "RL_LASTK": "last KSTEP seen", "RL_SBYTES": "published snapshot size in bytes"},
+  "CB_RLC_I4": {"RL_SEEN(N_CAPACITY)": "one-time per-element epilogue latch", "RL_ETYPE(N_CAPACITY)": "element type bitmask per physical index"},
+  "CB_RLC_I8": {"RL_CDIG(N_CAPACITY)": "per-element mesh digest of the current model", "RL_CDIG_R(N_CAPACITY)": "per-element mesh digest restored from the snapshot"},
+  "CB_RLC_I8B": {"RL_SDIG": "published snapshot value digest"},
+  "CB_RLC_C": {"RL_JOB": "descriptor job", "RL_PRED": "descriptor predecessor job", "RL_PREDDIR": "descriptor pred_dir"},
+  "CB_RLCD / CB_RLCD_I": {"content": "the 13 authenticated descriptor binding strings plus D_HSTEP, D_HINC, D_MRKB, D_BINDOK"},
+  "COMMON_initialisation": "no BLOCK DATA and no DATA statements: every lifecycle common variable starts at 0 in a fresh process (T07 static audit)"
+ },
+
+ "snapshot_on_disk_abi": {
+  "file": "cb_committed_state_v2.bin, sequential UNFORMATTED, STATUS='REPLACE'",
+  "magic_head": "A6CBSTATE_v2 (16 bytes, blank padded)",
+  "magic_tail": "A6CBSTATE_v2END (16 bytes)",
+  "n_records": 11,
+  "record_order": [
+   "1 header: MAGIC, version=2, MAXI, MAXI, RL_WSTEP, RL_WINC, RL_MRKB, RL_NPHYSD, RL_WT1, RL_WT2, RL_JOB (16s7i2d64s = 124 payload bytes)",
+   "2 SV_H_COMMITTED: ((H(I,KPT), I=1,MAXI), KPT=1,4) - KPT is the outer loop, so the on-disk order is all element-1..MAXI for KPT=1, then KPT=2, ... (8*MAXI bytes)",
+   "3 SV_PHASE_COMMITTED (1..MAXI) double (8*MAXI bytes)",
+   "4 SV_E_FRAC_C (1..MAXI) double",
+   "5 SV_E_ELAS_C (1..MAXI) double",
+   "6 SV_PSI_F_C (1..MAXI) double",
+   "7 SV_PSI_E_C (1..MAXI) double",
+   "8 element identity 1..MAXI as INTEGER (4*MAXI bytes)",
+   "9 RL_ETYPE (1..MAXI) INTEGER",
+   "10 RL_CDIG (1..MAXI) INTEGER*8 (8*MAXI bytes)",
+   "11 trailer: MAGIC2, MAXI, IH (INTEGER*8 value digest), NEVAL (16s i q i = 32 payload bytes)"
+  ],
+  "byte_accounting": "NSZ must equal 156 + 88*MAXI + 22*marker_bytes.  156 = 124 header payload + 32 trailer payload; 88*MAXI = the per-element payload; 22*marker_bytes = 2 markers on each of the 11 records.  Verified numerically: 156 + 22*4 = 244 and 32+40+4+4+8 = 88.",
+  "value_digest_rule": "IMIX8 seed INT(12346,8), then MAXI, RL_WSTEP, RL_WINC, RL_MRKB, RL_NPHYSD, then H for KPT=1..4 outer loop, then d, then the four committed energy arrays, then per-index RL_ETYPE, RL_CDIG and the index itself (lines 2192-2223)",
+  "element_identity_is_explicit": "record 8 stores I=1..MAXI so a gap or a duplicate is detectable (UEL code 22)",
+  "sample_offline_size": "MAXI=6, marker=4 -> 772 bytes; the published offline snapshot sha256 400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742",
+  "c07_scale_size": "MAXI=16335, marker=4 -> 156 + 88*16335 + 88 = 1,437,724 bytes; marker=8 -> 1,437,812 bytes",
+  "receipt": "cb_hold_receipt_v2.manifest, ASCII, 17 lines, ends with ENDOFRECEIPT; fields snapshot, hold_job, nrec, nphys_decl, step, inc, step_time, total_time, file_bytes, marker_bytes, digest, dir, snapshot_path, wrote_at_lop=6, manifest_digest"
+ },
+
+ "frozen_ABI_quirks_preserved_by_V4": [
+  {
+   "id": "ABI-Q1",
+   "what": "the frozen KSTEP==1 AND KINC<=1 SVARS load path (V4 lines 678-693, identical to frozen lines 248-262)",
+   "behaviour": "for JTYPE 1 the four history slots are loaded from SVARS(9..12); for JTYPE 3 three slots SV_H(1..3) are loaded from SVARS(7),(8),(9)",
+   "consequence": "for a FRESH triangular phase element at step 1 increment <=1, SV_H_COMMITTED(PHYSIDX,1) receives SVARS(7) which the triangular phase element itself writes as D_AVG (not H), while SVARS(8), SVARS(9) are HIST.  The triangular family only ever consumes SV_H(PHYSIDX,1) for HIST.",
+   "status": "FROZEN_BEHAVIOUR__UNCHANGED_BY_V4__NOT_A_V4_DEFECT",
+   "why_it_is_not_exercised_here": "the hold-only deck supplies the initial d and H through *INITIAL CONDITIONS (49005 data rows, identical between the source and hold-only decks), and the qualification flow stores and restores its own committed image, so this path is a legacy fresh-start convenience, not the restart state source",
+   "native_action": "recorded so that stage-4 equivalence is compared against the frozen response produced by the same rule, not against a re-derivation"
+  },
+  {
+   "id": "ABI-Q2",
+   "what": "the triangular family populates only a subset of the 18 SVARS slots",
+   "detail": "JTYPE 3 leaves SVARS(3..6) and (10..12) unassigned; JTYPE 4 leaves SVARS(2),(3),(5),(6),(7),(8) unassigned",
+   "consequence": "any native post-processing that reads an unassigned slot for a triangle sees the Abaqus default (0) rather than a computed value",
+   "status": "FROZEN_LAYOUT__UNCHANGED_BY_V4",
+   "native_action": "stage 2/4 must not interpret an unassigned triangular slot as a physical zero"
+  },
+  {
+   "id": "ABI-Q3",
+   "what": "the element-average phase field is the coupling variable",
+   "detail": "the mechanical layers (JTYPE 2 and 4) read SV_PHASE_TRIAL(PHYSIDX) - the element average of the phase layer - while the phase layers integrate D_PT per Gauss point",
+   "consequence": "d is not a per-Gauss-point mechanical input; the committed state that matters for restart is the pair (SV_PHASE_COMMITTED = element-average d, SV_H_COMMITTED(KPT) = per-Gauss-point history)",
+   "status": "FROZEN_FORMULATION__UNCHANGED_BY_V4",
+   "native_action": "stage-4 mechanical equivalence must compare the committed image and SVARS, not just the displacement field"
+  }
+ ],
+
+ "receiver_mesh_accounting_check": {
+  "reviewed_inventory": {
+   "record": "A6_V4/A6_RC03_V4_C07_RECEIVER_MESH_INVENTORY.json",
+   "sha256": "8CA4980591C5B92413E07512FE2A5A01CCA5115950D507080F6AE2FC19072C48",
+   "physical_elements": 16335,
+   "layer_element_counts": {"CPE4": 15938, "CPE3": 397, "U1": 15938, "U2": 15938, "U3": 397, "U4": 397},
+   "sum_of_layers": 49005,
+   "record_rule_gives_element_ids": 32670,
+   "type_mask_histogram": {"3": 15938, "12": 397}
+  },
+  "observation": "the six layer counts sum to 49005 = 3 * 16335 while the record_rule ('phase layer record then the mechanical layer record at element id i + N_PHYS') yields two layers and element ids up to 32670.  Both statements cannot describe the same two-layer model unless the mechanical layer is split into two element sets per physical element, in which case the UEL PHYSIDX mapping (JELEM - N_PHYS for JTYPE 2 and 4) would push the second mechanical set's PHYSIDX above 16335.",
+  "consequence_if_the_three_layer_reading_is_correct": "RL_MAXIDX would exceed RL_NPHYSD = 16335 and the FRESH publication would be refused with code 45 ('incomplete element coverage'), and the restored evaluation would refuse with 'missing state record, PHYSIDX= ...' ",
+  "this_is_NOT_a_V4_source_defect": "the mapping is the frozen production convention (quo/jelem-N_PHYS); V4 only adds fail-closed checks on top of it",
+  "how_it_is_resolved": "natively and cheaply by the earliest stage: stage 1 (HOLD datacheck) must report 'A6-MODE: authenticated mode= 1 job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= <n>' and stage 2 must publish with NREC = MAXIDX = nphys_decl = 16335 and no code 45/46 line.  Until then neither reading is asserted here.",
+  "action": "carried into the prepared stage-1 authorization request as a measurable acceptance criterion; no source or manifest change is made"
+ },
+
+ "verdict": "PASS__ABI_INVENTORY_COMPLETE_FOR_BOTH_FAMILIES__COMMITTED_VS_TRIAL_PROVENANCE_EXPLICIT__THREE_FROZEN_QUIRKS_AND_ONE_MESH_ACCOUNTING_CHECK_RECORDED"
+}

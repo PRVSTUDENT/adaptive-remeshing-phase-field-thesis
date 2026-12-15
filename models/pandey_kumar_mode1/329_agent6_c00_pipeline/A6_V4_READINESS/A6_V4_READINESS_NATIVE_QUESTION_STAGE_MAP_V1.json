@@ -1,0 +1,198 @@
+{
+ "record": "A6_V4_READINESS_NATIVE_QUESTION_STAGE_MAP_V1",
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": "HND-C22R-ORCH53-20261215-001",
+ "source_record": "A6_V4/A6_RC03_V4_NATIVE_ABAQUS_OPEN_QUESTIONS.json (sha256 E1670AFB330177EE22113E1E89F4F3FC431E01AC204E8A1FFB855BFEBFC855DE)",
+ "n_questions": 11,
+ "nothing_added_or_removed": "all eleven reviewed questions are carried unchanged in meaning; this record adds the earliest applicable stage, the exact observable LOG LINE, the exact measurable acceptance criterion and the fail-closed disposition for each",
+ "stages": {
+  "1": "c3_c07q_a1_s1_hold_dc - HOLD datacheck, manifest 92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+  "2": "c3_c07q_a1_s2_hold_solve - HOLD solve, manifest FE5788E522486CE1DEAF9DF6A8965B7CA84372C43773838F42F54B510DC4A5E6",
+  "3": "c3_c07q_a1_s3_fwd_dc - forward restart datacheck, manifest F4E579F8AB7AD6411E8DE9F52E11A1FE2A53CC3C39D80CBD78F843BD45440A1F",
+  "4": "c3_c07q_a1_s4_fwd_solve - forward restart solve, manifest C750EF96BACF2B9C7C6800664A577E81288AEED107FC8D38B4B549C48C0F1C3E"
+ },
+ "questions": [
+  {
+   "id": "Q1",
+   "earliest_stage": 3,
+   "also_partially_observable_at_stage": 1,
+   "question": "Which lifecycle events does Abaqus deliver to UEXTERNALDB for this model, and in which order, for a *RESTART, READ job (LOP=4 only, LOP=0 only, or LOP=0 then LOP=4)? Does LOP=0 arrive more than once in one process?",
+   "observable_evidence": {
+    "files": [".msg", ".log", "unit 7 diagnostics in the job directory"],
+    "exact_lines_to_harvest": [
+     "A6-MODE: authenticated mode= <1|2>  job= <name> pred= <NONE|pred> nphys= 16335  mrk= <4|8>",
+     "A6-MODE: RESTART declared; LOP=0 does not initialise state; awaiting LOP=4 restoration",
+     "A6-RESTORE: accepted committed snapshot authenticated, records= 16335 step= 1 inc= <n> t= <v> digest= <Z16>",
+     "A6-FATAL: duplicate initialisation callback LOP=0 in an already initialised process, fail= 56",
+     "the ordered list of LOP values observed"
+    ]
+   },
+   "acceptance_criterion": "AC3-4 and AC3-5 (stage 3 datacheck): exactly ONE LOP=4, no A6-FATAL line, exactly ONE 'A6-RESTORE: accepted committed snapshot authenticated' line, and the recorded LOP sequence is one of {[4]}, {[0,4]}.  A repeated LOP=0 produces code 56 and fails the stage.",
+   "fail_closed_disposition": "REFUSE_AND_STOP_PACKAGE.  Any A6-FATAL, any second restoration, any LOP sequence outside the two accepted ones terminates the package with zero retries; no subsampling and no manual repair of the log is permitted."
+  },
+  {
+   "id": "Q2",
+   "earliest_stage": 1,
+   "also_partially_observable_at_stage": 3,
+   "question": "Is UEXTERNALDB invoked at all during a datacheck (stage 1 / stage 3)?",
+   "observable_evidence": {
+    "files": [".msg", ".log"],
+    "exact_lines_to_harvest": ["the presence or absence of any 'A6-MODE:' line in the stage-1 and stage-3 datacheck journals"]
+   },
+   "acceptance_criterion": "AC1-3 and AC3-2: the stage receipt records either the observed A6-MODE line or the literal token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK if no line is present.  The stage still passes only if no A6-FATAL line appears.",
+   "fail_closed_disposition": "ABSENCE_IS_RECORDED_NOT_ASSUMED.  If UEXTERNALDB is not invoked in a datacheck the stage cannot authenticate the execution mode, so the datacheck may not be used as evidence of mode authentication; the receipt must say so and the next stage still requires its own full contract."
+  },
+  {
+   "id": "Q3",
+   "earliest_stage": 4,
+   "also_partially_observable_at_stage": 3,
+   "question": "Does Abaqus restore the UEL SVARS vector across restart for this element set, and does it overwrite the KSTEP==1/KINC<=1 SVARS load path?",
+   "observable_evidence": {
+    "files": [".msg", "the restored job directory"],
+    "exact_lines_to_harvest": [
+     "the first A6-RESTORE digest= field of the restarted job",
+     "the stage-2 'A6-SNAPSHOT: wrote accepted committed state records= 16335 step= 1 inc= <n> digest= <Z16>' digest",
+     "the first restarted A6-MODE line"
+    ]
+   },
+   "acceptance_criterion": "AC4-3: the restore digest must equal the stage-2 published digest.  Additionally the KSTEP==1/KINC<=1 SVARS load path must NOT be reached in the restarted job (it is guarded by RL_STAGE .EQ. 1, V4 line 679, and a RESTART lifecycle is stage 2), which is verified by the fact that the restored committed H and d equal the stage-2 snapshot and not the SVARS values.",
+   "fail_closed_disposition": "REFUSE_AND_STOP_PACKAGE.  A digest mismatch fails the stage; the restored state may never be reconstructed from an ODB, .dat, CSV or SDV output, and a mismatch may not be explained away as an SVARS artefact."
+  },
+  {
+   "id": "Q4",
+   "earliest_stage": 1,
+   "also_partially_observable_at_stage": 2,
+   "question": "Is the sequential-unformatted snapshot written by the Abaqus Intel Fortran build byte-compatible with the record-marker size measured at run time, and is ACCESS='STREAM' supported by that compiler for the SHA-256 helper?",
+   "observable_evidence": {
+    "files": [".msg", "the .log", "the compiler output of the stage-1 build", "cb_hold_receipt_v2.manifest"],
+    "exact_lines_to_harvest": [
+     "A6-MODE: authenticated ... mrk= <4|8>",
+     "A6-SNAPSHOT: published bytes= <n> marker_bytes= <4|8>",
+     "ISHA256_FILE compile success/failure in the Abaqus pre-processor output"
+    ]
+   },
+   "acceptance_criterion": "AC1-2 (the A6-MODE line reports mrk= 4 or 8) and AC2-8 (the published bytes equal 156 + 88*16335 + 22*marker_bytes, i.e. 1,437,724 bytes for mrk=4 or 1,437,812 for mrk=8, and the receipt field file_bytes equals the on-disk size).  A compile failure of ISHA256_FILE at stage 1 is a stage-1 STOP.",
+   "fail_closed_disposition": "REFUSE_AND_STOP_PACKAGE.  A compiler that does not build the SHA-256 helper makes the V4 contract unenforceable; the package terminates and no alternative (weaker) contract may be substituted.  A marker size other than 4 or 8 is likewise a STOP."
+  },
+  {
+   "id": "Q5",
+   "earliest_stage": 1,
+   "also_partially_observable_at_stage": 3,
+   "question": "Does GETOUTDIR equal the directory in which the controller stages the contract files?",
+   "observable_evidence": {
+    "files": [".msg", ".log"],
+    "exact_lines_to_harvest": [
+     "A6-MODE: resolved descriptor path= <path>",
+     "A6-RESTORE: getoutdir= <path>",
+     "A6-RESTORE: resolved dir= <path>",
+     "A6-RESTORE: resolved receipt= <path>",
+     "A6-RESTORE: resolved snapshot= <path>"
+    ]
+   },
+   "acceptance_criterion": "AC1-2 / AC2-7 / AC3-2: the resolved descriptor path must lie inside the controller's own scratch directory for the attempt; for restart stages the resolved dir must equal the predecessor directory recorded in the controller ledger.  If it does not, the controller must set pred_dir to the absolute predecessor directory and re-issue the authorization for a new attempt (never a retry of the failed one).",
+   "fail_closed_disposition": "REFUSE_AND_STOP_PACKAGE for the attempt.  GETOUTDIR is never assumed to identify the predecessor directory; a path outside the controller directory is a contract failure and cannot be repaired by editing the contract files."
+  },
+  {
+   "id": "Q6",
+   "earliest_stage": 3,
+   "also_partially_observable_at_stage": 4,
+   "question": "Does the Abaqus solver accept the *RESTART, READ continuation with NLGEOM=NO, RIKS and the removed MISESERI/MISESAVG indicators?",
+   "observable_evidence": {
+    "files": [".dat", ".msg"],
+    "exact_lines_to_harvest": ["preprocessor and solver messages for the *RESTART, READ step", "any A6-FATAL line", "any Abaqus ERROR or user-subroutine XIT message"]
+   },
+   "acceptance_criterion": "AC3-1 and AC4-1: a clean datacheck (stage 3) and a clean solve (stage 4) with no A6-FATAL line, no 'USER SUBROUTINE ... XIT' and no Abaqus error message.",
+   "fail_closed_disposition": "REFUSE_AND_STOP_PACKAGE.  A solver rejection of the continuation input is a qualification-blocking outcome that requires a reviewed input change and a new authorization; it is never worked around by relaxing indicators, by changing the restart keyword, or by re-running."
+  },
+  {
+   "id": "Q7",
+   "earliest_stage": 2,
+   "question": "Does the stage-2 hold reach MAXIDX = 16335 and publish a complete snapshot and receipt at C07 scale?",
+   "observable_evidence": {
+    "files": [".msg", "cb_committed_state_v2.bin", "cb_hold_receipt_v2.manifest", "uel_energy_balance.csv"],
+    "exact_lines_to_harvest": [
+     "A6-SNAPSHOT: wrote accepted committed state records= 16335 step= 1 inc= <n> digest= <Z16>",
+     "A6-SNAPSHOT: published bytes= <n> marker_bytes= <4|8>",
+     "receipt fields nrec / nphys_decl / step / inc / file_bytes / digest / ENDOFRECEIPT"
+    ]
+   },
+   "acceptance_criterion": "AC2-8 and AC2-9: NREC = MAXIDX = nphys_decl = 16335, step = 1, inc = n_hold (the terminal accepted increment), ENDOFRECEIPT present, and file_bytes equal to the on-disk size (156 + 88*16335 + 22*marker_bytes).  No code 41/42/43/44/45/46/47 line may appear.",
+   "fail_closed_disposition": "REFUSE_AND_STOP_PACKAGE.  A publication refused with code 45 (incomplete element coverage) is exactly the signal that the PHYSIDX convention does not cover this deck; see the ABI record's receiver_mesh_accounting_check.  It terminates the package and is not resolved by a retry."
+  },
+  {
+   "id": "Q8",
+   "earliest_stage": 4,
+   "question": "What are the RIKS restart initial equilibrium, the N_RP RF2 continuity, the LPF trace (as distinct from the cumulative arc length), the displacement scaling, the retained BC set and the first accepted forward increment?",
+   "observable_evidence": {
+    "files": [".sta", ".msg", ".dat", ".odb"],
+    "exact_lines_to_harvest": [
+     "the .sta increment table of the first restarted increment",
+     "RF2 and U2 at NSET=N_RP from *NODE PRINT FREQ=1",
+     "the LPF trace (all load-proportionality-factor history values), not the cumulative arc length",
+     "the accepted first forward increment number and its convergence record"
+    ]
+   },
+   "acceptance_criterion": "AC4-4 and AC4-5: the LPF trace is recorded; lambda = 0 at the restarted equilibrium; the N_RP RF2 lies inside [0.4345087322112503, 0.4802464932203293] (registered window, donor 0.4573776125907898); displacement scaling and the retained BC set are recorded verbatim; the first forward increment is accepted.",
+   "fail_closed_disposition": "REFUSE_AND_STOP_PACKAGE.  The window and the LPF/RF2 definitions are registered thresholds and must not be relaxed; an RF2 outside the window is a discontinuity of the accepted hold state and fails the stage."
+  },
+  {
+   "id": "Q9",
+   "earliest_stage": 2,
+   "question": "What are the measured stage-2 restart-file and snapshot sizes, and therefore are the 5 GB storage proposal and the 04:00:00 / 06:00:00 walltime proposals adequate?",
+   "observable_evidence": {
+    "files": [".res", ".mdl", ".stt", ".prt", the snapshot and the receipt, the PBS/controller accounting record],
+    "exact_lines_to_harvest": [
+     "measured sizes of the restart files .res/.mdl/.stt/.prt",
+     "measured snapshot size (156 + 88*16335 + 22*marker_bytes) and receipt size",
+     "the advisory wall time actually consumed"
+    ]
+   },
+   "acceptance_criterion": "AC2-6 and AC2-12: the sizes are recorded in the stage-2 receipt, and the stage-3 and stage-4 manifests may only be released after those values are bound into the controller ledger.  The 5 GB and 04:00:00 / 06:00:00 values remain UNQUALIFIED PROPOSALS until then.",
+   "fail_closed_disposition": "BLOCK_SUBSEQUENT_STAGES.  Without the measured values stage 3 and stage 4 cannot be released; the proposal may not be treated as an allocation."
+  },
+  {
+   "id": "Q10",
+   "earliest_stage": 1,
+   "also_partially_observable_at_stage": 4,
+   "question": "Does the native build accept the 132-column fixed-form source and the INTEGER*8 SHA-256 helper without warnings that change the constitutive numerics?",
+   "observable_evidence": {
+    "files": ["the Abaqus user-subroutine compile output (.log)", ".msg", "the equivalence comparison of stage 4"],
+    "exact_lines_to_harvest": [
+     "the full compile output for f42_mixed_uel_restart_aware_rc03_v4.for",
+     "all compiler warnings and their line numbers",
+     "the stage-4 element response compared with the frozen reference"
+    ]
+   },
+   "acceptance_criterion": "AC1-1 (clean compile) and the T10 offline bit-identity baseline: the compiled response must be BIT-IDENTICAL to the frozen CE8D5EDC response on the same inputs.  A compiler-induced numeric change is a stage-4 failure.",
+   "fail_closed_disposition": "REFUSE_AND_STOP_PACKAGE.  A compiler that does not accept the source at 132 columns, or that changes the numerics, fails the qualification; the source may not be reformatted to suit a compiler without a new experimental identity and a new review."
+  },
+  {
+   "id": "Q11",
+   "earliest_stage": null,
+   "question": "Any physical or numerical Case 3 result of any kind.",
+   "observable_evidence": {
+    "files": [],
+    "exact_lines_to_harvest": ["NONE - no observable claimed; no physical result is produced by this operation"]
+   },
+   "acceptance_criterion": "NOT CLAIMED.  No physical result is produced by this package; the C07 physical gates remain Agent 1 blockers (ORCH48-C07-01).",
+   "fail_closed_disposition": "NEVER_CLAIMED.  A successful qualification stage must not be reported as, or converted into, physical validation; the conditional C07 forward allowance must not be spent on this experimental qualification."
+  }
+ ],
+
+ "supplementary_observations_that_are_NOT_additional_questions": [
+  {
+   "id": "S1",
+   "linked_stage": 1,
+   "note": "stage 1 also has to confirm PROPS(6) = nphys = 16335 and that PHYSIDX stays inside 1..16335 for every evaluated element; the UEL refuses otherwise (missing state record / mode-line nphys mismatch / code 45).  This is a measurable check inside AC1-2 and AC2-8, not a twelfth open question.  See A6_V4_READINESS_COMMITTED_STATE_ABI_INVENTORY_V1.json receiver_mesh_accounting_check."
+  },
+  {
+   "id": "S2",
+   "linked_stage": 1,
+   "note": "stage 1 also has to confirm that the compiled source is the reviewed V4 identity: the A6-MODE line must print uel=92D1A3EC... anchor=05301E72... .  That is a controller-verifiable consequence of AC1-2."
+  }
+ ],
+
+ "verdict": "PASS__ALL_ELEVEN_QUESTIONS_HAVE_A_SINGLE_EARLIEST_STAGE_A_LOGGED_OBSERVABLE_AN_EXACT_AC_AND_A_FAIL_CLOSED_DISPOSITION"
+}

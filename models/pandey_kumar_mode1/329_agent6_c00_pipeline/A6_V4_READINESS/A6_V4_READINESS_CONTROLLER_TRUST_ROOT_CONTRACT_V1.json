@@ -1,0 +1,204 @@
+{
+ "record": "A6_V4_READINESS_CONTROLLER_TRUST_ROOT_CONTRACT_V1",
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": "HND-C22R-ORCH53-20261215-001",
+ "finding_addressed": "ORCH53-A6-03 remaining_gap (a self-consistent forged bundle is unauthenticated unless the controller provides a trust root outside the bundle)",
+ "status": "SPECIFIED_AND_OFFLINE_TESTED__NOT_IMPLEMENTED_IN_scratch_hpc__NO_LAUNCH_AUTHORIZED",
+
+ "single_trust_root": {
+  "definition": "The controller's own once-only authorization ledger: the list of attempt authorizations the qualified controller actually issued, plus the stage execution receipts it actually recorded, digested and handed to the validator OUT-OF-BAND (by the reviewer/coordinator), never read from the bundle under test.",
+  "why_it_is_sufficient": "A bundle is a declaration. It cannot mint its own presence in the controller's issuance record. Every bundle digest (descriptor, descriptor digest, authorisation, authorisation digest, snapshot, receipt) is therefore integrity evidence RELATIVE TO an expected value, and the only component that supplies the expected value is the ledger.",
+  "what_is_untrusted_input": [
+   "cb_exec_mode_v3.txt",
+   "cb_exec_mode_v3.sha256",
+   "cb_attempt_auth_v1.txt",
+   "cb_attempt_auth_v1.sha256",
+   "cb_committed_state_v2.bin",
+   "cb_hold_receipt_v2.manifest",
+   "the stage execution receipt written by the stage itself"
+  ],
+  "what_is_trusted": [
+   "the ledger digest supplied out-of-band",
+   "the reviewed pinned identities in this record (source, anchor, deck, mesh, manifests)"
+  ],
+  "atomicity_of_the_root": "the ledger digest is a digest of {records, receipts} with sorted-key compact JSON; any single added, removed or edited record changes it",
+  "residual_that_the_ledger_cannot_cover": [
+   "a reviewer who supplies a forged out-of-band digest defeats the check: the digest must itself be recorded in an independently reviewed artifact",
+   "the ledger protects ISSUANCE, not the correctness of the solver run that follows; native evidence is still required for solver behaviour"
+  ]
+ },
+
+ "pinned_identities_this_contract_binds": {
+  "uel_source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "uel_content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+  "uel_source_path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+  "must_not_run_identities": {
+   "frozen_production_uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "accepted_v3_superseded": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "rejected_v1": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D"
+  },
+  "deck_sha256_launched_input": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+  "deck_path_launched_input": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+  "source_c07_deck_sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+  "receiver_mesh_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+  "campaign": "C3_C07_HOLD_GATE_QUALIFICATION_V1",
+  "operation": "A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4",
+  "nphys": 16335,
+  "schema": "A6CBSTATE_v2",
+  "marker_bytes_expected": 4,
+  "stage_manifest_sha256": {
+   "1": "92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+   "2": "FE5788E522486CE1DEAF9DF6A8965B7CA84372C43773838F42F54B510DC4A5E6",
+   "3": "F4E579F8AB7AD6411E8DE9F52E11A1FE2A53CC3C39D80CBD78F843BD45440A1F",
+   "4": "C750EF96BACF2B9C7C6800664A577E81288AEED107FC8D38B4B549C48C0F1C3E"
+  },
+  "stage_job_name": {
+   "1": "c3_c07q_a1_s1_hold_dc",
+   "2": "c3_c07q_a1_s2_hold_solve",
+   "3": "c3_c07q_a1_s3_fwd_dc",
+   "4": "c3_c07q_a1_s4_fwd_solve"
+  },
+  "manifest_index_sha256": "8DC4BB64BBEDEB50513A25F117672A8EDEEAB0D13155E8FE3591F03326DF9798"
+ },
+
+ "ledger_record_schema": {
+  "issue_record_required_fields": [
+   "auth_id (unique, once-only)",
+   "stage (1..4)",
+   "attempt (e.g. A6Q-V4-ATTEMPT-0001)",
+   "job (must equal the stage job name)",
+   "manifest_sha256 (must equal that stage manifest sha256)",
+   "uel_sha256", "uel_anchor_sha256", "deck_sha256", "mesh_sha256",
+   "campaign", "operation",
+   "auth_file_sha256 (full-file sha256 of cb_attempt_auth_v1.txt as issued)",
+   "auth_file_bytes",
+   "bindings{ mode, job, pred, pred_dir, nphys, campaign, operation, uel_sha256, uel_anchor_sha256, deck_sha256, mesh_sha256, pred_reservation, hold_step, hold_inc, snapshot_sha256, receipt_sha256, schema, marker_bytes, attempt, auth_id }",
+   "issued_once = true",
+   "pbs_authorized = 0"
+  ],
+  "stage_receipt_record_required_fields": [
+   "stage", "decision (PASS|FAIL)", "receipt_sha256 (sha256 of the stage execution receipt)",
+   "snapshot_sha256 (for stage 2)", "hold_inc (for stage 2)"
+  ],
+  "invariants": [
+   "an auth_id may appear at most once as an issue record",
+   "an auth_id becomes consumed when its attempt is launched and may never be reissued or relaunched",
+   "the bindings block is written at issue time and never rewritten by the stage"
+  ]
+ },
+
+ "mandatory_bindings_and_exact_enforcement_point": [
+  {
+   "binding": "exact experimental UEL source bytes",
+   "value": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "enforced_by": "controller: recompute the sha256 of the staged .for in the scratch directory and compare with the ledger issue record and with the manifest; the UEL itself enforces the content anchor (code 65) and prints the live uel=... line"
+  },
+  {
+   "binding": "content anchor",
+   "value": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "enforced_by": "UEL (code 65) plus controller recomputation from the staged source bytes (rule: sha256 of the source with the 64 anchor hex digits replaced by '0'*64)"
+  },
+  {
+   "binding": "exact launched deck bytes",
+   "value": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "enforced_by": "controller: sha256 of the input= file actually launched; the UEL cross-checks descriptor<->authorisation only (code 69)",
+   "required_correction": "the reviewed stage manifests bind deck_sha256=68489522 (the SOURCE C07 deck) while all four launch lines use the HOLD-ONLY deck 64450983; the controller must bind the LAUNCHED bytes.  See A6_V4_READINESS_MANIFEST_CONSISTENCY_AUDIT_V1.json"
+  },
+  {
+   "binding": "receiver mesh identity",
+   "value": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "enforced_by": "controller: the canonical mesh-inventory digest; the UEL enforces the per-element mesh digest and the type mask at the first restored evaluation, and the nphys binding (PROPS(6) vs descriptor)",
+   "required_correction": "the manifests carry mesh_sha256=<canonical mesh inventory sha256> as an uninstantiated placeholder and the offline matrix used a synthetic value ('AB'*32); the controller must instantiate A53C80B5"
+  },
+  {
+   "binding": "campaign and operation",
+   "enforced_by": "UEL code 69 (descriptor<->authorisation) and the ledger issue record"
+  },
+  {
+   "binding": "reservation",
+   "enforced_by": "controller only: the ledger bindings block records the reservation the controller issued; no UEL field can authenticate it"
+  },
+  {
+   "binding": "attempt identity",
+   "enforced_by": "UEL code 69 plus the ledger issue record (auth_id <-> attempt)"
+  },
+  {
+   "binding": "predecessor evidence (restart stages)",
+   "enforced_by": "UEL codes 31-40 and 70 (receipt/snapshot self-authentication, cross binding, full-file sha256, hold step/inc, hold_job) PLUS the controller ledger: the predecessor receipt sha256 must equal the receipt sha256 the controller recorded as the accepted stage-2 output"
+  }
+ ],
+
+ "contract_file_set": {
+  "count": 4,
+  "files": [
+   "cb_exec_mode_v3.txt",
+   "cb_exec_mode_v3.sha256",
+   "cb_attempt_auth_v1.txt",
+   "cb_attempt_auth_v1.sha256"
+  ],
+  "predecessor_files_for_restart_stages": [
+   "cb_committed_state_v2.bin",
+   "cb_hold_receipt_v2.manifest"
+  ],
+  "discrepancy": "the reviewed manifests, the physical release checklist and native question Q5 all say 'five contract files' while execution_mode_contract.required_files and controller_contract_files list exactly FOUR.  This contract fixes the set at four contract files plus, for restart stages, two predecessor files = six sha256 values recorded in the stage receipt.  No UEL change is involved."
+ },
+
+ "stage_dependency_graph": {
+  "edges": [["1", "2"], ["2", "3"], ["3", "4"]],
+  "rule": "a stage s may be launched only when (a) a fresh once-only ledger issue record exists for s, AND (b) every predecessor stage in the graph has a controller-recorded PASS receipt",
+  "no_alternative_path": "there is no ordering that reaches stage 3 or 4 without a recorded stage-2 PASS; the declaration 'hold acceptance' is therefore an enforced gate, not a document",
+  "premature_propagation": "REFUSED by ledger check T4 (demonstrated by N08)"
+ },
+
+ "validator_check_order_T0_to_T5": {
+  "T0": "trust root: ledger digest equals the out-of-band digest and the live ledger still digests to it",
+  "T1": "structural self-consistency: the four contract files present; descriptor digest file matches the descriptor bytes (UEL 64); authorisation digest file matches the authorisation bytes (UEL 68); descriptor auth_sha256 names the authorisation (UEL 69); magic/sentinel; all 16 cross fields agree (UEL 69)",
+  "T2": "reviewed identity binding: source, anchor, campaign, operation, launched deck, mesh inventory, nphys, schema, marker_bytes, stage job name, stage mode (FRESH for 1-2, RESTART for 3-4), auth_digest_file name; frozen/V3/rejected substitutions refused",
+  "T3": "controller ledger membership: the auth_id must exist in the ledger; the on-disk authorisation bytes must equal the bytes the controller issued; the issue record's stage, attempt, job, manifest sha256 and full bindings block must equal the descriptor; the auth_id must not be consumed",
+  "T4": "stage dependency gate: every predecessor stage must have a controller-recorded PASS receipt",
+  "T5": "predecessor evidence: for restart stages, pred/pred_reservation/pred_dir/snapshot_sha256/receipt_sha256 must be present; the supplied snapshot and receipt bytes must hash to the descriptor values (UEL 70); receipt hold_job must equal descriptor pred (UEL 35); receipt step/inc must equal hold_step/hold_inc (UEL 70); the receipt must be the exact receipt the controller recorded as the accepted stage-2 output.  For FRESH stages no predecessor binding may be present."
+ },
+
+ "offline_demonstration": {
+  "implementation": "A6_V4_READINESS/a6_v4_trust_root_validator.py",
+  "results": "A6_V4_READINESS/A6_V4_READINESS_NEGATIVE_TEST_MATRIX_V1.json",
+  "n_cases": 19,
+  "n_positive_accept": 2,
+  "n_negative_refuse": 17,
+  "n_failed": 0,
+  "key_result": "N06 shows a bundle whose four contract files are mutually consistent and whose digests all verify (bundle_is_internally_self_consistent = true) is REFUSED because the auth_id was never issued by the controller; N07 shows the same when a genuinely issued auth_id is reused with rewritten authorisation bytes"
+ },
+
+ "implementation_gap_in_the_qualified_controller": {
+  "path": "scripts/hpc/mode1_execution_gate.py",
+  "sha256": "A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8",
+  "observation": "validate_manifest() admits a closed adapter list and a closed technical_stage list.  No adapter in that list admits the experimental V4 identity 92D1A3EC (the case-3 adapters pin f42_mixed_uel_v3_r2.for = df936c9f... and f42_mixed_uel_v3_r2_incr_u.for = 244b5a2c...; the generic adapter pins the frozen f42_mixed_uel.for = ce8d5edc...).  Therefore the qualified controller as it exists today CANNOT launch this package.",
+  "consequence": "no launch is possible, authorized or not, until the controller is extended under separate authorization",
+  "required_before_any_native_stage": [
+   "a new pinned adapter (or an extension of validate_manifest) that admits uel_sha256 92D1A3EC... with the V4 descriptor/authorisation contract",
+   "the four-file contract write step inside the controller (descriptor, descriptor digest, authorisation, authorisation digest) recorded in the authenticated execution receipt",
+   "the ledger issue/consume records and the out-of-band digest protocol specified above",
+   "an explicit technical_stage token for this campaign"
+  ],
+  "prohibition": "scripts/hpc is READ-ONLY for this operation; this record specifies the requirement and does not implement it"
+ },
+
+ "operator_obligations_at_launch_time": {
+  "before_launch": [
+   "fresh once-only ledger issue record for the stage",
+   "write the four contract files into GETOUTDIR; record their sha256",
+   "stage the exact V4 source bytes and verify their sha256 in the scratch directory",
+   "verify PROPS(6) == nphys == 16335 and the canonical mesh inventory digest",
+   "record the Abaqus release, precision and compiler environment in the stage receipt"
+  ],
+  "after_launch": [
+   "harvest .msg/.log/.dat and record the exact A6-MODE / A6-RESTORE / A6-SNAPSHOT lines",
+   "record the sha256 of the predecessor snapshot and receipt actually produced",
+   "record the stage decision PASS/FAIL into the ledger; a FAIL terminates the package with no retry"
+  ]
+ },
+
+ "verdict": "PASS__CONTRACT_TESTABLE_AND_SELF_CONSISTENT_UNAUTHORIZED_BUNDLES_REFUSED__CONTROLLER_ADAPTER_CHANGE_REQUIRED_BEFORE_LAUNCH"
+}

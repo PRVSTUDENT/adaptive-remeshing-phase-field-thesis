@@ -1,0 +1,276 @@
+{
+ "record": "A6_V4_READINESS_STAGE1_AUTHORIZATION_REQUEST_V1",
+ "operation_id": "A6_RC03_V4_NATIVE_QUALIFICATION_READINESS_CLOSURE_V1",
+ "executor_agent": "AGENT_06",
+ "prepared_utc_date": "2026-12-15",
+ "review_consumed": "HND-C22R-ORCH53-20261215-001",
+
+ "status": "PREPARED__UNSUBMITTED__NOT_AUTHORIZED__NOT_STAGED__NOT_QUEUED",
+ "submitted": false,
+ "pbs_authorized_by_this_record": 0,
+ "datachecks_authorized_by_this_record": 0,
+ "this_record_is": "a request for a decision by the coordinator / independent reviewer; it launches nothing",
+ "what_is_being_requested": {
+  "requested_decision": "one finite, once-only authorization for STAGE 1 ONLY: a single native Abaqus HOLD datacheck of the frozen experimental V4 UEL on the hold-only C07 deck",
+  "requested_pbs_launches": 1,
+  "requested_jobs": 1,
+  "requested_stage": 1,
+  "requested_stage_kind": "HOLD_DATACHECK",
+  "job_name": "c3_c07q_a1_s1_hold_dc",
+  "stage_manifest": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1/STAGE1_HOLD_DATACHECK_MANIFEST.json",
+  "stage_manifest_sha256": "92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+  "stage_manifest_bytes": 12829,
+  "authorization_scope_limit": "one launch, no retry, no resubmission, no automatic retry; a FAIL terminates the whole four-stage package",
+  "explicitly_NOT_requested": [
+   "stage 2 (HOLD solve)",
+   "stage 3 (forward restart datacheck)",
+   "stage 4 (forward restart solve)",
+   "the conditional C07 forward allowance",
+   "any resubmission of queued B45K job 1428866.mmaster02",
+   "any repeat of a consumed C07 or B45K datacheck",
+   "any production UEL change, deployment or PAD consumer"
+  ]
+ },
+
+ "why_stage_1_is_the_earliest_necessary_native_stage": {
+  "reasoning": [
+   "it is the only stage that requires no predecessor state, no snapshot and no reservation; it can therefore be authorized and executed independently",
+   "it answers the questions that cannot be answered any other way and that every later stage depends on: Q2 (is UEXTERNALDB invoked in a datacheck), Q4 (does the native build measure marker_bytes 4 or 8 and compile ISHA256_FILE), Q5 (does GETOUTDIR equal the controller directory), Q10 (does the native compiler accept the 132-column source without changing numerics)",
+   "it is the cheapest stage: 1 CPU serial, 16 GB, 00:30:00 walltime",
+   "it verifies that the authenticated execution-mode contract works at all on the native build: the A6-MODE line must report mode= 1, job= c3_c07q_a1_s1_hold_dc, pred= NONE, nphys= 16335, mrk= <4|8>, the live uel=92D1A3EC... and anchor=05301E72... values",
+   "no later stage may be released without its PASS receipt (stage dependency graph 1->2->3->4, controller ledger check T4)",
+   "it also measures the receiver-mesh accounting (PROPS(6) = nphys = 16335 and PHYSIDX coverage) before any expensive hold solve is spent"
+  ],
+  "why_not_a_later_stage": "stage 2 needs a PASS stage 1; stage 3 needs a stage-2 published snapshot and receipt whose sha256 values can only be pinned after stage 2 runs; stage 4 additionally needs the measured stage-2 sizes for its walltime and storage proposal (Q9).  Requesting any later stage now would request an authorization that cannot yet state its own predecessor identity.",
+  "why_not_no_stage": "the eleven native questions are unanswerable offline; without a native stage the package cannot advance and developing a V5 is prohibited while native evidence is absent"
+ },
+
+ "exact_package_hashes": {
+  "__note__": "every value below was recomputed from disk in this operation; see A6_V4_READINESS_ARTIFACT_IDENTITY_RECOMPUTATION_V1.json",
+  "experimental_source": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/restart_variant_rc03_v4/f42_mixed_uel_restart_aware_rc03_v4.for",
+   "sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+   "bytes": 115132,
+   "lines": 3220,
+   "content_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA"
+  },
+  "launched_input_deck": {
+   "path": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/hold_only_deck/PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp",
+   "sha256": "64450983D6A419C9A31BB4A4A5CF71FFA42AADC39E7367A9A142FDA861D0E20E",
+   "bytes": 7163153,
+   "lines": 114497,
+   "derivation_record": "hold_only_deck/A6_HOLD_ONLY_DECK_DERIVATION_V1.json sha256 4EAD4ADA622005076039E8531BAB320C51AAECBF844E9DA8046CC254B669F06A"
+  },
+  "source_c07_deck_lineage_only": {
+   "path": "models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/PK_METHOD_C_CASE3_CYCLE7.inp",
+   "sha256": "684895229605EB17337F9329D958A01E7E627509B47A8E8D67FD2E978191C366",
+   "bytes": 7163492,
+   "role": "the model lineage of the launched deck; NOT the launched input; see A6_V4_READINESS_MANIFEST_CONSISTENCY_AUDIT_V1.json V4-R-MC-01"
+  },
+  "receiver_mesh_inventory": {
+   "record": "models/pandey_kumar_mode1/329_agent6_c00_pipeline/A6_V4/A6_RC03_V4_C07_RECEIVER_MESH_INVENTORY.json",
+   "canonical_inventory_sha256": "A53C80B5C749051EFE038DA47B6A27C379E11A3375F1767D75512917D87C2E97",
+   "physical_elements": 16335,
+   "layer_element_counts": {"CPE4": 15938, "CPE3": 397, "U1": 15938, "U2": 15938, "U3": 397, "U4": 397},
+   "type_mask_histogram": {"3": 15938, "12": 397}
+  },
+  "frozen_production_uel_unchanged": {
+   "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+   "bytes": 29722,
+   "must_not_be_substituted_into_stage_1": true
+  },
+  "must_not_run_identities": {
+   "accepted_v3_superseded": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+   "rejected_v1": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D"
+  },
+  "source_diffs": {
+   "v3_to_v4": {"path": "A6_V4/A6_UELL_SOURCE_DIFF_RC03_V3_TO_RC03_V4_V1.diff",
+                "sha256": "C06BA1424A4BED51DC843CB66A80A859FBEB826DA6ABACEA03727CCA5E35491B",
+                "bytes": 42218, "lines": 1127,
+                "independently_reproduced_byte_for_byte": true},
+   "frozen_to_v4": {"path": "A6_V4/A6_UELL_SOURCE_DIFF_CE8D5EDC_TO_RC03_V4_V1.diff",
+                    "sha256": "0C184A36FE0936BD7B5B6F669A7B9E0C4B6C57B454964FAA8686321DF24C5900",
+                    "bytes": 93955, "lines": 2481,
+                    "independently_reproduced_byte_for_byte": true}
+  },
+  "source_generation": {
+   "builder": "build/A6_BUILD_RC03_V4_SOURCE.py",
+   "builder_sha256": "178E3E69949C1B8BD3D5FD3CA40DC0E2736440B647140A02250C93F4923A0F87",
+   "record_emitter": "build/A6_EMIT_RC03_V4_RECORDS.py",
+   "record_emitter_sha256": "1C7999F89BF9F274499139A95FE23481A4A86D56513C9DB5A9B13A2184E3D49D",
+   "sha256_block": "build/A6_RC03_V4_SHA256_BLOCK.for",
+   "sha256_block_sha256": "7AFA901486B7B10F60C0F0E5F759425786CD98E19D9E7E5A44779B56453B645A"
+  },
+  "offline_regression": {
+   "matrix_script": "offline_tests/run_c07_rc03_matrix_v4.py",
+   "matrix_script_sha256": "72A620E297EFE127C8728785E275EF867F4BD4B06790935F69CBEE9794BD9B51",
+   "driver": "offline_tests/A6_C07RC03_V4_DRIVER.F90",
+   "driver_sha256": "DB0DB80790C57C18B327819A4C521D0A07EC9CAB46F634EBCC02E0C414C10047",
+   "sha_probe": "offline_tests/A6_SHA_PROBE.F90",
+   "sha_probe_sha256": "017E70DAA8F5EB7618A4E145901DCDA63F3581D9B65DD4068A3E34812BC52803",
+   "frozen_results": "A6_V4/A6_OFFLINE_TEST_RESULTS_V4_RC03.json",
+   "frozen_results_sha256": "87B840B852DC687DD8B199E3065AF210F0E87B54B44B6DE752F9222F5CA0BAAA",
+   "independent_replay_results": "A6_V4_READINESS/A6_V4_READINESS_OFFLINE_REPLAY_RESULTS_V1.json",
+   "independent_replay_results_sha256": "3AB8E6BE2587E688D6A433EA884DC41AE727DC7BAD417BF608F5AFF807CF5116",
+   "independent_replay_summary": {"n_tests": 13, "PASS": 12, "FAIL": 0, "DECLARED": 1, "verdict": "PASS"}
+  },
+  "stage_manifests": {
+   "index": {"path": "A6_QUAL_V1_STAGE_MANIFESTS_V4_ALT_A1/ALT_A1_V4_MANIFEST_INDEX.json",
+             "sha256": "8DC4BB64BBEDEB50513A25F117672A8EDEEAB0D13155E8FE3591F03326DF9798"},
+   "S1": "92C1B3596AEBE2711DD43346B8B5CA1E055826EDD65491BEE4D35D70F7D5BB9E",
+   "S2": "FE5788E522486CE1DEAF9DF6A8965B7CA84372C43773838F42F54B510DC4A5E6",
+   "S3": "F4E579F8AB7AD6411E8DE9F52E11A1FE2A53CC3C39D80CBD78F843BD45440A1F",
+   "S4": "C750EF96BACF2B9C7C6800664A577E81288AEED107FC8D38B4B549C48C0F1C3E"
+  },
+  "native_open_questions": {
+   "path": "A6_V4/A6_RC03_V4_NATIVE_ABAQUS_OPEN_QUESTIONS.json",
+   "sha256": "E1670AFB330177EE22113E1E89F4F3FC431E01AC204E8A1FFB855BFEBFC855DE"
+  },
+  "readiness_closure_artifacts": {
+   "artifact_identity_recomputation": "A6_V4_READINESS/A6_V4_READINESS_ARTIFACT_IDENTITY_RECOMPUTATION_V1.json",
+   "source_diff_verification": "A6_V4_READINESS/A6_V4_READINESS_SOURCE_DIFF_VERIFICATION_V1.json",
+   "offline_replay_receipt": "A6_V4_READINESS/A6_V4_READINESS_OFFLINE_REPLAY_RECEIPT_V1.json",
+   "controller_trust_root_contract": "A6_V4_READINESS/A6_V4_READINESS_CONTROLLER_TRUST_ROOT_CONTRACT_V1.json",
+   "negative_test_matrix": "A6_V4_READINESS/A6_V4_READINESS_NEGATIVE_TEST_MATRIX_V1.json",
+   "manifest_consistency_audit": "A6_V4_READINESS/A6_V4_READINESS_MANIFEST_CONSISTENCY_AUDIT_V1.json",
+   "committed_state_abi_inventory": "A6_V4_READINESS/A6_V4_READINESS_COMMITTED_STATE_ABI_INVENTORY_V1.json",
+   "native_question_stage_map": "A6_V4_READINESS/A6_V4_READINESS_NATIVE_QUESTION_STAGE_MAP_V1.json",
+   "gates_fallback_and_identity_verification": "A6_V4_READINESS/A6_V4_READINESS_GATES_FALLBACK_AND_IDENTITY_VERIFICATION_V1.json",
+   "freeze_preservation": "A6_V4_READINESS/A6_V4_READINESS_FREEZE_PRESERVATION_V1.json",
+   "artifact_manifest": "A6_V4_READINESS/A6_V4_READINESS_ARTIFACT_MANIFEST_V1.json"
+  }
+ },
+
+ "resource_limits_for_stage_1": {
+  "cpus_abaqus_arg": 1,
+  "ncpus": 1,
+  "nodes": 1,
+  "mpi": false,
+  "multithreaded": false,
+  "execution": "single-rank serial only (the UEL keeps history in Fortran COMMON and the source is serial-only)",
+  "memory_gb_max": 16,
+  "walltime": "00:30:00",
+  "storage_gb_max_proposal": 5,
+  "storage_status": "UNQUALIFIED_PROPOSAL - a datacheck writes no snapshot and no receipt (AC1-4), so the storage requirement of stage 1 is far below 5 GB and is not gated by the stage-2 measurement",
+  "launch_form": "abaqus job=c3_c07q_a1_s1_hold_dc input=PK_METHOD_C_CASE3_CYCLE7_HOLD_ONLY.inp user=f42_mixed_uel_restart_aware_rc03_v4.for cpus=1 memory='16 gb' interactive",
+  "entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1 (qualified execution entrypoint; direct qsub is prohibited)",
+  "queue": "entry_imfdfkmq",
+  "automatic_retries_authorized": 0,
+  "manual_retries_authorized": 0,
+  "resubmission_under_the_same_authorization": false
+ },
+
+ "prerequisites_that_MUST_be_satisfied_before_the_launch_can_occur": [
+  {
+   "id": "PRE-1",
+   "requirement": "an independent review accepts this readiness package and the V4 identity",
+   "satisfied_today": true,
+   "note": "ORCH53 (HND-C22R-ORCH53-20261215-001) already approved RC03_V4_ALT_A1 for offline experimental freeze; a review of THIS package is the immediate next step"
+  },
+  {
+   "id": "PRE-2",
+   "requirement": "the qualified controller has an adapter that admits the experimental V4 identity, or the existing validate_manifest is extended under a separate authorization",
+   "satisfied_today": false,
+   "evidence": "scripts/hpc/mode1_execution_gate.py (sha256 A859659AA37671B79C69D5EB6A185BABA8D02424BE56F4C455290A72CC2530E8) admits only the frozen CE8D5EDC and case-3 UEL pins df936c9f / 244b5a2c; the adapter list and the technical_stage enumeration contain no entry for the V4 identity or for this campaign",
+   "why_it_blocks": "with no admitting adapter the qualified entrypoint refuses the manifest; launching by any other route is direct qsub and is prohibited",
+   "owner": "controller extension under a separate authorization; scripts/hpc is read-only for this operation"
+  },
+  {
+   "id": "PRE-3",
+   "requirement": "the controller-side trust-root ledger is implemented: a once-only issue record per attempt, the out-of-band ledger digest protocol, and the T0-T5 validator checks (including the T4 stage-dependency gate)",
+   "satisfied_today": false,
+   "evidence": "specified and offline-tested in A6_V4_READINESS_CONTROLLER_TRUST_ROOT_CONTRACT_V1.json and A6_V4_READINESS_NEGATIVE_TEST_MATRIX_V1.json (19 cases, 0 failed); not implemented in scripts/hpc"
+  },
+  {
+   "id": "PRE-4",
+   "requirement": "the controller writes the four contract files into GETOUTDIR with the corrected identities: deck_sha256 = 64450983... (the launched hold-only deck), mesh_sha256 = A53C80B5... (the canonical inventory digest), nphys = 16335, schema = A6CBSTATE_v2, marker_bytes = the measured value, campaign = C3_C07_HOLD_GATE_QUALIFICATION_V1, operation = A6_RC03_V3_CALLBACK_PUBLICATION_AND_NATIVE_RELEASE_CLOSURE_V4, uel_sha256 = 92D1A3EC..., uel_anchor_sha256 = 05301E72..., hold_step = 0, hold_inc = 0, snapshot_sha256 = NONE, receipt_sha256 = NONE, pred = NONE, pred_reservation = NONE, pred_dir = NONE, mode = FRESH",
+   "satisfied_today": false,
+   "evidence": "A6_V4_READINESS_MANIFEST_CONSISTENCY_AUDIT_V1.json findings V4-R-MC-01, V4-R-MC-02, V4-R-MC-03"
+  },
+  {
+   "id": "PRE-5",
+   "requirement": "the exact V4 source bytes are staged into the attempt scratch directory and their sha256 re-verified there by the controller before launch",
+   "satisfied_today": false
+  },
+  {
+   "id": "PRE-6",
+   "requirement": "no substitution: the frozen CE8D5EDC, the superseded 735722C8 and the rejected C1364CE1 are not staged into the attempt directory",
+   "satisfied_today": true,
+   "evidence": "a full recursive scan under models/ finds 286 CE8D5EDC copies (production, untouched), and exactly one copy each of 92D1A3EC, 735722C8 and C1364CE1; no experimental identity is deployed into a campaign or production directory"
+  },
+  {
+   "id": "PRE-7",
+   "requirement": "Agent 1 physical transfer gate ORCH48-C07-01",
+   "satisfied_today": false,
+   "blocking_this_stage": false,
+   "note": "ORCH48-C07-01 blocks the PHYSICAL RELEASE of a C07 executable package.  A software qualification datacheck of the restart UEL on the hold-only deck produces no physical C07 result (Q11: NOT CLAIMED) and is not a physical forward step.  It is recorded here so that no reader mistakes a stage-1 PASS for physical admissibility."
+  }
+ ],
+
+ "measurable_acceptance_criteria_for_stage_1": {
+  "__source__": "STAGE1_HOLD_DATACHECK_MANIFEST.json acceptance_criteria, instantiated with the exact values; nothing relaxed and nothing added that the manifest does not already require",
+  "AC1-1": {
+   "requirement": "the datacheck completes; .dat/.msg contain no error and no 'A6-FATAL' line",
+   "measurement": "grep the .dat and .msg for 'A6-FATAL', '***ERROR', 'USER SUBROUTINE' XIT messages; count must be 0; the .sta must show a completed datacheck"
+  },
+  "AC1-2": {
+   "requirement": "the log records the authenticated mode line and the resolved descriptor path inside GETOUTDIR",
+   "measurement": "the journal must contain the literal line 'A6-MODE: authenticated mode= 1  job= c3_c07q_a1_s1_hold_dc pred= NONE nphys= 16335 mrk= <4|8>' AND the two lines 'A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA' and 'A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=<attempt id>' AND 'A6-MODE: resolved descriptor path=<the controller attempt directory>/cb_exec_mode_v3.txt'",
+   "note_if_UEXTERNALDB_is_not_invoked_in_a_datacheck": "then the receipt records UEXTERNALDB_NOT_INVOKED_IN_DATACHECK (AC1-3) and AC1-2 is recorded as NOT OBSERVABLE; the stage still passes only if no A6-FATAL line appears"
+  },
+  "AC1-3": {
+   "requirement": "the log records whether UEXTERNALDB was invoked at all (LOP=0 / LOP=1 / LOP=3)",
+   "measurement": "the stage receipt contains either the observed LOP list or the literal token UEXTERNALDB_NOT_INVOKED_IN_DATACHECK"
+  },
+  "AC1-4": {
+   "requirement": "NO snapshot and NO receipt are produced by a datacheck",
+   "measurement": "the attempt directory must NOT contain cb_committed_state_v2.bin or cb_hold_receipt_v2.manifest; their presence is a stage FAIL"
+  },
+  "AC1-5": {
+   "requirement": "the controller records the sha256 of the contract files and the Abaqus/compiler environment in the stage receipt",
+   "measurement": "the stage receipt must contain the sha256 of each of the FOUR contract files (cb_exec_mode_v3.txt, cb_exec_mode_v3.sha256, cb_attempt_auth_v1.txt, cb_attempt_auth_v1.sha256) plus the sha256 of the staged .for and of the launched .inp, and the Abaqus release, precision and user-subroutine compiler identification",
+   "discrepancy_note": "the manifest text says 'five contract files' while execution_mode_contract.required_files lists four; this request fixes the set at four contract files plus the two staged files and states it explicitly so the criterion is measurable (audit V4-R-MC-03)"
+  },
+  "SUPPLEMENTARY_MEASUREMENTS_REQUIRED_BY_THIS_REQUEST": {
+   "S1_nphys_and_index_coverage": "the journal must show nphys= 16335 in the A6-MODE line and the model must not report 'A6-FATAL: physical element count mismatch' or a PHYSIDX out-of-range error; this is the earliest measurement of the receiver-mesh layer accounting (audit of the inventory: layer counts sum to 49005 while the record rule implies 32670 element ids)",
+   "S2_marker_bytes": "mrk= must be 4 or 8; any other value is a stage STOP",
+   "S3_no_snapshot_write_attempt": "the journal must not contain 'A6-SNAPSHOT: wrote accepted committed state'",
+   "S4_clean_compilation": "the user-subroutine compile output must be recorded verbatim, including every warning, so that Q10 can be answered",
+   "S5_sha256_helper_compiles": "the ISHA256_FILE / ISHA256_COMP helper must compile; a compile failure is a stage STOP (Q4)"
+  }
+ },
+
+ "fail_closed_disposition": {
+  "on_any_failure": "STOP_PACKAGE_NO_RETRY",
+  "retries": 0,
+  "resubmission_under_the_same_authorization": false,
+  "no_downgrade": "no downgrade to a weaker contract, no manual repair of a contract file, log, snapshot or receipt, and no reconstruction of committed state from SVARS/SDV/ODB/DAT/CSV",
+  "on_pass": "the stage-1 PASS receipt plus the exact pinned sha256 values become the mandatory prerequisite for a SEPARATE stage-2 authorization request; a stage-1 PASS authorizes nothing by itself"
+ },
+
+ "what_a_stage_1_PASS_would_and_would_not_establish": {
+  "would_establish": [
+   "the V4 source compiles in the native Abaqus user-subroutine build",
+   "the authenticated execution-mode contract can be satisfied on the native build",
+   "whether UEXTERNALDB runs in a datacheck",
+   "the measured record-marker size of the native sequential-unformatted format",
+   "whether GETOUTDIR equals the controller attempt directory",
+   "the receiver-mesh physical element count and index coverage"
+  ],
+  "would_not_establish": [
+   "that a native restart restores the committed state (requires stages 2-4)",
+   "that the hold reaches MAXIDX = 16335 and publishes a complete snapshot (stage 2)",
+   "the RIKS restart equilibrium, the N_RP RF2 continuity or the LPF trace (stage 4)",
+   "any physical or numerical Case 3 result (Q11: NOT CLAIMED)",
+   "production UEL acceptance; the production identity remains CE8D5EDC and is unchanged"
+  ]
+ },
+
+ "decision_requested_from_the_coordinator": [
+  "1. accept or reject this readiness closure package (artifact manifest A6_V4_READINESS_ARTIFACT_MANIFEST_V1.json)",
+  "2. if accepted, authorize (a) the controller extension required by PRE-2/PRE-3/PRE-4 and (b) the single stage-1 native datacheck, as two separate finite once-only decisions",
+  "3. record explicitly that no PBS launch, no datacheck and no deployment is granted by THIS record or by the V4 freezes it references"
+ ],
+
+ "verdict": "AUTHORIZATION_READY__STAGE_1_ONLY__UNSUBMITTED__BLOCKED_BY_CONTROLLER_ADAPTER_AND_TRUST_ROOT_IMPLEMENTATION"
+}

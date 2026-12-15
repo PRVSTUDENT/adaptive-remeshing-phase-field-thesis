@@ -1,0 +1,2047 @@
+{
+ "SUMMARY": {
+  "counts": {
+   "DECLARED": 1,
+   "FAIL": 0,
+   "NOT_RUN": 0,
+   "PASS": 12
+  },
+  "n_tests": 13,
+  "verdict": "PASS"
+ },
+ "T01_identity_and_scope": {
+  "anchor_rule": "SHA-256 of the V4 source bytes with the 64 hex digits of the A6_UEL_ANCHOR assignment replaced by '0'*64",
+  "anchor_self_consistent": true,
+  "frozen_expected": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "frozen_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "frozen_vs_v4_diff": {
+   "a_lines": 907,
+   "added_count": 2367,
+   "allowed_frozen_edit_regions": "frozen lines 88-156 (UEXTERNALDB LOP dispatch) and line 249 (KSTEP==1 SVARS load gate)",
+   "b_lines": 3220,
+   "removed": [
+    [
+     89,
+     "C       Start of Analysis: Zero committed and trial state & energy arrays"
+    ],
+    [
+     90,
+     "        DO I=1, N_CAPACITY"
+    ],
+    [
+     91,
+     "          SV_PHASE_COMMITTED(I) = 0.D0"
+    ],
+    [
+     92,
+     "          SV_PHASE_TRIAL(I)     = 0.D0"
+    ],
+    [
+     93,
+     "          SV_E_FRAC(I)          = 0.D0"
+    ],
+    [
+     94,
+     "          SV_E_ELAS(I)          = 0.D0"
+    ],
+    [
+     95,
+     "          SV_PSI_F(I)           = 0.D0"
+    ],
+    [
+     96,
+     "          SV_PSI_E(I)           = 0.D0"
+    ],
+    [
+     97,
+     "          DO KPT=1, 4"
+    ],
+    [
+     98,
+     "            SV_H_COMMITTED(I, KPT) = 0.D0"
+    ],
+    [
+     99,
+     "            SV_H_TRIAL(I, KPT)     = 0.D0"
+    ],
+    [
+     100,
+     "          ENDDO"
+    ],
+    [
+     101,
+     "        ENDDO"
+    ],
+    [
+     103,
+     "C       Initialize CSV file for energy balance tracking using GETOUTDIR"
+    ],
+    [
+     104,
+     "        CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)"
+    ],
+    [
+     105,
+     "        CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) // '/uel_energy_balance.csv'"
+    ],
+    [
+     106,
+     "        OPEN(UNIT=105, FILE=TRIM(CSV_FULL_PATH),"
+    ],
+    [
+     107,
+     "     1       STATUS='UNKNOWN', ACTION='WRITE')"
+    ],
+    [
+     108,
+     "        WRITE(105, 10) 'Step,Increment,TotalTime,StepTime,' //"
+    ],
+    [
+     109,
+     "     1                 'E_elastic_kNmm,E_fracture_kNmm,E_total_kNmm'"
+    ],
+    [
+     110,
+     " 10     FORMAT(A)"
+    ],
+    [
+     113,
+     "C       Start of Increment (or Retry/Cutback): Restore Trial from Committed"
+    ],
+    [
+     114,
+     "        DO I=1, N_CAPACITY"
+    ],
+    [
+     115,
+     "          SV_PHASE_TRIAL(I) = SV_PHASE_COMMITTED(I)"
+    ],
+    [
+     116,
+     "          DO KPT=1, 4"
+    ],
+    [
+     117,
+     "            SV_H_TRIAL(I, KPT) = SV_H_COMMITTED(I, KPT)"
+    ],
+    [
+     119,
+     "        ENDDO"
+    ],
+    [
+     122,
+     "C       End of Accepted Increment: Commit Trial State and Output Energies"
+    ],
+    [
+     123,
+     "        DO I=1, N_CAPACITY"
+    ],
+    [
+     124,
+     "          SV_PHASE_COMMITTED(I) = SV_PHASE_TRIAL(I)"
+    ],
+    [
+     125,
+     "          DO KPT=1, 4"
+    ],
+    [
+     126,
+     "            SV_H_COMMITTED(I, KPT) = SV_H_TRIAL(I, KPT)"
+    ],
+    [
+     128,
+     "        ENDDO"
+    ],
+    [
+     130,
+     "C       Compute global total energies"
+    ],
+    [
+     131,
+     "        TOT_E_ELAS = 0.D0"
+    ],
+    [
+     132,
+     "        TOT_E_FRAC = 0.D0"
+    ],
+    [
+     133,
+     "        DO I=1, N_CAPACITY"
+    ],
+    [
+     134,
+     "          TOT_E_ELAS = TOT_E_ELAS + SV_E_ELAS(I)"
+    ],
+    [
+     135,
+     "          TOT_E_FRAC = TOT_E_FRAC + SV_E_FRAC(I)"
+    ],
+    [
+     136,
+     "        ENDDO"
+    ],
+    [
+     137,
+     "        TOT_E_INT = TOT_E_ELAS + TOT_E_FRAC"
+    ],
+    [
+     139,
+     "        INQUIRE(UNIT=105, OPENED=OP_EXISTS)"
+    ],
+    [
+     140,
+     "        IF (.NOT. OP_EXISTS) THEN"
+    ],
+    [
+     141,
+     "          CALL GETOUTDIR(OUTDIR_STR, L_OUTDIR)"
+    ],
+    [
+     142,
+     "          CSV_FULL_PATH = OUTDIR_STR(1:L_OUTDIR) // '/uel_energy_balance.csv'"
+    ],
+    [
+     143,
+     "          OPEN(UNIT=105, FILE=TRIM(CSV_FULL_PATH),"
+    ],
+    [
+     144,
+     "     1         STATUS='UNKNOWN', POSITION='APPEND', ACTION='WRITE')"
+    ],
+    [
+     146,
+     "        WRITE(105, 20) KSTEP, KINC, TIME(2), TIME(1),"
+    ],
+    [
+     147,
+     "     1                 TOT_E_ELAS, TOT_E_FRAC, TOT_E_INT"
+    ],
+    [
+     148,
+     " 20     FORMAT(I4,',',I6,',',E16.8,',',E16.8,',',E16.8,',',"
+    ],
+    [
+     149,
+     "     1         E16.8,',',E16.8)"
+    ],
+    [
+     150,
+     "        CALL FLUSH(105)"
+    ],
+    [
+     153,
+     "C       End of Analysis: Close files"
+    ],
+    [
+     249,
+     "        IF (KSTEP .EQ. 1 .AND. KINC .LE. 1) THEN"
+    ]
+   ],
+   "removed_count": 54,
+   "removed_outside_allowed_regions": 0,
+   "removed_outside_detail": []
+  },
+  "requirement": "V4 is a NEW immutable identity; the frozen production UEL, the accepted V3 and the superseded V1 are byte-preserved; every change to a frozen line lies inside the already-authorised regions.",
+  "v1_expected": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+  "v1_sha256": "C1364CE13774221C85C4C002BA00B335E35045FD8515F157EA4E46A8EC03B39D",
+  "v3_expected": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+  "v3_sha256": "735722C8238E6904D14685A68C498A4C37AC5279734D9536DC92D161E84B03B1",
+  "v3_vs_v4_diff": {
+   "lines_added": 870,
+   "lines_removed": 35,
+   "removed_lines": [
+    [
+     1398,
+     "C     RC03-A: authenticate the declared execution mode (FRESH /"
+    ],
+    [
+     1399,
+     "C     RESTART)."
+    ],
+    [
+     1400,
+     "C     Positional ASCII descriptor cb_exec_mode_v2.txt in GETOUTDIR:"
+    ],
+    [
+     1401,
+     "C       1  A6EXECMODE v2"
+    ],
+    [
+     1402,
+     "C       2  mode=FRESH | RESTART"
+    ],
+    [
+     1403,
+     "C       3  job=<job name>"
+    ],
+    [
+     1404,
+     "C       4  pred=<predecessor job name> | NONE"
+    ],
+    [
+     1405,
+     "C       5  nphys=<physical element count>"
+    ],
+    [
+     1406,
+     "C       6  pred_dir=SAME | NONE | <absolute predecessor directory>"
+    ],
+    [
+     1420,
+     "      INTEGER IOS, L_OUTDIR"
+    ],
+    [
+     1421,
+     "      CHARACTER*512 OUTDIR_STR, FNAME, LINE"
+    ],
+    [
+     1422,
+     "      CHARACTER*64 MV"
+    ],
+    [
+     1427,
+     "      FNAME = TRIM(OUTDIR_STR(1:L_OUTDIR)) // '/cb_exec_mode_v2.txt'"
+    ],
+    [
+     1440,
+     "      IF (TRIM(LINE) .NE. 'A6EXECMODE v2') GO TO 800"
+    ],
+    [
+     1492,
+     "      WRITE(7,*) 'A6-MODE: pred_dir=', TRIM(RL_PREDDIR)"
+    ],
+    [
+     1579,
+     "      CHARACTER*512 OUTDIR_STR, FNAME, SNAPF, RECF"
+    ],
+    [
+     1648,
+     "        DV = SV_E_FRAC(I)"
+    ],
+    [
+     1650,
+     "        DV = SV_E_ELAS(I)"
+    ],
+    [
+     1652,
+     "        DV = SV_PSI_F(I)"
+    ],
+    [
+     1654,
+     "        DV = SV_PSI_E(I)"
+    ],
+    [
+     1681,
+     "      WRITE(93) (SV_E_FRAC(I), I=1,MAXI)"
+    ],
+    [
+     1682,
+     "      WRITE(93) (SV_E_ELAS(I), I=1,MAXI)"
+    ],
+    [
+     1683,
+     "      WRITE(93) (SV_PSI_F(I), I=1,MAXI)"
+    ],
+    [
+     1684,
+     "      WRITE(93) (SV_PSI_E(I), I=1,MAXI)"
+    ],
+    [
+     1707,
+     "      CALL IWRITE_RECEIPT(RECF, IH, MAXI, NSZ)"
+    ],
+    [
+     1716,
+     "     1       ' step=',I4,' inc=',I6,' digest=',Z16)"
+    ],
+    [
+     2055,
+     "      READ(93, IOSTAT=IOS) (SV_E_FRAC(I), I=1,NREC)"
+    ],
+    [
+     2056,
+     "      READ(93, IOSTAT=IOS) (SV_E_ELAS(I), I=1,NREC)"
+    ],
+    [
+     2057,
+     "      READ(93, IOSTAT=IOS) (SV_PSI_F(I), I=1,NREC)"
+    ],
+    [
+     2058,
+     "      READ(93, IOSTAT=IOS) (SV_PSI_E(I), I=1,NREC)"
+    ],
+    [
+     2117,
+     "        DV = SV_E_FRAC(I)"
+    ],
+    [
+     2119,
+     "        DV = SV_E_ELAS(I)"
+    ],
+    [
+     2121,
+     "        DV = SV_PSI_F(I)"
+    ],
+    [
+     2123,
+     "        DV = SV_PSI_E(I)"
+    ],
+    [
+     2381,
+     "     2       ' digest=',Z16)"
+    ]
+   ]
+  },
+  "v4_anchor_recomputed": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+  "v4_anchor_sha256": "05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+  "v4_bytes": 115132,
+  "v4_is_new_identity": true,
+  "v4_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+  "verdict": "PASS"
+ },
+ "T02_compile": {
+  "compiled": true,
+  "log": [
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "--version"
+    ],
+    "output_tail": "GNU Fortran (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0\r\nCopyright (C) 2023 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n",
+    "rc": 0,
+    "tag": "probe:C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\gcc.exe",
+     "--version"
+    ],
+    "output_tail": "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0\r\nCopyright (C) 2023 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n",
+    "rc": 0,
+    "tag": "probe:C:\\strawberry\\c\\bin\\gcc.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "-std=legacy",
+     "-ffree-form",
+     "-ffree-line-length-none",
+     "-I",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+     "-c",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests\\A6_HARNESS_STUBS.F90",
+     "-o",
+     "stubs.o"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "compile:stubs.o"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "-std=legacy",
+     "-ffree-form",
+     "-ffree-line-length-none",
+     "-I",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+     "-c",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests\\A6_C07RC03_V4_DRIVER.F90",
+     "-o",
+     "driver.o"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "compile:driver.o"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "-std=legacy",
+     "-ffixed-form",
+     "-ffixed-line-length-132",
+     "-I",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+     "-c",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\restart_variant_rc03_v4\\f42_mixed_uel_restart_aware_rc03_v4.for",
+     "-o",
+     "v4.o"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "compile:v4.o"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "-std=legacy",
+     "-ffixed-form",
+     "-ffixed-line-length-132",
+     "-I",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+     "-c",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\restart_variant_rc03\\f42_mixed_uel_restart_aware_rc03_v3.for",
+     "-o",
+     "v3.o"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "compile:v3.o"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "-std=legacy",
+     "-ffixed-form",
+     "-ffixed-line-length-132",
+     "-I",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+     "-c",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\hold_gate_candidate\\f42_mixed_uel_hold_gate_v1.for",
+     "-o",
+     "gate.o"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "compile:gate.o"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "-std=legacy",
+     "-ffixed-form",
+     "-ffixed-line-length-132",
+     "-I",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+     "-c",
+     "D:\\Master thesis\\Adaptive remeshing\\models/pandey_kumar_mode1/325_c22_restart_investigation/prospective_prep/f42_mixed_uel.for",
+     "-o",
+     "frozen.o"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "compile:frozen.o"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "-std=legacy",
+     "-ffree-form",
+     "-ffree-line-length-none",
+     "-I",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests",
+     "-c",
+     "D:\\Master thesis\\Adaptive remeshing\\models\\pandey_kumar_mode1\\329_agent6_c00_pipeline\\offline_tests\\A6_SHA_PROBE.F90",
+     "-o",
+     "shaprobe.o"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "compile:shaprobe.o"
+   },
+   {
+    "rc": {
+     "driver.o": 0,
+     "frozen.o": 0,
+     "gate.o": 0,
+     "shaprobe.o": 0,
+     "stubs.o": 0,
+     "v3.o": 0,
+     "v4.o": 0
+    },
+    "tag": "COMPILE_RCS"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "stubs.o",
+     "v4.o",
+     "driver.o",
+     "-o",
+     "a6_v4.exe"
+    ],
+    "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n",
+    "rc": 1,
+    "tag": "link_gfortran:a6_v4.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\gcc.exe",
+     "stubs.o",
+     "v4.o",
+     "driver.o",
+     "-o",
+     "a6_v4.exe",
+     "-lgfortran",
+     "-lquadmath",
+     "-lm"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "link_gcc_driver:a6_v4.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "stubs.o",
+     "v3.o",
+     "driver.o",
+     "-o",
+     "a6_v3.exe"
+    ],
+    "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n",
+    "rc": 1,
+    "tag": "link_gfortran:a6_v3.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\gcc.exe",
+     "stubs.o",
+     "v3.o",
+     "driver.o",
+     "-o",
+     "a6_v3.exe",
+     "-lgfortran",
+     "-lquadmath",
+     "-lm"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "link_gcc_driver:a6_v3.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "stubs.o",
+     "gate.o",
+     "driver.o",
+     "-o",
+     "a6_gate.exe"
+    ],
+    "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n",
+    "rc": 1,
+    "tag": "link_gfortran:a6_gate.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\gcc.exe",
+     "stubs.o",
+     "gate.o",
+     "driver.o",
+     "-o",
+     "a6_gate.exe",
+     "-lgfortran",
+     "-lquadmath",
+     "-lm"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "link_gcc_driver:a6_gate.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "stubs.o",
+     "frozen.o",
+     "driver.o",
+     "-o",
+     "a6_frozen.exe"
+    ],
+    "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n",
+    "rc": 1,
+    "tag": "link_gfortran:a6_frozen.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\gcc.exe",
+     "stubs.o",
+     "frozen.o",
+     "driver.o",
+     "-o",
+     "a6_frozen.exe",
+     "-lgfortran",
+     "-lquadmath",
+     "-lm"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "link_gcc_driver:a6_frozen.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe",
+     "-B",
+     "C:/strawberry/c/libexec/gcc/x86_64-w64-mingw32/13.1.0/",
+     "shaprobe.o",
+     "v4.o",
+     "stubs.o",
+     "-o",
+     "a6_sha.exe"
+    ],
+    "output_tail": "C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: error: C:/Strawberry/c/bin/../lib/gcc/x86_64-w64-mingw32/13.2.0/../../../../x86_64-w64-mingw32/lib/../lib/crt2.o: lseek: Bad file descriptor\r\ncollect2.exe: error: ld returned 1 exit status\n",
+    "rc": 1,
+    "tag": "link_gfortran:a6_sha.exe"
+   },
+   {
+    "cmd": [
+     "C:\\strawberry\\c\\bin\\gcc.exe",
+     "shaprobe.o",
+     "v4.o",
+     "stubs.o",
+     "-o",
+     "a6_sha.exe",
+     "-lgfortran",
+     "-lquadmath",
+     "-lm"
+    ],
+    "output_tail": "",
+    "rc": 0,
+    "tag": "link_gcc_driver:a6_sha.exe"
+   },
+   {
+    "rc": {
+     "a6_frozen.exe": 0,
+     "a6_gate.exe": 0,
+     "a6_sha.exe": 0,
+     "a6_v3.exe": 0,
+     "a6_v4.exe": 0
+    },
+    "tag": "LINK_RCS"
+   }
+  ],
+  "requirement": "Compile the V4 source, the accepted V3 source, the unchanged gate candidate and the frozen baseline with the local toolchain, with the V4 driver.",
+  "toolchain": {
+   "B_workaround": "C:\\strawberry\\c\\libexec\\gcc\\x86_64-w64-mingw32\\13.1.0\\",
+   "gcc": "C:\\strawberry\\c\\bin\\gcc.exe",
+   "gfortran": "C:\\strawberry\\c\\bin\\x86_64-w64-mingw32-gfortran.exe"
+  },
+  "verdict": "PASS"
+ },
+ "T03_sha256_engine": {
+  "n_subcases": 14,
+  "requirement": "The Fortran full-file SHA-256 used to bind the descriptor, the authorisation, the snapshot and the receipt agrees with SHA-256 for every length class (0, 1, 55, 56, 63, 64, 65, 129, 1024) and on the real artefacts.",
+  "subcases": [
+   {
+    "file": "f42_mixed_uel.for",
+    "match": true
+   },
+   {
+    "file": "f42_mixed_uel_restart_aware_rc03_v3.for",
+    "match": true
+   },
+   {
+    "file": "f42_mixed_uel_restart_aware_rc03_v4.for",
+    "match": true
+   },
+   {
+    "file": "A6_C07RC03_V4_DRIVER.F90",
+    "match": true
+   },
+   {
+    "file": "A6_C07_ALT_A1_RC03_EXPERIMENTAL_FREEZE_V3.json",
+    "match": true
+   },
+   {
+    "file": "sha_blob_0.bin",
+    "match": true
+   },
+   {
+    "file": "sha_blob_1.bin",
+    "match": true
+   },
+   {
+    "file": "sha_blob_55.bin",
+    "match": true
+   },
+   {
+    "file": "sha_blob_56.bin",
+    "match": true
+   },
+   {
+    "file": "sha_blob_63.bin",
+    "match": true
+   },
+   {
+    "file": "sha_blob_64.bin",
+    "match": true
+   },
+   {
+    "file": "sha_blob_65.bin",
+    "match": true
+   },
+   {
+    "file": "sha_blob_129.bin",
+    "match": true
+   },
+   {
+    "file": "sha_blob_1024.bin",
+    "match": true
+   }
+  ],
+  "verdict": "PASS"
+ },
+ "T04_fresh_contract_and_initialisation": {
+  "diagnostics": [
+   "A6-MODE: authenticated mode=           1  job=HOLDV4 pred=NONE nphys=           6  mrk=           4",
+   "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+   "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\hold_v4/cb_exec_mode_v3.txt",
+   "A6-SNAPSHOT: receipt manifest published, digest= -1924185225037761401",
+   "A6-SNAPSHOT: wrote accepted committed state records=       6 step=   1 inc=     2 digest=471AAB556DB82695",
+   "A6-SNAPSHOT: published bytes=         772 marker_bytes=   4",
+   "A6-DRIVER COMPLETED fresh2 none"
+  ],
+  "exit_code": 0,
+  "receipt_present": true,
+  "receipt_sha256": "1578E1E6EC1736844715288F65ACCB07EE98471220A134C87A9FCD242AFAA77B",
+  "requirement": "A FRESH-declared job with the full v3 descriptor and attempt authorisation authenticates, initialises, publishes one accepted terminal snapshot and receipt, and leaves no temporary receipt behind.",
+  "rlc": {
+   "armed": 0,
+   "fail": 0,
+   "lop4": 0,
+   "maxidx": 6,
+   "nrec": 6,
+   "nwrite": 1,
+   "snapdone": 1,
+   "stage": 1,
+   "winc": 2,
+   "wstep": 1
+  },
+  "rlc2": {
+   "lastk": 1,
+   "lop4": 0,
+   "mode": 1,
+   "modeok": 1,
+   "mrkb": 4,
+   "neval": 6,
+   "nphysd": 6,
+   "sbytes": 772
+  },
+  "snapshot_present": true,
+  "snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742",
+  "tmp_receipt_left": false,
+  "verdict": "PASS"
+ },
+ "T05_descriptor_authentication_and_controller_binding": {
+  "n_failed": 0,
+  "n_subcases": 32,
+  "requirement": "ORCH51-A6-05: the v3 descriptor plus the attempt-local controller authorisation accept exactly the full contract and reject every copied, modified, stale, incomplete or unauthorised variant with a distinct fail-closed code before any constitutive evaluation.",
+  "subcases": {
+   "accept_fresh_full_contract": {
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           1  job=FRESHJ pred=NONE nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_accept_fresh/cb_exec_mode_v3.txt"
+    ],
+    "exit_code": 0,
+    "ok": true,
+    "snapshot_published": true
+   },
+   "accept_restart_full_contract": {
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_accept_restart/cb_exec_mode_v3.txt"
+    ],
+    "exit_code": 0,
+    "ok": true,
+    "rlc_after_lop4": {
+     "armed": 0,
+     "fail": 0,
+     "lop4": 1,
+     "maxidx": 0,
+     "nrec": 6,
+     "nwrite": 0,
+     "snapdone": 1,
+     "stage": 2,
+     "winc": 2,
+     "wstep": 1
+    }
+   },
+   "auth_binding_attempt_mismatch": {
+    "diagnostics": [
+     "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=           2",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          69  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 69,
+    "observed_code": 69,
+    "ok": true
+   },
+   "auth_binding_job_mismatch": {
+    "diagnostics": [
+     "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=           2",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          69  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 69,
+    "observed_code": 69,
+    "ok": true
+   },
+   "auth_binding_mode_mismatch": {
+    "diagnostics": [
+     "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=           2",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          69  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 69,
+    "observed_code": 69,
+    "ok": true
+   },
+   "auth_edited_after_digest": {
+    "diagnostics": [
+     "A6-MODE: attempt authorisation digest mismatch",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 68,
+    "observed_code": 68,
+    "ok": true
+   },
+   "auth_missing": {
+    "diagnostics": [
+     "A6-MODE: attempt authorisation missing, IERR=           1",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 68,
+    "observed_code": 68,
+    "ok": true
+   },
+   "auth_no_end_sentinel": {
+    "diagnostics": [
+     "A6-MODE: attempt authorisation does not bind the declared descriptor, IERR=           2",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          69  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 69,
+    "observed_code": 69,
+    "ok": true
+   },
+   "auth_sha_file_missing": {
+    "diagnostics": [
+     "A6-MODE: attempt authorisation digest file unusable, IERR=           1",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 68,
+    "observed_code": 68,
+    "ok": true
+   },
+   "auth_sha_file_wrong": {
+    "diagnostics": [
+     "A6-MODE: attempt authorisation digest file unusable, IERR=           0",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 68,
+    "observed_code": 68,
+    "ok": true
+   },
+   "desc_anchor_wrong": {
+    "diagnostics": [
+     "A6-MODE: descriptor does not name this UEL build",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          65  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 65,
+    "observed_code": 65,
+    "ok": true
+   },
+   "desc_edited_after_digest": {
+    "diagnostics": [
+     "A6-MODE: descriptor digest mismatch, declared=C47E73594F37291395D107C61DC7B6B10AAD66660CFE4F0BC684B8B86DE308E8 actual=BCD9991D0C6D1E6D71CF3A9C4CC82BB0E6B8185D4CC93F88D779560B93715151",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          64  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 64,
+    "observed_code": 64,
+    "ok": true
+   },
+   "desc_fresh_with_hold_step": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_fresh_with_hold_step/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_fresh_with_pred": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_fresh_with_pred/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_fresh_with_snapshot_sha": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_fresh_with_snapshot_sha/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_hex_malformed": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_hex_malformed/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_magic_v2_only": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_magic_v2_only/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_marker_bytes_8": {
+    "diagnostics": [
+     "A6-MODE: marker_bytes binding mismatch, declared=           8  measured=           4",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          66  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 66,
+    "observed_code": 66,
+    "ok": true
+   },
+   "desc_missing": {
+    "diagnostics": [
+     "A6-MODE: descriptor missing, IOSTAT=           2",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_missing/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_restart_hold_step_zero": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_restart_hold_step_zero/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated at LOP=4",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           3  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_restart_reservation_none": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_restart_reservation_none/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated at LOP=4",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           3  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_restart_without_pred": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_restart_without_pred/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated at LOP=4",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           3  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "desc_schema_v3": {
+    "diagnostics": [
+     "A6-MODE: snapshot schema identity not supported:A6CBSTATE_v3",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          67  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 67,
+    "observed_code": 67,
+    "ok": true
+   },
+   "desc_sha_file_missing": {
+    "diagnostics": [
+     "A6-MODE: descriptor digest file unusable, IERR=           1  path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_sha_file_missing/cb_exec_mode_v3.sha256",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          64  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 64,
+    "observed_code": 64,
+    "ok": true
+   },
+   "desc_sha_file_wrong": {
+    "diagnostics": [
+     "A6-MODE: descriptor digest mismatch, declared=BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB actual=C47E73594F37291395D107C61DC7B6B10AAD66660CFE4F0BC684B8B86DE308E8",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          64  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 64,
+    "observed_code": 64,
+    "ok": true
+   },
+   "desc_truncated": {
+    "diagnostics": [
+     "A6-MODE: descriptor malformed or contradictory",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_desc_truncated/cb_exec_mode_v3.txt",
+     "A6-FATAL: RC-03 execution mode not authenticated",
+     "A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     "A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1",
+     "A6-HARNESS: XIT_CALLED"
+    ],
+    "exit_code": 42,
+    "expect_code": 51,
+    "observed_code": 51,
+    "ok": true
+   },
+   "restart_hold_inc_mismatch": {
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_hold_inc_mismatch/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_hold_inc_mismatch",
+     "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_hold_inc_mismatch"
+    ],
+    "exit_code": 42,
+    "expect_code": 70,
+    "observed_code": 70,
+    "ok": true
+   },
+   "restart_hold_step_mismatch": {
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_hold_step_mismatch/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_hold_step_mismatch",
+     "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_hold_step_mismatch"
+    ],
+    "exit_code": 42,
+    "expect_code": 70,
+    "observed_code": 70,
+    "ok": true
+   },
+   "restart_pair_missing": {
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_pair_missing/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_pair_missing",
+     "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_pair_missing"
+    ],
+    "exit_code": 42,
+    "expect_code": 31,
+    "observed_code": 31,
+    "ok": true
+   },
+   "restart_receipt_hash_mismatch": {
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_receipt_hash_mismatch/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_receipt_hash_mismatch",
+     "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_receipt_hash_mismatch"
+    ],
+    "exit_code": 42,
+    "expect_code": 70,
+    "observed_code": 70,
+    "ok": true
+   },
+   "restart_snapshot_corrupt": {
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_snapshot_corrupt/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_snapshot_corrupt",
+     "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_snapshot_corrupt"
+    ],
+    "exit_code": 42,
+    "expect_code": 19,
+    "observed_code": 19,
+    "ok": true
+   },
+   "restart_snapshot_hash_mismatch": {
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_snapshot_hash_mismatch/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_snapshot_hash_mismatch",
+     "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t05_restart_snapshot_hash_mismatch"
+    ],
+    "exit_code": 42,
+    "expect_code": 70,
+    "observed_code": 70,
+    "ok": true
+   }
+  },
+  "uel_sha256_enforcement": {
+   "uel_anchor_sha256": "UEL-ENFORCED (content hash of the compiled source, code 65)",
+   "uel_sha256": "CONTROLLER-ENFORCED: the UEL cannot read its own source file, so the exact .for sha256 is recorded by the controller in the authenticated execution receipt and cross-checked by the manifests; see T13 declared boundary"
+  },
+  "verdict": "PASS"
+ },
+ "T06_callback_sequence_acceptance_matrix": {
+  "n_failed": 0,
+  "n_subcases": 8,
+  "requirement": "ORCH51-A6-03: every supported native callback sequence preserves exactly one authenticated restoration; every unsupported or contradictory sequence terminates before constitutive evaluation; no callback erases a recorded failure or silently restores fresh zero state.",
+  "subcases": {
+   "s1_lop0_then_lop4": {
+    "after_lop0": {
+     "armed": 0,
+     "fail": 0,
+     "lop4": 0,
+     "maxidx": 0,
+     "nrec": 0,
+     "nwrite": 0,
+     "snapdone": 0,
+     "stage": 10,
+     "winc": 0,
+     "wstep": 0
+    },
+    "after_lop4": {
+     "armed": 0,
+     "fail": 0,
+     "lop4": 1,
+     "maxidx": 0,
+     "nrec": 6,
+     "nwrite": 0,
+     "snapdone": 1,
+     "stage": 2,
+     "winc": 2,
+     "wstep": 1
+    },
+    "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t06_s1_lop0_then_lop4",
+    "exit_code": 0,
+    "fail_code": null,
+    "note": "LOP=0 in RESTART mode initialises nothing and sets stage 10; the UEL guard would refuse any evaluation before LOP=4; exactly one authenticated restoration at LOP=4 (RL_LOP4=1).",
+    "ok": true
+   },
+   "s2_lop4_without_lop0": {
+    "after_lop4": {
+     "armed": 0,
+     "fail": 0,
+     "lop4": 1,
+     "maxidx": 0,
+     "nrec": 6,
+     "nwrite": 0,
+     "snapdone": 1,
+     "stage": 2,
+     "winc": 2,
+     "wstep": 1
+    },
+    "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t06_s2_lop4_without_lop0",
+    "exit_code": 0,
+    "fail_code": null,
+    "ok": true
+   },
+   "s3_lop4_then_lop0": {
+    "after_lop4": {
+     "armed": 0,
+     "fail": 0,
+     "lop4": 1,
+     "maxidx": 0,
+     "nrec": 6,
+     "nwrite": 0,
+     "snapdone": 1,
+     "stage": 2,
+     "winc": 2,
+     "wstep": 1
+    },
+    "after_lop4_lop0": {
+     "armed": 1,
+     "fail": 56,
+     "lop4": 1,
+     "maxidx": 0,
+     "nrec": 6,
+     "nwrite": 0,
+     "snapdone": 1,
+     "stage": 2,
+     "winc": 2,
+     "wstep": 1
+    },
+    "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t06_s3_lop4_then_lop0",
+    "exit_code": 42,
+    "fail_code": 56,
+    "note": "the second initialisation callback is refused with code 56, the restored state is NOT zeroed, and the first constitutive evaluation is refused by the UEL guard.",
+    "ok": true
+   },
+   "s4_repeated_lop0_restart": {
+    "after_lop0x2": {
+     "armed": 1,
+     "fail": 56,
+     "lop4": 0,
+     "maxidx": 0,
+     "nrec": 0,
+     "nwrite": 0,
+     "snapdone": 0,
+     "stage": 10,
+     "winc": 0,
+     "wstep": 0
+    },
+    "after_lop4": {
+     "armed": 1,
+     "fail": 56,
+     "lop4": 0,
+     "maxidx": 0,
+     "nrec": 0,
+     "nwrite": 0,
+     "snapdone": 0,
+     "stage": 10,
+     "winc": 0,
+     "wstep": 0
+    },
+    "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t06_s4_repeated_lop0_restart",
+    "exit_code": 42,
+    "fail_code": 56,
+    "note": "a repeated LOP=0 latches code 56; the following LOP=4 cannot restore because a failure is already recorded.",
+    "ok": true
+   },
+   "s5_duplicate_lop4": {
+    "after_dup4": {
+     "armed": 1,
+     "fail": 55,
+     "lop4": 1,
+     "maxidx": 0,
+     "nrec": 6,
+     "nwrite": 0,
+     "snapdone": 1,
+     "stage": 2,
+     "winc": 2,
+     "wstep": 1
+    },
+    "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t06_s5_duplicate_lop4",
+    "exit_code": 42,
+    "fail_code": 55,
+    "ok": true
+   },
+   "s6_lop1_before_restoration": {
+    "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t06_s6_lop1_before_restoration",
+    "exit_code": 42,
+    "fail_code": 71,
+    "note": "LOP=1 before any initialisation is refused with code 71.",
+    "ok": true
+   },
+   "s7_failure_then_lop0": {
+    "after_fail_lop0": {
+     "armed": 1,
+     "fail": 32,
+     "lop4": 1,
+     "maxidx": 0,
+     "nrec": 0,
+     "nwrite": 0,
+     "snapdone": 1,
+     "stage": 3,
+     "winc": 0,
+     "wstep": 0
+    },
+    "after_lop4": {
+     "armed": 1,
+     "fail": 32,
+     "lop4": 1,
+     "maxidx": 0,
+     "nrec": 0,
+     "nwrite": 0,
+     "snapdone": 1,
+     "stage": 3,
+     "winc": 0,
+     "wstep": 0
+    },
+    "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t06_s7_failure_then_lop0",
+    "exit_code": 42,
+    "fail_code": 32,
+    "note": "the first failure code (32, torn receipt) survives a further initialisation callback and the UEL refuses to evaluate.",
+    "ok": true
+   },
+   "s8_repeated_lop0_fresh": {
+    "committed_H_after": 0.0009855871327324065,
+    "committed_H_before": 0.0009855871327324065,
+    "dir": "C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t06_s8_repeated_lop0_fresh",
+    "exit_code": 42,
+    "fail_code": 56,
+    "note": "the second LOP=0 does not zero the committed state and does not reset the write-step / increment bookkeeping.",
+    "ok": true,
+    "post_dup0": {
+     "armed": 1,
+     "fail": 56,
+     "lop4": 0,
+     "maxidx": 6,
+     "nrec": 0,
+     "nwrite": 0,
+     "snapdone": 0,
+     "stage": 1,
+     "winc": 1,
+     "wstep": 1
+    },
+    "pre_dup0": {
+     "armed": 0,
+     "fail": 0,
+     "lop4": 0,
+     "maxidx": 6,
+     "nrec": 0,
+     "nwrite": 0,
+     "snapdone": 0,
+     "stage": 1,
+     "winc": 1,
+     "wstep": 1
+    }
+   }
+  },
+  "superseded_v3_behaviour_on_the_same_sequences": {
+   "s3_lop4_then_lop0": {
+    "v3_evaluates": false,
+    "v3_rc": 42,
+    "v3_silently_accepts_sequence": true
+   },
+   "s4_repeated_lop0_restart": {
+    "v3_evaluates": false,
+    "v3_rc": 0,
+    "v3_silently_accepts_sequence": true
+   },
+   "s8_repeated_lop0_fresh": {
+    "v3_evaluates_after_duplicate_init": true,
+    "v3_rc": 0
+   }
+  },
+  "verdict": "PASS"
+ },
+ "T07_failure_latch_persistence": {
+  "entry_paths_covered": [
+   "LOP=0 first (fresh / restart)",
+   "LOP=4 first (restart)",
+   "LOP=1 first",
+   "LOP=2 first",
+   "LOP=5 first",
+   "missing descriptor",
+   "descriptor digest mismatch",
+   "anchor mismatch",
+   "authorisation digest mismatch",
+   "corrupt predecessor receipt",
+   "restore failure then LOP=0",
+   "repeated LOP=0"
+  ],
+  "n_failed": 0,
+  "n_subcases": 10,
+  "requirement": "Proof that RL_FAIL, RL_ARMED, RL_LOP4 and RL_MODEOK persist across every entry path, that the first recorded failure code is never overwritten, that IZERO_STATE and IAUTH_MODE never clear the latch, and that the lifecycle COMMON is zero at process start.",
+  "static_audit": {
+   "IAUTH_MODE_assigns_fail_armed_only_in_fail_branches": {
+    "RL_ARMED_assignments": 13,
+    "RL_FAIL_assignments": 13,
+    "prior_guard": true
+   },
+   "IZERO_STATE_assigns": {
+    "RL_ARMED": false,
+    "RL_FAIL": false,
+    "RL_LOP4": false,
+    "RL_MODEOK": false
+   },
+   "common_blocks_never_reinitialised": true,
+   "latch_variables": [
+    "RL_FAIL",
+    "RL_ARMED",
+    "RL_LOP4",
+    "RL_MODEOK"
+   ]
+  },
+  "subcases": {
+   "anchor_mismatch": {
+    "exit_code": 42,
+    "expect_code": 65,
+    "first_code": 65,
+    "ok": true,
+    "unit7_tail": [
+     " A6-MODE: descriptor does not name this UEL build",
+     " A6-FATAL: RC-03 execution mode not authenticated",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          65  stage=           0  JELEM=           1"
+    ]
+   },
+   "auth_digest_mismatch": {
+    "exit_code": 42,
+    "expect_code": 68,
+    "first_code": 68,
+    "ok": true,
+    "unit7_tail": [
+     " A6-MODE: attempt authorisation digest file unusable, IERR=           0",
+     " A6-FATAL: RC-03 execution mode not authenticated",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          68  stage=           0  JELEM=           1"
+    ]
+   },
+   "descriptor_digest_mismatch": {
+    "exit_code": 42,
+    "expect_code": 64,
+    "first_code": 64,
+    "ok": true,
+    "unit7_tail": [
+     " A6-MODE: descriptor digest mismatch, declared=1111111111111111111111111111111111111111111111111111111111111111 actual=0FF41EA64BC6293E29E7B52D7787D62116A09BB84E83E4D40C479B76A11CE57B",
+     " A6-FATAL: RC-03 execution mode not authenticated",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          64  stage=           0  JELEM=           1"
+    ]
+   },
+   "lop1_first": {
+    "exit_code": 42,
+    "expect_code": 71,
+    "first_code": 71,
+    "ok": true,
+    "unit7_tail": [
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+     " A6-FATAL: LOP=4 after a recorded lifecycle failure, code=          71",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          71  stage=           0  JELEM=           1"
+    ]
+   },
+   "lop2_first": {
+    "exit_code": 42,
+    "expect_code": 72,
+    "first_code": 72,
+    "ok": true,
+    "unit7_tail": [
+     " A6-FATAL: LOP=2 outside a valid lifecycle, stage=           0",
+     " A6-FATAL: LOP=4 after a recorded lifecycle failure, code=          72",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          72  stage=           0  JELEM=           1"
+    ]
+   },
+   "lop4_only_bad_pair": {
+    "exit_code": 42,
+    "expect_code": 32,
+    "first_code": 32,
+    "ok": true,
+    "unit7_tail": [
+     " A6-RESTORE: resolved snapshot=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t07_lop4_only_bad_pair/cb_committed_state_v2.bin",
+     " A6-RESTORE: receipt authentication failed, code=          32",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          32  stage=           3  JELEM=           1"
+    ]
+   },
+   "lop5_first": {
+    "exit_code": 42,
+    "expect_code": 74,
+    "first_code": 74,
+    "ok": true,
+    "unit7_tail": [
+     " A6-FATAL: LOP=4 after a recorded lifecycle failure, code=          74",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           0",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          74  stage=           0  JELEM=           1"
+    ]
+   },
+   "missing_descriptor": {
+    "exit_code": 42,
+    "expect_code": 51,
+    "first_code": 51,
+    "ok": true,
+    "unit7_tail": [
+     " A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t07_missing_descriptor/cb_exec_mode_v3.txt",
+     " A6-FATAL: RC-03 execution mode not authenticated",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           0  mode=           3",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          51  stage=           0  JELEM=           1"
+    ]
+   },
+   "restart_after_failure": {
+    "exit_code": 42,
+    "expect_code": 56,
+    "first_code": 56,
+    "ok": true,
+    "unit7_tail": [
+     " A6-FATAL: duplicate initialisation callback LOP=0 in an already initialised process, fail=          56  stage=          10",
+     " A6-FATAL: LOP=4 after a recorded lifecycle failure, code=          56",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=          10  mode=           2",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          56  stage=          10  JELEM=           1"
+    ]
+   },
+   "restore_failure_latched": {
+    "exit_code": 42,
+    "expect_code": 32,
+    "first_code": 32,
+    "ok": true,
+    "unit7_tail": [
+     " A6-RESTORE: receipt authentication failed, code=          32",
+     " A6-FATAL: duplicate initialisation callback LOP=0 in an already initialised process, fail=          32  stage=           3",
+     " A6-FATAL: LOP=1 with an unusable lifecycle, stage=           3  mode=           2",
+     " A6-FATAL: UEL entered after a recorded lifecycle failure, code=          32  stage=           3  JELEM=           1"
+    ]
+   }
+  },
+  "verdict": "PASS"
+ },
+ "T08_committed_state_inventory_and_provenance": {
+  "c07_receiver_mesh": {
+   "note": "NREC = RL_MAXIDX = 16335 applies to the present C07 receiver mesh (PHASE_QUAD 1..15938 / PHASE_TRI 15939..16335). A changed mesh requires a regenerated inventory and regenerated manifests; see A6_RC03_V4_COMMITTED_STATE_INVENTORY_AND_PROVENANCE.json",
+   "nphys_expected": 16335,
+   "offline_model_nphys": 6
+  },
+  "publication": {
+   "receipt_present": true,
+   "receipt_sha256": "1578E1E6EC1736844715288F65ACCB07EE98471220A134C87A9FCD242AFAA77B",
+   "snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742"
+  },
+  "rejected_increment_energy_commit": {
+   "accepted_inc1_committed_E_FRAC_phys6": 0.001829496201640625,
+   "rejected_inc2_E_FRAC_phys6": 0.0018302613616406253,
+   "scenario": "inc1 accepted (all elements) -> inc2 evaluated with ascale=3 and REJECTED (no LOP=2) -> inc2 retried with ascale=2 and ACCEPTED while element 12 (physical 6) is not re-evaluated -> LOP=6 publishes",
+   "v3_published_E_FRAC_phys6": 0.0018302613616406253,
+   "v3_published_is_rejected_value": true,
+   "v4_published_E_FRAC_phys6": 0.001829496201640625,
+   "v4_published_matches_accepted_not_rejected": true
+  },
+  "requirement": "ORCH51-A6-07: the published terminal checkpoint covers every physical element exactly once, carries finite admissible values and consistent type masks, and contains no value produced by a rejected increment.",
+  "snapshot": {
+   "H_nonnegative": true,
+   "all_finite": true,
+   "bytes": 772,
+   "bytes_expected": 772,
+   "d_bounds": true,
+   "digest_self_consistent": true,
+   "energy_nonnegative": true,
+   "hold_job": "HOLDV4",
+   "identity_record_exact_1_to_n": true,
+   "inc": 2,
+   "magic": "A6CBSTATE_v2    ",
+   "marker_bytes": 4,
+   "maxidx": 6,
+   "mesh_digests_all_nonzero": true,
+   "nphys_declared": 6,
+   "nrec": 6,
+   "step": 1,
+   "t_step": 0.2,
+   "t_total": 0.2,
+   "type_mask_consistent": true,
+   "type_masks": [
+    3,
+    12
+   ],
+   "version": 2
+  },
+  "trial_state_reset_at_lop1": {
+   "evidence": "rejected increment then accepted retry: the published committed energy of the non-re-evaluated element equals the last accepted commit, not the rejected value",
+   "mechanism": "LOP=1 copies the committed image into the trial image for d, H and the four energy arrays; LOP=2 commits."
+  },
+  "verdict": "PASS"
+ },
+ "T09_snapshot_receipt_publication_and_crash_consistency": {
+  "n_subcases": 12,
+  "requirement": "ORCH51-A6-06: no incomplete, torn, stale, mismatched or partially published snapshot or receipt is accepted as the terminal committed-state checkpoint.",
+  "subcases": {
+   "pair_mismatch_different_hold": {
+    "accept_codes": [
+     37
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_pair_mismatch_different_hold/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_pair_mismatch_different_hold"
+    ],
+    "exit_code": 42,
+    "observed_code": 37,
+    "ok": true
+   },
+   "payload_missing_receipt_only": {
+    "accept_codes": [
+     11
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_payload_missing_receipt_only/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_payload_missing_receipt_only"
+    ],
+    "exit_code": 42,
+    "observed_code": 11,
+    "ok": true
+   },
+   "payload_truncated_half": {
+    "accept_codes": [
+     12,
+     15,
+     16,
+     17,
+     18,
+     21,
+     26
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_payload_truncated_half/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_payload_truncated_half"
+    ],
+    "exit_code": 42,
+    "observed_code": 16,
+    "ok": true
+   },
+   "payload_truncated_last_byte": {
+    "accept_codes": [
+     12,
+     18,
+     26,
+     27
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_payload_truncated_last_byte/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_payload_truncated_last_byte"
+    ],
+    "exit_code": 42,
+    "observed_code": 26,
+    "ok": true
+   },
+   "publication_sha_pair": {
+    "receipt_sha256": "1578E1E6EC1736844715288F65ACCB07EE98471220A134C87A9FCD242AFAA77B",
+    "snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742",
+    "tmp_receipt_left": false
+   },
+   "receipt_digest_tamper": {
+    "accept_codes": [
+     40
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_receipt_digest_tamper/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_receipt_digest_tamper"
+    ],
+    "exit_code": 42,
+    "observed_code": 40,
+    "ok": true
+   },
+   "receipt_present_at_publication_time": {
+    "code": 57,
+    "note": "a FRESH job refuses at LOP=0 (code 52) before it can reach the writer, so IWRITE_SNAPSHOT code 57 is a defence-in-depth check against a concurrent writer; covered by static audit only (DECLARED, not a passed test)",
+    "reachable_dynamically": false
+   },
+   "receipt_stale_other_job": {
+    "accept_codes": [
+     35
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_receipt_stale_other_job/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_receipt_stale_other_job"
+    ],
+    "exit_code": 42,
+    "observed_code": 35,
+    "ok": true
+   },
+   "receipt_torn_no_end": {
+    "accept_codes": [
+     34
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_receipt_torn_no_end/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_receipt_torn_no_end"
+    ],
+    "exit_code": 42,
+    "observed_code": 34,
+    "ok": true
+   },
+   "receipt_truncated_half": {
+    "accept_codes": [
+     32
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_receipt_truncated_half/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_receipt_truncated_half"
+    ],
+    "exit_code": 42,
+    "observed_code": 32,
+    "ok": true
+   },
+   "snapshot_missing_receipt_only": {
+    "accept_codes": [
+     31
+    ],
+    "diagnostics": [
+     "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+     "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+     "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+     "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_snapshot_missing_receipt_only/cb_exec_mode_v3.txt",
+     "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t09_snapshot_missing_receipt_only"
+    ],
+    "exit_code": 42,
+    "observed_code": 31,
+    "ok": true
+   },
+   "tmp_receipt_is_not_a_token": {
+    "exit_code": 42,
+    "expect_code": 31,
+    "observed_code": 31,
+    "ok": true
+   }
+  },
+  "verdict": "PASS"
+ },
+ "T10_equivalence_and_rollback_regression": {
+  "requirement": "Bitwise preservation of the frozen constitutive response (quad and tri, nonzero SVARS transfer, evolving history, accepted increments, rejected increment rollback) and equality of the published terminal snapshot with the accepted V3 publication.",
+  "subcases": {
+   "fresh1": {
+    "committed_lines_compared": 12,
+    "committed_state_identical": true,
+    "eq_lines_frozen": 144,
+    "eq_lines_v4": 144,
+    "frozen_exit": 0,
+    "identical": true,
+    "v4_exit": 0
+   },
+   "fresh2": {
+    "committed_lines_compared": 12,
+    "committed_state_identical": true,
+    "eq_lines_frozen": 144,
+    "eq_lines_v4": 144,
+    "frozen_exit": 0,
+    "identical": true,
+    "v4_exit": 0
+   },
+   "fresh2cb": {
+    "committed_lines_compared": 12,
+    "committed_state_identical": true,
+    "eq_lines_frozen": 144,
+    "eq_lines_v4": 144,
+    "frozen_exit": 0,
+    "identical": true,
+    "v4_exit": 0
+   },
+   "published_snapshot_v4_equals_v3": {
+    "identical": true,
+    "v3_rc": 0,
+    "v3_snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742",
+    "v4_rc": 0,
+    "v4_snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742"
+   },
+   "rejected_increment_rollback": {
+    "committed_at_inc1_equals_committed_at_rejected": true,
+    "committed_changed_after_accepted_inc2": true,
+    "note": "LOP=2 is the only commit event; the rejected increment never calls LOP=2 so the committed image is unchanged"
+   },
+   "snapshot_uses_committed_not_trial": {
+    "caveat": "the clean reference is the fresh2 publication of T04 (same driver sequence)",
+    "clean_snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742",
+    "exit": 0,
+    "identical_to_clean": true,
+    "poisoned_snapshot_sha256": "400DE279C8DC9228396AC07D9BB070EC939674724FF1E74D5058C221C58F1742"
+   }
+  },
+  "verdict": "PASS"
+ },
+ "T11_restoration_roundtrip": {
+  "after_lop4": {
+   "armed": 0,
+   "fail": 0,
+   "lop4": 1,
+   "maxidx": 0,
+   "nrec": 6,
+   "nwrite": 0,
+   "snapdone": 1,
+   "stage": 2,
+   "winc": 2,
+   "wstep": 1
+  },
+  "after_step2": {
+   "armed": 0,
+   "fail": 0,
+   "lop4": 1,
+   "maxidx": 6,
+   "nrec": 6,
+   "nwrite": 0,
+   "snapdone": 1,
+   "stage": 2,
+   "winc": 2,
+   "wstep": 1
+  },
+  "diagnostics": [
+   "A6-MODE: authenticated mode=           2  job=FWDJ pred=HOLDV4 nphys=           6  mrk=           4",
+   "A6-MODE: uel=92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F anchor=05301E727930B63A9026B1E1B4DCCBB87C08BAFE7E884270BA065835512E15BA",
+   "A6-MODE: campaign=C3_C07_HOLD_GATE_QUALIFICATION_V1 attempt=A6Q-V4-ATTEMPT-0001",
+   "A6-MODE: resolved descriptor path=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t11_roundtrip/cb_exec_mode_v3.txt",
+   "A6-RESTORE: getoutdir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t11_roundtrip",
+   "A6-RESTORE: resolved dir=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t11_roundtrip",
+   "A6-RESTORE: resolved receipt=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t11_roundtrip/cb_hold_receipt_v2.manifest",
+   "A6-RESTORE: resolved snapshot=C:\\Users\\pruth\\AppData\\Local\\Temp\\a6_v4__3whqjzi\\t11_roundtrip/cb_committed_state_v2.bin"
+  ],
+  "exit_code": 0,
+  "requirement": "A pair published by the V4 source restores bit-exactly through the full v3 contract and evaluates the first restarted increment without a lifecycle failure.",
+  "restored_committed_state": [
+   "COMM after_lop4 1   3.9423485309296258E-03   1.2696415560393300E-03   1.1369591613780662E-03   3.7019738285760558E-03",
+   "COMM after_lop4 2   3.9423485309296267E-03   1.2696415560393300E-03   1.1369591613780662E-03   3.7019738285760558E-03",
+   "COMM after_lop4 3   3.9423485309296267E-03   1.2696415560393298E-03   1.1369591613780662E-03   3.7019738285760558E-03",
+   "COMM after_lop4 4   3.9423485309296267E-03   1.2696415560393300E-03   1.1369591613780662E-03   3.7019738285760558E-03",
+   "COMM after_lop4 5   2.5967307692307687E-03   5.7362230000000000E-05   5.7362230000000000E-05   0.0000000000000000E+00",
+   "COMM after_lop4 6   2.5967307692307687E-03   6.8834675999999994E-05   6.8834675999999994E-05   0.0000000000000000E+00"
+  ],
+  "restored_digest": {
+   "armed": 0,
+   "fail": 0,
+   "lop4": 1,
+   "maxidx": 0,
+   "nrec": 6,
+   "nwrite": 0,
+   "snapdone": 1,
+   "stage": 2,
+   "winc": 2,
+   "wstep": 1
+  },
+  "verdict": "PASS"
+ },
+ "T12_hold_gate_candidate_unchanged": {
+  "requirement": "The unchanged hold-gate candidate still links and runs against the V4 driver; the V4 change set does not reach the gate candidate.",
+  "subcases": {
+   "e_decrease": {
+    "exit_code": 42,
+    "gate_result": [
+     "GATE_RESULT 1 1 0 2 2"
+    ]
+   },
+   "strict": {
+    "exit_code": 42,
+    "gate_result": [
+     "GATE_RESULT 0 1 1 2 2"
+    ]
+   }
+  },
+  "verdict": "PASS"
+ },
+ "T13_offline_boundary_declaration": {
+  "declared": [
+   "no native Abaqus run was performed",
+   "the descriptor uel_sha256 field (the exact .for sha256) is CONTROLLER-ENFORCED; the UEL enforces uel_anchor_sha256, a content hash of the compiled source",
+   "the deck_sha256 / mesh_sha256 / pred_reservation / campaign / operation fields are CONTROLLER-ENFORCED identities; the UEL cross-checks them between the descriptor and the attempt authorisation only",
+   "a fully self-consistent forged descriptor+authorisation bundle would satisfy the UEL consistency checks: authorisation is a controller property (authenticated execution receipt, once-only launch accounting, directory control), not a cryptographic signature inside the UEL",
+   "IWRITE_SNAPSHOT code 57 (receipt already present at publication time) is a defence-in-depth check that a single-process offline test cannot reach",
+   "the offline model has 6 physical elements; the C07 scale 16335 is bound in the manifests and the inventory record, not exercised here"
+  ],
+  "pbs_consumed": 0,
+  "requirement": "Everything in this matrix is a SYNTHETIC source-level test. No Abaqus solver, no PBS, no staging, no deployment, 0 solver runs.",
+  "solver_runs": 0,
+  "verdict": "DECLARED"
+ }
+}
