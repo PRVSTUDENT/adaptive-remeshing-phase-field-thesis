@@ -1,4 +1,4 @@
-# Controller compatibility analysis (Agent 5 v2 closure)
+# Controller compatibility analysis (Agent 5 v2/v3 closure)
 
 Scope: can an automated multi-cycle campaign run through the existing controller without weakening it? Offline only, 0 PBS.
 
@@ -8,14 +8,24 @@ Scope: can an automated multi-cycle campaign run through the existing controller
 - `scripts/hpc/Invoke-Mode1Execution.ps1`: sole qualified entrypoint; technical preflight, notification readiness, no direct `qsub`.
 - `hpc_controller.Case3SequentialCampaignController` (312): `prepare_next_cycle_from_accepted_donor` authenticates predecessor audit, donor hashes, tracker gates (no-healing, residuals, bounds, hold force) and PBS budget; `LIVE_N3_N5_ENABLED = False` blocks cycles ≥ 2.
 
-## Submission-count implication (important for the envelope)
+## Submission-count implication (ORCH42-09 corrected phase model)
 
-Each accepted adaptive cycle = **DATACHECK + SOLVE** (2 PBS) on the frontier mesh, plus any re-equilibration job. A fresh C00 start needs at least an initial analysis job, and fixed-load re-equilibration may add a job per cycle. Therefore an 8-cycle envelope at 16 PBS is only exactly sufficient if every cycle uses exactly DC+SOLVE with no re-equilibration job. If re-equilibration requires its own submission, the cap must be raised (e.g. 24) or cycles reduced (e.g. 5). This is declared, not silently assumed; the envelope is `PROPOSED_NOT_AUTHORIZED`.
+The earlier v2 note ("each accepted adaptive cycle = DATACHECK + SOLVE (2 PBS)") is **retracted**: it silently assumed a combined deck and did not enforce mandatory hold acceptance before forward advancement. The campaign engine now derives the per-cycle job plan from the declared architecture (`campaign_engine.derive_cycle_job_plan`):
+
+- **SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1 (preferred, admissible default)**:
+  `HOLD_DC? -> HOLD_SOLVE -> hold acceptance gate -> FORWARD_DC? -> FORWARD_SOLVE`.
+  Every adaptive cycle therefore requires **at least 2 numerical SOLVE launches** (`HOLD_SOLVE`, `FORWARD_SOLVE`) plus any **explicitly declared** datacheck slots (`HOLD_DC`, `FORWARD_DC`).
+  Derived 8-cycle scenarios: 16 PBS (no additional datacheck), 24 PBS (hold datacheck only), 32 PBS (both phase datachecks). These are conditional accounting scenarios, **not authorizations**; C00 initialization jobs are additional if separately required.
+- **COMBINED_DECK_SINGLE_SOLVE**: one solve per cycle is admissible **only** with an explicit qualified `combined_hold_enforcement` predicate (`qualified=true`, `enforces_hold_acceptance_before_step2=true`, `mechanism_id`, `qualified_by`, authenticated `evidence_sha256`). No such mechanism is currently established, so the engine fails closed with `COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED`.
+- **Provisional 18-PBS envelope**: invalidated as a qualified envelope. It assumed two launches per cycle through the combined deck without mandatory pre-Step-2 hold enforcement.
+
+Every SOLVE submission now carries fail-closed preconditions: exact Decision A authorization identity matching the envelope `authorization_sha256`, an authenticated external-predecessor binding (preferred `mode1-qualified-batch-v2` standalone SOLVE contract, `depends_on=[]`, once-only, no retry) and, for the forward phase, authenticated hold acceptance evidence. A failing hold gate blocks every forward slot. The envelope validator rejects any cap below the derived required jobs.
 
 ## Minimum compatible change (if the final review authorizes execution)
 
-1. Envelope-scoped reservation set: each cycle's DC/SOLVE consumes from the finite envelope recorded in the ledger, without a per-job bridge round-trip.
-2. A per-cycle manifest generator that emits DC and SOLVE manifests with the frozen adapter (`mode1-qualified-batch-v2`) and unique job names `C3-A5-<campaign>-C<NN>-DC|SOLVE`.
-3. Explicit enabling of continuation only for cycles inside the authenticated envelope (a scoped flag), never flipping global `LIVE_N3_N5_ENABLED` production-wide.
+1. Envelope-scoped reservation set: each cycle's derived phase slots consume from the finite envelope recorded in the ledger, without a per-job bridge round-trip.
+2. A per-cycle manifest generator that emits one manifest per derived phase slot with the frozen adapter (`mode1-qualified-batch-v2`) and unique job names `C3-A5-<campaign>-C<NN>-<SLOT>` (`HOLD_DC`, `HOLD_SOLVE`, `FORWARD_DC`, `FORWARD_SOLVE`).
+3. Agent 3's scoped standalone SOLVE external-predecessor binding correction must be deployed before any forward/standalone SOLVE can pass the live controller gate.
+4. Explicit enabling of continuation only for cycles inside the authenticated envelope (a scoped flag), never flipping global `LIVE_N3_N5_ENABLED` production-wide.
 
 No gate is weakened or bypassed; `Invoke-Mode1Execution.ps1` remains the only submission route.

@@ -1,0 +1,284 @@
+{
+  "record": "B45K_FORWARD_SOLVE_PRE_SUBMISSION_RECEIPT_V1",
+  "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1",
+  "agent": "AGENT_4",
+  "generated_at_utc": "2026-12-15T11:14:00Z",
+  "mode": "OFFLINE_PREPARATION_ONLY (0 PBS submitted, 0 direct qsub, 0 production script changes)",
+  "overall_status": "PREPARED_NOT_SUBMITTABLE_PENDING_AGENT3_STANDALONE_SOLVE_ROUTE",
+  "submission_performed": false,
+  "pbs_consumed_this_operation": 0,
+  "prepared_artifacts": {
+    "manifest": {
+      "path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION.json",
+      "sha256": "8870D45209E60E24E85F5904C66989B5DECD6BADCBC17769404FD89017113A8B",
+      "bytes": 7265,
+      "controller_manifest_key_if_unchanged": "8870d45209e60e24e85f5904c66989b5decd6badcbc17769404fd89017113a8b"
+    },
+    "pbs": {
+      "path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_SOLVE.pbs",
+      "sha256": "655FEC8E501DB68D495F612F8689B818973D0E40202587A8F4E25421F458F241",
+      "bytes": 2902
+    },
+    "manifest_command_sha256": "0ec7a04ee740eb9d4f931afc74762e767a6a19035d41a0dcaced82a19d370471",
+    "expected_controller_reservation_if_manifest_unchanged": "RES-M1C3-N2-8870D45209E6-C3_B45K_RIKS_SOLVE",
+    "pbs_guard_reservation_id": "RES-C3B45K-RIKS-SOLVE-B3E249",
+    "job_id": "C3_B45K_RIKS_SOLVE",
+    "named_job_identity": "CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::SOLVE",
+    "named_job_identity_fresh": true,
+    "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1",
+    "envelope": {
+      "jobs": 1,
+      "job_kind": "SOLVE",
+      "depends_on": [],
+      "external_predecessor_required": true,
+      "external_predecessor_pbs_job_id": "1428728.mmaster02",
+      "external_predecessor_reservation": "RES-C3B45K-RIKS-DC-B3E249",
+      "external_predecessor_controller_reservation": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+      "external_predecessor_executed_manifest": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+      "input": "PK_C3_B45K_RIKS.inp",
+      "input_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+      "uel": "f42_mixed_uel.for",
+      "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+      "max_submissions": 1,
+      "retry": false,
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime_hours": 8,
+      "queue": "entry_imfdfkmq",
+      "execution": "single-rank serial",
+      "automatic_retry": false
+    },
+    "files_hashes_in_manifest": {
+      "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+      "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+      "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+      "submit_C3_B45K_RIKS_SOLVE.pbs": "655fec8e501db68d495f612f8689b818973d0e40202587a8f4e25421f458f241"
+    }
+  },
+  "allowance_status": {
+    "source_record": "results/validation/case3_orchestration/agent4_b45k/B45K_FORWARD_ALLOWANCE_RECONCILIATION.json",
+    "status": "UNCONSUMED_CONFIRMED",
+    "total": 1,
+    "consumed": 0,
+    "remaining": 1,
+    "datacheck_1428728_separate_consumed": 1
+  },
+  "predecessor_closure": {
+    "source_record": "results/validation/case3_orchestration/agent4_b45k/B45K_DC_1428728_ATTEMPT_LOCAL_IDENTITY_CLOSURE.json",
+    "verdict": "ATTEMPT_LOCAL_IDENTITY_CONSISTENT_FOR_DECK_UEL_JOB_RESERVATION_BANNERS_AND_ATTEMPT_DIR; ARTIFACT_CONTENT_SHA256_AND_RAW_ATTEMPT_HASH_LINES_NOT_AVAILABLE_LOCALLY",
+    "predecessor_attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02"
+  },
+  "pre_submission_conditions_checklist": [
+    {
+      "id": "C01",
+      "condition": "Validate review transaction identities (protocol/correlation/task/goal; canonical rules/policy SHA-256)",
+      "status": "PASS",
+      "evidence_or_note": "bridge_rules.txt=7106BF82... matches review canonical_rules_sha256; bridge_research_policy.json=0192DC11... matches canonical_policy_sha256; review transaction files exist for B45KOUT, ORCH41, ORCH42 with matching IDs."
+    },
+    {
+      "id": "C02",
+      "condition": "Preserve and validate original B45K conditional single-job release",
+      "status": "PASS",
+      "evidence_or_note": "HND-C22R-B45KOUT-20261215-001 execution_authorization B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1; continued by HND-C22R-C07B45K-20261215-001."
+    },
+    {
+      "id": "C03",
+      "condition": "Establish existing single forward-solve allowance is UNCONSUMED",
+      "status": "PASS",
+      "evidence_or_note": "See B45K_FORWARD_ALLOWANCE_RECONCILIATION.json: 1 total, 0 consumed, 1 remaining; ORCH42 PRESERVE_UNCONSUMED."
+    },
+    {
+      "id": "C04",
+      "condition": "Verify no previous or ambiguous B45K forward-solve submission exists",
+      "status": "PASS_LEDGER_LEVEL",
+      "evidence_or_note": "MODE1_EXECUTION_LEDGER: 0 B45K SOLVE entries; MODE1_BATCH_SUBMISSIONS: 0 B45K SOLVE receipts; HPC_JOB_LEDGER: 0 B45K SOLVE rows. Live scheduler confirmation is still required at preflight (C19)."
+    },
+    {
+      "id": "C05",
+      "condition": "Immutable deck identity matches authorized B3E2494A...",
+      "status": "PASS",
+      "evidence_or_note": "Local copies in models/.../327_c3_b45k_riks_prep and b45k_prep hash to B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9 (6,176,354 bytes); ledger/preflight match."
+    },
+    {
+      "id": "C06",
+      "condition": "Frozen UEL identity matches authorized CE8D5EDC...",
+      "status": "PASS",
+      "evidence_or_note": "Local copies hash to CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6 (29,722 bytes); ledger/preflight match."
+    },
+    {
+      "id": "C07",
+      "condition": "Existing datacheck 1428728 consumed exactly once and must not be repeated",
+      "status": "PASS",
+      "evidence_or_note": "MODE1_EXECUTION_LEDGER named_jobs CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::DATACHECK count=1; MODE1_BATCH_SUBMISSIONS receipt 1428728.mmaster02; HPC_JOB_LEDGER line 857; no resubmission in this operation."
+    },
+    {
+      "id": "C08",
+      "condition": "Exact attempt-local deck/UEL hashes against authorized immutable identities",
+      "status": "PASS_ON_RECORDED_VERIFICATION_WITH_LIMITATION",
+      "evidence_or_note": "DC_ATTEMPT_LOCAL_VERIFICATION.json executed hashes match expected (match=true). Limitation: DC_HARVEST_RAW.json is pre-correction format without raw attempt sha256sum lines; see C11."
+    },
+    {
+      "id": "C09",
+      "condition": "Exact job completion evidence and completion banners",
+      "status": "PASS",
+      "evidence_or_note": "qstat job_state=F, Exit_status=0; dat contains ANALYSIS DATACHECK COMPLETE (1 line) with 0 errors; stdout contains exact 'Abaqus JOB C3_B45K_RIKS_DC COMPLETED'."
+    },
+    {
+      "id": "C10",
+      "condition": "Predecessor job id, reservation, attempt dir and scheduler-record consistency",
+      "status": "PASS",
+      "evidence_or_note": "Job 1428728.mmaster02; compute reservation RES-C3B45K-RIKS-DC-B3E249; controller reservation RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC; attempt c3b45k_riks_dc_1428728.mmaster02; all fields consistent with B45K_STATUS_READONLY.json."
+    },
+    {
+      "id": "C11",
+      "condition": "Predecessor artifact SHA-256 (dat/msg/stdout/exec/energy) and raw attempt-local sha256sum lines authenticated",
+      "status": "PARTIAL_OPEN_EVIDENCE_GAP",
+      "evidence_or_note": "Not present in existing local evidence: dat/msg/stdout/exec_record/uel_energy_balance.csv digests and raw attempt-local sha256sum lines. Cannot be produced offline; requires one bounded read-only harvest (no resubmission) or explicit acceptance of DC_ATTEMPT_LOCAL_VERIFICATION.json. Not bypassed."
+    },
+    {
+      "id": "C12",
+      "condition": "Exact ONE-JOB forward-solve manifest prepared per ORCH42 clarification-1 semantic contract",
+      "status": "PASS_PREPARED",
+      "evidence_or_note": "C3_B45K_RIKS_SOLVE_AUTHORIZATION.json sha256=8870D45209E60E24E85F5904C66989B5DECD6BADCBC17769404FD89017113A8B; 1 job id C3_B45K_RIKS_SOLVE; job_kind SOLVE; depends_on []; external_predecessor_required true; predecessor 1428728.mmaster02; external_predecessor_reservation RES-C3B45K-RIKS-DC-B3E249; external_predecessor_executed_manifest 7FC47681...; input B3E2494A...; uel CE8D5EDC...; max_submissions 1; retry false; cpus 1; memory_gb 16; walltime_hours 8."
+    },
+    {
+      "id": "C13",
+      "condition": "Corresponding submit_C3_B45K_RIKS_SOLVE.pbs prepared with exact hashes and immutable identity gates",
+      "status": "PASS_PREPARED",
+      "evidence_or_note": "submit_C3_B45K_RIKS_SOLVE.pbs sha256=655FEC8E501DB68D495F612F8689B818973D0E40202587A8F4E25421F458F241; 1 CPU/16GB/08:00:00; queue entry_imfdfkmq; -r n; fail-closed sha256 gates on B3E2494A/CE8D5EDC; guard reservation RES-C3B45K-RIKS-SOLVE-B3E249."
+    },
+    {
+      "id": "C14",
+      "condition": "Manifest passes structural validation under current production mode1_execution_gate.validate_manifest",
+      "status": "PASS_READ_ONLY",
+      "evidence_or_note": "validate_manifest returned PASS for key 8870d45209e6... with all five file hashes matching; no ledger write was triggered."
+    },
+    {
+      "id": "C15",
+      "condition": "Qualified standalone generic-v2 SOLVE external-predecessor binding route exists",
+      "status": "BLOCKED_PENDING_AGENT3",
+      "evidence_or_note": "Current controller has no generic-v2 standalone SOLVE binding deployment (Submit-Mode1Batch.ps1 lines 30-53 restricted to specialized Case 3 adapters or bootstrap DC; mode1_execution_gate.py dependency_error returns None for depends_on=[]; preflight_package49_authorization.py requires RUN-root dat file for non-specialized jobs). Agent 3 CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_BINDING_V1 is required."
+    },
+    {
+      "id": "C16",
+      "condition": "Manifest bound to authenticated predecessor datacheck in canonical controller",
+      "status": "PENDING_AGENT3_ROUTE",
+      "evidence_or_note": "Manifest carries full external predecessor contract and predecessor evidence hashes; actual canonical validator/preflight/binding predicate is pending Agent 3 route qualification."
+    },
+    {
+      "id": "C17",
+      "condition": "No gate bypass / direct qsub / production script modification",
+      "status": "PASS",
+      "evidence_or_note": "This operation: 0 PBS submissions, 0 direct qsub, 0 production script changes; manifest+PBS only; scripts/hpc inspected read-only."
+    },
+    {
+      "id": "C18",
+      "condition": "Remote staging of new PBS + manifest (+ route binding) with exact hashes on /scratchtemp run dir",
+      "status": "PENDING_NOT_PERFORMED",
+      "evidence_or_note": "Offline-only task. Existing frozen deck/UEL are already staged per DC_HARVEST_RAW staged_sha256sum; new PBS and manifest still need upload; Agent 3 route binding is generated at submit time."
+    },
+    {
+      "id": "C19",
+      "condition": "Live controller VerifyOnly preflight passes (scheduler/queue/notification/licence/resource/active-job gates)",
+      "status": "PENDING_ONLINE_PREFLIGHT",
+      "evidence_or_note": "Requires non-offline execution of Invoke-Mode1Execution.ps1 -VerifyOnly after C15/C18. Expected output TECHNICAL_PREFLIGHT_PASS."
+    },
+    {
+      "id": "C20",
+      "condition": "Sufficient raw numerical outputs preserved for force/damage/topology/energy analysis",
+      "status": "PASS_FOR_LAUNCH_WITH_SCIENTIFIC_LIMITATION",
+      "evidence_or_note": "PBS launches same immutable deck/UEL and preserves attempt-local dat/msg/sta/odb/stdout/exec_record/uel_energy_balance.csv. Authentic ODB SDV connectivity / output ABI qualification remains post-processing (ORCH41-B45K-16 nonblocking for solver launch)."
+    },
+    {
+      "id": "C21",
+      "condition": "B45K independent of C07 transfer/hold-resolution blockers; C07 hold gate not prerequisite",
+      "status": "PASS",
+      "evidence_or_note": "ORCH42 clarification 2 B45K_distinction and ORCH42-08: B45K is a fixed-mesh reference experiment, not a remeshed receiver; C07 remesh-transfer hold acceptance is not an additional prerequisite for B45K."
+    },
+    {
+      "id": "C22",
+      "condition": "No additional discretionary scientific review required if original conditions pass",
+      "status": "PASS_CONDITIONAL",
+      "evidence_or_note": "HND-C22R-B45KOUT-20261215-001 additional_review_required_before_submission=false; ORCH41 additional_discretionary_review_required_if_original_conditions_pass=false. Controller route deployment review (Agent 3) remains mandatory; this is a controller qualification gate, not discretionary science review."
+    },
+    {
+      "id": "C23",
+      "condition": "Resource envelope and once-only accounting encoded",
+      "status": "PASS",
+      "evidence_or_note": "cpus=1, memory_gb=16, walltime_hours=8, max_submissions=1, retry=false, automatic_retry=false in manifest; PBS walltime=08:00:00, select 1:ncpus=1:mem=16gb, -r n."
+    },
+    {
+      "id": "C24",
+      "condition": "No datacheck repetition encoded",
+      "status": "PASS",
+      "evidence_or_note": "Manifest has exactly 1 job (job_kind SOLVE), no DATACHECK_BOOTSTRAP job; PBS invokes abaqus without datacheck and only references the consumed DC attempt as predecessor identity."
+    }
+  ],
+  "current_controller_source_inspection": {
+    "scripts_hpc_mode1_execution_gate.py": {
+      "sha256": "C7387DFFCBE3924DCCCAD3DB760AA2E181D28B39349EB2299FA45E4FB3637825",
+      "findings": [
+        "validate_manifest admits a 1-job mode1-qualified-batch-v2 manifest and requires frozen UEL + job_notifications.sh; it has no external-predecessor SOLVE predicate.",
+        "prepare() requires a datacheck dict with status PASS and 64-hex dat_sha256 for non-bootstrap generic-v2 jobs (would reject this SOLVE manifest until the route is extended).",
+        "dependency_error() returns None when depends_on is empty (no predecessor validation for standalone SOLVE)."
+      ]
+    },
+    "scripts_hpc_Submit-Mode1Batch.ps1": {
+      "sha256": "90BDB2492F577B5F07658717AEB80879916DD4097AE7EC42A2D339691C8B9144",
+      "findings": [
+        "Binding deployment branch is restricted to the two specialized Case 3 adapters or bootstrap DC predicate (lines 30-53).",
+        "Generic v2 standalone SOLVE does not deploy M1_MC_C3_SOLVE_BINDING.json; this is the ORCH42-03 route gap."
+      ]
+    },
+    "scripts_hpc_preflight_package49_authorization.py": {
+      "sha256": "ADC8F2B22D72C881B357A3389397D6E3FB5A2415EB455E4490CA949C6FAB0EB3",
+      "findings": [
+        "PENDING_PREDECESSOR_DATACHECK branch is restricted to specialized Case 3 adapters (line 243).",
+        "Otherwise preflight requires job datacheck file in RUN root (line 247), which does not exist for the consumed B45K attempt-local dat; external-predecessor handling is pending Agent 3."
+      ]
+    },
+    "scripts_hpc_Invoke-Mode1Execution.ps1": {
+      "sha256": "7C164132409389D4351A5C8FB7BB5676F238DDFD49E18FD2ABFD59484A26D472",
+      "findings": [
+        "Qualified entrypoint used for VerifyOnly/preflight and guarded Submit-Mode1Batch loop; refuses offline mode env (ADAPTIVE_REMESHING_OFFLINE_MODE/OFFLINE_RESEARCH_ONLY)."
+      ]
+    },
+    "production_scripts_modified_by_this_operation": false
+  },
+  "outstanding_blockers": [
+    {
+      "id": "BLOCKER-B45K-STANDALONE-SOLVE-ROUTE",
+      "severity": "BLOCKING_SUBMISSION",
+      "status": "OPEN",
+      "description": "The standalone generic-v2 SOLVE external-predecessor binding route is not yet qualified/deployed. Current VerifyOnly/preflight/submit would fail closed; no bypass or direct qsub is permitted.",
+      "required_resolution": "Agent 3 operation CASE3_STANDALONE_SOLVE_EXTERNAL_PREDECESSOR_BINDING_V1: implement/extend canonical manifest validation, preflight, scientific dependency verification, Submit-Mode1Batch binding deployment, and PBS-side binding consumption for the exact 1-job external-predecessor SOLVE contract; exercise real PowerShell path + negative tests; obtain deployment approval. B45K manifest/PBS may need to adopt the exact published binding filename/field schema; if changed, re-freeze hashes and update this receipt."
+    },
+    {
+      "id": "EVIDENCE-GAP-B45K-OUT-03-ARTIFACT-HASHES",
+      "severity": "CONDITIONAL_PRE_SUBMISSION_EVIDENCE",
+      "status": "OPEN_OFFLINE",
+      "description": "Existing local evidence lacks SHA-256 for C3_B45K_RIKS_DC.dat/.msg/_stdout.log/_exec_record.json/uel_energy_balance.csv and raw attempt-local sha256sum output lines; B45K-OUT-03 strictly requested one bounded read-only harvest with the corrected implementation.",
+      "required_resolution": "Run one bounded read-only guarded harvest (0 PBS; NEVER resubmit datacheck 1428728) of existing attempt directory to record exact digests, OR obtain explicit controller/coordinator acceptance of DC_ATTEMPT_LOCAL_VERIFICATION.json as the authenticated attempt-local comparison record. Must not be replaced by repeating the datacheck."
+    }
+  ],
+  "exact_remaining_condition_preventing_submission_now": "Qualified Agent 3 standalone generic-v2 SOLVE external-predecessor binding route absent; plus strict B45K-OUT-03 raw attempt/artifact digest harvest still open (offline); no attempt to bypass gates.",
+  "next_operation_once_agent3_route_qualified": {
+    "precondition": "Agent 3 route deployed/qualified; coordinator checks manifest hash == 8870D45209E60E24E85F5904C66989B5DECD6BADCBC17769404FD89017113A8B and PBS hash == 655FEC8E501DB68D495F612F8689B818973D0E40202587A8F4E25421F458F241 (or re-freezes and updates record if schema adaptation is required).",
+    "step_1_stage": "Upload the new PBS and manifest (and any route-required predecessor evidence/binding inputs) to /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/ and verify their SHA-256 on the remote run dir; existing deck/UEL/guard/notifications are already staged with matching digests.",
+    "step_2_verifyonly_command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath \"models\\pandey_kumar_mode1\\327_c3_b45k_riks_prep\\C3_B45K_RIKS_SOLVE_AUTHORIZATION.json\" -VerifyOnly",
+    "step_2_expected": "TECHNICAL_PREFLIGHT_PASS with active jobs count reported; zero submission; zero state change. If this fails closed, preserve unconsumed allowance and isolate exact blocker; do not bypass.",
+    "step_3_submit_command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\hpc\\Invoke-Mode1Execution.ps1 -ManifestPath \"models\\pandey_kumar_mode1\\327_c3_b45k_riks_prep\\C3_B45K_RIKS_SOLVE_AUTHORIZATION.json\"",
+    "step_3_expected": "Exactly ONE qsub via the guarded manifest command (command_sha256 0ec7a04ee740eb9d4f931afc74762e767a6a19035d41a0dcaced82a19d370471), controller reservation RES-M1C3-N2-8870D45209E6-C3_B45K_RIKS_SOLVE (if manifest unchanged), PBS job id returned; 0 retries.",
+    "step_4_post_submit": "Immediately record the authenticated PBS job receipt in project_coordination/MODE1_BATCH_SUBMISSIONS.json and HPC_JOB_LEDGER.csv via the controller; publish job id/reservation; do not resubmit; monitor/harvest after completion. Harvest attempt dir c3b45k_riks_solve_<jobid> for dat/msg/sta/odb/stdout/exec_record/uel_energy_balance.csv and evaluate Step-1 RF2 at 0.050 mm as supplementary diagnostic only.",
+    "hard_prohibitions": [
+      "No direct qsub",
+      "No repeating datacheck 1428728",
+      "No modification of deck PK_C3_B45K_RIKS.inp or UEL f42_mixed_uel.for",
+      "No threshold relaxation",
+      "No editing production controller scripts from this agent",
+      "No submission while standalone SOLVE route remains unqualified"
+    ]
+  },
+  "master_goal_status": "OPEN"
+}

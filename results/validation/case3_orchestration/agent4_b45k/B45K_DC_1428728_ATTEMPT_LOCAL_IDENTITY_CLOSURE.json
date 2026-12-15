@@ -1,0 +1,349 @@
+{
+  "record": "B45K_DC_1428728_ATTEMPT_LOCAL_IDENTITY_CLOSURE_V1",
+  "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1",
+  "agent": "AGENT_4",
+  "generated_at_utc": "2026-12-15T11:14:00Z",
+  "mode": "OFFLINE_REVERIFICATION_FROM_EXISTING_EVIDENCE (0 PBS, 0 remote queries, 0 resubmissions, read-only)",
+  "evidence_sources": {
+    "DC_ATTEMPT_LOCAL_VERIFICATION.json": {
+      "path": "results/validation/case3_reference_qualification/b45k_prep/DC_ATTEMPT_LOCAL_VERIFICATION.json",
+      "sha256": "1AF7C7F879DE983FA684C8FB389AA4A859BEA743B18FDD0896CDBBDAE850D338",
+      "bytes": 1403
+    },
+    "DC_HARVEST_RAW.json": {
+      "path": "results/validation/case3_reference_qualification/b45k_prep/DC_HARVEST_RAW.json",
+      "sha256": "461B2BE69E38BC34222C59221599019577158EE238BC7AA222B90D1DFC939C6F",
+      "bytes": 4244
+    },
+    "DC_OUTCOME.json": {
+      "path": "results/validation/case3_reference_qualification/b45k_prep/DC_OUTCOME.json",
+      "sha256": "27F3999575E618B0754D67EBD881835437B8A82C71F7E43CCAAEB8F799AF802C",
+      "bytes": 1683
+    },
+    "DC_SUBMISSION_RECEIPT.json": {
+      "path": "results/validation/case3_reference_qualification/b45k_prep/DC_SUBMISSION_RECEIPT.json",
+      "sha256": "A2BD7553AC337C1FA5EBFB20731CEBE265B4DD773895A91AEBC953792E576997",
+      "bytes": 1393
+    },
+    "B45K_STATUS_READONLY.json": {
+      "path": "results/validation/case3_orchestration/agent4_b45k/B45K_STATUS_READONLY.json",
+      "sha256": "A33C79FF9F68DA7DE6C981A1EB92835537FF830AC6D746F280A9154EA208B63C",
+      "bytes": 2513
+    },
+    "canonical_ledgers": {
+      "MODE1_EXECUTION_LEDGER.json": "FB025FF96AEAAC0D796601676AC5D19AE389592671A9B268B49F3D1C67507BF5",
+      "MODE1_BATCH_SUBMISSIONS.json": "27028C8E96E08782F49D9E520ECC50FE4E6CD4FB02253A29DC05C0A73D936042",
+      "HPC_JOB_LEDGER.csv": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "note": "current hashes at final read; see reconciliation record for prior snapshot hashes; concurrent C07 ledger append did not alter any B45K entry."
+    },
+    "reviews": {
+      "HND-C22R-C07B45K-20261215-001": "75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC",
+      "HND-C22R-C07RECON-20261215-001": "7AE57F6142734509148D4E1245BB7B1C870434EC0AB4F545DF19DC896F2F293C",
+      "HND-C22R-B45KOUT-20261215-001": "A03C67306FFE0614568B9CA1F5F6119CADDC623787FD9FED036AD1BE558017FB"
+    }
+  },
+  "job_identity": {
+    "pbs_job_id": "1428728.mmaster02",
+    "pbs_job_name_directive": "C3_B45K_RIKS_DC",
+    "scheduler_job_name": "C3_B45K_RIKS_DC",
+    "ledger_job_name": "C3_B45K_RIKS_DC_FINAL",
+    "ledger_job_name_source": "submitted PBS filename submit_C3_B45K_RIKS_DC_FINAL.pbs",
+    "submitted_pbs": "submit_C3_B45K_RIKS_DC_FINAL.pbs",
+    "submitted_pbs_sha256": "299FB71B60557518994FE6B064B76B6190C726D4FBC76379AC9918C398E3D38B",
+    "queue_requested": "entry_imfdfkmq",
+    "queue_execution": "normal_imfdfkmq",
+    "exec_host": "mnode105/0",
+    "run_count": 1,
+    "rerunable": false,
+    "attempt_id": "c3b45k_riks_dc_1428728.mmaster02",
+    "attempt_dir": "/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02",
+    "attempt_dir_observed_in_attempts_ls": true
+  },
+  "reservation_identity": {
+    "compute_attempt_reservation_id": "RES-C3B45K-RIKS-DC-B3E249",
+    "compute_attempt_reservation_source": "C3_B45K_RIKS_DC_exec_record.json matched line and DC_OUTCOME.json",
+    "controller_ledger_reservation_id": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+    "controller_ledger_reservation_source": "MODE1_EXECUTION_LEDGER.json audit SUBMISSION_RESERVED and MODE1_BATCH_SUBMISSIONS.json receipt",
+    "namespace_note": "The compute-side watchdog reservation (RES-C3B45K-RIKS-DC-B3E249) and controller ledger reservation (RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC) are distinct namespaces for the same single job; this matches the DC PBS design and is not a duplicate submission."
+  },
+  "executed_input_identity": {
+    "authorized_deck_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+    "authorized_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "staged_copies_sha256_observed": {
+      "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+      "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "source": "DC_HARVEST_RAW.json staged_sha256sum raw lines from /scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/"
+    },
+    "attempt_local_executed_hashes_declared": {
+      "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+      "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+      "expected_hashes": {
+        "inp": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+        "uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+      },
+      "match": true,
+      "source": "DC_ATTEMPT_LOCAL_VERIFICATION.json executed_hashes/expected_hashes"
+    },
+    "raw_attempt_local_sha256sum_lines_in_DC_HARVEST_RAW": false,
+    "raw_harvest_format_note": "DC_HARVEST_RAW.json is the pre-correction harvest format: it carries staged_sha256sum only; no attempt_sha256sum key exists. B45K-OUT-03 strictly calls for one bounded read-only harvest with the corrected implementation; that action cannot be performed in an offline-only task.",
+    "local_repo_copy_reverification": {
+      "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/PK_C3_B45K_RIKS.inp": {
+        "sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+        "bytes": 6176354,
+        "match": true
+      },
+      "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/f42_mixed_uel.for": {
+        "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "bytes": 29722,
+        "match": true
+      },
+      "results/validation/case3_reference_qualification/b45k_prep/PK_C3_B45K_RIKS.inp": {
+        "sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+        "bytes": 6176354,
+        "match": true
+      },
+      "results/validation/case3_reference_qualification/b45k_prep/f42_mixed_uel.for": {
+        "sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "bytes": 29722,
+        "match": true
+      },
+      "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_DC_AUTHORIZATION.json": {
+        "sha256": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+        "bytes": 2800,
+        "match_ledger_key": true
+      },
+      "results/validation/case3_reference_qualification/b45k_prep/C3_B45K_RIKS_DC_AUTHORIZATION.json": {
+        "sha256": "7FC4768112A3E2B900DF96770D475225D26B5888422024848523AAF3B022B016",
+        "bytes": 2800,
+        "match_ledger_key": true
+      },
+      "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/submit_C3_B45K_RIKS_DC_FINAL.pbs": {
+        "sha256": "299FB71B60557518994FE6B064B76B6190C726D4FBC76379AC9918C398E3D38B",
+        "bytes": 2494,
+        "match_ledger_file_hashes": true
+      },
+      "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/job_notifications.sh": {
+        "sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+        "bytes": 11258,
+        "match_ledger_file_hashes": true
+      },
+      "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/n2_execution_guard.py": {
+        "sha256": "E862C18E74D816D5723DEA2FD513F39A072C88DF6774E3A85BBA3B507E4BDE21",
+        "bytes": 30305,
+        "match_ledger_file_hashes": true
+      },
+      "note_earlier_pbs_copy": "submit_C3_B45K_RIKS_DC.pbs (2782471A...) is the earlier non-FINAL prep copy; DC_SUBMISSION_RECEIPT.json and MODE1_EXECUTION_LEDGER.json pin the executed FINAL PBS 299FB71B.... The execution is consistent with the FINAL; the preparation-record single-PBS pin discrepancy (HARVEST_SCRIPT_AUDIT G7) remains a documentation note only."
+    }
+  },
+  "artifact_evidence": {
+    "attempt_ls_entries": [
+      "C3_B45K_RIKS_DC.023 (9432 B)",
+      "C3_B45K_RIKS_DC.cax (2628 B)",
+      "C3_B45K_RIKS_DC.com (2964 B)",
+      "C3_B45K_RIKS_DC.dat (12814 B)",
+      "C3_B45K_RIKS_DC.mdl (32508036 B)",
+      "C3_B45K_RIKS_DC.msg (1423 B)",
+      "C3_B45K_RIKS_DC.odb (24625492 B)",
+      "C3_B45K_RIKS_DC.prt (2670 B)",
+      "C3_B45K_RIKS_DC.res (1835008 B)",
+      "C3_B45K_RIKS_DC.sim (1582605 B)",
+      "C3_B45K_RIKS_DC.stt (198497604 B)",
+      "C3_B45K_RIKS_DC_exec_record.json (657 B)",
+      "C3_B45K_RIKS_DC_stdout.log (2694 B)",
+      "PK_C3_B45K_RIKS.inp (6176354 B)",
+      "f42_mixed_uel.for (29722 B)",
+      "uel_energy_balance.csv (78 B)"
+    ],
+    "no_sta_in_attempt_dir": "Datacheck produced zero accepted mechanical increments; no .sta is listed. Consistent with datacheck-only outcome.",
+    "artifacts": {
+      "C3_B45K_RIKS_DC.dat": {
+        "present": true,
+        "size_bytes": 12814,
+        "chars_in_harvest": 12814,
+        "sha256": null,
+        "sha256_recorded_in_existing_evidence": false,
+        "local_raw_bytes_available": false,
+        "content_evidence": {
+          "ANALYSIS_DATACHECK_COMPLETE_lines": 1,
+          "STATIC_RIKS_lines": 2,
+          "ELEMENT_OUTPUT_unsupported_warnings": 8,
+          "NLGEOM_warning": 1,
+          "error_lines": 0,
+          "error_count_terms_positive": 0
+        }
+      },
+      "C3_B45K_RIKS_DC.msg": {
+        "present": true,
+        "size_bytes": 1423,
+        "chars_in_harvest": 1423,
+        "sha256": null,
+        "sha256_recorded_in_existing_evidence": false,
+        "local_raw_bytes_available": false,
+        "content_evidence": {
+          "matched_lines": 0,
+          "error_lines": 0
+        }
+      },
+      "C3_B45K_RIKS_DC_stdout.log": {
+        "present": true,
+        "size_bytes": 2694,
+        "chars_in_harvest": 2694,
+        "sha256": null,
+        "sha256_recorded_in_existing_evidence": false,
+        "local_raw_bytes_available": false,
+        "content_evidence": {
+          "matched_lines": [
+            "# Cmd: ['abaqus', 'job=C3_B45K_RIKS_DC', 'input=PK_C3_B45K_RIKS.inp', 'user=f42_mixed_uel.for', 'cpus=1', 'memory=16 gb', 'datacheck', 'interactive']",
+            "Abaqus JOB C3_B45K_RIKS_DC",
+            "Abaqus JOB C3_B45K_RIKS_DC COMPLETED"
+          ],
+          "exact_completion_banner": "Abaqus JOB C3_B45K_RIKS_DC COMPLETED"
+        }
+      },
+      "C3_B45K_RIKS_DC_exec_record.json": {
+        "present": true,
+        "size_bytes": 657,
+        "chars_in_harvest": 657,
+        "sha256": null,
+        "sha256_recorded_in_existing_evidence": false,
+        "local_raw_bytes_available": false,
+        "content_evidence": {
+          "matched_lines": [
+            "\"reservation_id\": \"RES-C3B45K-RIKS-DC-B3E249\",",
+            "\"stdout_log_path\": \"/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1/attempts/c3b45k_riks_dc_1428728.mmaster02/C3_B45K_RIKS_DC_stdout.log\","
+          ],
+          "returncode_fields_recorded_in_existing_evidence": false,
+          "completion_corroboration": "qstat job_state=F Exit_status=0 plus exact Abaqus COMPLETED banner"
+        }
+      },
+      "uel_energy_balance.csv": {
+        "present": true,
+        "size_bytes": 78,
+        "sha256": null,
+        "sha256_recorded_in_existing_evidence": false,
+        "local_raw_bytes_available": false,
+        "content_evidence": "Listed in attempt_ls only; no content, line count or digest in existing local evidence."
+      },
+      "PK_C3_B45K_RIKS.inp_attempt_copy": {
+        "present": true,
+        "size_bytes": 6176354,
+        "sha256_declared": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+        "sha256_recorded_in_verification_json": true,
+        "raw_attempt_sha256sum_line_in_harvest": false
+      },
+      "f42_mixed_uel.for_attempt_copy": {
+        "present": true,
+        "size_bytes": 29722,
+        "sha256_declared": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+        "sha256_recorded_in_verification_json": true,
+        "raw_attempt_sha256sum_line_in_harvest": false
+      }
+    },
+    "content_sha256_gap_summary": "Existing local evidence records NO SHA-256 for C3_B45K_RIKS_DC.dat, .msg, _stdout.log, _exec_record.json or uel_energy_balance.csv; only sizes, character counts and matched lines are available. These digests require the one bounded read-only harvest of the existing attempt directory (no datacheck resubmission)."
+  },
+  "banners_and_verdict": {
+    "analysis_datacheck_complete": true,
+    "abq_job_completed_exact_job_name": true,
+    "job_state_F": true,
+    "exit_status_0": true,
+    "zero_error_lines": true,
+    "riks_step2_accepted": true,
+    "zero_accepted_mechanical_increments_no_forward_analysis": true,
+    "datacheck_consumed_once": true,
+    "datacheck_repeated": false,
+    "verdict": "DATACHECK_PASS (input-processing only, NOT a solve)"
+  },
+  "scheduler_consistency_with_B45K_STATUS_READONLY": {
+    "pinned_status_record": "results/validation/case3_orchestration/agent4_b45k/B45K_STATUS_READONLY.json",
+    "pinned_status_record_sha256": "A33C79FF9F68DA7DE6C981A1EB92835537FF830AC6D746F280A9154EA208B63C",
+    "observed_at_in_status_record": "2026-12-15T08:43:48+01:00",
+    "field_comparison": {
+      "job_id": {
+        "status_record": "1428728.mmaster02",
+        "harvest/ledger": "1428728.mmaster02",
+        "match": true
+      },
+      "job_state": {
+        "status_record": "F",
+        "qstat_excerpt": "F",
+        "match": true
+      },
+      "exit_status": {
+        "status_record": 0,
+        "qstat_excerpt": 0,
+        "match": true
+      },
+      "resources_used.walltime": {
+        "status_record": "00:00:23",
+        "qstat_excerpt": "00:00:23",
+        "match": true
+      },
+      "resources_used.cput": {
+        "status_record": "00:00:15",
+        "qstat_excerpt": "00:00:15",
+        "match": true
+      },
+      "resources_used.cpupercent": {
+        "status_record": 62,
+        "qstat_excerpt": 62,
+        "match": true
+      },
+      "resources_used.mem": {
+        "status_record": "779812kb",
+        "qstat_excerpt": "779812kb",
+        "match": true
+      },
+      "resources_used.ncpus": {
+        "status_record": 1,
+        "qstat_excerpt": 1,
+        "match": true
+      },
+      "resources_used.vmem": {
+        "status_record": "186260kb",
+        "qstat_excerpt": "186260kb",
+        "match": true
+      },
+      "run_count": {
+        "status_record": 1,
+        "ledger": 1,
+        "match": true
+      },
+      "rerunable": {
+        "status_record": false,
+        "repeat_forbidden": true,
+        "match": true
+      },
+      "submitted_pbs": {
+        "status_record": "submit_C3_B45K_RIKS_DC_FINAL.pbs",
+        "ledger_file_hashes": "submit_C3_B45K_RIKS_DC_FINAL.pbs",
+        "match": true
+      }
+    },
+    "status_caution_supersession": "B45K_STATUS_READONLY.json interpretation_caution states the attempt artifacts had not been harvested / no fixtures existed locally at the time of that snapshot. A later harvest record (DC_HARVEST_RAW.json, attempt timestamps Dec 15 01:19) and DC_ATTEMPT_LOCAL_VERIFICATION.json now exist and agree with the scheduler snapshot. There is no contradiction: the status warning reflected an earlier read-only snapshot; raw artifact bytes still are not stored locally (only excerpts/sizes/verification JSON).",
+    "overall_consistency": "CONSISTENT"
+  },
+  "closure_verdict": "ATTEMPT_LOCAL_IDENTITY_CONSISTENT_FOR_DECK_UEL_JOB_RESERVATION_BANNERS_AND_ATTEMPT_DIR; ARTIFACT_CONTENT_SHA256_AND_RAW_ATTEMPT_HASH_LINES_NOT_AVAILABLE_LOCALLY",
+  "open_items": [
+    {
+      "id": "B45K-OUT-03-RAW-ATTEMPT-HASHES",
+      "status": "OPEN_OFFLINE",
+      "description": "DC_HARVEST_RAW.json is pre-correction format (staged_sha256sum only); raw attempt-local sha256sum output lines for PK_C3_B45K_RIKS.inp/f42_mixed_uel.for are not present. DC_ATTEMPT_LOCAL_VERIFICATION.json declares match=true with exact digests.",
+      "resolution": "One bounded read-only guarded harvest of existing /scratchtemp/.../attempts/c3b45k_riks_dc_1428728.mmaster02 using the committed corrected harvest_datacheck.py (no resubmission; 0 PBS), OR explicit acceptance of DC_ATTEMPT_LOCAL_VERIFICATION.json as the authenticated attempt-local comparison record."
+    },
+    {
+      "id": "B45K-OUT-03-ARTIFACT-SHA256",
+      "status": "OPEN_OFFLINE",
+      "description": "No SHA-256 recorded for C3_B45K_RIKS_DC.dat, .msg, _stdout.log, _exec_record.json, or uel_energy_balance.csv (energy). Only sizes/chars/matched lines exist.",
+      "resolution": "Same bounded read-only harvest: sha256sum the five existing attempt files; do not rerun the datacheck."
+    },
+    {
+      "id": "EXEC-RECORD-FIELDS",
+      "status": "LIMITATION",
+      "description": "Returncode/solver_process_exited/timed_out_reason values from C3_B45K_RIKS_DC_exec_record.json are not in the stored matched_lines; completion is corroborated by qstat F/0 and exact Abaqus banner.",
+      "resolution": "Would be captured by the same read-only cat/harvest of the exec_record."
+    }
+  ],
+  "pbs_queries_by_this_operation": 0,
+  "pbs_submissions_by_this_operation": 0,
+  "never_resubmit_1428728": true
+}

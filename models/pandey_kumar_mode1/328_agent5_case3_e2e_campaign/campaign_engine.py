@@ -1,6 +1,7 @@
-"""Agent 5 v2: integrated end-to-end Method C Case 3 campaign engine (fail-closed).
+"""Agent 5 v2/v3: integrated end-to-end Method C Case 3 campaign engine (fail-closed).
 
-Addresses independent review findings A5-02..A5-11 (HND-C22R-A5E2E-20261214-001):
+Addresses independent review findings A5-02..A5-11 (HND-C22R-A5E2E-20261214-001)
+and ORCH42-09 (HND-C22R-C07RECON-20261215-001):
  A5-02 exact budget enforcement from the ledger (per-kind and total, checked before every submission)
  A5-03 concrete guarded execution adapter (Invoke-Mode1Execution.ps1 is the sole live route; offline interceptor for tests)
  A5-04 fail-closed scientific gates (missing/malformed/non-finite => reject)
@@ -10,16 +11,28 @@ Addresses independent review findings A5-02..A5-11 (HND-C22R-A5E2E-20261214-001)
  A5-08 registered severance (RF ratio AND connectivity) + explicit terminal identity (no silent donor fallback)
  A5-09 immutable executable envelope (flat, hash-bound, per-job + overall time limits)
  A5-10 behavioral tests (see test_campaign_orchestrator_offline.py)
+ ORCH42-09 explicit PHASE-BASED job accounting per adaptive cycle:
+   - separate hold-only + authenticated-restart-forward route is the admissible default
+     (at least 2 numerical SOLVE launches per cycle + any explicitly required datachecks);
+   - combined-deck single-solve is admissible ONLY with an explicit qualified
+     hold-before-Step-2 enforcement predicate;
+   - every SOLVE launch carries fail-closed preconditions: exact Decision A identity,
+     authenticated external-predecessor binding and (for forward/combined phases)
+     hold acceptance evidence;
+   - the fixed "2 submissions per cycle" assumption is removed: envelope caps are
+     validated against the derived required-jobs plan.
 
 Stdlib only. Reuses hpc_controller.Case3SequentialCampaignController and the
 qualified entrypoint by injection; does not rewrite qualified components.
 """
 from __future__ import division, print_function
 
+import calendar
 import hashlib
 import json
 import math
 import os
+import re
 import time
 
 # ---- states ----
@@ -33,7 +46,168 @@ REQUIRED_ENVELOPE_FIELDS = (
     "overall_campaign_walltime_hours", "hold_force_rel_pct_max", "severance_rf_ratio",
     "residual_mech_kN", "residual_stationarity_kNmm", "residual_projection_kNmm",
     "mpc_kinematic_error_mm", "damage_feasibility_tol", "no_healing_max",
+    "hold_architecture", "hold_datacheck_required", "forward_restart_datacheck_required",
+    "max_hold_solves", "frozen_uel_sha256",
 )
+
+# ---- ORCH42-09 phase-based job accounting model ----
+HOLD_ARCH_SEPARATE = "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1"
+HOLD_ARCH_COMBINED = "COMBINED_DECK_SINGLE_SOLVE"
+HOLD_ARCHITECTURES = (HOLD_ARCH_SEPARATE, HOLD_ARCH_COMBINED)
+
+PHASE_HOLD = "HOLD"
+PHASE_FORWARD = "FORWARD"
+PHASE_COMBINED = "COMBINED"
+SOLVE_PHASES = (PHASE_HOLD, PHASE_FORWARD, PHASE_COMBINED)
+
+QUALIFIED_STANDALONE_SOLVE_ADAPTER = "mode1-qualified-batch-v2"
+FROZEN_UEL_SHA256 = "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+
+# Slot names inside one adaptive cycle. Each slot is exactly one PBS job.
+SLOT_HOLD_DC = "HOLD_DC"
+SLOT_HOLD_SOLVE = "HOLD_SOLVE"
+SLOT_FORWARD_DC = "FORWARD_DC"
+SLOT_FORWARD_SOLVE = "FORWARD_SOLVE"
+SLOT_COMBINED_DC = "COMBINED_DC"
+SLOT_COMBINED_SOLVE = "COMBINED_SOLVE"
+
+_SHA_RE = re.compile(r"^[0-9A-F]{64}$")
+
+
+def _validated_sha(value, name):
+    """Authenticated hash evidence: exactly 64 hex digits and not a placeholder."""
+    if not isinstance(value, str) or not _SHA_RE.match(value.upper()):
+        raise ValueError("HASH_MALFORMED_OR_MISSING: %s=%r" % (name, value))
+    if len(set(value.upper())) <= 1:
+        raise ValueError("HASH_PLACEHOLDER: %s" % name)
+    return value.upper()
+
+
+def _require_bool(v, name):
+    if not isinstance(v, bool):
+        raise ValueError("BOOLEAN_REQUIREMENT_UNSPECIFIED: %s must be a JSON boolean" % name)
+    return v
+
+
+def combined_hold_enforcement_qualified(predicate):
+    """ORCH42-09 / clarification 2: a combined deck is admissible ONLY with an explicit,
+    already-qualified mechanism that ENFORCES hold acceptance before Step-2 begins.
+
+    A retrospective post-run audit is not sufficient, so the predicate must name the
+    enforcement mechanism, the qualification authority and an authenticated evidence hash.
+    Returns (ok, reason).
+    """
+    if not isinstance(predicate, dict):
+        return False, "missing combined_hold_enforcement predicate"
+    if predicate.get("qualified") is not True:
+        return False, "combined_hold_enforcement.qualified is not True"
+    if predicate.get("enforces_hold_acceptance_before_step2") is not True:
+        return False, "predicate does not assert enforcement before Step-2 advancement"
+    for key in ("mechanism_id", "qualified_by"):
+        v = predicate.get(key)
+        if not isinstance(v, str) or not v.strip():
+            return False, "predicate missing %s" % key
+    try:
+        _validated_sha(predicate.get("evidence_sha256"), "evidence_sha256")
+    except ValueError as exc:
+        return False, str(exc)
+    return True, "ok"
+
+
+def derive_cycle_job_plan(architecture, hold_datacheck_required, forward_restart_datacheck_required,
+                          combined_hold_enforcement=None):
+    """Derive the explicit ordered PBS job slots for ONE adaptive cycle (ORCH42-09).
+
+    No fixed "2 jobs per cycle" assumption: the plan is a pure function of the
+    admissible architecture and the explicitly declared datacheck requirements.
+
+    Separate hold + authenticated restart (preferred route C07_SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1):
+      HOLD_DC? -> HOLD_SOLVE -> FORWARD_DC? -> FORWARD_SOLVE
+      At least TWO numerical SOLVE launches are required in every cycle.
+
+    Combined-deck:
+      COMBINED_DC? -> COMBINED_SOLVE
+      Permitted only when an explicit qualified pre-Step-2 hold-enforcement predicate
+      is supplied (otherwise fail-closed).
+    """
+    if architecture not in HOLD_ARCHITECTURES:
+        raise ValueError("HOLD_ARCHITECTURE_UNREGISTERED: %r" % (architecture,))
+    _require_bool(hold_datacheck_required, "hold_datacheck_required")
+    _require_bool(forward_restart_datacheck_required, "forward_restart_datacheck_required")
+
+    jobs = []
+    if architecture == HOLD_ARCH_SEPARATE:
+        if hold_datacheck_required:
+            jobs.append({"slot": SLOT_HOLD_DC, "kind": "DATACHECK", "phase": PHASE_HOLD,
+                         "predecessor_slot": None, "requires_hold_acceptance": False})
+        jobs.append({"slot": SLOT_HOLD_SOLVE, "kind": "SOLVE", "phase": PHASE_HOLD,
+                     "predecessor_slot": SLOT_HOLD_DC if hold_datacheck_required else None,
+                     "requires_hold_acceptance": False})
+        if forward_restart_datacheck_required:
+            jobs.append({"slot": SLOT_FORWARD_DC, "kind": "DATACHECK", "phase": PHASE_FORWARD,
+                         "predecessor_slot": SLOT_HOLD_SOLVE, "requires_hold_acceptance": True})
+        jobs.append({"slot": SLOT_FORWARD_SOLVE, "kind": "SOLVE", "phase": PHASE_FORWARD,
+                     "predecessor_slot": SLOT_FORWARD_DC if forward_restart_datacheck_required else SLOT_HOLD_SOLVE,
+                     "requires_hold_acceptance": True})
+    else:
+        ok, why = combined_hold_enforcement_qualified(combined_hold_enforcement)
+        if not ok:
+            raise ValueError("COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED: %s" % why)
+        if hold_datacheck_required:
+            jobs.append({"slot": SLOT_COMBINED_DC, "kind": "DATACHECK", "phase": PHASE_COMBINED,
+                         "predecessor_slot": None, "requires_hold_acceptance": False})
+        jobs.append({"slot": SLOT_COMBINED_SOLVE, "kind": "SOLVE", "phase": PHASE_COMBINED,
+                     "predecessor_slot": SLOT_COMBINED_DC if hold_datacheck_required else None,
+                     "requires_hold_acceptance": False, "requires_combined_enforcement": True})
+
+    solve_jobs = [j for j in jobs if j["kind"] == "SOLVE"]
+    dc_jobs = [j for j in jobs if j["kind"] == "DATACHECK"]
+    return {
+        "architecture": architecture,
+        "jobs": jobs,
+        "required_solve_launches": len(solve_jobs),
+        "required_hold_solves": len([j for j in solve_jobs if j["phase"] == PHASE_HOLD]),
+        "required_forward_solves": len([j for j in solve_jobs if j["phase"] in (PHASE_FORWARD, PHASE_COMBINED)]),
+        "required_datachecks": len(dc_jobs),
+        "required_total_jobs": len(jobs),
+        "minimum_solve_launches": 2 if architecture == HOLD_ARCH_SEPARATE else 1,
+    }
+
+
+def derive_campaign_accounting(max_cycles, architecture, hold_datacheck_required,
+                               forward_restart_datacheck_required, combined_hold_enforcement=None,
+                               initial_jobs=None):
+    """Derived finite campaign job accounting. THIS NEVER AUTHORIZES ANY PBS."""
+    _finite_nonneg_int(max_cycles, "max_cycles")
+    if max_cycles <= 0:
+        raise ValueError("ACCOUNTING_REQUIRES_AT_LEAST_ONE_CYCLE")
+    plan = derive_cycle_job_plan(architecture, hold_datacheck_required,
+                                 forward_restart_datacheck_required, combined_hold_enforcement)
+    init = {"datachecks": 0, "hold_solves": 0, "forward_solves": 0}
+    if initial_jobs is not None:
+        if not isinstance(initial_jobs, dict):
+            raise ValueError("INITIAL_JOBS_MUST_BE_DICT")
+        for k in init:
+            v = initial_jobs.get(k, 0)
+            _finite_nonneg_int(v, "initial_jobs.%s" % k)
+            init[k] = v
+    dcs = plan["required_datachecks"] * max_cycles + init["datachecks"]
+    holds = plan["required_hold_solves"] * max_cycles + init["hold_solves"]
+    fwds = plan["required_forward_solves"] * max_cycles + init["forward_solves"]
+    return {
+        "architecture": architecture,
+        "cycles": max_cycles,
+        "per_cycle": plan,
+        "initial_jobs": dict(init),
+        "derived_required_jobs": {
+            "datachecks": dcs,
+            "hold_solves": holds,
+            "forward_solves": fwds,
+            "total_pbs": dcs + holds + fwds,
+        },
+        "authorization": "NOT_AN_AUTHORIZATION: accounting derivation only; consumes 0 PBS",
+        "authorized_pbs": 0,
+    }
 
 
 def _finite_nonneg_int(v, name):
@@ -60,14 +234,47 @@ class CampaignEnvelope(object):
         for f in REQUIRED_ENVELOPE_FIELDS:
             if f not in spec:
                 raise ValueError("ENVELOPE_FIELD_MISSING: %s" % f)
-        for f in ("max_cycles", "max_datachecks", "max_forward_solves", "max_total_pbs", "per_job_cpus", "per_job_memory_gb"):
+        for f in ("max_cycles", "max_datachecks", "max_forward_solves", "max_hold_solves",
+                  "max_total_pbs", "per_job_cpus", "per_job_memory_gb"):
             _finite_nonneg_int(spec[f], f)
         if spec["per_job_cpus"] != 1:
             raise ValueError("UEL_SERIAL_ONLY: per_job_cpus must be 1 (frozen CE8D5EDC single-rank)")
         if spec["max_total_pbs"] <= 0 or spec["max_cycles"] <= 0:
             raise ValueError("ENVELOPE_MUST_AUTHORIZE_AT_LEAST_ONE_BOUNDED_JOB")
-        if spec["max_total_pbs"] < spec["max_datachecks"] + spec["max_forward_solves"]:
-            raise ValueError("ENVELOPE_INCONSISTENT: max_total_pbs < datachecks + solves")
+        if spec["hold_architecture"] not in HOLD_ARCHITECTURES:
+            raise ValueError("ENVELOPE_HOLD_ARCHITECTURE_UNREGISTERED: %r" % (spec["hold_architecture"],))
+        _require_bool(spec["hold_datacheck_required"], "hold_datacheck_required")
+        _require_bool(spec["forward_restart_datacheck_required"], "forward_restart_datacheck_required")
+        try:
+            frozen_uel = _validated_sha(spec["frozen_uel_sha256"], "frozen_uel_sha256")
+        except ValueError as exc:
+            raise ValueError("ENVELOPE_FROZEN_UEL_IDENTITY_INVALID: %s" % exc)
+        if frozen_uel != FROZEN_UEL_SHA256:
+            raise ValueError("ENVELOPE_FROZEN_UEL_IDENTITY_MISMATCH: only CE8D5EDC is qualified")
+        if spec["hold_architecture"] == HOLD_ARCH_COMBINED:
+            ok, why = combined_hold_enforcement_qualified(spec.get("combined_hold_enforcement"))
+            if not ok:
+                raise ValueError("ENVELOPE_COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED: %s" % why)
+            if spec["max_hold_solves"] != 0:
+                raise ValueError("ENVELOPE_COMBINED_MUST_NOT_ALLOCATE_HOLD_ONLY_SOLVES")
+        # ORCH42-09: replace the fixed "datachecks + forward solves" check with the
+        # derived required-jobs plan for the declared hold/forward architecture.
+        plan = derive_cycle_job_plan(
+            spec["hold_architecture"], spec["hold_datacheck_required"],
+            spec["forward_restart_datacheck_required"], spec.get("combined_hold_enforcement"))
+        cycles = spec["max_cycles"]
+        min_dc = plan["required_datachecks"] * cycles
+        min_hold = plan["required_hold_solves"] * cycles
+        min_fwd = plan["required_forward_solves"] * cycles
+        if spec["max_datachecks"] < min_dc:
+            raise ValueError("ENVELOPE_INSUFFICIENT_DATACHECKS_FOR_DERIVED_JOBS: %d < %d" % (spec["max_datachecks"], min_dc))
+        if spec["max_hold_solves"] < min_hold:
+            raise ValueError("ENVELOPE_INSUFFICIENT_HOLD_SOLVES_FOR_DERIVED_JOBS: %d < %d" % (spec["max_hold_solves"], min_hold))
+        if spec["max_forward_solves"] < min_fwd:
+            raise ValueError("ENVELOPE_INSUFFICIENT_FORWARD_SOLVES_FOR_DERIVED_JOBS: %d < %d" % (spec["max_forward_solves"], min_fwd))
+        if spec["max_total_pbs"] < min_dc + min_hold + min_fwd:
+            raise ValueError("ENVELOPE_INSUFFICIENT_TOTAL_FOR_DERIVED_JOBS: %d < %d" % (
+                spec["max_total_pbs"], min_dc + min_hold + min_fwd))
         for f in ("per_job_walltime_hours", "overall_campaign_walltime_hours", "hold_force_rel_pct_max",
                   "severance_rf_ratio", "residual_mech_kN", "residual_stationarity_kNmm",
                   "residual_projection_kNmm", "mpc_kinematic_error_mm", "damage_feasibility_tol"):
@@ -78,9 +285,34 @@ class CampaignEnvelope(object):
             raise ValueError("ENVELOPE_FIELD_INVALID: no_healing_max must be negative")
         if not isinstance(spec["authorization_sha256"], str) or len(spec["authorization_sha256"]) != 64:
             raise ValueError("ENVELOPE_AUTHORIZATION_BINDING_REQUIRED")
+        if not re.match(r"^[0-9a-fA-F]{64}$", spec["authorization_sha256"]):
+            raise ValueError("ENVELOPE_AUTHORIZATION_BINDING_MALFORMED")
         self._spec = dict(spec)
         self._digest = hashlib.sha256(json.dumps(self._spec, sort_keys=True).encode()).hexdigest().upper()
         self.campaign_id = spec["campaign_id"]
+
+    def require_live_authorization(self):
+        """A5-V2-12: a placeholder (all-zero / single repeated nibble) authorization is never live-usable."""
+        a = str(self._spec["authorization_sha256"]).upper()
+        if len(set(a)) <= 1:
+            raise ValueError("ENVELOPE_AUTHORIZATION_PLACEHOLDER: offline proposal is not an authorization")
+        return a
+
+    def cycle_job_plan(self):
+        """ORCH42-09 derived per-cycle job plan for this envelope's declared architecture."""
+        return derive_cycle_job_plan(
+            self._spec["hold_architecture"], self._spec["hold_datacheck_required"],
+            self._spec["forward_restart_datacheck_required"], self._spec.get("combined_hold_enforcement"))
+
+    def required_jobs(self, initial_jobs=None):
+        """Derived finite required-jobs accounting for max_cycles (never an authorization)."""
+        return derive_campaign_accounting(
+            self._spec["max_cycles"], self._spec["hold_architecture"],
+            self._spec["hold_datacheck_required"], self._spec["forward_restart_datacheck_required"],
+            self._spec.get("combined_hold_enforcement"), initial_jobs=initial_jobs)
+
+    def get(self, k, default=None):
+        return self._spec.get(k, default)
 
     def __getitem__(self, k):
         return self._spec[k]
@@ -104,7 +336,10 @@ class CampaignLedger(object):
     """Append-only, fsync'd, single-writer ledger. Enforces unique transitions."""
 
     _ALLOWED = {("RESERVED", "SUBMITTED"), ("RESERVED", "ABANDONED"), ("SUBMITTED", "RUNNING"),
-                ("SUBMITTED", "COMPLETED"), ("RUNNING", "COMPLETED"), ("COMPLETED", "HARVESTED")}
+                ("SUBMITTED", "COMPLETED"), ("RUNNING", "COMPLETED"), ("COMPLETED", "HARVESTED"),
+                # A5-V2-08: an ambiguous (ABANDONED) reservation may only be reconciled forward to
+                # the authenticated existing job; it is never released back to a fresh submission.
+                ("ABANDONED", "SUBMITTED")}
 
     def __init__(self, path):
         self.path = path
@@ -243,6 +478,7 @@ class CampaignCheckpoint(object):
         self.root = root
         self.state_path = os.path.join(root, "CAMPAIGN_STATE.json")
         self.accepted_path = os.path.join(root, "ACCEPTED_DONOR.json")
+        self.promote_path = os.path.join(root, "PROMOTED_CYCLE.json")
 
     @staticmethod
     def _atomic(path, obj):
@@ -270,17 +506,71 @@ class CampaignCheckpoint(object):
         self._atomic(os.path.join(self.root, "CYCLE_%02d_REJECTED.json" % cyc),
                      {"cycle": cyc, "record": rec, "reason": reason})
 
-    def accept(self, cyc, rec):
-        # only called after ALL gates pass; atomic promotion
-        self._atomic(self.accepted_path, {"cycle": cyc, "record": rec,
-                                          "terminal_inp": rec["terminal_inp"], "terminal_npz": rec["terminal_npz"],
-                                          "inp_sha256": rec["terminal_inp_sha256"], "npz_sha256": rec["terminal_npz_sha256"]})
+    def accept(self, cyc, rec, state=None):
+        # only called after ALL gates pass; single atomic record containing BOTH the accepted
+        # donor bundle and the campaign state (A5-V2-10: no window where one is ahead of the other)
+        obj = {"cycle": cyc,
+               "donor": {"inp": rec["terminal_inp"], "npz": rec["terminal_npz"],
+                         "inp_sha256": rec["terminal_inp_sha256"], "npz_sha256": rec["terminal_npz_sha256"]},
+               "record": rec}
+        if state is not None:
+            obj["campaign_state"] = state
+        self._atomic(self.accepted_path, obj)
+
+    def promote(self, cyc, rec, state):
+        """A5-V2-10: ONE atomic write carrying accepted donor + campaign state, then a promoting
+        marker so a torn promotion is detectable and reconcilable on restart.
+
+        The marker names the exact cycle being promoted; it is cleared only after the atomic
+        promotion. A marker still present at startup means the previous invocation died inside
+        the promotion window and reconcile_promotion() decides deterministically.
+        """
+        marker = {"cycle": int(cyc), "state_cycle": int(state.get("cycle", -1)),
+                  "donor_inp_sha256": rec.get("terminal_inp_sha256"),
+                  "donor_npz_sha256": rec.get("terminal_npz_sha256")}
+        self._atomic(self.promote_path, marker)
+        self.accept(cyc, rec, state=state)
+        self._atomic(self.state_path, state)
+        try:
+            os.remove(self.promote_path)
+        except OSError:
+            pass
 
     def accepted(self):
         if not os.path.isfile(self.accepted_path):
             return None
         with open(self.accepted_path, "r", encoding="utf-8") as f:
             return json.load(f)
+
+    def reconcile_promotion(self):
+        """Deterministic recovery after a torn promotion (A5-V2-10).
+
+        Returns (state, action). If the promotion marker survives, the accepted pointer is the
+        authority: it is either already the promoted cycle (finish by adopting the embedded
+        campaign state) or not (the promotion never landed; drop the marker and keep the old
+        state). No cycle is ever re-executed and no accepted pointer is ever rolled back.
+        """
+        st = self.load_state()
+        if not os.path.isfile(self.promote_path):
+            return st, "NO_PENDING_PROMOTION"
+        with open(self.promote_path, "r", encoding="utf-8") as f:
+            marker = json.load(f)
+        acc = self.accepted()
+        if acc is not None and int(acc.get("cycle", -1)) == int(marker.get("cycle", -2)):
+            embedded = acc.get("campaign_state")
+            if embedded is not None and st is not None and int(st.get("cycle", -1)) < int(embedded.get("cycle", -1)):
+                self._atomic(self.state_path, embedded)
+                st = embedded
+            try:
+                os.remove(self.promote_path)
+            except OSError:
+                pass
+            return st, "PROMOTION_COMPLETED_FROM_ACCEPTED"
+        try:
+            os.remove(self.promote_path)
+        except OSError:
+            pass
+        return st, "PROMOTION_NEVER_LANDED"
 
 
 # ---- fail-closed scientific gates (A5-04, A5-08) ----
@@ -303,6 +593,157 @@ def _bool_true(rec, key):
     return True
 
 
+def _authenticated_sha(rec, key):
+    """A5-V2-05: a hash is evidence only if it is 64 hex digits and not a placeholder."""
+    v = rec.get(key)
+    if not isinstance(v, str) or not _SHA_RE.match(v.upper()):
+        raise ValueError("TERMINAL_HASH_MALFORMED_OR_MISSING: %s=%r" % (key, v))
+    if len(set(v.upper())) <= 1:
+        raise ValueError("TERMINAL_HASH_PLACEHOLDER: %s" % key)
+    return v.upper()
+
+
+# A5-V2-04 / ORCH42-09: gates mandatory for every record of the registered controller phase.
+# HOLD now requires the full registered hold-acceptance evidence set; FORWARD requires
+# authenticated prior hold acceptance; COMBINED requires the qualified enforcement predicate.
+PHASE_GATES = {
+    "DC": ("datacheck_passed",),
+    "HOLD": ("hold_converged", "hold_load_matched", "hold_displacement_matches_registered",
+             "hold_history_admissible", "hold_bounds_mapping_ok"),
+    "FORWARD": ("forward_advanced", "terminal_frame_current", "hold_accepted"),
+    "COMBINED": ("forward_advanced", "terminal_frame_current",
+                 "combined_hold_enforcement_verified"),
+}
+
+HOLD_STATE_HASH_FIELDS = ("hold_donor_state_sha256", "hold_receiver_state_sha256", "hold_evidence_sha256")
+EXTERNAL_PREDECESSOR_STR_FIELDS = ("adapter", "pbs_job_id", "reservation", "executed_manifest",
+                                   "compliance_classification")
+
+
+def _check_external_predecessor(ep, env, issues):
+    """Fail-closed validation of the authenticated external-predecessor contract (clarification 1)."""
+    def add(detail):
+        issues.append({"category": "EXTERNAL_PREDECESSOR_BINDING_MISSING", "detail": detail})
+    if not isinstance(ep, dict):
+        add("external_predecessor binding missing")
+        return
+    for k in EXTERNAL_PREDECESSOR_STR_FIELDS:
+        v = ep.get(k)
+        if not isinstance(v, str) or not v.strip() or v.strip().upper() == "UNKNOWN":
+            add("external_predecessor.%s missing or UNKNOWN" % k)
+    if ep.get("adapter") != QUALIFIED_STANDALONE_SOLVE_ADAPTER:
+        add("external_predecessor.adapter must be %s" % QUALIFIED_STANDALONE_SOLVE_ADAPTER)
+    if ep.get("job_count") != 1:
+        add("external_predecessor.job_count must be 1 (standalone SOLVE)")
+    if ep.get("job_kind") != "SOLVE":
+        add("external_predecessor.job_kind must be SOLVE")
+    if ep.get("depends_on") != []:
+        add("external_predecessor.depends_on must be [] (external predecessor, not a dummy bootstrap)")
+    if ep.get("external_predecessor_required") is not True:
+        add("external_predecessor.external_predecessor_required must be true")
+    for key in ("receipt_sha256", "input_sha256", "uel_sha256"):
+        try:
+            _validated_sha(ep.get(key), key)
+        except ValueError as exc:
+            add("external_predecessor.%s" % exc)
+    try:
+        if str(ep.get("uel_sha256", "")).upper() != str(env["frozen_uel_sha256"]).upper():
+            add("external_predecessor.uel_sha256 does not match frozen CE8D5EDC identity")
+    except Exception:
+        add("envelope frozen_uel_sha256 unavailable for predecessor binding")
+    if type(ep.get("max_submissions")) is not int or ep.get("max_submissions") != 1:
+        add("external_predecessor.max_submissions must be integer 1")
+    if ep.get("retry") is not False:
+        add("external_predecessor.retry must be false (no automatic retries)")
+
+
+def evaluate_solve_preconditions(preconditions, env, phase):
+    """ORCH42-09 fail-closed preconditions for ANY numerical SOLVE launch.
+
+    Every SOLVE requires:
+      * exact Decision A identity matching the envelope authorization_sha256 (live, non-placeholder);
+      * an authenticated standalone external-predecessor binding (clarification 1 contract);
+      * for FORWARD: authenticated hold acceptance evidence from an accepted HOLD result;
+      * for COMBINED: a qualified pre-Step-2 hold-enforcement predicate in the envelope.
+    """
+    issues = []
+    if phase not in SOLVE_PHASES:
+        issues.append({"category": "SOLVE_PRECONDITION_MISSING",
+                       "detail": "unregistered SOLVE phase: %r" % (phase,)})
+        return issues
+    if not isinstance(preconditions, dict):
+        issues.append({"category": "SOLVE_PRECONDITION_MISSING",
+                       "detail": "solve precondition context missing"})
+        return issues
+
+    # Decision A exact identity must be present and match the envelope binding.
+    env_auth = None
+    try:
+        env_auth = env.require_live_authorization()
+    except ValueError as exc:
+        issues.append({"category": "DECISION_A_IDENTITY_MISSING", "detail": str(exc)})
+    try:
+        provided = _authenticated_sha(preconditions, "decision_a_sha256")
+        if env_auth is not None and provided != env_auth:
+            issues.append({"category": "DECISION_A_IDENTITY_MISSING",
+                           "detail": "decision_a_sha256 does not match envelope authorization identity"})
+    except ValueError as exc:
+        issues.append({"category": "DECISION_A_IDENTITY_MISSING", "detail": str(exc)})
+
+    _check_external_predecessor(preconditions.get("external_predecessor"), env, issues)
+
+    if phase == PHASE_FORWARD:
+        ha = preconditions.get("hold_acceptance")
+        if not isinstance(ha, dict):
+            issues.append({"category": "HOLD_ACCEPTANCE_FAILED",
+                           "detail": "hold acceptance evidence missing before forward SOLVE"})
+        else:
+            try:
+                _bool_true(ha, "hold_accepted")
+            except ValueError as exc:
+                issues.append({"category": "HOLD_ACCEPTANCE_FAILED", "detail": str(exc)})
+            for key in HOLD_STATE_HASH_FIELDS:
+                try:
+                    _authenticated_sha(ha, key)
+                except ValueError as exc:
+                    issues.append({"category": "HOLD_ACCEPTANCE_FAILED", "detail": str(exc)})
+            if (ha.get("hold_donor_state_sha256") and ha.get("hold_receiver_state_sha256")
+                    and str(ha.get("hold_donor_state_sha256")).upper() == str(ha.get("hold_receiver_state_sha256")).upper()):
+                issues.append({"category": "HOLD_ACCEPTANCE_FAILED",
+                               "detail": "hold donor and receiver state identities must differ"})
+    elif phase == PHASE_COMBINED:
+        ok, why = combined_hold_enforcement_qualified(env.get("combined_hold_enforcement"))
+        if not ok:
+            issues.append({"category": "COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED", "detail": why})
+    return issues
+
+
+def evaluate_hold_acceptance(hold_rec, env):
+    """ORCH42-09 mandatory hold acceptance gate (failing hold blocks forward advancement).
+
+    Evaluates the actual terminal hold-stage record against the registered numerical gates
+    and requires authenticated donor/receiver hold-state identities. Returns blocking issues;
+    an empty list is the only admissible result before any forward materialization.
+    """
+    issues = []
+    if not isinstance(hold_rec, dict):
+        return [{"category": "HOLD_ACCEPTANCE_FAILED", "detail": "hold record missing"}]
+    if hold_rec.get("phase") != PHASE_HOLD:
+        issues.append({"category": "HOLD_ACCEPTANCE_FAILED",
+                       "detail": "hold stage record phase must be HOLD, got %r" % (hold_rec.get("phase"),)})
+    issues.extend(evaluate_gates(hold_rec, env))
+    for key in HOLD_STATE_HASH_FIELDS:
+        try:
+            _authenticated_sha(hold_rec, key)
+        except ValueError as exc:
+            issues.append({"category": "HOLD_ACCEPTANCE_FAILED", "detail": str(exc)})
+    if (hold_rec.get("hold_donor_state_sha256") and hold_rec.get("hold_receiver_state_sha256")
+            and str(hold_rec.get("hold_donor_state_sha256")).upper() == str(hold_rec.get("hold_receiver_state_sha256")).upper()):
+        issues.append({"category": "HOLD_ACCEPTANCE_FAILED",
+                       "detail": "hold donor and receiver state identities must differ"})
+    return issues
+
+
 def evaluate_gates(rec, env):
     """Returns list of blocking issues. Any missing/malformed/non-finite evidence is blocking."""
     issues = []
@@ -313,12 +754,12 @@ def evaluate_gates(rec, env):
             issues.append({"category": category, "detail": str(exc)})
     check(lambda: _bool_true(rec, "predecessor_authenticated"), "INCORRECT_DONOR_STATE")
     check(lambda: _bool_true(rec, "transfer_ok"), "TRANSFER_INTEGRITY")
-    if "hold_force_diff_pct" in rec or rec.get("phase") == "HOLD":
-        def hf():
-            v = abs(_num(rec, "hold_force_diff_pct"))
-            if v > env["hold_force_rel_pct_max"]:
-                raise ValueError("FORCE_CONTINUITY_FAIL %.4f%% > %.4f%%" % (v, env["hold_force_rel_pct_max"]))
-        check(hf, "FORCE_CONTINUITY_FAIL")
+    # A5-V2-04: force continuity is MANDATORY for every cycle (missing field is blocking)
+    def hf():
+        v = abs(_num(rec, "hold_force_diff_pct"))
+        if v > env["hold_force_rel_pct_max"]:
+            raise ValueError("FORCE_CONTINUITY_FAIL %.4f%% > %.4f%%" % (v, env["hold_force_rel_pct_max"]))
+    check(hf, "FORCE_CONTINUITY_FAIL")
     check(lambda: _bool_true(rec, "energy_ok"), "ENERGY_CONTINUITY_FAIL")
     check(lambda: _bool_true(rec, "mesh_valid"), "INVALID_RECEIVER_MESH")
     check(lambda: _bool_true(rec, "no_healing_ok"), "NO_HEALING_VIOLATION")
@@ -338,33 +779,119 @@ def evaluate_gates(rec, env):
     res("projection_residual_kNmm", "residual_projection_kNmm", "SOLVER_DIVERGENCE")
     res("mpc_kinematic_error_mm", "mpc_kinematic_error_mm", "SOLVER_DIVERGENCE")
     res("feasibility", "damage_feasibility_tol", "SOLVER_DIVERGENCE")
-    # terminal identity required (no silent fallback)
-    for k in ("terminal_inp", "terminal_npz", "terminal_inp_sha256", "terminal_npz_sha256"):
-        if not rec.get(k):
+    # A5-V2-04: phase-specific mandatory evidence. The phase must be one of the registered
+    # controller phases; an unknown/absent phase is blocking (never "no gates apply").
+    phase = rec.get("phase")
+    if phase not in PHASE_GATES:
+        issues.append({"category": "MISSING_EXECUTION_EVIDENCE",
+                       "detail": "unregistered or missing controller phase: %r" % (phase,)})
+    else:
+        for key in PHASE_GATES[phase]:
+            check(lambda k=key: _bool_true(rec, k), "MISSING_EXECUTION_EVIDENCE")
+    # ORCH42-09: phase-specific authenticated evidence beyond booleans.
+    if phase == PHASE_HOLD:
+        for key in HOLD_STATE_HASH_FIELDS:
+            check(lambda k=key: _authenticated_sha(rec, k), "HOLD_ACCEPTANCE_FAILED")
+        if (rec.get("hold_donor_state_sha256") and rec.get("hold_receiver_state_sha256")
+                and str(rec.get("hold_donor_state_sha256")).upper() == str(rec.get("hold_receiver_state_sha256")).upper()):
+            issues.append({"category": "HOLD_ACCEPTANCE_FAILED",
+                           "detail": "hold donor and receiver state identities must differ"})
+    elif phase == PHASE_FORWARD:
+        check(lambda: _authenticated_sha(rec, "hold_evidence_sha256"), "HOLD_ACCEPTANCE_FAILED")
+    elif phase == PHASE_COMBINED:
+        ok, why = combined_hold_enforcement_qualified(env.get("combined_hold_enforcement"))
+        if not ok:
+            issues.append({"category": "COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED", "detail": why})
+    # terminal identity required (no silent fallback) and hash-authenticated (A5-V2-05)
+    for k in ("terminal_inp", "terminal_npz", "terminal_inp_sha256", "terminal_npz_sha256",
+              "terminal_step", "terminal_increment"):
+        if rec.get(k) in (None, ""):
             issues.append({"category": "MISSING_EXECUTION_EVIDENCE", "detail": "terminal identity missing: %s" % k})
+    for sha_key in ("terminal_inp_sha256", "terminal_npz_sha256"):
+        check(lambda k=sha_key: _authenticated_sha(rec, k), "UEL_OR_INPUT_IDENTITY")
+    for path_key, sha_key in (("terminal_inp", "terminal_inp_sha256"), ("terminal_npz", "terminal_npz_sha256")):
+        p = rec.get(path_key)
+        if p and os.path.isfile(p):
+            actual = file_sha256(p)
+            if actual != str(rec.get(sha_key, "")).upper():
+                issues.append({"category": "UEL_OR_INPUT_IDENTITY",
+                               "detail": "terminal hash mismatch %s: %s != %s" % (path_key, actual, rec.get(sha_key))})
+        elif p and not str(p).startswith("synthetic://"):
+            # offline synthetic identities are opaque names; anything else must be a real artifact
+            issues.append({"category": "MISSING_EXECUTION_EVIDENCE",
+                           "detail": "terminal artifact not retrievable: %s" % p})
+    # A5-V2-05: donor binding - the record must carry the donor it was derived from and it must
+    # equal the accepted predecessor identity (no future-frame leakage, no silent donor fallback).
+    donor = rec.get("donor_bundle")
+    if not isinstance(donor, dict):
+        issues.append({"category": "INCORRECT_DONOR_STATE", "detail": "donor_bundle missing"})
+    else:
+        for k in ("inp", "npz", "inp_sha256", "npz_sha256"):
+            if donor.get(k) in (None, ""):
+                issues.append({"category": "INCORRECT_DONOR_STATE", "detail": "donor_bundle.%s missing" % k})
+        if str(donor.get("inp_sha256", "")).upper() == str(rec.get("terminal_inp_sha256", "")).upper() and donor.get("inp_sha256"):
+            issues.append({"category": "INCORRECT_DONOR_STATE",
+                           "detail": "future-frame leakage: donor inp == terminal inp"})
+    try:
+        step = int(rec.get("terminal_step"))
+        inc = int(rec.get("terminal_increment"))
+        if step < 0 or inc < 0:
+            raise ValueError("negative")
+    except (TypeError, ValueError):
+        issues.append({"category": "MISSING_EXECUTION_EVIDENCE",
+                       "detail": "terminal_step/terminal_increment must be non-negative integers"})
     return issues
 
 
+def file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for c in iter(lambda: f.read(1 << 20), b""):
+            h.update(c)
+    return h.hexdigest().upper()
+
+
 def severance_verified(rec, env):
-    """Both registered criteria: RF ratio AND connectivity. Missing => not severed (fail-closed)."""
+    """Both registered criteria (A5-V2-11): 0 <= RF ratio < threshold AND authenticated topology.
+
+    Accepts the existing evaluator's authentic field `reaches_true_right_boundary`
+    (stage_m3_orchestrator_fixed.evaluate_topological_connected_crack) as the topology
+    criterion; a bare caller-supplied boolean is not sufficient without its bound
+    state hash and manifold verification.
+    """
     try:
         ratio = float(rec.get("severance_rf_ratio"))
-        conn = rec.get("connectivity_broken")
     except (TypeError, ValueError):
         return False, {"reason": "SEVERANCE_EVIDENCE_MISSING"}
-    if math.isnan(ratio) or math.isinf(ratio):
-        return False, {"reason": "SEVERANCE_EVIDENCE_NONFINITE"}
-    if conn is not True:
-        return False, {"reason": "CONNECTIVITY_NOT_BROKEN", "connectivity_broken": conn}
+    if math.isnan(ratio) or math.isinf(ratio) or ratio < 0:
+        return False, {"reason": "SEVERANCE_EVIDENCE_INVALID", "ratio": ratio}
+    # A5-V2-11: the ratio must come from authenticated force data with a valid peak denominator
+    rf2 = rec.get("rf2_rp_kN")
+    peak = rec.get("peak_rf_kN")
+    try:
+        rf2f, peakf = float(rf2), float(peak)
+        if not (math.isfinite(rf2f) and math.isfinite(peakf)) or peakf <= 0 or rf2f < 0:
+            raise ValueError("invalid force data")
+    except (TypeError, ValueError):
+        return False, {"reason": "SEVERANCE_FORCE_DATA_UNAUTHENTICATED", "rf2_rp_kN": rf2, "peak_rf_kN": peak}
+    topo = rec.get("topology") or {}
+    authenticated = (topo.get("reaches_true_right_boundary") is True
+                     and bool(topo.get("bound_state_sha256"))
+                     and topo.get("manifold_boundary_loops_verified") is True)
+    if not authenticated:
+        return False, {"reason": "CONNECTIVITY_NOT_AUTHENTICATED", "topology": topo}
     if ratio >= env["severance_rf_ratio"]:
         return False, {"reason": "RF_RATIO_NOT_BELOW_THRESHOLD", "ratio": ratio}
-    return True, {"ratio": ratio, "connectivity_broken": True}
+    return True, {"ratio": ratio, "topology": topo, "rf2_rp_kN": rf2f, "peak_rf_kN": peakf}
 
 
 NONBLOCKING_CATEGORIES = ("REPORT_FORMATTING", "REDUNDANT_DIAGNOSTIC", "OPTIONAL_VISUALIZATION", "PERFORMANCE_OPPORTUNITY")
 BLOCKING_CATEGORIES = ("INCORRECT_DONOR_STATE", "TRANSFER_INTEGRITY", "NO_HEALING_VIOLATION", "FORCE_CONTINUITY_FAIL",
                        "ENERGY_CONTINUITY_FAIL", "INVALID_RECEIVER_MESH", "SOLVER_DIVERGENCE", "MISSING_EXECUTION_EVIDENCE",
-                       "UEL_OR_INPUT_IDENTITY", "DUPLICATE_SUBMISSION_RISK", "CORRUPTED_CHECKPOINT")
+                       "UEL_OR_INPUT_IDENTITY", "DUPLICATE_SUBMISSION_RISK", "CORRUPTED_CHECKPOINT",
+                       "HOLD_ACCEPTANCE_FAILED", "COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED",
+                       "EXTERNAL_PREDECESSOR_BINDING_MISSING", "DECISION_A_IDENTITY_MISSING",
+                       "SOLVE_PRECONDITION_MISSING", "UNAUTHORIZED_JOB_SLOT")
 
 
 class Case3CampaignOrchestrator(object):
@@ -378,51 +905,176 @@ class Case3CampaignOrchestrator(object):
         self.cycle_fn = cycle_fn
         self.issues = []
 
-    # ---- budget (A5-02) ----
+    # ---- budget (A5-02, ORCH42-09 phase-based) ----
     def _budget(self):
-        c = self.ledger.counts()
-        dc = sum(1 for e in self.ledger.latest().values() if e["event"] != "ABANDONED" and e["metadata"].get("kind") == "DATACHECK")
-        sv = sum(1 for e in self.ledger.latest().values() if e["event"] != "ABANDONED" and e["metadata"].get("kind") == "SOLVE")
-        tot = dc + sv
-        return {"datachecks": dc, "solves": sv, "total": tot}
+        # A5-V2-07: ABANDONED reservations still count (a scheduler job may exist); only an owner
+        # reconciliation that proves no job exists may release them.
+        b = {"datachecks": 0, "hold_solves": 0, "forward_solves": 0, "combined_solves": 0,
+             "solves": 0, "total": 0}
+        for e in self.ledger.latest().values():
+            meta = e["metadata"]
+            kind = meta.get("kind")
+            if kind == "DATACHECK":
+                b["datachecks"] += 1
+            elif kind == "SOLVE":
+                phase = meta.get("phase")
+                if phase not in SOLVE_PHASES:
+                    raise ValueError("LEDGER_SOLVE_PHASE_UNREGISTERED: %r (fail-closed accounting)" % (phase,))
+                b["solves"] += 1
+                if phase == PHASE_HOLD:
+                    b["hold_solves"] += 1
+                elif phase == PHASE_FORWARD:
+                    b["forward_solves"] += 1
+                else:  # COMBINED advances Step-2 and consumes the forward cap
+                    b["combined_solves"] += 1
+                    b["forward_solves"] += 1
+            elif kind is not None:
+                raise ValueError("LEDGER_JOB_KIND_UNREGISTERED: %r" % (kind,))
+            b["total"] += 1
+        return b
 
-    def _check_budget(self, kind):
+    def _check_budget(self, kind, phase=None):
         b = self._budget()
         if b["total"] >= self.env["max_total_pbs"]:
             raise ValueError("BUDGET_EXHAUSTED_TOTAL %d/%d" % (b["total"], self.env["max_total_pbs"]))
-        if kind == "DATACHECK" and b["datachecks"] >= self.env["max_datachecks"]:
-            raise ValueError("BUDGET_EXHAUSTED_DATACHECK %d/%d" % (b["datachecks"], self.env["max_datachecks"]))
-        if kind == "SOLVE" and b["solves"] >= self.env["max_forward_solves"]:
-            raise ValueError("BUDGET_EXHAUSTED_SOLVE %d/%d" % (b["solves"], self.env["max_forward_solves"]))
+        if kind == "DATACHECK":
+            if b["datachecks"] >= self.env["max_datachecks"]:
+                raise ValueError("BUDGET_EXHAUSTED_DATACHECK %d/%d" % (b["datachecks"], self.env["max_datachecks"]))
+        elif kind == "SOLVE":
+            if phase == PHASE_HOLD:
+                if b["hold_solves"] >= self.env["max_hold_solves"]:
+                    raise ValueError("BUDGET_EXHAUSTED_HOLD_SOLVE %d/%d" % (b["hold_solves"], self.env["max_hold_solves"]))
+            elif phase in (PHASE_FORWARD, PHASE_COMBINED):
+                if b["forward_solves"] >= self.env["max_forward_solves"]:
+                    raise ValueError("BUDGET_EXHAUSTED_SOLVE %d/%d" % (b["forward_solves"], self.env["max_forward_solves"]))
+            else:
+                raise ValueError("SOLVE_PHASE_REQUIRED")
+        else:
+            raise ValueError("JOB_KIND_UNREGISTERED: %r" % (kind,))
 
     # ---- execution with durable reservation (A5-07) ----
-    def submit_once(self, key, kind, manifest_path):
-        self._check_budget(kind)
+    def submit_once(self, key, kind, manifest_path, phase=None, preconditions=None):
+        """Submit exactly once with phase accounting and fail-closed SOLVE preconditions.
+
+        DATACHECK and SOLVE both require an explicit phase (HOLD/FORWARD/COMBINED). A SOLVE
+        additionally requires evaluated preconditions: exact Decision A identity, authenticated
+        external-predecessor binding and (FORWARD) accepted hold evidence. No automatic retry:
+        an ambiguous submission is durably ABANDONED and consumes allowance until reconciled.
+        """
+        if kind not in ("DATACHECK", "SOLVE"):
+            raise ValueError("JOB_KIND_UNREGISTERED: %r" % (kind,))
+        if phase not in SOLVE_PHASES:
+            raise ValueError("JOB_PHASE_REQUIRED: %s requires phase in %r" % (kind, SOLVE_PHASES))
+        if kind == "SOLVE":
+            pre_issues = evaluate_solve_preconditions(preconditions, self.env, phase)
+            if pre_issues:
+                raise ValueError("SOLVE_PRECONDITIONS_FAILED: %s" % pre_issues[0]["detail"])
         if self.ledger.state_of(key) is not None:
-            raise ValueError("DUPLICATE_SUBMISSION_REJECTED: %s" % key)
-        self.ledger.transition(key, "RESERVED", {"kind": kind, "manifest": manifest_path})
+            raise ValueError("DUPLICATE_SUBMISSION_REJECTED: %s (reconcile, never resubmit)" % key)
+        self._check_budget(kind, phase)
+        self.ledger.transition(key, "RESERVED", {"kind": kind, "phase": phase, "manifest": manifest_path})
         try:
             receipt = self.backend.submit(manifest_path, key, kind)
             if not receipt or not receipt.get("pbs_job_id") or str(receipt["pbs_job_id"]).upper() == "UNKNOWN":
                 raise RuntimeError("SUBMISSION_RECEIPT_AMBIGUOUS: never treat as success")
-        except Exception:
-            # preserve reservation, mark abandoned so it cannot wedge the campaign; owner reconciles the real job
-            self.ledger.transition(key, "ABANDONED", {"kind": kind, "reason": "ambiguous_submission_outcome"})
+        except Exception as exc:
+            # A5-V2-07/08: keep the reservation consuming budget; record the ambiguity so the
+            # owner can reconcile the real job. Capacity is never released on a comms exception.
+            self.ledger.transition(key, "ABANDONED", {"kind": kind, "phase": phase,
+                                                     "reason": "ambiguous_submission_outcome",
+                                                     "exception": repr(exc)})
             raise
-        self.ledger.transition(key, "SUBMITTED", {"pbs_job_id": receipt["pbs_job_id"], "kind": kind})
+        self.ledger.transition(key, "SUBMITTED", {"pbs_job_id": receipt["pbs_job_id"],
+                                                  "kind": kind, "phase": phase})
         return receipt
 
-    def reconcile_job(self, key, poller):
-        """If a reservation exists but receipt was ambiguous, poll the authenticated job; never resubmit."""
+    def reconcile_job(self, key, poller, observed_job_id=None):
+        """A5-V2-08: resolve an ambiguous reservation by polling the authenticated existing job.
+
+        Never resubmits. `observed_job_id` is the authentic PBS id established by the owner from
+        the scheduler (an ambiguous submission carries no receipt). A job proven to exist is
+        promoted to SUBMITTED with its authentic id; an unknown/absent job stays unresolved
+        (budget still consumed) and is reported to the owner.
+        """
         st = self.ledger.state_of(key)
-        if st == "RESERVED":
-            meta = self.ledger.latest()[key]["metadata"]
-            existing = meta.get("pbs_job_id")
-            if not existing:
-                return {"status": "AMBIGUOUS_NEEDS_OWNER_RECONCILIATION", "key": key}
-            poller(existing)
-            self.ledger.transition(key, "SUBMITTED", {"pbs_job_id": existing, "kind": meta.get("kind")})
-        return {"status": self.ledger.state_of(key)}
+        if st not in ("RESERVED", "ABANDONED"):
+            return {"status": st or "NO_RESERVATION", "key": key}
+        meta = self.ledger.latest()[key]["metadata"]
+        existing = observed_job_id or meta.get("pbs_job_id")
+        if not existing:
+            return {"status": "AMBIGUOUS_NEEDS_OWNER_RECONCILIATION", "key": key}
+        observed = poller(existing) or {}
+        if str(observed.get("job_id", existing)) != str(existing):
+            return {"status": "RECONCILIATION_IDENTITY_MISMATCH", "key": key,
+                    "expected": existing, "observed": observed.get("job_id")}
+        if observed.get("job_state") in (None, "UNKNOWN", "U"):
+            return {"status": "AMBIGUOUS_NO_AUTHENTIC_SCHEDULER_STATE", "key": key,
+                    "pbs_job_id": existing, "observed": observed}
+        self.ledger.transition(key, "SUBMITTED", {"pbs_job_id": existing, "kind": meta.get("kind"),
+                                                "phase": meta.get("phase"), "reconciled": True})
+        return {"status": "RECONCILED_SUBMITTED", "key": key, "pbs_job_id": existing, "observed": observed}
+
+    def reconcile_all(self, poller):
+        """Reconcile every unresolved reservation; used at resume before any new submission."""
+        out = []
+        for key, e in sorted(self.ledger.latest().items()):
+            if e["event"] in ("RESERVED", "ABANDONED"):
+                out.append(self.reconcile_job(key, poller))
+        return out
+
+    # ---- A5-V2-03: submission evidence ----
+    def cycle_submission_evidence(self, cyc):
+        """Return {key: pbs_job_id} only for ledger entries that really reached SUBMITTED for this cycle."""
+        prefix = "%s-C%02d-" % (self.env.campaign_id, cyc)
+        out = {}
+        for key, e in self.ledger.latest().items():
+            if key.startswith(prefix) and e["event"] in ("SUBMITTED", "RUNNING", "COMPLETED", "HARVESTED"):
+                out[key] = e["metadata"].get("pbs_job_id")
+        return out
+
+    def verify_cycle_submission(self, cyc, rec):
+        """A5-V2-03 / ORCH42-09: a cycle record is admissible only if every derived phase slot
+        was actually submitted through submit_once for this exact cycle.
+
+        The required slots come from the envelope's derived hold/forward job plan (never the
+        fixed DATACHECK+SOLVE assumption). Synthetic/offline test cycles must explicitly set
+        evidence["offline_synthetic"] = True; that path is never the executable one.
+        """
+        ev = rec.get("evidence") or {}
+        if ev.get("offline_synthetic") is True or rec.get("offline_synthetic") is True:
+            return []
+        plan = self.env.cycle_job_plan()
+        prefix = "%s-C%02d-" % (self.env.campaign_id, cyc)
+        actual = self.cycle_submission_evidence(cyc)
+        slots = {}
+        for key in actual:
+            if key.startswith(prefix):
+                slots[key[len(prefix):]] = key
+        required_slots = [j["slot"] for j in plan["jobs"]]
+        issues = []
+        for slot in required_slots:
+            if slot not in slots:
+                issues.append({"category": "MISSING_EXECUTION_EVIDENCE",
+                               "detail": "cycle %d has no %s submission in the ledger" % (cyc, slot)})
+        for slot in slots:
+            if slot not in required_slots:
+                issues.append({"category": "UNAUTHORIZED_JOB_SLOT",
+                               "detail": "cycle %d ledger has unauthorized slot %s" % (cyc, slot)})
+        declared = rec.get("cycle_jobs")
+        if not isinstance(declared, dict):
+            issues.append({"category": "MISSING_EXECUTION_EVIDENCE",
+                           "detail": "cycle %d declares no guarded job receipts" % cyc})
+        else:
+            for slot in required_slots:
+                key = prefix + slot
+                if key not in declared:
+                    issues.append({"category": "MISSING_EXECUTION_EVIDENCE",
+                                   "detail": "cycle %d job receipts do not declare required slot %s" % (cyc, slot)})
+            for key, job_id in declared.items():
+                if actual.get(key) != job_id:
+                    issues.append({"category": "DUPLICATE_SUBMISSION_RISK",
+                                   "detail": "declared job %s=%s not in ledger (%s)" % (key, job_id, actual.get(key))})
+        return issues
 
     # ---- main loop ----
     def _state(self):
@@ -431,22 +1083,49 @@ class Case3CampaignOrchestrator(object):
     def _envelope_left(self, st):
         return st["cycle"] < self.env["max_cycles"]
 
+    def _remaining_deadline_s(self, st):
+        """A5-V2-09: remaining seconds of the ABSOLUTE campaign deadline (persisted start)."""
+        started_utc = st.get("campaign_started_utc")
+        if not started_utc:
+            return None
+        started = calendar.timegm(time.strptime(started_utc, "%Y-%m-%dT%H:%M:%SZ"))
+        return float(self.env["overall_campaign_walltime_hours"]) * 3600.0 - (time.time() - started)
+
+    def _deadline_check(self, st, extra_remaining_s=None):
+        remaining = self._remaining_deadline_s(st)
+        if remaining is None:
+            return False, {"deadline_s": None, "started": None, "remaining_s": None}
+        if extra_remaining_s is not None:
+            remaining = min(remaining, extra_remaining_s)
+        return remaining <= 0, {"deadline_s": float(self.env["overall_campaign_walltime_hours"]) * 3600.0,
+                                "started": st["campaign_started_utc"], "remaining_s": remaining}
+
     def run(self, initial_donor, max_cycles=None, deadline_s=None):
-        st = self._state()
+        # A5-V2-10: reconcile a torn promotion BEFORE reading state; the accepted pointer is authority
+        st, promo = self.ckpt.reconcile_promotion()
+        st = st or {"cycle": 0, "state": "INIT", "history": [], "accepted_cycles": 0}
         if st["state"] == "TERMINATED_BLOCKER":
-            # recoverable: resume from the last accepted donor; the ledger prevents duplicate submissions
+            # A5-V2-08: recovery is wired to authenticated reconciliation, never to blind replay
             st["state"] = "INIT"
             st["resumed_from_blocker"] = int(st.get("resumed_from_blocker", 0)) + 1
+            if self.backend is not None and hasattr(self.backend, "poll"):
+                st["reconciliation"] = self.reconcile_all(self.backend.poll)
             self.ckpt.save_state(st)
         if st["state"] in TERMINAL_STATES:
             return st, st["history"]
-        t0 = time.time()
+        # A5-V2-09: deadline persisted across restarts (not reset per invocation)
+        if st.get("campaign_started_utc") is None:
+            st["campaign_started_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            self.ckpt.save_state(st)
+        run_t0 = time.time()
         limit = min(max_cycles or self.env["max_cycles"], self.env["max_cycles"])
-        donor = st.get("accepted_donor") or initial_donor
+        donor = st.get("accepted_donor_bundle") or initial_donor
         while self._envelope_left(st) and st["cycle"] < limit:
-            if deadline_s is not None and (time.time() - t0) > deadline_s:
+            extra = (float(deadline_s) - (time.time() - run_t0)) if deadline_s is not None else None
+            expired, dl = self._deadline_check(st, extra_remaining_s=extra)
+            if expired:
                 st["state"] = "TERMINATED_DEADLINE"
-                st["terminal_reason"] = {"deadline_s": deadline_s}
+                st["terminal_reason"] = dl
                 self.ckpt.save_state(st)
                 break
             cyc = st["cycle"]
@@ -461,7 +1140,9 @@ class Case3CampaignOrchestrator(object):
                 self.ckpt.save_state(st)
                 return st, st["history"]
             self.ckpt.save_candidate(cyc, rec)
-            issues = list(rec.get("issues", [])) + evaluate_gates(rec, self.env)
+            # A5-V2-03: no cycle record is accepted without submit_once evidence for that cycle
+            issues = (list(rec.get("issues", [])) + self.verify_cycle_submission(cyc, rec)
+                      + evaluate_gates(rec, self.env))
             blocking = [i for i in issues if i["category"] in BLOCKING_CATEGORIES]
             nonblocking = [i for i in issues if i["category"] in NONBLOCKING_CATEGORIES]
             unknown = [i for i in issues if i["category"] not in BLOCKING_CATEGORIES and i["category"] not in NONBLOCKING_CATEGORIES]
@@ -475,19 +1156,19 @@ class Case3CampaignOrchestrator(object):
                 self.ckpt.save_state(st)
                 break
             severed, sev_ev = severance_verified(rec, self.env)
-            # accepted only after all gates pass
-            self.ckpt.accept(cyc, rec)
-            donor = rec["terminal_inp"]
-            st["accepted_donor"] = donor
-            st["accepted_npz"] = rec["terminal_npz"]
+            # A5-V2-06: propagate the COMPLETE accepted bundle (inp + npz + both hashes)
+            donor = {"inp": rec["terminal_inp"], "npz": rec["terminal_npz"],
+                     "inp_sha256": rec["terminal_inp_sha256"], "npz_sha256": rec["terminal_npz_sha256"]}
+            st["accepted_donor_bundle"] = donor
             st["accepted_cycles"] = cyc + 1
             st["cycle"] = cyc + 1
             st["state"] = "INIT"
-            self.ckpt.save_state(st)
             if severed:
                 st["state"] = "TERMINATED_SEVERED"
                 st["terminal_reason"] = sev_ev
-                self.ckpt.save_state(st)
+            # A5-V2-10: accepted donor + campaign state promoted in ONE transaction
+            self.ckpt.promote(cyc, rec, st)
+            if severed:
                 break
         if st["state"] not in TERMINAL_STATES:
             st["state"] = "TERMINATED_ENVELOPE_EXHAUSTED"
@@ -495,5 +1176,120 @@ class Case3CampaignOrchestrator(object):
             self.ckpt.save_state(st)
         return st, st["history"]
 
+    def _cycle_plan(self):
+        return self.env.cycle_job_plan()
+
     def _backend_cycle(self, cyc, donor):
-        raise ValueError("NO_CYCLE_IMPLEMENTATION_INJECTED: supply cycle_fn or a fully wired backend cycle")
+        """Concrete phase-aware cycle (A5-V2-02, ORCH42-09).
+
+        Jobs are driven exclusively by the derived phase plan:
+          SEPARATE: HOLD_DC? -> HOLD_SOLVE -> (mandatory hold acceptance gate)
+                    -> FORWARD_DC? -> FORWARD_SOLVE
+          COMBINED: COMBINED_DC? -> COMBINED_SOLVE (only when the envelope carries an
+                    explicit qualified pre-Step-2 hold-enforcement predicate)
+        A failing hold gate or a missing SOLVE precondition returns blocking issues and
+        NEVER submits any later phase. Every submission is ledgered once via submit_once.
+        donor: dict {inp, npz, inp_sha256, npz_sha256} or path string (authenticated by preparer).
+        """
+        if self.backend is None or not hasattr(self.backend, "prepare"):
+            raise ValueError("BACKEND_NOT_WIRED: adapter must expose prepare/submit/poll/harvest")
+        plan = self._cycle_plan()
+        d_inp = donor["inp"] if isinstance(donor, dict) else donor
+        d_npz = donor.get("npz") if isinstance(donor, dict) else None
+        prepared = self.backend.prepare(cyc, d_inp, d_npz)
+        if not prepared.get("ok"):
+            return {"issues": [{"category": "INVALID_RECEIVER_MESH", "detail": prepared.get("reason", "prepare failed")}]}
+        jobs = prepared.get("jobs")
+        if not isinstance(jobs, dict):
+            return {"issues": [{"category": "MISSING_EXECUTION_EVIDENCE",
+                                "detail": "prepared job mapping missing for derived phase plan"}]}
+        solve_pre = prepared.get("solve_preconditions")
+        if not isinstance(solve_pre, dict):
+            solve_pre = {}
+        prefix = "%s-C%02d-" % (self.env.campaign_id, cyc)
+        cycle_jobs = {}
+        hold_acceptance_evidence = None
+        final_rec = None
+        for spec in plan["jobs"]:
+            slot = spec["slot"]
+            key = prefix + slot
+            entry = jobs.get(slot)
+            manifest = entry.get("manifest") if isinstance(entry, dict) else entry
+            if not isinstance(manifest, str) or not manifest:
+                return {"issues": [{"category": "MISSING_EXECUTION_EVIDENCE",
+                                    "detail": "missing manifest for derived slot %s" % slot}]}
+            # A5-V2-08: never submit blindly over an unresolved reservation from a previous attempt
+            if self.ledger.state_of(key) in ("RESERVED", "ABANDONED"):
+                rec = self.reconcile_job(key, self.backend.poll)
+                if rec["status"] != "RECONCILED_SUBMITTED":
+                    return {"issues": [{"category": "DUPLICATE_SUBMISSION_RISK",
+                                        "detail": "unresolved reservation %s: %s" % (key, rec["status"])}]}
+            # Mandatory hold gate: no forward-phase job exists before hold acceptance.
+            if spec.get("requires_hold_acceptance") and hold_acceptance_evidence is None:
+                return {"issues": [{"category": "HOLD_ACCEPTANCE_FAILED",
+                                    "detail": "forward slot %s blocked: hold acceptance not established" % slot}]}
+            preconditions = None
+            if spec["kind"] == "SOLVE":
+                raw_pre = solve_pre.get(slot)
+                if not isinstance(raw_pre, dict):
+                    return {"issues": [{"category": "SOLVE_PRECONDITION_MISSING",
+                                        "detail": "missing solve_preconditions for derived slot %s" % slot}]}
+                preconditions = dict(raw_pre)
+                if spec.get("requires_hold_acceptance"):
+                    preconditions["hold_acceptance"] = dict(hold_acceptance_evidence)
+                pre_issues = evaluate_solve_preconditions(preconditions, self.env, spec["phase"])
+                if pre_issues:
+                    return {"issues": pre_issues}
+            if self.ledger.state_of(key) is None:
+                if spec["kind"] == "DATACHECK":
+                    receipt = self.submit_once(key, "DATACHECK", manifest, phase=spec["phase"])
+                else:
+                    receipt = self.submit_once(key, "SOLVE", manifest, phase=spec["phase"],
+                                               preconditions=preconditions)
+                pbs_job_id = receipt["pbs_job_id"]
+            else:
+                pbs_job_id = self.ledger.latest()[key]["metadata"].get("pbs_job_id")
+                if not pbs_job_id:
+                    return {"issues": [{"category": "DUPLICATE_SUBMISSION_RISK",
+                                        "detail": "submitted slot %s has no authentic PBS id" % slot}]}
+            cycle_jobs[key] = pbs_job_id
+            out = self._await(pbs_job_id)
+            if spec["kind"] == "DATACHECK":
+                if not out.get("datacheck_passed"):
+                    return {"issues": [{"category": "MISSING_EXECUTION_EVIDENCE",
+                                        "detail": "datacheck %s not passed: %s" % (slot, out.get("reason"))}]}
+                continue
+            if not out.get("solve_completed"):
+                return {"issues": [{"category": "SOLVER_DIVERGENCE",
+                                    "detail": "solve %s failed: %s" % (slot, out.get("reason", "solve failed"))}]}
+            harvested = self.backend.harvest(pbs_job_id)
+            if spec["phase"] == PHASE_HOLD:
+                hold_issues = evaluate_hold_acceptance(harvested, self.env)
+                if hold_issues:
+                    return {"issues": hold_issues}
+                hold_acceptance_evidence = {
+                    "hold_accepted": True,
+                    "hold_evidence_sha256": harvested.get("hold_evidence_sha256"),
+                    "hold_donor_state_sha256": harvested.get("hold_donor_state_sha256"),
+                    "hold_receiver_state_sha256": harvested.get("hold_receiver_state_sha256"),
+                }
+            else:
+                final_rec = harvested
+        if final_rec is None:
+            return {"issues": [{"category": "MISSING_EXECUTION_EVIDENCE",
+                                "detail": "derived phase plan produced no terminal forward record"}]}
+        final_rec["cycle_jobs"] = cycle_jobs
+        if isinstance(donor, dict):
+            final_rec.setdefault("donor_bundle", donor)
+        return final_rec
+
+    def _await(self, job_id, max_polls=3):
+        last = {}
+        for _ in range(max_polls):
+            expired, _dl = self._deadline_check(self._state())
+            if expired:
+                raise RuntimeError("CAMPAIGN_DEADLINE_EXCEEDED_DURING_POLL: %s" % job_id)
+            last = self.backend.poll(job_id)
+            if last.get("job_state") in (None, "F"):
+                return last
+        return last

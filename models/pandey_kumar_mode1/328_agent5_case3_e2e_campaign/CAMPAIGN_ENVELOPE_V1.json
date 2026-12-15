@@ -1,10 +1,17 @@
 {
  "campaign_id": "C3-A5-E2E-V1",
  "authorization_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "status": "PROPOSED_NOT_AUTHORIZED_OFFLINE_ONLY",
+ "authorized_pbs": 0,
  "max_cycles": 8,
- "max_datachecks": 8,
+ "max_datachecks": 16,
+ "max_hold_solves": 8,
  "max_forward_solves": 8,
- "max_total_pbs": 16,
+ "max_total_pbs": 32,
+ "hold_architecture": "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1",
+ "hold_datacheck_required": true,
+ "forward_restart_datacheck_required": true,
+ "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
  "per_job_cpus": 1,
  "per_job_memory_gb": 16,
  "per_job_walltime_hours": 8,
@@ -16,5 +23,6 @@
  "residual_projection_kNmm": 1e-6,
  "mpc_kinematic_error_mm": 1e-12,
  "damage_feasibility_tol": 1e-7,
- "no_healing_max": -1e-7
+ "no_healing_max": -1e-7,
+ "accounting_note": "ORCH42-09 corrected finite accounting model, derived from the admissible separate hold-only + authenticated restart workflow: HOLD_DC + HOLD_SOLVE + FORWARD_DC + FORWARD_SOLVE = 4 phase jobs per adaptive cycle x 8 cycles = 32 PBS. This is a derived requirement, NOT an authorization: authorization_sha256 is a zero placeholder and authorized_pbs is 0. The provisional 18-PBS / 2-launches-per-cycle assumption is invalidated because it relies on the inadmissible combined deck; see PHASE_JOB_ACCOUNTING_MODEL_V1.json."
 }

@@ -1,25 +1,68 @@
 {
  "record": "CASE3_E2E_AUTOMATED_RUN_V1_PROPOSED_ENVELOPE",
  "task_id": "CASE3_METHOD_C_END_TO_END_AUTOMATED_RUN_V1",
+ "operation_id": "A5_E2E_REAL_PIPELINE_WIRING_V3",
  "master_goal": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
- "status": "PROPOSED_NOT_AUTHORIZED (offline qualification only; 0 PBS consumed)",
+ "status": "PROPOSED_NOT_AUTHORIZED (offline qualification only; 0 PBS consumed; no new PBS authorized)",
+ "review_basis": "HND-C22R-C07RECON-20261215-001, finding ORCH42-09 and clarification 2",
  "initial_configuration": {
-  "state": "AUTHENTICATED ORIGINAL CASE 3 COARSE MESH (C00-equivalent), NOT C06/C07",
+  "state": "C00 CANDIDATE DECK REQUIRES INDEPENDENT AUTHENTICATION (329 C00_AUTHENTICATION.json verdict AUTHENTICATED_DECK_CONTENT_WITH_EXECUTION_PROVENANCE_CAVEAT); NOT C06/C07",
   "uel": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
-  "geometry": "65 x 120 mm plate, notch tip (10,70), central hole (36.5,51) r=10, loading pins",
+  "geometry": "65 x 120 mm plate; notch tip (10,70); upper/lower pin holes; central r=10 hole (36.5,51)",
   "serial_only": true
  },
  "execution_model_note": "Frozen CE8D5EDC UEL is single-rank: each Abaqus job runs 1 CPU. Multi-CPU throughput comes only from concurrent independent jobs or parallel offline preparation; per-job cpus is enforced = 1.",
+ "phase_based_job_accounting": {
+  "model": "PHASE_BASED_DERIVED_REQUIRED_JOBS_V1 (campaign_engine.derive_cycle_job_plan / derive_campaign_accounting)",
+  "replaces": "fixed 2-submissions-per-cycle (DATACHECK + combined SOLVE) assumption",
+  "admissible_architecture_selected": "SEPARATE_HOLD_AND_AUTHENTICATED_RESTART_V1",
+  "per_adaptive_cycle_derived": {
+   "minimum_solve_launches": 2,
+   "slots_under_full_qualification": ["HOLD_DC", "HOLD_SOLVE", "FORWARD_DC", "FORWARD_SOLVE"],
+   "note": "HOLD_DC and FORWARD_DC are required only when the corresponding input derivative/restart configuration needs datacheck qualification; the flags are explicit booleans in the envelope and must be derived from the executable workflow by Agent 6/3."
+  },
+  "combined_deck": {
+   "architecture": "COMBINED_DECK_SINGLE_SOLVE",
+   "admissibility": "ONLY with an explicit qualified pre-Step-2 hold-enforcement predicate (qualified=true, enforces_hold_acceptance_before_step2=true, mechanism_id, qualified_by, authenticated evidence_sha256)",
+   "current_status": "NOT_QUALIFIED / NOT_ESTABLISHED; engine rejects with COMBINED_HOLD_ENFORCEMENT_NOT_QUALIFIED"
+  },
+  "derived_8_cycle_totals": {
+   "separate_no_additional_datacheck": {"hold_solves": 8, "forward_solves": 8, "datachecks": 0, "total_pbs": 16},
+   "separate_hold_datacheck_only": {"hold_solves": 8, "forward_solves": 8, "datachecks": 8, "total_pbs": 24},
+   "separate_hold_and_forward_datachecks": {"hold_solves": 8, "forward_solves": 8, "datachecks": 16, "total_pbs": 32}
+  },
+  "initial_c00_initialization": "Not included in per-cycle totals above; if C00 initialization requires separate DC/SOLVE launches it must be declared explicitly as initial_jobs and added on top of the derived cycle totals (all variants are accounting only, not authorized).",
+  "provisional_18_pbs_disposition": "NOT_AN_AUTHORIZED_ENVELOPE: the 18-PBS calculation assumed two onward launches per cycle via an inadmissible combined deck and does not enforce hold acceptance before Step-2. It is invalidated; 16, 24 and 32 above are derived requirement scenarios, not authorizations."
+ },
  "proposed_limits": {
+  "status": "PROPOSED_NOT_AUTHORIZED",
   "max_cycles": 8,
-  "max_datachecks": 8,
+  "max_datachecks": 16,
+  "max_hold_solves": 8,
   "max_forward_solves": 8,
-  "max_total_pbs": 16,
+  "max_total_pbs": 32,
   "per_job_cpus": 1,
   "per_job_memory_gb": 16,
   "per_job_walltime_hours": 8,
   "overall_campaign_walltime_hours": 96,
-  "justification": "Recent measured costs: C03 solve 1483 s; B45K RIKS datacheck <=2 h; Method C case3 full 60-cycle campaign 72,944 s for 61 jobs (~20 min avg). 8 cycles x (DC+SOLVE) at <=8 h each is finite and bounded; 16 PBS is far below the 60-job historical campaign and the 4-job/session baseline expanded ceiling."
+  "justification": "Derived from the separate hold-only + authenticated restart route with both phase datachecks required (4 phase jobs x 8 cycles = 32). Recent measured costs: C03 solve 1483 s; B45K RIKS datacheck <=2 h; historical Method C case3 60-cycle campaign 72,944 s for 61 jobs. This is a proposed finite cap, NOT an authorization; no PBS is authorized by this record."
+ },
+ "fail_closed_preconditions": {
+  "every_solve_launch": [
+   "exact Decision A authorization identity matching envelope authorization_sha256 (non-placeholder)",
+   "authenticated external-predecessor binding (adapter mode1-qualified-batch-v2, single SOLVE, depends_on=[], authenticated receipt/input/UEL hashes, max_submissions=1, retry=false)",
+   "phase-appropriate predecessor: HOLD_SOLVE follows applicable hold datacheck; FORWARD_SOLVE additionally requires authenticated hold acceptance evidence",
+   "consumed allowance check before submission; no automatic retries; ambiguous submissions remain ABANDONED and consume allowance"
+  ],
+  "hold_acceptance_gate_before_forward": [
+   "actual converged fixed-load receiver equilibrium at registered hold displacement (hold_converged, hold_displacement_matches_registered)",
+   "matched-load force continuity within registered tolerance (hold_load_matched, hold_force_diff_pct <= 5%)",
+   "registered energy continuity (energy_ok)",
+   "nodal damage irreversibility/history admissibility (no_healing_ok, min_delta_d >= -1e-7, hold_history_admissible)",
+   "bounds/mapping and residual gates (hold_bounds_mapping_ok, registered residuals)",
+   "authenticated distinct donor and receiver hold-state identities plus authenticated hold evidence hash",
+   "a failing hold returns blocking issues and no forward job is submitted (enforced in campaign_engine._backend_cycle)"
+  ]
  },
  "mandatory_numerical_gates": [
   "hold force continuity |dF| <= 5% (frozen)",
@@ -31,7 +74,7 @@
  ],
  "stop_conditions": [
   "registered severance criteria met (RF2 < 5% peak + connectivity verified)",
-  "any blocking gate failure",
+  "any blocking gate failure (including failing hold acceptance or missing SOLVE precondition)",
   "genuine scheduler/numerical blocker",
   "envelope exhausted"
  ],
@@ -42,15 +85,25 @@
   "threshold_relaxation": "FORBIDDEN"
  },
  "controller_capability": {
-  "existing": "scripts/hpc/mode1_execution_gate.py validates each named batch with max_submissions 1-2 and per-job once-only; hpc_controller.Case3SequentialCampaignController prepares cycles with tracker gates and PBS budgeting but LIVE_N3_N5_ENABLED=False",
-  "this_operation": "328 campaign_engine.py adds finite envelope + append-only once-only ledger + checkpointed state machine + blocking/nonblocking classification + resume-without-repeat (10/10 offline tests pass)",
-  "smallest_controller_change_if_needed": "Enable an envelope-scoped reservation set in MODE1_EXECUTION_LEDGER.json so each cycle's DC/SOLVE consumes from the finite envelope without a per-job bridge round-trip; no gate weakening, no bypass of Invoke-Mode1Execution.ps1"
+  "existing": "scripts/hpc/mode1_execution_gate.py validates each named batch with max_submissions 1-2 and per-job once-only; hpc_controller.Case3SequentialCampaignController prepares cycles with tracker gates and PBS budgeting but LIVE_N3_N5_ENABLED=False; generic v2 standalone SOLVE binding gap remains Agent 3's scoped correction",
+  "this_operation": "328 campaign_engine.py adds explicit phase-based job accounting, derived required-jobs envelope validation, hold acceptance gate before forward, SOLVE preconditions (Decision A identity + external predecessor binding + hold evidence), append-only once-only ledger, checkpointed state machine, resume-without-repeat",
+  "smallest_controller_change_if_needed": "Enable an envelope-scoped reservation set in MODE1_EXECUTION_LEDGER.json so each cycle's derived phase slots consume from the finite envelope without a per-job bridge round-trip; no gate weakening, no bypass of Invoke-Mode1Execution.ps1"
  },
  "preservation": {"HOLD_AT_V3": true, "CE8D5EDC": true, "MethodA_F1852": true, "H15": true, "job_1424916": true, "thresholds": true, "other_agents": true},
  "offline_qualification": {
   "module": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/campaign_engine.py",
   "tests": "models/pandey_kumar_mode1/328_agent5_case3_e2e_campaign/test_campaign_orchestrator_offline.py",
-  "result": "10 tests OK (synthetic, mocked boundaries; NOT physical evidence)",
-  "covered": ["multi-cycle sequence", "state extraction/transfer injection", "automatic next-cycle prep", "donor/receiver dependency", "checkpoint continuation", "failed mesh generation", "failed scientific gates", "missing solver output (exception path)", "incorrect artifact hashes (identity gate)", "duplicate submission prevention", "scheduler interruption + recovery without repeating consumed job"]
+  "result": "45 tests OK (synthetic, mocked boundaries; NOT physical evidence)",
+  "covered": [
+   "phase-based job accounting (separate hold/forward vs combined-deck predicate)",
+   "derived required-jobs envelope validation rejecting provisional 16/18-PBS model",
+   "hold acceptance gate: failing hold blocks forward (6 failure modes)",
+   "missing external-predecessor binding blocks SOLVE",
+   "missing/mismatched Decision A identity blocks SOLVE",
+   "consumed allowance blocks SOLVE",
+   "no automatic retries on hold failure or ambiguous hold submission",
+   "full derived slot backend control flow and accepted-cycle promotion",
+   "existing A5-02..A5-10 and A5-V2-02..A5-V2-14 behavioral gates"
+  ]
  }
 }

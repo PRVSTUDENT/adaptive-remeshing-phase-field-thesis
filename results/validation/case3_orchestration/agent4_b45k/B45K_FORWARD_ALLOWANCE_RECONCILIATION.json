@@ -1,0 +1,186 @@
+{
+  "record": "B45K_FORWARD_SOLVE_ALLOWANCE_RECONCILIATION_V1",
+  "operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1",
+  "agent": "AGENT_4",
+  "generated_at_utc": "2026-12-15T11:14:00Z",
+  "mode": "READ_ONLY_CANONICAL_LEDGER_SCAN (0 PBS, 0 submissions, no ledger edits)",
+  "authorization_chain": {
+    "original_release": {
+      "correlation_id": "HND-C22R-B45KOUT-20261215-001",
+      "archived_file": "C:/Users/pruth/OpenClawPAD/ChatGPTBridge/archive/response_20261215_114202_HND-C22R-B45KOUT-20261215-001.json",
+      "archived_file_sha256": "A03C67306FFE0614568B9CA1F5F6119CADDC623787FD9FED036AD1BE558017FB",
+      "execution_authorization_operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1",
+      "authorization_type": "CONDITIONAL_SINGLE_EXECUTION",
+      "decision_A_forward_solve": "GRANT",
+      "max_new_pbs_submissions": 1,
+      "max_forward_solves": 1,
+      "submissions_consumed_under_this_new_authorization": 0,
+      "remaining_submissions_under_this_new_authorization": 1,
+      "cpus": 1,
+      "memory_gb_max": 16,
+      "walltime_hours_max": 8,
+      "automatic_retries": 0,
+      "retry": false,
+      "predecessor_datacheck_job": "1428728.mmaster02",
+      "predecessor_datacheck_reservation": "RES-C3B45K-RIKS-DC-B3E249",
+      "candidate_input_sha256": "B3E2494AD4953AC9F0C2A9DFBDB09CD77BAB1CB80F123B0DAB74DE215EE632C9",
+      "uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6"
+    },
+    "combined_review_orch41": {
+      "correlation_id": "HND-C22R-C07B45K-20261215-001",
+      "file": "project_coordination/bridge_thesis_review/HND-C22R-C07B45K-20261215-001.validated-response.json",
+      "file_sha256": "75F913236CA25BC9354A4EBA6B75524117A657CB7BD02E2F25C6528F633921EC",
+      "execution_authorization_operation_id": "B45K_FIXED_REFERENCE_FORWARD_RIKS_SOLVE_V1",
+      "decision_A": "GRANT",
+      "authorization_type": "RECOGNITION_AND_CONTINUATION_OF_EXISTING_SINGLE_JOB_RELEASE",
+      "original_release": "HND-C22R-B45KOUT-20261215-001",
+      "maximum_forward_submissions_across_both_review_transactions": 1,
+      "new_additional_allowance": 0,
+      "remaining_allowance": "DETERMINE_FROM_AUTHENTICATED_CANONICAL_LEDGER",
+      "cpus": 1,
+      "memory_gb_max": 16,
+      "walltime_hours_max": 8,
+      "automatic_retries": 0
+    },
+    "reconciliation_review_orch42": {
+      "correlation_id": "HND-C22R-C07RECON-20261215-001",
+      "file": "project_coordination/bridge_thesis_review/HND-C22R-C07RECON-20261215-001.validated-response.json",
+      "file_sha256": "7AE57F6142734509148D4E1245BB7B1C870434EC0AB4F545DF19DC896F2F293C",
+      "decision_A_new_pbs_authorization": "NONE_REQUESTED_NONE_GRANTED",
+      "decision_A_B45K_existing_conditional_forward_solve_allowance": "PRESERVE_UNCONSUMED",
+      "execution_accounting": {
+        "existing_B45K_datacheck_job": "1428728.mmaster02",
+        "existing_B45K_datacheck_consumed": 1,
+        "existing_B45K_forward_allowance": 1,
+        "existing_B45K_forward_status": "CONDITIONAL_RELEASE_PRESERVED",
+        "maximum_additional_datachecks": 0,
+        "automatic_retries": 0,
+        "production_controller_deployment_authorized": false
+      }
+    },
+    "canonical_rules_policy_validation": {
+      "bridge_rules_txt": ".agents/scripts/bridge_rules.txt",
+      "bridge_rules_txt_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+      "matches_review_canonical_rules_sha256": true,
+      "bridge_research_policy_json": ".agents/scripts/bridge_research_policy.json",
+      "bridge_research_policy_json_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+      "matches_review_canonical_policy_sha256": true
+    }
+  },
+  "canonical_ledgers": {
+    "MODE1_EXECUTION_LEDGER.json": {
+      "path": "project_coordination/MODE1_EXECUTION_LEDGER.json",
+      "sha256": "FB025FF96AEAAC0D796601676AC5D19AE389592671A9B268B49F3D1C67507BF5",
+      "sha256_at_task_start_ORCH42_reported_snapshot": "85BEDAF2DCFE9DCD9D9FDE9D189CC77755C864D8B3ED9BC3873CBEC64990131B",
+      "batches_total": 334,
+      "b45k_batch_entries": [
+        {
+          "manifest_key": "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016",
+          "manifest_path": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_DC_AUTHORIZATION.json",
+          "attempts": {
+            "C3_B45K_RIKS_DC": 1
+          },
+          "audit_event": "SUBMISSION_RESERVED",
+          "audit_at": "2026-12-14T20:22:37.146356+00:00",
+          "controller_reservation": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+          "command_sha256": "cad9f054c272dc7ca47a77c8e611daab5e1d0c8cb5e6a738087ccba6fc70fc62",
+          "job_kind": "DATACHECK_BOOTSTRAP",
+          "executed_input_sha256": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+          "file_hashes": {
+            "PK_C3_B45K_RIKS.inp": "b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9",
+            "f42_mixed_uel.for": "ce8d5edcd2911dcb018bb15275271f874e7ea62b8fb48cf4a8297469a83acdd6",
+            "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+            "n2_execution_guard.py": "e862c18e74d816d5723dea2fd513f39a072c88df6774e3a85bba3b507e4bde21",
+            "submit_C3_B45K_RIKS_DC_FINAL.pbs": "299fb71b60557518994fe6b064b76b6190c726d4fbc76379ac9918c398e3d38b"
+          }
+        }
+      ],
+      "named_jobs_entries_matching_B45K": {
+        "CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::DATACHECK": {
+          "count": 1,
+          "job_ids": [
+            "C3_B45K_RIKS_DC"
+          ],
+          "manifest_keys": [
+            "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016"
+          ]
+        }
+      },
+      "named_jobs_entries_matching_B45K_SOLVE": 0,
+      "b45k_solve_batch_entries": 0
+    },
+    "MODE1_BATCH_SUBMISSIONS.json": {
+      "path": "project_coordination/MODE1_BATCH_SUBMISSIONS.json",
+      "sha256": "27028C8E96E08782F49D9E520ECC50FE4E6CD4FB02253A29DC05C0A73D936042",
+      "receipt_keys_total": 332,
+      "b45k_receipts": {
+        "7fc4768112a3e2b900df96770d475225d26b5888422024848523aaf3b022b016": {
+          "C3_B45K_RIKS_DC": {
+            "pbs_job_id": "1428728.mmaster02",
+            "reservation_id": "RES-M1C3-N2-7FC4768112A3-C3_B45K_RIKS_DC",
+            "submitted_at": "2026-12-14T20:22:41.0529500+00:00",
+            "command_sha256": "cad9f054c272dc7ca47a77c8e611daab5e1d0c8cb5e6a738087ccba6fc70fc62"
+          }
+        }
+      },
+      "b45k_solve_receipts": 0
+    },
+    "HPC_JOB_LEDGER.csv": {
+      "path": "project_coordination/HPC_JOB_LEDGER.csv",
+      "sha256": "31A700E24F2BAEBE870E862C3D39D20B39F60362539AD7DE6A2DA4F1FEE4172A",
+      "sha256_at_task_start_ORCH42_reported_snapshot": "3FBD64FFE2D517C63C205AC12A6E0FFBB431F8F3862D9D864CE7F4D99500A9CC",
+      "rows_matching_1428728_or_C3_B45K": [
+        {
+          "line_number": 857,
+          "row": "1428728.mmaster02,C3_B45K_RIKS_DC_FINAL,/scratchtemp/pr21vyci/runs/mode1_c3_b45k_riks_prep_v1,,entry_imfdfkmq,2026-12-14T20:22:41.1030061+00:00,SUBMITTED,,STANDING_MODE1_V2_ACCEPTED_ONCE,b3e2494ad4953ac9f0c2a9dfbdb09cd77bab1cb80f123b0dab74de215ee632c9"
+        }
+      ],
+      "rows_matching_B45K_SOLVE": 0
+    }
+  },
+  "allowance_consumption_conclusion": {
+    "forward_solve_allowance_total": 1,
+    "forward_solve_submissions_consumed": 0,
+    "forward_solve_remaining": 1,
+    "status": "UNCONSUMED_CONFIRMED",
+    "evidence": [
+      "MODE1_EXECUTION_LEDGER.json contains only the DC batch key 7fc47681... (attempts C3_B45K_RIKS_DC=1) and one named_jobs entry CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::DATACHECK count=1; zero B45K SOLVE named_jobs entries.",
+      "MODE1_BATCH_SUBMISSIONS.json contains only the DC receipt C3_B45K_RIKS_DC -> 1428728.mmaster02; zero B45K SOLVE receipts.",
+      "HPC_JOB_LEDGER.csv contains exactly one B45K row (line 857, datacheck 1428728.mmaster02, hash b3e2494a...); zero B45K SOLVE rows.",
+      "ORCH42 execution_accounting explicitly records existing_B45K_forward_allowance=1 and status CONDITIONAL_RELEASE_PRESERVED."
+    ],
+    "datacheck_consumption_separate": {
+      "job_id": "1428728.mmaster02",
+      "pbs_consumed": 1,
+      "counted_against_forward_solve_allowance": false,
+      "repeat_forbidden": true
+    }
+  },
+  "duplicate_or_ambiguous_b45k_solve_check": {
+    "hpc_job_ledger_b45k_rows": 1,
+    "hpc_job_ledger_b45k_solve_rows": 0,
+    "mode1_execution_ledger_b45k_batch_entries": 1,
+    "mode1_execution_ledger_b45k_named_jobs": 1,
+    "mode1_execution_ledger_b45k_solve_named_jobs": 0,
+    "mode1_batch_submissions_b45k_receipts": 1,
+    "receipt_is_datacheck_only": true,
+    "verdict": "NO_PREVIOUS_OR_AMBIGUOUS_B45K_FORWARD_SOLVE_SUBMISSION"
+  },
+  "observations": [
+    "CONCURRENT_LEDGER_UPDATE_NOTE: during this task the canonical ledgers were appended to by unrelated C07 accounting reconciliation (HPC_JOB_LEDGER.csv gained C02-C06 historical datacheck reconciliation rows after the B45K row; MODE1_EXECUTION_LEDGER.json grew correspondingly). B45K scans were rerun against the latest bytes: all B45K facts and counts remained identical (1 B45K batch, 1 B45K named DATACHECK, 0 B45K SOLVE entries; HPC row 857 unchanged). sha256_at_task_start_ORCH42_reported_snapshot and current sha256 are both recorded; the current hash reflects the final read of this operation and may append further by other agents (append-only).",
+    "HPC_JOB_LEDGER.csv line 857 still shows datacheck 1428728 status=SUBMITTED; terminal job_state=F / Exit_status=0 is corroborated by DC_HARVEST_RAW.json and B45K_STATUS_READONLY.json. The original row was left UNCHANGED (offline read-only task; preserve original ledger entries).",
+    "No B45K SOLVE reservation exists. The prepared manifest (hash 8870d45209e6...) will create named-job identity CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::SOLVE when reserved; currently absent -> fresh once-only identity.",
+    "Datacheck ledger name C3_B45K_RIKS_DC_FINAL comes from submitted PBS filename submit_C3_B45K_RIKS_DC_FINAL.pbs; qstat job_name C3_B45K_RIKS_DC (#PBS -N) and Abaqus job C3_B45K_RIKS_DC are consistent distinct identifiers."
+  ],
+  "prepared_manifest_note": {
+    "manifest": "models/pandey_kumar_mode1/327_c3_b45k_riks_prep/C3_B45K_RIKS_SOLVE_AUTHORIZATION.json",
+    "manifest_sha256": "8870D45209E60E24E85F5904C66989B5DECD6BADCBC17769404FD89017113A8B",
+    "expected_controller_reservation_if_manifest_unchanged": "RES-M1C3-N2-8870D45209E6-C3_B45K_RIKS_SOLVE",
+    "controller_reservation_not_yet_issued": true,
+    "new_named_job_identity_if_reserved": "CASE3_FIXED_MESH_RIKS_REFERENCE::C3_B45K_RIKS::SOLVE",
+    "named_job_identity_currently_absent": true
+  },
+  "pbs_submitted_by_this_operation": 0,
+  "do_not_submit": true,
+  "master_goal_status": "OPEN"
+}
