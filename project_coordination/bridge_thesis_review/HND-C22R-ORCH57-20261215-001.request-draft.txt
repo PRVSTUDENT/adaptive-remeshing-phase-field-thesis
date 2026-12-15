@@ -1,0 +1,51 @@
+INDEPENDENT_STRUCTURED_REVIEW_V1
+{
+ "correlation_id": "HND-C22R-ORCH57-20261215-001",
+ "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+ "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+ "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+ "iteration": 57,
+ "operation_id": "independent_review",
+ "reviewed_commit": "4661e8f8b6ab1c89edcedcff2bba8afd4603aa2a",
+ "executor_model": "deepseek/deepseek-v4-flash",
+ "review_type": "C07_OPERATIVE_DAMAGE_TRANSFER_CLOSURE_V5_RESULT_REVIEW",
+ "evidence_summary": {
+  "operation_completed": "Agent 1 completed C07_OPERATIVE_DAMAGE_TRANSFER_AND_CERTIFIED_PROJECTION_CLOSURE_V5 (ORCH54), OFFLINE ONLY, 0 PBS; 23/23 tests PASS; artifacts results/validation/case3_orchestration/agent1_c07_v5/ (manifest 61AD02FAA44B5104CB12A8944729C39FBC924285F7D8335D96BB139427DA55B2); commit 4661e8f8b. Decision-quality result: OFFLINE BLOCKED — no physically admissible candidate declared; precise blockers and minimum next qualification request documented.",
+  "option_C_resolution": "PRIMARY Option C resolved NEGATIVELY for existing path: frozen UEL CE8D5EDC and RC-03 V4 92D1A3EC have NO operative consumption or enforcement of any transferred damage obstacle. Cold-start reads only history H (quads SVARS(8+KPT)=9..12; tris SVARS(6+KPT)=7,8,9 with JTYPE=3 KPT=1=SVARS(7)); phase equilibrium K(H)U=F(H); D_AVG derived from nodal phase DOF and overwrites damage SVARS; companion UMAT persists only STATEV(2)=SV_H_TRIAL (TRIAL_PROXY). No phase damage slot is ever read as state. Manufactured operative-state regression: identical committed H with different damage obstacles (0.15 vs 0.85) gives bit-identical K, F and solved nodal phase DOF U (max abs diff 0.0) for both Q4 and T3 -> classification EXISTING_PATH_INCAPABLE_OF_ENFORCING_TRANSFERRED_OBSTACLE. Existing mechanisms: r22 active-set UEL loads SV_D_LOWER from d_lower_bounds.csv but zero executable uses in body; r5 experimental UEL implements phase-DOF penalty against D_LOWER_BOUND (quad/tri) but no RC-03 restart lifecycle and not integrated; illustrative r5 penalty changes solved U by 4.82e-5.",
+  "option_B_result": "Exactly 3 adaptive constraint-generation rounds on fixed receiver mesh (bound respected): element-pair intersections (68,024 pairs; 611,505 level-1 samples), local Nelder-Mead minimisation on worst violating pairs, minimax LP on d0<=d<=1. Observed pair-level minimum improved from -3.3281e-3 (V4) -> round1 -2.1085e-3 (max nodal inc 0.109384, area inflation 1.494280 mm^2, Ef 0.124315040) -> round2 -1.6034e-3 (1.504389, 0.124380431) -> round3 -1.1661e-3 (1.488338, 0.124339394). Final field CSV C07_V5_ROUND3_CONSTRAINED_NODAL_DAMAGE.csv.gz B4E6AFB0.... Still NOT continuum-certified and distortion remains.",
+  "continuum_certification": "C07_V5_CONTINUUM_CERTIFICATION.json 1952C67F...: T3-T3 affine pairs exact at polygon vertices; Q4-involved pairs conservative inverse-map/gradient Lipschitz bound. Final field: CERTIFIED_PASS 76 pairs / 2.474 mm^2; CERTIFIED_FAIL 859 pairs / 94.226 mm^2; UNRESOLVED 67,089 pairs / 7,234.214 mm^2; candidate_physical_acceptance=false (NOT_CERTIFIED__REMAINING_UNRESOLVED_OR_FAIL_REGIONS).",
+  "projection_distortion": "C07_V5_PROJECTION_DISTORTION_ASSESSMENT.json 67CED715...: minimax Linf max inc 0.109384, area 1.488338 mm^2, Ef 0.124339394; area-weighted L1 max inc 0.216334, area 1.212212 mm^2, Ef 0.122228544 (constraints preserved); energy-linearized objective feasible but near-everywhere damage (max inc ~1.0, Ef 0.204576) rejected as physically meaningless, not adopted. No new thresholds.",
+  "conditional_mesh_candidate": "C07_V5_CONDITIONAL_DONOR_PRESERVING_MESH_CANDIDATE.json 4818C6CA... (offline only, no deck/datacheck/solve): donor-observed damage > 0.5 intersect audited V4 transfer-defect coordinates -> 180 channels (121 quads, 59 tris); node overhead +7.55%, element overhead +15.98%; area conservation error -9.1e-13 mm^2; min corner angle 37.39 deg; after one candidate projection pair-level min -8.74e-11, 0 level-1 violations; max inflation 0.103217, area 1.651760 mm^2, Ef 0.124592; candidate FAIL area 0, UNRESOLVED remains 7,328.25 mm^2.",
+  "reconciliation": "C07_V5_TRANSFER_EVIDENCE_RECONCILIATION.json 82B198A2...: baseline canonical audit reproduced (M1 -0.0814870183 5257 viol; M2 -1.24e-10 0; M3 -0.0401917505 with corrected count 21615 — discrepancy root cause not summation: v3 15-iteration Newton accepted non-converged donor quad 1982 (delta -2.023e-6) at receiver quad 2023 GP1; robust locator selects true containing donor quad 1984 (delta +6.870e-8)); V4 21x21: serialized V4 CSV gives min -1.368665e-3 with 388 violations while in-memory LP field cache (diff <=5e-13) reproduces reported 431 with identical minimum; both location sets retained (selection tie flip at top-200 tri boundary explains 388 vs 431). ENERGY RECONCILED (kN*mm): recorded donor terminal 0.12359148; donor-mesh recomputed 0.1190213572; receiver baseline 0.1179107617; V4 0.1243070121 -> V4 endpoint vs recorded donor = +0.000715532 = +0.579% (the previously reported +5.18% was baseline increase divided by recorded donor endpoint); V4 vs donor-mesh recomputation = +4.4409%; receiver-baseline distortion V4-baseline = 0.00639625 = +5.4247% of receiver baseline; round3 Ef 0.124339394 = +0.605% vs recorded donor, +5.452% vs baseline.",
+  "shared_contract_proposal": "SHARED_CONTRACT_PROPOSAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1.json 8E86EB156CE857DD27B3F1ACD313A7103C0365DD0B79CD5E3D27D4821B2CA71D: status PROPOSED_PENDING_AGENT6_CONFIRMATION__FOR_COORDINATOR_RELAY. Defines METHOD_C_OPERATIVE_IRREVERSIBILITY_V1 with five state fields (donor_damage, donor_history, receiver_initial_damage, receiver_damage_obstacle, receiver_diagnostic_damage), explicit Q4/T3 input-output ABI, fresh init / hold commitment / cutback rollback / restart semantics, reuse assessment (r5 mechanism reusable in part; frozen UEL and r22 not), recommended contract persistent per-node obstacle D_lb enforced on phase DOF U_i >= D_lb_i; with nonnegative partition-of-unity shape functions this guarantees field dominance if projection built with margin 0. Coordination item for Agent 6: confirm/amend ABI, D_lb nodal vs GP representation, snapshot/restart payload, return agreed interface hash for Agent 5.",
+  "generalized_reuse": "C07_V5_GENERALIZED_REUSE_VERIFICATION.json A9553EF0...: 3 consecutive manufactured mixed Q4/T3 slit-aware remesh-transfer pairs (3 densities/skews), identical implementation hash B2A515AA2F771F8EC6A78C36FEC369AEA1CE71FE7EE6629E0F909EF0C237C42C; deterministic; no missing GP history slots; accumulated area-weighted inflation [125.18, 330.09, 625.23] mm^2, accumulated max inflation 0.423971.",
+  "artifacts": "C07_V5_ARTIFACT_MANIFEST.json 61AD02FA...; C07_V5_RECOMMENDATION.json D14E9860...; C07_V5_REPORT.md A70AD90D...; C07_V5_TEST_RESULTS.json A9FB0B86...; C07_V5_OPERATIVE_STATE_SOURCE_AUDIT.json 334E8B0E...; C07_V5_MANUFACTURED_OPERATIVE_STATE_REGRESSION.json C9DEDCA7...; C07_V5_ADAPTIVE_CONSTRAINT_GENERATION.json 57F89A4D...; verification/c07_v5_transfer_core.py A25FFFFA...; verification/c07_v5_operative_and_closure.py D7C32404....",
+  "live_state": "B45K job 1428866.mmaster02 still Q. Agent 3 stage-1 integration closure V3 still running. 0 PBS consumed this handoff. Master goal OPEN."
+ },
+ "execution_accounting": {
+  "new_pbs_consumed_this_handoff": 0,
+  "b45k_forward_allowance_consumed": 1,
+  "c07_forward_allowance_consumed": 0,
+  "automatic_retries": 0
+ },
+ "preserved_constraints": {
+  "direct_qsub": false,
+  "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+  "frozen_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "protected_job": "1424916",
+  "thresholds": "UNCHANGED",
+  "H15": "UNCHANGED",
+  "serial_only": true
+ },
+ "request": "Independent review of the C07 V5 operative-damage transfer closure result: (a) operative-state source audit + manufactured regression showing the existing frozen UEL (and RC-03 V4) cannot consume/enforce the transferred damage obstacle (only H is operative); (b) 3 bounded adaptive constraint rounds reducing observed min to -1.1661e-3 but not continuum-certified (PASS 76/FAIL 859/UNRESOLVED 67,089 pairs); (c) reconciled energy arithmetic (+0.579% donor-endpoint, +5.42% receiver-baseline distortion) and M3/21x21 counts; (d) shared contract proposal for Agent 6 confirmation; (e) conditional wake-refinement candidate. Requested decision: next bounded offline/native path toward an operative damage-obstacle mechanism (e.g. isolated experimental integration reusing the r5 penalty mechanism with RC-03 lifecycle, or another reviewer-directed option) and whether/when to use the conditional mesh candidate. No PBS requested. Master goal OPEN.",
+ "research_contract": {
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "method": "METHOD_C",
+  "operation": "method_c_phase3_forward_propagation",
+  "numerical_uncertainty": "Whether an operative damage-obstacle mechanism can be established (the frozen UEL and RC-03 V4 read only H and cannot enforce a transferred damage lower bound), whether bounded adaptive constraint generation can achieve certified admissibility on the fixed receiver or requires the localized wake-refinement mesh candidate, and what the minimal admissible next step is.",
+  "expected_numerical_result": "Reviewer decision on the V5 blocked outcome and the minimal next bounded step toward operative damage-transfer irreversibility (reuse/integrate an obstacle mechanism vs mesh refinement), plus confirmation direction for the shared METHOD_C_OPERATIVE_IRREVERSIBILITY_V1 contract; no PBS authorized by this handoff.",
+  "indicator_type": "DAMAGE_ENVELOPE",
+  "indicator_role": "METHOD_C_DRIVER",
+  "causal_evidence_status": "PLANNED"
+ }
+}

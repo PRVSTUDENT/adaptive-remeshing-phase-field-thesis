@@ -1,0 +1,445 @@
+{
+  "correlation_id": "HND-C22R-ORCH57-20261215-001",
+  "protocol": "INDEPENDENT_STRUCTURED_REVIEW_V1",
+  "task_id": "METHOD_C_CASE3_PERSISTENT_RESEARCH_LOOP_V1",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "iteration": 57,
+  "reviewed_commit": "4661e8f8b6ab1c89edcedcff2bba8afd4603aa2a",
+  "decision": "APPROVE",
+  "master_goal_status": "OPEN",
+  "action": "CONTINUE",
+  "review_summary": "APPROVE Agent 1's V5 investigation as a substantive negative numerical result. Do not approve the current C07 transfer candidate for execution. The investigation has identified a fundamental distinction between transferring a damage field and enforcing that field as an operative irreversibility constraint during equilibrium. Further unconstrained interpolation or repeated projection optimization alone cannot resolve this deficiency. Authorize one isolated experimental integration of an operative nodal damage obstacle with the existing RC03 restart lifecycle, jointly owned by Agents 1 and 6. Preserve both the frozen production UEL and RC03 V4 source identities. Use the existing localized donor-preserving mesh candidate for bounded offline qualification in parallel. No PBS submissions are authorized.",
+  "authorization": {
+    "joint_offline_irreversibility_integration": true,
+    "one_new_isolated_experimental_uel_identity": true,
+    "reuse_existing_r5_mechanism_for_investigation": true,
+    "offline_mesh_candidate_qualification": true,
+    "offline_compilation_and_manufactured_tests": true,
+    "production_uel_modification": false,
+    "rc03_v4_source_modification": false,
+    "production_controller_deployment": false,
+    "remote_staging": false,
+    "native_datacheck": false,
+    "native_hold_solve": false,
+    "native_forward_solve": false,
+    "new_pbs_authorized": 0,
+    "automatic_retries_authorized": 0,
+    "threshold_exceptions_authorized": false
+  },
+  "evidence": [
+    {
+      "id": "ORCH57-E01",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "C07_V5_REPORT.md and C07_V5_RECOMMENDATION.json",
+      "finding": "Retrieved both actual commit-pinned artifacts. Agent 1 correctly declares an offline-blocked outcome rather than claiming physical admissibility. The report distinguishes operative damage enforcement, continuum projection certification, distortion and history provenance."
+    },
+    {
+      "id": "ORCH57-E02",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "Frozen f42_mixed_uel.for and f42_mixed_uel_restart_aware_rc03_v4.for",
+      "finding": "Inspected the actual cold-start history-loading statements in both source files. Quad history is loaded from SVARS(8+KPT), and triangle history from SVARS(6+KPT). The companion UMAT exposes SV_H_TRIAL through STATEV(2). The inspected code supports the distinction between history initialization and operative nodal damage constraints."
+    },
+    {
+      "id": "ORCH57-E03",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "C07_V5_MANUFACTURED_OPERATIVE_STATE_REGRESSION.json",
+      "finding": "The stored manufactured results show zero K, F and U differences when the reported obstacle changes from 0.15 to 0.85 at fixed H. However, the unconstrained solutions are approximately 0.9995 to 1.0001, making both tested lower bounds inactive. The source audit supports the missing-obstacle conclusion, but this particular manufactured comparison is not sufficient by itself to distinguish an obstacle-enforcing implementation from an implementation without an obstacle."
+    },
+    {
+      "id": "ORCH57-E04",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "C07_V5_MANUFACTURED_OPERATIVE_STATE_REGRESSION.json, experimental_penalty_sensitivity",
+      "finding": "The reported illustrative r5 penalty example produces U approximately 0.9998750125 for D_lower=1.0. Its lower-bound violation is approximately 1.25e-4, about 1250 times the registered 1e-7 tolerance. The mechanism responds to the obstacle but does not demonstrate adequate enforcement."
+    },
+    {
+      "id": "ORCH57-E05",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "C07_V5_CONTINUUM_CERTIFICATION.json",
+      "finding": "The recorded 68024 intersection pairs comprise 76 certified passes, 859 failures and 67089 unresolved pairs. The area inventory sums consistently to approximately 7330.914 mm2. The adopted certification contract explicitly requires no unresolved or failing material regions."
+    },
+    {
+      "id": "ORCH57-E06",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "SHARED_CONTRACT_PROPOSAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1.json",
+      "finding": "The proposed contract correctly distinguishes donor damage, donor history, receiver initialization, receiver obstacle and diagnostic damage. It also explicitly recognizes that independently applying a 1e-7 projection tolerance and a 1e-7 solver enforcement tolerance would permit a total violation of 2e-7."
+    },
+    {
+      "id": "ORCH57-E07",
+      "status": "DIRECTLY_VERIFIED",
+      "artifact": "C07_V5_RECOMMENDATION.json, generalized_reuse_verification",
+      "finding": "The reported manufactured three-cycle reuse demonstrates deterministic execution with the same implementation identity, but the accumulated distortion is substantial. The third-cycle accumulated energy increase is recorded as 74.7375% of the summed baseline energies. Repeated execution therefore does not establish physically acceptable repeated transfer."
+    },
+    {
+      "id": "ORCH57-E08",
+      "status": "REPORTED_ONLY",
+      "finding": "The 23/23 test result, complete raw artifact SHA256 verification, adaptive constraint-generation computations, localization experiments and full manufactured transfer sequence are reported. They were not independently executed during this review."
+    }
+  ],
+  "numerical_result_disposition": {
+    "existing_frozen_uel_damage_obstacle": "NOT_ESTABLISHED_AND_SOURCE_EVIDENCE_SUPPORTS_ABSENCE",
+    "rc03_v4_damage_obstacle": "NOT_ESTABLISHED_AND_SOURCE_EVIDENCE_SUPPORTS_ABSENCE",
+    "fixed_receiver_projection": "REJECTED_FOR_PHYSICAL_EXECUTION",
+    "conditional_wake_refinement_candidate": "ACCEPTED_FOR_BOUNDED_OFFLINE_COMPARISON_ONLY",
+    "r5_penalty": "REUSABLE_EXPERIMENTAL_STARTING_POINT_NOT_QUALIFIED",
+    "r22_active_set": "REPORTED_INOPERATIVE_NOT_ADOPTED",
+    "shared_irreversibility_contract": "APPROVED_IN_PRINCIPLE_REQUIRES_SPECIFIC_ABI_AND_LIFECYCLE_CORRECTIONS",
+    "generalized_reuse": "SOFTWARE_REUSE_DEMONSTRATED_PHYSICAL_REUSE_NOT_ESTABLISHED",
+    "c07_forward_execution": "NOT_AUTHORIZED",
+    "committed_history_provenance": "UNRESOLVED_TRIAL_PROXY",
+    "new_physical_crack_propagation": false
+  },
+  "findings": [
+    {
+      "id": "ORCH57-F01",
+      "severity": "FUNDAMENTAL_NUMERICAL_BLOCKER",
+      "finding": "The existing path does not demonstrate operative enforcement of transferred damage during equilibrium.",
+      "required_correction": "Implement one explicit lower-bound constraint on the actual phase-field unknowns. Diagnostic SVARS, initial damage values and history interpolation must not be presented as equivalent to operative enforcement."
+    },
+    {
+      "id": "ORCH57-F02",
+      "severity": "REQUIRED_MANUFACTURED_TEST_CORRECTION",
+      "finding": "The current obstacle sensitivity fixture compares two inactive lower bounds against an unconstrained solution already exceeding both.",
+      "required_correction": "Construct Q4 and T3 fixtures with unconstrained damage deliberately below an imposed lower bound. Include inactive, active and transition cases. Compare against an independently solved constrained reference problem. Demonstrate both obstacle sensitivity and actual admissibility."
+    },
+    {
+      "id": "ORCH57-F03",
+      "severity": "BLOCKING_ENFORCEMENT",
+      "finding": "The illustrative r5 penalty produces an approximately 1.25e-4 violation for a unit lower bound. Its sensitivity result proves that the penalty affects the solution, not that it satisfies the registered irreversibility tolerance.",
+      "required_correction": "Prefer a consistent constrained formulation, such as a properly assembled active-set or augmented-Lagrangian method. Reuse r5's verified data-loading and residual/tangent implementation where appropriate. A penalty-only candidate is admissible for further investigation only if its actual converged violation satisfies the complete registered error budget without unacceptable conditioning or solver failure. Do not adopt a larger penalty blindly."
+    },
+    {
+      "id": "ORCH57-F04",
+      "severity": "BLOCKING_FIELD_ADMISSIBILITY",
+      "finding": "The manufactured Q4 result includes a nodal phase value of approximately 1.0000851. This demonstrates that upper-bound admissibility also requires explicit attention.",
+      "required_correction": "Enforce and audit both the lower obstacle and the registered damage bounds. Do not hide violations by clipping diagnostic output after the nonlinear solve."
+    },
+    {
+      "id": "ORCH57-F05",
+      "severity": "BLOCKING_TOLERANCE_COMPOSITION",
+      "finding": "Projection error, solver obstacle enforcement error, serialization error and numerical evaluation error can accumulate.",
+      "required_correction": "Define one shared total irreversibility error budget not exceeding 1e-7. Prefer a certified nonnegative projection margin with the remaining budget allocated to actual enforcement and numerical representation. Do not independently allow each component to consume the full registered tolerance."
+    },
+    {
+      "id": "ORCH57-F06",
+      "severity": "BLOCKING_COMMITTED_STATE_ABI",
+      "finding": "The proposed obstacle is nodal, while the existing restart implementation contains primarily element-indexed history and phase records. Element-averaged phase damage cannot reconstruct a unique accepted nodal obstacle.",
+      "required_correction": "Use a canonical global phase-node identity and explicit local-to-global connectivity for Q4 and T3. Store accepted nodal phase values and persistent lower bounds separately from element diagnostics. Prevent inconsistent duplicate contributions at shared nodes. Bind the nodal payload to the exact mesh and source identity."
+    },
+    {
+      "id": "ORCH57-F07",
+      "severity": "BLOCKING_LIFECYCLE",
+      "finding": "The proposed monotone obstacle update must use accepted nodal state rather than a trial iterate. Rejected increments, cutbacks, repeated calls and restarts must not permanently increase damage.",
+      "required_correction": "Verify the callback and solver-call semantics using manufactured lifecycle tests. Distinguish trial, committed and restored state. Update the obstacle only at authenticated accepted increments. Fail closed if complete accepted nodal coverage cannot be established."
+    },
+    {
+      "id": "ORCH57-F08",
+      "severity": "BLOCKING_CONTINUUM_CERTIFICATION",
+      "finding": "The fixed receiver remains inadmissible. Its unresolved area constitutes approximately 98.68% of the total intersection area. The existing global or coarse Lipschitz bound is too conservative to provide a useful positive certification over most Q4-involved regions.",
+      "required_correction": "Stop repeating the same fixed-mesh LP and sampling procedure. Implement one bounded stronger certification approach using local difference-field bounds and adaptive subdivision, or exploit exact donor-space preservation on conforming nested regions. Validate the geometric inverse-map, Jacobian and floating-point error assumptions. Preserve the existing sampled counterexamples."
+    },
+    {
+      "id": "ORCH57-F09",
+      "severity": "REQUIRED_DISTORTION_CONTROL",
+      "finding": "The manufactured repeated-transfer sequence records substantial accumulated damage and energy inflation. A constraint can be mathematically feasible while introducing physically unacceptable artificial fracture damage.",
+      "required_correction": "Compare projection-induced damage inflation, fracture-functional change, crack-wake width and intact-region contamination across the same three manufactured transfer pairs. Include an exact or nested-mesh identity baseline and a compatible unconstrained-transfer diagnostic. Do not introduce a new arbitrary physical acceptance threshold."
+    },
+    {
+      "id": "ORCH57-F10",
+      "severity": "REQUIRED_ENERGY_RECONCILIATION",
+      "finding": "The V4 arithmetic correction is supported by the recorded operands. The recommendation's separate round-3 blocker text reports a baseline-relative increase of 5.2015%, which does not match the recorded round-3 and baseline values. The applicable calculation is approximately 5.452%.",
+      "required_correction": "Correct the inconsistent summary arithmetic. Preserve distinct endpoint, donor-mesh recomputation and receiver-baseline distortion comparisons. Authenticate why the recorded donor fracture energy in this package differs from earlier C06 energy records before treating them as the same observable."
+    },
+    {
+      "id": "ORCH57-F11",
+      "severity": "BLOCKING_HISTORY_PROVENANCE",
+      "finding": "Adding an operative damage obstacle cannot retrospectively authenticate history exported from trial-oriented diagnostic variables.",
+      "required_correction": "Keep the original C06 history classified TRIAL_PROXY. Establish authentic committed-state provenance through the separately qualified restart mechanism. If an experimental bootstrap reconstructs history from the available donor, identify it explicitly as reconstructed state rather than native committed history."
+    }
+  ],
+  "energy_arithmetic_review": {
+    "units": "kN*mm",
+    "recorded_donor_terminal": 0.12359148,
+    "donor_mesh_recomputed": 0.1190213572,
+    "receiver_unconstrained_baseline": 0.1179107617,
+    "receiver_v4": 0.1243070121,
+    "receiver_v5_round3": 0.124339394,
+    "v4_direct_difference_vs_recorded_donor_percent": 0.579,
+    "v4_direct_difference_vs_recomputed_donor_percent": 4.441,
+    "v4_distortion_vs_receiver_baseline_percent": 5.425,
+    "v5_round3_direct_difference_vs_recorded_donor_percent": 0.605,
+    "v5_round3_distortion_vs_receiver_baseline_percent": 5.452,
+    "interpretation": "These comparisons quantify different quantities. A small endpoint difference does not establish small transfer distortion, nor does a pre-equilibration fracture-functional comparison demonstrate post-hold mechanical energy continuity.",
+    "registered_energy_gate_changed": false
+  },
+  "shared_contract_decision": {
+    "contract_id": "METHOD_C_OPERATIVE_IRREVERSIBILITY_V1",
+    "status": "APPROVED_FOR_JOINT_OFFLINE_IMPLEMENTATION_SUBJECT_TO_REQUIRED_CORRECTIONS",
+    "proposal_sha256": "8E86EB156CE857DD27B3F1ACD313A7103C0365DD0B79CD5E3D27D4821B2CA71D",
+    "accountable_owners": [
+      "AGENT_01",
+      "AGENT_06"
+    ],
+    "representation": "Persistent globally indexed nodal damage obstacle",
+    "required_fields": [
+      "donor_damage",
+      "donor_history",
+      "receiver_initial_damage",
+      "receiver_damage_obstacle",
+      "receiver_diagnostic_damage",
+      "receiver_committed_nodal_damage",
+      "receiver_trial_nodal_damage"
+    ],
+    "mathematical_contract": {
+      "damage_convention": "d=0 intact; d=1 fully damaged",
+      "constrained_problem": "At each accepted increment, solve the phase-field equilibrium problem subject to the persistent nodal lower bound and upper bound one.",
+      "continuum_projection": "The obstacle FE field must dominate the authenticated donor FE field over the common material domain within the allocated projection error budget.",
+      "operative_enforcement": "The converged nodal phase solution must dominate the persistent nodal obstacle within the allocated solver error budget.",
+      "total_irreversibility_error_budget": 1e-7,
+      "commit_update": "D_lb_new = max(D_lb_committed, d_accepted), componentwise after authentic accepted-state validation.",
+      "proof_condition": "Nonnegative partition-of-unity shape functions on valid Q4 and T3 elements imply field dominance from nodal dominance. The combined projection, enforcement, serialization and evaluation errors must remain within the single registered tolerance.",
+      "important_limitation": "An exact obstacle constraint preserves the supplied lower-bound field; it cannot repair an already inadmissible or excessively damaged projected field."
+    },
+    "snapshot_requirements": [
+      "Versioned experimental source identity and content anchor.",
+      "Canonical global node inventory and physical-element connectivity digest.",
+      "Committed nodal phase values and persistent damage obstacle.",
+      "Committed integration-point history with explicit Q4/T3 ordering.",
+      "Accepted step, increment, load and predecessor identity.",
+      "Complete payload dimensions, finite-value validation and authenticated digests.",
+      "Explicit refusal of missing, stale, synthetic or incompatible committed-state payloads."
+    ],
+    "implementation_requirements": [
+      "Consistent residual and tangent treatment for active and inactive constraints.",
+      "No double-counting or inconsistent enforcement at shared nodes.",
+      "No use of output-only damage variables as operative state.",
+      "No modification of irreversible state during rejected nonlinear iterations.",
+      "No unsupported assumption that cold-start SVARS initialization is equivalent to native restart restoration.",
+      "No silent fallback to an unconstrained phase solve."
+    ]
+  },
+  "experimental_uel_integration_decision": {
+    "status": "ONE_ISOLATED_OFFLINE_VARIANT_AUTHORIZED",
+    "proposed_identity_label": "RC03_OPERATIVE_DAMAGE_OBSTACLE_EXP_V1",
+    "base_experimental_source_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "reported_r5_reference_sha256": "E72E00D338E355B370FC5EBABFE6679F49BC07458D333B642B593C6710B16DAD",
+    "approach": "Extend a separate copy of RC03 V4 with the jointly agreed nodal obstacle ABI and lifecycle. Inspect and reuse suitable portions of r5 only after authenticating its actual source. Select one constraint enforcement implementation based on manufactured active-constraint accuracy and conditioning.",
+    "preserve_rc03_v4": true,
+    "preserve_frozen_production_uel": true,
+    "production_replacement_authorized": false,
+    "native_qualification_authorized": false,
+    "separate_identity_required": true,
+    "reason_for_new_identity": "This is a demonstrated missing numerical mechanism, not a cosmetic source revision. It requires a distinct experimental identity because the operative phase equilibrium and committed-state payload will change.",
+    "qualification_inheritance": "No native qualification, datacheck approval or execution authorization transfers automatically from RC03 V4 to the new experimental source."
+  },
+  "mesh_strategy_decision": {
+    "fixed_receiver": {
+      "status": "RETAIN_AS_COMPARISON_BASELINE",
+      "physical_execution": false,
+      "additional_repetitive_lp_rounds_authorized": 0
+    },
+    "localized_wake_refinement_candidate": {
+      "status": "APPROVE_BOUNDED_OFFLINE_QUALIFICATION",
+      "reported_nodes": 17599,
+      "reported_elements": 18946,
+      "reported_node_overhead_percent": 7.55,
+      "reported_element_overhead_percent": 15.98,
+      "reported_sampled_violations": 0,
+      "reported_unresolved_area_mm2": 7328.25,
+      "physical_acceptance": false,
+      "interpretation": "The disappearance of sampled violations is encouraging, but unresolved continuum regions still prevent acceptance. Its reported distortion and fracture energy are not lower than the fixed-mesh round-3 candidate, so improved sampling alone is insufficient to select it."
+    },
+    "preferred_fallback": {
+      "status": "ONE_DONOR_SPACE_PRESERVING_OFFLINE_COMPARISON_AUTHORIZED",
+      "approach": "Preserve the accepted donor FE field exactly in retained damage-wake regions wherever possible. Use conforming nested refinement or compatible subelement mapping, rather than independently regenerating the entire wake. Verify whether the donor representation belongs to the receiver approximation space, including mixed-element interfaces.",
+      "mathematical_warning": "Splitting a general bilinear Q4 field into arbitrary T3 elements does not automatically preserve that field exactly. Any claimed exact preservation must be demonstrated for the actual geometry and interpolation."
+    },
+    "maximum_additional_mesh_candidates": 1,
+    "maximum_additional_fixed_mesh_constraint_generation_rounds": 0,
+    "certification_work_limit": "One bounded stronger certification implementation and comparison of the existing fixed receiver, existing localized wake-refinement candidate and at most one donor-space-preserving alternative. Register finite subdivision and runtime limits before execution. Report unresolved regions when those limits are reached.",
+    "future_path_seeding": false,
+    "automatic_mesh_adoption": false,
+    "selection_requirement": "Certified irreversibility, valid geometry and materially defensible transfer distortion under the unchanged registered criteria. Do not select solely by element count or sampled minimum."
+  },
+  "next_bounded_operation": {
+    "operation_id": "METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1",
+    "classification": "OFFLINE_NUMERICAL_IMPLEMENTATION_AND_QUALIFICATION",
+    "joint_owners": [
+      "AGENT_01",
+      "AGENT_06"
+    ],
+    "primary_objective": "Establish a reusable operative damage-obstacle and accepted-state lifecycle that can be consumed by the existing Agent 5 campaign engine, rather than producing another cycle-specific C07 projection.",
+    "parallel_work_packages": [
+      {
+        "owner": "AGENT_01",
+        "assignment": "Finalize the shared nodal-obstacle contract, perform the bounded stronger continuum-certification comparison, correct the manufactured active-obstacle fixtures and quantify repeated-transfer distortion."
+      },
+      {
+        "owner": "AGENT_06",
+        "assignment": "Implement one isolated RC03-derived experimental obstacle mechanism with canonical nodal storage, consistent residual/tangent treatment and accepted-state commit, rollback and restart semantics. Preserve the existing RC03 V4 qualification branch."
+      },
+      {
+        "owner": "AGENT_05",
+        "assignment": "Consume the agreed interface as an explicit dependency of the existing shared campaign engine. Add interface validation and dependency refusal without recreating the numerical enforcement operator or inventing native qualification evidence."
+      }
+    ],
+    "execution_limits": {
+      "new_experimental_source_identities": 1,
+      "new_pbs": 0,
+      "remote_staging": 0,
+      "production_deployments": 0,
+      "production_ledger_writes": 0,
+      "automatic_retries": 0,
+      "threshold_exceptions": 0
+    }
+  },
+  "mandatory_qualification_tests": [
+    {
+      "id": "IRR-T01",
+      "test": "Authenticate the original sources and demonstrate that frozen production and RC03 V4 bytes remain unchanged."
+    },
+    {
+      "id": "IRR-T02",
+      "test": "Construct inactive and genuinely active obstacle fixtures for both Q4 and T3. Compare the experimental constrained solution against an independent constrained reference."
+    },
+    {
+      "id": "IRR-T03",
+      "test": "Demonstrate operative lower-bound and upper-bound compliance using actual solved phase unknowns, not clipped diagnostics."
+    },
+    {
+      "id": "IRR-T04",
+      "test": "Verify residual/tangent consistency in inactive, active and transition regimes using appropriate finite-difference or semismooth checks."
+    },
+    {
+      "id": "IRR-T05",
+      "test": "Exercise a multi-element mixed Q4/T3 mesh with shared phase nodes and heterogeneous lower bounds. Demonstrate consistent assembly and global nodal enforcement."
+    },
+    {
+      "id": "IRR-T06",
+      "test": "Demonstrate that rejected trial increments and cutbacks cannot permanently increase committed damage or history."
+    },
+    {
+      "id": "IRR-T07",
+      "test": "Demonstrate accepted-increment monotone commitment of nodal phase, obstacle and history, including repeated callback and repeated element-evaluation protection."
+    },
+    {
+      "id": "IRR-T08",
+      "test": "Demonstrate authenticated offline snapshot serialization and restoration with the new nodal obstacle payload. Reject missing, corrupt, stale and mesh-incompatible records."
+    },
+    {
+      "id": "IRR-T09",
+      "test": "Demonstrate that projection, serialization and enforcement errors together respect the single registered 1e-7 damage irreversibility budget."
+    },
+    {
+      "id": "IRR-T10",
+      "test": "Compare the existing fixed receiver, localized wake-refinement candidate and at most one donor-space-preserving alternative with the bounded stronger certification method. Preserve actual failures and unresolved regions."
+    },
+    {
+      "id": "IRR-T11",
+      "test": "Repeat three consecutive manufactured remesh-transfer pairs using the same implementation identity. Quantify cumulative damage inflation, fracture-functional distortion and intact-region contamination against appropriate controls."
+    },
+    {
+      "id": "IRR-T12",
+      "test": "Demonstrate that the Agent 5 campaign engine refuses physical execution whenever the operative obstacle, committed-history provenance or enforceable hold interface remains unqualified."
+    },
+    {
+      "id": "IRR-T13",
+      "test": "Compile the isolated experimental source offline where the available compiler supports it. Clearly distinguish source compilation, manufactured numerical qualification and native Abaqus qualification."
+    },
+    {
+      "id": "IRR-T14",
+      "test": "Publish exact before-and-after protected artifact hashes and verify zero scheduler launches, zero production deployment and unchanged live accounting."
+    }
+  ],
+  "existing_parallel_lane_disposition": {
+    "agent3_rc03_v4_stage1_integration": {
+      "instruction": "Continue the already assigned ORCH56 integration closure V3 without interruption or duplicate dispatch. Its purpose is independent qualification of the existing RC03 V4 execution and restart lifecycle.",
+      "importance": "The missing obstacle does not invalidate a purely technical RC03 V4 stage-1 datacheck qualification objective. Results may inform the new variant but cannot automatically qualify it."
+    },
+    "agent4_b45k": {
+      "job_id": "1428866.mmaster02",
+      "status": "REPORTED_QUEUED",
+      "instruction": "Continue existing monitoring and evidence preparation. Do not cancel, duplicate or resubmit the job."
+    },
+    "agent5_shared_campaign_engine": {
+      "instruction": "Continue existing integration work using the agreed shared contract. Do not resume the rejected legacy exploratory orchestrator or develop another separate continuation engine."
+    },
+    "exploratory_campaign": {
+      "status": "DEPENDENCY_BLOCKED_FOR_PHYSICAL_EXECUTION",
+      "resume_condition": "Qualified operative damage enforcement, admissible donor-to-receiver transfer, authenticated state lifecycle, enforceable hold acceptance and exact independent execution release.",
+      "instruction": "Do not repeatedly request execution approval while these dependencies remain unchanged."
+    }
+  },
+  "next_native_release_strategy": {
+    "current_native_authorization": 0,
+    "future_first_native_stage": "One exact isolated experimental datacheck qualification, after successful offline closure and separate independent authorization.",
+    "proposed_resources": {
+      "cpus": 1,
+      "memory_gb": 16,
+      "walltime": "00:30:00",
+      "automatic_retries": 0
+    },
+    "subsequent_order": [
+      "Native source and execution-contract qualification.",
+      "Native manufactured operative obstacle and accepted-state lifecycle qualification.",
+      "Admissible C07 receiver preparation.",
+      "Fixed-load hold with authentic numerical acceptance evidence.",
+      "Authenticated forward continuation.",
+      "Consecutive adaptive cycles using unchanged shared operators."
+    ],
+    "note": "The exact native qualification plan and launch count must be derived after the offline variant is defined. This sequence is not an allocation of PBS jobs."
+  },
+  "persistent_execution_requirements": {
+    "master_goal_status": "OPEN",
+    "completed_worker_assignment_is_master_completion": false,
+    "immediate_dispatch_required": true,
+    "coordinator_instruction": "Consume this response exactly once and immediately dispatch the joint Agent 1 and Agent 6 operation while preserving the active Agent 3 and B45K lanes. Do not terminate the campaign merely because Agent 1 completed V5 with a blocked physical result.",
+    "dependency_handling": "Represent genuine blocked operations explicitly in the existing task graph. Continue independent authorized work and reactivate dependent operations when their prerequisites are qualified.",
+    "review_publication_condition": "Publish the next independent review only after measurable source implementation, operative manufactured tests, stronger certification evidence or a genuinely new irreducible blocker. Do not submit a contract-only or documentation-only execution release.",
+    "runtime_requirement": "Record actual dispatch, worker completion and coordinator reactivation identities. Do not claim persistent execution solely because instructions contain a continuation loop.",
+    "pad_consumers": 1
+  },
+  "execution_accounting": {
+    "new_pbs_consumed_this_handoff": 0,
+    "new_pbs_authorized_this_handoff": 0,
+    "b45k_forward_allowance_consumed": 1,
+    "c07_forward_allowance_consumed": 0,
+    "automatic_retries": 0,
+    "existing_allowances_modified": false
+  },
+  "preserved_constraints": {
+    "frozen_production_uel_sha256": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+    "rc03_v4_experimental_sha256": "92D1A3EC43C2054C650816B418FD6542B8DC6A2A74B3638E29D5AF45CBE2F34F",
+    "protected_job": "1424916",
+    "H15": "UNCHANGED",
+    "HOLD_AT_V3": "UNCHANGED",
+    "F1852_Method_A": "UNCHANGED",
+    "force_continuity_tolerance_percent": 5,
+    "registered_damage_no_healing_tolerance": 1e-7,
+    "registered_energy_acceptance_definition": "UNCHANGED",
+    "history_classification": "TRIAL_PROXY_UNTIL_AUTHENTIC_COMMITTED_PROVENANCE_ESTABLISHED",
+    "serial_only": true,
+    "execution_entrypoint": "scripts/hpc/Invoke-Mode1Execution.ps1",
+    "direct_qsub": false,
+    "direct_qdel": false,
+    "direct_qmove": false,
+    "automatic_retry": false,
+    "duplicate_submission": false,
+    "future_path_seeding": false,
+    "pending_transaction_replay": false
+  },
+  "review_limitations": "The actual commit-pinned V5 report, recommendation, continuum-certification record, manufactured regression record, shared-contract proposal and selected frozen/RC03 V4 Fortran source sections were retrieved and inspected. The inactive-bound fixture limitation, illustrative penalty shortfall, upper-bound violation and tolerance-composition issue are directly supported by those artifacts. The r5 source retrieval returned NOT_FOUND at the reported repository path; its implementation and hash therefore remain reported rather than independently source-verified. The complete raw SHA256 inventory, original C06 ODB, full projection calculations, complete test execution and live HPC status were not independently verified. The proposed isolated experimental constrained implementation and mesh-space-preservation strategy are reviewer-directed research decisions, not established physical results.",
+  "instruction": "Proceed with one jointly owned operative irreversibility implementation. Stop repetitive fixed-mesh projection tuning. Preserve the existing numerical and execution qualification lanes and establish a reusable constrained phase-field state lifecycle before requesting another C07 physical execution release.",
+  "next_instruction_to_antigravity": "Immediately dispatch METHOD_C_SHARED_OPERATIVE_IRREVERSIBILITY_EXPERIMENTAL_CLOSURE_V1 to Agents 1 and 6 jointly, and relay the finalized interface to the existing Agent 5 campaign-engine owner. Use SHARED_CONTRACT_PROPOSAL_METHOD_C_OPERATIVE_IRREVERSIBILITY_V1 as the starting contract, with corrections ORCH57-F01 through F11. Authorize one separate experimental RC03-derived source identity implementing an actual globally indexed nodal damage obstacle and committed nodal-state lifecycle; preserve frozen CE8D5EDC and RC03 V4 92D1A3EC byte-exactly. Authenticate the r5 source before reusing its mechanism. Do not adopt its illustrative penalty as qualified: its recorded active-bound error is approximately 1.25e-4. Correct the manufactured fixture so that the tested obstacle is genuinely active, enforce both damage bounds and preserve the total 1e-7 irreversibility budget across projection, enforcement and serialization. Agent 1 shall stop further repetitive fixed-mesh LP rounds and perform one bounded stronger certification comparison of the existing receiver, existing localized wake-refinement candidate and at most one donor-space-preserving alternative. Quantify cumulative distortion using manufactured controls. Execute IRR-T01 through IRR-T14, publish the actual experimental source, source diff, shared ABI hash, test results, mesh-certification evidence and precise remaining native blockers. Commit and push substantive changes. Continue Agent 3's existing RC03 V4 stage-1 integration, B45K monitoring and Agent 5 shared-engine work independently. Do not wait for a global barrier or terminate after reporting an individual completed assignment. Request the next independent review only after substantive technical evidence changes. This operation grants zero PBS submissions, zero production deployment, zero remote staging, zero production ledger writes, zero automatic retries and no numerical threshold exceptions. Master goal remains OPEN.",
+  "next_operation": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "method_c_phase3_forward_propagation",
+    "numerical_uncertainty": "The existing UEL path lacks established operative transferred-damage enforcement. The illustrative r5 penalty does not meet the registered tolerance, the fixed receiver remains continuum-inadmissible, the localized mesh candidate remains uncertified, and authentic donor committed-history provenance is unresolved.",
+    "expected_numerical_result": "Produce one isolated experimental operative damage-obstacle implementation with consistent constrained equilibrium, authenticated nodal commitment and rollback semantics, corrected active-constraint Q4/T3 manufactured tests, bounded stronger transfer certification and measured repeated-transfer distortion. Bind the resulting reusable interface to the existing shared campaign engine while preserving all registered thresholds and production artifacts. No native solver or new physical propagation result is claimed.",
+    "indicator_type": "DAMAGE_ENVELOPE",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "PLANNED"
+  }
+}
